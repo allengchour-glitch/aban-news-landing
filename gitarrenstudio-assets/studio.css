@@ -460,3 +460,158 @@ body:has(dialog[open]){overflow:hidden}
  #teachNav button{padding:0 5px}
  #selectVoice{font-size:12px}
 }
+/* Profi-Studio */
+#proPath{gap:0;color:#f7c984}
+#proPath svg{margin-right:8px}
+#proPath[aria-pressed=true]{background:#493521;color:#ffda9f}
+#proRoster{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#proRoster button{position:relative;color:#b5bfb8;background:#202522;padding:0;min-height:36px;font-size:13px;font-variant-numeric:tabular-nums}
+#proRoster [aria-pressed=true]{background:#ffcb86;color:#342614}
+#proRoster .achieved:after{content:"";position:absolute;bottom:3px;width:12px;height:3px;background:var(--tap);border-radius:3px}
+#proRoster .achieved[aria-pressed=true]:after{background:#22503d}
+.profi #category,.profi #tipListen,.profi #nowPlaying{color:#ffd69d}
+.profi .track i,.profi #listen{background:#ffca87}
+.profi .group [aria-current=true]{background:#3c3124;color:#ffe1b4}
+.profi .group [aria-current=true] .id,.profi .group [aria-current=true] small{color:#ffce89}
+.profi #photo .e{left:70%;top:calc((100% - 64px)*.58)}
+.profi #unterricht{background:#29261f}
+.profi #teach{background:#493826;color:#ffe0b6}
+.profi #teach[aria-pressed=true]{color:#322113;background:#ffca87}
+#proStrip,.proLine,#proPick,#proStats,.proAction,#proClicks{display:flex;align-items:center;gap:10px}
+#proStrip{padding:4px 24px;background:#22221e;border-bottom:1px solid var(--line);font-size:13px}
+.teaching #proStrip{display:none}
+#proStrip span{font-weight:700;color:#c3c5b7;margin-right:9px}
+#proPace{font-variant-numeric:tabular-nums;color:#ffcd8c;white-space:nowrap}
+.pips{display:flex;gap:3px}
+.pips i{display:block;width:16px;height:5px;border-radius:5px;background:#4d504a}
+.pips .on{background:var(--tap)}
+#proStats{margin-left:auto;padding:0 4px;color:#ffda9f;gap:3px;font-size:13px}
+#proStats svg{width:14px}
+#proCoach{padding:16px 16px 10px;background:linear-gradient(110deg,#2b2b25,#212723 60%);margin-top:18px;border:1px solid #42463a;border-radius:15px}
+.proLine{justify-content:space-between}
+.proLine h3{font-size:17px;letter-spacing:-.025em}
+#proRange{color:#ffcf8f;font-size:13px}
+#proCoach p{font-size:14px;line-height:1.5;color:#c4cec8;margin:7px 0 10px}
+#proPick button,#proClicks button{flex:1;padding:0 8px;background:#333c37}
+#proPick button{min-height:48px;background:#ffcd8c;color:#2d2112;font-weight:800}
+#proPick #proMic{background:#61decd;color:#102922}
+#proPick small{opacity:.81;font-weight:700;font-variant-numeric:tabular-nums}
+#proPick svg{width:18px}
+#proOptions{font-size:13px}
+#proOptions summary{cursor:pointer;padding:13px 0 3px;color:#bcc9be;font-weight:700}
+#proClicks{gap:5px}
+#proClicks button[aria-pressed=true]{background:#ffa74b28;color:#ffc57d}
+#proOptions #pulseHint{color:#fbe0b5}
+.proFeedback,.proAction{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.proFeedback span{font-size:13px;background:#243a34;color:#72e9cd;font-weight:750;border-radius:6px;padding:4px 8px}
+.proFeedback .early,.proFeedback .late{background:#483523;color:#ffcc87}
+.proFeedback .miss{background:#512e39;color:#ffa7b4}
+.proAction .prime{font-size:14px;color:var(--ink)}
+.proBest,.proEntry{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;font-size:14px}
+.proBest{padding:13px;background:var(--soft);border-radius:12px}
+.proBest b{color:#ffd393}
+.proBest .won,.proEntry strong{color:var(--tap)}
+.proHistoryTitle{margin:18px 0 4px}
+.proEntry{padding:12px 0;border-bottom:1px solid var(--line);grid-template-columns:1fr auto auto}
+.proEntry small{font-size:12px;color:#bcc7c1}
+.proEntry .proHistoryBar{grid-column:1/3;background:var(--soft);border-radius:6px;height:6px;overflow:hidden}
+.proHistoryBar i{display:block;height:100%;background:#ffcd88}
+#downloadPro{display:block;margin-top:18px;padding:14px;border-radius:12px;color:#ffda9f;background:#362d22;font-size:14px;font-weight:750}
+#downloadPro svg{vertical-align:middle;margin-right:5px}
+@media(max-width:660px){
+ .paths{gap:3px}
+ .paths button{padding:0 6px;font-size:13px;gap:4px}
+ #proPath span{display:none}
+ #proPath svg{margin-right:5px}
+ #proRoster{gap:4px}
+ #proStrip{padding:1px 13px;gap:6px;font-size:12px}
+ #proCoach{padding:13px}
+ #proPick{gap:7px}
+ #proPick button{font-size:13px;gap:6px}
+ #proClicks button{font-size:12px}
+ .proLine h3{font-size:16px}
+ #proPick small{font-size:11px}
+ .proBest{font-size:13px}
+}
+@media(max-width:470px){
+ #proPick svg{display:none}
+ #proTest,#proMic{padding:0 5px}
+ #proCoach p{font-size:13px}
+ #proRange{font-size:12px}
+ .proLine{gap:5px}
+ .proLine h3{font-size:15px}
+ #proPath svg,.paths button svg{display:none}
+ .paths button{flex:auto}
+ .profi #pads .pad{font-size:12px;min-height:44px}
+ .profi .testing #pads .pad{min-height:52px}
+ .profi .testing #pads{gap:6px}
+}
+@media(max-width:365px){
+ .paths button{font-size:12px;padding:0 5px}
+ #proStrip span{display:none}
+ #proPick button{font-size:12px}
+ #proClicks button{padding:0 4px}
+ #proRoster button{font-size:12px}
+ #proPick,.proLine{flex-wrap:wrap}
+ #proCoach{padding:11px 9px}
+}
+/* Live-Unterricht mit derselben Kamera wie in der normalen Lektion */
+#liveClass{background:#b8f672;color:#192111;padding:0 13px}
+#liveClass svg{width:17px;height:17px}
+#unterricht>.teacherRow:first-child{justify-content:flex-start}
+#selectVoice{margin-left:auto}
+#pop:has(.liveCard){padding:16px;scroll-padding-top:6px}
+#pop:has(.liveCard) .bc{gap:9px}
+.liveCard{display:grid;gap:6px}
+.liveView{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at top,#634c35,#28291e 58%,#171f1c)}
+.liveCaption{position:absolute;left:8px;top:8px;z-index:1;background:#0e1513da;color:#fff;padding:5px 9px;border-radius:8px;display:flex;gap:7px;align-items:center;font-size:12px;font-weight:780;font-variant-numeric:tabular-nums}
+.liveCaption span{color:#ffcf8f}
+.liveCaption span:empty{display:none}
+.bc .liveSound{position:absolute;right:8px;top:8px;z-index:1;background:#131d18db;border-radius:50%;min-height:38px;width:38px;color:var(--green);padding:0}
+.liveSound svg{width:18px;height:18px}
+.liveSound[aria-pressed=false]{color:#eee}
+.liveSound[aria-pressed=false]::after{content:'';width:24px;height:2px;background:white;position:absolute;transform:rotate(45deg)}
+.livePulse{position:absolute;z-index:1;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:5px 8px;border-radius:12px;background:#0c100dcf}
+.livePulse i{height:5px;width:22px;border-radius:4px;background:#ffffff4a}
+.livePulse i.on{background:var(--green)}
+.liveFallback{position:absolute;inset:0;display:grid;place-items:center;color:#ffcf8f}
+.liveModes,.liveCams{display:flex;gap:6px;align-items:center}
+.bc .liveCard button:not(.liveSound){flex:1;font-size:13px;padding:0 3px;min-height:40px;line-height:1.1}
+.bc .liveCams button{background:transparent;color:#c1c8c4}
+.bc .liveCams button[aria-pressed=true]{color:#fff;background:#3e493f}
+.bc .liveModes button{background:#443724;color:#ffd59f}
+.bc .liveHint{font-size:12px;color:#c0c8c2}
+.bc.liveMeasuring :is(.liveHint,.liveModes,.bc-opt,.bc-privacy,.bc-click){display:none}
+.bc.liveMeasuring .bc-buttons{position:sticky;bottom:0;z-index:2}
+.bc.liveMeasuring .bc-action{min-height:42px}
+.bc.liveMeasuring .bc-panel{gap:5px}
+.bc.liveMeasuring .bc-state{font-size:13px}
+@container(max-width:340px){
+ .bc .liveCard button:not(.liveSound){font-size:12px}
+ .bc .liveCaption{font-size:11px}
+ .bc.liveMeasuring .bc-cell strong{line-height:22px}
+}
+@media(max-width:500px){
+ #unterricht>.teacherRow:first-child{gap:6px}
+ #unterricht>.teacherRow:first-child button{font-size:13px;padding:0 8px;gap:5px}
+ #unterricht>.teacherRow:first-child #selectVoice{font-size:12px;padding:0 3px}
+ #teach svg{display:none}
+}
+@media(max-width:375px){
+ #liveClass svg{display:none}
+ #unterricht>.teacherRow:first-child button{font-size:12px;padding:0 6px}
+ #pop:has(.liveCard){padding:12px}
+}
+/* Während des Spiels bleibt der laufende Takt über der Stopptaste. */
+.bc:is(.liveMeasuring,.liveShowing) .liveOther,.bc.liveShowing .bc-mark{display:none}
+@media(max-height:740px){
+ #pop:has(.bc:is(.liveShowing,.liveMeasuring)){padding-top:9px}
+ #pop .bc:is(.liveShowing,.liveMeasuring){gap:6px}
+ .bc:is(.liveShowing,.liveMeasuring) .liveView{max-height:31dvh;margin:auto;width:min(100%,55dvh)}
+ .bc:is(.liveShowing,.liveMeasuring) .bc-panel{padding:7px;gap:5px}
+ .bc:is(.liveShowing,.liveMeasuring) .liveCard{gap:3px}
+ .bc.liveShowing .liveHint,.bc.liveMeasuring .bc-mark{display:none}
+ .bc:is(.liveShowing,.liveMeasuring) .bc-cell strong{line-height:23px}
+}
+.bc .liveCard .liveModes .liveReps{flex:none;width:46px}
+.bc .liveModes .liveReps[aria-pressed=true]{background:#ffcf8f;color:#282218}

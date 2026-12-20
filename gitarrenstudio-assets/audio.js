@@ -189,7 +189,9 @@
       return;
     }
     if (!count && slot % (t.steps / 4)) return;
-    if (!count && !t.metronome) {
+    const gap=t.pulse==='gap'&&Math.floor(slot/t.steps)%2===1;
+    const skip=t.pulse==='back'&&slot%(t.steps/2)===0;
+    if (!count && (!t.metronome||gap||skip)) {
       if (event.tick) release(event.tick, now(), 0.007);
       event.tick = null;
     } else if (!event.tick) {
@@ -288,7 +290,7 @@
     return {buffer:cut,id,offset:first/hz,rate:Math.max(1,cut.duration/(beat*.94))};
   }
 
-  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false,
+  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false, pulse = 'all',
                         practice = false, onStep, onDone, onReady}) {
     if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
         ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
@@ -299,7 +301,7 @@
     const token = generation;
     const bank = Object.create(null), keys = new Set(['accent', 'click']);
     if (!practice) for (const key of pattern) if (key !== '.') keys.add(key);
-    const t = {pattern, steps, metronome, practice, onStep, onDone, bank, pending: [],
+    const t = {pattern, steps, metronome, pulse, practice, onStep, onDone, bank, pending: [],
                next: practice||countIn ? -4 : 0, total: rounds * pattern.length};
     transport = t;
     try {

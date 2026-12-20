@@ -1,7 +1,10 @@
 /* Lokaler Timingcheck. Klassisches Script, ebenfalls als AudioWorklet nutzbar.
- * Beatcheck.open(container, {pattern, bpm, steps, title, click}) zeigt die Übung.
+ * Beatcheck.open(container, {pattern, bpm, steps, title, click, onGrade}) zeigt die Übung.
+ * Optional liefert onGrade({result, extra, exact, bpm}) nach der Messung
+ * synchron null oder {message, nextBpm}. Die Zeitwerte sind in Sekunden.
  * Erst der Startknopf fragt nach dem Mikrofon. Beatcheck.close() beendet sie.
- * Kein Mitschnitt. Aus dem Audiothread kommen nur Zeitpunkt und Pegel. */
+ * Aus der Analyse kommen nur Zeitpunkt und Pegel. Ein lokaler Mitschnitt
+ * ist im Profi-Modus freiwillig und muss je Versuch gewählt werden. */
 (function () {
   'use strict';
 
@@ -160,6 +163,13 @@
   .bc .bc-action{flex:1;background:#b8f672;color:#12220f}
   .bc .bc-stop{background:#ffbd88;color:#321808}
   .bc .bc-feedback{font-size:13px;display:grid;gap:6px}.bc .bc-feedback strong{color:#b8f672;font-size:15px}
+  .bc .bc-opt{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px;min-height:40px;cursor:pointer}
+  .bc .bc-opt input{width:20px;height:20px;flex:none;margin:0;accent-color:#b8f672}
+  .bc .bc-take{min-width:0;display:grid;gap:8px;padding:10px;background:#101613;border-radius:12px;font-size:13px}
+  .bc .bc-take audio{display:block;width:100%;min-width:0}
+  .bc .bc-take a{display:inline-flex;align-items:center;min-height:42px;font-weight:800;color:#b8f672}
+  .bc .bc-take button{min-height:42px;font-size:13px}
+  .bc .bc-recording{color:#ffbd88;font-weight:800;font-size:13px}
   .bc summary{cursor:pointer;padding:6px 0;font-weight:800}
   .bc .bc-detail{display:grid;gap:5px;font-size:13px;font-variant-numeric:tabular-nums}
   .bc .bc-detail div{display:flex;justify-content:space-between;gap:7px;border-bottom:1px solid #354139;padding:5px 0}
@@ -172,15 +182,15 @@
   const colors={N:'#ff97c7',X:'#80dafe',K:'#ffba68',T:'#61decd',g:'#8bbab1',S:'#ff9780',E:'#c2b0ff',A:'#c2b0ff',D:'#c2b0ff'};
   const nameOf = key => ({E:'Em',A:'Am','.':'·'})[key] || key;
 
-  function open(container,{pattern,bpm,steps,title='',click=true}) {
+  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach}) {
     close();
     if (typeof pattern!=='string'||!/^[KTgSNXEAD.]+$/.test(pattern)||!/[KTgSNXEAD]/.test(pattern)||
         ![8,12,16].includes(steps)||![steps,2*steps].includes(pattern.length)||!Number.isFinite(bpm)||bpm<30||bpm>140) {
       container.textContent='Wähle einen oder zwei 4/4-Takte mit mindestens einem Anschlag.';
       return;
     }
-    const beat=60/bpm, step=beat*4/steps, bars=pattern.length/steps, duration=pattern.length*step;
-    const gate=evaluate(pattern,step,[]).windowSize;
+    const bars=pattern.length/steps, ladder=typeof onGrade==='function';
+    let beat, step, duration, gate, nextBpm=null;
     let run=null, enabled=Boolean(click);
     const root=document.createElement('section');
     root.className='bc';
@@ -204,7 +214,7 @@
     const panel=$('.bc-panel'), state=$('.bc-state'), count=$('.bc-count'), level=$('.bc-level');
     const action=$('.bc-action'), toggle=$('.bc-click'), feedback=$('.bc-feedback');
     const details=$('details'), detail=$('.bc-detail'), meter=$('.bc-meter');
-    const tickNames=steps===8?['','&']:steps===12?['','tri','o']:['','e','&','a'];
+    const tickNames=steps===8?['','&']:steps===12?(ladder?['','te','le']:['','tri','o']):['','e','&','a'];
     const cells=[], locations=[];
     function add(tag,parent,text,cls) {
       const e=document.createElement(tag);
@@ -213,7 +223,120 @@
       parent.append(e);
       return e;
     }
-    $('.bc-sub').textContent=[title,bpm+' BPM',bars===1?'1 Takt':'2 Takte'].filter(Boolean).join(' · ');
+    // Die Aufnahme hängt an derselben Mikrofonspur. Der Timingcheck
+    // funktioniert auch ohne MediaRecorder oder bei einem Encoderfehler.
+    function recordingControls() {
+      const supported=typeof window.MediaRecorder==='function' && typeof URL.createObjectURL==='function';
+      const label=document.createElement('label');
+      label.className='bc-opt';
+      const opt=add('input',label,'');
+      opt.type='checkbox';
+      opt.autocomplete='off';
+      opt.checked=false;
+      opt.disabled=!supported;
+      add('span',label,'Meinen Versuch zum Anhören aufnehmen');
+      const status=document.createElement('p');
+      status.className='bc-recording';
+      status.setAttribute('role','status');
+      status.hidden=supported;
+      if(!supported)status.textContent='Dieser Browser unterstützt nur den Timingcheck.';
+      $('.bc-buttons').before(label,status);
+      const box=document.createElement('div');
+      box.className='bc-take';
+      box.hidden=true;
+      feedback.after(box);
+      $('.bc-privacy').textContent='Nur Timing und Anschläge, keine Ton- oder Technikerkennung. Mit Haken nimmt das Mikrofon diesen Versuch samt Umgebungsgeräuschen auf. Kein Upload. Die Aufnahme bleibt im Browser bis zum Verwerfen, Neustart oder Schliessen. Downloads bleiben auf deinem Gerät.';
+      let take=null;
+      function discard() {
+        const old=take;
+        take=null;
+        if(old){
+          const rec=old.rec;
+          rec.ondataavailable=rec.onstop=rec.onerror=null;
+          if(rec.state!=='inactive')try{rec.stop();}catch(_){}
+          old.chunks.length=0;
+          if(old.audio){
+            old.audio.pause();
+            old.audio.removeAttribute('src');
+            old.audio.load();
+          }
+          if(old.url)URL.revokeObjectURL(old.url);
+        }
+        box.hidden=true;
+        box.replaceChildren();
+        if(supported)status.hidden=true;
+      }
+      function failed(current) {
+        if(take!==current)return;
+        discard();
+        status.hidden=false;
+        status.textContent='Aufnahme nicht verfügbar. Der Timingcheck bleibt aktiv.';
+      }
+      function begin(stream) {
+        let current;
+        try {
+          const rec=new MediaRecorder(stream);
+          current=take={rec,chunks:[],complete:false};
+          rec.ondataavailable=e=>{
+            if(take===current && e.data && e.data.size)current.chunks.push(e.data);
+          };
+          rec.onerror=()=>failed(current);
+          rec.onstop=()=>{
+            // Ein spätes Ereignis darf keine alte Aufnahme veröffentlichen.
+            if(take!==current || active!==dispose || !root.isConnected || (dialog && !dialog.open))return;
+            if(!current.complete || !current.chunks.length){failed(current);return;}
+            try{
+              const type=current.chunks[0].type||rec.mimeType||'audio/webm';
+              const ext=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':type.includes('wav')?'wav':type.includes('mpeg')?'mp3':'webm';
+              current.url=URL.createObjectURL(new Blob(current.chunks,{type}));
+              current.chunks.length=0;
+              status.hidden=true;
+              box.hidden=false;
+              add('strong',box,'Dein Versuch · '+bpm+' BPM');
+              const audio=current.audio=add('audio',box,'');
+              audio.controls=true;
+              audio.setAttribute('aria-label','Deinen Versuch anhören');
+              audio.src=current.url;
+              const row=add('div',box,'','bc-line');
+              const download=add('a',row,'Herunterladen');
+              download.href=current.url;
+              download.download='Gitarrenstudio-'+bpm+'-BPM.'+ext;
+              const remove=add('button',row,'Verwerfen');
+              remove.type='button';
+              remove.onclick=()=>{if(take===current){discard();action.focus();}};
+            }catch(_){failed(current);}
+          };
+          rec.start();
+          status.hidden=false;
+          status.textContent='● Aufnahme läuft';
+        }catch(_){failed(current||null);}
+      }
+      function arm() {
+        discard();
+        opt.disabled=true;
+        return supported && opt.checked;
+      }
+      function finish(complete) {
+        opt.checked=false;
+        opt.disabled=!supported;
+        if(!complete){discard();return;}
+        if(!take)return;
+        take.complete=true;
+        status.textContent='Aufnahme wird vorbereitet …';
+        try{take.rec.stop();}catch(_){failed(take);}
+      }
+      return {arm,begin,finish,discard,pause:()=>take?.audio?.pause()};
+    }
+    const recording=ladder?recordingControls():null;
+    function setTempo(value) {
+      bpm=value;
+      beat=60/bpm;
+      step=beat*4/steps;
+      duration=pattern.length*step;
+      gate=evaluate(pattern,step,[]).windowSize;
+      $('.bc-sub').textContent=[title,bpm+' BPM',bars===1?'1 Takt':'2 Takte'].filter(Boolean).join(' · ');
+    }
+    setTempo(bpm);
     for (let bar=0;bar<bars;bar++) {
       const row=add('div',panel,'','bc-bar');
       if(bars>1)add('div',row,'Takt '+(bar+1),'bc-caption');
@@ -241,11 +364,17 @@
       add('p',feedback,'Nach vier Schlägen bist du dran. Klopfe pro farbigem Feld einmal auf die Gitarre, auch für Akkorde. Punkte sind Pausen.');
       add('p',feedback,enabled?'Nimm Kopfhörer, damit der Klick nicht als Schlag zählt.':'Folge den vier Zahlen auf dem Bildschirm.', 'bc-sub');
     }
+    const teacher=coach?.mount(root,{pattern,steps,tempo:()=>bpm,signal,enabled:()=>enabled,
+      pauseTake:()=>recording?.pause()});
     intro();
     toggle.onclick=()=>{if(!run){enabled=!enabled;intro();}};
     function signal(i) {
       cells.forEach(({cell},j)=>cell.classList.toggle('bc-go',j===i));
       Array.from(count.children).forEach((span,j)=>span.classList.toggle('bc-go',j===i+4));
+    }
+    function deviation(delta) {
+      const ms=Math.round(Math.abs(delta)*1000);
+      return ms ? ms+' ms '+(delta<0?'vor':'nach')+' dem Puls' : 'Genau auf dem Puls';
     }
     function grade(r,elapsed,final) {
       const {result,extra,exact,windowSize}=evaluate(pattern,step,r.hits);
@@ -263,11 +392,43 @@
         const mark=cells[near].mark;
         if(!mark.textContent)mark.textContent='+';
       }
-      if(!final)return;
+      if(!final){
+        if((teacher||ladder) && r.hits.length && r.displayed!==r.hits.length){
+          r.displayed=r.hits.length;
+          const last=r.hits[r.hits.length-1];
+          const hit=result.find(x=>x.delta!==null && Math.abs(x.index*step+x.delta-last)<1e-6);
+          teacher?.heard(hit?.delta??null);
+          feedback.textContent=hit ? locations[hit.index]+' · '+deviation(hit.delta) : 'Zusätzlicher Anschlag';
+        }
+        return;
+      }
       state.textContent=stats.ok+' von '+result.length+' im Takt';
       feedback.replaceChildren();
+      if(ladder && r.hits.length){
+        // Das Mikrofon ist bereits aus. Fremde Änderungen dürfen die
+        // Trefferliste und die Anzeige des aktuellen Tempos nicht verändern.
+        try {
+          const hint=onGrade({result:result.map(item=>({...item})),extra:extra.slice(),exact,bpm});
+          if(active!==dispose || run || !root.isConnected)return;
+          if(typeof hint?.message==='string' && hint.message.trim())add('strong',feedback,hint.message);
+          if(Number.isFinite(hint?.nextBpm) && hint.nextBpm>bpm && hint.nextBpm<=140){
+            nextBpm=hint.nextBpm;
+            action.textContent='Weiter · '+nextBpm+' BPM';
+          }
+        }catch(_){
+          add('p',feedback,'Die nächste Tempostufe konnte nicht bestimmt werden.');
+        }
+      }
       add('strong',feedback,'← '+stats.early+' früh · → '+stats.late+' spät');
       add('p',feedback,'× '+stats.miss+' verpasst · + '+extra.length+' zusätzlich');
+      if(ladder){
+        const times=result.map(x=>x.delta).filter(t=>t!==null).sort((a,b)=>a-b);
+        const n=times.length;
+        if(n){
+          const median=(times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2;
+          add('p',feedback,'Median · '+deviation(median),'bc-sub');
+        }
+      }
       let tip='Stark! Wiederhole den Rhythmus mit lockeren Händen und gleichmässigem Puls.';
       if(!r.hits.length)tip='Kein Anschlag erkannt. Leg das Mikrofon etwa 30 cm vor die Gitarre und tippe kurz und klar.';
       else if(extra.length)tip='Dämpfe nachklingende Saiten. Nutze Kopfhörer oder schalte den Klick aus und versuche es in einem ruhigen Raum.';
@@ -276,6 +437,7 @@
       else if(stats.late>stats.early)tip='Bereite die Hand vor dem Schlag vor. Ein Bluetooth-Kopfhörer kann den Klick verzögern.';
       else if(stats.early)tip='Lass den Fuss gleichmässig mitwippen und probiere es 5 BPM langsamer.';
       add('p',feedback,tip);
+      teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,faster:nextBpm!==null});
       details.hidden=false;detail.replaceChildren();
       add('p',detail,'✓ Im Takt bis ±'+Math.round(exact*1000)+' ms. Die Zeitwerte sind Schätzungen. Mikrofon und Kopfhörer können sie verschieben.','bc-sub');
       const events=result.map(x=>({...x,t:x.index*step}));
@@ -295,12 +457,13 @@
     function stopTracks(stream) {
       if (stream) for (const track of stream.getTracks()) track.stop();
     }
-    function shutdown(r) {
+    function shutdown(r,complete=false) {
       if(run!==r)return;
       run=null;
       cancelAnimationFrame(r.frame);
       clearTimeout(r.timer);
       if(r.track)r.track.removeEventListener('ended',r.lost);
+      recording?.finish(complete);
       stopTracks(r.stream);
       if(r.node){
         if(r.node.port){r.node.port.onmessage=null;r.node.port.close();}
@@ -312,6 +475,7 @@
         r.ctx.onstatechange=null;
         if(r.ctx.state!=='closed')r.ctx.close().catch(()=>{});
       }
+      teacher?.stop();
       meter.hidden=count.hidden=true;
       signal(-10);
       action.textContent='Noch einmal';
@@ -353,14 +517,18 @@
     }
     function paint(r) {
       if(r!==run)return;
-      if(!root.isConnected){close();return;}
+      if(!root.isConnected || (dialog && !dialog.open)){dispose();return;}
       if(document.hidden){pause();return;}
       const time=r.ctx.currentTime-r.start-r.output;
+      if(r.record && time>=-gate-.05 && time<duration){
+        r.record=false;
+        recording.begin(r.stream);
+      }
       const i=time<0?Math.floor(time/beat):Math.floor(time/step);
       if(r.current!==i){
         r.current=i;
         count.hidden=time>=0;
-        signal(i);
+        signal(i);teacher?.tick(i);
         state.textContent=time < -4*beat?'Kurz still halten':time<0?'Einzählen':
           i>=pattern.length?'Auswertung …':'Spielen · '+(bars===2?'Takt '+(1+Math.floor(i/steps))+' · ':'')+r.hits.length+' erkannt';
       }
@@ -372,21 +540,27 @@
         }
       }
       if(time>=duration+r.capture+.12) {
-        shutdown(r);
+        shutdown(r,true);
         grade(r,duration,true);
       }else r.frame=requestAnimationFrame(()=>paint(r));
     }
     async function start() {
-      const r={hits:[],start:Infinity};
+      const continuing=nextBpm!==null;
+      if(continuing){
+        setTempo(nextBpm);
+        nextBpm=null;
+      }
+      teacher?.prepare();
+      const r={hits:[],start:Infinity,record:recording?.arm()};
       run=r;
       const alive=()=>r===run && root.isConnected && !document.hidden;
       for(const {mark} of cells)mark.hidden=true;
       details.hidden=true;details.open=false;
-      state.textContent='Mikrofon freigeben';
+      state.textContent=continuing?'Mikrofon starten':'Mikrofon freigeben';
       action.classList.add('bc-stop');
       action.textContent='Stoppen';
       toggle.disabled=true;
-      feedback.textContent='Erlaube den Zugriff im Browser. Danach zählen vier Schläge ein.';
+      feedback.textContent=continuing?'Vier Schläge zählen das neue Tempo ein.':'Erlaube den Zugriff im Browser. Danach zählen vier Schläge ein.';
       try {
         const Audio=window.AudioContext||window.webkitAudioContext;
         if(!Audio||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error('unsupported');
@@ -428,6 +602,7 @@
         r.output=enabled?Math.min(.20,Math.max(0,(ctx.baseLatency||0)+(ctx.outputLatency||0))):0;
         r.start=ctx.currentTime+.45+4*beat;
         metronome(r);
+        teacher?.follow({start:r.start,interval:step,now:()=>ctx.currentTime-r.output});
         ctx.onstatechange=()=>{
           if(run===r && ctx.state!=='running')cancel(r,'Audio unterbrochen. Starte erneut, wenn dein Gerät bereit ist.');
         };
@@ -437,7 +612,11 @@
         paint(r);
       }catch(e){cancel(r,explain(e));}
     }
-    function pause(){if(run)cancel(run,'Unterbrochen. Für einen neuen Durchlauf erneut starten.');}
+    function pause(){
+      if(run)cancel(run,'Unterbrochen. Für einen neuen Durchlauf erneut starten.');
+      teacher?.stop();recording?.pause();
+    }
+    function pagehide(){pause();recording?.discard();}
     function visibility(){if(document.hidden)pause();}
     const dialog=container.closest('dialog');
     const observer=new MutationObserver(()=>{if(!container.contains(root))dispose();});
@@ -446,16 +625,17 @@
       active=null;
       observer.disconnect();
       document.removeEventListener('visibilitychange',visibility);
-      window.removeEventListener('pagehide',pause);
+      window.removeEventListener('pagehide',pagehide);
       if(dialog)dialog.removeEventListener('close',dispose);
       if(run)shutdown(run);
+      teacher?.dispose();recording?.discard();
       action.onclick=toggle.onclick=null;
       root.remove();
     }
     active=dispose;
     observer.observe(container,{childList:true});
     document.addEventListener('visibilitychange',visibility);
-    window.addEventListener('pagehide',pause);
+    window.addEventListener('pagehide',pagehide);
     if(dialog)dialog.addEventListener('close',dispose);
     action.onclick=()=>{if(run)cancel(run,'Der Durchlauf wurde gestoppt.');else start();};
   }

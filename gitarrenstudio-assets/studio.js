@@ -9,18 +9,18 @@
   const specialTitles=['Snare','Snap','Groove','Funk'];
   let lastAZ=0;
   let songBuffer=null, importNumber=0;
-  let perc=false,KURS=window.KURS,levels=guitarLevels,key,data,saved=true;
-  let speechLoading=false;
+  let pro=false,perc=false,KURS=window.KURS,levels=guitarLevels,key,data,saved=true;
+  const speechLoading=new Set();
   function loadSpeech(){
-    if(!perc||window.PERCSTIMME||speechLoading)return;
-    const url=$('percSource')?.dataset.file;
-    if(!url)return;
-    speechLoading=true;
+    if(!perc||(pro?window.Meisterstimme:window.PERCSTIMME))return;
+    const url=$(pro?'profiSource':'percSource')?.dataset.file;
+    if(!url||speechLoading.has(url))return;
+    speechLoading.add(url);
     const file=document.createElement('script');
     file.src=url;
-    file.onload=()=>{speechLoading=false;assets()};
+    file.onload=()=>{speechLoading.delete(url);assets()};
     file.onerror=()=>{
-      speechLoading=false;file.remove();
+      speechLoading.delete(url);file.remove();
       if(perc)$('status').textContent='Stimme nicht geladen. Öffne den Kurs erneut.';
     };
     document.head.appendChild(file);
@@ -35,11 +35,14 @@
   }
   const finger={E:'Mittelfinger auf A und Ringfinger auf D, beide im zweiten Bund. Spiele hier nur Saite 4 bis 1.',A:'Zeigefinger auf H im ersten Bund. Mittel- und Ringfinger auf D und G im zweiten Bund. Spiele ab der A-Saite.',D:'Zeigefinger auf G und Mittelfinger auf hohe e im zweiten Bund. Ringfinger auf H im dritten Bund. Spiele ab D.'};
   function useCourse(percussion){
-    perc=percussion;
-    levels=perc?[...guitarLevels.slice(0,4),'Snap & Snare']:guitarLevels;
-    KURS=perc?window.PERCUSSION:window.KURS;
-    key=perc?'aban.percussion.v1':'aban.gitarrenstudio.v1';
+    pro=percussion==='pro';
+    perc=!!percussion;
+    document.body.classList.toggle('profi',pro);
+    levels=pro?['Groove & Timing','Bühnenreife']:perc?[...guitarLevels.slice(0,4),'Snap & Snare']:guitarLevels;
+    KURS=pro?window.MEISTER:perc?window.PERCUSSION:window.KURS;
+    key=pro?'aban.profi.v1':perc?'aban.percussion.v1':'aban.gitarrenstudio.v1';
     data={nr:0,done:[],tempo:{},best:{},click:true,loop:false};
+    if(pro)Object.assign(data,{range:{},pulse:'all',tests:{},highs:{}});
     saved=true;
     try{
       const previous=JSON.parse(localStorage.getItem(key));
@@ -50,24 +53,40 @@
         for(const field of ['tempo','best']){
           if(previous[field]&&typeof previous[field]==='object')data[field]=previous[field];
         }
+        if(pro){
+          for(const field of ['range','tests','highs']){
+            const v=previous[field];
+            if(v&&typeof v==='object'&&!Array.isArray(v))data[field]=v;
+          }
+          if(['back','gap'].includes(previous.pulse))data.pulse=previous.pulse;
+        }
         data.click=previous.click!==false;data.loop=previous.loop===true;
         if(perc)data.drumClick=previous.drumClick===true;
       }
     }catch(_){saved=false}
     document.body.classList.toggle('percussion',perc);
     $('guitarPath').setAttribute('aria-pressed',String(!perc));
-    $('percPath').setAttribute('aria-pressed',String(perc));
+    $('percPath').setAttribute('aria-pressed',String(perc&&!pro));
+    $('proPath').setAttribute('aria-pressed',String(pro));
+    $('proStrip').hidden=$('proRoster').hidden=$('downloadPro').hidden=$('proCoach').hidden=!pro;
+    $('perLive').hidden=pro;
     $('percLevels').hidden=$('beatTools').hidden=$('downloadPerc').hidden=$('slowBeat').hidden=document.querySelector('[data-mode=echo]').hidden=!perc;
-    $('courseTitle').textContent=perc?'Percussion A–Z':'Dein Kurs';
+    $('downloadPerc').hidden=!perc||pro;
+    $('courseTitle').textContent=pro?'Profi-Studio':perc?'Percussion A–Z':'Dein Kurs';
     loadSpeech();
   }
   function route(){
+    const profi=/^#profi(?:-([1-8]))?$/i.exec(location.hash);
+    if(profi)return {perc:'pro',id:profi[1]?Number(profi[1])-1:null};
     const extra=window.PERCUSSION.findIndex(row=>row.slug&&location.hash.toLowerCase()==='#'+row.slug);
     if(extra>=0)return {perc:true,id:extra};
     const match=/^#percussion(?:-([a-z]))?$/i.exec(location.hash);
     if(match)return {perc:true,id:match[1]?match[1].toUpperCase().charCodeAt(0)-65:null};
     let last=false;
-    try{last=!location.hash&&localStorage.getItem('aban.studio.path')==='perc'}catch(_){}
+    try{
+      const recent=localStorage.getItem('aban.studio.path');
+      if(!location.hash)last=recent==='pro'?'pro':recent==='perc';
+    }catch(_){}
     return {perc:last,id:null};
   }
   const initial=route();
@@ -75,12 +94,12 @@
   let nr=data.nr,l=KURS[nr],bpm,mode='demo',bar='ab',tabs=false,section=l.level;
   let action='',pattern='',cells=[],clock=null,notes=[],extras=0,hits=0,serial=0;
   const nr2=i=>String(i).padStart(2,'0');
-  const lessonName=()=>levels[l.level]+'   /   Lektion '+(perc?letter(nr):nr2(nr+1));
+  const lessonName=()=>levels[l.level]+'   /   Lektion '+(perc&&!pro?letter(nr):nr2(nr+1));
   const sidebar=$('sidebar'),lib=$('library'),pop=$('pop');
   function store(){
     data.nr=nr;
-    if(perc)data.lastAZ=lastAZ;
-    try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('aban.studio.path',perc?'perc':'guitar')}catch(_){saved=false}
+    if(perc&&!pro)data.lastAZ=lastAZ;
+    try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('aban.studio.path',pro?'pro':perc?'perc':'guitar')}catch(_){saved=false}
     $('save').textContent=saved?'Fortschritt auf diesem Gerät gespeichert.':'Der Fortschritt gilt nur für diese Sitzung.';
   }
   function chapters(){
@@ -92,7 +111,7 @@
       const items=ids.map(id=>{
         const result=Number(data.best[id]);
         const tick=perc&&data.done.includes(id)?'✓ ':'';
-        const mark=perc?letter(id):data.done.includes(id)?icon('check'):id===nr?icon('wave'):nr2(id+1);
+        const mark=pro?nr2(id+1):perc?letter(id):data.done.includes(id)?icon('check'):id===nr?icon('wave'):nr2(id+1);
         return '<button data-lesson="'+id+'" aria-current="'+(id===nr)+'"><span class="id">'+mark+'</span><strong>'+tick+KURS[id].title+'</strong><small>'+(result>=0&&result<=100?result+' %':KURS[id].bpm+' BPM')+'</small></button>';
       }).join('');
       return '<div class="chapter"><button data-level="'+i+'" aria-expanded="'+(i===section)+'"><span class="level">'+stage+'</span>'+name+'<em>'+ids.length+'</em>'+icon('down')+'</button><div class="group" '+(section===i?'':'hidden')+'>'+items+'</div></div>';
@@ -103,6 +122,7 @@
   const slowTempo=()=>Math.max(30,Math.round(l.bpm/2));
   const maxTempo=()=>l.solo?108:140;
   function clip(tip=false){
+    if(pro)return 162+4*nr+(tip?2:0);
     if(l.slug==='drumming')return tip?142:141;
     if(perc&&l.slug)return (tip?137:133)+nr-26;
     if(perc)return (tip?107:81)+nr;
@@ -112,12 +132,17 @@
   const clickOn=()=>l.slug==='drumming'?!!data.drumClick:data.click;
   function controls(){
     const testing=mode==='test';
+    if(pro&&l?.target&&bpm)Profi.refresh(data,nr,bar,l,bpm);
+    const step=pro?4:5;
+    $('minus').setAttribute('aria-label',step+' BPM langsamer');
+    $('plus').setAttribute('aria-label',step+' BPM schneller');
+    $('testLabel').textContent=action==='check'?'Stopp':'Tasten-Test';
     $('mixPlay').textContent=action==='song'?'Song stoppen':'Mit Song spielen';
     all('[data-bpm]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.bpm===bpm)));
     if(perc){
       const slow=bpm===slowTempo();
       const toggle=$('slowBeat');
-      const label=slow?'Zieltempo mit '+l.bpm+' BPM':'Langsam üben mit '+slowTempo()+' BPM';
+      const label=slow?'Starttempo mit '+l.bpm+' BPM':'Langsam üben mit '+slowTempo()+' BPM';
       toggle.textContent=slow?'1×':l.bpm>=60?'½×':'30';
       toggle.title=label;
       toggle.setAttribute('aria-label',label);
@@ -148,7 +173,7 @@
     $('score').className=[steps>8?'dense':'',steps===12?'triplets':'',tabs?'tabview':''].join(' ');
     $('score').innerHTML=keys.map(k=>'<div class="bar" style="--slots:'+steps+'" aria-label="Takt '+(k==='a'?1:2)+'">'+
       Array.from(l[k],(c,j)=>{
-        const count=steps===12?['','tri','o'][j%3]:steps===16?['','e','&','a'][j%4]:j%2?'&':'';
+        const count=steps===12?(pro?['','te','le']:['','tri','o'])[j%3]:steps===16?['','e','&','a'][j%4]:j%2?'&':'';
         const notes=Array.from(tab[c]||'      ',f=>'<i>'+(f!==' '?'<em>'+f+'</em>':'')+'</i>').join('');
         return '<div class="cell" data-note="'+c+'"><span>'+(count||1+Math.floor(4*j/steps))+'</span><b>'+sign(c)+'</b><div class="tab">'+notes+'</div></div>';
       }).join('')+'</div>').join('');
@@ -177,30 +202,35 @@
     const tip=$('testHint');
     tip.hidden=mode!=='test';
     $('echoInfo').hidden=mode!=='echo';
-    tip.textContent='Drück auf Play. Nach vier Klicks tippst du die farbigen Tasten im Takt. Der Test misst deine Fingertipps, nicht deine Gitarre.';
+    tip.textContent=pro?'Nach vier Klicks tippst du die passenden Tasten. Spiele jeden Schlag genau im Takt.':'Drück auf Play. Nach vier Klicks tippst du die farbigen Tasten im Takt. Der Test misst deine Fingertipps, nicht deine Gitarre.';
     $('result').hidden=true;
     $('status').textContent=(l.slug==='drumming'?'Viertel':steps===8?'Achtel':steps===12?'Triolen':'Sechzehntel')+' · 4/4';
     all('.spot').forEach(btn=>{
       if(btn.classList.contains('e')){
         btn.hidden=!chord||!!l.solo;
-        btn.dataset.pad=chord||'E';
-        btn.textContent=sign(chord||'E');
+        setChord(btn,chord||'E');
       }else btn.hidden=!noteKeys.includes(btn.dataset.pad)||
         (noteKeys.includes('N')&&['T','g'].includes(btn.dataset.pad));
     });
     controls();
   }
+  const tempoKey=()=>pro?nr+'-'+bar:nr;
+  function restoreTempo(){
+    const speed=data.tempo[tempoKey()];
+    bpm=Number.isInteger(speed)&&speed>=30&&speed<=maxTempo()?speed:l.bpm;
+  }
   function load(id){
     if(!KURS[id])return;
     if(l.slug==='drumming'&&KURS[id].slug!=='drumming')resetSong();
     stop();Unterricht.cancel(true);Handbild.closeView();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=!!l.solo;
-    const speed=data.tempo[id];
-    bpm=Number.isInteger(speed)&&speed>=30&&speed<=maxTempo()?speed:l.bpm;
+    if(pro&&['a','b','ab'].includes(data.range[id]))bar=data.range[id];
+    restoreTempo();
     $('soloLive').hidden=!l.solo;
+    $('liveClass').hidden=!!l.solo;
     if(perc&&!l.slug)lastAZ=nr;
     $('percLevels').hidden=!perc||!!l.slug;
-    $('snapLevels').hidden=!l.slug;
-    $('compare').hidden=!l.slug||l.slug==='drumming';
+    $('snapLevels').hidden=pro||!l.slug;
+    $('compare').hidden=pro||!l.slug||l.slug==='drumming';
     $('drumming').hidden=l.slug!=='drumming';
     all('[data-extra]').forEach(btn=>btn.setAttribute('aria-pressed',String(nr===Number(btn.dataset.extra))));
     all('[data-start]').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(perc&&l.level===i)));
@@ -230,14 +260,21 @@
     try{history.replaceState(null,'',hash)}catch(_){}
   }
   function switchTo(percussion,id=null){
-    if(pop.open)pop.close();
+    if(pop.open){window.Beatcheck?.close();pop.close()}
     if(lib.open)lib.close();
     stop();useCourse(percussion);
     select(id??data.nr);
     if(!percussion)address('#gitarre');
   }
   $('guitarPath').onclick=()=>perc?switchTo(false):showCourse();
-  $('percPath').onclick=()=>{if(!perc)switchTo(true);else{loadSpeech();showCourse()}};
+  $('proPath').onclick=()=>{if(!pro)switchTo('pro');else{loadSpeech();showCourse()}};
+  for(const [i,lesson] of window.MEISTER.entries()){
+    const btn=document.createElement('button');
+    btn.dataset.pro=i;btn.textContent=nr2(i+1);btn.title=lesson.title;
+    btn.onclick=()=>select(i);
+    $('proRoster').append(btn);
+  }
+  $('percPath').onclick=()=>{if(!perc||pro)switchTo(true);else{loadSpeech();showCourse()}};
   $('backPerc').onclick=()=>select(lastAZ);
   all('[data-extra]').forEach(btn=>btn.onclick=()=>select(Number(btn.dataset.extra)));
   all('[data-start]').forEach(btn=>btn.onclick=()=>select(Number(btn.dataset.start)));
@@ -266,7 +303,9 @@
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
   function stop(){
-    ++serial;Unterricht.cancel();Handbild.stop();Sound.stop();action='';clock=null;
+    ++serial;Unterricht.cancel();Handbild.stop();Sound.stop();
+    if(action==='teach'&&pattern)Handbild.reset(pattern,bpm,l.a.length);
+    action='';clock=null;
     cells.forEach(x=>x.classList.remove('on'));controls();
     $('status').textContent='Bereit';
     cue(null);
@@ -276,8 +315,14 @@
   function fail(){
     stop();$('status').textContent='Ton nicht verfügbar. Bitte erneut versuchen.';
   }
+  function setChord(btn,k){
+    btn.dataset.pad=k;
+    btn.textContent=sign(k);
+    btn.setAttribute('aria-label',names[k]+' anhören');
+  }
   function light(k){
     const btn=document.querySelector('.spot.'+({K:'k',T:'t',g:'g',S:'s',N:'n',X:'x'})[k])||document.querySelector('.spot.e');
+    if(btn&&!btn.hidden&&tab[k])setChord(btn,k);
     if(btn&&!btn.hidden){btn.classList.remove('hit');void btn.offsetWidth;btn.classList.add('hit')}
   }
   function tap(k){
@@ -293,7 +338,49 @@
     if(hit){hit.hit=true;hit.error=t-hit.t;hits++}else extras++;
     $('status').textContent=hits+' / '+notes.length+' Treffer';
   }
+  function applyPro(method,measurement){
+    const result=Profi.judge(data,nr,bar,method,l,measurement);
+    bpm=result.nextBpm;data.tempo[tempoKey()]=bpm;
+    if(bar==='ab'){
+      if(method==='pad')data.best[nr]=Math.max(Number(data.best[nr])||0,result.score);
+      if(result.pair&&!data.done.includes(nr))data.done.push(nr);
+    }
+    store();complete();chapters();controls();
+    return result;
+  }
+  function proGrade(){
+    const exact=Math.min(.055,.26*(240/bpm/l.a.length));
+    const result=notes.map(({index,error})=>({index,delta:error??null,
+      kind:error==null?'miss':error< -exact?'early':error>exact?'late':'ok'}));
+    const outcome=applyPro('pad',{result,extra:{length:extras},bpm,exact});
+    const box=$('result');
+    box.hidden=false;
+    box.innerHTML='<strong></strong><p></p><div class="proFeedback"></div><div class="proAction"><button id="again" class="prime"></button><button class="text" id="isolate">Takt einzeln üben</button></div>';
+    box.querySelector('strong').textContent=outcome.score+' % · '+outcome.correct+' von '+outcome.total+' genau';
+    box.querySelector('p').textContent=outcome.message;
+    const trace=box.querySelector('.proFeedback');
+    for(const r of result){
+      const b=document.createElement('span');
+      b.className=r.kind;
+      const ms=Math.round(1000*r.delta);
+      b.textContent=sign(pattern[r.index])+' '+(r.delta===null?'×':(ms>0?'+':'')+ms);
+      b.title=r.delta===null?'Verpasst':'Abweichung in Millisekunden';
+      trace.append(b);
+    }
+    const caption=document.createElement('small');
+    caption.textContent='Millisekunden je Schlag · − früh, + spät, × verpasst · '+extras+' zusätzlich';
+    trace.after(caption);
+    $('again').textContent='Weiter · '+bpm+' BPM';
+    $('again').onclick=()=>start();
+    $('isolate').hidden=!outcome.weak||bar!=='ab';
+    $('isolate').textContent=outcome.weak==='b'?'Takt 2 üben':'Takt 1 üben';
+    $('isolate').onclick=()=>{changeBar(outcome.weak);mode='echo';rhythm();start()};
+    box.scrollIntoView({block:'nearest'});
+    if(outcome.score===100)comment(1);
+    else if(outcome.median!==null&&Math.abs(outcome.median)>exact*1000)comment(outcome.median<0?2:3);
+  }
   function grade(){
+    if(pro){proGrade();return}
     const total=notes.length;
     const sc=Math.round(100*hits/Math.max(1,total+extras));
     const avg=hits?Math.round(1000*notes.reduce((v,n)=>v+(n.error||0),0)/hits):0;
@@ -337,15 +424,15 @@
     const id=serial,practice=mode==='test'&&!demo;
     const echo=mode==='echo'&&!demo;
     const sequence=echo?pattern+'.'.repeat(pattern.length):pattern;
-    const rounds=practice?2:(song||(!demo&&data.loop))?Infinity:1;
+    const rounds=practice?(pro?1:2):(song||(!demo&&data.loop))?Infinity:1;
     action=practice?'check':song?'song':'beat';
     $('status').textContent=practice?'Vier Klicks …':'Hör zu …';
     $('result').hidden=true;
     hits=extras=0;notes=[];controls();
-    if(practice)document.querySelector('.sheet').scrollIntoView({block:'start',behavior:'instant'});
+    if(practice||(pro&&echo))document.querySelector('.sheet').scrollIntoView({block:'start',behavior:'instant'});
     try{
       if(!practice)Handbild.prepare(false,!!l.slug,demo);
-      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,metronome:clickOn(),practice,song,
+      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,metronome:clickOn(),pulse:pro?data.pulse:'all',practice,song,
         onReady(t){
           if(!practice){
             cells[0]?.classList.add('on');
@@ -355,7 +442,7 @@
             clock=t;
             for(let i=0;i<rounds*pattern.length;i++){
               const c=pattern[i%pattern.length];
-              if(c!=='.')notes.push({c,t:t.start+i*t.interval});
+              if(c!=='.')notes.push({c,t:t.start+i*t.interval,index:i});
             }
           }
         },
@@ -368,7 +455,7 @@
           cells.forEach((x,j)=>x.classList.toggle('on',j===i));
           if(!answer&&pattern[i]!=='.')light(pattern[i]);
           if(l.solo&&!practice&&SAITE[pattern[i]])$('status').textContent=names[pattern[i]];
-          else if(!practice||i===0)$('status').textContent=practice?'Runde '+(r+1)+' / 2':(bar==='b'||i>=l.a.length?'Takt 2':'Takt 1')+' · '+(1+Math.floor((i%l.a.length)*4/l.a.length));
+          else if(!practice||i===0)$('status').textContent=practice?(pro?'Tasten-Test':'Runde '+(r+1)+' / 2'):(bar==='b'||i>=l.a.length?'Takt 2':'Takt 1')+' · '+(1+Math.floor((i%l.a.length)*4/l.a.length));
         },
         onDone(){
           if(id!==serial)return;
@@ -382,12 +469,12 @@
   }
   function speed(delta){
     const go=action==='beat';
-    stop();bpm=delta?Math.max(30,Math.min(maxTempo(),bpm+delta)):l.bpm;data.tempo[nr]=bpm;store();controls();
+    stop();bpm=delta?Math.max(30,Math.min(maxTempo(),bpm+delta)):l.bpm;data.tempo[tempoKey()]=bpm;store();controls();
     if(go)start();
   }
   $('slowBeat').onclick=()=>speed(bpm===slowTempo()?0:slowTempo()-bpm);
   all('[data-bpm]').forEach(b=>b.onclick=()=>{if(bpm!==+b.dataset.bpm)speed(+b.dataset.bpm-bpm)});
-  $('minus').onclick=()=>speed(-5);$('plus').onclick=()=>speed(5);$('tempo').onclick=()=>speed(0);
+  $('minus').onclick=()=>speed(pro?-4:-5);$('plus').onclick=()=>speed(pro?4:5);$('tempo').onclick=()=>speed(0);
   $('repeat').onclick=()=>{data.loop=!data.loop;store();controls();if(action==='beat')start()};
   $('click').onclick=()=>{data[l.slug==='drumming'?'drumClick':'click']=!clickOn();Sound.clicks(clickOn());store();controls()};
   $('listen').onclick=()=>action?stop():start();
@@ -454,9 +541,25 @@
   all('[data-mode]').forEach(btn=>btn.onclick=()=>{
     stop();mode=btn.dataset.mode;rhythm();
   });
-  all('[data-bar]').forEach(btn=>btn.onclick=()=>{
-    stop();bar=btn.dataset.bar;rhythm();
+  function changeBar(next){
+    stop();bar=next;
+    if(pro){data.range[nr]=bar;restoreTempo();store();Unterricht.cancel(true)}
+    rhythm();
+  }
+  all('[data-bar]').forEach(btn=>btn.onclick=()=>changeBar(btn.dataset.bar));
+  all('[data-pulse]').forEach(btn=>btn.onclick=()=>{
+    if(!pro)return;
+    const playing=action==='beat';
+    stop();data.click=true;data.pulse=btn.dataset.pulse;store();controls();
+    if(playing)start();
   });
+  $('proTest').onclick=()=>{
+    if(!pro)return;
+    if(action==='check'){stop();return}
+    stop();mode='test';tabs=false;rhythm();start();
+  };
+  $('proStats').onclick=()=>{if(pro){modal('Mein Verlauf');Profi.stats($('body'),data,nr,bar,l)}};
+  $('proMic').onclick=()=>{if(pro)$('perLive').click()};
   const padTarget=e=>e.target.closest('button[data-pad]');
   const stage=document.querySelector('.stage');
   stage.addEventListener('pointerdown',e=>{const b=padTarget(e);if(b&&e.button===0)tap(b.dataset.pad)});
@@ -485,7 +588,7 @@
     stop();
     const parts=Unterricht.plan(l,pattern,clip(),clip(true),$('extra').hidden?'':$('extraText').textContent);
     action='teach';controls();
-    Unterricht.start({parts,bpm,steps:l.a.length,light,sign,close:perc,
+    Unterricht.start({parts,bpm,steps:l.a.length,light,sign,close:perc,pro,second:l.b,
       fail,end:()=>{stop();$('status').textContent='Unterricht beendet'}});
   };
   $('selectVoice').onclick=()=>{
@@ -497,6 +600,12 @@
   }
   function voiceAssets(){
     $('view').disabled=!(window.Nah&&window.Links&&window.Rechts);
+    if(pro){
+      $('voice').disabled=!Unterricht.clip(clip());
+      $('tipListen').disabled=!Unterricht.clip(clip(true));
+      $('extra').hidden=false;$('extraText').textContent=l.tip;
+      return;
+    }
     if(l.slug){
       const drumming=l.slug==='drumming';
       const recordings=drumming?window.DRUMMINGSTIMME:window.SNAPSTIMME;
@@ -519,13 +628,19 @@
   };
   document.addEventListener('DOMContentLoaded',()=>{loadSpeech();assets()});
   $('tune').onclick=$('ear').onclick=ear;
-  $('perLive').onclick=()=>{
+  $('liveClass').onclick=$('perLive').onclick=()=>{
     modal('Live-Timing');
+    pop.scrollTop=0;
     if(!window.Beatcheck){
       $('body').textContent='Der Timing-Check ist noch nicht geladen. Nutze bis dahin den Takt-Test mit den Tasten.';
       return;
     }
-    Beatcheck.open($('body'),{pattern,bpm,steps:l.a.length,title:letter(nr)+' · '+l.title,click:clickOn()});
+    const lesson=l, selected=bar;
+    const onGrade=pro?measurement=>{
+      if(!pro||l!==lesson||bar!==selected||!pop.open)return null;
+      return applyPro('mic',measurement);
+    }:null;
+    Beatcheck.open($('body'),{pattern,bpm,steps:l.a.length,title:(pro?nr2(nr+1):letter(nr))+' · '+l.title,click:clickOn(),onGrade,coach:window.Livelehrer});
   };
   const gestures=[
     ['K','Kick','Tief und kurz','Tippe mit dem weichen Handballen neben dem Steg auf die Decke. Löse die Hand gleich wieder. Bleibt der Bass aus, verändere die Stelle um einen Fingerbreit.',0],
@@ -571,7 +686,7 @@
       Sound.pad(btn.dataset.sound).catch(()=>{$('modalTitle').textContent='Ton nicht verfügbar'});
     });
     all('[data-jump]').forEach(btn=>btn.onclick=()=>{
-      pop.close();select(Number(btn.dataset.jump));
+      pop.close();if(pro)switchTo(true,Number(btn.dataset.jump));else select(Number(btn.dataset.jump));
     });
   };
   function diagrams(c){
@@ -593,7 +708,7 @@
   };
   $('info').onclick=()=>{
     modal('Quellen & Datenschutz');
-    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck, das Live-Üben unter Noten und der Timing-Check brauchen deine Zustimmung zum Mikrofon. Der Timing-Check erkennt den Zeitpunkt hörbarer Anschläge und speichert keinen Ton. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche synthetische Lehrerstimme mit Piper und Sherpa-ONNX, Sprachdatensatz von Thorsten-Voice (CC0). KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
+    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck, das Live-Üben unter Noten und der Timing-Check brauchen deine Zustimmung zum Mikrofon. Der Timing-Check misst den Zeitpunkt hörbarer Anschläge. Im Profi-Studio kannst du auf Wunsch einen Versuch aufnehmen, anhören und herunterladen. Nur dein lokaler Verlauf mit Ergebnissen bleibt gespeichert. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche synthetische Lehrerstimme mit Piper und Sherpa-ONNX, Sprachdatensatz von Thorsten-Voice (CC0). KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   window.addEventListener('pagehide',()=>{if(pop.open)pop.close();stop()});
