@@ -1,4 +1,4 @@
-# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-12-18 17:47 UTC
+# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-12-20 20:23 UTC
 
 Aktiv mit Tag: 527 · verdient (Weihnachtswort im Titel): 454 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 73
 
