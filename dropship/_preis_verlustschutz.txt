@@ -430419,3 +430419,7 @@
 68583229391239	heben	41.90	46.90	37.24	2026-12-17	zweifarbige-yogamatte-aus-tpe-133e1e
 68583229424007	heben	41.90	46.90	37.24	2026-12-17	zweifarbige-yogamatte-aus-tpe-133e1e
 68583229456775	heben	41.90	46.90	37.24	2026-12-17	zweifarbige-yogamatte-aus-tpe-133e1e
+68550385664391	heben	26.90	27.90	21.56	2026-12-20	silikonreinigungsgerat-mit-vibration-dacf6b
+68609606877575	heben	26.90	27.90	21.56	2026-12-20	silikonreinigungsgerat-mit-vibration-dacf6b
+68609606910343	heben	26.90	27.90	21.56	2026-12-20	silikonreinigungsgerat-mit-vibration-dacf6b
+68609606943111	heben	26.90	27.90	21.56	2026-12-20	silikonreinigungsgerat-mit-vibration-dacf6b
