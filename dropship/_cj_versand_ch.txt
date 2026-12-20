@@ -3568,3 +3568,7 @@ gid://shopify/Product/16815741436295	ok	Titanium Stahlarmband mit Kupfer und Mag
 gid://shopify/Product/16815836299655	ok	LED-Kosmetikspiegel mit Metallrahmen
 gid://shopify/Product/15525144166785	ok	Smartwatch mit 1.6 Zoll HD-Bildschirm und Bluetooth
 gid://shopify/Product/16732213019015	ok	5K Unterwasser-WiFi-Kamera mit Touchscreen
+gid://shopify/Product/16817464738183	ok	Leuchtendes Hundegeschirr mit Akku
+gid://shopify/Product/16817216749959	ok	Brettspiel: Holzmagnetisches 3-in-1 Schach-Set
+gid://shopify/Product/16816769696135	ok	Magnetischer Stift für iPad 2018+
+gid://shopify/Product/16817355686279	ok	Retro-Backpack aus PU mit Öl- und Wachsfinish
