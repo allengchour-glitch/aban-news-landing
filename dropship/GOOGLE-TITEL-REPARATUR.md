@@ -16,17 +16,22 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-19T09:49:49Z — SCHARF
+## Letzter Lauf 2026-12-20T12:52:16Z — SCHARF
 
-Gescannt 66066 aktive von 66026 (EXACT); Wächter-Stand 1 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 111x gewartet, 531 s gesamt.
+Gescannt 66651 aktive von 66637 (EXACT); Wächter-Stand 2 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 0x gewartet, 0 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
+| aluminium-tabakmuhle-4-teilig-50-mm-820672 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör; Kategorie → hg-19; −heimwerken,werkzeug | ok |
 | resin-figur-trump-635584 | — | ⚠️ PERSON: Name steht nicht vor einem Wort — von Hand prüfen | nur Notiz |
+| vierteilige-krautermuhle-aus-aluminium-b71571 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19 | ok |
+| aschenbecher-mit-deckel-aus-zinklegierung-667648 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19-1 | ok |
+| stoneware-gilt-keramik-aschenbecher-mit-deckel-007424 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19-1 | ok |
+| elektrischer-grinder-zubehor-set-150-stuck-386656 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19 | ok |
 
 ## Ledger gesamt
 
-65 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
+70 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
 
 Geschriebene Titel (rückgelesen):
 
@@ -65,14 +70,17 @@ Geschriebene Titel (rückgelesen):
 Typ-/Tag-Korrekturen (rückgelesen):
 
 - akazien-pfeffer-und-salzmuhle-2er-set-mit-stan-570048: tags_dazu google-policy-flag,google-policy-waffen
+- aluminium-tabakmuhle-4-teilig-50-mm-820672: typ Raucherzubehör
 - arabische-shisha-mit-doppelrohr-580d31: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - aschenbecher-mit-deckel-602700: typ Raucherzubehör; tags_dazu smoke-zubehoer
+- aschenbecher-mit-deckel-aus-zinklegierung-667648: typ Raucherzubehör
 - aschenbecher-mit-seelowen-design-d8aedf: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - auberginen-zigarrenanzunder-mit-doppelflamme-947328: typ Raucherzubehör; tags_dazu smoke-zubehoer
 - baustein-luxuslimousine-auf-raedern-334528: typ Spielzeug
 - biden-herren-quarzuhr-hohl-leger-052544: typ Uhren; tags_dazu uhren
 - binokulares-infrarot-nachtsichtgerat-mit-foto-623600: tags_dazu google-policy-flag,google-policy-waffen
 - bluetooth-pedometer-uhr-a6a3f1: tags_dazu google-policy-flag,google-policy-waffen
+- elektrischer-grinder-zubehor-set-150-stuck-386656: typ Raucherzubehör
 - elektrisches-shisha-kohlegestell-555456: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - elektronischer-auto-aschenbecher-mit-ladefunkt-629500: typ Raucherzubehör; tags_dazu smoke-zubehoer
 - elektronisches-zigarren-hygrometer-619800: typ Raucherzubehör; tags_dazu smoke-zubehoer
@@ -96,10 +104,12 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - shisha-aus-aluminiumlegierung-mit-kupfernen-de-629700: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - smarter-aschenbecher-mit-luftreiniger-fur-auto-042304: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - spiral-pipe-atomizer-fur-trockene-krauter-467392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
+- stoneware-gilt-keramik-aschenbecher-mit-deckel-007424: typ Raucherzubehör
 - strandtuch-kleid-new-style-f6bb03: typ Pool & Strand
 - tabakpfeife-mit-windschutzfunktion-013568: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - taktisches-outdoor-stativ-faltbar-ausziehbar-519234: tags_dazu google-policy-flag,google-policy-waffen
 - tiger-aschenbecher-e2d400: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
+- vierteilige-krautermuhle-aus-aluminium-b71571: typ Raucherzubehör
 - zigarrenschneider-011392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zigarrenschneider-gezackt-und-doppelklingig-769728: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zisha-keramik-gongfu-teetasse-tenmoku-glasur-638100: typ Küche & Bar

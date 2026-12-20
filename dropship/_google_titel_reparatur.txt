@@ -501,3 +501,14 @@
 2026-12-11T14:40:37Z	NACHMESSUNG	gid://shopify/Product/16776625160583	shisha-aus-aluminiumlegierung-mit-kupfernen-de-629700	-	google		keine Google-Meldung	ok
 2026-12-11T14:40:38Z	NACHMESSUNG	gid://shopify/Product/16776832156039	aschenbecher-mit-seelowen-design-d8aedf	-	google		keine Google-Meldung	ok
 2026-12-11T14:40:38Z	NACHMESSUNG	gid://shopify/Product/16778180559239	lion-lighter-mit-aufblasbarem-aschenbecher-7d9b69	-	google		keine Google-Meldung	ok
+2026-12-20T12:52:12Z	SCHREIB	gid://shopify/Product/16767323013511	aluminium-tabakmuhle-4-teilig-50-mm-820672	RAUCH	typ	Werkzeug & Heimwerken	Raucherzubehör	ok
+2026-12-20T12:52:12Z	SCHREIB	gid://shopify/Product/16767323013511	aluminium-tabakmuhle-4-teilig-50-mm-820672	RAUCH	kategorie	gid://shopify/TaxonomyCategory/ha-15	gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-20T12:52:12Z	SCHREIB	gid://shopify/Product/16767323013511	aluminium-tabakmuhle-4-teilig-50-mm-820672	RAUCH	tags_weg	heimwerken,werkzeug		ok
+2026-12-20T12:52:13Z	SCHREIB	gid://shopify/Product/16815760441735	vierteilige-krautermuhle-aus-aluminium-b71571	RAUCH	typ	Büro & Home Office	Raucherzubehör	ok
+2026-12-20T12:52:13Z	SCHREIB	gid://shopify/Product/16815760441735	vierteilige-krautermuhle-aus-aluminium-b71571	RAUCH	kategorie	gid://shopify/TaxonomyCategory/hg-11	gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-20T12:52:14Z	SCHREIB	gid://shopify/Product/16815841411463	aschenbecher-mit-deckel-aus-zinklegierung-667648	RAUCH	typ	Büro & Home Office	Raucherzubehör	ok
+2026-12-20T12:52:14Z	SCHREIB	gid://shopify/Product/16815841411463	aschenbecher-mit-deckel-aus-zinklegierung-667648	RAUCH	kategorie	gid://shopify/TaxonomyCategory/hg-19	gid://shopify/TaxonomyCategory/hg-19-1	ok
+2026-12-20T12:52:15Z	SCHREIB	gid://shopify/Product/16815928803719	stoneware-gilt-keramik-aschenbecher-mit-deckel-007424	RAUCH	typ	Büro & Home Office	Raucherzubehör	ok
+2026-12-20T12:52:15Z	SCHREIB	gid://shopify/Product/16815928803719	stoneware-gilt-keramik-aschenbecher-mit-deckel-007424	RAUCH	kategorie	gid://shopify/TaxonomyCategory/hg-19	gid://shopify/TaxonomyCategory/hg-19-1	ok
+2026-12-20T12:52:16Z	SCHREIB	gid://shopify/Product/16816775004551	elektrischer-grinder-zubehor-set-150-stuck-386656	RAUCH	typ	Büro & Home Office	Raucherzubehör	ok
+2026-12-20T12:52:16Z	SCHREIB	gid://shopify/Product/16816775004551	elektrischer-grinder-zubehor-set-150-stuck-386656	RAUCH	kategorie	gid://shopify/TaxonomyCategory/ha-15	gid://shopify/TaxonomyCategory/hg-19	ok
