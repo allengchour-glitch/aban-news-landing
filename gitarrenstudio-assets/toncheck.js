@@ -22,11 +22,28 @@
     ['13 · Kleine Schlussmelodie', '10 13 15 13 10 23 21 20 32']
   ];
   const firstSolo=exercises.length;
-  for(const solo of KURS.filter(l=>l.solo)){
-    const melody=Array.from(solo.a+solo.b).filter(c=>SAITE[c])
-      .map(c=>String(SAITE[c].string)+SAITE[c].fret).join(' ');
-    exercises.push([exercises.length+' · '+solo.title,melody]);
+  const solos=(w.KURS||[]).filter(l=>l.solo);
+  function melody(solo,title) {
+    const codes=[], groups=[];
+    for(const [i,bar] of [solo.a,solo.b].entries()){
+      if(typeof bar!=='string'||/[^0-6.]/.test(bar))return null;
+      // Kurze Phrasen bleiben zusammen. Lange Läufe an Zählzeiten teilen,
+      // bevor die Pausen aus der Tonfolge verschwinden.
+      const chunks=bar.replaceAll('.','').length>6?bar.match(/.{1,4}/g):[bar];
+      const parts=chunks.map(chunk=>chunk.replaceAll('.','')).filter(Boolean);
+      for(const [index,part] of parts.entries()){
+        const label='Takt '+(i+1)+(parts.length>1?' · Teil '+(index+1)+'/'+parts.length:'');
+        groups.push({start:codes.length,label});
+        for(const c of part){
+          const pos=w.SAITE[c];
+          if(!pos)return null;
+          codes.push(String(pos.string)+pos.fret);
+        }
+      }
+    }
+    return codes.length?[title,codes.join(' '),groups]:null;
   }
+  for(const solo of solos)exercises.push(melody(solo,exercises.length+' · '+solo.title));
   const done = new Set();
   try {for(const i of JSON.parse(localStorage.getItem('aban.toncheck.v1')||'[]')) if(Number.isInteger(i)&&i>0&&i<exercises.length)done.add(i);} catch(_) {}
   const note = m => names[m % 12] + (Math.floor(m / 12) - 1);
@@ -45,14 +62,39 @@
   function open(container,soloIndex=-1) {
     close();
     const sound = w.Sound, tuner = w.Tuner, recorder = w.Recorder;
+    const options=exercises.slice();
+    let initial=1,soloKey='',soloDone=false;
+    if(soloIndex?.solo){
+      const lesson=soloIndex;
+      const known=solos.findIndex(s=>s.a===lesson.a&&s.b===lesson.b&&s.title===lesson.title);
+      if(known>=0)initial=firstSolo+known;
+      else{
+        const entry=melody(lesson,'Solo · '+(lesson.title||'Neue Melodie'));
+        if(entry){
+          initial=options.push(entry)-1;
+          // Die temporäre Auswahl hat bei jedem Öffnen dieselbe Nummer.
+          // Der Haken gehört zur Melodie, nicht zu dieser Nummer.
+          soloKey='aban.toncheck.solo.v1.'+lesson.a+'-'+lesson.b;
+          try{soloDone=localStorage.getItem(soloKey)==='1'}catch(_){}
+        }
+      }
+    }else if(Number.isInteger(soloIndex)&&soloIndex>=0&&exercises[firstSolo+soloIndex]){
+      initial=firstSolo+soloIndex;
+    }
     const self = panel = {close:dispose};
     const alive = () => panel === self;
     let exercise=1, steps=[], at=0, correct=new Set(), finished=false;
+    let groups=[];
     let mic='off', session=0, audio=0, blocked=0, playbackTimer, nextTimer;
     let stableSince=0, readings=0, lastReading=0, previous=null, matched=false;
     const svg = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
     container.innerHTML = `
       <select id="pitchExercise" aria-label="Stimmgerät oder Tonübung"></select>
+      <div id="pitchGroups" hidden style="align-items:center;justify-content:space-between;margin-bottom:5px">
+        <button type="button" aria-label="Voriger Abschnitt" style="font-size:22px;width:44px;min-height:44px">‹</button>
+        <strong style="font-size:14px"></strong>
+        <button type="button" aria-label="Nächster Abschnitt" style="font-size:22px;width:44px;min-height:44px">›</button>
+      </div>
       <div class="tuneRows" role="group" aria-label="Töne auswählen"></div>
       <section class="pitchboard" aria-label="Tonhöhe">
         <div id="pitchStep"></div>
@@ -70,14 +112,23 @@
     let advice=43;
     const tip=$('#pitchTip');
     const select=$('#pitchExercise'), row=$('.tuneRows'), goal=$('#goal');
+    const nav=$('#pitchGroups'),prev=nav.firstElementChild,next=nav.lastElementChild;
     const step=$('#pitchStep'), play=$('#targetTone'), hint=$('#hint'), meter=$('.meter i');
     const readout=$('#measured'), button=$('#micBtn'), msg=$('#micMsg'), record=$('#record');
     step.style.cssText='font-size:13px;color:var(--grey)';
     select.style.fontSize='16px';
     const message = 'Nur auf diesem Gerät. Eine Aufnahme startet erst mit „Aufnahme starten“.';
-    function label(i) { return (done.has(i) ? '✓ ' : '') + exercises[i][0]; }
-    exercises.forEach((_,i) => select.add(new Option(label(i),String(i))));
-    select.value=String(soloIndex>=0&&exercises[firstSolo+soloIndex]?firstSolo+soloIndex:1);
+    function label(i) {
+      const complete=i===exercises.length?soloDone:done.has(i);
+      return (complete?'✓ ':'')+options[i][0];
+    }
+    options.forEach((_,i) => select.add(new Option(label(i),String(i))));
+    select.value=String(initial);
+    function instructions(){
+      if(exercise<firstSolo)return message;
+      const start=mic==='off'?'Schalte das Mikrofon ein und erlaube den Zugriff. ':'';
+      return start+'Halte jeden Ton bis zum Haken. Bei gleichen Tönen kurz dämpfen. Tempo frei. '+message;
+    }
     function tell(text, color='') {
       if (hint.textContent!==text) hint.textContent=text;
       hint.style.color=color;
@@ -98,14 +149,30 @@
     function goalText(t) { return 'Saite '+t.string+' · '+(t.fret?'Bund '+t.fret:'leer'); }
     function showTarget() {
       const t=steps[at];
+      const part=groups.findIndex((g,i)=>at>=g.start && at<(groups[i+1]?.start??steps.length));
+      nav.hidden=groups.length<2;
+      nav.style.display=nav.hidden?'none':'flex';
+      if(!nav.hidden){
+        nav.querySelector('strong').textContent=groups[part].label;
+        prev.disabled=part===0;next.disabled=part===groups.length-1;
+        prev.onclick=()=>jump(groups[part-1].start);
+        next.onclick=()=>jump(groups[part+1].start);
+      }
       goal.textContent=finished?'Alle Töne getroffen!':goalText(t);
       step.textContent=finished?steps.length+' von '+steps.length:
         exercise?'Ton '+(at+1)+' von '+steps.length:'Automatisch · Kammerton A = 440 Hz';
+      if(groups.length&&!finished)step.textContent+=' · '+correct.size+' richtig';
       play.innerHTML=finished?svg('loop')+'Noch einmal':svg('speaker')+note(t.midi)+' anhören · '+hz(frequency(t.midi));
       steps.forEach((s,i)=>{
+        s.el.hidden=!nav.hidden&&(i<groups[part].start||i>=(groups[part+1]?.start??steps.length));
         s.el.setAttribute('aria-pressed', String(i===at && !finished));
         s.el.classList.toggle('ok',correct.has(i));
       });
+    }
+    function jump(index){
+      if(!alive())return;
+      cancelAdvance();finished=false;at=index;advice=43;
+      showTarget();idle();reference();
     }
     function cancelAdvance() {
       clearTimeout(nextTimer);
@@ -128,21 +195,17 @@
       exercise=Number(select.value);
       at=0; finished=false; correct.clear(); advice=43; tip.hidden=!exercise;
       row.textContent='';
-      if(exercise>=firstSolo)msg.textContent='Übe frei im eigenen Tempo. Bei zwei gleichen Noten dämpfe kurz dazwischen. '+message;
-      else msg.textContent=message;
-      const seq=exercises[exercise][1].split(' ');
+      msg.textContent=instructions();
+      const seq=options[exercise][1].split(' ');
+      groups=options[exercise][2]||[];
       steps=seq.map((code,i)=>{
-        const string=+code[0],fret=+code[1],midi=tuning[string]+fret;
+        const string=+code[0],fret=+code.slice(1),midi=tuning[string]+fret;
         const el=document.createElement('button');
         el.type='button';
         el.textContent=note(midi);
         el.setAttribute('aria-label', (i+1)+'. '+note(midi)+' · '+goalText({string,fret})+' anhören');
-        if (seq.length>7) el.style.flexBasis='14%';
-        el.onclick=()=>{
-          if (!alive()) return;
-          cancelAdvance(); finished=false; at=i; advice=43;
-          showTarget(); idle(); reference();
-        };
+        if (!groups.length&&seq.length>7) el.style.flexBasis='14%';
+        el.onclick=()=>jump(i);
         row.appendChild(el);
         return {string,fret,midi,el};
       });
@@ -159,7 +222,7 @@
       const token=audio, t=steps[at];
       blocked=Infinity;
       idle(); tell('Hör zu …');
-      msg.textContent=message;
+      msg.textContent=instructions();
       function release(error) {
         if (!alive() || token!==audio) return;
         stopAudio(); idle();
@@ -175,11 +238,15 @@
     function advance() {
       if (!alive() || !matched || mic!=='on') return;
       matched=false;
-      const prior=steps[at].midi;
       if (correct.size===steps.length) {
         finished=true; advice=42;
-        done.add(exercise);
-        try {localStorage.setItem('aban.toncheck.v1', JSON.stringify([...done]));} catch(_) {}
+        if(exercise===exercises.length){
+          soloDone=true;
+          try {localStorage.setItem(soloKey,'1')} catch(_) {}
+        }else{
+          done.add(exercise);
+          try {localStorage.setItem('aban.toncheck.v1', JSON.stringify([...done]));} catch(_) {}
+        }
         select.options[exercise].textContent=label(exercise);
         showTarget(); meter.hidden=true;
         tell('Geschafft!', 'var(--green)');
@@ -187,7 +254,6 @@
         return;
       }
       do { at=(at+1)%steps.length; } while (correct.has(at));
-      previous=prior;
       showTarget(); idle();
     }
     function pitch(p) {
@@ -198,7 +264,9 @@
         cancelAdvance(); idle(); tell('Du hörst deine Aufnahme');
         return;
       }
-      if (matched || time<blocked) return;
+      // Auch Dämpfen während des grünen Hakens trennt zwei gleiche Noten.
+      if (matched) { if(!p)previous=null; return; }
+      if (time<blocked) return;
       if (!p || !(p.hz>0) || !Number.isFinite(p.hz)) {
         previous=null; idle(); return;
       }
@@ -223,7 +291,8 @@
       if (!good) {
         if (exercise) advice=steps[at].fret?(diff<0?44:45):43;
         resetStreak();
-        tell(diff<0?'Zu tief ↑':'Zu hoch ↓',color);
+        if(groups.length&&absolute>60)tell(note(Math.round(value))+' gehört · Ziel '+note(steps[at].midi),color);
+        else tell(diff<0?'Zu tief ↑':'Zu hoch ↓',color);
         return;
       }
       if (time-lastReading>120) resetStreak();
@@ -237,6 +306,7 @@
       correct.add(at);
       steps[at].el.classList.add('ok');
       if (exercise) {
+        previous=steps[at].midi;
         matched=true;
         nextTimer=setTimeout(advance,390);
       }
@@ -245,7 +315,7 @@
       session++; mic='off';
       cancelAdvance(); stopAudio(); recorder.silence(); tuner.stop();
       controls(); if (!finished) idle();
-      msg.textContent=reason||message;
+      msg.textContent=reason||instructions();
     }
     function toggle() {
       if (!alive()) return;
@@ -253,7 +323,7 @@
       if (finished) choose();
       recorder.silence(); stopAudio(); cancelAdvance();
       mic='pending'; controls(); idle();
-      msg.textContent=message;
+      msg.textContent=instructions();
       const token=++session, current=()=>alive() && session===token;
       tuner.start(p=>{ if (current()) pitch(p); },error=>{ if (current()) off(error); })
         .then(ok=>{
@@ -284,7 +354,7 @@
       if (!alive()) return;
       stopAudio(); cancelAdvance();
       if (!finished) idle();
-      msg.textContent=message;
+      msg.textContent=instructions();
     },true);
     recorder.attach(record);
     msg.textContent=message;

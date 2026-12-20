@@ -9,10 +9,10 @@
   const specialTitles=['Snare','Snap','Groove','Funk'];
   let lastAZ=0;
   let songBuffer=null, importNumber=0;
-  let pro=false,perc=false,KURS=window.KURS,levels=guitarLevels,key,data,saved=true;
+  let reise=false,pro=false,perc=false,KURS=window.KURS,levels=guitarLevels,key,data,saved=true;
   const speechLoading=new Set();
   function loadSpeech(){
-    if(!perc||(pro?window.Meisterstimme:window.PERCSTIMME))return;
+    if(reise||!perc||(pro?window.Meisterstimme:window.PERCSTIMME))return;
     const url=$(pro?'profiSource':'percSource')?.dataset.file;
     if(!url||speechLoading.has(url))return;
     speechLoading.add(url);
@@ -36,13 +36,18 @@
   const finger={E:'Mittelfinger auf A und Ringfinger auf D, beide im zweiten Bund. Spiele hier nur Saite 4 bis 1.',A:'Zeigefinger auf H im ersten Bund. Mittel- und Ringfinger auf D und G im zweiten Bund. Spiele ab der A-Saite.',D:'Zeigefinger auf G und Mittelfinger auf hohe e im zweiten Bund. Ringfinger auf H im dritten Bund. Spiele ab D.'};
   function useCourse(percussion){
     Sound.clearVoices();
+    reise=percussion==='reise';
+    document.body.classList.toggle('reise',reise);
+    $('reisePath').setAttribute('aria-pressed',String(reise));
+    for(const id of ['reiseNav','reiseAktionen','reiseZiel'])$(id).hidden=!reise;
     pro=percussion==='pro';
     perc=!!percussion;
     document.body.classList.toggle('profi',pro);
-    levels=pro?['Groove & Timing','Bühnenreife']:perc?[...guitarLevels.slice(0,4),'Snap & Snare']:guitarLevels;
-    KURS=pro?window.MEISTER:perc?window.PERCUSSION:window.KURS;
-    key=pro?'aban.profi.v1':perc?'aban.percussion.v1':'aban.gitarrenstudio.v1';
+    levels=reise?Reisehilfe.gruppen:pro?['Groove & Timing','Bühnenreife']:perc?[...guitarLevels.slice(0,4),'Snap & Snare']:guitarLevels;
+    KURS=reise?window.REISE:pro?window.MEISTER:perc?window.PERCUSSION:window.KURS;
+    key=reise?'aban.uebungsreise.v1':pro?'aban.profi.v1':perc?'aban.percussion.v1':'aban.gitarrenstudio.v1';
     data={nr:0,done:[],tempo:{},best:{},click:true,loop:false};
+    if(reise)data.quiz={};
     if(pro)Object.assign(data,{range:{},pulse:'all',tests:{},highs:{}});
     saved=true;
     try{
@@ -54,6 +59,10 @@
         for(const field of ['tempo','best']){
           if(previous[field]&&typeof previous[field]==='object')data[field]=previous[field];
         }
+        if(reise)KURS.forEach((_,i)=>{
+          const value=previous.quiz?.[i];
+          if(Number.isInteger(value)&&value>=0&&value<=3)data.quiz[i]=value;
+        });
         if(pro){
           for(const field of ['range','tests','highs']){
             const v=previous[field];
@@ -67,16 +76,18 @@
     }catch(_){saved=false}
     document.body.classList.toggle('percussion',perc);
     $('guitarPath').setAttribute('aria-pressed',String(!perc));
-    $('percPath').setAttribute('aria-pressed',String(perc&&!pro));
+    $('percPath').setAttribute('aria-pressed',String(perc&&!pro&&!reise));
     $('proPath').setAttribute('aria-pressed',String(pro));
     $('proStrip').hidden=$('proRoster').hidden=$('downloadPro').hidden=$('proCoach').hidden=!pro;
     $('perLive').hidden=pro;
     $('percLevels').hidden=$('beatTools').hidden=$('downloadPerc').hidden=$('slowBeat').hidden=document.querySelector('[data-mode=echo]').hidden=!perc;
-    $('downloadPerc').hidden=!perc||pro;
-    $('courseTitle').textContent=pro?'Profi-Studio':perc?'Percussion A–Z':'Dein Kurs';
+    $('downloadPerc').hidden=!perc||pro||reise;
+    $('courseTitle').textContent=reise?'Übungsreise':pro?'Profi-Studio':perc?'Percussion A–Z':'Dein Kurs';
     loadSpeech();
   }
   function route(){
+    const nummer=/^#reise(?:-([1-9]|[12][0-9]|3[0-6]))?$/i.exec(location.hash);
+    if(nummer)return {perc:'reise',id:nummer[1]?Number(nummer[1])-1:null};
     const profi=/^#profi(?:-([1-8]))?$/i.exec(location.hash);
     if(profi)return {perc:'pro',id:profi[1]?Number(profi[1])-1:null};
     const extra=window.PERCUSSION.findIndex(row=>row.slug&&location.hash.toLowerCase()==='#'+row.slug);
@@ -86,7 +97,7 @@
     let last=false;
     try{
       const recent=localStorage.getItem('aban.studio.path');
-      if(!location.hash)last=recent==='pro'?'pro':recent==='perc';
+      if(!location.hash)last=recent==='reise'?'reise':recent==='pro'?'pro':recent==='perc';
     }catch(_){}
     return {perc:last,id:null};
   }
@@ -95,12 +106,13 @@
   let nr=data.nr,l=KURS[nr],bpm,mode='demo',bar='ab',tabs=false,section=l.level;
   let action='',pattern='',cells=[],clock=null,notes=[],extras=0,hits=0,serial=0;
   const nr2=i=>String(i).padStart(2,'0');
-  const lessonName=()=>levels[l.level]+'   /   Lektion '+(perc&&!pro?letter(nr):nr2(nr+1));
+  const lessonName=()=>levels[l.level]+'   /   Lektion '+(perc&&!pro&&!reise?letter(nr):nr2(nr+1));
   const sidebar=$('sidebar'),lib=$('library'),pop=$('pop');
   function store(){
     data.nr=nr;
     if(perc&&!pro)data.lastAZ=lastAZ;
-    try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('aban.studio.path',pro?'pro':perc?'perc':'guitar')}catch(_){saved=false}
+    try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('aban.studio.path',reise?'reise':pro?'pro':perc?'perc':'guitar')}catch(_){saved=false}
+    if(reise)reiseUI.progress(nr,data);
     $('save').textContent=saved?'Fortschritt auf diesem Gerät gespeichert.':'Der Fortschritt gilt nur für diese Sitzung.';
   }
   function chapters(){
@@ -108,11 +120,11 @@
     $('fill').style.width=(data.done.length/KURS.length*100)+'%';
     $('chapters').innerHTML=levels.map((name,i)=>{
       const ids=KURS.map((v,id)=>v.level===i?id:-1).filter(x=>x!==-1);
-      const stage=i===4?icon('note'):Array.from({length:4},(_,j)=>'<i style="--h:'+(6+j*4)+'px" class="'+(j<=i?'yes':'')+'"></i>').join('');
+      const stage=(i===4||i===5)?icon('note'):Array.from({length:4},(_,j)=>'<i style="--h:'+(6+j*4)+'px" class="'+(j<=i?'yes':'')+'"></i>').join('');
       const items=ids.map(id=>{
         const result=Number(data.best[id]);
         const tick=perc&&data.done.includes(id)?'✓ ':'';
-        const mark=pro?nr2(id+1):perc?letter(id):data.done.includes(id)?icon('check'):id===nr?icon('wave'):nr2(id+1);
+        const mark=reise?nr2(id+1):pro?nr2(id+1):perc?letter(id):data.done.includes(id)?icon('check'):id===nr?icon('wave'):nr2(id+1);
         return '<button data-lesson="'+id+'" aria-current="'+(id===nr)+'"><span class="id">'+mark+'</span><strong>'+tick+KURS[id].title+'</strong><small>'+(result>=0&&result<=100?result+' %':KURS[id].bpm+' BPM')+'</small></button>';
       }).join('');
       return '<div class="chapter"><button data-level="'+i+'" aria-expanded="'+(i===section)+'"><span class="level">'+stage+'</span>'+name+'<em>'+ids.length+'</em>'+icon('down')+'</button><div class="group" '+(section===i?'':'hidden')+'>'+items+'</div></div>';
@@ -123,6 +135,7 @@
   const slowTempo=()=>Math.max(30,Math.round(l.bpm/2));
   const maxTempo=()=>l.solo?108:140;
   function clip(tip=false){
+    if(reise)return 300+nr*2+(tip?1:0);
     if(pro)return 162+4*nr+(tip?2:0);
     if(l.slug==='drumming')return tip?142:141;
     if(perc&&l.slug)return (tip?137:133)+nr-26;
@@ -180,6 +193,10 @@
       }).join('')+'</div>').join('');
     cells=all('#score .cell');
     Handbild.reset(pattern,bpm,steps);
+    const band=$('notenband');
+    band.hidden=!reise||!l.solo||mode==='test';
+    if(band.hidden)band.replaceChildren();
+    else Notenband.draw(band,pattern,steps,i=>detail(i,band,false));
     if(mode!=='test'){
       cells.forEach((c,i)=>{
         const sym=pattern[i];
@@ -242,8 +259,11 @@
     restoreTempo();
     $('soloLive').hidden=!l.solo;
     $('liveClass').hidden=!!l.solo;
-    if(perc&&!l.slug)lastAZ=nr;
-    $('percLevels').hidden=!perc||!!l.slug;
+    if(perc&&!reise&&!l.slug)lastAZ=nr;
+    $('percLevels').hidden=reise||!perc||!!l.slug;
+    $('beatTools').hidden=!perc||!!l.solo;
+    $('reiseZiel').hidden=!reise;
+    reiseUI.change(reise,nr,l);
     $('snapLevels').hidden=pro||!l.slug;
     $('compare').hidden=pro||!l.slug||l.slug==='drumming';
     $('drumming').hidden=l.slug!=='drumming';
@@ -257,12 +277,12 @@
     $('hand').textContent=l.finger;
     $('technique').open=false;
     $('extraText').textContent='';
-    $('transcript').textContent=pro?Unterricht.plan(l,l.a+l.b,clip(),clip(true),l.tip)
+    $('transcript').textContent=(reise||pro)?Unterricht.plan(l,l.a+l.b,clip(),clip(true),l.tip)
       .map((row,i)=>(i+1)+' · '+row.text).join('\n\n'):l.speech;
     $('transcript').parentElement.open=false;
     $('nextLesson').innerHTML=nr===KURS.length-1?'Kursübersicht':('Weiter'+icon('next'));
     complete();store();chapters();rhythm();assets();
-    if(pro&&window.Nah)Handbild.prepare(true);
+    if((reise||pro)&&window.Nah)Handbild.prepare(true);
   }
   function complete(){
     const done=data.done.includes(nr);
@@ -272,7 +292,8 @@
   function select(id){
     if(lib.open)lib.close();
     load(id);
-    if(perc)address(l.slug?'#'+l.slug:'#percussion-'+letter(id));
+    if(reise)address('#reise-'+(id+1));
+    else if(perc)address(l.slug?'#'+l.slug:'#percussion-'+letter(id));
     window.scrollTo({top:0,behavior:'instant'});
   }
   function address(hash){
@@ -285,6 +306,7 @@
     select(id??data.nr);
     if(!percussion)address('#gitarre');
   }
+  $('reisePath').onclick=()=>reise?showCourse():switchTo('reise');
   $('guitarPath').onclick=()=>perc?switchTo(false):showCourse();
   $('proPath').onclick=()=>{if(!pro)switchTo('pro');else{loadSpeech();showCourse()}};
   for(const [i,lesson] of window.MEISTER.entries()){
@@ -293,7 +315,7 @@
     btn.onclick=()=>select(i);
     $('proRoster').append(btn);
   }
-  $('percPath').onclick=()=>{if(!perc||pro)switchTo(true);else{loadSpeech();showCourse()}};
+  $('percPath').onclick=()=>{if(!perc||pro||reise)switchTo(true);else{loadSpeech();showCourse()}};
   $('backPerc').onclick=()=>select(lastAZ);
   all('[data-extra]').forEach(btn=>btn.onclick=()=>select(Number(btn.dataset.extra)));
   all('[data-start]').forEach(btn=>btn.onclick=()=>select(Number(btn.dataset.start)));
@@ -322,6 +344,7 @@
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
   function stop(){
+    if($('notenband').childElementCount)Notenband.light($('notenband'),-1);
     ++serial;Zeitlupe.close();Unterricht.cancel();Handbild.stop();Sound.stop();
     if(action==='teach'&&pattern)Handbild.reset(pattern,bpm,l.a.length);
     action='';clock=null;
@@ -427,7 +450,8 @@
     return Sound.voice(index,end,Handbild.speak);
   }
   function comment(i){
-    if(window.LOB)feedback(36+i);
+    if(reise)feedback([195,201,196,197,201][i]);
+    else if(window.LOB)feedback(36+i);
   }
   function feedback(voice){
     const id=++serial;action='feedback';controls();
@@ -454,9 +478,9 @@
     hits=extras=0;notes=[];controls();
     if(practice||(pro&&echo))document.querySelector('.sheet').scrollIntoView({block:'start',behavior:'instant'});
     try{
-      if(!practice)Handbild.prepare(false,!!l.slug,demo);
+      if(!practice)Handbild.prepare(false,!!l.slug||reise&&!l.solo,demo);
       await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,metronome:clickOn(),pulse:pro?data.pulse:'all',practice,song,
-        countIn:pro&&(practice||echo)&&!!window.Daniel,
+        countIn:(reise||pro&&!!window.Daniel)&&(practice||echo),
         onReady(t){
           if(!practice){
             cells[0]?.classList.add('on');
@@ -478,6 +502,7 @@
           if(echo)cue(answer);
           i%=pattern.length;
           cells.forEach((x,j)=>x.classList.toggle('on',j===i));
+          if(!$('notenband').hidden)Notenband.light($('notenband'),i);
           if(!answer&&pattern[i]!=='.')light(pattern[i]);
           if(l.solo&&!practice&&SAITE[pattern[i]])$('status').textContent=names[pattern[i]];
           else if(!practice||i===0)$('status').textContent=practice?(pro?'Tasten-Test':'Runde '+(r+1)+' / 2'):(bar==='b'||i>=l.a.length?'Takt 2':'Takt 1')+' · '+(1+Math.floor((i%l.a.length)*4/l.a.length));
@@ -485,6 +510,7 @@
         onDone(){
           if(id!==serial)return;
           cells.forEach(e=>e.classList.remove('on'));
+          if(!$('notenband').hidden)Notenband.light($('notenband'),-1);
           Handbild.stop();action='';clock=null;controls();$('status').textContent='Fertig';
           if(echo)cue(null);
           if(practice)grade();
@@ -605,7 +631,7 @@
   $('soloLive').onclick=()=>{
     if(!l.solo)return;
     modal('Solo mit Toncheck');
-    Toncheck.open($('body'),KURS.slice(0,nr).filter(k=>k.solo).length);
+    Toncheck.open($('body'),reise?l:KURS.slice(0,nr).filter(k=>k.solo).length);
   };
   $('notes').onclick=()=>{modal('Noten lesen');Noten.open($('body'))};
   $('teach').onclick=()=>{
@@ -613,7 +639,7 @@
     stop();
     const parts=Unterricht.plan(l,pattern,clip(),clip(true),$('extra').hidden?'':$('extraText').textContent);
     action='teach';controls();
-    Unterricht.start({parts,bpm,steps:l.a.length,light,sign,close:perc,pro,second:l.b,
+    Unterricht.start({parts,bpm,reise,noten:reise&&l.solo,steps:l.a.length,light,sign,close:perc,pro,second:l.b,
       fail,end:()=>{stop();$('status').textContent='Unterricht beendet'}});
   };
   $('selectVoice').onclick=()=>{
@@ -621,10 +647,16 @@
   };
   function assets(){
     voiceAssets();
-    $('teach').disabled=!window.Stundenstimme||!window.Stundenplan||$('voice').disabled;
+    $('teach').disabled=reise?$('voice').disabled:!window.Stundenstimme||!window.Stundenplan||$('voice').disabled;
   }
   function voiceAssets(){
     $('magnify').disabled=$('view').disabled=!(window.Nah&&window.Links&&window.Rechts);
+    if(reise){
+      $('voice').disabled=!Unterricht.clip(clip());
+      $('tipListen').disabled=!Unterricht.clip(clip(true));
+      $('extra').hidden=false;$('extraText').textContent=l.tip;
+      return;
+    }
     if(pro){
       $('voice').disabled=!Unterricht.clip(clip());
       $('tipListen').disabled=!Unterricht.clip(clip(true));
@@ -652,7 +684,7 @@
     if(pro)document.querySelector('.stage').scrollIntoView({block:'start',behavior:'instant'});
     speak(clip(true),()=>{if(serial===id)stop()}).catch(()=>{if(id===serial)fail()});
   };
-  document.addEventListener('DOMContentLoaded',()=>{loadSpeech();assets();if(pro&&!action&&!pop.open)Handbild.prepare(true)});
+  document.addEventListener('DOMContentLoaded',()=>{loadSpeech();assets();if((pro||reise)&&!action&&!pop.open)Handbild.prepare(true)});
   $('tune').onclick=$('ear').onclick=ear;
   $('liveClass').onclick=$('perLive').onclick=()=>{
     modal('Live-Timing');
@@ -666,7 +698,7 @@
       if(!pro||l!==lesson||bar!==selected||!pop.open)return null;
       return applyPro('mic',measurement);
     }:null;
-    Beatcheck.open($('body'),{pattern,bpm,steps:l.a.length,title:(pro?nr2(nr+1):letter(nr))+' · '+l.title,click:clickOn(),onGrade,coach:window.Livelehrer});
+    Beatcheck.open($('body'),{pattern,bpm,steps:l.a.length,title:(reise||pro?nr2(nr+1):letter(nr))+' · '+l.title,click:clickOn(),onGrade,coach:window.Livelehrer});
   };
   const gestures=[
     ['K','Kick','Tief und kurz','Tippe mit dem weichen Handballen neben dem Steg auf die Decke. Löse die Hand gleich wieder. Bleibt der Bass aus, verändere die Stelle um einen Fingerbreit.',0],
@@ -712,7 +744,7 @@
       Sound.pad(btn.dataset.sound).catch(()=>{$('modalTitle').textContent='Ton nicht verfügbar'});
     });
     all('[data-jump]').forEach(btn=>btn.onclick=()=>{
-      pop.close();if(pro)switchTo(true,Number(btn.dataset.jump));else select(Number(btn.dataset.jump));
+      pop.close();if(pro||reise)switchTo(true,Number(btn.dataset.jump));else select(Number(btn.dataset.jump));
     });
   };
   function diagrams(c){
@@ -743,5 +775,11 @@
     }
   });
   window.addEventListener('pagehide',()=>{if(pop.open)pop.close();stop()});
+  const reiseUI=Reisehilfe.init({
+    select,stop,assets,modal,store,
+    get:()=>({nr,l,action,bpm,data,mode,bar,active:reise}),
+    listen:next=>{stop();mode=next;rhythm();start()},
+    pace:d=>{const teach=action==='teach';speed(d);if(teach)$('teach').click()}
+  });
   load(initial.id??nr);
 })();
