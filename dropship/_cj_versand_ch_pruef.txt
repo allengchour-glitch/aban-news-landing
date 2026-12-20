@@ -23738,3 +23738,10 @@ grosser-rucksack-fur-alltag-reisen-626200	2410151026181626500	16	12.50	ok	landes
 eisklarer-blauer-katzenaugen-nagelsticker-606100	2512020736251606300	3	5.42	ok	landeseite
 einfarbige-lauflernschuhe-fur-baby-madchen-084864	1509720749588885504	16	5.47	ok	landeseite
 luftreiniger-fur-zuhause-366656	1400360362905309184	7	28.40	ok	landeseite
+leichter-schulrucksack-fur-die-primarschule-618500	2410131250121618800	16	12.36	ok	landeseite
+30-teiliges-nagelpflege-set-fur-zuhause-607000	2511180936591607200	1	10.37	ok	landeseite
+retro-leder-slipper-fur-kinder-482240	1503631470206922752	16	9.78	ok	landeseite
+negativ-ionen-luftreiniger-171584	1400347029049315328	7	15.29	ok	landeseite
+grosser-multifunktionaler-reise-rucksack-608500	2410120820151608700	16	30.51	ok	landeseite
+uv-led-gel-nagel-starter-kit-600500	2511150744261600700	0	-	KEINE CH-Option → DRAFT	landeseite
+warme-fleece-fusslinge-fur-babys-836736	1499299711432134656	16	7.43	ok	landeseite
