@@ -125,6 +125,8 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in drei Grössen…»
 - `15510327525761` · Elektrischer Grill für den Haushalt
   - «…in drei Grössen…»
+- `15510336668033` · Armband im Ethno-Stil, handgeflochten
+  - «…in verschiedenen Ausführungen…»
 - `15510892642689` · Auslaufsicheres Hundehalsband – 8 Grössen
   - «…Verfügbar in acht Längen…»
 - `15510913974657` · Fiona Fang: Selbstklebende Nagel-Patches · Press-on-Nägel
@@ -139,8 +141,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in verschiedenen Grössen…»
 - `15520406503809` · Multifunktionale Wangenauflage-Tasche
   - «…Verfügbare Farben:…»
-- `15520407814529` · Antihaft Pfannenset mit Titanbeschichtung
-  - «…in verschiedenen Grössen…»
 - `15522211037569` · Alice Wonderland aufklebbare Nägel
   - «…Erhältlich in drei Designs…»
 - `15522216870273` · Japanische Tempura Fritteuse
@@ -155,28 +155,18 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in zwei praktischen Varianten…»
 - `15523863527809` · Nagelclipper für Senioren – 5,7 cm & 8 cm
   - «…in zwei Grössen…»
-- `16740931862919` · Handgemachtes Press-on Nägel Set
-  - «…Grössen: XS (sehr kleine Hände), S (Standard), M (grössere Hände) und …»
-- `16761827459463` · Cardigan mit Reissverschluss – Street-Fashion-Look
-  - «…Farben: Schwarz, Kaffee, Marineblau, Grün, Weinrot, Karomuster, Grau, …»
 - `16766343676295` · Gesichtspflege-Set mit Vitamin C · 5-teilig
   - «…Grössen: 100 ml, 100 ml, 30 ml, 50 ml und …»
 - `16778008691079` · Kissenhülle aus Baumwoll-Canvas
   - «…Grössen: 45 × 45 cm und 30 × 50 cm Modernes,…»
-- `16778599530887` · Schwarze Sportuhr für Herren, 10 mm
-  - «…Farben: Schwarz, Blau, Roségold Gehäuse‑Farben: Schwarz, Silber,…»
 - `16784573235591` · Sportuhr mit Herzfrequenz& Sauerstoff
   - «…Farben: schwarz, rot, silber,…»
-- `16784970908039` · Kissenbezug aus Plüsch · 35 x 55 cm
-  - «…Verfügbar in elf Farbvarianten…»
 - `16785056465287` · Tragbarer atmungsaktiver Tiertransporter für Katzen und Hunde
   - «…in drei Grössen…»
 - `16788905984391` · Uhrenarmband aus Leder · 41 mm · mit Schutzhülle
   - «…Farben: Schwarz, Braun, Orange, Navy, Leinenblau, Graubraun,…»
 - `16791899701639` · Kerosene-Lichtschalter mit Messing-Pulverkuchen
   - «…Farben: Original Messing‑Pulverkuchen, Blau‑Eis‑Pulverkuchen,…»
-- `16800010731911` · Strickpullover für Haustier – Blau
-  - «…Grössen: Rückenlänge und Brustumfang XS 20‑28 cm, S 25‑34 cm,…»
 - `16801126384007` · Boxhandschuhe · Taekwondo-Handschutz
   - «…in fünf Grössen…»
 - `16801296318855` · Terrarium für Reptilien aus Acryl
@@ -185,3 +175,9 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Verfügbare Farben:…»
 - `16811576983943` · Leoparden-Print Spitzen Push-Up BH ohne Bügel
   - «…Grössen: S = 32/70AB, M = 34/75AB, L = 36/80AB, XL = 38/…»
+- `16817057628551` · Bambus-gestickter Fan 7"
+  - «…Farben: Orchidee, Schmetterling, Lorbeer, Kaninchen, Neunschwanz‑Fuchs…»
+- `16817362960775` · Taillenstützkissen 70 × 140 cm
+  - «…Farben: pink, beige, dunkelblau, hellblau, hellgrau,…»
+- `16817757061511` · Polka-Dot-Velvet-Sitzkissenbezug
+  - «…Farben: unregelmässige Punkte in Schwarz, Grau, Braun,…»

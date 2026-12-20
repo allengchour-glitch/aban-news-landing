@@ -1,13 +1,18 @@
-# Titelprobe-Fein — Stand 2026-12-18 21:49 UTC
+# Titelprobe-Fein — Stand 2026-12-20 22:41 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 6 · gesetzt 6 · fehler 0.
 
+- 2 → Shorts
+- 1 → Shirts & Tops
+- 1 → Outfit Sets
+- 1 → Pants
+- 1 → Swimwear
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
 - Velours-Kolbenrock mit V-Ausschnitt
 
-## Ohne Treffer — bleibt grob (60)
+## Ohne Treffer — bleibt grob (61)
 
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
 - Capri-Schwimmanzug mit Farbverlauf  [G: Swimwear]
@@ -29,6 +34,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Knöchelgerissene Kurzbeine für Damen  [G: Pants]
 - Einseitige Schulter, Midi-Länge  [G: Dresses]
 - Leichte Golf-Bekleidung für Herren  [G: Activewear]
+- Damen-V-Ausschnitt-Maxi in A-Linie  [G: Dresses]
 - Farbenfrohes Handgeflecht  [G: Bracelets]
 - Kristall-Handschmeichler  [G: Bracelets]
 - Langärmelige Bead- und Diamanten-Verzierter Rock  [G: Dresses]
@@ -67,5 +73,5 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Schmetterlingsbrosche aus Kupfer  [G: Bracelets]
 - Titaniumstahl-Band für Herren  [G: Bracelets]
 - Ruili-Stil Herzform-Agate-Handgelenkband  [G: Bracelets]
-- Damen-V-Ausschnitt-Maxi in A-Linie  [G: Dresses]
+- Kosmetikaufbewahrungsbox – Desktop, staubdicht  [G: Activewear]
 - Obst-Nackchen · Damen  [G: Necklaces]
