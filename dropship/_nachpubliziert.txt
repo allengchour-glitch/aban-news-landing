@@ -750,3 +750,10 @@ gid://shopify/Product/16817759977863	rucksack-mit-usb-ladeanschluss-aus-nylon-49
 gid://shopify/Product/16817760010631	aufbewahrungsbox-mit-deckel-aus-edelstahl-628500	Aufbewahrungsbox mit Deckel aus Edelstahl
 gid://shopify/Product/16817825972615	elektrischer-tassenwarmer-078976	Elektrischer Tassenwärmer
 gid://shopify/Product/16817826070919	langarmkleid-mit-stehkragen-c6e16d	Langarmkleid mit Stehkragen
+gid://shopify/Product/16818477597063	automatischer-mischbecher-450-ml-215040	Automatischer Mischbecher – 450 ml
+gid://shopify/Product/16818477695367	blumiges-split-bodycon-kleid-mit-schleifen-604300	Blumiges Split-Bodycon-Kleid mit Schleifen
+gid://shopify/Product/16818477891975	smartwatch-astronaut-dt94-1-78-zoll-zinklegier-642560	Smartwatch Astronaut DT94, 1,78-Zoll, Zinklegierung
+gid://shopify/Product/16818567315847	herren-cordhemd-aus-baumwolle-613600	Herren-Cordhemd aus Baumwolle
+gid://shopify/Product/16818567414151	seidenschal-mit-schmetterlingsmotiv-c134c3	Seidenschal mit Schmetterlingsmotiv
+gid://shopify/Product/16818671714695	herrenhemd-mit-retromuster-und-windsor-kragen-620900	Herrenhemd mit Retromuster und Windsor-Kragen
+gid://shopify/Product/16818671878535	taktisches-hundegeschirr-604200	Taktisches Hundegeschirr
