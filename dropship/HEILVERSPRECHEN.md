@@ -1,13 +1,9 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-19T14:33:50Z
+# Heilversprechen in Produkttexten — Stand 2026-12-20T10:48:19Z
 
-Geprüft: 7258 (Filter: `status:active updated_at:>2026-12-18T18:32:42Z`) · entschärft: 0 · offen: 19 · Schreibfehler: 0
+Geprüft: 5563 (Filter: `status:active updated_at:>2026-12-19T14:33:50Z`) · entschärft: 0 · offen: 18 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
-- **Hunde- und Katzenhalskrause** (`hunde-und-katzenhalskrause-21151e`)
-  - …oder Hautstellen beleckt, beknabbert oder bekrallt, was den Heilungsprozess beschleunigt und Infektionen vorbeugt. Das Design als «Scha…
-- **Jade-Rollerset für Gesicht** (`jade-rollerset-fur-gesicht-15e51f`)
-  - …Jade-Roller mit zwei Köpfen, die zum Aufklimmen, Festigen, Entgiften und Scrapen der Gesichtshaut verwendet werden. Der Roller…
 - **Massagepistole mit 4 Aufsätzen** (`massagepistole-mit-4-aufsatzen-e7b240`)
   - …pulsierenden Vibrationen. Die 60-Hz-Hochfrequenzstimulation fördert die Durchblutung, verkürzt die Regenerationszeit und lockert Verspannungen.…
 - **Wasserdichter Abdeckstift für Tattoos & Narben** (`wasserdichter-abdeckstift-fur-tattoos-narben-617600`)
@@ -52,3 +48,5 @@ Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz 
 - **Korean Olive Young Akne-Patch 102 Stück** (`korean-olive-young-akne-patch-102-stuck-625792`)
   - …Für schnelle Heilung von Pickeln. Ein Pack enthält 102 Sticker in Gelb. Die Pat…
   - …TITEL: Korean Olive Young Akne-Patch 102 Stück…
+- **Nackenstützkissen 2. Generation – blau** (`nackenstutzkissen-2-generation-blau-567616`)
+  - …Für nächtliche Entspannung im Liegen unterstützt das Nackenstützkissen die Halswirbelsäule. Das Kissen ist in der Farbe blau erhältlich und besteht au…
