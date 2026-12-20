@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 482,
-  "updatedAt": "2026-12-20T07:14:54Z",
+  "revision": 483,
+  "updatedAt": "2026-12-20T07:51:18Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93235,5 +93235,123 @@
       },
       "source": "Bestehender Termin 08.05 Uhr. Keine eigene Publikation. Abweichende Musik konfiguriert, tatsächlich hörbarer Ton ungeprüft."
     }
+  },
+  "addendum483": {
+    "run": "R483",
+    "at": "2026-12-20T07:51:18Z",
+    "manual": true,
+    "brandId": 6227837,
+    "shopId": "94368563585",
+    "daily": "R481 übernommen. Kaufziel R467 geschlossen.",
+    "SEO-KAUFWEG": {
+      "urls": [
+        "https://luxestyle.ch/fr/products/damen-armbanduhr-mit-lederarmband-094400",
+        "https://luxestyle.ch/fr/products/kletternder-weihnachtsmann-9186dd"
+      ],
+      "targets": [
+        2,
+        2
+      ],
+      "watch": {
+        "product": "gid://shopify/Product/15450832142721",
+        "linksAdded": [
+          {
+            "variantId": "gid://shopify/ProductVariant/55889723883905",
+            "mediaIds": [
+              "gid://shopify/MediaImage/69886951293313"
+            ]
+          },
+          {
+            "variantId": "gid://shopify/ProductVariant/55889723916673",
+            "mediaIds": [
+              "gid://shopify/MediaImage/69886951391617"
+            ]
+          },
+          {
+            "variantId": "gid://shopify/ProductVariant/55889723949441",
+            "mediaIds": [
+              "gid://shopify/MediaImage/69886951358849"
+            ]
+          },
+          {
+            "variantId": "gid://shopify/ProductVariant/55889723982209",
+            "mediaIds": [
+              "gid://shopify/MediaImage/69886951424385"
+            ]
+          },
+          {
+            "variantId": "gid://shopify/ProductVariant/55889724014977",
+            "mediaIds": [
+              "gid://shopify/MediaImage/69886951457153"
+            ]
+          }
+        ],
+        "unchanged": "Hellblau 55889723851137",
+        "result": "DE/FR je sechs Direktlinks und mobile Wechsel mit Bild, Formular, Preis CHF 19.90 und aktiver Taste bestätigt."
+      },
+      "santa": {
+        "product": "gid://shopify/Product/15483933131137",
+        "variants": [
+          [
+            "gid://shopify/ProductVariant/56026853212545",
+            "19.90"
+          ],
+          [
+            "gid://shopify/ProductVariant/56026853245313",
+            "21.90"
+          ],
+          [
+            "gid://shopify/ProductVariant/56026853278081",
+            "19.90"
+          ],
+          [
+            "gid://shopify/ProductVariant/56026853310849",
+            "19.90"
+          ],
+          [
+            "gid://shopify/ProductVariant/56026853343617",
+            "20.90"
+          ],
+          [
+            "gid://shopify/ProductVariant/56026853376385",
+            "22.90"
+          ],
+          [
+            "gid://shopify/ProductVariant/56026853409153",
+            "19.90"
+          ],
+          [
+            "gid://shopify/ProductVariant/56026853441921",
+            "19.90"
+          ]
+        ],
+        "result": "FR 14 fehlende Werte ergänzt. Produkt, SEO, Typ, Option und acht Bilder zur Auswahl. Alle 14 nachgelesen. Acht FR-Ziele und acht mobile Wechsel inklusive Gegenprobe nach Timeout. DE unverändert. noindex erhalten."
+      },
+      "next": "DE-Bezeichnungen Gürtel und Ausführungen der Weihnachtsdeko vor Änderung abstimmen. Vergleich 13.–19. gegen 21.–27.12. ab 28.12., nur mit vollständigen Daten."
+    },
+    "MERCHANT-CH": "5797470070 FR CH Uhr 6/6 zugelassen, Fotos, Preise und Variantenlinks stimmen. Weihnachtsmann 56026853212545 FR INVALID_ARGUMENT, unbekannt.",
+    "calendar": {
+      "scope": "19.–28.12. Teilfenster, 112 UUIDs, keine identischen Medienpfade oder zeitgleichen Termine im selben Kanal. Kein Vollnachweis für Re-Encodes.",
+      "today": "YouTube 475099051 und TikTok 471833035 PUBLISHED aus Bestand",
+      "pending": 97,
+      "gaps": "Threads 20.–27.12., am 27.12. nur YouTube 07.20",
+      "musicPending": 9,
+      "first": {
+        "id": 471834354,
+        "uuid": "-8749837773912915337",
+        "at": {
+          "dateTime": "2026-12-21T08:05:00",
+          "timezone": "Europe/Zurich"
+        },
+        "mediaSha256": "04bab8f2c96ee6f02b68abdf20d52ccf4efc36f0539d204e904df0b53238cfe6",
+        "status": "PENDING",
+        "music": "Unshifted",
+        "originalVolume": 0,
+        "reason": "rueckhol-0907. Pflichtmusik in drei Audiostichproben nicht belegt. Einzelne Umstellung auf Entwurf angefragt, ohne Zustimmung nichts geändert."
+      }
+    },
+    "ads": "Hypd ns7339syd8w1nkf7mvx4nqbz7d8mf6wh validated. Vier exakte Ausschlüsse ohne ausdrückliches Ja nicht angewendet.",
+    "LX1059": "UNFULFILLED ohne Versandnachweis. Auch #1068 unbestätigt. Keine neue BFS-Antwort gefunden.",
+    "master": "Kein sichtbarer Drive-Zugang neuer Dateien. Pflichtmusik lokal SHA bestätigt, Rechte und A/B/C offen. Kristallpfad fehlt."
   }
 }
