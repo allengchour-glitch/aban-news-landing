@@ -21751,3 +21751,53 @@ gid://shopify/Product/16815879750023	31->0	Externer DVD-Brenner mit Kartenleser
 gid://shopify/Product/16815880077703	53->1	Geldklammer aus Karbonfaser
 gid://shopify/Product/16815880896903	12->0	Linierpinsel aus Holz für feine Linien
 gid://shopify/Product/16815928836487	37->2	Heringechenille Sofa-Bezug – Katzenresistent
+gid://shopify/Product/16815933784455	24->0	Schreibtischunterlage und Mauspad
+gid://shopify/Product/16816083042695	200->0	3-in-1 Ladekabel für Android, Type-C und iPhone
+gid://shopify/Product/16816083206535	35->0	Silicon Touch-Stift Set mit Aufbewahrungshülle
+gid://shopify/Product/16816083468679	78->2	LED-Schreibtischleuchte mit Magnetbefestigung
+gid://shopify/Product/16816083992967	9->1	Mikroskop-Set für Entdeckungen
+gid://shopify/Product/16816084058503	39->3	Mauspad mit Handgelenkauflage aus Leder
+gid://shopify/Product/16816087892359	23->0	Textmarker mit Doppelspitze · 8 Stück
+gid://shopify/Product/16816112468359	8->3	Digitales Notizbuch mit Audioaufnahme
+gid://shopify/Product/16816112566663	28->0	Kugelschreiber aus Metall
+gid://shopify/Product/16816112697735	14->0	Laptop-Schutzhülle aus Kunststoff mit Motiv
+gid://shopify/Product/16816123675015	134->0	Farbstifte-Set mit 24 Farben
+gid://shopify/Product/16816131441031	119->0	A5-Notizbuch aus Rindsleder mit Ringbindung
+gid://shopify/Product/16816131801479	153->0	Ringbuch-Notizbuch aus Kunstleder
+gid://shopify/Product/16816132096391	20->0	Kartenetui mit Münzfach
+gid://shopify/Product/16816155492743	15->1	7-Stück-Set Parallel-Schreibstifte
+gid://shopify/Product/16816155787655	20->0	Stiftetui aus Walnuss mit Silikonfutter
+gid://shopify/Product/16816156049799	30->0	B6 Notizbuch mit Schloss, Tier-Print, PU-Cover
+gid://shopify/Product/16816156311943	12->3	Transparente Mesh-Stiftetasche – einfarbig
+gid://shopify/Product/16816175677831	21->0	Tastatur und Maus mit Kabel KM-520
+gid://shopify/Product/16816199500167	18->0	Wireless Dual-Mode Maus mit Power Saving
+gid://shopify/Product/16816200876423	23->0	Visitenkartenetui aus Aluminium
+gid://shopify/Product/16816200974727	9->3	Transparente Federtasche aus Mesh
+gid://shopify/Product/16816201105799	26->0	Tastatur-Handballenauflage aus Memory-Schaumstoff
+gid://shopify/Product/16816448766343	8->0	Kinder-Korallflanell-Pyjama-Set – Warm & Dick
+gid://shopify/Product/16816448831879	36->0	Flanelldecke mit Schleifen-Knopf-Print
+gid://shopify/Product/16816449487239	8->2	Bluetooth-Controller mit Vibration
+gid://shopify/Product/16816559882631	122->0	Patio-Sofakissenbezug – minimalistisches Polyester-Design
+gid://shopify/Product/16816566337927	118->0	Nordisches Herringbone Chenille Kissenbezug
+gid://shopify/Product/16816664445319	8->0	Hitzeisolierte Anti-Brand Handschuhe
+gid://shopify/Product/16816664478087	19->0	Hundemantel Anti-Biss-Armor aus Polyester
+gid://shopify/Product/16816774152583	42->1	Transparentes Stiftetuch mit grosser Kapazität
+gid://shopify/Product/16816774906247	40->0	Bluetooth-Tastatur-Set
+gid://shopify/Product/16816777757063	52->0	Notizbuch mit Soft-Leder-Cover, 416 Seiten
+gid://shopify/Product/16816781427079	34->0	Dreifarbiger Gelstift – 6 Stück
+gid://shopify/Product/16816960700807	37->1	Pastorale Blumen-Studenten-Stiftbeutel
+gid://shopify/Product/16816961061255	16->0	Pastoral-Style Sofa-Rückenkissen mit Blumenstickerei
+gid://shopify/Product/16816961323399	12->0	Griffschlauch 6er-Pack – 10 mm bis 20 mm
+gid://shopify/Product/16816980230535	23->3	Holzstift mit Metallgriff
+gid://shopify/Product/16816980263303	38->3	10 Pinsel – Perlenweiss Wasserfarben, Nylon
+gid://shopify/Product/16816980590983	72->0	Rechteckkissen aus Pektin
+gid://shopify/Product/16816980689287	53->0	Grünes Kissen – 50 cm Durchmesser
+gid://shopify/Product/16817057497479	8->0	Elektrischer Bleistiftspitzer für Schüler
+gid://shopify/Product/16817061560711	35->0	Kariertes Loose-Leaf-Notizbuch mit PU-Lederhülle
+gid://shopify/Product/16817105174919	28->0	Wochenplaner-Tagebuch mit 100 Blatt
+gid://shopify/Product/16817108189575	104->3	Sofa-Herzblatt-chenille Kissenhülle
+gid://shopify/Product/16817216946567	9->0	F10 Deluxe Drahtlose Luftmause
+gid://shopify/Product/16817220649351	101->1	Fleece-Halsband mit grosser Schleife – hellblau/pink
+gid://shopify/Product/16817346052487	9->0	Quadratischer Cartoon-Stiftbeutel mit grosser Kapazität
+gid://shopify/Product/16817355686279	65->0	Retro-Backpack aus PU mit Öl- und Wachsfinish
+gid://shopify/Product/16817357160839	10->1	Herrenmessenger Schultertasche
