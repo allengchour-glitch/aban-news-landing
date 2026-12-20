@@ -1,3 +1,7 @@
+# R481 · 20.12.2026 · Morgenlauf
+
+Damenuhr 15450832142721. Alle 18 FR-Ergänzungen bestätigt, CH Free Listings zugelassen, schwarze Startabbildung trotz hellblauer Auswahl bleibt. Kein Social für rueckhol. TikTok 471833035 nachlesen, keine Kopie. Neun künftige TikTok-Musikeinstellungen prüfen. Keine weitere Tagesabfrage. Vergleich 28.12. bei genügend Daten. [Tagesprotokoll](TAGESPROTOKOLL.md#0806-uhr-zürich--r481--morgenlauf)
+
 # R480 · 20.12.2026 · Verkaufsnachtrag am Morgen
 
 SEO-KAUFWEG. Decke und Kissenbezug FR ergänzt. Alle 19 Ergänzungen in Shopify bestätigt, beide Kaufwege öffentlich geprüft. Material im Google-Feld unverändert deutsch. DE-Mailentwurf nur zur Prüfung. Klaviyo verlangt Neuanmeldung. Keine Ansprache oder Ads-Änderung. Offene Punkte R479 bleiben bestehen. Keine reguläre Tagesauswertung. [Tagesprotokoll](TAGESPROTOKOLL.md#0741-uhr-zürich--r480--manueller-verkaufsnachtrag)
