@@ -1,3 +1,9 @@
+# R501 · 20.12.2026 · Farbwahl und Tonstudio 03
+
+[Huggie-Creolen](https://luxestyle.ch/fr/products/ohrclips-set-im-vintage-stil-609600?variant=67866151059847) und [Sakura](https://luxestyle.ch/fr/products/kirschbluten-halskette-sakura-zarte-klavikula-kette?variant=55747874685313) mit insgesamt 20 neuen französischen Werten öffentlich geprüft. Die silberfarbene und goldfarbene Variante der Creolen haben eigene SKUs. Der ältere deutsche Set-Text ist kein Lieferantennachweis. Zuerst den Umfang je SKU klären. Keine Paketwerbung. Die Bilderwahl auf Mobilgeräten über die sichtbaren Farbkacheln prüfen.
+
+[Private Suno-Playlist](https://suno.com/playlist/7c2ef2eb-2c90-4cfd-b2d3-07420a6737f7) mit acht Titeln. «Blaupause» A und B liegen nur bei Suno. Kein automatischer Download. Tonstudio 03 enthält die neuen ElevenLabs-Aufnahmen A und B, drei Hörproben mit eigenen Instrumentalstücken und einen lokalen Player. Ablage und Prüfsummen unter addendum501. Für Cascade bleibt R498 unverändert. Keine Freigabe für neue Ausgaben, Veröffentlichung oder Ads.
+
 # R500 · 20.12.2026 · Musikvorrat und Werbestimme
 
 Für interne Entwürfe über alle LuxeStyle-Kanäle die vorhandenen Aufnahmen nutzen. R500 und R499 ergänzen einander. Das Paket Tonstudio 02 ist unter ARBEITSSTAND addendum500 mit Pfad und SHA-256 dokumentiert. Vor Nutzung Verfügbarkeit und Prüfsumme prüfen. Die Dateinamen enthalten 18s für Instrumentalmusik, 6s und 15s für die separate Schmuck-Hörprobe mit Christian Plasa aus R499. Keine zusätzlichen Credits automatisch einsetzen. Titel aus [Suno A](https://suno.com/song/1e3230eb-8c3e-4cfb-b0a5-73ddfca37339) und [B](https://suno.com/song/d8ce006e-1e51-4393-883d-19992777b115) dieser Runde heissen «Samt und Seide» und sind ausschliesslich online verlinkt.
