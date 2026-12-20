@@ -1021,7 +1021,7 @@ for(const [cat,label] of grp.cats){
    // 🚬 19.12.2026: Rauchzubehör nach TITEL → Tags raucher + smoke-zubehoer schon beim Anlegen, nur Onlineshop + Shop (publishVerified unten).
    const rauchTreffer=istRauchzubehoer(title);
    if(rauchTreffer){
-     tagsFinal=[...new Set([...tagsFinal,...RAUCH_TAGS])];
+     tagsFinal=[...new Set([...tagsFinal,...RAUCH_TAGS])].filter(t=>!['schule','schreibwaren','buero','homeoffice'].includes(t));   // 20.12.: Grinder/Aschenbecher aus der Büro-Queue nie in Schule/Büro-Kollektionen
      console.log(`  🚬 Rauchzubehör (${rauchTreffer}) → Tags ${RAUCH_TAGS.join(', ')}, nur Onlineshop + Shop: ${title.slice(0,50)}`);
    }
    const input={title,handle:slug,productType:typeFinal,vendor:'LuxeStyle',
