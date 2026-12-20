@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 494,
-  "updatedAt": "2026-12-20T12:50:31Z",
+  "revision": 495,
+  "updatedAt": "2026-12-20T12:54:56Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94097,6 +94097,39 @@
         "details": "HTTP 200, richtiges Hauptbild und Formular der Variante, Preis in CHF und aktiver Warenkorbknopf in DE/FR. Bei drei Produkten nutzt og:image das allgemeine Produktfoto. Keine Testbestellung."
       },
       "next": "R493 ist live. Kein erneutes Publizieren. Wirkung im regulären Tagesabruf prüfen."
+    }
+  },
+  "addendum495": {
+    "run": "R495",
+    "at": "2026-12-20T12:54:56Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "taskIds": [
+      "SEO-KAUFWEG"
+    ],
+    "theme": {
+      "name": "LuxeStyle – Startseite 21.11.2026",
+      "id": "gid://shopify/OnlineStoreTheme/214565814663",
+      "commit": "d1d206d11f4954086f1c6aed2a7ff078406359f2",
+      "awaitingPublish": [
+        "snippets/lxh-hero.liquid"
+      ],
+      "pending": [],
+      "previousLive": "6b4062ff47585d6269f800dfd914eed9",
+      "saved": "689dcf743a93f7463ed217f68bc39814",
+      "published": false,
+      "product": {
+        "product": "15431606829441",
+        "variant": "67870931517831",
+        "priceCHF": "26.90",
+        "handle": "creolen-ohrhanger-cascade-mit-tropfen-gold"
+      },
+      "photoFrom": "a2e93be2-66e1-4e6b-8522-a9b03f6b2149.jpg",
+      "photoTo": "ec5377d7-40ed-42d4-8e8b-07c4873e3d91.jpg",
+      "qa": "Shopify-Vorschau und lokale Darstellung der Korrektur DE/FR bei 390 und 1440 px. Variante, Bild und Preis bestätigt. Keine Änderung an Produkt oder Galerie.",
+      "next": "Neue Veröffentlichung der Einzelkorrektur nach ausdrücklicher Zustimmung. Identität, MAIN, Datei und Produkt prüfen, danach öffentlich in DE und FR nachlesen."
     }
   }
 }
