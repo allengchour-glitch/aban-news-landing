@@ -1,0 +1,45 @@
+name: Gitarrenstudio Stimme Probe
+
+# Erzeugt wenige Probe-Aufnahmen mit ElevenLabs (Stimme Daniel) zum Anhören.
+# Nur Handstart. Kostet Credits: ein Credit je Zeichen, Deckel im Skript (1500).
+# Die Aufnahmen liegen danach als Artefakt «stimme-probe» am Lauf.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitarre-stimme-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/gitarre_stimme_probe.mjs
+            automation/gitarre_stimme_probe_test.mjs
+            automation/gitarre_stimme_probe.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Prüfregeln ohne Netz
+        run: node automation/gitarre_stimme_probe_test.mjs
+      - name: Probe aufnehmen
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          XI: ${{ secrets.XI }}
+        run: node automation/gitarre_stimme_probe.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stimme-probe
+          path: stimme-probe
+          if-no-files-found: warn
+          retention-days: 7
