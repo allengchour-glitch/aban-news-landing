@@ -1,48 +1,32 @@
 {
- "datum": "2026-12-19",
- "runde": "Index-Runde 19",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 19)",
+ "datum": "2026-12-20",
+ "runde": "Index-Runde 20.12.",
+ "titel": "Google-Index: 6 Seiten beantragen (Index-Runde 20.12.)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Bestseller unter 50",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=fnPzm2MnVZAOd7rdk-gPRw&utm_medium=link&utm_source=api"
+   "label": "1. Geschenke für Kinder: Der grosse Schweizer Ratgeber",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=i21N2X5LcmDE9cNS0gtIJg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Herren-Pullover Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mITWrybW7EZJwd5ARs68Rw&utm_medium=link&utm_source=api"
+   "label": "2. Damenuhren 2026: Elegante Uhren für jeden Anlass",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=6UUrB8JxdhAIz-oaKLurgg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Spielzeug Neuheiten",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=0-Qv7Qum_EArGQ54HjX8eA&utm_medium=link&utm_source=api"
+   "label": "3. Küchenhelfer 2026: Die nützlichsten Gadgets",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=kDtGGPfwhRqDQZcul_z-wg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Herrenuhr kaufen Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=x9m49VyiIxMZv6t_iwS5nQ&utm_medium=link&utm_source=api"
+   "label": "4. Diffuser kaufen Schweiz 2026",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Cfj0wPLDqgzeD6Mk80p5VQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Lederwaren",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=4H_EDOkgcBY26g2ql68GZg&utm_medium=link&utm_source=api"
+   "label": "5. 5-Minuten-Morgen-Routine: Jade Roller + Gua Sha",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mqCAhM6QvHT_W93CZZ5m5A&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Cashmere-Decke Pflege",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=0X-_pgRtqr5yNeV6m-voSg&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "7. Hautpflege",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=cM93UTTHX5YRAqiX00sssA&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "8. Welcher Aroma-Diffuser passt zu dir",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=gaF_u-8i0wsj_T2C9UiScA&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "9. Wellness-Routine unter 100 CHF",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=OHyHJ8e2Lv6bsLi4X6D0ZA&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "10. Neu eingetroffen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=6XCMBwD0rIcX041Pir5X0g&utm_medium=link&utm_source=api"
+   "label": "6. Saphirglas vs. Mineralglas: Uhrenkauf-Guide",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=5OzJAQh6ndhxuBBmh18l_w&utm_medium=link&utm_source=api"
   }
  ]
 }

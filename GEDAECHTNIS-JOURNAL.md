@@ -269,6 +269,8 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 ## 2026-12-20 · 🔄 Runde 04:39 UTC: GSC-Schnappschuss erneuert (2856 Produktseiten, 20.11.–17.12., `tools/gsc_schnappschuss.py` mit 3 Dateien), #1067 nicht mehr in der Bestell-Ampel (3 offen: #1068, #1062, #1059), keine neuen Mails/Disputes, CJ $121.75.
 
+## 2026-12-20 · 🔎 Index-Runde 20.12.: 6 Seiten für die Betreiber-Seite (Kinder-Geschenke, Damenuhren, Küchenhelfer, Diffuser, Jade-Roller, Saphirglas; 3 weitere waren schon indexiert), ArtifactData index/heute v15; Haken der Betreiber-Seite gelesen, nichts Neues. Erinnerungs-Sonde 04:25 ok. Zweitprüfung Waffen-Bilder: siehe Eintrag KORREKTUR.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).
