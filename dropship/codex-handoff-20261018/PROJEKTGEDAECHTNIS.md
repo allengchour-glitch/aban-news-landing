@@ -1,3 +1,9 @@
+# R499 · 20.12.2026 · Deutsche Werbestimme und Musik
+
+Der Inhaber bestätigt «stimme passt». Bei ausdrücklich gewünschten Sprachproben Christian Plasa aus der ElevenLabs-Bibliothek verwenden, ID nsFsExJHz4xV1sOX6Kdn, eleven_v4. Zwei interne Mischungen à 16 s mit Jazz-Hop und UK Garage. Keine Freigabe für Veröffentlichung oder neue Ausgaben. Für Cascade gilt weiter R498 mit Suno A ohne Stimme.
+
+Im Paket LuxeStyle-Audio.zip liegen acht lokal synthetisierte Instrumentalstücke und die Sprachproben. Dateipfade und Prüfsumme unter addendum499. Zwei weitere Aufnahmen [Synth-Pop](https://suno.com/song/21c4b609-e57e-49c6-bbe7-b8d68c53d1be) und [Dance-Pop](https://suno.com/song/db81368e-98cc-42b0-97b9-3ca90acba417) bleiben bei Suno. Keine Musik aus ElevenLabs eingesetzt. [Eleven Music, Anhang A](https://elevenlabs.io/music-terms) begrenzt Pro auf Einzelpersonen. Vor Ausspielung Rechte und konkreten Einsatz prüfen.
+
 # R498 · 20.12.2026 · Cascade Modell 1
 
 Der Inhaber hat [Suno A · Licht auf Gold](https://suno.com/song/0b911596-234a-49ed-9b5b-121fee983e86) für luxe_cascade_creolen_20261122 gewählt. Auch [B](https://suno.com/song/d03475e2-49e8-47c5-89cc-0e0642012b01) gefällt und bleibt Alternative. Nur A wurde heruntergeladen. Für diesen Master gilt §11 mit der neuen Musikauswahl. Kein Cascade-Premium.m4a, keine Stimme oder Zusatzspur, keine weiteren Credits. Zeitplan unverändert zurückgelesen.
