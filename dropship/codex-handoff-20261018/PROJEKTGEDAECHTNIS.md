@@ -1,3 +1,13 @@
+# R496 · 20.12.2026 · Nachmittag
+
+KAUFZIEL_20261220 bleibt offen. Keine Bestellung im Prüfzeitraum bis 14.01.33 Uhr Zürich. #1059 weiter ohne Versandbeleg. Keine neuen UID-Unterlagen. Die Tagesabfragen aus R480/481 und die manuellen Ads-Prüfungen berücksichtigen. R495 ist eine gespeicherte Vorschau.
+
+SEO-KAUFWEG und MERCHANT-CH · [Whiskyglas](https://luxestyle.ch/fr/products/whiskyglas-mit-doppelwand-180-ml-1d0406?variant=68480409239943) und [K07](https://luxestyle.ch/fr/products/k07-transparent-mecha-wireless-bluetooth-lauts-052224?variant=68498566906247) haben 31 neue FR-Angaben. Das Zweierset mit Aufschrift zu CHF 31.90 ist bei Google CH bestätigt. K07 offen. Originale DE-Auswahlnamen erst nach Bestätigung überschreiben. Pro URL die Wochen 13.–19. und 21.–27.12. frühestens ab 28.12. vergleichen.
+
+VORLAUF · 19 Uhr zuerst Pin 471669622 und YouTube 472955157 mit der jeweiligen UUID prüfen. TikTok 471833859 um 20.05 zeigt CHF 30.90 im Film und Text, kaufbar ab CHF 32.90. Keine eigene Freigabe. Auch 471834354 morgen 08.05 durch rueckhol und abweichenden Ton blockiert. Alle UUIDs und neun abweichenden Tonspuren in addendum496. Bestehende Termine nur nach Einzelentscheid ändern. Keine Ersatzposts. Threads 20.–27.12., Pinterest 27.12. offen.
+
+Cascade · Die Schnittvorlage umfasst nun auch die Einzelprüfung 438–461 beim Übergang zur Schlussgrafik. Keine MP4. Instagram-Test aus R481 unverändert, frühestens 72 Stunden nach Auslieferung prüfen.
+
 # R495 · 20.12.2026 · Mittlere Kachel ohne Person
 
 Auf Wunsch des Inhabers zeigt die neue Vorschau nur die goldfarbenen Creolen. Theme «LuxeStyle – Startseite 21.11.2026», Version d1d206d1, ausschliesslich snippets/lxh-hero.liquid. Prüfwerte und Foto in addendum495. Live bleibt zunächst R494. Bei Zustimmung zur Korrektur nur diese Version nach Identitäts- und Dateiprüfung veröffentlichen und auf DE und FR das zweite Bild der Nebenauswahl mit Variante 67870931517831 prüfen. Produktgalerie beibehalten.
