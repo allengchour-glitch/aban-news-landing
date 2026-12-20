@@ -5477,3 +5477,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kauf und Versand | Shopify und Posteingang geprüft. [Eldris-Nachweis](https://github.com/allengchour-glitch/aban-news-landing/blob/92afb8b3dff372682c1269f84de45dd17f626b58/dropship/de-test-1712/ELDRIS-LISTE.md) und 50 Modellnummern abgeglichen. | Kein neuer Auftrag bis 09.52 Uhr. Versand #1059, #1062, #1068 offen. Liste laut Notiz am 17.12. gesendet, Portalbestätigung fehlt. |
 
 [LUXESTYLE_R486_20261220_UHR]
+
+### 10.16 Uhr Zürich · R487 · Kaufabbruch
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Verkäufe | Shopify-Zahlung und neue Kaufwache geprüft. | Letzter bezahlter Auftrag #1068 am 17.12., CHF 20.80. Kein neuer Auftrag seit dem 18.12. bis zur Prüfung. #1059, #1062 und #1068 ohne Versandbestätigung. |
+| ShopifyQL | Auffälligen Anstieg bei Besuchen geprüft. | 18.–20.12. bis ca. 10.11 Uhr 5’483 Sitzungen im Shopify-Menschfilter, 5’399 Absprünge, vier mit Warenkorb, eine mit Checkout und keine mit Abschluss. 146 Sitzungen mit den drei geprüften Werbemarkierungen ohne Warenkorb. Kein Beweis für Bots oder einen Zahlungsfehler. |
+| SEO-KAUFWEG | Beim einzigen Checkout-Einstieg [Pumps](https://luxestyle.ch/fr/products/mary-jane-high-heels-mit-blockabsatz-622700) zehn FR-Werte ergänzt. Auf der ersten [Schmuckkarte](https://luxestyle.ch/fr/products/malachit-armband-vintage-gruner-naturstein-625000) und ihrer Produktseite neun FR-Werte ergänzt. | 19/19 zurückgelesen. 14 direkte Seiten und 16 mobile Wechsel DE/FR bestanden. Preisstufen und Artikelart erläutert. DE-Vorschlag für Armband oder Ring offen. |
+| MERCHANT-CH | FR-Angebote geprüft. | Armband und Ring 1 übernommen, in CH zugelassen. Pumps Schwarz 36 wegen INVALID_ARGUMENT unbekannt. |
+
+[LUXESTYLE_R487_20261220_BESUCHE]
