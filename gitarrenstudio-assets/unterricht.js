@@ -43,7 +43,7 @@ window.Unterricht=(()=>{
   }
   function voices(container){
     ++selection;
-    container.innerHTML='<p id="voiceName"></p><p>Daniel spricht den Profikurs und die Live-Tipps. Piper begleitet die weiteren Lektionen.</p>'+
+    container.innerHTML='<p id="voiceName"></p><p>Daniel spricht den Profikurs und die Live-Tipps. Piper begleitet die weiteren Lektionen. In der Zeitlupe hörst du je nach Technik eine der beiden Stimmen.</p>'+
       '<input type="file" hidden id="voiceFile" accept=".json,application/json"><div class="voiceBtns"><button class="prime" id="chooseVoice">ElevenLabs.json öffnen</button><button id="resetVoice">Standardstimme</button></div>'+
       '<p id="importInfo" role="status"></p><p class="help">Optionales Sprachpaket für diese Sitzung. Kein API-Schlüssel nötig.</p>';
     const name=$('voiceName'),status=$('importInfo'),reset=$('resetVoice'),file=$('voiceFile');
@@ -108,8 +108,8 @@ window.Unterricht=(()=>{
   let index=0, running=false, generation=0, config;
   const stage=document.querySelector('.stage'), box=$('lessonBox'),bar=$('teachBar');
   // Die Untertitel orientieren sich an der Audiozeit der jeweiligen Aufnahme.
-  const subtitle=$('subtitle'), sentence=$('sentence');
-  let reading=false, captionFrame=0;
+  const subtitle=$('subtitle'), sentence=$('sentence'),pauseButton=$('pausePart');
+  let reading=false, captionFrame=0, readLine=null;
   try{reading=localStorage.getItem('aban.studio.mitlesen')==='1'}catch(_){}
   function showText(){
     subtitle.setAttribute('aria-pressed',String(reading));
@@ -130,12 +130,37 @@ window.Unterricht=(()=>{
       let i=0;
       while(i+1<lines.length&&t>=lines[i+1][0])i++;
       if(i!==prev){sentence.textContent=lines[i][1];prev=i}
-      captionFrame=requestAnimationFrame(tick);
+      if(!Sound.paused())captionFrame=requestAnimationFrame(tick);
     }
+    readLine=tick;
     tick();
   }
-  function cancel(reset=false){
+  function clearCaptions(){
     cancelAnimationFrame(captionFrame);
+    readLine=null;
+  }
+  function pauseState(paused=false,busy=false){
+    pauseButton.disabled=busy;
+    pauseButton.setAttribute('aria-pressed',String(paused));
+    pauseButton.textContent=paused?'Fortsetzen':'Pause';
+  }
+  async function pause(next=true){
+    if(!running||pauseButton.disabled||next===Sound.paused())return;
+    const id=generation;
+    pauseState(next,true);
+    if(next)cancelAnimationFrame(captionFrame);
+    try{
+      await Sound.setPaused(next);
+      if(!running||id!==generation)return;
+      pauseState(Sound.paused());
+      cancelAnimationFrame(captionFrame);
+      readLine?.();
+      if(!Sound.paused())Handbild.wake();
+    }catch(_){if(running&&id===generation)config.fail()}
+  }
+  function cancel(reset=false){
+    clearCaptions();
+    pauseState();
     ++generation;running=false;
     if(reset)index=0;
     box.hidden=true;
@@ -163,8 +188,9 @@ window.Unterricht=(()=>{
   function block(n){
     if(!running)return;
     const id=++generation;
-    cancelAnimationFrame(captionFrame);
-    Sound.stop();Handbild.stop();
+    clearCaptions();
+    pauseState();
+    Sound.stop();Handbild.stop(true);
     index=n;
     const {parts,bpm,steps,light,end,fail}=config;
     const row=parts[index], valid=()=>id===generation&&running;
@@ -184,30 +210,36 @@ window.Unterricht=(()=>{
     };
     function showBeat(){
       if(!valid())return;
-      cancelAnimationFrame(captionFrame);
+      clearCaptions();
       if(!row.play&&!row.repeat){advance();return}
-      Handbild.stop();
+      Handbild.stop(true);
       const sequence=row.pattern.repeat(row.play)+'.'.repeat(row.pattern.length*row.repeat);
       const fields=grid(row.pattern,steps);
-      Handbild.prepare(true);
+      Handbild.prepare(true,false,false,true);
+      phase.textContent='Einzählen';
       sentence.textContent=row.repeat?'Spiele die farbigen Felder. Bei einem Punkt lässt du Platz.':'Hör auf den Klang und beobachte die Bewegung.';
       bar.hidden=false;
       const lit=i=>fields.forEach((el,j)=>el.classList.toggle('on',j===i));
+      let shownTurn=-1;
       // Der Puls bleibt in den Antworttakten als Orientierung hörbar.
       Sound.start({pattern:sequence,bpm,steps,metronome:true,countIn:true,
         onReady(t){
           if(!valid())return;
-          Handbild.reset(row.pattern,bpm,steps);
+          Handbild.reset(row.pattern,bpm,steps,true);
           // In den Antworttakten spielt die Hand die Vorlage stumm weiter.
-          Handbild.run(row.pattern,bpm,t,row.play+row.repeat);
+          Handbild.run(row.pattern,bpm,t,row.play+row.repeat,{play:row.play});
         },
         onStep(i){
           if(!valid())return;
           if(i<0){phase.textContent=(label||'Einzählen')+' · '+(5+i)+' / 4';return}
-          if(i===0&&row.play)Handbild.prepare(false,config.close,true);
           const turn=Math.floor(i/row.pattern.length),pos=i%row.pattern.length;
           const teacher=turn<row.play;
-          if(!pos){
+          // Bei langsamer Grafik kann der erste sichtbare Schritt einer
+          // Runde auch hinter dem Taktanfang liegen.
+          if(turn!==shownTurn){
+            if(shownTurn<0&&teacher)Handbild.prepare(false,config.close,true);
+            if(shownTurn>=0&&!teacher&&shownTurn<row.play)Handbild.prepare(true);
+            shownTurn=turn;
             phase.textContent=teacher?'Hör zu · '+(turn+1)+' / '+row.play:'Jetzt du · '+(turn-row.play+1)+' / '+row.repeat;
             sentence.textContent=(label?label+' · ':'')+(teacher?(row.repeat?'Spiel mit. Gleich übernimmst du allein.':'Achte auf die Bewegung und den Klang.'):'Du spielst allein. Der Klick hilft dir, das Tempo zu halten.');
           }
@@ -217,7 +249,7 @@ window.Unterricht=(()=>{
         onDone:advance
       }).catch(error);
     }
-    Handbild.prepare(true);
+    Handbild.prepare(true,false,false,true);
     Sound.voice(row.clip,showBeat,(voice,start)=>{
       if(valid()){Handbild.speak(voice,start);captions(voice,start,valid)}
     }).catch(error);
@@ -234,6 +266,7 @@ window.Unterricht=(()=>{
   $('prevPart').onclick=()=>{if(index>0)block(index-1)};
   $('nextPart').onclick=()=>{if(index+1<config.parts.length)block(index+1)};
   $('againPart').onclick=()=>block(index);
+  pauseButton.onclick=()=>pause(!Sound.paused());
   refresh();
-  return {start,plan,clip,cancel,voices};
+  return {start,plan,clip,cancel,pause,voices};
 })();

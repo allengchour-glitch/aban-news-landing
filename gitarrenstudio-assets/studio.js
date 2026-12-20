@@ -178,19 +178,15 @@
         const notes=Array.from(tab[c]||'      ',f=>'<i>'+(f!==' '?'<em>'+f+'</em>':'')+'</i>').join('');
         return '<div class="cell" data-note="'+c+'"><span>'+(count||1+Math.floor(4*j/steps))+'</span><b>'+sign(c)+'</b><div class="tab">'+notes+'</div></div>';
       }).join('')+'</div>').join('');
-    cells=all('.cell');
+    cells=all('#score .cell');
     Handbild.reset(pattern,bpm,steps);
     if(mode!=='test'){
       cells.forEach((c,i)=>{
         const sym=pattern[i];
         if(sym==='.')return;
         c.tabIndex=0;c.setAttribute('role','button');
-        c.setAttribute('aria-label',names[sym]+' im Kontaktmoment anzeigen und anhören');
-        c.onclick=()=>{
-          stop();Handbild.focus(i);tap(sym);
-          cells.forEach((cell,j)=>cell.classList.toggle('on',i===j));
-          $('status').textContent=names[sym]+(SAITE[sym]?'':' · Standbild');
-        };
+        c.setAttribute('aria-label',names[sym]+' anhören und in Zeitlupe ansehen');
+        c.onclick=()=>detail(i,c,false);
         c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}};
       });
     }
@@ -215,6 +211,24 @@
     });
     controls();
   }
+  function detail(i,trigger,auto){
+    if(i<0||!pattern[i]||pattern[i]==='.')return;
+    stop();
+    if($('magnify').disabled){
+      tap(pattern[i]);
+      $('status').textContent=names[pattern[i]];
+      return;
+    }
+    action='detail';
+    Zeitlupe.open({symbol:pattern[i],pattern,names,sign,trigger,auto,exit:stop,
+      mark(k){
+        if(pattern[i]!==k)i=pattern.indexOf(k);
+        cells.forEach((c,j)=>c.classList.toggle('on',i===j));
+        $('status').textContent='Zeitlupe · ¼×';
+      }
+    });
+  }
+  $('magnify').onclick=()=>detail(pattern.search(/[^.]/),$('magnify'),true);
   const tempoKey=()=>pro?nr+'-'+bar:nr;
   function restoreTempo(){
     const speed=data.tempo[tempoKey()];
@@ -308,7 +322,7 @@
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
   function stop(){
-    ++serial;Unterricht.cancel();Handbild.stop();Sound.stop();
+    ++serial;Zeitlupe.close();Unterricht.cancel();Handbild.stop();Sound.stop();
     if(action==='teach'&&pattern)Handbild.reset(pattern,bpm,l.a.length);
     action='';clock=null;
     cells.forEach(x=>x.classList.remove('on'));controls();
@@ -446,7 +460,8 @@
         onReady(t){
           if(!practice){
             cells[0]?.classList.add('on');
-            Handbild.run(pro&&echo?pattern.repeat(2):sequence,bpm,t,rounds);
+            if(echo)Handbild.run(pattern,bpm,t,2*rounds,{play:1,cycle:2});
+            else Handbild.run(sequence,bpm,t,rounds);
           }
           if(practice){
             clock=t;
@@ -609,7 +624,7 @@
     $('teach').disabled=!window.Stundenstimme||!window.Stundenplan||$('voice').disabled;
   }
   function voiceAssets(){
-    $('view').disabled=!(window.Nah&&window.Links&&window.Rechts);
+    $('magnify').disabled=$('view').disabled=!(window.Nah&&window.Links&&window.Rechts);
     if(pro){
       $('voice').disabled=!Unterricht.clip(clip());
       $('tipListen').disabled=!Unterricht.clip(clip(true));
@@ -692,7 +707,7 @@
         '<div class="tech"><div><button class="pad" data-note="'+symbol+'" data-sound="'+symbol+'"><i>'+symbol+'</i>'+name+icon('speaker')+'</button>'+
         '<button class="text" data-jump="'+id+'">'+(id>=26?specialTitles[id-26]:'Übung '+letter(id))+icon('next')+'</button></div>'+
         '<p><b>'+goal+'.</b> '+how+'</p></div>').join('')+
-        '<p class="help">Tippe im Raster auf ein farbiges Feld. Die 3D-Hand hält genau in der Anschlagsposition an. Ein Punkt steht für ein Feld ohne neuen Schlag.</p>';
+      '<p class="help">Tippe im Raster auf ein farbiges Feld für die Zeitlupe. Ziehe den Regler, um die Bewegung vor und nach dem Anschlag zu sehen. Ein Punkt steht für ein Feld ohne neuen Schlag.</p>';
     all('[data-sound]').forEach(btn=>btn.onclick=()=>{
       Sound.pad(btn.dataset.sound).catch(()=>{$('modalTitle').textContent='Ton nicht verfügbar'});
     });
@@ -719,9 +734,14 @@
   };
   $('info').onclick=()=>{
     modal('Quellen & Datenschutz');
-    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck, das Live-Üben unter Noten und der Timing-Check brauchen deine Zustimmung zum Mikrofon. Der Timing-Check misst den Zeitpunkt hörbarer Anschläge. Im Profi-Studio kannst du auf Wunsch einen Versuch aufnehmen, anhören und herunterladen. Nur dein lokaler Verlauf mit Ergebnissen bleibt gespeichert. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche synthetische Lehrerstimme mit Piper und Sherpa-ONNX, Sprachdatensatz von Thorsten-Voice (CC0). KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
+    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck, das Live-Üben unter Noten und der Timing-Check brauchen deine Zustimmung zum Mikrofon. Der Timing-Check misst den Zeitpunkt hörbarer Anschläge. Im Profi-Studio kannst du auf Wunsch einen Versuch aufnehmen, anhören und herunterladen. Nur dein lokaler Verlauf mit Ergebnissen bleibt gespeichert. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche KI-Stimmen von ElevenLabs (Daniel) und Piper mit Sherpa-ONNX (Thorsten-Voice, CC0). Die Sprachaufnahmen sind vorproduziert. KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
   };
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      if(action==='teach')Unterricht.pause();
+      else stop();
+    }
+  });
   window.addEventListener('pagehide',()=>{if(pop.open)pop.close();stop()});
   load(initial.id??nr);
 })();

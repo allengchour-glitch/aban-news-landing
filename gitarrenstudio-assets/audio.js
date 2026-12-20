@@ -20,11 +20,13 @@
   const sourceFor = key => SAITE[key] ? 'n'+SAITE[key].string : key;
   const rateFor = key => SAITE[key] ? 2**(SAITE[key].fret/12) : 1;
   let ctx, bus, transport, generation = 0, lastDamp = 0, serial = 0;
+  let hold = null;
 
   function now() { return ctx ? ctx.currentTime : 0; }
 
   // An die Ausgabe im Lautsprecher annähern. Nicht alle Treiber melden eine Laufzeit.
   function audible() {
+    if (hold) return hold.at;
     if(!ctx || ctx.state!=='running') return now();
     if(typeof ctx.getOutputTimestamp==='function'){
       const t=ctx.getOutputTimestamp();
@@ -141,10 +143,34 @@
     if (transport) clearTimeout(transport.timer);
     transport = null;
     const at = now();
-    for (const node of playing) release(node, at, 0.014);
+    for (const node of playing) {
+      // Sonst würde beim nächsten Start noch der alte Ton ausblenden.
+      if (hold) node.level.disconnect();
+      release(node, at, 0.014);
+    }
+    hold = null;
+  }
+
+  // Nur im geführten Unterricht. Die Audiouhr und damit alle bereits
+  // geplanten Schläge und Ansagen halten an derselben Stelle an.
+  async function setPaused(pause) {
+    if (pause) {
+      if (hold || !ctx) return;
+      hold = {at:audible()};
+      if (transport) clearTimeout(transport.timer);
+      await ctx.suspend();
+    } else if (hold) {
+      const saved = hold;
+      await ctx.resume();
+      if (hold !== saved) return; // Inzwischen beendet oder Teil gewechselt.
+      hold = null;
+      if (saved.next) saved.next();
+      else if (transport?.start != null) pump(transport);
+    }
   }
 
   async function hit(symbol, rate) {
+    if (hold) return false;
     const token = generation, order = ++serial;
     const [, buffer] = await Promise.all([unlock(), sample(sourceFor(symbol))]);
     if (token !== generation) return false;
@@ -172,7 +198,10 @@
     if (token !== generation) return false;
     const at=now()+.035;
     play('voice', buffer, at, 1, {done: () => {
-      if (generation === token && onDone) onDone();
+      if (generation !== token || !onDone) return;
+      // Ein kurz vor der Pause eingetroffenes Tonende erst danach ausführen.
+      if (hold) hold.next = onDone;
+      else onDone();
     }});
     if(onReady)onReady(index,at,buffer.duration);
     return true;
@@ -238,6 +267,8 @@
         }
       }
     }
+    // Auch bei einer Pause im Ladevorgang steht der Einzähler schon bereit.
+    if (hold) return;
     const heard=audible();
     while (pending.length && pending[0].at <= heard + 0.0005) {
       const {slot, at} = pending.shift();
@@ -326,5 +357,18 @@
     }
   }
 
-  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, audible, clicks, clearVoices:()=>voices.clear()});
+  // Die Zeitlupe streckt nur die Bewegung. Der Ton beginnt am Kontakt
+  // und behält Tonhöhe und Klangfarbe des Originalanschlags.
+  async function strike(symbol,delay,onReady){
+    stop();
+    const token=generation;
+    const [,buffer]=await Promise.all([unlock(),sample(sourceFor(symbol))]);
+    if(token!==generation)return;
+    const at=now()+delay+.035;
+    play(symbol,buffer,at,1,{rate:rateFor(symbol)});
+    onReady(at);
+  }
+
+  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+    paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();

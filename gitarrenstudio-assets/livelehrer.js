@@ -108,7 +108,7 @@ window.Livelehrer=(()=>{
           onReady:clock=>{
             if(id!==serial)return;
             // Die zweite Runde ist stumm, die Hände zeigen weiterhin die Vorlage.
-            Handbild.run(part,bpm,clock,2*rounds);
+            Handbild.run(part,bpm,clock,2*rounds,{play:1,cycle:2});
           },
           onStep:(i,round)=>{
             if(id!==serial)return;
@@ -183,7 +183,7 @@ window.Livelehrer=(()=>{
     function follow(clock){
       Handbild.reset(pattern,tempo(),steps);
       angle(focus);
-      Handbild.run(pattern,tempo(),clock,1);
+      Handbild.run(pattern,tempo(),clock,1,{play:0});
     }
     function tick(i){
       currentBar(i);move(i);

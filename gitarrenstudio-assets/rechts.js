@@ -113,9 +113,20 @@ function clear(v,hook){
   if(up>0)for(let i=2;i<v.length;i+=3)v[i]+=up;
   return v;
 }
-function arc(name,t){
+// Zwischen Schlägen bleibt die Hand in Bereitschaft. Auf leise Tipps
+// folgt ein kürzerer Rückweg. Einzelgesten enden weiter in der Ruhepose.
+const ready={K:.12,T:.10,N:.12,g:.065,S:.13,B:.18,A:.18,p:.24,h:.24,X:.20};
+function arc(name,t,linked=false){
   const keys=data.clips[name];
-  if(!keys || t>=keys[keys.length-1][0])return data.idle;
+  if(!keys)return data.idle;
+  if(linked){
+    // Anschlag, Haken und Loslassen bleiben exakt. Erst danach läuft die
+    // Bewegung weich aus, auch bei langem Abstand zwischen zwei Schlägen.
+    const start=name==='X-'?.143:name==='X+'?.052:.035;
+    const rest=t-start, span=ready[name[0]]-start;
+    if(rest>0&&span>0)t=start+rest/Math.sqrt(1+(rest/span)**2);
+  }
+  if(t>=keys[keys.length-1][0])return data.idle;
   if(t<=0)return keys[0][1];
   let k=1;
   while(t>keys[k][0])k++;
@@ -129,6 +140,14 @@ function kind(symbol){
   if(symbol==='h0'||symbol==='h1'||symbol==='h3')return 'h';
   return symbol==='E'||symbol==='D'?'B':symbol;
 }
+function glide(a,b,u,prev,next,gap){
+  const f=u*u*(3-2*u), q=mix(a,b,f);
+  // Kleine Ausweichbewegung des Handgelenks in der Mitte des Wegs.
+  const small=prev==='g'||next==='g'||prev==='p'||prev==='h';
+  const height=small?.12:.38;
+  q[2]+=16*u*u*(1-u)*(1-u)*height*Math.min(1,gap/.32);
+  return q;
+}
 function angles(before,after,since,until,speed){
   const prev=kind(before), next=kind(after);
   const strings=prev==='A'?5:prev==='B'?4:0;
@@ -141,12 +160,12 @@ function angles(before,after,since,until,speed){
     return q;
   }
   const elapsed=left-length, tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
-  const a=arc(prev+'+',elapsed*tempo),b=arc(next+'-',right*tempo);
-  if(!before)return b;
-  if(!after || !elapsed)return a;
-  if(!right)return b;
-  const u=elapsed/(elapsed+right),f=u*u*(3-2*u);
-  return mix(a,b,f);
+  if(!before)return arc(next+'-',right*tempo);
+  if(!after||!elapsed)return arc(prev+'+',elapsed*tempo);
+  if(!right)return arc(next+'-',0);
+  const a=arc(prev+'+',elapsed*tempo,true), b=arc(next+'-',right*tempo,true);
+  const gap=elapsed+right;
+  return glide(a,b,elapsed/gap,prev,next,gap);
 }
 function snapPhase(before,after,since,until,speed){
   const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
@@ -155,13 +174,14 @@ function snapPhase(before,after,since,until,speed){
   const gap=u+v;
   // Auch in einer dichten Folge liegen am Ende des Anlaufs nur die
   // Fingerkoordinaten des Snaps an. So bleibt der Saitenkontakt präzise.
-  const pre=after==='X'?Math.min(.143/tempo,.39*gap):0;
+  // Nach einem Abstrich mehr Zeit für den Weg zur dicken Saite lassen.
+  const pre=after==='X'?Math.min(.143/tempo,(sweep?.26:.39)*gap):0;
   const post=before==='X'?Math.min(.052/tempo,.25*gap):0;
   const arrive=pre && v<pre ? v*.143/pre : .143+(v-pre)*tempo;
   const leave=post && u<post ? u*.052/post : .052+(u-post)*tempo;
   const f=Math.max(0,Math.min(1,(u-post)/Math.max(.000001,gap-pre-post)));
   const k=pre?Math.max(0,1-arrive/.090):0;
-  return {pre,post,arrive,leave,blend:f*f*(3-2*f),amount:k*k*(2-k)};
+  return {pre,post,arrive,leave,blend:f,amount:k*k*(2-k),tempo,u,v};
 }
 function snap(before,after,since,until,speed=1){
   if(before!=='X' && after!=='X')return null;
@@ -176,14 +196,15 @@ function snap(before,after,since,until,speed=1){
   return {x:15,y:2.75-15/64.8,z:1.1+dz,dz};
 }
 function pluck(before,after,since,until,speed){
-  const {pre,post,arrive,leave,blend,amount}=snapPhase(before,after,since,until,speed);
+  const {pre,post,arrive,leave,blend,amount,tempo,u,v}=snapPhase(before,after,since,until,speed);
   if((before==='A'&&since<.060)||(kind(before)==='B'&&since<.045)){
     return clear(skin(angles(before,after,since,until,speed)),false);
   }
-  const a=post?arc('X+',leave):angles(before,null,since,10,speed);
-  const b=pre?(amount?mix(data.clips['X-'][0][1],data.clips['X+'][0][1],amount):arc('X-',arrive)):
-        angles(null,after,10,until,speed);
-  const q=!before?b:!after?a:mix(a,b,blend);
+  const prev=kind(before),next=kind(after),linked=!!(before&&after);
+  const a=arc(prev+'+',post?leave:u*tempo,linked);
+  const b=amount?mix(data.clips['X-'][0][1],data.clips['X+'][0][1],amount):
+        arc(next+'-',pre?arrive:v*tempo,linked);
+  const q=!before?b:!after?a:glide(a,b,blend,prev,next,u+v-pre-post);
   return clear(skin(q),(pre&&arrive<=.143)||(post&&leave<=.052));
 }
 // before / after sind Anschläge oder null. since und until in Sekunden,

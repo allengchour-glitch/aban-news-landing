@@ -9,7 +9,7 @@
 <meta name="description" content="Übe Gitarre und Percussion in 79 Lektionen mit 3D-Lehrer und Tabs. Im Profi-Studio trainierst du Timing und Tempo mit dem Mikrofon.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
-<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=8">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=9">
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 </head>
@@ -32,6 +32,7 @@
 <symbol id="metro" viewBox="0 0 24 24"><path d="M10 3h4l6 18H4Zm2 14 8-12M6 16h12"/></symbol>
 <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
 <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 7v4"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 0 20M8 3l-2 1M3 8l-1 2m0 4 1 2m3 4 2 1"/><path d="M10 8v8l6-4Z" fill="currentColor"/></symbol>
 </svg>
 <header class="mast"><div class="wrap top">
 <a href="/" class="brand" aria-label="Abannews Startseite"><i></i>aban news</a>
@@ -64,9 +65,11 @@
 <div id="photo">
 <img src="gitarrenstudio-assets/studio.png" width="1672" height="941" alt="Akustikgitarre im Holzstudio mit Markierungen für die Schlaghand">
 <canvas id="nah" aria-label="Animierter Gitarrenlehrer mit wählbarer Handansicht" hidden></canvas>
+<div id="targets" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 <button id="view" disabled><svg><use href="#three"/></svg><span>3D-Lehrer</span></button>
 <div id="camBtns" hidden><button data-cam="lehrer">Lehrer</button><button data-cam="rechts">Schlaghand</button><button data-cam="links">Griffhand</button></div>
 <button id="voice" disabled aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
+<button id="detailSpeak" aria-pressed="false" aria-label="Tipp zur Bewegung anhören" hidden><svg><use href="#speaker"/></svg><span>Tipp</span></button>
 <button class="spot k" data-pad="K" aria-label="Kick am Steg anhören">K</button>
 <button class="spot t" data-pad="T" aria-label="Tap auf dem Schlagbrett anhören">T</button>
 <button class="spot e" data-pad="E" aria-label="Akkord anhören" hidden>Em</button>
@@ -77,10 +80,27 @@
 <div class="intro"><div class="over" id="category"></div><h2 id="title"></h2></div>
 <button id="listen" class="circle" aria-label="Groove abspielen"><svg><use href="#play"/></svg></button>
 </div>
+<section id="detail" aria-label="Einzelschlag in Zeitlupe" hidden>
+<div class="detailHead">
+<strong id="detailName"></strong>
+<div id="detailPicks" role="group" aria-label="Schlag auswählen"></div>
+<button id="detailClose" aria-label="Zeitlupe schliessen"><svg><use href="#close"/></svg></button>
+</div>
+<div id="detailTip"></div>
+<div class="detailPlay">
+<button id="detailReplay" aria-label="In Vierteltempo abspielen"><svg><use href="#play"/></svg>¼×</button>
+<div class="detailSlider">
+<input id="detailSeek" type="range" min="-400" max="400" step="1" value="0" aria-label="Bewegung vor oder nach dem Anschlag">
+<div aria-hidden="true"><span>Vorbereiten</span><b>Kontakt</b><span>Lösen</span></div>
+</div>
+<button id="detailHit" aria-label="Kontakt zeigen und anhören" title="Kontakt zeigen und anhören"><svg><use href="#target"/></svg></button>
+</div>
+</section>
 <section id="unterricht" aria-label="Geführter Unterricht">
 <div class="teacherRow">
 <button id="teach" disabled><svg><use href="#speaker"/></svg><span>Unterricht starten</span></button>
 <button id="liveClass"><svg><use href="#mic"/></svg>Live üben</button>
+<button id="magnify" aria-controls="detail" disabled><svg><use href="#time"/></svg>Zeitlupe</button>
 <button id="selectVoice" class="text">Stimme</button>
 </div>
 <div id="lessonBox" hidden>
@@ -89,7 +109,7 @@
 <p id="sentence" hidden></p>
 <div id="teachBar" hidden></div>
 <div class="teacherRow" id="teachNav">
-<button id="prevPart">‹ Zurück</button><button id="againPart">Wiederholen</button><button id="nextPart">Weiter ›</button>
+<button id="prevPart">‹ Zurück</button><button id="pausePart" aria-pressed="false">Pause</button><button id="againPart" aria-label="Teil wiederholen"><svg><use href="#loop"/></svg><span>Wiederholen</span></button><button id="nextPart">Weiter ›</button>
 </div>
 </div>
 </section>
@@ -189,17 +209,19 @@
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
-<script src="gitarrenstudio-assets/audio.js?v=6"></script>
+<script src="gitarrenstudio-assets/audio.js?v=7"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=3"></script>
 <script src="gitarrenstudio-assets/noten.js?v=3"></script>
-<script src="gitarrenstudio-assets/lehrerlippen.js?v=2"></script>
-<script src="gitarrenstudio-assets/unterricht.js?v=4"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=7"></script>
-<script src="gitarrenstudio-assets/livelehrer.js?v=2"></script>
+<script src="gitarrenstudio-assets/artikulation.js?v=1"></script>
+<script src="gitarrenstudio-assets/lehrerlippen.js?v=3"></script>
+<script src="gitarrenstudio-assets/unterricht.js?v=5"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=8"></script>
+<script src="gitarrenstudio-assets/zeitlupe.js?v=1"></script>
+<script src="gitarrenstudio-assets/livelehrer.js?v=3"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
-<script src="gitarrenstudio-assets/studio.js?v=8"></script>
+<script src="gitarrenstudio-assets/studio.js?v=9"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
@@ -208,7 +230,7 @@
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/links.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/rechts.js?v=4" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=5" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=5" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=6" defer></script>
 </body>
 </html>
