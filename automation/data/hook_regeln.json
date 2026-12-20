@@ -1,0 +1,323 @@
+{
+ "_zweck": "Kategorie-Hooks fuer Folie 1 der Karussells (automation/tiktok_karussell.py, hook_fuer). EINE Quelle: wer dieselben Kategorie-Hooks braucht (Reel-Motor), liest diese Datei statt eine eigene Liste zu pflegen.",
+ "_stand": "2026-12-20 · gemessen an 15'575 Shoptiteln (dropship/_auswahl_fehlt.jsonl, Schnappschuss 20.12.) · Messgeraet tools/karussell_tor.py --korpus",
+ "_syntax": "Alle Muster werden auf den KLEINGESCHRIEBENEN Titel angewendet (Python re, \\b ist Unicode-faehig; ein JS-Leser braucht das Flag u und muss \\b neben Umlauten durch (?<![\\p{L}]) / (?![\\p{L}]) ersetzen). feld=kopf: «muss» prueft nur den Produktkopf (Titel bis zum ersten Trenner aus kopf_trenner, z. B. «Mini Handventilator mit LED Nachtlicht» → «mini handventilator»), feld=titel: den ganzen Titel. «nicht» prueft IMMER den ganzen Titel; jeder Ausschluss traegt ein Beispiel — moeglichst ein echter Shoptitel; die wenigen konstruierten stehen in beispiel_konstruiert (Mutationsprobe: ohne den Ausschluss muss das Beispiel in die Regel fallen). «beleg» = Titel, die die Regel treffen MUESSEN. Erste passende Regel gewinnt.",
+ "kopf_trenner": "\\s+(?:mit|für|fuer|aus|inkl\\.?|inklusive|zum|zur|von|ohne|gegen|bei|plus|als|in|im)\\s+|\\s+[–—-]\\s+|\\s*[,·|(:/«»„“\"]\\s*|\\s+&\\s+",
+ "regeln": [
+  {
+   "id": "naegel",
+   "feld": "titel",
+   "hook": "Schöne Nägel zuhause?",
+   "etikett": "Beauty",
+   "muss": "n[aä]gel|\\bnails?\\b|nail[- ]?art|press[- ]?on|maniküre|pediküre|(?<!sie)gel-?lack|french[- ]?tips?",
+   "nicht": {
+    "für (hunde?|katzen?|haustiere?|tiere?)\\b|krallen": "Elektrischer Nageltrimmer für Hund & Katze",
+    "hammer|schraub|dübel|holz|bilderhaken|zange": "Doppelkopf-Schraubenlose Nägel"
+   },
+   "beleg": [
+    "Professionelle UV/LED Nageltrocknerlampe",
+    "Press On Nails Leopard-Print mit Glitzer",
+    "Katzenauge-Nagelsticker",
+    "Kissen mit Schwertblatt-Nagelblumen-Muster",
+    "Sommer Gel Nagel Sticker UV (halbgebacken)",
+    "Double Love Kette – Exquisite Nägel zum Aufkleben",
+    "Künstliche Nägel Katzenpfote"
+   ]
+  },
+  {
+   "id": "lichtwecker",
+   "feld": "titel",
+   "hook": "Aufwachen mit Licht?",
+   "etikett": "Schlafzimmer",
+   "muss": "wecklicht|lichtwecker|tageslichtwecker|sonnenaufgang",
+   "nicht": {
+    "lautsprecher|radio|projektor": "Bluetooth-Lautsprecher mit Wecker und Sonnenaufgang"
+   },
+   "beleg": [
+    "Wecklicht mit Sonnenaufgangssimulation",
+    "Nachtlicht mit Simuliertem Sonnenaufgang und Naturgeräuschen"
+   ]
+  },
+  {
+   "id": "wecker",
+   "feld": "kopf",
+   "hook": "Für deinen Nachttisch",
+   "etikett": "Schlafzimmer",
+   "muss": "wecker",
+   "nicht": {},
+   "beleg": [
+    "Digitaler Wecker mit Temperaturanzeige"
+   ]
+  },
+  {
+   "id": "hund_katze",
+   "feld": "titel",
+   "hook": "Für Hund und Katze",
+   "etikett": "Für Tierfreunde",
+   "muss": "(?=.*\\b(hund|hunde|welpe|welpen)\\b)(?=.*\\b(katze|katzen)\\b).*(?:für\\s+(hunde?|welpen|katzen?|haustiere?|vierbeiner)\\b|hunde(?!rt|motiv|print|muster|design|kopf|form|ohr)\\w+|katzen(?!auge|motiv|print|muster|design|kopf|form|ohr)\\w+|futter|napf|leine|halsband|kratz|schleckmatte|katzenklo|hundebett|geschirr|spielzeug|pullover)",
+   "nicht": {},
+   "beleg": [
+    "Edelstahl-Napf für Hunde und Katzen mit Antirutschboden",
+    "Interaktives Haustierspielzeug für Hund & Katze"
+   ]
+  },
+  {
+   "id": "hund",
+   "feld": "titel",
+   "hook": "Für deinen Hund",
+   "etikett": "Für Tierfreunde",
+   "muss": "(?=.*(hund(?!ert)|welpe))(?:.*(?:für\\s+(hunde?|welpen|haustiere?|vierbeiner)\\b|hunde(?!rt|motiv|print|muster|design|kopf|form|ohr)\\w+|futter|napf|leine|halsband|schleckmatte|hundebett))",
+   "nicht": {
+    "katze": "Katzen- und Hundeneckband"
+   },
+   "beleg": [
+    "Hundepullover für grosse Hunde",
+    "Luvo Schleckmatte für Hunde",
+    "Hundepullover mit Kürbismotiv · Halloween"
+   ]
+  },
+  {
+   "id": "katze",
+   "feld": "titel",
+   "hook": "Für deine Katze",
+   "etikett": "Für Tierfreunde",
+   "muss": "(?=.*(katze|kitten))(?:.*(?:für\\s+(katzen?|haustiere?|vierbeiner)\\b|katzen(?!auge|motiv|print|muster|design|kopf|form|ohr)\\w+|futter|napf|leine|halsband|kratz|katzenklo))",
+   "nicht": {
+    "sofabezug|couchbezug|katzenfest|kratzfest": "Corduroy Sofabezug – Katzenfest – inkl. passender Kissenhülle",
+    "nachtlicht|lampe|\\bleuchte\\b": "Katzenpfoten Nachtlicht mit Musik und USB-Ladung",
+    "puppe|katzenohren|katzen-ohren|\\btasse|becher|poster|aufkleber": "Simulation Katzenrucksack-Puppe",
+    "hund": "Katzenkratzbaum, auch für kleine Hunde",
+    "katzenbauch|katzenpfoten-?kissen": "Katzenbauch-Kissen aus Memory-Schaum"
+   },
+   "beleg": [
+    "Elektrischer Katzenspielzeug mit Fernsteuerung",
+    "Keramik Futternapf für Katzen, höhenverstellbar",
+    "Katzenhaus mit integrierter Katzentoilette"
+   ]
+  },
+  {
+   "id": "mixer_unterwegs",
+   "feld": "titel",
+   "hook": "Smoothie für unterwegs?",
+   "etikett": "Küche",
+   "muss": "(tragbar|to.?go|unterwegs).*(mixer|smoothie|shaker)|(mixer|smoothie|shaker).*(tragbar|to.?go|unterwegs)",
+   "nicht": {},
+   "beleg": [
+    "Tragbarer Mixer · 300 ml",
+    "USB-Mixer für unterwegs"
+   ]
+  },
+  {
+   "id": "bausteine",
+   "feld": "kopf",
+   "hook": "Was baust du zuerst?",
+   "etikett": "Bausteine",
+   "muss": "bausteine?\\b|baustein-|klemmbausteine?|bauklötze",
+   "nicht": {},
+   "beleg": [
+    "Sonnensystem-Modellbausteine",
+    "8-Gitter GT Rennauto Baustein-Puzzle"
+   ]
+  },
+  {
+   "id": "uhr",
+   "feld": "kopf",
+   "hook": "Zeit für eine neue Uhr?",
+   "etikett": "Uhren",
+   "muss": "\\buhr\\b|\\buhren\\b|armbanduhr|damenuhr|herrenuhr|quarzuhr|sportuhr|digitaluhr|automatikuhr|kinderuhr|taschenuhr|smartwatch",
+   "nicht": {
+    "ladekabel|ladegerät|ladestation|lade-dock|hülle|schutzfolie|displayschutz|schutzglas|panzerglas|ständer|halter": "2-in-1 Magnetisches Uhren-Ladegerät",
+    "box|tablett|aufbewahrung|kasten|etui|kissen": "Uhren-Tablett mit Nussbaumfurnier · 6 Fächer",
+    "uhrenarmband|uhrenbox|uhrenkasten|uhrenständer|uhrenbeweger|ersatzarmband|ersatzband|(arm)?band für (die )?(apple|smartwatch|samsung|xiaomi|garmin|huawei|fitbit|galaxy|mi band|uhren?|watch)": "Armbanduhren-Ersatzband",
+    "lautlos|leise": "Uhr aus Massivholz mit leisem Uhrwerk",
+    "wanduhr|tischuhr|küchenuhr|standuhr|sanduhr|wand-uhr|für die wand|wandmontage": "Uhr für die Wand",
+    "\\btaschen?\\b|crossbody|rucksack|portemonnaie": "Herrenuhren Leder Crossbody Tasche"
+   },
+   "beleg": [
+    "Quarz-Business-Uhr mit 3 kleinen Zeigern",
+    "Herren Business-Armbanduhr, Leder, Leuchtzeiger",
+    "Ultraflache Herrenuhr wasserdicht, leuchtend",
+    "Quarz-Uhr mit Stahlarmband für Herren"
+   ]
+  },
+  {
+   "id": "schmuck",
+   "feld": "kopf",
+   "hook": "Schmuck für jeden Tag",
+   "etikett": "Schmuck",
+   "muss": "halskette|\\bketten?\\b|kettchen|(hals|hüft|fuss|fuß|bauch|körper|knöchel|perlen|panzer|glieder|schlangen|figaro|tennis|arm)kett(e|en|chen)\\b|collier|ohrringe?|ohrstecker|ohrhänger|ohrclips?|creolen?\\b|armband|armbänder|armreif|\\bringe?\\b|fingerring|\\bschmuck\\b|schmuckset|schmuck-set|\\banhänger\\b|brosche|fusskette|fußkette",
+   "nicht": {
+    "smart": "Universal Smart Ring Fernbedienung",
+    "fitness|tracker|herzfrequenz|schrittzähler|pulsmesser": "Schrittzähler-Ring mit Herzfrequenz- und Blutsauerstoffmessung",
+    "tasche|koffer|gepäck|rucksack|geldbörse|portemonnaie": "Reise-Charm-Anhänger (Flugzeug, Koffer, Kamera)",
+    "socken|strumpf": "Weihnachtsstrumpf-Geschenkbeutel Anhänger",
+    "box|kästchen|ständer|organizer|aufbewahrung|kasten|halter|vitrine": "Paris Courtyard Schmuck-Organizer",
+    "ersatz|xiaomi|mi band|apple|samsung|garmin|fitbit|huawei|milanese|\\b(18|20|22|24)\\s?mm\\b": "Ersatzarmband für Xiaomi Mi Band",
+    "bluetooth|usb|kabel|sensor|notruf|projektion|duftspray|timer|infrarot|pedometer": "Notruf-Armband mit Sturzsensor und Bluetooth",
+    "display|tablett": "Holzarmband-Display aus Walnuss",
+    "kissen|sofa": "Spandex Ring Kissen für Sofa und Rückenlehne",
+    "widerstand|pilates|yoga|massage": "Hip Ring mit Widerstand – 66/76/86 cm",
+    "gerät|schuss|piercing|stecher": "Einweg-Ohrstecker-Schussgerät",
+    "bastel|diy|zum selbermachen|herstellung|perlen-set": "DIY Armband mit Buchstaben-Anhänger",
+    "light|\\blicht|lampe|\\bled\\b|led-": "LED-Lampe Ring im neuen chinesischen Stil",
+    "für (hunde?|katzen?|haustiere?)|haustier|beiss|\\bkau": "Halskette für Haustiere mit Kunstperlen",
+    "christbaum|baumschmuck|weihnachtsbaum-anhänger|baum-anhänger|tortenschmuck|kuchen|fenster": "Weihnachtsbaum-Anhänger Alpaka-Set",
+    "stickset|stickerei-set|\\bnäh": "Stickerei-Set Pfau 20 cm Ring",
+    "schlüsselanhänger|schlüsselring|schlüsselbund|handy|smartphone|brillenband": "Schlüsselanhänger-Armband aus Silikon",
+    "watch|uhr": "Uhrenarmband-Zubehör aus Edelstahl mit Dornschliesse",
+    "modell|regal|weinregal|sensory": "Metall-Ketten-Weinregal zum Aufhängen",
+    "\\bo-ring|serviettenring|gardinenring|schwimmring|beissring|zahnung|baby": "O-Ring Set 225 Stück, Gummi"
+   },
+   "beleg": [
+    "Minimalistisches Armband mit Strass",
+    "Quadratische Zirkon-Ohrringe aus Edelstahl",
+    "Vintage Armreif mit Hohlmuster",
+    "Goldfarbene Hüftkette Kunststoff 91 cm"
+   ]
+  },
+  {
+   "id": "mode",
+   "feld": "kopf",
+   "hook": "Dein neues Lieblingsteil?",
+   "etikett": "Mode",
+   "muss": "kleid(er)?\\b|(?<!ba)rock\\b|röcke\\b|bluse|hosen?\\b|jacke|mantel\\b|mäntel|hoodie|shirt|hemd(en)?\\b|pullover|pulli\\b|cardigan|beanie|mütze|schals?\\b|halstuch|sneaker|stiefel|stiefelette|(?<!hand)schuhe?\\b|(?:leder|winter|strick|kaschmir|touchscreen|fleece|plüsch|damen|herren|ski|thermo)[-\\s]?handschuhe?|jumpsuit|blazer|leggings|kimono|poncho",
+   "nicht": {
+    "kinder|baby|puppe|kostüm|kostuem": "Leder-Laufschuhe für Kinder",
+    "badetuch|handtuch": "XXL Badetuch-Kleid mit Prinzessinnen-Hut",
+    "charm|anhänger|kette|clip": "25er-Set zufällige PVC-Schuh-Charms",
+    "rollschuh|schlittschuh|inline|laufräder": "2-in-1 Rollschuhe für Sport und Freizeit",
+    "reinig|putz|pflegemittel|schuhpflege|spray|einlegesohle|schuheinlage|creme|bürste|deo": "Sneaker-Reiniger Set",
+    "massage|heiz|elektrisch|\\busb\\b": "Elektrischer Nacken- und Schultermassage-Schal",
+    "\\breifen|fahrrad|\\bkabel\\b|ladekabel|\\bauto\\b|autositz": "Fahrrad-Reifenmantel 26 Zoll",
+    "bügel|ständer|schrank|regal|\\bsack|beutel|wäschenetz|aufbewahrung|organi|halterung|trockner|spanner": "Soccer-Stiefel- Transport-Beutel",
+    "zauberstab|\\btricks?\\b|deko|huhn|figur": "Hochzeitskleid-Modell zur Dekoration",
+    "hund|katze|haustier|\\btiere?\\b|tier-": "Tier-Halstuch für kleine Tiere"
+   },
+   "beleg": [
+    "Ärmelloses, tailliertes Mini-Kleid mit Pailletten",
+    "Jacquard Cashew Fransen-Schal für Damen",
+    "Unisex Strickhandschuhe mit Touchscreen-Funktion",
+    "Leinenhemd im China-Stil für Herren"
+   ]
+  },
+  {
+   "id": "kueche",
+   "feld": "kopf",
+   "hook": "Für deine Küche",
+   "etikett": "Küche",
+   "muss": "gewürz|küchen|\\bküche\\b|kochtopf|bratpfanne|pfannen?\\b|schneidebrett|backform|backblech|backmatte|\\bbacken\\b|mixer|entsafter|besteck|schneebesen|knoblauchpresse|sparschäler|messbecher|nudelholz|zitruspresse",
+   "nicht": {
+    "auto|camping|outdoor": "Anti-Haft Backform für Outdoor",
+    "spiel|kinder|puppe|mini-küche": "Edelstahl Besteckset für Kinder mit Schneidebrett",
+    "kosmetik|make-?up|nagel|haar": "Küchenhaarschneider aus Edelstahl"
+   },
+   "beleg": [
+    "Silikon Küchenhelfer Set mit Holzgriff, 12-teilig",
+    "Gewürzregal drehbar für Küchenschrank · 15 cm",
+    "Keramik Pfeffer- und Gewürzmühle"
+   ]
+  },
+  {
+   "id": "licht",
+   "feld": "kopf",
+   "hook": "Licht an, Stimmung an",
+   "etikett": "Wohnen",
+   "muss": "lampe|leuchte\\b|leuchten\\b|lichterkette|lichtband|led-band|led-streifen|lichtstreifen|(stern|sternen|galaxie|galaxy|ozean|nebel|mond|planet|wasserwellen)\\w*-?projektor|projektion|sternenhimmel|nachtlicht|kerzenlicht|stimmungslicht|lichterbogen|led-kerzen?",
+   "nicht": {
+    "wecker": "Kabellose Bluetooth-Lautsprecher-Ladeleuchte mit Wecker",
+    "auto|fahrrad|velo|motorrad": "USB-Fahrradlampe für Nachtfahrten",
+    "taschenlampe|stirnlampe|kopflampe|notfall|arbeitslampe|werkstatt": "USB-LED-Kopflampe für Fischer",
+    "insekt|mücke|mücken|fliegen": "Mückenlampe mit LED-Licht",
+    "pflanz|grow|wachstum|aquarium|terrarium|reptil": "Pflanzen-Wachstumslampe für Setzlinge",
+    "heiz|rotlicht|infrarot|wärme": "Rotlichtlampe mit Infrarotlicht",
+    "lupe|lupen|make-?up|spiegel|kosmetik|wimpern|schmink": "LED Ausziehbare Schmink-Wandleuchte",
+    "kamera|überwachung": "Solarlampe mit Kamera Überwachung",
+    "nagel|\\buv\\b|uv-|uv/|\\bgel\\b|gel-": "UV-Lampe E17 3W",
+    "ring ?light|ringlicht|selfie|stativ|video|fotostudio|fotografie|studio": "LED-Bluetooth-Studioleuchte",
+    "anhänger|lkw|kfz|schlüsselanhänger": "Seitenmarkierungsleuchten für Anhänger · 10 Stück",
+    "ventilator|lüfter": "Campinglampe mit Ventilator und 18 LEDs",
+    "desinfekt|sterilis|uv-c|keim": "Desinfektionslampe für Zahnbürsten"
+   },
+   "beleg": [
+    "LED-Lichterkette Stern & Mond für Weihnachten",
+    "Farbprojektionslampe",
+    "LED Sternenhimmel-Projektionslampe"
+   ]
+  },
+  {
+   "id": "kissen",
+   "feld": "kopf",
+   "hook": "Für gemütliche Abende",
+   "etikett": "Wohnen",
+   "muss": "kissen\\b|kissenbezug|kissenhülle|kissenbezüge|zierkissen|dekokissen|kuscheldecke|wolldecke|sofadecke|tagesdecke|\\bplaid\\b",
+   "nicht": {
+    "still|schwanger": "Multifunktionales Schwangerschaftskissen",
+    "auto|reise|flugzeug": "Warmes Plüschkissen für Sofa oder Auto",
+    "nadel|bügel|näh": "Nadelkissen Tomate",
+    "kinder|baby|spiel|puzzle": "Kinder-Kopfkissen aus Naturlatex und Baumwolle",
+    "nacken|knie|lenden|rücken|keil|orthopäd|sitzkissen|steiss|stütz|bürostuhl|lordose": "Stützkissen für Bürostuhl – 40×40×8 cm",
+    "hals|schmerz|memory": "Schmerzfreie Halskissenkissen aus Memory-Schaum",
+    "aufblas|outdoor|camping": "Aufblasbares Outdoor-Doppelkissen",
+    "heiz|massage|elektrisch|wärmekissen": "Heizbare Kuscheldecke mit Ärmeln und Kapuze",
+    "(?<!kissen)bezug für sofa|sofabezug|sofaüberwurf|couchbezug": "Plaid Polarfleece-Sofabezug",
+    "haustier|hundekissen|katzenkissen": "Dickes Futon-Haustierkissen für Meditation",
+    "\\bbein\\b|bein-|beinkissen|hüftkissen": "Bein- und Hüftkissen",
+    "schnüffel|kau|quietsch": "Farbenfrohes Schnüffelkissen"
+   },
+   "beleg": [
+    "Kuscheldecke Hasenfell-Imitat Tie-Dye",
+    "Kissenbezug mit Tiger-Motiv"
+   ]
+  },
+  {
+   "id": "fitness",
+   "feld": "kopf",
+   "hook": "Training zuhause?",
+   "etikett": "Fitness",
+   "muss": "yoga|faszien|hantel|widerstandsband|fitnessband|pilates|springseil|kettlebell|gymnastikball|bauchtrainer|klimmzug",
+   "nicht": {
+    "tasche|beutel|rucksack|halter": "Yoga-Matten-Tasche aus bedrucktem Canvas",
+    "\\bauto\\b|reise|camping": "Yoga Reisematte faltbar für Camping"
+   },
+   "beleg": [
+    "Faltbare TPE Yoga Matte, rutschfest",
+    "Hantel-Set aus galvanisiertem Eisen für Zuhause",
+    "Faszienrolle für Yoga und Muskelentspannung"
+   ]
+  },
+  {
+   "id": "kinder",
+   "feld": "kopf",
+   "hook": "Für kleine Entdecker",
+   "etikett": "Kinder",
+   "muss": "spielzeug|lernspiel|kinderpuzzle|holzpuzzle|steckpuzzle|\\bpuzzle\\b|montessori|kuscheltier|plüschtier|stofftier",
+   "nicht": {
+    "sex|erotik|adult|erwachsen|paar": "Holzpuzzle Wolf & Fuchs – Lernspiel für Kinder und Erwachsene",
+    "\\b(500|1000|1500|2000|3000|5000)\\b": "Steampunk-Gitarren-Puzzle 1000 Teile",
+    "architektur|modellbausatz": "3D-Holzpuzzle Architektur-Modellbausatz",
+    "kau|quietsch|leckerli|zerr|laser": "Zerrspielzeug aus Baumwollseil",
+    "nylon|karotte": "Nylon-Karotten-Spielzeug",
+    "hund|katze|haustier|vogel|papagei|hamster|kaninchen|nager|aquarium": "Plüsch-Haifisch-Spielzeug für Haustiere",
+    "beagle|pudel|dackel|corgi|labrador|chihuahua|\\bmops": "Beagle-Spielzeug"
+   },
+   "beleg": [
+    "Lernspielzeug Bus",
+    "Montessori Holzspielzeug Formen"
+   ]
+  }
+ ],
+ "beispiel_konstruiert": [
+  "Bluetooth-Lautsprecher mit Wecker und Sonnenaufgang",
+  "Desinfektionslampe für Zahnbürsten",
+  "Fahrrad-Reifenmantel 26 Zoll",
+  "Katzenkratzbaum, auch für kleine Hunde",
+  "Nadelkissen Tomate",
+  "O-Ring Set 225 Stück, Gummi",
+  "Sneaker-Reiniger Set",
+  "Solarlampe mit Kamera Überwachung",
+  "Uhr für die Wand",
+  "Yoga Reisematte faltbar für Camping"
+ ],
+ "kopf_komma": "Endet der Kopf vor einem Komma auf ein Adjektiv (Wortende in kopf_adjektiv), gehoert das naechste Stueck dazu: «Ärmelloses, tailliertes Mini-Kleid» → «ärmelloses, tailliertes mini-kleid».",
+ "kopf_adjektiv": "(es|er|en|em|e)$"
+}

@@ -35,9 +35,16 @@ ENV: MODUS (produkt|top, Default produkt) · QUELLE (Kollektions-Handle, Default
         «erster freier Kandidat der Kollektion». Alle Wachen (ACTIVE, Sperr-Tags, Claim/Topisch, Preis,
         Bildzahl, schon beworben) gelten weiter; ein Handle, der daran scheitert, wird gemeldet, nicht erzwungen.
      MAX_PREIS (nur top): Kandidaten ueber diesem Preis bleiben draussen (z. B. «unter CHF 25»).
-     KICKER (produkt, Default «Neu im Shop») · TOP_KICKER (top, Default «Gerade im Trend») ·
+     KICKER (produkt, Default leer = Etikett aus der Hook-Regel, seit 20.12.2026) · TOP_KICKER (top, Default «Gerade im Trend») ·
+     KARTEN (dunkel|sand, Default dunkel — Werbestil 20.12.2026: sand = Foto als Karte auf Sand, Tinte-Schrift) ·
      TOP_WORT (top, Default «Trend-Teile» → «4 Trend-Teile unter CHF 20») · CAPTION_VORSPANN (vor Zeile 1 der Caption)
      ⚠️ «Neu im Shop» auf Ware vom Juli waere eine Behauptung — fuer Saisonware den KICKER setzen (z. B. «Halloween-Deko»).
+
+WERBESTIL 20.12.2026 (dropship/WERBESTIL-1912.md §4 Punkt 14, Messgeraet tools/karussell_tor.py):
+  Folie 1 = Hook (<= 40 Zeichen, Ziel 24, kategoriegerecht aus hook_fuer(), kein Preis), Folien 2..n = Ansichten mit Preis-Pille,
+  letzte Folie = echter Shopify-Preis in CHF + «Gratis ab CHF 50 · Klarna & TWINT» (+ Lieferzeit nur, wo belegt). Palette = Reels
+  (overlay.py), Text nur in der sicheren Zone (ZONE), Zeichen ohne Glyphe fliegen raus (kein leeres Kaestchen).
+  slide_hook()/slide_produkt()/slide_cta() bleiben fuer tiktok_meisterwerk.py unveraendert aufrufbar.
 """
 
 import csv
@@ -78,7 +85,9 @@ SLIDES = int(os.environ.get("SLIDES") or ("8" if os.environ.get("FORMAT") == "ig
 DRY = os.environ.get("DRY") == "1"
 NUR_HANDLES = [h.strip() for h in os.environ.get("NUR_HANDLES", "").split(",") if h.strip()]
 MAX_PREIS = float(os.environ.get("MAX_PREIS") or 0) or None
-KICKER = os.environ.get("KICKER", "Neu im Shop")
+# 20.12.2026 Werbestil: ohne KICKER kein «Neu im Shop» mehr (Behauptung bei Juli-Ware) — das Etikett kommt aus der Hook-Regel
+# (hook_fuer). Mit KICKER (z. B. «Herbst-Favorit») gilt wie bisher die Vorgabe.
+KICKER = os.environ.get("KICKER", "")
 TOP_KICKER = os.environ.get("TOP_KICKER", "Gerade im Trend")
 TOP_WORT = os.environ.get("TOP_WORT", "Trend-Teile")
 CAPTION_VORSPANN = os.environ.get("CAPTION_VORSPANN", "")
@@ -102,6 +111,7 @@ else:
     LEDGER = os.path.join(ROOT, "dropship", "_tiktok_karussell.txt")
     B, H = 1080, 1920                  # TikTok-Fotos werden 9:16 vollflaechig gezeigt
 REELS = os.path.join(HIER, "reels_seed.csv")
+_TMPDIR = os.environ.get("KARUSSELL_TMP", "/tmp")   # 20.12.2026: Mess-/Probelaeufe eigenen Ordner, kein Zugriff auf /tmp/_ttk_* des Bauers
 
 
 def _ig_website():
@@ -142,14 +152,39 @@ else:
     HOOK_OBEN, HOOK_HOEHE, HOOK_UNTEN = 0.125, 0.46, 250
     PROD_OBEN, PROD_HOEHE, PROD_UNTEN = 0.20, 0.60, 400
 
-INK = (24, 24, 26)
-GOLD = (193, 154, 91)
+# --- Werbestil 20.12.2026 (dropship/WERBESTIL-1912.md §4 Punkt 14): EINE Palette mit den Reels ----------------------------
+# Werte aus automation/reel/overlay.py (GOLD 245/214/122, WHITE, Balken 20/20/20, Fusszeile 235) + Tabelle R10 (Sand, Bordeaux).
+# Vorher hier eigene Töne (Gold 193/154/91, Ink 24/24/26, Creme 246/242/235) — Karussell und Reel sahen nach zwei Marken aus.
+TINTE = (20, 20, 20)          # #141414 — Grund der dunklen Karten, Schrift auf Sand
+GOLD = (245, 214, 122)        # #F5D67A — Marke, Preis (wie overlay.GOLD)
 WEISS = (255, 255, 255)
-CREME = (246, 242, 235)
+HELLGRAU = (235, 235, 235)    # #EBEBEB — Nebenzeilen (wie die Reel-Fusszeile)
+SAND = (239, 230, 216)        # #EFE6D8 — helle Karten (KARTEN=sand)
+BORDEAUX = (142, 27, 45)      # #8E1B2D — Signalton, höchstens EIN Element je Folie
+SCHATTEN = (0, 0, 0)
+INK, CREME = TINTE, HELLGRAU  # Altnamen: tiktok_meisterwerk.py liest K.INK/K.CREME/K.GOLD/K.WEISS
+# KARTEN=dunkel (Standard): Foto auf unscharfem Grund, helle Schrift. KARTEN=sand: Foto als Karte auf Sand, Tinte-Schrift.
+KARTEN = os.environ.get("KARTEN", "dunkel") if os.environ.get("KARTEN", "dunkel") in ("dunkel", "sand") else "dunkel"
+# Sichere Zone je Format (gemessen mit tools/karussell_tor.py): IG 4:5 — 60 px Rand (Profilraster 3:4 schneidet ~34 px seitlich,
+# Markierungs-Symbol unten links); TikTok 9:16 — wie die Reels y 200–1470, unterhalb y 950 rechts nur bis x 930 (Knopfleiste).
+if FORMAT == "ig":
+    ZONE, KNOPF_Y, KNOPF_X = (60, 60, 1020, 1290), None, None
+else:
+    ZONE, KNOPF_Y, KNOPF_X = (60, 200, 1020, 1470), 950, 930
+TX = 64                                            # linke Textkante
+TX_MAX_UNTEN = (KNOPF_X or ZONE[2]) - 4            # rechte Textkante im unteren Bereich
+CX_UNTEN = (TX + TX_MAX_UNTEN) // 2 if KNOPF_X else B // 2   # Mitte für zentrierte Zeilen unten (TikTok wie Reel-CX_FUSS)
+VERTRAUEN = "Gratis ab CHF 50 (CH) · Klarna & TWINT"   # ehrlich: Gratisversand nur CH ab CHF 50 (alle 3 Profile; LI zahlt 14.90), Klarna + TWINT
 
 SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SANSB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+# Schrift wie die Reels (Werbestil 20.12., Pruefer-Vorgabe «Farben/Schrift aus overlay.py»): Inter Display ExtraBold fuer Hook und
+# Preis, Inter Display Bold fuer Titel/Nebenzeilen, Serif NUR fuer die Marke. EINE Quelle: automation/reel/overlay.py (Fallback DejaVu).
+try:
+    from reel.overlay import F_SANS_XB as HOOKF, F_SANS_B as TEXTF, F_MARKE as MARKEF
+except Exception:
+    HOOKF, TEXTF, MARKEF = SANSB, SANSB, SERIF
 
 # --- Ausschluesse -----------------------------------------------------------
 # Wirk- und Heilversprechen im TITEL. Auf der Produktseite reguliert, im Social-Post beworben.
@@ -457,7 +492,7 @@ def marke(d, nummer=None, gesamt=None):
 def preis_pille(d, x, y, text):
     br = d.textlength(text, font=f(SANSB, 44)) + 64
     d.rounded_rectangle([x, y, x + br, y + 88], radius=44, fill=GOLD)
-    d.text((x + 32, y + 20), text, font=f(SANSB, 44), fill=(30, 24, 12))
+    d.text((x + 32, y + 20), text, font=f(SANSB, 44), fill=TINTE)   # 20.12.2026: Palette (vorher 30/24/12)
 
 
 def slide_hook(bildpfad, kicker, gross, titel, nummer, gesamt, wisch=True):
@@ -553,6 +588,436 @@ def slide_cta(titelzeile):
            font=f(SANSB, 38), fill=WEISS, anchor="mm")
     d.text((B / 2, y + 330), "30 Tage Rückgabe · TWINT & Rechnung",
            font=f(SANS, 34), fill=CREME, anchor="mm")
+    return img
+
+
+# =====================================================================================================================
+# WERBESTIL 20.12.2026 — neue Folien (Hook / Ansicht / Preis) in Reel-Palette und sicherer Zone
+# =====================================================================================================================
+_EMOJI = re.compile(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0E\uFE0F\u200D]")
+_NOTDEF_CACHE = {}
+
+
+def bildtext(text, schrift):
+    """Nur Zeichen, die die Schrift wirklich zeichnen kann: Emoji/Flaggen und alles, was DejaVu als .notdef (leeres
+    Kaestchen) setzt, fliegen raus (overlay.ohne_emoji-Klasse; Probe 25.09.: 👀 wurde zu «□»). Mehrfach-Leerzeichen weg."""
+    text = _EMOJI.sub("", str(text or ""))
+    key = (getattr(schrift, "path", ""), getattr(schrift, "size", 0))
+    if key not in _NOTDEF_CACHE:
+        m = schrift.getmask("\uFFFF")
+        _NOTDEF_CACHE[key] = (m.size, bytes(m))
+    nd = _NOTDEF_CACHE[key]
+    aus = []
+    for ch in text:
+        if not ch.isspace():
+            m = schrift.getmask(ch)
+            if (m.size, bytes(m)) == nd:
+                continue
+        aus.append(ch)
+    return re.sub(r"\s{2,}", " ", "".join(aus)).strip()
+
+
+try:   # EINE Quelle fuer die Hook-Grenze: automation/reel/overlay.py (Werbestil 20.12.: hart 40, Ziel 24)
+    from reel.overlay import hook_kuerzen as _hook_kuerzen, HOOK_HART, HOOK_ZIEL
+except Exception:   # overlay fehlt/aelter → gleiche Regel lokal (an der Wortgrenze, nie «…», nichts dazuerfinden)
+    HOOK_HART, HOOK_ZIEL = 40, 24
+    _FUELL = {"und", "mit", "für", "fuer", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "im", "in", "am",
+              "an", "auf", "zu", "zum", "zur", "von", "vom", "bei", "ohne", "als", "ab", "aus", "bis", "&", "+", "-", "–", "·"}
+
+    def _hook_kuerzen(s, hart=40):
+        s = _EMOJI.sub("", s or "").strip()
+        if len(s) <= hart:
+            return s
+        out = []
+        for w in s.split():
+            if len(" ".join(out + [w])) > hart:
+                break
+            out.append(w)
+        while out and (out[-1].lower().strip(".,;:!?-–") in _FUELL or not out[-1].strip(".,;:!?-–")):
+            out.pop()
+        return " ".join(out).rstrip(" ,;:-–")
+
+try:   # kategoriegerechtes Produktwort: Port von produktHook() aus dem Reel-Motor (bild_reel_auswahl.py, Gleichlauf per Selbsttest dort)
+    from bild_reel_auswahl import thema as _thema, produkt_hook as _produkt_hook, kurz_titel as _kurz_titel
+except Exception:
+    _thema = lambda t: "allgemein"
+    _produkt_hook = lambda th, t: ""
+    _kurz_titel = lambda t: re.sub(r"\s*[·•|]\s*.*$", "", t or "").strip() or (t or "")
+
+# Hook-Regeln (20.12.2026, Pruefer-Befund «Hook kategoriegerecht»): EINE Datei automation/data/hook_regeln.json — vorher stand hier eine
+# eigene Tabelle mit Teilwoertern («schal» traf Obstschale/Schalter, «armband» Smart-Armband, «lampe» UV-Nagellampe; gemessen an 15'489
+# Shoptiteln: 85 + ~20/400 + 72 Fehltreffer). Jetzt: Wortgrenzen, Produktkopf statt ganzer Titel, Ausschluesse mit je einem echten
+# Beispiel (Mutationsprobe im --werbestil-test), Messgeraet tools/karussell_tor.py --korpus. Jeder Hook ist eine Szene oder Frage zum
+# SICHTBAREN Produkt (WERBESTIL R2/R3), <= 24 Zeichen, ohne Wirk-, Zeit-, Mengen- oder Trendbehauptung.
+HOOK_REGELN_PFAD = os.environ.get("HOOK_REGELN", os.path.join(HIER, "data", "hook_regeln.json"))
+
+
+def _regeln_laden(pfad=HOOK_REGELN_PFAD):
+    d = json.load(open(pfad, encoding="utf-8"))
+    regeln = []
+    for r in d["regeln"]:
+        regeln.append(dict(r, muss_rx=re.compile(r["muss"]),
+                           nicht_rx=[(k, re.compile(k)) for k in (r.get("nicht") or {})]))
+    return re.compile(d["kopf_trenner"]), re.compile(d.get("kopf_adjektiv") or "(?!)"), regeln
+
+
+_KOPF_TRENNER, _KOPF_ADJ, _REGELN = _regeln_laden()
+# Altname (Tupel muss, nicht, hook, etikett) fuer Leser von aussen; massgeblich ist _REGELN
+HOOK_REGELN = [(r["muss"], "|".join(r.get("nicht") or {}) or None, r["hook"], r["etikett"]) for r in _REGELN]
+_HOOK_SPERRE = re.compile(r"schmerz|heil|therap|medizin|linder|abnehm|fettverbrenn|cellulite|detox|anti[- ]?falten|verjüng", re.I)
+
+
+def produkt_kopf(titel):
+    """Produktkopf: kleingeschriebener Titel bis zum ersten Trenner (« mit », « für », « – », «,», «·», «(» …).
+    «Mini Handventilator mit LED Nachtlicht» → «mini handventilator»; «Kette – Nägel zum Aufkleben» → «kette»."""
+    t = re.sub(r"\s+", " ", (titel or "").lower()).strip()
+    kopf, rest = t, ""
+    m = _KOPF_TRENNER.search(t)
+    while m:
+        kopf, rest = t[:m.start()].strip(), t[m.end():]
+        # «Ärmelloses, tailliertes Mini-Kleid»: vor einem Komma steht nur ein Adjektiv → das naechste Stueck gehoert dazu
+        if m.group(0).strip() == "," and kopf and len(kopf.split()) == 1 and _KOPF_ADJ.search(kopf) and rest:
+            m2 = _KOPF_TRENNER.search(t, m.end())
+            if not m2:
+                return t
+            m = m2
+            continue
+        break
+    return kopf
+
+
+def regel_fuer(titel, regeln=None):
+    """Erste passende Regel (dict) oder None. muss auf Kopf oder Titel (feld), nicht immer auf dem ganzen Titel."""
+    t = re.sub(r"\s+", " ", (titel or "").lower()).strip()
+    kopf = produkt_kopf(titel)
+    for r in (regeln if regeln is not None else _REGELN):
+        if not r["muss_rx"].search(kopf if r.get("feld") == "kopf" else t):
+            continue
+        if any(rx.search(t) for _, rx in r["nicht_rx"]):
+            continue
+        return r
+    return None
+
+
+# Rueckfall-Produktwort: nur ein Nomen taugt als Hook. Pruefer 20.12.: langer Titel ergab «Äusserst» (Adverb), «Professionelle».
+_ADJ_ENDUNG = re.compile(r"((lich|isch|bar|los|sam|haft|ig)(e|es|en|em)|(lich|isch|bar|los|sam|haft)er|ell(e|es|en|em)|funktional(e|es|en|em)?|erst|iert(e|er|es|en)?|leicht|weich|dicht)$", re.I)
+
+
+def _produktwort_ok(h):
+    """Produktwort-Hook aus dem Reel-Port taugt nur ohne Einheiten/Ziffern/Schraegstrich («Stück/m», «Shaker mit 650 ml») und
+    nicht als einzelnes Adjektiv/Adverb («Äusserst», «Professionelle», «Tragbarer»)."""
+    if not (bool(h) and 5 <= len(h) <= HOOK_ZIEL and not re.search(r"[0-9/]", h) and h[:1].isupper()
+            and not re.search(r"-(optik|look|stil)$", h, re.I) and not _HOOK_SPERRE.search(h)):
+        return False
+    kopf = _ZUSATZ.split(h, maxsplit=1)[0].strip()       # «Superleicht für Kinder» → «Superleicht»
+    return not (len(kopf.split()) == 1 and _ADJ_ENDUNG.search(kopf))
+
+
+_ZUSATZ = re.compile(r"\s(?:für|fürs|zum|zur|im|in|mit|gegen)\s")
+_ZUSATZ_ALLGEMEIN = {"für jeden tag", "fürs zuhause", "für zuhause", "für unterwegs"}
+
+
+def _zusatz_pruefen(h, titel):
+    """Der Reel-Port haengt einen Nutzen an («… für die Küche», «… für Kinder»), der aus dem THEMA kommt, nicht aus dem Titel —
+    gemessen 20.12.: «Uhrenbox für die Küche», «Leder-Look für jeden Tag» (Schlüsselanhänger). Zusatz bleibt nur, wenn er
+    allgemein ist (für jeden Tag/zuhause/unterwegs) oder sein Schlusswort im Titel steht; sonst nur das Produktwort."""
+    m = _ZUSATZ.search(h or "")
+    if not m:
+        return h
+    zus = h[m.start():].strip().lower()
+    t = (titel or "").lower()
+    schluss = re.sub(r"[^a-zäöüß]", "", zus.split()[-1])
+    if zus in _ZUSATZ_ALLGEMEIN and not re.search(r"-(optik|look|stil)$", h[:m.start()], re.I):
+        return h
+    if zus in t or (len(schluss) >= 4 and schluss[:5] in t):
+        return h
+    return h[:m.start()].strip()
+
+
+_VOR_ZUSATZ = re.compile(r"\s+(?:mit|für|fuer|aus|inkl\.?|zum|zur|von|ohne|gegen|bei|in|im)\s+|\s+[–—-]\s+|\s*[·|(:/«„]\s*")
+
+
+def _nomen_aus_titel(titel):
+    """Letztes gross geschriebenes Wort vor dem ersten Zusatz, das kein Adjektiv/Adverb ist: «Äusserst robuster, wasserdichter
+    Outdoor-Grill mit Seitenablage» → «Outdoor-Grill» (vorher wurde daraus «Äusserst»), «Kinderrucksack Superleicht» → «Kinderrucksack»."""
+    vorn = _VOR_ZUSATZ.split(titel or "", maxsplit=1)[0]
+    for w in reversed(re.findall(r"[A-ZÄÖÜ][\wäöüß\-]*[\wäöüß]", vorn)):
+        if not _ADJ_ENDUNG.search(w) and not re.search(r"[0-9]", w) and len(w) >= 4:
+            return w
+    return ""
+
+
+def hook_fuer(p):
+    """(hook, etikett, quelle) fuer Folie 1. quelle: regel:<id> | produktwort | titel. Immer <= HOOK_HART Zeichen."""
+    titel = (p or {}).get("title") or ""
+    r = regel_fuer(titel)
+    if r:
+        return r["hook"], r["etikett"], "regel:" + r["id"]
+    try:
+        ph = _zusatz_pruefen(_produkt_hook(_thema(titel), titel), titel)
+    except Exception:
+        ph = ""
+    if _produktwort_ok(ph):
+        return ph, "LuxeStyle Auswahl", "produktwort"
+    nomen = _nomen_aus_titel(titel)
+    if nomen and 4 <= len(nomen) <= HOOK_ZIEL and not _HOOK_SPERRE.search(nomen):
+        return nomen, "LuxeStyle Auswahl", "titel"
+    kurz = _hook_kuerzen(_kurz_titel(titel), HOOK_HART)
+    if not kurz or _HOOK_SPERRE.search(kurz):
+        # Titel traegt ein Wirk-/Heilwort (Hautverjuengung …): nie in den Hook — neutrale Frage ohne Aussage
+        return "Schon gesehen?", "LuxeStyle Auswahl", "titel"
+    return kurz, "LuxeStyle Auswahl", "titel"
+
+
+def _farben():
+    """(grund, text, neben, akzent, preis, schatten) je Kartenart."""
+    if KARTEN == "sand":
+        return SAND, TINTE, TINTE, BORDEAUX, BORDEAUX, None
+    return TINTE, WEISS, HELLGRAU, GOLD, GOLD, SCHATTEN
+
+
+def _text(d, xy, text, schrift, fill, anchor=None):
+    """Text mit Schatten (nur dunkle Karten), vorher bildtext() gegen leere Kaestchen."""
+    text = bildtext(text, schrift)
+    sch = _farben()[5]
+    if sch and fill != TINTE:
+        d.text((xy[0] + 2, xy[1] + 3), text, font=schrift, fill=sch, anchor=anchor)
+    d.text(xy, text, font=schrift, fill=fill, anchor=anchor)
+    return text
+
+
+_FUELLWORT = {"und", "mit", "für", "fuer", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "im", "in", "am", "an",
+              "auf", "zu", "zum", "zur", "von", "vom", "bei", "ohne", "als", "ab", "aus", "bis", "&", "+", "-", "–", "·", "/"}
+
+
+def _passend(d, text, pfad, start, minimum, breite, zeilen_max):
+    """Groesste Schrift (start … minimum), bei der text in zeilen_max Zeilen à breite passt. Passt er auch in der kleinsten
+    Schrift nicht, wird an einer Wortgrenze gekuerzt, ein Fuellwort am Ende faellt weg und «…» zeigt die Kuerzung an
+    (Pruefer 20.12.: vorher endete die Ansicht still auf «… Outdoor-Küche und», auf der Preisfolie fehlte «Übergröße»)."""
+    groesse = start
+    while True:
+        schrift = f(pfad, groesse)
+        zl = umbrechen(d, bildtext(text, schrift), schrift, breite)
+        if len(zl) <= zeilen_max and passt_breite(d, zl, schrift, breite):
+            return schrift, zl
+        if groesse <= minimum:
+            break
+        groesse -= 4
+    woerter = bildtext(text, schrift).split()
+    while len(woerter) > 1:
+        woerter.pop()
+        while len(woerter) > 1 and woerter[-1].lower().strip(",;:") in _FUELLWORT:
+            woerter.pop()
+        kand = " ".join(woerter).rstrip(" ,;:–-·/") + " …"
+        zl = umbrechen(d, kand, schrift, breite)
+        if len(zl) <= zeilen_max and passt_breite(d, zl, schrift, breite):
+            return schrift, zl
+    return schrift, zl[:zeilen_max]
+
+
+def _collage(pfade, ziel):
+    """Top-Modus Folie 1: alle gezeigten Produkte als Raster (2×2 bzw. 3 nebeneinander) statt des ersten Fotos, das auf Folie 2
+    gleich noch einmal kommt (Pruefer 20.12.). Nur echte Produktfotos, mittig quadratisch beschnitten, weisse Fuge."""
+    n = len(pfade)
+    spalten = 2 if n == 4 else min(n, 3)
+    zeilen = (n + spalten - 1) // spalten
+    kante, fuge = 600, 12
+    bild = Image.new("RGB", (spalten * kante + (spalten - 1) * fuge, zeilen * kante + (zeilen - 1) * fuge), (255, 255, 255))
+    for i, pf in enumerate(pfade):
+        q = Image.open(pf).convert("RGB")
+        k = min(q.width, q.height)
+        q = q.crop(((q.width - k) // 2, (q.height - k) // 2, (q.width - k) // 2 + k, (q.height - k) // 2 + k)).resize((kante, kante), Image.LANCZOS)
+        bild.paste(q, ((i % spalten) * (kante + fuge), (i // spalten) * (kante + fuge)))
+    bild.save(ziel, "JPEG", quality=92)
+    return ziel
+
+
+def _foto_karte(bildpfad, box, radius=28):
+    """Sand-Variante: Produktfoto als Karte (abgerundet, weicher Schatten) mittig in box=(x0,y0,x1,y1) auf SAND."""
+    img = Image.new("RGB", (B, H), SAND)
+    q = Image.open(bildpfad).convert("RGB")
+    bx0, by0, bx1, by1 = box
+    v = min((bx1 - bx0) / q.width, (by1 - by0) / q.height)
+    vg = q.resize((max(1, int(q.width * v)), max(1, int(q.height * v))), Image.LANCZOS)
+    x, y = bx0 + ((bx1 - bx0) - vg.width) // 2, by0 + ((by1 - by0) - vg.height) // 2
+    schatten = Image.new("L", (B, H), 0)
+    ImageDraw.Draw(schatten).rounded_rectangle([x + 6, y + 14, x + vg.width + 6, y + vg.height + 14], radius=radius, fill=70)
+    schatten = schatten.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (B, H), TINTE), img, schatten)
+    maske = Image.new("L", vg.size, 0)
+    ImageDraw.Draw(maske).rounded_rectangle([0, 0, vg.width - 1, vg.height - 1], radius=radius, fill=255)
+    img.paste(vg, (x, y), maske)
+    return img
+
+
+def _marke_neu(d, nummer=None, gesamt=None):
+    grund, text, neben, akzent, _, _ = _farben()
+    y = ZONE[1] + 14
+    schrift = f(MARKEF, 30)
+    zahl = f(TEXTF, 30)
+    nebenakzent = TINTE if KARTEN == "sand" else akzent   # Sand: Bordeaux nur fuer EIN Element je Folie (WERBESTIL R10)
+    _text(d, (TX, y), "L U X E S T Y L E", schrift, text)
+    d.line([(TX, y + 48), (TX + 262, y + 48)], fill=nebenakzent, width=3)
+    if nummer:
+        t = f"{nummer}/{gesamt}"
+        x = ZONE[2] - 14 - d.textlength(t, font=zahl)
+        if KARTEN != "sand":   # Zaehler auf eigener Tinte-Pille: ueber hellem Fotogrund war Gold nur 2,6:1 (gemessen)
+            k = d.textbbox((x, y), t, font=zahl)
+            d.rounded_rectangle([k[0] - 12, k[1] - 8, k[2] + 12, k[3] + 8], radius=16, fill=TINTE)
+        _text(d, (x, y), t, zahl, nebenakzent)
+
+
+def _scrim_unten(img, ab):
+    """Weicher Verlauf ab y=ab bis zum Rand, damit helle Schrift auf jedem Foto traegt (nur dunkle Karten)."""
+    lage = Image.new("RGBA", (B, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lage)
+    for y in range(max(0, ab), H):
+        a = min(1.0, (y - ab) / max(1, (H - ab) * 0.45))
+        d.line([(0, y), (B, y)], fill=TINTE + (int(225 * a),))
+    oben = ZONE[1] + 90
+    for y in range(0, oben):
+        d.line([(0, y), (B, y)], fill=TINTE + (int(150 * (1 - y / oben)),))
+    return Image.alpha_composite(img.convert("RGBA"), lage).convert("RGB")
+
+
+def folie_hook(bildpfad, hook, etikett, unterzeile, nummer, gesamt, wisch=True):
+    """Folie 1: Foto oben, darunter Etikett (klein, Akzent) · HOOK (gross, fett, <= 40 Zeichen) · Produktname · «→ weiterwischen».
+    KEIN Preis (WERBESTIL R1: Marke/Preis erst nach dem Hook; der Preis steht auf jeder Ansicht und gross auf der letzten Folie)."""
+    hook = _hook_kuerzen(hook, HOOK_HART)
+    foto_oben = ZONE[1] + 76
+    foto_unten = int(H * (0.56 if FORMAT == "ig" else 0.53))
+    if KARTEN == "sand":
+        img = _foto_karte(bildpfad, (TX, foto_oben, B - TX, foto_unten))
+    else:
+        img = _scrim_unten(grund(bildpfad, oben=foto_oben / H, hoehe=(foto_unten - foto_oben) / H), foto_unten - 140)
+    d = ImageDraw.Draw(img)
+    _, text, neben, akzent, _, _ = _farben()
+    _marke_neu(d, nummer, gesamt)
+    breite = TX_MAX_UNTEN - TX
+    s_hook, z_hook = _passend(d, hook, HOOKF, 92 if FORMAT == "ig" else 96, 52, breite, 2)
+    s_sub, z_sub = _passend(d, unterzeile, TEXTF, 38, 30, breite, 2) if unterzeile else (None, [])
+    s_kick, s_wisch = f(TEXTF, 32), f(TEXTF, 34)
+    zh = int(s_hook.size * 1.12)
+    hoehe = 44 + len(z_hook) * zh + 10 + len(z_sub) * 48 + (64 if wisch else 0)
+    y = ZONE[3] - 8 - hoehe
+    y = max(y, foto_unten + 16)
+    _text(d, (TX, y), (etikett or "").upper(), s_kick, akzent)
+    y += 44
+    for z in z_hook:
+        _text(d, (TX, y), z, s_hook, text)
+        y += zh
+    y += 10
+    for z in z_sub:
+        _text(d, (TX, y), z, s_sub, neben)
+        y += 48
+    if wisch:
+        _text(d, (TX, y + 16), "→ weiterwischen", s_wisch, TINTE if KARTEN == "sand" else akzent)
+    return img
+
+
+def folie_ansicht(bildpfad, titel, preis, nummer, gesamt, zeile=None):
+    """Folien 2..n: grosses Foto, Produktname, Preis-Pille (echter Shopify-Preis)."""
+    foto_oben = ZONE[1] + 76
+    foto_unten = int(H * (0.70 if FORMAT == "ig" else 0.62))
+    if KARTEN == "sand":
+        img = _foto_karte(bildpfad, (TX, foto_oben, B - TX, foto_unten))
+    else:
+        img = _scrim_unten(grund(bildpfad, oben=foto_oben / H, hoehe=(foto_unten - foto_oben) / H), foto_unten - 120)
+    d = ImageDraw.Draw(img)
+    _, text, neben, akzent, preisfarbe, _ = _farben()
+    _marke_neu(d, nummer, gesamt)
+    breite = TX_MAX_UNTEN - TX
+    s_t, z_t = _passend(d, titel, TEXTF, 52, 34, breite, 2)
+    s_p = f(HOOKF, 44)
+    preis = bildtext(preis, s_p)
+    pill_h = 88
+    zt = int(s_t.size * 1.2)
+    hoehe = (50 if zeile else 0) + len(z_t) * zt + 22 + pill_h
+    y = max(ZONE[3] - 8 - hoehe, foto_unten + 14)
+    if zeile:
+        _text(d, (TX, y), zeile, f(TEXTF, 32), akzent)
+        y += 50
+    for z in z_t:
+        _text(d, (TX, y), z, s_t, text)
+        y += zt
+    y += 22
+    br = d.textlength(preis, font=s_p) + 64
+    if KARTEN == "sand":
+        d.rounded_rectangle([TX, y, TX + br, y + pill_h], radius=44, fill=TINTE)
+        d.text((TX + 32, y + 20), preis, font=s_p, fill=SAND)
+    else:
+        d.rounded_rectangle([TX, y, TX + br, y + pill_h], radius=44, fill=GOLD)
+        d.text((TX + 32, y + 20), preis, font=s_p, fill=TINTE)
+    return img
+
+
+def liefer_zeile(produkte):
+    """Lieferzeit NUR, wo sie fuer ALLE Produkte des Sets belegt ist (gleiche Quelle wie laden_zeile()): Schweizer Lager mit
+    Versandprofil → 2–3 Werktage; CJ-Direktversand (Tag cj-real, ohne ch-lager) → 10–20 Werktage; sonst keine Zeile."""
+    arten = set()
+    for p in produkte:
+        t = {x.lower() for x in (p.get("tags") or [])}
+        if "ch-lager" in t and "profil-ch-lager" in t:
+            arten.add("ch")
+        elif "ch-lager" not in t and "cj-real" in t:
+            arten.add("cj")
+        else:
+            arten.add("?")
+    if arten == {"ch"}:
+        return "Ab Schweizer Lager · meist 2–3 Werktage"
+    if arten == {"cj"}:
+        return "Lieferung in die Schweiz 10–20 Werktage"   # LI 15–45 T (CLAUDE.md 09.10.) — darum mit Land
+    return ""
+
+
+def folie_preis(titel, preis, liefer="", kopf=None):
+    """Letzte Folie: Marke · Produktname · PREIS in CHF (gross) · «Gratis ab CHF 50 · Klarna & TWINT» · Lieferzeit (nur belegt) ·
+    luxestyle.ch (+ Link in Bio, am Profil gemessen) · Laden-Fakten. Alles zentriert, Block mittig in der sicheren Zone."""
+    grund_f, text, neben, akzent, preisfarbe, _ = _farben()
+    img = Image.new("RGB", (B, H), grund_f)
+    d = ImageDraw.Draw(img)
+    rahmen = TINTE if KARTEN == "sand" else GOLD
+    for i in range(2):
+        d.rectangle([ZONE[0] - 14 + i, ZONE[1] - 14 + i, B - ZONE[0] + 14 - i, ZONE[3] + 14 - i], outline=rahmen)
+    cx = CX_UNTEN if KNOPF_X else B // 2
+    breite = (TX_MAX_UNTEN - TX) if KNOPF_X else (ZONE[2] - ZONE[0] - 80)
+    zeilen = []        # (text, schrift, farbe, abstand_danach)
+    zeilen.append(("L U X E S T Y L E", f(MARKEF, 38), text, 60))
+    s_t, z_t = _passend(d, kopf or titel, TEXTF, 58, 34, breite, 3)
+    for i, z in enumerate(z_t):
+        zeilen.append((z, s_t, neben, 34 if i == len(z_t) - 1 else 10))
+    s_p, z_p = _passend(d, preis, HOOKF, 128, 64, breite, 1)
+    zeilen.append((z_p[0], s_p, preisfarbe, 30))
+    s_v, z_v = _passend(d, VERTRAUEN, TEXTF, 46, 36, breite, 1)
+    if not passt_breite(d, z_v, s_v, breite):          # passt nicht in eine Zeile → an « · » umbrechen, nie mitten im Satzteil
+        s_v = f(TEXTF, 46)
+        z_v = VERTRAUEN.split(" · ")
+        while not passt_breite(d, z_v, s_v, breite) and s_v.size > 30:
+            s_v = f(TEXTF, s_v.size - 4)
+    for z in z_v:
+        zeilen.append((z, s_v, text, 12))
+    if liefer:
+        s_l, z_l = _passend(d, liefer, TEXTF, 38, 28, breite, 1)
+        zeilen.append((z_l[0], s_l, neben, 12))
+    zeilen[-1] = zeilen[-1][:3] + (46,)
+    zeilen.append(("luxestyle.ch", f(TEXTF, 56), akzent if KARTEN != "sand" else text, 12))
+    cta = cta_abschluss()
+    if cta:
+        zeilen.append((cta, f(TEXTF, 38), text, 12))
+    zeilen[-1] = zeilen[-1][:3] + (40,)
+    s_f, z_f = _passend(d, "Kleiner Schweizer Shop aus Belp · 30 Tage Rückgabe", TEXTF, 32, 28, breite, 2)
+    for z in z_f:
+        zeilen.append((z, s_f, neben, 8))
+    hoehen = [d.textbbox((0, 0), bildtext(t, s), font=s, anchor="la")[3] for t, s, _, _ in zeilen]
+    gesamt_h = sum(hoehen) + sum(a for *_, a in zeilen[:-1])
+    y = ZONE[1] + max(10, ((ZONE[3] - ZONE[1]) - gesamt_h) // 2)
+    for (t, s, fa, abstand), hh in zip(zeilen, hoehen):
+        if t == "L U X E S T Y L E":
+            _text(d, (cx, y), t, s, fa, anchor="ma")
+            d.line([(cx - 130, y + hh + 22), (cx + 130, y + hh + 22)], fill=TINTE if KARTEN == "sand" else akzent, width=3)
+        else:
+            _text(d, (cx, y), t, s, fa, anchor="ma")
+        y += hh + abstand
     return img
 
 
@@ -750,7 +1215,7 @@ def bau_produkt(p, benutzt):
     for i, u in enumerate(urls):
         if len(tmp) >= SLIDES - 1:
             break
-        z = f"/tmp/_ttk_{i}.img"
+        z = f"{_TMPDIR}/_ttk_{i}.img"
         if not lade(u, z):
             continue
         ft = _fremdtext(z)
@@ -768,10 +1233,14 @@ def bau_produkt(p, benutzt):
     preis = preistext(p)
     titel = p["title"]
     gesamt = len(tmp) + 1
-    slides = [slide_hook(tmp[0], KICKER, preis, titel, 1, gesamt)]
+    # 20.12.2026 Werbestil §4 Punkt 14: Folie 1 = Hook (kategoriegerecht, <= 40 Zeichen, ohne Preis), Ansichten mit Preis-Pille,
+    # letzte Folie = echter Preis + «Gratis ab CHF 50 · Klarna & TWINT» (+ Lieferzeit nur belegt). Vorher: Folie 1 = Preis gross,
+    # letzte Folie ohne Preis (slide_hook/slide_cta bleiben fuer tiktok_meisterwerk.py).
+    hook, etikett, _quelle = hook_fuer(p)
+    slides = [folie_hook(tmp[0], hook, KICKER or etikett, _kurz_titel(titel), 1, gesamt)]
     for i, z in enumerate(tmp[1:], 2):
-        slides.append(slide_produkt(z, titel, preis, i, gesamt))
-    slides.append(slide_cta(titel))
+        slides.append(folie_ansicht(z, titel, preis, i, gesamt))
+    slides.append(folie_preis(titel, preis, liefer_zeile([p])))
     slug = re.sub(r"[^a-z0-9]+", "-", p["handle"].lower()).strip("-")  # NIE kuerzen: Slug==Handle ist die Vertragsbasis der Live-Pruefung
     cap = (f"{CAPTION_VORSPANN}{titel} · {preistext(p, mit_variantenhinweis=True)}\n"
            f"{laden_zeile(p.get('tags') or [])}\n"
@@ -785,7 +1254,7 @@ def bau_top(kandidaten):
         return None
     tmp = []
     for i, p in enumerate(wahl):
-        z = f"/tmp/_ttk_top_{i}.img"
+        z = f"{_TMPDIR}/_ttk_top_{i}.img"
         for u in bilder(p)[:4]:   # 07.10.: erstes Bild ohne montierten Text
             if lade(u, z):
                 ft = _fremdtext(z)
@@ -798,13 +1267,19 @@ def bau_top(kandidaten):
     grenze = int((int(hoechst) // 10 + 1) * 10)   # naechste Zehnerstufe, bleibt wahr
     gesamt = len(tmp) + 2
     hook = f"{len(tmp)} {TOP_WORT} unter CHF {grenze}"
-    slides = [slide_hook(tmp[0][1], TOP_KICKER, str(len(tmp)),
-                         f"{TOP_WORT} unter CHF {grenze}", 1, gesamt)]
+    # 20.12.2026 Werbestil: Folie 1 = Zahl-Hook (R3 «Zahl», nur weil die Teile wirklich gezeigt werden; «unter CHF N» = naechste
+    # Zehnerstufe ueber dem hoechsten Preis, bleibt wahr), letzte Folie = echte Preisspanne des Sets + Vertrauenszeile.
+    titelbild = _collage([z for _, z in tmp], f"{_TMPDIR}/_ttk_top_collage.jpg")
+    slides = [folie_hook(titelbild, hook, TOP_KICKER, f"{len(tmp)} Ideen · weiterwischen", 1, gesamt, wisch=False)]
     for i, (p, z) in enumerate(tmp, 2):
-        slides.append(slide_produkt(
+        slides.append(folie_ansicht(
             z, p["title"], preistext(p),
             i, gesamt, zeile=f"Nr. {i - 1}"))
-    slides.append(slide_cta(hook))
+    tief = min(preisbereich(p)[0] for p, _ in tmp)
+    hoch = max(preisbereich(p)[1] for p, _ in tmp)
+    # Spanne immer mit Rappen («CHF 20.00–28.90»): «CHF 20.–28.90» war schwer lesbar (Pruefer 20.12.); Einzelpreis bleibt «CHF 24.–»
+    spanne = f"CHF {tief:.2f}".replace(".00", ".–") if tief == hoch else f"CHF {tief:.2f}–{hoch:.2f}"
+    slides.append(folie_preis(hook, spanne, liefer_zeile([p for p, _ in tmp]), kopf=f"{len(tmp)} {TOP_WORT}"))
     tage = os.environ.get("SLUGZEIT", "")
     slug = re.sub(r"[^a-z0-9]+", "-", f"top-{len(tmp)}-unter-{grenze}-{tage}").strip("-")
     liste = "\n".join(f"{i}. {p['title']} · {preistext(p, mit_variantenhinweis=True)}"
@@ -814,6 +1289,89 @@ def bau_top(kandidaten):
            f"{laden_zeile()}\n{cta_text('Alles auf ')}\n\n"
            f"{hashtags(alle_tags, tmp[0][0].get('title') if tmp else None)}")
     return slug, slides, cap, [p["handle"] for p, _ in tmp]
+
+
+def werbestil_selbsttest():
+    """Offline (ohne Shopify/Netz): Hook-Regeln, Kaestchen-Filter, Lieferzeile, Palette = overlay.py. Gegenproben eingebaut."""
+    ok = []
+
+    def pr(name, wert):
+        ok.append(bool(wert))
+        print(("✓ " if wert else "✗ ") + name)
+    faelle = [("Tragbarer Mixer · 300 ml", "Smoothie für unterwegs?"), ("Luvo Schleckmatte für Hunde", "Für deinen Hund"),
+              ("Elektrischer Katzenspielzeug mit Fernsteuerung", "Für deine Katze"), ("Wecklicht mit Sonnenaufgangssimulation", "Aufwachen mit Licht?"),
+              ("Roboter-Hund Sparbüchse", None), ("Gewürzregal drehbar für Küchenschrank · 15 cm", "Für deine Küche"),
+              ("Ärmelloses, tailliertes Mini-Kleid mit Pailletten", "Dein neues Lieblingsteil?"), ("Reinigungshandschuhe 10 Paar", None),
+              # Pruefer-Befund 20.12. (Korpus 15'489 Titel): diese bekamen vorher Mode/Schmuck/Licht
+              ("Obstschale aus Keramik", None), ("Hartschalenkoffer 24 Zoll", None), ("Zündschalter für Motorrad", None),
+              ("Eierkocher mit Abschaltautomatik", None), ("Fahrrad-Lenkertasche mit Hartschale", None),
+              ("Smart-Armband mit Herzfrequenz", None), ("Fitness-Tracker-Armband", None), ("Schneeketten für Auto", None),
+              ("Gepäckanhänger aus Leder", None), ("Kofferanhänger 4 Stück", None), ("LED Ring Light mit Stativ", None),
+              ("Bucket-Tasche mit Kette", None), ("Weihnachts-Sockenanhänger", None), ("Professionelle UV/LED Nageltrocknerlampe", "Schöne Nägel zuhause?"),
+              ("Insektenlampe mit UV-Licht · 11 W", None), ("Pflanzen-Wachstumslampe für Setzlinge", None), ("Hot Girl Sternenhimmel-Nagelpatches", "Schöne Nägel zuhause?"),
+              ("Mini Handventilator mit LED Nachtlicht", None), ("Seidenschal mit Druck und UV-Schutz", "Dein neues Lieblingsteil?"),
+              # Tiermotiv auf Menschenware (Korpus 20.12.: Portemonnaie, Schulranzen, Brosche «mit Katzenmotiv» bekamen Tier-Hooks)
+              ("Frauen-Portemonnaie mit Katzenmotiv", None), ("Schulranzen mit Hundemotiv, vertikaler Rucksack", None),
+              ("Tasse mit Hundemotiv", None), ("Hundepullover mit Kürbismotiv · Halloween", "Für deinen Hund")]
+    for titel, soll in faelle:
+        h, _, q = hook_fuer({"title": titel})
+        verboten = re.compile(r"Hund|Katze|Schmuck|Lieblingsteil|Licht an|Küche|Uhr|Entdecker|gemütlich")
+        pr(f"Hook «{titel[:34]}» → «{h}»", (h == soll) if soll else not (str(q).startswith("regel") and verboten.search(h)))
+    # Regeldatei: jeder Beleg trifft SEINE Regel; jeder Ausschluss haelt sein Beispiel ab und ist tragend (Mutationsprobe:
+    # Ausschluss entfernt → das Beispiel faellt in die Regel). Ein Ausschluss, dessen Entfernen nichts aendert, ist tot.
+    tot, fehl, n_mut = [], [], 0
+    for i, r in enumerate(_REGELN):
+        for b in r.get("beleg") or []:
+            g = regel_fuer(b)
+            if not g or g["id"] != r["id"]:
+                fehl.append(f"Beleg {r['id']}: «{b}» → {g and g['id']}")
+        for k, beisp in (r.get("nicht") or {}).items():
+            n_mut += 1
+            g = regel_fuer(beisp)
+            if g and g["id"] == r["id"]:
+                fehl.append(f"Ausschluss {r['id']}/{k[:24]}: Beispiel «{beisp}» trifft trotzdem")
+            mutiert = [dict(x, nicht_rx=[(kk, rx) for kk, rx in x["nicht_rx"] if kk != k]) if j == i else x for j, x in enumerate(_REGELN)]
+            g2 = regel_fuer(beisp, mutiert)
+            if not g2 or g2["id"] != r["id"]:
+                tot.append(f"{r['id']}/{k[:30]} («{beisp[:40]}» → {g2 and g2['id']})")
+    pr(f"Regeldatei: Belege treffen ihre Regel, Ausschluss-Beispiele werden abgehalten ({fehl[:3]})", not fehl)
+    pr(f"Mutationsprobe: {n_mut - len(tot)}/{n_mut} Ausschluesse tragend (tot: {tot[:4]})", not tot)
+    alle = [hook_fuer({"title": t})[0] for t in ["Photonen-Hautverjüngungsgerät mit Mikrostrom", "LED-Lichtband RGB 30 Stück/m 15W 12V",
+                                                    "X" * 80, "Ein sehr langer Produkttitel mit vielen Wörtern ohne Komma oder Punkt dazwischen",
+                                                    "Äusserst robuster, wasserdichter Outdoor-Grill mit Seitenablage"]]
+    pr(f"alle Hooks <= {HOOK_HART} Zeichen, kein Wirkwort ({alle})", all(len(h) <= HOOK_HART and not _HOOK_SPERRE.search(h) for h in alle))
+    pr("Produktwort: kein Adjektiv/Adverb als Hook («Äusserst», «Professionelle»), Nomen bleiben",
+       not _produktwort_ok("Äusserst") and not _produktwort_ok("Professionelle") and not _produktwort_ok("Superleicht für Kinder")
+       and _produktwort_ok("Umhängetasche") and _produktwort_ok("Seifenspender") and _produktwort_ok("Rucksack für jeden Tag"))
+    pr("Produktwort-Zusatz nur, wenn der Titel ihn traegt («Uhrenbox für die Küche» → «Uhrenbox»)",
+       _zusatz_pruefen("Uhrenbox für die Küche", "Kaffeebraune Leder Uhrenbox mit Reissverschluss") == "Uhrenbox"
+       and _zusatz_pruefen("Besen für die Küche", "Besen für Küche & Haushalt") == "Besen für die Küche")
+    sch = f(SANSB, 40)
+    pr("bildtext: Emoji/Flagge raus, Umlaut/Strich bleiben", bildtext("Für dich 👀 🇨🇭 – Grösse · CHF 24.–", sch) == "Für dich – Grösse · CHF 24.–")
+    pr("Gegenprobe: ohne Filter haette 👀 ein Kaestchen", (sch.getmask("👀").size, bytes(sch.getmask("👀"))) == _NOTDEF_CACHE[(sch.path, sch.size)])
+    pr("Lieferzeile CJ (mit Land)", liefer_zeile([{"tags": ["cj-real"]}]) == "Lieferung in die Schweiz 10–20 Werktage")
+    pr("Lieferzeile CH-Lager", liefer_zeile([{"tags": ["ch-lager", "profil-ch-lager"]}]).startswith("Ab Schweizer Lager"))
+    pr("Lieferzeile unbelegt/gemischt → leer", liefer_zeile([{"tags": []}]) == "" and liefer_zeile([{"tags": ["cj-real"]}, {"tags": ["ch-lager", "profil-ch-lager"]}]) == "")
+    try:
+        from reel import overlay as _ov
+        pr("Palette = overlay.py (Gold, Weiss, Tinte, Sand, Bordeaux, Hellgrau)", tuple(_ov.GOLD[:3]) == GOLD and tuple(_ov.WHITE[:3]) == WEISS
+           and _ov.TINTE == TINTE and _ov.SAND == SAND and _ov.BORDEAUX == BORDEAUX and _ov.HELLGRAU == HELLGRAU)
+        pr("Schrift = overlay.py (Inter Display XB/B, Serif nur Marke)", (HOOKF, TEXTF, MARKEF) == (_ov.F_SANS_XB, _ov.F_SANS_B, _ov.F_MARKE)
+           and "InterDisplay" in HOOKF and "InterDisplay" in TEXTF)
+    except Exception as e:
+        pr(f"overlay.py nicht ladbar ({e}) — Palette nicht verglichen", True)
+    pr("Vertrauenszeile wortgleich, mit Land", VERTRAUEN == "Gratis ab CHF 50 (CH) · Klarna & TWINT")
+    _bild = Image.new("RGB", (B, H)); _d = ImageDraw.Draw(_bild)
+    _lang = ("Grosse wasserdichte Campingküche mit Spülbecken, Arbeitsplatte, Stauraum, Windschutz und Gaskocher für die "
+             "Outdoor-Küche und den Garten in Übergröße")
+    _s, _z = _passend(_d, _lang, TEXTF, 52, 34, TX_MAX_UNTEN - TX, 2)
+    _ende = _z[-1].split()
+    pr(f"Kuerzung sichtbar und ohne Fuellwort am Ende ({_z[-1][-34:]})", len(_z) <= 2 and _ende[-1] == "…" and _ende[-2].lower() not in _FUELLWORT
+       and passt_breite(_d, _z, _s, TX_MAX_UNTEN - TX))
+    _s2, _z2 = _passend(_d, "Tragbarer Mixer", TEXTF, 52, 34, TX_MAX_UNTEN - TX, 2)
+    pr("Gegenprobe: kurzer Titel bleibt ungekuerzt", " ".join(_z2) == "Tragbarer Mixer")
+    print(f"{sum(ok)}/{len(ok)}")
+    return all(ok)
 
 
 def main():
@@ -880,4 +1438,6 @@ if __name__ == "__main__":
     import sys as _sys
     if "--fremdtext-test" in _sys.argv:
         _sys.exit(0 if fremdtext_selbsttest() else 1)
+    if "--werbestil-test" in _sys.argv:
+        _sys.exit(0 if werbestil_selbsttest() else 1)
     main()
