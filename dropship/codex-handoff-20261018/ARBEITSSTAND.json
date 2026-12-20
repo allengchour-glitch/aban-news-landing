@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 500,
-  "updatedAt": "2026-12-20T14:54:17Z",
+  "revision": 501,
+  "updatedAt": "2026-12-20T15:53:09Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94805,5 +94805,79 @@
       "readBack": true
     },
     "next": "Vor Nutzung Quelldateien, Prüfsummen, Rechte, passende Motive und aktuelle Freigabe prüfen. Keine zusätzlichen Credits automatisch verwenden."
+  },
+  "addendum501": {
+    "run": "R501",
+    "at": "2026-12-20T15:53:09Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Manuelle Fortsetzung für Ton und Kaufweg. Keine Schaltung, keine neue Ausspielung, keine Änderung der Automation oder des Cascade-Masters.",
+    "liveFR": {
+      "products": [
+        {
+          "productId": "15506142658945",
+          "handle": "ohrclips-set-im-vintage-stil-609600",
+          "variants": [
+            "67866151059847",
+            "67866151092615"
+          ],
+          "priceCHF": "16.90",
+          "frAdditions": 13
+        },
+        {
+          "productId": "15412911079809",
+          "handle": "kirschbluten-halskette-sakura-zarte-klavikula-kette",
+          "variants": [
+            "55747874685313"
+          ],
+          "priceCHF": "16.90",
+          "frAdditions": 7
+        }
+      ],
+      "fields": "20 neue französische Werte. Creolen mit Produkttitel, Text, Typ, SEO-Titel und Beschreibung. Bei beiden Produkten Optionsnamen und Farbwerte sowie je fünf Bildbeschreibungen. Keine bestehenden Inhalte überschrieben.",
+      "check": "16 Ressourcen, alle 20 Felder mit Digest, fehlerfreier Antwort und Rücklesung. Öffentlich DE/FR mobil 390 × 844, zwei Einstiege pro Sprache, vier Farbwechsel, 8 Zustände pro Durchgang vor und nach Ergänzung. Alle drei Varianten mit Foto, Preis, URL, Formular-ID und aktivem Button. Keine Übermittlung des Formulars.",
+      "open": "DE verspricht zwei Paar bei separater Farbwahl. Umfang je SKU CJLX299287601AZ und CJLX299287602BY unbestätigt. Keine Werbefreigabe daraus."
+    },
+    "suno": {
+      "newTracks": [
+        [
+          "https://suno.com/song/85a01d2d-1b90-47de-aa88-23f90b4c0aa0",
+          17.16,
+          119.9
+        ],
+        [
+          "https://suno.com/song/db12c761-9cb0-482e-a098-04a09b84b76e",
+          16.48,
+          118.7
+        ]
+      ],
+      "privatePlaylist": "https://suno.com/playlist/7c2ef2eb-2c90-4cfd-b2d3-07420a6737f7",
+      "verifiedClips": 8,
+      "credits": 10,
+      "remaining": 2460,
+      "downloadCreditsRemaining": 19,
+      "downloads": "Blaupause A und B benötigen je 1 Download-Credit. Keine Freigabe verbucht und keine Datei bezogen."
+    },
+    "voice": {
+      "name": "Christian Plasa",
+      "voiceId": "nsFsExJHz4xV1sOX6Kdn",
+      "model": "eleven_v4",
+      "generations": [
+        "tPtM0p8MpxFIJZ6XvCQj",
+        "aFj31jfXhxYy0HuGkwRb"
+      ],
+      "credits": 199,
+      "usage": "Neue Aufnahme A für Gadget und Farbwahl. R499 B für Styling ohne Grössenbehauptung. R500 Instrumentalmusik. Keine Sprachspur für Cascade."
+    },
+    "files": {
+      "zip": "/workspace/shared/downloads/LuxeStyle-Tonstudio-03.zip",
+      "sha256": "fa5a88ca3f5f9b86fd47627478a1c322080260d96f8bf03d3a7161d15ab3da30",
+      "player": "/workspace/shared/downloads/LuxeStyle-Tonstudio-03.html",
+      "htmlSha256": "55dbb43c6f7c1c2a0137732f7c46e3eb979621d80f04e8e90c8041e7cf912e4e",
+      "checks": "27 Dateien. Drei Hörproben 6/8/15 s, rund −16 LUFS. Je zwei getrennte WAV-Spuren, Untertitel, 18 mögliche Suno-Schnittfenster. Chromium-Test mit Seebrise, drei Stereo-Exporte WAV. Keine MP4."
+    },
+    "next": "Lieferumfang der Creolen je SKU klären. Für Cascade weiterhin nur Licht auf Gold A ohne Stimme. Vor öffentlichem Einsatz Originalfilm, Rechte und Abnahme prüfen."
   }
 }
