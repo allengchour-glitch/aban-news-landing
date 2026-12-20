@@ -1,3 +1,7 @@
+# R485 · 20.12.2026 · KAUFZIEL_20261220 offen
+
+Neue Kaufwache nach 2026-12-20T08:38:20Z. Nicht mit R467 vermischen. §22 im bestehenden Auftrag aktualisiert. Nur beim ersten belegten Treffer die neue Wache schliessen. Vier Suchausschlüsse des Entwurfs ns7339syd8w1nkf7mvx4nqbz7d8mf6wh in Google 203238801735 sind angewendet und nachgelesen. R484-Freigabevermerk überholt. Meta-Belege in EUR getrennt vom CHF-Konto halten. Versand #1059, #1062 und #1068 offen. #1064 hat Tracking. DE-Entwurf für 15479417635201 in addendum485. [Tagesprotokoll](TAGESPROTOKOLL.md#0943-uhr-zürich--r485--kaufwache-und-google-ads)
+
 # R484 · 20.12.2026 · Automation und Werbeziele
 
 §19 und §30 gespeichert. Ab 14 Uhr auf echte Ausführung prüfen. Google 24637553211 und 24648692050 je CHF 5 Tagesbudget, Enddatum nicht ausgewiesen. Keine Ads-Änderung. Vier exakte Ausschlüsse warten auf konkrete Zustimmung. TikTok 471834354 vor dem 21.12. um 08.05 Uhr prüfen, kein eigenmächtiges Umstellen. Smartwatch 15479417635201 FR live und bei Google bestätigt. 28.12. frühester Vergleich, Test ab 17.12. mit unvollständiger Vorwoche. [Befunde und UUIDs](https://github.com/allengchour-glitch/aban-news-landing/blob/92afb8b3dff372682c1269f84de45dd17f626b58/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r484--20122026--anzeigen-auswahl-und-vorlauf)
