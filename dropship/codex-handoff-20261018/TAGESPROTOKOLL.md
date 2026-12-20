@@ -5572,3 +5572,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg | Modell 1 und Originalfoto mit Shopify und den öffentlichen Produktseiten DE/FR abgeglichen. | Variante 67870931517831 für CHF 26.90 mit aktivem Warenkorbknopf. Links und Galerie unverändert. |
 
 [LUXESTYLE_R495_20261220_CREOLEN]
+
+### 14.16 Uhr Zürich · R496 · Nachmittag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 / LX1059 | Chronologisch nach 09.38.20 bis 14.01.33 Uhr geprüft und Shopify mit Gmail abgeglichen. | Keine neue Bestellung im Fenster. #1059 weiter UNFULFILLED, kein neuer Fortura-Versandbeleg oder UID-Brief. |
+| SEO-KAUFWEG | [Whiskyglas](https://luxestyle.ch/fr/products/whiskyglas-mit-doppelwand-180-ml-1d0406?variant=68480409239943) 16776240824711 mit Varianten 68480409174407, 68480409207175, 68480409239943, 68480409272711 und [K07](https://luxestyle.ch/fr/products/k07-transparent-mecha-wireless-bluetooth-lauts-052224?variant=68498566906247) 16784620028295 / 68498566906247 bearbeitet. | 19 und 12 fehlende FR-Felder live ergänzt und nachgelesen. Zehn mobile Wechsel bestanden. Je ein Ziel vorher und nachher. K07 benötigt für Stereo zwei Geräte. DE-Auswahl offen. |
+| MERCHANT-CH | FR-Zweierset und K07 gezielt nachgeprüft. | Set CHF 31.90 mit Foto und Zulassung für CH kostenlos und Shopping. K07 unbekannt. FR noindex erhalten. Je URL ab 28.12. vergleichen. |
+| Metricool | 158 UUIDs ab 16.12. verglichen. 20.–27.12. fünf PUBLISHED aus bestehenden Abläufen, darunter [TikTok 13.05](https://www.tiktok.com/@luxestyle.ch/video/7721356394015755553), 98 PENDING. | Threads 20.–27.12. und Pinterest 27.12. offen. Keine eigene Veröffentlichung. Drei ältere YouTube-Fehler. |
+| VORLAUF | Pin 14.40, K07 16.05, Band 20.05 und Santa morgen 08.05 geprüft. | Preis im Bandfilm falsch, K07-Stereobedingung fehlt. Neun TikToks mit anderem Titel und stummem Original. IDs und UUIDs in addendum496. Freigabe zum Zurückhalten offen. Preisprüfung lokal 20/20, kein Deployment. |
+| Cascade | Schnitt C nach A bei Bild 450 und alle 540 Bildzuordnungen geprüft. Sechs Texte ergänzt. | Originale A, B, C, Rechte und Hörabnahme fehlen. Kein Export. Um 19 Uhr fällige Termine und nächste Konflikte nachlesen. |
+
+[LUXESTYLE_R496_20261220_NACHMITTAG]
