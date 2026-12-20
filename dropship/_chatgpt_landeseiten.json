@@ -1,10 +1,29 @@
 {
- "stand": "2026-12-19T11:38Z",
+ "stand": "2026-12-20T21:04Z",
  "tage": 30,
- "sitzungen": 492,
- "warenkorb": 36,
- "seiten": 196,
- "befunde": [],
+ "sitzungen": 494,
+ "warenkorb": 29,
+ "seiten": 198,
+ "befunde": [
+  {
+   "pfad": "/products/funkelndes-buchstaben-armband-mit-gravur-629000",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "befund": "BREIT",
+   "weiter_ziel": "/collections/schmuck-uhren",
+   "ziel_anzahl": 4472,
+   "anzahl": null
+  },
+  {
+   "pfad": "/collections/personalisierte-ketten/products/edelstahl-halskette-mit-gravur-603700",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "befund": "TOT",
+   "weiter_ziel": null,
+   "ziel_anzahl": null,
+   "anzahl": null
+  }
+ ],
  "liste": [
   {
    "pfad": "/",
@@ -31,17 +50,17 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/damen-jacken-kunstfell",
-   "sitzungen": 9,
-   "warenkorb": 2,
+   "pfad": "/collections/kochutensilien-sets",
+   "sitzungen": 8,
+   "warenkorb": 0,
    "zustand": "ok",
    "weiter_ziel": null,
    "sprachen": []
   },
   {
-   "pfad": "/products/shirt-zum-selbstgestalten",
+   "pfad": "/collections/kinder-familie-weihnachten",
    "sitzungen": 8,
-   "warenkorb": 1,
+   "warenkorb": 2,
    "zustand": "ok",
    "weiter_ziel": null,
    "sprachen": []
@@ -55,9 +74,9 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/kochutensilien-sets",
-   "sitzungen": 7,
-   "warenkorb": 0,
+   "pfad": "/products/shirt-zum-selbstgestalten",
+   "sitzungen": 8,
+   "warenkorb": 1,
    "zustand": "ok",
    "weiter_ziel": null,
    "sprachen": []
@@ -71,18 +90,8 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/selbst-gestalten",
+   "pfad": "/collections/damen-jacken-kunstfell",
    "sitzungen": 7,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": [
-    "fr"
-   ]
-  },
-  {
-   "pfad": "/collections/kinder-familie-weihnachten",
-   "sitzungen": 6,
    "warenkorb": 1,
    "zustand": "ok",
    "weiter_ziel": null,
@@ -105,8 +114,8 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/personalisierte-armbaender",
-   "sitzungen": 5,
+   "pfad": "/collections/selbst-gestalten",
+   "sitzungen": 6,
    "warenkorb": 0,
    "zustand": "ok",
    "weiter_ziel": null,
@@ -121,7 +130,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/geschenke-unter-50-franken",
+   "pfad": "/collections/personalisierte-armbaender",
    "sitzungen": 5,
    "warenkorb": 0,
    "zustand": "ok",
@@ -145,49 +154,17 @@
    "sprachen": []
   },
   {
+   "pfad": "/collections/geschenke-unter-50-franken",
+   "sitzungen": 5,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
    "pfad": "/collections/wandbilder-wanddeko",
    "sitzungen": 5,
    "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/punk-gothic-schmuck",
-   "sitzungen": 5,
-   "warenkorb": 3,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/pages/influencer-partner",
-   "sitzungen": 4,
-   "warenkorb": 0,
-   "zustand": "nicht_geprueft",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/83-teiliges-silikon-giessformen-epoxy-set-be1690",
-   "sitzungen": 4,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/led-wasserwellen-projektionsleuchte-677504",
-   "sitzungen": 4,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/weihnachts-dekoration-acryl-kristallzweig-612400",
-   "sitzungen": 4,
-   "warenkorb": 0,
    "zustand": "ok",
    "weiter_ziel": null,
    "sprachen": []
@@ -201,31 +178,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/samsung-huelle-selbst-gestalten",
-   "sitzungen": 4,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/warmes-fleece-pyjama-set-mit-kapuze-632900",
-   "sitzungen": 4,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/spiral-notizbuch-selbst-gestalten",
-   "sitzungen": 4,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/kostueme-ch-lager",
+   "pfad": "/products/83-teiliges-silikon-giessformen-epoxy-set-be1690",
    "sitzungen": 4,
    "warenkorb": 0,
    "zustand": "ok",
@@ -241,7 +194,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/led-masken-lichtgeraete",
+   "pfad": "/products/samsung-huelle-selbst-gestalten",
    "sitzungen": 4,
    "warenkorb": 0,
    "zustand": "ok",
@@ -249,7 +202,15 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/tasse-zum-selbstgestalten",
+   "pfad": "/products/led-wasserwellen-projektionsleuchte-677504",
+   "sitzungen": 4,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/led-masken-lichtgeraete",
    "sitzungen": 4,
    "warenkorb": 0,
    "zustand": "ok",
@@ -265,43 +226,73 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "pfad": "/products/weihnachts-dekoration-acryl-kristallzweig-612400",
    "sitzungen": 4,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": [
-    "fr"
-   ]
-  },
-  {
-   "pfad": "/collections/edelstahl-titanketten",
-   "sitzungen": 4,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": [
-    "fr"
-   ]
-  },
-  {
-   "pfad": "/collections/damen-kleider-abend",
-   "sitzungen": 3,
    "warenkorb": 0,
    "zustand": "ok",
    "weiter_ziel": null,
    "sprachen": []
   },
   {
-   "pfad": "/policies/legal-notice",
-   "sitzungen": 3,
+   "pfad": "/products/spiral-notizbuch-selbst-gestalten",
+   "sitzungen": 4,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/pages/influencer-partner",
+   "sitzungen": 4,
    "warenkorb": 0,
    "zustand": "nicht_geprueft",
    "weiter_ziel": null,
    "sprachen": []
   },
   {
-   "pfad": "/products/umhangetasche-aus-rindsleder-und-canvas-179072",
+   "pfad": "/collections/punk-gothic-schmuck",
+   "sitzungen": 4,
+   "warenkorb": 2,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/tasse-zum-selbstgestalten",
+   "sitzungen": 4,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/kostueme-ch-lager",
+   "sitzungen": 4,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/warmes-fleece-pyjama-set-mit-kapuze-632900",
+   "sitzungen": 4,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/weihnachtsbaumdecke-mit-vergoldung-738496",
+   "sitzungen": 4,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": [
+    "fr"
+   ]
+  },
+  {
+   "pfad": "/collections/boho-ethno-schmuck",
    "sitzungen": 3,
    "warenkorb": 0,
    "zustand": "ok",
@@ -309,15 +300,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/kosmetik-schmuck-organizer",
-   "sitzungen": 3,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/auto-schluessel-etuis",
+   "pfad": "/collections/damen-kleider-abend",
    "sitzungen": 3,
    "warenkorb": 0,
    "zustand": "ok",
@@ -341,7 +324,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/fussball-fanshop",
+   "pfad": "/collections/damen-hausschuhe",
    "sitzungen": 3,
    "warenkorb": 0,
    "zustand": "ok",
@@ -349,7 +332,31 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/herren-umhaengetaschen-crossbody",
+   "pfad": "/collections/auto-schluessel-etuis",
+   "sitzungen": 3,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/policies/legal-notice",
+   "sitzungen": 3,
+   "warenkorb": 0,
+   "zustand": "nicht_geprueft",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/nachtwaesche-pyjamas",
+   "sitzungen": 3,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/kosmetik-schmuck-organizer",
    "sitzungen": 3,
    "warenkorb": 0,
    "zustand": "ok",
@@ -365,71 +372,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/langer-strickmantel-mit-kapuze-und-steppfutter-600600",
-   "sitzungen": 3,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/sommer",
-   "sitzungen": 3,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
    "pfad": "/collections/malen-nach-zahlen-sets",
-   "sitzungen": 3,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/boho-ethno-schmuck",
-   "sitzungen": 3,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/damen-hausschuhe",
-   "sitzungen": 3,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/zirkonia-strassringe",
-   "sitzungen": 3,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/kerzen-seifenformen",
-   "sitzungen": 3,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/herren-jeans-destroyed",
-   "sitzungen": 3,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/weihnachtsbaumdecke-mit-vergoldung-738496",
    "sitzungen": 3,
    "warenkorb": 0,
    "zustand": "ok",
@@ -445,6 +388,38 @@
    "sprachen": []
   },
   {
+   "pfad": "/products/umhangetasche-aus-rindsleder-und-canvas-179072",
+   "sitzungen": 3,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/herren-jeans-destroyed",
+   "sitzungen": 3,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/zirkonia-strassringe",
+   "sitzungen": 3,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/herren-umhaengetaschen-crossbody",
+   "sitzungen": 3,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
    "pfad": "/collections/sub-aroma-diffuser",
    "sitzungen": 3,
    "warenkorb": 0,
@@ -453,7 +428,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/nachtwaesche-pyjamas",
+   "pfad": "/collections/partnerlook-paare",
    "sitzungen": 3,
    "warenkorb": 0,
    "zustand": "ok",
@@ -461,9 +436,33 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/herren-jeans-bootcut",
+   "pfad": "/collections/kerzen-seifenformen",
    "sitzungen": 3,
-   "warenkorb": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/fussball-fanshop",
+   "sitzungen": 3,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/langer-strickmantel-mit-kapuze-und-steppfutter-600600",
+   "sitzungen": 3,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/glieder-hiphop-ketten",
+   "sitzungen": 3,
+   "warenkorb": 0,
    "zustand": "ok",
    "weiter_ziel": null,
    "sprachen": [
@@ -471,15 +470,7 @@
    ]
   },
   {
-   "pfad": "/collections/thermobecher-trinkbecher",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/damen-blusen-satin",
+   "pfad": "/products/3-teiliges-winterset-handschuhe-mutze-schal-621800",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -495,6 +486,30 @@
    "sprachen": []
   },
   {
+   "pfad": "/collections/haushaltsgeraete",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/augenbrauen-wimpernpflege",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
    "pfad": "/collections/beamer-heimkino",
    "sitzungen": 2,
    "warenkorb": 1,
@@ -503,7 +518,15 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/lederarmbaender-herren",
+   "pfad": "/products/e-scooter-lithium-akku-ladegerat-605700",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/damen-kleider-figurbetont",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -519,7 +542,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/faltbare-katzenhangematte-mit-saugnapfen-639500",
+   "pfad": "/products/buchstaben-formen-set-fur-epoxidharz-142106",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -535,7 +558,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/ft-damenkostuem",
+   "pfad": "/products/wintermantel-fur-sphynx-katzen-extradicke-lamm-634200",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -543,7 +566,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/schwarzer-langmantel-mit-fellkragen-602100",
+   "pfad": "/collections/spielkonsolen-retro-handhelds",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -567,6 +590,22 @@
    "sprachen": []
   },
   {
+   "pfad": "/collections/yogamatten-fitnessmatten",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/damen-blusen-satin",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
    "pfad": "/collections/malen-nach-zahlen-sets/products/malen-nach-zahlen-eigenes-motiv-144640",
    "sitzungen": 2,
    "warenkorb": 0,
@@ -575,7 +614,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/wc-zubehoer-taschentuchboxen",
+   "pfad": "/collections/lederarmbaender-herren",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -583,7 +622,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/make-up-geschenkbox-mit-24-produkten-24-stuck-623700",
+   "pfad": "/collections/nagellack-gel-lack",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -591,7 +630,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/glieder-hiphop-ketten",
+   "pfad": "/collections/sommer",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -599,7 +638,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/tier-accessoires",
+   "pfad": "/collections/ft-herrenkostuem",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -607,7 +646,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/damen-kleider-figurbetont",
+   "pfad": "/collections/ft-damenkostuem",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -615,23 +654,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/waerme-komfort",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/pinkes-off-shoulder-kleid-mit-glitzer-607800",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/silberringe",
+   "pfad": "/products/schwarzer-langmantel-mit-fellkragen-602100",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -657,7 +680,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/herren-sneaker-mit-8-cm-plateausohle-610100",
+   "pfad": "/collections/thermobecher-trinkbecher",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -665,7 +688,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/stern-mond-schmuck",
+   "pfad": "/products/lily-of-the-valley-duftwarmer-ohne-flamme-628300",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -674,216 +697,6 @@
   },
   {
    "pfad": "/products/satinbluse-langarm-631100",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/4k-hd-wasserdichte-action-kamera-mit-fernbedie-625700",
-   "sitzungen": 2,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": [
-    "fr"
-   ]
-  },
-  {
-   "pfad": "/products/kiss-cut-aufkleber-selbst-gestalten",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/damen-pullover-weihnacht",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/vorhaenge",
-   "sitzungen": 2,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/schmuckaufbewahrung",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/kombisets-kette-armband-ohrringe/products/schmuck-set-mit-halskette-armband-und-ohrringe-612600",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/nachtlichter-ambiente",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/schmuck-uhren",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/polygel-set-mit-3-farben-und-dual-tips-5bb219",
-   "sitzungen": 2,
-   "warenkorb": 2,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/kristallkugeln-nachtlicht-mit-3d-muster-8-cm-776832",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/kombisets-kette-armband-ohrringe",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/edelstahl-trinkflasche-mit-strohhalm-selbst-gestalten",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/weihnachten-2026/products/weisser-weihnachtsmann-hut-aus-plusch-620300",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/schmuck-personalisiert-gruppe",
-   "sitzungen": 2,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/e-scooter-lithium-akku-ladegerat-605700",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/gliederarmbaender",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/kurze-kapuzenjacke-mit-fellkragen-626300",
-   "sitzungen": 2,
-   "warenkorb": 2,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/lenkradbezuege",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/spielkonsolen-retro-handhelds",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/vergoldete-armbaender",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/futterstation-holz-fur-katze-aa9e7e",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/sofa-moebelueberzuege",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/lockenstaebe",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/herren-jeans-loose",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/weihnachtskugeln-filz-schneeflocken-36er-set-607700",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/3-teiliges-winterset-handschuhe-mutze-schal-621800",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -907,7 +720,211 @@
    "sprachen": []
   },
   {
+   "pfad": "/collections/wc-zubehoer-taschentuchboxen",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/make-up-geschenkbox-mit-24-produkten-24-stuck-623700",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/tier-accessoires",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/perlenketten",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/lenkradbezuege",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/herren-jeans-loose",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/weihnachtskugeln-filz-schneeflocken-36er-set-607700",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/herren-sneaker-mit-8-cm-plateausohle-610100",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/stern-mond-schmuck",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/schmuckaufbewahrung",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/zirkon-schleifen-halskette-617700",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/ringsets-stapelringe",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/vergoldete-armbaender",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/armellose-strickweste-mit-rundhalsausschnitt-633100",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/polygel-nagelverlangerungs-kit-caefd5",
+   "sitzungen": 2,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/edelstahl-trinkflasche-mit-strohhalm-selbst-gestalten",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/4k-hd-wasserdichte-action-kamera-mit-fernbedie-625700",
+   "sitzungen": 2,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": [
+    "fr"
+   ]
+  },
+  {
+   "pfad": "/collections/silberarmbaender",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": [
+    "fr"
+   ]
+  },
+  {
+   "pfad": "/collections/vorhaenge",
+   "sitzungen": 2,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/lockenstaebe",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/kombisets-kette-armband-ohrringe",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/modellbau",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
    "pfad": "/collections/tier-pullover",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/herren-jeans-bootcut",
+   "sitzungen": 2,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/schmuck-personalisiert-gruppe",
+   "sitzungen": 2,
+   "warenkorb": 1,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/sofa-moebelueberzuege",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -933,7 +950,7 @@
    ]
   },
   {
-   "pfad": "/products/buchstaben-formen-set-fur-epoxidharz-142106",
+   "pfad": "/collections/waerme-komfort",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -941,71 +958,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/ps5-controller-sticker-24-designs-902976",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/armellose-strickweste-mit-rundhalsausschnitt-633100",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/polygel-nagelverlangerungs-kit-caefd5",
-   "sitzungen": 2,
-   "warenkorb": 1,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/modellbau",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/haushaltsgeraete",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/augenbrauen-wimpernpflege",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/tier-anti-schling",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/holz-pilz-nachtlicht-mit-touch-schalter-354944",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/mauspad-mit-us-dollar-muster-40-60-cm-628900",
+   "pfad": "/products/pinkes-off-shoulder-kleid-mit-glitzer-607800",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1023,7 +976,7 @@
    ]
   },
   {
-   "pfad": "/products/zirkon-schleifen-halskette-617700",
+   "pfad": "/collections/kombisets-kette-armband-ohrringe/products/schmuck-set-mit-halskette-armband-und-ohrringe-612600",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1031,7 +984,63 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/ringsets-stapelringe",
+   "pfad": "/collections/nachtlichter-ambiente",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/minimalistischer-schmuck",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/schmuck-uhren",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/weihnachten-2026/products/weisser-weihnachtsmann-hut-aus-plusch-620300",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/kiss-cut-aufkleber-selbst-gestalten",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/holz-pilz-nachtlicht-mit-touch-schalter-354944",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/damen-pullover-weihnacht",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/ps5-controller-sticker-24-designs-902976",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1047,7 +1056,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/yogamatten-fitnessmatten",
+   "pfad": "/products/all-leather-diamond-quilted-sitzbezuge-9-teili-616100",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1055,17 +1064,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/silberarmbaender",
-   "sitzungen": 2,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": [
-    "fr"
-   ]
-  },
-  {
-   "pfad": "/collections/perlenketten",
+   "pfad": "/products/kristallkugeln-nachtlicht-mit-3d-muster-8-cm-776832",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1073,7 +1072,55 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/minimalistischer-schmuck",
+   "pfad": "/products/futterstation-holz-fur-katze-aa9e7e",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/edelstahl-titanketten",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/tier-anti-schling",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/mauspad-mit-us-dollar-muster-40-60-cm-628900",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/gliederarmbaender",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/faltbare-katzenhangematte-mit-saugnapfen-639500",
+   "sitzungen": 2,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/silberringe",
    "sitzungen": 2,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1105,7 +1152,15 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/accessoires/products/gestrickte-beanie-mit-katzenohren-cc1a87",
+   "pfad": "/blogs/ratgeber/adventskalender-zum-befuellen-24-kleine-geschenke-ratgeber",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "nicht_geprueft",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/deckenleuchten",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1113,7 +1168,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/chelsea-boots-mit-stickerei-619700",
+   "pfad": "/products/tailliertes-wickelkleid-ohne-armel-v-ausschnit-602500",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1121,7 +1176,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/damen-schals-tuecher",
+   "pfad": "/products/umhangetasche-aus-weichem-lederimitat-909696",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1129,23 +1184,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/radios-audioplayer-diktiergeraete",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/lily-of-the-valley-duftwarmer-ohne-flamme-628300",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/warmes-sweater-fur-haarlose-katzen-615100",
+   "pfad": "/collections/bettwaesche-bettbezuege",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1171,23 +1210,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/auto-duft-luft/products/auto-mini-luftbefeuchter-8aa5f9",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/inline-skates-rollschuhe",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/chiffon-strand-maxi-kleid-632500",
+   "pfad": "/collections/streaming-hdmi-adapter",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1211,7 +1234,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/kopfkissen-nackenkissen",
+   "pfad": "/collections/minimalistischer-schmuck-ringe",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1219,7 +1242,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/slim-fit-down-jackett-mit-weissem-federfullung-636300",
+   "pfad": "/collections/damen-blusen",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1227,7 +1250,15 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/wandbilder-poster",
+   "pfad": "/collections/kinder-sets-outfits",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/brook-wingman-xb-ps3-ps4-controller-adapter-460160",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1237,7 +1268,7 @@
    ]
   },
   {
-   "pfad": "/collections/hoodies-sweatshirts",
+   "pfad": "/collections/damen-hoodies-oversize",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1245,49 +1276,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/damen-pumps",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/kuchenvorhang-baumwoll-leinen-mischung-617600",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/herren-high-waist-loose-fit-flared-jeans-626600",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/pilz-kratzbaum-aus-naturleinen-fur-katzen-042fba",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": [
-    "fr"
-   ]
-  },
-  {
-   "pfad": "/collections/schmuck-sets",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": []
-  },
-  {
-   "pfad": "/collections/auto-kissen-stuetzen",
+   "pfad": "/collections/damen-umstandsmode",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1303,7 +1292,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/universal-autositzbezug-fur-dreisitzige-ruckba-636300",
+   "pfad": "/products/aroma-diffuser-holzmaserung-vogelkafig-dcb94f",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1311,7 +1300,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/handtuchhalter-badregale",
+   "pfad": "/collections/auto-organizer-ablagen",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1319,7 +1308,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/sub-aroma-diffuser/products/aromatherapie-atherische-ole-set-828e89",
+   "pfad": "/products/memory-nackenkissen-schmetterlingsform-2690ad",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1327,7 +1316,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/damen-kleider-samt/products/samtkleid-mit-stehkragen-und-hohem-schlitz-637400",
+   "pfad": "/collections/widerstandsbaender-expander/products/fitness-widerstandsband-set-mit-griffen-4bbe0f",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1335,7 +1324,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/automatischer-lockenstab-fur-grosse-wellen-25m-813696",
+   "pfad": "/collections/tier-maentel-winter",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1345,15 +1334,49 @@
    ]
   },
   {
-   "pfad": "/products/magnet-zum-selbstgestalten",
+   "pfad": "/products/elektrischer-fusselentferner-mit-led-display-741248",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/tier-hilfsmittel",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/funkelndes-buchstaben-armband-mit-gravur-629000",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "weiter",
-   "weiter_ziel": "/collections/selbst-gestalten",
+   "weiter_ziel": "/collections/schmuck-uhren",
    "sprachen": []
   },
   {
-   "pfad": "/collections/damen-sets-rock",
+   "pfad": "/collections/personalisierte-ketten/products/edelstahl-halskette-mit-gravur-603700",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "tot",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/schmetterling-suncatcher-aus-glas-639700",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": [
+    "fr"
+   ]
+  },
+  {
+   "pfad": "/collections/campingmoebel-haengematten",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1361,7 +1384,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/chai-dog-pluschtier-70-cm-4e9291",
+   "pfad": "/products/pumps-mit-blockabsatz-uber-8-cm-787136",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1369,7 +1392,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/wintermantel-fur-sphynx-katzen-extradicke-lamm-634200",
+   "pfad": "/products/herren-hoodie-trainerhosen-set-fleece-gefutter-626200",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1401,7 +1424,23 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/geschenke-fuer-ihn",
+   "pfad": "/products/led-schminkspiegel-mit-10x-vergrosserung-068544",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/products/barfussschuhe-mit-breiter-zehenbox-603500",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/tier-halskrausen",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1417,15 +1456,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/adventskalender-geschenkbox-603200",
-   "sitzungen": 1,
-   "warenkorb": 1,
-   "zustand": "weiter",
-   "weiter_ziel": "/collections/premium-geschenke",
-   "sprachen": []
-  },
-  {
-   "pfad": "/products/all-leather-diamond-quilted-sitzbezuge-9-teili-616100",
+   "pfad": "/products/aroma-diffuser-mit-bluetooth-lautsprecher-uhr-5f023d",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1433,7 +1464,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/weihnachtspyjama-familie",
+   "pfad": "/products/unisex-t-shirt-selbst-gestalten",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1441,7 +1472,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/rattan-aufbewahrungskorb-mit-deckel-612700",
+   "pfad": "/collections/tueren-fenster-moebelbeschlaege",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1449,17 +1480,25 @@
    "sprachen": []
   },
   {
-   "pfad": "/blogs/magazin/manner-geschenke-unter-50-chf-7-ideen-die-wirklich-ankommen",
+   "pfad": "/collections/holzuhren",
    "sitzungen": 1,
    "warenkorb": 0,
-   "zustand": "nicht_geprueft",
+   "zustand": "ok",
+   "weiter_ziel": null,
+   "sprachen": []
+  },
+  {
+   "pfad": "/collections/baby-kinder-sets",
+   "sitzungen": 1,
+   "warenkorb": 0,
+   "zustand": "ok",
    "weiter_ziel": null,
    "sprachen": [
     "fr"
    ]
   },
   {
-   "pfad": "/products/keramiknapf-mit-holzstander-fur-haustiere-622bb3",
+   "pfad": "/collections/lederarmbaender/products/geflochtenes-lederarmband-mit-verschluss-625800",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1467,15 +1506,15 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/personalisierte-sternzeichen-halskette-610600",
+   "pfad": "/collections/auto-duft-luft/products/auto-mini-luftbefeuchter-8aa5f9",
    "sitzungen": 1,
    "warenkorb": 0,
-   "zustand": "weiter",
-   "weiter_ziel": "/collections/personalisierte-ketten",
+   "zustand": "ok",
+   "weiter_ziel": null,
    "sprachen": []
   },
   {
-   "pfad": "/collections/tier-interaktives-spielzeug",
+   "pfad": "/products/chiffon-strand-maxi-kleid-632500",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1499,7 +1538,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/solar-camping-laterne-im-vintage-look-wiederaufladbar-ip44-wetterfest",
+   "pfad": "/products/faltbarer-led-scheinwerfer-fur-e-scooter-bikes-5ac8ed",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1507,7 +1546,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/handgeschnitzte-aufbewahrungsschale-aus-holz-603600",
+   "pfad": "/products/naviforce-lingxiang-9144-herrenuhr-067328",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1515,7 +1554,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/🎁-geschenke-bis-chf-30/products/beruhigendes-kuscheltier-608200",
+   "pfad": "/collections/damen-jacken-kunstfell/products/poncho-mit-faux-pelzkragen-657200",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1523,7 +1562,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/silicone-saugkugel-kabelhalter-fur-kopfhorer-1ccca7",
+   "pfad": "/products/controller-stand-mit-kopfhorer-haken-rgb-beleu-630800",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1531,7 +1570,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/retro-polka-dot-trager-top-rock-636600",
+   "pfad": "/collections/kopfkissen-nackenkissen",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1539,7 +1578,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/edelstahl-titanarmbaender-vergoldet",
+   "pfad": "/products/transparenter-hakelvorhang-landhausstil-003840",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1547,7 +1586,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/herz-halskette-mit-buchstaben-aus-edelstahl-600100",
+   "pfad": "/collections/led-masken-lichtgeraete/products/gesichtsmaske-mit-rot-und-blaulichtfunktion-618000",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1555,17 +1594,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/weihnachtsbaumstander-aus-papier-60-cm-weiss-603200",
-   "sitzungen": 1,
-   "warenkorb": 0,
-   "zustand": "ok",
-   "weiter_ziel": null,
-   "sprachen": [
-    "fr"
-   ]
-  },
-  {
-   "pfad": "/products/schwarze-kurze-winterjacke-mit-kapuze-636500",
+   "pfad": "/collections/nagelsticker-nail-art",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1573,7 +1602,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/duschvorhang-mit-magnetverschluss-634688",
+   "pfad": "/products/interaktiver-pluschhund-mit-sprachsteuerung-3dbaec",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1581,7 +1610,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/damen-hoodies-oversize",
+   "pfad": "/collections/audio-sub",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1589,7 +1618,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/products/smartband-mit-schrittzahler-herzfrequenz-bluts-590016",
+   "pfad": "/collections/damen-pantoletten",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",
@@ -1597,7 +1626,7 @@
    "sprachen": []
   },
   {
-   "pfad": "/collections/nagellack-gel-lack",
+   "pfad": "/products/wmark-power-haarschneider-6500-u-min-358080",
    "sitzungen": 1,
    "warenkorb": 0,
    "zustand": "ok",

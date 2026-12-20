@@ -2322,3 +2322,4 @@ gid://shopify/Product/15500717719937	umgestellt
 gid://shopify/Product/15500718604673	umgestellt
 gid://shopify/Product/15500719096193	umgestellt
 gid://shopify/Product/16813606142343	umgestellt	2026-12-19
+gid://shopify/Product/16817542594951	umgestellt	2026-12-20

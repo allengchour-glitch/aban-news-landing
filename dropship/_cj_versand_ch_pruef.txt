@@ -23535,3 +23535,44 @@ ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
 anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
 trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
 mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+elegantes-v-neck-plissee-kleid-fur-herbst-wint-616900	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+multifunktionaler-smart-wecker-mit-sprachdialo-802112	1423897158783995904	7	9.55	ok	landeseite
+grosser-herren-rucksack-mit-vielen-fachern-617900	2411110949471618100	16	28.02	ok	landeseite
+smarter-saug-und-wischroboter-071104	1423866409569619968	7	31.27	ok	landeseite
+make-up-pinselset-four-seasons-green-f045c5	AA506409-70D1-45D3-9239-DC061240DBAB	16	6.96	ok	landeseite
+wasserdichter-outdoor-rucksack-618800	2411110318401619400	16	19.32	ok	landeseite
+handliches-korperfett-messgerat-323072	1423846276973334528	7	11.23	ok	landeseite
+puderpinsel-fur-foundation-loses-puder-ee22d5	0D07ACD2-E635-45A1-9F60-88E930766970	16	5.47	ok	landeseite
+reisetasche-aus-pflanzlich-gegerbtem-leder-619600	2411090821351619700	16	26.16	ok	landeseite
+kompakter-luftreiniger-fur-buro-schlafzimmer-932736	1423533753732567040	7	12.89	ok	landeseite
+grosser-puderpinsel-76c8f2	50B62E51-F3EB-476B-BFDC-6D628F5937EF	16	4.92	ok	landeseite
+multifunktionaler-leichter-wickelrucksack-608900	2411070838271609100	16	16.36	ok	landeseite
+tragbarer-mini-desinfektionstrockner-fur-unter-604224	1422137731533901824	7	12.64	ok	landeseite
+elektrische-wimpernzange-mit-digitalanzeige-624600	2507170841061624800	7	6.70	ok	landeseite
+leichter-wasserdichter-20l-sportrucksack-627400	2411061015291627600	16	11.64	ok	landeseite
+mini-digitalwaage-fur-prazises-wiegen-864448	1420959841945522176	7	9.37	ok	landeseite
+haar-flussig-concealer-618300	2507140919091618700	3	6.39	ok	landeseite
+motorrad-satteltasche-20l-623500	2411060957011623700	16	23.54	ok	landeseite
+notruf-pager-fur-senioren-und-patienten-463360	1421048564955615232	7	11.18	ok	landeseite
+3-in-1-anti-falten-concealer-uv-foundation-620300	2507121009541620600	3	6.01	ok	landeseite
+vielseitiger-wasserdichter-rucksack-601300	2411050850291601600	16	18.27	ok	landeseite
+tattoo-model-sauerstoff-injektions-spray-617600	2507120645551618000	7	20.89	ok	landeseite
+business-rucksack-grau-612800	2411050524241612900	16	18.09	ok	landeseite
+gaming-headset-mit-mikrofon-und-heavy-bass-378048	1420279794339287040	7	13.27	ok	landeseite
+puder-rouge-atmosphere-foundation-626500	2507120525491626700	1	6.25	ok	landeseite
+wasserdichter-rucksack-grosses-fassungsvermoge-621800	2411050257151622100	16	13.69	ok	landeseite
+4-in-1-augenbrauenstift-mit-drehbarer-perle-334784	1446773816054386688	3	5.39	ok	landeseite
+live-soundkarte-fur-streaming-homerecording-272768	1419224581587210240	16	18.66	ok	landeseite
+casual-a-linien-minikleid-mit-laternenarmeln-625500	2607230036511626600	16	11.61	ok	landeseite
+multicolor-harz-armband-614000	2606300825141615000	16	5.61	ok	landeseite
+elegantes-v-neck-maxikleid-mit-knopfleiste-613900	2607230029221614600	16	11.48	ok	landeseite
+schmuck-set-mit-schleifen-motiv-639700	2606300727591630300	16	4.44	ok	landeseite
+damen-herbst-winter-strickkleid-mit-schlitz-615300	2607221604451615900	16	11.64	ok	landeseite
+retro-armband-mit-tupfen-und-breitem-band-603300	-	-	-	unklar pid 16900500 Insufficient API points. Used 	landeseite
