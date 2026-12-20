@@ -67,6 +67,9 @@ class EinstiegeTest(unittest.TestCase):
                      {'slug':'finanz-kompass', 'buy':'https://buy.stripe.com/Kompass'}, self.workbook]
         self.schreiben('data/shop-products.json', json.dumps(self.shop))
         self.schreiben('js/shop-config.js', 'window.ABAN_SHOP = ' + json.dumps(self.shop) + ';')
+        self.shopseite = ('<div id="shop"></div><script id="shop-katalog">window.ABAN_SHOP = '
+                          + json.dumps(self.shop) + ';</script><script>var ersatz=kaufkarten(window.ABAN_SHOP);'
+                          'render(ersatz);fetch(\'/data/shop-products.json\');a.href=p.buy?p.buy:null</script>')
         self.schreiben('js/kit-preis.js', """document.querySelectorAll('a[data-rechner-kauf]');
 fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href = p.buy;""")
         self.schreiben('js/checkout-config.js', '''window.ABAN_CHECKOUT = {
@@ -90,7 +93,7 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
 
     def test_jeder_einstieg_mit_und_ohne_erwartetes_element(self):
         seiten = {
-            'kits': '<div id="shop"></div><script src="/js/shop-config.js"></script><script>fetch("/data/shop-products.json");a.href=p.buy?p.buy:null</script>',
+            'kits': self.shopseite,
             'finanzen': """<a id="kompass-kauf" href="/shop.html#kit-finanz-kompass" data-rechner-kauf="Finanz-Kompass"></a><script defer src="/js/kit-preis.js"></script>""",
             'cockpit': f'<a id="buy" href="{self.lemon}9">Pro</a>',
             'studio': '<a id="proBuyMonthly2"></a><a id="proBuyYearly"></a><script src="/js/pay-config.js"></script><script src="/js/ki-studio.js"></script>',
@@ -124,6 +127,22 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
         self.assertEqual(self.stand()['finanzen'], 'unbekannt')
         self.assertEqual(self.stand()['newsletter'], 'gefunden')
 
+    def test_shopkarte_braucht_eindeutigen_eingebetteten_katalog_vor_dem_abruf(self):
+        self.schreiben('shop.html', self.shopseite)
+        self.assertEqual(self.stand()['kits'], 'gefunden')
+        for falsch in (
+            self.shopseite.replace('stripe.com/Audit', 'stripe.com/Fremd'),
+            self.shopseite.replace('<script id="shop-katalog">', '<script type="application/json" id="shop-katalog">'),
+            self.shopseite.replace('kaufkarten(window.ABAN_SHOP)', 'kaufkarten([])'),
+            self.shopseite.replace('render(ersatz);', '') + '<script>render(ersatz);</script>',
+            self.shopseite + self.shopseite,
+        ):
+            self.schreiben('shop.html', falsch)
+            self.assertEqual(self.stand()['kits'], 'abweichung')
+        self.schreiben('shop.html', self.shopseite)
+        self.schreiben('js/shop-config.js', 'window.ABAN_SHOP = [];')
+        self.assertEqual(self.stand()['kits'], 'abweichung')
+
     def test_workbook_braucht_eigenes_ziel_und_passenden_preis(self):
         self.schreiben('ki-sichtbarkeit-audit.html', self.audit)
         for fall, eintraege in (
@@ -147,6 +166,8 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
         for alt, neu in (
             ('mailto:hallo@abannews.com?subject=KI-Sichtbarkeits-Audit', 'mailto:hallo@abannews.com?subject=Monitor'),
             ('src="/js/checkout-config.js"', ''), ('ABAN_CHECKOUT.AUDIT_BUY_URL', 'ABAN_CHECKOUT.MONITOR_ABO_URL'),
+            ('/shop#kit-ki-sichtbarkeit-audit', '/shop#kit-alle-kits'),
+            ('id="erneut"', 'id="anderer-knopf"'),
             ("fetch('/data/shop-products.json'", "fetch('/data/falsch.json'"),
             ("x.slug==='ki-sichtbarkeit-audit'", "x.slug==='anderes'"),
             ('scharf(treffer[0].buy,treffer[0].price,l)', 'scharf(treffer[0].buy)'),

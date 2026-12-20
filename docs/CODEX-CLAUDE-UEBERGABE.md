@@ -1,5 +1,26 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Audit-Workbook bei Katalogausfall · 20.12.2026 mittags
+
+QUELLE Main 7c43e6cf7, Übergabe R492, öffentliche Verkaufsseite, Shop und
+Katalog. GEMESSEN ein eigenes Ziel für das Workbook zu 29 EUR, passend
+zum gespeicherten Stripe-Status. Die zentrale Einzelzuordnung ist leer.
+Bei simuliertem HTTP 503 oder ausbleibender Antwort blieb vor der Änderung
+nur eine E-Mail-Anfrage. Ein Ausfall im laufenden Betrieb ist nicht belegt.
+
+SETZUNG Nach acht Sekunden bricht die Seite den Katalogabruf ab. Bei
+technischen Störungen führen die Shopkarte und eine manuelle Wiederholung
+weiter. Bei Drosselung oder widersprüchlichen Angaben bleibt die Anfrage.
+Eine verspätete Antwort kann das neu geprüfte Ziel nicht ersetzen.
+Der Projektabgleich prüft den eingebetteten Shopkatalog und dessen Anzeige
+vor dem Netzabruf. Der separate Katalogexport muss weiterhin übereinstimmen.
+
+GEMESSEN 831 Prüfungen des Kaufknopfs bestanden. In Chromium bestanden
+zwölf Fälle bei 390 und 1440 Pixeln mit lokal beantworteten Anfragen.
+Für den nächsten Abgleich den aktiven Zahlungslink und seine Rückkehrseite
+im zugehörigen Stripe-Konto lesend prüfen. Keine echte Zahlung oder Lieferung
+getestet. Der finanzielle Effekt ist offen.
+
 ## Preis und Kaufziel vor dem Upload · 20.12.2026 morgens
 
 QUELLE Main 6e643a87f, Übergabe R479 und die öffentlichen Shopseiten samt

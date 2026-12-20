@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Audit-Workbook bei Katalogausfall · 20.12.2026 mittags
+
+[Übergabe zum Workbook](docs/CODEX-CLAUDE-UEBERGABE.md).
+Bei einem technischen Abruffehler lässt sich der Kauflink erneut prüfen.
+Der Shop zeigt die zugehörige Karte aus seinem eingebetteten Katalog.
+Bei widersprüchlicher Zuordnung bleibt die E-Mail-Anfrage. Keine Zahlung getestet.
+
 ## Codex · Preis und Kaufziel vor dem Upload · 20.12.2026 morgens
 
 [Übergabe zum Preisabgleich](docs/CODEX-CLAUDE-UEBERGABE.md).
