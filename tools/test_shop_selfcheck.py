@@ -1,17 +1,105 @@
 """Kaufziele und Lieferung nur mit erfundenen Katalog-, Export- und Paketdaten prüfen."""
 from contextlib import redirect_stdout
+import http.client
 import io
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import urllib.error
 import zipfile
 import shop_jsonld as anzeigen
 import shop_selfcheck as check
+
+
+class StripeLesetest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        (self.root / 'data').mkdir()
+        for rel in ('shop.html', 'danke-kit.html', 'en/danke-kit.html', 'functions/api/kit-download.js'):
+            ziel = self.root / rel
+            ziel.parent.mkdir(exist_ok=True, parents=True)
+            ziel.write_text('Demo')
+        for suffix, slug, ident in (('', 'demo', 'DE'), ('-en', 'en-demo', 'EN')):
+            status = {'product': 'prod_Demo', 'price': 'price_Demo', 'currency': 'eur', 'cents': 900,
+                      'link': 'https://buy.stripe.com/Demo' + ident}
+            if not suffix:
+                status['link_id'] = 'plink_DE'
+            daten = {'stripe-state': {slug: status}, 'shop-products': [
+                {'slug': slug, 'price': '€9', 'buy': status['link']}],
+                'kit-catalog': [{'slug': slug, 'price_cents': 900, 'currency': 'eur'}]}
+            for name, inhalt in daten.items():
+                (self.root / f'data/{name}{suffix}.json').write_text(json.dumps(inhalt))
+
+    def link(self, en=False):
+        slug, pfad, ident = ('en-demo', '/en', 'EN') if en else ('demo', '', 'DE')
+        return {'object': 'payment_link', 'id': 'plink_' + ident, 'url': 'https://buy.stripe.com/Demo' + ident,
+                'active': True, 'livemode': True, 'metadata': {'slug': slug},
+                'after_completion': {'type': 'redirect', 'redirect': {
+                    'url': f'https://abannews.com{pfad}/danke-kit.html?slug={slug}&session_id={{CHECKOUT_SESSION_ID}}'}},
+                'line_items': {'has_more': False, 'data': [{'quantity': 1, 'price': {
+                    'id': 'price_Demo', 'product': 'prod_Demo', 'active': True, 'type': 'one_time',
+                    'unit_amount': 900, 'currency': 'eur'}}]}}
+
+    def lauf(self, slug, antworten, erwartet, key='nur-lesetest'):
+        from automation import stripe_sync as sync
+        def dateien():
+            return {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
+        vorher = dateien()
+        ausgabe = io.StringIO()
+        with patch.object(check, 'REPO', self.root), patch.dict(os.environ, {'STRIPE_API_KEY': key}, clear=True), \
+             patch.object(sync, 'stripe_get', side_effect=antworten) as lesen, \
+             patch.object(sync, 'stripe', side_effect=AssertionError('Schreiben verboten')) as schreiben, \
+             redirect_stdout(ausgabe):
+            self.assertEqual(check.main(stripe_link=slug), erwartet)
+            schreiben.assert_not_called()
+        self.assertEqual(dateien(), vorher)
+        for intern in ('nur-lesetest', 'plink_', 'https://', 'vertraulich'):
+            self.assertNotIn(intern, ausgabe.getvalue())
+        self.assertEqual('Stripe bestätigt aktives' in ausgabe.getvalue(), slug is not None and erwartet == 0)
+        return [aufruf.args[0] for aufruf in lesen.call_args_list]
+
+    def test_nur_auf_ausdrueckliche_anforderung(self):
+        self.assertEqual(self.lauf(None, [], 0), [])
+        self.assertEqual(self.lauf('demo', [], 2, key=''), [])
+        self.assertEqual(self.lauf('fehlt', [], 1), [])
+        self.assertEqual(self.lauf('demo', [self.link()], 0), ['/payment_links/plink_DE?expand[]=line_items'])
+        p = self.root / 'data/shop-products.json'
+        zeilen = json.loads(p.read_text())
+        zeilen[0]['price'] = '€8'
+        p.write_text(json.dumps(zeilen))
+        self.assertEqual(self.lauf('demo', [], 1), [])
+
+    def test_url_suche_mit_folgeseite_und_altem_rueckweg(self):
+        link = self.link(en=True)
+        link['after_completion']['redirect']['url'] = 'https://abannews.com/en/danke-kit.html?session_id={CHECKOUT_SESSION_ID}'
+        seiten = [{'data': [self.link()], 'has_more': True}, {'data': [link], 'has_more': False}]
+        self.assertEqual(self.lauf('en-demo', seiten + [link], 0), [
+            '/payment_links?limit=100', '/payment_links?limit=100&starting_after=plink_DE',
+            '/payment_links/plink_EN?expand[]=line_items'])
+        link['after_completion']['redirect']['url'] = 'https://abannews.com/danke-kit.html?session_id={CHECKOUT_SESSION_ID}'
+        self.lauf('en-demo', seiten + [link], 1)
+        self.lauf('en-demo', [{'data': [], 'has_more': False}], 2)
+
+    def test_kein_ausweichen_bei_fremdem_oder_unbestaetigtem_ziel(self):
+        for abweichung in ({'url': 'https://buy.stripe.com/Anderes'}, {'id': 'plink_EN'}, {'active': False},
+                           {'metadata': {'slug': 'en-demo'}}, {'line_items': None}, {'after_completion': {}}):
+            with self.subTest(feld=list(abweichung)):
+                self.assertEqual(len(self.lauf('demo', [dict(self.link(), **abweichung)], 1)), 1)
+
+    def test_quellenfehler_bleiben_offen_ohne_automatische_wiederholung(self):
+        for slug in ('demo', 'en-demo'):
+            for fehler in (urllib.error.HTTPError('https://demo.invalid', 429, 'vertraulich', {}, None),
+                           http.client.IncompleteRead(b'', 15), TimeoutError('vertraulich'), ValueError('vertraulich')):
+                self.assertEqual(len(self.lauf(slug, [fehler], 2)), 1)
+            self.assertEqual(len(self.lauf('demo', [self.link()], 0)), 1)
 
 
 class PreisabgleichTest(unittest.TestCase):
@@ -215,4 +303,5 @@ class LieferTest(unittest.TestCase):
 
 
 if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     unittest.main()

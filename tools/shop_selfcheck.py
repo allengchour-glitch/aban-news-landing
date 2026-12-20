@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """aban news — Shop-Selbsttest (prüft die interne Konsistenz der Verkaufskette).
 
-Verifiziert OHNE Netz/Live-Kauf, dass alles zusammenpasst:
+Verifiziert standardmäßig OHNE Netz/Live-Kauf, dass alles zusammenpasst:
   Katalog ↔ Shop-Export ↔ gespeicherter Stripe-Status ↔ geschützte Kit-ZIPs.
   Im Deploy zusätzlich die fertigen Kaufkarten und Ersatzkataloge beider Sprachen.
 
@@ -10,21 +10,24 @@ Mit gesetztem DOWNLOAD_SALT prüft es zusätzlich, dass jeder Kit-ZIP exakt den 
 Gate (functions/api/kit-download.js) erwarteten Namen `sha256(slug:salt)[:24].zip` trägt.
 
     python3 tools/shop_selfcheck.py
+    python3 tools/shop_selfcheck.py --stripe-link ki-sichtbarkeit-audit  # zusätzlich nur Stripe-GET
     DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py   # zusätzlich Hash-Namen prüfen
     python3 tools/shop_selfcheck.py --vorschau  # Kaufkarten in _site auch ohne Salt
     DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py --deploy  # zusätzlich Pakete in _site prüfen
 
-Exit 0 = ok (ggf. mit Hinweisen), Exit 1 = harter Fehler (Kette gebrochen).
+Exit 0 = ok, Exit 1 = Abweichung, Exit 2 = Stripe-Abgleich nicht möglich.
 """
 from __future__ import annotations
 
 import argparse
 import filecmp
 import hashlib
+import http.client
 import json
 import os
 import sys
 import re
+import urllib.error
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -129,7 +132,51 @@ def paketkennungen(katalog, produkte):
             | {p['slug'] for p in produkte if p.get('buy')})
 
 
-def main(deploy=False, vorschau=False) -> int:
+def stripe_link_pruefen(slug, deutsch, englisch):
+    """Genau einen angebotenen Checkout lesen. Keine Kunden, Sitzungen oder Schreibaufrufe."""
+    from automation import stripe_sync as sync
+
+    treffer = [(suffix, p) for suffix, liste in (('', deutsch), ('-en', englisch))
+               for p in liste if p['slug'] == slug]
+    if len(treffer) != 1 or not treffer[0][1].get('buy'):
+        fail.append("Kein eindeutiger angebotener Checkout für diese Kennung")
+        return 1
+    suffix, produkt = treffer[0]
+    status = json.loads((REPO / f'data/stripe-state{suffix}.json').read_text(encoding='utf-8'))[slug]
+    danke = '/en/danke-kit.html' if suffix else '/danke-kit.html'
+    key = os.environ.get("STRIPE_API_KEY", "").strip()
+    if not key:
+        fail.append("Stripe nicht geprüft. STRIPE_API_KEY fehlt")
+        return 2
+    if sync.API != 'https://api.stripe.com/v1' or sync.SITE != 'https://abannews.com':
+        fail.append("Stripe nicht geprüft. Abweichendes Produktionsziel")
+        return 2
+    try:
+        link_id = status.get('link_id') or sync.link_id_finden(produkt['buy'], key)
+        if not isinstance(link_id, str) or not re.fullmatch(r'plink_[A-Za-z0-9]+', link_id):
+            fail.append("Stripe nicht geprüft. Link-ID nicht eindeutig ermittelt")
+            return 2
+        link = sync.stripe_get(f"/payment_links/{link_id}?expand[]=line_items", key)
+    except urllib.error.HTTPError as exc:
+        fail.append(f"Stripe nicht geprüft. HTTP {exc.code}")
+        return 2
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, AttributeError):
+        fail.append("Stripe nicht geprüft. Abruf oder Antwort unvollständig")
+        return 2
+
+    if not isinstance(link, dict) or link.get('id') != link_id or link.get('url') != produkt['buy']:
+        fail.append("Stripe bestätigt das angebotene Kaufziel nicht")
+        return 1
+    try:
+        sync.pruefe_kaufweg(link, slug, danke, status, bestand=True)
+    except ValueError as exc:
+        fail.append(f"Stripe-Abgleich fehlgeschlagen. {exc}")
+        return 1
+    ok.append(f"Stripe bestätigt aktives Kaufziel, Paket, Einmalpreis und Rückkehrseite für {slug}")
+    return 0
+
+
+def main(deploy=False, vorschau=False, stripe_link=None) -> int:
     ok.clear()
     warn.clear()
     fail.clear()
@@ -219,8 +266,11 @@ def main(deploy=False, vorschau=False) -> int:
         warn.append("DOWNLOAD_SALT nicht gesetzt → Hash-Namen der ZIPs nicht geprüft "
                     "(lokal optional; im CI/Cloudflare ist das Secret entscheidend)")
 
+    ergebnis = 1 if fail else 0
+    if stripe_link is not None and not fail:
+        ergebnis = stripe_link_pruefen(stripe_link, live, englisch)
     _report()
-    return 1 if fail else 0
+    return ergebnis
 
 
 def _report():
@@ -239,5 +289,8 @@ if __name__ == "__main__":
     modus = parser.add_mutually_exclusive_group()
     modus.add_argument("--deploy", action="store_true", help="Kaufkarten und Pakete in _site prüfen")
     modus.add_argument("--vorschau", action="store_true", help="Kaufkarten in _site auch ohne Salt prüfen")
+    modus.add_argument("--stripe-link", metavar="SLUG", help="Einen angebotenen Link bei Stripe nur lesen")
     args = parser.parse_args()
-    sys.exit(main(deploy=args.deploy, vorschau=args.vorschau))
+    if args.stripe_link is not None:
+        sys.path.insert(0, str(REPO))
+    sys.exit(main(deploy=args.deploy, vorschau=args.vorschau, stripe_link=args.stripe_link))
