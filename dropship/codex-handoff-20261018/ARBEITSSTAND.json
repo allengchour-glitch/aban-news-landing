@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 496,
-  "updatedAt": "2026-12-20T13:16:38Z",
+  "revision": 497,
+  "updatedAt": "2026-12-20T14:12:33Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94571,5 +94571,111 @@
     },
     "daily": "Tagesmessungen aus R480/481 sowie Ads bis R491 berücksichtigt. Keine Wiederholung. Klaviyo UNAUTHORIZED, CJ-Zugang und GSC offen, FR Fototasse 444 ml Timeout, DNS 4/4 R481. Keine Ads-, Feed-, Theme-, Flow- oder Budgetänderung.",
     "next": "19 Uhr die fälligen UUIDs einzeln sowie Band und Santa vor Fälligkeit lesen. Nur mit Einzelentscheid ändern. Theme d1d206d1 weiter Vorschau."
+  },
+  "addendum497": {
+    "run": "R497",
+    "at": "2026-12-20T14:12:33Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T14:00:31Z",
+      "windowComplete": true,
+      "firstMatch": null
+    },
+    "ads": {
+      "check": "Manueller Auftrag Live Ads, 20.12. bis ca. 15 Uhr Zürich. Keine Aktivierung oder Kostenänderung.",
+      "google": {
+        "account": "7198263241",
+        "currency": "CHF",
+        "autoTagging": true,
+        "dayBudgetEach": 5,
+        "endDate": null,
+        "active": [
+          [
+            24637553211,
+            203238801735,
+            835056439333,
+            614,
+            10,
+            4.32
+          ],
+          [
+            24648692050,
+            203238802295,
+            835006137966,
+            118,
+            1,
+            0.18
+          ]
+        ],
+        "draft": {
+          "id": "ns70h9rz8gz9w6sc8jn691x3j98mfnrh",
+          "group": 203238801735,
+          "status": "validated",
+          "warnings": [],
+          "expiresAt": "2026-12-21T14:07:32.515Z",
+          "exactNegative": [
+            [
+              "guess smart watch",
+              2,
+              0.79
+            ],
+            [
+              "qinux shop",
+              1,
+              0.46
+            ]
+          ],
+          "next": "Zustimmung zum Diff angefragt. Frühere vier Ausschlüsse bleiben bestehen. Vor Anwendung erneut nachlesen. Kein automatischer Start."
+        }
+      },
+      "meta": "act_1009159934884793. Schmuck 120255113765430202 PAUSED, Gruppe 120255113765510202 effektiv pausiert, keine zugehörige Anzeige, letzter Fehler 3858385. Uhrenlauf abgelaufen, separater Boost offen.",
+      "tiktok": "7691398659300179974. Letzter Journalbeleg pausiert bei CHF 30.18 um 11.10, Livebericht tarifbedingt unbekannt. Keine Verlängerung.",
+      "microsoft": "189309385. 572639574 und 572639575 aktiv. Tagesreport ohne Zeilen, Kosten und Auslieferung offen."
+    },
+    "SEO-KAUFWEG": {
+      "items": [
+        {
+          "id": "15448899584385",
+          "variant": "56064960692609",
+          "url": "https://luxestyle.ch/fr/products/perlenkette-mit-schleifendesign-843650?variant=56064960692609",
+          "priceCHF": 31.9,
+          "beforeAfter": [
+            1,
+            1
+          ],
+          "frAdded": 18
+        },
+        {
+          "id": "15430462669185",
+          "variant": "55802471252353",
+          "url": "https://luxestyle.ch/fr/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471252353",
+          "priceCHF": 44.9,
+          "beforeAfter": [
+            1,
+            1
+          ],
+          "frAdded": 5
+        }
+      ],
+      "proof": "23/23 fehlende Werte ergänzt und zurückgelesen. ACTIVE untracked CONTINUE, je fünf Ausführungen. 20 Wechsel DE/FR mobil mit Preis, Auswahl und Formular geprüft, DE Kette nach Timeout bestätigt. Je Produkt gleiches Galeriebild ohne bestätigte Farb- oder Modellzuordnung. Sperrtag rueckhol-0907 bei der Kette. FR noindex bewahrt.",
+      "next": "Cargohose vier bestehende SEO-Felder DE und FR nach Bestätigung ersetzen. Abgebrochener Rabatttext und unvollständiger Titel. Keine Preis- oder Rabattänderung."
+    },
+    "MERCHANT-CH": {
+      "account": "5797470070",
+      "result": "Positive Produktgruppen bestätigt. FR Kette Modell 5 jetzt französischer Titel, Foto und CHF 31.90, CH kostenlos und Shopping zugelassen. Bei FR Trail XL FREE_LISTINGS CH zugelassen und SHOPPING_ADS CH wegen item_limit_reached_ads_css abgelehnt, DE beides zugelassen.",
+      "next": "CH je URL 13.–19.12. gegen 21.–27.12. ab 28.12. sofern vollständig."
+    },
+    "VORLAUF": "Pinterest 471669622 / 4675486152178090417 PUBLISHED https://www.pinterest.es/pin/1111333645588556522 aus bestehendem Ablauf. YouTube 472955157 und TikTok 471833859 noch PENDING. Einzelentscheide aus R496 offen.",
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "internalOnly": true,
+      "notes": "Auf Inhaberwunsch Suno Pro mit 10 Credits für zwei Instrumentalproben, 16,4 und 17,6 Sekunden. Empfehlung Gitarre. ElevenLabs Effekt 1 s laut Ausgabe ca. 8,33 Credits. Keine Aufladung. Keine Verwendung im Film, keine Freigabe, keine Änderung der Musikvorgabe. Ohne A/B/C weiterhin keine MP4.",
+      "effectSHA256": "afd22b7961cb61f21809c0270991d303a5c89aa6d33d81ae23a37c4d547434d2"
+    }
   }
 }
