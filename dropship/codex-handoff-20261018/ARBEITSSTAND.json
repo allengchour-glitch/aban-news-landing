@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 488,
-  "updatedAt": "2026-12-20T09:38:29Z",
+  "revision": 489,
+  "updatedAt": "2026-12-20T10:23:56Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93658,5 +93658,108 @@
     "MERCHANT-CH": "5797470070 FR Einzelangebot 55854861418881 erst alter DE-Text, dann richtige FR-Angaben inkl. Titel, Beschreibung, Foto und Preis. CH FREE_LISTINGS und SHOPPING_ADS zugelassen.",
     "calendar": "113 UUIDs, 98 künftige Termine bis Ende 27.12. YouTube und TikTok bestehende Posts heute PUBLISHED. Threads 20.–27. und IG/FB/Pinterest am 27. offen. Kein Eingriff.",
     "LX1059": "Wie #1062 und #1068 UNFULFILLED. Keine neuen einschlägigen Mails nach 10.11 Uhr Zürich bis zum Check."
+  },
+  "addendum489": {
+    "run": "R489",
+    "at": "2026-12-20T10:23:56Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T10:23:03Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "note": "Keine Aufträge im engen Zeitfenster. Alte Wachen geschlossen."
+    },
+    "daily": "Keine Tagesberichte, Werbe- oder Budgeteingriffe. Keine neuen Ausspielungen.",
+    "SEO-KAUFWEG": {
+      "objects": [
+        {
+          "productId": "gid://shopify/Product/15443243598209",
+          "variantId": "gid://shopify/ProductVariant/55854861287809",
+          "url": "https://luxestyle.ch/fr/products/vergoldete-halskette-blatt-18k-gold-optik-633400",
+          "priceCHF": "30.90",
+          "targets": [
+            1,
+            1
+          ],
+          "status": "ACTIVE",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "fr": "Collier « Feuille » à pendentif ajouré",
+          "notes": "Karte 4 der Kollektion premium-schmuck. Deutscher Rückfall und abgeschnittener Code auf FR entfernt. Keine Material- oder Setzusage. rueckhol-0907."
+        },
+        {
+          "productId": "gid://shopify/Product/16769464762759",
+          "variantId": "gid://shopify/ProductVariant/68436595343751",
+          "url": "https://luxestyle.ch/fr/products/gemusepresse-aus-edelstahl-mit-2-einsatzen-0fe6c5",
+          "priceCHF": "35.90",
+          "targets": [
+            1,
+            1
+          ],
+          "status": "ACTIVE",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "fr": "Coupe-frites à levier avec deux grilles",
+          "notes": "5 Produktbilder, Reel und SKU abgeglichen. Zwei Schneidgitter für Stifte. Püree und Babynahrung unbelegt. 10 cm im Foto und 9,5 cm im Text nicht übernehmen. DE/FR Bio-Karte 27/36 erste Seite in /ig, /tt, /fr/ig und /fr/tt. FR ohne alten Verwendungszweck auch in strukturierten Daten."
+        }
+      ],
+      "notes": "Je fünf französische Ergänzungen, vorher keine FR-Werte. Titel, Produkttyp, Suchtext mit Titel und Beschreibung sowie HTML 10/10 aktuell. Nur translations geändert. Je DE/FR öffentlich und FR mobil 390 px geprüft, Foto, Warenkorb-Taste und Formular-ID stimmen. Kein Kauf, FR noindex erhalten.",
+      "next": "Vergleich CH je URL 13.–19. gegen 21.–27.12. frühestens 28.12. mit vollständigen Daten. Perla 15443243663745 Kette und Box offen, CJ-Abgleich durch Verifizierungsseite begrenzt. DE Vintage-Anfrage R487 offen."
+    },
+    "MERCHANT-CH": "5797470070 FR Feuille neuer Titel und Beschreibung, Bild, Preis und Variante bestätigt, CH FREE_LISTINGS und SHOPPING_ADS zugelassen. FR Schneider INVALID_ARGUMENT für fr~CHF_99383214465~shopify_ZZ_16769464762759_68436595343751. Exakte Google-Angebots-ID und Status offen.",
+    "DEEntwurf": {
+      "title": "Pommes- und Gemüseschneider mit zwei Einsätzen",
+      "seo": {
+        "title": "Pommes-Schneider mit Hebel und zwei Gittern | LuxeStyle",
+        "description": "Schneide Kartoffeln und Gemüse mit dem Hebel in Stifte. Mit den zwei austauschbaren Schneidgittern wählst du zwischen feinen und dickeren Pommes."
+      },
+      "introHtml": "<p>Lieber feine oder dicke Pommes? Wähle eines der beiden Schneidgitter, lege eine Kartoffel vor das Gitter und drücke den Hebel nach unten. So schneidest du die Kartoffel in gleichmässige Stifte.</p><p>Du kannst den Schneider auch für Gemüsestifte verwenden. Beide Schneidgitter sind im Lieferumfang enthalten.</p>",
+      "scope": "Vorschlag. Einleitung und Liste ersetzen. Den widersprüchlichen Massblock auslassen, vorhandenen abschliessenden Serviceblock unverändert lassen. Kein anderer Feldwechsel, kein DE-Write. Anleitung für spätere DE-Korrektur mit neuem Diff nach Einzelbestätigung. FR-Digests nach DE-Änderung kontrollieren."
+    },
+    "calendar": {
+      "scope": "113 UUIDs, 4 Fenster 19.–28.12., 98 PENDING bis Ende 27.12., keine sichtbare Doppelbelegung je Kanal. Heute bestehende TikTok 471833035 und YouTube 475099051 PUBLISHED. Threads 20.–27., Instagram, Facebook und Pinterest 27.12. offen.",
+      "risk": [
+        {
+          "id": 471833469,
+          "uuid": "-8451649750379642423",
+          "timeZurich": "2026-12-20T13:05:00",
+          "channel": "tiktok",
+          "status": "PENDING",
+          "draft": false,
+          "autoPublish": true,
+          "issue": "Hängematte 15450837975425 rueckhol-0907. tiktokData.music nicht gesetzt. Originalton ohne Pflichtmusiknachweis."
+        },
+        {
+          "id": 473283882,
+          "uuid": "-6556822557062706676",
+          "timeZurich": "2026-12-20T12:15:00",
+          "channel": "instagram",
+          "status": "PENDING",
+          "draft": false,
+          "autoPublish": true,
+          "issue": "Schneider 16769464762759. Falscher Verwendungstext. Bezeichnung im Reel und Ton prüfen."
+        },
+        {
+          "id": 473283888,
+          "uuid": "-8081835899294036769",
+          "timeZurich": "2026-12-20T12:15:00",
+          "channel": "facebook",
+          "status": "PENDING",
+          "draft": false,
+          "autoPublish": true,
+          "issue": "Schneider 16769464762759. Falscher Verwendungstext. Bezeichnung im Reel und Ton prüfen."
+        }
+      ],
+      "next": "Einzelentscheidung zu Entwurfsstatus und DE-Korrektur angefragt. Keine Änderung. TikTok 471834354 am 21.12. um 08.05 UUID -8749837773912915337 weiterhin Unshifted bei originalVolume 0 und rueckhol.",
+      "media": "Beide Filme 11,68 s, 25 fps, 1080 × 1920. Dreimal drei Sekunden ab 0/4/8 s gegen WAV a7674eca…16688 ohne belastbaren Gleichlauf. Kein Lizenz- oder Hörnachweis. Hängematte SHA256 c19a6802e89692b740fe6b424a8452472d4820b63c793027bf9fcc9d3299008b, Schneider bffbc98590a7f08effd7ff33623fdf0ece0b85ee2b223c66be03ee36cf6306c6.",
+      "checker": "SEO-KAUFWEG.md 503cd266f83ebe3eeacba8933afa1ace1352c0f0. Lokaler R484-Filter unter /workspace/luxestyle-review/r489/vorlauf erweitert, 13/13 Tests, beide Kalendereinträge erkannt. Kein Deployment."
+    },
+    "LX1059": "#1059, #1062, #1068 UNFULFILLED. Fortura-Verlauf belegt keinen Versand. Keine neue BFS-Antwort im Thread, keine Mail gesendet.",
+    "master": "luxe_cascade_creolen_20261122 Drive ohne neue Originale, Shopify nur bekanntes Video. Keine neue Freigabe."
   }
 }
