@@ -1,3 +1,11 @@
+# R497 · 20.12.2026 · Liveanzeigen und Hörprobe
+
+KAUFZIEL_20261220 bis 15.00.31 Uhr Zürich ohne Treffer. Google lieferte aus. Der [HYPD-Entwurf](https://app.hypd.ai/change-history?account=7198263241) ns70h9rz8gz9w6sc8jn691x3j98mfnrh gilt bis 21.12. um 15.07 Uhr Zürich. Nur die exakten Ausschlüsse «guess smart watch» und «qinux shop» in Gruppe 203238801735, drei Klicks für CHF 1.25. Keine Warnung. Zustimmung angefragt. Ohne konkretes Ja keine Anwendung.
+
+SEO-KAUFWEG und MERCHANT-CH · [Kette](https://luxestyle.ch/fr/products/perlenkette-mit-schleifendesign-843650?variant=56064960692609) jetzt in Shopify und Google auf Französisch bestätigt. [Trail XL](https://luxestyle.ch/fr/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471252353) mit französischen Bildtexten. Vier bestehende SEO-Texte bei Trail noch offen. Die Ablehnung von FR XL in bezahltem Shopping betrifft die CSS-Kapazität. Keinen Feed ändern. Beide Galerien ohne Beleg für eine Zuordnung nach Bildposition. Details in addendum497.
+
+Klangproben · Der Inhaber will Suno und ElevenLabs nutzen. Zwei Instrumentale und ein Effekt als interne Hörproben. Aufnahmen, Rechte und konkrete Filmfreigabe bleiben erforderlich. Die Pflichtmusik im Cascade-Master bleibt unverändert. Vorlauf und Vorschau R495 weiter gemäss R496 prüfen.
+
 # R496 · 20.12.2026 · Nachmittag
 
 KAUFZIEL_20261220 bleibt offen. Keine Bestellung im Prüfzeitraum bis 14.01.33 Uhr Zürich. #1059 weiter ohne Versandbeleg. Keine neuen UID-Unterlagen. Die Tagesabfragen aus R480/481 und die manuellen Ads-Prüfungen berücksichtigen. R495 ist eine gespeicherte Vorschau.
