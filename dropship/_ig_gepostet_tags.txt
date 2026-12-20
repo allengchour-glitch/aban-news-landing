@@ -215,3 +215,4 @@
 2026-12-17T05:04Z	gid://shopify/Product/16778308157831	+	ig-seit-2026-12-17	ewige-samtrose-in-geschenkbox-mit-laterne-266688
 2026-12-18T06:54Z	gid://shopify/Product/16652032278919	+	ig-seit-2026-12-17	kurzer-mantel-aus-kunstfell-mit-peter-pan-krag-621300
 2026-12-19T08:56Z	gid://shopify/Product/16782684225927	+	ig-seit-2026-12-18	automatische-futtermaschine-fur-hunde-1-8-l-bd40ba
+2026-12-20T12:49Z	gid://shopify/Product/16617742958983	+	ig-seit-2026-12-19	springseil-mit-doppellager-262644
