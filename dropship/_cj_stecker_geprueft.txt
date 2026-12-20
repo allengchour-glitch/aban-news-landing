@@ -1344,3 +1344,17 @@
 16812710166919	kein-stecker-merkmal	2026-12-18	Kabelloses Tischladegerät für Möbel
 16812888260999	kein-stecker-merkmal	2026-12-18	Ersatzklinge 1700 W für Standmixer
 16812898091399	kein-stecker-merkmal	2026-12-18	Mini-Entsafter mit Akku · 500 ml
+16814830289287	mehrere-varianten	2026-12-20	Mini-Wasser-Spray-Bügeleisen
+16815022276999	kein-stecker-merkmal	2026-12-20	Smarte Sport-Trinkflasche mit Ladestation
+16815424242055	kein-stecker-merkmal	2026-12-20	Bias Binder Fuss für Heimanwender Nähmaschinen
+16815830499719	mehrere-varianten	2026-12-20	Schallzahnbürste mit Schutzkappe
+16816199598471	kein-stecker-merkmal	2026-12-20	Two-in-One B20 Bluetooth-Adapter
+16817057595783	kein-stecker-merkmal	2026-12-20	Mini-Desktop-Staubsauger für Tastaturen
+16817537024391	kein-stecker-merkmal	2026-12-20	Mini-Tischstaubsauger
+16817570480519	kein-stecker-merkmal	2026-12-20	Bluetooth-5.0-Audioadapter mit Klinkenanschluss
+16817642897799	kein-stecker-merkmal	2026-12-20	Kartenleser-Adapter 3-in-1
+16817644372359	kein-stecker-merkmal	2026-12-20	Drahtloser Bildschirmadapter mit HDMI
+16817748574599	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-20	Heissluftfritteuse mit 6 Liter Fassungsvermögen
+16817770168711	draft-kein-eu-stecker:CN/US	2026-12-20	Heissluftfritteuse aus Glas mit 4 l Kapazität
+16817818501511	kein-stecker-merkmal	2026-12-20	Tragbarer Standmixer in Rosa
+15501899727233	mehrere-varianten	2026-12-20	Magnetisches kabelloses Ladegerät für Smartwatch
