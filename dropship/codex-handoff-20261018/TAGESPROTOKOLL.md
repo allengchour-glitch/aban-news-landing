@@ -5637,3 +5637,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Tonstudio 03 | Drei Hörproben und sechs separate WAV-Spuren geprüft. Im lokalen Player drei WAV-Exporte mit «Seebrise» getestet. | 6, 8 und 15 s. Cascade bleibt ohne Stimme bei «Licht auf Gold» A. Keine neue MP4 oder Anzeige. |
 
 [LUXESTYLE_R501_20261220_FARBWAHL]
+
+### 17.55 Uhr Zürich · R502 · Liveprüfung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Metricool | 161 UUIDs ab 16.12. verglichen. [K07](https://www.youtube.com/shorts/9qzgdrs8D-g) und [Hemd](https://www.pinterest.es/pin/1111333645588566933) als PUBLISHED nachgelesen. | Heute 8 bestehende Publikationen. 98 Termine bis 27.12. Threads 20.–27.12. offen. Das Widerstandsband 20.05 zeigt einen nicht kaufbaren Preis. Einzelentscheid angefragt. |
+| Ads | Kampagnenkonfiguration und TikTok-Stopp geprüft. | Google Shopping zweimal aktiviert vorgefunden. Meta Schmuck pausiert ohne Anzeige. TikTok Ads aktuell unbekannt. Keine Schaltung. |
+| Kaufweg und Ton | Enger Shopify-Abgleich bis 17.53 Uhr, drei öffentliche FR-Varianten und Materialeingang geprüft. | Kaufziel offen. FR-Angaben bestätigt. Für Cascade fehlen weiterhin Originale und Rechtebelege. Keine Ton- oder Budgetänderung. |
+
+[LUXESTYLE_R502_20261220_LIVE]
