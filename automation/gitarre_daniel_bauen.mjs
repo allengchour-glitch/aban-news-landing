@@ -1,0 +1,124 @@
+// Nimmt die Erklärungen und Tipps der Reiter Gitarre und Percussion mit der Stimme Daniel
+// (ElevenLabs, Sprechart «wie bisher») auf und schreibt Sprachpakete für das Gitarrenstudio:
+//   AUS/daniel-g1.js … daniel-g7.js (Gitarre, je sechs Lektionen), daniel-p1.js … daniel-p5.js (Percussion)
+//   AUS/mp3/<id>.mp3 zum Anhören, AUS/uebersicht.txt
+// Jedes Paket trägt je Aufnahme {audio, lip}: MP3 als Base64 und die Lippenkurve
+// (vier Kanäle Kiefer, breit, rund, geschlossen bei 50 Hz), gerechnet aus den Zeitmarken der Buchstaben.
+// Kostet Credits (ein Credit je Zeichen). Deckel MAX_ZEICHEN (Vorgabe 16000). TROCKEN=1 rechnet nur.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const KEY = process.env.ELEVENLABS_API_KEY || process.env.XI || '';
+const AUS = process.env.AUS || 'daniel-kurs';
+const MAX = Number(process.env.MAX_ZEICHEN || 16000);
+const TROCKEN = process.env.TROCKEN === '1';
+const NUR = (process.env.NUR || '').split(',').filter(Boolean); // z. B. NUR=g1,p2
+const API = 'https://api.elevenlabs.io';
+const DANIEL = 'onwK4e9ZLuTAKqWW03F9';
+const BITRATE = 64000;
+const SETTINGS = {stability: .5, similarity_boost: .75, style: 0, use_speaker_boost: true};
+
+// Die Seite schreibt nach Schweizer Art «ss». Die Stimme braucht «ß», sonst spricht sie den Vokal kurz.
+const ESZETT = [[/\bFuss(es|schlag|)\b/g, 'Fuß$1'], [/\b(S|s)chliess/g, '$1chließ'], [/\banschliessend\b/g, 'anschließend'],
+  [/\bgleichmässig/g, 'gleichmäßig'], [/\b(G|g)ross/g, '$1roß']];
+export const sprechtext = t => ESZETT.reduce((s, [a, b]) => s.replace(a, b), t).replace(/[«»]/g, '"');
+
+// Gleiche Kennungen wie clip() in studio.js.
+export function auftraege(K, T, S, P) {
+  const out = [], neu = (paket, id, text) => out.push({paket, id, text: sprechtext(text)});
+  K.forEach((l, nr) => {
+    const paket = 'g' + (Math.floor(nr / 6) + 1);
+    if (l.solo) { neu(paket, 73 + nr - 36, S[nr - 36].text); neu(paket, 77 + nr - 36, S[nr - 32].text); }
+    else { neu(paket, nr, l.speech); if (nr >= 14) neu(paket, 46 + nr - 14, T[nr - 14].text); }
+  });
+  P.forEach((l, nr) => {
+    if (l.slug) return; // Snap, Snare und Drumming haben eigene Aufnahmen
+    const paket = 'p' + (Math.floor(nr / 6) + 1);
+    neu(paket, 81 + nr, l.speech); neu(paket, 107 + nr, l.tip);
+  });
+  return out;
+}
+
+// Mundform je Buchstabe: [Kiefer, breit, rund, geschlossen].
+const FORM = {a: [.9, .3, 0, 0], ä: [.75, .5, 0, 0], e: [.5, .7, 0, 0], i: [.25, .9, 0, 0], y: [.25, .9, 0, 0],
+  o: [.55, 0, .8, 0], ö: [.5, .2, .7, 0], u: [.3, 0, .95, 0], ü: [.3, .2, .85, 0],
+  m: [0, 0, 0, 1], b: [0, 0, 0, 1], p: [0, 0, 0, 1], f: [.12, .2, 0, .35], v: [.12, .2, 0, .35], w: [.12, 0, .4, .2]};
+const KONSONANT = [.2, .3, 0, 0];
+export function lippen(zeichen, start, ende, dauer) {
+  const n = Math.max(2, Math.ceil(dauer * 50)), bytes = Buffer.alloc(n * 4);
+  let k = 0;
+  for (let i = 0; i < n; i++) {
+    const t = (i + .5) / 50;
+    while (k < zeichen.length - 1 && ende[k] <= t) k++;
+    if (!(start[k] <= t && t < ende[k])) continue;
+    const c = (zeichen[k] || '').toLowerCase();
+    const f = FORM[c] || (/[a-zß]/.test(c) ? KONSONANT : null);
+    if (f) for (let j = 0; j < 4; j++) bytes[i * 4 + j] = Math.round(f[j] * 255);
+  }
+  return bytes.toString('base64');
+}
+
+export const paketText = (name, clips) => `/* Daniel · ElevenLabs · Kurs ${name}. Sprachaufnahmen mit Lippenkurve. */\n` +
+  `Object.assign(window.Danielkurs=window.Danielkurs||{},${JSON.stringify(clips)});\n`;
+export const sauber = (text, key) => key ? String(text).split(key).join('***') : String(text);
+
+function lade() {
+  const req = createRequire(import.meta.url), W = globalThis.window = globalThis.window || {};
+  for (const f of ['kurs', 'tipps', 'solo', 'percussion']) req('../gitarrenstudio-assets/' + f + '.js');
+  return [W.KURS, W.TIPPS, W.SOLOSTIMME, W.PERCUSSION];
+}
+
+async function aufnahme(stimme, text) {
+  for (let versuch = 0; ; versuch++) {
+    const r = await fetch(`${API}/v1/text-to-speech/${stimme}/with-timestamps?output_format=mp3_44100_64`, {method: 'POST',
+      headers: {'xi-api-key': KEY, 'content-type': 'application/json'},
+      body: JSON.stringify({text, model_id: 'eleven_multilingual_v2', voice_settings: SETTINGS})});
+    if (r.ok) return r.json();
+    const t = sauber((await r.text()).slice(0, 240), KEY);
+    if ((r.status === 429 || r.status >= 500) && versuch < 4) { await new Promise(ok => setTimeout(ok, 2500 * (versuch + 1))); continue; }
+    throw new Error(`HTTP ${r.status} ${t}`);
+  }
+}
+
+async function main() {
+  let liste = auftraege(...lade());
+  if (NUR.length) liste = liste.filter(a => NUR.includes(a.paket));
+  const summe = liste.reduce((n, a) => n + a.text.length, 0), pakete = [...new Set(liste.map(a => a.paket))];
+  console.log(`${liste.length} Aufnahmen in ${pakete.length} Paketen, ${summe} Zeichen, Deckel ${MAX}`);
+  if (summe > MAX) { console.log('ABBRUCH: über dem Deckel'); process.exit(3); }
+  if (TROCKEN) { for (const p of pakete) console.log(p, liste.filter(a => a.paket === p).map(a => a.id).join(' ')); return; }
+  if (!KEY) { console.log('FEHLT: ELEVENLABS_API_KEY'); process.exit(2); }
+  let stimme = DANIEL;
+  const v = await fetch(API + '/v1/voices', {headers: {'xi-api-key': KEY}});
+  if (v.ok) { const t = ((await v.json()).voices || []).find(x => /^daniel\b/i.test(x.name || '')); if (t) { stimme = t.voice_id; console.log('Stimme: ' + t.name); } }
+  fs.mkdirSync(path.join(AUS, 'mp3'), {recursive: true});
+  const zeilen = [], fertig = {};
+  let fehler = 0;
+  for (const a of liste) {
+    try {
+      const j = await aufnahme(stimme, a.text), al = j.alignment || j.normalized_alignment;
+      const mp3 = Buffer.from(j.audio_base64, 'base64'), dauer = mp3.length * 8 / BITRATE;
+      if (!al || mp3.length < 2000) throw new Error('Antwort ohne Zeitmarken oder zu kurz');
+      const lip = lippen(al.characters, al.character_start_times_seconds, al.character_end_times_seconds, dauer);
+      (fertig[a.paket] = fertig[a.paket] || {})[a.id] = {audio: j.audio_base64, lip};
+      fs.writeFileSync(path.join(AUS, 'mp3', a.id + '.mp3'), mp3);
+      zeilen.push(`${a.paket}\t${a.id}\t${dauer.toFixed(1)} s\t${a.text}`);
+      console.log(`ok ${a.paket} ${a.id} · ${a.text.length} Zeichen · ${dauer.toFixed(1)} s`);
+    } catch (e) {
+      fehler++;
+      console.log(`FEHLER ${a.paket} ${a.id}: ${sauber(e.message, KEY)}`);
+      if (fehler > 3) { console.log('ABBRUCH: zu viele Fehler'); break; }
+    }
+  }
+  // Nur vollständige Pakete schreiben: ein halbes Paket liesse Lektionen ohne Daniel zurück.
+  for (const p of pakete) {
+    const soll = liste.filter(a => a.paket === p).length, ist = Object.keys(fertig[p] || {}).length;
+    if (ist === soll) fs.writeFileSync(path.join(AUS, `daniel-${p}.js`), paketText(p, fertig[p]));
+    else console.log(`UNVOLLSTÄNDIG ${p}: ${ist} von ${soll}, kein Paket geschrieben`);
+  }
+  fs.writeFileSync(path.join(AUS, 'uebersicht.txt'), zeilen.join('\n') + '\n');
+  if (fehler) process.exit(4);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.log('FEHLER ' + sauber(e.message, KEY)); process.exit(1); });

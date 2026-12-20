@@ -33,9 +33,9 @@ window.Unterricht=(()=>{
   clips=bundled;
   const profi=()=>document.body.classList.contains('profi');
   const aufReise=()=>document.body.classList.contains('reise');
-  const clip=id=>(aufReise()&&window.Reisestimme?.[id])||clips?.[id]||(profi()&&window.Daniel?.[id])||window.Stundenstimme?.[id]||
+  const clip=id=>(aufReise()&&window.Reisestimme?.[id])||clips?.[id]||(!aufReise()&&!profi()&&window.Danielkurs?.[id])||(profi()&&window.Daniel?.[id])||window.Stundenstimme?.[id]||
     window.Meisterstimme?.[id]||window.Livestimme?.[id];
-  const description=()=>aufReise()?'Übungsreise · Daniel von ElevenLabs':!clips?(profi()?'Daniel · ElevenLabs':'Piper · Live-Tipps mit Daniel'):
+  const description=()=>aufReise()?'Übungsreise · Daniel von ElevenLabs':!clips?(profi()||window.Danielkurs?'Daniel · ElevenLabs':'Piper · Live-Tipps mit Daniel'):
     clips[162]?(clips[0]?'ElevenLabs · Alle Lektionen':'ElevenLabs · Profi-Studio und Einzähler'):
     clips[0]?'ElevenLabs · Gitarren- und Percussionkurs':'ElevenLabs · 3+1 und Einzähler';
   function refresh(){
