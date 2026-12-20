@@ -1,3 +1,7 @@
+# R482 · 20.12.2026 · Damenuhr
+
+Variante 55889723851137 zeigt öffentlich DE/FR das hellblaue Original 69886951489921. FR-Hilfe korrigiert. Bei Variantenwechsel kann sich die Galerie neu sortieren. Farben beschreiben und jeweils die sichtbare erste Folie samt Kontrollvariante prüfen. Google FR CH und og:image noch schwarz, nächsten Tagesabruf abgleichen. Social-Sperre bleibt. TikTok 471833035 als PUBLISHED bestätigt, Musikabweichung offen. [Tagesprotokoll](TAGESPROTOKOLL.md#0815-uhr-zürich--r482--fotozuordnung)
+
 # R481 · 20.12.2026 · Morgenlauf
 
 Damenuhr 15450832142721. Alle 18 FR-Ergänzungen bestätigt, CH Free Listings zugelassen, schwarze Startabbildung trotz hellblauer Auswahl bleibt. Kein Social für rueckhol. TikTok 471833035 nachlesen, keine Kopie. Neun künftige TikTok-Musikeinstellungen prüfen. Keine weitere Tagesabfrage. Vergleich 28.12. bei genügend Daten. [Tagesprotokoll](TAGESPROTOKOLL.md#0806-uhr-zürich--r481--morgenlauf)
