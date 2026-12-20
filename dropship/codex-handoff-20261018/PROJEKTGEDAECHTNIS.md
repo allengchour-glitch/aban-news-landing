@@ -1,3 +1,7 @@
+# R483 · 20.12.2026 · Varianten und TikTok
+
+Uhr 15450832142721 vollständig zugeordnet. Merchant FR CH 6/6 korrekt. Weihnachtsdeko 15483933131137 jetzt mit acht FR-Modellen. Google FR für Leiter A offen. Zwei Produktziele bleiben zwei. TikTok 471834354 am 21.12. um 08.05 Uhr mit Unshifted und rueckhol-0907. Umstellung auf Entwurf angefragt, keine Kopie. Tagesabrufe R481 erhalten. [Tagesprotokoll](TAGESPROTOKOLL.md#0851-uhr-zürich--r483--kaufwege-und-kalender)
+
 # R482 · 20.12.2026 · Damenuhr
 
 Variante 55889723851137 zeigt öffentlich DE/FR das hellblaue Original 69886951489921. FR-Hilfe korrigiert. Bei Variantenwechsel kann sich die Galerie neu sortieren. Farben beschreiben und jeweils die sichtbare erste Folie samt Kontrollvariante prüfen. Google FR CH und og:image noch schwarz, nächsten Tagesabruf abgleichen. Social-Sperre bleibt. TikTok 471833035 als PUBLISHED bestätigt, Musikabweichung offen. [Tagesprotokoll](TAGESPROTOKOLL.md#0815-uhr-zürich--r482--fotozuordnung)
