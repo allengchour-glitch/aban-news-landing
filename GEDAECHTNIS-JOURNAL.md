@@ -275,6 +275,8 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 ## 2026-12-20 · 🛑 TikTok-Test «Test 1812 Schmuck-Uhren CH» (1884929311152193) PAUSIERT 10:10 UTC nach Betreiber-Stopp-Regel: CHF 30.18 / 310 Klicks / 196 Landeseitenaufrufe / 0 Käufe, letzter abgebrochener Warenkorb 14.12. (keiner aus dem Test). Zurückgelesen: DISABLE. Lehre: 310 Klicks → 196 Aufrufe, kein Warenkorb — TikTok-Kaltverkehr kauft hier nicht, wie schon 90-Tage-Messung (0/2'553). Kein neuer Test ohne Betreiberwort.
 
+## 2026-12-20 · 🔎 Index-Runde 2 (Betreiber «6 indexiert, gib noch 4»): 4 Kollektionen, die Google nicht kennt: Silvester & Neujahr, Widerstandsbänder & Expander, Yogazubehör, Hunde-Zubehör (haustier-hund). 12 weitere Kandidaten waren schon indexiert (Artikel, herren-jacken/-shirts, hundewelt …) — der Pool an nicht indexierten Ratgebern ist leer. Seite index/heute v16.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).

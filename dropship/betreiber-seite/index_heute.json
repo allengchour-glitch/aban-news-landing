@@ -1,32 +1,24 @@
 {
  "datum": "2026-12-20",
- "runde": "Index-Runde 20.12.",
- "titel": "Google-Index: 6 Seiten beantragen (Index-Runde 20.12.)",
+ "runde": "Index-Runde 20.12. (2)",
+ "titel": "Google-Index: 4 Seiten beantragen (Index-Runde 20.12. (2))",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Geschenke für Kinder: Der grosse Schweizer Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=i21N2X5LcmDE9cNS0gtIJg&utm_medium=link&utm_source=api"
+   "label": "1. Silvester & Neujahr",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=EdqMsjpmLp401wd0BTDSRA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Damenuhren 2026: Elegante Uhren für jeden Anlass",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=6UUrB8JxdhAIz-oaKLurgg&utm_medium=link&utm_source=api"
+   "label": "2. Widerstandsbänder & Expander",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=VHTd1lVPB9D8BcV1z_j42w&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Küchenhelfer 2026: Die nützlichsten Gadgets",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=kDtGGPfwhRqDQZcul_z-wg&utm_medium=link&utm_source=api"
+   "label": "3. Yogazubehör & Pilates-Zubehör",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=URlRsDxJZcYZOMQ3YAHyQA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Diffuser kaufen Schweiz 2026",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Cfj0wPLDqgzeD6Mk80p5VQ&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "5. 5-Minuten-Morgen-Routine: Jade Roller + Gua Sha",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mqCAhM6QvHT_W93CZZ5m5A&utm_medium=link&utm_source=api"
-  },
-  {
-   "label": "6. Saphirglas vs. Mineralglas: Uhrenkauf-Guide",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=5OzJAQh6ndhxuBBmh18l_w&utm_medium=link&utm_source=api"
+   "label": "4. Hunde-Zubehör",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=N3sqskgmA2ienraplvuiRg&utm_medium=link&utm_source=api"
   }
  ]
 }
