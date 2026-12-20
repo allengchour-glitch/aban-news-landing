@@ -66000,3 +66000,212 @@ elektronische-bausteine-fur-kinder-44ee42	tg-5-7	Spass-Elektronik	2026-12-20T09:
 aktentasche-aus-rindsleder-fur-laptops-113344	lb	Taschen	2026-12-20T09:20Z
 leuchtendes-hundegeschirr-mit-akku-636900	ap-2	Haustierbedarf	2026-12-20T09:20Z
 notizbuch-mit-stift-13-x-18-cm-673920	os-4-9-9	Büro & Home Office	2026-12-20T09:20Z
+drehbarer-flacher-tablet-stander-092800	el	Büro & Home Office	2026-12-20T12:18Z
+business-intelligence-notizblock-mit-spiralbin-083629	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+transparente-macintosh-keycap-retro-design-412416	el-7-9-11-3-2	Büro & Home Office	2026-12-20T12:18Z
+kariertes-loose-leaf-notizbuch-mit-pu-lederhul-613248	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+acrylmarker-set-0-9-mm-8-farben-755776	os-11-11-4	Büro & Home Office	2026-12-20T12:18Z
+holzbaustein-igel-26-19-5-5-cm-e68c28	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+digitales-messschieber-78-mm-0-01-mm-auflosung-ad4149	ha-15	Büro & Home Office	2026-12-20T12:18Z
+kabellose-maus-m618mini-normal-100-120-mm-1704dc	el-7-9-12-11	Büro & Home Office	2026-12-20T12:18Z
+nodemcu-lua-wlan-entwicklungsboard-cae681	el	Büro & Home Office	2026-12-20T12:18Z
+wochenplaner-tagebuch-mit-100-blatt-400768	os-3-5-3	Büro & Home Office	2026-12-20T12:18Z
+interaktive-rollende-eichhornchen-pluschtier-f-666700	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+mini-crossbody-tasche-fur-handy-607500	lb	Taschen	2026-12-20T12:18Z
+turbo-speed-8-raster-bauklotze-rennauto-388-te-438592	tg-5-7	Spass-Elektronik	2026-12-20T12:18Z
+sofa-herzblatt-chenille-kissenhulle-161088	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+oxford-stoff-crossbody-rucksack-e2aa6d	lb	Taschen	2026-12-20T12:18Z
+bauklotz-set-auto-modell-568-teile-851584	vp-1	Spass-Elektronik	2026-12-20T12:18Z
+hund-brustgeschirr-aus-leder-fur-kleine-hunde-772672	ap-2	Haustierbedarf	2026-12-20T12:18Z
+post-it-notizzettel-gross-rot-12-cm-8-cm-161216	os-4-9-14	Büro & Home Office	2026-12-20T12:18Z
+elefant-pluschtierkissen-kurzplusch-pp-baumwol-c838a1	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+led-fan-lampe-mit-drei-blattern-faltbar-468288	hg-13	Büro & Home Office	2026-12-20T12:18Z
+neutrale-kugelschreiber-schwarzer-signatur-sti-457344	os-11-11-7-3-1	Büro & Home Office	2026-12-20T12:18Z
+type-c-kabel-1-2-m-100-w-pd-132480	el	Büro & Home Office	2026-12-20T12:18Z
+dianshi-kugelschreiber-0-5-mm-schnelltrocknend-8b4ef8	os-11-11-7-3-4	Büro & Home Office	2026-12-20T12:18Z
+outdoor-reiserucksack-mit-pu-futter-c8a2d9	lb	Taschen	2026-12-20T12:18Z
+cartoon-a5-notizbuch-30-blatt-596800	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+kissenbezug-mit-federmotiv-45-x-45-cm-585920	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+holzbausteine-fur-kleinkinder-866624	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+diamantmaler-notizbuch-a5-50-seiten-d838b6	ae-2-1-1-6	Büro & Home Office	2026-12-20T12:18Z
+rosegoldene-stiftablage-aus-edelstahl-27dc5a	os-3-10	Büro & Home Office	2026-12-20T12:18Z
+federmappchen-aus-eva-mit-cartoon-motiv-656192	os-3-16	Büro & Home Office	2026-12-20T12:18Z
+holzpuzzle-mit-tiermotiven-fd7c38	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+umhangetasche-aus-canvas-und-leder-afcc38	lb	Taschen	2026-12-20T12:18Z
+kissenbezuge-mit-weihnachtsmotiven-4-stuck-533568	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+geschirr-rucksack-mit-leine-fur-haustiere-925504	ap-2	Haustierbedarf	2026-12-20T12:18Z
+schreibtafel-aus-buchenholz-fur-kinder-8d8112	el	Spass-Elektronik	2026-12-20T12:18Z
+werkzeug-umhangetasche-aus-segeltuch-562816	lb	Taschen	2026-12-20T12:18Z
+kuschelkissen-wal-974208	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+led-flugel-projektor-fur-hunde-607800	ap-2	Haustierbedarf	2026-12-20T12:18Z
+sportwagen-bausatz-aus-klemmbausteinen-939392	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+umhangetasche-fur-herren-aus-polyester-024000	lb	Taschen	2026-12-20T12:18Z
+seitenschlaferkissen-fur-die-schwangerschaft-1-140608	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+brustgeschirr-aus-nylon-fur-haustiere-718080	ap-2	Haustierbedarf	2026-12-20T12:18Z
+kugelschreiber-aus-messing-und-sandelholz-290512	os-11-11-7-3-1	Büro & Home Office	2026-12-20T12:18Z
+logik-brettspiel-fur-kinder-587328	el	Spass-Elektronik	2026-12-20T12:18Z
+kissenbezug-aus-leinen-und-baumwolle-358720	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+umhangetasche-aus-segeltuch-fur-15-zoll-laptop-339200	lb	Taschen	2026-12-20T12:18Z
+geschirr-fur-kleine-hunde-aus-polyester-544896	ap-2	Haustierbedarf	2026-12-20T12:18Z
+skizzenbuch-aus-kraftpapier-mit-fadenloser-bin-1635f4	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+kisseninlett-aus-baumwolle-in-weiss-565504	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+gefutterte-hundeweste-mit-geschirr-444672	ap-2	Haustierbedarf	2026-12-20T12:18Z
+bluetooth-mechanisches-zahlenpad-rot-411328	el	Büro & Home Office	2026-12-20T12:18Z
+aufblasbares-halsband-fur-hund-und-katze-646000	ap-2	Haustierbedarf	2026-12-20T12:18Z
+derm-herren-crossbody-motorrad-brusttasche-620500	lb	Taschen	2026-12-20T12:18Z
+bauklotze-auf-radern-239-teiliges-set-480576	tg-5-7	Spass-Elektronik	2026-12-20T12:18Z
+hundebike-anhanger-leine-aus-edelstahl-619400	ap-2	Haustierbedarf	2026-12-20T12:18Z
+crossbody-tasche-fur-om6-stativkopf-459072	lb	Taschen	2026-12-20T12:18Z
+bauklotze-set-hochzeit-200-400-teile-748736	tg-5-7	Spass-Elektronik	2026-12-20T12:18Z
+lendenkissen-mit-krone-plusch-56-x-36-cm-980348	hg-15	Heimtextilien	2026-12-20T12:18Z
+keramik-lackstift-mit-pfirsichholz-griff-729536	os	Büro & Home Office	2026-12-20T12:18Z
+taillenstutzkissen-70-140-cm-303104	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+grosses-a4-crossbody-umhangetaschli-aus-nylon-d0b952	lb	Taschen	2026-12-20T12:18Z
+pbt-tastenkappe-fur-mechanische-tastatur-e110c5	el-7-9-11-3-2	Büro & Home Office	2026-12-20T12:18Z
+projektionshalsband-fur-hunde-645700	ap-2	Haustierbedarf	2026-12-20T12:18Z
+handytasche-fur-herren-nylon-reissverschluss-m-597952	lb	Taschen	2026-12-20T12:18Z
+percussion-instrument-kamasa-holz-3-grossen-0d41ac	el	Spass-Elektronik	2026-12-20T12:18Z
+mutterstutzkissen-u-form-zum-seitenschlafen-626300	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+buntes-perlenhalsband-fur-kleine-hunde-667200	ap-2	Haustierbedarf	2026-12-20T12:18Z
+fluoreszierender-textmarker-6cc67f	os-11-11-4	Büro & Home Office	2026-12-20T12:18Z
+wasserdichte-kameratasche-a0e425	lb	Taschen	2026-12-20T12:18Z
+holzspecht-zum-insektenfangen-lernspiel-764544	el	Spass-Elektronik	2026-12-20T12:18Z
+gesticktes-kissenbezug-382272	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+a4-multifunktionale-tragetasche-426240	lb	Taschen	2026-12-20T12:18Z
+reflektierende-hundeleine-mit-huftgurt-652300	ap-2	Haustierbedarf	2026-12-20T12:18Z
+logarithmisches-formbaustein-set-holz-5c853f	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+nackenstutzkissen-2-generation-blau-567616	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+korpernahe-brusttasche-603600	lb	Taschen	2026-12-20T12:18Z
+feuerfeste-dokumententasche-in-schwarz-2b7ae8	lb	Büro & Home Office	2026-12-20T12:18Z
+mechanische-gaming-tastatur-mit-farbbildschirm-613800	el	Elektronik	2026-12-20T12:18Z
+gelschreiber-set-mit-druckmechanik-12-stuck-860608	os-11-11-7-3-4	Büro & Home Office	2026-12-20T12:18Z
+erste-schicht-rindfleischleder-herren-schulter-486784	lb	Taschen	2026-12-20T12:18Z
+dreifach-faltbares-ringbuch-aus-kunstleder-784128	os-3-2-2	Büro & Home Office	2026-12-20T12:18Z
+beinkissen-aus-memory-schaum-304000	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+kabellose-computermaus-mit-ladekabel-239104	el	Elektronik	2026-12-20T12:18Z
+mini-tischstaubsauger-514880	hg-9	Büro & Home Office	2026-12-20T12:18Z
+hundegeschirr-aus-oxford-gewebe-623600	ap-2	Haustierbedarf	2026-12-20T12:18Z
+ruckenkissen-furs-sofa-mit-stickerei-497408	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+externe-usb-soundkarte-390080	el	Elektronik	2026-12-20T12:18Z
+farbstifte-aus-acryl-841920	os-11-11-7-2-1	Büro & Home Office	2026-12-20T12:18Z
+reisetasche-aus-pu-leder-mit-schultergurt-c1e50a	lb	Taschen	2026-12-20T12:18Z
+deko-ruckenkissen-mit-blumenmuster-573376	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+elektrische-nagelfrase-mit-display-195648	el	Elektronik	2026-12-20T12:18Z
+kugelschreiber-aus-metall-mit-relief-659584	os-11-11-7-3-1	Büro & Home Office	2026-12-20T12:18Z
+armelloses-langes-kleid-aus-organza-in-blau-958720	aa-1	Damenmode	2026-12-20T12:18Z
+umhangetasche-aus-nylon-mit-kontrastfarben-256960	lb	Taschen	2026-12-20T12:18Z
+babykissen-in-mondform-143872	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+led-mini-steuerung-mit-anschlusskabeln-625600	el	Elektronik	2026-12-20T12:18Z
+jahresplaner-a5-mit-spiralbindung-947200	os-3-5-3	Büro & Home Office	2026-12-20T12:18Z
+maxikleid-aus-chiffon-mit-v-ausschnitt-602880	aa-1	Damenmode	2026-12-20T12:18Z
+bauchtasche-aus-rindsleder-in-braun-959744	lb	Taschen	2026-12-20T12:18Z
+beach-bluse-slub-baumwolle-strandrock-797696	aa-1	Damenmode	2026-12-20T12:18Z
+spitze-top-armelkleid-in-weiss-schwarz-119488	aa-1	Damenmode	2026-12-20T12:18Z
+grosses-schreibtischset-mit-mauspad-und-handau-456512	os	Büro & Home Office	2026-12-20T12:18Z
+langes-kleid-aus-baumwollmischung-1e6d22	aa-1	Damenmode	2026-12-20T12:18Z
+tastatur-und-maus-mit-beleuchtung-712384	el-7-9-12-15	Büro & Home Office	2026-12-20T12:18Z
+kissenbezug-mit-quasten-45-x-45-cm-750848	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+bluetooth-5-0-audioadapter-mit-klinkenanschlus-ed3682	el	Elektronik	2026-12-20T12:18Z
+herren-umhangetasche-aus-kunstleder-in-braun-846784	lb	Taschen	2026-12-20T12:18Z
+einfarbiges-midikleid-mit-pailletten-627300	aa-1	Damenmode	2026-12-20T12:18Z
+kissenbezug-aus-baumwolle-mit-fullung-4343c9	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+mikrostrom-massagegerat-6ddf69	el	Elektronik	2026-12-20T12:18Z
+muslimischer-cardigan-in-royalblau-241792	aa-1	Damenmode	2026-12-20T12:18Z
+dickes-franzosisches-sofa-bezug-in-creme-646300	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+graues-milk-seide-kleid-mit-halter-265408	aa-1	Damenmode	2026-12-20T12:18Z
+lesezeichen-zum-selbermachen-mit-steinchen-857664	os-1-4	Büro & Home Office	2026-12-20T12:18Z
+kurzarmkleid-mit-bindedetail-314816	aa-1	Damenmode	2026-12-20T12:18Z
+kleid-mit-glockenarmeln-in-dunkelblau-440704	aa-1	Damenmode	2026-12-20T12:18Z
+3d-notizblock-mit-papiermodell-173184	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+umhangetasche-aus-nylon-fur-outdoor-und-velo-387392	lb	Taschen	2026-12-20T12:18Z
+dreieckiges-ruckenkissen-817920	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+drahtloser-bluetooth-empfanger-909376	el	Elektronik	2026-12-20T12:18Z
+tragerloses-langes-kleid-in-blau-614400	aa-1	Damenmode	2026-12-20T12:18Z
+brusttasche-fur-outdoor-sport-316160	lb	Taschen	2026-12-20T12:18Z
+kissen-in-spiegelei-optik-f8fc63	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+bremshebel-fur-m365-e-scooter-842304	el	Elektronik	2026-12-20T12:18Z
+notizbuch-mit-drachen-motiv-aus-kunstharz-633000	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+wadenlanges-kleid-mit-karomuster-und-puffarmel-199744	aa-1	Damenmode	2026-12-20T12:18Z
+taktische-notfalltasche-aus-polyester-056512	lb	Taschen	2026-12-20T12:18Z
+wasserdichte-kissenbezuge-48-x-74-cm-423296	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+abendkleid-fur-muslimische-frauen-lang-rundhal-8a3af9	aa-1	Damenmode	2026-12-20T12:18Z
+washi-tape-set-8-mm-60-rollen-818304	ae-2-1-2-5-3	Büro & Home Office	2026-12-20T12:18Z
+wasserabweisender-sofauberwurf-aus-chenille-628900	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+markierstifte-auf-olbasis-48-stuck-127616	os	Büro & Home Office	2026-12-20T12:18Z
+badeanzug-mit-v-ausschnitt-und-tunnelzug-610600	aa-1	Damenmode	2026-12-20T12:18Z
+auto-luftreiniger-aus-abs-704064	el	Elektronik	2026-12-20T12:18Z
+sitzkissen-mit-karomuster-45-x-45-cm-645700	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+radierbare-gelschreiber-10er-set-346176	os-11-11-7-3-4	Büro & Home Office	2026-12-20T12:18Z
+gestreiftes-hemdblusenkleid-mit-langen-armeln-430144	aa-1	Damenmode	2026-12-20T12:18Z
+umhangetasche-aus-nylon-609600	lb	Taschen	2026-12-20T12:18Z
+monitorhalterung-fur-17-bis-32-zoll-629800	el	Elektronik	2026-12-20T12:18Z
+sofakissenbezug-aus-chenille-628300	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+tintenroller-aus-metall-077248	os-11-11-7-3	Büro & Home Office	2026-12-20T12:18Z
+spitzen-cardigan-fur-damen-mit-stickerei-528384	aa-1	Damenmode	2026-12-20T12:18Z
+grosse-umhangetasche-aus-segeltuch-734720	lb	Taschen	2026-12-20T12:18Z
+elektrischer-teebereiter-aus-glas-791808	el	Elektronik	2026-12-20T12:18Z
+sofadecke-aus-flanell-mit-streifenmuster-603900	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+digitales-multimeter-mit-led-anzeige-3e677e	hg-13	Büro & Home Office	2026-12-20T12:18Z
+armauflage-fur-schreibtisch-030208	el	Elektronik	2026-12-20T12:18Z
+umhangetasche-aus-rindsleder-10-zoll-469632	lb	Taschen	2026-12-20T12:18Z
+washi-tape-set-100-rollen-861440	ae-2-1-2-5-3	Büro & Home Office	2026-12-20T12:18Z
+bedrucktes-maxikleid-aus-polyester-753408	aa-1	Damenmode	2026-12-20T12:18Z
+jumpsuit-mit-tragern-205056	aa-1	Damenmode	2026-12-20T12:18Z
+elektrische-mini-luftpumpe-mit-licht-781824	el	Elektronik	2026-12-20T12:18Z
+reisetasche-mit-rollen-und-nassfach-240192	lb	Taschen	2026-12-20T12:18Z
+kugelschreiber-mit-led-lampe-und-schraubendreh-604200	os-11-11-7-3-1	Büro & Home Office	2026-12-20T12:18Z
+lunartapete-aus-samtigem-peach-skin-material-29a538	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+lassige-jacquard-bluse-mit-lockerem-armel-484480	aa-1	Damenmode	2026-12-20T12:18Z
+drahtloser-bildschirmadapter-mit-hdmi-659360	el	Elektronik	2026-12-20T12:18Z
+gelschreiber-set-5-stuck-612300	os-11-11-7-3-4	Büro & Home Office	2026-12-20T12:18Z
+grosse-tragetasche-aus-baumwoll-canvas-f43256	lb	Taschen	2026-12-20T12:18Z
+vorhang-mit-3d-druck-2-stuck-623500	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+dicke-kaschmir-optik-plaid-bluse-mit-langen-ar-491776	aa-1	Damenmode	2026-12-20T12:18Z
+3d-druckstift-aus-kunststoff-609600	el-13-2	Büro & Home Office	2026-12-20T12:18Z
+elastische-kofferhulle-aus-polyester-092864	lb	Taschen	2026-12-20T12:18Z
+wandteppich-mit-galaxie-lowen-motiv-cce703	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+plusch-stiftetui-mit-verspieltem-design-464896	tg-5	Spielzeug & Spiele	2026-12-20T12:18Z
+finger-computer-maus-mit-handgelenks-sticker-603584	el-7-9-12-11	Büro & Home Office	2026-12-20T12:18Z
+notizbuch-mit-schloss-a5-imitationsleder-505792	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+kinder-calligraphy-schreibstift-mit-doppelseit-096832	os-11-11-7	Büro & Home Office	2026-12-20T12:18Z
+5-lagiger-festplatten-aufbewahrungshalter-3-5-953920	hg-10-16	Büro & Home Office	2026-12-20T12:18Z
+sofabezug-aus-chenille-670900	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+fusschalter-fur-schweissgerate-c9aa41	hg-10-16	Büro & Home Office	2026-12-20T12:18Z
+kompakte-umhangetasche-aus-nylon-in-schwarz-706240	lb	Taschen	2026-12-20T12:18Z
+druckbleistift-aus-metall-142-mm-f6dac1	os-11-11-7-2	Büro & Home Office	2026-12-20T12:18Z
+umhangetasche-aus-nylon-im-querformat-115072	lb	Taschen	2026-12-20T12:18Z
+led-solarlampe-mit-akku-bf2546	hg-13	Büro & Home Office	2026-12-20T12:18Z
+bildschirmleuchte-yeelight-pro-933952	el	Elektronik	2026-12-20T12:18Z
+rucksack-aus-rindsleder-18-zoll-108864	lb	Taschen	2026-12-20T12:18Z
+langes-abendkleid-mit-kurzen-armeln-614900	aa-1	Damenmode	2026-12-20T12:18Z
+kissenbezug-mit-geometrischer-stickerei-45-x-4-456256	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+wlan-endoskopkamera-fur-smartphones-877952	el	Elektronik	2026-12-20T12:18Z
+ladekabel-mit-abschaltautomatik-fur-apple-8b3cae	el	Büro & Home Office	2026-12-20T12:18Z
+kissenbezug-aus-baumwollimitat-560000	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+ruckenfreies-abendkleid-in-weiss-134080	aa-1	Damenmode	2026-12-20T12:18Z
+festplattengehause-2-5-zoll-usb-3-0-202048	el	Elektronik	2026-12-20T12:18Z
+zeichenstift-mit-aluminiumgehause-174080	os-11-11-7	Büro & Home Office	2026-12-20T12:18Z
+reisekoffer-aus-aluminium-magnesium-legierung-fa2be5	lb	Taschen	2026-12-20T12:18Z
+auto-handyhalterung-aus-walnussholz-4ec798	el	Elektronik	2026-12-20T12:18Z
+kurzgardine-mit-spitzenkante-821888	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+wasserdichte-reisetasche-30-l-9da7e0	lb	Taschen	2026-12-20T12:18Z
+maxikleid-aus-spitze-mit-baumwolle-73fb8a	aa-1	Damenmode	2026-12-20T12:18Z
+adventskalender-elf-mit-24-uberraschungen-612700	hg-3-58-1	Büro & Home Office	2026-12-20T12:18Z
+faltbare-led-tischlampe-mit-usb-630720	el	Elektronik	2026-12-20T12:18Z
+reisetasche-und-rucksack-aus-polyester-ec1653	lb	Taschen	2026-12-20T12:18Z
+langarm-maxikleid-mit-rundhalsausschnitt-617600	aa-1	Damenmode	2026-12-20T12:18Z
+duschvorhang-aus-polyester-mit-mandala-sternen-457728	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+drehbarer-stiftehalter-mit-schublade-612600	os-3-10	Büro & Home Office	2026-12-20T12:18Z
+kartenleser-adapter-3-in-1-88d197	el	Elektronik	2026-12-20T12:18Z
+reisetasche-aus-rindsleder-mit-schultergurt-738368	lb	Taschen	2026-12-20T12:18Z
+notizbuch-zauberer-von-oz-mit-festem-einband-613700	os-4-9-9	Büro & Home Office	2026-12-20T12:18Z
+wandteppich-aus-plusch-15e0b4	hg-15	Heimtextilien	2026-12-20T12:18Z
+herren-umhangetasche-aus-kunstleder-10-zoll-f90be6	lb	Taschen	2026-12-20T12:18Z
+gelschreiber-0-5-mm-648896	os-11-11-7-3-4	Büro & Home Office	2026-12-20T12:18Z
+umhangetasche-aus-segeltuch-mit-tarnmuster-963392	lb	Taschen	2026-12-20T12:18Z
+kissenbezug-mit-blumenstickerei-45-x-45-cm-296128	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+bambustablett-mit-pfauenfeder-muster-651100	el	Aufbewahrung & Organizer	2026-12-20T12:18Z
+herren-brusttasche-aus-leder-262208	lb	Taschen	2026-12-20T12:18Z
+sofakissen-im-vintage-stil-45-x-45-cm-441536	hg-3	Wohnen & Deko	2026-12-20T12:18Z
+uhrenbox-aus-rindsleder-fur-6-uhren-604500	hg-10-16	Aufbewahrung & Organizer	2026-12-20T12:18Z
+umhangetasche-aus-rindsleder-in-schwarz-292480	lb	Taschen	2026-12-20T12:18Z

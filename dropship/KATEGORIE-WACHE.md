@@ -1,20 +1,20 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-20T04:16Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-20T12:18Z
 
-Aktive gescannt: 82 · ohne Kategorie: 82 · heute gesetzt: 47 (SCHARF, CAP 1500) · danach offen: 35 · Fehler: 0
+Aktive gescannt: 252 · ohne Kategorie: 252 · heute gesetzt: 209 (SCHARF, CAP 1500) · danach offen: 43 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Büro & Home Office: 33
+- Büro & Home Office: 41
 - Trend-Produkt: 2
 
 ## Beispiele (heute gesetzt)
 
-- magnetischer-stift-fur-ipad-2018-643264 · Büro & Home Office → Office Supplies
-- 12-farben-stift-mit-doppelkopf-set-009408 · Büro & Home Office → Office Supplies
-- alarmschalter-mit-cartoon-design-599040 · Büro & Home Office → Home & Garden > Household Supplies > Storage & Organization
-- multifunktionaler-taschenlampen-stift-mit-fens-676544 · Büro & Home Office → Home & Garden > Lighting
-- umwandlungshaken-fur-100-winkelschleifer-bohrs-7d997e · Büro & Home Office → Home & Garden > Household Supplies > Storage & Organization
+- drehbarer-flacher-tablet-stander-092800 · Büro & Home Office → Electronics
+- business-intelligence-notizblock-mit-spiralbin-083629 · Büro & Home Office → Office Supplies > General Office Supplies > Paper Products > Notebooks & Notepads
+- transparente-macintosh-keycap-retro-design-412416 · Büro & Home Office → Electronics > Electronics Accessories > Computer Components > Input Device Accessories > Keyboard Keys & Caps > Keyboard Keycaps
+- kariertes-loose-leaf-notizbuch-mit-pu-lederhul-613248 · Büro & Home Office → Office Supplies > General Office Supplies > Paper Products > Notebooks & Notepads
+- acrylmarker-set-0-9-mm-8-farben-755776 · Büro & Home Office → Office Supplies > Office Instruments > Writing & Drawing Instruments > Markers & Highlighters
 
