@@ -50,6 +50,7 @@ class Seite(HTMLParser):
         self.elemente = []
         self.form = None
         self.inline = False
+        self.shopkataloge = []
         self.code = ''
         self.feed(html)
         self.close()
@@ -60,6 +61,8 @@ class Seite(HTMLParser):
             self.form = a.get('id')
         if tag == 'script':
             self.inline = 'src' not in a and a.get('type', '') in ('', 'text/javascript', 'module')
+            if self.inline and a.get('id') == 'shop-katalog':
+                self.shopkataloge.append(len(self.code))
         if 'hidden' not in a and 'disabled' not in a:
             a['_formular'] = self.form
             self.elemente.append((tag, a))
@@ -118,6 +121,20 @@ def stripe(ziel):
     return bool(re.fullmatch(r'https://buy\.stripe\.com/[A-Za-z0-9]+', ziel))
 
 
+def shop_ersatz(s, liste):
+    """Die eingebetteten Karten müssen schon vor der Netzantwort verfügbar sein."""
+    if len(s.shopkataloge) != 1 or s.hat('script', src='/js/shop-config.js'):
+        return False
+    code = s.code[s.shopkataloge[0]:]
+    daten = re.match(r'\s*window\.ABAN_SHOP\s*=\s*(\[.*?\]);\s*$', code, re.M)
+    if not daten or json.loads(daten[1]) != liste:
+        return False
+    laden = code.find('ersatz=kaufkarten(window.ABAN_SHOP)', daten.end())
+    anzeigen = code.find('render(ersatz)', daten.end())
+    abruf = code.find("fetch('/data/shop-products.json'", daten.end())
+    return 0 <= laden < anzeigen < abruf
+
+
 def workbook_einstieg(root, s, html):
     """Nur den öffentlichen Katalogweg prüfen, keine Aussage über Zahlungen oder Dateien."""
     liste = produkte(root)
@@ -138,7 +155,8 @@ def workbook_einstieg(root, s, html):
             or any(map(belegt, eintraege(root, 'checkout-config.js', r'[A-Z0-9_]+')))):
         return False
     if not (s.hat('script', id='workbook-produkt', type='application/ld+json')
-            and s.hat('div', **{'class':'buybox'}) and s.hat('div', **{'class':'price'})):
+            and s.hat('div', **{'class':'buybox'}) and s.hat('div', **{'class':'price'})
+            and s.hat('a', href='/shop#kit-ki-sichtbarkeit-audit') and s.hat('button', type='button', id='erneut')):
         return False
     try:
         produkt, = re.findall(r'<script\b[^>]*\sid="workbook-produkt"[^>]*>(.*?)</script>', html, re.S)
@@ -155,7 +173,7 @@ def workbook_einstieg(root, s, html):
     return all(teil in s.code for teil in (
         'document.getElementById("buybtn")', "fetch('/data/shop-products.json'",
         "x.slug==='ki-sichtbarkeit-audit'", 'if(treffer.length===1)scharf(treffer[0].buy,treffer[0].price,l)',
-        'if(!preisPasst(p))return', 'b.href=u;',
+        'if(!preisPasst(p))return', 'b.href=u;', 'erneut.addEventListener("click",pruefen)',
     ))
 
 
@@ -194,8 +212,7 @@ def einstieg(root, p):
             return ('/data/shop-products.json' in client and 'a[data-rechner-kauf]' in client
                     and 'rechnerKauf(kasten, kurzname, liste)' in client and 'a.href = p.buy' in client)
         quelle = (root / 'js/shop-config.js').read_text(encoding='utf-8')
-        return ('/data/shop-products.json' in s.code and s.hat('div', id='shop')
-                and s.hat('script', src='/js/shop-config.js') and 'p.buy?' in s.code
+        return (s.hat('div', id='shop') and shop_ersatz(s, liste) and 'p.buy?' in s.code
                 and stripe(links.get('alle-kits', '')) and all(map(stripe, links.values()))
                 and quelle.count('window.ABAN_SHOP = ') == 1
                 and json.loads(quelle.split('window.ABAN_SHOP = ', 1)[-1].strip().removesuffix(';')) == liste)
