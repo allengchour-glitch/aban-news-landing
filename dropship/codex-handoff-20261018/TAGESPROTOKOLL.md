@@ -5407,3 +5407,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Weiter | Materialfeld beim Bezug lokalisiert. | Deutsche Anzeige auf FR stammt aus mm-google-shopping. Unverändert. Vor Versand Sperrliste, Einwilligung und Freigabe prüfen. |
 
 [LUXESTYLE_R480_VERKAUF_20261220]
+
+### 08.06 Uhr Zürich · R481 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Metricool | Marke, sechs Kanäle und 154 UUIDs vom 16.–27.12. geprüft. | [YouTube 07.20](https://www.youtube.com/shorts/DE8uxyotofo) veröffentlicht, TikTok 08.05 noch offen, 97 PENDING, keine neuen Posts. Threads 20.–27.12. offen, am 27. nur YouTube. Drei ältere YouTube-Kontingentfehler. Zehn abweichende TikTok-Musikeinstellungen einschliesslich 08.05. |
+| Kennzahlen 13.–19.12. | Tages- und Beitragswerte getrennt geprüft. | TikTok 77’418 Views und 56 Interaktionen, Uhrenbeitrag 5 Speicherungen, 4 Teilungen, bezahlte Reichweite möglich. Instagram 1’785 Views, Interaktionen lückenhaft. Pinterest 3’751 Impressionen und 58 Interaktionen an 5 Tagen. YouTube 2’191 Views und 2 neue Abos an 5 Tagen. Facebook 12 Reels mit 726 Videoaufrufen, Threads unvollständig. |
+| SEO-KAUFWEG / MERCHANT-CH | [Damenuhr FR](https://luxestyle.ch/fr/products/damen-armbanduhr-mit-lederarmband-094400?variant=55889723851137) geprüft und 18 fehlende Werte ergänzt. | Sechs Varianten zu CHF 19.90 öffentlich bestätigt. Foto 6 hellblau, erstes Bild schwarz. Google hat FR-Texte übernommen, kostenloser CH-Eintrag zugelassen. Sperre bleibt. Search Console ohne Site-Auswahl. |
+| Cascade | Bild, Schnitt, Originaleingang und Musikdatei geprüft. | Schnittkontrolle 108–131 ergänzt. Aufnahmen A/B/C, Hörabnahme und Rechte offen. Kein Filmexport. |
+| FOTOTASSE-CH | Prüfsummen und 4 Seiten korrekt, Formular simuliert. | FR 444 ml Timeout, nur ältere lokale Gegenprobe OK. Tagesergebnis unbekannt. Kosten, Kaufmessung, CHF 21 Gesamtbudget offen. |
+| Betrieb | #1059 und BFS nachgelesen, CJ-Helfer und DNS geprüft. | Kein Versandbeleg oder neuer UID-Brief. Kein CJ-Zugriff. DNS 4/4. Klaviyo-Authentisierung offen. Keine Ads-Änderung. |
+
+[LUXESTYLE_R481_20261220_08]
