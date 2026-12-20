@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 501,
-  "updatedAt": "2026-12-20T15:53:09Z",
+  "revision": 502,
+  "updatedAt": "2026-12-20T16:55:48Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94879,5 +94879,202 @@
       "checks": "27 Dateien. Drei Hörproben 6/8/15 s, rund −16 LUFS. Je zwei getrennte WAV-Spuren, Untertitel, 18 mögliche Suno-Schnittfenster. Chromium-Test mit Seebrise, drei Stereo-Exporte WAV. Keine MP4."
     },
     "next": "Lieferumfang der Creolen je SKU klären. Für Cascade weiterhin nur Licht auf Gold A ohne Stimme. Vor öffentlichem Einsatz Originalfilm, Rechte und Abnahme prüfen."
+  },
+  "addendum502": {
+    "run": "R502",
+    "at": "2026-12-20T16:55:48Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T16:53:50Z",
+      "windowComplete": true,
+      "firstMatch": null
+    },
+    "calendar": {
+      "window": "20.–27.12. Zürich, Gegenprobe 16.–19., 27. und 28.12.",
+      "columns": [
+        "Kanal",
+        "PUBLISHED",
+        "PENDING mit Automatik",
+        "übrige",
+        "Plan inklusive publiziert 20.–27."
+      ],
+      "byChannel": [
+        [
+          "instagram",
+          1,
+          21,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1
+          ]
+        ],
+        [
+          "facebook",
+          1,
+          14,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        [
+          "tiktok",
+          2,
+          21,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2
+          ]
+        ],
+        [
+          "pinterest",
+          2,
+          28,
+          0,
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2
+          ]
+        ],
+        [
+          "youtube",
+          2,
+          14,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          "threads",
+          0,
+          0,
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "deltaPublishedSinceR497": [
+        [
+          470279700,
+          "-1679038075284142133",
+          "pinterest",
+          "2026-12-20T17:10:00",
+          "https://www.pinterest.es/pin/1111333645588566933"
+        ],
+        [
+          472955157,
+          "-1830758452242199037",
+          "youtube",
+          "2026-12-20T16:05:00",
+          "https://www.youtube.com/shorts/9qzgdrs8D-g"
+        ]
+      ],
+      "additional27": [
+        [
+          477090941,
+          "-8566077740216988969",
+          "pinterest",
+          "2026-12-27T14:40:00"
+        ],
+        [
+          477139734,
+          "4316389892221126105",
+          "youtube",
+          "2026-12-27T16:05:00"
+        ],
+        [
+          477177718,
+          "-3732481464183338746",
+          "pinterest",
+          "2026-12-27T17:10:00"
+        ]
+      ],
+      "duplicates": "161 UUIDs ab 16.12., je Kanal kein gleiches Zeitfenster, kein identischer Medienpfad-Satz oder Text. Kein Vollhistorienbeleg.",
+      "oldErrors": [
+        [
+          472080270,
+          "2098913545389624519",
+          "youtube"
+        ],
+        [
+          472252320,
+          "7446439976399029422",
+          "youtube"
+        ],
+        [
+          472341186,
+          "7125821336540038478",
+          "youtube"
+        ]
+      ],
+      "ownWrites": 0
+    },
+    "VORLAUF": {
+      "status": "PENDING",
+      "id": 471833859,
+      "uuid": "3759208075874683860",
+      "local": "2026-12-20T20:05:00",
+      "network": "tiktok",
+      "finding": "Band rueckhol-0907. SKU CJYDQTJM00539-150 / 55889708450177 tracked DENY nicht kaufbar. Film und Text ab 30.90, alle fünf so günstig angebotenen Varianten nicht kaufbar. Günstigste kaufbare Variante 55889708548481 zu 32.90. tiktokData.music und originalVolume fehlen. Pflichtmusik nicht nachgewiesen.",
+      "hash": "1a61f1917bc423e604da383cdb7bc2a2d7091bd0d2590a20924acf1098c6f7af",
+      "check": "Admin und Storefront 9 Varianten. 5 zu CHF 30.90 nicht kaufbar. Set 2 ab CHF 32.90. Preis im Film und Text. Original hat Ton, Herkunft der Musik offen. Neun weitere PENDING mit stummem Original."
+    },
+    "ads": {
+      "google": "7198263241 CHF. Beide Shopping-Kampagnen 24637553211 und 24648692050 einschliesslich Gruppen und Anzeigen aktiviert, je CHF 5 Tagesbudget, kein Enddatum ausgewiesen. Ausschlussentwurf R497 validiert, nicht angewandt. Keine erneute Messung.",
+      "meta": "act_1009159934884793, 120255113765430202 PAUSED, Gruppe CAMPAIGN_PAUSED ohne Anzeige. Uhrentest zeitlich beendet.",
+      "tiktok": "7691398659300179974. 1884929311152193 Projektjournal Z. 276 DISABLE um 11.10. Windsor bestätigt nur Konto. Hypd ohne Verbindung. ElevenLabs Ads 403. Kein Livebeleg für Kampagnenstatus.",
+      "writes": 0
+    },
+    "shop": "20 FR-Ergänzungen R501 unverändert. Drei öffentliche Varianten erneut mit korrekten Fotos, CHF 16.90, Formular und aktiver Schaltfläche geprüft.",
+    "master": "Cascade 67870931517831 CHF 26.90, kaufbar. Vier Fotos und altes Video 69697518698881. Drive ohne neue Belege. R498 Ton und R501 ZIP SHA-256 bestätigt. Keine Ausgabe, kein Download-Credit, keine MP4.",
+    "next": "Vor 20.05 Uhr im 19-Uhr-Lauf die Entscheidung zu 471833859 und die UUID prüfen. Ohne Einzelentscheid geschützten Termin erhalten. KAUFZIEL_20261220 offen."
   }
 }
