@@ -1,3 +1,7 @@
+# R492 · 20.12.2026 · Shop von Shopify
+
+[Shop-App im Web geprüft](TAGESPROTOKOLL.md#1219-uhr-zürich--r492--shop-von-shopify). [Neue Entdeckungen](https://shop.com/m/58drqct2j3/collections/757753840007/neue-entdeckungen) zeigt DE und FR drei Produkte. Der Luftbefeuchter nutzt das weisse Titelbild, der Variantenlink öffnet Dunkelblau. Keine Sortierung geändert. Beim Luftbefeuchter sieben Bildtexte und beim Giessformen-Set zwölf FR-Felder live bestätigt. Bei der nächsten Prüfung Profilkarte 15525493113217 und Linkvorschau mit der aktuellen FR-Detailseite vergleichen, keine identischen Texte nochmals senden. Acht Navigationslinks bleiben trotz vorhandener FR-Kollektionstitel deutsch. Beim Geschirr 15525477187969 Korrektur von «lise» zu «laisse» für FR-Titel und FR-SEO angefragt. Die beiden bestehenden Reels aus R489 sind veröffentlicht, siehe addendum492. Keine eigene Veröffentlichung.
+
 # R491 · 20.12.2026 · Gadgets und Werbefilm
 
 [FR-Kaufwege und Werbefilm](TAGESPROTOKOLL.md#1208-uhr-zürich--r491--gadgets-und-werbefilm). 14 fehlende Felder live. Beim Luftbefeuchter zuerst die drei kostenlosen CH-Angebote beobachten. Die 22’200 Januar-Suchen im [Projektjournal](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/GEDAECHTNIS-JOURNAL.md#L284) sind ein historischer Kategoriewert. Bei der Kabelbox vor einer Breitenangabe 12 oder 12,5 cm klären. Cascade behält die Einstiegsfrage und die vier Titel. Nach Eingang der Originale mit den Schnittdateien aus R491 weiterarbeiten. Abnahme und Register bleiben offen.
