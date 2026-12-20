@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 483,
-  "updatedAt": "2026-12-20T07:51:18Z",
+  "revision": 484,
+  "updatedAt": "2026-12-20T08:32:54Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93353,5 +93353,52 @@
     "ads": "Hypd ns7339syd8w1nkf7mvx4nqbz7d8mf6wh validated. Vier exakte Ausschlüsse ohne ausdrückliches Ja nicht angewendet.",
     "LX1059": "UNFULFILLED ohne Versandnachweis. Auch #1068 unbestätigt. Keine neue BFS-Antwort gefunden.",
     "master": "Kein sichtbarer Drive-Zugang neuer Dateien. Pflichtmusik lokal SHA bestätigt, Rechte und A/B/C offen. Kristallpfad fehlt."
+  },
+  "addendum484": {
+    "run": "R484",
+    "at": "2026-12-20T08:32:54Z",
+    "manual": true,
+    "evidence": "https://github.com/allengchour-glitch/aban-news-landing/blob/92afb8b3dff372682c1269f84de45dd17f626b58/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r484--20122026--anzeigen-auswahl-und-vorlauf",
+    "brandId": 6227837,
+    "shopId": "94368563585",
+    "daily": "R481 übernommen. Keine neuen Kennzahlberichte. Kaufwache ab R467 abgeschlossen.",
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "updatedAt": "2026-12-20T08:26:50.638909+00:00",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Europe/Zurich:20261018T140000\nRRULE:FREQ=DAILY;BYHOUR=8,14,19;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "enabled": true,
+      "readback": "Prompt identisch. §19 ADS-KAUFWEG und §30 VORLAUF ergänzt. Historische Abschnitte 14,16,18,22 bereinigt. Kein Ausführungsbeleg für neue Fassung.",
+      "next": "2026-12-20T14:00:00+01:00"
+    },
+    "SEO-KAUFWEG": {
+      "url": "https://luxestyle.ch/fr/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+      "product": "gid://shopify/Product/15479417635201",
+      "variantIds": [
+        "gid://shopify/ProductVariant/67814858031495",
+        "gid://shopify/ProductVariant/67814858064263"
+      ],
+      "chf": "59.90",
+      "targets": [
+        1,
+        1
+      ],
+      "added": "FR Titel, Typ, Beschreibung, beide SEO-Felder, Option und zwei Werte. 8/8 nachgelesen. Vier mobile Wechsel DE/FR mit Bild, Link, Preis, Formular und aktiver Taste bestätigt. DE und noindex unverändert.",
+      "next": "DE Tippfehler «entgegennehmest» und abgeschnittenes SEO-Rabattfragment noch offen. Frühestens 28.12. je URL, Quelle und Land 13.–19. gegen 21.–27.12. vergleichen. Kampagne erst seit 17.12., keine vollständige Vorwoche."
+    },
+    "MERCHANT-CH": "5797470070 FR Rose und Argenté nachher Französisch, Fotos und Preise korrekt. Shopping Ads und kostenlose Einträge für CH zugelassen.",
+    "ads": {
+      "google": "7198263241 CHF, 24637553211 und 24648692050 aktiv. Zwei separate Tagesbudgets je CHF 5, Ende nicht ausgewiesen, Ziel Präsenz CH. Auto-Tagging aktiv. CUSTOMER mit PURCHASE und YOUTUBE_FOLLOW_ON_VIEWS getrennt halten, Eventauslösung unbekannt.",
+      "draft": "ns7339syd8w1nkf7mvx4nqbz7d8mf6wh vier exakte Ausschlüsse in 203238801735, Zustimmung zum Diff angefragt, nicht angewendet. Ablauf 21.12. 07.44 Uhr Zürich.",
+      "meta": "Beide Schmuckkampagnen pausiert. Uhren-Test Endzeit 16.12. trotz ACTIVE. Boost separat unbestätigt.",
+      "tiktok": "Windsor 7691398659300179974 lesegesperrt wegen Kontolimit, HYPD kein ausgewähltes Konto."
+    },
+    "calendar": {
+      "scope": "113 UUIDs 19.–28.12. in vier Teilfenstern, keine gleichen Medienpfade oder zeitgleichen Termine je Kanal. Keine eigene Ausspielung.",
+      "pending": 98,
+      "change": "TikTok 476744038 UUID 8716365582833438231 am 27.12. um 08.05 hinzugekommen. Threads 20.–27.12. offen. Instagram, Facebook und Pinterest am 27. offen.",
+      "warnings": "Neun TikTok-Fremdtitel bei originalVolume 0. Alle UUIDs im Beleg. Für 471834354 UUID -8749837773912915337 am 21.12. um 08.05 rueckhol-0907 bestätigt. Bleibt PENDING bis Einzelentscheid. Lokaler Filter 7/7 Tests, kein Deployment."
+    },
+    "LX1059": "UNFULFILLED. Keine neuen Belege in der engen Gmail-Gegenprobe. #1068 ebenfalls UNFULFILLED.",
+    "UID": "Keine neue Antwort im geprüften Verlauf."
   }
 }
