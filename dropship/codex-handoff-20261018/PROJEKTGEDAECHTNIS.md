@@ -1,3 +1,9 @@
+# R502 · 20.12.2026 · Liveprüfung
+
+Zuerst den TikTok-Termin 471833859, UUID 3759208075874683860, heute 20.05 Uhr Zürich im bestehenden 19-Uhr-Lauf nachlesen. Ausdrückliche Einzelentscheidung zum Zurückhalten erfragt. Der Clip zeigt bei 7,35 s CHF 30.90. Alle fünf Varianten zu diesem Preis sind gesperrt für den Kauf. Günstigste kaufbare Variante laut Admin und öffentlichem Shop CHF 32.90. Zusätzlich rueckhol-0907. Keine eigene Ausspielung. Eine Textänderung beseitigt den eingebrannten Preis nicht.
+
+Kaufwache KAUFZIEL_20261220 offen bis 2026-12-20T16:53:50Z. Zwei Google-Shopping-Anzeigen aktiviert vorgefunden. Keine Ads-Änderung. Für den 27.12. sind zwei Pins und ein weiterer YouTube-Termin hinzugekommen. Threads 20.–27.12. offen. Ursprung, IDs und Prüfstand in addendum502. R498 und R501 bleiben unverändert.
+
 # R501 · 20.12.2026 · Farbwahl und Tonstudio 03
 
 [Huggie-Creolen](https://luxestyle.ch/fr/products/ohrclips-set-im-vintage-stil-609600?variant=67866151059847) und [Sakura](https://luxestyle.ch/fr/products/kirschbluten-halskette-sakura-zarte-klavikula-kette?variant=55747874685313) mit insgesamt 20 neuen französischen Werten öffentlich geprüft. Die silberfarbene und goldfarbene Variante der Creolen haben eigene SKUs. Der ältere deutsche Set-Text ist kein Lieferantennachweis. Zuerst den Umfang je SKU klären. Keine Paketwerbung. Die Bilderwahl auf Mobilgeräten über die sichtbaren Farbkacheln prüfen.
