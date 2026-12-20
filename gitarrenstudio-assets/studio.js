@@ -59,6 +59,7 @@
     all('[data-bar]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.bar===bar)));
     $('listen').innerHTML=icon(action?'stop':'play');
     $('listen').setAttribute('aria-label',action?'Wiedergabe stoppen':testing?'Takt-Test starten':'Groove abspielen');
+    $('tipListen').innerHTML=icon(action==='tip'?'stop':'speaker')+(action==='tip'?'Tipp stoppen':'Profi-Tipp anhören');
     $('voice').setAttribute('aria-pressed',String(action==='talk'));
     $('voice').innerHTML=action==='talk'?icon('stop')+'Stopp':icon('speaker')+'Erklärung';
     document.querySelector('.stage').classList.toggle('testing',testing);
@@ -78,6 +79,21 @@
         return '<div class="cell" data-note="'+c+'"><span>'+(count||1+Math.floor(4*j/steps))+'</span><b>'+sign(c)+'</b><div class="tab">'+notes+'</div></div>';
       }).join('')+'</div>').join('');
     cells=all('.cell');
+    Handbild.reset(pattern,bpm,steps);
+    if(mode==='demo'){
+      cells.forEach((c,i)=>{
+        const sym=pattern[i];
+        if(sym==='.')return;
+        c.tabIndex=0;c.setAttribute('role','button');
+        c.setAttribute('aria-label',names[sym]+' im Kontaktmoment anzeigen und anhören');
+        c.onclick=()=>{
+          stop();Handbild.focus(i);tap(sym);
+          cells.forEach((cell,j)=>cell.classList.toggle('on',i===j));
+          $('status').textContent=names[sym]+' · Standbild';
+        };
+        c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}};
+      });
+    }
     $('pads').innerHTML=noteKeys.map(c=>'<button class="pad" data-pad="'+c+'" data-note="'+c+'"><i>'+sign(c)+'</i>'+names[c]+'</button>').join('')+
       (chord?'<button class="notate" aria-pressed="'+tabs+'">'+icon('neck')+(tabs?'Tabs aus':'Tabs ein')+'</button>':'');
     const tip=$('testHint');
@@ -96,7 +112,7 @@
   }
   function load(id){
     if(!KURS[id])return;
-    stop();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=false;
+    stop();Handbild.closeView();nr=id;l=KURS[nr];section=l.level;bar='ab';mode='demo';tabs=false;
     const speed=data.tempo[id];
     bpm=Number.isInteger(speed)&&speed>=30&&speed<=140?speed:l.bpm;
     $('title').textContent=l.title;
@@ -107,7 +123,7 @@
     $('transcript').textContent=l.speech;
     $('transcript').parentElement.open=false;
     $('nextLesson').innerHTML=nr===KURS.length-1?'Kursübersicht':('Weiter'+icon('next'));
-    complete();store();chapters();rhythm();
+    complete();store();chapters();rhythm();assets();
   }
   function complete(){
     const done=data.done.includes(nr);
@@ -120,6 +136,7 @@
     window.scrollTo({top:0,behavior:'instant'});
   }
   function showCourse(){
+    stop();
     section=l.level;
     if(matchMedia('(max-width:950px)').matches){
       if(!lib.open){lib.append(sidebar);lib.showModal()}
@@ -142,7 +159,7 @@
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
   function stop(){
-    ++serial;Sound.stop();action='';clock=null;
+    ++serial;Handbild.stop();Sound.stop();action='';clock=null;
     cells.forEach(x=>x.classList.remove('on'));controls();
     $('status').textContent='Bereit';
   }
@@ -154,7 +171,7 @@
     if(btn&&!btn.hidden){btn.classList.remove('hit');void btn.offsetWidth;btn.classList.add('hit')}
   }
   function tap(k){
-    const t=Sound.now();
+    const t=Sound.audible();
     Sound.pad(k).catch(fail);
     light(k);
     const btn=$('pads').querySelector('[data-pad="'+k+'"]');
@@ -170,7 +187,8 @@
     const total=notes.length;
     const sc=Math.round(100*hits/Math.max(1,total+extras));
     const avg=hits?Math.round(1000*notes.reduce((v,n)=>v+(n.error||0),0)/hits):0;
-    const advice=sc===100?'Das sitzt! Erhöhe das Tempo um 5 BPM.':sc>=80?'Sehr gut. Spiele die Pausen noch einmal bewusst.':hits>1&&avg< -40?'Etwas früh. Warte auf den Klick.':hits>1&&avg>40?'Etwas spät. Hol früher aus.':'Übe einen Takt in Ruhe bei kleinerem Tempo.';
+    const max=sc===100&&bpm===140;
+    const advice=max?'Du hast das höchste Tempo gemeistert. Übe jetzt ohne Klick.':sc===100?'Das sitzt! Erhöhe das Tempo um 5 BPM.':sc>=80?'Sehr gut. Spiele die Pausen noch einmal bewusst.':hits>1&&avg< -40?'Etwas früh. Warte auf den Klick.':hits>1&&avg>40?'Etwas spät. Hol früher aus.':'Übe einen Takt in Ruhe bei kleinerem Tempo.';
     const fb=sc===100?0:sc>=80?1:hits>1&&avg< -40?2:hits>1&&avg>40?3:4;
     $('result').hidden=false;
     $('result').innerHTML='<strong>'+sc+' % · '+hits+' von '+total+' getroffen</strong>'+advice+(extras?' Zusätzliche Anschläge · '+extras+'.':'')+
@@ -182,7 +200,8 @@
       if(sc>=80&&!data.done.includes(nr))data.done.push(nr);
       store();complete();chapters();
     }
-    comment(fb);
+    $('slower').hidden=max;
+    if(!max)comment(fb);
   }
   function comment(i){
     if(!window.LOB)return;
@@ -198,8 +217,10 @@
     $('result').hidden=true;
     hits=extras=0;notes=[];controls();
     try{
+      if(!practice)Handbild.prepare();
       await Sound.start({pattern,steps:l.a.length,bpm,rounds,metronome:data.click,practice,
         onReady(t){
+          if(!practice)Handbild.run(pattern,bpm,t,rounds);
           if(practice){
             clock=t;
             for(let i=0;i<rounds*pattern.length;i++){
@@ -218,7 +239,7 @@
         onDone(){
           if(id!==serial)return;
           cells.forEach(e=>e.classList.remove('on'));
-          action='';clock=null;controls();$('status').textContent='Fertig';
+          Handbild.stop();action='';clock=null;controls();$('status').textContent='Fertig';
           if(practice)grade();
         }
       });
@@ -259,8 +280,23 @@
     pop.showModal();
   }
   pop.querySelector('.dismiss').onclick=()=>pop.close();
-  pop.onclose=()=>{if(window.Toncheck)Toncheck.close();stop()};
+  pop.onclose=()=>{if(window.Toncheck)Toncheck.close();if(window.Noten)Noten.close();stop()};
   function ear(){modal('Toncheck');Toncheck.open($('body'))}
+  $('notes').onclick=()=>{modal('Noten lesen');Noten.open($('body'))};
+  function assets(){
+    $('view').disabled=!(window.Nah&&window.Links&&window.Rechts);
+    $('voice').disabled=!window.STIMME?.[nr];
+    const extra=window.TIPPS?.[nr-14];
+    $('extra').hidden=!extra;
+    $('extraText').textContent=extra?.text||'';
+  }
+  $('tipListen').onclick=()=>{
+    if(action==='tip'){stop();return}
+    stop();action='tip';controls();
+    const id=serial;
+    Sound.voice(46+nr-14,()=>{if(serial===id)stop()}).catch(fail);
+  };
+  document.addEventListener('DOMContentLoaded',assets);
   $('tune').onclick=$('ear').onclick=ear;
   function diagrams(c){
     let out='<svg viewBox="0 0 130 144" aria-label="'+names[c]+' '+pos[c]+'">';
@@ -281,7 +317,7 @@
   };
   $('info').onclick=()=>{
     modal('Quellen & Datenschutz');
-    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck braucht deine Zustimmung zum Mikrofon. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche synthetische Lehrerstimme mit Piper und Sherpa-ONNX, Sprachdatensatz von Thorsten-Voice (CC0). KI-generiertes Studiobild.</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
+    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck braucht deine Zustimmung zum Mikrofon. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche synthetische Lehrerstimme mit Piper und Sherpa-ONNX, Sprachdatensatz von Thorsten-Voice (CC0). KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   window.addEventListener('pagehide',()=>{if(pop.open)pop.close();stop()});

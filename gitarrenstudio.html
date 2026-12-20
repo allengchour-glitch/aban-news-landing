@@ -13,6 +13,8 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="three" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.7" cy="18" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="16" rx="3.3" ry="2.8"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.9a1.4 1.4 0 0 1 2.1-1.2l12 7.1a1.4 1.4 0 0 1 0 2.4l-12 7.1A1.4 1.4 0 0 1 6 19Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.9 8.5H2v7h3.9L11 20V4Zm4.3 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
@@ -33,6 +35,7 @@
 <h1>Gitarrenstudio</h1>
 <nav aria-label="Werkzeuge">
 <button id="tune" class="live"><svg><use href="#wave"/></svg>Toncheck</button>
+<button id="notes"><svg><use href="#note"/></svg>Noten</button>
 <button id="chords"><svg><use href="#neck"/></svg>Griffe</button>
 <button id="lessons"><svg><use href="#list"/></svg>Kurs</button>
 </nav>
@@ -43,7 +46,10 @@
 <section class="stage" aria-label="Aktuelle Lektion">
 <div id="photo">
 <img src="gitarrenstudio-assets/studio.png" width="1672" height="941" alt="Akustikgitarre im Holzstudio mit Markierungen für die Schlaghand">
-<button id="voice" aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
+<canvas id="nah" aria-label="Animierte Nahansicht der Gitarrenhände" hidden></canvas>
+<button id="view" disabled><svg><use href="#three"/></svg><span>3D-Hände</span></button>
+<div id="camBtns" hidden><button data-cam="rechts">Schlaghand</button><button data-cam="links">Griffhand</button></div>
+<button id="voice" disabled aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
 <button class="spot k" data-pad="K" aria-label="Kick am Steg anhören">K</button>
 <button class="spot t" data-pad="T" aria-label="Tap auf dem Schlagbrett anhören">T</button>
 <button class="spot e" data-pad="E" aria-label="Akkord anhören" hidden>Em</button>
@@ -68,6 +74,7 @@
 <section class="guide box">
 <div class="row"><h2>So spielst du mit</h2><button id="tabBtn" class="text">Tabs lesen</button></div>
 <ol id="steps"></ol><p id="hand"></p>
+<div id="extra" hidden><button id="tipListen"><svg><use href="#speaker"/></svg>Profi-Tipp</button><p id="extraText"></p></div>
 <details><summary>Sprechertext</summary><p id="transcript"></p></details>
 <div class="end"><button id="done"></button><button id="nextLesson" class="prime">Weiter<svg><use href="#next"/></svg></button></div>
 </section>
@@ -94,8 +101,15 @@
 <script src="gitarrenstudio-assets/stimmen.js?v=1"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=1"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=1"></script>
+<script src="gitarrenstudio-assets/noten.js?v=1"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=1"></script>
 <script src="gitarrenstudio-assets/studio.js?v=1"></script>
 <script src="gitarrenstudio-assets/lob.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/tipps.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/notenstimme.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=1" defer></script>
 </body>
 </html>

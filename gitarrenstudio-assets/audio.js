@@ -21,6 +21,19 @@
 
   function now() { return ctx ? ctx.currentTime : 0; }
 
+  // An die Ausgabe im Lautsprecher annähern. Nicht alle Treiber melden eine Laufzeit.
+  function audible() {
+    if(!ctx || ctx.state!=='running') return now();
+    if(typeof ctx.getOutputTimestamp==='function'){
+      const t=ctx.getOutputTimestamp();
+      if(t.contextTime>0 && t.performanceTime>0){
+        const clock=t.contextTime+(performance.now()-t.performanceTime)/1000;
+        if(clock>=now()-.45 && clock<=now()+.025)return Math.min(now(),clock);
+      }
+    }
+    return now()-Math.min(.3,(ctx.baseLatency||0)+(ctx.outputLatency||0));
+  }
+
   // Erst aus einer echten Nutzergeste heraus erstellen und entsperren.
   function unlock() {
     if (!ctx || ctx.state === 'closed') {
@@ -64,8 +77,9 @@
   function sample(key, speech = false) {
     const cache = speech ? voices : notes;
     if (cache.has(key)) return cache.get(key);
-    const data = speech ? (window.STIMME || []).concat(window.LOB || []) : window.KLANG;
-    const task = decode(data && data[key], speech ? 'Ansage ' + (key + 1) : key);
+    const src = !speech ? window.KLANG?.[key] : key<36 ? window.STIMME?.[key] :
+      key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : window.NOTENSTIMME?.[key-68];
+    const task = decode(src, speech ? 'Ansage ' + (key + 1) : key);
     cache.set(key, task);
     // Nur zwei der längeren Ansagen im Arbeitsspeicher behalten.
     if (speech && cache.size > 2) cache.delete(cache.keys().next().value);
@@ -201,20 +215,21 @@
         if (key !== '.') play(key, t.bank[key], at);
       }
     }
-    while (pending.length && pending[0].at <= time + 0.0005) {
+    const heard=audible();
+    while (pending.length && pending[0].at <= heard + 0.0005) {
       const {slot, at} = pending.shift();
-      if (time - at < 0.25 && t.onStep) {
+      if (heard - at < 0.25 && t.onStep) {
         t.onStep(slot < 0 ? slot : slot % pattern.length, slot < 0 ? 0 : Math.floor(slot / pattern.length));
         if (transport !== t) return;
       }
     }
-    if (time >= date(total)) {
+    if (heard >= date(total)) {
       transport = null;
       if (t.onDone) t.onDone();
       return;
     }
     const wake = pending.length ? pending[0].at : date(t.next);
-    t.timer = setTimeout(() => pump(t), Math.max(2, Math.min(25, (wake - now()) * 1000 - 3)));
+    t.timer = setTimeout(() => pump(t), Math.max(2, Math.min(25, (wake - heard) * 1000 - 3)));
   }
 
   async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false,
@@ -247,5 +262,5 @@
     }
   }
 
-  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, clicks});
+  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, audible, clicks});
 })();

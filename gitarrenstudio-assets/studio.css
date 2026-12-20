@@ -233,3 +233,34 @@ body:has(dialog[open]){overflow:hidden}
  .intro .long{font-size:clamp(16px,4.45vw,25px)}
  .spot:before{content:'';position:absolute;inset:-6px}
 }
+#view,#camBtns{position:absolute;z-index:4;left:20px;border-radius:32px;padding:0 15px;border:1px solid #ffffff35;background:#090f0dc9;backdrop-filter:blur(12px);top:20px}
+#camBtns{top:auto;bottom:7%;display:flex;gap:4px;padding:4px}
+#camBtns button{border-radius:30px;min-height:36px}
+#camBtns [aria-pressed=true]{background:var(--green);color:#111811}
+#photo.hand .spot,#photo.hand .intro{display:none}
+#photo.hand img{visibility:hidden}
+#photo.hand:after{background:linear-gradient(0deg,#080d0bb0,transparent 25%)}
+#nah{display:block;position:absolute;inset:0;width:100%;height:100%;outline:0;z-index:0}
+#extra{background:#263229;padding:14px 18px;border-radius:14px;line-height:1.65;margin-top:18px}
+#tipListen{color:var(--green);padding:0;min-height:36px;margin-bottom:4px}
+#score .cell[role=button]{cursor:pointer}
+.cell[role=button]:hover b{filter:brightness(1.12)}
+#photo.hand .circle{height:58px;width:58px}
+@media(max-width:660px){
+ #view{top:11px;left:11px;padding:0 11px;font-size:12px;min-height:36px;gap:6px}
+ #view svg{width:17px}
+ #camBtns{left:12px;bottom:14px}
+ #camBtns button{font-size:12px;min-height:34px;padding:0 10px}
+ #photo.hand .circle{height:45px;width:45px}
+ #photo.hand #nah{height:calc(100% - 54px)}
+ #photo.hand:after{background:linear-gradient(0deg,#080d0b 17%,transparent 33%)}
+ #notes svg{display:none}
+}
+@media(max-width:405px){.top h1{font-size:14px}.top .brand{display:none}.top{gap:4px}nav{gap:4px}nav button{padding:0 7px}.top nav svg{width:14px}}
+@media(max-width:350px){nav button{padding:0 6px}.top nav svg{display:none}.top h1{font-size:13px}#view,#voice{padding:0 9px}}
+#photo .g{left:40%}
+@media(max-width:500px){#photo .g{left:43%;top:calc((100% - 56px)*.80)}#photo .e{left:39%;top:calc((100% - 56px)*.61)}}
+@media(min-width:661px) and (max-width:800px){
+ .top #chords{display:none}.top nav{gap:6px}.top nav button{padding:0 10px}
+ .top h1{padding-left:10px}.top .brand{font-size:19px}
+}
