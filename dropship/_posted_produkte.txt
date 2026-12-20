@@ -1432,3 +1432,6 @@ slug:schutzhaube-fur-kinder-71880d
 slug:armelloses-tailliertes-mini-kleid-mit-paillett
 pid:16819327893895
 slug:matte-keramikvase-mit-farbglasur-93ed54
+name:yogahosenmitbauchkontrolle
+pid:15483877065089
+slug:yoga-hosen-mit-bauchkontrolle

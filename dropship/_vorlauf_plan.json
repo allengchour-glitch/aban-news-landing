@@ -3676,20 +3676,21 @@
   "tiktok-20261226T0705": {
    "basis_utc": "2026-12-26T07:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (halskette-mit-schildkroten-anhanger-und-strass-749696): Text 16.90 ≠ live 17.90–17.90",
-   "handle": "halskette-mit-schildkroten-anhanger-und-strass-749696",
+   "grund": "",
+   "handle": "yoga-hosen-mit-bauchkontrolle-794176",
    "handles": [
-    "halskette-mit-schildkroten-anhanger-und-strass",
-    "halskette-mit-schildkroten-anhanger-und-strass-749696",
-    "pid:1577971046542749696",
-    "pid:16812154093959"
+    "pid:15483877065089",
+    "yoga-hosen-mit-bauchkontrolle",
+    "yoga-hosen-mit-bauchkontrolle-794176"
    ],
-   "letzter_versuch": "2026-12-19T08:03:54Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-19T08:03:54Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:25:36Z",
+   "mc_ids": [
+    477597316
+   ],
+   "reserviert_um": "2026-12-20T22:25:36Z",
+   "status": "geplant",
    "termin_utc": "2026-12-26T07:05:00Z",
-   "versuche": 0
+   "versuche": 2
   },
   "tiktok-20261226T1205": {
    "basis_utc": "2026-12-26T12:05:00Z",
@@ -4365,7 +4366,7 @@
   "youtube-20261226T0620": {
    "basis_utc": "2026-12-26T06:20:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Preis veraltet (gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584): Text 19.90 ≠ live 23.90–23.90",
+   "grund": "rc=3:  cjreel-1610539535660756992 (Strafe 20, vorher Platz 1)\n\n⛔ Kein Post — Produkt nicht kaufbar/pruefbar (Produkt existiert nicht mehr): cjreel-1610539535660756992",
    "handle": "gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584",
    "handles": [
     "gefutterte-hundejacke-aus-baumwolle-mit-fleece",
@@ -4373,12 +4374,12 @@
     "pid:16812584337799",
     "pid:1693870317166403584"
    ],
-   "letzter_versuch": "2026-12-19T06:43:29Z",
+   "letzter_versuch": "2026-12-20T22:26:26Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-19T06:43:29Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-20T22:26:26Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-26T06:20:00Z",
-   "versuche": 0
+   "versuche": 3
   },
   "youtube-20261226T1505": {
    "basis_utc": "2026-12-26T15:05:00Z",
@@ -4434,6 +4435,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-20T22:10:17Z",
+ "stand": "2026-12-20T22:26:26Z",
  "version": 1
 }
