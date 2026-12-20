@@ -1,3 +1,11 @@
+# R503 · 20.12.2026 · Abend
+
+**VORLAUF** · TikTok 471833859, UUID 3759208075874683860, um 19.13 Uhr weiter für 20.05 Uhr Zürich aktiv. Alle fünf Varianten zu CHF 30.90 sind nicht kaufbar. Der Preis steht im Film und im Text. Zusätzlich rueckhol-0907. Nächster Konflikt 471834354 am 21.12. um 08.05 Uhr mit «Unshifted» und stummem Original. Status einzeln prüfen. Kein Eingriff ohne Entscheidung, kein Doppelversand. 474022282 vom 25.12. morgens fehlt im Kalender. Alle acht Musikkonflikte in addendum503.
+
+**SEO-KAUFWEG** · [Set 2](https://luxestyle.ch/fr/products/fitness-widerstandsband-set-mit-griffen-4bbe0f?variant=55889708548481) CHF 32.90, zwei Sets CHF 33.90. 28 fehlende FR-Angaben live ergänzt. Vier kaufbare Varianten mobil DE/FR erfolgreich geprüft. FR noindex erhalten. Hypd-Einzelabfrage INVALID_ARGUMENT. Vergleich ab 28.12. bei vollständigen Daten. KAUFZIEL_20261220 offen bis 2026-12-20T18:02:21Z. Versand #1059 ungeklärt.
+
+**Cascade** · Nur Suno A aus R498. Das Drehbuch R503 ergänzt eine Kontrolle aller 540 Bildpositionen. A/B/C und Rechtebelege fehlen. Instagram-Test aus R496 unverändert offen. Vor dem Ablauf am 21.12. um 15.07 Uhr den Google-Entwurf aus R497 nur mit Einzelzustimmung weiterführen. Tagesabrufe nicht wiederholen.
+
 # R502 · 20.12.2026 · Liveprüfung
 
 Zuerst den TikTok-Termin 471833859, UUID 3759208075874683860, heute 20.05 Uhr Zürich im bestehenden 19-Uhr-Lauf nachlesen. Ausdrückliche Einzelentscheidung zum Zurückhalten erfragt. Der Clip zeigt bei 7,35 s CHF 30.90. Alle fünf Varianten zu diesem Preis sind gesperrt für den Kauf. Günstigste kaufbare Variante laut Admin und öffentlichem Shop CHF 32.90. Zusätzlich rueckhol-0907. Keine eigene Ausspielung. Eine Textänderung beseitigt den eingebrannten Preis nicht.
