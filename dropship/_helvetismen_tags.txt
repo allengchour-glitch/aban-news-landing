@@ -431,3 +431,10 @@
 2026-12-19	gid://shopify/Product/16814481998215	natel	Sportarmtasche für Handy – 18×9 cm
 2026-12-19	gid://shopify/Product/16815227437447	natel	168-Stück-Schraubendreher-Set für Handy-Reparatur
 2026-12-19	gid://shopify/Product/16816083042695	natel	3-in-1 Ladekabel für Android, Type-C und iPhone
+2026-12-20	gid://shopify/Product/16816960536967	natel	Touchscreen-Stift für iPhone & iPad
+2026-12-20	gid://shopify/Product/16816980296071	natel	Schwarzer Smartphone-Halter für Live-Streaming
+2026-12-20	gid://shopify/Product/16817106092423	natel	Mini Crossbody Tasche für Handy
+2026-12-20	gid://shopify/Product/16817377542535	natel	Handytasche für Herren – Nylon, Reissverschluss, Midnight Black
+2026-12-20	gid://shopify/Product/16816548807047	finken	Heizbare Hausschuhe für Senioren – mit rutschfester Sohle
+2026-12-20	gid://shopify/Product/16816549036423	finken	Elektrische beheizbare Hausschuhe – nicht rutschend
+2026-12-20	gid://shopify/Product/16816549298567	finken	Kuschelige Baumwoll-Hausschuhe mit weicher Sohle

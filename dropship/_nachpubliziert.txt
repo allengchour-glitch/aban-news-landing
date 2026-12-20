@@ -722,3 +722,8 @@ gid://shopify/Product/16815814148487	herrenuhr-mit-kalenderanzeige-611100	Herren
 gid://shopify/Product/16815814279559	wanddekoration-wal-aus-holz-615000	Wanddekoration Wal aus Holz
 gid://shopify/Product/16815814574471	herren-basketballschuhe-mit-dicker-sohle-210688	Herren Basketballschuhe mit dicker Sohle
 gid://shopify/Product/16815814705543	gelstifte-set-100-farben-ddc245	Gelstifte-Set · 100 Farben
+gid://shopify/Product/16816566337927	nordisches-herringbone-chenille-kissenbezug-615000	Nordisches Herringbone Chenille Kissenbezug
+gid://shopify/Product/16816961290631	reissfestes-atmungsaktives-hundegurt-600d-oxfo-826368	Reissfestes, atmungsaktives Hundegurt – 600D Oxford
+gid://shopify/Product/16816961323399	griffschlauch-6er-pack-10-mm-bis-20-mm-607000	Griffschlauch 6er-Pack – 10 mm bis 20 mm
+gid://shopify/Product/16816980754823	hd-rauschunterdruckungs-recorder-b86f51	HD-Rauschunterdrückungs-Recorder
+gid://shopify/Product/16817061265799	business-intelligence-notizblock-mit-spiralbin-083629	Business Intelligence Notizblock mit Spiralbindung
