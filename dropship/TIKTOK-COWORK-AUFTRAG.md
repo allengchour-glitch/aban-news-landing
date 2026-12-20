@@ -915,6 +915,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/meisterwerk-1220-clean.mp
 5. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05_3d952ece-4cce-43cf-b85a-5e94929ac8cc.jpg?v=1797798284
 6. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/06_cf41db69-1d9f-438b-98bd-86b0c30295ed.jpg?v=1797798288
 7. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/07_8e4f47f0-147d-4767-a43b-3ca184cacfed.jpg?v=1797798292
+8. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/08_2568b234-f7af-4ecd-9a88-5cbd0b567126.jpg?v=1797806986
 
 ---
 
