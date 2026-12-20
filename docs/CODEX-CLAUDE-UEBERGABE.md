@@ -1,5 +1,33 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Bandprobe mit Daniel
+
+QUELLE Ausgangsstand #3465 mit WebP und Begleitung. In der
+[Übungsreise](https://abannews.com/gitarrenstudio#reise-1) startet die
+Taste «Bandprobe» oder der gleichnamige Sprachbefehl die Runde. Daniel
+spielt vor, wartet auf die Antwort und nimmt die Band dazu. Im Finale
+spielt die Band ohne seine Gitarre weiter. Der gespeicherte Schalter
+für normales Mitspielen bleibt unverändert.
+
+- `gitarrenstudio-assets/bandprobe.js` plant die Teile. QUELLE für das
+  Tempo sind 80, 80, 90 und 100 Prozent der gewählten BPM, mindestens 30.
+  `aban.uebungsreise.v1` speichert unter `proben` die abgespielten Teile
+  und Runden, ohne die Spielqualität zu bewerten.
+- `bandstimme.js` und `hoerstimme.js` laden erst auf Anforderung.
+  GEMESSEN enthalten sie 55 neue Ansagen. `mitlesen.js` liefert kurze
+  Untertitel. `reisehilfe.js` erklärt nach einer Antwort die erste
+  Abweichung und spielt auf Wunsch die beiden Takte direkt nacheinander.
+- Die Begleitung folgt auch Wechseln zwischen den Vierteln. Der Toncheck
+  und der Takt-Test bleiben ohne Band. Vor dem Mikrofontest stoppt die
+  Sprachsteuerung. Für weitere Änderungen an der Begleitung
+  `node spiele-dev/tools/gitarre-begleitung.test.mjs` ausführen.
+
+GEMESSEN im lokalen Chromium-Test wurden alle 144 Teile mit simulierter
+Audiouhr durchlaufen. Der Hörvergleich lief mit echter Audiozeit.
+Ein Neuladen nach dem ersten Teil bot die Fortsetzung bei Teil zwei an.
+Offen sind Safari und der Test mit echter Gitarre und Sprachbefehlen auf
+dem Handy. Dabei besonders die Balance zwischen Bass und Gitarre prüfen.
+
 ## Gitarrenstudio mit Daniel
 
 QUELLE [Änderung #3461](https://github.com/allengchour-glitch/aban-news-landing/pull/3461),

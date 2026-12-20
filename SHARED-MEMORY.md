@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Bandprobe im Gitarrenstudio · 20.12.2026
+
+[Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#bandprobe-mit-daniel).
+Die Übungsreise hat eine Bandprobe und gesprochene Hörtipps. Der Bass folgt
+den Griffwechseln, die Begleitung spielt Em und Am. Der lokale Fortschritt
+merkt sich vollständig gespielte Teile. Ein echter Handytest steht aus.
+
 ## Codex · Gitarrenstudio · 20.12.2026
 
 [Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#gitarrenstudio-mit-daniel)

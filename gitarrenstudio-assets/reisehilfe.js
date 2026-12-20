@@ -13,9 +13,8 @@ window.Reisehilfe=(()=>{
     const name=c=>sounds[c]||SAITE[c].name;
     return 'Zählzeit '+beat+' · Takt 1 → '+name(a[pos])+' · Takt 2 → '+name(b[pos]);
   }
-  function init({get,select,stop,assets,modal,store,listen,pace}){
+  function init({get,select,stop,assets,modal,store,listen,pace,probe}){
     const choice=$('reiseWahl'),panel=$('reiseAudio'),prompt=$('reiseHinweis');
-    const loading=new Map();
     const groups=gruppen.map(name=>{
       const g=document.createElement('optgroup');g.label=name;choice.append(g);return g;
     });
@@ -35,11 +34,7 @@ window.Reisehilfe=(()=>{
       const filename=Reisedateien[l.level];
       const status=panel.querySelector('span');
       status.textContent='Daniels Stimme lädt …';$('reiseLaden').hidden=true;
-      if(loading.has(filename))return;
-      const file=document.createElement('script');
-      file.src='gitarrenstudio-assets/'+filename;
       const done=()=>{
-        file.remove();loading.delete(filename);
         const current=get();
         if(!current.active||current.l.level!==l.level)return;
         assets();panel.hidden=!$('teach').disabled;
@@ -48,12 +43,12 @@ window.Reisehilfe=(()=>{
           $('reiseLaden').hidden=false;
         }
       };
-      file.onload=done;file.onerror=done;
-      loading.set(filename,file);document.head.append(file);
+      Bandprobe.voices(filename,300+nr*2).then(done,done);
     }
     $('reiseLaden').onclick=loadVoices;
     function change(active,i,l){
       if(!active){recognition.stop();prompt.hidden=true;command.setAttribute('aria-expanded','false');return}
+      previous='';
       choice.value=String(i);
       $('reiseZurueck').disabled=i===0;$('reiseWeiter').disabled=i===REISE.length-1;
       text('reiseAufgabe',l.steps[0]);
@@ -68,24 +63,74 @@ window.Reisehilfe=(()=>{
         '<p>Vergleiche beide Takte. Dann hörst du einen davon ohne Anzeige.</p>'+
         '<div class="referenz"><button id="probeA">Takt 1 anhören</button><button id="probeB">Takt 2 anhören</button></div>'+
         '<button id="raetsel" class="prime">Hörfrage abspielen</button><div id="taktWahl"><button id="wahlA">Takt 1</button><button id="wahlB">Takt 2</button></div>'+
-        '<p id="meldung" role="status"></p><p id="unterschied"></p><button class="prime" id="weitereFrage" hidden>Weiter</button></div>';
+        '<label class="antwortTon"><input type="checkbox" id="quizTon" checked>Daniel erklärt die Lösung</label>'+
+        '<p id="meldung" role="status"></p><p id="unterschied"></p>'+
+        '<div id="quizDetails" hidden><button id="quizTipp">Lösung anhören</button><button id="quizPaar">Beide vergleichen</button></div>'+
+        '<button class="prime" id="weitereFrage" hidden>Weiter</button></div>';
       let question=0,hits=0,heard=false,answered=false;
       // Mindestens einmal jeden Takt hören, ohne feste Reihenfolge.
       const seq=1+Math.floor(Math.random()*6);
       const valid=()=>$('pop').open&&quiz===test&&get().active&&nr===get().nr;
       const correct=()=>seq>>question&1;
+      const voice=$('quizTon'),tip=$('quizTipp'),pair=$('quizPaar');
+      try{voice.checked=localStorage.getItem('aban.hoertest.stimme')!=='aus'}catch(_){}
+      const load=()=>Bandprobe.voices('hoerstimme.js?v=ef69092f36',424+nr);
+      // Erst beim Hörtest laden. Ein Ausfall lässt das Taktspiel unberührt.
+      if(voice.checked)load().catch(()=>{});
+      let right=false,playing='';
+      function silence(){
+        ++run;Sound.stop();playing='';
+        tip.textContent='Lösung anhören';pair.textContent='Beide vergleichen';
+      }
+      async function explain(auto=false){
+        if(!valid()||!answered)return;
+        const was=playing==='voice';
+        silence();
+        if(was&&!auto)return;
+        playing='voice';tip.textContent='Stopp';
+        const id=run;
+        const current=()=>valid()&&id===run&&answered;
+        const end=()=>{if(current())silence()};
+        const fail=()=>{if(current()){silence();tip.textContent='Ton neu laden'}};
+        try{
+          await Promise.all([Sound.unlock(),load()]);
+          if(!current())return;
+          const clue=()=>{if(current())Sound.voice(424+nr,end).catch(fail)};
+          if(auto)await Sound.voice((right?420:422)+correct(),clue);
+          else clue();
+        }catch(_){fail()}
+      }
+      async function compare(){
+        if(!valid()||!answered)return;
+        const was=playing==='pair';
+        silence();if(was)return;
+        const id=run;
+        playing='pair';
+        pair.textContent='Stopp · Takt 1';
+        try{
+          await Sound.start({pattern:l.a+l.b,steps:l.a.length,bpm,metronome:true,
+            onStep(i){if(valid()&&id===run&&i>=l.a.length)pair.textContent='Stopp · Takt 2'},
+            onDone(){if(valid()&&id===run)silence()}});
+        }catch(_){if(valid()&&id===run)silence()}
+      }
+      voice.onchange=()=>{
+        try{localStorage.setItem('aban.hoertest.stimme',voice.checked?'an':'aus')}catch(_){}
+        if(!voice.checked&&playing==='voice')silence();
+        if(voice.checked){if(answered)explain(true);else load().catch(()=>{})}
+      };
+      tip.onclick=()=>explain();pair.onclick=compare;
       function update(){
         text('frageNummer','Frage '+(question+1)+' / 3');
         text('punkte',hits+' richtig');
         $('wahlA').disabled=$('wahlB').disabled=answered||!heard;
-        $('weitereFrage').hidden=!answered;
+        $('quizDetails').hidden=$('weitereFrage').hidden=!answered;
         text('weitereFrage',question===2?'Zur Übung':'Nächste Frage');
         text('raetsel',heard?'Hörfrage wiederholen':'Hörfrage abspielen');
       }
       async function play(index){
         if(!valid())return;
-        const tick=++run,secret=index==null;
-        Sound.stop();
+        silence();
+        const tick=run,secret=index==null;
         if(!answered){
           heard=false;update();
           text('meldung',secret?'Hör genau hin …':'Du hörst Takt '+(1+index)+'.');
@@ -102,20 +147,21 @@ window.Reisehilfe=(()=>{
       function answer(n){
         if(!heard||answered||!valid())return;
         answered=true;
-        const ok=n===correct();
+        const ok=n===correct();right=ok;
         if(ok)hits++;
         text('meldung',ok?'Richtig. Du hast Takt '+(n+1)+' erkannt.':'Es war Takt '+(1+correct())+'. Hör beide Beispiele noch einmal.');
         text('unterschied',difference(l.a,l.b));
         if(question===2){data.quiz[nr]=Math.max(hits,data.quiz[nr]||0);store()}
         update();
+        if(voice.checked)explain(true);
       }
       function next(){
         if(!valid()||!answered)return;
-        ++run;Sound.stop();
+        silence();
         if(question===2){$('pop').close();return}
         ++question;answered=heard=false;text('unterschied','');update();play(null);
       }
-      const test={play,answer,next};
+      const test={play,answer,next,explain,compare};
       quiz=test;
       $('probeA').onclick=()=>play(0);$('probeB').onclick=()=>play(1);
       $('raetsel').onclick=()=>play(null);
@@ -127,11 +173,13 @@ window.Reisehilfe=(()=>{
     $('reiseQuiz').onclick=openQuiz;
     const extras=new Map([
       ['nächste übung','forward'],['nächste lektion','forward'],['vorherige übung','back'],['vorherige lektion','back'],
+      ['bandprobe','band'],['band probe','band'],['bandprobe starten','band'],['mit band','band'],
+      ['lösung','solution'],['lösung anhören','solution'],['vergleich','compare'],['vergleichen','compare'],
       ['hörtest','quiz'],['hörfrage','quiz'],['takt eins','one'],['takt 1','one'],['takt zwei','two'],['takt 2','two'],
       ['nächste frage','question'],['tipp','tip'],['spieltipp','tip'],['nachspielen','echo'],['erklärung','intro'],
       ['griffhand','left'],['zeig die griffhand','left'],['takt test','test'],['takttest','test'],['schliessen','close'],['schließen','close']
     ]);
-    const help='Sag „Unterricht“, „Mitspielen“, „Nachspielen“, „Pause“, „Weiter“, „Nochmal“, „Langsamer“, „Tipp“, „Nächste Übung“, „Hörtest“ oder „Mikro aus“.';
+    const help='Sag „Bandprobe“, „Unterricht“, „Mitspielen“, „Nachspielen“, „Pause“, „Weiter“, „Nochmal“, „Langsamer“, „Tipp“, „Nächste Übung“, „Hörtest“, „Lösung“, „Vergleichen“, „Toncheck“ oder „Mikro aus“.';
     const command=$('reiseSprache'),message=$('reiseMeldung');
     let previous='';
     function act(id){
@@ -140,6 +188,8 @@ window.Reisehilfe=(()=>{
       if($('pop').open){
         if(id==='stop'||id==='close')$('pop').close();
         else if(quiz){
+          if(id==='solution')quiz.explain();
+          if(id==='compare')quiz.compare();
           if(id==='one'||id==='two')quiz.answer(id==='one'?0:1);
           if(id==='repeat'||id==='quiz')quiz.play(null);
           if(id==='resume'||id==='question')quiz.next();
@@ -147,17 +197,21 @@ window.Reisehilfe=(()=>{
         return;
       }
       if($('library').open){if(id==='close'||id==='stop')$('library').close();return}
+      if(probe.command(id))return;
       const teaching=action==='teach';
       if(id==='forward'||id==='back'){
         const target=nr+(id==='forward'?1:-1);
         if(REISE[target])select(target);
+      }else if(id==='pitch'||id==='monitor'){
+        recognition.stop();
+        $(get().l.solo?'soloLive':id==='pitch'?'tune':'liveClass').click();
       }else if(id==='intro')$('voice').click();
       else if(id==='quiz'){openQuiz();quiz.play(null)}
       else if(id==='slower'||id==='faster'||id==='normal')pace(id==='normal'?0:id==='slower'?-5:5);
       else if(id==='stop'){previous='';stop()}
       else if(id==='pause'){if(teaching)Unterricht.pause(true);else {previous=action;stop()}}
       else if(id==='repeat'&&teaching)$('againPart').click();
-      else if(id==='prev'||id==='next')$(id==='prev'?'prevPart':'nextPart').click();
+      else if(teaching&&(id==='prev'||id==='next'))$(id==='prev'?'prevPart':'nextPart').click();
       else if(id==='resume'||id==='lesson'||id==='repeat'||id==='restart'){
         if(teaching){if(id==='restart'){stop();Unterricht.cancel(true);$('teach').click()}else Unterricht.pause(false)}
         else if(id==='resume'&&['beat','check'].includes(previous)||id==='repeat'&&action==='beat')listen(get().mode);
@@ -174,7 +228,7 @@ window.Reisehilfe=(()=>{
       const on=state==='listening'||state==='start';
       command.querySelector('span').textContent=on?'Mikro aus':'Sprachsteuerung';
       command.setAttribute('aria-pressed',String(on));
-      message.textContent=state==='off'?'':state==='listening'?'Sag „Unterricht“, „Nächste Übung“ oder „Hilfe“.':msg;
+      message.textContent=state==='off'?'':state==='listening'?'Sag „Bandprobe“, „Unterricht“ oder „Hilfe“.':msg;
     }});
     command.onclick=()=>{
       if(recognition.active()){recognition.stop();return}
@@ -186,7 +240,7 @@ window.Reisehilfe=(()=>{
       Sound.unlock().catch(()=>{message.textContent='Ton bitte per Taste starten.'});
       recognition.start();
     };
-    return {progress,change};
+    return {progress,change,stopMic:recognition.stop};
   }
   return {gruppen,init};
 })();

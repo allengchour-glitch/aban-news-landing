@@ -37,7 +37,7 @@
 .reiseTest p:empty{display:none}
 .reise #notenband{margin:0 0 16px}
 .reise .teaching .sheet,.studying #reiseAktionen,.teaching #reiseQuiz{display:none}
-.reise .teaching #teachBar:has(.nb-lesehilfe){gap:10px}
+.reise .teaching #teachBar:has(.nb-lesehilfe){margin:7px 0 0;gap:6px}
 .reise .teaching .nb-lesehilfe{margin-top:0}
 @media(max-width:1070px){.paths button{padding:0 5px;gap:4px;font-size:13px}.paths #proPath span{margin-left:-4px}}
 @media(max-width:620px){
@@ -65,4 +65,88 @@
 .reise .teaching #teachBar .nb-lesehilfe>small{display:none}
 .reise .teaching #teachBar .inaktiv{display:none}
 .reise .teaching #teachBar .nb-lesehilfe>svg+svg{border-top:none}
-.reise .teaching #teachBar:has(.nb-lesehilfe){margin:8px 0 12px;gap:6px}
+
+/* Beim Spielen stehen die wichtigsten Tasten zusammen. Hinweise behalten die volle Breite. */
+.reise .teaching #unterricht{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding-block:8px}
+.reise .teaching #reiseAktionen{display:contents}
+.reise .teaching #reiseAktionen>.reiseLeiste:first-child{gap:14px}
+.reise .teaching #reiseAktionen>:not(:first-child),.reise .teaching #lessonBox{grid-column:1/-1;min-width:0}
+.reise .teaching #lessonBox{padding:7px 0 1px}
+.reise .teaching #teachTrack{margin:5px 0 8px}
+.reise .teaching #lessonBox #sentence{padding:6px 10px;line-height:1.38}
+.reise .teaching #teachNav{margin-top:12px}
+.reise .teaching #teachNav button{min-height:43px}
+
+/* Notenköpfe und Zählzeiten teilen die Mittelpunkte der Spalten. */
+.reise .teaching #teachBar:has(.nb-lesehilfe) .bar{gap:2px;margin-inline:51px 7px}
+.reise .teaching #teachBar:not(.compact) .cell:nth-child(odd) span,
+.reise .teaching #teachBar.compact .cell:nth-child(4n+1) span{color:#eef6f0}
+.reise .teaching #teachBar .cell.on span{color:var(--green)}
+
+/* Das Bild bestimmt die Höhe des 3D-Fensters. Der Renderer passt den Blickwinkel an. */
+.reise .teaching{--platz-unterricht:450px}
+.reise .teaching.solo{--platz-unterricht:560px}
+.reise .teaching #photo img{max-height:clamp(128px,calc(100svh - var(--platz-unterricht)),470px);object-fit:contain}
+.reise .teaching #photo.hand{padding-bottom:54px}
+.reise .teaching #photo.hand #nah{height:calc(100% - 54px);object-fit:contain}
+.reise .teaching #photo.hand #camBtns{bottom:5px}
+@media(min-width:501px){
+ .reise .teaching #photo.hand #view{inset:auto 16px 7px auto}
+}
+@media(max-width:500px){
+ .reise .teaching #unterricht{column-gap:8px}
+ .reise .teaching #reiseAktionen>.reiseLeiste:first-child{gap:6px}
+ .reise .teaching:not(.solo) #unterricht{display:block}
+ .reise .teaching:not(.solo){--platz-unterricht:470px}
+ .reise .teaching #lessonBox #sentence{font-size:14px}
+ .reise .teaching #teachBar.compact .cell b{border-radius:4px}
+}
+@media(max-height:700px){
+ .reise .teaching #lessonBox{padding-block:3px 0}
+ .reise .teaching #unterricht{padding-block:5px}
+ .reise .teaching #teachTrack{margin-block:4px}
+ .reise .teaching #lessonBox #sentence{padding-block:4px}
+ .reise .teaching #teachBar .cell b{height:30px}
+ .reise .teaching #teachBar .cell{gap:4px}
+}
+
+/* Die Probe nutzt dieselben Bedientasten und den Platz des Unterrichts. */
+.reise .teaching #bandBogen{display:none}
+#bandBogen{margin:2px 0 5px}
+#bandStart,#bandResult{width:100%;border-radius:13px;border:1px solid #665b88;background:linear-gradient(105deg,#302947,#232432);color:#eee8ff}
+#bandStart{display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:11px 12px;min-height:48px;font-size:14px}
+#bandStart svg{width:19px;height:19px;color:#cfbeff;flex:none}
+#bandStart svg:last-child{width:16px;margin-left:3px}
+#bandHint{margin-left:auto;font-size:12px;font-weight:650;color:#d9cefa}
+#bandResult{padding:6px 10px 11px}
+#bandResult .row{gap:5px;display:flex;align-items:center;justify-content:space-between}
+#bandResult strong{font-size:14px}
+#bandResult button,#quizDetails button{font-size:13px;padding:6px 9px;border-radius:9px;min-height:42px;background:#494263;color:#f7f5ff}
+#bandResult .row:last-child button{flex:auto}
+#bandResult #bandNext{color:#201930;background:#d5c5ff}
+#bandResult #bandClose{background:none;color:#ddcffa;font-size:12px}
+#bandNotice:not(:empty){color:#ffdf96;font-size:13px;padding-top:5px}
+.reise .teaching #chapterPos{white-space:nowrap}
+#quizDetails{display:flex;gap:8px}
+#quizDetails button{flex:1}
+.reiseTest .antwortTon{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.antwortTon input{width:18px;height:18px;accent-color:var(--green)}
+@media(max-width:385px){
+ #bandStart{padding:9px;gap:5px}
+ #bandHint{font-size:11px}
+ #bandResult{padding-inline:6px}
+ #bandResult button{padding:6px 5px;font-size:12px}
+}
+@media(max-width:355px){
+ #bandStart svg:first-child{display:none}
+ #bandStart{font-size:12px}
+ #bandResult .row{flex-wrap:wrap}
+ #bandResult strong{font-size:12px}
+}
+
+@media(min-width:360px) and (max-width:415px){
+ .reise .controls{gap:7px;padding-inline:10px}
+ .reise .togs{gap:5px}
+ .reise .togs button{width:clamp(36px,9.8vw,41px);height:42px}
+ .reise .speed button{min-width:30px;padding-inline:5px}
+}
