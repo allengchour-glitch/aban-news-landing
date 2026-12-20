@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 484,
-  "updatedAt": "2026-12-20T08:32:54Z",
+  "revision": 485,
+  "updatedAt": "2026-12-20T08:43:50Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93400,5 +93400,88 @@
     },
     "LX1059": "UNFULFILLED. Keine neuen Belege in der engen Gmail-Gegenprobe. #1068 ebenfalls UNFULFILLED.",
     "UID": "Keine neue Antwort im geprüften Verlauf."
+  },
+  "addendum485": {
+    "run": "R485",
+    "at": "2026-12-20T08:43:50Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "KAUFZIEL_20261220": {
+      "taskId": "KAUFZIEL_20261220",
+      "status": "OFFEN",
+      "active": true,
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T08:43:15Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Neue Wache ab erstem Zeitstempel des Auftrags. PAID, kein Test, Storno oder Erstattung, positiver CHF-Betrag, SALE/CAPTURE SUCCESS ohne Test. Einmal ohne Kundendaten dokumentieren, nur neue Wache beenden. Ältere Ziele bleiben abgeschlossen."
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "readback": "§22 neue Kaufwache, Mailprüfung und nach Verfügbarkeit unabhängige Prüfung gpt-6.3-astra ultra, alter Projektorhinweis gekürzt. Termin, Zeitzone und Aktivierung unverändert, Text bestätigt. Modellwahl der Hauptsitzung nicht konfigurierbar.",
+      "next": "2026-12-20T14:00:00+01:00"
+    },
+    "ads": {
+      "googleAdsId": "7198263241",
+      "campaign": "24637553211",
+      "adGroup": "203238801735",
+      "draftId": "ns7339syd8w1nkf7mvx4nqbz7d8mf6wh",
+      "status": "applied",
+      "before": "Keine dieser vier exakten Ausschlüsse in der Gruppe aktiv.",
+      "after": [
+        [
+          "1181375931523",
+          "montre anti chute sans abonnement",
+          "ENABLED",
+          "EXACT",
+          true
+        ],
+        [
+          "1720928672378",
+          "senioren notruf testsieger schweiz",
+          "ENABLED",
+          "EXACT",
+          true
+        ],
+        [
+          "2186451538682",
+          "notruf uhr senioren ohne abo schweiz",
+          "ENABLED",
+          "EXACT",
+          true
+        ],
+        [
+          "2512306720015",
+          "theo james watch collection",
+          "ENABLED",
+          "EXACT",
+          true
+        ]
+      ],
+      "next": "Vier Negative bestätigt, nicht nochmals anlegen. Kein Eingriff in Gebot, Ziel oder Budget. Frühestens ab 28.12. in bestehendem Tagesabruf Suchanfragen prüfen. Keine Einsparung ableiten."
+    },
+    "mail": "Vier verschiedene Meta-Belege zu Werben für LuxeStyle CH, 18.–19.12. EUR 10 auf einem anderen Konto als dem verbundenen CHF-Konto. Nicht vermischen. CJ Prime Verlängerung laut Mail am 23.12. Eldris GBP 234.95 laut Beleg bezahlt. Produktliste für Deutschland bis 24.12. laut Mail und Projekt, Upload offen. Nichts versendet, gelöscht oder bezahlt.",
+    "LX1059": "UNFULFILLED, kein neuer Versandbeleg. #1062 und #1068 ebenfalls UNFULFILLED. #1064 FULFILLED mit Tracking, keine Zustellung daraus ableiten. #1066 in Shopify erstattet. Keine neuen CJ-Tickets. Kein neuer UID-Befund.",
+    "SEO-KAUFWEG": {
+      "url": "https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+      "product": "15479417635201",
+      "variants": [
+        "67814858031495",
+        "67814858064263"
+      ],
+      "targets": [
+        1,
+        1
+      ],
+      "status": "DE-Entwurf zur Bestätigung. GPT-6.3-Astra ultra hat R484-Bilder und mobile Protokolle unabhängig geprüft. Keine Produktänderung.",
+      "seo": {
+        "title": "Damen-Smartwatch mit Bluetooth-Telefonie und AMOLED-Display",
+        "description": "Verbinde die Damen-Smartwatch per Bluetooth mit deinem Smartphone und telefoniere am Handgelenk. Wähle zwischen Rosa und Silber."
+      },
+      "descriptionUntilDetails": "<!-- ls-var-v1 --><p>Verbinde die Uhr per Bluetooth mit deinem Smartphone. Dann kannst du am Handgelenk Anrufe tätigen und entgegennehmen. Du bedienst die Uhr über den 1,2 Zoll grossen AMOLED-Touchscreen und den seitlichen Knopf.</p><h3>Welche Farbe passt zu dir?</h3><ul><li><strong>Rosa</strong> – rosafarbenes Armband und Gehäuse mit goldfarbenen Reflexen.</li><li><strong>Silber</strong> – silberfarbenes Gehäuse und helles Armband, das auf dem Foto cremefarben wirkt.</li></ul><p>Wähle eine Farbe, um das passende Foto zu sehen.</p><p>Die Uhr zählt deine Schritte, zeigt deine Herzfrequenz an und zeichnet deinen Schlaf auf.</p>\n",
+      "next": "Erst nach Einzelbestätigung frische Gegenprobe, DE-Text bis vor ls-produktdetails und SEO. FR-Veraltung und öffentliche Metafelder prüfen."
+    },
+    "daily": "R481 und R484 beibehalten, keine weiteren Kennzahlberichte."
   }
 }
