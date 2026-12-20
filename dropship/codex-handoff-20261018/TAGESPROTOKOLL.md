@@ -5647,3 +5647,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg und Ton | Enger Shopify-Abgleich bis 17.53 Uhr, drei öffentliche FR-Varianten und Materialeingang geprüft. | Kaufziel offen. FR-Angaben bestätigt. Für Cascade fehlen weiterhin Originale und Rechtebelege. Keine Ton- oder Budgetänderung. |
 
 [LUXESTYLE_R502_20261220_LIVE]
+
+### 19.14 Uhr Zürich · R503 · Abendlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 / LX1059 | Shopify ab 09.38.20 bis 19.02.21 Uhr chronologisch und Gmail geprüft. | Kein neuer Auftrag im vollständigen Fenster. #1059 UNFULFILLED, Versand offen. Keine neue BFS-Antwort belegt. |
+| SEO-KAUFWEG | Beim [Widerstandsband](https://luxestyle.ch/fr/products/fitness-widerstandsband-set-mit-griffen-4bbe0f?variant=55889708548481) neun Varianten und 13 Fotos geprüft. 28 fehlende FR-Werte ergänzt und nachgelesen. | Set 2 CHF 32.90 und 2 Sets CHF 33.90 unterschieden. Mobil DE/FR vor und nach je 10 Zustände bestanden. Bio-Karte auf Seite 2 je ein Ziel, CHF 32.90. |
+| MERCHANT-CH | Konto und FR-Angebot für Set 2 nachgeprüft. | INVALID_ARGUMENT, Google-Status unbekannt. FR noindex erhalten. Vergleich ab 28.12. bei vollständigen CH-Daten. |
+| Metricool | 160 UUIDs ab 16.12. geprüft. 20.–27.12. acht bestehende Publikationen und 97 automatische Termine. | Threads täglich offen. TikTok 474022282 am 25.12. um 08.05 Uhr nicht mehr sichtbar. Zwei spätere Termine bleiben. Kein Ersatz. |
+| VORLAUF | TikTok 471833859 für heute 20.05 Uhr mit Film, Text und Shop abgeglichen. | CHF 30.90 nicht kaufbar, rueckhol-0907, Musik unbestätigt. Acht weitere TikToks mit stummem Original. Einzelentscheidung offen. |
+| Cascade | R498, Foto und Drive kontrolliert, interaktives Drehbuch mit sechs Kanaltexten und 540 geprüften Bildpositionen erstellt. | Originale A/B/C und Rechte offen. Keine MP4 oder Veröffentlichung. Nächste Kontrolle der Termine und Kaufwache im bestehenden Lauf. |
+
+[LUXESTYLE_R503_20261220_ABEND]
