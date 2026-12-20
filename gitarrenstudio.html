@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#101312">
 <meta name="aban-nav" content="off">
 <title>Gitarrenstudio – Gitarre lernen mit Toncheck | Abannews</title>
-<meta name="description" content="Übe Gitarre und Percussion in 79 Lektionen mit 3D-Lehrer und Tabs. Im Profi-Studio trainierst du Timing und Tempo mit dem Mikrofon.">
+<meta name="description" content="Übe Gitarre und Percussion in 115 Lektionen mit 3D-Lehrer und Tabs. Im Profi-Studio trainierst du Timing und Tempo mit dem Mikrofon.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
 <link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=9">
+<link rel="stylesheet" href="gitarrenstudio-assets/reise.css?v=1">
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 </head>
@@ -49,8 +50,14 @@
 <div class="left">
 <div class="paths" role="group" aria-label="Kurs wählen">
 <button id="guitarPath" aria-pressed="true"><svg><use href="#neck"/></svg>Gitarre</button>
-<button id="percPath" aria-pressed="false"><svg><use href="#wave"/></svg>Percussion A–Z</button>
+<button id="percPath" aria-pressed="false"><svg><use href="#wave"/></svg>Percussion<span> A–Z</span></button>
 <button id="proPath" aria-pressed="false"><svg><use href="#rise"/></svg>Profi<span>-Studio</span></button>
+<button id="reisePath" aria-pressed="false"><svg><use href="#note"/></svg>Übungsreise</button>
+</div>
+<div id="reiseNav" hidden>
+  <button id="reiseZurueck" aria-label="Vorherige Übung"><svg><use href="#next"/></svg></button>
+  <select id="reiseWahl" aria-label="Eine von 36 Übungen auswählen"></select>
+  <button id="reiseWeiter" aria-label="Nächste Übung"><svg><use href="#next"/></svg></button>
 </div>
 <div id="percLevels" role="group" aria-label="Direkt zur Spielstufe" hidden>
 <button data-start="0">Start</button><button data-start="6">Aufbau</button><button data-start="12" aria-label="Fortgeschritten"><span class="largeLevel">Fortgeschritten</span><span class="shortLevel">Fortg.</span></button><button data-start="20">Profi</button>
@@ -103,6 +110,12 @@
 <button id="magnify" aria-controls="detail" disabled><svg><use href="#time"/></svg>Zeitlupe</button>
 <button id="selectVoice" class="text">Stimme</button>
 </div>
+<div id="reiseAktionen" hidden>
+  <div class="reiseLeiste"><button id="reiseQuiz"><svg><use href="#wave"/></svg>Hörtest</button><button id="reiseSprache" aria-controls="reiseHinweis" aria-expanded="false"><svg><use href="#mic"/></svg><span>Sprachsteuerung</span></button><a href="gitarrenstudio-assets/Uebungsreise.pdf" download="Uebungsreise.pdf">Heft ↓</a></div>
+  <div id="reiseHinweis" hidden>Dein Browser kann Mikrofonton an seinen Sprachdienst senden. Nutze Kopfhörer. Sag „Mikro aus“ zum Beenden.<button id="reiseErlauben" class="prime">Sprachsteuerung aktivieren</button></div>
+  <div id="reiseMeldung" role="status"></div>
+  <div id="reiseAudio" role="status" hidden><span>Daniels Stimme lädt …</span><button id="reiseLaden" hidden>Neu laden</button></div>
+</div>
 <div id="lessonBox" hidden>
 <div class="teacherRow"><strong id="phase" role="status"></strong><span id="chapterPos"></span><button id="subtitle" type="button" aria-controls="sentence" aria-pressed="false">Mitlesen</button></div>
 <div id="teachTrack"><div></div></div>
@@ -127,6 +140,7 @@
 <div id="nowPlaying" hidden></div>
 <div class="rail"><div class="bars" aria-label="Takte auswählen"><button data-bar="ab">Beide Takte</button><button data-bar="a">1</button><button data-bar="b">2</button></div><span id="status" role="status"></span></div>
 <div id="echoInfo" hidden><b id="echoTurn" aria-live="polite">Erst zuhören</b><span>Drück auf Play. Der Lehrer spielt vor, danach bist du dran.</span></div>
+<div id="notenband" hidden></div>
 <div id="score"></div>
 <div id="pads"></div>
 <div id="testHint" hidden></div>
@@ -175,6 +189,10 @@
 </section>
 <section class="guide box">
 <div class="row"><h2>So spielst du mit</h2><button id="tabBtn" class="text">Tabs lesen</button></div>
+<div id="reiseZiel" hidden>
+  <p id="reiseAufgabe"></p>
+  <div class="reiseLeiste"><span id="reiseStand"></span><a href="/gitarrenstudio-song">3 Kicks + Snare üben ›</a></div>
+</div>
 <div id="extra" hidden><button id="tipListen"><svg><use href="#speaker"/></svg>Profi-Tipp</button></div>
 <details id="technique"><summary>Griffe &amp; Spielweise</summary><ol id="steps"></ol><p id="hand"></p><p id="extraText"></p></details>
 <details><summary>Unterricht nachlesen</summary><p id="transcript"></p></details>
@@ -201,6 +219,10 @@
 <div class="row"><h2 id="modalTitle"></h2><button class="dismiss" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
 <div id="body"></div>
 </dialog>
+<script src="gitarrenstudio-assets/reise.js?v=1"></script>
+<script src="gitarrenstudio-assets/notenband.js?v=1"></script>
+<script src="gitarrenstudio-kurs/sprachbefehl.js?v=d8ff768e9a"></script>
+<script src="gitarrenstudio-assets/reisehilfe.js?v=1"></script>
 <script src="gitarrenstudio-assets/kurs.js?v=3"></script>
 <script src="gitarrenstudio-assets/percussion.js?v=1"></script>
 <script src="gitarrenstudio-assets/meister.js?v=1"></script>
@@ -209,19 +231,19 @@
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
-<script src="gitarrenstudio-assets/audio.js?v=7"></script>
+<script src="gitarrenstudio-assets/audio.js?v=8"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
-<script src="gitarrenstudio-assets/toncheck.js?v=3"></script>
+<script src="gitarrenstudio-assets/toncheck.js?v=4"></script>
 <script src="gitarrenstudio-assets/noten.js?v=3"></script>
 <script src="gitarrenstudio-assets/artikulation.js?v=1"></script>
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=3"></script>
-<script src="gitarrenstudio-assets/unterricht.js?v=5"></script>
+<script src="gitarrenstudio-assets/unterricht.js?v=6"></script>
 <script src="gitarrenstudio-assets/bewegung.js?v=8"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=1"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=3"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
-<script src="gitarrenstudio-assets/studio.js?v=9"></script>
+<script src="gitarrenstudio-assets/studio.js?v=10"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>

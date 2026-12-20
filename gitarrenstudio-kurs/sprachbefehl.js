@@ -31,12 +31,12 @@ window.SprachBefehl = (() => {
     off: ['mikro aus', 'mikrofon aus']
   })) for (const phrase of phrases) commands.set(phrase, id);
 
-  function match(text) {
+  function match(text, extras) {
     // Nur ganze, abgeschlossene Äusserungen. Nie im Lehrersatz nach Wörtern suchen.
     const phrase = String(text || '').normalize('NFKC').toLowerCase()
       .replace(/[.,:;!?…„“”"–—-]/g, ' ').trim().replace(/\s+/g, ' ')
       .replace(/^(?:hey )?daniel /, '');
-    return commands.get(phrase);
+    return extras?.get(phrase) || commands.get(phrase);
   }
 
   function errorText(code) {
@@ -52,7 +52,7 @@ window.SprachBefehl = (() => {
     }
   }
 
-  function create({onCommand = () => {}, onStatus = () => {}} = {}) {
+  function create({extras, onCommand = () => {}, onStatus = () => {}} = {}) {
     let wanted = false, current = null, retry = null, quickEnds = 0;
     let last = '', lastAt = 0;
 
@@ -104,7 +104,7 @@ window.SprachBefehl = (() => {
             if (!r.isFinal || !r[0]) continue;
             done = i + 1;
             received = true;
-            const id = match(r[0].transcript), now = Date.now();
+            const id = match(r[0].transcript, extras), now = Date.now();
             if (!id || (last === id && now - lastAt < 850)) continue;
             last = id;
             lastAt = now;

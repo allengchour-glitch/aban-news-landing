@@ -1,0 +1,68 @@
+.paths #reisePath{color:#cfbeff}
+.paths #reisePath[aria-pressed=true]{color:#161228;background:#d1c0ff}
+.paths #percPath{gap:4px}
+.paths #proPath span{margin-left:-8px}
+#reiseNav{display:flex;gap:9px;margin-bottom:12px}
+#reiseNav select,#reiseNav button{border:1px solid #3e4445;background:#1a2220;min-height:42px;border-radius:12px}
+#reiseNav select{flex:1;min-width:0;font-size:15px;font-weight:800;padding:6px 13px;letter-spacing:-.02em}
+#reiseNav button{padding:0 12px;color:#d1c0ff}
+#reiseZurueck svg{transform:rotate(180deg)}
+.reise #category,.reise #nowPlaying,.reise #tipListen{color:#cfbeff}
+.reise #selectVoice{display:none}
+.reise #unterricht>.teacherRow:first-child{display:flex}
+.reise #teach{background:var(--green);color:var(--ink);flex:1}
+.reise #liveClass{background:#39473f;color:white}
+.reise .group [aria-current=true]{background:#333048;color:#ddccff}
+.reise .group [aria-current=true] .id,.reise .group [aria-current=true] small{color:#ddccff}
+.reise .track i{background:#c9b2ff}
+.reiseLeiste,#reiseAudio,.reiseTest .referenz,#taktWahl{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.reiseLeiste{flex-wrap:wrap;gap:3px 9px}
+#reiseAktionen{margin-top:4px}
+.reiseLeiste button,.reiseLeiste a,#reiseAudio button{font-size:13px;min-height:37px;padding:3px 4px;gap:6px;color:#d6e6df;display:inline-flex;align-items:center}
+.reiseLeiste svg{width:16px;height:16px}
+.reiseLeiste a{color:#d9caff;font-weight:750}
+#reiseSprache[aria-pressed=true],.reiseLeiste button:hover{color:var(--green)}
+#reiseMeldung,#reiseAudio,#reiseHinweis,#reiseStand{color:#ceded6;font-size:13px;line-height:1.45}
+#reiseAudio{color:var(--gold)}
+#reiseHinweis{padding:11px;background:#0e1613;border-radius:12px}
+#reiseErlauben{width:100%;margin-top:12px}
+#reiseZiel{margin-top:11px}
+#reiseZiel p{font-weight:700;font-size:15px;line-height:1.5}
+.reiseTest{display:grid;gap:14px}
+.reiseTest .row{color:var(--tap)}
+.reiseTest .referenz button,#taktWahl button{flex:1;min-height:48px;border:1px solid #4c6259;background:#2a3532;padding:5px 7px;white-space:normal}
+.reiseTest #taktWahl button{font-size:19px}
+.reiseTest #meldung{color:#d6f6be;font-weight:750}
+.reiseTest #unterschied{font-size:14px;color:#cec3ff}
+.reiseTest p:empty{display:none}
+.reise #notenband{margin:0 0 16px}
+.reise .teaching .sheet,.studying #reiseAktionen,.teaching #reiseQuiz{display:none}
+.reise .teaching #teachBar:has(.nb-lesehilfe){gap:10px}
+.reise .teaching .nb-lesehilfe{margin-top:0}
+@media(max-width:1070px){.paths button{padding:0 5px;gap:4px;font-size:13px}.paths #proPath span{margin-left:-4px}}
+@media(max-width:620px){
+ .paths button svg,.paths button span{display:none}
+ .paths button{flex:auto;font-size:13px}
+ .reiseLeiste button,.reiseLeiste a{font-size:12px}
+ #reiseNav{gap:6px;margin-bottom:9px}
+ #reiseNav select{font-size:14px}
+ #reiseNav button{padding:0 10px}
+}
+@media(max-width:415px){
+ .paths{gap:1px}.paths button{font-size:12px;padding:0 5px}
+ .reiseLeiste button,.reiseLeiste a{padding:3px 1px;gap:4px}
+ .reiseLeiste{gap:3px}
+ #reiseNav{margin-bottom:7px}
+ .reise #unterricht>.teacherRow:first-child button{padding:0 5px;gap:4px;font-size:12px}
+}
+@media(max-width:360px){
+ .paths button{font-size:11px;padding:0 3px}
+ #reiseAktionen svg{display:none}
+ .reise #unterricht>.teacherRow:first-child button svg{display:none}
+}
+
+/* Im Unterricht bleibt der aktuelle Takt zusammen mit den Bedientasten sichtbar. */
+.reise .teaching #teachBar .nb-lesehilfe>small{display:none}
+.reise .teaching #teachBar .inaktiv{display:none}
+.reise .teaching #teachBar .nb-lesehilfe>svg+svg{border-top:none}
+.reise .teaching #teachBar:has(.nb-lesehilfe){margin:8px 0 12px;gap:6px}

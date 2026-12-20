@@ -369,6 +369,6 @@
     onReady(at);
   }
 
-  window.Sound = Object.freeze({pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  window.Sound = Object.freeze({unlock, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();

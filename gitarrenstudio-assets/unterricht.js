@@ -32,9 +32,10 @@ window.Unterricht=(()=>{
   const bundled=validate(window.StudioStimme);
   clips=bundled;
   const profi=()=>document.body.classList.contains('profi');
-  const clip=id=>clips?.[id]||(profi()&&window.Daniel?.[id])||window.Stundenstimme?.[id]||
+  const aufReise=()=>document.body.classList.contains('reise');
+  const clip=id=>(aufReise()&&window.Reisestimme?.[id])||clips?.[id]||(profi()&&window.Daniel?.[id])||window.Stundenstimme?.[id]||
     window.Meisterstimme?.[id]||window.Livestimme?.[id];
-  const description=()=>!clips?(profi()?'Daniel · ElevenLabs':'Piper · Live-Tipps mit Daniel'):
+  const description=()=>aufReise()?'Übungsreise · Daniel von ElevenLabs':!clips?(profi()?'Daniel · ElevenLabs':'Piper · Live-Tipps mit Daniel'):
     clips[162]?(clips[0]?'ElevenLabs · Alle Lektionen':'ElevenLabs · Profi-Studio und Einzähler'):
     clips[0]?'ElevenLabs · Gitarren- und Percussionkurs':'ElevenLabs · 3+1 und Einzähler';
   function refresh(){
@@ -43,7 +44,7 @@ window.Unterricht=(()=>{
   }
   function voices(container){
     ++selection;
-    container.innerHTML='<p id="voiceName"></p><p>Daniel spricht den Profikurs und die Live-Tipps. Piper begleitet die weiteren Lektionen. In der Zeitlupe hörst du je nach Technik eine der beiden Stimmen.</p>'+
+    container.innerHTML='<p id="voiceName"></p><p>Daniel spricht die Übungsreise, den Profikurs und die Live-Tipps. Piper begleitet die weiteren Lektionen. In der Zeitlupe hörst du je nach Technik eine der beiden Stimmen.</p>'+
       '<input type="file" hidden id="voiceFile" accept=".json,application/json"><div class="voiceBtns"><button class="prime" id="chooseVoice">ElevenLabs.json öffnen</button><button id="resetVoice">Standardstimme</button></div>'+
       '<p id="importInfo" role="status"></p><p class="help">Optionales Sprachpaket für diese Sitzung. Kein API-Schlüssel nötig.</p>';
     const name=$('voiceName'),status=$('importInfo'),reset=$('resetVoice'),file=$('voiceFile');
@@ -88,6 +89,14 @@ window.Unterricht=(()=>{
   // Lektionen übst du das gewählte Raster zuerst mit und danach ohne Vorlage.
   function plan(l,pattern,voice,tip,tipText){
     if(l.slug==='drumming')return window.Stundenplan;
+    if(l.reise){
+      return [
+        {clip:voice,text:l.speech,pattern,play:1,repeat:0},
+        {clip:tip,text:l.tip,pattern:pattern.length===l.a.length?pattern:l.b,play:1,repeat:1},
+        {clip:160,text:'Jetzt spielen wir zusammen. Danach spielst du allein weiter.',pattern,play:1,repeat:1},
+        {clip:161,text:'Noch einmal aus dem Kopf. Lass dir Zeit und bleib im Takt.',pattern,play:0,repeat:2}
+      ];
+    }
     if(l.target){
       const pair=l.a+l.b;
       return [
@@ -199,7 +208,7 @@ window.Unterricht=(()=>{
     $('prevPart').disabled=index===0;$('nextPart').disabled=index===parts.length-1;
     $('chapterPos').textContent='Teil '+(index+1)+' / '+parts.length;
     $('teachTrack').firstElementChild.style.width=100*(index+1)/parts.length+'%';
-    const label=config.pro?(row.pattern.length>config.steps?'Beide Takte':row.pattern===config.second?'Takt 2':'Takt 1'):'';
+    const label=(config.pro||config.reise)?(row.pattern.length>config.steps?'Beide Takte':row.pattern===config.second?'Takt 2':'Takt 1'):'';
     phase.textContent='Erklärung';
     sentence.textContent=row.text;
     bar.hidden=true;
@@ -215,6 +224,25 @@ window.Unterricht=(()=>{
       Handbild.stop(true);
       const sequence=row.pattern.repeat(row.play)+'.'.repeat(row.pattern.length*row.repeat);
       const fields=grid(row.pattern,steps);
+      let leser,zeigeTakt;
+      if(config.noten){
+        leser=document.createElement('div');
+        bar.prepend(leser);
+        Notenband.draw(leser,row.pattern,steps);
+        const systeme=leser.querySelectorAll('.nb-lesehilfe>svg');
+        const zeilen=bar.querySelectorAll('.bar');
+        const titel=leser.querySelector('strong');
+        let aktuell=-1;
+        zeigeTakt=pos=>{
+          const takt=Math.floor(pos/steps);
+          if(aktuell===takt)return;
+          aktuell=takt;
+          systeme.forEach((el,i)=>el.classList.toggle('inaktiv',i!==takt));
+          zeilen.forEach((el,i)=>el.classList.toggle('inaktiv',i!==takt));
+          titel.textContent=systeme.length>1?'Takt '+(takt+1):label;
+        };
+        zeigeTakt(0);
+      }
       Handbild.prepare(true,false,false,true);
       phase.textContent='Einzählen';
       sentence.textContent=row.repeat?'Spiele die farbigen Felder. Bei einem Punkt lässt du Platz.':'Hör auf den Klang und beobachte die Bewegung.';
@@ -244,6 +272,7 @@ window.Unterricht=(()=>{
             sentence.textContent=(label?label+' · ':'')+(teacher?(row.repeat?'Spiel mit. Gleich übernimmst du allein.':'Achte auf die Bewegung und den Klang.'):'Du spielst allein. Der Klick hilft dir, das Tempo zu halten.');
           }
           lit(pos);
+          if(leser){zeigeTakt(pos);Notenband.light(leser,pos)}
           if(teacher&&row.pattern[pos]!=='.')light(row.pattern[pos]);
         },
         onDone:advance
