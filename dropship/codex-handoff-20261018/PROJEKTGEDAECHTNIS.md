@@ -1,3 +1,11 @@
+# R500 · 20.12.2026 · Musikvorrat und Werbestimme
+
+Für interne Entwürfe über alle LuxeStyle-Kanäle die vorhandenen Aufnahmen nutzen. R500 und R499 ergänzen einander. Das Paket Tonstudio 02 ist unter ARBEITSSTAND addendum500 mit Pfad und SHA-256 dokumentiert. Vor Nutzung Verfügbarkeit und Prüfsumme prüfen. Die Dateinamen enthalten 18s für Instrumentalmusik, 6s und 15s für die separate Schmuck-Hörprobe mit Christian Plasa aus R499. Keine zusätzlichen Credits automatisch einsetzen. Titel aus [Suno A](https://suno.com/song/1e3230eb-8c3e-4cfb-b0a5-73ddfca37339) und [B](https://suno.com/song/d8ce006e-1e51-4393-883d-19992777b115) dieser Runde heissen «Samt und Seide» und sind ausschliesslich online verlinkt.
+
+Kreative Zuordnung für Entwürfe · Instagram und Facebook mit «Kupfer», TikTok mit «Impuls», Shorts mit «Seebrise», Pinterest mit «Porzellan». Für Google- und Meta-Videoideen 6 oder 15 s intern vergleichen. Für Threads und Shop die Einstiegsfrage und Abfolge Outfit, Creolen, Kette nutzen, wenn die Motive passen. Keine automatische Tonwiedergabe. Musikwechsel bei gleicher Laufzeit, Stimme und Text lassen sich im Hörvergleich beurteilen. Keine Leistungsdaten oder Werbewirkung daraus ableiten.
+
+§31 in der bestehenden Automation gespeichert und geprüft. Diese Arbeit ändert keine Publikationsrechte. Cascade verwendet ausschliesslich «Licht auf Gold» aus R498 ohne Sprache. Keine geschützten Termine verändern. Die Hörproben ersetzen weder Originalfilm, Rechtebeleg noch Freigabe.
+
 # R499 · 20.12.2026 · Deutsche Werbestimme und Musik
 
 Der Inhaber bestätigt «stimme passt». Bei ausdrücklich gewünschten Sprachproben Christian Plasa aus der ElevenLabs-Bibliothek verwenden, ID nsFsExJHz4xV1sOX6Kdn, eleven_v4. Zwei interne Mischungen à 16 s mit Jazz-Hop und UK Garage. Keine Freigabe für Veröffentlichung oder neue Ausgaben. Für Cascade gilt weiter R498 mit Suno A ohne Stimme.
