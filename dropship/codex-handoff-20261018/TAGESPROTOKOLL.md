@@ -5420,3 +5420,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Betrieb | #1059 und BFS nachgelesen, CJ-Helfer und DNS geprüft. | Kein Versandbeleg oder neuer UID-Brief. Kein CJ-Zugriff. DNS 4/4. Klaviyo-Authentisierung offen. Keine Ads-Änderung. |
 
 [LUXESTYLE_R481_20261220_08]
+
+### 08.15 Uhr Zürich · R482 · Fotozuordnung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG | [Hellblau](https://luxestyle.ch/products/damen-armbanduhr-mit-lederarmband-094400?variant=55889723851137) mit vorhandenem Foto verknüpft. FR-Farbhilfe von Bildnummern gelöst. | DE/FR zeigen Hellblau und Weiss/Schwarz jeweils korrekt. CHF 19.90, Formular und Schaltfläche geprüft. Social-Sperre erhalten. |
+| MERCHANT-CH | FR-Angebot und Vorschaubild geprüft. | Kostenloser CH-Eintrag zugelassen. Google und og:image noch schwarz. Beim nächsten Tagesabruf gegenprüfen. |
+| Metricool | Termin 471833035 einzeln nachgelesen. | [TikTok 08.05](https://www.tiktok.com/@luxestyle.ch/video/7721278705917578535) PUBLISHED. Fremdablauf mit abweichender Musik konfiguriert. Keine eigene Ausspielung. |
+
+[LUXESTYLE_R482_20261220_FOTO]
