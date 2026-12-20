@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-20T04:15:19Z",
+ "pruefer_stand": "2026-12-20T06:45:52Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -4227,8 +4227,27 @@
    "status": "geplant",
    "termin_utc": "2026-12-26T15:05:00Z",
    "versuche": 1
+  },
+  "youtube-20261227T0620": {
+   "basis_utc": "2026-12-27T06:20:00Z",
+   "format": "youtube",
+   "grund": "",
+   "handle": "dreiteiliges-sport-und-yoga-set-126784",
+   "handles": [
+    "dreiteiliges-sport-und-yoga-set",
+    "dreiteiliges-sport-und-yoga-set-126784",
+    "pid:16812901073287"
+   ],
+   "letzter_versuch": "2026-12-20T06:44:56Z",
+   "mc_ids": [
+    476687371
+   ],
+   "reserviert_um": "2026-12-20T06:44:56Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T06:20:00Z",
+   "versuche": 2
   }
  },
- "stand": "2026-12-20T04:39:16Z",
+ "stand": "2026-12-20T06:45:52Z",
  "version": 1
 }

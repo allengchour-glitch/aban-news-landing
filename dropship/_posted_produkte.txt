@@ -1399,3 +1399,6 @@ slug:pilz-tischlampe-mit-warmem-led-licht
 slug:springseil-mit-doppellager
 pid:16816549036423
 slug:elektrische-beheizbare-hausschuhe-nicht-rutsch
+name:dreiteiligessportundyogaset
+pid:16812901073287
+slug:dreiteiliges-sport-und-yoga-set
