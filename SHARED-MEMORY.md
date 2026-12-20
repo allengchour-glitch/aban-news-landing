@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Gitarrenstudio · 20.12.2026
+
+[Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#gitarrenstudio-mit-daniel)
+zum [veröffentlichten Kurs](https://abannews.com/gitarrenstudio#reise-1).
+GEMESSEN nach #3461 umfasst das Studio 115 Lektionen in vier Reitern.
+Die Übungsreise lädt Daniels Stimme gruppenweise. Offen bleibt der Test
+mit echter Gitarre und Sprachsteuerung auf dem Handy.
+
 ## Codex · Stripe-Rückkehr vor Linkwechsel prüfen · 20.12.2026 abends
 
 [Übergabe zum Stripe-Abgleich](docs/CODEX-CLAUDE-UEBERGABE.md).
