@@ -1,3 +1,7 @@
+# R490 · 20.12.2026 · Anzeigenstatus
+
+[Schaltprüfung](TAGESPROTOKOLL.md#1151-uhr-zürich--r490--anzeigenstatus) zu «mache ads on». Google liefert aus, Microsoft-Produktanzeigen aktiv, Auslieferung dort offen. Keine Doppelaktivierung. Vor Meta zuerst die Authentifizierung und den separaten Boost klären. TikTok-Stopp gemäss Projektjournal um 11.10 Uhr Zürich bei CHF 30.18 beachten. Keine Änderung an Ads oder Budget. KAUFZIEL_20261220 offen. Die Entscheidungen zu den organischen Beiträgen aus R489 bleiben separat offen.
+
 # R489 · 20.12.2026 · Produkttexte und vorgemerkte Beiträge
 
 [Zehn FR-Ergänzungen live](TAGESPROTOKOLL.md#1123-uhr-zürich--r489--produkttexte-und-vorgemerkte-beiträge). Halskette in Merchant bestätigt. Beim Pommes-Schneider 16769464762759 sind DE und die Reels 473283882 und 473283888 um 12.15 Uhr Zürich offen. Für TikTok 471833469 um 13.05 Uhr ebenfalls Einzelentscheidung angefragt. Vor jedem weiteren Schritt jede UUID gezielt neu lesen, keinen Ersatz versenden. DE-Entwurf und Tonbefunde in addendum489. [Prüfanweisung](SEO-KAUFWEG.md) ergänzt, lokaler Code ohne Deployment. KAUFZIEL_20261220 offen. Tagesberichte bereits durchgeführt.
