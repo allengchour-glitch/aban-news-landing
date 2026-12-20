@@ -49,8 +49,8 @@
     for (let i=0; i<count; i++) {
       let sum = 0;
       for (let k=0; k<17; k++) sum += (9-Math.abs(k-8))*stress[i+k];
-      const fade = Math.min(1, i/4, (count-1-i)/4);
-      out[i*stride+4] = fade * Math.min(1, 1.45*sum/81);
+      // Beim Start und Ende der Ansage darf der Kopf nicht springen.
+      out[i*stride+4] = Math.min(1, 1.45*sum/81, .09*i, .09*(count-1-i));
     }
     return out;
   }
