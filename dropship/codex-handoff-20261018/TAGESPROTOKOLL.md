@@ -5441,3 +5441,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Betrieb | Ads-Entwurf, Drive, Shopify und Mails nachgelesen. | Keine Anzeigenänderung. Master ohne neue sichtbare Quellen. #1059 und #1068 ohne Versandbeleg. |
 
 [LUXESTYLE_R483_20261220_AUSWAHL]
+
+### 09.32 Uhr Zürich · R484 · [Anzeige und Kaufweg](https://github.com/allengchour-glitch/aban-news-landing/blob/92afb8b3dff372682c1269f84de45dd17f626b58/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r484--20122026--anzeigen-auswahl-und-vorlauf)
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Automation | Bestehenden Auftrag um Prüfung der Anzeigenziele und TikTok-Vorprüfung ergänzt. | Text und Zeitplan 08, 14 und 19 Uhr bestätigt. Nächster Termin 14 Uhr, Ausführung offen. |
+| SEO-KAUFWEG / MERCHANT-CH | Acht FR-Texte der beworbenen [Damen-Smartwatch](https://luxestyle.ch/fr/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200) ergänzt, beide Farben geprüft. | Vier mobile Wechsel DE/FR bestanden. Google zeigt französische Angaben und richtige Bilder zu CHF 59.90. |
+| Ads | Zwei aktive Google-Tests mit je CHF 5 Tagesbudget, Kontoziele und vier exakte Ausschlüsse geprüft. | Kein Enddatum ausgewiesen. Zustimmung zum Diff offen. Kein Anzeigen- oder Budgeteingriff. Meta Schmuck pausiert. TikTok Ads tarifbedingt unbekannt. |
+| Vorlauf | 113 UUIDs geprüft, lokalen Filter getestet. | 98 künftige Termine bis 27.12. Neun Musikabweichungen. TikTok 471834354 bleibt aktiv geplant, Einzelentscheidung offen. Kein Publisher-Eingriff. |
+| Versand | Shopify und Gmail abgeglichen. | Kein neuer Versandbeleg zu #1059 oder #1068 gefunden. |
+
+[LUXESTYLE_R484_20261220_ADS]
