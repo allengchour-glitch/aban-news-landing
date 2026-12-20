@@ -1,3 +1,7 @@
+# R486 · 20.12.2026 · Damen-Smartwatch
+
+R485 für 15479417635201 umgesetzt. DE-Text und SEO live, FR 8/8 aktuell. Google CH hat beide Varianten übernommen. IndexNow für [DE](https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200) HTTP 200 am 20.12. um 09.52 Uhr. Keine Doppelmeldung. [SEO-KAUFWEG](SEO-KAUFWEG.md) um gefüllte Suchtexte ergänzt. Vergleich frühestens 28.12. KAUFZIEL_20261220 offen. Versand und TikTok 471834354 bleiben offen. Eldris-Liste laut Zoho-Arbeitsnotiz am 17.12. versandt, Portalübernahme offen. [Belege](TAGESPROTOKOLL.md#0952-uhr-zürich--r486--damen-smartwatch)
+
 # R485 · 20.12.2026 · KAUFZIEL_20261220 offen
 
 Neue Kaufwache nach 2026-12-20T08:38:20Z. Nicht mit R467 vermischen. §22 im bestehenden Auftrag aktualisiert. Nur beim ersten belegten Treffer die neue Wache schliessen. Vier Suchausschlüsse des Entwurfs ns7339syd8w1nkf7mvx4nqbz7d8mf6wh in Google 203238801735 sind angewendet und nachgelesen. R484-Freigabevermerk überholt. Meta-Belege in EUR getrennt vom CHF-Konto halten. Versand #1059, #1062 und #1068 offen. #1064 hat Tracking. DE-Entwurf für 15479417635201 in addendum485. [Tagesprotokoll](TAGESPROTOKOLL.md#0943-uhr-zürich--r485--kaufwache-und-google-ads)
