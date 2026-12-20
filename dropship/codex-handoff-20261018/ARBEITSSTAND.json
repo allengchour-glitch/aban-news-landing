@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 479,
-  "updatedAt": "2026-12-19T23:06:19Z",
+  "revision": 480,
+  "updatedAt": "2026-12-20T06:41:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93049,5 +93049,27 @@
     "ADS": "Enger Check je Conversion-Aktion, keine positiven Zeilen der zwei Tests. Tracking unbekannt, nichts geändert.",
     "KAUFZIEL_20261212": "closed R467",
     "daily": "Kein regulärer Tageslauf. Letzte reguläre Kennzahlen R478 vom 19.12., keine erneute breite Abfrage."
+  },
+  "addendum480": {
+    "date": "2026-12-20",
+    "at": "2026-12-20T06:41:41Z",
+    "manual": true,
+    "SEO-KAUFWEG": {
+      "productIds": [
+        "15495592608129",
+        "15495732625793"
+      ],
+      "variantIds": [
+        "56091032912257",
+        "67821646872967"
+      ],
+      "frAdditionsVerified": 19,
+      "publicPathsFR": 12,
+      "publicPathsDE": 2,
+      "remaining": "Material im Shopping-Metafeld unverändert deutsch. Keine Feedänderung."
+    },
+    "email": "DE-Vorschau. Klaviyo UNAUTHORIZED. Keine Sendung oder Freigabe.",
+    "LX1059": "Versand offen",
+    "daily": "Keine reguläre Tagesauswertung, R479 und R478 weiter berücksichtigen."
   }
 }
