@@ -1121,3 +1121,8 @@ smartwatch-mit-bluetooth-telefonie-und-schritt-610200	sauber	2026-12-17T10:36Z
 smartwatch-mit-bluetooth-telefonie-und-silikon-611900	sauber	2026-12-17T10:36Z
 smartwatch-mit-tft-display-625500	sauber	2026-12-17T10:36Z
 smartwatch-mit-touchscreen-und-telefonfunktion-608500	sauber	2026-12-17T10:36Z
+smartwatch-dk68-mit-amoled-touchscreen-673300	sauber	2026-12-20T20:37Z
+smartwatch-astronaut-dt94-1-78-zoll-zinklegier-642560	sauber	2026-12-20T20:37Z
+smartwatch-mit-touchscreen-und-kamera-794560	sauber	2026-12-20T20:37Z
+sport-smartwatch-mit-telefonfunktion-217600	sauber	2026-12-20T20:37Z
+smartwatch-mit-herzfrequenzmessung-und-schritt-678656	sauber	2026-12-20T20:37Z
