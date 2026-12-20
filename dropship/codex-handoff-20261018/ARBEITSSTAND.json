@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 495,
-  "updatedAt": "2026-12-20T12:54:56Z",
+  "revision": 496,
+  "updatedAt": "2026-12-20T13:16:38Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94131,5 +94131,445 @@
       "qa": "Shopify-Vorschau und lokale Darstellung der Korrektur DE/FR bei 390 und 1440 px. Variante, Bild und Preis bestätigt. Keine Änderung an Produkt oder Galerie.",
       "next": "Neue Veröffentlichung der Einzelkorrektur nach ausdrücklicher Zustimmung. Identität, MAIN, Datei und Produkt prüfen, danach öffentlich in DE und FR nachlesen."
     }
+  },
+  "addendum496": {
+    "run": "R496",
+    "at": "2026-12-20T13:16:38Z",
+    "manual": false,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T13:01:33Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "note": "Chronologisch nach CREATED_AT ohne Bestellung in diesem Fenster. Nur diese Wache fortführen."
+    },
+    "LX1059": "Shopify UNFULFILLED, 1 Packung fortura-59774. Gmail ohne neuen Versandbeleg. Versand #1062 und #1068 ebenfalls offen. Keine Aktion, nie an CJ.",
+    "UID": "Keine neue BFS-Antwort zum UID-Beleg vom 16.12. Keine neue handlungsrelevante LuxeStyle-Mail gefunden. Nichts gesendet.",
+    "calendar": {
+      "local": "20.–27.12.2026 Europe/Zurich",
+      "reviewedIDs16to27": 158,
+      "distinctInHorizon": 103,
+      "columns": [
+        "channel",
+        "published",
+        "pending",
+        "draft",
+        "error",
+        "byDayInclPublished"
+      ],
+      "counts": [
+        [
+          "instagram",
+          1,
+          21,
+          0,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1
+          ]
+        ],
+        [
+          "facebook",
+          1,
+          14,
+          0,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        [
+          "tiktok",
+          2,
+          21,
+          0,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2
+          ]
+        ],
+        [
+          "pinterest",
+          0,
+          28,
+          0,
+          0,
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          "youtube",
+          1,
+          14,
+          0,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        [
+          "threads",
+          0,
+          0,
+          0,
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "due": [
+        [
+          475099051,
+          "6234267620464216509",
+          "youtube",
+          "2026-12-20T07:20:00",
+          "https://www.youtube.com/shorts/DE8uxyotofo"
+        ],
+        [
+          471833035,
+          "-2510265563870902353",
+          "tiktok",
+          "2026-12-20T08:05:00",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721278705917578535"
+        ],
+        [
+          473283882,
+          "-6556822557062706676",
+          "instagram",
+          "2026-12-20T12:15:00",
+          "https://www.instagram.com/reel/DhKxlGBCPx2/"
+        ],
+        [
+          473283888,
+          "-8081835899294036769",
+          "facebook",
+          "2026-12-20T12:15:00",
+          "https://facebook.com/reel/1167103722889073"
+        ],
+        [
+          471833469,
+          "-8451649750379642423",
+          "tiktok",
+          "2026-12-20T13:05:00",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721356394015755553"
+        ]
+      ],
+      "olderYouTubeErrors": [
+        [
+          472080270,
+          "2098913545389624519",
+          "2026-12-17T07:05:00",
+          "youtube"
+        ],
+        [
+          472252320,
+          "7446439976399029422",
+          "2026-12-17T07:20:00",
+          "youtube"
+        ],
+        [
+          472341186,
+          "7125821336540038478",
+          "2026-12-18T07:20:00",
+          "youtube"
+        ]
+      ],
+      "day27": [
+        [
+          476687371,
+          "youtube",
+          "07:20"
+        ],
+        [
+          476744038,
+          "tiktok",
+          "08:05"
+        ],
+        [
+          476929124,
+          "instagram",
+          "12:15"
+        ],
+        [
+          476929130,
+          "facebook",
+          "12:15"
+        ],
+        [
+          476928714,
+          "tiktok",
+          "13:05"
+        ]
+      ],
+      "gap": [
+        [
+          20,
+          [
+            "threads"
+          ]
+        ],
+        [
+          21,
+          [
+            "threads"
+          ]
+        ],
+        [
+          22,
+          [
+            "threads"
+          ]
+        ],
+        [
+          23,
+          [
+            "threads"
+          ]
+        ],
+        [
+          24,
+          [
+            "threads"
+          ]
+        ],
+        [
+          25,
+          [
+            "threads"
+          ]
+        ],
+        [
+          26,
+          [
+            "threads"
+          ]
+        ],
+        [
+          27,
+          [
+            "pinterest",
+            "threads"
+          ]
+        ]
+      ],
+      "duplicateCheck": "16.–27.12. keine Dublette nach Kanal und Zeit, Medienpfad oder Text. Keine Aussage zur gesamten Filmhistorie. Bis 30.12. gegengeprüft.",
+      "ownWrites": false
+    },
+    "VORLAUF": {
+      "risks": [
+        {
+          "id": 471669622,
+          "uuid": "4675486152178090417",
+          "local": "2026-12-20T14:40:00",
+          "network": "pinterest",
+          "status": "PENDING",
+          "finding": "Whiskyglas ab 27.90 korrekt, Ziel ohne Variante öffnet 28.90. Foto und Variante abstimmen, Grammatik korrigieren. Board 1111333714239114040 im bestehenden Pin."
+        },
+        {
+          "id": 472955157,
+          "uuid": "-1830758452242199037",
+          "local": "2026-12-20T16:05:00",
+          "network": "youtube",
+          "status": "PENDING",
+          "finding": "K07 Stereo braucht zwei Geräte. Die Caption nennt diese Bedingung nicht. Titel und madeForKids=false vorhanden, Pflichtmusik unbelegt."
+        },
+        {
+          "id": 471833859,
+          "uuid": "3759208075874683860",
+          "local": "2026-12-20T20:05:00",
+          "network": "tiktok",
+          "status": "PENDING",
+          "finding": "Band rueckhol-0907. SKU CJYDQTJM00539-150 / 55889708450177 tracked DENY nicht kaufbar. Film und Text ab 30.90, alle fünf so günstig angebotenen Varianten nicht kaufbar. Günstigste kaufbare Variante 55889708548481 zu 32.90. tiktokData.music und originalVolume fehlen. Pflichtmusik nicht nachgewiesen."
+        },
+        {
+          "id": 471834354,
+          "uuid": "-8749837773912915337",
+          "local": "2026-12-21T08:05:00",
+          "network": "tiktok",
+          "status": "PENDING",
+          "finding": "Kletternder Weihnachtsmann rueckhol-0907, Unshifted, originalVolume 0, soundVolume 70. Original vom Morgen als Gegenprobe. Pflichtmusik nicht nachgewiesen."
+        }
+      ],
+      "zeroOriginalVolume": [
+        [
+          471834354,
+          "-8749837773912915337",
+          "2026-12-21T08:05:00",
+          "Unshifted",
+          0
+        ],
+        [
+          471855421,
+          "2706890662732582341",
+          "2026-12-21T20:05:00",
+          "Boundless Worship",
+          0
+        ],
+        [
+          472112705,
+          "-3534494556995893211",
+          "2026-12-23T08:05:00",
+          "Mind Control",
+          0
+        ],
+        [
+          472178374,
+          "-7732598163677822571",
+          "2026-12-23T13:05:00",
+          "Coolzone (nasty jamz)",
+          0
+        ],
+        [
+          475099762,
+          "-8179941818477559460",
+          "2026-12-24T13:05:00",
+          "Queria Tanto Te Ligar",
+          0
+        ],
+        [
+          473369587,
+          "-4525716560186355714",
+          "2026-12-24T20:05:00",
+          "Fashionable chill pop truck ♪(1285675)",
+          0
+        ],
+        [
+          474022282,
+          "3928697446811911346",
+          "2026-12-25T08:05:00",
+          "Piano melody for loved ones(1258931)",
+          0
+        ],
+        [
+          474982375,
+          "5275623989521107702",
+          "2026-12-25T20:05:00",
+          "Bryan Ferry",
+          0
+        ],
+        [
+          476276312,
+          "5726829391608368126",
+          "2026-12-26T20:05:00",
+          "Force",
+          0
+        ]
+      ],
+      "action": "Ohne Einzelentscheid keine externen Termine ändern. Videos als Entwurf zurückhalten empfohlen. Pflichtmusik bei drei geprüften Videos unbelegt. 20 lokale Tests bestanden, kein Deployment."
+    },
+    "SEO-KAUFWEG": {
+      "targets": [
+        {
+          "productId": "16776240824711",
+          "url": "https://luxestyle.ch/fr/products/whiskyglas-mit-doppelwand-180-ml-1d0406?variant=68480409239943",
+          "variantIds": [
+            "68480409174407",
+            "68480409207175",
+            "68480409239943",
+            "68480409272711"
+          ],
+          "pricesCHF": [
+            "28.90",
+            "27.90",
+            "31.90",
+            "27.90"
+          ],
+          "fr": 19,
+          "beforeAfter": [
+            1,
+            1
+          ],
+          "test": "4 × DE/FR geprüft, zehn mobile Wechsel inkl. Bild, Formular-ID, Preis und Warenkorbknopf. DE-Auswahlnamen mit Bestätigung offen."
+        },
+        {
+          "productId": "16784620028295",
+          "url": "https://luxestyle.ch/fr/products/k07-transparent-mecha-wireless-bluetooth-lauts-052224?variant=68498566906247",
+          "variantIds": [
+            "68498566906247"
+          ],
+          "pricesCHF": [
+            "21.90"
+          ],
+          "fr": 12,
+          "beforeAfter": [
+            1,
+            1
+          ],
+          "test": "TWS benötigt zwei K07. DE/FR mobil bestätigt."
+        }
+      ],
+      "readback": "31/31 nur fehlende FR-Felder ergänzt. ACTIVE, untracked CONTINUE, Shop kaufbar. Beide FR-Basisseiten noindex, follow, daher keine Indexmeldung. Keine DE-Überschreibung."
+    },
+    "MERCHANT-CH": {
+      "id": "5797470070",
+      "lot": "fr~CHF_99383214465~shopify_ZZ_16776240824711_68480409239943",
+      "result": "Titel, Foto, 31.90 und Zulassung CH FREE_LISTINGS und SHOPPING_ADS bestätigt. K07 FR INVALID_ARGUMENT, Status unbekannt.",
+      "next": "Je URL CH 13.–19. gegen 21.–27.12. erst ab 28.12. mit vollständigen Daten prüfen. GSC offen."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-20",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1",
+      "comparison": "18.12. Wanduhr 112 Views und 3.165 s, Rosenbouquet 22 und 2.051 s. Keine Shares oder Saves, Impressionsrate unbekannt. TikTok Damenuhr 16.12. 5 Saves, 4 Shares, Ø 1.28 s, bezahlte Überlagerung möglich.",
+      "oneChange": "Nur Einstieg «Was hält den Tropfen?» beibehalten.",
+      "review": "Offen. Erster Tagesabruf frühestens 72 h nach bestätigter Veröffentlichung. Keine Variante übernommen."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "chf": "26.90",
+      "status": "Drive ohne neue sichtbare Originale oder Rechte. Bild und Musikdatei abgeglichen. Schnittprüfung 438–461 ergänzt, 540 Bildzuordnungen und drei Negativtests bestanden, sechs Kanaltexte entworfen. Kein fertiger Film. A/B/C, kommerzielle Rechte und Hörabnahme fehlen."
+    },
+    "daily": "Tagesmessungen aus R480/481 sowie Ads bis R491 berücksichtigt. Keine Wiederholung. Klaviyo UNAUTHORIZED, CJ-Zugang und GSC offen, FR Fototasse 444 ml Timeout, DNS 4/4 R481. Keine Ads-, Feed-, Theme-, Flow- oder Budgetänderung.",
+    "next": "19 Uhr die fälligen UUIDs einzeln sowie Band und Santa vor Fälligkeit lesen. Nur mit Einzelentscheid ändern. Theme d1d206d1 weiter Vorschau."
   }
 }
