@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
   <title>Danke — dein KI-Starter-Kit | aban news</title>
@@ -9,6 +10,7 @@
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1f2937;background:#fffbf5;line-height:1.6;max-width:640px;margin:0 auto;padding:2rem 1.25rem;text-align:center}
     .btn{display:inline-block;background:#b45309;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:14px;font-size:1.05rem;margin:1rem 0}
     .btn[hidden]{display:none}
+    .box bdi{display:block;overflow-wrap:anywhere;font-weight:700}
     .muted{color:#6b7280;font-size:.9rem}
     .starthilfe{text-align:left;background:#fff;border:1px solid #ece3d4;border-radius:14px;padding:1rem 1.2rem;margin:1.4rem 0}
     .starthilfe summary{cursor:pointer;font-weight:700}
@@ -78,8 +80,11 @@
             box.textContent='Wir konnten das Paket deiner Bestellung nicht eindeutig zuordnen. Öffne den ursprünglichen Link nach der Zahlung oder kontaktiere den Support unten. Bitte nicht nochmals kaufen.';
             erneut.hidden=false;
           } else if(httpOk&&d&&d.ok===true&&typeof d.url==='string'&&/^\/downloads\/kits\/[a-f0-9]{24}\.zip$/.test(d.url)){
-            box.innerHTML='<p>Dein Kit ist bereit:</p><a class="btn" href="'+d.url+'">📦 Kit herunterladen</a>'+
-                          '<p class="muted">Link gilt für dich — bitte nicht öffentlich teilen.</p>';
+            // passt() prüft die Produktkennung. Der Speichername ändert den geschützten Pfad nicht.
+            var datei='aban-'+(d.slug||'kit')+'.zip';
+            box.innerHTML='<p id="datei">Dein Paket ist bereit.<bdi>'+datei+'</bdi></p>'+
+                          '<a class="btn" href="'+d.url+'" download="'+datei+'" aria-describedby="datei">📦 Kit herunterladen</a>'+
+                          '<p class="muted">Suche nach dem Speichern im Ordner „Downloads“. Bitte behalte den Link für dich.</p>';
           } else {
             box.textContent=((d&&d.error)||'Konnte den Download nicht freischalten.')+' Falls du gerade gezahlt hast: kurz warten und erneut prüfen. Bitte nicht nochmals kaufen.';
             erneut.hidden=false;

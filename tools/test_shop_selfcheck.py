@@ -1,12 +1,15 @@
-"""Preisabweichungen nur mit erfundenen Katalog- und Exportdaten prüfen."""
+"""Kaufziele und Lieferung nur mit erfundenen Katalog-, Export- und Paketdaten prüfen."""
 from contextlib import redirect_stdout
 import io
 import json
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 import shop_selfcheck as check
 
 
@@ -77,6 +80,70 @@ class PreisabgleichTest(unittest.TestCase):
     def test_centbetrag_und_eurozeichen(self):
         c = [{'slug': 'demo', 'price_cents': 1295, 'currency': 'eur'}]
         self.assertEqual(check.preisfehler(c, [{'slug': 'demo', 'buy': 'https://example.invalid', 'price': '€ 12.95'}]), [])
+
+
+class LieferTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.site = self.root / '_site'
+        (self.root / 'tools').mkdir()
+        shutil.copyfile(check.__file__, self.root / 'tools/shop_selfcheck.py')
+        for rel in ('shop.html', 'danke-kit.html', 'en/shop.html', 'en/danke-kit.html',
+                    'functions/api/kit-download.js'):
+            (self.site / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.site / rel).touch()
+        for basis in (self.root, self.site):
+            (basis / 'data').mkdir()
+            (basis / 'downloads/kits').mkdir(parents=True)
+        self.pakete = {}
+        for suffix in ('', '-en'):
+            slug = 'demo' + suffix
+            ziel = 'https://buy.stripe.com/' + ('DemoEN' if suffix else 'DemoDE')
+            katalog = [dict(slug=slug, price_cents=1200, currency='chf')]
+            export = [dict(slug=slug, price='CHF 12', buy=ziel)]
+            if suffix:
+                katalog.append(dict(katalog[0], slug='gesperrt', available=False))
+                export.append(dict(export[0], slug='gesperrt', buy=''))
+            (self.root / f'data/kit-catalog{suffix}.json').write_text(json.dumps(katalog))
+            (self.root / f'data/stripe-state{suffix}.json').write_text(json.dumps({slug: {'link': ziel}}))
+            (self.site / f'data/shop-products{suffix}.json').write_text(json.dumps(export))
+            datei = 'downloads/kits/' + check.dl_hash(slug, 'nur-test') + '.zip'
+            with zipfile.ZipFile(self.root / datei, 'w') as z:
+                z.writestr('demo.txt', slug)
+            self.pakete[slug] = self.site / datei
+            shutil.copyfile(self.root / datei, self.site / datei)
+
+    def pruefe(self, erwartet):
+        # Den echten Build ab der letzten Bearbeitung von _site ausführen.
+        build = (check.REPO / 'build-pages.sh').read_text()
+        ende = build.split(' --bericht _site/buero-reparatur.json\n', 1)[1]
+        lauf = subprocess.run(['bash', '-c', 'set -euo pipefail\n' + ende], cwd=self.root,
+                              env={'PATH': os.environ['PATH'], 'DOWNLOAD_SALT': ' nur-test '},
+                              text=True, capture_output=True, timeout=10)
+        self.assertNotRegex(lauf.stdout + lauf.stderr, r'[0-9a-f]{24}\.zip|nur-test')
+        self.assertEqual(lauf.returncode, erwartet)
+        self.assertEqual('Dateien im Deploy' in lauf.stdout, erwartet == 0)
+
+    def test_nur_freigegebene_pakete_erforderlich(self):
+        self.pruefe(0)
+
+    def test_fehlende_kopie_stoppt_bis_zur_reparatur(self):
+        for slug, pfad in self.pakete.items():
+            with self.subTest(slug=slug):
+                pfad.unlink()
+                self.pruefe(1)
+                shutil.copyfile(self.root / pfad.relative_to(self.site), pfad)
+                self.pruefe(0)
+
+    def test_vertauschte_sprache_trotz_passendem_dateinamen(self):
+        shutil.copyfile(self.pakete['demo'], self.pakete['demo-en'])
+        self.pruefe(1)
+
+    def test_fehlender_export_stoppt_auch_mit_vollstaendigen_paketen(self):
+        (self.site / 'data/shop-products-en.json').unlink()
+        self.pruefe(1)
 
 
 if __name__ == '__main__':

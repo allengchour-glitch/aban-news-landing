@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Paketlieferung nach dem Kauf · 20.12.2026
+
+[Übergabe zur Lieferprüfung](docs/CODEX-CLAUDE-UEBERGABE.md).
+Beide Dankeseiten schlagen den bestätigten Paketnamen zum Speichern vor.
+Der bestehende Build gleicht bei gesetztem Salt beide Sprachfassungen
+mit der fertigen Ausgabe ab. Keine echte Zahlung ausgelöst.
+
 ## Codex · Shop bei blockiertem Katalogabruf · 16.12.2026
 
 [Übergabe zum Kaufweg](docs/CODEX-CLAUDE-UEBERGABE.md).
