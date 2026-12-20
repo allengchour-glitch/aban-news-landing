@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
+import shop_jsonld as anzeigen
 import shop_selfcheck as check
 
 
@@ -27,7 +28,7 @@ class PreisabgleichTest(unittest.TestCase):
                 ziel = 'https://buy.stripe.com/' + ('DemoEN' if suffix else 'DemoDE')
                 products = [{'slug': 'demo' + suffix, 'price': preis if (suffix == '-en') == (lang == 'en') else 'CHF 12',
                              'buy': ziel if buy is None else buy}]
-                status = {'demo' + suffix: {'link': ziel}}
+                status = {'demo' + suffix: {'link': ziel, 'cents': 1200, 'currency': 'chf'}}
                 if suffix and fehler:
                     fehler(catalog, products, status)
                 (root / f'data/kit-catalog{suffix}.json').write_text(json.dumps(catalog))
@@ -43,7 +44,7 @@ class PreisabgleichTest(unittest.TestCase):
         def tauschen(catalog, products, status):
             catalog.append(dict(catalog[0], slug='zweites'))
             products.append(dict(products[0], slug='zweites'))
-            status['zweites'] = {'link': 'https://buy.stripe.com/DemoZwei'}
+            status['zweites'] = dict(status['demo-en'], link='https://buy.stripe.com/DemoZwei')
             products[0]['buy'] = status['zweites']['link']
         self.assertEqual(self.lauf(fehler=tauschen), 1)
 
@@ -72,7 +73,26 @@ class PreisabgleichTest(unittest.TestCase):
                     self.assertEqual(self.lauf(price, lang), 1)
 
     def test_nicht_kaufbares_angebot_bleibt_hinweis(self):
-        self.assertEqual(self.lauf('', buy=''), 0)
+        self.assertEqual(self.lauf('', buy='', fehler=lambda c, p, s: s.clear()), 0)
+
+    def test_status_braucht_exakten_betrag_und_waehrung_auch_ohne_paketbau(self):
+        for feld, wert in [('cents', 1201), ('cents', 1200.0), ('cents', '1200'), ('cents', True),
+                           ('currency', 'eur'), ('currency', 'CHF'), ('cents', None), ('currency', None)]:
+            with self.subTest(feld=feld, wert=wert):
+                def aendern(catalog, products, status):
+                    if wert is None:
+                        del status['demo-en'][feld]
+                    else:
+                        status['demo-en'][feld] = wert
+                self.assertEqual(self.lauf(fehler=aendern), 1)
+
+    def test_centpreise_im_status(self):
+        for preis, waehrung in [('€12.95', 'eur'), ('$12.95', 'usd'), ('CHF 12.95', 'chf')]:
+            with self.subTest(preis=preis):
+                def anpassen(catalog, products, status):
+                    catalog[0].update(price_cents=1295, currency=waehrung)
+                    status['demo-en'].update(cents=1295, currency=waehrung)
+                self.assertEqual(self.lauf(preis, 'en', fehler=anpassen), 0)
 
     def test_fehlende_katalogzuordnung_blockiert(self):
         self.assertTrue(check.preisfehler([], [{'slug': 'demo', 'buy': 'https://example.invalid', 'price': 'CHF 12'}]))
@@ -90,6 +110,8 @@ class LieferTest(unittest.TestCase):
         self.site = self.root / '_site'
         (self.root / 'tools').mkdir()
         shutil.copyfile(check.__file__, self.root / 'tools/shop_selfcheck.py')
+        shutil.copyfile(anzeigen.__file__, self.root / 'tools/shop_jsonld.py')
+        (self.site / 'js').mkdir(parents=True)
         for rel in ('shop.html', 'danke-kit.html', 'en/shop.html', 'en/danke-kit.html',
                     'functions/api/kit-download.js'):
             (self.site / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -107,20 +129,26 @@ class LieferTest(unittest.TestCase):
                 katalog.append(dict(katalog[0], slug='gesperrt', available=False))
                 export.append(dict(export[0], slug='gesperrt', buy=''))
             (self.root / f'data/kit-catalog{suffix}.json').write_text(json.dumps(katalog))
-            (self.root / f'data/stripe-state{suffix}.json').write_text(json.dumps({slug: {'link': ziel}}))
+            status = {slug: dict(link=ziel, cents=1200, currency='chf')}
+            (self.root / f'data/stripe-state{suffix}.json').write_text(json.dumps(status))
             (self.site / f'data/shop-products{suffix}.json').write_text(json.dumps(export))
+            variable = 'ABAN_SHOP_EN' if suffix else 'ABAN_SHOP'
+            shop = self.site / ('en/shop.html' if suffix else 'shop.html')
+            shop.write_text(anzeigen.einbetten('<script id="shop-katalog"></script>', export, variable))
+            (self.site / f'js/shop-config{suffix}.js').write_text(
+                anzeigen.ersatzkatalog(export, f'data/shop-products{suffix}.json', variable))
             datei = 'downloads/kits/' + check.dl_hash(slug, 'nur-test') + '.zip'
             with zipfile.ZipFile(self.root / datei, 'w') as z:
                 z.writestr('demo.txt', slug)
             self.pakete[slug] = self.site / datei
             shutil.copyfile(self.root / datei, self.site / datei)
 
-    def pruefe(self, erwartet):
+    def pruefe(self, erwartet, salt=' nur-test '):
         # Den echten Build ab der letzten Bearbeitung von _site ausführen.
         build = (check.REPO / 'build-pages.sh').read_text()
         ende = build.split(' --bericht _site/buero-reparatur.json\n', 1)[1]
         lauf = subprocess.run(['bash', '-c', 'set -euo pipefail\n' + ende], cwd=self.root,
-                              env={'PATH': os.environ['PATH'], 'DOWNLOAD_SALT': ' nur-test '},
+                              env={'PATH': os.environ['PATH'], 'DOWNLOAD_SALT': salt},
                               text=True, capture_output=True, timeout=10)
         self.assertNotRegex(lauf.stdout + lauf.stderr, r'[0-9a-f]{24}\.zip|nur-test')
         self.assertEqual(lauf.returncode, erwartet)
@@ -128,6 +156,46 @@ class LieferTest(unittest.TestCase):
 
     def test_nur_freigegebene_pakete_erforderlich(self):
         self.pruefe(0)
+
+    def test_vorschau_ohne_pakete_prueft_trotzdem_die_kaufkarten(self):
+        for paket in self.pakete.values():
+            paket.unlink()
+        self.pruefe(0, salt='')
+        self.pruefe(1, salt='  ')  # Kein Rückfall auf die Vorschau bei fehlerhafter Konfiguration.
+        (self.site / 'en/shop.html').write_text('<main>Kein eingebetteter Katalog</main>')
+        self.pruefe(1, salt='')
+
+    def test_vertauschter_link_in_der_kaufkarte_bei_gleichem_preis(self):
+        pfad = self.site / 'shop.html'
+        pfad.write_text(pfad.read_text().replace('DemoDE', 'DemoEN'))
+        self.pruefe(1)
+
+    def test_falscher_status_stoppt_bis_zur_korrektur(self):
+        for suffix in ('', '-en'):
+            pfad = self.root / f'data/stripe-state{suffix}.json'
+            vorher = pfad.read_text()
+            for feld, wert in [('cents', 1295), ('currency', 'eur')]:
+                with self.subTest(sprache=suffix, feld=feld):
+                    falsch = json.loads(vorher)
+                    falsch['demo' + suffix][feld] = wert
+                    pfad.write_text(json.dumps(falsch))
+                    try:
+                        self.pruefe(1)
+                    finally:
+                        pfad.write_text(vorher)
+                    self.pruefe(0)
+
+    def test_veralteter_preis_nur_in_fertiger_kaufkarte_oder_ersatzanzeige(self):
+        for rel in ('shop.html', 'en/shop.html', 'js/shop-config.js', 'js/shop-config-en.js'):
+            with self.subTest(datei=rel):
+                pfad = self.site / rel
+                vorher = pfad.read_text()
+                pfad.write_text(vorher.replace('CHF 12', 'CHF 13', 1))
+                try:
+                    self.pruefe(1)
+                finally:
+                    pfad.write_text(vorher)
+                self.pruefe(0)
 
     def test_fehlende_kopie_stoppt_bis_zur_reparatur(self):
         for slug, pfad in self.pakete.items():

@@ -160,10 +160,12 @@ python3 -B tools/buero/projektstatus.py _site/ki-buero.html
 # Begrenzte technische Reparatur mit Gegenprüfung; Fehler stoppen die Veröffentlichung.
 python3 -B tools/buero/auto_reparatur.py _site --anwenden --bericht _site/buero-reparatur.json
 
-# Erst die fertige Ausgabe abgleichen. Ein im Quellordner vorhandenes
-# Paket hilft Käufern nicht, wenn es beim Kopieren in _site fehlt.
+# Erst die fertige Ausgabe abgleichen. Die Kaufkarten müssen auch in
+# der Vorschau ohne geschützte Pakete zum gespeicherten Preis passen.
 if [ -n "${DOWNLOAD_SALT:-}" ]; then
   python3 -B tools/shop_selfcheck.py --deploy
+else
+  python3 -B tools/shop_selfcheck.py --vorschau
 fi
 
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"

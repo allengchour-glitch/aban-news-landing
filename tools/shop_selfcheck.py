@@ -3,14 +3,16 @@
 """aban news — Shop-Selbsttest (prüft die interne Konsistenz der Verkaufskette).
 
 Verifiziert OHNE Netz/Live-Kauf, dass alles zusammenpasst:
-  Katalog ↔ Live-Produkte (shop-products.json) ↔ geschützte Kit-ZIPs ↔ Download-Gate-Hash.
+  Katalog ↔ Shop-Export ↔ gespeicherter Stripe-Status ↔ geschützte Kit-ZIPs.
+  Im Deploy zusätzlich die fertigen Kaufkarten und Ersatzkataloge beider Sprachen.
 
 Mit gesetztem DOWNLOAD_SALT prüft es zusätzlich, dass jeder Kit-ZIP exakt den vom
 Gate (functions/api/kit-download.js) erwarteten Namen `sha256(slug:salt)[:24].zip` trägt.
 
     python3 tools/shop_selfcheck.py
     DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py   # zusätzlich Hash-Namen prüfen
-    DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py --deploy  # fertige Ausgabe in _site
+    python3 tools/shop_selfcheck.py --vorschau  # Kaufkarten in _site auch ohne Salt
+    DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py --deploy  # zusätzlich Pakete in _site prüfen
 
 Exit 0 = ok (ggf. mit Hinweisen), Exit 1 = harter Fehler (Kette gebrochen).
 """
@@ -22,7 +24,6 @@ import hashlib
 import json
 import os
 import sys
-from decimal import Decimal, InvalidOperation
 import re
 from pathlib import Path
 
@@ -32,6 +33,21 @@ ok, warn, fail = [], [], []
 
 def dl_hash(slug: str, salt: str) -> str:
     return hashlib.sha256(f"{slug}:{salt}".encode("utf-8")).hexdigest()[:24]
+
+
+def shoppreis(text):
+    """Einheitliche Preisangabe für Katalog, Kaufziel und Ratgeber, ohne Rundung."""
+    if not isinstance(text, str):
+        return None
+    match = re.fullmatch(r'\s*(CHF|EUR|USD|€|\$)\s*([0-9]+)(?:\.([0-9]{1,2}))?\s*', text)
+    if not match:
+        return None
+    waehrung = {'€': 'eur', '$': 'usd'}.get(match[1], match[1].lower())
+    try:
+        cents = int(match[2] + (match[3] or '').ljust(2, '0'))
+    except ValueError:
+        return None
+    return cents, waehrung
 
 
 def preisfehler(catalog, produkte):
@@ -45,15 +61,11 @@ def preisfehler(catalog, produkte):
             continue
         if not p.get('buy'):
             continue  # Kein kaufbares Angebot; bisherige Hinweisregel bleibt.
-        match = re.fullmatch(r'\s*(CHF|EUR|USD|€|\$)\s*(\d+(?:\.\d{1,2})?)\s*', str(p.get('price', '')))
-        try:
-            waehrung = {'€': 'eur', '$': 'usd'}.get(match[1], match[1].lower()) if match else None
-            cents = Decimal(match[2]) * 100 if match else None
-            k = katalog[slug]
-            if cents != k['price_cents'] or waehrung != k['currency'].lower():
-                fehler.append(f"Produkt {slug}: Preis oder Währung weicht vom Katalog ab")
-        except (InvalidOperation, KeyError, AttributeError, TypeError):
+        k = katalog[slug]
+        if type(k.get('price_cents')) is not int or not isinstance(k.get('currency'), str):
             fehler.append(f"Produkt {slug}: Preiszuordnung nicht prüfbar")
+        elif shoppreis(p.get('price')) != (k['price_cents'], k['currency'].lower()):
+            fehler.append(f"Produkt {slug}: Preis oder Währung weicht vom Katalog ab")
     return fehler
 
 
@@ -79,6 +91,34 @@ def kaufzielfehler(produkte, datei, belegte_ziele):
         eintrag = status.get(slug) if isinstance(status, dict) else None
         if not isinstance(eintrag, dict) or eintrag.get('link') != ziel:
             fehler.append(f"Produkt {slug}: Kaufziel im gespeicherten Stripe-Status nicht bestätigt")
+        elif (type(eintrag.get('cents')) is not int
+              or shoppreis(p.get('price')) != (eintrag['cents'], eintrag.get('currency'))):
+            fehler.append(f"Produkt {slug}: Betrag oder Währung im gespeicherten Stripe-Status nicht bestätigt")
+    return fehler
+
+
+def anzeigenfehler(site, produkte, suffix):
+    """Nach dem Bau dieselben Vorlagen wie beim Export prüfen, ohne etwas zu schreiben."""
+    if __package__:
+        from .shop_jsonld import einbetten, ersatzkatalog
+    else:
+        from shop_jsonld import einbetten, ersatzkatalog
+    seite = 'en/shop.html' if suffix else 'shop.html'
+    skript = f'js/shop-config{suffix}.js'
+    variable = 'ABAN_SHOP_EN' if suffix else 'ABAN_SHOP'
+    fehler = []
+    try:
+        html = (site / seite).read_text(encoding='utf-8')
+        if einbetten(html, produkte, variable) != html:
+            fehler.append(f"Kaufkarten in {seite} stimmen nicht mit dem Shop-Export überein")
+    except (OSError, ValueError):
+        fehler.append(f"Kaufkarten in {seite} nicht prüfbar")
+    try:
+        erwartet = ersatzkatalog(produkte, f'data/shop-products{suffix}.json', variable)
+        if (site / skript).read_text(encoding='utf-8') != erwartet:
+            fehler.append(f"Ersatzkatalog in {skript} stimmt nicht mit dem Shop-Export überein")
+    except (OSError, ValueError):
+        fehler.append(f"Ersatzkatalog in {skript} nicht prüfbar")
     return fehler
 
 
@@ -89,14 +129,15 @@ def paketkennungen(katalog, produkte):
             | {p['slug'] for p in produkte if p.get('buy')})
 
 
-def main(deploy=False) -> int:
+def main(deploy=False, vorschau=False) -> int:
     ok.clear()
     warn.clear()
     fail.clear()
-    site = REPO / '_site' if deploy else REPO
+    ausgabe = deploy or vorschau
+    site = REPO / '_site' if ausgabe else REPO
     # 1) Pflicht-Dateien der Verkaufskette
     pflicht = ["shop.html", "danke-kit.html", "functions/api/kit-download.js"]
-    if deploy:
+    if ausgabe:
         pflicht.extend(["en/shop.html", "en/danke-kit.html", "data/shop-products.json",
                         "data/shop-products-en.json"])
     for rel in pflicht:
@@ -126,8 +167,15 @@ def main(deploy=False) -> int:
         englisch = json.loads(en_shop.read_text(encoding='utf-8'))
         fail.extend(preisfehler(en_catalog, englisch))
         fail.extend(kaufzielfehler(englisch, REPO / 'data/stripe-state-en.json', belegte_ziele))
-    elif deploy:
+    elif ausgabe:
         fail.append("Englischer Kit-Katalog oder Shop-Export fehlt")
+    if ausgabe:
+        if not live or not englisch:
+            fail.append("Leerer Shop-Export in der Ausgabe")
+        fail.extend(anzeigenfehler(site, live, ''))
+        fail.extend(anzeigenfehler(site, englisch, '-en'))
+    if not fail:
+        ok.append(f"{len(belegte_ziele)} Kaufziele mit Betrag und Währung im gespeicherten Stripe-Status bestätigt")
     for p in live:
         buy = str(p.get("buy", "")).strip()
         if not buy:
@@ -150,13 +198,11 @@ def main(deploy=False) -> int:
         en = paketkennungen(en_catalog, englisch)
         if de & en:
             fail.append("Gleiche Paketkennung für zwei Sprachversionen")
-        if deploy and (not live or not englisch):
-            fail.append("Leerer Shop-Export im Deploy")
         for slug in sorted(de | en):
             name = f"{dl_hash(slug, salt)}.zip"
             if name not in zips:
                 fail.append(f"ZIP für '{slug}' fehlt")
-            elif deploy:
+            elif ausgabe:
                 # Mit der bereits beim Bau geprüften Datei byteweise abgleichen.
                 quelle = REPO / "downloads" / "kits" / name
                 try:
@@ -190,5 +236,8 @@ def _report():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--deploy", action="store_true", help="Dateien im fertigen Verzeichnis _site prüfen")
-    sys.exit(main(deploy=parser.parse_args().deploy))
+    modus = parser.add_mutually_exclusive_group()
+    modus.add_argument("--deploy", action="store_true", help="Kaufkarten und Pakete in _site prüfen")
+    modus.add_argument("--vorschau", action="store_true", help="Kaufkarten in _site auch ohne Salt prüfen")
+    args = parser.parse_args()
+    sys.exit(main(deploy=args.deploy, vorschau=args.vorschau))

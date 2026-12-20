@@ -1,5 +1,25 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Preis und Kaufziel vor dem Upload · 20.12.2026 morgens
+
+QUELLE Main 6e643a87f, Übergabe R479 und die öffentlichen Shopseiten samt
+Exporten und Ersatzkatalogen. GEMESSEN stimmten 32 deutsche und 20 englische
+Kaufziele mit den gespeicherten Angaben überein. Zwei englische Ziele blieben
+bewusst leer. Der Stripe-Zugang lieferte keine Kontoliste.
+
+GEMESSEN in einer temporären Kopie mit unveränderten Links. Der Selbsttest
+erkannte vorher keine der 52 Betrags- und 52 Währungsabweichungen im
+gespeicherten Status. Jetzt erkannte er alle 104. Nach jeder Korrektur
+bestand der Abgleich wieder. Auch der Ratgebergenerator prüft diese Angaben.
+
+Der Build vergleicht die eingebetteten Karten und die Ersatzkataloge in
+`_site` mit den Shop-Exporten. Bei Abweichungen erst die Preisbelege prüfen,
+dann die Anzeigen aus dem bestätigten Export neu erzeugen. Mit
+`python3 -B tools/shop_selfcheck.py --vorschau` lässt sich die fertige
+Ausgabe ohne Paketprüfung bei fehlendem Salt prüfen. Für den regulären
+Paketabgleich bleibt `--deploy` mit Salt erforderlich. Kein Kauf ausgelöst,
+keine Preise geändert. Finanzielle Wirkung noch nicht gemessen.
+
 ## Paketlieferung nach dem Kauf · 20.12.2026
 
 QUELLE Main 6f722e1e7, Übergabe R479 und öffentliche Kopien von
