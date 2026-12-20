@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 497,
-  "updatedAt": "2026-12-20T14:12:33Z",
+  "revision": 498,
+  "updatedAt": "2026-12-20T14:21:46Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94677,5 +94677,37 @@
       "notes": "Auf Inhaberwunsch Suno Pro mit 10 Credits für zwei Instrumentalproben, 16,4 und 17,6 Sekunden. Empfehlung Gitarre. ElevenLabs Effekt 1 s laut Ausgabe ca. 8,33 Credits. Keine Aufladung. Keine Verwendung im Film, keine Freigabe, keine Änderung der Musikvorgabe. Ohne A/B/C weiterhin keine MP4.",
       "effectSHA256": "afd22b7961cb61f21809c0270991d303a5c89aa6d33d81ae23a37c4d547434d2"
     }
+  },
+  "addendum498": {
+    "run": "R498",
+    "at": "2026-12-20T14:21:46Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "variantId": "67870931517831",
+      "musicChoice": "Suno A · Licht auf Gold",
+      "sunoId": "0b911596-234a-49ed-9b5b-121fee983e86",
+      "alternative": "Suno B nur Alternative, nicht heruntergeladen.",
+      "sunoAlternativeId": "d03475e2-49e8-47c5-89cc-0e0642012b01",
+      "downloadCreditsUsed": 1,
+      "remainingAfter": 19,
+      "originalWAV": "a7af3a1ba3a53f14ebbf0c6c547c972c46a7e1fc4b7c68d34ea0a126a4fe27a2",
+      "cutWAV": "def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "previewM4A": "e85cc39a241c68e459a3e80b2f0c41fb3a9211659eb5e9a388fb3b6aab651c4f",
+      "path": "/workspace/shared/downloads/Cascade-Suno-A.zip",
+      "zipSha256": "c2ad3cc6d4cdd8444d9c6a342144366be02cd175d67bf739c1884887a4536216",
+      "audio": "schnitt/Cascade-Suno-A-18s.wav",
+      "qc": "18 s, 48 kHz, Stereo 24 Bit, −16,2 LUFS, −1,3 dBTP. Tempo 92,3 %, Tonhöhe erhalten. FCPXML 1.10 mit und ohne Titel geprüft, 540 Bilder und 48 Marken je Vorlage unverändert. Kein Importtest in der Schnittsoftware.",
+      "mp4": false,
+      "published": false
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "readback": "§11 nur Cascade, Suno A. Zeiten 08, 14, 19 Uhr Zürich unverändert."
+    },
+    "next": "Drei Originale und Belege im privaten Drive prüfen, Musikeinsatz und fertigen Film abnehmen lassen."
   }
 }
