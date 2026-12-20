@@ -2164,3 +2164,17 @@ gid://shopify/Product/16815730786695	w	Kleinteile	Bauset mit 100-200 kleinen Bau
 gid://shopify/Product/16815733604743	w	Kleinteile	Motorrad-Klemmbausteine Modell
 gid://shopify/Product/16811481366919	a	kids
 gid://shopify/Product/16812182831495	a	toddler
+gid://shopify/Product/16817066115463	w	Kleinteile	Holzbaustein Igel – 26 × 19 × 5,5 cm
+gid://shopify/Product/16817106813319	w	Kleinteile	Turbo Speed 8-Raster Bauklötze Rennauto – 388 Teile
+gid://shopify/Product/16817108648327	w	Kleinteile	Bauklotz-Set Auto Modell 568 Teile
+gid://shopify/Product/16817220878727	w	Kleinteile	Mosaik-Puzzle-Set 17 × 8 × 8 cm
+gid://shopify/Product/16817359520135	w	Kleinteile	Bauklötze auf Rädern – 239-teiliges Set
+gid://shopify/Product/16817360830855	w	Kleinteile	Bauklötze Set Hochzeit 200-400 Teile
+gid://shopify/Product/16817384292743	w	Kleinteile	Logarithmisches Formbaustein-Set – Holz
+gid://shopify/Product/16817387405703	w	Kleinteile	Auto-Bausatz kleine Bausteine 100-200 Teile
+gid://shopify/Product/16817413554567	w	Kleinteile	Technik-Bausatz Sportwagen aus Klemmbausteinen
+gid://shopify/Product/16817413718407	w	Kleinteile	Klemmbausteine Astronaut mit Beleuchtung
+gid://shopify/Product/16817462706567	w	Kleinteile	Elektronische Bausteine für Kinder
+gid://shopify/Product/16817503273351	w	Kleinteile	Holzpuzzle mit Tiermotiven
+gid://shopify/Product/16817510220167	w	Kleinteile	Sportwagen-Bausatz aus Klemmbausteinen
+gid://shopify/Product/16818566693255	w	Kleinteile	Kugelbahn-Bausteineset mit Tieren (207 Teile)

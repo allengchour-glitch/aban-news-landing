@@ -1789,6 +1789,24 @@
    "termin_utc": "2026-12-27T13:40:00Z",
    "versuche": 1
   },
+  "pin-20261227T1610": {
+   "basis_utc": "2026-12-27T16:10:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "beheizbarer-futternapf-aus-edelstahl-fur-tiere",
+    "pid:16818566758791"
+   ],
+   "letzter_versuch": "2026-12-20T16:13:02Z",
+   "mc_ids": [
+    477177718
+   ],
+   "reserviert_um": "2026-12-20T16:13:02Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -4342,6 +4360,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-20T15:39:25Z",
+ "stand": "2026-12-20T16:13:44Z",
  "version": 1
 }

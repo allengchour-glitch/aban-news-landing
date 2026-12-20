@@ -1416,3 +1416,5 @@ slug:wild-schultertasche-crossbody-a850ee
 name:handbetriebenerelektroplattierschäler
 pid:16815422701959
 slug:handbetriebener-elektroplattier-schaler
+pid:16818566758791
+slug:beheizbarer-futternapf-aus-edelstahl-fur-tiere

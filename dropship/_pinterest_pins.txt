@@ -137,3 +137,4 @@
 2026-12-19T18:43:53.055Z	dreiteiliges-gestricktes-hut-und-schalset-652000	Geschenkideen Schweiz	metricool:476186749	neu-eingetroffen	bild=roh
 2026-12-19T21:46:58.206Z	elektrische-beheizbare-hausschuhe-nicht-rutsch-640500	Schuhe & Sandalen	metricool:476355750	neu-eingetroffen	bild=roh
 2026-12-20T14:56:27.201Z	wild-schultertasche-crossbody-a850ee	Leder & Accessoires	metricool:477090941	neu-eingetroffen	bild=roh
+2026-12-20T16:13:38.301Z	beheizbarer-futternapf-aus-edelstahl-fur-tiere-710784	Geschenkideen Schweiz	metricool:477177718	neu-eingetroffen	bild=roh

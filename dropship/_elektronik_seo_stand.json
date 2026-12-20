@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-19T16:13Z",
+ "zeit": "2026-12-20T16:17Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -96,7 +96,7 @@
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 270,
+   "produkte": 272,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
