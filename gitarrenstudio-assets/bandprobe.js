@@ -133,7 +133,7 @@ window.Bandprobe=(()=>{
     el('bandNext').onclick=()=>move(1);
     el('bandEasier').onclick=()=>command('slower');
     el('bandClose').onclick=()=>stop();
-    return {update,command,cancel};
+    return {update,command,cancel,start};
   }
   return {voices,plan,init};
 })();

@@ -1,5 +1,14 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Drumming zum Mitspielen · 20.12.2026
+
+[Direkt zum ersten Beat](https://abannews.com/gitarrenstudio#drumming) und
+[Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#drumming-mit-daniel).
+Daniel übt Kick, Snare und den Übergang zurück zur Eins. Die Klangtasten
+prüfen auch die Wahl des Schlags. Das Mikrofon misst den Zeitpunkt.
+Das Windows-Projekt für Unreal Engine liegt separat im Projektordner.
+Ein Test mit dem Unreal Editor auf Windows steht aus.
+
 ## Codex · Bandprobe im Gitarrenstudio · 20.12.2026
 
 [Übergabe für Claude](docs/CODEX-CLAUDE-UEBERGABE.md#bandprobe-mit-daniel).
