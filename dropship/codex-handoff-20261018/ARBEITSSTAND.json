@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 499,
-  "updatedAt": "2026-12-20T14:35:36Z",
+  "revision": 500,
+  "updatedAt": "2026-12-20T14:54:17Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -94754,5 +94754,56 @@
       "player": "/workspace/shared/downloads/LuxeStyle-Hoerstudio.html"
     },
     "next": "Bei späterem Einsatz Nutzungsrechte, Produkt, Schnitt und Freigabe prüfen."
+  },
+  "addendum500": {
+    "run": "R500",
+    "at": "2026-12-20T14:54:17Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Interne Werbeentwürfe. Keine Ausspielung. Cascade nach R498 unverändert.",
+    "voice": {
+      "source": "R499 · Sprecher B.mp3",
+      "sha256": "49bcd73a0797f46881e39396ccba45821e05f5db378e997097109d5e98a63442",
+      "name": "Christian Plasa",
+      "voiceId": "nsFsExJHz4xV1sOX6Kdn",
+      "extraCredits": 0
+    },
+    "suno": {
+      "title": "Samt und Seide",
+      "tracks": [
+        [
+          "https://suno.com/song/1e3230eb-8c3e-4cfb-b0a5-73ddfca37339",
+          18.76
+        ],
+        [
+          "https://suno.com/song/d8ce006e-1e51-4393-883d-19992777b115",
+          16.88
+        ]
+      ],
+      "credits": 10,
+      "remaining": 2470,
+      "downloadCreditsRemaining": 19
+    },
+    "tracks": [
+      "Kupfer",
+      "Porzellan",
+      "Impuls",
+      "Seebrise"
+    ],
+    "mixes": "18 s Instrumental, 15 und 6 s interne Sprechproben mit identischer Aufnahme, nur DE. MP3 und WAV. Untertitel SRT und VTT.",
+    "files": {
+      "zip": "/workspace/shared/downloads/LuxeStyle-Tonstudio-02.zip",
+      "sha256": "23fbef6d3b4e76eaf52c5885a6bad94c67fd8f3a0b39bd7cf1417db573b1559a",
+      "player": "/workspace/shared/downloads/LuxeStyle-Hoervergleich.html",
+      "playerSha256": "98bf236b2016005a16e2448aa2ac3b77b4974f1815876ce6161bc27fedaec3a7"
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "additionalInstruction": "31. Für interne Werbeentwürfe kanalübergreifend Musik und Stimme aus §17 R500 nutzen. Keine neuen Credits. §11 und Freigaben gelten weiter.",
+      "readBack": true
+    },
+    "next": "Vor Nutzung Quelldateien, Prüfsummen, Rechte, passende Motive und aktuelle Freigabe prüfen. Keine zusätzlichen Credits automatisch verwenden."
   }
 }
