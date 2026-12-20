@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T09:59:39Z",
+ "stand": "2026-12-20T10:04:03Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,59 +18,67 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "KI-Notaus bei Adobe und Fujis Hacker-Bann – die Fotonews der Woche 51/2026",
-   "u": "https://www.heise.de/news/KI-Notaus-bei-Adobe-und-Fujis-Hacker-Bann-die-Fotonews-der-Woche-51-2026-11566137.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-19T09:00:00Z",
-   "s": "Adobe baut einen KI-Schalter ein, Fujifilm warnt vor Hack-Firmware, Timex wirbt mit KI fürs Analoge, Nan Goldin erobert britische Plakatwände.",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-Einkauf ohne Antrag: Wie Finn bei KI-Tools auf Vertrauen setzt",
-   "u": "https://t3n.de/news/ki-einfuehren-unternehmen-finn-strategie-1777587/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Über 70 Prozent Marktanteil für AWS, Azure und Google: Wie abhängig Europa beim Cloud-Geschäft tatsächlich ist",
+   "u": "https://t3n.de/news/digitale-souveraenitaet-europa-1778422/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-19T08:10:00Z",
-   "s": "Wie man KI im Unternehmen einführt, ohne jedes Tool vorab zu begründen, zeigt der Auto-Abo-Anbieter Finn: Alle Mitarbeitenden dürfen KI-Tools einfach kaufen. Begründen müssen sie das erst später.weite…",
+   "d": "2026-12-20T09:20:00Z",
+   "s": "Von Datenleaks bis zu nicht autorisierten Zahlungen: Die Risiken, die von KI-Agenten wie Muse oder Instinct ausgehen, sind enorm. Dieses Unternehmen zeigt, wie eine DSGVO-konforme Alternative aussehen…",
    "sprache": "de"
   },
   {
-   "t": "Claude spricht Geheimsprache: So versucht die KI ihre Gedanken zu verstecken",
-   "u": "https://t3n.de/news/claude-ki-geheimsprache-gaberil-entschluesselt-1778192/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-19T06:45:00Z",
-   "s": "Laut Anthropic hat ein bisher unveröffentlichtes Claude-Modell sein Reasoning hinter einer erfundenen Sprache versteckt. Ein Linguist hat sich den Fall jetzt genauer angeschaut und eine erste Idee für…",
-   "sprache": "de"
-  },
-  {
-   "t": "Kommentar: Wer programmiert hier wen arbeitslos?",
-   "u": "https://www.heise.de/meinung/Kommentar-Die-KI-Revolution-frisst-ihre-Kinder-11566522.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "heise-Angebot: iX-Workshop: Make.com und n8n – Geschäftsprozesse mit KI-Agenten automatisieren",
+   "u": "https://www.heise.de/news/iX-Workshop-Make-com-und-n8n-Geschaeftsprozesse-mit-KI-Agenten-automatisieren-11550265.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-19T06:00:00Z",
-   "s": "Ein Informatikstudium galt lange als Jobgarantie. Mit dem Siegeszug der KI ist diese Gewissheit dahin, meint Oliver Diedrich.",
+   "d": "2026-12-20T09:00:00Z",
+   "s": "Lernen Sie, wie Sie mit Make.com und n8n intelligente KI-Agenten für die Automatisierung Ihrer Geschäftsprozesse einsetzen, ohne selbst zu programmieren.",
    "sprache": "de"
   },
   {
-   "t": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
-   "u": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+   "t": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+   "u": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
    "q": "TechCrunch AI",
-   "d": "2026-12-18T23:43:27Z",
-   "s": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
+   "d": "2026-12-19T20:43:28Z",
+   "s": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
    "sprache": "en"
   },
   {
-   "t": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
-   "u": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+   "t": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+   "u": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
    "q": "TechCrunch AI",
-   "d": "2026-12-18T22:19:44Z",
-   "s": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+   "d": "2026-12-19T20:05:57Z",
+   "s": "Anthropic said, \"We expect this approach to be unpopular.\"",
    "sprache": "en"
   },
   {
-   "t": "Anzeige: Mit Vibe Coding und ChatGPT eigene Anwendungen entwickeln",
-   "u": "https://www.golem.de/news/anzeige-mit-vibe-coding-und-chatgpt-eigene-anwendungen-entwickeln-2612-216419.html",
+   "t": "iOS 27.4: Siri AI könnte auf den HomePod kommen",
+   "u": "https://www.golem.de/news/ios-27-4-siri-ai-koennte-auf-den-homepod-kommen-2612-216574.html",
    "q": "Golem",
-   "d": "2026-12-18T17:45:02Z",
-   "s": "Mit Vibe Coding lassen sich Anwendungen in natürlicher Sprache entwickeln. Ein Online-Workshop zeigt, wie mit ChatGPT eine eigene App für den Arbeitsalltag entsteht. (Golem Karrierewelt, Programmiersp…",
+   "d": "2026-12-19T20:03:02Z",
+   "s": "Der Code der ersten Beta von iOS 27.4 deutet auf Siri AI auf dem Homepod und acht neue Sprachen für Apple Intelligence hin. (iOS, Apple)",
+   "sprache": "de"
+  },
+  {
+   "t": "Student rekonstruiert mit GPT 6.3 geschredderte Dokumente zu 90 Prozent",
+   "u": "https://www.heise.de/news/Student-rekonstruiert-mit-GPT-6-3-geschredderte-Dokumente-zu-90-Prozent-11567040.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-19T16:47:00Z",
+   "s": "Ein Stanford-Student hat einen Teil der öffentlichen Epstein-Akten aus einem PDF des FBI zu weiten Teilen lesbar gemacht. Sie sind weiterhin geschwärzt.",
+   "sprache": "de"
+  },
+  {
+   "t": "OpenAI stellt GPT-Live-1.2 vor: Wie dir das neue KI-Modell den Alltag erleichtern soll",
+   "u": "https://t3n.de/news/openai-stellt-gpt-live-1-2-vor-wie-dir-das-neue-ki-modell-den-alltag-erleichtern-soll-1779402/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-19T16:22:17Z",
+   "s": "Dank des Vollduplex-Modells können Nutzer:innen ein Live-Video starten und ChatGPT ihre Umgebung zeigen. So soll der Chatbot beispielsweise Speisekarten übersetzen oder dabei helfen, einen Reifen zu w…",
+   "sprache": "de"
+  },
+  {
+   "t": "Helium: Google ersetzt Hydrogen nach einem Monat",
+   "u": "https://www.golem.de/news/helium-google-ersetzt-hydrogen-nach-einem-monat-2612-216573.html",
+   "q": "Golem",
+   "d": "2026-12-19T13:37:01Z",
+   "s": "Google stellt das Modell Gemini Helium vor. Es soll schneller und günstiger arbeiten und deutlich weniger Token verbrauchen. (Gemini, Google)",
    "sprache": "de"
   },
   {
@@ -80,14 +88,6 @@
    "d": "2026-12-18T16:00:00Z",
    "s": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
    "sprache": "en"
-  },
-  {
-   "t": "Lego-2-x-4-Steine: Kombinationsmöglichkeiten für elf Legosteine ausgerechnet",
-   "u": "https://www.golem.de/news/lego-2-x-4-steine-kombinationsmoeglichkeiten-fuer-elf-legosteine-ausgerechnet-2612-216558.html",
-   "q": "Golem",
-   "d": "2026-12-18T13:51:02Z",
-   "s": "Ein Mathematiker hat nach 20 Jahren die Zahl der möglichen Kombinationen gefunden. Hochleistungrechner und KI haben geholfen. (Lego, KI)",
-   "sprache": "de"
   },
   {
    "t": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
