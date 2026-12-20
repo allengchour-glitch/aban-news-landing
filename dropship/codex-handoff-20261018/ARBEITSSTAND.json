@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 480,
-  "updatedAt": "2026-12-20T06:41:41Z",
+  "revision": 481,
+  "updatedAt": "2026-12-20T07:06:31Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93071,5 +93071,138 @@
     "email": "DE-Vorschau. Klaviyo UNAUTHORIZED. Keine Sendung oder Freigabe.",
     "LX1059": "Versand offen",
     "daily": "Keine reguläre Tagesauswertung, R479 und R478 weiter berücksichtigen."
+  },
+  "addendum481": {
+    "run": "R481",
+    "date": "2026-12-20",
+    "brandId": 6227837,
+    "shopId": "94368563585",
+    "sixChannels": true,
+    "KAUFZIEL_20261212": "closed R467",
+    "LX1059": "UNFULFILLED, fortura-59774, 1 Packung. Keine neue Versandbestätigung, nicht an CJ.",
+    "UID": "Kein neuer BFS-Beleg nach dem bereits gemeldeten vom 16.12.",
+    "SEO-KAUFWEG": {
+      "url": "https://luxestyle.ch/fr/products/damen-armbanduhr-mit-lederarmband-094400?variant=55889723851137",
+      "product": "15450832142721",
+      "variantIds": [
+        "55889723851137",
+        "55889723883905",
+        "55889723916673",
+        "55889723949441",
+        "55889723982209",
+        "55889724014977"
+      ],
+      "priceCHF": 19.9,
+      "targets": [
+        1,
+        1
+      ],
+      "changes": "18 FR-Ergänzungen einschliesslich Auswahl und Bildhinweisen. DE-Quellen identisch. Sechs Varianten mit CTA, Galerie, Foto 6 hellblau, Formular und noindex geprüft. Hauptbild schwarz geblieben. rueckhol-0907 sperrt Social.",
+      "next": "DE-Bezeichnungen mit Gürtel und Bildzuordnung offen. CH-Vergleich 13.–19. vs. 21.–27.12. frühestens 28.12., nur mit vollständigen Daten."
+    },
+    "MERCHANT-CH": {
+      "account": "5797470070",
+      "freeCH": "fr 55889723851137 CH FREE_LISTINGS zugelassen, neuer Titel und Beschreibung bestätigt, Bild schwarz.",
+      "organicAccount": "13.–19.12. 5 Klicks / 951 Impressionen, Konto gesamt, keine isolierte CH-Zahl.",
+      "gscCH": null
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-20",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1",
+      "comparison": "18.12. Wanduhr 112 Views und 3.165 s, Rosenbouquet 22 und 2.051 s. Keine Shares oder Saves, Impressionsrate unbekannt. TikTok Damenuhr 16.12. 5 Saves, 4 Shares, Ø 1.28 s, bezahlte Überlagerung möglich.",
+      "oneChange": "Nur Einstieg «Was hält den Tropfen?» beibehalten.",
+      "review": "Offen. Erster Tagesabruf frühestens 72 h nach bestätigter Veröffentlichung. Keine Variante übernommen."
+    },
+    "master": "luxe_cascade_creolen_20261122 · Drive ohne sichtbare Dateien, Shopify-Video 69697518698881 unverändert. Fehlen A/B/C, Rechte und Hörabnahme. Kontrolle der Bilder 108 bis 131 ergänzt, kein Export.",
+    "FOTOTASSE-CH": "Originale SHA geprüft. DE/FR 325 und 444 ml Seiten OK. 3/4 Formular OK, FR 444 Timeout. Lokale ältere FR-Fixture bestand. Tagesstatus unbekannt. Printful-Kosten, Messung und CHF 21 Gesamtbudget nicht belegt.",
+    "CJ-EU": "Helfer verfügbar, ohne Zugriff kein VID-Test. EU unbekannt.",
+    "klaviyo": "UNAUTHORIZED in beiden Verbindungen aus R480. Placed Order, Welcome/Capture, Abbruch, Warenkorb und Sync unbekannt. DNS 4/4 öffentlich bestätigt.",
+    "ads": "Keine Änderungen. Hypd-Entwurf vier exakte Ausschlüsse wartet, keine Freigabe durch diesen Lauf.",
+    "dailyReads": [
+      "Metricool organisch 13.–19.12.",
+      "Merchant",
+      "GSC ohne ausgewählte Website",
+      "CJ-Zugang",
+      "FOTOTASSE-CH",
+      "Klaviyo und Ads aus manueller Vorprüfung übernommen"
+    ],
+    "timeZurich": "08:06",
+    "calendar": {
+      "through": "2026-12-27T23:59:59+01:00",
+      "todayPublished": {
+        "6234267620464216509": "https://www.youtube.com/shorts/DE8uxyotofo"
+      },
+      "awaiting": {
+        "-2510265563870902353": "471833035 TikTok 08.05, AWAITING_CONFIRMATION trotz Detail 7721278638414448673. Nachlesen."
+      },
+      "pending": {
+        "instagram": 21,
+        "facebook": 14,
+        "tiktok": 20,
+        "pinterest": 28,
+        "youtube": 14
+      },
+      "gaps": "Threads 20.–27.12. und IG/FB/TikTok/Pinterest 27.12. offen. 27.12. nur YouTube 07.20.",
+      "youtubeQuotaErrors": [
+        "2098913545389624519",
+        "7446439976399029422",
+        "7125821336540038478"
+      ],
+      "musicCheck": {
+        "-8749837773912915337": [
+          471834354,
+          "2026-12-21T08:05:00",
+          "6828854375637583873"
+        ],
+        "2706890662732582341": [
+          471855421,
+          "2026-12-21T20:05:00",
+          "7231997808928032770"
+        ],
+        "-3534494556995893211": [
+          472112705,
+          "2026-12-23T08:05:00",
+          "7571122972259371024"
+        ],
+        "-7732598163677822571": [
+          472178374,
+          "2026-12-23T13:05:00",
+          "7514899303967983632"
+        ],
+        "-4525716560186355714": [
+          473369587,
+          "2026-12-24T20:05:00",
+          "7133270137390270466"
+        ],
+        "3928697446811911346": [
+          474022282,
+          "2026-12-25T08:05:00",
+          "7109548208107292673"
+        ],
+        "5275623989521107702": [
+          474982375,
+          "2026-12-25T20:05:00",
+          "7435359045048076304"
+        ],
+        "-8179941818477559460": [
+          475099762,
+          "2026-12-24T13:05:00",
+          "7674120058863372304"
+        ],
+        "5726829391608368126": [
+          476276312,
+          "2026-12-26T20:05:00",
+          "7231616491421665282"
+        ],
+        "-2510265563870902353": [
+          471833035,
+          "2026-12-20T08:05:00",
+          "6817563038267213825"
+        ]
+      },
+      "newPosts": false
+    },
+    "next": "TikTok-Bestätigung prüfen. 9 künftig fremde Titel im Kalender, Ton und Rechte vor jeder eigenen Änderung klären. Kein Ersatzpost."
   }
 }
