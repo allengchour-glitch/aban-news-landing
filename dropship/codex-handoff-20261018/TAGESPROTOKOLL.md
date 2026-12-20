@@ -5521,3 +5521,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufwache | Seit 09.38.20 Uhr eng nachgelesen. | Bis 11.50 Uhr keine neue Bestellung. |
 
 [LUXESTYLE_R490_20261220_ADS]
+
+### 12.08 Uhr Zürich · R491 · Gadgets und Werbefilm
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG | Originalfotos, Varianten und Preise geprüft. Fehlende FR-Texte für [USB-Luftbefeuchter](https://luxestyle.ch/fr/products/ultraschall-luftbefeuchter-einzelstrahl-1d0447?variant=67879681884551) und [Kabelbox](https://luxestyle.ch/fr/products/kabel-organizer-im-rattan-stil-624500?variant=56099990765953) ergänzt. | 9 und 5 Felder live bestätigt. Alle acht DE/FR-Ziele geprüft, vier FR-Varianten auch mobil. CHF 22.90 und 23.90. Breite der Box widersprüchlich, DE unverändert. |
+| MERCHANT-CH | Drei französische Angebote des Luftbefeuchters mit Google und Shopify verglichen. Auswahl für Januar als PDF erstellt. | Gratis und Shopping CH zugelassen. Bei der Ads-Abfrage keiner Kampagne zugeordnet. Kabelbox FR offen. Ab 28.12. je URL vergleichen. |
+| Cascade | Drive und Shopify geprüft. Einen Schnitt mit vier Titeln, drei Anzeigenzielen, bestehenden Kanaltexten und Prüfhilfe als Paket zusammengestellt. | Zeitplan über 540 Frames geprüft. A, B, C, Rechte und Hörabnahme fehlen. Keine fertige MP4. |
+| Meta und TikTok | Kampagne und Anzeigengruppe bei Meta sowie TikTok-Zugriff und Aktivierungsvorschau geprüft. | Meta ohne Anzeige, Authentifizierung offen. TikTok-Livekosten und Endzeit unbekannt. Keine Schaltung oder Budgetänderung vorgenommen. |
+| Kaufwache | Ab 09.38.20 Uhr Zürich eng geprüft. | Bis 12.04.28 Uhr keine neue Bestellung im Prüfzeitraum. |
+
+[LUXESTYLE_R491_20261220_GADGETS]
