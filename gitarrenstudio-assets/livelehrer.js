@@ -23,7 +23,7 @@ window.Livelehrer=(()=>{
         <button type="button" class="liveSlow">½ Tempo</button>
         <button type="button" class="liveReps" aria-label="Vier Übungsrunden" aria-pressed="false">1×</button>
       </div>
-      <p class="liveHint">Erst zuhören, dann mit den Händen des Lehrers mitspielen. Das Mikrofon bleibt aus.</p>`;
+      <p class="liveHint">Erst zuhören, dann nachspielen. Mikrofon aus.</p>`;
     root.querySelector('.bc-panel').before(card);
     const $=sel=>card.querySelector(sel);
     const view=$('.liveView'),caption=$('.liveCaption b'),position=$('.liveCaption span'),sound=$('.liveSound');
@@ -43,7 +43,7 @@ window.Livelehrer=(()=>{
       rounds=rounds===1?4:1;
       reps.textContent=rounds+'×';
       reps.setAttribute('aria-pressed',String(rounds===4));
-      hint.textContent=rounds===4?'Vier Runden im Wechsel. Der Lehrer spielt vor, du antwortest.':help;
+      hint.textContent=rounds===4?'Vier Runden im Wechsel.':help;
     };
     function angle(cam){
       focus=cam;
@@ -92,7 +92,7 @@ window.Livelehrer=(()=>{
       if(button!==fast&&button!==slow)temporary={node:button,text:button.textContent};
       button.disabled=false;button.textContent='Stopp';
       caption.textContent='Hör zu';
-      hint.textContent=bpm+' BPM · Erst der Lehrer, dann du. Das Mikrofon bleibt aus.';
+      hint.textContent=bpm+' BPM · Der Lehrer beginnt.';
       root.scrollIntoView({block:'start',behavior:'instant'});
       Handbild.reset(part,bpm,steps);
       angle(focus);
@@ -123,7 +123,7 @@ window.Livelehrer=(()=>{
             if(id!==serial)return;
             stop();
             caption.textContent='Deine Runde';
-            hint.textContent='Bereit für den Timingcheck? Starte unten das Mikrofon oder wiederhole die Übung.';
+            hint.textContent='Nochmal spielen oder das Timing prüfen.';
           }
         }).catch(fail);
       }

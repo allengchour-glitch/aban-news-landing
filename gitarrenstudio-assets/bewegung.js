@@ -93,14 +93,25 @@ window.Handbild=(()=>{
       const custom=talking&&window.Unterricht?.clip(voice);
       const curves=voice>=141?window.Drumminglippen:voice>=133?window.Snaplippen:voice>=81?window.Perclippen:window.Lippen;
       const face=custom ? Lehrerlippen.pose(custom.lip,stamp) : talking&&curves ? curves.pose(voice,stamp) : {jaw:0,wide:0,round:0,closed:0};
-      const time=Math.max(0,elapsed);
+      // Der Einzähler beginnt vier Viertel vor dem Musikstart. Beide
+      // verwenden die Audiouhr, auch bei ausgelassenen Bildschirmbildern.
+      const count=!!(talking&&line&&elapsed<0);
+      const time=Math.max(0,count?4/p.speed+elapsed:elapsed);
+      const phrase=count?0:talking?voice:0;
+      // Bei den älteren Spuren ohne eigenen Akzent den Kopf an einer
+      // breiteren Silbenhüllkurve führen. Lippen bleiben bildgenau.
+      let stress=face.accent;
+      if(talking&&curves&&!custom&&stress==null){
+        const near=dt=>curves.pose(voice,Math.max(0,stamp+dt)).jaw||0;
+        stress=Math.min(1,.26*near(-.12)+.39*near(-.06)+.47*face.jaw+.39*near(.06)+.26*near(.12));
+      }
       const beat=line?time*p.speed:0;
       const moment=Math.exp(-Math.max(0,hit.since)*12);
       const accent=talking ? Math.min(1,face.jaw*.6+face.wide*.2) :
         line&&hit.before ? moment*(hit.before==='g' ? .22 : beat%1<.12 ? 1 : .52) : 0;
       const snapLesson=current.includes('X');
       const snap=snapLesson&&!talking&&Rechts.snap ? Rechts.snap(hit.before,hit.after,hit.since,hit.until,p.speed) : null;
-      scene.draw(view,right,left,{time,beat,snap,snapLesson,talk:talking,solo:!!line&&/[0-6]/.test(current),accent,...face});
+      scene.draw(view,right,left,{time,beat,phrase,stress,snap,snapLesson,talk:talking,solo:!!line&&/[0-6]/.test(current),accent,...face});
     }catch(e){disable();return}
     if(line||speech)raf=requestAnimationFrame(paint);
   }

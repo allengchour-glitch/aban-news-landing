@@ -408,6 +408,30 @@ function performer(model,hands){
    }
    const mesh=model(indices,colors,null,null,data.low?decode(data.low,Uint16Array):null), p=new Float32Array(xyz.length);
    const deltas=data.shapes.map(([ids,delta])=>[decode(ids,Uint16Array),Float32Array.from(decode(delta,Int16Array),x=>x/4096)]);
+   if(data===actorData.head){
+     // Zusätzliche lokale Bewegungen aus der neutralen Gesichtsgeometrie.
+     // Die Haut folgt den Mundwinkeln. Die Zahnreihe bleibt im Oberkiefer.
+     const shape=fn=>{
+       const ids=[],d=[];
+       for(let j=0;j<xyz.length;j+=3){
+         const change=fn(xyz[j],xyz[j+1],xyz[j+2],colors[j/3*4+3]);
+         if(change){ids.push(j/3);d.push(...change)}
+       }
+       deltas.push([new Uint16Array(ids),new Float32Array(d)]);
+     };
+     shape((x,y,z,m)=>{
+       if(m!==1||z<3||y>-.94||y< -6.45)return;
+       const lift=exp(-.23*(Math.abs(x)-4.58)**2-.39*(y+3.13)**2);
+       if(lift>.01)return [.036*x*lift,.25*lift,.135*lift];
+     });
+     const lips=(x,y,z,m)=>(m===4||m===5||m===10)&&y< -5.65&&z>4;
+     shape((x,y,z,m)=>lips(x,y,z,m)?[x*.055,.072*(y+6.73),.04]:null);
+     shape((x,y,z,m)=>{
+       if(!lips(x,y,z,m))return;
+       return [-.022*x,-.065*(y+6.77),.19+.016*x*x];
+     });
+     shape((x,y,z,m)=>lips(x,y,z,m)?[.026,.06*x,0]:null);
+   }
    mesh.morph=weights=>{
      p.set(xyz);
      for(let k=0;k<deltas.length;k++){
@@ -433,46 +457,61 @@ function performer(model,hands){
  function animate(options,right,left){
    const t=Number.isFinite(options.time)?options.time:0;
    const talk=!!options.talk,solo=!talk&&!!options.solo;
+   // Die Zeit kommt von der Tonspur. Augen und Kopf tragen eine langsamere
+   // Bewegung als der Mund. Ein Sprung in der Aufnahme ergibt dieselbe Pose.
+   const seed=(options.phrase||0)*.6741;
    const beat=Number.isFinite(options.beat)?options.beat:t*1.4;
    const phase=beat*tau;
    const accent=clamp(options.accent);
-   const strength=talk?.08:solo?1:.42;
-   const bob=strength*cos(phase-.41), sway=strength*sin(phase*.50-.61);
-   const breath=sin(t*1.51),lean=cos(t*1.18);
-   const down=talk?0:1;
-   const gesture=talk?accent:strength*.5;
-   const jaw=talk?clamp(options.jaw*1.17):0;
+   const stress=talk?clamp(options.stress??accent):0;
+   const strength=talk?0:solo?1:.54;
+   const drift=t+seed;
+   const pulse=(d,w)=>exp(-d*d/(w*w));
+   const breath=sin(1.63*t+seed*.31),lean=cos(t*1.18+.42*seed);
+   const groove=.82+.18*cos(phase*.25);
+   const bob=strength*groove*(.90*cos(phase-.44)+.10*cos(2*phase-.35));
+   const sway=strength*(.71*sin(phase*.25-.86)+.29*sin(phase*.5-.61));
+   const phrase=2.72+.32*sin(seed*.71);
+   const local=(t+phrase*.08)%phrase;
+   const lift=pulse(local-.57,.24), nod=pulse(local-.94,.19)-.62*pulse(local-.69,.19);
+   const gesture=talk?.35*stress+.65*lift:strength*.5;
    const wide=talk?clamp(options.wide):0;
    const round=talk?clamp(options.round):0;
    const close=talk?clamp(options.closed):0;
-   const smile=talk?clamp(.34+.58*wide+.094*breath-.15*round):.66+.14*sin(t*1.3);
-   // Zwei Phasen pro Lidschlag. Rasches Schließen, etwas längeres Öffnen.
-   let blink=.041+.032*cos(t*1.65);
-   for(const b of [1.86,5.37,8.62,8.90,13.14,17.32]){
-     const delta=t%19.73-b;
-     const d=delta/(delta>0?.073:.048);
-     if(Math.abs(d)<3.6)blink=max(blink,min(1,1.17*exp(-d*d)));
+   const jaw=talk?clamp(options.jaw*1.18)*(1-close*close):0;
+   const smile=talk?clamp(.30+.52*wide+.06*breath+.12*lift-.26*round-.13*close):.59+.17*sin(t*1.3)+.07*sway;
+   // Der Lidschluss ist schneller als das Öffnen. Ein sanftes Anheben der
+   // Wange beim Lächeln und ein gelegentlicher zweiter Lidschlag.
+   let blink=.026+.033*(1+sin(drift*1.58))+.06*smile;
+   for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
+     const d=t%21.4-b-.36*sin(seed*2.6+b);
+     if(Math.abs(d)<.36)blink=max(blink,min(1,1.22*pulse(d,d>0?.088:.052)));
    }
-   // Beim Solo wandert der Blick zwischen Schlag- und Greifhand.
-   const shift=solo?Math.tanh(2.7*sin(phase*.125-.1)):Math.tanh(2.4*sin(t*.93-.53));
-   const eyes=talk?-.27*sin(t*1.32)+.12*cos(t*2.26)+.073*Math.tanh(5*cos(t*3.1)):(solo?.78:.57)*shift;
-   const up=talk?.095*sin(t*.87):-.68+.15*cos(phase*.25);
-   const brow=gesture*.75+.095*breath-.12*blink;
-   const hair=.22*sin(t*2.17)+sway*.4+.28*bob+gesture*.2;
+   const shift=solo?Math.tanh(2.65*sin(phase*.125-.1)):Math.tanh(2.4*sin(t*.93-.53));
+   const watch=solo?0:pulse((beat%16)-15.,.67);
+   // Kurze Blickwechsel vor dem Drehen des Kopfes, dann Blickkontakt.
+   const glance=Math.tanh(7*sin(t*2.24+seed))*.093+.048*Math.tanh(9*sin(t*3.78-.3*seed));
+   const yaw=talk?3.24*sin(t*1.28+seed)-2.03*cos(t*2.16+.48*seed)+2.45*lift:
+     (shift*(solo?20:13)-1.86+1.72*breath)*(1-.80*watch);
+   const eyes=talk?glance-.049*yaw:(solo?.78:.56)*shift*(1-watch);
+   const up=talk?.08+.066*sin(drift*.87)+.095*nod:-.56+.14*cos(phase*.25)+.53*watch;
+   const brow=talk?.12+.44*stress+.41*lift-.18*blink:.065+.21*bob-.12*blink+.32*watch;
+   const hair=.22*sin(drift*2.17)+sway*.4+.29*bob+gesture*.16;
+   const teeth=clamp(jaw*7.5)*(1-.17*round)-jaw;
    face.morph([jaw,blink,max(0,eyes),smile,round,hair,jaw*round,max(0,-eyes),blink*smile,
-     brow+.26*sin(t*1.63),brow*.75+.20*cos(t*1.34),close,up*(1-blink),clamp(jaw*8)-jaw]);
-   legs.morph([strength*.46*(1-cos(phase))]);
-   const origin=[1.77*sway+.34*sin(t*1.25),75.32+.21*breath-.53*bob,2.1+.56*lean+.55*bob];
-   const jacket=rot(4.6+.70*breath+1.96*bob+.46*gesture,-3.8+1.36*lean+3.81*sway,1.21*sin(t*1.39)-3.44*sway,origin);
+     brow+.23*sin(drift*1.53),brow*.73+.17*cos(drift*1.27),close,up*(1-blink),teeth,
+     smile*.58+.29*wide+.23*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile]);
+   legs.morph([strength*.45*(1-cos(phase-.11))]);
+   const origin=[1.76*sway+.34*sin(drift*1.25),75.32+.22*breath-.57*bob,2.1+.56*lean+.55*bob+.43*gesture];
+   const jacket=rot(4.6+.73*breath+1.96*bob+.85*gesture,-3.8+1.36*lean+4.13*sway,1.19*sin(drift*1.39)-3.63*sway,origin);
    const neck=point(jacket,[0,34,1.62]);
-   const pitch=talk?3.+2.41*sin(2*t)+2.47*accent+.87*jaw:
-     19.4+3.8*lean+5.8*strength*cos(phase-.51)+2.15*accent;
-   const yaw=talk?3.0*sin(t*1.32)-2.22*cos(2.26*t):shift*(solo?21:14)-1.86+1.72*breath;
-   const roll=talk?2.6*lean+1.35*sin(t*2.71):2.12*breath-3.8*sway+1.48*accent;
+   const pitch=talk?2.+1.82*sin(1.95*t+.6*seed)+3.68*nod+.8*stress+.52*jaw:
+     19.4+3.4*lean+6.2*bob+1.31*accent-13.8*watch;
+   const roll=talk?2.45*lean+1.15*sin(t*2.68+seed)-1.46*lift:2.12*breath-4.1*sway+1.1*accent;
    const cranium=rot(pitch,yaw,roll,neck);
    cranium.set(point(cranium,[0,9.7,1.6]),12);
-   const bridge=[-18.+.52*origin[0],76.57-.47*bob+.22*breath,28.48+.31*sin(t*1.45)+.32*gesture];
-   const instrument=rot(-6.3-1.04*bob,-3.6+.63*sin(t*2.41)+2.49*sway,9.1-.91*sway+.74*lean+.26*accent,bridge);
+   const bridge=[-18.+.52*origin[0],76.57-.47*bob+.22*breath,28.48+.31*sin(drift*1.45)+.32*gesture];
+   const instrument=rot(-6.3-1.04*bob,-3.6+.63*sin(drift*2.41)+2.49*sway,9.1-.91*sway+.74*lean+.19*accent,bridge);
    // Hände und Instrument benutzen exakt denselben Transform. Der Unterarm
    // schließt die Kette erst am tatsächlichen, aus sechs Punkten gelesenen Gelenk.
    for(let side=0;side<2;side++){
@@ -762,8 +801,8 @@ function create(canvas){
      }
      if(full){
        const t=options.time||0;
-       span=talking?Math.max(66,47*aspect):solo?Math.max(149,118*aspect):Math.max(194,154*aspect);
-       centre=talking?[.18,112.5,8.]:solo?[6.,78.,13.]:[5.,63.85,16.];
+       span=talking?Math.max(52,38*aspect):solo?Math.max(149,118*aspect):Math.max(194,154*aspect);
+       centre=talking?[.18,116.55,8.]:solo?[6.,78.,13.]:[5.,63.85,16.];
        yaw=talking?.037*Math.sin(t*.61):solo?.101*Math.sin(.73*t):-.016;
        pitch=talking?.019:solo?.054+.012*Math.sin(t*.44):.026;
      }

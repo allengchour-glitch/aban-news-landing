@@ -361,8 +361,8 @@
       toggle.setAttribute('aria-pressed',String(enabled));
       if(!details.hidden)return;
       feedback.replaceChildren();
-      add('p',feedback,'Nach vier Schlägen bist du dran. Klopfe pro farbigem Feld einmal auf die Gitarre, auch für Akkorde. Punkte sind Pausen.');
-      add('p',feedback,enabled?'Nimm Kopfhörer, damit der Klick nicht als Schlag zählt.':'Folge den vier Zahlen auf dem Bildschirm.', 'bc-sub');
+      add('p',feedback,'Nach der Vier je Farbfeld einmal klopfen. Punkte sind Pausen.');
+      add('p',feedback,enabled?'Mit Kopfhörern zählt der Klick nicht mit.':'Folge den vier Zahlen auf dem Bildschirm.', 'bc-sub');
     }
     const teacher=coach?.mount(root,{pattern,steps,tempo:()=>bpm,signal,enabled:()=>enabled,
       pauseTake:()=>recording?.pause()});
@@ -436,9 +436,12 @@
       else if(stats.early>stats.late)tip='Du bist oft etwas voraus. Zähl leise mit und warte auf den nächsten Puls.';
       else if(stats.late>stats.early)tip='Bereite die Hand vor dem Schlag vor. Ein Bluetooth-Kopfhörer kann den Klick verzögern.';
       else if(stats.early)tip='Lass den Fuss gleichmässig mitwippen und probiere es 5 BPM langsamer.';
-      add('p',feedback,tip);
+      // Der Live-Lehrer spricht den Tipp. Zum Nachlesen bleibt er in der Auswertung.
+      const spoken=teacher&&$('.liveSound')?.getAttribute('aria-pressed')==='true'&&window.Unterricht?.clip(195);
+      if(!spoken)add('p',feedback,tip);
       teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,faster:nextBpm!==null});
       details.hidden=false;detail.replaceChildren();
+      if(spoken)add('p',detail,tip);
       add('p',detail,'✓ Im Takt bis ±'+Math.round(exact*1000)+' ms. Die Zeitwerte sind Schätzungen. Mikrofon und Kopfhörer können sie verschieben.','bc-sub');
       const events=result.map(x=>({...x,t:x.index*step}));
       for(const t of extra)events.push({t,kind:'extra'});
