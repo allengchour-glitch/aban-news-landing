@@ -1,6 +1,6 @@
-## Wache-Lauf 2026-12-19 09:42 UTC
+## Wache-Lauf 2026-12-20 20:24 UTC
 
-Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1808 · verdient: 1633 · klar falsch: 0 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 175
+Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1807 · verdient: 1632 · klar falsch: 0 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 175
 
 ### Klar falsch (erste 100)
 

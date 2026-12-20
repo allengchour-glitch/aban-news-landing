@@ -1,9 +1,9 @@
-# Netzstecker je Variante — Stand 2026-12-18
+# Netzstecker je Variante — Stand 2026-12-20
 
 Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). Klasse: aktive Produkte mit ≥ 2 Varianten, von denen mindestens eine einen fremden Stecker (US/UK/AU/CN/JP …) traegt.
 
-- Produkte in der Klasse: **88** · Urteile: {'ok-gesperrt': 87, 'reiseadapter-ausgenommen': 1}
-- in diesem Lauf gesperrt: **0** Varianten · gedraftet: **0** · Fehler: 0
+- Produkte in der Klasse: **89** · Urteile: {'ok-gesperrt': 87, 'sperren': 1, 'reiseadapter-ausgenommen': 1}
+- in diesem Lauf gesperrt: **1** Varianten · gedraftet: **0** · Fehler: 0
 - Varianten OHNE Steckerkennung werden nie angefasst (welche Version CJ schickt, ist nicht belegt).
 - Rueckweg je Produkt: `python3 automation/cj_stecker_pruefen.py --rueckweg <pid>` (Ledger `dropship/_cj_stecker_varianten.tsv`).
 
@@ -11,6 +11,7 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 |---|---|---|---|---|
 | `15447865491841` Xingrui Digital-Schnellladegerät Schwarz | ok-gesperrt | 1 | KR:1 | 0 |
 | `15447878762881` Babyphone mit HD-Kamera und App-Zugriff | ok-gesperrt | 1 | AU:1 | 0 |
+| `15496359838081` Olayks Mini-Bratpfanne für Zuhause | ok-gesperrt | 1 | CN:1 | 0 |
 | `15496405451137` Automatischer Lockenstab mit Keramik-Rollaufsatz | ok-gesperrt | 9 | UK:4,US:9 | 0 |
 | `15496530723201` TYME 3-in-1 Spray-Glätteisen & Lockenstab | ok-gesperrt | 1 | US:1 | 1 |
 | `15496614379905` Dual-Ladestation für PS5 Wireless Gamepads | ok-gesperrt | 0 | US:1 | 1 |
@@ -29,9 +30,9 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15506242601345` Elektrischer Lockenstab mit Rotation | ok-gesperrt | 3 | CN:3 | 0 |
 | `15508396736897` Bluetooth Beistelltisch mit Wireless Charging | ok-gesperrt | 3 | UK:3,US:3 | 0 |
 | `15509364998529` Kabelloser Lade-Bluetooth-Lautsprecher mit LED-Wec | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
-| `15517576495489` Elektrischer Essenswärmer und Reiskocher | ok-gesperrt | 8 | CN:8,UK:8,US:8 | 0 |
 | `15448930976129` 2-in-1 Haartrockner & Glätteisen | ok-gesperrt | 1 | US:1 | 0 |
 | `15448936743297` 7-Farben LED Lichttherapie Maske | ok-gesperrt | 1 | AU:1,CN:1 | 0 |
+| `15517576495489` Elektrischer Essenswärmer und Reiskocher | ok-gesperrt | 8 | CN:8,UK:8,US:8 | 0 |
 | `15522128757121` Smarter Schuhtrockner mit Desinfektion | ok-gesperrt | 2 | CN:2 | 0 |
 | `15522211561857` 3D Holographischer LED-Projektor | ok-gesperrt | 1 | CN:1,UK:1,US:1 | 0 |
 | `15523905241473` 6L Mini-Kühlschrank für Getränke | ok-gesperrt | 6 | AU:6,CN:6 | 9 |
@@ -95,5 +96,5 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15495190348161` Elektrischer Glättbürste mit LED-Display | ok-gesperrt | 1 | AU:1,US:1 | 1 |
 | `15495214072193` Dual-Port USB-C Schnellladeadapter 20W | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
 | `15495319388545` Haar-Volumen-Heizclip | ok-gesperrt | 2 | CN:2 | 0 |
-| `15496359838081` Olayks Mini-Bratpfanne für Zuhause | ok-gesperrt | 1 | CN:1 | 0 |
 | `15495321584001` Smart Travel Charger mit Schnellladefunktion | reiseadapter-ausgenommen | 2 | AU:2,UK:2,US:2 | 2 |
+| `16812148949383` Elektrischer Damenrasierer fuer den Koerper | sperren | 1 | UK:1 | 0 |

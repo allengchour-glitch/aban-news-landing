@@ -88,3 +88,7 @@ gid://shopify/Product/16801234452871	JRFTC601 · JRFTC602 · RQTC401	Nagellack-P
 gid://shopify/Product/16801466319239	JDBW2409016 · JDBW2409015 · JDBW2409014 · JDBW2409013	Armband mit Perlen-Schleife und Herzanhänger
 gid://shopify/Product/16800310722951	WOW002A · WOW002B	Make-up Geschenkbox mit 24 Produkten · 24 Stück
 gid://shopify/Product/16802877145479	JDB2308006 · JDB2308006S	Unregelmässiges Edelstahlarmband
+gid://shopify/Product/16815010644359	B01 · B02 · B03 · B04 · B05 · B06 · B07 · B08 · B09 · B10 · B11 · B12 · B13 · B14	Vegan 3D Volumen Mascara
+gid://shopify/Product/16815011332487	L08 · L07 · L02 · L04 · L06 · L03	Lippenstift-Set mit 8 Farben
+gid://shopify/Product/16815535128967	EM01 · EM02 · EM03 · EM04 · EM05 · EM06 · EM07 · EM08 · EM09 · EM10 · EM11 · EM12 · EM13 · EM14 · EM15 · EM16 · EM17 · EM23	Mattes Lippen-Glanz-Flüssig 2 g
+gid://shopify/Product/16815733604743	Penros672001 · Penros672003 · Penros672004 · Penros672005 · Penros672006 · Penros672007 · Penros672008 · Penros672009	Motorrad-Klemmbausteine Modell
