@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 504,
-  "updatedAt": "2026-12-20T19:53:57Z",
+  "revision": 505,
+  "updatedAt": "2026-12-20T22:32:29Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -95522,5 +95522,72 @@
       "status": "26/26 Tests. Alter ab-Preis auch bei neuer Filmdatei und UUID im Text erkannt. 4 Befunde am veröffentlichten Bandpost. Nur lokal, keine automatische Erkennung von Schrift in neuen Filmen."
     },
     "next": "Privatstatus von 7721464744389004583 nur mit Beleg bestätigen. Für die bestehenden deutschen Felder und Theme-Publikation Einzelentscheidung abwarten. Keine neue Freigabe für Ads, Santa oder Publisher."
+  },
+  "addendum505": {
+    "run": "R505",
+    "at": "2026-12-20T22:32:29Z",
+    "manual": true,
+    "scope": "Manuelle Übergabe an Claude. Kein weiterer Automationslauf.",
+    "handoff": {
+      "branch": "claude/luxestyle-status-tztnn1",
+      "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/df0fe93691fc0565d816377499fe5c74175c9d7a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r505-übergabe-an-claude",
+      "files": [
+        {
+          "path": "dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md",
+          "commit": "b9974892639029feeac0405fa4b03c08b6e935b9",
+          "sha": "8695ae8ee3108c6a3fad39c91236af5dadb7ee2f"
+        },
+        {
+          "path": "SHARED-MEMORY.md",
+          "commit": "defb9116c61e91f5e6cb46f2911eb61ad541066e",
+          "sha": "0d724908216b23ebb1903b6845a62af4616c0593"
+        },
+        {
+          "path": "CLAUDE.md",
+          "commit": "df0fe93691fc0565d816377499fe5c74175c9d7a",
+          "sha": "96cd7b97c0a1485bb448a9b21dba732df8149bb7"
+        }
+      ],
+      "readback": true,
+      "acknowledgement": "unbekannt"
+    },
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T19:43:39Z",
+      "windowComplete": true,
+      "firstMatch": null
+    },
+    "check": "Stand der Kaufwache aus R504 übernommen, keine neuen Bestelldaten.",
+    "VORLAUF": {
+      "checked": "2026-12-20T22:30:47Z",
+      "posts": [
+        {
+          "id": 471833859,
+          "uuid": "3759208075874683860",
+          "local": "2026-12-20T20:05:00",
+          "network": "tiktok",
+          "status": "PUBLISHED",
+          "url": "https://www.tiktok.com/@luxestyle.ch/video/7721464744389004583"
+        },
+        {
+          "id": 471834354,
+          "uuid": "-8749837773912915337",
+          "local": "2026-12-21T08:05:00",
+          "network": "tiktok",
+          "status": "PENDING",
+          "url": null
+        },
+        {
+          "id": 471877812,
+          "uuid": "8660584100097574250",
+          "local": "2026-12-20T21:15:00",
+          "network": "instagram",
+          "status": "PUBLISHED",
+          "url": "https://www.instagram.com/p/DhLvWoDjRXk/"
+        }
+      ],
+      "next": "Sichtbarkeit des Bands weiter offen. TikTok 471834354 vor Fälligkeit gesondert prüfen. Keine neue Stopp- oder Ads-Freigabe."
+    }
   }
 }
