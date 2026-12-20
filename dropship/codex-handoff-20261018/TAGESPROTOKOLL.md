@@ -5554,3 +5554,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Freigabe | Veröffentlichung des Themes «LuxeStyle – Startseite 21.11.2026» angefragt. | Vor Veröffentlichung alle fünf Dateien, Identität und Produktdaten erneut abgleichen. Dann öffentlich in DE und FR prüfen. |
 
 [LUXESTYLE_R493_20261220_STARTSEITE]
+
+### 13.50 Uhr Zürich · R494 · Freigabe Startseite
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Startseite | Nach dem ausdrücklichen Ja die vier Produkte, Shop, Marke, MAIN und die fünf Dateien erneut abgeglichen. Version 0d60edab um 13.49 Uhr veröffentlicht. | Shopify bestätigt die Publikation ohne Konflikt. 5/5 Live-Prüfsummen stimmen mit R493 überein. |
+| Kaufweg | [Deutsch](https://luxestyle.ch/) und [Französisch](https://luxestyle.ch/fr) öffentlich bei 390 und 1440 px geprüft. | Alle vier Produkte pro Ansicht mit Bild, Preis und erreichbarem Link. Alle acht Produktseiten mit korrekter Variante und aktivem Warenkorbknopf. Vier weitere Links für Geschenke und Kategorien erreichbar. Kein Testkauf. |
+
+[LUXESTYLE_R494_20261220_LIVE]
