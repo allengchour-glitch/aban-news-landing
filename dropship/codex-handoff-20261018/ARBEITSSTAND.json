@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 492,
-  "updatedAt": "2026-12-20T11:19:41Z",
+  "revision": 493,
+  "updatedAt": "2026-12-20T12:42:50Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93971,5 +93971,87 @@
       }
     ],
     "at": "2026-12-20T11:19:41Z"
+  },
+  "addendum493": {
+    "run": "R493",
+    "at": "2026-12-20T12:42:50Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "taskIds": [
+      "SHOP-APP",
+      "SEO-KAUFWEG",
+      "CH-LAGER"
+    ],
+    "theme": {
+      "name": "LuxeStyle – Startseite 21.11.2026",
+      "role": "MAIN",
+      "id": "gid://shopify/OnlineStoreTheme/214565814663",
+      "commit": "0d60edab2f9e8805b763faa1aeebfad83be741bd",
+      "awaitingPublish": [
+        "locales/de.json",
+        "locales/en.default.json",
+        "locales/fr.json",
+        "snippets/lxh-hero.liquid",
+        "templates/index.json"
+      ],
+      "public": false,
+      "pending": [],
+      "hashes": [
+        "6b4062ff47585d6269f800dfd914eed9  snippets/lxh-hero.liquid",
+        "55159be2d700d5b27518f9bfbd51b196  templates/index.json",
+        "0a0b701660ff02bafbc8f4efa1bfe5cf  locales/de.json",
+        "ea17f407573850f7bb297fd7155c617c  locales/en.default.json",
+        "9594c9d296bf9011c9f20fe073836a82  locales/fr.json"
+      ],
+      "liveBeforeAndAfter": {
+        "snippets/lxh-hero.liquid": "c796183dea95537f41386d56d0727a5f",
+        "templates/index.json": "ecdbccd045bc1bbfd59c0fe52dbe9048",
+        "locales/de.json": "8c56a6651bdd8ebc4b6dbb002ff08a7b",
+        "locales/en.default.json": "457ab0a7c382d53a4df06b7b4e01760a",
+        "locales/fr.json": "a65202ef86b0f2d49a501cd3c3ab8d10"
+      },
+      "qa": "Shopify-Vorschau DE und FR bei 1440 und 390 px. Button auf 390 × 600 oberhalb des Cookie-Hinweises, acht Variantenlinks öffentlich geprüft. Keine Theme-Freigabe.",
+      "selection": [
+        {
+          "product": "16638319788423",
+          "variant": "67679802950023",
+          "priceCHF": "30.90",
+          "handle": "led-tulpen-planet-nachtlicht-fur-tisch-618400"
+        },
+        {
+          "product": "15497447080321",
+          "variant": "67879681884551",
+          "priceCHF": "22.90",
+          "handle": "ultraschall-luftbefeuchter-einzelstrahl-1d0447"
+        },
+        {
+          "product": "15431606829441",
+          "variant": "67870931517831",
+          "priceCHF": "26.90",
+          "handle": "creolen-ohrhanger-cascade-mit-tropfen-gold"
+        },
+        {
+          "product": "15469994803585",
+          "variant": "55970812821889",
+          "priceCHF": "38.90",
+          "handle": "samt-handtasche-gold-fgack1406281"
+        }
+      ],
+      "next": "Freigabe für genau dieses Theme abwarten. Vor Veröffentlichung Live-Stand, offene Dateien, Produkte und Identität neu prüfen. Anschliessend DE und FR öffentlich gegenlesen."
+    },
+    "shop": {
+      "publication": "301971014017",
+      "collection": "757753840007",
+      "sourceId": "66104951175",
+      "added": [
+        "15431606829441",
+        "15469994803585"
+      ],
+      "before": 3,
+      "after": 5,
+      "confirmed": "Shopify und Shop.com DE/FR, native App offen."
+    }
   }
 }
