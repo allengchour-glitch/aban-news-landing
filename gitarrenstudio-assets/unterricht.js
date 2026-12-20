@@ -1,0 +1,183 @@
+/* Die Audiodateien kommen aus der Seite oder aus einem lokalen Sprachpaket.
+   Kein API-Schlüssel und keine Sprachanfrage im Browser. */
+/*ELEVENLABS_OFFLINE*/
+window.Unterricht=(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  let clips=null, selection=0;
+  function validate(data){
+    const rows=data?.clips;
+    if(data?.version!=='3plus1-1'||!rows||typeof rows!=='object'||Array.isArray(rows))return null;
+    const safe=Object.create(null);
+    let bytes=0;
+    for(const [id,c] of Object.entries(rows)){
+      if(!/^(0|[1-9][0-9]{0,2})$/.test(id)||Number(id)>161||typeof c?.audio!=='string'||typeof c?.lip!=='string')return null;
+      if(c.audio.length>1500000||c.lip.length>30000||c.audio.length<200||c.lip.length<12)return null;
+      bytes+=c.audio.length+c.lip.length;
+      if(bytes>48*1024*1024)return null;
+      if(![c.audio,c.lip].every(s=>s.length%4===0&&/^[a-zA-Z0-9+/]+={0,2}$/.test(s)))return null;
+      const head=atob(c.audio.slice(0,8));
+      if(!(head.startsWith('ID3')||head.charCodeAt(0)===255&&(head.charCodeAt(1)&224)===224))return null;
+      if(atob(c.lip).length%4)return null;
+      safe[id]={audio:c.audio,lip:c.lip};
+    }
+    for(let id=141;id<=161;id++)if(!safe[id])return null;
+    return safe;
+  }
+  const bundled=validate(window.StudioStimme);
+  clips=bundled;
+  const clip=id=>clips?.[id]||window.Stundenstimme?.[id];
+  const description=()=>!clips?'Standardstimme · Piper':
+    clips[0]?'ElevenLabs · Gitarren- und Percussionkurs':'ElevenLabs · 3+1 und Einzähler';
+  function refresh(){
+    $('selectVoice').textContent=clips?'ElevenLabs':'Stimme';
+    $('selectVoice').title=description();
+  }
+  function voices(container){
+    ++selection;
+    container.innerHTML='<p id="voiceName"></p><p>Mit dem Windows-Starter kannst du die Stunde „Drei Kicks, eine Snare“ und die Einzähler als ElevenLabs-Sprachpaket erzeugen. Alternativ gibt es ein Paket für alle Lektionen.</p>'+
+      '<input type="file" hidden id="voiceFile" accept=".json,application/json"><div class="voiceBtns"><button class="prime" id="chooseVoice">ElevenLabs.json öffnen</button><button id="resetVoice">Standardstimme</button></div>'+
+      '<p id="importInfo" role="status"></p><p class="help">Nur die fertige Sprachdatei auswählen. Sie bleibt bis zum Neuladen lokal im Browser. Keine Schlüssel oder Zugangsdaten eingeben.</p>';
+    const name=$('voiceName'),status=$('importInfo'),reset=$('resetVoice'),file=$('voiceFile');
+    function update(){
+      name.textContent=description();
+      reset.hidden=!clips;
+      refresh();
+    }
+    update();
+    reset.onclick=()=>{
+      ++selection;clips=null;Sound.clearVoices();update();status.textContent='Standardstimme aktiv.';
+    };
+    $('chooseVoice').onclick=()=>file.click();
+    file.onchange=async()=>{
+      const f=file.files[0];if(!f)return;
+      const id=++selection;
+      file.value='';
+      status.textContent='Prüfe Sprachpaket …';
+      try{
+        if(f.size>50*1024*1024)throw Error();
+        const pack=validate(JSON.parse(await f.text()));
+        if(!pack)throw Error();
+        // Fremde Dateien vor dem Wechsel auch durch den Audiodecoder prüfen.
+        const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+        const ctx=new Offline(1,1,22050);
+        for(const [key,c] of Object.entries(pack)){
+          if(id!==selection||!container.contains(status)||!$('pop').open)return;
+          const data=Uint8Array.from(atob(c.audio),x=>x.charCodeAt(0));
+          const decoded=await ctx.decodeAudioData(data.buffer);
+          if(!(decoded.duration>.05&&decoded.duration<=60)||
+             Math.abs(atob(c.lip).length/200-decoded.duration)>.4)throw Error();
+          if(+key>=154&&+key<=157&&decoded.duration>4)throw Error();
+        }
+        if(id!==selection||!container.contains(status)||!$('pop').open)return;
+        clips=pack;Sound.clearVoices();update();
+        status.textContent='Geladen. Die Stimme ist für diese Sitzung aktiv.';
+      }catch(_){if(id===selection)status.textContent='Bitte wähle eine gültige ElevenLabs.json aus dem Gitarrenstudio.'}
+    };
+  }
+
+  // Die 3+1-Stunde zerlegt den Groove in einzelne Bewegungen. In den anderen
+  // Lektionen übst du das gewählte Raster zuerst mit und danach ohne Vorlage.
+  function plan(l,pattern,voice,tip,tipText){
+    if(l.slug==='drumming')return window.Stundenplan;
+    const intro={clip:voice,text:l.speech,pattern,play:1,repeat:0};
+    const listen=tipText?{clip:tip,text:tipText}:{clip:159,text:'Hör zuerst zu. Achte darauf, wie die Hand nach jedem Schlag zurückfedert.'};
+    return [intro,{...listen,pattern,play:1,repeat:0},
+      {clip:160,text:'Jetzt spielen wir zusammen. Danach spielst du allein weiter.',pattern,play:1,repeat:2},
+      {clip:161,text:'Noch einmal aus dem Kopf. Lass dir Zeit und bleib im Takt.',pattern,play:0,repeat:2}];
+  }
+
+  let index=0, running=false, generation=0, config;
+  const stage=document.querySelector('.stage'), box=$('lessonBox'),bar=$('teachBar');
+  function cancel(reset=false){
+    ++generation;running=false;
+    if(reset)index=0;
+    box.hidden=true;
+    stage.classList.remove('teaching');
+    $('teach').setAttribute('aria-pressed','false');
+    $('teach').lastElementChild.textContent=index?'Weiter ab Teil '+(index+1):'Unterricht starten';
+  }
+  function grid(sequence,steps){
+    const bars=[],fields=[];
+    for(let i=0;i<sequence.length;i++){
+      if(i%steps===0){
+        const row=document.createElement('div');
+        row.className='bar';row.style.setProperty('--slots',steps);bars.push(row);
+      }
+      const k=sequence[i],part=i%(steps/4),count=part?(steps===16?['','e','&','a']:steps===12?['','tri','o']:['','&'])[part]:1+Math.floor(i/steps*4)%4;
+      const cell=document.createElement('div'),number=document.createElement('span'),note=document.createElement('b');
+      cell.className='cell';cell.dataset.note=k;
+      number.textContent=count;note.textContent=config.sign(k);
+      cell.append(number,note);fields.push(cell);bars.at(-1).append(cell);
+    }
+    bar.replaceChildren(...bars);
+    bar.classList.toggle('compact',steps===16);
+    return fields;
+  }
+  function block(n){
+    if(!running)return;
+    const id=++generation;
+    Sound.stop();Handbild.stop();
+    index=n;
+    const {parts,bpm,steps,light,end,fail}=config;
+    const row=parts[index], valid=()=>id===generation&&running;
+    const error=()=>{if(valid())fail()};
+    const phase=$('phase'), sentence=$('sentence');
+    $('prevPart').disabled=index===0;$('nextPart').disabled=index===parts.length-1;
+    $('chapterPos').textContent='Teil '+(index+1)+' / '+parts.length;
+    $('teachTrack').firstElementChild.style.width=100*(index+1)/parts.length+'%';
+    phase.textContent='Erklärung';
+    sentence.hidden=false;sentence.textContent=row.text;
+    bar.hidden=true;
+    const advance=()=>{
+      if(!valid())return;
+      if(index+1<parts.length)block(index+1);
+      else{index=0;end()}
+    };
+    function showBeat(){
+      if(!valid())return;
+      if(!row.play&&!row.repeat){advance();return}
+      Handbild.stop();
+      const sequence=row.pattern.repeat(row.play)+'.'.repeat(row.pattern.length*row.repeat);
+      const fields=grid(row.pattern,steps);
+      Handbild.prepare(true);
+      sentence.textContent=row.repeat?'Spiele die farbigen Felder. Bei einem Punkt lässt du Platz.':'Hör auf den Klang und beobachte die Bewegung.';
+      bar.hidden=false;
+      const lit=i=>fields.forEach((el,j)=>el.classList.toggle('on',j===i));
+      // Der Puls bleibt in den Antworttakten als Orientierung hörbar.
+      Sound.start({pattern:sequence,bpm,steps,metronome:true,countIn:true,
+        onReady(t){if(valid())Handbild.run(sequence,bpm,t,1)},
+        onStep(i){
+          if(!valid())return;
+          if(i<0){phase.textContent='Einzählen · '+(5+i)+' / 4';return}
+          if(i===0&&row.play)Handbild.prepare(false,config.close,true);
+          const turn=Math.floor(i/row.pattern.length),pos=i%row.pattern.length;
+          const teacher=turn<row.play;
+          if(!pos){
+            phase.textContent=teacher?'Hör zu · '+(turn+1)+' / '+row.play:'Jetzt du · '+(turn-row.play+1)+' / '+row.repeat;
+            sentence.textContent=teacher?(row.repeat?'Spiel mit. Gleich übernimmst du allein.':'Achte auf die Bewegung und den Klang.'):'Du spielst allein. Der Klick hilft dir, das Tempo zu halten.';
+          }
+          lit(pos);
+          if(teacher&&row.pattern[pos]!=='.')light(row.pattern[pos]);
+        },
+        onDone:advance
+      }).catch(error);
+    }
+    Handbild.prepare(true);
+    Sound.voice(row.clip,showBeat,Handbild.speak).catch(error);
+  }
+  function start(options){
+    config=options;running=true;
+    if(index>=options.parts.length)index=0;
+    $('teach').setAttribute('aria-pressed','true');
+    $('teach').lastElementChild.textContent='Unterricht stoppen';
+    box.hidden=false;stage.classList.add('teaching');
+    block(index);
+    if(matchMedia('(max-width:950px)').matches)stage.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  $('prevPart').onclick=()=>{if(index>0)block(index-1)};
+  $('nextPart').onclick=()=>{if(index+1<config.parts.length)block(index+1)};
+  $('againPart').onclick=()=>block(index);
+  refresh();
+  return {start,plan,clip,cancel,voices};
+})();

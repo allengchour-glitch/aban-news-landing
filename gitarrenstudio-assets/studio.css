@@ -427,3 +427,36 @@ body:has(dialog[open]){overflow:hidden}
 .mixSettings input{display:block;width:100%;padding:7px;margin-top:4px;border-radius:7px;border:1px solid var(--line);font:inherit;font-size:16px;background:var(--soft)}
 @media(max-width:480px){#drumming{padding:11px}.songLinks{gap:0}.songButtons button{flex:auto}#snapLevels button{padding:0 3px}}
 .songLinks svg{width:12px;height:12px;vertical-align:middle}
+/* Geführter Unterricht */
+#unterricht{padding:10px 24px;background:#1c2823;border-bottom:1px solid var(--line)}
+.teacherRow,.voiceBtns{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#teach{background:#2e4237;color:var(--green);padding:0 15px}
+#teach[aria-pressed=true]{background:var(--green);color:var(--ink)}
+#teach svg{height:19px;width:19px}
+#selectVoice{color:#c2d5cb;padding:0 4px}
+#lessonBox{padding:14px 0 5px}
+#phase{color:var(--tap);line-height:1.4}
+#chapterPos{font-size:13px;color:#c5d2ca}
+#teachTrack{margin:9px 0 12px;border-radius:4px;height:4px;background:#36443d;overflow:hidden}
+#teachTrack div{height:100%;background:var(--tap)}
+#sentence{font-size:16px;line-height:1.53;text-wrap:pretty}
+#teachBar{display:flex;gap:16px;margin:15px 0 23px;flex-direction:column}
+#teachNav{margin-top:13px}
+#teachNav button,.voiceBtns button:not(.prime){background:#31443b;padding:0 13px}
+#teachNav button:disabled{opacity:.5}
+.voiceBtns{margin:16px 0;justify-content:flex-start}
+#voiceName{color:var(--green);font-weight:800}
+.teaching .sheet,.teaching .controls,.teaching .spot{display:none}
+@media(max-width:660px){
+ #unterricht{padding:8px 13px}
+ #teach,#selectVoice{font-size:13px}
+ #teachNav{gap:5px}
+ #teachNav button{font-size:12px;padding:0 9px;flex:1}
+ #sentence{font-size:14px}
+ #teachBar.compact .cell b{font-size:11px}
+}
+@media(max-width:375px){
+ #teach{padding:0 9px;gap:6px}
+ #teachNav button{padding:0 5px}
+ #selectVoice{font-size:12px}
+}

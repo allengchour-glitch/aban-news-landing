@@ -77,18 +77,30 @@ window.Handbild=(()=>{
     if(hit.until<.008&&hit.after)hit=locate(t+hit.until+.0000001,items);
     if(hit.since<.009)hit.since=0;
     try{
-      const right=speech?Rechts.pose(null,null,10,10,1):Rechts.pose(hit.before,hit.after,hit.since,hit.until,p.speed);
+      // Auch beim Einzählen dem tatsächlich gespielten Ausschnitt folgen.
+      let voice=speech?.id, stamp=elapsed;
+      if(line?.numbers&&elapsed<0){
+        const phase=4+elapsed*p.speed;
+        const word=line.numbers[Math.floor(phase)];
+        if(word){
+          voice=word.id;
+          stamp=word.offset+(phase%1)*word.rate/p.speed;
+        }
+      }
+      const talking=voice!==undefined;
+      const right=talking?Rechts.pose(null,null,10,10,1):Rechts.pose(hit.before,hit.after,hit.since,hit.until,p.speed);
       const left=Links.pose(hit.from,hit.to,hit.mix);
-      const curves=speech?.id>=141?window.Drumminglippen:speech?.id>=133?window.Snaplippen:speech?.id>=81?window.Perclippen:window.Lippen;
-      const face=speech&&curves ? curves.pose(speech.id,elapsed) : {jaw:0,wide:0,round:0,closed:0};
+      const custom=talking&&window.Unterricht?.clip(voice);
+      const curves=voice>=141?window.Drumminglippen:voice>=133?window.Snaplippen:voice>=81?window.Perclippen:window.Lippen;
+      const face=custom ? Lehrerlippen.pose(custom.lip,stamp) : talking&&curves ? curves.pose(voice,stamp) : {jaw:0,wide:0,round:0,closed:0};
       const time=Math.max(0,elapsed);
       const beat=line?time*p.speed:0;
       const moment=Math.exp(-Math.max(0,hit.since)*12);
-      const accent=speech ? Math.min(1,face.jaw*.6+face.wide*.2) :
+      const accent=talking ? Math.min(1,face.jaw*.6+face.wide*.2) :
         line&&hit.before ? moment*(hit.before==='g' ? .22 : beat%1<.12 ? 1 : .52) : 0;
       const snapLesson=current.includes('X');
-      const snap=snapLesson&&!speech&&Rechts.snap ? Rechts.snap(hit.before,hit.after,hit.since,hit.until,p.speed) : null;
-      scene.draw(view,right,left,{time,beat,snap,snapLesson,talk:!!speech,solo:!!line&&/[0-6]/.test(current),accent,...face});
+      const snap=snapLesson&&!talking&&Rechts.snap ? Rechts.snap(hit.before,hit.after,hit.since,hit.until,p.speed) : null;
+      scene.draw(view,right,left,{time,beat,snap,snapLesson,talk:talking,solo:!!line&&/[0-6]/.test(current),accent,...face});
     }catch(e){disable();return}
     if(line||speech)raf=requestAnimationFrame(paint);
   }
@@ -103,7 +115,7 @@ window.Handbild=(()=>{
   }
   function run(pattern,bpm,clock,repeat){
     const {start,interval}=clock;
-    line={start,speed:bpm/60,items:data(pattern,interval,repeat),
+    line={start,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat),
       first:data(pattern,interval,2),period:interval*pattern.length,loop:repeat===Infinity};
     speech=null;
     if(view==='bild'&&!forced&&window.Nah)show('lehrer');
