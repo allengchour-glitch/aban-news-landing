@@ -1,0 +1,17 @@
+{
+  "hinweis": "Probe-Aufnahmen für «Daniel lebendiger». Text A ist der heutige Wortlaut, Text B die lebendigere Fassung. Im Sprechtext steht ß, damit die Stimme «Fuß» lang spricht; auf der Seite bleibt ss.",
+  "saetze": [
+    {"id": "einstieg",
+     "alt": "Spiel drei tiefe Kicks und auf vier die helle Snare. Im zweiten Takt zählst du die Drei nur im Kopf.",
+     "neu": "Los geht's! Drei tiefe Kicks, bumm, bumm, bumm, und auf vier die helle Snare. Im zweiten Takt wird es spannend: Die Drei zählst du nur im Kopf.",
+     "regie": "[fröhlich] Los geht's! Drei tiefe Kicks, bumm, bumm, bumm, und auf vier die helle Snare. [neugierig] Im zweiten Takt wird es spannend: Die Drei zählst du nur im Kopf."},
+    {"id": "tipp",
+     "alt": "Wippe auf drei mit dem Fuß weiter. Die Finger warten bis zur Vier.",
+     "neu": "Kleiner Trick: Wippe auf drei einfach mit dem Fuß weiter. Deine Finger warten ganz entspannt bis zur Vier.",
+     "regie": "[warm] Kleiner Trick: Wippe auf drei einfach mit dem Fuß weiter. [ruhig] Deine Finger warten ganz entspannt bis zur Vier."},
+    {"id": "lob",
+     "alt": "Gut gemacht. Das war im Takt. Spiel es noch einmal.",
+     "neu": "Ja, genau so! Das war sauber auf den Punkt. Gleich noch einmal, und diesmal ein kleines bisschen lockerer im Handgelenk.",
+     "regie": "[begeistert] Ja, genau so! Das war sauber auf den Punkt. [lacht leise] Gleich noch einmal, und diesmal ein kleines bisschen lockerer im Handgelenk."}
+  ]
+}
