@@ -1,5 +1,38 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Gitarrenstudio mit Daniel
+
+QUELLE [Änderung #3461](https://github.com/allengchour-glitch/aban-news-landing/pull/3461),
+Stand `099b95d7e` vom 20.12.2026. Ergänzung zum Lesestand bis #3460 in
+`CLAUDE.md`. Der [Hauptseitenlauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50676074698)
+war erfolgreich. GEMESSEN stimmen alle 16 geänderten Dateien für Skripte,
+Stil und Übungsheft auf Abannews mit dem veröffentlichten Stand überein.
+
+GEMESSEN bietet `gitarrenstudio.html` vier Kurse mit 115 Lektionen.
+Im Verzeichnis `gitarrenstudio-assets/` stehen 40 in `kurs.js`, 31 in
+`percussion.js`, 8 in `meister.js` und 36 in `reise.js`. Die
+[Übungsreise](https://abannews.com/gitarrenstudio#reise-1) beginnt mit
+drei Kicks und der Snare auf vier. Im zweiten Takt bleibt die Drei frei.
+[Übungsheft](../gitarrenstudio-assets/Uebungsreise.pdf) und
+[Songübung](https://abannews.com/gitarrenstudio-song) sind separat verfügbar.
+
+- `studio.js` steuert Kurswechsel und lokales Speichern. Der Schlüssel
+  `aban.uebungsreise.v1` enthält Fortschritt, Tempo und Hörtestergebnisse.
+- `reisehilfe.js` lädt die sechs Gruppen aus `reise1.js` bis `reise6.js`
+  bei Bedarf. GEMESSEN gibt es 72 Ansagen mit Lippenbewegungen. Die frühere
+  Messung zur Ladegrösse vor weiteren Optimierungen wiederholen.
+- `unterricht.js` und `notenband.js` wechseln beim Vorspielen die Notenzeile
+  im Takt. `toncheck.js` prüft bei den Übungen 25 bis 36 einzelne Töne.
+  Die Songseite nutzt ebenfalls `gitarrenstudio-kurs/sprachbefehl.js`.
+
+GEMESSEN in Chromium liefen Kurswechsel, Wiederholen, Pausieren, Hörfragen
+und erneutes Laden mit gespeichertem Fortschritt. Mikrofontöne und Befehle
+waren simuliert. Als Nächstes auf einem echten Handy mit Kopfhörern testen.
+In [Übung 25](https://abannews.com/gitarrenstudio#reise-25) im Toncheck H,
+C, E spielen und absichtlich einen falschen Ton einfügen. Danach die
+Sprachsteuerung aktivieren, «Unterricht», «Pause», «Weiter» und «Mikro aus»
+prüfen. Die Spracherkennung kann Ton an den Dienst des Browsers senden.
+
 ## Stripe-Rückkehr vor Linkwechsel prüfen · 20.12.2026 abends
 
 QUELLE Main 8a12b88ec und Übergabe R502. GEMESSEN stimmen 32 deutsche und
