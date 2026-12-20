@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 08:33 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 08:51 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **4'229**
-- Optionen mit englischen Werten (Kandidaten): 202
+- Produkte gesehen: **5'429**
+- Optionen mit englischen Werten (Kandidaten): 249
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 443
+- Werte mit unbekanntem Wort (unverändert): 528
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 7
+- übersprungen «kleidungsstueck-im-wert»: 8
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -128,5 +128,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`european` 26, `code` 24, `⟨satzbau:adjektiv-vor-nomen⟩` 13, `tea` 12, `hat` 11, `dark` 10, `insert` 10, `color` 9, `01schwarz` 8, `01braun` 8, `degrees` 8, `rope` 8, `braunes` 7, `hot` 7, `soft` 6, `diamond` 6, `fur` 6, `waist` 6, `background` 5, `two` 5, `cover` 5, `knopf` 5, `milk` 5, `cherry` 5, `one` 5, `blossom` 5, `skin` 4, `cap` 4, `silbernes` 4, `oat` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `three` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `layer` 3, `mokka` 3, `foot` 3, `covering` 3, `⟨satzbau:material-vor-farbe⟩` 3, `size` 3, `raw` 3, `lotus` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `smoke` 3, `brushed` 3, `×` 3, `roman` 3
+`european` 26, `code` 24, `⟨satzbau:adjektiv-vor-nomen⟩` 14, `tea` 14, `one` 13, `hat` 11, `dark` 10, `insert` 10, `color` 9, `01schwarz` 8, `01braun` 8, `degrees` 8, `rope` 8, `two` 7, `fur` 7, `braunes` 7, `hot` 7, `blossom` 7, `soft` 6, `diamond` 6, `cherry` 6, `handle` 6, `waist` 6, `stone` 6, `washed` 6, `elegant` 5, `background` 5, `cover` 5, `knopf` 5, `milk` 5, `meter` 5, `skin` 4, `cap` 4, `silbernes` 4, `raw` 4, `powder` 4, `oat` 4, `lotus` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `three` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `otg` 4, `layer` 3, `mokka` 3, `foot` 3, `covering` 3, `⟨satzbau:material-vor-farbe⟩` 3, `size` 3
 
