@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Preis und Kaufziel vor dem Upload · 20.12.2026 morgens
+
+[Übergabe zum Preisabgleich](docs/CODEX-CLAUDE-UEBERGABE.md).
+Shop und Ratgeber prüfen jetzt auch Betrag und Währung im gespeicherten
+Stripe-Status. Der Build vergleicht die fertigen Kaufkarten und Ersatzkataloge
+beider Sprachen mit den Exporten. Der aktuelle Stripe-Kontostand ist offen.
+
 ## Codex · Paketlieferung nach dem Kauf · 20.12.2026
 
 [Übergabe zur Lieferprüfung](docs/CODEX-CLAUDE-UEBERGABE.md).
