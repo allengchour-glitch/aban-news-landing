@@ -7,7 +7,8 @@ window.SprachBefehl = (() => {
   const commands = new Map();
   for (const [id, phrases] of Object.entries({
     pause: ['pause'],
-    resume: ['weiter', 'fortsetzen', 'unterricht', 'unterricht starten', 'los'],
+    resume: ['weiter', 'fortsetzen', 'los'],
+    lesson: ['unterricht', 'unterricht starten'],
     repeat: ['nochmal', 'noch mal', 'noch einmal', 'wiederholen'],
     slower: ['langsamer'],
     faster: ['schneller'],
@@ -21,6 +22,7 @@ window.SprachBefehl = (() => {
     pitch: ['toncheck', 'ton check'],
     monitor: ['mithören', 'mit hören', 'mithören an'],
     quiet: ['mithören aus', 'mit hören aus'],
+    coach: ['training','mein training','training starten','nächste runde','übungsrunde'],
     drum: ['drumming', 'drumming starten', 'drumming üben', 'trommeln', 'drums', 'kick kick kick snare', 'schlagzeug'],
     click: ['nur klick', 'nur click', 'nur metronom'],
     beat: ['mit beat', 'beat an', 'mit schlagzeug'],
