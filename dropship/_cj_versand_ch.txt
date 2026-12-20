@@ -3579,3 +3579,6 @@ gid://shopify/Product/16818533958023	ok	Grosse Crossbody-Handtasche aus PU mit M
 gid://shopify/Product/16818467668359	ok	Weibliches Anti-magnetisches Vintage-Portemonnaie
 gid://shopify/Product/16817756438919	ok	Schuhregal aus Metall für den Eingangsbereich
 gid://shopify/Product/16817757159815	nicht-versendbar	Motorrad-Topcase aus Aluminiumlegierung mit 45 l
+gid://shopify/Product/16818548146567	ok	Teeset aus Keramik mit Golddekor
+gid://shopify/Product/16818548769159	ok	Projektor P50 H723 mit Android 14
+gid://shopify/Product/16818643927431	nicht-versendbar	Brutapparat fuer Huehnereier
