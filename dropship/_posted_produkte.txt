@@ -1430,3 +1430,5 @@ name:schutzhaubefurkinder
 pid:15483934081409
 slug:schutzhaube-fur-kinder-71880d
 slug:armelloses-tailliertes-mini-kleid-mit-paillett
+pid:16819327893895
+slug:matte-keramikvase-mit-farbglasur-93ed54

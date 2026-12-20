@@ -139,3 +139,4 @@
 2026-12-20T14:56:27.201Z	wild-schultertasche-crossbody-a850ee	Leder & Accessoires	metricool:477090941	neu-eingetroffen	bild=roh
 2026-12-20T16:13:38.301Z	beheizbarer-futternapf-aus-edelstahl-fur-tiere-710784	Geschenkideen Schweiz	metricool:477177718	neu-eingetroffen	bild=roh
 2026-12-20T18:44:42.045Z	fleecegefuttertes-kariertes-langarmhemd-fur-he-602400	Herrenmode Schweiz	metricool:477349571	neu-eingetroffen	bild=roh
+2026-12-20T20:51:44.680Z	matte-keramikvase-mit-farbglasur-93ed54	Wohnen & Deko	metricool:477494764	neu-eingetroffen	bild=roh
