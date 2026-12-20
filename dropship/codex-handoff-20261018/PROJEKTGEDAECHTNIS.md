@@ -1,3 +1,7 @@
+# R480 · 20.12.2026 · Verkaufsnachtrag am Morgen
+
+SEO-KAUFWEG. Decke und Kissenbezug FR ergänzt. Alle 19 Ergänzungen in Shopify bestätigt, beide Kaufwege öffentlich geprüft. Material im Google-Feld unverändert deutsch. DE-Mailentwurf nur zur Prüfung. Klaviyo verlangt Neuanmeldung. Keine Ansprache oder Ads-Änderung. Offene Punkte R479 bleiben bestehen. Keine reguläre Tagesauswertung. [Tagesprotokoll](TAGESPROTOKOLL.md#0741-uhr-zürich--r480--manueller-verkaufsnachtrag)
+
 # R479 · 20.12.2026 · [Verkaufsprüfung](https://github.com/allengchour-glitch/aban-news-landing/blob/7655f5ba082710ced9297964ffbfa9458b2db454/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md)
 
 Manueller Nachtrag. ActiveBand und Berner Sennenhund auf FR ergänzt. 14 direkte Links und acht mobile Auswahlwechsel bestätigt. Beide FR-Angebote in Merchant CH mit neuem Text zugelassen. 22 Sitzungen auf fünf ausgegebenen Einstiegspfaden ohne Warenkorbzugang, sechster Pfad unbekannt. Deutsche Beschreibung und SEO beim ActiveBand warten auf angefragte Bestätigung. Sperrtag bleibt. Keine neue Kostenfreigabe. Vergleich frühestens 28.12. R478 bleibt massgebend für die übrigen Aufgaben.
