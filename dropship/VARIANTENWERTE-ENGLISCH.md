@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 10:51 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 10:54 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **23'408**
-- Optionen mit englischen Werten (Kandidaten): 894
+- Produkte gesehen: **24'607**
+- Optionen mit englischen Werten (Kandidaten): 919
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'640
+- Werte mit unbekanntem Wort (unverändert): 2'693
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 23
-- übersprungen «kleidungsstueck-im-wert»: 16
+- übersprungen «kleidungsstueck-im-wert»: 19
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -25,6 +25,8 @@
 - `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
+- `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Jogginghose | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Jogginghose
+- `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -141,5 +143,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 89, `french` 84, `light` 54, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `elegant` 39, `chain` 37, `⟨satzbau:nomen-nomen⟩` 37, `cherry` 35, `space` 33, `tc` 31, `european` 30, `powder` 30, `four` 28, `bicolor` 28, `code` 27, `end` 26, `gel` 26, `stickers` 26, `basic` 25, `of` 25, `happy` 25, `tea` 24, `opp` 24, `you` 24, `carbon` 23, `eyelashes` 23, `two` 22, `dark` 21, `diamond` 21, `lotus` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `color` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `full` 18, `blossom` 18, `line` 18, `sky` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `sunflower` 16, `⟨satzbau:nomen-vor-farbe⟩` 16, `waist` 16, `no` 16, `love` 16, `the` 16, `rain` 16, `three` 15, `rabbit` 15, `speed` 15, `hard` 15, `disk` 15, `size` 14
+`⟨satzbau:adjektiv-vor-nomen⟩` 89, `french` 84, `light` 55, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `elegant` 41, `one` 41, `chain` 37, `⟨satzbau:nomen-nomen⟩` 37, `cherry` 35, `space` 33, `tc` 31, `european` 30, `powder` 30, `four` 29, `bicolor` 28, `code` 27, `carbon` 27, `end` 26, `gel` 26, `stickers` 26, `basic` 25, `of` 25, `happy` 25, `tea` 24, `opp` 24, `you` 24, `eyelashes` 23, `dark` 22, `two` 22, `diamond` 21, `color` 20, `lotus` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `water` 18, `full` 18, `blossom` 18, `line` 18, `sky` 18, `⟨satzbau:praeposition⟩` 17, `sunflower` 16, `⟨satzbau:nomen-vor-farbe⟩` 16, `waist` 16, `no` 16, `love` 16, `the` 16, `rain` 16, `three` 15, `avocado` 15, `lamb` 15, `rabbit` 15, `mouth` 15, `speed` 15
 
