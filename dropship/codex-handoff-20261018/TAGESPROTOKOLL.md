@@ -5597,3 +5597,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Audio und Vorlauf | Zwei Suno-Instrumentalproben und einen kurzen ElevenLabs-Effekt erstellt. [Pin 14.40](https://www.pinterest.es/pin/1111333645588556522) nachgelesen. | Nur interne Hörproben. Kein neuer Film, kein Upload. Pin PUBLISHED aus bestehendem Ablauf. Konflikte aus R496 weiter offen. |
 
 [LUXESTYLE_R497_20261220_ADS_AUDIO]
+
+### 15.21 Uhr Zürich · R498 · Cascade Modell 1
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Ton | Suno A aus dem Pro-Konto geladen, bei gleicher Tonhöhe auf 18 s geschnitten und angehört. | Ein Downloadcredit verbraucht, 19 übrig. B bleibt Alternative. |
+| Schnitt | WAV in beide Schnittvorlagen desselben Masters eingefügt. Paket, Prüfsummen und Schnittmarken geprüft. | 540 Bildpositionen unverändert. Im privaten Drive fehlen die drei Aufnahmen und Rechtebelege. Danach Ton am Film abnehmen. Keine MP4 oder Schaltung. |
+| Automation | Auswahl nur für Cascade in §11 gespeichert und zurückgelesen. | Rhythmus 08, 14 und 19 Uhr Zürich unverändert. |
+
+[LUXESTYLE_R498_20261220_SUNO_A]
