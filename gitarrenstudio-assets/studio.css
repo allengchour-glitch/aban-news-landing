@@ -410,22 +410,22 @@ body:has(dialog[open]){overflow:hidden}
  #compare{font-size:13px}
 }
 /* Mitspielstück für drei Kicks und die Snare */
-.testing #compare,.testing #drumming{display:none}
-#drumming{margin-top:17px;padding:14px;border-radius:14px;background:#111614;color:var(--grey);font-size:13px;line-height:1.55}
+.testing #compare,.testing #drumSong{display:none}
+#drumSong{margin-top:17px;padding:14px;border-radius:14px;background:#111614;color:var(--grey);font-size:13px;line-height:1.55}
 .drumHead,.songLinks,.songButtons,.mixSettings{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}
 .drumHead{color:var(--text);font-size:15px}
 .drumHead b{color:var(--gold)}
 .drumHead b+b{color:#ff97c7}
-#drumming button{background:var(--soft);font-size:13px;padding:0 10px}
+#drumSong button{background:var(--soft);font-size:13px;padding:0 10px}
 .drumHead button+button{margin-left:5px}
-#drumming button[aria-pressed=true],#drumming .prime{background:var(--green);color:var(--ink)}
-#drumming a{font-weight:750;color:var(--tap);padding:6px 0}
-#drumming a:hover{text-decoration:underline}
-#drumming p:not(:empty),.songLinks,.songButtons,.mixSettings{margin-top:10px}
+#drumSong button[aria-pressed=true],#drumSong .prime{background:var(--green);color:var(--ink)}
+#drumSong a{font-weight:750;color:var(--tap);padding:6px 0}
+#drumSong a:hover{text-decoration:underline}
+#drumSong p:not(:empty),.songLinks,.songButtons,.mixSettings{margin-top:10px}
 #songInfo{color:var(--text);overflow-wrap:anywhere}
 .mixSettings label{flex:1;min-width:100px}
 .mixSettings input{display:block;width:100%;padding:7px;margin-top:4px;border-radius:7px;border:1px solid var(--line);font:inherit;font-size:16px;background:var(--soft)}
-@media(max-width:480px){#drumming{padding:11px}.songLinks{gap:0}.songButtons button{flex:auto}#snapLevels button{padding:0 3px}}
+@media(max-width:480px){#drumSong{padding:11px}.songLinks{gap:0}.songButtons button{flex:auto}#snapLevels button{padding:0 3px}}
 .songLinks svg{width:12px;height:12px;vertical-align:middle}
 /* Geführter Unterricht */
 #unterricht{padding:10px 24px;background:#1c2823;border-bottom:1px solid var(--line)}
@@ -640,7 +640,7 @@ body:has(dialog[open]){overflow:hidden}
 /* Steuerung der gesprochenen Stunde und der Zeitlupe */
 #magnify{border:1px solid #ffffff38;background:#ffffff07;color:#f1f4ee}
 #magnify svg,#againPart svg{width:18px}
-.teaching #magnify,.studying :is(#view,#voice,#listen,#unterricht,#proStrip,.controls,#mode,#echoInfo,#testHint,#proCoach,#beatTools,#result,#pads,#compare,#drumming,#soloLive){display:none}
+.teaching #magnify,.studying :is(#view,#voice,#listen,#unterricht,#proStrip,.controls,#mode,#echoInfo,#testHint,#proCoach,#beatTools,#result,#pads,#compare,#drumSong,#soloLive){display:none}
 #teachNav{display:grid;grid-template-columns:auto 1fr 1fr auto}
 #teachNav #pausePart{color:var(--green);background:#26382a;box-shadow:inset 0 0 0 1px #b8f67255}
 #teachNav #pausePart[aria-pressed=true]{color:var(--ink);background:var(--green)}

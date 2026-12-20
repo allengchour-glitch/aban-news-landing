@@ -13,7 +13,7 @@ window.Reisehilfe=(()=>{
     const name=c=>sounds[c]||SAITE[c].name;
     return 'Zählzeit '+beat+' · Takt 1 → '+name(a[pos])+' · Takt 2 → '+name(b[pos]);
   }
-  function init({get,select,stop,assets,modal,store,listen,pace,probe}){
+  function init({drill,get,select,stop,assets,modal,store,listen,pace,probe}){
     const choice=$('reiseWahl'),panel=$('reiseAudio'),prompt=$('reiseHinweis');
     const groups=gruppen.map(name=>{
       const g=document.createElement('optgroup');g.label=name;choice.append(g);return g;
@@ -47,6 +47,7 @@ window.Reisehilfe=(()=>{
     }
     $('reiseLaden').onclick=loadVoices;
     function change(active,i,l){
+      if(l.slug==='drumming'){previous='';return}
       if(!active){recognition.stop();prompt.hidden=true;command.setAttribute('aria-expanded','false');return}
       previous='';
       choice.value=String(i);
@@ -172,7 +173,7 @@ window.Reisehilfe=(()=>{
     }
     $('reiseQuiz').onclick=openQuiz;
     const extras=new Map([
-      ['nächste übung','forward'],['nächste lektion','forward'],['vorherige übung','back'],['vorherige lektion','back'],
+      ['kick','kick'],['snare','snare'],['ganzer takt','full'],['ganzer beat','full'],['nächster schritt','forward'],['nächste übung','forward'],['nächste lektion','forward'],['vorherige übung','back'],['vorherige lektion','back'],
       ['bandprobe','band'],['band probe','band'],['bandprobe starten','band'],['mit band','band'],
       ['lösung','solution'],['lösung anhören','solution'],['vergleich','compare'],['vergleichen','compare'],
       ['hörtest','quiz'],['hörfrage','quiz'],['takt eins','one'],['takt 1','one'],['takt zwei','two'],['takt 2','two'],
@@ -184,7 +185,7 @@ window.Reisehilfe=(()=>{
     let previous='';
     function act(id){
       const {nr,active,action}=get();
-      if(!active||id==='off')return;
+      if((!active&&get().l.slug!=='drumming')||id==='off')return;
       if($('pop').open){
         if(id==='stop'||id==='close')$('pop').close();
         else if(quiz){
@@ -197,6 +198,10 @@ window.Reisehilfe=(()=>{
         return;
       }
       if($('library').open){if(id==='close'||id==='stop')$('library').close();return}
+      if(id==='drum'||!active){
+        if(!drill.command(id))message.textContent='Sag „Drumming“, „Kick“, „Snare“, „Ganzer Beat“, „Langsamer“, „Pause“, „Weiter“ oder „Mikro aus“.';
+        return;
+      }
       if(probe.command(id))return;
       const teaching=action==='teach';
       if(id==='forward'||id==='back'){
@@ -228,7 +233,7 @@ window.Reisehilfe=(()=>{
       const on=state==='listening'||state==='start';
       command.querySelector('span').textContent=on?'Mikro aus':'Sprachsteuerung';
       command.setAttribute('aria-pressed',String(on));
-      message.textContent=state==='off'?'':state==='listening'?'Sag „Bandprobe“, „Unterricht“ oder „Hilfe“.':msg;
+      message.textContent=state==='off'?'':state==='listening'?(get().active?'Sag „Drumming“, „Bandprobe“ oder „Hilfe“.':'Sag „Drumming“, „Snare“ oder „Ganzer Beat“.'):msg;
     }});
     command.onclick=()=>{
       if(recognition.active()){recognition.stop();return}

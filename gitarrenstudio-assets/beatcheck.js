@@ -127,7 +127,9 @@
       }
     }
     if (typeof ctx.createScriptProcessor !== 'function') throw Error('unsupported');
-    const node=ctx.createScriptProcessor(512,1,1), analyse=detector(ctx.sampleRate,send);
+    // Der Ersatzweg läuft im UI-Thread. Ein Block lässt bei 48 kHz rund 43 ms
+    // für das Anzeigen der Zählzeit. Die Treffer nutzen weiterhin die Samplezeit.
+    const node=ctx.createScriptProcessor(2048,1,1), analyse=detector(ctx.sampleRate,send);
     node.onaudioprocess = e => {
       e.outputBuffer.getChannelData(0).fill(0);
       analyse(e.inputBuffer.getChannelData(0), ctx.currentTime-e.inputBuffer.duration);
@@ -605,7 +607,7 @@
         r.output=enabled?Math.min(.20,Math.max(0,(ctx.baseLatency||0)+(ctx.outputLatency||0))):0;
         r.start=ctx.currentTime+.45+4*beat;
         metronome(r);
-        teacher?.follow({start:r.start,interval:step,now:()=>ctx.currentTime-r.output});
+        teacher?.follow({start:r.start,interval:step,staticView:!node.port,now:()=>ctx.currentTime-r.output});
         ctx.onstatechange=()=>{
           if(run===r && ctx.state!=='running')cancel(r,'Audio unterbrochen. Starte erneut, wenn dein Gerät bereit ist.');
         };

@@ -1,5 +1,38 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Drumming mit Daniel
+
+QUELLE Die bestehende Percussion-Lektion «Drei Kicks, eine Snare» hat
+einen [eigenen Einstieg](https://abannews.com/gitarrenstudio#drumming).
+Das Songfeld heisst jetzt `drumSong`, damit der Browser am Anfang der
+Lektion bleibt. Auf kleinen Geräten steht oben «Drums». «Freies Spiel»
+öffnet den bisherigen Unterricht mit Zeitlupe und eigener Songdatei.
+
+- SETZUNG Sechs Schritte in `gitarrenstudio-assets/trommel.js`.
+  Kick auf eins, Snare auf vier, drei Kicks mit Daniels Snare und der
+  ganze Takt beginnen bei 48 BPM. Der Wechsel zurück zur Eins läuft bei
+  60 BPM. Zum Schluss spielt Daniel zwei Takte bei 72 BPM mit, danach
+  bleibt der Klick. «Ganzen Beat üben» überspringt die ersten drei Schritte.
+- Die beiden Antworttakte nutzen dieselbe Audiouhr wie die Demonstration.
+  Die Tasten prüfen auch Kick oder Snare. Ohne Tasteneingabe läuft die
+  Folge ohne Bewertung. `aban.drumming.schritte.v1` trennt die abgespielten
+  Schritte unter `played` von fehlerfreien Tastenrunden unter `pads`.
+  Der Mikrofontest misst separat und gibt vor dem Öffnen die Sprachsteuerung frei.
+- QUELLE Die Ansagen in `trommelstimme.js` stammen aus dem lokalen
+  Daniel-Bestand des Songkurses. Sie laden erst beim Start. Die vorhandenen
+  Befehle verstehen im Drumming auch «Kick», «Snare» und «Ganzer Beat».
+- GEMESSEN Im Chromium-Test mit einem simulierten Audiosignal lagen
+  sieben Schläge im Takt und die erste Vier absichtlich 140 ms dahinter.
+  AudioWorklet und ScriptProcessor erkannten alle acht und meldeten die Vier.
+  Wenn der Browser ScriptProcessor braucht, pausiert die 3D-Animation
+  während der Messung. Sonst gingen im Test Schläge verloren. Die
+  Zählanzeige bleibt aktiv. Sehr leise Schläge können untergehen.
+- Im separaten Windows-Paket `Drumming-UE5-Windows.zip` öffnet
+  `STARTEN.cmd` das Projekt `BeatStudio.uproject`. Der Browser nutzt
+  weiterhin WebGL. Der Test mit einem echten Handy und der Import im
+  Unreal Editor stehen aus. Nur in UE5 gerenderte Videos für YouTube
+  verwenden. Es wurde kein Video hochgeladen.
+
 ## Bandprobe mit Daniel
 
 QUELLE Ausgangsstand #3465 mit WebP und Begleitung. In der
