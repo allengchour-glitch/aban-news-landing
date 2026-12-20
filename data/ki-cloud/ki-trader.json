@@ -956,6 +956,30 @@
     "btc": 45702.828125,
     "eth": 1514.7930908203125
    }
+  },
+  {
+   "stand": "2026-12-19",
+   "zeit": "2026-12-20T10:16:25+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1669,
+   "tokens_aus": 793,
+   "kosten_usd": 0.022536,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Trend klar abwärts: 30 T. -24 %, 22 % unter dem 50-Tage-Schnitt, 32 % unter dem 200-Tage-Schnitt. Dagegen stehen Kapitulationssignale: Angst&Gier 12, MVRV 0,95, also im Schnitt Halter im Verlust. Seit dem Tief bei 43'989 drei Tage Erholung auf 47'047, aber noch unter dem Zwischenhoch 50'420. Ich halte die kleine Long-Position, um keine Gebühr für eine Änderung zu zahlen. Bei 84 % Schwankung pro Jahr wird nicht aufgestockt.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "ETH ist relativ stärker als BTC: 7 T. +7,2 % gegenüber -1,2 %, nur 11 % unter dem 50-Tage-Schnitt, Rebound von 1'359 auf 1'563 und damit über dem Zwischenhoch 1'510. Der MVRV von 0,83 zeigt eine deutliche Unterbewertung. Der übergeordnete Trend bleibt negativ (-41 % in 90 T.). Deshalb halte ich die kleine Long-Position unverändert.",
+    "sicherheit": 0.4
+   },
+   "kommentar": "Extreme Angst und ein MVRV unter 1 sprechen für eine Bodenbildung, die Trendindikatoren aber klar dagegen. Ich halte beide Positionen klein und unverändert, damit keine Gebühren anfallen. Das Funding ist mit 0,015 % pro Tag gering. Aufstocken erst, wenn BTC über 50'400 schliesst. Fällt BTC wieder unter 44'000, gehe ich flach.",
+   "kurse": {
+    "btc": 47046.83984375,
+    "eth": 1563.358154296875
+   }
   }
  ]
 }
