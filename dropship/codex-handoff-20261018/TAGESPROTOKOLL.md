@@ -5607,3 +5607,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automation | Auswahl nur für Cascade in §11 gespeichert und zurückgelesen. | Rhythmus 08, 14 und 19 Uhr Zürich unverändert. |
 
 [LUXESTYLE_R498_20261220_SUNO_A]
+
+### 15.35 Uhr Zürich · R499 · Musik und Stimme
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Instrumentalmusik | Zwei neue Suno-Stücke analysiert und acht weitere Stücke lokal komponiert und angehört. | Suno 10 Credits, keine Downloads. Beide Suno-Fassungen bleiben elektronisch. Die acht anderen Stücke reichen vom Klavierwalzer bis UK Garage. |
+| Werbestimme | Zwei Aufnahmen mit Christian Plasa über ElevenLabs erstellt und separat mit Jazz-Hop bzw. UK Garage gemischt. | Zusammen 170 Credits. Je 16 s und −16 LUFS. Inhaber bestätigt die Stimme. Beide Fassungen bleiben Hörproben. |
+| Auslieferung | ZIP mit 25 Dateien geprüft. Im Hörstudio auf 375 px alle 13 Audiodateien geladen und Wechsel zwischen A und B getestet. | Keine Anzeige geschaltet. Vor Einsatz Rechte und finale Zuordnung prüfen. Cascade bleibt ohne Stimme bei Suno A. |
+
+[LUXESTYLE_R499_20261220_STIMME]
