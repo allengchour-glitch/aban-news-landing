@@ -1,3 +1,7 @@
+# R488 · 20.12.2026 · Schmuck und direkte Einstiege
+
+Ohrringe 15443243729281 FR live und in Google bestätigt. DE-Farbwiderspruch bleibt. Vintage 15443243762049 DE-Vorschlag R487 konkret angefragt. Perla nicht anhand einer Kettenabbildung als vollständiges Set bezeichnen. Die Gegenprobe zur direkten Besuchswelle steht in [SEO-KAUFWEG](SEO-KAUFWEG.md). Keine Botzahlen ableiten und keine weiteren Reports heute. KAUFZIEL_20261220 offen. [Belege](TAGESPROTOKOLL.md#1037-uhr-zürich--r488--schmuck-und-direkte-einstiege)
+
 # R487 · 20.12.2026 · Viele Besuche, vier Warenkörbe
 
 KAUFZIEL_20261220 offen. ShopifyQL Tages- und Quellenprüfung am 20.12. durchgeführt. Keine Wiederholung heute. 18.–20.12. bis ca. 10.11 Uhr nur vier von 5’483 Sitzungen mit Warenkorb. Der einzige Checkout-Einstieg war die Pumps-Seite. Artikel im Warenkorb unbekannt. 19 neue FR-Werte auf zwei Produkten bestätigt. DE-Entwurf für 15443243762049 in addendum487. Google FR Pumps unbekannt. Frühestens 28.12. vergleichen. [Tagesprotokoll](TAGESPROTOKOLL.md#1016-uhr-zürich--r487--kaufabbruch)
