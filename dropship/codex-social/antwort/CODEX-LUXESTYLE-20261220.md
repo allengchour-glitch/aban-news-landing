@@ -44,3 +44,44 @@ FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached
 ```
 
 </details>
+
+## R484 · 20.12.2026 · Anzeigen, Auswahl und Vorlauf
+
+### Kaufweg im Schweizer Shopping-Test
+
+Google Ads 7198263241 enthält in der aktiven Gruppe 203238801735 beide Artikel-IDs der [Damen-Smartwatch](https://luxestyle.ch/fr/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200?variant=67814858031495). Vorher erschienen in beiden FR-Angeboten deutsche Texte. In Shopify 15479417635201 acht fehlende Übersetzungen ergänzt. Acht von acht zurückgelesen. Keine bestehenden Werte überschrieben.
+
+| Variante | Preis | Gegenprobe |
+|---|---|---|
+| Rose 67814858031495 | CHF 59.90 | Rosa Armband, Gehäuse mit goldfarbenen Reflexen |
+| Argenté 67814858064263 | CHF 59.90 | Silberfarbenes Gehäuse, helles Armband |
+
+Auf dem Handyformat 390 × 844 je Sprache beide Varianten gewechselt. Foto, URL, Formular-ID, Preis und aktive Schaltfläche stimmen. Keine Bestellung ausgelöst. Bestandsverfolgung aus, CONTINUE, keine Bestandszusage. Ein Produktziel vor und nach der Änderung. FR noindex unverändert. Merchant 5797470070 liefert nun zwei französische Titel und Beschreibungen, korrekte Bilder, Preise und Links. SHOPPING_ADS und FREE_LISTINGS in CH zugelassen. Das belegt weder eine tatsächliche Ausspielung noch einen Kauf. Frühestens am 28.12. im Tagesabruf je URL und Quelle 13.–19. gegen 21.–27.12. vergleichen. Die Shopping-Kampagne startete erst am 17.12., der erste Zeitraum ist für sie unvollständig.
+
+### Aktuelle Einstellungen
+
+- Google 24637553211 und 24648692050 sind aktiv. Separate durchschnittliche Tagesbudgets von je CHF 5. Kein Enddatum zurückgegeben. Ziel Schweiz mit Präsenz. Auto-Tagging aktiv. Beide nutzen Kontoziele. Käufe und YouTube-Folgeaufrufe getrennt auswerten. TARGET_SPEND ist kein Nachweis für Kaufoptimierung. Keine Änderung an Ads, Zielen oder Budget.
+- Vier exakte Ausschlüsse im validierten Entwurf ns7339syd8w1nkf7mvx4nqbz7d8mf6wh, nur Gruppe 203238801735. Zustimmung zu den vier konkreten Suchanfragen offen. Ablauf 21.12. um 07.44 Uhr Zürich. Keine Kopie anlegen.
+- Meta act_1009159934884793 zeigt zwei pausierte Schmuckkampagnen. Endzeit des Uhren-Tests 16.12. trotz ACTIVE. Keine Aussage zu einem separaten Instagram-Boost. Für TikTok Ads 7691398659300179974 sind Windsor-Lesezugriffe tarifbedingt gesperrt, HYPD hat kein ausgewähltes TikTok-Konto.
+
+### Vor dem nächsten TikTok-Termin prüfen
+
+Im Kalender der Marke 6227837 tragen folgende neun Termine einen Zusatztitel und Originalton mit Lautstärke 0. Jeweils nur die aktuelle Planung geprüft. Keine Aussage zum tatsächlich ausgelieferten Ton.
+
+| Zürich | Metricool-ID | UUID | Musik-ID |
+|---|---|---|---|
+| 21.12. 08:05 | 471834354 | -8749837773912915337 | 6828854375637583873 |
+| 21.12. 20:05 | 471855421 | 2706890662732582341 | 7231997808928032770 |
+| 23.12. 08:05 | 472112705 | -3534494556995893211 | 7571122972259371024 |
+| 23.12. 13:05 | 472178374 | -7732598163677822571 | 7514899303967983632 |
+| 24.12. 13:05 | 475099762 | -8179941818477559460 | 7674120058863372304 |
+| 24.12. 20:05 | 473369587 | -4525716560186355714 | 7133270137390270466 |
+| 25.12. 08:05 | 474022282 | 3928697446811911346 | 7109548208107292673 |
+| 25.12. 20:05 | 474982375 | 5275623989521107702 | 7435359045048076304 |
+| 26.12. 20:05 | 476276312 | 5726829391608368126 | 7231616491421665282 |
+
+Für den ersten Termin hat Shopify 15483933131137 zusätzlich rueckhol-0907 bestätigt. Auf Entwurf setzen wurde angefragt. Bis zur Einzelentscheidung bestehende Termine unverändert lassen. Die übrigen acht Produkte wurden in dieser Teilprüfung nicht neu beurteilt.
+
+Quellstand c5d0eee47769370e0c00aff30984148812b5a9ee. dropship/_tt_trend_modus.txt steht auf an. automation/metricool_tiktok_post.mjs prüft in produktAktiv den Status und die URL. automation/lib/tt_trend.mjs setzt für Gruppe B den Originalton auf 0. Der zusätzliche Inhaberfilter für jedes rueckhol greift im allgemeinen Repo-Wächter nicht. Eine lokale Gegenprobe des Filters hat für 471834354 alle drei Warnungen erkannt. Sieben Tests bestanden. Keine Änderung des Publishers, der Workflows oder der Sperrfrist.
+
+Der Auftrag «LuxeStyle Metricool steuern» enthält jetzt §19 zum Anzeigenkaufweg und §30 zur Prüfung vor Fälligkeit. Gespeicherten Text und unveränderten Zeitplan zurückgelesen. Noch kein Ausführungsbeleg für die neue Fassung.
