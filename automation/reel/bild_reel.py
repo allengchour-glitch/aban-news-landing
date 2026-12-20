@@ -246,7 +246,7 @@ def cta_anhaengen(datei, preis_text, dauer, td):
     import overlay as ov
     from PIL import ImageDraw
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rectangle((0, ov.FUSS_Y, W, ov.FUSS_ENDE), fill=(20, 20, 20, 255))
+    d.rectangle((0, ov.FUSS_Y, W, getattr(ov, "INFO_ENDE", ov.FUSS_ENDE)), fill=(20, 20, 20, 255))   # Werbestil 20.12.: Infofeld reicht jetzt bis 1470
     d.rectangle((ov.CX_FUSS - 100, ov.FUSS_Y + 16, ov.CX_FUSS + 100, ov.FUSS_Y + 20), fill=ov.GOLD)
     ov.text_cx(d, ov.CX_FUSS, ov.FUSS_Y + 40, preis_text, ov.font(ov.F_BOLD, 76), ov.GOLD)
     ov.text_cx(d, ov.CX_FUSS, ov.FUSS_Y + 140, "Link in Bio · luxestyle.ch", ov.font(ov.F_BOLD, 44), ov.WHITE)

@@ -20,7 +20,9 @@ else SRC="$1"; OUT="$2"; T1="$3"; T2=""; PRICE="$4"; HOOK=""; MUSIC="$5"; fi
 DUR="${DUR:-11}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TMP="$(mktemp -d /tmp/reelov.XXXXXX)"; trap 'rm -rf "$TMP"' EXIT
-python3 "$HERE/overlay.py" "$TMP/static.png" "$TMP/hook.png" "$T1" "$T2" "$PRICE" "$HOOK"
+# Werbestil 20.12.2026: Info-Ebene (Marke, Titel, Preis, Fusszeile) in eigener Datei, erst ab INFO_AB s sichtbar; Hook ab 0 s, liegt obenauf.
+INFO_AB="${INFO_AB:-1.5}"
+python3 "$HERE/overlay.py" "$TMP/static.png" "$TMP/hook.png" "$T1" "$T2" "$PRICE" "$HOOK" "$TMP/info.png"
 # Musik v2 (23.09.2026): MUSIK_START = gemessener Energie-Einstieg (automation/music/_einstiege.json) statt immer
 # Sekunde 0 — bei 11 s kam der Drop sonst oft gar nicht vor. Lautheit per loudnorm auf -14 LUFS (Plattform-Norm)
 # statt «volume=0.8» (Stücke lagen zwischen -9 und -15 LUFS).
@@ -36,7 +38,7 @@ VIDEO_GRAPH="
 [0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.06[bg];
 [0:v]scale=w='if(gt(ih/iw\,1.3)\,trunc(max(1080\,1920*iw/ih)/2)*2\,-2)':h='if(gt(ih/iw\,1.3)\,-2\,if(gt(ih/iw\,0.7222)\,970\,860))',crop=w='min(iw\,1080)':h='min(ih\,if(gte(ih\,1900)\,1920\,970))'[fg];
 [bg][fg]overlay=x=(W-w)/2:y='if(gte(h\,1900)\,0\,1170-h)'[base];
-[base][2:v]overlay=0:0[v1];
+[base][2:v]overlay=0:0:enable='gte(t,${INFO_AB})'[v1];
 [v1][3:v]overlay=0:0:enable='lt(t,3.2)'[v]"
 if [ -n "${STIMME:-}" ] || [ "${LAUTHEIT_2PASS:-0}" = "1" ]; then
   if [ -n "${STIMME:-}" ] && [ ! -s "$STIMME" ]; then echo "make_reel: STIMME=$STIMME fehlt/leer" >&2; exit 4; fi
@@ -67,17 +69,17 @@ print(f\"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m[
   # START (23.09.2026, Videoschnitt-Workflow, GEMESSEN): der Motor uebergab START=min(2, Dauer/4) seit Wochen, diese Datei
   # las die Variable nie — jedes Reel begann bei Quellsekunde 0 (Logo-Intro, Standbild-Dia). Jetzt Eingangs-Seek; die
   # eigentliche Loesung (Hook = staerkste Stelle, nie Sekunde 0) ist automation/reel/schnitt.py.
-  ffmpeg -y -hide_banner -loglevel error -stream_loop 6 -ss "${START:-0}" -i "$SRC" -i "$TMP/mixn.wav" -i "$TMP/static.png" -i "$TMP/hook.png" -t "$DUR" -filter_complex "$VIDEO_GRAPH" \
+  ffmpeg -y -hide_banner -loglevel error -stream_loop 6 -ss "${START:-0}" -i "$SRC" -i "$TMP/mixn.wav" -i "$TMP/info.png" -i "$TMP/hook.png" -t "$DUR" -filter_complex "$VIDEO_GRAPH" \
     -map "[v]" -map 1:a -c:v libx264 -preset medium -crf 24 -pix_fmt yuv420p -c:a aac -b:a 160k -ar 48000 -shortest "$OUT"
   exit 0
 fi
 # 30.09.2026: dieser Zweig (ohne STIMME/LAUTHEIT_2PASS) las START nie — reel_neu_rendern.py lief hier durch und jedes
 # «neu geschnittene» Reel begann trotzdem bei Quellsekunde 0 (13/13 wieder am Hook-Tor gescheitert). Gleicher Eingangs-Seek wie oben.
-ffmpeg -y -hide_banner -loglevel error -stream_loop 6 -ss "${START:-0}" -i "$SRC" -ss "$MUSIK_START" -i "$MUSIC" -i "$TMP/static.png" -i "$TMP/hook.png" -t "$DUR" -filter_complex "
+ffmpeg -y -hide_banner -loglevel error -stream_loop 6 -ss "${START:-0}" -i "$SRC" -ss "$MUSIK_START" -i "$MUSIC" -i "$TMP/info.png" -i "$TMP/hook.png" -t "$DUR" -filter_complex "
 [0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.06[bg];
 [0:v]scale=w='if(gt(ih/iw\,1.3)\,trunc(max(1080\,1920*iw/ih)/2)*2\,-2)':h='if(gt(ih/iw\,1.3)\,-2\,if(gt(ih/iw\,0.7222)\,970\,860))',crop=w='min(iw\,1080)':h='min(ih\,if(gte(ih\,1900)\,1920\,970))'[fg];
 [bg][fg]overlay=x=(W-w)/2:y='if(gte(h\,1900)\,0\,1170-h)'[base];
-[base][2:v]overlay=0:0[v1];
+[base][2:v]overlay=0:0:enable='gte(t,${INFO_AB})'[v1];
 [v1][3:v]overlay=0:0:enable='lt(t,3.2)'[v]
 " -map "[v]" -map 1:a -af "afade=t=in:d=0.3,afade=t=out:st=$((DUR-1)):d=1,loudnorm=I=-14:TP=-1.5:LRA=11" \
   -c:v libx264 -preset medium -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest "$OUT"
