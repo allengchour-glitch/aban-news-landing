@@ -5397,3 +5397,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Ads | Kaufsignale der zwei Tests eng abgefragt. | Keine positiven Zeilen, Messung ungeklärt. Keine Änderungen. Vergleich ab 28.12. |
 
 [LUXESTYLE_R479_VERKAUF_20261220]
+
+### 07.41 Uhr Zürich · R480 · Manueller Verkaufsnachtrag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG | [Decke](https://luxestyle.ch/fr/products/kuscheldecke-mit-quasten-341952?variant=56091032912257) und [Bezug](https://luxestyle.ch/fr/products/geometrischer-jacquard-kissenbezug-mit-quasten-272832?variant=67821646872967) öffentlich und in Shopify geprüft. | 19 fehlende FR-Texte live ergänzt, 19/19 identisch nachgelesen. 12 FR-Varianten und 2 DE-Ziele mit Foto, Preis, Formular-ID und aktivem Warenkorbknopf bestätigt. Kein Testkauf. |
+| E-Mail | Mails mit Shopify abgeglichen und eine DE-Vorschau mit zwei Produktlinks erstellt. | 21 Abonnenten ohne Kauf, davon 2 mit CH-Adresse. Klaviyo zweimal UNAUTHORIZED, Versandberechtigung offen. Nichts versendet. #1059 und #1068 Versand unbelegt. |
+| Weiter | Materialfeld beim Bezug lokalisiert. | Deutsche Anzeige auf FR stammt aus mm-google-shopping. Unverändert. Vor Versand Sperrliste, Einwilligung und Freigabe prüfen. |
+
+[LUXESTYLE_R480_VERKAUF_20261220]
