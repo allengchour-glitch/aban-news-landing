@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 502,
-  "updatedAt": "2026-12-20T16:55:48Z",
+  "revision": 503,
+  "updatedAt": "2026-12-20T18:14:43Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -95076,5 +95076,354 @@
     "shop": "20 FR-Ergänzungen R501 unverändert. Drei öffentliche Varianten erneut mit korrekten Fotos, CHF 16.90, Formular und aktiver Schaltfläche geprüft.",
     "master": "Cascade 67870931517831 CHF 26.90, kaufbar. Vier Fotos und altes Video 69697518698881. Drive ohne neue Belege. R498 Ton und R501 ZIP SHA-256 bestätigt. Keine Ausgabe, kein Download-Credit, keine MP4.",
     "next": "Vor 20.05 Uhr im 19-Uhr-Lauf die Entscheidung zu 471833859 und die UUID prüfen. Ohne Einzelentscheid geschützten Termin erhalten. KAUFZIEL_20261220 offen."
+  },
+  "addendum503": {
+    "run": "R503",
+    "at": "2026-12-20T18:14:43Z",
+    "manual": false,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T18:02:21Z",
+      "windowComplete": true,
+      "firstMatch": null
+    },
+    "LX1059": "Shopify UNFULFILLED. 1 × fortura-59774, keine Fulfillments. Gmail 1a255947a9ef29e8 und neue Belege ohne Versandnachweis. Keine Aktion.",
+    "UID": "Keine neue BFS-Antwort belegt. Keine ausgehenden Nachrichten.",
+    "calendar": {
+      "window": "20.–27.12.2026 Zürich. Abgleich ab 16.12. und 28.–29.12. sowie Teilfenster 25.12.",
+      "columns": [
+        "Kanal",
+        "PUBLISHED",
+        "PENDING mit Automatik",
+        "übrige",
+        "Plan inklusive publiziert 20.–27."
+      ],
+      "byChannel": [
+        [
+          "instagram",
+          1,
+          21,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1
+          ]
+        ],
+        [
+          "facebook",
+          1,
+          14,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        [
+          "tiktok",
+          2,
+          20,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            2
+          ]
+        ],
+        [
+          "pinterest",
+          2,
+          28,
+          0,
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2
+          ]
+        ],
+        [
+          "youtube",
+          2,
+          14,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        [
+          "threads",
+          0,
+          0,
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "publishedFromExisting": [
+        [
+          475099051,
+          "6234267620464216509",
+          "youtube",
+          "2026-12-20T07:20:00",
+          "https://www.youtube.com/shorts/DE8uxyotofo"
+        ],
+        [
+          471833035,
+          "-2510265563870902353",
+          "tiktok",
+          "2026-12-20T08:05:00",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721278705917578535"
+        ],
+        [
+          473283882,
+          "-6556822557062706676",
+          "instagram",
+          "2026-12-20T12:15:00",
+          "https://www.instagram.com/reel/DhKxlGBCPx2/"
+        ],
+        [
+          473283888,
+          "-8081835899294036769",
+          "facebook",
+          "2026-12-20T12:15:00",
+          "https://facebook.com/reel/1167103722889073"
+        ],
+        [
+          471833469,
+          "-8451649750379642423",
+          "tiktok",
+          "2026-12-20T13:05:00",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721356394015755553"
+        ],
+        [
+          471669622,
+          "4675486152178090417",
+          "pinterest",
+          "2026-12-20T14:40:00",
+          "https://www.pinterest.es/pin/1111333645588556522"
+        ],
+        [
+          472955157,
+          "-1830758452242199037",
+          "youtube",
+          "2026-12-20T16:05:00",
+          "https://www.youtube.com/shorts/9qzgdrs8D-g"
+        ],
+        [
+          470279700,
+          "-1679038075284142133",
+          "pinterest",
+          "2026-12-20T17:10:00",
+          "https://www.pinterest.es/pin/1111333645588566933"
+        ]
+      ],
+      "delta": "Gegen R502 unverändert 8 PUBLISHED, 97 statt 98 PENDING. Threads alle acht Tage offen. Keine Entwürfe oder Fehler im Fenster. 14 YouTube-Termine mit Titel und madeForKids=false. 21 IG mit Kanalautomatik. Kein Auslieferungsbeleg für Termine.",
+      "missing": {
+        "id": 474022282,
+        "uuid": "3928697446811911346",
+        "was": "2026-12-25T08:05:00",
+        "network": "tiktok",
+        "state": "unbekannt",
+        "check": "Im Gesamtfenster, am 25. und im Teilfenster nicht mehr sichtbar. 13.05 und 20.05 Uhr weiter aktiv. Kein Ersatz."
+      },
+      "oldErrors": [
+        [
+          472080270,
+          "2098913545389624519",
+          "youtube"
+        ],
+        [
+          472252320,
+          "7446439976399029422",
+          "youtube"
+        ],
+        [
+          472341186,
+          "7125821336540038478",
+          "youtube"
+        ]
+      ],
+      "duplicates": "160 eindeutige UUIDs. Weder identischer Slot, Medienpfad noch Text je Kanal im Abruf. Keine Vollhistorie oder Registeränderung."
+    },
+    "VORLAUF": {
+      "risk": {
+        "id": 471833859,
+        "uuid": "3759208075874683860",
+        "network": "tiktok",
+        "local": "2026-12-20T20:05:00",
+        "status": "PENDING",
+        "draft": false,
+        "autoPublish": true,
+        "hash": "1a61f1917bc423e604da383cdb7bc2a2d7091bd0d2590a20924acf1098c6f7af",
+        "finding": "Band rueckhol-0907. SKU CJYDQTJM00539-150 / 55889708450177 tracked DENY nicht kaufbar. Film und Text ab 30.90, alle fünf so günstig angebotenen Varianten nicht kaufbar. Günstigste kaufbare Variante 55889708548481 zu 32.90. tiktokData.music und originalVolume fehlen. Pflichtmusik nicht nachgewiesen.",
+        "check": "Um 19.13 Uhr erneut unverändert. CHF 30.90 in Text und Film. AAC-Ton, Musikherkunft offen. Sperre unabhängig vom Preis. Einzelentscheid zum Zurückhalten ausstehend, kein Eingriff."
+      },
+      "next": {
+        "id": 471834354,
+        "uuid": "-8749837773912915337",
+        "local": "2026-12-21T08:05:00",
+        "network": "tiktok",
+        "status": "PENDING",
+        "finding": "Unshifted, originalVolume 0. R496 meldet auch rueckhol-0907. Vor Entscheidung Produkt neu prüfen."
+      },
+      "zeroOriginalVolume": [
+        [
+          471834354,
+          "-8749837773912915337",
+          "2026-12-21T08:05:00",
+          "Unshifted",
+          0
+        ],
+        [
+          471855421,
+          "2706890662732582341",
+          "2026-12-21T20:05:00",
+          "Boundless Worship",
+          0
+        ],
+        [
+          472112705,
+          "-3534494556995893211",
+          "2026-12-23T08:05:00",
+          "Mind Control",
+          0
+        ],
+        [
+          472178374,
+          "-7732598163677822571",
+          "2026-12-23T13:05:00",
+          "Coolzone (nasty jamz)",
+          0
+        ],
+        [
+          475099762,
+          "-8179941818477559460",
+          "2026-12-24T13:05:00",
+          "Queria Tanto Te Ligar",
+          0
+        ],
+        [
+          473369587,
+          "-4525716560186355714",
+          "2026-12-24T20:05:00",
+          "Fashionable chill pop truck ♪(1285675)",
+          0
+        ],
+        [
+          474982375,
+          "5275623989521107702",
+          "2026-12-25T20:05:00",
+          "Bryan Ferry",
+          0
+        ],
+        [
+          476276312,
+          "5726829391608368126",
+          "2026-12-26T20:05:00",
+          "Force",
+          0
+        ]
+      ],
+      "remedy": "Vor eigener Freigabe Tags, Originale und Ton prüfen. Trendmusik entfernen und geprüfte Tonspur nur nach Einzelentscheid einsetzen. Kein Ersatzversand."
+    },
+    "SEO-KAUFWEG": {
+      "id": "15450830995841",
+      "url": "https://luxestyle.ch/fr/products/fitness-widerstandsband-set-mit-griffen-4bbe0f",
+      "variant": "55889708548481",
+      "chf": "32.90",
+      "mobile": [
+        [
+          "55889708548481",
+          "Set 2",
+          "32.90"
+        ],
+        [
+          "55889708646785",
+          "1 Set",
+          "72.90"
+        ],
+        [
+          "55889708679553",
+          "2 Sets · 11 Stück",
+          "33.90"
+        ],
+        [
+          "55889708712321",
+          "4er Set 11 Stk.",
+          "63.90"
+        ]
+      ],
+      "original": "DE-Fallback in FR bis zur Auswahl, Farbe trotz Versionswahl. Set 2 und 2 Sets · 11 Stück sind unterschiedliche Varianten.",
+      "diff": "Nur 28 vorher leere FR-Felder ergänzt. 5 Produktfelder inklusive SEO, 1 Optionsname, 9 Werte und 13 Bildtexte. 28/28 Admin. Bestehende Daten unverändert.",
+      "check": "Alle 13 Originalbilder geprüft. Storefront DE/FR mit und ohne Variante, Titel, SEO, 13 Alt-Texte und Variantenwahl kontrolliert. Geteilte Galerie ohne Variantenbilder. 390×844 vor und nach je 10 Zustände einschliesslich Rückwechsel, Preis, Auswahl, Foto, URL, Formular-ID und aktiver Button stimmen. Keine Bestellung.",
+      "bio": "756379189639, DE/FR Seite 2. Je ein passendes Produktziel vorher und nachher, CHF 32.90. Keine Umstellung. Cascade nicht in dieser Kollektion. Profilverlinkung unbestätigt.",
+      "next": "FR noindex, follow erhalten, keine IndexNow-Meldung. Erster möglicher CH-Vergleich je URL 13.–19. gegen 21.–27.12. ab 28.12. bei vollständigen Daten."
+    },
+    "MERCHANT-CH": "5797470070 bestätigt. FR-Einzelgegenprobe für 55889708548481 mit abgeleitetem Ressourcennamen INVALID_ARGUMENT. Google-Übernahme und kostenlose CH-Zulassung unbekannt. Kein Feed-Eingriff.",
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-20",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1",
+      "comparison": "18.12. Wanduhr 112 Views und 3.165 s, Rosenbouquet 22 und 2.051 s. Keine Shares oder Saves, Impressionsrate unbekannt. TikTok Damenuhr 16.12. 5 Saves, 4 Shares, Ø 1.28 s, bezahlte Überlagerung möglich.",
+      "oneChange": "Nur Einstieg «Was hält den Tropfen?» beibehalten.",
+      "review": "Offen. Erster Tagesabruf frühestens 72 h nach bestätigter Veröffentlichung. Keine Variante übernommen."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "chf": "26.90",
+      "status": "Modell 1 nochmals bestätigt. Drive ohne sichtbare neue Originale oder Rechte. Interaktive Kontrolle für alle 540 Bildpositionen gegen die R498-Schnittliste geprüft. Sechs Texte mit individuellen UTM-Zielen. Kein fertiger Film, kein Upload. Drei Originale, Rechte, Bild- und Hörabnahme offen.",
+      "script": "/workspace/shared/downloads/LuxeStyle-Cascade-R503.html",
+      "sha256": "08a225e6b6e5ca0e2b1479595037feb7f72d6caff858384fb305022e9e29aa94",
+      "sourcePhoto": "77410490384775",
+      "photoSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "sound": "Nur R498 Suno A Licht auf Gold ohne Stimme. R500 getrennt, ZIP und Player geprüft. Kein Credit.",
+      "wavSHA256": "def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b"
+    },
+    "report": "/workspace/shared/downloads/LuxeStyle-Abend-R503.html",
+    "daily": "R479 bis R502 berücksichtigt. Keine weiteren Kennzahlen, Flow- oder breiten Verkaufsabfragen. Klaviyo UNAUTHORIZED, Search Console ohne Site, CJ-Zugriff offen, Fototasse FR 444 ml Timeout. DNS R481 4/4. Keine Schaltung oder Änderung an Budget, Theme, Feed, Flow oder Publisher.",
+    "next": "471833859 und 471834354 gezielt nachlesen, keine geschützten Termine umstellen. Bestehender R497-Diff Google Gruppe 203238801735 nur mit ausdrücklicher Zustimmung und Gegenprüfung vor 21.12. um 15.07 Uhr Zürich. Kaufwache offen."
   }
 }
