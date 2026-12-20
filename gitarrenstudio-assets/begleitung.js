@@ -17,34 +17,59 @@
     perc: [[40, [52, 55, 59]], [36, [52, 55, 60]], [43, [50, 55, 59]], [38, [50, 54, 57]]],
     solo: [[45, [57, 60, 64]], [41, [57, 60, 65]], [36, [55, 60, 64]], [43, [55, 59, 62]]]
   };
-  const AKKORD = {E: [40, [52, 56, 59]], A: [45, [57, 61, 64]], D: [38, [50, 54, 57]]};
+  const AKKORD = {E: [40, [52, 55, 59]], A: [45, [57, 60, 64]], D: [38, [50, 54, 57]]};
 
   function art(pattern) {
     return /[EAD]/.test(pattern) ? 'akkord' : /[0-6]/.test(pattern) ? 'solo' : 'perc';
   }
 
-  // Ein Eintrag je Viertel: [Bass, Akkordtöne]. Reine Rechnung, ohne Audio.
+  // Der Eintrag [Bass, Akkordtöne] gilt am Beginn des Viertels. Die
+  // Anschläge im Viertel bleiben für Achtel, Triolen und Sechzehntel erhalten.
   function takte(pattern, steps) {
     const kind = art(pattern), jeViertel = steps / 4;
     if (kind !== 'akkord') return Array.from({length: 16}, (_, i) => FOLGE[kind][i >> 2]);
-    const n = Math.max(1, Math.ceil(pattern.length / jeViertel));
-    // Vor dem ersten Akkord gilt der letzte der Schleife, sonst der erste.
-    let last = (pattern.match(/[EAD](?=[^EAD]*$)/) || pattern.match(/[EAD]/) || ['E'])[0];
+    const n = Math.ceil(pattern.length / jeViertel);
+    let klang = AKKORD[pattern.match(/[EAD]/g).pop()];
     return Array.from({length: n}, (_, i) => {
-      const treffer = pattern.slice(Math.round(i * jeViertel), Math.round((i + 1) * jeViertel)).match(/[EAD]/);
-      if (treffer) last = treffer[0];
-      return AKKORD[last];
+      const teil = pattern.slice(i * jeViertel, (i + 1) * jeViertel);
+      const anfang = AKKORD[teil[0]] || klang;
+      const anschlaege = [];
+      for (let j = 0; j < teil.length; j++) {
+        if (!AKKORD[teil[j]]) continue;
+        klang = AKKORD[teil[j]];
+        anschlaege.push({offset: j / jeViertel, klang});
+      }
+      return Object.defineProperty([...anfang], 'anschlaege', {value: anschlaege});
     });
   }
 
-  // Alle Ereignisse eines Viertels: {art, at (in Vierteln ab Start), dauer, ...}.
-  function viertel(k, plan) {
-    const takt = plan.takte[k % plan.takte.length], schlag = k % 4, out = [], folgt = plan.kind === 'akkord';
-    if (schlag === 0 || schlag === 2) {
-      out.push({art: 'bass', at: k, dauer: 1.8, midi: takt[0] + (schlag === 2 && !folgt ? 7 : 0)});
-      if (folgt) out.push({art: 'flaeche', at: k, dauer: 1.9, midi: takt[1]});
+  // Der Puls auf eins und drei lässt Platz, wenn ein Akkord erst auf
+  // einer Unterteilung kommt. Jeder gespielte Wechsel bekommt einen Bass.
+  function akkorde(k, takte) {
+    const jetzt = takte[k % takte.length], danach = takte[(k + 1) % takte.length];
+    const hits = jetzt.anschlaege?.length ? jetzt.anschlaege :
+      k % 2 === 0 ? [{offset: 0, klang: jetzt}] : [];
+    const weiter = danach.anschlaege?.[0]?.offset ?? (k % 2 === 0 ? 1 : 0);
+    const out = [];
+    for (let j = 0; j < hits.length; j++) {
+      const {offset, klang} = hits[j], at = k + offset;
+      const bis = hits[j + 1]?.offset ?? (1 + weiter);
+      const dauer = Math.min(2, bis - offset);
+      out.push({art: 'bass', at, dauer: dauer * .9, midi: klang[0]});
+      out.push({art: 'flaeche', at, dauer: dauer * .95, midi: klang[1]});
     }
-    if (schlag === 0 && !folgt) out.push({art: 'flaeche', at: k, dauer: 3.9, midi: takt[1]});
+    return out;
+  }
+
+  // Alle Ereignisse eines Viertels, Zeiten in Vierteln ab Start.
+  function viertel(k, plan) {
+    const takt = plan.takte[k % plan.takte.length], schlag = k % 4;
+    const folgt = plan.kind === 'akkord';
+    const out = folgt ? akkorde(k, plan.takte) : [];
+    if (!folgt && (schlag === 0 || schlag === 2)) {
+      out.push({art: 'bass', at: k, dauer: 1.8, midi: takt[0] + (schlag === 2 ? 7 : 0)});
+    }
+    if (!folgt && schlag === 0) out.push({art: 'flaeche', at: k, dauer: 3.9, midi: takt[1]});
     if (plan.kind !== 'perc') out.push({art: 'becken', at: k + .5, dauer: .1});
     return out;
   }
@@ -56,14 +81,19 @@
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = form; o.frequency.value = frequenz;
     g.gain.setValueAtTime(0, at);
-    g.gain.linearRampToValueAtTime(pegel, at + anstieg);
-    g.gain.setTargetAtTime(0, at + dauer * .55, dauer * .22);
+    // Auch kurze Akkorde vollständig vor dem nächsten Griff ausblenden.
+    g.gain.linearRampToValueAtTime(pegel, at + Math.min(anstieg, dauer * .24));
+    g.gain.setValueAtTime(pegel, at + dauer * .55);
+    g.gain.linearRampToValueAtTime(pegel * .3, at + dauer * .8);
+    g.gain.linearRampToValueAtTime(0, at + dauer);
     o.connect(g); g.connect(ziel);
-    o.start(at); o.stop(at + dauer + .4);
+    o.start(at); o.stop(at + dauer);
   }
 
   function spiele(e, l) {
-    const {ctx, tief, hell} = l, at = l.start + e.at * l.beat, dauer = e.dauer * l.beat;
+    if (e.at >= l.ende) return;
+    const {ctx, tief, hell} = l, at = l.start + e.at * l.beat;
+    const dauer = Math.min(e.dauer, l.ende - e.at) * l.beat;
     if (at < ctx.currentTime - .02) return;
     if (e.art === 'bass') ton(ctx, tief, 'triangle', hz(e.midi), at, Math.min(dauer, 1.6), .5, .012);
     else if (e.art === 'flaeche') for (const m of e.midi) ton(ctx, hell, 'sine', hz(m), at, dauer, .085, .09);
@@ -81,7 +111,9 @@
 
   function pumpe(l) {
     if (lauf !== l) return;
-    const bis = l.ctx.currentTime + .45;
+    // Die kurze Bandprobe vor dem Einzählen vollständig auf die Audiouhr
+    // legen. Ein langsames 3D-Bild kann dann keinen Einsatz verschlucken.
+    const bis = l.vorplanen ? Infinity : l.ctx.currentTime + .45;
     while (l.k < l.ende && l.start + l.k * l.beat < bis) {
       for (const e of viertel(l.k, l)) spiele(e, l);
       l.k++;
@@ -90,7 +122,7 @@
   }
 
   function starte() {
-    if (!an || !letzter || lauf) return;
+    if (!letzter || lauf || (!an && !letzter.info.probe)) return;
     const {info, ctx, ausgang} = letzter;
     const beat = info.interval * info.steps / 4;
     const haupt = ctx.createGain(), tief = ctx.createBiquadFilter(), hell = ctx.createGain();
@@ -98,11 +130,12 @@
     tief.connect(haupt); hell.connect(haupt); haupt.connect(ausgang);
     const l = {ctx, haupt, tief, hell, start: info.start, beat, kind: art(info.pattern),
       takte: takte(info.pattern, info.steps),
-      ende: Number.isFinite(info.total) ? Math.ceil(info.total * info.interval / beat - 1e-6) : Infinity,
-      // Mitten im Takt eingeschaltet: beim nächsten Viertel einsetzen.
-      k: Math.max(0, Math.ceil((ctx.currentTime + .03 - info.start) / beat))};
+      ende: Number.isFinite(info.total) ? info.total * 4 / info.steps : Infinity,
+      // Auch noch ausstehende Anschläge im laufenden Viertel einplanen.
+      k: Math.max(0, Math.floor((ctx.currentTime - info.start) / beat))};
     lauf = l;
-    l.timer = setInterval(() => pumpe(l), 90);
+    l.vorplanen = info.probe && l.ende <= 24;
+    if (!l.vorplanen) l.timer = setInterval(() => pumpe(l), 90);
     pumpe(l);
   }
 
@@ -133,6 +166,7 @@
   }
 
   function zeige() {
+    if (typeof document === 'undefined') return;
     const b = document.getElementById('backing');
     if (!b) return;
     b.setAttribute('aria-pressed', String(an));

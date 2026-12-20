@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
 <link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=9">
-<link rel="stylesheet" href="gitarrenstudio-assets/reise.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/reise.css?v=2">
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 </head>
@@ -112,6 +112,14 @@
 </div>
 <div id="reiseAktionen" hidden>
   <div class="reiseLeiste"><button id="reiseQuiz"><svg><use href="#wave"/></svg>Hörtest</button><button id="reiseSprache" aria-controls="reiseHinweis" aria-expanded="false"><svg><use href="#mic"/></svg><span>Sprachsteuerung</span></button><a href="gitarrenstudio-assets/Uebungsreise.pdf" download="Uebungsreise.pdf">Heft ↓</a></div>
+  <div id="bandBogen">
+    <button id="bandStart"><svg><use href="#note"/></svg><span id="bandTitle">Bandprobe</span><span id="bandHint"></span><svg><use href="#play"/></svg></button>
+    <div id="bandResult" hidden>
+      <div class="row"><strong id="bandSummary" role="status"></strong><button id="bandClose" aria-label="Bandprobe beenden">Schliessen</button></div>
+      <div class="row"><button id="bandEasier">Langsamer</button><button id="bandAgain">Nochmal</button><button id="bandNext">Nächste Übung ›</button></div>
+    </div>
+    <div id="bandNotice" role="status"></div>
+  </div>
   <div id="reiseHinweis" hidden>Dein Browser kann Mikrofonton an seinen Sprachdienst senden. Nutze Kopfhörer. Sag „Mikro aus“ zum Beenden.<button id="reiseErlauben" class="prime">Sprachsteuerung aktivieren</button></div>
   <div id="reiseMeldung" role="status"></div>
   <div id="reiseAudio" role="status" hidden><span>Daniels Stimme lädt …</span><button id="reiseLaden" hidden>Neu laden</button></div>
@@ -222,7 +230,9 @@
 <script src="gitarrenstudio-assets/reise.js?v=1"></script>
 <script src="gitarrenstudio-assets/notenband.js?v=1"></script>
 <script src="gitarrenstudio-kurs/sprachbefehl.js?v=d8ff768e9a"></script>
-<script src="gitarrenstudio-assets/reisehilfe.js?v=1"></script>
+<script src="gitarrenstudio-assets/mitlesen.js?v=1"></script>
+<script src="gitarrenstudio-assets/bandprobe.js?v=1"></script>
+<script src="gitarrenstudio-assets/reisehilfe.js?v=2"></script>
 <script src="gitarrenstudio-assets/kurs.js?v=3"></script>
 <script src="gitarrenstudio-assets/percussion.js?v=1"></script>
 <script src="gitarrenstudio-assets/meister.js?v=1"></script>
@@ -231,20 +241,20 @@
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
-<script src="gitarrenstudio-assets/begleitung.js?v=1"></script>
-<script src="gitarrenstudio-assets/audio.js?v=9"></script>
+<script src="gitarrenstudio-assets/begleitung.js?v=2"></script>
+<script src="gitarrenstudio-assets/audio.js?v=10"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=4"></script>
 <script src="gitarrenstudio-assets/noten.js?v=3"></script>
 <script src="gitarrenstudio-assets/artikulation.js?v=1"></script>
-<script src="gitarrenstudio-assets/lehrerlippen.js?v=3"></script>
-<script src="gitarrenstudio-assets/unterricht.js?v=6"></script>
+<script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
+<script src="gitarrenstudio-assets/unterricht.js?v=7"></script>
 <script src="gitarrenstudio-assets/bewegung.js?v=8"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=1"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=3"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
-<script src="gitarrenstudio-assets/studio.js?v=11"></script>
+<script src="gitarrenstudio-assets/studio.js?v=12"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>

@@ -47,7 +47,7 @@
     KURS=reise?window.REISE:pro?window.MEISTER:perc?window.PERCUSSION:window.KURS;
     key=reise?'aban.uebungsreise.v1':pro?'aban.profi.v1':perc?'aban.percussion.v1':'aban.gitarrenstudio.v1';
     data={nr:0,done:[],tempo:{},best:{},click:true,loop:false};
-    if(reise)data.quiz={};
+    if(reise){data.quiz={};data.proben={}}
     if(pro)Object.assign(data,{range:{},pulse:'all',tests:{},highs:{}});
     saved=true;
     try{
@@ -60,6 +60,9 @@
           if(previous[field]&&typeof previous[field]==='object')data[field]=previous[field];
         }
         if(reise)KURS.forEach((_,i)=>{
+          const last=previous.proben?.[i];
+          if(last&&Number.isInteger(last.mask)&&last.mask>=0&&last.mask<15&&Number.isSafeInteger(last.count)&&last.count>=0)
+            data.proben[i]={mask:last.mask,count:last.count};
           const value=previous.quiz?.[i];
           if(Number.isInteger(value)&&value>=0&&value<=3)data.quiz[i]=value;
         });
@@ -112,7 +115,7 @@
     data.nr=nr;
     if(perc&&!pro)data.lastAZ=lastAZ;
     try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('aban.studio.path',reise?'reise':pro?'pro':perc?'perc':'guitar')}catch(_){saved=false}
-    if(reise)reiseUI.progress(nr,data);
+    if(reise){reiseUI.progress(nr,data);probe.update()}
     $('save').textContent=saved?'Fortschritt auf diesem Gerät gespeichert.':'Der Fortschritt gilt nur für diese Sitzung.';
   }
   function chapters(){
@@ -344,6 +347,7 @@
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
   function stop(){
+    probe.cancel();
     if($('notenband').childElementCount)Notenband.light($('notenband'),-1);
     ++serial;Zeitlupe.close();Unterricht.cancel();Handbild.stop();Sound.stop();
     if(action==='teach'&&pattern)Handbild.reset(pattern,bpm,l.a.length);
@@ -620,6 +624,8 @@
     if(e.target.closest('.notate')){stop();tabs=!tabs;rhythm()}
   });
   function modal(title){
+    // Ton- und Timingtests brauchen das Mikrofon exklusiv.
+    if(reise&&['Toncheck','Solo mit Toncheck','Live-Timing','Noten lesen'].includes(title))reiseUI.stopMic();
     if(lib.open)lib.close();
     stop();$('modalTitle').textContent=title;
     $('body').replaceChildren();
@@ -775,9 +781,19 @@
     }
   });
   window.addEventListener('pagehide',()=>{if(pop.open)pop.close();stop()});
+  const context=()=>({nr,l,action,bpm,data,mode,bar,active:reise});
+  const probe=Bandprobe.init({
+    get:context,stop,select,pace:speed,save:()=>{store();complete();chapters()},
+    run(options){
+      Unterricht.cancel(true);
+      if(bar!=='ab'||mode!=='demo'){bar='ab';mode='demo';rhythm()}
+      action='teach';controls();
+      Unterricht.start({bpm,reise,noten:!!l.solo,steps:l.a.length,light,sign,close:true,pro:false,second:l.b,...options});
+    }
+  });
   const reiseUI=Reisehilfe.init({
-    select,stop,assets,modal,store,
-    get:()=>({nr,l,action,bpm,data,mode,bar,active:reise}),
+    select,stop,assets,modal,store,probe,
+    get:context,
     listen:next=>{stop();mode=next;rhythm();start()},
     pace:d=>{const teach=action==='teach';speed(d);if(teach)$('teach').click()}
   });

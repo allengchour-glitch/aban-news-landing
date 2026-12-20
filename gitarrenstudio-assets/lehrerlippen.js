@@ -54,7 +54,7 @@
     }
     // Nur die mitgelieferte Aufnahme hat diese zusätzlichen Lautzeiten.
     // Bei einem eigenen Sprachpaket kann derselbe Satz anders betont sein.
-    const original=window.Daniel?.[voice]||window.Meisterstimme?.[voice]||window.Livestimme?.[voice];
+    const original=window.Reisestimme?.[voice]||window.Daniel?.[voice]||window.Meisterstimme?.[voice]||window.Livestimme?.[voice];
     const marks=original?.lip===curve && window.Artikulation?.[voice];
     if(marks){
       for(let k=0;k<marks.length;k+=2){

@@ -130,7 +130,7 @@ window.Unterricht=(()=>{
     try{localStorage.setItem('aban.studio.mitlesen',reading?'1':'0')}catch(_){}
   };
   function captions(voice,start,valid){
-    const lines=config.pro&&!clips?.[voice]&&window.Sprechzeilen?.[voice];
+    const lines=config.reise ? window.Mitlesen?.[voice] : config.pro&&!clips?.[voice]&&window.Sprechzeilen?.[voice];
     if(!lines?.length)return;
     let prev=-1;
     function tick(){
@@ -171,7 +171,7 @@ window.Unterricht=(()=>{
     clearCaptions();
     pauseState();
     ++generation;running=false;
-    if(reset)index=0;
+    if(reset||config?.band)index=0;
     box.hidden=true;
     stage.classList.remove('teaching');
     $('teach').setAttribute('aria-pressed','false');
@@ -201,15 +201,17 @@ window.Unterricht=(()=>{
     pauseState();
     Sound.stop();Handbild.stop(true);
     index=n;
-    const {parts,bpm,steps,light,end,fail}=config;
+    const {parts,steps,light,end,fail}=config;
+    const bpm=parts[index].bpm??config.bpm;
+    config.onPart?.(index);
     const row=parts[index], valid=()=>id===generation&&running;
     const error=()=>{if(valid())fail()};
     const phase=$('phase');
     $('prevPart').disabled=index===0;$('nextPart').disabled=index===parts.length-1;
-    $('chapterPos').textContent='Teil '+(index+1)+' / '+parts.length;
+    $('chapterPos').textContent=config.band?(index+1)+'/4 · '+bpm+' BPM':'Teil '+(index+1)+' / '+parts.length;
     $('teachTrack').firstElementChild.style.width=100*(index+1)/parts.length+'%';
     const label=(config.pro||config.reise)?(row.pattern.length>config.steps?'Beide Takte':row.pattern===config.second?'Takt 2':'Takt 1'):'';
-    phase.textContent='Erklärung';
+    phase.textContent=row.title||'Erklärung';
     sentence.textContent=row.text;
     bar.hidden=true;
     const advance=()=>{
@@ -250,7 +252,7 @@ window.Unterricht=(()=>{
       const lit=i=>fields.forEach((el,j)=>el.classList.toggle('on',j===i));
       let shownTurn=-1;
       // Der Puls bleibt in den Antworttakten als Orientierung hörbar.
-      Sound.start({pattern:sequence,bpm,steps,metronome:true,countIn:true,
+      Sound.start({pattern:sequence,bpm,steps,metronome:true,countIn:true,backing:!!row.band,bandPattern:row.band?row.pattern:null,
         onReady(t){
           if(!valid())return;
           Handbild.reset(row.pattern,bpm,steps,true);
@@ -268,14 +270,14 @@ window.Unterricht=(()=>{
             if(shownTurn<0&&teacher)Handbild.prepare(false,config.close,true);
             if(shownTurn>=0&&!teacher&&shownTurn<row.play)Handbild.prepare(true);
             shownTurn=turn;
-            phase.textContent=teacher?'Hör zu · '+(turn+1)+' / '+row.play:'Jetzt du · '+(turn-row.play+1)+' / '+row.repeat;
-            sentence.textContent=(label?label+' · ':'')+(teacher?(row.repeat?'Spiel mit. Gleich übernimmst du allein.':'Achte auf die Bewegung und den Klang.'):'Du spielst allein. Der Klick hilft dir, das Tempo zu halten.');
+            phase.textContent=teacher?(row.band?'Spiel mit · ':'Hör zu · ')+(turn+1)+' / '+row.play:'Jetzt du · '+(turn-row.play+1)+' / '+row.repeat;
+            sentence.textContent=row.band?(teacher?'Spiel mit Daniel und der Band.':'Übernimm die Gitarre. Die Band spielt weiter.'):(label?label+' · ':'')+(teacher?(row.repeat?'Spiel mit. Gleich übernimmst du allein.':'Achte auf die Bewegung und den Klang.'):'Du spielst allein. Der Klick hilft dir, das Tempo zu halten.');
           }
           lit(pos);
           if(leser){zeigeTakt(pos);Notenband.light(leser,pos)}
           if(teacher&&row.pattern[pos]!=='.')light(row.pattern[pos]);
         },
-        onDone:advance
+        onDone(){if(valid()){config.played?.(index);advance()}}
       }).catch(error);
     }
     Handbild.prepare(true,false,false,true);
@@ -285,9 +287,10 @@ window.Unterricht=(()=>{
   }
   function start(options){
     config=options;running=true;
+    if(options.band)index=options.at;
     if(index>=options.parts.length)index=0;
     $('teach').setAttribute('aria-pressed','true');
-    $('teach').lastElementChild.textContent='Unterricht stoppen';
+    $('teach').lastElementChild.textContent=config.band?'Probe stoppen':'Unterricht stoppen';
     box.hidden=false;stage.classList.add('teaching');
     block(index);
     stage.scrollIntoView({block:'start',behavior:'instant'});
