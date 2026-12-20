@@ -5430,3 +5430,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Metricool | Termin 471833035 einzeln nachgelesen. | [TikTok 08.05](https://www.tiktok.com/@luxestyle.ch/video/7721278705917578535) PUBLISHED. Fremdablauf mit abweichender Musik konfiguriert. Keine eigene Ausspielung. |
 
 [LUXESTYLE_R482_20261220_FOTO]
+
+### 08.51 Uhr Zürich · R483 · Kaufwege und Kalender
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG / MERCHANT-CH | [Uhr](https://luxestyle.ch/fr/products/damen-armbanduhr-mit-lederarmband-094400) um fünf Fotozuordnungen ergänzt, DE/FR mobil geprüft. | 12 Wechsel korrekt. Sechs französische CH-Angebote für kostenlose Einträge zugelassen, Bild und Preis CHF 19.90 bestätigt. |
+| SEO-KAUFWEG | [Weihnachtsdeko](https://luxestyle.ch/fr/products/kletternder-weihnachtsmann-9186dd) um 14 fehlende FR-Werte ergänzt. | Acht Auswahlbilder und Preise CHF 19.90 bis 22.90 kontrolliert. Acht mobile Wechsel nach Gegenprobe bestätigt. Google FR für Leiter A unbekannt. |
+| Metricool | 112 UUIDs geprüft. TikTok 471834354 mit Original und Tags verglichen. | 97 künftige Termine, neun TikTok-Musikabweichungen. Weihnachtsmann mit rueckhol, Wechsel auf Entwurf angefragt. Nichts umgestellt. |
+| Betrieb | Ads-Entwurf, Drive, Shopify und Mails nachgelesen. | Keine Anzeigenänderung. Master ohne neue sichtbare Quellen. #1059 und #1068 ohne Versandbeleg. |
+
+[LUXESTYLE_R483_20261220_AUSWAHL]
