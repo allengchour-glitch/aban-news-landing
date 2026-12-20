@@ -12,6 +12,7 @@
  * Bei practice zuerst vier Viertel (-4 … -1, Runde 0), dann ohne Vorspiel.
  * start ist der Zeitpunkt von Schritt 0. clicks(bool) schaltet das Metronom
  * auch im laufenden Takt. Der Einzähler bleibt immer hörbar.
+ * backing:true legt beim Mitspielen die Begleitung (begleitung.js) auf dieselbe Uhr.
  */
 (function () {
   'use strict';
@@ -142,6 +143,7 @@
     generation++;
     if (transport) clearTimeout(transport.timer);
     transport = null;
+    if (window.Begleitung) window.Begleitung.stop();
     const at = now();
     for (const node of playing) {
       // Sonst würde beim nächsten Start noch der alte Ton ausblenden.
@@ -322,7 +324,7 @@
   }
 
   async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false, pulse = 'all',
-                        practice = false, onStep, onDone, onReady}) {
+                        practice = false, backing = false, onStep, onDone, onReady}) {
     if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
         ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
         !(rounds === Infinity || (Number.isSafeInteger(rounds) && rounds > 0))) {
@@ -348,6 +350,10 @@
       t.start = now() + 0.045 + (practice||countIn ? 4 * t.beat : 0);
       if(song&&rounds===Infinity&&!practice)loopSong(song,t.start,t.interval*pattern.length);
       pump(t);
+      // Begleitung nur beim Mitspielen: nie im Takt-Test (Mikrofon) und nie über einem Song.
+      if (backing && !song && !practice && window.Begleitung) {
+        window.Begleitung.plan({pattern, steps, start:t.start, interval:t.interval, total:t.total}, ctx, bus);
+      }
       if (onReady) onReady({start:t.start, interval:t.interval, numbers:t.numbers});
       return token === generation;
     } catch (error) {
