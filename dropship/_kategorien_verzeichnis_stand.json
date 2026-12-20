@@ -1,13 +1,11 @@
 {
- "stand": "2026-12-19T08:33Z",
+ "stand": "2026-12-20T15:49Z",
  "links_alt": 1536,
- "links_neu": 1536,
+ "links_neu": 1537,
  "rueckgang": 0,
  "neu": [
-  "de-auswahl"
- ],
- "weg": [
   "angeln"
  ],
+ "weg": [],
  "geschrieben": true
 }
