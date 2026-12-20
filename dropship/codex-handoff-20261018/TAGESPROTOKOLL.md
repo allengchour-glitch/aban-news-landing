@@ -5563,3 +5563,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kaufweg | [Deutsch](https://luxestyle.ch/) und [Französisch](https://luxestyle.ch/fr) öffentlich bei 390 und 1440 px geprüft. | Alle vier Produkte pro Ansicht mit Bild, Preis und erreichbarem Link. Alle acht Produktseiten mit korrekter Variante und aktivem Warenkorbknopf. Vier weitere Links für Geschenke und Kategorien erreichbar. Kein Testkauf. |
 
 [LUXESTYLE_R494_20261220_LIVE]
+
+### 13.54 Uhr Zürich · R495 · Creolen auf der Startseite
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Startseite | In der mittleren Kachel das Foto am Ohr durch die beiden goldfarbenen Creolen ohne Person ersetzt. Deutsche und französische Vorschau auf Handy und Desktop geprüft. | Version d1d206d1 gespeichert und zurückgelesen. Nur die Startseitenkachel geändert. Noch nicht veröffentlicht. |
+| Kaufweg | Modell 1 und Originalfoto mit Shopify und den öffentlichen Produktseiten DE/FR abgeglichen. | Variante 67870931517831 für CHF 26.90 mit aktivem Warenkorbknopf. Links und Galerie unverändert. |
+
+[LUXESTYLE_R495_20261220_CREOLEN]
