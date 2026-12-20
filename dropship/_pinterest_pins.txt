@@ -140,3 +140,7 @@
 2026-12-20T16:13:38.301Z	beheizbarer-futternapf-aus-edelstahl-fur-tiere-710784	Geschenkideen Schweiz	metricool:477177718	neu-eingetroffen	bild=roh
 2026-12-20T18:44:42.045Z	fleecegefuttertes-kariertes-langarmhemd-fur-he-602400	Herrenmode Schweiz	metricool:477349571	neu-eingetroffen	bild=roh
 2026-12-20T20:51:44.680Z	matte-keramikvase-mit-farbglasur-93ed54	Wohnen & Deko	metricool:477494764	neu-eingetroffen	bild=roh
+2026-12-20T22:28:31.987Z	herren-halbschuhe-mit-plateausohle-617900	Herrenmode Schweiz	metricool:477599961	neu-eingetroffen	bild=roh
+2026-12-20T22:29:32.471Z	herren-schnurstiefel-mit-keilabsatz-620600	Herrenmode Schweiz	metricool:477601010	neu-eingetroffen	bild=roh
+2026-12-20T22:30:11.939Z	gefutterte-worker-boots-mit-dicker-sohle-624600	Herrenmode Schweiz	metricool:477601569	neu-eingetroffen	bild=roh
+2026-12-20T22:30:54.580Z	herren-stiefeletten-mit-dicker-sohle-039936	Herrenmode Schweiz	metricool:477602365	neu-eingetroffen	bild=roh

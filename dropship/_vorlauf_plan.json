@@ -1647,34 +1647,38 @@
   "pin-20261225T1340": {
    "basis_utc": "2026-12-25T13:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (brusttasche-aus-canvas-313984): Text 21.90 ≠ live 24.90–24.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "brusttasche-aus-canvas",
-    "pid:16813076676999"
+    "herren-halbschuhe-mit-plateausohle",
+    "pid:16819588006279"
    ],
-   "letzter_versuch": "2026-12-18T13:46:08Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-18T13:46:08Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:27:50Z",
+   "mc_ids": [
+    477599961
+   ],
+   "reserviert_um": "2026-12-20T22:27:50Z",
+   "status": "geplant",
    "termin_utc": "2026-12-25T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261225T1610": {
    "basis_utc": "2026-12-25T16:10:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (wasserdichte-reisetasche-aus-oxford-gewebe-720000): Text 24.90 ≠ live 27.90–27.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "pid:16813307036039",
-    "wasserdichte-reisetasche-aus-oxford-gewebe"
+    "herren-schnurstiefel-mit-keilabsatz",
+    "pid:16819585089927"
    ],
-   "letzter_versuch": "2026-12-18T16:25:09Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-18T16:25:09Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:28:41Z",
+   "mc_ids": [
+    477601010
+   ],
+   "reserviert_um": "2026-12-20T22:28:41Z",
+   "status": "geplant",
    "termin_utc": "2026-12-25T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261225T1840": {
    "basis_utc": "2026-12-25T18:40:00Z",
@@ -1697,18 +1701,20 @@
   "pin-20261225T2050": {
    "basis_utc": "2026-12-25T20:50:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (fahrrad-fronttasche-3-7-l-wasserdicht-23e217): Text 26.90 ≠ live 28.90–28.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "fahrrad-fronttasche-3-7-l-wasserdicht-23e217",
-    "pid:16814484947335"
+    "gefutterte-worker-boots-mit-dicker-sohle",
+    "pid:16819583713671"
    ],
-   "letzter_versuch": "2026-12-18T21:46:02Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-18T21:46:02Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:29:41Z",
+   "mc_ids": [
+    477601569
+   ],
+   "reserviert_um": "2026-12-20T22:29:41Z",
+   "status": "geplant",
    "termin_utc": "2026-12-25T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261226T1340": {
    "basis_utc": "2026-12-26T13:40:00Z",
@@ -1749,18 +1755,20 @@
   "pin-20261226T1840": {
    "basis_utc": "2026-12-26T18:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (dreiteiliges-gestricktes-hut-und-schalset-652000): Text 22.90 ≠ live 25.90–25.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "dreiteiliges-gestricktes-hut-und-schalset",
-    "pid:16816463610247"
+    "herren-stiefeletten-mit-dicker-sohle",
+    "pid:16819583156615"
    ],
-   "letzter_versuch": "2026-12-19T18:43:07Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-19T18:43:07Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:30:21Z",
+   "mc_ids": [
+    477602365
+   ],
+   "reserviert_um": "2026-12-20T22:30:21Z",
+   "status": "geplant",
    "termin_utc": "2026-12-26T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261226T2050": {
    "basis_utc": "2026-12-26T20:50:00Z",
@@ -4366,7 +4374,7 @@
   "youtube-20261226T0620": {
    "basis_utc": "2026-12-26T06:20:00Z",
    "format": "youtube",
-   "grund": "rc=3:  cjreel-1610539535660756992 (Strafe 20, vorher Platz 1)\n\n⛔ Kein Post — Produkt nicht kaufbar/pruefbar (Produkt existiert nicht mehr): cjreel-1610539535660756992",
+   "grund": "rc=3:  cjreel-1650408689532145664 (Strafe 20, vorher Platz 1)\n\n⛔ Kein Post — Produkt nicht kaufbar/pruefbar (Produkt existiert nicht mehr): cjreel-1650408689532145664",
    "handle": "gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584",
    "handles": [
     "gefutterte-hundejacke-aus-baumwolle-mit-fleece",
@@ -4374,12 +4382,12 @@
     "pid:16812584337799",
     "pid:1693870317166403584"
    ],
-   "letzter_versuch": "2026-12-20T22:26:26Z",
+   "letzter_versuch": "2026-12-20T22:26:39Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-20T22:26:26Z",
-   "status": "reserviert",
+   "reserviert_um": "2026-12-20T22:26:39Z",
+   "status": "offen",
    "termin_utc": "2026-12-26T06:20:00Z",
-   "versuche": 3
+   "versuche": 4
   },
   "youtube-20261226T1505": {
    "basis_utc": "2026-12-26T15:05:00Z",
@@ -4403,38 +4411,42 @@
   "youtube-20261227T0620": {
    "basis_utc": "2026-12-27T06:20:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Preis veraltet (dreiteiliges-sport-und-yoga-set-126784): Text 31.90 ≠ live 33.90–33.90",
-   "handle": "dreiteiliges-sport-und-yoga-set-126784",
+   "grund": "",
+   "handle": "unifarbener-hoodie-mit-reissverschluss-621400",
    "handles": [
-    "dreiteiliges-sport-und-yoga-set",
-    "dreiteiliges-sport-und-yoga-set-126784",
-    "pid:16812901073287"
+    "pid:15476165443969",
+    "unifarbener-hoodie-mit-reissverschluss",
+    "unifarbener-hoodie-mit-reissverschluss-621400"
    ],
-   "letzter_versuch": "2026-12-20T06:44:56Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-20T06:44:56Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:26:53Z",
+   "mc_ids": [
+    477598463
+   ],
+   "reserviert_um": "2026-12-20T22:26:53Z",
+   "status": "geplant",
    "termin_utc": "2026-12-27T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261227T1505": {
    "basis_utc": "2026-12-27T15:05:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Preis veraltet (handbetriebener-elektroplattier-schaler-173568): Text 25.90 ≠ live 28.90–28.90",
-   "handle": "handbetriebener-elektroplattier-schaler-173568",
+   "grund": "",
+   "handle": "bucherregal-laterne-aus-eisen-614200",
    "handles": [
-    "handbetriebener-elektroplattier-schaler",
-    "handbetriebener-elektroplattier-schaler-173568",
-    "pid:16815422701959"
+    "bucherregal-laterne-aus-eisen",
+    "bucherregal-laterne-aus-eisen-614200",
+    "pid:15466023420289"
    ],
-   "letzter_versuch": "2026-12-20T15:39:08Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-20T15:39:08Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T22:27:26Z",
+   "mc_ids": [
+    477599099
+   ],
+   "reserviert_um": "2026-12-20T22:27:26Z",
+   "status": "geplant",
    "termin_utc": "2026-12-27T15:05:00Z",
-   "versuche": 0
+   "versuche": 2
   }
  },
- "stand": "2026-12-20T22:26:26Z",
+ "stand": "2026-12-20T22:31:01Z",
  "version": 1
 }
