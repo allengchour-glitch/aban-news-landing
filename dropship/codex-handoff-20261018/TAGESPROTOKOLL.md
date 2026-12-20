@@ -5510,3 +5510,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kauf und Versand | Kaufwache und relevante Mails abgeglichen. | Seit 09.38.20 Uhr bis 11.23 Uhr kein neuer Auftrag. Versand #1059, #1062 und #1068 offen. |
 
 [LUXESTYLE_R489_20261220_KAUFWEG]
+
+### 11.51 Uhr Zürich · R490 · Anzeigenstatus
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google Ads | Beide Shopping-Tests bis zur Anzeige geprüft und heutige Auslieferung bestätigt. | Beide bereits aktiv und genehmigt. Bessere Produkte 1712 mit 426 Einblendungen, 7 Klicks und CHF 3.03. Schmuck 1712 mit 66 Einblendungen, 1 Klick und CHF 0.18. Kein Kaufnachweis aus Klicks. |
+| Microsoft Ads | Beide importierten Kampagnen, Gruppen und Produktanzeigen geprüft. | Alle sechs Objekte aktiv. Auslieferung offen. |
+| Meta und TikTok | [Änderungsbeleg](https://app.hypd.ai/change-history?account=act_1009159934884793) und [Stopp](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/GEDAECHTNIS-JOURNAL.md#L276) abgeglichen. | Meta Schmuck ohne Anzeige, letzter Versuch mit Fehler 3858385. Instagram-Boost separat offen. TikTok laut Journal bei CHF 30.18 pausiert, Livezugriff tarifbedingt gesperrt. Keine Werbeänderung. |
+| Kaufwache | Seit 09.38.20 Uhr eng nachgelesen. | Bis 11.50 Uhr keine neue Bestellung. |
+
+[LUXESTYLE_R490_20261220_ADS]
