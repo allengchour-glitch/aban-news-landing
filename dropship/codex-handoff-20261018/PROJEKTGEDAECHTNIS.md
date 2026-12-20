@@ -1,3 +1,9 @@
+# R498 · 20.12.2026 · Cascade Modell 1
+
+Der Inhaber hat [Suno A · Licht auf Gold](https://suno.com/song/0b911596-234a-49ed-9b5b-121fee983e86) für luxe_cascade_creolen_20261122 gewählt. Auch [B](https://suno.com/song/d03475e2-49e8-47c5-89cc-0e0642012b01) gefällt und bleibt Alternative. Nur A wurde heruntergeladen. Für diesen Master gilt §11 mit der neuen Musikauswahl. Kein Cascade-Premium.m4a, keine Stimme oder Zusatzspur, keine weiteren Credits. Zeitplan unverändert zurückgelesen.
+
+Schnittpaket /workspace/shared/downloads/Cascade-Suno-A.zip mit schnitt/Cascade-Suno-A-18s.wav. SHA-256 gemäss ARBEITSSTAND addendum498 gegenprüfen. Die 18-s-Fassung passt zu den Schnitten bei 4, 10 und 15 s. Dateiprüfung bestanden, Import in der Schnittsoftware offen. Im [Materialeingang](https://drive.google.com/drive/folders/167WUXHi_ssPCjPhc1mImngI0bJXuinzs) waren keine Aufnahmen sichtbar. Als Nächstes drei Kameraoriginale, kommerzielle Nutzungsrechte und Ton am fertigen Bild prüfen. Keine Film- oder Anzeigenfreigabe.
+
 # R497 · 20.12.2026 · Liveanzeigen und Hörprobe
 
 KAUFZIEL_20261220 bis 15.00.31 Uhr Zürich ohne Treffer. Google lieferte aus. Der [HYPD-Entwurf](https://app.hypd.ai/change-history?account=7198263241) ns70h9rz8gz9w6sc8jn691x3j98mfnrh gilt bis 21.12. um 15.07 Uhr Zürich. Nur die exakten Ausschlüsse «guess smart watch» und «qinux shop» in Gruppe 203238801735, drei Klicks für CHF 1.25. Keine Warnung. Zustimmung angefragt. Ohne konkretes Ja keine Anwendung.
