@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 490,
-  "updatedAt": "2026-12-20T10:52:03Z",
+  "revision": 491,
+  "updatedAt": "2026-12-20T11:08:54Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93817,6 +93817,91 @@
       "microsoft": "189309385 · 572639574 / 1187475037860158 / 74217418305496 und 572639575 / 1181977479643081 / 73873820890118 jeweils Active auf allen drei Ebenen. Je 5 Tagesbudget laut API. Auslieferung unbekannt.",
       "meta": "act_1009159934884793 · 120255113765430202 PAUSED, Gruppe 120255113765510202 ACTIVE effektiv CAMPAIGN_PAUSED. Kein zugehöriges Anzeigenobjekt. HYPD ns794g0h449am47exkddq8scvx8mb7z4 vom 18.12. meldet Fehler 3858385, Creative allein liefert nicht. Keine neue Bestätigung der Authentifizierung. boost-schmuck-1712 separat, Status und Ausgaben offen. Vor neuem Versuch Authentifizierung und Doppelbelegung klären.",
       "tiktok": "7691398659300179974 · Test 1884929311152193 laut GEDAECHTNIS-JOURNAL.md Z. 276 um 11.10 Zürich bei CHF 30.18 ohne Kauf pausiert. HYPD ohne Konto, Windsor bestätigt Konto, Tarif blockiert Abruf. Keine erneute Aktivierung ohne konkreten Entscheid und Liveprüfung."
+    }
+  },
+  "addendum491": {
+    "run": "R491",
+    "at": "2026-12-20T11:08:54Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T11:04:28Z",
+      "windowComplete": true,
+      "firstMatch": null
+    },
+    "ads": {
+      "meta": {
+        "account": "act_1009159934884793",
+        "campaign": "120255113765430202",
+        "adset": "120255113765510202",
+        "creative": "1526862895964921",
+        "effective": "CAMPAIGN_PAUSED",
+        "adMissing": true,
+        "error": "3858385",
+        "next": "Authentifizierung und separaten Boost prüfen, keine doppelte Anzeige."
+      },
+      "tiktok": {
+        "account": "7691398659300179974",
+        "campaign": "1884929311152193",
+        "status": "unknown",
+        "lastEvidence": "Journal 20.12. 11.10 Uhr Zürich, DISABLE bei CHF 30.18",
+        "restart": "Inhaber wünscht auch TikTok wieder an. Livezustand, Kosten, Restlaufzeit, ursprüngliche Grenzen CHF 20/Tag und CHF 40 gesamt vor Aktivierung prüfen. Keine Verlängerung.",
+        "previewOnly": true
+      },
+      "writes": false
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "productId": "15431606829441",
+      "variantId": "67870931517831",
+      "chf": 26.9,
+      "shopifyVideoUnchanged": "69697518698881",
+      "drive": "Keine Originale oder neuen Belege im Eingangsordner",
+      "missing": [
+        "A 11 s",
+        "B 8 s",
+        "C 7 s",
+        "Schnitt- und Werberechte",
+        "Hörabnahme"
+      ],
+      "timeline": "B/A/C/A, 540 Frames, 4 Titel",
+      "mp4": false,
+      "packageSha256": "2c97c9f06b65183611f866d67c9621a411caca80caa5b90a1975c3c20f4c07d0",
+      "package": "Cascade-Schnittpaket-R491.zip im Lauf, keine Registeränderung"
+    },
+    "SEO-KAUFWEG": {
+      "locale": "fr",
+      "translationsConfirmed": 14,
+      "publicVariantLinksDEFR": 8,
+      "products": [
+        {
+          "id": "15497447080321",
+          "variants": [
+            "67879681819015",
+            "67879681851783",
+            "67879681884551"
+          ],
+          "chf": 22.9,
+          "added": 9,
+          "merchantCH": "3 FR FREE_LISTINGS und SHOPPING_ADS zugelassen",
+          "ads": "not_eligible_in_any_campaign beim Abruf"
+        },
+        {
+          "id": "15497464709505",
+          "variants": [
+            "56099990765953"
+          ],
+          "chf": 23.9,
+          "added": 5,
+          "merchantCH": "unbekannt, keine FR-Zeile",
+          "open": "Breite 12 cm im DE-Text und 12,5 cm im Bild, Material nicht gesichert"
+        }
+      ],
+      "compare": "Ab 28.12. bei verfügbarem Tagesabruf CH je URL 21.–27.12. gegen 13.–19.12."
     }
   }
 }
