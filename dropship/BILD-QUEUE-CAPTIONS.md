@@ -1,4 +1,4 @@
-# Bild-Queue-Captions — ehrliche Laden-Sprache · Stand 2026-12-19 14:34 UTC
+# Bild-Queue-Captions — ehrliche Laden-Sprache · Stand 2026-12-20 11:04 UTC
 
 Werkzeug `automation/bild_queue_captions_ehrlich.py` (täglich im Aufseher). ready: 0 · heute umgebaut: 0
 
