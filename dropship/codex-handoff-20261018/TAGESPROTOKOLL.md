@@ -5585,3 +5585,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | Schnitt C nach A bei Bild 450 und alle 540 Bildzuordnungen geprüft. Sechs Texte ergänzt. | Originale A, B, C, Rechte und Hörabnahme fehlen. Kein Export. Um 19 Uhr fällige Termine und nächste Konflikte nachlesen. |
 
 [LUXESTYLE_R496_20261220_NACHMITTAG]
+
+### 15.12 Uhr Zürich · R497 · Manuelle Anzeigenprüfung und Hörproben
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 | Shopify chronologisch nach 09.38.20 bis 15.00.31 Uhr geprüft. | Keine Bestellung im Fenster. Wache offen. |
+| Ads | Google, Microsoft, Meta und TikTok zum manuellen Auftrag geprüft. [Zwei exakte Ausschlüsse](https://app.hypd.ai/change-history?account=7198263241) bei HYPD validiert. | Google heute bis zum Abruf 732 Einblendungen, 11 Klicks, CHF 4.50. Microsoft aktiv, Auslieferung offen. Meta Schmuck ohne Anzeige. TikTok live unbekannt. Kein Eingriff in laufende Werbung. |
+| SEO-KAUFWEG | [Kette](https://luxestyle.ch/fr/products/perlenkette-mit-schleifendesign-843650?variant=56064960692609) 15448899584385 / 56064960692609 und [Trail](https://luxestyle.ch/fr/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471252353) 15430462669185 / 55802471252353 mit den Werbezielen abgeglichen. | 18 FR-Werte und fünf FR-Bildtexte live ergänzt und nachgelesen. 20 mobile Wechsel geprüft. Je ein Ziel vorher und nachher, Bilder ohne eindeutige Zuordnung. Vier bestehende SEO-Felder bei Trail angefragt. |
+| MERCHANT-CH | Beide Sprachfassungen separat geprüft. | Modell 5 in Google auf Französisch für CHF 31.90 bestätigt. Trail XL FR kostenlos zugelassen, bezahltes Shopping CH an der CSS-Kapazitätsgrenze. Vergleich ab 28.12. |
+| Audio und Vorlauf | Zwei Suno-Instrumentalproben und einen kurzen ElevenLabs-Effekt erstellt. [Pin 14.40](https://www.pinterest.es/pin/1111333645588556522) nachgelesen. | Nur interne Hörproben. Kein neuer Film, kein Upload. Pin PUBLISHED aus bestehendem Ablauf. Konflikte aus R496 weiter offen. |
+
+[LUXESTYLE_R497_20261220_ADS_AUDIO]
