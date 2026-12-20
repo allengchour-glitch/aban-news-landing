@@ -1,3 +1,7 @@
+# R484 · 20.12.2026 · Automation und Werbeziele
+
+§19 und §30 gespeichert. Ab 14 Uhr auf echte Ausführung prüfen. Google 24637553211 und 24648692050 je CHF 5 Tagesbudget, Enddatum nicht ausgewiesen. Keine Ads-Änderung. Vier exakte Ausschlüsse warten auf konkrete Zustimmung. TikTok 471834354 vor dem 21.12. um 08.05 Uhr prüfen, kein eigenmächtiges Umstellen. Smartwatch 15479417635201 FR live und bei Google bestätigt. 28.12. frühester Vergleich, Test ab 17.12. mit unvollständiger Vorwoche. [Befunde und UUIDs](https://github.com/allengchour-glitch/aban-news-landing/blob/92afb8b3dff372682c1269f84de45dd17f626b58/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r484--20122026--anzeigen-auswahl-und-vorlauf)
+
 # R483 · 20.12.2026 · Varianten und TikTok
 
 Uhr 15450832142721 vollständig zugeordnet. Merchant FR CH 6/6 korrekt. Weihnachtsdeko 15483933131137 jetzt mit acht FR-Modellen. Google FR für Leiter A offen. Zwei Produktziele bleiben zwei. TikTok 471834354 am 21.12. um 08.05 Uhr mit Unshifted und rueckhol-0907. Umstellung auf Entwurf angefragt, keine Kopie. Tagesabrufe R481 erhalten. [Tagesprotokoll](TAGESPROTOKOLL.md#0851-uhr-zürich--r483--kaufwege-und-kalender)
