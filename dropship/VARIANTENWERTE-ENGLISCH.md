@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 08:51 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-20 08:16 UTC, Stand 2026-12-20 09:20 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **5'429**
-- Optionen mit englischen Werten (Kandidaten): 249
+- Produkte gesehen: **7'226**
+- Optionen mit englischen Werten (Kandidaten): 317
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 528
+- Werte mit unbekanntem Wort (unverändert): 728
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 8
+- übersprungen «kleidungsstueck-im-wert»: 9
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -24,6 +24,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** · 6 Sitzungen/30 T — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
+- `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -128,5 +129,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`european` 26, `code` 24, `⟨satzbau:adjektiv-vor-nomen⟩` 14, `tea` 14, `one` 13, `hat` 11, `dark` 10, `insert` 10, `color` 9, `01schwarz` 8, `01braun` 8, `degrees` 8, `rope` 8, `two` 7, `fur` 7, `braunes` 7, `hot` 7, `blossom` 7, `soft` 6, `diamond` 6, `cherry` 6, `handle` 6, `waist` 6, `stone` 6, `washed` 6, `elegant` 5, `background` 5, `cover` 5, `knopf` 5, `milk` 5, `meter` 5, `skin` 4, `cap` 4, `silbernes` 4, `raw` 4, `powder` 4, `oat` 4, `lotus` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `three` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `otg` 4, `layer` 3, `mokka` 3, `foot` 3, `covering` 3, `⟨satzbau:material-vor-farbe⟩` 3, `size` 3
+`european` 26, `⟨satzbau:adjektiv-vor-nomen⟩` 25, `code` 24, `acupuncture` 20, `magnetic` 20, `therapy` 20, `tea` 14, `one` 13, `water` 12, `hat` 11, `dark` 10, `color` 10, `insert` 10, `perforated` 10, `shell` 10, `elegant` 9, `cherry` 9, `01schwarz` 8, `01braun` 8, `blossom` 8, `waist` 8, `degrees` 8, `rope` 8, `soft` 7, `two` 7, `fur` 7, `braunes` 7, `milk` 7, `hot` 7, `cocoa` 7, `stone` 7, `filter` 7, `diamond` 6, `sunflower` 6, `powder` 6, `handle` 6, `washed` 6, `skin` 5, `background` 5, `light` 5, `cover` 5, `knopf` 5, `machine` 5, `fog` 5, `fruit` 5, `meter` 5, `3english` 5, `3chinese` 5, `4chinese` 5, `4english` 5, `cn` 5, `cap` 4, `silbernes` 4, `raw` 4, `oat` 4, `lotus` 4, `dreistufiger` 4, `gallium` 4, `nitride` 4, `three` 4
 
