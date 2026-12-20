@@ -1807,6 +1807,24 @@
    "termin_utc": "2026-12-27T16:10:00Z",
    "versuche": 1
   },
+  "pin-20261227T1840": {
+   "basis_utc": "2026-12-27T18:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "fleecegefuttertes-kariertes-langarmhemd-fur-he",
+    "pid:16818855117191"
+   ],
+   "letzter_versuch": "2026-12-20T18:44:03Z",
+   "mc_ids": [
+    477349571
+   ],
+   "reserviert_um": "2026-12-20T18:44:03Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T18:40:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -3556,19 +3574,20 @@
   "tiktok-20261225T0705": {
    "basis_utc": "2026-12-25T07:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (kugelbahn-bausteine-mit-aufbewahrungsbox-706624): Text 30.90 ≠ live 32.90–32.90",
-   "handle": "kugelbahn-bausteine-mit-aufbewahrungsbox-706624",
+   "grund": "",
+   "handle": "saugglas-buerste-88ba2a",
    "handles": [
-    "kugelbahn-bausteine-mit-aufbewahrungsbox",
-    "kugelbahn-bausteine-mit-aufbewahrungsbox-706624",
-    "pid:16811883725191"
+    "pid:15483793047937",
+    "saugglas-buerste-88ba2a"
    ],
-   "letzter_versuch": "2026-12-18T07:07:10Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-18T07:07:10Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-20T18:43:37Z",
+   "mc_ids": [
+    477348777
+   ],
+   "reserviert_um": "2026-12-20T18:43:37Z",
+   "status": "geplant",
    "termin_utc": "2026-12-25T07:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20261225T1205": {
    "basis_utc": "2026-12-25T12:05:00Z",
@@ -4358,6 +4377,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-20T17:54:03Z",
+ "stand": "2026-12-20T18:44:48Z",
  "version": 1
 }

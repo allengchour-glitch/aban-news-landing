@@ -1418,3 +1418,8 @@ pid:16815422701959
 slug:handbetriebener-elektroplattier-schaler
 pid:16818566758791
 slug:beheizbarer-futternapf-aus-edelstahl-fur-tiere
+name:saugglasbuerste
+pid:15483793047937
+slug:saugglas-buerste-88ba2a
+pid:16818855117191
+slug:fleecegefuttertes-kariertes-langarmhemd-fur-he
