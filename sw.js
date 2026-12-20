@@ -45,6 +45,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // fremde Hosts unangetastet
+  if (url.pathname === "/api/spielserver") return; // Netzwerkdiagnose braucht aktuelle Daten
   // Grosse Binaerdateien NICHT anfassen: clone/put von MB-GLBs brach auf manchen Geraeten
   // den Stream des Spiels ('Failed to fetch', User-Diagnose) und frisst Cache-Quota.
   if (url.pathname.indexOf("/models/") === 0 || url.pathname.indexOf("/audio/") === 0) return;

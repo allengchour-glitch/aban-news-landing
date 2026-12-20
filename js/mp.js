@@ -42,13 +42,15 @@
     { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
     { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
   ];
-  function mpPeerCfg() {
-    var i = 0; try { i = (+(localStorage.getItem("aban_broker") || 0)) % MP_BROKERS.length; } catch (e) {}
+  function startBroker() {
+    try { return Number(localStorage.getItem("aban_broker")) === 1 ? 1 : 0; } catch (e) { return 0; }
+  }
+  function mpPeerCfg(i) {
+    if (i == null) i = startBroker();
     var b = MP_BROKERS[i], o = { debug: 0, config: { iceServers: MP_ICE, sdpSemantics: "unified-plan" } };
     if (b) { o.host = b.host; o.port = b.port; o.secure = b.secure; if (b.path) o.path = b.path; }
-    return o;
+    return window.AbanNet ? window.AbanNet.options(o) : o;
   }
-  function mpNextBroker() { try { var i = ((+(localStorage.getItem("aban_broker") || 0)) + 1) % MP_BROKERS.length; localStorage.setItem("aban_broker", String(i)); } catch (e) {} }
 
   "use strict";
   var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // A–Z ohne I/O (Verwechslungsgefahr)
@@ -87,14 +89,15 @@
   // ===== Engine A: PeerJS + Cloud-Signaling ================================
   // noRegen=true (feste Public-Room-IDs für Quick-Match): bei unavailable-id NICHT neuen
   // Code würfeln, sondern scheitern -> MP.quick wechselt dann auf Beitreten.
-  function peerEngine(S, gameId, isHost, noRegen) {
+  function peerEngine(S, gameId, isHost, noRegen, broker) {
+    // Nach der Raumwahl bleiben alle weiteren Plätze auf demselben Server.
+    var pinned = broker === 0 || broker === 1;
+    S._broker = pinned ? broker : startBroker();
     if (!window.Peer) { S._setStatus("closed"); S._rej(new Error("PeerJS nicht geladen (js/vendor/peerjs.min.js)")); return; }
-    var peer = null, main = null, fast = null, ever = false, byUs = false, dying = false /* absichtliches Zerstoeren — unterdrueckt den Reconnect-Handler */, tmo = null, tries = 0, retried = false, brokerVersuche = 0;
+    var peer = null, main = null, fast = null, ever = false, byUs = false, dying = false /* absichtliches Zerstoeren — unterdrueckt den Reconnect-Handler */, tmo = null, tries = 0, brokerVersuche = 0;
     var lastRecv = 0, wd = null, reconns = 0, MAX_RECONN = 5;
     var sendQ = []; /* 🩹 Schwarm4: "zuverlässige" Events während lost/Reconnect puffern statt still verwerfen */
-    // Watchdog: DataChannel-close wird bei hartem Abbruch (Tab zu, Netz weg) oft
-    // erst nach langem ICE-Timeout gemeldet → Stille >6s bei laufendem Traffic
-    // (Spiele senden Snapshots/Pings im Sekundentakt) gilt als Abriss.
+    // Ein App-Wechsel kann beide Spielschleifen anhalten, während WebRTC noch steht.
     function startWd() {
       lastRecv = Date.now();
       if (wd) clearInterval(wd);
@@ -113,15 +116,10 @@
         var jetzt = Date.now(), spaet = jetzt - takt - 2000; takt = jetzt;
         if (spaet > 800) lastRecv += spaet;
         if (S.status === "closed") { clearInterval(wd); return; }
-        /* ⚠️ DIESELBE UNGEDULD STECKT HIER — und ist NICHT behoben. Engine B (unten)
-           zaehlt seit 2026-09-06 den Verbindungszustand mit: solange die Peer-Verbindung
-           steht, heisst Stille "beschaeftigt", nicht "weg". Hier oben laeuft die echte
-           Produktion ueber PeerJS, und die kann in diesem Container gar nicht gemessen
-           werden (kein Signaling nach draussen). Eine Aenderung waere geraten statt
-           belegt — der Kommentar drueber sagt selbst, dass das auf einem langsamen Handy
-           der Normalfall ist. Zu pruefen mit zwei echten Geraeten; der wahrscheinliche
-           Griff ist derselbe: `main && main.open` als Lebenszeichen werten. */
-        if (S.status === "connected" && Date.now() - lastRecv > 6000) { clearInterval(wd); wd = null; lost(); return; }
+        var pc = main && main.peerConnection;
+        var lebendig = main && main.open && pc &&
+          (pc.connectionState === "connected" || (!pc.connectionState && /^(connected|completed)$/.test(pc.iceConnectionState)));
+        if (S.status === "connected" && jetzt - lastRecv > (lebendig ? 90000 : 12000)) { lost(); return; }
         /* 🩹 Schwarm4: eigener Transport-Keepalive — in der Lobby sendet das Spiel oft
            nichts (hb läuft erst im Match), ohne Keepalive feuerte der 6s-Watchdog dann
            beidseitig mitten im Warten und riss die Verbindung im Sekundentakt ab. */
@@ -130,7 +128,8 @@
     }
     function fail(msg) {
       if (byUs) return;
-      clearTimeout(tmo);
+      clearTimeout(tmo); clearTimeout(rt);
+      if (wd) { clearInterval(wd); wd = null; }
       S._setStatus("closed");
       try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {}
       S._rej(new Error(msg));
@@ -151,16 +150,14 @@
       if (d && d.t !== "__ka") gotData = true;
       if (d && d.t === "__ka") return; /* Transport-Keepalive zählt nur für lastRecv, geht NICHT ans Spiel */ S._emit(d); }
     function wireFast(c) { c.on("data", function (d) { if (c !== fast) return; recv(d); }); } /* A1: Zombie-Kanal füttert lastRecv nicht */
-    function wireMain(c) {
+    function wireMain(c, platzNehmen) {
       /* A1 (Rest-Audit): Identitäts-Guards — Events eines ERSETZTEN Kanals (ICE-Timeout
          feuert close oft erst nach dem erfolgreichen Reconnect) dürfen die neue Verbindung nicht töten. */
       c.on("open", function () {
+        if (platzNehmen) platzNehmen();
         if (c !== main) return; // Identitaets-Guard (Audit A1)
         ever = true; clearTimeout(tmo); clearTimeout(rt); reconns = 0; // erfolgreicher (Re)Connect -> Reconnect-Budget erneuern + Kettentimer stoppen
-        /* 🩹 Schwarm4: Erfolg -> Broker-Zähler zurück auf Standard. Ohne Reset driftete das
-           Gerät nach jedem Netz-Hänger dauerhaft (localStorage!) auf einen anderen
-           Vermittlungs-Server als der Mitspieler — korrekte Raum-Codes fanden sich nie mehr. */
-        try { localStorage.setItem("aban_broker", "0"); } catch (e) {}
+        try { localStorage.setItem("aban_broker", String(S._broker)); } catch (e) {}
         S._setStatus("connected"); startWd();
         while (sendQ.length) { try { c.send(sendQ.shift()); } catch (e) { break; } } /* 🩹 Schwarm4: gepufferte Events in Reihenfolge nachliefern */
         if (!isHost) { // 2. Kanal: unreliable für Positions-Spam
@@ -178,64 +175,71 @@
         if (c !== main) return;
         if (isHost && S.status !== "connected") { main = null; return; }
         if (!ever) fail("Verbindung fehlgeschlagen — Code prüfen und nochmal versuchen.");
+        else lost();
       });
     }
     var rt = null; /* 🩹 Schwarm-P2: Backoff-Kettentimer tracken — alter Timer feuerte nach erfolgreichem Reconnect erneut lost() */
     function lost() { // mehrere Reconnect-Versuche mit Backoff bei Abriss
       clearTimeout(rt);
+      if (wd) { clearInterval(wd); wd = null; }
+      // close kann synchron weitere close-Ereignisse auslösen.
+      var oldMain = main, oldFast = fast;
+      main = fast = null;
+      gotData = false;
+      try { if (oldMain) oldMain.close(); } catch (e) {}
+      try { if (oldFast) oldFast.close(); } catch (e) {}
       S._setStatus("lost");
+      if (byUs || dying) return;
       if (reconns >= MAX_RECONN) { giveUp(); return; }
-      reconns++;
-      var backoff = Math.min(6000, 600 * Math.pow(1.7, reconns - 1)); // 600ms .. 6s
+      var backoff = Math.min(6000, 600 * Math.pow(1.7, reconns++));
       if (isHost) {
-        /* 🩹 Schwarm-P0: BEIDE Kanäle schliessen — sonst bleiben die Kanäle beim Gast offen, der Host
-           spammt weiter über fast (füttert den Gast-Watchdog) und der Gast merkt den Abriss NIE →
-           Koop-Session stirbt endgültig, sobald der Host aufgibt. */
-        try { if (main) main.close(); } catch (e) {}
-        try { if (fast) fast.close(); } catch (e) {}
-        fast = null;
-        main = null; // peer.on("connection") nimmt den Gast wieder an
         rt = setTimeout(function () { if (S.status === "lost") lost(); }, backoff + 9000);
       } else {
         rt = setTimeout(function () {
           if (S.status !== "lost") return;
-          /* 🩹 Schwarm4: alte Kanäle symmetrisch zum Host-Zweig schliessen — sonst hält das
-             alte main beim Host den 1v1-Slot besetzt und jeder Neuversuch wird als "Raum
-             voll" abgewiesen, bis das Reconnect-Budget verbraucht ist. */
-          try { if (main) main.close(); } catch (e) {}
-          try { if (fast) fast.close(); } catch (e) {}
-          fast = null; main = null;
-          try { main = peer.connect(pid(gameId, S.code), { reliable: true }); wireMain(main); } catch (e) { giveUp(); return; }
           rt = setTimeout(function () { if (S.status === "lost") lost(); }, backoff + 7000);
+          if (peer.disconnected) return;
+          try {
+            main = peer.connect(pid(gameId, S.code), { reliable: true });
+            if (main) wireMain(main);
+          } catch (e) { /* Der nächste Versuch bleibt geplant. */ }
         }, backoff);
       }
     }
+    function andererServer() {
+      if (pinned || brokerVersuche >= MP_BROKERS.length - 1) return false;
+      brokerVersuche++;
+      clearTimeout(tmo);
+      dying = true;
+      main = fast = null;
+      try { peer.destroy(); } catch (e) {}
+      S._broker = (S._broker + 1) % MP_BROKERS.length;
+      S._serverNr = brokerVersuche + 1; S._serverAnzahl = MP_BROKERS.length;
+      S._setStatus("suche");
+      if (!byUs) boot();
+      return true;
+    }
     function boot() {
       dying = false;   /* neuer Peer darf wieder reconnecten */
-      peer = new window.Peer(isHost ? pid(gameId, S.code) : undefined, mpPeerCfg());
+      peer = new window.Peer(isHost ? pid(gameId, S.code) : undefined, mpPeerCfg(S._broker));
+      var pInst = peer, angemeldet = false;
+      function aktiv() { return !byUs && !dying && peer === pInst; }
       S._peer = peer;
       clearTimeout(tmo);
       tmo = setTimeout(function () {
-        if (S.status === "connected") return;
-        /* 🔁 1× automatisch auf den anderen Broker wechseln — Host/Gast können auf
-           verschiedenen Vermittlungs-Servern sitzen (aban_broker ist pro Gerät!) */
-        /* 🔁 ALLE Vermittlungs-Server durchprobieren, nicht nur einen. Vorher gab es genau
-           einen Wechsel — war auch der zweite Server nicht erreichbar, war Schluss, obwohl
-           weitere in der Liste stehen. */
-        if (brokerVersuche < MP_BROKERS.length - 1) {
-          brokerVersuche++; retried = true; mpNextBroker();
-          try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {}
-          S._serverNr = brokerVersuche + 1; S._serverAnzahl = MP_BROKERS.length;
-          S._setStatus("suche"); boot(); return; }
+        if (!aktiv() || S.status === "connected" || andererServer()) return;
         fail(isHost ? "Vermittlungs-Server antwortet nicht (" + MP_BROKERS.length + " versucht). Meist hilft: ~1 Minute warten und nochmal versuchen — der Gratis-Server bremst bei vielen Versuchen kurz hintereinander."
                     : "Raum " + S.code + " antwortet nicht — Code prüfen, dann nochmal.");
       }, JOIN_TIMEOUT);
       peer.on("open", function () {
+        // Eine erneute Anmeldung verändert weder Sitzplatz noch laufende Datenkanäle.
+        if (!aktiv() || angemeldet) return;
+        angemeldet = true;
         if (isHost) { clearTimeout(tmo); S._setStatus("waiting"); }
         else { main = peer.connect(pid(gameId, S.code), { reliable: true }); wireMain(main); }
       });
       peer.on("connection", function (conn) {
-        if (!isHost) return;
+        if (!isHost || !aktiv()) return;
         /* 🔎 Raum-Browser-Probe: antwortet mit Rauminfo und belegt NIE den Gast-Slot.
            Ohne diese Weiche wurde die Probe als Gast angenommen (main=conn) — der Raum
            galt als voll, und ihr Trennen liess den Host "Verbindung verloren" melden. */
@@ -258,53 +262,50 @@
           if (fast && fast !== conn) { try { fast.close(); } catch (e) {} } /* 🩹 Schwarm-P3: Zombie-fast vom selben Gast ersetzen — nach Reconnect blieb der Spam-Kanal sonst tot */
           fast = conn; wireFast(conn); return;
         }
-        if (main) { (function (c) { var zu = function () { try { c.close(); } catch (e) {} };
-          c.on("open", function () { try { c.send({ t: "__voll" }); } catch (e) {} setTimeout(zu, 600); });
-          setTimeout(zu, 4000); })(conn); return; } // Raum voll (1v1) — auch PENDING zählt als belegt (close/error geben den Slot frei)
-        main = conn; wireMain(conn);
-      });
-      (function (pInst) {
-        /* 🩹 Schwarm-P0: peer.destroy() ruft intern zuerst disconnect() — und zwar SYNCHRON,
-           waehrend destroyed noch false ist. Dieser Handler hat daraufhin reconnect() gerufen
-           und den gerade zerstoerten Peer mit derselben Raum-ID neu beim Broker registriert.
-           Ergebnis: ein Zombie, der die Raum-ID dauerhaft besetzt und auf nichts mehr antwortet
-           — der Schnell-Koop des Spiels war danach fuer alle tot. byUs half nicht, weil es beim
-           Broker-Retry und beim Aufgeben false ist. Darum ein eigenes Sterbe-Flag. */
-        pInst.on("disconnected", function () {
-          if (byUs || dying || pInst !== peer) return;
-          try { pInst.reconnect(); } catch (e) {}
+        // Ein abgebrochener Verbindungsaufbau darf keinen Platz sperren.
+        // Es zählt der erste offene Kanal, nicht das erste Verbindungsangebot.
+        function schliessen() { try { conn.close(); } catch (e) {} }
+        var frist = setTimeout(schliessen, JOIN_TIMEOUT + 1000);
+        conn.on("close", function () { clearTimeout(frist); });
+        wireMain(conn, function () {
+          clearTimeout(frist);
+          if (!aktiv()) { schliessen(); return; }
+          // Derselbe Gast ist zurück, bevor ICE den alten Kanal freigegeben hat.
+          if (main && main.peer === conn.peer && S.status === "connected") lost();
+          if (!main) { main = conn; return; }
+          try { conn.send({ t: "__voll" }); } catch (e) {}
+          setTimeout(schliessen, 600);
         });
-      })(peer);
+      });
+      if (window.AbanNet) window.AbanNet.watch(pInst, { active: aktiv });
+      else pInst.on("disconnected", function () {
+        if (aktiv()) try { pInst.reconnect(); } catch (e) {}
+      });
       peer.on("error", function (err) {
-        if (byUs) return; /* 🩹 Schwarm-P2: nach close() darf kein Retry mehr booten (Zombie-Peer) */
-      /* 🩹 Schwarm4: nur bei NIE zustande gekommener Verbindung den Broker wechseln — ein
-         Netz-Hänger mitten im Spiel verstellte sonst den gespeicherten Zähler dauerhaft
-         und die Spieler fanden sich beim nächsten Versuch nicht mehr. */
-      try { var _t = err && err.type; if (!ever && (_t === "network" || _t === "server-error" || _t === "socket-error" || _t === "socket-closed")) mpNextBroker(); } catch (e) {}
+        if (!aktiv()) return;
         var t = err && err.type;
+        // EXPIRE eines einzelnen Gasts und kurze Signalausfälle ändern keine Raum-ID.
+        if (ever || (isHost && angemeldet)) return;
         if (isHost && t === "unavailable-id") {
           if (noRegen) { fail("Public-Raum bereits belegt"); return; } // Quick-Match: auf Beitreten wechseln
           if (tries < 3) { tries++; try { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } catch (e) {} S.code = makeCode(); boot(); return; } // Code-Kollision → neuer Code
           fail("Raum-Code-Kollision — bitte nochmal versuchen."); return; /* 🩹 Schwarm-P3: nie still hängen bleiben */
         }
         if (t === "peer-unavailable") {
-          if (ever) return; /* 🩹 Schwarm-P2: mitten im Spiel übernimmt lost() den Reconnect — Boot-Retry würde den Broker-Index kippen */
-          /* 🔁 Raum evtl. auf dem ANDEREN Broker → dort automatisch weitersuchen statt aufgeben.
-             🩹 Schwarm4: ALLE Broker durchprobieren (wie im Timeout-Pfad), nicht nur einen —
-             mit dem einmaligen retried-Flag wurde der Server, auf dem der Host wirklich sitzt,
-             je nach gespeichertem Zähler-Stand nie probiert. */
-          if (brokerVersuche < MP_BROKERS.length - 1) { brokerVersuche++; retried = true; mpNextBroker(); clearTimeout(tmo); try { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } catch (e) {} boot(); return; }
-          fail("Raum " + S.code + " nicht gefunden — Code prüfen!");
+          if (!isHost && !andererServer()) {
+            S._nichtDa = true;
+            fail("Raum " + S.code + " nicht gefunden — Code prüfen!");
+          }
         }
-        else if (!ever && (t === "network" || t === "server-error" || t === "socket-error" || t === "socket-closed")) {
-          if (!retried) { retried = true; clearTimeout(tmo); try { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } catch (e) {} boot(); return; } /* mpNextBroker lief schon oben */
+        else if (t === "network" || t === "server-error" || t === "socket-error" || t === "socket-closed") {
+          if (andererServer()) return;
           fail("Kein Kontakt zum Vermittlungs-Server — Internet prüfen.");
         }
       });
     }
     S.send = function (o) { try { if (main && main.open) main.send(o); else if (S.status !== "closed" && sendQ.length < 200) sendQ.push(o); } catch (e) {} }; /* 🩹 Schwarm4: puffern statt verwerfen — sonst gehen Boss-Treffer/GameOver im Reconnect-Fenster für immer verloren */
     S.sendFast = function (o) { try { if (fast && fast.open) fast.send(o); else if (main && main.open) main.send(o); } catch (e) {} };
-    S.close = function () { byUs = true; clearTimeout(tmo); if (wd) clearInterval(wd); S._setStatus("closed"); try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {} };
+    S.close = function () { byUs = true; clearTimeout(tmo); clearTimeout(rt); if (wd) clearInterval(wd); S._setStatus("closed"); try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {} };
     boot();
   }
 
@@ -449,7 +450,7 @@
       if (FORCE_LOCAL) localEngine(S, gameId, true); else peerEngine(S, gameId, true);
       return S;
     },
-    join: function (gameId, code) {
+    join: function (gameId, code, broker) {
       code = String(code || "").toUpperCase().replace(/[^A-Z]/g, "");
       var S = mkSession("join", code);
       if (code.length !== 4) {
@@ -458,13 +459,13 @@
         S._rej(new Error("Der Code hat 4 Buchstaben — bitte prüfen."));
         return S;
       }
-      if (FORCE_LOCAL) localEngine(S, gameId, false); else peerEngine(S, gameId, false);
+      if (FORCE_LOCAL) localEngine(S, gameId, false); else peerEngine(S, gameId, false, false, broker);
       return S;
     },
     // Host mit FESTEM Code (Public-Room), scheitert bei Kollision statt neu zu würfeln.
-    _hostFixed: function (gameId, code) {
+    _hostFixed: function (gameId, code, broker) {
       var S = mkSession("host", code);
-      if (FORCE_LOCAL) localEngine(S, gameId, true); else peerEngine(S, gameId, true, true);
+      if (FORCE_LOCAL) localEngine(S, gameId, true); else peerEngine(S, gameId, true, true, broker);
       return S;
     },
     /* 🔎 RAUM-SUCHE (User: „mit koop server suchen und joinen so dass man namen sieht").
@@ -541,6 +542,7 @@
       try {
         Object.defineProperty(outer, "info", { get: function () { return _info; }, set: function (v) { _info = v; if (inner) inner.info = v; } });
         Object.defineProperty(outer, "_peer", { get: function () { return inner && inner._peer; } });
+        Object.defineProperty(outer, "_broker", { get: function () { return inner && inner._broker; } });
       } catch (e) {}
       function settle() { outer.ready.catch(function () {}); try { outer._rej(new Error("Alle öffentlichen Räume belegt — gleich nochmal versuchen.")); } catch (e) {} }
       function wire(sess) {
@@ -647,18 +649,19 @@
     function neuAuf(k) {
       if (zu) return;
       pause[k] = Math.min(10000, (pause[k] || 600) * 1.6);
-      setTimeout(function () { if (!zu && !slots[k]) haenge(k, MP._hostFixed(slotGameId(gameId, k), outer.code)); }, pause[k]);
+      setTimeout(function () { if (!zu && !slots[k]) haenge(k, MP._hostFixed(slotGameId(gameId, k), outer.code, outer._broker)); }, pause[k]);
     }
     function haenge(k, sess) {
       slots[k] = sess; sess.info = _info;
+      sess.ready.catch(function () {}); // Fehlende Plätze werden über neuAuf erneut geöffnet.
       sess.onMessage(function (d) { if (slots[k] !== sess) return; if (d && typeof d === "object") d._von = k; outer._emit(d); });
       function st(s) {
         if (slots[k] !== sess) return;
         if (k === 1 && !bereit) {
           outer._serverNr = sess._serverNr; outer._serverAnzahl = sess._serverAnzahl;
           if (s === "waiting" || s === "connected") {
-            bereit = true; outer.code = sess.code;
-            for (var i = 2; i < max; i++) if (!slots[i]) haenge(i, MP._hostFixed(slotGameId(gameId, i), outer.code));
+            bereit = true; outer.code = sess.code; outer._broker = sess._broker;
+            for (var i = 2; i < max; i++) if (!slots[i]) haenge(i, MP._hostFixed(slotGameId(gameId, i), outer.code, outer._broker));
           } else if (s === "closed") { zu = true; outer._setStatus("closed"); return; }
           else { outer._setStatus(s); return; }
         }
@@ -666,10 +669,11 @@
           pause[k] = 0; da[k] = true;
           try { sess.send({ t: "__platz", k: k, max: max }); } catch (e) {}
           outer._emit({ t: "__da", _von: k }); lage(); outer._res(outer);
-        } else if (s === "closed") {
-          var war = da[k]; da[k] = false; slots[k] = null;
-          if (war) outer._emit({ t: "__weg", _von: k });
-          lage(); neuAuf(k);
+        } else if (s === "closed" || s === "lost") {
+          var war = da[k]; da[k] = false;
+          if (war && !zu) outer._emit({ t: "__weg", _von: k });
+          lage();
+          if (s === "closed") { slots[k] = null; neuAuf(k); }
         } else if (s === "waiting") lage();
       }
       sess.onStatus(st);
@@ -688,36 +692,47 @@
     outer.close = function () { zu = true; for (var i = 1; i < max; i++) if (slots[i]) { try { slots[i].close(); } catch (e) {} } outer.ready.catch(function () {}); try { outer._rej(new Error("geschlossen")); } catch (e) {} outer._setStatus("closed"); };
     return outer;
   };
-  window.MP.joinMehr = function (gameId, code, max) {
+  window.MP.joinMehr = function (gameId, code, max, broker) {
     max = Math.max(2, Math.min(8, max || 4));
     code = String(code || "").toUpperCase().replace(/[^A-Z]/g, "");
     var outer = mkSession("join", code), k = 1, inner = null, zu = false, ok = false, alt = null;
+    // Beim Teilen kann das Handy des Hosts noch in WhatsApp sein.
+    var warten = null, versuche = 0, frist = Date.now() + 30000;
     outer.multi = true; outer.platz = 0;
     try { Object.defineProperty(outer, "_peer", { get: function () { return inner && inner._peer; } }); } catch (e) {}
     function drin(platz, mx) { ok = true; if (alt) { clearTimeout(alt); alt = null; } outer.platz = platz; if (mx) outer.max = mx; outer._setStatus("connected"); outer._res(outer); }
     function versuch() {
-      var sess = MP.join(slotGameId(gameId, k), code); inner = sess;
+      var sess = MP.join(slotGameId(gameId, k), code, broker); inner = sess;
       sess.onMessage(function (d) {
         if (inner !== sess) return;
-        if (d && d.t === "__platz") { if (!ok) drin(k, d.max | 0); else if (d.max) outer.max = d.max | 0; return; }
+        if (d && d.t === "__platz") { drin(k, d.max | 0); return; }
         if (ok) outer._emit(d);
       });
       function st(s) {
         if (inner !== sess || zu) return;
         if (s !== "connected" && alt) { clearTimeout(alt); alt = null; }
         if (s === "closed") {
-          if (!ok && sess._voll && k < max - 1) { k++; versuch(); return; }
+          if (!ok && sess._voll && k < max - 1) { broker = sess._broker; k++; versuch(); return; }
+          if (!ok && sess._nichtDa && (broker === 0 || broker === 1) && versuche < 5 && Date.now() < frist) {
+            warten = setTimeout(versuch, Math.min(8000, 1500 * Math.pow(2, versuche++)));
+            outer._setStatus("suche");
+            return;
+          }
           outer.ready.catch(function () {});
           if (sess._voll) outer._rej(new Error("Der Raum ist voll (" + max + " Spieler)."));
           else sess.ready.then(function () { outer._rej(new Error("Verbindung beendet")); }, outer._rej);
           outer._setStatus("closed");
         } else if (s === "connected") {
-          if (ok) outer._setStatus("connected");
+          if (ok && (FORCE_LOCAL || outer.max === 2)) outer._setStatus("connected");
           /* PeerJS öffnet auch bei belegten Plätzen den Kanal, um "__voll" zu senden.
              Erst "__platz" bestätigt die Aufnahme. Lokal werden belegte Plätze schon
              vor dem Öffnen abgewiesen. Nur Platz 1 kann ein alter Zweier-Host sein. */
           else if (k > 1 && FORCE_LOCAL) drin(k, max);
-          else if (k === 1 && !alt) alt = setTimeout(function () { if (!ok && !zu && inner === sess && sess.status === "connected") drin(1, 2); }, 6000);
+          else if (!alt) alt = setTimeout(function () {
+            if (zu || inner !== sess || sess.status !== "connected" || outer.status === "connected") return;
+            if (!ok && k === 1) drin(1, 2);
+            else sess.close();
+          }, 6000);
         } else if (s === "lost") { if (ok) outer._setStatus("lost"); }
       }
       sess.onStatus(st);
@@ -726,7 +741,7 @@
     }
     outer.send = function (o) { if (inner && ok) inner.send(o); };
     outer.sendFast = function (o) { if (inner && ok) inner.sendFast(o); };
-    outer.close = function () { zu = true; if (alt) clearTimeout(alt); if (inner) { try { inner.close(); } catch (e) {} } outer.ready.catch(function () {}); try { outer._rej(new Error("geschlossen")); } catch (e) {} outer._setStatus("closed"); };
+    outer.close = function () { zu = true; clearTimeout(warten); if (alt) clearTimeout(alt); if (inner) { try { inner.close(); } catch (e) {} } outer.ready.catch(function () {}); try { outer._rej(new Error("geschlossen")); } catch (e) {} outer._setStatus("closed"); };
     versuch();
     return outer;
   };

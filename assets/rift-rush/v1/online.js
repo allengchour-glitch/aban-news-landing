@@ -3,7 +3,19 @@
 const Room=(()=>{
   let renaming='',nextLobby=null,link=null,code='',id=-1,phase='',players=[],rules,watch,epoch=0;
   let message='',choosing=false,chosenPage=0,me=0;
-  const seen=new Map();
+  const seen=new Map(),late=new Set();
+  let signalOnline=true,lastBeat=0;
+  function connectionHint(){
+    if(late.size){
+      const names=players.filter(p=>late.has(p.id)).map(p=>p.name);
+      return 'Warte auf '+(names.join(', ')||'den Gastgeber')+' … Der Platz bleibt kurz reserviert.'
+    }
+    return signalOnline?'':'Raumcode wird neu verbunden. Bereits verbundene Spieler können weiterspielen.'
+  }
+  function updateConnection(){
+    if(phase==='lobby')refresh();
+    if(phase==='match'&&host()&&paused)showPause()
+  }
   const host=()=>id===0;
   const mine=()=>players.find(p=>p.id===id);
   const validHero=h=>Number.isInteger(h)&&h>=0&&h<roster.length;
@@ -32,7 +44,7 @@ const Room=(()=>{
     if(phase!=='lobby'||choosing||game?.phase==='done')return;
     const p=mine();if(!p)return;
     const four=players.length===4&&players.every(p=>p.rift);
-    const ready=players.length>=2&&players.every(x=>x.ready);
+    const ready=!late.size&&players.length>=2&&players.every(x=>x.ready);
     const label=host()?(players.length<2?'Auf Mitspieler warten':ready?'Kampf starten':'Noch nicht alle bereit'):p.ready?'Bereit ✓ · Ändern':'Bereit';
     const list=Array.from({length:4},(_,i)=>{
       const u=players[i];
@@ -49,7 +61,7 @@ const Room=(()=>{
     panel('room','Alle gegen alle',
       '<div class="roomHeading"><div><small>Raumcode</small><b id="roomPin">'+code+'</b></div>'+
       btn('roomQR','QR-Code',0,'mini')+'</div>'+InviteQR.sharing(code)+
-      '<p class="roomMessage" role="status">'+escapeHTML(message)+'</p>'+
+      '<p class="roomMessage" role="status">'+escapeHTML(connectionHint()||message)+'</p>'+
       '<div class="roomCount">'+icon('user')+players.length+' / 4 · '+stages[rules.stage]+' · '+rules.hp+' HP · '+(rules.time?rules.time+' s':'∞')+'</div>'+
       '<div class="members">'+list+'</div>'+
       (four?'<p class="roomSession">Schnapp dir den goldenen Kern für Ultimate und Nova. Im Finalduell bekommen beide volle Energie.</p>':'')+
@@ -100,7 +112,7 @@ const Room=(()=>{
   }
   function shutdown(reason=''){
     const old=link,invite=!host()?code:'';
-    link=null;clearInterval(watch);seen.clear();old?.close();
+    link=null;clearInterval(watch);seen.clear();late.clear();signalOnline=true;old?.close();
     phase='';id=-1;players=[];choosing=false;renaming='';
     if(game?.options.online)leaveFight();
     if(!game){modal.close();currentModal=''}
@@ -110,7 +122,7 @@ const Room=(()=>{
     }
   }
   function onLeave(k){
-    seen.delete(k);
+    seen.delete(k);late.delete(k);
     if(!host())return;
     const p=players.find(p=>p.id===k);
     if(!p)return;
@@ -124,14 +136,26 @@ const Room=(()=>{
     announce()
   }
   function heartbeat(){
+    if(!link||id<0)return;
     const now=performance.now();
+    // Nach einem eingefrorenen Browser zuerst Pakete und Pings nachholen.
+    if(now-lastBeat>3500)for(const k of seen.keys())seen.set(k,now);
+    lastBeat=now;
+    send({t:'ping'});
+    if(document.hidden)return;
     for(const [k,t] of seen){
-      if(now-t>12500){
+      // Nur bestätigte Plätze über einen kurzen App-Wechsel hinweg reservieren.
+      const joined=players.some(p=>p.id===k);
+      if(now-t>(joined?60000:12500)){
         if(!host())return shutdown('Verbindung verloren. Du kannst mit dem Code erneut beitreten.');
         link.kick(k)
+      }else if(joined&&now-t>3000&&!late.has(k)){
+        late.add(k);
+        // Den geordneten Eingabepuffer der Gäste nicht überlaufen lassen.
+        if(phase==='match'&&!paused)pause();
+        else updateConnection()
       }
     }
-    send({t:'ping'})
   }
   function open(invite){
     if(link||game||!playerNames[0])return;
@@ -151,18 +175,21 @@ const Room=(()=>{
           send({t:'hello',analog:true,rift:true,level:level(),total:wins(),name:playerNames[0],hero:seat(0).hero});
           waiting('Platz wird reserviert …')
         }
-        watch=setInterval(heartbeat,1000)
+        lastBeat=performance.now();watch=setInterval(heartbeat,1000)
       },
       join(k){
         if(phase!=='lobby'){link.kick(k);return}
         seen.set(k,performance.now())
       },
+      retry(){waiting('Gastgeber noch nicht erreichbar. Neuer Versuch …')},
+      signal(online){signalOnline=online;if(phase==='lobby')refresh()},
       leave:onLeave,message:receive,error:reason=>shutdown(reason||'Der Raum konnte nicht verbunden werden.')
     })
   }
   function receive(k,m){
     if(!link||!m||typeof m!=='object'||!seen.has(k))return;
     seen.set(k,performance.now());
+    if(late.delete(k))updateConnection();
     if(m.t==='ping')return;
     if(host()){
       const p=players.find(u=>u.id===k);
@@ -223,7 +250,7 @@ const Room=(()=>{
     endMatch();announce()
   }
   function start(){
-    if(!host()||phase!=='lobby'||players.length<2||!players.every(p=>p.ready))return;
+    if(!host()||phase!=='lobby'||late.size||players.length<2||!players.every(p=>p.ready))return;
     const seed=crypto.getRandomValues(new Uint32Array(1))[0];
     epoch++;message='';
     // Ältere Spielseiten verstehen nur die elf Tasten. Bei gemischten
@@ -365,7 +392,7 @@ const Room=(()=>{
   function showPause(){
     if(phase!=='match'||!paused)return;
     panel('roomPause','Online-Pause',
-      (host()?btn('roomResume','Weiterkämpfen',0,'primary'):'<p>Der Gastgeber kann den Kampf fortsetzen.</p>')+
+      (host()&&late.size?'<p role="status">'+escapeHTML(connectionHint())+'</p>':host()?btn('roomResume','Weiterkämpfen',0,'primary'):'<p>Der Gastgeber kann den Kampf fortsetzen.</p>')+
       assistOptions()+btn('roomExit',host()?'Raum schließen':'Raum verlassen'),false,true)
   }
   function pause(){
@@ -376,7 +403,7 @@ const Room=(()=>{
   function action(a,n){
     if(!link)return;
     if(a==='roomExit'){shutdown();return}
-    if(a==='roomResume'&&host()&&paused){send({t:'resume',epoch});setPaused(false);return}
+    if(a==='roomResume'&&host()&&paused&&!late.size){send({t:'resume',epoch});setPaused(false);return}
     if(phase!=='lobby')return;
     const p=mine();
     switch(a){
@@ -425,7 +452,9 @@ const Room=(()=>{
     Party.open('',invalid?'Ungültiger Link. Bitte gib den Raumcode mit sechs Buchstaben ein.':'')
   }
   addEventListener('hashchange',invite);
-  addEventListener('pagehide',()=>{if(link)shutdown()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()});
+  addEventListener('pageshow',e=>{if(e.persisted)heartbeat()});
+  addEventListener('pagehide',e=>{if(link&&!e.persisted)shutdown()});
   queueMicrotask(invite);
   return {open,frame,pause,showPause,action,closePanel,get active(){return !!link}}
 })();
