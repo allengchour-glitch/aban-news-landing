@@ -727,3 +727,7 @@ gid://shopify/Product/16816961290631	reissfestes-atmungsaktives-hundegurt-600d-o
 gid://shopify/Product/16816961323399	griffschlauch-6er-pack-10-mm-bis-20-mm-607000	Griffschlauch 6er-Pack – 10 mm bis 20 mm
 gid://shopify/Product/16816980754823	hd-rauschunterdruckungs-recorder-b86f51	HD-Rauschunterdrückungs-Recorder
 gid://shopify/Product/16817061265799	business-intelligence-notizblock-mit-spiralbin-083629	Business Intelligence Notizblock mit Spiralbindung
+gid://shopify/Product/16817109959047	elefant-pluschtierkissen-kurzplusch-pp-baumwol-c838a1	Elefant-Plüschtierkissen – kurzplüsch, PP-Baumwolle
+gid://shopify/Product/16817220977031	hundeleine-im-denim-design-klein-429504	Hundeleine im Denim-Design, klein
+gid://shopify/Product/16817362960775	taillenstutzkissen-70-140-cm-303104	Taillenstützkissen 70 × 140 cm
+gid://shopify/Product/16817363059079	grosses-a4-crossbody-umhangetaschli-aus-nylon-d0b952	Grosses A4 Crossbody-Umhängetäschli aus Nylon
