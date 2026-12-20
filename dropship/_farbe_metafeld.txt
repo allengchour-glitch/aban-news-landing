@@ -695,3 +695,4 @@ gid://shopify/Product/16817570972039	Braun
 gid://shopify/Product/16817726423431	Schwarz
 gid://shopify/Product/16817734779271	Schwarz
 gid://shopify/Product/16817751294343	Schwarz
+gid://shopify/Product/16818466095495	Gold
