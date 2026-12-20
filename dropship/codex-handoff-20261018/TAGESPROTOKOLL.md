@@ -5627,3 +5627,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Automation | §31 für interne Entwürfe mit den vorhandenen Aufnahmen ergänzt und zurückgelesen. | Zeiten 08, 14 und 19 Uhr Zürich unverändert. Cascade unverändert. Keine Schaltung oder Shopänderung. |
 
 [LUXESTYLE_R500_20261220_TONSTUDIO]
+
+### 16.53 Uhr Zürich · R501 · Werbeton und französische Farbwahl
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Shopify | Bei den Huggie-Creolen 13 und bei Sakura 7 fehlende FR-Werte ergänzt. Öffentlich und im Admin zurückgelesen. | Farbwechsel, Foto, Preis CHF 16.90 und Formular-ID in allen acht mobilen DE/FR-Zuständen bestätigt. Die deutsche Angabe «zwei Paar» bleibt bis zum Nachweis offen. |
+| Suno und ElevenLabs | «Blaupause» A und B erstellt und die private Liste mit acht Titeln geprüft. Zwei Sprechaufnahmen mit Christian Plasa angehört. | 10 Suno-Credits und 199 ElevenLabs-Credits. Kein Suno-Download. Die Freigabe für zwei Download-Credits ist offen. |
+| Tonstudio 03 | Drei Hörproben und sechs separate WAV-Spuren geprüft. Im lokalen Player drei WAV-Exporte mit «Seebrise» getestet. | 6, 8 und 15 s. Cascade bleibt ohne Stimme bei «Licht auf Gold» A. Keine neue MP4 oder Anzeige. |
+
+[LUXESTYLE_R501_20261220_FARBWAHL]
