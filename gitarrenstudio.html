@@ -9,8 +9,8 @@
 <meta name="description" content="Übe Gitarre und Percussion in 79 Lektionen mit 3D-Lehrer und Tabs. Im Profi-Studio trainierst du Timing und Tempo mit dem Mikrofon.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
-<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=7">
-<meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=8">
+<meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 </head>
 <body>
@@ -84,9 +84,9 @@
 <button id="selectVoice" class="text">Stimme</button>
 </div>
 <div id="lessonBox" hidden>
-<div class="teacherRow"><strong id="phase" role="status"></strong><span id="chapterPos"></span></div>
+<div class="teacherRow"><strong id="phase" role="status"></strong><span id="chapterPos"></span><button id="subtitle" type="button" aria-controls="sentence" aria-pressed="false">Mitlesen</button></div>
 <div id="teachTrack"><div></div></div>
-<p id="sentence"></p>
+<p id="sentence" hidden></p>
 <div id="teachBar" hidden></div>
 <div class="teacherRow" id="teachNav">
 <button id="prevPart">‹ Zurück</button><button id="againPart">Wiederholen</button><button id="nextPart">Weiter ›</button>
@@ -130,12 +130,12 @@
 <button id="soloLive" class="text" hidden><svg><use href="#wave"/></svg>Dieses Solo mit Toncheck üben</button>
 <section id="proCoach" aria-label="Training" hidden>
 <div class="proLine"><h3>Tempo trainieren</h3><b id="proRange"></b></div>
-<p id="proTip"></p>
 <div id="proPick">
 <button id="proTest"><svg><use href="#target"/></svg><span id="testLabel">Tasten-Test</span><small></small></button>
 <button id="proMic"><svg><use href="#mic"/></svg>Live-Timing <small></small></button>
 </div>
 <details id="proOptions"><summary>Klick &amp; Übetipps</summary>
+<p id="proTip"></p>
 <p>Beim Vor- und Nachspielen und im Tasten-Test kannst du den Klick ausdünnen. Beim Einzählen hörst du immer alle vier Schläge.</p>
 <div id="proClicks" role="group" aria-label="Klickmuster"><button data-pulse="all">Viertel</button><button data-pulse="back">2 und 4</button><button data-pulse="gap">Taktpause</button></div>
 <p id="pulseHint"></p>
@@ -155,9 +155,9 @@
 </section>
 <section class="guide box">
 <div class="row"><h2>So spielst du mit</h2><button id="tabBtn" class="text">Tabs lesen</button></div>
-<ol id="steps"></ol><p id="hand"></p>
-<div id="extra" hidden><button id="tipListen"><svg><use href="#speaker"/></svg>Profi-Tipp</button><p id="extraText"></p></div>
-<details><summary>Sprechertext</summary><p id="transcript"></p></details>
+<div id="extra" hidden><button id="tipListen"><svg><use href="#speaker"/></svg>Profi-Tipp</button></div>
+<details id="technique"><summary>Griffe &amp; Spielweise</summary><ol id="steps"></ol><p id="hand"></p><p id="extraText"></p></details>
+<details><summary>Unterricht nachlesen</summary><p id="transcript"></p></details>
 <a id="downloadPro" href="gitarrenstudio-assets/Profi-Studio.pdf" download="Profi-Studio.pdf" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Profi-Heft mit Übeprotokoll · PDF</a>
 <a id="downloadPerc" href="gitarrenstudio-assets/Percussion-von-A-bis-Z.pdf" download="Percussion-von-A-bis-Z.pdf" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
@@ -184,8 +184,8 @@
 <script src="gitarrenstudio-assets/kurs.js?v=3"></script>
 <script src="gitarrenstudio-assets/percussion.js?v=1"></script>
 <script src="gitarrenstudio-assets/meister.js?v=1"></script>
-<script src="gitarrenstudio-assets/profi.js?v=1"></script>
-<script src="gitarrenstudio-assets/beatcheck.js?v=3"></script>
+<script src="gitarrenstudio-assets/profi.js?v=2"></script>
+<script src="gitarrenstudio-assets/beatcheck.js?v=4"></script>
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
@@ -194,12 +194,12 @@
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=3"></script>
 <script src="gitarrenstudio-assets/noten.js?v=3"></script>
-<script src="gitarrenstudio-assets/lehrerlippen.js?v=1"></script>
-<script src="gitarrenstudio-assets/unterricht.js?v=3"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=6"></script>
-<script src="gitarrenstudio-assets/livelehrer.js?v=1"></script>
-<script src="gitarrenstudio-assets/livestimme.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/studio.js?v=7"></script>
+<script src="gitarrenstudio-assets/lehrerlippen.js?v=2"></script>
+<script src="gitarrenstudio-assets/unterricht.js?v=4"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=7"></script>
+<script src="gitarrenstudio-assets/livelehrer.js?v=2"></script>
+<script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
+<script src="gitarrenstudio-assets/studio.js?v=8"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
@@ -209,6 +209,6 @@
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/links.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=4" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=4" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=5" defer></script>
 </body>
 </html>

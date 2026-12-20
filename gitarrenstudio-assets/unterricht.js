@@ -31,8 +31,10 @@ window.Unterricht=(()=>{
   }
   const bundled=validate(window.StudioStimme);
   clips=bundled;
-  const clip=id=>clips?.[id]||window.Stundenstimme?.[id]||window.Meisterstimme?.[id]||window.Livestimme?.[id];
-  const description=()=>!clips?'Standardstimme · Piper':
+  const profi=()=>document.body.classList.contains('profi');
+  const clip=id=>clips?.[id]||(profi()&&window.Daniel?.[id])||window.Stundenstimme?.[id]||
+    window.Meisterstimme?.[id]||window.Livestimme?.[id];
+  const description=()=>!clips?(profi()?'Daniel · ElevenLabs':'Piper · Live-Tipps mit Daniel'):
     clips[162]?(clips[0]?'ElevenLabs · Alle Lektionen':'ElevenLabs · Profi-Studio und Einzähler'):
     clips[0]?'ElevenLabs · Gitarren- und Percussionkurs':'ElevenLabs · 3+1 und Einzähler';
   function refresh(){
@@ -41,9 +43,9 @@ window.Unterricht=(()=>{
   }
   function voices(container){
     ++selection;
-    container.innerHTML='<p id="voiceName"></p><p>Mit dem Windows-Starter kannst du die Profi-Lektionen, Live-Tipps und Einzähler als ElevenLabs-Sprachpaket erzeugen. Alternativ gibt es ein Paket für alle Lektionen.</p>'+
+    container.innerHTML='<p id="voiceName"></p><p>Daniel spricht den Profikurs und die Live-Tipps. Piper begleitet die weiteren Lektionen.</p>'+
       '<input type="file" hidden id="voiceFile" accept=".json,application/json"><div class="voiceBtns"><button class="prime" id="chooseVoice">ElevenLabs.json öffnen</button><button id="resetVoice">Standardstimme</button></div>'+
-      '<p id="importInfo" role="status"></p><p class="help">Nur die fertige Sprachdatei auswählen. Sie bleibt bis zum Neuladen lokal im Browser. Keine Schlüssel oder Zugangsdaten eingeben.</p>';
+      '<p id="importInfo" role="status"></p><p class="help">Optionales Sprachpaket für diese Sitzung. Kein API-Schlüssel nötig.</p>';
     const name=$('voiceName'),status=$('importInfo'),reset=$('resetVoice'),file=$('voiceFile');
     function update(){
       name.textContent=description();
@@ -105,7 +107,35 @@ window.Unterricht=(()=>{
 
   let index=0, running=false, generation=0, config;
   const stage=document.querySelector('.stage'), box=$('lessonBox'),bar=$('teachBar');
+  // Die Untertitel orientieren sich an der Audiozeit der jeweiligen Aufnahme.
+  const subtitle=$('subtitle'), sentence=$('sentence');
+  let reading=false, captionFrame=0;
+  try{reading=localStorage.getItem('aban.studio.mitlesen')==='1'}catch(_){}
+  function showText(){
+    subtitle.setAttribute('aria-pressed',String(reading));
+    sentence.hidden=!reading;
+  }
+  showText();
+  subtitle.onclick=()=>{
+    reading=!reading;showText();
+    try{localStorage.setItem('aban.studio.mitlesen',reading?'1':'0')}catch(_){}
+  };
+  function captions(voice,start,valid){
+    const lines=config.pro&&!clips?.[voice]&&window.Sprechzeilen?.[voice];
+    if(!lines?.length)return;
+    let prev=-1;
+    function tick(){
+      if(!valid())return;
+      const t=Sound.audible()-start;
+      let i=0;
+      while(i+1<lines.length&&t>=lines[i+1][0])i++;
+      if(i!==prev){sentence.textContent=lines[i][1];prev=i}
+      captionFrame=requestAnimationFrame(tick);
+    }
+    tick();
+  }
   function cancel(reset=false){
+    cancelAnimationFrame(captionFrame);
     ++generation;running=false;
     if(reset)index=0;
     box.hidden=true;
@@ -133,18 +163,19 @@ window.Unterricht=(()=>{
   function block(n){
     if(!running)return;
     const id=++generation;
+    cancelAnimationFrame(captionFrame);
     Sound.stop();Handbild.stop();
     index=n;
     const {parts,bpm,steps,light,end,fail}=config;
     const row=parts[index], valid=()=>id===generation&&running;
     const error=()=>{if(valid())fail()};
-    const phase=$('phase'), sentence=$('sentence');
+    const phase=$('phase');
     $('prevPart').disabled=index===0;$('nextPart').disabled=index===parts.length-1;
     $('chapterPos').textContent='Teil '+(index+1)+' / '+parts.length;
     $('teachTrack').firstElementChild.style.width=100*(index+1)/parts.length+'%';
     const label=config.pro?(row.pattern.length>config.steps?'Beide Takte':row.pattern===config.second?'Takt 2':'Takt 1'):'';
     phase.textContent='Erklärung';
-    sentence.hidden=false;sentence.textContent=row.text;
+    sentence.textContent=row.text;
     bar.hidden=true;
     const advance=()=>{
       if(!valid())return;
@@ -153,6 +184,7 @@ window.Unterricht=(()=>{
     };
     function showBeat(){
       if(!valid())return;
+      cancelAnimationFrame(captionFrame);
       if(!row.play&&!row.repeat){advance();return}
       Handbild.stop();
       const sequence=row.pattern.repeat(row.play)+'.'.repeat(row.pattern.length*row.repeat);
@@ -163,7 +195,12 @@ window.Unterricht=(()=>{
       const lit=i=>fields.forEach((el,j)=>el.classList.toggle('on',j===i));
       // Der Puls bleibt in den Antworttakten als Orientierung hörbar.
       Sound.start({pattern:sequence,bpm,steps,metronome:true,countIn:true,
-        onReady(t){if(valid()){Handbild.reset(row.pattern,bpm,steps);Handbild.run(sequence,bpm,t,1)}},
+        onReady(t){
+          if(!valid())return;
+          Handbild.reset(row.pattern,bpm,steps);
+          // In den Antworttakten spielt die Hand die Vorlage stumm weiter.
+          Handbild.run(row.pattern,bpm,t,row.play+row.repeat);
+        },
         onStep(i){
           if(!valid())return;
           if(i<0){phase.textContent=(label||'Einzählen')+' · '+(5+i)+' / 4';return}
@@ -181,7 +218,9 @@ window.Unterricht=(()=>{
       }).catch(error);
     }
     Handbild.prepare(true);
-    Sound.voice(row.clip,showBeat,Handbild.speak).catch(error);
+    Sound.voice(row.clip,showBeat,(voice,start)=>{
+      if(valid()){Handbild.speak(voice,start);captions(voice,start,valid)}
+    }).catch(error);
   }
   function start(options){
     config=options;running=true;
@@ -190,7 +229,7 @@ window.Unterricht=(()=>{
     $('teach').lastElementChild.textContent='Unterricht stoppen';
     box.hidden=false;stage.classList.add('teaching');
     block(index);
-    if(matchMedia('(max-width:950px)').matches)stage.scrollIntoView({block:'start',behavior:'instant'});
+    stage.scrollIntoView({block:'start',behavior:'instant'});
   }
   $('prevPart').onclick=()=>{if(index>0)block(index-1)};
   $('nextPart').onclick=()=>{if(index+1<config.parts.length)block(index+1)};

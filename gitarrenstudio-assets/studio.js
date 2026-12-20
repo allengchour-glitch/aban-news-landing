@@ -35,6 +35,7 @@
   }
   const finger={E:'Mittelfinger auf A und Ringfinger auf D, beide im zweiten Bund. Spiele hier nur Saite 4 bis 1.',A:'Zeigefinger auf H im ersten Bund. Mittel- und Ringfinger auf D und G im zweiten Bund. Spiele ab der A-Saite.',D:'Zeigefinger auf G und Mittelfinger auf hohe e im zweiten Bund. Ringfinger auf H im dritten Bund. Spiele ab D.'};
   function useCourse(percussion){
+    Sound.clearVoices();
     pro=percussion==='pro';
     perc=!!percussion;
     document.body.classList.toggle('profi',pro);
@@ -202,7 +203,7 @@
     const tip=$('testHint');
     tip.hidden=mode!=='test';
     $('echoInfo').hidden=mode!=='echo';
-    tip.textContent=pro?'Nach vier Klicks tippst du die passenden Tasten. Spiele jeden Schlag genau im Takt.':'Drück auf Play. Nach vier Klicks tippst du die farbigen Tasten im Takt. Der Test misst deine Fingertipps, nicht deine Gitarre.';
+    tip.textContent=pro?'Nach der Vier die passenden Tasten tippen.':'Drück auf Play. Nach vier Klicks tippst du die farbigen Tasten im Takt. Der Test misst deine Fingertipps, nicht deine Gitarre.';
     $('result').hidden=true;
     $('status').textContent=(l.slug==='drumming'?'Viertel':steps===8?'Achtel':steps===12?'Triolen':'Sechzehntel')+' · 4/4';
     all('.spot').forEach(btn=>{
@@ -240,10 +241,14 @@
     $('category').textContent=lessonName();
     $('steps').innerHTML=l.steps.map(s=>'<li>'+s+'</li>').join('');
     $('hand').textContent=l.finger;
-    $('transcript').textContent=l.speech;
+    $('technique').open=false;
+    $('extraText').textContent='';
+    $('transcript').textContent=pro?Unterricht.plan(l,l.a+l.b,clip(),clip(true),l.tip)
+      .map((row,i)=>(i+1)+' · '+row.text).join('\n\n'):l.speech;
     $('transcript').parentElement.open=false;
     $('nextLesson').innerHTML=nr===KURS.length-1?'Kursübersicht':('Weiter'+icon('next'));
     complete();store();chapters();rhythm();assets();
+    if(pro&&window.Nah)Handbild.prepare(true);
   }
   function complete(){
     const done=data.done.includes(nr);
@@ -352,6 +357,7 @@
     const exact=Math.min(.055,.26*(240/bpm/l.a.length));
     const result=notes.map(({index,error})=>({index,delta:error??null,
       kind:error==null?'miss':error< -exact?'early':error>exact?'late':'ok'}));
+    const measured=bpm;
     const outcome=applyPro('pad',{result,extra:{length:extras},bpm,exact});
     const box=$('result');
     box.hidden=false;
@@ -376,8 +382,9 @@
     $('isolate').textContent=outcome.weak==='b'?'Takt 2 üben':'Takt 1 üben';
     $('isolate').onclick=()=>{changeBar(outcome.weak);mode='echo';rhythm();start()};
     box.scrollIntoView({block:'nearest'});
-    if(outcome.score===100)comment(1);
-    else if(outcome.median!==null&&Math.abs(outcome.median)>exact*1000)comment(outcome.median<0?2:3);
+    const answer=outcome.score===100?(outcome.nextBpm>measured?202:195):
+      outcome.median!==null&&Math.abs(outcome.median)>exact*1000?(outcome.median<0?196:197):201;
+    if(Unterricht.clip(answer))feedback(answer);
   }
   function grade(){
     if(pro){proGrade();return}
@@ -406,9 +413,11 @@
     return Sound.voice(index,end,Handbild.speak);
   }
   function comment(i){
-    if(!window.LOB)return;
+    if(window.LOB)feedback(36+i);
+  }
+  function feedback(voice){
     const id=++serial;action='feedback';controls();
-    speak(36+i,()=>{if(serial===id){Handbild.stop();action='';controls()}}).catch(()=>{if(serial===id){action='';controls()}});
+    speak(voice,()=>{if(serial===id){Handbild.stop();action='';controls()}}).catch(()=>{if(serial===id){action='';controls()}});
   }
   function cue(reply){
     const box=$('echoInfo');
@@ -426,17 +435,18 @@
     const sequence=echo?pattern+'.'.repeat(pattern.length):pattern;
     const rounds=practice?(pro?1:2):(song||(!demo&&data.loop))?Infinity:1;
     action=practice?'check':song?'song':'beat';
-    $('status').textContent=practice?'Vier Klicks …':'Hör zu …';
+    $('status').textContent=practice?(pro?'Einzählen …':'Vier Klicks …'):'Hör zu …';
     $('result').hidden=true;
     hits=extras=0;notes=[];controls();
     if(practice||(pro&&echo))document.querySelector('.sheet').scrollIntoView({block:'start',behavior:'instant'});
     try{
       if(!practice)Handbild.prepare(false,!!l.slug,demo);
       await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,metronome:clickOn(),pulse:pro?data.pulse:'all',practice,song,
+        countIn:pro&&(practice||echo)&&!!window.Daniel,
         onReady(t){
           if(!practice){
             cells[0]?.classList.add('on');
-            Handbild.run(sequence,bpm,t,rounds);
+            Handbild.run(pro&&echo?pattern.repeat(2):sequence,bpm,t,rounds);
           }
           if(practice){
             clock=t;
@@ -624,9 +634,10 @@
     if(action==='tip'){stop();return}
     stop();action='tip';controls();
     const id=serial;
+    if(pro)document.querySelector('.stage').scrollIntoView({block:'start',behavior:'instant'});
     speak(clip(true),()=>{if(serial===id)stop()}).catch(()=>{if(id===serial)fail()});
   };
-  document.addEventListener('DOMContentLoaded',()=>{loadSpeech();assets()});
+  document.addEventListener('DOMContentLoaded',()=>{loadSpeech();assets();if(pro&&!action&&!pop.open)Handbild.prepare(true)});
   $('tune').onclick=$('ear').onclick=ear;
   $('liveClass').onclick=$('perLive').onclick=()=>{
     modal('Live-Timing');

@@ -615,3 +615,24 @@ body:has(dialog[open]){overflow:hidden}
 }
 .bc .liveCard .liveModes .liveReps{flex:none;width:46px}
 .bc .liveModes .liveReps[aria-pressed=true]{background:#ffcf8f;color:#282218}
+/* Kurze, optionale Untertitel zur gesprochenen Lektion */
+#lessonBox #subtitle{min-height:34px;border:1px solid #73837873;padding:0 11px;font-size:12px;color:#d1d7d2}
+#lessonBox #subtitle[aria-pressed=true]{background:#c8f598;color:#142113;border-color:transparent}
+#lessonBox #chapterPos{margin-left:auto}
+#lessonBox #sentence{padding:9px 12px;background:#121b18;color:#fafbf5;border-radius:10px;text-align:center;font-weight:650}
+#transcript{white-space:pre-line}
+#extraText{margin-top:12px;color:#d7ded9;font-size:14px}
+#extraText:empty{display:none}
+.guide #extra{margin-top:5px;background:none;padding:0}
+.guide #tipListen{min-height:43px;gap:8px;margin:0}
+.guide details{margin-top:0;border-top:1px solid var(--line)}
+.guide details summary{padding:12px 0}
+.guide details[open]{padding-bottom:13px}
+.guide details[open] ol,.guide #transcript{padding-top:0;margin-top:0}
+.teaching #photo #listen,.teaching #photo #voice{display:none}
+#proPick{margin-top:10px}
+@media(max-width:440px){
+ #lessonBox>.teacherRow:first-child{gap:5px}
+ #lessonBox #phase,#lessonBox #chapterPos{font-size:12px}
+ #lessonBox #subtitle{padding:0 8px}
+}
