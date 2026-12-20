@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 491,
-  "updatedAt": "2026-12-20T11:08:54Z",
+  "revision": 492,
+  "updatedAt": "2026-12-20T11:19:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93903,5 +93903,73 @@
       ],
       "compare": "Ab 28.12. bei verfügbarem Tagesabruf CH je URL 21.–27.12. gegen 13.–19.12."
     }
+  },
+  "addendum492": {
+    "run": "R492",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "channel": "Shop",
+    "publication": "301971014017",
+    "profile": "https://shop.com/m/58drqct2j3",
+    "taskIds": [
+      "SHOP-APP",
+      "SEO-KAUFWEG"
+    ],
+    "collection": {
+      "id": "757753840007",
+      "name": "Neue Entdeckungen",
+      "manual": true,
+      "sourceId": "66104951175",
+      "added": "15497447080321",
+      "confirmedCount": 3,
+      "before": [
+        "16700386607495",
+        "16706216132999"
+      ],
+      "variants": [
+        "67879681819015",
+        "67879681851783",
+        "67879681884551"
+      ],
+      "priceCHF": "22.90",
+      "directShopLinksDEFR": 6,
+      "publicDEFR": 3,
+      "frAltsConfirmed": 7,
+      "open": "Titelbild Weiss, Standardwahl Dunkelblau. Beide Varianten korrekt, Reihenfolge unverändert."
+    },
+    "fr": {
+      "product": "15525493113217",
+      "variant": "56225601323393",
+      "priceCHF": "26.90",
+      "productFields": 5,
+      "alt": 7,
+      "confirmed": 12,
+      "publicShopcom": "Titre, description, 7 textes alternatifs, photo, CHF et panier vérifiés. Aperçu meta en allemand lors du premier contrôle.",
+      "webshop": "FR HTML bestätigt, verlinkte Kollektionen /fr/collections/harz-giessformen und /fr/collections/bestseller-premium-heroes erreichbar.",
+      "profileCardFR": "Bei letzter Abfrage noch Deutsch, Detail FR. Nur nachlesen."
+    },
+    "mobile": "390 px. Öffentliche Shop-HTML-Seiten mit Styles und Bildern mobil dargestellt. Keine native App, kein Kauf.",
+    "pending": "15525477187969, zwei bestehende FR-Felder mit lise statt laisse. Zustimmung angefragt. Keine Änderung. 8 deutsche Navigationslinks trotz bestehender FR-Kollektionstitel im Profil, kein Menü-Write.",
+    "social": [
+      {
+        "id": 473283882,
+        "uuid": "-6556822557062706676",
+        "status": "PUBLISHED",
+        "channel": "instagram",
+        "url": "https://www.instagram.com/reel/DhKxlGBCPx2/",
+        "ownWrite": false
+      },
+      {
+        "id": 473283888,
+        "uuid": "-8081835899294036769",
+        "status": "PUBLISHED",
+        "channel": "facebook",
+        "url": "https://facebook.com/reel/1167103722889073",
+        "ownWrite": false
+      }
+    ],
+    "at": "2026-12-20T11:19:41Z"
   }
 }
