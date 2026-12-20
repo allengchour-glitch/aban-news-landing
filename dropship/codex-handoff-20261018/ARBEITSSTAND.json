@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 481,
-  "updatedAt": "2026-12-20T07:06:31Z",
+  "revision": 482,
+  "updatedAt": "2026-12-20T07:14:54Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93204,5 +93204,36 @@
       "newPosts": false
     },
     "next": "TikTok-Bestätigung prüfen. 9 künftig fremde Titel im Kalender, Ton und Rechte vor jeder eigenen Änderung klären. Kein Ersatzpost."
+  },
+  "addendum482": {
+    "run": "R482",
+    "date": "2026-12-20",
+    "brandId": 6227837,
+    "shopId": "94368563585",
+    "sixChannels": true,
+    "SEO-KAUFWEG": {
+      "product": "15450832142721",
+      "variant": "55889723851137",
+      "mediaAdded": "69886951489921",
+      "priceCHF": 19.9,
+      "change": "Hellblau bisher ohne Zuordnung. Vorhandenes Original angehängt. FR-Fotohilfe ohne feste Bildnummern. Kein Eingriff in die Reihenfolge der Produktmedien.",
+      "verification": "DE/FR jeweils erste sichtbare Folie 69886951489921 für Hellblau und 69886951293313 für Weiss/Schwarz 55889723883905. CHF 19.90, aktive Taste, richtige Formular-ID. Admin-Diff auf Zuordnung und FR body_html begrenzt. rueckhol-0907 bleibt."
+    },
+    "MERCHANT-CH": {
+      "freeCH": "5797470070 FR CH zugelassen. Google und og:image zeigen weiterhin 1617945440613.jpg (schwarz). Erwartetes Variantenbild 1617945440611.jpg.",
+      "next": "Beim nächsten Tagesabruf Bild der Variante kontrollieren. Kein Feed- oder Theme-Eingriff. DE-Bezeichnungen mit Gürtel offen."
+    },
+    "metricool": {
+      "id": 471833035,
+      "uuid": "-2510265563870902353",
+      "provider": {
+        "network": "tiktok",
+        "id": "7721278705917578535",
+        "status": "PUBLISHED",
+        "publicUrl": "https://www.tiktok.com/@luxestyle.ch/video/7721278705917578535",
+        "detailedStatus": "Published"
+      },
+      "source": "Bestehender Termin 08.05 Uhr. Keine eigene Publikation. Abweichende Musik konfiguriert, tatsächlich hörbarer Ton ungeprüft."
+    }
   }
 }
