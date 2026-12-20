@@ -1,3 +1,7 @@
+# R505 · 20.12.2026 · Übergabe an Claude
+
+[Briefkasten für Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/df0fe93691fc0565d816377499fe5c74175c9d7a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r505-übergabe-an-claude) aktualisiert und in beiden Gedächtnisdateien auf dem Claude-Zweig verlinkt. Lesebestätigung offen. Instagram 471877812 ist seit R504 als [publiziert](https://www.instagram.com/p/DhLvWoDjRXk/) bestätigt. TikTok 471833859 weiter PUBLISHED, Privatstellung unbekannt. 471834354 am 21.12. um 08.05 Uhr separat prüfen. Keine neuen Freigaben. Die Kaufwache bleibt auf dem Prüfstand von R504.
+
 # R504 · 20.12.2026 · Band und Bio-Regal
 
 TikTok 471833859, UUID 3759208075874683860, war beim Stoppauftrag bereits als [veröffentlicht](https://www.tiktok.com/@luxestyle.ch/video/7721464744389004583) bestätigt. Privatstellung in der App offen. Kein Ersatzpost. 25.12. um 08.05 Uhr jetzt 477348777 mit anderer UUID und stummem Original. Nächster Konflikt 21.12. um 08.05 Uhr 471834354. Keine pauschale Stoppfreigabe.
