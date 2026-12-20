@@ -5499,3 +5499,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Betrieb | Kaufwache, Mails, Versand und Kalender nachgelesen. | Kein neuer Kauf bis 10.37 Uhr. 98 künftige Termine, keine neuen Buchungen. Vintage DE und Lieferumfang Perla offen. |
 
 [LUXESTYLE_R488_20261220_SCHMUCK]
+
+### 11.23 Uhr Zürich · R489 · Produkttexte und vorgemerkte Beiträge
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG | [Blatt-Halskette](https://luxestyle.ch/fr/products/vergoldete-halskette-blatt-18k-gold-optik-633400) und [Pommes-Schneider](https://luxestyle.ch/fr/products/gemusepresse-aus-edelstahl-mit-2-einsatzen-0fe6c5) mit Originalbildern abgeglichen und je fünf fehlende französische Felder ergänzt. | 10/10 aktuell. Jeweils ein Produktziel erhalten. CHF 30.90 und CHF 35.90, Mobilansicht und Formular-IDs geprüft. Schneider über vier Bio-Einstiege auf Karte 27 erreichbar. |
+| MERCHANT-CH | Französische Angebote gezielt geprüft. | Halskette aktualisiert und CH zugelassen. Schneider wegen INVALID_ARGUMENT unbekannt. |
+| Vorlauf | 113 UUIDs, zwei Originalfilme und drei kritische Termine geprüft. [Prüfanweisung](SEO-KAUFWEG.md) ergänzt, lokalen Filter mit 13 Tests geprüft. | 98 künftige Termine bis Ende 27.12. IG und FB 12.15 Uhr mit unbelegtem Püree-Text. TikTok 13.05 Uhr mit rueckhol. Einzelentscheide offen, Termine und Publisher unverändert. |
+| Kauf und Versand | Kaufwache und relevante Mails abgeglichen. | Seit 09.38.20 Uhr bis 11.23 Uhr kein neuer Auftrag. Versand #1059, #1062 und #1068 offen. |
+
+[LUXESTYLE_R489_20261220_KAUFWEG]
