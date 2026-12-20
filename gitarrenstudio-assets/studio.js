@@ -288,6 +288,7 @@
     $('transcript').parentElement.open=false;
     $('nextLesson').innerHTML=nr===KURS.length-1?'Kursübersicht':('Weiter'+icon('next'));
     complete();store();chapters();rhythm();assets();
+    window.DanielLader?.wahl({nr,perc,reise,pro,slug:l.slug,fertig:assets});
     if((reise||pro||drums)&&window.Nah)Handbild.prepare(true);
   }
   function complete(){

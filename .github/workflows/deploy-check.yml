@@ -65,6 +65,8 @@ jobs:
         run: node spiele-dev/tools/th-profil.test.mjs
       - name: Gitarrenstudio, Begleitung pruefen (Rechnung und Verdrahtung)
         run: node spiele-dev/tools/gitarre-begleitung.test.mjs
+      - name: Gitarrenstudio, Daniel-Sprachpakete pruefen
+        run: node automation/gitarre_daniel_bauen_test.mjs
 
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
