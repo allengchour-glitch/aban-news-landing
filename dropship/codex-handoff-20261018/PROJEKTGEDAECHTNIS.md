@@ -1,3 +1,7 @@
+# R494 · 20.12.2026 · Startseite live
+
+Die Freigabefrage aus R493 ist erledigt. Der Inhaber hat der Veröffentlichung von «LuxeStyle – Startseite 21.11.2026» ausdrücklich zugestimmt. Version 0d60edab seit 13.49 Uhr Zürich live. Shopify und die öffentlichen Seiten [DE](https://luxestyle.ch/) und [FR](https://luxestyle.ch/fr) geprüft, siehe addendum494. Die vier Varianten öffnen mit dem passenden Hauptbild. Beim Teilen des Luftbefeuchters nutzt die Linkvorschau das weisse Produktfoto, die Startseite führt zu Grün. Keine neue Publikation auslösen. Wirkung erst mit regulären Daten beurteilen.
+
 # R493 · 20.12.2026 · Startseite
 
 [Shop.com](https://shop.com/m/58drqct2j3/collections/757753840007/neue-entdeckungen) zeigt in «Neue Entdeckungen» fünf Produkte einschliesslich Cascade und Tasche. Keine weiteren Kanäle aktiviert. Auf luxestyle.ch ist die neue Auswahl mit LED-Tulpenlicht im Theme «LuxeStyle – Startseite 21.11.2026» als Version 0d60edab gespeichert. Noch keine Veröffentlichung. Die fünf Dateien und alle vier Varianten stehen in addendum493. Nach ausdrücklichem Ja Identitäten, Produktdaten, MAIN und Änderungen abgleichen, keine fremden Änderungen überschreiben. Nach Freischaltung DE und FR öffentlich mit Varianten, Bildern, Preisen und Warenkorbknöpfen prüfen.
