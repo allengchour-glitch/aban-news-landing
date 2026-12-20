@@ -5544,3 +5544,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Vorlauf | Bestehende Reels von 12.15 Uhr per UUID nachgelesen. | [Instagram](https://www.instagram.com/reel/DhKxlGBCPx2/) und [Facebook](https://facebook.com/reel/1167103722889073) PUBLISHED. Püree-Aussage aus R489 ungeklärt. Keine eigene Veröffentlichung. |
 
 [LUXESTYLE_R492_20261220_SHOP]
+
+### 13.42 Uhr Zürich · R493 · Startseite
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SHOP-APP | Cascade und die goldfarbene Tasche der manuellen Kollektion [Neue Entdeckungen](https://shop.com/m/58drqct2j3/collections/757753840007/neue-entdeckungen) hinzugefügt. | Fünf Artikel in Shopify und auf Shop.com in DE und FR bestätigt. Native App offen. |
+| Startseite | LED-Tulpenlicht, grünen USB-Luftbefeuchter, Creolen und Tasche mit Fotos, Variantenpreisen und Direktlinks eingebaut. Acht Produktziele in DE und FR geprüft. | Vorschau bei 390 und 1440 px geprüft. Auf kurzem Handy bleibt der Button über dem Cookie-Hinweis. Version 0d60edab gespeichert und fünf Dateien zurückgelesen. Live-Dateien unverändert. |
+| Freigabe | Veröffentlichung des Themes «LuxeStyle – Startseite 21.11.2026» angefragt. | Vor Veröffentlichung alle fünf Dateien, Identität und Produktdaten erneut abgleichen. Dann öffentlich in DE und FR prüfen. |
+
+[LUXESTYLE_R493_20261220_STARTSEITE]
