@@ -263,6 +263,8 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 ## 2026-12-20 · 🔫 Waffen-Bildprüfung (Keepalive-Hinweis, 4 Produkte seit 2 T): Kontaktbogen angesehen — 3× Tasche/Rucksack/Brusttasche, 1× Helm-Montageplatte (NVG-Halterung); alle 4 als bild_ok in schusswaffen_zubehoer_regel.json. OFFEN: «MOLLE-Tasche aus Nylon» (16813308346759) hat ein Bild, das keine Tasche zeigt → Titel/Bild-Abgleich nächste Runde. Keepalive: GSC-Schnappschuss 71 h alt (Session-Aufgabe, nächste Runde).
 
+## 2026-12-20 · 📈 Google-Ads-Kontrolle 01:50 UTC: Bessere Produkte CHF 12.37/0 Conv., Schmuck 0.80, Stopp-Regeln nicht erreicht, nichts geändert; nächste Kontrolle 09:51 UTC.
+
 ## 2026-12-17 · 📣 Google Ads optimiert (Betreiber «google ads optimieren hauptsach verkauf»)
 - GEMESSEN: «Bessere Produkte 1712» und «Schmuck 1712» (je CHF 5/Tag) 0 bzw. 1 Impression; Einzelgebote nur CHF 0.20–0.37, Uhren-Test bekam bei Ø CHF 0.47 9'293 Impressionen/97 Klicks/0 Käufe (kein Gewinner unter den ~16 Uhren-Varianten).
 - ANGEWENDET (zurückgelesen): beide Kampagnen von manuellem CPC auf «Klicks maximieren» (TARGET_SPEND) mit Höchstgebot CHF 0.50; Budget unverändert CHF 5/Tag. Rückweg: manual_cpc (Einzelgebote erhalten). Stopp: CHF 30 ohne Warenkorb je Kampagne; Prüfung per Ads-Wache/Erinnerung trig_01BkL9sUnhuCt4ZrHgqeYDjS (01:42 UTC).

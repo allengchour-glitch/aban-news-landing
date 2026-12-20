@@ -61,3 +61,6 @@ Uhren-Test 1205: CHF 13.60 · 29 Klicks · 2'228 Impr. · 0 Conv. (Tagesbudget C
 
 - Seit 17.12. Bessere Produkte 1712 CHF 10.58 / 27 Klicks / 2937 Impressionen. Schmuck 1712 CHF 0.80 / 2 / 268. Beide aktiv, je CHF 5 Tagesbudget, je 0 gemeldete Conversions. Uhren-Test pausiert.
 - Stichprobe 8 Varianten und 15 Suchbegriffe. Höchste Produktkosten CHF 3.17. Aktion 7840141331 aktiv, Datum des letzten Signals unbekannt. Kein Budget- oder Kampagneneingriff. [Kaufweg und Vorschlag](codex-social/antwort/CODEX-LUXESTYLE-20261219.md).
+
+## Lauf 20.12.2026 01:50 UTC
+Seit 17.12.: Bessere Produkte 1712 CHF 12.37 / 31 Klicks / 3142 Impr. / 0 Conv.; Schmuck 1712 CHF 0.80 / 2 / 283 / 0; Uhren-Test 1205 (pausiert) CHF 13.60 / 29 / 2271 / 0. Teuerstes Produkt CHF 3.38 (Fitness-Tracker, 8 Klicks). Stopp-Regeln (Kampagne CHF 30, Produkt CHF 8 ohne Warenkorb) nicht erreicht. Suchbegriffe: Uhren-Test zog Ricardo/Fremdmarken (pausiert), die zwei neuen ohne offensichtlichen Müll. Nächste Kontrolle 20.12. 09:51 UTC.
