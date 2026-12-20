@@ -5660,3 +5660,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | R498, Foto und Drive kontrolliert, interaktives Drehbuch mit sechs Kanaltexten und 540 geprüften Bildpositionen erstellt. | Originale A/B/C und Rechte offen. Keine MP4 oder Veröffentlichung. Nächste Kontrolle der Termine und Kaufwache im bestehenden Lauf. |
 
 [LUXESTYLE_R503_20261220_ABEND]
+
+### 20.53 Uhr Zürich · R504 · Manueller Nachtrag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| VORLAUF | Einzelentscheid zum Stopp mit UUID 3759208075874683860 abgeglichen. | [TikTok](https://www.tiktok.com/@luxestyle.ch/video/7721464744389004583) bereits PUBLISHED. Keine Funktion für private Sichtbarkeit, kein Stopp. Kein erneuter Bandtermin bis Ende 28.12. |
+| SEO-KAUFWEG | [Hundetrinkflasche](https://luxestyle.ch/fr/products/zusammenklappbare-trinkflasche-fur-hunde-350-m-769920) für Instagram 21.15 Uhr geprüft und ins manuelle Bio-Regal aufgenommen. 21 FR-Werte ergänzt. | 147 auf 148 Produkte. Vier Kurzlinks mit Karte auf Platz 4, alle sieben Varianten, 18 mobile Zustände erfolgreich. Karte zeigt Weiss 550 ml, Vorauswahl Blau 350 ml. Galerie und deutsche Texte nur entworfen. |
+| Preisprüfung | Ab-Preise in DE und FR gegen kaufbare Varianten geprüft. | 26 Tests bestanden. R504 lokal, kein Deployment. Kaufwache bis 20.43.39 Uhr offen. Keine Ads-Änderung. |
+
+[LUXESTYLE_R504_20261220_BIO]
