@@ -23576,3 +23576,8 @@ elegantes-v-neck-maxikleid-mit-knopfleiste-613900	2607230029221614600	16	11.48	o
 schmuck-set-mit-schleifen-motiv-639700	2606300727591630300	16	4.44	ok	landeseite
 damen-herbst-winter-strickkleid-mit-schlitz-615300	2607221604451615900	16	11.64	ok	landeseite
 retro-armband-mit-tupfen-und-breitem-band-603300	-	-	-	unklar pid 16900500 Insufficient API points. Used 	landeseite
+strickkleid-mit-jacquard-armeln-600500	2607221545411601200	16	9.78	ok	landeseite
+meerjungfrau-susswasserperlen-armband-633700	2606280145061634300	16	4.66	ok	landeseite
+armelloses-v-neck-kleid-mit-taschen-626300	2607221342591626900	16	7.99	ok	landeseite
+kabelloser-lockenstab-fur-zuhause-616700	2501220614091617000	7	13.96	ok	landeseite
+retro-ring-im-nischen-design-606100	2607010153571606700	16	4.37	ok	landeseite
