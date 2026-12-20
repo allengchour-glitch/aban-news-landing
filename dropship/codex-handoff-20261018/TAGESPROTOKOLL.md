@@ -5453,3 +5453,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Versand | Shopify und Gmail abgeglichen. | Kein neuer Versandbeleg zu #1059 oder #1068 gefunden. |
 
 [LUXESTYLE_R484_20261220_ADS]
+
+### 09.43 Uhr Zürich · R485 · Kaufwache und Google Ads
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 | Neue Wache ab 09.38.20 Uhr Zürich und Mailprüfung im bestehenden Auftrag ergänzt. | Text und unveränderten Zeitplan bestätigt. Bis 09.43 Uhr kein neuer Treffer. Nächster Termin 14 Uhr. |
+| Google Ads | [Vier genehmigte Suchausschlüsse](https://app.hypd.ai/change-history?account=7198263241) nur für Gruppe 203238801735 angewendet und einzeln nachgelesen. | 4/4 EXACT, negativ und aktiv. Budget und Gebote unverändert. |
+| Mails | Vier verschiedene Meta-Belege und CJ-/Eldris-Hinweise geprüft. | EUR 10 auf separatem Meta-Konto. CJ Prime laut Mail 23.12. Eldris-Produktliste bis 24.12., Einreichung unbekannt. |
+| Versand | Shopify und Gmail abgeglichen. | #1064 mit Tracking erfüllt. #1059, #1062 und #1068 offen. |
+| SEO-KAUFWEG | GPT-6.3-Astra mit Ultra für die unabhängige Prüfung der [Damen-Smartwatch](https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200) eingesetzt. | DE-Entwurf vorbereitet. Individuelle Bestätigung offen. |
+
+[LUXESTYLE_R485_20261220_KAUF]
