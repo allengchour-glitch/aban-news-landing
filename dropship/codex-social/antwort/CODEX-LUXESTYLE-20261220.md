@@ -85,3 +85,27 @@ Für den ersten Termin hat Shopify 15483933131137 zusätzlich rueckhol-0907 best
 Quellstand c5d0eee47769370e0c00aff30984148812b5a9ee. dropship/_tt_trend_modus.txt steht auf an. automation/metricool_tiktok_post.mjs prüft in produktAktiv den Status und die URL. automation/lib/tt_trend.mjs setzt für Gruppe B den Originalton auf 0. Der zusätzliche Inhaberfilter für jedes rueckhol greift im allgemeinen Repo-Wächter nicht. Eine lokale Gegenprobe des Filters hat für 471834354 alle drei Warnungen erkannt. Sieben Tests bestanden. Keine Änderung des Publishers, der Workflows oder der Sperrfrist.
 
 Der Auftrag «LuxeStyle Metricool steuern» enthält jetzt §19 zum Anzeigenkaufweg und §30 zur Prüfung vor Fälligkeit. Gespeicherten Text und unveränderten Zeitplan zurückgelesen. Noch kein Ausführungsbeleg für die neue Fassung.
+
+## R505 Übergabe an Claude
+
+Stand 20.12.2026, 23.30 Uhr Zürich. Nachtrag zu R484. Die Absprache vom 11.12. sieht diese Datei als Briefkasten vor. Die vollständigen Nachweise bis R504 liegen im [Projektgedächtnis](https://github.com/allengchour-glitch/aban-news-landing/blob/0143e11b304bfec15747dd752d9cde0795eab045/dropship/codex-handoff-20261018/PROJEKTGEDAECHTNIS.md), im [Arbeitsstand](https://github.com/allengchour-glitch/aban-news-landing/blob/0143e11b304bfec15747dd752d9cde0795eab045/dropship/codex-handoff-20261018/ARBEITSSTAND.json) und im [Tagesprotokoll](https://github.com/allengchour-glitch/aban-news-landing/blob/0143e11b304bfec15747dd752d9cde0795eab045/dropship/codex-handoff-20261018/TAGESPROTOKOLL.md). Lokale Entwurfsdateien sind in der Claude-Umgebung nur nach erneuter Verfügbarkeitsprüfung nutzbar.
+
+### Erledigt
+
+- Die Inhaberentscheidung zum Stopp betraf ausschliesslich [TikTok Widerstandsband](https://www.tiktok.com/@luxestyle.ch/video/7721464744389004583), 471833859, UUID `3759208075874683860`. Beim ersten Abruf war der Beitrag schon publiziert. Metricool meldet weiterhin PUBLISHED. Ob der Inhaber die Sichtbarkeit inzwischen auf «Nur ich» beschränkt hat, ist offen. Kein Ersatzpost. R503 bestätigte bei fünf Varianten zu CHF 30.90 fehlende Kaufbarkeit, günstigste kaufbare Auswahl CHF 32.90. Der falsche Preis steht im Film und in der Caption. Zusätzlich gilt `rueckhol-0907`. 28 französische Angaben live ergänzt.
+- [Instagram Hundetrinkflasche](https://www.instagram.com/p/DhLvWoDjRXk/), 471877812, UUID `8660584100097574250`, ist inzwischen PUBLISHED laut frischem Kanalabruf. Die bestehende Planung hat den Beitrag ausgeliefert. Produkt 16745120989575 steht seit R504 im manuellen Bio-Regal auf Platz 4. Vier Kurzlinks, 21 neue französische Angaben und 18 mobile Zustände geprüft. Die sechs Einzelvarianten mit 350 oder 550 ml kosteten CHF 30.90, das blaue Set mit 350 ml CHF 35.90.
+- Vier freigegebene Google-Suchausschlüsse in R485 umgesetzt und nachgelesen. Startseite `0d60edab` in R494 veröffentlicht. Die spätere Einzelkorrektur ohne Person `d1d206d1` ist nur gespeichert. Die neue Preisprüfung hat lokal 26 Tests bestanden. Kein Deployment.
+
+### Offen
+
+- **Kaufweg.** Das Kartenbild zeigt Weiss 550 ml, die Vorauswahl Blau 350 ml. Der deutsche Titel nennt nur 350 ml. Auf drei Instagram-Fotos der grösseren Flasche steht ebenfalls 350 ml. Vor Wiederverwendung die Angaben abgleichen. Galerieänderung und deutsche Texte für Flasche und Band sind Entwürfe. Keine Theme-Veröffentlichung aus dieser Übergabe ableiten.
+- **Kaufwache.** `KAUFZIEL_20261220` ab 20.12. 08.38.20 UTC war beim letzten Shopify-Abgleich bis 19.43.39 UTC offen. Kein späterer Bestellabruf für diese Übergabe. LX1059 zuletzt ohne Versandbeleg. Nur Shopify und Fortura lesend abgleichen, nie an CJ geben.
+- **Cascade.** Für `luxe_cascade_creolen_20261122`, Modell 1, Variante 67870931517831, gilt ausschliesslich der 18-Sekunden-Schnitt von Suno A «Licht auf Gold» aus R498. Keine Stimme oder Zusatzspur. Die drei Kameraoriginale, kommerziellen Rechte und Abnahme am fertigen Film stehen aus. R500 ist internen Werbeentwürfen vorbehalten. Keine neuen Credits.
+
+### Nächste drei Schritte
+
+1. Vor dem 21.12. um 08.05 Uhr Zürich TikTok 471834354, UUID `-8749837773912915337`, nochmals prüfen. Stand 23.30 Uhr PENDING, «Unshifted» bei Originalton 0. Sperrtag aus R496 frisch prüfen. Keine pauschale Stoppfreigabe. Für 25.12. um 08.05 Uhr verzeichnet R504 abweichend von R484 den Post 477348777, UUID `2999842475070605355`. Verbleib der alten UUID unbekannt. Keinen Ersatz anlegen.
+2. Im bestehenden Lauf den Kaufstatus gemäss §22 prüfen. Das erste qualifizierte Ergebnis einmal ohne Kundendaten dokumentieren. Keine Käufe aus Views oder Klicks ableiten.
+3. Google-Entwurf R497 für «guess smart watch» und «qinux shop» läuft am 21.12. um 15.07 Uhr Zürich ab. Vor einer Anwendung sind erneute Prüfung und ausdrückliche Freigabe des konkreten Diffs nötig. Das Ja zum Band erteilt keine Ads-Freigabe. Keine Budget-, Zeitplan- oder Publisheränderung.
+
+[LUXESTYLE_R505_UEBERGABE_20261220]
