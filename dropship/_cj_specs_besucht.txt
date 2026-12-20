@@ -1,16 +1,9 @@
 # Produkt-Landeseiten ohne Faktenblock, ShopifyQL 30 T (Mensch, CH/LI), nach Sitzungen — Erzeuger automation/besucht_specs_vorn.py
-brustgeschirr-aus-stoff-fur-hunde-503168	besucht-12
-damen-body-mit-spitze-und-cut-outs-609600	besucht-5
-doppelseitige-schreibtischunterlage-aus-pu-led-18aa8b	besucht-5
-gestickte-vorhangstange-mit-band-140-cm-953728	besucht-4
-hunde-overall-aus-rippstoff-738368	besucht-4
-kinder-fusssocken-winter-fleece-620700	besucht-3
-leash-rope-hundekette-mit-reflektierendem-brus-258304	besucht-3
-silikon-desinfektionsarmband-482c23	besucht-3
-sporttasche-mit-nass-trocken-fach-20-l-298624	besucht-3
-strickblazer-mit-langen-armeln-offen-626700	besucht-3
-full-moon-leucht-schwert-cyberpunk-stil-637300	besucht-2
-hundejacke-aus-baumwolle-mit-knochenmuster-9258b8	besucht-2
-plusch-berner-sennenhund-70-cm-fga41665	besucht-2
-shapewear-jumpsuit-mit-integrierten-cups-617100	besucht-2
-spitzen-bh-mit-bugel-und-push-up-628000	besucht-2
+herren-winterjacke-mit-fleecefutter-670100	besucht-7
+plusch-berner-sennenhund-70-cm-fga41665	besucht-6
+gefutterte-hundejacke-mit-kapuze-und-d-ring-238b0d	besucht-5
+gefutterte-weste-fur-kleine-hunde-und-katzen-600000	besucht-5
+hundeleinenhalsband-mit-zugstange-871552	besucht-4
+kissenbezug-in-u-form-fur-stillkissen-380608	besucht-4
+cuban-chain-armband-aus-edelstahl-895058	besucht-3
+dreieckiges-ruckenkissen-aus-samt-513472	besucht-3
