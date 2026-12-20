@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-20T11:04:48Z",
+ "pruefer_stand": "2026-12-20T14:57:21Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -1769,6 +1769,24 @@
    "reserviert_um": "2026-12-19T21:45:47Z",
    "status": "geplant",
    "termin_utc": "2026-12-26T20:50:00Z",
+   "versuche": 1
+  },
+  "pin-20261227T1340": {
+   "basis_utc": "2026-12-27T13:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16818472321415",
+    "wild-schultertasche-crossbody-a850ee"
+   ],
+   "letzter_versuch": "2026-12-20T14:55:51Z",
+   "mc_ids": [
+    477090941
+   ],
+   "reserviert_um": "2026-12-20T14:55:51Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-27T13:40:00Z",
    "versuche": 1
   },
   "reel_igfb-20261019T1015": {
@@ -4305,6 +4323,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-20T12:42:51Z",
+ "stand": "2026-12-20T14:57:21Z",
  "version": 1
 }
