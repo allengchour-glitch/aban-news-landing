@@ -1,3 +1,7 @@
+# R489 · 20.12.2026 · Produkttexte und vorgemerkte Beiträge
+
+[Zehn FR-Ergänzungen live](TAGESPROTOKOLL.md#1123-uhr-zürich--r489--produkttexte-und-vorgemerkte-beiträge). Halskette in Merchant bestätigt. Beim Pommes-Schneider 16769464762759 sind DE und die Reels 473283882 und 473283888 um 12.15 Uhr Zürich offen. Für TikTok 471833469 um 13.05 Uhr ebenfalls Einzelentscheidung angefragt. Vor jedem weiteren Schritt jede UUID gezielt neu lesen, keinen Ersatz versenden. DE-Entwurf und Tonbefunde in addendum489. [Prüfanweisung](SEO-KAUFWEG.md) ergänzt, lokaler Code ohne Deployment. KAUFZIEL_20261220 offen. Tagesberichte bereits durchgeführt.
+
 # R488 · 20.12.2026 · Schmuck und direkte Einstiege
 
 Ohrringe 15443243729281 FR live und in Google bestätigt. DE-Farbwiderspruch bleibt. Vintage 15443243762049 DE-Vorschlag R487 konkret angefragt. Perla nicht anhand einer Kettenabbildung als vollständiges Set bezeichnen. Die Gegenprobe zur direkten Besuchswelle steht in [SEO-KAUFWEG](SEO-KAUFWEG.md). Keine Botzahlen ableiten und keine weiteren Reports heute. KAUFZIEL_20261220 offen. [Belege](TAGESPROTOKOLL.md#1037-uhr-zürich--r488--schmuck-und-direkte-einstiege)
