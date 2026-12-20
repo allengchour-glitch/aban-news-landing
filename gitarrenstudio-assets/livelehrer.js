@@ -183,6 +183,12 @@ window.Livelehrer=(()=>{
     function follow(clock){
       Handbild.reset(pattern,tempo(),steps);
       angle(focus);
+      // Beim ScriptProcessor teilen sich Mikrofon und Zeichnen den UI-Thread.
+      // Während dieser Messung nur Puls und Rückmeldung bewegen.
+      if(clock.staticView){
+        hint.textContent='Achte auf die Zählzeiten. Das Bild bleibt beim Messen ruhig.';
+        return;
+      }
       Handbild.run(pattern,tempo(),clock,1,{play:0});
     }
     function tick(i){
