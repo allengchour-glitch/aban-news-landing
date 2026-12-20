@@ -1,3 +1,7 @@
+# R495 · 20.12.2026 · Mittlere Kachel ohne Person
+
+Auf Wunsch des Inhabers zeigt die neue Vorschau nur die goldfarbenen Creolen. Theme «LuxeStyle – Startseite 21.11.2026», Version d1d206d1, ausschliesslich snippets/lxh-hero.liquid. Prüfwerte und Foto in addendum495. Live bleibt zunächst R494. Bei Zustimmung zur Korrektur nur diese Version nach Identitäts- und Dateiprüfung veröffentlichen und auf DE und FR das zweite Bild der Nebenauswahl mit Variante 67870931517831 prüfen. Produktgalerie beibehalten.
+
 # R494 · 20.12.2026 · Startseite live
 
 Die Freigabefrage aus R493 ist erledigt. Der Inhaber hat der Veröffentlichung von «LuxeStyle – Startseite 21.11.2026» ausdrücklich zugestimmt. Version 0d60edab seit 13.49 Uhr Zürich live. Shopify und die öffentlichen Seiten [DE](https://luxestyle.ch/) und [FR](https://luxestyle.ch/fr) geprüft, siehe addendum494. Die vier Varianten öffnen mit dem passenden Hauptbild. Beim Teilen des Luftbefeuchters nutzt die Linkvorschau das weisse Produktfoto, die Startseite führt zu Grün. Keine neue Publikation auslösen. Wirkung erst mit regulären Daten beurteilen.
