@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-20T20:05:15Z",
+ "pruefer_stand": "2026-12-20T22:10:13Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -1647,38 +1647,34 @@
   "pin-20261225T1340": {
    "basis_utc": "2026-12-25T13:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (brusttasche-aus-canvas-313984): Text 21.90 ≠ live 24.90–24.90",
    "handle": "",
    "handles": [
     "brusttasche-aus-canvas",
     "pid:16813076676999"
    ],
    "letzter_versuch": "2026-12-18T13:46:08Z",
-   "mc_ids": [
-    474506678
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-18T13:46:08Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-25T13:40:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261225T1610": {
    "basis_utc": "2026-12-25T16:10:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (wasserdichte-reisetasche-aus-oxford-gewebe-720000): Text 24.90 ≠ live 27.90–27.90",
    "handle": "",
    "handles": [
     "pid:16813307036039",
     "wasserdichte-reisetasche-aus-oxford-gewebe"
    ],
    "letzter_versuch": "2026-12-18T16:25:09Z",
-   "mc_ids": [
-    474747952
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-18T16:25:09Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-25T16:10:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261225T1840": {
    "basis_utc": "2026-12-25T18:40:00Z",
@@ -1701,20 +1697,18 @@
   "pin-20261225T2050": {
    "basis_utc": "2026-12-25T20:50:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (fahrrad-fronttasche-3-7-l-wasserdicht-23e217): Text 26.90 ≠ live 28.90–28.90",
    "handle": "",
    "handles": [
     "fahrrad-fronttasche-3-7-l-wasserdicht-23e217",
     "pid:16814484947335"
    ],
    "letzter_versuch": "2026-12-18T21:46:02Z",
-   "mc_ids": [
-    475179419
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-18T21:46:02Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-25T20:50:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261226T1340": {
    "basis_utc": "2026-12-26T13:40:00Z",
@@ -1755,20 +1749,18 @@
   "pin-20261226T1840": {
    "basis_utc": "2026-12-26T18:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (dreiteiliges-gestricktes-hut-und-schalset-652000): Text 22.90 ≠ live 25.90–25.90",
    "handle": "",
    "handles": [
     "dreiteiliges-gestricktes-hut-und-schalset",
     "pid:16816463610247"
    ],
    "letzter_versuch": "2026-12-19T18:43:07Z",
-   "mc_ids": [
-    476186749
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-19T18:43:07Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-26T18:40:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261226T2050": {
    "basis_utc": "2026-12-26T20:50:00Z",
@@ -3684,7 +3676,7 @@
   "tiktok-20261226T0705": {
    "basis_utc": "2026-12-26T07:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (halskette-mit-schildkroten-anhanger-und-strass-749696): Text 16.90 ≠ live 17.90–17.90",
    "handle": "halskette-mit-schildkroten-anhanger-und-strass-749696",
    "handles": [
     "halskette-mit-schildkroten-anhanger-und-strass",
@@ -3693,13 +3685,11 @@
     "pid:16812154093959"
    ],
    "letzter_versuch": "2026-12-19T08:03:54Z",
-   "mc_ids": [
-    475599454
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-19T08:03:54Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-26T07:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "tiktok-20261226T1205": {
    "basis_utc": "2026-12-26T12:05:00Z",
@@ -4375,7 +4365,7 @@
   "youtube-20261226T0620": {
    "basis_utc": "2026-12-26T06:20:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584): Text 19.90 ≠ live 23.90–23.90",
    "handle": "gefutterte-hundejacke-aus-baumwolle-mit-fleece-403584",
    "handles": [
     "gefutterte-hundejacke-aus-baumwolle-mit-fleece",
@@ -4384,13 +4374,11 @@
     "pid:1693870317166403584"
    ],
    "letzter_versuch": "2026-12-19T06:43:29Z",
-   "mc_ids": [
-    475548416
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-19T06:43:29Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-26T06:20:00Z",
-   "versuche": 2
+   "versuche": 0
   },
   "youtube-20261226T1505": {
    "basis_utc": "2026-12-26T15:05:00Z",
@@ -4414,7 +4402,7 @@
   "youtube-20261227T0620": {
    "basis_utc": "2026-12-27T06:20:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (dreiteiliges-sport-und-yoga-set-126784): Text 31.90 ≠ live 33.90–33.90",
    "handle": "dreiteiliges-sport-und-yoga-set-126784",
    "handles": [
     "dreiteiliges-sport-und-yoga-set",
@@ -4422,18 +4410,16 @@
     "pid:16812901073287"
    ],
    "letzter_versuch": "2026-12-20T06:44:56Z",
-   "mc_ids": [
-    476687371
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-20T06:44:56Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-27T06:20:00Z",
-   "versuche": 2
+   "versuche": 0
   },
   "youtube-20261227T1505": {
    "basis_utc": "2026-12-27T15:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (handbetriebener-elektroplattier-schaler-173568): Text 25.90 ≠ live 28.90–28.90",
    "handle": "handbetriebener-elektroplattier-schaler-173568",
    "handles": [
     "handbetriebener-elektroplattier-schaler",
@@ -4441,15 +4427,13 @@
     "pid:16815422701959"
    ],
    "letzter_versuch": "2026-12-20T15:39:08Z",
-   "mc_ids": [
-    477139734
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-20T15:39:08Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-27T15:05:00Z",
-   "versuche": 1
+   "versuche": 0
   }
  },
- "stand": "2026-12-20T21:54:23Z",
+ "stand": "2026-12-20T22:10:17Z",
  "version": 1
 }
