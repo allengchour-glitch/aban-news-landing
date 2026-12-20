@@ -16,6 +16,18 @@ sync = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sync)
 
 
+def demo_link(slug, produkt, preis, cents, danke='/danke-kit.html'):
+    return {
+        'object': 'payment_link', 'id': 'plink_Demo', 'url': 'https://buy.stripe.com/Demo',
+        'active': True, 'livemode': True, 'metadata': {'slug': slug},
+        'after_completion': {'type': 'redirect', 'redirect': {
+            'url': f'{sync.SITE}{danke}?slug={slug}&session_id={{CHECKOUT_SESSION_ID}}'}},
+        'line_items': {'has_more': False, 'data': [{'quantity': 1, 'price': {
+            'active': True, 'type': 'one_time', 'id': preis, 'product': produkt,
+            'unit_amount': cents, 'currency': 'eur'}}]},
+    }
+
+
 class ShopVerfuegbarkeitTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -104,6 +116,8 @@ class ShopVerfuegbarkeitTest(unittest.TestCase):
         calls = []
         def antwort(path, params, key):
             calls.append((path, dict(params)))
+            if path == '/payment_links':
+                return demo_link(slug, 'demo', 'demo', 2900)
             return {'id': 'demo', 'url': 'https://example.invalid/workbook'}
         result = self.run_sync(api=antwort)
         self.assertEqual([x[0] for x in calls], ['/products', '/prices', '/payment_links'])
@@ -112,8 +126,77 @@ class ShopVerfuegbarkeitTest(unittest.TestCase):
         self.assertEqual(calls[2][1]['metadata[slug]'], slug)
         self.assertTrue(calls[2][1]['after_completion[redirect][url]'].endswith(
             '/danke-kit.html?slug=ki-sichtbarkeit-audit&session_id={CHECKOUT_SESSION_ID}'))
-        self.assertEqual(result[slug]['buy'], 'https://example.invalid/workbook')
+        self.assertEqual(calls[2][1]['expand[]'], 'line_items')
+        self.assertEqual(result[slug]['buy'], 'https://buy.stripe.com/Demo')
         self.assertEqual(result[slug]['price'], '€29')
+
+    def test_unpassender_link_weder_exportiert_noch_im_status(self):
+        slug = self.workbook()
+        for feld, wert in (
+            ('active', False), ('active', 1), ('livemode', False), ('metadata', {'slug': 'fremd'}),
+            ('metadata', None), ('url', 'https://example.invalid/zahlweg'), ('id', ''),
+            ('after_completion.type', 'hosted_confirmation'),
+            ('after_completion.redirect.url', sync.SITE + '/danke-kit.html?slug=fremd&session_id={CHECKOUT_SESSION_ID}'),
+            ('after_completion.redirect.url', sync.SITE + '/danke-kit.html?slug=' + slug),
+            ('after_completion.redirect.url', sync.SITE + '/en/danke-kit.html?slug=' + slug + '&session_id={CHECKOUT_SESSION_ID}'),
+            ('line_items', None), ('line_items.has_more', True), ('line_items.data', []),
+            ('line_items.data.0.amount_subtotal', 3900), ('line_items.data.0.currency', 'chf'),
+            ('line_items.data.0.quantity', 2), ('line_items.data.0.price.active', False),
+            ('line_items.data.0.price.product', 'anderes'), ('line_items.data.0.price.id', 'anderer'),
+            ('line_items.data.0.price.currency', 'chf'), ('line_items.data.0.price.unit_amount', 2901),
+            ('line_items.data.0.price.type', 'recurring'),
+        ):
+            with self.subTest(feld=feld, wert=wert):
+                link = demo_link(slug, 'demo', 'demo', 2900)
+                teil = link
+                *pfad, name = feld.split('.')
+                for k in pfad:
+                    teil = teil[int(k) if k.isdigit() else k]
+                teil[name] = wert
+                def antwort(path, params, key):
+                    return link if path == '/payment_links' else {'id': 'demo'}
+                self.assertEqual(self.run_sync(api=antwort)[slug]['buy'], '')
+                self.assertEqual(json.loads(self.state.read_text()), self.old_state)
+
+    def test_falsche_rueckkehr_erhaelt_altlink_und_preis(self):
+        self.products[0]['available'] = True
+        calls = []
+        def antwort(path, params, key):
+            calls.append(path)
+            if path == '/payment_links':
+                link = demo_link('en-demo-eigen', 'prod_demo_eigen', 'demo_neu', 1400)
+                link['after_completion']['redirect']['url'] = 'https://example.invalid/falsch'
+                return link
+            return {'id': 'demo_neu'}
+        result = self.run_sync(api=antwort)
+        self.assertEqual(calls, ['/prices', '/payment_links'])
+        self.assertEqual(result['en-demo-eigen']['buy'], '')
+        self.assertEqual(json.loads(self.state.read_text()), self.old_state)
+
+    def test_falsche_katalogsprache_stoppt_vor_anlage(self):
+        self.catalog = self.root / 'kit-catalog-en.json'
+        self.catalog.write_text(json.dumps(self.products))
+        argv = ['stripe_sync.py', '--catalog', str(self.catalog), '--state', str(self.state), '--out', str(self.out)]
+        with patch('sys.argv', argv), patch.dict(os.environ, {'STRIPE_API_KEY': 'demo'}, clear=True), \
+             patch.object(sync, 'stripe') as schreiben, patch.object(sync, 'stripe_get') as lesen, \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sync.main(), 1)
+            schreiben.assert_not_called()
+            lesen.assert_not_called()
+        self.assertFalse(self.out.exists() or self.state.exists())
+
+    def test_keine_abschaltung_bei_wiederverwendeter_link_id(self):
+        self.products[0]['available'] = True
+        self.old_state['en-demo-eigen']['link_id'] = 'plink_Demo'
+        calls = []
+        def antwort(path, params, key):
+            calls.append(path)
+            if path == '/payment_links':
+                return demo_link('en-demo-eigen', 'prod_demo_eigen', 'demo_neu', 1400)
+            return {'id': 'demo_neu'}
+        self.assertEqual(self.run_sync(api=antwort)['en-demo-eigen']['buy'], '')
+        self.assertEqual(calls, ['/prices', '/payment_links'])
+        self.assertEqual(json.loads(self.state.read_text()), self.old_state)
 
     def test_abweichender_betrag_ohne_schluessel_ohne_kaufziel(self):
         self.products[0]['available'] = True
@@ -166,6 +249,8 @@ class ShopVerfuegbarkeitTest(unittest.TestCase):
                     def antwort(path, params, key):
                         if path == schritt:
                             raise OSError('synthetischer Quellenfehler')
+                        if path == '/payment_links':
+                            return demo_link('en-demo-eigen', 'prod_demo_eigen', 'demo_neu', 1400)
                         return {'id': 'demo_neu', 'url': 'https://example.invalid/neu-14'}
                     result = self.run_sync(api=antwort)
                     self.assertEqual(result['en-demo-eigen']['buy'], '')
@@ -175,9 +260,11 @@ class ShopVerfuegbarkeitTest(unittest.TestCase):
     def test_passender_checkout_nach_erfolgreichem_demo_update(self):
         self.products[0]['available'] = True
         def antwort(path, params, key):
+            if path == '/payment_links':
+                return demo_link('en-demo-eigen', 'prod_demo_eigen', 'demo_neu', 1400)
             return {'id': 'demo_neu', 'url': 'https://example.invalid/neu-14'}
         result = self.run_sync(api=antwort)
-        self.assertEqual(result['en-demo-eigen']['buy'], 'https://example.invalid/neu-14')
+        self.assertEqual(result['en-demo-eigen']['buy'], 'https://buy.stripe.com/Demo')
         self.assertEqual(result['en-demo-eigen']['price'], '€14')
         self.assertEqual(json.loads(self.state.read_text())['en-demo-eigen']['cents'], 1400)
 

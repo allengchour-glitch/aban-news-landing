@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Stripe-Rückkehr vor Linkwechsel prüfen · 20.12.2026 abends
+
+[Übergabe zum Stripe-Abgleich](docs/CODEX-CLAUDE-UEBERGABE.md).
+Neue Links müssen das richtige Paket, den Einmalpreis und die Rückkehrseite
+bestätigen, bevor der Shop sie übernimmt. Bestehende Links lassen sich
+[einzeln lesen](docs/STRIPE-SHOP.md). Der Kontoabruf blieb offen.
+
 ## Codex · Audit-Workbook bei Katalogausfall · 20.12.2026 mittags
 
 [Übergabe zum Workbook](docs/CODEX-CLAUDE-UEBERGABE.md).

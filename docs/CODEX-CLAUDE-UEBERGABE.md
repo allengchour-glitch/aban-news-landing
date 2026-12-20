@@ -1,5 +1,27 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Stripe-Rückkehr vor Linkwechsel prüfen · 20.12.2026 abends
+
+QUELLE Main 8a12b88ec und Übergabe R502. GEMESSEN stimmen 32 deutsche und
+20 englische Ziele in den öffentlichen Karten mit den Exporten überein.
+Bei 38 davon fehlt die Link-ID im Status. Der letzte nachgewiesene
+[Shop-Abgleich](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/49164923021)
+lief am 13.12. Dieser Lauf hat ihn nicht erneut gestartet.
+
+GEMESSEN mit simulierten Antworten übernahm der Abgleich bislang vier
+fehlerhafte Links. Jetzt bleiben ein inaktiver Link, ein fremdes Paket,
+ein falsches Rückkehrprodukt und eine fehlende Bestellkennung gesperrt.
+Die richtige Antwort wird weiterhin übernommen. Vor einem Wechsel wird die
+Kaufposition geprüft, bevor der bisherige Link abgeschaltet werden kann.
+
+Der [Einzelcheck](STRIPE-SHOP.md) sucht ältere Links über die Shopadresse.
+GEMESSEN mit simulierten Stripe-Antworten zu allen 52 Kaufzielen erkannte
+er jede vertauschte Rückkehr und bestand nach jeder Korrektur wieder.
+Der reale Einzelcheck für das Workbook endete mit Status 2. Hier fehlt
+`STRIPE_API_KEY`, das Plugin lieferte keine Kontoliste. Sobald Lesezugriff
+vorliegt, denselben Einzelcheck ausführen. Keine Zahlung oder Auslieferung
+ausgelöst. Die finanzielle Wirkung ist offen.
+
 ## Audit-Workbook bei Katalogausfall · 20.12.2026 mittags
 
 QUELLE Main 7c43e6cf7, Übergabe R492, öffentliche Verkaufsseite, Shop und
