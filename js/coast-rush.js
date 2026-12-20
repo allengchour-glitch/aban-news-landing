@@ -15743,15 +15743,56 @@ void main() {
           document.head.append(e);
         });
       if (id !== gen) return;
-      const rid = 'aban-nitro-v4-' + room,
-        opt = { secure: true };
-      const p = (peer = host ? new Peer(rid, opt) : new Peer(opt));
-      watchSignal(p, id);
+    } catch {
+      stop('Online-Modul nicht geladen. Solo ist verfügbar.');
+      return;
+    }
+    const rid = 'aban-nitro-v4-' + room;
+    const servers = window.AbanNet?.servers || ['0.peerjs.com', 'peerjs.92k.de'];
+    // Den gespeicherten Raum nur am ursprünglichen Server erneut eröffnen.
+    dial(recovery?.broker === 1 ? 1 : 0, !(host && recovery));
+
+    function dial(index, canSwitch) {
+      roomBroker = index;
+      const settings = { host: servers[index], port: 443, secure: true };
+      let p;
+      try {
+        const opt = window.AbanNet?.options(settings) || settings;
+        p = peer = host ? new Peer(rid, opt) : new Peer(opt);
+      } catch {
+        stop('Online-Modul nicht verfügbar. Solo ist verfügbar.');
+        return;
+      }
+      const active = () => id === gen && p === peer;
+      const retry = () => {
+        if (!active() || !canSwitch || roomReady || link?.open) return false;
+        stopReconnect?.();
+        peer = link = null;
+        p.destroy();
+        say(host ? 'Verbinde mit dem Ersatzserver …' : 'Suche den Raum auf dem zweiten Server …');
+        dial(1 - index, false);
+        return true;
+      };
+      clearTimeout(waiting);
+      waiting = setTimeout(() => {
+        if (active() && !roomReady && !retry()) stop('Zeitüberschreitung. Code und Netzwerk prüfen.');
+      }, canSwitch ? 8500 : 14000);
+      stopReconnect = window.AbanNet?.watch(p, {
+        active,
+        status: (online) => {
+          if (roomReady && !live)
+            put('shareStatus', online
+              ? 'Wieder verbunden. Dein Link bleibt gültig.'
+              : 'Verbindung zum Raum wird erneuert. Der Code bleibt gleich.');
+        },
+      });
       p.on('error', (e) => {
-        if (id !== gen) return;
+        if (!active()) return;
         // EXPIRE betrifft nur einen einzelnen Gast. Der Raum bleibt offen.
         if (host && (e.type === 'peer-unavailable' || e.type === 'webrtc')) return;
         if (roomReady && ['network', 'socket-error', 'socket-closed', 'server-error', 'unavailable-id'].includes(e.type))
+          return;
+        if (['network', 'server-error', 'socket-error', 'socket-closed', 'peer-unavailable'].includes(e.type) && retry())
           return;
         const msg = {
           'peer-unavailable': recovery?.race
@@ -15765,9 +15806,9 @@ void main() {
         };
         stop(msg[e.type] || 'Online-Fehler · ' + e.type);
       });
-      if (host) p.on('connection', (c) => attach(c, id));
+      if (host) p.on('connection', (c) => active() && roomReady ? attach(c, id) : c.close());
       p.on('open', () => {
-        if (id !== gen) return;
+        if (!active()) return;
         if (host) {
           clearTimeout(waiting);
           if (roomReady) return;
@@ -15790,19 +15831,24 @@ void main() {
           reliable: true,
         }));
         c.on('data', (v) => {
-          if (id === gen) receive(v);
+          if (active()) receive(v);
         });
-        const lost = () =>
+        let connected = false;
+        const lost = () => {
+          if (!active() || (!connected && retry())) return;
           stop(
             live
               ? 'Verbindung unterbrochen. Sobald der Gastgeber wieder da ist, tippe auf „Online fortsetzen“.'
               : 'Verbindung unterbrochen. Warte kurz, bis der Gastgeber wieder da ist.',
           );
+        };
         for (const e of ['close', 'error']) c.on(e, lost);
-        c.on('open', () => watchConnection(c, lost));
+        c.on('open', () => {
+          if (!active()) return;
+          connected = true;
+          watchConnection(c, lost);
+        });
       });
-    } catch {
-      stop('Online-Modul nicht geladen. Solo ist verfügbar.');
     }
   }
   $('mode').onchange = select;
@@ -15850,7 +15896,7 @@ void main() {
   function rememberLobby() {
     if (!roomReady || !peer || !room || live || S.done) return;
     tabLobby = {
-      room, host: !me, time: Date.now(), mode: S.m, sport: S.sport,
+      room, broker: roomBroker, host: !me, time: Date.now(), mode: S.m, sport: S.sport,
       bots: S.cap, starter: S.starter, chaos: chaosEnabled,
     };
     const data = JSON.stringify(tabLobby);
@@ -15917,45 +15963,7 @@ void main() {
       connect(true, tabLobby);
   }
 
-  // Die Vermittlung kann beim App-Wechsel aussetzen, obwohl die direkten
-  // Verbindungen zu den Mitspielern noch bestehen. Dieselbe Peer-ID behalten.
-  let stopReconnect;
-  function watchSignal(p, id) {
-    let retry, delay = 450;
-    const current = () => id === gen && p === peer && !p.destroyed;
-    function wake() {
-      clearTimeout(retry);
-      if (!current() || !p.disconnected || document.hidden || navigator.onLine === false) return;
-      try {
-        p.reconnect();
-      } catch {
-        schedule();
-      }
-    }
-    function schedule() {
-      if (!current()) return;
-      clearTimeout(retry);
-      if (roomReady && !live) put('shareStatus', 'Verbindung zum Raum wird erneuert. Der Code bleibt gleich.');
-      retry = setTimeout(wake, delay);
-      delay = min(8000, delay * 2);
-    }
-    p.on('disconnected', schedule);
-    p.on('open', () => {
-      clearTimeout(retry);
-      delay = 450;
-      if (current() && roomReady && !live) put('shareStatus', 'Wieder verbunden. Dein Link bleibt gültig.');
-    });
-    window.addEventListener('online', wake);
-    window.addEventListener('pageshow', wake);
-    document.addEventListener('visibilitychange', wake);
-    stopReconnect = () => {
-      clearTimeout(retry);
-      window.removeEventListener('online', wake);
-      window.removeEventListener('pageshow', wake);
-      document.removeEventListener('visibilitychange', wake);
-    };
-  }
-
+  let stopReconnect, roomBroker = 0;
   function invitationURL() {
     // Eine lokale Datei oder Vorschau wäre auf dem Handy eines Freundes unerreichbar.
     return 'https://abannews.com/coast-rush#raum=' + room;
@@ -18136,7 +18144,7 @@ void main() {
   }
   function checkpointOnline() {
     if (!roomReady || !live || !peer || !ride || S.done || !room) return;
-    roomSave = { host: !me, room, id: ride.id, race: S.id, track: S.a };
+    roomSave = { host: !me, room, broker: roomBroker, id: ride.id, race: S.id, track: S.a };
     if (!me) {
       roomSave.state = S;
       roomSave.seats = S.c.map((c, i) =>

@@ -285,7 +285,6 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
       <button class="btn ghost" id="netJoinPubBtn" style="display:none" title="Offenem Raum ohne Code beitreten">🌍 Offen beitreten</button>
       <button class="btn ghost" id="netSucheBtn" style="margin-top:0" title="Offene Räume suchen und mit einem Tipp beitreten">🔎 Räume suchen</button>
       <div id="netListe" style="flex-basis:100%;display:none;text-align:left;max-width:400px;margin:6px auto 0"></div>
-      <div id="netStatus" style="flex-basis:100%;min-height:1.15em;font-size:.82rem;font-weight:700;color:#7a8a9a"></div>
     </div>
     <div id="netLobby" style="display:none;margin-top:8px">
       <div>Raum-Code: <b id="netCodeShow" style="font-size:1.3rem;letter-spacing:4px;color:#e8722a"></b> <button id="netCopyBtn" style="border:1px solid #b8c8d8;background:#fff;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📋 Kopieren</button> <button id="netShareBtn" style="border:1px solid #7db88a;background:#eaf9ee;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📲 Link teilen</button> <button id="netQrBtn" type="button" aria-expanded="false" style="border:1px solid #b8c8d8;background:#fff;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">📱 QR-Code</button> <button id="netWaBtn" style="border:1px solid #25c366;background:#e7f9ee;border-radius:14px;padding:10px 12px;min-height:44px;font-size:.8rem;cursor:pointer;margin:3px 2px">💬 WhatsApp</button></div>
@@ -297,8 +296,10 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
       <button class="btn" id="netReadyBtn" style="display:none;font-size:.85rem;padding:8px 16px">✅ Ich bin bereit</button>
       <button class="btn" id="netStartBtn" style="display:none">🌐 Online-Spiel starten ▶</button>
       <div id="netHint" style="font-size:.8rem;color:#7a8a9a">Warte auf Mitspieler … Code weitergeben!</div>
-      <div id="netConn" style="font-size:.72rem;color:#8a9aaa;margin-top:4px"></div>
+      <div id="netConn" style="font-size:.8rem;color:#567;margin-top:4px"></div>
+      <button class="btn ghost" type="button" id="netLeaveBtn" style="font-size:.85rem;min-height:44px">Raum verlassen</button>
     </div>
+    <div id="netStatus" role="status" style="min-height:1.15em;font-size:.82rem;font-weight:700;color:#7a8a9a"></div>
   </div>
   <button class="btn ghost hide" id="contBtn">Weiterspielen (Spielstand) ▶</button>
   <div style="margin-top:10px">
@@ -357,6 +358,7 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
+<script src="/js/arcade-net.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -377,10 +379,12 @@ var PEER_ICE=[
   {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
   {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
 ];
-function peerCfg(){var i=(+(lsGet("lp_broker")||0))%PEER_BROKERS.length;var b=PEER_BROKERS[i];
-  var o={debug:0,config:{iceServers:PEER_ICE,sdpSemantics:"unified-plan"}};if(b){o.host=b.host;o.port=b.port;o.secure=b.secure;}return o;}
-function peerNextBroker(){var i=((+(lsGet("lp_broker")||0))+1)%PEER_BROKERS.length;lsSet("lp_broker",String(i));
-  var b=PEER_BROKERS[i];return b?"Ersatz-Server":"Standard-Server";}
+// Auch wenn der In-App-Browser das Speichern blockiert, gilt die Auswahl für diesen Tab.
+var peerBroker=lsGet("lp_broker")==="1"?1:0;
+function peerSelectBroker(i){peerBroker=i;lsSet("lp_broker",String(i));}
+function peerNextBroker(){peerSelectBroker((peerBroker+1)%PEER_BROKERS.length);}
+function peerCfg(){var b=PEER_BROKERS[peerBroker];
+  var o={debug:0,config:{iceServers:PEER_ICE,sdpSemantics:"unified-plan"}};if(b){o.host=b.host;o.port=b.port;o.secure=b.secure;}return window.AbanNet?AbanNet.options(o):o;}
 /* 🩺 Diagnose-Overlay (?diag=1): zeigt live, was beim Laden passiert — fuer Geraete-Fehlersuche */
 var DIAGON=/[?&]diag=1/.test(location.search),_diagEl=null;
 function diag(t){if(!DIAGON)return;try{
@@ -3258,17 +3262,18 @@ function renderCharUI(inputs){
   for(var i=0;i<selN;i++)cr.appendChild(lpCharCard({slot:i,colIdx:i,label:selN===1?"Deine Figur":"Spieler "+(i+1),input:inputs&&inputs[i]}));}
 
 // ===================== 🌐 Online-Koop (PeerJS, deterministischer Lockstep) =====================
-var NET={on:false,host:false,peer:null,conns:[],my:0,code:"",names:[],seed:1,q:[],cfgs:[],ready:[],ping:0,started:false,_hb:null,_tmo:null,_tries:0};
+var NET={on:false,host:false,peer:null,conns:[],my:0,code:"",broker:0,owners:[],away:[],names:[],seed:1,q:[],cfgs:[],ready:[],ping:0,started:false,_hb:null,_tmo:null,_tries:0};
 function netStatus(msg,col){var el=document.getElementById("netStatus");if(el){el.textContent=msg||"";el.style.color=col||"#7a8a9a";}}
 function netConnInfo(){var el=document.getElementById("netConn");if(!el)return;
-  var link=(NET.conns.length||NET.host)?"🟢 verbunden":"🔴 getrennt";
-  if(NET.ping>0)link+=" · Ping "+NET.ping+" ms";
+  var link=(NET.host||(NET.conns[0]&&NET.conns[0].open))?"🟢 Verbunden":"🟠 Verbinde erneut …";
+  if(NET._signalLost)link="🟠 Serververbindung wird erneuert …";
+  if(NET.ping>0&&!NET._signalLost&&NET.conns[0]&&NET.conns[0].open)link+=" · Ping "+NET.ping+" ms";
   el.textContent=link;}
 // ===================== 🌐 Online-Präsenz + Auto-Pause (User-Wunsch: „falls man nicht drin ist … Anzeige/Pause/Speichern“) =====================
 function netPresent(i){ // ist Spieler i gerade verbunden?
   if(!NET.on)return true;
   if(G&&G.players[i]&&G.players[i].bot)return true; /* P5: Robo hat keine Verbindung, ist aber immer „da" — sonst Pause-Overlay bei jedem Bot-Zug */
-  if(i===0)return NET.host?true:(NET.conns.length>0); // Host ist immer da; für Gäste = Status des Host-Links
+  if(i===0)return NET.host||!!(NET.conns[0]&&NET.conns[0].open); // Host ist immer da; für Gäste = Status des Host-Links
   return !!(NET.present&&NET.present[i]);}
 function netBroadcastPres(){ // nur Host: aktuelle Präsenz-Liste an alle Gäste
   if(!NET.host)return;var a=[];var n=Math.max(NET.names.length,G?G.players.length:0);
@@ -3314,7 +3319,7 @@ function netCheckPause(){var ov=document.getElementById("netPause");if(!ov)retur
   if(skip)skip.onclick=function(){if(!NET.host||!G)return;var cur=G.turn;if(cur===NET.my)return;
     var msg={t:"drop",i:cur};netSend(msg);NET.q.push(msg); // lockstep: Turn-Wechsel bei allen Clients am selben Simulationspunkt
     announce("⏭️ "+((G.players[cur]&&G.players[cur].name)||"Spieler")+" übersprungen","#ffb46e");};
-  if(solo)solo.onclick=function(){NET.on=false;try{if(NET.peer)NET.peer.destroy();}catch(e){}NET.peer=null;NET.conns=[];
+  if(solo)solo.onclick=function(){NET.on=false;netDisconnect();
     if(NET._chk)clearInterval(NET._chk);clearTimeout(NET._reTO);if(NET._hb)clearInterval(NET._hb); // Reconnect/Checksum stoppen
     document.getElementById("netPause").classList.add("hide");document.getElementById("netHud").classList.add("hide");
     if(rollBtn)rollBtn.disabled=false;saveGame();announce("🎮 Du spielst jetzt alleine weiter","#7ad97a");};})();
@@ -3322,17 +3327,15 @@ function srand(){ // im Online-Modus deterministisch (gleiche Aktionsfolge -> gl
   if(!NET.on)return Math.random();
   NET.seed=(NET.seed*1664525+1013904223)>>>0;return NET.seed/4294967296;}
 function myTurn(){return !NET.on||(G&&G.turn===NET.my);}
-function netSend(m){var st=JSON.stringify(m);NET.conns.forEach(function(c){try{c.send(st);}catch(e){}});}
+function netSend(m){var st=JSON.stringify(m);NET.conns.forEach(function(c){if(NET.host&&c._idx==null)return;try{c.send(st);}catch(e){}});}
 function netOnMsg(m,from){
-  if(NET.host&&from){var st=JSON.stringify(m);NET.conns.forEach(function(c){if(c!==from)try{c.send(st);}catch(e){}});}
+  if(NET.host&&from){var st=JSON.stringify(m);NET.conns.forEach(function(c){if(c!==from&&c._idx!=null)try{c.send(st);}catch(e){}});}
   netApply(m);}
 function netApply(m){
   if(m.t==="chat"){chatAdd(m.n,m.x,m.i);return;} // Blase über Absender-Index (nicht Name)
   if(m.t==="emo"){showEmoteB(m.i|0,m.k|0);return;} // 😊 Smiley-Fast-Chat
   if(m.t==="spaet"){ /* Host hat gestartet, bevor unser "hallo" ankam — sauber absagen statt kaputt beitreten */
-    netStatus("⏱️ Die Runde ist gerade gestartet — tippe nochmal auf Beitreten.","#e0a13a");
-    try{if(NET.peer)NET.peer.destroy();}catch(e){}NET.peer=null;NET.conns=[];NET.on=false;NET.started=false;
-    var jb=document.getElementById("netJoinBtn");if(jb)jb.disabled=false;
+    netRoomFull("started");
     return;}
   if(m.t==="init"){beginNet(m);return;}
   if(m.t==="rematch"){beginNet(m);return;} // 🔁 neue Runde, gleiche Spieler
@@ -3341,13 +3344,15 @@ function netApply(m){
     try{if(navigator.vibrate)navigator.vibrate([80,40,120]);}catch(e){}
     netStatus("✅ Verbunden — du bist im Raum!","#2a7d46");
     return;} // Host teilt dem Gast seinen Spieler-Index mit
-  if(m.t==="full"){netRoomFull();return;} // Raum ist voll (max. 4)
+  if(m.t==="full"){if(NET.on){netDisconnect();netCheckPause();}else netRoomFull(m.started?"started":"full");return;} // Raum ist voll (max. 4)
   if(m.t==="kick"){if(!NET.host)netRoomFull("kick");return;} // Gastgeber hat diesen Platz in der Lobby entfernt
   if(m.t==="ready"){if(!NET.ready)NET.ready=[];NET.ready[m.i|0]=!!m.v;netPlayersUpd();return;} // Bereit-Status
   if(m.t==="pong"){NET._lastPong=performance.now();if(m.ts)NET.ping=Math.max(1,Math.round(performance.now()-m.ts));netConnInfo();return;} // Ping-Messung + Watchdog (Gast)
-  if(m.t==="lobby"){NET.names=m.names;NET.ready=m.ready||[];if(m.vids)NET.vids=m.vids;netPlayersUpd();
+  if(m.t==="lobby"){NET.names=m.names;NET.ready=m.ready||[];NET.away=m.away||[];if(m.vids)NET.vids=m.vids;if(m.cfgs)NET.cfgs=m.cfgs;
+    if(!NET.host)document.getElementById("netReadyBtn").textContent=NET.ready[NET.my]?"⏳ Doch nicht bereit":"✅ Ich bin bereit";
+    netPlayersUpd();
     var mt2=document.getElementById("netModeTag");if(mt2&&m.mode)mt2.textContent=m.mode==="kurz"?"⚡ Schnelles Leben (4 Kapitel)":"🌱 Volles Leben (8 Kapitel)";
-    if(m.cfgs)NET.cfgs=m.cfgs;return;}
+    return;}
   if(m.t==="sync"){netApplySync(m);return;} // 🔄 vollständiger State-Snapshot (Reconnect/Resync)
   if(m.t==="chk"){netCheckChk(m);return;} // Desync-Erkennung per Host-Checksum
   if(m.t==="meetact"){var mm=window._lpMeet;if(mm){mm.pairs.forEach(function(pr){meetTogether(pr.a,pr.b,mm.x,mm.z,m.k);});
@@ -3366,9 +3371,8 @@ function netApply(m){
 function netUnlockAfterWelcome(){ // Ready/Chat erst freigeben, wenn der Host uns einen Index gab
   var rb=document.getElementById("netReadyBtn");if(rb&&!NET.host)rb.disabled=false;}
 function netRoomFull(why){ // Beitritt abgelehnt — Raum ist voll (oder: vom Gastgeber entfernt)
-  try{voiceStop();}catch(e){}try{if(NET.peer)NET.peer.destroy();}catch(e){}NET.peer=null;NET.conns=[];NET.on=false;NET.started=false;
-  if(NET._hb)clearInterval(NET._hb);clearTimeout(NET._tmo);
-  netStatus(why==="kick"?"🚪 Der Gastgeber hat dich aus dem Raum entfernt.":"🚪 Raum ist voll (max. 4 Spieler) — frag nach einem neuen Code.","#e05a5a");
+  netDisconnect();NET.on=false;NET.started=false;
+  netStatus(why==="started"?"Die Runde läuft schon. Warte auf die nächste Runde.":why==="kick"?"🚪 Der Gastgeber hat dich aus dem Raum entfernt.":"🚪 Raum ist voll (max. 4 Spieler) — frag nach einem neuen Code.","#e05a5a");
   var jb=document.getElementById("netJoinBtn"),hb=document.getElementById("netHostBtn");
   if(jb){jb.disabled=false;jb.textContent="Beitreten";}if(hb){hb.disabled=false;hb.textContent="Raum erstellen";}
   var ns=document.getElementById("netSetup"),nl=document.getElementById("netLobby");
@@ -3540,7 +3544,7 @@ function netLobbyShow(){document.getElementById("netSetup").style.display="none"
       var anchor=document.getElementById("netPlayers");if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(bb,anchor.nextSibling);
       bb.onclick=function(){if(!NET.host)return;
         var bi=NET.names.indexOf("Robo 🤖");
-        if(bi>=0){NET.names.splice(bi,1);NET.cfgs.splice(bi,1);NET.ready.splice(bi,1);if(NET.bots)NET.bots.splice(bi,1);
+        if(bi>=0){NET.names.splice(bi,1);NET.cfgs.splice(bi,1);NET.ready.splice(bi,1);if(NET.bots)NET.bots.splice(bi,1);NET.owners.splice(bi,1);NET.away.splice(bi,1);
           NET.conns.forEach(function(cc){if(cc._idx!=null&&cc._idx>bi)cc._idx--; // Schwarm-4: wie im close-Handler reindizieren — sonst startet ein später beigetretener Gast mit you=2 bei nur 2 Spielern (unspielbar)
             if(cc._idx!=null){try{cc.send(JSON.stringify({t:"welcome",idx:cc._idx}));}catch(e){}}});}
         else{if(NET.names.length>=4){netStatus("Raum ist voll (4).","#e05a5a");return;}
@@ -3557,7 +3561,7 @@ function netLobbyShow(){document.getElementById("netSetup").style.display="none"
 function lookEmoji(cfg){cfg=sanCfg(cfg)||{g:"m",style:9};var st=CHAR_STYLES[cfg.style];return (cfg.g==="f"?"👩":"👨")+(st?st.i:"");}
 function netAllReady(){ // Host darf starten, wenn ≥2 Spieler und alle Gäste „bereit"
   if(NET.names.length<2)return false;
-  for(var i=1;i<NET.names.length;i++)if(!(NET.ready&&NET.ready[i]))return false;
+  for(var i=1;i<NET.names.length;i++)if(NET.away[i]||!(NET.ready&&NET.ready[i]))return false;
   return true;}
 function netPlayersUpd(){
   var box=document.getElementById("netPlayers");
@@ -3570,16 +3574,16 @@ function netPlayersUpd(){
       row.className="net-seat";row.style.setProperty("--pc",col);
       var em=document.createElement("span");em.textContent=lookEmoji(NET.cfgs&&NET.cfgs[i]);em.setAttribute("aria-hidden","true");
       var nmEl=document.createElement("span");nmEl.className="net-seat-name";nmEl.textContent=String(nm).slice(0,12).replace(/[<>&]/g,"")+(i===mine?" · Du":"");
-      var bd=document.createElement("span");bd.className="net-seat-badge";bd.textContent=i===0?"👑 Gastgeber":isBot?"🤖 Mitspieler":((NET.ready&&NET.ready[i])?"✅ Bereit":"⏳ Wählt");
+      var bd=document.createElement("span");bd.className="net-seat-badge";bd.textContent=i===0?"👑 Gastgeber":isBot?"🤖 Mitspieler":NET.away[i]?"📴 Wartet":((NET.ready&&NET.ready[i])?"✅ Bereit":"⏳ Wählt");
       row.appendChild(em);row.appendChild(nmEl);row.appendChild(bd);
       if(NET.host&&i>0&&!isBot&&lobbyOpen){var kb=document.createElement("button");kb.type="button";kb.className="net-seat-kick";kb.textContent="Entfernen";
         kb.setAttribute("aria-label",String(nm).slice(0,12)+" aus dem Raum entfernen");kb.onclick=function(){netKick(i);};row.appendChild(kb);}
       box.appendChild(row);})(i);}}
-  if(NET.host)document.getElementById("netStartBtn").style.display=netAllReady()?"inline-block":"none";
+  document.getElementById("netStartBtn").style.display=NET.host&&netAllReady()?"inline-block":"none";
   document.getElementById("netHint").textContent=NET.names.length>=2?(NET.host?(netAllReady()?"Alle bereit — du kannst starten!":"Warte, bis alle auf »bereit« tippen …"):"Warte, bis der Gastgeber startet …"):(NET.code==="OFEN"?"🌍 Offener Raum bereit — dein Freund tippt einfach denselben grünen Knopf »Sofort online spielen« (kein Code nötig)":"Warte auf Mitspieler … Code weitergeben!");
 }
 // 📱 QR-Einladung (Vorbild Rift Rush): Bibliothek erst beim ersten Öffnen laden; derselbe Link wie beim Teilen.
-function netInviteUrl(){return location.origin+location.pathname+((NET.code==="OFEN")?"?quick=1":("?raum="+(NET.code||"")));}
+function netInviteUrl(){return location.origin+location.pathname+"?raum="+NET.code+"&server="+NET.broker;}
 function netQrDraw(){var cv=document.getElementById("netQr");if(!cv||typeof qrcode!=="function"||!NET.code)return false;
   try{var qr=qrcode(0,"Q");qr.addData(netInviteUrl(),"Byte");qr.make();
     var size=qr.getModuleCount(),margin=4,step=6;cv.width=cv.height=(size+2*margin)*step;var ctx=cv.getContext("2d");
@@ -3603,73 +3607,127 @@ function netRename(nm){nm=netCleanName(nm);if(!nm)return false;
   if(NET.host)return netHostRename(0,nm);
   if(NET.my<0||!NET.conns[0]||!NET.conns[0].open)return false;
   try{NET.conns[0].send(JSON.stringify({t:"rename",n:nm}));}catch(e){return false;}return true;}
-// 🚪 Gastgeber entfernt einen Platz, nur in der Lobby. Der close-Handler rückt die übrigen Plätze nach.
+function netRemoveSeat(i){
+  if(!NET.host||NET.started||i<1||i>=NET.names.length)return;
+  chatAdd("System",NET.names[i]+" hat die Lobby verlassen");
+  [NET.names,NET.cfgs,NET.ready,NET.bots,NET.owners,NET.away].forEach(function(list){if(list)list.splice(i,1);});
+  NET.conns.forEach(function(c){
+    if(c._idx==null||c._idx<=i)return;
+    c._idx--;
+    try{c.send(JSON.stringify({t:"welcome",idx:c._idx}));}catch(e){}
+  });
+  netPlayersUpd();
+}
+// Vor dem nächsten Start den Sitz sofort freigeben. Das Schliessen kann verzögert ankommen.
 function netKick(idx){if(!NET.host||idx<1||NET.started||(G&&running))return false;
+  if(NET.away[idx]){netRemoveSeat(idx);return true;}
   var c=null;NET.conns.forEach(function(cc){if(cc._idx===idx)c=cc;});if(!c)return false;
+  NET.conns.splice(NET.conns.indexOf(c),1);
   try{c.send(JSON.stringify({t:"kick"}));}catch(e){}
+  netRemoveSeat(idx);
   setTimeout(function(){try{c.close();}catch(e){}},150);return true;}
 function netMyName(){var el=document.getElementById("netName");var n=(el&&el.value.trim())||"Spieler";return n.slice(0,12);}
-function netStartHeartbeat(){ // Gast pingt den Host alle 3s -> Ping-Anzeige + Tot-Erkennung (Pong-Watchdog)
-  if(NET._hb)clearInterval(NET._hb);NET._lastPong=performance.now();
-  NET._hb=setInterval(function(){if(NET.host||!NET.conns.length)return;
-    try{NET.conns[0].send(JSON.stringify({t:"ping",ts:performance.now()}));}catch(e){}
-    if(NET.on&&performance.now()-(NET._lastPong||0)>9000){ // 3 Pings ohne Antwort -> Host gilt als weg -> zuegig neu verbinden (statt aufs traege 'close' zu warten)
-      try{if(NET.conns[0])NET.conns[0].close();}catch(e){}NET.conns=[];
-      renderNetHud();netCheckPause();netTryReconnect();}
-  },3000);}
-// 📵 Handy-Hintergrund/Netzwechsel killt WebRTC+Signaling -> beim Zurueckkehren AKTIV neu verbinden (haeufigste Koop-Abbruch-Ursache)
-function netOnVisible(){
-  if(!NET.on||!NET.peer)return;
-  try{
-    if(NET.peer.disconnected&&!NET.peer.destroyed)NET.peer.reconnect(); // Signaling mit gleicher ID/Raum-Code neu registrieren
-    if(NET.host){setTimeout(function(){if(NET.host&&NET.on)netBroadcastPres();},1200);} // Praesenz auffrischen
-    else{NET._reTries=0;if(!(NET.conns[0]&&NET.conns[0].open))netTryReconnect();} // Gast: Backoff zuruecksetzen + sofort neu verbinden
-  }catch(e){}
+// Erst die alte Verbindung abmelden, dann schliessen. PeerJS kann "close" synchron auslösen.
+function netDisconnect(){
+  var peer=NET.peer;NET.peer=null;NET.conns=[];NET._signalLost=false;
+  clearInterval(NET._hb);clearTimeout(NET._tmo);clearTimeout(NET._retryT);clearTimeout(NET._reTO);
+  try{voiceStop();}catch(e){}try{if(peer)peer.destroy();}catch(e){}
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden)netOnVisible();});
-addEventListener("focus",netOnVisible);addEventListener("online",netOnVisible);
-function netTryReconnect(){ // Gast: mit Backoff neu zum Host verbinden und Snapshot anfordern
-  if(NET.host||!NET.on||!NET.peer||NET.peer.destroyed)return;
-  if(NET.conns[0]&&NET.conns[0].open)return; // schon (wieder) verbunden
-  NET._reTries=(NET._reTries||0)+1;
-  /* ⚠️ NICHT aufgeben. Bisher war nach 8 Versuchen Schluss — wer im Zug oder im
-     Aufzug kurz offline war, kam nie mehr zurueck, obwohl der Host noch da war.
-     Ab jetzt schaltet der Backoff nach 8 Versuchen auf einen ruhigen Puls (15 s)
-     und versucht es weiter, solange die Seite offen ist. Das Solo-Overlay wird
-     trotzdem angeboten — wer nicht warten will, spielt allein weiter. */
-  var langsam=NET._reTries>8;
-  if(langsam){NET._reTries=8;netCheckPause();}   // Zaehler einfrieren = konstanter Puls
-  var delay=langsam?15000:Math.min(8000,Math.round(600*Math.pow(1.7,NET._reTries-1)));
+function netWatch(peer){
+  NET._signalLost=false;
+  var active=function(){return NET.peer===peer;};
+  if(window.AbanNet)AbanNet.watch(peer,{active:active,status:function(up){
+    if(!active())return;
+    NET._signalLost=!up;netConnInfo();
+    if(up)netOnVisible();
+  }});
+  else peer.on("disconnected",function(){if(active()&&!peer.destroyed)try{peer.reconnect();}catch(e){}});
+}
+function netStartHeartbeat(){
+  clearInterval(NET._hb);NET._lastPong=performance.now();
+  NET._hb=setInterval(function(){
+    var c=NET.conns[0];if(NET.host||!c||document.hidden)return;
+    var now=performance.now();
+    try{
+      c.send(JSON.stringify({t:"ping",ts:now}));
+      if(c._needsSync)c.send(JSON.stringify({t:"resync"}));
+    }catch(e){}
+    // Nach dem App-Wechsel erst neue Pings abwarten.
+    if(now-NET._lastPong>18000)c._lpLost();
+  },3000);
+}
+function netOnVisible(){
+  if(!NET.peer||document.hidden)return;
+  if(!window.AbanNet&&NET.peer.disconnected&&!NET.peer.destroyed)try{NET.peer.reconnect();}catch(e){}
+  if(NET.host){if(NET.on)netBroadcastPres();return;}
+  NET._lastPong=performance.now();
+  if(NET.my>=0&&!NET.conns.length){NET._reTries=0;netTryReconnect();}
+}
+document.addEventListener("visibilitychange",netOnVisible);
+addEventListener("focus",netOnVisible);addEventListener("pageshow",netOnVisible);addEventListener("online",netOnVisible);
+
+// Lobby und Partie nutzen denselben Kanal. Späte Ereignisse alter Versuche ignorieren.
+function netGuestChannel(peer,c,connected){
+  NET.conns=[c];
+  function active(){return NET.peer===peer&&NET.conns[0]===c;}
+  function lost(){
+    if(!active())return;
+    NET.conns=[];clearInterval(NET._hb);
+    try{c.close();}catch(e){}
+    if(connected&&!c._lpOpened)return; // Der erste Beitritt hat einen eigenen Retry-Timer.
+    netConnInfo();
+    if(NET.on){renderNetHud();netCheckPause();}
+    else{document.getElementById("netReadyBtn").disabled=true;netStatus("Verbinde erneut mit Raum "+NET.code+" …","#b06a2a");}
+    netTryReconnect();
+  }
+  c._lpLost=lost;c.on("close",lost);c.on("error",lost);
+  c.on("open",function(){
+    if(!active()||c._lpOpened)return;
+    c._lpOpened=true;
+    if(connected)connected();
+    netConnInfo();netStartHeartbeat();
+    c._needsSync=NET.on;
+    var name=NET.names[NET.my]||netMyName();
+    try{c.send(JSON.stringify({t:NET.on?"rejoin":"hallo",n:name,idx:NET.my,cfg:loadChar(0)}));}catch(e){lost();}
+  });
+  c.on("data",function(d){
+    if(!active())return;
+    try{var m=JSON.parse(d);}catch(e){return;}
+    if(!m||typeof m!=="object")return;
+    if(m.t==="welcome"||m.t==="sync"){NET._reTries=0;c._needsSync=false;}
+    netApply(m);
+  });
+}
+function netTryReconnect(){
+  var peer=NET.peer;
+  if(NET.host||!peer||peer.destroyed||NET.conns.length)return;
+  NET._reTries=Math.min(9,(NET._reTries||0)+1);
+  var delay=NET._reTries>8?15000:Math.min(8000,Math.round(600*Math.pow(1.7,NET._reTries-1)));
   clearTimeout(NET._reTO);
   NET._reTO=setTimeout(function(){
-    if(NET.host||!NET.on||!NET.peer||NET.peer.destroyed)return;
-    if(NET.conns[0]&&NET.conns[0].open)return;
+    if(NET.peer!==peer||NET.host||peer.destroyed||NET.conns.length)return;
+    if(peer.disconnected){netTryReconnect();return;}
     try{
-      var c=NET.peer.connect(netRoomId(NET.code),{reliable:true});NET.conns=[c];
-      var settled=false;
-      c.on("open",function(){settled=true;NET._reTries=0;netConnInfo();netStartHeartbeat();
-        try{c.send(JSON.stringify({t:"rejoin",n:netMyName(),idx:NET.my,cfg:loadChar(0)}));}catch(e){}
-        announce("🔌 Wieder verbunden — synchronisiere …","#7ad97a");});
-      c.on("data",function(d){try{var m=JSON.parse(d);}catch(e){return;}netApply(m);});
-      c.on("close",function(){NET.conns=[];if(NET._hb)clearInterval(NET._hb);netConnInfo();
-        if(NET.on){renderNetHud();netCheckPause();netTryReconnect();}});
-      /* ⚠️ Den toten Kanal SCHLIESSEN, bevor der naechste Versuch startet. Ohne
-         das blieb c am Leben: er haengt in ICE/TURN, der naechste Versuch setzt
-         NET.conns=[c2], und wenn c1 spaeter doch noch aufmacht oder zumacht,
-         feuern seine Handler weiter und ueberschreiben den funktionierenden
-         Kanal. Der Join-Pfad macht das korrekt, hier fehlte es. */
-      setTimeout(function(){if(!settled&&NET.on&&!(c&&c.open)){
-        try{c.close();}catch(e){}
-        if(NET.conns[0]===c)NET.conns=[];
-        netTryReconnect();}},Math.min(6000,delay+3000));
+      var c=peer.connect(netRoomId(NET.code),{reliable:true});
+      if(!c){netTryReconnect();return;}
+      netGuestChannel(peer,c);
+      setTimeout(function(){if(!c.open)c._lpLost();},8000);
     }catch(e){netTryReconnect();}
-  },delay);}
-function netHostReset(){try{voiceStop();}catch(e){}NET.host=false;NET.pubWanted=false;NET.pubCode=null;NET._brkAuto=false;NET._autoShare=false; /* 🩹 Schwarm-P2/P3: Auto-Failover-Budget + Share-Flag freigeben — sonst nur 1 Failover pro Seiten-Load / verspätetes Share-Sheet */try{if(NET.peer)NET.peer.destroy();}catch(e){}NET.peer=null;NET.conns=[];NET.names=[];NET.cfgs=[];NET.ready=[];
-  clearTimeout(NET._tmo);
+  },delay);
+}
+function netHostReset(){
+  netDisconnect();NET.host=false;NET.pubWanted=false;NET.pubCode=null;NET._brkAuto=false;NET._autoShare=false;
+  NET.names=[];NET.cfgs=[];NET.ready=[];NET.owners=[];NET.away=[];NET.bots=[];NET.my=-1;
   var b=document.getElementById("netHostBtn");if(b){b.disabled=false;b.textContent="Raum erstellen";}
-  var j=document.getElementById("netJoinBtn");if(j)j.disabled=false;
+  var j=document.getElementById("netJoinBtn");if(j){j.disabled=false;j.textContent="Beitreten";}
   document.getElementById("chatToggle").style.display="none";
   document.getElementById("netSetup").style.display="flex";document.getElementById("netLobby").style.display="none";}
+document.getElementById("netLeaveBtn").onclick=function(){
+  if(NET.started||NET.on)return;
+  if(NET.host&&NET.names.length>1&&!confirm("Raum für alle schliessen?"))return;
+  if(!NET.host)netSend({t:"bye"});
+  netHostReset();netStatus("");
+};
 function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln + retry (bis 3×)
   /* 🌍 Offener Raum. Frueher war das GENAU EIN Code ("OFEN") — es konnte also nie
      mehr als einen oeffentlichen Raum geben, und ein Raum-Browser haette immer nur
@@ -3678,9 +3736,11 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
   if(NET.pubWanted){NET.code=NET.pubCode||LP_PUBLIC[0];}
   else{NET.code="";var A="ABCDEFGHJKLMNPQRSTUVWXYZ";for(var i=0;i<4;i++)NET.code+=A[(Math.random()*A.length)|0];}
   try{NET.peer=new Peer(netRoomId(NET.code),peerCfg());}catch(e){netStatus("Online-Modul-Fehler — Seite neu laden.","#e05a5a");netHostReset();return;}
+  var peer=NET.peer;netWatch(peer);
+  NET.broker=peerBroker;
   clearTimeout(NET._tmo);
   NET._tmo=setTimeout(function(){ // 15s-Timeout: nie stilles Nichts
-    if(NET.peer&&NET.peer.open)return;
+    if(NET.peer!==peer||peer.open||peer._opened)return;
     try{if(NET.peer)NET.peer.destroy();}catch(e){}NET.peer=null;
     if(!NET._brkAuto){NET._brkAuto=true;peerNextBroker(); /* 🔁 automatisch Ersatz-Server versuchen — kein „nochmal tippen" */
       netStatus("🔁 Server träge — ich wechsle automatisch auf den Ersatz-Server …","#b06a2a");
@@ -3688,11 +3748,12 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
     netStatus("⏱️ Vermittlungs-Server antwortet nicht. Meist hilft: ~1 Minute warten und nochmal versuchen (der Gratis-Server bremst bei vielen Versuchen kurz hintereinander).","#e05a5a");
     netHostReset();
   },15000);
-  NET.peer.on("open",function(){clearTimeout(NET._tmo);NET.peer._opened=true;NET._brkAuto=false;
+  peer.on("open",function(){if(NET.peer!==peer||peer._opened)return;clearTimeout(NET._tmo);peer._opened=true;NET._brkAuto=false;
     NET.ready=[true];netLobbyShow();netPlayersUpd();netConnInfo();netStatus("");});
   NET.peer.on("call",voiceAnswer); /* 🎙️ eingehende Voice-Anrufe annehmen */
-  NET.peer.on("disconnected",function(){try{NET.peer.reconnect();}catch(e){}}); // Signaling-Abriss -> reconnect
-  NET.peer.on("error",function(e){var t=e&&e.type;
+  peer.on("error",function(e){
+    if(NET.peer!==peer||peer._opened)return; // Ein einzelner Gast oder der Signalserver darf den Raum nicht zurücksetzen.
+    var t=e&&e.type;
     if(t==="unavailable-id"&&NET.pubWanted){
       /* Belegt: erst den naechsten freien oeffentlichen Code probieren, statt sofort
          dem einen Raum beizutreten — so entstehen mehrere parallele Runden. */
@@ -3707,7 +3768,6 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
       netHostReset();NET.quick=true; // quick=true: falls der Sieger-Raum doch weg ist, öffne ich selbst einen
       setTimeout(function(){document.getElementById("netCode").value=zielCode;document.getElementById("netJoinBtn").click();},350);return;}
     if(t==="unavailable-id"&&NET._tries<3){NET._tries++;try{NET.peer.destroy();}catch(_){}netHostBoot();return;}
-    if(NET.peer&&NET.peer._opened)return; // Verbindung steht schon — Fehler nicht fatal
     clearTimeout(NET._tmo);
     if(t==="browser-incompatible"){netStatus("Dein Browser kann kein WebRTC — Online geht hier leider nicht.","#e05a5a");netHostReset();return;}
     if(t==="network"||t==="server-error"||t==="socket-error"||t==="socket-closed"){
@@ -3719,9 +3779,31 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
     netStatus("Online-Fehler ("+t+") — nochmal versuchen.","#e05a5a");
     netHostReset();
   });
-  NET.peer.on("connection",function(c){
+  peer.on("connection",function(c){
+    if(NET.peer!==peer){c.close();return;}
     NET.conns.push(c); // erst annehmen — 'hallo' (Neuzugang) vs. 'rejoin' (Wiedereintritt) entscheidet der Datenkanal
-    c.on("data",function(d){try{var m=JSON.parse(d);}catch(e){return;}
+    c.on("data",function(d){
+      if(NET.peer!==peer||NET.conns.indexOf(c)<0)return;
+      try{var m=JSON.parse(d);}catch(e){return;}
+      if(!m||typeof m!=="object")return;
+      if(m.t==="hallo"||m.t==="rejoin"){
+        if(c._idx!=null)return;
+        // Derselbe Peer darf nach einem App-Wechsel nur seinen eigenen Sitz übernehmen.
+        var slot=NET.owners.indexOf(c.peer);
+        if(slot>0){
+          NET.conns.slice().forEach(function(old){
+            if(old===c||old._idx!==slot)return;
+            NET.conns.splice(NET.conns.indexOf(old),1);
+            try{old.close();}catch(e){}
+          });
+          if(NET.started){m.t="rejoin";m.idx=slot;}
+          else{
+            c._idx=slot;NET.away[slot]=false;
+            try{c.send(JSON.stringify({t:"welcome",idx:slot}));}catch(e){}
+            netPlayersUpd();return;
+          }
+        }
+      }
       /* 🔎 Anfrage des Raum-Browsers. Antwortet mit Hostname und Spielerzahl und
          legt KEINEN Spieler an — dafuer ist weiter unten "hallo" zustaendig.
          Ohne diese Antwort bleibt der Raum in der Suche unsichtbar. */
@@ -3731,10 +3813,10 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
         return;}
       if(m.t==="hallo"){
         if(NET.started||(G&&running)||NET.names.length>=4){ // Raum voll oder Spiel läuft -> Neuzugang ablehnen
-          try{c.send(JSON.stringify({t:"full"}));}catch(e){}
-          var cf=NET.conns.indexOf(c);if(cf>=0)NET.conns.splice(cf,1);try{c.close();}catch(e){}return;}
+          try{c.send(JSON.stringify({t:"full",started:!!NET.started}));}catch(e){}
+          NET.conns.splice(NET.conns.indexOf(c),1);setTimeout(function(){c.close();},250);return;}
         var nm=netUniqueName(String(m.n||"Spieler").slice(0,12));NET.names.push(nm);NET.cfgs.push(sanCfg(m.cfg)||seededChar(1,NET.names.length-1));
-        c._idx=NET.names.length-1;NET.ready[c._idx]=false;
+        c._idx=NET.names.length-1;NET.owners[c._idx]=c.peer;NET.ready[c._idx]=false;
         try{c.send(JSON.stringify({t:"welcome",idx:c._idx}));}catch(e){}
         netPlayersUpd();netConnInfo();chatAdd("System",nm+" ist beigetreten");
         beep(720,.12,"triangle",.07);setTimeout(function(){beep(980,.16,"triangle",.07);},130); /* 🔔 deutlicher Verbindungs-Ton */
@@ -3742,10 +3824,9 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
         return;}
       if(m.t==="rejoin"){ // Wiedereintritt im laufenden Spiel -> vollständigen Snapshot schicken
         var ri=m.idx|0;
-        if(!NET.started||ri<1||ri>=NET.names.length){ // wirklich ungültig -> ablehnen (Slot 0 = Host, nie per Rejoin)
+        if(!NET.started||ri<1||ri>=NET.names.length||NET.owners[ri]!==c.peer){ // wirklich ungültig -> ablehnen (Slot 0 = Host, nie per Rejoin)
           try{c.send(JSON.stringify({t:"full"}));}catch(e){}
-          var cr=NET.conns.indexOf(c);if(cr>=0)NET.conns.splice(cr,1);try{c.close();}catch(e){}return;}
-        NET.conns.forEach(function(oc){if(oc!==c&&oc._idx===ri){try{oc.close();}catch(e){}var oi=NET.conns.indexOf(oc);if(oi>=0)NET.conns.splice(oi,1);}}); // toten alten Kanal desselben Slots schließen -> schneller Reconnect statt Ablehnung
+          NET.conns.splice(NET.conns.indexOf(c),1);setTimeout(function(){c.close();},250);return;}
         c._idx=ri;
         if(NET.present)NET.present[ri]=true;
         if(window._cardOpts&&G&&G.turn===ri){try{sendPick((Math.random()*window._cardOpts.length)|0);}catch(e){} /* 🩹 Schwarm-P1: offene Karte des Rückkehrers auflösen — sonst hing der Zug bis zum AFK-Timeout (~2,5 Min Gummiband) */
@@ -3754,27 +3835,37 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
             netSyncTo(c);netBroadcastPres();netConnInfo();})(0);}
         else{netSyncTo(c);netBroadcastPres();netConnInfo();}
         if(G&&G.players[ri])chatAdd("System",G.players[ri].name+" ist wieder da");return;}
+      if(c._idx==null)return;
+      if(m.t==="bye"&&!NET.started){c._leaving=true;removeGuest();try{c.close();}catch(e){}return;}
       if(m.t==="resync"){netSyncTo(c);return;} // Gast hat Desync erkannt -> Snapshot nachliefern
       if(m.t==="ping"){try{c.send(JSON.stringify({t:"pong",ts:m.ts}));}catch(e){}return;} // gezielte Ping-Antwort
       if(m.t==="look"){if(c._idx!=null){NET.cfgs[c._idx]=sanCfg(m.cfg)||NET.cfgs[c._idx];netPlayersUpd();}return;} // Gast aendert Look -> uebernehmen + broadcasten
       if(m.t==="rename"){netHostRename(c._idx,m.n);return;} // Gast ändert seinen Namen in der Lobby
       // 🛡️ Whitelist: Gäste dürfen nur Spiel-Nachrichten senden — Host-Kontrolltypen (full/welcome/init/sync/…) werden verworfen
-      if(["roll","pick","chat","emo","ready","meetact","drop"].indexOf(m.t)<0)return;
+      if(["roll","pick","chat","emo","ready","meetact"].indexOf(m.t)<0)return;
       if(c._idx!=null)m.i=c._idx; // Identität serverseitig stempeln (Gast kann sich nicht als anderer ausgeben)
       if((m.t==="roll"||m.t==="pick")&&G&&c._idx!==G.turn)return; /* 🛡️ Schwarm-3 P3: nur der Zug-Inhaber darf würfeln/ziehen (modifizierter Gast kann fremden Zug nicht erzwingen; meetact bleibt erlaubt) */
       netOnMsg(m,c);});
-    c.on("close",function(){var wasIdx=c._idx;var ci=NET.conns.indexOf(c);if(ci>=0)NET.conns.splice(ci,1);
+    function removeGuest(){
+      var wasIdx=c._idx,ci=NET.conns.indexOf(c);
+      if(NET.peer!==peer||ci<0)return;
+      NET.conns.splice(ci,1);
+      if(wasIdx==null)return;
       if(NET.on&&running){ // im laufenden Spiel: NICHT auto-rauswerfen -> Präsenz melden + ggf. pausieren (Reconnect möglich)
         if(wasIdx!=null&&G&&G.players[wasIdx])announce("📴 "+G.players[wasIdx].name+" ist getrennt — warte …","#ffb46e");
         netBroadcastPres();
-      }else if(wasIdx!=null){ // Lobby: Platz KOMPAKTIEREN statt Geisterplatz stehen zu lassen
-        if(NET.names[wasIdx])chatAdd("System",NET.names[wasIdx]+" hat die Lobby verlassen");
-        NET.names.splice(wasIdx,1);if(NET.cfgs)NET.cfgs.splice(wasIdx,1);if(NET.ready)NET.ready.splice(wasIdx,1);if(NET.bots)NET.bots.splice(wasIdx,1); /* P5: Bot-Flags mitverschieben — sonst wird nach einem Leave der falsche Sitz zum Robo */
-        NET.conns.forEach(function(cc){if(cc._idx!=null&&cc._idx>wasIdx)cc._idx--; // verbleibende Gäste neu indizieren
-          if(cc._idx!=null){try{cc.send(JSON.stringify({t:"welcome",idx:cc._idx}));}catch(e){}}}); // jeder erfährt seinen neuen Index
-        netPlayersUpd(); // (Wrapper) broadcastet {t:'lobby',…} -> Liste + Start-Knopf erscheinen wieder korrekt
+      }else if(c._leaving){netRemoveSeat(wasIdx);}
+      else{
+        // Kurzzeitiger Funkverlust: 20 s Platz und Bereit-Status erhalten.
+        NET.away[wasIdx]=c._away=Date.now();netPlayersUpd();
+        setTimeout(function(){
+          if(NET.peer!==peer||NET.started)return;
+          var i=NET.owners.indexOf(c.peer);
+          if(i>0&&NET.away[i]&&NET.away[i]===c._away)netRemoveSeat(i);
+        },20000);
       }
-      netConnInfo();netPlayersUpd();});
+      netConnInfo();}
+    c.on("close",removeGuest);c.on("error",removeGuest);
   });
 }
 /* ═══════════ 🔎 RAUM-BROWSER (User: „lebenspfad auch coop online server joinen") ═══
@@ -3848,7 +3939,7 @@ document.getElementById("netHostBtn").onclick=function(){
   if(typeof Peer==="undefined"){netStatus("Online-Modul nicht geladen — Seite neu laden.","#e05a5a");return;}
   if(NET.peer)return; // Doppelklick-Schutz
   this.disabled=true;this.textContent="⏳ …";document.getElementById("netJoinBtn").disabled=true;
-  NET.host=true;NET.my=0;NET.started=false;NET._tries=0;NET.ping=0;
+  NET.host=true;NET.my=0;NET.started=false;NET._tries=0;NET.ping=0;NET.owners=[];NET.away=[];NET.bots=[];
   NET.names=[netMyName()];NET.cfgs=[loadChar(0)];NET.ready=[true]; // eigener Look = 1. Charakterkarte, Host ist bereit
   netStatus("⏳ Raum wird erstellt …","#2a6ab0");
   netHostBoot();
@@ -3867,7 +3958,7 @@ document.getElementById("netJoinBtn").onclick=function(){
   var code=(document.getElementById("netCode").value||"").trim().toUpperCase().replace(/[^A-Z]/g,"");
   if(code.length!==4){netStatus("Bitte den 4-Buchstaben-Raum-Code eingeben.","#e05a5a");return;}
   var jb=this,hb=document.getElementById("netHostBtn");jb.disabled=true;hb.disabled=true;jb.textContent="⏳ …";
-  NET.host=false;NET.code=code;NET.my=-1;NET.started=false;NET.ping=0;NET._reTries=0; // Index bis 'welcome' unbekannt (nicht 0!)
+  NET.host=false;NET.code=code;NET.my=-1;NET.names=[];NET.ready=[];NET.away=[];NET.started=false;NET.ping=0;NET._reTries=0; // Index bis 'welcome' unbekannt (nicht 0!)
   netStatus("⏳ Verbinde mit Raum "+code+" …","#2a6ab0");
   function joinBrokerScan(){ /* 🔁 Raum nicht gefunden? Host sitzt evtl. auf dem ANDEREN Vermittlungs-Server
        (lp_broker ist pro Gerät gespeichert!) → automatisch dort weitersuchen statt aufgeben. */
@@ -3894,34 +3985,31 @@ document.getElementById("netJoinBtn").onclick=function(){
   var opened=false;
   try{NET.peer=new Peer(undefined,peerCfg());}catch(e){joinReset("Online-Modul-Fehler — Seite neu laden.");return;}
   clearTimeout(NET._tmo);
-  NET._tmo=setTimeout(function(){if(opened)return; // Gesamt-Timeout (deckt alle Wiederhol-Versuche ab)
+  var peer=NET.peer;netWatch(peer);NET.broker=peerBroker;
+  NET._tmo=setTimeout(function(){if(opened||NET.peer!==peer)return; // Gesamt-Timeout (deckt alle Wiederhol-Versuche ab)
     if(!joinBrokerScan())joinReset("⏱️ Raum "+code+" antwortet nicht — Code prüfen, dann nochmal versuchen.");},28000);
-  NET.peer.on("disconnected",function(){try{if(NET.peer&&!NET.peer.destroyed)NET.peer.reconnect();}catch(e){}}); // Signaling-Abriss -> Signaling reconnecten
   NET.peer.on("call",voiceAnswer); /* 🎙️ eingehende Voice-Anrufe annehmen */
   // 🔁 Beitritt mit Wiederholung: der Gratis-Broker ist manchmal träge, oder der Host lädt noch —
   // ein einzelnes "peer-unavailable" heisst NICHT, dass der Raum weg ist. Bis zu 5 Versuche.
   var attempt=0,MAXTRY=NET.quick?2:5;
   function tryConnect(){
-    if(opened||!NET.peer||NET.peer.destroyed)return;
+    if(opened||NET.peer!==peer||peer.destroyed)return;
+    var old=NET.conns[0];NET.conns=[];if(old)try{old.close();}catch(e){}
     attempt++;netStatus("⏳ Suche Raum "+code+" … (Versuch "+attempt+"/"+MAXTRY+")","#2a6ab0");
-    var c=NET.peer.connect(netRoomId(code),{reliable:true});NET.conns=[c];var thisOpen=false;
-    c.on("open",function(){thisOpen=true;opened=true;NET.quick=false;NET._brkScan=false;NET._brkJAuto=false;clearTimeout(NET._tmo);clearTimeout(NET._retryT);
-      netLobbyShow();netPlayersUpd();netConnInfo();netStatus("");
-      try{c.send(JSON.stringify({t:"hallo",n:netMyName(),cfg:loadChar(0)}));}catch(e){}
-      document.getElementById("netHint").textContent="Verbunden — mach dich bereit und warte auf den Start …";
-      netStartHeartbeat();});
-    c.on("data",function(d){try{var m=JSON.parse(d);}catch(e){return;}netApply(m);});
-    c.on("close",function(){NET.conns=[];if(NET._hb)clearInterval(NET._hb);netConnInfo();
-      if(NET.on){announce("📴 Verbindung zum Gastgeber verloren — versuche neu zu verbinden …","#ffb46e");renderNetHud();netCheckPause();netTryReconnect();}
-      else if(opened)joinReset("📴 Verbindung getrennt — nochmal versuchen.");});
-    clearTimeout(NET._retryT); // geht diese Verbindung nicht in 4,5s auf -> nächster Versuch
-    NET._retryT=setTimeout(function(){if(thisOpen||opened)return;try{c.close();}catch(e){}
+    var c;
+    try{c=peer.connect(netRoomId(code),{reliable:true});}catch(e){}
+    if(c)netGuestChannel(peer,c,function(){
+      opened=true;NET.quick=false;NET._brkScan=false;NET._brkJAuto=false;clearTimeout(NET._tmo);clearTimeout(NET._retryT);
+      netLobbyShow();netPlayersUpd();netStatus("");
+    });
+    clearTimeout(NET._retryT);
+    NET._retryT=setTimeout(function(){if(opened||NET.peer!==peer)return;
       if(attempt<MAXTRY)tryConnect();
       else{clearTimeout(NET._tmo);{if(!joinBrokerScan())joinReset("❌ Raum "+code+" nicht gefunden. Läuft das Spiel beim Gastgeber gerade? Er darf die Seite nicht schliessen/wegwischen. Code prüfen und nochmal.");};}
     },4500);
   }
   NET.peer.on("open",function(){tryConnect();});
-  NET.peer.on("error",function(e){var t=e&&e.type;if(opened)return;
+  peer.on("error",function(e){var t=e&&e.type;if(opened||NET.peer!==peer)return;
     if(t==="peer-unavailable"){ // Host (noch) nicht auffindbar -> nächster Versuch statt sofort aufgeben
       if(attempt<MAXTRY){clearTimeout(NET._retryT);NET._retryT=setTimeout(tryConnect,1400);} /* 🩹 Schwarm-P2: Retry tracken — sonst feuert er in den NÄCHSTEN Join-Zyklus (doppelter Gast in der Lobby) */
       else{clearTimeout(NET._tmo);{if(!joinBrokerScan())joinReset("❌ Raum "+code+" nicht gefunden. Läuft das Spiel beim Gastgeber gerade? Er darf die Seite nicht schliessen/wegwischen. Code prüfen und nochmal.");};}
@@ -3948,28 +4036,34 @@ document.getElementById("netReadyBtn").onclick=function(){
   rb.onclick=function(){if(!rf.hidden){close();return;}var mine=NET.host?0:NET.my;ri.value=String(NET.names[mine]||netMyName()).slice(0,12);rf.hidden=false;rb.setAttribute("aria-expanded","true");ri.focus();ri.select();};
   var save=function(){if(netRename(ri.value))beep(720,.05,"triangle",.04);close();rb.focus();};
   ro.onclick=save;ri.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save();}else if(e.key==="Escape"){e.preventDefault();close();rb.focus();}});})();
+function netCopy(text,done){
+  var peer=NET.peer;
+  function manual(){if(peer&&NET.peer===peer)netStatus("Teile den Code "+NET.code+" oder tippe auf WhatsApp.","#b06a2a");}
+  try{navigator.clipboard.writeText(text).then(function(){
+    if(peer&&NET.peer===peer)done();
+  },manual);}catch(e){manual();}
+}
 (function(){var cb=document.getElementById("netCopyBtn");if(cb)cb.onclick=function(){
-  var t=NET.code;try{if(navigator.clipboard)navigator.clipboard.writeText(t);}catch(e){}
-  cb.textContent="✓ Kopiert";setTimeout(function(){cb.textContent="📋 Kopieren";},1400);};})();
+  cb.textContent="📋 Kopieren";
+  netCopy(NET.code,function(){
+    netStatus("Code kopiert. Diesen Tab offen lassen.","#2a7d46");
+    cb.textContent="✓ Kopiert";setTimeout(function(){cb.textContent="📋 Kopieren";},1400);
+  });};})();
 // 📲 Einladungs-Link: Freund tippt auf den Link und landet direkt im Raum (kein Code-Tippen)
-function netShareInvite(){ /* 🔗 Einladungslink teilen (Lobby-Knopf + Ein-Tipp-Einladen nutzen dieselbe Routine) */
-  /* Offener Raum → statischer ?quick=1-Link (kein Code); sonst der Raum-Code-Link */
-  var url=location.origin+location.pathname+((NET.code==="OFEN")?"?quick=1":("?raum="+NET.code));
-  var txt="🎲 Spiel mit mir Lebenspfad! Tippe auf den Link und du bist direkt dabei: "+url;
-  try{if(navigator.clipboard)navigator.clipboard.writeText(url);}catch(e){} /* immer zusätzlich kopieren (Share kann ohne Geste blocken) */
-  var sb=document.getElementById("netShareBtn");
-  if(navigator.share){navigator.share({title:"Lebenspfad — Online-Koop",text:txt,url:url}).catch(function(){
-    if(sb){sb.textContent="✓ Link kopiert";setTimeout(function(){sb.textContent="📲 Link teilen";},1600);}});}
-  else if(sb){sb.textContent="✓ Link kopiert";setTimeout(function(){sb.textContent="📲 Link teilen";},1600);}
-  netStatus("🔗 Einladungslink bereit — schick ihn deinen Freunden! (auch kopiert 📋)","#2a8a50");
+function netShareInvite(){
+  var url=netInviteUrl(),peer=NET.peer;
+  function copy(){
+    if(peer&&NET.peer===peer)netCopy(url,function(){netStatus("Link kopiert. Diesen Tab offen lassen.","#2a7d46");});
+  }
+  if(navigator.share)navigator.share({title:"Lebenspfad",text:"Spiel mit mir Lebenspfad! Raum "+NET.code,url:url})
+    .catch(function(e){if(e.name!=="AbortError")copy();});
+  else copy();
 }
 (function(){var sb=document.getElementById("netShareBtn");if(!sb)return;sb.onclick=netShareInvite;})();
 function netShareWhatsApp(){ /* 💬 direkt WhatsApp öffnen mit vorformuliertem Einladungslink */
-  var url=location.origin+location.pathname+((NET.code==="OFEN")?"?quick=1":("?raum="+(NET.code||"")));
-  var txt="🎲 Spiel mit mir Lebenspfad! Tippe auf den Link und du bist direkt dabei: "+url;
-  try{if(navigator.clipboard)navigator.clipboard.writeText(url);}catch(e){}
-  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
-  netStatus("💬 WhatsApp geöffnet — Freund auswählen & senden! (Link auch kopiert 📋)","#2a8a50");
+  var txt="🎲 Spiel mit mir Lebenspfad! Raum "+NET.code+" – "+netInviteUrl();
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer");
+  netStatus("Nach dem Senden hierher zurückkehren. Lass diesen Tab offen.","#2a7d46");
 }
 (function(){var wb=document.getElementById("netWaBtn");if(!wb)return;wb.onclick=function(){if(NET.peer&&NET.code){netShareWhatsApp();}else{netStatus("Erst einen Raum erstellen, dann WhatsApp.","#b06a2a");}};})();
 (function(){var ib=document.getElementById("netInviteBtn");if(!ib)return;ib.onclick=function(){ /* 🔗 1-Tipp: Raum erstellen + Link teilen */
@@ -3982,10 +4076,12 @@ function netShareWhatsApp(){ /* 💬 direkt WhatsApp öffnen mit vorformuliertem
   var code=m[1].toUpperCase();
   var tries=0,iv=setInterval(function(){tries++;
     if(typeof Peer!=="undefined"&&document.getElementById("netJoinBtn")){clearInterval(iv);
+      var server=new URLSearchParams(location.search).get("server");
+      if(server==="0"||server==="1")peerSelectBroker(Number(server));
       document.getElementById("netCode").value=code;
       var nb=document.getElementById("netBox");if(nb)nb.scrollIntoView({block:"center"});
       document.getElementById("netJoinBtn").click();
-      try{var u=new URL(location.href);u.searchParams.delete("raum");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}} // Neuladen tritt nicht ungewollt erneut bei
+      try{var u=new URL(location.href);u.searchParams.delete("raum");u.searchParams.delete("server");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}} // Neuladen tritt nicht ungewollt erneut bei
     else if(tries>40)clearInterval(iv);},250);})();
 // 🌍 STATISCHER Direkt-Koop-Link: /lebenspfad.html?quick=1 (oder ?coop=1) -> startet sofort 1-Tipp-Quick-Play,
 //    kein Hosten/Code nötig. Ein Link, beide tippen drauf, beide landen im selben offenen Raum.
@@ -3996,7 +4092,7 @@ function netShareWhatsApp(){ /* 💬 direkt WhatsApp öffnen mit vorformuliertem
       qb.click();}
     else if(tries>40)clearInterval(iv);},250);})();
 function netLaunch(){ // Host: Runde starten / neue Runde — Init an alle + selbst starten
-  if(!NET.host)return;
+  if(!NET.host||(!NET.on&&!netAllReady()))return;
   var seed=(Math.random()*4294967296)>>>0;
   var adult=document.getElementById("adultChk")&&document.getElementById("adultChk").checked;
   var kurz=document.getElementById("kurzChk")&&document.getElementById("kurzChk").checked; // Host bestimmt den Modus
@@ -4042,7 +4138,7 @@ function beginNet(init){
   var kc=document.getElementById("kurzChk"),mt=document.getElementById("netModeTag");
   if(NET.host){var md=(kc&&kc.checked)?"kurz":"voll";
     if(mt)mt.textContent=md==="kurz"?"⚡ Schnelles Leben (4 Kapitel)":"🌱 Volles Leben (8 Kapitel)";
-    netSend({t:"lobby",names:NET.names,mode:md,cfgs:NET.cfgs,ready:NET.ready,vids:netVidList()});}};
+    netSend({t:"lobby",names:NET.names,mode:md,cfgs:NET.cfgs,ready:NET.ready,away:NET.away,vids:netVidList()});}};
   var kc2=document.getElementById("kurzChk");
   if(kc2)kc2.addEventListener("change",function(){if(NET.host&&NET.code)netPlayersUpd();});})();
 // Chat-Verkabelung
@@ -4334,7 +4430,7 @@ document.getElementById("startBtn").onclick=function(){lsDel(SAVE_KEY);begin(nul
 document.getElementById("contBtn").onclick=function(){var s=loadGame();if(!s)return;begin(s);}; // Schwarm-4: nie versehentlich begin(null) = neues Spiel
 document.getElementById("newBtn").onclick=function(){document.getElementById("endO").classList.add("hide");document.getElementById("start").classList.remove("hide");renderStartStats();
   if(NET.on){ // Online beenden: sauber trennen, Lobby zurücksetzen
-    try{if(NET.peer)NET.peer.destroy();}catch(e){}if(NET._hb)clearInterval(NET._hb);
+    netDisconnect();
     if(NET._chk)clearInterval(NET._chk);clearTimeout(NET._reTO); // Reconnect/Checksum stoppen
     NET.on=false;NET.host=false;NET.peer=null;NET.conns=[];NET.started=false;
     document.getElementById("netSetup").style.display="flex";document.getElementById("netLobby").style.display="none";

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script defer src="/js/arcade-net.js?v=1"></script>
+<script defer src="/js/arcade-check.js?v=1"></script>
 <title>Traumhaus &amp; mehr — aban Arcade</title>
 <meta name="description" content="Traumhaus ist das Hauptspiel der aban Arcade: baue dein Zuhause, entdecke die Stadt und spiele mit Freunden. Dazu Abenteuer, Minispiele und tägliche Rätsel.">
 <link rel="canonical" href="https://abannews.com/spiele.html">
@@ -166,6 +168,12 @@ footer a{color:var(--purple);text-decoration:none}
 .four .library .card .play{order:2}
 .four .hero h1{font-size:clamp(2rem,5vw,3.7rem)}
 .four .hero p{margin-top:12px}
+#netCheck{margin-top:12px;padding:9px 16px;min-height:44px;border:1px solid #739580;border-radius:24px;background:#112b20;color:#d9efce;cursor:pointer;font:650 .9rem system-ui,sans-serif}
+#netCheck:hover{background:#234436}
+#netCheck:focus-visible{outline:3px solid #f6d797;outline-offset:4px}
+#netCheck:disabled{opacity:.75;cursor:wait}
+.four .hero #netResult{font-size:.9rem;color:#e4ebdc;text-wrap:pretty}
+.four .hero #netResult:empty{margin:0}
 .four .library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 .four .library>.grid-games{display:contents}
 .four .library a.card{display:grid;grid-column:auto;grid-template-columns:39% 1fr;align-items:stretch;gap:0;padding:0;background:#13281f;color:#f8f5ed;border:1px solid #486359;border-radius:16px;box-shadow:0 8px 24px #0002}
@@ -252,6 +260,8 @@ footer a{color:var(--purple);text-decoration:none}
     <div class="kick">aban arcade</div>
     <h1>Zu viert online spielen</h1>
     <p>Erstellt einen Raum und teilt den Code. Jeder spielt am eigenen Gerät.</p>
+    <button id="netCheck" type="button" hidden>Verbindung prüfen</button>
+    <p id="netResult" role="status"></p>
   </div>
   <div class="hero all-only">
     <div class="kick">aban arcade</div>

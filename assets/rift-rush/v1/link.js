@@ -28,10 +28,11 @@ const RoomLink=(()=>{
     const servers=local?[{host:'127.0.0.1',port:9012,secure:false,config:{iceServers:[]}}]:
       ['0.peerjs.com','peerjs.92k.de'].map(host=>({host,port:443,secure:true}));
     const channels=new Map();
-    let peer,server=0,timer,retry,opened=false,closed=false,collisions=0,miss=false;
+    let peer,unwatch,server=0,timer,retry,opened=false,closed=false,collisions=0,miss=false;
 
     function dispose(){
       clearTimeout(timer);clearTimeout(retry);
+      unwatch?.();unwatch=null;
       const old=peer;peer=null;
       channels.clear();
       if(old)old.destroy()
@@ -52,11 +53,11 @@ const RoomLink=(()=>{
     // Bei einem kurz unterbrochenen Beitritt einmal neu verbinden.
     // Nach der Platzvergabe und beim Verlassen nie automatisch neu beitreten.
     let retried=false;
-    function joinFailed(){
+    function joinFailed(delay=450){
       if(hosting||retried){tryNext();return}
       retried=true;
       dispose();
-      retry=setTimeout(start,450)
+      retry=setTimeout(start,delay)
     }
     function send(id,obj){
       if(closed||!opened||!obj||typeof obj!=='object')return;
@@ -129,7 +130,7 @@ const RoomLink=(()=>{
       if(!/^[A-Z]{6}$/.test(code)){fail('Der Raumcode hat sechs Buchstaben.');return}
       let source;
       try{
-        const options=local?servers[server]:{...servers[server],config:iceConfig()};
+        const options=local?servers[server]:window.AbanNet?AbanNet.options(servers[server]):{...servers[server],config:iceConfig()};
         source=peer=new Peer(prefix+(hosting?code:randomId(18)),options)
       }
       catch{fail('Der Browser konnte die Online-Verbindung nicht starten.');return}
@@ -150,11 +151,21 @@ const RoomLink=(()=>{
         if(source!==peer||opened)return;
         if(err.type==='unavailable-id'&&collisions++<2){dispose();start();return}
         if(err.type==='network'||err.type==='webrtc'){joinFailed();return}
-        if(err.type==='peer-unavailable')miss=true;
+        // Der Gastgeber kann nach dem Teilen gerade denselben Code neu anmelden.
+        if(err.type==='peer-unavailable'&&!hosting){
+          miss=true;
+          if(!retried)handlers.retry?.();
+          joinFailed(1800);return
+        }
         tryNext()
       });
       // Ein Ausfall der Vermittlung beendet laufende Direktverbindungen nicht.
-      source.on('disconnected',()=>{
+      if(window.AbanNet){
+        unwatch=AbanNet.watch(source,{
+          active:()=>source===peer&&!closed,
+          status:online=>{if(hosting&&opened)handlers.signal?.(online)}
+        })
+      }else source.on('disconnected',()=>{
         if(source!==peer||!opened)return;
         clearTimeout(retry);
         retry=setTimeout(()=>{
