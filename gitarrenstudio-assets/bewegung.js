@@ -58,7 +58,7 @@ window.Handbild=(()=>{
       for(let i=0;i<len;i++){
         const c=pattern[i];
         const note=SAITE[c];
-        if(c!=='.')items.push({t:dt*(r*len+i),c:note?.pose||c,arm:note?.pose||(chord(c)?c:c==='S'?'R':'')});
+        if(c!=='.')items.push({t:dt*(r*len+i),c:note?.pose||c,arm:note?.pose||(chord(c)?c:(c==='S'||c==='X')?'R':'')});
       }
     }
     return items;
@@ -79,13 +79,16 @@ window.Handbild=(()=>{
     try{
       const right=speech?Rechts.pose(null,null,10,10,1):Rechts.pose(hit.before,hit.after,hit.since,hit.until,p.speed);
       const left=Links.pose(hit.from,hit.to,hit.mix);
-      const face=speech&&window.Lippen ? Lippen.pose(speech.id,elapsed) : {jaw:0,wide:0,round:0,closed:0};
+      const curves=speech?.id>=141?window.Drumminglippen:speech?.id>=133?window.Snaplippen:speech?.id>=81?window.Perclippen:window.Lippen;
+      const face=speech&&curves ? curves.pose(speech.id,elapsed) : {jaw:0,wide:0,round:0,closed:0};
       const time=Math.max(0,elapsed);
       const beat=line?time*p.speed:0;
       const moment=Math.exp(-Math.max(0,hit.since)*12);
       const accent=speech ? Math.min(1,face.jaw*.6+face.wide*.2) :
         line&&hit.before ? moment*(hit.before==='g' ? .22 : beat%1<.12 ? 1 : .52) : 0;
-      scene.draw(view,right,left,{time,beat,talk:!!speech,solo:!!line&&/[0-6]/.test(current),accent,...face});
+      const snapLesson=current.includes('X');
+      const snap=snapLesson&&!speech&&Rechts.snap ? Rechts.snap(hit.before,hit.after,hit.since,hit.until,p.speed) : null;
+      scene.draw(view,right,left,{time,beat,snap,snapLesson,talk:!!speech,solo:!!line&&/[0-6]/.test(current),accent,...face});
     }catch(e){disable();return}
     if(line||speech)raf=requestAnimationFrame(paint);
   }
@@ -128,8 +131,10 @@ window.Handbild=(()=>{
   for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>show(b.dataset.cam,true);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();disable()});
   window.addEventListener('resize',()=>{if(view!=='bild'&&!line)paint()});
-  function prepare(talk=false){
-    if(!forced&&window.Nah&&(talk||view==='bild'))show('lehrer');
+  function prepare(talk=false,close=false,followingVoice=false){
+    if(!forced&&window.Nah&&(talk||view==='bild'||(followingVoice&&close))){
+      show(close?'rechts':'lehrer');
+    }
   }
   return {reset,run,stop,focus,closeView,prepare,speak};
 })();

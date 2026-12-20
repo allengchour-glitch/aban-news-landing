@@ -1,12 +1,12 @@
 /**
  * Sound – lokales Web Audio für die Übungsseite, alle Zeiten in Sekunden.
- * pad(symbol) spielt K T g S E A D, click, accent oder n6 … n1 zusätzlich.
+ * pad(symbol) spielt K T g S N X F E A D, click, accent oder n6 … n1 zusätzlich.
  * tone('n6', 3) spielt Saite 6 im 3. Bund, für n1 … n6 und Bund 0 … 5.
  * voice(index, onDone) und start(options) ersetzen die bisherige Wiedergabe.
  * Im Tipp-/Klickereignis aufrufen. Das Promise meldet den Start
  * (false bei Abbruch vor dem Start), Dekodierfehler werden abgewiesen.
  * stop() beendet auch ausstehende Aufrufe. now() nutzt die Uhr des Audiogeräts.
- * start({pattern, bpm, steps:8|16, rounds:1|…|Infinity, metronome, practice,
+ * start({pattern, bpm, steps:8|12|16, rounds:1|…|Infinity, metronome, practice,
  *        onReady({start, interval}), onStep(index, round), onDone()})
  * pattern enthält Schritte inkl. "." für Pausen. Index und Runde ab null.
  * Bei practice zuerst vier Viertel (-4 … -1, Runde 0), dann ohne Vorspiel.
@@ -80,7 +80,9 @@
     const cache = speech ? voices : notes;
     if (cache.has(key)) return cache.get(key);
     const src = !speech ? window.KLANG?.[key] : key<36 ? window.STIMME?.[key] :
-      key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : key<73 ? window.NOTENSTIMME?.[key-68] : window.SOLOSTIMME?.[key-73]?.mp3;
+      key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : key<73 ? window.NOTENSTIMME?.[key-68] :
+      key<81 ? window.SOLOSTIMME?.[key-73]?.mp3 : key<133 ? window.PERCSTIMME?.[key-81] :
+      key<141 ? window.SNAPSTIMME?.[key-133] : window.DRUMMINGSTIMME?.[key-141];
     const task = decode(src, speech ? 'Ansage ' + (key + 1) : key);
     cache.set(key, task);
     // Nur zwei der längeren Ansagen im Arbeitsspeicher behalten.
@@ -106,11 +108,12 @@
     }
   }
 
-  function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true} = {}) {
+  function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true, loop = false} = {}) {
     const src = ctx.createBufferSource(), level = ctx.createGain();
     const node = {src, level, at, volume, done, end: at + buffer.duration / rate, fade: Infinity,
-                  chord: chords.has(key), damp: damp && (chords.has(key) || key === 'K' || key === 'S')};
+                  chord: chords.has(key), damp: damp && (chords.has(key) || key === 'K' || key === 'S' || key === 'X')};
     src.buffer = buffer;
+    src.loop = loop;
     src.playbackRate.value = rate;
     src.connect(level);
     level.connect(bus);
@@ -146,7 +149,7 @@
     if (token !== generation) return false;
     // Beim ersten Tipp können verschiedene MP3s in anderer Reihenfolge fertig werden.
     if (chords.has(symbol) && order < lastDamp) return false;
-    if (chords.has(symbol) || symbol === 'K' || symbol === 'S') lastDamp = Math.max(lastDamp, order);
+    if (chords.has(symbol) || symbol === 'K' || symbol === 'S' || symbol === 'X') lastDamp = Math.max(lastDamp, order);
     play(symbol, buffer, now() + 0.002, 1, {rate, damp: order >= lastDamp});
     return true;
   }
@@ -242,10 +245,32 @@
     t.timer = setTimeout(() => pump(t), Math.max(2, Math.min(25, (wake - heard) * 1000 - 3)));
   }
 
-  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false,
+  // Die Begleitung und die Schläge verwenden dieselbe Audio-Uhr. Nur die
+  // ausgewählten zwei Takte kopieren und an den Schnittkanten kurz abblenden.
+  function loopSong({buffer,offset},at,duration){
+    if(!Number.isFinite(offset)||offset<0||offset+duration>buffer.duration){
+      throw new Error('Die zwei Takte passen nicht mehr in die Datei.');
+    }
+    const rate=buffer.sampleRate, n=Math.floor(duration*rate);
+    const first=Math.floor(offset*rate);
+    const clip=ctx.createBuffer(Math.min(2,buffer.numberOfChannels),n,rate);
+    const edge=Math.ceil(.004*rate);
+    for(let channel=0;channel<clip.numberOfChannels;channel++){
+      const output=clip.getChannelData(channel);
+      output.set(buffer.getChannelData(channel).subarray(first,first+n));
+      for(let i=0;i<edge;i++){
+        output[i]*=i/edge;
+        output[n-1-i]*=i/edge;
+      }
+    }
+    const node=play('song',clip,at,.78,{rate:clip.duration/duration,loop:true});
+    node.end=Infinity;
+  }
+
+  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null,
                         practice = false, onStep, onDone, onReady}) {
-    if (typeof pattern !== 'string' || !/^[KTgSEAD0-6.]+$/.test(pattern) ||
-        ![8, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
+    if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
+        ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
         !(rounds === Infinity || (Number.isSafeInteger(rounds) && rounds > 0))) {
       throw new Error('Bitte Rhythmus, Tempo, Taktteilung und Wiederholungen prüfen.');
     }
@@ -262,6 +287,7 @@
       t.beat = 60 / bpm;
       t.interval = t.beat * 4 / steps;
       t.start = now() + 0.045 + (practice ? 4 * t.beat : 0);
+      if(song&&rounds===Infinity&&!practice)loopSong(song,t.start,t.interval*pattern.length);
       pump(t);
       if (onReady) onReady({start: t.start, interval: t.interval});
       return token === generation;

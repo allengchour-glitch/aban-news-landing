@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#101312">
 <meta name="aban-nav" content="off">
 <title>Gitarrenstudio – Gitarre lernen mit Toncheck | Abannews</title>
-<meta name="description" content="Lerne Gitarre mit 40 deutschen Lektionen, 3D-Lehrer und Tabs. Lies Noten, übe Soli und prüfe live mit dem Mikrofon, ob du den Ton triffst.">
+<meta name="description" content="Lerne Gitarre und Percussion mit 71 Lektionen, einem 3D-Lehrer und Tabs. Übe Grooves und Soli. Prüfe Tonhöhe und Timing mit deinem Mikrofon.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
-<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=3">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=4">
+<meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -43,6 +44,18 @@
 <noscript>Die Wiedergabe und der Toncheck brauchen JavaScript.</noscript>
 <main class="wrap layout">
 <div class="left">
+<div class="paths" role="group" aria-label="Kurs wählen">
+<button id="guitarPath" aria-pressed="true"><svg><use href="#neck"/></svg>Gitarre</button>
+<button id="percPath" aria-pressed="false"><svg><use href="#wave"/></svg>Percussion A–Z</button>
+</div>
+<div id="percLevels" role="group" aria-label="Direkt zur Spielstufe" hidden>
+<button data-start="0">Start</button><button data-start="6">Aufbau</button><button data-start="12" aria-label="Fortgeschritten"><span class="largeLevel">Fortgeschritten</span><span class="shortLevel">Fortg.</span></button><button data-start="20">Profi</button>
+<button data-start="26" class="special">Snap &amp; Snare</button>
+</div>
+<div id="snapLevels" role="group" aria-label="Snap und Snare" hidden>
+<button id="backPerc">‹ A–Z</button><button data-extra="26">Snare</button><button data-extra="27">Snap</button><button data-extra="28">Groove</button><button data-extra="29">Funk</button>
+<button data-extra="30" aria-label="Drei Kicks und eine Snare">3+1</button>
+</div>
 <section class="stage" aria-label="Aktuelle Lektion">
 <div id="photo">
 <img src="gitarrenstudio-assets/studio.png" width="1672" height="941" alt="Akustikgitarre im Holzstudio mit Markierungen für die Schlaghand">
@@ -53,24 +66,52 @@
 <button class="spot k" data-pad="K" aria-label="Kick am Steg anhören">K</button>
 <button class="spot t" data-pad="T" aria-label="Tap auf dem Schlagbrett anhören">T</button>
 <button class="spot e" data-pad="E" aria-label="Akkord anhören" hidden>Em</button>
+<button class="spot n" data-pad="N" aria-label="Snare-Tap anhören" hidden>N</button>
+<button class="spot x" data-pad="X" aria-label="Gitarren-Snap anhören" hidden>X</button>
 <button class="spot s" data-pad="S" aria-label="Daumen-Slap anhören" hidden>S</button>
 <button class="spot g" data-pad="g" aria-label="Leisen Tap anhören" hidden>g</button>
 <div class="intro"><div class="over" id="category"></div><h2 id="title"></h2></div>
 <button id="listen" class="circle" aria-label="Groove abspielen"><svg><use href="#play"/></svg></button>
 </div>
 <div class="controls">
-<div id="mode"><button data-mode="demo" aria-pressed="true">Mitspielen</button><button data-mode="test"><svg><use href="#target"/></svg>Takt-Test</button></div>
+<div id="mode"><button data-mode="demo" aria-pressed="true">Mitspielen</button><button data-mode="echo" hidden>Nachspielen</button><button data-mode="test"><svg><use href="#target"/></svg>Takt-Test</button></div>
 <div class="speed"><button id="minus" aria-label="5 BPM langsamer">−</button><button id="tempo" title="Originaltempo wiederherstellen"></button><button id="plus" aria-label="5 BPM schneller">+</button></div>
-<div class="togs"><button id="click" title="Metronom" aria-label="Metronom"><svg><use href="#metro"/></svg></button><button id="repeat" title="Wiederholen" aria-label="Wiederholen"><svg><use href="#loop"/></svg></button></div>
+<div class="togs"><button id="slowBeat" hidden title="Langsam üben" aria-pressed="false"></button><button id="click" title="Metronom" aria-label="Metronom"><svg><use href="#metro"/></svg></button><button id="repeat" title="Wiederholen" aria-label="Wiederholen"><svg><use href="#loop"/></svg></button></div>
 </div>
 <div class="sheet">
 <div id="nowPlaying" hidden></div>
 <div class="rail"><div class="bars" aria-label="Takte auswählen"><button data-bar="ab">Beide Takte</button><button data-bar="a">1</button><button data-bar="b">2</button></div><span id="status" role="status"></span></div>
+<div id="echoInfo" hidden><b id="echoTurn" aria-live="polite">Erst zuhören</b><span>Drück auf Play. Der Lehrer spielt vor, danach bist du dran.</span></div>
 <div id="score"></div>
 <div id="pads"></div>
-<button id="soloLive" class="text" hidden><svg><use href="#wave"/></svg>Dieses Solo mit Toncheck üben</button>
 <div id="testHint" hidden></div>
 <div id="result" hidden></div>
+<section id="drumming" aria-label="Zum eigenen Song spielen" hidden>
+<div class="drumHead"><div><b>1 · 2 · 3</b> Kick &nbsp; <b>4</b> Snare</div><div><button data-bpm="60">60 BPM</button><button data-bpm="90">90 BPM</button></div></div>
+<div class="songLinks"><a href="https://suno.com/s/KZaLrNVwPCqXc9cK" rel="noopener noreferrer" target="_blank">I’m Drumming auf Suno <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a href="https://suno.com/s/IlOAsHbf6MHs6Q4N" target="_blank" rel="noopener noreferrer">Suno · Track 2 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a href="https://suno.com/@d_nikaalset" target="_blank" rel="noopener noreferrer">@d_nikaalset <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+<p>Der 3+1-Beat ist eine eigene Übung. Wähle deine Songdatei, um zwei Takte dazu zu spielen. Alles bleibt auf diesem Gerät.</p>
+<input type="file" id="songFile" hidden accept=".mp3,.wav,audio/mpeg,audio/wav">
+<div class="songButtons"><button id="chooseSong"><svg><use href="#note"/></svg>MP3 oder WAV wählen</button><a href="gitarrenstudio-assets/Drumming.pdf" download="Drumming.pdf">Übungsblatt ↓</a></div>
+<p id="songInfo" role="status"></p>
+<div id="mix" hidden>
+<div class="mixSettings">
+<label>Tempo (BPM)<input id="songTempo" type="number" step="1" min="30" max="140" inputmode="numeric"></label>
+<label>Erste Eins (Sek.)<input id="songOffset" type="number" step="0.01" min="0" inputmode="decimal"></label>
+</div>
+<div class="songButtons"><button id="mixPlay" class="prime">Mit Song spielen</button><button id="clearSong">Entfernen</button></div>
+<p>Tempo und Eins sind Schätzungen. Passe beides nach Gehör an. Die Songtaste wiederholt zwei Takte. Oben spielst du ohne Song.</p>
+</div>
+</section>
+<button id="soloLive" class="text" hidden><svg><use href="#wave"/></svg>Dieses Solo mit Toncheck üben</button>
+<div id="beatTools" hidden>
+<button id="perLive"><svg><use href="#wave"/></svg>Live-Timing</button>
+<button id="gesture"><svg><use href="#three"/></svg>Schlagtechnik</button>
+</div>
+<div id="compare" hidden>
+<div><b>Den Unterschied hören</b><button id="compareAll" class="text">Alle anhören</button></div>
+<div id="examples" role="group" aria-label="Einzelklänge vergleichen"></div>
+<p>Beim Gitarren-Snap schnellt die Saite zurück. Du kannst auch mit der freien Hand schnipsen. Drücke dazu den Mittelfinger locker gegen den Daumen und lass ihn in den Handballen gleiten.</p>
+</div>
 </div>
 </section>
 <section class="guide box">
@@ -78,12 +119,15 @@
 <ol id="steps"></ol><p id="hand"></p>
 <div id="extra" hidden><button id="tipListen"><svg><use href="#speaker"/></svg>Profi-Tipp</button><p id="extraText"></p></div>
 <details><summary>Sprechertext</summary><p id="transcript"></p></details>
+<a id="downloadPerc" href="gitarrenstudio-assets/Percussion-von-A-bis-Z.pdf" download="Percussion-von-A-bis-Z.pdf" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+<span>Übungsheft A–Z herunterladen<small>36 Seiten mit Snap und Snare · PDF</small></span></a>
 <div class="end"><button id="done"></button><button id="nextLesson" class="prime">Weiter<svg><use href="#next"/></svg></button></div>
 </section>
 </div>
 <aside class="box" id="sidebar" aria-label="Gitarrenkurs">
 <div class="courseHead">
-<div class="row"><h2>Dein Kurs</h2><button class="dismiss" aria-label="Kurs schliessen"><svg><use href="#close"/></svg></button><span id="progress"></span></div>
+<div class="row"><h2 id="courseTitle">Dein Kurs</h2><button class="dismiss" aria-label="Kurs schliessen"><svg><use href="#close"/></svg></button><span id="progress"></span></div>
 <div class="track"><i id="fill"></i></div>
 </div>
 <div id="chapters"></div>
@@ -98,14 +142,18 @@
 <div id="body"></div>
 </dialog>
 <script src="gitarrenstudio-assets/kurs.js?v=3"></script>
+<script src="gitarrenstudio-assets/percussion.js?v=1"></script>
+<script src="gitarrenstudio-assets/beatcheck.js?v=1"></script>
+<script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
-<script src="gitarrenstudio-assets/audio.js?v=3"></script>
+<script src="gitarrenstudio-assets/snapton.js?v=1"></script>
+<script src="gitarrenstudio-assets/audio.js?v=4"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=3"></script>
 <script src="gitarrenstudio-assets/noten.js?v=3"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=3"></script>
-<script src="gitarrenstudio-assets/studio.js?v=3"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=4"></script>
+<script src="gitarrenstudio-assets/studio.js?v=4"></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/tipps.js?v=3" defer></script>
@@ -113,7 +161,7 @@
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/links.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/rechts.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=4" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=4" defer></script>
 </body>
 </html>
