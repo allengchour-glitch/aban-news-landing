@@ -5488,3 +5488,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | MERCHANT-CH | FR-Angebote geprüft. | Armband und Ring 1 übernommen, in CH zugelassen. Pumps Schwarz 36 wegen INVALID_ARGUMENT unbekannt. |
 
 [LUXESTYLE_R487_20261220_BESUCHE]
+
+### 10.37 Uhr Zürich · R488 · Schmuck und direkte Einstiege
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG | Fünf Originalfotos der [Ohrringe](https://luxestyle.ch/fr/products/zirkonia-ohrringe-facher-grun-gold-optik-025280) mit dem Suchtext verglichen und fünf fehlende FR-Werte ergänzt. | 5/5 bestätigt. Zweite Schmuckkarte sowie direkter und Kollektionseinstieg stimmen. Mobil CHF 31.90 und Formular-ID 55854861418881 bestätigt. DE unverändert. |
+| MERCHANT-CH | Französisches Angebot gezielt nachgelesen. | Google zeigt FR-Titel und Beschreibung, Preis und Foto stimmen. In CH für kostenlose Einträge und Shopping zugelassen. |
+| Besucher | Auffälligen Anstieg mit dem Helfer aus dem Projekt geprüft und [Prüfanweisung](SEO-KAUFWEG.md) ergänzt. | Heute 00–10 Uhr 511 direkte mobile CH-Produktbesuche ohne utm_source, kein Warenkorb. Nach Bündelung der Sprachversionen vier auffällige Stunden mit 154 Sitzungen. Keine Botzahl. |
+| Betrieb | Kaufwache, Mails, Versand und Kalender nachgelesen. | Kein neuer Kauf bis 10.37 Uhr. 98 künftige Termine, keine neuen Buchungen. Vintage DE und Lieferumfang Perla offen. |
+
+[LUXESTYLE_R488_20261220_SCHMUCK]
