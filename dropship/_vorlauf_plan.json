@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-20T14:57:21Z",
+ "pruefer_stand": "2026-12-20T17:54:02Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -3556,7 +3556,7 @@
   "tiktok-20261225T0705": {
    "basis_utc": "2026-12-25T07:05:00Z",
    "format": "tiktok",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (kugelbahn-bausteine-mit-aufbewahrungsbox-706624): Text 30.90 ≠ live 32.90–32.90",
    "handle": "kugelbahn-bausteine-mit-aufbewahrungsbox-706624",
    "handles": [
     "kugelbahn-bausteine-mit-aufbewahrungsbox",
@@ -3564,13 +3564,11 @@
     "pid:16811883725191"
    ],
    "letzter_versuch": "2026-12-18T07:07:10Z",
-   "mc_ids": [
-    474022282
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-18T07:07:10Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-25T07:05:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "tiktok-20261225T1205": {
    "basis_utc": "2026-12-25T12:05:00Z",
@@ -4360,6 +4358,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-20T16:53:12Z",
+ "stand": "2026-12-20T17:54:03Z",
  "version": 1
 }
