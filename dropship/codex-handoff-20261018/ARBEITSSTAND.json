@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 489,
-  "updatedAt": "2026-12-20T10:23:56Z",
+  "revision": 490,
+  "updatedAt": "2026-12-20T10:52:03Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -93761,5 +93761,62 @@
     },
     "LX1059": "#1059, #1062, #1068 UNFULFILLED. Fortura-Verlauf belegt keinen Versand. Keine neue BFS-Antwort im Thread, keine Mail gesendet.",
     "master": "luxe_cascade_creolen_20261122 Drive ohne neue Originale, Shopify nur bekanntes Video. Keine neue Freigabe."
+  },
+  "addendum490": {
+    "run": "R490",
+    "at": "2026-12-20T10:52:03Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-20T10:50:50Z",
+      "windowComplete": true,
+      "firstMatch": null
+    },
+    "ads": {
+      "request": "mache ads on",
+      "scope": "Schaltstatus und enge Google-Auslieferungsprüfung am 20.12. Keine Werbe-, Zahlungs- oder Budgetänderung. Keine ausdrückliche Aufhebung der bestehenden Stopps.",
+      "google": {
+        "account": "7198263241",
+        "currency": "CHF",
+        "ads": [
+          {
+            "name": "Bessere Produkte 1712",
+            "campaign": 24637553211,
+            "group": 203238801735,
+            "ad": 835056439333,
+            "status": "ENABLED",
+            "primary": "LEARNING",
+            "adStatus": "ELIGIBLE",
+            "approval": "APPROVED",
+            "averageDaily": 5,
+            "impressionsToday": 426,
+            "clicksToday": 7,
+            "costToday": 3.03
+          },
+          {
+            "name": "Schmuck 1712",
+            "campaign": 24648692050,
+            "group": 203238802295,
+            "ad": 835006137966,
+            "status": "ENABLED",
+            "primary": "LEARNING",
+            "adStatus": "ELIGIBLE",
+            "approval": "APPROVED",
+            "averageDaily": 5,
+            "impressionsToday": 66,
+            "clicksToday": 1,
+            "costToday": 0.18
+          }
+        ],
+        "old": "Uhren 24606001564, Pyjamas 24403263741 und Sales-Shopping-1 24340093418 PAUSED lassen. Keine Kaufzuordnung."
+      },
+      "microsoft": "189309385 · 572639574 / 1187475037860158 / 74217418305496 und 572639575 / 1181977479643081 / 73873820890118 jeweils Active auf allen drei Ebenen. Je 5 Tagesbudget laut API. Auslieferung unbekannt.",
+      "meta": "act_1009159934884793 · 120255113765430202 PAUSED, Gruppe 120255113765510202 ACTIVE effektiv CAMPAIGN_PAUSED. Kein zugehöriges Anzeigenobjekt. HYPD ns794g0h449am47exkddq8scvx8mb7z4 vom 18.12. meldet Fehler 3858385, Creative allein liefert nicht. Keine neue Bestätigung der Authentifizierung. boost-schmuck-1712 separat, Status und Ausgaben offen. Vor neuem Versuch Authentifizierung und Doppelbelegung klären.",
+      "tiktok": "7691398659300179974 · Test 1884929311152193 laut GEDAECHTNIS-JOURNAL.md Z. 276 um 11.10 Zürich bei CHF 30.18 ohne Kauf pausiert. HYPD ohne Konto, Windsor bestätigt Konto, Tarif blockiert Abruf. Keine erneute Aktivierung ohne konkreten Entscheid und Liveprüfung."
+    }
   }
 }
