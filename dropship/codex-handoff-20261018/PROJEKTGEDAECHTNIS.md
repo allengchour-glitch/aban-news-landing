@@ -1,3 +1,9 @@
+# R504 · 20.12.2026 · Band und Bio-Regal
+
+TikTok 471833859, UUID 3759208075874683860, war beim Stoppauftrag bereits als [veröffentlicht](https://www.tiktok.com/@luxestyle.ch/video/7721464744389004583) bestätigt. Privatstellung in der App offen. Kein Ersatzpost. 25.12. um 08.05 Uhr jetzt 477348777 mit anderer UUID und stummem Original. Nächster Konflikt 21.12. um 08.05 Uhr 471834354. Keine pauschale Stoppfreigabe.
+
+Instagram 471877812 um 21.15 Uhr gezielt nachlesen. Hundetrinkflasche 16745120989575 jetzt Position 4 bei /ig und /tt in DE/FR. 21 FR-Werte ergänzt. Das Kartenbild und der deutsche Titel stimmen nur teilweise mit der Auswahl überein. Drei Fotos im Karussell zeigen 550 ml bei Beschriftung 350 ml. Entwürfe und Belege in addendum504. Keine Theme-Freigabe. KAUFZIEL_20261220 offen bis 2026-12-20T19:43:39Z. Keine Ads-Entscheidung aus dem Ja zum Band ableiten.
+
 # R503 · 20.12.2026 · Abend
 
 **VORLAUF** · TikTok 471833859, UUID 3759208075874683860, um 19.13 Uhr weiter für 20.05 Uhr Zürich aktiv. Alle fünf Varianten zu CHF 30.90 sind nicht kaufbar. Der Preis steht im Film und im Text. Zusätzlich rueckhol-0907. Nächster Konflikt 471834354 am 21.12. um 08.05 Uhr mit «Unshifted» und stummem Original. Status einzeln prüfen. Kein Eingriff ohne Entscheidung, kein Doppelversand. 474022282 vom 25.12. morgens fehlt im Kalender. Alle acht Musikkonflikte in addendum503.
