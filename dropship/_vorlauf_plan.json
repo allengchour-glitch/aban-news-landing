@@ -3800,13 +3800,21 @@
   "tiktok-20261228T0705": {
    "basis_utc": "2026-12-28T07:05:00Z",
    "format": "tiktok",
-   "grund": "rc=3: F21550264A (Strafe 20, vorher Platz 1)\n\n⛔ Kein Post — Produkt nicht kaufbar/pruefbar (Produkt existiert nicht mehr): cjreel-9E55F577-9748-407D-B6DB-2EF21550264A",
-   "letzter_versuch": "2026-12-21T07:20:36Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-21T07:20:36Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "elektrisches-verdunkelungsrollo-mit-solarpanel-091137",
+   "handles": [
+    "elektrisches-verdunkelungsrollo-mit-solarpanel",
+    "elektrisches-verdunkelungsrollo-mit-solarpanel-091137",
+    "pid:15448884609409"
+   ],
+   "letzter_versuch": "2026-12-21T07:36:04Z",
+   "mc_ids": [
+    478038853
+   ],
+   "reserviert_um": "2026-12-21T07:36:04Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T07:05:00Z",
-   "versuche": 4
+   "versuche": 6
   },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
@@ -4478,6 +4486,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-21T07:20:46Z",
+ "stand": "2026-12-21T07:36:20Z",
  "version": 1
 }
