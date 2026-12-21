@@ -625,7 +625,10 @@ def alt_rueckweg():
 
 def selbsttest():
     """Kanarienvögel ohne Netz (python3 automation/wearable_messversprechen.py --test)."""
-    from seo_titel_grenze import seo_titel
+    from seo_titel_grenze import seo_titel, MARKE
+    # 21.12.2026: der Shop-Zusatz hängt an der Weiche in seo_titel_grenze.py (ohne Zusatz erst mit repariertem Autopiloten auf main) —
+    # geprüft wird hier die BEREINIGUNG, der Zusatz folgt der jeweils gültigen Form.
+    e530 = 'E530 Smartwatch' + (' | LuxeStyle CH' if MARKE else '')
     f = 0
     def soll(ist, erwartet, was):
         nonlocal f
@@ -633,9 +636,9 @@ def selbsttest():
             f += 1; print(f'❌ {was}: {ist!r} ≠ {erwartet!r}')
     # SEO-Titel aus dem alten SEO-Titel (Fallback-Pfad) und aus dem Produkttitel
     soll(seo_titel_neu('E530 Smartwatch', 'E530 Smartwatch mit EKG- und Blutzucker-Messung | LuxeStyle CH'),
-         'E530 Smartwatch | LuxeStyle CH', 'E530')
+         e530, 'E530')
     soll(seo_titel(titel_saeubern(MARKE_RE.sub('', 'E530 Smartwatch mit EKG- und Blutzucker-Messung | LuxeStyle CH'))),
-         'E530 Smartwatch | LuxeStyle CH', 'E530 aus SEO-Titel')
+         e530, 'E530 aus SEO-Titel')
     soll(titel_saeubern('W8 EKG Smart-Armband'), 'W8 Smart-Armband', 'W8')
     soll(titel_saeubern('Mountain EKG Kurzarm-Shirt'), 'Mountain Kurzarm-Shirt', 'Reiniger allein (Schranke ist TRAEGER)')
     soll(seo_betroffen('Mountain EKG Kurzarm-Shirt für Paare', '', 'Mountain EKG Kurzarm-Shirt für Paare – jetzt bestellen.'),

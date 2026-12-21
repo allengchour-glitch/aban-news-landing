@@ -16,7 +16,7 @@ Handgeschriebene SEO-Titel bleiben, nur der Zusatz fällt weg. ⚠️ Ist der ne
 05.10.) — Rücklesen erwartet dann null, Google nimmt den Produkttitel (an 5 Angeboten belegt).
 
 AUSNAHMEN: Tags pod/printful/selbst-gestalten · Sperrliste dropship/_seo_titel_einfrieren.tsv (pid<TAB>bis<TAB>grund) · Kontrollgruppe
-sha1(pid) % 10 == 0 (~10 %; NICHT pid % 10 — alle Shopify-IDs sind ungerade) bis 05.01.2027 · Produkte mit Google-Impressionen/Klicks in 90 T (dropship/_google_impr_90t_2112.txt) frühestens ab
+sha1(pid) % 10 == 0 (~10 %; NICHT pid % 10 — alle Shopify-IDs sind ungerade) bis einschliesslich 19.01.2027 (Schlussmessung) · Produkte mit Google-Impressionen/Klicks in 90 T (dropship/_google_impr_90t_2112.txt) frühestens ab
 28.12.2026 und nur mit «impressionen=ja» in der Freigabe · Ruhefrist: handgeschriebene SEO-Titel, deren title_tag jünger als 7 Tage ist.
 
 SCHUTZ BEIM SCHREIBEN (SCHARF=1):
@@ -73,7 +73,7 @@ T0_SICHERUNG = os.path.join(REPO, "dropship", "sicherung", "ads-titel-2112.json"
 BERICHT = os.path.join(REPO, "dropship", "GOOGLE-TITEL-2112.md")
 EXPORT = os.environ.get("GT_EXPORT", "/tmp/google_titel_2112_export.jsonl")
 GOOGLE = "302872297857"
-KONTROLLE_BIS = "2027-01-05"
+KONTROLLE_BIS = "2027-01-20"   # Plan T1 sagte 05.01., der Messplan vergleicht aber noch am 13.01./19.01. gegen sie
 IMPR_AB = "2026-12-28"
 RUHE_TAGE = 7
 SCHLUSS_UTC = 22
@@ -418,8 +418,9 @@ def lade_export(pfad):
     return prod
 
 
-def klassifiziere(prod, heute, sperre, impr, frei):
-    """→ (kandidaten, ausgenommen{grund: [k]}, ohne{grund: n})"""
+def klassifiziere(prod, heute, sperre, impr, frei, zurueckgenommen=frozenset()):
+    """→ (kandidaten, ausgenommen{grund: [k]}, ohne{grund: n}). zurueckgenommen = pids, deren letzte Ledger-Zeile «zurueck» ist
+    (Rückweg von Hand) — sonst würde der nächste Lauf den Rückweg wieder rückgängig machen."""
     kand, aus, ohne = [], {}, {}
     for p in prod.values():
         neu, regel = vorschlag(p["titel"], p["seo"])
@@ -427,7 +428,7 @@ def klassifiziere(prod, heute, sperre, impr, frei):
             ohne[regel] = ohne.get(regel, 0) + 1
             continue
         k = dict(p, neu=neu, regel=regel)
-        g = ausnahme(k, heute, sperre, impr, frei)
+        g = "zurueckgenommen" if p["pid"] in zurueckgenommen else ausnahme(k, heute, sperre, impr, frei)
         if g:
             aus.setdefault(g, []).append(k)
         else:
@@ -645,12 +646,12 @@ def lauf(scharf, probe=0):
     if os.environ.get("DECKEL", "").isdigit():
         deckel = min(deckel, int(os.environ["DECKEL"])) if scharf else int(os.environ["DECKEL"])
     rest = max(0, deckel - stand.get("geschrieben", 0))
+    gesamt_rest = None
     if (frei or {}).get("gesamt") is not None:
         schon = sum(1 for v in lies_ledger().values() if v[3] == "ok")
-        rest = min(rest, max(0, frei["gesamt"] - schon))
-        if scharf and rest <= 0 and not probe:
-            print(f"FERTIG: Freigabe-Gesamtzahl {frei['gesamt']} erreicht ({schon} Produkte bearbeitet) — weiter erst mit neuer Freigabe")
-            return 0
+        gesamt_rest = max(0, frei["gesamt"] - schon)
+        if not gesamt_rest:
+            print(f"Freigabe-Gesamtzahl {frei['gesamt']} erreicht ({schon} Produkte bearbeitet) — nur noch Rückfall-Reparatur, Neues erst mit neuer Freigabe")
     if scharf and rest <= 0 and not probe:
         print(f"FERTIG: Tagesdeckel {deckel} erreicht ({stand.get('geschrieben')} heute)")
         return 0
@@ -664,12 +665,14 @@ def lauf(scharf, probe=0):
         print(f"ABBRUCH: Export unplausibel klein ({len(prod)} Google-Produkte, erwartet ~25'000)")
         return 1
     led = lies_ledger()
-    kand, aus, ohne = klassifiziere(prod, heute, lies_sperre(), lies_impr(), frei)
+    kand, aus, ohne = klassifiziere(prod, heute, lies_sperre(), lies_impr(), frei, {p for p, v in led.items() if v[3] == "zurueck"})
     rueckfall = {k["pid"] for k in kand if led.get(k["pid"], ("", "", "", ""))[3] == "ok"}
     for k in kand:
         k["rueckfall"] = k["pid"] in rueckfall
     erster = not stand.get("tage") or stand["tage"][0] == heute
     reihe = reihenfolge(kand, rueckfall, erster)
+    if gesamt_rest is not None and not probe:   # Rückfall zählt nicht gegen die Gesamtzahl (dieselben Produkte), Neues höchstens gesamt_rest
+        reihe = [k for k in reihe if k["rueckfall"]] + [k for k in reihe if not k["rueckfall"]][:gesamt_rest]
     print(f"START {zeit} {'SCHARF' if scharf else 'TROCKEN'}: " + zeile_zaehlen(kand, aus, ohne, prod) +
           f" · Rückfall {len(rueckfall)} · Deckel {deckel} (heute schon {stand.get('geschrieben', 0)})", flush=True)
     regeln = {}
@@ -730,19 +733,23 @@ def zurueck(scharf):
             zur += 1
             if scharf:
                 r = gql(MUT, {"p": {"id": L["id"], "seo": {"title": alt, "description": (L["seo"] or {}).get("description") or ""}}})["productUpdate"]
-                if r["userErrors"] or (((r.get("product") or {}).get("seo") or {}).get("title") or "") != alt:
+                gut = not r["userErrors"] and (((r.get("product") or {}).get("seo") or {}).get("title") or "") == alt
+                if not gut:
                     print(f"   ⚠️ {p}: {r['userErrors']}")
+                with open(LEDGER, "a", encoding="utf-8") as fl:   # «zurueck» = nie wieder automatisch anfassen (klassifiziere)
+                    fl.write("\t".join([time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), str(p), st or "", alt, "Rückweg",
+                                         "zurueck" if gut else "FEHLER Rückweg", ""]) + "\n")
                 time.sleep(0.15)
     print(f"ZURÜCK {'SCHARF' if scharf else 'TROCKEN'}: {zur} zurück, {nicht} nicht (live nicht mehr unser Wert)")
     return 0
 
 
-def pruefen(nur_zahlen=False):
-    """Wächter (liest nur). Zusatz im Google-Kanal je Klasse, Rückfall, Rest, Varianten Code/EN."""
+def pruefen(nur_zahlen=False, frisch=False):
+    """Wächter (liest nur). Zusatz im Google-Kanal je Klasse, Rückfall, Rest, Varianten Code/EN. frisch=True: neuer Export statt Cache."""
     jetzt = dt.datetime.utcnow()
     heute = jetzt.strftime("%Y-%m-%d")
     try:
-        pfad = export(max_alter_s=6 * 3600)
+        pfad = export(max_alter_s=0 if frisch else 6 * 3600)
         prod = lade_export(pfad)
         if len(prod) < 15000:
             raise RuntimeError(f"Export unplausibel klein ({len(prod)})")
@@ -751,7 +758,7 @@ def pruefen(nur_zahlen=False):
         return 3, {}
     led = lies_ledger()
     frei = lies_freigabe(FREI, heute)
-    kand, aus, ohne = klassifiziere(prod, heute, lies_sperre(), lies_impr(), frei)
+    kand, aus, ohne = klassifiziere(prod, heute, lies_sperre(), lies_impr(), frei, {p for p, v in led.items() if v[3] == "zurueck"})
     alle_mit = len(kand) + sum(len(v) for v in aus.values())
     grenze = (jetzt - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
     rueck = [k for k in kand if led.get(k["pid"], ("", "", "", ""))[3] == "ok" and led[k["pid"]][0] < grenze]
@@ -774,8 +781,13 @@ def pruefen(nur_zahlen=False):
             f"gesperrt {a.get('gesperrt', 0)}, Impressionen {a.get('impressionen', 0)}, POD {a.get('pod', 0)}) · Rückfall {len(rueck)} · "
             f"bearbeitet {z['geschrieben_gesamt']} · Varianten Code/EN {var_bef} von {var_off} Angeboten · Export {z['export']}")
     warn = []
-    if rueck:
-        warn.append(f"Rückfall {len(rueck)} (Ledger-Produkte tragen den Zusatz wieder, älter als 24 h, z. B. {rueck[0]['pid']} {rueck[0]['seo']!r})")
+    letzter = ((stand.get("letzter_lauf") or {}).get("zeit") or "")
+    lauf_alt = letzter < (jetzt - dt.timedelta(hours=26)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if rueck and (lauf_alt or len(rueck) > 50):
+        # Einzelne Rückfälle sind Alltag (der Autopilot füllt leere SEO-Titel der zuletzt geänderten Produkte; der Nachlauf repariert sie
+        # nach dem Autopilot-Lauf samt Beschreibung). Warnung nur, wenn der Nachlauf > 26 h nicht lief oder der Rückfall systematisch ist.
+        warn.append(f"Rückfall {len(rueck)} (Ledger-Produkte tragen den Zusatz wieder, älter als 24 h, z. B. {rueck[0]['pid']} {rueck[0]['seo']!r}; "
+                    f"letzter Nachlauf {letzter[:16] or 'nie'})")
     if stand.get("durch") and len(offen_alt) > 50:
         warn.append(f"{len(offen_alt)} Google-Produkte älter als 48 h mit Zusatz, nie bearbeitet (Nachlauf hält nicht Schritt)")
     if warn:
@@ -786,7 +798,7 @@ def pruefen(nur_zahlen=False):
 
 
 def messen():
-    rc, z = pruefen(nur_zahlen=True)
+    rc, z = pruefen(nur_zahlen=True, frisch=True)
     if rc:
         print("Messung unklar — Bericht nicht geändert")
         return rc
@@ -873,7 +885,8 @@ def selbsttest():
     soll("gesperrt", ausnahme(k(11), heute, {11: "2027-01-18"}, set(), None), "gesperrt")
     soll("Sperre abgelaufen", ausnahme(k(11), "2027-01-19", {11: "2027-01-18"}, set(), None), None)
     soll("Kontrollgruppe (echte ID)", ausnahme(k(15447924375937), heute, {}, set(), None), "kontrolle")
-    soll("Kontrollgruppe nach 05.01.", ausnahme(k(15447924375937), "2027-01-05", {}, set(), None), None)
+    soll("Kontrollgruppe bis 19.01. einschliesslich", ausnahme(k(15447924375937), "2027-01-19", {}, set(), None), "kontrolle")
+    soll("Kontrollgruppe ab 20.01. frei", ausnahme(k(15447924375937), "2027-01-20", {}, set(), None), None)
     soll("nicht Kontrollgruppe (echte ID)", ausnahme(k(15448827036033), heute, {}, set(), None), None)
     ungerade = list(range(15448827036001, 15448827038001, 2))
     anteil = sum(kontrollgruppe(p) for p in ungerade) / len(ungerade)
@@ -885,6 +898,9 @@ def selbsttest():
     soll("Ruhefrist abgelaufen", ausnahme(k(11, neu="Hand", titel="Titel", tt="2026-12-10T00:00:00Z"), heute, {}, set(), None), None)
     soll("Ruhefrist gilt nicht für null-Fall", ausnahme(k(11, tt="2026-12-20T00:00:00Z"), heute, {}, set(), None), None)
     soll("Kandidat", ausnahme(k(11), heute, {}, set(), None), None)
+    _p = {"pid": 11, "gid": "gid://shopify/Product/11", "titel": "Haustier Leine", "seo": "Haustier Leine | LuxeStyle CH", "tags": [], "tt": None}
+    soll("Rückweg wird respektiert", sorted(klassifiziere({11: _p}, heute, {}, set(), None, {11})[1]), ["zurueckgenommen"])
+    soll("ohne Rückweg Kandidat", len(klassifiziere({11: _p}, heute, {}, set(), None)[0]), 1)
     # Reihenfolge
     kk = [{"pid": p, "nvar": nv} for p, nv in ((1, 1), (2, 3), (3, 1), (4, 2), (5, 1))]
     soll("Reihenfolge später: Rückfall, dann Mehrvarianten", [x["pid"] for x in reihenfolge(kk, {5}, False)], [5, 2, 4, 1, 3])
@@ -955,6 +971,7 @@ MUTATIONEN = [
     ("Rücklesen: Beschreibung egal", 'return bool(titel_ok and (sd or "") == (desc_soll or ""))', "return bool(titel_ok)"),
     ("Gekürzt-Erkennung weg", "if gekuerzt:", "if False:"),
     ("Freigabe ohne Ablauf", 'or f["bis"] < heute:', ":"),
+    ("Rückweg nicht respektiert", 'g = "zurueckgenommen" if p["pid"] in zurueckgenommen else ausnahme(', 'g = ausnahme('),
     ("70er-Wache weg", "if len(t) == GRENZE:\n            # Produkttitel", "if False:\n            # Produkttitel"),
 ]
 
