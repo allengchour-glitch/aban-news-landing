@@ -890,3 +890,4 @@
 2026-12-20T20:10:58.347Z	luxe-epic-tech.wav	7.86	allgemein	cjreel-9E55F577-9748-407D-B6DB-2EF21550264A	stimme:nein	anteil		ab:A
 2026-12-20T20:17:08.921Z	luxe-adventure-uplift.wav	45.8	kueche	cjreel-1742880136447406080	stimme:nein	anteil		ab:B
 2026-12-20T20:23:55.487Z	luxe-epic-hybrid.wav	20.7	fitness	cjreel-1710842039736217600	stimme:nein	anteil		ab:B
+2026-12-21T00:48:58.593Z	luxe-epic-winter.wav	28.84	allgemein	cjreel-CJZN285469601AZ	stimme:nein	anteil		ab:A
