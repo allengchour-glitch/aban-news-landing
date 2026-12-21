@@ -19,5 +19,5 @@ Format siehe tools/tore.py. DE-Markt erst aktivieren, wenn alle Tore erfüllt si
     PRUEFUNG: python3 automation/de_sichtbarkeit_pruefen.py
     ERWARTET: TOR-OK
 
-- [ ] T-AUTOPILOT: Shopify-Campaign-Autopilot-Region vor Live-Schaltung der DE/AT/FR-Märkte auf «Schweiz» stellen (sonst bewirbt er DE sofort)
-    HAND: Betreiber stellt um (Marketing → Autopilot → Konfiguration → Regionen) und schickt Screenshot
+- [x] T-AUTOPILOT: Shopify-Campaign-Autopilot-Region vor Live-Schaltung der DE/AT/FR-Märkte auf «Schweiz» stellen (sonst bewirbt er DE sofort)
+    HAND: Betreiber stellt um (Marketing → Autopilot → Konfiguration → Regionen) und schickt Screenshot — ✅ Betreiber 21.12. ~09:30 UTC: «ist schon» (Schweiz + Liechtenstein)
