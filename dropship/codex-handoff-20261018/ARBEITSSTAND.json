@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 514,
-  "updatedAt": "2026-12-21T19:42:14Z",
+  "revision": 515,
+  "updatedAt": "2026-12-21T20:39:16Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -97605,5 +97605,68 @@
     },
     "local": "/workspace/luxestyle-review/r514/LuxeStyle-R514.pdf",
     "sha256": "1c942c21367edff07ff55ecdaca95fe5848e5ec09fe9e9cb441891d8eb7cae80"
+  },
+  "addendum515": {
+    "run": "R515",
+    "at": "2026-12-21T20:39:16Z",
+    "manual": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T20:26:00Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Keine Bestellung im streng begrenzten Fenster, Shopify CREATED_AT aufsteigend, hasNextPage=false."
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/f9976c24ea02221e47103f16edadc09d1dab8890/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md",
+    "githubActions": {
+      "branch": "main",
+      "scheduledSample": 17,
+      "lastSuccessful": 14,
+      "failures": {
+        "fortura-bestand": "50788404991",
+        "silber-waechter": "50809663983",
+        "printful-sync": "50659702995"
+      },
+      "newStartUnconfirmedAt2135Zurich": [
+        "cj-reviews",
+        "cj-tracking",
+        "printful-sync",
+        "printful-tracking"
+      ]
+    },
+    "LX1059": "Kein Versandbeleg. Im lokalen Test keine Alterungswarnung bei bestellt.",
+    "social": [
+      {
+        "id": 471855663,
+        "uuid": "-6401218897244176234",
+        "time": "2026-12-22T08:05:00",
+        "channel": "tiktok",
+        "status": "PENDING"
+      },
+      {
+        "id": 471855852,
+        "uuid": "8281548802147633133",
+        "time": "2026-12-22T13:05:00",
+        "channel": "tiktok",
+        "status": "PENDING"
+      },
+      {
+        "id": 471856059,
+        "uuid": "-2457400012466140472",
+        "time": "2026-12-22T20:05:00",
+        "channel": "tiktok",
+        "status": "PENDING"
+      },
+      {
+        "id": 472112705,
+        "uuid": "-3534494556995893211",
+        "time": "2026-12-23T08:05:00",
+        "channel": "tiktok",
+        "status": "PENDING"
+      }
+    ],
+    "correction": "R514. Rückstellung allein kann Löschung und Ersatz auslösen. 3/3 lokal reproduziert. Termine unverändert.",
+    "operationalChanges": false
   }
 }
