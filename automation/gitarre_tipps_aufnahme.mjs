@@ -1,7 +1,7 @@
 // Nimmt die Lehrertipps (tipps-kurs/percussion/meister/reise.json, je Lektion sechs) mit der Stimme Daniel auf.
 // Ausgabe: AUS/tipps/t<basis>.js je Lektion (window.Lehrertipps[id] = {audio, lip}),
 //          AUS/clips/<id>.json je Aufnahme (Zwischenstand, damit nichts doppelt bezahlt wird), AUS/uebersicht.txt
-// Kennung: 10000 + Kurs·1000 + Lektion·10 + Tipp (Kurs 0 Gitarre, 1 Percussion, 2 Profi, 3 Reise).
+// Kennung: 10000 + Kurs·1000 + Lektion·10 + Tipp (Kurs 0 Gitarre, 1 Percussion, 2 Profi, 3 Reise, 4 Stücke in Dateireihenfolge).
 // Kostet Credits (ein Credit je Zeichen). Prüft vorher das Guthaben. TROCKEN=1 rechnet nur. NUR_IDS=10001,10002 nur diese.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +16,7 @@ const API = 'https://api.elevenlabs.io';
 const DANIEL = 'onwK4e9ZLuTAKqWW03F9';
 const BITRATE = 64000;
 const SETTINGS = {stability: .5, similarity_boost: .75, style: 0, use_speaker_boost: true};
-export const KURSE = ['kurs', 'percussion', 'meister', 'reise'];
+export const KURSE = ['kurs', 'percussion', 'meister', 'reise', 'stuecke'];
 
 const ZAHL = {1: 'eins', 2: 'zwei', 3: 'drei', 4: 'vier', 5: 'Fünfer', 6: 'Sechser'};
 // Was die Seite als Zeichen schreibt, spricht Daniel als Wort.
@@ -34,8 +34,11 @@ export const basis = (kurs, lektion) => tippId(kurs, lektion, 0);
 
 export function auftraege(daten) {
   const out = [];
-  daten.forEach((j, k) => Object.entries(j).forEach(([l, arr]) => arr.forEach((t, i) =>
-    out.push({id: tippId(k, Number(l), i), basis: basis(k, Number(l)), text: sprechTipp(t.text)}))));
+  // Stücke tragen Namen statt Nummern: dort zählt die Reihenfolge in der Datei.
+  daten.forEach((j, k) => Object.entries(j).forEach(([l, arr], pos) => arr.forEach((t, i) => {
+    const nr = /^\d+$/.test(l) ? Number(l) : pos;
+    out.push({id: tippId(k, nr, i), basis: basis(k, nr), text: sprechTipp(t.text)});
+  })));
   return out;
 }
 

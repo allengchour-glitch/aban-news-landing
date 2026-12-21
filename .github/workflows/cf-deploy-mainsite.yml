@@ -107,6 +107,18 @@ jobs:
             echo "Kein GitHub-Secret ANTHROPIC_API_KEY — KI-Tools bleiben im 503-Fallback."
           fi
 
+      - name: ElevenLabs-Schlüssel ins Pages-Projekt schreiben (Daniels Stimme in Frag Daniel)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.einrichten == true }}
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -n "$ELEVENLABS_API_KEY" ]; then
+            printf '%s' "$ELEVENLABS_API_KEY" | npx --yes wrangler@3.114.17 pages secret put ELEVENLABS_API_KEY --project-name="${{ env.PROJECT }}"
+            echo "ELEVENLABS_API_KEY ins Pages-Projekt geschrieben (Wert nie ausgegeben)."
+          else
+            echo "Kein GitHub-Secret ELEVENLABS_API_KEY — Frag Daniel spricht mit der Browserstimme."
+          fi
+
       - name: Etsy-Schlüssel ins Pages-Projekt schreiben (für /api/etsy-auth, falls gesetzt)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.einrichten == true }}
         env:

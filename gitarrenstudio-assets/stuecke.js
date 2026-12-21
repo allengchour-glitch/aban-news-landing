@@ -83,9 +83,30 @@ window.Stuecke = (() => {
       '<button data-stueck="' + s.id + '"><span><strong>' + s.titel + '</strong><small>' + s.art + ' · ' + s.bpm + ' BPM · ' +
       Math.max(1, Math.round(dauer(s, s.bpm) / 10) * 10) + ' s</small></span><svg><use href="#next"/></svg></button>').join('');
   }
+  let tipps = null;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  function tippsLaden() {
+    if (!tipps) tipps = fetch('gitarrenstudio-assets/tipps-stuecke.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    return tipps;
+  }
+  async function tippsZeigen() {
+    const box = $('stueckTipps'), id = stueck?.id, j = await tippsLaden(), t = j[id];
+    if (!box || stueck?.id !== id) return;
+    box.hidden = !t?.length;
+    if (t?.length) box.querySelector('ol').innerHTML = t.map((x, i) => '<li data-art="' + esc(x.art) + '"><em>' + esc(x.art) + '</em> ' + esc(x.text) +
+      ' <button class="text tippHoeren" data-stueck-tipp="' + i + '" aria-label="Tipp anhören">Hören</button></li>').join('');
+  }
+  // Nach dem Zuhören: ein Tipp, der zum Fehler passt.
+  async function tippFuer(stimme) {
+    const t = (await tippsLaden())[stueck?.id];
+    if (!t?.length) return '';
+    const art = {36: 'Mut', 37: 'Hören', 38: 'Tempo', 39: 'Tempo', 40: 'Häufiger Fehler'}[stimme] || 'Übe-Idee';
+    return (t.find(x => x.art === art) || t[0]).text;
+  }
   function zeigen() {
     $('stueckListe').hidden = !!stueck; $('stueckSpieler').hidden = !stueck;
     if (!stueck) return;
+    tippsZeigen();
     $('stueckTitel').textContent = stueck.titel;
     $('stueckArt').textContent = stueck.art;
     $('stueckHinweis').textContent = stueck.hinweis;
@@ -114,6 +135,11 @@ window.Stuecke = (() => {
       onGrade: ({result}) => {
         const u = urteil(result, tempo, f);
         try { if (u.stimme && window.Sound) Sound.voice(u.stimme).catch(() => {}); } catch (_) {}
+        tippFuer(u.stimme).then(t => {
+          if (!t) return;
+          const p = document.createElement('p'); p.className = 'tippVersuch'; p.innerHTML = '<b>Tipp vom Lehrer</b> ' + esc(t);
+          $('stueckMessung').append(p);
+        });
         return {message: u.message, nextBpm: u.nextBpm};
       }});
   }
@@ -148,6 +174,15 @@ window.Stuecke = (() => {
   function oeffnen(id) { $('library')?.open && $('library').close(); $('stuecke').showModal(); if (id) waehlen(id); }
   function init() {
     const dlg = $('stuecke'); if (!dlg) return;
+    dlg.addEventListener('click', async e => {
+      const b = e.target.closest('[data-stueck-tipp]'); if (!b) return;
+      const i = Number(b.dataset.stueckTipp), t = (await tippsLaden())[stueck?.id]?.[i];
+      if (!t) return;
+      // Daniels Aufnahme (Paket t14000 + Stück·10), sonst die Browserstimme.
+      const basis = 14000 + STUECKE.indexOf(stueck) * 10, ui = window.TippsUI;
+      if (ui && await ui.paket(basis) && ui.spielen(basis + i)) return;
+      window.FragDaniel?.vorlesen(t.text, true);
+    });
     liste(); zeigen();
     $('stueckListe').onclick = e => { const b = e.target.closest('[data-stueck]'); if (b) waehlen(b.dataset.stueck); };
     $('stueckZurueck').onclick = () => waehlen(null);
