@@ -1,0 +1,416 @@
+[
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "99944839",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "99977607",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00010375",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00043143",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00075911",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00108679",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00141447",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00174215",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00206983",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00272519",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00305287",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.875
+  ]
+ },
+ {
+  "handle": "tassen-fur-heissen-tee-619300",
+  "media": "00370823",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.855
+  ]
+ },
+ {
+  "handle": "multifunktionales-make-up-kit-870080",
+  "media": "78992513",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "kor": [
+   {
+    "box": [
+     580,
+     0,
+     800,
+     175
+    ],
+    "farbe_aus": [
+     580,
+     0,
+     800,
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "multifunktionales-make-up-kit-870080",
+  "media": "79025281",
+  "methode": "tausch",
+  "ersatz": "79058049"
+ },
+ {
+  "handle": "pilates-stange-mit-widerstandsbandern-dd3223",
+  "media": "06438535",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "kor": [
+   {
+    "box": [
+     0,
+     15,
+     800,
+     118
+    ],
+    "farbe_aus": [
+     0,
+     0,
+     800,
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "pilates-stange-mit-widerstandsbandern-dd3223",
+  "media": "06504071",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "kor": [
+   {
+    "box": [
+     0,
+     15,
+     800,
+     118
+    ],
+    "farbe_aus": [
+     0,
+     0,
+     800,
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "pilates-stange-mit-widerstandsbandern-dd3223",
+  "media": "06635143",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "kor": [
+   {
+    "box": [
+     0,
+     15,
+     800,
+     118
+    ],
+    "farbe_aus": [
+     0,
+     0,
+     800,
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "led-photon-hautgerat-mit-rf-technik-2826d5",
+  "media": "86495111",
+  "methode": "crop",
+  "box": [
+   0.56,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "handle": "elektrische-gesichtsreinigungsburste-fur-poren-f14262",
+  "media": "69737351",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.86
+  ]
+ },
+ {
+  "handle": "elektrische-gesichtsreinigungsburste-fur-poren-f14262",
+  "media": "69770119",
+  "methode": "crop",
+  "box": [
+   0,
+   0,
+   1,
+   0.86
+  ]
+ },
+ {
+  "handle": "smartes-springseil-mit-bluetooth-und-zahler-605800",
+  "media": "07212935",
+  "methode": "crop",
+  "box": [
+   0,
+   0.12,
+   1,
+   1
+  ],
+  "kor": [
+   {
+    "box": [
+     0,
+     0,
+     262,
+     62
+    ],
+    "farbe_aus": [
+     15,
+     66,
+     240,
+     74
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "smartes-springseil-mit-bluetooth-und-zahler-605800",
+  "media": "07344007",
+  "methode": "crop",
+  "box": [
+   0,
+   0.105,
+   1,
+   0.91
+  ],
+  "kor": [
+   {
+    "box": [
+     50,
+     0,
+     500,
+     135
+    ],
+    "farbe_aus": [
+     50,
+     140,
+     500,
+     160
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "smartes-springseil-mit-bluetooth-und-zahler-605800",
+  "media": "07376775",
+  "methode": "crop",
+  "box": [
+   0,
+   0.118,
+   1,
+   0.9
+  ],
+  "kor": [
+   {
+    "box": [
+     0,
+     0,
+     560,
+     178
+    ],
+    "farbe_aus": [
+     50,
+     182,
+     490,
+     200
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "smartes-springseil-mit-bluetooth-und-zahler-605800",
+  "media": "07409543",
+  "methode": "crop",
+  "box": [
+   0,
+   0.1,
+   1,
+   0.92
+  ],
+  "kor": [
+   {
+    "box": [
+     0,
+     0,
+     460,
+     188
+    ],
+    "farbe_aus": [
+     50,
+     192,
+     410,
+     205
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "smartes-springseil-mit-bluetooth-und-zahler-605800",
+  "media": "07507847",
+  "methode": "crop",
+  "box": [
+   0,
+   0.12,
+   1,
+   1
+  ],
+  "kor": [
+   {
+    "box": [
+     0,
+     0,
+     320,
+     52
+    ],
+    "farbe_aus": [
+     10,
+     56,
+     320,
+     64
+    ]
+   }
+  ]
+ }
+]

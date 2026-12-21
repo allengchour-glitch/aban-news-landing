@@ -1252,3 +1252,6 @@
 15493848564097	keine-linie	panda-tee-set-geschenkbox-619300
 15493848629633	keine-linie	tragbares-ladegerat-fur-smartphones-c1a9c1
 15493848957313	keine-linie	dunkelgraue-cat-eye-nagel-mit-kreuz-herz-muste-608300
+15493856559489	keine-linie	baustein-spielzeugpistole-mit-schussfunktion-630800
+15493858361729	keine-linie	uv-led-gel-nagel-starter-kit-600500
+15493872746881	keine-linie	kinder-buchweizenkissen-aus-baumwolle-605000
