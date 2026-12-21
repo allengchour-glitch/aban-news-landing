@@ -27303,3 +27303,35 @@ gid://shopify/Product/16816087728519	Grösse	gid://shopify/ProductOptionValue/60
 gid://shopify/Product/16816417538439	Abmessung	gid://shopify/ProductOptionValue/60239737356679	Single	Einzeln	2026-12-20T12:47Z
 gid://shopify/Product/16816417538439	Abmessung	gid://shopify/ProductOptionValue/60239737389447	Double	Doppelt	2026-12-20T12:47Z
 gid://shopify/Product/16765480763783	Farbe	gid://shopify/ProductOptionValue/60247315448199	SET1	Set 1	2026-12-21T09:25Z
+gid://shopify/Product/16816960962951	Grösse	gid://shopify/ProductOptionValue/60247275209095	45×45cm pillowcase	45x45 cm Kissenbezug	2026-12-21T09:32Z
+gid://shopify/Product/16816960962951	Grösse	gid://shopify/ProductOptionValue/60247275241863	60×60cm Pillowcase	60x60 cm Kissenbezug	2026-12-21T09:32Z
+gid://shopify/Product/16816960962951	Grösse	gid://shopify/ProductOptionValue/60247275307399	60×60cm Pillow	60x60 cm Kissen	2026-12-21T09:32Z
+gid://shopify/Product/16816960962951	Grösse	gid://shopify/ProductOptionValue/60247275340167	70×70cm pillow	70x70 cm Kissen	2026-12-21T09:32Z
+gid://shopify/Product/16816960962951	Grösse	gid://shopify/ProductOptionValue/60247275372935	70×70cm Pillowcase	70x70 cm Kissenbezug	2026-12-21T09:32Z
+gid://shopify/Product/16816960962951	Grösse	gid://shopify/ProductOptionValue/60247275471239	45x45cm Pillow	45x45 cm Kissen	2026-12-21T09:32Z
+gid://shopify/Product/16817108910471	Grösse	gid://shopify/ProductOptionValue/60247269867911	Size1.0	Gr. 1.0	2026-12-21T09:32Z
+gid://shopify/Product/16817108910471	Grösse	gid://shopify/ProductOptionValue/60247269900679	Size1.5	Gr. 1.5	2026-12-21T09:32Z
+gid://shopify/Product/16817108910471	Grösse	gid://shopify/ProductOptionValue/60247269933447	Size2.0	Gr. 2.0	2026-12-21T09:32Z
+gid://shopify/Product/16817108910471	Grösse	gid://shopify/ProductOptionValue/60247269966215	Size2.5	Gr. 2.5	2026-12-21T09:32Z
+gid://shopify/Product/16817108910471	Grösse	gid://shopify/ProductOptionValue/60247269998983	Size3.0	Gr. 3.0	2026-12-21T09:32Z
+gid://shopify/Product/16817108910471	Grösse	gid://shopify/ProductOptionValue/60247270031751	Size3.5	Gr. 3.5	2026-12-21T09:32Z
+gid://shopify/Product/16817108910471	Grösse	gid://shopify/ProductOptionValue/60247270064519	Size4.0	Gr. 4.0	2026-12-21T09:32Z
+gid://shopify/Product/16817737695623	Ausführung	gid://shopify/ProductOptionValue/60247308730759	Set1	Set 1	2026-12-21T09:32Z
+gid://shopify/Product/16817751228807	Grösse	gid://shopify/ProductOptionValue/60247252631943	2PCS	2 Stück	2026-12-21T09:32Z
+gid://shopify/Product/16817759912327	Farbe	gid://shopify/ProductOptionValue/60247250698631	Creme / Apricot	Creme / Aprikose	2026-12-21T09:32Z
+gid://shopify/Product/16817779343751	Grösse	gid://shopify/ProductOptionValue/60247294509447	14 inch	14 Zoll	2026-12-21T09:32Z
+gid://shopify/Product/16817779343751	Grösse	gid://shopify/ProductOptionValue/60247294542215	13.3 inch	13.3 Zoll	2026-12-21T09:32Z
+gid://shopify/Product/16817779343751	Grösse	gid://shopify/ProductOptionValue/60247294574983	15 inch	15 Zoll	2026-12-21T09:32Z
+gid://shopify/Product/16817805001095	Grösse	gid://shopify/ProductOptionValue/60247289987463	20 Inches	20 Zoll	2026-12-21T09:32Z
+gid://shopify/Product/16817825972615	Farbe	gid://shopify/ProductOptionValue/60247307747719	Grünes Set1	Grünes Set 1	2026-12-21T09:32Z
+gid://shopify/Product/16817825972615	Farbe	gid://shopify/ProductOptionValue/60247307780487	Grünes Set2	Grünes Set 2	2026-12-21T09:32Z
+gid://shopify/Product/16817825972615	Farbe	gid://shopify/ProductOptionValue/60247307813255	Rosa Set2	Rosa Set 2	2026-12-21T09:32Z
+gid://shopify/Product/16818466095495	Modell	gid://shopify/ProductOptionValue/60247231529351	Medium	Mittel	2026-12-21T09:32Z
+gid://shopify/Product/16819311608199	Menge	gid://shopify/ProductOptionValue/60247301226887	143pcs	143 Stück	2026-12-21T09:32Z
+gid://shopify/Product/16819311608199	Menge	gid://shopify/ProductOptionValue/60247301259655	145pcs	145 Stück	2026-12-21T09:32Z
+gid://shopify/Product/16819943965063	Farbe	gid://shopify/ProductOptionValue/60247258956167	Golden	Gold	2026-12-21T09:32Z
+gid://shopify/Product/16819957825927	Grösse	gid://shopify/ProductOptionValue/60247253483911	8 inches	8 Zoll	2026-12-21T09:32Z
+gid://shopify/Product/16819957825927	Grösse	gid://shopify/ProductOptionValue/60247253516679	10inches	10 Zoll	2026-12-21T09:32Z
+gid://shopify/Product/16819959136647	Grösse	gid://shopify/ProductOptionValue/60247252074887	Small	Klein	2026-12-21T09:32Z
+gid://shopify/Product/16819959136647	Grösse	gid://shopify/ProductOptionValue/60247252107655	Medium	Mittel	2026-12-21T09:32Z
+gid://shopify/Product/16819959136647	Grösse	gid://shopify/ProductOptionValue/60247252140423	Large	Gross	2026-12-21T09:32Z

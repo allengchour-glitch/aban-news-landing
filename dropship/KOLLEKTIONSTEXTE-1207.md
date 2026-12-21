@@ -39,3 +39,53 @@ Anlass: Betreiber «push mehr verkäufe» / «weiter» (07.12.2026 ~16:30 UTC). 
 - **Zwischenstand 21.12.** und **Endstand 28.12.**: `python3 automation/kollektionstexte_1207.py --messen` (Sitzungen und Warenkörbe je Gruppe, alle Quellen und ChatGPT, 21 Tage vor gegen 21 Tage nach dem Schreiben) und dazu Google-Impressionen/-Klicks je Gruppe aus der Search Console (Seitenliste: `zuteilung.json`).
 - **Entscheidungsregel (vor der Messung festgelegt):** weitere Kollektionstexte nur, wenn die behandelte Gruppe mindestens das Doppelte der Kontrolle erreicht UND der Unterschied mindestens etwa 15 Sitzungen in den 21 Tagen beträgt. Dann: Kontroll-Kollektionen und weitere besuchte dünne Seiten in Paketen, zuerst die besuchten. Sonst: behandelte Texte bleiben (kein Schaden gemessen), weitere werden NICHT geschrieben, die Kontrolle bleibt unberührt.
 - Ein Schaden (deutlich weniger Sitzungen oder Warenkörbe bei der behandelten Gruppe) löst den Rückweg aus.
+
+## 6. Zwischenmessung 21.12.2026 (~09:30 UTC, nur Stand, keine Entscheidung — die fällt am 28.12.)
+
+**Wache:** `--wache` → `KOLL-TEXTE-1207: 80/80 Abschnitte heil`, Kontrolle unberührt.
+
+**Shop-Sitzungen (`--messen`, Standardfenster = min(Tage seit Start, 21) = 14 Tage: 23.11.–07.12. gegen 07.12.–21.12.; der 07.12. liegt in beiden Fenstern, der 21.12. ist erst angebrochen; echte Besucher, Landeseite Kollektion):**
+
+| Quelle | Gruppe | Sitzungen vor → nach | Δ | Warenkörbe vor → nach |
+|---|---|---:|---:|---:|
+| alle Quellen | behandelt (80) | 9 → 12 | +3 (+33 %) | 0 → 0 |
+| alle Quellen | Kontrolle (86) | 11 → 21 | +10 (+91 %) | 1 → 0 |
+| ChatGPT | behandelt | 8 → 9 | +1 | 0 → 0 |
+| ChatGPT | Kontrolle | 10 → 20 | +10 | 1 → 0 |
+
+Differenz-in-Differenzen Sitzungen (alle Quellen): (+3) − (+10) = **−7** zugunsten der Kontrolle; Verhältnis der Wachstumsfaktoren 1.33 / 1.91 = 0.70. Fast der ganze Zuwachs der Kontrolle kommt aus ChatGPT (+10). Warenkörbe: behandelt 0 → 0, Kontrolle 1 → 0 — zu wenig für jede Aussage.
+
+**Google Search Console (OpenSEO `get_search_console_performance`, Dimension page, Filter `/collections/`, Seiten-Ebene inkl. `/fr/`, ohne Parameter-Varianten; vor = 09.11.–06.12. (28 T), nach = 07.12.–21.12. (15 T, die letzten ~3 Tage unvollständig) → je Tag normiert; Position = nach Impressionen gewichtet):**
+
+| Gruppe | Impr. vor (je Tag) | Impr. nach (je Tag) | Δ je Tag | Klicks vor → nach | Position vor → nach | Seiten mit Impr. vor → nach |
+|---|---:|---:|---:|---:|---:|---:|
+| behandelt | 956 (34.1) | 362 (24.1) | −29 % | 4 → 1 | 54.2 → 46.6 | 29 → 21 |
+| Kontrolle | 328 (11.7) | 116 (7.7) | −34 % | 2 → 0 | 52.0 → 50.5 | 24 → 17 |
+
+Differenz-in-Differenzen Impressionen je Tag: 0.71 / 0.66 = **1.08** (behandelt leicht besser, im Rauschen); Position behandelt +7.6 Plätze besser, Kontrolle +1.5 — der einzige Hinweis in Richtung Wirkung, bei Positionen um 45–55 aber ohne Klickfolge. Klicks 5 → 1 über beide Gruppen: nicht auswertbar.
+
+**Saisoneffekt Dezember:** beide Gruppen verlieren Google-Impressionen gleichzeitig (−29 % / −34 %) — das ist ein gemeinsamer Monatseffekt (vermutlich verschiebt das Weihnachtsgeschäft Suchen auf Geschenk-/Saisonseiten; nicht gemessen), nicht der Text; deshalb zählt nur der Vergleich mit der Kontrolle. Die Shop-Sitzungen sind dagegen ChatGPT-getrieben und auf beiden Seiten einstellig: ein einzelner Besucher mehr oder weniger verschiebt die Prozentwerte stark.
+
+**Schaden-Prüfung (Regel §5, «deutlich weniger Sitzungen UND Warenkörbe als die Kontrolle»):** NICHT erfüllt. Die behandelte Gruppe fällt weder bei Sitzungen (9 → 12, steigt) noch bei Warenkörben (0 → 0); sie wächst nur weniger als die Kontrolle, und das allein über ChatGPT bei Fallzahlen um 10. Kein Rückweg, Texte bleiben, Kontrolle bleibt unberührt.
+
+**Stand für den 28.12.:** Erfolgsschwelle (behandelt ≥ 2× Kontrolle UND ≥ ~15 Sitzungen Unterschied) ist aktuell klar verfehlt (Richtung eher umgekehrt). Endmessung 28.12. mit dem vollen 21-Tage-Fenster; GSC dann mit gleich langen Fenstern (z. B. 16.11.–06.12. gegen 07.12.–27.12.) wiederholen.
+
+### Gegenrechnung (21.12.2026 ~09:45 UTC, unabhängig nachgerechnet, nicht committet)
+
+- **Seitenlisten:** `zuteilung.json` hat 80 behandelte und 86 Kontroll-Handles, Schnittmenge 0. `--messen` und `gsc.py` lesen beide Listen direkt aus der Datei. Treffer werden nur über den Handle gezählt (ShopifyQL mit `(?:/[a-z]{2})?/collections/<handle>`, GSC ohne Parameter-Varianten); ähnliche Handles ausserhalb der Gruppen (z. B. `herren-umhaengetaschen-crossbody`, `toepfe-kochgeschirr-sets-sets`, `regale-wandregale-wand`) wurden zu Recht nicht mitgezählt.
+- **Zeitfenster:** Der Shop-Teil nimmt den Start aus dem Ledger (07.12.). Damit gilt `fenster` = 14: SINCE 2026-11-23 UNTIL 2026-12-07 gegen SINCE 2026-12-07 UNTIL 2026-12-21. Das ist richtig umgesetzt, weicht aber von §5 ab (dort 21 gegen 21 Tage); das volle Fenster gibt es erst am 28.12. Die GSC-Abfrage vor dem Start lief laut Antwort über 2026-11-09 bis 2026-12-06 (482 Zeilen, `hasMore:false`), die danach über 2026-12-07 bis 2026-12-21 (359 Zeilen, `hasMore:false`, heute neu abgefragt).
+- **ShopifyQL selbst abgefragt** (dieselben zwei Fenster, alle Quellen, echte Besucher, Landeseite Kollektion), stichprobenartig je Seite:
+
+| Gruppe | Kollektion | Sitzungen vor → nach |
+|---|---|---:|
+| behandelt | damen-kleider-figurbetont | 2 → 2 |
+| behandelt | campingmoebel-haengematten | 0 → 2 |
+| behandelt | minimalistischer-schmuck | 0 → 2 |
+| Kontrolle | herren-umhaengetaschen | 0 → **6** |
+| Kontrolle | kerzen-seifenformen | 2 → 1 |
+| Kontrolle | lenkradbezuege | 1 → 2 |
+
+  Danach wurde über alle Seiten summiert: behandelt 9 → 12 (Warenkörbe 0 → 0), Kontrolle 11 → 21 (Warenkörbe 1 → 0, der eine Korb vorher war `garn-wolle-nadeln`). Das deckt sich mit dem Messer.
+- **GSC für dieselben Seiten** (Impressionen vor → nach, Position): herren-winterschuhe 159 → 78 (56.5 → 45.5), herren-aktentaschen 134 → 74 (56.6 → 60.9), herren-hosen-cargo 160 → 47 (47.2 → 35.7), haustier-katzen 49 → 24 (61.1 → 62.8), teller-schalen-geschirrsets 12 → 14 (52.7 → 44.0), damen-hausschuhe 25 → 11 (53.5 → 53.0). Die Werte nach dem Start hatte `gsc.py` von Hand übertragen; sie stimmen mit der neuen Abfrage überein. Es fehlt keine Gruppen-Seite. Die Gruppensummen 956/362 und 328/116 lassen sich mit `gsc.py` wiederholen.
+- **Ergänzung zur Deutung:** 6 der 10 zusätzlichen Kontroll-Sitzungen kommen von einer einzigen Seite (`herren-umhaengetaschen`, 0 → 6). Ohne diese Seite steht die Kontrolle bei 11 → 15 (+4) und die behandelte Gruppe bei 9 → 12 (+3), also praktisch gleich. Die «−7» erklärt damit ein einzelner Ausreisser und kein Muster. Der Nenner 15 Tage für GSC unterschätzt beide Gruppen gleich (die letzten ~3 Tage sind unvollständig); auf das Verhältnis 1.08 wirkt das kaum.
+- **Urteil:** Kein Schaden (bestätigt). Die Sitzungen der behandelten Gruppe steigen, Warenkörbe gibt es weder vorher noch nachher, und bei Google entwickelt sie sich gleich wie die Kontrolle oder etwas besser. Es gibt keinen Rückweg und keine Entscheidung zum Ausrollen. Die Erfolgsschwelle vom 28.12. ist weiterhin klar verfehlt.

@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 09:27 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 09:32 UTC — **vollständig**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **63'005**
-- Optionen mit englischen Werten (Kandidaten): 1'861
-- Optionen übersetzt: **1** · Werte übersetzt: **1**
-- Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 5'592
+- Produkte gesehen: **67'368**
+- Optionen mit englischen Werten (Kandidaten): 1'954
+- Optionen übersetzt: **14** · Werte übersetzt: **33**
+- Optionen nur codebereinigt: 5
+- Werte mit unbekanntem Wort (unverändert): 5'754
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 62
-- übersprungen «kollision-nach-uebersetzung»: 27
+- übersprungen «kleidungsstueck-im-wert»: 64
+- übersprungen «kollision-nach-uebersetzung»: 28
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -81,6 +81,7 @@
 - `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Schwarz Color → Schwarz
 - `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
 - `16778001973639` [Farbe] stiefelette-aus-kunstleder-mit-reissverschluss-782464: Dark coffee → Dunkelbraun
+- `16801252376967` [Grösse] laptoptasche-aus-pu-leder-11-15-zoll-e968a0: 11 and 12 inch → 11 und 12 Zoll; 13 inch → 13 Zoll; 13inch → 13 Zoll; 15inch → 15 Zoll; 15 inch → 15 Zoll
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -164,5 +165,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 138, `inner` 99, `light` 95, `high` 93, `french` 84, `core` 83, `size` 81, `elegant` 79, `one` 69, `opp` 66, `powder` 65, `color` 63, `of` 63, `cherry` 58, `×` 56, `four` 51, `carbon` 49, `⟨satzbau:nomen-vor-farbe⟩` 48, `⟨satzbau:nomen-nomen⟩` 47, `lotus` 47, `code` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `dark` 44, `bear` 44, `shell` 43, `chain` 40, `avocado` 40, `star` 40, `basic` 38, `to` 36, `full` 35, `yards` 35, `⟨satzbau:material-vor-farbe⟩` 34, `two` 34, `three` 34, `space` 34, `unlocked` 33, `locked` 33, `li` 32, `water` 31, `tc` 31, `end` 31, `old` 31, `sky` 31, `european` 30, `royal` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `diamond` 29, `tea` 28, `bicolor` 28, `about` 28, `blossom` 27, `the` 27, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `inside` 24, `⟨satzbau:praeposition⟩` 24, `you` 24
+`⟨satzbau:adjektiv-vor-nomen⟩` 146, `core` 101, `inner` 99, `light` 95, `high` 94, `french` 84, `size` 81, `elegant` 80, `one` 72, `opp` 66, `powder` 65, `color` 64, `of` 63, `cherry` 58, `×` 56, `four` 51, `lotus` 50, `carbon` 49, `⟨satzbau:nomen-vor-farbe⟩` 48, `⟨satzbau:nomen-nomen⟩` 47, `code` 45, `shell` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `dark` 44, `bear` 44, `avocado` 41, `chain` 40, `star` 40, `basic` 40, `full` 36, `three` 36, `to` 36, `yards` 35, `⟨satzbau:material-vor-farbe⟩` 34, `two` 34, `space` 34, `unlocked` 33, `locked` 33, `li` 32, `water` 31, `tc` 31, `end` 31, `old` 31, `sky` 31, `european` 30, `royal` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `diamond` 29, `tea` 28, `cover` 28, `the` 28, `bicolor` 28, `about` 28, `blossom` 27, `skin` 26, `gel` 26, `stickers` 26, `little` 25, `happy` 25, `inside` 24
 

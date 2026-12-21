@@ -267,6 +267,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+
+## 2026-12-21 · 📊 Kollektionstexte-Versuch Zwischenmessung (kein Schaden, kein Effekt)
+Wache 80/80 heil. Shop 14 T vor/nach: behandelt 9→12 Sitzungen, Kontrolle 11→21 (6 davon eine Kollektion herren-umhaengetaschen; ohne sie 11→15 = gleich). Warenkörbe 0→0 / 1→0. GSC: beide Gruppen −29 %/−34 % Impressionen (Dezember-Saison), DiD 1.08 = Rauschen; Position behandelt 54.2→46.6. Erfolgsschwelle 28.12. klar verfehlt; kein Rückweg, Entscheid am 28.12. Gegenrechnung bestätigt. `dropship/KOLLEKTIONSTEXTE-1207.md` §6.
+
 ## 2026-12-21 · 🖼️ Overlay-Stau: Übergabe-Vermerk ohne Abnehmer (Verbesserungsrunde 08:25)
 google_bild_tausch vermerkte «Promotional overlay»-Fälle seit 10.12. nur als «variantenbild» für google_variantenbild_overlay, das ohne Gemini nicht mehr urteilt → 8 Fälle lagen bis 11 Tage (grösste Blocker-Klasse, 17/36). Gelöst per Sitzungs-Sichtung: 25 Variantenbilder an 6 Produkten (alle READY), Gummiball Hauptbild-Tausch, Sonnenuntergangslampe google-gesperrt-fehlalarm (Masslinien am Artikel). Neue Wache OVERLAY-STAU (`automation/overlay_stau_wache.py`, Tabelle `_overlay_offen_grund.tsv`, Aufseher 6 h + Tagesprüfung): jetzt 17 gemeldet · 7 gelöst · 10 offen mit Grund · 0 liegen. Lehren: ohne Variantenbilder nimmt Google das Hauptbild (nur tausch-m hilft); OCR übersieht grosse Einzelzeichen; Masslinien am Artikel überstehen jeden Zuschnitt. Nachmessung 24.–26.12. Index-Runde 21.12. (10 Adressen Geschenk/Winter) geschrieben; Haken 20.12. nachgemessen 6/6 indexiert. Nebenbefunde offen: Hörverstärker 882496 + Mikrodermabrasion 793600 (Medizin-Regel), Zahnschmuck falsch kategorisiert, 30 Neuimporte ohne Google-Kategorie. Bericht `dropship/MERCHANT-OVERLAY-2112.md`.
 
