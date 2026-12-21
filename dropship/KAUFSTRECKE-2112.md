@@ -109,3 +109,19 @@ Bei Cargo, Damen-Smartwatch und Senioren-Smartwatch lag der Betrag in der eingek
 **Was für einen sauberen CH-Lager-Filter fehlt:** Ein Merchant-Label, z. B. `custom_label_1 = ch-lager` (Shopify-App «Google & YouTube», Metafeld `mm-google-shopping.custom_label_1`) auf den 604 Google-Produkten mit `profil-ch-lager`. Bis Google das Label übernimmt, vergehen 1–2 Tage. Danach ginge ein Baum «custom_label_1 = ch-lager → Gebot, alles andere ausgeschlossen», der die ganze Schweizer Ware mit 1–3 Tagen Lieferung bewirbt. Bis zum 24.12. reicht die Zeit dafür knapp nicht. Geschrieben wurde das Label nicht (Datenänderung an 604 Produkten, nicht beauftragt).
 
 **Betreiber-Schritt:** Den Entwurf in HYPD freigeben oder verwerfen. Freigeben = «ja» im Chat → `approve_change_draft`. Ohne dieses Wort bleibt alles, wie es ist.
+
+## B1 umgesetzt (21.12.2026, LX-KAUFLEISTE-VARIANTE-2112)
+- **Änderung:** `assets/sticky-add-to-cart.js` im Live-Theme `214565814663`, nur `connectedCallback`: Kommt die Seite mit `?variant=<ID>` und ist das die angezeigte Ausführung (`data-current-variant-id`), gilt sie als gewählt (`#lxGewaehlt = true`, dann `#lxLabel()`). Nur bei `data-lx-leiste="an"`, in `try/catch`. Ohne `?variant` bleibt alles wie bisher (erster Tipp springt zur Auswahl). 16 Zeilen, sonst nichts geändert.
+- **Sicherung:** `dropship/kaufstrecke-2112/vor-variante-2112__sticky-add-to-cart.js` und `theme_backup/assets__sticky-add-to-cart.js.vor-kaufleiste-variante-2112` (MD5 `f5f4e682…`, gleich der Sicherung vom Morgen). Neuer Stand: `dropship/kaufstrecke-2112/nach-variante-2112__sticky-add-to-cart.js`.
+- **Prüfung:** `node --check` ok. Vor dem Schreiben Prüfsumme der Live-Datei verglichen (unverändert), geschrieben per `themeFilesUpsert`, zurückgelesen: MD5 `e00efd3d…` = lokal. Das ausgelieferte, minifizierte Asset enthält den neuen Code.
+- **Test (iPhone 13, 390×844, `dropship/kaufstrecke-2112/b1_test_2112.json`):**
+
+| Fall | Leiste zeigt | Erster Tipp | Korb danach |
+|---|---|---|---|
+| Fitness-Tracker `?variant=56052116029825` | In den Warenkorb | legt ein | 1, richtige Variante |
+| Cargo-Hose `?variant=55802471219585` (L) | In den Warenkorb | legt ein | 1, richtige Grösse |
+| Fitness-Tracker ohne `?variant` | Auswählen | springt zur Auswahl | 0 |
+| Cargo-Hose ohne `?variant` | Auswählen | springt zur Auswahl | 0 |
+
+  Nach jedem Test den Korb geleert. Keine JS-Fehler. Die Gegenprobe Cargo-Hose lief erst im 2. Versuch (curl-Route bekam Cloudflare 429).
+- **Rückweg:** Sicherung per `themeFilesUpsert` zurückschreiben oder den Block bis `/LX-KAUFLEISTE-VARIANTE-2112` löschen.

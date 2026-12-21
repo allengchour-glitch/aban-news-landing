@@ -1,0 +1,7 @@
+{"datum":"2026-12-21","geraet":"iPhone 13, 390x844, Chromium","theme":"gid://shopify/OnlineStoreTheme/214565814663","datei":"assets/sticky-add-to-cart.js","md5_vorher":"f5f4e6826286a4da9a68155d4e2d8d8a","md5_nachher":"e00efd3debd6e4e549b5cb75d84eb7e1","ausgeliefertes_asset":"/cdn/shop/t/36/assets/sticky-add-to-cart.js?v=142532763375399475951797836655 (minifiziert, enthaelt lxUrlVariante)",
+"faelle":[
+{"key":"tracker_var","variant":"56052116029825","leiste":"In den Warenkorb","lx_waehlen":"false","erster_tipp_item_count":1,"variante_im_korb":"56052116029825","richtige_variante":true,"korb_nach_leeren":0,"js_fehler":[]},
+{"key":"hose_var","variant":"55802471219585 (L)","leiste":"In den Warenkorb","lx_waehlen":"false","erster_tipp_item_count":1,"variante_im_korb":"55802471219585","richtige_variante":true,"korb_nach_leeren":0,"js_fehler":[]},
+{"key":"tracker_ohne","leiste":"Auswählen","lx_waehlen":"true","erster_tipp_item_count":0,"scroll":[0,1029],"js_fehler":[]},
+{"key":"hose_ohne","leiste":"Auswählen","lx_waehlen":"true","erster_tipp_item_count":0,"scroll":[0,695],"js_fehler":[],"hinweis":"1. Versuch ueber curl-Route: Cloudflare 429; 2. Versuch Browser direkt ueber Proxy"}
+]}

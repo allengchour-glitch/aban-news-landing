@@ -5547,3 +5547,5 @@
 16817780654471	Modell:22+Grösse:4:88	2026-12-21	turvorhang-aus-stoff-971328
 16817644601735	Modell:12+Grösse:4:48	2026-12-21	elastische-kofferhulle-aus-polyester-092864
 16817644470663	Modell:15+Grösse:6:90	2026-12-21	vorhang-mit-3d-druck-2-stuck-623500
+16817636901255	Farbe:6+Grösse:16:96	2026-12-21	sofakissenbezug-aus-chenille-628300
+16817632412039	Farbe:6+Grösse:16:96	2026-12-21	wasserabweisender-sofauberwurf-aus-chenille-628900
