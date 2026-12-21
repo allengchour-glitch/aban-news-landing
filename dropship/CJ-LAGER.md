@@ -1,18 +1,13 @@
-# CJ-Lagerabgleich (2026-12-21 19:11 UTC, SCHARF)
+# CJ-Lagerabgleich (2026-12-21 20:16 UTC, SCHARF)
 
 Werkzeug `automation/cj_lager_abgleich.py` — Regel im Kopf. Bestand 0 → Variante «ausverkauft» (DENY), Bestand zurück → wieder kaufbar. Nichts gelöscht, nichts gedraftet. pid-Ware (CJ-<pid>) seit 14.10. über die Zusatzkonten, Entwürfe mit eigener Sperre werden mitgeprüft (nur Freigabe).
 
-CJ-Ware aktiv: 65709 · pid-Ware: 13243 · in diesem Lauf: 313 SKU + 0 pid
+CJ-Ware aktiv: 65709 · pid-Ware: 13243 · in diesem Lauf: 208 SKU + 0 pid
 
 | Zustand | Anzahl |
 |---|---:|
-| geprüft | 310 |
-| produkte-cj-entfernt | 3 |
-| varianten-ausverkauft | 0 |
-| varianten-unklar | 1 |
+| geprüft | 208 |
+| varianten-unklar | 7 |
 
 ## Beispiele
 
-- Sport-Yoga-Set mit Shorts und Bra — bei CJ aus dem Sortiment: 0 gesperrt
-- Nordische Fransen-Strickdecke · 130 × 170 cm — bei CJ aus dem Sortiment: 0 gesperrt
-- Wasserdichter Hundeoverall — bei CJ aus dem Sortiment: 0 gesperrt
