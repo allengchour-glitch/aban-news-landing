@@ -20,6 +20,12 @@
 
 
 
+## 🚚 Versand-Wache: Fehlalarm bei abgeschlossener Bestellung behoben (21.12.2026 ~16:25 UTC, Keepalive 16:12)
+- **Befund:** Der Aufseher rief «⛔ VERSAND STEHT STILL: #1061 EQKPT8613733586YQ seit 202h ohne Scan → JETZT Iris melden». #1061 (Drohne, Rückläufer aus Shanghai) ist aber seit 17.12. von CJ erstattet und in Shopify mit CHF 75.51 ganz erstattet. Die Wache las nur `fulfillment_status:shipped` und kannte weder Erstattung noch Storno.
+- **Änderung:** `automation/versand_stillstand.py`: Abfrage liest `cancelledAt` und `displayFinancialStatus`; `ist_abgeschlossen()` (REFUNDED oder storniert, Teil-Erstattung bleibt offen) und `kandidaten_aus()` als reine Funktionen; `--selbsttest` mit 12 Fällen (je Bedingung einer, in dem nur sie entscheidet). Mutationsprobe an einer Kopie unter anderem Pfad: 8 von 8 erkannt (die erste Fassung liess «Nummern-Prüfung ausgebaut» durch, weil der Fall eine leere Liste statt einer leeren Nummer hatte → Fall ergänzt). Tageslauf: VERSAND-STILLSTAND-TEST, Register-Selbsttest 334 Prüfungen.
+- **Nachher:** echter Lauf schweigt (Exit 0). Lehre: eine Ampel, die «FULFILLED» für «unterwegs» hält, muss wissen, wann eine Bestellung kaufmännisch zu ist.
+- **Nebenbei im selben Keepalive:** 77'584 CJ (+26 seit 12:25, +663 heute), 4 Runner, Aufseher 1. GSC-Schnappschuss erneuert (2'878 Produktseiten, 21.11.–18.12., 3 Antworten). METRICOOL-PLANER «1 Fehler» = YouTube-Short vom 18.12. 07:20 (Tageskontingent «Video Uploads per day» bei YouTube erschöpft, Bild-Reel `bildreel_herren-uhr-automatik-ads1712.mp4`); nicht nachgeholt, weil Bild-Reels nicht mehr auf YouTube gehen, der Eintrag fällt aus dem 3-Tage-Fenster der Wache. CJ-QUEUE ist leer (949 erledigt) → Auffüll-Workflow folgt.
+
 ## 💳 CJ-Zahlungswache 21.12.2026 15:42 UTC: nichts offen, LX1066 ist ganz zu
 - `cj_zahlung_offen.py`: nichts zu bezahlen, Guthaben $290.70; CJ-MAIL nichts fällig (LX1062 am 16.12. gefragt). Trockenlauf der Bestell-Engine: #1068 und #1062 liegen bei CJ, #1059 ist Fortura; keine neue Bestellung. `cj_dispute_wache.py` schweigt.
 - CJ-Mail 07:55 UTC «Refund Approved» zu SD2612162000260652000 (LX1066, Drohne): Erstattung aufs CJ-Guthaben ist durch. Shopify #1066 ist seit 18.12. storniert und mit CHF 65.87 erstattet, #1061 mit CHF 75.51 erstattet. Damit ist der Fall auf beiden Seiten zu, nichts mehr zu tun.

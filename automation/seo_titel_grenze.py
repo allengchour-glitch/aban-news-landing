@@ -19,13 +19,39 @@ Rücklesen = GLEICHHEIT (nicht «beginnt mit»); jede Kappung zählt als Fehler.
   ALLE=1 …                                            # ohne Datumsfilter (alle aktiven, ~200 Seiten)
   python3 automation/seo_titel_grenze.py --test       # Kanarienvögel
 """
-import datetime as dt, os, re, sys, time
+import datetime as dt, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(REPO, "dropship/_seo_titel_grenze.tsv")
 GRENZE = 70
-MARKE = ("LuxeStyle CH", "LuxeStyle")
+# 21.12.2026 (Google-Titel, dropship/GOOGLE-TITEL-2112.md): Ziel ist der SEO-Titel OHNE Shop-Zusatz — Google nimmt ihn als Produkttitel
+# (Richtlinie 6324415 «Don't add … your company's name»), das Theme hängt « – LuxeStyle» im <title> selbst an. ABER: SEO-Titel = Produkttitel
+# speichert Shopify als null, und der Shop-Autopilot (Actions shop-autopilot.yml auf main, LIVE=1) füllt bei den 250 zuletzt geänderten
+# Produkten jeden LEEREN SEO-Titel mit «clip(titel,57) | LuxeStyle» + Werbe-Beschreibung (WELCOME10) — gemessen 21.12. 16:00 UTC: 170 der 250
+# waren Neuimporte von heute. Darum gilt die Regel ohne Zusatz erst, wenn origin/main den reparierten Autopiloten trägt (Marke
+# AUTOPILOT_MARKE in automation/shop_autopilot.mjs, Patch dropship/google-titel-2112/shop_autopilot_main.patch). Bis dahin bleibt der Zusatz
+# und automation/google_titel_2112.py nimmt ihn bei Google-Produkten täglich NACH dem Autopilot-Lauf weg. SEO_MARKE=an|aus erzwingt (Tests).
+AUTOPILOT_MARKE = "LX-SEO-OHNE-MARKE-2112"
+MARKE_ALT = ("LuxeStyle CH", "LuxeStyle")
+
+
+def ohne_marke_frei(env=None, lesen=None):
+    """True = SEO-Titel ohne Shop-Zusatz bauen. Fail-safe: jeder Fehler (kein git, kein origin/main) → False (alter Zusatz)."""
+    env = os.environ if env is None else env
+    if env.get("SEO_MARKE") == "an":
+        return False
+    if env.get("SEO_MARKE") == "aus":
+        return True
+    try:
+        src = lesen() if lesen else subprocess.run(["git", "-C", REPO, "show", "origin/main:automation/shop_autopilot.mjs"],
+                                                   capture_output=True, text=True, timeout=10).stdout
+        return AUTOPILOT_MARKE in (src or "")
+    except Exception:
+        return False
+
+
+MARKE = () if ohne_marke_frei() else MARKE_ALT
 SCHARF = os.environ.get("SCHARF") == "1"
 TAGE = int(os.environ.get("TAGE", "14"))
 POD = re.compile(r"^(pod|printful|selbst-gestalten)$", re.I)
@@ -52,9 +78,9 @@ def kuerzen(s, n=GRENZE):
     return k.strip()
 
 
-def seo_titel(titel):
+def seo_titel(titel, marke=None):
     t = re.sub(r"\s+", " ", titel or "").strip()
-    for m in MARKE:
+    for m in (MARKE if marke is None else marke):
         f = f"{t} | {m}"
         if len(f) <= GRENZE:
             return f
@@ -114,7 +140,24 @@ def kanarienvoegel():
         n = seo_titel(t)
         if len(n) > GRENZE or klasse(t, n) is not None and len(t) <= GRENZE:
             fehler += 1; print(f"❌ seo_titel({t!r}) = {n!r} ({len(n)})")
-    print(f"{fehler} Fehler" if fehler else f"✅ {len(f)} + 4 Kanarienvögel richtig")
+    # 21.12.2026: Regel ohne Zusatz (gilt erst mit repariertem Autopiloten auf main) + Schalter
+    for t, soll in (("Rundes Haustierbett aus Cord", "Rundes Haustierbett aus Cord"),
+                    ("Schuluniform-Set im Anime-Stil: Blazer, Rock, Hemd & Fliege (Cosplay)", "Schuluniform-Set im Anime-Stil: Blazer, Rock, Hemd & Fliege (Cosplay)"),
+                    ("Ergonomisches Kopfkissen aus Memory-Schaum mit Armauflagen (Schmetterlingsform) für Rücken- und Seitenschläfer",
+                     "Ergonomisches Kopfkissen aus Memory-Schaum mit Armauflagen")):
+        if seo_titel(t, marke=()) != soll:
+            fehler += 1; print(f"❌ ohne Zusatz: seo_titel({t!r}) = {seo_titel(t, marke=())!r}, soll {soll!r}")
+    if seo_titel("Rundes Haustierbett aus Cord", marke=MARKE_ALT) != "Rundes Haustierbett aus Cord | LuxeStyle CH":
+        fehler += 1; print("❌ alter Zusatz: Form fehlt")
+    schalter = [({"SEO_MARKE": "an"}, lambda: "// " + AUTOPILOT_MARKE, False), ({"SEO_MARKE": "aus"}, lambda: "", True),
+                ({}, lambda: "x // " + AUTOPILOT_MARKE + " y", True), ({}, lambda: "const title = clip(t,57)+' | LuxeStyle';", False),
+                ({}, lambda: (_ for _ in ()).throw(OSError("kein git")), False)]
+    for env, lesen, soll in schalter:
+        if ohne_marke_frei(env, lesen) != soll:
+            fehler += 1; print(f"❌ Schalter {env} → {ohne_marke_frei(env, lesen)}, soll {soll}")
+    if klasse("Rundes Haustierbett aus Cord", "Rundes Haustierbett aus Cord | LuxeStyle CH") is not None:
+        fehler += 1; print("❌ Titel MIT Zusatz muss weiter als in Ordnung gelten (Bestand)")
+    print(f"{fehler} Fehler" if fehler else f"✅ {len(f)} + 4 + 3 + 1 + {len(schalter)} + 1 Kanarienvögel richtig (MARKE jetzt {MARKE or '()'})")
     return 1 if fehler else 0
 
 

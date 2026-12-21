@@ -87,10 +87,78 @@ def stationen(tok, nummer):
     echte = [r for r in (d.get("routes") or []) if not ETIKETT.search(r.get("remark") or "")]
     return len(echte), (d.get("trackingStatus") or "?"), ""
 
+def ist_abgeschlossen(o):
+    """True, wenn die Bestellung kaufmännisch zu ist: ganz erstattet oder storniert. Dann wartet niemand mehr auf das Paket.
+    ANLASS 21.12.2026: #1061 (Drohne, Rückläufer aus Shanghai) war seit 17.12. von CJ erstattet und in Shopify mit CHF 75.51
+    ganz erstattet (REFUNDED), die Ampel rief aber noch vier Tage lang «⛔ VERSAND STEHT STILL … JETZT Iris melden».
+    Eine TEIL-Erstattung (PARTIALLY_REFUNDED) schliesst die Bestellung NICHT: der Rest der Ware ist noch unterwegs."""
+    return bool(o.get("cancelledAt")) or (o.get("displayFinancialStatus") or "").upper() == "REFUNDED"
+
+
+def kandidaten_aus(orders, now, still_h=None, iris_h=None):
+    """Rein, ohne Netz: [(Bestellnummer, Sendungsnummer, Alter in h, Zeitpunkt «Iris ab»)] aller Sendungen, die älter als
+    still_h sind, eine Nummer tragen und zu einer NICHT abgeschlossenen Bestellung gehören."""
+    still_h = STILL_H if still_h is None else still_h
+    iris_h = IRIS_H if iris_h is None else iris_h
+    kandidaten = []
+    for o in orders:
+        if ist_abgeschlossen(o):
+            continue
+        for f in (o.get("fulfillments") or []):
+            ts = f.get("createdAt")
+            if not ts:
+                continue
+            erstellt = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            alter = (now - erstellt).total_seconds() / 3600
+            if alter < still_h:
+                continue
+            for t in (f.get("trackingInfo") or []):
+                if t.get("number"):
+                    kandidaten.append((o["name"], t["number"], alter, erstellt + dt.timedelta(hours=iris_h)))
+    return kandidaten
+
+
+def selbsttest():
+    """Je Schutzbedingung ein Fall, in dem NUR sie entscheidet (Mutationsprobe von aussen: automation/versand_stillstand.py
+    kopieren, eine Bedingung ausbauen, der Selbsttest muss rot werden)."""
+    now = dt.datetime(2026, 12, 21, 16, 0, tzinfo=dt.timezone.utc)
+    alt = "2026-12-13T06:00:00Z"      # 202 h vor now
+    jung = "2026-12-20T16:00:00Z"     # 24 h vor now
+    def o(name, status="PAID", storno=None, ts=alt, nr="EQKPT1"):
+        return {"name": name, "displayFinancialStatus": status, "cancelledAt": storno,
+                "fulfillments": [{"createdAt": ts, "trackingInfo": ([{"number": nr}] if nr else [])}]}
+    faelle = [
+        ("Gutfall: bezahlt, alt, mit Nummer → Kandidat", [o("#A")], ["#A"]),
+        ("ganz erstattet (REFUNDED) → kein Kandidat (#1061)", [o("#B", status="REFUNDED")], []),
+        ("Schreibweise refunded klein → kein Kandidat", [o("#B2", status="refunded")], []),
+        ("storniert → kein Kandidat", [o("#C", storno="2026-12-18T05:16:41Z")], []),
+        ("TEIL-erstattet bleibt Kandidat", [o("#D", status="PARTIALLY_REFUNDED")], ["#D"]),
+        ("jünger als STILL_H → kein Kandidat", [o("#E", ts=jung)], []),
+        ("ohne Sendungsnummer → kein Kandidat", [o("#F", nr=None)], []),
+        ("Fulfillment ohne Datum → kein Kandidat", [o("#G", ts=None)], []),
+        ("Sendungseintrag mit leerer Nummer → kein Kandidat", [{"name": "#G2", "displayFinancialStatus": "PAID", "cancelledAt": None,
+            "fulfillments": [{"createdAt": alt, "trackingInfo": [{"number": None}, {"number": ""}]}]}], []),
+        ("Status fehlt ganz (alte Antwort) → Kandidat, nicht verschluckt", [{"name": "#H", "fulfillments": [{"createdAt": alt, "trackingInfo": [{"number": "X"}]}]}], ["#H"]),
+        ("gemischt: nur die offene bleibt", [o("#I", status="REFUNDED"), o("#J")], ["#J"]),
+    ]
+    fehler = 0
+    for name, orders, soll in faelle:
+        ist = [k[0] for k in kandidaten_aus(orders, now, still_h=48, iris_h=120)]
+        ok = ist == soll
+        fehler += not ok
+        print(("  ok     " if ok else "  FEHLER ") + f"{name}: {ist}")
+    k = kandidaten_aus([o("#A")], now, still_h=48, iris_h=120)[0]
+    ok = abs(k[2] - 202.0) < 0.01 and k[3] == dt.datetime(2026, 12, 18, 6, 0, tzinfo=dt.timezone.utc)
+    fehler += not ok
+    print(("  ok     " if ok else "  FEHLER ") + f"Alter 202 h und «Iris ab» = Fulfillment + 120 h: {k[2]:.1f} h, {k[3]:%d.%m. %H:%M}")
+    print("versand_stillstand selbsttest: " + ("ALLES OK" if not fehler else f"{fehler} FEHLER"))
+    return 0 if not fehler else 1
+
+
 def main():
     seit = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).strftime("%Y-%m-%d")
     q = ('{orders(first:25,query:"fulfillment_status:shipped AND created_at:>' + seit + '",'
-         'sortKey:CREATED_AT,reverse:true){nodes{name '
+         'sortKey:CREATED_AT,reverse:true){nodes{name cancelledAt displayFinancialStatus '
          'fulfillments{createdAt trackingInfo{number}}}}}')
     data, fehler = shop(q)
     if data is None:
@@ -101,19 +169,7 @@ def main():
         print(f"VERSAND: unklar (kein CJ-Token: {e})"); return 0
 
     now = dt.datetime.now(dt.timezone.utc)
-    kandidaten = []
-    for o in data["orders"]["nodes"]:
-        for f in (o.get("fulfillments") or []):
-            ts = f.get("createdAt")
-            if not ts:
-                continue
-            alter = (now - dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))).total_seconds() / 3600
-            if alter < STILL_H:
-                continue
-            for t in (f.get("trackingInfo") or []):
-                if t.get("number"):
-                    kandidaten.append((o["name"], t["number"], alter,
-                                       dt.datetime.fromisoformat(ts.replace("Z", "+00:00")) + dt.timedelta(hours=IRIS_H)))
+    kandidaten = kandidaten_aus(data["orders"]["nodes"], now)
 
     befunde, warten, unklar = [], [], 0
     for name, nr, alter, iris_ab in kandidaten[:MAX_NR]:
@@ -144,4 +200,4 @@ def main():
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(selbsttest() if "--selbsttest" in sys.argv else main())

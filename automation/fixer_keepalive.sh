@@ -308,6 +308,21 @@ while true; do
           SCHARF=1 CAP=30000 timeout 5400 python3 automation/kategorie_fein.py" >> "$KF" 2>&1 9>&- & )
     fi
   fi
+  # GOOGLE-TITEL (21.12.2026, Betreiber «mach mehr verkäufe»; dropship/GOOGLE-TITEL-2112.md): Shop-Zusatz «| LuxeStyle (CH)» aus den
+  # SEO-Titeln der Google-Produkte (= Google-Titel). Stündlicher Versuch, nur mit Freigabe dropship/google-titel-2112/frei.txt (Datei
+  # weg = Stopp). Das Werkzeug schreibt erst nach dem heutigen Shop-Autopilot-Lauf (Actions, gh) und vor 22:00 UTC, höchstens den
+  # Tagesdeckel; Exit 10 = wartet → nächste Stunde, Exit 11 = Freigabe abgelaufen, Exit 0 = für heute fertig (Tagesmarke).
+  GT=/tmp/google_titel_2112.log
+  if [ -f "$REPO/automation/google_titel_2112.py" ] && [ -f "$REPO/dropship/google-titel-2112/frei.txt" ] \
+     && [ ! -f "/tmp/google_titel_2112_fertig_$(date -u +%F)" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$GT" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 3300 ] && ( cd "$REPO" && timeout 60 python3 automation/google_titel_2112.py --selbsttest > /dev/null 2>&1 ); then
+      touch "$GT"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_google_titel_2112.lock; flock -n 9 || exit 0; \
+          SCHARF=1 timeout 3000 python3 automation/google_titel_2112.py; rc=\$?; echo \"\$(date -u +%FT%TZ) Exit \$rc\"; \
+          [ \$rc -eq 0 ] && touch /tmp/google_titel_2112_fertig_\$(date -u +%F); true" >> "$GT" 2>&1 9>&- & )
+    fi
+  fi
   # CJ-LAGER (06.10.2026, Betreiber «cj lagerstatus check und dann unser webseite auch bei alle produkten» + «ja ich will» schneller
   # → Grind 4 → 3 Runner): Bestand je Variante (product/query + features=enable_inventory, 1 Anfrage je Produkt) → Bestand 0 =
   # «ausverkauft» (DENY), zurück = CONTINUE. STÜNDLICH als vierter CJ-Verbraucher am gemeinsamen Takt (statt nur im Fenster):

@@ -127,6 +127,12 @@ PRUEFUNGEN = [
     ("SEO-PREIS-TEST", ["python3", "automation/seo_preis_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("PREIS-BENCHMARK", ["python3", "automation/preis_benchmark.py", "--pruefen"], "exit", "--pruefen"),
     ("PREIS-BENCHMARK-TEST", ["python3", "automation/preis_benchmark.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Google-Titel T1 (dropship/GOOGLE-TITEL-2112.md): Shop-Zusatz «| LuxeStyle (CH)» im SEO-Titel = Google-Titel. Liest nur (Bulk-Export ≤ 6 h aus
+    # dem Cache): Zusatz im Google-Kanal je Klasse (offen/Kontrollgruppe/Ruhefrist/gesperrt/Impressionen/POD), Rückfall (Ledger-Produkte nach > 24 h wieder mit
+    # Zusatz → ⚠️), nach Abschluss der Wellen auch Neuware > 48 h unbearbeitet (> 50 → ⚠️), Varianten mit Code/EN als Kennzahl (T2). Selbsttest + Mutationsprobe.
+    ("GOOGLE-TITEL", ["python3", "automation/google_titel_2112.py", "--pruefen"], "zeile", "--pruefen"),
+    ("GOOGLE-TITEL-TEST", ["python3", "automation/google_titel_2112.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("GOOGLE-TITEL-MUTATION", ["python3", "automation/google_titel_2112.py", "--mutation"], "exit", "--mutation"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),
@@ -179,6 +185,10 @@ PRUEFUNGEN = [
     # Shopping-Auswahl und bekam 9 bezahlte Klicks, obwohl der Betreiber CH-Lager-Ware nicht beworben haben will. Regel CH_LAGER_TAGS in tools/ads_kandidaten.py
     # (eigener Grund «ch_lager_nicht_bewerben»); der Selbsttest hat je Tag einen Fall, in dem NUR die Regel entscheidet, und lief am 21.12. gegen 4 Mutanten rot.
     ("ADS-KANDIDATEN-TEST", ["python3", "tools/ads_kandidaten.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Versand-Stillstand ohne Fehlalarm bei abgeschlossenen Bestellungen: #1061 (von CJ erstattet, in Shopify ganz erstattet) rief vier Tage lang
+    # «⛔ VERSAND STEHT STILL … JETZT Iris melden». Regel ist_abgeschlossen() in automation/versand_stillstand.py (REFUNDED oder storniert; Teil-Erstattung bleibt offen),
+    # Kandidatenwahl als reine Funktion; der Selbsttest hat je Bedingung einen Fall und lief am 21.12. gegen 8 Mutanten rot.
+    ("VERSAND-STILLSTAND-TEST", ["python3", "automation/versand_stillstand.py", "--selbsttest"], "exit", "--selbsttest"),
     # 17.12.2026 Uhr oder Uhrenarmband (dropship/UHREN-ARMBAND-1712.md): Uhren hiessen «Wasserdichtes Herrenarmband», Uhrenarmbänder «Silikon-Armband» mit Tag uhren.
     # Regel data/uhren_titel_regel.json = lib/uhren_titel.mjs (Importer: fallenSicher + cj_category_fill). Wache liest nur: ⚠️ bei Uhrenarmband/-zubehör unter Tag uhren
     # oder Produkt der Uhren-Familie ohne Uhr-Wort (Tracker und bekannte Ausnahmen aus dropship/uhren-armband-1712/plan.json «offen» erlaubt), fail-closed.
@@ -244,6 +254,7 @@ UMGEBUNG = {"WEARABLE-BILDER": {"HEIL_KANDIDATEN": "wearable"},
             "UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}   # nur dieser Lauf schreibt die Tageszeile des Uhren-Verlaufs; ein Handaufruf von --fortschritt schreibt nichts
 ZEIT = 300  # Sekunden je Prüfung
 ZEIT_JE = {"WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu mehrere Bilder
+           "GOOGLE-TITEL": 900,     # ohne frischen Cache ein Bulk-Export der ~25'000 Google-Produkte (gemessen 21.12.: ~70 s, bei Stau länger)
            "POD-KAUFLEISTE": 600}   # 5 Seiten im 10-s-Takt ≈ 1 min; das Werkzeug hat ein eigenes Zeitbudget von 420 s und eine Wache bei 540 s, diese Grenze kommt danach
 WARN = "\u26a0\ufe0f"  # «⚠️» MIT Variationsselektor U+FE0F — so beginnen die Zeilen, die der Aufseher druckt (Selbsttest prüft die Bytes)
 SCHALTER_RAUS = ("SCHARF", "LIVE", "DRY", "CAP", "FIX")  # + alles mit Präfix HEIL_ (FIX 17.12.: powerbank_ch_wache/akku_einzeln_wache schreiben mit FIX=1)

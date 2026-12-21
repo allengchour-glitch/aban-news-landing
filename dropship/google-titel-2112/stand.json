@@ -1,0 +1,15 @@
+{
+ "datum": "2026-12-21",
+ "geschrieben": 20,
+ "tage": [
+  "2026-12-21"
+ ],
+ "letzter_lauf": {
+  "zeit": "2026-12-21T16:15:28Z",
+  "ok": 20,
+  "fehler": 0,
+  "uebersprungen": {},
+  "probe": 20
+ },
+ "offen_nach_lauf": 20695
+}

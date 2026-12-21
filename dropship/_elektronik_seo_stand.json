@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-20T16:17Z",
+ "zeit": "2026-12-21T16:19Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -78,19 +78,19 @@
   {
    "handle": "pc-komponenten",
    "woerter": 36,
-   "produkte": 562,
+   "produkte": 564,
    "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 481,
+   "produkte": 483,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
    "handle": "sub-aroma-diffuser",
    "woerter": 52,
-   "produkte": 316,
+   "produkte": 320,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
@@ -102,7 +102,7 @@
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 197,
+   "produkte": 200,
    "pfad": "Elektronik > PC & Computer"
   },
   {
@@ -172,6 +172,12 @@
    "pfad": "Elektronik > Handy & Laden > Handyhalter & Ständer"
   },
   {
+   "handle": "kalender-planer",
+   "woerter": 10,
+   "produkte": 50,
+   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
+  },
+  {
    "handle": "bueroelektronik",
    "woerter": 13,
    "produkte": 49,
@@ -200,12 +206,6 @@
    "woerter": 11,
    "produkte": 44,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren"
-  },
-  {
-   "handle": "kalender-planer",
-   "woerter": 10,
-   "produkte": 43,
-   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
   },
   {
    "handle": "wecker-radiowecker",

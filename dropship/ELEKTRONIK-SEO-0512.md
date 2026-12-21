@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-20T16:17Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-21T16:19Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -76,11 +76,11 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 562 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
-| 481 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 316 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
+| 564 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
+| 483 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 320 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
 | 272 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
-| 197 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
+| 200 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
@@ -92,12 +92,12 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 62 | 18 | `laptop-taschen-huellen` | Elektronik > PC & Computer > Laptop-Taschen & Hüllen |
 | 60 | 26 | `kabel-adapter` | Elektronik > Kabel & Adapter |
 | 60 | 18 | `handyhalter-staender` | Elektronik > Handy & Laden > Handyhalter & Ständer |
+| 50 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
 | 49 | 13 | `bueroelektronik` | Elektronik > Büro & Drucker > Büroelektronik |
 | 49 | 11 | `schreibwaren-stifte` | Elektronik > Büro & Drucker > Schreibwaren & Stifte |
 | 48 | 11 | `schaedlingsabwehr-insektenschutz` | Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen |
 | 44 | 15 | `audio-zubehoer-adapter` | Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter |
 | 44 | 11 | `wanduhren-tischuhren` | Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren |
-| 43 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
 | 42 | 12 | `wecker-radiowecker` | Elektronik > Smart Home & smarte Gadgets > Wecker |
 | 41 | 14 | `kuechengeraete-weitere` | Küche > Küchengeräte > Weitere Küchengeräte |
 | 37 | 12 | `festplattengehaeuse-docks` | Elektronik > PC & Computer > Festplattengehäuse & Docks |
