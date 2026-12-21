@@ -90,8 +90,29 @@ window.Handbild=(()=>{
     for(let i=index;i<items.length&&items[i].t-time<.54;i++){
       if(items[i].blick)fokus=Math.max(fokus,items[i].blick*ease((time+.54-items[i].t)/.31));
     }
-    return {fokus,before:before&&before.c,after:after&&after.c,since:before?time-before.t:10,
+    return {index,fokus,before:before&&before.c,after:after&&after.c,since:before?time-before.t:10,
       until:after?after.t-time:10,from,to,mix};
+  }
+  // Vom aktuellen Zeitpunkt aus rückwärts lesen. Dadurch bleibt das
+  // Ausschwingen auch beim Zurückspulen und bei einem Kamerawechsel gleich.
+  function saiten(items,hit){
+    for(let j=hit.index-1;j>=0;j--){
+      const {c,t}=items[j];
+      const seit=hit.since+items[hit.index-1].t-t;
+      if(seit>.66||c==='K')break;
+      if(c==='S'||c==='X')return [{nr:6,bund:0,alter:seit,stumm:true}];
+      if(c[0]==='p'||c[0]==='h')return [{nr:c[0]==='p'?1:2,bund:Number(c[1]),alter:seit}];
+      if(!chord(c))continue;
+      const tab=Sound.tab?.[c]?.trimEnd();
+      if(!tab)break;
+      const griffe=[];
+      for(let i=tab.length;i>0;i--){
+        const alter=seit-(tab.length-i)*.015;
+        if(alter>=-1e-7)griffe.push({nr:i,bund:Number(tab[i-1]),alter:Math.max(0,alter)});
+      }
+      return griffe;
+    }
+    return null;
   }
   function data(pattern,dt,reps){
     const items=[];
@@ -365,6 +386,7 @@ window.Handbild=(()=>{
         motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
+        klang:!talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit):null,
         ziel,vorgriff,anweisung,playing:!!line,detail:speech?null:detail,
         impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
         since:vormachen?zeigen.since:hit.since});
@@ -406,13 +428,13 @@ window.Handbild=(()=>{
   // Die Lupe verwendet dieselben Handdaten und denselben WebGL-Kontext.
   // Der Regler legt direkt den Zeitpunkt auf der originalen Gelenkbahn fest.
   const soloRest=k=>SAITE[k]?SAITE[k].pose[0]+'0':'R';
-  function inspect(symbol,offset,project,failed,folge=false,griff=null,links=false){
+  function inspect(symbol,offset,project,failed,folge=false,griff=null,links=false,zoomziel=null){
     const first=!detail;
     if(first||detail.symbol!==symbol){
       const prior=first?view:detail.prior;
       detail={symbol,prior,items:data(symbol,1,1),speed:1,project,failed,offset};
     }
-    detail.offset=offset;detail.folge=folge;
+    detail.offset=offset;detail.folge=folge;detail.zoomziel=zoomziel;
     detail.griff=griff||griffAn(symbol,0);
     if(first)show(links||SAITE[symbol]?'links':'rechts');
     else paint();
