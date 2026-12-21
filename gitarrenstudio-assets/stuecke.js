@@ -246,6 +246,40 @@ window.Stuecke = (() => {
       }});
   }
 
+  // Eine Leinwand für den Kurs und alle Stücke. Während des Kamerawechsels
+  // bleibt dieselbe Audiouhr massgeblich, auch mitten in einer Schleife.
+  let buehne = null, plan = null;
+  function ausblenden(fehler = false) {
+    if (buehne) {
+      $('nah').removeEventListener('webglcontextlost',ausfall);
+      buehne.release();
+      buehne = null;
+    }
+    $('st3D').setAttribute('aria-pressed', 'false');
+    $('stStudio').hidden = true;
+    $('stOhneBild').hidden = !fehler;
+  }
+  function ausfall() { ausblenden(true); }
+  function haltung() {
+    const muster = plan?.muster || aktuell().muster;
+    Handbild.reset(muster,bpm,schritte(stueck),true);
+    if (plan) Handbild.run(muster,bpm,plan.uhr,plan.runden);
+    else Handbild.wake();
+  }
+  function kamera(blick) {
+    if (!window.Handbild || !window.Nah || !window.Links || !window.Rechts) return ausfall();
+    const neu = !buehne;
+    $('stStudio').hidden = false;
+    $('stOhneBild').hidden = true;
+    if (neu) {
+      buehne = Handbild.dock($('stBild'));
+      $('nah').addEventListener('webglcontextlost',ausfall);
+    }
+    if (!buehne.camera(blick)) return ausfall();
+    $('st3D').setAttribute('aria-pressed','true');
+    for (const b of $('stWinkel').children) b.setAttribute('aria-pressed',b.dataset.blick === blick);
+    if (neu) haltung();
+  }
   function knopf() {
     $('stueckPlay').setAttribute('aria-label', spielt ? 'Stoppen' : 'Abspielen');
     $('stueckPlay').querySelector('use').setAttribute('href', spielt ? '#stop' : '#play');
@@ -269,10 +303,14 @@ window.Stuecke = (() => {
       nr > 1 ? 'Weiter ab Takt ' + nr + ' von ' + takte.length : 'Vier Schläge zum Einzählen · ' + takte.length + ' Takte';
     knopf();
     blatt();
-    if (hoer) hoeren();
+    $('st3D').hidden = hoer;
+    if (hoer) { ausblenden(); hoeren(); }
+    else if (buehne) haltung();
   }
   function stopp() {
     ++lauf;
+    plan = null;
+    if (buehne) Handbild.stop(true);
     spielt = false;
     window.Sound?.stop();
     window.Beatcheck?.close();
@@ -318,6 +356,12 @@ window.Stuecke = (() => {
       await Sound.start({pattern, bpm, steps, rounds:loop ? Infinity : 1, countIn:true,
         metronome:art === 'klick' || $('stueckKlick').checked,
         backing:!vor && art !== 'klick' && !!stueck.begleitung && $('stueckBand').checked,
+        onReady:uhr => {
+          if (token !== lauf) return;
+          // Beim reinen Klick bleibt die Vorlage sichtbar, in Antworttakten kein Anschlag.
+          plan = {muster:art === 'klick' ? noten : pattern, uhr, runden:loop ? Infinity : 1};
+          if (buehne) haltung();
+        },
         onStep:i => {
           if (token !== lauf) return;
           if (i < 0) { status.textContent = 'Einzählen · ' + (i+5) + ' / 4'; return; }
@@ -335,6 +379,8 @@ window.Stuecke = (() => {
         },
         onDone:() => {
           if (token !== lauf) return;
+          plan = null;
+          if (buehne) Handbild.stop(true);
           spielt = false; nr = 1;
           merken(); anzeigen();
           status.textContent = 'Bis zum Schluss gespielt · Noch einmal ab Takt 1';
@@ -346,7 +392,7 @@ window.Stuecke = (() => {
     }
   }
   function waehlen(id, ab) {
-    merken(); stopp();
+    merken(); stopp(); ausblenden();
     stueck = STUECKE.find(s => s.id === id) || null;
     $('stuecke').scrollTop = 0;
     $('stueckListe').hidden = !!stueck;
@@ -422,6 +468,8 @@ window.Stuecke = (() => {
     $('stLangsam').onclick = () => aendern(() => { bpm = bpm === stueck.bpm/2 ? stueck.bpm : stueck.bpm/2; });
     $('stLoop').onclick = () => aendern(() => { einzeln = !einzeln; });
     $('stueckPlay').onclick = spielen;
+    $('st3D').onclick = () => buehne ? ausblenden() : kamera('lehrer');
+    for (const b of $('stWinkel').children) b.onclick = () => kamera(b.dataset.blick);
     $('stueckModus').onclick = e => {
       const b = e.target.closest('[data-modus]');
       if (b && b.dataset.modus !== modus) aendern(() => { modus = b.dataset.modus; },false);
@@ -444,7 +492,9 @@ window.Stuecke = (() => {
       const token = lauf;
       licht = b; licht.classList.add('stJetzt');
       $('stueckStatus').textContent = b.getAttribute('aria-label');
-      Sound.pad(b.dataset.key).catch(() => {
+      Sound.pad(b.dataset.key,at => {
+        if (buehne && token === lauf) Handbild.einzelanschlag(b.dataset.key,at,bpm);
+      }).catch(() => {
         if (token === lauf) $('stueckStatus').textContent = 'Bitte den Ton erneut antippen.';
       });
     };
@@ -462,10 +512,10 @@ window.Stuecke = (() => {
     dlg.querySelector('.dismiss').onclick = () => dlg.close();
     dlg.addEventListener('close', () => {
       if (dlg.open) return;
-      merken(); stopp(); stueck = null;
+      merken(); stopp(); ausblenden(); stueck = null;
       const url = new URL(location.href);
       if (url.searchParams.has('stueck')) {
-        url.searchParams.delete('stueck'); url.searchParams.delete('takt');
+        url.searchParams.delete('stueck'); url.searchParams.delete('takt'); url.searchParams.delete('kamera');
         history.replaceState(history.state,'',url);
       }
     });
@@ -474,6 +524,10 @@ window.Stuecke = (() => {
     const params = new URL(location.href).searchParams;
     const id = params.get('stueck');
     if (id === 'profi' || STUECKE.some(s => s.id === id)) oeffnen(id,Number(params.get('takt')));
+    const blick = params.get('kamera');
+    if (stueck && ['lehrer','links','rechts'].includes(blick)) {
+      requestAnimationFrame(() => { if (dlg.open && stueck?.id === id && modus !== 'hoer' && !buehne) kamera(blick); });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init); else init();
   return Object.freeze({ablauf, dauer, vormachen, urteil, spalte, spur, zaehlzeit, oeffnen});

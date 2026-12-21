@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
 <link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
-<link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=2">
 <link rel="stylesheet" href="gitarrenstudio-assets/vollbild.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/livebild.css?v=1">
 </head>
@@ -393,6 +393,16 @@
       <button id="stVor" aria-label="Voriger Takt"><svg><use href="#next"/></svg></button>
       <select id="stTakt" aria-label="Zum Takt springen"></select>
       <button id="stNach" aria-label="Nächster Takt"><svg><use href="#next"/></svg></button>
+      <button id="st3D" type="button" aria-label="3D-Lehrer" title="3D-Lehrer" aria-pressed="false" aria-controls="stStudio"><svg><use href="#three"/></svg>3D</button>
+    </div>
+    <p id="stOhneBild" role="status" hidden>3D ist hier nicht verfügbar. Mit Ton und Tabs kannst du weiterspielen.</p>
+    <div id="stStudio" hidden>
+      <div id="stBild"></div>
+      <div id="stWinkel" role="group" aria-label="Kamera">
+        <button type="button" data-blick="lehrer">Lehrer</button>
+        <button type="button" data-blick="rechts">Schlaghand</button>
+        <button type="button" data-blick="links">Griffhand</button>
+      </div>
     </div>
     <div id="stTab" aria-label="Tabulatur"></div>
     <div class="stueckTrack"><i id="stueckFill"></i></div>
@@ -493,14 +503,14 @@
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
 <script src="gitarrenstudio-assets/unterricht.js?v=15"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=17"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=18"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=7"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=8"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=2"></script>
 <script src="gitarrenstudio-assets/profistuecke.js?v=1"></script>
 <script src="gitarrenstudio-assets/stueckstimme.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/stuecke.js?v=5"></script>
+<script src="gitarrenstudio-assets/stuecke.js?v=6"></script>
 <script src="gitarrenstudio-assets/ue5.js?v=3"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=3"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=3"></script>
@@ -516,9 +526,9 @@
 <script src="gitarrenstudio-assets/notenstimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/links.js?v=7" defer></script>
-<script src="gitarrenstudio-assets/rechts.js?v=8" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=13" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=8" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=9" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=14" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
 </body>

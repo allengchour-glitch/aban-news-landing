@@ -1127,8 +1127,13 @@ function create(canvas){
      const compact=reduced&&upload(gl.ELEMENT_ARRAY_BUFFER,reduced,false);
      gl.bindVertexArray(null);
      const normal=p?null:new Float32Array(attr.length*3/4);
+     let handnetz;
      return {
        update(x){
+         // Nur die Hand liefert unveränderliche Posen. Arm und Gesicht
+         // schreiben neue Koordinaten in ihre bestehenden Puffer.
+         if(haut&&handnetz===x)return;
+         if(haut)handnetz=x;
          normals(x,f,normal);
          gl.bindBuffer(gl.ARRAY_BUFFER,bufs[0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,x);
          gl.bindBuffer(gl.ARRAY_BUFFER,bufs[1]);gl.bufferSubData(gl.ARRAY_BUFFER,0,normal);
@@ -1196,9 +1201,12 @@ function create(canvas){
      }
      if(warmup>0){warmup--;return}
      if(elapsed>3000){slow=fast=0;return}
-     slow=elapsed>(quality===2?92:50)?slow+(elapsed>150?2:1):Math.max(0,slow-.5);
+     // Bei schnellen Läufen zuerst die Auflösung der Schatten und der
+     // Ausgabe senken. Erst bei anhaltend langen Bildern Schatten auslassen.
+     const grenze=quality===0?27:quality===1?35:55;
+     slow=elapsed>grenze?slow+(elapsed>90?2:1):Math.max(0,slow-1);
      fast=elapsed>0&&elapsed<24?fast+1:0;
-     const next=slow>=(quality===2?5:3)?Math.min(3,quality+1):fast>=120?Math.max(0,quality-1):quality;
+     const next=slow>=(quality===2?8:5)?Math.min(3,quality+1):fast>=120?Math.max(0,quality-1):quality;
      if(next===quality)return;
      quality=next;warmup=2;slow=fast=0;
      size=1024>>Math.min(2,quality);

@@ -76,8 +76,10 @@ window.Handbild=(()=>{
       // für den kleinen Finger auf dem fünften Bund.
       const lauf=/^[ph]/.test(from)&&/^[ph]/.test(to);
       const wechsel=lauf&&(to==='p5'||from==='p5');
-      const vorlauf=Math.min(change.c==='X'?.10:lauf?.009:.014,Math.max(0,frei)*.27);
-      const dauer=lauf?Math.min(wechsel?.32:.245,gap*(wechsel?.93:.82)):Math.min(.24,gap*.65);
+      // Die Kuppe sitzt vor dem Zupfen. In dichten Folgen den Weg früh
+      // beginnen, in Pausen den klingenden Griff länger stehen lassen.
+      const vorlauf=Math.min(change.c==='X'?.10:lauf?.006:.014,Math.max(0,frei)*.27);
+      const dauer=lauf?Math.min(wechsel?.34:.275,gap*(wechsel?.94:.90)):Math.min(.29,gap*.79);
       const duration=Math.max(.001,Math.min(dauer,frei-vorlauf));
       mix=Math.min(1,Math.max(0,1-(change.t-time-vorlauf)/duration));
     }
@@ -273,6 +275,15 @@ window.Handbild=(()=>{
     const dauer=modus===line?Math.min(.30,Math.max(0,vorlauf+zeit-ausgang.zeit-reserve)):.31;
     return {from:ausgang.from,blend:dauer>0?ease((zeit-ausgang.zeit)/dauer):1};
   }
+  // Bei einem gehaltenen Griff bleiben die Knochen relativ zur Gitarre
+  // unverändert. Nur das Instrument und der Arm bewegen sich weiter.
+  let fest,netz;
+  function greife(von,zu,t,abstand=0){
+    const ziel=von===zu||t>=1?zu:t<=0?von:null;
+    if(!ziel||abstand>0)return Links.pose(von,zu,t,abstand);
+    if(ziel!==fest){netz=Links.pose(ziel,ziel,1);fest=ziel}
+    return netz;
+  }
   function paint(){
     halt();
     if(view==='bild'||!scene||window.GriffTrainer?.offen)return;
@@ -319,9 +330,11 @@ window.Handbild=(()=>{
         }
       }
       const bewegung=idleTime();
-      const folge=(lehrer||speech)&&(!detail||speech)&&!reduce.matches;
+      // Dieselbe Anschlussbewegung in allen Kameras. Beim Kameraschnitt
+      // weder den laufenden Griff noch die Rückkehr nach dem letzten Ton kappen.
+      const folge=(!detail||speech)&&!reduce.matches;
       if(!folge)ausgang=null;
-      const coach=folge?Object.assign(uebergang(line||speech||still,bewegung,-elapsed),anweisung):null;
+      const coach=folge?Object.assign(uebergang(line||speech||still,line?elapsed:bewegung,-elapsed),anweisung):null;
       const armweg=(zeit,k)=>{
         if(!einzeln&&!tapLoop)return zeit;
         const max=k==='g'?.030:k==='T'?.031:.039;
@@ -351,8 +364,8 @@ window.Handbild=(()=>{
           ease((t-.105)/.43)*(lupe.weiter?.65:1)):
         lupe&&lupe.ziel!=='R'?
         Links.pose(lupe.von,lupe.ziel,(t+.34)/(detail.symbol==='X'?.24:.30)):
-        umgreifen?Links.pose(ausgang.griff,griff,coach.blend):
-        Links.pose(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
+        umgreifen?greife(ausgang.griff,griff,coach.blend):
+        greife(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
       if(coach){ausgang.angles=coach.angles;ausgang.links=umgreifen&&coach.blend<.5?ausgang.griff:griff}
       const custom=talking&&window.Unterricht?.clip(voice);
       const curves=voice>=141?window.Drumminglippen:voice>=133?window.Snaplippen:voice>=81?window.Perclippen:window.Lippen;
@@ -405,7 +418,9 @@ window.Handbild=(()=>{
         impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
         since:vormachen?zeigen.since:hit.since});
     }catch(e){disable();return}
-    if((line||speech)&&!Sound.paused())raf=requestAnimationFrame(paint);
+    // Auch das Ausfedern mit der Bildrate des Displays zeichnen.
+    const rueckweg=!detail&&!reduce.matches&&ausgang?.modus===still&&idleTime()-ausgang.zeit<.31;
+    if((line||speech||rueckweg)&&!Sound.paused())raf=requestAnimationFrame(paint);
     else if(!detail&&!reduce.matches&&sichtbar&&document.visibilityState==='visible'&&!Sound.paused())
       idle=setTimeout(()=>{idle=0;raf=requestAnimationFrame(paint)},50);
   }
@@ -487,7 +502,7 @@ window.Handbild=(()=>{
     if(!manual&&!forced&&window.Nah&&(talk||view==='bild'||(followingVoice&&close))){
       show(close?'rechts':'lehrer',false,defer);
     }
-    return view==='lehrer'&&!reduce.matches;
+    return view!=='bild'&&!reduce.matches;
   }
   // Das Öffnen der grossen Ansicht wechselt weder den Takt noch die Tonspur.
   function gross(){
