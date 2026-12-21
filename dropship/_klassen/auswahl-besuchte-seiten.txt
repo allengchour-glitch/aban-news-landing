@@ -1,15 +1,10 @@
 gid://shopify/Product/15508465025409	Multifunktionaler Vertikal-Spiralschneider	16
-gid://shopify/Product/15516100788609	Smartwatch für Senioren mit GPS und 4G	10
+gid://shopify/Product/15516100788609	Smartwatch für Senioren mit GPS und 4G	16
 gid://shopify/Product/16650187538823	Reisebeutel aus Rindsleder 44x20x28 cm	10
-gid://shopify/Product/16781715636615	Resin-Figur – Trump	6
-gid://shopify/Product/15491599106433	Farbiger Gel-Nagellackstift für einfache Maniküre	6
 gid://shopify/Product/15499700142465	Magnetische 3-in-1-Ladestation	6
+gid://shopify/Product/15491599106433	Farbiger Gel-Nagellackstift für einfache Maniküre	6
+gid://shopify/Product/16781715636615	Resin-Figur – Trump	6
 gid://shopify/Product/15411554320769	Aroma-Diffuser in Holzoptik	5
 gid://shopify/Product/15443243729281	Zirkonia-Ohrringe «Fächer» Grün · Gold-Optik	5
 gid://shopify/Product/15493500305793	Magnetisches 15W Wireless Ladegerät für iPhone	5
 gid://shopify/Product/15500935496065	Leuchthalsband für Hunde mit USB-Ladefunktion	5
-gid://shopify/Product/15496392147329	Kabellose Desinfektionspistole	4
-gid://shopify/Product/15500926386561	83-teiliges Silikon Giessformen & Epoxy Set	4
-gid://shopify/Product/15448912396673	Sportliche Herrenuhr für Training & Outdoor	4
-gid://shopify/Product/16736594526599	Auto-Montierbarer 5G GPS-Tracker mit Aufnahmefunktion	4
-gid://shopify/Product/15450831520129	USB Gewitterwolken-Licht mit App & Musik-Sync	4

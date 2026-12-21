@@ -1,21 +1,26 @@
 # Google-Vergleichspreis 21.12.2026 — Plan (automatisch, `automation/google_preis_2112.py`)
 
-Stand 2026-12-21T17:16:39Z. Quelle: HYPD merchant_center_get_price_competitiveness, Konto 5797470070, Bericht CH, 5 Seiten à 250, 1243 Zeilen (de 430, fr 419, it 394), 462 Angebote. Schwellen: Ziel ≤ 0.99 × Vergleichspreis, Senkung 5%–25%, Anker ≤ 3 ×, Deckel 20/Tag. Nur CJ-Ware; Fortura, CH-Lager, Sperrklassen, Streichpreise nie.
+Stand 2026-12-21T17:21:28Z. Quelle: HYPD merchant_center_get_price_competitiveness, Konto 5797470070, Bericht CH, 5 Seiten à 250, 1243 Zeilen (de 430, fr 419, it 394), 462 Angebote. Schwellen: Ziel ≤ 0.99 × Vergleichspreis, Senkung 5%–25%, Anker ≤ 3 ×, Deckel 20/Tag. Nur CJ-Ware; Fortura, CH-Lager, Sperrklassen, Streichpreise nie.
 
-- Angebote mit Vergleichspreis: **462** · Klassen A 55, B 6, C 32, D 364, – 5.
-- Plan: aus 5, klein 1, melden 397, ok 55, senken 6.
-- Zu senken: **6** Varianten in 4 Produkten (davon Wertleiter 2), Preise zusammen CHF -47.00, Nettomarge je verkauftes Stück zusammen CHF -44.93 (Gratisversand, ohne Code, heutiger EK).
+- Angebote mit Vergleichspreis: **462** · Klassen A 59, B 2, C 32, D 364, – 5.
+- Plan: aus 5, klein 1, melden 397, ok 59.
+- Zu senken: **0** Varianten in 0 Produkten (davon Wertleiter 0), Preise zusammen CHF 0.00, Nettomarge je verkauftes Stück zusammen CHF +0.00 (Gratisversand, ohne Code, heutiger EK).
 
-## Senken
+## Bereits gesenkt (Ledger, nicht zurückgesetzt): 6 Varianten, Preise zusammen CHF -47.00
+
+| Zeit | Produkt | Variante | Art | alt | neu | EK | Boden | Vergleich |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21T17:20:41Z | bobo-bird-holz-quarzuhr-fur-damen-und-herren-7c3a5c | 67790121501063 | benchmark | 51.90 | 45.90 | 33.11 | 41.90 | 47.03 |
+| 2026-12-21T17:20:41Z | bobo-bird-holz-quarzuhr-fur-damen-und-herren-7c3a5c | 67790121435527 | wertleiter | 51.90 | 45.90 | 33.11 | 41.90 | 47.03 |
+| 2026-12-21T17:20:41Z | bobo-bird-holz-quarzuhr-fur-damen-und-herren-7c3a5c | 67790121468295 | wertleiter | 51.90 | 45.90 | 33.11 | 41.90 | 47.03 |
+| 2026-12-21T17:20:41Z | gamesir-x2-type-c-bluetooth-gamepad-134272 | 67874178204039 | benchmark | 72.90 | 66.90 | 50.43 | 62.90 | 68.48 |
+| 2026-12-21T17:20:41Z | toolkitrc-c4-uav-lipo-balance-ladegerat-616700 | 56008103592321 | benchmark | 41.90 | 33.90 | 24.48 | 32.90 | 34.94 |
+| 2026-12-21T17:20:41Z | whac-a-mole-holzspielzeug-fur-katzen-944896 | 67948226871687 | benchmark | 70.90 | 55.90 | 37.52 | 46.90 | 56.48 |
+
+## Senken (offen)
 
 | Produkt | Variante | Art | Preis | EK | Boden | Vergleich | Ziel | Senkung | Netto/Stück |
 |---|---|---|---|---|---|---|---|---|---|
-| [Whac-a-mole Holzspielzeug für Katzen](https://luxestyle.ch/products/whac-a-mole-holzspielzeug-fur-katzen-944896) | 8 Löcher | benchmark | 70.90 | 37.52 | 46.90 | 56.48 | 55.90 | −21.2% | 29.96 → 15.62 |
-| [ToolkitRC C4 UAV LiPo Balance-Ladegerät](https://luxestyle.ch/products/toolkitrc-c4-uav-lipo-balance-ladegerat-616700) | Default Title | benchmark | 41.90 | 24.48 | 32.90 | 34.94 | 33.90 | −19.1% | 15.28 → 7.63 |
-| [BOBO BIRD Holz-Quarzuhr für Damen und Herren](https://luxestyle.ch/products/bobo-bird-holz-quarzuhr-fur-damen-und-herren-7c3a5c) | Modell 3 | benchmark | 51.90 | 33.11 | 41.90 | 47.03 | 45.90 | −11.6% | 16.21 → 10.47 |
-| [BOBO BIRD Holz-Quarzuhr für Damen und Herren](https://luxestyle.ch/products/bobo-bird-holz-quarzuhr-fur-damen-und-herren-7c3a5c) | Modell 1 | wertleiter | 51.90 | 33.11 | 41.90 | 47.03 | 45.90 | −11.6% | 16.21 → 10.47 |
-| [BOBO BIRD Holz-Quarzuhr für Damen und Herren](https://luxestyle.ch/products/bobo-bird-holz-quarzuhr-fur-damen-und-herren-7c3a5c) | Modell 2 | wertleiter | 51.90 | 33.11 | 41.90 | 47.03 | 45.90 | −11.6% | 16.21 → 10.47 |
-| [GameSir X2 Type-C Bluetooth Gamepad](https://luxestyle.ch/products/gamesir-x2-type-c-bluetooth-gamepad-134272) | Bluetooth-Version | benchmark | 72.90 | 50.43 | 62.90 | 68.48 | 66.90 | −8.2% | 18.96 → 13.23 |
 
 ## Klasse B, aber gesperrt/gemeldet (2)
 
