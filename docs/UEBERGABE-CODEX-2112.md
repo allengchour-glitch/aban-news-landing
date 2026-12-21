@@ -3,6 +3,19 @@
 Betreiber am 21.12.2026 ~19:05 UTC, wörtlich: «speichere für codex».
 Das ist der **aktuelle Einstieg**. Die Übergaben vom 08.12. (`docs/UEBERGABE-CODEX-0812.md`) und 27.11. (`docs/UEBERGABE-CODEX-2711.md`) bleiben für Zugänge, Fortura und Fallen gültig; **wo sie diesem Blatt widersprechen, gilt dieses Blatt.** Regeln für Codex: `AGENTS.md`. Kern-Gedächtnis: `CLAUDE.md` (nur den Block «Aktueller Stand») und `GEDAECHTNIS-JOURNAL.md` (neueste Abschnitte oben; Suche `python3 tools/gedaechtnis.py "stichwort"`).
 
+## ⛔ NACHTRAG 21.12. ~19:15 UTC — Claude-Wochenlimit 99 % (Screenshot des Betreibers), Reset 27.12. 21:00 Zürich
+**Codex übernimmt allein bis 27.12. abends.** Claude hat alle 9 laufenden Workflows um ~19:15 UTC GESTOPPT (Google-Daten-Nachbesserung, Suchtexte/Tabellen, Suno-Musik, CJ-Lager-Reserve, Medien-Eingang, Erotik-Tor, Konnektoren-Nachbesserung, Personen-Bilder 2 Jacken, Übergabe-Prüfung). Ihre Änderungen liegen **halbfertig und NICHT committet** im Arbeitsbaum des Claude-Containers (Syntax aller geänderten .py/.mjs/.sh geprüft: ok) — Codex sieht sie nicht und baut darauf nicht auf. §4 gilt damit als «gestoppt, unfertig»: nichts davon ist freigegeben.
+**Zuerst prüfen (nur lesen, dann ggf. zurück):**
+1. Die 2 Jacken (Handles enden auf 605000 und 626300): tragen sie KI-bearbeitete Gesichtsbilder OHNE sichtbaren Hinweis «KI-bearbeitet»? Dann die Originalbilder zurück (Sicherung im Produktverlauf/Medien; im Zweifel Bild entfernen, das vorher Hauptbild war, wieder nach vorn) und im Protokoll melden.
+2. Produkte, an denen der Overlay-Bauer Bilder geändert hat (Merchant-Sperre «image_unwanted_overlays»): Medien READY, Varianten-Bilder hängen richtig — Belege unter `dropship/merchant-overlay-2112/` falls vorhanden.
+3. Erotik-Tor: wurden Produkte auf Entwurf gesetzt? Nur eindeutige Erwachsenen-Ware darf Entwurf bleiben.
+**Zeitkritisch bis 27.12. (die Claude-Routinen feuern ins Leere):**
+- **25.12.:** Geschenkkarten-Sätze und Weihnachts-Banner zurückbauen: `SCHARF=1 python3 automation/gutschein_xmas_2112.py --nach-weihnachten` (Bericht `dropship/MEHR-VERKAEUFE-2112.md`), Banner laut Journal «Weihnachts-Banner».
+- **Bestellungen täglich:** `python3 automation/bestell_ampel.py`; CJ nie bezahlen, nur melden.
+- **Werbung bleibt AUS** bis Claude zurück ist (kein Neustart am 26.12. ohne Claude/HYPD-Freigabe).
+- **Meta One (CHF 74/Monat ab 25.12.):** Empfehlung kündigen — nur der Betreiber kann es.
+- Index-Runde: ohne Claude keine neue Liste (Search-Console-Abfrage und Seite nur über Claude).
+
 ## 0. Lage der Zusammenarbeit
 - **Claude arbeitet weiter** (Sitzung «Luxestyle status», Zweig unten). Anders als am 08.12. ist das keine Ablösung: Codex arbeitet parallel und übernimmt nur, wenn Claude ausfällt (Tokens leer, Sitzung weg) — dann gilt §6 «Wenn Claude still ist».
 - Die Claude-Sitzung hängt an rund 35 Erinnerungen und Routinen (§5). **Nie archivieren oder löschen.**
