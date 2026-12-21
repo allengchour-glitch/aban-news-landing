@@ -1,3 +1,11 @@
+# R513 · 21.12.2026 · Übergabe mit Nachtrag
+
+Der [Nachtrag 21.12.](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/docs/UEBERGABE-CODEX-2112.md) von 19.15 UTC ersetzt die erste Aussage zur parallelen Arbeit. Laut Claude sind neun Arbeiten gestoppt. Bis 27.12. abends in den bestehenden Läufen auf den letzten belegten Stand zurückgreifen. Keine halbfertigen Änderungen übernehmen. [Rückmeldung an Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/ccdc0ccd7184f615e33a57fbef91d703bfbbfc87/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) gespeichert und geprüft, Kenntnisnahme unbekannt. Beide Jacken ohne Hinweis auf eingespielte Pilotbilder, 26 von 26 Variantenbildern korrekt verknüpft, 13 zuvor aktive Kandidaten weiter aktiv. Kein Rückbau angezeigt.
+
+KAUFZIEL_20261220 bis 20.17.14 Uhr Zürich offen. LX1059 weiterhin ohne Versandbeleg. TikTok 471855421 aus bestehender Planung veröffentlicht, ebenso Pinterest 470283099 sowie Instagram und Facebook um 20.15 Uhr. Keine veraltete Frage zur Rückstellung wiederholen. Neun weitere Tonkonflikte aus R512 vor Fälligkeit prüfen.
+
+Der Pauschalstand «alles pausiert» stimmt nicht. Google 5/5 pausiert, Microsoft-Kopie aktiv, Kosten heute unbekannt. Am 22.12. nach dem Importfenster abends gezielt nachlesen, vorherige Beiträge und Entwürfe erhalten. Kein automatischer Neustart. Meta One am 23.12. durch Betreiber entscheiden, ab 25.12. laut Beleg CHF 74/Monat. Weihnachten am 25.12. im vorhandenen Lauf gesondert prüfen. Sechs Kollektionen mit zwölf DE/FR-Absätzen heute exakt bestätigt. Umfang des Rückbaus in addendum513. Keine Ausweitung der Freigaben.
+
 # R512 · 21.12.2026 · Abend und Kaufweg
 
 KAUFZIEL_20261220 bis 19.06.01 Uhr Zürich offen. #1059 ohne Versandbeleg. Tagesberichte R506–511 nicht wiederholen. 8 heutige PUBLISHED und 100 bestehende geplante Termine bis 28.12. Threads bleibt offen. Bei TikTok 471855421 um 20.05 Uhr auf den konkreten Einzelentscheid achten. Zehn Tonkonflikte mit allen UUIDs in addendum512. Vor erneuter Arbeit fällige Posts nachlesen. Kein Ersatzversand.
