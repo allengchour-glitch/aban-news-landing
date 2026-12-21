@@ -24053,3 +24053,31 @@ kuhlendes-kurzarm-polo-shirt-mit-schnelltrockn-638000	2605290517361630500	16	7.2
 kinder-buchweizenkissen-aus-baumwolle-605000	2503080900191605200	0	-	KEINE CH-Option → DRAFT	landeseite
 damen-hemd-mit-reverskragen-und-3d-effekt-617800	2605290403371618400	16	6.80	ok	landeseite
 big-bee-metall-bausatz-3d-modell-631000	2511170713551632100	16	8.54	ok	landeseite
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite
+spitzen-bluse-dentelle-v-ausschnitt-loose-fit	-	-	-	unklar keine CJ-SKU	landeseite
+strick-bluse-maglia-hollow-out-loose-langarm	-	-	-	unklar keine CJ-SKU	landeseite
+chiffon-set-solare-bluse-weite-hose	-	-	-	unklar keine CJ-SKU	landeseite
+baseball-cap-classic-rot-baumwolle	-	-	-	unklar keine CJ-SKU	landeseite
+edelstahl-armreif-couleur-verstellbar-gold	-	-	-	unklar keine CJ-SKU	landeseite
+titan-edelstahl-armband-noeud-knoten-anlauffrei-silber	-	-	-	unklar keine CJ-SKU	landeseite
+schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landeseite
+ohrhanger-fleur-herz-mit-trockenblumen-gold	-	-	-	unklar keine CJ-SKU	landeseite
+statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landeseite
+ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
+anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
+trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
+mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+damen-sommer-leinenhemd-mit-reverskragen-627900	2605290231311628700	16	10.09	ok	landeseite
+rc-programmierbarer-t-rex-bausteine-612600	2511160635121613000	3	34.97	ok	landeseite
+plusch-schnauzer-schlusselanhanger-628200	2503041337391628400	16	15.38	ok	landeseite
+klassisches-langarmshirt-mit-streifen-628000	2605290146501628700	16	7.43	ok	landeseite
+damen-baumwollhemd-mit-knopfleiste-626600	2605281001061627300	-	-	unklar 0  rest=None	landeseite
