@@ -1,5 +1,29 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Notfall-Ordner privat prüfen
+
+GEMESSEN am 21.12.2026. Der frühere Handaufruf mit `--slugs notfall-ordner`
+meldete allgemeine Branchentexte als fertiges Paket. Das PDF fehlte.
+Jetzt prüft der Aufruf vor dem ersten Bau die gesamte Auswahl.
+Der Website-Bau schliesst die Produktquellen sowie lokale Vollversionen
+aus. Die öffentliche Leseprobe bleibt unter der bisherigen Adresse.
+
+Im Projektordner mit Node, Python, ReportLab und pypdf ausführen.
+
+```sh
+python3 -I -B tools/pruefe_notfall_lieferung.py
+```
+
+Die Prüfung erzeugt einen temporären Einzelartikel ausserhalb des Projekts.
+GEMESSEN Die Vollversion mit 15 A4-Seiten und 233 Formularfeldern lag
+bytegleich im Testpaket. Die Download-Funktion fand es nur bei passender
+simulierter Zahlung. Bei einem Fehler die gemeldete Ursache beheben und
+denselben Test erneut starten. Kein Archiv aus diesem Lauf hochladen.
+
+Für einen Verkauf fehlen die Freigabe der eigenen Lieferquelle im
+Shopkatalog und ein separater passender Checkout. Die E-Mail-Anfrage
+bleibt bestehen. Kein echter Kauf und keine echte Zustellung geprüft.
+
 ## Audit-Workbook im Stripe-Shop prüfen
 
 GEMESSEN am 21.12.2026. Lokal endet der Einzelcheck ohne Stripe-Zugang

@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Notfall-Ordner · 21.12.2026
+
+Der Paketbau stoppt bei fehlender oder mehrfacher Katalogzuordnung.
+Die [private Lieferprüfung](docs/CODEX-CLAUDE-UEBERGABE.md#notfall-ordner-privat-prüfen)
+verwendet das vorhandene PDF und simulierte Zahlungsantworten.
+Die Verkaufsseite bleibt bei der E-Mail-Anfrage. Ein eigener freigegebener
+Katalogeintrag und ein zugehöriger Checkout fehlen noch.
+
 ## Codex · Suno und Gitarrenstudio · 21.12.2026
 
 [Übergabe an Claude Code](docs/GITARRE-SUNO.md).

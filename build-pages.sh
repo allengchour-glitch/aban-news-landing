@@ -104,6 +104,7 @@ tar -cf - \
   --exclude='./mediakit' \
   --exclude='./tools' \
   --exclude='./content' \
+  --exclude='./produkt-imperium' \
   --exclude='./downloads/packs' \
   --exclude='./buero' \
   --exclude='./monitor' \
@@ -144,6 +145,12 @@ test -f _site/_headers   && echo "_headers ok"
 # Bezahlte Produkt-Quellen (content/packs) dürfen NIE öffentlich werden — sie werden nur als
 # geschützte ZIPs (downloads/kits, gehashter Name) nach verifizierter Zahlung ausgeliefert.
 if [ -e _site/content ]; then echo "FEHLER: content/ ist im Deploy (bezahlte Produkte öffentlich) — Abbruch." >&2; exit 1; fi
+# Der Generator und lokal erzeugte Vollversionen bleiben ausserhalb der Website.
+# Die freigegebenen Leseproben liegen getrennt unter downloads/.
+if [ -e _site/produkt-imperium ] || [ -L _site/produkt-imperium ]; then
+  echo "FEHLER: Interne Produktquellen in der Website. Veröffentlichung abgebrochen." >&2
+  exit 1
+fi
 # downloads/packs/ = ungeschützte Zwischenstufe von build_kit_zips.py (Klartext-Namen wie schulden-plan.zip).
 # Bis 01.10.2026 lag sie im Deploy: alle bezahlten Pakete waren unter /downloads/packs/<slug>.zip frei abrufbar.
 if [ -e _site/downloads/packs ]; then echo "FEHLER: downloads/packs/ ist im Deploy (bezahlte Produkte öffentlich) — Abbruch." >&2; exit 1; fi
