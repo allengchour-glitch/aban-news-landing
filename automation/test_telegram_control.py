@@ -264,9 +264,18 @@ class PublicReportTests(unittest.TestCase):
         self.assertIn(f'https://api.github.com/repos/{C.GITHUB_REPO}/actions/workflows/', request.full_url)
         self.assertIn('event=schedule&branch=main&per_page=1', request.full_url)
         self.assertIsNone(request.get_header('Authorization'))
+        self.assertEqual(len(build.call_args.args), 1)
+        self.assertIsInstance(build.call_args.args[0], C.NoRedirect)
+        self.assertEqual(opener.open.call_args.kwargs['timeout'], 5)
+
+    def test_private_telegram_api_never_uses_system_proxy_or_redirects(self):
+        opener = Mock()
+        opener.open.side_effect = OSError()
+        with patch.object(C.urllib.request, 'build_opener', return_value=opener) as build:
+            with self.assertRaises(C.TelegramError):
+                C.api('fixture', 'getMe')
         self.assertEqual(build.call_args.args[0].proxies, {})
         self.assertIsInstance(build.call_args.args[1], C.NoRedirect)
-        self.assertEqual(opener.open.call_args.kwargs['timeout'], 5)
 
     def test_report_shows_fresh_report_and_never_claims_success_on_stale_or_invalid(self):
         line = C.run_line(self.run, self.now)

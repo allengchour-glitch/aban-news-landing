@@ -108,7 +108,8 @@ def scheduled_run(workflow):
         f'https://api.github.com/repos/{GITHUB_REPO}/actions/workflows/{workflow}/runs?{query}',
         headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'ABAN-Telegram-Reports'},
     )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    # Der öffentliche GitHub-Abruf darf den Systemproxy verwenden. Er enthält keine Bot-Daten.
+    opener = urllib.request.build_opener(NoRedirect())
     try:
         with opener.open(request, timeout=5) as response:
             raw = response.read(256 * 1024 + 1)
