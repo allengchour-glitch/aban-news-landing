@@ -48,7 +48,7 @@ function gleiten(t){
   const x=(u<1?rand*u*u*u*(1-.5*u):weg-.5*rand)/(1-rand);
   return t<.5?x:1-x;
 }
-function pose(from,to,phase,abstand=0){
+function pose(from,to,phase,abstand=0,locker=0){
   const a=data.poses[from]||data.poses.R,b=data.poses[to]||data.poses.R;
   const t=a===b?1:Math.max(0,Math.min(1,Number.isFinite(phase)?phase:1));
   const solo=/^[ph][0135]$/.test(from)&&/^[ph][0135]$/.test(to);
@@ -56,6 +56,8 @@ function pose(from,to,phase,abstand=0){
   // Nur Loslassen bzw. Aufsetzen am ersten Bund. Der restliche Griff
   // bleibt hier in Ruhe. Beim Lagenwechsel löst sich die Hand zuerst.
   const tap=solo&&from[0]===to[0]&&Number(from[1])+Number(to[1])===1;
+  const daempfen=from==='M'||to==='M';
+  const frei=from==='M'&&to==='M'?Math.max(-1,Math.min(1,locker)):0;
   const move=i=>a[i]+(b[i]-a[i])*travel;
   const v=shape.slice(),dx=move(16),dy=move(17);
   for(let j=0,i=0;j<v.length;j+=3,i++){
@@ -66,16 +68,24 @@ function pose(from,to,phase,abstand=0){
     const offset=digit*4;
     // Die Finger rollen leicht versetzt ab. Das Handgelenk führt,
     // die Kuppe am Ziel kann in den letzten Millisekunden aufsetzen.
-    const s=solo?gleiten((t-.011*digit)/.967):smooth((t-.16-.014*digit)/.63);
+    // Beim Dämpfen legt sich zuerst der Zeigefinger an die Basssaiten.
+    // Der Ringfinger folgt über den hohen Saiten. Beim Abheben umgekehrt.
+    const versatz=(digit-1)*(daempfen?.048:.026);
+    const loesen=from==='M'?-versatz:versatz;
+    const anlegen=to==='M'?versatz:-versatz;
+    const s=solo?gleiten((t-.011*digit)/.967):smooth((t-.16-loesen)/(.66+anlegen-loesen));
     const involved=solo&&(digit===Number(from[1])-1||digit===Number(to[1])-1||
       digit===3&&(from==='p5'||to==='p5'));
-    const pressure=tap?0:solo?(involved?.07:0):digit===3?.23:1;
+    const pressure=tap?0:solo?(involved?.07:0):digit===3?.23:daempfen?.76:.84;
     // Die Kuppe setzt beim isolierten Dämpfen schon vor dem Anschlag auf.
     // Nur die drei Gelenke des Mittelfingers öffnen. Der Daumen stützt weiter.
     const height=digit===1 && from==='R' && to==='R' ? .38*smooth(abstand) :
       solo?gleiten(t/.40)*gleiten((1-t)/.40)*pressure:
-      smooth(t/.27)*smooth((1-t)/.27)*pressure;
-    const angle=p=>a[offset+p]+(b[offset+p]-a[offset+p])*s;
+      smooth(t/(.27+loesen))*smooth((1-t)/(.27-anlegen))*pressure;
+    // Der vierte Finger federt frei mit. Die drei Kontaktfinger halten
+    // ihre genaue Höhe, damit bei einem Kick kein Bundton entsteht.
+    const angle=p=>a[offset+p]+(b[offset+p]-a[offset+p])*s+
+      (digit===3?frei*[1.8,-2.3,4.9,6.1][p]:0);
     const yaw=rad*angle(0),cy=Math.cos(yaw),sy=Math.sin(yaw);
     for(let part=0;part<3;part++){
       const lift=[12,5.5,4.5][part];

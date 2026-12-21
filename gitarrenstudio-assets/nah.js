@@ -1001,13 +1001,18 @@ function performer(model,hands){
    const zeigen=hinweis?.focus??0;
    const einladen=glide('einladen',hinweis?.offer??0,.057);
    const gesture=glide('geste',speaking?.32*stress+.54*lift+.22*einladen:strength*.5+.28*listenNow,.073);
-   const wide=talk?clamp(options.wide):0;
-   const round=talk?clamp(options.round*1.08):0;
+   const wide=talk?clamp(options.wide*1.12):0;
+   const round=talk?clamp(options.round*1.19):0;
    const close=talk?clamp(options.closed):0;
    const fv=talk?clamp(options.fv)*(1-close):0;
    const tongue=talk?clamp(options.tongue)*(1-close)*(1-fv):0;
-   const jaw=talk?mix(clamp(options.jaw*1.12),.153,fv)*(1-close*close):0;
-   const smile=clamp(.31+.072*breath+.085*gesture+.18*listenNow+.16*yes
+   // Beim I bilden die Lippen die Breite, beim O schwingt der Kiefer weiter.
+   // Die Zungenspitze braucht bei T und L einen schmalen offenen Spalt.
+   const jaw=talk?mix(clamp(options.jaw*(1.17+.16*round-.21*wide)+.052*tongue),.148,fv)*(1-close*close):0;
+   const rede=speaking&&!options.reduce;
+   const pause=rede?options.speechLook||0:0;
+   const neu=rede?options.speechLift||0:0;
+   const smile=clamp(.31+.072*breath+.085*gesture+.18*listenNow+.16*yes+.09*neu
      -.145*fluss+.22*luft-.10*greifen+
      .26*wide-.37*round-.13*close-.13*fv-.30*jaw);
    // Blick zum Schüler kurz vor der Übergabe. Die Augen führen die Bewegung
@@ -1030,23 +1035,25 @@ function performer(model,hands){
    const glance=.052*Math.tanh(7*sin(drift*2.24))+.034*Math.tanh(9*sin(drift*3.78));
    const cameraYaw=2.5*sin(drift*1.28)-1.55*cos(drift*2.16)+(speaking?1.8*lift:0);
    const yaw=glide('kopfseite',mix(cameraYaw,9+25*drehung+.8*breath,down),.049);
-   const eyes=mix(glance-.025*yaw,.10+.64*blickseite+.42*(blickseite-drehung),eyesDown);
-   const up=mix(.06+.053*sin(drift*.87)+(speaking?.095*nod:0),-.79+.10*blickseite+.04*cos(phase*.25)-.10*greifen,eyesDown);
+   const eyes=mix(glance-.025*yaw+.32*pause,.10+.64*blickseite+.42*(blickseite-drehung),eyesDown);
+   const up=mix(.06+.053*sin(drift*.87)+(speaking?.095*nod:0)-.25*Math.abs(pause)+.09*neu,-.79+.10*blickseite+.04*cos(phase*.25)-.10*greifen,eyesDown);
    // Beim Blick nach unten folgt das Oberlid der Iris. Kurzer Lidschluss,
    // längeres Öffnen. Kein Neustart bei jedem Satz oder einzelnen Zählwort.
    let blink=.021+.026*(1+sin(drift*1.58))+.058*smile+.17*eyesDown;
-   if(!options.reduce)for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
+   if(rede&&options.speechBlink!=null){
+     blink=max(options.speechBlink,clamp(blink+.10*stress+.06*Math.abs(pause)-.10*neu));
+   }else if(!options.reduce)for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
      const d=drift%21.4-b;
      if(Math.abs(d)<.36)blink=max(blink,min(1,1.22*pulse(d,d>0?.088:.052)));
    }
-   const brow=glide('brauen',.16*focus+.19*luft-.10*greifen+(speaking?.12+.44*stress+.41*lift:.065+.21*bob+.26*listenNow),.04)-.15*blink;
+   const brow=glide('brauen',.16*focus+.19*luft-.10*greifen+(speaking?.12+.44*stress+.41*lift+.36*neu:.065+.21*bob+.26*listenNow),.04)-.15*blink;
    const hairBob=glide('nachlauf',bob+.55*(drehung-blickseite)*down,.082);
    const hair=glide('haare',.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16+.21*nod,.059);
    const teeth=clamp(jaw*7.5)*(1-.19*round)-jaw;
    face.morph([jaw,blink,max(0,eyes),smile,round,hair,jaw*round,max(0,-eyes),blink*smile,
-     brow+.20*sin(drift*1.53),brow*.73+.16*cos(drift*1.27),close,up*(1-blink),teeth,
-     smile*.58+.29*wide+.23*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
-     round,fv,tongue*clamp(jaw*3.55)]);
+     brow+.20*sin(drift*1.53)+.12*pause,brow*.73+.16*cos(drift*1.27)-.12*pause,close,up*(1-blink),teeth,
+     smile*.58+.41*wide+.26*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
+     round,fv,tongue*clamp(jaw*4.2)]);
    const fuss=.45*strength*(1-.36*luft+.12*impuls+.11*fluss*breath);
    legs.morph([glide('fuss',fuss*(1-cos(phase-.11-.045*fluss*lean)),.04)]);
    // Die Hüfte bleibt auf dem Hocker, Brustkorb und Nacken tragen die
