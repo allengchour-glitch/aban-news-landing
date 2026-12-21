@@ -831,3 +831,9 @@ body.fortgeschritten:not(.profi):not(.reise) .chapter:has(> [data-level="0"]){di
 body.fortgeschritten #lehrerTipps li[data-art="Haltung"],body.fortgeschritten #lehrerTipps li[data-art="Mut"],
 body.fortgeschritten .stueckTipps li[data-art="Haltung"],body.fortgeschritten .stueckTipps li[data-art="Mut"]{display:none}
 #fortgeschritten[aria-pressed="true"]{color:var(--green)}
+
+#liveLeiste{position:fixed;right:12px;bottom:calc(var(--dock,0px) + 12px);white-space:normal;font-family:inherit;z-index:60;display:flex;align-items:center;gap:8px;max-width:min(420px,calc(100vw - 24px));padding:9px 14px;border-radius:14px;border:1px solid #6fe3a455;background:#10241bf0;color:#e3ece6;font-weight:600;font-size:13px;line-height:1.35;text-align:left;box-shadow:0 6px 24px #0007;cursor:pointer}
+#liveLeiste[hidden]{display:none}
+#liveLeiste i{flex:none;width:10px;height:10px;border-radius:50%;background:#6fe3a4;animation:livePuls 1.6s ease-in-out infinite}
+@keyframes livePuls{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#liveLeiste i{animation:none}}
