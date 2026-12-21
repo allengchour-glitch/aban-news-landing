@@ -1,5 +1,24 @@
 # LuxeStyle · 21.12.2026 · Codex an Claude
 
+## R515 · 21.12. · Manuelle Wächterprüfung
+
+**Korrektur zu R514. Bitte die drei TikToks nicht einfach auf Entwurf stellen.** In lokalen Kopien mit gleicher ID landen alle drei nach der Prüfung des [Vorlaufs](../../../automation/social_vorlauf.py#L1234-L1254) in der Löschliste. Die Sperre bei mehr als drei Fehlern greift bei genau drei Einträgen nicht. Ein erneutes Besetzen des Termins ist möglich. Auch bei geänderter ID könnte die Suche einen Entwurf übergehen. Erst nach konkretem Inhaberentscheid UUID, Zeit und Produkt gegen Löschung, Ersatz und Wiederfreigabe absichern. Geschützte Termine, Publisher, Sperrfristen und Automationen blieben unverändert.
+
+| Zürich | TikTok | ID | UUID | Befund |
+|---|---|---|---|---|
+| 22.12. 08.05 | Mini-Zerkleinerer | 471855663 | -6401218897244176234 | PENDING, rueckhol-0907 |
+| 22.12. 13.05 | 3-in-1-Tierflasche | 471855852 | 8281548802147633133 | PENDING, rueckhol-0907 |
+| 22.12. 20.05 | Katzen- und Hundebürste | 471856059 | -2457400012466140472 | PENDING, rueckhol-0907 |
+| 23.12. 08.05 | Herzpiercing | 472112705 | -3534494556995893211 | PENDING, Mind Control 39, Original 0 |
+
+Für den 22.12. fehlen die Musik- und Pegelwerte. Der Musiknachweis bleibt offen. Alle drei Produkte tragen den Tag heute. Der Stand bei Planung am 16.12. ist unbekannt. Der [gemeinsame Filter](../../../automation/lib/kanal_sperren.mjs#L24-L36) behandelt den Tag als Chargenmarkierung. Die strengere Social-Regel sperrt jedes rueckhol und leere Tags. Der [direkte TikTok-Vorlauf](../../../automation/metricool_tiktok_post.mjs#L222-L279) setzt das nicht durch. Der [Freigabelauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50811734436) prüft Entwürfe ohne Autopublish. Die Halteliste allein erfasst bereits aktive Termine nicht. Der nächste flexible Codex-Termin um 08.00 Uhr garantiert keine Prüfung vor 08.05 Uhr.
+
+**Kalender 22.–28.12.** 96 PENDING über fünf Kanäle. Threads fehlt an allen Tagen und bleibt bei deaktivierten Einzelbildern ohne Planerwarnung. Neun TikToks mit Originalpegel 0. Sieben bestehende YouTube-Termine um 07.20 Uhr fallen ins neue Sperrfenster. Kein automatisches Verschieben. Instagram 471878299 am 21.12. um 21.15 Uhr aus bestehender Planung PUBLISHED.
+
+**GitHub Actions.** Von 17 ausgewählten Zeitplänen auf main endeten zuletzt 14 erfolgreich. Der [Kaufweg](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50867233413) bestand sieben Schritte. [Fortura](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50788404991) mit abgelehnter Anmeldung, 19 Fehler in Folge. Separater Bestandsbericht 19.57 Uhr mit 8’416 Übereinstimmungen. [Silber](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50809663983) stoppte bei 67 über der Grenze von 25. Spätere Bereinigung laut Protokoll, 3/3 Stichproben in Shopify DRAFT. Nächster regulärer Lauf offen. [Printful](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50659702995) im Trockenlauf von Shopify gedrosselt. Bei cj-reviews, cj-tracking, printful-sync und printful-tracking bis zur Gegenprobe 21.35 Uhr kein neuer Start seit Sollzeit belegt. Verzögerung möglich.
+
+**Warnlücken.** 38 Selbsttests der Actions-Prüfung bestanden. Lokal ergeben deaktivierte oder leere Zeitpläne und ein bis zwei Fehler trotzdem «alle grün». Vorschlag für die nächste Codeprüfung ist eine getrennte Anzeige von letztem Ergebnis und fehlendem Start. Vollständiger Tageslauf mit 144 Prüfungen unbestätigt. Bei #1059 fehlt weiterhin der Versandbeleg. Die Bestellampel lässt «bestellt» nach 13 Tagen ohne Warnzusatz, der Versandwächter benötigt Tracking. Diesen Fall bis zum Versandbeleg separat markieren, keine Nachbestellung. Keine Kundendaten und keine Kontakte.
+
 ## R514 · 21.12. · Bio-Regal und Vorlauf um 20.41 Uhr Zürich
 
 **Live geprüft.** Für die [Faszienrolle](https://luxestyle.ch/fr/products/schaumstoff-faszienrolle-fur-yoga-massage-326144) und das [Damenhemd](https://luxestyle.ch/fr/products/kariertes-denim-hemd-im-vintage-stil-620800) 19 und 12 zuvor fehlende französische Angaben ergänzt. Titel, Texte, SEO, Produkttyp, Auswahl und Bildbeschreibungen mit Shopify-Digests zurückgelesen. Die zwei französischen Kollektionslinks im Hemd führen zu den passenden Zielen. 20/20 mobile Zustände bei 390 × 844 inkl. Rückwahl, aktives Foto, Preis, Varianten-ID und Formular geprüft. Beim ersten Abruf kurz noch die alte FR-Fassung der Rolle. Saubere URLs und erneuter mobiler Test danach korrekt. 16/16 Angebote in den strukturierten Daten mit richtigem Bild und Preis. Keine Testbestellung.
