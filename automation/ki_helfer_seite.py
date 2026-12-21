@@ -69,7 +69,7 @@ SEITE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>KI-Helfer für Kleinfirmen: Offerten und Antworten in Sekunden | aban news</title>
+  <title>KI-Helfer für Kleinfirmen: Offerten und Antworten in Sekunden</title>
   <meta name="description" content="Der KI-Helfer schreibt Offerten, E-Mail-Antworten, Antworten auf Bewertungen und Social-Media-Beiträge im Stil deiner Firma. 14 Tage gratis, monatlich kündbar, ab CHF 29.">
   <meta name="theme-color" content="#4f46e5">
   <meta name="robots" content="index,follow">
