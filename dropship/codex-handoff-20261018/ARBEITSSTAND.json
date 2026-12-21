@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 506,
-  "updatedAt": "2026-12-21T09:39:50Z",
+  "revision": 507,
+  "updatedAt": "2026-12-21T13:09:32Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -95976,5 +95976,137 @@
     },
     "daily": "21.12. erledigt einschliesslich Teilmessungen. Metricool 14.–20.12. TikTok 104209 Views und 67 Interaktionen, IG 688 Reel- und 105 Karussell-Views, 0 Beitragsinteraktionen. FB 983 Reel-Views, Konto 25 neue Follows. YouTube bis 18.12. 2853 Views +2 Abos. Pinterest bis 18.12. 3870 Impressionen und 60 Interaktionen. Threads lückenhaft. Klaviyo beide Zugänge UNAUTHORIZED, Placed Order, Flows und Sync unbekannt. DNS vier von vier bestätigt. Kein Wiederholungsabruf.",
     "next": "Im nächsten regulären Lauf 12.15 und 13.05 einzeln nachlesen, Kaufwache und #1059 eng prüfen. Keine alten Freigaben übertragen."
+  },
+  "addendum507": {
+    "run": "R507",
+    "at": "2026-12-21T13:09:32Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Inhaberauftrag Hilfe für Claude. Kein zusätzlicher Tagesbericht. Kaufwache aus R506 übernommen. LX1059 und UID zuletzt R506.",
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T09:22:28Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "CREATED_AT aufsteigend nach Start bis inkl. Ende. Keine Bestellung. hasNextPage=false. Gegenprüfung des Ergebnisses mit gpt-6.3-astra ultra ohne zusätzlichen Bestellabruf."
+    },
+    "claude": {
+      "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/4b878391e23a67e9146fcefebbe1c7b6340cd2fd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md",
+      "sha": "5dcf1b57cd71840ea47a643a4789f25e5157b661",
+      "links": [
+        [
+          "SHARED-MEMORY.md",
+          "9dfb3c9ca28bea44b010d1002703cd2b928b9ec4"
+        ],
+        [
+          "CLAUDE.md",
+          "b3e84346dac3aba0c07e83e70c5edc1af11bf39c"
+        ]
+      ],
+      "acknowledgement": "unbekannt"
+    },
+    "silber": {
+      "runs": [
+        48886459418,
+        49025083973,
+        49157489653,
+        49414649678,
+        49692424768,
+        49842234452,
+        50045724028,
+        50285910311,
+        50478637830,
+        50616174985
+      ],
+      "counts": [
+        9,
+        29,
+        31,
+        48,
+        48,
+        49,
+        51,
+        57,
+        65,
+        64
+      ],
+      "digestMatched": 10,
+      "stillPresentFrom12Dec": 29,
+      "observed": "autopilot2 create/published für 16798127489415 (925) und 16803313385863 (Yellow Sterling, Farbname prüfen). Konkreter Importer unbekannt. Keine Grenz-, Status- oder Regeländerung.",
+      "tests": "Optionen im lokalen Entwurf 16/18 → 18/18. Hauptsuite 527/527 je Stand, keine alleinigen Optionsbelege in der letzten Liste."
+    },
+    "VORLAUF": {
+      "zeit": "21.12.2026 Zürich",
+      "published": [
+        {
+          "id": 471834686,
+          "uuid": "7671219003708490003",
+          "provider": {
+            "network": "tiktok",
+            "id": "7721727517152890151",
+            "status": "PUBLISHED",
+            "publicUrl": "https://www.tiktok.com/@luxestyle.ch/video/7721727517152890151",
+            "detailedStatus": "Published"
+          }
+        },
+        {
+          "id": 473284632,
+          "uuid": "-2138899696289627580",
+          "provider": {
+            "network": "instagram",
+            "id": "https://www.instagram.com/reel/DhNWSbOIUBJ/",
+            "status": "PUBLISHED",
+            "publicUrl": "https://www.instagram.com/reel/DhNWSbOIUBJ/",
+            "detailedStatus": "Published"
+          }
+        },
+        {
+          "id": 473284635,
+          "uuid": "7955934804340196836",
+          "provider": {
+            "network": "facebook",
+            "id": "1949765833134722",
+            "status": "PUBLISHED",
+            "publicUrl": "https://facebook.com/reel/1949765833134722",
+            "detailedStatus": "Published"
+          }
+        }
+      ],
+      "puzzle": "471834686 und Film-SHA b183cb5e9df2d0b2290e47ba69375bb536f8b776580b33cf966b4fbc87b68c7f. CHF 30.90 in Film und Caption. Bei 18 Varianten 5 kaufbar ab CHF 36.90, rueckhol-0907. Sichtbarkeit auf TikTok separat klären.",
+      "pending": [
+        {
+          "id": 471855421,
+          "uuid": "2706890662732582341",
+          "time": "2026-12-21T20:05:00",
+          "reason": "Boundless Worship 86, Originalton 0, rueckhol-0907"
+        },
+        {
+          "id": 473579067,
+          "uuid": "4443821396704183379",
+          "time": "2026-12-21T14:40:00",
+          "reason": "langanhaltende1 in der Pinterest-Caption"
+        }
+      ],
+      "local": "42/42 Tests. Festpreise in R506-Teilbestand 59 von 95 Zeitfenster ab 13.06 Uhr. Keine Fehlerquote. Keine Ausspielung."
+    },
+    "SEO-KAUFWEG": {
+      "url": "https://luxestyle.ch/fr/products/herren-hemd-mit-textur-und-patchwork-619300?variant=56099872964993",
+      "product": "15497446195585",
+      "option": "17942450930049",
+      "newFR": [
+        "title",
+        "body_html",
+        "product_type",
+        "meta_title",
+        "meta_description",
+        "name"
+      ],
+      "confirmed": "Shopify alle sechs aktuell, öffentliche FR-Seite, beide Sprachversionen mobil je M/L/XL/2XL/M, Foto, Auswahl, Formular-ID, aktiver Kaufknopf, CHF 33.90. DE-Original langanhaltende1 und Galeriebild 6 offen."
+    },
+    "ADS-KAUFWEG": "Manueller Statusabgleich 13.53 Uhr. Zwei Entwürfe Google 7198263241 weiterhin validated. Kein Ads-Schreibzugriff. R497 nur bis 15.07 Uhr Zürich prüfen. Keine Verlängerung.",
+    "next": "Beim nächsten regulären Lauf aktuellen Stand, Kaufwache und LX1059 prüfen. Für Änderungen am DE-Original und geschützten Terminen Einzelentscheid beachten. Für Silber den ausgeführten Importweg klären."
   }
 }
