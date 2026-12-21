@@ -460,6 +460,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-21 · 🖼️ **Overlay-Stau: «variantenbild»-Vermerke ohne Abnehmer lagen 11 T → 25 Variantenbilder gesichtet+getauscht, Wache OVERLAY-STAU (gelöst/offen mit Grund/liegt, ⚠️ ab 2 T). Ohne Variantenbilder nimmt Google das Hauptbild.** `dropship/MERCHANT-OVERLAY-2112.md`
 - 20.12.2026 · Codex R485–R505 · [Übergabe an Claude](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r505-übergabe-an-claude) · TikTok 21.12. 08.05 Uhr, Kaufwache und Bio-Regal.
 - 2026-12-19 · 🚬 **Tabak-Lücke: Importer publizierten Kräutermühle/Aschenbecher sofort in Google (keine Rauchzubehör-Klasse im Importer, `ist_heikel` kannte «Kräutermühle»); EINE Regel `data/rauchzubehoer_regel.json` (`ist_rauchzubehoer`, Mutationsprobe je Bedingung, Gleichlauf py=js), Gate in cj_sku_import/category_fill/trending (nur Onlineshop+Shop), Durchsetzer-Schritt; 4 Bestandstreffer offen, Pfeifen-Rückweg 09.–18.12. ungeklärt, Schaufenster-PR nur Entwurf.** `dropship/TABAK-LUECKE-1912.md`
 - 2026-12-19 · 🏃 **Gruppen-Tags sport/outdoor/fitness nur am TITEL verdient (`data/sport_tag_regel.json`, Tor `sport_tag.mjs` in cj_category_fill, Wache `sport_tag_wache.py` im Aufseher nur TROCKEN); 73 eindeutige Fremdartikel (Webcam, Babyphone, Kostüm …) bereinigt, Mönch-Kostüm steht in Google & YouTube (nur gemeldet). Positivliste allein hielt 360 für falsch, halb echter Sport → Wache schreibt nur über getrennte «fremd»-Liste.** `dropship/SPORT-TAGS-1912.md`

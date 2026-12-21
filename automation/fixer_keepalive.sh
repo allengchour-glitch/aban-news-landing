@@ -1851,6 +1851,17 @@ PY
       echo "$(date -u +%H:%M) $(tail -1 "$MSK" | cut -c1-140)"
     fi
   fi
+  # 21.12.2026: «Promotional overlay on image» darf nicht als «variantenbild»-Vermerk liegen bleiben (8 Fälle 10.–21.12. ohne Abnehmer).
+  # Liest nur lokale Ledger; ⚠️ «OVERLAY-STAU» → Sitzung: google_overlay_sichtung.py boegen. Ein Lauf alle 6 h.
+  OSW=/tmp/overlay_stau_wache.log
+  if [ -f "$REPO/automation/overlay_stau_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$OSW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 21600 ]; then
+      touch "$OSW"
+      ( cd "$REPO" && timeout 60 python3 automation/overlay_stau_wache.py >> "$OSW" 2>&1 )
+      echo "$(date -u +%H:%M) $(tail -1 "$OSW" | cut -c1-160)"
+    fi
+  fi
   # MINDEST-STÜCKGEWINN (26.11.2026, Betreiber «2 ja»): Preis ≥ unitCost + CHF 8, nur erhöhen, ohne Streichpreise, POD aus.
   # Das Skript bricht vor dem Ende der Black Week (30.11. 22:59 UTC) selbst ab (Exit 3). Danach: alle 10 Min. weiter bis
   # FERTIG, dann täglich (Neuimporte; Kandidaten aus /tmp/kost28.jsonl der Kosten-Kette). Rückweg: --zurueck.

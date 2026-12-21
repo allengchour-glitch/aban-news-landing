@@ -149,6 +149,8 @@ PRUEFUNGEN = [
     ("VARIANTENBILD-500-TEST", ["python3", "automation/variantenbild_500.py", "--selbsttest"], "exit", "--selbsttest"),
     ("VARIANTENBILD-NACHLAUF-TEST", [NODE, "automation/lib/variantenbild_nachlauf_test.mjs"], "exit", "_test.mjs"),
     ("MERCHANT-KLASSEN-TEST", ["python3", "automation/merchant_sperren_klassen.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026: Overlay-Fälle dürfen nicht als «variantenbild»-Vermerk liegen bleiben (Ampel OVERLAY-STAU im Aufseher).
+    ("OVERLAY-STAU-TEST", ["python3", "automation/overlay_stau_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     # 15.12.2026: sichtbarer deutscher Theme-Text ohne fr-Übersetzung (13 Lücken am 15.12. geschlossen), nur melden.
     ("FR-THEME-TEST", ["python3", "tools/fr_theme_luecken.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MENUE-UNTERKAT-TEST", ["python3", "automation/menue_unterkat_ordnen.py", "--selbsttest"], "exit", "--selbsttest"),

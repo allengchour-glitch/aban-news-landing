@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **21'007**
-- Optionen mit englischen Werten (Kandidaten): 846
+- Produkte gesehen: **22'207**
+- Optionen mit englischen Werten (Kandidaten): 867
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'540
+- Werte mit unbekanntem Wort (unverändert): 2'574
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 23
 - übersprungen «kleidungsstueck-im-wert»: 18
@@ -138,5 +138,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 80, `light` 52, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `chain` 37, `⟨satzbau:nomen-nomen⟩` 37, `elegant` 36, `cherry` 35, `space` 33, `tc` 31, `european` 30, `powder` 30, `bicolor` 28, `code` 27, `end` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `four` 24, `opp` 24, `you` 24, `eyelashes` 23, `two` 21, `of` 21, `carbon` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `basic` 19, `dark` 18, `color` 18, `full` 18, `blossom` 18, `line` 18, `lotus` 18, `sky` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `waist` 16, `no` 16, `love` 16, `the` 16, `rain` 16, `diamond` 15, `rabbit` 15, `speed` 15, `hard` 15, `disk` 15, `straight` 14, `size` 14, `card` 14, `sunflower` 13, `⟨satzbau:nomen-vor-farbe⟩` 13
+`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 82, `light` 54, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `elegant` 37, `chain` 37, `⟨satzbau:nomen-nomen⟩` 37, `cherry` 35, `space` 33, `tc` 31, `european` 30, `powder` 30, `bicolor` 28, `code` 27, `end` 26, `gel` 26, `stickers` 26, `four` 25, `happy` 25, `tea` 24, `opp` 24, `you` 24, `eyelashes` 23, `carbon` 22, `basic` 22, `two` 21, `of` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `dark` 19, `lamp` 19, `holder` 19, `color` 18, `full` 18, `blossom` 18, `line` 18, `lotus` 18, `sky` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `sunflower` 16, `⟨satzbau:nomen-vor-farbe⟩` 16, `waist` 16, `no` 16, `love` 16, `the` 16, `rain` 16, `diamond` 15, `rabbit` 15, `speed` 15, `hard` 15, `disk` 15, `straight` 14, `size` 14, `card` 14
 
