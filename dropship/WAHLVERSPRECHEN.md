@@ -15,8 +15,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Ausführungen…»
 - `15449061982593` · Strickpullover mit Rundhals und Knöpfen
   - «…Farben: Default Material: Strick Farbe: Default Muster: Unifarben Grös…»
-- `15449174606209` · Fensterfolie matt mit Blumenmuster
-  - «…Erhältlich in zwei Grössen…»
 - `15449483706753` · Reflektierendes Brustgeschirr
   - «…erhältlich in verschiedenen Farben…»
 - `15450258145665` · Handgenähtes Lenkradbezug Modifiziert
@@ -45,8 +43,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Farben…»
 - `15493865013633` · Waben-Bratpfanne aus Edelstahl, doppelseitig
   - «…in verschiedenen Grössen…»
-- `15493872746881` · Kinder-Buchweizenkissen aus Baumwolle
-  - «…Erhältlich in verschiedenen Designs…»
 - `15493925929345` · Dekokissen für Sofa und Bett
   - «…in verschiedenen Grössen…»
 - `15494690210177` · Rollender Messerschärfer mit Diamantbeschichtung
@@ -171,13 +167,9 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in fünf Grössen…»
 - `16801296318855` · Terrarium für Reptilien aus Acryl
   - «…in zwei Grössen…»
-- `16807232110983` · Taktischer Mini-Daypack 12 Liter
-  - «…Verfügbare Farben:…»
 - `16811576983943` · Leoparden-Print Spitzen Push-Up BH ohne Bügel
   - «…Grössen: S = 32/70AB, M = 34/75AB, L = 36/80AB, XL = 38/…»
-- `16817057628551` · Bambus-gestickter Fan 7"
-  - «…Farben: Orchidee, Schmetterling, Lorbeer, Kaninchen, Neunschwanz‑Fuchs…»
-- `16817362960775` · Taillenstützkissen 70 × 140 cm
-  - «…Farben: pink, beige, dunkelblau, hellblau, hellgrau,…»
 - `16817757061511` · Polka-Dot-Velvet-Sitzkissenbezug
   - «…Farben: unregelmässige Punkte in Schwarz, Grau, Braun,…»
+- `16822082568583` · Polyester-Multicolor-Rose-Bouquet-Decke
+  - «…Farben: Rot, Blau, Lila, Gelb, Rosarot,…»
