@@ -171,3 +171,6 @@ Geprüft wurden beide Entwürfe per HYPD, die 21 Artikel per Shopify-Admin-API u
 - Grund: HYPD verlangt in `approve_change_draft` das wörtliche «ja» des Betreibers zu GENAU diesen Änderungen, nachdem er sie gesehen hat. Sein Satz «ja mach nur schweizer lager bis weihnachten …» (~07:10) fiel VOR den Entwürfen (07:23) und nennt weder die 21 Artikel noch die Schmuck-Pause; er kam zudem nur über den Workflow-Auftrag, nicht als eigene Nachricht. Das reicht nach HYPD-Regel nicht.
 - Zurückgelesen (GAQL, unverändert): «Bessere Produkte 1712» ENABLED, CHF 5/Tag; «Schmuck 1712» ENABLED, CHF 5/Tag.
 - Betreiber-Schritt: in der Hauptsitzung «ja» zu beiden Entwürfen (21 CH-Lager-Spielwaren à CHF 0.20, Rest ausgeschlossen + Schmuck pausiert, R5_TOO_NEW akzeptiert); dann approve + apply + Rücklesen.
+
+## B3c Betreiber-Entscheid 21.12. ~07:30 UTC
+Wörtlich: «2 pausieren, ch lager sind doofe produkten». Angewendet: Entwurf ns78fdr3ch0j3zcweqbaxeyryd8mhd06 → «Schmuck 1712» PAUSED (Google bestätigt, Kosten bis dahin CHF 1.78). NICHT angewendet: CH-Lager-Baum ns7dwfschmra7zryzb3gefz3d98mhbsb (verfällt 22.12.). «Bessere Produkte 1712» läuft unverändert weiter. Lehre: CH-Lager-Ware (Bruder/Plüsch) gilt dem Betreiber nicht als Werbeware — nicht erneut vorschlagen.

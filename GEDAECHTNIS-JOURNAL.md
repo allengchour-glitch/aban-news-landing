@@ -264,6 +264,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+
+## 2026-12-21 · ⏸️ Schmuck-Kampagne pausiert, CH-Lager-Ware abgelehnt
+Betreiber «2 pausieren, ch lager sind doofe produkten»: «Schmuck 1712» pausiert (HYPD apply, zurückgemeldet PAUSED). CH-Lager-Baum (21 Bruder/Plüsch) NICHT angewendet. **Nicht wieder vorschlagen:** CH-Lager/Fortura-Spielwaren als Werbeware. Erinnerung 27.12. fragt nur noch nach Schmuck-Reaktivierung.
+
 ## 2026-12-21 · 📱 Kaufleiste: Google-Shopping-Variante sofort kaufbar (LX-KAUFLEISTE-VARIANTE-2112)
 assets/sticky-add-to-cart.js (Live-Theme 214565814663): Mit ?variant=<ID> zeigt die Handy-Kaufleiste sofort «In den Warenkorb», erster Tipp legt ein (getestet Fitness-Tracker + Cargo-Hose, item_count 1); ohne ?variant unverändert «Auswählen». 16 Zeilen, try/catch, Sicherung theme_backup/assets__sticky-add-to-cart.js.vor-kaufleiste-variante-2112, MD5 zurückgelesen. Prüfer: Code ok, Handytest wegen Cloudflare-429 auf unsere IP nicht wiederholbar. Ads-Entwurf ns79… (nur Berner) NICHT angewendet; ersetzt durch Workflow wf_28f4453b-591 (CH-Lager 20–40 Produkte, Betreiber-Freigabe 21.12.). Hinweis: Gebotsstrategie seit 17.12. TARGET_SPEND → 0.20-Gebot wirkungslos.
 
