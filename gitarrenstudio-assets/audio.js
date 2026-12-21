@@ -180,7 +180,7 @@
   function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true, loop = false, nr, staerke} = {}) {
     const src = ctx.createBufferSource(), level = ctx.createGain();
     const node = {src, level, at, volume, done, nr, end: at + buffer.duration / rate, fade: Infinity,
-                  chord: chords.has(key), damp: damp && (chords.has(key) || key === 'K' || key === 'S' || key === 'X')};
+                  vorgabe: key==='voice'||!!nr||chords.has(key), chord: chords.has(key), damp: damp && (chords.has(key) || key === 'K' || key === 'S' || key === 'X')};
     src.buffer = buffer;
     src.loop = loop;
     src.playbackRate.value = rate;
@@ -253,6 +253,22 @@
     return true;
   }
 
+  // Ein Griff zum Vorhören, von der tiefsten gespielten Saite aufwärts.
+  // Aus derselben lokalen Bank wie Toncheck, Unterricht und Zeitlupe.
+  async function griff(tab) {
+    if (!/^[x0-5]{6}$/.test(tab)) return false;
+    stop();
+    const id=generation;
+    const teile=Array.from(tab,(b,i)=>b==='x'?null:saite(6-i,+b)).filter(Boolean);
+    const [,noten]=await Promise.all([unlock(),Promise.all(teile)]);
+    if(id!==generation)return false;
+    const at=now()+.018;
+    noten.forEach(({buffer,rate,nr},i)=>{
+      const t=at+i*.024;
+      release(play('griff',buffer,t,.37,{rate,nr}),t+1.15,.08);
+    });
+    return true;
+  }
   function pad(symbol) { return hit(symbol); }
 
   async function tone(symbol, frets) {
@@ -455,6 +471,12 @@
     onReady(at);
   }
 
-  window.Sound = Object.freeze({tab, unlock, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  function spieltVor(){
+    if(!playing.size)return false;
+    const t=now();
+    for(const node of playing)if(node.vorgabe&&node.at<=t&&node.end>t)return true;
+    return false;
+  }
+  window.Sound = Object.freeze({tab, unlock, griff, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     bewegungszeit, paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();
