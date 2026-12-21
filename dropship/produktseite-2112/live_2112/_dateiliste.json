@@ -1,0 +1,3524 @@
+[
+{
+"filename": "AGENTS.md",
+"size": "20010",
+"updatedAt": "2026-12-21T07:04:15Z",
+"checksumMd5": "11947bfa3323a9f8f0cb9f661769f36a"
+},
+{
+"filename": "assets/accordion-custom.js",
+"size": "2856",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "25a20073e137d5cbcec8fe9cec23e3de"
+},
+{
+"filename": "assets/anchored-popover.js",
+"size": "4941",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b4f18a97191d5f7e582fd75938cc7c63"
+},
+{
+"filename": "assets/announcement-bar.js",
+"size": "2809",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "36e29e5d660e823c068596f03a9c23c7"
+},
+{
+"filename": "assets/auto-close-details.js",
+"size": "593",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b43336b12161ce9b1742f7907323e160"
+},
+{
+"filename": "assets/base.css",
+"size": "104511",
+"updatedAt": "2026-11-23T02:33:53Z",
+"checksumMd5": "15dbb784f116d0bf2d5f10d53a399907"
+},
+{
+"filename": "assets/blog-posts-list.js",
+"size": "289",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "564ae49090a7cb44a94999c68ca28ff0"
+},
+{
+"filename": "assets/cart-discount.js",
+"size": "6939",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "69f7cdf7b47316eda1037478f225b850"
+},
+{
+"filename": "assets/cart-drawer.js",
+"size": "4584",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "669e32fed8023eae7d83f92e0c7508d8"
+},
+{
+"filename": "assets/cart-icon.js",
+"size": "4232",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d8f0a450e069261687550e8b1510c58f"
+},
+{
+"filename": "assets/cart-note.js",
+"size": "1219",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e33ad967b1a12a5236a6192d0da0bd71"
+},
+{
+"filename": "assets/collection-links.js",
+"size": "6079",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0b7bedf9f886e9f9b43de183d76da7d0"
+},
+{
+"filename": "assets/comparison-slider.js",
+"size": "4487",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "cbad3e1ec1ead981058cd0972dd67d56"
+},
+{
+"filename": "assets/component-cart-items.js",
+"size": "10347",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c1c0f4d46acf7306d6c92e6ce3b5403d"
+},
+{
+"filename": "assets/component-cart-quantity-selector.js",
+"size": "1468",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8511d392e186ece3acb77c0424188056"
+},
+{
+"filename": "assets/component-quantity-selector.js",
+"size": "8962",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d42713b24ff2b13bc7c80b138a0bae6b"
+},
+{
+"filename": "assets/component.js",
+"size": "9650",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b938b3f8d9d32191abb18b5019cfd26b"
+},
+{
+"filename": "assets/copy-to-clipboard.js",
+"size": "742",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "49f0850481d5bc7a1bc798d49825ece9"
+},
+{
+"filename": "assets/dialog.js",
+"size": "4573",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4471b3f54daefcdb11abe838cbaf755e"
+},
+{
+"filename": "assets/drag-zoom-wrapper.js",
+"size": "16152",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "49368603b54e0187dd9797c617a0e29a"
+},
+{
+"filename": "assets/ebay-bootstrap.css",
+"size": "122833",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "369800c2699271e4fe73e762715e498e"
+},
+{
+"filename": "assets/ebay-styles.css",
+"size": "8076",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b8feb1954e1492df453906189a47a49e"
+},
+{
+"filename": "assets/events.js",
+"size": "9561",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a33d609a9722166bd61f5d7691c67c2e"
+},
+{
+"filename": "assets/facets.js",
+"size": "26456",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "15861bc4012a6cffd283a12424a0db18"
+},
+{
+"filename": "assets/floating-panel.js",
+"size": "1839",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "87c74c2ebc952af8ea1f7faa1464452b"
+},
+{
+"filename": "assets/fly-to-cart.js",
+"size": "2566",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3bf08b479ba8020740c5e67bd1979d2f"
+},
+{
+"filename": "assets/focus.js",
+"size": "3338",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "93cef08f7646c03390b98ca3fc207854"
+},
+{
+"filename": "assets/gift-card-recipient-form.js",
+"size": "13524",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "06e564aa3ce0b25b6446a6225b4c2121"
+},
+{
+"filename": "assets/global.d.ts",
+"size": "1685",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c714d939d1f5d6f34a7feb2237b65921"
+},
+{
+"filename": "assets/header-actions.js",
+"size": "1151",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b84f18468b1125f531c1e78a5a4ce9f9"
+},
+{
+"filename": "assets/header-drawer.js",
+"size": "5469",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "867d4e68d35fa5aed6e0f8ad22dd65c8"
+},
+{
+"filename": "assets/header-menu.js",
+"size": "12678",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "64ebad19791a12f486cdffed0e8b061f"
+},
+{
+"filename": "assets/header.js",
+"size": "8632",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a1919a3566f0ff5757677a2e4b4d0647"
+},
+{
+"filename": "assets/icon-account.svg",
+"size": "430",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1e855a77e052c31df6a5d22194edf694"
+},
+{
+"filename": "assets/icon-add-to-cart.svg",
+"size": "566",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0e09f334225e6a8aa3a5e96cea7b993c"
+},
+{
+"filename": "assets/icon-arrow.svg",
+"size": "283",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "831f4e75081de201a6758bd34d45fd74"
+},
+{
+"filename": "assets/icon-available.svg",
+"size": "618",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c7158f81354c551e37c5f4f9f17df493"
+},
+{
+"filename": "assets/icon-caret.svg",
+"size": "265",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5bded8e71340ce25b38d10187a977ff7"
+},
+{
+"filename": "assets/icon-cart.svg",
+"size": "503",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e1f5aa72b798185e87f3be07a94a3770"
+},
+{
+"filename": "assets/icon-checkmark-burst.svg",
+"size": "1730",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9eb9d263753155260498c08644a9d433"
+},
+{
+"filename": "assets/icon-checkmark.svg",
+"size": "459",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1646af15d45cd9e5859b01d80165b143"
+},
+{
+"filename": "assets/icon-chevron-left.svg",
+"size": "281",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c472e27024b5c4d8f8bce49a7aac8209"
+},
+{
+"filename": "assets/icon-chevron-right.svg",
+"size": "281",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f1b9ea6a660c438e62a4cef28d005e5f"
+},
+{
+"filename": "assets/icon-close.svg",
+"size": "390",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "36f85933c31c2ab7b60a26c595d7270c"
+},
+{
+"filename": "assets/icon-delete.svg",
+"size": "773",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "dde7b45b21c4c2d2819c4ff3c1cbac7d"
+},
+{
+"filename": "assets/icon-discount.svg",
+"size": "592",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ea990ccb99e936cdde646f6562de08eb"
+},
+{
+"filename": "assets/icon-double-chevron.svg",
+"size": "215",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1917a728286096d88afbb26b279c712a"
+},
+{
+"filename": "assets/icon-error.svg",
+"size": "648",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c369491713254f68872e43e7889de942"
+},
+{
+"filename": "assets/icon-external.svg",
+"size": "430",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "19e2558780266d6637429939c302a4ae"
+},
+{
+"filename": "assets/icon-filter.svg",
+"size": "226",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bea699b5cbc47b72d1537ace7cfae340"
+},
+{
+"filename": "assets/icon-filters-close.svg",
+"size": "399",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "080e74e8f59a8e5bd14d39863fb75492"
+},
+{
+"filename": "assets/icon-grid-default.svg",
+"size": "6937",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0eb7421c035185e6fbf333e245091a57"
+},
+{
+"filename": "assets/icon-grid-dense.svg",
+"size": "3146",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "203697fbe7b0c0b48ab82db1bf20bb84"
+},
+{
+"filename": "assets/icon-info.svg",
+"size": "389",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4c82e1dca7c2992fabe83f2b04e7e17a"
+},
+{
+"filename": "assets/icon-inventory.svg",
+"size": "251",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7ed9c605d7cfe070e8782c71bdc96ae2"
+},
+{
+"filename": "assets/icon-menu.svg",
+"size": "341",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d331a711063220dbe768034c39a0f6a3"
+},
+{
+"filename": "assets/icon-minus.svg",
+"size": "235",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a3f8d7735085ca1a83f087e76121717b"
+},
+{
+"filename": "assets/icon-one-col-mobile.svg",
+"size": "243",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9cc1c4909945839b8bed088bc67d8e41"
+},
+{
+"filename": "assets/icon-orders.svg",
+"size": "670",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5f86dad381b83b9f8afbbcccdb065774"
+},
+{
+"filename": "assets/icon-pause.svg",
+"size": "345",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fd8cf8622cf673bd1303a8bd1976c589"
+},
+{
+"filename": "assets/icon-play.svg",
+"size": "386",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2d5bc5f773c5dddad854c04f8156c98a"
+},
+{
+"filename": "assets/icon-plus.svg",
+"size": "386",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b3bae609a9c0ff912f741df742b15ee5"
+},
+{
+"filename": "assets/icon-reset.svg",
+"size": "343",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6cd93f497a974fb225c2456a285a0c55"
+},
+{
+"filename": "assets/icon-search.svg",
+"size": "333",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8ab51bfda98c32759048d3160a266ec7"
+},
+{
+"filename": "assets/icon-shopify.svg",
+"size": "2675",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5a15cd438f2fd1b20b28cd68f830fc65"
+},
+{
+"filename": "assets/icon-unavailable.svg",
+"size": "825",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "03eba9e012e44e212c7703d07bbda6a3"
+},
+{
+"filename": "assets/jsconfig.json",
+"size": "271",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e6bb05a958bd6ffd03c346c208c32967"
+},
+{
+"filename": "assets/jumbo-text.js",
+"size": "6924",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d25a628a35cdd5cf47eec2ce2c717c1f"
+},
+{
+"filename": "assets/kategorie-banner-schuhe.jpg",
+"size": "171187",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "92cbd0ee41c31100c9d4dbce3fb57d15"
+},
+{
+"filename": "assets/layered-slideshow.js",
+"size": "18566",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "cb5bea68613383deba9ed03dbb8d9e27"
+},
+{
+"filename": "assets/local-pickup.js",
+"size": "2571",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f515302dc8320aced57d395c8a65bff5"
+},
+{
+"filename": "assets/localization.js",
+"size": "17545",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5ea7b8d3b7ae06a719026d52d2cf0c61"
+},
+{
+"filename": "assets/lspod-designer-v5-safe.js",
+"size": "51378",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "be85494be069a484807b65ee32261a8a"
+},
+{
+"filename": "assets/luxe-category-directory.css",
+"size": "4937",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a66c8692dcd515104bd246ff068792b2"
+},
+{
+"filename": "assets/luxe-category-directory.js",
+"size": "4543",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8f1d9bc69545d3cb52c893d740a7e1c6"
+},
+{
+"filename": "assets/luxe-category.css",
+"size": "7051",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c23e7c296735f98ee7e60f4bacc50c0c"
+},
+{
+"filename": "assets/luxe-clothing-ausblenden.json",
+"size": "1571",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7f27109aa5049125e80a0f3d0374861a"
+},
+{
+"filename": "assets/luxe-clothing-details-s001.json",
+"size": "80028",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "dd1771c9843d28231e20c62c59d94be3"
+},
+{
+"filename": "assets/luxe-clothing-details-s002.json",
+"size": "179143",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e17a1adb6e0368d3355d46a6ff2ddc1d"
+},
+{
+"filename": "assets/luxe-clothing-details-s003.json",
+"size": "62390",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "83b589d74988e47010fbf55c9752bf87"
+},
+{
+"filename": "assets/luxe-clothing-details-s004.json",
+"size": "404989",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c9d9650d067f01fe4d5945081ca582c6"
+},
+{
+"filename": "assets/luxe-clothing-details-s005.json",
+"size": "199221",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a163950a6b87c9372d45e99c986ce866"
+},
+{
+"filename": "assets/luxe-clothing-details-s006.json",
+"size": "148619",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "77e129c24b832b55a6185e1a58ce59ed"
+},
+{
+"filename": "assets/luxe-clothing-details-s007.json",
+"size": "134752",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0e1a66278548c65ebc64d8ed65502db7"
+},
+{
+"filename": "assets/luxe-clothing-details-s008.json",
+"size": "188570",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4c60f2a037c105e17f60293ff33c6292"
+},
+{
+"filename": "assets/luxe-clothing-details-s009.json",
+"size": "182434",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d65e9287c83db3dfcc6fa6d2ab18ae7c"
+},
+{
+"filename": "assets/luxe-clothing-details-s010.json",
+"size": "199058",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9ad9bcae45ab6bd9a0f09addb6a73886"
+},
+{
+"filename": "assets/luxe-clothing-details-s011.json",
+"size": "200666",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7a10e8b89702d958f5c5769bc1441b38"
+},
+{
+"filename": "assets/luxe-clothing-details-s012.json",
+"size": "149808",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0fd7e4c61453f8026845610de938d763"
+},
+{
+"filename": "assets/luxe-clothing-details-s013.json",
+"size": "150775",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3facf9d4a4f8a97bf93daaa317d4ae66"
+},
+{
+"filename": "assets/luxe-clothing-details-s014.json",
+"size": "194171",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0a546a3804100eabe4eb080f1cb921a1"
+},
+{
+"filename": "assets/luxe-clothing-details-s015.json",
+"size": "153318",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9464ffeef4f4bd9ee3ca3bb90a06c2d5"
+},
+{
+"filename": "assets/luxe-clothing-details-s016.json",
+"size": "166804",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0e2a3d48b3ccfc1595d790a05b55dbc9"
+},
+{
+"filename": "assets/luxe-clothing-details-s017.json",
+"size": "200153",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3735f27a78fb13b5726b8fa531f9affb"
+},
+{
+"filename": "assets/luxe-clothing-details-s018.json",
+"size": "191987",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b3d6287b976c250abdf6ef90a055b7c3"
+},
+{
+"filename": "assets/luxe-clothing-details-s019.json",
+"size": "182355",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1d5ecb7bcda201c682c93ac1ce5363be"
+},
+{
+"filename": "assets/luxe-clothing-details-s020.json",
+"size": "199390",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2c21241bae2c487f84df8105973aa76b"
+},
+{
+"filename": "assets/luxe-clothing-details-s021.json",
+"size": "194360",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "db1f277ca389a20e0d11066612628652"
+},
+{
+"filename": "assets/luxe-clothing-details-s022.json",
+"size": "125117",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "35b2a2d54cb7b9b5cb387bc5f7945267"
+},
+{
+"filename": "assets/luxe-clothing-details-s023.json",
+"size": "210406",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "07f149d58c9881b27ecbd5fe8f6e5749"
+},
+{
+"filename": "assets/luxe-clothing-details-s024.json",
+"size": "197714",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0d94005afdf9eccdddc96afa52b6bd34"
+},
+{
+"filename": "assets/luxe-clothing-details-s025.json",
+"size": "197929",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d83136f351831a2bc039d8f3b0fd59ea"
+},
+{
+"filename": "assets/luxe-clothing-details-s026.json",
+"size": "194478",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "28769028d94d282f68d76b2b9f4cab25"
+},
+{
+"filename": "assets/luxe-clothing-details-s027.json",
+"size": "188529",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "83d4dd9383b7a4350709e9433bdfd364"
+},
+{
+"filename": "assets/luxe-clothing-details-s028.json",
+"size": "180113",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "45d664bed2e7b14115b3a5a2a15456f6"
+},
+{
+"filename": "assets/luxe-clothing-details-s029.json",
+"size": "180863",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "82ad5dcdd0bcfb027046afcb7cdb1de7"
+},
+{
+"filename": "assets/luxe-clothing-details-s030.json",
+"size": "196814",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "409cd932e3d6d20d232bc97beb1f9a0a"
+},
+{
+"filename": "assets/luxe-clothing-details-s031.json",
+"size": "193352",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2a297c3017dffc4963bb4de9d11994c8"
+},
+{
+"filename": "assets/luxe-clothing-details-s032.json",
+"size": "198066",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "27e5c5240ae592e0998596edd14c28eb"
+},
+{
+"filename": "assets/luxe-clothing-details-s033.json",
+"size": "156586",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "76bdd9900693b34a5c3fc5a6da7138cd"
+},
+{
+"filename": "assets/luxe-clothing-details-s034.json",
+"size": "181347",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3eded7a40b97f931af3dac327be792e3"
+},
+{
+"filename": "assets/luxe-clothing-details-s035.json",
+"size": "191347",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5d07d39f7774235806cac5a9acac0d1b"
+},
+{
+"filename": "assets/luxe-clothing-details-s036.json",
+"size": "194896",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5d0285b5bd6d52a744ae4e003e270ce8"
+},
+{
+"filename": "assets/luxe-clothing-details-s037.json",
+"size": "185353",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6e04f6640d7e69ccc9902eededf7a765"
+},
+{
+"filename": "assets/luxe-clothing-details-s038.json",
+"size": "137542",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3daaf2dfcbc245b3c2b8f2901edba295"
+},
+{
+"filename": "assets/luxe-clothing-details-s039.json",
+"size": "190532",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "90639032652323d8c390464a413a2d4f"
+},
+{
+"filename": "assets/luxe-clothing-details-s040.json",
+"size": "199942",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d358c32ab578259bc5bfc2f19676a130"
+},
+{
+"filename": "assets/luxe-clothing-details-s041.json",
+"size": "179409",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e9938868e941f266f696f8f14ca3c35d"
+},
+{
+"filename": "assets/luxe-clothing-details-s042.json",
+"size": "170314",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "184f77b09716887e453d2ed737aab186"
+},
+{
+"filename": "assets/luxe-clothing-details-s043.json",
+"size": "197216",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "57f9187ec4752d743b1306dbb18c07ce"
+},
+{
+"filename": "assets/luxe-clothing-details-s044.json",
+"size": "181422",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f8967ef90874fe7cf177622e798c352a"
+},
+{
+"filename": "assets/luxe-clothing-details-s045.json",
+"size": "197115",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0e6a7d9ae614de23dcc16e12192b0d1e"
+},
+{
+"filename": "assets/luxe-clothing-details-s046.json",
+"size": "200587",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5ec7cf8809ea73466ba9d7c8a290826d"
+},
+{
+"filename": "assets/luxe-clothing-details-s047.json",
+"size": "198701",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0af690e49d5c1120b2d9237179d66f57"
+},
+{
+"filename": "assets/luxe-clothing-details-s048.json",
+"size": "197431",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "551f3a695fda94f5f03eadfe2f73929a"
+},
+{
+"filename": "assets/luxe-clothing-details-s049.json",
+"size": "187846",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "65207857bb98bb00b62c52c62ac0a471"
+},
+{
+"filename": "assets/luxe-clothing-details-s050.json",
+"size": "200331",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7f325ec17d4080436de0127bc28ec0f4"
+},
+{
+"filename": "assets/luxe-clothing-details-s051.json",
+"size": "156679",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "698a2c24ed5ce71a8ad1b87b4bc6cab9"
+},
+{
+"filename": "assets/luxe-clothing-index.json",
+"size": "547969",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "79d4f3f40f3e843177c001c39b922b7a"
+},
+{
+"filename": "assets/luxe-clothing-reference-gallery.json",
+"size": "243283",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4bf382c81c93e088a3ed89bf5a83a305"
+},
+{
+"filename": "assets/luxe-clothing-texts-de.json",
+"size": "401815",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "86cbb8664cddc2e10a3ead2297bc9482"
+},
+{
+"filename": "assets/luxe-clothing-variantenkarte.json",
+"size": "333774",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5790968bda235f40049578e0471e9899"
+},
+{
+"filename": "assets/luxe-clothing.css",
+"size": "22827",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d2c8da52a1870ee0c4467cda2ddfaebb"
+},
+{
+"filename": "assets/luxe-clothing.js",
+"size": "73490",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "aa759708998cf30c817f71d32e8f9c58"
+},
+{
+"filename": "assets/luxe-edit.css",
+"size": "63681",
+"updatedAt": "2026-12-13T22:06:48Z",
+"checksumMd5": "0587a0d0826e1a67d041538136d91ec6"
+},
+{
+"filename": "assets/luxe-edit.js",
+"size": "3120",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4aa19e8ff7993e0e8badad2f02cade4b"
+},
+{
+"filename": "assets/luxe-home-reviews.css",
+"size": "3504",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "314291bc7c01789dd02d4062721c3903"
+},
+{
+"filename": "assets/luxe-product-reviews.js",
+"size": "5383",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "02bd9bc13d038efdcefe0666a573b1bd"
+},
+{
+"filename": "assets/luxe-scroll-hero.js",
+"size": "5643",
+"updatedAt": "2026-11-22T20:49:09Z",
+"checksumMd5": "04b3735d3bb7b99cab6864d8dcdc9a67"
+},
+{
+"filename": "assets/luxe-studio-catalog.css",
+"size": "5494",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c0efff59a912e4c9762a0c936109ff76"
+},
+{
+"filename": "assets/luxe-studio-catalog.js",
+"size": "15697",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8057fa11a00f082732fc0f7d8b0ea3b4"
+},
+{
+"filename": "assets/luxe-studio.css",
+"size": "16328",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8e4df35d7e511be8cba9e57372f8618a"
+},
+{
+"filename": "assets/luxe-studio.js",
+"size": "39753",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8f02bd2801c0241a37305cf6a18e201a"
+},
+{
+"filename": "assets/luxestyle-app-180.png",
+"size": "2111",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3bb8a187ef2b587adaf7cbabf9a3c3c1"
+},
+{
+"filename": "assets/luxestyle-app-192.png",
+"size": "2203",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2c758049abf636f198dafe7d14da8026"
+},
+{
+"filename": "assets/luxestyle-app-512-maskable.png",
+"size": "5292",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "07bd61807f39b89decac51d79da8e3c8"
+},
+{
+"filename": "assets/luxestyle-app-512.png",
+"size": "6438",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "20ae8f87785b3a92192b46b46d8a2feb"
+},
+{
+"filename": "assets/luxestyle-manifest.json",
+"size": "828",
+"updatedAt": "2026-11-21T18:04:17Z",
+"checksumMd5": "fce50e004b89f4204b1c600f883a7487"
+},
+{
+"filename": "assets/luxestyle-manifest.json.liquid",
+"size": "684",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b1ab328f0377d997cfad2c9d86ca28bb"
+},
+{
+"filename": "assets/lx-outfit-cart.js",
+"size": "4939",
+"updatedAt": "2026-12-13T21:04:14Z",
+"checksumMd5": "4ed034742d2cc48258d0740ffd21d3f5"
+},
+{
+"filename": "assets/lx-outfit-filter.js",
+"size": "52914",
+"updatedAt": "2026-12-14T20:49:20Z",
+"checksumMd5": "e2386cf077b6f1eac6c6b8774492c54f"
+},
+{
+"filename": "assets/lx-outfit-shop.css",
+"size": "59737",
+"updatedAt": "2026-12-14T09:42:17Z",
+"checksumMd5": "6f22e92767584bc4b6a3c015303d3c29"
+},
+{
+"filename": "assets/lx-outfit-shop.js",
+"size": "68812",
+"updatedAt": "2026-12-13T21:04:14Z",
+"checksumMd5": "88a431481d8be0dc10b26f7b6ef6f870"
+},
+{
+"filename": "assets/lx-outfit.css",
+"size": "24716",
+"updatedAt": "2026-12-13T21:04:14Z",
+"checksumMd5": "b48072953adca8b0fb5ad8521ec7d36e"
+},
+{
+"filename": "assets/lx-outfit.js",
+"size": "64206",
+"updatedAt": "2026-12-13T21:04:14Z",
+"checksumMd5": "c201a61d102f027e47d03fe415ce2659"
+},
+{
+"filename": "assets/lx-scroll-szene.js",
+"size": "10115",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "867a6d890c993a35028c4b95e4f3c6bd"
+},
+{
+"filename": "assets/lx-story.js",
+"size": "17207",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "efa7750adce4336326eaf68f25794d4d"
+},
+{
+"filename": "assets/marquee.js",
+"size": "7617",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f877892dbd228aefa281f07ff8ab6d59"
+},
+{
+"filename": "assets/media-gallery.js",
+"size": "2618",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4496b06e4b20a09c0acfb16d91e26384"
+},
+{
+"filename": "assets/media.js",
+"size": "6766",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a290a3c21f2e7a22ff3628653e120ea8"
+},
+{
+"filename": "assets/money-formatting.js",
+"size": "6687",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7da6bd1bc9fe5979131b29ec9260d55d"
+},
+{
+"filename": "assets/morph.js",
+"size": "19317",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "58d477e341c1035af76f01d954cda8d1"
+},
+{
+"filename": "assets/overflow-list.css",
+"size": "1288",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1cf842b1ac615414465b03cef1b4ab61"
+},
+{
+"filename": "assets/overflow-list.js",
+"size": "11495",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "54f56aefcf501e7e103ad2414a0458bc"
+},
+{
+"filename": "assets/paginated-list-aspect-ratio.js",
+"size": "5419",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "da60f1118ea83c20921660241f1e2a67"
+},
+{
+"filename": "assets/paginated-list.js",
+"size": "10415",
+"updatedAt": "2026-11-23T02:34:07Z",
+"checksumMd5": "7e67baeb40d3f7dc7191fe0267313822"
+},
+{
+"filename": "assets/performance.js",
+"size": "1588",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "713cb2de96983008f8a722cef196a656"
+},
+{
+"filename": "assets/popover-polyfill.js",
+"size": "25893",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "260275a9bc513a0b076d6644adff5e51"
+},
+{
+"filename": "assets/predictive-search.js",
+"size": "13596",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a4e9ef8faf30233e2c4a90708215532d"
+},
+{
+"filename": "assets/price-per-item.js",
+"size": "4186",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bd5c7d94477fa36c272e935ec0252d03"
+},
+{
+"filename": "assets/product-card.js",
+"size": "21579",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "99ecf2ab96ec1881103c47dde636cf4d"
+},
+{
+"filename": "assets/product-custom-property.js",
+"size": "1043",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "03ac05d7b3f0483956dabaf9569c3f9f"
+},
+{
+"filename": "assets/product-form.js",
+"size": "27831",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7264c959fb58b4335712a9ae1d0f7c2c"
+},
+{
+"filename": "assets/product-hotspot.js",
+"size": "10580",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1acc2b9a233eabbdb312b5f1b06843db"
+},
+{
+"filename": "assets/product-inventory.js",
+"size": "1308",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "cd13225c0130726ad4dd4c2fe26af5bf"
+},
+{
+"filename": "assets/product-price.js",
+"size": "3084",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ebd92b78c8b8dc838dcd9deea0e3d3d0"
+},
+{
+"filename": "assets/product-recommendations.js",
+"size": "4881",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "76700c518b031c12eed747379efdcfdd"
+},
+{
+"filename": "assets/product-sku.js",
+"size": "2247",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f9e11a3fcca39b252b31e5f0c8cacca8"
+},
+{
+"filename": "assets/product-title-truncation.js",
+"size": "2311",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7ee7d84427bcc05649d7cbccc4baac3e"
+},
+{
+"filename": "assets/qr-code-generator.js",
+"size": "45556",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7f2a1555f006ebdc3a240d5a8d3eb6a3"
+},
+{
+"filename": "assets/qr-code-image.js",
+"size": "1032",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c85630daefa5fdd4f76cb0fabb2834b8"
+},
+{
+"filename": "assets/quick-add.js",
+"size": "11817",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "90e6c96cf84d55a3b673214a7a17a687"
+},
+{
+"filename": "assets/quick-order-list.js",
+"size": "17156",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1aa694e66a18a74f461b250254a69ad2"
+},
+{
+"filename": "assets/recently-viewed-products.js",
+"size": "1154",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c9b3d78dee56c21afcf4e71a38d6fce4"
+},
+{
+"filename": "assets/results-list.js",
+"size": "1968",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e8ec8ab0b3dbf711699a47f871a7af6c"
+},
+{
+"filename": "assets/rte-formatter.js",
+"size": "740",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "311f4bdf60b5f14da1576286f901b9e8"
+},
+{
+"filename": "assets/scrolling.js",
+"size": "12359",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1b08ebf66067c23fae7237973061bfee"
+},
+{
+"filename": "assets/search-page-input.js",
+"size": "1300",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c3230e0c9e844cdb49c2478b41d870c3"
+},
+{
+"filename": "assets/section-hydration.js",
+"size": "1289",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "84579a04e279c719e83ee93e3843ffb3"
+},
+{
+"filename": "assets/section-renderer.js",
+"size": "6692",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "95a6c503fecacff4430b891f4552d348"
+},
+{
+"filename": "assets/show-more.js",
+"size": "3964",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "24aa393a67d6d6f950b12dd92a857556"
+},
+{
+"filename": "assets/slideshow.js",
+"size": "28223",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "baff2df6840ceddd807d3aecba023bf1"
+},
+{
+"filename": "assets/sticky-add-to-cart.js",
+"size": "21471",
+"updatedAt": "2026-12-21T07:04:15Z",
+"checksumMd5": "e00efd3debd6e4e549b5cb75d84eb7e1"
+},
+{
+"filename": "assets/tati-model-hero-desktop.jpg",
+"size": "416778",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1effdb32d775ef2096ae48e3ddf8c212"
+},
+{
+"filename": "assets/tati-model-hero-mobil.jpg",
+"size": "348808",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f1b4ec969ce41db8a06e4665c58379dd"
+},
+{
+"filename": "assets/template-giftcard.css",
+"size": "3115",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0f4512f8432a25bc67babd74a271eca8"
+},
+{
+"filename": "assets/theme-editor.js",
+"size": "13698",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a73d236fdaa9507452488a8e5c0f9a2e"
+},
+{
+"filename": "assets/utilities.js",
+"size": "26477",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8401bd990b3c70db1c920910d5c91149"
+},
+{
+"filename": "assets/variant-picker.js",
+"size": "17520",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5d20c1b0055aeb44f176a532efeb3a3f"
+},
+{
+"filename": "assets/video-background.js",
+"size": "849",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f307b002b76a76fe544bae5eb479f07b"
+},
+{
+"filename": "assets/view-transitions.js",
+"size": "3961",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1b40b4025aa45e393e8d1da2594eee19"
+},
+{
+"filename": "assets/volume-pricing-info.js",
+"size": "2301",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "14eced0a9298d8ad7616eeab938fb988"
+},
+{
+"filename": "assets/volume-pricing.js",
+"size": "508",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d7a310b5d1380edc88020562eeb0422e"
+},
+{
+"filename": "assets/zoom-dialog.js",
+"size": "9371",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b5a8867b3e888dd548323ff5857d03ae"
+},
+{
+"filename": "blocks/accelerated-checkout.liquid",
+"size": "1243",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5cf129008c5d52b7d41356cb55b3e6bb"
+},
+{
+"filename": "blocks/accordion.liquid",
+"size": "7968",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "afbc2994159e396f5ef931b246a3e255"
+},
+{
+"filename": "blocks/add-to-cart.liquid",
+"size": "1228",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "708beacd9966087970a7077b551e9cac"
+},
+{
+"filename": "blocks/button.liquid",
+"size": "2412",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d74894826a8ee046a1bbb9e5a361ff79"
+},
+{
+"filename": "blocks/buy-buttons.liquid",
+"size": "43675",
+"updatedAt": "2026-12-13T21:04:11Z",
+"checksumMd5": "cf8cc27aa8b649167aae673131e42f41"
+},
+{
+"filename": "blocks/collection-card.liquid",
+"size": "4426",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fa4715b363b5b2fc3b6134f601a1d66e"
+},
+{
+"filename": "blocks/collection-title.liquid",
+"size": "8876",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "db63bb806b0ab7ec3ddb679b8b03162b"
+},
+{
+"filename": "blocks/comparison-slider.liquid",
+"size": "19940",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9103eb26f428dba3e89ef11564f0e13b"
+},
+{
+"filename": "blocks/contact-form-submit-button.liquid",
+"size": "2271",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4f63b307494365e9c432b1bf6bb31cfc"
+},
+{
+"filename": "blocks/contact-form.liquid",
+"size": "7204",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e3e16707e1f1992964ee4c458692a5d1"
+},
+{
+"filename": "blocks/custom-liquid.liquid",
+"size": "412",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ff3549a1c3293462c357c788b1d9fb6a"
+},
+{
+"filename": "blocks/email-signup.liquid",
+"size": "17901",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b00e43843280798fae024efa9c02b5d9"
+},
+{
+"filename": "blocks/featured-collection.liquid",
+"size": "434",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5e90816d4ec11a592f0565fbe96ed5db"
+},
+{
+"filename": "blocks/filters.liquid",
+"size": "43000",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "090246a5bc14500a17aeeeb7b3b329d8"
+},
+{
+"filename": "blocks/follow-on-shop.liquid",
+"size": "1420",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4b98f8847161b49e85d8fd1fb6af0492"
+},
+{
+"filename": "blocks/footer-copyright.liquid",
+"size": "1848",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9ee5752b7efde491b8d0ed511dbe80ec"
+},
+{
+"filename": "blocks/footer-policy-list.liquid",
+"size": "4985",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b6e43e5c6418c8d6958a5c11cffbc4d8"
+},
+{
+"filename": "blocks/group.liquid",
+"size": "11440",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "520f598290ca6e0c520ab074b7856f7c"
+},
+{
+"filename": "blocks/icon.liquid",
+"size": "7118",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4d2b33cba82cc4f8186179b945e730f0"
+},
+{
+"filename": "blocks/image.liquid",
+"size": "7395",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "18042fc7d2babe9258db61bb8c8ec7ca"
+},
+{
+"filename": "blocks/jumbo-text.liquid",
+"size": "2831",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b881f4a539b8522fc0ac3043e5d9985b"
+},
+{
+"filename": "blocks/logo.liquid",
+"size": "7147",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a79acddccfaaf84db050a8d274f3152a"
+},
+{
+"filename": "blocks/menu.liquid",
+"size": "8583",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c205125e7d6d0b4f7af6e479ff535dac"
+},
+{
+"filename": "blocks/page-content.liquid",
+"size": "141",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5fec5f7b1a3b108ad9aa66a0ba98fea0"
+},
+{
+"filename": "blocks/page.liquid",
+"size": "3041",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1b4b594bfcb19993cfdbb372fc1c20f8"
+},
+{
+"filename": "blocks/payment-icons.liquid",
+"size": "2834",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2db914a318b2053981bab436296c4073"
+},
+{
+"filename": "blocks/popup-link.liquid",
+"size": "5763",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e9ff4c0566f5651e8f3935dd2a8d858e"
+},
+{
+"filename": "blocks/price.liquid",
+"size": "9914",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "82cebdc905cad233d5f41fa1b4de74c5"
+},
+{
+"filename": "blocks/product-card.liquid",
+"size": "7081",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1dc61af88ef1cd0f63bad0b24b2e3a45"
+},
+{
+"filename": "blocks/product-custom-property.liquid",
+"size": "9790",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "66d5bd4dd43de39cb2a70c069f578a29"
+},
+{
+"filename": "blocks/product-description.liquid",
+"size": "8746",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7afd7876c5e174672e8b361da0dde89e"
+},
+{
+"filename": "blocks/product-inventory.liquid",
+"size": "4522",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e377d68be31a35f6348c7d8d852a59c6"
+},
+{
+"filename": "blocks/product-recommendations.liquid",
+"size": "14763",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "db1b36e47216da6e575401a9d3e492fb"
+},
+{
+"filename": "blocks/product-title.liquid",
+"size": "9654",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ae5d3f22b0e5093260f8b44c17da7c44"
+},
+{
+"filename": "blocks/quantity.liquid",
+"size": "139",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d4ef3e4bbc86f883cef84e60d9dba09c"
+},
+{
+"filename": "blocks/review.liquid",
+"size": "8210",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7f51e246da8264b6dcbfff8d0c973a4d"
+},
+{
+"filename": "blocks/sku.liquid",
+"size": "8388",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fda5c4b144edc056a18663dc7d50f807"
+},
+{
+"filename": "blocks/social-links.liquid",
+"size": "6130",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f96ba721f77a5d0976ad72d4afaf53dd"
+},
+{
+"filename": "blocks/spacer.liquid",
+"size": "4573",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "070cc735b154858e8493a377d44aa5ab"
+},
+{
+"filename": "blocks/swatches.liquid",
+"size": "4407",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "55f6be0eb65012d04b8ac2b96674c3f7"
+},
+{
+"filename": "blocks/text.liquid",
+"size": "8674",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "560f779914b25680c0ae71adeb0e66c1"
+},
+{
+"filename": "blocks/variant-picker.liquid",
+"size": "2257",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f299d1a228fcaa40fff605bdd6e3860e"
+},
+{
+"filename": "blocks/video.liquid",
+"size": "6083",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "29991d7f60ef22cfd113c1357b02727a"
+},
+{
+"filename": "blocks/_accordion-row.liquid",
+"size": "8003",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fa1d6e58660156ca1660cb84e57c4543"
+},
+{
+"filename": "blocks/_announcement.liquid",
+"size": "8101",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "05af35e397cd6f35ba6843fb85667bff"
+},
+{
+"filename": "blocks/_blog-post-card.liquid",
+"size": "2592",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "078a74b608c5a569151773c52d904234"
+},
+{
+"filename": "blocks/_blog-post-content.liquid",
+"size": "381",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9d472798ecda36b72ae8f9c8c0fb104f"
+},
+{
+"filename": "blocks/_blog-post-description.liquid",
+"size": "8337",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f11adb46dfbe58fe2517f751827b4645"
+},
+{
+"filename": "blocks/_blog-post-featured-image.liquid",
+"size": "6576",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4fb55014e1deda69552cc86c853a6f5f"
+},
+{
+"filename": "blocks/_blog-post-image.liquid",
+"size": "3144",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "486a1f69ce6d30fc2a17d9d6142adba5"
+},
+{
+"filename": "blocks/_blog-post-info-text.liquid",
+"size": "3954",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ad07bfe0a653a562dc2bb26d0e8e57ad"
+},
+{
+"filename": "blocks/_card.liquid",
+"size": "12997",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bb5bee92cf2a408b7a0806545f63f780"
+},
+{
+"filename": "blocks/_carousel-content.liquid",
+"size": "6138",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "02fc8af89ff849d609edbaa6c689038f"
+},
+{
+"filename": "blocks/_cart-products.liquid",
+"size": "2025",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "193086827f07d17455ea0288d7e206e9"
+},
+{
+"filename": "blocks/_cart-summary.liquid",
+"size": "5962",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "66b5e9725b95d2b001f4c97d33d5d970"
+},
+{
+"filename": "blocks/_cart-title.liquid",
+"size": "4028",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b2ba10f85d325cf1484ab280ba70c37e"
+},
+{
+"filename": "blocks/_collection-card-image.liquid",
+"size": "3801",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "28b9303e8e7ba08112b8f8597db2d99e"
+},
+{
+"filename": "blocks/_collection-card.liquid",
+"size": "3911",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4407ebab6d0f0cbb161ddfd3331bc96c"
+},
+{
+"filename": "blocks/_collection-image.liquid",
+"size": "4031",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c387423c09bd5a316d79db972e40b143"
+},
+{
+"filename": "blocks/_collection-info.liquid",
+"size": "3721",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1fdb14c2a8baa9972b2eb58b97e8bb8c"
+},
+{
+"filename": "blocks/_collection-link.liquid",
+"size": "4465",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "52299082f7964a52b46ec29ee9dea61d"
+},
+{
+"filename": "blocks/_content-without-appearance.liquid",
+"size": "2061",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "61c6d39aaf0f8762172cecad0d1ad36c"
+},
+{
+"filename": "blocks/_content.liquid",
+"size": "3261",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b6e697731d6fa1a0caf868fc26a22a63"
+},
+{
+"filename": "blocks/_divider.liquid",
+"size": "1530",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "248a50387880d1f8713548af2e1968f8"
+},
+{
+"filename": "blocks/_featured-blog-posts-card.liquid",
+"size": "6955",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f8f5733d9c038a861474266f45f2a88b"
+},
+{
+"filename": "blocks/_featured-blog-posts-image.liquid",
+"size": "2518",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "cc41f290032e6e96c9115c79b2ebf333"
+},
+{
+"filename": "blocks/_featured-blog-posts-title.liquid",
+"size": "9044",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "29fd9bc9308464d5c6047e3d31f4bdac"
+},
+{
+"filename": "blocks/_featured-product-gallery.liquid",
+"size": "1830",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "52dcb8e7b30dbe0c63bd3ed16c78caba"
+},
+{
+"filename": "blocks/_featured-product-information-carousel.liquid",
+"size": "6111",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9307c1ead4f2f0a34de08c7b6f4eff90"
+},
+{
+"filename": "blocks/_featured-product-price.liquid",
+"size": "2662",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "30861174f55f6ec4e9b9af872757aa33"
+},
+{
+"filename": "blocks/_featured-product.liquid",
+"size": "1353",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9adac1c08422c5d527ea5511b908a94f"
+},
+{
+"filename": "blocks/_footer-social-icons.liquid",
+"size": "530",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6783574d4a2754761aefe441de798636"
+},
+{
+"filename": "blocks/_header-logo.liquid",
+"size": "5787",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b23f02c261c8cb09436d26ecd306d510"
+},
+{
+"filename": "blocks/_header-menu.liquid",
+"size": "27337",
+"updatedAt": "2026-12-16T23:22:06Z",
+"checksumMd5": "0bbf2ff6774809bd5e3df293667d203e"
+},
+{
+"filename": "blocks/_heading.liquid",
+"size": "7347",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "51b024f66603b6b31d81ccd336d4e254"
+},
+{
+"filename": "blocks/_hotspot-product.liquid",
+"size": "3526",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "44c37aafd60c8bdf1eb7bd10f7998e31"
+},
+{
+"filename": "blocks/_image.liquid",
+"size": "4593",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7fcf25e23c348583f17dd2c3137ac31c"
+},
+{
+"filename": "blocks/_inline-collection-title.liquid",
+"size": "3941",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "401ddb21bf5e0c2a08d43f2a8b1718c5"
+},
+{
+"filename": "blocks/_inline-text.liquid",
+"size": "3685",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fd23fc02bf72884da644b8c31f550446"
+},
+{
+"filename": "blocks/_layered-slide.liquid",
+"size": "10647",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "98c59d54c375895a0ab3b6fb0e1219bc"
+},
+{
+"filename": "blocks/_marquee.liquid",
+"size": "4801",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "725553d7a3ab4e5d2ad1fd0bb63968ae"
+},
+{
+"filename": "blocks/_media-without-appearance.liquid",
+"size": "2340",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d38911df7ab2caf00a884614b735b7dd"
+},
+{
+"filename": "blocks/_product-card-gallery.liquid",
+"size": "5729",
+"updatedAt": "2026-12-17T12:11:58Z",
+"checksumMd5": "279ba9c1d8a6437736586ad1458bd904"
+},
+{
+"filename": "blocks/_product-card-group.liquid",
+"size": "11580",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "70a4dcab1184acc7882a085ff2e81e9d"
+},
+{
+"filename": "blocks/_product-card.liquid",
+"size": "3582",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6facff365b72bdcad5ed0d4f7ccc0fbb"
+},
+{
+"filename": "blocks/_product-details.liquid",
+"size": "18025",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4504e6d0159f41982797fc022aff00b9"
+},
+{
+"filename": "blocks/_product-list-button.liquid",
+"size": "2702",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ec0e94a2c56039ce824456391cd6890d"
+},
+{
+"filename": "blocks/_product-list-content.liquid",
+"size": "10040",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ec91876dc4e30dad38c3154ad7c5b19b"
+},
+{
+"filename": "blocks/_product-list-text.liquid",
+"size": "8697",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "13c3a5e0c7afcf9662cde871dc5d6092"
+},
+{
+"filename": "blocks/_product-media-gallery.liquid",
+"size": "7859",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9be3a3f355f1bcc385d41590a7ed22bf"
+},
+{
+"filename": "blocks/_search-input.liquid",
+"size": "6544",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "dc82315c679ff453a3c38a47414eaf7d"
+},
+{
+"filename": "blocks/_slide.liquid",
+"size": "13880",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "385ff7559b818c9b1700827b6d37bb15"
+},
+{
+"filename": "blocks/_social-link.liquid",
+"size": "2697",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "919f217fa7e97b894341c0ae74696ae3"
+},
+{
+"filename": "config/settings_data.json",
+"size": "8072",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bffffbeb42ee70df121c575a4347cf37"
+},
+{
+"filename": "config/settings_schema.json",
+"size": "54747",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "df6f8f092489586bbb39606c99089c27"
+},
+{
+"filename": "DESIGN.md",
+"size": "1797",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "878cebab534908a233a1d90281bdf10a"
+},
+{
+"filename": "layout/luxe-edit-preview.liquid",
+"size": "492",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a2f141a720bf82f851c22e67c423f2bc"
+},
+{
+"filename": "layout/password.liquid",
+"size": "4221",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f914a40f3b9f264bf8e266207019c0e8"
+},
+{
+"filename": "layout/theme.liquid",
+"size": "83224",
+"updatedAt": "2026-12-13T22:47:19Z",
+"checksumMd5": "c86ed7ccecacc4af0d3aedc1a825328f"
+},
+{
+"filename": "locales/bg.json",
+"size": "22146",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "05fa9a398f0dcf37b7d10ad34349be67"
+},
+{
+"filename": "locales/cs.json",
+"size": "17186",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e4c830ab61946b548dbacebe655903a0"
+},
+{
+"filename": "locales/cs.schema.json",
+"size": "49588",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "73e5ef5590d88de26d19cab3b033fbc4"
+},
+{
+"filename": "locales/da.json",
+"size": "15646",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3c6bdfb805404e393e1f4e67858e599b"
+},
+{
+"filename": "locales/da.schema.json",
+"size": "47429",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5b669c08b18e318ffb9b124fa05738aa"
+},
+{
+"filename": "locales/de.json",
+"size": "57818",
+"updatedAt": "2026-12-20T12:49:08Z",
+"checksumMd5": "0a0b701660ff02bafbc8f4efa1bfe5cf"
+},
+{
+"filename": "locales/de.schema.json",
+"size": "52041",
+"updatedAt": "2026-11-21T18:04:15Z",
+"checksumMd5": "5f92961ae40d9c47527c535cc5398bfd"
+},
+{
+"filename": "locales/el.json",
+"size": "23627",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0b6921d8815e1cebc5ace593939598c3"
+},
+{
+"filename": "locales/en.default.json",
+"size": "55090",
+"updatedAt": "2026-12-20T12:49:08Z",
+"checksumMd5": "ea17f407573850f7bb297fd7155c617c"
+},
+{
+"filename": "locales/en.default.schema.json",
+"size": "53135",
+"updatedAt": "2026-11-21T18:04:16Z",
+"checksumMd5": "05a7248302f94b090dce1f724b3a9616"
+},
+{
+"filename": "locales/es.json",
+"size": "17356",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fd29b44663ff0824b7980af95b2f20e1"
+},
+{
+"filename": "locales/es.schema.json",
+"size": "50948",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3d5754482c4a34ac5c50b3d2811cd7c7"
+},
+{
+"filename": "locales/fi.json",
+"size": "16067",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9a1749d7d4ed1d4c3b39838be20163df"
+},
+{
+"filename": "locales/fi.schema.json",
+"size": "48303",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "626bf903bd4f6405fe02b831b99d6444"
+},
+{
+"filename": "locales/fr.json",
+"size": "61229",
+"updatedAt": "2026-12-20T12:49:08Z",
+"checksumMd5": "9594c9d296bf9011c9f20fe073836a82"
+},
+{
+"filename": "locales/fr.schema.json",
+"size": "53364",
+"updatedAt": "2026-11-21T18:04:16Z",
+"checksumMd5": "2aeb2229a250a67bdf43ff58762c2e92"
+},
+{
+"filename": "locales/hr.json",
+"size": "17000",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a6d693766f5e7a4499cc93fd0c7db883"
+},
+{
+"filename": "locales/hu.json",
+"size": "17518",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fa809227e7441dc726aa611efc578912"
+},
+{
+"filename": "locales/id.json",
+"size": "15729",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6d8b2b8827e08ebf93832faa3bb2287e"
+},
+{
+"filename": "locales/it.json",
+"size": "59012",
+"updatedAt": "2026-12-13T22:48:54Z",
+"checksumMd5": "e494847036b77db576a85da24b45b137"
+},
+{
+"filename": "locales/it.schema.json",
+"size": "51100",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f7eef4e03501e10b496e949be031569e"
+},
+{
+"filename": "locales/ja.json",
+"size": "18344",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "63e5239af673ccdf0c249f7e32ab1671"
+},
+{
+"filename": "locales/ja.schema.json",
+"size": "53542",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "37ec4c286f3caa8af1689ab20c72c5bc"
+},
+{
+"filename": "locales/ko.json",
+"size": "16648",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8e21f22caf2e61d21dc48148f94ad202"
+},
+{
+"filename": "locales/ko.schema.json",
+"size": "49222",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "45da1344ef46fe4f936672b6f4cde21f"
+},
+{
+"filename": "locales/lt.json",
+"size": "17860",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0b5dbed7bd788144cc5eae74f0f6dfe3"
+},
+{
+"filename": "locales/nb.json",
+"size": "15552",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a1fb7f00cf1c462ac9706b4230c9c311"
+},
+{
+"filename": "locales/nb.schema.json",
+"size": "47238",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9d03c0d5de40c218bcece1f9c253392b"
+},
+{
+"filename": "locales/nl.json",
+"size": "16550",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "778a377d1c925d8d0d9d7d84c78bd9ee"
+},
+{
+"filename": "locales/nl.schema.json",
+"size": "47866",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8eba87f6d4319b78202807d49e147aa1"
+},
+{
+"filename": "locales/pl.json",
+"size": "17208",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c49d6e47430de2c9cea3a5dc5a59d5d1"
+},
+{
+"filename": "locales/pl.schema.json",
+"size": "50094",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e68afeeff952f22c0722b3bfca336de9"
+},
+{
+"filename": "locales/pt-BR.json",
+"size": "16695",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8fa1fab563669c8df2e6ed7485909cec"
+},
+{
+"filename": "locales/pt-BR.schema.json",
+"size": "49635",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "75efb63b3ee6bfa4260da204448cef11"
+},
+{
+"filename": "locales/pt-PT.json",
+"size": "17143",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "601c20050f72644033c6f75824028ad9"
+},
+{
+"filename": "locales/pt-PT.schema.json",
+"size": "51070",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0820dc98adcfb5b828b0b078df7c5d89"
+},
+{
+"filename": "locales/ro.json",
+"size": "17318",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "13084c8b6873ad4b39b80935ba6b75c5"
+},
+{
+"filename": "locales/ru.json",
+"size": "23080",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2506c5304fceddc686ff5ec53209efb5"
+},
+{
+"filename": "locales/sk.json",
+"size": "17219",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "769eacdf7c2e9e77d3624b80c6d8854f"
+},
+{
+"filename": "locales/sl.json",
+"size": "17238",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1382fed1bb4940bf410ad3a5d6995b50"
+},
+{
+"filename": "locales/sv.json",
+"size": "15815",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "66eb5e3f23dca2b270f075a626b99759"
+},
+{
+"filename": "locales/sv.schema.json",
+"size": "47213",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d96e7136b8b8038502f32a142be2a876"
+},
+{
+"filename": "locales/th.json",
+"size": "25417",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ceaa00fe61e384d54a8ca6b15fc8fdf4"
+},
+{
+"filename": "locales/th.schema.json",
+"size": "79570",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "61f32ed18e6a3bacab28787a792266de"
+},
+{
+"filename": "locales/tr.json",
+"size": "16531",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f76ff2de5298ee1c1edaf909c0fdffa9"
+},
+{
+"filename": "locales/tr.schema.json",
+"size": "49268",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2048403fcbd9ae7b91524f08d52a694d"
+},
+{
+"filename": "locales/vi.json",
+"size": "18097",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "cce81fee01511a9f84906a98a4859dd5"
+},
+{
+"filename": "locales/zh-CN.json",
+"size": "15102",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5b0919b77c10340dd50c5f024cf6e07c"
+},
+{
+"filename": "locales/zh-CN.schema.json",
+"size": "44971",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3d26cac1a491896d7348d942bd2c1902"
+},
+{
+"filename": "locales/zh-TW.json",
+"size": "15292",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "04fba729d28ec9d048ede2a78c4732c9"
+},
+{
+"filename": "locales/zh-TW.schema.json",
+"size": "44906",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "268affcbda822c518b197cf6e939544a"
+},
+{
+"filename": "sections/carousel.liquid",
+"size": "9780",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ba56fd31fc36af4d5dcf9d9e2859f59e"
+},
+{
+"filename": "sections/collection-links.liquid",
+"size": "8783",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "aa037a69ec9e40bd56c9df58798183e8"
+},
+{
+"filename": "sections/collection-list.liquid",
+"size": "26676",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "33f529fee39a722f8f1849e456760ecc"
+},
+{
+"filename": "sections/custom-liquid.liquid",
+"size": "1670",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7cdc881360a5496197b6b0267f08b43e"
+},
+{
+"filename": "sections/divider.liquid",
+"size": "3046",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "acefc415a92f3ed73121a1d162bb0784"
+},
+{
+"filename": "sections/featured-blog-posts.liquid",
+"size": "13127",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4e9fc378ed4977977d6c1040ed8f2193"
+},
+{
+"filename": "sections/featured-product-information.liquid",
+"size": "5968",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5715fa6d47be6a925313e2a8cd088946"
+},
+{
+"filename": "sections/featured-product.liquid",
+"size": "5516",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "dd23b8d826bf774ff1f3da45cad59434"
+},
+{
+"filename": "sections/footer-group.json",
+"size": "22097",
+"updatedAt": "2026-12-18T20:07:07Z",
+"checksumMd5": "26a37aeee2c55c5b0c87e4d0b5e16e55"
+},
+{
+"filename": "sections/footer-utilities.liquid",
+"size": "4337",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b9cf3430ca0ab6a1f203632f050b4f10"
+},
+{
+"filename": "sections/footer.liquid",
+"size": "6020",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d10e844e3b7aa7c9029b597c43de865b"
+},
+{
+"filename": "sections/header-announcements.liquid",
+"size": "5415",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a923b48f858e861ceec9c705dd38a9d4"
+},
+{
+"filename": "sections/header-group.json",
+"size": "13710",
+"updatedAt": "2026-12-15T12:01:37Z",
+"checksumMd5": "1b0a18b10fa9f7ddb298b0151cc0504c"
+},
+{
+"filename": "sections/header.liquid",
+"size": "50496",
+"updatedAt": "2026-12-16T11:01:18Z",
+"checksumMd5": "1858aa9f00cdb6c9d2aeea7a506e6170"
+},
+{
+"filename": "sections/hero.liquid",
+"size": "44919",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "cc204e5fb017308c8934da4b774ba754"
+},
+{
+"filename": "sections/layered-slideshow.liquid",
+"size": "15012",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "579f2569b389733777fba030f073a4ff"
+},
+{
+"filename": "sections/logo.liquid",
+"size": "8447",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "db049c175b6735034c099badad530519"
+},
+{
+"filename": "sections/lux-assistent.liquid",
+"size": "52916",
+"updatedAt": "2026-12-06T23:44:44Z",
+"checksumMd5": "18434533608f11d96da9e4b4f7cfe9f0"
+},
+{
+"filename": "sections/lux-merkliste.liquid",
+"size": "11255",
+"updatedAt": "2026-12-12T15:17:29Z",
+"checksumMd5": "1e1e5aad4e7c1576f4056db66e8d163a"
+},
+{
+"filename": "sections/luxe-category.liquid",
+"size": "11838",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "838960ab29d146781d39861a6b8eb7a3"
+},
+{
+"filename": "sections/luxe-clothing.liquid",
+"size": "30450",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7d49f52313723b19131ace71ac12a5a2"
+},
+{
+"filename": "sections/luxe-edit-home.liquid",
+"size": "93073",
+"updatedAt": "2026-12-17T19:16:51Z",
+"checksumMd5": "6d95648398ef75e2b1c2ffec65edfed3"
+},
+{
+"filename": "sections/luxe-home-reviews.liquid",
+"size": "6171",
+"updatedAt": "2026-12-16T21:57:53Z",
+"checksumMd5": "ff38c5272a8dec79a7dfc49667d3d6ff"
+},
+{
+"filename": "sections/luxe-studio.liquid",
+"size": "14091",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "17178c2e707343dbc19f38951f4ec69e"
+},
+{
+"filename": "sections/luxe-videos.liquid",
+"size": "2780",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2223169e4607b58e874281bb54934c0d"
+},
+{
+"filename": "sections/lx-collection-details.liquid",
+"size": "9316",
+"updatedAt": "2026-12-03T09:39:43Z",
+"checksumMd5": "c288d540a57a3085e438e7ede23a2fb5"
+},
+{
+"filename": "sections/lx-collection-welten.liquid",
+"size": "39043",
+"updatedAt": "2026-12-17T15:04:33Z",
+"checksumMd5": "57a5f0a6cb06da88a8641eff701c7324"
+},
+{
+"filename": "sections/lx-main-collection-kompakt.liquid",
+"size": "8273",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0b0256a3f4aaf596a7619595b1d3d309"
+},
+{
+"filename": "sections/lx-outfit-filter.liquid",
+"size": "1170",
+"updatedAt": "2026-12-13T21:04:12Z",
+"checksumMd5": "6e71ca5d4258baa5c365954b802928d7"
+},
+{
+"filename": "sections/lx-outfit-shop.liquid",
+"size": "1252",
+"updatedAt": "2026-12-13T21:04:12Z",
+"checksumMd5": "c2bbff8454c06ab0a43875b43b732dd8"
+},
+{
+"filename": "sections/lx-outfit.liquid",
+"size": "4554",
+"updatedAt": "2026-12-14T07:21:51Z",
+"checksumMd5": "d14f1a56477130ac7ba61ced313ec7e3"
+},
+{
+"filename": "sections/lx-scroll-szene.liquid",
+"size": "3091",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e343ce7b160460b302296433dc03e391"
+},
+{
+"filename": "sections/lx-story-platz.liquid",
+"size": "2280",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6b28ddee4c4a829b00149d6228c1d436"
+},
+{
+"filename": "sections/lx-story-testseite.liquid",
+"size": "1518",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a98b0867e73e09d12ea61e40400abe57"
+},
+{
+"filename": "sections/lx-story.liquid",
+"size": "23438",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "de87f27cef5bb532031cd9ee3b23f1db"
+},
+{
+"filename": "sections/main-404.liquid",
+"size": "4010",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f3beb7e56143e3eb81aae561c46035ec"
+},
+{
+"filename": "sections/main-blog-post.liquid",
+"size": "4662",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2e500257e033f5edb460601ae10e43f1"
+},
+{
+"filename": "sections/main-blog.liquid",
+"size": "5935",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "de11a671514d73d84f97149c8679db73"
+},
+{
+"filename": "sections/main-cart.liquid",
+"size": "5087",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1bc1cbca69370c585de12d77033b8c24"
+},
+{
+"filename": "sections/main-collection-list.liquid",
+"size": "7563",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "078527ba4b7c23afff6e8b628debfaea"
+},
+{
+"filename": "sections/main-collection.liquid",
+"size": "7807",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f928eda786bfa8cb29905a5ecf1ecd0c"
+},
+{
+"filename": "sections/main-page.liquid",
+"size": "2024",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "76f7ff5c434b142d345c0453b6ccab40"
+},
+{
+"filename": "sections/marquee.liquid",
+"size": "4131",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "32d734c004409147481f8d9ee1f99c20"
+},
+{
+"filename": "sections/media-with-content.liquid",
+"size": "12566",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f3469d648cc19c0f3f3c863628ed112b"
+},
+{
+"filename": "sections/password-footer.liquid",
+"size": "2161",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ecc1bfa9273b666550f34e9e6d0f7381"
+},
+{
+"filename": "sections/password.liquid",
+"size": "8812",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9e648156eac6bdc49794998e0b2b1591"
+},
+{
+"filename": "sections/predictive-search-empty.liquid",
+"size": "290",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "fb3b2c70237c87004b88fc68d1103155"
+},
+{
+"filename": "sections/predictive-search.liquid",
+"size": "6442",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "08db37ad9fa75ff765a150b35dc473de"
+},
+{
+"filename": "sections/product-hotspots.liquid",
+"size": "19324",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3972c25009f260a426d2359caab1f73b"
+},
+{
+"filename": "sections/product-information.liquid",
+"size": "25993",
+"updatedAt": "2026-12-17T17:55:46Z",
+"checksumMd5": "5456a323dd9905509c49846d746626cc"
+},
+{
+"filename": "sections/product-list.liquid",
+"size": "27541",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "182f1520ce99f02d0b0a8297dc758aa4"
+},
+{
+"filename": "sections/product-recommendations.liquid",
+"size": "20208",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "96a198df38eb97e0625a8d25cb0d0fca"
+},
+{
+"filename": "sections/quick-order-list.liquid",
+"size": "37310",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9499b7cf163ce5cf1303ee21642d5aa1"
+},
+{
+"filename": "sections/search-header.liquid",
+"size": "1896",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "89fd7b9ff7eabd8f2908033c0fd2b05f"
+},
+{
+"filename": "sections/search-results.liquid",
+"size": "6336",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b7b87601578c6bafbf963de25a82d2f8"
+},
+{
+"filename": "sections/section-rendering-product-card.liquid",
+"size": "2296",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e7e85812495e9d00850b29702d7d024d"
+},
+{
+"filename": "sections/section.liquid",
+"size": "54700",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4b85af40c0f9c7e1b615e49d40bc04f4"
+},
+{
+"filename": "sections/slideshow.liquid",
+"size": "16328",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4f1b23b494cf3f1a3e131a86160ec1b1"
+},
+{
+"filename": "sections/_blocks.liquid",
+"size": "9653",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2fc05517116234cf6dc7bf537157dcfa"
+},
+{
+"filename": "snippets/accordion-custom-component.liquid",
+"size": "3614",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "639180dfb3c15fdc20cdc5bd0eea4afe"
+},
+{
+"filename": "snippets/add-to-cart-button.liquid",
+"size": "2545",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f916546f9c1b168332c1b09ab12b8bee"
+},
+{
+"filename": "snippets/background-media.liquid",
+"size": "4353",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "eb88d030ea03bf4da7780587be440705"
+},
+{
+"filename": "snippets/bento-grid.liquid",
+"size": "5127",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6c2a27f10bdf5482c2f12f2be96fa926"
+},
+{
+"filename": "snippets/blog-comment-form.liquid",
+"size": "5982",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f817281d5f38d81c6eb2d0ddff560e3a"
+},
+{
+"filename": "snippets/border-override.liquid",
+"size": "365",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "41ac2766bda09c539a4c70f635386c69"
+},
+{
+"filename": "snippets/button.liquid",
+"size": "976",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "34114406a444a5dfa07153af68f65ba6"
+},
+{
+"filename": "snippets/buy-buttons-styles.liquid",
+"size": "7527",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "358a689fb3745d2cb94860aa89e47998"
+},
+{
+"filename": "snippets/card-gallery.liquid",
+"size": "16556",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c1e376a94ce73e6ffa2dd7d970ebefff"
+},
+{
+"filename": "snippets/cart-bubble.liquid",
+"size": "1815",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4bcd0159467fce6ccdcc586b81595415"
+},
+{
+"filename": "snippets/cart-items-component.liquid",
+"size": "2130",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f3275bb42e8aa1dd172895f37f83dd62"
+},
+{
+"filename": "snippets/cart-products.liquid",
+"size": "30195",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "86a84bf9ff1862b97025bd1a841b8080"
+},
+{
+"filename": "snippets/cart-summary.liquid",
+"size": "26019",
+"updatedAt": "2026-12-16T13:47:16Z",
+"checksumMd5": "cb33c03f896ebd3ca3588129125bdb6c"
+},
+{
+"filename": "snippets/checkbox.liquid",
+"size": "1691",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "93494d41297de8aa9be1e3391e7b5ddd"
+},
+{
+"filename": "snippets/collection-card.liquid",
+"size": "3976",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c872912869914f05ffb9188d86bb52f0"
+},
+{
+"filename": "snippets/color-schemes.liquid",
+"size": "6597",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ca39ec108530317c2a08b10daa3e0577"
+},
+{
+"filename": "snippets/divider.liquid",
+"size": "2166",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a1398cefdf5d2e519e8e778d6803bf84"
+},
+{
+"filename": "snippets/ebay-default.liquid",
+"size": "16197",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2461d5e16e19da348a630e94e2abcca0"
+},
+{
+"filename": "snippets/editorial-blog-grid.liquid",
+"size": "3078",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "53b34706bb2e3ac75a12b18be783c14c"
+},
+{
+"filename": "snippets/editorial-collection-grid.liquid",
+"size": "2934",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "22d25f31eb46b35273f33b64e2ed6834"
+},
+{
+"filename": "snippets/editorial-product-grid.liquid",
+"size": "3225",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "feeb74af6495e72f0468a17bd94f6f61"
+},
+{
+"filename": "snippets/filter-remove-buttons.liquid",
+"size": "4494",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ecbef65ba8b7c53617f6fa4516b89146"
+},
+{
+"filename": "snippets/fonts.liquid",
+"size": "969",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a97cffa1c4a3eeaf61145d3c67aac0c3"
+},
+{
+"filename": "snippets/format-price.liquid",
+"size": "1003",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8240542d7c4656f2b53456522d5c21b8"
+},
+{
+"filename": "snippets/gap-style.liquid",
+"size": "927",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "183f35396f4b7fe54eceecc8270271bd"
+},
+{
+"filename": "snippets/gift-card-recipient-form-styles.liquid",
+"size": "6039",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8f998f336340141ed7ed8b298c3191e7"
+},
+{
+"filename": "snippets/gift-card-recipient-form.liquid",
+"size": "7171",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "303b59bbb48ad70b851e9cc2c024add2"
+},
+{
+"filename": "snippets/grid-density-controls.liquid",
+"size": "8541",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "896a1da0396e22fcad0a6e1b3e268736"
+},
+{
+"filename": "snippets/group.liquid",
+"size": "2721",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d9c93812a848f6714d4900e0fe945d74"
+},
+{
+"filename": "snippets/header-actions.liquid",
+"size": "23905",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4988d02ebc5c4569a00cb87fbf0a1646"
+},
+{
+"filename": "snippets/header-drawer.liquid",
+"size": "60168",
+"updatedAt": "2026-12-16T23:14:38Z",
+"checksumMd5": "ad50100531e3fba066f6ab0b6b5a64e5"
+},
+{
+"filename": "snippets/header-row.liquid",
+"size": "2962",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "585d2adb5f70a0eead98502639af1a31"
+},
+{
+"filename": "snippets/icon-or-image.liquid",
+"size": "1396",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b812a996f71059b206718dae4edddbb8"
+},
+{
+"filename": "snippets/icon.liquid",
+"size": "133281",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bae5a7489642235f437f8072be3b7c56"
+},
+{
+"filename": "snippets/image.liquid",
+"size": "1523",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e6e159595a30e79d5a6177a72a28f544"
+},
+{
+"filename": "snippets/jumbo-text.liquid",
+"size": "5152",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3ffc265b19a7ee280db07a505541bb67"
+},
+{
+"filename": "snippets/layout-panel-style.liquid",
+"size": "1186",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f848fa18ac93d053be9a93faa65f0562"
+},
+{
+"filename": "snippets/link-featured-image.liquid",
+"size": "1558",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d4fcae26294d36f21e1fe844b85e65c0"
+},
+{
+"filename": "snippets/list-filter.liquid",
+"size": "29921",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "768720207b487a588b5c01f96922177c"
+},
+{
+"filename": "snippets/localization-form.liquid",
+"size": "17384",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "35fb4e23013ff4b1fa74744ecd3988bd"
+},
+{
+"filename": "snippets/ls-lieferzeit.liquid",
+"size": "1694",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "774fa24014b9491d4c91004bea34efd8"
+},
+{
+"filename": "snippets/lspod-designzwang.liquid",
+"size": "823",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "abe88497cd15c783573f4e3e945b6ea5"
+},
+{
+"filename": "snippets/luxe-category-directory.liquid",
+"size": "7755",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "91c5a60f4213374ee1ae7384bc9e1a85"
+},
+{
+"filename": "snippets/luxe-clothing-asset-manifest.liquid",
+"size": "3917",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e384e40aae88e0282e83cbd8e05c36e9"
+},
+{
+"filename": "snippets/luxe-clothing-shop-offers.liquid",
+"size": "11927",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "26042af512c4dcfa2b3197dc085773d5"
+},
+{
+"filename": "snippets/luxe-product-review-data.liquid",
+"size": "3393",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0aff73416bf88b8f3bbbe3f4fc20acbe"
+},
+{
+"filename": "snippets/luxe-selfdesign-cover.liquid",
+"size": "3841",
+"updatedAt": "2026-12-12T14:54:02Z",
+"checksumMd5": "0553bd03623d5d614f506f02284d8fac"
+},
+{
+"filename": "snippets/luxe-studio-blank-eligible.liquid",
+"size": "1365",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "89eea97931f469cb8882584140e7f41d"
+},
+{
+"filename": "snippets/luxe-studio-catalog-colors.liquid",
+"size": "2786",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f2baf4acc244ff56fb1902a3d5c44d26"
+},
+{
+"filename": "snippets/luxe-studio-navigation-link.liquid",
+"size": "3528",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d72b2a927f66a5a56da7c66c5a3e484e"
+},
+{
+"filename": "snippets/luxe-studio-variant-facts.liquid",
+"size": "11667",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "882117e8033f7914943fa7a6bb0bb1db"
+},
+{
+"filename": "snippets/luxe-video-karte.liquid",
+"size": "3557",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9ea8d554c1fe1cabe19803b5ec8b7104"
+},
+{
+"filename": "snippets/luxe-videos-zeile.liquid",
+"size": "9059",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7886452e6e02fffb07e9f2974f2cb14f"
+},
+{
+"filename": "snippets/lx-ankuendigung-stabil.liquid",
+"size": "889",
+"updatedAt": "2026-12-03T21:34:29Z",
+"checksumMd5": "5ad51d19f295b6e65c8ce17052f86740"
+},
+{
+"filename": "snippets/lx-atelier-start.liquid",
+"size": "14656",
+"updatedAt": "2026-12-13T21:04:12Z",
+"checksumMd5": "c7697ff9b1055f4a4da360679b323323"
+},
+{
+"filename": "snippets/lx-collection-welten-card.liquid",
+"size": "1802",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9afbe0e65d537a26e46abd18b333dd44"
+},
+{
+"filename": "snippets/lx-de-start.liquid",
+"size": "10248",
+"updatedAt": "2026-12-17T19:16:24Z",
+"checksumMd5": "c5ec1f9682841a9108dcff358b9b6166"
+},
+{
+"filename": "snippets/lx-edit-glamour.liquid",
+"size": "2860",
+"updatedAt": "2026-12-05T20:19:31Z",
+"checksumMd5": "f2d2887563ff9df6e87334be4ce2ca91"
+},
+{
+"filename": "snippets/lx-edit-karte.liquid",
+"size": "2123",
+"updatedAt": "2026-12-17T12:11:58Z",
+"checksumMd5": "1a07393fe73e50d95fa4e8ef69f79fde"
+},
+{
+"filename": "snippets/lx-edit-streetwear.liquid",
+"size": "3298",
+"updatedAt": "2026-12-04T15:51:19Z",
+"checksumMd5": "3bbf9ef263cb6fe4c5282c9f27a1148a"
+},
+{
+"filename": "snippets/lx-gpsr-eu.liquid",
+"size": "3155",
+"updatedAt": "2026-12-17T18:01:48Z",
+"checksumMd5": "d644274bcfb4c6aef9c6fa167101cccf"
+},
+{
+"filename": "snippets/lx-intro-kuerzen.liquid",
+"size": "1327",
+"updatedAt": "2026-12-03T07:45:02Z",
+"checksumMd5": "87f1c18826a6599e7fca69c6a69d66bd"
+},
+{
+"filename": "snippets/lx-karten-href.liquid",
+"size": "1026",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "e2584907c63b9be7de111896c3ded8d9"
+},
+{
+"filename": "snippets/lx-kaufbar-preis.liquid",
+"size": "811",
+"updatedAt": "2026-12-17T12:11:55Z",
+"checksumMd5": "2728748168aa317e9771491a7aa419bb"
+},
+{
+"filename": "snippets/lx-kopf-bewegt.liquid",
+"size": "14503",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0f2c7d9df8afd59bcbec338062a73c30"
+},
+{
+"filename": "snippets/lx-kopf-chips.liquid",
+"size": "15920",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "74104de0caa980fb1d751e0261f5d6bd"
+},
+{
+"filename": "snippets/lx-kopf-kompakt.liquid",
+"size": "11902",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a27ed6b6248968534648517fd58f8cd0"
+},
+{
+"filename": "snippets/lx-kopf-pfad.liquid",
+"size": "7551",
+"updatedAt": "2026-12-03T10:30:15Z",
+"checksumMd5": "2cbd5cfa355cc335c1818909c2b561cf"
+},
+{
+"filename": "snippets/lx-menu-knoten.liquid",
+"size": "5936",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8bbab25fe5cd7bde2d72ad1e5b61fd01"
+},
+{
+"filename": "snippets/lx-outfit-row.liquid",
+"size": "11232",
+"updatedAt": "2026-12-13T21:04:12Z",
+"checksumMd5": "585e241fb186debbf769660ac73ae453"
+},
+{
+"filename": "snippets/lx-outfit-start.liquid",
+"size": "1502",
+"updatedAt": "2026-12-13T21:04:12Z",
+"checksumMd5": "9015d48c02482aca58f94ba37996a328"
+},
+{
+"filename": "snippets/lx-rot-ok.liquid",
+"size": "803",
+"updatedAt": "2026-12-04T14:15:09Z",
+"checksumMd5": "6eb852420c433e22897496bd30fc78d0"
+},
+{
+"filename": "snippets/lx-rot-start.liquid",
+"size": "1676",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1f8c940dd17cd36972f581438d31044c"
+},
+{
+"filename": "snippets/lx-scroll-szene.liquid",
+"size": "14333",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "067ad75a3ed28105171e547b5182c4ea"
+},
+{
+"filename": "snippets/lx-verdichten.liquid",
+"size": "1816",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a75634a1c4c950c44c490f5bd95bb548"
+},
+{
+"filename": "snippets/lx-warenkorb-ergaenzung.liquid",
+"size": "8515",
+"updatedAt": "2026-12-16T13:53:27Z",
+"checksumMd5": "be100e4c2190cbfc2b3b33a19d401a7f"
+},
+{
+"filename": "snippets/lx-welten-bewegt.liquid",
+"size": "20977",
+"updatedAt": "2026-11-23T10:55:02Z",
+"checksumMd5": "9aeef9848bb7df9795a39fd901decb58"
+},
+{
+"filename": "snippets/lx-zahlungsarten.liquid",
+"size": "5097",
+"updatedAt": "2026-12-12T13:32:07Z",
+"checksumMd5": "bca49645ef4c61f479bc248ea2ace620"
+},
+{
+"filename": "snippets/lxh-hero.liquid",
+"size": "14550",
+"updatedAt": "2026-12-20T12:49:08Z",
+"checksumMd5": "6b4062ff47585d6269f800dfd914eed9"
+},
+{
+"filename": "snippets/media.liquid",
+"size": "3388",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "81837ed51881623d373dda0b4ae107af"
+},
+{
+"filename": "snippets/mega-menu-list.liquid",
+"size": "4789",
+"updatedAt": "2026-12-16T23:16:03Z",
+"checksumMd5": "31e38061474dbd450da1e1b5cb3e786c"
+},
+{
+"filename": "snippets/menu-font-styles.liquid",
+"size": "1124",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "253b972cc401dae88c90b98d9874d66d"
+},
+{
+"filename": "snippets/meta-tags.liquid",
+"size": "17752",
+"updatedAt": "2026-11-21T18:56:14Z",
+"checksumMd5": "4059cb2855cb4d2cb167371ba604803e"
+},
+{
+"filename": "snippets/overflow-list.liquid",
+"size": "1970",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c136517f488a102a20acda832c064513"
+},
+{
+"filename": "snippets/overlay.liquid",
+"size": "1360",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "72cac4e3a191df0ca4dfc011c097135d"
+},
+{
+"filename": "snippets/pagination-controls.liquid",
+"size": "11623",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "193662ee2ea5ba259f84a8471149079b"
+},
+{
+"filename": "snippets/password-layout-styles.liquid",
+"size": "2170",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9a77fdaefd072759b38621cc9403cee0"
+},
+{
+"filename": "snippets/predictive-search-empty-state.liquid",
+"size": "1670",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b09b2c0b2de7eafd0f5a8db85547f022"
+},
+{
+"filename": "snippets/predictive-search-products-list.liquid",
+"size": "3628",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d6a692e7fab4410e8c093b93aaa7a297"
+},
+{
+"filename": "snippets/predictive-search-resource-carousel.liquid",
+"size": "1564",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "105188d4e812d38073ec4b61958a36ba"
+},
+{
+"filename": "snippets/predictive-search-styles.liquid",
+"size": "16892",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4f3b7fb80caac9f89228903f387cb170"
+},
+{
+"filename": "snippets/price-filter.liquid",
+"size": "8357",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4983d5afdbea61b544a2404ca990720d"
+},
+{
+"filename": "snippets/price.liquid",
+"size": "5572",
+"updatedAt": "2026-12-16T11:52:00Z",
+"checksumMd5": "679d29d97c5102b18e05b9d17bb16120"
+},
+{
+"filename": "snippets/product-badges-styles.liquid",
+"size": "1503",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "038122025860d3e6c88e4c35111206be"
+},
+{
+"filename": "snippets/product-card.liquid",
+"size": "5765",
+"updatedAt": "2026-12-12T14:54:02Z",
+"checksumMd5": "4ab7482178f3a2ff0156716a5591a587"
+},
+{
+"filename": "snippets/product-grid.liquid",
+"size": "12065",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "003e7ff97eb7a6312f02e1ae10679576"
+},
+{
+"filename": "snippets/product-information-content.liquid",
+"size": "9095",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ea408c1bef388c93356582ae68748f4b"
+},
+{
+"filename": "snippets/product-media-gallery-content-styles.liquid",
+"size": "1534",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f4663c95faf5d2015c1bb9008392fc57"
+},
+{
+"filename": "snippets/product-media-gallery-content.liquid",
+"size": "37324",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5424f25d7675db2fd215ad8d959cf75a"
+},
+{
+"filename": "snippets/product-media.liquid",
+"size": "7749",
+"updatedAt": "2026-11-23T02:34:18Z",
+"checksumMd5": "d80c8fbf99c745fe1956d345f8581a24"
+},
+{
+"filename": "snippets/quantity-selector.liquid",
+"size": "6583",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ee72c4eb95a104e44bbecb96dd757040"
+},
+{
+"filename": "snippets/quick-add-modal-styles.liquid",
+"size": "15682",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "74a1f5cf6e7280b43a4efbfd82116aa9"
+},
+{
+"filename": "snippets/quick-add-modal.liquid",
+"size": "774",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0237534e3d9c7b3e7092d7f3c3e8c50f"
+},
+{
+"filename": "snippets/quick-add-styles.liquid",
+"size": "4911",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c3017bdbb16d1b4b0beca456accace98"
+},
+{
+"filename": "snippets/quick-add.liquid",
+"size": "4627",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "15574e849d604ac5cc8b03b66bee24a0"
+},
+{
+"filename": "snippets/resource-card.liquid",
+"size": "10453",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "315ab8cfa43b3e101b473f2afc5bd888"
+},
+{
+"filename": "snippets/resource-image.liquid",
+"size": "7526",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1af5a3dcf97107d820aa2f4d75333190"
+},
+{
+"filename": "snippets/resource-list-carousel.liquid",
+"size": "3938",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bbd2e6a863e72fef15d86453efeb018e"
+},
+{
+"filename": "snippets/resource-list.liquid",
+"size": "6349",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f5614192362b85f786839eb8e5ff0bc0"
+},
+{
+"filename": "snippets/scripts.liquid",
+"size": "8212",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bebdc8d48ba818a4500cceb5e02fedfa"
+},
+{
+"filename": "snippets/search-modal.liquid",
+"size": "14865",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b51fe6cfce4b8da7a5e7788421aacc1a"
+},
+{
+"filename": "snippets/search.liquid",
+"size": "2301",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "b46551a97ccd3d59867591fd9e51782f"
+},
+{
+"filename": "snippets/section.liquid",
+"size": "2854",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f089073c036232acd4091962653ce812"
+},
+{
+"filename": "snippets/size-style.liquid",
+"size": "1144",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c0fbd03d4efa1c4436ef53bf7e205d41"
+},
+{
+"filename": "snippets/skip-to-content-link.liquid",
+"size": "1006",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "35ea469d93abcb2885803836b8f7814e"
+},
+{
+"filename": "snippets/sku.liquid",
+"size": "386",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f37550b1a33d72e7b6f332294767ee49"
+},
+{
+"filename": "snippets/slideshow-arrow.liquid",
+"size": "2541",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "ce92af5202b53a1cc2e8a09ba6d54e2e"
+},
+{
+"filename": "snippets/slideshow-arrows.liquid",
+"size": "2257",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "7ad3f957e4564d18ee9418db74d6780c"
+},
+{
+"filename": "snippets/slideshow-controls.liquid",
+"size": "16119",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6e4bd3416051b3402bc5814e6cfe21bd"
+},
+{
+"filename": "snippets/slideshow-slide.liquid",
+"size": "2612",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6aa233e5c095b441f4f1cfa7778a37da"
+},
+{
+"filename": "snippets/slideshow-styles.liquid",
+"size": "4956",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "16eab982209815dda7d5b5d3a82016c2"
+},
+{
+"filename": "snippets/slideshow.liquid",
+"size": "4842",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c85fb0ceb4f7b9d5e59d9f26ff662365"
+},
+{
+"filename": "snippets/sorting.liquid",
+"size": "10121",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "faf7960573397efa0de7c2fa7a268cc5"
+},
+{
+"filename": "snippets/spacing-padding.liquid",
+"size": "562",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4621281c7cb74fc4444cbf353764b9d2"
+},
+{
+"filename": "snippets/spacing-style.liquid",
+"size": "927",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "786f80211926b582b2761a7658089c9a"
+},
+{
+"filename": "snippets/strikethrough-variant.liquid",
+"size": "648",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8b2c63c020bf0d1ceabcfbd69a321428"
+},
+{
+"filename": "snippets/stylesheets.liquid",
+"size": "126",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "225482ed969debae3891c08113a254be"
+},
+{
+"filename": "snippets/submenu-font-styles.liquid",
+"size": "2833",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "320ed04d198371368bc72b4f50455991"
+},
+{
+"filename": "snippets/swatch.liquid",
+"size": "1925",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "0a58fdd65cddb87d312c714c5204f8a8"
+},
+{
+"filename": "snippets/tax-info.liquid",
+"size": "3565",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "35280b09225478d2c0e61856166fe863"
+},
+{
+"filename": "snippets/text.liquid",
+"size": "6110",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c13efca83b1eaf56db9a65c462e6f9b3"
+},
+{
+"filename": "snippets/theme-editor.liquid",
+"size": "95",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "41f2f32fb706a477465ee1a6f3a662e2"
+},
+{
+"filename": "snippets/theme-styles-variables.liquid",
+"size": "36728",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9d004f9fd4185e867b8d3d9cdeb6de83"
+},
+{
+"filename": "snippets/typography-style.liquid",
+"size": "3253",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "55f387531ebfefdb13a42aaac39a32b9"
+},
+{
+"filename": "snippets/unit-price.liquid",
+"size": "626",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1951402730c45b843b3c21f20682298a"
+},
+{
+"filename": "snippets/util-autofill-img-size-attr.liquid",
+"size": "2219",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "203693e6ff7bc1207bd9ded0b52d877d"
+},
+{
+"filename": "snippets/util-mega-menu-img-sizes-attr.liquid",
+"size": "3352",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3f28cdbf257160e748c4a309df5e9f43"
+},
+{
+"filename": "snippets/util-product-grid-card-size.liquid",
+"size": "1432",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1163abe791719bdb1a88f8d5aa46a380"
+},
+{
+"filename": "snippets/util-product-media-sizes-attr.liquid",
+"size": "6980",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "727e3fef09c35eccfbf1276a86ee128c"
+},
+{
+"filename": "snippets/variant-main-picker.liquid",
+"size": "12673",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3118f841d5c1461f15e4f7a472ae629f"
+},
+{
+"filename": "snippets/variant-swatches.liquid",
+"size": "8274",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "489b19a3728347eba2d53a541d5bf085"
+},
+{
+"filename": "snippets/video.liquid",
+"size": "7602",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "d4c7f9e404a09054b0eca6c70a72929d"
+},
+{
+"filename": "snippets/volume-pricing-info.liquid",
+"size": "10420",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "c0bfb2e0aceb4c9ae15de8b316e9dbda"
+},
+{
+"filename": "templates/404.json",
+"size": "11617",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "3c6e51c74c8c1a8ac52a3273e901a4da"
+},
+{
+"filename": "templates/article.json",
+"size": "2811",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "8ef7b7548ea1ee881430e9e38d327473"
+},
+{
+"filename": "templates/blog.json",
+"size": "3428",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "06496502783a58bf47d9c3c05465a501"
+},
+{
+"filename": "templates/cart.json",
+"size": "18069",
+"updatedAt": "2026-12-03T14:25:57Z",
+"checksumMd5": "0f2b7425db0f991a16e82a341b4b951e"
+},
+{
+"filename": "templates/cart.lux-chlager.liquid",
+"size": "1114",
+"updatedAt": "2026-12-02T22:57:48Z",
+"checksumMd5": "5756a32cdb69014c819862185985df56"
+},
+{
+"filename": "templates/collection.json",
+"size": "6115",
+"updatedAt": "2026-12-13T22:06:16Z",
+"checksumMd5": "e1c229300e3ef83e9ceef22ce90ae067"
+},
+{
+"filename": "templates/collection.luxe-gestalten.json",
+"size": "261",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "2d6ee9a2b63942d89beff20fbd6bcfa5"
+},
+{
+"filename": "templates/collection.luxe-studio-catalog.liquid",
+"size": "2813",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "bf2e6264373b6a9218f3075d20d4e1cd"
+},
+{
+"filename": "templates/collection.lxbewegt.json",
+"size": "9817",
+"updatedAt": "2026-12-13T22:06:17Z",
+"checksumMd5": "7ada25ace64a94741154c2738b684f72"
+},
+{
+"filename": "templates/collection.lxbewegt2.json",
+"size": "6115",
+"updatedAt": "2026-12-13T22:06:17Z",
+"checksumMd5": "e1c229300e3ef83e9ceef22ce90ae067"
+},
+{
+"filename": "templates/collection.lxkopf.json",
+"size": "9742",
+"updatedAt": "2026-12-13T22:06:17Z",
+"checksumMd5": "9e21ad0a527cb1a35b2072ea0524f07f"
+},
+{
+"filename": "templates/collection.lxwelten.json",
+"size": "5874",
+"updatedAt": "2026-12-13T22:06:17Z",
+"checksumMd5": "1fa73f730bda34c12306178a17231021"
+},
+{
+"filename": "templates/gift_card.liquid",
+"size": "6473",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "29a96de041cbef546cfd00ae1c8da12d"
+},
+{
+"filename": "templates/index.json",
+"size": "4602",
+"updatedAt": "2026-12-20T12:49:08Z",
+"checksumMd5": "55159be2d700d5b27518f9bfbd51b196"
+},
+{
+"filename": "templates/index.luxe-edit.liquid",
+"size": "64",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "88ab376b41d3c96769f70d6ea44b8337"
+},
+{
+"filename": "templates/index.luxe-legacy.json",
+"size": "160669",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "a9d04458df414293c4aed775fe98d063"
+},
+{
+"filename": "templates/index.lxstory.json",
+"size": "9210",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "5fdb956c5a64cd5424211356304fd895"
+},
+{
+"filename": "templates/index.lxszene.json",
+"size": "929",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "24adbaa2fecd273a513a3f41985787c0"
+},
+{
+"filename": "templates/list-collections.json",
+"size": "5785",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "6c07729946afefff10abcf80c4075c00"
+},
+{
+"filename": "templates/page.contact.json",
+"size": "4536",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "1cba3b7f2893a8a5a40d5db9ff29185c"
+},
+{
+"filename": "templates/page.json",
+"size": "1693",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "cf93d64c8fb6f10800e68547926dd697"
+},
+{
+"filename": "templates/page.merkliste.json",
+"size": "201",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "42ef1117613e263292f39688be45fe0a"
+},
+{
+"filename": "templates/page.outfit-helfer.json",
+"size": "14151",
+"updatedAt": "2026-12-14T07:21:52Z",
+"checksumMd5": "dc34fa45c1dc0527df02e23f52e7c80f"
+},
+{
+"filename": "templates/page.selbst-gestalten.json",
+"size": "8490",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "20cb3597be7ce039678d97e02ae6b07c"
+},
+{
+"filename": "templates/password.json",
+"size": "4463",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "9104a9488fe2fb6118c26a8007c5d2b1"
+},
+{
+"filename": "templates/product.json",
+"size": "102831",
+"updatedAt": "2026-12-18T20:07:08Z",
+"checksumMd5": "421a87168d8971dfafdf35da2071d9b8"
+},
+{
+"filename": "templates/product.luxe-studio.json",
+"size": "119",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "f02ee73c03c04216c857c3092d22ac12"
+},
+{
+"filename": "templates/product.lxszene.json",
+"size": "100017",
+"updatedAt": "2026-12-18T20:07:08Z",
+"checksumMd5": "bb2f13a24a6fe4d4e81236d986bc35c5"
+},
+{
+"filename": "templates/product.viele-varianten.json",
+"size": "99833",
+"updatedAt": "2026-12-16T19:41:51Z",
+"checksumMd5": "c61b175ac8842d5c64eca3daa677d353"
+},
+{
+"filename": "templates/search.json",
+"size": "8818",
+"updatedAt": "2026-12-13T22:06:16Z",
+"checksumMd5": "1d2ce342a2b2ef60f9824ca32d37501c"
+},
+{
+"filename": "templates/search.luxe-studio-catalog.liquid",
+"size": "2886",
+"updatedAt": "2026-11-21T18:02:31Z",
+"checksumMd5": "4fa857200b53b5c8ddad23b0cb2fbc87"
+}
+]
