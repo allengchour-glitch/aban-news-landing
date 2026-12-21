@@ -302,6 +302,7 @@
     $('nextLesson').innerHTML=nr===KURS.length-1?'Kursübersicht':('Weiter'+icon('next'));
     complete();store();chapters();rhythm();assets();
     window.DanielLader?.wahl({nr,perc,reise,pro,slug:l.slug,fertig:assets});
+    window.TippsUI?.zeigen(reise?3:pro?2:perc?1:0,nr);
     if((reise||pro||drums)&&window.Nah)Handbild.prepare(true);
   }
   function complete(){
@@ -500,6 +501,7 @@
     }
     $('slower').hidden=max;
     $('result').scrollIntoView({block:'nearest'});
+    window.TippsUI?.nachVersuch(max?0:fb);
     if(!max)comment(fb);
   }
   function speak(index,end){
