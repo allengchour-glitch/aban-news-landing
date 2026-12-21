@@ -46,6 +46,14 @@ Mehr braucht es für den Anfang nicht; einzelne Lektionen bekommen später eigen
 
 Das Unreal-Skript ist nicht auf einem echten Projekt getestet (in der Cloud gibt es kein Unreal). Gibt es eine Fehlermeldung, den Text aus dem Output Log an Claude geben.
 
+## Schnellweg: fertige Sequenz rendern (z. B. «Beat01»)
+
+Für ein Projekt ohne Figur «Lehrer»: `tools/ue5/beat01_rendern.py` nimmt eine vorhandene Level Sequence mit ihren Kameras und rendert sie als einen Clip.
+
+1. Level «Studio» öffnen. Plugins wie oben einschalten.
+2. Werkzeuge → Python-Skript ausführen… → `beat01_rendern.py`. Oben im Skript stehen `SEQUENZ = 'Beat01'` und `ZIEL = 'spielt'` (anpassen, wenn nötig).
+3. Nach dem Render-Fenster `mp4_machen.bat` doppelklicken, dann `ue5-spielt.mp4` hochladen wie oben (Schritt 5).
+
 ## Grenzen
 
 - Echtzeit-UE5 im Browser («Pixel Streaming») braucht je Besucher einen Server mit Grafikkarte: laufende Kosten, lohnt sich hier nicht.
