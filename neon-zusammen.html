@@ -172,7 +172,8 @@
 <script src="/js/tempel-zwei/props.js?v=a963faa848f8"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=2112b"></script>
+<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/koop-wechsel.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -337,7 +338,7 @@ window.TempleProps(THREE,scene,{gates:gates,plateA:plateA,plateB:plateB,vines:vi
 /* Nur die Darstellung folgt erhöhten Platten; Netzwerk/Bewegung bleiben zweidimensional. */
 var walkSurfaces=[plateA,plateB,shadA,shadB,shadC,podium].map(function(o){var p=o.geometry.parameters;return {x:o.position.x,z:o.position.z,r:p.radiusTop,y:o.position.y+p.height/2};});
 function supportHeight(x,z){var y=0;for(var i=0;i<walkSurfaces.length;i++){var s=walkSurfaces[i],d=Math.hypot(x-s.x,z-s.z);y=Math.max(y,s.y*Math.max(0,Math.min(1,(s.r+.2-d)/.3)));}return y;}
-AbanArcade.soundtrack(function(){return running&&!won&&!paused&&!muted;});
+if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&running&&!won&&!paused&&!muted;});
 var active=0,gemN=0,room=1,running=false,won=false,t0=0,taughtHalf=false,stuck1=0;
 var lookFx=0,lookFz=2; /* #16 geglätteter Kamera-Blickpunkt (Start = Figuren-Mitte) */
 var _pOnA=false,_pOnB=false,_blWas=false; /* #29 Platten-Flankenerkennung · _blWas = Waechter war im letzten Frame geblendet */
@@ -349,7 +350,7 @@ var checkpointTimer=0,objectiveT=0;
 
 /* ---------- Audio ---------- */
 var AC=null,_bus=null,_wet=null,_ambOn=false,_dripT=null,_ambNodes=null;
-function audio(){if(AC)return AC;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+function audio(){if(wechselBeendet)return null;if(AC)return AC;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
   try{ /* #27 Master-Bus: Kompressor + prozeduraler Convolver-Hall (Tempel-Akustik) */
     var comp=AC.createDynamicsCompressor();var master=AC.createGain();master.gain.value=0.9;
     master.connect(comp);comp.connect(AC.destination);
@@ -643,7 +644,9 @@ function partnerArrow(){var el=document.getElementById("pArrow");if(!_pv||!el){r
   var t=Math.min(cs>1e-3?mx/cs:1e9,sn>1e-3?mx/sn:1e9);var ex=Math.cos(ang)*t,ey=Math.sin(ang)*t;
   el.style.display="block";el.style.left=((ex*0.5+0.5)*W)+"px";el.style.top=((-ey*0.5+0.5)*H)+"px";
   el.style.transform="translate(-50%,-50%) rotate("+(-ang)+"rad)";}
-function frame(now){_rafId=requestAnimationFrame(frame);
+var wechselBeendet=false;
+addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;stopAmbient();if(AC)AC.close();renderer.dispose();},{once:true});
+function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame);
   var rawDt=(now-lastT)/1000,dt=Math.min(0.05,rawDt)||0.016;lastT=now;var t=now*0.001;
   /* Menü und Solo-Pause verdecken ein stehendes Bild. Kein WebGL-Rendern dahinter.
      Online-Pause rechnet ausdrücklich weiter; die andere Person spielt weiter. */

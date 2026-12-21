@@ -103,7 +103,8 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=2112b"></script>
+<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/koop-wechsel.js?v=1"></script>
 <script src="/js/dungeon-trials/state.js?v=1c52bbf044bc"></script>
 <script src="/js/dungeon-trials/view.js?v=13b2c678b33b"></script>
 <script>
@@ -451,7 +452,7 @@ function _dcPre(){if(!window.MP){dcStatus("Koop-Lib fehlt");return false;}
 function dQuick(){if(!_dcPre())return;try{dnet=MP.quick("dungeon-trials1");}catch(e){dcStatus("Fehler: "+e.message);coopWait=false;return;}wireDungeonNet();}
 function dHost(){if(!_dcPre())return;try{dnet=MP.host("dungeon-trials1");}catch(e){dcStatus("Fehler: "+e.message);coopWait=false;return;}
   wireDungeonNet();var code=dnet.code||"",link=location.origin+location.pathname+"?raum="+code+"&lvl="+_dlv+(NG?"&ng=1":"");
-  try{if(navigator.clipboard&&code)navigator.clipboard.writeText(link).catch(function(){});}catch(e){}
+  try{if(!location.search.includes("duo=1")&&navigator.clipboard&&code)navigator.clipboard.writeText(link).catch(function(){});}catch(e){}
   dcStatus("🏠 Raum-Code: "+code+" · Verbinde …");}
 function dJoin(code){code=(code||"").toUpperCase().replace(/[^A-Z]/g,"");
   if(code.length<4){dcStatus("Bitte 4-stelligen Code eingeben.");return;}
@@ -471,7 +472,7 @@ function heroAtk(){if(!heroRig||!heroRig.acts.attack)return;var a=heroRig.acts.a
   if(from&&from!==a&&from.isRunning&&from.isRunning())from.fadeOut(0.04);
   heroRig.cur="attack";heroRig.lock=0.5;}
 var px=0,py=0,pz=0,vy=0,onG=true,jumps=0,coyote=0,jBuf=0,ckpt=0,invT=0,gy=0,stepT=0,secFound=false;
-AbanArcade.soundtrack(function(){return running&&!dead&&!won&&!paused;});
+if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&running&&!dead&&!won&&!paused;});
 var hearts=NG?3:4,gemN=0,stage=1,running=false,paused=false,won=false,dead=false,runT=0;
 var kx=0,kz=0; /* Eingabe */
 
@@ -623,7 +624,7 @@ document.getElementById("resumeBtn").onclick=function(){setPaused(false);};
   function clearInput(){keys={};jBuf=0;jHeld=false;id=null;kx=0;kz=0;st.style.left="";st.style.top="";st.style.bottom="";knob.style.transform="translate(-50%,-50%)";} /* 🧯 Stuck-Input-Schutz */
   clearDungeonInput=clearInput;
   addEventListener("blur",function(){clearInput();if(!NETON)setPaused(true);});
-  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){clearInput();if(!NETON)setPaused(true);}else{try{if(!paused&&AC&&AC.state!=="running"&&AC.resume)AC.resume();}catch(e){}}});
+  document.addEventListener("visibilitychange",function(){if(wechselBeendet)return;if(document.visibilityState==="hidden"){clearInput();if(!NETON)setPaused(true);}else{try{if(!paused&&AC&&AC.state!=="running"&&AC.resume)AC.resume();}catch(e){}}});
 })();
 var jHeld=false;
 function doJump(){if(paused||!running)return;jBuf=0.12;jHeld=true;}
@@ -709,7 +710,9 @@ document.getElementById("startBtn").onclick=start;
 
 /* ---------- Frame-Loop ---------- */
 var lastT=performance.now(),sceneT=0;
-function frame(now){requestAnimationFrame(frame);
+var wechselBeendet=false;
+addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;stopAmbience();if(AC)AC.close();AC=null;renderer.dispose();},{once:true});
+function frame(now){if(wechselBeendet)return;requestAnimationFrame(frame);
   var dt=Math.max(0,Math.min(0.05,(now-lastT)/1000));lastT=now;
   if(paused){renderer.render(scene,camera);return;}
   sceneT+=dt;var t=sceneT;

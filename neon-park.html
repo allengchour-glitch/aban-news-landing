@@ -126,7 +126,8 @@
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=2112b"></script>
+<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/koop-wechsel.js?v=1"></script>
 <script src="/js/neon-park/premiere.js?v=a1d8fa7c6595"></script>
 <script>
 (function(){
@@ -476,7 +477,7 @@ function frei(x,z){
 }
 
 /* ---------- Eingabe ---------- */
-AbanArcade.soundtrack(function(){return laeuft&&!gewonnen&&!paused;});
+if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&laeuft&&!gewonnen&&!paused;});
 var keys={},mx=0,mz=0,lookDX=0,lookDY=0,laeuft=false,gewonnen=false,t0=0;
 var paused=false,resetTouch=function(){},pauseAt=0,pauseOnline=false;
 function resetControls(){keys={};mx=0;mz=0;resetTouch();}
@@ -640,7 +641,7 @@ document.getElementById("bHost").onclick=function(){
   try{NET=MP.host(PARK_NET_ID);}catch(e){netzStatus("Fehler: "+e.message);warte=false;return;}
   verdrahte();
   var link=location.origin+location.pathname+"?raum="+(NET.code||"");
-  try{if(navigator.clipboard&&NET.code)navigator.clipboard.writeText(link);}catch(e){}
+  try{if(!location.search.includes("duo=1")&&navigator.clipboard&&NET.code)navigator.clipboard.writeText(link);}catch(e){}
   netzStatus("🏠 Raum-Code: "+(NET.code||"")+" — Link kopiert 📋");
 };
 document.getElementById("bJoin").onclick=function(){
@@ -803,7 +804,9 @@ document.getElementById("bSolo").onclick=function(){
 
 /* ---------- Schleife ---------- */
 var letzte=performance.now(),sendT=0;
-function frame(now){
+var wechselBeendet=false;
+addEventListener("koopwechsel",function(){wechselBeendet=true;renderer.dispose();},{once:true});
+function frame(now){if(wechselBeendet)return;
   requestAnimationFrame(frame);
   var dt=Math.min(0.05,(now-letzte)/1000)||0.016;letzte=now;var t=now*0.001;
   if(paused&&!ONLINE)return; // Solo-Pause: die schwere Welt hinter dem Overlay nicht weiter rendern.

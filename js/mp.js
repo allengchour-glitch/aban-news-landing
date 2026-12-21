@@ -492,7 +492,7 @@
 
   var FORCE_LOCAL = /[?&]mp=local\b/.test(location.search);
 
-  window.MP = {
+  var MP = window.MP = {
     localMode: FORCE_LOCAL,
     makeCode: makeCode,
     host: function (gameId) {

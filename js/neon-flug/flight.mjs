@@ -503,7 +503,16 @@ $("hostBtn").onclick = () => connect(true);
 function setLobbyStatus(text) {
   $("lobbyStatus").textContent = text;
 }
+let pairLaunch = false;
 function lobbyUI() {
+  if (session?.paired && screen === "lobby" && connected && hello && !pairLaunch) {
+    // Beide haben dem Spielwechsel bereits zugestimmt.
+    pairLaunch = true;
+    portraitAllowed = true;
+    queueMicrotask(() => {
+      if (screen === "lobby" && connected) $("readyBtn").click();
+    });
+  }
   for (let i = 0; i < 2; i++)
     $("pilot" + i + "Name").textContent =
       pilotNames[i] + " · " + ROLES[pilotSetups[i].role].name;
@@ -1047,6 +1056,12 @@ function phaseUI() {
       $("chapterName").textContent = "Drohnenflug.";
     }
     show("briefing");
+    if (pairLaunch && session?.paired) {
+      pairLaunch = false;
+      queueMicrotask(() => {
+        if (screen === "briefing") stageConfirm();
+      });
+    }
   } else if (state.phase === "playing") show("game");
   else if (state.phase === "paused") {
     $("resumeBtn").textContent = training ? "Weiterfliegen →" : "Gemeinsam weiter →";
@@ -1416,7 +1431,14 @@ function hud(dt) {
       );
   }
 }
+let retired = false;
+addEventListener("koopwechsel", () => {
+  retired = true;
+  closeSession();
+  audio.silence();
+}, { once: true });
 function frame(now) {
+  if (retired) return;
   const elapsed = frameTime((now - lastFrame) / 1000),
     dt = elapsed.seconds;
   lastFrame = now;
