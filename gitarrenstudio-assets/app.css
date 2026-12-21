@@ -55,7 +55,7 @@ body{background:radial-gradient(ellipse at 24% 0,#172821 0,transparent 46rem),va
 @media(min-width:761px) and (max-width:1000px){
  .trommeln:not(.drFree) .stage:not(.studying,.teaching){grid-template-columns:minmax(0,1fr) minmax(365px,1fr)}
  .trommeln:not(.drFree) #trommel{padding:12px}
- .trommeln:not(.drFree) .stage #camBtns button{font-size:12px;padding:0 6px}
+ .trommeln:not(.drFree) .stage #photo:not(.grossBild) #camBtns button{font-size:12px;padding:0 4px}
  .trommeln:not(.drFree) #drStep{font-size:14px}
  .drActions button{padding:0 8px;font-size:13px}
 }

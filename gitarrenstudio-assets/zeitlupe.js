@@ -12,11 +12,11 @@ window.Zeitlupe=(()=>{
     if(zoom.getAttribute('aria-pressed')!=='true')return null;
     if(view==='lehrer')return [30,0,1.1];
     if(view==='rechts'&&akkord[symbol])return [13.5,-.6,1.1];
-    const seite=view==='links'?links:rechts;
+    const seite=(view==='links'||view==='ich')?links:rechts;
     const punkte=wahl&&view===lastView?seite.filter(p=>p.nr===wahl):seite;
     if(!punkte.length)return null;
     const mitte=[0,1,2].map(i=>punkte.reduce((v,p)=>v+p.ziel[i],0)/punkte.length);
-    if(view==='links'){
+    if((view==='links'||view==='ich')){
       // Bei Leersaiten den Sattel am Rand lassen. Der erste Bund ist
       // eine bessere Orientierung als die Mechanik an der Kopfplatte.
       mitte[0]=Math.min(61.1,mitte[0]);
@@ -144,26 +144,16 @@ window.Zeitlupe=(()=>{
       frame=requestAnimationFrame(ring);
     }).catch(()=>{if(id===version)tip.textContent='Einzelton nicht verfügbar.'});
   }
-  // Finger, Saite, Bund, Kontaktpunkt der Haut. In der Dämpfhaltung
-  // liegen die Kontakte auf Kanten zwischen zwei Modellpunkten.
-  const griffe={
-    E:[[2,5,2,468],[3,4,2,1627]],
-    A:[[1,2,1,779],[2,4,2,468],[3,3,2,1627]],
-    D:[[1,3,2,779],[2,1,2,2632],[3,2,3,1627]],
-    M:[[1,6,0,803,3637,.181203],[1,4,0,823,3683,.322847],[1,1,0,839,3746,.338829],
-       [2,5,0,535,2798,.760833],[2,2,0,561,2886,.899532],[3,3,0,266,2018,.076967]],
-    R:[[2,6,0,468]]
-  };
+  const {griffe,punkt}=Griffziele;
   const taps=[[1,0,0,3565],[2,0,0,2694]];
   const string=(x,n,z)=>[x,(n-3.5)*(1.1-.4*x/64.8),z];
-  const punkt=(mesh,[,,,i,j=i,u=0])=>[0,1,2].map(k=>mesh[3*i+k]*(1-u)+mesh[3*j+k]*u);
   let griff,links,rechts,wahl=0,reihe=[],saitenfolge=false;
   function aufbauen(schritt){
     const index=active.mark(symbol,schritt);
     griff=vergleich?vergleichGriff:Handbild.griffAn(active.pattern,index);
     const note=SAITE[symbol];
     const ton=note||SAITE.find(s=>s.pose===griff.ziel);
-    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:1206})[ton.fret]]]:[];
+    const solo=Griffziele.solo(ton);
     const l=Links.pose(griff.ziel,griff.ziel,1);
     const r=Rechts.pose(note?.pose||symbol,null,0,10,1);
     const ziele=(liste,hand)=>liste.map(e=>({nr:e[0],saite:e[1],bund:e[2],daten:e,ziel:punkt(hand,e)}));
@@ -175,7 +165,7 @@ window.Zeitlupe=(()=>{
     wahl=0;
   }
   function reihenfolge(view){
-    const left=view==='links';
+    const left=(view==='links'||view==='ich');
     saitenfolge=view==='rechts'&&!!akkord[symbol];
     reihe=[];
     if(saitenfolge){
@@ -268,7 +258,7 @@ window.Zeitlupe=(()=>{
   }
   function project(view,screen,hand,greifhand,snap){
     const ms=range.valueAsNumber;
-    const left=view==='links',wechsel=view!==lastView;
+    const left=(view==='links'||view==='ich'),wechsel=view!==lastView;
     if(wechsel)reihenfolge(view);
     const ende=akkord[symbol]?(symbol==='A'?60:45):0;
     const phase=ms<0?-1:ms>ende?1:0;
@@ -277,7 +267,7 @@ window.Zeitlupe=(()=>{
       for(const [i,el] of [...$('phasen').children].entries())
         el.setAttribute('aria-pressed',String(i-1===phase));
       label.hidden=!(tapsymbol(symbol)&&(view==='rechts'||left&&griff.ziel==='R'))||speaking;
-      label.dataset.seite=view;
+      label.dataset.seite=left?'links':view;
       $('zielName').textContent=left?'6 · Tiefe E-Saite':'Schlagbrett';
       targets.classList.toggle('daempfen',left&&['M','R'].includes(griff.ziel));
       targets.classList.toggle('beruehrt',phase===0);
@@ -460,7 +450,7 @@ window.Zeitlupe=(()=>{
     folge.querySelector('use').setAttribute('href','#stop');
     folge.querySelector('span').textContent='Stopp';
     const pattern='.TggTgg.';
-    if(document.querySelector('[data-cam=links][aria-pressed=true]'))document.querySelector('[data-cam=rechts]').click();
+    if(document.querySelector(':is([data-cam=links],[data-cam=ich])[aria-pressed=true]'))document.querySelector('[data-cam=rechts]').click();
     let gezeigt=-1,getroffen=-1;
     Sound.start({pattern,steps:8,bpm:40,onReady:({start,interval})=>{
       function tick(){

@@ -97,7 +97,7 @@ main .stage>.intro+#photo.hand:not(.grossBild) #handnah{left:auto;right:10px;tra
 main #photo:not(.grossBild) :is(#view,#voice,#grossStart) svg{width:18px}
 main #photo:not(.grossBild) #voice[aria-pressed=true]{background:var(--green);color:var(--ink)}
 main #photo:not(.grossBild) #camBtns{background:#252522;border:1px solid #ffffff21;border-radius:12px;bottom:8px}
-main #photo:not(.grossBild) #camBtns button{border-radius:8px}
+main #photo:not(.grossBild) #camBtns button{border-radius:8px;padding-inline:10px;white-space:nowrap}
 main #photo:not(.grossBild) #camBtns [aria-pressed=true]{background:#f6f1e6;color:#181815}
 main #photo.hand:not(.grossBild) #listen{
  right:20px;bottom:7px;width:50px;height:50px;background:#fff8e8;color:#191915;box-shadow:0 4px 14px #0003
@@ -109,6 +109,8 @@ main .stage>.intro+#photo:not(.grossBild) #voice{top:-61px;right:130px}
  body:not(.trommeln) main .stage:not(.studying,.teaching) #photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) .buehnenMass{
   height:clamp(365px,calc(100dvh - 365px),620px);max-height:54vw
  }
+}
+@media(min-width:1250px){
  body:not(.trommeln,.reise) main .stage:not(.studying) #photo.hand:not(.grossBild) #saitenanzeige{
   bottom:13px;left:auto;right:88px;transform:none;background:none;border:0;box-shadow:none
  }
@@ -125,6 +127,10 @@ main .stage>.intro+#photo:not(.grossBild) #voice{top:-61px;right:130px}
  main .stage>.intro+#photo:not(.grossBild) #voice{top:-51px;right:106px;min-width:37px;font-size:0;gap:0;padding:0}
  main #photo.hand:not(.grossBild) #listen{bottom:5px;right:12px;width:44px;height:44px}
  main #photo.hand:not(.grossBild) #camBtns{bottom:5px}
+}
+@media(max-width:450px){
+ main #photo.hand:not(.grossBild) #camBtns{left:6px;right:62px;gap:0;padding:3px}
+ main #photo.hand:not(.grossBild) #camBtns button{flex:1 0 auto;padding-inline:2px;font-size:clamp(11px,3.35vw,12px)}
 }
 @media(max-width:365px){
  main .stage>.intro{padding-right:103px}

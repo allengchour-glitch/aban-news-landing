@@ -627,7 +627,7 @@ window.Stuecke = (() => {
     const s = stueck;
     const params = new URL(location.href).searchParams;
     const kameraWunsch = params.get('stueck')===id ? params.get('kamera') : '';
-    blick = ['lehrer','links','rechts'].includes(kameraWunsch) ? kameraWunsch : 'lehrer';
+    blick = ['lehrer','links','rechts','ich'].includes(kameraWunsch) ? kameraWunsch : 'lehrer';
     teil = -1; einzeln = false; modus = 'mit'; test = 2;
     fortschritt = lesen(s);
     takte = ablauf(s);

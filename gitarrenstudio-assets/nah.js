@@ -12,7 +12,7 @@ layout(location=3) in vec4 hautDaten;
 layout(location=4) in vec3 ruhehand;
 out vec3 gewebepunkt;
 uniform vec3 centre,axisX,axisY;
-uniform float width,aspect,shadowScale;
+uniform float width,aspect,shadowScale,perspektive;
 uniform int mode,part;
 uniform vec4 snap;
 uniform mat4 pose;
@@ -88,7 +88,7 @@ void main() {
   float d=dot(p,cross(axisX,axisY));
   if(mode==1||mode==3) gl_Position=vec4(lamp,-p.z/extent,1.);
   else gl_Position=vec4(dot(p,axisX)*2./width,dot(p,axisY)*2.*aspect/width,
-                         -d/extent,mode>=2?1.-d/430.:1.);
+                         -d/extent,1.-d*perspektive);
 }`;
 const surface=`#version 300 es
 precision highp float;
@@ -1913,7 +1913,7 @@ function create(canvas){
    }
    const bg=program(backgroundV,backgroundF),main=program(vertex,surface);
    const depth=program(vertex,'#version 300 es\nprecision highp float;void main(){}');
-   const loc=p=>Object.fromEntries(['lernspur[0]','bewegungsspur','belichtung[0]','saiten[0]','obersaite[0]','anschlag[0]','centre','axisX','axisY','width','aspect','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick'].map(k=>[k,gl.getUniformLocation(p,k)]));
+   const loc=p=>Object.fromEntries(['lernspur[0]','bewegungsspur','belichtung[0]','saiten[0]','obersaite[0]','anschlag[0]','centre','axisX','axisY','width','aspect','perspektive','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick'].map(k=>[k,gl.getUniformLocation(p,k)]));
    const mainU=loc(main),shadowU=loc(depth);
    function upload(target,array,dynamic){
      const b=gl.createBuffer();
@@ -2106,7 +2106,8 @@ function create(canvas){
        if(!stage)stage=makeStage(gl,program,trash);
        actor=animate(options,rightXYZ,leftXYZ);
      }
-     const left=view==='links',xyz=left?handwurzel(leftXYZ):rightXYZ;
+     const ich=view==='ich',left=ich||view==='links';
+     const xyz=left?handwurzel(leftXYZ):rightXYZ;
      const zeigtSpur=aktualisiereSaiten(schwingung,options.klang,options.reduce,ober,anregung,
        options.detail?.welle ? 0 : options.detail?.viertel ? .00105 : .00365,breiten);
      const snap=options.snap;
@@ -2206,6 +2207,20 @@ function create(canvas){
          span=Math.max(24.,19.8*aspect);
        }
      }
+     // Blick über die Basssaiten zur eigenen Greifhand. Die Kamera
+     // dreht um den Hals. Der Sattel liegt links, die hohe e-Saite oben.
+     // Der feste Abstand hält Bundstäbchen beim Umgreifen im Bild.
+     if(ich){
+       yaw=-Math.PI+.39;pitch=Math.PI-.83;
+       // Am fünften Bund die Kuppe unterhalb der Bedienelemente zeigen.
+       if(options.solo){
+         centre=[56.7,makro?-1.8:-1.25,1.1];
+         span=makro?Math.max(17.2,8.3*aspect):Math.max(22.4,11.8*aspect);
+       }else{
+         centre=[59.,makro?-.25:-1.25,1.1];
+         span=makro?Math.max(13.3,8.3*aspect):Math.max(20.6,11.8*aspect);
+       }
+     }
      const ziel=options.detail?.zoomziel?.(view);
      if(ziel){
        if(full){
@@ -2231,17 +2246,20 @@ function create(canvas){
        lens={when,aspect,centre,span,pitch,yaw,gross};
      }else lens=null;
      const X=[Math.cos(yaw),0,Math.sin(yaw)],Y=[Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),-Math.cos(yaw)*Math.sin(pitch)];
-     if(options.detail){
+     const perspektive=full?1/430:ich?1/56:0;
+     if(options.detail||!full&&options.griffProjektion){
        // Dieselbe Projektion wie im Vertex-Shader, einschliesslich des
        // mitbewegten Instruments. Damit bleiben die Zielringe am Holz.
        const m=full?actor.instrument:identity;
        const Z=[-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];
-       options.detail.project(view,(x,y,z)=>{
+       const projekt=(x,y,z)=>{
          const p=centre.map((c,i)=>m[i]*x+m[i+4]*y+m[i+8]*z+m[i+12]-c);
          const dot=axis=>axis[0]*p[0]+axis[1]*p[1]+axis[2]*p[2];
-         const d=span*(full?1-dot(Z)/430:1);
+         const d=span*(1-dot(Z)*perspektive);
          return [.5+dot(X)/d,.5-dot(Y)*aspect/d];
-       },rightXYZ,leftXYZ,snap);
+       };
+       if(!full)options.griffProjektion?.(projekt);
+       options.detail?.project?.(view,projekt,rightXYZ,leftXYZ,snap);
      }
      // Saite 1 ist das hohe E. Bei einer leeren Saite liegt der
      // Lichtakzent am Sattel, sonst knapp hinter dem Bundstäbchen.
@@ -2270,7 +2288,7 @@ function create(canvas){
        gl.uniform4f(u.snap,sx-cfg.snapX,sy-(2.75-cfg.snapX/cfg.span),dz,glow);
        gl.uniform3fv(u.centre,centre);
        gl.uniform3fv(u.axisX,X);gl.uniform3fv(u.axisY,Y);
-       gl.uniform1f(u.width,span);gl.uniform1f(u.aspect,aspect);
+       gl.uniform1f(u.width,span);gl.uniform1f(u.aspect,aspect);gl.uniform1f(u.perspektive,perspektive);
        gl.uniform1f(u.shadowScale,(full?1.42:1.89)/span);
        if(!shadow){
          if(full)gl.uniform2f(u.blick,actor.eyes,actor.up);
