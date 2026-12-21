@@ -1,3 +1,9 @@
+# R510 · 21.12.2026 · Kaufweg mit Claude
+
+[Claude-Übergabe](https://github.com/allengchour-glitch/aban-news-landing/blob/0e4e96a1ed745c51f3c75e801368139f49ff3207/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) mit neuer Diagnose und zwei lokalen Prüfungen auf dem vereinbarten Branch gespeichert. Kenntnisnahme unbekannt. Die engste beobachtete Stelle vor dem Kauf liegt beim Hinzufügen. 4 von 5’319 durch Shopify als menschlich klassifizierten CH-Sitzungen vom 17. bis 20.12. hatten eine Warenkorbzugabe. Einzelne Ursachen lassen sich daraus nicht ableiten. KAUFZIEL_20261220 offen bis 15.42.50 Uhr Zürich, LX1059 weiter ohne Versandbeleg.
+
+Bei Trail fünf fehlende französische Auswahlen live ergänzt und DE/FR geprüft. Nur Schwarz ist wählbar, das erste Foto ist Oliv. Die Grössentabelle verschwindet im deutschen Detailblock und fehlt auf Französisch. Entwurf in beiden Sprachen vor dem Detailblock geprüft. Für Ersatz beider Beschreibungen sowie drei abgebrochene Suchtexte konkrete Zustimmung angefragt. ActiveBand vor Gewichtsänderung mit Lieferant abgleichen. Keine Änderung an Theme, Google, Budget oder Zeitplan. Messvergleich frühestens 29.12. Siehe addendum510. Geschützten TikTok 471855421 vor 20.05 Uhr beachten. YouTube 472956047 zuletzt PUBLISHING.
+
 # R509 · 21.12.2026 · Musik 2027
 
 Die zwölf Stücke sind lokale Instrumentalentwürfe. Die Hörprobe folgt von Januar bis Dezember dem Kalender in addendum509. Für Gadgets zuerst «Kiesel» mit dem Akzent bei 8,018 s in der langen Fassung prüfen. Bei den sechs Sekunden von «Sandrose» und «Neonspur» bleiben rund 0,47 s für eine ruhige Endkarte. Die bisherigen R500-Schmuckentwürfe bleiben getrennt. Dateien und SHA-256 unter addendum509.files. Die angegebenen Pfade gehören zum Arbeitsrechner.
