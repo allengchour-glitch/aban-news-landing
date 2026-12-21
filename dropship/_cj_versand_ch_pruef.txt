@@ -24156,3 +24156,5 @@ beheizbare-decke-fur-haustiere-614100	2411130714441614300	7	20.30	ok	landeseite
 multifunktionale-elektrische-reinigungsburste-633900	2512201011221634200	7	13.67	ok	landeseite
 minimalistisches-armreif-mit-tapered-design-606700	2606231038271607300	16	4.58	ok	landeseite
 high-street-water-washed-denim-shorts-611800	2506140750321612000	16	10.85	ok	landeseite
+geometrisches-armband-mit-strass-schloss-614300	2606231036141615000	16	4.60	ok	landeseite
+vintage-ripped-denim-shorts-fur-herren-614000	2506140743481614200	16	10.85	ok	landeseite
