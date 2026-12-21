@@ -5759,3 +5759,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade · Claude | Drehkarte mit drei Aufnahmeuhren und sechs Kanaltexten an vier Breiten getestet. Originalfilter für Übersetzungen mit simulierten Registern geprüft. | 14 Prüfungen bestanden. Keine produktive Änderung am Helfer. A/B/C und Bildrechte fehlen. Suno A bestätigt, keine MP4. Nächster Schritt ist die Kontrolle fälliger UUIDs. |
 
 [LUXESTYLE_R512_20261221_ABEND]
+
+### 20.22 Uhr Zürich · R513 · Manueller Abgleich der Claude-Übergabe
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Übergabe | [Nachtrag 21.12.](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/docs/UEBERGABE-CODEX-2112.md) und Journal gelesen, [Rückmeldung](https://github.com/allengchour-glitch/aban-news-landing/blob/ccdc0ccd7184f615e33a57fbef91d703bfbbfc87/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) auf Claude-Zweig gespeichert und zurückgelesen. | Neun Arbeiten laut Nachtrag gestoppt. Keine neue Routine, keine Übernahme unfertiger Änderungen. |
+| Bilder und Entwürfe | Zwei Jacken, 26 Bildwechsel an sieben Produkten und 13 aktive Kandidaten in Shopify geprüft. | Kein Rückbau angezeigt. 26/26 Varianten mit vorgesehenem Bild READY. Zwei visuelle Stichproben. Google-Neubewertung offen. |
+| KAUFZIEL_20261220 · LX1059 | Shopify bis 20.17.14 Uhr und neue Mails eng geprüft. | Kein neuer Kauf im Fenster. Drei bezahlte Bestellungen ohne Fulfillment. Fortura-Anmeldung ist kein Versandnachweis. |
+| Metricool | Pinterest, TikTok, Instagram und Facebook nach Fälligkeit separat zurückgelesen. | 4/4 PUBLISHED aus bestehender Planung, auch TikTok 471855421 mit Konflikt. Kein eigener Versand. |
+| Werbung · Weihnachten | Widerspruch zum Pausenstand geprüft. Zwölf Texte für 25.12. mit gesichertem Stand verglichen. | Google pausiert, Microsoft-Kopie aktiv ohne Leistungszeile, Meta-Test abgelaufen. Microsoft am 22.12. abends prüfen. Texte unverändert, keine operativen Änderungen. |
+
+[LUXESTYLE_R513_20261221_UEBERGABE]
