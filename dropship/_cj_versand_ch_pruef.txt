@@ -24447,3 +24447,17 @@ olfiltertopf-mit-sieb-aus-edelstahl-609300	2412040919531609500	16	14.25	ok	lande
 usb-lederrucksack-fur-herren-605900	2408100930051606400	16	19.54	ok	landeseite
 canvas-laptop-schutzhulle-629200	2408090847081629400	16	7.28	ok	landeseite
 grosse-pu-leder-reisetasche-fur-herren-625600	2407290603151625800	16	13.62	ok	landeseite
+cartoon-rucksack-fur-schule-und-freizeit-612200	2407280809431612400	16	8.35	ok	landeseite
+wasserdichter-rucksack-mit-mehreren-fachern-613800	2407280118511614000	16	11.50	ok	landeseite
+sport-rucksack-627100	2407180330461627300	16	21.08	ok	landeseite
+diamond-lattice-herren-rucksack-609800	2407180209301600100	16	15.77	ok	landeseite
+interaktives-haustierspielzeug-mit-usb-ladekab-601300	2502201402521601700	7	12.47	ok	landeseite
+business-commuter-rucksack-609500	2407170153251609700	16	14.08	ok	landeseite
+hunde-futterball-bissfest-611200	2502140405081611400	16	6.17	ok	landeseite
+retro-canvas-businesstasche-fur-herren-617700	2407121610171617900	16	11.61	ok	landeseite
+intelligenter-gravity-jump-ball-fur-hunde-628100	2502140211281628300	7	6.69	ok	landeseite
+mesh-rucksack-transparent-leicht-619700	2407120925501619900	16	9.94	ok	landeseite
+quietsche-pluschtier-fur-hunde-und-katzen-604200	2502080209341604600	16	7.28	ok	landeseite
+business-rucksack-herren-mit-hartschale-605400	2407111004261606000	16	20.81	ok	landeseite
+automatischer-ballwerfer-mit-sound-fur-hunde-625000	2501270946181625200	7	6.26	ok	landeseite
+geschafts-rucksack-624100	2407070649421624300	16	28.68	ok	landeseite
