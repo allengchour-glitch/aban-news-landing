@@ -1058,3 +1058,10 @@ Du-Form (Kontaktseite, AGB-Kontakt): Telefon: Eine Telefon-Hotline gibt es bewus
 Sie-Form (Impressum, falls dort förmlich geschrieben wird): Telefon: Eine Telefon-Hotline gibt es bewusst nicht. Schreiben Sie uns per E-Mail an info@luxestyle.ch oder über das Kontaktformular; Sie erhalten eine schriftliche Antwort.
 ```
 
+
+### Stimme, Avatar, Musik (Betreiber 21.12.2026 «suno.ai elvenlabs und heygen, du darfst alles brauchen für mehr verkäufe», «alles einrichten mit anleitung und link») (`stimme_elevenlabs`, `avatar_heygen`, `musik_suno_drive`, `stimme_azure_gratis`)
+- **ElevenLabs:** API-Schlüssel auf elevenlabs.io (Profil → API Keys) erstellen, dann in claude.ai/code → Umgebung «Standard-Cloud-Umgebung» → Bearbeiten → Network secrets: Host `api.elevenlabs.io`, Kopfzeile `xi-api-key`, ohne «Bearer». Gratis-Plan = keine kommerzielle Lizenz (Hilfe-Center ElevenLabs, geprüft 21.12.) → ohne bezahlten Plan nur Hörproben; Werbung erst ab Plan Starter (Betreiber-Entscheid).
+- **HeyGen:** Schlüssel auf platform.heygen.com/api-keys, Network secret Host `api.heygen.com`, Kopfzeile `X-Api-Key`. API-Guthaben separat vom App-Abo, kein Gratis-Guthaben seit Februar 2026 (HeyGen-Hilfe, geprüft 21.12.); ohne Guthaben nur Auflisten. Erster Avatar-Clip wird dem Betreiber vor Veröffentlichung gezeigt.
+- **Suno:** keine Schnittstelle → Lieder (WAV/MP3) in den Drive-Ordner «LuxeStyle Musik (für Reels)» https://drive.google.com/drive/folders/1ygbZYokclJeYuT52ynfUIG_KNQtFM20d (am 21.12. von der Sitzung angelegt). Nur Lieder, die seit dem Pro-Abo (20.12.2026 13:55 UTC) entstanden sind (Suno-Hilfe: kein rückwirkendes Werberecht für Gratis-Lieder).
+- **Azure (optional, gratis):** Schlüssel antwortet 401 (gemessen 21.12.); neuer Schlüssel im Azure-Portal (Speech, Switzerland North, Tarif F0) → Umgebungsvariable `AZURE_SPEECH_KEY` ersetzen; wirkt nach dem nächsten Container-Neustart.
+- **Danach (Sitzung):** `tools/medien_eingang.py` (im Bau, Workflow wf_b5c30a3d-703) prüft zweimal täglich über den Proxy, ob ein Schlüssel ankommt, und holt neue Drive-Lieder (Ledger `dropship/_medien_eingang.tsv`).

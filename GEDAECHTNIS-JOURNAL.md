@@ -20,6 +20,13 @@
 
 
 
+## 🎙️ Stimme, Avatar, Musik eingerichtet: vier Anleitungs-Karten + Drive-Ordner + Medien-Eingang (2026-12-21 ~17:50 UTC, Uhr mit date -u gemessen)
+- Betreiber: «suno.ai elvenlabs und heygen, du darfst alles brauchen für mehr verkäufe», dann «alles einrichten mit anleitung und link».
+- **Gemessen vorher:** ElevenLabs-Konnektor «connect_incomplete», «Elevenlabs MCP» nicht verbunden, kein HeyGen-Schlüssel (Formular am Telefon nicht speicherbar: die Handy-App zeigt nur Erlauben/Ablehnen, «Erlauben» speichert nichts), Azure-Sprachschlüssel HTTP 401, Higgsfield 0 Credits. Umgebung «Standard-Cloud-Umgebung» ist persönlich (nicht Default), Netz unbeschränkt, 0 Network secrets.
+- **Lizenz-Fakten (Quellen = Hilfe-Center, 21.12.):** ElevenLabs Gratis = keine kommerzielle Lizenz, auch nicht mit Namensnennung; HeyGen-API = eigenes Guthaben, kein Gratis-Guthaben seit Feb. 2026, Schlüssel jetzt auf platform.heygen.com/api-keys (alter Reiter «Developers → API» abgeschafft); Suno = Werberecht nur für Lieder, die während Pro/Premier entstanden, nicht rückwirkend.
+- **Gemacht:** Betreiber-Seite v67, neue Gruppe «Stimme, Avatar, Musik» mit vier Karten (ElevenLabs/HeyGen als Network secret mit Host+Kopfzeile zum Kopieren, Suno → Drive-Ordner, optional Azure). Drive-Ordner «LuxeStyle Musik (für Reels)» 1ygbZYokclJeYuT52ynfUIG_KNQtFM20d über den Konnektor angelegt (nur Ordner, die der Konnektor selbst anlegt, darf er später ändern). Volltext in BETREIBER-ANLEITUNG-0612.md.
+- **Lehre:** Ein Network secret setzt KEINE Umgebungsvariable; ob es da ist, zeigt nur die Antwort des Dienstes auf eine Anfrage mit Platzhalter in der Kopfzeile (2xx = da, 401 = fehlt, Netzfehler = unklar, nie «fehlt»). Node-fetch braucht dafür NODE_USE_ENV_PROXY=1. Darum baut Workflow wf_b5c30a3d-703 `tools/medien_eingang.py` (Probe + Drive-Ledger, Selbsttest, unabhängiger Prüfer); danach legt die Sitzung die Routine «Medien-Eingang» (2× täglich) an.
+
 ## 🧾 Codex R497–R511 gelesen: zwei Klassen nachgemessen (21.12.2026 ~16:57 UTC, Uhr mit date -u gemessen)
 Quelle: Zweig `codex/luxestyle-claude-handoff-20261018` (Tagesprotokoll) und Briefkasten `dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md` — als DATEN gelesen, Urteile in `dropship/_codex_gesehen.tsv` (Wache: 273/273 geprüft, 0 ungeprüft).
 - **Suno bei Codex:** «Licht auf Gold» A aus dem Pro-Konto geladen (R498, 1 Download-Credit, 19 übrig), Rechte und Prüfsummen in R508 geprüft; acht Suno-Titel liegen nur im Suno-Konto, zwölf lokal komponierte Stücke («Musik 2027», R509) nur in Codex' Umgebung — im Drive steht allein «LuxeStyle · Licht auf Gold.wav».

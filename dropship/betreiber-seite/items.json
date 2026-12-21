@@ -1,5 +1,5 @@
 {
- "stand": "19.12.2026 ~11:50 UTC",
+ "stand": "21.12.2026 ~17:50 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -17,6 +17,92 @@
       "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
      ],
      "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+    }
+   ]
+  },
+  {
+   "titel": "Stimme, Avatar, Musik (dein Wunsch vom 21.12.)",
+   "hinweis": "Je Karte ein Schlüssel oder eine Datei. Den Rest richte ich selbst ein und melde es dir in einer Zeile.",
+   "items": [
+    {
+     "id": "stimme_elevenlabs",
+     "titel": "ElevenLabs: Schlüssel hinterlegen (Sprecherstimme)",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Damit ich Sprecherstimmen für Werbe-Clips und Reels selbst erzeugen kann. **Wichtig:** Der Gratis-Plan von ElevenLabs erlaubt keine Werbung (keine kommerzielle Lizenz, auch nicht mit Namensnennung). Für veröffentlichte Clips braucht es mindestens den Plan **Starter** (rund USD 5–6 im Monat). Das entscheidest du; ohne bezahlten Plan mache ich nur Hörproben, nichts geht raus.",
+     "schritte": [
+      "[ElevenLabs öffnen](https://elevenlabs.io/app/settings/api-keys) und anmelden (oder Konto anlegen). Kommt die Seite nicht direkt: links unten Profil → **API Keys**.",
+      "**Create API Key** → Name `LuxeStyle Sitzung` → **Create** → Schlüssel kopieren (er wird nur einmal angezeigt).",
+      "[claude.ai/code](https://claude.ai/code) im Browser öffnen (geht auch am Handy) → diese Sitzung → oben in der Titelleiste die Umgebung **Standard-Cloud-Umgebung** antippen → **Bearbeiten**.",
+      "Abschnitt **Network secrets** (in älteren Apps «API credentials») → hinzufügen: Host und Kopfzeile aus den Feldern unten, als Wert den kopierten Schlüssel, ohne «Bearer» davor → **Speichern**."
+     ],
+     "einfuege": [
+      {
+       "label": "Host",
+       "text": "api.elevenlabs.io"
+      },
+      {
+       "label": "Kopfzeile (Header)",
+       "text": "xi-api-key"
+      }
+     ],
+     "danach": "Ich prüfe zweimal täglich selbst, ob der Schlüssel ankommt (ich sehe ihn dabei nie), lese den Plan (gratis oder bezahlt) und baue dann den Stimmen-Test: zuerst die Werbe-Clips für den Neustart am 26.12., gemessen gegen die stumme Fassung."
+    },
+    {
+     "id": "avatar_heygen",
+     "titel": "HeyGen: Schlüssel hinterlegen (Avatar-Videos)",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Für Avatar-Videos mit unseren Produkten (eine KI-Person zeigt und erklärt das Produkt). **Wichtig:** Die HeyGen-Schnittstelle braucht eigenes API-Guthaben, getrennt vom App-Abo; Gratis-Guthaben gibt es seit Februar 2026 nicht mehr. Ein Clip von 20 Sekunden kostet je nach Modell grob USD 0.30–1.30. Ohne Guthaben kann ich nur Avatare und Stimmen auflisten. Guthaben kaufst nur du, ich bleibe unter dem, was drauf ist.",
+     "schritte": [
+      "[HeyGen-Schlüsselseite öffnen](https://platform.heygen.com/api-keys) und mit deinem HeyGen-Konto anmelden.",
+      "**Create API key** → Name `LuxeStyle Sitzung` → Schlüssel kopieren (wird nur einmal gezeigt).",
+      "Gleich wie bei ElevenLabs: [claude.ai/code](https://claude.ai/code) → diese Sitzung → Umgebung **Standard-Cloud-Umgebung** → **Bearbeiten** → **Network secrets** → hinzufügen mit Host und Kopfzeile unten, Wert = Schlüssel, ohne «Bearer» → **Speichern**.",
+      "Nur wenn du Avatar-Videos willst: auf derselben Plattform unter **Billing** API-Guthaben kaufen (das kleinste Paket genügt für den Test)."
+     ],
+     "einfuege": [
+      {
+       "label": "Host",
+       "text": "api.heygen.com"
+      },
+      {
+       "label": "Kopfzeile (Header)",
+       "text": "X-Api-Key"
+      }
+     ],
+     "danach": "Ich merke den Schlüssel selbst, liste deutschsprachige Avatare und Stimmen, rechne den Preis je Clip und baue zuerst EINEN Probe-Clip zu einem Bestseller. Den zeige ich dir hier, bevor etwas veröffentlicht wird."
+    },
+    {
+     "id": "musik_suno_drive",
+     "titel": "Suno-Lieder in den Drive-Ordner legen",
+     "dauer": "2 Min. je Lied",
+     "art": "klick",
+     "warum": "Suno hat keine Schnittstelle, darum kommen die Lieder über einen Drive-Ordner zu mir. Was dort liegt, hole ich zweimal täglich ab, prüfe es (Länge, Lautstärke, Gesang ja/nein) und nehme es in die wechselnde Reel-Musik auf. **Nur Lieder, die seit deinem Pro-Abo (20.12.2026) entstanden sind:** Gratis-Lieder bleiben auch nach dem Upgrade ohne Werberecht.",
+     "schritte": [
+      "In Suno im Browser ([suno.com](https://suno.com)) das Lied öffnen → **⋯ → Download → WAV** (MP3 geht auch). Pro hat ein Download-Kontingent pro Monat.",
+      "Den Ordner [LuxeStyle Musik (für Reels)](https://drive.google.com/drive/folders/1ygbZYokclJeYuT52ynfUIG_KNQtFM20d) öffnen → **＋ → Hochladen** → Datei wählen. Der Dateiname ist egal.",
+      "Am besten passen Stücke ohne Gesang, 20–60 Sekunden lang. Fertige Suno-Prompts für neue Stücke lege ich dir hier dazu, sobald der Musik-Lauf von heute fertig ist."
+     ],
+     "links": [
+      {
+       "label": "Drive-Ordner LuxeStyle Musik",
+       "url": "https://drive.google.com/drive/folders/1ygbZYokclJeYuT52ynfUIG_KNQtFM20d"
+      }
+     ],
+     "danach": "Ich hole neue Dateien zweimal täglich ab (nie doppelt), messe sie und nehme sie in die Rotation auf; gesperrte Stücke bleiben gesperrt."
+    },
+    {
+     "id": "stimme_azure_gratis",
+     "titel": "Optional: Azure-Stimme wieder einschalten (gratis)",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Der gespeicherte Azure-Sprachschlüssel wird abgelehnt (Fehler 401, gemessen 21.12.). Azure hat eine Gratis-Stufe; mit einem neuen Schlüssel laufen Stimmen auch ohne ElevenLabs-Abo. Ein Weg genügt: ElevenLabs (natürlichere Stimmen, Abo für Werbung) ODER Azure (gratis).",
+     "schritte": [
+      "[Azure-Portal](https://portal.azure.com) öffnen → oben nach **Speech** suchen → deine Sprach-Ressource (Region Switzerland North) öffnen. Gibt es keine mehr: **Erstellen**, Tarif **Free F0**, Region **Switzerland North**.",
+      "Links **Schlüssel und Endpunkt** → **Schlüssel 1** kopieren.",
+      "[claude.ai/code](https://claude.ai/code) → Umgebung **Standard-Cloud-Umgebung** → **Bearbeiten** → **Umgebungsvariablen**: den Wert von `AZURE_SPEECH_KEY` durch den neuen Schlüssel ersetzen → **Speichern**."
+     ],
+     "danach": "Ich messe nach dem nächsten Neustart des Rechners (meist innert einer Stunde) selbst, ob Azure wieder antwortet."
     }
    ]
   },
