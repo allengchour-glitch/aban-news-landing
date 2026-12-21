@@ -260,6 +260,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 ## 2026-12-19 · 🔄 Runde 22:33 UTC: 4 offen (#1062 9 T unversandt, CJ gefragt), CJ $121.75, nichts zu zahlen, keine Disputes, Zoho leer; TikTok-Test CHF 20.00/213 Klicks/0 Käufe (Stopp CHF 30 nicht erreicht). Nichts für den Betreiber.
 
 
+
+## 2026-12-21 · 📏 CJ-Fakten für Anzeigen-Produkte nachgetragen
+Cargo-Hose: Material (Polyester, ohne Stretch), Passform, Masstabelle S–XXL in cm aus dem CJ-Bild, Grössenhinweis. Damen-Smartwatch: Akku 7–14 Tage, Magnet-Ladekabel, Lieferumfang, «Paketgewicht». Senioren-Uhr, Automatikuhr, Plüschtier: CJ/Fortura belegt nichts Neues → unverändert (4G-Bänder, SIM-Format, App, Gehäusedurchmesser bleiben unbekannt). Prüfer ok. **Falle:** CJ `product/query?productSku=CJXX2933736` lieferte ein FREMDES Produkt (Damen-Smartwatch) — immer per `variantSku` abfragen und Varianten gegenprüfen.
+
 ## 2026-12-21 · 🎯 Anzeigen-Landeseiten (10 Produkte mit Klicks, 0 Warenkorb)
 Workflow messen → beheben → unabhängig prüfen (Prüfer ok, nichts zurückgesetzt). Geändert: Lieferzeit-Kasten oben (custom.lieferzeit bei 9), SEO-Titel ohne «| LuxeStyle CH» und nicht mehr abgeschnitten, Fitness-Tracker ohne englische Farbliste/«Bildschirmgrösse: 1»/unbelegte Akkuaussage, Senioren-Uhr mit SIM- und 2G/3G-Hinweis, «quadratisch»→«rechteckig» (Bild + Datenblock belegt), Plüschtier ohne «hochwertig». Keine Preise/Kanäle/Theme. Sicherungen `dropship/ads-landeseiten-2112/`, Bericht `dropship/ADS-LANDESEITEN-2112.md`. Offen: Galeriebild falscher Ausführung (Rechteckuhr Pos. 2), Duplikatbilder Fitness-Tracker, Masstabelle Cargo-Hose. Nachmessung mit Ads-Kontrolle.
 
