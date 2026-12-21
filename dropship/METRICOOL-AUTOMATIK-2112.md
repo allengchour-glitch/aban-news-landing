@@ -14,7 +14,7 @@ Gemessen und gebaut 21.12.2026, 17:34–18:10 UTC (`date -u`). Nichts gepostet, 
 ## Soll/Ist je Netz
 
 Anteil = Metricools Bestzeit-Wert der Stunde ÷ Tageshöchstwert, Mittel der 7 Wochentage (Metricool-Konnektor und REST, 21.12.2026).
-Eigene Messung = Median des Werts je Post relativ zum Median seines Kanals ±21 Tage, Posts der letzten 90 Tage, n = Posts in der Stunde.
+Eigene Messung = Median des Werts je Post relativ zum Median seines Kanals ±21 Tage, Posts der letzten 90 Tage (YouTube-Shorts: alle seit 10.07.2026, n 114), n = Posts in der Stunde.
 «Geplant 7 T» = künftige Vorlauf-Slots im Plan, Anteil zu Wochentag und Stunde des Slots (Stand 18:05 UTC, darin noch die Slots nach altem Raster).
 
 | Netz (Format) | Soll: Bestzeiten ≥ 80 % | Raster 18.10.: Anteil · eigene Messung | Raster jetzt: Anteil · eigene Messung | geplant 7 T |
@@ -88,7 +88,7 @@ Befund nebenbei: In der Umgebung stehen `METRICOOL_BLOG_ID` und `METRICOOL_USER_
 - `python3 automation/metricool_zeiten.py --selbsttest` → TEST BESTANDEN (72 Prüfungen)
 - `python3 automation/metricool_zeiten.py --mutation` → MUTATIONEN: 38/38 gefangen (34 im Werkzeug, 4 in social_vorlauf.py: Tageskappe, Zuordnung, Rasterwahl, Rückfall bei Fehler)
 - `python3 automation/social_vorlauf.py --selbsttest` → OK Selbsttest
-- `python3 tools/taegliche_pruefungen.py --selbsttest` → SELBSTTEST OK (376 Prüfungen); die drei neuen Einträge über den echten Startweg: alle ✅
+- `python3 tools/taegliche_pruefungen.py --selbsttest` → SELBSTTEST OK (Bauer: 376 Prüfungen; Prüfer 21.12. 18:17 UTC: 399 — die Zahl wächst mit den Einträgen anderer Aufträge); die drei neuen Einträge über den echten Startweg: alle ✅ (Prüfer: Test 0 s, Mutation 14 s, Vorlauf 0 s)
 - `bash -n automation/engine_keepalive.sh` → ok
 
 ## Was die Sitzung noch tun muss

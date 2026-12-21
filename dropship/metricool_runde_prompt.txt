@@ -18,6 +18,7 @@ HARTE GRENZEN (gelten in jedem Lauf)
       python3 automation/metricool_zeiten.py --zeile
       python3 automation/metricool_zeiten.py --runde-parameter
    Die zweite Ausgabe enthält die GENAUEN Parameter für Schritt 2 und 3 (Datum mit Zürcher Versatz +01:00/+02:00, Kennzahlen je Netz, Dateiname).
+   «speichern_als» ist nur der Dateiname für Schritt 2/3 und gehört NICHT in den Konnektor-Aufruf (die Metricool-Werkzeuge lehnen unbekannte Felder ab).
    ORDNER = <Scratchpad>/metricool_runde_JJJJMMTT (neu anlegen).
 
 1. MARKE PRÜFEN
