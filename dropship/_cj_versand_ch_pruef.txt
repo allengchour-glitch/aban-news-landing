@@ -24412,3 +24412,16 @@ schmetterling-motte-kissen-611700	2412030546571611900	16	11.31	ok	landeseite
 modellauto-set-rennwagen-und-klassiker-1-64-9678ab	163892D5-B45A-4057-A9A4-BFD68959A72C	16	6.01	ok	landeseite
 ionen-haarglattungsburste-6be8ed	78F1086B-3C29-4992-88E3-CF67684C0391	16	9.29	ok	landeseite
 leichte-atmungsaktive-offroad-trekkingschuhe-f-613700	2602100758491614000	16	11.80	ok	landeseite
+kinder-tablet-2b32cb	1546357210920529920	7	15.68	ok	landeseite
+glatteisen-und-lockenstab-2-in-1-aecfc8	756413F1-3706-4003-B6FF-80FC576DCE4B	16	14.08	ok	landeseite
+rc-stunt-auto-beidseitig-fahrbar-796faa	101D021C-CFB1-4006-A39E-EE51C0A069DD	7	11.59	ok	landeseite
+herren-sneaker-rutschfest-abriebfest-626900	2602100656261627200	16	13.32	ok	landeseite
+automatischer-lockenstab-mit-goldkeramik-2e851e	A38EAB2D-DC5E-4505-802E-51466D52BF7A	7	15.65	ok	landeseite
+kinder-bubble-kamera-3900e7	3C75A9FF-D368-45F8-B767-C9168CD186D3	3	12.60	ok	landeseite
+tierisches-pluschkissen-fur-gemutliche-stunden-608400	2411280809141608800	16	12.80	ok	landeseite
+profi-laufschuhe-atmungsaktiv-vielseitig-603300	2602100441111603700	16	7.99	ok	landeseite
+2-in-1-glatteisen-mit-farb-schutz-4cc6cf	A7A28ACA-A540-4589-8C4C-E7C07EFB7982	16	13.66	ok	landeseite
+bein-und-kniekissen-mit-kuhlfunktion-605200	2411280741551605400	16	15.40	ok	landeseite
+holz-schminktisch-zum-falten-fur-kinder-628300	2511100243091628500	16	19.16	ok	landeseite
+atmungsaktive-chunky-high-top-sneaker-611700	2602100434001612100	16	15.12	ok	landeseite
+mini-haarglatter-fur-manner-f15d6d	DBFBD443-27F7-4858-86F5-8FEF763D58FE	16	10.55	ok	landeseite
