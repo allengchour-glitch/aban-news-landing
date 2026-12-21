@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-21T18:49:57Z",
+ "pruefer_stand": "2026-12-21T22:06:21Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -4634,7 +4634,7 @@
   "youtube-20261228T0620": {
    "basis_utc": "2026-12-28T06:20:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (alarmschalter-mit-cartoon-design-599040): Text 24.90 ≠ live 27.90–27.90",
    "handle": "alarmschalter-mit-cartoon-design-599040",
    "handles": [
     "alarmschalter-mit-cartoon-design",
@@ -4642,13 +4642,11 @@
     "pid:16816770646407"
    ],
    "letzter_versuch": "2026-12-21T06:34:24Z",
-   "mc_ids": [
-    477982348
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-21T06:34:24Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-28T06:20:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "youtube-20261228T1505": {
    "basis_utc": "2026-12-28T15:05:00Z",
@@ -4670,6 +4668,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T22:05:34Z",
+ "stand": "2026-12-21T22:06:21Z",
  "version": 1
 }
