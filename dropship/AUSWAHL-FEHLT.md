@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-21 22:13 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-21 23:38 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 153 · **87 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 70, teilweise: 14, keine: 3; Preisspanne > 2×: 13) · 1 CJ-Variante: 66 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 154 · **87 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 70, teilweise: 14, keine: 3; Preisspanne > 2×: 14) · 1 CJ-Variante: 67 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -47,6 +47,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Haarkurllinie (`haarkurllinie-612300`) | 20 | 20 | 8.13–8.13 | 27.90 | Pink 20mm-US, Pink 22mm-US, Pink 25mm-US, Pink 28mm-US |
 | Leoparden-Print Spitzen Push-Up BH ohne Bügel (`leoparden-print-spitzen-push-up-bh-ohne-bugel-640100`) | 20 | 20 | 2.54–2.54 | 16.90 | Leopard Print-S, Leopard Print-M, Leopard Print-L, Leopard Print-XL |
 | Armband Drache Pi Xiu Leopard-Muster (`armband-drache-pi-xiu-leopard-muster-615200`) | 18 | 18 | 2.07–2.6 | 14.90 | M937 Gold-19cm, M937 Gold-21cm, M937 Gold-23cm, M937 Steel Color-19cm |
+| Polyester-Multicolor-Rose-Bouquet-Decke (`polyester-multicolor-rose-bouquet-decke-664200`) | 18 | 18 | 3.69–12.85 | 43.90 | Red-Diameter 60cm, Red-Diameter 110cm, Red-Diameter 150CM, Blue-Diameter 60cm |
 | Dynamische Reflexion Keramik-Kaffeetasse (`dynamische-reflexion-keramik-kaffeetasse-621700`) | 12 | 12 | 6.47–6.47 | 24.90 | Upgraded Majin-240ml, Upgraded Version Of Ma Yin-240ml, Upgraded Butterfly Gold-240ml, Upgraded Butterfly Silver-240ml |
 | Keramik-Futternapf für Haustiere (`keramik-futternapf-fur-haustiere-602200`) | 12 | 12 | 4.39–4.39 | 27.90 | A Pink, A Beige, A Sky Blue, B Pink |
 | Herbst/Winter Press-on Nägel (`herbst-winter-press-on-nagel-859520`) | 12 | 12 | 2.55–2.55 | 15.90 | XS-Long Ladder Ruby, XS-Short Ladder Ruby, XS-Super Short Ladder Ruby, S-Long Ladder Ruby |
@@ -79,7 +80,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Neun Farben Augen-Malpalette mit Glitzer (`neun-farben-augen-malpalette-mit-glitzer-731328`) | 5 | 5 | 2.46–2.46 | 16.90 | P102 Toffee, P103 Chocolate, P107 Peach Disk, P108 Purple Taro New Color |
 | Sportuhr mit Herzfrequenz& Sauerstoff (`sportuhr-mit-herzfrequenz-sauerstoff-878784`) | 5 | 5 | 34.04–34.04 | 45.90 | Black, Red, Silver brown, A black |
 | Kerosene-Lichtschalter mit Messing-Pulverkuchen (`kerosene-lichtschalter-mit-messing-pulverkuche-880384`) | 5 | 5 | 13.19–13.19 | 22.90 | Raw copper powder powder, Blue Ice Powder, Business Black Powder, Vermilion powder powder |
-| Taktischer Mini-Daypack 12 Liter (`taktischer-mini-daypack-12-liter-666300`) | 5 | 5 | 7.81–7.81 | 24.90 | Black-12 Liters, Wolf Brown-12 Liters, ACU Digital-12 Liters, Black Scorpion Camouflage-12 Liters |
 | Digitaler Kalenderwecker mit Medikamenten-Erinnerung (`digitaler-kalenderwecker-mit-medikamenten-erin-609900`) | 4 | 4 | 15.28–15.28 | 26.90 | US-White, EU-White, JP-White, AU-White |
 | Waben-Bratpfanne aus Edelstahl, doppelseitig (`waben-bratpfanne-aus-edelstahl-doppelseitig-615000`) | 4 | 4 | 36.15–54.39 | 137.90 | Frying Pan 28cm, Wok 30cm, Wok 32cm, Wok 34cm |
 | Vollautomatisches Auto- und Fahrzeugladegerät (`vollautomatisches-auto-und-fahrzeugladegerat-602500`) | 4 | 4 | 6.97–6.97 | 28.90 | W08 GB-National Standard-Lead Acid Battery, W08 American Standard-American Standard-Lead Acid Battery, W08 European Standard-European Standard-Lead Acid Battery, W08 British Standard-British Standard-Lead Acid Battery |

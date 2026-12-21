@@ -226,6 +226,46 @@ des Werkzeugs in der Doku-Zeile ENTHALTEN ist. R4 vergleicht jetzt auf Gleichhei
 
 Selbsttest 179/179 grün · Mutation 99 von 99 Mutanten rot (voller Lauf auf dem Endstand, 22:54–23:00 UTC).
 
+## Nachbesserung Runde 2 (21.12.2026 spät, zweiter Durchgang des unabhängigen Prüfers)
+
+| Befund | Behebung | Selbsttest (rot ohne Behebung) |
+|---|---|---|
+| 1 (blockierend) Geldschranke zu weich: 0.06 USD = «ein Probe-Clip möglich», Vermerk verbraucht, Clip scheitert mit 402, nach Aufladen kein «NEU BEREIT» | Mindestguthaben 5 (`PROBE_MIN_GUTHABEN`): darunter «nur auflisten», Stufe 2, Aufladen meldet neu. Preis-Tor: `--probe-clip` nur mit `--preis`; Exit 4 bei Preis unbekannt (fehlt, `nan`, 0, negativ), Preis über dem Guthaben, Preis über 5 (`PROBE_MAX_PREIS`). Vermerk trägt den Preis. Der Preis kommt nur vom Betreiber (HeyGen nennt ihn nicht vorab, siehe «Preis des Probe-Clips») | A6 (3 Fälle, darunter «Guthaben 0.06»), B16 (2), P1, P10–P15, R14 |
+| 2 Hauptweg tot (`heygen_clone.mjs`: 410/404), bezahlter v3-Aufruf frei gebaut | Routine ruft `heygen_clone.mjs` nicht mehr auf. Auflisten und Auftrag stehen als feste v3-Aufrufe da; der Körper des Auftrags ist eine Zeile, gleich der Konstante `PROBE_AUFTRAG` (Engine `avatar_iv`, 720p, 9:16 fest). 402 hat einen eigenen Schritt. Doku-Satz «v2 antwortet noch» berichtigt | R14 (2), R15 (2) |
+| 3 Werkzeugfehler von `musik_aufnehmen.py` sperrt ein gutes Lied still | `fehler` zählt Versuche: nach dem ersten bleibt die Datei NEU, erst der zweite sperrt («GESPERRT»), und Schritt 3 meldet es | E12 (3), E13 (2), E14, R16 |
+| 4 Echter curl-Weg ungetestet (Kopfwert in der Befehlszeile bliebe grün) | Block N: ein falsches `curl` im PATH protokolliert Argumente und stdin; geprüft werden «kein Kopfwert in den Argumenten», Kopfzeile über stdin, `--max-time`, User-Agent | N1–N4 |
+| 5 Fehlertexte der Dienste wörtlich im Zustand (gespiegelter echter Schlüssel wäre nicht erkennbar) | `_meldung()`: jede Zeichenfolge ab 12 Zeichen mit Buchstaben und Ziffern oder ab 32 Zeichen wird zu «[gekürzt]»; gilt für Meldung, Fehlercode und Grund aller drei Dienste | C1, C3 (3) |
+| 6 Jede ElevenLabs-401 = «fehlt» | «fehlt» nur bei `invalid_api_key` und `needs_authorization`; jede andere 401 = «unklar» mit Grund, Stufe bleibt. Die Routine vermerkt den Grund und meldet ihn beim zweiten Mal | A3 (3), B17 |
+| 7 `--pruefen`: widersprüchliche Zeiten = «neu»; fehlende Drive-Zeit still übergangen | Widerspruch (gewählte Zeit in der Pro-Zeit, eine andere sicher ausserhalb) = Exit 5; mit `--drive-id` ist eine genaue Drive-Anlagezeit Pflicht, sonst Exit 5 | F25, F26, F27 (2) |
+
+Belegt: Der neue Selbsttest lief zuerst gegen den Routine-Text von Runde 1 und war dort rot, genau in den sechs neuen
+Routine-Prüfungen (R14 ×3, R15 ×2, R16; 6 von 218). Für jede Code-Behebung gibt es Mutanten «Runde 2: …» (18 Stück); jeder wird
+vom Selbsttest rot. Drei alte Mutanten wurden an den geänderten Code angepasst (Nachladen, zweiter `--erledigt`-Aufruf).
+
+Grenzen, bewusst: (a) Der Preis des Clips ist nicht messbar; die Schranken 5/5 USD sind eine vorsichtige Annahme. Stimmt der
+vom Betreiber genannte Preis nicht, kann HeyGen trotz Tor mit 402 ablehnen (nichts belastet, Vermerk bleibt). (b) `_meldung()`
+erkennt keinen Schlüssel-Rest unter 12 Zeichen (z. B. «…endet auf a1b2»). (c) Bei `fehler` zählt jeder `--erledigt`-Aufruf als
+ein Versuch; die Routine ruft ihn je Lauf genau einmal.
+
+## Live-Probe Runde 2 (21.12.2026, 23:37 UTC, gegen eine KOPIE des Zustands)
+
+Der HeyGen-Schlüssel ist seit ca. 23:10 UTC hinterlegt. Der echte Zustand steht noch auf «fehlt» (Stufe 0) und wurde nicht
+angefasst (Prüfsummen vorher/nachher gleich): das Signal «NEU BEREIT: heygen» soll der erste echte Lauf der Sitzung bekommen.
+
+- Lauf 1: `NEU BEREIT: heygen` · `ELEVENLABS: fehlt` · `HEYGEN: da · API-Guthaben 0.06 USD (unter 5 für einen Probe-Clip) → nur
+  auflisten` · `AZURE: Schlüssel abgelehnt (401)`, Exit 0. Zustand: heygen Stufe 2, `probe_clip` falsch. Lauf 2 gleich danach:
+  dieselben drei Zeilen ohne «NEU BEREIT».
+- `--probe-clip "Probe, 20 s"` (ohne und mit `--preis 2`): `KEIN PROBE-CLIP: die letzte Prüfung sagt «… → nur auflisten»`, Exit 4,
+  kein Vermerk angelegt. In der Fassung vor Runde 2 hiess dieselbe Antwort «ein Probe-Clip möglich», Stufe 3.
+- ElevenLabs: noch kein Schlüssel (401 `invalid_api_key`, Meldung «Invalid API key») = die Gegenprobe «fehlt».
+- Rohmessungen mit dem echten HeyGen-Schlüssel (nur Lesen bzw. kostenlose Preisabfrage): `/v3/users/me` 200 (`wallet`, usd,
+  0.06, `auto_reload.enabled` false) · `/v3/avatars/looks` 200 · `/v3/models/audio/voices?type=public&language=de` 200 ·
+  `POST /v3/pricing/estimate` für `POST /v3/videos` 400 `invalid_parameter`, für `POST /v3/models/avatars` 422 `not_estimable`
+  (unsupported_wallet). Kein bezahlter Aufruf.
+- Kein Platzhalter und kein Azure-Wert im Zustand der Kopie (0 Treffer).
+
+Selbsttest 218/218 grün · Mutation MUTZAHL (voller Lauf auf dem Endstand).
+
 ## Offen
 
 - `automation/heygen_clone.mjs` ruft `/v2/avatars` (410), `/v2/voices` (404), `/v2/video/generate` und `/v1/video_status.get` —
@@ -239,8 +279,8 @@ Selbsttest 179/179 grün · Mutation 99 von 99 Mutanten rot (voller Lauf auf dem
 - Routine noch nicht angelegt (macht die Sitzung); Vorschlag zweimal täglich, z. B. 07:17 und 19:17 Uhr Zürich.
 - Suno-Abo: verlängert es sich am 20.01.2027, `PRO_BIS` und `ABO_BELEG` in `tools/medien_eingang.py` nach Sicht der Quittung
   nachtragen; bis dahin landen später erstellte Lieder bei «von Hand prüfen».
-- HeyGen-Wallet: Die Form von `auto_reload` ist nur aus der Doku bekannt. Mit der ersten echten Antwort prüfen, ob «fehlt/null =
-  nicht eingerichtet» stimmt (sonst die Regel in `heygen_geld` anpassen).
+- HeyGen-Wallet: Die echte Antwort (21.12.) trägt `auto_reload: {"enabled": false}` = aus. Die Form «fehlt/null = nicht
+  eingerichtet» ist weiter nur aus der Doku bekannt.
 - Unterordner sind mit erfundenen Einträgen geprüft; der echte Musikordner hat noch keinen Unterordner.
 - Karte auf der Betreiber-Seite: Unterordner im Musikordner sind jetzt erlaubt; Lieder nur aus dem eigenen Google-Konto
   hochladen (die Suche nimmt nur `owner = 'me'`).
