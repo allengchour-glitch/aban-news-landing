@@ -23,8 +23,12 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
 <link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=2">
+<link rel="stylesheet" href="gitarrenstudio-assets/musikauswahl.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/musikraum.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/songregal.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/vollbild.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/livebild.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/saitenanzeige.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -86,7 +90,7 @@
   <a class="medium" href="gitarrenstudio-assets/material/Drumming-Schritt-fuer-Schritt.mp3" download><svg><use href="#wave"/></svg><span>Drei Kicks, eine Snare<small>MP3 · 6 Min. 26 Sek. · 10,8 MB</small></span><svg><use href="#ablage"/></svg></a>
   <a class="medium" href="gitarrenstudio-assets/material/Drumming-Uebungskarte.pdf" download><svg><use href="#metro"/></svg><span>Übungskarte<small>PDF · Schlagfolge und Tipps</small></span><svg><use href="#ablage"/></svg></a>
   <a class="medium" href="gitarrenstudio-assets/material/Mein-6-Wochen-Plan.pdf" download><svg><use href="#list"/></svg><span>Mein 6-Wochen-Plan<small>PDF · Übungen zum Abhaken</small></span><svg><use href="#ablage"/></svg></a>
-  <a class="medium" href="/gitarrenstudio-song#datei"><svg><use href="#platte"/></svg><span>Mit eigener Musik üben<small>Song vom Gerät auswählen und merken</small></span><svg><use href="#next"/></svg></a>
+  <a class="medium" href="?stueck=eigen"><svg><use href="#platte"/></svg><span>Mit eigener Musik üben<small>Datei auswählen, Tabs hören und mitspielen</small></span><svg><use href="#next"/></svg></a>
   <details id="unrealBlick"><summary>Unreal Engine 5 · Vorschau</summary>
     <video playsinline muted controls preload="none" aria-label="Stumme UE5-Vorschau" src="gitarrenstudio-assets/ue5/ue5-spielt.mp4"></video>
     <a class="medium" href="gitarrenstudio-assets/ue5/ue5-spielt.mp4" download><span>UE5-Clip speichern<small>MP4 · 10 Sekunden ohne Ton</small></span><svg><use href="#ablage"/></svg></a>
@@ -384,6 +388,7 @@
     <button class="dismiss" aria-label="Stücke schliessen"><svg><use href="#close"/></svg></button>
   </div>
   <div id="stueckListe" class="stueckListe"></div>
+  <div id="musikraum" hidden></div>
   <div id="stueckSpieler" hidden>
     <div id="stueckModus" class="stueckModus" role="group" aria-label="Übeart">
       <button data-modus="mit">Mitspielen</button><button data-modus="vor">Vor &amp; nach</button><button data-modus="hoer">Timing-Test</button>
@@ -494,7 +499,7 @@
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
 <script src="gitarrenstudio-assets/begleitung.js?v=2"></script>
-<script src="gitarrenstudio-assets/audio.js?v=15"></script>
+<script src="gitarrenstudio-assets/audio.js?v=16"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=4"></script>
@@ -503,14 +508,22 @@
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
 <script src="gitarrenstudio-assets/unterricht.js?v=15"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=19"></script>
+<script src="gitarrenstudio-assets/saitenanzeige.js?v=1"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=20"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=7"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=8"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=2"></script>
 <script src="gitarrenstudio-assets/profistuecke.js?v=1"></script>
 <script src="gitarrenstudio-assets/stueckstimme.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/stuecke.js?v=6"></script>
+<script src="gitarrenstudio-kurs/tempo.js?v=1"></script>
+<script src="gitarrenstudio-kurs/akkord.js?v=1"></script>
+<script src="gitarrenstudio-assets/spielbuch.js?v=1"></script>
+<script src="gitarrenstudio-assets/musikauswahl.js?v=1"></script>
+<script src="gitarrenstudio-assets/melodieohr.js?v=1"></script>
+<script src="gitarrenstudio-assets/songregal.js?v=1"></script>
+<script src="gitarrenstudio-assets/musikraum.js?v=1"></script>
+<script src="gitarrenstudio-assets/stuecke.js?v=7"></script>
 <script src="gitarrenstudio-assets/ue5.js?v=3"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=3"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=3"></script>
@@ -528,7 +541,7 @@
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/links.js?v=8" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=9" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=15" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=16" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
 </body>

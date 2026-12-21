@@ -1,17 +1,17 @@
 {
-  "version": "9e579e1eacb635e21608",
-  "bytes": 154658471,
-  "count": 251,
+  "version": "243ff06a875faede378b",
+  "bytes": 155000843,
+  "count": 262,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 40920,
-      "sha256": "7a26d4123d4b032959e0ed34b3f50fb86df46b990a69584ab25e950bf9946325"
+      "bytes": 41742,
+      "sha256": "6eadb8b8718c31db0b0708f76c94208c7c542f6bac6a3673da7fd769808e361c"
     },
     {
       "url": "/gitarrenstudio-song",
       "bytes": 79185,
-      "sha256": "9ea9c0dff480c7ae72065256939b831e399a9ada70cb3d7ce45199489d38a8f4"
+      "sha256": "35bb46a384d7327215ebd083673a91868be8cc3e1e4c1fc10c066c36e5e5346e"
     },
     {
       "url": "/gitarrenstudio-assets/Drumming.pdf",
@@ -65,8 +65,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/audio.js",
-      "bytes": 21358,
-      "sha256": "d7d3bb5d703868ff339dfc458268135fa5f72f23bd7b5edb6494e757a8f12955"
+      "bytes": 22402,
+      "sha256": "ee1a7bd22a689d656b971ff45fa0688db7b5e71dd24a9cdf5103074bfc656031"
     },
     {
       "url": "/gitarrenstudio-assets/aufnahme.js",
@@ -95,8 +95,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/bewegung.js",
-      "bytes": 28390,
-      "sha256": "d7bb45bb07aec1b04300f7038fc58459a2ca554ef9b6f3ba536c98901f5d0ada"
+      "bytes": 29461,
+      "sha256": "489b81e74ccbbe87500c07607ef413be29138f7b739fa253075ed470688b319d"
     },
     {
       "url": "/gitarrenstudio-assets/daniel-g1.js",
@@ -309,9 +309,34 @@
       "sha256": "5cad27123c0b84e3ea750017ad8e343c525f0b6ed7ad70605f30e9207b61f018"
     },
     {
+      "url": "/gitarrenstudio-assets/melodieohr.js",
+      "bytes": 7461,
+      "sha256": "d17796ace4ec0b248caab635f45f71e228f1a422892b118b994a493c6f9f11a4"
+    },
+    {
       "url": "/gitarrenstudio-assets/mitlesen.js",
       "bytes": 12403,
       "sha256": "daee650800adb8579f597e2dfd9519c29488e3f65566137b2458dc7fbe97d03f"
+    },
+    {
+      "url": "/gitarrenstudio-assets/musikauswahl.css",
+      "bytes": 5894,
+      "sha256": "daa20f20769ec958ec893fbc4ed7903c4a45fcce54d8b1cff779722879ab7549"
+    },
+    {
+      "url": "/gitarrenstudio-assets/musikauswahl.js",
+      "bytes": 6714,
+      "sha256": "461ad8caf7679184322e0d9b8f9f8a5144e2bea7c2525e0c5c01d45fccdc4190"
+    },
+    {
+      "url": "/gitarrenstudio-assets/musikraum.css",
+      "bytes": 8338,
+      "sha256": "cfb4c4706ac361e344bdc9cbf637cd3b81138c8b6b4d4a56ced6ae3edae197a3"
+    },
+    {
+      "url": "/gitarrenstudio-assets/musikraum.js",
+      "bytes": 26375,
+      "sha256": "e718ac9f15e40357eed24229b2cd191b56c6cfb1fd2befe960d9e236f89c3209"
     },
     {
       "url": "/gitarrenstudio-assets/nachtfahrt.mp3",
@@ -320,8 +345,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/nah.js",
-      "bytes": 2036003,
-      "sha256": "b8e6b34c52350a62f45f08563d9cb47f2413905c557ebb404dbba792f85ef2c7"
+      "bytes": 2050287,
+      "sha256": "6c7edd7ba42badfac5ee2d1b4d150cb7a1ae209b502f15afc4a7694c38058e29"
     },
     {
       "url": "/gitarrenstudio-assets/noten.js",
@@ -429,6 +454,21 @@
       "sha256": "370ff8713a1863cd5e7958a9201f71b19d267cfb19b843059b0ffa7aff118ea4"
     },
     {
+      "url": "/gitarrenstudio-assets/saitenanzeige.css",
+      "bytes": 3166,
+      "sha256": "bd6fd68c450a9d1f235486eec9a5a64e2be9845bb0a0fda5ff06ace9741917c0"
+    },
+    {
+      "url": "/gitarrenstudio-assets/saitenanzeige.js",
+      "bytes": 3646,
+      "sha256": "fc18c0f252c986d315209bb40c05277d3d27f1d8998a8642ad4a09f125982c40"
+    },
+    {
+      "url": "/gitarrenstudio-assets/saitenprobe.mp3",
+      "bytes": 241494,
+      "sha256": "cf9213188a2497b684868152f97fa518a741da3008b165b832ab0c2e447bf027"
+    },
+    {
       "url": "/gitarrenstudio-assets/snapton.js",
       "bytes": 42461,
       "sha256": "c2cbfd985f59ab29a83f86219a2db3722065db642c3b7cd0e5cc7aad7dd00e74"
@@ -437,6 +477,21 @@
       "url": "/gitarrenstudio-assets/solo.js",
       "bytes": 421388,
       "sha256": "1dee3d793993cb456aa42f094c65f4a320bd84b01894b6e957bd66ccbc002849"
+    },
+    {
+      "url": "/gitarrenstudio-assets/songregal.css",
+      "bytes": 866,
+      "sha256": "70050cb03d1147955ac45094ceb974b74b248f8b41a819f8ce214bce51385af7"
+    },
+    {
+      "url": "/gitarrenstudio-assets/songregal.js",
+      "bytes": 7191,
+      "sha256": "c5c0208418321a26eb4df9f7f1d1badfc219249d5851a21528c5d9c3c08d08dd"
+    },
+    {
+      "url": "/gitarrenstudio-assets/spielbuch.js",
+      "bytes": 13178,
+      "sha256": "413ac457224b9d755ea70a7dc604f85d0d360bc8c90f26986e6d4c9f6ce70083"
     },
     {
       "url": "/gitarrenstudio-assets/stimme.js",
@@ -485,8 +540,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/stuecke.js",
-      "bytes": 26487,
-      "sha256": "812dd22339708e46e84f8c9c2df871586a743cc23974929c7ff295c6a3672884"
+      "bytes": 27315,
+      "sha256": "9f8c06347fc8cb4bfd2eb4af7f873ad93c35121d541c574133074398be2f511f"
     },
     {
       "url": "/gitarrenstudio-assets/stueckspiel.css",

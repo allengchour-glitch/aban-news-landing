@@ -41,7 +41,8 @@ window.STUECKE = Object.freeze([
    teile:[
     {name:'Zeile 1', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','3..2.2..']},
     {name:'Zeile 2', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','2..1.1..']}]},
-  ...(window.PROFISTUECKE || [])
+  ...(window.PROFISTUECKE || []),
+  ...(window.SPIELBUCH || [])
 ]);
 
 window.Stuecke = (() => {
@@ -122,7 +123,7 @@ window.Stuecke = (() => {
     try { localStorage.setItem(speicher(stueck), JSON.stringify(fortschritt)); } catch (_) {}
   }
   const zeit = sek => Math.floor(sek/60) + ':' + String(sek%60).padStart(2,'0');
-  function liste() {
+  function liste(profi) {
     const zeile = s => {
       const fort = lesen(s);
       const takte = ablauf(s).length;
@@ -131,6 +132,11 @@ window.Stuecke = (() => {
         esc(s.art) + ' · ' + s.bpm + ' BPM' + bis + '</small></span><span class="stLaenge">' +
         zeit(dauer(s,s.bpm)) + '<svg><use href="#next"/></svg></span></button>';
     };
+    if (window.Musikauswahl) {
+      Musikauswahl.anzeigen({box:$('stueckListe'), stuecke:STUECKE, zeile, profi,
+        importieren:() => waehlen('eigen')});
+      return;
+    }
     const gruppe = pro => STUECKE.filter(s => !!s.profi === pro).map(zeile).join('');
     $('stueckListe').innerHTML = (window.PROFISTUECKE?.length ?
       '<h3>Profi · Originalstücke</h3>' + gruppe(true) : '') + '<h3>Zum Einstieg &amp; Mitspielen</h3>' + gruppe(false);
@@ -393,14 +399,26 @@ window.Stuecke = (() => {
   }
   function waehlen(id, ab) {
     merken(); stopp(); ausblenden();
+    const eigen = (id === 'eigen'||id === 'probe') && !!window.Musikraum;
+    const raum = $('musikraum');
+    if (!raum.hidden) Musikraum.verlassen();
+    raum.hidden = !eigen;
     stueck = STUECKE.find(s => s.id === id) || null;
     $('stuecke').scrollTop = 0;
-    $('stueckListe').hidden = !!stueck;
+    $('stueckListe').hidden = !!stueck || eigen;
+    if (eigen) {
+      $('stueckSpieler').hidden = true;
+      $('stueckZurueck').hidden = false;
+      $('stueckKopf').textContent = 'Dein Song';
+      $('stueckArt').textContent = 'Anhören · Vorspielen · Nachspielen';
+      Musikraum.zeigen(raum,id==='probe');
+      return;
+    }
     $('stueckSpieler').hidden = $('stueckZurueck').hidden = !stueck;
     $('stueckKopf').textContent = stueck?.titel || 'Ganze Stücke';
     if (!stueck) {
-      $('stueckArt').textContent = 'Tabs zum Mitspielen · mit Tempo & Takt-Test';
-      liste(); return;
+      $('stueckArt').textContent = 'Tabs · Vorspielen · Timing-Test';
+      liste(id === 'profi'); return;
     }
     const s = stueck;
     teil = -1; einzeln = false; modus = 'mit'; test = 2;
@@ -512,6 +530,7 @@ window.Stuecke = (() => {
     dlg.querySelector('.dismiss').onclick = () => dlg.close();
     dlg.addEventListener('close', () => {
       if (dlg.open) return;
+      if (!$('musikraum').hidden) Musikraum.verlassen();
       merken(); stopp(); ausblenden(); stueck = null;
       const url = new URL(location.href);
       if (url.searchParams.has('stueck')) {
@@ -519,11 +538,11 @@ window.Stuecke = (() => {
         history.replaceState(history.state,'',url);
       }
     });
-    window.addEventListener('pagehide', () => { if (dlg.open) { merken(); stopp(); } });
+    window.addEventListener('pagehide', () => { if (dlg.open) { merken(); stopp(); window.Musikraum?.stopp(); } });
     window.addEventListener('pageshow', e => { if (dlg.open && stueck && e.persisted) anzeigen(); });
     const params = new URL(location.href).searchParams;
     const id = params.get('stueck');
-    if (id === 'profi' || STUECKE.some(s => s.id === id)) oeffnen(id,Number(params.get('takt')));
+    if (id === 'profi' || id === 'eigen' || id === 'probe' || id === 'alle' || STUECKE.some(s => s.id === id)) oeffnen(id,Number(params.get('takt')));
     const blick = params.get('kamera');
     if (stueck && ['lehrer','links','rechts'].includes(blick)) {
       requestAnimationFrame(() => { if (dlg.open && stueck?.id === id && modus !== 'hoer' && !buehne) kamera(blick); });

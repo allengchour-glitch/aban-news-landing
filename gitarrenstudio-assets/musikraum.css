@@ -1,0 +1,123 @@
+/* Bedienung bleibt im Stücke-Dialog. Auch lange Dateinamen dürfen die
+   sechs Tab-Linien auf schmalen Geräten nicht seitlich verschieben. */
+#musikraum{margin:8px auto 0;--mrFeld:#0f1615;--mrMint:#6ae4ce;--mrRand:#33403d}
+#musikraum button{min-height:41px;padding:0 10px;background:#273330;color:var(--text);font-size:14px;gap:6px}
+#musikraum :is(p,ol){font-size:13px;color:#bbc8c3;line-height:1.5}
+#musikraum :is(p,li)+li{margin-top:5px}
+#musikraum ol{padding:0 2px 6px 19px}
+#musikraum button:active{filter:brightness(1.13)}
+#musikraum .mrZeile{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#musikraum #mrWaehlen{position:relative;white-space:normal;min-height:102px;display:flex;width:100%;padding:16px;gap:12px;justify-content:flex-start;text-align:left;line-height:1.35;color:var(--green);background:linear-gradient(120deg,#223f31,#163432 80%);border:1px solid #49745e;font-size:17px;border-radius:16px}
+#mrWaehlen small{display:block;font-weight:500;font-size:12px;color:#e6f5ed;margin-top:4px}
+#mrWaehlen svg:first-child{width:31px;height:31px}
+#mrWaehlen svg:last-child{margin-left:auto}
+#mrStart>p{margin:12px 3px}
+#musikraum #mrDemo{width:100%;color:var(--mrMint);font-size:13px;white-space:normal}
+#musikraum #mrLaden{color:var(--gold);padding:8px 0}
+#mrName{font-weight:750;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+#musikraum #mrAndere,#musikraum #mrFreigeben{background:transparent;padding:0 3px;color:var(--mrMint);font-size:13px}
+.mrWelle{padding:7px 10px 5px;background:var(--mrFeld);border:1px solid var(--mrRand);border-radius:13px;overflow:hidden}
+#mrBild{height:54px;position:relative}
+#mrWav,#mrSuche{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mrSuche{opacity:0;cursor:ew-resize;margin:0}
+#mrBild:focus-within{outline:2px solid var(--green)}
+#mrAusschnitt,#mrPos{position:absolute;top:0;bottom:0;min-width:2px;background:#b8f67230;border-inline:1px solid var(--green)}
+#mrPos{background:#fff;left:0;border:0;box-shadow:0 0 6px #fff8}
+.mrWelle span,#mrStand{font-size:12px;font-variant-numeric:tabular-nums;color:var(--grey)}
+#mrBereich{color:var(--green);font-weight:750}
+.mrNav{margin:7px 0}
+#musikraum .mrNav button{flex:0 0 42px;padding:0}
+#musikraum .mrNav select{flex:auto;text-align:center;padding:0 2px}
+#mrZurueck svg{transform:rotate(180deg)}
+#musikraum #mrLoop[aria-pressed=true]{background:#325349;color:var(--mrMint)}
+.mrForm{border-radius:11px;background:var(--mrFeld);padding:4px}
+#musikraum .mrForm button{flex:1;background:transparent;color:#ccd2cf;min-height:35px}
+#musikraum .mrForm button[aria-pressed=true]{color:var(--mrMint);background:#24463f}
+#mrPult{background:var(--mrFeld);margin-top:6px;padding:8px 10px 10px;border-radius:12px}
+#mrTitel{font-size:14px;color:var(--mrMint)}
+#mrTabZeile,#mrTabs{display:flex;min-width:0;align-items:stretch}
+#mrTabZeile{margin:7px 0}
+#mrTabs{overflow-x:auto;overscroll-behavior:contain;position:relative;flex:1;scrollbar-width:thin;scrollbar-color:#486158 transparent}
+#mrTabs button.mrBund,#musikraum .mrKopf{display:block;flex:1 0 42px;min-width:0;background:var(--mrFeld);border-radius:6px;color:var(--text);padding:3px 0;font-size:13px;line-height:1;--linie:#525f5b}
+#musikraum .mrKopf{flex:0 0 24px;font-size:11px;color:var(--grey)}
+#mrTabs button.mrBund[aria-current]{--mrFeld:var(--green);background:var(--mrFeld);color:#172919;--linie:#7dac4f}
+#mrTabs button.mrBund:not([aria-current]) b{color:var(--mrMint)}
+#mrTabs button.mrBund:focus-visible{outline-offset:-2px}
+.mrBund :is(i,b){display:grid;place-items:center;font-style:normal;height:clamp(15px,2.1dvh,19px)}
+.mrBund b{margin-bottom:3px}
+#mrTabs i{background:linear-gradient(var(--linie),var(--linie)) center/100% 1px no-repeat}
+#mrTabs strong{padding:0 3px;background:var(--mrFeld)}
+#musikraum #mrAnweisung{font-size:13px;line-height:1.4;color:#edf5ec;font-weight:700}
+#musikraum .mrTon{margin:8px 0 5px}
+#musikraum .mrTon button{flex:1;padding:0 4px;min-height:45px;gap:4px;font-size:13px}
+#musikraum .mrTon svg{width:15px;height:15px}
+#musikraum #mrGitarre{background:var(--green);color:#172313}
+#musikraum .mrTon button[aria-pressed=true]{background:var(--mrMint)!important;color:#11231c!important}
+#musikraum #mrStandText{line-height:1.35;min-height:20px;color:var(--mrMint);text-align:center;margin:7px 0}
+#musikraum details{border-top:1px solid var(--mrRand);font-size:13px}
+#musikraum summary{line-height:1.4;cursor:pointer;padding:11px 0;font-weight:700}
+#musikraum details p{margin-bottom:10px}
+#musikraum .mrSchieben{margin:0 0 8px}
+#musikraum .mrSchieben button{font-size:12px;flex:auto;padding:0 4px;white-space:normal}
+#mrBpm{width:68px;font:inherit;border:0;background:#253430;color:white;padding:10px 5px;border-radius:9px}
+#mrKorrektur label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+#mrKorrektur select{max-width:51%}
+@media(max-width:405px){
+ #musikraum .mrNav button{flex-basis:36px}
+ #musikraum .mrNav select{font-size:12px}
+ #musikraum .mrTon button{font-size:12px;gap:3px}
+ #musikraum .mrForm button{font-size:13px;padding:0 3px}
+ #musikraum .mrZeile{gap:4px}
+ #mrTabs button.mrBund{flex-basis:34px}
+ #mrPult{padding-inline:6px}
+}
+@media(max-width:350px){#musikraum .mrTon svg{display:none}#mrTabs button.mrBund{flex-basis:30px}}
+@media(max-height:470px) and (min-width:560px){
+ #stuecke:has(#musikraum:not([hidden])) .stueckHead>div{max-width:68%}
+ #mrSpiel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:12px}
+ #mrSpiel>.mrZeile:first-child,.mrWelle,.mrNav,.mrForm{grid-column:1}
+ #mrPult{grid-area:1/2/5/3;margin:0}
+ .mrTon{grid-area:5/1/6/2}
+ #mrStandText{grid-area:5/2/6/3;align-self:center}
+ #mrSpiel details,#mrFreigeben{grid-column:1/-1}
+ #musikraum .mrTon svg{display:none}
+ #musikraum .mrForm button,#musikraum .mrNav select,#musikraum .mrTon button{font-size:12px;padding:1px}
+ #musikraum .mrNav button{flex-basis:32px}
+ #musikraum .mrZeile{gap:3px}
+ #mrTabs button.mrBund{flex-basis:32px}
+ #mrBild{height:38px}
+}
+#musikraum #mrSicht{margin-top:4px;gap:4px}
+#musikraum #mrSicht button{flex:1;min-height:34px;font-size:12px;padding:0 3px;background:transparent;color:var(--grey);border-radius:8px}
+#musikraum #mrSicht button[aria-pressed=true]{background:#263531;color:var(--text)}
+#mrHand{height:clamp(168px,28dvh,295px);position:relative;overflow:hidden;margin:6px 0;border-radius:8px}
+#mrHand #saitenanzeige{font-size:11px}
+#mrHals{margin:4px auto 9px;padding-right:5px;background:linear-gradient(180deg,transparent 14.28%,#3d2a21 14.28%,#271a15);border-radius:6px}
+#mrHals div{display:grid;grid-template-columns:39px 22px repeat(5,minmax(0,1fr));height:clamp(19px,2.5dvh,24px);font-size:11px;align-items:stretch}
+#mrHals i{display:grid;position:relative;place-items:center;font-style:normal;color:#bbc9be}
+#mrHals div+div i:not(:first-child){border-right:2px solid #c8ac82;background:linear-gradient(#b29476,#ddcaad) center/100% 1px no-repeat}
+#mrHals div+div i:nth-child(2){border-right:3px solid #ebd4b4}
+#mrHals div+div i:first-child,#mrHals div+div i:nth-child(2){background-color:#131d1b}
+#mrHals div.mrHier i:not(:first-child){background-image:linear-gradient(var(--mrMint),var(--mrMint));background-size:100% 2px}
+#mrHals .mrHier i:first-child{color:var(--mrMint);font-weight:800}
+#mrHals b{display:grid;place-items:center;border-radius:50%;background:var(--green);color:#132115;width:18px;height:18px;line-height:1}
+#mrHals i:nth-child(n+3) b{position:absolute;right:10%}
+@media(max-height:470px) and (min-width:560px){
+ #musikraum{margin-top:2px}
+ #stuecke:has(#musikraum:not([hidden])) .stueckHead>div{max-width:70%}
+ #musikraum .mrNav{margin:2px 0;gap:2px}
+ #musikraum #mrSicht{margin:0}
+ #musikraum .mrNav :is(button,select){min-height:35px;padding:0;font-size:11px}
+ #musikraum .mrNav button{flex-basis:30px}
+ #musikraum .mrForm button{min-height:31px}
+ #musikraum #mrAndere,#musikraum #mrSicht button{min-height:29px}
+ #mrPult{padding:4px 7px}
+ #mrTabZeile,#mrHals,#mrHand{margin:2px 0 4px}
+ .mrBund :is(i,b){height:14px}
+ #mrHals div{height:17px}
+ #mrHals b{width:16px;height:16px}
+ #mrHand{height:137px}
+ #musikraum .mrTon{margin-top:3px}
+ #musikraum .mrTon button{min-height:38px}
+ #musikraum #mrStandText,#musikraum #mrAnweisung{font-size:12px;margin:2px 0}
+}
