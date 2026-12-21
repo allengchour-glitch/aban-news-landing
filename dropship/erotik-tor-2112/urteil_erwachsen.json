@@ -1,5 +1,5 @@
 {
- "_": "Repo-Kopie der ERWACHSENEN-WARE aus dem Korpus-Urteil vom 21.12.2026 (Messen A: Bulk-Export 18:07 UTC, 939 Kandidaten, Bildsichtung) + 2 Korrekturen (urteil_korrekturen.json). Gelesen von erotik_durchsetzen.py, wenn das Original im Scratchpad fehlt. Nur diese Produkte darf der erste scharfe Lauf auf Entwurf setzen (doppelte Sicherung mit ist_erotik).",
+ "_": "Repo-Kopie der ERWACHSENEN-WARE aus dem Korpus-Urteil vom 21.12.2026 (Messen A: Bulk-Export 18:07 UTC, 939 Kandidaten, Bildsichtung) + 2 Korrekturen (urteil_korrekturen.json). Gelesen von erotik_durchsetzen.py, wenn das Original im Scratchpad fehlt. Nur diese Produkte darf der erste scharfe Lauf auf Entwurf setzen (doppelte Sicherung mit ist_erotik). NACHTRAG Runde 2 (Prüfer R2): + «Intim-Pflegeserum für Frauen» (15448824807809), vorher GRENZFALL.",
  "stand": "2026-12-21T18:07:54Z",
  "produkte": [
   {
@@ -497,6 +497,14 @@
    "status": "DRAFT",
    "typ": "Ersatzteil & Zubehör",
    "grund": "Korrektur: Dublette von 15450219938177/15450219970945 (gleicher Titel, Tag duplikat-auto-draft); Tantus = Dildo-Aufsätze; Regel: marke:tantus",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15448824807809",
+   "titel": "Intim-Pflegeserum für Frauen",
+   "status": "ACTIVE",
+   "typ": "Hautpflege",
+   "grund": "Bild (Prüfer R2, 21.12.): North Moon «Increase joy – Enjoy orgasm – Female Pleasure Enhancer», Vulva-Grafik, «apply … on the inner wall of the private parts» = Orgasmus-/Lustgel; vorher GRENZFALL",
    "kanaele": []
   }
  ]

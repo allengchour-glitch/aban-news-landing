@@ -1,5 +1,5 @@
 {
- "_": "Korrekturen am Korpus-Urteil vom 21.12.2026 (Messen A, scratchpad korpus_urteil.json) aus der Korpus-Probe der Erotik-Regel. Die Regel traf zwei Produkte, die im Urteil fehlten: beide sind wortgleiche Dubletten (Tag duplikat-auto-draft) von Produkten, die Messen A als ERWACHSENEN-WARE beurteilt hatte; Marke aus der Lieferanten-Kategorie «Erotik», Beschreibung der Showerplay-Dublette: «Kategorie: Intimduschen & Klistiere». Beide sind seit Monaten Entwurf (kein Kanal) — keine Shop-Wirkung. Urteil korrigiert, nicht die Regel. NACHTRAG Prüfer R1 (21.12. abends): «Aufblasbare Frauenpuppe» (aktiv + Entwurfs-Dublette) fehlte im Urteil, obwohl das Repo sie seit dem 06.12. als Erwachsenenpuppe führt (automation/erwachsenen_puppe.regex, dropship/_google_kanal_gesaeubert.txt Klasse «erotik», Wächter PUPPEN-KINDERKANAL). Bild: Widmann «Sexy Fun – Inflatable Woman», 150 cm, Partygag (Junggesellenabschied), nackt mit aufgedruckten Brustwarzen, keine Funktion als Sexspielzeug. Urteil GRENZFALL wie der Zwilling «Aufblasbare Männerpuppe» — beide ausdrücklich BETREIBER-ENTSCHEID (Hausregel «im Zweifel GRENZFALL statt Entwurf»); die Wache nennt aktive Puppen in ihrer Zeile, bis entschieden ist.",
+ "_": "Korrekturen am Korpus-Urteil vom 21.12.2026 (Messen A, scratchpad korpus_urteil.json) aus der Korpus-Probe der Erotik-Regel. Die Regel traf zwei Produkte, die im Urteil fehlten: beide sind wortgleiche Dubletten (Tag duplikat-auto-draft) von Produkten, die Messen A als ERWACHSENEN-WARE beurteilt hatte; Marke aus der Lieferanten-Kategorie «Erotik», Beschreibung der Showerplay-Dublette: «Kategorie: Intimduschen & Klistiere». Beide sind seit Monaten Entwurf (kein Kanal) — keine Shop-Wirkung. Urteil korrigiert, nicht die Regel. NACHTRAG Prüfer R1 (21.12. abends): «Aufblasbare Frauenpuppe» (aktiv + Entwurfs-Dublette) fehlte im Urteil, obwohl das Repo sie seit dem 06.12. als Erwachsenenpuppe führt (automation/erwachsenen_puppe.regex, dropship/_google_kanal_gesaeubert.txt Klasse «erotik», Wächter PUPPEN-KINDERKANAL). Bild: Widmann «Sexy Fun – Inflatable Woman», 150 cm, Partygag (Junggesellenabschied), nackt mit aufgedruckten Brustwarzen, keine Funktion als Sexspielzeug. Urteil GRENZFALL wie der Zwilling «Aufblasbare Männerpuppe» — beide ausdrücklich BETREIBER-ENTSCHEID (Hausregel «im Zweifel GRENZFALL statt Entwurf»); die Wache nennt aktive Puppen in ihrer Zeile, bis entschieden ist. NACHTRAG Prüfer R2 (21.12. nachts): «Intim-Pflegeserum für Frauen» war GRENZFALL («Intim-Feuchtigkeitsgel»), ist nach dem Bild ein Orgasmus-/Lustgel (North Moon «Increase joy – Enjoy orgasm – Female Pleasure Enhancer») → ERWACHSENEN-WARE wie die männlichen Gegenstücke. «Date Night Würfel Spiel für Paare» war HARMLOS, hat aber ein Feld «Sexy Time» und einen Würfel mit Stellungs-Piktogrammen → GRENZFALL mit Betreiber-Entscheid; «massnahme» = was der Durchsetzer im scharfen Lauf an GRENZFÄLLEN tut (nur Tags: raus aus der Kinder-Einordnung, Sperr-Tag adult-nicht-bewerben → google_sperrtags_durchsetzen.py nimmt das Produkt aus dem Google-Kanal; Status bleibt ACTIVE).",
  "korrekturen": [
   {
    "gid": "gid://shopify/Product/15446137897345",
@@ -52,6 +52,32 @@
    "neu": "GRENZFALL",
    "betreiber_entscheid": true,
    "grund": "Zwilling der Frauenpuppe (Widmann «Inflatable Man», Partygag); Urteil unverändert GRENZFALL, hier nur als Betreiber-Entscheid markiert; Typ «Spielzeug & Spiele». Kein Sexspielzeug im Sinn der Hausregel, aber Erwachsenen-Scherzartikel → Betreiber entscheidet (beide gleich)."
+  },
+  {
+   "gid": "gid://shopify/Product/15448824807809",
+   "titel": "Intim-Pflegeserum für Frauen",
+   "status": "ACTIVE",
+   "alt": "GRENZFALL",
+   "neu": "ERWACHSENEN-WARE",
+   "grund": "Bild 21.12. (Prüfer R2): Packung North Moon «Increase joy – Enjoy orgasm – Female Pleasure Enhancer» mit Vulva-Grafik, Anleitung «Apply … on the inner wall of the private parts» = Orgasmus-/Lustgel; Regel: Einzelurteil (Titel + Tag intimpflege, oder gid)"
+  },
+  {
+   "gid": "gid://shopify/Product/15450850623873",
+   "titel": "Date Night Würfel Spiel für Paare",
+   "status": "ACTIVE",
+   "alt": "HARMLOS",
+   "neu": "GRENZFALL",
+   "betreiber_entscheid": true,
+   "massnahme": {
+    "tags_weg": [
+     "kat-kinder-baby",
+     "sort-kinder-baby"
+    ],
+    "tags_dazu": [
+     "adult-nicht-bewerben"
+    ]
+   },
+   "grund": "Bild 21.12. (Prüfer R2): Holzwürfel-Set «Date Night» mit Feld «Sexy Time», ein Würfel zeigt Stellungs-Piktogramme. Kein eindeutiges Sexspielzeug → GRENZFALL statt Entwurf; gehört aber nicht zu «Kinder & Baby» (Tags kat-kinder-baby/sort-kinder-baby) und nicht in Google (7 Kanäle). Das «Kama Sutra Kartenspiel» derselben Art ist ERWACHSENEN-WARE."
   }
  ]
 }

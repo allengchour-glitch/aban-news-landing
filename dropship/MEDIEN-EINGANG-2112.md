@@ -58,7 +58,7 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   letzten bekannten Status gelesen.
 - **Preis des Probe-Clips:** HeyGen nennt ihn nicht vorab. `POST /v3/pricing/estimate` kennt `POST /v3/videos` nicht (400
   `invalid_parameter`, «can't be estimated yet») und antwortet für dieses Konto auch bei bepreisbaren Aufrufen mit 422
-  `not_estimable` («unsupported_wallet … Create it to see its charge»; gemessen 21.12. 23:4x UTC). Die Preisliste steht nur nach
+  `not_estimable` («unsupported_wallet … Create it to see its charge»; gemessen 21.12. ca. 23:25 UTC). Die Preisliste steht nur nach
   Anmeldung unter https://platform.heygen.com/pricing. Darum gilt: **der Preis kommt vom Betreiber, nie geschätzt.** Stand:
   noch kein Preis genannt. (Nennt er einen, hier mit Datum und Wortlaut eintragen; die Routine liest diese Zeile.) Die Grenzen
   5 USD Mindestguthaben und 5 USD Obergrenze sind eine vorsichtige Annahme, kein gemessener Preis.
@@ -137,9 +137,9 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   GET /v3/users/me»; v1/v2 sind seit 31.10.2026 abgekündigt und werden abgebaut («calls may fail intermittently»):
   https://developers.heygen.com/docs/endpoint-version-comparison. Gemessen 21.12. 18:00 UTC: `v2/user/remaining_quota`
   antwortete noch mit `warning` «This v2 endpoint is Legacy … migrate to GET /v3/users/me». **Gemessen 21.12. ~23:10 UTC (Prüfer)
-  und 23:4x UTC: `GET /v2/avatars` → 410 «has been retired. Use GET /v3/avatars», `GET /v2/voices` → 404.** Damit ist
+  und ca. 23:25 UTC: `GET /v2/avatars` → 410 «has been retired. Use GET /v3/avatars», `GET /v2/voices` → 404.** Damit ist
   `automation/heygen_clone.mjs` tot; die Routine ruft es nicht mehr auf.
-- HeyGen v3 für die Routine (gemessen 21.12. 23:4x UTC mit dem echten Schlüssel, nur Lesen): `GET /v3/avatars/looks?limit=…` → 200
+- HeyGen v3 für die Routine (gemessen 21.12. ca. 23:25 UTC mit dem echten Schlüssel, nur Lesen): `GET /v3/avatars/looks?limit=…` → 200
   (Felder `id` = `avatar_id`, `avatar_type`, `preferred_orientation`, `default_voice_id`), `GET /v3/models/audio/voices?type=public&language=de`
   → 200 (`voice_id`, `locale` de-DE; `language` geht nur mit `type=public`, «German» statt «de» → 400). Auftrag `POST /v3/videos`
   mit `type: "avatar"`, `avatar_id`, `script`, `voice_id`, `engine`, `resolution` (Standard 720p), `aspect_ratio`:
@@ -239,7 +239,7 @@ Selbsttest 179/179 grün · Mutation 99 von 99 Mutanten rot (voller Lauf auf dem
 | 7 `--pruefen`: widersprüchliche Zeiten = «neu»; fehlende Drive-Zeit still übergangen | Widerspruch (gewählte Zeit in der Pro-Zeit, eine andere sicher ausserhalb) = Exit 5; mit `--drive-id` ist eine genaue Drive-Anlagezeit Pflicht, sonst Exit 5 | F25, F26, F27 (2) |
 
 Belegt: Der neue Selbsttest lief zuerst gegen den Routine-Text von Runde 1 und war dort rot, genau in den sechs neuen
-Routine-Prüfungen (R14 ×3, R15 ×2, R16; 6 von 218). Für jede Code-Behebung gibt es Mutanten «Runde 2: …» (18 Stück); jeder wird
+Routine-Prüfungen (R14 ×3, R15 ×2, R16; 6 von 218). Für jede Code-Behebung gibt es Mutanten «Runde 2: …» (17 Stück); jeder wird
 vom Selbsttest rot. Drei alte Mutanten wurden an den geänderten Code angepasst (Nachladen, zweiter `--erledigt`-Aufruf).
 
 Grenzen, bewusst: (a) Der Preis des Clips ist nicht messbar; die Schranken 5/5 USD sind eine vorsichtige Annahme. Stimmt der
@@ -264,7 +264,9 @@ angefasst (Prüfsummen vorher/nachher gleich): das Signal «NEU BEREIT: heygen»
   (unsupported_wallet). Kein bezahlter Aufruf.
 - Kein Platzhalter und kein Azure-Wert im Zustand der Kopie (0 Treffer).
 
-Selbsttest 218/218 grün · Mutation MUTZAHL (voller Lauf auf dem Endstand).
+Selbsttest 218/218 grün · Mutation 116 von 116 Mutanten rot (voller Lauf auf dem Endstand, 23:44–23:50 UTC). Der erste volle
+Lauf (23:31 UTC) liess einen alten Mutanten überleben: «Guthaben 0 erlaubt einen Clip» war durch das neue Mindestguthaben
+wirkungsgleich geworden. A6 prüft jetzt auch den Grund («kein API-Guthaben»); danach der volle Lauf noch einmal.
 
 ## Offen
 
