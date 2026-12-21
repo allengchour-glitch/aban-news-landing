@@ -262,6 +262,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+
+## 2026-12-21 · 🎓 Selbstlernen Werbestil, Woche 1
+Messung: alter Stil n=40 (IG 11, TikTok 24, YT 5; Basis Median IG 52 / TikTok 249 / YT 324 Aufrufe, Sehdauer 1–2 s), neuer Stil n=0 → «zu wenig Daten» (`dropship/werbestil-2012/MESSUNG-WOECHENTLICH.md`). Eine Verbesserung übernommen (Commit 1f51cb9559, Prüfer ok): Einheitswörter (Zoll, Liter, Blatt, Teilig, Stück, Paar …) sind kein Hook mehr in Reel-Motor, bild_reel_auswahl und Karussell — ~40 → 0 Einheits-Hooks («Zoll für jeden Tag» → «Computer-Rucksack»). Offen für nächste Woche: Fremdtext-Tor übersieht kleine englische Etiketten auf Karussell-Folien; Titelfarbe vs. Folienbild; Rest-Hooks «Malen».
+
 ## 2026-12-21 · 🛒 Kaufstrecke Handy getestet (7 Ads-Produkte)
 Alle 7: in den Korb + Kasse lädt (HTTP 200), nichts bestellt. Also kein technischer Blocker. Befunde: B1 Handy-Kaufleiste zeigt «Auswählen» auch bei ?variant aus Google Shopping → erster Tipp scrollt nur (Fix-Workflow wf_92430c86-532). B2 Kaufknopf/Preis erst unter dem ersten Bildschirm. B3 6/7 Produkte «Kommt erst nach Weihnachten» (Asien 6.–20.01.) = plausibelster Grund für 0 Warenkörbe aus Geschenksuche → Ads-Entwurf CH-Lager vorbereitet, Freigabe Betreiber. Cloudflare blockt unsere IP nach ~20 Abrufen (Messartefakt). Bericht `dropship/KAUFSTRECKE-2112.md`.
 
