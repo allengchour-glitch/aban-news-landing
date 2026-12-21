@@ -1,17 +1,17 @@
 {
-  "version": "64934eacbe462b110828",
-  "bytes": 139437812,
+  "version": "05cb3b835614ffb7201b",
+  "bytes": 139476971,
   "count": 231,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 30930,
-      "sha256": "eed0a153c577366364525451e46356a32156f9e9b7b243b570196ae2f4708a42"
+      "bytes": 31210,
+      "sha256": "618305228f292abd0557b1b592613bb50a0893ce2e3e871cca8caa4377a03589"
     },
     {
       "url": "/gitarrenstudio-song",
       "bytes": 79185,
-      "sha256": "c404b20e371183ba3456b5f5160206889db5587e223279132d33f1c51cf76c22"
+      "sha256": "5edbc046f2c051566faadb51c9e8d9d579aa2778c9f75f77d6d84f59ff9a6247"
     },
     {
       "url": "/gitarrenstudio-assets/Drumming.pdf",
@@ -85,8 +85,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/bewegung.js",
-      "bytes": 22303,
-      "sha256": "1705187ef4d44fc03df87301dcaf9cb20542bc951f0ef050235179538fc840e8"
+      "bytes": 23276,
+      "sha256": "4a5ef4ae4e24c19a0078689669cfe6951bd5692410a92fc5ded3e645fbe5b53c"
     },
     {
       "url": "/gitarrenstudio-assets/daniel-g1.js",
@@ -260,8 +260,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/nah.js",
-      "bytes": 1994616,
-      "sha256": "648d3a9cbc09aa81c2550ed50af7d578b36071c785c6ed90b9333e401f0d381a"
+      "bytes": 2030762,
+      "sha256": "8b601649076d585cd75eb39fca37792e1ee7a71cc964482d33bc81e7d11ea04b"
     },
     {
       "url": "/gitarrenstudio-assets/noten.js",
@@ -1090,13 +1090,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/zeitlupe.css",
-      "bytes": 5672,
-      "sha256": "0ef78ec60e1ee30bc2d891a8b729e646cd554253b766b49798efb0a58382bdd9"
+      "bytes": 6086,
+      "sha256": "e76ed76e629ed579a675e34363b12b8060e5efc2b692ffd0fbdc385adb566d9d"
     },
     {
       "url": "/gitarrenstudio-assets/zeitlupe.js",
-      "bytes": 20342,
-      "sha256": "4f79bfc14c59cc13fd5184db2e61e8779b5d3df8e577b3ba0b7717efae274856"
+      "bytes": 21688,
+      "sha256": "6087d8a9372a4e5917c8b12b0fb8811fcd56024c67c87f56cdd20d7d03f44f43"
     },
     {
       "url": "/gitarrenstudio-kurs/ablage.css",
