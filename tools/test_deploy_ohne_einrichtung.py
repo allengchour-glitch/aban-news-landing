@@ -25,7 +25,7 @@ class DeploymentGrenze(unittest.TestCase):
 
     def test_jeder_einrichtungsschritt_braucht_manuelle_freigabe(self):
         steps = einrichtung(self.text)
-        self.assertEqual(len(steps), 4)
+        self.assertEqual(len(steps), 5)
         for step in steps:
             with self.subTest(schritt=step.splitlines()[0]):
                 guards = re.findall(r'^        if: (.+)$', step, re.M)

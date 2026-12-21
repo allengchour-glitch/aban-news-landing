@@ -38,6 +38,20 @@ window.FragDaniel=(()=>{
     try{window.Handbild?.stop()}catch(_){}
     lehrer('');
   }
+  // Daniels echte Stimme (ElevenLabs vom Server): über die Tonausgabe des Studios, mit Lippen.
+  let nummer=0;
+  function echteStimme(ton){
+    if(!window.Sound?.voice)return false;
+    try{
+      const id=9100+(nummer++%800),ss=window.Stundenstimme=window.Stundenstimme||{};
+      ss[id]={audio:ton.audio,lip:ton.lip};
+      window.Handbild?.prepare?.(true);
+      lehrer('talk');
+      Sound.voice(id,()=>{try{window.Handbild?.stop()}catch(_){}lehrer('');delete ss[id]},window.Handbild?.speak)
+        .catch(()=>{lehrer('');delete ss[id]});
+      return true;
+    }catch(_){return false}
+  }
   function vorlesen(text,immer){
     lehrer('talk');
     const ende=()=>{try{window.Handbild?.stop()}catch(_){}lehrer('')};
@@ -129,12 +143,12 @@ window.FragDaniel=(()=>{
     const alt=verlauf.filter(v=>!v.fehler).slice(-4);
     verlauf.push({wer:'du',text});zeichne();
     lehrer('talk');
-    let antwort='';
+    let antwort='',ton=null;
     try{
-      const r=await fetch('/api/gitarre-frage',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({frage:text,lektion:kontext(),verlauf:alt})});
+      const r=await fetch('/api/gitarre-frage',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({frage:text,lektion:kontext(),verlauf:alt,stimme:sprechen})});
       const j=await r.json().catch(()=>({}));
       antwort=j&&j.ok&&j.text?j.text:(j&&j.fehler)||'Daniel ist gerade nicht erreichbar. Bitte gleich nochmals versuchen.';
-      if(j&&j.ok){verlauf.push({wer:'daniel',text:antwort});speichern()}
+      if(j&&j.ok){verlauf.push({wer:'daniel',text:antwort});speichern();ton=j.stimme&&j.stimme.audio&&j.stimme.lip?j.stimme:null}
       else verlauf.push({wer:'daniel',text:antwort,fehler:true});
     }catch(_){
       antwort='Keine Verbindung. Bitte prüfe dein Internet und versuch es nochmals.';
@@ -142,7 +156,7 @@ window.FragDaniel=(()=>{
     }
     zeichne();
     lehrer('');
-    vorlesen(antwort);
+    if(!(ton&&sprechen&&echteStimme(ton)))vorlesen(antwort);
     knopf.disabled=false;knopf.textContent='Fragen';laeuft=false;
   }
   function oeffnen(){

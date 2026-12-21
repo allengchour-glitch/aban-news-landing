@@ -1,6 +1,6 @@
 // Test für /api/gitarre-frage (ohne Netz, KI und KV als Attrappe).
 import assert from "node:assert/strict";
-import { onRequestPost, anfrageBauen, aufbereiten, antworten, SYSTEM, PRO_TAG } from "./api/gitarre-frage.js";
+import { onRequestPost, anfrageBauen, aufbereiten, antworten, SYSTEM, PRO_TAG, stimme, lippen, zaehlenUm, sprechtext, STIMME_TAG } from "./api/gitarre-frage.js";
 
 let n = 0;
 const ok = (c, m) => { assert.ok(c, m); n++; };
@@ -60,5 +60,22 @@ eq(voll.status, 429, "Tageslimit je IP");
 ok((await voll.json()).fehler.includes(String(PRO_TAG)), "Limit nennt die Zahl");
 await env.HELFER_KV.put(`gitfrage:alle:${tag}`, "1500");
 eq((await onRequestPost({ request: req({ frage: "Frage von neu" }, "5.5.5.5"), env })).status, 429, "Gesamtlimit");
+
+// Daniels Stimme
+eq(sprechtext("Der Fuss bleibt gross."), "Der Fuß bleibt groß.", "Eszett für die Stimme");
+const lp = Buffer.from(lippen(["H", "a", "m"], [0, .1, .3], [.1, .3, .5], 0.6), "base64");
+ok(lp.length === 120 && lp.length % 4 === 0, "Lippen 50 Hz, 4 Byte");
+ok(lp[10 * 4] === 230 && lp[20 * 4 + 3] === 255, "a offen, m geschlossen");
+const kv2 = kv();
+ok(await zaehlenUm({ HELFER_KV: kv2 }, "k", STIMME_TAG - 1000, STIMME_TAG, 90), "unter Deckel");
+ok(!(await zaehlenUm({ HELFER_KV: kv2 }, "k", 1001, STIMME_TAG, 90)), "über Deckel nein");
+eq(kv2.m.get("k"), String(STIMME_TAG - 1000), "abgelehnt zählt nicht");
+let gesendet = null;
+const fake = async (url, o) => { gesendet = { url, body: JSON.parse(o.body), key: o.headers["xi-api-key"] };
+  return { ok: true, json: async () => ({ audio_base64: "A".repeat(8000), alignment: { characters: ["a"], character_start_times_seconds: [0], character_end_times_seconds: [.5] } }) }; };
+const st = await stimme({ ELEVENLABS_API_KEY: "k1" }, "Der Fuss", fake);
+ok(st && st.audio.length === 8000 && st.lip.length > 0, "Stimme mit Ton und Lippen");
+ok(gesendet.url.includes("with-timestamps") && gesendet.body.text === "Der Fuß" && gesendet.key === "k1", "Anfrage an ElevenLabs");
+eq(await stimme({ ELEVENLABS_API_KEY: "k" }, "x", async () => ({ ok: false })), null, "Fehler ergibt null");
 
 console.log(`gitarre-frage: ${n} Prüfungen ok`);
