@@ -1,0 +1,118 @@
+/* Notenpult mit zwei Takten untereinander. Jede Spalte enthält alle sechs Saiten. */
+#stuecke{width:min(580px,calc(100vw - 20px));max-width:100%;padding:16px 18px;max-height:calc(100dvh - 20px);background:#151c1b;scrollbar-width:thin}
+.stueckHead{gap:8px;margin-bottom:0;min-height:44px}
+.stueckHead .dismiss{margin-left:auto;flex:none}
+#stueckKopf{font-size:22px;line-height:1.15;letter-spacing:-.04em}
+.stueckArt{margin-top:3px;color:var(--tap);font-size:12px}
+#stueckZurueck,.stNavigation button,#stLangsam,#stLoop,#stTipp{min-height:40px;min-width:40px;padding:0;gap:3px;background:var(--soft)}
+#stueckZurueck svg,#stVor svg{transform:rotate(180deg)}
+.stueckListe h3{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--grey);margin:12px 0 2px}
+.stueckListe h3:first-child{color:var(--green)}
+.stueckListe button{white-space:normal;min-height:66px;background:#202927;gap:6px;padding:10px 12px}
+.stueckListe button strong{font-size:16px}
+.stueckListe button[data-stueck=nachtfahrt]{--farbe:#65e1ca}
+.stueckListe button[data-stueck=kupferregen]{--farbe:#ffb675}
+.stueckListe button[data-stueck=funkenflug]{--farbe:#d4baff}
+.stueckListe button[data-stueck=lichtermeer]{--farbe:#82cdf8}
+.stueckListe button::before{content:"";flex:none;width:4px;align-self:stretch;margin-right:5px;border-radius:3px;background:var(--farbe,#42504c)}
+.stLaenge{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--farbe,var(--grey))}
+#stueckModus{margin-top:10px}
+.stNavigation{display:grid;grid-template-columns:minmax(0,1fr) 40px auto 40px;align-items:center;gap:6px;margin:9px 0}
+#stuecke select{min-height:40px;padding:0 6px;color:var(--text);background:#232f2c;min-width:0;border-radius:10px;font-size:13px;font-weight:700}
+#stuecke #stTakt{text-align:center}
+#stTab{--grund:#101615;--spur:#44514e;--saite:clamp(15px,2.05dvh,20px);background:var(--grund);overflow:hidden;border-radius:14px 14px 0 0;padding:0 8px 7px}
+.stZeile{font-size:12px;display:flex;align-items:center;gap:7px;height:27px;color:var(--grey);font-weight:700}
+.stZeile b{font-variant-numeric:tabular-nums;color:var(--green)}
+.stZeile span{margin-left:auto;font-weight:500;font-size:11px}
+.stSystem{display:flex}
+#stTab .stSpalte,#stTab .stSaite{flex:1 1 0%;height:auto;min-height:0;min-width:0;display:block;align-self:stretch;text-align:center;padding:0;color:var(--text);border-radius:4px;overflow:hidden;white-space:nowrap;line-height:1;font-weight:800;font-size:14px;transition:none;font-variant-numeric:tabular-nums}
+#stTab .stSaite{flex:none;width:18px;color:var(--grey);font-size:11px}
+#stTab .stSpalte{box-shadow:inset 1px 0 #ffffff05}
+#stTab .stSchlag{box-shadow:inset 1px 0 #ffffff24}
+#stTab .stSpalte:focus-visible{outline-offset:-2px}
+#stTab small,#stTab strong{height:17px;display:grid;place-items:center;color:var(--grey);font-size:11px;font-weight:650}
+#stTab .stSchlag small{color:white;font-size:13px;font-weight:800}
+#stTab strong{color:var(--em);font-size:12px;letter-spacing:-.06em;font-weight:800}
+#stTab [data-key=K] strong{color:var(--gold)}
+#stTab [data-key=N] strong,#stTab [data-key=S] strong{color:#ff9ab7}
+#stTab :is([data-key=T],[data-key=g],[data-key=X]) strong{color:var(--tap)}
+#stTab i{display:grid;place-items:center;height:var(--saite);font-style:normal}
+.stSpalte i{background:linear-gradient(var(--spur),var(--spur)) center/100% 1px no-repeat}
+.stSpalte i b{background:var(--grund);padding:0 1px;color:#f7fbf8}
+#stTab .stJetzt{--grund:var(--green);--spur:#6ea24a;background:var(--grund)}
+#stTab .stJetzt :is(small,strong,i b){color:#10260c}
+.stWeiter{border-top:1px solid var(--line);margin-top:6px;padding-top:2px}
+.stWeiter .stZeile b{color:var(--grey)}
+#stuecke .stueckTrack{height:3px}
+#stuecke .stueckTrack i{transition:none}
+#stuecke .stueckBedienung{margin:10px 0 0;gap:6px}
+#stuecke #stueckPlay{width:48px;height:48px}
+#stuecke .stueckBedienung .speed{gap:1px;flex:1;justify-content:space-between}
+#stuecke .stueckBedienung .speed b{font-size:14px;min-width:0;font-variant-numeric:tabular-nums}
+#stuecke #stLoop{min-width:46px}
+#stLoop svg{width:17px}
+#stuecke :is(#stLoop,#stLangsam,#stTipp)[aria-pressed=true]{color:#152215;background:var(--tap)}
+#stueckStatus{color:var(--green);text-align:center;min-height:20px;font-size:13px;margin:5px 0}
+.stueckOptionen{gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.stueckOptionen label{display:flex;gap:5px;align-items:center;min-height:40px}
+.stueckOptionen input{width:18px;height:18px;margin:0}
+#stSpur{margin-left:auto}
+#stLehrer{margin-top:10px;display:flex;align-items:center;gap:10px;border-radius:12px;background:#202c28;padding:9px;font-size:13px}
+#stTipp{color:var(--tap);background:#2c4640}
+#stuecke details,#stMaterial{margin-top:9px;border-top:1px solid var(--line);padding-top:4px}
+#stuecke summary{cursor:pointer;font-size:14px;font-weight:700;padding:8px 0}
+#stuecke details p{color:#c9d6cf;font-size:14px;margin:6px 0}
+#stMaterial{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#stMaterial a{color:var(--tap);padding:10px 0;font-size:13px;font-weight:750}
+#stueckFenster{align-items:center}
+#stBest{margin-left:auto;color:var(--tap);font-size:12px;font-weight:700}
+#stueckMessung .bc{min-width:0}
+@media(hover:hover){
+ .stueckListe button:hover,.stSpalte:not(.stJetzt):hover{background:#33453d}
+}
+@media(max-width:480px){
+ #stuecke{padding:12px;width:calc(100vw - 12px);max-height:calc(100dvh - 12px);border-radius:16px}
+ #stTab{padding-inline:4px}
+ #stueckKopf{font-size:20px}
+ .stueckModus button{font-size:12px;white-space:normal}
+}
+@media(max-width:359px){
+ #stuecke{padding:9px}
+ #stuecke .stueckBedienung{gap:4px}
+ #stuecke .speed button{padding:0 4px;min-width:28px}
+ #stuecke .stueckBedienung .speed b{font-size:12px}
+ #stTab .stSaite{width:13px}
+ #stTab strong{font-size:10px}
+ #stTab .stSpalte{font-size:13px}
+ .stNavigation{gap:3px}
+ .stueckListe button{padding:8px}
+}
+@media(max-height:690px){
+ #stueckSpielen:not([hidden]) .stueckBedienung{margin-top:6px}
+ #stueckSpieler:has(#stueckHoeren[hidden]) .stWeiter{display:none}
+}
+/* Beim Spielen bleiben der Mikrofonknopf und die Tabs im selben Blickfeld. */
+#stueckMessung .bc{gap:8px}
+#stueckMessung .bc-buttons{order:-2}
+#stueckMessung .bc-sub:first-of-type{order:-3}
+#stueckMessung .bc-opt{order:-1;font-size:12px;min-height:32px}
+#stueckMessung .bc-ueben{background:#263c34;color:var(--tap)}
+#stueckMessung .bc-feedback{order:-1}
+#stueckMessung .bc-buttons button{font-size:13px;padding:0 8px;white-space:normal}
+@media(max-height:470px) and (min-width:570px){
+ #stuecke{padding:8px 12px;max-height:calc(100dvh - 6px)}
+ #stuecke:has(#stueckListe[hidden]) .stueckHead{min-height:36px}
+ #stuecke:has(#stueckListe[hidden]) #stueckKopf{font-size:17px}
+ #stuecke:has(#stueckListe[hidden]) .stueckArt{display:none}
+ #stueckModus{margin:0 0 0 auto;position:absolute;top:7px;right:64px;width:46%;padding:2px}
+ #stueckModus button{font-size:11px;min-height:38px;padding:1px}
+ .stNavigation{margin:4px 0}
+ #stTab{--saite:14px}
+ #stuecke #stueckPlay{height:42px;width:42px}
+ .stZeile{height:23px}
+ #stueckStatus{margin:3px 0}
+}
+#stueckMessung .bc-panel{display:contents}
+#stueckMessung .bc-line,#stueckMessung .bc-count{order:-2}
+#stueckMessung .bc-line{min-height:24px}
+#stueckMessung .bc-bar{padding:8px;border-radius:12px;background:#101613}

@@ -1,5 +1,7 @@
 /* Lokaler Timingcheck. Klassisches Script, ebenfalls als AudioWorklet nutzbar.
  * Beatcheck.open(container, {pattern, bpm, steps, title, click, onGrade}) zeigt die Übung.
+ * Bei Stücken nummeriert firstBar ab dem gewählten Takt. onStep erhält den
+ * lokalen Rasterindex ab 0 und beim Beenden der Messung -1.
  * Optional liefert onGrade({result, extra, exact, bpm}) nach der Messung
  * synchron null oder {message, nextBpm}. Die Zeitwerte sind in Sekunden.
  * Erst der Startknopf fragt nach dem Mikrofon. Beatcheck.close() beendet sie.
@@ -198,16 +200,22 @@
   const labels={ok:'Im Takt',early:'Früh',late:'Spät',miss:'Verpasst'};
   const marks={ok:'✓',early:'←',late:'→',miss:'×'};
   const colors={N:'#ff97c7',X:'#80dafe',K:'#ffba68',T:'#61decd',g:'#8bbab1',S:'#ff9780',E:'#c2b0ff',A:'#c2b0ff',D:'#c2b0ff'};
-  const nameOf = key => ({E:'Em',A:'Am','.':'·'})[key] || key;
+  const nameOf = key => /[0-6]/.test(key) ? window.SAITE?.[key]?.name || 'HCDEFGA'[key] : ({E:'Em',A:'Am','.':'·'})[key] || key;
 
-  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach,training}) {
+  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach,training,firstBar,onStep}) {
     close();
-    if (typeof pattern!=='string'||!/^[KTgSNXEAD.]+$/.test(pattern)||!/[KTgSNXEAD]/.test(pattern)||
+    if (typeof pattern!=='string'||!/^[KTgSNXEAD0-6.]+$/.test(pattern)||!/[KTgSNXEAD0-6]/.test(pattern)||
         ![8,12,16].includes(steps)||![steps,2*steps].includes(pattern.length)||!Number.isFinite(bpm)||bpm<30||bpm>140) {
       container.textContent='Wähle einen oder zwei 4/4-Takte mit mindestens einem Anschlag.';
       return;
     }
     const bars=pattern.length/steps, ladder=typeof onGrade==='function';
+    const stueck=Number.isSafeInteger(firstBar)&&firstBar>0, nummeriert=stueck||bars===2;
+    if(!stueck)firstBar=1;
+    function position(index){
+      // Ein Fehler in der externen Anzeige darf die Aufnahme nicht blockieren.
+      try{onStep?.(index);}catch(_){}
+    }
     const ohr=coach&&/[EAD]/.test(pattern)?window.AkkordOhr:null;
     let beat, step, duration, gate, nextBpm=null;
     let run=null, enabled=Boolean(click);
@@ -456,20 +464,21 @@
     setTempo(bpm);
     for (let bar=0;bar<bars;bar++) {
       const row=add('div',panel,'','bc-bar');
-      if(bars>1)add('div',row,'Takt '+(bar+1),'bc-caption');
+      if(nummeriert)add('div',row,'Takt '+(bar+firstBar),'bc-caption');
       const track=add('div',row,'','bc-track bc-'+steps);
       for(let quarter=1;quarter<=4;quarter++){
         const group=add('div',track,'','bc-group');
         tickNames.forEach(sub=>{
           const i=cells.length, key=pattern[i];
           const cell=add('div',group,'','bc-cell'+(key==='.'?' bc-rest':''));
-          if(colors[key])cell.style.setProperty('--bc-key',colors[key]);
+          if(/[0-6]/.test(key))cell.style.setProperty('--bc-key','#8adcf6');
+          else if(colors[key])cell.style.setProperty('--bc-key',colors[key]);
           add('small',cell,sub||String(quarter));
           add('strong',cell,nameOf(key));
           const mark=add('span',cell,'','bc-mark');
           mark.hidden=true;
           cells.push({cell,mark});
-          locations.push((bars===2?'T'+(bar+1)+' · ':'')+quarter+(sub?' '+sub:''));
+          locations.push((nummeriert?'T'+(bar+firstBar)+' · ':'')+quarter+(sub?' '+sub:''));
         });
       }
     }
@@ -484,7 +493,7 @@
         add('p',feedback,enabled?(puls==='gap'?'Im zweiten Takt verstummt der Klick.':Profi.pulseHints[puls])+' Spiele nach vier Klicks mit Kopfhörern.':'Zähle die vier Zahlen auf dem Bildschirm mit.');
         return;
       }
-      add('p',feedback,ohr?'Nach der Vier spielen. Lass die Akkorde bis zum nächsten Schlag klingen.':'Nach der Vier je Farbfeld einmal klopfen. Punkte sind Pausen.');
+      add('p',feedback,stueck?'Spiele nach der Vier. Nur der Zeitpunkt der Anschläge zählt.':ohr?'Nach der Vier spielen. Lass die Akkorde bis zum nächsten Schlag klingen.':'Nach der Vier je Farbfeld einmal klopfen. Punkte sind Pausen.');
       add('p',feedback,enabled?'Mit Kopfhörern zählt der Klick nicht mit.':'Folge den vier Zahlen auf dem Bildschirm.', 'bc-sub');
     }
     const teacher=coach?.mount(root,{pattern,steps,tempo:()=>bpm,signal,enabled:()=>enabled,puls:()=>puls,
@@ -544,6 +553,11 @@
           pc=hint?.pc;
           if(active!==dispose || run || !root.isConnected)return;
           if(!pc&&typeof hint?.message==='string' && hint.message.trim())add('strong',feedback,hint.message);
+          if(stueck && typeof hint?.weiter==='function' && hint.knopf){
+            const ueben=add('button',feedback,hint.knopf,'bc-ueben');
+            ueben.type='button';
+            ueben.onclick=()=>{if(!run&&active===dispose)hint.weiter()};
+          }
           if(Number.isFinite(hint?.nextBpm) && hint.nextBpm>bpm && hint.nextBpm<=140){
             nextBpm=hint.nextBpm;
             action.textContent='Weiter · '+nextBpm+' BPM';
@@ -639,6 +653,7 @@
       action.textContent='Noch einmal';
       action.classList.remove('bc-stop');
       toggle.disabled=false;if(wahl)wahl.disabled=false;
+      position(-1);
     }
     function cancel(r,why) {
       if(!r || r!==run)return;
@@ -695,7 +710,9 @@
         count.hidden=time>=0;
         if(!r.ohne||i<0){signal(i);teacher?.tick(i)}
         state.textContent=time < -4*beat?'Kurz still halten':time<0?'Einzählen':
-          i>=pattern.length?'Auswertung …':'Spielen · '+(bars===2?'Takt '+(1+Math.floor(i/steps))+' · ':'')+r.hits.length+' erkannt';
+          i>=pattern.length?'Auswertung …':'Spielen · '+(nummeriert?'Takt '+(firstBar+Math.floor(i/steps))+' · ':'')+r.hits.length+' erkannt';
+        if(i>=0&&i<pattern.length&&!r.ohne)position(i);
+        if(r!==run)return;
       }
       if(time>=0) {
         const epoch=Math.floor((time-r.capture-gate)/step);
@@ -717,7 +734,7 @@
           return;
         }
         shutdown(r,true);
-        grade(r,duration,true);
+        if(active===dispose&&!run&&root.isConnected)grade(r,duration,true);
       }else r.frame=requestAnimationFrame(()=>paint(r));
     }
     async function start() {
@@ -792,7 +809,7 @@
         };
         r.timer=setTimeout(()=>{if(!r.seen)cancel(r,'Kein Mikrofonsignal. Prüfe die Gerätefreigabe und starte erneut.');},1700);
         meter.hidden=false;level.style.transform='scaleX(0)';
-        feedback.textContent=ohr?'Farbfelder spielen. Bei Punkten pausieren.':'Einmal pro farbigem Feld klopfen. Bei Punkten pausieren.';
+        feedback.textContent=stueck?'Spiele jedes farbige Feld. Bei Punkten nicht neu anschlagen.':ohr?'Farbfelder spielen. Bei Punkten pausieren.':'Einmal pro farbigem Feld klopfen. Bei Punkten pausieren.';
         paint(r);
       }catch(e){cancel(r,explain(e));}
     }
