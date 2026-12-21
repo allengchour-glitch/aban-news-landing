@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 507,
-  "updatedAt": "2026-12-21T13:09:32Z",
+  "revision": 508,
+  "updatedAt": "2026-12-21T14:20:26Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -96108,5 +96108,51 @@
     },
     "ADS-KAUFWEG": "Manueller Statusabgleich 13.53 Uhr. Zwei Entwürfe Google 7198263241 weiterhin validated. Kein Ads-Schreibzugriff. R497 nur bis 15.07 Uhr Zürich prüfen. Keine Verlängerung.",
     "next": "Beim nächsten regulären Lauf aktuellen Stand, Kaufwache und LX1059 prüfen. Für Änderungen am DE-Original und geschützten Terminen Einzelentscheid beachten. Für Silber den ausgeführten Importweg klären."
+  },
+  "addendum508": {
+    "run": "R508",
+    "at": "2026-12-21T14:20:26Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Manuelle Suno-Arbeit. Keine Tagesberichte wiederholt. Letzte Kaufprüfung aus R506, Stand der Übergabe R507 erhalten.",
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T09:22:28Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "CREATED_AT aufsteigend nach Start bis inkl. Ende. Keine Bestellung. hasNextPage=false. Gegenprüfung des Ergebnisses mit gpt-6.3-astra ultra ohne zusätzlichen Bestellabruf."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "status": "ACTIVE. DE/FR für CHF 26.90, Foto 77410490384775 und Formular-ID geprüft. 16 Tags geprüft. Unverändert fünf Medien. Privater Drive-Ordner ohne sichtbare Originale oder Belege.",
+      "music": "Licht auf Gold · Suno A · nur R498, ohne Stimme oder Zusatzspur.",
+      "sunoId": "0b911596-234a-49ed-9b5b-121fee983e86",
+      "originalWAV": "a7af3a1ba3a53f14ebbf0c6c547c972c46a7e1fc4b7c68d34ea0a126a4fe27a2",
+      "cutWAV": "def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "proof": "Suno Pro und privater Zahlungsbeleg am 20.12. vor der Generierung. Eigener Download A bestätigt. https://suno.com/terms und https://help.suno.com/en/articles/9601665 am 21.12. gelesen. Kommerzielle Verwendung gemäss Bedingungen. Einsatz im konkreten Film und Bildrechte prüfen.",
+      "measure": "Hörmarken 4, 10 und 15 s. Akzente bei 4020/10000/15005 ms im 5-ms-Raster. 3 Hörschleifen à 38400 Samples/Kanal, 48 Bildmarken je Projekt erhalten. Zwei FCPXML 1.10 strukturell geprüft, kein Importtest. Player in Chromium bei 320/390/1280 px geprüft.",
+      "mp4": false,
+      "published": false
+    },
+    "suno": {
+      "playlist": "https://suno.com/playlist/7c2ef2eb-2c90-4cfd-b2d3-07420a6737f7",
+      "completed": 8,
+      "usableBeatTimestamps": 579,
+      "extraCredits": 0,
+      "extraDownloadCredits": 0,
+      "scope": "Übrige sieben Titel bleiben Hörvorschläge. Keine Neugenerierung oder neue Datei bei Suno bezogen."
+    },
+    "files": {
+      "player": "/workspace/shared/downloads/LuxeStyle-Suno-R508.html",
+      "playerSHA256": "5589b42462e65c7cf2e0e7ae0eb1039253e8e365c9ab65472de95e53f706dc82",
+      "zip": "/workspace/shared/downloads/LuxeStyle-Suno-R508.zip",
+      "zipSHA256": "4ed3b4fd31d04fa4b63666d623d6df90bb489ff0d35619c1602bd2cc7cf45b95"
+    },
+    "next": "Originale A/B/C, Bearbeitungs- und Werberechte und Abnahme am fertigen Film ausstehend. Zeitplan, Ads und Kanäle unverändert."
   }
 }
