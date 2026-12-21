@@ -66,7 +66,7 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/prisma-racer.css?v=71ac9b805c7d">
-<script src="/js/arcade.js?v=2112"></script>
+<script src="/js/arcade.js?v=2112c"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
@@ -95,7 +95,7 @@ canvas{display:block}
   <div id="raceModes" aria-label="Rennmodus"><button type="button" data-race="race" aria-pressed="true">Resonanz-Rallye</button><button type="button" data-race="endless" aria-pressed="false">Endlos üben</button></div>
   <div id="raceRecord"></div>
   <p style="font-size:1rem;color:#9aa4cf">Lenken: ← → / A D / Maus / Finger · Bremse: ↓ / LEER<br>Pol wechseln: E oder Knopf · Energie-Boost: F oder Knopf</p>
-  <button class="btn" id="startBtn">Start ▶</button>
+  <button class="btn" id="startBtn">Solo starten ▶</button>
   <div id="best2" class="small"></div>
   <div class="small">Kein Download · <a href="/spiele.html">mehr Spiele</a></div>
   <div class="small" style="font-size:.78rem;opacity:.75;margin-top:8px">Musik: „Voltaic" — Kevin MacLeod (incompetech.com) · CC BY 4.0</div>
@@ -567,7 +567,7 @@ var touchX=null,steerId=null;
 addEventListener("touchstart",function(e){if(paused)return; /* R1: nur der Lenk-Finger steuert; Brems-/UI-Finger wird NICHT als Lenkung gelesen */
   var freeTap=false;
   for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];
-    if(t.target&&t.target.closest&&t.target.closest("button,a"))continue; /* Bremse/Buttons ignorieren */
+    if(t.target&&t.target.closest&&t.target.closest("button,a,#start"))continue; /* Bremse/Buttons ignorieren */
     freeTap=true;
     if(steerId===null){steerId=t.identifier;touchX=t.clientX;}}
   if(freeTap&&!running&&document.getElementById("over").classList.contains("hide"))start();},{passive:true}); /* P7: Tap auf Mute/Buttons startet NICHT */

@@ -75,7 +75,7 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/parcours.css?v=5f568c1d0dca">
-<script src="/js/arcade.js?v=2112"></script>
+<script src="/js/arcade.js?v=2112c"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
@@ -671,7 +671,7 @@ function finish(win){document.getElementById("retryBtn").classList.add("hide");d
 document.getElementById("startBtn").onclick=function(){startGame(true);};
 document.getElementById("soloBtn").onclick=function(){startGame(false);};
 if(IS_MOBILE){ // 📱 klare Beschriftung: auf dem Handy gibt es (noch) nur Solo mit Tipp-Zonen
-  document.getElementById("startBtn").textContent="🏃 Los geht's ▶";
+  document.getElementById("startBtn").textContent="🏃 Solo starten ▶";
   document.getElementById("soloBtn").style.display="none";}
 document.getElementById("shareBtn").onclick=function(){var txt="Neon Jump ⚡ Lichtschienen · Level "+(curLvl+1)+" in "+Math.floor(elapsed)+"s · "+railState.count+"/3 Impulse · "+coins+" Münzen\nSpring auf die Lichtschienen, sichere 3 Impulse und öffne das Zielportal — solo oder zu zweit.\nGratis spielen: https://abannews.com/neon-jump.html?station=1";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
 function overlaps(ax,ay,bx,by,bw2,bh2){return Math.abs(ax-bx)<HW+bw2 && Math.abs(ay-by)<HH+bh2;}
