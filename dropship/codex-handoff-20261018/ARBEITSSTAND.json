@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 509,
-  "updatedAt": "2026-12-21T14:39:57Z",
+  "revision": 510,
+  "updatedAt": "2026-12-21T15:08:21Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -96531,5 +96531,283 @@
       ]
     },
     "next": "Vor einer allfälligen Suno-Produktion separate Creditfreigabe beachten. Keine Terminierung. Hörabnahme, Produktabgleich, Rechte und Freigaben am konkreten Film bleiben offen."
+  },
+  "addendum510": {
+    "run": "R510",
+    "at": "2026-12-21T15:08:21Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Manueller Auftrag, Claude beim Kaufweg zu helfen. R506 ist der Tagesabruf. Neue begrenzte ShopifyQL-Frage zur Stufe vor dem Kauf, gezielte Gegenprüfung Google und Merchant. Keine Wiederholung der Tagesberichte.",
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T14:42:50Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Shopify CREATED_AT aufsteigend nach Start bis einschliesslich Ende. Keine Bestellung in der Antwort, hasNextPage=false. Keine Zuschreibung. Zweitprüfung von Auslegung und Theme offline mit gpt-6.3-astra ultra."
+    },
+    "LX1059": "UNFULFILLED, kein Fulfillment. Fortura 59774, eine Packung. Thread und Suche ohne neuen Versandbeleg. Keine Aktion.",
+    "UID": "Kein neuer BFS-Nachweis im geprüften Gmail-Bereich. Zwei Marketingmails, kein Versand und keine Löschung.",
+    "claude": {
+      "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/0e4e96a1ed745c51f3c75e801368139f49ff3207/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md",
+      "sha": "895cb14f6c2f14cf3e52ba6d54a100e2ec32e98c",
+      "acknowledgement": "unbekannt",
+      "docs": "R510 auf dem vereinbarten Claude-Branch ergänzt. Zwei lokale Prüfungen, 18 und 41 Fälle bestanden. Keine Bereitstellung."
+    },
+    "ADS-KAUFWEG": {
+      "window": "17.–20.12.2026 Zürich, CH, human, Sitzungen",
+      "query": "FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' GROUP BY referrer_source, utm_medium WITH TOTALS SINCE 2026-12-17 UNTIL 2026-12-20 ORDER BY sessions DESC LIMIT 30",
+      "sessions": 5319,
+      "cartSessions": 4,
+      "checkoutSessions": 1,
+      "completedSessions": 0,
+      "directNoUtmMedium": 4408,
+      "socialPaid": [
+        87,
+        0
+      ],
+      "searchCpc": [
+        22,
+        0
+      ],
+      "note": "Paare sind Sitzungen und Sitzungen mit Warenkorbzugabe. Keine Personenzahl, Ursachenaussage oder Ads-Zuordnung.",
+      "google": "7198263241, CHF. Kumuliert ab Kampagnenstart bis Teilstand 21.12. 24637553211 ENABLED/LEARNING, CHF 5 täglich, kein Enddatum, 57 Klicks, CHF 22.46, 0 gemeldete Conversions. Uhren 24606001564 PAUSED, CHF 59.11 bei 126 Klicks. Keine Änderungen."
+    },
+    "SEO-KAUFWEG": {
+      "product": "15430462669185",
+      "variant": "55802471252353",
+      "url": "https://luxestyle.ch/fr/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471252353",
+      "newFR": [
+        [
+          "11895288365441",
+          "Noir S"
+        ],
+        [
+          "11895288398209",
+          "Noir M"
+        ],
+        [
+          "11895288430977",
+          "Noir L"
+        ],
+        [
+          "11895288463745",
+          "Noir XL"
+        ],
+        [
+          "11895288496513",
+          "Noir XXL"
+        ]
+      ],
+      "verified": "5/5 fr name zuvor fehlend, Shopify und öffentlich bestätigt. 12/12 mobile Ansichten DE/FR Preis CHF 44.90, Foto, ID, Auswahl, Formular. Keine Absendung. 5 schwarze SKUs nach ADS-LANDESEITEN-2112 und Abgleich mit Shopify. Hauptfoto Oliv, 5. Foto Schwarz. Keine Bildänderung.",
+      "source": "Claude dropship/ADS-LANDESEITEN-2112.md Datei 1d53eca17a4ab95eb31901765c2080f9f9910386. CJ direkt mit interaktiver Prüfung blockiert.",
+      "draft": "Das Theme entfernt die deutsche Masstabelle mit ls-produktdetails, FR body_html veraltet und ohne Tabelle. Entwurf mit Farbe, allen 15 Herstellerwerten und Hinweis vor dem Block bei 320/390/1280 px lokal getestet. Für zwei Beschreibungen und separat für drei abgeschnittene SEO-Texte Trail DE/FR und ActiveBand DE Bestätigung angefragt. Noch nicht ersetzt.",
+      "activeBand": "15443496927617, Variante 56052115964289. CHF 35.90 und 14/14 mobile Zustände korrekt. DE ca. 119 g und FR 139 g, Netto- und Paketgewicht sowie Band 2 belegen.",
+      "compare": "Frühestens am 29.12.2026 je URL und Sprache 14.–20.12. gegen 22.–28.12. für Warenkorbquote nach Einstieg und getrennt GSC CH Klicks, Impressionen, CTR. Bei dünnen Daten offen."
+    },
+    "MERCHANT-CH": "5797470070, Trail XL CH, DE und FR Free Listings zugelassen. Shopping Ads DE zugelassen, FR item_limit_reached_ads_css. Noir XL im FR-Titel bereits enthalten. Keine Feedänderung.",
+    "calendar": {
+      "window": "21.–28.12. Zürich, Anschluss 29.12. leer, Historie 14.–20.12. nach UUID und Medienpfad geprüft. Statusstand 2026-12-21T16:08:21",
+      "counts": {
+        "pinterest": {
+          "published": 1,
+          "scheduled": 28,
+          "other": 0,
+          "perDay": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            1
+          ]
+        },
+        "tiktok": {
+          "published": 2,
+          "scheduled": 21,
+          "other": 0,
+          "perDay": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2
+          ]
+        },
+        "instagram": {
+          "published": 1,
+          "scheduled": 21,
+          "other": 0,
+          "perDay": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1
+          ]
+        },
+        "youtube": {
+          "published": 1,
+          "scheduled": 13,
+          "other": 1,
+          "perDay": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        "facebook": {
+          "published": 1,
+          "scheduled": 14,
+          "other": 0,
+          "perDay": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        }
+      },
+      "fired": [
+        [
+          471834354,
+          "-8749837773912915337",
+          "2026-12-21T08:05:00",
+          "tiktok",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721649860717415713"
+        ],
+        [
+          471834686,
+          "7671219003708490003",
+          "2026-12-21T13:05:00",
+          "tiktok",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721727517152890151"
+        ],
+        [
+          472955660,
+          "-862494046160664422",
+          "2026-12-21T07:20:00",
+          "youtube",
+          "https://www.youtube.com/shorts/Sxsgp9NwQLM"
+        ],
+        [
+          473284632,
+          "-2138899696289627580",
+          "2026-12-21T12:15:00",
+          "instagram",
+          "https://www.instagram.com/reel/DhNWSbOIUBJ/"
+        ],
+        [
+          473284635,
+          "7955934804340196836",
+          "2026-12-21T12:15:00",
+          "facebook",
+          "https://facebook.com/reel/1949765833134722"
+        ],
+        [
+          473579067,
+          "4443821396704183379",
+          "2026-12-21T14:40:00",
+          "pinterest",
+          "https://www.pinterest.es/pin/1111333645588638445"
+        ]
+      ],
+      "risk": [
+        [
+          471855421,
+          0
+        ],
+        [
+          472112705,
+          0
+        ],
+        [
+          472178374,
+          0
+        ],
+        [
+          473369587,
+          0
+        ],
+        [
+          475099762,
+          0
+        ],
+        [
+          474982375,
+          0
+        ],
+        [
+          476276312,
+          0
+        ],
+        [
+          477348777,
+          0
+        ],
+        [
+          477441071,
+          0
+        ],
+        [
+          477597316,
+          0
+        ]
+      ],
+      "open": [
+        [
+          472956047,
+          "PUBLISHING"
+        ]
+      ],
+      "collisions": [],
+      "uuidCount": 193,
+      "total": 193,
+      "threads": "21.–28. keine Planzeilen. Bei den fünf anderen Kanälen täglich bestehende Termine oder PUBLISHED. Kalenderstand ist keine Freigabe.",
+      "youtube": [
+        472956047,
+        "5957188465721688385",
+        "PUBLISHING"
+      ],
+      "delta": "Vier weitere Fremdtermine am 28.12. seit R506. Pinterest 473579067 veröffentlicht mit langanhaltende1. Keine eigenen Terminänderungen."
+    },
+    "VORLAUF": {
+      "id": 471855421,
+      "uuid": "2706890662732582341",
+      "date": "2026-12-21T20:05:00+01:00",
+      "status": "PENDING",
+      "product": "15450854195585",
+      "tag": "rueckhol-0907",
+      "guard": "Zusatzregel Inhaber greift trotz leerer Liste aus sperrTags.",
+      "audio": "Original 11,28 s AAC, Pegel vorhanden. Kein eindeutiger Nachweis der Pflichtmusik. TikTok zusätzlich Boundless Worship 86, originalVolume 0.",
+      "sha256": "c32857ba82f327fb2921210be81bfe5687fb3067c9731bab28184b82f8882977",
+      "next": "Geschützten Termin belassen. Nur auf Einzelentscheid als Entwurf zurückstellen, Sperrgrund und Musikrechte klären. Kein Doppelversand."
+    },
+    "local": {
+      "root": "/workspace/luxestyle-review/r510",
+      "pdf": "LuxeStyle-Kaufweg.pdf",
+      "archive": "LuxeStyle-Claude-R510.zip",
+      "sha256": "2e2462025103be1f8c96cc726e2143767fd20ab330ab511c278afe2521035460"
+    },
+    "next": "Vor Weiterarbeit zu Trail Diff und Bestätigung abgleichen. YouTube 472956047 je Provider erneut lesen, TikTok vor 20.05 Uhr prüfen. Bestehenden Rhythmus erhalten."
   }
 }
