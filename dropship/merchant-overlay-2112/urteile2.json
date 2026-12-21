@@ -1,0 +1,1407 @@
+{
+ "stand": "2026-12-21 abends",
+ "merchant_stand": "2026-12-21T18:02Z",
+ "werkzeug": "automation/google_overlay_sichtung.py anwenden (Ledger _google_variantenbild_overlay.tsv); Kandidaten mit «bau» aus bau.py in diesem Ordner; Hauptbild-Tausch haupt_tausch.py (Ledger _google_bild_tausch.tsv)",
+ "urteile": [
+  {
+   "handle": "memory-schaum-nacken-und-lendenstutze-fur-auto-125440",
+   "media": "94320007",
+   "methode": "fill",
+   "region": [
+    0.78,
+    0.0,
+    1.0,
+    0.18
+   ],
+   "pad": 10,
+   "feed": "de,fr,it",
+   "warum": "Farbetikett «GREY» oben rechts auf Weiss; Kissen und Sitz unberührt (Kanarienvogel, 19:24 UTC angewendet)"
+  },
+  {
+   "handle": "memory-schaum-nacken-und-lendenstutze-fur-auto-125440",
+   "media": "94123399",
+   "methode": "fill",
+   "region": [
+    0.78,
+    0.0,
+    1.0,
+    0.18
+   ],
+   "pad": 10,
+   "feed": "de,fr,it",
+   "warum": "Farbetikett «RED» oben rechts auf Weiss; Variante Rot hängt am Hauptbild, bekommt ein eigenes bereinigtes Bild",
+   "bau": [
+    {
+     "op": "freistellen"
+    }
+   ]
+  },
+  {
+   "handle": "matter-abzieh-lip-stain-156290",
+   "media": "47206273",
+   "methode": "fill",
+   "region": [
+    0.45,
+    0.04,
+    0.75,
+    0.2
+   ],
+   "pad": 10,
+   "feed": "de,fr,it",
+   "warum": "Farbnummer «01#» oben auf Weiss; Tube, Lippen-Foto und Farbabstrich bleiben (Variantenname nennt die Farbe)",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.45,
+       0.04,
+       0.78,
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "handle": "8k-drohne-fur-profi-aufnahmen-880960",
+   "media": "47510663",
+   "methode": "fill",
+   "feed": "de,fr,it",
+   "warum": "Banner «4K 4000», «2000m 3000m», Linsen-/Sensor-Einsätze oben und Symbolleiste unten auf Weiss entfernt (alles ausser der Drohne); Drohne unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.03,
+       0.08,
+       0.52,
+       0.3
+      ],
+      [
+       0.52,
+       0.02,
+       0.72,
+       0.2
+      ],
+      [
+       0.78,
+       0.02,
+       0.97,
+       0.25
+      ],
+      [
+       0.02,
+       0.83,
+       0.98,
+       0.95
+      ]
+     ],
+     "saum": 6,
+     "farbe_aus": [
+      0.0,
+      0.3,
+      0.03,
+      0.4
+     ],
+     "fuell": "inpaint"
+    }
+   ],
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "handle": "color-block-edelstahl-federarmband-609600",
+   "media": "17924999",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "de",
+   "warum": "Masse, Artikelcode und Datenblatt auf Weiss entfernt (alles, was das Armband nicht berührt); Armband und Steine unberührt — die gestrichelten Masslinien, die ÜBER dem Armband liegen, bleiben (nie in die Ware malen)",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.3,
+       0.15,
+       0.75,
+       0.3
+      ],
+      [
+       0.33,
+       0.37,
+       0.66,
+       0.49
+      ],
+      [
+       0.15,
+       0.635,
+       0.45,
+       0.76
+      ],
+      [
+       0.68,
+       0.635,
+       0.97,
+       0.76
+      ],
+      [
+       0.0,
+       0.78,
+       1.0,
+       1.0
+      ],
+      [
+       0.08,
+       0.3,
+       0.42,
+       0.44
+      ],
+      [
+       0.8,
+       0.535,
+       0.93,
+       0.64
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "intelligenter-6l-futterautomat-fur-haustiere-569344",
+   "media": "23515265",
+   "methode": "crop",
+   "feed": "de,fr,it",
+   "warum": "Titel «6L smart pet feeder» und Werbezeile oben abgeschnitten (Zuschnitt ab 20,5 % der Höhe, 800×636); Futterautomat mit Napf ganz im Bild, nur die Ohrspitze der Katze (Deko) ist angeschnitten",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0,
+      0.205,
+      1,
+      1
+     ]
+    }
+   ],
+   "box": [
+    0,
+    0.205,
+    1,
+    1
+   ]
+  },
+  {
+   "handle": "jagd-und-spielversteck-fur-katzen-628500",
+   "media": "75628929",
+   "methode": "fill",
+   "region": [
+    0.76,
+    0.49,
+    1,
+    0.79
+   ],
+   "feed": "de,fr,it",
+   "warum": "Vergrösserter Detail-Einsatz des Steuergeräts unten rechts samt Zeichentrick-Vogel und Musiknoten auf Weiss entfernt (Einsatz, nicht die Ware: das Gerät sitzt in der Mitte der Matte und bleibt); Matte, Katzen und Federstab unberührt",
+   "bau": [
+    {
+     "op": "inpaint",
+     "box": [
+      0.875,
+      0.535,
+      1.0,
+      0.62
+     ],
+     "wahl": "sat",
+     "schwelle": 50,
+     "farbton": [
+      5,
+      32
+     ],
+     "dehnen": 5,
+     "farbe_aus": [
+      0.94,
+      0.955,
+      1.0,
+      0.995
+     ],
+     "radius": 7
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.795,
+      0.61,
+      0.905,
+      0.725
+     ],
+     "wahl": "sat",
+     "schwelle": 45,
+     "farbton": [
+      150,
+      179
+     ],
+     "dehnen": 5,
+     "farbe_aus": [
+      0.94,
+      0.955,
+      1.0,
+      0.995
+     ],
+     "radius": 7
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.925,
+      0.62,
+      0.995,
+      0.668
+     ],
+     "wahl": "sat",
+     "schwelle": 45,
+     "farbton": [
+      85,
+      115
+     ],
+     "dehnen": 5,
+     "farbe_aus": [
+      0.94,
+      0.955,
+      1.0,
+      0.995
+     ],
+     "radius": 7
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.88,
+      0.68,
+      0.985,
+      0.79
+     ],
+     "wahl": "sat",
+     "schwelle": 45,
+     "farbton": [
+      85,
+      115
+     ],
+     "dehnen": 5,
+     "farbe_aus": [
+      0.94,
+      0.955,
+      1.0,
+      0.995
+     ],
+     "radius": 7
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.805,
+      0.74,
+      0.87,
+      0.785
+     ],
+     "wahl": "sat",
+     "schwelle": 45,
+     "farbton": [
+      30,
+      60
+     ],
+     "dehnen": 5,
+     "farbe_aus": [
+      0.94,
+      0.955,
+      1.0,
+      0.995
+     ],
+     "radius": 7
+    },
+    {
+     "op": "kreis",
+     "mitte": [
+      0.875,
+      0.854
+     ],
+     "radius": 0.109,
+     "x_min": 0.777,
+     "farbe_aus": [
+      0.94,
+      0.955,
+      1.0,
+      0.995
+     ],
+     "naht_max": 1.0,
+     "fuell": "inpaint"
+    }
+   ]
+  },
+  {
+   "handle": "kompakter-bluetooth-subwoofer-mit-mikrofon-ad9885",
+   "media": "49614215",
+   "methode": "crop",
+   "box": [
+    0,
+    0,
+    1,
+    0.745
+   ],
+   "feed": "de,fr,it",
+   "warum": "Ausstattungs-Badges unten links: untere drei abgeschnitten, «Black» und Rest auf der Tischfläche übermalt (Inpainting); Lautsprecher unberührt",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0,
+      0,
+      1,
+      0.745
+     ]
+    },
+    {
+     "op": "schutz",
+     "box": [
+      0.0,
+      0.2,
+      0.3,
+      0.72
+     ]
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.012,
+      0.742,
+      0.365,
+      0.905
+     ],
+     "wahl": "alles",
+     "dehnen": 0,
+     "radius": 12
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.012,
+      0.925,
+      0.41,
+      1.0
+     ],
+     "wahl": "alles",
+     "dehnen": 0,
+     "radius": 12
+    }
+   ]
+  },
+  {
+   "handle": "kompakter-bluetooth-subwoofer-mit-mikrofon-ad9885",
+   "media": "49679751",
+   "methode": "crop",
+   "box": [
+    0,
+    0,
+    1,
+    0.745
+   ],
+   "feed": "de,fr,it",
+   "warum": "wie 2 Upgrade-Version: Badges abgeschnitten bzw. auf der Tischfläche übermalt; Lautsprecher unberührt",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0,
+      0,
+      1,
+      0.745
+     ]
+    },
+    {
+     "op": "schutz",
+     "box": [
+      0.0,
+      0.2,
+      0.3,
+      0.72
+     ]
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.012,
+      0.742,
+      0.365,
+      0.905
+     ],
+     "wahl": "alles",
+     "dehnen": 0,
+     "radius": 12
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.012,
+      0.925,
+      0.41,
+      1.0
+     ],
+     "wahl": "alles",
+     "dehnen": 0,
+     "radius": 12
+    }
+   ]
+  },
+  {
+   "handle": "kuhlbox-trolley-604300",
+   "media": "24084359",
+   "methode": "tausch",
+   "ersatz": "35693185",
+   "feed": "de,fr,it",
+   "warum": "Variante Trolley: Massbild (35\"/15\"/11\"/13\") gegen Bild 4 getauscht — dieselbe graue Kühlbox mit Teleskopgriff und Rollen, ohne Text"
+  },
+  {
+   "handle": "vanity-spiegel-mit-wellenmuster-610900",
+   "media": "58727553",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "de,fr,it",
+   "warum": "Etikett «Black» und Masslinien 35cm/20cm/1.1cm auf Weiss übermalt (Rechtecke mit Abstand zum Spiegel); Spiegel unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.0,
+       0.03,
+       0.6,
+       0.17
+      ],
+      [
+       0.7,
+       0.15,
+       0.9,
+       0.92
+      ],
+      [
+       0.25,
+       0.87,
+       0.75,
+       0.99
+      ],
+      [
+       0.08,
+       0.78,
+       0.29,
+       0.99
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "vanity-spiegel-mit-wellenmuster-610900",
+   "media": "58891393",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "de,fr,it",
+   "warum": "Etikett «Avocado Green» und Masslinien auf Weiss übermalt; Spiegel unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.0,
+       0.03,
+       0.6,
+       0.17
+      ],
+      [
+       0.7,
+       0.15,
+       0.9,
+       0.92
+      ],
+      [
+       0.25,
+       0.87,
+       0.75,
+       0.99
+      ],
+      [
+       0.08,
+       0.78,
+       0.29,
+       0.99
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "strassbesetztes-edelstahl-armband-622700",
+   "media": "12405889",
+   "methode": "tausch",
+   "ersatz": "12471425",
+   "feed": "fr",
+   "warum": "Variante TB7199 Gold: Datenblatt (Masse, Code, Gewicht) gegen Bild 8 getauscht — dasselbe goldene Wickelarmband mit zwei Steinreihen und Kugelenden am Handgelenk"
+  },
+  {
+   "handle": "gebets-und-dankbarkeits-notizbuch-604100",
+   "media": "23833991",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "de,fr,it",
+   "warum": "«3PCS», «Product weight: 298.5g» und beide Masslinien mit Massangabe auf Weiss entfernt; Buch (Prägung, Titeldruck) unberührt. Die Stückzahl steht im Variantennamen «Rosa / 3 Stück»",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.02,
+       0.04,
+       0.33,
+       0.19
+      ],
+      [
+       0.48,
+       0.04,
+       0.97,
+       0.125
+      ],
+      [
+       0.63,
+       0.2,
+       0.9,
+       0.92
+      ],
+      [
+       0.12,
+       0.74,
+       0.64,
+       0.93
+      ]
+     ],
+     "saum": 6,
+     "schliessen": 4
+    }
+   ]
+  },
+  {
+   "handle": "pet-aufbewahrungsbox-mit-deckel-047552",
+   "media": "00676999",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "de,fr,it",
+   "warum": "«24 Grids», Etikett «Gray Large» und drei Masslinien (9/22.5/32.5 CM) auf Weiss entfernt; Box unberührt (Linien berührten die Box nicht)",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.0,
+       0.33,
+       0.088,
+       0.56
+      ],
+      [
+       0.05,
+       0.615,
+       0.2,
+       0.72
+      ],
+      [
+       0.55,
+       0.635,
+       0.75,
+       0.72
+      ],
+      [
+       0.2,
+       0.74,
+       0.8,
+       1.0
+      ]
+     ],
+     "saum": 6,
+     "schliessen": 2
+    }
+   ]
+  },
+  {
+   "handle": "led-hundegeschirr-mit-display-624700",
+   "media": "46389127",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "fr,it",
+   "warum": "Farbetikett «Green» und Bildschirmfoto-Rand links auf Weiss entfernt; Halsband mit LED-Schrift (Anzeige des Artikels) unberührt",
+   "bau": [
+    {
+     "op": "flaeche",
+     "box": [
+      0.0,
+      0.0,
+      0.016,
+      1.0
+     ],
+     "farbe_aus": [
+      0.4,
+      0.02,
+      0.6,
+      0.08
+     ],
+     "naht_max": 0.05
+    },
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.15,
+       0.1,
+       0.4,
+       0.2
+      ]
+     ],
+     "saum": 6,
+     "farbe_aus": [
+      0.4,
+      0.02,
+      0.6,
+      0.08
+     ]
+    }
+   ]
+  },
+  {
+   "handle": "kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232",
+   "media": "84861063",
+   "methode": "tausch",
+   "ersatz": "85057671",
+   "feed": "de,fr,it",
+   "warum": "Variante Modell 3 (3 Etagen, 52 cm): Infografik mit Massen und Textspalte gegen Bild 13 getauscht — dasselbe 3-stöckige Regal in derselben Küchenszene ohne Text. Die Modelle 1–3 unterscheiden sich nur in der Breite, die kein Foto zeigt"
+  },
+  {
+   "handle": "2-in-1-olspender-mit-silikon-pinsel-550-ml-656960",
+   "media": "93198471",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Masslinien «255mm» (links) und «112.5mm» (unten) auf Weiss entfernt; Flasche unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.38,
+       0.03,
+       0.475,
+       0.92
+      ],
+      [
+       0.4,
+       0.905,
+       0.95,
+       1.0
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "ausziehbarer-organizer-fur-kuchenutensilien-612200",
+   "media": "34191489",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Grössenetikett «M H:5cm», Masspfeile oben und links mit Massangaben sowie «Expandable» mit Pfeilen auf Weiss entfernt; Besteckkasten unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.7,
+       0.0,
+       1.0,
+       0.12
+      ],
+      [
+       0.1,
+       0.12,
+       0.9,
+       0.195
+      ],
+      [
+       0.05,
+       0.2,
+       0.128,
+       0.85
+      ],
+      [
+       0.1,
+       0.86,
+       0.9,
+       0.96
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "digitaler-sprachrekorder-schlusselanhanger-a5a62e",
+   "media": "14632583",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Speicherangabe «32GB» (rote Schrift) auf Weiss entfernt; Gerät unberührt. Der Speicher steht im Variantennamen «Silber / 32GB»",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.2,
+       0.3,
+       0.52,
+       0.5
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "intelligente-usb-heizhandschuhe-fur-den-winter-636200",
+   "media": "38750337",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Oranges Etikett «Black/three-speed adjustable» unter den Handschuhen auf Weiss entfernt; Handschuhe unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.2,
+       0.76,
+       0.82,
+       0.92
+      ]
+     ],
+     "saum": 6
+    },
+    {
+     "op": "flaeche",
+     "box": [
+      0.15,
+      0.75,
+      0.87,
+      0.94
+     ],
+     "farbe_aus": [
+      0.0,
+      0.0,
+      0.03,
+      0.03
+     ],
+     "naht_max": 0.03
+    }
+   ]
+  },
+  {
+   "handle": "einhand-tastatur-mit-maus-und-handyhalter-be7b37",
+   "media": "30812039",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Symbolreihe «iOS / Bluetooth / Android / Bluetooth connection» oben links auf Weiss entfernt; Tastatur, Maus, Kabel, Anleitung und Halter unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.05,
+       0.1,
+       0.42,
+       0.24
+      ]
+     ],
+     "saum": 6
+    },
+    {
+     "op": "flaeche",
+     "box": [
+      0.04,
+      0.09,
+      0.44,
+      0.25
+     ],
+     "farbe_aus": [
+      0.0,
+      0.0,
+      0.03,
+      0.03
+     ],
+     "naht_max": 0.03
+    }
+   ]
+  },
+  {
+   "handle": "elektrischer-2-in-1-knoblauch-und-gemusezerkle-342272",
+   "media": "06271879",
+   "methode": "crop",
+   "box": [
+    0.36,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Farbfeld (braune Fläche) links abgeschnitten, Masslinien «18cm» und «7.5cm» auf Weiss entfernt; Zerkleinerer und Zubehörfeld (Schneebesen, Kabel) unberührt",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0.36,
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.05,
+       0.0,
+       1.0,
+       0.1
+      ],
+      [
+       0.05,
+       0.645,
+       0.62,
+       0.725
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "heizende-massagekissen-fur-knie-und-schulter-165824",
+   "media": "72807815",
+   "methode": "crop",
+   "box": [
+    0.385,
+    0.105,
+    1.0,
+    0.755
+   ],
+   "feed": "it",
+   "warum": "Collage auf die beiden Kniebandagen zugeschnitten (492×520): Banner «2 Pc», drei Anwendungsfotos links und die Symbolleiste unten liegen ausserhalb; Bandagen ganz im Bild",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0.385,
+      0.105,
+      1.0,
+      0.755
+     ]
+    }
+   ]
+  },
+  {
+   "handle": "induktions-nachtlicht-mit-pir-sensor-bb768d",
+   "media": "21015687",
+   "methode": "crop",
+   "box": [
+    0,
+    0.128,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Schriftzug «Natural Light» oben abgeschnitten (Zuschnitt ab 12,8 % der Höhe, 800×698); Leuchte ganz im Bild",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0,
+      0.128,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "handle": "laptop-kuhlung-mit-kupfer-heatsink-649536",
+   "media": "32309127",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Detail-Einsatz des Bedienfelds mit Beschriftungen («1-6 Grade Speed», «UP», «DOWN», «Short Press …») und Hinweislinien unten auf Weiss entfernt; Kühler unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.2,
+       0.69,
+       0.75,
+       1.0
+      ],
+      [
+       0.7,
+       0.85,
+       0.97,
+       1.0
+      ]
+     ],
+     "saum": 7,
+     "fuell": "inpaint",
+     "radius": 9
+    },
+    {
+     "op": "flaeche",
+     "box": [
+      0.0,
+      0.8,
+      1.0,
+      1.0
+     ],
+     "farbe_aus": [
+      0.0,
+      0.9,
+      0.1,
+      1.0
+     ],
+     "naht_max": 0.05
+    }
+   ]
+  },
+  {
+   "handle": "mini-led-projektor-hd-tragbar-pd-schnellladung-600400",
+   "media": "68792711",
+   "methode": "crop",
+   "box": [
+    0,
+    0.245,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Symbolreihe mit Beschriftung («Built-in speaker», «Heat dissipation», «30000 Hours», «Projectors») oben abgeschnitten (Zuschnitt ab 24,5 % der Höhe); Projektor und Handy ganz im Bild",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0,
+      0.245,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "handle": "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300",
+   "media": "31320967",
+   "methode": "crop",
+   "box": [
+    0,
+    0,
+    1,
+    0.915
+   ],
+   "feed": "it",
+   "warum": "Rotes Massband unten abgeschnitten, «Blue / Can accommodate a 17-inch computer» links auf Weiss entfernt; Rucksack unberührt",
+   "bau": [
+    {
+     "op": "crop",
+     "box": [
+      0,
+      0,
+      1,
+      0.915
+     ]
+    },
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.0,
+       0.295,
+       0.375,
+       0.47
+      ]
+     ],
+     "saum": 6
+    },
+    {
+     "op": "flaeche",
+     "box": [
+      0.0,
+      0.27,
+      0.34,
+      0.5
+     ],
+     "farbe_aus": [
+      0.0,
+      0.0,
+      0.03,
+      0.03
+     ],
+     "naht_max": 0.03
+    }
+   ]
+  },
+  {
+   "handle": "wasserfester-freizeitrucksack-695ec9",
+   "media": "04373127",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Farbetikett «BLACK» über der Rückansicht auf Weiss entfernt; beide Ansichten des Rucksacks unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.68,
+       0.26,
+       0.88,
+       0.33
+      ]
+     ],
+     "saum": 6
+    }
+   ]
+  },
+  {
+   "handle": "automatischer-futternapf-fur-haustiere-625344",
+   "media": "43713415",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Farbetikett «Cherry Blossom Powder» und drei Masslinien mit Massangaben (25 / 27.5 / 25.5 cm) auf dem rosa Verlauf übermalt (Inpainting nur dunkler Striche neben dem Napf); Futternapf unberührt",
+   "bau": [
+    {
+     "op": "inpaint",
+     "box": [
+      0.04,
+      0.058,
+      0.475,
+      0.138
+     ],
+     "wahl": "alles",
+     "dehnen": 0,
+     "radius": 9
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.81,
+      0.14,
+      0.99,
+      0.78
+     ],
+     "wahl": "dunkel",
+     "schwelle": 150,
+     "dehnen": 4,
+     "radius": 6
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.03,
+      0.72,
+      0.86,
+      0.94
+     ],
+     "wahl": "dunkel",
+     "schwelle": 150,
+     "dehnen": 4,
+     "radius": 6
+    }
+   ]
+  },
+  {
+   "handle": "pet-aufbewahrungsbox-mit-deckel-047552",
+   "media": "00447623",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "«24 Grids», Etikett «Yellow Large» und drei Masslinien auf Weiss entfernt; Box unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.0,
+       0.33,
+       0.092,
+       0.56
+      ],
+      [
+       0.05,
+       0.615,
+       0.2,
+       0.72
+      ],
+      [
+       0.55,
+       0.635,
+       0.75,
+       0.72
+      ],
+      [
+       0.2,
+       0.74,
+       0.8,
+       1.0
+      ]
+     ],
+     "saum": 6,
+     "schliessen": 2
+    }
+   ]
+  },
+  {
+   "handle": "grillabdeckung-aus-oxford-gewebe-615200",
+   "media": "90421639",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Etikett «MODEL:132», drei Masspfeile mit Massangaben und der Hinweisbalken «NOTES …» auf Weiss entfernt; Abdeckung mit Aufdruck «TOPCROWN» unberührt (die Linien berührten die Abdeckung nicht)",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.25,
+       0.0,
+       0.75,
+       0.09
+      ],
+      [
+       0.0,
+       0.2,
+       0.135,
+       0.8
+      ],
+      [
+       0.0,
+       0.805,
+       1.0,
+       1.0
+      ]
+     ],
+     "saum": 6
+    },
+    {
+     "op": "inpaint",
+     "box": [
+      0.725,
+      0.783,
+      0.905,
+      0.878
+     ],
+     "wahl": "dunkel",
+     "schwelle": 110,
+     "dehnen": 4,
+     "radius": 6
+    }
+   ]
+  },
+  {
+   "handle": "wasserspender-fur-haustiere-45ff2e",
+   "media": "58725249",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "it",
+   "warum": "Etikett «Feed food» und drei Masslinien mit Massangaben (27/17/28 cm) auf Weiss entfernt; Futterspender unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.0,
+       0.02,
+       0.38,
+       0.14
+      ],
+      [
+       0.865,
+       0.0,
+       1.0,
+       0.7
+      ],
+      [
+       0.1,
+       0.87,
+       0.5,
+       1.0
+      ],
+      [
+       0.57,
+       0.67,
+       1.0,
+       1.0
+      ]
+     ],
+     "saum": 6,
+     "schwelle": 30,
+     "fuell": "inpaint",
+     "radius": 7
+    }
+   ]
+  },
+  {
+   "handle": "wandregal-fur-bad-mit-handtuchstange-und-haken-266048",
+   "media": "37740679",
+   "methode": "fill",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "feed": "de,fr,it",
+   "warum": "Massangaben «21.5CM» und «6CM» sowie der obere Masspfeil auf Weiss entfernt; der kurze senkrechte Pfeil links berührt die Regalecke und bleibt (nie in die Ware malen); Regal unberührt",
+   "bau": [
+    {
+     "op": "freistellen",
+     "nur": [
+      [
+       0.0,
+       0.2,
+       0.6,
+       0.37
+      ],
+      [
+       0.0,
+       0.38,
+       0.05,
+       0.6
+      ]
+     ],
+     "saum": 6,
+     "schwelle": 30,
+     "naht_max": 1.0
+    }
+   ]
+  },
+  {
+   "handle": "interaktiver-futterspielzeug-slow-feeder-992320",
+   "methode": "hauptbild-tausch",
+   "alt": "85253511",
+   "neu": "85417351",
+   "feed": "de,fr,it",
+   "warum": "Hauptbild mit Werbetext («Eat carefully …») gegen Bild 5 getauscht: Napf mit Futter auf Weiss, ohne Text; keine Variante mit eigenem Bild"
+  },
+  {
+   "handle": "weihnachts-teppich-aus-kristall-samt-160-200-c-613600",
+   "methode": "hauptbild-tausch",
+   "alt": "14375047",
+   "neu": "14604423",
+   "feed": "de,fr",
+   "warum": "Hauptbild war eine Grössentabelle; getauscht gegen Bild 2 (Teppich im Wohnzimmer, ohne Text)"
+  }
+ ]
+}

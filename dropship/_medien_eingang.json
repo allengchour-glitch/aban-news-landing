@@ -1,5 +1,5 @@
 {
- "zeit_utc": "2026-12-21T22:58:37Z",
+ "zeit_utc": "2026-12-21T23:01:38Z",
  "dienste": {
   "elevenlabs": {
    "status": "fehlt",
@@ -37,13 +37,15 @@
   }
  },
  "drive": {
-  "zeit_utc": "2026-12-21T18:14:43Z",
+  "zeit_utc": "2026-12-21T23:01:39Z",
   "datei": "suche.json",
   "neu": [],
   "bekannt": 1,
   "ignoriert": {
    "alte Werbe-Tonspur (LuxeStyle_…_atmo.aac), kein Suno-Lied": 22
   },
-  "unvollstaendig": false
+  "unterordner": 0,
+  "unvollstaendig": false,
+  "musikordner_gesehen": true
  }
 }

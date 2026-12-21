@@ -1,12 +1,12 @@
 # handle	datum	grund — «Promotional overlay on image» bewusst NICHT repariert (Sitzungs-Sichtung). Gelesen von automation/overlay_stau_wache.py.
 # Eine Zeile hier = der Fall ist entschieden; die Wache zählt ihn als «offen mit Grund» statt «liegt ohne Bearbeitung».
 wiederaufladbare-led-gesichtsmaske-309696	2026-12-17	Beide Bilder ohne Text (OCR 0), wohl Fehlurteil Google
-grillabdeckung-aus-oxford-gewebe-615200	2026-12-17	Masslinien/«MODEL»-Etikett am Produkt, Zuschnitt ginge durch die Abdeckung
 kabellose-5-in-1-ladestation-mit-wecker-606900	2026-12-17	Freisteller ohne Text (nur Aufdruck «5 IN 1»), vermutlich Fehlurteil
 reflektierende-hunde-rollleine-4b6a57	2026-12-17	Grün nur in bedruckter Blisterverpackung, kein sauberer Ausschnitt
-wasserspender-fur-haustiere-45ff2e	2026-12-17	Etikett + Masslinien dicht am Napf, kein anderes Bild in Blau
 led-schreibtischlampe-mit-sensor-3aaf0f	2026-12-17	«*2» ist die einzige Mengenangabe (Set-Regel), Bild-im-Bild
 teekanne-mit-magnetfilter-und-holzgriff-612900	2026-12-17	FY520-Bild ist Datenblatt, saubere Aufnahme nicht sicher FY520
-pet-aufbewahrungsbox-mit-deckel-047552	2026-12-17	Etiketten + Masslinien am Deckel, kein anderes Bild in Grau/L
-wandregal-fur-bad-mit-handtuchstange-und-haken-266048	2026-12-17	Masslinien direkt am Regalrand, Zuschnitt ginge durch den Artikel
 sonnenuntergangs-projektion-lampenlicht-fur-ki-138752	2026-12-21	4 von 5 Variantenbildern mit Masslinien am Artikel → google-gesperrt-fehlalarm (aus Google, Onlineshop bleibt)
+# 21.12.2026 abends (Merchant als Eingang): optionale 4. Spalte = Varianten-IDs (Komma); leer = ganzes Produkt. Vier Zeilen vom 17.12. entfernt, weil am 21.12. repariert (Grillabdeckung, Wasserspender, Aufbewahrungsbox, Wandregal).
+haar-eisen-strahner-fd02aa	2026-12-21	Hauptbild ohne Einblendung (zwei Ansichten des Geräts vor grauem Schwung, nur Aufdruck am Griff); alle anderen Bilder sind Infografiken → vermutlich Fehlurteil, Überprüfung im Merchant Center
+kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232	2026-12-21	Modell 4: Masslinien direkt unter dem Regalfuss und Massangaben auf Arbeitsplatte/Wand (kein einfarbiger Grund), kein textfreies Bild des 4-stöckigen Regals	68437677146503
+klappbares-projektionsbildschirm-16-9-hd-3e2113	2026-12-21	Einziges Variantenbild ist eine Collage (Titel, «16:9», Detail-Einsätze über den Leinwänden), kein Galeriebild ohne Text; nur im it-Feed gesperrt, de/fr laufen → kein Ausschluss

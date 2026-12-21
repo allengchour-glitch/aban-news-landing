@@ -1,0 +1,69 @@
+{
+ "gelesen": "2026-12-21T22:50Z",
+ "gesucht_in": "Titel, Beschreibung, SEO-Felder, Tags, Typ, Kategorie, Alt-Texte, Varianten, Optionen, Metafelder (ohne judgeme), Übersetzungen fr/it (Produkt, Optionen, Metafelder)",
+ "muster": "Tabak: rauch/smok/fum/zigar/cigar/sigar/tabak/tabac/tobacco/shisha/vape/dampf/nikotin/feuerzeug/pfeife/pipe/pipa/asche …; Tiere: lebend/live/vivo/vivant/animali/welpe/cucciol/chiot/zucht/adopt …",
+ "ergebnis": "kein Auslöser im Wortlaut (einzige Regex-Treffer «asche» in «Trinkflaschen» = Fehltreffer)",
+ "produkte": [
+  {
+   "pid": "15454271144321",
+   "handle": "intelligentes-turschloss-mit-gesichtserkennung-614900",
+   "titel": "Intelligentes Türschloss mit Gesichtserkennung",
+   "klasse": "tabak",
+   "kategorie": "Hardware > Locks & Keys > Locks & Latches",
+   "uebersetzungen": {
+    "fr": 0,
+    "it": 0
+   },
+   "treffer": []
+  },
+  {
+   "pid": "15493919768961",
+   "handle": "kabelloser-glattkamm-fur-unterwegs-677120",
+   "titel": "Kabelloser Glättkamm für unterwegs",
+   "klasse": "tabak",
+   "kategorie": "Health & Beauty > Personal Care > Hair Care > Hair Styling Tools > Hair Straighteners",
+   "uebersetzungen": {
+    "fr": 0,
+    "it": 0
+   },
+   "treffer": []
+  },
+  {
+   "pid": "15503090450817",
+   "handle": "intelligente-tragbare-kaffeetasse-081792",
+   "titel": "Tragbare Kaffeetasse aus Edelstahl, 350 ml",
+   "klasse": "tabak",
+   "kategorie": "Home & Garden > Kitchen & Dining > Food & Beverage Carriers > Thermoses",
+   "uebersetzungen": {
+    "fr": 0,
+    "it": 0
+   },
+   "treffer": []
+  },
+  {
+   "pid": "15458640757121",
+   "handle": "hundeweste-in-jeansoptik-626560",
+   "titel": "Hundeweste in Jeansoptik",
+   "klasse": "tiere",
+   "kategorie": "Animals & Pet Supplies > Pet Supplies > Pet Apparel",
+   "uebersetzungen": {
+    "fr": 4,
+    "it": 0
+   },
+   "treffer": []
+  },
+  {
+   "pid": "15501942227329",
+   "handle": "katzenhalsband-9aa851",
+   "titel": "Katzenhalsband",
+   "klasse": "tiere",
+   "kategorie": "Animals & Pet Supplies > Pet Supplies > Pet Collars & Harnesses > Standard Collars",
+   "uebersetzungen": {
+    "fr": 0,
+    "it": 0
+   },
+   "treffer": []
+  }
+ ],
+ "beobachtung": "de-Feed 0 Sperren dieser Klassen, fr 4, it 14; vier der fünf Produkte haben keine fr/it-Übersetzung (im fr/it-Feed steht deutscher Text), die Hundeweste hat eine fr-Übersetzung und ist in fr NICHT gesperrt, in it (ohne Übersetzung) schon"
+}

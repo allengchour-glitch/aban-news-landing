@@ -24560,3 +24560,11 @@ automatischer-tease-katzen-spielball-510016	1593413442487201792	16	7.43	ok	lande
 lederrucksack-grosses-fassungsvermogen-145216	1779448370403225600	16	20.43	ok	landeseite
 smart-touch-tier-spielzeug-mit-usb-ladefunktio-034688	1588823340125532160	0	-	KEINE CH-Option → DRAFT	landeseite
 lederrucksack-crazy-horse-041408	1779447825852538880	16	17.70	ok	landeseite
+intelligentes-beissfestes-katzenspielzeug-614720	1586184997755695104	7	8.38	ok	landeseite
+vielseitiger-computer-rucksack-fur-alltag-schu-516608	1779080245132402688	16	14.73	ok	landeseite
+hotel-bademantel-fur-haustiere-565952	1568944729885257728	16	6.01	ok	landeseite
+reisetasche-mit-schuhfach-333504	1778504959944830976	16	24.39	ok	landeseite
+multifunktionale-2-in-1-reise-und-anzugtasche-348992	1777296875507429376	11	46.61	ok	landeseite
+elektrisches-katzenspielzeug-mit-fisch-tank-755200	1537691135022477312	7	9.80	ok	landeseite
+laptop-umhangetasche-schlicht-stossfest-990592	1777255989880819712	16	8.54	ok	landeseite
+trolley-rucksack-ultraleicht-grosses-volumen-195776	1777253875939024896	11	42.96	ok	landeseite
