@@ -11,6 +11,14 @@ on:
         description: 'Nur diese Pakete (z. B. g1,p2); leer = alle zwölf'
         required: false
         default: ''
+      modus:
+        description: 'kurs = Erklärungen der Lektionen, tipps = alle Lehrertipps'
+        required: false
+        default: 'kurs'
+      nur_ids:
+        description: 'Nur bei tipps: nur diese Kennungen (z. B. 10001,10002)'
+        required: false
+        default: ''
       max_zeichen:
         description: 'Deckel in Zeichen'
         required: false
@@ -26,13 +34,15 @@ concurrency:
 jobs:
   aufnahme:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             automation/gitarre_daniel_bauen.mjs
             automation/gitarre_daniel_bauen_test.mjs
+            automation/gitarre_tipps_aufnahme.mjs
+            automation/gitarre_tipps_aufnahme_test.mjs
             gitarrenstudio-assets
             gitarrenstudio.html
           sparse-checkout-cone-mode: false
@@ -40,17 +50,27 @@ jobs:
         with:
           node-version: '20'
       - name: Prüfregeln ohne Netz
-        run: node automation/gitarre_daniel_bauen_test.mjs
+        run: node automation/gitarre_daniel_bauen_test.mjs && node automation/gitarre_tipps_aufnahme_test.mjs
       - name: Aufnehmen
+        if: inputs.modus != 'tipps'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           NUR: ${{ inputs.nur }}
           MAX_ZEICHEN: ${{ inputs.max_zeichen }}
         run: node automation/gitarre_daniel_bauen.mjs
+      - name: Lehrertipps aufnehmen
+        if: inputs.modus == 'tipps'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          NUR_IDS: ${{ inputs.nur_ids }}
+          MAX_ZEICHEN: ${{ inputs.max_zeichen }}
+        run: node automation/gitarre_tipps_aufnahme.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: daniel-kurs
-          path: daniel-kurs
+          path: |
+            daniel-kurs
+            daniel-tipps
           if-no-files-found: warn
           retention-days: 7

@@ -44,7 +44,7 @@
   },
   {
    "art": "Tempo",
-   "text": "Im ersten Takt tippst du nur zweimal, das ist langsam genug zum Genau-Sein. Nimm den Ballen im zweiten Takt erst dazu, wenn beide Tipps gleich laut sind."
+   "text": "Im ersten Takt tippst du nur zweimal, langsam genug für Genauigkeit. Nimm den Ballen erst dazu, wenn beide Tipps gleich laut sind."
   },
   {
    "art": "Mut",
@@ -58,7 +58,7 @@
   },
   {
    "art": "Häufiger Fehler",
-   "text": "Auf der Vier schlägt die Hand oft doch noch mit oder springt zu früh zum Ballen. Du erkennst es an einem leisen Tipp, der eigentlich fehlen soll."
+   "text": "Auf der Vier schlägt die Hand oft doch mit oder springt zu früh zum Ballen. Du hörst dann einen leisen Tipp, der fehlen soll."
   },
   {
    "art": "Übe-Idee",
@@ -126,7 +126,7 @@
   },
   {
    "art": "Mut",
-   "text": "Wenn du dich hier verhaspelst, liegt das am neuen Platz des Basses, nicht an dir. Das Ohr braucht ein paar Runden, um die Verschiebung zu lernen."
+   "text": "Verhaspelst du dich hier, liegt das am neuen Platz des Basses, nicht an dir. Das Ohr braucht ein paar Runden dafür."
   }
  ],
  "5": [
@@ -252,7 +252,7 @@
   },
   {
    "art": "Tempo",
-   "text": "Der Wechsel zwischen Akkord und Tipp ist schnell genug, also bleib im Grundtempo. Steigere erst, wenn der Daumen ohne Nachdenken zurückkommt."
+   "text": "Der Wechsel zwischen Akkord und Tipp ist schnell genug, bleib im Grundtempo. Steigere erst, wenn der Daumen von selbst zurückkommt."
   },
   {
    "art": "Mut",
@@ -344,7 +344,7 @@
   },
   {
    "art": "Häufiger Fehler",
-   "text": "Das Paar wandert von «vier und» auf «zwei und», doch viele spielen es im zweiten Takt wieder an der alten Stelle. Hör nach, wo die Zwillinge stehen."
+   "text": "Das Paar wandert von «vier und» auf «zwei und». Viele spielen es im zweiten Takt an der alten Stelle. Hör nach, wo die Zwillinge stehen."
   },
   {
    "art": "Übe-Idee",
@@ -990,11 +990,11 @@
  "38": [
   {
    "art": "Haltung",
-   "text": "Beim Wechsel in den fünften Bund rückt die ganze Hand, der Daumen fährt locker mit. Der Finger greift senkrecht, die Saite wird nicht zur Seite gezogen."
+   "text": "Beim Wechsel in den fünften Bund rückt die ganze Hand, der Daumen fährt locker mit. Der Finger greift senkrecht."
   },
   {
    "art": "Häufiger Fehler",
-   "text": "Nach dem Sprung zum A klingt der Ton schief, weil der kleine Finger zu weit vom Bund entfernt steht. Prüf, ob er dicht hinter dem fünften Bundstäbchen liegt."
+   "text": "Nach dem Sprung zum A klingt der Ton schief, wenn der kleine Finger zu weit vom Bund steht. Er gehört dicht hinter das fünfte Bundstäbchen."
   },
   {
    "art": "Übe-Idee",
