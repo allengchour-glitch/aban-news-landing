@@ -24622,3 +24622,10 @@ whiskey-set-aus-kristallglas-609500	2411260857511609900	11	59.52	ok	landeseite
 midi-kleid-mit-blumenmuster-und-schlitz-632700	2607200819091633400	16	8.30	ok	landeseite
 cord-hemdblusenkleid-mit-rock-622500	2607200646251623200	16	11.61	ok	landeseite
 sexy-tragerkleid-mit-hohem-bund-624100	2607200344301624700	16	9.29	ok	landeseite
+messbecher-loffel-set-mit-skala-605500	2411180940201606200	16	9.78	ok	landeseite
+damen-blusenkleid-mit-taschen-und-kurzen-armel-620500	2607191534191621100	16	9.29	ok	landeseite
+kariertes-bodycon-kleid-632200	2607200720501632900	16	10.70	ok	landeseite
+weinflasche-aus-glas-600800	2410311248541601000	11	34.29	ok	landeseite
+weindekanter-aus-kristallglas-626000	2410311151121626200	11	34.29	ok	landeseite
+elegantes-armelloses-plaid-kleid-607200	2607191400421607900	16	7.89	ok	landeseite
+wand-aufbewahrungstasche-fur-kinderspielzeug-615200	2512040815261615400	16	6.01	ok	landeseite

@@ -9,17 +9,6 @@
   ],
   "handle": "tasse-murmeli"
  },
- "gid://shopify/Product/15446273917313": {
-  "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
-  ],
-  "handle": "rechteckiger-pool-fur-outdoor-wildnis-608700"
- },
  "gid://shopify/Product/15449116901761": {
   "begriffe": [
    "wichteln",
@@ -49,16 +38,6 @@
    "kleines geschenk"
   ],
   "handle": "spray-trinkflasche-fur-sport-freizeit-972288"
- },
- "gid://shopify/Product/15450836861313": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200"
  },
  "gid://shopify/Product/15450848493953": {
   "begriffe": [
@@ -112,16 +91,6 @@
   ],
   "handle": "bluetooth-lautsprecher-mit-2-mikrofonen-fur-ou-627200"
  },
- "gid://shopify/Product/15454472470913": {
-  "begriffe": [
-   "staubsauger",
-   "handstaubsauger",
-   "akku staubsauger",
-   "mini staubsauger",
-   "autostaubsauger"
-  ],
-  "handle": "auto-und-burostaubsauger-601200"
- },
  "gid://shopify/Product/15455746425217": {
   "begriffe": [
    "tshirt männer",
@@ -155,18 +124,6 @@
   ],
   "handle": "kostum-arabischer-scheich-fgss8904"
  },
- "gid://shopify/Product/15469977403777": {
-  "begriffe": [
-   "kostüm",
-   "kostüme",
-   "kostüm mit perücke",
-   "verkleidung",
-   "cosplay",
-   "fasnacht kostüm",
-   "karneval kostüm"
-  ],
-  "handle": "kostum-weihnachtsbaum-fgsspc2365"
- },
  "gid://shopify/Product/15469977633153": {
   "begriffe": [
    "kostüm",
@@ -191,7 +148,7 @@
   ],
   "handle": "kostum-lowe-fgsspc1617"
  },
- "gid://shopify/Product/15469978648961": {
+ "gid://shopify/Product/15469979271553": {
   "begriffe": [
    "kostüm",
    "kostüme",
@@ -201,7 +158,19 @@
    "fasnacht kostüm",
    "karneval kostüm"
   ],
-  "handle": "tigerkostum-kinder-fgsspc2106"
+  "handle": "kostum-sternenprinzessin-fgsspc2271"
+ },
+ "gid://shopify/Product/15469979894145": {
+  "begriffe": [
+   "kostüm",
+   "kostüme",
+   "kostüm mit perücke",
+   "verkleidung",
+   "cosplay",
+   "fasnacht kostüm",
+   "karneval kostüm"
+  ],
+  "handle": "kostum-skelett-mit-tutu-fgsspc2355"
  },
  "gid://shopify/Product/15469979992449": {
   "begriffe": [
@@ -317,16 +286,6 @@
   ],
   "handle": "faltbarer-handyhalter-mit-powerbank-gehause-294948"
  },
- "gid://shopify/Product/15493811634561": {
-  "begriffe": [
-   "staubsauger",
-   "handstaubsauger",
-   "akku staubsauger",
-   "mini staubsauger",
-   "autostaubsauger"
-  ],
-  "handle": "mini-usb-tisch-staubsauger-880704"
- },
  "gid://shopify/Product/15493847843201": {
   "begriffe": [
    "powerbank",
@@ -389,15 +348,6 @@
   ],
   "handle": "slim-powerbank-10000-mah-5aeb79"
  },
- "gid://shopify/Product/15498839032193": {
-  "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
-  ],
-  "handle": "american-retro-black-aromatherapy-candle-624800"
- },
  "gid://shopify/Product/15500457247105": {
   "begriffe": [
    "geschenk für frau",
@@ -408,14 +358,6 @@
   ],
   "handle": "dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600"
  },
- "gid://shopify/Product/15500904759681": {
-  "begriffe": [
-   "powerbank",
-   "power bank",
-   "powerbanks"
-  ],
-  "handle": "diy-qi-wireless-powerbank-kit-905920"
- },
  "gid://shopify/Product/15501007454593": {
   "begriffe": [
    "geschenk für frau",
@@ -425,17 +367,6 @@
    "geschenk für mama"
   ],
   "handle": "skmei-fashion-damenuhr-843456"
- },
- "gid://shopify/Product/15503939862913": {
-  "begriffe": [
-   "pool",
-   "pools",
-   "aufstellpool",
-   "swimmingpool",
-   "poolzubehör",
-   "pool zubehör"
-  ],
-  "handle": "reinigungs-und-entwasserungsgerat-fur-pools-932992"
  },
  "gid://shopify/Product/15506302304641": {
   "begriffe": [
@@ -466,6 +397,16 @@
   ],
   "handle": "winter-handwarmer-kissen-mit-cartoon-motiv-c420ff"
  },
+ "gid://shopify/Product/15518599348609": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "commuter-laptop-rucksack-14-zoll-654464"
+ },
  "gid://shopify/Product/15520388252033": {
   "begriffe": [
    "geschenk für frau",
@@ -475,6 +416,16 @@
    "geschenk für mama"
   ],
   "handle": "2-in-1-glatteisen-lockenstab-mit-display-590400"
+ },
+ "gid://shopify/Product/15522697216385": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "canvas-rucksack-fur-alltag-und-freizeit-460288"
  },
  "gid://shopify/Product/15523184148865": {
   "begriffe": [
@@ -541,15 +492,15 @@
   ],
   "handle": "weihnachts-duftkerze-im-geschenkset-629500"
  },
- "gid://shopify/Product/16647277052295": {
+ "gid://shopify/Product/16615231390087": {
   "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
+   "staubsauger",
+   "handstaubsauger",
+   "akku staubsauger",
+   "mini staubsauger",
+   "autostaubsauger"
   ],
-  "handle": "grosser-rindsleder-rucksack-fur-herren-909760"
+  "handle": "handstaubsauger-fur-das-auto-12v-120w-69dc26"
  },
  "gid://shopify/Product/16732099379591": {
   "begriffe": [
@@ -607,15 +558,6 @@
   ],
   "handle": "aufladbarer-5-d-rasierer-b03817"
  },
- "gid://shopify/Product/16810781245831": {
-  "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
-  ],
-  "handle": "durchsichtiger-acryl-formkasten-fur-kerzen-170560"
- },
  "gid://shopify/Product/16813605486983": {
   "begriffe": [
    "geschenk für mann",
@@ -644,5 +586,24 @@
    "duftkerzen"
   ],
   "handle": "wein-glas-aromatherapiekerze-419392"
+ },
+ "gid://shopify/Product/16817057399175": {
+  "begriffe": [
+   "handwärmer",
+   "handwaermer",
+   "usb handwärmer",
+   "taschenwärmer"
+  ],
+  "handle": "handwarmer-tischmatte-aus-pvc-leder-caaab4"
+ },
+ "gid://shopify/Product/16817537024391": {
+  "begriffe": [
+   "staubsauger",
+   "handstaubsauger",
+   "akku staubsauger",
+   "mini staubsauger",
+   "autostaubsauger"
+  ],
+  "handle": "mini-tischstaubsauger-514880"
  }
 }
