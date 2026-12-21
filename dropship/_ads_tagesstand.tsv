@@ -1,0 +1,72 @@
+# Tagesstand der bezahlten Werbung je Plattform/Kampagne/Tag. NUR über «python3 tools/ads_tagesstand.py --eintragen DATEI.json» ändern (Ablauf: dropship/ADS-AUTOMATION-2112.md §10).
+# status/tagesbudget_chf/ende = Stand beim Lesen (gelesen_utc), nicht am Tag «datum». Leeres Feld = unbekannt oder nicht messbar, nie 0.
+datum	plattform	kampagne_id	kampagne	status	tagesbudget_chf	kosten_chf	klicks	impressionen	conversions	warenkoerbe	kaeufe	waehrung	ende	quelle_konnektor	gelesen_utc
+2026-12-05	google	24403263741	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED		2.49	5	60	0	1	0	CHF	2026-12-24T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-06	google	24403263741	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED		2.48	5	125	0	0	0	CHF	2026-12-24T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-06	google	24606001564	Uhren-Test 1205	PAUSED	20.00	0.00	0	25	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-07	google	24403263741	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED		2.47	5	78	0	0	0	CHF	2026-12-24T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-07	google	24606001564	Uhren-Test 1205	PAUSED	20.00	2.96	7	379	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-07	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.00	0	4	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-08	google	24403263741	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED		2.50	5	53	0	0	0	CHF	2026-12-24T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-08	google	24606001564	Uhren-Test 1205	PAUSED	20.00	2.70	6	838	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-08	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.36	1	73	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-09	google	24403263741	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED		0.50	1	17	0	0	0	CHF	2026-12-24T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-09	google	24606001564	Uhren-Test 1205	PAUSED	20.00	3.55	8	1346	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-09	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	1.34	4	103	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-10	google	24606001564	Uhren-Test 1205	PAUSED	20.00	5.42	11	1555	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-10	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.00	0	49	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-11	google	24606001564	Uhren-Test 1205	PAUSED	20.00	10.34	22	1570	0	1	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-11	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.66	2	51	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-12	google	24606001564	Uhren-Test 1205	PAUSED	20.00	8.83	19	1851	0	1	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-12	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.34	1	28	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-13	google	24606001564	Uhren-Test 1205	PAUSED	20.00	11.71	24	1729	0	1	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-13	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.28	1	112	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-14	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.54	2	363	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-15	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.76	3	219	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-16	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	2.58	8	332	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-17	google	24648692050	Schmuck 1712	PAUSED	5.00	0.00	0	1	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-17	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	1.82	6	382	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-17	microsoft	572639574	Bessere Produkte 1712	ACTIVE	5.00	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-18	google	24606001564	Uhren-Test 1205	PAUSED	20.00	11.10	24	1829	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-18	google	24637553211	Bessere Produkte 1712	PAUSED	5.00	2.88	7	565	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-18	google	24648692050	Schmuck 1712	PAUSED	5.00	0.50	1	83	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-18	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	1.52	5	277	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-18	microsoft	572639574	Bessere Produkte 1712	ACTIVE	5.00	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-19	google	24606001564	Uhren-Test 1205	PAUSED	20.00	2.50	5	442	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-19	google	24637553211	Bessere Produkte 1712	PAUSED	5.00	9.00	23	2447	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-19	google	24648692050	Schmuck 1712	PAUSED	5.00	0.30	1	190	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-19	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.32	2	91	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-19	microsoft	572639574	Bessere Produkte 1712	ACTIVE	5.00	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-19	tiktok	1884929311152193	Test 1812 Schmuck-Uhren CH	DISABLE	20.00	20.00	213	63431	0	0	0	CHF	2026-12-20T16:55:29	TikTok_Ads campaign_get/adgroup_get/report_integrated_get + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	google	24340093418	Sales-Shopping-1	PAUSED	10.00	0.00	0	0	0	0	0	CHF	2026-10-17T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	google	24403263741	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED		0.00	0	0	0	0	0	CHF	2026-12-24T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	google	24606001564	Uhren-Test 1205	PAUSED	20.00	0.00	0	0	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	google	24637553211	Bessere Produkte 1712	PAUSED	5.00	8.12	19	1690	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	google	24648692050	Schmuck 1712	PAUSED	5.00	0.98	3	338	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	meta	120250154160660202	Beitrag: „Sommer-Kollektion 2026 ✨ Eleganz für jeden Tag....“	PAUSED	5.00	0.00	0	0	0			CHF	2026-06-09T19:06:40Z	HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	meta	120254915757330202	Uhren-Test Meta 1205	ACTIVE		0.00	0	0	0	0	0	CHF	2026-12-16T22:59:00Z	HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	meta	120255113759740202	Schmuck Meta 1712	PAUSED		0.00	0	0	0			CHF		HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	meta	120255113765430202	Schmuck Meta 1712 B	PAUSED	5.00	0.00	0	0	0			CHF	2026-12-26T22:59:00Z	HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	microsoft	571810575	Sales-Shopping-1	PAUSED	10.00	0.00	0	0	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	microsoft	571875521	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED	0.05	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	microsoft	572418004	Uhren-Test 1205	PAUSED	20.00	0.00	0	0	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.00	0	0	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	microsoft	572639574	Bessere Produkte 1712	ACTIVE	5.00	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	microsoft	572639575	Schmuck 1712	PAUSED	5.00	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-20	tiktok	1884929311152193	Test 1812 Schmuck-Uhren CH	DISABLE	20.00	10.47	102	25152	0	0	0	CHF	2026-12-20T16:55:29	TikTok_Ads campaign_get/adgroup_get/report_integrated_get + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	google	24340093418	Sales-Shopping-1	PAUSED	10.00	0.00	0	0	0	0	0	CHF	2026-10-17T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	google	24403263741	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED		0.00	0	0	0	0	0	CHF	2026-12-24T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	google	24606001564	Uhren-Test 1205	PAUSED	20.00	0.00	0	0	0	0	0	CHF	2026-12-31T23:59:59	HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	google	24637553211	Bessere Produkte 1712	PAUSED	5.00	2.85	10	619	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	google	24648692050	Schmuck 1712	PAUSED	5.00	0.00	0	30	0			CHF		HYPD google_ads_run_gaql + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	meta	120250154160660202	Beitrag: „Sommer-Kollektion 2026 ✨ Eleganz für jeden Tag....“	PAUSED	5.00	0.00	0	0	0			CHF	2026-06-09T19:06:40Z	HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	meta	120254915757330202	Uhren-Test Meta 1205	ACTIVE		0.00	0	0	0	0	0	CHF	2026-12-16T22:59:00Z	HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	meta	120255113759740202	Schmuck Meta 1712	PAUSED		0.00	0	0	0			CHF		HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	meta	120255113765430202	Schmuck Meta 1712 B	PAUSED	5.00	0.00	0	0	0			CHF	2026-12-26T22:59:00Z	HYPD meta_get_campaigns/get_adsets/insights + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	microsoft	571810575	Sales-Shopping-1	PAUSED	10.00	0.00	0	0	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	microsoft	571875521	LuxeStyle | Weihnachtspyjamas | CH | 58 CHF	PAUSED	0.05	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	microsoft	572418004	Uhren-Test 1205	PAUSED	20.00	0.00	0	0	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	microsoft	572585615	Uhren CH - Test 1205	PAUSED	7.00	0.00	0	0	0	0	0	CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	microsoft	572639574	Bessere Produkte 1712	ACTIVE	5.00	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	microsoft	572639575	Schmuck 1712	PAUSED	5.00	0.00	0	0	0			CHF		HYPD microsoft_ads_list_campaigns/get_campaign_performance + ShopifyQL	2026-12-21T17:37:00Z
+2026-12-21	tiktok	1884929311152193	Test 1812 Schmuck-Uhren CH	DISABLE	20.00	0.00	0	0	0	0	0	CHF	2026-12-20T16:55:29	TikTok_Ads campaign_get/adgroup_get/report_integrated_get + ShopifyQL	2026-12-21T17:37:00Z

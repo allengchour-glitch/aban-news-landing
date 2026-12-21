@@ -119,11 +119,29 @@ Bestand im CJ-Lager CN: 5'394, 8'405, je 30'000 und 28'793. Alles ist lieferbar.
 ## Rückweg
 
 ```
-python3 automation/google_preis_2112.py --zurueck            # Trockenlauf
-SCHARF=1 python3 automation/google_preis_2112.py --zurueck   # Preis aus der ersten Sicherung, nur wo der Live-Preis = gesetztes Ziel
+python3 automation/google_preis_2112.py --zurueck                      # Trockenlauf, alle
+SCHARF=1 python3 automation/google_preis_2112.py --zurueck             # Preis aus der ersten Sicherung, nur wo der Live-Preis = zuletzt gesetztes Ziel
+SCHARF=1 NUR=56008103592321,15522109522305 python3 automation/google_preis_2112.py --zurueck
+                                                                       # nur diese Varianten-/Produktnummern; eine Nummer ohne Sicherung → nichts, Exit 1
 ```
 
-Sicherung: `dropship/google-preis-2112/sicherung_20261221T172041Z.jsonl`. Ledger: `dropship/google-preis-2112/ledger.tsv`.
+Sicherungen: `dropship/google-preis-2112/sicherung_*.jsonl` (der Rückweg nimmt je Variante die ERSTE; `sicherung_20261221T172041Z.jsonl` = Senkung, `sicherung_20261221T174030Z.jsonl` = Rückweg-Test unten). Ledger: `dropship/google-preis-2112/ledger.tsv`.
+
+## Unabhängige Prüfung (21.12.2026, 17:30–17:50 UTC)
+
+- **Rücklesen** (eigene Abfrage, Boden mit eigenen Formeln nachgerechnet): alle 6 Varianten live = Ziel, ≥ Boden (EK + 8, Verlustschutz 15 %, CJ-Formel ergeben auf den Rappen den Ledger-Boden), > EK, auf .90, kein Streichpreis, ≤ 0,99 × Vergleichspreis. Netto je Stück auch mit 15-%-Code positiv (2.77 bis 7.60).
+- **Nichts sonst verändert:** Von den 619 Varianten der 449 Produkte mit Vergleichspreis haben sich seit dem Bulk-Export 16:30 UTC genau die 6 aus dem Ledger geändert. Die Sicherung ist vollständig (6 von 6, `preis_vorher` = Export).
+- **Anker:** Merchant-Titel, Angebots-ID und Bild passen bei allen 4 Ankern zum Produkt.
+- **Rückweg live getestet** an ToolkitRC und GameSir Bluetooth:
+  - 17:39:51 UTC mit `NUR=…` zurück auf 41.90 bzw. 72.90, zurückgelesen; das Geschwister USB-C blieb bei 88.90.
+  - 17:40:30 UTC über den normalen Schreibweg (`SCHARF=1 PROBE=2`) wieder auf 33.90 bzw. 66.90 gesenkt.
+  - Daher stehen im Ledger zwei Zeilen «zurueck» und zwei weitere Senkungszeilen; heute sind es 8 Schreibzeilen bei einem Deckel von 20.
+  - Merchant hat beide Preise 11 bis 21 Sekunden nach dem Schreiben übernommen. Die Merchant-API zeigte den neuen Stand aber erst rund 4 Minuten später an, also nicht zu früh nachlesen.
+- **Selbsttest-Lücken geschlossen:** 4 Mutanten des Prüfers überlebten zunächst. Sie betrafen den Wächter-Boden aus dem Ledger statt aus dem Live-EK, das ignorierte Rücklesen nach dem Rückweg, die nie abgefragte Tagessperre im echten Lauf und das tiefste statt höchste Anker-Ziel. Dafür gibt es jetzt Tests und Mutanten. Neu ist ausserdem der Teil-Rückweg `NUR`; vorher ging nur «alles zurück».
+- **Wächter-Gegenprobe auf echten Live-Daten:**
+  - Unterpreis (auch 1 Rappen unter dem Boden), EK-Anstieg und Streichpreis ergeben ⚠️ mit Exit 1; ohne Netz kommt Exit 3.
+  - Über `taegliche_pruefungen` mit einem Attrappen-Ledger, das auf eine echte Variante unter ihrem Boden zeigt, erscheint ⚠️.
+  - Die echte Zeile zeigt ✅.
 
 ## Messplan
 

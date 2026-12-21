@@ -1,20 +1,20 @@
-# Auswahl nachrüsten — scharf 2026-12-21 16:22 UTC
+# Auswahl nachrüsten — scharf 2026-12-21 17:47 UTC
 
-umgebaut: 25 · MANUELL: 14 · Fehler: 0
+umgebaut: 21 · MANUELL: 14 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Widerstandsband-Trainer für Beine und Sprungkraft (`widerstandsband-trainer-fur-beine-und-sprungkr-6a714e`): KI-Übersetzung fehlt/abgelehnt: ['Arm Red', 'Red 60 pounds', 'Blue', 'Arm leg setR']
-- Trinkbecher aus Glas mit Saugnapffuss · 470 ml (`trinkbecher-aus-glas-mit-saugnapffuss-470-ml-433026`): Preissprung 3.3× zwischen zwei Varianten — Datenfehler oder Zubehör? → Mensch
-- Gemüseschneider mit 6 Messern (`gemuseschneider-mit-6-messern-e3cd03`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Thermischer Langschal mit Tassel (`thermischer-langschal-mit-tassel-901504`): KI-Übersetzung fehlt/abgelehnt: ['Black', 'Camel', 'Beige', 'New Gray']
+- V-förmiger Damen-Cashmere-Schal (`v-formiger-damen-cashmere-schal-623900`): KI-Übersetzung fehlt/abgelehnt: ['Letter Red', 'Green With Letters', 'Black And White With Letters', 'Cashew Black Rice']
+- Luminous Fussball (`luminous-fussball-c32976`): KI-Übersetzung fehlt/abgelehnt: ['Four ball', 'Five ball']
+- Drei-schichtiger schwarzer Topfregal aus Eisen (`drei-schichtiger-schwarzer-topfregal-aus-eisen-669376`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Faszienrolle aus EPP 32 x 14 cm (`faszienrolle-aus-epp-32-x-14-cm-5eb697`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Yogamatte mit Jute und TPE 10 mm (`yogamatte-mit-jute-und-tpe-10-mm-bff637`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Atmungsaktiver Fitness-Gürtel mit Federstüzung (`atmungsaktiver-fitness-gurtel-mit-federstuzung-652800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Umhängetasche aus Cordura 20–35 l (`umhangetasche-aus-cordura-20-35-l-ad00fb`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Box-Speedball zum Aufhängen aus PU (`box-speedball-zum-aufhangen-aus-pu-1b47a6`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Elektrischer Kochtopf und Dampfgarer 1,6 l (`elektrischer-kochtopf-und-dampfgarer-1-6-l-457920`): kein EU-Stecker bei CJ
+- Yogamatte aus Wildlederimitat und Kautschuk (`yogamatte-aus-wildlederimitat-und-kautschuk-153664`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
+- Pfanne aus Aluminiumguss mit 7 Mulden (`pfanne-aus-aluminiumguss-mit-7-mulden-e73d86`): KI-Übersetzung fehlt/abgelehnt: ['Pink Animal', 'Blue Animal', 'Animal', 'Smiley']
 - Männlicher Brusttasche Retro Einhandtasche (`mannlicher-brusttasche-retro-einhandtasche-024000`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
 - Rattan-Brotkorb (`rattan-brotkorb-8b5db9`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
-- Drahtloses Gitarren-Pickup-Empfangsmodul (`drahtloses-gitarren-pickup-empfangsmodul-454272`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
-- Zebra-Holz Schneidebrett r (`zebra-holz-schneidebrett-r-095040`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
-- Zigbee Smart-Switch-Modul – elegant weiss (`zigbee-smart-switch-modul-elegant-weiss-280704`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
-- Unterarmtasche in Premium PU – 6 Farben (`unterarmtasche-in-premium-pu-6-farben-365888`): Titel verspricht «6 Farben», CJ führt 5 Einzelvarianten → Titel prüfen (Mensch)
-- 500 ml Ultrasonic Luftbefeuchter mit Farbholzoptik (`500-ml-ultrasonic-luftbefeuchter-mit-farbholzo-335360`): Stecker-Teil nicht in jedem Schlüssel genau einmal
-- Runddisplay mit Drehschalter für Hausgeräte (`runddisplay-mit-drehschalter-fur-hausgerate-604300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
-- Weihnachts-Süssigkeiten-Tasche – 25 Stück (25×16,5 cm) (`weihnachts-sussigkeiten-tasche-25-stuck-25-16-627900`): Titel nennt nur «25 Stück» (Menge: ['25 Stück', '50 Stück']) → Titel prüfen (Mensch)
-- Umhaengetasche aus Nylon fuer Reisen (`umhaengetasche-aus-nylon-fuer-reisen-629800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8
-- Flache Quarzuhr für Herren (`flache-quarzuhr-fur-herren-624500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Tagesdeckel 400 erreicht · Kimi-Guthaben USD 8.00 am Boden USD 8

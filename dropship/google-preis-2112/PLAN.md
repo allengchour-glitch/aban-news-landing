@@ -1,12 +1,10 @@
 # Google-Vergleichspreis 21.12.2026 — Plan (automatisch, `automation/google_preis_2112.py`)
 
-Stand 2026-12-21T17:40:30Z. Quelle: HYPD merchant_center_get_price_competitiveness, Konto 5797470070, Bericht CH, 5 Seiten à 250, 1243 Zeilen (de 430, fr 419, it 394), 462 Angebote. Schwellen: Ziel ≤ 0.99 × Vergleichspreis, Senkung 5%–25%, Anker ≤ 3 ×, Deckel 20/Tag. Nur CJ-Ware; Fortura, CH-Lager, Sperrklassen, Streichpreise nie.
+Stand 2026-12-21T17:47:20Z. Quelle: HYPD merchant_center_get_price_competitiveness, Konto 5797470070, Bericht CH, 5 Seiten à 250, 1243 Zeilen (de 430, fr 419, it 394), 462 Angebote. Schwellen: Ziel ≤ 0.99 × Vergleichspreis, Senkung 5%–25%, Anker ≤ 3 ×, Deckel 20/Tag. Nur CJ-Ware; Fortura, CH-Lager, Sperrklassen, Streichpreise nie.
 
-- Angebote mit Vergleichspreis: **462** · Klassen A 57, B 4, C 32, D 364, – 5.
-- Plan: aus 5, klein 1, melden 397, ok 57, senken 2.
-- Zu senken: **2** Varianten in 2 Produkten (davon Wertleiter 0), Preise zusammen CHF -14.00, Nettomarge je verkauftes Stück zusammen CHF -13.38 (Gratisversand, ohne Code, heutiger EK).
-
-**Scharf 2026-12-21T17:40:30Z:** ok 2. Sicherung `dropship/google-preis-2112/sicherung_*.jsonl`, Ledger `dropship/google-preis-2112/ledger.tsv`, Rückweg `SCHARF=1 python3 automation/google_preis_2112.py --zurueck`.
+- Angebote mit Vergleichspreis: **462** · Klassen A 59, B 2, C 32, D 364, – 5.
+- Plan: aus 5, klein 1, melden 397, ok 59.
+- Zu senken: **0** Varianten in 0 Produkten (davon Wertleiter 0), Preise zusammen CHF 0.00, Nettomarge je verkauftes Stück zusammen CHF +0.00 (Gratisversand, ohne Code, heutiger EK).
 
 ## Bereits gesenkt (Ledger, nicht zurückgesetzt): 6 Varianten, Preise zusammen CHF -47.00
 
@@ -23,8 +21,6 @@ Stand 2026-12-21T17:40:30Z. Quelle: HYPD merchant_center_get_price_competitivene
 
 | Produkt | Variante | Art | Preis | EK | Boden | Vergleich | Ziel | Senkung | Netto/Stück |
 |---|---|---|---|---|---|---|---|---|---|
-| [ToolkitRC C4 UAV LiPo Balance-Ladegerät](https://luxestyle.ch/products/toolkitrc-c4-uav-lipo-balance-ladegerat-616700) | Default Title | benchmark | 41.90 | 24.48 | 32.90 | 34.94 | 33.90 | −19.1% | 15.28 → 7.63 |
-| [GameSir X2 Type-C Bluetooth Gamepad](https://luxestyle.ch/products/gamesir-x2-type-c-bluetooth-gamepad-134272) | Bluetooth-Version | benchmark | 72.90 | 50.43 | 62.90 | 68.48 | 66.90 | −8.2% | 18.96 → 13.23 |
 
 ## Klasse B, aber gesperrt/gemeldet (2)
 

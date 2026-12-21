@@ -49,8 +49,8 @@ trig_01DnHNMuifxrfXSJ1AEzSmGg	einmal	2027-01-05T07:43:00Z	AHV-Unterlagen bis 31.
 trig_019VQahr7GnQk5bvFbpFjG7F	einmal	2027-01-05T09:30:00Z	OpenSEO Audit-Crawler-Signatur erneuern (läuft 08.01.2027…	luxestyle-erinnerungen-sicherung-t6
 trig_01X9CzDk2AjfwTB7imypE1qt	einmal	2027-01-25T08:30:00Z	AK Bern: Januar-Aufstellung, Versand bis Fr 29.01.	luxestyle-erinnerungen-sicherung-t11
 trig_01JZEjAgrmYPpqLGseDbPNc8	einmal	2027-01-28T07:30:00Z	AHV-Aufstellung Einnahmen/Ausgaben ab 01.01.2027 (Abgabe…	luxestyle-erinnerungen-sicherung-t11
-trig_01XDyghjogoXy7aZ5MvJri1m	cron	25 6 * * 1	LuxeStyle: Autonome Verbesserungsrunde (alle 4 h, misst, behebt EINE Klasse, pusht)	luxestyle-erinnerungen-sicherung-t8
-trig_018pcfjdDQdm33wLCx3yd1bq	cron	CRON_TZ=Europe/Zurich 42 8,17 * * *	CJ-Zahlungswache (alle 3 h, 07:42 bis 22:42)	luxestyle-erinnerungen-sicherung-t7
+trig_01XDyghjogoXy7aZ5MvJri1m	cron	25 */4 * * *	LuxeStyle: Autonome Verbesserungsrunde (alle 4 h, misst, behebt EINE Klasse, pusht)	luxestyle-erinnerungen-sicherung-t8
+trig_018pcfjdDQdm33wLCx3yd1bq	cron	CRON_TZ=Europe/Zurich 42 7-22/3 * * *	CJ-Zahlungswache (alle 3 h, 07:42 bis 22:42)	luxestyle-erinnerungen-sicherung-t7
 trig_019nMZrhD1AcCgEKYuUYGRGE	cron	17 5 11-15 11 *	Indexierungslinks Mi–So (täglich 06:17 Zürich)	luxestyle-erinnerungen-sicherung-t7
 trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung: Monatslauf (4. des Monats, Steuern/Ausgleichskasse)	luxestyle-erinnerungen-sicherung-t10
 # Nachtrag 07.12.2026 23:35 UTC: sechs Einträge nachgetragen (Prompts in der privaten #memory-Notiz luxestyle-erinnerungen-sicherung-t10, Nr 35–39 und R4).
@@ -146,3 +146,15 @@ trig_01DPbwTBnvkCZGPw6JEs16At	einmal	2026-12-21T14:26:00Z	Weiter verbessern bis 
 trig_011KQgJUqU39xg4or9W6iuCr	einmal	2026-12-21T16:27:00Z	Weiter verbessern bis Verkauf	Kette 2h: Bestellungen, Zoho Eldris/EAS, DE-Tore, Index-Haken, mehr-verkaeufe-Bericht
 trig_01DvhX4GymDWpMW2sVnNhy4f	einmal	2026-12-25T06:37:00Z	Gutschein-Satz weg + Nach-Weihnachten-Texte	SCHARF=1 python3 automation/gutschein_xmas_2112.py --nach-weihnachten, dann --pruefen
 trig_01Ljgb9Teaw3dwnDUfvQhYDV	einmal	2026-12-21T18:52:00Z	Weiter verbessern bis Verkauf	Kette +120 min (Betreiber 21.12. «weiter bis du keine token mehr hast»); Schritt 4 prüft die Aufträge vom 21.12. (Index-Automatik, Suno, Konnektoren, Google-Daten, CJ-Lager-Reserve)
+# Nachtrag 21.12.2026 17:45 UTC (Konnektoren-Inventar, je get_trigger gemessen 17:3x UTC): Cron der Verbesserungsrunde (25 */4 * * *, seit 13.12.) und der CJ-Zahlungswache
+# (CRON_TZ=Europe/Zurich 42 7-22/3 * * *) nachgezogen; zwei gebundene, bisher fehlende Einträge nachgetragen (Keepalive, Meta-One-Entscheid). Ihre Prompts stehen nur im Auslöser
+# selbst (get_trigger); eine #memory-Kopie fehlt noch. Darunter die Routinen FRISCHER Sitzungen (nicht an diese Sitzung gebunden, darum nur als Kommentarzeile): Anker für
+# tools/konnektoren_inventar.py --pruefen (Inventar data/konnektoren.json); tools/erinnerungen_vergleich.py überspringt Kommentarzeilen.
+trig_01Uy3zVefXbzCZn9Dr2qvkwh	cron	7 */4 * * *	LuxeStyle Aufseher-Keepalive (stündlich) — Grind AN seit 01.10. (4 Runner, Grow aktiv)	Prompt im Auslöser selbst (get_trigger), nachgetragen 21.12.
+trig_01Js7bgAuYJpZHYfssKT8ohf	einmal	2026-12-23T18:00:00Z	Meta One: bleiben oder kündigen (Entscheid)	Prompt im Auslöser selbst (get_trigger), nachgetragen 21.12.
+# trig_0111wEXMJw4N3ZWyiWskPt5F | CRON_TZ=Europe/Zurich 16 7 * * * | KI-Büro auffrischen (täglich 07:16) | frische Sitzung, 12 Konnektoren (ohne Metricool)
+# trig_01WN8eRRFJ5q4qEegtgoQTzg | CRON_TZ=Europe/Zurich 20 8,18 * * * | LuxeStyle: Bestellwächter (08:20 und 18:20, meldet neue Bestellungen mit Lieferbarkeits-Check) | frische Sitzung, 19 Konnektoren
+# trig_017r619TeGtaS9Rsjjw24E96 | CRON_TZ=Europe/Zurich 33 7 * * * | LuxeStyle: Lagebeurteilung 07:30 (liest Shop, schreibt nur ihren Zustandsspeicher) | frische Sitzung, 19 Konnektoren
+# trig_014AWnT1TSnjdfVuQ9wJdyqw | CRON_TZ=Europe/Zurich 37 5 * * * | Auswahl-Lauf täglich prüfen | frische Sitzung, keine Konnektoren, Prompt nennt mcp__github__ (abgeschaltet)
+# trig_01V6qnrrKBSNQEzHzGc64VDp | CRON_TZ=Europe/Zurich 23 6 * * 1 | Mengenrabatt wöchentlich messen | frische Sitzung, keine Konnektoren, Prompt nennt merge_pull_request (abgeschaltet)
+# trig_014aHh82mkc8RPpV1bQ3Qvzd | CRON_TZ=Europe/Zurich 43 3 * * 1 | Krypto-Wochenroutine | frische Sitzung, keine Konnektoren, Prompt nennt mcp__github__actions_list (abgeschaltet)

@@ -5665,3 +5665,6 @@
 16820920844679	Farbe:2:2	2026-12-21	salatbecher-mit-zwei-schichten-194944
 16820917272967	Farbe:6:6	2026-12-21	tragbarer-mixer-mit-akku-380-ml-619136
 16820916945287	Farbe:5:5	2026-12-21	rutschfeste-sport-yogamatte-aus-pvc-und-leinen-99bf6e
+16820915634567	Farbe:2:2	2026-12-21	grosse-umhaengetasche-aus-canvas-562944
+16820915503495	Farbe:3:3	2026-12-21	thermosflasche-mit-teefilter-aus-glas-360-ml-e91d17
+16820912423303	Variante:7:7+ki	2026-12-21	gemuseschneider-mit-6-messern-e3cd03
