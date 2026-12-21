@@ -24260,3 +24260,16 @@ smart-armband-fur-temperaturmessung-131328	1608486534695628800	6	6.87	ok	landese
 baby-anti-rutsch-bodensocken-lauflernschuhe-628416	1495570387302486016	16	6.33	ok	landeseite
 keramik-haarglatter-mit-nano-titan-c27ed8	CE0482D1-0844-4B11-B562-F8ABEFC07587	16	13.82	ok	landeseite
 elegantes-langarm-kleid-mit-schnurung-616300	2607211339241617000	16	9.29	ok	landeseite
+lederarmband-mit-dreiecksverschluss-fur-smartw-698496	1608340548371361792	16	5.39	ok	landeseite
+kinder-sneakers-mit-sternenmuster-und-weicher-723840	1492072845952552960	16	13.19	ok	landeseite
+multifunktionaler-warmluft-haarstyler-9b8fcb	ADB583CA-5AC8-40D3-A73B-BAB5DDC8FC2B	16	12.43	ok	landeseite
+smartwatch-fur-kinder-mit-herzfrequenzmessung-833216	1608331083085524992	7	7.13	ok	landeseite
+midi-kleid-mit-blumenmuster-und-viereck-aussch-637400	2607211135191638100	16	8.86	ok	landeseite
+modische-kinder-sneakers-schlicht-bequem-755072	1490871811511029760	16	15.77	ok	landeseite
+lockenstab-glatteisen-mit-keramikheizung-47bb5d	156A75ED-1BFB-403A-9B0F-C5525E090894	16	15.38	ok	landeseite
+smartwatch-mit-bluetooth-telefonie-und-gesundh-768960	1608296892578934784	7	6.88	ok	landeseite
+elegantes-abendkleid-mit-tiefem-ruckenausschni-635100	2607210956081636200	16	7.99	ok	landeseite
+kinder-hausschuhe-aus-baumwolle-mit-weicher-so-978688	1489801219538030592	16	9.10	ok	landeseite
+tragbarer-2-in-1-styling-stab-fur-pony-74d4ba	CE4FB9F9-9401-4B82-B9DB-FBE727956567	16	12.54	ok	landeseite
+lederarmband-mit-herz-design-fur-smartwatches-261184	1608008215948701696	16	5.61	ok	landeseite
+schwarzes-drapiertes-minikleid-im-franzosische-639300	2607210923361639900	16	12.03	ok	landeseite
