@@ -24020,3 +24020,22 @@ schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landese
 ohrhanger-fleur-herz-mit-trockenblumen-gold	-	-	-	unklar keine CJ-SKU	landeseite
 statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landeseite
 ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
+anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
+trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
+mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+stretch-samt-sofauberzug-silver-fox-030912	1553981414524334080	16	23.54	ok	landeseite
+10-teiliges-holz-kuchenhelfer-set-615800	2501060724471616000	16	14.50	ok	landeseite
+besticktes-kissen-american-dog-008448	1549946120678420480	16	6.69	ok	landeseite
+elegantes-a-linien-minikleid-mit-kragen-620500	2607211522301621200	16	8.73	ok	landeseite
+doppelwandige-isolierkanne-1-5l-601000	2501030842061601200	16	7.62	ok	landeseite
+gepolstertes-stuhlkissen-fur-liegestuhle-067264	1549230532112953344	16	17.42	ok	landeseite
+kinder-geschirr-set-aus-bambusfaser-623700	2501030654171624000	16	11.64	ok	landeseite
+u-formiges-nackenkissen-aus-memory-schaum-607900	2503130922171608200	16	11.11	ok	landeseite
