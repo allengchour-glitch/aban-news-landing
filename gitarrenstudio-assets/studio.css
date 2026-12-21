@@ -734,3 +734,11 @@ body:has(dialog[open]){overflow:hidden}
 .teaching #mehr{display:none}
 @media (max-width:420px){#mehr>summary{min-height:36px;padding:0 9px;font-size:13px}}
 @media(max-width:367px){#unterricht>.teacherRow:first-child{grid-template-columns:1fr 1fr auto}}
+/* Kurs wie in Lern-Apps: «Als Nächstes» oben, Fortschritt je Stufe. */
+.weiter{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--green);color:#0d1410;text-align:left;font-weight:800}
+.weiter[hidden]{display:none}
+.weiterText{display:flex;flex-direction:column;gap:2px;min-width:0}
+.weiterText small{font-size:12px;font-weight:700;opacity:.75}
+.weiterText strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weiter svg{width:22px;height:22px;flex:none}
+.chapter.fertig>button em{background:#2f4a2a;color:var(--green)}

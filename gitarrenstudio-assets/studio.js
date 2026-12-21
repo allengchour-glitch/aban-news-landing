@@ -130,8 +130,19 @@
         const mark=reise?nr2(id+1):pro?nr2(id+1):perc?letter(id):data.done.includes(id)?icon('check'):id===nr?icon('wave'):nr2(id+1);
         return '<button data-lesson="'+id+'" aria-current="'+(id===nr)+'"><span class="id">'+mark+'</span><strong>'+tick+KURS[id].title+'</strong><small>'+(result>=0&&result<=100?result+' %':KURS[id].bpm+' BPM')+'</small></button>';
       }).join('');
-      return '<div class="chapter"><button data-level="'+i+'" aria-expanded="'+(i===section)+'"><span class="level">'+stage+'</span>'+name+'<em>'+ids.length+'</em>'+icon('down')+'</button><div class="group" '+(section===i?'':'hidden')+'>'+items+'</div></div>';
+      const fertig=ids.filter(id=>data.done.includes(id)).length;
+      return '<div class="chapter'+(fertig===ids.length?' fertig':'')+'"><button data-level="'+i+'" aria-expanded="'+(i===section)+'"><span class="level">'+stage+'</span>'+name+'<em>'+(fertig?fertig+' / ':'')+ids.length+'</em>'+icon('down')+'</button><div class="group" '+(section===i?'':'hidden')+'>'+items+'</div></div>';
     }).join('');
+    // Wie in Lern-Apps: die nächste offene Lektion oben vorschlagen.
+    const offen=id=>!data.done.includes(id);
+    const ab=KURS.findIndex((v,id)=>id>=nr&&offen(id));
+    const naechste=ab>=0?ab:KURS.findIndex((v,id)=>offen(id));
+    $('weiter').hidden=naechste<0;
+    if(naechste>=0){
+      $('weiter').querySelector('small').textContent=naechste===nr?'Weiter üben':'Als Nächstes';
+      $('weiterTitel').textContent=(reise||pro?nr2(naechste+1):perc?letter(naechste):nr2(naechste+1))+' · '+KURS[naechste].title;
+      $('weiter').dataset.lesson=naechste;
+    }
     const active=sidebar.querySelector('[aria-current=true]');
     if(active&&active.offsetHeight)active.parentElement.scrollTop=Math.max(0,active.offsetTop-active.parentElement.offsetTop-145);
   }
@@ -350,6 +361,7 @@
       sidebar.querySelector('[data-level="'+i+'"]').focus({preventScroll:true})}
   };
   sidebar.querySelector('.dismiss').onclick=()=>lib.close();
+  $('weiter').onclick=()=>select(Number($('weiter').dataset.lesson));
   $('lessons').onclick=showCourse;
   $('done').onclick=()=>{
     data.done=data.done.includes(nr)?data.done.filter(x=>x!==nr):data.done.concat(nr);
