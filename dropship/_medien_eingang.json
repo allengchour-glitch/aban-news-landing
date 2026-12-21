@@ -32,5 +32,15 @@
    "bereit_gemeldet_utc": null,
    "zeile": "AZURE: Schlüssel abgelehnt (401)"
   }
+ },
+ "drive": {
+  "zeit_utc": "2026-12-21T18:14:43Z",
+  "datei": "suche.json",
+  "neu": [],
+  "bekannt": 1,
+  "ignoriert": {
+   "alte Werbe-Tonspur (LuxeStyle_…_atmo.aac), kein Suno-Lied": 22
+  },
+  "unvollstaendig": false
  }
 }

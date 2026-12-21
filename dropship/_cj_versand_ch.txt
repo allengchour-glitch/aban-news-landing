@@ -3609,3 +3609,5 @@ gid://shopify/Product/16820497121671	nicht-versendbar	Automatisches Campingzelt 
 gid://shopify/Product/16817748574599	ok	Heissluftfritteuse mit 6 Liter Fassungsvermögen
 gid://shopify/Product/16820004979079	ok	Induktions-Feeder mit Doppelbecher für Hunde
 gid://shopify/Product/16819949437319	ok	Elektrische Nagelfräse mit 35'000 U/min
+gid://shopify/Product/16818670928263	ok	Holz-Kuchen-Set Strawberry für Kinder
+gid://shopify/Product/16820515275143	ok	Herren-Golfschuhe mit Drehverschluss
