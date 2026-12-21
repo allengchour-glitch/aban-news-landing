@@ -140,3 +140,56 @@ Prüfsumme passt, ergeben «unklar», nie 0.
   (rechtlich nicht bewertet, nur auf sein Wort).
 - Tests: `python3 tools/google_daten_stand.py --selbsttest` (172 Prüfungen, Befehle an einer Kopie an einem anderen Pfad) und `--mutation`
   (92 Schutzbedingungen einzeln ausgebaut, 92 von 92 erkannt).
+
+## 7. Nachbesserung 21.12. abends (Prüfer-Befunde 1–11)
+
+Der unabhängige Prüfer hat am 21.12. um 18:20–18:40 UTC elf Befunde gemeldet (1 mittel, 10 niedrig). Alle elf sind im Werkzeug
+`tools/google_daten_stand.py` und im Ablauf `dropship/google_daten_runde_prompt.txt` behoben. Jeder Befund hat Testfälle, die ohne die Behebung rot
+werden (Mutationsprobe unten). Die Zahlen in den Abschnitten 1–6 beschreiben den Stand vor der Nachbesserung.
+
+| Nr. | Befund | Behebung | Gemessen / Testfall |
+|---|---|---|---|
+| 1 | Vorläufige Crawl-Zustände frischer Importe zählten als lebende Ablehnung und lösten «neuer Ablehnungsgrund» aus | Eigene Zahl **Import-Wartezustand**: Codes mit «pending» oder «slow_crawl» an Produkten unter 72 h (Shopify `createdAt`) zählen nicht als Sperre und in keiner Klasse. Ab 72 h zählen sie voll. Anlagedatum unbekannt = alt. Die Späher-Regel «≥ 80 % der Produkte jünger als 48 h → Importer» rechnet das Werkzeug je Klasse (`jung48`) und schreibt «→ Importer prüfen: n von m Produkten < 48 h» in Alarm und Arbeitsliste | Sperrliste des Prüfers (18:26 UTC, 1'042 Zeilen, 508 Angebote) mit dem Shop von 22:35 UTC: **lebend 73 (de 37), Import-Wartezustand 348 (de 288)** statt 421 lebend. Der Bauer zählte um 18:02 UTC ebenfalls 73: die Kopfzahl springt nicht mehr mit dem Lesezeitpunkt. Dieselbe Liste in drei Tagen gerechnet: 421 lebend, 0 wartend |
+| 2 | Schutzbedingungen ohne Testfall (Prüfer-Probe 33 von 46) | Testfälle für Vortag unlesbar, Klickqualität (und, nicht oder), Mindest-Impressionen der Titelversionen, Status `/pages/`, Sprach-Zwilling it/en, Grenzen (genau 15, genau 150, genau 48 h, genau 30 Sitzungen), Ledger-Meldungen, fremde Version der Tagesdatei | Prüfer-Probe und eigene Probe: Zahlen unten |
+| 3 | GA4-Sitzungssumme über 2 % daneben lehnte den ganzen Tagesstand ab | Nur GA4 wird «unklar» (`{"fehlt": …, "zustand": "unklar"}`), Merchant und Suche werden eingetragen, `--eintragen` endet mit Exit 1. Sekunden und Warenkörbe bleiben exakt (Exit 2) | 3,0 % daneben → GA4 unklar, Rest steht; genau 2 % → keine Abweichung |
+| 4 | Bot-Erkennung erlosch bei anhaltender Welle still | Referenz sind nur Tage mit Urteil «ruhig» **und** mindestens 3 s je Sitzung, auch aus bis zu 21 früheren Tagesständen. Ein Tag ohne Urteil wird nie Referenz. Fehlt die Referenz, meldet die Ampel ⚠️ «Bot-Welle anhaltend: n T … ohne ruhige Referenz»; «Sekunden je Sitzung» bleibt dann leer | Simulation des Prüfers (ruhig bis 17.12., Welle ab 18.12., 25 Stände bis 14.01.2027): an jedem Tag 7 Bot-Tage oder «ohne Urteil», nie 0,1 s je Sitzung |
+| 5 | Markensuche «luxestyle» erzeugte einen Titel-Kandidaten | Marken- und Navigationsanfragen fallen weg (luxestyle, luxe style, luxe-style, luxestyle.ch, luxestyle ch, luxstyle, luxestil …), mit Wortgrenze: «deluxe style» bleibt eine normale Anfrage. Die Arbeitsliste nennt nur die Anzahl | 11 Schreibvarianten ja, 7 Gegenproben nein |
+| 6 | `status_seite()` gab Produktseiten ab 20.01.2027 frei, ohne Einfrier- und 90-T-Liste | Produktseiten aus der Suche sind erst «frei», wenn beide Listen lesbar sind und kein Eintrag mehr gilt. Sonst «nur Liste» (die Produkt-ID ist aus der Suche nicht bekannt) | Fälle: aktiver Eintrag, abgelaufener Eintrag, je eine fehlende Liste |
+| 7 | Kandidat `/collections/wanderschuhe-trekking` war «frei», obwohl die Schwester `herren-wanderschuhe` im Zufallsversuch steckt | «gesperrt bis <Datum>», wenn für dieselbe Anfrage eine Seite aus einem laufenden Versuch rankt (alle Seiten der Anfrage aus den Search-Console-Daten, auch unter 10 Impressionen) oder nach der Anfrage benannt ist. Versuche: Zufallsversuch 1207 (bis 28.12.), `koll_seo_1712.py` (bis 06.01.2027), neu auch Batch 10 (`kollektionstexte-batch10-0812/AUFTRAG.json`, bis 28.12.) | Echte Sperrlisten: «wanderschuhe herren» → gesperrt bis 2026-12-28; ab 29.12. wieder frei |
+| 8 | Harness-Form «Error: result (…) exceeds maximum allowed tokens. Output has been saved to PFAD» konnte als Konnektor-Fehler gelten | Ablauf, Schritt 0 und Fehlerfälle: beide Formen sind ein Erfolg mit Datei; ein Fehler ist nur eine Antwort ohne gespeicherte Datei | Der Selbsttest liest den Ablauf und verlangt den Wortlaut |
+| 9 | Merchant-Leistung und Angebote wurden ohne Quersumme abgeschrieben | Drei Gratis-Aufrufe mit `segments ["marketing_method"]` (7 T, Vorwoche, 28 T) → `leistung_summe`, `angebote_summe`. Klicks exakt, Impressionen ± max(2; 0,1 %); bei den Angeboten darf die Liste weniger Impressionen haben als die Summe. Abweichung oder fehlende Summe lehnt **nur Merchant** ab (Exit 1) | Echte Aufrufe 22:40 UTC: 7 T ORGANIC 3/993, ADS 83/7'585 (Tageszeilen 7'584); Vorwoche 20/715 und 97/9'268; 28 T ORGANIC 75/4'572 plus eine zweite ORGANIC-Zeile 0/0. Die Liste im Tagesstand hat 75 Klicks und 1'116 Impressionen: passt |
+| 10 | Wochenschritt Preise erlaubte `--scharf` nach Urteil der Sitzung | Aus der Routine nie `--scharf`. Nur Trockenlauf; die Senk-Kandidaten ohne Fortura stehen als §7 in der Arbeitsliste (aus `dropship/PREIS-BENCHMARK-1612.md`, höchstens 7 T alt), Fortura wird nur gezählt. Entscheiden und schreiben darf die Hauptsitzung | Stand 21.12.: Trockenlauf vom 16.12., Tabelle «Senken» leer |
+| 11 | Ein zweites Feed-Label hätte «Zeile doppelt» ergeben | Schlüssel = Sprache, Feed-Label, Angebot. Labels werden gezählt (`feed_labels`), ein neues Label ergibt den Hinweis «neues Feed-Label X». Kurzzeilen: erste Spalte «de~EUR_123» | Heute nur `CHF_99383214465` |
+
+**Was sich für Leser der Dateien ändert**
+
+- `dropship/_merchant_sperren_stand.json`: alle bisherigen Felder bleiben. Neu oben `feed_labels`, `warte_stunden`; je Angebot `feed_labels`, `erstellt`,
+  `wartezustand` (true = nur vorläufige Codes an einem jungen Produkt). `automation/merchant_sperren_klassen.py` (Ampel MERCHANT-SPERREN) zählt
+  wartende Angebote weiter als lebend, bis es `wartezustand` liest. Sein Selbsttest ist unverändert grün (15/15).
+- Tagesstand: `merchant.import_warten`, `import_warten_de`, `wartezustand`, `feed_labels`; `ga4.bot`; `gsc.anfrage_seiten`; je Klasse `jung48`.
+  Eine Quelle kann `{"fehlt": …, "zustand": "abgelehnt" | "unklar"}` sein. Das Ledger hat dieselben Spalten wie zuvor.
+- `abgelehnt_lebend` zählt ab dem nächsten Lauf ohne den Wartezustand. Der Vergleich «±n» mit dem 21.12. ist deshalb am ersten Tag nur bedingt lesbar.
+- Eine Sperren-Datei aus der alten Fassung wird abgelehnt («heute neu erzeugen»). Der Tagesstand vom 21.12. (alte Fassung) bleibt lesbar.
+- Gibt es ein zweites Feed-Label, zählt ein Angebot weiter einmal (über alle Labels). Getrennte Zahlen je Land sind noch nicht gebaut.
+
+**Tests (Stand der Nachbesserung)**
+
+- `python3 tools/google_daten_stand.py --selbsttest`: **329 Prüfungen** grün (vorher 184), Befehle weiter an einer Kopie an einem anderen Pfad.
+  Neu von Ende zu Ende an der Kopie: Exit 1 bei GA4 «unklar» und bei Merchant «abgelehnt», Dauerwelle mit Referenz aus dem früheren Tagesstand,
+  «Vortag unlesbar», fremde Version der Tagesdatei.
+- `--mutation` (von einer Kopie an einem anderen Pfad, 22:44–22:50 UTC): **233 von 233** Schutzbedingungen erkannt, keine Zeitüberschreitung
+  (vorher 92). Darin 104 neue zu den Befunden 1–11 und 43 aus der Probe des Prüfers. Die Probe läuft jetzt mit 4 Kopien gleichzeitig; eine
+  Zeitüberschreitung zählt nicht mehr als «erkannt». Teilprobe: `GOOGLE_DATEN_MUTATION_NUR=<Muster>`.
+- Probe des Prüfers (`eigene_mutanten.py`, vier Muster an den umgebauten Code angepasst): **46 von 46** (vorher 19, nach seinem Nachtrag 33).
+  Zwischenstand 44 von 46: «Titel-Kandidat ohne Entgangen-Grenze» und «Angebote Klicks > Impressionen» überlebten, beide haben jetzt Testfälle.
+- Gegenprobe Ablauf: Kopie des Werkzeugs mit dem ALTEN Ablauf daneben → Selbsttest rot (Befunde 8, 9, 10); mit dem neuen grün.
+- `python3 automation/merchant_sperren_klassen.py --selbsttest`: 15/15. `--zeile` mit dem echten Stand vom 21.12.: 0,1–0,4 s (Grenze im Aufseher 20 s),
+  Zeile unverändert. `--arbeitslisten` mit dem echten Stand: «wanderschuhe herren» gesperrt bis 2026-12-28, 3 Markenanfragen ausgelassen, 0 freie Titel-Kandidaten.
+
+**Grenzen**
+
+- «pending_processing_dropped_item» gilt nach dem Muster als vorläufig. Bleibt der Code über 72 h, zählt er als Sperre und fällt dann auf.
+- Die Importer-Regel schaut auf das Anlagedatum des Produkts, nicht auf den Importer selbst. Sie sagt nur, wo zuerst zu suchen ist.
+- Die Versuchs-Sperre erkennt Namensgleichheit über Wortstämme («wanderschuhe herren» = «herren-wanderschuhe»). Synonyme erkennt sie nur,
+  wenn die Versuchsseite für die Anfrage in den Search-Console-Daten steht.
+- Die Markenerkennung kennt nur den eigenen Namen. Navigationsanfragen ohne den Namen (zum Beispiel «kontakt» oder «versand») erkennt sie nicht.

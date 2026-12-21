@@ -118,10 +118,10 @@ Schlusszeilen 21.12. nach der Nachbesserung (§10), wörtlich:
 - `MUSIK: 38 Stücke (davon 1 Suno, 5 Mixkit, 15 eigene; dazu 14 KI-lizenziert, 3 CC BY), 3 gesperrt, 19 in der Rotation, 16 ruhen, alles belegt`
 - `MUSIK-INVENTAR-TEST: 46 von 46 Prüfungen grün` · `MUSIK-INVENTAR-MUTATION: 37 von 37 Mutanten rot (jede Regel wird vom Selbsttest gebraucht)`
 - `MUSIK-REICHT-TEST: 59 von 59 Prüfungen grün` (mit Render) · `MUSIK-REICHT-MUTATION: 39 von 39 Mutanten rot (jede Schutzbedingung wird vom Test gebraucht)`
-- `MUSIK-AUFNEHMEN-TEST: 63 von 63 Prüfungen grün` · @@AUFMUT@@
+- `MUSIK-AUFNEHMEN-TEST: 63 von 63 Prüfungen grün` · `MUSIK-AUFNEHMEN-MUTATION: 37 von 37 Mutanten rot (jede Schutzbedingung wird vom Selbsttest gebraucht)`
 - `MUSIK-REICHT-SELBSTTEST: 14 von 14 Prüfungen grün` · `SELBSTTEST musik_wahl: OK (15 Fälle)`
 - `MUSIK-ROTATION: ok — 10 Warengruppen × 2 Auswahlwege × 300 Ziehungen: jedes Pool-Stück kommt vor, gesperrte 0, nie zweimal hintereinander dasselbe`
-- Register `SELBSTTEST OK (480 Prüfungen)`
+- Register `SELBSTTEST OK (491 Prüfungen)` (Zahl wächst mit den Nachbarstufen)
 Stand vor der Nachbesserung: Inventar 26 Prüfungen / 20 Mutanten, Reicht-Test 33 / 26, Register 370.
 
 ## 8. Suno-Eingang (Verfahren für die Sitzung)
