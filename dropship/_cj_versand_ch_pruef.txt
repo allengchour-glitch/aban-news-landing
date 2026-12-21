@@ -24172,3 +24172,4 @@ korallfleece-badetuch-fur-damen-619300	2512180719321619500	16	10.77	ok	landeseit
 handtuch-set-aus-coral-fleece-mit-cartoon-moti-607800	2512180635491608000	16	10.52	ok	landeseite
 bambus-handtuch-616000	2512180626401616200	16	15.64	ok	landeseite
 retro-sportuhr-fur-herren-mit-kunstlederarmban-620900	2505030959221621100	7	6.17	ok	landeseite
+faltbare-kofferraum-aufbewahrungsbox-67ffb3	65F9623E-82B7-43A3-96A9-FB721065F270	16	7.43	ok	landeseite

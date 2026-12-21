@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T20:23Z",
+ "stand": "2026-12-21T16:23Z",
  "profil": "gid://shopify/DeliveryProfile/152621121927",
  "stufe": 3,
  "stufe_seit": "2026-11-27",
@@ -13,10 +13,10 @@
  "falsch_varianten": 0,
  "google_produkte_im_soll": 604,
  "ch_lager_aktiv": 1558,
- "zugeordnet": 1,
+ "zugeordnet": 0,
  "geloest": 0,
  "marke": {
-  "gesetzt": 1,
+  "gesetzt": 0,
   "entfernt": 0,
   "offen": 0
  }
