@@ -1,0 +1,15 @@
+#methods{scroll-margin-top:14px}
+#suno{scroll-margin-top:88px}
+#fileStatus,#songStorage{overflow-wrap:anywhere}
+#songStorage{margin:12px 0;padding:10px 12px;border:1px solid #3c5145;border-radius:14px;background:#1c2a23;color:var(--muted);font-size:13px}
+#songStorage strong,#savedName{display:block}
+#songStorage strong{color:var(--mint)}
+#songStorage button{padding:6px 10px;color:var(--light);font-size:13px}
+#songStorage #rememberSong{width:100%;color:var(--mint);background:#2b4134}
+#songStorage #forgetSong{color:#ffbdb9;background:transparent;text-decoration:underline;text-underline-offset:3px}
+#savedSong>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+#songStorageNote:not(:empty){margin-top:5px}
+@media(max-width:375px){#songStorage button{font-size:12px;padding-inline:7px}#methods button{padding-inline:2px}}
+#suno .songTitel{font-weight:800;margin-top:3px;color:var(--mint)}
+#keinNetz{padding:12px;background:#2e3732;border-radius:12px}
+#privacy .link{text-decoration:underline;text-underline-offset:3px}

@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="aban-nav" content="off">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="theme-color" content="#0c1110">
+<link rel="icon" href="gitarrenstudio-assets/studio-192.png">
 <meta name="robots" content="noindex">
 <meta name="description" content="Drei Kicks, eine Snare. Eine geführte Gitarrenstunde mit Daniel, Zeitlupe, Toncheck und deutschen Sprachbefehlen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Do You Get It ? ? ? · Gitarre zum Mitspielen</title>
 <link rel="stylesheet" href="gitarrenstudio-kurs/stunde.css?v=508dd3f1be">
+<link rel="stylesheet" href="gitarrenstudio-kurs/ablage.css?v=df1eba54fe">
 </head>
 <body>
 <main>
@@ -106,25 +109,39 @@
 </section>
 <section class="block" id="suno" hidden>
   <h2>Finde die Eins</h2>
+  <p class="songTitel">Do You Get It ? ? ? · VEGAN GELA</p>
   <p>Starte den Song im Suno-Player. Warte, bis der Bass deutlich ist.</p>
+  <p id="keinNetz" role="status" hidden>Du bist offline. Wähle oben „Mit Datei“ für deine gespeicherte Aufnahme.</p>
   <div id="external"><button id="load" class="wide">Original von Suno laden <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13 13 3 M4 3H13V12"/></svg></button></div>
-  <p id="privacy" class="small">Erst beim Laden verbindet sich der Player mit Suno. Falls er stumm bleibt, öffne den Link oben.</p>
+  <p id="privacy" class="small">Erst beim Laden verbindet sich der Player mit Suno. <a class="link" href="https://suno.com/song/b6657f1b-473f-483e-b66d-79bd6a6c0d75" target="_blank" rel="noreferrer">Song direkt bei Suno öffnen</a></p>
   <p>Tippe unter der Gitarre <b>ab der Eins</b> viermal im Puls. Tippe weiter, bis das Tempo passt. „Ton an“ legt deine Begleitung darüber.</p>
 
   <p id="tapInfo" class="small" role="status">Der Player läuft unabhängig. Bei einer Pause oder wenn der Beat verrutscht, setze neu an.</p>
 </section>
 <section class="block" id="file" hidden>
   <h2>Zwei Takte aus dem Song</h2>
-  <p>Wähle die Aufnahme von „Do You Get It ? ? ?“. Die Tonspur bleibt auf deinem Gerät.</p>
+  <p>Wähle deinen Suno-Export oder eine eigene Aufnahme bis 80 MB. Die Datei bleibt auf deinem Gerät.</p>
   <input type="file" hidden id="source" accept="audio/mpeg,audio/wav,audio/x-wav,.wav,.mp3">
   <button id="choose" class="wide">MP3 oder WAV wählen</button>
   <p class="small" id="fileStatus" role="status"></p>
+  <div id="songStorage" hidden>
+    <div id="savedSong" hidden>
+      <strong>In diesem Browser gespeichert</strong>
+      <bdi id="savedName"></bdi>
+      <div>
+        <button id="useSong">Kopie öffnen</button>
+        <button id="forgetSong">Kopie löschen</button>
+      </div>
+    </div>
+    <button id="rememberSong" hidden>Auf diesem Gerät merken</button>
+    <div id="songStorageNote" role="status"></div>
+  </div>
   <div id="adjustFile" hidden>
     <div class="between"><b>Start der Schleife</b><output id="readout"></output></div>
     <div id="wave"><canvas id="signal" width="1040" height="110"></canvas><div id="range"></div><input id="seek" type="range" min="0" max="100" step=".01" value="0" aria-label="Schleifenbeginn in Sekunden"></div>
     <div class="shift"><button data-shift="-1">−1 Takt</button><button data-sec="-.05">−50 ms</button><button data-sec=".05">+50 ms</button><button data-shift="1">+1 Takt</button></div>
     <div class="shift"><button id="backBeat">−1 Schlag</button><button id="align">Zum ersten Puls</button><button id="nextBeat">+1 Schlag</button></div>
-    <div class="between"><button id="clear">Entfernen</button><button class="main" id="startFile">Ab hier spielen</button></div>
+    <div class="between"><button id="clear">Schliessen</button><button class="main" id="startFile">Ab hier spielen</button></div>
     <div class="volume"><label for="level">Song</label><input id="level" type="range" min="0" max="100" value="65" aria-label="Songlautstärke"><button id="half" aria-pressed="false">Halbzeit</button></div>
     <p id="fileHint" class="small"></p>
   </div>
@@ -159,6 +176,7 @@
 <script defer src="gitarrenstudio-kurs/songhand.js?v=deb07eb3c9"></script>
 <script defer src="gitarrenstudio-kurs/ohr.js?v=3b863d5531"></script>
 <script defer src="gitarrenstudio-kurs/sprachbefehl.js?v=d8ff768e9a"></script>
-<script defer src="gitarrenstudio-kurs/stunde.js?v=5e7c39f655"></script>
+<script defer src="gitarrenstudio-kurs/ablage.js?v=f3efb936ac"></script>
+<script defer src="gitarrenstudio-kurs/stunde.js?v=8aa9bb4fda"></script>
 </body>
 </html>

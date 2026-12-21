@@ -202,7 +202,13 @@ function setTempo(v){
 }
 function method(which){
   if(which===mode)return;
+  if(mode==='file'&&!track)clearTrack();
   reset();mode=which;$('coachPanel').hidden=which!=='beat';$('lessonStart').hidden=which!=='beat';
+  const hash=which==='file'?'#datei':which==='suno'?'#suno':'';
+  if(hash!==location.hash){
+    try{history.replaceState(history.state,'',location.pathname+location.search+hash)}catch(_){}
+  }
+  if(which==='file')storage?.restore();
   $('player').hidden=$('general').hidden=which==='suno';
   $('sync').hidden=which!=='suno';
   accompany=false;press('accompany',false);text('accompany','Ton aus');
@@ -217,8 +223,17 @@ function method(which){
 }
 function unload(){
   const frame=$('external').querySelector('iframe');
-  if(frame)frame.remove();$('load').hidden=false;
+  if(frame)frame.remove();netz();
 }
+function netz(){
+  const offline=navigator.onLine===false;
+  $('load').disabled=offline;
+  $('load').hidden=offline||!!$('external').querySelector('iframe');
+  $('keinNetz').hidden=!offline;
+}
+window.addEventListener('online',netz);
+window.addEventListener('offline',netz);
+netz();
 $('load').onclick=()=>{
   reset();unload();
   const frame=document.createElement('iframe');
@@ -360,6 +375,7 @@ function setOffset(value,quick=false){
   $('range').style.width=(100*length()/track.duration)+'%';
   text('readout',clock(offset)+' – '+clock(offset+length()));
   text('fileHint',half?'Die Tonspur bleibt im Originaltempo. Ein Schlag der Hand dauert jetzt zwei Viertel.':'Tippe auf „Mit Song spielen“. Wenn die Eins nicht sitzt, verschiebe den Anfang. Verändere das Tempo nur, wenn der Puls abweicht.');
+  storage?.update();
   cancelAnimationFrame(pending);
   if(quick)pending=requestAnimationFrame(()=>{if(local())suggest()});else suggest();
 }
@@ -374,19 +390,29 @@ $('startFile').onclick=()=>{const start=session?.kind!=='loop';run('loop');if(st
 $('align').onclick=()=>{reset();if(estimate)bpm=estimate.bpm;info();setOffset(estimate?.offset??0)};
 $('half').onclick=()=>{reset();half=!half;info();setOffset(offset)};
 $('choose').onclick=()=>{reset();$('source').click()};
+const storage=window.SongAblage?.({open:openTrack,clear:clearTrack,position:()=>({offset,bpm,half})});
 function clearTrack(){
   reset();sourceVersion++;track=null;estimate=null;offset=0;half=false;
+  storage?.select(null);
   $('source').value='';$('tones').hidden=$('adjustFile').hidden=true;
   $('bars').replaceChildren();text('fileStatus','');text('choose','MP3 oder WAV wählen');info();
 }
 $('clear').onclick=clearTrack;
-$('source').onchange=async event=>{
-  const f=event.target.files[0];if(!f)return;
+$('source').onchange=event=>openTrack(event.target.files[0]);
+async function openTrack(f,point){
+  if(!f||mode!=='file')return;
   clearTrack();const id=sourceVersion;
-  if(f.size>80000000){text('fileStatus','Wähle eine MP3 oder WAV bis 80 MB.');return}
+  if(!/\.(mp3|wav)$/i.test(f.name)||!f.size||f.size>80000000){text('fileStatus','Wähle eine MP3 oder WAV bis 80 MB.');return}
   text('fileStatus','Ich suche den Puls im Song …');
   try{
-    const c=soundContext();const buf=await c.decodeAudioData(await f.arrayBuffer());
+    const data=await f.arrayBuffer();
+    if(id!==sourceVersion)return;
+    const header=new Uint8Array(data,0,12);
+    const code=String.fromCharCode(...header);
+    const wav=code.startsWith('RIFF')&&code.endsWith('WAVE');
+    const mp3=code.startsWith('ID3')||(header[0]===255&&(header[1]&230)===226);
+    if(!wav&&!mp3)throw Error();
+    const buf=await soundContext().decodeAudioData(data);
     if(id!==sourceVersion)return;
     if(buf.duration<2.4||!Number.isFinite(buf.duration)){text('fileStatus','Der Ausschnitt ist zu kurz. Wähle mindestens zwei volle Takte.');return}
     const result=SongPuls.analyse(buf);
@@ -397,11 +423,18 @@ $('source').onchange=async event=>{
     text('choose','Andere Datei wählen');
     text('fileStatus',f.name+' · '+(estimate?'Tempo geschätzt auf '+String(bpm).replace('.',',')+' BPM. Prüfe die Eins.':'Kein sicherer Puls. Stell das Tempo von Hand ein.'));
     $('tones').hidden=!local();$('adjustFile').hidden=false;
+    const previous=Number.isFinite(point?.bpm)&&point.bpm>=40&&point.bpm<=200&&
+      Number.isFinite(point?.offset)&&480/point.bpm<=track.duration+1e-6;
+    if(previous){
+      bpm=point.bpm;half=point.half===true;
+      text('fileStatus',f.name+' · Letzte Übungsstelle geladen.');
+    }
     info();drawWave();
-    offset=estimate?.offset??0;
+    offset=previous?point.offset:(estimate?.offset??0);
     if(local())setOffset(offset);
+    storage?.select(f);
   }catch(e){if(id===sourceVersion){clearTrack();text('fileStatus','Die Datei konnte nicht gelesen werden. Wähle eine abspielbare MP3 oder WAV.')}}
-};
+}
 for(let i=0;i<4;i++){
   const b=document.createElement('button');
   const n=document.createElement('b');n.textContent=i+1;b.append(n,labels[i]);b.className=i<3?'gold':'pink';
@@ -1216,4 +1249,13 @@ function createCoach(mic){
 
 try{scene=Songhand.create($('scene'),$('dots'));draw()}catch(e){noGraphics()}
 info();
+function openLink(){
+  const target=location.hash;
+  if(target==='#datei'||target==='#suno'){
+    method(target==='#datei'?'file':'suno');
+    if(matchMedia('(max-width:770px)').matches)$('methods').scrollIntoView({block:'start'});
+  }else if(!target||target==='#beat')method('beat');
+}
+window.addEventListener('hashchange',openLink);
+openLink();
 })();

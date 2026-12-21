@@ -168,6 +168,11 @@ else
   python3 -B tools/shop_selfcheck.py --vorschau
 fi
 
+# Die Offline-Liste enthält die endgültigen Fassungen der Kursdateien.
+if [ -f _site/gitarrenstudio.html ]; then
+  python3 -B tools/gitarre_offline.py _site
+fi
+
 echo "Dateien im Deploy: $(find _site -type f | wc -l)"
 echo "Dateien > 24 MiB (müssen 0 sein):"
 find _site -type f -size +24M -printf '%s  %p\n' | sed -E 's|_site/downloads/kits/.*|_site/downloads/kits/[geschützt]|' | sort -rn | head || true
