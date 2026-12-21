@@ -86,7 +86,7 @@
 /* Das Bild bestimmt die Höhe des 3D-Fensters. Der Renderer passt den Blickwinkel an. */
 .reise .teaching{--platz-unterricht:450px}
 .reise .teaching.solo{--platz-unterricht:560px}
-.reise .teaching #photo img{max-height:clamp(128px,calc(100svh - var(--platz-unterricht)),470px);object-fit:contain}
+.reise .teaching #photo .buehnenMass{max-height:clamp(128px,calc(100svh - var(--platz-unterricht)),470px);object-fit:contain}
 .reise .teaching #photo.hand{padding-bottom:54px}
 .reise .teaching #photo.hand #nah{height:calc(100% - 54px);object-fit:contain}
 .reise .teaching #photo.hand #camBtns{bottom:5px}

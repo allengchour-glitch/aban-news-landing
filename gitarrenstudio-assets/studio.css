@@ -24,7 +24,10 @@ nav .live,.badge{color:var(--green);background:#253325}
 .left{min-width:0}
 .box,.stage{overflow:hidden;background:var(--box);border:1px solid var(--line);border-radius:22px}
 #photo{position:relative;isolation:isolate;background:#2b251f}
-#photo img{display:block;max-width:100%;width:100%;height:auto}
+#photo .buehnenMass{width:100%;aspect-ratio:1672/941}
+#photo .buehnenMass,.buehnenMass + #ladeBuehne{pointer-events:none}
+#photo #ladeBuehne{position:absolute;inset:0 10% 10%;z-index:1;margin:0;display:grid;align-content:center;text-align:center;color:#efe9d7;font-size:14px}
+#photo #ladeBuehne[hidden],#photo #view[hidden]{display:none}
 #photo:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(5,10,9,.93),rgba(8,12,9,.3) 23%,transparent 48%)}
 #voice{position:absolute;z-index:1;right:20px;top:20px;border:1px solid #ffffff31;border-radius:30px;backdrop-filter:blur(12px);background:#080d0dba}
 #voice[aria-pressed=true]{background:var(--green);color:var(--ink)}
@@ -238,7 +241,7 @@ body:has(dialog[open]){overflow:hidden}
 #camBtns button{border-radius:30px;min-height:36px}
 #camBtns [aria-pressed=true]{background:var(--green);color:#111811}
 #photo.hand .spot,#photo.hand .intro{display:none}
-#photo.hand img{visibility:hidden}
+
 #photo.hand:after{background:linear-gradient(0deg,#080d0bb0,transparent 25%)}
 #nah{display:block;position:absolute;inset:0;width:100%;height:100%;outline:0;z-index:0}
 #extra{background:#263229;padding:14px 18px;border-radius:14px;line-height:1.65;margin-top:18px}
@@ -794,7 +797,7 @@ body:has(dialog[open]){overflow:hidden}
 /* UE5-Lehrer: Video über dem Foto, nur in der Foto-Ansicht. */
 .ue5Video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 #photo.ue5 .ue5Video{display:block}
-#photo.ue5>img{visibility:hidden}
+
 #photo.ue5 .spot{display:none}
 #photo.hand .ue5Video{display:none}
 /* Frag Daniel: nicht modal, unten rechts, Lehrer bleibt sichtbar */

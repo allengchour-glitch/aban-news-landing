@@ -1,0 +1,26 @@
+#privat {grid-column:1/-1;margin:12px 0 2px;padding:14px 16px 12px;background:#252723;border:1px solid #3b4036;border-radius:14px;min-width:0}
+#privatStand {color:#d1efa1;font-weight:800;font-size:14px}
+#privatRat {color:#faf7ee;font-size:16px;line-height:1.45;margin:6px 0}
+#privatMessung {display:block;color:#c4c7bc;margin:0 0 12px;font-size:13px}
+#privat .einzelAktionen {display:flex;flex-wrap:wrap;gap:7px}
+#privat .einzelAktionen button{background:#363a32;font-size:14px;min-height:44px;padding:7px 11px;border-radius:10px;flex:auto}
+#privat .einzelAktionen button:first-child {background:var(--green);color:#161811}
+#privat .einzelAktionen button:hover {filter:brightness(1.15)}
+main .stage.teaching #unterricht.privatAktiv>.teacherRow:first-child>:not(#einzel),
+main .stage.teaching #unterricht.privatAktiv :is(#prevPart,#nextPart),
+main .stage.teaching #unterricht.privatAktiv #griffAuf {display:none}
+main .stage.teaching #unterricht.privatAktiv #einzel {display:flex;flex:0 1 auto}
+#unterricht.privatAktiv #teachNav {display:flex;gap:10px}
+#unterricht.privatAktiv #teachNav button{flex:1}
+#unterricht.privatAktiv #chapterPos{font-variant-numeric:tabular-nums}
+@media(max-width:450px){
+ #privat{padding:12px}
+ #privat .einzelAktionen {display:grid;grid-template-columns:1fr 1fr}
+ #privat .einzelAktionen button {font-size:13px;padding-inline:7px}
+ #privat .einzelAktionen button:first-child {grid-column:1/-1}
+}
+/* Beim Vorspielen bleibt unter der Kamera Platz für den Antworttakt. */
+main .stage.teaching:has(#unterricht.privatAktiv) #photo:not(.grossBild) .buehnenMass{max-height:clamp(208px,calc(100svh - 425px),560px)}
+@media(max-width:680px){
+ main .stage.teaching:has(#unterricht.privatAktiv) #photo:not(.grossBild) .buehnenMass{max-height:clamp(176px,calc(100svh - 460px),400px)}
+}

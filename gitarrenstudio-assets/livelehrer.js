@@ -1,7 +1,7 @@
 /* Der Lehrer zeigt die Sollbewegung. Vom Mikrofon erhält er nur Zeitwerte. */
 window.Livelehrer=(()=>{
   'use strict';
-  const names={K:'Kick',N:'Snare',T:'Tap',g:'Ghost',X:'Snap',S:'Slap',E:'Em',A:'Am',D:'D','.' : '·'};
+  const names={K:'Kick',N:'Snare',T:'Tap',g:'Leiser Tap',X:'Snap',S:'Slap',E:'Em',A:'Am',D:'D','.' : '·'};
   function mount(root,{pattern,steps,tempo,signal,enabled,puls,pauseTake}){
     const card=document.createElement('section');
     card.className='liveCard';
@@ -66,6 +66,13 @@ window.Livelehrer=(()=>{
     expand.onclick=()=>bildmodus(!gross);
     const help=hint.textContent;
     const rows=[...root.querySelectorAll('.bc-bar')];
+    const cells=[...root.querySelectorAll('.bc-cell')];
+    // Nur in dieser Unterrichtsstunde. Verschiedene Tempi, Klickmuster und
+    // Bildhilfen werden nicht miteinander verglichen.
+    const verlauf=new Map();
+    function highlight(index){
+      cells.forEach((cell,i)=>cell.classList.toggle('liveZiel',i===index));
+    }
     function currentBar(i){
       const active=Math.min(rows.length-1,Math.floor(Math.max(i,0)/steps));
       rows.forEach((row,j)=>row.classList.toggle('liveOther',active!==j));
@@ -102,6 +109,7 @@ window.Livelehrer=(()=>{
       if(mode)Sound.stop();
       mode='';
       root.classList.remove('liveMeasuring','liveShowing');
+      for(const cell of cells)cell.classList.remove('livePause');
       Handbild.stop(false,ausgesprochen===true);
       clearPulse();
       signal(-10);
@@ -111,22 +119,24 @@ window.Livelehrer=(()=>{
       caption.textContent='Dein Lehrer';
       hint.textContent=help;
     }
-    function practice(button,part=pattern,offset=0,studie=false){
+    const slower=(factor=.75)=>Math.max(30,Math.round(tempo()*factor));
+    function practice(button,part=pattern,offset=0,studie=false,bpmOverride){
       if(mode==='mic'||closed)return;
       const stopping=mode==='demo';
       stop();
       if(stopping)return;
       pauseTake();
-      const id=serial, bpm=studie?Math.max(30,Math.round(tempo()*.75)):button===fast?tempo():Math.round(tempo()/2);
+      const id=serial, bpm=studie?bpmOverride||slower():button===fast?tempo():Math.round(tempo()/2);
       mode='demo';
       currentBar(offset);
       root.classList.add('liveShowing');
+      if(studie)cells.forEach((cell,i)=>cell.classList.toggle('livePause',part[i-offset]==='.'&&pattern[i]!=='.'));
       reps.disabled=fast.disabled=slow.disabled=true;
       if(button!==fast&&button!==slow){slow.disabled=false;slow.textContent='Stopp'}
       if(button!==fast&&button!==slow)temporary={node:button,text:button.textContent};
       button.disabled=false;button.textContent='Stopp';
       caption.textContent='Hör zu';
-      hint.textContent=bpm+' BPM · Der Lehrer beginnt.';
+      hint.textContent=bpm+' BPM · '+(studie?'Nur die hellen Felder. Erst ich, dann du.':'Der Lehrer beginnt.');
       root.scrollIntoView({block:'start',behavior:'instant'});
       Handbild.reset(part,bpm,steps);
       angle(focus);
@@ -138,7 +148,7 @@ window.Livelehrer=(()=>{
         if(id!==serial)return;
         preview=null;
         Handbild.stop(true);
-        Sound.start({pattern:part+'.'.repeat(part.length),bpm,steps,rounds,pulse:studie?'all':puls?.()||'all',metronome:studie||enabled(),countIn:!!window.Stundenstimme,
+        Sound.start({pattern:part+'.'.repeat(part.length),bpm,steps,rounds,pulse:studie?'all':puls?.()||'all',metronome:studie||enabled(),countIn:studie||!!window.Stundenstimme,
           onReady:clock=>{
             if(id!==serial)return;
             // Die zweite Runde ist stumm, die Hände zeigen weiterhin die Vorlage.
@@ -157,7 +167,8 @@ window.Livelehrer=(()=>{
             if(id!==serial)return;
             stop();
             caption.textContent='Deine Runde';
-            hint.textContent='Nochmal spielen oder das Timing prüfen.';
+            hint.textContent=studie?'Bereit für den ganzen Rhythmus? Mit „Noch einmal“ höre ich wieder zu.':'Nochmal spielen oder das Timing prüfen.';
+            if(studie)root.querySelector('.bc-buttons').scrollIntoView({block:'nearest',behavior:'instant'});
           }
         }).catch(fail);
       }
@@ -191,31 +202,118 @@ window.Livelehrer=(()=>{
       if(start&&index%steps<steps/4)practice(btn,pattern,0,true);
       else practice(btn,pattern.slice(start,start+steps),start,true);
     }
-    function feedback({stats,extra,hits,result,faster,pc,klang}){
-      review=!hits?200:extra?199:stats.miss?198:stats.early>stats.late?196:
-        stats.late>stats.early?197:stats.early?201:faster?202:195;
-      if(pc)review=Unterricht.clip(pc.id)?pc.id:null;
+    function stelle(index,locations){
+      return locations[index].replace(/^T(\d+) · /,'Takt $1 · ').replace('&','und');
+    }
+    // Eine Zählzeit Vorlauf, die Zielstelle und die nächste Landung. Der
+    // Taktanfang bleibt unverändert. Über die Taktgrenze laufen beide Takte.
+    function werkstatt(button,index,bpm){
+      const viertel=steps/4, ab=Math.floor(index/viertel)*viertel;
+      const start=Math.max(0,ab-viertel),ende=Math.min(pattern.length,ab+2*viertel);
+      const offset=Math.floor(start/steps)*steps;
+      const bis=Math.ceil(ende/steps)*steps;
+      const teil=Array.from(pattern.slice(offset,bis),(x,j)=>j+offset<start||j+offset>=ende?'.':x).join('');
+      if(!/[^.]/.test(teil))return probe(button,index);
+      practice(button,teil,offset,true,bpm);
+    }
+    function feedback({stats,extra,hits,result,faster,pc,klang,reliable=true,locations,extraTimes,step,ohne,echo}){
       const box=root.querySelector('.bc-feedback');
-      const trouble=result.filter(x=>x.kind!=='ok')
-        .sort((a,b)=>(b.delta===null?1:Math.abs(b.delta))-(a.delta===null?1:Math.abs(a.delta)))[0];
-      if(!pc&&trouble&&pattern.length>steps&&hits){
-        const i=Math.floor(trouble.index/steps);
-        const b=document.createElement('button');
-        b.type='button';b.textContent='Takt '+(i+1)+' langsam mit Lehrer';
-        b.onclick=()=>practice(b,pattern.slice(i*steps,(i+1)*steps),i*steps);
-        box.append(b);
+      function add(parent,tag,text,cls){
+        const node=document.createElement(tag);
+        if(cls)node.className=cls;
+        node.textContent=text;
+        parent.append(node);
+        return node;
+      }
+      let index=null;
+      if(pc)review=Unterricht.clip(pc.id)?pc.id:null;
+      else if(!reliable){
+        review=echo?null:!hits?200:extra>1?199:null;
+        const message=add(box,'section','','liveCoach');
+        add(message,'small','Ohne Wertung');
+        add(message,'strong',echo?'Schon beim Einzählen höre ich den Puls.':!hits?'Ich höre noch keinen Anschlag.':'Die Schläge lassen sich noch nicht sicher zuordnen.');
+        add(message,'p',echo?'Vielleicht höre ich den Klick mit. Probiere es mit Kopfhörern und beginne erst nach der Vier.':!hits?'Lege das Mikrofon etwa 30 cm vor die Gitarre und klopfe einmal zur Probe.':
+          extra>1?'Schalte den Klick aus oder setze Kopfhörer auf. Probiere es dann noch einmal.':
+          'Zähle bis vier und klopfe danach jedes farbige Feld mit demselben Finger.');
+      }else{
+        const key=[tempo(),enabled()?puls?.()||'all':'off',!!ohne].join('/');
+        const history=verlauf.get(key)||[],prev=history.at(-1);
+        const falsch=result.filter(x=>x.kind!=='ok');
+        const passend=result.filter(x=>x.delta!==null);
+        // Die Richtung muss übereinstimmen, bevor von einem Muster die Rede ist.
+        const wieder=x=>history.filter(r=>r.kinds[x.index]===x.kind).length;
+        const gewicht=x=>wieder(x)*2+(x.delta===null?1:Math.abs(x.delta));
+        const ziel=falsch.sort((a,b)=>gewicht(b)-gewicht(a))[0];
+        const fix=passend.length>=3&&passend.length===result.length&&!extra&&
+          (stats.late===result.length||stats.early===result.length)&&
+          Math.max(...passend.map(x=>x.delta))-Math.min(...passend.map(x=>x.delta))<.048;
+        const extraIndex=extra?Math.max(0,Math.min(pattern.length-1,Math.round(extraTimes[0]/step))):null;
+        const message=add(box,'section','','liveCoach');
+        const score=stats.ok+'/'+result.length;
+        const fortschritt=prev?'Vorher '+prev.score+' · Jetzt '+score+' im Takt':score+' im Takt';
+        const besser=prev?.index!=null&&result.some(x=>x.index===prev.index&&x.kind==='ok');
+        add(message,'small',fortschritt+' · '+tempo()+' BPM');
+        let titel,tipp,rate=.75;
+        if(fix){
+          const ms=Math.round(passend.reduce((sum,x)=>sum+Math.abs(x.delta),0)*1000/passend.length);
+          titel='Alle Schläge etwa '+ms+' ms '+(stats.late?'spät':'früh');
+          tipp='Das kann auch am Gerät liegen. Spiele dieselbe Runde einmal ohne Bluetooth und vergleiche die Zeitwerte.';
+          review=null;
+        }else if(extra&&(!ziel||ziel.kind==='miss')){
+          const frei=pattern[extraIndex]==='.';
+          titel='Zusätzlicher Impuls nahe '+stelle(extraIndex,locations);
+          tipp=frei?'Zähle diese Pause laut mit und lass die Hand darüber schweben.':'Spiele mit Kopfhörern und lass nach jedem Anschlag kurz Platz.';
+          index=extraIndex;review=199;
+        }else if(ziel){
+          index=ziel.index;
+          const ort=stelle(index,locations), name=names[pattern[index]]||'Anschlag';
+          const zeit=ziel.kind==='miss'?'kein Treffer':Math.round(Math.abs(ziel.delta)*1000)+' ms '+(ziel.kind==='early'?'früh':'spät');
+          const anzahl=wieder(ziel);
+          const muster=anzahl?'In '+(anzahl+1)+' von '+(history.length+1)+' Runden '+(ziel.kind==='miss'?'ohne Treffer':ziel.kind==='early'?'früh':'spät')+'. ':'';
+          titel=ort+' · '+name+' · '+zeit;
+          const zahl=['eins','zwei','drei','vier'][Math.floor((index%steps)*4/steps)];
+          const teile=steps===8?['und']:steps===12?['tri','o']:['e','und','a'];
+          const silbe=[zahl,...teile][index%(steps/4)];
+          const zaehlen='„'+[zahl,...teile].join(' ')+'“';
+          const zielwort='„'+silbe+'“';
+          const ansatz={
+            K:'Halte den Handballen dicht am Holz',T:'Nimm die Kuppen nah ans Schlagbrett',
+            N:'Bereite beide Fingerkuppen gemeinsam vor',g:'Bleib ganz nah am Schlagbrett',
+            X:'Leg die Fingerkuppe vorher an die Saite',S:'Halte den Daumen dicht an der Basssaite'
+          }[pattern[index]]||'Bereite den Griff schon beim vorherigen Schlag vor';
+          tipp=muster+(ziel.kind==='miss'?'Sprich '+zaehlen+' und klopfe einmal auf '+zielwort+'.':
+            ziel.kind==='early'?'Zähle '+zaehlen+'. Lass die Hand bis '+zielwort+' schweben.':
+            ansatz+' und lande genau auf '+zielwort+'.');
+          if(anzahl)rate=.6;
+          review=ziel.kind==='miss'?198:!anzahl&&stats[ziel.kind]===1?201:ziel.kind==='early'?196:197;
+        }else{
+          titel=besser?stelle(prev.index,locations)+' sitzt jetzt.':'Alle Schläge im Zeitfenster.';
+          tipp='Wiederhole den Rhythmus mit demselben Tempo und zähle diesmal nur im Kopf.';
+          review=faster?202:195;
+        }
+        add(message,'strong',titel);
+        if(besser&&ziel)add(message,'span',stelle(prev.index,locations)+' ist jetzt im Takt.','liveFortschritt');
+        add(message,'p',tipp);
+        highlight(index);
+        if(index!==null){
+          const bpm=slower(rate);
+          const b=add(message,'button','Diese Stelle üben · '+bpm+' BPM','liveUeben');
+          b.type='button';b.onclick=()=>werkstatt(b,index,bpm);
+        }
+        history.push({score,index,kinds:Object.fromEntries(result.map(x=>[x.index,x.kind]))});
+        verlauf.set(key,history.slice(-3));
       }
       if(review&&Unterricht.clip(review)){
-        const replay=document.createElement('button');
-        replay.type='button';replay.textContent='Tipp anhören';
+        const replay=add(box,'button','Tipp anhören','liveTipp');
+        replay.type='button';
         replay.onclick=()=>{speaking=true;sound.setAttribute('aria-pressed','true');tip(review)};
-        box.append(replay);
       }
       if(review)tip(review);
-      if(hits)Handbild.rueckblick?.({treffer:stats.ok,gesamt:result.length,extra,klang});
+      if(reliable)Handbild.rueckblick?.({treffer:stats.ok,gesamt:result.length,extra,klang});
+      return {index};
     }
     function prepare(){
-      stop();review=null;mode='mic';
+      stop();highlight(null);review=null;mode='mic';
       currentBar(0);
       root.classList.add('liveMeasuring');
       caption.textContent='Mikrofon';

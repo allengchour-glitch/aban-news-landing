@@ -54,13 +54,13 @@ window.Handbild=(()=>{
   function halt(){cancelAnimationFrame(raf);raf=0;clearTimeout(idle);idle=0}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function refresh(){
-    photo.classList.toggle('hand',view!=='bild');
+    photo.classList.add('hand');
     canvas.hidden=view==='bild';
     if(canvas.hidden){anzeige?.aus();anzeige?.kamera?.(false);}
     $('camBtns').hidden=canvas.hidden;
-    $('nowPlaying').hidden=canvas.hidden;
-    perspective.lastElementChild.textContent=canvas.hidden?'3D-Lehrer':'Übersicht';
-    perspective.setAttribute('aria-pressed',String(!canvas.hidden));
+    $('nowPlaying').hidden=false;
+    $('ladeBuehne').hidden=!canvas.hidden;
+    perspective.hidden=!canvas.hidden;
     for (const btn of document.querySelectorAll('[data-cam]')) btn.setAttribute('aria-pressed',String(btn.dataset.cam===view));
   }
   function disable(){
@@ -69,17 +69,18 @@ window.Handbild=(()=>{
     view='bild';refresh();forced=true;
     $('magnify').disabled=true;
     if(detail)detail.failed();
+    $('ladeBuehne').textContent='3D ist gerade nicht verfügbar. Ton und Tabs funktionieren weiter.';
     $('status').textContent='3D fehlt · Ton & Tabs aktiv';
   }
   function show(next,byUser=false,defer=false){
     if(byUser&&!detail){forced=next==='bild';manual=true}
-    if(next!=='bild'&&(!window.Links||!window.Nah||!window.Rechts)){
+    if(!window.Links||!window.Nah||!window.Rechts){
+      if(document.readyState!=='loading')disable();
       if(byUser)$('status').textContent='3D lädt noch …';
       return;
     }
-    view=next;
+    view=next==='bild'?'lehrer':next;
     refresh();
-    if(next==='bild'){halt();return}
     try{
       if(!scene)scene=Nah.create(canvas);
       $('magnify').disabled=false;
@@ -610,13 +611,18 @@ window.Handbild=(()=>{
     detail=null;
     show(forced?'bild':prior);
   }
-  function closeView(){antwort=ausgang=speech=line=null;forced=manual=false;show('bild')}
-  perspective.onclick=()=>show(view==='bild'?'lehrer':'bild',true);
+  function closeView(){
+    antwort=ausgang=speech=line=null;
+    forced=manual=false;
+    if(window.Nah)show('lehrer',false,true);
+  }
+  perspective.onclick=()=>{manual=forced=false;show('lehrer')};
+  canvas.addEventListener('webglcontextrestored',()=>{if(!scene)perspective.click()});
   for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>show(b.dataset.cam,true);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();disable()});
   window.addEventListener('resize',()=>{if(view!=='bild'&&!line)paint()});
   function prepare(talk=false,close=false,followingVoice=false,defer=false){
-    if(!manual&&!forced&&window.Nah&&(talk||view==='bild'||(followingVoice&&close))){
+    if(!manual&&!forced&&(talk||view==='bild'||(followingVoice&&close))){
       show(close?'rechts':'lehrer',false,defer);
     }
     return view!=='bild'&&!reduce.matches;

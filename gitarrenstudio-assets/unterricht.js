@@ -175,7 +175,7 @@ window.Unterricht=(()=>{
     box.hidden=true;
     stage.classList.remove('teaching');
     $('teach').setAttribute('aria-pressed','false');
-    $('teach').lastElementChild.textContent=index?'Weiter ab Teil '+(index+1):'Unterricht starten';
+    $('teach').lastElementChild.textContent=index?'Weiter ab Teil '+(index+1):'Vorführung';
   }
   function grid(sequence,steps){
     const bars=[],fields=[];
@@ -208,7 +208,7 @@ window.Unterricht=(()=>{
     const error=()=>{if(valid())fail()};
     const phase=$('phase');
     $('prevPart').disabled=index===0;$('nextPart').disabled=index===parts.length-1;
-    $('chapterPos').textContent=config.band?(index+1)+'/4 · '+bpm+' BPM':'Teil '+(index+1)+' / '+parts.length;
+    $('chapterPos').textContent=config.einzeln?bpm+' BPM':config.band?(index+1)+'/4 · '+bpm+' BPM':'Teil '+(index+1)+' / '+parts.length;
     $('teachTrack').firstElementChild.style.width=100*(index+1)/parts.length+'%';
     const label=(config.pro||config.reise)?(row.pattern.length>config.steps?'Beide Takte':row.pattern===config.second?'Takt 2':'Takt 1'):'';
     phase.textContent=row.title||'Erklärung';
@@ -281,6 +281,7 @@ window.Unterricht=(()=>{
       }).catch(error);
     }
     Handbild.prepare(true,false,false,true);
+    if(row.stumm){showBeat();return}
     Sound.voice(row.clip,showBeat,(voice,start,dauer)=>{
       if(valid()){Handbild.speak(voice,start,dauer);captions(voice,start,valid)}
     }).catch(error);
