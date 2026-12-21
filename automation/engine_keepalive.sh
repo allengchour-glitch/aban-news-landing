@@ -738,9 +738,11 @@ TAGE=14 timeout 60 python3 "$REPO_AUTO/kaufwille_zeile.py" 2>/dev/null || echo "
 # Diese Zeile rechnet PUNKTE je Skript und warnt, wenn ≥ 10 % an Verbraucher ohne Ergebnis gehen (cj_perpetual/cj_trending_import).
 ( cd "$K_REPO" && python3 automation/cj_punkte_anteil.py 2>/dev/null )
 # 21.12.2026 CJ-RESERVE (Betreiber «cj produkten lager sync?», Regel data/cj_punkte_regel.json, Bericht dropship/CJ-LAGER-RESERVE-2112.md): Rest-Punkte
-# aus der Gratis-Sonde, Schwellen (Import > 12'000, Pflicht > 500, Bestellung immer), was die Reserve heute gebremst hat bzw. im Schattenlauf
-# («aktiv»: false) gebremst HÄTTE, #1019-Stufe A, Import-Kern gestern. ⚠️ bei Sonde > 10 min blind, Stufe A bis 18:00 UTC nicht fertig, Import-Kern
-# 2 Tage < 20 % der Basis, Fehlern im Takt-Haken (cj_takt.py/.mjs), unlesbarer Regel. Nur lesen, kein Netz.
+# aus der Gratis-Sonde, Schwellen (Import > 12'000, ab 23 UTC > 2'500; Pflicht > 500; Bestellung immer), was die Reserve heute gebremst hat bzw. im
+# Schattenlauf («aktiv»: false) gebremst HÄTTE, #1019-Stufe A, Import-Kern gestern, Langläufer mit altem Takt im Speicher (Schatten: Hinweis). ⚠️ bei
+# Sonde > 10 min blind, Stufe A bis 18:00 UTC nicht fertig, Import-Kern 2 Tage < 20 % der Basis, Fehlern im Takt-Haken (cj_takt.py/.mjs), Langläufern
+# mit altem Takt bei scharfer Regel, unlesbarer Regel («Regel unlesbar») oder einem Fehler nur in dieser Zeile («Ampel-Fehler»). Nur lesen, kein Netz.
+# Vor «aktiv»: true: python3 automation/cj_punkte_reserve.py --scharf-pruefen (Exit 0 = technisch bereit).
 timeout 20 python3 "$REPO_AUTO/cj_punkte_reserve.py" --zeile 2>/dev/null || echo "CJ-RESERVE: unklar (Zeile nicht lesbar)"
 for f in "$K_REPO"/dropship/_cj_takt_*.json; do
   [ -f "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('CJ-TAKT', d['host'], d['stunde'][5:16], '·', d['summe'], 'Aufrufe/h ·', ', '.join(f'{k} {v}' for k,v in list(d['skripte'].items())[:4]))" "$f" 2>/dev/null

@@ -142,6 +142,8 @@ def _vorrang_warten():
         return
     if any(name.startswith(v) for v in IMMER_FREI):
         return
+    if _reserve_vorrang_frei(name):  # MUT vorrang_pflicht
+        return
     _global_bremse()
     ende = time.time() + VORRANG_MAX_S
     while time.time() < ende:
@@ -159,8 +161,13 @@ def _vorrang_warten():
 # Reserve (12'000); solange «aktiv»: false in der Regeldatei steht, wird nur GEZÄHLT (Schattenlauf). Jeder Fehler dort (auch eine fehlende
 # oder unlesbare Datei) verhindert NIE einen CJ-Aufruf: der Takt läuft dann wie vor dem 21.12., eine Zeile geht nach /tmp/cj_reserve_fehler.log
 # (höchstens eine je Minute und Prozess; Ampel «CJ-RESERVE: ⚠️»). Dieselbe Stelle steht in cj_takt.mjs.
+# Nachtrag 21.12. abends (Prüfer-Befund): takt() fragt ERST die Reserve, DANN den alten Vorrang — sonst setzte ein Vorrang-Skript (Import-Klasse)
+# /tmp/cj_vorrang bzw. eine Bremsuhr und wartete danach in der Reserve, während die Lagerprüfungen ausserhalb IMMER_FREI bis zu 90 min hinter
+# ihm standen. Bei SCHARFER Regel überspringen Bestellung und Pflicht den alten Vorrang samt Global-Bremse (_reserve_vorrang_frei), im Schatten nicht.
 _RESERVE = []
 _RESERVE_FEHLER = [0.0]
+NACH_VORRANG_S = 5.0     # hielt der alte Vorrang (Warteschleife, Global-Bremse) länger auf, ist der Reserve-Entscheid alt → noch einmal fragen
+RESERVE_NEU_FRAGEN = ("ueber", "unbekannt-pflicht", "freigegeben")   # nur nach einem «frei»: ein Schatten-Aufruf ist schon gezählt, Bestellung/«aus» fragen nie
 
 
 def _reserve_modul():
@@ -183,10 +190,11 @@ def _reserve_modul():
 
 
 def _reserve_warten():
+    """→ Grund aus cj_punkte_reserve.warten() («ueber», «bestellung», «schatten-reserve», …) oder None (Modul fehlt oder wirft)."""
     try:
         mod = _reserve_modul()
         if mod is not None:
-            mod.warten(_skript())
+            return mod.warten(_skript())
     except Exception as _e:  # MUT haken_try
         if time.time() - _RESERVE_FEHLER[0] >= 60:
             _RESERVE_FEHLER[0] = time.time()
@@ -195,12 +203,29 @@ def _reserve_warten():
                     f.write(f"{int(time.time())}\t{_skript()}\t{os.getpid()}\t{type(_e).__name__}: {' '.join(str(_e).split())[:160]}\n")
             except Exception:
                 pass
+    return None
+
+
+def _reserve_vorrang_frei(name):
+    """True = dieses Skript überspringt den alten Vorrang samt Global-Bremse (nur bei SCHARFER Reserve, nur Bestellung/Pflicht; Regel in
+    cj_punkte_reserve.vorrang_frei). Schatten, «aus», fehlendes oder kaputtes Modul, unlesbare Regel → False: Takt wie vor dem 21.12."""
+    try:
+        mod = _reserve_modul()
+        return bool(mod is not None and mod.vorrang_frei(name))
+    except Exception:  # MUT vorrang_try
+        return False
 
 
 def takt(abstand=None):
-    """Reserviert den naechsten freien Startpunkt und blockiert bis dahin (Start-zu-Start ABSTAND)."""
+    """Reserviert den naechsten freien Startpunkt und blockiert bis dahin (Start-zu-Start ABSTAND). Reihenfolge (21.12.): erst die Reserve,
+    dann der alte Vorrang samt Global-Bremse — wer in der Reserve wartet, setzt keine Vorrang-Datei und keine Bremsuhr. Hat der alte Vorrang
+    danach länger als NACH_VORRANG_S aufgehalten (bis zu 90 min), ist der Entscheid alt: die Reserve wird noch einmal gefragt (ohne zweite
+    Vorrang-Runde), damit kein Import-Aufruf mit einem Stand von vorhin durchgeht."""
+    grund = _reserve_warten()  # MUT haken_ruf
+    t0 = time.monotonic()
     _vorrang_warten()
-    _reserve_warten()  # MUT haken_ruf
+    if time.monotonic() - t0 >= NACH_VORRANG_S and grund in RESERVE_NEU_FRAGEN:  # MUT nach_vorrang
+        _reserve_warten()
     abstand = ABSTAND if abstand is None else abstand
     _sperren()
     try:

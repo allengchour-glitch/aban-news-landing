@@ -12,13 +12,17 @@ der Strafschlaf der Runner greift erst NACH «Insufficient API points».
 REGEL (data/cj_punkte_regel.json — EINE Datei, gelesen von dieser Datei und von cj_punkte_reserve.mjs):
   bestellung  zieht immer (keine Sonde, kein Warten)
   pflicht     zieht, solange Rest > boden_pflicht (500); bei unbekanntem Stand zieht sie trotzdem
-  import      zieht, solange Rest > reserve_import (12'000); ab import_rampe_ab_uhr_utc (23 UTC) genügt Rest > boden_pflicht;
-              bei unbekanntem Stand WARTET der Import (fail-safe für Bestellungen)
+  import      zieht, solange Rest > reserve_import (12'000); ab import_rampe_ab_uhr_utc (23 UTC) genügt Rest > boden_import_rampe
+              (2'500 — eigener Boden über dem Bestell-Boden, Prüfer 21.12.), dafür gilt ein Stand dort nur stand_gueltig_rampe_s
+              (120 s statt 300 s); bei unbekanntem Stand WARTET der Import (fail-safe)
   Ein Skriptname in keiner Liste gilt als pflicht, nie als import. CJ_KLASSE=bestellung|pflicht|import überschreibt.
-EINGEBAUT an EINER Stelle: cj_takt.py takt() und cj_takt.mjs takt() rufen warten(<Skriptname>) nach der Vorrang-Wartezeit,
-umschlossen von try/except — ein Fehler HIER verhindert nie einen CJ-Aufruf (der Takt läuft dann wie vor dem 21.12., Zeile in
-/tmp/cj_reserve_fehler.log, Ampel ⚠️). Eine unlesbare Regeldatei zählt als solcher Fehler.
-SCHALTER in der Regeldatei: «aktiv»: false = SCHATTENLAUF (Sonde misst, Ampel zählt «hätte gewartet», gebremst wird nichts);
+EINGEBAUT an EINER Stelle: cj_takt.py takt() und cj_takt.mjs takt() rufen warten(<Skriptname>) VOR der alten Vorrang-Wartezeit
+(Prüfer 21.12.: wer in der Reserve wartet, setzt weder /tmp/cj_vorrang noch eine Anteil- oder Bremsuhr), umschlossen von
+try/except — ein Fehler HIER verhindert nie einen CJ-Aufruf (der Takt läuft dann wie vor dem 21.12., Zeile in
+/tmp/cj_reserve_fehler.log, Ampel ⚠️). Eine unlesbare Regeldatei zählt als solcher Fehler. Bei SCHARFER Regel überspringen
+Bestellung und Pflicht den alten Vorrang samt Global-Bremse (vorrang_frei(); die Vorrang-Skripte sind Import-Klasse).
+SCHALTER in der Regeldatei: «aktiv»: false = SCHATTENLAUF (Sonde misst, Ampel zählt «hätte gewartet», gebremst wird nichts — nur
+die Sonde selbst, ≤ 1/min, belegt einen Takt-Platz und hält den Prozess auf, der sie auslöst; Bestellungen lösen nie eine aus);
 true = Import/Pflicht warten unter ihrer Schwelle (je warte_takt_s neu geprüft — auch die Regeldatei, ein Zurückschalten gibt
 wartende Prozesse sofort frei —, eine Zeile alle warte_meldung_s auf stderr). «aus»: true = Reserve ganz aus (keine Sonde).
 STAND: pointsInfo.remaining aus der Gratis-Sonde product/productComments (0 Punkte, Lehre 28.08.), höchstens EINE Sonde je
@@ -31,6 +35,11 @@ der Umgebung (dort kann ein Zusatzkonto-Token stehen); der Token geht über eine
 
   python3 automation/cj_punkte_reserve.py --zeile          Ampelzeile «CJ-RESERVE: …» (Aufseher; nur lesen, kein Netz)
   python3 automation/cj_punkte_reserve.py --sonde          eine Sonde, falls fällig (sonst nur den Stand zeigen); 0 Punkte
+  python3 automation/cj_punkte_reserve.py --scharf-pruefen Vorbedingungen fürs Scharfschalten (Exit 0 = BEREIT): kein Langläufer mit
+                                                           altem Takt im Speicher, /tmp-Spiegel aktuell, Sonde nicht blind, 0 Haken-Fehler
+  python3 automation/cj_punkte_reserve.py --scharf-schalten  setzt «aktiv»: true + «aktiv_seit» in der Regeldatei — NUR wenn --scharf-pruefen
+                                                           BEREIT sagt (sonst Exit 1, nichts geändert); atomar, das Format der Datei bleibt
+  python3 automation/cj_punkte_reserve.py --schatten-schalten  zurück auf «aktiv»: false (immer erlaubt; wartende Prozesse sind in ≤ 30 s frei)
   python3 automation/cj_punkte_reserve.py --klasse NAME    Klasse und Entscheidung JETZT für einen Skriptnamen (nur lesen)
   python3 automation/cj_punkte_reserve.py --tage 8         Tagesbericht für die Nachmessung (Sonden, Rest am Boden, Takt je Klasse,
                                                            «hätte gewartet», Wartezeit, #1019-Pausen, Haken-Fehler; nur lesen)
@@ -59,8 +68,10 @@ STAND = "cj_punkte_stand.json"
 VERSUCH = "cj_punkte_sonde_versuch.json"
 SONDE_SPERRE = "cj_punkte_sonde.lockdir"
 FEHLER_LOG = "cj_reserve_fehler.log"   # schreibt der Haken in cj_takt.py / cj_takt.mjs
-ZAHLEN = ("reserve_import", "boden_pflicht", "import_rampe_ab_uhr_utc", "stand_frisch_s", "stand_gueltig_s",
-          "warte_takt_s", "warte_meldung_s")
+ZAHLEN = ("reserve_import", "boden_pflicht", "boden_import_rampe", "import_rampe_ab_uhr_utc", "stand_frisch_s", "stand_gueltig_s",
+          "stand_gueltig_rampe_s", "warte_takt_s", "warte_meldung_s")
+MINDEST = {"stand_frisch_s": 30, "warte_takt_s": 1}   # Prüfer 21.12.: 0 hiesse Sonde bei jedem Takt-Aufruf bzw. Warteschleife ohne Pause
+INTERPRETER = ("python3", "python", "node")          # Langläufer-Suche: nur diese Programme tragen ein CJ-Skript in argv
 HIER = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -129,6 +140,13 @@ def regel_pruefen(r):
         raise ValueError("Regel: import_rampe_ab_uhr_utc ausserhalb 0–24")
     if r["boden_pflicht"] > r["reserve_import"]:
         raise ValueError("Regel: boden_pflicht über reserve_import")
+    if not r["boden_pflicht"] <= r["boden_import_rampe"] <= r["reserve_import"]:  # MUT regel_rampe_boden
+        raise ValueError("Regel: boden_import_rampe ausserhalb boden_pflicht … reserve_import")
+    for k, mindest in MINDEST.items():
+        if r[k] < mindest:  # MUT regel_mindest
+            raise ValueError(f"Regel: {k} unter {mindest} s")
+    if not r["stand_frisch_s"] <= r["stand_gueltig_rampe_s"] <= r["stand_gueltig_s"]:  # MUT regel_gueltig
+        raise ValueError("Regel: stand_frisch_s ≤ stand_gueltig_rampe_s ≤ stand_gueltig_s verletzt (ein frischer Stand wäre schon ungültig)")
     if not isinstance(r.get("aktiv"), bool):
         raise ValueError("Regel: aktiv muss true oder false sein")
     kl = r.get("klassen")
@@ -164,8 +182,9 @@ def klasse(name, regel, umgebung=None):
     return "pflicht"  # MUT unbekannt_pflicht
 
 
-def rest_aus_stand(stand, jetzt, regel):
-    """Rest-Punkte oder None (unbekannt): fehlt/kaputt, anderer UTC-Tag, älter als stand_gueltig_s, aus der Zukunft."""
+def rest_aus_stand(stand, jetzt, regel, gueltig=None):
+    """Rest-Punkte oder None (unbekannt): fehlt/kaputt, anderer UTC-Tag, älter als «gueltig» (Vorgabe stand_gueltig_s), aus der Zukunft."""
+    gueltig = regel["stand_gueltig_s"] if gueltig is None else gueltig
     if not isinstance(stand, dict):
         return None
     try:
@@ -176,16 +195,21 @@ def rest_aus_stand(stand, jetzt, regel):
     if _tag(zeit) != _tag(jetzt):  # MUT tageswechsel
         return None
     alter = jetzt - zeit
-    if alter < -60 or alter > regel["stand_gueltig_s"]:  # MUT stand_alter
+    if alter < -60 or alter > gueltig:  # MUT stand_alter
         return None
     return rest
+
+
+def in_rampe(jetzt, regel):
+    """Letzte Stunde(n) vor dem Reset 00:00 UTC: der Import darf den Rest bis boden_import_rampe verbrauchen (sonst verfiele er)."""
+    return time.gmtime(jetzt).tm_hour >= regel["import_rampe_ab_uhr_utc"]  # MUT rampe
 
 
 def schwelle(kl, jetzt, regel):
     if kl == "pflicht":
         return regel["boden_pflicht"]  # MUT boden_pflicht
-    if time.gmtime(jetzt).tm_hour >= regel["import_rampe_ab_uhr_utc"]:  # MUT rampe
-        return regel["boden_pflicht"]
+    if in_rampe(jetzt, regel):
+        return regel["boden_import_rampe"]  # MUT rampe_boden
     return regel["reserve_import"]
 
 
@@ -194,7 +218,10 @@ def entscheid(kl, stand, jetzt, regel):
     if kl == "bestellung":
         return True, "bestellung", None, None  # MUT bestellung_frei
     s = schwelle(kl, jetzt, regel)
-    rest = rest_aus_stand(stand, jetzt, regel)
+    # Prüfer 21.12.: in der Rampe liegt die Import-Schwelle nur 2'000 Punkte über dem Bestell-Boden — ein Stand darf dort nicht 300 s alt sein
+    # (blinde Sonde: gemessen bis ~490 Punkte/min Import → 2'460 in 5 min); nach stand_gueltig_rampe_s gilt er für den Import als unbekannt.
+    gueltig = regel["stand_gueltig_rampe_s"] if kl == "import" and in_rampe(jetzt, regel) else None  # MUT rampe_gueltig
+    rest = rest_aus_stand(stand, jetzt, regel, gueltig)
     if rest is None:
         if kl == "pflicht":
             return True, "unbekannt-pflicht", None, s  # MUT pflicht_unbekannt
@@ -202,6 +229,20 @@ def entscheid(kl, stand, jetzt, regel):
     if rest > s:  # MUT reserve
         return True, "ueber", rest, s
     return False, "reserve", rest, s
+
+
+def vorrang_frei(name, regel=None, umgebung=None):
+    """Für cj_takt._vorrang_warten() / vorrangWarten(): True = dieses Skript überspringt den alten Vorrang (Kosten-/Video-Nachtrag,
+    Auswahl-Messung, Masstabelle) samt Global-Bremse. Prüfer 21.12.: die Vorrang-Skripte sind Import-Klasse — bei SCHARFER Regel dürfen
+    sie Pflicht (Lagerprüfungen, unbekannte Skripte) und Bestellung nicht mehr bis zu 90 min aufhalten. Schatten, «aus», GitHub Actions
+    → False (Takt wie vor dem 21.12.); einen Fehler fängt der Aufrufer (ebenfalls False)."""
+    umgebung = os.environ if umgebung is None else umgebung
+    if umgebung.get("GITHUB_ACTIONS") == "true":
+        return False
+    regel = regel if regel is not None else regel_lesen()
+    if regel.get("aus") or not regel.get("aktiv"):  # MUT vorrang_schatten
+        return False
+    return klasse(name, regel, umgebung) in ("bestellung", "pflicht")  # MUT vorrang_klasse
 
 
 # ── Stand und Sonde ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -583,7 +624,7 @@ def _ampel(t):
     tag_start = t - t % 86400
     voll_aktiv_heute = aktiv and seit_ep is not None and seit_ep <= tag_start
     teile.append(("AKTIV" + (f" seit {time.strftime('%d.%m. %H:%M', time.gmtime(seit_ep))}" if seit_ep else ""))
-                 if aktiv else "SCHATTEN (bremst nicht)")
+                 if aktiv else "SCHATTEN (bremst nicht; nur die Gratis-Sonde ≤ 1/min belegt einen Takt-Platz)")
     stand = stand_lesen()
     rest = rest_aus_stand(stand, t, regel)
     versuch = _json_lesen(_pfad(VERSUCH)) or {}
@@ -600,7 +641,15 @@ def _ampel(t):
     else:
         teile.append("Stand unbekannt (seit dem Tageswechsel noch keine Sonde)" if stand else "noch keine Sonde")
     teile.append(f"Import > {_z(regel['reserve_import'])} (ab {int(regel['import_rampe_ab_uhr_utc'])}:00 UTC > "
-                 f"{_z(regel['boden_pflicht'])}), Pflicht > {_z(regel['boden_pflicht'])}, Bestellung immer")
+                 f"{_z(regel['boden_import_rampe'])}), Pflicht > {_z(regel['boden_pflicht'])}, Bestellung immer")
+    alt = altlaeufer(t, regel)                # Prüfer 21.12.: Langläufer mit altem Takt im Speicher (harte Vorbedingung vor «aktiv»: true)
+    if alt:
+        alt_txt = (f"{len(alt)} Langläufer mit altem Takt (" + ", ".join(f"pid {p} {n} seit {_hm(s)}" for p, n, _k, s, _a in alt[:3])
+                   + (", …" if len(alt) > 3 else "") + ")")
+        if aktiv:  # MUT ampel_alt
+            warn.append(alt_txt + " laufen ohne die aktuelle Reserve — neu starten")
+        else:
+            teile.append(alt_txt + " — vor «aktiv»: true neu starten (--scharf-pruefen)")
     vl = _verlauf_lesen(heute)               # Lesungen unter der Import-Schwelle in Folge bis zur letzten Sonde
     if vl and rest is not None:
         unter_seit = None
@@ -667,30 +716,214 @@ def _ampel(t):
                 and n1 < anteil * basis and n2 < anteil * basis):  # MUT ampel_import_anteil
             warn.append(f"Import-Kern 2 Tage unter {100 * anteil:.0f} % der Basis ({_z(n2)}, {_z(n1)} von {_z(basis)}/Tag) — "
                         f"Reserve zu gross?")
-    try:
-        n_f, letzter = 0, ""
-        with open(_pfad(FEHLER_LOG), encoding="utf-8", errors="replace") as f:
-            for z in f:
-                t_f = z.split("\t", 1)[0]
-                if t_f.isdigit() and _tag(int(t_f)) == heute:
-                    n_f += 1
-                    letzter = z.rstrip("\n").split("\t")[-1][:80]
-        if n_f:
-            warn.append(f"Reserve-Logik heute {n_f}× fehlerhaft (zuletzt: {letzter}) — der Takt lief dabei wie vor dem 21.12.")
-    except FileNotFoundError:
-        pass
+    n_f, letzter = _fehler_heute(t)
+    if n_f:
+        warn.append(f"Reserve-Logik heute {n_f}× fehlerhaft (zuletzt: {letzter}) — der Takt lief dabei wie vor dem 21.12.")
     return warn, teile
 
 
+def _fehler_heute(t):
+    """Zeilen des Takt-Hakens in /tmp/cj_reserve_fehler.log am UTC-Tag von t → (Anzahl, letzte Meldung)."""
+    n_f, letzter = 0, ""
+    try:
+        with open(_pfad(FEHLER_LOG), encoding="utf-8", errors="replace") as f:
+            for z in f:
+                t_f = z.split("\t", 1)[0]
+                if t_f.isdigit() and _tag(int(t_f)) == _tag(t):
+                    n_f += 1
+                    letzter = z.rstrip("\n").split("\t")[-1][:80]
+    except FileNotFoundError:
+        pass
+    return n_f, letzter
+
+
 def zeile(jetzt=None):
-    """EINE Zeile «CJ-RESERVE: …» für den Aufseher. ⚠️ steht vorn, wenn etwas zu tun ist."""
+    """EINE Zeile «CJ-RESERVE: …» für den Aufseher. ⚠️ steht vorn, wenn etwas zu tun ist. Prüfer 21.12.: «Regel unlesbar» nur, wenn die
+    REGEL nicht lesbar ist (dann läuft der Takt wirklich ohne Reserve); jeder andere Fehler beim Zusammenstellen heisst «Ampel-Fehler»."""
     t = time.time() if jetzt is None else jetzt
     try:
-        warn, teile = _ampel(t)
+        regel_lesen()  # MUT ampel_regel_zuerst
     except Exception as e:
         return (f"CJ-RESERVE: ⚠️ Regel unlesbar ({type(e).__name__}: {str(e)[:70]}) — Takt läuft wie vor dem 21.12. "
                 f"(keine Reserve); {regel_pfad()} prüfen")
+    try:
+        warn, teile = _ampel(t)
+    except Exception as e:
+        return (f"CJ-RESERVE: ⚠️ Ampel-Fehler ({type(e).__name__}: {str(e)[:70]}) — die Regel ist lesbar, die Reserve im Takt "  # MUT ampel_fehler
+                f"arbeitet; nur diese Zeile ist unvollständig (python3 automation/cj_punkte_reserve.py --zeile)")
     return "CJ-RESERVE: " + ("⚠️ " + " · ".join(warn) + " · " if warn else "") + " · ".join(teile)
+
+
+# ── Langläufer mit altem Takt und Scharf-Prüfung (Prüfer 21.12.: harte Vorbedingung vor «aktiv»: true) ─────────────────────────
+def _proc():
+    return os.environ.get("CJ_RESERVE_PROC") or "/proc"   # nur der Selbsttest setzt das (Attrappe bzw. leerer Ordner)
+
+
+def _boot():
+    try:
+        with open(os.path.join(_proc(), "stat"), encoding="utf-8") as f:
+            for z in f:
+                if z.startswith("btime "):
+                    return int(z.split()[1])
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
+def _skript_aus_argv(argv):
+    """argv aus /proc/<pid>/cmdline → Skriptpfad oder None (nur python3/node mit einer Skriptdatei; -c/-m/-e = kein Skript)."""
+    if not argv:
+        return None
+    exe = os.path.basename(argv[0])
+    if not (exe in INTERPRETER or re.fullmatch(r"python3\.\d+", exe)):
+        return None
+    for a in argv[1:]:
+        if a in ("-c", "-m", "-e", "--eval", "-p", "--print"):
+            return None
+        if not a.startswith("-"):
+            return a
+    return None
+
+
+def _cj_namen(t):
+    """Skript-Basisnamen, die heute oder gestern über den Takt liefen (Takt-Protokoll), ohne die Sonde."""
+    namen = set()
+    for tag in (_tag(t), _tag(t - 86400)):
+        try:
+            with open(_pfad(f"cj_takt_{tag}.log"), encoding="utf-8", errors="replace") as f:
+                for z in f:
+                    teil = z.rstrip("\n").split("\t")
+                    if len(teil) == 2 and teil[1] and teil[1] != SONDE_NAME:
+                        namen.add(teil[1])
+        except OSError:
+            pass
+    return namen
+
+
+def altlaeufer(jetzt=None, regel=None):
+    """Laufende CJ-Verbraucher der Klassen Pflicht/Import, die VOR der jetzigen Fassung von cj_takt + cj_punkte_reserve neben ihrem
+    Skript gestartet wurden: sie halten den alten Takt im Speicher (ohne Reserve bzw. ohne die Korrekturen) bis zum Neustart. argv-basiert
+    über /proc/<pid>/cmdline (nie pgrep -f), Startzeit aus /proc/<pid>/stat, Arbeitsordner aus /proc/<pid>/cwd. Verbraucher = Name im
+    Takt-Protokoll von heute/gestern oder Präfix einer Pflicht-/Import-Liste. → [(pid, name, klasse, start, stand_ab)], nach pid."""
+    t = time.time() if jetzt is None else jetzt
+    regel = regel if regel is not None else regel_lesen()
+    boot, out = _boot(), []
+    if boot is None:
+        return out
+    namen = _cj_namen(t)
+    praefixe = tuple(regel["klassen"]["pflicht"]) + tuple(regel["klassen"]["import"])
+    tick = os.sysconf("SC_CLK_TCK")
+    try:
+        pids = [p for p in os.listdir(_proc()) if p.isdigit()]
+    except OSError:
+        return out
+    for pid in pids:
+        d = os.path.join(_proc(), pid)
+        try:
+            with open(os.path.join(d, "cmdline"), "rb") as f:
+                argv = [a.decode("utf-8", "replace") for a in f.read().split(b"\0") if a]
+            skript = _skript_aus_argv(argv)
+            if not skript:
+                continue
+            name = os.path.basename(skript)
+            endung = ".mjs" if name.endswith(".mjs") else ".py" if name.endswith(".py") else None
+            kl = klasse(name, regel, {})
+            if endung is None or kl == "bestellung" or not (name in namen or name.startswith(praefixe)):
+                continue
+            pfad = skript if os.path.isabs(skript) else os.path.join(os.readlink(os.path.join(d, "cwd")), skript)
+            stand = _takt_stand(os.path.dirname(os.path.realpath(pfad)), endung)
+            if not stand:
+                continue
+            with open(os.path.join(d, "stat"), encoding="utf-8") as f:
+                start = boot + int(f.read().rsplit(")", 1)[1].split()[19]) / tick
+        except (OSError, ValueError, IndexError):
+            continue
+        stand_ab = max(stand)
+        if start < stand_ab - 1:  # MUT altlaeufer
+            out.append((int(pid), name, kl, start, stand_ab))
+    return sorted(out)
+
+
+def _takt_stand(ordner, endung):
+    """mtimes von cj_takt + cj_punkte_reserve, die ein Skript in «ordner» lädt: neben dem Skript (automation/, /tmp-Spiegel), sonst bis zu zwei
+    Ebenen höher bzw. deren automation/ (tools/*.py und automation/reel/*.mjs laden den Takt aus automation/). → Liste (leer = kein Takt)."""
+    o = ordner
+    for _ in range(3):
+        for k in (o, os.path.join(o, "automation")):
+            if os.path.exists(os.path.join(k, "cj_takt" + endung)):
+                return [os.stat(os.path.join(k, n + endung)).st_mtime for n in ("cj_takt", "cj_punkte_reserve")
+                        if os.path.exists(os.path.join(k, n + endung))]
+        o = os.path.dirname(o)
+    return []
+
+
+def _anders(a, b):
+    try:
+        with open(a, "rb") as f1, open(b, "rb") as f2:
+            return f1.read() != f2.read()
+    except OSError:
+        return True
+
+
+def scharf_pruefen(jetzt=None):
+    """Vorbedingungen, bevor die Sitzung «aktiv»: true setzt (Prüfer 21.12.). → (bereit, Gründe). Nur lesen, kein Netz."""
+    t = time.time() if jetzt is None else jetzt
+    try:
+        regel = regel_lesen()
+    except Exception as e:
+        return False, [f"Regel unlesbar ({type(e).__name__}: {str(e)[:70]})"]
+    gruende = []
+    alt = altlaeufer(t, regel)
+    if alt:  # MUT scharf_alt
+        gruende.append(f"{len(alt)} Langläufer mit altem Takt — erst neu starten: "
+                       + ", ".join(f"pid {p} {n} seit {_hm(s)}" for p, n, _k, s, _a in alt[:6]))
+    for n in ("cj_takt.py", "cj_punkte_reserve.py"):       # die /tmp-Starter laden die Spiegelkopien (engine_keepalive.sh kopiert sie)
+        spiegel = _pfad(n)
+        if os.path.exists(spiegel) and _anders(spiegel, os.path.join(_repo(), "automation", n)):
+            gruende.append(f"/tmp-Spiegel {n} veraltet (der nächste Aufseher-Lauf kopiert ihn; danach erneut prüfen)")
+    n_f, letzter = _fehler_heute(t)
+    if n_f:
+        gruende.append(f"{n_f} Fehler im Takt-Haken heute (zuletzt: {letzter})")
+    v = _json_lesen(_pfad(VERSUCH)) or {}
+    if not v:
+        gruende.append("noch keine Sonde gelaufen")
+    elif v.get("ergebnis") == "fehler":
+        gruende.append(f"Sonde blind seit {_hm(float(v.get('blind_seit') or v.get('zeit') or t))} ({str(v.get('fehler') or '?')[:60]})")
+    return not gruende, gruende
+
+
+def schalten(aktiv, jetzt=None):
+    """Schaltet «aktiv» in der Regeldatei um → (ok, Meldung). SCHARF nur, wenn scharf_pruefen() bereit sagt (Prüfer 21.12.: der Neustart der
+    Langläufer mit altem Takt ist eine HARTE Vorbedingung); zurück auf Schatten immer. Ersetzt nur die zwei Werte im Text (das Format und die
+    Erklärtexte der Datei bleiben), prüft das Ergebnis mit regel_pruefen() und tauscht die Datei atomar (tmp + rename) — ein Leser sieht nie
+    eine halbe Datei."""
+    t = time.time() if jetzt is None else jetzt
+    p = regel_pfad()
+    with open(p, encoding="utf-8") as f:
+        txt = f.read()
+    regel = regel_pruefen(json.loads(txt))
+    if bool(regel["aktiv"]) == bool(aktiv):
+        return True, f"Regel ist schon {'SCHARF' if aktiv else 'im SCHATTEN'} — nichts geändert"
+    if aktiv:
+        bereit, gruende = scharf_pruefen(t)
+        if not bereit:  # MUT schalten_tor
+            return False, "NICHT geschaltet — " + " · ".join(gruende)
+    seit = json.dumps(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))) if aktiv else "null"
+    neu, n1 = re.subn(r'("aktiv"\s*:\s*)(?:true|false)', lambda m: m.group(1) + ("true" if aktiv else "false"), txt)
+    neu, n2 = re.subn(r'("aktiv_seit"\s*:\s*)(?:null|"[^"]*")', lambda m: m.group(1) + seit, neu)
+    if n1 != 1 or n2 != 1:
+        return False, f"Regeldatei: «aktiv» {n1}×, «aktiv_seit» {n2}× gefunden (je genau 1× nötig) — nichts geändert"
+    r2 = regel_pruefen(json.loads(neu))
+    if bool(r2["aktiv"]) != bool(aktiv):
+        return False, "Regeldatei: Ersatz ohne Wirkung — nichts geändert"
+    tmp = f"{p}.schalten.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(neu)
+    os.chmod(tmp, os.stat(p).st_mode & 0o777)
+    os.replace(tmp, p)
+    _CACHE.clear()
+    return True, (f"SCHARF seit {json.loads(seit)} — Import/Pflicht warten ab dem nächsten Takt-Aufruf unter ihrer Schwelle" if aktiv
+                  else "SCHATTEN — wartende Prozesse sind binnen warte_takt_s frei")
 
 
 # ── Tagesbericht (Nachmessung 23.12./28.12.) ─────────────────────────────────────────────────────────────────────────────
@@ -786,7 +1019,8 @@ def _testregel():
     """Feste Testzahlen (unabhängig vom Feintuning der echten Datei), Klassen aus der ECHTEN Regeldatei."""
     r = json.loads(json.dumps(regel_lesen(os.path.join(_repo(), "data", "cj_punkte_regel.json"))))
     r.update({"aktiv": False, "aus": False, "aktiv_seit": None, "reserve_import": 12000, "boden_pflicht": 500,
-              "import_rampe_ab_uhr_utc": 23, "stand_frisch_s": 60, "stand_gueltig_s": 300, "warte_takt_s": 30,
+              "boden_import_rampe": 2500, "import_rampe_ab_uhr_utc": 23, "stand_frisch_s": 60, "stand_gueltig_s": 300,
+              "stand_gueltig_rampe_s": 120, "warte_takt_s": 30,
               "warte_meldung_s": 600, "pflicht_fertig_bis_uhr_utc": 18, "warn_import_anteil": 0.2,
               "import_kern_basis_aufrufe_tag": 3000})
     return r
@@ -805,14 +1039,29 @@ def _faelle():
              (None, m), ({"zeit": "kaputt", "rest": 5}, m), ({"zeit": m - 30}, m), (st(m - 301, 50000), m),
              (st(m - 299, 50000), m), (st(T_TEST - 30, 100), T_TEST + 10), (st(T_TEST - 30, 50000), T_TEST + 10),
              (st(T_TEST + 23 * 3600 + 60, 600), T_TEST + 23 * 3600 + 90),
+             (st(T_TEST + 23 * 3600 + 60, 2600), T_TEST + 23 * 3600 + 90), (st(T_TEST + 23 * 3600 + 60, 2500), T_TEST + 23 * 3600 + 90),
+             (st(T_TEST + 23 * 3600 + 600 - 119, 50000), T_TEST + 23 * 3600 + 600), (st(T_TEST + 23 * 3600 + 600 - 121, 50000), T_TEST + 23 * 3600 + 600),
+             (st(m - 121, 50000), m),
              (st(T_TEST + 22 * 3600 + 3540, 600), T_TEST + 22 * 3600 + 3590), (st(m + 200, 50000), m), (st(m + 30, 50000), m),
              (st(m - 30, "13000"), m)]
-    return namen, [(kl, s, j) for kl in KLASSEN for s, j in lagen]
+    vorrang = [(n, k, a, aus, gh) for n, k in (("cj_verfuegbarkeit.py", ""), ("neues_werkzeug_2212.py", ""), ("cj_order_engine.py", ""),
+                                                 ("auswahl_fehlt_messen.py", ""), ("cj_category_fill.mjs", ""), ("cj_category_fill.mjs", "pflicht"))
+               for a, aus, gh in ((False, False, False), (True, False, False), (True, True, False), (True, False, True))]
+    return namen, [(kl, s, j) for kl in KLASSEN for s, j in lagen], vorrang
 
 
-def _ergebnisse_py(regel, namen, entsch):
+def _vorrang_umgebung(k, gh):
+    u = {"CJ_KLASSE": k} if k else {}
+    if gh:
+        u["GITHUB_ACTIONS"] = "true"
+    return u
+
+
+def _ergebnisse_py(regel, namen, entsch, vorrang=()):
     return json.loads(json.dumps({"klassen": [klasse(n, regel, {"CJ_KLASSE": k} if k else {}) for n, k in namen],
-                                  "entscheide": [list(entscheid(kl, st, j, regel)) for kl, st, j in entsch]}))
+                                  "entscheide": [list(entscheid(kl, st, j, regel)) for kl, st, j in entsch],
+                                  "vorrang": [vorrang_frei(n, dict(regel, aktiv=a, aus=aus), _vorrang_umgebung(k, gh))
+                                              for n, k, a, aus, gh in vorrang]}))
 
 
 def selbsttest():
@@ -827,13 +1076,15 @@ def selbsttest():
         print(("  OK   " if bed else "  FEHL ") + text, flush=True)
 
     merken = ("CJ_RESERVE_TMP", "CJ_RESERVE_REGEL", "CJ_RESERVE_SONDE_ATTRAPPE", "CJ_KLASSE", "GITHUB_ACTIONS",
-              "CJ_RESERVE_NACHPRUEFUNG", "CJ_TAKT_S")
+              "CJ_RESERVE_NACHPRUEFUNG", "CJ_TAKT_S", "CJ_RESERVE_PROC")
     alt = {k: os.environ.get(k) for k in merken}
     T = tempfile.mkdtemp(prefix="cj_reserve_test_")
     try:
         for k in ("CJ_RESERVE_SONDE_ATTRAPPE", "CJ_KLASSE", "GITHUB_ACTIONS", "CJ_RESERVE_NACHPRUEFUNG"):
             os.environ.pop(k, None)
-        os.environ.update({"CJ_RESERVE_TMP": T, "CJ_TAKT_S": "0.01", "CJ_RESERVE_REGEL": os.path.join(T, "regel.json")})
+        os.makedirs(os.path.join(T, "proc_leer"))          # Langläufer-Suche sieht im Test keine echten Prozesse (eigene Fälle unter K.)
+        os.environ.update({"CJ_RESERVE_TMP": T, "CJ_TAKT_S": "0.01", "CJ_RESERVE_REGEL": os.path.join(T, "regel.json"),
+                           "CJ_RESERVE_PROC": os.path.join(T, "proc_leer")})
         regel = _testregel()
 
         def regel_schreiben(**aend):
@@ -907,6 +1158,15 @@ def _test_kern(ok, T, regel, regel_schreiben):
        "unbekanntes Skript = pflicht, nie import")
     ok(klasse("cj_category_fill.mjs", regel, {"CJ_KLASSE": "bestellung"}) == "bestellung", "CJ_KLASSE=bestellung überschreibt")
     ok(klasse("cj_category_fill.mjs", regel, {"CJ_KLASSE": "quatsch"}) == "import", "ungültiges CJ_KLASSE wird ignoriert")
+    r_s, r_a, r_aus = dict(regel, aktiv=False), dict(regel, aktiv=True), dict(regel, aktiv=True, aus=True)
+    ok(vorrang_frei("cj_verfuegbarkeit.py", r_a, {}) and vorrang_frei("neues_werkzeug_2212.py", r_a, {})
+       and vorrang_frei("cj_stock_guard.mjs", r_a, {}) and vorrang_frei("cj_order_engine.py", r_a, {})
+       and not vorrang_frei("auswahl_fehlt_messen.py", r_a, {}) and not vorrang_frei("cj_category_fill.mjs", r_a, {}),
+       "vorrang_frei scharf: Pflicht (auch unbekannt) und Bestellung überspringen den alten Vorrang; Import und Vorrang-Skripte nicht")
+    ok(not vorrang_frei("cj_verfuegbarkeit.py", r_s, {}) and not vorrang_frei("cj_verfuegbarkeit.py", r_aus, {})
+       and not vorrang_frei("cj_verfuegbarkeit.py", r_a, {"GITHUB_ACTIONS": "true"})
+       and vorrang_frei("cj_category_fill.mjs", r_a, {"CJ_KLASSE": "pflicht"}),
+       "vorrang_frei: im Schatten, bei «aus» und in GitHub Actions nie (Takt wie vor dem 21.12.); CJ_KLASSE=pflicht überschreibt")
     # C. Stand
     ok(rest_aus_stand(st(m - 30, 777), m, regel) == 777, "frischer Stand → Rest")
     ok(rest_aus_stand(None, m, regel) is None and rest_aus_stand({"zeit": "x"}, m, regel) is None
@@ -919,9 +1179,10 @@ def _test_kern(ok, T, regel, regel_schreiben):
     ok(rest_aus_stand(st(m + 200, 777), m, regel) is None and rest_aus_stand(st(m + 30, 777), m, regel) == 777,
        "Stand aus der Zukunft: 30 s Uhrenversatz geht, 200 s nicht")
     # D./E. Schwelle und Entscheidung
-    ok(schwelle("import", m, regel) == 12000 and schwelle("import", T_TEST + 23 * 3600, regel) == 500
-       and schwelle("import", T_TEST + 22 * 3600 + 3599, regel) == 12000 and schwelle("pflicht", m, regel) == 500,
-       "Schwellen: Import 12'000, ab 23:00 UTC 500; Pflicht 500")
+    ok(schwelle("import", m, regel) == 12000 and schwelle("import", T_TEST + 23 * 3600, regel) == 2500
+       and schwelle("import", T_TEST + 22 * 3600 + 3599, regel) == 12000 and schwelle("pflicht", m, regel) == 500
+       and schwelle("pflicht", T_TEST + 23 * 3600, regel) == 500,
+       "Schwellen: Import 12'000, ab 23:00 UTC 2'500 (eigener Boden über dem Bestell-Boden); Pflicht 500")
     ok(entscheid("bestellung", st(m - 30, 0), m, regel)[0] and entscheid("bestellung", None, m, regel)[0],
        "Bestellung zieht immer (Rest 0, unbekannter Stand)")
     ok(entscheid("import", st(m - 30, 12001), m, regel)[0] and not entscheid("import", st(m - 30, 12000), m, regel)[0],
@@ -932,8 +1193,35 @@ def _test_kern(ok, T, regel, regel_schreiben):
     ok(entscheid("pflicht", None, m, regel)[0], "Pflicht läuft bei unbekanntem Stand")
     ok(entscheid("pflicht", st(T_TEST - 30, 100), T_TEST + 10, regel)[0],
        "Tageswechsel: Vortagsstand (Rest 100) bremst die Pflicht nicht")
-    ok(entscheid("import", st(T_TEST + 23 * 3600 + 60, 600), T_TEST + 23 * 3600 + 90, regel)[0],
-       "Rampe: um 23:01 UTC zieht der Import mit Rest 600")
+    ok(entscheid("import", st(T_TEST + 23 * 3600 + 60, 2600), T_TEST + 23 * 3600 + 90, regel)[0]
+       and not entscheid("import", st(T_TEST + 23 * 3600 + 60, 2500), T_TEST + 23 * 3600 + 90, regel)[0]
+       and not entscheid("import", st(T_TEST + 23 * 3600 + 60, 600), T_TEST + 23 * 3600 + 90, regel)[0]
+       and entscheid("pflicht", st(T_TEST + 23 * 3600 + 60, 600), T_TEST + 23 * 3600 + 90, regel)[0],
+       "Rampe: um 23:01 UTC zieht der Import mit Rest 2'600, wartet bei 2'500 und 600 (Bestell-Boden bleibt frei); Pflicht zieht mit 600")
+
+    r23 = T_TEST + 23 * 3600 + 600
+    ok(entscheid("import", st(r23 - 119, 50000), r23, regel)[0] and entscheid("import", st(r23 - 121, 50000), r23, regel)[:2] == (False, "unbekannt")
+       and entscheid("pflicht", st(r23 - 121, 50000), r23, regel)[:2] == (True, "ueber") and entscheid("import", st(m - 121, 50000), m, regel)[0],
+       "Rampe: ein Stand gilt für den Import nur 120 s (119 s frei, 121 s unbekannt → wartet); Pflicht und die Zeit vor 23 UTC behalten 300 s")
+
+    def kaputt(ohne=None, **aend):
+        r = dict(regel)
+        r.update(aend)
+        if ohne:
+            r.pop(ohne, None)
+        try:
+            regel_pruefen(r)
+            return False
+        except ValueError:
+            return True
+
+    ok(kaputt(warte_takt_s=0) and kaputt(warte_takt_s=0.5) and kaputt(stand_frisch_s=0) and kaputt(stand_frisch_s=29)
+       and kaputt(stand_gueltig_s=59) and kaputt(stand_gueltig_rampe_s=59) and kaputt(stand_gueltig_rampe_s=301)
+       and kaputt(ohne="stand_gueltig_rampe_s") and kaputt(boden_import_rampe=499) and kaputt(boden_import_rampe=12001)
+       and kaputt(ohne="boden_import_rampe") and not kaputt()
+       and not kaputt(warte_takt_s=1, stand_frisch_s=30, stand_gueltig_s=30, stand_gueltig_rampe_s=30, boden_import_rampe=500),
+       "Regel: warte_takt_s < 1 s, stand_frisch_s < 30 s, frisch ≤ gültig (Rampe) ≤ gültig verletzt, Rampen-Boden fehlt oder ausserhalb "
+       "Boden…Reserve → ungültig")
     # F. Sonde auswerten
     a = auswerten({"code": 200, "pointsInfo": {"remaining": 4321, "total": 83589, "usedToday": 100}}, m, "x")
     ok(bool(a) and a["rest"] == 4321 and a["total"] == 83589 and a["quelle"] == "pointsInfo", "Sonde: pointsInfo.remaining")
@@ -1131,6 +1419,8 @@ def _test_kern(ok, T, regel, regel_schreiben):
     zl = zeile(jetzt)
     ok(zl.startswith("CJ-RESERVE: SCHATTEN") and "Import 7 Aufrufe" in zl and ("Import stünde seit " + _hm(jetzt - 300)) in zl
        and not w, f"Ampel Schatten: Zählung, «stünde seit», kein ⚠️ — {zl[:150]}")
+    ok("Sonde ≤ 1/min belegt einen Takt-Platz" in zl and "(ab 23:00 UTC > 2'500)" in zl,
+       "Ampel Schatten: das Etikett nennt den Takt-Platz der Sonde, die Schwellen den Rampen-Boden 2'500")
     seit_alt = iso(jetzt - 3 * 86400 - 60)
     regel_schreiben(aktiv=True, aktiv_seit=seit_alt)
     neunzehn = tag0 + 19 * 3600
@@ -1182,6 +1472,10 @@ def _test_kern(ok, T, regel, regel_schreiben):
     _CACHE.clear()
     ok(zeile(jetzt).startswith("CJ-RESERVE: ⚠️ Regel unlesbar"), "Ampel: unlesbare Regeldatei → ⚠️ (Takt läuft wie bisher)")
     regel_schreiben()
+    _json_schreiben(np_p, {"a_gesamt": 1152, "a_offen": "viele", "a_voll": iso(jetzt - 86400)})
+    zl = zeile(jetzt)
+    ok(zl.startswith("CJ-RESERVE: ⚠️ Ampel-Fehler") and "Regel unlesbar" not in zl,
+       f"Ampel: kaputter Nachprüf-Stand bei lesbarer Regel heisst «Ampel-Fehler», nicht «Regel unlesbar» — {zl[:100]}")
     os.environ.pop("CJ_RESERVE_NACHPRUEFUNG", None)
     # J. Tagesbericht (Nachmessung): synthetische Logs eines Tages
     for f in os.listdir(T):
@@ -1203,6 +1497,130 @@ def _test_kern(ok, T, regel, regel_schreiben):
     ok(tb.startswith(d0) and "4 Sonden" in tb and "Rest min 0" in tb and "≤ Boden ab 07:00" in tb and "2/4 am Boden" in tb
        and "Takt 3/5/5/5" in tb and "hätte 6/0" in tb and "gewartet 30/0 min" in tb and "#1019-Pausen 2" in tb
        and "A-offen-0 1" in tb and "besucht-Pausen ?" in tb, f"Tagesbericht rechnet je Tag richtig — {tb}")
+    # K. Langläufer mit altem Takt (Prüfer 21.12.: harte Vorbedingung vor «aktiv»: true) — erst eine /proc-Attrappe, dann ein echter Prozess
+    fp = os.path.join(T, "proc_attrappe")
+    rp_ = os.path.join(T, "repo_attrappe")
+    os.makedirs(os.path.join(rp_, "automation"))
+    os.makedirs(fp)
+    boot, tick = int(jetzt) - 10000, os.sysconf("SC_CLK_TCK")
+    with open(os.path.join(fp, "stat"), "w") as f:
+        f.write(f"cpu 1 2 3\nbtime {boot}\n")
+    st_ab = jetzt - 600                                   # Stand der Takt-Dateien: vor 10 min
+    for n in ("cj_takt.py", "cj_punkte_reserve.py", "cj_takt.mjs", "cj_punkte_reserve.mjs"):
+        open(os.path.join(rp_, "automation", n), "w").close()
+        os.utime(os.path.join(rp_, "automation", n), (st_ab, st_ab))
+
+    def proz(pid, argv, start):
+        d = os.path.join(fp, str(pid))
+        os.makedirs(d)
+        with open(os.path.join(d, "cmdline"), "wb") as f:
+            f.write(b"\0".join(a.encode() for a in argv) + b"\0")
+        with open(os.path.join(d, "stat"), "w") as f:
+            f.write(f"{pid} (x) y) S " + " ".join(["0"] * 18) + f" {int((start - boot) * tick)} 0 0\n")
+        os.symlink(rp_, os.path.join(d, "cwd"))
+
+    proz(101, ["python3", "-u", "automation/cj_versand_ch_sichtbar.py"], jetzt - 3600)      # alt: Import
+    proz(102, ["/opt/node22/bin/node", "automation/cj_specs_backfill.mjs"], jetzt - 3600)   # alt: Import (Node)
+    proz(103, ["python3", "automation/cj_verfuegbarkeit.py"], jetzt - 60)                  # nach dem Stand gestartet
+    proz(104, ["python3", "automation/cj_order_engine.py"], jetzt - 3600)                  # Bestellung zählt nie
+    proz(105, ["python3", "-c", "import cj_takt"], jetzt - 3600)                           # kein Skript
+    proz(106, ["bash", "automation/cj_category_fill.sh"], jetzt - 3600)                     # kein python/node
+    proz(107, ["python3", "automation/fremdes_werkzeug.py"], jetzt - 3600)                 # nie über den Takt, keine Klasse
+    proz(108, ["python3", "automation/cj_testlauf_protokoll.py"], jetzt - 3600)            # unbekannt, aber im Takt-Protokoll
+    proz(109, ["python3", "tools/cj_versand_ch_guard.py"], jetzt - 3600)                   # Takt aus automation/ (eine Ebene höher)
+    with open(os.path.join(T, f"cj_takt_{_tag(jetzt)}.log"), "a") as f:
+        f.write(f"{int(jetzt)}\tcj_testlauf_protokoll.py\n{int(jetzt)}\tcj_takt_sonde\n")
+    os.environ["CJ_RESERVE_PROC"] = fp
+    al = altlaeufer(jetzt, regel)
+    ok([(p, n, k) for p, n, k, _s, _a in al] == [(101, "cj_versand_ch_sichtbar.py", "import"), (102, "cj_specs_backfill.mjs", "import"),
+                                                  (108, "cj_testlauf_protokoll.py", "pflicht"), (109, "cj_versand_ch_guard.py", "import")],
+       f"Langläufer: alter Takt erkannt (argv, Start vor dem Stand von cj_takt/cj_punkte_reserve); nicht: neuer Start, Bestellung, -c, bash, "
+       f"fremdes Skript — {[(p, n) for p, n, *_r in al]}")
+    regel_schreiben(aktiv=False)
+    w, t_ = _ampel(jetzt)
+    ok(not any("Langläufer" in x for x in w) and any("4 Langläufer mit altem Takt" in x and "vor «aktiv»: true neu starten" in x for x in t_),
+       "Ampel Schatten: Langläufer mit altem Takt als Hinweis (kein ⚠️)")
+    regel_schreiben(aktiv=True, aktiv_seit=iso(jetzt - 3600))
+    w, _t = _ampel(jetzt)
+    ok(any("4 Langläufer mit altem Takt" in x and "neu starten" in x for x in w), "Ampel scharf: Langläufer mit altem Takt → ⚠️")
+    regel_schreiben(aktiv=False)
+    weg(FEHLER_LOG, "cj_takt.py", "cj_punkte_reserve.py")
+    _json_schreiben(os.path.join(T, VERSUCH), {"zeit": jetzt - 30, "ergebnis": "ok", "rest": 5000})
+    bereit, gr = scharf_pruefen(jetzt)
+    ok(not bereit and any("4 Langläufer mit altem Takt" in g for g in gr), f"Scharf-Prüfung: Langläufer mit altem Takt → NICHT BEREIT {gr[:1]}")
+    os.environ["CJ_RESERVE_PROC"] = os.path.join(T, "proc_leer")
+    bereit, gr = scharf_pruefen(jetzt)
+    ok(bereit and not gr, f"Scharf-Prüfung: keine Langläufer, Sonde ok, 0 Haken-Fehler, kein /tmp-Spiegel → BEREIT {gr}")
+    with open(_pfad("cj_takt.py"), "w") as f:
+        f.write("# alter Spiegel\n")
+    bereit, gr = scharf_pruefen(jetzt)
+    ok(not bereit and any("Spiegel cj_takt.py veraltet" in g for g in gr), "Scharf-Prüfung: veralteter /tmp-Spiegel cj_takt.py → NICHT BEREIT")
+    weg("cj_takt.py")
+    with open(os.path.join(T, FEHLER_LOG), "a") as f:
+        f.write(f"{int(jetzt)}\tcj_category_fill.mjs\t1\tValueError: x\n")
+    _json_schreiben(os.path.join(T, VERSUCH), {"zeit": jetzt - 30, "ergebnis": "fehler", "fehler": "Zeit", "blind_seit": jetzt - 900})
+    bereit, gr = scharf_pruefen(jetzt)
+    ok(not bereit and any("Fehler im Takt-Haken" in g for g in gr) and any("Sonde blind" in g for g in gr),
+       "Scharf-Prüfung: Haken-Fehler heute und blinde Sonde → NICHT BEREIT")
+    weg(FEHLER_LOG)
+    # Schalten: scharf nur nach bestandener Scharf-Prüfung, Format der Datei bleibt, zurück geht immer
+    rdat = os.path.join(T, "regel.json")
+    with open(os.path.join(_repo(), "data", "cj_punkte_regel.json"), encoding="utf-8") as f:
+        echt_txt = f.read()
+    schatten_txt = re.sub(r'("aktiv_seit"\s*:\s*)(?:null|"[^"]*")', r"\1null", re.sub(r'("aktiv"\s*:\s*)(?:true|false)', r"\1false", echt_txt))
+    with open(rdat, "w", encoding="utf-8") as f:
+        f.write(schatten_txt)
+    _CACHE.clear()
+    _json_schreiben(os.path.join(T, VERSUCH), {"zeit": jetzt - 30, "ergebnis": "ok", "rest": 5000})
+    os.environ["CJ_RESERVE_PROC"] = fp                       # Attrappe mit Langläufern → Tor zu
+    ok_s, text_s = schalten(True, jetzt)
+    ok(not ok_s and "Langläufer mit altem Takt" in text_s and open(rdat, encoding="utf-8").read() == schatten_txt,
+       "Schalten: mit Langläufern mit altem Takt wird NICHT scharf geschaltet, die Regeldatei bleibt unverändert")
+    os.environ["CJ_RESERVE_PROC"] = os.path.join(T, "proc_leer")
+    ok_s, text_s = schalten(True, jetzt)
+    scharf_txt = open(rdat, encoding="utf-8").read()
+    r_neu = regel_lesen()
+    zurueck_txt = re.sub(r'("aktiv_seit"\s*:\s*)(?:null|"[^"]*")', r"\1null", re.sub(r'("aktiv"\s*:\s*)(?:true|false)', r"\1false", scharf_txt))
+    ok(ok_s and r_neu["aktiv"] is True and r_neu["aktiv_seit"] == iso(jetzt) and zurueck_txt == schatten_txt and scharf_txt != schatten_txt,
+       f"Schalten: nach bestandener Scharf-Prüfung «aktiv»: true + «aktiv_seit», sonst bleibt jedes Zeichen der Datei — {text_s[:60]}")
+    ok(schalten(True, jetzt) == (True, "Regel ist schon SCHARF — nichts geändert") and open(rdat, encoding="utf-8").read() == scharf_txt,
+       "Schalten: ein zweites Scharfschalten ändert nichts (aktiv_seit bleibt)")
+    os.environ["CJ_RESERVE_PROC"] = fp                       # zurück auf Schatten geht auch mit Langläufern
+    ok_s, _t = schalten(False, jetzt)
+    ok(ok_s and open(rdat, encoding="utf-8").read() == schatten_txt and regel_lesen()["aktiv"] is False,
+       "Schalten: zurück auf Schatten geht immer und stellt die Datei zeichengleich wieder her")
+    os.environ["CJ_RESERVE_PROC"] = os.path.join(T, "proc_leer")
+    with open(rdat, "w", encoding="utf-8") as f:
+        f.write(schatten_txt.replace('"aktiv_seit": null,', '"aktiv_seit": null, "x": {"aktiv": false},', 1))
+    _CACHE.clear()
+    ok_s, text_s = schalten(True, jetzt)
+    ok(not ok_s and "genau 1× nötig" in text_s, "Schalten: steht «aktiv» nicht genau einmal in der Datei, wird nichts geändert")
+    regel_schreiben()
+    # echter Prozess über das echte /proc (argv-basiert): ein Kind mit eindeutigem Namen, nur seine pid zählt
+    ech = os.path.join(T, "echt", "automation")
+    os.makedirs(ech)
+    for n in ("cj_takt.py", "cj_punkte_reserve.py"):
+        open(os.path.join(ech, n), "w").close()
+    with open(os.path.join(ech, "cj_reserve_echtlauf_test.py"), "w") as f:
+        f.write("import time\ntime.sleep(30)\n")
+    with open(os.path.join(T, f"cj_takt_{_tag(time.time())}.log"), "a") as f:
+        f.write(f"{int(time.time())}\tcj_reserve_echtlauf_test.py\n")
+    os.environ["CJ_RESERVE_PROC"] = "/proc"
+    kind = subprocess.Popen(["python3", "automation/cj_reserve_echtlauf_test.py"], cwd=os.path.dirname(ech))
+    try:
+        time.sleep(0.3)
+        for t_n in (time.time() + 30,):
+            for n in ("cj_takt.py", "cj_punkte_reserve.py"):
+                os.utime(os.path.join(ech, n), (t_n, t_n))
+        alt_ja = any(p == kind.pid for p, *_r in altlaeufer(time.time(), regel))
+        for n in ("cj_takt.py", "cj_punkte_reserve.py"):
+            os.utime(os.path.join(ech, n), (time.time() - 300, time.time() - 300))
+        alt_nein = not any(p == kind.pid for p, *_r in altlaeufer(time.time(), regel))
+    finally:
+        kind.kill()
+        kind.wait()
+        os.environ["CJ_RESERVE_PROC"] = os.path.join(T, "proc_leer")
+    ok(alt_ja and alt_nein, "Langläufer am echten /proc: das Kind gilt als alt, solange cj_takt jünger ist als sein Start, danach nicht")
 
 
 def _sandkasten(S, quelle_py, quelle_mjs):
@@ -1230,7 +1648,7 @@ def _test_integration(ok, T, regel):
     umg.update({"CJ_RESERVE_TMP": S, "CJ_RESERVE_REGEL": rp, "CJ_TAKT_S": "0.01", "REPO": S,
                 "CJ_RESERVE_SONDE_ATTRAPPE": json.dumps({"code": 200, "pointsInfo": {"remaining": 5000, "total": 83589}})})
     basis = dict(regel)
-    basis["warte_takt_s"] = 0.2
+    basis["warte_takt_s"] = 1                       # kleinster erlaubter Wert (Regel-Mindestwert, Prüfer 21.12.)
 
     def regel_setzen(**aend):
         x = dict(basis)
@@ -1240,8 +1658,10 @@ def _test_integration(ok, T, regel):
     def treiber(name, art):
         p = os.path.join(S, name)
         with open(p, "w") as f:
-            f.write(f"import sys\nsys.path.insert(0, {S!r})\nimport cj_takt\ncj_takt.takt()\nprint('FERTIG')\n" if art == "py"
-                    else "import { takt } from './cj_takt.mjs';\nawait takt();\nconsole.log('FERTIG');\n")
+            f.write(f"import os, sys\nsys.path.insert(0, {S!r})\nimport cj_takt\nopen(sys.argv[0] + '.start', 'w').close()\n"
+                    f"cj_takt.takt()\nprint('FERTIG')\n" if art == "py"
+                    else "import fs from 'node:fs';\nimport { takt } from './cj_takt.mjs';\nfs.writeFileSync(process.argv[1] + '.start', '');\n"
+                         "await takt();\nconsole.log('FERTIG');\n")
         return ["python3", p] if art == "py" else ["/opt/node22/bin/node", p]
 
     def lauf(name, art):
@@ -1304,32 +1724,193 @@ def _test_integration(ok, T, regel):
         with open(rp, "w") as f:
             f.write("{kaputt")
         ok(lauf(f"cj_category_fill.{art}", art), f"[{art}] unlesbare Regeldatei → takt() läuft wie vor dem 21.12. (fail-open)")
+    _test_vorrang(ok, S, umg, regel_setzen, treiber)
     py = open(quelle_py, encoding="utf-8").read()
     mjs = open(quelle_mjs, encoding="utf-8").read()
-    ok(re.search(r"\n    _vorrang_warten\(\)\n    _reserve_warten\(\)", py) is not None,
-       "cj_takt.py: _reserve_warten() direkt nach _vorrang_warten() in takt()")
-    ok(re.search(r"\n  await vorrangWarten\(\);\n  await reserveWarten\(\);", mjs) is not None,
-       "cj_takt.mjs: reserveWarten() direkt nach vorrangWarten() in takt()")
+    k_py = py.split("\ndef takt(", 1)[-1].split("\ndef ", 1)[0]
+    k_js = mjs.split("export async function takt(", 1)[-1].split("\n}\n", 1)[0]
+    ok("_reserve_warten()" in k_py and "_vorrang_warten()" in k_py and k_py.index("_reserve_warten()") < k_py.index("_vorrang_warten()"),
+       "cj_takt.py: takt() ruft _reserve_warten() VOR _vorrang_warten()")
+    ok("reserveWarten()" in k_js and "vorrangWarten()" in k_js and k_js.index("reserveWarten()") < k_js.index("vorrangWarten()"),
+       "cj_takt.mjs: takt() ruft reserveWarten() VOR vorrangWarten()")
+
+
+def _test_vorrang(ok, S, umg, regel_setzen, treiber):
+    """Prüfer-Befund 21.12. (mittel): der alte Vorrang darf die SCHARFE Reserve nicht aushebeln. (a) Wer in der Reserve wartet, setzt
+    weder die Vorrang-Datei noch eine Anteil- oder Bremsuhr; (b) bei scharfer Regel ziehen Pflicht (auch unbekannte Skripte) und
+    Bestellung trotz frischer Vorrang-Datei; (c) Import wartet weiter hinter dem Vorrang; (d) im Schatten bleibt alles wie vor dem 21.12.;
+    (e) nach einer Vorrang-Wartezeit wird die Reserve noch einmal gefragt (kein Import-Aufruf mit altem Entscheid); (f) im Schatten wird
+    ein Aufruf dabei nicht doppelt gezählt. Gewartet wird auf Zeichen der Prozesse (Startmarke, Ereignis «wartet-…»), nicht auf feste
+    Zeiten — die Maschine läuft oft unter Last."""
+    vorrang_p, specs_uhr, bremse_uhr, anteil_uhr = (os.path.join(S, n) for n in ("cj_vorrang", "cj_specs_anteil_letzter", "cj_bremse_letzter",
+                                                                             "cj_anteil_letzter"))
+    global_p = os.path.join(S, "dropship", "_cj_vorrang_global")
+
+    def aufraeumen():
+        for q in (vorrang_p, specs_uhr, bremse_uhr, anteil_uhr, global_p):
+            try:
+                os.remove(q)
+            except FileNotFoundError:
+                pass
+
+    def stand_fest(rest, basis=S):                 # frischer Stand + frische Versuchsmarke: keine Sonde in diesem Abschnitt
+        t = time.time()
+        _json_schreiben(os.path.join(basis, STAND), {"zeit": t, "rest": rest, "tag": _tag(t)})
+        _json_schreiben(os.path.join(basis, VERSUCH), {"zeit": t, "ergebnis": "ok", "rest": rest})
+
+    def starten(namen, umgebung=None):
+        for n in namen:
+            try:
+                os.remove(os.path.join(S, n + ".start"))
+            except FileNotFoundError:
+                pass
+        return {n: subprocess.Popen(treiber(n, n.rsplit(".", 1)[1]), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                    env=umgebung or umg, cwd=S) for n in namen}
+
+    def bis(bedingung, frist=45.0):
+        ende = time.time() + frist
+        while time.time() < ende and not bedingung():
+            time.sleep(0.1)
+        return bedingung()
+
+    def gestartet(namen):                          # Startmarke = Modul geladen, takt() wird gleich gerufen
+        return lambda: all(os.path.exists(os.path.join(S, n + ".start")) for n in namen)
+
+    def ereignisse(basis=S):
+        ev = []
+        for tg in {_tag(time.time()), _tag(time.time() - 300)}:
+            try:
+                ev += [z.split("\t") for z in open(os.path.join(basis, f"cj_reserve_{tg}.log"), encoding="utf-8").read().splitlines()]
+            except FileNotFoundError:
+                pass
+        return [z for z in ev if len(z) >= 8]
+
+    def wartet_in_reserve(namen, basis=S):
+        return lambda: all(any(z[1] == n and z[4].startswith("wartet-") for z in ereignisse(basis)) for n in namen)
+
+    def bleibt_stehen(prozesse, sekunden=3.0):
+        """True, wenn nach «sekunden» noch alle laufen (wer durchkäme, wäre nach Bruchteilen einer Sekunde fertig)."""
+        ende = time.time() + sekunden
+        while time.time() < ende:
+            if any(pr.poll() is not None for pr in prozesse.values()):
+                return False
+            time.sleep(0.1)
+        return True
+
+    def ernten(prozesse, frist):
+        """→ {Name: True, wenn bis zur Frist mit FERTIG beendet}; die übrigen werden getötet."""
+        ende, fertig = time.time() + frist, {}
+        for n, pr in prozesse.items():
+            try:
+                out, _e = pr.communicate(timeout=max(0.05, ende - time.time()))
+                fertig[n] = "FERTIG" in out
+            except subprocess.TimeoutExpired:
+                pr.kill()
+                pr.communicate()
+                fertig[n] = False
+        return fertig
+
+    def vorrang_frisch():
+        with open(vorrang_p, "w") as f:
+            f.write("auswahl_fehlt_messen.py")
+
+    # (a) scharf, Rest 5'000 (Import wartet), globale Bremse an: Vorrang-Skripte (py/mjs), Specs-Nachtrag und Reel-Motor (eigene Uhren),
+    #     Import mit Bremsuhr
+    aufraeumen()
+    regel_setzen(aktiv=True)
+    stand_fest(5000)
+    with open(global_p, "w") as f:
+        f.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 3600)))
+    namen = ["auswahl_fehlt_messen.py", "auswahl_fehlt_messen.mjs", "cj_specs_backfill.mjs", "cj_video_reel_engine.mjs", "cj_category_fill.py"]
+    wartend = starten(namen)
+    in_reserve = bis(wartet_in_reserve(namen))
+    laufen = [n for n, pr in wartend.items() if pr.poll() is None]
+    gesetzt = [os.path.basename(q) for q in (vorrang_p, specs_uhr, anteil_uhr, bremse_uhr) if os.path.exists(q)]
+    ernten(wartend, 0)
+    ok(in_reserve and len(laufen) == 5 and not gesetzt, "scharf, Rest 5'000: wer in der Reserve wartet, setzt weder Vorrang-Datei noch "
+       f"Specs-, Anteil- oder Bremsuhr (in der Reserve {in_reserve}, wartend {len(laufen)}/5, gesetzt {gesetzt})")
+    # nach der Reserve setzt ein Vorrang-Skript seine Datei wie bisher (der alte Vorrang gilt unter den Import-Skripten weiter)
+    aufraeumen()
+    regel_setzen(aktiv=False)
+    fertig = ernten(starten(["auswahl_fehlt_messen.py"]), 45)
+    ok(all(fertig.values()) and os.path.exists(vorrang_p), "nach der Reserve setzt ein Vorrang-Skript die Vorrang-Datei wie bisher")
+    # (b)+(c) scharf, frische Vorrang-Datei, Rest 50'000 (über jeder Schwelle): Pflicht/Bestellung ziehen, Import wartet hinter dem Vorrang
+    regel_setzen(aktiv=True)
+    stand_fest(50000)
+    vorrang_frisch()
+    imp_namen = ["cj_versand_ch_sichtbar.py", "cj_versand_ch_sichtbar.mjs"]
+    imp = starten(imp_namen)
+    fertig = ernten(starten(["cj_verfuegbarkeit.py", "cj_varianten_wache.py", "cj_lager_abgleich.py", "neues_werkzeug_2212.py",
+                             "cj_stock_guard.mjs", "neues_werkzeug_2212.mjs", "cj_ausgelistet_sichtbar.py", "cj_order_engine.mjs"]), 45)
+    vorrang_frisch()
+    imp_steht = bis(gestartet(imp_namen)) and bleibt_stehen(imp)
+    ernten(imp, 0)
+    ok(all(fertig.values()), "scharf, frische Vorrang-Datei: Pflicht (cj_verfuegbarkeit, cj_varianten_wache, cj_lager_abgleich, cj_stock_guard, "
+       f"unbekannte Skripte) und Bestellung ziehen — hängen: {[n for n, v in fertig.items() if not v]}")
+    ok(imp_steht, "scharf, frische Vorrang-Datei, Rest 50'000: Import wartet weiter hinter dem Vorrang")
+    # (d) Schatten, frische Vorrang-Datei: Pflicht ausserhalb IMMER_FREI wartet wie vor dem 21.12.
+    regel_setzen(aktiv=False)
+    vorrang_frisch()
+    sch_namen = ["cj_verfuegbarkeit.py", "cj_verfuegbarkeit.mjs"]
+    sch = starten(sch_namen)
+    sch_steht = bis(gestartet(sch_namen)) and bleibt_stehen(sch)
+    ernten(sch, 0)
+    ok(sch_steht, "Schatten, frische Vorrang-Datei: Pflicht ausserhalb IMMER_FREI wartet wie vor dem 21.12.")
+    # (e)+(f) nach der Vorrang-Wartezeit (≥ eine 10-s-Runde) wird die Reserve NOCH EINMAL gefragt.
+    #   (e) scharf: Import geht mit Rest 50'000 in den Vorrang; währenddessen fällt der Rest auf 5'000 → nach dem Vorrang wartet er in der Reserve.
+    #   (f) Schatten (eigener Stand-Ordner, eigene Regel): der Aufruf ist vor dem Vorrang als «hätte gewartet» gezählt → danach nicht noch einmal.
+    F = os.path.join(S, "schatten")
+    os.makedirs(F, exist_ok=True)
+    rp_f = os.path.join(F, "regel.json")
+    with open(umg["CJ_RESERVE_REGEL"], encoding="utf-8") as f:
+        r_f = json.load(f)
+    r_f.update(aktiv=False, aus=False)
+    _json_schreiben(rp_f, r_f)
+    umg_f = dict(umg, CJ_RESERVE_TMP=F, CJ_RESERVE_REGEL=rp_f)
+    regel_setzen(aktiv=True)
+    stand_fest(50000)
+    stand_fest(5000, F)
+    vorrang_frisch()
+    e_namen, f_namen = ["cj_versand_ch_guard.py", "cj_bild_backfill.mjs"], ["cj_versand_ch_revive.py", "cj_reviews_import.mjs"]
+    e_pr, f_pr = starten(e_namen), starten(f_namen, umg_f)
+    da = bis(gestartet(e_namen + f_namen))
+    vorrang_frisch()
+    steht = da and bleibt_stehen(dict(e_pr, **f_pr), 2.0)
+    stand_fest(5000)                               # der Rest ist inzwischen unter die Reserve gefallen
+    alt_t = time.time() - 300
+    os.utime(vorrang_p, (alt_t, alt_t))            # der Vorrang ist vorbei (Datei älter als 120 s) → die Warteschleife endet in ≤ 10 s
+    e_wartet = bis(wartet_in_reserve(e_namen), 60)
+    e_laeuft = [n for n, pr in e_pr.items() if pr.poll() is None]
+    f_fertig = ernten(f_pr, 60)
+    ernten(e_pr, 0)
+    ok(steht and e_wartet and len(e_laeuft) == 2, "scharf: nach der Vorrang-Wartezeit fragt takt() die Reserve noch einmal — der Rest fiel "
+       f"inzwischen auf 5'000, der Import wartet (im Vorrang {steht}, wartet in der Reserve {e_wartet}, läuft noch {len(e_laeuft)}/2)")
+    gezaehlt = {n: sum(int(z[7]) if z[7].isdigit() else 1 for z in ereignisse(F) if z[1] == n and z[4].startswith("haette-")) for n in f_namen}
+    ok(all(f_fertig.values()) and all(v == 1 for v in gezaehlt.values()),
+       f"Schatten: ein Aufruf mit Vorrang-Wartezeit wird als «hätte gewartet» EINMAL gezählt, nicht doppelt — {gezaehlt}, fertig {f_fertig}")
+    aufraeumen()
 
 
 def _test_gleichlauf(ok, T, regel):
-    namen, entsch = _faelle()
+    namen, entsch, vorrang = _faelle()
     p = os.path.join(T, "faelle.json")
     with open(p, "w") as f:
-        json.dump({"regel": regel, "namen": namen, "entscheide": entsch}, f)
+        json.dump({"regel": regel, "namen": namen, "entscheide": entsch, "vorrang": vorrang}, f)
     r = subprocess.run(["/opt/node22/bin/node", os.path.join(HIER, "cj_punkte_reserve.mjs"), "--faelle", p],
                        capture_output=True, text=True, timeout=60)
     try:
         js = json.loads(r.stdout)
     except Exception:
         js = None
-    py = _ergebnisse_py(regel, namen, entsch)
+    py = _ergebnisse_py(regel, namen, entsch, vorrang)
     abw = []
     if isinstance(js, dict):
         abw = [f"K{i}" for i, (a, b) in enumerate(zip(py["klassen"], js.get("klassen", []))) if a != b]
         abw += [f"E{i}" for i, (a, b) in enumerate(zip(py["entscheide"], js.get("entscheide", []))) if a != b]
-    ok(isinstance(js, dict) and len(js.get("klassen", [])) == len(namen) and len(js.get("entscheide", [])) == len(entsch) and not abw,
-       f"Gleichlauf Python = Node: {len(namen)} Klassen + {len(entsch)} Entscheidungen gleich {abw[:6]}"
+        abw += [f"V{i}" for i, (a, b) in enumerate(zip(py["vorrang"], js.get("vorrang", []))) if a != b]
+    ok(isinstance(js, dict) and len(js.get("klassen", [])) == len(namen) and len(js.get("entscheide", [])) == len(entsch)
+       and len(js.get("vorrang", [])) == len(vorrang) and not abw,
+       f"Gleichlauf Python = Node: {len(namen)} Klassen + {len(entsch)} Entscheidungen + {len(vorrang)} Vorrang-Fälle gleich {abw[:6]}"
        + ("" if isinstance(js, dict) else f" — Node: {(r.stderr or r.stdout)[-200:]}"))
 
 
@@ -1344,8 +1925,8 @@ MUTANTEN = [
     ("unbekanntes Skript als Import", "py", "unbekannt_pflicht", "return \"pflicht\"", "return \"import\"", "kern"),
     ("unbekannter Stand bremst Pflicht", "py", "pflicht_unbekannt", "return True, \"unbekannt-pflicht\"", "return False, \"unbekannt-pflicht\"", "kern"),
     ("Pflicht an der Import-Reserve", "py", "boden_pflicht", "return regel[\"boden_pflicht\"]", "return regel[\"reserve_import\"]", "kern"),
-    ("23-Uhr-Rampe fehlt", "py", "rampe", "if time.gmtime(jetzt).tm_hour >= regel[\"import_rampe_ab_uhr_utc\"]:", "if False:", "kern"),
-    ("Stand gilt beliebig lange", "py", "stand_alter", "alter > regel[\"stand_gueltig_s\"]", "alter > 10 ** 9", "kern"),
+    ("23-Uhr-Rampe fehlt", "py", "rampe", "return time.gmtime(jetzt).tm_hour >= regel[\"import_rampe_ab_uhr_utc\"]", "return False", "kern"),
+    ("Stand gilt beliebig lange", "py", "stand_alter", "alter > gueltig", "alter > 10 ** 9", "kern"),
     ("Schatten bremst doch", "py", "schatten", "if not regel.get(\"aktiv\"):", "if False:", "kern"),
     ("Sonde auf kostenpflichtigem Endpunkt", "py", "sonde_url", "/product/productComments", "/product/query", "kern"),
     ("Sonde ohne Ratenbremse", "py", "sonde_rate", "return jetzt - os.stat(_pfad(VERSUCH)).st_mtime >= regel[\"stand_frisch_s\"]", "return True", "kern"),
@@ -1358,13 +1939,70 @@ MUTANTEN = [
     ("JS: unbekannter Stand lässt Import laufen", "mjs", "unbekannt_import", "return [false, 'unbekannt',", "return [true, 'unbekannt',", "kern"),
     ("JS: Tageswechsel setzt nicht zurück", "mjs", "tageswechsel", "if (tag(zeit) !== tag(jetzt))", "if (false)", "kern"),
     ("JS: unbekanntes Skript als Import", "mjs", "unbekannt_pflicht", "return 'pflicht';", "return 'import';", "kern"),
-    ("JS: 23-Uhr-Rampe fehlt", "mjs", "rampe", "if (new Date(jetzt * 1000).getUTCHours() >= regel.import_rampe_ab_uhr_utc)", "if (false)", "kern"),
+    ("JS: 23-Uhr-Rampe fehlt", "mjs", "rampe", "new Date(jetzt * 1000).getUTCHours() >= regel.import_rampe_ab_uhr_utc", "false", "kern"),
     ("JS: Schatten bremst doch", "mjs", "schatten", "if (!regel.aktiv)", "if (false)", "kern"),
     ("Takt-Haken (py) ohne try", "takt_py", "haken_try", "except Exception as _e:", "except ZeroDivisionError as _e:", "integration"),
-    ("Takt-Haken (py) fehlt", "takt_py", "haken_ruf", "_reserve_warten()", "pass", "integration"),
+    ("Takt-Haken (py) fehlt", "takt_py", "haken_ruf", "_reserve_warten()", "None", "integration"),
     ("Takt-Haken (mjs) ohne catch", "takt_mjs", "haken_try", "} catch (e) { reserveFehler(e); }", "} catch (e) { throw e; }", "integration"),
-    ("Takt-Haken (mjs) fehlt", "takt_mjs", "haken_ruf", "await reserveWarten();", ";", "integration"),
+    ("Takt-Haken (mjs) fehlt", "takt_mjs", "haken_ruf", "await reserveWarten()", "null", "integration"),
+    # Prüfer-Nachtrag 21.12.
+    ("Rampe nutzt den Bestell-Boden", "py", "rampe_boden", 'return regel["boden_import_rampe"]', 'return regel["boden_pflicht"]', "kern"),
+    ("Regel: Mindestwerte fehlen", "py", "regel_mindest", "if r[k] < mindest:", "if False:", "kern"),
+    ("Regel: Stand gilt kürzer als frisch", "py", "regel_gueltig",
+     'if not r["stand_frisch_s"] <= r["stand_gueltig_rampe_s"] <= r["stand_gueltig_s"]:', "if False:", "kern"),
+    ("Rampe: Stand gilt 300 s statt 120 s", "py", "rampe_gueltig", 'regel["stand_gueltig_rampe_s"] if kl == "import" and in_rampe(jetzt, regel) else None',
+     "None", "kern"),
+    ("JS: Rampe: Stand gilt 300 s statt 120 s", "mjs", "rampe_gueltig", "kl === 'import' && inRampe(jetzt, regel) ? regel.stand_gueltig_rampe_s : regel.stand_gueltig_s",
+     "regel.stand_gueltig_s", "kern"),
+    ("JS: Regel: Stand gilt kürzer als frisch", "mjs", "regel_gueltig",
+     "if (!(r.stand_frisch_s <= r.stand_gueltig_rampe_s && r.stand_gueltig_rampe_s <= r.stand_gueltig_s))", "if (false)", "kern"),
+    ("Regel: Rampen-Boden ungeprüft", "py", "regel_rampe_boden",
+     'if not r["boden_pflicht"] <= r["boden_import_rampe"] <= r["reserve_import"]:', "if False:", "kern"),
+    ("Vorrang-Umgehung auch im Schatten", "py", "vorrang_schatten", 'if regel.get("aus") or not regel.get("aktiv"):', 'if regel.get("aus"):', "kern"),
+    ("Vorrang-Umgehung auch für Import", "py", "vorrang_klasse", 'in ("bestellung", "pflicht")', 'in ("bestellung", "pflicht", "import")', "kern"),
+    ("Ampel: Fehler ausserhalb der Regel heisst «Regel unlesbar»", "py", "ampel_fehler", "⚠️ Ampel-Fehler (", "⚠️ Regel unlesbar (", "kern"),
+    ("Ampel: Regel nicht zuerst gelesen", "py", "ampel_regel_zuerst", "regel_lesen()", "pass", "kern"),
+    ("Ampel: Langläufer bei scharfer Regel ohne ⚠️", "py", "ampel_alt", "if aktiv:", "if False:", "kern"),
+    ("Langläufer: alter Takt nicht erkannt", "py", "altlaeufer", "if start < stand_ab - 1:", "if False:", "kern"),
+    ("Scharf-Prüfung übersieht Langläufer", "py", "scharf_alt", "if alt:", "if False:", "kern"),
+    ("Schalten: scharf trotz nicht bestandener Scharf-Prüfung", "py", "schalten_tor", "if not bereit:", "if False:", "kern"),
+    ("JS: Rampe nutzt den Bestell-Boden", "mjs", "rampe_boden", "return regel.boden_import_rampe;", "return regel.boden_pflicht;", "kern"),
+    ("JS: Sonde ohne Ratenbremse", "mjs", "sonde_rate", "return jetzt - fs.statSync(pfad(VERSUCH)).mtimeMs / 1000 >= regel.stand_frisch_s;",
+     "return true;", "kern"),
+    ("JS: Regel-Mindestwerte fehlen", "mjs", "regel_mindest", "if (r[k] < m) throw", "if (false) throw", "kern"),
+    ("JS: Vorrang-Umgehung auch im Schatten", "mjs", "vorrang_schatten", "if (r.aus || !r.aktiv) return false;", "if (r.aus) return false;", "kern"),
+    ("JS: Vorrang-Umgehung auch für Import", "mjs", "vorrang_klasse", "['bestellung', 'pflicht'].includes(",
+     "['bestellung', 'pflicht', 'import'].includes(", "kern"),
+    ("Takt (py): Vorrang vor der Reserve", "takt_py", "haken_ruf", "_reserve_warten()", "(_vorrang_warten(), _reserve_warten())[1]", "integration"),
+    ("Takt (py): nach der Vorrang-Wartezeit kein neuer Reserve-Entscheid", "takt_py", "nach_vorrang",
+     "if time.monotonic() - t0 >= NACH_VORRANG_S and grund in RESERVE_NEU_FRAGEN:", "if False:", "integration"),
+    ("Takt (py): Schatten-Aufruf nach der Vorrang-Wartezeit doppelt gezählt", "takt_py", "nach_vorrang", "and grund in RESERVE_NEU_FRAGEN", "and True",
+     "integration"),
+    ("Takt (py): Pflicht wartet im alten Vorrang", "takt_py", "vorrang_pflicht", "if _reserve_vorrang_frei(name):", "if False:", "integration"),
+    ("Takt (py): Vorrang-Umgehung ohne try", "takt_py", "vorrang_try", "except Exception:", "except ZeroDivisionError:", "integration"),
+    ("Takt (mjs): Vorrang vor der Reserve", "takt_mjs", "haken_ruf", "await reserveWarten()", "(await vorrangWarten(), await reserveWarten())",
+     "integration"),
+    ("Takt (mjs): nach der Vorrang-Wartezeit kein neuer Reserve-Entscheid", "takt_mjs", "nach_vorrang",
+     "if (Date.now() - t0 >= NACH_VORRANG_MS && RESERVE_NEU_FRAGEN.includes(grund))", "if (false)", "integration"),
+    ("Takt (mjs): Schatten-Aufruf nach der Vorrang-Wartezeit doppelt gezählt", "takt_mjs", "nach_vorrang", "&& RESERVE_NEU_FRAGEN.includes(grund)", "&& true",
+     "integration"),
+    ("Takt (mjs): Pflicht wartet im alten Vorrang", "takt_mjs", "vorrang_pflicht", "if (await reserveVorrangFrei(name)) return;",
+     "if (false) return;", "integration"),
+    ("Takt (mjs): Vorrang-Umgehung ohne catch", "takt_mjs", "vorrang_try", "} catch { return false; }", "} catch (e) { throw e; }", "integration"),
 ]
+
+
+def _syntax_ok(pfad):
+    if pfad.endswith(".py"):
+        try:
+            compile(open(pfad, encoding="utf-8").read(), pfad, "exec")
+            return True
+        except SyntaxError:
+            return False
+    try:
+        return subprocess.run(["/opt/node22/bin/node", "--check", pfad], capture_output=True, timeout=120).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
 
 
 def _mutiert(txt, marke, alt, neu):
@@ -1402,10 +2040,12 @@ def mutation():
 
         def selbsttest_in(d, pfade, teil):
             umg = dict(os.environ)
+            tmpdir = os.path.join(d, "tmp")       # Wegwerf-Ordner der Kopie liegen IN der Mutationsprobe: schreibt eine Waise (Attrappen-Sonde
+            os.makedirs(tmpdir, exist_ok=True)     # eines getöteten Test-Kinds) noch nach dem Aufräumen der Kopie, bleibt nichts in /tmp liegen
             umg.update({"CJ_RESERVE_TEIL": teil, "CJ_RESERVE_TAKT_QUELLE_PY": pfade["takt_py"],
-                        "CJ_RESERVE_TAKT_QUELLE_MJS": pfade["takt_mjs"]})
+                        "CJ_RESERVE_TAKT_QUELLE_MJS": pfade["takt_mjs"], "TMPDIR": tmpdir})
             try:
-                p = subprocess.run(["python3", pfade["py"], "--selbsttest"], capture_output=True, text=True, timeout=180,
+                p = subprocess.run(["python3", pfade["py"], "--selbsttest"], capture_output=True, text=True, timeout=300,
                                    env=umg, cwd=_repo())
             except subprocess.TimeoutExpired:                 # hängt = hat gewartet, wo es nicht durfte → rot
                 return 124, "Zeitüberschreitung"
@@ -1418,6 +2058,7 @@ def mutation():
         if not gruen:
             fehler.append("Gegenprobe rot")
             print("\n".join(z for z in out.splitlines() if "FEHL" in z)[:2000])
+        jobs = []
         for i, (name, art, marke, alt, neu, teil) in enumerate(MUTANTEN):
             txt = _mutiert(open(quellen[art], encoding="utf-8").read(), marke, alt, neu)
             if txt is None:
@@ -1425,7 +2066,15 @@ def mutation():
                 print(f"  FEHL Mutante «{name}»: Marke «MUT {marke}» oder Text nicht eindeutig gefunden")
                 continue
             d, pf = kopie(f"m{i:02d}", (art, txt))
-            rc, out = selbsttest_in(d, pf, teil)
+            if not _syntax_ok(pf[art]):                        # sonst wäre der Selbsttest aus dem falschen Grund rot
+                fehler.append(f"Mutante «{name}»: kein gültiger Code")
+                print(f"  FEHL Mutante «{name}»: die mutierte Datei ist kein gültiger Code (rot aus dem falschen Grund zählt nicht)")
+                continue
+            jobs.append((name, d, pf, teil))
+        from concurrent.futures import ThreadPoolExecutor   # je Kopie eigene Wegwerf-Ordner und eigenes Prozess-Kind: unabhängig
+        with ThreadPoolExecutor(max_workers=max(1, int(os.environ.get("CJ_RESERVE_MUT_PARALLEL", "4")))) as ex:
+            ergebnisse = list(ex.map(lambda j: selbsttest_in(j[1], j[2], j[3]), jobs))
+        for (name, _d, _pf, _teil), (rc, out) in zip(jobs, ergebnisse):
             if rc != 0:
                 rot += 1
                 print(f"  OK   Mutante «{name}» → Selbsttest rot")
@@ -1433,7 +2082,11 @@ def mutation():
                 fehler.append(f"Mutante «{name}» überlebt")
                 print(f"  FEHL Mutante «{name}» überlebt (Selbsttest grün)")
     finally:
-        shutil.rmtree(basis, ignore_errors=True)
+        for _ in range(3):                         # eine späte Waise kann noch schreiben: bis zu dreimal aufräumen
+            shutil.rmtree(basis, ignore_errors=True)
+            if not os.path.exists(basis):
+                break
+            time.sleep(1)
     print(f"MUTATION cj_punkte_reserve: {rot}/{len(MUTANTEN)} Mutanten rot, Gegenprobe {'grün' if 'Gegenprobe rot' not in fehler else 'ROT'}"
           f" — {'GRÜN' if not fehler else 'ROT'}")
     return 0 if not fehler else 1
@@ -1455,6 +2108,16 @@ def main(argv):
         except Exception as e:                                   # die Ampel darf nie still fehlen
             print(f"CJ-RESERVE: unklar (Ampel: {type(e).__name__}: {str(e)[:80]})")
         return 0
+    if "--scharf-pruefen" in argv:
+        bereit, gruende = scharf_pruefen()
+        print("SCHARF-PRÜFUNG: " + ("technisch BEREIT (kein alter Takt im Speicher, /tmp-Spiegel aktuell, Sonde ok, 0 Haken-Fehler heute) — "
+                                    "Schattentag auswerten (--tage 3), dann in data/cj_punkte_regel.json «aktiv»: true und «aktiv_seit» (ISO UTC) setzen"
+                                    if bereit else "NICHT BEREIT — " + " · ".join(gruende)))
+        return 0 if bereit else 1
+    if "--scharf-schalten" in argv or "--schatten-schalten" in argv:
+        ok_, text = schalten("--scharf-schalten" in argv)
+        print("CJ-RESERVE schalten: " + text)
+        return 0 if ok_ else 1
     if "--sonde" in argv:
         skript = argv[argv.index("--skript") + 1] if "--skript" in argv and argv.index("--skript") + 1 < len(argv) else "sonde-cli"
         regel = regel_lesen()

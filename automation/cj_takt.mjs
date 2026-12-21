@@ -22,6 +22,7 @@ async function vorrangWarten() {
   const name = (process.argv[1] || '?').split('/').pop();
   if (VORRANG_SKRIPTE.some(v => name.startsWith(v))) { try { fs.writeFileSync(VORRANG_DATEI, name); } catch {} return; }
   if (IMMER_FREI.some(v => name.startsWith(v))) return;
+  if (await reserveVorrangFrei(name)) return;  // MUT vorrang_pflicht
   // Globaler Vorrang (siehe cj_takt.py): Repo-Datei dropship/_cj_vorrang_global mit ISO-Enddatum → gemeinsamer Abstand je
   // Maschine (/tmp/cj_bremse_letzter, GLOBAL_ABSTAND_S = 180 s) für alle nicht dringenden Aufrufe.
   try {
@@ -89,22 +90,42 @@ async function vorrangWarten() {
 // Regel data/cj_punkte_regel.json, Logik cj_punkte_reserve.mjs; «aktiv»: false = nur zählen). Jeder Fehler dort verhindert NIE einen CJ-Aufruf:
 // der Takt läuft wie vor dem 21.12., eine Zeile geht nach /tmp/cj_reserve_fehler.log (höchstens eine je Minute und Prozess).
 let reserveLaden = null, reserveFehlerT = 0;   // EIN Ladeversuch je Prozess, auch bei gleichzeitigen takt()-Aufrufen
+const NACH_VORRANG_MS = 5000;   // hielt der alte Vorrang (Warteschleife, Anteil-Uhr, Global-Bremse) länger auf, ist der Reserve-Entscheid alt → noch einmal fragen
+const RESERVE_NEU_FRAGEN = ['ueber', 'unbekannt-pflicht', 'freigegeben'];   // nur nach einem «frei»: ein Schatten-Aufruf ist schon gezählt
 function reserveFehler(e) {
   const t = Date.now();
   if (t - reserveFehlerT < 60000) return;
   reserveFehlerT = t;
   try { fs.appendFileSync('/tmp/cj_reserve_fehler.log', `${Math.floor(t / 1000)}\t${(process.argv[1] || '?').split('/').pop()}\t${process.pid}\t${String((e && e.message) || e).replace(/\s+/g, ' ').slice(0, 160)}\n`); } catch {}
 }
-async function reserveWarten() {
+// Nachtrag 21.12. abends (Prüfer-Befund): bei SCHARFER Reserve überspringen Bestellung und Pflicht den alten Vorrang samt Global-Bremse (die
+// Vorrang-Skripte sind Import-Klasse und hielten die Lagerprüfungen ausserhalb IMMER_FREI bis zu 90 min auf). Schatten, «aus», fehlendes oder
+// kaputtes Modul, unlesbare Regel → false: Takt wie vor dem 21.12.
+async function reserveVorrangFrei(name) {
   try {
     if (!reserveLaden) reserveLaden = import('./cj_punkte_reserve.mjs').catch(e => { reserveFehler(e); return null; });
     const mod = await reserveLaden;
-    if (mod) await mod.warten((process.argv[1] || '?').split('/').pop());
+    return !!(mod && typeof mod.vorrangFrei === 'function' && mod.vorrangFrei(name));
+  } catch { return false; }  // MUT vorrang_try
+}
+async function reserveWarten() {   // → Grund aus cj_punkte_reserve.mjs warten() oder null (Modul fehlt oder wirft)
+  try {
+    if (!reserveLaden) reserveLaden = import('./cj_punkte_reserve.mjs').catch(e => { reserveFehler(e); return null; });
+    const mod = await reserveLaden;
+    if (mod) return await mod.warten((process.argv[1] || '?').split('/').pop());
   } catch (e) { reserveFehler(e); }  // MUT haken_try
+  return null;
 }
 export async function takt(abstand = ABSTAND) {
+  // 21.12. (Prüfer-Befund): ERST die Reserve, DANN der alte Vorrang samt Global-Bremse und Anteil-Uhren — wer in der Reserve wartet, setzt
+  // weder /tmp/cj_vorrang noch eine Grind-/Specs-/Anteil-/Bremsuhr. Hat der alte Vorrang danach länger als NACH_VORRANG_MS aufgehalten, ist der
+  // Entscheid alt: die Reserve wird noch einmal gefragt (ohne zweite Vorrang-Runde).
+  const grund = await reserveWarten();  // MUT haken_ruf
+  const t0 = Date.now();
   await vorrangWarten();
-  await reserveWarten();  // MUT haken_ruf
+  if (Date.now() - t0 >= NACH_VORRANG_MS && RESERVE_NEU_FRAGEN.includes(grund)) {  // MUT nach_vorrang
+    await reserveWarten();
+  }
   await sperren();
   let start;
   try {

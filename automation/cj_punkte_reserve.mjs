@@ -1,7 +1,8 @@
 // cj_punkte_reserve.mjs — Node-Hälfte der CJ-Punkte-Reserve (21.12.2026, Betreiber «cj produkten lager sync?»).
 // Dieselbe Regel (data/cj_punkte_regel.json) und dieselben Entscheidungen wie automation/cj_punkte_reserve.py — dort steht das WARUM,
-// die Zahlen und der Rückbau. Gerufen von cj_takt.mjs takt() (nach der Vorrang-Wartezeit, in try/catch: ein Fehler hier verhindert nie
-// einen CJ-Aufruf). Die Gratis-Sonde (productComments, 0 Punkte) macht IMMER die Python-Hälfte (`python3 cj_punkte_reserve.py --sonde`):
+// die Zahlen und der Rückbau. Gerufen von cj_takt.mjs takt() (VOR der alten Vorrang-Wartezeit, in try/catch: ein Fehler hier verhindert nie
+// einen CJ-Aufruf); vorrangFrei() entscheidet dort, ob Bestellung/Pflicht bei scharfer Regel den alten Vorrang überspringen.
+// Die Gratis-Sonde (productComments, 0 Punkte) macht IMMER die Python-Hälfte (`python3 cj_punkte_reserve.py --sonde`):
 // EINE Umsetzung von Takt-Platz, Token-Kette und Auswertung, höchstens eine Sonde je 60 s für alle Prozesse.
 //   node automation/cj_punkte_reserve.mjs --selbsttest        warten()-Fälle mit Attrappen-Uhr und Attrappen-Sonde (Wegwerf-Ordner)
 //   node automation/cj_punkte_reserve.mjs --faelle <datei>     Gleichlauf: Klassen + Entscheidungen für den Python-Selbsttest
@@ -14,7 +15,9 @@ import { fileURLToPath } from 'node:url';
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const PY = path.join(HIER, 'cj_punkte_reserve.py');
 const KLASSEN = ['bestellung', 'pflicht', 'import'];
-const ZAHLEN = ['reserve_import', 'boden_pflicht', 'import_rampe_ab_uhr_utc', 'stand_frisch_s', 'stand_gueltig_s', 'warte_takt_s', 'warte_meldung_s'];
+const ZAHLEN = ['reserve_import', 'boden_pflicht', 'boden_import_rampe', 'import_rampe_ab_uhr_utc', 'stand_frisch_s', 'stand_gueltig_s', 'stand_gueltig_rampe_s',
+  'warte_takt_s', 'warte_meldung_s'];
+const MINDEST = { stand_frisch_s: 30, warte_takt_s: 1 };   // = cj_punkte_reserve.py (Prüfer 21.12.: 0 = Sonde je Takt-Aufruf bzw. Warteschleife ohne Pause)
 const STAND = 'cj_punkte_stand.json', VERSUCH = 'cj_punkte_sonde_versuch.json';
 
 const basis = () => process.env.CJ_RESERVE_TMP || '/tmp';
@@ -39,6 +42,11 @@ export function regelPruefen(r) {
   }
   if (r.import_rampe_ab_uhr_utc > 24) throw new Error('Regel: import_rampe_ab_uhr_utc ausserhalb 0–24');
   if (r.boden_pflicht > r.reserve_import) throw new Error('Regel: boden_pflicht über reserve_import');
+  if (!(r.boden_pflicht <= r.boden_import_rampe && r.boden_import_rampe <= r.reserve_import)) throw new Error('Regel: boden_import_rampe ausserhalb boden_pflicht … reserve_import');  // MUT regel_rampe_boden
+  for (const [k, m] of Object.entries(MINDEST)) if (r[k] < m) throw new Error(`Regel: ${k} unter ${m} s`);  // MUT regel_mindest
+  if (!(r.stand_frisch_s <= r.stand_gueltig_rampe_s && r.stand_gueltig_rampe_s <= r.stand_gueltig_s)) {  // MUT regel_gueltig
+    throw new Error('Regel: stand_frisch_s ≤ stand_gueltig_rampe_s ≤ stand_gueltig_s verletzt');
+  }
   if (typeof r.aktiv !== 'boolean') throw new Error('Regel: aktiv muss true oder false sein');
   const kl = r.klassen;
   if (!kl || typeof kl !== 'object' || KLASSEN.some(k => !Array.isArray(kl[k]))) throw new Error('Regel: klassen bestellung/pflicht/import fehlen');
@@ -71,33 +79,50 @@ function ganz(v) {
   return null;
 }
 
-export function restAusStand(stand, jetzt, regel) {
+export function restAusStand(stand, jetzt, regel, gueltig = regel.stand_gueltig_s) {
   if (!stand || typeof stand !== 'object' || Array.isArray(stand)) return null;
   const zeit = typeof stand.zeit === 'number' ? stand.zeit : (typeof stand.zeit === 'string' && stand.zeit.trim() !== '' ? Number(stand.zeit) : NaN);
   const rest = ganz(stand.rest);
   if (!Number.isFinite(zeit) || rest === null) return null;
   if (tag(zeit) !== tag(jetzt)) return null;  // MUT tageswechsel
   const alter = jetzt - zeit;
-  if (alter < -60 || alter > regel.stand_gueltig_s) return null;  // MUT stand_alter
+  if (alter < -60 || alter > gueltig) return null;  // MUT stand_alter
   return rest;
+}
+
+export function inRampe(jetzt, regel) {
+  return new Date(jetzt * 1000).getUTCHours() >= regel.import_rampe_ab_uhr_utc;  // MUT rampe
 }
 
 export function schwelle(kl, jetzt, regel) {
   if (kl === 'pflicht') return regel.boden_pflicht;  // MUT boden_pflicht
-  if (new Date(jetzt * 1000).getUTCHours() >= regel.import_rampe_ab_uhr_utc) return regel.boden_pflicht;  // MUT rampe
+  if (inRampe(jetzt, regel)) {
+    return regel.boden_import_rampe;  // MUT rampe_boden
+  }
   return regel.reserve_import;
 }
 
 export function entscheid(kl, stand, jetzt, regel) {
   if (kl === 'bestellung') return [true, 'bestellung', null, null];  // MUT bestellung_frei
   const s = schwelle(kl, jetzt, regel);
-  const rest = restAusStand(stand, jetzt, regel);
+  // In der Rampe gilt ein Stand für den Import nur stand_gueltig_rampe_s (siehe cj_punkte_reserve.py entscheid()).
+  const gueltig = kl === 'import' && inRampe(jetzt, regel) ? regel.stand_gueltig_rampe_s : regel.stand_gueltig_s;  // MUT rampe_gueltig
+  const rest = restAusStand(stand, jetzt, regel, gueltig);
   if (rest === null) {
     if (kl === 'pflicht') return [true, 'unbekannt-pflicht', null, s];  // MUT pflicht_unbekannt
     return [false, 'unbekannt', null, s];  // MUT unbekannt_import
   }
   if (rest > s) return [true, 'ueber', rest, s];  // MUT reserve
   return [false, 'reserve', rest, s];
+}
+
+// Für cj_takt.mjs vorrangWarten() (= vorrang_frei in cj_punkte_reserve.py): bei SCHARFER Regel überspringen Bestellung und Pflicht den alten
+// Vorrang samt Global-Bremse (die Vorrang-Skripte sind Import-Klasse); Schatten, «aus», GitHub Actions → false (Takt wie vor dem 21.12.).
+export function vorrangFrei(name, regel = null, umgebung = process.env) {
+  if (umgebung.GITHUB_ACTIONS === 'true') return false;
+  const r = regel || regelLesen();
+  if (r.aus || !r.aktiv) return false;  // MUT vorrang_schatten
+  return ['bestellung', 'pflicht'].includes(klasse(name, r, umgebung));  // MUT vorrang_klasse
 }
 
 // ── Stand, Sonde (über die Python-Hälfte), Ereignisse ───────────────────────────────────────────────────────────────────────
@@ -107,7 +132,7 @@ export function standFrisch(stand, jetzt, regel) {
   return restAusStand(stand, jetzt, regel) !== null && jetzt - Number(stand.zeit) <= regel.stand_frisch_s;
 }
 export function sondeFaellig(jetzt, regel) {
-  try { return jetzt - fs.statSync(pfad(VERSUCH)).mtimeMs / 1000 >= regel.stand_frisch_s; } catch { return true; }
+  try { return jetzt - fs.statSync(pfad(VERSUCH)).mtimeMs / 1000 >= regel.stand_frisch_s; } catch { return true; }  // MUT sonde_rate
 }
 function sondeAnstossen(name) {
   return new Promise(res => {
@@ -199,6 +224,8 @@ function faelle(datei) {
   return {
     klassen: d.namen.map(([n, k]) => klasse(n, regel, k ? { CJ_KLASSE: k } : {})),
     entscheide: d.entscheide.map(([kl, st, j]) => entscheid(kl, st, j, regel)),
+    vorrang: (d.vorrang || []).map(([n, k, a, aus, gh]) => vorrangFrei(n, { ...regel, aktiv: a, aus },
+      { ...(k ? { CJ_KLASSE: k } : {}), ...(gh ? { GITHUB_ACTIONS: 'true' } : {}) })),
   };
 }
 
@@ -215,7 +242,8 @@ async function selbsttest() {
     Object.assign(process.env, { CJ_RESERVE_TMP: T, CJ_RESERVE_REGEL: path.join(T, 'regel.json'), CJ_TAKT_S: '0.01' });
     const echt = regelLesen(path.join(repo(), 'data', 'cj_punkte_regel.json'));
     const testregel = { ...JSON.parse(JSON.stringify(echt)), aktiv: false, aus: false, aktiv_seit: null, reserve_import: 12000, boden_pflicht: 500,
-      import_rampe_ab_uhr_utc: 23, stand_frisch_s: 60, stand_gueltig_s: 300, warte_takt_s: 30, warte_meldung_s: 600 };
+      boden_import_rampe: 2500, import_rampe_ab_uhr_utc: 23, stand_frisch_s: 60, stand_gueltig_s: 300, stand_gueltig_rampe_s: 120, warte_takt_s: 30,
+      warte_meldung_s: 600 };
     const regelSchreiben = (aend = {}) => { fs.writeFileSync(path.join(T, 'regel.json'), JSON.stringify({ ...testregel, ...aend })); cache = { schluessel: null, regel: null }; };
     const standSetzen = (zeit, rest) => {
       fs.writeFileSync(pfad(STAND), JSON.stringify({ zeit, rest, tag: tag(zeit) }));
@@ -228,6 +256,18 @@ async function selbsttest() {
 
     regelSchreiben();
     const now = Date.now() / 1000, j = () => now;
+    // Prüfer 21.12.: Regel-Mindestwerte und Rampen-Boden (wie regel_pruefen in cj_punkte_reserve.py)
+    const kaputt = aend => { try { regelPruefen({ ...testregel, ...aend }); return false; } catch { return true; } };
+    ok(kaputt({ warte_takt_s: 0 }) && kaputt({ warte_takt_s: 0.5 }) && kaputt({ stand_frisch_s: 0 }) && kaputt({ stand_frisch_s: 29 }) && kaputt({ stand_gueltig_s: 59 })
+      && kaputt({ stand_gueltig_rampe_s: 59 }) && kaputt({ stand_gueltig_rampe_s: 301 }) && kaputt({ stand_gueltig_rampe_s: undefined })
+      && kaputt({ boden_import_rampe: 499 }) && kaputt({ boden_import_rampe: 12001 }) && kaputt({ boden_import_rampe: undefined }) && !kaputt({})
+      && !kaputt({ warte_takt_s: 1, stand_frisch_s: 30, stand_gueltig_s: 30, stand_gueltig_rampe_s: 30, boden_import_rampe: 500 }),
+      'Regel: warte_takt_s < 1 s, stand_frisch_s < 30 s, frisch ≤ gültig (Rampe) ≤ gültig verletzt, Rampen-Boden fehlt oder ausserhalb Boden…Reserve → ungültig');
+    // Prüfer 21.12.: sondeFaellig() selbst (die Python-Sonde prüft die Rate unter ihrer Sperre noch einmal — ohne diesen Fall überlebte «immer fällig»)
+    standSetzen(now - 5, 300);
+    const f1 = sondeFaellig(now, testregel), f2 = sondeFaellig(now + 56, testregel);
+    weg(VERSUCH);
+    ok(!f1 && f2 && sondeFaellig(now, testregel), 'sondeFaellig: 5 s nach dem letzten Versuch nein, nach 61 s ja, ohne Versuchsmarke ja');
     standSetzen(now - 5, 300);
     const g1 = await wartet('cj_category_fill.mjs', j), g2 = await wartet('cj_category_fill.mjs', j);
     schattenAbschliessen();
