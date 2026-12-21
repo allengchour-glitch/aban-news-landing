@@ -47,3 +47,20 @@ Exit-Code 4 beim Vergleich bedeutet, dass sich das Desktop-Layout verändert hat
 - Simulationsbilder angesehen (`bilder_simulation/2-` Uhr, `3-` Plüsch): Die Bilder sind ganz sichtbar, «contain», nichts beschnitten. Beim Plüsch sind Preis, Menge und «In den Warenkorb legen» im ersten Bildschirm. Bei der Uhr bleibt die Kaufleiste «Auswählen» unten und verdeckt keinen Preis. Kleinigkeiten: Die Galerie-Punkte liegen bei der Uhr auf dem unteren Armbandrand, und die Chat-Blase verdeckt den rechten Rand des Shop-Pay-Knopfs. Das war vorher schon so und ist kein Hindernis.
 - Kaufprobe nicht gemacht: Es wurde nichts geändert, also auch nichts, was den Korb betreffen könnte. Sie gehört direkt nach `SCHARF=1`.
 - Offen bleibt die Betreiber-Freigabe für das Schreiben. Danach die drei Befehle oben ausführen und dann die Kaufprobe.
+
+## Nach Live 21.12. (unabhängige Prüfung, ~09:00 UTC)
+**Ergebnis: in Ordnung, kein Rückweg nötig.** Die Erwartung ist erfüllt.
+- Stand: `--pruefen` meldet «live». Die Marke `LX-PRODUKT-HANDY-2112` stand schon beim ersten Abruf im ausgelieferten HTML, Warten war nicht nötig. Die Sicherung `theme_backup/layout__theme.liquid.vor-produkt-handy-2112` hat md5 `c86ed7cc…` (= Stand vorher), die geschriebene Datei `2ccb7b30…`.
+- Messgerät: Selbsttest 21/21. Live-Lauf `--vergleich basis.json` mit Exit 0, Daten in `dropship/produktseite-2112/nachher.json`, Bilder in `bilder_nachher/`. Kein 429.
+- Handy, Schlusszeile: `Preis 4/4 · Kaufknopf 1/4`, mit Cookie-Banner ebenso `4/4 · 1/4`. Die Werte gleichen der Simulation v3 auf den Pixel genau.
+
+| Produkt | Preis vorher → live | Kaufknopf vorher → live |
+|---|---|---|
+| Fitness-Tracker | 692 → 620 | 1577 → 1456 (Kaufleiste «Auswählen» bleibt) |
+| Cargo-Hose | 692 → 620 | 1520 → 1400 (Kaufleiste bleibt) |
+| Herren-Uhr | 663 → 590 | 1378 → 1257 (Kaufleiste bleibt) |
+| Plüsch Berner | 690 → 590 | 1037 → **707–759 ✓** (Banner bei 798) |
+
+- Desktop 1440×900: Das Layout ist bei 4/4 gleich, die Pixel bei 3/4. Bei der Uhr weichen genau 6 Pixel ab, und zwar im Rechteck x 1398–1400 / y 810–813. Das ist das blinkende Lämpchen der «Hilfe»-Chatblase unten rechts, das in Basis- und Prüfbild ebenso schwankt. Mit der Änderung hat das nichts zu tun, denn alle Regeln greifen nur unter 750 px.
+- Kaufprobe am Handy (390×844, iPhone-Kennung, eigener Browser über den curl-Weg): Beim Plüsch wurde der Knopf bei y=707 angetippt, danach `/cart.js` item_count 0 → 1. Bei der Uhr wurde der Hauptknopf mit der Vorwahl Goldweiss angetippt, danach item_count 0 → 1, und die Warenkorb-Schublade zeigt Uhr, Preis, Versandhinweis und «Zur Kasse» richtig. In beiden Fällen ergab `/cart/clear.js` danach 0.
+- Bilder angesehen (`bilder_nachher/3-handy-844.png` Plüsch, `2-handy-844.png` Uhr): Das Produktbild ist ganz und unbeschnitten sichtbar («contain»). Beim Plüsch stehen Titel, Preis, Menge, «In den Warenkorb legen» und Shop Pay im ersten Bildschirm. Bei der Uhr liegt die Kaufleiste «Auswählen» unten und verdeckt den Preis nicht. Abgeschnitten ist nichts. Wie schon vorher liegen die Galerie-Punkte der Uhr auf dem Armband.
