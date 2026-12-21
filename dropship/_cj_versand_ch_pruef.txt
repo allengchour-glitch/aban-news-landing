@@ -23983,3 +23983,16 @@ mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed f
 lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+superleichter-outdoor-bergsteiger-rucksack-600400	2409250247571600600	16	26.16	ok	landeseite
+willow-sliding-cut-6-zoll-haarschere-c7ed18	4EA3DAB1-9D3A-4289-B190-E94D1906F3A9	1	6.07	ok	landeseite
+leder-handytasche-fur-herren-crossbody-681216	1771745339100372992	16	9.29	ok	landeseite
+grosser-wasserdichter-multifunktionsrucksack-613000	2409241233581613100	16	12.23	ok	landeseite
+smartwatch-mit-herzfrequenz-und-blutsauerstoff-218112	1620256343053578240	7	6.28	ok	landeseite
+outdoor-sport-rucksack-60l-615400	2409240903471615600	16	24.86	ok	landeseite
+smartwatch-mit-bluetooth-anruf-und-sportmodi-479360	1619626657113976832	16	7.43	ok	landeseite
+massage-kamm-mit-lichttherapie-vibration-85107e	1458279325068562432	7	9.01	ok	landeseite
+business-rucksack-aus-rindsleder-fur-herren-615100	2409240206241615300	16	30.74	ok	landeseite
+2-in-1-bluetooth-smartwatch-mit-herzfrequenz-882048	1619134445666185216	7	7.64	ok	landeseite
+faltbarer-bart-und-haarkamm-mit-etui-7415cd	F7ED899A-7F9C-45E8-BBF1-34B48D56FE8E	16	5.74	ok	landeseite

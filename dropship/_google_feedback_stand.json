@@ -1,21 +1,22 @@
 {
- "stand": "2026-12-20T11:18Z",
- "gescannt": 66526,
- "seiten": 267,
+ "stand": "2026-12-21T07:29Z",
+ "gescannt": 67338,
+ "seiten": 270,
  "vollstaendig": true,
- "blocker": 29,
+ "blocker": 36,
  "klassen": {
-  "Promotional overlay on image": 15,
-  "Sale of live animals": 3,
+  "Promotional overlay on image": 17,
+  "Unable to show image": 4,
+  "Image too small": 3,
   "Tobacco products & related equipment": 3,
-  "Unable to show image": 3,
+  "Image not processed": 3,
+  "Sale of live animals": 2,
   "Item pending processing": 2,
   "Inappropriate title": 1,
-  "Image not processed": 1,
-  "Adult-oriented content": 1
+  "Image processing or experiencing delays": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 23938,
+ "anzeigen_meldungen": 24660,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
@@ -27,22 +28,28 @@
    "reflektierende-hunde-rollleine-4b6a57",
    "wasserspender-fur-haustiere-45ff2e",
    "pilates-stange-mit-widerstandsbandern-dd3223",
+   "sonnenuntergangs-projektion-lampenlicht-fur-ki-138752",
    "led-schreibtischlampe-mit-sensor-3aaf0f",
    "led-photon-hautgerat-mit-rf-technik-2826d5",
    "teekanne-mit-magnetfilter-und-holzgriff-612900",
    "pet-aufbewahrungsbox-mit-deckel-047552",
    "wandregal-fur-bad-mit-handtuchstange-und-haken-266048",
-   "elektrische-gesichtsreinigungsburste-fur-poren-f14262"
+   "elektrische-gesichtsreinigungsburste-fur-poren-f14262",
+   "smartes-springseil-mit-bluetooth-und-zahler-605800"
   ],
-  "Sale of live animals": [
-   "lederhalsband-fur-hunde-318977",
-   "hundeweste-in-jeansoptik-626560",
-   "katzenhalsband-9aa851"
+  "Image too small": [
+   "liebeshalskette-0bb6ab",
+   "umhangetasche-mit-katzen-motiv-630800",
+   "schuhregal-zur-turmontage-608400"
   ],
   "Tobacco products & related equipment": [
    "intelligentes-turschloss-mit-gesichtserkennung-614900",
    "kabelloser-glattkamm-fur-unterwegs-677120",
    "intelligente-tragbare-kaffeetasse-081792"
+  ],
+  "Sale of live animals": [
+   "hundeweste-in-jeansoptik-626560",
+   "katzenhalsband-9aa851"
   ],
   "Item pending processing": [
    "faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4",
@@ -52,32 +59,38 @@
    "resin-figur-trump-635584"
   ],
   "Image not processed": [
-   "dreifarbige-handy-geldborse-aus-leder-319744"
+   "dreifarbige-handy-geldborse-aus-leder-319744",
+   "falt-tischdeko-aus-karton-634700",
+   "sandaletten-mit-blockabsatz-und-mesh-ae7afa"
   ],
   "Unable to show image": [
    "mini-luftwinkel-drehen-mit-90-kopf-836928",
-   "griffband-fuer-schlaeger-und-angelruten-aus-pu-603904",
-   "feather-pen-mit-retro-goldverzierung-7db901"
+   "aquarellstifte-mit-doppelspitze-120-farben-131776",
+   "dreifach-faltbares-ringbuch-aus-kunstleder-784128",
+   "wasserdichte-reisetasche-30-l-9da7e0"
   ],
-  "Adult-oriented content": [
-   "elektrisches-kopfmassagegerat-mit-vibrationsma-043968"
+  "Image processing or experiencing delays": [
+   "kinder-stiefeletten-mit-dicker-sohle-d65518"
   ]
  },
  "andere_apps": {
-  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 62,
+  "[Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen": 65,
+  "[Facebook & Instagram] Füge Details zur Verfügbarkeit des Artikels hinzu": 6,
+  "[Facebook & Instagram] Gib den Zustand des Artikels an": 6,
+  "[Facebook & Instagram] Füge einen Produktnamen hinzu": 6,
+  "[Facebook & Instagram] Gib einen gültigen Preis an": 6,
   "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 2
  },
  "nur_ausland": {
   "Alcoholic beverages [LI]": 5
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 85,
-  "Personalized advertising: legal restrictions": 13,
+  "Personalized advertising: personal hardships": 88,
+  "Personalized advertising: legal restrictions": 16,
   "Personalized advertising: Identity and belief": 3
  },
  "ziel_leer": {
-  "Inappropriate title": 1,
-  "Adult-oriented content": 1
+  "Inappropriate title": 1
  },
  "lieferlaender": [
   "CH",
@@ -174,7 +187,10 @@
    "spitzen-midikleid-fur-schwangerschaft-schwarz-042944",
    "akne-entferner-mit-mikro-kristall-suction-99ae14",
    "inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29",
-   "stillkissen-3er-set-aus-baumwolle-603200"
+   "drahtloser-bettnasser-alarm-mit-sensor-602700",
+   "stillkissen-3er-set-aus-baumwolle-603200",
+   "seitenschlaferkissen-fur-die-schwangerschaft-1-140608",
+   "mutterkleid-mit-grossem-swing-design-144192"
   ],
   "Personalized advertising: legal restrictions": [
    "lacetop-617300",
@@ -189,12 +205,15 @@
    "elastisches-seidenhemd-fur-herren-langarmlig-619500",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300",
    "weinflasche-aus-borosilikatglas-1000-ml-936256",
-   "kristallglas-vortex-rotwein-entkorker-set-541440"
+   "kristallglas-vortex-rotwein-entkorker-set-541440",
+   "bierkrug-aus-jujubeholz-mit-henkel-de5e5c",
+   "fellmantel-mit-krawattenkragen-636700",
+   "arbeitsjacke-mit-mehrfachtaschen-fur-herren-609100"
   ]
  },
  "wartet": {
-  "Title under review": 3764,
-  "Image under review": 22
+  "Title under review": 3739,
+  "Image under review": 28
  },
  "handles_wartet": {
   "Title under review": [
@@ -484,8 +503,6 @@
    "pflanzen-controller-605300",
    "falt-joystick-601000",
    "rgb-gamepad-622100",
-   "vergoldete-halskette-blatt-18k-gold-optik-633400",
-   "malachit-armband-vintage-gruner-naturstein-625000",
    "press-on-nails-french-zum-aufkleben-626300",
    "cluster-wimpern-volumen-30d-40d-613000",
    "led-projektor-ambiente-stimmungslicht-628800",
@@ -543,7 +560,6 @@
    "interaktiver-hunde-spielball-mit-seil-183490",
    "interaktiver-katzenball-mit-federanhangern-739137",
    "velo-rucklicht-mit-bewegungssensor-622000",
-   "rechteckiger-pool-fur-outdoor-wildnis-608700",
    "bluetooth-grip-ring-handtrainer-128322",
    "farb-und-pigmentstifthalter-600500",
    "samt-armband-aufbewahrungsbeutel-611900",
@@ -1046,7 +1062,6 @@
    "wlan-garagentor-steuerung-mit-app-161024",
    "solar-jalousien-mit-15-kanal-fernbedienung-324481",
    "smarte-solar-jalousie-mit-fernbedienung-312065",
-   "verstellbarer-notenstander-fur-tisch-boden-636161",
    "3d-mal-und-graffiti-stift-e23cd0",
    "ovales-armreif-mit-zirkonia-18k-vergoldet-353538",
    "ovales-zirkon-armband-18k-vergoldet-649730",
@@ -1202,12 +1217,10 @@
    "usb-fahrradlampe-aus-aluminiumlegierung-698624",
    "rucklicht-mit-fernbedienung-hupe-usb-794944",
    "gepolsterte-boxhandschuhe-mit-halbfingern-607300",
-   "4er-set-feuchttucherboxen-fur-unterwegs-236674",
    "6er-set-transparente-aufbewahrungsboxen-mit-do-110465",
    "schlusseltresor-mit-fingerabdruck-app-602600",
    "niedlicher-organizer-mit-schubladen-620000",
    "reise-etui-fur-sonnenbrillen-mit-kartenfachern-630100",
-   "kuchen-organizer-mit-4-fachern-872514",
    "wandmontierter-handtuchhalter-aus-holz-605200",
    "manueller-eisraspler-fur-zuhause-621600",
    "keramik-teller-kleiner-bar-639000",
@@ -1359,7 +1372,6 @@
    "personalisierbare-tastenkappen-in-pink-braun-603100",
    "kabelloses-bluetooth-headset-fur-gaming-anrufe-610600",
    "lf05-kabellose-bluetooth-ai-sprachmaus-606500",
-   "3d-premium-faux-mink-kunstwimpern-mk-16-571329",
    "24er-set-schwarze-schmetterling-press-on-nagel-424962",
    "luftiges-leinenkleid-mit-v-ausschnitt-607000",
    "harajuku-illustration-print-damen-sweatshirt-635500",
@@ -1371,10 +1383,8 @@
    "herren-anzugjacke-slim-fit-winter-636400",
    "herren-langarmshirt-mit-rundhals-und-plaid-mus-606300",
    "ombre-washed-look-loose-fit-baumwollshirt-622000",
-   "toile-outdoor-thermovorhang-50-x-120-in-566913",
    "vorhangschiene-fur-streifenvorhange-1-m-silber-839425",
    "duo-rollos-865793",
-   "fensterfolie-matt-mit-blumenmuster-321537",
    "verdunkelungsvorhange-mit-osen-2-stuck-340353",
    "elektrische-gesichtsreinigungsburste-aus-silik-601700",
    "2-in-1-stichheiler-anti-juckreiz-instrument-615100",
@@ -1500,7 +1510,6 @@
    "lenkradbezug-universal-610100",
    "auto-diebstahlschutz-630336",
    "warmende-sitzauflage-fur-model-3-y-vorderreihe-610300",
-   "overknee-peep-toe-stiletto-stiefel-aus-denim-752705",
    "chunky-mid-calf-boots-mit-plateau-604000",
    "martin-boots-mit-hohem-schaft-und-runder-zehen-638200",
    "thermo-outdoor-winterstiefel-mid-cut-603900",
@@ -1591,8 +1600,6 @@
    "kabelloser-mini-glattkamm-mit-lcd-anzeige-736512",
    "rotlicht-vibrations-massagekamm-fur-vitales-ha-425536",
    "verstellbare-kratzfeste-outdoor-hundeleine-624500",
-   "engine-movement-herren-quarzuhr-638600",
-   "herren-quarzuhr-mit-leuchtzeigern-und-stahlban-605400",
    "schwarz-weisses-color-block-tragerkleid-638700",
    "anime-style-elektronisches-badge-628000",
    "weitgeschnittene-fruhlings-herbst-sneaker-638500",
@@ -1674,7 +1681,6 @@
    "herren-winterstiefel-mit-reissverschluss-309632",
    "taille-rucksack-set-627500",
    "oktopus-kleiderstander-601000",
-   "tagliche-freizeittasche-fur-damen-herren-618700",
    "prinzessinnen-sandalen-618100",
    "smart-sportuhr-mit-kamera-628800",
    "business-armbanduhr-mit-doppeldisplay-604900",
@@ -1710,12 +1716,9 @@
    "retro-minimalistische-herrenuhr-mit-gro-em-zif-616300",
    "manner-mehrzweck-armbanduhr-601200",
    "manner-armbanduhr-edelstahl-625500",
-   "geschafts-taschenuhr-fur-herren-602700",
    "leuchtmaske-mit-app-steuerung-56175c",
    "damen-rundhals-weit-rock-638700",
    "druckmaske-mit-ohrhaken-a5ae89",
-   "holz-armbanduhr-fur-herren-602900",
-   "sport-taille-rucksack-826624",
    "taktischer-huftbeutel-423552",
    "katzentreppe-mit-nest-620200",
    "outdoor-aufbewahrungstasche-145472",
@@ -2084,7 +2087,6 @@
    "memory-foam-wolkenkissen-626600",
    "y2k-fleece-hoodie-fur-herren-634800",
    "solar-laterne-aus-schmiedeeisen-637600",
-   "quarz-herrenuhr-mit-saphirglas-und-kalender-334208",
    "low-rise-straight-leg-cargo-hose-639300",
    "figurbetontes-strickkleid-mit-ruckenausschnitt-623700",
    "u-formige-blatt-wimpernverlangerungen-619700",
@@ -2170,7 +2172,6 @@
    "schulter-und-umhangetasche-aus-vollnarbenleder-614900",
    "wolkenkissen-fur-nackenstutze-und-besseren-sch-638600",
    "usb-stick-fur-apple-iphones-190016",
-   "usb-stick-schildkrote-204608",
    "retro-mini-kleid-627900",
    "elegantes-spitzenkleid-mit-eckigem-ausschnitt-631200",
    "geblumtes-puffarmel-midikleid-617700",
@@ -2241,7 +2242,6 @@
    "elegantes-maxikleid-mit-schlitz-und-falten-626500",
    "kabel-organizer-mit-deckel-und-rollen-fussen-638400",
    "digitaler-neigungsmesser-mit-magnetfuss-643900",
-   "staubdichtes-display-rack-mit-deckel-637400",
    "lordosenstutzkissen-fur-erholsamen-schlaf-613700",
    "damen-strick-cardigan-mit-knopfleiste-634500",
    "patchwork-plaid-minirock-fur-damen-616900",
@@ -2537,11 +2537,6 @@
    "nudel-maker-781696",
    "antihaft-kuchenhelfer-set-aus-silikon-125696",
    "aromaol-set-fur-die-raumluft-103104",
-   "brusttasche-aus-leder-949120",
-   "kamera-rucksack-professional-467840",
-   "4-in-1-bauchtrainer-mit-rebound-funktion-620600",
-   "herren-quarzuhr-mit-leuchtzeigern-und-stahlarm-296256",
-   "multifunktions-quarzuhr-mit-leuchtzeigern-084800",
    "wassertropfen-zirkon-armband-fur-frauen-620500",
    "pintime-quarzuhr-quadratisch-mit-strasssteinen-580992",
    "herren-hemd-mit-textur-und-patchwork-619300",
@@ -2816,7 +2811,6 @@
    "robustes-doppelschicht-hundeseil-de2eaf",
    "mary-jane-halbschuhe-mit-schleife-880512",
    "handgemachte-luxus-press-on-nagel-934272",
-   "modische-quarzuhr-mit-armband-368192",
    "manueller-eis-crusher-fur-smoothies-drinks-c9a593",
    "multifunktionaler-standmixer-fur-den-haushalt-77f1e8",
    "silikonpinsel-set-4-teilig-417728",
@@ -3985,11 +3979,17 @@
    "samtkissen-in-kurbisform-38-x-38-cm-d49f48",
    "batterie-organizer-mit-72-fachern-624200",
    "langer-kunstfellmantel-mit-leopardenmuster-660500",
-   "pilatesring-set-6-teilig-aus-tpe-242880"
+   "pilatesring-set-6-teilig-aus-tpe-242880",
+   "massage-lendenkissen-mit-timer-638200",
+   "grosses-bildschirm-multimeter-digital-vollauto-795776",
+   "umhangetasche-aus-pu-in-hellbraun-617300",
+   "teeset-aus-keramik-mit-golddekor-912640",
+   "arbeitsjacke-mit-mehrfachtaschen-fur-herren-609100",
+   "elektrische-nagelfrase-mit-fussschalter-898112"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 319
+  "Inappropriate image": 332
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -4034,7 +4034,6 @@
    "erste-hilfe-organizer-tasche-601800",
    "gesichtsdampfer-mit-warm-und-kaltfunktion-615700",
    "retro-velohelm-fur-city-outdoor-602600",
-   "urne-fur-haustier-asche-mit-fotorahmen-106114",
    "led-halsmaske-fur-hautverjungung-625300",
    "silikon-photon-maske-led-620400",
    "verdunkelungsvorhange-mit-osen-2-stuck-340353",
@@ -4045,9 +4044,9 @@
    "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
    "erhohter-futternapf-fur-katzen-mit-transparent-253504",
    "seifenblasen-maschinenpistole-583168",
+   "liebeshalskette-0bb6ab",
    "arm-strength-trainer-627900",
    "farbenfroher-luftbefeuchter-mit-mikroatomisier-549504",
-   "taktischer-rucksack-mit-tarnmuster-630700",
    "aromatherapie-diffuser-mit-grosser-kapazitat-175232",
    "kleiner-outdoor-lufter-fur-camping-619400",
    "portabler-gaskocher-fur-outdoor-629800",
@@ -4101,7 +4100,6 @@
    "led-teelichter-flackernd-batteriebetrieben-594688",
    "schienbein-und-waden-trainer-602700",
    "straffendes-korperol-set-mit-massagegerat-608300",
-   "straffendes-anti-falten-korperol-mit-jojoba-ko-639900",
    "korperformungsgerat-zur-fettverbrennung-637100",
    "asakusa-aroma-diffuser-holzmaserung-f3cfca",
    "golf-schwungtrainer-haltungskorrektur-605300",
@@ -4125,7 +4123,6 @@
    "wein-flaschenbeutel-aus-leder-mit-gurtelschnal-614500",
    "luftbefeuchter-in-holzoptik-7b8624",
    "fashion-cool-3d-rucksack-290880",
-   "taktischer-outdoor-rucksack-013184",
    "3-in-1-kabelloses-ladegerat-5f4ec3",
    "quarz-herrenuhr-fashion-diamond-personality-463104",
    "q9-smartwatch-mit-herzfrequenz-und-fitness-tra-426304",
@@ -4310,20 +4307,36 @@
    "luftbefeuchter-mit-usb-anschluss-und-2-dusen-52146a",
    "herren-langarmshirt-aus-durchscheinendem-mesh-629000",
    "elektrisches-gesichtsreinigungsgerat-mit-ultra-395712",
+   "mini-entsafter-mit-akku-500-ml-78344f",
    "kameru-muster-outdoor-expansion-tasche-106176",
-   "stiftehalter-in-totenkopfform-aus-kunstharz-77fbb5"
+   "stiftehalter-in-totenkopfform-aus-kunstharz-77fbb5",
+   "flanelldecke-mit-schleifen-knopf-print-635700",
+   "acrylflammen-display-tischdeko-616300",
+   "reisetasche-aus-rindsleder-mit-schultergurt-738368",
+   "schutzhulle-aus-silikon-fur-eingabestift-390272",
+   "beamer-mit-150-ansi-lumen-618600",
+   "plus-fleece-boots-fur-herren-winter-052224",
+   "desktop-nebel-luftbefeuchter-318400",
+   "geburtstagskerzen-bunt-100-stuck-067904",
+   "taschenlampe-mit-xhp-70-led-und-teleskop-zoom-65c646",
+   "herren-jacke-aus-kunstleder-628100",
+   "solar-gartenleuchte-schmetterling-mit-rgb-lich-987776",
+   "tragbarer-camping-gaskocher-winddicht-397952",
+   "tierurne-aus-holz-mit-fotorahmen-609400",
+   "bauchmuskeltrainer-aus-abs-600400",
+   "press-on-nagel-mit-zubehor-616800"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 66526,
-  "leer": 42588,
-  "leer_prozent": 64.0,
-  "frisch_24h": 1019,
-  "frisch_72h": 19346,
-  "juengste": "2026-12-20T10:42:18Z"
+  "gescannt": 67338,
+  "leer": 42678,
+  "leer_prozent": 63.4,
+  "frisch_24h": 1355,
+  "frisch_72h": 2951,
+  "juengste": "2026-12-21T07:21:18Z"
  },
- "dauer_s": 2178,
- "wartet_summe": 3786,
+ "dauer_s": 622,
+ "wartet_summe": 3767,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 3,
  "wartet_aeltestes": "2026-11-23"
