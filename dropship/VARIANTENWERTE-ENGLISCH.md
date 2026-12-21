@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 09:02 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 09:13 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **34'858**
-- Optionen mit englischen Werten (Kandidaten): 1'111
+- Produkte gesehen: **37'256**
+- Optionen mit englischen Werten (Kandidaten): 1'144
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'204
+- Werte mit unbekanntem Wort (unverändert): 3'251
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 24
+- übersprungen «kollision-nach-uebersetzung»: 25
 - übersprungen «kleidungsstueck-im-wert»: 23
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -59,6 +59,7 @@
 - `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
 - `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 - `15498676502913` [Farbe] kapuzen-shirt-mit-stickerei-und-hakel-details-620500: 3 Apricot → 3 Aprikose; 3 Apricot color → 3 Aprikose
+- `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Schwarz Color → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -142,5 +143,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 90, `french` 84, `size` 66, `elegant` 59, `light` 58, `cherry` 51, `high` 51, `one` 48, `core` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `carbon` 42, `⟨satzbau:nomen-nomen⟩` 39, `chain` 37, `inner` 36, `⟨satzbau:nomen-vor-farbe⟩` 36, `powder` 36, `four` 34, `space` 33, `tc` 31, `european` 30, `li` 30, `bicolor` 28, `code` 27, `of` 27, `blossom` 26, `end` 26, `basic` 26, `gel` 26, `stickers` 26, `two` 25, `opp` 25, `happy` 25, `tea` 24, `avocado` 24, `you` 24, `×` 23, `eyelashes` 23, `diamond` 23, `sky` 21, `dark` 20, `color` 20, `lotus` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `sunflower` 18, `water` 18, `full` 18, `line` 18, `waist` 18, `the` 18, `⟨satzbau:praeposition⟩` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `starlight` 16
+`⟨satzbau:adjektiv-vor-nomen⟩` 91, `french` 84, `size` 66, `elegant` 59, `light` 58, `high` 54, `cherry` 51, `one` 51, `core` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `carbon` 42, `inner` 41, `⟨satzbau:nomen-nomen⟩` 40, `chain` 38, `⟨satzbau:nomen-vor-farbe⟩` 36, `powder` 36, `four` 35, `space` 33, `tc` 31, `european` 30, `li` 30, `bicolor` 28, `code` 27, `of` 27, `end` 27, `blossom` 26, `basic` 26, `gel` 26, `stickers` 26, `two` 25, `avocado` 25, `opp` 25, `happy` 25, `tea` 24, `you` 24, `×` 23, `eyelashes` 23, `diamond` 23, `sky` 21, `dark` 20, `color` 20, `lotus` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `water` 19, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `sunflower` 18, `full` 18, `line` 18, `waist` 18, `the` 18, `2er` 18, `ring` 17, `⟨satzbau:praeposition⟩` 17
 
