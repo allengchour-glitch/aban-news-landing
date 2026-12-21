@@ -5,7 +5,31 @@ window.Zeitlupe=(()=>{
   const panel=$('detail'),stage=document.querySelector('.stage'),targets=$('targets');
   const replay=$('detailReplay'),range=$('detailSeek'),tip=$('detailTip'),picks=$('detailPicks');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const advice=$('detailSpeak');
+  const advice=$('detailSpeak'),zoom=$('detailZoom');
+  // Das Ziel liegt in Gitarrenkoordinaten. Die Kamera bleibt beim Kontakt
+  // stehen, während der Finger sich nähert und wieder entfernt.
+  function zoomziel(view){
+    if(zoom.getAttribute('aria-pressed')!=='true')return null;
+    if(view==='lehrer')return [30,0,1.1];
+    if(view==='rechts'&&akkord[symbol])return [13.5,-.6,1.1];
+    const seite=view==='links'?links:rechts;
+    const punkte=wahl&&view===lastView?seite.filter(p=>p.nr===wahl):seite;
+    if(!punkte.length)return null;
+    const mitte=[0,1,2].map(i=>punkte.reduce((v,p)=>v+p.ziel[i],0)/punkte.length);
+    if(view==='links'){
+      // Bei Leersaiten den Sattel am Rand lassen. Der erste Bund ist
+      // eine bessere Orientierung als die Mechanik an der Kopfplatte.
+      mitte[0]=Math.min(61.1,mitte[0]);
+      mitte[1]-=.68;
+    }else mitte[1]+=1.12;
+    return mitte;
+  }
+  zoom.onclick=()=>{
+    if(!active)return;
+    const on=zoom.getAttribute('aria-pressed')!=='true';
+    zoom.setAttribute('aria-pressed',String(on));
+    if(!speaking)Handbild.wake();
+  };
   let active=null,frame=0,version=0,playing=false,speaking=false,symbol='',limit=400,lastView;
   const label=$('treffer'),folge=$('tapFolge'),schritte=[...folge.querySelectorAll('b')];
   const tapsymbol=k=>k==='g'||k==='T'||k==='N';
@@ -49,7 +73,7 @@ window.Zeitlupe=(()=>{
     griff=vergleich?vergleichGriff:Handbild.griffAn(active.pattern,index);
     const note=SAITE[symbol];
     const ton=note||SAITE.find(s=>s.pose===griff.ziel);
-    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:18})[ton.fret]]]:[];
+    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:1206})[ton.fret]]]:[];
     const l=Links.pose(griff.ziel,griff.ziel,1);
     const r=Rechts.pose(note?.pose||symbol,null,0,10,1);
     const ziele=(liste,hand)=>liste.map(e=>({nr:e[0],saite:e[1],bund:e[2],daten:e,ziel:punkt(hand,e)}));
@@ -100,6 +124,9 @@ window.Zeitlupe=(()=>{
         if(saitenfolge){
           interrupt();Sound.stop();
           display((reihe[0].nr-nr)*15);
+          const ton=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'][([0,4,11,7,2,9,4][nr]+bund)%12];
+          tip.textContent='Saite '+nr+' · '+(bund?bund+'. Bund':'leer')+' · Ton '+ton+'.';
+          zeigePhase=null;
           const id=version;
           Sound.tone('n'+nr,bund).catch(()=>{if(id===version)tip.textContent='Einzelton nicht verfügbar.'});
         }else{
@@ -142,6 +169,13 @@ window.Zeitlupe=(()=>{
     }
     const note=SAITE[symbol];
     if(note){
+      if(phase>0){
+        if(!left)return 'Nach dem Zupfen den Finger locker einrollen. Bleib nah an den Saiten.';
+        const weiter=SAITE.find(s=>s.pose===griff.weiter);
+        if(weiter&&griff.weiter!==griff.ziel)return 'Lass '+note.name+' kurz klingen. Bereite dann '+weiter.name+' auf Saite '+weiter.string+' vor.';
+        if(weiter)return 'Bleib in dieser Lage für den nächsten Anschlag.';
+        return note.fret?'Lass den Ton kurz klingen. Löse den Druck und bleib nah an der Saite.':'Lass die leere Saite ausklingen.';
+      }
       if(!left)return note.string===1?'Mit dem Mittelfinger die hohe e-Saite zupfen.':'Mit dem Zeigefinger die H-Saite zupfen.';
       const f=({1:'Zeigefinger',3:'Ringfinger',5:'Kleiner Finger'})[note.fret];
       return 'Saite '+note.string+' · '+(f?f+' im '+note.fret+'. Bund.':'Leer spielen. Die Saite bleibt frei.');
@@ -268,7 +302,7 @@ window.Zeitlupe=(()=>{
     range.value=Math.round(ms);
     const value=range.valueAsNumber;
     range.setAttribute('aria-valuetext',value===0?'Kontakt':Math.abs(value)+' Millisekunden '+(value<0?'vor':'nach')+' dem Anschlag');
-    Handbild.inspect(symbol,value/1000,project,failed,paar||vergleich,griff,active.links);
+    Handbild.inspect(symbol,value/1000,project,failed,paar||vergleich,griff,active.links,zoomziel);
   }
   function contact(){
     interrupt();
@@ -389,6 +423,7 @@ window.Zeitlupe=(()=>{
   };
   function open(options){
     active=options;
+    zoom.setAttribute('aria-pressed','false');
     picks.replaceChildren();
     for(const k of new Set(options.pattern)){
       if(k==='.')continue;

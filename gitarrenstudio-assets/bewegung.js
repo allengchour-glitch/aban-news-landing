@@ -7,7 +7,7 @@ window.Handbild=(()=>{
   let detail=null, manual=false, idle=0, sichtbar=true;
   // Leerlauf: auch ohne Ton atmet, blinzelt und wiegt sich der Lehrer leicht
   // (rund 20 Bilder je Sekunde, nur sichtbar, nie bei «weniger Bewegung»).
-  const idleTime=()=>performance.now()/1000;
+  const idleTime=()=>window.Sound?.bewegungszeit?.()??performance.now()/1000;
   // Ein erkannter Anschlag löst nur eine kleine Geste im laufenden Bild aus.
   // Schnelle Folgen dürfen keine neue Render-Schleife oder hektisches Nicken auslösen.
   let reactionAt=-Infinity, direction=0, peaked=false;
@@ -55,10 +55,10 @@ window.Handbild=(()=>{
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!raf&&!idle)paint()});
   const chord=s=>s==='E'||s==='D'||s==='A';
   function locate(time,items){
-    let before=null,after=null,grip=null,change=null;
+    let before=null,after=null,grip=null,change=null,index=0;
     for(const hit of items){
       if(hit.t<=time){
-        before=hit;if(hit.arm)grip=hit;
+        index++;before=hit;if(hit.arm)grip=hit;
       }else{
         if(!after)after=hit;
         if(hit.arm){change=hit;break}
@@ -72,12 +72,47 @@ window.Handbild=(()=>{
       // vor dem nächsten Ton schliessen, beim Snap bereits vor dem Zug.
       const gap=change.t-grip.t;
       const frei=gap-(grip.c==='A'?.060:chord(grip.c)?.045:0)-.005;
-      const vorlauf=Math.min(change.c==='X'?.10:.014,Math.max(0,frei)*.27);
-      const duration=Math.max(.001,Math.min(.24,gap*.60,frei-vorlauf));
+      // Schnelle Sololäufe brauchen den Weg zwischen den Tönen, gerade
+      // für den kleinen Finger auf dem fünften Bund.
+      const lauf=/^[ph]/.test(from)&&/^[ph]/.test(to);
+      const wechsel=lauf&&(to==='p5'||from==='p5');
+      const vorlauf=Math.min(change.c==='X'?.10:lauf?.009:.014,Math.max(0,frei)*.27);
+      const dauer=lauf?Math.min(wechsel?.32:.245,gap*(wechsel?.93:.82)):Math.min(.24,gap*.65);
+      const duration=Math.max(.001,Math.min(dauer,frei-vorlauf));
       mix=Math.min(1,Math.max(0,1-(change.t-time-vorlauf)/duration));
     }
-    return {before:before&&before.c,after:after&&after.c,since:before?time-before.t:10,
+    // Vor einem Griffwechsel hinschauen und über folgende Holzschläge
+    // hinweg beim Griff bleiben. Überlappende Blicke bilden eine Phrase.
+    let fokus=0;
+    for(let i=index-1;i>=0&&time-items[i].t<1.15;i--){
+      if(items[i].blick)fokus=Math.max(fokus,items[i].blick*ease((items[i].t+1.15-time)/.65));
+    }
+    for(let i=index;i<items.length&&items[i].t-time<.54;i++){
+      if(items[i].blick)fokus=Math.max(fokus,items[i].blick*ease((time+.54-items[i].t)/.31));
+    }
+    return {index,fokus,before:before&&before.c,after:after&&after.c,since:before?time-before.t:10,
       until:after?after.t-time:10,from,to,mix};
+  }
+  // Vom aktuellen Zeitpunkt aus rückwärts lesen. Dadurch bleibt das
+  // Ausschwingen auch beim Zurückspulen und bei einem Kamerawechsel gleich.
+  function saiten(items,hit){
+    for(let j=hit.index-1;j>=0;j--){
+      const {c,t}=items[j];
+      const seit=hit.since+items[hit.index-1].t-t;
+      if(seit>.66||c==='K')break;
+      if(c==='S'||c==='X')return [{nr:6,bund:0,alter:seit,stumm:true}];
+      if(c[0]==='p'||c[0]==='h')return [{nr:c[0]==='p'?1:2,bund:Number(c[1]),alter:seit}];
+      if(!chord(c))continue;
+      const tab=Sound.tab?.[c]?.trimEnd();
+      if(!tab)break;
+      const griffe=[];
+      for(let i=tab.length;i>0;i--){
+        const alter=seit-(tab.length-i)*.015;
+        if(alter>=-1e-7)griffe.push({nr:i,bund:Number(tab[i-1]),alter:Math.max(0,alter)});
+      }
+      return griffe;
+    }
+    return null;
   }
   function data(pattern,dt,reps){
     const items=[];
@@ -90,10 +125,11 @@ window.Handbild=(()=>{
         const c=pattern[i];
         if(c==='.')continue;
         const note=SAITE[c];
+        const blick=note?(note.fret===5?1:.73):chord(c)?(arm===c?.47:1):0;
         if(note||chord(c))arm=note?.pose||c;
         else if(c==='S'||c==='X')arm='M';
         // Den Griff auch beim letzten Tap vor dem Wechsel noch halten.
-        items.push({t:dt*(r*len+i),c:note?.pose||c,arm});
+        items.push({t:dt*(r*len+i),c:note?.pose||c,arm,blick});
       }
     }
     return items;
@@ -107,7 +143,25 @@ window.Handbild=(()=>{
     const davor=items.filter(e=>e.t<index).pop();
     const halten=/^[KTgN]$/.test(pattern[index]);
     const von=halten?ziel:davor?(davor.arm||ziel):soloRest(pattern[index]);
-    return {von,ziel};
+    if(!SAITE[pattern[index]])return {von,ziel};
+    // In der Solo-Lupe bestimmt die wirkliche Notenfolge die Bereitschaft
+    // beider Hände. Die Nachbartöne selbst werden nicht angespielt.
+    const danach=items.find(e=>e.t>index);
+    const vorher=/^[ph]/.test(davor?.c)?davor.c:null;
+    const weiter=/^[ph]/.test(danach?.c)?danach.c:null;
+    return {von,ziel,vorher,weiter,frei:soloRest(pattern[index])};
+  }
+  function einzelton(griff,t){
+    // Aus der Mitte der Zupfbewegung in den Kontakt und zurück. In der
+    // Nähe von t=0 läuft die Originalbewegung auf der Uhr des Einzeltons.
+    const davor=t<0,rand=davor?griff.vorher:griff.weiter;
+    const weg=Math.abs(t);
+    if(!rand)return davor?Rechts.pose(null,griff.ziel,10,weg):Rechts.pose(griff.ziel,null,weg,10);
+    const abstand=.28;
+    const u=Math.min(1,weg/abstand);
+    const dt=abstand*u*(1-.5*u);
+    return davor?Rechts.pose(rand,griff.ziel,abstand-dt,dt):
+      Rechts.pose(griff.ziel,rand,dt,abstand-dt);
   }
   function tapPhase(since,until){
     const gap=since+until;
@@ -268,14 +322,20 @@ window.Handbild=(()=>{
       const paar=line&&kuppen(hit.before)&&kuppen(hit.after)?
         {von:hit.before,zu:hit.after,u:tapPhase(hit.since,hit.until)}:einzeln&&detail.folge;
       const bogen=paar&&paar.von==='g'&&paar.zu==='g'?.057:.112;
+      const lupe=detail?.griff;
       const right=zeigen?Rechts.pose(zeigen.before,zeigen.after,zeigen.since,zeigen.until,1,coach):
         speech||ruhend?Rechts.pose(null,null,10,10,1,coach):
+        lupe?.frei?einzelton(lupe,t):
         paar?.von?Rechts.pose(paar.von,paar.zu,bogen*paar.u,bogen*(1-paar.u),1,coach):
         Rechts.pose(hit.before,hit.after,armweg(hit.since,hit.before),armweg(hit.until,hit.after),tapLoop?1:p.speed,coach);
-      const lupe=detail?.griff;
       const griff=lupe?.ziel||(hit.mix<.5?hit.from:hit.to);
       const umgreifen=coach?.blend<1&&ausgang.griff&&ausgang.griff!==griff;
-      const left=lupe&&lupe.ziel!=='R'?
+      // Die angeschlagene Note kurz halten. Dann den Druck lösen und
+      // die nächste Lage vorbereiten, ohne den Folgeton niederzudrücken.
+      const loesen=lupe?.frei&&t>0&&!talking;
+      const left=loesen?Links.pose(lupe.ziel,lupe.weiter||lupe.frei,
+          ease((t-.105)/.43)*(lupe.weiter?.65:1)):
+        lupe&&lupe.ziel!=='R'?
         Links.pose(lupe.von,lupe.ziel,(t+.34)/(detail.symbol==='X'?.24:.30)):
         umgreifen?Links.pose(ausgang.griff,griff,coach.blend):
         Links.pose(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
@@ -295,9 +355,14 @@ window.Handbild=(()=>{
         stress=Math.min(1,.26*near(-.12)+.39*near(-.06)+.47*face.jaw+.39*near(.06)+.26*near(.12));
       }
       const beat=line?time*p.speed:0;
-      const moment=Math.exp(-Math.max(0,hit.since)*12);
+      // Der Akzent hängt von der Position des Tons im Takt ab. Er federt
+      // kurz nach dem Kontakt zurück, auch bei ausgelassenen Bildern.
+      const gewicht=(k,b)=>k==='g'?.15:k==='K'?1:k==='N'||k==='S'?.84:
+        Math.abs(b-Math.round(b))<.001?.82:.42;
+      const anschlag=hit.since/.075;
       const accent=talking ? Math.min(1,face.jaw*.6+face.wide*.2) :
-        line&&hit.before ? moment*(hit.before==='g' ? .22 : beat%1<.12 ? 1 : .52) : 0;
+        line&&hit.before ? anschlag*Math.exp(1-anschlag)*gewicht(hit.before,beat-hit.since*p.speed) : 0;
+      const vorgriff=line&&hit.after?ease(1-hit.until/.25)*gewicht(hit.after,beat+hit.until*p.speed):0;
       const snapLesson=detail?detail.symbol==='X':current.includes('X');
       const snap=snapLesson&&!ruhend&&(!talking||count)&&Rechts.snap ? Rechts.snap(hit.before,hit.after,hit.since,hit.until,p.speed) : null;
       const solo=detail?!!SAITE[detail.symbol]:/[0-6]/.test(current);
@@ -307,10 +372,7 @@ window.Handbild=(()=>{
       const listenDelay=!line?Infinity:!listen?line.listenAt-cycleTime:
         line.listenAt>0&&elapsed-cycleTime+line.cycle<line.duration?line.cycle-cycleTime:Infinity;
       const motionTime=detail&&!speech?time:bewegung;
-      const target=detail?.symbol||(hit.until<.26?hit.after:hit.before)||hit.after;
-      const griffblick=solo||chord(target);
-      // Der Blick geht schon vor dem nächsten Griffwechsel zum Bund.
-      const ziel=anweisung?(anweisung.fret?1:-1):griffblick?1:-1;
+      const ziel=anweisung?(anweisung.fret?.91:-.58):solo?.68+.29*hit.fokus:-.55+1.44*hit.fokus;
       const vormachen=zeigen?.before&&zeigen.since<.17;
       const u=(motionTime-reactionAt)/.56;
       let reaction=0;
@@ -324,7 +386,8 @@ window.Handbild=(()=>{
         motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
-        ziel,anweisung,playing:!!line,detail:speech?null:detail,
+        klang:!talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit):null,
+        ziel,vorgriff,anweisung,playing:!!line,detail:speech?null:detail,
         impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
         since:vormachen?zeigen.since:hit.since});
     }catch(e){disable();return}
@@ -365,13 +428,13 @@ window.Handbild=(()=>{
   // Die Lupe verwendet dieselben Handdaten und denselben WebGL-Kontext.
   // Der Regler legt direkt den Zeitpunkt auf der originalen Gelenkbahn fest.
   const soloRest=k=>SAITE[k]?SAITE[k].pose[0]+'0':'R';
-  function inspect(symbol,offset,project,failed,folge=false,griff=null,links=false){
+  function inspect(symbol,offset,project,failed,folge=false,griff=null,links=false,zoomziel=null){
     const first=!detail;
     if(first||detail.symbol!==symbol){
       const prior=first?view:detail.prior;
       detail={symbol,prior,items:data(symbol,1,1),speed:1,project,failed,offset};
     }
-    detail.offset=offset;detail.folge=folge;
+    detail.offset=offset;detail.folge=folge;detail.zoomziel=zoomziel;
     detail.griff=griff||griffAn(symbol,0);
     if(first)show(links||SAITE[symbol]?'links':'rechts');
     else paint();
@@ -391,6 +454,7 @@ window.Handbild=(()=>{
     if(!manual&&!forced&&window.Nah&&(talk||view==='bild'||(followingVoice&&close))){
       show(close?'rechts':'lehrer',false,defer);
     }
+    return view==='lehrer'&&!reduce.matches;
   }
   // Im Live-Fenster dieselbe 3D-Szene und nur einen WebGL-Kontext nutzen.
   function dock(target){
