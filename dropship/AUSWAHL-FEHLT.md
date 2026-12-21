@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-21 18:47 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-21 20:20 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 154 · **88 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 71, teilweise: 14, keine: 3; Preisspanne > 2×: 13) · 1 CJ-Variante: 66 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 153 · **87 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 70, teilweise: 14, keine: 3; Preisspanne > 2×: 13) · 1 CJ-Variante: 66 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -72,7 +72,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Tragbarer atmungsaktiver Tiertransporter für Katzen und Hunde (`tragbarer-atmungsaktiver-tiertransporter-fur-k-636100`) | 6 | 6 | 2.85–2.85 | 16.90 | S Code-Lomi Brown, S Code-Crystal Orange, M Code-Lomi Brown, M Code-Crystal Orange |
 | 4L Trinkbrunnen für Haustiere (`4l-trinkbrunnen-fur-haustiere-634800`) | 5 | 4 | 15.38–18.92 | 38.90 | Water Droplet Shaped Window-US, Water Droplet Shaped Window-EU, Water Droplet Shaped Window-AU, Water Droplet Shaped Window-UK |
 | Carryan Herren-Quarzuhr mit Stahlarmband (`carryan-herren-quarzuhr-mit-stahlarmband-626200`) | 5 | 5 | 5.8–5.8 | 18.90 | White × White × White, White × White × Black, White × White × Green, White × White × Blue |
-| Ferngesteuertes Spielzeug für Haustiere (`ferngesteuertes-spielzeug-fur-haustiere-616400`) | 5 | 5 | 5.72–6.22 | 18.90 | Pet Owl, Funny Pet Yellow Chicken, Pet Bat, Funny Pet Honey Skunk |
 | Automatischer Futterspender (5L) (`automatischer-futterspender-5l-622900`) | 5 | 5 | 16.42–29.19 | 64.90 | 5L Button-Single Bowl, 5L Button-Double Bowl, 5L WIFI-Single Bowl, 5L WIFI-Double Bowl |
 | Feuchtigkeitsspendende Body Lotion (`feuchtigkeitsspendende-body-lotion-622300`) | 5 | 5 | 10.78–10.78 | 30.90 | Spring Wilderness 250ml, Prosperous Garden 250ml, Floating Water 250ml, My Teenager 250ml |
 | Hoch elastisches Gummiband (`hoch-elastisches-gummiband-628100`) | 5 | 5 | 7.46–7.46 | 27.90 | 1745 Plain, 1745 Red, 1745 Green, 1745 Black |

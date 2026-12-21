@@ -659,3 +659,4 @@ CJYD187072701AZ	2026-12-21	vorrat	960	ready
 CJJJJTYS00557-Pink	2026-12-21	vorrat	540	schnitt-3	schwach<720
 CJPF121214401AZ	2026-12-21	vorrat	960	ready	
 CJJT166090001AZ	2026-12-21	vorrat	540	ready	schwach<720
+CJNS1619218-White	2026-12-21	cj-video3	540	ready	schwach<720
