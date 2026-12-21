@@ -102,8 +102,10 @@ Inventar: `MUSIK: 38 Stücke (davon 1 Suno, 5 Mixkit, 15 eigene; dazu 14 KI-lize
 
 ## 6. Probe-Reel (nicht gepostet)
 
-`schnitt.py --render` mit `--musik suno-licht-auf-gold.wav --einstieg 3.25` auf dem einzigen Schmuck-Produktvideo ≥ 10 s im Shop (3'003 aktive Schmuck-Produkte
-durchsucht): «Offener Manschetten-Armreif aus Titanstahl», CHF 25.90 (Shopify live), Quelle 25,8 s, goldener Armreif auf weissem Stoff, **keine Personen**.
+`schnitt.py --render` mit `--musik suno-licht-auf-gold.wav --einstieg 3.25` auf dem einzigen echten Schmuck-Produktvideo ≥ 10 s im Shop (3'003 aktive Produkte mit
+Schmuck-Tags durchsucht; der zweite Treffer «Bluetooth Grip Ring Handtrainer» ist Fitness-Ware mit falschem Tag `schmuck`; die 9-s-Videos 606×1080 sind fertige
+Werbefilme mit eingebranntem Text, keine Rohquellen): «Offener Manschetten-Armreif aus Titanstahl», CHF 25.90 (Shopify live), Quelle 25,8 s, goldener Armreif
+auf weissem Stoff, **keine Personen**.
 Ergebnis `…/scratchpad/suno/probe/reel_probe_suno.mp4`: Tor bestanden, 1080×1920, 7,64 s (Material erschöpft, nicht die Musik: ab 3,25 s blieben 13,1 s),
 8 Schnitte auf dem Schlag (Versatz 0), Ton 48 kHz Stereo, −14,1 LUFS / −2,4 dBTP, letzte 2 s −16 dBFS, **0 von 153 Blöcken still** (hörbar bis 7,65 s).
 Kontaktbogen: Bild 0 = Produkt + Hook «Armreif in Gold-Optik», Preis + «Link in Bio» am Schluss, kein Fremdtext; bei ~2,0 s ein Überblend-Geisterbild aus der Quelle.
@@ -111,7 +113,10 @@ Kontaktbogen: Bild 0 = Produkt + Hook «Armreif in Gold-Optik», Preis + «Link 
 ## 7. Wächter und Tests (Tageslauf `tools/taegliche_pruefungen.py`)
 
 `MUSIK-INVENTAR` (Wache, liest nur), `MUSIK-INVENTAR-TEST`, `MUSIK-AUFNEHMEN-TEST`, `MUSIK-REICHT-TEST`, `MUSIK-WAHL-TEST`. Mutationsproben von Hand:
-`python3 tools/musik_aufnehmen.py --mutation` (37/37), `python3 tools/musik_inventar.py --mutation` (20/20), `python3 automation/musik_reicht_test.py --mutation` (MUT_REICHT).
+`python3 tools/musik_aufnehmen.py --mutation` (37/37), `python3 tools/musik_inventar.py --mutation` (20/20), `python3 automation/musik_reicht_test.py --mutation` (26/26).
+Schlusszeilen 21.12.: `MUSIK-AUFNEHMEN-TEST: 63 von 63` · `MUSIK-INVENTAR-TEST: 26 von 26` · `MUSIK-REICHT-TEST: 33 von 33` (mit Render) · `SELBSTTEST musik_wahl: OK (15 Fälle)` ·
+`MUSIK-REICHT-SELBSTTEST: 14 von 14` · Register `SELBSTTEST OK (370 Prüfungen)`. Eine Mutante der ersten Fassung des Inventars war gleichwertig (Namensanfang) und ist durch
+den Lookahead-Fall ersetzt («- X.wav.bak» ist keine Zeile für X.wav).
 
 ## 8. Suno-Eingang (Verfahren für die Sitzung)
 

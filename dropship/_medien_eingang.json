@@ -1,0 +1,36 @@
+{
+ "zeit_utc": "2026-12-21T18:13:11Z",
+ "dienste": {
+  "elevenlabs": {
+   "status": "fehlt",
+   "http": 401,
+   "grund": "invalid_api_key",
+   "meldung": "Invalid API key",
+   "letzter_bekannter": "fehlt",
+   "seit_utc": "2026-12-21T18:13:11Z",
+   "bereit_gemeldet_utc": null,
+   "zeile": "ELEVENLABS: fehlt"
+  },
+  "heygen": {
+   "status": "fehlt",
+   "http": 401,
+   "grund": "unauthorized",
+   "meldung": "Unauthorized",
+   "letzter_bekannter": "fehlt",
+   "seit_utc": "2026-12-21T18:13:11Z",
+   "bereit_gemeldet_utc": null,
+   "zeile": "HEYGEN: fehlt"
+  },
+  "azure": {
+   "status": "abgelehnt",
+   "http": 401,
+   "region": "switzerlandnorth",
+   "grund": "Schlüssel abgelehnt (401)",
+   "meldung": "",
+   "letzter_bekannter": "abgelehnt",
+   "seit_utc": "2026-12-21T18:13:11Z",
+   "bereit_gemeldet_utc": null,
+   "zeile": "AZURE: Schlüssel abgelehnt (401)"
+  }
+ }
+}

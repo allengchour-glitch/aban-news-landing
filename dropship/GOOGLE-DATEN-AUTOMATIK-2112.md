@@ -139,4 +139,4 @@ Prüfsumme passt, ergeben «unklar», nie 0.
   ist nur hier beschrieben, noch keine Regel (sie braucht den Artikelbericht). Die Datenschutzerklärung nennt Google Analytics/Ads nicht
   (rechtlich nicht bewertet, nur auf sein Wort).
 - Tests: `python3 tools/google_daten_stand.py --selbsttest` (172 Prüfungen, Befehle an einer Kopie an einem anderen Pfad) und `--mutation`
-  (95 Schutzbedingungen einzeln ausgebaut, jede muss den Selbsttest rot machen).
+  (92 Schutzbedingungen einzeln ausgebaut, 92 von 92 erkannt).

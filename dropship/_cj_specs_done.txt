@@ -7441,3 +7441,4 @@ smartwatch-gehause-aus-metall-mit-kautschukarm-226624	gesetzt-1
 herrenuhr-mit-datumsanzeige-und-leuchtfunktion-177536	gesetzt-11
 fashion-sports-smartwatch-884032	gesetzt-6
 pulsuhr-mit-drehbarem-zifferblatt-324736	gesetzt-7
+smartwatch-fur-sauerstoffmessung-170560	gesetzt-6
