@@ -1,0 +1,24 @@
+# Erinnerungs-Sicherung: Prompt-Texte vom 21.12.2026 (Ergänzung zu ERINNERUNGEN-SICHERUNG.tsv)
+
+Die #memory-Notiz «luxestyle-erinnerungen-sicherung» ist voll (Gratis-Grenze 10'000 Zeichen, Anhängen am 21.12. 18:40 UTC abgelehnt). Darum stehen die Texte der am 21.12. neu angelegten oder umgestellten Auslöser hier. Wiederherstellen: siehe Kopf von ERINNERUNGEN-SICHERUNG.tsv.
+
+## trig_01XQdM2E2k9m2ctxoUZBCrQy · Routine · CRON_TZ=Europe/Zurich 52 10 * * * · «Werbe-Wache täglich» (an diese Sitzung gebunden)
+Werbe-Wache täglich (Betreiber 21.12.2026 «ads gebe ich dir frei für ganze automation abstellen neu machen etc», «alle conector nutzen automatisierung, metricool und ads»). Ablauf dropship/ads_tageswache_prompt.txt frisch lesen und Schritt für Schritt abarbeiten (Regeln dropship/ADS-AUTOMATION-2112.md §2, §3, §9–§11; Tagesstand mit python3 tools/ads_tagesstand.py --eintragen). Diese Routine läuft täglich: KEINEN Nachfolger per send_later anlegen. Harte Grenzen in jedem Lauf: Summe der eingeschalteten Tagesbudgets höchstens CHF 10; kein Guthaben nachladen, keine Zahlungsdaten, kein Werkzeug-Abo; HYPD approve_change_draft nur mit dem wörtlichen «ja» des Betreibers zu genau diesem gezeigten Entwurf; Opus Growth nicht aufrufen; Adspirer nur zum Schreiben (15 Gratis-Aufrufe je Monat); nie CH-Lager-Ware oder Sperrklassen bewerben; nichts selbst einschalten oder erhöhen. Melden nur, wenn der Betreiber etwas tun muss (höchstens 3 Zeilen), sonst eine Journal-Zeile. Danach committen und pushen.
+
+## trig_01Js7bgAuYJpZHYfssKT8ohf · einmal 2026-12-23T18:00:00Z · «Meta One: bleiben oder kündigen (Entscheid)»
+Meta-One-Entscheid (Betreiber 18.12.: «Meta One höchstes Niveau nutzen und maximieren; wenn es bis 23.12. gut läuft bleibe ich, wenn nicht kündigen»; Probe endet 25.12., danach CHF 74/Monat laut Google-Play-Beleg). JETZT python3 tools/meta_one_messung.py --selbsttest, dann python3 tools/meta_one_messung.py --ledger (zählt nur Menschen-Sitzungen aus CH/LI mit Meta-Herkunft, Warenkörbe und Käufe seit Probebeginn; die lm.facebook.com-Welle ohne UTM zählt nicht). Dem Betreiber höchstens 3 Zeilen: die META-ONE-Zeile, die Empfehlung nach der Regel im Werkzeug, und bei KÜNDIGEN den Weg Instagram → Profil → ☰ → Kontenübersicht → Abos → Meta One → Abo kündigen → Kündigung abschliessen (spätestens 24.12.). Fragen, ob der Support-Fall zu Fehler 3858385 etwas gebracht hat. Nichts selbst kündigen oder bezahlen. Nach seiner Kündigung dropship/_meta_one_aktiv.txt löschen; bleibt er, dort entscheid_tag auf das nächste Prüfdatum setzen. Bericht dropship/META-ONE-2112.md. Danach committen und pushen.
+
+## trig_01RmUDXibLKWqJuq4e8rekae · Routine Buchhaltung (Monat 4., 08:47 Zürich) · Änderung 21.12.
+Im Schritt (2) ersetzt: «Werbekonten lesend (Opus Growth)» → «Werbekonten lesend über HYPD (Google 7198263241 per google_ads_run_gaql, Microsoft 189309385 per microsoft_ads_get_campaign_performance, Meta act_1009159934884793 per meta_insights), TikTok Ads 7691398659300179974 direkt (report_integrated_get), Metricool-Markenübersicht «Kampagnen» als zweiter Weg; Opus Growth ist gesperrt, nicht aufrufen». Rest wie #memory t10.
+
+## Einmal-Erinnerungen vom 21.12. (Text steht im Auslöser; Inhalt aus den Berichten rekonstruierbar)
+- trig_01NmFm1iVhxVxqSc64Zo1iBx · 2026-12-23T08:47Z · Google-Titel 24–48-h-Prüfung + Welle 2 (frei.txt bis=2027-01-31, deckel=3000, impressionen=nein) · dropship/GOOGLE-TITEL-2112.md §7
+- trig_01Ngjhsqa1WsnRbVuTHp5fEu · 2026-12-29T09:13Z · Google-Titel 7 Tage (hält alles → impressionen=ja)
+- trig_01MzQedthq3biqhSSTX2HxdF · 2027-01-04T09:21Z · Google-Preise 14 Tage · dropship/GOOGLE-PREIS-2112.md Messplan
+- trig_01PnRu1GGeRSyUviwMo1y8hk · 2027-01-13T09:17Z · Google-Titel 14-Tage-Vergleich gegen sha1-Kontrollgruppe
+- trig_01TuPCLivv3Gz9wKN5szsRnL · 2027-01-19T09:19Z · Google-Titel Schlussmessung, ab 20.01. Kontrollgruppe mitbehandeln
+- trig_01ARvp1WgJnWnQiwohf6sULw · 2027-01-15T07:43Z · CJ-Queue: dropship/cj-queue-2112/spaeter_ab_2027-01-15.json einreihen (queue_auffuellen.py, erst trocken)
+- trig_01UAb8U5BjUHaZ4LTPKQEBDt · 2027-02-01T07:43Z · CJ-Queue: spaeter_ab_2027-02-01.json einreihen; Queue < 30 offen → neue Auffüll-Runde
+
+## Frische-Sitzung-Routinen (nicht an diese Sitzung gebunden, laufen auch ohne sie)
+trig_014AWnT1TSnjdfVuQ9wJdyqw (Auswahl-Lauf täglich) und trig_01V6qnrrKBSNQEzHzGc64VDp (Mengenrabatt wöchentlich): Prompts am 21.12. 18:32 UTC von den abgeschalteten GitHub-MCP-Werkzeugen auf `gh api` (REST) umgestellt (Läufe, Jobs, Logs, Dispatch, Draft-PR, ready_for_review, Merge; bei verweigertem Merge eine Zeile an den Besitzer). Krypto-Routine trig_014aHh82mkc8RPpV1bQ3Qvzd bewusst unverändert (nicht Shop, Echtgeld).

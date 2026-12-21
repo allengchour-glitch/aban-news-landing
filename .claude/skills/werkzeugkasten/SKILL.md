@@ -113,3 +113,13 @@ Einzeiler-Köder liess die Regel dreimal «0» melden, während der Anlassfall i
 
 Skill `messgeraet-zuerst` gilt: Gegenprobe im selben Arbeitsgang, Selbsttest gegen eine **Kopie
 an einem anderen Pfad**, und das Werkzeug wird hier eingetragen.
+
+## Konnektoren, Werbung, Social-Zeiten (21.12.2026)
+
+| Werkzeug | tut | Aufruf |
+|---|---|---|
+| `tools/ads_tagesstand.py` | Tagesstand aller Werbekonten (Google/Microsoft/Meta/TikTok, aus Konnektor-JSON der Sitzung) ins Ledger `dropship/_ads_tagesstand.tsv`, Ampel ADS (Deckel CHF 10/Tag, Ausgaben ohne Warenkorb, alter Stand) | `--eintragen DATEI`, `--zeile`, `--bericht`, `--selbsttest`, `--mutation` |
+| `tools/meta_one_messung.py` | Meta-One-Probe gegen Shop-Wirkung (Menschen-Sitzungen CH/LI, Körbe, Käufe seit Probebeginn), Empfehlung BLEIBEN/KÜNDIGEN | `--zeile --ledger`, `--json`, `--selbsttest` |
+| `tools/konnektoren_inventar.py` | Inventar der Konnektoren (`data/konnektoren.json`): nutzbar/gesperrt, welche Routine hängt woran, Ampel KONNEKTOREN | `--zeile`, `--pruefen`, `--abgleich DATEI [--schreiben]`, `--selbsttest` |
+| `automation/metricool_zeiten.py` | Postzeiten des Vorlaufs aus dem Metricool-Schnappschuss (Bestzeiten + eigene Zahlen), Sperrfenster, Soll/Ist, Ampel METRICOOL-ZEITEN | `--zeile [--auffrischen]`, `--soll-ist`, `--selbsttest` |
+| `tools/medien_eingang.py` | (im Bau 21.12.) Schlüssel-Probe ElevenLabs/HeyGen über den Proxy, Drive-Abholung neuer Suno-Lieder mit Ledger | `--schluessel`, `--drive-neu DATEI`, `--pruefen DATEI`, `--selbsttest` |

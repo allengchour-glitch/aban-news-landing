@@ -1,5 +1,5 @@
 {
- "stand": "21.12.2026 ~18:00 UTC",
+ "stand": "21.12.2026 ~18:45 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -107,6 +107,43 @@
    ]
   },
   {
+   "titel": "Werbung: zwei Schritte vor dem Neustart am 26.12.",
+   "hinweis": "Ohne diese zwei Schritte bleibt Meta gesperrt, und Microsoft kopiert jede Google-Kampagne ein zweites Mal.",
+   "items": [
+    {
+     "id": "meta_konto_freischalten",
+     "titel": "Meta-Werbekonto freischalten (Fehler 3858385)",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Meta lehnt jede Anzeige mit «Bitte authentifiziere dein Konto» ab. Solange das so ist, kann keine Instagram- oder Facebook-Werbung laufen, egal was ich einstelle.",
+     "schritte": [
+      "[Werbeanzeigenmanager öffnen](https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1009159934884793) → oben den Hinweis **«Konto authentifizieren»** antippen und die Schritte abschliessen.",
+      "Dort die Kampagne **«Uhren-Test Meta 1205»** mit dem Schalter pausieren (sie hat keine Anzeige und gibt nichts aus, soll aber nicht offen stehen).",
+      "Kommt kein Hinweis: Instagram → ☰ → **Einstellungen und Aktivitäten** → **Weitere Informationen und Support** → **Meta AI-Support-Assistent** → **Mit Mitarbeiter chatten** → Text unten einfügen."
+     ],
+     "einfuege": [
+      {
+       "label": "Text für den Meta-Support",
+       "text": "Werbekonto act_1009159934884793: Anzeigen werden mit Fehler 3858385 «Bitte authentifiziere dein Konto» abgelehnt. Bitte freischalten oder den genauen Schritt nennen."
+      }
+     ],
+     "danach": "Die tägliche Werbe-Wache liest das Konto und sieht selbst, ob Anzeigen wieder durchgehen."
+    },
+    {
+     "id": "microsoft_import_aus",
+     "titel": "Microsoft: automatischen Google-Import abstellen (ab 22.12.)",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "warum": "Microsoft kopiert jede Google-Kampagne ungefragt und ohne Tracking (zuletzt «Bessere Produkte 1712» als Kampagne 572639574). Beim Neustart am 26.12. liefe sonst jede Google-Kampagne doppelt.",
+     "schritte": [
+      "Ab dem 22.12. (der heutige Import muss erst durch sein): [Microsoft Advertising öffnen](https://ads.microsoft.com) → Konto **G107RP8C** wählen.",
+      "Oben **Werkzeuge → Importieren** → **Importzeitplan und -verlauf** → den Zeitplan für **Google Ads** löschen."
+     ],
+     "danach": "Ich prüfe beim nächsten Werbe-Lauf, dass kein Import-Zeitplan mehr aktiv ist und keine neue Kopie entsteht."
+    }
+   ]
+  },
+  {
    "titel": "Diese Woche",
    "hinweis": "Nur wenn du den Deutschland-Test wirklich willst. Ohne diese drei Verträge bleibt DE aus.",
    "items": [
@@ -170,6 +207,18 @@
        "text": "CHE-177.461.187"
       }
      ]
+    },
+    {
+     "id": "ki_buero_metricool",
+     "titel": "Routine «KI-Büro auffrischen»: Metricool anhaken",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "warum": "Die Routine soll die Social-Zahlen aus Metricool lesen, hat den Konnektor aber nicht. Konnektoren einer Routine kann nur du ändern.",
+     "schritte": [
+      "[claude.ai](https://claude.ai) → **Routinen** (bzw. «Geplante Aufgaben») → **KI-Büro auffrischen** → Bearbeiten.",
+      "Bei **Konnektoren** zusätzlich **Metricool** anhaken → Speichern."
+     ],
+     "danach": "Ich sehe im nächsten Lauf der Routine, ob die Metricool-Zahlen ankommen."
     }
    ]
   },
