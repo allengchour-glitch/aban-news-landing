@@ -442,3 +442,4 @@
 2026-12-20	gid://shopify/Product/16817639129479	natel	Auto-Handyhalterung aus Walnussholz
 2026-12-20	gid://shopify/Product/16817770037639	natel	Kleine Umhängetasche für Smartphones
 2026-12-20	gid://shopify/Product/16817622679943	trottinett	Bremshebel für M365 E-Scooter
+2026-12-21	gid://shopify/Product/16820293239175	natel	Smartphone-Halbleiterkühler

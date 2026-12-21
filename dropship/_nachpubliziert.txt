@@ -760,3 +760,6 @@ gid://shopify/Product/16818671878535	taktisches-hundegeschirr-604200	Taktisches 
 gid://shopify/Product/16818671911303	klemmbaustein-rennwagen-m3-gtr-146-teile-101760	Klemmbaustein-Rennwagen M3 GTR · 146 Teile
 gid://shopify/Product/16818671944071	strickset-aus-perlen-oberteil-und-armellosem-k-679000	Strickset aus Perlen-Oberteil und ärmellosem Kleid
 gid://shopify/Product/16818859835783	wunschflasche-mit-tigerauge-kristallen-801664	Wunschflasche mit Tigerauge-Kristallen
+gid://shopify/Product/16820009632135	sportliches-damen-set-mit-shorts-und-print-293312	Sportliches Damen-Set mit Shorts und Print
+gid://shopify/Product/16820098793863	silikonsaugnapf-hundeschussel-348288	Silikonsaugnapf Hundeschüssel
+gid://shopify/Product/16820297990535	tischvase-aus-glas-mit-kugelform-507392	Tischvase aus Glas mit Kugelform
