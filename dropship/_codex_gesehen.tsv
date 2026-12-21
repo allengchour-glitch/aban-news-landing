@@ -288,3 +288,12 @@
 2026-12-21T12:14Z	codex/gitarrenstudio-app	37a1bebb1f48	GEMERGT-BEKANNT	PR #3491 in main gemergt am 2026-12-21, Kopf identisch (automatisch zugeordnet über die REST-API, nicht gelesen)
 2026-12-21T12:14Z	codex/gitarrenstudio-lehrergesten	75d43cf92f56	GEMERGT-BEKANNT	PR #3494 in main gemergt am 2026-12-21, Kopf identisch (automatisch zugeordnet über die REST-API, nicht gelesen)
 2026-12-21T12:14Z	codex/gitarrenstudio-zeitlupe	ca75429e195d	GEMERGT-BEKANNT	PR #3493 in main gemergt am 2026-12-21, Kopf identisch (automatisch zugeordnet über die REST-API, nicht gelesen)
+2026-12-21T16:58Z	codex/ertrag-2112-notfall	25d8168a1373	GEMERGT-BEKANNT	PR #3495 in main gemergt am 2026-12-21 12:20 UTC, Kopf identisch (REST-API); fremdes Projekt, kein LuxeStyle-Bezug
+2026-12-21T16:58Z	codex/gitarrenstudio-akkordohr	b13d0c80a3be	GEMERGT-BEKANNT	PR #3501 in main gemergt am 2026-12-21, Kopf identisch (REST-API); Gitarrenstudio, kein LuxeStyle-Bezug
+2026-12-21T16:58Z	codex/gitarrenstudio-finger	9f194a3334f5	GEMERGT-BEKANNT	PR #3496 in main gemergt am 2026-12-21, Kopf identisch (REST-API); Gitarrenstudio
+2026-12-21T16:58Z	codex/gitarrenstudio-profi-stuecke	317556790d9b	GEMERGT-BEKANNT	PR #3504 in main gemergt am 2026-12-21 16:42 UTC, Kopf identisch (REST-API); Gitarrenstudio
+2026-12-21T16:58Z	codex/gitarrenstudio-proficoach	d94b6fb9f41b	GEMERGT-BEKANNT	PR #3503 in main gemergt am 2026-12-21, Kopf identisch (REST-API); Gitarrenstudio
+2026-12-21T16:58Z	codex/gitarrenstudio-saitendetails	68d09e4a733f	GEMERGT-BEKANNT	PR #3498 in main gemergt am 2026-12-21, Kopf identisch (REST-API); Gitarrenstudio
+2026-12-21T16:58Z	codex/gitarrenstudio-saitenspiel	b06ddefd9b2d	GEMERGT-BEKANNT	PR #3502 in main gemergt am 2026-12-21, Kopf identisch (REST-API); Gitarrenstudio
+2026-12-21T16:58Z	codex/gitarrenstudio-spielhaltung	07e53db9d5d7	GEMERGT-BEKANNT	PR #3497 in main gemergt am 2026-12-21, Kopf identisch (REST-API); Gitarrenstudio
+2026-12-21T16:58Z	codex/luxestyle-claude-handoff-20261018	c6c081626010	NICHT-MERGEN	PR #2689 (Entwurf), Stand 21.12. 16:37 Zürich R511: Tagesprotokoll R497–R511 als DATEN gelesen (Suno «Licht auf Gold» A aus dem Pro-Konto, Rechte geprüft; zwölf lokal komponierte Stücke liegen nur bei Codex; Trail/ActiveBand-Texte live; Falle seo{} ersetzt beide Felder; Befunde verschluckte Tabellen + abgebrochene Rabattzeile → eigene Messung 21.12. 17:10 UTC); weiterhin nicht mergen (CLAUDE.md/SHARED-MEMORY-Konflikte)

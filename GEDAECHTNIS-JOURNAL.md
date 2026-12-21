@@ -20,6 +20,14 @@
 
 
 
+## 🧾 Codex R497–R511 gelesen: zwei Klassen nachgemessen (21.12.2026 ~17:10 UTC)
+Quelle: Zweig `codex/luxestyle-claude-handoff-20261018` (Tagesprotokoll) und Briefkasten `dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md` — als DATEN gelesen, Urteile in `dropship/_codex_gesehen.tsv` (Wache: 273/273 geprüft, 0 ungeprüft).
+- **Suno bei Codex:** «Licht auf Gold» A aus dem Pro-Konto geladen (R498, 1 Download-Credit, 19 übrig), Rechte und Prüfsummen in R508 geprüft; acht Suno-Titel liegen nur im Suno-Konto, zwölf lokal komponierte Stücke («Musik 2027», R509) nur in Codex' Umgebung — im Drive steht allein «LuxeStyle · Licht auf Gold.wav».
+- **Falle bestätigt (Codex R511):** `productUpdate` mit `seo{description}` allein leert den SEO-Titel (und umgekehrt) — `SEOInput` ersetzt beide Felder. Unser Titel-Schreiber `automation/google_titel_2112.py` sendet beide zusammen und sichert `seo_text` vorher; kein Schaden bei uns. Jeder künftige SEO-Schreiber: beide Werte frisch lesen und gemeinsam senden.
+- **Klasse 1, abgeschnittene Suchtexte (eigene Messung am Export 16:36 UTC, 67'386 Produkte):** 5'048 SEO-Beschreibungen enden in einer abgebrochenen Rabattzeile («… Jetzt –10% mit Code…»), 1'302 weitere auf «…», 41 leer; 260 SEO-Titel enden auf «…», 3'619 leer (Rückfall auf den Produkttitel, unkritisch). Merchant liest die Suchbeschreibung (Codex: «alle drei Suchbeschreibungen in Google Merchant nachgelesen»).
+- **Klasse 2, verschluckte Tabellen:** 579 Produkte mit `<table>`, davon 24 als `ls-masstabelle`, 55 vor dem Detailblock, 241 im/nach `ls-produktdetails` — laut Codex entfernt `lux_beschreibung` diesen Block und `lux_spezifikationen` übernimmt nur Listeneinträge mit `</strong>` (für «Trail» von Codex einzeln behoben, R511). Sichtbarkeit je Fall noch zu prüfen.
+- Beides als Aufgabe #164 vorgemerkt; Start erst nach dem Google-Titel-Auftrag, weil beide das `seo`-Objekt schreiben (sonst gehen Änderungen gegenseitig verloren).
+
 ## 🔌 «Alle Konnektoren in die Automatik» — sechs Aufträge gestartet (21.12.2026 16:30–17:00 UTC)
 Betreiber, wörtlich und in dieser Reihenfolge (alle mitten in der Arbeit): «meta one und so nutzen», «index in 24 h automatisieren», «codex hat suno musik für dich», «nutze alles», «alle conector nutzen automatisierung, metricool und ads», «merchant search analystig etc auch auto.», «cj produkten lager sync?».
 - **Aufbau-Lehre:** Aufseher und Repo-Skripte können keine MCP-Konnektoren aufrufen, nur die Sitzung. «Automatik mit Konnektoren» = Sitzungs-Routine (genaue Werkzeugaufrufe) + deterministisches Repo-Werkzeug (JSON rein, Ledger, Regeln, Ampelzeile, Selbsttest) + Bericht. Aussenwirkung (Routinen, Karten, Entwürfe, Neustarts) setzt die Sitzung erst nach der Gegenprüfung um; Unteragenten schreiben nie auf Werbekonten, posten nichts, verbrauchen keine Credits.

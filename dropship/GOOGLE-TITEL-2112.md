@@ -10,7 +10,7 @@ Plan: Strategen-Bauplan «Google-Gratis-Einträge, 21.12.2026» (Workflow wf_4a5
 - **T0:** 5 mitten im Satz abgeschnittene SEO-Titel der Ads-Produkte repariert, zurückgelesen, bei Google angekommen (Qi2 16:11:20 UTC).
 - **T1 Welle 1:** Zusatz bei **1'497** Google-Produkten entfernt (20 Probe + 980 Zufall + 497 aus einem parallelen Aufseher-Lauf, siehe §3),
   Rücklesen gleich, 0 Fehler, 6 Merchant-Stichproben ohne Zusatz angekommen. Danach Pause (nur Rückfall-Reparatur) bis zur 24–48-h-Prüfung.
-- Werkzeug `automation/google_titel_2112.py` (Selbsttest 89/89, Mutationsprobe 20/20), Wächter `GOOGLE-TITEL` im Tageslauf, Aufseher-Block
+- Werkzeug `automation/google_titel_2112.py` (Selbsttest 95/95, Mutationsprobe 24/24 — nach der unabhängigen Prüfung, §9), Wächter `GOOGLE-TITEL` im Tageslauf, Aufseher-Block
   (stündlich, nur mit Freigabe und nach dem Shop-Autopiloten).
 - Importer: Regel «ohne Zusatz» in `seo_titel.mjs` + `seo_titel_grenze.py` gebaut, **schaltet aber erst mit dem reparierten Shop-Autopiloten auf
   main um** (Patch liegt bereit) — sonst überschreibt der Autopilot jeden Neuimport mit Zusatz + Werbetext (gemessen, siehe unten).
@@ -122,6 +122,10 @@ Regeln der 20'715 offenen: «Zusatz weg» 20'567, «aus Produkttitel (Kern gekü
 - Alles zurück (nur wo live noch unser Wert steht, Beschreibung bleibt): `python3 automation/google_titel_2112.py --zurueck` (trocken), dann
   `--zurueck --scharf`. Quelle: erste Sicherungszeile je Produkt in `dropship/google-titel-2112/sicherung_*.jsonl`. Jede Rücknahme bekommt die
   Ledger-Zeile «zurueck» — solche Produkte fasst kein späterer Lauf wieder an (Ausnahme «zurueckgenommen»).
+- Einzelne Produkte zurück: `--zurueck --nur pid,pid [--scharf]` (seit der Prüfung §9; `--nur` ohne `--zurueck` bricht ab, damit nie ein voller
+  Schreiblauf daraus wird). Rücklesen über `antwort_ok` (Beschreibung muss gleich bleiben; ein Altwert = Produkttitel käme als null zurück).
+  Geprüft 21.12. 16:52 UTC an 15470018986369 + 15454384816513: zurück, live = erste Sicherungszeile, Beschreibung/Titel gleich, Merchant ~10 s
+  später wieder mit Zusatz; danach über `schreibe()` wieder ohne Zusatz (Ledger «ok», Merchant 16:53 ohne Zusatz).
 - T0: `python3 automation/google_titel_2112.py --t0-zurueck --scharf` (Sicherung `dropship/sicherung/ads-titel-2112.json`).
 - Stopp sofort: `dropship/google-titel-2112/frei.txt` löschen.
 - Importer: Weiche bleibt alt, solange die Marke nicht auf main steht; erzwingen mit `SEO_MARKE=an`.
@@ -151,6 +155,22 @@ Regeln der 20'715 offenen: «Zusatz weg» 20'567, «aus Produkttitel (Kern gekü
 5. T1b: FR/IT-Übersetzungen von meta_title mit « | LuxeStyle» (translationsRegister), vorher an zwei Angeboten prüfen.
 6. T2 (Varianten, ab ~31.12.) laut Bauplan; Kennzahl steht schon im Wächter.
 7. Von Hand: 6 Google-Produkte mit Produkttitel genau 70 Zeichen (3 selbst gekappt, z. B. «…Ionentherapie u», «…Kalender, Was», «…Sommer Mi»).
+
+## 9. Unabhängige Prüfung (21.12.2026, 16:45–17:00 UTC, Prüfer-Agent; nichts committet)
+- **Stichprobe 30 geänderte** (Zufall, Startwert 20261221, live gelesen): 30/30 seo.title = Ledger (27 null-Fall, 3 handgeschrieben), kein
+  «LuxeStyle», Produkttitel und Meta-Beschreibung = Sicherung, alle ACTIVE + Google. Merchant (de) bei 5 davon ohne Zusatz, Gratis CH/LI frei, Versand 4.90/0.
+- **10 nicht geänderte** (geschichtet): Gründe live bestätigt — 3 offen (nur wegen `gesamt=1000`), Kontrolle (sha1), Impressionen-Liste, Ruhefrist
+  (title_tag 16.12.), POD (`selbst-gestalten`), gesperrt (Rizinusöl, T0 mit Zusatz), ohne Zusatz. Vollscan Export: 0 SEO-Titel mit «LuxeStyle», die
+  die Regel nicht als Zusatz erkennt; 0 Produkttitel mit Marke. **Von Hand** (Rest < 8 Zeichen, Regel «Ergebnis unbrauchbar»): «Bulle | LuxeStyle CH»
+  (15470023475585) und «Lacetop | LuxeStyle CH» (15500900794753) — besser den Produkttitel ausschreiben; dazu die 6 Produkttitel mit genau 70 Zeichen.
+- **Sicherung/Ledger:** 1'497/1'497 Ledger-Zeilen «ok», pid eindeutig, je eine Sicherungszeile mit gleichem Alt-/Neuwert; T0-Sicherung 5/5.
+- **Drei eigene Mutanten überlebten den Selbsttest 89/89** (ASCII-«...» nicht als gekürzt erkannt, Mindestlänge 8 weg, Sicherung «letzte statt erste
+  Zeile» — Letzteres hätte den Rückweg nach einem Rückfall auf den Autopilot-Zusatz gesetzt). Behoben: 6 Prüfungen + 4 Mutationen → 95/95, 24/24.
+- **Importer:** `seoTitel()`/`seo_titel()` liefern heute weiter «… | LuxeStyle CH» (Marke nicht auf origin/main) — so gewollt; mit `SEO_MARKE=aus`
+  ohne Zusatz. Patch gegen origin/main: `patch -p1` sauber, `node --check` ok, eigener `--test` 3/3. Bis zur neuen Freigabe (gesamt erreicht)
+  bekommt Google-Neuware den Zusatz und behält ihn — der Nachlauf repariert bis dahin nur Rückfälle.
+- **Eimer:** keine THROTTLED-Abbrüche anderer Werkzeuge im Fenster 16:15–16:40 (Logs der Läufe geprüft), Eimer ~16:56 UTC 1'999/2'000. Die Etikette hat gewirkt: 57× + 23× gewartet (417 s).
+- **Geheimnisse:** keine (Token-Muster des Committer-Tors über alle Dateien des Strangs: 0).
 
 <!-- MESSUNG-START -->
 **Letzte Messung 2026-12-21T16:41Z** (Werkzeug `--messen`, Bulk-Export der aktiven Google-Produkte): 25012 Google-Produkte · Zusatz im SEO-Titel 21589 · davon offen 19218 · ausgenommen gesperrt 1, impressionen 62, kontrolle 2301, pod 2, ruhefrist 5 · Rückfall 0 · bearbeitet (Ledger ok) 1497 · Varianten mit Code/EN 1078 von 69329 Mehrvarianten-Angeboten.
