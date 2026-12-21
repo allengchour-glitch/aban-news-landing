@@ -1,4 +1,4 @@
-import { FastFlightView } from "./fast-view.mjs?v=67bcf0290980";
+import { FastFlightView } from "./fast-view.mjs?v=f24d7e5b9939";
 import { FlightView as WebGLFlightView } from "./view.mjs";
 export class FlightView {
   constructor(container) {

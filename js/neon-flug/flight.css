@@ -1482,3 +1482,317 @@ body.overdrive .resonance-track i {
   #trainingLabel{display:none}
   #notice{top:62%;font-size:14px;letter-spacing:2px}
 }
+/* Navigation and instruments share a single safe area during flight. */
+body:has(#hud:not([hidden])) {
+  --edge: max(16px, 3vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: max(13px, env(safe-area-inset-top));
+  --base: calc(17px + env(safe-area-inset-bottom));
+}
+body:has(#hud:not([hidden])) .masthead {
+  inset: var(--top) calc(var(--edge) + 50px) auto auto;
+  width: auto;
+  padding: 0;
+  height: 42px;
+}
+body:has(#hud:not([hidden])) :is(.wordmark, #connectionLabel, .status-dot),
+#hud #trainingLabel {
+  display: none;
+}
+body:has(#hud:not([hidden])) .mast-right {
+  gap: 8px;
+}
+body:has(#hud:not([hidden])) .icon,
+#hud #pauseBtn {
+  display: grid;
+  place-items: center;
+  background: #06152e80;
+  border: 1px solid #bedfff55;
+  border-radius: 50%;
+  width: 42px;
+  min-width: 0;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+  color: white;
+  font-size: 17px;
+}
+body:has(#hud:not([hidden])) #soundBtn {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+}
+#hud #pauseBtn {
+  position: absolute;
+  top: var(--top);
+  right: var(--edge);
+}
+#hud {
+  background: linear-gradient(
+    #030921ee,
+    transparent 20%,
+    transparent 78%,
+    #040a1fbf
+  );
+  color: white;
+  font: bold 10px Arial;
+  letter-spacing: 1.6px;
+  text-shadow: 0 1px 4px #051333;
+  font-variant-numeric: tabular-nums;
+}
+.telemetry {
+  position: absolute;
+  top: var(--top);
+  left: var(--edge);
+  right: calc(var(--edge) + 160px);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 4vw, 64px);
+}
+.route {
+  flex: 1;
+  max-width: 340px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+}
+#hudChapter {
+  text-transform: uppercase;
+  letter-spacing: 1.9px;
+}
+#distance {
+  font-size: 17px;
+  letter-spacing: 0;
+  color: #91ffff;
+}
+.course {
+  height: 3px;
+  grid-column: span 2;
+  background: #acc8fc4d;
+}
+.course i {
+  display: block;
+  height: 100%;
+  background: #62f2ff;
+  box-shadow: 0 0 8px cyan;
+  position: relative;
+}
+.course i:after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  background: white;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+}
+.crew {
+  display: flex;
+  gap: 16px;
+  color: #7ffaff;
+}
+.crew > div + div {
+  color: #ffb476;
+}
+.crew strong,
+.points strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.points {
+  margin-left: auto;
+  text-align: right;
+  color: #acbedd;
+}
+.points strong {
+  font-size: 23px;
+  color: white;
+  font-style: italic;
+}
+.power,
+.thrusters {
+  position: absolute;
+  bottom: var(--base);
+}
+.power {
+  left: var(--edge);
+  width: clamp(130px, 23vw, 225px);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+#hud #comboValue {
+  font-size: 16px;
+  font-style: italic;
+  color: white;
+  letter-spacing: 2px;
+}
+.power .resonance-track {
+  margin: 7px 0;
+  height: 6px;
+  transform: skewX(-25deg);
+  mask: repeating-linear-gradient(
+    90deg,
+    black 0 calc(10% - 2px),
+    transparent calc(10% - 2px) 10%
+  );
+}
+.power #resonanceFill {
+  height: 100%;
+  background: #51f7ff;
+}
+.power strong {
+  color: #77efff;
+  font-size: 12px;
+}
+#hud .thrusters {
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+#hud .flight-actions {
+  gap: 12px;
+  align-items: center;
+}
+#hud .flight-actions button {
+  width: 68px;
+  height: 68px;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  letter-spacing: 1px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 9px;
+  color: #92faff;
+  border: 1px solid currentColor;
+  background: linear-gradient(#0d304cbb, #063858a6);
+  box-shadow:
+    inset 0 0 0 4px #041126,
+    inset 0 0 20px #28d0ff59;
+}
+#hud .flight-actions button[hidden] {
+  display: none;
+}
+#hud .flight-actions svg {
+  width: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+#hud #dashBtn {
+  color: #ffcc92;
+  background: linear-gradient(#69293b99, #853e2c99);
+  box-shadow:
+    inset 0 0 0 4px #160f23,
+    inset 0 0 25px #ffab4b66;
+}
+#hud #dashFill {
+  bottom: 7px;
+}
+#hud #notice {
+  top: 26%;
+  text-shadow:
+    0 1px 6px #130b1c,
+    0 0 12px #071328;
+  color: white;
+}
+@media (max-width: 1000px) {
+  #hud #controlHint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .telemetry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 18px;
+  }
+  .route {
+    max-width: none;
+  }
+  .crew {
+    grid-row: 2;
+    gap: 22px;
+  }
+  .crew strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  .telemetry {
+    right: var(--edge);
+    gap: 12px;
+  }
+  .route {
+    grid-column: span 2;
+    margin-right: 150px;
+  }
+  .points {
+    grid-row: 2;
+  }
+  #hudChapter {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  #hud .flight-actions {
+    gap: 7px;
+  }
+  #hud .flight-actions button {
+    width: 58px;
+    height: 58px;
+    font-size: 8px;
+  }
+  #hud .power {
+    width: 112px;
+    font-size: 8px;
+  }
+  #hud .power strong {
+    font-size: 10px;
+  }
+  #hud:has(#fireBtn:not([hidden])) .power {
+    bottom: calc(var(--base) + 70px);
+  }
+}
+@media (max-height: 500px) {
+  body:has(#hud:not([hidden])) {
+    --top: max(6px, env(safe-area-inset-top));
+    --base: max(7px, env(safe-area-inset-bottom));
+  }
+  #hud .flight-actions button {
+    width: 54px;
+    height: 54px;
+    font-size: 8px;
+  }
+  #hud .flight-actions svg {
+    width: 18px;
+  }
+  #hud .telemetry {
+    display: flex;
+    gap: 12px;
+  }
+  #hud .crew {
+    gap: 9px;
+    font-size: 8px;
+  }
+  #hud .crew strong {
+    font-size: 11px;
+  }
+  #hud .route {
+    margin: 0;
+  }
+  #hud #notice {
+    top: 18%;
+    font-size: 12px;
+  }
+}
+#hud #resonanceHint {display:inline}
+#hud .power #heatValue {margin-top:5px}
+@media(max-width:360px){#hud #notice{font-size:11px;letter-spacing:1px}}
