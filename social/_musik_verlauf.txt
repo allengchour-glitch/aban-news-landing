@@ -912,3 +912,4 @@
 2026-12-21T09:17:16.000Z	luxe-epic-winter.wav	5.25	mode	bildreel-herren-fleecejacke-mit-reissverschlusstaschen-611300	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-21T09:26:31.949Z	luxe-epic-spielerisch.wav	21.52	allgemein	cjreel-1639107465617231872	stimme:nein	anteil		ab:B
 2026-12-21T09:36:25.177Z	luxe-epic-elegant.wav	49.08	home	cjreel-1591240048471715840	stimme:nein	anteil		ab:A
+2026-12-21T09:39:22.474Z	luxe-epic-warm.wav	7.93	allgemein	cjreel-2008851432912158721	stimme:nein	anteil		ab:B
