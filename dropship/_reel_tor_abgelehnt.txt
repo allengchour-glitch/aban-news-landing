@@ -291,3 +291,4 @@ F55DF988-DD27-4162-99E9-528D756290D4	2026-12-20	FREMDMARKE: Zoke
 1435422587508363264	2026-12-21	schnitt 3: UNGEEIGNET: nur 4.6 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJPF297902201AZ	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 8 lateinische Woerter (beautiful, beauty, delicate, light, masks, photon); eingebranntes Logo/Einschub bei [24, 99, 323, 88]; eingebranntes Logo/Einschub bei [24, 341, 515, 110]; eingebranntes 
 1446428176766078976	2026-12-21	schnitt 3: UNGEEIGNET: nur 2.8 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+1381782888382599168	2026-12-21	FREMDMARKE: adidas
