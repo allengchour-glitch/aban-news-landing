@@ -268,6 +268,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+
+## 2026-12-21 · 📊 Batch 10 Kollektionstexte gemessen (Basis 0, nichts messbar)
+Wache 9/9 heil. 9 Seiten: 0 menschliche Landesitzungen vorher (21 T) und nachher (13 T), auch ChatGPT; GSC 18→5 Impressionen, 0 Klicks. Positivkontrolle premium-schmuck 133 Menschen → Filter ok, Null echt. Kein Zufallsversuch. Volles Fenster 28.12. nachlesen. Nebenbei: CJ-Guthaben 21.12. 09:42 UTC $290.70 (vorher $121.75; Überweisung USD 2000 noch nicht voll gebucht, Prüfung 22.12.). `dropship/KOLLEKTIONSTEXTE-BATCH10-0812.md`.
+
 ## 2026-12-21 · 📊 Kollektionstexte-Versuch Zwischenmessung (kein Schaden, kein Effekt)
 Wache 80/80 heil. Shop 14 T vor/nach: behandelt 9→12 Sitzungen, Kontrolle 11→21 (6 davon eine Kollektion herren-umhaengetaschen; ohne sie 11→15 = gleich). Warenkörbe 0→0 / 1→0. GSC: beide Gruppen −29 %/−34 % Impressionen (Dezember-Saison), DiD 1.08 = Rauschen; Position behandelt 54.2→46.6. Erfolgsschwelle 28.12. klar verfehlt; kein Rückweg, Entscheid am 28.12. Gegenrechnung bestätigt. `dropship/KOLLEKTIONSTEXTE-1207.md` §6.
 

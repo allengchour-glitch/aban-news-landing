@@ -29,3 +29,37 @@ Letzte Zeile jedes Laufs: «KOLL-TEXTE-BATCH10: …».
 4. **IndexNow 08.12. 05:10 UTC:** `automation/indexnow_melden.py --urls …` mit den 9 Adressen aus `indexnow_liste.txt`, HTTP 200 (Protokoll `dropship/_indexnow_laeufe.tsv`). ⚠️ Bis 08.12. ~05:15 UTC startete `indexnow_melden.py --help` einen ECHTEN Lauf (61'403 Seiten gelesen, 502 + 9 entfernte an Bing gemeldet, HTTP 200 — harmlos, aber ungewollt); `--help`/`-h` druckt jetzt die Anleitung und beendet.
 5. **Wache verdrahtet:** `tools/taegliche_pruefungen.py` führt `KOLL-TEXTE-BATCH10` (`--wache`, täglich lesend) und `KOLL-TEXTE-BATCH10-TEST` (`--selbsttest`) mit; ein überschriebener Abschnitt meldet sich damit selbst (⚠️-Zeile «KOLL-TEXTE-BATCH10: …»).
 6. **Messung (offen):** Batch 10 hat kein eigenes `--messen`; der Vorher-Wert bleibt in ShopifyQL erhalten und wird später gelesen: Sitzungen und Warenkörbe der Landeseiten `/collections/<handle>` (die 9 Adressen aus `indexnow_liste.txt`), 21 Tage vor gegen 21 Tage nach dem 08.12. (alle Quellen und ChatGPT; Quellen-Zerlegung `tools/besucher_quellen.py`), dazu Google-Impressionen/-Klicks derselben 9 Seiten aus der Search Console. Termin 21.12.2026 09:40 UTC (Erinnerung, zusammen mit dem 1207-Zwischenstand). Dieser Batch ist kein Zufallsversuch: nur Vorher/Nachher, Auswahlverzerrung beachten (grosse Kollektionen waren schon die besuchten) — ein Anstieg beweist nichts, ein ausbleibender Anstieg schon etwas.
+
+## Messung 21.12.2026 (~09:40 UTC)
+**Fenster:** vorher 17.11.–07.12. (21 T) gegen nachher 08.12.–20.12. (**nur 13 T**, nicht die geplanten 21 — das volle Fenster endet erst am 28.12.); Werte je Tag normiert. Kein Zufallsversuch: nur Vorher/Nachher, ein Anstieg wäre kein Beweis.
+
+1. **Wache:** `--wache` → «KOLL-TEXTE-BATCH10: 9/9 Abschnitte heil».
+2. **Shopify (ShopifyQL `FROM sessions … GROUP BY landing_page_path`, nur `human_or_bot_session = 'human'`, ohne Länderfilter, `/collections/<handle>` inkl. Sprachpräfix):**
+   | | vorher 21 T | nachher 13 T |
+   |---|---|---|
+   | Landesitzungen der 9 Seiten, alle Quellen | 0 | 0 |
+   | davon ChatGPT (`utm_source = 'chatgpt.com'`) | 0 | 0 |
+   | Warenkörbe aus diesen Sitzungen | 0 | 0 |
+   | Vergleich: alle Kollektions-Landesitzungen (Mensch) | 359 (17.1/T), 24 Warenkörbe | 407 (31.3/T), 9 Warenkörbe |
+   | Vergleich: davon ChatGPT | 237 (11.3/T), 19 Warenkörbe | 194 (14.9/T), 8 Warenkörbe |
+   Gegenprobe ohne `landing_page_type`-Filter und über alle Seitentypen: auch dort 0 menschliche Landungen auf den 9 Kollektionsseiten (nur je 1 Bot-Sitzung auf zwei Produktseiten unter `/collections/usb-lade-rucksaecke/…` und `/collections/tisch-nachttischlampen/…`, vorher). Die nachher-Abfrage lag mit 4'546 Zeilen unter der Grenze 10'000, also vollständig.
+3. **Google Search Console (OpenSEO, Dimension page, Filter `/collections/`; GSC-Daten hinken ~3 T nach, das nachher-Fenster ist faktisch noch kürzer):**
+   | Seite | vorher Impr. / Pos. | nachher Impr. / Pos. |
+   |---|---|---|
+   | neu-eingetroffen | 5 / 2 | 0 |
+   | konsolen-zubehoer-ladestationen | 4 / 60.8 | 0 |
+   | nagellampen-fraeser | 8 / 60.5 | 1 / 16 |
+   | usb-lade-rucksaecke | 1 / 14 | 0 |
+   | drohnen-mit-kamera-4k | 0 | 3 / 55.7 |
+   | elektronik-handy | 0 | 1 / 93 |
+   | konsolen-zubehoer, smartwatches-anruf, tisch-nachttischlampen | 0 | 0 |
+   | **Summe** | **18 Impr. (0.86/T), 0 Klicks** | **5 Impr. (0.38/T), 0 Klicks** |
+   FR-Adressen (`/fr/collections/…`) der 9 Handles: in beiden Fenstern keine Zeile.
+4. **Lesart:** Die 9 Seiten sind keine Landeseiten — weder vorher noch nachher kam ein Mensch direkt dort an (auch nicht über ChatGPT), und Google zeigt sie kaum (einstellige Impressionen, Position meist 55–93). Ein ausbleibender Anstieg ist hier wenig aussagekräftig, weil die Basis 0 ist und das Fenster erst 13 T lang. Kein Schaden messbar, kein Nutzen messbar. Der Shop-weite Anstieg der Kollektions-Landungen (17 → 31/T) betrifft andere Seiten und ist kein Batch-10-Effekt.
+5. **Nächster Schritt:** zusammen mit dem 1207-Entscheid am 28.12. das volle 21-T-Fenster (08.–28.12.) nachlesen; bleibt es bei 0 Landungen, gilt für Batch 10: Texte bleiben (Wache heil), aber grosse, unbesuchte Sammelkollektionen sind kein Hebel für weitere Texte.
+
+### Gegenrechnung (21.12.2026, unabhängig, 3 von 9 Seiten)
+Seitenliste geprüft: die 9 Handles in `indexnow_liste.txt` stimmen mit der Liste oben überein. Fenster geprüft: vorher 17.11.–07.12. = 21 T, nachher 08.–20.12. = 13 T (Shop-Zeitzone Europe/Zurich, `SINCE/UNTIL` schliessen beide Tage ein; geschrieben wurde am 08.12. 05:05 UTC = 06:05 Zürich, der Schreibtag zählt also zu nachher). GSC-Daten laufen in Pacific Time, die Ränder sind dort um 9 h versetzt (für einstellige Zahlen unerheblich).
+1. **ShopifyQL, andere Methode als oben:** direkter Filter `landing_page_path CONTAINS '/collections/<handle>'` (und lockerer nur `CONTAINS '<handle>'`), OHNE Mensch- und ohne Seitentyp-Filter, zerlegt nach `human_or_bot_session`. Ergebnis für `neu-eingetroffen`, `nagellampen-fraeser`, `drohnen-mit-kamera-4k`: in beiden Fenstern **keine Zeile** — 0 Landungen, weder Mensch noch Bot, damit auch 0 Warenkörbe. Positivkontrolle desselben Filters auf `/collections/premium-schmuck` (nachher): 133 Mensch + 307 Bot — der Filter misst also.
+2. **GSC (OpenSEO, Dimension page, Filter `contains /collections/<handle>`, damit auch `/fr/…`):** neu-eingetroffen 5 Impr. / Pos. 2 → 0; nagellampen-fraeser 8 / 60.5 → 1 / 16; drohnen-mit-kamera-4k 0 → 3 / 55.7; 0 Klicks überall; keine FR-Zeile. **Deckt sich Zahl für Zahl mit Punkt 3.**
+3. **Urteil: bestätigt.** Batch 10 zeigt nach 13 T weder Schaden noch Nutzen; die Basis ist 0 Landungen, ein Effekt wäre nicht messbar. Kein Zufallsversuch — Veränderungen (auch Impressionen 18 → 5) sind kein Beweis. Nachlesen des vollen Fensters am 28.12. bleibt nötig.
