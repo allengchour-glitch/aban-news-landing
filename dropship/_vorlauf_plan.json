@@ -2604,6 +2604,26 @@
    "termin_utc": "2026-12-28T11:15:00Z",
    "versuche": 2
   },
+  "reel_igfb-20261228T1715": {
+   "basis_utc": "2026-12-28T17:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "biss-hundespielzeug-tumbler-verstellbar-815488",
+   "handles": [
+    "biss-hundespielzeug-tumbler-verstellbar",
+    "biss-hundespielzeug-tumbler-verstellbar-815488",
+    "pid:16820008518023"
+   ],
+   "letzter_versuch": "2026-12-21T18:01:52Z",
+   "mc_ids": [
+    479028326,
+    479028334
+   ],
+   "reserviert_um": "2026-12-21T18:01:52Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-28T17:15:00Z",
+   "versuche": 1
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -4578,6 +4598,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T17:46:48Z",
+ "stand": "2026-12-21T18:02:16Z",
  "version": 1
 }

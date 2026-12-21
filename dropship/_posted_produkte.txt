@@ -1477,3 +1477,6 @@ pid:15452706472321
 slug:diy-kaffeemuster-diamant-kunst-untersetzer
 pid:16821102281095
 slug:manner-crazy-horse-leder-crossbody-tasche
+name:bisshundespielzeugtumblerverstellbar
+pid:16820008518023
+slug:biss-hundespielzeug-tumbler-verstellbar

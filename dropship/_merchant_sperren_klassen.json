@@ -1,16 +1,27 @@
 {
- "stand": "2026-12-19T09:38Z",
- "gezaehlt": "2026-12-21T12:30Z",
+ "stand": "2026-12-21T18:02Z",
+ "gezaehlt": "2026-12-21T18:02Z",
  "klassen": {
   "image_unwanted_overlays": {
-   "lebend": 45,
-   "ohneG": 6,
-   "tot": 9,
-   "produkte_lebend": 22
+   "lebend": 52,
+   "ohneG": 1,
+   "tot": 6,
+   "produkte_lebend": 38
+  },
+  "tobacco_policy_violation": {
+   "lebend": 7,
+   "ohneG": 1,
+   "tot": 1,
+   "produkte_lebend": 3
+  },
+  "live_animals_policy_violation": {
+   "lebend": 7,
+   "tot": 2,
+   "produkte_lebend": 2
   },
   "landing_page_error": {
-   "tot": 39,
-   "draft": 20,
+   "draft": 26,
+   "tot": 41,
    "produkte_lebend": 0
   },
   "local_requirements_policy_violation": {
@@ -25,42 +36,18 @@
    "tot": 1,
    "produkte_lebend": 0
   },
-  "tobacco_policy_violation": {
-   "tot": 2,
-   "ohneG": 1,
-   "lebend": 7,
-   "produkte_lebend": 3
-  },
   "image_too_small": {
-   "tot": 3,
-   "ohneG": 4,
+   "tot": 2,
    "produkte_lebend": 0
-  },
-  "image_link_slow_crawl": {
-   "ohneG": 9,
-   "lebend": 1,
-   "produkte_lebend": 1
   },
   "image_link_internal_error": {
    "lebend": 1,
    "produkte_lebend": 1
   },
-  "pending_processing_dropped_item": {
-   "tot": 1,
-   "ohneG": 4,
-   "produkte_lebend": 0
-  },
-  "image_link_pending_crawl": {
-   "ohneG": 68,
-   "tot": 3,
-   "produkte_lebend": 0
-  },
-  "live_animals_policy_violation": {
-   "tot": 2,
-   "draft": 1,
-   "lebend": 7,
-   "produkte_lebend": 2
+  "image_link_slow_crawl": {
+   "lebend": 6,
+   "produkte_lebend": 3
   }
  },
- "zeile": "MERCHANT-SPERREN: 61 lebende Angebote (Overlay 45 (22 P.) · Tabak 7 (3 P.) · lebende Tiere 7 (2 P.) · Bild langsam 1 (1 P.)) · 180 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-19T09:38Z (2.1 T)"
+ "zeile": "MERCHANT-SPERREN: 73 lebende Angebote (Overlay 52 (38 P.) · Tabak 7 (3 P.) · lebende Tiere 7 (2 P.) · Bild langsam 6 (3 P.)) · 88 laufen aus (tot/Draft/ohne Kanal) · Stand 2026-12-21T18:02Z (0.0 T)"
 }

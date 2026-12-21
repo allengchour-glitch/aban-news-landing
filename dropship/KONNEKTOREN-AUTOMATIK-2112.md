@@ -70,6 +70,8 @@ Zeile heute: `⚠️ KONNEKTOREN: 4 Routinen bauen auf gesperrte Konnektoren —
 - Zusatz «Kontingent wieder da, neu messen: …» am Reset-Tag (vidIQ und Firecrawl 24.12., Picsart 28.12., Adspirer 04.01.).
 - `--pruefen` zählt eine Routine nur, wenn sie in `dropship/ERINNERUNGEN-SICHERUNG.tsv` steht: Datenzeile oder Kommentarzeile `# trig_… | Cron/Termin | Name`. Hinter einer ID mit «GELÖSCHT» zählt nichts mehr; ein Einmal-Termin über 3 Tage alt gilt als gerissene Kette.
 - **Pflege, einmal je Woche (Verbesserungsrunde, Montag, erster Lauf nach 05:00 UTC):** ListConnectors → Antwort als JSON in den Scratchpad → `--abgleich DATEI --schreiben` (setzt das Datum der ungenutzten). Dann die Guthaben-Aufrufe aus §1 (alle gratis) und bei den übrigen Einträgen `kosten_grenze` und `stand_datum` von Hand nachziehen. Neuer Konnektor ⇒ Eintrag anlegen, bevor irgendeine Routine ihn nutzt.
+- Endet eine Kette (die Werbe-Wache nach dem Neustart 26.12./04.01.), meldet `KONNEKTOREN-WO` ihren Anker nach 3 Tagen als gerissen: dann den Namen der Nachfolge-Routine bei HYPD und TikTok Ads eintragen.
+- Gemessen 21.12.: Gegenprobe `--abgleich` mit der echten Liste 47 von 47, kein neuer; mit einem erfundenen und einem getrennten Konnektor 2 Befunde, nichts geschrieben. Selbsttest 145 Fälle grün (Kopie an anderem Pfad), Mutationsprobe 75 von 75 erkannt (153 s bei Last 12 auf 4 Kernen, darum 600 s Zeitgrenze in den Tagesprüfungen).
 
 ## 4. Fünf schnelle Gewinne — genauer Ablauf
 
