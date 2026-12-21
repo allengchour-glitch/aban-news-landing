@@ -305,7 +305,7 @@
   }
   // Freie Übestelle. Alle Saiten und die Antwortpause auf einer Audiouhr
   // planen, auch wenn der Browser beim ersten Laden mehrere Töne dekodiert.
-  async function vorspiel(folge, klicks = []) {
+  async function vorspiel(folge, klicks = [], schleife = null) {
     stop();
     const id = generation;
     const bereit = unlock();
@@ -315,16 +315,24 @@
     await bereit;
     if (id !== generation) return null;
     const start = now()+.055;
-    for (const [i,e] of folge.entries()) {
-      const griff = stimmen[i];
-      griff.forEach(({buffer,rate,nr},j) => {
-        const at = start+e.zeit+.014*j;
-        const pegel = (.91+.07*(i%4===0)) / Math.sqrt(griff.length);
-        const ton = play('vorlage',buffer,at,pegel,{rate,nr,staerke:.97,damp:false});
-        release(ton,Math.max(at+.026,start+e.bis-.02),.03);
-      });
+    // Die nächste Runde mit denselben Puffern einplanen. Die Grenze
+    // liegt auf der Audiouhr und ist unabhängig von der Bildrate.
+    function spielen(ab){
+      if(id!==generation||ab<now()-.020)return false;
+      for (const [i,e] of folge.entries()) {
+        const griff = stimmen[i];
+        griff.forEach(({buffer,rate,nr},j) => {
+          const at = ab+e.zeit+.014*j;
+          const pegel = (e.pegel??(.91+.07*(i%4===0))) / Math.sqrt(griff.length);
+          const ton = play('vorlage',buffer,at,pegel,{rate,nr,staerke:e.anschlag??.97,damp:false});
+          release(ton,Math.max(at+.026,ab+e.bis-.02),.03);
+        });
+      }
+      for (const zeit of klicks) play('click',klick,ab+zeit,.42,{damp:false});
+      return true;
     }
-    for (const zeit of klicks) play('click',klick,start+zeit,.42,{damp:false});
+    if(schleife)schleife.anlegen=spielen;
+    spielen(start);
     return start;
   }
 

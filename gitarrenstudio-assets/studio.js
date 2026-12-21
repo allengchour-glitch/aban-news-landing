@@ -961,7 +961,8 @@
     }
     return out+'</svg>';
   }
-  $('tabBtn').onclick=$('chords').onclick=()=>{
+  $('chords').onclick=()=>window.GriffTrainer.anzeigen();
+  $('tabBtn').onclick=()=>{
     modal('Griffe & Tabs');
     $('body').innerHTML='<p>Die sechs Linien zeigen die Saiten. Oben liegt die dünnste. Eine Zahl gibt den Bund an. 0 bedeutet leer spielen, x bedeutet auslassen.</p>'+
       Object.keys(pos).map(c=>'<div class="grip">'+diagrams(c)+'<div><button data-chord="'+c+'">'+icon('speaker')+names[c]+'</button><p>'+finger[c]+'</p></div></div>').join('')+

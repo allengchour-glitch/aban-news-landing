@@ -4,6 +4,10 @@ window.Griffziele=(()=>{
   const griffe={
     E:[[2,5,2,468],[3,4,2,1627]],
     A:[[1,2,1,779],[2,4,2,468],[3,3,2,1627]],
+    G:[[1,5,2,779],[2,6,3,468],[4,1,3,1206]],
+    C:[[1,2,1,779],[2,4,2,468],[3,5,3,1627]],
+    EDur:[[1,3,1,779],[2,5,2,468],[3,4,2,1627]],
+    ADur:[[1,4,2,779],[2,3,2,468],[3,2,2,1627]],
     D:[[1,3,2,779],[2,1,2,2632],[3,2,3,1627]],
     M:[[1,6,0,803,3637,.181203],[1,4,0,823,3683,.322847],[1,1,0,839,3746,.338829],
        [2,5,0,535,2798,.760833],[2,2,0,561,2886,.899532],[3,3,0,266,2018,.076967]],
@@ -114,7 +118,7 @@ window.Saitenanzeige = canvas => {
   const ebene=document.createElement('div');
   ebene.id='griffOrte';
   const marken=[],ziele=new Map();
-  let zustand='',auswahl=null;
+  let zustand='',auswahl=null,spielen=null;
   function kontakte(view,code){
     const rechts=view==='rechts';
     const key=(rechts?'r':'l')+code;
@@ -165,7 +169,8 @@ window.Saitenanzeige = canvas => {
     pruefe([],0);
     return beste;
   }
-  function zeigePunkte(view,hit,still,stumm,wechsel){
+  function zeigePunkte(view,hit,still,stumm,wechsel,tippen=null,fokus=0){
+    spielen=tippen;
     if(stumm||view==='lehrer'||view==='bild'){verbergen();return}
     const rechts=view==='rechts';
     const vorschau=rechts&&!still&&hit.after&&hit.until<=.135&&hit.since>.105;
@@ -208,10 +213,12 @@ window.Saitenanzeige = canvas => {
         if(weg)continue;
         const text=p.label||finger[p.nr]+' · Saite '+p.saite+' · '+(code==='M'?'dämpfen':p.bund?p.bund+'. Bund':'leer');
         if(btn.title!==text||btn.disabled===einzeln){
+          btn.dataset.finger=String(p.nr||0);
           btn.disabled=!einzeln;
           btn.title=text;btn.setAttribute('aria-label',text+(einzeln?' anhören':''));
           btn.lastElementChild.textContent=code==='M'||rechts?'':String(p.nr);
           btn.onclick=einzeln?()=>{
+            if(spielen){spielen(p.saite);return}
             auswahl=p;
             ton.textContent=p.nr?finger[p.nr]:'Leer';
             ort.textContent='Saite '+p.saite+' · '+namen[p.saite];
@@ -221,7 +228,7 @@ window.Saitenanzeige = canvas => {
             Sound.tone('n'+p.saite,p.bund).catch(()=>{ort.textContent='Ton nicht verfügbar'});
           }:null;
         }
-        btn.classList.toggle('gewaehlt',auswahl===p);
+        btn.classList.toggle('gewaehlt',fokus?p.saite===fokus:auswahl===p);
         // Zahlen an eng benachbarten Saiten auseinanderziehen, ohne
         // den projizierten Kontaktpunkt unter den Fingern zu versetzen.
         const versatz=abstand[i]||0;

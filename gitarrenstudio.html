@@ -21,7 +21,7 @@
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=5afeb81877">
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
-<link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=426dc87c6a">
 <link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=2c640c3ed8">
 <link rel="stylesheet" href="gitarrenstudio-assets/songtab.css?v=da7ab908ce">
 <link rel="stylesheet" href="gitarrenstudio-assets/musikauswahl.css?v=2">
@@ -497,31 +497,68 @@
   </div>
 </dialog>
 <dialog id="griffStudio" aria-labelledby="griffTitel">
-  <div class="griffReihe"><div><small class="griffKopf">DANIEL · LIVE</small><h2 id="griffTitel" tabindex="-1" autofocus>Akkordtrainer</h2></div>
-    <button id="griffZu" class="dismiss" aria-label="Akkordtrainer schliessen"><svg><use href="#close"/></svg></button></div>
-  <div class="griffReihe griffWerte">
-    <label>Dein Ziel<select id="griffZiel" aria-label="Zielakkord"></select></label>
-    <div>Gehört<output id="griffIst" aria-live="polite">–</output></div>
+  <div class="griffReihe gKopf">
+    <h2 id="griffTitel" tabindex="-1" autofocus>Akkordtrainer</h2>
+    <div class="gUmschalter" role="group" aria-label="Übung">
+      <button id="gEinzeln" aria-pressed="true">Einzelgriff</button><button id="gFolge" aria-pressed="false">Wechsel</button>
+    </div>
+    <button id="griffZu" class="dismiss" aria-label="Akkordtrainer schliessen"><svg><use href="#close"/></svg></button>
   </div>
-  <div id="griffBild" role="group" aria-label="Saiten von tief nach hoch. Antippen zum Anhören."></div>
-  <div class="griffLegende"><b>1</b> Zeige · <b>2</b> Mittel · <b>3</b> Ring · ○ leer · × auslassen</div>
-  <div class="griffReihe griffReferenz">
-    <button id="griffKlang"><svg><use href="#play"/></svg>Anhören</button>
-    <button id="griffLupe" hidden>3D-Griff</button>
-    <button id="griffTipp"><svg><use href="#speaker"/></svg>Tipp</button>
+  <div class="gLayout">
+    <section class="gLinks" aria-label="Finger und Griffwechsel">
+      <div id="gWahl" hidden><select id="gSequenz" aria-label="Akkordfolge"></select><select id="gTempo" aria-label="Tempo">
+        <option value="40">40 BPM</option><option value="60" selected>60 BPM</option><option value="76">76 BPM</option><option value="84">84 BPM</option><option value="96">96 BPM</option><option value="112">112 BPM</option>
+      </select></div>
+      <div id="gPaar" hidden>
+        <select id="gVon" aria-label="Vom Akkord"></select><span aria-hidden="true">→</span><select id="gZu" aria-label="Zum Akkord"></select>
+      </div>
+      <div id="gAkkorde" role="group" aria-label="Akkord wählen"></div>
+      <div id="gKamera">
+        <div id="gHand"></div>
+        <div class="gUmschalter" role="group" aria-label="Kamera am Griffbrett">
+          <button id="gIch" aria-pressed="true">Ich-Sicht</button><button id="gFront" aria-pressed="false">Von vorn</button><button id="gRechte" aria-pressed="false" hidden>Zupfhand</button>
+        </div>
+        <button id="gZoom" aria-label="Hand vergrössern" aria-pressed="false"><svg><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button>
+      </div>
+      <div id="gHinweis"></div>
+      <div id="gAblauf" hidden>
+        <div class="gZeile"><button id="gVor" aria-label="Vorheriger Griff">‹</button>
+          <div><div id="gPuls" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong id="gTakt"></strong></div>
+          <button id="gNach" aria-label="Nächster Griff">›</button>
+        </div>
+        <div class="gDemo">
+          <button id="gSpielen"><svg><use href="#play"/></svg>Vorspielen</button>
+          <select id="gArt" aria-label="Spielweise"><option value="zupfen">Zupfen</option><option value="schlag">Abschlag</option><option value="lupe">Zeitlupe</option></select>
+          <button id="gLoop" aria-label="Wiederholen" title="Wiederholen" aria-pressed="false"><svg><use href="#loop"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="gRechts" aria-label="Üben mit Daniel">
+      <div class="griffReihe griffWerte">
+        <label>Dein Ziel<select id="griffZiel" aria-label="Zielakkord"></select></label>
+        <div>Gehört<output id="griffIst" aria-live="polite">–</output></div>
+      </div>
+      <div class="griffAntwort" role="status"><strong id="griffBefund"></strong><p id="griffRat"></p></div>
+      <div class="griffReihe griffAktion">
+        <button id="griffStart"><svg><use href="#mic"/></svg>Live üben</button>
+        <button id="griffStop" hidden>Mikro aus</button>
+        <button id="griffWeiter" hidden></button>
+        <button id="griffKlang"><svg><use href="#speaker"/></svg>Anhören</button>
+        <button id="griffTipp">Tipp</button>
+      </div>
+      <div id="griffStatus"></div>
+      <div class="griffReihe griffOptionen">
+        <label><input type="checkbox" id="griffAuto"> Tipps vorlesen</label>
+        <span id="griffSerie"></span>
+      </div>
+      <details id="gSchema" open><summary>Griffdiagramm</summary>
+        <div id="griffBild" role="group" aria-label="Saiten von tief nach hoch. Antippen zum Anhören."></div>
+        <div class="griffLegende"><b>1</b> Zeige · <b>2</b> Mittel · <b>3</b> Ring · <b>4</b> Klein<br>○ leer spielen · × auslassen</div>
+        <button id="griffLupe" hidden>Zeitlupe in der Lektion</button>
+      </details>
+      <p class="griffHinweis">Standardstimmung ohne Kapo. Mit Kopfhörern üben. Dein Ton wird auf diesem Gerät ausgewertet und nicht gespeichert.</p>
+    </section>
   </div>
-  <div class="griffAntwort" role="status"><strong id="griffBefund"></strong><p id="griffRat"></p></div>
-  <div class="griffReihe griffAktion">
-    <button id="griffStart"><svg><use href="#mic"/></svg>Mikrofon starten</button>
-    <button id="griffStop" hidden>Mikro aus</button>
-    <button id="griffWeiter" hidden></button>
-  </div>
-  <div class="griffReihe griffOptionen">
-    <label><input type="checkbox" id="griffAuto"> Tipps vorlesen</label>
-    <span id="griffSerie"></span>
-  </div>
-  <p class="griffHinweis" id="griffStatus"></p>
-  <p class="griffHinweis">Ohne Kapo in Standardstimmung. Nutze Kopfhörer. Der Ton wird nur hier ausgewertet und nicht gespeichert.</p>
 </dialog>
 <dialog id="pop" aria-labelledby="modalTitle">
 <div class="row"><h2 id="modalTitle"></h2><button class="dismiss" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
@@ -548,7 +585,7 @@
 <script src="gitarrenstudio-assets/begleitung.js?v=13b26596f9"></script>
 <script src="gitarrenstudio-assets/korpus.js?v=c3b178450e"></script>
 <script src="gitarrenstudio-assets/studioklang.js?v=a70e76015f"></script>
-<script src="gitarrenstudio-assets/audio.js?v=8f7a199f82"></script>
+<script src="gitarrenstudio-assets/audio.js?v=757af72de2"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=2c0143680a"></script>
@@ -557,9 +594,9 @@
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=6d668a52b6"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
 <script src="gitarrenstudio-assets/unterricht.js?v=233f233799"></script>
-<script src="gitarrenstudio-assets/saitenanzeige.js?v=e93a418c5b"></script>
+<script src="gitarrenstudio-assets/saitenanzeige.js?v=0cfa5c29af"></script>
 <script src="gitarrenstudio-assets/ue5.js?v=4"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=a059cd20ab"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=7fd6547335"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=0d5e265dc1"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=8aeea5ecf7"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
@@ -584,14 +621,14 @@
 <script src="gitarrenstudio-assets/phrasen.js?v=92bafca06f"></script>
 <script src="gitarrenstudio-assets/stuecke.js?v=5e44af31d2"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=6026bdbe7b"></script>
-<script src="gitarrenstudio-assets/fragdaniel.js?v=f0a2a3ef66"></script>
+<script src="gitarrenstudio-assets/fragdaniel.js?v=59044f31fb"></script>
 <script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
-<script src="gitarrenstudio-assets/grifftrainer.js?v=fef5e1bbb5"></script>
+<script src="gitarrenstudio-assets/grifftrainer.js?v=5bfc05ab8f"></script>
 <script src="gitarrenstudio-assets/livebegleiter.js?v=a056ca7dc1"></script>
 <script src="gitarrenstudio-assets/einzelstunde.js?v=aaa26e8112"></script>
 <script src="gitarrenstudio-assets/buehnencheck.js?v=656759a85e"></script>
-<script src="gitarrenstudio-assets/studio.js?v=4b5d51fd66"></script>
+<script src="gitarrenstudio-assets/studio.js?v=bc5195c91c"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
@@ -599,8 +636,8 @@
 <script src="gitarrenstudio-assets/notenstimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/links.js?v=a83db9e6a3" defer></script>
-<script src="gitarrenstudio-assets/rechts.js?v=3e74c408e7" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=915dc6f0a1" defer></script>
+<script src="gitarrenstudio-assets/rechts.js?v=023414ae98" defer></script>
 <script src="gitarrenstudio-assets/nah.js?v=b2b8b29c28" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=fef02f7c27" defer></script>
 <script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>

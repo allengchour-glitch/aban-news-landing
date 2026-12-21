@@ -467,7 +467,40 @@ function render(q,hook,coach){
   }
   return clear(skin(q),hook);
 }
-window.Rechts=Object.freeze({pose,snap});
+// Handwurzel in cm, dann Gelenkwinkel in Grad im lokalen Rechts.pose-Rig.
+// In der Bereitschaft schweben die Kuppen rund 4 mm über den Saiten.
+const bereit=[8.736,11.086,6.922,-9.927,-.133,12.925,
+  28.423,67.818,32.633,25.531,69.767,31.591,24.654,49.196,23.906,
+  23,39,23,8.795,7.125,-23.135,.797];
+// Gegen das geglättete Handnetz kalibriert. Index des ersten Gelenks,
+// dann die drei Winkel für Ring-, Mittel-, Zeigefinger bzw. Daumen.
+const kontakt=[null,[12,31.347,43.049,19.783],[9,31.040,64.234,28.427],
+  [6,33.102,60.353,27.914],[18,6.320,16.251,-35.273],
+  [18,10.021,11.149,-26.078],[18,14.704,4.837,-15.821]];
+const rampe=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function zupfen(z,phase,speed){
+  const q=bereit.slice();
+  function anlegen(saite,f){
+    if(!saite||!f)return;
+    const ziel=kontakt[saite],j=ziel[0];
+    for(let i=0;i<3;i++)q[j+i]+=f*(ziel[1+i]-bereit[j+i]);
+    if(saite===4)q[1]-=.5*f;
+  }
+  // Freier Anschlag. Schon beim Lösen bereitet der nächste Finger
+  // seinen Ton vor. Der Daumen streicht in die Gegenrichtung.
+  anlegen(z.string,1-rampe(phase/.57));
+  anlegen(z.nextString,rampe((phase-.48)/.52));
+  const u=Math.min(1,phase/.74),zug=16*u*u*(1-u)*(1-u);
+  const j=kontakt[z.string][0],bass=j===18;
+  q[j]-=(bass?2:3)*zug;
+  q[j+1]+=(bass?-1:8)*zug;
+  q[j+2]+=(bass?-3:4)*zug;
+  q[16]+=2.5*zug;
+  q[2]+=.06*zug;
+  const ausklang=z.nextString?0:rampe((phase-.48)/.52);
+  return pose(null,null,10,10,speed,{from:q,blend:ausklang});
+}
+window.Rechts=Object.freeze({pose,snap,zupfen});
 })();
 
 /* MIT License

@@ -641,6 +641,37 @@ window.Handbild=(()=>{
     if(view==='bild')show('lehrer',true);
     else paint();
   }
+  // Den vorhandenen Renderer ausleihen. Im Trainer pausiert die Hauptansicht.
+  function griffplatz(ziel){
+    if(!scene&&window.Nah)show('lehrer',false,true);
+    if(!scene||!anzeige||!canvas.parentNode)return null;
+    halt();
+    const home=canvas.parentNode,anker=canvas.nextSibling,unsichtbar=canvas.hidden;
+    const rechts=Rechts.pose(null,null,10,10);
+    anzeige.kamera(false);anzeige.aus();anzeige.verbergen();
+    ziel.append(canvas);
+    canvas.hidden=false;
+    let offen=true;
+    return {
+      zeichnen({blick,von,nach,mix,spur,tippen,fokus,nah,zupfer,klang}){
+        if(!offen)return;
+        const links=Links.pose(von,nach,mix);
+        const hit={from:von,to:nach,mix};
+        const griffProjektion=anzeige.zeigePunkte(blick,hit,!!tippen,blick==='rechts',mix>0&&mix<1,tippen,fokus);
+        const hand=blick==='rechts'&&zupfer?Rechts.zupfen(zupfer,zupfer.phase,zupfer.speed):rechts;
+        scene.draw(blick,hand,links,{time:zupfer?.phase||0,beat:0,speed:zupfer?.speed||1,reduce:reduce.matches,
+          continuous:!!klang,klang,tonspur:spur,makro:nah,griffProjektion});
+      },
+      freigeben(){
+        if(!offen)return;
+        offen=false;
+        anzeige.verbergen();
+        home.insertBefore(canvas,anker?.parentNode===home?anker:null);
+        canvas.hidden=unsichtbar;
+        paint();
+      }
+    };
+  }
   // Im Live-Fenster dieselbe 3D-Szene und nur einen WebGL-Kontext nutzen.
   function dock(target){
     const prior={view,forced,current,still};
@@ -654,5 +685,5 @@ window.Handbild=(()=>{
       show(prior.view);
     }};
   }
-  return {reset,run,stop,ausklingen,einzelanschlag,react,rueckblick,closeView,prepare,speak,gross,dock,griffAn,inspect,leave,wake:paint};
+  return {reset,run,stop,ausklingen,einzelanschlag,react,rueckblick,closeView,prepare,speak,gross,dock,griffplatz,griffAn,inspect,leave,wake:paint};
 })();
