@@ -5707,3 +5707,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | ADS-KAUFWEG | Status beider Google-Entwürfe gezielt verglichen. | Um 13.53 Uhr validiert. Nichts angewandt. Nächster Schritt ist der Abgleich der Importzeiten im Betriebsprotokoll. |
 
 [LUXESTYLE_R507_20261221_CLAUDE]
+
+### 15.20 Uhr Zürich · R508 · Suno
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Suno | Pro-Beleg, Download von [Licht auf Gold A](https://suno.com/song/0b911596-234a-49ed-9b5b-121fee983e86), Rechtebedingungen und Prüfsummen von Original und Schnitt verglichen. Acht Titel analysiert. | 579 Zeitmarken innerhalb der Laufzeiten. Kein zusätzlicher Credit. Nur A für Cascade. |
+| Cascade | DE/FR, Foto und Variante 67870931517831 für CHF 26.90 bestätigt. Drei Hörschleifen und drei Musikmarken je Schnittvorlage ergänzt. | Player bei 320, 390 und 1280 Pixeln geprüft. 48 Bildmarken erhalten. Kein Final-Cut-Importtest. Aufnahmen A/B/C und Rechte fehlen weiterhin. Keine MP4 oder Schaltung. |
+
+[LUXESTYLE_R508_20261221_SUNO]
