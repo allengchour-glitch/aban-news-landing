@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 505,
-  "updatedAt": "2026-12-20T22:32:29Z",
+  "revision": 506,
+  "updatedAt": "2026-12-21T09:39:50Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -95589,5 +95589,392 @@
       ],
       "next": "Sichtbarkeit des Bands weiter offen. TikTok 471834354 vor Fälligkeit gesondert prüfen. Keine neue Stopp- oder Ads-Freigabe."
     }
+  },
+  "addendum506": {
+    "run": "R506",
+    "at": "2026-12-21T09:39:50Z",
+    "manual": false,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T09:22:28Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "CREATED_AT aufsteigend nach Start bis inkl. Ende. Keine Bestellung. hasNextPage=false. Gegenprüfung des Ergebnisses mit gpt-6.3-astra ultra ohne zusätzlichen Bestellabruf."
+    },
+    "LX1059": "Shopify #1059, 1 × fortura-59774, UNFULFILLED, keine Fulfillments. Thread 1a255947a9ef29e8 zuletzt technische Störung, keine weitere Versandbestätigung gefunden. Versand offen.",
+    "UID": "Gmail 1a223f0a80181312 und ergänzende BFS-Suche. Keine neue Antwort seit dem bereits gemeldeten UID-Brief vom 16.12. Keine Mailaktion. Auszahlung und Wochenübersicht sind keine neuen Kaufbelege.",
+    "calendar": {
+      "window": "21.–28.12.2026 Europe/Zurich. 14.–20.12. Historie, 28. in Teilfenstern und 29.–30. Anschluss geprüft.",
+      "columns": [
+        "Kanal",
+        "PUBLISHED",
+        "PENDING mit Automatik",
+        "übrige",
+        "Publiziert und terminiert pro Tag 21.–28."
+      ],
+      "byChannel": [
+        [
+          "instagram",
+          0,
+          21,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            0
+          ]
+        ],
+        [
+          "facebook",
+          0,
+          14,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ]
+        ],
+        [
+          "tiktok",
+          1,
+          21,
+          0,
+          [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1
+          ]
+        ],
+        [
+          "pinterest",
+          0,
+          28,
+          0,
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            0
+          ]
+        ],
+        [
+          "youtube",
+          1,
+          14,
+          0,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        [
+          "threads",
+          0,
+          0,
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "publishedFromExisting": [
+        [
+          472955660,
+          "-862494046160664422",
+          "youtube",
+          "2026-12-21T07:20:00",
+          "https://www.youtube.com/shorts/Sxsgp9NwQLM"
+        ],
+        [
+          471834354,
+          "-8749837773912915337",
+          "tiktok",
+          "2026-12-21T08:05:00",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721649860717415713"
+        ]
+      ],
+      "delta": "Am 21.12. 2 PUBLISHED und 12 PENDING. Insgesamt 98 PENDING, draft=false und autoPublish=true. Alle 21 IG automatisch. 14 künftige YouTube mit Titel und madeForKids=false. 28 Pins mit Board-ID, Eignung neuer Pins offen. Keine Fehler oder Entwürfe im Fenster, kein eigener Versand. Threads 21.–28. offen. IG, FB, Pinterest zusätzlich 28. offen.",
+      "plan": "automation/data/vorlauf_regeln.json rollend, max_tage_voraus 7. dropship/_vorlauf_plan.json Stand 09:20:50Z, am 28.12. nur 477982348 und 478038853 wie Metricool. Am 29./30. keine Kalenderzeilen. Keine Änderung.",
+      "oldErrors": [
+        [
+          472080270,
+          "2098913545389624519",
+          "youtube"
+        ],
+        [
+          472252320,
+          "7446439976399029422",
+          "youtube"
+        ],
+        [
+          472341186,
+          "7125821336540038478",
+          "youtube"
+        ]
+      ],
+      "reason": "YouTube-Uploadlimit 17. und 18.12. in Teilfenstern bestätigt. Kein erneuter Versand.",
+      "duplicates": "189 UUIDs vom 14.–28.12. Kein identischer Slot, Medienpfad oder Text je Kanal. Kein Ersatz für Vollhistorie oder Publikationsregister. 474022282 weiter unbekannt. 477348777 andere UUID.",
+      "checkpoint": "/workspace/luxestyle-review/r506/allcal.json"
+    },
+    "VORLAUF": {
+      "risk": {
+        "id": 471834686,
+        "uuid": "7671219003708490003",
+        "date": "2026-12-21T13:05:00+01:00",
+        "status": "PENDING",
+        "product": "15450856718721",
+        "sha256": "b183cb5e9df2d0b2290e47ba69375bb536f8b776580b33cf966b4fbc87b68c7f",
+        "tags": [
+          "rueckhol-0907"
+        ],
+        "issue": "Film und Caption ab CHF 30.90. 5/5 zu diesem Preis nicht kaufbar. 5/18 kaufbar ab CHF 36.90. SKU-Hinweis 337A gesperrt, konkrete Bildvariante offen. Ton vorhanden, ohne Nachweis der Pflichtmusik. tiktokData ohne music und originalVolume.",
+        "next": "Rückstellung nur dieser UUID als Entwurf erfragt. Termin geschützt. Bei Fälligkeit Status nachlesen, kein Doppelversand."
+      },
+      "noon": [
+        [
+          473284632,
+          "-2138899696289627580",
+          "instagram"
+        ],
+        [
+          473284635,
+          "7955934804340196836",
+          "facebook"
+        ]
+      ],
+      "noonFinding": "12.15 Uhr. Gesichtsmassagegerät CHF 19.90, Produkt und Bild plausibel. Pflichtmusik im Film unbelegt. Bestehende Termine nicht umgestellt.",
+      "today": "471834354 PUBLISHED trotz Unshifted, Originalton 0 und rueckhol. Originaldatei passt zur Referenz tech. Um 20.05 Uhr 471855421 enthält Hybrid, zusätzlich Boundless Worship 86 bei Original 0 und rueckhol-0907.",
+      "zeroOriginalVolume": [
+        [
+          471855421,
+          "2706890662732582341",
+          "2026-12-21T20:05:00",
+          "Boundless Worship",
+          86
+        ],
+        [
+          472112705,
+          "-3534494556995893211",
+          "2026-12-23T08:05:00",
+          "Mind Control",
+          39
+        ],
+        [
+          472178374,
+          "-7732598163677822571",
+          "2026-12-23T13:05:00",
+          "Coolzone (nasty jamz)",
+          60
+        ],
+        [
+          475099762,
+          "-8179941818477559460",
+          "2026-12-24T13:05:00",
+          "Queria Tanto Te Ligar",
+          100
+        ],
+        [
+          473369587,
+          "-4525716560186355714",
+          "2026-12-24T20:05:00",
+          "Fashionable chill pop truck ♪(1285675)",
+          73
+        ],
+        [
+          477348777,
+          "2999842475070605355",
+          "2026-12-25T08:05:00",
+          "A gentle chill out to sleep(1088173)",
+          72
+        ],
+        [
+          474982375,
+          "5275623989521107702",
+          "2026-12-25T20:05:00",
+          "Bryan Ferry",
+          99
+        ],
+        [
+          477597316,
+          "4347104776607384047",
+          "2026-12-26T08:05:00",
+          "Por Causa Dele (Instrumental Piano)",
+          100
+        ],
+        [
+          476276312,
+          "5726829391608368126",
+          "2026-12-26T20:05:00",
+          "Force",
+          54
+        ],
+        [
+          477441071,
+          "-1764860382523341925",
+          "2026-12-27T20:05:00",
+          "3 minutes cooking parody song",
+          74
+        ]
+      ],
+      "remedy": "Zehn künftige TikToks mit Original auf 0. Auf Einzelentscheid zurückstellen, Fremdspur entfernen, passende geprüfte Tonspur und Tags vor Freigabe prüfen. Keine pauschale Umstellung.",
+      "local": "Preiswächter R504 prüft Caption, R506 ergänzt den gesichteten zweiten Film und den SKU-Hinweis. 34/34 Tests nach Entpacken. Keine Publisher-Änderung. Kristall-Datei nicht vorhanden."
+    },
+    "SEO-KAUFWEG": {
+      "targets": [
+        {
+          "product": "gid://shopify/Product/15443496927617",
+          "url": "https://luxestyle.ch/products/fitness-tracker-activeband-herzfrequenz-schrit-635800?variant=56052115964289",
+          "variants": [
+            "56052115964289",
+            "56052115997057",
+            "56052116029825",
+            "56052116062593",
+            "56052116095361",
+            "56052116128129"
+          ],
+          "priceCHF": "35.90",
+          "fr": 13,
+          "test": "Fehlende Bildtexte ergänzt. Alle 13 bestätigt über Galerie und aktive Varianten, 14 mobile Zustände DE/FR. DE-Suchtext «Jetzt –10% mit…» in Shopify, öffentlichem HTML und Merchant. R479 wartet auf Bestätigung. og:image bleibt Roségold, FR noindex. rueckhol-0907.",
+          "beforeAfter": [
+            1,
+            1
+          ]
+        },
+        {
+          "product": "gid://shopify/Product/15450856718721",
+          "url": "https://luxestyle.ch/products/kreatives-schraubpuzzle-set-fur-kinder-c800b9?variant=55889992384897",
+          "purchasable": [
+            [
+              "55889992384897",
+              "36.90"
+            ],
+            [
+              "55889992417665",
+              "40.90"
+            ],
+            [
+              "55889992548737",
+              "52.90"
+            ],
+            [
+              "55889992745345",
+              "56.90"
+            ],
+            [
+              "55889992843649",
+              "59.90"
+            ]
+          ],
+          "fr": 24,
+          "test": "Titel, Typ, Beschreibung mit Warnung, beide SEO-Felder, Option Version und 18 Werte ergänzt. Alle 18 öffentlich, 12 mobile Zustände DE/FR. 337A öffentlich gesperrt. Keine Änderung der Filme. FR noindex. rueckhol-0907.",
+          "beforeAfter": [
+            1,
+            1
+          ]
+        },
+        {
+          "product": "gid://shopify/Product/16775641989511",
+          "url": "https://luxestyle.ch/products/gesichtsmassagegerat-mit-mikrostrom-732224?variant=68462460109191",
+          "fr": 6,
+          "priceCHF": "19.90",
+          "test": "Sechs FR-Felder einschliesslich Foto und SEO, DE/FR im Shop mit Formular und Bild. Keine medizinische Aussage. Bio-Regal 756379189639 MANUAL 156 erhalten. Produkt 41 → 4. Job abgeschlossen. Je 37 verschiedene Ziele auf Seite 1, davon 36 in gleicher Reihenfolge. /ig /tt /fr/ig /fr/tt zeigen Bild, Preis und Ziel. Externe Profil-URLs unbestätigt.",
+          "job": {
+            "id": "gid://shopify/Job/cec2a07e-989d-4466-a4d7-416db1012f2b",
+            "done": true
+          },
+          "beforeAfterFirstPage": [
+            0,
+            1
+          ]
+        }
+      ],
+      "checks": "43 FR-Ergänzungen mit frischem Digest und Rücklesung, kein bestehendes Feld ersetzt. Bei den kaufbaren Varianten untracked und CONTINUE. Keine Ausverkaufs- oder Lieferzusage. Kein IndexNow für FR. Gleiche URL CH nach vollständigen sieben Tagen ab 29.12. vergleichen, falls Daten vorhanden."
+    },
+    "ADS-KAUFWEG": {
+      "day": "2026-12-20",
+      "google": {
+        "id": "7198263241",
+        "active": [
+          24637553211,
+          203238801735,
+          835056439333
+        ],
+        "evidence": "LEARNING, TARGET_SPEND, CHF 5 Tagesbudget ohne Enddatum. 19 Klicks CHF 8.12. Schmuck 3 Klicks CHF 0.98, extern pausiert am 21.12. um 08.31 Uhr. 0 Conversions gesamt, Kaufziel 7840141331 ohne Tageszeile. Keine Kaufzuordnung.",
+        "negative": "R497 ns70h9rz8gz9w6sc8jn691x3j98mfnrh weiterhin validated, 21.12. 15.07 Uhr Zürich. Nur Gruppe 203238801735, exakt guess smart watch und qinux shop. 14.–20.12. 3 Klicks CHF 1.25. Keine Garantien. Keine Anwendung.",
+        "other": "ns7dwfschmra7zryzb3gefz3d98mhbsb Auswahl 21 CH-Lagerartikel, 40 Entfernungen nur validiert bis 22.12. 08.23 Uhr. Keine Aktivierung. 24403263741 PAUSED, Ende 24.12., CHF 22.31 von 58 seit 30.10. bis 20.12., Suchpartner aktiv, Gruppe und Anzeige aktiviert, Anzeige NOT_ELIGIBLE. Auto-Tagging und Kaufziel gesetzt, Abrechnung und tatsächliche Messung offen."
+      },
+      "meta": "act_1009159934884793. Schmuck pausiert, Uhrenlauf seit 16.12. abgelaufen. Tageskosten unbekannt.",
+      "tiktok": "7691398659300179974 bestätigt, Windsor Free 9/1 gesperrt. Kosten und Laufzeiten offen.",
+      "review": "Google-Entwurf vor Ablauf nur bei ausdrücklicher Freigabe und erneuter Prüfung. Keine Änderung."
+    },
+    "FOTOTASSE-CH": "15427282633089 Printful 1320/4830, 325 ml CHF 22.90 und 444 ml CHF 25.90. Weisser Rohling ohne Variantenfotos. 4/4 Wege DE/FR und 8/8 lokale Formularfälle bestanden, FR 444 jetzt erfolgreich. Quellen 35f25bfa/5deea60c. Stückkosten, Fracht, Steuern, CHF-Kaufmessung, CPC und reales CHF-21-Gesamtlimit für 7 Tage offen. Keine erkennbare Testkampagne unter 5 nicht entfernten.",
+    "CJ-EU": "Probe ddf05651 und Wächter gelesen. Kein Zugriff über beide Helferwege, keine API-Abfrage. EU-Route unbekannt.",
+    "MERCHANT-CH": "Hypd 5797470070. ActiveBand 56052115964289 positive UNIT, CHF 35.90. Beide CH-Ziele genehmigt. 14.–20.12. ADS 10 Klicks / 732 Impr. Business-Uhr 68513061208455 ORGANIC 0/209. Keine CH-Herkunft ableiten. Vorwoche fehlt in Stichprobe. GSC Hypd ohne gewählte Property, Windsor 9/1. CH-Vergleich unbekannt.",
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-21",
+      "channel": "Instagram Reel",
+      "motif": "Cascade Modell 1",
+      "comparison": "18.12. Wanduhr 112 Views Ø 3.165 s, Rosenbouquet 22 Ø 2.051 s, keine Saves oder Shares. TikTok Damenuhr 16.12. nun 8 Saves und 4 Shares, 98’866 Views Ø 1.305 s, bezahlter Anteil möglich. Impressionen pro Video fehlen. Pinterest drei Pins mit 1, 1 und 4 Impr., je 0 Saves und ausgehende Klicks pro 1000, zu wenige Daten.",
+      "oneChange": "Nur Einstieg «Was hält den Tropfen?»",
+      "review": "Offen. Erster Tagesabruf frühestens 72 h nach bestätigtem PUBLISHED. Keine Übernahme."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "chf": "26.90",
+      "status": "Vier Bilder, bisheriges Video. Drive ohne neue sichtbare Originale oder Rechte. Einkauf DE/FR bestätigt. R506 interaktives Storyboard mit vier Einblendungen, 48 Marken, 540 Sollpositionen in drei Formaten und sechs UTM-Entwürfen geprüft. A/B/C, kommerzielle Rechte und Abnahme fehlen. Keine MP4.",
+      "script": "/workspace/shared/downloads/Cascade-R506.html",
+      "sha256": "3dcb8a23a0d92f8cc03d428697e0a483ea3d378d4a4c5bc9779a43d557b5a484",
+      "sourcePhoto": "77410490384775",
+      "photoSHA256": "b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c",
+      "sound": "Nur R498 Suno A Licht auf Gold ohne Stimme. Getrennte interne R500-Sprechprobe in vier vorhandenen Mischungen. Keine neuen Credits.",
+      "wavSHA256": "def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b"
+    },
+    "report": {
+      "path": "/workspace/shared/downloads/LuxeStyle-R506.html",
+      "sha256": "f9614e8274fcefa543ac64c67511ecda8451ceb78aaaf6f11e8963e23f26b09f",
+      "comparison": "/workspace/shared/downloads/LuxeStyle-Preispruefung-R506.zip",
+      "zipSHA256": "776c4f3bbc947dfe49346f445e5396bb82b53af801e1531f6f7aacb996e3aaeb"
+    },
+    "daily": "21.12. erledigt einschliesslich Teilmessungen. Metricool 14.–20.12. TikTok 104209 Views und 67 Interaktionen, IG 688 Reel- und 105 Karussell-Views, 0 Beitragsinteraktionen. FB 983 Reel-Views, Konto 25 neue Follows. YouTube bis 18.12. 2853 Views +2 Abos. Pinterest bis 18.12. 3870 Impressionen und 60 Interaktionen. Threads lückenhaft. Klaviyo beide Zugänge UNAUTHORIZED, Placed Order, Flows und Sync unbekannt. DNS vier von vier bestätigt. Kein Wiederholungsabruf.",
+    "next": "Im nächsten regulären Lauf 12.15 und 13.05 einzeln nachlesen, Kaufwache und #1059 eng prüfen. Keine alten Freigaben übertragen."
   }
 }
