@@ -1465,12 +1465,12 @@
 #done search:matching couple ring set stainless steel
 #ohne-treffer 2026-12-20 search:anniversary gift jewelry set couple
 # 2026-12-21 CJ-Queue 21.12. (4 Finder: Saison, Nachfrage, Lücken, Trends; Bericht dropship/CJ-QUEUE-2112.md): 100 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
-search:rainbow pennant bunting
-search:honeycomb tissue lanterns
-search:foil fringe curtain
-search:rainbow tassel garland
-search:ski bib pants
-search:ski jumpsuit
+#ohne-treffer 2026-12-21 search:rainbow pennant bunting
+#ohne-treffer 2026-12-21 search:honeycomb tissue lanterns
+#ohne-treffer 2026-12-21 search:foil fringe curtain
+#ohne-treffer 2026-12-21 search:rainbow tassel garland
+#done search:ski bib pants
+#ohne-treffer 2026-12-21 search:ski jumpsuit
 search:snow hiking gaiters
 search:valentine day bouquet
 search:valentine heart garland
