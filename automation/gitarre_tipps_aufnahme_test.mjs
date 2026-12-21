@@ -12,7 +12,8 @@ ok(sprechTipp('den Fuss') === 'den Fuß', 'Eszett');
 ok(tippId(0, 0, 0) === 10000 && tippId(3, 35, 5) === 13355, 'Kennung');
 const daten = KURSE.map(k => JSON.parse(fs.readFileSync(new URL(`../gitarrenstudio-assets/tipps-${k}.json`, import.meta.url), 'utf8')));
 const liste = auftraege(daten), ids = new Set(liste.map(a => a.id));
-ok(liste.length === 690 && ids.size === 690, 'alle 690 einmal');
+ok(liste.length === 726 && ids.size === 726, 'alle 726 einmal');
+ok(liste.some(a => a.id === 14055), 'Stücke als Kurs 4');
 ok(liste.every(a => !/BPM|ß{2}|\b3[-+]3/.test(a.text)), 'keine Zeichen übrig');
 ok(liste.every(a => a.text.length > 20 && a.text.length < 200), 'Länge');
 ok(paketText(10000, {10000: {audio: 'x', lip: 'y'}}).includes('window.Lehrertipps'), 'Paket');
@@ -21,7 +22,7 @@ const ORD = new URL('../gitarrenstudio-assets/tipps/', import.meta.url);
 if (fs.existsSync(ORD)) {
   const vm = await import('node:vm'), w = {};
   for (const f of fs.readdirSync(ORD)) vm.runInNewContext(fs.readFileSync(new URL(f, ORD), 'utf8'), {window: w});
-  ok(Object.keys(w.Lehrertipps || {}).length === 690, 'Pakete: 690 Aufnahmen');
+  ok(Object.keys(w.Lehrertipps || {}).length === liste.length, 'Pakete: alle Aufnahmen');
   ok(liste.every(a => w.Lehrertipps[a.id]?.audio?.length > 3000 && Buffer.from(w.Lehrertipps[a.id].lip, 'base64').length % 4 === 0), 'jede Aufnahme mit Ton und Lippen');
   ok(fs.readdirSync(ORD).length === new Set(liste.map(a => a.basis)).size, 'ein Paket je Lektion');
 }
