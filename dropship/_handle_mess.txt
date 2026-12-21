@@ -296,3 +296,4 @@ gid://shopify/Product/16808808513927	schlanker-cummerbund-aus-leder-mit-elastik-
 gid://shopify/Product/16808816116103	leder-gurtel-mit-schnalle-fur-lingerie-641152	kunstleder-gurtel-mit-schnalle-fur-lingerie-641152	301
 gid://shopify/Product/16809629712775	klassische-herren-mokassins-aus-leder-zum-hine-367104	klassische-herren-mokassins-aus-kunstleder-zum-hineinschlupf-367104	301
 gid://shopify/Product/16814828454279	wine-red-fashion-patchwork-leder-schuhe-herren-056960	wine-red-fashion-patchwork-kunstleder-schuhe-herren-056960	301
+gid://shopify/Product/16819582468487	leder-casual-sneaker-mit-flacher-sohle-391872	kunstleder-casual-sneaker-mit-flacher-sohle-391872	301

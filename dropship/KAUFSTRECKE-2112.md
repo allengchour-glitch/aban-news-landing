@@ -88,3 +88,24 @@ Bei Cargo, Damen-Smartwatch und Senioren-Smartwatch lag der Betrag in der eingek
 - **B2 ist bestätigt:** Der Hauptknopf liegt bei y=1037 bis 1577, also unter dem ersten Bildschirm.
 - **B3:** keine neue Messung (Werbe-Entscheid).
 - **Zurückgesetzt:** nichts, weil keine Änderung vorlag. **Nicht committet** (Auftrag).
+
+## B3 Ads-Entwurf (21.12.2026, nur Entwurf, NICHT freigegeben)
+**Ergebnis:** Ein HYPD-Entwurf liegt bereit (`draftId ns79rkmj28dp3gx3zn38ddrsh18mg9ps`, Status `validated`, 39 Operationen, keine Warnung). Er lässt in «Bessere Produkte 1712» nur noch den Plüsch-Berner-Sennenhund (CH-Lager) laufen. Nichts ist freigegeben oder angewendet, Budget, Gebotsstrategie und Kanäle sind unverändert.
+
+**Gemessen (nur gelesen):**
+- Konto 7198263241, beide Kampagnen sind Shopping (Merchant 5797470070, Feed-Label `CHF_99383214465`) mit je einer Anzeigengruppe: «Bessere Produkte 1712 – Auswahl 9» (203238801735) und «Schmuck 1712 – Auswahl 12» (203238802295).
+- Der Produktgruppen-Baum ist **nach item_id** aufgeteilt: Unter der Wurzel sind einzelne Varianten mit Gebot (CHF 0.20–0.37) eingetragen, «alles andere» ist ausgeschlossen. In «Bessere Produkte» bieten 7 Produkte: Cargo-Hose, Damen-Smartwatch, Epoxid-Buchstabenset, Berner Sennenhund, Fitness-Tracker, Senioren-Smartwatch, Katzengeschirr. Ausgeschlossen sind Rizinusöl-Wickel und Ladestation. Sicherung des Baums vorher: `dropship/kaufstrecke-2112/ads_bessere_produkte_baum_vorher_2112.json`.
+- Es gibt **kein custom_label für das CH-Lager.** Im Feed steht nur `custom_label_0 = ads-1712` (Auswahl für die Ads), Label 1–4 sind leer (shopping_performance_view, 30 T).
+- Shopify: **1'558 aktive Produkte** tragen `profil-ch-lager`/`ch-lager`. Davon sind **604 im Kanal «Google & YouTube»** publiziert, alle mit Tag `fortura`, alle lieferbar, Preis CHF 20.90–724.90 (Median 31.90). Mehrere haben nur Bestand 1.
+- Klicks 17.–21.12.: Bessere Produkte ~47 Klicks, Schmuck 5 Klicks, 0 Conversions. Von den beworbenen Produkten ist nur der Berner Sennenhund (7 Klicks, CHF 2.21) ab Schweizer Lager.
+
+**Inhalt des Entwurfs:** Anzeigengruppe 203238801735: Der Baum wird zu «item_id `shopify_zz_15470023541121_55970888876417` (Berner Sennenhund, Gebot 0.20 wie bisher)» und «alles andere ausgeschlossen». Die 38 übrigen Einheiten (6 Asien-Produkte mit Gebot und die bisherigen Ausschlüsse) werden entfernt.
+
+**Was der Entwurf nicht kann (wichtig vor der Freigabe):**
+1. **Kein Enddatum:** Produktgruppen kennen kein «bis 26.12.». Am 27.12. muss der alte Baum aus der Sicherung wieder hergestellt werden (neuer Entwurf). Die entfernten Einheiten verlieren dabei ihre Klick-Historie.
+2. **Ein einziges Produkt mit Bestand 1** (DENY): Nach einem Verkauf hat die Kampagne nichts mehr zu zeigen. Die CHF 5/Tag fliessen dann nicht mehr ab, das ist aber kein Schaden.
+3. **«Schmuck 1712»** (ebenfalls Asien-Ware) ist nicht Teil des Entwurfs. Der Auftrag galt nur für «Bessere Produkte».
+
+**Was für einen sauberen CH-Lager-Filter fehlt:** Ein Merchant-Label, z. B. `custom_label_1 = ch-lager` (Shopify-App «Google & YouTube», Metafeld `mm-google-shopping.custom_label_1`) auf den 604 Google-Produkten mit `profil-ch-lager`. Bis Google das Label übernimmt, vergehen 1–2 Tage. Danach ginge ein Baum «custom_label_1 = ch-lager → Gebot, alles andere ausgeschlossen», der die ganze Schweizer Ware mit 1–3 Tagen Lieferung bewirbt. Bis zum 24.12. reicht die Zeit dafür knapp nicht. Geschrieben wurde das Label nicht (Datenänderung an 604 Produkten, nicht beauftragt).
+
+**Betreiber-Schritt:** Den Entwurf in HYPD freigeben oder verwerfen. Freigeben = «ja» im Chat → `approve_change_draft`. Ohne dieses Wort bleibt alles, wie es ist.
