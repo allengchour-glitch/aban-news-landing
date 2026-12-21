@@ -1485,3 +1485,4 @@ slug:langarm-t-shirt-mit-farbblock-print
 name:stapelbareeierboxinuform
 pid:16819962970503
 slug:stapelbare-eierbox-in-u-form
+slug:goldfarbene-huftkette-kunststoff-91-cm
