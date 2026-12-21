@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 513,
-  "updatedAt": "2026-12-21T19:22:39Z",
+  "revision": 514,
+  "updatedAt": "2026-12-21T19:42:14Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -97446,5 +97446,164 @@
       "modified": false
     },
     "next": "Meta One Entscheid 23.12. vor Kosten ab 25.12. beim Inhaber. Microsoft-Import ab 22.12. separat. Vor nächster Arbeit aktuelle Übergabe und Journal prüfen. Unveränderte Tagesgrenze und Zeitplan."
+  },
+  "addendum514": {
+    "run": "R514",
+    "at": "2026-12-21T19:42:14Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T19:30:00Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Keine Bestellung im streng begrenzten Fenster, Shopify CREATED_AT aufsteigend, hasNextPage=false."
+    },
+    "LX1059": "Shopify PAID, UNFULFILLED, keine Fulfillments. #1062 und #1068 ebenso. Keine neue passende Mail seit R513 im Teilabruf. Versand bleibt unbekannt.",
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/5425009d030a9b001d664a860a3f03a069681732/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md",
+    "SEO-KAUFWEG": {
+      "newFR": 31,
+      "verifiedFR": 31,
+      "products": [
+        "15512275845505",
+        "15508469481857"
+      ],
+      "variants": 8,
+      "localizedOffers": 16,
+      "mobileStates": 20,
+      "checks": "DE/FR 390×844. 20 Zustände mit Rückwahl. Rolle FR nach Übergangsansicht neu geladen. Produktseiten und strukturierte Daten geprüft. Kein Absenden.",
+      "bio": {
+        "collection": "756379189639",
+        "product": "15512275845505",
+        "before": 161,
+        "after": 162,
+        "addedAtPosition": 4,
+        "job": {
+          "id": "gid://shopify/Job/59b359e9-ff7d-4e54-ba29-bfb8ff28cb79",
+          "done": true
+        },
+        "verified": [
+          "/ig",
+          "/fr/ig",
+          "/tt",
+          "/fr/tt"
+        ],
+        "profileLinks": "unbekannt"
+      },
+      "previewOnly": "Bild 3 70649261851009 für Rosa 30 cm statt 70649261785473 für Rosa 45 cm lokal auf Karte zu CHF 22.90 getestet. Die tatsächliche Vorauswahl ist Blau 30 cm. Keine Medienänderung."
+    },
+    "calendar": {
+      "range": [
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "timezone": "Europe/Zurich",
+      "published": 12,
+      "pending": 98,
+      "drafts": 0,
+      "errors": 0,
+      "threads": "Täglich offen 21.–28.12.",
+      "otherChannels": "Täglich belegt. Vorhandene Planung, kein eigener Write. +2 am 28.12. seit R512.",
+      "check": "14.–28.12., 199 Objekte. Kein exakter kanalgleicher Zeit-, Text-, UUID- oder Medienpfadtreffer im Horizont. Keine umfassende Filmhashprüfung.",
+      "tonight": [
+        [
+          470389605,
+          "-4690642637170261162",
+          "2026-12-21T21:50:00",
+          "pinterest",
+          "PENDING"
+        ],
+        [
+          471878299,
+          "-6082483563417745348",
+          "2026-12-21T21:15:00",
+          "instagram",
+          "PENDING"
+        ]
+      ]
+    },
+    "VORLAUF": {
+      "evidence": [
+        {
+          "id": 471855663,
+          "uuid": "-6401218897244176234",
+          "at": "2026-12-22T08:05:00",
+          "productId": 15450830602625,
+          "name": "Mini-Zerkleinerer",
+          "tags": "rueckhol-0907",
+          "music": null,
+          "soundVolume": null,
+          "originalVolume": null,
+          "seconds": 11.2,
+          "peakDB": -3.3,
+          "pcmComparison": 0.048,
+          "sha256": "acf4ff93aa86df9339cfed045f71f678770738131bd6ca903c80ed7bd045640e",
+          "status": "PENDING",
+          "draft": false,
+          "autoPublish": true
+        },
+        {
+          "id": 471855852,
+          "uuid": "8281548802147633133",
+          "at": "2026-12-22T13:05:00",
+          "productId": 15449425445249,
+          "name": "3-in-1-Tierflasche",
+          "tags": "rueckhol-0907",
+          "music": null,
+          "soundVolume": null,
+          "originalVolume": null,
+          "seconds": 7.8,
+          "peakDB": -2.9,
+          "pcmComparison": 0.124,
+          "sha256": "5e1a44584037859865db1b988201e0314c78ecd107c9fe226eeb0674eb0b445d",
+          "status": "PENDING",
+          "draft": false,
+          "autoPublish": true
+        },
+        {
+          "id": 471856059,
+          "uuid": "-2457400012466140472",
+          "at": "2026-12-22T20:05:00",
+          "productId": 15450828767617,
+          "name": "Katzen- und Hundebürste",
+          "tags": "rueckhol-0907",
+          "music": null,
+          "soundVolume": null,
+          "originalVolume": null,
+          "seconds": 11.12,
+          "peakDB": -2.9,
+          "pcmComparison": 0.061,
+          "sha256": "b654393ff7e2ae90ef9379b77962c3d6ff920857a618774e1b1344ed47fc07e4",
+          "status": "PENDING",
+          "draft": false,
+          "autoPublish": true
+        },
+        {
+          "id": 472112705,
+          "uuid": "-3534494556995893211",
+          "at": "2026-12-23T08:05:00",
+          "productId": 16808288813447,
+          "name": "Herzpiercing",
+          "tags": "Kein Sperrtreffer",
+          "music": "Mind Control",
+          "soundVolume": 39,
+          "originalVolume": 0,
+          "seconds": 8,
+          "peakDB": -3.7,
+          "pcmComparison": 0.071,
+          "sha256": "85c11ff953ddb6a84fbadc8fc6a90236501626dffc8380770a73f8e9c53293b9",
+          "status": "PENDING",
+          "draft": false,
+          "autoPublish": true
+        }
+      ],
+      "audioCheck": "AAC mit Pegel. Maximale absolute normalisierte Kreuzkorrelation des gesamten Tons bei 16 kHz mono gegen luxe-premium.wav a7674ecadb21fca447267be25c7e9cc44f35d2a1583ec0953d4185c7a3b16688. Positivkontrolle 1. Keine Lizenz- oder Werkerkennung. Fehlender Planerpegel unbekannt.",
+      "next": "Vor 22.12. 08.05 Uhr Entscheid zu drei TikToks einholen. Kein Eingriff ohne konkrete Zustimmung. 23.12. separater Konflikt. Weitere Termine aus R512 beibehalten."
+    },
+    "local": "/workspace/luxestyle-review/r514/LuxeStyle-R514.pdf",
+    "sha256": "1c942c21367edff07ff55ecdaca95fe5848e5ec09fe9e9cb441891d8eb7cae80"
   }
 }
