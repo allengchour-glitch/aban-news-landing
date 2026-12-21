@@ -6,7 +6,7 @@ WARUM: Jede behobene Klasse braucht einen Wächter, der auch NEUE Daten erfasst 
 (Article-JSON-LD, Datenschutz-Kontaktsatz, Puppen/Kinderkanäle, Importer-Preisspanne, Uhren-Datenblatt) — keiner stand in einer Startliste
 («wer startet DICH?», Lehre 19.08.). Dieser Lauf startet sie, wertet nur Exit-Code und Schlusszeile aus und druckt EINE Zeile je Prüfung.
 Er schreibt nichts in den Shop (jede Prüfung ist ein Lesemodus; der Selbsttest prüft, dass der Befehl den Lesemodus nennt und das Werkzeug existiert).
-Einzige Schreibstellen (beide Repo-Dateien, nie der Shop): WEARABLE-BILDER legt neue Handles als Zeilen in dropship/_bild_heilversprechen_wearable.txt ab
+Einzige Schreibstellen (Repo-Dateien, nie der Shop; dazu überschreibt ACTIONS-ZEITPLAN den Bericht dropship/ACTIONS-ZEITPLAN.md): WEARABLE-BILDER legt neue Handles als Zeilen in dropship/_bild_heilversprechen_wearable.txt ab
 (DRY-Modus des Werkzeugs); UHREN-DATENBLATT schreibt EINE Tageszeile in dropship/_uhren_datenblatt_verlauf.tsv — nur weil dieser Lauf der Prüfung
 VERLAUF_SCHREIBEN=1 mitgibt (`UMGEBUNG`), ein Handaufruf von uhren_specs_vorn.py schreibt nichts.
 Jede Prüfung bekommt eine bereinigte Umgebung (`umgebung()`: SCHARF/LIVE/HEIL_* aus dem Aufseher fliegen raus, sonst schriebe ein vergessener Schalter).
@@ -25,6 +25,8 @@ Auswertungsarten (Spalte «art»):
            kein Fortschritt, Ziel verfehlt); die Zeile des Aufsehers zeigt dann Zahl UND Tempo, bei ✅ die Zahl und (falls vorhanden) die «Tempo:»-Zeile
   wache    Browser-Wächter mit eigener Schlusszeile (POD-KAUFLEISTE): ok = Exit 0 UND keine Zeile, die mit ⚠️ beginnt (Exit 0 ohne Ausgabe = still); ⚠️ sonst, mit der
            ersten ⚠️-Zeile des Werkzeugs OHNE das doppelte Präfix «⚠️ NAME:» als Meldung (Absturz ohne eigene ⚠️-Zeile: die letzte Zeile)
+  bekannt  Wächter mit Liste bekannter Ursachen (ACTIONS, automation/actions_zeitplan_wache.py): Exit 0 = ✅, Exit 1 = nur BEKANNTE rote → ✅ mit «bekannt – …»
+           (die Ursache steht in einer Tabelle und hat einen Zuständigen), jeder andere Exit (2 = unbekannte Ursache, 3 = unklar/Netz) = ⚠️
   heil     Wearable-Hauptbilder: Exit 0 UND eine «FERTIG: … Befunde 0»-Zeile = ok; Befunde > 0, Exit ≠ 0 (3 = Kandidatenliste unvollständig)
            oder keine FERTIG-Zeile («kein Shop-Token → No-op» ist KEIN Befund «sauber») = ⚠️
 """
@@ -223,6 +225,10 @@ PRUEFUNGEN = [
     # automation/markt_de_sortiment.py). Wache liest nur (SCHARF fliegt hier raus; geschrieben wird nur mit SCHARF=1 --fix von Hand), Exit 2 = ⚠️ Abweichung > EUR 0.50/fehlend/ohne Produkt, 3 = unklar.
     ("DE-FESTPREIS-TEST", ["python3", "automation/de_festpreis_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("DE-FESTPREIS", ["python3", "automation/de_festpreis_wache.py", "--wache"], "wache", "--wache"),
+    # 21.12.2026 (dropship/ACTIONS-ZEITPLAN-2112.md): GitHub-Actions-Zeitpläne auf origin/main — fortura-bestand.yml scheiterte 19 Tage still. Liest nur (gh api REST + git ohne checkout),
+    # überschreibt den Bericht dropship/ACTIONS-ZEITPLAN.md. Art «bekannt»: Exit 1 = nur Ursachen aus dropship/_actions_bekannt.tsv → ✅-Hinweis, Exit 2 (UNBEKANNT) / 3 (unklar) = ⚠️.
+    ("ACTIONS-ZEITPLAN-TEST", ["python3", "automation/actions_zeitplan_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("ACTIONS-ZEITPLAN", ["python3", "automation/actions_zeitplan_wache.py", "--wache"], "bekannt", "--wache"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
@@ -288,6 +294,13 @@ def bewerte(name, art, rc, out):
         if rc == 0 and not warn:
             return True, (_ohne_praefix(name, zeilen[-1])[:300] if zeilen else "still (der Wächter schweigt, wenn nichts zu melden ist)")
         return False, _ohne_praefix(name, warn[0] if warn else (zeilen[-1] if zeilen else "(keine Ausgabe)"))[:400]
+    if art == "bekannt":
+        if rc == 0:
+            return True, _ohne_praefix(name.split("-")[0], letzte_zeile(out, 300))
+        zeile = _ohne_praefix(name.split("-")[0], re.sub(r"^" + WARN + r"\s*", "", letzte_zeile(out, 400)))
+        if rc == 1:
+            return True, "bekannt – " + zeile
+        return False, zeile
     if art == "heil":
         fertig = [z.strip() for z in (out or "").splitlines() if z.strip().startswith("FERTIG:")]
         if rc != 0:
@@ -549,6 +562,16 @@ def selbsttest():
            (False, "1 tote Produktlinks ohne Weiterleitung umleitbar – z. B. a"))
     gleich("wache TOTE-PRODUKTLINKS: Exit 0 mit ok-Zeile → ✅", bewerte("TOTE-PRODUKTLINKS", "wache", 0, "TOTE-PRODUKTLINKS: ok – 743 verlinkte Produkt-Handles, 0 umleitbar tot (9 s)\n"),
            (True, "ok – 743 verlinkte Produkt-Handles, 0 umleitbar tot (9 s)"))
+    # ACTIONS-ZEITPLAN (21.12.2026): Art «bekannt» — Exit 1 = nur bekannte rote → ✅-Hinweis; 2/3/Zeitüberschreitung → ⚠️
+    gleich("ACTIONS-ZEITPLAN steht genau einmal in PRUEFUNGEN, Art «bekannt», Befehl mit --wache", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "ACTIONS-ZEITPLAN"],
+           [("bekannt", ["python3", "automation/actions_zeitplan_wache.py", "--wache"])])
+    gleich("ACTIONS-ZEITPLAN-TEST steht genau einmal, Art «exit»", [p[2] for p in PRUEFUNGEN if p[0] == "ACTIONS-ZEITPLAN-TEST"], ["exit"])
+    gleich("bekannt: Exit 0 → ✅ ohne Namen", bewerte("ACTIONS-ZEITPLAN", "bekannt", 0, "ACTIONS: 22 Zeitplan-Workflows · alle grün\n"), (True, "22 Zeitplan-Workflows · alle grün"))
+    gleich("bekannt: Exit 1 → ✅ mit «bekannt – …», ohne ⚠️ und Namen", bewerte("ACTIONS-ZEITPLAN", "bekannt", 1, f"{WARN} ACTIONS: fortura-bestand 19× rot (bekannt: Secrets, Betreiber)\n"),
+           (True, "bekannt – fortura-bestand 19× rot (bekannt: Secrets, Betreiber)"))
+    gleich("bekannt: Exit 2 (UNBEKANNT) → ⚠️", bewerte("ACTIONS-ZEITPLAN", "bekannt", 2, f"{WARN} ACTIONS: x 4× rot (UNBEKANNT: y)\n"), (False, "x 4× rot (UNBEKANNT: y)"))
+    gleich("bekannt: Exit 3 (unklar) → ⚠️", bewerte("ACTIONS-ZEITPLAN", "bekannt", 3, "ACTIONS: unklar (gh api: HTTP 502)\n")[0], False)
+    gleich("bekannt: Zeitüberschreitung → ⚠️", bewerte("ACTIONS-ZEITPLAN", "bekannt", None, "")[0], False)
     # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation()
     import ast
     q = open(os.path.abspath(__file__), encoding="utf-8").read()
@@ -602,6 +625,9 @@ MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss g
     ("POD-KAUFLEISTE hat die Art «exit» (⚠️-Zeile bei Exit 0 überhört, Name doppelt)", '[NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),', '[NODE, "tools/pod_kaufleiste_wache.mjs"], "exit", "pod_kaufleiste_wache.mjs"),'),
     ("POD-KAUFLEISTE hat die Art «zeile» (verlangt eine «NAME: ok»-Zeile, die das Werkzeug nicht druckt)", '[NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),', '[NODE, "tools/pod_kaufleiste_wache.mjs"], "zeile", "pod_kaufleiste_wache.mjs"),'),
     ("POD-KAUFLEISTE bekommt eine zu kurze Zeitgrenze", '"POD-KAUFLEISTE": 600}', '"POD-KAUFLEISTE": 60}'),
+    ("bekannt: Exit 1 wird ⚠️ (bekannte Ursache lärmt täglich)", '        if rc == 1:\n            return True, "bekannt – " + zeile\n', '        if rc == 1:\n            return False, "bekannt – " + zeile\n', "bewerte"),
+    ("bekannt: jeder Exit ≠ 0 wird ✅ (UNBEKANNT/unklar verschluckt)", "        return False, zeile\n    if art == \"heil\":", "        return True, zeile\n    if art == \"heil\":", "bewerte"),
+    ("ACTIONS-ZEITPLAN hat die Art «exit» (bekannte rote lärmen)", '"automation/actions_zeitplan_wache.py", "--wache"], "bekannt", "--wache"),', '"automation/actions_zeitplan_wache.py", "--wache"], "exit", "--wache"),'),
     ("WARN verliert den Variationsselektor", 'WARN = "\\u26a0\\ufe0f"', 'WARN = "\\u26a0"'),
 ]
 

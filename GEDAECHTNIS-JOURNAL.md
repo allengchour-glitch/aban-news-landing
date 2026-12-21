@@ -20,6 +20,12 @@
 
 
 
+## 🛎️ Still scheiternde Zeitplan-Workflows (Verbesserungsrunde 21.12.2026 12:25 UTC)
+- **Befund:** `fortura-bestand.yml` auf main seit 03.12. 19× in Folge rot (Login 400: Repo-Secrets FORTURA_FTP_USER/PW nach Fortura-Geräteersatz veraltet; lokaler Abgleich läuft täglich sauber, Bestand geschützt). Beim Echtlauf neu entdeckt: `silber-waechter` seit 12.12. 9× rot — 64 aktive Silber-Feingehalt-Produkte über seiner Obergrenze 25, er hält an (BAZG-Regel 17.11.), Ursache offen. Niemand hatte beides gemerkt: es gab keinen Actions-Wächter.
+- **Fix:** `automation/actions_zeitplan_wache.py` (22 Zeitplan-Workflows auf origin/main, Fehlschläge in Folge ab 3 = ⚠️, cancelled übersprungen, Netzfehler = «unklar», nie grün), Ursachen-Tabelle `dropship/_actions_bekannt.tsv` (nur fortura-bestand; silber bleibt bewusst laut), Bericht `dropship/ACTIONS-ZEITPLAN.md` + `-2112.md`, täglich als ACTIONS-ZEITPLAN in `tools/taegliche_pruefungen.py` (Art «bekannt»: Exit 1 = ✅-Hinweis). Selbsttest 38/38, Mutation 17/17, unabhängiger Prüfer: OK (eine Testlücke im gh()-Fehlerweg geschlossen). Gegenprobe: image-audit wäre am 01.12. ⚠️ gewesen, fortura-bestand am 05.12.
+- **Offen:** Betreiber erneuert die zwei Secrets ODER Workflow per PR stilllegen; silber-waechter-Ursache (Grind-Zufluss oder Regel-Fehltreffer) → FOLGEAUFGABEN 0.
+- LEHRE: Ein Zeitplan-Workflow ist ein Dauerläufer ohne Aufseher — rote Actions-Läufe landen nur in Mails, die niemand liest. Jede Automatik braucht eine Ampelzeile im Aufseher.
+
 ## 2026-12-19 · 📊 Ende der drei Uhren-Tests gemessen: 0 Käufe aus Anzeigen bei CHF 73.20 (nur gelesen)
 Google Uhren-Test CHF 58.56/125 Klicks/11'354 Impr./5 Körbe/0 Käufe (kein Enddatum, Deckel CHF 70 in 2–3 Tagen), Bessere Produkte + Schmuck CHF 4.44, Microsoft CHF 10.20/33 Klicks/0 Körbe, Meta CHF 0 (Kampagne aktiv, aber ohne Anzeige wegen Identitätsprüfung). Empfehlung stopp für alle drei; Pausieren nur auf Betreiber-Wort. Details `dropship/ADS-TESTS-0512.md` «Ergebnis 19.12.».
 

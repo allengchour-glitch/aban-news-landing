@@ -460,6 +460,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-21 · 🛎️ **Zeitplan-Actions scheiterten still: fortura-bestand 19× rot (Secrets veraltet), silber-waechter 9× rot (64 Silber-Produkte über Obergrenze, bleiben aktiv). Wächter ACTIONS-ZEITPLAN (≥3 rot in Folge, Ursachen-Tabelle) täglich.** `dropship/ACTIONS-ZEITPLAN-2112.md`
 - 2026-12-21 · 📊 **Kollektionstexte-Versuch Zwischenmessung: kein Schaden, kein messbarer Effekt (Ausreisser eine Kollektion; GSC DiD 1.08), Entscheid 28.12.** `dropship/KOLLEKTIONSTEXTE-1207.md` §6
 - 2026-12-21 · 🖼️ **Overlay-Stau: «variantenbild»-Vermerke ohne Abnehmer lagen 11 T → 25 Variantenbilder gesichtet+getauscht, Wache OVERLAY-STAU (gelöst/offen mit Grund/liegt, ⚠️ ab 2 T). Ohne Variantenbilder nimmt Google das Hauptbild.** `dropship/MERCHANT-OVERLAY-2112.md`
 - 20.12.2026 · Codex R485–R505 · [Übergabe an Claude](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r505-übergabe-an-claude) · TikTok 21.12. 08.05 Uhr, Kaufwache und Bio-Regal.
