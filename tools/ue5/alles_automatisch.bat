@@ -9,7 +9,7 @@ if not exist "%UE%" (echo Unreal nicht gefunden: %UE% & echo Pfad oben in dieser
 if not exist "%PROJEKT%" (echo Projekt nicht gefunden: %PROJEKT% & echo Pfad oben in dieser Datei anpassen. & pause & exit /b 1)
 if not exist "%SKRIPT%" (echo beat01_rendern.py fehlt neben dieser Datei. & pause & exit /b 1)
 echo 1/3 Unreal startet und rendert. Das Fenster schliesst sich danach von selbst (einige Minuten).
-start "" /wait "%UE%" "%PROJEKT%" -ExecutePythonScript="%SKRIPT%" -GitarreAuto
+start "" /wait "%UE%" "%PROJEKT%" -ExecutePythonScript="%SKRIPT%" -GitarreAuto -nosound
 if not exist "C:\Gitarrenlehrer\render\spielt\0000.png" (echo Keine Bilder entstanden. Output-Log in Unreal pruefen. & pause & exit /b 1)
 echo 2/3 MP4 machen
 set OHNE_PAUSE=1

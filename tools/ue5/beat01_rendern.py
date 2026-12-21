@@ -64,7 +64,16 @@ def level_zur_sequenz(seq):
 def fertig(executor, erfolg):
     melde('Rendern fertig (%s).' % ('ok' if erfolg else 'mit Fehlern'))
     if AUTO:
-        unreal.SystemLibrary.quit_editor()
+        # Nicht sofort schliessen: laufende Ladevorgänge (Ton-Streaming) brauchen ein paar Sekunden,
+        # sonst stürzt Unreal beim Beenden ab (Assertion NumberOfLoadsInFlight == 0).
+        warte = {'t': 0.0}
+
+        def tick(dt):
+            warte['t'] += dt
+            if warte['t'] > 5.0:
+                unreal.unregister_slate_post_tick_callback(griff)
+                unreal.SystemLibrary.quit_editor()
+        griff = unreal.register_slate_post_tick_callback(tick)
 
 
 def main():
