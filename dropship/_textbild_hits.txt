@@ -21957,3 +21957,18 @@ gid://shopify/Product/16819311608199	92->3	Fishing Zubehörset 143 Stück
 gid://shopify/Product/16819319177607	51->1	Wandregal aus Eisen in Herzform
 gid://shopify/Product/16819321209223	8->0	Damenmantel mit Revers und Bindeband
 gid://shopify/Product/16819327893895	9->2	Matte Keramikvase mit Farbglasur
+gid://shopify/Product/16819506151815	62->0	Roman-Chunky-Heel-Sandalen Sommer
+gid://shopify/Product/16819510378887	140->2	Kinder-Cotton-Kartoon-Fleece-Sweater
+gid://shopify/Product/16819511198087	20->0	Baby-Pucksack aus reiner Baumwolle
+gid://shopify/Product/16819513328007	13->0	Zweiteiliges Kinder-Hausanzug-Set
+gid://shopify/Product/16819581649287	158->0	Plus-Fleece-Boots für Herren – Winter
+gid://shopify/Product/16819582468487	21->1	Kunstleder Casual Sneaker mit flacher Sohle
+gid://shopify/Product/16819583156615	21->0	Herren-Stiefeletten mit dicker Sohle
+gid://shopify/Product/16819589251463	16->3	Herren-Stiefeletten mit mittelhohem Absatz
+gid://shopify/Product/16819846742407	11->0	Haustierpullover für haarlose Katzen – hellgrün gestreift
+gid://shopify/Product/16819939049863	15->0	Push-Up-Bar aus Nylon, TPR, Edelstahl
+gid://shopify/Product/16819940196743	19->0	Parfümspray 30 ml – Florale Duftnote
+gid://shopify/Product/16819940262279	11->1	Glasvase mit Aschendurchgangs-Gradient
+gid://shopify/Product/16819940393351	23->0	Kaffeebecher aus Hochboronglas
+gid://shopify/Product/16819942195591	67->0	Durchsichtige Trinkgläser 400 ml
+gid://shopify/Product/16819943965063	31->2	Koffehalter aus Edelstahl
