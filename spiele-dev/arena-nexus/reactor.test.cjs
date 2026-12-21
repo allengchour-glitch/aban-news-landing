@@ -27,15 +27,15 @@ test('Netz-Render-Fixture unterdrückt nur Zeichnung, lässt Spielzeit laufen un
   assert.ok(g.evaluate('renderer.info.render.calls')>calls);assert.ok(g.evaluate('S.t')>time);
 });
 
-test('Versionierter Namensraum isoliert Host, Code-Einladung, offene Suche und festen Peer von alten Tabs',()=>{
-  const g=createGame(),calls=[],peers=[];
+test('Versionierter Namensraum isoliert Host, Code-Einladung, offene Suche und festen Peer von alten Tabs',async()=>{
+  const g=createGame(),calls=[];
   function session(){return {code:'ABCD',ready:new Promise(()=>{}),onStatus(){},onMessage(){},close(){}};}
-  g.window.MP={localMode:true,host(game){calls.push(['host',game]);return session();},join(game,code){calls.push(['join',game,code]);return session();}};
-  g.window.Peer=class {constructor(id){peers.push(id);}on(){}destroy(){}};
+  g.window.MP={localMode:true,host(game){calls.push(['host',game]);return session();},join(game,code){calls.push(['join',game,code]);return code==='OFEN'?{...session(),ready:Promise.reject(Error('frei'))}:session();},_hostFixed(game,code){calls.push(['fixed',game,code]);return session();}};
+
   g.elements.get('mpMakeBtn').onclick();g.elements.get('mpCodeIn').value='ABCD';g.elements.get('mpGoBtn').onclick();g.elements.get('mpOpenBtn').onclick();
-  g.evaluate('hostFixed("OFEN")');
-  assert.deepEqual(calls,[['host','survivor-reactor1'],['join','survivor-reactor1','ABCD'],['join','survivor-reactor1','OFEN']]);
-  assert.deepEqual(peers,['aban-survivor-reactor1-OFEN']);assert.notEqual(peers[0],'aban-nsurv-OFEN');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(calls,[['host','survivor-reactor1'],['join','survivor-reactor1','ABCD'],['join','survivor-reactor1','OFEN'],['fixed','survivor-reactor1','OFEN']]);
+
   const matchmakers=[...html.matchAll(/MP\.(?:host|join|quick|search)\(([^,)]+)/g)];assert.equal(matchmakers.length,3);
   for(const match of matchmakers)assert.equal(match[1],'SURVIVOR_NET_GAME');
   g.start();g.evaluate('saveCores(37)');assert.equal(g.window.localStorage.getItem('ns_cores'),'37');

@@ -300,7 +300,8 @@ canvas{display:block;touch-action:none}
 </script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=2112b"></script>
+<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/koop-wechsel.js?v=1"></script>
 <script>
 "use strict";
 (function(){
@@ -3411,7 +3412,7 @@ var hp=100,maxHp=100,dead=false;
 var xp=0,level=1; // ⭐ RPG-Progression (Fusion Survival+RPG)
 var kills=0; // 🗡️ Gesamt-Abschüsse (für Rekord/Sucht-Faktor)
 var day=1,dayT=0,DAYLEN=240,NIGHTLEN=90,isNight=false,nights=0,duskWarned=false,ambNight=0,dayAmt=1;
-AbanArcade.soundtrack(function(){return running&&!muted&&!paused&&!stationOpen&&!dead;});
+if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&running&&!muted&&!paused&&!stationOpen&&!dead;});
 var running=false,paused=false,muted=false;
 var buildMode=false,ghost=null,ghostType=null,ghostValid=false;
 var felled=[]; // Regrow-Timer
@@ -4583,10 +4584,10 @@ function flashSaved(txt){
   clearTimeout(_saveInd._t);_saveInd._t=setTimeout(function(){_saveInd.style.opacity="0";},1200);
 }
 // Beim Verlassen/Tab-Wechsel immer sichern (nichts geht verloren)
-function saveOnLeave(){try{saveGame();}catch(e){}}
+function saveOnLeave(){if(wechselBeendet)return;try{saveGame();}catch(e){}}
 addEventListener("pagehide",saveOnLeave);
 addEventListener("beforeunload",saveOnLeave);
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")saveOnLeave();else{NET.rt.tLast=0;NET.rt.vx=0;NET.rt.vz=0;NET.sendT=0;try{if(_AC&&_AC.state!=="running")_AC.resume();}catch(e){}}});
+document.addEventListener("visibilitychange",function(){if(wechselBeendet)return;if(document.visibilityState==="hidden")saveOnLeave();else{NET.rt.tLast=0;NET.rt.vx=0;NET.rt.vz=0;NET.sendT=0;try{if(_AC&&_AC.state!=="running")_AC.resume();}catch(e){}}});
 
 // ---------- Quest ----------
 var _nxT=0;
@@ -4821,7 +4822,9 @@ function fastTravel(h){ /* 🚀 Schnellreise zu einem bekannten Ort (User: „ri
   mm.addEventListener("click",function(){openWorldMap();});
   mm.addEventListener("touchend",function(e){if(performance.now()-_mmt>400){e.preventDefault();openWorldMap();}},{passive:false});
   mm.addEventListener("touchstart",function(){_mmt=performance.now();},{passive:true});}})();
-function frame(now){
+var wechselBeendet=false;
+addEventListener("koopwechsel",function(){saveOnLeave();wechselBeendet=true;running=false;hbStop();removeEventListener("beforeunload",saveOnLeave);removeEventListener("pagehide",saveOnLeave);mapOpen=false;if(_AC)_AC.close();renderer.dispose();},{once:true});
+function frame(now){if(wechselBeendet)return;
   requestAnimationFrame(frame);
   var rawFrameMs=now-lastT;var dt=Math.min(0.05,rawFrameMs/1000)||0.016;lastT=now;perfNow=now;
   if(IS_MOB){_shTick^=1;if(_shTick===0)renderer.shadowMap.needsUpdate=true;}
@@ -5323,7 +5326,7 @@ function startGame(fresh){
     })();
   };
   var _pl=performance.now();
-  (function loop(now){requestAnimationFrame(loop);
+  (function loop(now){if(wechselBeendet)return;requestAnimationFrame(loop);
     var ov=document.getElementById("ov");if(!pr||!ov||ov.classList.contains("hide")||paused){_pl=now;return;}
     var dt=Math.min(0.05,(now-_pl)/1000);_pl=now;
     if(pmix)pmix.update(dt);

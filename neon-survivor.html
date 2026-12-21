@@ -239,7 +239,8 @@ canvas{display:block}
 <script src="/js/arcade.js?v=2112c"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=2112b"></script>
+<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/koop-wechsel.js?v=1"></script>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script>/* 🚑 Robust-Loader: r128-FileLoader (Stream-Reader) scheitert auf manchen Geraeten hinter dem
@@ -924,7 +925,7 @@ function levelUpFx(){var x=player.position.x,z=player.position.z;
   spawnFlash(x,1.2,z,0x9bd0ff,3,0.32);screenFlash("rgba(150,230,255,.28)",0.5,260);}
 
 var actx=null,muted=false; try{muted=localStorage.getItem("ns_muted")==="1";}catch(e){}
-(function(){function _unlock(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume();}catch(e){}}["touchstart","pointerdown","mousedown","keydown"].forEach(function(ev){addEventListener(ev,_unlock,true);});})(); /* 🔊 Schwarm-3 P3: AudioContext in der 1. Nutzer-Geste entsperren (iOS-Autoplay) */
+(function(){function _unlock(){if(wechselBeendet)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume();}catch(e){}}["touchstart","pointerdown","mousedown","keydown"].forEach(function(ev){addEventListener(ev,_unlock,true);});})(); /* 🔊 Schwarm-3 P3: AudioContext in der 1. Nutzer-Geste entsperren (iOS-Autoplay) */
 function beep(f,d,t,v){if(muted)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=v||.05;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(1e-4,actx.currentTime+(d||.1));o.stop(actx.currentTime+(d||.1));}catch(e){}}
 // Prozedurale Hintergrundmusik (WebAudio) — treibender Neon-Loop, Tempo steigt mit der Phase.
 var music={timer:null,next:0,step:0,master:null};
@@ -936,7 +937,7 @@ function schedMusic(){if(!actx||muted||paused||!running){if(actx)music.next=actx
     var n=MSCALE[(music.step*2)%MSCALE.length]+((music.step%8)<4?0:12);
     mtone(220*Math.pow(2,n/12),t,beat*0.8,"triangle",0.04);
     music.next+=beat;music.step++;}}
-AbanArcade.soundtrack(function(){return running&&!muted&&!paused;});
+if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&running&&!muted&&!paused;});
 var muteBtn=document.getElementById("muteBtn");
 function applyMute(){muteBtn.textContent=muted?"🔇":"🔊";try{localStorage.setItem("ns_muted",muted?"1":"0");}catch(e){}}
 applyMute();
@@ -1723,7 +1724,9 @@ for(var _ai=0;_ai<amb2N;_ai++){ambP[_ai*3]=(Math.random()-.5)*110;ambP[_ai*3+1]=
 ambG.setAttribute("position",new THREE.BufferAttribute(ambP,3));
 var ambPts=new THREE.Points(ambG,new THREE.PointsMaterial({color:0x5ef2ff,size:0.3,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(ambPts);
 var musicPauseState=null,musicRunState=null;
-function loop(now){
+var wechselBeendet=false;
+addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;muted=true;if(actx)actx.close();renderer.dispose();},{once:true});
+function loop(now){if(wechselBeendet)return;
   requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(0.05,(now-last)/1000)); last=now;
   if(musicPauseState!==paused||musicRunState!==running){musicPauseState=paused;musicRunState=running;}
