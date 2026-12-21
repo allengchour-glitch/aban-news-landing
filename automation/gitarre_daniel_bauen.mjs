@@ -25,7 +25,7 @@ const ESZETT = [[/\bFuss(es|schlag|)\b/g, 'Fuß$1'], [/\b(S|s)chliess/g, '$1chli
 export const sprechtext = t => ESZETT.reduce((s, [a, b]) => s.replace(a, b), t).replace(/[«»]/g, '"');
 
 // Gleiche Kennungen wie clip() in studio.js.
-export function auftraege(K, T, S, P) {
+export function auftraege(K, T, S, P, N = []) {
   const out = [], neu = (paket, id, text) => out.push({paket, id, text: sprechtext(text)});
   K.forEach((l, nr) => {
     const paket = 'g' + (Math.floor(nr / 6) + 1);
@@ -33,12 +33,29 @@ export function auftraege(K, T, S, P) {
     else { neu(paket, nr, l.speech); if (nr >= 14) neu(paket, 46 + nr - 14, T[nr - 14].text); }
   });
   P.forEach((l, nr) => {
-    if (l.slug) return; // Snap, Snare und Drumming haben eigene Aufnahmen
+    if (l.slug && l.slug !== 'drumming') { neu('z', 133 + nr - 26, l.speech); neu('z', 137 + nr - 26, l.tip); return; }
+    if (l.slug) return; // Drumming spricht Daniel schon (Reisestimme)
     const paket = 'p' + (Math.floor(nr / 6) + 1);
     neu(paket, 81 + nr, l.speech); neu(paket, 107 + nr, l.tip);
   });
+  // Paket z: kurze Sätze, die alle Lektionen brauchen (Lob nach dem Takt-Test, Toncheck, Noten-Tipps).
+  ZUSATZ.forEach(([id, text]) => neu('z', id, text));
+  N.forEach((t, i) => neu('z', 68 + i, t));
   return out;
 }
+
+// Lob nach dem Takt-Test (studio.js, comment) und Hinweise des Tonchecks (toncheck.js, advice).
+export const ZUSATZ = [
+  [36, 'Das sitzt! Erhöhe das Tempo um fünf Schläge pro Minute.'],
+  [37, 'Sehr gut. Spiele die Pausen noch einmal bewusst.'],
+  [38, 'Etwas früh. Warte auf den Klick.'],
+  [39, 'Etwas spät. Hol früher aus.'],
+  [40, 'Übe einen Takt in Ruhe bei kleinerem Tempo.'],
+  [42, 'Geschafft! Alle Töne sitzen sauber. Nimm dir jetzt die nächste Übung vor.'],
+  [43, 'Zupf die Saite ruhig an und lass sie klingen. Halte den Ton einen Moment, dann höre ich ihn sauber.'],
+  [44, 'Der Ton ist etwas zu tief. Drück die Saite fest und knapp hinter dem Bundstäbchen.'],
+  [45, 'Der Ton ist etwas zu hoch. Drück weniger fest und zieh die Saite nicht zur Seite.'],
+];
 
 // Mundform je Buchstabe: [Kiefer, breit, rund, geschlossen].
 const FORM = {a: [.9, .3, 0, 0], ä: [.75, .5, 0, 0], e: [.5, .7, 0, 0], i: [.25, .9, 0, 0], y: [.25, .9, 0, 0],
@@ -63,10 +80,18 @@ export const paketText = (name, clips) => `/* Daniel · ElevenLabs · Kurs ${nam
   `Object.assign(window.Danielkurs=window.Danielkurs||{},${JSON.stringify(clips)});\n`;
 export const sauber = (text, key) => key ? String(text).split(key).join('***') : String(text);
 
+// Die Noten-Tipps stehen in noten.js als Liste `tips` (Knöpfe «Tipp hören» = Stimme 68 bis 72).
+export function notenTipps() {
+  const q = fs.readFileSync(new URL('../gitarrenstudio-assets/noten.js', import.meta.url), 'utf8');
+  const m = /const tips=\[([\s\S]*?)\];/.exec(q);
+  if (!m) throw new Error('noten.js: Liste tips fehlt');
+  return [...m[1].matchAll(/'([^']+)'/g)].map(x => x[1].replace(/\bkleine 8\b/, 'kleine Acht'));
+}
+
 function lade() {
   const req = createRequire(import.meta.url), W = globalThis.window = globalThis.window || {};
   for (const f of ['kurs', 'tipps', 'solo', 'percussion']) req('../gitarrenstudio-assets/' + f + '.js');
-  return [W.KURS, W.TIPPS, W.SOLOSTIMME, W.PERCUSSION];
+  return [W.KURS, W.TIPPS, W.SOLOSTIMME, W.PERCUSSION, notenTipps()];
 }
 
 async function aufnahme(stimme, text) {
