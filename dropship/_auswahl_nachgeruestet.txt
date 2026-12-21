@@ -5545,3 +5545,5 @@
 16818557518215	Farbe:6:6+ki	2026-12-21	langer-schal-aus-polyester-mit-katzenmotiv-950976
 16818553946503	Modell:6:6	2026-12-21	damen-schal-im-karomuster-aus-kaschmir-imitat-615400
 16817780654471	Modell:22+Grösse:4:88	2026-12-21	turvorhang-aus-stoff-971328
+16817644601735	Modell:12+Grösse:4:48	2026-12-21	elastische-kofferhulle-aus-polyester-092864
+16817644470663	Modell:15+Grösse:6:90	2026-12-21	vorhang-mit-3d-druck-2-stuck-623500
