@@ -770,3 +770,18 @@ body:has(dialog[open]){overflow:hidden}
 .stueckFuss{color:var(--grey);font-size:12px;margin-top:14px}
 #stueckPlay{position:static;inset:auto;transform:none;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#0d1410}
 #stueckPlay svg{width:22px;height:22px}
+.stueckModus{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-top:12px;border-radius:14px;background:#0f1412}
+.stueckModus button{min-height:38px;border-radius:10px;font-size:13px;background:transparent;padding:0 4px}
+.stueckModus button[aria-pressed=true]{background:#2a3430;color:#f1f4ee}
+.stueckStatus{color:#c9d6cf;font-size:14px;min-height:1.2em;margin:10px 0 0}
+#stueckSpielen[hidden],#stueckHoeren[hidden]{display:none}
+#stueckMessung{margin-top:8px}
+.stunde{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.stunde[hidden]{display:none}
+.stunde>b{font-size:13px;color:#c9d6cf}
+.stunde ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.stunde button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:44px;padding:6px 10px;border-radius:10px;background:#1b2220;text-align:left}
+.stunde button span{font-size:11px;color:var(--grey);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stunde button strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stunde button[aria-pressed=true]{opacity:.55}
+.stunde button[aria-pressed=true] span::after{content:' ✓';color:var(--green)}

@@ -143,6 +143,7 @@
       $('weiterTitel').textContent=(reise||pro?nr2(naechste+1):perc?letter(naechste):nr2(naechste+1))+' · '+KURS[naechste].title;
       $('weiter').dataset.lesson=naechste;
     }
+    stunde(naechste);
     const active=sidebar.querySelector('[aria-current=true]');
     if(active&&active.offsetHeight)active.parentElement.scrollTop=Math.max(0,active.offsetTop-active.parentElement.offsetTop-145);
   }
@@ -361,6 +362,35 @@
       sidebar.querySelector('[data-level="'+i+'"]').focus({preventScroll:true})}
   };
   sidebar.querySelector('.dismiss').onclick=()=>lib.close();
+  // Wie ein Lehrer: eine kurze Stunde aus Aufwärmen, Wiederholen, Neuem und einem Stück.
+  const heute=()=>new Date().toISOString().slice(0,10);
+  function stundeLesen(){try{const v=JSON.parse(localStorage.getItem('aban.stunde.v1')||'{}');return v.tag===heute()?v:{tag:heute(),erledigt:[]}}catch(_){return {tag:heute(),erledigt:[]}}}
+  function stunde(naechste){
+    const box=$('stunde');
+    if(reise||pro){box.hidden=true;return}
+    const best=id=>Number(data.best[id]),geuebt=data.done.filter(id=>KURS[id]);
+    const tag=Math.floor(Date.now()/864e5);
+    const sicher=geuebt.filter(id=>!(best(id)<80));
+    const warm=sicher.length?sicher[tag%sicher.length]:-1;
+    const wackelt=geuebt.filter(id=>id!==warm&&best(id)>=0&&best(id)<100).sort((a,b)=>best(a)-best(b))[0];
+    const name=id=>(perc?letter(id):nr2(id+1))+' · '+KURS[id].title;
+    const stueck=perc?'stomp':data.done.length<7?'auftritt':data.done.length<20?'stomp':'freude';
+    const schritte=[];
+    if(warm>=0)schritte.push({key:'warm',was:'Aufwärmen',text:name(warm),lesson:warm});
+    if(wackelt>=0)schritte.push({key:'wieder',was:'Wiederholen',text:name(wackelt)+' ('+best(wackelt)+' %)',lesson:wackelt});
+    if(naechste>=0)schritte.push({key:'neu',was:'Neu',text:name(naechste),lesson:naechste});
+    const st=window.STUECKE?.find(x=>x.id===stueck);
+    if(st)schritte.push({key:'stueck',was:'Zum Schluss',text:st.titel,stueck});
+    const v=stundeLesen();
+    box.hidden=schritte.length<2;
+    $('stundeSchritte').innerHTML=schritte.map(x=>'<li><button data-schritt="'+x.key+'"'+(x.stueck?' data-stueck-auf="'+x.stueck+'"':' data-lesson="'+x.lesson+'"')+' aria-pressed="'+v.erledigt.includes(x.key)+'"><span>'+x.was+'</span><strong>'+x.text+'</strong></button></li>').join('');
+  }
+  $('stundeSchritte').onclick=e=>{
+    const b=e.target.closest('[data-schritt]');if(!b)return;
+    const v=stundeLesen();if(!v.erledigt.includes(b.dataset.schritt))v.erledigt.push(b.dataset.schritt);
+    try{localStorage.setItem('aban.stunde.v1',JSON.stringify(v))}catch(_){}
+    if(b.dataset.stueckAuf)window.Stuecke?.oeffnen(b.dataset.stueckAuf);else select(Number(b.dataset.lesson));
+  };
   $('weiter').onclick=()=>select(Number($('weiter').dataset.lesson));
   $('lessons').onclick=showCourse;
   $('done').onclick=()=>{
