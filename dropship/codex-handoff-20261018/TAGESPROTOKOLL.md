@@ -5737,3 +5737,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | VORLAUF | 193 UUIDs über Planung und Verlauf verglichen. 21.–28.12. 6 PUBLISHED, 97 automatische Termine, YouTube 472956047 PUBLISHING. | Threads 21.–28. offen. TikTok 471855421 um 20.05 Uhr mit rueckhol, Zusatzmusik und Originalton 0. Termin geschützt. Kein eigener Versand. |
 
 [LUXESTYLE_R510_20261221_KAUFWEG]
+
+### 16.37 Uhr Zürich · R511 · Freigabe zu R510
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-KAUFWEG | [Trail DE](https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor) und [FR](https://luxestyle.ch/fr/products/herren-cargo-hose-trail-multi-pocket-outdoor) um sichtbare Masstabelle, Passform und Farbhinweis ergänzt. Beide Suchtexte und [ActiveBand DE](https://luxestyle.ch/products/fitness-tracker-activeband-herzfrequenz-schrit-635800) korrigiert. | Fünf Inhalte live. Zwei vorübergehend geleerte SEO-Titel wiederhergestellt und nachgelesen. Vier kanonische Seiten, 26 mobile Zustände und FR erneut XL/S/XL bestätigt. Keine Änderung an Preis oder Bildern. |
+| MERCHANT-CH | Alle drei Suchbeschreibungen in Google Merchant nachgelesen. Die beiden kanonischen DE-URLs einmal an IndexNow gemeldet. | 3/3 aktuell, Gratis-Einträge CH zugelassen. Shopping FR Trail am CSS-Limit. IndexNow HTTP 200, Aufnahme offen. Vergleich frühestens 29.12. |
+| Claude · Kaufwache | [R511 an Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/220a87f95a6fb48bc260f915b48943b3aa713c79/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) mit Korrekturhinweis hinterlegt. Kaufwache bis 16.33.12 Uhr und YouTube 472956047 nachgelesen. | Keine Bestellung im Fenster. YouTube aus bestehender Planung PUBLISHED. Keine eigene Ausspielung. |
+
+[LUXESTYLE_R511_20261221_TEXTE]
