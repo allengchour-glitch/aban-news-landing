@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 09:17 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 09:18 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **45'646**
-- Optionen mit englischen Werten (Kandidaten): 1'295
+- Produkte gesehen: **47'443**
+- Optionen mit englischen Werten (Kandidaten): 1'332
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'617
+- Werte mit unbekanntem Wort (unverändert): 3'685
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 28
+- übersprungen «kleidungsstueck-im-wert»: 32
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -30,6 +30,8 @@
 - `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Jogginghose | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Jogginghose
 - `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
 - `15503157526913` [Farbe] **Retro-Chic Midikleid mit Tüll-Oberteil** — pullover, rock: Schwarz Cardigan, Übergrösse L | Schwarz Cardigan, Übergrösse XL | Schwarz Cardigan, Übergrösse 2XL | Schwarz Cardigan, Übergrösse 3XL | Schwarz Cardigan, Übergrösse 4XL | Schwarz Cardigan | Ärmelloser Blumenrock, Übergrösse L | Ärmelloser Blumenrock, Übergrösse XL
+- `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Jacke | Braun Cotton Jacke Vest Jacke
+- `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -144,5 +146,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 96, `french` 84, `elegant` 66, `size` 66, `core` 65, `high` 62, `light` 58, `one` 58, `cherry` 51, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `carbon` 44, `shell` 43, `inner` 41, `four` 41, `chain` 38, `⟨satzbau:nomen-vor-farbe⟩` 38, `powder` 37, `×` 33, `space` 33, `tc` 31, `european` 30, `avocado` 30, `li` 30, `lotus` 29, `of` 29, `two` 28, `end` 28, `bicolor` 28, `code` 27, `tea` 27, `blossom` 27, `basic` 26, `gel` 26, `stickers` 26, `opp` 25, `happy` 25, `you` 24, `inside` 23, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `diamond` 23, `water` 21, `love` 21, `sky` 21, `dark` 20, `color` 20, `no` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `the` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `2er` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `sunflower` 18, `moonlight` 18
+`⟨satzbau:adjektiv-vor-nomen⟩` 99, `french` 84, `elegant` 68, `core` 68, `size` 66, `high` 62, `one` 61, `light` 59, `cherry` 51, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `carbon` 44, `shell` 43, `inner` 41, `four` 41, `chain` 38, `⟨satzbau:nomen-vor-farbe⟩` 38, `powder` 38, `color` 36, `×` 33, `space` 33, `lotus` 32, `tc` 31, `avocado` 31, `european` 30, `of` 30, `li` 30, `two` 28, `end` 28, `bicolor` 28, `code` 27, `tea` 27, `blossom` 27, `basic` 26, `gel` 26, `stickers` 26, `opp` 25, `happy` 25, `you` 24, `inside` 23, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `diamond` 23, `cool` 22, `water` 21, `love` 21, `sky` 21, `dark` 20, `no` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `2er` 20, `oxford` 20, `sunflower` 19, `the` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19
 
