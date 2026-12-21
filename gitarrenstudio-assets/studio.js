@@ -244,7 +244,7 @@
     });
     controls();
   }
-  function detail(i,trigger,auto,still=false){
+  function detail(i,trigger,auto,still=false,links=false){
     if(i<0||!pattern[i]||pattern[i]==='.')return;
     stop();
     if($('magnify').disabled){
@@ -253,7 +253,7 @@
       return;
     }
     action='detail';
-    Zeitlupe.open({symbol:pattern[i],pattern,names,sign,trigger,auto,still,exit:stop,
+    Zeitlupe.open({symbol:pattern[i],pattern,names,sign,trigger,auto,still,links,tab,exit:stop,
       mark(k,schritt){
         // Nach dem Vergleich die angetippte Zählzeit wiederfinden, auch in Takt 2.
         let pos=pattern[i]===k?i:pattern.indexOf(k);
@@ -264,6 +264,7 @@
         }
         cells.forEach((c,j)=>c.classList.toggle('on',pos===j));
         $('status').textContent=schritt!=null?'Mitspielen · T g g':'Zeitlupe · ¼×';
+        return pos;
       }
     });
   }
@@ -873,7 +874,7 @@
   load(initial.id??nr);
   // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
   const url=new URL(location.href),lupe=url.searchParams.get('lupe');
-  const live=url.searchParams.get('live')==='1';
+  const live=url.searchParams.get('live')==='1',linksLupe=url.searchParams.get('hand')==='links';
   const ganzerBeat=url.searchParams.get('lehrer')==='beat'&&l.slug==='drumming';
   if(ganzerBeat||live||(lupe&&/^[KTgNSXEAD0-6]$/.test(lupe))){
     window.addEventListener('load',()=>{
@@ -882,9 +883,9 @@
       if(ganzerBeat){drill.beat();return}
       if(live){if(!l.solo)$('liveClass').click();return}
       const i=pattern.indexOf(lupe);
-      if(i>=0&&cells[i]&&!$('magnify').disabled)detail(i,cells[i],false,true);
+      if(i>=0&&cells[i]&&!$('magnify').disabled)detail(i,cells[i],false,true,linksLupe);
     },{once:true});
-    if(ganzerBeat)url.searchParams.delete('lehrer');else if(live)url.searchParams.delete('live');else url.searchParams.delete('lupe');
+    if(ganzerBeat)url.searchParams.delete('lehrer');else if(live)url.searchParams.delete('live');else {url.searchParams.delete('lupe');url.searchParams.delete('hand')}
     history.replaceState(history.state,'',url);
   }
 })();

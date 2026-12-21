@@ -105,10 +105,10 @@ window.REISE=[
     "tip": "Der Daumen federt sofort hoch. Die Fingerkuppe wartet schon knapp über dem Holz.",
     "steps": [
       "Lege links mehrere Finger locker über die Saiten. Spiele in A Kick, Slap, Kick und Snare auf die vier Zahlen.",
-      "Spiele B genauso und ergänze auf «zwei und» einen sehr leisen Tipp mit einer Fingerkuppe.",
+      "Spiele B genauso und tippe auf «zwei und» ganz leise mit Zeige- und Mittelfinger zusammen.",
       "Wiederhole B und dann beide Takte. Prüfe, ob der Kick auf drei nach dem leisen Tipp pünktlich kommt."
     ],
-    "finger": "Nutze für den Slap die Daumenseite an der tiefen E-Saite. Der Daumen soll locker bleiben.",
+    "finger": "Beim Slap federt die Daumenseite von der tiefen E-Saite zurück. Für den leisen Tipp warten beide Kuppen knapp über dem Schlagbrett.",
     "reise": true
   },
   {
@@ -140,7 +140,7 @@ window.REISE=[
       "Ergänze in A leise Tipps auf «eins und» und «drei und». Wiederhole A, bis beide Tipps gleich leise sind.",
       "Übernimm A in B und füge auf «zwei a» einen leisen Tipp ein. Bis zum Kick auf drei bleibt eine Sechzehntel."
     ],
-    "finger": "Halte die Fingerkuppe dicht über dem Schlagbrett. Der leise Tipp braucht kaum Anlauf.",
+    "finger": "Halte Zeige- und Mittelfinger dicht über dem Schlagbrett. Beide Kuppen tippen gleichzeitig und ganz leise.",
     "reise": true
   },
   {
@@ -156,7 +156,7 @@ window.REISE=[
       "Setze in A auf «zwei a» einen leisen Tipp vor den zweiten Kick. Zähle «zwei e und a drei».",
       "In B kommt auf «drei a» ein zweiter leiser Tipp hinzu. Lass direkt danach auf vier die Snare erklingen."
     ],
-    "finger": "Tippe vor der Snare mit einer Kuppe. Nimm für den Akzent auf vier die zweite Kuppe dazu.",
+    "finger": "Tippe mit Zeige- und Mittelfinger zusammen. Für die Snare auf vier holst du mit beiden Kuppen etwas weiter aus.",
     "reise": true
   },
   {
@@ -188,7 +188,7 @@ window.REISE=[
       "Beende A mit Kick auf drei, Snap auf «drei und» und Snare auf vier. Spiele A zweimal.",
       "In B kommt auf drei der Slap. Spiele die Snare auf vier, den leisen Tipp auf «vier e» und den Tap auf «vier und». Pausiere auf «vier a»."
     ],
-    "finger": "Für das Finale bleiben die Finger dicht am Schlagbrett. Spiele den mittleren Ton mit nur einer Kuppe und deutlich leiser.",
+    "finger": "Spiele alle drei Schläge mit Zeige- und Mittelfinger zusammen. Für den mittleren Ton hebst du die Kuppen nur wenige Millimeter an.",
     "reise": true
   },
   {
@@ -268,7 +268,7 @@ window.REISE=[
       "Spiel im ersten Takt auf zwei leise, auf dem Und die Snare und auf vier einen hellen Tipp.",
       "Spiel im zweiten Takt die Snare auf zwei. Tipp leise auf vier und spiel die Snare auf das nächste Und."
     ],
-    "finger": "Lass beide Finger im zweiten Bund stehen. Für den leisen Tipp reicht rechts eine Kuppe.",
+    "finger": "Halte links E-Moll. Rechts tippen Zeige- und Mittelfinger gleichzeitig. Für den leisen Tipp bleiben die Kuppen dicht am Schlagbrett.",
     "reise": true
   },
   {
@@ -414,7 +414,7 @@ window.REISE=[
       "Greife D auf Saite 2 im dritten Bund. Antworte wieder mit E.",
       "Spiele C, D und C in Vierteln. Lass das letzte C zwei Schläge stehen."
     ],
-    "finger": "Links bleibt der Zeigefinger auf C liegen. Für D setzt du den Ringfinger dazu.",
+    "finger": "Auf Saite 2 greift der Zeigefinger C im ersten Bund und der Ringfinger D im dritten. Für das hohe E lässt du Saite 1 frei.",
     "reise": true
   },
   {
@@ -482,7 +482,7 @@ window.REISE=[
       "Greife A im fünften Bund der dünnsten Saite auf drei. Spiele G auf vier und E auf dem Und danach.",
       "Kehre zum ersten Bund zurück. Spiele F auf eins, E und D als Achtel auf zwei und C auf drei."
     ],
-    "finger": "Greife oben G mit dem Zeigefinger und A mit dem Ringfinger oder kleinen Finger. Für F geht die ganze Hand zurück.",
+    "finger": "Greife G auf Saite 1 mit dem Ringfinger im dritten Bund. Gleite zum Korpus und greife A mit dem kleinen Finger im fünften Bund. Für F geht der Zeigefinger zurück in den ersten Bund.",
     "reise": true
   },
   {
@@ -533,7 +533,7 @@ window.REISE=[
       "Auf vier, vier e und vier und kommen E, D und H. Das H dauert zwei Sechzehntel.",
       "Spiele im zweiten Takt auf den ersten drei Unds C, D und H. Beende die Linie auf vier mit E."
     ],
-    "finger": "Rechts zupft der Mittelfinger die dünnste Saite. Für die schnellen Töne D und H kannst du Zeigefinger und Daumen abwechseln.",
+    "finger": "Rechts zupft der Mittelfinger das hohe E auf Saite 1. Für D und H zupft der Zeigefinger zweimal Saite 2. Löse links den Ringfinger für das leere H.",
     "reise": true
   },
   {
@@ -567,7 +567,7 @@ window.REISE=[
       "Auf drei folgen E D H D. Lass das E auf vier eine Viertelnote lang klingen.",
       "Spiele G E D E auf eins und wieder auf zwei. Antworte mit D C H C auf drei und lande auf vier beim D."
     ],
-    "finger": "Wechsle beim Zupfen konsequent zwischen Zeige- und Mittelfinger. Beim Lagenwechsel nimmt die leere Saite den Druck heraus.",
+    "finger": "Zupfe auf Saite 1 mit dem Mittelfinger und auf Saite 2 mit dem Zeigefinger. Bleibst du auf derselben Saite, zupft derselbe Finger erneut.",
     "reise": true
   },
   {

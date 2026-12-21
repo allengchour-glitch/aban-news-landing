@@ -4,7 +4,7 @@
    Nur eigene Stücke, Begleitungen und gemeinfreie Melodien (keine geschützten Lieder). */
 window.STUECKE = Object.freeze([
   {id:'auftritt', titel:'Erster Auftritt', art:'Eigenes Stück', bpm:80, begleitung:true,
-   hinweis:'Akkorde E, A und D mit Kick und Tap. Wechsle den Griff schon auf der letzten Achtel.',
+   hinweis:'Spiele Em, Am und D mit Kick und Tap. Bereite den nächsten Griff schon auf der letzten Achtel vor.',
    teile:[
     {name:'Intro', mal:2, takte:['K.T.K.T.']},
     {name:'Strophe', mal:2, takte:['E...E.E.','A...A.A.','D...D.D.','A...A.A.']},
@@ -86,7 +86,7 @@ window.Stuecke = (() => {
   let tipps = null;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   function tippsLaden() {
-    if (!tipps) tipps = fetch('gitarrenstudio-assets/tipps-stuecke.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    if (!tipps) tipps = fetch('gitarrenstudio-assets/tipps-stuecke.json?v=2').then(r => r.ok ? r.json() : {}).catch(() => ({}));
     return tipps;
   }
   async function tippsZeigen() {

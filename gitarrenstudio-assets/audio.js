@@ -347,7 +347,12 @@
         t.numbers=await Promise.all(ids.map(async id=>numberClip(await sample(id,true),id,t.beat)));
         if (token !== generation) return false;
       }
-      t.start = now() + 0.045 + (practice||countIn ? 4 * t.beat : 0);
+      // Vor dem ersten Snap muss die Kuppe an die Saite, bevor sie zieht.
+      // Einzählen und Auftaktpausen liefern schon Vorlauf auf derselben Uhr.
+      const erster = pattern.search(/[^.]/);
+      const vorlauf = !practice && !countIn && pattern[erster] === 'X'
+        ? Math.max(.045, .36 - erster * t.interval) : .045;
+      t.start = now() + vorlauf + (practice||countIn ? 4 * t.beat : 0);
       if(song&&rounds===Infinity&&!practice)loopSong(song,t.start,t.interval*pattern.length);
       pump(t);
       // Begleitung nur beim Mitspielen: nie im Takt-Test (Mikrofon) und nie über einem Song.
@@ -363,15 +368,18 @@
     }
   }
 
-  // Die Zeitlupe streckt nur die Bewegung. Der Ton beginnt am Kontakt
-  // und behält Tonhöhe und Klangfarbe des Originalanschlags.
-  async function strike(symbol,delay,onReady){
+  // Beim langsamen Abschlag die einzelnen Saiten auf derselben Uhr
+  // vorplanen. Vierfacher Abstand, die Tonhöhe bleibt erhalten.
+  async function strike(symbol,delay,onReady,tab){
     stop();
     const token=generation;
-    const [,buffer]=await Promise.all([unlock(),sample(sourceFor(symbol))]);
+    const noten=tab?Array.from(tab.trimEnd(),(bund,i)=>({
+      key:'n'+(i+1),rate:2**(Number(bund)/12)
+    })).reverse():[{key:sourceFor(symbol),rate:rateFor(symbol)}];
+    const [,buffers]=await Promise.all([unlock(),Promise.all(noten.map(n=>sample(n.key)))]);
     if(token!==generation)return;
     const at=now()+delay+.035;
-    play(symbol,buffer,at,1,{rate:rateFor(symbol)});
+    noten.forEach(({key,rate},i)=>play(key,buffers[i],at+i*.060,tab?.72:1,{rate}));
     onReady(at);
   }
 
