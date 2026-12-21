@@ -1,0 +1,654 @@
+[
+ {
+  "produkt": "Fitness-Tracker",
+  "url": "https://luxestyle.ch/products/fitness-tracker-activeband-herzfrequenz-schrit-635800",
+  "in_korb": true,
+  "http": 200,
+  "btn_text": "In den Warenkorb legen",
+  "atc_box": {
+   "x": 16,
+   "y": 1576.75,
+   "width": 358,
+   "height": 52
+  },
+  "atc_sichtbar": false,
+  "btn_disabled": false,
+  "oben": {
+   "h1": {
+    "y": 622,
+    "h": 59,
+    "t": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte"
+   },
+   "preis": {
+    "y": 619,
+    "h": 22,
+    "t": "CHF 35.90"
+   },
+   "sichtbare_kaufknoepfe": []
+  },
+  "liefer_zeilen": [
+   "Verfügbar · Direktversand aus Asien",
+   "Bestelle jetzt – Lieferung voraussichtlich 6. Jan. – 20. Jan.",
+   "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der Schweiz gratis ab CHF 50 nach Rabatt",
+   "Kommt erst nach Weihnachten an – nicht mehr vor dem 24. Dez. Direktversand aus Asien.",
+   "🚚 Versand in der Schweiz CHF 4.90 · gratis ab CHF 50 nach Rabatt",
+   "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyle.ch"
+  ],
+  "liefer_im_ersten_bild": [
+   {
+    "t": "Bestelle jetzt – Lieferung voraussichtlich",
+    "y": 1176
+   },
+   {
+    "t": "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der ",
+    "y": 1217
+   },
+   {
+    "t": "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyl",
+    "y": 1870
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 2115
+   },
+   {
+    "t": "). Melde deine Rückgabe zuerst an; die gültige Retourenadresse erhältst du von u",
+    "y": 2204
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 5675
+   },
+   {
+    "t": "Versand in die Schweiz und nach Liechtenstein · Lieferzeit ab Schweizer Lager me",
+    "y": 5586
+   }
+  ],
+  "add_status": 200,
+  "cart_items": [
+   {
+    "id": 15443496927617,
+    "v": "Roségold Stahlband",
+    "q": 1,
+    "price": 3590
+   }
+  ],
+  "checkout_url": "https://luxestyle.ch/checkouts/cn/hWNKX60ZbFv4qXvtE5DzwDXm/de-ch?_r=AQABHGMY4BPhY0-0RmfDzIx3Q-XsJUmETNOWBTOVPyJL2pBEwnTw&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "checkout_http": 200,
+  "checkout_text": "Direkt zum Inhalt LuxeStyle Zum Onlineshop navigieren Bestellübersicht Gesamtpreis CHF 35.90 LuxeStyle Checkout Express Checkout ODER Kontakt Anmelden E-Mail Wird für deine Bestellbestätigung und Warenkorberinnerungen verwendet Neuigkeiten und Angebo",
+  "kasse_geladen": true,
+  "clear": 0,
+  "js_fehler": [
+   "console: Error producing monorail event MonorailRequestError: Error completing request. A network failure may have prevented the request from completing. Error: TypeError: Failed to fetch. Schemas: shopify_pay"
+  ],
+  "kasse_js_fehler": [
+   "console: Failed to load resource: the server responded with a status of 401 ()",
+   "console: Failed to load resource: the server responded with a status of 403 ()",
+   "console: Failed to load resource: the server responded with a status of 404 ()",
+   "pageerror: Cannot read properties of undefined (reading 'marketingAllowed')"
+  ],
+  "netz_fehler": [
+   "401 https://luxestyle.ch/private_access_tokens?id=9476c710988d39fc33f1a371046e0a7b&checkout_type=c1",
+   "403 https://shop.app/accounts/login/embedded?analytics_context=loginWithShopCheckoutModal&analytics_trace_id=b59b3368-8897-490d-8f16-9bd392823069&auth_sta"
+  ],
+  "screenshot": "/tmp/kaufstrecke_2112/fitness_1_produkt.png"
+ },
+ {
+  "produkt": "Senioren-Smartwatch",
+  "url": "https://luxestyle.ch/products/smartwatch-fur-senioren-mit-gps-und-4g-180352",
+  "in_korb": true,
+  "http": 200,
+  "btn_text": "In den Warenkorb legen",
+  "atc_box": {
+   "x": 16,
+   "y": 1243.390625,
+   "width": 358,
+   "height": 52
+  },
+  "atc_sichtbar": false,
+  "btn_disabled": false,
+  "oben": {
+   "h1": {
+    "y": 647,
+    "h": 59,
+    "t": "Smartwatch für Senioren mit GPS und 4G"
+   },
+   "preis": {
+    "y": 619,
+    "h": 22,
+    "t": "CHF 65.90"
+   },
+   "sichtbare_kaufknoepfe": []
+  },
+  "liefer_zeilen": [
+   "Verfügbar · Direktversand aus Asien",
+   "Bestelle jetzt – Lieferung voraussichtlich 6. Jan. – 20. Jan.",
+   "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der Schweiz gratis Versand inklusive",
+   "Kommt erst nach Weihnachten an – nicht mehr vor dem 24. Dez. Direktversand aus Asien.",
+   "🚚 Gratis Versand in der Schweiz für diesen Artikel",
+   "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyle.ch"
+  ],
+  "liefer_im_ersten_bild": [
+   {
+    "t": "Bestelle jetzt – Lieferung voraussichtlich",
+    "y": 843
+   },
+   {
+    "t": "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der ",
+    "y": 884
+   },
+   {
+    "t": "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyl",
+    "y": 1517
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 1763
+   },
+   {
+    "t": "). Melde deine Rückgabe zuerst an; die gültige Retourenadresse erhältst du von u",
+    "y": 1852
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 5379
+   },
+   {
+    "t": "Versand in die Schweiz und nach Liechtenstein · Lieferzeit ab Schweizer Lager me",
+    "y": 5290
+   }
+  ],
+  "add_status": 200,
+  "cart_items": [
+   {
+    "id": 15516100788609,
+    "v": null,
+    "q": 1,
+    "price": 6590
+   }
+  ],
+  "checkout_url": "https://luxestyle.ch/checkouts/cn/hWNKX63BhFIfGNmLDhGIHyLa/de-ch?_r=AQAB9rNfdy9r3m2KWBgmN0EakVhDe3ey3ClfO6bhQsYiIFVD4n4F&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "checkout_http": 200,
+  "checkout_text": "Direkt zum Inhalt LuxeStyle Zum Onlineshop navigieren Bestellübersicht Gesamtpreis CHF 65.90 LuxeStyle Checkout Express Checkout ODER Kontakt Anmelden E-Mail Wird für deine Bestellbestätigung und Warenkorberinnerungen verwendet Neuigkeiten und Angebo",
+  "kasse_geladen": true,
+  "clear": 0,
+  "js_fehler": [
+   "console: Error producing monorail event MonorailRequestError: Error completing request. A network failure may have prevented the request from completing. Error: TypeError: Failed to fetch. Schemas: shopify_pay"
+  ],
+  "kasse_js_fehler": [
+   "console: Failed to load resource: the server responded with a status of 401 ()",
+   "console: Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "netz_fehler": [
+   "401 https://luxestyle.ch/private_access_tokens?id=acaad211d60a1ea5b73543439efdde74&checkout_type=c1",
+   "403 https://shop.app/accounts/login/embedded?analytics_context=loginWithShopCheckoutModal&analytics_trace_id=d02ed34a-864a-4efa-b1b3-3b7f2ab79ef4&auth_sta"
+  ],
+  "screenshot": "/tmp/kaufstrecke_2112/senioren_1_produkt.png"
+ },
+ {
+  "produkt": "Automatikuhr",
+  "url": "https://luxestyle.ch/products/herren-uhr-mit-automatikwerk-614000",
+  "in_korb": true,
+  "http": 200,
+  "btn_text": "In den Warenkorb legen",
+  "atc_box": {
+   "x": 16,
+   "y": 1377.6875,
+   "width": 358,
+   "height": 52
+  },
+  "atc_sichtbar": false,
+  "btn_disabled": false,
+  "oben": {
+   "h1": {
+    "y": 622,
+    "h": 29,
+    "t": "Herren-Uhr mit Automatikwerk"
+   },
+   "preis": {
+    "y": 619,
+    "h": 22,
+    "t": "CHF 43.90"
+   },
+   "sichtbare_kaufknoepfe": []
+  },
+  "liefer_zeilen": [
+   "Verfügbar · Direktversand aus Asien",
+   "Bestelle jetzt – Lieferung voraussichtlich 6. Jan. – 20. Jan.",
+   "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der Schweiz gratis ab CHF 50 nach Rabatt",
+   "Kommt erst nach Weihnachten an – nicht mehr vor dem 24. Dez. Direktversand aus Asien.",
+   "🚚 Versand in der Schweiz CHF 4.90 · gratis ab CHF 50 nach Rabatt",
+   "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyle.ch"
+  ],
+  "liefer_im_ersten_bild": [
+   {
+    "t": "Bestelle jetzt – Lieferung voraussichtlich",
+    "y": 977
+   },
+   {
+    "t": "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der ",
+    "y": 1018
+   },
+   {
+    "t": "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyl",
+    "y": 1671
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 1916
+   },
+   {
+    "t": "). Melde deine Rückgabe zuerst an; die gültige Retourenadresse erhältst du von u",
+    "y": 2005
+   },
+   {
+    "t": "– sie läuft ohne Batterie und zieht sich beim Tragen selbst auf. Dazu Datumsfens",
+    "y": 2243
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 5731
+   },
+   {
+    "t": "Versand in die Schweiz und nach Liechtenstein · Lieferzeit ab Schweizer Lager me",
+    "y": 5641
+   }
+  ],
+  "add_status": 200,
+  "cart_items": [
+   {
+    "id": 15454601576833,
+    "v": "Goldweiss",
+    "q": 1,
+    "price": 4390
+   }
+  ],
+  "checkout_url": "https://luxestyle.ch/checkouts/cn/hWNKX65lo4EEbQPZLaXUAX2I/de-ch?_r=AQABosPtUUkCSGb5K4HcSaS5B1QsdlxUhNI_lIKc9mAi1zeU_HNS&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "checkout_http": 200,
+  "checkout_text": "Direkt zum Inhalt LuxeStyle Zum Onlineshop navigieren Bestellübersicht Gesamtpreis CHF 43.90 LuxeStyle Checkout Express Checkout ODER Kontakt Anmelden E-Mail Wird für deine Bestellbestätigung und Warenkorberinnerungen verwendet Neuigkeiten und Angebo",
+  "kasse_geladen": true,
+  "clear": 0,
+  "js_fehler": [
+   "console: Error producing monorail event MonorailRequestError: Error completing request. A network failure may have prevented the request from completing. Error: TypeError: Failed to fetch. Schemas: shopify_pay"
+  ],
+  "kasse_js_fehler": [
+   "console: Failed to load resource: the server responded with a status of 401 ()",
+   "console: Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "netz_fehler": [
+   "401 https://luxestyle.ch/private_access_tokens?id=1eab363197bccaf79ef0a02cc71e39aa&checkout_type=c1",
+   "403 https://shop.app/accounts/login/embedded?analytics_context=loginWithShopCheckoutModal&analytics_trace_id=29ffae2d-93b3-42e8-aee2-36d20b5774e3&auth_sta"
+  ],
+  "screenshot": "/tmp/kaufstrecke_2112/automatik_1_produkt.png"
+ },
+ {
+  "produkt": "Cargo-Hose",
+  "url": "https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor",
+  "in_korb": true,
+  "http": 200,
+  "btn_text": "In den Warenkorb legen",
+  "atc_box": {
+   "x": 16,
+   "y": 1520.390625,
+   "width": 358,
+   "height": 52
+  },
+  "atc_sichtbar": false,
+  "btn_disabled": false,
+  "oben": {
+   "h1": {
+    "y": 622,
+    "h": 59,
+    "t": "Herren Cargo-Hose «Trail» · Multi-Pocket Outdoor"
+   },
+   "preis": {
+    "y": 619,
+    "h": 22,
+    "t": "CHF 44.90"
+   },
+   "sichtbare_kaufknoepfe": []
+  },
+  "liefer_zeilen": [
+   "Verfügbar · Direktversand aus Asien",
+   "Bestelle jetzt – Lieferung voraussichtlich 6. Jan. – 20. Jan.",
+   "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der Schweiz gratis ab CHF 50 nach Rabatt",
+   "Kommt erst nach Weihnachten an – nicht mehr vor dem 24. Dez. Direktversand aus Asien.",
+   "🚚 Versand in der Schweiz CHF 4.90 · gratis ab CHF 50 nach Rabatt",
+   "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyle.ch"
+  ],
+  "liefer_im_ersten_bild": [
+   {
+    "t": "— wir schicken dir die Retourenadresse und eine kurze Anleitung. Einen direkten ",
+    "y": 4074
+   },
+   {
+    "t": ". Bei Druckfehlern, Beschädigung, falscher Lieferung oder Verlust ersetzen wir d",
+    "y": 4308
+   },
+   {
+    "t": "Bestelle jetzt – Lieferung voraussichtlich",
+    "y": 1120
+   },
+   {
+    "t": "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der ",
+    "y": 1161
+   },
+   {
+    "t": "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyl",
+    "y": 1813
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 2059
+   },
+   {
+    "t": "). Melde deine Rückgabe zuerst an; die gültige Retourenadresse erhältst du von u",
+    "y": 2148
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 5190
+   }
+  ],
+  "add_status": 200,
+  "cart_items": [
+   {
+    "id": 15430462669185,
+    "v": "S",
+    "q": 1,
+    "price": 4490
+   }
+  ],
+  "checkout_url": "https://luxestyle.ch/checkouts/cn/hWNKX68MakNcmylemRfwIhNK/de-ch?_r=AQABImVm8eS_wYnhNxZrJwd4TDDeGyWF5FDJXuWbB84L3cB4lm5g&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "checkout_http": 200,
+  "checkout_text": "Direkt zum Inhalt LuxeStyle Zum Onlineshop navigieren Bestellübersicht Gesamtpreis CHF 44.90 LuxeStyle Checkout Express Checkout ODER Kontakt Anmelden E-Mail Wird für deine Bestellbestätigung und Warenkorberinnerungen verwendet Neuigkeiten und Angebo",
+  "kasse_geladen": true,
+  "clear": 0,
+  "js_fehler": [
+   "console: Error producing monorail event MonorailRequestError: Error completing request. A network failure may have prevented the request from completing. Error: TypeError: Failed to fetch. Schemas: shopify_pay"
+  ],
+  "kasse_js_fehler": [
+   "console: Failed to load resource: the server responded with a status of 401 ()",
+   "console: Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "netz_fehler": [
+   "401 https://luxestyle.ch/private_access_tokens?id=943a6dd1f6bd3fb64f220b0eaed16f42&checkout_type=c1",
+   "403 https://shop.app/accounts/login/embedded?analytics_context=loginWithShopCheckoutModal&analytics_trace_id=f8952bd8-171d-410c-a4dc-4925fae41742&auth_sta"
+  ],
+  "screenshot": "/tmp/kaufstrecke_2112/cargo_1_produkt.png"
+ },
+ {
+  "produkt": "Damen-Smartwatch",
+  "url": "https://luxestyle.ch/products/smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+  "in_korb": true,
+  "http": 200,
+  "btn_text": "In den Warenkorb legen",
+  "atc_box": {
+   "x": 16,
+   "y": 1406.953125,
+   "width": 358,
+   "height": 52
+  },
+  "atc_sichtbar": false,
+  "btn_disabled": false,
+  "oben": {
+   "h1": {
+    "y": 622,
+    "h": 59,
+    "t": "Smartwatch für Damen mit Bluetooth-Telefonie"
+   },
+   "preis": {
+    "y": 619,
+    "h": 22,
+    "t": "CHF 59.90"
+   },
+   "sichtbare_kaufknoepfe": []
+  },
+  "liefer_zeilen": [
+   "Verfügbar · Direktversand aus Asien",
+   "Bestelle jetzt – Lieferung voraussichtlich 6. Jan. – 20. Jan.",
+   "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der Schweiz gratis Versand inklusive",
+   "Kommt erst nach Weihnachten an – nicht mehr vor dem 24. Dez. Direktversand aus Asien.",
+   "🚚 Gratis Versand in der Schweiz für diesen Artikel",
+   "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyle.ch"
+  ],
+  "liefer_im_ersten_bild": [
+   {
+    "t": "Bestelle jetzt – Lieferung voraussichtlich",
+    "y": 1006
+   },
+   {
+    "t": "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der ",
+    "y": 1048
+   },
+   {
+    "t": "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyl",
+    "y": 1680
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 1926
+   },
+   {
+    "t": "). Melde deine Rückgabe zuerst an; die gültige Retourenadresse erhältst du von u",
+    "y": 2015
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 5442
+   },
+   {
+    "t": "Versand in die Schweiz und nach Liechtenstein · Lieferzeit ab Schweizer Lager me",
+    "y": 5353
+   }
+  ],
+  "add_status": 200,
+  "cart_items": [
+   {
+    "id": 15479417635201,
+    "v": "Rosa",
+    "q": 1,
+    "price": 5990
+   }
+  ],
+  "checkout_url": "https://luxestyle.ch/checkouts/cn/hWNKX6AhZLPHeGYRfwqdhG8w/de-ch?_r=AQABhtADnpLI7RAvX0dc-mzPNOxEszxiM-crthld6v8K9jhJMFuv&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "checkout_http": 200,
+  "checkout_text": "Direkt zum Inhalt LuxeStyle Zum Onlineshop navigieren Bestellübersicht Gesamtpreis CHF 59.90 LuxeStyle Checkout Express Checkout ODER Kontakt Anmelden E-Mail Wird für deine Bestellbestätigung und Warenkorberinnerungen verwendet Neuigkeiten und Angebo",
+  "kasse_geladen": true,
+  "clear": 0,
+  "js_fehler": [
+   "console: Error producing monorail event MonorailRequestError: Error completing request. A network failure may have prevented the request from completing. Error: TypeError: Failed to fetch. Schemas: shopify_pay"
+  ],
+  "kasse_js_fehler": [
+   "console: Failed to load resource: the server responded with a status of 401 ()",
+   "console: Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "netz_fehler": [
+   "401 https://luxestyle.ch/private_access_tokens?id=cdc52bc670e364200c8f25abeff9e58d&checkout_type=c1",
+   "403 https://shop.app/accounts/login/embedded?analytics_context=loginWithShopCheckoutModal&analytics_trace_id=45e0d02a-92fe-4ef8-96db-e5364f3ee067&auth_sta"
+  ],
+  "screenshot": "/tmp/kaufstrecke_2112/damen_1_produkt.png"
+ },
+ {
+  "produkt": "Pluesch Berner Sennenhund",
+  "url": "https://luxestyle.ch/products/plusch-berner-sennenhund-70-cm-fga41665",
+  "in_korb": true,
+  "http": 200,
+  "btn_text": "In den Warenkorb legen",
+  "atc_box": {
+   "x": 16,
+   "y": 1037.453125,
+   "width": 358,
+   "height": 52
+  },
+  "atc_sichtbar": false,
+  "btn_disabled": false,
+  "oben": {
+   "h1": {
+    "y": 649,
+    "h": 29,
+    "t": "Plüsch Berner Sennenhund 70 cm"
+   },
+   "preis": {
+    "y": 619,
+    "h": 22,
+    "t": "CHF 91.90"
+   },
+   "sichtbare_kaufknoepfe": []
+  },
+  "liefer_zeilen": [
+   "Auf Lager · versandbereit",
+   "Bestelle jetzt – Lieferung voraussichtlich 23. Dez. – 24. Dez.",
+   "🇨🇭 Blitzversand aus dem Schweizer Lager · In der Schweiz Gratis-Versand für Ware ab Schweizer Lager (zusammen mit anderer Ware: gratis ab CHF 50 nach Rabatt)",
+   "🚚 Gratis-Versand in der Schweiz für Ware ab Schweizer Lager (zusammen mit anderer Ware: gratis ab CHF 50 nach Rabatt)",
+   "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyle.ch",
+   "Versand & Lieferung"
+  ],
+  "liefer_im_ersten_bild": [
+   {
+    "t": "Bestelle jetzt – Lieferung voraussichtlich",
+    "y": 816
+   },
+   {
+    "t": "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyl",
+    "y": 1350
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 1596
+   },
+   {
+    "t": "). Melde deine Rückgabe zuerst an; die gültige Retourenadresse erhältst du von u",
+    "y": 1685
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 4573
+   },
+   {
+    "t": "Versand in die Schweiz und nach Liechtenstein · Lieferzeit ab Schweizer Lager me",
+    "y": 4484
+   }
+  ],
+  "add_status": 200,
+  "cart_items": [
+   {
+    "id": 15470023541121,
+    "v": null,
+    "q": 1,
+    "price": 9190
+   }
+  ],
+  "checkout_url": "https://luxestyle.ch/checkouts/cn/hWNKX6D7olgGkkgdsbNXBbQA/de-ch?_r=AQABDBj58ERM4ks9pFjNDLu94WM89m4IF6rLiaUOuV16x7iGD5tb&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "checkout_http": 200,
+  "checkout_text": "Direkt zum Inhalt LuxeStyle Zum Onlineshop navigieren Bestellübersicht Gesamtpreis CHF 91.90 LuxeStyle Checkout Express Checkout ODER Kontakt Anmelden E-Mail Wird für deine Bestellbestätigung und Warenkorberinnerungen verwendet Neuigkeiten und Angebo",
+  "kasse_geladen": true,
+  "clear": 0,
+  "js_fehler": [
+   "console: Error producing monorail event MonorailRequestError: Error completing request. A network failure may have prevented the request from completing. Error: TypeError: Failed to fetch. Schemas: shopify_pay"
+  ],
+  "kasse_js_fehler": [
+   "console: Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "netz_fehler": [
+   "401 https://luxestyle.ch/private_access_tokens?id=8e38d47beef331f0decec5484ea90925&checkout_type=c1"
+  ],
+  "screenshot": "/tmp/kaufstrecke_2112/berner_1_produkt.png"
+ },
+ {
+  "produkt": "Sport-Chronograph",
+  "url": "https://luxestyle.ch/products/multifunktionale-sport-chronograph-uhr-693120",
+  "in_korb": true,
+  "http": 200,
+  "btn_text": "In den Warenkorb legen",
+  "atc_box": {
+   "x": 16,
+   "y": 1448.953125,
+   "width": 358,
+   "height": 52
+  },
+  "atc_sichtbar": false,
+  "btn_disabled": false,
+  "oben": {
+   "h1": {
+    "y": 622,
+    "h": 59,
+    "t": "Multifunktionale Sport-Chronograph Uhr"
+   },
+   "preis": {
+    "y": 619,
+    "h": 22,
+    "t": "CHF 34.90"
+   },
+   "sichtbare_kaufknoepfe": []
+  },
+  "liefer_zeilen": [
+   "Verfügbar · Direktversand aus Asien",
+   "Bestelle jetzt – Lieferung voraussichtlich 6. Jan. – 20. Jan.",
+   "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der Schweiz gratis ab CHF 50 nach Rabatt",
+   "Kommt erst nach Weihnachten an – nicht mehr vor dem 24. Dez. Direktversand aus Asien.",
+   "🚚 Versand in der Schweiz CHF 4.90 · gratis ab CHF 50 nach Rabatt",
+   "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyle.ch"
+  ],
+  "liefer_im_ersten_bild": [
+   {
+    "t": "Bestelle jetzt – Lieferung voraussichtlich",
+    "y": 1048
+   },
+   {
+    "t": "Direktversand vom Hersteller in Asien — deshalb die längere Lieferzeit · In der ",
+    "y": 1090
+   },
+   {
+    "t": "🇨🇭 Lieferung nur in die Schweiz und nach Liechtenstein · Support info@luxestyl",
+    "y": 1742
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 1988
+   },
+   {
+    "t": "). Melde deine Rückgabe zuerst an; die gültige Retourenadresse erhältst du von u",
+    "y": 2077
+   },
+   {
+    "t": "– 53-mm-Gehäuse mit Hilfszifferblättern und Datumsanzeige, gehärtetes Mineralgla",
+    "y": 2314
+   },
+   {
+    "t": "Versand & Lieferung",
+    "y": 5713
+   },
+   {
+    "t": "Versand in die Schweiz und nach Liechtenstein · Lieferzeit ab Schweizer Lager me",
+    "y": 5623
+   }
+  ],
+  "add_status": 200,
+  "cart_items": [
+   {
+    "id": 15510920757633,
+    "v": "Schwarz · hellbraunes Lederarmband",
+    "q": 1,
+    "price": 3490
+   }
+  ],
+  "checkout_url": "https://luxestyle.ch/checkouts/cn/hWNKX6Fd3j5pxZOVCm9p0E78/de-ch?_r=AQAB082DFgWOZOeRvdP9vW3K-J6QI-e4XJobAqv6q1nf7NXj6vEU&auto_redirect=false&edge_redirect=true&skip_shop_pay=true",
+  "checkout_http": 200,
+  "checkout_text": "Direkt zum Inhalt LuxeStyle Zum Onlineshop navigieren Bestellübersicht Gesamtpreis CHF 34.90 LuxeStyle Checkout Express Checkout ODER Kontakt Anmelden E-Mail Wird für deine Bestellbestätigung und Warenkorberinnerungen verwendet Neuigkeiten und Angebo",
+  "kasse_geladen": true,
+  "clear": 0,
+  "js_fehler": [
+   "console: Error producing monorail event MonorailRequestError: Error completing request. A network failure may have prevented the request from completing. Error: TypeError: Failed to fetch. Schemas: shopify_pay"
+  ],
+  "kasse_js_fehler": [
+   "console: Failed to load resource: the server responded with a status of 401 ()",
+   "console: Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "netz_fehler": [
+   "401 https://luxestyle.ch/private_access_tokens?id=d9d65b5afe5a2f0ea87eabc6dcec863b&checkout_type=c1",
+   "403 https://shop.app/accounts/login/embedded?analytics_context=loginWithShopCheckoutModal&analytics_trace_id=0cb9ad3d-d971-4094-82fb-480017374ed9&auth_sta"
+  ],
+  "screenshot": "/tmp/kaufstrecke_2112/chrono_1_produkt.png"
+ }
+]

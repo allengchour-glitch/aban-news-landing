@@ -1,0 +1,11 @@
+{"gemessen":"2026-12-21 (Admin-API graphql, nur gelesen, nichts geändert)",
+ "produkte":[
+  {"id":15443496927617,"titel":"Fitness-Tracker «ActiveBand»","status":"ACTIVE","online_store":true,"varianten":6,"policy":"CONTINUE alle","tracked":false,"bestand":"0 alle","preis":"35.90"},
+  {"id":15516100788609,"titel":"Smartwatch für Senioren mit GPS und 4G","status":"ACTIVE","online_store":true,"varianten":1,"policy":"CONTINUE","tracked":false,"bestand":"0","preis":"65.90"},
+  {"id":15454601576833,"titel":"Herren-Uhr mit Automatikwerk","status":"ACTIVE","online_store":true,"varianten":4,"policy":"CONTINUE alle","tracked":false,"bestand":"0 alle","preis":"43.90"},
+  {"id":15430462669185,"titel":"Herren Cargo-Hose «Trail»","status":"ACTIVE","online_store":true,"varianten":5,"policy":"CONTINUE alle","tracked":false,"bestand":"0, M = -2","preis":"44.90"},
+  {"id":15479417635201,"titel":"Smartwatch für Damen mit Bluetooth-Telefonie","status":"ACTIVE","online_store":true,"varianten":2,"policy":"CONTINUE alle","tracked":false,"bestand":"0, Silber = -1","preis":"59.90"},
+  {"id":15470023541121,"titel":"Plüsch Berner Sennenhund 70 cm","status":"ACTIVE","online_store":true,"varianten":1,"policy":"DENY","tracked":true,"bestand":"1","preis":"91.90"},
+  {"id":15510920757633,"titel":"Multifunktionale Sport-Chronograph Uhr","status":"ACTIVE","online_store":true,"varianten":2,"policy":"CONTINUE alle","tracked":false,"bestand":"0 alle","preis":"34.90"}
+ ],
+ "alle_availableForSale":true}
