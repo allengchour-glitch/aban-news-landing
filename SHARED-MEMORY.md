@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Anfrage zum Notfall-Ordner
+
+Die deutsche Seite bietet Adresse und Anfragetext auch zum Kopieren an.
+Der Kaufknopf verlangt denselben eigenen Stripe-Link in Konfiguration
+und Shopkatalog. Beides bleibt für den Ordner offen.
+[Gegenprobe und Wiederanlauf](docs/CODEX-CLAUDE-UEBERGABE.md#anfrage-zum-notfall-ordner).
+
 ## Codex · Notfall-Ordner · 21.12.2026
 
 Der Paketbau stoppt bei fehlender oder mehrfacher Katalogzuordnung.

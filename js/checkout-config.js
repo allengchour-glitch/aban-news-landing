@@ -1,5 +1,5 @@
 /* aban news — zentrale Checkout-Links für die neueren Einzel-/Abo-Produkte.
- * HIER EINMAL eintragen → der Kauf-Button auf der jeweiligen Seite wird live.
+ * Kaufziel hier eintragen. Der deutsche Notfall-Ordner prüft zusätzlich den Shopkatalog.
  * Leer ("") = Mail-Fallback (kein toter Button).
  * NUR öffentliche Checkout-Links — niemals API-Keys/Secrets (Datei ist öffentlich).
  *
@@ -15,7 +15,7 @@ window.ABAN_CHECKOUT = {
   DATENSATZ_ABO_URL: "",   // KI-Tools-Datensatz Abo (9 €/Monat)
   MONITOR_ABO_URL:   "https://buy.stripe.com/7sY3cx0PQ3IUdUP0wd5wI07",   // KI-Sichtbarkeits-Monitor (9 €/Monat, Subscription)
   VORLAGEN_BUY_URL:  "",   // Klartext-Vorlagen-Set (19 €)
-  NOTFALL_BUY_URL:   "",   // Der Notfall-Ordner — Vorsorge-Dossier (19 €, PDF; Datei: produkt-imperium/ausgabe/)
+  NOTFALL_BUY_URL:   "",   // Nur eigener Stripe-Link wie im Shop für notfall-ordner (19 €, deutsche Ausgabe)
   NOTFALL_EN_BUY_URL: "",  // The Emergency Binder — engl. Ausgabe fuer Expats (19 €, PDF; Datei: produkt-imperium/ausgabe/)
   COMPLIANCE_BUY_URL: "",   // KI-Compliance-Paket regulierte Berufe (39 €)
   SCHNELLSTART_BUY_URL: "", // KI-Schnellstart-Workbook (29 €)

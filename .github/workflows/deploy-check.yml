@@ -40,6 +40,7 @@ jobs:
         run: |
           python3 tools/shop_jsonld.py --pruefen
           python3 -B -m unittest discover -s tools -p 'test_shop_fallback.py'
+          node tools/pruefe_notfall_kaufziel.mjs
 
       - name: Monitor-Beispiel ohne Anbieteraufrufe prüfen
         run: python3 -B -m unittest discover -s monitor -p 'test_generate_report.py'
