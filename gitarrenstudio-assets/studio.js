@@ -658,6 +658,9 @@
     Unterricht.start({parts,bpm,reise,noten:reise&&l.solo,steps:l.a.length,light,sign,close:perc,pro,second:l.b,
       fail,end:()=>{stop();$('status').textContent='Unterricht beendet'}});
   };
+  // Menü «Mehr» schliesst nach der Wahl und beim Klick daneben.
+  $('mehr').addEventListener('click',e=>{if(e.target.closest('.mehrListe button'))$('mehr').open=false});
+  document.addEventListener('click',e=>{if($('mehr').open&&!e.target.closest('#mehr'))$('mehr').open=false});
   $('selectVoice').onclick=()=>{
     modal('Lehrerstimme');Unterricht.voices($('body'));
   };
