@@ -1,0 +1,16 @@
+{
+ "hinweis": "Produkte, die KEINE Silber-Feingehaltsangabe machen, obwohl die Regel anschlägt (Farbcode, Farbname «Silber», Verneinung in FAQ). Von Liste, Wächter und Importtor übersprungen. Nur nach Prüfung von Text und Optionen eintragen.",
+ "handles": [
+  "ak38-smartwatch-fur-damen-452032",
+  "mechanische-armbanduhr-mit-skelett-design-600300",
+  "retro-langarmhemd-im-ethno-stil-618900",
+  "skandinavisches-kissenbezug-original-wood-styl-493952",
+  "zirkonia-kette-stella-kleeblatt-anhanger-silber-optik"
+ ],
+ "vorschlag_2112": {
+  "neu": [
+   "skandinavisches-kissenbezug-original-wood-styl-493952"
+  ],
+  "grund": "«yellow sterling» ist ein Farbname (Option «Gelb Sterling Kissenbezug»), keine Feingehaltsangabe; Sichtung 21.12.2026. Übernahme nach origin/main:dropship/silber-bazg-1711/ausnahmen.json nur per PR."
+ }
+}
