@@ -12,21 +12,27 @@ data.poses.M=[
   -8, 56, 12, -45,
   -0.52, -0.045
 ];
-// Beim Solo ruhen die freien Finger knapp über den beiden Melodiesaiten.
-// Der Zeigefinger kehrt nach Bund 1 in die jeweilige Leersaitenhaltung zurück.
-for(const key of ['h0','h1','h3','p0','p1','p3','p5']){
+// Freie Finger locker einrollen. Beim Wechsel von H nach C oder
+// E nach F bewegt sich nur der Zeigefinger.
+for(const key of ['h0','h1','h3','p0','p1']){
   const q=data.poses[key];
-  q.splice(4,4,-2.62,52,-45,-92.5);
-  q.splice(12,4,16,46,8,-40);
-  if(key[1]==='0'||key[1]==='1')q.splice(8,4,-.8,54,-24.2,-88.6);
-  else q.splice(0,4,...data.poses[key[0]+'0'].slice(0,4));
+  q.splice(4,4,-2.5,53,-51,-104);
+  q.splice(12,4,3,61,-9,-52);
+  if(key==='h3')q.splice(0,4,...data.poses.h0.slice(0,4));
+  else q.splice(8,4,-3,60,-36,-93);
 }
-// Ring- und Kleinfinger für G und A vorbereiten. Nur 14 mm Lagenwechsel.
-data.poses.p3.splice(8,10,
-  -1.045109065,57.152582354,-38.908591666,-91.640714648,19,43,9,-37,-1.75,-.65);
-data.poses.p5.splice(8,10,
-  -1.050288364,59.777596418,-35.076855005,-91.389544756,
-  24.254453172,35.525924771,8.384645439,-31.534746421,-3.15,-.65);
+// Zwischen G und A gleitet die Hand 2 cm mit. So kann der kleine
+// Finger gekrümmt aufsetzen, während die Ringfingerkuppe nah bleibt.
+data.poses.p3=[
+  4,53,-52,-108, -7,54,-53.5,-113,
+  -16.732041656,61.726934923,-45.772293643,-92.797987814,
+  4,65,-11,-55, -2.85,-.43
+];
+data.poses.p5=[
+  6,53,-53,-109, -6,53,-54,-114, -12,61,-38,-99,
+  7.320846230,58.158580320,-11.754898839,-50.891193776,
+  -4.85,-.43
+];
 const unpack=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
 const shape=unpack(data.neutral,Float32Array), thumb=unpack(data.thumb,Float32Array);
 const vectors=data.coefficients.map(pair=>[unpack(pair[0],Uint16Array),unpack(pair[1],Float32Array)]);

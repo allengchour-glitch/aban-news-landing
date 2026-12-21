@@ -49,7 +49,7 @@ window.Zeitlupe=(()=>{
     griff=vergleich?vergleichGriff:Handbild.griffAn(active.pattern,index);
     const note=SAITE[symbol];
     const ton=note||SAITE.find(s=>s.pose===griff.ziel);
-    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:18})[ton.fret]]]:[];
+    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:1206})[ton.fret]]]:[];
     const l=Links.pose(griff.ziel,griff.ziel,1);
     const r=Rechts.pose(note?.pose||symbol,null,0,10,1);
     const ziele=(liste,hand)=>liste.map(e=>({nr:e[0],saite:e[1],bund:e[2],daten:e,ziel:punkt(hand,e)}));
@@ -142,6 +142,13 @@ window.Zeitlupe=(()=>{
     }
     const note=SAITE[symbol];
     if(note){
+      if(phase>0){
+        if(!left)return 'Nach dem Zupfen den Finger locker einrollen. Bleib nah an den Saiten.';
+        const weiter=SAITE.find(s=>s.pose===griff.weiter);
+        if(weiter&&griff.weiter!==griff.ziel)return 'Lass '+note.name+' kurz klingen. Bereite dann '+weiter.name+' auf Saite '+weiter.string+' vor.';
+        if(weiter)return 'Bleib in dieser Lage für den nächsten Anschlag.';
+        return note.fret?'Lass den Ton kurz klingen. Löse den Druck und bleib nah an der Saite.':'Lass die leere Saite ausklingen.';
+      }
       if(!left)return note.string===1?'Mit dem Mittelfinger die hohe e-Saite zupfen.':'Mit dem Zeigefinger die H-Saite zupfen.';
       const f=({1:'Zeigefinger',3:'Ringfinger',5:'Kleiner Finger'})[note.fret];
       return 'Saite '+note.string+' · '+(f?f+' im '+note.fret+'. Bund.':'Leer spielen. Die Saite bleibt frei.');

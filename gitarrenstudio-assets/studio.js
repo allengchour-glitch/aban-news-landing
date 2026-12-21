@@ -549,8 +549,8 @@
     hits=extras=0;notes=[];controls();
     if(practice||(pro&&echo))document.querySelector('.sheet').scrollIntoView({block:'start',behavior:'instant'});
     try{
-      if(!practice)Handbild.prepare(false,!!l.slug||reise&&!l.solo,demo);
-      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,metronome:clickOn(),pulse:pro?data.pulse:'all',practice,song,backing:!practice&&!echo,
+      const ansetzen=!practice&&Handbild.prepare(false,!!l.slug||reise&&!l.solo,demo);
+      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,ansetzen,metronome:clickOn(),pulse:pro?data.pulse:'all',practice,song,backing:!practice&&!echo,
         countIn:(reise||pro&&!!window.Daniel)&&(practice||echo),
         onReady(t){
           if(!practice){
