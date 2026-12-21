@@ -83,3 +83,12 @@ footer{color:#a1b2aa;border-top:1px solid #2f3934;margin-top:24px;padding-top:12
 #songs .s-advice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #songs .s-advice .s-feedback{flex:1;min-width:min(100%,260px)}
 #songs #bsVoice{font-size:13px;min-height:38px}
+#songs .s-master{background:var(--sheet);border:1px solid var(--edge);border-radius:15px;margin:16px 0}
+#songs .s-master summary{color:var(--lime);display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;padding:14px 16px;font-weight:650;list-style:none}
+#songs .s-master summary:after{content:'+';margin-left:auto;font-size:21px;line-height:1}
+#songs .s-master[open] summary:after{content:'−'}
+#songs .s-master summary span{color:var(--soft);font-size:13px;font-weight:400}
+#songs .s-work{border-top:1px solid var(--edge);margin:0 16px;padding:15px 0}
+#songs .s-work h2{font-size:19px;letter-spacing:-.02em;line-height:1.4}
+#songs .s-work p{line-height:1.6;max-width:70ch;margin:8px 0 14px}
+#songs .s-work button{font-size:14px;min-height:42px}

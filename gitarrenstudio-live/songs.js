@@ -42,6 +42,10 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
   '<div class="s-stats">'+[['bsHits','Treffer'],['bsPercent','Tonhöhe richtig'],['bsCents','Abweichung'],['bsOffset','Einsatz']].map(p=>'<div><small>'+p[1]+'</small><strong id="'+p[0]+'">–</strong></div>').join('')+'</div>'+
   '<div class="s-advice"><p class="s-feedback" id="bsAdvice" role="status"></p><button id="bsVoice" hidden>Hinweis anhören</button></div><button id="bsFix" class="s-fix" hidden>Diese Stelle üben</button>'+
   '<p id="bsSaved" class="s-help"></p>'+
+  '<details id="bsMaster" class="s-master"><summary>Für Fortgeschrittene <span id="bsFocus"></span></summary>'+
+  '<div class="s-work"><div class="s-line"><h2 id="bsPoint"></h2><small id="bsPage"></small></div>'+
+  '<p id="bsLesson" aria-live="polite"></p><div class="s-flex">'+
+  '<button id="bsNext">Nächster Tipp</button><button id="bsRead" hidden>Tipp anhören</button></div></div></details>'+
   '<details><summary>So liest du die Tabs und die Messwerte</summary><p class="s-help">Oben liegt die dünne e-Saite, unten die dicke E-Saite. Die Zahl zeigt den Bund. 0 heißt leer. Die helle Linie markiert den Einsatz. Jeder Griff ist eine mögliche Lage in Standardstimmung. Die Prüfung hört die Tonhöhe. Die gespielte Saite oder den Finger kann sie daraus nicht sicher ableiten.</p>'+
   '<p class="s-help">Bei der Tonprüfung spielst du allein. Grün bedeutet richtiger Halbton, Orange zeigt einen anderen Ton. Graue Töne bleiben offen. Prozentwerte beziehen sich auf die messbaren Einsätze. Die Abweichung zeigt den Median des absoluten Abstands der Treffer vom Ziel. 100 Cent sind ein Halbton. Der Einsatz ist der mittlere Zeitversatz (Median) der Treffer. Mikrofon, Gerät und Anzeige können ihn verschieben.</p>'+
   '<p class="s-help">Die Analyse liest bis zu drei Minuten einer klaren Melodie. Bei MIDI nimmt sie eine einzelne Oberstimme. Bei einer Band oder mehreren Stimmen können Töne fehlen. Die Aufnahme bleibt im Browser. Gespeichert werden nur Kennung, Stelle, Tempo und die letzte Trefferzahl.</p></details>';
@@ -54,23 +58,85 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
  const rate=()=>Number($('Speed').value);
  const msg=t=>{$('Msg').textContent=t;$('Msg').hidden=!t};
  const advise=t=>{$('Advice').textContent=t};
- let ownVoice=null;
+ let ownVoice=null,reading=null,topic=0,personal=null,laneScale=0;
+ const missed=new Map();
+ function showTip(){
+  const tips=BeatPhrasing[song.id]||BeatPhrasing.own;
+  const count=tips.length+Number(!!personal);
+  const offset=topic-Number(!!personal);
+  $('Focus').textContent=personal?'Deine Stelle · '+stamp(personal.time):'3 Spielideen';
+  $('Page').textContent=(topic+1)+' / '+count;
+  $('Point').textContent=offset<0?personal.title:'Spielidee '+(offset+1);
+  $('Lesson').textContent=offset<0?personal.text:tips[offset];
+  $('Next').textContent=topic===count-1?'Zum ersten Tipp':'Nächster Tipp';
+ }
+ $('Next').onclick=()=>{
+  quiet();
+  topic=(topic+1)%((BeatPhrasing[song.id]||BeatPhrasing.own).length+Number(!!personal));
+  showTip();
+ };
+ $('Master').ontoggle=()=>{if(!$('Master').open&&reading?.key==='Read')quiet()};
+ function reflect(){
+  let hardest=null;
+  stats.results.forEach((result,index)=>{
+   const target=range[index];
+   if(result==='hit')missed.delete(target.time);
+   if(result!=='wrong')return;
+   const tries=(missed.get(target.time)||0)+1;
+   missed.set(target.time,tries);
+   if(!hardest||tries>hardest.tries)hardest={target,tries};
+  });
+  personal=null;topic=0;
+  if(hardest){
+   const {target,tries}=hardest, prev=notes[notes.indexOf(target)-1];
+   const pos='Saite '+(target.row+1)+(target.fret?', Bund '+target.fret:', leer');
+   const title=(prev?note(prev.midi)+' → ':'')+note(target.midi)+' · '+pos;
+   let tip;
+   if(tries===1)tip='Wie klingt der Zielton ganz allein? Im zweiten Durchgang kommt der Ton danach dazu, falls es einen gibt. Der erste Ton darf dabei genauso ruhig beginnen wie eben.';
+   else if(tries===2){
+    if(!prev)tip='Wie wäre es mit einem Takt Vorlauf? Die Anschlaghand liegt schon an der Saite, während du innerlich zählst. So lässt sich der erste Ton leise und ohne Nebengeräusch beginnen.';
+    else if(prev.midi===target.midi)tip='Zwischen diesen beiden gleichen Tönen darf für einen Moment Ruhe sein. Wenn die Fingerkuppe die Saite vor dem zweiten Anschlag berührt, hörst du zwei getrennte Anfänge. Auch das Mikrofon kann sie dann leichter unterscheiden.';
+    else if(prev.row!==target.row)tip='Hier wechselt die Melodie die Saite. Wie klingt der Übergang, wenn du nur die beiden leeren Saiten im selben Rhythmus spielst? Sobald beide gleich laut beginnen, kommen die gegriffenen Töne wieder dazu.';
+    else tip='Beide Töne liegen in dieser Tabulatur auf derselben Saite. Ein leiser Wechsel ohne Anschlag zeigt dir, wie klein die Bewegung sein kann. Mit Anschlag hörst du anschließend, ob vor dem Zielton noch ein Zwischenton auftaucht.';
+   }else{
+    const ideas=[
+     prev?'Wie klingt die Stelle, wenn du sie von hinten aufbaust? Erst klingt der Zielton für sich, dann kommt sein Vorgänger dazu und zuletzt die ganze Stelle. In jeder Runde bleibt der Zielton gleich lang.':'Wie klingt ein sehr leiser erster Anschlag im Vergleich zu einem kräftigen? Eine kurze Pause vor dem Anfang hilft dir, den Ton innerlich zu hören.',
+     'Eine andere Betonung kann die Bewegung lösen. Erst bekommt der Zielton etwas Gewicht, dann klingt die ganze Gruppe bewusst leise. Bleibt der Abstand zwischen den Anschlägen gleich?',
+     'Nach einer kurzen Pause kannst du die Stelle einmal summen und erst dann spielen. Klingt der Zielton so, wie du ihn innerlich gehört hast? Bei einer geschätzten Melodie lohnt sich der Vergleich mit dem Original.'
+    ];
+    tip=ideas[(tries-3)%ideas.length];
+   }
+   personal={time:target.time,title,text:tip};
+  }
+  showTip();
+  return hardest?.target;
+ }
  function voices(){
   if(!active||!window.speechSynthesis)return;
   ownVoice=speechSynthesis.getVoices().find(v=>v.localService&&/^de[-_]/i.test(v.lang));
-  $('Voice').hidden=!ownVoice;
+  $('Voice').hidden=$('Read').hidden=!ownVoice;
  }
- function quiet(){if(ownVoice)window.speechSynthesis.cancel()}
+ function quiet(){
+  if(!reading)return;
+  reading=null;
+  window.speechSynthesis.cancel();
+  $('Read').textContent='Tipp anhören';
+  $('Voice').textContent='Hinweis anhören';
+ }
  voices();window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
- $('Voice').onclick=()=>{
+ for(const [key,section] of [['Voice','Advice'],['Read','Lesson']])$(key).onclick=()=>{
   if(mode||!ownVoice)return;
+  if(reading?.key===key){quiet();return}
   quiet();
-  const u=new SpeechSynthesisUtterance($('Advice').textContent);
+  const u=new SpeechSynthesisUtterance($(section).textContent);
+  reading={key,u};
+  $(key).textContent='Vorlesen stoppen';
+  u.onend=u.onerror=()=>{if(reading?.u===u){reading=null;$(key).textContent=key==='Read'?'Tipp anhören':'Hinweis anhören'}};
   u.voice=ownVoice;u.lang=ownVoice.lang;speechSynthesis.speak(u);
  };
  const link=(n,enabled)=>{n.disabled=!enabled};
  function update(){
-  $('Voice').disabled=!!mode;
+  $('Voice').disabled=$('Read').disabled=!!mode;
   $('Play').innerHTML=mode==='demo'?svg('pause')+'Pause':svg('play')+'Vorspielen';
   $('Check').innerHTML=mode==='test'||mode==='request'?svg('stop')+'Stopp':svg('mic')+'Ton prüfen';
   $('Check').classList.toggle('s-active',mode==='test'||mode==='request');
@@ -112,6 +178,15 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
  function choose(s){
   if(song)stop();
   song=s;notes=s.notes.map(tab);list.value=s.id;
+  // Für schnelle Folgen auf derselben Saite auch auf dem Handy Platz lassen.
+  const lastOnString=[];
+  laneScale=0;
+  for(const n of notes){
+   const gap=n.time-lastOnString[n.row];
+   if(gap>0)laneScale=Math.max(laneScale,Math.min(370,31/gap));
+   lastOnString[n.row]=n.time;
+  }
+  missed.clear();personal=null;topic=0;showTip();
   $('Title').textContent=s.title;
   $('Composer').textContent=[s.author,s.level,notes.length+' Töne'].join('   ·   ');
   end=Math.max(.8,s.length||0,...notes.map(n=>n.time+n.duration+.15));seek.max=end;
@@ -140,12 +215,13 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
  function debrief(){
   stats=score.state(until,true);displayStats(stats);
   const rest=stats.total-stats.attempts;
-  const problem=stats.results.indexOf('wrong');
+  const problem=reflect();
   let advice=rest?rest+' von '+stats.total+' Tönen blieben unklar. ':'';
   if(!stats.attempts)advice+='Prüfe das Mikrofon und spiel jeden Ton einzeln.';
-  else if(problem>=0){
-   issue=range[problem];
-   advice+='Bei '+stamp(issue.time)+' noch einmal '+note(issue.midi)+' auf Saite '+(issue.row+1)+' spielen. '+(issue.fret?'Bund '+issue.fret+'.':'Lass sie leer klingen.');
+  else if(problem){
+   issue=problem;
+   advice+='Bei '+stamp(issue.time)+' liegt '+note(issue.midi)+' auf Saite '+(issue.row+1)+(issue.fret?' im Bund '+issue.fret+'.':' als Leersaite.');
+   if(missed.get(issue.time)>1)advice+=' Unter „Für Fortgeschrittene“ findest du dafür einen neuen Ansatz.';
    $('Fix').hidden=false;
   }else if(!rest)advice+='Alle Töne getroffen. Probier dieselbe Stelle noch einmal ohne hinzuschauen.';
   else advice+='Alle messbaren Töne getroffen. Dämpfe vor jedem neuen Anschlag kurz ab.';
@@ -236,7 +312,7 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
   if(!root.isConnected||!root.clientWidth)return;
   const {c,w,h}=surface($('Lane')),pad=w<550?34:46,line=Math.max(75,w*.18);
   const gap=Math.min(55,(h-45)/6),top=(h-gap*5)/2+7;
-  const per=clamp(w/6.5,107,240)*Math.max(1,(song.bpm||80)/100),x=t=>line+(t-at)*per;
+  const per=Math.max(laneScale,clamp(w/6.5,107,240)*Math.max(1,(song.bpm||80)/100)),x=t=>line+(t-at)*per;
   const y=i=>top+i*gap;
   const live=notes.find(n=>n.time<=at+.05&&n.time+n.duration>at-.01);
   const current=live||notes.find(n=>n.time>=at);
