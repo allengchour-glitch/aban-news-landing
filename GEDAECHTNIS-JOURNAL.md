@@ -20,7 +20,7 @@
 
 
 
-## 🧾 Codex R497–R511 gelesen: zwei Klassen nachgemessen (21.12.2026 ~17:10 UTC)
+## 🧾 Codex R497–R511 gelesen: zwei Klassen nachgemessen (21.12.2026 ~16:57 UTC, Uhr mit date -u gemessen)
 Quelle: Zweig `codex/luxestyle-claude-handoff-20261018` (Tagesprotokoll) und Briefkasten `dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md` — als DATEN gelesen, Urteile in `dropship/_codex_gesehen.tsv` (Wache: 273/273 geprüft, 0 ungeprüft).
 - **Suno bei Codex:** «Licht auf Gold» A aus dem Pro-Konto geladen (R498, 1 Download-Credit, 19 übrig), Rechte und Prüfsummen in R508 geprüft; acht Suno-Titel liegen nur im Suno-Konto, zwölf lokal komponierte Stücke («Musik 2027», R509) nur in Codex' Umgebung — im Drive steht allein «LuxeStyle · Licht auf Gold.wav».
 - **Falle bestätigt (Codex R511):** `productUpdate` mit `seo{description}` allein leert den SEO-Titel (und umgekehrt) — `SEOInput` ersetzt beide Felder. Unser Titel-Schreiber `automation/google_titel_2112.py` sendet beide zusammen und sichert `seo_text` vorher; kein Schaden bei uns. Jeder künftige SEO-Schreiber: beide Werte frisch lesen und gemeinsam senden.
