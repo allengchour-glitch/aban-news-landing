@@ -1,31 +1,30 @@
-# CJ-Lagerabgleich (2026-12-21 00:07 UTC, SCHARF)
+# CJ-Lagerabgleich (2026-12-21 00:26 UTC, SCHARF)
 
 Werkzeug `automation/cj_lager_abgleich.py` — Regel im Kopf. Bestand 0 → Variante «ausverkauft» (DENY), Bestand zurück → wieder kaufbar. Nichts gelöscht, nichts gedraftet. pid-Ware (CJ-<pid>) seit 14.10. über die Zusatzkonten, Entwürfe mit eigener Sperre werden mitgeprüft (nur Freigabe).
 
-CJ-Ware aktiv: 65136 · pid-Ware: 13281 · in diesem Lauf: 10 SKU + 300 pid
+CJ-Ware aktiv: 65136 · pid-Ware: 13281 · in diesem Lauf: 72 SKU + 300 pid
 
 | Zustand | Anzahl |
 |---|---:|
-| geprüft | 262 |
-| pid-einzeln | 235 |
+| geprüft | 343 |
+| pid-einzeln | 224 |
 | pid-gesperrt | 0 |
-| pid-offen | 20 |
-| pid-zuordnung | 1 |
-| produkte-cj-entfernt | 48 |
-| varianten-ausverkauft | 44 |
-| varianten-unklar | 10 |
+| pid-offen | 47 |
+| produkte-cj-entfernt | 29 |
+| varianten-ausverkauft | 20 |
+| varianten-unklar | 5 |
 
 ## Beispiele
 
-- BONA Classics Damen Laufschuhe — bei CJ aus dem Sortiment: 0 gesperrt
-- Herren Platform Running Sneakers — bei CJ aus dem Sortiment: 0 gesperrt
-- Schwarzes A-Linien Spitzenkleid mit Lochmuster — bei CJ aus dem Sortiment: 0 gesperrt
-- Casual Sandalen mit mittlerem Absatz — bei CJ aus dem Sortiment: 0 gesperrt
-- Gitarrenständer für 3 Instrumente — bei CJ aus dem Sortiment: 1 gesperrt
-- Faltbarer Noten- und Buchständer aus Metall — bei CJ aus dem Sortiment: 1 gesperrt
-- Dynamisches Gesangsmikrofon mit XLR-Kabel — bei CJ aus dem Sortiment: 1 gesperrt
-- Dynamisches Gesangsmikrofon für Karaoke — bei CJ aus dem Sortiment: 1 gesperrt
-- Verstellbarer Noten- und Buchständer (Rot) — bei CJ aus dem Sortiment: 1 gesperrt
-- Dynamisches XLR-Mikrofon für Karaoke & Studio — bei CJ aus dem Sortiment: 1 gesperrt
-- Mikrofonständer, höhenverstellbar mit Rundfuss — bei CJ aus dem Sortiment: 1 gesperrt
-- 5 Core Noten- und Buchständer, verstellbar — bei CJ aus dem Sortiment: 1 gesperrt
+- Nagelpflege-Stift — bei CJ aus dem Sortiment: 0 gesperrt
+- Modernes Zierkissen Seidensatin — bei CJ aus dem Sortiment: 0 gesperrt
+- Business Rucksack Oxford-Stoff mit USB-Anschluss — bei CJ aus dem Sortiment: 0 gesperrt
+- Zyvarn Invisible Deodorant Stick 50g — bei CJ aus dem Sortiment: 0 gesperrt
+- Outdoor Rucksack mit abnehmbarer Tasche — bei CJ aus dem Sortiment: 0 gesperrt
+- 4er-Set Suppentfannen aus Edelstahl — bei CJ aus dem Sortiment: 0 gesperrt
+- Antihaft Pfannenset mit Titanbeschichtung — bei CJ aus dem Sortiment: 0 gesperrt
+- Dreifarbiger Lippenstift & Cushion Set — bei CJ aus dem Sortiment: 0 gesperrt
+- Straffendes Serum & Feuchtigkeitscreme Set — bei CJ aus dem Sortiment: 0 gesperrt
+- H2ofloss Munddusche mit 5 Modi — bei CJ aus dem Sortiment: 1 gesperrt
+- 3 Paar unsichtbare künstliche Wimpern — bei CJ aus dem Sortiment: 1 gesperrt
+- 3D Premium Faux Mink Kunstwimpern MK-36 — bei CJ aus dem Sortiment: 1 gesperrt
