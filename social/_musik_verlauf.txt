@@ -917,3 +917,4 @@
 2026-12-21T12:13:52.855Z	luxe-epic-winter.wav	28.84	allgemein	cjreel-1720049359305318400	stimme:nein	anteil		ab:B
 2026-12-21T12:15:29.950Z	luxe-epic-spielerisch.wav	4.37	allgemein	cjreel-2007348672254873601	stimme:nein	anteil		ab:B
 2026-12-21T12:18:40.206Z	luxe-epic-warm.wav	49.67	allgemein	cjreel-2003756732104765441	stimme:nein	anteil		ab:B
+2026-12-21T12:28:10.642Z	luxe-adventure-uplift.wav	33.28	allgemein	cjreel-CJDK1733856-Electric	stimme:nein	anteil		ab:A
