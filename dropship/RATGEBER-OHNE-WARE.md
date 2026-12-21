@@ -23,11 +23,15 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Die besten Aroma-Diffuser 2026 — Kaufratgeber für die Schwei](/blogs/ratgeber/beste-aroma-diffuser-2026-kaufratgeber-schweiz) | 0 |
 | [Open-Ear Kopfhörer: Die bessere Wahl für Sport, Velo & Büro?](/blogs/ratgeber/open-ear-kopfhoerer-sport-velo-ratgeber) | 0 |
 | [Gaming-Zubehör 2026: Maus, Headset & Tastatur richtig auswäh](/blogs/ratgeber/gaming-zubehoer-2026-maus-headset-tastatur) | 0 |
+| [Parfum kaufen 2026: Eau de Parfum, Toilette & Duftnoten vers](/blogs/ratgeber/parfum-kaufen-2026-duftnoten-ratgeber) | 0 |
 | [Markenprodukte günstig kaufen 2026: So erkennst du echte Qua](/blogs/ratgeber/markenprodukte-guenstig-kaufen-2026) | 0 |
+| [Powerbank kaufen 2026: Kapazität, Schnellladen & Grösse](/blogs/ratgeber/powerbank-kaufen-2026-ratgeber) | 0 |
 | [Personalisierte Geschenke 2026: Mit Namen, Foto & eigenem De](/blogs/ratgeber/personalisierte-geschenke-2026-selbst-gestalten) | 0 |
+| [Parfum finden: EdP vs. EdT & die 4 Duftfamilien – der Ratgeb](/blogs/ratgeber/parfum-finden-edp-vs-edt-die-4-duftfamilien-der-ratgeber) | 0 |
 | [3D-Drucker kaufen: der grosse Einsteiger-Ratgeber 2026](/blogs/ratgeber/3d-drucker-kaufen-der-grosse-einsteiger-ratgeber-2026) | 0 |
 | [3D-Stifte für Kinder & Kreative: worauf achten?](/blogs/ratgeber/3d-stifte-fur-kinder-kreative-worauf-achten) | 0 |
 | [E-Scooter & Velo: die richtige Wahl fürs Pendeln](/blogs/ratgeber/e-scooter-velo-die-richtige-wahl-furs-pendeln) | 0 |
+| [Parfum finden: Dufttypen & Tipps zum Auftragen](/blogs/ratgeber/parfum-finden-dufttypen-tipps-zum-auftragen) | 0 |
 | [Küchenmaschine & Standmixer: welches Küchengerät brauchst du](/blogs/ratgeber/kuchenmaschine-standmixer-welches-kuchengerat-brauchst-du-wirklich) | 0 |
 | [Gartenbewässerung: Schlauch, Sprinkler & smarte Systeme im V](/blogs/ratgeber/gartenbewasserung-schlauch-sprinkler-smarte-systeme-im-vergleich) | 0 |
 | [Powerstation & Solargenerator: Strom für Camping & Notfall](/blogs/ratgeber/powerstation-solargenerator-strom-fur-camping-notfall) | 0 |
@@ -139,10 +143,3 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Powerbank kaufen 2026: So erkennst du den mAh-Schwindel](/blogs/ratgeber/powerbank-kaufen-mah-schwindel-2026) | 0 |
 | [Powerbank im Handgepäck: Regeln für Flüge ab der Schweiz](/blogs/ratgeber/powerbank-handgepaeck-regeln-flug) | 0 |
 
-## Verlinktes Produkt ist ausverkauft (aktiv, aber Bestand 0 bei DENY)
-
-Die Produktseite sagt «Ausverkauft», der Ratgeber wirbt weiter. Ware nachlegen, Karte tauschen oder den Link auf die Kollektion umbiegen.
-
-| Ratgeber | Produkt |
-|---|---|
-| [Herbst-Deko 2026: 8 Ideen für ein gemütliches](/blogs/ratgeber/wohn-ideen-herbst-2026) | [Kürbis-Gusseisentopf mit Emaille, 24cm](/products/kurbis-gusseisentopf-mit-emaille-24cm-e59b09) |
