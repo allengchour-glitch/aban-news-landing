@@ -16,7 +16,7 @@ window.DanielLader=(()=>{
     const task=new Promise(resolve=>{
       const script=document.createElement('script');
       script.src='gitarrenstudio-assets/daniel-'+name+'.js?v='+V;
-      script.onload=()=>{script.remove();window.Sound?.clearVoices();info.fertig?.();resolve(true);};
+      script.onload=()=>{script.remove();window.Sound?.clearVoices();window.Unterricht?.refresh?.();info.fertig?.();resolve(true);};
       script.onerror=()=>{script.remove();geladen.delete(name);resolve(false);};
       document.head.append(script);
     });
