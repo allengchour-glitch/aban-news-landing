@@ -5675,3 +5675,6 @@
 16821881176455	Motiv:2:2+ki	2026-12-21	lavendel-pfauenblutenring-mit-brosche-627900
 16821880914311	Grösse:3+Menge:4:6+ki	2026-12-21	frischbehalter-fur-kuhlschrank-transparent-pet-571584
 16821879865735	Farbe:2:2	2026-12-21	brosche-mit-butterfly-design-aus-legierung-222080
+16821622342023	Ausführung:4:4+ki	2026-12-21	kosmetik-organizer-box-mit-fachern-829632
+16821620638087	Farbe:7:7+ki	2026-12-21	plastik-bonsai-mit-kunstblumen-93ea51
+16821617852807	Modell:4:4	2026-12-21	holz-wanduhr-modern-rund-12-zoll-567360

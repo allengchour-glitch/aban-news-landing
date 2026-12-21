@@ -175,8 +175,9 @@ im Proxy und legt Suno-Lieder in den Google-Drive-Ordner «LuxeStyle Musik (für
 Keine Zahlungen, keine Abos, kein Guthaben nachladen. Doku: dropship/MEDIEN-EINGANG-2112.md.
 
 Schritt 1, Schlüssel. Führe aus: python3 tools/medien_eingang.py --schluessel. Die Ausgabe hat je Dienst eine Zeile (ELEVENLABS,
-HEYGEN, AZURE). Davor steht «NEU BEREIT: elevenlabs» oder «NEU BEREIT: heygen», wenn ein Schlüssel neu ankommt oder ein fehlendes
-Recht dazukommt. «fehlt» und «unklar» (Netz- oder Dienststörung) heissen: nichts tun, der nächste Lauf prüft wieder.
+HEYGEN, AZURE). Davor steht «NEU BEREIT: elevenlabs» oder «NEU BEREIT: heygen», wenn ein Schlüssel neu ankommt oder mehr hergibt als
+beim letzten Lauf (fehlendes Recht ergänzt, bezahlter ElevenLabs-Plan, HeyGen-Guthaben für einen Probe-Clip). «fehlt» und «unklar»
+(Netz- oder Dienststörung) heissen: nichts tun, der nächste Lauf prüft wieder.
 Bei «NEU BEREIT: elevenlabs» die ELEVENLABS-Zeile lesen. Sagt sie «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber ein
 Leserecht: dem Betreiber in einem Satz sagen, er soll dem Schlüssel im ElevenLabs-Konto bei den API-Schlüsseln das genannte Recht
 geben. Sagt sie «nur Hörproben», hat das Konto kein Werberecht (Gratis-Plan, auch nicht mit Namensnennung): höchstens eine kurze
@@ -186,20 +187,25 @@ ohne Voiceover» gilt weiter, bis der Betreiber anders entscheidet. Hörproben n
 und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.
 Bei «NEU BEREIT: heygen» die HEYGEN-Zeile lesen. Sagt die HEYGEN-Zeile «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber
 ein Recht (die Zeile nennt es, meist account:read): dem Betreiber in einem Satz sagen, er soll dem Schlüssel unter
-https://platform.heygen.com/api-keys dieses Recht geben. Sagt sie «automatisches Nachladen an oder unklar», ist Guthaben da, aber
-ein Clip könnte eine Abbuchung auslösen: keinen Clip, dem Betreiber in einem Satz sagen, dass ein Probe-Clip erst geht, wenn er das
-automatische Nachladen im HeyGen-Konto abschaltet. In jedem anderen Fall Avatare und deutsche Stimmen auflisten mit
+https://platform.heygen.com/api-keys dieses Recht geben; sonst nichts tun. In jedem anderen Fall Avatare und deutsche Stimmen
+auflisten mit
 NODE_USE_ENV_PROXY=1 HEYGEN_API_KEY=platzhalter-proxy /opt/node22/bin/node automation/heygen_clone.mjs avatars
 und mit demselben Anfang und am Ende voices german statt avatars. Der Platzhalter wird vom Proxy durch den echten Schlüssel
 ersetzt; ohne NODE_USE_ENV_PROXY=1 geht Node nicht über den Proxy. Antwortet HeyGen mit 404 oder 410, sind die alten
 v2-Adressen abgeschaltet: dann GET https://api.heygen.com/v3/avatars und GET https://api.heygen.com/v3/models/audio/voices
 direkt abfragen (Kopfzeile X-Api-Key mit dem Wert platzhalter-proxy). Den Preis je Clip mit POST
-https://api.heygen.com/v3/pricing/estimate rechnen (kostet nichts) und im Journal notieren. EINEN Probe-Clip (Hochformat,
-Deutsch, höchstens 20 Sekunden, ein echtes Produkt aus dem Shop) nur, wenn die HEYGEN-Zeile «ein Probe-Clip möglich» sagt, und
-erst nach python3 tools/medien_eingang.py --probe-clip "<Produkt, Länge>" mit Exit 0; der Aufruf vermerkt den Clip, bevor er
-bezahlt wird. Den Vermerk sofort sichern (git add dropship/_medien_eingang*, git commit, git push) und erst danach den Clip
-beauftragen; ohne den Push kann ein Neustart des Rechners den Vermerk verlieren. Exit 3 (schon einer vermerkt) oder Exit 4 (kein
-Guthaben laut letzter Prüfung): keinen Clip. Bei «nur auflisten» keinen. Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen
+https://api.heygen.com/v3/pricing/estimate rechnen (kostet nichts) und im Journal notieren. Sagt die Zeile «automatisches
+Nachladen an oder unklar», ist Guthaben da, aber ein Clip könnte eine Abbuchung auslösen: keinen Clip, dem Betreiber in einem Satz
+sagen, dass ein Probe-Clip erst geht, wenn er das automatische Nachladen im HeyGen-Konto abschaltet.
+Probe-Clip, in jedem Lauf zu prüfen, auch ohne «NEU BEREIT»: Sagt die HEYGEN-Zeile «ein Probe-Clip möglich», EINEN Probe-Clip
+machen (Hochformat, Deutsch, höchstens 20 Sekunden, ein echtes Produkt aus dem Shop). Zuerst python3 tools/medien_eingang.py
+--probe-clip "<Produkt, Länge>". Nur bei Exit 0 weiter; der Aufruf vermerkt den Clip, bevor er bezahlt wird. Den Vermerk sofort
+sichern (git add dropship/_medien_eingang*, git commit, git push) und erst danach den Clip beauftragen; ohne den Push kann ein
+Neustart des Rechners den Vermerk verlieren. Der Auftrag: derselbe Anfang wie beim Auflisten, am Ende
+gen "<Text, höchstens 20 Sekunden gesprochen>" --avatar <avatar_id> --voice <voice_id> --w 1080 --h 1920
+(sind die v2-Adressen abgeschaltet: POST https://api.heygen.com/v3/videos). Exit 3 (schon einer vermerkt) oder Exit 4 (kein Guthaben
+laut letzter Prüfung): keinen Clip. Sagt die Zeile «nur auflisten»: keinen Clip. Scheitert der Auftrag, den Vermerk nicht löschen
+und es dem Betreiber melden (ob HeyGen etwas belastet hat, ist dann offen). Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen
 und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.
 
 Schritt 2, Suno-Lieder. a) Drive durchsuchen mit dem Konnektor-Werkzeug mcp__Google_Drive__search_files, excludeContentSnippets
