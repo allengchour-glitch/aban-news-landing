@@ -532,3 +532,9 @@
 | 4g | 4G | [Mobiler 4G-WLAN-Router mit SIM-Karten-Slot](https://luxestyle.ch/products/mobiler-4g-wlan-router-mit-sim-karten-slot-b46024) |
 | unklar |  | [Head-Up-Display mit OBD2-GPS für Auto](https://luxestyle.ch/products/head-up-display-mit-obd2-gps-fur-auto-275904) |
 | unklar |  | [Wasser- und staubgeschützter GPS-Tracker für Haustiere](https://luxestyle.ch/products/wasser-und-staubgeschutzter-gps-tracker-fur-ha-636700) |
+
+## Lauf 2026-12-21 02:18 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| unklar |  | [Analoge Kinderuhr mit Leuchtzeigern](https://luxestyle.ch/products/analoge-kinderuhr-mit-leuchtzeigern-658800) |

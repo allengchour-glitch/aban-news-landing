@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-21T00:00Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-21T02:17Z
 
-Aktive gescannt: 57 · ohne Kategorie: 57 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 55 · Fehler: 0
+Aktive gescannt: 154 · ohne Kategorie: 154 · heute gesetzt: 99 (SCHARF, CAP 1500) · danach offen: 55 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,6 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- haustierpullover-fur-haarlose-katzen-hellgrun-172992 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- hollow-knit-hundemantel-363264 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- porzellanvase-mit-goldrand-long-standard-100692 · Haushalt & Wohnen → Home & Garden > Decor > Vases
+- push-up-bar-aus-nylon-tpr-edelstahl-101120 · Haushalt & Wohnen → Home & Garden > Household Supplies
+- transparentes-schmuckaufbewahrungs-set-245824 · Haushalt & Wohnen → Home & Garden > Household Supplies > Storage & Organization
+- lotusholz-handmodell-bewegliches-holzornament-905280 · Haushalt & Wohnen → Home & Garden > Household Supplies
+- sofaabdeckung-fur-dreisitzer-339328 · Haushalt & Wohnen → Home & Garden > Household Supplies
 

@@ -4514,3 +4514,4 @@ gid://shopify/Product/15448904565121	kein-video-beim-lieferanten
 gid://shopify/Product/15448904630657	kein-video-beim-lieferanten
 gid://shopify/Product/15448905023873	kein-video-beim-lieferanten
 gid://shopify/Product/15448905318785	kein-video-beim-lieferanten
+gid://shopify/Product/16818477597063	ok-lokal
