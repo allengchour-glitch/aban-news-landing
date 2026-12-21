@@ -5782,3 +5782,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Metricool · Vorlauf | 21.–28.12. gegen Historie verglichen. Vier TikTok-Originale und Tags geprüft. | Zwölf PUBLISHED, 98 PENDING aus bestehender Planung. Threads 21.–28.12. offen. Alle drei TikToks des 22.12. mit rueckhol-0907. Entscheid vor 08.05 Uhr. Keine eigene Ausspielung. |
 
 [LUXESTYLE_R514_20261221_BIO]
+
+### 21.39 Uhr Zürich · R515 · Manuelle Wächterprüfung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Automationen | Codex-Zeitplan, 17 GitHub-Zeitpläne und Fehlerprotokolle geprüft. 38 Selbsttests und 16 zusätzliche Fälle lokal getestet. | 14 zuletzt erfolgreich. Fortura-Anmeldung, Silber-Grenze und Printful-Drosselung fehlgeschlagen. Vier Startbelege seit Soll offen. «Alle grün» kann fehlende Läufe verdecken. |
+| TikTok | [UUIDs und Befunde für Claude dokumentiert](https://github.com/allengchour-glitch/aban-news-landing/blob/f9976c24ea02221e47103f16edadc09d1dab8890/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md). Drei bestehende Termine vom 22.12. lokal als Entwurf geprüft. | Alle drei mit rueckhol-0907 aktiv, erster um 08.05 Uhr. Alle drei im Test zur Löschung ausgewählt. Korrektur zu R514. Vor einer Umstellung auch Ersatz und Wiederfreigabe verhindern. Keine Termin- oder Publisheränderung. |
+| Kauf und Versand | Shopify und Metricool identifiziert, Shopify bis 21.26 Uhr geprüft. Versand und Mails mit den Warnregeln verglichen. | Kaufwache offen. #1059 ohne Versandbeleg. «Bestellt» nach 13 Tagen ohne Warnzusatz. Nächster Schritt ist die Prüfung auf Versandnachweis unabhängig von der Sendungsnummer. Keine Nachricht versandt. |
+
+[LUXESTYLE_R515_20261221_WAECHTER]
