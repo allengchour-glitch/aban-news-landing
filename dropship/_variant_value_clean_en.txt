@@ -27302,3 +27302,4 @@ gid://shopify/Product/16816087728519	Grösse	gid://shopify/ProductOptionValue/60
 gid://shopify/Product/16816087728519	Grösse	gid://shopify/ProductOptionValue/60239742239111	Large	Gross	2026-12-20T12:47Z
 gid://shopify/Product/16816417538439	Abmessung	gid://shopify/ProductOptionValue/60239737356679	Single	Einzeln	2026-12-20T12:47Z
 gid://shopify/Product/16816417538439	Abmessung	gid://shopify/ProductOptionValue/60239737389447	Double	Doppelt	2026-12-20T12:47Z
+gid://shopify/Product/16765480763783	Farbe	gid://shopify/ProductOptionValue/60247315448199	SET1	Set 1	2026-12-21T09:25Z
