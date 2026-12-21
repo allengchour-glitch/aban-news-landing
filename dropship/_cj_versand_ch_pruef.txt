@@ -24182,3 +24182,15 @@ business-quarz-uhr-manschettenknopfe-geschenks-614400	2505010209531615000	3	12.6
 skmei-herren-quarzuhr-30m-wasserdicht-610400	2504300948081611300	7	6.09	ok	landeseite
 geschenkset-quarzuhr-gurtel-portemonnaie-stift-614000	2504300527071614200	7	12.60	ok	landeseite
 sandalen-mit-metallkette-und-blockabsatz-617300	2605210734281617900	16	11.76	ok	landeseite
+480s-klebstoff-fur-autoreifen-und-mehr-7b67a6	1714548755220934656	3	9.42	ok	landeseite
+herren-quarzuhr-mit-wasserdichtem-armband-601900	2504290837051602400	7	5.62	ok	landeseite
+vielseitige-bow-tie-damenschuhe-613400	2605190903201614100	16	15.77	ok	landeseite
+alufelgen-reparatur-kit-92ae2b	8DA3490F-98DF-4F17-ACDF-BF7FBEB6E94A	3	7.65	ok	landeseite
+elegante-herrenuhr-mit-solar-quarzwerk-623400	2504280819271623900	7	6.64	ok	landeseite
+damen-outdoor-sandalen-im-romischen-stil-631400	2605190900091632000	16	11.61	ok	landeseite
+hartwachs-versiegelung-fur-langanhaltenden-sch-a042b5	52B3A448-9C6B-47A1-8132-7A4B607EF75D	3	10.91	ok	landeseite
+keilsandalen-mit-nietenriemen-und-peep-toe-639500	2605190238021630000	16	11.00	ok	landeseite
+12v-auto-poliermaschine-fur-glanz-und-kratzer-ec3991	603491C5-20BD-407D-8C3B-377EEB6A94B5	16	11.80	ok	landeseite
+gladiator-sandalen-mit-stilettoabsatz-631700	2605190225301632200	16	10.55	ok	landeseite
+auto-poliermaschine-108286	6E867E06-C34D-4A04-AB82-52385576D80B	16	11.31	ok	landeseite
+multifunktionale-sport-quarzuhr-fur-herren-619000	2504270950461619500	7	6.71	ok	landeseite
