@@ -295,3 +295,4 @@ CJPF297902201AZ	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdt
 CJLY292833102BY	2026-12-21	FREMDMARKE: UNITYWU.COM
 08FE9628-C711-4578-96B7-517832122424	2026-12-21	FREMDMARKE: La Milêe 莱玫, La Milêe
 2074728441811161090	2026-12-21	schnitt 3: UNGEEIGNET: nur 2.6 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+2074742512572813313	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: eingebranntes Logo/Einschub bei [12, 168, 76, 50]; eingebranntes Logo/Einschub bei [96, 214, 62, 90]; eingebranntes Logo/Einschub bei [6, 426, 82, 88]; Fremdtext: eingebranntes Logo/Einschub be
