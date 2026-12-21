@@ -1472,3 +1472,6 @@ slug:durchsichtiges-glas-honigglas-450-ml
 name:diamondpaintinguntersetzermithalter
 pid:15452706570625
 slug:diy-diamantpuzzle-coaster-mit-halterung
+name:diamondpaintinguntersetzer
+pid:15452706472321
+slug:diy-kaffeemuster-diamant-kunst-untersetzer

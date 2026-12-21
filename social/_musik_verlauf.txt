@@ -928,3 +928,4 @@
 2026-12-21T14:37:16.348Z	luxe-epic-warm.wav	28.8	kueche	cjreel-CJJT172452201AZ	stimme:nein	anteil		ab:A
 2026-12-21T15:04:24.075Z	luxe-adventure-uplift.wav	22.18	allgemein	cjreel-CJYD195572701AZ	stimme:nein	anteil		ab:A
 2026-12-21T15:07:28.934Z	luxe-epic-glamour.wav	16.44	beauty	cjreel-CJJJJTJT39046-White	stimme:nein	anteil		ab:B
+2026-12-21T15:12:43.097Z	luxe-epic-anime.wav	17.33	haustier	cjreel-CJNS1694360-Green-36to37	stimme:nein	anteil		ab:A
