@@ -135,7 +135,7 @@ window.Handbild=(()=>{
     const len=pattern.length;
     // Bei reinen Korpusgrooves mit Kick alle Saiten locker dämpfen.
     // Ein Akkord gilt auch auf dazwischenliegenden Holzschlägen weiter.
-    let arm=pattern.includes('K')&&!/[EAD0-6SX]/.test(pattern)?'M':'';
+    let arm=/[KSX]/.test(pattern)&&!/[EAD0-6]/.test(pattern)?'M':'';
     for(let r=(reps===Infinity?-1:0);r<(reps===Infinity?2:reps);r++){
       for(let i=0;i<len;i++){
         const c=pattern[i];
@@ -188,6 +188,17 @@ window.Handbild=(()=>{
     const u=Math.min(1,Math.min(since,until)/.16);
     const weg=.5*u*(1+u-u*u);
     return since<until?weg:1-weg;
+  }
+  // Nach dem Kontakt erst die Kuppe entlasten. Nur der kurze Rückweg
+  // wird abgefedert. Der Anlauf und der Zeitpunkt des Folgeanschlags
+  // bleiben auf der Audio-Uhr, auch nach einer ausgelassenen Anzeige.
+  function rueckfederung(hit){
+    const {before,after,since,until}=hit;
+    if(!/^[KTgN]$/.test(before)||after&&!/^[KTgN]$/.test(after))return hit;
+    const span=Math.min(before==='K'?.062:before==='g'?.036:.045,(since+until)*.28);
+    if(since>=span||span<=0)return hit;
+    const druck=since*(1-since/span)**2;
+    return {...hit,since:since-druck,until:until+druck};
   }
   const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
   const fenster=(t,a,b,r)=>ease((t-a)/r)*ease((b-t)/r);
@@ -280,8 +291,9 @@ window.Handbild=(()=>{
   // Bei einem gehaltenen Griff bleiben die Knochen relativ zur Gitarre
   // unverändert. Nur das Instrument und der Arm bewegen sich weiter.
   let fest,netz;
-  function greife(von,zu,t,abstand=0){
+  function greife(von,zu,t,abstand=0,locker=0){
     const ziel=von===zu||t>=1?zu:t<=0?von:null;
+    if(ziel==='M'&&locker)return Links.pose('M','M',1,0,locker);
     if(!ziel||abstand>0)return Links.pose(von,zu,t,abstand);
     if(ziel!==fest){netz=Links.pose(ziel,ziel,1);fest=ziel}
     return netz;
@@ -303,13 +315,15 @@ window.Handbild=(()=>{
       const ton=/^[ph]/.test(note.c);
       const hart=note.c==='K'||note.c==='S'||note.c==='N'||note.c==='X';
       const ziel=ton?1-.078*Number(note.c[1]):chord(note.c)?.82:note.c==='K'?-.84:hart?-.54:-.39;
-      const w=blick*(.55+.45*auftakt);
+      // Die Augen folgen dem nächsten Akzent, nicht jeder leisen Triole.
+      const w=blick*(.55+.45*auftakt)*(note.c==='g'?.25:1);
       lage+=w*ziel;
       gewicht+=w;
       const weg=ton&&vorher?.arm?Math.abs(Number(note.c[1])-(Number(vorher.arm[1])||0)):0;
       spannung=Math.max(spannung,blick*Math.min(1,weg/3));
       gruppe=Math.max(gruppe,ease((d+.51)/.39)*ease((halten-d)/.59));
-      anlauf=Math.max(anlauf,auftakt*ease((d+.48)/.31)*ease((.26-d)/.37));
+      const ballen=note.c==='K'?.72*ease((d+.34)/.24)*ease((.16-d)/.23):0;
+      anlauf=Math.max(anlauf,ballen,auftakt*ease((d+.48)/.31)*ease((.26-d)/.37));
       // Ein kurzer Vorimpuls vor dem Akzent, der Kopf erreicht den tiefsten
       // Punkt etwas nach dem Ton. Schnelle Nebennoten lösen kein Nicken aus.
       const schlag=note.t*speed, betont=Math.abs(schlag-Math.round(schlag))<.001;
@@ -397,26 +411,32 @@ window.Handbild=(()=>{
       // Auch in einem gemischten Takt denselben kurzen Weg zwischen
       // zwei Kuppenschlägen verwenden wie in der reinen Tap-Übung.
       const kuppen=k=>k==='T'||k==='g'||k==='N';
+      const hand=line&&!talking?rueckfederung(hit):hit;
       const paar=line&&kuppen(hit.before)&&kuppen(hit.after)?
-        {von:hit.before,zu:hit.after,u:tapPhase(hit.since,hit.until)}:einzeln&&detail.folge;
+        {von:hit.before,zu:hit.after,u:tapPhase(hand.since,hand.until)}:einzeln&&detail.folge;
       const bogen=paar&&paar.von==='g'&&paar.zu==='g'?.057:.112;
       const lupe=detail?.griff;
       const right=zeigen?Rechts.pose(zeigen.before,zeigen.after,zeigen.since,zeigen.until,1,coach):
         speech||ruhend?Rechts.pose(null,null,10,10,1,coach):
         lupe?.frei?einzelton(lupe,t):
         paar?.von?Rechts.pose(paar.von,paar.zu,bogen*paar.u,bogen*(1-paar.u),1,coach):
-        Rechts.pose(hit.before,hit.after,armweg(hit.since,hit.before),armweg(hit.until,hit.after),tapLoop?1:p.speed,coach);
+        Rechts.pose(hit.before,hit.after,armweg(hand.since,hit.before),armweg(hand.until,hit.after),tapLoop?1:p.speed,coach);
       const griff=lupe?.ziel||(hit.mix<.5?hit.from:hit.to);
       const umgreifen=coach?.blend<1&&ausgang.griff&&ausgang.griff!==griff;
       // Die angeschlagene Note kurz halten. Dann den Druck lösen und
       // die nächste Lage vorbereiten, ohne den Folgeton niederzudrücken.
       const loesen=lupe?.frei&&t>0&&!talking;
+      // Über die ganze Gruppe dämpfen. Nur der freie kleine Finger
+      // bewegt sich verzögert mit dem Impuls von Ballen oder Kuppen.
+      const federzeit=Math.min(.28,hit.since+hit.until);
+      const locker=line&&!talking&&!reduce.matches&&hit.before&&hit.since<federzeit?
+        (hit.before==='K'?.94:hit.before==='g'?.12:.44)*Math.sin(Math.PI*hit.since/federzeit)**2:0;
       const left=loesen?Links.pose(lupe.ziel,lupe.weiter||lupe.frei,
           ease((t-.105)/.43)*(lupe.weiter?.65:1)):
         lupe&&lupe.ziel!=='R'?
         Links.pose(lupe.von,lupe.ziel,(t+.34)/(detail.symbol==='X'?.24:.30)):
         umgreifen?greife(ausgang.griff,griff,coach.blend):
-        greife(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
+        greife(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0,locker);
       if(coach){ausgang.angles=coach.angles;ausgang.links=umgreifen&&coach.blend<.5?ausgang.griff:griff}
       const custom=talking&&window.Unterricht?.clip(voice);
       const curves=voice>=141?window.Drumminglippen:voice>=133?window.Snaplippen:voice>=81?window.Perclippen:window.Lippen;

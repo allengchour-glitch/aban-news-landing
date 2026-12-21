@@ -1,7 +1,7 @@
 /* Vier Lippenkanäle bei 50 Hz. Die Audiozeit bleibt auch nach Sprüngen massgebend. */
 (function () {
   'use strict';
-  const hz = 50, stride = 7; // Vier Mundformen, Betonung, Unterlippe und Zungenspitze
+  const hz = 50, stride = 10; // Mund, Betonung, Unterlippe, Zunge, Lidschlag, Blick und Brauen
   const neutral = () => ({ jaw:0, wide:0, round:0, closed:0 });
   let last = null, lastVoice, track = null;
 
@@ -15,6 +15,42 @@
     const src = new Float32Array((count+4)*4);
     for (let i=0; i<bytes.length; i++) src[8+i] = bytes.charCodeAt(i)/255;
     const out = new Float32Array(count*stride);
+    const active=i=>src[i]||src[i+1]||src[i+2]||src[i+3];
+    // Die deutsche Spur enthält zwischen Wörtern oft nur 40–100 ms Stille.
+    // Den Kiefer dort nicht zuklappen und den folgenden Vokal vorbereiten.
+    // B, P und M bleiben echte Verschlüsse.
+    let lastBlink=-55, beats=0;
+    for(let i=0;i<count;){
+      if(active(8+4*i)){i++;continue}
+      const from=i;
+      while(i<count&&!active(8+4*i))i++;
+      if(!from||i===count)continue;
+      const gap=i-from;
+      if(gap<=6){
+        const left=4*from+4,right=4*i+8;
+        for(let k=from;k<i;k++){
+          const t=(k-from+1)/(gap+1);
+          for(let c=0;c<3;c++){
+            const a=src[left+c]*Math.exp(-3.4*t*t);
+            const b=src[right+c]*Math.exp(-(c===2?2.3:3.4)*(1-t)**2);
+            src[k*4+8+c]=Math.max(a,b)*.74;
+          }
+        }
+      }else if(gap>=10&&from>=25&&i<count-9){
+        // Lidschluss nach dem letzten Laut. Der Blick kehrt etwas vor
+        // der nächsten Silbe zurück. Keine periodische Schleife je Satz.
+        const center=from+Math.min(6,Math.floor(gap*.35));
+        const blink=center-lastBlink>=112;
+        if(blink)lastBlink=center;
+        const side=beats++%2?-1:1;
+        for(let k=from-5;k<=Math.min(count-1,i+12);k++){
+          const j=k*stride,d=k-center;
+          if(blink)out[j+7]=Math.min(1,1.2*Math.exp(-(d*d)/(d>0?18:5)));
+          out[j+8]=side*Math.max(0,Math.min(1,(k-from+2)/4,(i-k)/5));
+          out[j+9]=Math.exp(-((k-i+1)**2)/47);
+        }
+      }
+    }
     function mix(i, prev2, prev, now, next, next2) {
       return prev2*src[i-8] + prev*src[i-4] + now*src[i] + next*src[i+4] + next2*src[i+8];
     }
@@ -54,7 +90,7 @@
     }
     // Nur die mitgelieferte Aufnahme hat diese zusätzlichen Lautzeiten.
     // Bei einem eigenen Sprachpaket kann derselbe Satz anders betont sein.
-    const original=window.Reisestimme?.[voice]||window.Daniel?.[voice]||window.Meisterstimme?.[voice]||window.Livestimme?.[voice];
+    const original=window.Danielkurs?.[voice]||window.Reisestimme?.[voice]||window.Daniel?.[voice]||window.Meisterstimme?.[voice]||window.Livestimme?.[voice];
     const marks=original?.lip===curve && window.Artikulation?.[voice];
     if(marks){
       for(let k=0;k<marks.length;k+=2){
@@ -68,7 +104,7 @@
         }
       }
     }
-    return out;
+    return {samples:out, hasBlink:lastBlink>=0};
   }
 
   // Monotone Hermite-Interpolation. Sie hält die Spitzen und schwingt nicht über.
@@ -83,17 +119,19 @@
       last = curve;lastVoice=voice;
     }
     const p = seconds*hz, frame = Math.floor(p), start = frame*stride;
-    if (!track || start+stride >= track.length) return neutral();
+    if (!track || start+stride >= track.samples.length) return neutral();
+    const values=track.samples;
     const t = p-frame, inv = 1-t;
     function sample(channel) {
-      const i = start+channel, a = track[i], b = track[i+stride], d = b-a;
+      const i = start+channel, a = values[i], b = values[i+stride], d = b-a;
       if (!d || !t) return a;
-      const left = i>=stride ? slope(a-track[i-stride],d) : 0;
-      const right = i+2*stride<track.length ? slope(d,track[i+2*stride]-b) : 0;
+      const left = i>=stride ? slope(a-values[i-stride],d) : 0;
+      const right = i+2*stride<values.length ? slope(d,values[i+2*stride]-b) : 0;
       return a + d*t*t*(3-2*t) + t*inv*(inv*left-t*right);
     }
     return {jaw:sample(0),wide:sample(1),round:sample(2),closed:sample(3),
-      accent:sample(4),fv:sample(5),tongue:sample(6)};
+      accent:sample(4),fv:sample(5),tongue:sample(6),
+      speechBlink:track.hasBlink?sample(7):null,speechLook:sample(8),speechLift:sample(9)};
   }
   window.Lehrerlippen = Object.freeze({pose});
 })();

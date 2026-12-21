@@ -199,7 +199,11 @@ function angles(before,after,since,until,speed){
     if(gap<=.18)return kurz;
   }
   const a=arc(prev+'+',elapsed*tempo,true), b=arc(next+'-',right*tempo,true);
-  const q=glide(a,b,u,prev,next,gap);
+  // Vom Ballen zum leisen Tap erst den Unterarm drehen. Das Handgelenk
+  // steht schon über dem Schlagbrett, wenn die Finger den Ton vorbereiten.
+  const wechsel=prev==='K'&&next==='g'?1:prev==='g'&&next==='K'?-1:0;
+  const phase=u+wechsel*.16*16*u*u*(1-u)*(1-u);
+  const q=glide(a,b,phase,prev,next,gap);
   if(!kurz)return q;
   // Bei längeren Pausen gleitend in die normale Ausholbewegung wechseln.
   const s=(gap-.18)/.14;
@@ -272,7 +276,51 @@ function nachlauf(q,prev,next,t,rest,speed){
     out[j+1]+=19*(kraft+folge*impuls(s/phase));
     out[j+2]+=8*(kraft+folge*impuls(s/(phase+.012)));
   }
-  return abrollen(out,prev,next,t,rest,speed);
+  return perkussion(abrollen(out,prev,next,t,rest,speed),prev,next,s,r);
+}
+// In der Gelenkpose arbeiten. Die Handwurzel führt den Ortswechsel,
+// die beiden Kuppen dürfen unabhängig abrollen, treffen aber gemeinsam.
+function perkussion(q,von,zu,seit,bis){
+  const tap=k=>k==='T'||k==='g'||k==='N';
+  if(!(tap(von)||von==='K')||!(tap(zu)||zu==='K'))return q;
+  if(seit<=0||bis<=0)return q;
+  const u=seit/(seit+bis), f=u*u*(3-2*u), hub=16*u*u*(1-u)*(1-u);
+  const a=data.clips[von+'+'][0][1],b=data.clips[zu+'-'][0][1];
+  const sanft=(von==='g'?1-f:0)+(zu==='g'?f:0);
+  const paar=tap(von)&&tap(zu);
+  if(paar){
+    // Die Lautstärke kommt aus dem Fallweg. Bei zwei Ghost Notes bleibt
+    // das Handgelenk fast stehen. Die Bewegung beginnt im Grundgelenk.
+    const ruhe=.36+.48*sanft;
+    for(let j=0;j<6;j++)q[j]+=(a[j]+(b[j]-a[j])*f-q[j])*ruhe;
+    for(let i=0;i<2;i++){
+      const j=6+i*3;
+      const vorlauf=(1-2*i)*(1-2*u);
+      const weg=hub*(1.76-.68*sanft)*(1+.54*vorlauf);
+      q[j]-=weg;
+      q[j+1]+=.51*weg;
+      q[j+2]+=.24*weg*(.52+u);
+    }
+  }else if(sanft){
+    // Erst in die Schwebe, dann aus wenigen Millimetern tippen.
+    const ziel=von==='g'?a:b;
+    const k=Math.min(1,(von==='g'?bis:seit)/.18);
+    const bremsen=.80*sanft*sanft*k*k*(3-2*k);
+    for(let j=0;j<12;j++)q[j]+=(ziel[j]-q[j])*bremsen;
+  }
+  // Ring- und Kleinfinger laufen nacheinander aus. Der Daumen führt
+  // beim Ballenschlag zur Seite und bleibt über den Basssaiten frei.
+  const los=hub*(1-.65*sanft);
+  for(let i=0;i<2;i++){
+    const j=12+3*i;
+    const nach=los*(1+(2*u-1)*(i?1.5:.66));
+    q[j]-=2.1*nach;
+    q[j+1]+=5.3*nach;
+    q[j+2]+=2.5*nach;
+  }
+  q[18]-=los*(paar?1.4:3.7);
+  q[20]+=los*(paar?.8:2.2);
+  return q;
 }
 function snapPhase(before,after,since,until,speed){
   const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));

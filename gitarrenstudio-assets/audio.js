@@ -55,6 +55,7 @@
       if (!Audio) throw new Error('Dieser Browser unterstützt keine Web-Audio-Wiedergabe.');
       ctx = new Audio({latencyHint: 'interactive'});
       farben.clear();
+      holz.clear();
       bus = ctx.createGain();
       // Linear bis 0,76. Gleichzeitige Treffer oberhalb davon weich begrenzen,
       // ohne die zusätzliche Verzögerung eines Kompressors.
@@ -158,7 +159,98 @@
     }
     return {buffer:await sample('n'+nr),rate:2**(bund/12),nr};
   }
+  // Eigene Korpersynthese. Ein kurzer Kontakt regt Luft, Decke und Boden an.
+  // Pro Anschlag wechseln Druckpunkt, Obertonanteil und Abklingzeit leicht.
+  // Alle Varianten liegen vor der ersten Zählzeit als fertige Puffer vor.
+  const holz = new Map();
+  const koerper = {
+    // Zielpegel der ersten 120 ms, Reibung, Moden von der Luft bis zum Steg
+    K:[.232,.15,[1,.71,.51,.39,.34,.24,.21,.19,.15,.12,.10,.08,.06,.05,.04]],
+    T:[.167,.33,[.20,.46,.69,.55,.45,.71,.58,.63,.39,.37,.31,.25,.21,.17,.13]],
+    g:[.078,.19,[.23,.45,.70,.60,.53,.69,.53,.52,.37,.26,.21,.15,.11,.08,.05]],
+    N:[.179,.57,[.16,.38,.54,.46,.57,.69,.55,.69,.49,.54,.48,.41,.38,.28,.22]]
+  };
+  function korpuston(key, take) {
+    const [ziel, reibung, staerke] = koerper[key];
+    const sr = ctx.sampleRate, n = Math.ceil(sr * .46);
+    const buffer = ctx.createBuffer(2,n,sr), dry = new Float32Array(n);
+    let seed = 128153 + 3721 * take + key.charCodeAt(0) * 3987;
+    function zufall() {
+      seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+      return seed / 2147483648 - 1;
+    }
+    // Reale Plattenresonanzen sind unharmonisch. Die Luft klingt länger
+    // nach als die hohen Moden. Gedämpfte Saiten schwingen schwach mit.
+    const weich = key === 'K', hell = key === 'N';
+    const dauer = (weich ? 1 : key === 'g' ? .70 : .82) * (1 + .057 * zufall());
+    function mode(hz, amplitude, tau) {
+      const omega = 2*Math.PI*hz/sr, loss = Math.exp(-1/(sr*tau));
+      const phase = zufall() * 2.55;
+      const coeff = 2 * loss * Math.cos(omega);
+      let y = amplitude * Math.sin(phase), last = amplitude * Math.sin(phase-omega)/loss;
+      const end = Math.min(n,Math.ceil(sr*tau*7));
+      for(let i=0;i<end;i++){
+        dry[i]+=y;
+        const next=coeff*y-loss*loss*last;
+        last=y; y=next;
+      }
+    }
+    [101,174,208,251,321,383,463,548,669,816,1042,1348,1752,2261,3006].forEach((hz,k)=>{
+      const tau = .067 / (1 + hz / 405) * dauer;
+      mode(hz*(1+.004*zufall()),staerke[k]*(1+.15*zufall()),tau);
+    });
+    [82.4,110,146.8,196,246.9,329.6].forEach(hz=>mode(hz,.039,.070*dauer));
+    // Der zweite Finger kommt bei der Snare wenige Millisekunden später.
+    // Bandbegrenzte, sehr kurze Reibung statt eines anhaltenden Rauschteppichs.
+    const cut = weich ? 1800 : hell ? 5500 : key==='g' ? 2850 : 4200;
+    const alpha = 1-Math.exp(-2*Math.PI*cut/sr), kontakt = weich ? .0036 : .0013;
+    const abstand = .006 + .0015*zufall();
+    let noise = 0, tief = 0, power = 0;
+    for(let i=0;i<n;i++){
+      const t=i/sr;
+      const attack=Math.min(1,t/kontakt);
+      if(t<.067){
+        noise+=alpha*(zufall()-noise);
+        tief+=(noise-tief)*alpha*.17;
+        let env = Math.exp(-t/(hell ? .009 : .005));
+        if(hell && t>abstand)env+=.76*Math.exp(-(t-abstand)/.006);
+        dry[i]+=reibung*(noise-tief)*env*3;
+      }
+      dry[i]*=attack*(2-attack)*Math.min(1,(n-i)/(sr*.038));
+      if(t<.12)power+=dry[i]*dry[i];
+    }
+    // Frühe, leise Reflexionen in einem kleinen Raum. Direktsignal mittig,
+    // auch beim Zusammenlegen auf einen einzigen Handylautsprecher.
+    const scale=ziel*Math.sqrt(.12*sr/Math.max(power,1e-8));
+    for(let ch=0;ch<2;ch++){
+      const out=buffer.getChannelData(ch);
+      const spiegel=[.0082,.0131,.0213,.031,.046,.069].map((s,k)=>[
+        Math.round(sr*(s+zufall()*.0017)),[.115,-.088,.062,.052,-.038,.025][k]]);
+      out.set(dry);
+      for(const [delay,gain] of spiegel){
+        let wand=0;
+        for(let i=delay;i<n;i++){
+          wand+=.30*(dry[i-delay]-wand);
+          out[i]+=gain*wand;
+        }
+      }
+      for(let i=0;i<n;i++){
+        const x=out[i]*scale;
+        // Kopffreiheit für den gleichzeitig spielenden Taktgeber.
+        out[i]=.94*Math.tanh(x/.94);
+      }
+    }
+    return buffer;
+  }
+  function holzbank(key){
+    if(!holz.has(key)){
+      const takes=Array.from({length:key==='g'?4:3},(_,i)=>korpuston(key,i));
+      holz.set(key,{takes,pos:0});
+    }
+    return holz.get(key);
+  }
   async function laden(key,bund=0,lupe=false){
+    if(koerper[key]&&ctx.createBuffer)return [{bank:holzbank(key),rate:1}];
     if(tab[key]&&(lupe||window.AKUSTIK)){
       return Promise.all(Array.from(tab[key].trimEnd(),(f,i)=>saite(i+1,Number(f))).reverse());
     }
@@ -171,7 +263,8 @@
     // Erst die Basssaite, zuletzt die hohe e. Nur der erste Ton dämpft
     // den vorherigen Griff, die übrigen Saiten schwingen gemeinsam weiter.
     const schritt=zeitlupe?.060:.015;
-    noten.forEach(({buffer,rate,nr},i)=>{
+    noten.forEach(({buffer,rate,nr,bank},i)=>{
+      if(bank)buffer=bank.takes[bank.pos++%bank.takes.length];
       const pegel=noten.length>1?[0,.34,.37,.40,.42,.44][nr]:nr?.82:1;
       play(key,buffer,at+i*schritt,pegel*staerke,{rate,damp:damp&&i===0,nr,staerke});
     });
@@ -340,7 +433,10 @@
       event.tick = null;
     } else if (!event.tick) {
       const key = slot === -4 || slot % t.steps === 0 ? 'accent' : 'click';
-      event.tick = play(key, t.bank[key], at, count ? 1.85 : t.practice ? 1.45 : 1);
+      // Platz für den Anschlag auf der Zahl lassen. Der Einzähler und
+      // der Klick zum alleinigen Mitspielen behalten ihren Pegel.
+      const gewicht = koerper[t.pattern[slot % t.pattern.length]] ? .57 : 1;
+      event.tick = play(key, t.bank[key], at, count ? 1.85 : t.practice ? 1.45 : gewicht);
     }
   }
 
@@ -357,6 +453,10 @@
   // erst an der jeweiligen Zeitgrenze. Kein Aufsummieren von Timerfehlern.
   function gewicht(key,slot,steps){
     const viertel=steps/4;
+    // Die Zahl trägt den Puls, auf „tri“ und „o“ bleibt Luft. Die
+    // Positionen der Finger und die Zeitpunkte der Schläge bleiben exakt.
+    if(key==='g')return steps===12 && slot%3===1 ? .90 : 1;
+    if(koerper[key])return slot%steps===0?1.04:slot%viertel===0?1:.88;
     if(SAITE[key])return slot%viertel===0?1.08:slot%(viertel/2)===0?.95:.84;
     return tab[key]?(slot%steps===0?1.04:slot%viertel===0?1:.92):1;
   }
