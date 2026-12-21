@@ -81,7 +81,7 @@ import overlay as ov  # noqa: E402  (nur Bausteine importieren: font, spaced, wr
 FF = shutil.which('ffmpeg') or 'ffmpeg'
 THREADS = str(os.environ.get('SCHNITT_THREADS', '2'))
 W, H, FPS = 1080, 1920, 30          # FPS = Rueckfall; der Plan waehlt 25 fuer 25/50-fps-Quellen (siehe plan: 'fps')
-VERSION = 11         # 17.12.2026: + halbtransparente Wasserzeichen (Medianbild) als Logo; v10 = teil_nutzbar — alte Caches neu analysieren
+VERSION = 13         # 20.12.2026 (spaet): + farbiges CJ-Wasserzeichen (cj_wasserzeichen, Medianbild je Farbkanal) als Logo; v12 20.12.2026: + Mischbild-Strecken (Ueberblendungen, die als «hart_schwach» durchgingen) aus «nutzbar»; v11 = halbtransparente Wasserzeichen (Medianbild) als Logo; v10 = teil_nutzbar — alte Caches neu analysieren
 # 17.12.2026 Teilrettung: kuerzeste saubere Teilstrecke einer Fremdtext-Einstellung (2 Stuecke a 0,6 s Mindeststueck passen hinein)
 TEIL_MIN_S = 1.2
 WZ_OCR_TIMEOUT = 60   # s je Ausschnitt-OCR (halbtransparente_ebene); bei Zeitueberschreitung zaehlt der Ausschnitt als nicht gelesen
@@ -420,6 +420,217 @@ def halbtransparente_ebene(G, ocr_boxen=None, kante=40, anteil=0.6, std_min=8.0,
     return out
 
 
+# 20.12.2026 (Werbestil Maximum, Betreiber «60 fps nur wo die Quelle echte >= 50 fps hat, nie hochrechnen»): Containerrate allein
+# beweist nichts — eine 30-fps-Aufnahme, auf 60 fps «hochgerechnet», traegt jedes Bild doppelt. Messung: Bilder in Originalrate
+# (klein, grau), Bild-zu-Bild-Differenz; unter den BEWEGTEN Paaren (max(d_k, d_k+1) > 1,0) zaehlt ein Paar als Doppelbild, wenn
+# min < 6 % von max. echte_fps = Containerrate * (1 - Anteil Doppelbilder an allen bewegten Differenzen).
+# 20.12.2026 (Pruefer-Befund «48 fps wird auf 60 hochgerechnet»): hoch NUR fuer Container 50 (+-1,5) oder >= 58 (59,94/60) UND
+# echte >= 49 fps. 48-fps-Kino (und jede andere Rate) geht nie hoch: Bestandspfad -> Quellrate (None), Motor -> bisherige Regel.
+HOCH_FPS_MIN = 49.0          # echte Bildrate ab der die Ausgabe hoch geht (nur 50 / 59.94 / 60)
+HOCH_FPS_ZIEL = {50: 50, 60: 60}   # 50 bleibt 50 (50 -> 60 verdoppelte jedes 5. Bild, Bildjury 23.09. an 25 -> 30), 60 bleibt 60
+HOCH_GEHALT = 0.85           # echte/Container darunter = hochgerechnete Quelle (Doppelbilder) -> zurueck auf die echte Rate
+
+
+def _hoch_container(fc):
+    """Container, deren Rate die Ausgabe 1:1 traegt: 50 (+-1,5) -> 50, 58..61 (59,94/60) -> 60; sonst None (nie hochrechnen)."""
+    if abs(fc - 50) < 1.5:
+        return HOCH_FPS_ZIEL[50]
+    if 58.0 <= fc <= 61.0:
+        return HOCH_FPS_ZIEL[60]
+    return None
+
+
+def echte_fps(quelle, i=None, sek=8.0):
+    """-> dict(container, echt, doppel_anteil, bewegte_paare). Misst `sek` Sekunden ab 25 % der Dauer in Originalrate."""
+    i = i or info(quelle)
+    fc = float(i.get('fps') or 0)
+    d = float(i.get('dauer') or 0)
+    if fc <= 0 or d <= 0:
+        return dict(container=fc, echt=fc, doppel_anteil=None, bewegte_paare=0)
+    st = max(0.0, min(d * 0.25, d - sek))
+    ow = 160 if i['w'] >= i['h'] else max(2, int(round(160 * i['w'] / max(1, i['h']) / 2)) * 2)
+    oh = max(2, int(round(ow * i['h'] / max(1, i['w']) / 2)) * 2)
+    # -fps_mode passthrough: jedes dekodierte Bild genau einmal (kein Auffuellen/Verwerfen durch den rawvideo-Muxer)
+    raw = _run([FF, '-v', 'error', '-ss', f'{st:.3f}', '-i', quelle, '-t', f'{min(sek, d):.3f}', '-an', '-sn', '-fps_mode', 'passthrough',
+                '-vf', f'scale={ow}:{oh}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], text=False).stdout
+    n = len(raw) // (ow * oh)
+    G = np.frombuffer(raw[:n * ow * oh], np.uint8).reshape(n, oh, ow).astype(np.float32)
+    if len(G) < 6:
+        return dict(container=fc, echt=fc, doppel_anteil=None, bewegte_paare=0)
+    dd = np.abs(np.diff(G, axis=0)).mean(axis=(1, 2))
+    bewegt = [(dd[k], dd[k + 1]) for k in range(len(dd) - 1) if max(dd[k], dd[k + 1]) > 1.0]
+    if len(bewegt) < 5:
+        return dict(container=fc, echt=fc, doppel_anteil=None, bewegte_paare=len(bewegt))   # Standbild: nicht entscheidbar
+    nulldiff = sum(1 for k in range(len(dd)) if dd[k] < 0.06 * max(dd[max(0, k - 1)], dd[min(len(dd) - 1, k + 1)], 1e-6)
+                   and max(dd[max(0, k - 1)], dd[min(len(dd) - 1, k + 1)]) > 1.0)
+    bew = sum(1 for k in range(len(dd)) if max(dd[max(0, k - 1)], dd[k], dd[min(len(dd) - 1, k + 1)]) > 1.0)
+    anteil = nulldiff / max(1, bew)
+    return dict(container=_r(fc, 3), echt=_r(fc * (1 - anteil), 2), doppel_anteil=_r(anteil, 3), bewegte_paare=len(bewegt))
+
+
+def _bildrate_sicher(quelle, i):
+    """Fuer analyse(): Messfehler -> {} (dann gilt die bisherige Regel, nie ein Abbruch wegen der Bildrate)."""
+    try:
+        return ziel_fps(quelle, i=i)
+    except Exception as e:  # noqa: BLE001
+        return dict(fps=None, hoch=False, grund=f'Bildrate nicht messbar ({type(e).__name__})')
+
+
+def ziel_fps(quelle, i=None, standard=None):
+    """Ausgabe-Bildrate: echte >= HOCH_FPS_MIN -> 60 (bzw. 50 fuer 50-fps-Quellen); sonst `standard` (Bestandspfad: None = wie
+    bisher, make_reel.sh bestimmt) bzw. die bisherige Motor-Regel (25 fuer 25-fps-Quellen, sonst 30).
+    -> dict(fps, hoch, container, echt, doppel_anteil, grund)."""
+    i = i or info(quelle)
+    m = echte_fps(quelle, i=i)
+    fc = float(m['container'] or 0)
+    echt = float(m['echt'] or 0)
+    zc = _hoch_container(fc)
+    if zc and echt >= HOCH_FPS_MIN and echt >= HOCH_GEHALT * fc:
+        return dict(fps=zc, hoch=True, grund=f'Quelle {fc:.2f} fps, echt {m["echt"]} fps -> {zc} fps', **m)
+    if fc >= 47.0 and echt < HOCH_GEHALT * fc:
+        # hochgerechnete Quelle: Ausgabe auf die ECHTE Rate zurueck (sonst traegt das Reel die Doppelbilder weiter)
+        z = 24 if abs(echt - 24) < 1.5 else (25 if abs(echt - 25) < 3 else 30)
+        return dict(fps=z, hoch=False, grund=f'Quelle {fc:.2f} fps, aber nur {m["echt"]} echte fps (Doppelbilder '
+                    f'{m["doppel_anteil"]}) -> {z} fps', **m)
+    if fc >= 47.0:
+        g = f'Quelle {fc:.2f} fps (echt {m["echt"]}) ist keine 50/60-fps-Quelle -> nicht hochgerechnet'
+    else:
+        g = f'Quelle {fc:.2f} fps < {HOCH_FPS_MIN:.0f}'
+    return dict(fps=standard, hoch=False, grund=g, **m)
+
+
+# 20.12.2026 (Werbestil Maximum, Pruefer-Befund Quelle 9 «Sofabezug», cj-reelquellen-2026-10-06-16-41-rq-a7bc5cbb…): das CJ-Wasserzeichen
+# «CJ Dropshipping.com – You sell, We source and ship for you!» ist BLAU/ORANGE auf hellem Bezug. Im Graubild hat es kaum Kontrast:
+# halbtransparente_ebene (Grau-Median + Kanten) fand 0 Boxen, die Einzelbild-OCR las in 25 Proben nur einmal «ship». GEMESSEN am
+# Farbgegensatz-Kanal blau = b - (r+g)/2: Einzelbild-OCR liest «Dropshipping.com» in 22/26 Bildern, das MEDIANBILD des Kanals ueber
+# alle Proben liest es glatt (der bewegte Bezug mittelt sich weg). Darum: Medianbild je Farbkanal (+ Grau) -> OCR -> CJ-Muster.
+CJ_WZ = re.compile(r'dr[o0a][pgq]{1,2}s?h[il1!|]{1,2}[pn]{1,2}[il1!|]{0,2}n?g|dropship|cj\s*-?\s*drop|cjdrop|sourc\w*\s+and\s+ship|'
+                   r'and\s+ship\s+for|ship\s+for\s+you|we\s+sourc|you\s+sel{1,2}\b|p+[il1!|]ng\.c[o0]m', re.I)
+# Kanaele: blau/orange = Farbgegensatz (CJ-Schrift blau, Logo orange), grau = Helligkeit, grau_hp = Hochpass (lokaler Kontrast:
+# GEMESSEN 20.12. Eismaschine cbd83c55…: blaue Schrift auf HELLBLAUEM Produkt — der blau-Kanal ist dort flach, erst das Graubild
+# mit psm 6 liest «Dropshippit … and ship for you!»).
+CJ_WZ_KANAELE = ('blau', 'grau', 'grau_hp', 'orange')
+
+
+def _farbkanal(rgb, art):
+    a = rgb.astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    if art == 'blau':
+        x = (b - (r + g) // 2) * 5
+    elif art == 'orange':
+        x = (r - b) * 3 - np.abs(r - g)
+    else:
+        x = (r * 3 + g * 6 + b) // 10
+        if art == 'grau_hp':
+            xf = x.astype(np.float32)
+            return _streck(xf - nd.gaussian_filter(xf, 8), skala=1)
+        return x.astype(np.uint8)
+    return np.clip(x, 0, 255).astype(np.uint8)
+
+
+def _ocr_seite(gray, psm=11):
+    """Ganzbild-OCR (eng, vergroessert) -> [(text, conf, x, y, w, h)] in Eingangs-Pixeln; None = OCR-Fehler."""
+    import pytesseract
+    st = OCR_STAT.setdefault('eng_wz', [0, 0]); st[0] += 1
+    big = Image.fromarray(gray).resize((gray.shape[1] * 2, gray.shape[0] * 2), Image.LANCZOS)
+    try:
+        d = pytesseract.image_to_data(big, lang='eng', config=f'--psm {psm}', output_type=pytesseract.Output.DICT,
+                                      timeout=WZ_OCR_TIMEOUT)
+    except Exception as e:  # noqa: BLE001
+        st[1] += 1
+        if len(OCR_FEHLER) < 5:
+            OCR_FEHLER.append(f'eng_wz: {type(e).__name__}: {str(e)[:160]}')
+        return None
+    out = []
+    for t, c, x, y, w, h in zip(d['text'], d['conf'], d['left'], d['top'], d['width'], d['height']):
+        t = (t or '').strip()
+        try:
+            c = float(c)
+        except Exception:
+            c = -1
+        if t and c >= 30:
+            out.append((t, c, x // 2, y // 2, max(1, w // 2), max(1, h // 2)))
+    return out
+
+
+def _cj_treffer(woerter):
+    """CJ-Wasserzeichen-Beweis in OCR-Woertern: CJ-Muster in der Wortfolge (auch ueber zwei Woerter: «You sell»)."""
+    if not woerter:
+        return []
+    txt = ' '.join(t for t, *_ in woerter)
+    if not CJ_WZ.search(txt):
+        return []
+    tr = []
+    for k, (t, c, x, y, w, h) in enumerate(woerter):
+        paar = t + (' ' + woerter[k + 1][0] if k + 1 < len(woerter) else '')
+        vor = woerter[k - 1][0] + ' ' + t if k > 0 else ''
+        mp = CJ_WZ.search(paar); mv = CJ_WZ.search(vor) if vor else None
+        # Wort zaehlt, wenn es selbst passt oder ein Treffer ueber die Wortgrenze in es hineinreicht («You sell»)
+        if CJ_WZ.search(t) or (mp and mp.start() < len(t) < mp.end()) or (mv and mv.start() < len(vor) - len(t) < mv.end()):
+            tr.append((t, c, x, y, w, h))
+    return tr
+
+
+def cj_wasserzeichen(quelle, i=None, proben=12, einzel_min=3):
+    """Farb-Wasserzeichen (CJ) im ganzen Video -> Liste dict(box=[x,y,w,h] in QUELL-Pixeln, woerter, grund, art) wie `logos`.
+    Schritt 1: Medianbild ueber `proben` gleichmaessig verteilte Bilder je Kanal (CJ_WZ_KANAELE) -> OCR (psm 11, 6) -> CJ-Muster.
+    Schritt 2 (nur ohne Median-Treffer): Einzelbild-OCR (blau, sonst grau); Treffer in >= `einzel_min` Bildern zaehlt ebenso
+    (Wasserzeichen nur in einem Teil des Videos, Median verliert es). Gegenprobe (GEMESSEN 20.12., siehe Bericht): saubere CJ-Quellen
+    ohne Treffer. Ein Treffer gilt wie ein eingebranntes Logo fuer das GANZE Video (vorsichtig: Teilstrecken nicht gerettet)."""
+    i = i or info(quelle)
+    d = float(i.get('dauer') or 0)
+    if d <= 0:
+        return []
+    n = max(6, min(proben, int(d)))
+    zeiten = [d * (k + 0.5) / n for k in range(n)]
+    F = []
+    for t in zeiten:
+        A = bilder(quelle, kurz=540, start=t, dauer=0.12, i=i)
+        if len(A):
+            F.append(A[0])
+    if len(F) < 4:
+        return []
+    sx = i['w'] / F[0].shape[1]
+    st0 = list(OCR_STAT.get('eng_wz', [0, 0]))
+    tr, kanal = [], None
+    for art in CJ_WZ_KANAELE:
+        med = np.median(np.stack([_farbkanal(f, art) for f in F]), axis=0).astype(np.uint8)
+        if art in ('blau', 'orange'):
+            med = 255 - med                       # dunkle Schrift auf hellem Grund liest tesseract besser
+        for psm in (11, 6):                       # 11 = verstreute Woerter, 6 = Block (liest die zweite Zeile «… ship for you!»)
+            tr = _cj_treffer(_ocr_seite(med, psm))
+            if tr:
+                kanal = f'Medianbild {art} psm {psm}'
+                break
+        if tr:
+            break
+    einzel = 0
+    if not tr:
+        alle = []
+        for f in F:
+            t_ = _cj_treffer(_ocr_seite(255 - _farbkanal(f, 'blau'))) or _cj_treffer(_ocr_seite(_farbkanal(f, 'grau')))
+            if t_:
+                einzel += 1; alle += t_
+        if einzel >= einzel_min:
+            tr, kanal = alle, f'blau-Kanal in {einzel}/{len(F)} Einzelbildern'
+    if not tr:
+        a_, f_ = OCR_STAT.get('eng_wz', [0, 0])
+        if a_ > st0[0] and f_ - st0[1] >= a_ - st0[0]:
+            # Regel 6: OCR-Ausfall ist kein «sauber» — jeder Aufruf gescheitert -> Fehler statt Freigabe
+            raise RuntimeError('OCR (CJ-Wasserzeichen) faellt bei jedem Aufruf aus: ' + '; '.join(OCR_FEHLER[:2]))
+        return []
+    x0 = min(b[2] for b in tr); y0 = min(b[3] for b in tr)
+    x1 = max(b[2] + b[4] for b in tr); y1 = max(b[3] + b[5] for b in tr)
+    hz = max(8, y1 - y0)
+    # Logo «CJ» steht links vor der Schrift, die Zeile «You sell …» darunter: Box grosszuegig erweitern (Entscheid «im scharfen
+    # Fenster?» soll lieber zu streng sein als ein Lieferanten-Leak durchlassen).
+    x0 = max(0, x0 - 3 * hz); x1 = min(F[0].shape[1], x1 + hz); y0 = max(0, y0 - hz); y1 = min(F[0].shape[0], y1 + 2 * hz)
+    box = [int(x0 * sx), int(y0 * sx), int((x1 - x0) * sx), int((y1 - y0) * sx)]
+    woerter = sorted({t for t, *_ in tr})[:8]
+    return [dict(box=box, flaeche=_r(box[2] * box[3] / (i['w'] * i['h']), 4), am_rand=False, ocr=True, art='cj_wasserzeichen',
+                 woerter=woerter, grund=f"CJ-Wasserzeichen ({kanal}: {', '.join(woerter[:3])})")]
+
+
 def _box_schnitt(a, b, rand=0):
     ax, ay, aw, ah = a; bx, by, bw, bh = b
     return not (ax + aw + rand <= bx or bx + bw + rand <= ax or ay + ah + rand <= by or by + bh + rand <= ay)
@@ -458,6 +669,35 @@ def _abziehen(iv, loecher):
                     neu.append([lb, b])
         out = neu
     return [[_r(a), _r(b)] for a, b in out if b - a > 1e-3]
+
+
+MISCH_SCHWELLE = 0.6     # Mischtest: 1 = Bild ist perfekte Mischung der Nachbarn (Ueberblendung); Gegenprobe Kamerafahrt 0,10, harter Schnitt <= 0,45
+MISCH_RAND = 0.08        # s um jede Mischbild-Strecke (Abtastraster 15 fps)
+
+
+def mischbilder(g, ds=(2, 3)):
+    """Doppelbild-Messgeraet (Werbestil §4 Punkt 8, 20.12.2026): je Bild 0..1, wie gut es sich als Mischung alpha*A + (1-alpha)*B
+    der Nachbarn A=i-d, B=i+d erklaeren laesst, wenn A und B deutlich verschieden sind (mittlere Differenz >= 10/255) und
+    0,15 < alpha < 0,85. 1 = Ueberblendung (Doppelbild). GEMESSEN 20.12.: Quelle «Sofabezug» (a7bc5cbb…) hat bei 13,47-13,93 s eine
+    Ueberblendung, die _schnitt_kandidaten als «hart_schwach» bei 13,52 s fuehrt (Rand 0,01 s) — das Stueck ab 13,53 s zeigte im
+    Reel bei 1,36-1,60 s ein Doppelbild. Gegenprobe synthetisch: xfade erkannt (0,85-0,92), harter Schnitt und Kamerafahrt < 0,6."""
+    n = len(g); s = np.zeros(n)
+    for i in range(n):
+        for d in ds:
+            if i - d < 0 or i + d >= n:
+                continue
+            A_, F_, B_ = g[i - d], g[i], g[i + d]
+            if float(np.abs(A_ - B_).mean()) < 10:
+                continue
+            x = (A_ - B_).ravel(); y = (F_ - B_).ravel()
+            al = float(np.dot(x, y) / max(1e-6, float(np.dot(x, x))))
+            if not 0.15 < al < 0.85:
+                continue
+            m = min(float(np.abs(F_ - A_).mean()), float(np.abs(F_ - B_).mean()))
+            if m < 5:
+                continue
+            s[i] = max(s[i], 1 - float(np.abs(F_ - (al * A_ + (1 - al) * B_)).mean()) / m)
+    return s
 
 
 def _laeufe(maske, dt, t0=0.0, min_s=0.0):
@@ -726,6 +966,10 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
                 X, Y, Wb, Hb = [int(v * sx2) for v in wz['box']]
                 logos.append(dict(box=[X, Y, Wb, Hb], flaeche=_r(Wb * Hb / (i['w'] * i['h']), 4), am_rand=False, ocr=True,
                                   art='halbtransparent', woerter=wz['woerter']))
+            # 20.12.2026: farbiges CJ-Wasserzeichen (blau/orange, im Graubild unsichtbar) — Medianbild je Farbkanal, s. cj_wasserzeichen()
+            for wz in cj_wasserzeichen(quelle, i=i):
+                if not any(_box_schnitt(tuple(wz['box']), tuple(lg['box'])) for lg in logos):
+                    logos.append(wz)
             T['wasserzeichen'] = _r(time.time() - t_wz, 2)
 
     # (h) Ton (Quellton wird nie verwendet — nur zur Doku)
@@ -756,6 +1000,12 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
     unscharf_iv = []
     for k in np.nonzero(unscharf4)[0]:
         unscharf_iv.append([max(0.0, k / 4 - 0.2), k / 4 + 0.2])
+    # 20.12.2026 (Werbestil §4 Punkt 8): Mischbilder (Ueberblendung zweier Einstellungen) nie ins Reel — auch nicht, wenn die Grenze als
+    # «hart_schwach» erkannt wurde (Rand dort nur 0,01 s). SCHNITT_MISCH=0 schaltet es ab (A/B-Messung).
+    misch_iv = []
+    if os.environ.get('SCHNITT_MISCH', '1') != '0':
+        for a_, b_ in _laeufe(mischbilder(g) >= MISCH_SCHWELLE, dt):
+            misch_iv.append([max(0.0, a_ - MISCH_RAND), b_ + MISCH_RAND])
     einst = []
     for k in range(len(zus) - 1):
         (a, ga), (b, gb) = zus[k], zus[k + 1]
@@ -802,7 +1052,9 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
             gruende.append(f"CJK-Zeichen ({', '.join(sorted(cjk)[:3])})")
         for lg in logos:
             gruende.append(f"halbtransparentes Wasserzeichen bei {lg['box']} ({', '.join(lg.get('woerter', [])[:3])})"
-                           if lg.get('art') == 'halbtransparent' else f"eingebranntes Logo/Einschub bei {lg['box']}")
+                           if lg.get('art') == 'halbtransparent' else
+                           f"CJ-Wasserzeichen bei {lg['box']} ({', '.join(lg.get('woerter', [])[:3])})"
+                           if lg.get('art') == 'cj_wasserzeichen' else f"eingebranntes Logo/Einschub bei {lg['box']}")
             bx.append(tuple(lg['box']))
         # Szenentext in fremder Schrift: die Kanten-Heuristik sieht Textzeilen, OCR liest kein Latein. GEMESSEN p2 (23.09.):
         # chinesische Spuelmittel-Etiketten in Einstellung 7/8 -> Heuristik 0.67/0.25, chi_sim (conf>=85, auch 2x) 0 Treffer;
@@ -910,7 +1162,7 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
         e['bewegung_x'] = [_r(v, 4) for v in _bins(Bx, 64)]; e['bewegung_y'] = [_r(v, 4) for v in _bins(By, 64)]
         # nutzbare Teilintervalle: Rand an den Grenzen weg, Schwarz/Eingefroren/Unschaerf (Wisch) heraus
         iv = [a + rand_a.get(ga, 0.08), b - rand_e.get(gb, 0.08)]
-        e['nutzbar'] = [] if iv[1] - iv[0] < 0.3 else _abziehen(iv, [tuple(x) for x in schwarz_iv + einfr_iv + unscharf_iv])
+        e['nutzbar'] = [] if iv[1] - iv[0] < 0.3 else _abziehen(iv, [tuple(x) for x in schwarz_iv + einfr_iv + unscharf_iv + misch_iv])
         e['nutzbar'] = [x for x in e['nutzbar'] if x[1] - x[0] >= 0.3]
         e['nutzbar_s'] = _r(sum(b_ - a_ for a_, b_ in e['nutzbar']), 2)
         e['schwarz'] = e['schwarz_anteil'] > 0.5
@@ -922,8 +1174,8 @@ def analyse(quelle, cache=True, cache_pfad=None, ocr_an=True):
         einst.append(e)
     T['gesamt'] = _r(time.time() - t00, 2)
     d = dict(version=VERSION, fingerabdruck=fa, quelle=os.path.abspath(quelle), dauer=_r(dur), w=i['w'], h=i['h'],
-             fps=_r(i['fps'], 3), format=fmt, verhaeltnis=_r(i['w'] / i['h'], 4), ton=ton,
-             schnitte_hart=[_r(x) for x in hart], uebergaenge_weich=weich, sprung_verdacht=[_r(x) for x in verdacht], schwarz=schwarz_iv, eingefroren=einfr_iv,
+             fps=_r(i['fps'], 3), bildrate=_bildrate_sicher(quelle, i), format=fmt, verhaeltnis=_r(i['w'] / i['h'], 4), ton=ton,
+             schnitte_hart=[_r(x) for x in hart], uebergaenge_weich=weich, mischbilder=[[_r(a_), _r(b_)] for a_, b_ in misch_iv], sprung_verdacht=[_r(x) for x in verdacht], schwarz=schwarz_iv, eingefroren=einfr_iv,
              leerlauf=leer_iv, logos=logos, logos_verworfen=logos_verworfen,
              ruhige_pixel=_r(ruhig_anteil, 3) if ruhig_anteil is not None else None, einstellungen=einst,
              abgeschnitten=abgeschnitten,
@@ -1324,8 +1576,15 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
     # ---- Bildrate: 25 fps fuer 25/50-fps-Quellen (alle 7 Proben-Quellen 25 fps). Bildjury 23.09.: 25 -> 30 fps
     #      verdoppelt jedes 5. Bild (p2: Quelle 0 % Doppelbilder, Reel 17 %). Raster-Rundung dann <= 20 ms (Fenster -100/+33).
     fps_q = float(A.get('fps') or 25.0)
-    fps = 25 if (abs(fps_q - 25) < 0.6 or abs(fps_q - 50) < 1.2) else FPS
-    L('fps', f'{fps} fps', f'Quelle {fps_q:.2f} fps' + (' -> keine eingefuegten Doppelbilder' if fps == 25 else ''))
+    br = A.get('bildrate') or {}
+    if br.get('hoch'):
+        # 20.12.2026 (Betreiber «60 fps nur wo die Quelle echte >= 50 fps hat»): echte 50/60 fps bleiben hoch (ziel_fps)
+        fps = int(br['fps'])
+        L('fps', f'{fps} fps', br.get('grund', '') + ' (echte Bildrate, nie hochgerechnet)')
+    else:
+        fps = 25 if (abs(fps_q - 25) < 0.6 or abs(fps_q - 50) < 1.2) else FPS
+        L('fps', f'{fps} fps', f'Quelle {fps_q:.2f} fps' + (' -> keine eingefuegten Doppelbilder' if fps == 25 else '')
+          + (f" · {br['grund']}" if br.get('grund') else ''))
 
     # ---- Dauer: organisch 9-12 s (Handwerk: Laenge ist nicht der Hebel), auf ganze Takte, nie laenger als die Musik
     frei_musik = mdauer - R['einstieg'] - 0.05
@@ -2316,11 +2575,20 @@ def render(P_, out, text=None, arbeitsordner=None, crf=23, preset='medium'):
         fc.append(''.join(f'[s{k}]' for k in range(len(st))) + f'concat=n={len(st)}:v=1:a=0,fps={fps}[v0]')
         last = 'v0'
         nb_ = int(round(0.4 * fps))
-        if P_['loop'].get('art') == 'ueberblendung' and N > fps:
+        if P_['loop'].get('art') == 'ueberblendung' and N > fps and os.environ.get('SCHNITT_LOOP_BLENDE', 'hart') == 'xfade':
             # 16.12.2026: Blende endet 2 Bilder VOR dem Schluss (vorher genau am Schluss: letztes Bild nur ~90 % Kopfbild → Naht-Rest,
             # GEMESSEN 6,67 → 5,02 statt ≈ 0). Die letzten 2 Bilder sind damit exakt das erste Bild (nahtloser Loop).
             fc.append(f"[v0]split[va][vb];[vb]trim=end_frame=1,loop=loop={nb_ + 1}:size=1:start=0,setpts=N/{fps}/TB,fps={fps}[kopfbild];"
                       f"[va][kopfbild]xfade=transition=fade:duration=0.4:offset={(N - nb_ - 2) / fps:.4f},fps={fps},"
+                      f"trim=end_frame={N}[vl]")
+            last = 'vl'
+        elif P_['loop'].get('art') == 'ueberblendung' and N > fps:
+            # 20.12.2026 (Werbestil §4 Punkt 8, GEMESSEN): die 0,4-s-Blende zeigte ein Doppelbild (Mischtest 0,91 in 7,40-7,68 s, Quelle
+            # «Sofabezug»; Messgeraet schnitt.mischbilder). Jetzt HARTER Schnitt aufs Kopfbild: die letzten 2 Bilder sind das erste Bild
+            # (gleiche Naht-Eigenschaft wie oben, Naht-MAD ≈ 0), davor laeuft das letzte Stueck ohne Mischung. SCHNITT_LOOP_BLENDE=xfade = alt.
+            kb = 2
+            fc.append(f"[v0]split[va][vb];[vb]trim=end_frame=1,loop=loop={kb - 1}:size=1:start=0,setpts=N/{fps}/TB,fps={fps}[kopfbild];"
+                      f"[va]trim=end_frame={N - kb},setpts=PTS-STARTPTS[vk];[vk][kopfbild]concat=n=2:v=1:a=0,fps={fps},"
                       f"trim=end_frame={N}[vl]")
             last = 'vl'
         if ebenen:

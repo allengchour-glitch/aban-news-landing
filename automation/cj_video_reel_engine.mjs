@@ -80,6 +80,9 @@ const STIMMUNG = {
   kueche:   ['luxe-anime-opening.wav', 'luxe-house2.wav', 'luxe-house1.wav', 'luxe-lounge-sax.wav', 'luxe-hype2.wav'],
   haustier: ['luxe-epic-anime.wav', 'luxe-celtic-epic.wav', 'luxe-anime-opening.wav', 'luxe-hype2.wav', 'luxe-house2.wav', 'luxe-cinematic-house.wav', 'luxe-house1.wav'],
   kinder:   ['luxe-epic-anime.wav', 'luxe-celtic-epic.wav', 'luxe-anime-opening.wav', 'luxe-hype2.wav', 'luxe-house2.wav', 'luxe-orchestra.wav', 'luxe-cinematic-house.wav'],
+  // 20.12.2026 (Werbestil R6/§4 Punkt 12): «allgemein» bekam bisher ALLE eigenen Stücke (auch Trailer/Sport/Hybrid unter
+  // Rückspiegel-Halter und Gartenschere) — jetzt eigener leichter Pool aus _stimmung.json («Alltag leicht»).
+  allgemein: [],
 };
 // 28.09.2026 Betreiber: «musik jetzt nur epischer guter sound instrumental orchester odr so» → JEDE Warengruppe nur noch
 // epische Orchester-Stücke. Blind bewertet (Gemini, Orchester/episch/Klang echt 0–10): adventure-uplift 10/10/10,
@@ -118,11 +121,20 @@ for (const k of Object.keys(STIMMUNG)) STIMMUNG[k] = STIMMUNG[k].filter(m => !GE
 for (let i = MUSIC.length - 1; i >= 0; i--) if (GESPERRT.has(MUSIC[i])) MUSIC.splice(i, 1);
 const ALLE_EIGENEN = [...new Set(Object.values(STIMMUNG).flat())].filter(m => !(STIMM_JSON && STIMM_JSON.winter && !WINTERZEIT && m === STIMM_JSON.winter.datei));
 const VERLAUF = 'social/_musik_verlauf.txt';
-function musikWahl(th, pid) {
+// 20.12.2026 (Werbestil §4 Punkt 12: «Schmuck/Uhren elegant, kein Trailer unter Haushalt»): Musik-Stimmung nach der WARE, nicht nur
+// nach dem groben Titel-Raster — thema() legt «Sportuhr» wegen «sport» in fitness (Pool sport/hybrid/trailer). Uhren (nicht Smartwatch/
+// Tracker, nicht Uhren-Zubehör) bekommen den Schmuck-Pool (elegant/glamour). thema() selbst bleibt (Gleichlauf mit bild_reel_auswahl.py).
+const UHR_MUSIK = /(armband|damen|herren|sport|quarz|digital|automatik|taschen)?uhr\b|uhren?(?=\s|$)/i;
+const UHR_MUSIK_AUS = /uhren?(box|armband|ständer|kissen|beweger)|wecker|wanduhr|tischuhr|küchenuhr|standuhr|smart|bluetooth|headset|fitness[-\s]?tracker|kinder/i;
+function musikThema(th, title = '') {
+  if (UHR_MUSIK.test(title) && !UHR_MUSIK_AUS.test(title)) return 'schmuck';
+  return th;
+}
+function musikWahl(th, pid, title = '') {
   // 18.10.2026 (Betreiber «immer das gleiche ist nervend»): Regel v3 in lib/musik_wahl.mjs — kein Stück zweimal hintereinander,
   // am längsten nicht benutztes Stück des Warengruppen-Pools (zeitbasiert), und das am längsten nicht benutzte FENSTER des Stücks
   // (automation/music/_fenster.json, ≥ 9 s Abstand; vorher 3 Einstiege, die sich bis 75 % überlappten).
-  const pool = (STIMMUNG[th] || ALLE_EIGENEN).filter(m => fs.existsSync('automation/music/' + m));
+  const pool = (STIMMUNG[musikThema(th, title)] || ALLE_EIGENEN).filter(m => fs.existsSync('automation/music/' + m));
   return musikWahlV3(pool.length ? pool : MUSIC, pid, { verlaufPfad: VERLAUF });
 }
 // Verlauf-Zeile: Zeit · Musik · Einstieg · Thema · Reel-ID · stimme:ja|nein · Stimme (bei ja) bzw. Grund (anteil|fehler) · (leer) · ab:A|B
@@ -249,18 +261,127 @@ function thema(t) {
   if (/kleid|rock\b|bluse|hose|jacke|mantel|hoodie|shirt|hemd|pullover|cardigan|strick|sneaker|(?<!hand)schuh|(?:leder|winter|strick|kaschmir|touchscreen|fleece|plüsch|damen|ski|thermo)[-\s]?handschuh|stiefel|sandal|ballerina|tasche|rucksack|gürtel|schal|cap\b|mütze/.test(s)) return 'mode';
   return 'allgemein';
 }
+// 20.12.2026 (Werbestil §1 R2/R3 + §4 Punkt 10, dropship/WERBESTIL-1912.md): Themen-Rückfall ohne erfundene Zahlen, Trend- oder
+// Wirkversprechen. VORHER standen hier «10 Minuten, jeden Tag» (lief auf einer Sportuhr), «Frühstück in 2 Minuten», «Dein 2-Minuten-
+// Ritual», «Outfit fertig in 10 Sekunden» (Zahlen ohne Beleg), «Das trägt jetzt jeder», «Das Gadget, das alle wollen», «Das Teil, nach
+// dem alle fragen», «Salon-Feeling zuhause» (Trend-/Wirkbehauptungen) und «Warum hat das niemand früher gebaut?» (36 Zeichen).
+// hookFuer() lässt jede Zeile vorher durch hookPruefen() (Länge, Zahl, Versprechen, Warengruppe). GEMESSEN 20.12.: alte Liste an typischen
+// Titeln 10/30 rot (Zahl/Versprechen/Tierart), neue 1/30 (die Katzen-Zeile an einem Hundetitel — wird zur Laufzeit herausgefiltert);
+// Gegenprobe 16/16 (10 bekannt schlechte Hooks rot, 6 gute grün); 859 Queue-Titel: 0 rote Hooks, 853 ≤ 24 Zeichen, alle ≤ 40.
 const HOOKS = {
-  haustier: ['Dein Hund wird es lieben', 'Für die Katze, die alles darf', 'Endlich Ruhe beim Gassi?'],
-  fitness: ['Training ohne Studio', 'Kleines Teil, grosse Wirkung', '10 Minuten, jeden Tag'],
-  kueche: ['Küche, aber einfacher', 'Das fehlt in jeder Küche', 'Frühstück in 2 Minuten'],
-  kinder: ['Für kleine Entdecker', 'Ruhe im Kinderzimmer?', 'Lernen, das Spass macht'],
-  home: ['Dein Zuhause, gemütlicher', 'Das eine Teil fürs Wohnzimmer', 'Licht an, Stimmung an'],
-  gadget: ['Kennst du das schon?', 'Das Gadget, das alle wollen', 'Warum hat das niemand früher gebaut?'],
-  beauty: ['Dein 2-Minuten-Ritual', 'Salon-Feeling zuhause', 'Kleines Upgrade, grosser Glow'],
-  schmuck: ['Das Teil, nach dem alle fragen', 'Schmuck, der bleibt', 'Alltag, aber glänzender'],
-  mode: ['Dein neues Lieblingsteil?', 'Outfit fertig in 10 Sekunden', 'Das trägt jetzt jeder'],
-  allgemein: ['Neu bei LuxeStyle', 'Genau das hat gefehlt', 'Wusstest du das schon?'],
+  haustier: ['Was sagt dein Hund dazu?', 'Was sagt die Katze dazu?', 'Endlich Ruhe beim Gassi?'],
+  fitness: ['Training ohne Studio?', 'Bewegung im Alltag?', 'Heute schon bewegt?'],
+  kueche: ['Küche, aber einfacher', 'Fehlt das in der Küche?', 'Kochst du gern?'],
+  kinder: ['Für kleine Entdecker', 'Was spielen wir heute?', 'Ruhe im Kinderzimmer?'],
+  home: ['Dein Zuhause, gemütlicher', 'Licht an, Stimmung an', 'Feierabend auf dem Sofa?'],
+  gadget: ['Kennst du das schon?', 'Schon gesehen?', 'Wusstest du das schon?'],
+  beauty: ['Dein Abendritual?', 'Kurze Pause für dich?', 'Zeit für dich?'],
+  schmuck: ['Dein Look fürs Apéro', 'Alltag, aber glänzender', 'Das Detail zum Look'],
+  mode: ['Dein neues Lieblingsteil?', 'Dein Look fürs Apéro', 'Bereit für kalte Tage?'],
+  allgemein: ['Schon gesehen?', 'Genau das hat gefehlt', 'Wusstest du das schon?'],
 };
+// Hook-Familien (Werbestil R3): «Frage mit Szene» / «Problem benennen» je Anwendung — nur, wenn der TITEL die Anwendung belegt (strenge
+// Muster wie NUTZEN_STRENG). «Ergebnis zuerst» und «Zahl» bleiben AUS (brauchen Vorher/Nachher-Bild bzw. drei gezeigte Produkte, das
+// sieht der Motor nicht). «Anlass» nur über den LIVE-Preis («Geschenk unter CHF 30» stimmt immer, wenn der Preis darunter liegt).
+// Zeile: [Titel-Muster, Ausschluss-Muster oder null, [Hooks — der erste ≤ 24 Zeichen wird bevorzugt]]
+const SZENEN = [
+  [/kabel(halter|clip|organi[sz]er|management|box|kanal|binder|schlauch|wickler|aufbewahrung)|kabelsalat/i, null, ['Kabelsalat auf dem Pult?', 'Wohin mit den Kabeln?']],
+  [/(handy|smartphone|telefon)[-\s]?(halter|halterung|ständer)/i, /fahrrad|velo|bike|tisch|bett|selfie|stativ/i, ['Wohin mit dem Handy?', 'Wohin mit dem Handy im Auto?']],
+  [/(hunde|leine|gassi).*(leine|geschirr|halsband)|hundeleine|führleine|hundegeschirr/i, /katze/i, ['Endlich Ruhe beim Gassi?']],
+  [/hundespielzeug|kauspielzeug|(spielzeug|ball|kauknochen).*(hund|welpe)/i, /katze/i, ['Langeweile beim Hund?', 'Was sagt dein Hund dazu?']],
+  [/katzenspielzeug|kratzbaum|kratzbrett|(spielzeug|angel).*(katze|kitten)/i, /hund/i, ['Langeweile bei Katzen?', 'Was sagt die Katze dazu?']],
+  [/abtropf|salatschleuder|seiher|\bsieb\b/i, /flasche|becher|kanne|tee|kaffee|thermos/i, ['Nasses Gemüse überall?', 'Wohin zum Abtropfen?']],
+  [/gewürz.*(regal|organi|halter|ständer|box)|küchen[-\s]?(organi|regal|aufbewahrung)/i, null, ['Chaos in der Küche?', 'Mehr Platz in der Küche?']],
+  [/(organi[sz]er|aufbewahrung|ablage|sortierbox|schubladeneinsatz).*(bad|kosmetik|make-?up|schmink)|(kosmetik|make-?up|schmink).*(organi|aufbewahrung|box|ständer)/i, null, ['Chaos im Badezimmer?']],
+  [/(schreibtisch|büro|desk).*(organi|ablage|halter|ständer|aufbewahrung)|(organi[sz]er|ablage|stifte?halter).*(schreibtisch|büro|desk)/i, null, ['Chaos auf dem Pult?']],
+  [/(kleider|schuh|schrank|hänge).*(organi|aufbewahrung|regal|box|ständer)|kleiderbügel/i, null, ['Chaos im Schrank?']],
+  [/(auto|kfz|kofferraum|rücksitz).*(organi|aufbewahrung|tasche|box|ablage)/i, null, ['Ordnung im Auto?', 'Chaos im Kofferraum?']],
+  [/\bregal\b|organi[sz]er|aufbewahrungsbox|sortierbox/i, /auto|kfz|reise|outdoor|camping|spielzeug|bausteine|kugelbahn|puzzle/i, ['Wohin mit dem Kleinkram?']],
+  [/(lampe|leuchte|licht).*(dimmbar|dimmer|stufen|warmweiss|warmweiß)|(dimmbar|dimmer).*(lampe|leuchte|licht)/i, /taschenlampe|stirnlampe|fahrrad|velo|spiegel|make-?up|luftbefeuchter|diffuser|ventilator/i, ['Zu grelles Licht am Abend?', 'Licht an, Stimmung an']],
+  [/tischlampe|stehlampe|nachttischlampe|lichterkette|stimmungslicht|nachtlicht/i, /taschenlampe|stirnlampe|spiegel|make-?up|luftbefeuchter|diffuser|ventilator/i, ['Licht an, Stimmung an']],
+  [/(armband|damen|herren|sport|quarz|digital|automatik|taschen)?uhr\b|uhren?(?=\s|$)/i, /uhren?(box|armband|ständer|kissen|beweger)|wecker|wanduhr|tischuhr|küchenuhr|standuhr|smart|bluetooth|headset|fitness[-\s]?tracker|kinder/i, ['Dein Look fürs Apéro']],
+  [/(hals)?kette|ohrring|ohrstecker|ohrhänger|armreif|armband|\bring\b|anhänger|brosche/i, /schlüssel|hund|katze|uhr|schmuckkästchen|schmuckbox|smart|fitness|tracker|bluetooth|kabel|ladekabel|handy|kinder/i, ['Dein Look fürs Apéro', 'Das Detail zum Look']],
+  [/kleid|bluse|\brock\b|jumpsuit|blazer/i, /kinder|baby|puppe|kostüm/i, ['Dein Look fürs Apéro', 'Dein neues Lieblingsteil?']],
+  [/(?<!hand)schuh|stiefel|sneaker|sandale|ballerina/i, /kinder|baby|schuhregal|schuhschrank|schuhanzieher/i, ['Dein neues Lieblingsteil?']],
+  [/(winter|ski|thermo|touchscreen|leder|strick|fleece|wärme)[-\s]?handschuh|handwärmer/i, null, ['Kalte Hände am Morgen?']],
+  [/mütze|stirnband|ohrenschützer|ohrwärmer/i, /baby|kinder|hund|katze|haustier/i, ['Kalte Ohren draussen?']],
+  [/\bschal\b|loop[-\s]?schal|halswärmer|schlauchschal/i, null, ['Kalter Wind am Hals?']],
+  [/jacke|mantel|parka|daunen|winterpullover|strickpullover|fleece/i, /kinder|baby|hund|katze/i, ['Bereit für kalte Tage?']],
+  [/reisetasche|\bkoffer\b|reisekoffer|kulturbeutel|reise[-\s]?(organi|tasche|set)/i, /design|drohne|spielzeug|kinder/i, ['Was kommt mit auf Reisen?', 'Bereit für die Reise?']],
+  [/rucksack|wanderrucksack|daypack/i, /kinder|baby/i, ['Bereit für den Ausflug?']],
+  [/garten(schere|werkzeug|gerät|handschuh|schlauch)|astschere|heckenschere|rosenschere|pflanz(kübel|topf)|gießkanne|giesskanne/i, null, ['Bereit für den Garten?']],
+  [/yoga|hantel|widerstandsband|fitnessband|springseil|faszienrolle|trainingsmatte/i, null, ['Training ohne Studio?', 'Heute schon bewegt?']],
+  [/gua[-\s]?sha|gesichtsroller|massageroller|jade[-\s]?roller|gesichtsmassage/i, null, ['Dein Abendritual?']],
+  [/fusselrasierer|fusselentferner|fusselbürste/i, null, ['Fusseln auf dem Pulli?']],
+  [/staubwedel|reinigungsbürste|fugenbürste|putzbürste|staubsauger/i, /auto|kfz/i, ['Staub in jeder Ecke?']],
+  [/kuscheldecke|wohndecke|sofadecke|kissenbezug|zierkissen/i, null, ['Feierabend auf dem Sofa?']],
+  [/spielzeug|puzzle|bausteine|lernspiel/i, /hund|katze|haustier|erwachsene|sex/i, ['Was spielen wir heute?', 'Für kleine Entdecker']],
+  [/topfregal|deckel(halter|ständer|regal)|pfannen(regal|halter|ständer|organi)|topf(halter|organi)/i, null, ['Chaos im Küchenschrank?']],
+  [/(koch|grill|brat|fleisch|küchen)[-\s]?thermometer|bratenthermometer/i, null, ['Fleisch auf den Punkt?']],
+  [/(elektro|elektrischer|tisch|kontakt|innen)[-\s]?grill|grillplatte/i, /kohle|gas|holz|camping/i, ['Grillen auch im Winter?']],
+  [/fischschupp|fisch(entschupper|schuppen)/i, null, ['Fisch selbst zubereiten?']],
+  [/knoblauch|gemüseschäler|sparschäler|reibe\b|gemüsehobel|zerkleinerer|kräuterschere/i, null, ['Kochst du gern?']],
+  [/sofabezug|sofaüberwurf|sofaschoner|couchbezug|sesselbezug/i, null, ['Feierabend auf dem Sofa?']],
+  [/smartwatch|fitness[-\s]?tracker|fitnessuhr|aktivitätstracker/i, null, ['Alles am Handgelenk?']],
+];
+// «Anlass» (R3): nur mit dem Live-Preis. Warengruppen, bei denen «Geschenk» naheliegt (nicht Küchen-/Haushaltsware).
+const ANLASS_THEMEN = new Set(['schmuck', 'beauty', 'mode', 'gadget', 'kinder', 'home']);
+function anlassHook(th, title, preis) {
+  const p = Number(preis);
+  if (!ANLASS_THEMEN.has(th) || !(p > 0)) return '';
+  if (RAUM_FREMD.test(title) && th === 'home') return '';
+  const grenze = [20, 30, 50, 100].find(g => p < g - 0.005);
+  return grenze ? `Geschenk unter CHF ${grenze}` : '';
+}
+// Prüfung jedes Hooks (Werbestil R2/R3 + Grenzen §3): ≤ 40 Zeichen hart (Ziel 24), keine Zahl, die nicht im Titel steht (Ausnahme:
+// der Anlass-Preis), keine Trend-/Verknappungs-/Wirkversprechen, keine Heilwörter, und Wörter einer Warengruppe nur, wenn der Titel sie
+// belegt («10 Minuten, jeden Tag» auf einer Uhr, «Endlich Ruhe beim Gassi?» auf einem Katzennapf → abgelehnt).
+const VERSPRECHEN = /\b(jeder|alle(?!\s+(tage?|jahreszeiten))|niemand|immer|nie wieder|nur heute|heute nur|sofort|garantiert|beste[rsnm]?|bestseller|viral|trend\w*|ausverkauft|limitiert|letzte chance|gratis|rabatt|sale|günstigste[rsnm]?|perfekt\w*)\b|%/i;
+const HOOK_PASST = [
+  [/gassi/i, t => /hund|welpe/i.test(t) && /leine|geschirr|halsband|gassi/i.test(t)],
+  [/\bhund/i, t => /hund|welpe/i.test(t)],
+  [/katze/i, t => /katze|kater|kitten/i.test(t)],
+  [/küche|kochst|gemüse|abtropf|frühstück/i, t => /küche|kueche|koch|back|abtropf|sieb|seiher|gemüse|obst|salat|gewürz|kaffee|\btee\b|mixer|pfanne|topf|schneidebrett|geschirr|besteck|knoblauch|schäler|reibe|hobel|zerkleinerer|kräuter|grill|thermometer/i.test(t)],
+  [/training|studio|bewegung|bewegt/i, t => /yoga|hantel|training|fitness|widerstand|faszien|matte|springseil|trainer|gymnastik/i.test(t)],
+  [/abendritual|pause für dich|zeit für dich|glow|salon/i, t => /gua|roller|massage|gesicht|pflege|serum|creme|beauty|make-?up|bürste|maske|bad|wellness|kerze|duft|aroma/i.test(t)],
+  [/look|apéro|lieblingsteil|glänzender|detail/i, t => /uhr|kette|ohrring|ohrstecker|ohrhänger|armreif|armband|\bring\b|anhänger|brosche|schmuck|kleid|bluse|rock|jacke|mantel|hose|pullover|shirt|hemd|schuh|stiefel|sneaker|sandale|tasche|gürtel|schal|mütze|cap|hut|sonnenbrille|blazer|jumpsuit|strick|cardigan|hoodie/i.test(t)],
+  [/garten/i, t => /garten|pflanz|rasen|hecke|baum|rosen|astschere|gieß|giess|beet/i.test(t)],
+  [/kabel/i, t => /kabel/i.test(t)],
+  [/\bauto\b|kofferraum/i, t => /auto|kfz|fahrzeug|lüftung|kofferraum|armaturen|rücksitz|windschutz/i.test(t)],
+  [/licht|stimmung/i, t => /lampe|leuchte|licht|\bled\b|kerze/i.test(t)],
+  [/hände/i, t => /handschuh|handwärmer|stulpen/i.test(t)],
+  [/ohren/i, t => /mütze|stirnband|ohrenschützer|ohrwärmer/i.test(t)],
+  [/hals\?/i, t => /schal|loop|halswärmer|rollkragen/i.test(t)],
+  [/kalte tage/i, t => /jacke|mantel|parka|daunen|pullover|winter|thermo|fleece|strick|cardigan|hoodie/i.test(t)],
+  [/reise|ausflug|unterwegs/i, t => /rucksack|tasche|reise|koffer|kulturbeutel|camping|outdoor|wander|daypack/i.test(t)],
+  [/kinder|spielen|entdecker/i, t => /kind|baby|spielzeug|puzzle|bausteine|lernspiel/i.test(t)],
+  [/zuhause/i, t => !RAUM_FREMD.test(t)],
+  [/wohnzimmer|sofa\b|feierabend|gemütlich/i, t => !RAUM_FREMD.test(t) && /lampe|leuchte|licht|deko|vase|kerze|diffuser|aroma|kissen|decke|teppich|regal|organizer|vorhang|bettwäsche|wohn|sofa|couch/i.test(t)],
+  [/staub|putz/i, t => /reinig|staub|putz|bürste|wisch|sauger/i.test(t)],
+  [/fusseln/i, t => /fussel/i.test(t)],
+  [/chaos|ordnung|kleinkram|mehr platz/i, t => /organi[sz]er|aufbewahrung|regal|box|halter|ablage|sortier|hänge|schublade|ständer|kleiderbügel/i.test(t)],
+  [/pult|schreibtisch/i, t => /schreibtisch|büro|desk|kabel|monitor|laptop|stift/i.test(t)],
+  [/schrank/i, t => /schrank|kleider|schuh|hänge|kleiderbügel/i.test(t)],
+  [/badezimmer/i, t => /bad|dusch|kosmetik|make-?up|schmink|zahnbürst|seife/i.test(t)],
+  [/handy/i, t => /handy|smartphone|telefon|iphone/i.test(t)],
+  [/fleisch/i, t => /thermometer|grill|fleisch|braten/i.test(t)],
+  [/grillen/i, t => /grill/i.test(t)],
+  [/fisch/i, t => /fisch/i.test(t)],
+  [/handgelenk/i, t => /uhr|watch|armband|tracker/i.test(t)],
+];
+function hookPruefen(hook, th, title, preis) {
+  const h = String(hook || '').trim(), t = String(title || ''), g = [];
+  if (!h) return { ok: false, gruende: ['leer'] };
+  if (h.length > 40) g.push(`zu lang (${h.length} > 40)`);
+  const anlass = /^Geschenk unter CHF (\d+)$/.exec(h);
+  if (anlass) { if (!(Number(preis) > 0 && Number(preis) < Number(anlass[1]))) g.push('Anlass-Preis stimmt nicht'); }
+  else for (const z of h.match(/\d+/g) || []) if (!new RegExp(`(^|\\D)${z}(\\D|$)`).test(t)) g.push(`Zahl «${z}» steht nicht im Titel`);
+  if (VERSPRECHEN.test(h)) g.push('Trend-/Verknappungs-/Wirkversprechen');
+  if (HEIL.test(h) || HOOK_HEIL.test(h)) g.push('Heilwort');
+  // Steht das Wort selbst im Titel («USB-Mixer für unterwegs», «Eismaschine für Zuhause»), belegt der Titel es.
+  for (const [wort, ok] of HOOK_PASST) if (wort.test(h) && !ok(t) && !wort.test(t)) g.push(`passt nicht zur Ware («${(h.match(wort) || [''])[0]}»)`);
+  return { ok: !g.length, gruende: g, ziel24: h.length <= HOOK_MAX };
+}
 function lernen() { try { return JSON.parse(fs.readFileSync('social/_lernen.json', 'utf8')); } catch { return {}; } }
 // 13.10.2026 (Reel-Nachschub R9, GEMESSEN): Themen-Hooks passten oft nicht zum Produkt — «Endlich Ruhe beim Gassi?» fiel 37 von
 // 43 Mal durch (86 %), «Das Gadget, das alle wollen» 27 von 30; 81 Jury-Urteile rügen Hook oder Caption. Jetzt zuerst ein
@@ -350,23 +471,39 @@ function produktHook(th, title) {
   ].filter(Boolean);
   return kand.map(h => gross1(h.replace(/\s+/g, ' ').trim())).find(h => h.length <= HOOK_MAX && h.length >= 4 && !HEIL.test(h) && !HOOK_HEIL.test(h)) || '';
 }
-// Themen-Hooks nur, wenn Raum und Tier zum Titel passen
-const HOOK_BEDINGT = [
-  [/gassi/i, t => /hund|leine|gassi/i.test(t)], [/hund/i, t => /hund|welpe/i.test(t)], [/katze/i, t => /katze|kater|kitten/i.test(t)],
-  [/wohnzimmer/i, t => /wohn|sofa|couch|lampe|leuchte|deko|vase|kissen|decke|teppich|regal|kerze/i.test(t) && !RAUM_FREMD.test(t)],
-  [/küche|frühstück/i, t => /küche|kueche|koch|back|frühstück|kaffee|tee|mixer|pfanne|topf/i.test(t)],
-  [/kinderzimmer/i, t => /kind|baby/i.test(t)], [/zuhause/i, t => !RAUM_FREMD.test(t)],
-];
-function hookFuer(th, pid, title = '') {
-  const ph = produktHook(th, title);
-  if (ph) return ph;
+// Themen-Hooks nur, wenn Raum und Tier zum Titel passen (seit 20.12.2026 über hookPruefen/HOOK_PASST — eine Prüfung für alle Familien)
+function szenenHooks(title) {
+  for (const [muster, aus, hooks] of SZENEN) if (muster.test(title) && !(aus && aus.test(title))) return hooks;
+  return [];
+}
+// 20.12.2026 (Werbestil §4 Punkt 10): bis zu drei Hooks aus VERSCHIEDENEN Familien je Produkt — «Szene/Problem» (R2: Frage mit Szene
+// schlägt Produktname, bester gemessener Hook «Endlich Ruhe beim Gassi?» Gewicht 1,85), «Produkt in Benutzung» (produktHook) und
+// «Anlass» (Live-Preis). Jeder Hook muss hookPruefen() bestehen; je Familie zuerst die Fassung ≤ 24 Zeichen.
+function hookVarianten(th, title, preis) {
+  const ok = h => h && hookPruefen(h, th, title, preis).ok;
+  const erste = l => l.filter(ok).sort((a, b) => (a.length <= HOOK_MAX ? 0 : 1) - (b.length <= HOOK_MAX ? 0 : 1))[0] || '';
+  const szene = erste(szenenHooks(title));
+  const produkt = ok(produktHook(th, title)) ? produktHook(th, title) : '';
+  const anlass = ok(anlassHook(th, title, preis)) ? anlassHook(th, title, preis) : '';
+  return [['szene', szene], ['produkt', produkt], ['anlass', anlass]].filter(([, h]) => h);
+}
+// Anlass-Preis = teuerste Variante (bei «ab CHF …» stimmt «Geschenk unter CHF 30» sonst nur für die günstigste)
+const hookPreis = k => Math.max(Number(k.price) || 0, Number(k.preisMax) || 0);
+function hookFuer(th, pid, title = '', preis = 0) {
+  // Familien-Wahl stabil je pid (eigener Salz, nicht gleichlaufend mit Musik/Stimme): mit Szene 2 von 3 Szene (R2), sonst rotieren.
+  const v = hookVarianten(th, title, preis);
+  if (v.length) {
+    const r = num('hook:' + pid) % 3;
+    const sz = v.find(([f]) => f === 'szene'), rest = v.filter(([f]) => f !== 'szene');
+    if (sz && (r < 2 || !rest.length)) return sz[1];
+    const pool = rest.length ? rest : v;
+    return pool[num('hookf:' + pid) % pool.length][1];
+  }
   const L = lernen(); let list = HOOKS[th] || HOOKS.allgemein;
-  // Tierart beachten (22.09.: «Für die Katze, die alles darf» stand auf dem Futterspender für Hunde); 13.10.: allgemein über HOOK_BEDINGT
-  list = list.filter(h => HOOK_BEDINGT.every(([wort, ok]) => !wort.test(h) || ok(title)));
-  if (!list.length) list = HOOKS.allgemein;
-  // 11.10.2026: schnitt.py nimmt bis 31 Zeichen (Bild 0 = LUXESTYLE + Hook ≤ 40); über 30 liest sich der Hook im Band schwer
-  list = list.filter(h => h.length <= 30);
-  if (!list.length) list = HOOKS.allgemein;
+  // Tierart/Raum/Warengruppe beachten (22.09.: «Für die Katze, die alles darf» auf dem Futterspender für Hunde; 20.12.: alle Familien)
+  list = list.filter(h => hookPruefen(h, th, title, preis).ok);
+  if (!list.length) list = HOOKS.allgemein.filter(h => hookPruefen(h, th, title, preis).ok);
+  if (!list.length) list = ['Schon gesehen?'];
   const gew = (L.hooks || {});                                   // {hookText: score}
   const best = [...list].sort((a, b) => (gew[b] || 0) - (gew[a] || 0));
   const top = best.slice(0, 2);                                   // die zwei besten rotieren, Rest bleibt im Spiel
@@ -509,13 +646,13 @@ if (process.env.NEU_RENDERN === '1') {
       // 13.10.2026 (R1): die Kennung kann eine Varianten-SKU sein → CJ mit der echten pid fragen; cjVideo() liefert ein Objekt.
       let vurl = ''; try { vurl = (await cjVideo(cjPidAus(n.variants.nodes[0]?.sku) || pid)).url || ''; } catch (e) { console.log('  ✗ ' + e.message); break; }
       if (!vurl) { console.log(`   ${pid}: CJ hat kein Video mehr`); continue; }
-      const th = thema(k.title), hook = hookFuer(th, pid, k.title), [z1, z2] = zeilen(k.title);
+      const th = thema(k.title), hook = hookFuer(th, pid, k.title, hookPreis(k)), [z1, z2] = zeilen(k.title);
       const src = `/tmp/reelbuild/src_${pid}.mp4`, out = `/tmp/reelbuild/reel_${pid}.mp4`;
       try {
         execFileSync('curl', ['-s', '-L', '--max-time', '180', '-H', 'Referer: https://developers.cjdropshipping.com/', '-o', src, vurl], { stdio: 'ignore' });
         if (!fs.existsSync(src) || fs.statSync(src).size < 200000) { console.log(`   ${pid}: Video zu klein`); continue; }
         let dur = 0; try { dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], { encoding: 'utf8' })); } catch {}
-        const mw = musikWahl(thema(k.title), pid), musik = mw.datei;
+        const mw = musikWahl(thema(k.title), pid, k.title), musik = mw.datei;
         st = stimmeBauen(pid, th, hook, k, '');
         const rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });
         if (!rb.ok) { console.log(`   ${pid}: schnitt Exit ${rb.code} — ${rb.grund}`); continue; }
@@ -820,7 +957,7 @@ if (!DRY) {
       let code = ''; try { code = execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', '-r', '0-1000', url], { encoding: 'utf8' }); } catch {}
       if (!/^20[06]$/.test(code)) { console.log(`   Nachtrag ${pid}: Adresse antwortet ${code} — Datei noch nicht gepusht`); continue; }
       if (n.status !== 'ACTIVE') { console.log(`   Nachtrag ${pid}: Produkt ${n.status} — keine Zeile`); continue; }
-      const th = thema(k.title), hook = hookFuer(th, pid, k.title);
+      const th = thema(k.title), hook = hookFuer(th, pid, k.title, hookPreis(k));
       let angehaengt = false;
       try { angehaengt = appendReel(`cjreel-${pid}`, url, caption(hook, k, nutzen(n.description || '')), hashtags(k.title, pid), 'instagram,facebook'); }
       catch (e) { console.log(`   Nachtrag ${pid}: Queue nicht schreibbar (${String(e.message || e).slice(0, 80)}) — nächster Lauf`); continue; }
@@ -846,6 +983,18 @@ const QUELLE_LOG = 'dropship/_reel_quelle.txt';
 function kurzeSeite(datei) {
   try { return parseInt(execFileSync('python3', ['-c', 'import av,sys\nc=av.open(sys.argv[1]);s=c.streams.video[0];print(min(s.codec_context.width,s.codec_context.height))', datei],
     { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'] }).trim(), 10) || 0; } catch { return 0; }
+}
+// 20.12.2026: kurze Seite ab der eine Quelle als «stark» gilt (darunter: grösseres Original suchen, sonst markieren)
+const SCHWACH_KURZ = 720;
+// VIDEO-Medium am Shopify-Produkt, das grösser ist als `kurzIst` (Angabe aus originalSource; gemessen wird danach an der Datei)
+async function shopVideoGroesser(gid, kurzIst) {
+  try {
+    const r = await gql(`query($id:ID!){ node(id:$id){ ... on Product { media(first:25){ nodes{ mediaContentType ... on Video { status originalSource{ url width height } } } } } } }`, { id: gid });
+    const vids = (r?.data?.node?.media?.nodes || []).filter(m => m.mediaContentType === 'VIDEO' && m.status !== 'FAILED' && m.originalSource?.url)
+      .map(m => ({ url: m.originalSource.url, kurz: Math.min(m.originalSource.width || 0, m.originalSource.height || 0) }))
+      .filter(v => v.kurz > kurzIst).sort((a, b) => b.kurz - a.kurz);
+    return vids[0] || null;
+  } catch { return null; }
 }
 const laden = (url, ziel, referer) => {
   try { execFileSync('curl', ['-s', '-L', '--fail', '--max-time', '180', ...(referer ? ['-H', `Referer: ${referer}`] : []), '-o', ziel, url], { stdio: 'ignore' }); } catch { fs.rmSync(ziel, { force: true }); }
@@ -897,7 +1046,7 @@ for (const k of reihe) {
   if (!k.probe) { const pr = await posterProbe(k.pid, k.gid); if (pr) { console.log(`   ${k.pid}: Poster-Probe ✗ (${pr}) → übersprungen, kein Ledger`); continue; } k.probe = true; }
   // HOOK=<Text> (23.09.2026, nur sinnvoll mit NUR_PID): Hook vorgeben, wenn die Themenliste nicht passt («Dein Zuhause,
   // gemütlicher» auf einer Halloween-Lampe). Kein Lernwert — die Lernschleife kennt nur ihre eigenen Hooks.
-  const th = thema(k.title), hook = (process.env.NUR_PID && process.env.HOOK) || hookFuer(th, k.pid, k.title), [z1, z2] = zeilen(k.title);
+  const th = thema(k.title), hook = (process.env.NUR_PID && process.env.HOOK) || hookFuer(th, k.pid, k.title, hookPreis(k)), [z1, z2] = zeilen(k.title);
   const benefit = nutzen(k.desc);
   const cap = caption(hook, k, benefit);
   const tags = hashtags(k.title, k.pid);
@@ -938,10 +1087,25 @@ for (const k of reihe) {
       }
     }
     if (!kurzIst) kurzIst = kurzeSeite(src);
-    const quelleMerken = erg => { try { fs.appendFileSync(QUELLE_LOG, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\t${quelleTxt}\t${kurzIst}\t${erg}\n`); } catch {} };
+    // 20.12.2026 (Betreiber-Entscheid Werbestil: schwache Quellen < 720 px kurze Seite → besseres Original suchen, sonst markieren):
+    // CJ-/Vorrat-/Server-Quelle unter 720 px → das VIDEO-Medium am Shopify-Produkt (Nachtrag oder Händler-Upload) laden und nur nehmen,
+    // wenn es an der DATEI gemessen grösser ist (PyAV). Der Shopify-Weg selbst fragt darunter schon CJ nach der grössten Fassung (R3).
+    if (kurzIst && kurzIst < SCHWACH_KURZ && !shop && k.gid) {
+      const bs = await shopVideoGroesser(k.gid, kurzIst);
+      if (bs) {
+        const srcShop = `/tmp/reelbuild/srcshop_${k.pid}.mp4`;
+        const kz = laden(bs.url, srcShop, '') ? kurzeSeite(srcShop) : 0;
+        console.log(`   schwache Quelle ${kurzIst} px → Shopify-Original ${kz ? kz + ' px' : 'nicht ladbar'}`);
+        if (kz > kurzIst) { fs.renameSync(srcShop, src); quelleTxt = 'shopify-gross'; kurzIst = kz; }
+        else fs.rmSync(srcShop, { force: true });
+      }
+    }
+    if (kurzIst && kurzIst < SCHWACH_KURZ) console.log(`   ⚠ schwache Quelle: ${kurzIst} px kurze Seite (< ${SCHWACH_KURZ}) — kein grösseres Original, markiert (_reel_quelle.txt Spalte 6)`);
+    // Spalte 6 «schwach<720» (20.12.2026) — Spalte 5 bleibt das Ergebnis (ready/schnitt-3/…), Leser zählen sie unverändert.
+    const quelleMerken = erg => { try { fs.appendFileSync(QUELLE_LOG, `${k.pid}\t${new Date().toISOString().slice(0, 10)}\t${quelleTxt}\t${kurzIst}\t${erg}\t${kurzIst && kurzIst < SCHWACH_KURZ ? 'schwach<' + SCHWACH_KURZ : ''}\n`); } catch {} };
     let dur = 0; try { dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], { encoding: 'utf8' })); } catch {}
     if (dur && dur < 3) { console.log('   Video kuerzer als 3 s'); continue; }
-    const mw = musikWahl(th, k.pid), musik = mw.datei;
+    const mw = musikWahl(th, k.pid, k.title), musik = mw.datei;
     console.log(`   Musik: ${musik} ab ${mw.start}s [${th}]`);
     st = stimmeBauen(k.pid, th, hook, k, benefit);
     let rb = reelBauen({ src, out, musik, einstieg: mw.start, titel: z1, titel2: z2, preis: preisAnzeige(k.price, k.preisMax), hook, stimme: st });

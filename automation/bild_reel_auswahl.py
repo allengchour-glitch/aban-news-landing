@@ -59,7 +59,7 @@ Aufrufe:
   python3 automation/bild_reel_auswahl.py --stand                           # Tageszähler, Jury-Quote, Abbruch-Prüfung
   python3 automation/bild_reel_auswahl.py --selbsttest                      # Kanarien ohne Netz
 Exit: 0 ok (auch «Deckel erreicht» / «nichts zu tun»), 1 Fehler, 5 Abbruchregel greift.
-ENV: MAX_TAG (Vorgabe nach Bedarf + Puffer 2, 3..10, seit 16.12.2026) · RENDER_TAG (Vorgabe aufrunden(MAX_TAG / 0.65), höchstens 16) · STIMME_ANTEIL (Runner: 0.5 mit Azure-Schlüssel, sonst 0; ohne ENV gilt dieselbe Regel)
+ENV: MAX_TAG (Vorgabe nach Bedarf + Puffer 2, 3..10, seit 16.12.2026) · RENDER_TAG (Vorgabe aufrunden(MAX_TAG / 0.65), höchstens 16) · STIMME_ANTEIL (seit 20.12.2026 Vorgabe 0 = keine Stimme, Betreiber-Entscheid Werbestil; nur ausdruecklich gesetzt > 0)
 """
 import argparse, csv, fcntl, json, math, os, re, socket, subprocess, sys, time
 from datetime import datetime, timezone
@@ -144,6 +144,17 @@ _THEMEN = [
 def thema(t):
     s = t.lower()
     return next((k for k, r in _THEMEN if r.search(s)), "allgemein")
+
+
+# 20.12.2026 (Pruefer-Hinweis Werbestil-Motor: «musikThema gibt es nur im Motor; Uhren mit ‹sport› im Titel landen hier im
+# Fitness-Pool»): Gleichlauf mit cj_video_reel_engine.mjs musikThema() — Uhren nehmen den Schmuck-Pool (elegant/glamour/hero),
+# NICHT Wanduhr/Wecker/Smartwatch/Fitness-Tracker. Nur fuer die Musik; Hook und Etikett behalten thema().
+UHR_MUSIK = jsre(r"(armband|damen|herren|sport|quarz|digital|automatik|taschen)?uhr\b|uhren?(?=\s|$)", re.I)
+UHR_MUSIK_AUS = jsre(r"uhren?(box|armband|ständer|kissen|beweger)|wecker|wanduhr|tischuhr|küchenuhr|standuhr|smart|bluetooth|headset|fitness[-\s]?tracker|kinder", re.I)
+
+
+def musik_thema(th, title=""):
+    return "schmuck" if (UHR_MUSIK.search(title or "") and not UHR_MUSIK_AUS.search(title or "")) else th
 
 
 # cj_video_reel_engine.mjs produktHook() und Helfer (R9, 13.10.2026) — Port, Gleichlauf per Selbsttest gegen Engine-Ausgaben
@@ -796,7 +807,7 @@ def musik_fuer(handle, th=None):
 def stimme_fuer(handle):
     if not os.environ.get("AZURE_SPEECH_KEY"):
         return None
-    anteil = float(os.environ.get("STIMME_ANTEIL", "0.5") or 0)
+    anteil = float(os.environ.get("STIMME_ANTEIL", "0") or 0)    # 20.12.2026: Vorgabe 0 (Betreiber: keine Stimme), vorher 0.5
     if (num(handle) % 1000) / 1000 >= anteil:
         return None
     return "de-DE-SeraphinaMultilingualNeural" if num(handle) % 2 else "de-DE-FlorianMultilingualNeural"   # 23.11.2026: keine CH-Stimme (Betreiber)
@@ -812,7 +823,7 @@ def plan_fuer(p, q, platz, sauber, gruende):
     mn, mx = bild_reel.preise(p)
     return {"handle": p["handle"], "titel": p["title"], "preis": mn, "preis_max": mx,
             "quelle": q, "platz": platz, "thema": th, "hook": hook, "bilder_sauber": sauber, "bilder_gross": len(bilder_gross(p)),
-            "ausgelassen": gruende, "dauer": bild_reel.dauer_fuer(n), "musik": musik_fuer(p["handle"], th), "stimme": st,
+            "ausgelassen": gruende, "dauer": bild_reel.dauer_fuer(n), "musik": musik_fuer(p["handle"], musik_thema(th, p["title"])), "stimme": st,
             "begruendung": (f"{'Saison-Vorrang Platz ' + str(platz) if q == 'vorrang' else 'Kollektion ' + q + ' Platz ' + str(platz)}; "
                             f"{sauber} saubere Bilder ≥ 600 px (Diashow {bild_reel.dauer_fuer(n)} s, Schnitt bei 0,5 s); "
                             f"Hook «{hook}» ({len(hook)} Z.) aus dem Produktwort; {bild_reel.preis_anzeige(mn, mx)}; "
@@ -868,7 +879,7 @@ def bauen(k, bogen_dir, out_dir):
     h = k["handle"]
     # Musik erst JETZT wählen (13.10.: beim Planen gewählt bekamen drei Reels eines Laufs dasselbe Stück wie der parallel
     # laufende Reel-Motor — luxe-epic-winter 3× hintereinander im Verlauf)
-    k["musik"], k["musik_start"] = musik_waehle(h, k.get("thema"))   # 18.10.: mit Warengruppen-Pool (F1) und rotierendem Fenster (F2)
+    k["musik"], k["musik_start"] = musik_waehle(h, musik_thema(k.get("thema"), k.get("titel", "")))   # 20.12.: Uhren → Schmuck-Pool; 18.10.: mit Warengruppen-Pool (F1) und rotierendem Fenster (F2)
     cmd = [sys.executable, BILD_REEL, "--handle", h, "--hook", k["hook"], "--out-dir", out_dir, "--dauer", str(k["dauer"]),
            "--text-grenze", str(TEXT_GRENZE)]
     if k["musik"]:
@@ -979,6 +990,24 @@ def selbsttest():
     pr("Hook ≤ 24 Zeichen, kein Heilwort", all(len(produkt_hook(thema(t), t)) <= 24 for t, _, _ in ref))
     pr("thema: \\b ASCII wie JS («LED-Rucksack» → home)", thema("LED-Rucksack") == "home")
     pr("thema: «Teelicht» ist keine Küche", thema("Teelicht-Halter") != "kueche")
+    # 20.12.2026: musik_thema = Engine musikThema (Uhren → Schmuck-Pool), Gleichlauf gegen die ECHTE Engine-Funktion
+    uhr = {"Silbergrüne Sportuhr für Damen": "schmuck", "Herren Quarzuhr Edelstahl": "schmuck", "Smartwatch KT58 mit Herzfrequenz": "gadget",
+           "Wanduhr aus Holz": "home", "Digitaler Wecker mit Licht": "home", "Uhrenbox für 6 Uhren": "home"}
+    pr("musik_thema: Uhren → schmuck, Smartwatch/Wanduhr/Wecker/Uhrenbox nicht",
+       all(musik_thema(soll if soll != "schmuck" else "fitness", t) == soll for t, soll in uhr.items()))
+    try:
+        js_mt = ("const fs=require('fs');const src=fs.readFileSync('automation/cj_video_reel_engine.mjs','utf8');"
+                 r"const a=/const UHR_MUSIK = [^\n]*\n/.exec(src)[0]+/const UHR_MUSIK_AUS = [^\n]*\n/.exec(src)[0]+"
+                 r"/function musikThema\(th, title = ''\) \{[\s\S]*?\n\}/.exec(src)[0];"
+                 "const f=new Function(a+';return musikThema;')();const T=JSON.parse(process.argv[1]);"
+                 "console.log(JSON.stringify(T.map(t=>f('x',t))))")
+        titel_mt = list(uhr) + ["Sportuhr Damen", "Kinderuhr Silikon", "Fitness-Tracker Uhr", "Taschenuhr Retro", "Uhrenarmband Leder"]
+        r_js = subprocess.run(["node", "-e", js_mt, json.dumps(titel_mt)], capture_output=True, text=True, timeout=60,
+                              cwd=os.path.dirname(HIER))
+        aus_js = json.loads(r_js.stdout.strip() or "null")
+        pr(f"musik_thema py = js ({len(titel_mt)} Titel)", aus_js == [musik_thema("x", t) for t in titel_mt])
+    except Exception as e:  # noqa: BLE001
+        pr(f"musik_thema py = js ({type(e).__name__})", False)
     # 13.10.2026 (Prüfer R3): Handschuh ≠ Schuh (CLAUDE.md 16d) — Kanarien + Gleichlauf py↔js gegen die ECHTE Engine-Funktion
     hs = {"Hitzebeständige Reinigungshandschuhe": False, "Silikon-Spülhandschuhe mit Bürstenfunktion": False, "Arbeitshandschuh": False,
           "Damen Sneaker Schuhe": True, "Damen Schuhe aus Leder": True, "Unisex Lederhandschuhe Winter": True,

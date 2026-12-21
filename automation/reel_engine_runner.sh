@@ -125,7 +125,9 @@ while true; do
   if [ -n "${AZURE_SPEECH_KEY:-}" ]; then
     # 13.12.2026: Schlüssel vorhanden heisst nicht gültig (Log: «azure: HTTP Error 401» bei jeder Reel). Einmal je Runde prüfen;
     # nur 200 behält die Stimme. Der gewollte Anteil bleibt in STIMME_GEWOLLT, damit ein reparierter Schlüssel ohne Neustart wirkt.
-    STIMME_GEWOLLT="${STIMME_GEWOLLT:-${STIMME_ANTEIL:-0.5}}"
+    # 20.12.2026 (Betreiber-Entscheid Werbestil: KEINE Stimme, kein Voiceover): Vorgabe 0 statt 0.5 — eine Stimme nur noch, wenn
+    # STIMME_GEWOLLT/STIMME_ANTEIL ausdruecklich gesetzt ist (vorher haette ein reparierter Azure-Schluessel sie still eingeschaltet).
+    STIMME_GEWOLLT="${STIMME_GEWOLLT:-${STIMME_ANTEIL:-0}}"
     _az=$(azure_probe)
     export STIMME_MOTOR=azure STIMME_ANTEIL="$(azure_stimme_anteil "$_az" "$STIMME_GEWOLLT")"
     [ "$STIMME_ANTEIL" = 0 ] && echo "$(date -u +%H:%M) Azure-Stimme aus (Probe HTTP $_az) → Reels ohne Stimme."

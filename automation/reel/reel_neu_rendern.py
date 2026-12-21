@@ -31,6 +31,10 @@ CDN-Datei per fileUpdate(originalSource) ERSETZT (gleiche Datei-ID, gleicher Dat
 zweiter Speicherplatz; upload_to_shopify_cdn.mjs ERSETZE_FILE_ID), die neue ?v=-Adresse kommt in die Zeile; Altwerte in
 dropship/_reel_cdn_ersatz_<datum>.tsv. Gelingt der Ersatz nicht, bleibt der Sperr-Status (gesperrt ≠ verloren).
 
+MESSLAUF (20.12.2026): `python3 automation/reel/reel_neu_rendern.py --liste auftraege.json` (oder --quelle/--titel/--preis/--hook/
+--pid/--out) rendert ueber DIESELBE Funktion render_eins() wie SCHARF (hook_start-Tor vor dem Render, BG ruhig bei Fremdtext,
+meisterwerk_tor, fremdmarke.py), ohne Queue/CDN/Shopify; MUSIK_VERLAUF=<kopie> haelt den echten Musik-Verlauf unberuehrt.
+
 MODUS=cdn: nur abgleichen — `ready`-Zeilen mit CDN-Adresse, deren lokale Datei eine andere Grösse hat als die CDN-Kopie
 (= lokal neu gerendert, CDN veraltet), hochladen und Adresse nachtragen. Kein Render.
 """
@@ -50,13 +54,132 @@ sys.path.insert(0, os.path.join(REPO, "automation"))
 from queue_csv import umbauen as queue_umbauen
 
 
-def hook_start(quelle, d):
+def hook_start_info(quelle, d):
+    """20.12.2026 (Werbestil §4 Punkte 7-9): hook_start.py v2 liefert neben dem Start auch «bg_modus» (ruhig = kein gespiegelter
+    Hintergrund, Fremdtext stuende sonst unscharf doppelt im Bild) und «verwerfen» (Fremdtext/Fremdpreis/Fremdlogo im scharfen
+    Fenster an jeder Stelle — Skill videoschnitt Regel 5: nie mit Fremdmaterial rendern). Fehler/OCR-Ausfall → None: dann wird
+    NICHT gerendert (Regel 6: OCR-Ausfall ist kein «sauber»; vorher fiel der Lauf still auf Sekunde min(2, Dauer/4) zurueck)."""
     try:
-        r = json.loads(subprocess.run(["python3", "automation/reel/hook_start.py", quelle], capture_output=True, text=True,
-                                      timeout=300).stdout.strip().split("\n")[-1])
-        return float(r["start"])
+        p = subprocess.run(["python3", "automation/reel/hook_start.py", quelle], capture_output=True, text=True, timeout=900)
+        r = json.loads(p.stdout.strip().split("\n")[-1])
+        if p.returncode != 0 or "start" not in r:
+            return None
+        return r
     except Exception:
-        return min(2, d / 4 if d else 0)
+        return None
+
+
+BG_MODI = ("blur", "ruhig")          # genau die Werte von make_reel.sh (case blur|ruhig)
+GESPERRT = "automation/music/_gesperrt.txt"
+STIMMUNG = "automation/music/_stimmung.json"
+
+
+def gesperrte_stuecke():
+    try:
+        return {z.split("\t")[0].strip() for z in open(GESPERRT, encoding="utf8") if z.strip() and not z.startswith("#")}
+    except OSError:
+        return set()
+
+
+# 20.12.2026 (Pruefer-Befund «Rueckfall wechselt je pid» rot gegen den echten Verlauf): musik_waehle nimmt bei echtem Verlauf das am
+# laengsten unbenutzte Stueck — ohne Eintrag der eigenen Wahl bekamen ALLE Rueckfall-Reels einer Warengruppe in einem Lauf dasselbe
+# Stueck (30 pids → 30× luxe-epic-winter). Jetzt: jede Wahl kommt sofort in die Lauf-Rotation (_MUSIK_LAUF, zaehlt wie ein Verlaufs-
+# eintrag «gerade eben»), und nach einem ERSETZTEN Reel kommt sie in den Verlauf (social/_musik_verlauf.txt, Spalte 8 quelle:neurender),
+# damit auch der naechste Lauf weiterrotiert. MUSIK_VERLAUF=<pfad> lenkt Lesen UND Schreiben um (Selbsttest: isolierte Kopie).
+VERLAUF = os.environ.get("MUSIK_VERLAUF") or os.path.join(REPO, "social", "_musik_verlauf.txt")
+_MUSIK_LAUF = []          # [(t_ms, datei, start)] — Wahl dieses Laufs (nur im Speicher)
+
+
+def _verlauf_lesen(pfad=None):
+    """→ [(t_ms, datei, start)] nach Zeit sortiert (Format wie bild_reel_auswahl._verlauf_zeit, Pfad waehlbar)."""
+    import calendar, time
+    out = []
+    try:
+        zeilen = open(pfad or VERLAUF, encoding="utf-8").read().splitlines()
+    except OSError:
+        return out
+    for z in zeilen:
+        f = z.split("\t")
+        if len(f) < 5:
+            continue
+        try:
+            out.append((calendar.timegm(time.strptime(f[0][:19], "%Y-%m-%dT%H:%M:%S")) * 1000.0, f[1].strip(), float(f[2] or 0)))
+        except ValueError:
+            pass
+    return sorted(out)
+
+
+def _lauf_merken(datei, start):
+    import time
+    t = time.time() * 1000
+    if _MUSIK_LAUF:
+        t = max(t, _MUSIK_LAUF[-1][0] + 1)                 # streng steigend: die juengste Wahl ist immer die letzte
+    _MUSIK_LAUF.append((t, datei, float(start or 0)))
+
+
+def musik_pruefen(stueck, pid, titel="", verlauf_pfad=None):
+    """20.12.2026 (Betreiber: Musik AN und wechselnd, gesperrte Stuecke bleiben draussen) -> (stueck, start|None).
+    Erkanntes Stueck des alten Reels behalten (start=None: Einstieg wie bisher aus _einstiege.json), ausser es fehlt/ist gesperrt —
+    dann dieselbe Wahl wie die Bild-Reels: Warengruppen-Pool aus _stimmung.json (bild_reel_auswahl.thema + musik_thema, Uhren ->
+    Schmuck), Sperrliste raus, am laengsten nicht benutztes Stueck + Fenster (bild_reel_auswahl.waehle) gegen Verlauf PLUS die
+    Wahl dieses Laufs (_MUSIK_LAUF) — so wechselt das Stueck auch innerhalb eines Laufs. Vorher fiel jedes unerkannte Reel auf
+    luxe-adventure-uplift.wav = keine Abwechslung."""
+    import time
+    sperre = gesperrte_stuecke()
+    if stueck and stueck not in sperre and os.path.exists(os.path.join(REPO, "automation", "music", stueck)):
+        return stueck, None
+    try:
+        sys.path.insert(0, os.path.join(REPO, "automation"))
+        import bild_reel_auswahl as bra
+        th = bra.musik_thema(bra.thema(titel or ""), titel or "")
+        pool = [x for x in bra._musik_pool(th) if x not in sperre and os.path.exists(os.path.join(REPO, "automation", "music", x))]
+        if pool:
+            verlauf = sorted(_verlauf_lesen(verlauf_pfad) + _MUSIK_LAUF)
+            m, st = bra.waehle(pool, pid, verlauf, bra._fenster_lesen(), time.time() * 1000)
+            if m and m not in sperre:
+                _lauf_merken(m, st)
+                return m, st
+    except Exception:  # noqa: BLE001  (Rueckfall unten: nie ohne Musik rendern)
+        pass
+    try:
+        pool = (json.load(open(os.path.join(REPO, STIMMUNG), encoding="utf8")).get("pools") or {}).get("allgemein") or []
+    except (OSError, ValueError):
+        pool = []
+    pool = [x for x in pool if x not in sperre and os.path.exists(os.path.join(REPO, "automation", "music", x))] or ["luxe-adventure-uplift.wav"]
+    import zlib
+    k0 = zlib.crc32(str(pid).encode()) % len(pool)
+    letzte = [v[1] for v in _MUSIK_LAUF[-2:]]
+    reihe = [pool[(k0 + j) % len(pool)] for j in range(len(pool))]
+    m = next((x for x in reihe if x not in letzte), reihe[0])
+    _lauf_merken(m, 0)
+    return m, None
+
+
+def musik_verlauf_schreiben(stueck, start, pid, titel="", pfad=None):
+    """Ersetztes Reel mit NEU gewaehltem Stueck → Zeile im Musik-Verlauf (Rotation des naechsten Laufs, Lernschleife)."""
+    from datetime import datetime, timezone
+    th = "allgemein"
+    try:
+        sys.path.insert(0, os.path.join(REPO, "automation"))
+        import bild_reel_auswahl as bra
+        th = bra.musik_thema(bra.thema(titel or ""), titel or "")
+    except Exception:  # noqa: BLE001
+        pass
+    zeile = (f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')}\t{stueck}\t{start}\t{th}\tcjreel-{pid}\t"
+             f"stimme:nein\tanteil\tquelle:neurender")
+    try:
+        from musik_ab import ab_gruppe, mit_ab_spalte
+        zeile = mit_ab_spalte(zeile, ab_gruppe(th, f"cjreel-{pid}"))
+    except Exception:  # noqa: BLE001
+        pass
+    with open(pfad or VERLAUF, "a", encoding="utf-8") as f:
+        f.write(zeile + "\n")
+
+
+def hook_start(quelle, d):
+    """Abwaertskompatibel (nur Start-Sekunde) — Rueckfall wie bisher min(2, Dauer/4)."""
+    r = hook_start_info(quelle, d)
+    return float(r["start"]) if r else min(2, d / 4 if d else 0)
 
 
 def status_setzen(ids, alt, neu):
@@ -348,13 +471,174 @@ def selbsttest():
         CSV = echt
         import shutil
         shutil.rmtree(d, ignore_errors=True)
+    # 20.12.2026 (Pruefer-Befund «BG_MODUS-Werte passen nicht»): Verdrahtung gegen make_reel.sh — jeder Wert, den dieser Lauf
+    # setzen kann, steht dort im case (sonst exit 2 und check=True bricht den ganzen Lauf ab)
+    mr = open(os.path.join(REPO, "automation", "reel", "make_reel.sh"), encoding="utf-8").read()
+    bg_case = re.search(r'case "\$\{BG_MODUS:-blur\}" in(.*?)esac', mr, re.S)
+    werte = set(re.findall(r"^\s*([a-z]+)\)", bg_case.group(1), re.M)) if bg_case else set()
+    pr(f"BG_MODI {BG_MODI} ⊆ make_reel.sh case {sorted(werte)}", bool(werte) and set(BG_MODI) <= werte)
+    hs_q = open(os.path.join(REPO, "automation", "reel", "hook_start.py"), encoding="utf-8").read()
+    pr("hook_start.py liefert keinen Altwert «spiegel»", "'spiegel'" not in hs_q and '"spiegel"' not in hs_q)
+    fps_case = re.search(r'case "\$FPS" in\s*\n\s*([0-9|]+)\)', mr)
+    pr("make_reel.sh kennt FPS 25/30/50/60", bool(fps_case) and {"25", "30", "50", "60"} <= set(fps_case.group(1).split("|")))
+    # Musik: gesperrte Stuecke nie, Rueckfall wechselt je pid UND innerhalb eines Laufs, erkanntes freies Stueck bleibt.
+    # 20.12.2026 (Pruefer-Befund): zweimal — gegen einen ISOLIERTEN leeren Verlauf und gegen eine KOPIE des echten Verlaufs
+    # (social/_musik_verlauf.txt; der echte wird nie beschrieben). Gruen nur in leerem social/ war der Fehler der Vorfassung.
+    import shutil
+    sperre = gesperrte_stuecke()
+    frei = [x for x in sorted(os.listdir(os.path.join(REPO, "automation", "music"))) if x.endswith(".wav") and x not in sperre]
+    pr(f"gesperrt ({len(sperre)}) gelesen", bool(sperre))
+    echt = os.path.join(REPO, "social", "_musik_verlauf.txt")
+    with tempfile.TemporaryDirectory() as td:
+        leer = os.path.join(td, "leer.txt"); open(leer, "w").close()
+        kopie = os.path.join(td, "echt.txt")
+        if os.path.exists(echt):
+            shutil.copyfile(echt, kopie)
+        faelle = [("isoliert", leer)] + ([("echter Verlauf (Kopie)", kopie)] if os.path.exists(kopie) else [])
+        pr("echter Verlauf vorhanden und mitgeprueft", len(faelle) == 2)
+        for name, vp in faelle:
+            vor = open(vp, "rb").read()
+            for titel, pool_soll in (("Gartenschere mit Feder", None), ("Kabelhalter Set zu 6 Stück", None),
+                                     ("Silbergrüne Sportuhr für Damen", {"luxe-epic-elegant.wav", "luxe-epic-glamour.wav",
+                                                                       "luxe-epic-hero.wav", "luxe-epic-winter.wav"})):
+                del _MUSIK_LAUF[:]
+                reihe = [musik_pruefen("", f"cjreel-{k}", titel, verlauf_pfad=vp)[0] for k in range(30)]
+                folgen = sum(1 for x, y in zip(reihe, reihe[1:]) if x == y)
+                pr(f"[{name}] «{titel[:22]}»: {len(set(reihe))} Stuecke in 30 Rueckfaellen, {folgen}× gleich hintereinander, nie gesperrt",
+                   len(set(reihe)) >= 2 and folgen == 0 and not (set(reihe) & sperre))
+                if pool_soll:
+                    pr(f"[{name}] Sportuhr → Schmuck-Pool ({sorted(set(reihe))})", set(reihe) <= pool_soll)
+            if sperre:
+                del _MUSIK_LAUF[:]
+                g = sorted(sperre)[0]
+                r1 = musik_pruefen(g, "cjreel-x1", "Gartenschere", verlauf_pfad=vp)[0]
+                pr(f"[{name}] gesperrtes Stueck {g} → {r1} (nicht gesperrt)", r1 not in sperre)
+            # Lauf → Verlauf: ein geschriebener Eintrag zaehlt im naechsten Lauf (neuer Prozess = leere _MUSIK_LAUF)
+            del _MUSIK_LAUF[:]
+            m1 = musik_pruefen("", "cjreel-v1", "Gartenschere mit Feder", verlauf_pfad=vp)[0]
+            musik_verlauf_schreiben(m1, 0.0, "v1", "Gartenschere mit Feder", pfad=vp)
+            del _MUSIK_LAUF[:]
+            m2 = musik_pruefen("", "cjreel-v1", "Gartenschere mit Feder", verlauf_pfad=vp)[0]
+            z = open(vp, encoding="utf-8").read().splitlines()[-1].split("\t")
+            pr(f"[{name}] Verlaufszeile geschrieben ({z[1]} · {z[4]} · {z[7] if len(z) > 7 else '?'}) und naechster Lauf wechselt ({m1} → {m2})",
+               z[1] == m1 and z[4] == "cjreel-v1" and "quelle:neurender" in z and m2 != m1)
+            pr(f"[{name}] Datei nur angehaengt", open(vp, "rb").read().startswith(vor))
+        if frei:
+            del _MUSIK_LAUF[:]
+            pr(f"erkanntes freies Stueck bleibt ({frei[0]})", musik_pruefen(frei[0], "cjreel-y", verlauf_pfad=leer)[0] == frei[0])
+    del _MUSIK_LAUF[:]
+    # Renderpfad: Fremdmarken-Tor nach dem Meisterwerk-Tor, BG ruhig bei Fremdtext, keine Stimme (Quelltext-Pruefung)
+    src = open(os.path.abspath(__file__), encoding="utf-8").read()
+    rb = src[src.index("\ndef render_eins("):src.index("\ndef messlauf(")]
+    mb = src[src.index("\ndef main():"):]
+    pr("render_eins: Fremdtext → BG ruhig; STIMME entfernt", 'bg = "ruhig"' in rb and '"STIMME"' in rb)
+    pr("main() rendert nur ueber render_eins", "make_reel.sh" not in mb and "render_eins(" in mb)
+    pr("render_eins: Reihenfolge im Code (nicht Docstring)", rb.index("hs = hook_start_info(") < rb.index('"bash", "automation/reel/make_reel.sh"')
+       < rb.index('"automation/meisterwerk_tor.py"') < rb.index("fremdmarke_pruefen(out)"))
     print(f"SELBSTTEST {'OK' if not fehler else f'ROT ({fehler})'}")
     return 1 if fehler else 0
+
+
+def fremdmarke_pruefen(video):
+    """automation/reel/fremdmarke.py wie im Motor: Exit 5 = Fremdmarke/Fremdpreis im Bild → (False, Liste); 0 sauber; 2 = kein Urteil
+    (kein Schluessel/Netz) → (True, Hinweis) wie im Motor (die Jury am Poster bleibt Tor)."""
+    fm = subprocess.run(["python3", os.path.join(REPO, "automation", "reel", "fremdmarke.py"), video], capture_output=True, text=True,
+                        timeout=600)
+    z = (fm.stdout or "").strip().split("\n")[-1] if fm.stdout else ""
+    if fm.returncode == 5:
+        return False, z[:200]
+    return True, ("sauber" if fm.returncode == 0 else f"kein Urteil (Exit {fm.returncode})")
+
+
+def _weg(p):
+    try:
+        os.unlink(p)
+    except OSError:
+        pass
+
+
+def render_eins(quelle, out, titel, preis, hook, stueck, ein, cap="", pid="", original_suchen=True):
+    """EIN Reel ueber den Bestandspfad rendern — derselbe Weg fuer main() (SCHARF) und --quelle (Messlauf ohne Queue/CDN).
+    Reihenfolge (Skill videoschnitt Regel 5/6): hook_start (Fremdtext/Fremdpreis/Fremdlogo-Tor VOR dem Render: verwerfen → nichts
+    gerendert) → make_reel.sh (BG_MODUS aus der Analyse: ruhig, sobald die Quelle irgendwo Fremdtext traegt) → meisterwerk_tor
+    (PREIS_SOLL) → fremdmarke.py (Exit 5 → verworfen). → (status, info, details); status "OK" = Datei `out` bestanden."""
+    d = dauer(quelle)
+    hs = hook_start_info(quelle, d)
+    if hs is None:
+        return "EINSTIEG-NICHT-MESSBAR", "hook_start.py ohne Ergebnis (OCR/Datei) — nicht gerendert", {}
+    if hs.get("verwerfen"):
+        return "QUELLE-FREMDTEXT", str(hs.get("grund", ""))[:200], {"hs": hs}
+    # 20.12.2026: schwache Quelle (< 720 px kurze Seite) → das Shopify-Original versuchen; nur nehmen, wenn es GROESSER ist
+    # (Betreiber «besseres Original suchen, sonst markieren»). Gemessen wird an der Datei (hook_start.quelle_technik).
+    qq = quelle
+    if original_suchen and hs.get("schwach") and not qq.startswith("/tmp/reel_quellen/"):
+        hd3 = re.search(r"/products/([a-z0-9-]+)", cap or "")
+        alt = shopify_quelle(hd3.group(1) if hd3 else "", pid)
+        if alt:
+            hs2 = hook_start_info(alt[0], dauer(alt[0]))
+            if hs2 and not hs2.get("verwerfen") and (hs2.get("kurze_seite") or 0) > (hs.get("kurze_seite") or 0):
+                qq, hs = alt[0], hs2
+    schwach_txt = f" · Quelle {hs.get('kurze_seite')} px (schwach)" if hs.get("schwach") else ""
+    st = hs["start"]
+    bg = hs.get("bg_modus") if hs.get("bg_modus") in BG_MODI else "ruhig"     # make_reel.sh kennt nur blur|ruhig (sonst exit 2)
+    if hs.get("fremdtext"):
+        bg = "ruhig"                  # Fremdtext irgendwo in der Quelle → nie gespiegelt (kein doppelter Untertitel im Blur)
+    env = {**os.environ, "START": str(st), "MUSIK_START": str(ein), "BG_MODUS": bg}
+    for k in ("STIMME", "FPS"):
+        env.pop(k, None)              # Betreiber 20.12.: keine Stimme; FPS nur aus der Messung unten
+    if hs.get("fps"):
+        env["FPS"] = str(int(hs["fps"]))          # 60/50 nur bei echten 50/60-fps-Quellen; hochgerechnete Quelle zurueck auf 30/25/24
+    det = dict(start=st, bg=bg, fps=env.get("FPS", "Quell"), schwach_txt=schwach_txt, quelle=qq, hs=hs, breite=0)
+    subprocess.run(["bash", "automation/reel/make_reel.sh", qq, out, *zeilen(titel), f"CHF {preis}", hook, "automation/music/" + stueck],
+                   env=env, check=True, capture_output=True, timeout=900)
+    tor = subprocess.run(["python3", "automation/meisterwerk_tor.py", out], env={**os.environ, "PREIS_SOLL": preis},
+                         capture_output=True, text=True, timeout=900)
+    det["breite"] = fensterbreite(out)
+    det["tor"] = tor.stdout.strip()[-300:]
+    if tor.returncode != 0:
+        _weg(out)                     # durchgefallen = keine Datei (vorher in main: os.unlink(tmp))
+        return "TOR-DURCHGEFALLEN", tor.stdout.strip()[-200:], det
+    ok, fm = fremdmarke_pruefen(out)
+    det["fremdmarke"] = fm
+    if not ok:
+        _weg(out)
+        return "FREMDMARKE", fm, det
+    return "OK", "", det
+
+
+def messlauf():
+    """--quelle <mp4> --titel T --preis 24.90 --hook H --pid P --out <mp4>: EIN Reel ueber render_eins() (derselbe Pfad wie SCHARF),
+    ohne Queue, CDN und Shopify. Musik: Rueckfall-Wahl (musik_pruefen) gegen MUSIK_VERLAUF; mehrere --quelle-Laeufe in EINEM Prozess
+    ueber --liste <json> ([{quelle,titel,preis,hook,pid,out}]) — so zeigt sich die Lauf-Rotation. Ausgabe: je Reel eine JSON-Zeile."""
+    a = sys.argv
+    def arg(n, d=""):
+        return a[a.index(n) + 1] if n in a else d
+    if "--liste" in a:
+        auftraege = json.load(open(arg("--liste"), encoding="utf-8"))
+    else:
+        auftraege = [dict(quelle=arg("--quelle"), titel=arg("--titel"), preis=arg("--preis"), hook=arg("--hook"), pid=arg("--pid", "test"),
+                          out=arg("--out", "/tmp/reelneu_test.mp4"))]
+    for j in auftraege:
+        stueck, ein_wahl = musik_pruefen("", j["pid"], j["titel"])
+        ein = ein_wahl if ein_wahl is not None else \
+            json.load(open("automation/music/_einstiege.json")).get(stueck, {}).get("einstiege", [0])[0]
+        try:
+            status, info, det = render_eins(j["quelle"], j["out"], j["titel"], j["preis"], j["hook"], stueck, ein, pid=j["pid"],
+                                            original_suchen=False)
+        except subprocess.CalledProcessError as e:
+            status, info, det = "RENDER-FEHLER", (e.stderr or b"")[-200:].decode("utf-8", "replace"), {}
+        hs = det.pop("hs", {}) if det else {}
+        print(json.dumps(dict(pid=j["pid"], status=status, info=info, musik=stueck, musik_start=ein, out=j["out"] if status == "OK" else "",
+                              fremdtext=(hs or {}).get("fremdtext"), **{k: v for k, v in (det or {}).items() if k != "schwach_txt"}),
+                         ensure_ascii=False), flush=True)
+    return 0
 
 
 def main():
     if "--selbsttest" in sys.argv:
         sys.exit(selbsttest())
+    if "--quelle" in sys.argv or "--liste" in sys.argv:
+        sys.exit(messlauf())
     if MODUS == "cdn":
         return modus_cdn()
     rows = list(csv.DictReader(open("automation/reels_seed.csv")))
@@ -393,24 +677,25 @@ def main():
             erg.append((pid, b, "UEBERSPRUNGEN", "keine Quelle" if not q else "Caption ohne Titel/Preis")); continue
         mus = subprocess.run(["python3", "automation/music/produce/musik_erkennen.py", lokal], capture_output=True,
                              text=True).stdout.split("\t") if os.path.exists(lokal) else []
-        stueck = mus[1] if len(mus) >= 5 and mus[4].strip() == "sicher" else "luxe-adventure-uplift.wav"
-        ein = json.load(open("automation/music/_einstiege.json")).get(stueck, {}).get("einstiege", [0])[0]
+        stueck = mus[1] if len(mus) >= 5 and mus[4].strip() == "sicher" else ""
+        stueck, ein_wahl = musik_pruefen(stueck, pid, titel)
+        ein = ein_wahl if ein_wahl is not None else \
+            json.load(open("automation/music/_einstiege.json")).get(stueck, {}).get("einstiege", [0])[0]
         z1, z2 = zeilen(titel)
         print(f"{pid}: Fenster {b} px → neu · «{titel[:40]}» CHF {preis} · Hook «{hook}» · {stueck} ab {ein}s", flush=True)
         if not SCHARF:
             erg.append((pid, b, "TROCKEN", "")); continue
         tmp = f"/tmp/reelneu_{pid}.mp4"
-        d = dauer(q[0])
-        st = hook_start(q[0], d)
-        env = {**os.environ, "START": str(st), "MUSIK_START": str(ein)}
-        subprocess.run(["bash", "automation/reel/make_reel.sh", q[0], tmp, z1, z2, f"CHF {preis}", hook, "automation/music/" + stueck],
-                       env=env, check=True, capture_output=True, timeout=600)
-        tor = subprocess.run(["python3", "automation/meisterwerk_tor.py", tmp], env={**os.environ, "PREIS_SOLL": preis},
-                             capture_output=True, text=True, timeout=600)
-        nb = fensterbreite(tmp)
-        if tor.returncode != 0:
-            erg.append((pid, b, "TOR-DURCHGEFALLEN", tor.stdout.strip()[-200:])); os.unlink(tmp); continue
+        status, info, det = render_eins(q[0], tmp, titel, preis, hook, stueck, ein, cap=cap, pid=pid)
+        if status != "OK":
+            erg.append((pid, b, status, info)); continue
+        nb = det["breite"]; st = det["start"]; bg = det["bg"]; schwach_txt = det["schwach_txt"]; fps_txt = det["fps"]
         os.replace(tmp, lokal)
+        if ein_wahl is not None:      # neu gewaehltes Stueck (Rueckfall) → Verlauf, damit der naechste Lauf weiterrotiert
+            try:
+                musik_verlauf_schreiben(stueck, ein, pid, titel)
+            except OSError as e:
+                print(f"   ⚠ Musik-Verlauf nicht geschrieben: {e}", flush=True)
         # 05.10.2026: zeigt die Zeile aufs CDN, muss die CDN-Kopie mit — sonst posten die Poster das alte Video (alter Preis).
         neue_url = None; cdn_info = ""
         if ist_cdn(r.get("video_url")):
@@ -428,7 +713,7 @@ def main():
         except RuntimeError as e:
             # 14.10.2026 (Prüfer): Queue-Sperre belegt / Datei halb — nicht den ganzen Lauf abbrechen; neue URL steht im CDN-Ledger
             erg.append((pid, b, "ZEILE NICHT NACHGETRAGEN", f"{neue_url or 'lokal'} · {str(e)[:120]}")); continue
-        erg.append((pid, b, "ERSETZT", f"neu {nb} px · Einstieg {st}s{cdn_info}" + (" · wieder ready" if zurueck and MODUS in ("hook", "preis") else "")))
+        erg.append((pid, b, "ERSETZT", f"neu {nb} px · Einstieg {st}s · {bg} · {fps_txt}-fps · {stueck}{schwach_txt}{cdn_info}" + (" · wieder ready" if zurueck and MODUS in ("hook", "preis") else "")))
     print("\nERGEBNIS:")
     for e in erg:
         print("  " + " · ".join(str(x) for x in e))

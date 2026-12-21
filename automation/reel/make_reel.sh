@@ -36,6 +36,16 @@ case "${BG_MODUS:-blur}" in
   ruhig) BG_KETTE="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=rgb24,lutrgb=r=20:g=20:b=20" ;;
   *) echo "make_reel: BG_MODUS=${BG_MODUS} unbekannt (blur|ruhig)" >&2; exit 2 ;;
 esac
+# Bildrate (Werbestil 20.12.2026, Betreiber «60 fps nur wo die Quelle echte >= 50 fps hat, nie hochrechnen»): FPS=<24|25|30|50|60>
+# setzt die Ausgabe-Bildrate (fps-Filter am Ende der Bildkette). Ohne FPS bleibt alles wie bisher (Rate der Quelle). Welche Rate,
+# entscheidet der Aufrufer per Messung (schnitt.ziel_fps: echte Bildrate, Doppelbilder abgezogen) — hier nur der Schalter.
+FPS_KETTE=""
+if [ -n "${FPS:-}" ]; then
+  case "$FPS" in
+    24|25|30|50|60) FPS_KETTE=",fps=${FPS}" ;;
+    *) echo "make_reel: FPS=${FPS} unbekannt (24|25|30|50|60)" >&2; exit 2 ;;
+  esac
+fi
 # Musik v2 (23.09.2026): MUSIK_START = gemessener Energie-Einstieg (automation/music/_einstiege.json) statt immer
 # Sekunde 0 — bei 11 s kam der Drop sonst oft gar nicht vor. Lautheit per loudnorm auf -14 LUFS (Plattform-Norm)
 # statt «volume=0.8» (Stücke lagen zwischen -9 und -15 LUFS).
@@ -53,7 +63,7 @@ VIDEO_GRAPH="
 [bg][fg]overlay=x=(W-w)/2:y='if(gte(h\,1900)\,0\,1170-h)'[base];
 [base][2:v]overlay=0:0:enable='between(t,${INFO_AB},${SCHLUSS_AB})'[v1];
 [v1][4:v]overlay=0:0:enable='gte(t,${SCHLUSS_AB})'[v2];
-[v2][3:v]overlay=0:0:enable='lt(t,3.2)'[v]"
+[v2][3:v]overlay=0:0:enable='lt(t,3.2)'${FPS_KETTE}[v]"
 if [ -n "${STIMME:-}" ] || [ "${LAUTHEIT_2PASS:-0}" = "1" ]; then
   if [ -n "${STIMME:-}" ] && [ ! -s "$STIMME" ]; then echo "make_reel: STIMME=$STIMME fehlt/leer" >&2; exit 4; fi
   MUSIK_KETTE="aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=$((DUR-1)):d=1"
