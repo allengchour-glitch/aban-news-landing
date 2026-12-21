@@ -193,3 +193,20 @@ werden (Mutationsprobe unten). Die Zahlen in den Abschnitten 1–6 beschreiben d
 - Die Versuchs-Sperre erkennt Namensgleichheit über Wortstämme («wanderschuhe herren» = «herren-wanderschuhe»). Synonyme erkennt sie nur,
   wenn die Versuchsseite für die Anfrage in den Search-Console-Daten steht.
 - Die Markenerkennung kennt nur den eigenen Namen. Navigationsanfragen ohne den Namen (zum Beispiel «kontakt» oder «versand») erkennt sie nicht.
+
+**Nachprüfung 21.12. spät (unabhängiger Prüfer, 22:55–23:20 UTC)**
+
+- Alle elf Befunde am Code und mit eigenen Gegenbeispielen an einer Kopie an einem anderen Pfad nachgeprüft: behoben, nicht nur der Test angepasst.
+  Ränder: Produkt 71 h alt wartet, 72 h / 73 h / ohne Anlagedatum zählt als Sperre; GA4 2,0 % daneben geht durch, 2,1 % macht nur GA4 «unklar»
+  (Exit 1); Dauerwelle über 7 Wochen: erst «Bot-Welle 7 T», ab dem Tag ohne ruhige Referenz ⚠️ «anhaltend», nie 0,1 s je Sitzung; «LUXESTYLE»,
+  «LuxeStyle CH», «luxestyle.ch» sind Marke, «deluxe style» nicht; zweites Feed-Label wird gezählt, echtes Doppel abgelehnt.
+- Echter Lauf `--merchant-sperren` (Ordner umgelenkt, Sperrliste von 18:26 UTC, Shop von 22:58 UTC): lebend 73 (de 37), Import-Wartezustand 348.
+  `automation/merchant_sperren_klassen.py` liest die neue Stand-Datei ohne Fehler (15/15, echter Lauf an einer Kopie), zählt aber 421 lebend,
+  weil es `wartezustand` noch nicht liest.
+- Eigene Mutantenprobe: 79 Mutanten zu den neuen Schutzbedingungen, 78 erkannt; der eine Überlebende ist gleichwertig (ein Bot-Tag hat immer
+  unter 3 s je Sitzung). Fünf Lücken bekamen Testfälle: de-Zahl bei nur vorläufigem de-Code, letzter Messtag 28.12., Einzahl der Anfrage
+  («wanderschuh herren»), letzter Einfrier-Tag, Preistabelle mit 7 Spalten.
+- Ein kleiner Fehler behoben: der Hinweis «neues Feed-Label X» fiel aus der Ampelzeile, wenn GA4 fehlte. Er steht jetzt hinter «GA4 ?».
+- Endfassung: `--selbsttest` **335 Prüfungen**, `--mutation` **233 von 233** (23:06–23:14 UTC, von einer Kopie), Prüfer-Probe 46 von 46.
+- Offen (niedrig): Die Routine schreibt Kollektions-SEO-Titel mit `SCHARF=1 automation/seo_kollektion_suchbegriff.py`; dass der Eintrag «frei» ist
+  und höchstens 5 je Woche geschrieben werden, prüft dort kein Werkzeug (die Arbeitsliste nennt den Status, das Schreibwerkzeug liest ihn nicht).

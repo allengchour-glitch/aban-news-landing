@@ -31,8 +31,9 @@ BEFEHLE
         Abschnitt 7 «Preise» aus dem Trockenlauf-Bericht dropship/PREIS-BENCHMARK-1612.md, wenn er höchstens 7 T alt ist — nie --scharf)
   --pfad                             wohin geschrieben würde (der Selbsttest fragt das die Kopie, BEVOR er sie schreiben lässt)
   --selbsttest                       Fälle je Regel + Gegenproben, Befehle an einer Kopie an einem anderen Pfad (kein Netz, nur Wegwerf-Ordner)
-  --mutation                         jede Schutzbedingung einzeln ausgebaut: der Selbsttest der Kopie MUSS fallen
-Umgebung: GOOGLE_DATEN_ORDNER (statt dropship/), GOOGLE_DATEN_JETZT (ISO-Zeit mit Zone statt der Uhr).
+  --mutation                         jede Schutzbedingung einzeln ausgebaut: der Selbsttest der Kopie MUSS fallen (4 Kopien gleichzeitig, ~10 min;
+        eine Zeitüberschreitung zählt NICHT als erkannt). Von einer Kopie an einem anderen Pfad starten.
+Umgebung: GOOGLE_DATEN_ORDNER (statt dropship/), GOOGLE_DATEN_JETZT (ISO-Zeit mit Zone statt der Uhr), GOOGLE_DATEN_MUTATION_NUR (Muster: Teilprobe).
 
 EINGABE STAND.json (Dateipfade absolut; «DATEI@N» = Antwort ab startRow N, «ende=N» = Zeilenzahl, wenn die letzte Datei hasMore=true meldet):
   {"datum": "JJJJ-MM-TT" (= UTC-Tag von gelesen_utc), "gelesen_utc": "…Z",
@@ -47,7 +48,7 @@ EINGABE STAND.json (Dateipfade absolut; «DATEI@N» = Antwort ab startRow N, «e
                 "angebote_28t": [["shopify_zz_<pid>_<vid>","Titel","ORGANIC",impr,klicks], …] oder {"datei": …},
                 "angebote_summe": [["ORGANIC",klicks,impr], …]}                     performance [marketing_method] 28 T (Pflicht bei abgeschriebener
                                   Liste; Gratis-Klicks exakt, Impressionen der Liste ≤ Summe — Google meldet Angebote unter ~20 Impr. mit 0)
-  Weicht eine Merchant-Quersumme ab, wird NUR Merchant abgelehnt (Tagesdatei: {"fehlt": …, "zustand": "abgelehnt"}); weicht die GA4-Sitzungssumme
+  Weicht eine Merchant-Quersumme ab oder fehlt sie bei abgeschriebenen Zeilen, wird NUR Merchant abgelehnt (Tagesdatei: {"fehlt": …, "zustand": "abgelehnt"}); weicht die GA4-Sitzungssumme
   mehr als 2 % ab, wird NUR GA4 «unklar» — der Rest des Stands wird eingetragen (Exit 1). Sekunden und Warenkörbe bleiben exakt (sonst Exit 2).
    "gsc": {"tage_land": ["DATEI", "DATEI@250"], "seiten": [...], "anfrage_seite": [...],   OpenSEO: [date,country] / [page] / [query,page], 28 T
            "seiten_7t": [...], "seiten_vorwoche": [...]},                          nur montags (beide oder keines)
@@ -855,7 +856,7 @@ def merchant_leistung(x, gestern, quersumme=None):
     abweichung = []
     if quersumme is None:
         if abgeschrieben:
-            raise Fehler("merchant.leistung_summe fehlt — die Quersumme je 7-T-Fenster (segments [\"marketing_method\"]) mitgeben")
+            raise QuelleAbgelehnt("merchant.leistung_summe fehlt — die Quersumme je 7-T-Fenster (segments [\"marketing_method\"]) mitgeben")
     else:
         if not isinstance(quersumme, dict):
             raise Fehler("merchant.leistung_summe: {\"7t\": [[methode, klicks, impr], …], \"vorwoche\": […]} erwartet")
@@ -911,7 +912,7 @@ def merchant_angebote(x, quersumme=None):
     abweichung = []
     if quersumme is None:
         if abgeschrieben:
-            raise Fehler("merchant.angebote_summe fehlt — die Quersumme 28 T (segments [\"marketing_method\"]) mitgeben")
+            raise QuelleAbgelehnt("merchant.angebote_summe fehlt — die Quersumme 28 T (segments [\"marketing_method\"]) mitgeben")
     else:
         soll = _methoden_summe(quersumme, "merchant.angebote_summe")["ORGANIC"]
         if org[0] != soll[0] or org[1] > soll[1] + max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll[1]):
@@ -1397,8 +1398,10 @@ def regeln(st, vor, jetzt):
                     warn.append(f"Ablehnungen {code} +{n - n0}{_importer_text(w)}")
         if vm and m["sprachen"] is not None and vm.get("sprachen") is not None and m["sprachen"] != vm["sprachen"]:
             warn.append(f"Feed-Sprachen {','.join(vm['sprachen'])} → {','.join(m['sprachen'])}")
-        if vm and m.get("feed_labels") is not None and vm.get("feed_labels") is not None:
-            for label in sorted(set(m["feed_labels"]) - set(vm["feed_labels"])):
+        if m.get("feed_labels") is not None:
+            # Vergleich: Labels des Vortags; kennt der Vortag das Feld nicht (alter Stand, kein Vortag), gilt das eine bekannte Label
+            bekannt = set(vm["feed_labels"]) if vm and vm.get("feed_labels") is not None else {FEED_LABEL_STANDARD}
+            for label in sorted(set(m["feed_labels"]) - bekannt):
                 hinw.append(f"neues Feed-Label {label}")
     g = st["gsc"]
     if "fehlt" not in g:
@@ -1458,7 +1461,7 @@ def zeile_bauen(st, vor, warn, hinw):
         teile.append(f"Suche {kl[0]} Klicks/7 T ({_prozent(kl)})")
     a = st["ga4"]
     if "fehlt" in a:
-        teile.append("GA4 ?")
+        teile.append("GA4 ?" + (f" ({', '.join(hinw)})" if hinw else ""))     # Hinweise (neues Feed-Label) gehen ohne GA4 nicht verloren
     else:
         k = a["kennzahlen"]
         teil = f"GA4 {_fmt(k['kaeufe_gefunden']) or '?'} Käufe gegen {_fmt(k['bestellungen_erwartet']) or '?'} Bestellungen"
@@ -1640,7 +1643,9 @@ def status_produkt(pid, datum, sp):
     return "frei", "automation/seo_suchbegriff_titel.py"
 
 
-MARKE_RE = re.compile(r"lu+x+e?s+t[iy]+l")   # luxestyle, luxe style, luxestyle.ch, luxstyle, luxestil … (auf Buchstaben verdichtet)
+# luxestyle, luxe style, luxe-style, luxestyle.ch, luxestyle ch, luxstyle, luxestil, luxestyl … — mit Wortgrenze: «deluxe style» und
+# «luxe styling» sind KEINE Markenanfragen (Hausregel Wortgrenzen, CLAUDE.md 9b)
+MARKE_RE = re.compile(r"(?<![a-z])lu+x+e?[ ._-]*s+t[iy]+l+e?(?:[ ._-]*ch)?(?![a-z])")
 _STOPP = {"fuer", "und", "mit", "der", "die", "das", "den", "dem", "von", "kaufen", "online", "guenstig", "schweiz", "pour", "les", "des", "avec",
           "the", "and", "for", "per", "con"}
 
@@ -1654,8 +1659,8 @@ def _klein(text):
 
 def ist_marke(anfrage):
     """Marken- oder Navigationsanfrage: ihre Klicks gehören der Startseite, sie ist kein Titel-Kandidat (Befund 5: «luxestyle» machte
-    /pages/alle-kategorien zum Kandidaten). Geprüft auf den Buchstaben allein: «luxe style», «luxestyle.ch», «LuxeStyle CH», «lux-style»."""
-    return bool(MARKE_RE.search(re.sub(r"[^a-z]", "", _klein(anfrage))))
+    /pages/alle-kategorien zum Kandidaten). Schreibvarianten: «luxe style», «luxestyle.ch», «LuxeStyle CH», «lux-style», «luxestyle shop»."""
+    return bool(MARKE_RE.search(_klein(anfrage)))
 
 
 def _stamm(w):
@@ -1946,6 +1951,13 @@ def _fixture(td):
     aq = [{"keys": ["wanderschuhe herren", U + "/collections/wanderschuhe-trekking"], "clicks": 0, "impressions": 1381, "position": 10.5},
           {"keys": ["rizinusöl wickel", U + "/products/rizinus"], "clicks": 5, "impressions": 357, "position": 8.6},
           {"keys": ["luxestyle", U + "/"], "clicks": 13, "impressions": 17, "position": 1.0},
+          {"keys": ["luxestyle", U + "/pages/alle-kategorien"], "clicks": 0, "impressions": 30, "position": 1.8},     # Befund 5: wäre «frei», entgangen 3,0
+          {"keys": ["wanderschuhe herren", U + "/collections/herren-wanderschuhe"], "clicks": 0, "impressions": 6, "position": 14.0},
+          {"keys": ["yogamatte", U + "/collections/yoga-zubehoer"], "clicks": 0, "impressions": 300, "position": 8.0},
+          {"keys": ["bergschuhe", U + "/collections/outdoor"], "clicks": 0, "impressions": 200, "position": 9.0},
+          {"keys": ["bergschuhe", U + "/fr/collections/versuch-koll"], "clicks": 0, "impressions": 4, "position": 30.0},   # Versuchsseite rankt mit
+          {"keys": ["grenze anfrage", U + "/collections/grenz-kand"], "clicks": 0, "impressions": 100, "position": 15.0},   # entgangen genau 1,0 → Kandidat
+          {"keys": ["kleine anfrage", U + "/collections/klein-kand"], "clicks": 0, "impressions": 50, "position": 15.0},    # entgangen 0,5 → kein Kandidat
           {"keys": ["versuch", U + "/collections/versuch-koll"], "clicks": 0, "impressions": 200, "position": 12.0},
           {"keys": ["zu wenig", U + "/pages/faq"], "clicks": 0, "impressions": 9, "position": 5.0},
           {"keys": ["zu weit", U + "/collections/frei"], "clicks": 0, "impressions": 50, "position": 21.5}]
@@ -1969,7 +1981,9 @@ def _fixture(td):
     json.dump({"merchantCenterId": "5797470070", "rows": [roh("de", 1, 11, ov), roh("fr", 1, 11, ov), roh("it", 1, 11, ov), roh("it", 2, 21, ov)],
                "nextPageToken": "weiter"}, open(s1, "w", encoding="utf-8"))
     s2 = os.path.join(td, "sperren_2.txt")
-    open(s2, "w", encoding="utf-8").write("# seite=2 zeilen=5 nextPageToken=null\n"
+    open(s2, "w", encoding="utf-8").write("# seite=2 zeilen=7 nextPageToken=null\n"
+                                          "de 7 71 image_link_pending_crawl:FREE_LISTINGS,SHOPPING_ADS\n"
+                                          "fr 7 71 image_link_pending_crawl:FREE_LISTINGS,SHOPPING_ADS\n"
                                           "de 3 31 landing_page_error:FREE_LISTINGS,SHOPPING_ADS\n"
                                           "de 4 41 item_limit_reached_ads_css:SHOPPING_ADS,DISPLAY_ADS\n"
                                           "de 5 51 tobacco_policy_violation:FREE_LISTINGS\n"
@@ -1977,7 +1991,8 @@ def _fixture(td):
                                           "fr 6 61 image_too_small:FREE_LISTINGS\n")
     produkte = {"1": {"status": "ACTIVE", "onG": True, "vids": {"11"}}, "2": {"status": "ACTIVE", "onG": True, "vids": {"21"}},
                 "3": {"status": "DRAFT", "onG": True, "vids": {"31"}}, "4": {"status": "ACTIVE", "onG": True, "vids": {"41"}},
-                "5": {"status": "ACTIVE", "onG": True, "vids": {"52"}}, "6": {"status": "ACTIVE", "onG": False, "vids": {"61"}}}
+                "5": {"status": "ACTIVE", "onG": True, "vids": {"52"}}, "6": {"status": "ACTIVE", "onG": False, "vids": {"61"}},
+                "7": {"status": "ACTIVE", "onG": True, "vids": {"71"}, "erstellt": "2026-12-20T12:00:00Z"}}   # 30 h alt am 21.12. 18:00 → Wartezustand
     # Merchant-Leistung (echte Zahlen vom 21.12.2026, segments [date, marketing_method] 07.–20.12.)
     org = {"07": (3, 99), "08": (3, 99), "09": (4, 91), "10": (1, 105), "11": (4, 132), "12": (3, 66), "13": (2, 123), "14": (1, 74),
            "15": (0, 119), "16": (0, 43), "17": (0, 143), "18": (0, 74), "19": (2, 172), "20": (0, 368)}
@@ -1988,7 +2003,10 @@ def _fixture(td):
                 ["shopify_zz_16592643817863_66048961905031", "Rizinusöl-Wickel Schweiz: Bauch & Nacken", "ORGANIC", 243, 17],
                 ["shopify_zz_16789755593095_68513061208455", "Business-Armbanduhr – mechanisch", "ORGANIC", 209, 0],
                 ["shopify_zz_16789755593095_68513061208455", "Business-Armbanduhr – mechanisch", "ADS", 900, 9],
-                ["shopify_zz_15427283157377_55792263954817", "T-Shirt bedrucken", "ORGANIC", 63, 0]]
+                ["shopify_zz_15427283157377_55792263954817", "T-Shirt bedrucken", "ORGANIC", 63, 0],
+                ["shopify_zz_15000000000001_1", "Genau 150 Impressionen", "ORGANIC", 150, 1],        # Grenze M_TITEL_MIN_IMPR: 150 zählt, 0,67 % < 1 %
+                ["shopify_zz_15000000000002_1", "Version gross", "ORGANIC", 120, 5],                 # nur EINE Version ≥ 100 → kein Versionsvergleich
+                ["shopify_zz_15000000000002_1", "Version klein", "ORGANIC", 99, 5]]
     # GA4 (echte Zahlen 13.–20.12.2026, CH/LI)
     tage = [["2026-12-13", 214, 3702, 7], ["2026-12-14", 120, 1965, 4], ["2026-12-15", 83, 1424, 0], ["2026-12-16", 97, 1132, 1],
             ["2026-12-17", 69, 1465, 0], ["2026-12-18", 4838, 1535, 6], ["2026-12-19", 22328, 2606, 0], ["2026-12-20", 21626, 2119, 2]]
@@ -2008,18 +2026,27 @@ def _fixture(td):
                                {"seite": "/", "sitzungen": 75, "warenkoerbe": 7, "kaeufe": 1, "absprung": 0.23, "sekunden": 221.3},
                                {"seite": "/collections/uhren-auswahl", "sitzungen": 32, "warenkoerbe": 0, "kaeufe": 0, "absprung": 0.69, "sekunden": 16.3},
                                {"seite": "/products/abgraser", "sitzungen": 40, "warenkoerbe": 0, "kaeufe": 0, "absprung": 1.0, "sekunden": 0},
-                               {"seite": "/collections/klein", "sitzungen": 29, "warenkoerbe": 0, "kaeufe": 0, "absprung": 0.5, "sekunden": 20}]},
+                               {"seite": "/collections/klein", "sitzungen": 29, "warenkoerbe": 0, "kaeufe": 0, "absprung": 0.5, "sekunden": 20},
+                               # Klickqualität braucht BEIDES (Absprung ≥ 90 % UND < 10 s); Grenzen: genau 90 % / 9,9 s und genau 30 Sitzungen
+                               {"seite": "/collections/hoch-absprung", "sitzungen": 50, "warenkoerbe": 0, "kaeufe": 0, "absprung": 0.95, "sekunden": 40},
+                               {"seite": "/collections/kurz", "sitzungen": 45, "warenkoerbe": 0, "kaeufe": 0, "absprung": 0.5, "sekunden": 4},
+                               {"seite": "/collections/grenze", "sitzungen": 31, "warenkoerbe": 0, "kaeufe": 0, "absprung": 0.9, "sekunden": 9.9},
+                               {"seite": "/collections/dreissig", "sitzungen": 30, "warenkoerbe": 0, "kaeufe": 0, "absprung": 0.5, "sekunden": 20}]},
               open(shop, "w", encoding="utf-8"))
     return {"tl": [f_tl1, f"{f_tl2}@30"], "se": [f_se], "aq": [f_aq], "neu": [f_neu], "alt": [f_alt], "s1": s1, "s2": s2, "produkte": produkte,
-            "leistung": leistung, "angebote": angebote, "tage": tage, "kaeufe": kaeufe, "shop": shop}
+            "leistung": leistung, "angebote": angebote, "tage": tage, "kaeufe": kaeufe, "shop": shop,
+            # Quersummen aus dem Zusatz-Aufruf segments ["marketing_method"]: ADS 7 T mit 7'585 statt 7'584 (so gemessen am 21.12., Toleranz);
+            # 28 T mit einer zweiten ORGANIC-Zeile 0/0 (so gemessen) und mehr Impressionen als die Liste (kleine Angebote meldet Google mit 0).
+            "leistung_summe": {"7t": [["ORGANIC", 3, 993], ["ADS", 83, 7585]], "vorwoche": [["ORGANIC", 20, 715], ["ADS", 97, 9268]]},
+            "angebote_summe": [["ORGANIC", 41, 1500], ["ORGANIC", 0, 0], ["ADS", 9, 900]]}
 
 
 def _roh_stand(fx, sperren_aus, **ueber):
     roh = {"datum": "2026-12-21", "gelesen_utc": "2026-12-21T17:45:00Z",
            "quelle": {"merchant": "HYPD merchant_center_* 5797470070", "gsc": "OpenSEO get_search_console_performance", "ga4": "HYPD properties/561291627",
                       "shopify": "tools/google_daten_stand.py --shopify"},
-           "merchant": {"konto_probleme": 0, "leistung_tage": fx["leistung"], "versand_veraltet_prozent": 46, "sperren": {"datei": sperren_aus},
-                        "angebote_28t": fx["angebote"]},
+           "merchant": {"konto_probleme": 0, "leistung_tage": fx["leistung"], "leistung_summe": fx["leistung_summe"], "versand_veraltet_prozent": 46,
+                        "sperren": {"datei": sperren_aus}, "angebote_28t": fx["angebote"], "angebote_summe": fx["angebote_summe"]},
            "gsc": {"tage_land": fx["tl"], "seiten": fx["se"], "anfrage_seite": fx["aq"], "seiten_7t": fx["neu"], "seiten_vorwoche": fx["alt"]},
            "ga4": {"tage": fx["tage"], "tage_summe": [49748, 15948, 20], "kaeufe": fx["kaeufe"], "kaeufe_summe": [4, 137.38]},
            "shopify": {"datei": fx["shop"]}}
@@ -2097,7 +2124,12 @@ def selbsttest():
         p27s = _gsc_datei(td, "kurzs.json", ("page",), "2026-11-22", "2026-12-18", [], False)
         wirft("Fenster ≠ 28 T", lambda: gsc_kennzahlen(gsc_lesen([p27], ("date", "country"), "t"), gsc_lesen([p27s], ("page",), "s")), "nicht 28 Tage")
         tz = titel_zeilen(gsc_lesen(fx["aq"], ("query", "page"), "a")[2])
-        gleich("Titelzeilen: ≥ 10 Impr. und Pos. ≤ 20,99 (4 von 6)", [r[1] for r in tz], ["wanderschuhe herren", "rizinusöl wickel", "versuch", "luxestyle"])
+        gleich("Titelzeilen: ≥ 10 Impr. und Pos. ≤ 20,99 (9 von 13)", [r[1] for r in tz],
+               ["wanderschuhe herren", "rizinusöl wickel", "yogamatte", "bergschuhe", "versuch", "grenze anfrage", "kleine anfrage", "luxestyle", "luxestyle"])
+        asn = anfrage_seiten(gsc_lesen(fx["aq"], ("query", "page"), "a")[2], {"wanderschuhe herren", "bergschuhe"})
+        gleich("anfrage_seiten: ALLE Seiten der Anfrage, auch unter 10 Impressionen", {q: [_pfad_von(s[0]) for s in v] for q, v in asn.items()},
+               {"bergschuhe": ["/collections/outdoor", "/fr/collections/versuch-koll"],
+                "wanderschuhe herren": ["/collections/wanderschuhe-trekking", "/collections/herren-wanderschuhe"]})
         w = woche_zeilen(gsc_lesen(fx["neu"], ("page",), "n"), gsc_lesen(fx["alt"], ("page",), "a"))
         gleich("Woche: Zwillinge zusammengezählt", sorted(r[0] for r in w["zeilen"]), ["/collections/powerbanks", "/collections/yoga", "/products/rizinus", "/products/tasse"])
         gleich("Woche: Tasse fr+de zusammen (224 gegen 181)", [r for r in w["zeilen"] if r[0] == "/products/tasse"][0][1:], [224, 0, 181, 0])
@@ -2108,13 +2140,13 @@ def selbsttest():
         gleich("CTR-Annahme 21 → 0", ctr_annahme(21.0), 0.0)
         # --- Merchant-Sperren ---
         zeilen = sperren_seiten([fx["s1"], fx["s2"]])
-        gleich("Sperren: 9 Zeilen aus roh + Kurzzeilen", len(zeilen), 9)
-        frag, liste = sperren_auswerten(zeilen, fx["produkte"])
-        gleich("Sperren: abgelehnt (Gratis) 5, lebend 2, de 1", (frag["abgelehnt"], frag["abgelehnt_lebend"], frag["abgelehnt_lebend_de"]), (5, 2, 1))
+        gleich("Sperren: 11 Zeilen aus roh + Kurzzeilen", len(zeilen), 11)
+        frag, liste = sperren_auswerten(zeilen, fx["produkte"], JETZT)
+        gleich("Sperren: abgelehnt (Gratis) 6, lebend 2, de 1", (frag["abgelehnt"], frag["abgelehnt_lebend"], frag["abgelehnt_lebend_de"]), (6, 2, 1))
         gleich("Sperren: Klasse Overlay de/fr/it", {k: frag["klassen"]["image_unwanted_overlays"][k] for k in ("de", "fr", "it", "produkte")},
                {"de": 1, "fr": 1, "it": 2, "produkte": 2})
         gleich("Sperren: nur lebende Klassen", sorted(frag["klassen"]), ["image_unwanted_overlays"])
-        gleich("Sperren: Arten", frag["arten"], {"draft": 1, "lebend": 2, "ohneG": 1, "tot": 1})
+        gleich("Sperren: Arten", frag["arten"], {"draft": 1, "lebend": 2, "ohneG": 1, "tot": 1, "warten": 1})
         gleich("Sperren: Feed-Sprachen", frag["feed_sprachen"], ["de", "fr", "it"])
         gleich("Sperren: Stand-Format (codes = Vereinigung)", [a for a in liste if a["pid"] == "1"][0]["codes"], {"image_unwanted_overlays": ["FREE_LISTINGS", "SHOPPING_ADS"]})
         gleich("Sperren: codes_je_sprache", sorted([a for a in liste if a["pid"] == "5"][0]["codes_je_sprache"]), ["de", "fr"])
@@ -2129,20 +2161,92 @@ def selbsttest():
         wirft("Kurzzeilen: letzte Seite mit Token", lambda: sperren_seiten([fx["s1"], k_token]), "letzte Seite mit nextPageToken")
         wirft("Sperren: dieselbe Seite zweimal", lambda: sperren_seiten([fx["s1"], fx["s1"], fx["s2"]]), "doppelt")
         kurz_falsch = os.path.join(td, "k2.txt")
-        open(kurz_falsch, "w", encoding="utf-8").write(open(fx["s2"], encoding="utf-8").read().replace("zeilen=5", "zeilen=6"))
-        wirft("Kurzzeilen: Zeilenzahl ≠ Kopf", lambda: sperren_seiten([fx["s1"], kurz_falsch]), "Kopf sagt 6")
+        open(kurz_falsch, "w", encoding="utf-8").write(open(fx["s2"], encoding="utf-8").read().replace("zeilen=7", "zeilen=8"))
+        wirft("Kurzzeilen: Zeilenzahl ≠ Kopf", lambda: sperren_seiten([fx["s1"], kurz_falsch]), "Kopf sagt 8")
         open(kurz_falsch, "w", encoding="utf-8").write("# zeilen=1 nextPageToken=null\nde 1 11 image_unwanted_overlays:free\n")
         wirft("Kurzzeilen: Ziel klein geschrieben", lambda: sperren_seiten([kurz_falsch]), "kein code:ZIEL")
+        # --- Befund 1: Import-Wartezustand (vorläufige Crawl-Codes junger Produkte) ---
+        gleich("Wartecode: pending/slow crawl ja, inhaltliche Sperren nein",
+               [ist_wartecode(c) for c in ("image_link_pending_crawl", "image_link_slow_crawl", "pending_initial_policy_review", "image_too_small",
+                                           "image_link_internal_error", "landing_page_error", "image_unwanted_overlays", "suspending_policy")],
+               [True, True, True, False, False, False, False, False])
+        gleich("Wartezustand: junges Produkt mit NUR pending crawl zählt nicht als lebende Sperre und in keiner Klasse",
+               (frag["import_warten"], frag["import_warten_de"], "image_link_pending_crawl" in frag["klassen"],
+                {k: frag["wartezustand"]["image_link_pending_crawl"][k] for k in ("de", "fr", "it", "produkte", "jung48")}),
+               (1, 1, False, {"de": 1, "fr": 1, "it": 0, "produkte": 1, "jung48": 1}))
+        gleich("Wartezustand: steht je Angebot in der Stand-Datei", [(a["pid"], a["wartezustand"], a["erstellt"]) for a in liste if a["pid"] in ("1", "7")],
+               [("1", False, None), ("7", True, "2026-12-20T12:00:00Z")])
+
+        def wz(alter_h, *codes, pid="7", sprachen=("de", "fr")):
+            """Ein lebendes Angebot, alter_h Stunden alt (None = Anlagedatum unbekannt) → Fragment."""
+            p = {"status": "ACTIVE", "onG": True, "vids": {"71"}}
+            if alter_h is not None:
+                p["erstellt"] = _iso(JETZT - dt.timedelta(minutes=round(alter_h * 60)))
+            zl = [{"sprache": s, "label": FEED_LABEL_STANDARD, "pid": pid, "vid": "71", "titel": "", "codes": {c: [FREE] for c in codes}} for s in sprachen]
+            return sperren_auswerten(zl, {pid: p}, JETZT)[0]
+
+        def kurz(f):
+            return (f["abgelehnt_lebend"], f["import_warten"], sorted(f["klassen"]), sorted(f["wartezustand"]))
+        gleich("Wartezustand: 71 h 59 min alt → wartet noch", kurz(wz(71.98, "image_link_pending_crawl")), (0, 1, [], ["image_link_pending_crawl"]))
+        gleich("Wartezustand-Grenze: genau 72 h alt und der Code bleibt → echte Sperre", kurz(wz(72, "image_link_pending_crawl")),
+               (1, 0, ["image_link_pending_crawl"], []))
+        gleich("Wartezustand: slow crawl nach 5 T → echte Sperre", kurz(wz(120, "image_link_slow_crawl")), (1, 0, ["image_link_slow_crawl"], []))
+        gleich("Wartezustand: Anlagedatum unbekannt → gilt als ALT (lieber ein Alarm zu viel)", kurz(wz(None, "image_link_pending_crawl")),
+               (1, 0, ["image_link_pending_crawl"], []))
+        gleich("Wartezustand: junges Produkt mit inhaltlicher Sperre zählt sofort", kurz(wz(2, "image_too_small")), (1, 0, ["image_too_small"], []))
+        gleich("Wartezustand: junges Produkt mit pending UND inhaltlicher Sperre → lebend, Klasse nur die inhaltliche",
+               kurz(wz(2, "image_link_pending_crawl", "image_too_small")), (1, 0, ["image_too_small"], ["image_link_pending_crawl"]))
+        gleich("Wartezustand: nur im fr-Feed → import_warten_de 0", (wz(2, "image_link_pending_crawl", sprachen=("fr",))["import_warten"],
+                                                                     wz(2, "image_link_pending_crawl", sprachen=("fr",))["import_warten_de"]), (1, 0))
+        gleich("ohne Shop: Wartezustand unbekannt", (sperren_auswerten(zeilen, None, JETZT)[0]["import_warten"], sperren_auswerten(zeilen, None, JETZT)[0]["wartezustand"]),
+               (None, None))
+        zl_df = [{"sprache": "de", "label": FEED_LABEL_STANDARD, "pid": "7", "vid": "71", "titel": "", "codes": {"image_link_pending_crawl": [FREE]}},
+                 {"sprache": "fr", "label": FEED_LABEL_STANDARD, "pid": "7", "vid": "71", "titel": "", "codes": {"image_too_small": [FREE]}}]
+        f_df = sperren_auswerten(zl_df, {"7": {"status": "ACTIVE", "onG": True, "vids": {"71"}, "erstellt": _iso(JETZT - dt.timedelta(hours=2))}}, JETZT)[0]
+        gleich("Wartezustand: jung, de nur vorläufig, fr inhaltlich → lebend 1, aber NICHT im de-Feed (Prüfer Spur 1)",
+               (f_df["abgelehnt_lebend"], f_df["abgelehnt_lebend_de"], f_df["import_warten"]), (1, 0, 0))
+        # Importer-Regel der Späher als Code: ≥ 80 % der Produkte einer Klasse jünger als 48 h
+        def klasse(alter_liste):
+            zl = [{"sprache": "de", "label": FEED_LABEL_STANDARD, "pid": str(100 + i), "vid": "1", "titel": "", "codes": {"image_too_small": [FREE]}}
+                  for i in range(len(alter_liste))]
+            pr = {str(100 + i): {"status": "ACTIVE", "onG": True, "vids": {"1"}, "erstellt": _iso(JETZT - dt.timedelta(minutes=round(a * 60)))}
+                  for i, a in enumerate(alter_liste)}
+            return sperren_auswerten(zl, pr, JETZT)[0]["klassen"]["image_too_small"]
+        gleich("Importer-Regel: 4 von 5 Produkten < 48 h = genau 80 % → Importer", (klasse([1, 2, 3, 47.9, 200])["jung48"], importer_ursache(klasse([1, 2, 3, 47.9, 200]))), (4, True))
+        gleich("Importer-Regel: 3 von 4 (75 %) → kein Importer-Hinweis", importer_ursache(klasse([1, 2, 3, 200])), False)
+        gleich("Importer-Grenze: genau 48 h alt ist nicht mehr jung", klasse([48, 48, 48, 48, 48])["jung48"], 0)
+        gleich("Importer-Regel: Klasse ohne Produkte / alter Stand ohne jung48 → nie Importer", (importer_ursache({"produkte": 0, "jung48": 0}), importer_ursache({"produkte": 3})), (False, False))
+        # --- Befund 11: zweites Feed-Label ist kein Doppel ---
+        def seite(name, *ids, token=None):
+            p = os.path.join(td, name)
+            json.dump({"rows": [{"id": i, "itemIssues": [{"type": {"code": "image_too_small"}, "severity": {"severityPerReportingContext": [
+                {"reportingContext": FREE, "disapprovedCountries": ["CH"]}]}}]} for i in ids], "nextPageToken": token}, open(p, "w", encoding="utf-8"))
+            return p
+        zl2 = sperren_seiten([seite("lab.json", "de~CHF_99383214465~shopify_ZZ_1_11", "de~EUR_555~shopify_ZZ_1_11", "fr~CHF_99383214465~shopify_ZZ_1_11")])
+        gleich("Feed-Label: dasselbe Angebot unter zwei Labels sind zwei Zeilen, kein «doppelt»", len(zl2), 3)
+        f2 = sperren_auswerten(zl2, {"1": {"status": "ACTIVE", "onG": True, "vids": {"11"}}}, JETZT)
+        gleich("Feed-Label: gezählt je Label, das Angebot zählt einmal", (f2[0]["feed_labels"], f2[0]["angebote"], f2[0]["abgelehnt_lebend"], f2[1][0]["feed_labels"]),
+               ({"CHF_99383214465": 2, "EUR_555": 1}, 1, 1, ["CHF_99383214465", "EUR_555"]))
+        wirft("Feed-Label: dieselbe Zeile im SELBEN Label zweimal bleibt «doppelt»",
+              lambda: sperren_seiten([seite("lab2.json", "de~EUR_555~shopify_ZZ_1_11", "de~EUR_555~shopify_ZZ_1_11")]), "doppelt")
+        k_lab = os.path.join(td, "k_lab.txt")
+        open(k_lab, "w", encoding="utf-8").write("# zeilen=3 nextPageToken=null\nde 1 11 image_too_small:FREE_LISTINGS\nde~EUR_555 1 11 image_too_small:FREE_LISTINGS\n"
+                                                 "fr~EUR_555 1 11 image_too_small:FREE_LISTINGS\n")
+        gleich("Kurzzeilen: Sprache mit Feed-Label (ohne Label gilt das Standard-Label)", sorted((z["sprache"], z["label"]) for z in sperren_seiten([k_lab])),
+               [("de", "CHF_99383214465"), ("de", "EUR_555"), ("fr", "EUR_555")])
+        open(k_lab, "w", encoding="utf-8").write("# zeilen=1 nextPageToken=null\nde~EUR-555! 1 11 image_too_small:FREE_LISTINGS\n")
+        wirft("Kurzzeilen: kaputtes Feed-Label", lambda: sperren_seiten([k_lab]), "keine Kurzzeile")
         # --- Merchant-Leistung ---
-        lz, f7m = merchant_leistung(fx["leistung"], dt.date(2026, 12, 20))
+        lz, f7m, abw = merchant_leistung(fx["leistung"], dt.date(2026, 12, 20), fx["leistung_summe"])
+        gleich("Merchant-Quersumme stimmt (ADS-Impressionen 7'584 gegen 7'585 liegt in der Toleranz)", abw, [])
         gleich("Merchant gratis Klicks [3, 20]", lz["gratis_klicks_7t"], [3, 20])
         gleich("Merchant gratis Impr. [993, 715]", lz["gratis_impr_7t"], [993, 715])
         gleich("Merchant bezahlt Klicks [83, 97]", lz["bezahlt_klicks_7t"], [83, 97])
         gleich("Merchant Fenster", f7m, ["2026-12-14", "2026-12-20"])
-        wirft("Merchant: Tag nach gestern", lambda: merchant_leistung(fx["leistung"] + [["2026-12-21", "ORGANIC", 0, 1]], dt.date(2026, 12, 20)), "ausserhalb")
-        wirft("Merchant: doppelter Tag", lambda: merchant_leistung(fx["leistung"] + [["2026-12-20", "ORGANIC", 0, 1]], dt.date(2026, 12, 20)), "doppelt")
-        wirft("Merchant: Klicks > Impressionen", lambda: merchant_leistung([["2026-12-20", "ORGANIC", 5, 4]], dt.date(2026, 12, 20)), "Klicks bei")
-        wirft("Merchant: Methode unbekannt", lambda: merchant_leistung([["2026-12-20", "FREE", 1, 4]], dt.date(2026, 12, 20)), "Methode")
+        wirft("Merchant: Tag nach gestern", lambda: merchant_leistung(fx["leistung"] + [["2026-12-21", "ORGANIC", 0, 1]], dt.date(2026, 12, 20), fx["leistung_summe"]), "ausserhalb")
+        wirft("Merchant: doppelter Tag", lambda: merchant_leistung(fx["leistung"] + [["2026-12-20", "ORGANIC", 0, 1]], dt.date(2026, 12, 20), fx["leistung_summe"]), "doppelt")
+        wirft("Merchant: Klicks > Impressionen", lambda: merchant_leistung([["2026-12-20", "ORGANIC", 5, 4]], dt.date(2026, 12, 20), fx["leistung_summe"]), "Klicks bei")
+        wirft("Merchant: Methode unbekannt", lambda: merchant_leistung([["2026-12-20", "FREE", 1, 4]], dt.date(2026, 12, 20), fx["leistung_summe"]), "Methode")
         roh_perf = os.path.join(td, "perf.json")
         json.dump({"rows": [{"marketingMethod": "ORGANIC", "date": {"year": 2026, "month": 12, "day": 19}, "clicks": "2", "impressions": "172"}],
                    "nextPageToken": None}, open(roh_perf, "w", encoding="utf-8"))
@@ -2151,16 +2255,53 @@ def selbsttest():
         json.dump({"rows": [], "nextPageToken": "x"}, open(perf_token, "w", encoding="utf-8"))
         wirft("Merchant: Leistungs-Datei mit nextPageToken", lambda: merchant_leistung({"datei": perf_token}, dt.date(2026, 12, 20)), "nextPageToken")
         wirft("Merchant-Angebote: Datei mit nextPageToken", lambda: merchant_angebote({"datei": perf_token}), "nextPageToken")
-        ang = merchant_angebote(fx["angebote"])
-        gleich("Merchant-Angebote: nur ORGANIC, je Titel", [r[2] for r in ang], [292, 243, 209, 63])
-        wirft("Merchant-Angebote: kaputte ID", lambda: merchant_angebote([["shopify_zz_x", "t", "ORGANIC", 1, 0]]), "Angebots-ID")
+        ang, abw_a = merchant_angebote(fx["angebote"], fx["angebote_summe"])
+        gleich("Angebote-Quersumme stimmt (Gratis-Klicks 41 = 41, Impressionen 1'176 ≤ 1'500, zweite ORGANIC-Zeile addiert)", abw_a, [])
+        gleich("Merchant-Angebote: nur ORGANIC, je Titel", [r[2] for r in ang], [292, 243, 209, 150, 120, 99, 63])
+        wirft("Merchant-Angebote: kaputte ID", lambda: merchant_angebote([["shopify_zz_x", "t", "ORGANIC", 1, 0]], fx["angebote_summe"]), "Angebots-ID")
+        # --- Befund 9: Quersumme aus dem Zusatz-Aufruf segments ["marketing_method"] ---
+        def ls(fenster="7t", methode="ORGANIC", klicks=None, impr=None):
+            d = json.loads(json.dumps(fx["leistung_summe"]))
+            z = [r for r in d[fenster] if r[0] == methode][0]
+            z[1], z[2] = (z[1] if klicks is None else klicks), (z[2] if impr is None else impr)
+            return d
+
+        def abw_l(**k):
+            return merchant_leistung(fx["leistung"], dt.date(2026, 12, 20), ls(**k))[2]
+        enthaelt("Quersumme: 1 Gratis-Klick falsch abgeschrieben (7 T)", abw_l(klicks=4), "Leistung 7t ORGANIC: Tageszeilen 3 Klicks/993 Impr. ≠ Summe 4/993")
+        enthaelt("Quersumme: bezahlte Klicks der Vorwoche falsch", abw_l(fenster="vorwoche", methode="ADS", klicks=96), "Leistung vorwoche ADS")
+        gleich("Quersumme Impressionen: ± 2 ist Rundung", (abw_l(impr=995), abw_l(impr=991)), ([], []))
+        enthaelt("Quersumme Impressionen: 3 daneben (bei 993) ist ein Abschreibfehler", abw_l(impr=996), "Leistung 7t ORGANIC")
+        gleich("Quersumme Impressionen: 0,1 % Toleranz bei grossen Zahlen (7'584 gegen 7'591)", abw_l(methode="ADS", impr=7591), [])
+        enthaelt("Quersumme Impressionen: 7'584 gegen 7'592 liegt darüber", abw_l(methode="ADS", impr=7592), "Leistung 7t ADS")
+        wirft("Quersumme fehlt bei abgeschriebenen Tageszeilen", lambda: merchant_leistung(fx["leistung"], dt.date(2026, 12, 20)), "leistung_summe fehlt")
+        wirft("Quersumme ohne 7-T-Fenster", lambda: merchant_leistung(fx["leistung"], dt.date(2026, 12, 20), {"vorwoche": fx["leistung_summe"]["vorwoche"]}), "leistung_summe.7t fehlt")
+        wirft("Quersumme mit fremder Methode", lambda: merchant_leistung(fx["leistung"], dt.date(2026, 12, 20), dict(fx["leistung_summe"], **{"7t": [["FREE", 3, 993]]})), "ORGANIC")
+        roh_sum = os.path.join(td, "sum7.json")
+        json.dump({"rows": [{"marketingMethod": "ORGANIC", "clicks": "3", "impressions": "993"}, {"marketingMethod": "ADS", "clicks": "83", "impressions": "7585"}]},
+                  open(roh_sum, "w", encoding="utf-8"))
+        gleich("Quersumme als rohe Antwort-Datei", merchant_leistung(fx["leistung"], dt.date(2026, 12, 20), dict(fx["leistung_summe"], **{"7t": {"datei": roh_sum}}))[2], [])
+        gleich("Angebote: nicht geliefert → nichts zu prüfen", merchant_angebote(None), (None, []))
+        enthaelt("Angebote-Quersumme: Gratis-Klicks falsch", merchant_angebote(fx["angebote"], [["ORGANIC", 40, 1500]])[1], "Gratis-Klicks 41 ≠ Summe 40")
+        enthaelt("Angebote-Quersumme: Liste hat mehr Impressionen als die Summe", merchant_angebote(fx["angebote"], [["ORGANIC", 41, 1100]])[1], "Impressionen 1176 > 1100")
+        gleich("Angebote-Quersumme: Liste darf WENIGER Impressionen haben (kleine Angebote fehlen)", merchant_angebote(fx["angebote"], [["ORGANIC", 41, 99999]])[1], [])
+        wirft("Angebote-Quersumme fehlt bei abgeschriebener Liste", lambda: merchant_angebote(fx["angebote"]), "angebote_summe fehlt")
+        wirft("Angebote: mehr Klicks als Impressionen", lambda: merchant_angebote([["shopify_zz_1_1", "t", "ORGANIC", 3, 5]], [["ORGANIC", 5, 10]]), "5 Klicks bei 3 Impressionen")
+        gleich("Angebote: Klick bei 0 gemeldeten Impressionen ist erlaubt (Google meldet kleine Angebote mit 0)",
+               merchant_angebote([["shopify_zz_1_1", "t", "ORGANIC", 0, 1]], [["ORGANIC", 1, 10]]), ([["1", "t", 0, 1]], []))
         # --- GA4 ---
-        kzt, tage, fen = ga4_tage(fx["tage"], [49748, 15948, 20], dt.date(2026, 12, 21))
+        kzt, tage, fen, bot, abw_g = ga4_tage(fx["tage"], [49748, 15948, 20], dt.date(2026, 12, 21))
         gleich("GA4: Bot-Tage 18.–20.12.", [t[0] for t in tage if t[4]], ["2026-12-18", "2026-12-19", "2026-12-20"])
-        gleich("GA4: 14./15.12. ohne Urteil (zu wenige Vortage)", [t[4] for t in tage[:3]], [None, None, None])
+        gleich("GA4: 13.–15.12. mit menschlicher Aufmerksamkeit sind ruhig, auch ohne Referenz", [t[4] for t in tage[:3]], [False, False, False])
         gleich("GA4: Kennzahlen 7 T", kzt, {"warenkoerbe_7t": 13, "bot_tage_7t": 3, "sekunden_je_sitzung_7t": 16.2})
-        wirft("GA4: Quersumme ≠ totals", lambda: ga4_tage(fx["tage"], [49748, 15948, 21], dt.date(2026, 12, 21)), "Quersumme")
-        wirft("GA4: Sitzungen 3 % neben totals", lambda: ga4_tage(fx["tage"], [50900, 15948, 20], dt.date(2026, 12, 21)), "Quersumme")
+        gleich("GA4: Bot-Zusatz (kein Tag ohne Urteil, kein Vorlauf) und keine Sitzungs-Abweichung", (bot, abw_g), ({"ohne_urteil_7t": 0, "referenz_vorlauf": 0}, None))
+        wirft("GA4: Warenkörbe ≠ totals (exakt)", lambda: ga4_tage(fx["tage"], [49748, 15948, 21], dt.date(2026, 12, 21)), "Quersumme")
+        wirft("GA4: Sekunden ≠ totals (exakt)", lambda: ga4_tage(fx["tage"], [49748, 15949, 20], dt.date(2026, 12, 21)), "Quersumme")
+        # Befund 3: die GESCHÄTZTE Sitzungssumme lehnt nicht mehr den ganzen Stand ab — sie macht nur GA4 «unklar»
+        enthaelt("GA4: Sitzungen 3,0 % neben totals → Abweichung statt Abbruch", ga4_tage(fx["tage"], [50900, 15948, 20], dt.date(2026, 12, 21))[4], "weicht 3.0 %")
+        w7 = [[f"2026-12-{14 + i}", 140, 2800, 1] for i in range(7)]      # 980 Sitzungen
+        gleich("GA4-Grenze: genau 2 % (980 gegen 1'000) ist noch keine Abweichung", ga4_tage(w7, [1000, 19600, 7], dt.date(2026, 12, 21))[4], None)
+        enthaelt("GA4-Grenze: 980 gegen 1'001 (2,1 %) ist eine", ga4_tage(w7, [1001, 19600, 7], dt.date(2026, 12, 21))[4], "weicht 2.1 %")
         wirft("GA4: Tag fehlt", lambda: ga4_tage(fx["tage"][:-1], [49748 - 21626, 15948 - 2119, 18], dt.date(2026, 12, 21)), "fehlen 2026-12-20")
         wirft("GA4: Tag nach gestern", lambda: ga4_tage(fx["tage"] + [["2026-12-21", 10, 100, 0]], [49385, 16048, 20], dt.date(2026, 12, 21)), "nach gestern")
         viele = [[f"2026-12-{10 + i:02d}", 100, 1500, 0] for i in range(7)] + [["2026-12-17", 400, 6000, 0]]
@@ -2173,6 +2314,41 @@ def selbsttest():
         lang = [["d1", 100, 1500, 0], ["d2", 100, 1500, 0], ["d3", 100, 1500, 0], ["d4", 10000, 100, 0], ["d5", 10000, 100, 0], ["d6", 10000, 100, 0],
                 ["d7", 400, 40, 0]]
         gleich("Bot: Bot-Tage verschieben den Median NICHT (d7 bleibt Bot)", bot_tage(lang)["d7"], True)
+        def qt(d, sitz=100):
+            return [d, sitz, sitz * 15, 0]        # Menschen: 15 s je Sitzung
+
+        def wt(d, sitz=21000):
+            return [d, sitz, sitz * 0.1, 0]       # Abgraser: 0,1 s je Sitzung
+        gleich("Bot (Befund 4): Tage ohne Urteil werden NIE Referenz (2 ruhige Tage, dann Welle → kein Urteil statt «ruhig»)",
+               bot_tage([qt("d1"), qt("d2"), wt("d3"), wt("d4"), wt("d5"), wt("d6")]),
+               {"d1": False, "d2": False, "d3": None, "d4": None, "d5": None, "d6": None})
+        schleich = [qt("d1"), qt("d2"), qt("d3")] + [wt(f"e{i}", 250) for i in range(7)] + [wt("f", 400)]
+        gleich("Bot: Abgraser-Tage unter der Mengengrenze werden keine Referenz (400 > 3 × 100 bleibt Bot)", bot_tage(schleich)["f"], True)
+        gleich("Bot: Vorlauf aus früheren Ständen gibt der Dauerwelle eine Referenz", (bot_tage([wt("d1"), wt("d2")], [100, 110, 90]), bot_tage([wt("d1"), wt("d2")])),
+               ({"d1": True, "d2": True}, {"d1": None, "d2": None}))
+        gleich("Bot: Vorlauf-Tage ohne Sitzungen zählen nicht (2 echte genügen nicht)", bot_tage([wt("d1")], [0, 0, 100, 110])["d1"], None)
+        gleich("Bot-Grenze: genau 3 s je Sitzung ist menschlich, 2,99 s nicht", (bot_tage([["d1", 100, 300, 0]])["d1"], bot_tage([["d1", 100, 299, 0]])["d1"]), (False, None))
+        welle14 = [wt(f"2026-12-{7 + i:02d}") for i in range(14)]
+        kzw, _, _, botw, _ = ga4_tage(welle14, [294000, 29400, 0], dt.date(2026, 12, 21))
+        gleich("Dauerwelle ohne Referenz: 7 T ohne Urteil, Sekunden leer (nie 0,1 s), 0 «Bot-Tage» nur zusammen mit ohne_urteil",
+               (kzw, botw), ({"warenkoerbe_7t": 0, "bot_tage_7t": 0, "sekunden_je_sitzung_7t": None}, {"ohne_urteil_7t": 7, "referenz_vorlauf": 0}))
+        kzv, _, _, botv, _ = ga4_tage(welle14, [294000, 29400, 0], dt.date(2026, 12, 21),
+                                      {"2026-12-04": 100, "2026-12-05": 110, "2026-12-06": 90, "2026-12-10": 5})
+        gleich("Dauerwelle mit Vorlauf (nur Tage VOR dem Fenster): 7 Bot-Tage", (kzv["bot_tage_7t"], kzv["sekunden_je_sitzung_7t"], botv),
+               (7, None, {"ohne_urteil_7t": 0, "referenz_vorlauf": 3}))
+        # Simulation des Prüfers: ruhig bis 17.12., ab 18.12. anhaltende Welle; je Tag ein Stand, Vorlauf = ruhige Tage der früheren Stände
+        still, vorl = [], {}
+        for n in range(21, 21 + 25):
+            tag = dt.date(2026, 12, 1) + dt.timedelta(days=n - 1)
+            fenster = [(tag - dt.timedelta(days=i)) for i in range(14, 0, -1)]
+            zl_s = [(qt if d < dt.date(2026, 12, 18) else wt)(d.isoformat()) for d in fenster]
+            kzs, tage_s, _, bots, _ = ga4_tage(zl_s, [sum(z[1] for z in zl_s), sum(z[2] for z in zl_s), 0], tag, dict(vorl))
+            for r in tage_s:
+                if r[4] is False and r[2] / r[1] >= BOT_SEKUNDEN:
+                    vorl.setdefault(r[0], r[1])
+            if tag >= dt.date(2026, 12, 25) and (kzs["bot_tage_7t"] + bots["ohne_urteil_7t"] != 7 or kzs["sekunden_je_sitzung_7t"] is not None):
+                still.append((tag.isoformat(), kzs, bots))
+        gleich("Dauerwelle über 25 Stände (bis 14.01.2027): die Erkennung erlischt nie still", still, [])
         k4 = ga4_kaeufe(fx["kaeufe"], [4, 137.38])
         wirft("GA4: Kauf-Quersumme", lambda: ga4_kaeufe(fx["kaeufe"], [4, 137.0]), "Quersumme")
         shop = shopify_block({"datei": fx["shop"]}, dt.date(2026, 12, 21))
@@ -2200,6 +2376,8 @@ def selbsttest():
         kk6, l6, _ = kaufabgleich(shop["bestellungen"], [], dt.datetime(2026, 12, 18, 9, 0, tzinfo=dt.timezone.utc))
         gleich("Kaufabgleich: Bestellung < 48 h ist offen, nicht fehlend", ([r[3] for r in l6 if r[0] == "#1065"], kk6["kaeufe_gefunden"], kk6["bestellungen_erwartet"]),
                (["offen (< 48 h)"], 0, 2))
+        kk7, l7, _ = kaufabgleich(shop["bestellungen"], [], dt.datetime(2026, 12, 18, 9, 52, 45, tzinfo=dt.timezone.utc))
+        gleich("Kaufabgleich-Grenze: Bestellung genau 48 h alt ist reif (fehlt, nicht offen)", [r[3] for r in l7 if r[0] == "#1065"], ["fehlt"])
         gleich("Shop-App nie messbar", ist_messbar({"quelle": "3890849", "landeseite_host": "luxestyle.ch"}), False)
         gleich("Kasse auf shop.app nie messbar", ist_messbar({"quelle": "web", "landeseite_host": "shop.app"}), False)
         gleich("Entwurf mit Sitzung auf luxestyle.ch messbar", ist_messbar({"quelle": "shopify_draft_order", "landeseite_host": "luxestyle.ch"}), True)
@@ -2243,6 +2421,65 @@ def selbsttest():
         gleich("ohne Shopify: Kauf-Kennzahlen unbekannt", st_ohne_shop["ga4"]["kennzahlen"]["bestellungen_erwartet"], None)
         st_null = stand_bauen(_roh_stand(fx, sperren_aus, merchant__sperren=None), JETZT)
         gleich("sperren null: lebend unbekannt", st_null["merchant"]["kennzahlen"]["abgelehnt_lebend"], None)
+        # --- Befunde 3 + 9: nur die betroffene Quelle fällt aus, der Rest des Stands bleibt ---
+        st_ga = stand_bauen(_roh_stand(fx, sperren_aus, ga4__tage_summe=[50900, 15948, 20]), JETZT)
+        gleich("GA4-Sitzungssumme 3 % daneben: NUR GA4 «unklar», Merchant und Suche bleiben",
+               (st_ga["ga4"].get("zustand"), "Sitzungssumme" in st_ga["ga4"]["fehlt"], st_ga["merchant"]["kennzahlen"]["gratis_klicks_7t"], st_ga["gsc"]["kennzahlen"]["klicks_7t"]),
+               ("unklar", True, [3, 20], [42, 60]))
+        wirft("GA4-Sekunden daneben: der ganze Stand wird abgelehnt (Abschreibfehler)", lambda: stand_bauen(_roh_stand(fx, sperren_aus, ga4__tage_summe=[49748, 15000, 20]), JETZT), "Quersumme")
+        wirft("GA4-Warenkörbe daneben: der ganze Stand wird abgelehnt", lambda: stand_bauen(_roh_stand(fx, sperren_aus, ga4__tage_summe=[49748, 15948, 19]), JETZT), "Quersumme")
+        st_me = stand_bauen(_roh_stand(fx, sperren_aus, merchant__leistung_summe=ls(klicks=4)), JETZT)
+        gleich("Merchant-Quersumme daneben: NUR Merchant «abgelehnt», Suche und GA4 bleiben",
+               (st_me["merchant"].get("zustand"), "Quersumme" in st_me["merchant"]["fehlt"], st_me["gsc"]["kennzahlen"]["klicks_7t"], st_me["ga4"]["kennzahlen"]["kaeufe_gefunden"]),
+               ("abgelehnt", True, [42, 60], 3))
+        st_me2 = stand_bauen(_roh_stand(fx, sperren_aus, merchant__angebote_summe=[["ORGANIC", 40, 1500]]), JETZT)
+        gleich("Angebote-Quersumme daneben: NUR Merchant «abgelehnt»", (st_me2["merchant"].get("zustand"), "kennzahlen" in st_me2["ga4"]), ("abgelehnt", True))
+        st_me3 = stand_bauen(_roh_stand(fx, sperren_aus, merchant__leistung_summe=_WEG), JETZT)
+        gleich("Merchant-Quersumme fehlt: NUR Merchant «abgelehnt» (der Grund steht da)", (st_me3["merchant"].get("zustand"), "leistung_summe fehlt" in st_me3["merchant"]["fehlt"],
+                                                                                         "kennzahlen" in st_me3["gsc"]), ("abgelehnt", True, True))
+        gleich("abgelehnte/unklare Quelle steht im Ledger unter «fehlt»", (ledger_zeile(st_me, "0" * 16)["fehlt"], ledger_zeile(st_ga, "0" * 16)["fehlt"]), ("merchant", "ga4"))
+        gleich("Regel: abgelehnte Merchant-Quelle wird mit Zustand gemeldet", [w for w in regeln(st_me, None, JETZT)[0] if w.startswith("Merchant")][0][:29], "Merchant abgelehnt (Quersumme")
+        gleich("Regel: unklare GA4-Quelle wird mit Zustand gemeldet", [w for w in regeln(st_ga, None, JETZT)[0] if w.startswith("GA4")][0][:27], "GA4 unklar (Sitzungssumme d")
+        enthaelt("Zeile: abgelehnte Merchant-Quelle = «Merchant ?»", zeile_bauen(st_me, None, [], []), "GOOGLE-DATEN: Merchant ? · Suche 42")
+        st_vl = stand_bauen(_roh_stand(fx, sperren_aus), JETZT, {"2026-12-10": 100, "2026-12-11": 100, "2026-12-12": 100, "2026-12-13": 999})
+        gleich("Stand: Bot-Vorlauf wird durchgereicht (nur Tage vor dem Fenster)", st_vl["ga4"]["bot"], {"ohne_urteil_7t": 0, "referenz_vorlauf": 3})
+        for name, aendern, teil in (("ohne import_warten (alte Fassung)", {"import_warten": _WEG}, "import_warten"),
+                                    ("ohne feed_labels (alte Fassung)", {"feed_labels": _WEG}, "feed_labels"),
+                                    ("mehr Wartezustand im de-Feed als insgesamt", {"import_warten": 0, "import_warten_de": 1}, "mehr Import-Wartezustand im de-Feed"),
+                                    ("mehr lebende de-Sperren als insgesamt", {"abgelehnt_lebend": 0}, "mehr lebende Sperren im de-Feed")):
+            f_x = {k: v for k, v in dict(frag, **{k: v for k, v in aendern.items() if v is not _WEG}).items() if aendern.get(k) is not _WEG}
+            p_x = os.path.join(td, "sperren_x.json")
+            json.dump(f_x, open(p_x, "w", encoding="utf-8"))
+            wirft(f"Stand abgelehnt: Sperren-Datei {name}", lambda: stand_bauen(_roh_stand(fx, p_x), JETZT), teil)
+        gleich("Stand: Wartezustand und Feed-Labels stehen im Tagesstand (nicht im Ledger)",
+               (st["merchant"]["import_warten"], st["merchant"]["import_warten_de"], sorted(st["merchant"]["wartezustand"]), st["merchant"]["feed_labels"],
+                any("warten" in s or "label" in s for s in SPALTEN)), (1, 1, ["image_link_pending_crawl"], {"CHF_99383214465": 11}, False))
+        # Bot-Vorlauf aus früheren Tagesdateien (Ablage an einem Wegwerf-Ort, Umgebung danach zurück)
+        env_alt = os.environ.get("GOOGLE_DATEN_ORDNER")
+        os.environ["GOOGLE_DATEN_ORDNER"] = os.path.join(td, "vorlauf")
+        try:
+            t_vl = kanonisch(st)
+            schreibe(tag_pfad("2026-12-21"), t_vl)
+            z_vl = [ledger_zeile(st, sha16(t_vl))]
+            gleich("Bot-Vorlauf: ruhige Tage mit ≥ 3 s aus dem früheren Stand (18.–20.12. Welle fehlt)", bot_vorlauf(z_vl, "2026-12-22"),
+                   {"2026-12-13": 214, "2026-12-14": 120, "2026-12-15": 83, "2026-12-16": 97, "2026-12-17": 69})
+            gleich("Bot-Vorlauf: nur FRÜHERE Stände (der Stand desselben Tages zählt nicht)", bot_vorlauf(z_vl, "2026-12-21"), {})
+            st_b = json.loads(json.dumps(st))
+            st_b["datum"] = "2026-12-20"
+            st_b["ga4"]["tage"] = [["2026-12-05", 100, 1500, 0, False], ["2026-12-06", 120, 60, 0, False], ["2026-12-07", 5000, 50, 0, True],
+                                   ["2026-12-08", 90, 900, 0, None], ["2026-12-13", 999, 9990, 0, False]]
+            t_b = kanonisch(st_b)
+            schreibe(tag_pfad("2026-12-20"), t_b)
+            gleich("Bot-Vorlauf: nur Urteil «ruhig» UND ≥ 3 s (06.12. Abgraser-Aufmerksamkeit, 07.12. Bot, 08.12. ohne Urteil fehlen); je Tag der jüngste Stand",
+                   bot_vorlauf([ledger_zeile(st_b, sha16(t_b))] + z_vl, "2026-12-22"),
+                   {"2026-12-05": 100, "2026-12-13": 214, "2026-12-14": 120, "2026-12-15": 83, "2026-12-16": 97, "2026-12-17": 69})
+            gleich("Bot-Vorlauf: Tagesdatei passt nicht zur Prüfsumme → übersprungen (dann fehlt Referenz, nie «ruhig»)",
+                   bot_vorlauf([dict(z_vl[0], tagesdatei_sha="0" * 16)], "2026-12-22"), {})
+        finally:
+            if env_alt is None:
+                os.environ.pop("GOOGLE_DATEN_ORDNER", None)
+            else:
+                os.environ["GOOGLE_DATEN_ORDNER"] = env_alt
         doppelfeld = os.path.join(td, "doppelfeld.json")
         open(doppelfeld, "w", encoding="utf-8").write('{"datum": "2026-12-21", "datum": "2026-12-20"}')
         wirft("doppeltes Feld im JSON", lambda: stand_laden(doppelfeld), "Feld doppelt")
@@ -2300,10 +2537,57 @@ def selbsttest():
         spr = json.loads(json.dumps(ruhig))
         spr["merchant"]["sprachen"] = ["de", "fr"]
         gleich("Feed-Sprachen geändert", regeln(ruhig, spr, JETZT)[0], ["Feed-Sprachen de,fr → de,fr,it"])
+        gleich("Suche-Grenze: 25 statt 40 (< 70 % und genau 15 weniger) schlägt an", regeln(mit(ruhig, gsc__klicks_7t=[25, 40]), None, JETZT)[0],
+               ["Such-Klick-Einbruch 25 statt 40"])
+        # Befund 1: der Wartezustand löst keinen Klassen-Alarm aus; erst die echte Sperre nach 72 h tut es
+        def sechs(alter_h):
+            zl = [{"sprache": s, "label": FEED_LABEL_STANDARD, "pid": str(200 + i), "vid": "1", "titel": "", "codes": {"image_link_pending_crawl": [FREE]}}
+                  for i in range(6) for s in ("de", "fr")]
+            pr = {str(200 + i): {"status": "ACTIVE", "onG": True, "vids": {"1"}, "erstellt": _iso(JETZT - dt.timedelta(hours=alter_h))} for i in range(6)}
+            f = sperren_auswerten(zl, pr, JETZT)[0]
+            s = json.loads(json.dumps(ruhig))
+            s["merchant"]["klassen"] = dict(s["merchant"]["klassen"], **f["klassen"])
+            s["merchant"]["wartezustand"], s["merchant"]["import_warten"] = f["wartezustand"], f["import_warten"]
+            return s
+        gleich("Wartezustand: 6 frische Importe mit pending crawl (12 de/fr) → KEIN «neuer Ablehnungsgrund»", regeln(sechs(20), vor, JETZT)[0], [])
+        enthaelt("Wartezustand: steht als eigene Zahl in der Zeile", zeile_bauen(sechs(20), vor, [], []), "· Import-Wartezustand 6 · Gratis-Klicks")
+        gleich("Wartezustand: dieselben 6 nach 80 h → echte Sperre, Alarm (ohne Importer-Hinweis, älter als 48 h)", regeln(sechs(80), vor, JETZT)[0],
+               ["neuer Ablehnungsgrund image_link_pending_crawl (12 de/fr)"])
+        gleich("Wartezustand: nach 60 h noch kein Alarm", regeln(sechs(60), vor, JETZT)[0], [])
+        neu_k["merchant"]["klassen"]["image_too_small"] = {"de": 3, "fr": 2, "it": 0, "produkte": 5, "pids": ["9"], "jung48": 4}
+        gleich("Importer-Regel im Alarm: ≥ 80 % der Produkte jünger als 48 h", regeln(neu_k, vor, JETZT)[0],
+               ["neuer Ablehnungsgrund image_too_small (5 de/fr) → Importer prüfen: 4 von 5 Produkten < 48 h"])
+        neu_k["merchant"]["klassen"]["image_too_small"]["jung48"] = 3
+        gleich("Importer-Regel: 3 von 5 (60 %) → Alarm ohne Importer-Hinweis", regeln(neu_k, vor, JETZT)[0], ["neuer Ablehnungsgrund image_too_small (5 de/fr)"])
+        zu_i = json.loads(json.dumps(ruhig))
+        zu_i["merchant"]["klassen"]["image_unwanted_overlays"].update(de=6, produkte=5, jung48=5)
+        gleich("Importer-Regel auch beim Zuwachs", regeln(zu_i, vor, JETZT)[0], ["Ablehnungen image_unwanted_overlays +5 → Importer prüfen: 5 von 5 Produkten < 48 h"])
+        # Befund 11: neues Feed-Label ist ein Hinweis, keine Warnung
+        lab = json.loads(json.dumps(ruhig))
+        lab["merchant"]["feed_labels"] = {"CHF_99383214465": 11, "EUR_555": 3}
+        gleich("neues Feed-Label gegen den Vortag: Hinweis, keine Warnung", (regeln(lab, vor, JETZT)[0], [h for h in regeln(lab, vor, JETZT)[1] if "Label" in h]),
+               ([], ["neues Feed-Label EUR_555"]))
+        gleich("Feed-Label schon am Vortag bekannt → kein Hinweis", [h for h in regeln(lab, lab, JETZT)[1] if "Label" in h], [])
+        vor_alt = json.loads(json.dumps(vor))
+        del vor_alt["merchant"]["feed_labels"]
+        gleich("neues Feed-Label gegen einen Vortag der alten Fassung (ohne Feld) und ohne Vortag", ([h for h in regeln(lab, vor_alt, JETZT)[1] if "Label" in h],
+                                                                                                  [h for h in regeln(lab, None, JETZT)[1] if "Label" in h],
+                                                                                                  [h for h in regeln(ruhig, None, JETZT)[1] if "Label" in h]),
+               (["neues Feed-Label EUR_555"], ["neues Feed-Label EUR_555"], []))
+        # Befund 4: verseuchte Referenz wird laut gemeldet
+        ohne_ref = json.loads(json.dumps(ruhig))
+        ohne_ref["ga4"]["bot"] = {"ohne_urteil_7t": 4, "referenz_vorlauf": 0}
+        ohne_ref["ga4"]["kennzahlen"].update(bot_tage_7t=0, sekunden_je_sitzung_7t=None)
+        gleich("Bot-Welle anhaltend: Tage ohne Urteil sind eine WARNUNG (nie still)", regeln(ohne_ref, None, JETZT),
+               (["Bot-Welle anhaltend: 4 T mit Abgraser-Aufmerksamkeit ohne ruhige Referenz (Referenz verseucht)"], []))
+        alt_ga = json.loads(json.dumps(ruhig))
+        del alt_ga["ga4"]["bot"]
+        gleich("Tagesstand der alten Fassung (ohne bot/feed_labels/import_warten) bleibt lesbar", (regeln(alt_ga, vor_alt, JETZT)[0], "Merchant 2 abgelehnt" in zeile_bauen(alt_ga, vor_alt, [], [])),
+               ([], True))
         # --- Zeile ---
         z0 = zeile_bauen(st, None, *regeln(st, None, JETZT))
         gleich("Zeile 21.12. (erster Stand)", z0, f"{WARN} GOOGLE-DATEN: Gratis-Klick-Einbruch 3 statt 20 · Merchant 2 abgelehnt (de 1, Vortag fehlt) · "
-                                              f"Gratis-Klicks 7 T 3 ({MINUS}85 %) · Suche 42 Klicks/7 T ({MINUS}30 %) · GA4 3 Käufe gegen 3 Bestellungen "
+                                              f"Import-Wartezustand 1 · Gratis-Klicks 7 T 3 ({MINUS}85 %) · Suche 42 Klicks/7 T ({MINUS}30 %) · GA4 3 Käufe gegen 3 Bestellungen "
                                               "(Bot-Welle 3 T) · Stand 2026-12-21")
         vor2 = json.loads(json.dumps(st))
         vor2["datum"] = "2026-12-19"
@@ -2313,18 +2597,26 @@ def selbsttest():
         enthaelt("Zeile: Vergleich mit dem Vortag", zeile_bauen(st, vor2, [], []), f"(de 1, {MINUS}3) ·")
         gleich("Prozent bei Vorwoche 0", (_prozent([0, 0]), _prozent([3, 0]), _prozent([30, 20])), ("±0 %", "Vorwoche 0", "+50 %"))
         enthaelt("Zeile: fehlende Quellen", zeile_bauen(dict(st, gsc={"fehlt": "x"}, ga4={"fehlt": "y"}), None, [], []), "Suche ? · GA4 ? · Stand")
+        enthaelt("Zeile: Hinweis «neues Feed-Label» bleibt sichtbar, wenn GA4 fehlt (Prüfer Spur 1)",
+                 zeile_bauen(dict(st, ga4={"fehlt": "y"}), None, [], ["neues Feed-Label EUR_555"]), "GA4 ? (neues Feed-Label EUR_555) · Stand")
         # --- Arbeitslisten ---
-        sp_leer = {"eingefroren": {"16592643817863": ("2027-01-18", "T0")}, "impr90": {"15427283157377"}, "koll_versuch": {"versuch-koll"},
-                   "koll_seo": {"rucksaecke"}, "fehlt": []}
+        sp_leer = {"eingefroren": {"16592643817863": ("2027-01-18", "T0")}, "impr90": {"15427283157377"},
+                   "koll_versuch": {"versuch-koll", "herren-wanderschuhe"}, "koll_seo": {"rucksaecke"}, "koll_batch10": {"batch-koll"}, "fehlt": []}
         L = listen_rechnen(st, None, sp_leer)
-        gleich("Titel Suche: Kandidaten (entgangen ≥ 1)", [(r[1], r[5], r[6]) for r in L["titel_suche"]],
-               [("wanderschuhe herren", 20.7, "frei"), ("rizinusöl wickel", 2.1, "nur Liste"), ("versuch", 2.0, "gesperrt")])
-        gleich("Titel Merchant: ≥ 150 Impr. und < 1 % (nur Gratis)", [(r[0], r[1], r[2]) for r in L["titel_merchant"]], [("16789755593095", 209, 0)])
+        gleich("Titel Suche: Kandidaten (entgangen ≥ 1; Marke ausgelassen; Versuchs-Konkurrenz gesperrt)", [(r[1], r[5], r[6]) for r in L["titel_suche"]],
+               [("wanderschuhe herren", 20.7, "gesperrt bis 2026-12-28"), ("yogamatte", 6.0, "frei"), ("bergschuhe", 4.0, "gesperrt bis 2026-12-28"),
+                ("rizinusöl wickel", 2.1, "nur Liste"), ("versuch", 2.0, "gesperrt"), ("grenze anfrage", 1.0, "frei")])
+        gleich("Titel Suche: unter 1 entgangenem Klick kein Kandidat (50 Impr. auf Pos. 15 = 0,5)", [r[1] for r in L["titel_suche"] if r[1] == "kleine anfrage"], [])
+        gleich("Titel Merchant: ≥ 150 Impr. (genau 150 zählt) und < 1 % (nur Gratis)", [(r[0], r[1], r[2]) for r in L["titel_merchant"]],
+               [("16789755593095", 209, 0), ("15000000000001", 150, 1)])
+        gleich("Titelversionen: nur Produkte mit ≥ 2 Versionen ab 100 Impressionen (120 + 99 zählt nicht)", [r[0] for r in L["versionen"]], ["16592643817863"])
         gleich("Titelversionen: Rizinus, beste zuerst, eingefroren", (L["versionen"][0][0], L["versionen"][0][1][0][2], L["versionen"][0][2]),
                ("16592643817863", 17, "gesperrt"))
         gleich("Verlierer: Yoga (Impr.) und Powerbanks (Klicks), Tasse nicht", [r[0] for r in L["verlierer"]], ["/collections/yoga", "/collections/powerbanks"])
-        gleich("Landeseiten: ohne Abgraser, ohne < 30, mit Klasse", [(r[0], r[4][:5]) for r in L["landeseiten"]],
-               [("/collections/premium-schmuck", "Klick"), ("/collections/uhren-auswahl", "Seite")])
+        gleich("Landeseiten: ohne Abgraser, ohne < 30 (genau 30 zählt); Klickqualität nur bei Absprung ≥ 90 % UND < 10 s",
+               [(r[0], r[4][:5]) for r in L["landeseiten"]],
+               [("/collections/premium-schmuck", "Klick"), ("/collections/hoch-absprung", "Seite"), ("/collections/kurz", "Seite"),
+                ("/collections/uhren-auswahl", "Seite"), ("/collections/grenze", "Klick"), ("/collections/dreissig", "Seite")])
         gleich("Status: Kollektion im koll_seo-Plan bis 06.01.", status_seite("https://luxestyle.ch/collections/rucksaecke", "2026-12-21", sp_leer)[0], "gesperrt")
         gleich("Status: Sperre abgelaufen", status_seite("https://luxestyle.ch/collections/rucksaecke", "2027-01-07", sp_leer)[0], "frei")
         gleich("Status: fehlende Sperrquelle → nur Liste", status_seite("https://luxestyle.ch/collections/x", "2026-12-21",
@@ -2332,8 +2624,104 @@ def selbsttest():
         gleich("Status: Produkt nach dem Titel-Auftrag frei", status_seite("https://luxestyle.ch/fr/products/x", "2027-01-20", sp_leer)[0], "frei")
         gleich("Status: Impressionen-Schonung bis 28.12.", status_produkt("15427283157377", "2026-12-21", sp_leer)[0], "gesperrt")
         gleich("Status: Produkt bei unvollständiger Sperrliste nie frei", status_produkt("1", "2027-01-20", dict(sp_leer, fehlt=["_seo_titel_einfrieren.tsv"]))[0], "nur Liste")
+        # Befund 5: Marken-/Navigationsanfragen
+        gleich("Marke: Schreibvarianten", [ist_marke(q) for q in ("luxestyle", "luxe style", "luxestyle.ch", "luxestyle ch", "LuxeStyle CH", "luxe-style schweiz",
+                                                                   "luxstyle", "luxestyl", "luxestil shop", "www.luxestyle.ch uhren", "luxestylech")], [True] * 11)
+        gleich("Marke: Gegenprobe (Wortgrenze — «deluxe style» ist keine Markenanfrage)",
+               [ist_marke(q) for q in ("deluxe style kleid", "luxe styling", "luxus style", "wanderschuhe herren", "style", "luxe", "stylex")], [False] * 7)
+        gleich("Marke: 2 Anfragen ausgelassen, /pages/alle-kategorien ist kein Kandidat", (L["marke"], [r[0] for r in L["titel_suche"] if "alle-kategorien" in r[0]]), (2, []))
+        # Befund 7: laufende Versuche schützen
+        U = "https://luxestyle.ch"
+        gleich("Versuch: Schwester-Kollektion ist nach der Anfrage benannt (herren-wanderschuhe ↔ «wanderschuhe herren»)",
+               versuch_konkurrenz(U + "/collections/wanderschuhe-trekking", "wanderschuhe herren", "2026-12-21", sp_leer),
+               ("2026-12-28", "herren-wanderschuhe (Zufallsversuch Kollektionstexte) ist nach «wanderschuhe herren» benannt"))
+        gleich("Versuch: eine Versuchsseite RANKT für die Anfrage (auch als Sprach-Zwilling, auch unter 10 Impressionen)",
+               versuch_konkurrenz(U + "/collections/outdoor", "bergschuhe", "2026-12-21", sp_leer, [[U + "/fr/collections/versuch-koll", 4, 30.0]]),
+               ("2026-12-28", "versuch-koll (Zufallsversuch Kollektionstexte) rankt für «bergschuhe»"))
+        gleich("Versuch: der spätere Stichtag gewinnt (koll_seo bis 06.01.)",
+               versuch_konkurrenz(U + "/collections/outdoor", "bergschuhe", "2026-12-21", sp_leer, [[U + "/collections/versuch-koll", 4, 30.0], [U + "/collections/rucksaecke", 2, 40.0]])[0],
+               "2027-01-06")
+        gleich("Versuch: abgelaufen → keine Sperre", versuch_konkurrenz(U + "/collections/wanderschuhe-trekking", "wanderschuhe herren", "2026-12-29", sp_leer), None)
+        gleich("Versuch: fremde Anfrage, fremde Seiten → keine Sperre",
+               versuch_konkurrenz(U + "/collections/yoga-zubehoer", "yogamatte", "2026-12-21", sp_leer, [[U + "/collections/sport", 50, 9.0], [U + "/products/herren-wanderschuhe", 9, 5.0]]), None)
+        gleich("Versuch: die Seite selbst ist keine «andere» Seite", versuch_konkurrenz(U + "/collections/versuch-koll", "versuch koll", "2026-12-21", sp_leer,
+                                                                                         [[U + "/it/collections/versuch-koll", 9, 5.0]]), None)
+        gleich("Versuch: Batch 10 zählt als laufender Versuch", versuch_konkurrenz(U + "/collections/x", "batch koll", "2026-12-21", sp_leer)[0], "2026-12-28")
+        gleich("Versuch: am letzten Messtag (28.12.) gilt die Sperre noch (Prüfer Spur 1)",
+               versuch_konkurrenz(U + "/collections/wanderschuhe-trekking", "wanderschuhe herren", "2026-12-28", sp_leer) is not None, True)
+        gleich("Versuch: Einzahl der Anfrage trifft dasselbe Handle («wanderschuh herren» ↔ herren-wanderschuhe)",
+               versuch_konkurrenz(U + "/collections/wanderschuhe-trekking", "wanderschuh herren", "2026-12-21", sp_leer) is not None, True)
+        st_29 = dict(st, datum="2026-12-29")
+        gleich("nach dem Entscheid vom 28.12. ist der Kandidat wieder frei", [(r[1], r[6]) for r in listen_rechnen(st_29, None, sp_leer)["titel_suche"][:3]],
+               [("wanderschuhe herren", "frei"), ("yogamatte", "frei"), ("bergschuhe", "frei")])
+        gleich("Status: Kollektion in Batch 10 gesperrt bis 28.12.", (status_seite(U + "/collections/batch-koll", "2026-12-28", sp_leer)[0],
+                                                                       status_seite(U + "/collections/batch-koll", "2026-12-29", sp_leer)[0]), ("gesperrt", "frei"))
+        gleich("Status: fehlende Batch-10-Quelle → nur Liste, nach dem Messfenster frei",
+               (status_seite(U + "/collections/x", "2026-12-21", dict(sp_leer, fehlt=["kollektionstexte-batch10-0812/AUFTRAG.json"]))[0],
+                status_seite(U + "/collections/x", "2026-12-29", dict(sp_leer, fehlt=["kollektionstexte-batch10-0812/AUFTRAG.json"]))[0]), ("nur Liste", "frei"))
+        # Befund 6: Produktseiten aus der Suche prüfen die Einfrier- und die 90-T-Liste
+        sp_frost = dict(sp_leer, eingefroren={"16592643817863": ("2027-02-01", "T0")})
+        gleich("Status Produktseite (Suche) nach dem 19.01.: aktiver Einfrier-Eintrag → nur Liste (ID unbekannt)",
+               status_seite(U + "/products/x", "2027-01-20", sp_frost)[0], "nur Liste")
+        gleich("Status Produktseite: Einfrier-Eintrag abgelaufen → frei", status_seite(U + "/products/x", "2027-02-02", sp_frost)[0], "frei")
+        gleich("Status Produktseite: am letzten Einfrier-Tag noch nur Liste (Prüfer Spur 1)", status_seite(U + "/products/x", "2027-02-01", sp_frost)[0], "nur Liste")
+        gleich("Status Produktseite: Einfrier-Liste fehlt → nur Liste", status_seite(U + "/products/x", "2027-01-20", dict(sp_leer, fehlt=["_seo_titel_einfrieren.tsv"]))[0], "nur Liste")
+        gleich("Status Produktseite: 90-T-Liste fehlt → nur Liste", status_seite(U + "/products/x", "2027-01-20", dict(sp_leer, fehlt=["_google_impr_90t_2112.txt"]))[0], "nur Liste")
+        gleich("Status Produktseite mit bekannter ID: eingefroren / frei", (status_seite(U + "/products/x", "2027-01-20", sp_frost, "16592643817863")[0],
+                                                                           status_seite(U + "/products/x", "2027-01-20", sp_frost, "1")[0]), ("gesperrt", "frei"))
+        sp_ohne = dict(sp_leer, eingefroren={}, impr90=set())
+        gleich("Status Produktseite: bis 19.01.2027 gehört der Titel dem Google-Titel-Auftrag, auch ohne jeden Listeneintrag",
+               (status_seite(U + "/products/x", "2027-01-19", sp_ohne), status_seite(U + "/products/x", "2027-01-20", sp_ohne)[0]),
+               (("nur Liste", "Produkt-SEO-Titel gehört bis 2027-01-19 dem Google-Titel-Auftrag (automation/google_titel_2112.py)"), "frei"))
+        gleich("Status Produkt (Merchant-Liste): bis 19.01.2027 nur Liste, danach frei", (status_produkt("1", "2027-01-19", sp_ohne)[0], status_produkt("1", "2027-01-20", sp_ohne)[0]),
+               ("nur Liste", "frei"))
+        # Prüfer-Befund 2: Schutzbedingungen ohne Testfall
+        gleich("Status: Seite /pages/ frei mit ihrem Werkzeug; Ratgeber frei; Startseite und fremde Typen nur Liste",
+               [status_seite(U + p, "2026-12-21", sp_leer) for p in ("/pages/faq", "/blogs/ratgeber/x", "/", "/cart")],
+               [("frei", "automation/seiten_seo_fuellen.py"), ("frei", "Ratgeber: Titel/Meta von Hand nach den Hausregeln"), ("nur Liste", "Startseite"),
+                ("nur Liste", "Seitentyp ohne Werkzeug")])
+        gleich("Sprach-Zwilling: /fr/, /it/ und /en/ fallen zusammen, /italia/ nicht",
+               [_zwilling(U + p) for p in ("/it/products/x?variant=1", "/en/products/x", "/fr/products/x", "/fr", "/italia/x", "/products/x#bild")],
+               ["/products/x", "/products/x", "/products/x", "/", "/italia/x", "/products/x"])
+        gleich("Status: it-Zwilling einer gesperrten Kollektion ist gesperrt", status_seite(U + "/it/collections/rucksaecke", "2026-12-21", sp_leer)[0], "gesperrt")
+        # Befund 10: Preis-Kandidaten nur als Liste aus dem Trockenlauf-Bericht
+        pb = os.path.join(td, "preis.md")
+        kopf_pb = ("# Preis-Benchmark\n\nWerkzeug `automation/preis_benchmark.py`. Stand 2026-12-21T06:00:00Z.\n\n## Senken (Trockenlauf-Tabelle, noch offen)\n\n"
+                   "| Produkt | Fortura | Preis | EK | Boden | Benchmark | Ziel | Senkung |\n|---|---|---|---|---|---|---|---|\n")
+        open(pb, "w", encoding="utf-8").write(kopf_pb + "| [Uhr A](https://luxestyle.ch/products/uhr-a) |  | 49.90 | 12.00 | 20.00 | 39.90 | 39.90 | 20% |\n"
+                                              "| [Plüsch B](https://luxestyle.ch/products/pluesch-b) | ja | 29.90 | 9.00 | 17.00 | 24.90 | 24.90 | 17% |\n\n## Nicht konkurrenzfähig (0)\n")
+        gleich("Preise: Liste ohne Fortura, Fortura nur gezählt", preis_kandidaten("2026-12-21", pb),
+               {"stand": "2026-12-21", "zeilen": [["uhr-a", "49.90", "39.90", "39.90", "20%"]], "fortura": 1})
+        enthaelt("Preise: Trockenlauf älter als 7 T zählt nicht", preis_kandidaten("2026-12-29", pb).get("fehlt"), "nicht aus dieser Woche")
+        gleich("Preise: genau 7 T alt zählt noch", "zeilen" in preis_kandidaten("2026-12-28", pb), True)
+        enthaelt("Preise: Bericht aus der Zukunft zählt nicht", preis_kandidaten("2026-12-20", pb).get("fehlt"), "nicht aus dieser Woche")
+        enthaelt("Preise: kein Bericht", preis_kandidaten("2026-12-21", os.path.join(td, "gibtesnicht.md")).get("fehlt"), "kein Trockenlauf-Bericht")
+        open(pb, "w", encoding="utf-8").write(kopf_pb.replace("| Senkung |", "| Senkung | Neu |"))
+        enthaelt("Preise: geänderter Tabellenkopf → nichts raten", preis_kandidaten("2026-12-21", pb).get("fehlt"), "Kopf geändert")
+        open(pb, "w", encoding="utf-8").write(kopf_pb + "| [Uhr A](https://luxestyle.ch/products/uhr-a) |  | 49.90 | 12.00 | 20.00 | 39.90 | 20% |\n")
+        enthaelt("Preise: Zeile mit 7 statt 8 Spalten → nichts raten (Prüfer Spur 1)", str(preis_kandidaten("2026-12-21", pb).get("fehlt")), "statt 8 Spalten")
+        md_p = arbeit_markdown(st, None, sp_leer, {"stand": "2026-12-21", "zeilen": [["uhr-a", "49.90", "39.90", "39.90", "20%"]], "fortura": 1})[0]
+        enthaelt("Arbeitsliste §7: Preis-Kandidaten als Liste für die Hauptsitzung", md_p, "| uhr-a | 49.90 | 39.90 | 39.90 | 20% |")
+        enthaelt("Arbeitsliste §7 sagt: die Routine schreibt nie Preise", md_p, "die Routine schreibt nie Preise")
+        # Befunde 8, 9, 10 im Ablauf der Routine (nur im echten Baum; die Kopie an einem anderen Pfad hat keinen Ablauf)
+        ablauf = os.path.join(BAUM, "dropship", "google_daten_runde_prompt.txt")
+        if os.path.exists(ablauf) or os.path.exists(os.path.join(BAUM, "automation", "engine_keepalive.sh")):
+            at = open(ablauf, encoding="utf-8").read() if os.path.exists(ablauf) else ""
+            enthaelt("Ablauf (Befund 8): die Harness-Form «exceeds maximum allowed tokens … saved to» gilt als Erfolg mit Datei", at, "exceeds maximum allowed tokens")
+            enthaelt("Ablauf (Befund 9): Quersummen-Aufruf leistung_summe", at, '"leistung_summe"')
+            enthaelt("Ablauf (Befund 9): Quersummen-Aufruf angebote_summe", at, '"angebote_summe"')
+            enthaelt("Ablauf (Befund 10): Preise nie scharf", at, "NIE --scharf")
+            gleich("Ablauf (Befund 10): «--scharf» steht nur noch als Verbot («NIE --scharf» / «entscheidet über --scharf» der Hauptsitzung)",
+                   re.findall(r"(?<!NIE )(?<!entscheidet über )--scharf[^\n]{0,40}", at), [])
+            enthaelt("Ablauf (Befund 1): Import-Wartezustand erklärt", at, "Import-Wartezustand")
+            enthaelt("Ablauf (Befund 3): Exit 1 = eine Quelle abgelehnt/unklar", at, "Exit 1")
         md, _ = arbeit_markdown(st, None, sp_leer)
-        enthaelt("Arbeitsliste nennt Wanderschuhe", md, "| /collections/wanderschuhe-trekking | wanderschuhe herren | 1381 | 0 | 10.5 | 20.7 | frei |")
+        enthaelt("Arbeitsliste: Marken-Anfragen gezählt, nicht gelistet", md, "Marken-/Navigationsanfragen ausgelassen: 2.")
+        enthaelt("Arbeitsliste: Import-Wartezustand als eigener Absatz", md, "Import-Wartezustand (vorläufige Crawl-Codes an Produkten < 72 h — zählt NICHT als Sperre")
+        enthaelt("Arbeitsliste: Wartecode steht nicht in den Ablehnungsklassen", md.split("Import-Wartezustand")[0], "image_link_pending_crawl", False)
+        enthaelt("Arbeitsliste nennt Wanderschuhe als gesperrt (Befund 7)", md,
+                 "| /collections/wanderschuhe-trekking | wanderschuhe herren | 1381 | 0 | 10.5 | 20.7 | gesperrt bis 2026-12-28 |")
+        enthaelt("Arbeitsliste: freie Kollektion", md, "| /collections/yoga-zubehoer | yogamatte | 300 | 0 | 8.0 | 6.0 | frei |")
         enthaelt("Arbeitsliste ist idempotent", arbeit_markdown(st, None, sp_leer)[0] == md, "True")
         enthaelt("Arbeitsliste ohne Wochendaten sagt es", arbeit_markdown(dict(st, gsc=dict(st["gsc"], woche=None)), None, sp_leer)[0], "wöchentlich, montags")
 
@@ -2416,7 +2804,7 @@ def selbsttest():
             ledger_ok = open(l_kopie, encoding="utf-8").read()
             open(l_kopie, "w", encoding="utf-8").write(ledger_ok + "kaputt\tzeile\n")
             rc, aus = lauf("--zeile")
-            gleich("Kopie: kaputte Ledger-Zeile → unklar", aus.startswith(f"{WARN} GOOGLE-DATEN: unklar (Ledger Zeile"), True)
+            gleich("Kopie: kaputte Ledger-Zeile → unklar, mit Spaltenzahl", aus.startswith(f"{WARN} GOOGLE-DATEN: unklar (Ledger Zeile 3: 2 statt {len(SPALTEN)} Spalten"), True)
             kaputt = abdruck(l_kopie)
             rc, aus = lauf("--eintragen", roh_datei)
             gleich("Kopie: kaputtes Ledger wird nicht überschrieben (Exit 2)", (rc, abdruck(l_kopie)), (2, kaputt))
@@ -2426,13 +2814,60 @@ def selbsttest():
             gleich("Kopie: nur Kopfzeile → unklar (leer)", lauf("--zeile")[1].startswith(f"{WARN} GOOGLE-DATEN: unklar (Ledger leer"), True)
             open(l_kopie, "w", encoding="utf-8").write(ledger_ok + ledger_ok.strip().split("\n")[-1] + "\n")
             gleich("Kopie: doppeltes Datum im Ledger → unklar", lauf("--zeile")[1].startswith(f"{WARN} GOOGLE-DATEN: unklar (Ledger: 2026-12-21 doppelt"), True)
+            z_ok = ledger_ok.strip().split("\n")[-1].split("\t")
+            open(l_kopie, "w", encoding="utf-8").write(ledger_ok.replace("\t" + z_ok[-1], "\tKEINE-PRUEFSUMME"))
+            gleich("Kopie: Ledger-Zeile mit kaputter Prüfsumme → unklar (Datum oder Prüfsumme)",
+                   lauf("--zeile")[1].startswith(f"{WARN} GOOGLE-DATEN: unklar (Ledger Zeile 2: Datum oder Prüfsumme kaputt"), True)
+            text_ok = open(tag, encoding="utf-8").read()
+            fremd = text_ok.replace('"version": 1', '"version": 2')
+            open(tag, "w", encoding="utf-8").write(fremd)
+            open(l_kopie, "w", encoding="utf-8").write(ledger_ok.replace(z_ok[-1], sha16(fremd)))
+            gleich("Kopie: Tagesdatei mit passender Prüfsumme, aber fremder Version → unklar (fremdes Format)",
+                   (fremd != text_ok, lauf("--zeile")[1].startswith(f"{WARN} GOOGLE-DATEN: unklar (Tagesdatei 2026-12-21.json hat ein fremdes Format")), (True, True))
+            open(tag, "w", encoding="utf-8").write(text_ok)
+            open(l_kopie, "w", encoding="utf-8").write(ledger_ok)
+            # Befund 4 von Ende zu Ende: der Stand vom 23.12. (Fenster 16.–22.12. nur Welle) bekommt seine Referenz aus der Tagesdatei vom 21.12.
+            welle7 = [[f"2026-12-{16 + i}", 21000, 2100.0, 0] for i in range(7)]
+            st23 = os.path.join(td, "stand23.json")
+            json.dump({"datum": "2026-12-23", "gelesen_utc": "2026-12-23T17:45:00Z", "quelle": {"ga4": "HYPD properties/561291627"},
+                       "merchant": {"fehlt": "Test"}, "gsc": {"fehlt": "Test"}, "shopify": {"fehlt": "Test"},
+                       "ga4": {"tage": welle7, "tage_summe": [147000, 14700, 0], "kaeufe": [], "kaeufe_summe": [0, 0]}}, open(st23, "w", encoding="utf-8"))
+            rc, aus = lauf("--eintragen", st23, GOOGLE_DATEN_JETZT="2026-12-23T18:00:00Z")
+            gleich("Kopie: Stand 23.12. eingetragen", (rc, "2026-12-23 neu" in aus), (0, True))
+            rc, aus = lauf("--zeile", GOOGLE_DATEN_JETZT="2026-12-23T18:00:00Z")
+            gleich("Kopie: Dauerwelle bekommt die Referenz aus dem früheren Tagesstand (7 Bot-Tage, nicht «anhaltend», nicht still)",
+                   ("(Bot-Welle 7 T)" in aus, "anhaltend" in aus, "unlesbar" in aus), (True, False, False))
+            enthaelt("Kopie: --bericht nennt den Vorlauf", lauf("--bericht", GOOGLE_DATEN_JETZT="2026-12-23T18:00:00Z")[1], "3 ruhige Referenztage aus früheren Ständen")
+            os.remove(tag)
+            rc, aus = lauf("--zeile", GOOGLE_DATEN_JETZT="2026-12-23T18:00:00Z")
+            gleich("Kopie: Vortag unlesbar wird gemeldet (nie still)", (rc, "Vortag 2026-12-21 unlesbar" in aus, aus.startswith(WARN)), (0, True, True))
+            rc, aus = lauf("--eintragen", st23, GOOGLE_DATEN_JETZT="2026-12-23T18:00:00Z")
+            rc, aus = lauf("--zeile", GOOGLE_DATEN_JETZT="2026-12-23T18:00:00Z")
+            gleich("Kopie: ohne lesbaren früheren Stand → «Bot-Welle anhaltend» statt stiller Entwarnung", ("Bot-Welle anhaltend: 7 T" in aus, "(Bot-Welle" in aus), (True, False))
+            # Befunde 3 + 9 von Ende zu Ende (eigener Ordner): Exit 1, der Stand steht, die Ampel nennt die Quelle
+            teil_o = os.path.join(td, "teil")
+            for name, ueber, q, wort in (("GA4-Sitzungssumme 3 % daneben", {"ga4__tage_summe": [50900, 15948, 20]}, "ga4", "GA4 unklar (Sitzungssumme"),
+                                         ("Merchant-Quersumme 1 Klick daneben", {"merchant__leistung_summe": ls(klicks=4)}, "merchant", "Merchant abgelehnt (Quersumme")):
+                p_t = os.path.join(td, f"teil_{q}.json")
+                json.dump(_roh_stand(fx, sperren_aus, **ueber), open(p_t, "w", encoding="utf-8"), ensure_ascii=False)
+                rc, aus = lauf("--eintragen", p_t, GOOGLE_DATEN_ORDNER=teil_o)
+                l_t = open(os.path.join(teil_o, "_google_daten.tsv"), encoding="utf-8").read().strip().split("\n")[-1].split("\t") if os.path.exists(os.path.join(teil_o, "_google_daten.tsv")) else []
+                gleich(f"Kopie: {name} → Exit 1, Stand abgelegt, Ledger nennt die Quelle unter «fehlt»", (rc, "TEILWEISE" in aus, l_t[2:3]), (1, True, [q]))
+                rc, aus = lauf("--zeile", GOOGLE_DATEN_ORDNER=teil_o)
+                enthaelt(f"Kopie: {name} → die Ampel nennt den Zustand", aus, wort)
+                enthaelt(f"Kopie: {name} → die anderen Quellen stehen in der Zeile", aus, "Suche 42 Klicks/7 T")
             os.remove(l_kopie)
             rc, aus = lauf("--merchant-sperren", os.path.join(td, "frag.json"), fx["s1"], fx["s2"], "--ohne-shop")
             gleich("Kopie: --merchant-sperren --ohne-shop schreibt Fragment + Stand-Datei neben sich",
                    (rc, os.path.exists(os.path.join(td, "frag.json")), os.path.exists(os.path.join(ziel, "_merchant_sperren_stand.json"))), (0, True, True))
             stand_k = json.load(open(os.path.join(ziel, "_merchant_sperren_stand.json"), encoding="utf-8"))
-            gleich("Kopie: Stand-Datei im bestehenden Format", (sorted(stand_k), sorted(stand_k["angebote"][0])),
-                   (["angebote", "quelle", "stand", "zeilen"], ["codes", "codes_je_sprache", "pid", "sprachen", "titel", "vid"]))
+            gleich("Kopie: Stand-Datei behält ALLE bestehenden Felder (Leser: merchant_sperren_klassen.py, overlay_stau_wache.py) …",
+                   ({"angebote", "quelle", "stand", "zeilen"} <= set(stand_k), {"codes", "codes_je_sprache", "pid", "sprachen", "titel", "vid"} <= set(stand_k["angebote"][0])),
+                   (True, True))
+            gleich("Kopie: … und ergänzt nur (Feed-Labels, Wartezustand, Anlagedatum)", (sorted(stand_k), sorted(stand_k["angebote"][0])),
+                   (["angebote", "feed_labels", "quelle", "stand", "warte_stunden", "zeilen"],
+                    ["codes", "codes_je_sprache", "erstellt", "feed_labels", "pid", "sprachen", "titel", "vid", "wartezustand"]))
+            gleich("Kopie: Stand-Datei zählt die Feed-Labels", stand_k["feed_labels"], {"CHF_99383214465": 11})
             rc, aus = lauf("--merchant-sperren", os.path.join(td, "frag2.json"), fx["s1"], "--ohne-shop")
             gleich("Kopie: unvollständige Sperrliste → Exit 2, kein Fragment", (rc, os.path.exists(os.path.join(td, "frag2.json"))), (2, False))
             rc, aus = lauf("--gibtesnicht")
@@ -2474,21 +2909,14 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     ("Sperren: ohne Google-Kanal gilt als lebend", "    return \"lebend\" if p.get(\"onG\") else \"ohneG\"", "    return \"lebend\""),
     ("Sperren: tote Variante gilt als lebend", "    if not p or vid not in p[\"vids\"]:", "    if not p:"),
     ("Sperren: Nur-Anzeigen-Sperre zählt mit", "        return {c for c, ziele in codes.items() if FREE in ziele}", "        return set(codes)"),
-    ("Sperren: de zählt jede Sprache", "            if gratis(a[\"je_sprache\"].get(\"de\", {})):", "            if True:"),
     ("Leistung: Tag nach gestern wird angenommen", "        if not w0 <= tag <= gestern:", "        if False:"),
     ("Leistung: doppelter Tag wird angenommen", "        if (tag, methode) in gesehen:", "        if False:"),
     ("Leistung: ADS zählen als gratis", "    g, a = summe[\"ORGANIC\"], summe[\"ADS\"]", "    g, a = summe[\"ADS\"], summe[\"ADS\"]"),
     ("Angebote: bezahlte Zeilen zählen mit", "        if z[2] != \"ORGANIC\":\n            continue", "        if False:\n            continue"),
     ("Sperren-Abruf von gestern wird angenommen", "        if _zeit(sp[\"abruf_utc\"], \"sperren.abruf_utc\").date() != datum:", "        if False:"),
     # GA4 / Shopify
-    ("GA4: Quersumme wird nicht geprüft", "    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]) or abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:", "    if False:"),
-    ("GA4: Sitzungen ohne Toleranzgrenze", "    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]) or", "    if abs(ist[0] - soll[0]) > max(2, 0.2 * soll[0]) or"),
     ("GA4: fehlender Tag wird hingenommen", "    if fehlen:\n        raise Fehler(f\"ga4.tage: es fehlen", "    if False:\n        raise Fehler(f\"ga4.tage: es fehlen"),
-    ("Bot: Aufmerksamkeit wird nicht geprüft", "            urteil[d] = sitz > BOT_FAKTOR * median and (sek / sitz if sitz else 0.0) < BOT_SEKUNDEN", "            urteil[d] = sitz > BOT_FAKTOR * median"),
-    ("Bot: Menge wird nicht geprüft", "            urteil[d] = sitz > BOT_FAKTOR * median and (sek / sitz if sitz else 0.0) < BOT_SEKUNDEN", "            urteil[d] = (sek / sitz if sitz else 0.0) < BOT_SEKUNDEN"),
     ("Bot: Grenze schon bei genau 3 ×", "            urteil[d] = sitz > BOT_FAKTOR * median and", "            urteil[d] = sitz >= BOT_FAKTOR * median and"),
-    ("Bot: Bot-Tage verschieben den Median", "        if not urteil[d]:\n            ruhig.append(sitz)", "        ruhig.append(sitz)"),
-    ("Sekunden je Sitzung zählt Bot-Tage mit", "    ruhig = [z for z in letzte if not urteil[z[0]]]", "    ruhig = letzte"),
     ("Kauf-Quersumme wird nicht geprüft", "    if sum(z[2] for z in out) != n or abs(sum(z[3] for z in out) - betrag) > 0.05:", "    if False:"),
     ("Shop-App gilt als messbar", "    return b[\"quelle\"] in (\"web\", \"shopify_draft_order\") and (b[\"landeseite_host\"] or \"\").endswith(\"luxestyle.ch\")",
      "    return b[\"quelle\"] in (\"web\", \"shopify_draft_order\", \"3890849\") and (b[\"landeseite_host\"] or \"\").endswith(\"luxestyle.ch\")"),
@@ -2551,11 +2979,161 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     # Arbeitslisten
     ("Sperrliste Zufallsversuch wird ignoriert", "        if h in sp[\"koll_versuch\"] and datum <= KOLL_VERSUCH_BIS:", "        if False:"),
     ("Produkt-Titel gelten als frei", "        if datum <= TITEL_AUFTRAG_BIS:\n            return \"nur Liste\", f\"Produkt-SEO-Titel gehört", "        if False:\n            return \"nur Liste\", f\"Produkt-SEO-Titel gehört"),
+    ("Produkt-Titel (Merchant-Liste) gelten als frei", "    if datum <= TITEL_AUFTRAG_BIS:\n        return \"nur Liste\", f\"Produkt-SEO-Titel gehört", "    if False:\n        return \"nur Liste\", f\"Produkt-SEO-Titel gehört"),
     ("fehlende Sperrquelle gilt als frei", "        if fehlt:\n            return \"nur Liste\", f\"Sperrliste unvollständig", "        if False:\n            return \"nur Liste\", f\"Sperrliste unvollständig"),
     ("Abgraser-Landeseiten bleiben drin", "            if absprung >= 1.0 and sek == 0:\n                continue", "            if False:\n                continue"),
     ("Verlierer nur über Impressionen", "            if (impr0 >= VERLIERER_MIN_IMPR and impr <= VERLIERER_FAKTOR * impr0) or (klicks0 >= VERLIERER_MIN_KLICKS and klicks <= VERLIERER_FAKTOR * klicks0):",
      "            if impr0 >= VERLIERER_MIN_IMPR and impr <= VERLIERER_FAKTOR * impr0:"),
     ("Merchant-Titelkandidat ohne Klickraten-Grenze", "if v[0] >= M_TITEL_MIN_IMPR and v[1] < M_TITEL_MAX_CTR * v[0]),", "if v[0] >= M_TITEL_MIN_IMPR),"),
+    # Nachbesserung 21.12. abends: Prüfer-Befunde 1–11
+    ('Wartezustand: junges Produkt mit Wartecode zählt als Sperre', '            jung = alter is not None and alter < WARTE_STUNDEN', '            jung = False'),
+    ('Wartezustand gilt auch nach 72 h', '            jung = alter is not None and alter < WARTE_STUNDEN', '            jung = alter is not None'),
+    ('Wartezustand-Grenze: genau 72 h wartet noch', '            jung = alter is not None and alter < WARTE_STUNDEN', '            jung = alter is not None and alter <= WARTE_STUNDEN'),
+    ('Wartezustand: unbekanntes Alter gilt als jung', '            jung = alter is not None and alter < WARTE_STUNDEN', '            jung = alter is None or alter < WARTE_STUNDEN'),
+    ('Wartezustand: inhaltliche Sperren junger Produkte warten mit', 'if not (jung and ist_wartecode(c))}', 'if not jung}'),
+    ('Wartecode-Erkennung aus', '    return bool(_WARTE_RE.search(str(code)))', '    return False'),
+    ('Wartecode: jeder Code gilt als vorläufig', '    return bool(_WARTE_RE.search(str(code)))', '    return True'),
+    ('Wartezustand zählt als lebende Sperre', '            if not any(echt.values()):', '            if False:'),
+    ('Wartezustand de zählt jede Sprache', '                wart_de += 1 if gratis(a["je_sprache"].get("de", {})) else 0', '                wart_de += 1'),
+    ('Sperren: de zählt jede Sprache', '            if echt.get("de"):', '            if True:'),
+    ('Importer-Regel aus', '    return bool(p) and w.get("jung48", 0) >= IMPORTER_ANTEIL * p', '    return False'),
+    ('Importer-Regel erst über 80 %', '    return bool(p) and w.get("jung48", 0) >= IMPORTER_ANTEIL * p', '    return bool(p) and w.get("jung48", 0) > IMPORTER_ANTEIL * p'),
+    ('Importer-Regel schlägt bei leerer Klasse an', '    return bool(p) and w.get("jung48", 0) >= IMPORTER_ANTEIL * p', '    return w.get("jung48", 0) >= IMPORTER_ANTEIL * p'),
+    ('Importer-Grenze: genau 48 h gilt als jung', '            jung48 = alter is not None and alter < IMPORTER_STUNDEN', '            jung48 = alter is not None and alter <= IMPORTER_STUNDEN'),
+    ('Importer-Hinweis fehlt im Alarm', ' if importer_ursache(w) else ""\n\n\ndef regeln', ' if False else ""\n\n\ndef regeln'),
+    ('Zeile ohne Import-Wartezustand', '            if m.get("import_warten"):', '            if False:'),
+    ('mehr Wartezustand im de-Feed als insgesamt wird angenommen', '    if warten is not None and warten_de > warten:', '    if False:'),
+    ('Sperren-Datei einer alten Fassung wird angenommen', 'fehlen = [f for f in SPERREN_FELDER if not isinstance(sp, dict) or f not in sp]', 'fehlen = [f for f in SPERREN_FELDER[:8] if not isinstance(sp, dict) or f not in sp]'),
+    ('GA4-Sitzungssumme lehnt den ganzen Stand ab', '    if abweichung:\n        raise QuelleAbgelehnt(abweichung)', '    if abweichung:\n        raise Fehler(abweichung)'),
+    ('GA4-Sitzungssumme wird nicht geprüft', '    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):', '    if False:'),
+    ('GA4: Sitzungen ohne Toleranzgrenze', '    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):', '    if abs(ist[0] - soll[0]) > max(2, 0.2 * soll[0]):'),
+    ('GA4-Grenze: genau 2 % ist schon eine Abweichung', '    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):', '    if abs(ist[0] - soll[0]) >= max(2, 0.02 * soll[0]):'),
+    ('GA4: Sekunden und Warenkörbe werden nicht geprüft', '    if abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:', '    if False:'),
+    ('GA4: Sekunden werden nicht geprüft', '    if abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:', '    if ist[2] != soll[2]:'),
+    ('GA4: Warenkörbe werden nicht geprüft', '    if abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:', '    if abs(ist[1] - soll[1]) > 0.5:'),
+    ('unklare GA4-Quelle verwirft den ganzen Stand', '    except QuelleAbgelehnt as e:\n        st["ga4"] =', '    except Unklar as e:\n        st["ga4"] ='),
+    ('abgelehnte Merchant-Quelle verwirft den ganzen Stand', '    except QuelleAbgelehnt as e:\n        st["merchant"] =', '    except Unklar as e:\n        st["merchant"] ='),
+    ('Zustand der Quelle fehlt in der Meldung', "{st[q].get('zustand') or 'fehlt'} ({st[q]['fehlt']})", "{'fehlt'} ({st[q]['fehlt']})"),
+    ('--eintragen meldet den Teilausfall mit Exit 0', 'erneut eintragen (ersetzt den Tag)")\n        return 1', 'erneut eintragen (ersetzt den Tag)")\n        return 0'),
+    ('Bot: Aufmerksamkeit wird nicht geprüft', '            urteil[d] = sitz > BOT_FAKTOR * median and wenig', '            urteil[d] = sitz > BOT_FAKTOR * median'),
+    ('Bot: Menge wird nicht geprüft', '            urteil[d] = sitz > BOT_FAKTOR * median and wenig', '            urteil[d] = wenig'),
+    ('Bot: Bot-Tage verschieben den Median', '        if urteil[d] is False and not wenig:\n            ruhig.append(sitz)', '        ruhig.append(sitz)'),
+    ('Bot: Tag ohne Urteil wird Referenz', '        if urteil[d] is False and not wenig:\n            ruhig.append(sitz)', '        if not urteil[d]:\n            ruhig.append(sitz)'),
+    ('Bot: Abgraser-Tag unter der Mengengrenze wird Referenz', '        if urteil[d] is False and not wenig:\n            ruhig.append(sitz)', '        if urteil[d] is False:\n            ruhig.append(sitz)'),
+    ('Bot: ohne Referenz gilt jeder Tag als ruhig', '            urteil[d] = None if wenig else False', '            urteil[d] = False'),
+    ('Bot: Vorlauf wird ignoriert', '    urteil, ruhig = {}, [s for s in vorlauf if s > 0]', '    urteil, ruhig = {}, []'),
+    ('Bot: Vorlauf-Tage ohne Sitzungen zählen als Referenz', '    urteil, ruhig = {}, [s for s in vorlauf if s > 0]', '    urteil, ruhig = {}, list(vorlauf)'),
+    ('Bot-Grenze: genau 3 s gilt als Abgraser', '        wenig = (sek / sitz if sitz else 0.0) < BOT_SEKUNDEN', '        wenig = (sek / sitz if sitz else 0.0) <= BOT_SEKUNDEN'),
+    ('Sekunden je Sitzung zählt Bot-Tage mit', '    ruhig = [z for z in letzte if urteil[z[0]] is False]', '    ruhig = letzte'),
+    ('Sekunden je Sitzung zählt Tage ohne Urteil mit', '    ruhig = [z for z in letzte if urteil[z[0]] is False]', '    ruhig = [z for z in letzte if not urteil[z[0]]]'),
+    ('Tage ohne Urteil werden nicht gezählt', '"ohne_urteil_7t": sum(1 for z in letzte if urteil[z[0]] is None)', '"ohne_urteil_7t": 0'),
+    ('Bot-Welle anhaltend wird nicht gemeldet', '        if ohne:\n            warn.append(f"Bot-Welle anhaltend', '        if False:\n            warn.append(f"Bot-Welle anhaltend'),
+    ('Bot-Vorlauf: Tage im Fenster zählen doppelt', '    vor = [s for d, s in sorted((vorlauf or {}).items()) if d < zeilen[0][0]]', '    vor = [s for d, s in sorted((vorlauf or {}).items())]'),
+    ('--eintragen reicht keinen Bot-Vorlauf weiter', 'bot_vorlauf(alt, roh.get("datum")) if isinstance(roh, dict) else None', 'None'),
+    ('Bot-Vorlauf nimmt den Stand desselben Tages', 'for z in sorted((z for z in zeilen if z["datum"] < str(datum)),', 'for z in sorted((z for z in zeilen if z["datum"] <= str(datum)),'),
+    ('Bot-Vorlauf nimmt Tage mit Abgraser-Aufmerksamkeit', '                    and isinstance(r[2], (int, float)) and r[2] / r[1] >= BOT_SEKUNDEN):', '                    and isinstance(r[2], (int, float))):'),
+    ('Bot-Vorlauf nimmt Tage ohne Urteil «ruhig»', 'len(r) == 5 and r[4] is False and isinstance(r[1], int)', 'len(r) == 5 and isinstance(r[1], int)'),
+    ('Marken-Anfragen bleiben Titel-Kandidaten', '            if ist_marke(anfrage):', '            if False:'),
+    ('Marke ohne Wortgrenze (deluxe style)', 're.compile(r"(?<![a-z])lu+x+e?', 're.compile(r"lu+x+e?'),
+    ('Marke nur zusammengeschrieben', 'lu+x+e?[ ._-]*s+t[iy]+l+e?', 'lu+x+e?s+t[iy]+l+e?'),
+    ('Produktseite aus der Suche: aktive Einträge werden ignoriert', '        if aktiv:\n            return "nur Liste", f"Produkt-ID unbekannt', '        if False:\n            return "nur Liste", f"Produkt-ID unbekannt'),
+    ('Produktseite aus der Suche: fehlende Liste gilt als frei', '        if _produktlisten_fehlen(sp):\n            return "nur Liste", "Sperrliste unvollständig (_seo_titel', '        if False:\n            return "nur Liste", "Sperrliste unvollständig (_seo_titel'),
+    ('Produktseite aus der Suche: abgelaufene Einfrier-Einträge sperren weiter', 'aktiv = [p for p, (bis, _) in sp["eingefroren"].items() if datum <= bis]', 'aktiv = [p for p, (bis, _) in sp["eingefroren"].items()]'),
+    ('Produktseite mit bekannter ID wird nicht einzeln geprüft', '        if pid:\n            return status_produkt(pid, datum, sp)', '        if False:\n            return status_produkt(pid, datum, sp)'),
+    ('Produkt bei unvollständiger Sperrliste frei', '    if _produktlisten_fehlen(sp):\n        return "nur Liste", "Sperrliste unvollständig"', '    if False:\n        return "nur Liste", "Sperrliste unvollständig"'),
+    ('Versuchs-Konkurrenz wird nicht geprüft', '                    if v:\n                        status = [f"gesperrt bis', '                    if False:\n                        status = [f"gesperrt bis'),
+    ('Versuch: rankende Versuchsseiten zählen nicht', '            if m and _zwilling(s[0]) != eigene and m.group(1) in handles:', '            if False:'),
+    ('Versuch: die Seite selbst gilt als Konkurrenz', '            if m and _zwilling(s[0]) != eigene and m.group(1) in handles:', '            if m and m.group(1) in handles:'),
+    ('Versuch: jede Kollektion gilt als Versuchsseite', '            if m and _zwilling(s[0]) != eigene and m.group(1) in handles:', '            if m and _zwilling(s[0]) != eigene:'),
+    ('Versuch: Namensgleichheit zählt nicht', '            if q and f"/collections/{h}" != eigene and q <= worte(h):', '            if False:'),
+    ('Versuch: abgelaufene Versuche sperren weiter', '        if datum > bis:\n            continue', '        if False:\n            continue'),
+    ('Versuch: der früheste statt der späteste Stichtag', '    return max(t[0] for t in treffer),', '    return min(t[0] for t in treffer),'),
+    ('Sperrliste Batch 10 wird ignoriert', '            if h in sp["koll_batch10"] and datum <= KOLL_BATCH10_BIS:', '            if False:'),
+    ('Sperrliste koll_seo wird ignoriert', '            if h in sp["koll_seo"] and datum <= KOLL_SEO_BIS:', '            if False:'),
+    ('anfrage_seiten nimmt nur Seiten ab 10 Impressionen', '        if z["keys"][0] in anfragen:', '        if z["keys"][0] in anfragen and z["impr"] >= TITEL_MIN_IMPR:'),
+    ('Leistung-Quersumme: Klicks werden nicht verglichen', '                if k != soll[methode][0] or not _impr_passt(im, soll[methode][1]):', '                if not _impr_passt(im, soll[methode][1]):'),
+    ('Leistung-Quersumme: Impressionen werden nicht verglichen', '                if k != soll[methode][0] or not _impr_passt(im, soll[methode][1]):', '                if k != soll[methode][0]:'),
+    ('Leistung-Quersumme: Vorwoche wird nicht verglichen', '        for fenster, i in (("7t", 0), ("vorwoche", 2)):', '        for fenster, i in (("7t", 0),):'),
+    ('Impressionen-Toleranz 10 % statt 0,1 %', '    return abs(ist - soll) <= max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll)', '    return abs(ist - soll) <= max(M_IMPR_TOLERANZ[0], 0.1 * soll)'),
+    ('Impressionen ohne Rundungstoleranz', '    return abs(ist - soll) <= max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll)', '    return ist == soll'),
+    ('Impressionen-Grenze: genau 2 daneben fällt schon', '    return abs(ist - soll) <= max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll)', '    return abs(ist - soll) < max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll)'),
+    ('fehlende Leistung-Quersumme wird hingenommen', '        if abgeschrieben:\n            raise QuelleAbgelehnt("merchant.leistung_summe fehlt', '        if False:\n            raise QuelleAbgelehnt("merchant.leistung_summe fehlt'),
+    ('fehlende Angebote-Quersumme wird hingenommen', '        if abgeschrieben:\n            raise QuelleAbgelehnt("merchant.angebote_summe fehlt', '        if False:\n            raise QuelleAbgelehnt("merchant.angebote_summe fehlt'),
+    ('fehlende Quersumme verwirft den ganzen Stand', '            raise QuelleAbgelehnt("merchant.leistung_summe fehlt', '            raise Fehler("merchant.leistung_summe fehlt'),
+    ('Angebote-Quersumme: Klicks werden nicht verglichen', '        if org[0] != soll[0] or org[1] > soll[1] + max(', '        if org[1] > soll[1] + max('),
+    ('Angebote-Quersumme: Impressionen werden nicht verglichen', '        if org[0] != soll[0] or org[1] > soll[1] + max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll[1]):', '        if org[0] != soll[0]:'),
+    ('Angebote-Quersumme verlangt gleiche Impressionen', 'or org[1] > soll[1] + max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll[1]):', 'or org[1] != soll[1]:'),
+    ('Quersumme: zweite Zeile derselben Methode überschreibt', '        out[z[0]][0] += _ganz(z[1], f"{was} Zeile {nr} klicks")', '        out[z[0]][0] = _ganz(z[1], f"{was} Zeile {nr} klicks")'),
+    ('Quersummen-Abweichung wird nicht gemeldet', '    if abweichung + abw_angebote:', '    if False:'),
+    ('Quersumme: fremde Methode wird hingenommen', 'if not isinstance(z, list) or len(z) != 3 or z[0] not in out:', 'if not isinstance(z, list) or len(z) != 3:'),
+    ('Preise: Fortura-Zeilen stehen in der Liste', '        if c[1] == "ja":\n            fortura += 1\n            continue', '        if False:\n            fortura += 1\n            continue'),
+    ('Preise: alter Trockenlauf zählt', '    if not 0 <= alter <= PREIS_MAX_TAGE:', '    if False:'),
+    ('Preise: Trockenlauf-Grenze 7 T ausschliesslich', '    if not 0 <= alter <= PREIS_MAX_TAGE:', '    if not 0 <= alter < PREIS_MAX_TAGE:'),
+    ('Preise: Bericht aus der Zukunft zählt', '    if not 0 <= alter <= PREIS_MAX_TAGE:', '    if not alter <= PREIS_MAX_TAGE:'),
+    ('Preise: Tabellenkopf wird nicht geprüft', '    if not zeilen or zeilen[0] != "| Produkt | Fortura | Preis | EK | Boden | Benchmark | Ziel | Senkung |":', '    if not zeilen:'),
+    ('Feed-Label fehlt im Schlüssel (zweites Label gilt als doppelt)', 'collections.Counter((z["sprache"], z["label"], z["pid"], z["vid"]) for z in zeilen)', 'collections.Counter((z["sprache"], z["pid"], z["vid"]) for z in zeilen)'),
+    ('neues Feed-Label wird nicht gemeldet', '                hinw.append(f"neues Feed-Label {label}")', '                pass'),
+    ('neues Feed-Label nur mit Vortag der neuen Fassung', 'bekannt = set(vm["feed_labels"]) if vm and vm.get("feed_labels") is not None else {FEED_LABEL_STANDARD}', 'bekannt = set(vm["feed_labels"]) if vm and vm.get("feed_labels") is not None else set(m["feed_labels"])'),
+    ('Kurzzeilen: Feed-Label wird verworfen', '        label = label or FEED_LABEL_STANDARD', '        label = FEED_LABEL_STANDARD'),
+    ('Kurzzeilen: kaputtes Feed-Label wird angenommen', ' or not _LABEL_RE.match(label) or not teile[1].isdigit()', ' or not teile[1].isdigit()'),
+    ('Feed-Labels werden nicht gezählt', '"feed_labels": dict(sorted(collections.Counter(z["label"] for z in zeilen).items()))}', '"feed_labels": {FEED_LABEL_STANDARD: len(zeilen)}}'),
+    ('Vortag unlesbar wird nicht gemeldet', '        warn.append(f"Vortag {zeilen[-2][\'datum\']} unlesbar")', '        pass'),
+    ('Klickqualität: oder statt und', 'if absprung >= LANDESEITE_KLICKQUALITAET[0] and sek < LANDESEITE_KLICKQUALITAET[1]', 'if absprung >= LANDESEITE_KLICKQUALITAET[0] or sek < LANDESEITE_KLICKQUALITAET[1]'),
+    ('Landeseiten-Grenze: genau 30 Sitzungen fällt weg', '            if sitz < LANDESEITE_MIN_SITZ or koerbe > 0:', '            if sitz <= LANDESEITE_MIN_SITZ or koerbe > 0:'),
+    ('Titelversionen ohne Mindest-Impressionen', '            gross = [t for t in v[2] if t[1] >= M_VERSION_MIN_IMPR]', '            gross = [t for t in v[2] if t[1] >= 0]'),
+    ('Titelversionen-Grenze: 99 Impressionen genügen', '            gross = [t for t in v[2] if t[1] >= M_VERSION_MIN_IMPR]', '            gross = [t for t in v[2] if t[1] >= M_VERSION_MIN_IMPR - 1]'),
+    ('Merchant-Titelkandidat erst über 150 Impressionen', 'if v[0] >= M_TITEL_MIN_IMPR and v[1] < M_TITEL_MAX_CTR * v[0]),', 'if v[0] > M_TITEL_MIN_IMPR and v[1] < M_TITEL_MAX_CTR * v[0]),'),
+    ('Status: Seiten /pages/ gelten als nur Liste', '        if pfad.startswith("/pages/"):\n            return "frei"', '        if pfad.startswith("/pages/"):\n            return "nur Liste"'),
+    ('Sprach-Zwilling nur /fr/', '    return re.sub(r"^/(fr|it|en)(?=/|$)", "", _pfad_von(url)) or "/"', '    return re.sub(r"^/(fr)(?=/|$)", "", _pfad_von(url)) or "/"'),
+    ('Such-Mindestdifferenz erst über 15', '        if kl[0] < SUCHE_FAKTOR * kl[1] and kl[1] - kl[0] >= SUCHE_MIN_DIFF:', '        if kl[0] < SUCHE_FAKTOR * kl[1] and kl[1] - kl[0] > SUCHE_MIN_DIFF:'),
+    ('48-h-Reife: genau 48 h gilt noch als offen', '        elif e > reif:', '        elif e >= reif:'),
+    ('Ledger: falsche Spaltenzahl wird nicht benannt', '        if len(teile) != len(SPALTEN):', '        if False:'),
+    ('Ledger: kaputte Prüfsumme wird nicht benannt', 'or not re.match(r"^[0-9a-f]{16}$", d["tagesdatei_sha"]):', 'or False:'),
+    ('Tagesdatei mit fremder Version wird gelesen', '    if st.get("version") != VERSION or st.get("datum") != zeile["datum"] or any(q not in st for q in QUELLEN):', '    if st.get("datum") != zeile["datum"] or any(q not in st for q in QUELLEN):'),
+    # Probe des unabhängigen Prüfers vom 21.12. (übernommen, damit sie bei jedem Umbau mitläuft)
+    ('eingefroren-Liste ignoriert', 'if pid in sp["eingefroren"] and datum <= sp["eingefroren"][pid][0]:', 'if False:'),
+    ('impr90-Liste ignoriert', 'if pid in sp["impr90"] and datum < IMPR90_BIS:', 'if False:'),
+    ('koll_seo-Messung ignoriert', 'if h in sp["koll_seo"] and datum <= KOLL_SEO_BIS:', 'if False:'),
+    ('Landeseite ohne Mindestsitzungen', 'if sitz < LANDESEITE_MIN_SITZ or koerbe > 0:', 'if koerbe > 0:'),
+    ('Landeseite mit Warenkorb bleibt drin', 'if sitz < LANDESEITE_MIN_SITZ or koerbe > 0:', 'if sitz < LANDESEITE_MIN_SITZ:'),
+    ('Titel-Kandidat ohne Entgangen-Grenze', 'if entgangen >= TITEL_MIN_ENTGANGEN:', 'if True:'),
+    ('Kaufabgleich ohne 8-T-Fenster', 'if e < von or e > gelesen:', 'if e > gelesen:'),
+    ('Shopify-Datei von gestern angenommen', 'if _zeit(d["abruf_utc"], "shopify.abruf_utc").date() != datum:', 'if False:'),
+    ('Shopify-Bestellfenster zu kurz angenommen', 'if _tag(d["ab"], "shopify.ab") > datum - dt.timedelta(days=KAUF_FENSTER_TAGE + 2):', 'if False:'),
+    ('GSC-Fenster bis Stand-Tag angenommen', 'if _tag(f28[1]) >= datum:', 'if False:'),
+    ('anfrage_seite mit anderem Fenster angenommen', 'if [aq[0], aq[1]] != f28:', 'if False:'),
+    ('Merchant-Leistung Klicks > Impressionen angenommen', 'if k > i:\n            raise Fehler(f"merchant.leistung_tage', 'if False:\n            raise Fehler(f"merchant.leistung_tage'),
+    ('Leistung-Datei mit nextPageToken angenommen', 'if d.get("nextPageToken"):\n            raise Fehler(f"{was}: Antwort hat ein nextPageToken — limit', 'if False:\n            raise Fehler(f"{was}: Antwort hat ein nextPageToken — limit'),
+    ('Angebote-Datei mit nextPageToken angenommen', 'if d.get("nextPageToken"):\n            raise Fehler("merchant.angebote_28t', 'if False:\n            raise Fehler("merchant.angebote_28t'),
+    ('Angebote Klicks > Impressionen angenommen', 'if klicks > impr and impr:', 'if False:'),
+    ('de-Sperren > gesamt angenommen', 'if kz["abgelehnt_lebend"] is not None and kz["abgelehnt_lebend_de"] > kz["abgelehnt_lebend"]:', 'if False:'),
+    ('Wochenfenster ≠ 7 T angenommen', 'if (_tag(bis) - _tag(von)).days != 6:', 'if False:'),
+    ('Sperren: mittlere Seite ohne Token angenommen', 'if not letzte and not d["nextPageToken"]:', 'if False:'),
+    ('Kurzzeilen: letzte Seite mit Token angenommen', 'if letzte and kopf[1] != "null":', 'if False:'),
+    ('Kurzzeilen: mittlere Seite ohne Token angenommen', 'if not letzte and kopf[1] == "null":', 'if False:'),
+    ('GSC: hasMore=false mitten in der Folge angenommen', 'if not d.get("hasMore") and i < len(teile) - 1:', 'if False:'),
+    ('GSC: ende=N nicht geprüft', 'if ende is not None and bisher != ende:', 'if False:'),
+    ('GSC: Datei ohne neue Zeilen angenommen', 'if d["rows"] and weg >= len(d["rows"]):', 'if False:'),
+    ('GA4: Tag nach gestern angenommen', 'if zeilen[-1][0] > gestern.isoformat():', 'if False:'),
+    ('Bot: urteilt schon mit 1 Referenztag', 'if len(ref) < BOT_REFERENZ_MIN:', 'if len(ref) < 1:'),
+    ('Ledger: falsche Spaltenzahl angenommen', 'if len(teile) != len(SPALTEN):', 'if False:'),
+    ('Ledger: kaputtes Datum/Prüfsumme angenommen', 'if not re.match(r"^\\d{4}-\\d{2}-\\d{2}$", d["datum"]) or not re.match(r"^[0-9a-f]{16}$", d["tagesdatei_sha"]):', 'if False:'),
+    ('Tagesdatei fremdes Format angenommen', 'if st.get("version") != VERSION or st.get("datum") != zeile["datum"] or any(q not in st for q in QUELLEN):', 'if False:'),
+    ('Prüfer: Vortag unlesbar wird nicht gemeldet', 'warn.append(f"Vortag {zeilen[-2][\'datum\']} unlesbar")', 'pass'),
+    ('Lücke zum Vortag nicht vermerkt', 'vergleich += f" seit {vor[\'datum\'][8:10]}.{vor[\'datum\'][5:7]}."', 'pass'),
+    ('Kauf vor Fensterbeginn zählt als fremd', 'elif von.date().isoformat() <= tag:', 'elif True:'),
+    ('gefunden ohne Treffer', 'kz["kaeufe_gefunden"] += 1 if n >= 1 else 0', 'kz["kaeufe_gefunden"] += 1'),
+    ('Sperren-Datei ohne Pflichtfelder angenommen', 'fehlen = [f for f in SPERREN_FELDER if not isinstance(sp, dict) or f not in sp]', 'fehlen = [f for f in SPERREN_FELDER if not isinstance(sp, dict)]'),
+    ('quelle-Text fehlt angenommen', 'if "fehlt" not in st[q] and not (isinstance(quelle.get(q), str) and quelle[q].strip()):', 'if False:'),
+    ('Zuwachs-Grenze erst ab > 5', 'elif alt is not None and n - n0 >= KLASSE_ZUWACHS_MIN:', 'elif alt is not None and n - n0 > KLASSE_ZUWACHS_MIN:'),
+    ('Neuer-Grund-Grenze erst ab > 5', 'if alt is None and n >= KLASSE_NEU_MIN:', 'if alt is None and n > KLASSE_NEU_MIN:'),
+    ('GSC-Verzug-Grenze schon bei genau 5 T', '< _tag(st["datum"]) - dt.timedelta(days=GSC_LAG_TAGE):', '<= _tag(st["datum"]) - dt.timedelta(days=GSC_LAG_TAGE):'),
+    ('Gratis-Mindestmenge erst ab > 10', 'if gk[1] >= GRATIS_MIN_VOR and gk[0] < GRATIS_FAKTOR * gk[1]:', 'if gk[1] > GRATIS_MIN_VOR and gk[0] < GRATIS_FAKTOR * gk[1]:'),
+    ('Such-Mindestdifferenz erst ab > 15', 'if kl[0] < SUCHE_FAKTOR * kl[1] and kl[1] - kl[0] >= SUCHE_MIN_DIFF:', 'if kl[0] < SUCHE_FAKTOR * kl[1] and kl[1] - kl[0] > SUCHE_MIN_DIFF:'),
+    ('48-h-Reife ignoriert (≥ statt >)', 'elif e > reif:', 'elif e >= reif:'),
+    ('Titelversionen ohne Mindestimpressionen', 'gross = [t for t in v[2] if t[1] >= M_VERSION_MIN_IMPR]', 'gross = [t for t in v[2] if t[1] >= 0]'),
+    ('Status Seite: /pages/ gelten als nur Liste', 'if pfad.startswith("/pages/"):\n            return "frei"', 'if pfad.startswith("/pages/"):\n            return "nur Liste"'),
+    ('Zwilling: nur /fr/ statt fr|it|en', 'return re.sub(r"^/(fr|it|en)(?=/|$)", "", _pfad_von(url)) or "/"', 'return re.sub(r"^/(fr)(?=/|$)", "", _pfad_von(url)) or "/"'),
 ]
 
 
@@ -2591,16 +3169,20 @@ def mutation():
     erkannt, ueber = 0, []
 
     def selbsttest_von(pfad):
-        p = subprocess.Popen([sys.executable, "-I", pfad, "--selbsttest"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, start_new_session=True)
-        try:
-            return p.wait(timeout=180)
-        except subprocess.TimeoutExpired:
+        """→ Exit-Code; 124 = Zeitüberschreitung (aussen oder in einem Befehl des Selbsttests) — das zählt NICHT als «erkannt»."""
+        with tempfile.TemporaryFile() as aus:
+            p = subprocess.Popen([sys.executable, "-I", pfad, "--selbsttest"], stdout=aus, stderr=subprocess.STDOUT, env=env, start_new_session=True)
             try:
-                os.killpg(p.pid, sig.SIGKILL)
-            except (ProcessLookupError, PermissionError):
-                pass
-            p.wait()
-            return 124
+                rc = p.wait(timeout=420)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(p.pid, sig.SIGKILL)
+                except (ProcessLookupError, PermissionError):
+                    pass
+                p.wait()
+                return 124
+            aus.seek(0)
+            return 124 if b"TimeoutExpired" in aus.read() else rc
 
     def echte_heil():
         heil = True
@@ -2624,7 +3206,10 @@ def mutation():
         if selbsttest_von(kopie("kontrolle", quelle)) != 0:
             print("KONTROLLE ROT: die unveränderte Kopie an einem anderen Pfad besteht den Selbsttest nicht — Probe wertlos")
             return 1
+        bereit, nur = [], os.environ.get("GOOGLE_DATEN_MUTATION_NUR")      # Teilprobe: nur Namen, die auf dieses Muster passen (zum Nachfassen)
         for nr, (name, alt, neu) in enumerate(MUTATIONEN, 1):
+            if nur and not re.search(nur, name):
+                continue
             neu = neu.replace(ECHT_MARKE, repr(BAUM))
             treffer = [m.start() for m in re.finditer(re.escape(alt), quelle) if not any(v < m.end() and m.start() < b for v, b in gesperrt)]
             if len(treffer) != 1:
@@ -2636,16 +3221,27 @@ def mutation():
             except SyntaxError as e:
                 ueber.append(f"{name}: Mutant ist kein gültiger Python-Code ({e.msg})")
                 continue
-            rc = selbsttest_von(kopie(f"m{nr}", mutiert))
-            if not echte_heil():
-                ueber.append(f"{name}: der Mutant hat ECHTE Dateien verändert (zurückgespielt)")
+            if mutiert == quelle:
+                ueber.append(f"{name}: Ersatz ändert nichts")
+                continue
+            bereit.append((name, kopie(f"m{nr}", mutiert)))
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as becken:      # je Mutant ein eigener Prozess an einem eigenen Pfad
+            ergebnisse = list(becken.map(lambda b: selbsttest_von(b[1]), bereit))
+        if not echte_heil():
+            ueber.append("ein Mutant hat ECHTE Dateien verändert (zurückgespielt)")
+        for (name, _), rc in zip(bereit, ergebnisse):
+            if rc == 124:
+                ueber.append(f"{name}: Zeitüberschreitung — nicht gewertet (Probe bei weniger Last wiederholen)")
+                print(f"  ? Zeitüberschreitung: {name}")
             elif rc != 0:
                 erkannt += 1
                 print(f"  ✓ erkannt: {name}")
             else:
                 ueber.append(f"{name} (Selbsttest blieb grün)")
                 print(f"  ✗ ÜBERLEBT: {name}")
-    print(f"\nMUTATIONSPROBE: {erkannt} von {len(MUTATIONEN)} erkannt · unveränderte Kopie an anderem Pfad grün · echte Dateien unberührt")
+    print(f"\nMUTATIONSPROBE{' (TEILPROBE «' + nur + '»)' if nur else ''}: {erkannt} von {len(bereit) if nur else len(MUTATIONEN)} erkannt · "
+          "unveränderte Kopie an anderem Pfad grün · echte Dateien unberührt")
     if ueber:
         print("ÜBERLEBT:\n  " + "\n  ".join(ueber))
     return 1 if ueber else 0
