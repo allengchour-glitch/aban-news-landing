@@ -104,6 +104,7 @@ Schlusszeile: «FERTIG (trocken): 5889 würden geschrieben · Plan … · keine 
 
 - 5'902 live gelesen, **5'889 würden geschrieben**: 2'192 im Google-Kanal, 2'474 mit leerem SEO-Titel. Ausgenommen: 12 pod, 1 nicht-aktiv.
 - Kontrollgruppe von `google_titel_2112` unter den Kandidaten: 584 (wird mitrepariert).
+- Wiederholung 21.12. 22:21–22:31 UTC auf frischem Export (22:19 UTC, 67'452 Produkte; der alte Export ging beim Container-Neustart 22:02 UTC verloren und wurde nur lesend neu gezogen), Exit 0: 5'901 live gelesen, **5'889 würden geschrieben** (Google 2'192, SEO-Titel leer 2'474, Kontrollgruppe 584), Ausnahmen: pod 12; neuer Text endet auf «…» 0 · «Code» 0 · WELCOME10 0. Laufzeit 10½ min statt 41 s, weil parallele Workflows den API-Eimer teilen. Plan: `nachbesserer/runde2/plan_a.jsonl` im Sitzungs-Scratchpad.
 - Neuer Text:
   - Länge 101 / p10 113 / Median 117 / p90 127 / max 151
   - endet auf «…» 0 · «Code» 0 · WELCOME10 0 · «%» 1 (Titel)

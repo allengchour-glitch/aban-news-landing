@@ -113,10 +113,16 @@ Kontaktbogen: Bild 0 = Produkt + Hook «Armreif in Gold-Optik», Preis + «Link 
 ## 7. Wächter und Tests (Tageslauf `tools/taegliche_pruefungen.py`)
 
 `MUSIK-INVENTAR` (Wache, liest nur), `MUSIK-INVENTAR-TEST`, `MUSIK-AUFNEHMEN-TEST`, `MUSIK-REICHT-TEST`, `MUSIK-WAHL-TEST`. Mutationsproben von Hand:
-`python3 tools/musik_aufnehmen.py --mutation` (37/37), `python3 tools/musik_inventar.py --mutation` (20/20), `python3 automation/musik_reicht_test.py --mutation` (26/26).
-Schlusszeilen 21.12.: `MUSIK-AUFNEHMEN-TEST: 63 von 63` · `MUSIK-INVENTAR-TEST: 26 von 26` · `MUSIK-REICHT-TEST: 33 von 33` (mit Render) · `SELBSTTEST musik_wahl: OK (15 Fälle)` ·
-`MUSIK-REICHT-SELBSTTEST: 14 von 14` · Register `SELBSTTEST OK (370 Prüfungen)`. Eine Mutante der ersten Fassung des Inventars war gleichwertig (Namensanfang) und ist durch
-den Lookahead-Fall ersetzt («- X.wav.bak» ist keine Zeile für X.wav).
+`python3 tools/musik_aufnehmen.py --mutation`, `python3 tools/musik_inventar.py --mutation`, `python3 automation/musik_reicht_test.py --mutation`.
+Schlusszeilen 21.12. nach der Nachbesserung (§10), wörtlich:
+- `MUSIK: 38 Stücke (davon 1 Suno, 5 Mixkit, 15 eigene; dazu 14 KI-lizenziert, 3 CC BY), 3 gesperrt, 19 in der Rotation, 16 ruhen, alles belegt`
+- `MUSIK-INVENTAR-TEST: 46 von 46 Prüfungen grün` · `MUSIK-INVENTAR-MUTATION: 37 von 37 Mutanten rot (jede Regel wird vom Selbsttest gebraucht)`
+- `MUSIK-REICHT-TEST: 59 von 59 Prüfungen grün` (mit Render) · `MUSIK-REICHT-MUTATION: 39 von 39 Mutanten rot (jede Schutzbedingung wird vom Test gebraucht)`
+- `MUSIK-AUFNEHMEN-TEST: 63 von 63 Prüfungen grün` · @@AUFMUT@@
+- `MUSIK-REICHT-SELBSTTEST: 14 von 14 Prüfungen grün` · `SELBSTTEST musik_wahl: OK (15 Fälle)`
+- `MUSIK-ROTATION: ok — 10 Warengruppen × 2 Auswahlwege × 300 Ziehungen: jedes Pool-Stück kommt vor, gesperrte 0, nie zweimal hintereinander dasselbe`
+- Register `SELBSTTEST OK (480 Prüfungen)`
+Stand vor der Nachbesserung: Inventar 26 Prüfungen / 20 Mutanten, Reicht-Test 33 / 26, Register 370.
 
 ## 8. Suno-Eingang (Verfahren für die Sitzung)
 
@@ -145,10 +151,22 @@ Ablage in Drive als «LuxeStyle · <Titel>.wav».
 9. **kinder — «LuxeStyle · Spielzimmer»**: `kids toy ad, instrumental, no vocals, cheerful xylophone and toy piano melody, bouncy bass, handclaps, magical sparkle effects, joyful and gentle, 120 BPM, D major`
 10. **allgemein — «LuxeStyle · Leichter Alltag»**: `everyday lifestyle ad, instrumental, no vocals, light indie-pop groove, clean electric guitar, soft synth pads, upbeat drums, optimistic and easy-going, 112 BPM, A major, clear beat from the first second`
 
-## 10. Offen
+## 10. Nachbesserung nach dem unabhängigen Prüfer (21.12.2026, Endstand ~22:40 UTC)
 
-- **Öffentliches Repo:** `automation/music/` liegt im öffentlichen GitHub-Repo; die Mixkit-Dateien stehen dort seit 02.11. auf `main`. Die Mixkit-User-Terms verbieten,
-  Items Dritten zugänglich zu machen — Musikdateien gehören in einen privaten Ort (Betreiber-Entscheid: Repo privat oder Musik ausserhalb des Repos).
-- **Merge nach main:** `main` hat in `CREDITS.txt` einen eigenen Abschnitt «— MIXKIT» mit denselben fünf Dateien ohne Tempo. Beim Zusammenführen die Zeilen dieses Zweigs
-  behalten (mit `~N BPM`); bleibt die main-Zeile zuerst stehen, meldet `MUSIK-INVENTAR` «kein Tempo».
-- Hörprobe der Stimmungs-Zuordnung (nach Titel/Genre/Messung gesetzt) und des wortlosen Gesangs.
+| Nr. | Befund (Schwere) | Stand | Beleg |
+|---|---|---|---|
+| 1 | Register führte die fünf MUSIK-Prüfungen, Werkzeuge und Musik lagen nur im Arbeitsbaum (mittel) | behoben | Alles ist seit Commit `bc69114113` eingecheckt und gepusht (lokal = `origin/claude/luxestyle-status-tztnn1` für Werkzeuge, Tabellen, Musik, `make_reel.sh`, `musik_reicht.py`). Neue Regel **R6** im Inventar: jede Datei der Stufe muss eingecheckt sein (fehlt / nie eingecheckt / von .gitignore verdeckt / offene Änderung → ⚠️), damit das nicht wieder still passiert. |
+| 2 | `ads/anzeigen_studio.py` und `tiktok_video.py` wählten aus allen luxe-*-Stücken, ohne Verlauf (mittel) | behoben | Beide wählen über `bild_reel_auswahl.musik_nebenweg()`: Warengruppen-Pool ohne «ruht»/gesperrte, Stück reicht für die Videolänge, am längsten nicht benutzt, nie dasselbe wie beim letzten Mal auf diesem Weg, dieselbe ID → dasselbe Stück. Eigener Verlauf `dropship/_musik_nebenwege.tsv` (entsteht beim ersten echten Lauf). Nachmessung je 400 Ziehungen (Verlauf umgelenkt): Anzeigen-Studio «ruht» 0 (vorher 233), gesperrt 0, hintereinander gleich 0 (vorher 23), 123× Suno/Mixkit (vorher 0); TikTok-Video «ruht» 0, gleich 0, 100× Suno/Mixkit. |
+| 3 | Inventar-Selbsttest ohne Köder für R3 «ausgeführt», Gleichlauf JS/Python, Erwähnung ≠ CREDITS-Zeile (niedrig) | behoben | Selbsttest 46 Prüfungen (vorher 26), Mutationsprobe 37 von 37 (vorher 20); die drei Mutanten, die beim Prüfer überlebten (re.search, `treffer = []`, Gleichlauf aus), sind jetzt rot. |
+| 4 | `schnitt.py` rechnete mit der Dateilänge statt dem hörbaren Ende (niedrig) | behoben | `schnitt.py` nimmt «nutzbar» aus `_einstiege.json` und verlegt den Einstieg, statt einen stillen Schluss zu planen; alle 38 Stücke tragen «nutzbar» (auch die Altstücke, `music/einstiege.py` schreibt es). Das Fenster 49,08 s von luxe-epic-elegant fällt für 12-s-Reels damit weg (60,65 − 49,08 = 11,57 s). |
+| 5 | Musikdateien im öffentlichen Repo, Mixkit-Terms §9.4 (niedrig) | offen, Betreiber | Lizenz für die Nutzung in Social-Videos und Anzeigen ist gedeckt (§3), darum bleiben die Stücke in der Rotation. Offen ist nur der Ablageort: das Suno-WAV und die fünf Mixkit-Dateien sind im öffentlichen Repo herunterladbar (Mixkit schon seit 02.11. auf `main`). |
+| 6 | Nach dem Merge mit `main` zwei CREDITS-Zeilen je Mixkit-Datei, die erste ohne Tempo (niedrig) | behoben | `credits_lesen` legt doppelte Zeilen zusammen (Tempo und Lizenz zählen, egal in welcher Zeile); Köder im Selbsttest, Mutante rot. |
+| 7 | Neue Stücke sind über den laufenden Reel-Runner schon live, Hörprobe offen (niedrig) | bewusst so gelassen | Betreiber «nutze alles»; Messung: keine Wörter erkannt, kein Clipping. Zurücknehmen = Zeile in `automation/music/_gesperrt.txt` (Datei bleibt). |
+
+## 11. Offen
+
+- **Betreiber:** Ablageort der Musik entscheiden (Repo privat stellen oder Musik ausserhalb des Repos) — siehe Befund 5.
+- **Hörprobe** der Stimmungs-Zuordnung und auf wortlosen Gesang (die Stimm-Erkennung findet nur Wörter).
+- **Merge nach main:** Die doppelten Mixkit-Zeilen stören das Inventar nicht mehr; sauberer ist trotzdem, beim Zusammenführen den Abschnitt von `main` zu streichen.
+- `produkt_werbevideo.mjs` hat weiter eine feste Musik (nicht Teil dieser Stufe). Falscher Tag `schmuck` am «Bluetooth Grip Ring Handtrainer».
+- Werkzeugkasten-Skill, Journal- und CLAUDE.md-Zeile für die zwei neuen Werkzeuge schreibt die Sitzung.

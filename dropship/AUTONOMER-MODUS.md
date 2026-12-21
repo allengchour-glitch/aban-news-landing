@@ -290,4 +290,4 @@ aber den „Kampagne AN + Budget"-Knopf drückt der User.
 5. Committen, pushen, Stand melden. Nur bei echtem Bedarf nachfragen.
 
 ## Google-Ads-Wache (17.12.2026)
-Solange eine Shopping-Kampagne (24637553211, 24648692050) laeuft oder Kosten hat: jede Runde `tools/ads_wache.md` ausfuehren (GAQL aus `automation/ads_wache_gaql.json` → `automation/ads_wache_auswerten.py DATEI`), ⚠️ = Pause-Entwurf (nie approve/apply ohne Betreiber-Wort). Protokoll `dropship/GOOGLE-ADS-LAUF-1712.md`.
+Solange irgendeine Google-Kampagne des Kontos laeuft oder Kosten hat (die Abfragen lesen seit 21.12. alle Kampagnen, nicht nur 24637553211/24648692050): jede Runde `tools/ads_wache.md` ausfuehren (GAQL aus `automation/ads_wache_gaql.json` → `automation/ads_wache_auswerten.py DATEI`), ⚠️ = Pause-Entwurf (nie approve/apply ohne Betreiber-Wort). Protokoll `dropship/GOOGLE-ADS-LAUF-1712.md`.
