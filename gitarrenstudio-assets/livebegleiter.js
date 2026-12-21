@@ -2,7 +2,8 @@
    Gespeichert werden ausschliesslich Einstellungen und Übungsergebnisse. */
 window.Livebegleiter=(()=>{
   'use strict';
-  const K='aban.livebegleiter.v1';
+  const schluessel=key=>window.Schueler?.key(key)||key;
+  const K=schluessel('aban.livebegleiter.v1');
   const STUFEN=['Einstieg','Grundlagen','Fortgeschritten','Profi'];
   const KURSE=[['aban.gitarrenstudio.v1','KURS'],['aban.percussion.v1','PERCUSSION'],['aban.profi.v1','MEISTER']];
   let zustand={an:false,werte:[],stufe:-1};
@@ -34,7 +35,7 @@ window.Livebegleiter=(()=>{
   function fortschritt(){
     let geuebt=0,hoechste=-1,besten=[];
     for(const [key,name] of KURSE){
-      let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(_){}
+      let d=null;try{d=JSON.parse(localStorage.getItem(schluessel(key)))}catch(_){}
       const kurs=window[name];if(!d||!Array.isArray(d.done))continue;
       for(const i of d.done){geuebt++;const lv=kurs?.[i]?.level;if(Number.isInteger(lv))hoechste=Math.max(hoechste,key==='aban.profi.v1'?3:lv)}
       for(const v of Object.values(d.best||{}))if(Number.isFinite(+v))besten.push(+v);

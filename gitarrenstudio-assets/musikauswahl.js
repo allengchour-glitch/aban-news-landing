@@ -1,7 +1,7 @@
 /* Musikregal für die Stücke. Nur die Kennungen der Favoriten bleiben im Browser. */
 window.Musikauswahl = (() => {
   'use strict';
-  const fach = 'aban.stuecke.favoriten.1';
+  const fach = window.Schueler?.key('aban.stuecke.favoriten.1') || 'aban.stuecke.favoriten.1';
   const stilAlt = {auftritt:'Akkorde',stomp:'Groove',getit:'Groove',nachtfahrt:'Groove',
     kupferregen:'Groove',funkenflug:'Solo',lichtermeer:'Akkorde'};
   const stil = s => s.stil || stilAlt[s.id] || 'Melodie';

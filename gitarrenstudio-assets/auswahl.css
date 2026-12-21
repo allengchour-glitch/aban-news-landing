@@ -1,0 +1,139 @@
+/* Nur das offene Musikregal. Beim Wechsel in die Tabs oder zum eigenen
+   Song gelten wieder die Masse des jeweiligen Spielers. */
+#stuecke[open]:has(#stueckListe:not([hidden]) .awProbe){
+ --ink:#171715;--grey:#bcb9b0;--text:#f7f1e6;--soft:#2b2b27;--green:#c7ed85;--tap:#c7ed85;
+ --linie:#ffffff1b;--serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+ width:min(924px,calc(100vw - 24px));height:min(862px,calc(100dvh - 26px));
+ background:#1b1b18;color:var(--text);padding:20px 23px 14px;gap:16px;border:1px solid #ffffff24
+}
+#stuecke:has(#stueckListe:not([hidden]) .awProbe) .stueckHead{gap:12px}
+#stuecke:has(#stueckListe:not([hidden]) .awProbe) #stueckKopf{font:normal 38px/1 var(--serif);letter-spacing:-.04em}
+#stuecke:has(#stueckListe:not([hidden]) .awProbe) #stueckArt{font-size:13px;font-weight:600;color:var(--grey)}
+#stuecke:has(#stueckListe:not([hidden]) .awProbe) #stLiveTabs{
+ flex-basis:auto;margin-left:auto;gap:9px;min-height:42px;font-size:13px;
+ background:none;border:1px solid var(--linie);color:var(--green);border-radius:11px
+}
+#stuecke:has(#stueckListe:not([hidden]) .awProbe) .dismiss{order:2;margin:0;border-color:var(--linie)}
+#stueckListe:has(.awProbe){
+ display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto minmax(0,1fr);
+ gap:10px 13px;align-content:start
+}
+#stueckListe:has(.awProbe) .maFilter{grid-area:1/1}
+#stueckListe:has(.awProbe) .maFilter label{background:#121211;box-shadow:inset 0 0 0 1px var(--linie)}
+#stueckListe:has(.awProbe) .maFilter select{background:#2a2a27;padding-inline:12px}
+#stueckListe:has(.awProbe) .maLaden{
+ grid-area:1/2;display:flex;width:auto;min-height:44px;gap:8px;background:#32322e;padding:0 14px;
+ color:var(--text);border-radius:11px;border:1px solid var(--linie)
+}
+#stueckListe:has(.awProbe) .maUpload{width:auto;height:auto;background:none;color:var(--green)}
+#stueckListe:has(.awProbe) .maUpload svg{width:18px;height:18px}
+#stueckListe:has(.awProbe) .maLaden small,#stueckListe:has(.awProbe) .maLaden>svg{display:none}
+#stueckListe:has(.awProbe) .maLaden strong{font-size:14px}
+#stueckListe:has(.awProbe) .maStil{grid-column:1/-1;border-bottom:1px solid var(--linie);gap:16px}
+#stueckListe:has(.awProbe) .maStil button{
+ flex:none;min-height:40px;padding:0 8px;color:var(--grey);background:none;border-radius:0;font-size:14px
+}
+#stueckListe:has(.awProbe) .maStil button[aria-pressed=true]{color:var(--green);box-shadow:0 2px var(--green)}
+#stueckListe:has(.awProbe) .maStatus{grid-column:1/-1;margin:0;gap:10px;min-height:25px;font-size:12px}
+#stueckListe .awStatus{flex:1;color:var(--green);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stueckListe:has(.awProbe) .maLieder{
+ grid-area:4/1/5/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 12px;
+ align-content:start;grid-auto-rows:max-content;overflow-y:auto;min-height:0;overscroll-behavior:contain;
+ scrollbar-color:#656155 transparent;padding-right:4px
+}
+#stueckListe .maLied:has(.awProbe){
+ grid-column:span 3;position:relative;isolation:isolate;margin:0;background:#242421;overflow:hidden;
+ color:var(--text);padding:0 4px 0 9px;border-radius:11px;min-width:0
+}
+#stueckListe .maLied .awProbe{
+ flex:none;width:44px;height:44px;min-height:44px;justify-content:center;padding:0;
+ border-radius:50%;color:var(--text);background:#393933;box-shadow:inset 0 0 0 1px #ffffff12
+}
+#stueckListe .maLied .awProbe svg{width:19px;height:19px}
+#stueckListe .awProbe[aria-pressed=false] svg+svg,#stueckListe .awProbe[aria-pressed=true] svg:first-child{display:none}
+#stueckListe .maLied.awSpielt{box-shadow:inset 0 0 0 1px #c7ed8570}
+#stueckListe .maLied.awSpielt:after{
+ content:"";position:absolute;bottom:0;left:0;height:3px;width:100%;background:var(--green);
+ animation:awStand var(--zeit) linear both;transform-origin:left;pointer-events:none
+}
+@keyframes awStand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#stueckListe .maLied:has(.awProbe) [data-stueck]{gap:6px;min-height:74px;padding:9px 8px 9px 12px}
+#stueckListe .maLied:has(.awProbe) strong{font-size:16px;letter-spacing:-.015em}
+#stueckListe .maLied:has(.awProbe) small{font-size:12px;color:#c3c1b9;text-wrap:balance}
+#stueckListe .maLied:has(.awProbe) .stLaenge{color:#ccc9c1;font-size:12px}
+#stueckListe:has(.awProbe) .maHerz[aria-pressed=false]{color:#aca9a1}
+#stueckListe:has(.awProbe) .maLieder>p{grid-column:1/-1}
+
+/* Drei Platten am Anfang der ungefilterten Liste. Die Hüllen sind direkt
+   aus Farbverläufen gebaut. Titel, Spielknopf und Favorit bleiben getrennt. */
+#stueckListe:has(.maStatus button[hidden]) .maLied[data-tipp]{
+ --farbe:#6589c7;--dunkel:#222340;grid-column:span 2;display:grid;
+ grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:8px;padding:13px 14px 15px;
+ background:linear-gradient(35deg,var(--dunkel) 20%,transparent),var(--farbe);
+ border-radius:14px;margin-bottom:6px
+}
+#stueckListe:has(.maStatus button[hidden]) .maLied[data-tipp="1"]{--farbe:#57ad99;--dunkel:#0e3839}
+#stueckListe:has(.maStatus button[hidden]) .maLied[data-tipp="2"]{--farbe:#dd9058;--dunkel:#4e2524}
+#stueckListe:has(.maStatus button[hidden]) .maLied[data-tipp]:before{
+ content:"";position:absolute;z-index:-1;right:-13%;top:-69%;width:102%;aspect-ratio:1;
+ border-radius:50%;opacity:.75;pointer-events:none;transform:rotate(-18deg);
+ background:radial-gradient(circle,#151411 0 2%,var(--farbe) 2.3% 16%,transparent 16.5%),
+ repeating-radial-gradient(circle,transparent 0 3px,#e6ebff19 3.4px 4px),
+ conic-gradient(#15141acd,#18171ba3 6%,#fff6 11%,#151419d6 21%,#17151ac2 58%,#fff5 65%,#19191bd9 75%,#15141acd);
+ mask-image:linear-gradient(#000 55%,transparent 90%)
+}
+#stueckListe:has(.maStatus button[hidden]) [data-tipp] .awProbe{color:#131310;background:#fff9eb}
+#stueckListe:has(.maStatus button[hidden]) [data-tipp] .maHerz{grid-area:1/2;color:#fff;background:#0b0b0c61;border-radius:50%}
+#stueckListe:has(.maStatus button[hidden]) [data-tipp] .maHerz[aria-pressed=true]{color:#ffadc6}
+#stueckListe:has(.maStatus button[hidden]) [data-tipp] [data-stueck]{
+ grid-area:2/1/3/3;align-items:flex-end;align-self:stretch;padding:5px 0 0;min-height:67px;
+ text-shadow:0 1px 4px #0007
+}
+#stueckListe:has(.maStatus button[hidden]) [data-tipp] strong{font:normal 29px/1.05 var(--serif);letter-spacing:-.035em}
+#stueckListe:has(.maStatus button[hidden]) [data-tipp] :is(small,.stLaenge){color:#fff}
+#stueckListe .maLied .awProbe[aria-pressed=true],#stueckListe:has(.maStatus button[hidden]) [data-tipp] .awProbe[aria-pressed=true]{color:#141410;background:var(--green)}
+@media(hover:hover){
+ #stueckListe .maLied:has(.awProbe):hover{background:#2f2f29}
+ #stueckListe .maLied .awProbe:hover{background:#fff9eb;color:#171715}
+ #stueckListe .maLied [data-stueck]:hover strong{text-decoration:underline;text-underline-offset:3px}
+}
+@media(max-width:759px),(max-height:545px){
+ #stuecke[open]:has(#stueckListe:not([hidden]) .awProbe){gap:10px;width:min(650px,calc(100vw - 12px));height:calc(100dvh - 12px);padding:13px}
+ #stuecke:has(#stueckListe:not([hidden]) .awProbe) #stueckKopf{font-size:31px}
+ #stuecke:has(#stueckListe:not([hidden]) .awProbe) #stueckArt{font-size:11px}
+ #stuecke:has(#stueckListe:not([hidden]) .awProbe) .stueckHead{gap:6px}
+ #stuecke:has(#stueckListe:not([hidden]) .awProbe) #stLiveTabs{font-size:0;gap:0;padding:0 8px}
+ #stuecke:has(#stueckListe:not([hidden]) .awProbe) #stLiveTabs svg{display:none}
+ #stuecke:has(#stueckListe:not([hidden]) .awProbe) #stLiveTabs:after{content:"Live-Tabs";font-size:12px}
+ #stueckListe:has(.awProbe){gap:7px;grid-template-columns:minmax(0,1fr) auto}
+ #stueckListe:has(.awProbe) .maLaden{padding-inline:9px;gap:6px}
+ #stueckListe:has(.awProbe) .maLaden strong{font-size:12px}
+ #stueckListe:has(.awProbe) .maFilter{gap:5px}
+ #stueckListe:has(.awProbe) .maFilter select{font-size:12px;padding-inline:4px}
+ #stueckListe:has(.awProbe) .maFilter label{padding-inline:6px}
+ #stueckListe:has(.awProbe) .maStil{gap:0;justify-content:space-between}
+ #stueckListe:has(.awProbe) .maStil button{font-size:12px;padding:0 4px}
+ #stueckListe:has(.awProbe) .maLieder{grid-template-columns:100%;padding-right:0;min-height:110px}
+ #stueckListe .maLied:has(.awProbe),#stueckListe:has(.maStatus button[hidden]) .maLied[data-tipp]{
+  grid-column:auto;display:flex;padding:0 3px 0 9px;margin-bottom:0;gap:0;border-radius:11px
+ }
+ #stueckListe:has(.maStatus button[hidden]) [data-tipp] [data-stueck]{align-items:center;padding:8px 6px 8px 12px;min-height:83px}
+ #stueckListe:has(.maStatus button[hidden]) [data-tipp] strong{font-size:25px}
+ #stueckListe:has(.maStatus button[hidden]) .maLied[data-tipp]:before{right:-6%;width:171px;top:-52px;opacity:.43}
+ #stueckListe:has(.maStatus button[hidden]) [data-tipp] .maHerz{background:none}
+}
+@media(max-width:500px){
+ #stueckListe:has(.awProbe) .maLaden strong{display:none}
+ #stueckListe:has(.awProbe) .maLaden{width:44px;justify-content:center}
+ #stueckListe:has(.awProbe) .maFilter label svg{display:none}
+}
+@media(min-width:376px) and (max-width:500px){
+ #stueckListe:has(.awProbe) .maLaden{width:auto}
+ #stueckListe:has(.awProbe) .maLaden:after{content:"Song";font-size:12px}
+}
+@media(max-width:365px){
+ #stuecke[open]:has(#stueckListe:not([hidden]) .awProbe){padding:9px}
+ #stueckListe:has(.awProbe) .maStil button{font-size:11px;padding:0 2px}
+ #stueckListe:has(.awProbe) .maLied small{font-size:11px}
+ #stueckListe:has(.awProbe) .maStatus{font-size:11px}
+}

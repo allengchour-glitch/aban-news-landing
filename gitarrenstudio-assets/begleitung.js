@@ -1,18 +1,11 @@
 /**
- * Begleitung – ein kleines Begleitstück zum Mitspielen, live im Browser erzeugt.
- * Es folgt Tempo und Taktteilung der Lektion und braucht keine Audiodatei.
- * plan({pattern, steps, start, interval, total}, ctx, ausgang) legt die Töne auf
- * die Uhr des Audiogeräts. stop() beendet sie. Der Knopf merkt sich die Wahl.
- *
- * Art der Begleitung nach dem Rhythmus der Lektion:
- *   akkord  E, A oder D im Rhythmus: der Bass folgt dem gespielten Akkord.
- *   solo    Töne H bis A (Codes 0 bis 6): Am, F, C, G, alle Töne passen.
- *   perc    nur Schläge: Em, C, G, D als Fläche mit Bass, ohne Becken.
+ * Zweite Akustikgitarre für die Lektionen. Audio.js übergibt die bereits
+ * dekodierten Saiten als Map von MIDI-Nummer auf AudioBuffer. Beide Stimmen
+ * folgen derselben Audiouhr. Die Schaltfläche merkt sich die Auswahl.
  */
 (function () {
   'use strict';
   const KEY = 'aban.begleitung.v1';
-  const hz = midi => 440 * 2 ** ((midi - 69) / 12);
   const FOLGE = {
     perc: [[40, [52, 55, 59]], [36, [52, 55, 60]], [43, [50, 55, 59]], [38, [50, 54, 57]]],
     solo: [[45, [57, 60, 64]], [41, [57, 60, 65]], [36, [55, 60, 64]], [43, [55, 59, 62]]]
@@ -70,84 +63,167 @@
       out.push({art: 'bass', at: k, dauer: 1.8, midi: takt[0] + (schlag === 2 ? 7 : 0)});
     }
     if (!folgt && schlag === 0) out.push({art: 'flaeche', at: k, dauer: 3.9, midi: takt[1]});
+    // Die bisherige Und-Markierung bleibt Teil der öffentlichen Taktangaben.
+    // Die Gitarre selbst folgt den Bass- und Harmonieereignissen.
     if (plan.kind !== 'perc') out.push({art: 'becken', at: k + .5, dauer: .1});
     return out;
   }
 
-  let an = false, lauf = null, letzter = null, rauschen = null;
+  let an = false, lauf = null, letzter = null;
   try { an = localStorage.getItem(KEY) === '1'; } catch (_) {}
 
-  function ton(ctx, ziel, form, frequenz, at, dauer, pegel, anstieg) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = form; o.frequency.value = frequenz;
-    g.gain.setValueAtTime(0, at);
-    // Auch kurze Akkorde vollständig vor dem nächsten Griff ausblenden.
-    g.gain.linearRampToValueAtTime(pegel, at + Math.min(anstieg, dauer * .24));
-    g.gain.setValueAtTime(pegel, at + dauer * .55);
-    g.gain.linearRampToValueAtTime(pegel * .3, at + dauer * .8);
-    g.gain.linearRampToValueAtTime(0, at + dauer);
-    o.connect(g); g.connect(ziel);
-    o.start(at); o.stop(at + dauer);
+  // Auch das tiefe C und D unter der offenen E-Saite verwenden die
+  // nächstgelegene Aufnahme. Bei gleichem Abstand die tiefere bevorzugen.
+  function aufnahme(saiten, midi) {
+    if (saiten.get(midi)) return [saiten.get(midi), 1];
+    let ton, abstand = Infinity;
+    for (const [nr, buffer] of saiten) {
+      if (!buffer) continue;
+      const d = Math.abs(midi - nr);
+      if (d < abstand || (d === abstand && nr < ton)) { ton = nr; abstand = d; }
+    }
+    return ton == null ? null : [saiten.get(ton), 2 ** ((midi - ton) / 12)];
+  }
+
+  function aufraeumen(l) {
+    if (l.stimmen.size || (lauf === l && l.k < l.ende)) return;
+    l.haupt.disconnect();
+    l.tief.disconnect();
+    l.hell.disconnect();
+    if (lauf === l) { lauf = null; letzter = null; }
+  }
+
+  function zupfen(l, midi, von, bis, pegel, bass = false) {
+    const {ctx, beat} = l;
+    const at = l.start + von * beat;
+    const ende = l.start + Math.min(l.ende, bis) * beat;
+    if (at < ctx.currentTime - .012 || ende - at < .03) return;
+    const ton = aufnahme(l.saiten, midi);
+    if (!ton) return;
+    const [buffer, rate] = ton;
+    const dauer = Math.min(ende - at, buffer.duration / rate);
+    const src = ctx.createBufferSource(), level = ctx.createGain();
+    src.buffer = buffer;
+    src.playbackRate.value = rate;
+    src.connect(level);
+    level.connect(bass ? l.tief : l.hell);
+    // Den echten Anschlag und den natürlichen Pegelverlauf erhalten.
+    // Die Saite erst kurz vor dem nächsten Griff abdämpfen.
+    const aus = at + dauer;
+    level.gain.setValueAtTime(0, at);
+    level.gain.linearRampToValueAtTime(pegel, at + .001);
+    level.gain.setValueAtTime(pegel, aus - Math.min(.14, dauer * .31));
+    level.gain.linearRampToValueAtTime(0, aus);
+    l.stimmen.set(src, at);
+    src.onended = () => {
+      src.disconnect();
+      level.disconnect();
+      l.stimmen.delete(src);
+      aufraeumen(l);
+    };
+    src.start(at);
+    src.stop(aus);
   }
 
   function spiele(e, l) {
     if (e.at >= l.ende) return;
-    const {ctx, tief, hell} = l, at = l.start + e.at * l.beat;
-    const dauer = Math.min(e.dauer, l.ende - e.at) * l.beat;
-    if (at < ctx.currentTime - .02) return;
-    if (e.art === 'bass') ton(ctx, tief, 'triangle', hz(e.midi), at, Math.min(dauer, 1.6), .5, .012);
-    else if (e.art === 'flaeche') for (const m of e.midi) ton(ctx, hell, 'sine', hz(m), at, dauer, .085, .09);
-    else {
-      if (!rauschen || rauschen.sampleRate !== ctx.sampleRate) {
-        rauschen = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .05), ctx.sampleRate);
-        const d = rauschen.getChannelData(0);
-        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
-      }
-      const q = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      q.buffer = rauschen; f.type = 'highpass'; f.frequency.value = 7000; g.gain.value = .11;
-      q.connect(f); f.connect(g); g.connect(hell); q.start(at);
+    const {at, midi, dauer} = e;
+    const bis = at + dauer;
+    const schlag = l.kind === 'perc', griff = l.kind === 'akkord';
+    if (e.art === 'bass') {
+      const pegel = schlag ? .32 : griff ? .21 : .25;
+      zupfen(l, midi, at, bis, pegel * (at % 4 === 0 ? 1 : .83), true);
+      return;
+    }
+    if (e.art !== 'flaeche') return;
+
+    // Bei Soli und Akkordgriffen bleibt die Oberstimme unter dem leeren H.
+    // Der Daumen hat den Bass schon gespielt. Nur die Finger antworten.
+    const toene = schlag ? midi : midi.map(m => m > 57 ? m - 12 : m).sort((a,b) => a - b);
+    const und = l.steps === 12 ? 2/3 : .5;
+    const antwort = Math.floor(at / 4) % 2;
+    const finger = (i, offset, laenge, pegel) =>
+      zupfen(l, toene[i], at + offset, Math.min(bis, at + offset + laenge), pegel);
+
+    if (griff) {
+      // Bei raschen Wechseln genügt der Bass. Den Anschlag des Spielers
+      // auf der Zählzeit nicht mit einer zweiten vollen Gitarre verdoppeln.
+      if (dauer > und + .26) finger(1, und, .88, .139);
+      if (dauer > 1.42) finger(antwort ? 0 : 2, 1, .81, .12);
+    } else if (schlag) {
+      // Gebrochene Dreiklänge mit wechselnder Spitzennote, auch im 12er-Raster.
+      finger(0, und, 1.43, .19);
+      finger(antwort ? 1 : 2, 1, 1.58, .219);
+      finger(antwort ? 2 : 1, 1 + und, 1.28, .16);
+      finger(0, 2 + und, 1.37, .176);
+      finger(antwort ? 2 : 1, 3, .89, .19);
+    } else {
+      // In Am, F und G greift der Wechselbass auf drei dieselbe Saite.
+      // Sie vorher freigeben, damit die Aufnahme nicht doppelt klingt.
+      const wechselbass = l.takte[at % l.takte.length][0] + 7;
+      finger(0, 1, toene[0] === wechselbass ? .96 : 1.18, .145);
+      finger(1, 1 + und, toene[1] === wechselbass ? .96 - und : 1.29, .131);
+      finger(antwort && toene[0] !== wechselbass ? 0 : 2, 3, .86, .15);
     }
   }
 
   function pumpe(l) {
     if (lauf !== l) return;
-    // Die kurze Bandprobe vor dem Einzählen vollständig auf die Audiouhr
-    // legen. Ein langsames 3D-Bild kann dann keinen Einsatz verschlucken.
-    const bis = l.vorplanen ? Infinity : l.ctx.currentTime + .45;
+    // Kurze Lektionen komplett einplanen. Nach Drosselung im Hintergrund
+    // nur noch die ausstehenden Anschläge des aktuellen Taktes nachholen.
+    const jetzt = l.ctx.currentTime;
+    const bis = l.ende <= 64 ? Infinity : jetzt + 4;
+    l.k = Math.max(l.k, 4 * Math.floor((jetzt - l.start) / (4 * l.beat)));
     while (l.k < l.ende && l.start + l.k * l.beat < bis) {
       for (const e of viertel(l.k, l)) spiele(e, l);
       l.k++;
     }
-    if (l.k >= l.ende) { clearInterval(l.timer); l.timer = null; }
+    if (l.k >= l.ende) {
+      clearInterval(l.timer);
+      l.timer = null;
+      aufraeumen(l);
+    }
   }
 
   function starte() {
     if (!letzter || lauf || (!an && !letzter.info.probe)) return;
     const {info, ctx, ausgang} = letzter;
+    if (!info.saiten?.size || ctx.state === 'closed') return;
     const beat = info.interval * info.steps / 4;
-    const haupt = ctx.createGain(), tief = ctx.createBiquadFilter(), hell = ctx.createGain();
-    haupt.gain.value = .9; tief.type = 'lowpass'; tief.frequency.value = 520;
+    if (!Number.isFinite(beat) || beat <= 0 || !Number.isFinite(info.start)) return;
+    const haupt = ctx.createGain(), tief = ctx.createBiquadFilter(), hell = ctx.createBiquadFilter();
+    // Etwas weniger Plektrum und Griffgeräusch als bei der Hauptstimme.
+    tief.type = hell.type = 'lowpass';
+    tief.frequency.value = 1750;
+    hell.frequency.value = 3850;
+    tief.Q.value = hell.Q.value = .56;
     tief.connect(haupt); hell.connect(haupt); haupt.connect(ausgang);
     const l = {ctx, haupt, tief, hell, start: info.start, beat, kind: art(info.pattern),
-      takte: takte(info.pattern, info.steps),
+      takte: takte(info.pattern, info.steps), steps: info.steps, saiten: info.saiten,
       ende: Number.isFinite(info.total) ? info.total * 4 / info.steps : Infinity,
-      // Auch noch ausstehende Anschläge im laufenden Viertel einplanen.
-      k: Math.max(0, Math.floor((ctx.currentTime - info.start) / beat))};
+      k: 0, stimmen: new Map(), timer: null};
     lauf = l;
-    l.vorplanen = info.probe && l.ende <= 24;
-    if (!l.vorplanen) l.timer = setInterval(() => pumpe(l), 90);
     pumpe(l);
+    if (l.k < l.ende) l.timer = setInterval(() => pumpe(l), 150);
   }
 
   function halt() {
     const l = lauf;
     lauf = null;
     if (!l) return;
-    if (l.timer) clearInterval(l.timer);
-    try {
-      l.haupt.gain.setTargetAtTime(0, l.ctx.currentTime, .015);
-      setTimeout(() => { try { l.haupt.disconnect(); } catch (_) {} }, 400);
-    } catch (_) {}
+    clearInterval(l.timer);
+    const jetzt = l.ctx.currentTime;
+    const sofort = l.ctx.state !== 'running';
+    const aus = jetzt + (sofort ? 0 : .014);
+    if (sofort) l.haupt.disconnect();
+    else {
+      l.haupt.gain.setValueAtTime(1, jetzt);
+      l.haupt.gain.linearRampToValueAtTime(0, aus);
+    }
+    // Bereits vorausgeplante Saiten vor ihrem Start stoppen. Bei einer
+    // pausierten Audiouhr darf beim Fortsetzen kein alter Ton zurückkehren.
+    for (const [src, at] of l.stimmen) src.stop(at >= jetzt ? jetzt : aus);
+    aufraeumen(l);
   }
 
   function plan(info, ctx, ausgang) {

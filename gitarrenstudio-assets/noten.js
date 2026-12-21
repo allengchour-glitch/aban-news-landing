@@ -126,7 +126,7 @@
   const start=[0,3,6,9,11,14];
   const pools=[[7,9,11,13,15],[7,8,9,10,11,12,13,14,15],[0,1,2,3,4,5,6,16,17]];
   const levels=['Linien','Gemischt','Hilfslinien'];
-  const key='guitarpercussion.noten.1';
+  const key=window.Schueler?.key('guitarpercussion.noten.1')||'guitarpercussion.noten.1';
   let root=null, index=9, mode='learn', timer, serial=0, level=0, answers=[], bag=[], pick=-1, choice='', record=[0,0,0], playing=false;
   function save(){
     try{localStorage.setItem(key,JSON.stringify({index,record,level}))}catch{}

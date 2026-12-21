@@ -43,8 +43,9 @@ window.STUECKE = Object.freeze([
     {name:'Zeile 2', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','2..1.1..']}]},
   ...(window.PROFISTUECKE || []),
   ...(window.SPIELBUCH || []),
-  ...(window.SONGTAB || [])
-]);
+  ...(window.SONGTAB || []),
+  ...(window.KONZERT || [])
+].map(s => window.Konzertspuren?.hat(s) ? {...s,begleitung:true} : s));
 
 window.Stuecke = (() => {
   'use strict';
@@ -120,7 +121,7 @@ window.Stuecke = (() => {
     X:'Der Zeigefinger hebt die gedämpfte tiefe E-Saite leicht an und lässt sie los.',
     F:'Daumen und Mittelfinger schnipsen.'
   };
-  const speicher = s => 'aban.stueck.1.' + s.id;
+  const speicher = s => (window.Schueler?.key('aban.stueck.1.')||'aban.stueck.1.') + s.id;
   function lesen(s) {
     try {
       const daten = JSON.parse(localStorage.getItem(speicher(s)));
@@ -137,8 +138,7 @@ window.Stuecke = (() => {
   const zeit = sek => Math.floor(sek/60) + ':' + String(sek%60).padStart(2,'0');
   function liste(profi) {
     // Die alten Indizes gehören zu den eingesprochenen Tipps.
-    const neu = window.SONGTAB || [];
-    const katalog = [...neu,...STUECKE.filter(s=>!neu.includes(s))];
+    const katalog = window.Auswahl?.sortieren(STUECKE) || STUECKE;
     const zeile = s => {
       const fort = lesen(s);
       const takte = ablauf(s).length;
@@ -150,6 +150,7 @@ window.Stuecke = (() => {
     if (window.Musikauswahl) {
       Musikauswahl.anzeigen({box:$('stueckListe'), stuecke:katalog, zeile, profi,
         importieren:() => waehlen('eigen')});
+      window.Auswahl?.einrichten($('stueckListe'),katalog);
       return;
     }
     const gruppe = pro => katalog.filter(s => !!s.profi === pro).map(zeile).join('');
@@ -177,6 +178,9 @@ window.Stuecke = (() => {
   const auswahl = () => teil < 0 ? takte : takte.filter(t => t.teil === teil);
   const testlaenge = () => Math.min(test, auswahl().at(-1).nr - nr + 1);
   function kopf(k, rechts) {
+    const akkord = modus==='mit' && ($('stSpur').value==='duett' || ($('stSpur').value==='alles' && $('stueckBand').checked))
+      ? window.Konzertspuren?.name(stueck,k) : '';
+    if(akkord) rechts = '<b title="Zweite Gitarre">'+esc(akkord)+'</b> · '+rechts;
     return '<div class="stZeile"><b>' + k.nr + '</b> ' + esc(stueck.teile[k.teil].name) +
       '<span>' + rechts + '</span></div>';
   }
@@ -380,7 +384,10 @@ window.Stuecke = (() => {
     $('stLangsam').setAttribute('aria-pressed', bpm === stueck.bpm / 2);
     $('stLoop').setAttribute('aria-pressed', einzeln);
     $('stueckKlick').disabled = $('stSpur').value === 'klick';
-    $('stueckBand').parentElement.hidden = !stueck.begleitung || modus === 'vor' || $('stSpur').value === 'klick';
+    const solo = $('stSpur').querySelector('[value=duett]');
+    solo.hidden = solo.disabled = modus!=='mit' || !window.Konzertspuren?.hat(stueck);
+    if(solo.disabled && $('stSpur').value==='duett') $('stSpur').value='alles';
+    $('stueckBand').parentElement.hidden = !stueck.begleitung || modus!=='mit' || $('stSpur').value!=='alles';
     $('stueckTipps').hidden = hoer || stueck.profi || !$('stueckTipps').querySelector('li');
     $('stueckStatus').textContent = modus === 'vor' ? 'Hör einen Takt, dann spiel ihn nach.' :
       einzeln ? 'Takt ' + nr + ' in Schleife' : teil >= 0 ? abschnitt().name + ' in Schleife' :
@@ -431,8 +438,11 @@ window.Stuecke = (() => {
     if (loop && !einzeln) karte.push(...quelle.filter(k => k.nr < nr));
     const noten = vor ? vormachen(karte) : karte.map(k => k.muster).join('');
     const art = $('stSpur').value;
-    const pattern = spur(noten,art);
-    if (art !== 'klick' && !/[^.]/.test(pattern)) {
+    const duett = art==='duett';
+    const mitBand = !vor && (duett || art==='alles' && !!stueck.begleitung && $('stueckBand').checked);
+    const arrangement = mitBand ? window.Konzertspuren?.plan(stueck,karte) : null;
+    const pattern = duett ? '.'.repeat(noten.length) : spur(noten,art);
+    if (!duett && art !== 'klick' && !/[^.]/.test(pattern)) {
       $('stueckStatus').textContent = 'Diese Spur hat hier Pause. Wähle „Alle Stimmen“.';
       return;
     }
@@ -444,11 +454,11 @@ window.Stuecke = (() => {
     try {
       await Sound.start({pattern, bpm, steps, rounds:loop ? Infinity : 1, countIn:true,
         metronome:art === 'klick' || $('stueckKlick').checked,
-        backing:!vor && art !== 'klick' && !!stueck.begleitung && $('stueckBand').checked,
+        backing:mitBand && !arrangement, arrangement,
         onReady:uhr => {
           if (token !== lauf) return;
           // Beim reinen Klick bleibt die Vorlage sichtbar, in Antworttakten kein Anschlag.
-          plan = {muster:art === 'klick' ? noten : pattern, uhr, runden:loop ? Infinity : 1};
+          plan = {muster:duett || art === 'klick' ? noten : pattern, uhr, runden:loop ? Infinity : 1};
           if (buehne) haltung();
         },
         onStep:i => {
@@ -473,6 +483,9 @@ window.Stuecke = (() => {
           plan = null;
           if (buehne) Handbild.stop(true);
           lichtAn(-1);
+          if(!loop && !vor && art!=='klick' && karte[0].nr===1 && karte.length===takte.length){
+            document.dispatchEvent(new CustomEvent('atelier:stueck',{detail:stueck.id}));
+          }
           spielt = false; nr = 1;
           merken(); anzeigen();
           status.textContent = 'Bis zum Schluss gespielt · Noch einmal ab Takt 1';
@@ -578,8 +591,10 @@ window.Stuecke = (() => {
     $('stueckArt').textContent = s.art + ' · ' + s.bpm + ' BPM · ' + zeit(dauer(s,s.bpm));
     $('stueckHinweis').textContent = s.hinweis;
     $('stHilfe').open = $('stueckTipps').open = false;
-    $('stMaterial').hidden = !s.profi;
-    if (s.profi) $('stMp3').href = 'gitarrenstudio-assets/' + s.id + '.mp3';
+    const download = s.profi || s.konzert || s.id==='feuerfalter';
+    $('stMaterial').hidden = !download;
+    $('stProfiPdf').hidden = !s.profi;
+    if (download) $('stMp3').href = 'gitarrenstudio-assets/' + s.id + '.mp3';
     const link = $('stueckLink');
     link.hidden = !s.link;
     if (s.link) { link.href = s.link; link.textContent = s.linkText; }

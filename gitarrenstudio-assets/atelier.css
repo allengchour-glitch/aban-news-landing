@@ -20,7 +20,6 @@ body>main.layout{margin-top:16px;gap:24px}
 .mast .top nav{gap:3px}
 .mast .top nav :is(button,a){color:#d4d2ca;border-radius:9px;font-size:13px;font-weight:650;gap:7px}
 .mast .top nav #tune{color:var(--green);background:#c6ed8410}
-.mast .top nav #direktSuno svg{color:inherit}
 .mast .top nav svg{stroke-width:1.7}
 @media(min-width:951px) and (max-width:1120px){
  .mast .top nav :is(button,a){padding-inline:8px;font-size:12px}
@@ -231,3 +230,23 @@ main.layout :is(button,summary,a,select):focus-visible{outline:2px solid var(--g
  body.percussion main .controls .togs button{width:clamp(33px,10vw,42px);padding-inline:2px}
  body.percussion main .controls .speed button{min-width:29px;padding-inline:4px}
 }
+
+/* Lokaler Profilwechsel im Kurs, auch in der mobilen Kursübersicht. */
+#werLernt{display:block;max-width:100%;min-height:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ margin:9px 0 -3px;padding:5px 10px;font-size:13px;background:#ffffff0c;color:#dce9ce;border:1px solid #ffffff18}
+#werLernt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--green)}
+#werLernt::after{content:'⌄';padding-left:8px}
+#lernprofil{max-width:min(420px,calc(100vw - 24px));padding:20px;color:#f9f5e9;background:#1d201c;border:1px solid #434a3f}
+#lernprofil h2{font:normal 28px/1.2 Georgia,serif}
+#lernprofil p{font-size:14px;line-height:1.43;color:#c5cabe;margin:12px 0}
+#lernprofil button{font-size:14px;min-height:42px;padding-inline:13px;background:#323730}
+#profilListe{display:grid;gap:6px;margin-block:12px}
+#profilListe button{justify-content:space-between;overflow-wrap:anywhere;text-align:left}
+#profilListe button[aria-pressed=true],#lernprofil .prime{background:var(--green);color:#15200f}
+#profilListe button[aria-pressed=true]:after{content:'✓'}
+#profilForm{margin-top:12px}
+#profilForm label{font-size:14px}
+#profilName{min-height:43px;min-width:0;width:100%;border-radius:9px;font-size:16px;padding-inline:10px;margin:9px 0;background:#121610;color:#fff;border:1px solid #65695f}
+#profilStatus:empty{display:none}
+#stundeSchritte [data-schritt=fokus] span{color:var(--green)}
+#stundeSchritte [data-schritt=fokus] strong{white-space:normal;line-height:1.35}

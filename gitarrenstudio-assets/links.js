@@ -48,11 +48,59 @@ function gleiten(t){
   const x=(u<1?rand*u*u*u*(1-.5*u):weg-.5*rand)/(1-rand);
   return t<.5?x:1-x;
 }
+// Der tiefste Punkt der Fingerbeere wandert beim Einrollen. Für die
+// Höhe über der Saite genügen die Z-Anteile der drei Gelenkdrehungen.
+// Die Zuordnung der Hautpunkte zu ihren Hebelarmen nur einmal aufbauen.
+const kuppen=[0,1,2,3].map(d=>{
+  const glieder=vectors.slice(3*d,3*d+3);
+  const spitzen=glieder[2][0], profil=new Float32Array(7*spitzen.length);
+  for(let j=0;j<spitzen.length;j++){
+    const nr=spitzen[j];
+    profil[j*7]=shape[nr*3+2];
+    for(let k=0;k<3;k++){
+      const [indices,coeff]=glieder[k],n=indices.indexOf(nr)*3;
+      profil[7*j+1+2*k]=coeff[n+1];
+      profil[7*j+2+2*k]=coeff[n+2];
+    }
+  }
+  return profil;
+});
+// Die Winkel sind absolut. Grund- und Mittelglied zusammen anheben,
+// die Spitze etwas nachgeben lassen. So bleibt die Kuppe beim Lösen
+// fast senkrecht über dem Draht, auch wenn der Finger stark gekrümmt ist.
+function abheben(d,w,minimum,breite=0){
+  const p=kuppen[d];
+  for(let pass=0;pass<2;pass++){
+    const s0=Math.sin(w[0]),c0=Math.cos(w[0]),s1=Math.sin(w[1]),
+          c1=Math.cos(w[1]),s2=Math.sin(w[2]),c2=Math.cos(w[2]);
+    let unten=Infinity,i=0;
+    for(let j=0;j<p.length;j+=7){
+      const z=p[j]-s0*p[j+1]+(c0-1)*p[j+2]-s1*p[j+3]+(c1-1)*p[j+4]-s2*p[j+5]+(c2-1)*p[j+6];
+      if(z<unten){unten=z;i=j}
+    }
+    if(minimum===undefined)return unten;
+    // Lokale Ableitung der Höhe in cm pro Radiant. Kein zusätzlicher
+    // Schwung bei freien Fingern, die von selbst hoch genug bleiben.
+    // Aus einer hoch eingerollten Ruhehaltung sanft in die flache
+    // Anflugbahn wechseln. Am Anfang und Ende ist die Breite null.
+    if(pass===0&&Math.abs(minimum-unten)<breite){
+      minimum=unten+(minimum-unten+breite)**2/(4*breite);
+    }
+    const weg=minimum-unten;
+    if(weg<=0)return;
+    const hebel=-c0*p[i+1]-s0*p[i+2]-c1*p[i+3]-s1*p[i+4]-.56*(c2*p[i+5]+s2*p[i+6]);
+    const hub=Math.min(.22,weg/Math.max(1,hebel));
+    w[0]+=hub;w[1]+=hub;w[2]+=.56*hub;
+  }
+}
+const auflage=new Map(Object.values(data.poses).map(q=>[
+  q,kuppen.map((_,d)=>abheben(d,q.slice(d*4+1,d*4+4).map(v=>v*rad)))
+]));
 function pose(from,to,phase,abstand=0,locker=0){
   const a=data.poses[from]||data.poses.R,b=data.poses[to]||data.poses.R;
   const t=a===b?1:Math.max(0,Math.min(1,Number.isFinite(phase)?phase:1));
   const solo=/^[ph][0135]$/.test(from)&&/^[ph][0135]$/.test(to);
-  const travel=solo?gleiten((t-.03)/.94):smooth((t-.18)/.64);
+  const travel=solo?gleiten((t-.08)/.84):gleiten((t-.135)/.73);
   // Nur Loslassen bzw. Aufsetzen am ersten Bund. Der restliche Griff
   // bleibt hier in Ruhe. Beim Lagenwechsel löst sich die Hand zuerst.
   const tap=solo&&from[0]===to[0]&&Number(from[1])+Number(to[1])===1;
@@ -70,26 +118,37 @@ function pose(from,to,phase,abstand=0,locker=0){
     // die Kuppe am Ziel kann in den letzten Millisekunden aufsetzen.
     // Beim Dämpfen legt sich zuerst der Zeigefinger an die Basssaiten.
     // Der Ringfinger folgt über den hohen Saiten. Beim Abheben umgekehrt.
-    const versatz=(digit-1)*(daempfen?.048:.026);
-    const loesen=from==='M'?-versatz:versatz;
-    const anlegen=to==='M'?versatz:-versatz;
-    const s=solo?gleiten((t-.011*digit)/.967):smooth((t-.16-loesen)/(.66+anlegen-loesen));
-    const involved=solo&&(digit===Number(from[1])-1||digit===Number(to[1])-1||
-      digit===3&&(from==='p5'||to==='p5'));
-    const pressure=tap?0:solo?(involved?.07:0):digit===3?.23:daempfen?.76:.84;
-    // Die Kuppe setzt beim isolierten Dämpfen schon vor dem Anschlag auf.
-    // Nur die drei Gelenke des Mittelfingers öffnen. Der Daumen stützt weiter.
-    const height=digit===1 && from==='R' && to==='R' ? .38*smooth(abstand) :
-      solo?gleiten(t/.40)*gleiten((1-t)/.40)*pressure:
-      smooth(t/(.27+loesen))*smooth((1-t)/(.27-anlegen))*pressure;
+    const versatz=(digit-1)*(daempfen?.042:solo?.012:.024);
+    const loesen=from==='M'?-versatz:versatz,anlegen=to==='M'?versatz:-versatz;
+    const rand=solo?.085:.135;
+    const beginn=tap?(from[1]==='0'?.27:.03):rand+loesen;
+    const dauer=tap?.69:1-2*rand+anlegen-loesen;
+    const s=gleiten((t-beginn)/dauer);
     // Der vierte Finger federt frei mit. Die drei Kontaktfinger halten
     // ihre genaue Höhe, damit bei einem Kick kein Bundton entsteht.
-    const angle=p=>a[offset+p]+(b[offset+p]-a[offset+p])*s+
+    const angle=(p,u)=>a[offset+p]+(b[offset+p]-a[offset+p])*u+
       (digit===3?frei*[1.8,-2.3,4.9,6.1][p]:0);
-    const yaw=rad*angle(0),cy=Math.cos(yaw),sy=Math.sin(yaw);
+    const yaw=rad*angle(0,s),cy=Math.cos(yaw),sy=Math.sin(yaw);
+    // Das Endglied folgt dem Grundgelenk um wenige Millisekunden.
+    // Alle Bahnen hängen direkt von der Audiouhr ab, auch in Zeitlupe.
+    const nachlauf=tap?0:solo?.009:.014;
+    const w=[0,1,2].map(k=>rad*angle(k+1,gleiten((t-beginn+(1-k)*nachlauf)/dauer)));
+    if(digit===1&&from==='R'&&to==='R'){
+      const hub=.38*smooth(abstand)*rad;
+      w[0]+=12*hub;w[1]+=5.5*hub;w[2]+=4.5*hub;
+    }else if(!tap&&t>0&&t<1){
+      const vorher=auflage.get(a)[digit],nachher=auflage.get(b)[digit];
+      // Erst den Druck lösen, dann die Lage wechseln und senkrecht
+      // aufsetzen. Beim Solo reichen gut zwei Millimeter Saitenabstand.
+      const freiheit=Math.min(vorher,nachher)>1.25?1.24:solo?1.34:daempfen?1.49:1.42;
+      const hoch=gleiten((t-Math.max(0,loesen))/.36);
+      const runter=gleiten((1-t+Math.min(0,anlegen))/.36);
+      const minimum=freiheit-(1-hoch)*Math.max(0,freiheit-vorher)
+        -(1-runter)*Math.max(0,freiheit-nachher)+.14*s*(1-s);
+      abheben(digit,w,minimum,Math.min(1.2,Math.abs(vorher-nachher))*s*(1-s));
+    }
     for(let part=0;part<3;part++){
-      const lift=[12,5.5,4.5][part];
-      const pitch=rad*(angle(part+1)+lift*height),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      const pitch=w[part],cp=Math.cos(pitch),sp=Math.sin(pitch);
       const [indices,coeff]=vectors[digit*3+part];
       // Jede Teilmatrix ersetzt die gespiegelte Nullrotation. Die Hebelarme
       // umfassen auch die Bewegungen aller nachfolgenden Fingerglieder.

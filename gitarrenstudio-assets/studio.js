@@ -4,6 +4,8 @@
   const $ = id => document.getElementById(id);
   const all = s => [...document.querySelectorAll(s)];
   const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+  const profil=name=>window.Schueler?.key(name)||name;
+  const kursName=()=>reise?'reise':pro?'pro':perc?'perc':'gitarre';
   const guitarLevels=['Einstieg','Aufbau','Fortgeschritten','Profi','Solo spielen'];
   const letter=i=>i<26?String.fromCharCode(65+i):String(i-25);
   const specialTitles=['Snare','Snap','Groove','Funk'];
@@ -46,6 +48,7 @@
     levels=reise?Reisehilfe.gruppen:pro?['Groove & Timing','Bühnenreife']:perc?[...guitarLevels.slice(0,4),'Snap & Snare']:guitarLevels;
     KURS=reise?window.REISE:pro?window.MEISTER:perc?window.PERCUSSION:window.KURS;
     key=reise?'aban.uebungsreise.v1':pro?'aban.profi.v1':perc?'aban.percussion.v1':'aban.gitarrenstudio.v1';
+    key=profil(key);
     data={nr:0,done:[],tempo:{},best:{},click:true,loop:false};
     if(reise){data.quiz={};data.proben={}}
     if(pro)Object.assign(data,{range:{},pulse:'all',tests:{},highs:{}});
@@ -101,7 +104,7 @@
     if(match)return {perc:true,id:match[1]?match[1].toUpperCase().charCodeAt(0)-65:null};
     let last=false;
     try{
-      const recent=localStorage.getItem('aban.studio.path');
+      const recent=localStorage.getItem(profil('aban.studio.path'));
       if(!location.hash)last=recent==='reise'?'reise':recent==='pro'?'pro':recent==='perc';
     }catch(_){}
     return {perc:last,id:null};
@@ -116,7 +119,7 @@
   function store(){
     data.nr=nr;
     if(perc&&!pro)data.lastAZ=lastAZ;
-    try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('aban.studio.path',reise?'reise':pro?'pro':perc?'perc':'guitar')}catch(_){saved=false}
+    try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem(profil('aban.studio.path'),reise?'reise':pro?'pro':perc?'perc':'guitar')}catch(_){saved=false}
     if(reise){reiseUI.progress(nr,data);probe.update()}
     $('save').textContent=saved?'Fortschritt auf diesem Gerät gespeichert.':'Der Fortschritt gilt nur für diese Sitzung.';
   }
@@ -378,38 +381,79 @@
   };
   sidebar.querySelector('.dismiss').onclick=()=>lib.close();
   // Wie ein Lehrer: eine kurze Stunde aus Aufwärmen, Wiederholen, Neuem und einem Stück.
-  const heute=()=>new Date().toISOString().slice(0,10);
-  function stundeLesen(){try{const v=JSON.parse(localStorage.getItem('aban.stunde.v1')||'{}');return v.tag===heute()?v:{tag:heute(),erledigt:[]}}catch(_){return {tag:heute(),erledigt:[]}}}
+  // Der lokale Kalendertag und der Aufgabeninhalt gehören zum Lernverlauf.
+  const heute=()=>new Date().toLocaleDateString('sv-SE');
+  const tageskey=()=>profil('aban.stunde.v2.'+kursName());
+  function stundeLesen(){
+    try{
+      const v=JSON.parse(localStorage.getItem(tageskey()));
+      if(v?.tag===heute() && Array.isArray(v.erledigt))return v;
+    }catch(_){}
+    return {tag:heute(),erledigt:[]};
+  }
+  function tagesziel(id){
+    const v=stundeLesen();
+    if(!v.erledigt.includes(id))v.erledigt.push(id);
+    try{localStorage.setItem(tageskey(),JSON.stringify(v))}catch(_){}
+    for(const b of $('stundeSchritte').querySelectorAll('button')){
+      if(b.dataset.ziel===id)b.setAttribute('aria-pressed','true');
+    }
+  }
+  function aufgabe(){
+    const f=window.Einzelstunde?.fokus?.(kursName());
+    return f && KURS[f.nr]?f:null;
+  }
   function stunde(naechste){
-    const box=$('stunde');
-    if(reise||pro){box.hidden=true;return}
-    const best=id=>Number(data.best[id]),geuebt=data.done.filter(id=>KURS[id]);
+    const box=$('stunde'),f=aufgabe();
+    if((reise||pro)&&!f){box.hidden=true;return}
+    const best=id=>Number(data.best[id]),geuebt=data.done.filter(id=>KURS[id] && id!==f?.nr);
     const tag=Math.floor(Date.now()/864e5);
     const sicher=geuebt.filter(id=>!(best(id)<80));
     const warm=sicher.length?sicher[tag%sicher.length]:-1;
     const wackelt=geuebt.filter(id=>id!==warm&&best(id)>=0&&best(id)<100).sort((a,b)=>best(a)-best(b))[0];
-    const name=id=>(perc?letter(id):nr2(id+1))+' · '+KURS[id].title;
-    const stueck=perc?'stomp':data.done.length<7?'auftritt':data.done.length<20?'stomp':'freude';
+    const name=id=>(perc&&!pro&&!reise?letter(id):nr2(id+1))+' · '+KURS[id].title;
+    const stueck=pro?'asphalt':perc?data.done.length<6?'dreimal':data.done.length<14?'holzsaiten':'asphalt':
+      data.done.length<6?'blauestunde':data.done.length<16?'salzluft':'feuerfalter';
     const schritte=[];
+    if(f)schritte.push({key:'fokus',was:'Dein Schwerpunkt · '+f.tempo+' BPM',text:name(f.nr)+' · '+f.grund,lesson:f.nr});
     if(warm>=0)schritte.push({key:'warm',was:'Aufwärmen',text:name(warm),lesson:warm});
-    if(wackelt>=0)schritte.push({key:'wieder',was:'Wiederholen',text:name(wackelt)+' ('+best(wackelt)+' %)',lesson:wackelt});
-    if(naechste>=0)schritte.push({key:'neu',was:'Neu',text:name(naechste),lesson:naechste});
+    if(!f&&wackelt>=0)schritte.push({key:'wieder',was:'Wiederholen',text:name(wackelt)+' ('+best(wackelt)+' %)',lesson:wackelt});
+    if(naechste>=0&&naechste!==f?.nr)schritte.push({key:'neu',was:'Neu',text:name(naechste),lesson:naechste});
     const st=window.STUECKE?.find(x=>x.id===stueck);
     if(st)schritte.push({key:'stueck',was:'Zum Schluss',text:st.titel,stueck});
     const v=stundeLesen();
-    box.hidden=schritte.length<2;
-    $('stundeSchritte').innerHTML=schritte.map(x=>'<li><button data-schritt="'+x.key+'"'+(x.stueck?' data-stueck-auf="'+x.stueck+'"':' data-lesson="'+x.lesson+'"')+' aria-pressed="'+v.erledigt.includes(x.key)+'"><span>'+x.was+'</span><strong>'+x.text+'</strong></button></li>').join('');
+    box.hidden=schritte.length<2&&!f;
+    $('stundeSchritte').replaceChildren(...schritte.map(x=>{
+      const li=document.createElement('li'),b=document.createElement('button');
+      b.dataset.schritt=x.key;
+      if(x.stueck)b.dataset.stueckAuf=x.stueck;else b.dataset.lesson=x.lesson;
+      b.dataset.ziel=x.stueck?'lied-'+x.stueck:'lektion-'+x.lesson;
+      b.setAttribute('aria-pressed',String(v.erledigt.includes(b.dataset.ziel)));
+      const was=document.createElement('span'),text=document.createElement('strong');
+      was.textContent=x.was;text.textContent=x.text;b.append(was,text);li.append(b);return li;
+    }));
   }
   $('stundeSchritte').onclick=e=>{
     const b=e.target.closest('[data-schritt]');if(!b)return;
-    const v=stundeLesen();if(!v.erledigt.includes(b.dataset.schritt))v.erledigt.push(b.dataset.schritt);
-    try{localStorage.setItem('aban.stunde.v1',JSON.stringify(v))}catch(_){}
-    if(b.dataset.stueckAuf)window.Stuecke?.oeffnen(b.dataset.stueckAuf);else select(Number(b.dataset.lesson));
+    if(b.dataset.stueckAuf){window.Stuecke?.oeffnen(b.dataset.stueckAuf);return}
+    const f=b.dataset.schritt==='fokus'&&aufgabe();
+    select(Number(b.dataset.lesson));
+    if(f&&f.nr===nr){
+      if(['a','b','ab'].includes(f.bar)&&bar!==f.bar)changeBar(f.bar);
+      $('einzel').click();
+    }
   };
+  document.addEventListener('atelier:treffer',()=>queueMicrotask(()=>chapters()));
+  document.addEventListener('atelier:geschafft',e=>{
+    const d=e.detail;
+    if(d?.kurs===kursName()&&nr===d.nr)tagesziel('lektion-'+nr);
+  });
+  document.addEventListener('atelier:stueck',e=>tagesziel('lied-'+e.detail));
   $('weiter').onclick=()=>select(Number($('weiter').dataset.lesson));
   $('lessons').onclick=showCourse;
   $('done').onclick=()=>{
     data.done=data.done.includes(nr)?data.done.filter(x=>x!==nr):data.done.concat(nr);
+    if(data.done.includes(nr))tagesziel('lektion-'+nr);
     complete();store();chapters();
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
@@ -935,14 +979,14 @@
     pace:d=>{const teach=action==='teach';speed(d);if(teach)$('teach').click()}
   });
   einzelstunde=window.Einzelstunde?.init({
-    get:()=>({kurs:reise?'reise':pro?'pro':perc?'perc':'gitarre',nr,bar,action,l,pro,bpm,pattern,steps:l.a.length,
+    get:()=>({kurs:kursName(),nr,bar,action,l,pro,bpm,maxBpm:maxTempo(),pattern,steps:l.a.length,
       voice:clip(),tip:clip(true),tipText:$('extra').hidden?'':$('extraText').textContent}),
-    name:k=>names[k]||k,detail,stop,
+    name:k=>names[k]||k,detail,stop,setTempo:ziel=>{if(ziel!==bpm)speed(ziel-bpm)},
     play(row,end){
       Unterricht.cancel(true);
       action='teach';controls();
       Unterricht.start({parts:[row],einzeln:true,bpm:row.bpm,reise,noten:reise&&l.solo,steps:l.a.length,light,sign,
-        close:perc,pro,second:l.b,fail,end});
+        close:perc,pro,second:row.zweiterTakt?row.pattern:l.b,fail,end});
     }
   });
   load(initial.id??nr);

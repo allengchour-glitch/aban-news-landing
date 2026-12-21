@@ -174,7 +174,8 @@ function angles(before,after,since,until,speed){
   if(strings && left<length){
     const ix=left/.015,k=Math.min(strings-2,Math.floor(ix)),u=ix-k;
     const q=mix(data.sweep[strings-k-1],data.sweep[strings-k-2],u);
-    q[2]+=.018*4*u*(1-u);
+    // An jedem Draht flach aufsetzen, ohne einen Knick im Höhenverlauf.
+    q[2]+=.012*16*u*u*(1-u)*(1-u);
     return q;
   }
   const elapsed=left-length, tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
@@ -242,6 +243,58 @@ function abrollen(q,prev,next,t,rest,tempo){
   q[2]+=.22*z*f;
   return q;
 }
+// Wechselschlag auf den beiden Melodiesaiten. Gleiches Anrollen vor und
+// nach dem Kontakt, danach folgt die Kuppe dem Zug Richtung Handfläche.
+// Der Restweg endet spätestens am Gegenanschlag, auch in Sechzehnteln.
+function zupfbogen(q,ton,dt,abstand,tempo){
+  if((ton!=='p'&&ton!=='h')||dt===0||abstand<=0)return;
+  const danach=dt>0, mitte=ton==='p', j=mitte?9:6;
+  const dauer=Math.min((danach?.155:.082)/tempo,abstand*(danach?.8:.52));
+  const u=Math.abs(dt)/dauer;
+  if(u>=1)return;
+  const zug=dt*tempo*(mitte?175:285)*(1-u*u)**3;
+  const bogen=16*u*u*(1-u)*(1-u);
+  // Die Grundgelenke führen die Kuppen tangential über den Draht.
+  // Das Endgelenk folgt dem Mittelgelenk mit einer kleinen Verzögerung.
+  q[j]-=(mitte?.32:.45)*zug;
+  q[j+1]+=zug;
+  q[j+2]+=.48*zug*(1+.3*u);
+  if(danach){
+    q[3]-=.48*bogen;
+    q[18]-=1.4*bogen;
+    const frei=mitte?6:9;
+    q[frei]-=1.05*bogen;
+    q[frei+1]-=1.45*bogen;
+    q[13]+=(mitte?3.2:1.4)*bogen;
+    q[14]+=(mitte?1.4:.6)*bogen;
+  }
+}
+// Beim Abschlag bleiben die 15-ms-Kontakte des Daumens unberührt.
+// Vom Zeigefinger bis zum kleinen Finger läuft die Entlastung zeitversetzt
+// über die Hand. Vor und nach dem Saitenfeld federt der Daumen mit.
+function abschlag(q,ton,dt,abstand,tempo){
+  const dauer=ton==='A'?.060:.045;
+  const davor=dt<0;
+  const weg=davor?-dt:dt-dauer;
+  const zeit=Math.min((davor?.074:.092)/tempo,.67*abstand);
+  let staerke=1;
+  if(weg>0){
+    if(weg>=zeit)return;
+    const u=weg/zeit, f=16*u*u*(1-u)*(1-u);
+    staerke=1-u*u*(3-2*u);
+    q[20]+=f*(davor?1.6:-2.8);
+    q[18]-=f*(davor?.85:2.1);
+  }
+  for(let i=0;i<4;i++){
+    const j=6+i*3;
+    const u=(dt*tempo+.055-.009*i)/(dauer*tempo+.088);
+    if(u<=0||u>=1)continue;
+    const f=16*u*u*(1-u)*(1-u)*staerke;
+    q[j]-=f*2.7;
+    q[j+1]+=f*(6.6-.67*i);
+    q[j+2]+=f*(2.3+.7*u);
+  }
+}
 // Finger geben unter dem eigenen Gewicht etwas nach. Die Gelenke
 // rollen zeitversetzt ein und öffnen vor dem nächsten Schlag wieder.
 function nachlauf(q,prev,next,t,rest,speed){
@@ -276,7 +329,15 @@ function nachlauf(q,prev,next,t,rest,speed){
     out[j+1]+=19*(kraft+folge*impuls(s/phase));
     out[j+2]+=8*(kraft+folge*impuls(s/(phase+.012)));
   }
-  return perkussion(abrollen(out,prev,next,t,rest,speed),prev,next,s,r);
+  perkussion(abrollen(out,prev,next,t,rest,speed),prev,next,s,r);
+  const gap=t+rest;
+  if(t>=0&&rest>=0){
+    zupfbogen(out,prev,t,gap,speed);
+    zupfbogen(out,next,-rest,gap,speed);
+    if(next==='A'||next==='B')abschlag(out,next,-rest,gap,speed);
+  }
+  if(prev==='A'||prev==='B')abschlag(out,prev,t+(prev==='A'?.060:.045),gap,speed);
+  return out;
 }
 // In der Gelenkpose arbeiten. Die Handwurzel führt den Ortswechsel,
 // die beiden Kuppen dürfen unabhängig abrollen, treffen aber gemeinsam.
@@ -297,7 +358,10 @@ function perkussion(q,von,zu,seit,bis){
       const j=6+i*3;
       const vorlauf=(1-2*i)*(1-2*u);
       const weg=hub*(1.76-.68*sanft)*(1+.54*vorlauf);
-      q[j]-=weg;
+      // Beide Kuppen treffen gemeinsam. Beim Abheben führt der Zeigefinger,
+      // auf dem Rückweg der Mittelfinger. Ghost Notes bleiben ganz flach.
+      const versatz=4.8*hub*vorlauf*(1-.82*sanft);
+      q[j]-=weg+versatz;
       q[j+1]+=.51*weg;
       q[j+2]+=.24*weg*(.52+u);
     }
@@ -353,7 +417,8 @@ function snap(before,after,since,until,speed=1){
 function pluck(before,after,since,until,speed,coach){
   const {pre,post,arrive,leave,blend,amount,tempo,u,v}=snapPhase(before,after,since,until,speed);
   if((before==='A'&&since<.060)||(kind(before)==='B'&&since<.045)){
-    return render(nachlauf(angles(before,after,since,until,speed),kind(before),'X',0,until,tempo),false,coach);
+    const rest=since-(before==='A'?.060:.045);
+    return render(nachlauf(angles(before,after,since,until,speed),kind(before),'X',rest,until,tempo),false,coach);
   }
   const prev=kind(before),next=kind(after),linked=!!(before&&after);
   const a=arc(prev+'+',post?leave:u*tempo,linked);

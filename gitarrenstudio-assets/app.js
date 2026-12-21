@@ -10,7 +10,6 @@
   }
   $('direktStuecke').onclick = () => { unterbrechen(); $('stueckOeffnen').click() };
   $('direktDaniel').onclick = () => { unterbrechen(); $('fragDanielOeffnen')?.click() };
-  $('direktSuno').onclick = unterbrechen;
   dialog.querySelector('.dismiss').onclick = () => dialog.close();
   dialog.addEventListener('close', () => player.pause());
   $('unrealBlick').ontoggle = () => { if (!$('unrealBlick').open) player.pause() };

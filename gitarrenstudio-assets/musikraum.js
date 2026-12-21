@@ -13,8 +13,9 @@ window.Musikraum = (() => {
   const html = `
     <input id="mrDatei" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm,audio/*" hidden>
     <div id="mrStart">
+      <div id="mrLink"></div>
       <button type="button" id="mrWaehlen">${icon('note')}<span>Musik vom Gerät wählen<small>MP3, WAV, M4A und weitere Audioformate</small></span>${icon('next')}</button>
-      <p>Deine Aufnahme bleibt auf diesem Gerät. Bis 80 MB und 10 Minuten. Für Melodie-Tabs klappt eine einzelne, klare Stimme oder Gitarre am besten.</p>
+      <p>Bis 80 MB und 10 Minuten. Deine Aufnahme bleibt auf diesem Gerät. Für Melodie-Tabs eignet sich eine einzelne Stimme oder Gitarre.</p>
       <button type="button" id="mrDemo">${icon('play')}Mit einem Gitarrenbeispiel testen</button>
     </div>
     <p id="mrLaden" role="status" hidden></p>
@@ -82,7 +83,7 @@ window.Musikraum = (() => {
       <button type="button" id="mrFreigeben">Aufnahme schliessen</button>
     </div>
     <div id="mrRegal"></div>`;
-  let box, file, buffer, player, analyse, eins=0, a=0, bpm=80, rate=1, takte=2, modus='griff', loop=true;
+  let link, box, file, buffer, player, analyse, eins=0, a=0, bpm=80, rate=1, takte=2, modus='griff', loop=true;
   let akkordDaten=[], noten=[], karten=[], korrektur={}, aktuell=-1, marke=0;
   let quelle=0, lauf=0, animation=0, art='', pos=0, warten, offen=false, demo=false;
   const dauer = () => buffer.duration;
@@ -428,6 +429,7 @@ window.Musikraum = (() => {
   }
   let kandidat;
   function abbrechen(){
+    link?.abbrechen();
     ++quelle;
     if(kandidat){kandidat.abbruch();kandidat=null;}
     meldung('');
@@ -508,7 +510,9 @@ window.Musikraum = (() => {
   function einrichten(){
     box.innerHTML=html;
     window.Songregal?.init($('Regal'),{oeffnen:laden});
-    $('Waehlen').onclick=$('Andere').onclick=()=>$('Datei').click();
+    link=window.Songlink?.init($('Link'),{vorher:()=>{abbrechen();stopp()},laden});
+    $('Waehlen').onclick=()=>{abbrechen();$('Datei').click()};
+    $('Andere').onclick=()=>{merken();weg()};
     $('Datei').onchange=e=>{
       const f=e.target.files[0];
       e.target.value='';
