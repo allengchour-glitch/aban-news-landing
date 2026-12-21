@@ -24354,3 +24354,16 @@ bedrucktes-v-ausschnitt-a-linien-kleid-635600	2607210357271636300	16	11.16	ok	la
 mini-mixer-saftpresse-610100	2412180831101610400	7	17.53	ok	landeseite
 mini-rasierer-fur-prazise-haarentfernung-638336	1392716495074758656	7	7.13	ok	landeseite
 armelloses-damen-leopardenkleid-624900	2607210320251625700	16	10.09	ok	landeseite
+tragbares-mini-reisebugeleisen-052672	1392713502002647040	16	10.01	ok	landeseite
+elegantes-figurbetontes-abendkleid-mit-drapier-603300	2607210202171601900	16	11.61	ok	landeseite
+locker-geschnittenes-langarmshirt-mit-rundhals-633500	2605280209411634100	16	7.28	ok	landeseite
+elektrische-rotationszahnburste-mit-usb-ladung-535360	1392686483437129728	7	8.56	ok	landeseite
+armelloses-stricktop-mit-rundhals-und-lochmust-622200	2605280156411622800	16	7.80	ok	landeseite
+v-ausschnitt-irregulares-kurzarm-top-632100	2605280153431632600	16	7.43	ok	landeseite
+damen-bluse-mit-puffarmeln-und-bubikragen-621200	2605271057571621800	16	7.43	ok	landeseite
+v-ausschnitt-strickpullover-625200	2605270657061625700	16	10.85	ok	landeseite
+leichter-trenchcoat-bluse-mit-fledermausarmeln-600600	2605270636481601200	16	9.10	ok	landeseite
+extra-dickes-superweiches-korallenfleece-badet-639000	2512180620291639200	16	11.76	ok	landeseite
+hunde-schaukelstuhl-fur-unterwegs-025344	1690632169141579776	11	80.67	ok	landeseite
+outdoor-faltbett-fur-haustiere-927936	1660545248206008320	16	24.90	ok	landeseite
+ablage-fur-lockenstab-zubehor-603800	2512090855331604000	16	7.62	ok	landeseite

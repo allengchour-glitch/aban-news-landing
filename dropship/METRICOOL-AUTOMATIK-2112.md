@@ -1,0 +1,114 @@
+# Metricool-Automatik: Postzeiten mit Beleg (21.12.2026)
+
+Auftrag Betreiber 21.12.2026: «alle conector nutzen automatisierung, metricool und ads», «nutze alles». Spur Metricool, Stufe Bauer.
+Gemessen und gebaut 21.12.2026, 17:34–18:10 UTC (`date -u`). Nichts gepostet, nichts von Hand eingeplant, kein Werbekonto berührt, Shop unverändert.
+
+## Kurz
+
+- Der 7-Tage-Vorlauf (`automation/social_vorlauf.py`) nimmt die Uhrzeiten neuer Slots jetzt aus dem Schnappschuss `dropship/metricool_schnappschuss.json`.
+  Ist er älter als 10 Tage, fehlt er oder fehlt einer geänderten Zeit der Beleg, gilt wieder das Raster vom 18.10. (`automation/data/vorlauf_regeln.json`).
+- Verlegt sind zwei Zeiten, bei denen beide Quellen übereinstimmen: **YouTube 07:20 → 10:05** und **Reel Instagram/Facebook 20:15 → 18:15**.
+  TikTok, Karussell und Pins bleiben. Eine Tageskappe verhindert Zusatz-Slots, der Takt bleibt gleich.
+- Ampelzeile `METRICOOL-ZEITEN` im Aufseher. Sie meldet ⚠️, solange 7 schon geplante YouTube-Shorts (22.–28.12.) um 07:20 im Sperrfenster liegen.
+
+## Soll/Ist je Netz
+
+Anteil = Metricools Bestzeit-Wert der Stunde ÷ Tageshöchstwert, Mittel der 7 Wochentage (Metricool-Konnektor und REST, 21.12.2026).
+Eigene Messung = Median des Werts je Post relativ zum Median seines Kanals ±21 Tage, Posts der letzten 90 Tage, n = Posts in der Stunde.
+«Geplant 7 T» = künftige Vorlauf-Slots im Plan, Anteil zu Wochentag und Stunde des Slots (Stand 18:05 UTC, darin noch die Slots nach altem Raster).
+
+| Netz (Format) | Soll: Bestzeiten ≥ 80 % | Raster 18.10.: Anteil · eigene Messung | Raster jetzt: Anteil · eigene Messung | geplant 7 T |
+|---|---|---|---|---|
+| TikTok | 10, 12, 18 Uhr | 08:05 46 % · 1,02 (21) / 13:05 64 % · 1,01 (17) / 20:05 62 % · 1,03 (12) | unverändert (eigene Messung flach: 203 Videos, Rangkorrelation −0,05) | Ø 57 % (21 Slots) |
+| YouTube (Shorts) | 10, 13–18 Uhr | 07:20 57 % · 0,57 (10), **3 von 8 Uploads gescheitert** / 16:05 100 % · 1,14 (37) | **10:05 87 % · 1,04 (21)** / 16:05 100 % | Ø 79 % (14) |
+| Instagram (Reel) | 10–12 Uhr | 12:15 90 % · 2,80 (13) / 20:15 48 % · 0,90 (16) | 12:15 90 % / **18:15 79 % · 2,02 (19)** | Ø 69 % (15) |
+| Facebook (Reel) | 9–13 Uhr | 12:15 95 % · 1,22 (13) / 20:15 59 % · 0,65 (17) | 12:15 95 % / **18:15 79 % · 6,00 (19)** | Ø 77 % (15) |
+| Instagram (Karussell) | 10–12 Uhr | 21:15 30 % · 0,93 (10) | unverändert (12 h nur 1,00 bei n 9: kein Beleg) | Ø 30 % (7) |
+| Pinterest | keine Kurve («not available») | 14:40, 17:10, 19:40, 21:50 | unverändert | 28 Slots |
+| Threads | keine Kurve | seit 30.11. kein Format | – | – |
+
+Mittel aller Rasterzeiten mit Kurve (ohne die abgeschalteten Formate Bild/Story): 18.10. **65 %**, jetzt **73 %** des Tageshochs. Die geplanten 7 Tage stehen bei Ø 62 % und steigen, sobald die Tage nach altem
+Raster verbraucht sind (erste neue Zeiten: Reel 28.12. 18:15, YouTube 29.12. 10:05).
+
+Warum YouTube 07:20 raus muss: Seit 01.11. scheiterten 3 von 8 Shorts der Stunde 07 (17.12. 07:05 und 07:20, 18.12. 07:20) mit «Quota exceeded for quota metric
+'Video Uploads' and limit 'Video Uploads per day'» des Metricool-Projekts, zu allen anderen Stunden 0 von 61. Das Kontingent füllt sich um Mitternacht Pazifikzeit
+(09:00 Zürich, in den Wochen zwischen den Zeitumstellungen 08:00) wieder auf. Neue Regel in `vorlauf_regeln.json`: «sperrfenster» YouTube 05:00–09:05.
+
+## Was gebaut wurde
+
+| Datei | Inhalt |
+|---|---|
+| `dropship/metricool_schnappschuss.json` (neu, 17,8 KB) | Format v1: `stand`, `marke` 6227837, `zeitzone`, `bestzeit` (4 Netze × 7 Tage × 24 Stunden), `eigen` (Stundentabelle je Kanal mit Median und n), `raster` (Zeiten je Format), `entscheide` (alt, neu, Grund, Beleg), `nicht_geaendert`, `fehler` (YouTube-Kontingent), `analytics_30t` (30 Tage 21.11.–20.12. je Netz), `quellen`, `verlauf`. Werte vom 21.12. eingetragen. |
+| `automation/metricool_zeiten.py` (neu) | `--zeile [--auffrischen]`, `--zeiten`, `--soll-ist`, `--einlesen ORDNER`, `--holen`, `--runde-parameter`, `--selbsttest`, `--mutation`. Liefert dem Vorlauf das Raster (`raster_fuer_planung`), prüft die Fenster der geplanten Slots, druckt die Ampelzeile. `--auffrischen` liest ab 7 Tagen Alter die vier Kurven per REST nach (nur lesend, höchstens 1 Versuch je 20 h, Marke `/tmp/metricool_zeiten_auffrischen.txt`). Schreibt nur den Schnappschuss. |
+| `automation/social_vorlauf.py` (klein) | `raster_heute()` (Schnappschuss oder Rückfall, auch bei jedem Fehler), `_belegt()` und Tageskappe in `slots_erzeugen()`; Selbsttest Fall 23. |
+| `automation/data/vorlauf_regeln.json` | neuer Schlüssel `sperrfenster` (YouTube 05:00–09:05), Rest unverändert. |
+| `automation/engine_keepalive.sh` | EINE Zeile nach VORLAUF: `metricool_zeiten.py --zeile --auffrischen` (timeout 90, Ersatzzeile «unklar»). |
+| `tools/taegliche_pruefungen.py` | METRICOOL-ZEITEN-TEST, METRICOOL-ZEITEN-MUTATION, VORLAUF-TEST. |
+| `dropship/metricool_runde_prompt.txt` (neu) | Ablauf der Sitzungs-Routine «Metricool-Runde wöchentlich» mit den genauen Konnektor-Aufrufen. |
+
+**Regel für eine geänderte Zeit** (Späher 21.12., jetzt im Code): Aufnahme nur, wenn Metricool je Netz des Formats ≥ +20 Punkte besser ist UND die eigene Messung
+in der neuen Stunde ≥ 1,2 × der alten liegt, bei je ≥ 10 Posts — oder die alte Zeit im Sperrfenster liegt. Fällt der Metricool-Vorsprung später unter +10 Punkte,
+meldet die Zeile «ℹ️ Entscheid … prüfen», ohne selbst zurückzubauen. Belege der zwei Entscheide: YouTube Metricool 0,573 → 0,867, eigene Messung 0,57 (10) → 1,04 (21),
+07:20 im Sperrfenster; Reel Instagram 0,478 → 0,788 und Facebook 0,589 → 0,792 (+20,3), eigene Messung Instagram 0,90 (16) → 2,02 (19), Facebook 0,65 (17) → 6,00 (19).
+
+**Wachen je Format** (jede einzeln getestet; bei Verstoss fällt nur dieses Format auf den 18.10. zurück): bekanntes Format, gleiche Zahl Zeiten wie am 18.10. (Takt),
+Uhrzeit HH:MM, Abstand ≥ abstand_min der Netze (auch über Mitternacht), kein Sperrfenster, Entscheid mit gültigem Beleg je neuer Zeit, Entscheide ersetzen genau die
+weggefallenen Zeiten. Dazu am ganzen Schnappschuss: Form (7 × 24, Zahlen ≥ 0, kein Nulltag, kein unbekanntes Netz), Marke 6227837, Zeitzone, Stand nicht in der Zukunft, ≤ 10 Tage.
+
+**Fenster der geplanten Slots** (Ampel ⚠️): künftiger Slot (geplant/offen/reserviert) im Sperrfenster eines seiner Netze, oder keine bekannte Rasterzeit
+(18.10., Schnappschuss, wirksam) im Abstand ≤ 60 Minuten — fängt Zeitzonen- und Umstellungsfehler.
+
+## Vorher/Nachher und Gegenprobe
+
+Simulation im Speicher, 8 Plan-Läufe über 48 h ab 21.12. 18:05 UTC, echter Plan, Planer-Abzug des Spähers als Hindernisse:
+
+| Fassung | neue Slots | Tage über der Rasterzahl |
+|---|---|---|
+| alt, Raster 18.10. | 21 | 0 |
+| alt, neues Raster OHNE Kappe | 34 | **13** (YouTube und Reel 3 statt 2 je Tag, 22.–28.12.) |
+| neu (Schnappschuss + Kappe) | 21 | 0 |
+
+Live: Der laufende Autopilot plante um 18:02:16 UTC als ersten Slot nach dem neuen Raster `reel_igfb-20261228T1715` = Reel Instagram/Facebook Mo 28.12. **18:15**
+neben dem vorhandenen 12:15 (Plan 264 → 265 Slots, kein Tag über der Kappe). Ohne Änderung wäre um 19:15 UTC derselbe Slot für 20:15 entstanden.
+
+## Stichproben der Späher-Werte (selbst nachgemessen)
+
+- Bestzeit TikTok: eigener Konnektor-Aufruf `getBestTimeToPostByNetwork` 17:38 UTC = Tabelle des Spähers (7 × 24 gleich).
+- Bestzeit YouTube und Instagram per REST 17:40 UTC, alle vier über das Werkzeug per REST 17:58 UTC (blogId 6227837) = Tabelle des Spähers.
+- Kennzahlen YouTube 30 Tage: eigener Konnektor-Aufruf `getAnalyticsDataByMetrics` 17:44 UTC = 15 Abonnenten, 44 Videos, 11'550 Aufrufe (wie Späher).
+- Planer-Abzug: YouTube Stunde 07 3 Fehler von 8, andere Stunden 0 von 61 (Späher: 59), Fehlertext wie zitiert.
+- Plan: 7 YouTube-Slots am 22.–28.12. um 07:20 (alle «geplant» mit Metricool-Id).
+- Eigene Stundentabelle und Metricool-Anteile mit den Skripten des Spähers nachgerechnet: identisch (TikTok 46/64/62 %, YouTube 57/100 %, Reel 90/48 % und 95/59 %, Karussell 30 %).
+
+Befund nebenbei: In der Umgebung stehen `METRICOOL_BLOG_ID` und `METRICOOL_USER_ID` als LEERE Werte. `metricool_planer_wache.py` (und damit der Vorlauf) schickt deshalb
+`userId=&blogId=`; Metricool nimmt dann die Standard-Marke. Die JS-Poster setzen 6227837 (`||`). Das neue Werkzeug setzt die Marke ausdrücklich und lehnt eine fremde ab.
+
+## Tests (Schlusszeilen)
+
+- `python3 automation/metricool_zeiten.py --selbsttest` → TEST BESTANDEN (72 Prüfungen)
+- `python3 automation/metricool_zeiten.py --mutation` → MUTATIONEN: 38/38 gefangen (34 im Werkzeug, 4 in social_vorlauf.py: Tageskappe, Zuordnung, Rasterwahl, Rückfall bei Fehler)
+- `python3 automation/social_vorlauf.py --selbsttest` → OK Selbsttest
+- `python3 tools/taegliche_pruefungen.py --selbsttest` → SELBSTTEST OK (376 Prüfungen); die drei neuen Einträge über den echten Startweg: alle ✅
+- `bash -n automation/engine_keepalive.sh` → ok
+
+## Was die Sitzung noch tun muss
+
+1. Committen und pushen (Sitzungszweig): die sieben Dateien oben. Der Auto-Committer nimmt nur `dropship/` mit.
+2. Routine: «Metricool-Runde wöchentlich» (Montag) an eine bestehende Montags-Routine hängen oder neu anlegen, Text = `dropship/metricool_runde_prompt.txt`.
+   Für die Zeiten nicht zwingend (der Aufseher frischt per REST auf), aber nötig für Kennzahlen und die Prüfung der Entscheide.
+3. Die 7 geplanten YouTube-Shorts 22.–28.12. um 07:20 (Slots `youtube-2026122xT0620`): belassen (erwartet 2–3 Kontingent-Fehler, ⚠️ bis 28.12.) oder auf 10:05
+   verschieben. Einen Repo-Weg zum Verschieben gibt es noch nicht (der ERSETZE-Weg des Posters behält den Termin).
+4. Nachmessung um den 04.01.2027 (Erinnerung anlegen): YouTube-Fehler seit 29.12. (Soll 0) und Median der Reels 18:15 gegen 20:15 (Planer + Analytics).
+   Bei Verschlechterung im Schnappschuss das Format auf die Zeiten vom 18.10. zurückstellen.
+5. Kein Prozess-Neustart nötig: `social_vorlauf.py` startet je Lauf neu, `engine_keepalive.sh` wurde atomar ersetzt (der laufende Durchgang las die alte Fassung zu Ende).
+   `social_autopilot.sh` ist unverändert.
+6. Journal-Eintrag und Index-Zeile in CLAUDE.md.
+
+## Offen / bewusst nicht gebaut
+
+- Wochen-Ledger mit Shopify-Sitzungen je Quelle (organisch gegen paid/cpc/video_ad) — Bauauftrag 1 des Spähers; die 30-Tage-Kennzahlen stehen jetzt im Schnappschuss, ein Abgleich mit Shopify fehlt.
+- Erster Kommentar mit UTM-Link bei Facebook-Reels und YouTube-Shorts (Bauauftrag 3) — ändert das Posten, eigener Auftrag.
+- Stundentabelle aus `social_lernen.mjs` (Bauauftrag 2d): die eigene Messung im Schnappschuss ist vom 21.12. und wird nicht automatisch erneuert.
+- `metricool_planer_wache.py`: leere Umgebungsvariablen → leeres userId/blogId (siehe Befund); kleine Korrektur `or`-Vorgabe als eigener Auftrag.
+- `automation/metricool-schedule.mjs` trägt die Vorgabe 6394001 (falsche Marke). Nicht geändert: der Poster ruht, die falsche Marke lässt ihn scheitern statt posten.
+- Pinterest: Vorlauf plant 4 Pins je Tag, die Takt-Wahrheit nennt 48 h — nicht angefasst. Threads unbespielt (Betreiber-Entscheid).

@@ -1,0 +1,131 @@
+Google-Daten täglich — Ablauf für die Sitzung (Stand 21.12.2026). Bericht und Begründungen: dropship/GOOGLE-DATEN-AUTOMATIK-2112.md.
+Auftrag Betreiber 21.12.2026: «alle conector nutzen automatisierung», «merchant search analystig etc auch auto.».
+Ziel: Merchant Center, Search Console und Google Analytics jeden Tag lesen, als Tagesstand ablegen (tools/google_daten_stand.py), die Regeln
+anwenden und die Arbeitslisten mit den vorhandenen Werkzeugen abarbeiten. Dauer ≤ 15 Minuten, KEINE Unteragenten, 0 Credits.
+Repo /home/user/aban-news-landing, Branch laut Sitzungsauftrag. Alle Zeiten UTC (`date -u`).
+
+HARTE GRENZEN (jeder Lauf)
+- Nur lesen bei Google: nichts im Merchant Center, in der Search Console, in Analytics oder Google Ads schreiben (keine Entwürfe, keine Anträge).
+- Erlaubte Aufrufe (kosten nichts): HYPD merchant_center_* und google_analytics_*; OpenSEO get_search_console_performance und inspect_urls.
+  NIE: HYPD research_*, serp_*, shopping_*, competitor_*, backlinks_*, lp_audit_*; andere OpenSEO-Werkzeuge; Semrush; Firecrawl. Opus Growth ist gesperrt.
+- Kanal-Auswahl (welches Produkt auf Google liegt) gehört dem GMC-Schaufenster: nie von Hand in den Google-Kanal zurückholen.
+- Produkt-SEO-Titel gehören bis 19.01.2027 dem Google-Titel-Auftrag (automation/google_titel_2112.py): nur auflisten.
+- Preise nur über automation/preis_benchmark.py (Einkaufspreis-Boden eingebaut, nie anheben); Fortura/CH-Lager nur melden.
+- Keine Personendaten in Repo-Dateien (Bestellnummer, Bestell-ID und Betrag genügen). Gesendet/bezahlt wird nichts.
+- Laufende Messungen nicht stören: die Arbeitsliste markiert gesperrte Seiten («gesperrt», «nur Liste») — nur «frei» anfassen.
+
+0. ZEIT UND ORDNER
+   `date -u` → H = heutiges UTC-Datum, G = H − 1 Tag, E = H − 3 Tage (letzter fertiger Search-Console-Tag), A = E − 27 Tage.
+   `mkdir -p /tmp/gd` · Montag = Wochentag 1 (`date -u +%u`): dann zusätzlich die Wochenschritte (W).
+   Konnektoren laden (ToolSearch «select:…»): HYPD merchant_center_list_account_issues, merchant_center_list_disapproved_products,
+   merchant_center_get_product_performance, google_analytics_run_report; OpenSEO get_search_console_performance (montags + merchant_center_list_products,
+   merchant_center_get_price_competitiveness, mcp__OpenSEO__inspect_urls).
+   Antworten, die der Harness als Datei ablegt («Output too large … saved to: PFAD»): den PFAD notieren — das Werkzeug liest die Datei selbst.
+
+1. SHOPIFY (Repo-Werkzeug, nur lesen, ~20 s)
+   `python3 tools/google_daten_stand.py --shopify /tmp/gd/shopify.json`
+   → Bestellungen ab H − 12 (für den Kaufabgleich) und Landeseiten 28 T (ShopifyQL, Menschen, CH/LI). Scheitert es (kein Token): im Stand
+   "shopify": {"fehlt": "<Grund>"} — die Ampel zeigt ⚠️, der Kaufabgleich fällt dann aus.
+
+2. MERCHANT CENTER (HYPD, merchantCenterId "5797470070", Konto «LuxeStyle CH»)
+   a) merchant_center_list_account_issues {merchantCenterId} → konto_probleme = Anzahl Einträge in «issues».
+   b) merchant_center_list_disapproved_products {merchantCenterId, pageSize 250}, dann mit pageToken = nextPageToken weiter, bis nextPageToken null ist.
+      Jede Seite muss als Datei vorliegen. Kam die LETZTE Seite inline (keine Datei): alle Seiten neu holen mit pageSize = aufgerundet(Gesamtzeilen ÷ Seitenzahl)
+      (bei ≥ 100 Zeilen kommen dann alle als Datei). Bleibt eine Seite inline (unter ~50 Zeilen), sie als Kurzzeilen-Datei abschreiben, z. B. /tmp/gd/sperren_letzte.txt:
+        # seite=2 zeilen=<Anzahl rows> nextPageToken=null
+        <Sprache aus id «de~…»> <pid> <vid> <code>:<reportingContext mit nicht leeren disapprovedCountries>,…   (je Zeile; mehrere Codes mit Leerschlag)
+      Dann: `python3 tools/google_daten_stand.py --merchant-sperren /tmp/gd/sperren.json <Seite1> <Seite2|Kurzzeilen>`
+      → prüft Vollständigkeit (letzte Seite ohne Token, keine Zeile doppelt), gleicht jedes Angebot mit dem Shop ab (lebt die Variante? ACTIVE? im Google-Kanal?)
+        und erneuert dropship/_merchant_sperren_stand.json (Format für merchant_sperren_klassen.py und merchant_overlay_tausch.py). Exit 2 = nichts geschrieben: Grund lesen.
+   c) merchant_center_get_product_performance {merchantCenterId, startDate H−14, endDate G, segments ["date","marketing_method"], limit 200}
+      → "leistung_tage": [["JJJJ-MM-TT","ORGANIC"|"ADS",clicks,impressions], …] (date {year,month,day} → JJJJ-MM-TT; Tage ohne Zeile = 0, nicht ergänzen).
+      Als Datei abgelegt: "leistung_tage": {"datei": "PFAD"}.
+   d) merchant_center_get_product_performance {merchantCenterId, startDate H−28, endDate G, segments ["offer_id","title","marketing_method"],
+      orderBy "impressions", orderDirection "DESC", limit 1000}
+      → "angebote_28t": alle Zeilen mit marketingMethod ORGANIC und impressions ≥ 20 oder clicks ≥ 1:
+        [["<offerId>","<title>","ORGANIC",impressions,clicks], …]. Als Datei abgelegt: {"datei": "PFAD"} (dann nimmt das Werkzeug alle ORGANIC-Zeilen selbst).
+   e) (W) merchant_center_list_products {merchantCenterId, pageSize 250}, nur die erste Seite (Datei): Anteil Artikel, deren productAttributes.shipping für
+      country CH NICHT den Shop-Tarif zeigt (unter CHF 50: 4.90) → "versand_veraltet_prozent" (eine Nachkommastelle). An anderen Tagen null.
+      Die Seite ist keine Zufallsauswahl: nur als Trend lesen.
+
+3. SEARCH CONSOLE (OpenSEO get_search_console_performance, projectId "443c940c-93c9-4feb-9d0c-1e4d1d88c6cf", dataState "final",
+   IMMER startDate A und endDate E ausdrücklich — nie dateRange, sonst driften die Fenster zwischen den Seiten)
+   Blättern: rowLimit 1000, startRow 0, 1000, 2000, … solange hasMore=true. Kommt eine Seite INLINE (keine Datei, Zeilenzahl R laut rowCount, ab startRow S):
+   dieselbe Abfrage mit startRow N − 1000 (N = S + R) wiederholen — das sind genau die letzten 1000 Zeilen, sie kommen als Datei — und sie als
+   "PFAD@<N−1000>" plus "ende=<N>" angeben (die Antwort meldet hasMore=true, weil rowCount = rowLimit). Jede Datei ausser der ersten immer mit @startRow.
+   a) T1 Tage × Land: dimensions ["date","country"] (heute ~1'050 Zeilen) → "tage_land": ["P0", "P1@…", …]
+   b) T2 Seiten: dimensions ["page"], KEIN Filter (heute ~3'420 Zeilen, 4 Dateien) → "seiten": ["P0", "P1000@1000", "P2000@2000", "P3@<…>", "ende=…"]
+   c) T3 Titel-Kandidaten: dimensions ["query","page"], maxPosition 20.99, minImpressions 2, EIN Aufruf (heute 559 Zeilen, Datei) → "anfrage_seite": ["P"]
+      Kommt die Antwort inline: minImpressions 1 (mehr Zeilen → Datei); meldet sie rowCount 1000 mit hasMore: minImpressions 3.
+   d) (W) Woche gegen Vorwoche: dimensions ["page"] einmal mit startDate E−6/endDate E und einmal mit startDate E−13/endDate E−7 (je ~1'300 Zeilen)
+      → "seiten_7t": [...], "seiten_vorwoche": [...] (beide oder keines).
+
+4. GOOGLE ANALYTICS (HYPD google_analytics_run_report, propertyId "properties/561291627"; nacheinander, nicht parallel)
+   a) Tage: dateRanges [{startDate "14daysAgo", endDate "yesterday"}], dimensions ["date"], metrics ["sessions","userEngagementDuration","addToCarts"],
+      dimensionFilter {filter {fieldName "country", inListFilter {values ["Switzerland","Liechtenstein"]}}}, orderBys [{dimension {dimensionName "date"}}],
+      keepEmptyRows true, limit 20
+      → "tage": [["JJJJ-MM-TT",sessions,userEngagementDuration,addToCarts], …] (Datum 20261221 → 2026-12-21) und
+        "tage_summe": [sessions, userEngagementDuration, addToCarts] aus «totals» (das Werkzeug prüft die Quersumme; Sitzungen dürfen ≤ 2 % abweichen,
+        GA4 schätzt diese Summe).
+   b) Käufe: dateRanges [{startDate "10daysAgo", endDate "today"}], dimensions ["date","transactionId"], metrics ["ecommercePurchases","purchaseRevenue"],
+      dimensionFilter {filter {fieldName "eventName", stringFilter {matchType "EXACT", value "purchase"}}}, limit 50
+      → "kaeufe": [["<transactionId>","JJJJMMTT",ecommercePurchases,purchaseRevenue], …], "kaeufe_summe": [ecommercePurchases, purchaseRevenue] aus «totals»
+        (keine Zeilen: [] und [0, 0]).
+
+5. STAND SCHREIBEN UND EINTRAGEN
+   /tmp/gd/stand.json (Pfade absolut):
+   {"datum": "H", "gelesen_utc": "<`date -u +%FT%TZ` nach dem letzten Aufruf>",
+    "quelle": {"merchant": "HYPD merchant_center_* Konto 5797470070", "gsc": "OpenSEO get_search_console_performance A–E",
+               "ga4": "HYPD google_analytics_run_report properties/561291627", "shopify": "tools/google_daten_stand.py --shopify"},
+    "merchant": {"konto_probleme": n, "leistung_tage": [...], "versand_veraltet_prozent": null, "sperren": {"datei": "/tmp/gd/sperren.json"}, "angebote_28t": [...]},
+    "gsc": {"tage_land": [...], "seiten": [...], "anfrage_seite": [...]},
+    "ga4": {"tage": [...], "tage_summe": [...], "kaeufe": [...], "kaeufe_summe": [...]},
+    "shopify": {"datei": "/tmp/gd/shopify.json"}}
+   War eine Quelle nicht lesbar (Konnektor getrennt, Fehler): statt des Blocks {"fehlt": "<Grund>"} — nie Zahlen erfinden, nie 0 statt «unbekannt».
+   `python3 tools/google_daten_stand.py --eintragen /tmp/gd/stand.json` → Exit 0 = abgelegt (dropship/google-daten/H.json + Zeile in dropship/_google_daten.tsv),
+   Exit 2 = abgelehnt, nichts geschrieben: den genannten Grund beheben (fehlende Seite nachladen, Zeile richtig abschreiben) und erneut — nie umgehen.
+   Ein zweiter Lauf am selben Tag ersetzt den Tag (idempotent).
+
+6. SEARCH-CONSOLE-SCHNAPPSCHUSS (für tote_landeseiten.py GSC=1, uhren_specs_vorn.py, Index-Runde, Kaufwille)
+   NUR nach erfolgreichem --eintragen (das Werkzeug hat Lücken und doppelte Dateien schon abgewiesen), mit GENAU denselben T2-Dateiangaben:
+   `python3 tools/gsc_schnappschuss.py <P0> <P1000>@1000 <P2000>@2000 <Pletzte>@<S> [--ende=N]` → dropship/_gsc_seiten.json (alle Seiten, 28 T; die Leser
+   filtern /products/ selbst). Täglich, kein Extra-Aufruf. Danach ist die Pflichtzeile «SESSION-AUFGABE GSC-Schnappschuss» im Aufseher erledigt.
+
+7. ARBEITSLISTEN
+   `python3 tools/google_daten_stand.py --arbeitslisten` → dropship/google-daten/arbeit_H.md, dann `python3 tools/google_daten_stand.py --bericht`.
+   Abarbeiten (Deckel je Woche, nur Einträge mit Status «frei»; jeder Schreibschritt erst als Trockenlauf, Sicherung, Rücklesen, Ledger des Werkzeugs):
+   1 Ablehnungsklassen:
+     - image_unwanted_overlays (de/fr): automation/overlay_stau_wache.py --liste, dann nach dropship/MERCHANT-OVERLAY-2112.md sichten
+       (automation/google_overlay_sichtung.py) und mit automation/merchant_overlay_tausch.py bzw. automation/google_variantenbild_overlay.py beheben. Ohne Rückfrage.
+       Sperren nur im it-Feed: nachrangig.
+     - image_too_small, image_link_internal_error nach 4 T: automation/google_bild_tausch.py. Sind ≥ 80 % der Produkte jünger als 48 h: Importer prüfen.
+     - landing_page_error: nichts tun (läuft aus; Rückweg nur PHASE=aufnehmen des Schaufensters).
+     - tobacco/live_animals (oft Fehlurteile): nur auflisten; ein Überprüfungsantrag im Merchant Center ist ein Betreiber-Klick.
+     - Bestätigung: steht ein am Shop gelöstes Angebot (dropship/_merchant_overlay_geloest.json) am nächsten Tag nicht mehr in der Sperrliste → gelöst;
+       nach 4 T noch gesperrt → neu sichten (merchant_sperren_klassen.py zeigt «trotz Lösung gesperrt»).
+   2 Titel-Kandidaten Suche: Kollektion «frei» → Vorschlag (Titel ≤ 60 mit dem Suchbegriff, Meta 110–160) in eine TSV
+     (handle, keyword, volumen, seo_titel, seo_text) → `python3 automation/seo_kollektion_suchbegriff.py <tsv>` (Trockenlauf), dann SCHARF=1. Höchstens 5 je Woche.
+     Seite «frei» → automation/seiten_seo_fuellen.py. Produkt → nur Liste (Titel-Auftrag bis 19.01.2027).
+   3 Titel-Kandidaten Merchant / Titelversionen: nur Liste bis 19.01.2027 (eingefrorene und 90-T-Produkte bleiben unangetastet).
+   4 Verlierer (montags): Status in Shopify (ACTIVE, im Onlineshop?); lebt die Seite → mcp__OpenSEO__inspect_urls (≤ 4 Adressen je Aufruf);
+     «nicht indexiert» → in die Liste der täglichen Index-Runde (tools/index_runde.py).
+   5 Landeseiten ohne Warenkorb: «Seite prüfen» → `/opt/node22/bin/node automation/landeseiten_qa/seite_qa.mjs https://luxestyle.ch<seite> /tmp/gd/qa_<n> --kaufweg`
+     (nur lesen, Kontaktbogen ansehen); «Klickqualität» → Vermerk für die
+     Werbe-Wache (dropship/ADS-AUTOMATION-2112.md), kein Theme-Umbau. Höchstens 5 je Woche.
+   6 Kaufmessung: «fehlt» oder «doppelt» an einer Bestellung → Kaufpixel/App prüfen (nur lesen) und als EINE Karte auf die Betreiber-Seite (Skill betreiber-seite).
+   (W) Preise: merchant_center_get_price_competitiveness {merchantCenterId, pageSize 250} + pageToken bis null (Dateien) → als
+     dropship/_preis_benchmark_merchant_<JJJJMMTT>.json {"quelle": …, "rows": [alle Zeilen]} ablegen → `MERCHANT=<Datei> python3 automation/preis_benchmark.py`
+     (Trockenlauf). --scharf nur, wenn der Trockenlauf ausschliesslich CJ-Varianten senkt (Fortura/CH-Lager nur melden); der Boden ist eingebaut.
+
+8. ABSCHLUSS
+   `python3 tools/google_daten_stand.py --zeile` (Stand nachher). Committen und pushen (dropship/google-daten/, dropship/_google_daten.tsv,
+   dropship/_merchant_sperren_stand.json, dropship/_gsc_seiten.json und was die Werkzeuge in Schritt 7 schreiben).
+   Journal: eine Zeile nur bei neuem Befund (neue Klasse, Einbruch, Messfehler), sonst nichts.
+   Meldung an den Betreiber höchstens 2 Zeilen und NUR, wenn er etwas tun muss (z. B. «Kaufpixel trennen: Shopify-Admin → Einstellungen → Kundenereignisse …»);
+   sonst keine Meldung.
+
+FEHLERFÄLLE
+- HYPD/OpenSEO antwortet nicht oder ist getrennt: die Quelle als {"fehlt": "<Grund>"} eintragen, den Rest trotzdem; kein Ersatzdienst mit Credits.
+- --eintragen Exit 2: nichts erzwingen. Häufig: fehlende Seite (hasMore/nextPageToken), Datei doppelt oder ohne @startRow, Quersumme abgeschrieben,
+  Sperren-/Shopify-Datei vom Vortag (heute neu holen).
+- Die Ampelzeile «GOOGLE-DATEN» im Aufseher wird ab 36 h ohne Lauf zur Warnung «Stand … h alt».

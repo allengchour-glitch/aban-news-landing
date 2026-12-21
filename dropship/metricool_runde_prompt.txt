@@ -1,0 +1,70 @@
+Metricool-Runde wöchentlich — Ablauf für die Sitzung (Stand 21.12.2026). Bericht und Belege: dropship/METRICOOL-AUTOMATIK-2112.md.
+Auftrag Betreiber 21.12.2026: «alle conector nutzen automatisierung, metricool und ads», «nutze alles».
+Ziel: einmal je Woche (Montag) die Metricool-Bestzeit-Kurven und die 30-Tage-Kennzahlen über den Konnektor lesen, in den Schnappschuss
+dropship/metricool_schnappschuss.json schreiben und prüfen, ob die Uhrzeiten des Vorlaufs noch belegt sind. Melden nur, wenn der Betreiber etwas tun muss.
+Ohne diese Runde bleiben die Zeiten trotzdem aktiv: der Aufseher frischt die vier Kurven ab 7 Tagen Alter selbst per REST auf
+(metricool_zeiten.py --zeile --auffrischen). Die Runde liefert zusätzlich die Kennzahlen und prüft die Entscheide.
+
+HARTE GRENZEN (gelten in jedem Lauf)
+- Nur lesen. Nie createScheduledPost, updateScheduledPost, createScheduledPostForReview, sendScheduledPostForReview oder createBrandTags aufrufen
+  (Posts plant nur automation/social_vorlauf.py mit Ledger und Doppelpost-Sperre). Keine Posts, nichts am Shop, keine bezahlten Credits.
+- Hausregeln Social bleiben: nur Videos, Karussells, Pins; Takt nicht erhöhen. Die Zahl der Zeiten je Format in «raster» ändert sich nie
+  (das Werkzeug lehnt es ab und fällt für dieses Format auf das Raster vom 18.10. zurück).
+- Raster und Entscheide im Schnappschuss ändert die Runde NICHT von sich aus. Eine neue Uhrzeit nur mit Beleg nach der Regel
+  (Metricool je Netz ≥ +20 Punkte UND eigene Messung ≥ 1,2× bei je ≥ 10 Posts, oder alte Zeit im Sperrfenster) — siehe Schritt 5.
+
+0. ZEIT UND VORHER
+   `date -u` messen. Dann:
+      python3 automation/metricool_zeiten.py --zeile
+      python3 automation/metricool_zeiten.py --runde-parameter
+   Die zweite Ausgabe enthält die GENAUEN Parameter für Schritt 2 und 3 (Datum mit Zürcher Versatz +01:00/+02:00, Kennzahlen je Netz, Dateiname).
+   ORDNER = <Scratchpad>/metricool_runde_JJJJMMTT (neu anlegen).
+
+1. MARKE PRÜFEN
+   Metricool getBrandSettings() → Marke 6227837 «Luxestyle», Zeitzone Europe/Zurich. Weicht etwas ab: STOPP, nichts einlesen, im Journal vermerken
+   und dem Betreiber EINE Zeile melden (Marke/Zeitzone in Metricool prüfen).
+
+2. BESTZEIT-KURVEN (4 Aufrufe, je ≈ 3,5 KB)
+   Metricool getBestTimeToPostByNetwork mit den Werten aus «bestzeit» der Parameter-Ausgabe, je einmal für tiktok, instagram, facebook, youtube:
+      {brandId "6227837", fromDate <morgen>T00:00:00+01:00, toDate <morgen+6>T23:59:59+01:00, timezone "Europe/Zurich", socialNetwork <netz>}
+   Pinterest und Threads NICHT aufrufen (Metricool: «not available»).
+   Jede Antwort UNVERÄNDERT mit dem Write-Werkzeug als ORDNER/bestzeit_<netz>.json speichern (die ganze JSON-Antwort {"data":[…]}; nichts kürzen,
+   nichts umrechnen). Legt der Harness eine Antwort als Datei ab, diese Datei dorthin kopieren — die Ablageform [{"type":"text","text":"…"}] liest das Werkzeug auch.
+
+3. KENNZAHLEN 30 TAGE (freiwillig, 6 Aufrufe)
+   Metricool getAnalyticsDataByMetrics mit den Werten aus «analytics» der Parameter-Ausgabe, je Netz EIN Aufruf mit genau dieser Kennzahl-Liste
+   (from = heute − 30 Tage 00:00, to = gestern 23:59:59):
+      tiktok    TKEV07 TKEV01 TKEV02 TKEV12 TKEV09 TKEV06 TKEV11
+      instagram IGEV01 IGEV04 IGEV22 IGEV37 IGEV05 IGEV06 IGEV23 IGEV12 IGEV38 IGEV42
+      facebook  FBEV17 FBEV04 FBEV21 FBEV35 FBEV33 FBEV03 FBEV22 FBEV16 FBEV49 FBEV34
+      youtube   YTEV01 YTEV04 YTEV02 YTEV13 YTEV05
+      pinterest PIEV09 PIEV02 PIEV01 PIEV05 PIEV06 PIEV07 PIEV11 PIEV15
+      threads   THEV01 THEV02 THEV06 THEV11
+   Jede Antwort unverändert als ORDNER/analytics_<netz>.json speichern. Fehlt eine, wird sie einfach nicht eingelesen.
+   Achtung: Follower-Werte (…EV01/07/09/17) sind Bestände (letzter Tag), alles andere Summen. Bezahltes (TikTok-Test 16.12., Instagram-Boost)
+   steckt in den Metricool-Zahlen mit drin — nie als «organisch» melden.
+
+4. EINLESEN
+      python3 automation/metricool_zeiten.py --einlesen ORDNER
+   Schreibt dropship/metricool_schnappschuss.json (Kurven, Stand, Kennzahlen; Raster, Entscheide und eigene Messung bleiben).
+   Fehlt eine der vier Bestzeit-Dateien oder ist eine Antwort kaputt (nicht 7 Tage × 24 Stunden): Abbruch, NICHTS geschrieben → Schritt 2 für dieses Netz wiederholen.
+   Gelingt der Konnektor nicht: `python3 automation/metricool_zeiten.py --holen` (dasselbe per REST, nur lesend).
+
+5. PRÜFEN
+      python3 automation/metricool_zeiten.py --soll-ist
+      python3 automation/metricool_zeiten.py --zeile
+   - «ℹ️ Entscheid … prüfen (Metricool … nur noch +x Punkte)»: die Kurve trägt eine verlegte Zeit kaum noch. Entscheiden: belassen (eigene Messung
+     trägt weiter) oder zurück — zurück = im Schnappschuss unter «raster» für dieses Format wieder die Zeiten vom 18.10. eintragen und den Entscheid
+     aus «entscheide» löschen; danach `python3 automation/metricool_zeiten.py --selbsttest` (Fall H prüft den echten Schnappschuss).
+   - Neue Zeit vorschlagen (nur mit Beleg): neue Stundentabelle der eigenen Messung bauen (Methode im Schnappschuss unter eigen._doku), Zeit im
+     «raster» ersetzen, Entscheid mit «alt», «neu», «datum», «grund» und «beleg» {metricool {netz: [alt, neu]}, eigen {kanal: [[Median, n], [Median, n]]}}
+     eintragen, `--zeiten` muss die neue Zeit zeigen (sonst nennt «gruende» die verletzte Regel). TikTok nicht nach Metricool verlegen
+     (eigene Messung über 203 Videos ohne Zusammenhang).
+   - «⚠️ … im Sperrfenster»: geplante YouTube-Shorts vor 09:05 Zürich scheitern oft am Upload-Kontingent. Verschieben braucht einen Schreibzugriff auf den
+     Planer und ist NICHT Teil dieser Runde: im Journal vermerken; die Sitzung entscheidet getrennt (Repo-Weg des Posters, nie per Konnektor).
+   - «⚠️ … Rückfall»: Schnappschuss fehlt, ist ungültig oder > 10 Tage alt → Schritt 2–4 nachholen; `--zeiten` nennt den Grund.
+
+6. ABSCHLUSS
+   git add dropship/metricool_schnappschuss.json && git commit -m "Metricool-Runde JJJJ-MM-TT" && git push (Sitzungszweig).
+   Journal (GEDAECHTNIS-JOURNAL.md, oben): eine Zeile mit Stand, Raster, Hinweisen, Kennzahlen-Auffälligkeiten.
+   Dem Betreiber nur melden, wenn er etwas tun muss (Marke/Zeitzone falsch, Konnektor getrennt). Sonst nichts melden.
