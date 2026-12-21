@@ -1,10 +1,10 @@
-# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-19 08:48 UTC
+# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-21 00:12 UTC
 
 Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 1 · Fehler: 0 · nur gemeldet: 1
 
 ## Änderungen
 
-- `wine-red-fashion-patchwork-leder-schuhe-herren-056960` (leder, Material «pu-leder»): «Wine Red Fashion Patchwork Leder Schuhe Herren» → «Wine Red Fashion Patchwork Kunstleder Schuhe Herren» · Text angepasst
+- `leder-casual-sneaker-mit-flacher-sohle-391872` (leder, Material «pu-leder»): «Leder Casual Sneaker mit flacher Sohle» → «Kunstleder Casual Sneaker mit flacher Sohle»
 
 ## Nur gemeldet (Sichtprüfung)
 
