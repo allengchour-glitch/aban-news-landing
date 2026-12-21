@@ -56,7 +56,7 @@ M = [
     ('R06 kein Tag cj-shipped', RUN, "await tagsHinzu(tok, o, ['cj-shipped']);", "/* kein Tag */"),
     ('R07 cj-shipped trotz Befund (GLEICHWERTIG: planCj liefert nie fertig UND Befund, die Zusatzabfrage ist eine zweite Sicherung)', RUN, "if (plan.fertig && tagsOk !== false && !plan.befund) {", "if (plan.fertig && tagsOk !== false) {"),
     ('R08 derselbe Befund wird jedes Mal neu gemeldet', RUN, "if (tags.includes(artTag)) return true; // diese Art schon gemeldet", "// kein Schutz"),
-    ('R09 nicht zugestellter Alarm bleibt unbemerkt', RUN, "if (ok === false) { fehler.push(", "if (false) { fehler.push("),
+    ('R09 lokaler CJ-Bericht geht verloren', RUN, "if (bericht.hasSubscribers) bericht.publish(text);", "if (false) bericht.publish(text);"),
     ('R10 NUR wird ignoriert', RUN, "if (NUR.size && !NUR.has(o.name)) return false;", ""),
     ('R11 stornierte Bestellungen werden bearbeitet', RUN, "if (o.cancelledAt) return false;", ""),
     ('R12 Bestellungen ohne CJ-Position werden bearbeitet', RUN, "if (s.cjLinien === 0) { zaehler.uebersprungen++; return false; }", ""),
