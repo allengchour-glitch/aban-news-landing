@@ -825,6 +825,24 @@
   // Menü «Mehr» schliesst nach der Wahl und beim Klick daneben.
   $('mehr').addEventListener('click',e=>{if(e.target.closest('.mehrListe button'))$('mehr').open=false});
   document.addEventListener('click',e=>{if($('mehr').open&&!e.target.closest('#mehr'))$('mehr').open=false});
+  function zeigeBildstufe(){
+    const b=$('danielHD');
+    b.disabled=!window.Nah?.setHD;
+    b.setAttribute('aria-pressed',String(!!window.Nah?.hd));
+    b.textContent=window.Nah?.hd?'HD-Ansicht · An':'HD-Ansicht · Auto';
+  }
+  document.addEventListener('DOMContentLoaded',zeigeBildstufe);
+  $('danielHD').onclick=()=>{
+    Nah.setHD(!Nah.hd);
+    zeigeBildstufe();
+    // Ein geteilter Link darf die neue Einstellung beim Neuladen nicht überschreiben.
+    const url=new URL(location.href);
+    if(url.searchParams.has('hd')){
+      url.searchParams.delete('hd');
+      history.replaceState(history.state,'',url);
+    }
+    Handbild.wake();
+  };
   $('selectVoice').onclick=()=>{
     modal('Lehrerstimme');Unterricht.voices($('body'));
   };

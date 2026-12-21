@@ -89,7 +89,7 @@ function skin(q){
   }
   const out=new Float32Array(N*3);
   smooth(sub,out,ring2);
-  return out;
+  return window.Links?.modellieren?.(out,false)??out;
 }
 // Am Rand des Schlagbretts und bei raschen Wechseln die Hand als Ganzes
 // anheben, damit die Finger ihre anatomische Form behalten.
