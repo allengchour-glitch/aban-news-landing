@@ -1,0 +1,162 @@
+[
+ {
+  "term": "easter bunny figurine",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Titel mit «Oster» 10 aktiv, Osterdeko 0; seltene Wörter; Tor verlangt Hase/«bunny» im CJ-Namen",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "easter bunny carrot",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Deko Hase mit Karotte; alle drei Wortpaare sind Osterware (kein Fremdpaar wie bei «easter wreath door»)",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "easter bunny basket",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Osterkorb 0, Körbchen 3 aktiv; «easter basket woven» legte am 07.12. nur Ablagekorb und Handtasche an",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "easter egg chick",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Ostereier 0, Küken 2 aktiv (Katalog 21.12.); drei seltene Wörter, jedes Paar Osterdeko",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "pastel easter eggs",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Ostereier 0 aktiv; Paar easter+egg trägt; «ornaments» füllte am 07.12. 22 von 50 CJ-Treffern (Weihnachten)",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "seedling tray greenhouse",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-02-08",
+  "prio": 2,
+  "grund": "Anzucht 2 aktiv; Anzuchtschale ohne Samen; Aussaat ab Mitte März, darum Frist 08.02.",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "climbing lattice trellis",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Rankhilfe und Spalier 0 aktiv; bei «garden trellis for climbing plants» füllte «for» 41 von 50 CJ-Treffern",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "tomato cage stakes",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Pflanzstab 0, Pflanzenstütze 1 aktiv; ohne «plant» und «seed», damit keine Samen durchs Tor kommen",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "balcony railing planter",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Balkonkasten 0, Blumenampel 0 aktiv; CJ-Log: «Railing Planter Box», «Hanging Bucket Planter … Balcony»",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "watering can spout",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Giesskanne 2 aktiv; «watering can» vom Oktober stammt aus der Zeit vor dem Relevanz-Tor",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "windmill wind spinner",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Windrad 0 aktiv; bei «garden wind spinner» (07.12.) füllte «garden» 29 von 49 CJ-Treffern",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "potato grow planter",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Pflanzsack 0 aktiv; Kartoffeln auf dem Balkon; ohne «bags» («bag» füllte im Mittel 58 % der CJ-Treffer)",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "insect hotel nesting",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Insektenhotel 0 aktiv; bei «insect hotel for bees» (07.12.) füllte «for» 41 von 50 CJ-Treffern",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "watering spikes globes",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-03-26",
+  "prio": 3,
+  "grund": "Bewässerungskugel 0 aktiv; Ferienbewässerung für Balkonkästen; drei seltene Wörter",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "mother carnation bouquet",
+  "kategorie": "Muttertag",
+  "frist": "2027-04-04",
+  "prio": 3,
+  "grund": "Nelke 0, Muttertag-Titel 4 aktiv; drei seltene Wörter; ohne «day» (zieht im Dezember «Valentine's Day»-Ware)",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "crochet tulip bouquet",
+  "kategorie": "Muttertag",
+  "frist": "2027-04-04",
+  "prio": 3,
+  "grund": "Häkelblume 0, Strickblumen-Strauss 1 aktiv; Trend Häkelblumen (Behauptung, nicht gemessen); leicht",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "silk peony bouquet",
+  "kategorie": "Muttertag",
+  "frist": "2027-04-04",
+  "prio": 3,
+  "grund": "Kunstblumen 2 aktiv (Katalog 21.12.); Pfingstrosen aus Seide; Paare ergeben Kunstblumen oder Seidentuch mit Pfingstrosen",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "mom letter bracelet",
+  "kategorie": "Muttertag",
+  "frist": "2027-04-04",
+  "prio": 3,
+  "grund": "Titel mit «Mama» 6 aktiv; «mama letter necklace» traf am 18.12. (2 angelegt), das Armband fehlt",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "mother pearl necklace",
+  "kategorie": "Muttertag",
+  "frist": "2027-04-04",
+  "prio": 3,
+  "grund": "Perlmutt 15, Perlenkette 18 aktiv; Paare ergeben Perlmutt- oder Perlenkette; klassisches Geschenk",
+  "ab": "2027-02-01"
+ },
+ {
+  "term": "family matching outfits",
+  "kategorie": "Familien-Look",
+  "frist": "",
+  "prio": 1,
+  "grund": "Familien-Look-Kollektionen 7 Warenkörbe; ohne Weihnachten 15 im Katalog",
+  "ab": "2027-02-01"
+ }
+]

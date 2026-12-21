@@ -1,0 +1,50 @@
+[
+ {
+  "term": "easter bunny figurine",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Titel mit «Oster» 10 aktiv, Osterdeko 0; seltene Wörter; Tor verlangt Hase/«bunny» im CJ-Namen",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "easter bunny carrot",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Deko Hase mit Karotte; alle drei Wortpaare sind Osterware (kein Fremdpaar wie bei «easter wreath door»)",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "easter bunny basket",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Osterkorb 0, Körbchen 3 aktiv; «easter basket woven» legte am 07.12. nur Ablagekorb und Handtasche an",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "easter egg chick",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Ostereier 0, Küken 2 aktiv (Katalog 21.12.); drei seltene Wörter, jedes Paar Osterdeko",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "pastel easter eggs",
+  "kategorie": "Ostern",
+  "frist": "2027-02-21",
+  "prio": 2,
+  "grund": "Ostereier 0 aktiv; Paar easter+egg trägt; «ornaments» füllte am 07.12. 22 von 50 CJ-Treffern (Weihnachten)",
+  "ab": "2027-01-15"
+ },
+ {
+  "term": "seedling tray greenhouse",
+  "kategorie": "Frühling Balkon",
+  "frist": "2027-02-08",
+  "prio": 2,
+  "grund": "Anzucht 2 aktiv; Anzuchtschale ohne Samen; Aussaat ab Mitte März, darum Frist 08.02.",
+  "ab": "2027-01-15"
+ }
+]

@@ -147,3 +147,89 @@ awk '/^# 2026-12-21 CJ-Queue 21\.12\./{p=1;next} /^# [0-9][0-9][0-9][0-9]-/{p=0}
 ```
 
 Heute: `100 search:`. Vergleich gegen die Prognose von 46 % und je Finder (Zuordnung siehe «Je Kategorie»). Liegt die Runde deutlich unter 46 %, taugt der Schätzer nicht als Filter für die nächste Runde. Liegt sie darüber, Begriffe künftig vorab mit dem Schätzer prüfen.
+
+## PRÜFER (21.12., unabhängig)
+
+Gemessen am 21.12. um ~17:50 UTC. Aus dem Bericht ist nichts ungeprüft übernommen. **Ergebnis: kein Regelverstoss, deshalb keine Zeile entfernt.** In der Queue bleiben 100 offene Begriffe. Es gibt aber Bedenken, fast alle zum Relevanz-Tor des Importers.
+
+### Zahlen
+
+| Prüfung | Ergebnis |
+|---|---|
+| `git diff automation/cj_search_queue.txt` | Ein einziger Block am Dateiende: +101 Zeilen (1 Kopfzeile, 100 `search:`). Geändert oder entfernt wurde keine Zeile. Die ersten 1'466 Zeilen sind byte-gleich mit HEAD (`cmp`). |
+| Form | Alle 100 Begriffe sind klein geschrieben, englisch und bestehen nur aus a–z, Ziffern und Leerzeichen. 60 haben 3 Wörter, 40 haben 2. Es gibt kein CR und kein Leerzeichen am Zeilenende. |
+| Abgleich mit `liste_2112.json` | Dieselben 100 Begriffe in derselben Reihenfolge wie `ordnen()`. 48 Kategorien, die grösste hat 9 Begriffe. Fristen: 4 / 3 / 14 / 4 / 5 / 6, dazu 64 ohne Frist. Kein `grund` ist länger als 120 Zeichen. |
+| Trockenlauf gegen den Stand von HEAD | 100 angenommen, 0 abgelehnt |
+| `--selbsttest` | SELBSTTEST OK (25 Prüfungen) |
+| `--zeile` | CJ-QUEUE: 100 offene Suchaufträge (949 erledigt) |
+
+### Sperrklassen
+
+Jeden Begriff habe ich einzeln gelesen. Zusätzlich liefen die Regeln des Repos über alle 100 Begriffe: `ist_heikel`, Rauchzubehör, Feuerzeug, Desinfektion, Heilschmuck, Kostüm, Schusswaffen-Zubehör, `ist_klinge`/`ist_handklinge`, essbar und Gefahrgut. Es gab einen einzigen Treffer: «dog treat pouch» löst essbar.en mit «dog treat» aus. Gemeint ist aber ein Beutel und kein Futter, und der Importer nimmt «bag» ausdrücklich aus.
+
+Kein Begriff nennt eine Sperrklasse. Das gilt für Lebensmittelkontakt, Silber mit Feingehalt, Drohnen, Schutzausrüstung mit Norm, Rauchzubehör, Kosmetik zum Auftragen, Heil- und Wirkversprechen, Kostüme, Marken, Klingen, Erotik und Akkus.
+
+### Dubletten
+
+- **Gegen alle 1'382 alten `search:`-Zeilen: 0 Dubletten.** Mitgeprüft sind auch `#ohne-treffer` älter als 120 Tage. Wortreihenfolge und Wortstämme wie heated/heating zählten dabei nicht als Unterschied.
+- **13 Begriffe sind Kurzformen älterer Begriffe.** Das ist erlaubt, denn die Wörter sind andere.
+  - Bei 6 lief die alte Form ohne Treffer: foil fringe curtain, initial letter necklace, ski gloves, snow brush scraper, letter bracelet, dash cam.
+  - Bei 7 ist die alte Form `#done`: heating blanket, heated seat, piggy bank, hoop earrings, cuban link, playing cards, cat litter.
+- **Innerhalb der Runde gibt es kein gleichbedeutendes Paar.** Drei Paare teilen aber 2 Stämme, und das Tor lässt dann bei beiden Begriffen dieselbe Ware durch:
+  - resin casting mold / resin coaster mold
+  - punk skull bracelet / punk skull ring
+  - valentine heart garland / valentine heart balloon
+
+### Katalog-Stichprobe (8 Begriffe)
+
+Abgefragt als Liste mit `status:active AND title:*…*` und Paging, nicht über productsCount.
+
+| Begriff | gesucht im Titel | aktiv |
+|---|---|---|
+| choker necklace | choker | 8 |
+| hoop earrings | creole, hoop | 19 (davon 2 Hula-Hoop) |
+| cuban link | cuban, panzerkette | 22 (darunter Hundehalsband, Hemd, Uhr) |
+| moon phase watch | mondphase, moon phase | 21 |
+| trash can | mülleimer, abfalleimer, treteimer, abfallbehälter, papierkorb | 20 |
+| hotel bathrobe | bademantel | 16 (darunter Kinder, Baby, Haustier) |
+| bomber jacket | bomber | 7 (darunter ein Spielzeug-Baukasten) |
+| laundry hamper | wäschekorb, wäschesammler | 19 |
+
+Alle 8 liegen unter 40. Der Bericht nannte für choker 36 und für bomber 15 Produkte. Im Titel stehen choker nur 8-mal und bomber 7-mal, die Freitextsuche «choker» ergibt 29. Am Urteil ändert das nichts.
+
+### Bedenken (keine Regelverstösse)
+
+Für diese Bedenken habe ich die echte Funktion `relevanzUrteil` unverändert aus `automation/cj_sku_import.mjs` kopiert (Z. 157–201). Getestet wurde sie an 11'410 echten CJ-Namen, nämlich an allen «irrelevant:»-Zeilen der Runner-Logs. Selbst aus den Logs nachgezählt sind es 11'411. An mindestens einem dieser Namen schlagen 79 der 100 Begriffe an.
+
+1. **polish display rack**
+   - 13 Namen kommen durch, darunter kein einziger Nagellack-Ständer. Dem Tor genügen schon «display» und «rack».
+   - Durch kommen Ladenregale, ein 180 cm hohes Wandregal und eine Kuchen-Etagere («Dessert Display Stand – Metal Cake Rack»). Über das Tor gelangt so Ware mit Lebensmittelkontakt herein.
+   - Das ist derselbe Fall wie der Streichgrund «Fremdware im Tor» des Finders.
+2. **sofa tray**
+   - Der Möbelfilter des Importers (`cj_sku_import.mjs` Z. 470, `\bsofa\b|couch|\btisch\b`) überspringt deutsche Titel wie «Sofa-Armlehnen-Tablett» oder «Couch-Tablett».
+   - Der Begriff endet deshalb wohl ohne Treffer und ist danach 120 Tage gesperrt.
+   - Von den 2 echten Namen, die durchkommen, hat einer eine «Snack Plate», also Lebensmittelkontakt.
+3. **Valentinsbegriffe**
+   - Für «valentine day bouquet» reichen «valentine» und «day». So kommen 35 Namen durch, meist Hoodies, Girlanden und Kerzen. Bei «valentine heart garland» sind es 30, bei «valentine heart balloon» 27.
+   - Im Importer fand ich kein Tor gegen Erotik oder Kostüme beim Anlegen (grep nach lingerie/sexy/erotik/cosplay/costume: 0). Diese Ware wird nur über Tags aus den Kanälen gehalten (`publish_guard`).
+4. **plush headband earmuffs**
+   - Durch kommt «Plush Bunny Ears Hair Hoop … Party». Das ist nahe an Verkleidung.
+5. **Fremdware**
+   - height increasing insoles: 7 Namen kommen durch, 6 Schuhe oder Stiefel und 1 Haarklammer, aber keine Einlegesohle.
+   - heated seat: durch kommt ein Smart-WC.
+   - cat litter: durch kommen ein Geruchsspray und ein 99 cm grosses Katzenklo-Möbel.
+6. **Nahe an einer Sperrklasse.** Hier muss das nachgelagerte Tor halten.
+   - dog treat pouch: Über «dog treat» kommen Hundesnacks durch. Die essbar-Regel muss sie stoppen.
+   - resin casting mold und resin coaster mold: Durch kommt «Food Grade Silicone … Mold … Resin Casting Kit».
+   - dual nail forms und polish display rack: Der Importer hat kein Kosmetik-Tor.
+   - Schmuck: Gemessen kommen «S925 … Hoop Earrings» (2), «Sterling … Choker Necklace» und «925 … 26-letter … Necklace» durch. Hier muss `silber_tor` halten (Importer Z. 21 und 444).
+7. **hoop earrings**
+   - Es gibt schon 6 Hoop-Varianten mit `#done`, der Begriff bringt wohl wenig Neues.
+
+**Beifang:** Ein aktiver Produkttitel ist abgeschnitten: «Creolen, Choker-Stil, oval und r» (gid://shopify/Product/16769354137991).
+
+### Urteil
+
+In den 100 neuen Zeilen steht kein klarer Regelverstoss, deshalb ist nichts entfernt. Danach habe ich nochmals gemessen: Der diff hängt weiterhin nur am Ende an (+101/−0), und `--zeile` meldet 100 offene Begriffe. Die Prüfskripte und Ergebnisse liegen in `/tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/cjqueue/pruefer/`. Nichts ist committet.
+
+Kopie der zurückgestellten Liste im Repo (21.12. ~18:05 UTC, Hauptsitzung): `dropship/cj-queue-2112/spaeter_2112.json`, aufgeteilt in `spaeter_ab_2027-01-15.json` (6) und `spaeter_ab_2027-02-01.json` (14); Einreihen per Erinnerung am 15.01. und 01.02. mit `python3 automation/queue_auffuellen.py <datei> --schreiben`.

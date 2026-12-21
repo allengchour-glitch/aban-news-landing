@@ -1464,3 +1464,104 @@
 #ohne-treffer 2026-12-20 search:his and hers necklace set
 #done search:matching couple ring set stainless steel
 #ohne-treffer 2026-12-20 search:anniversary gift jewelry set couple
+# 2026-12-21 CJ-Queue 21.12. (4 Finder: Saison, Nachfrage, Lücken, Trends; Bericht dropship/CJ-QUEUE-2112.md): 100 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
+search:rainbow pennant bunting
+search:honeycomb tissue lanterns
+search:foil fringe curtain
+search:rainbow tassel garland
+search:ski bib pants
+search:ski jumpsuit
+search:snow hiking gaiters
+search:valentine day bouquet
+search:valentine heart garland
+search:valentine heart balloon
+search:valentine rose bear
+search:eternal preserved rose
+search:crochet rose bouquet
+search:artificial rose petals
+search:initial letter necklace
+search:cufflinks tie bar
+search:heating blanket
+search:laundry hamper
+search:heated seat
+search:ski gloves
+search:yoga jumpsuit
+search:piggy bank
+search:weight lifting grips
+search:kettlebell handle
+search:friendship bracelets
+search:fingerless wrist warmers
+search:snow brush scraper
+search:garden bird feeder
+search:dog snow boots
+search:trapper earflap hat
+search:cat radiator perch
+search:thermal shoe insoles
+search:knitted cat beanie
+search:knitted leg warmers
+search:plush headband earmuffs
+search:sauna hat
+search:cat window hammock
+search:cat wall shelf
+search:litter mat
+search:dog bathrobe towel
+search:shower tablet holder
+search:bathtub spa pillow
+search:faraday signal pouch
+search:stove gap cover
+search:resin casting mold
+search:resin coaster mold
+search:polish display rack
+search:dual nail forms
+search:nail arm rest
+search:nail dust collector
+search:punk skull bracelet
+search:punk skull ring
+search:locket necklace
+search:moon phase watch
+search:kids quartz watch
+search:softshell hiking pants
+search:bootcut jeans
+search:height increasing insoles
+search:projector screen stand
+search:action camera mount
+search:curtain tiebacks
+search:paw cleaner
+search:letter bracelet
+search:letter ring
+search:puzzle roll
+search:scrapbook journal kit
+search:chess board game
+search:door tassel
+search:hotel bathrobe
+search:sneaker laundry bag
+search:jellyfish smoke humidifier
+search:controller headset stand
+search:hoop earrings
+search:clip earrings
+search:cuban link
+search:towel rack
+search:trash can
+search:dash cam
+search:bomber jacket
+search:choker necklace
+search:playing cards
+search:cat litter
+search:scratch art
+search:miniature house kit
+search:needle felting kit
+search:yarn holder
+search:brain teaser puzzle
+search:vinyl record holder
+search:magazine holder
+search:sofa tray
+search:spa headband
+search:hair towel wrap
+search:dog seat hammock
+search:cat playpen tent
+search:dog treat pouch
+search:digital organizer
+search:dryer balls
+search:travel towel
+search:underseat backpack
+search:rugby shirt
