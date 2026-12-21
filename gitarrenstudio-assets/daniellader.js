@@ -6,7 +6,11 @@ window.DanielLader=(()=>{
   const paket=({nr,perc,reise,pro,slug})=>reise||pro||slug||!(nr>=0)?null:perc?(nr<26?'p'+(Math.floor(nr/6)+1):null):
     nr<40?'g'+(Math.floor(nr/6)+1):null;
   function wahl(info){
-    const name=paket(info);
+    if(!info.reise)holen({name:'z',fertig:info.fertig});
+    return holen({...info,name:paket(info)});
+  }
+  function holen(info){
+    const name=info.name;
     if(!name)return Promise.resolve(false);
     if(geladen.has(name))return geladen.get(name);
     const task=new Promise(resolve=>{

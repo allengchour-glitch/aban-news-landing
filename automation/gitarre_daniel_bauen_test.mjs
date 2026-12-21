@@ -2,24 +2,28 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
-import { auftraege, sprechtext, lippen, paketText, sauber } from './gitarre_daniel_bauen.mjs';
+import { auftraege, sprechtext, lippen, paketText, sauber, notenTipps, ZUSATZ } from './gitarre_daniel_bauen.mjs';
 let ok = 0, rot = 0;
 const pruefe = (n, w) => { if (w) ok++; else { rot++; console.log('ROT ' + n); } };
 const req = createRequire(import.meta.url), W = globalThis.window = {};
 for (const f of ['kurs', 'tipps', 'solo', 'percussion']) req('../gitarrenstudio-assets/' + f + '.js');
-const L = auftraege(W.KURS, W.TIPPS, W.SOLOSTIMME, W.PERCUSSION), von = id => L.find(a => a.id === id);
+const N = notenTipps(), L = auftraege(W.KURS, W.TIPPS, W.SOLOSTIMME, W.PERCUSSION, N), von = id => L.find(a => a.id === id);
 
-pruefe('118 Aufnahmen, Kennungen eindeutig', L.length === 118 && new Set(L.map(a => a.id)).size === 118);
+pruefe('140 Aufnahmen, Kennungen eindeutig', L.length === 140 && new Set(L.map(a => a.id)).size === 140);
 pruefe('Kennungen: 0–35, 46–67, 73–80, 81–132', [...Array(36).keys(), ...Array.from({length: 22}, (_, i) => 46 + i),
   ...Array.from({length: 8}, (_, i) => 73 + i), ...Array.from({length: 52}, (_, i) => 81 + i)].every(id => von(id)) );
 pruefe('Gitarre: Erklärung der Lektion', von(5).text === sprechtext(W.KURS[5].speech));
 pruefe('Gitarre: gesprochener Tipp ab Lektion 15', von(46).text === sprechtext(W.TIPPS[0].text) && von(67).text === sprechtext(W.TIPPS[21].text));
 pruefe('Solo: Erklärung und Tipp', von(73).text === sprechtext(W.SOLOSTIMME[0].text) && von(80).text === sprechtext(W.SOLOSTIMME[7].text));
 pruefe('Percussion: Erklärung und Tipp', von(81).text === sprechtext(W.PERCUSSION[0].speech) && von(132).text === sprechtext(W.PERCUSSION[25].tip));
-pruefe('Snap, Snare und Drumming bleiben draussen', W.PERCUSSION.some(l => l.slug) && L.every(a => a.id < 133));
+pruefe('Drumming bleibt draussen (spricht Daniel schon)', L.every(a => a.id < 141));
+pruefe('Snap und Snare: Ansage 133–136, Tipp 137–140', von(133).text === sprechtext(W.PERCUSSION[26].speech) && von(140).text === sprechtext(W.PERCUSSION[29].tip) && von(133).paket === 'z');
+pruefe('Noten-Tipps 68–72 aus noten.js', N.length === 5 && von(68).text === sprechtext(N[0]) && von(72).text === sprechtext(N[4]) && /kleine Acht/.test(von(71).text));
+pruefe('Lob 36–40 gleich den Ratschlägen auf der Seite', ZUSATZ.slice(1, 5).every(([id, t]) => fs.readFileSync(new URL('../gitarrenstudio-assets/studio.js', import.meta.url), 'utf8').includes("'" + t + "'")) && von(36).paket === 'z');
+pruefe('Toncheck 42–45 im Paket z, 41 nicht (unbenutzt)', [42, 43, 44, 45].every(id => von(id)?.paket === 'z') && !von(41));
 pruefe('je Lektion ein Paket, Erklärung und Tipp im selben', von(14).paket === 'g3' && von(46).paket === 'g3' && von(35).paket === 'g6' &&
   von(73).paket === 'g7' && von(77).paket === 'g7' && von(81).paket === 'p1' && von(107).paket === 'p1' && von(106).paket === 'p5' && von(132).paket === 'p5');
-pruefe('zwölf Pakete', new Set(L.map(a => a.paket)).size === 12);
+pruefe('dreizehn Pakete', new Set(L.map(a => a.paket)).size === 13);
 pruefe('unter dem Deckel 16000', L.reduce((n, a) => n + a.text.length, 0) < 16000);
 pruefe('keine Ziffern, keine Klammern im Sprechtext', L.every(a => !/[\d\[\]<>«»]/.test(a.text)));
 
@@ -45,7 +49,7 @@ pruefe('Lader: Gitarre', W.KURS.every((l, nr) => P({nr}) === von(l.solo ? 73 + n
 pruefe('Lader: Percussion', W.PERCUSSION.every((l, nr) => l.slug ? P({nr, perc: true, slug: l.slug}) === null : P({nr, perc: true}) === von(81 + nr).paket));
 pruefe('Lader: Reise und Profi ohne Paket', P({nr: 3, reise: true}) === null && P({nr: 3, pro: true}) === null && P({nr: 40}) === null && P({nr: 26, perc: true}) === null);
 const ut = fs.readFileSync(new URL('../gitarrenstudio-assets/unterricht.js', import.meta.url), 'utf8');
-pruefe('Unterricht nimmt Daniel nur ausserhalb von Reise und Profi', ut.includes('(!aufReise()&&!profi()&&window.Danielkurs?.[id])'));
+pruefe('Unterricht nimmt Daniel nur ausserhalb der Reise', ut.includes('(!aufReise()&&window.Danielkurs?.[id])'));
 const html = fs.readFileSync(new URL('../gitarrenstudio.html', import.meta.url), 'utf8');
 pruefe('Seite lädt den Lader vor dem Unterricht', html.indexOf('daniellader.js') > 0 && html.indexOf('daniellader.js') < html.indexOf('unterricht.js'));
 const vorhanden = [...new Set(L.map(a => a.paket))].filter(p => fs.existsSync(new URL(`../gitarrenstudio-assets/daniel-${p}.js`, import.meta.url)));
@@ -56,6 +60,6 @@ for (const p of vorhanden) {
   pruefe(`Paket ${p} vollständig`, soll.every(a => { const c = b.window.Danielkurs[a.id]; if (!c) return false;
     const sek = Buffer.from(c.audio, 'base64').length * 8 / 64000; return sek > 3 && sek < 25 && Math.abs(Buffer.from(c.lip, 'base64').length / 200 - sek) < .4; }));
 }
-pruefe('Pakete: keines oder alle zwölf', vorhanden.length === 0 || vorhanden.length === 12);
+pruefe('Pakete: alle zwölf Lektionspakete da, z nach dem Aufnahmelauf', vorhanden.filter(p => p !== 'z').length === 12);
 console.log(`${ok} bestanden, ${rot} rot`);
 process.exit(rot ? 1 : 0);
