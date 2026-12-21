@@ -566,6 +566,16 @@
    "termin_utc": "2026-12-27T20:15:00Z",
    "versuche": 1
   },
+  "karussell-20261228T2015": {
+   "basis_utc": "2026-12-28T20:15:00Z",
+   "format": "karussell",
+   "letzter_versuch": "2026-12-21T21:46:20Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-21T21:46:20Z",
+   "status": "reserviert",
+   "termin_utc": "2026-12-28T20:15:00Z",
+   "versuche": 1
+  },
   "pin-20261019T1240": {
    "basis_utc": "2026-10-19T12:40:00Z",
    "format": "pin",
@@ -1913,6 +1923,14 @@
    "status": "geplant",
    "termin_utc": "2026-12-28T18:40:00Z",
    "versuche": 1
+  },
+  "pin-20261228T2050": {
+   "basis_utc": "2026-12-28T20:50:00Z",
+   "format": "pin",
+   "mc_ids": [],
+   "status": "offen",
+   "termin_utc": "2026-12-28T20:50:00Z",
+   "versuche": 0
   },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
@@ -4635,6 +4653,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T20:12:38Z",
+ "stand": "2026-12-21T21:46:20Z",
  "version": 1
 }
