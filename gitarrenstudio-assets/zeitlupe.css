@@ -87,3 +87,21 @@
  #fingerWahl small{font-size:10px}
  #fingerWahl b{width:17px}
 }
+/* Einzelne Schwingungen der angeschlagenen Saite */
+#saitenLupe{background:#102421;color:#b1e7dd;border:1px solid #31514b;border-radius:13px;padding:6px 9px;margin-top:10px}
+.saitenKopf,.wellenEnden{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#saitenLupe button{background:#23413b;min-height:39px;padding:0 11px;gap:6px;font-size:13px;color:#a6f4df}
+#saitenLupe button[aria-expanded=true]{background:#91efda;color:#0c2823}
+#saitenLupe #wellenZu{width:38px;flex:none;padding:0}
+#wellenTon{font-size:13px;font-weight:650;white-space:nowrap}
+#wellenBild{margin:6px 0 0;width:100%;height:54px;display:block;color:#8bf7d7}
+#wellenRegler{display:block;width:100%;margin:0;height:31px;accent-color:#83efd7;cursor:ew-resize}
+.wellenEnden{font-size:12px;font-variant-numeric:tabular-nums;color:#c8f6ed}
+#wellensicht p{font-size:11px;color:#b0c4bd;margin:0 0 2px;text-align:center}
+@media(max-width:400px){
+ #saitenLupe{padding:5px 6px}
+ #saitenLupe button,#wellenTon{font-size:12px}
+ #saitenLupe button{padding:0 7px}
+ .saitenKopf,.wellenEnden{gap:4px}
+ .wellenEnden{font-size:11px}
+}

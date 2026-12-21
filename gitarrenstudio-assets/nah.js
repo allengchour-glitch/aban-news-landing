@@ -14,7 +14,9 @@ uniform float width,aspect,shadowScale;
 uniform int mode,part;
 uniform vec4 snap;
 uniform mat4 pose;
-uniform vec4 saiten[6]; // Länge, Auslenkung, Bewegungsbreite, Licht
+uniform vec4 saiten[6]; // Länge, Grundschwingung, Bewegungsbreite, Licht
+uniform vec4 obersaite[6]; // Schwingungen 2 bis 4, Neigung der Schwingungsebene
+uniform vec4 anschlag[6]; // Kontaktpunkt, Reflex, Daumendruck, Breite
 out float glanz;
 out vec3 world,nrm,shadowPos;
 out vec4 attr,hautUV;
@@ -32,15 +34,23 @@ void main() {
       world+=snap.xyz*min(x/15.,(64.8-x)/49.8);
       localNormal.x-=dot(snap.xyz,normal)*slope;
     }
-    if(s.x>0.){
-      // Die Schwingung endet am gegriffenen Bund. Ihre Breite ersetzt
-      // unauflösbar schnelle Einzelphasen zwischen zwei Kamerabildern.
-      float u=clamp(x/s.x,0.,1.);
-      float grund=sin(3.14159265*u);
-      float welle=grund*(1.+.33*cos(3.14159265*u));
-      world.y+=welle*(s.y+s.z*normal.y);
-      localNormal.x-=3.14159265/s.x*cos(3.14159265*u)*s.y*normal.y;
-      glanz=s.w*(1.-smoothstep(s.x+1.,s.x+3.,x));
+    if(s.x>0. && x>0. && x<s.x){
+      vec4 h=obersaite[index],a=anschlag[index];
+      float phase=3.14159265*x/s.x;
+      // Der Steg und der gegriffene Bund sind Knoten aller vier Moden.
+      vec4 k=vec4(1.,2.,3.,4.);
+      vec4 amp=vec4(s.y,h.xyz);
+      vec4 b=sin(k*phase);
+      float weg=dot(amp,b);
+      float steigung=dot(amp*k,cos(k*phase))*3.14159265/s.x;
+      float kontakt=min(x/a.x,(s.x-x)/(s.x-a.x));
+      float breite=s.z*b.x;
+      world.y+=weg+breite*normal.y;
+      world.z+=weg*h.w+a.z*kontakt+breite*.36*normal.z;
+      localNormal.x-=steigung*(normal.y+h.w*normal.z);
+      localNormal.x-=normal.z*a.z*(x<a.x?1./a.x:-1./(s.x-a.x));
+      float fokus=1.-smoothstep(.4,a.w,abs(x-a.x));
+      glanz=s.w*min(1.,.55+.45*b.x+a.y*fokus);
     }
   }
   vec3 p=(pose*vec4(world,1.)).xyz-centre;
@@ -1020,25 +1030,51 @@ function besaiten(p,n,f,c){
   }
   return [index.subarray(0,m),attr,pts,nn];
 }
-// Zeit seit dem hörbaren Anschlag in Sekunden. Die erste Auslenkung
-// beginnt erst nach Kontakt. Die Bewegung der gedämpften Saite
-// beim Snap folgt weiterhin ausschliesslich der berechneten Fingerbahn.
-function aktualisiereSaiten(out,klang,reduce){
-  out.fill(0);
+// Zupfstellen in Zentimetern ab Steg, an der jeweiligen Kontaktpose
+// gemessen. Beim Abschlag ist das die Daumenkuppe, beim Solo Zeige/Mittel.
+const daumen=[0,13.22279,13.42060,13.58978,13.72950,13.83903,13.91778];
+const midi=[0,64,59,55,50,45,40];
+const frequenz=(nr,bund)=>440*2**((midi[nr]+bund-69)/12);
+function aktualisiereSaiten(out,klang,reduce,ober,impuls,belichtung=.00365){
+  out.fill(0);ober?.fill(0);impuls?.fill(0);
   if(!klang)return;
-  for(const {nr,bund,alter:t,stumm} of klang){
-    if(t<0||t>=(stumm?.12:.6))continue;
-    const j=(nr-1)*4;
-    const env=Math.exp(-t*(stumm?30:6.5))*(1-Math.min(1,t/(stumm?.12:.6))**3);
-    out[j]=cfg.span*2**(-bund/12);
-    out[j+3]=env;
+  for(const {nr,bund,alter:t,stumm,slap,solo,kraft=1} of klang){
+    const ende=stumm?.12:.6;
+    if(t<0||t>=ende)continue;
+    const j=(nr-1)*4,L=cfg.span*2**(-bund/12);
+    const x=solo?(nr===1?11.93563:14.12144):daumen[nr];
+    const env=Math.exp(-t*(stumm?30:6.9-.37*nr))*(1-(t/ende)**3);
+    out[j]=L;out[j+3]=Math.min(1,env*kraft);
+    if(impuls){
+      impuls[j]=x;
+      impuls[j+1]=reduce?0:Math.exp(-t*21);
+      impuls[j+3]=3.4+Math.min(10,t*125);
+      // Ein Slap drückt den Draht kurz zur Decke. Beim Snap übernimmt
+      // Rechts.snap den gesamten Zug und die gedämpfte Rückkehr.
+      if(slap&&!reduce)impuls[j+2]=-.121*Math.sin(Math.min(1,t/.031)*Math.PI)*Math.exp(-t*32);
+    }
     if(reduce||stumm)continue;
-    // Gemittelte Auslenkung während einer kurzen Belichtung. Je schneller
-    // die Saite, desto mehr sieht man die Hüllkurve statt der Phase.
-    const hz=[0,329.628,246.942,195.998,146.832,110,82.407][nr]*2**(bund/12);
-    const amplitude=(.069+.015*nr)*env*Math.min(1,t/.011);
-    out[j+1]=amplitude*Math.cos(2*Math.PI*hz*t)*Math.exp(-.000061*hz*hz);
-    out[j+2]=amplitude*.76;
+    const hz=frequenz(nr,bund),winkel=2*Math.PI*hz*t;
+    const punkt=Math.PI*x/L, norm=Math.sin(punkt);
+    const a=(solo?1:-1)*(.080+.013*nr)*kraft*env;
+    // Eine kurze Belichtung mittelt die Phasen, die das Display nicht
+    // auflösen kann. In der Saitenlupe ist jede Einzelphase sichtbar.
+    const sigma=2*Math.PI*hz*belichtung;
+    const sichtbar=Math.exp(-.5*sigma*sigma);
+    for(let k=1;k<=4;k++){
+      const anteil=Math.sin(k*punkt)/(k*k*norm);
+      const wert=a*anteil*Math.sin(k*winkel)*Math.exp(-(k*k-1)*t*2.7)*sichtbar**(k*k);
+      if(k===1)out[j+1]=wert;
+      else if(ober)ober[j+k-2]=wert;
+    }
+    if(ober)ober[j+3]=solo?-.32:.24;
+    out[j+2]=Math.abs(a)*Math.sqrt(.5*(1-sichtbar*sichtbar))*Math.min(1,t/.005);
+    // Die erste Bewegung folgt dem Finger aus der Ruhelage. Ohne diesen
+    // kurzen Impuls wäre bei hohen Tönen nur ein breiter Streifen sichtbar.
+    if(belichtung){
+      const u=t/.014;
+      out[j+1]+=a*.57*(1-sichtbar)*u*Math.exp(1-u);
+    }
   }
 }
 function create(canvas){
@@ -1063,7 +1099,7 @@ function create(canvas){
    }
    const bg=program(backgroundV,backgroundF),main=program(vertex,surface);
    const depth=program(vertex,'#version 300 es\nprecision highp float;void main(){}');
-   const loc=p=>Object.fromEntries(['saiten[0]','centre','axisX','axisY','width','aspect','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick'].map(k=>[k,gl.getUniformLocation(p,k)]));
+   const loc=p=>Object.fromEntries(['saiten[0]','obersaite[0]','anschlag[0]','centre','axisX','axisY','width','aspect','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick'].map(k=>[k,gl.getUniformLocation(p,k)]));
    const mainU=loc(main),shadowU=loc(depth);
    function upload(target,array,dynamic){
      const b=gl.createBuffer();
@@ -1136,7 +1172,7 @@ function create(canvas){
      if(left){f.reverse();arms.reverse();low.reverse()}
      return [model(f,a,null,null,low,hautDaten),model(new Uint16Array(arms),new Float32Array(tint))];
    });
-   const schwingung=new Float32Array(24);
+   const schwingung=new Float32Array(24),ober=new Float32Array(24),anregung=new Float32Array(24);
    let size=1024;
    const tex=gl.createTexture(),fb=gl.createFramebuffer();
    trash.push(()=>{gl.deleteFramebuffer(fb);gl.deleteTexture(tex)});
@@ -1182,7 +1218,8 @@ function create(canvas){
        actor=animate(options,rightXYZ,leftXYZ);
      }
      const left=view==='links',xyz=left?leftXYZ:rightXYZ;
-     aktualisiereSaiten(schwingung,options.klang,options.reduce);
+     aktualisiereSaiten(schwingung,options.klang,options.reduce,ober,anregung,
+       options.detail?.welle ? 0 : options.detail?.viertel ? .00105 : .00365);
      const snap=options.snap;
      const sx=snap&&Number.isFinite(snap.x)?snap.x:cfg.snapX;
      const sy=snap&&Number.isFinite(snap.y)?snap.y:2.75-sx/cfg.span;
@@ -1284,6 +1321,8 @@ function create(canvas){
        const u=shadow?shadowU:mainU;
        gl.uniform1i(u.mode,(full?2:0)+(shadow?1:0));
        gl.uniform4fv(u['saiten[0]'],schwingung);
+       gl.uniform4fv(u['obersaite[0]'],ober);
+       gl.uniform4fv(u['anschlag[0]'],anregung);
        gl.uniform4f(u.snap,sx-cfg.snapX,sy-(2.75-cfg.snapX/cfg.span),dz,glow);
        gl.uniform3fv(u.centre,centre);
        gl.uniform3fv(u.axisX,X);gl.uniform3fv(u.axisY,Y);
@@ -1348,7 +1387,19 @@ function create(canvas){
    dispose(){if(dead)return;dead=true;last=null;canvas.removeEventListener('webglcontextlost',lose);canvas.removeEventListener('webglcontextrestored',restore);release();render=null;}
  };
 }
-w.Nah=Object.freeze({create});
+// Die Lupe zeigt dieselben Moden wie das Drahtnetz, in Zeitlupe und
+// mit vergrössertem Ausschlag. Die Knoten bleiben an beiden Enden fest.
+function wellenform(nr,bund,alter,solo){
+  const a=new Float32Array(24),b=new Float32Array(24),p=new Float32Array(24);
+  aktualisiereSaiten(a,[{nr,bund,alter,solo}],false,b,p,0);
+  const j=(nr-1)*4;
+  return {ort:p[j]/a[j],wert(u){
+    if(u<=0||u>=1)return 0;
+    const x=Math.PI*u;
+    return a[j+1]*Math.sin(x)+b[j]*Math.sin(2*x)+b[j+1]*Math.sin(3*x)+b[j+2]*Math.sin(4*x);
+  }};
+}
+w.Nah=Object.freeze({create,frequenz,wellenform});
 })(window);
 
 /* MIT License

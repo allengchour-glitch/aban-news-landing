@@ -18,7 +18,7 @@
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=1">
-<link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=3">
+<link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
 <link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
 </head>
 <body>
@@ -180,6 +180,25 @@
   <button id="detailHit" aria-label="Kontakt zeigen und anhören"><svg><use href="#target"/></svg>Kontakt</button>
   <button id="loesen">Lösen</button>
 </div>
+<section id="saitenLupe" aria-label="Schwingung der Saite" hidden>
+  <div class="saitenKopf">
+    <button type="button" id="wellenStart" aria-controls="wellensicht" aria-expanded="false"><svg><use href="#wave"/></svg><span>Saitenlupe</span></button>
+    <span id="wellenTon"></span>
+    <button type="button" id="wellenZu" aria-label="Saitenlupe schliessen" hidden><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="wellensicht" hidden>
+    <svg id="wellenBild" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M6 28H314" stroke-dasharray="3 5" stroke="#64877f"/>
+      <path id="wellenOrt" stroke="#ffc781" stroke-dasharray="2 3"/>
+      <path id="wellenDraht" d="M6 28H314" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M6 19V37M314 19V37" stroke="#d1dcd8" stroke-width="3" stroke-linecap="round"/>
+      <circle id="wellenPunkt" r="4.5" fill="#ffc781" stroke="#142922"/>
+    </svg>
+    <div class="wellenEnden"><span>Steg</span><span id="wellenZeit"></span><span id="wellenBund"></span></div>
+    <input type="range" id="wellenRegler" min="0" max="1000" step="1" value="0" aria-label="Saite nach dem Anschlag in Zeitlupe">
+    <p>Modell · Auslenkung vergrössert · Ton in Originalhöhe</p>
+  </div>
+</section>
 <div id="tapVergleich" hidden>
   <button id="tapFolge" aria-pressed="false" aria-label="Betont, leise, leise vormachen">
     <svg><use href="#play"/></svg><span>Mitspielen</span>
@@ -389,7 +408,7 @@
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
 <script src="gitarrenstudio-assets/begleitung.js?v=2"></script>
-<script src="gitarrenstudio-assets/audio.js?v=14"></script>
+<script src="gitarrenstudio-assets/audio.js?v=15"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=4"></script>
@@ -398,8 +417,8 @@
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
 <script src="gitarrenstudio-assets/unterricht.js?v=13"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=15"></script>
-<script src="gitarrenstudio-assets/zeitlupe.js?v=6"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=16"></script>
+<script src="gitarrenstudio-assets/zeitlupe.js?v=7"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=6"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=2"></script>
@@ -411,7 +430,7 @@
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/grifftrainer.js?v=2"></script>
 <script src="gitarrenstudio-assets/livebegleiter.js?v=2"></script>
-<script src="gitarrenstudio-assets/studio.js?v=25"></script>
+<script src="gitarrenstudio-assets/studio.js?v=26"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
@@ -421,7 +440,7 @@
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/links.js?v=7" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=8" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=11" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=12" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=1" defer></script>
 </body>
 </html>

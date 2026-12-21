@@ -95,26 +95,38 @@ window.Handbild=(()=>{
   }
   // Vom aktuellen Zeitpunkt aus rückwärts lesen. Dadurch bleibt das
   // Ausschwingen auch beim Zurückspulen und bei einem Kamerawechsel gleich.
-  function saiten(items,hit){
+  function saiten(items,hit,detail){
+    if(!hit.index)return null;
+    const jetzt=hit.since+items[hit.index-1].t,noten=[];
+    let ab=null;
     for(let j=hit.index-1;j>=0;j--){
-      const {c,t}=items[j];
-      const seit=hit.since+items[hit.index-1].t-t;
+      const {c,t,kraft}=items[j],seit=Math.max(0,jetzt-t);
       if(seit>.66||c==='K')break;
-      if(c==='S'||c==='X')return [{nr:6,bund:0,alter:seit,stumm:true}];
-      if(c[0]==='p'||c[0]==='h')return [{nr:c[0]==='p'?1:2,bund:Number(c[1]),alter:seit}];
-      if(!chord(c))continue;
-      const tab=Sound.tab?.[c]?.trimEnd();
-      if(!tab)break;
-      const griffe=[];
-      for(let i=tab.length;i>0;i--){
-        const alter=seit-(tab.length-i)*.015;
-        if(alter>=-1e-7)griffe.push({nr:i,bund:Number(tab[i-1]),alter:Math.max(0,alter)});
+      if(c==='S'||c==='X'){
+        if(!ab)noten.push({nr:6,bund:0,alter:seit,stumm:true,slap:c==='S'});
+        break;
       }
-      return griffe;
+      const solo=c[0]==='p'||c[0]==='h';
+      if(!solo&&!chord(c))continue;
+      const tab=solo?null:Sound.tab?.[c]?.trimEnd();
+      const start=solo?(c[0]==='p'?1:2):tab?.length;
+      if(!start)break;
+      // Auf einer anderen Saite klingt der letzte Ton wie in Sound.play
+      // 64 ms nach. Auf derselben Saite ersetzt der Anschlag die Schwingung.
+      if(ab&&(!solo||!ab.solo||ab.nr===start||ab.seit>=.064))break;
+      const pegel=ab?Math.max(0,1-ab.seit/.064):1;
+      for(let nr=start;nr>=(solo?start:1);nr--){
+        if(detail?.einzeln&&detail.einzeln!==nr)continue;
+        const alter=detail?.tonZeit??(seit-(start-nr)*.015);
+        if(alter>=-1e-7)noten.push({nr,bund:Number(solo?c[1]:tab[nr-1]),alter:Math.max(0,alter),
+          solo,kraft:(kraft||1)*pegel});
+      }
+      if(!solo||ab||seit>=.064)break;
+      ab={seit,solo,nr:start};
     }
-    return null;
+    return noten.length?noten:null;
   }
-  function data(pattern,dt,reps){
+  function data(pattern,dt,reps,steps){
     const items=[];
     const len=pattern.length;
     // Bei reinen Korpusgrooves mit Kick alle Saiten locker dämpfen.
@@ -129,7 +141,8 @@ window.Handbild=(()=>{
         if(note||chord(c))arm=note?.pose||c;
         else if(c==='S'||c==='X')arm='M';
         // Den Griff auch beim letzten Tap vor dem Wechsel noch halten.
-        items.push({t:dt*(r*len+i),c:note?.pose||c,arm,blick});
+        const kraft=steps?Sound.gewicht?.(c,r*len+i,steps):1;
+        items.push({t:dt*(r*len+i),c:note?.pose||c,arm,blick,kraft});
       }
     }
     return items;
@@ -267,6 +280,7 @@ window.Handbild=(()=>{
     if(!p)return;
     const now=(speech||line)?(line?.now||Sound.audible)():0;
     const elapsed=now-((speech||line)?.start??0);
+    if(line?.bis!=null&&elapsed>=line.bis){stop();return}
     let t=detail?detail.offset:line?elapsed:0;
     if(p.loop&&t>=p.period)t%=p.period;
     // Beim ersten Durchgang gibt es noch keinen Schlag aus der letzten Runde.
@@ -386,7 +400,7 @@ window.Handbild=(()=>{
         motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
-        klang:!talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit):null,
+        klang:!talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit,detail):null,
         ziel,vorgriff,anweisung,playing:!!line,detail:speech?null:detail,
         impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
         since:vormachen?zeigen.since:hit.since});
@@ -395,7 +409,25 @@ window.Handbild=(()=>{
     else if(!detail&&!reduce.matches&&sichtbar&&document.visibilityState==='visible'&&!Sound.paused())
       idle=setTimeout(()=>{idle=0;raf=requestAnimationFrame(paint)},50);
   }
+  // Nur nach einem natürlichen Ende ausschwingen lassen. Ein manueller
+  // Stopp und ein Lektionswechsel müssen auch die Restbewegung abbrechen.
+  function ausklingen(){
+    const ende=line?.items.at(-1);
+    if(!ende||line.loop||view==='bild'||reduce.matches||!/^([ph]|[EAD])/.test(ende.c)){stop();return}
+    line.bis=ende.t+.66;
+    paint();
+  }
+  function einzelanschlag(k,start,bpm){
+    if(detail||speech||view==='bild'||reduce.matches||!scene)return;
+    const items=data(k,1,1);
+    if(!items.length)return;
+    const alt=line?.einzel&&line.items.at(-1);
+    if(alt&&start>=line.start&&start-line.start<.65)items.unshift({...alt,t:line.start-start});
+    line={items,start,first:items,speed:bpm/60,bis:.66,einzel:true,cycle:1,duration:1,listenAt:Infinity};
+    paint();
+  }
   function reset(pattern,bpm,steps,defer=false){
+    if(line?.bis!=null){line=null;halt()}
     current=pattern;
     const dt=240/bpm/steps,items=data(pattern,dt,1);
     if(!items.length)return;
@@ -406,9 +438,9 @@ window.Handbild=(()=>{
   }
   function run(pattern,bpm,clock,repeat,turn={}){
     reactionAt=-Infinity;
-    const {start,interval}=clock;
-    line={start,now:clock.now,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat),
-      first:data(pattern,interval,2),period:interval*pattern.length,loop:repeat===Infinity,
+    const {start,interval,steps=Math.round(240/(bpm*clock.interval))}=clock;
+    line={start,now:clock.now,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat,steps),
+      first:data(pattern,interval,2,steps),period:interval*pattern.length,loop:repeat===Infinity,
       cycle:(turn.cycle||repeat)*pattern.length*interval,duration:repeat*pattern.length*interval,
       listenAt:(turn.play??Infinity)*pattern.length*interval};
     speech=null;
@@ -428,12 +460,13 @@ window.Handbild=(()=>{
   // Die Lupe verwendet dieselben Handdaten und denselben WebGL-Kontext.
   // Der Regler legt direkt den Zeitpunkt auf der originalen Gelenkbahn fest.
   const soloRest=k=>SAITE[k]?SAITE[k].pose[0]+'0':'R';
-  function inspect(symbol,offset,project,failed,folge=false,griff=null,links=false,zoomziel=null){
+  function inspect(symbol,offset,project,failed,folge=false,griff=null,links=false,zoomziel=null,auszug=null){
     const first=!detail;
     if(first||detail.symbol!==symbol){
       const prior=first?view:detail.prior;
       detail={symbol,prior,items:data(symbol,1,1),speed:1,project,failed,offset};
     }
+    detail.tonZeit=auszug?.alter;detail.viertel=!!auszug?.viertel;detail.einzeln=auszug?.nr;detail.welle=!!auszug?.welle;
     detail.offset=offset;detail.folge=folge;detail.zoomziel=zoomziel;
     detail.griff=griff||griffAn(symbol,0);
     if(first)show(links||SAITE[symbol]?'links':'rechts');
@@ -469,5 +502,5 @@ window.Handbild=(()=>{
       show(prior.view);
     }};
   }
-  return {reset,run,stop,react,closeView,prepare,speak,dock,griffAn,inspect,leave,wake:paint};
+  return {reset,run,stop,ausklingen,einzelanschlag,react,closeView,prepare,speak,dock,griffAn,inspect,leave,wake:paint};
 })();

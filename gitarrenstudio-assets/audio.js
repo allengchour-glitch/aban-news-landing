@@ -241,7 +241,7 @@
     }
   }
 
-  async function hit(symbol, bund=0) {
+  async function hit(symbol, bund=0, amTon) {
     if (hold) return false;
     const token = generation, order = ++serial;
     const [, noten] = await Promise.all([unlock(), laden(symbol,bund)]);
@@ -249,7 +249,9 @@
     // Beim ersten Tipp können verschiedene MP3s in anderer Reihenfolge fertig werden.
     if (chords.has(symbol) && order < lastDamp) return false;
     if (chords.has(symbol) || symbol === 'K' || symbol === 'S' || symbol === 'X') lastDamp = Math.max(lastDamp, order);
-    anschlag(symbol,noten,now()+.002,1,order>=lastDamp);
+    const at=now()+.002;
+    anschlag(symbol,noten,at,1,order>=lastDamp);
+    if(amTon)amTon(at);
     return true;
   }
 
@@ -269,13 +271,13 @@
     });
     return true;
   }
-  function pad(symbol) { return hit(symbol); }
+  function pad(symbol,amTon) { return hit(symbol,0,amTon); }
 
-  async function tone(symbol, frets) {
+  async function tone(symbol, frets, amTon) {
     if (!/^n[1-6]$/.test(symbol) || !Number.isInteger(frets) || frets < 0 || frets > 5) {
       throw new Error('Bitte Saite n1 bis n6 und Bund 0 bis 5 wählen.');
     }
-    return hit(symbol, frets);
+    return hit(symbol, frets, amTon);
   }
 
   async function voice(index, onDone, onReady) {
@@ -328,6 +330,11 @@
 
   // Noten auf der Audio-Uhr vorausplanen. Die Oberfläche bekommt die Schritte
   // erst an der jeweiligen Zeitgrenze. Kein Aufsummieren von Timerfehlern.
+  function gewicht(key,slot,steps){
+    const viertel=steps/4;
+    if(SAITE[key])return slot%viertel===0?1.08:slot%(viertel/2)===0?.95:.84;
+    return tab[key]?(slot%steps===0?1.04:slot%viertel===0?1:.92):1;
+  }
   function pump(t) {
     if (transport !== t) return;
     const time = now();
@@ -350,9 +357,7 @@
       if (slot >= 0 && !t.practice) {
         const key = pattern[slot % pattern.length];
         if (key !== '.') {
-          const viertel=t.steps/4;
-          const weight=SAITE[key] ? (slot%viertel===0 ? 1.08 : slot%(viertel/2)===0 ? .95 : .84)
-            : tab[key] ? (slot%t.steps===0 ? 1.04 : slot%viertel===0 ? 1 : .92) : 1;
+          const weight=gewicht(key,slot,t.steps);
           anschlag(key,t.bank[key],at,weight);
         }
       }
@@ -450,7 +455,7 @@
       if (backing && !song && !practice && window.Begleitung) {
         window.Begleitung.plan({pattern:bandPattern||pattern, probe:!!bandPattern, steps, start:t.start, interval:t.interval, total:t.total}, ctx, bus);
       }
-      if (onReady) onReady({start:t.start, interval:t.interval, numbers:t.numbers});
+      if (onReady) onReady({start:t.start, interval:t.interval, steps, numbers:t.numbers});
       return token === generation;
     } catch (error) {
       if (token !== generation) return false;
@@ -477,6 +482,6 @@
     for(const node of playing)if(node.vorgabe&&node.at<=t&&node.end>t)return true;
     return false;
   }
-  window.Sound = Object.freeze({tab, unlock, griff, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  window.Sound = Object.freeze({tab, gewicht, unlock, griff, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     bewegungszeit, paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();
