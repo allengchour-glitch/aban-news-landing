@@ -1,7 +1,10 @@
 {
- "zeit": "2026-12-21T08:05:34.274Z",
+ "zeit_handy": "2026-12-21T08:11:07.816Z",
+ "zeit_desktop": "2026-12-21T08:06:57.954Z",
  "zeile": "PDP-ERSTER-BILDSCHIRM: Preis 4/4 · Kaufknopf 0/4 im ersten Bildschirm (390×844 beim Laden, Kaufleiste als Deckel) · mit Cookie-Banner Preis 4/4 Knopf 0/4 · ohne Deckel Preis 4/4 Knopf 0/4",
- "desktopGleich": null,
+ "messgeraet": "tools/produktseite_erster_bildschirm.mjs",
+ "theme": "gid://shopify/OnlineStoreTheme/214565814663",
+ "desktop_stabilitaet": "Desktop zweimal gemessen (Basislauf 21.12. + Zweitlauf): Pixel 4/4 gleich, Layout 4/4 gleich (Band-Text und Cookie-Banner maskiert). Die desktop-Einträge hier stammen aus dem Zweitlauf.",
  "erg": [
   {
    "url": "https://luxestyle.ch/products/fitness-tracker-activeband-herzfrequenz-schrit-635800",
@@ -42,7 +45,7 @@
     "links": 0,
     "breite": 390,
     "text": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schr",
-    "knopf": "In den Warenkorb legen (1)"
+    "knopf": "Auswählen (1. Tipp springt zur Auswahl)"
    },
    "band": {
     "top": 0,
@@ -50,7 +53,7 @@
     "hoehe": 80,
     "links": 0,
     "breite": 390,
-    "text": "🇨🇭 Schweizer Shop · TWINT · Klarna (Rechnung) · "
+    "text": "🎄 Frohe Festtage! Plüsch & Spielzeug ab Schweizer"
    },
    "kopf": {
     "top": 80,
@@ -254,7 +257,7 @@
      "links": 0,
      "breite": 390,
      "text": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schr",
-     "knopf": "In den Warenkorb legen (1)"
+     "knopf": "Auswählen (1. Tipp springt zur Auswahl)"
     },
     "preis": {
      "top": 692,
@@ -330,7 +333,7 @@
     "hoehe": 89,
     "links": 0,
     "breite": 1440,
-    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten \ud83c"
+    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten "
    },
    "galerie": {
     "top": 160,
@@ -531,7 +534,7 @@
     "links": 0,
     "breite": 390,
     "text": "Herren Cargo-Hose «Trail» · Multi-Pocket Outdoor S",
-    "knopf": "In den Warenkorb legen (1)"
+    "knopf": "Auswählen (1. Tipp springt zur Auswahl)"
    },
    "band": {
     "top": 0,
@@ -751,7 +754,7 @@
      "links": 0,
      "breite": 390,
      "text": "Herren Cargo-Hose «Trail» · Multi-Pocket Outdoor S",
-     "knopf": "In den Warenkorb legen (1)"
+     "knopf": "Auswählen (1. Tipp springt zur Auswahl)"
     },
     "preis": {
      "top": 692,
@@ -819,7 +822,7 @@
     "hoehe": 72,
     "links": 0,
     "breite": 1440,
-    "text": "🎄 Frohe Festtage! Plüsch & Spielzeug ab Schweizer"
+    "text": "🇨🇭 Schweizer Shop · TWINT · Klarna (Rechnung) · "
    },
    "kopf": {
     "top": 72,
@@ -827,7 +830,7 @@
     "hoehe": 89,
     "links": 0,
     "breite": 1440,
-    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten \ud83c"
+    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten "
    },
    "galerie": {
     "top": 160,
@@ -1036,7 +1039,7 @@
     "links": 0,
     "breite": 390,
     "text": "Herren-Uhr mit Automatikwerk Goldweiss CHF 43.90",
-    "knopf": "In den Warenkorb legen (1)"
+    "knopf": "Auswählen (1. Tipp springt zur Auswahl)"
    },
    "band": {
     "top": 0,
@@ -1044,7 +1047,7 @@
     "hoehe": 80,
     "links": 0,
     "breite": 390,
-    "text": "🎄 Frohe Festtage! Plüsch & Spielzeug ab Schweizer"
+    "text": "🇨🇭 Schweizer Shop · TWINT · Klarna (Rechnung) · "
    },
    "kopf": {
     "top": 80,
@@ -1248,7 +1251,7 @@
      "links": 0,
      "breite": 390,
      "text": "Herren-Uhr mit Automatikwerk Goldweiss CHF 43.90",
-     "knopf": "In den Warenkorb legen (1)"
+     "knopf": "Auswählen (1. Tipp springt zur Auswahl)"
     },
     "preis": {
      "top": 663,
@@ -1324,7 +1327,7 @@
     "hoehe": 89,
     "links": 0,
     "breite": 1440,
-    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten \ud83c"
+    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten "
    },
    "galerie": {
     "top": 160,
@@ -1525,7 +1528,7 @@
     "links": 0,
     "breite": 390,
     "text": "Plüsch Berner Sennenhund 70 cm CHF 91.90",
-    "knopf": "In den Warenkorb legen (1)"
+    "knopf": "In den Warenkorb"
    },
    "band": {
     "top": 0,
@@ -1721,7 +1724,7 @@
      "links": 0,
      "breite": 390,
      "text": "Plüsch Berner Sennenhund 70 cm CHF 91.90",
-     "knopf": "In den Warenkorb legen (1)"
+     "knopf": "In den Warenkorb"
     },
     "preis": {
      "top": 690,
@@ -1797,7 +1800,7 @@
     "hoehe": 89,
     "links": 0,
     "breite": 1440,
-    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten \ud83c"
+    "text": "CHF Region- und Sprachwahl / DE Selbst gestalten "
    },
    "galerie": {
     "top": 160,
@@ -1943,5 +1946,238 @@
    },
    "mitBanner": null
   }
- ]
+ ],
+ "platzfresser_handy": {
+  "fitness-tracker-activeband-herzfrequenz-schrit-635800": {
+   "h1_top": 622,
+   "preis_bottom": 718,
+   "knopf_top": 1577,
+   "leiste_top": 776,
+   "cookie_mit_banner_top": 724,
+   "bereiche": [
+    {
+     "von": 0,
+     "bis": 80,
+     "was": "Ankündigungsband"
+    },
+    {
+     "von": 80,
+     "bis": 140,
+     "was": "Kopfzeile"
+    },
+    {
+     "von": 140,
+     "bis": 530,
+     "was": "Galerie (Punkte liegen IM Bild)"
+    },
+    {
+     "von": 550,
+     "bis": 598,
+     "was": "Home › Uhren › Smartwatches & Wearables"
+    },
+    {
+     "von": 622,
+     "bis": 718,
+     "was": "Fitness-Tracker «ActiveBand» · Herzfrequ"
+    },
+    {
+     "von": 742,
+     "bis": 743,
+     "was": "divider.divider-AclNVTGNMSlVSS3ZzU__divi"
+    },
+    {
+     "von": 767,
+     "bis": 1078,
+     "was": "Farbe: Roségold Stahlband Roségold Stahl"
+    },
+    {
+     "von": 1125,
+     "bis": 1296,
+     "was": "Verfügbar · Direktversand aus Asien 🚚 B"
+    },
+    {
+     "von": 1320,
+     "bis": 1495,
+     "was": "⏰ Kommt erst nach Weihnachten an – nicht"
+    },
+    {
+     "von": 1519,
+     "bis": 1717,
+     "was": "Menge verringern Menge erhöhen In den Wa"
+    }
+   ]
+  },
+  "herren-cargo-hose-trail-multi-pocket-outdoor": {
+   "h1_top": 622,
+   "preis_bottom": 718,
+   "knopf_top": 1520,
+   "leiste_top": 776,
+   "cookie_mit_banner_top": 724,
+   "bereiche": [
+    {
+     "von": 0,
+     "bis": 80,
+     "was": "Ankündigungsband"
+    },
+    {
+     "von": 80,
+     "bis": 140,
+     "was": "Kopfzeile"
+    },
+    {
+     "von": 140,
+     "bis": 530,
+     "was": "Galerie (Punkte liegen IM Bild)"
+    },
+    {
+     "von": 550,
+     "bis": 598,
+     "was": "Home › Herren › Hosen"
+    },
+    {
+     "von": 622,
+     "bis": 718,
+     "was": "Herren Cargo-Hose «Trail» · Multi-Pocket"
+    },
+    {
+     "von": 742,
+     "bis": 743,
+     "was": "divider.divider-AclNVTGNMSlVSS3ZzU__divi"
+    },
+    {
+     "von": 767,
+     "bis": 844,
+     "was": "Grösse S M L XL XXL"
+    },
+    {
+     "von": 868,
+     "bis": 1045,
+     "was": "📏 Diese Ware ist asiatisch konfektionie"
+    },
+    {
+     "von": 1069,
+     "bis": 1240,
+     "was": "Verfügbar · Direktversand aus Asien 🚚 B"
+    },
+    {
+     "von": 1264,
+     "bis": 1439,
+     "was": "⏰ Kommt erst nach Weihnachten an – nicht"
+    },
+    {
+     "von": 1463,
+     "bis": 1661,
+     "was": "Menge verringern Menge erhöhen In den Wa"
+    }
+   ]
+  },
+  "herren-uhr-mit-automatikwerk-614000": {
+   "h1_top": 622,
+   "preis_bottom": 689,
+   "knopf_top": 1378,
+   "leiste_top": 776,
+   "cookie_mit_banner_top": 724,
+   "bereiche": [
+    {
+     "von": 0,
+     "bis": 80,
+     "was": "Ankündigungsband"
+    },
+    {
+     "von": 80,
+     "bis": 140,
+     "was": "Kopfzeile"
+    },
+    {
+     "von": 140,
+     "bis": 530,
+     "was": "Galerie (Punkte liegen IM Bild)"
+    },
+    {
+     "von": 550,
+     "bis": 598,
+     "was": "Home › Herren › Herren-Uhren"
+    },
+    {
+     "von": 622,
+     "bis": 689,
+     "was": "Herren-Uhr mit Automatikwerk CHF 43.90"
+    },
+    {
+     "von": 713,
+     "bis": 714,
+     "was": "divider.divider-AclNVTGNMSlVSS3ZzU__divi"
+    },
+    {
+     "von": 738,
+     "bis": 879,
+     "was": "Farbe: Goldweiss Goldweiss Goldschwarz G"
+    },
+    {
+     "von": 926,
+     "bis": 1097,
+     "was": "Verfügbar · Direktversand aus Asien 🚚 B"
+    },
+    {
+     "von": 1121,
+     "bis": 1296,
+     "was": "⏰ Kommt erst nach Weihnachten an – nicht"
+    },
+    {
+     "von": 1320,
+     "bis": 1518,
+     "was": "Menge verringern Menge erhöhen In den Wa"
+    }
+   ]
+  },
+  "plusch-berner-sennenhund-70-cm-fga41665": {
+   "h1_top": 649,
+   "preis_bottom": 716,
+   "knopf_top": 1037,
+   "leiste_top": 776,
+   "cookie_mit_banner_top": 724,
+   "bereiche": [
+    {
+     "von": 0,
+     "bis": 80,
+     "was": "Ankündigungsband"
+    },
+    {
+     "von": 80,
+     "bis": 140,
+     "was": "Kopfzeile"
+    },
+    {
+     "von": 140,
+     "bis": 557,
+     "was": "Galerie (Punkte liegen IM Bild)"
+    },
+    {
+     "von": 577,
+     "bis": 625,
+     "was": "Home › Kinder & Baby › Puppen & Spielfig"
+    },
+    {
+     "von": 649,
+     "bis": 716,
+     "was": "Plüsch Berner Sennenhund 70 cm CHF 91.90"
+    },
+    {
+     "von": 740,
+     "bis": 741,
+     "was": "divider.divider-AclNVTGNMSlVSS3ZzU__divi"
+    },
+    {
+     "von": 765,
+     "bis": 956,
+     "was": "Auf Lager · versandbereit 🚚 Bestelle je"
+    },
+    {
+     "von": 980,
+     "bis": 1178,
+     "was": "Menge verringern Menge erhöhen In den Wa"
+    }
+   ]
+  }
+ }
 }
