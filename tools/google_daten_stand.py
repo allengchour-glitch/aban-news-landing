@@ -1674,7 +1674,8 @@ def selbsttest():
         gleich("ende=N lässt hasMore=true der letzten Datei zu", len(gsc_lesen([fx["tl"][0], "ende=40"], ("date", "country"), "t")[2]), 40)
         wirft("ende=N falsch", lambda: gsc_lesen([fx["tl"][0], "ende=41"], ("date", "country"), "t"), "ende=41")
         wirft("falsche dimensions", lambda: gsc_lesen(fx["se"], ("query", "page"), "t"), "dimensions")
-        wirft("Reihenfolge (hasMore=false vor weiterer Datei)", lambda: gsc_lesen([fx["se"][0], fx["tl"][0]], ("page",), "t"), "")
+        p_ende = _gsc_datei(td, "ende_frueh.json", ("page",), "2026-11-21", "2026-12-18", [{"keys": ["z"], "clicks": 0, "impressions": 1}], False)
+        wirft("Reihenfolge (hasMore=false vor weiterer Datei)", lambda: gsc_lesen([p_ende, fx["se"][0] + "@1"], ("page",), "t"), "hasMore=false")
         p_anders = _gsc_datei(td, "anders.json", ("page",), "2026-11-20", "2026-12-17", [{"keys": ["x"], "clicks": 0, "impressions": 1}], False)
         p_erst = _gsc_datei(td, "erst.json", ("page",), "2026-11-21", "2026-12-18", [{"keys": ["y"], "clicks": 0, "impressions": 1}], True)
         wirft("verschiedene Fenster", lambda: gsc_lesen([p_erst, p_anders], ("page",), "t"), "Zeitfenster")
@@ -1700,6 +1701,8 @@ def selbsttest():
         gleich("Woche: Zwillinge zusammengezählt", sorted(r[0] for r in w["zeilen"]), ["/collections/powerbanks", "/collections/yoga", "/products/rizinus", "/products/tasse"])
         gleich("Woche: Tasse fr+de zusammen (224 gegen 181)", [r for r in w["zeilen"] if r[0] == "/products/tasse"][0][1:], [224, 0, 181, 0])
         wirft("Vorwoche schliesst nicht an", lambda: woche_zeilen(gsc_lesen(fx["alt"], ("page",), "n"), gsc_lesen(fx["neu"], ("page",), "a")), "schliesst nicht an")
+        p_w8 = _gsc_datei(td, "w8.json", ("page",), "2026-12-11", "2026-12-18", [], False)
+        wirft("Woche: Fenster ≠ 7 T", lambda: woche_zeilen(gsc_lesen([p_w8], ("page",), "n"), gsc_lesen(fx["alt"], ("page",), "a")), "nicht 7 Tage")
         gleich("CTR-Annahme 10,5 → 1,5 %", ctr_annahme(10.5), 0.015)
         gleich("CTR-Annahme 21 → 0", ctr_annahme(21.0), 0.0)
         # --- Merchant-Sperren ---
@@ -1716,7 +1719,13 @@ def selbsttest():
         gleich("Sperren: codes_je_sprache", sorted([a for a in liste if a["pid"] == "5"][0]["codes_je_sprache"]), ["de", "fr"])
         gleich("Sperren ohne Shop: lebend unbekannt", (sperren_auswerten(zeilen, None)[0]["abgelehnt_lebend"], sperren_auswerten(zeilen, None)[0]["klassen"]), (None, None))
         wirft("Sperren: letzte Seite mit nextPageToken", lambda: sperren_seiten([fx["s1"]]), "nextPageToken")
-        wirft("Sperren: mittlere Seite ohne Token", lambda: sperren_seiten([fx["s2"], fx["s1"]]), "")
+        s1_ohne = os.path.join(td, "sperren_1_ohne.json")
+        json.dump(dict(json.load(open(fx["s1"], encoding="utf-8")), nextPageToken=None), open(s1_ohne, "w", encoding="utf-8"))
+        wirft("Sperren: mittlere Seite ohne Token", lambda: sperren_seiten([s1_ohne, fx["s2"]]), "sperren_1_ohne.json: Seite ohne nextPageToken")
+        wirft("Kurzzeilen: mittlere Seite ohne Token", lambda: sperren_seiten([fx["s2"], fx["s1"]]), "sperren_2.txt: Seite ohne nextPageToken")
+        k_token = os.path.join(td, "k_token.txt")
+        open(k_token, "w", encoding="utf-8").write(open(fx["s2"], encoding="utf-8").read().replace("nextPageToken=null", "nextPageToken=CIkB"))
+        wirft("Kurzzeilen: letzte Seite mit Token", lambda: sperren_seiten([fx["s1"], k_token]), "letzte Seite mit nextPageToken")
         wirft("Sperren: dieselbe Seite zweimal", lambda: sperren_seiten([fx["s1"], fx["s1"], fx["s2"]]), "doppelt")
         kurz_falsch = os.path.join(td, "k2.txt")
         open(kurz_falsch, "w", encoding="utf-8").write(open(fx["s2"], encoding="utf-8").read().replace("zeilen=5", "zeilen=6"))
@@ -1737,6 +1746,10 @@ def selbsttest():
         json.dump({"rows": [{"marketingMethod": "ORGANIC", "date": {"year": 2026, "month": 12, "day": 19}, "clicks": "2", "impressions": "172"}],
                    "nextPageToken": None}, open(roh_perf, "w", encoding="utf-8"))
         gleich("Merchant: rohe Antwort als Datei", merchant_leistung({"datei": roh_perf}, dt.date(2026, 12, 20))[0]["gratis_klicks_7t"], [2, 0])
+        perf_token = os.path.join(td, "perf_token.json")
+        json.dump({"rows": [], "nextPageToken": "x"}, open(perf_token, "w", encoding="utf-8"))
+        wirft("Merchant: Leistungs-Datei mit nextPageToken", lambda: merchant_leistung({"datei": perf_token}, dt.date(2026, 12, 20)), "nextPageToken")
+        wirft("Merchant-Angebote: Datei mit nextPageToken", lambda: merchant_angebote({"datei": perf_token}), "nextPageToken")
         ang = merchant_angebote(fx["angebote"])
         gleich("Merchant-Angebote: nur ORGANIC, je Titel", [r[2] for r in ang], [292, 243, 209, 63])
         wirft("Merchant-Angebote: kaputte ID", lambda: merchant_angebote([["shopify_zz_x", "t", "ORGANIC", 1, 0]]), "Angebots-ID")
@@ -1748,6 +1761,7 @@ def selbsttest():
         wirft("GA4: Quersumme ≠ totals", lambda: ga4_tage(fx["tage"], [49748, 15948, 21], dt.date(2026, 12, 21)), "Quersumme")
         wirft("GA4: Sitzungen 3 % neben totals", lambda: ga4_tage(fx["tage"], [50900, 15948, 20], dt.date(2026, 12, 21)), "Quersumme")
         wirft("GA4: Tag fehlt", lambda: ga4_tage(fx["tage"][:-1], [49748 - 21626, 15948 - 2119, 18], dt.date(2026, 12, 21)), "fehlen 2026-12-20")
+        wirft("GA4: Tag nach gestern", lambda: ga4_tage(fx["tage"] + [["2026-12-21", 10, 100, 0]], [49385, 16048, 20], dt.date(2026, 12, 21)), "nach gestern")
         viele = [[f"2026-12-{10 + i:02d}", 100, 1500, 0] for i in range(7)] + [["2026-12-17", 400, 6000, 0]]
         gleich("Bot-Gegenprobe: viele Sitzungen mit normaler Aufmerksamkeit = kein Bot", bot_tage(viele)["2026-12-17"], False)
         wenig = [[f"2026-12-{10 + i:02d}", 100, 1500, 0] for i in range(7)] + [["2026-12-17", 120, 60, 0]]
@@ -1761,6 +1775,12 @@ def selbsttest():
         k4 = ga4_kaeufe(fx["kaeufe"], [4, 137.38])
         wirft("GA4: Kauf-Quersumme", lambda: ga4_kaeufe(fx["kaeufe"], [4, 137.0]), "Quersumme")
         shop = shopify_block({"datei": fx["shop"]}, dt.date(2026, 12, 21))
+        shop_alt = os.path.join(td, "shop_alt.json")
+        json.dump(dict(json.load(open(fx["shop"], encoding="utf-8")), abruf_utc="2026-12-20T17:40:00Z"), open(shop_alt, "w", encoding="utf-8"))
+        wirft("Shopify-Datei vom Vortag", lambda: shopify_block({"datei": shop_alt}, dt.date(2026, 12, 21)), "heute neu lesen")
+        shop_kurz = os.path.join(td, "shop_kurz.json")
+        json.dump(dict(json.load(open(fx["shop"], encoding="utf-8")), ab="2026-12-15"), open(shop_kurz, "w", encoding="utf-8"))
+        wirft("Shopify: Bestellfenster zu kurz", lambda: shopify_block({"datei": shop_kurz}, dt.date(2026, 12, 21)), "zu kurz")
         gelesen = dt.datetime(2026, 12, 21, 17, 45, tzinfo=dt.timezone.utc)
         kk, liste_k, fremd = kaufabgleich(shop["bestellungen"], k4, gelesen)
         gleich("Kaufabgleich 21.12.: erwartet 3, gefunden 3, nicht messbar 3", (kk["bestellungen_erwartet"], kk["kaeufe_gefunden"], kk["kaeufe_doppelt"],
@@ -1772,6 +1792,8 @@ def selbsttest():
         gleich("Kaufabgleich: doppelt", kk3["kaeufe_doppelt"], 1)
         kk4, _, fr4 = kaufabgleich(shop["bestellungen"], k4 + [["99999999999999", "2026-12-18", 1, 10.0]], gelesen)
         gleich("Kaufabgleich: GA4-Kauf ohne Bestellung", (kk4["kaeufe_fremd"], fr4), (1, ["99999999999999"]))
+        kk_alt, _, _ = kaufabgleich(shop["bestellungen"], k4 + [["88888888888888", "2026-12-01", 1, 5.0]], gelesen)
+        gleich("Kaufabgleich: unbekannter GA4-Kauf vor dem 8-T-Fenster zählt nicht als fremd", kk_alt["kaeufe_fremd"], 0)
         kk5, _, _ = kaufabgleich(shop["bestellungen"], k4 + [["1065", "2026-12-16", 1, 19.71]], gelesen)
         gleich("Kaufabgleich: Zweitprobe Bestellnummer ohne # (zählt als doppelt)", kk5["kaeufe_doppelt"], 1)
         kk6, l6, _ = kaufabgleich(shop["bestellungen"], [], dt.datetime(2026, 12, 18, 9, 0, tzinfo=dt.timezone.utc))
@@ -1791,6 +1813,9 @@ def selbsttest():
         gleich("Stand: GA4-Kennzahlen", st["ga4"]["kennzahlen"], {"bestellungen_erwartet": 3, "kaeufe_gefunden": 3, "kaeufe_doppelt": 0, "kaeufe_fremd": 0,
                                                                   "nicht_messbar": 3, "warenkoerbe_7t": 13, "sekunden_je_sitzung_7t": 16.2, "bot_tage_7t": 3})
         gleich("Stand: je Quelle genau 8 Kennzahlen", [len(st[q]["kennzahlen"]) for q in ("merchant", "gsc", "ga4")], [8, 8, 8])
+        p_tl_heute = _gsc_datei(td, "tl_heute.json", ("date", "country"), "2026-11-24", "2026-12-21", [], False)
+        p_se_heute = _gsc_datei(td, "se_heute.json", ("page",), "2026-11-24", "2026-12-21", [], False)
+        p_aq_anders = _gsc_datei(td, "aq_anders.json", ("query", "page"), "2026-11-20", "2026-12-17", [], False)
         for name, ueber, teil in (
                 ("fremdes Feld oben", {"extra": 1}, "unbekannte Felder"),
                 ("fremdes Feld Merchant", {"merchant__extra": 1}, "unbekannte Felder"),
@@ -1802,11 +1827,11 @@ def selbsttest():
                 ("Prozent > 100", {"merchant__versand_veraltet_prozent": 146}, "über 100"),
                 ("Wahrheitswert statt Zahl", {"merchant__konto_probleme": True}, "ganze Zahl"),
                 ("Sperren-Datei von gestern", {"merchant__sperren": {"datei": fx["s1"]}}, "--merchant-sperren"),
-                ("GSC-Fenster bis heute", {}, None),
+                ("GSC-Fenster bis heute", {"gsc__tage_land": [p_tl_heute], "gsc__seiten": [p_se_heute], "gsc__anfrage_seite": _WEG, "gsc__seiten_7t": _WEG,
+                                           "gsc__seiten_vorwoche": _WEG}, "nicht vor dem Stand"),
+                ("anfrage_seite mit anderem Fenster", {"gsc__anfrage_seite": [p_aq_anders]}, "gsc.anfrage_seite: Fenster"),
                 ("seiten_7t ohne Vorwoche", {"gsc__seiten_vorwoche": _WEG}, "nur zusammen"),
                 ("Merchant ohne sperren-Feld", {"merchant__sperren": _WEG}, "merchant.sperren fehlt")):
-            if teil is None:
-                continue
             wirft(f"Stand abgelehnt: {name}", lambda u=ueber: stand_bauen(_roh_stand(fx, sperren_aus, **u), JETZT), teil)
         alt_sperren = os.path.join(td, "sperren_alt.json")
         json.dump(dict(frag, abruf_utc="2026-12-20T17:30:00Z"), open(alt_sperren, "w", encoding="utf-8"))
@@ -1905,6 +1930,7 @@ def selbsttest():
                                                                          dict(sp_leer, fehlt=["kollektionstexte-1207/zuteilung.json"]))[0], "nur Liste")
         gleich("Status: Produkt nach dem Titel-Auftrag frei", status_seite("https://luxestyle.ch/fr/products/x", "2027-01-20", sp_leer)[0], "frei")
         gleich("Status: Impressionen-Schonung bis 28.12.", status_produkt("15427283157377", "2026-12-21", sp_leer)[0], "gesperrt")
+        gleich("Status: Produkt bei unvollständiger Sperrliste nie frei", status_produkt("1", "2027-01-20", dict(sp_leer, fehlt=["_seo_titel_einfrieren.tsv"]))[0], "nur Liste")
         md, _ = arbeit_markdown(st, None, sp_leer)
         enthaelt("Arbeitsliste nennt Wanderschuhe", md, "| /collections/wanderschuhe-trekking | wanderschuhe herren | 1381 | 0 | 10.5 | 20.7 | frei |")
         enthaelt("Arbeitsliste ist idempotent", arbeit_markdown(st, None, sp_leer)[0] == md, "True")
