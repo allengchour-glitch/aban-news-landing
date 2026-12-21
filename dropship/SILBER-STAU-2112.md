@@ -30,12 +30,12 @@
 - `automation/lib/silber_feingehalt.mjs` + `_test.mjs`: wörtliche Kopie von origin/main (527 Prüfungen grün).
 - **Neu `automation/lib/silber_tor.mjs`** (`silberSperre`): prüft den deutschen Text (Titel, Beschreibung inkl. Faktenblock) UND die CJ-Quelle (englischer Name, Beschreibung + Material, Variantennamen). Treffer → `{grund:'silber-feingehalt', beleg}`.
 - Eingebaut **vor dem Anlegen** in `cj_category_fill.mjs`, `cj_trending_import.mjs`, `cj_sku_import.mjs`: Treffer → Protokoll `⛔ skip(silber-feingehalt)`, Ledger `cj:<pid>` (kein zweiter Versuch), `continue`. Die Runner rufen die Datei je Lauf neu auf: wirkt ab dem nächsten Lauf, kein Neustart nötig.
-- `cjschmuck` ohne die CJ-Kategorie «925 Silver» (spart CJ-Punkte und Text-KI für Ware, die ohnehin gesperrt würde).
+- `cjschmuck` ohne die CJ-Kategorie «925 Silver» (spart CJ-Punkte und Text-KI für Ware, die ohnehin gesperrt würde) — in `cj_category_fill.mjs` UND (Nachtrag Prüfer 21.12.) in `cj_trending_import.mjs`, wo die Kategorie zunächst stehen geblieben war; Test prüft beide Dateien.
 - Nicht angefasst: `cj_perpetual.mjs`, `cj_gaps_import.mjs` (legen auf diesem Zweig nichts an, kein `productCreate`).
 
 ## Selbsttests
 
-- `node automation/lib/silber_tor_test.mjs` → **57 Prüfungen, 0 Fehler**: Kanarien «Ring aus 925 Sterlingsilber» gesperrt, «925 mm Kabel» durch, «nicht aus 925er Silber» durch, «Edelstahl silberfarben / Variante Silver» durch; jede Quelle allein sperrt; Verdrahtung je Importer (Import, Aufruf nach dem Text und vor `descriptionHtml`, alle 5 Felder übergeben, `if(sv)` → Ledger → `continue`); `cjschmuck` ohne «925 Silver».
+- `node automation/lib/silber_tor_test.mjs` → **60 Prüfungen, 0 Fehler** (57 + 3 nach dem Prüfer-Nachtrag): Kanarien «Ring aus 925 Sterlingsilber» gesperrt, «925 mm Kabel» durch, «nicht aus 925er Silber» durch, «Edelstahl silberfarben / Variante Silver» durch; jede Quelle allein sperrt; Verdrahtung je Importer (Import, Aufruf nach dem Text und vor `descriptionHtml`, alle 5 Felder übergeben, `if(sv)` → Ledger → `continue`); `cjschmuck` ohne «925 Silver».
 - `python3 dropship/silber-bazg-1711-2112/mutationsprobe_tor.py` (Kopie unter /tmp) → **38 von 38 Mutanten erkannt**, gleichwertige Kontrolle überlebt wie erwartet (1 von 1).
 - `node automation/lib/silber_feingehalt_test.mjs` → 527 bestanden. `node --check` aller drei Importer grün.
 
@@ -61,3 +61,6 @@ for n in 1 2 3; do SICHERUNG=/home/user/aban-news-landing/dropship/silber-bazg-1
 1. **Ausnahme Kissenbezug braucht einen PR nach main** (`dropship/silber-bazg-1711/ausnahmen.json`, Inhalt = `ausnahmen_vorschlag.json`). `dropship/SILBER-WAECHTER-FREI.txt` liegt auf main → der Lauf morgen 05:29 UTC ist nicht mehr über der Grenze (1 Treffer) und **setzt ohne den PR den Kissenbezug auf Entwurf** (Fehltreffer; rückholbar, kein Schaden ausser einem fehlenden Kissen im Verkauf).
 2. Der Wächter sollte ab 22.12. wieder grün laufen; Nachprüfung über die Ampel `ACTIONS-ZEITPLAN`.
 3. Inhaltliche Mängel einzelner Entwürfe (beschichtetes Kupfer als «925-Silber», falsche productTypes) erst relevant, falls die Edelmetallkontrolle Silber wieder freigibt.
+
+## Nachtrag 21.12. (Hauptsitzung): Fehltreffer Kissenbezug an der Quelle behoben
+Statt PR nach main (ausnahmen.json): Produkttext und Varianten-Wert «Yellow Sterling»/«Gelb Sterling Kissenbezug» → «Gelb gemustert» (Farbname, kein Material). Zurückgelesen: Titel, SEO, Varianten, Text ohne «Sterling». Damit 0 Treffer für den Wächter am 22.12. 05:29 UTC → er sollte grün laufen (ACTIONS-ZEITPLAN prüft). Der Vorschlag `ausnahmen_vorschlag.json` bleibt als Unterlage.

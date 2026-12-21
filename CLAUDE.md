@@ -460,6 +460,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-21 · 🥈 **Silber-Stau: 67 CJ-Silberprodukte seit 12.12. aktiv (Grind suchte CJ-Kategorie «925 Silver», Tor nur auf main) → 66 auf Entwurf, Tor `lib/silber_tor.mjs` in 3 Importern, Kategorie raus. Tore auf main schützen die Runner des Sitzungszweigs nicht.** `dropship/SILBER-STAU-2112.md`
 - 2026-12-21 · 🛎️ **Zeitplan-Actions scheiterten still: fortura-bestand 19× rot (Secrets veraltet), silber-waechter 9× rot (64 Silber-Produkte über Obergrenze, bleiben aktiv). Wächter ACTIONS-ZEITPLAN (≥3 rot in Folge, Ursachen-Tabelle) täglich.** `dropship/ACTIONS-ZEITPLAN-2112.md`
 - 2026-12-21 · 📊 **Kollektionstexte-Versuch Zwischenmessung: kein Schaden, kein messbarer Effekt (Ausreisser eine Kollektion; GSC DiD 1.08), Entscheid 28.12.** `dropship/KOLLEKTIONSTEXTE-1207.md` §6
 - 2026-12-21 · 🖼️ **Overlay-Stau: «variantenbild»-Vermerke ohne Abnehmer lagen 11 T → 25 Variantenbilder gesichtet+getauscht, Wache OVERLAY-STAU (gelöst/offen mit Grund/liegt, ⚠️ ab 2 T). Ohne Variantenbilder nimmt Google das Hauptbild.** `dropship/MERCHANT-OVERLAY-2112.md`

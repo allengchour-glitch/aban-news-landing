@@ -3601,3 +3601,11 @@ gid://shopify/Product/16820423721351	ok	Faltbarer Bollerwagen mit Geländeräder
 gid://shopify/Product/16821101068679	ok	Portabler 3,5-Zoll-Holzkohlegrill
 gid://shopify/Product/16817639063943	nicht-versendbar	Reisekoffer aus Aluminium-Magnesium-Legierung
 gid://shopify/Product/16820463403399	ok	Whiskygläser-Set aus Glas · 6 Stück
+gid://shopify/Product/16817797562759	ok	Pflanzentopf aus Naturmarmor
+gid://shopify/Product/16817805001095	nicht-versendbar	Hartschalenkoffer 20 Zoll mit Rollen
+gid://shopify/Product/16819962937735	nicht-versendbar	Mikrowellenregal für die Küche
+gid://shopify/Product/16819945341319	ok	Bohrer- und Werkzeugset · 398-teilig
+gid://shopify/Product/16820497121671	nicht-versendbar	Automatisches Campingzelt für 6 bis 8 Personen
+gid://shopify/Product/16817748574599	ok	Heissluftfritteuse mit 6 Liter Fassungsvermögen
+gid://shopify/Product/16820004979079	ok	Induktions-Feeder mit Doppelbecher für Hunde
+gid://shopify/Product/16819949437319	ok	Elektrische Nagelfräse mit 35'000 U/min

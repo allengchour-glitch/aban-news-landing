@@ -73,6 +73,7 @@ const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
+import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = bis zur Antwort der Edelmetallkontrolle nicht anlegen (dropship/SILBER-STAU-2112.md)
 import { uhrenTags } from './lib/uhren_titel.mjs';
 import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -356,7 +357,9 @@ const GROUPS={
  cj3d:{cats:[['C7365895-913A-4078-9946-681EFD45D2B8','3D Printers'],['D8BBE038-9ECD-4698-8CB1-DE63E27F33C7','3D Pens'],['874B7C94-D225-43FE-AB79-FFAF1B800651','Printer Supplies']],
    type:'3D-Druck', tags:['3d-druck','3d-drucker','filament','tech','cj-real','dropship'], kat:'3D-Druck, 3D-Stifte & Filament',
    ban:/wholesale|\bsample\b|toner|\bink\b|tinte|etikett|thermodrucker|thermal|kartusche|cartridge|reispapier|prägefolie|label paper|entwicklereinheit/i, minImg:2, minP:3, maxP:200},
- cjschmuck:{cats:[['0615F8DB-C10F-4BEF-892B-1C5B04268938','Bracelets'],['56B4F8B6-8600-4A18-913E-53F2F693EC2C','Rings'],['95D9F317-1DB3-4E42-A031-02223215B9C5','Necklaces & Pendants'],['D28405AE-66C6-42E6-BFF0-D6FDCB5C083C','Earrings'],['2909669F-96C4-457A-A425-19799F2A47BF','Charms'],['552F095A-904C-40E4-A43B-0CD1CE15D29F','925 Silver'],['84ED4B7F-D7C3-412F-AF18-04F25C91985C','Pearls']],
+ cjschmuck:{cats:[['0615F8DB-C10F-4BEF-892B-1C5B04268938','Bracelets'],['56B4F8B6-8600-4A18-913E-53F2F693EC2C','Rings'],['95D9F317-1DB3-4E42-A031-02223215B9C5','Necklaces & Pendants'],['D28405AE-66C6-42E6-BFF0-D6FDCB5C083C','Earrings'],['2909669F-96C4-457A-A425-19799F2A47BF','Charms'],['84ED4B7F-D7C3-412F-AF18-04F25C91985C','Pearls']],
+   // 21.12.2026: CJ-Kategorie «925 Silver» (552F095A-904C-40E4-A43B-0CD1CE15D29F) entfernt — sie lieferte 64 der 67 aktiven Feingehalt-Silber-Produkte
+   // seit 12.12., die der Wächter silber-waechter.yml täglich anhielt (Betreiber-Regel 17.11.: Silber mit Feingehalt bleibt Entwurf). dropship/SILBER-STAU-2112.md
    type:'Schmuck', tags:['schmuck','damen','geschenk','cj-real','dropship'], kat:'Schmuck & Accessoires',
    ban:/wholesale|\bsample\b|bridal set only/i, minImg:2, minP:2, maxP:70},
  cjuhren:{cats:[['1987B0AD-8C6A-4D02-B5B2-5D94E83B069F','Quartz Watches'],['369EB061-A5CD-4F1F-A105-6DAB1D520F49','Mechanical Watches'],['3D882765-B20E-4EFD-BFCC-136942A83C4C','Digital Watches'],['BF68CA3E-F698-475E-A1AD-C8E4C44D7C8D','Men Sports Watches']],
@@ -913,6 +916,9 @@ for(const [cat,label] of grp.cats){
    if(variants.length===1) g=wahlSicher(g);
    // 📋 Faktenblock (02.09.2026): Material/Gewicht/Masse aus CJ → Tabelle «Spezifikationen» im Theme. Quelle: cj_specs.mjs
    const html=`${g.html}\n${produktdetails(d, title, variants)}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS');
+   // 🥈 21.12.2026 Silber-Feingehalt (automation/lib/silber_tor.mjs): deutscher Text UND CJ-Quelle; Treffer = nicht anlegen (Grund «silber-feingehalt»).
+   { const sv=silberSperre({title, html, quelleName:d.productNameEn||p.productNameEn||'', quelleText:[d.description||'', d.materialNameEn||''].join('\n'), varianten:(d.variants||[]).map(v=>v.variantNameEn||v.variantKey||'')});
+     if(sv){ console.log('  ⛔ skip(silber-feingehalt)', sv.beleg.slice(0,80), '|', title.slice(0,50)); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); continue; } }
    const katTag=kleidRockTag((LABELTAG.find(([re,,verbot])=>re.test(label||'')&&!(verbot&&verbot.test(label||'')))||[])[1], title);
    // 03.09.2026: Der Tag «neuheit» speist die Startseiten-Reihe «Neuheiten 2026»
    // (Smart-Regel TAG=neuheit, CREATED_DESC). KEIN Importer setzte ihn — der juengste
