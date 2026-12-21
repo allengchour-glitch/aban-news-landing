@@ -24309,3 +24309,11 @@ leichter-business-rucksack-fur-reise-und-allta-612800	2408311021131613000	16	17.
 rc-panzer-gelandefahrzeug-mit-schussfunktion-808e43	16DE65D5-40B1-4C39-9FBC-782D97D883FF	0	-	KEINE CH-Option → DRAFT	landeseite
 vielseitiges-hufeisen-stuhlkissen-949120	1529422804804972544	16	6.80	ok	landeseite
 wanderrucksack-60l-ultraleicht-ergonomisch-608700	2408300826341600600	16	20.81	ok	landeseite
+ferngesteuertes-verformungs-kletterfahrzeug-b69a0e	877FCEC4-81C6-4FBA-B192-0FFAAA983FE1	7	19.99	ok	landeseite
+3d-stereoskopischer-rucksack-fur-kinder-607400	2409041013371607700	16	15.70	ok	landeseite
+vielseitiger-kompressionsrucksack-fur-reisen-624000	2408270532141624200	11	39.85	ok	landeseite
+puzzle-bausteine-stem-lernspielzeug-zum-stecke-d5ab2e	8C50C7AC-0450-42DB-AFFA-1CCC1CD843A3	7	32.63	ok	landeseite
+essstuhl-kissen-aus-chenille-rutschfest-waschb-052992	1529293543142076416	16	9.94	ok	landeseite
+memory-foam-stuhlkissen-fur-langes-sitzen-943680	1528633442089578496	16	11.50	ok	landeseite
+reisetasche-zur-lastenreduktion-612900	2408260530411613100	16	8.73	ok	landeseite
+baby-huftsitz-leichtreise-68e355	27E58447-D11B-4081-BB4C-A074A628B28E	16	16.33	ok	landeseite

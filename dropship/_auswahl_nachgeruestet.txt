@@ -5662,3 +5662,6 @@
 16821100872071	Farbe:3:3	2026-12-21	mini-trinkbecher-mit-usb-trinkzubereiter-390080
 16820922155399	Farbe:3:3	2026-12-21	faltbare-trinkflasche-mit-karabiner-095616
 16820921172359	Farbe:4:4	2026-12-21	sport-trinkflasche-aus-tritan-900-ml-66bf78
+16820920844679	Farbe:2:2	2026-12-21	salatbecher-mit-zwei-schichten-194944
+16820917272967	Farbe:6:6	2026-12-21	tragbarer-mixer-mit-akku-380-ml-619136
+16820916945287	Farbe:5:5	2026-12-21	rutschfeste-sport-yogamatte-aus-pvc-und-leinen-99bf6e

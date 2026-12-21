@@ -103,8 +103,8 @@ Bestand im CJ-Lager CN: 5'394, 8'405, je 30'000 und 28'793. Alles ist lieferbar.
 
 ## Prüfungen
 
-- `--selbsttest`: 111 von 111 grün. Er prüft die Regeln einzeln, simuliert Läufe gegen einen Attrappen-Shop (Probe, Rest, Deckel, Frische, stiller Fehlschlag, Rücklesen, Geschwister, Abbruch, Rückweg über zwei Läufe) und spielt die Shop-Klasse mit einem gespielten gql durch.
-- `--mutation`: alle 64 Mutanten rot, die unveränderte Kopie an einem anderen Pfad ist grün. Jede Schutzbedingung hat dabei einen Fall, in dem nur sie entscheidet.
+- `--selbsttest`: 120 von 120 grün (Bauer 111, Prüfer +9). Er prüft die Regeln einzeln, simuliert Läufe gegen einen Attrappen-Shop (Probe, Rest, Deckel, Frische, stiller Fehlschlag, Rücklesen, Geschwister, Abbruch, Rückweg über zwei Läufe, Teil-Rückweg `NUR`, Rücklesen nach dem Rückweg, Tagessperre im echten Lauf, EK-Anstieg im Wächter, Wertleiter mit zwei Ankern) und spielt die Shop-Klasse mit einem gespielten gql durch.
+- `--mutation`: alle 72 Mutanten rot (Bauer 64, Prüfer +8), die unveränderte Kopie an einem anderen Pfad ist grün. Jede Schutzbedingung hat dabei einen Fall, in dem nur sie entscheidet.
 - `tools/taegliche_pruefungen.py`:
   - neue Zeilen GOOGLE-PREIS (Art «wache»), GOOGLE-PREIS-TEST und GOOGLE-PREIS-MUTATION;
   - `--selbsttest`: OK (346);
