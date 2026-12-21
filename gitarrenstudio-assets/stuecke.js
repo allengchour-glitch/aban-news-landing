@@ -324,7 +324,7 @@ window.Stuecke = (() => {
 
   // Eine Leinwand für den Kurs und alle Stücke. Während des Kamerawechsels
   // bleibt dieselbe Audiouhr massgeblich, auch mitten in einer Schleife.
-  let buehne = null, plan = null;
+  let buehne = null, plan = null, nachspiel = null, bildfehler = false, blick = 'lehrer';
   function ausblenden(fehler = false) {
     if (buehne) {
       $('nah').removeEventListener('webglcontextlost',ausfall);
@@ -335,11 +335,16 @@ window.Stuecke = (() => {
     $('stStudio').hidden = true;
     $('stOhneBild').hidden = !fehler;
   }
-  function ausfall() { ausblenden(true); }
+  function ausfall() {
+    bildfehler = true;
+    ausblenden(true);
+    $('st3D').hidden = modus === 'hoer';
+  }
   function haltung() {
     const muster = plan?.muster || aktuell().muster;
-    Handbild.reset(muster,bpm,schritte(stueck),true);
-    if (plan) Handbild.run(muster,bpm,plan.uhr,plan.runden);
+    const tempo = plan?.tempo || bpm;
+    Handbild.reset(muster,tempo,schritte(stueck),true);
+    if (plan) Handbild.run(muster,tempo,plan.uhr,plan.runden,plan.wechsel);
     else Handbild.wake();
   }
   function kamera(blick) {
@@ -352,6 +357,8 @@ window.Stuecke = (() => {
       $('nah').addEventListener('webglcontextlost',ausfall);
     }
     if (!buehne.camera(blick)) return ausfall();
+    bildfehler = false;
+    $('st3D').hidden = true;
     $('st3D').setAttribute('aria-pressed','true');
     for (const b of $('stWinkel').children) b.setAttribute('aria-pressed',b.dataset.blick === blick);
     if (neu) haltung();
@@ -380,12 +387,16 @@ window.Stuecke = (() => {
       nr > 1 ? 'Weiter ab Takt ' + nr + ' von ' + takte.length : 'Vier Schläge zum Einzählen · ' + takte.length + ' Takte';
     knopf();
     blatt();
-    $('st3D').hidden = hoer;
+    nachspiel?.zeigen(modus === 'vor');
+    $('st3D').hidden = hoer || !bildfehler;
     if (hoer) { ausblenden(); hoeren(); }
     else if (buehne) haltung();
+    else if (!bildfehler) kamera(blick);
+    else $('stOhneBild').hidden = false;
   }
   function stopp() {
     ++lauf;
+    nachspiel?.aus();
     bandAus();
     plan = null;
     if (buehne) Handbild.stop(true);
@@ -396,7 +407,7 @@ window.Stuecke = (() => {
     $('stTipp').setAttribute('aria-pressed',false);
     knopf();
   }
-  function aendern(fn, weiter = spielt) {
+  function aendern(fn, weiter = spielt && !nachspiel?.aktiv()) {
     stopp();
     fn();
     merken();
@@ -472,6 +483,65 @@ window.Stuecke = (() => {
       status.textContent = 'Ton konnte nicht starten. Bitte erneut versuchen.';
     }
   }
+  function begleiten() {
+    if (modus !== 'vor' || !stueck) return;
+    stopp();
+    const token = lauf, steps = schritte(stueck);
+    const status = meldung => { $('stueckStatus').textContent = meldung; };
+    const gruppe = einzeln ? [aktuell()] : auswahl().filter(k=>k.nr>=nr);
+    const art = $('stSpur').value;
+    if (art === 'klick') {status('Für den Vergleich eine hörbare Stimme wählen.');return;}
+    const aufgaben = gruppe.map(k=>({...k,muster:spur(k.muster,art)})).filter(k=>/[^.]/.test(k.muster));
+    if (!aufgaben.length) {status('Hier pausiert die gewählte Stimme.');return;}
+    spielt = true;
+    knopf();
+    status('Mit Kopfhörern spielen · Mikrofon wird vorbereitet');
+    let stelle, ergebnis, vorher;
+    function markieren() {
+      const felder = (band?.mitte || $('stTab')).querySelectorAll('.stSpalte');
+      if (stelle != null) felder[stelle]?.classList.add('stProbe');
+      if (ergebnis) for (const z of ergebnis.ziele) felder[z.i].dataset.antwort=z.art;
+    }
+    function reaktion() {
+      if (buehne && ergebnis && !ergebnis.still) Handbild.rueckblick?.({
+        treffer:ergebnis.gut,gesamt:ergebnis.ziele.length,extra:ergebnis.extra
+      });
+    }
+    nachspiel.starten({
+      takte:aufgaben, bpm, steps, status,
+      takt(k,tempo,ziel) {
+        nr=k.nr; stelle=ziel; ergebnis=null; vorher=null;
+        $('stueckTempo').textContent=tempo;
+        blatt(null); markieren(); merken();
+      },
+      bereit(muster,uhr) {
+        plan={muster,uhr,runden:1,tempo:240/(uhr.interval*steps),wechsel:{play:.5}};
+        if(buehne)haltung();
+      },
+      schritt(i,antwort) {
+        if(vorher!==antwort){
+          vorher=antwort;
+          blatt(antwort?null:aktuell(),antwort?aktuell():null,i);
+          markieren();
+        }
+        lichtAn(i);
+        $('stueckFill').style.width=((nr-1+(i+1)/steps)*100/takte.length)+'%';
+      },
+      zeigen(r) {
+        ergebnis=r;stelle=r.fehler?.i;
+        plan=null;
+        if(buehne)Handbild.stop();
+        lichtAn(-1);blatt(null);markieren();
+        status('Takt '+nr+' · '+r.gut+' von '+r.ziele.length+' bestätigt');
+        if(r.fehler)reaktion();
+      },
+      ende() {
+        if(lauf!==token)return;
+        stopp();merken();anzeigen();markieren();reaktion();
+        status('Mikrofon aus · Takt '+nr);
+      }
+    });
+  }
   function waehlen(id, ab) {
     merken(); stopp(); ausblenden();
     const eigen = (id === 'eigen'||id === 'probe') && !!window.Musikraum;
@@ -496,6 +566,9 @@ window.Stuecke = (() => {
       liste(id === 'profi'); return;
     }
     const s = stueck;
+    const params = new URL(location.href).searchParams;
+    const kameraWunsch = params.get('stueck')===id ? params.get('kamera') : '';
+    blick = ['lehrer','links','rechts'].includes(kameraWunsch) ? kameraWunsch : 'lehrer';
     teil = -1; einzeln = false; modus = 'mit'; test = 2;
     fortschritt = lesen(s);
     takte = ablauf(s);
@@ -531,6 +604,7 @@ window.Stuecke = (() => {
     if (window.Livebegleiter?.hoert || window.Livebegleiter?.wartet) window.Livebegleiter.stoppen(true);
     waehlen(id,ab);
     if (!$('stuecke').open) $('stuecke').showModal();
+    if (buehne) Handbild.wake();
   }
   async function hinweis(e) {
     const b = e.target.closest('[data-stueck-tipp]');
@@ -547,6 +621,7 @@ window.Stuecke = (() => {
   }
   function init() {
     const dlg = $('stuecke'); if (!dlg) return;
+    nachspiel = window.Nachspielen?.erstellen(begleiten);
     const pads = document.createElement('div');
     pads.id = 'stPads';
     pads.hidden = true;
@@ -555,7 +630,7 @@ window.Stuecke = (() => {
     $('stTab').before(pads);
     pads.onclick = e => {
       const b = e.target.closest('[data-st-pad]');
-      if(!b || modus==='hoer') return;
+      if(!b || modus==='hoer' || nachspiel?.aktiv()) return;
       const key=b.dataset.stPad;
       if (!spielt) {
         stopp();
@@ -585,8 +660,8 @@ window.Stuecke = (() => {
     $('stLangsam').onclick = () => aendern(() => { bpm = bpm === stueck.bpm/2 ? stueck.bpm : stueck.bpm/2; });
     $('stLoop').onclick = () => aendern(() => { einzeln = !einzeln; });
     $('stueckPlay').onclick = spielen;
-    $('st3D').onclick = () => buehne ? ausblenden() : kamera('lehrer');
-    for (const b of $('stWinkel').children) b.onclick = () => kamera(b.dataset.blick);
+    $('st3D').onclick = () => kamera(blick);
+    for (const b of $('stWinkel').children) b.onclick = () => { blick=b.dataset.blick; kamera(blick); };
     $('stueckModus').onclick = e => {
       const b = e.target.closest('[data-modus]');
       if (b && b.dataset.modus !== modus) aendern(() => { modus = b.dataset.modus; },false);
@@ -644,10 +719,6 @@ window.Stuecke = (() => {
     const params = new URL(location.href).searchParams;
     const id = params.get('stueck');
     if (id === 'profi' || id === 'eigen' || id === 'probe' || id === 'alle' || STUECKE.some(s => s.id === id)) oeffnen(id,Number(params.get('takt')));
-    const blick = params.get('kamera');
-    if (stueck && ['lehrer','links','rechts'].includes(blick)) {
-      requestAnimationFrame(() => { if (dlg.open && stueck?.id === id && modus !== 'hoer' && !buehne) kamera(blick); });
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init); else init();
   return Object.freeze({ablauf, dauer, vormachen, urteil, spalte, spur, zaehlzeit, oeffnen});

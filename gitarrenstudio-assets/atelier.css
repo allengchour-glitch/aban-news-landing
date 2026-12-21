@@ -1,0 +1,220 @@
+/* Unterrichtsseite. Dialoge, Vollbild und der mobile Kursdialog behalten
+   jeweils ihre eigene Gestaltung. */
+body{background:#121210 radial-gradient(ellipse at 20% 12%,#28211b,transparent 52rem) no-repeat}
+body>:is(.mast,main.layout,footer.wrap){
+ --ink:#131311;--box:#1d1d1b;--soft:#2b2b28;--line:#ffffff17;
+ --text:#f8f4eb;--grey:#bcbab2;--green:#c7ed85;
+ --schrift:Georgia,"Iowan Old Style","Times New Roman",serif;
+ --breite:clamp(1220px,164dvh,1410px);
+ color:var(--text)
+}
+body>:is(main.layout,footer.wrap),.mast .wrap{width:min(var(--breite),94%)}
+body>main.layout{margin-top:16px;gap:24px}
+@media(min-width:951px){
+ body>main.layout{grid-template-columns:minmax(0,1fr) clamp(306px,26vw,364px)}
+}
+.mast{background:#161614;border-color:#ffffff14}
+.mast .top{min-height:64px;gap:10px}
+.mast .brand img{width:35px;height:35px}
+.mast .top h1{font-size:21px;letter-spacing:-.052em;font-weight:800}
+.mast .top nav{gap:3px}
+.mast .top nav :is(button,a){color:#d4d2ca;border-radius:9px;font-size:13px;font-weight:650;gap:7px}
+.mast .top nav #tune{color:var(--green);background:#c6ed8410}
+.mast .top nav #direktSuno svg{color:inherit}
+.mast .top nav svg{stroke-width:1.7}
+@media(min-width:951px) and (max-width:1120px){
+ .mast .top nav :is(button,a){padding-inline:8px;font-size:12px}
+ .mast .top h1{font-size:18px}
+}
+@media(max-width:950px){
+ .mast .top{min-height:56px}
+ .mast .studioNav{background:#1a1a18f7;border-color:#ffffff21;box-shadow:0 -4px 18px #100f0d40}
+ .mast .top .studioNav :is(button,a){font-size:clamp(10px,2.8vw,13px);gap:4px}
+ .mast .top .studioNav :is(button,a):active{background:#34362d;color:var(--green)}
+}
+@media(max-width:660px){
+ body>:is(main.layout,footer.wrap),.mast .wrap{width:calc(100% - 24px)}
+ .mast .top{gap:6px}
+ .mast .top h1{font-size:17px}
+ .mast .brand img{width:27px;height:27px}
+ .mast .top nav:first-of-type button{font-size:12px;gap:4px;padding-inline:6px}
+}
+@media(max-width:375px){
+ body>:is(main.layout,footer.wrap),.mast .wrap{width:calc(100% - 16px)}
+ .mast .top{gap:3px}
+ .mast .top h1{font-size:15px}
+ .mast .top nav:first-of-type button{padding-inline:4px;font-size:11px}
+}
+
+/* Die fünf Kurse bilden eine durchgehende Registerleiste. */
+main.layout .paths{
+ padding:0;gap:clamp(8px,1.9vw,32px);border:0;border-bottom:1px solid var(--line);
+ border-radius:0;background:none;margin:0 0 15px;justify-content:space-between
+}
+main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath){
+ flex:0 1 auto;min-height:43px;padding:0 4px;gap:8px;border-radius:0;
+ color:var(--grey);background:none;font-size:14px;font-weight:650
+}
+main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath)[aria-pressed=true]{box-shadow:0 2px var(--green);color:var(--green);font-weight:800}
+main .paths #percPath span{margin-left:-4px}
+main .paths #proPath span{margin-left:-8px}
+@media(max-width:1090px){
+ main.layout .paths{gap:2px}
+ main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath){font-size:13px}
+}
+@media(max-width:660px){
+ body>main.layout{margin-top:2px}
+ main.layout .paths{margin-bottom:10px}
+ main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath){padding-inline:2px;font-size:clamp(11px,3.2vw,14px);min-height:42px}
+}
+
+/* Titel und Bildregie teilen sich die Kopfzeile. Der eigentliche
+   Zeichenbereich bleibt für die Gitarre und die Handansichten frei. */
+main .stage,main .guide,main>#sidebar{border-color:#ffffff17;border-radius:18px;box-shadow:0 12px 36px #0002}
+main .stage{background:var(--box)}
+main .stage>.intro{
+ position:static;max-width:none;padding:12px 268px 12px 22px;min-height:80px;
+ display:flex;flex-direction:column;justify-content:center;background:#201f1b;text-shadow:none
+}
+main .stage>.intro #category{
+ display:flex;align-items:center;gap:9px;font-size:10px;font-weight:750;letter-spacing:.15em;margin-bottom:3px
+}
+main .stage>.intro #category:before{content:"";width:19px;height:2px;background:currentColor;flex:none}
+main .stage>.intro #title{
+ font:normal clamp(30px,2.7vw,42px)/1.04 var(--schrift);letter-spacing:-.035em;
+ color:#fff9ec;overflow-wrap:anywhere
+}
+main .stage>.intro #title.long{font-size:clamp(25px,2.15vw,32px)}
+main .stage:not(.testing):has(>.intro) #nowPlaying{display:none}
+main #photo:not(.grossBild){background:#181815}
+main #photo.hand:not(.grossBild):after{background:none}
+main #photo:not(.grossBild) :is(#view,#voice,#grossStart){
+ background:#ffffff08;border:1px solid #ffffff26;color:#f8f4ec;border-radius:10px;
+ font-size:13px;font-weight:700;min-height:40px;gap:7px
+}
+main #photo:not(.grossBild) #view{background:#272720}
+main #photo:not(.grossBild) :is(#view,#voice,#grossStart) svg{width:18px}
+main #photo:not(.grossBild) #voice[aria-pressed=true]{background:var(--green);color:var(--ink)}
+main #photo:not(.grossBild) #camBtns{background:#252522;border:1px solid #ffffff21;border-radius:12px;bottom:8px}
+main #photo:not(.grossBild) #camBtns button{border-radius:8px}
+main #photo:not(.grossBild) #camBtns [aria-pressed=true]{background:#f6f1e6;color:#181815}
+main #photo.hand:not(.grossBild) #listen{
+ right:20px;bottom:7px;width:50px;height:50px;background:#fff8e8;color:#191915;box-shadow:0 4px 14px #0003
+}
+main #photo.hand:not(.grossBild) #listen svg{width:26px}
+main .stage>.intro+#photo:not(.grossBild) #grossStart{top:-61px;right:18px}
+main .stage>.intro+#photo:not(.grossBild) #voice{top:-61px;right:130px}
+@media(min-width:1101px){
+ body:not(.trommeln) main .stage:not(.studying,.teaching) #photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) .buehnenMass{
+  height:clamp(365px,calc(100dvh - 365px),620px);max-height:54vw
+ }
+ body:not(.trommeln,.reise) main .stage:not(.studying) #photo.hand:not(.grossBild) #saitenanzeige{
+  bottom:13px;left:auto;right:88px;transform:none;background:none;border:0;box-shadow:none
+ }
+}
+@media(max-width:660px){
+ main .stage,main .guide{border-radius:15px}
+ main .stage>.intro{min-height:65px;padding:9px 156px 9px 13px}
+ main .stage>.intro #category{font-size:9px;gap:6px;letter-spacing:.08em}
+ main .stage>.intro #category:before{width:12px}
+ main .stage>.intro #title{font-size:clamp(22px,6.3vw,32px)}
+ main .stage>.intro #title.long{font-size:clamp(18px,5.1vw,25px)}
+ main #photo:not(.grossBild) :is(#view,#grossStart,#voice){min-height:37px;padding-inline:9px;font-size:12px;gap:5px}
+ main .stage>.intro+#photo:not(.grossBild) #grossStart{top:-51px;right:10px}
+ main .stage>.intro+#photo:not(.grossBild) #voice{top:-51px;right:106px;min-width:37px;font-size:0;gap:0;padding:0}
+ main #photo.hand:not(.grossBild) #listen{bottom:5px;right:12px;width:44px;height:44px}
+ main #photo.hand:not(.grossBild) #camBtns{bottom:5px}
+}
+@media(max-width:365px){
+ main .stage>.intro{padding-right:103px}
+ main .stage>.intro+#photo:not(.grossBild) #grossStart{min-width:37px;padding:0}
+ main .stage>.intro+#photo:not(.grossBild) #grossStart span{display:none}
+ main .stage>.intro+#photo:not(.grossBild) #voice{right:54px}
+}
+
+/* Einzelstunde, Vorführung und freies Üben */
+main #unterricht{background:#20201d;border-top:1px solid var(--line)}
+main #unterricht>.teacherRow:first-child{gap:9px;align-items:center}
+main #unterricht>.teacherRow:first-child>button,main #mehr>summary{
+ background:#2f2f2b;color:#f3f0e8;border:1px solid #ffffff13;border-radius:10px;min-height:44px;font-weight:700
+}
+main #unterricht>.teacherRow:first-child :is(#einzel,#teach[aria-pressed=true]){
+ background:var(--green);color:#1b2114;font-weight:800
+}
+main #unterricht>.teacherRow:first-child #einzel{padding-inline:18px}
+main #unterricht>.teacherRow:first-child>button svg{width:18px;height:18px}
+main #mehr{margin-top:0}
+main #mehr>summary{background:none;gap:6px;justify-content:center;color:#dfddd6}
+main #mehr .mehrListe{background:#252520;max-height:min(50dvh,330px);overflow:auto}
+main #mehr .mehrListe button{color:var(--text);white-space:normal;text-align:left}
+main .controls{padding-block:13px}
+main .controls :is(#mode,.speed){background:#121211}
+main :is(#mode,.bars) button[aria-pressed=true]{background:#383832;color:#f8f4eb}
+main .controls .togs button{border-color:#ffffff2b}
+main .controls .togs button[aria-pressed=true]{background:#34392b;border-color:#c7ed854d}
+main .sheet .cell[data-note="."] b{background:#2b2b28;color:#a5a398}
+main .sheet .cell b{border-radius:6px}
+main .guide h2,main>#sidebar #courseTitle{font:normal 30px/1.15 var(--schrift);letter-spacing:-.035em}
+main .guide details{padding-top:13px;border-top:1px solid var(--line)}
+main .guide summary{color:#e3e0d6}
+@media(max-width:660px){
+ main #unterricht{padding:9px 10px}
+ main #unterricht>.teacherRow:first-child{display:flex;gap:4px;justify-content:space-between}
+ main #unterricht>.teacherRow:first-child>button,main #unterricht>.teacherRow:first-child #einzel,main #mehr>summary{
+  padding:0 7px;gap:4px;min-height:42px;font-size:12px;border-radius:8px
+ }
+ main #unterricht>.teacherRow:first-child>button{flex:1 1 auto}
+ main #mehr{margin-left:0}
+ main .controls{padding:10px;gap:7px}
+ main .guide h2{font-size:25px}
+}
+@media(max-width:459px){
+ main #unterricht>.teacherRow:first-child>button svg,main #mehr>summary span{display:none}
+}
+@media(max-width:359px){
+ main #unterricht{padding-inline:6px}
+ main #unterricht>.teacherRow:first-child{gap:3px}
+ main #unterricht>.teacherRow:first-child>button,main #unterricht>.teacherRow:first-child #einzel,main #mehr>summary{padding-inline:4px;font-size:11px}
+ main .controls .togs{gap:4px}
+ main .controls .togs button{width:38px;height:40px}
+ main .controls .speed button{min-width:29px;padding-inline:5px}
+}
+
+/* Kursverlauf rechts. Der Kurs in der mobilen Bibliothek ist unabhängig. */
+main>#sidebar{background:#1c1c19;top:12px}
+main>#sidebar .courseHead{background:linear-gradient(135deg,#302c24,transparent 80%);padding:21px 21px 16px}
+main>#sidebar #progress{font-size:12px;font-variant-numeric:tabular-nums}
+main>#sidebar .track{height:4px;margin-top:14px;background:#ffffff1c}
+main>#sidebar #weiter{
+ background:#ffffff08;color:var(--text);border:1px solid #ffffff21;border-radius:11px;
+ padding:10px 13px;min-height:64px;margin-top:16px
+}
+main>#sidebar #weiter small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:1;color:var(--green)}
+main>#sidebar #weiter svg{background:var(--green);color:#171714;width:34px;height:34px;border-radius:50%;padding:8px}
+main>#sidebar #stunde{margin-top:19px}
+main>#sidebar #stunde>b{font-size:12px;font-weight:700;color:#d1cabd}
+main>#sidebar #stunde ol{gap:2px;margin-top:6px}
+main>#sidebar #stunde li{padding-left:32px}
+main>#sidebar #stunde li:before{
+ top:50%;transform:translateY(-50%);width:23px;height:23px;font-size:11px;
+ color:#e9e5db;background:#393831;font-variant-numeric:tabular-nums
+}
+main>#sidebar #stunde li:not(:last-child):after{content:"";position:absolute;left:11px;top:calc(50% + 14px);height:calc(100% - 26px);width:1px;background:#ffffff26}
+main>#sidebar #stunde button{background:none;padding:6px 7px;gap:2px;line-height:1.32}
+main>#sidebar #stunde button span{font-size:10px;color:#bfb9ad;letter-spacing:.09em}
+main>#sidebar #stunde button strong{font-size:14px;font-weight:650}
+main>#sidebar .chapter>button{gap:10px;font-size:15px;font-weight:750}
+main>#sidebar .chapter>button em{color:#cdc9c1;background:#ffffff0d}
+main>#sidebar .level i:not(.yes){background:#58574e}
+main>#sidebar .group{padding-inline:12px;gap:2px;scrollbar-color:#59584e transparent}
+main>#sidebar .group button{border-radius:9px;padding:9px 12px;min-height:46px;gap:11px}
+main>#sidebar .group button:not([aria-current=true]){color:#e0ddd6}
+main>#sidebar .group [aria-current=true]{color:var(--green);background:#c7ed8512;box-shadow:inset 2px 0 var(--green)}
+main>#sidebar .group .id,main>#sidebar .group small{font-variant-numeric:tabular-nums}
+main>#sidebar .badge{background:#c7ed8510}
+@media(hover:hover){
+ main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath):hover,main>#sidebar .group button:hover,main>#sidebar #stunde li button:hover,
+ main>#sidebar #weiter:hover,main>#sidebar .chapter>button:hover,main #mehr>summary:hover{background:#ffffff0b;color:white}
+ main #photo:not(.grossBild) #listen:hover{background:var(--green)}
+}
+main.layout :is(button,summary,a,select):focus-visible{outline:2px solid var(--green);outline-offset:-2px}

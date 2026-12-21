@@ -90,6 +90,7 @@ in float glanz;
 in vec4 attr,hautUV;
 in vec3 gewebepunkt;
 uniform vec3 axisX,axisY;
+uniform mat4 pose;
 uniform sampler2DShadow depthMap;
 uniform highp int part, quality;
 uniform vec4 snap;
@@ -162,60 +163,95 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
   if(part==3) {
     vec3 p=world;
     // Unter dem beweglichen Scheitel bleibt auch die Kopfhaut im Haarton.
-    if(mat==1&&p.y>9.&&p.z<3.){mat=2;c=vec3(57.,36.,29.)/255.;}
-    // Umgebungsschatten der Brauen und der Nase bleiben am Kopf befestigt.
-    if(mat==1){
-      vec2 q=vec2(abs(p.x)-3.58,p.y-.22);
-      float socket=exp(-dot(q*q,vec2(.25,.43)));
-      float cheek=exp(-dot(pow(abs(q-vec2(1.,-3.1)),vec2(2.)),vec2(.19,.41)));
-      float under=exp(-.62*p.x*p.x-3.*(p.y+4.63)*(p.y+4.63));
-      float ax=abs(p.x);
-      float vorne=smoothstep(2.,6.,p.z);
-      float wange=exp(-.15*q.x*q.x-.54*(q.y+1.33)*(q.y+1.33));
-      float lid=exp(-.41*q.x*q.x-.90*(q.y-1.16)*(q.y-1.16));
-      c*=vec3(.996,.998,1.012);
-      c*=1.-.124*socket-.18*under-.096*lid;
-      c*=vec3(1.)+vec3(.038,-.023,-.016)*cheek+vec3(.018,-.025,-.016)*wange;
-      c*=1.-.21*smoothstep(5.,8.,p.y)-.13*smoothstep(6.,9.8,ax);
-      float nase=exp(-2.2*p.x*p.x-.34*(p.y+2.5)*(p.y+2.5))*vorne;
-      c+=vec3(.042,.034,.027)*nase;
-      // Sanfter Übergang von der Wange zu den Bartwurzeln.
-      float seite=max(ax-6.4,0.);
-      float kante=-6.15+.31*(ax-3.)+.31*seite*seite;
-      float bart=smoothstep(2.95,3.62,ax)*smoothstep(-1.2,.65,kante-p.y)*smoothstep(.9,2.5,p.z);
-      float kinn=(1.-smoothstep(1.25,3.6,ax))*smoothstep(7.8,9.95,-p.y)*vorne;
-      c=mix(c,vec3(.272,.164,.126),.91*max(bart,kinn));
-      if(p.y<-5.8&&p.z>5.)c*=1.-.145*smoothstep(1.7,3.4,ax);
-      float detail=1.-smoothstep(.12,.62,4.5*fwidth(p.x)+2.*fwidth(p.y));
-      if(quality<2)c*=1.+.038*detail*noise1(4.5*p.x+2.*p.y+noise1(3.*p.y-p.x)*3.);
-    }
-    if(mat==2||mat==3) {
-      bool haar=mat==2&&p.y>4.45;
-      // Strähnen folgen dem Scheitel, kurze Barthaare der Kieferlinie.
-      float f=haar?p.y-.44*p.x+.057*p.x*p.x+.12*p.z:
-         mat==3?p.x-.055*p.y*p.x+.24*p.z:p.y+.072*p.x;
-      float pixel=fwidth(f);
-      float welle=sin(3.75*f+.28*p.x);
-      float grob=noise1(2.35*f+.21*p.y+.07*p.y*p.y);
-      float fein=1.-smoothstep(.08,.36,pixel);
-      float strich=quality<2?noise1(5.8*f+.39*welle+.19*p.y):0.;
-      c*=1.+.19*grob*(1.-smoothstep(.14,.49,pixel))+fein*(.41*strich+.036*welle);
-      if(haar){
-        float licht=exp(-.18*(p.y+.14*p.x-10.5)*(p.y+.14*p.x-10.5));
-        c*=vec3(.97,.94,.93)+licht*vec3(.18,.14,.10);
-      }else if(mat==3){
-        c*=.80+.30*smoothstep(-12.,-5.,p.y);
-        c*=1.-.23*exp(-.22*p.x*p.x-.9*(p.y+8.28)*(p.y+8.28));
+    if(mat==1&&p.y>7.24+.025*p.x*p.x-.22*max(0.,4.3-p.z)){mat=2;c=vec3(57.,36.,29.)/255.;}
+    float ax=abs(p.x),vorne=smoothstep(2.,6.,p.z);
+    bool bart=mat==3||(mat==2&&p.y<-.45&&p.z>2.);
+    if(mat==1||bart){
+      // Die Bartdichte wächst über Wange, Kinn und Oberlippe hinweg.
+      // Alle Flächen teilen sich denselben Verlauf bis zur Haarwurzel.
+      vec2 q=vec2(ax-3.32,p.y-.04*sign(p.x));
+      // An den Lidern und den Bartwurzeln den Lichtübergang zum
+      // Gesicht abrunden. Der lokale Bezug folgt der Drehung des Kopfs.
+      float innen=vorne*exp(-.203*q.x*q.x-.31*q.y*q.y);
+      float sockel=bart?.72:min(1.,2.23 * innen);
+      if(sockel>.005){
+        vec3 flaeche=mat3(pose)*normalize(vec3(p.x*.093,p.y*.045,p.z*.123));
+        N=normalize(mix(N,flaeche,sockel));
+        diffuse=max(0.,dot(N,L));
+        visibility=mix(visibility,.89,sockel*.89);
       }
-      gloss=haar?.084:.037;
-      rough=haar?23.:28.;
-      saum=haar?1.18:.75;
-      schimmer=vec3(1.,.77,.58);
+      float socket=exp(-dot(q*q,vec2(.25,.45)));
+      vec2 w=q-vec2(.94,-2.62);
+      float cheek=exp(-dot(w*w,vec2(.19,.39)));
+      float under=exp(-.62*p.x*p.x-3.*(p.y+4.63)*(p.y+4.63));
+      float lid=exp(-.32*q.x*q.x-.91*(q.y-1.16)*(q.y-1.16));
+      float linie=q.y-.81+.227*q.x*q.x-.044*q.x;
+      float crease=exp(-.56*q.x*q.x-36.*linie*linie);
+      float tear=q.y+1.15-.21*q.x*q.x;
+      float rim=exp(-.66*q.x*q.x-10.*tear*tear);
+      if(bart)c=vec3(.859,.573,.416);
+      c=mix(c,vec3(.859,.573,.416),.72*min(1.,innen));
+      c*=vec3(.966,1.03,1.098);
+      c*=1.-vorne*(.154*socket+.22*under+.18*lid+.27*crease+.055*rim);
+      c+=vec3(.029,-.026,-.013)*vorne*cheek;
+      c*=1.-.17*smoothstep(4.7,7.4,p.y)-.078*smoothstep(5.6,9.8,ax);
+      float nase=exp(-1.9*p.x*p.x-.34*(p.y+2.5)*(p.y+2.5))*vorne;
+      c+=vec3(.042,.026,.018)*nase;
+      float px=max(fwidth(p.x),fwidth(p.y));
+      float fein=1.-smoothstep(.06,.28,px);
+      vec2 uv=vec2(p.x+.27*p.y-.41*sign(p.x)*min(p.z-8.,0.),p.y-.16*p.x);
+      float korn=(quality<2&&fein>.001)?fleck(uv*vec2(12.,11.))-.5:0.;
+      c*=1.+.045*fein*korn;
+      if(p.y<.85&&(bart||ax<8.25)){
+        float seite=max(ax-5.,0.);
+        float kante=-6.14+.41*(ax-2.85)+.29*seite*seite;
+        float bewegung=.18*noise1(3.4*ax)+.12*fein*korn;
+        float wange=smoothstep(1.92,3.42,ax)*smoothstep(-1.54,1.68,kante-p.y+bewegung);
+        float kinn=smoothstep(7.58,9.64,-p.y+bewegung+.70*exp(-2.21*p.x*p.x));
+        float lippe=exp(-1.95*pow(abs(p.y+5.71+.094*ax),2.))*(1.-smoothstep(2.52,3.63,ax));
+        float dichte=max(kinn,max(wange,.97*lippe*vorne))*smoothstep(-.6,2.,p.z);
+        if(bart)dichte=max(dichte,.12+.72*smoothstep(5.32,10.,-p.y));
+        float stoppel=0.;
+        if(quality<2&&fein>.001)stoppel=fleck(vec2(13.46*uv.x-.36*p.x*p.y,5.7*p.y+.83*p.x))-.5;
+        vec3 wurzel=mix(vec3(.286,.196,.155),vec3(.213,.142,.117),smoothstep(6.,11.,-p.y));
+        wurzel*=1.+fein*(.53*stoppel+.47*korn);
+        c=mix(c,wurzel,min(.956,dichte+.24*fein*korn*dichte));
+        if(bart){
+          diffuse=max(0.,(dot(N,L)+.33)/1.33);
+          gloss=.014;saum=.56;shade=.63+.37*visibility;
+        }
+      }
+    }
+    if(mat==2&&!bart) {
+      bool braue=p.y<3.73&&p.z>5.55&&ax<6.4;
+      // Der Wirbel am Scheitel teilt zwei Kammrichtungen. Engere
+      // Strähnen laufen am Ohr nach unten statt quer über die Schläfe.
+      float seite=smoothstep(5.12,8.03,ax);
+      float f=p.y-.33*p.x+.064*p.x*p.x+.24*p.z+.13*sin(.78*p.x+.26*p.y);
+      f=mix(f,.76*p.z-.49*ax+.086*p.y*p.y,seite);
+      if(braue)f=p.y+.18*ax-.26*exp(-.61*(ax-4.)*(ax-4.));
+      float px=fwidth(f);
+      float fein=1.-smoothstep(.08,.31,px);
+      float breiter=1.-smoothstep(.19,.67,px);
+      float grob=noise1(2.86*f+.11*p.x);
+      float strich=quality<2?noise1(11.42*f+.49*grob+.44*p.x):0.;
+      float licht=exp(-.18*(p.y+.14*p.x-10.08)*(p.y+.14*p.x-10.08));
+      c=mix(c,vec3(.193,.135,.118),.55);
+      c*=1.+breiter*.17*grob+fein*.53*strich;
+      if(quality<2&&fein>.001){
+        float satt=1.-smoothstep(.036,.15,px);
+        c+=vec3(.122,.092,.058)*satt*(fleck(vec2(13.7*f,.81*p.x+.47*p.y))-.5);
+      }
+      c+=vec3(.035,.019,.009)*licht;
+      if(braue)c+=vec3(.082,.063,.05)*(.6+smoothstep(4.4,6.3,ax));
+      gloss=braue?.018:.056;rough=braue?28.:18.;
+      saum=braue?.46:1.12;
+      schimmer=vec3(1.,.81,.69);
     }
     if(mat==4){
       float rand=smoothstep(1.45,2.91,abs(p.x));
-      c*=vec3(.975,1.013,1.04)*(1.-.35*rand);
-      c*=1.-.24*smoothstep(-7.,-6.27,p.y);
+      c*=vec3(1.025,1.14,1.17)*(1.-.26*rand);
+      c*=1.-.16*smoothstep(-7.,-6.27,p.y);
       gloss=.071*(1.-rand);
       rough=33.;shade=.36+.64*visibility;
       schimmer=vec3(1.,.75,.74);
@@ -231,18 +267,18 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
     if(mat>=6&&mat<=8){
       // Iris, Reflex und Augapfel teilen sich eine Oberfläche. So
       // verschwindet die Pupille beim Blick nach unten nicht im Auge.
-      vec2 ort=vec2(p.x-sign(p.x)*3.46,p.y);
-      vec2 iris=(ort-blick*vec2(.47,.52))/vec2(.78,.75);
+      vec2 ort=vec2(p.x-sign(p.x)*3.22,p.y-.041*sign(p.x)-.053);
+      vec2 iris=(ort-blick*vec2(.47,.52))/vec2(.704,.69);
       float r=length(iris);
       float aa=clamp(fwidth(r)*.68,.025,.40);
       float u=atan(iris.y,iris.x+.00001);
       float fibre=(.13*sin(28.*u+3.*r)+.11*cos(18.*u-5.*r))*(1.-smoothstep(.04,.20,aa));
-      vec3 eye=mix(vec3(.54,.42,.259),vec3(.166,.342,.321),smoothstep(.34,.73,r));
+      vec3 eye=mix(vec3(.57,.356,.153),vec3(.253,.31,.242),smoothstep(.34,.73,r));
       eye*=.94+fibre-.34*iris.y;
       eye=mix(eye,vec3(.060,.099,.112),smoothstep(.71,.96,r));
       eye=mix(vec3(.024,.038,.043),eye,smoothstep(.43-aa,.52+aa,r));
       float socket=length(ort*vec2(.58,.92));
-      vec3 white=vec3(.924,.918,.891)*(.98-.198*socket-.20*smoothstep(.01,.75,p.y));
+      vec3 white=vec3(.892,.834,.785)*(.906-.196*socket-.245*smoothstep(.01,.68,p.y));
       vec3 result=mix(eye,white,smoothstep(1.-aa,1.+aa,r));
       float reflex=1.-smoothstep(.056,.165+aa*.57,length(iris-vec2(-.305,.29)));
       float himmel=1.-smoothstep(.02,.13+aa*.41,length(iris-vec2(.395,.17)));
@@ -256,10 +292,11 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
   if(mat==1){
     skin=1.;
     diffuse=max(0.,(dot(N,L)+.18)/1.18);
-    gloss=part==3?.056:.045;
+    gloss=part==3?.035:.045;
     if(part==4){
       float sehne=abs(world.x)-1.57-.29*(world.y-25.);
       float falte=.085*exp(-1.16*sehne*sehne)-.061*exp(-.75*(sehne-1.1)*(sehne-1.1));
+      c*=vec3(.924,1.022,1.092);
       c*=.80+.17*smoothstep(27.,33.,world.y)*(1.-smoothstep(34.,39.,world.y))+falte;
     }
     rough=38.;
@@ -267,41 +304,46 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
     c*=vec3(.99,.968,.985);
   }
   if(mat==11){
-    gloss=.024;
-    rough=11.;
-    schimmer=vec3(.75,.91,.95);
-    saum=1.13;
+    // Gebürsteter Baumwolltwill. Die Naht und die Schussfäden besitzen
+    // feste Stoffkoordinaten, auch wenn der Unterarm angehoben wird.
+    gloss=.014;
+    rough=8.;
+    schimmer=vec3(.95,.83,.90);
+    saum=.58;
     if(part==5){
-      // Längskoordinate des Ärmels statt Weltkoordinaten. So wandert
-      // die Naht beim Anheben des Arms nicht durch den Stoff.
       float d=attr.w;
-      float px=fwidth(d);
-      float saum=1.-smoothstep(.09,.52+.63*px,abs(d-24.5));
-      float stich=1.-smoothstep(.03,.14+.38*px,abs(d-25.));
-      c*=1.+(.15*stich-.18*saum)*(1.-smoothstep(.54,1.5,px));
-      if(quality<2)c*=1.+.047*sin(12.2*d)*(1.-smoothstep(.14,.31,px));
+      float px=clamp(fwidth(d),.025,1.);
+      float naht=abs(d-36.8);
+      float stich=abs(d-36.15);
+      float rand=exp(-naht*naht/(.095+.48*px));
+      float faden=exp(-stich*stich/(.012+.17*px));
+      c*=1.+(.21*faden-.33*rand)*(1.-smoothstep(.72,1.74,px));
+      if(quality<2)c*=1.+.042*sin(14.6*d)*(1.-smoothstep(.12,.33,px));
     }else{
-      float diagonal=world.y+.41*world.x-.18*world.z;
-      float fein=1.-smoothstep(.16,.48,1.84*fwidth(diagonal));
-      if(quality<2)c*=1.+fein*.065*sin(11.56*diagonal)*cos(5.9*world.x);
+      vec3 p=world;
+      float diagonal=p.y+.48*p.x-.21*p.z;
+      float fein=1.-smoothstep(.13,.4,fwidth(diagonal));
+      if(quality<2)c*=1.+fein*(.045*sin(13.1*diagonal)*cos(6.9*p.x)+.044*noise1(18.*diagonal));
       if(part==4){
-        vec3 p=world;
         float unterKinn=exp(-.011*p.x*p.x-.041*(p.y-26.)*(p.y-26.));
-        float naht=abs(p.x)+.48*p.y-.17*p.z-23.2;
-        float px=clamp(fwidth(naht),.025,.74);
-        float kante=.23*exp(-naht*naht/(.045+.24*px));
-        float garn=.18*exp(-pow(abs(naht+.42),2.)/(.019+.13*px));
-        float falte=p.y+.56*abs(p.x)+.08*p.z;
-        float zug=exp(-.028*(abs(p.x)-14.)*(abs(p.x)-14.)-.012*(p.y-17.)*(p.y-17.));
-        c*=1.-.245*unterKinn+(.064*sin(falte*1.81)+.052*cos(.73*falte))*zug;
-        c*=1.+(garn-kante)*smoothstep(11.,17.,p.y)*smoothstep(.5,3.,p.z);
+        float falte=p.y+.57*abs(p.x)+.12*p.z;
+        float zug=exp(-.031*(abs(p.x)-14.)*(abs(p.x)-14.)-.014*(p.y-17.)*(p.y-17.));
+        c*=1.-.235*unterKinn+(.068*sin(falte*1.61)+.043*cos(.79*falte))*zug;
+        float mitte=exp(-.15*p.x*p.x)*smoothstep(6.,9.,p.z);
+        float abstand=p.y+.13*p.x*p.x-23.25;
+        c*=1.-.21*mitte*exp(-abstand*abstand*.49);
       }
     }
+    c*=1.+.061*tr;
   }
   if(mat==12){gloss=.28;rough=22.;schimmer=vec3(1.,.81,.49);}
   vec3 key=vec3(.694,.642,.584)*diffuse*shade;
   vec3 fill=vec3(.339,.365,.426)+.115*max(0.,dot(N,V));
   float spot=gloss*pow(max(0.,dot(N,normalize(L+V))),rough);
+  if(part==3){
+    key*=vec3(.88,.914,.96);
+    fill+=vec3(.023,.018,.017);
+  }
   vec3 color=c*(key+fill)+schimmer*spot*shade;
   vec3 edge=vec3(.50,.847,.951)*pow(max(0.,dot(N,normalize(vec3(.94,.38,-.39)))),2.2);
   edge+=vec3(1.,.602,.31)*pow(max(0.,dot(N,normalize(vec3(-.76,.72,-.39)))),2.);
@@ -514,7 +556,7 @@ void main(){
   float vignette=dot(shadowPos.xy-.5,shadowPos.xy-.5);
   result*=1.-.58*vignette;
   if(part==0&&abs(world.z)<.001)result+=vec3(.067,.065,.051)*exp(-.004*pow(abs(world.x+world.y*.61-16.),2.))*lit;
-  if(unterarm||part==1||(part==2&&attr.r>.8&&attr.g<.65))result=haut(result,diff,lit);
+  if(unterarm||part==1||(part==2&&attr.r>.8&&attr.g<.65))result=haut(result*vec3(.924,1.022,1.092),diff,lit);
   if(part==0 && glanz>0.){
     // Saitenreflex bleibt unter der Fingerkuppe und folgt der Note.
     vec3 licht=vec3(.20,1.,.89)*(.72+.28*lit);
@@ -667,37 +709,43 @@ function makeSleeve(left) {
   const pole=left?[-.05,-1,-.18]:[-.98,-.23,.46];
   const upper=left?33.5:31.1,lower=27.6, sectors=24;
   const raw=[],faces=[],attrs=[];
-  const shirt=0x205056,seam=0x397578,edge=0xf6b462,skin=0xdb926a,strap=0x16242d;
+  const shirt=0x363546,seam=0x484658,edge=0xce986a,skin=0xdb926a,strap=0x38272a;
+  const garn=0x776779,schatten=0x262634;
   function strip(top,rows,base,folds=0) {
     for(let r=0;r<rows.length;r++){
       const [d,wide,deep,color=base]=rows[r];
       const huegel=(a,w)=>Math.exp(-((d-a)**2)/(w*w));
       const kante=folds*(top?Math.max(0,Math.min(1,(d+4)*.26,(36-d)*.23)):1);
-      const druck=top?1-.087*huegel(9.5,9.8):1;
-      const saum=top?1-.14*huegel(5.4,.79)-.08*huegel(23,1.6):1-.14*huegel(19,1.2);
+      const druck=top?1-.105*huegel(9.5,9.8):1;
+      const saum=top?1-.09*huegel(5.4,.79):1-.14*huegel(19,1.2);
       for(let i=0;i<sectors;i++){
         const theta=i*Math.PI*2/sectors, c=Math.cos(theta),s=Math.sin(theta);
         // Beim Beugen staucht sich der Stoff in der Armbeuge. Die
         // Schrägfalten und der Fadenlauf sind am Schnitt befestigt.
-        const falte=top?huegel(6.3+1.22*c,3.1)+.69*huegel(21-1.8*s,6.7):huegel(21.5-1.7*s,4.2);
+        const falte=top?huegel(5.8+1.6*c,5.5)+.53*huegel(18-1.9*s,5.1):huegel(21.5-1.7*s,4.2);
         const crease=kante*(.69*Math.sin(3*theta+d*.13)+.39*Math.cos(5*theta-d*.2));
         const zug=falte*kante*Math.cos(1.46*d+1.8*s+.51*c);
-        const rr=druck*(1+.051*crease+.078*zug);
+        const rr=druck*(1+.038*crease+.047*zug);
         const v=attrs.length/4, next=i===sectors-1?v+1-sectors:v+1;
         if(r>0)faces.push(v-sectors,v,next-sectors,next-sectors,v,next);
-        raw.push(top?1:0,c*wide*rr,d+.45*crease+zug*.18,s*deep*rr);
-        const tone=folds&&color!==edge?saum*(1+.087*crease+.128*zug):1;
+        const innen=top&&d< -10.6;
+        raw.push(top&&!innen?1:0,c*wide*rr,d+(innen?lower:0)+.35*crease+zug*.17,s*deep*rr);
+        const faden=base===seam&&color===garn&&i%3===0?.66:1;
+        const tone=folds&&color!==edge?saum*faden*(1+.072*crease+.102*zug):1;
         attrs.push(((color>>16)&255)*tone/255,((color>>8)&255)*tone/255,(color&255)*tone/255,d);
       }
     }
   }
-  // Die weichen Kappen umschliessen die Gelenke auch bei starker Beugung.
-  strip(true,[[-6.16,.02,.02],[-5.75,2.26,2.26],[-4.84,3.87,3.86],[-3.4,5.16,5.18],
-    [-1.68,5.98,6.01],[0,6.2,6.2],[3.6,6.45,6.54],[5.4,6.27,6.4],[6.3,6.7,6.89],
-    [8.1,6.85,6.85],[10.4,6.51,6.65],[15,6.92,6.8],[21.8,7.13,7.29],[26.2,7.49,7.51],
-    [28,7.58,7.68],[29.4,7.68,7.73],[31.1,7.67,7.53],[33.2,7.31,7.16],
-    [35.2,6.91,6.82],[37.2,6.24,6.31],[38.45,5.83,5.57],[40.4,4.74,4.56],
-    [42.6,2.71,2.51],[43.8,.02,.02]],shirt,.81);
+  // Ein zusammenhängender Ärmel vom Umschlag über den Ellbogen bis
+  // zur schrägen Raglannaht, deren letzter Ring am Rumpf vernäht wird.
+  strip(true,[[-12.6,5.15,5.05],[-10.55,5.77,5.56],[-9.45,5.87,5.7],[-8.22,5.98,5.82],
+    [-7.31,5.91,5.84],[-6.2,6.27,6.1],[-4.5,6.21,6.16],[-3.1,6.46,6.32],
+    [-1.6,6.48,6.4],[0,6.59,6.48],[1.8,6.55,6.43],[3.4,6.66,6.61],[4.8,6.89,6.7],
+    [5.61,6.54,6.6],[6.48,6.82,6.76],[8.14,6.61,6.64],[9.8,6.8,6.88],
+    [11.4,6.81,6.91],[13.7,6.87,6.91],[17.,6.97,6.92],[19,7.08,7.08],
+    [21.7,7.26,7.13],[24,7.3,7.18],[26.2,7.39,7.31],[29.,7.48,7.32],
+    [31.3,7.5,7.4],[33.7,7.47,7.42],[35.6,7.42,7.44],[36.16,7.53,7.51],
+    [36.8,7.4,7.41],[37.1,7.42,7.46]],shirt,.94);
   if(left)strip(false,[[-.64,.01,.01],[-.21,1.69,1.07],[.13,2.15,1.37],
     [.30,2.55,1.83],[.61,2.64,1.92],[.98,2.71,1.99],[1.46,2.81,2.12],[2.45,3.03,2.36],
     [3.5,3.28,2.78],[4.6,3.39,2.9],[5.8,3.51,3.08],[7.1,3.68,3.24],[9.4,3.97,3.52],
@@ -705,12 +753,12 @@ function makeSleeve(left) {
   else strip(false,[[-.94,.04,.04],[-.71,1.45,1.08],[-.51,1.9,1.41],
     [-.14,2.38,1.69],[.36,2.86,2.43],[1.5,3.13,2.64],[5.6,3.51,3.08],
     [9.4,3.97,3.52],[13.45,4.35,3.97],[16.,4.79,4.28]],skin);
-  strip(false,[[13.2,4.26,3.92],[13.5,4.91,4.82],[13.97,5.44,5.36],
-    [15,5.73,5.55],[19.05,5.91,5.76],[20.55,6.07,6.04],[22.76,5.85,5.91],
-    [24.31,6.11,6.07],[26.35,6.26,6.22],[27.6,6.12,6.08]],shirt,.88);
-  strip(false,[[13.61,4.97,4.92],[13.68,5.26,5.12],[13.95,5.61,5.52],
-    [14.39,5.94,5.89],[17.56,6.25,6.12],[17.87,6.18,6.05],[18.05,5.72,5.65]],seam,.49);
-  strip(false,[[14.55,6.04,5.97],[14.94,6.09,6.03]],edge,.49);
+  // Umgelegter Saum mit einer vertieften Doppelnaht.
+  strip(false,[[13.17,4.19,3.79,schatten],[13.3,4.77,4.55,schatten],
+    [13.57,5.21,5.05],[13.89,5.63,5.46],[14.32,5.84,5.71],[14.56,5.81,5.69],
+    [14.69,5.83,5.71,garn],[14.82,5.82,5.69],[15.16,5.85,5.72],[17.23,6.06,5.95],
+    [17.47,5.98,5.87],[17.62,6.03,5.93,garn],[17.78,6.05,5.94],
+    [18.13,5.86,5.75,schatten],[18.26,5.54,5.43,schatten]],seam,.58);
   if(!left){
     strip(false,[[.14,2.91,2.48],[.23,3.19,2.83],[.47,3.31,2.91],[2.91,3.48,3.04],
       [3.12,3.41,2.96],[3.22,3.13,2.71]],strap);
@@ -720,7 +768,7 @@ function makeSleeve(left) {
   const xyz=new Float32Array(raw.length/4*3),f=new Uint16Array(faces),attr=new Float32Array(attrs);
   // Oberkante der Gitarrendecke im lokalen Raum, alle 2 cm ab x = −16.
   const rand=[6.9,12.37,15.52,17.34,18.47,19.33,19.93,20,19.8,19.1,18,16.3,14.5,13.4,12.6,12.6,13.4,14.1,14.6];
-  function pose(shoulder,wrist,instrument,pts,jacket){
+  function pose(shoulder,wrist,instrument,pts,jacket,naht){
     const span=add(wrist,shoulder,-1);
     const dist=Math.max(.01,Math.sqrt(dot(span,span))),axis=unit(span);
     // Schnittkreis der beiden Gliedlängen. Der Pole-Vektor legt die
@@ -750,23 +798,32 @@ function makeSleeve(left) {
     for(let i=0,j=0;i<raw.length;i+=4,j+=3){
       const k=raw[i],o=k?elbow:wrist,u=across[k],v=dirs[k];
       const x=raw[i+1],y=raw[i+2]*scales[k],z=raw[i+3];
-      if(k&&y>21){
-        if(y!==last){
-          // Den Stoff über die Schulter zum Schlüsselbein führen. Die
-          // Querschnitte drehen sich dabei kontinuierlich zum Brustkorb.
-          const d=y/scales[1],r=Math.min(1,Math.max(0,(d-21)/13));
-          const t=r*r*(3-2*r),sign=left?-1:1;
-          const innen=[0,1,2].map(j=>sign*jacket[j]-.28*jacket[8+j]+.095*jacket[4+j]);
-          const ziel=add(shoulder,innen,d-30.3);
-          const achse=unit(add(add(v,v,-t),innen,t));
-          const turn=unit(cross(v,achse)),mate=cross(turn,v),next=cross(turn,achse);
-          const adjust=a=>add(a,add(next,mate,-1),dot(mate,a));
-          dx=adjust(u);dz=adjust(normal);
-          const gerade=add(o,v,y);
-          root=add(gerade,add(ziel,gerade,-1),t);
-          last=y;
+      if(k&&raw[i+2]<10.6){
+        // Die Aussenseite folgt einem weiten Bogen. Innen wird der Stoff
+        // beim Anwinkeln gestaucht und legt sich in schräge Falten.
+        const d=raw[i+2],t=Math.min(1,Math.max(0,(d+10.6)/21.2));
+        const a=add(elbow,dirs[0],-10.6),b=add(elbow,v,10.6*scales[1]);
+        const tx=unit(add(add(dirs[0],dirs[0],-t),v,t));
+        const ex=unit(cross(tx,normal));
+        const druck=Math.sin(t*Math.PI);
+        for(let jx=0;jx<3;jx++){
+          const mitte=a[jx]*(1-t)**2+2*t*(1-t)*elbow[jx]+b[jx]*t*t;
+          xyz[j+jx]=mitte+ex[jx]*x*(1-.13*druck)+normal[jx]*z;
         }
-        for(let p=0;p<3;p++)xyz[j+p]=root[p]+x*dx[p]+z*dz[p];
+        continue;
+      }
+      if(k&&attr[i+3]>19){
+        const d=attr[i+3],t=(d-19)/(37.1-19),q=1-t;
+        const w=((i/4+(left?12:5))%sectors)*3;
+        const sign=left?1:-1;
+        for(let h=0;h<3;h++){
+          const ziel=naht[w]*jacket[h]+naht[w+1]*jacket[4+h]+naht[w+2]*jacket[8+h]+jacket[12+h];
+          const start=elbow[h]+v[h]*19*scales[1]+u[h]*x+normal[h]*z;
+          const a=start+v[h]*8;
+          const b=ziel+sign*jacket[h]*9.7-jacket[4+h]*1.45+
+            jacket[8+h]*(naht[w+2]*.075+1.1);
+          xyz[j+h]=q*q*q*start+3*q*q*t*a+3*q*t*t*b+t*t*t*ziel;
+        }
         continue;
       }
       if(!k&&y<weite){
@@ -842,20 +899,29 @@ function performer(model,hands){
    const front=44*14,kragen=front+26*5,ende=kragen+28*8;
    const attr=Float32Array.from(decode(data.c,Uint8Array).subarray(0,ende*4),(a,i)=>i%4===3?a:a/255);
    // Die alten Knöpfe und Taschen sind getrennte Netze hinter dem Kragen.
-   const f=decode(data.f,Uint16Array).filter(i=>i<ende);
+   const dreiecke=decode(data.f,Uint16Array),rumpfIndex=[];
+   // Je 8 x 4 Felder an den Flanken ausschneiden. Der Ausschnitt hat
+   // exakt 24 Kanten, identisch zur Auflösung der Ärmel.
+   for(let i=0;i<dreiecke.length;i+=3){
+     const tri=dreiecke.subarray(i,i+3);
+     if(tri.some(k=>k>=ende))continue;
+     if(tri.every(k=>k>=352&&k<572&&Math.min(k%22,22-k%22)<=4))continue;
+     rumpfIndex.push(...tri);
+   }
+   const f=new Uint16Array(rumpfIndex);
    const rumpf=[[19,20.6,11.76,0],[23.4,21.55,10.62,.85],
      [26.62,18.53,9.64,1.86],[28.34,11.72,8.13,5.12],[28.45,5.5,6.1,6.6]];
    const hals=[[19,11.4,10.1],[23.6,7.1,6.5],[28.6,5.87,5.24],[35,5.33,5.43],[41,6,6]];
-   const bund=[[7.47,8.09,28.74,24,55,61],[7.46,8.06,28.89,218,189,135],
-     [7.32,7.99,28.99,227,212,177],[7.12,7.82,28.86,69,110,112],
-     [9.42,9.34,27.65,18,43,50],[9.22,9.11,28.26,59,113,114],
-     [8.32,8.67,28.56,47,102,104],[5.53,6.71,28.37,16,38,42]];
+   const bund=[[7.45,8.07,28.71,32,30,43],[7.42,8.04,28.83,110,92,98],
+     [7.38,7.94,28.96,78,67,83],[7.12,7.82,28.86,56,49,67],
+     [9.42,9.34,27.65,22,21,32],[9.22,9.11,28.26,71,67,85],
+     [8.32,8.67,28.56,52,48,66],[5.53,6.71,28.37,24,22,36]];
    const gewichte=new Float32Array(ende*2);
    const basis=p.subarray(0,ende*3),punkte=new Float32Array(basis.length);
-   const mesh=model(f,attr);
    for(let i=0;i<ende;i++){
      const j=i*3;
      if(i<front){
+       attr.set([54/255,53/255,70/255,11],i*4);
        const last=Math.floor(i/44)-9;
        if(last>=0){
          const s=sin(i%44*tau/44),c=cos(i%44*tau/44);
@@ -878,6 +944,27 @@ function performer(model,hands){
      gewichte[2*i]=ease((y-3)/14)*ease((32-y)/8)*ease((z+2)/11);
      gewichte[2*i+1]=ease((Math.abs(x)-6)/12)*ease((y-9)/13);
    }
+   const loch=[22,0].map(start=>{
+     const ids=[];
+     const punkt=(r,i)=>ids.push(44*r+(start+i+44)%44);
+     for(let i=0;i>=-4;i--)punkt(8,i);
+     for(let r=9;r<=12;r++)punkt(r,-4);
+     for(let i=-3;i<=4;i++)punkt(12,i);
+     for(let r=11;r>=8;r--)punkt(r,4);
+     for(let i=3;i>=1;i--)punkt(8,i);
+     return ids;
+   });
+   // Die Stoffkante bildet ein ovales Armloch. Über die Brust geht
+   // sie in einem flachen Bogen in die schräge Schulternaht über.
+   const schnitt=[[19.2,14.4,0],[19,14.55,1.83],[18.5,14.98,3.62],[17.8,15.63,5.25],
+     [17.1,16.62,6.72],[16.85,19.43,7.48],[16.75,22.53,7.19],[15.73,24.95,6.35],
+     [14.27,26.33,5.42],[13.15,27.11,4.29],[12.48,27.72,2.93],[12.01,28.14,1.47],[11.8,28.34,0]];
+   loch.forEach((rand,seite)=>rand.forEach((i,k)=>{
+     const [x,y,z]=schnitt[Math.min(k,24-k)];
+     basis.set([seite?x:-x,y,(k<=12)!==!!seite?z:-z],3*i);
+   }));
+   const mesh=model(f,attr);
+   mesh.naht=loch.map(()=>new Float32Array(72));
    // Der Stoff folgt der Atmung und dem jeweiligen Schulterblatt.
    // Am Hals und an der Sitzfläche bleiben die Übergänge fest.
    mesh.anschmiegen=(atem,rechts,links)=>{
@@ -887,6 +974,10 @@ function performer(model,hands){
        punkte[j]=x*(1+.007*brust);
        punkte[j+1]=basis[j+1]+.23*brust+heben;
        punkte[j+2]=basis[j+2]+.47*brust+.38*heben;
+     }
+     for(let k=0;k<2;k++)for(let i=0;i<24;i++){
+       const j=3*loch[k][i];
+       for(let h=0;h<3;h++)mesh.naht[k][3*i+h]=punkte[j+h];
      }
      mesh.update(punkte);
    };
@@ -933,7 +1024,8 @@ function performer(model,hands){
        const i=jawIds[k], m=colors[4*i+3], x=xyz[3*i], y=xyz[3*i+1];
        if(m===5){
          const top=.39*Math.sqrt(arch(x))-.24;
-         jawDelta[k*3+1]=mix(jawDelta[k*3+1],top,.46);
+         jawDelta[k*3+1]=mix(jawDelta[k*3+1],top,.31);
+         jawDelta[k*3+2]+=.11*arch(x);
        }else if(y< -7.65){
          jawDelta[k*3+2]-=.32*ease((-y-7.65)/4.1);
        }
@@ -974,8 +1066,8 @@ function performer(model,hands){
        const [ids,delta]=deltas[k];
        for(let j=0;j<ids.length;j++){
          const i=ids[j],w=eyeWeight(i);
-         delta[3*j]*=1-.19*w;
-         delta[3*j+1]*=1-.27*w;
+         delta[3*j]*=1-.245*w;
+         delta[3*j+1]*=1-.338*w;
          // Zähne behalten beim Runden der Lippen ihre Breite und Tiefe.
          if(colors[4*i+3]===5&&k!==0&&k!==13){
            delta[3*j]*=.09;delta[3*j+2]*=.09;
@@ -983,9 +1075,37 @@ function performer(model,hands){
        }
      }
      for(let i=0;i<xyz.length/3;i++){
-       const w=eyeWeight(i),x=xyz[3*i];
-       xyz[3*i]-=.19*(x-Math.sign(x)*3.54)*w;
-       xyz[3*i+1]*=1-.27*w;
+       // Am Ruhemodell formen. Die Teile der Augen, des Kiefers und
+       // der Haare bleiben auch bei einer Kopfbewegung deckungsgleich.
+       const j=i*3,w=eyeWeight(i),x=xyz[j],y=xyz[j+1],z=xyz[j+2];
+       const m=colors[4*i+3],a=Math.abs(x),side=Math.sign(x);
+       const front=ease((z-2)/4),temple=pulse(y-1.45,2.48);
+       const cheek=pulse(y+2.65,1.74)*pulse(a-4.84,2.37);
+       const jaw=ease((-y-3.36)/5.95);
+       const hollow=pulse(y+5.16,2.28)*pulse(a-6.36,2.35);
+       const chin=pulse(y+10.22,1.84)*pulse(a,2.73);
+       xyz[j]=x*(.956-.075*jaw-.019*temple-.044*hollow+.022*cheek)
+         -.245*(x-side*3.54)*w+.054*front*pulse(y+3.88,2.1);
+       xyz[j+1]=y*(1-.338*w)+.013*(a-3.54)*w+.031*side*w
+         +.33*jaw*ease(a/6.3)+.059*x*pulse(y+6.5,1.4)*front*.33;
+       const brow=pulse(y-1.88,1.4)*pulse(a-3.6,2.18);
+       const nose=pulse(y+3.73,1.47);
+       xyz[j+2]=z+front*(.29*cheek-.44*hollow+.24*chin+.164*brow-.28*w+
+         nose*(.26*pulse(a-1.17,.59)-.16*pulse(a,.68))+.16*pulse(x,.82)*pulse(y+1.3,1.93));
+       if(m===2&&y>1.65&&y<3.67&&z>5.7){
+         // Etwas flachere, nach aussen schmaler auslaufende Brauen.
+         xyz[j+1]=1.88+.77*(y-2.52)-.155*side+.31*pulse(a-4.2,1.74)-.059*(a-3.6);
+         xyz[j+2]-=.21;
+       }
+       if((m===2||m===1)&&y>3.7){
+         // Kürzere Schläfen, links höher gekämmte Tolle und eine
+         // unregelmässige Kontur im Gegenlicht.
+         const lift=ease((y-3.7)/3.9);
+         const sweep=.52*pulse(x+3.72,3.23)-.58*pulse(x-5,2.3);
+         xyz[j+1]+=lift*(sweep-.145*(y-7)+.047*sin(2.36*x+z)+.03*sin(3.14*z-y));
+         xyz[j]-=lift*.65*pulse(y-11,2.6);
+         xyz[j+2]+=lift*(.16*sin(.86*x+.43*y)-.17);
+       }
      }
    }
    mesh.morph=weights=>{
@@ -1188,9 +1308,9 @@ function performer(model,hands){
    const brow=glide('brauen',.38*(antwort?.heben||0)+.13*zuwendung+.16*focus+.19*luft-.10*greifen+(speaking?.12+.44*stress+.41*lift+.36*neu:.065+.21*bob+.26*listenNow),.04)-.15*blink;
    const hairBob=glide('nachlauf',bob+.55*(drehung-blickseite)*down,.082);
    const hair=glide('haare',.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16+.21*nod,.059);
-   const teeth=clamp(jaw*7.5)*(1-.19*round)-jaw;
+   const teeth=clamp(jaw*6.6)*(1-.16*round)-.76*jaw;
    face.morph([jaw,blink,max(0,eyes),smile,round,hair,jaw*round,max(0,-eyes),blink*smile,
-     brow+.20*sin(drift*1.53)+.12*pause,brow*.73+.16*cos(drift*1.27)-.12*pause,close,up*(1-blink),teeth,
+     brow+.119*sin(drift*1.53)+.12*pause,brow*.79+.11*cos(drift*1.27)-.12*pause,close,up*(1-blink),teeth,
      smile*.58+.35*freude+.41*wide+.26*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
      round,fv,tongue*clamp(jaw*4.2)]);
    const fuss=.45*strength*(1-.36*luft+.12*impuls+.11*fluss*breath);
@@ -1237,7 +1357,7 @@ function performer(model,hands){
      // Der Spielarm kommt von oben über die Zarge.
      shoulder[2]+=side?1.3+.43*greifen:2.85+.36*zug;
      const arm=arms[side];
-     const netz=arm.pose(shoulder,point(instrument,joint),instrument,pts,jacket);
+     const netz=arm.pose(shoulder,point(instrument,joint),instrument,pts,jacket,torso.naht[side]);
      const welt=feld&&feld.map((v,i)=>[0,1,2].map(j=>instrument[j]*v[0]+instrument[j+4]*v[1]+instrument[j+8]*v[2]+(i===3?instrument[j+12]:0)));
      arm.mesh.update(netz,netz,welt);
    }

@@ -535,6 +535,25 @@
         }
         return;
       }
+      // Ein zufälliges Geräusch ergibt noch keine spielbare Runde. Die
+      // Mindestdeckung bezieht sich auf die erwarteten Anschläge, nicht Pausen.
+      const matched=result.length-stats.miss;
+      // Wenn bereits fast jeder Einzähler mit demselben kleinen Versatz
+      // zurückkommt, könnte das Mikrofon den Lautsprecher mitbewerten.
+      const offsets=[...r.vorlauf.values()];
+      const mean=offsets.reduce((a,b)=>a+b,0)/Math.max(1,offsets.length);
+      const echo=offsets.length>=3&&Math.max(...offsets)-Math.min(...offsets)<.025&&
+        r.hits.filter(t=>Math.abs(t-Math.round(t/beat)*beat-mean)<.025).length>=Math.max(2,r.hits.length*.6);
+      if(teacher&&(echo||matched<Math.min(result.length,Math.max(2,Math.ceil(result.length*.4)))||
+          extra.length>Math.max(1,matched*.5))){
+        feedback.replaceChildren();
+        for(const {mark} of cells)mark.hidden=true;
+        state.textContent=r.hits.length?'Signal unklar':'Kein Anschlag erkannt';
+        if(griff){griff.dataset.wert='';griff.textContent='Keine sichere Klangmessung.'}
+        teacher.feedback({reliable:false,echo,hits:r.hits.length,extra:extra.length,matched,result,stats});
+        feedback.scrollIntoView({block:'nearest',behavior:'instant'});
+        return;
+      }
       const klang=ohr?auswerten(r,result):null;
       state.textContent=stats.ok+' von '+result.length+' im Takt';
       feedback.replaceChildren();
@@ -579,8 +598,8 @@
           start();
         },()=>{teacher?.stop();recording?.pause();FragDaniel.oeffnen(true)});
       }
-      if(!pc)add('strong',feedback,'← '+stats.early+' früh · → '+stats.late+' spät');
-      if(!pc)add('p',feedback,'× '+stats.miss+' verpasst · + '+extra.length+' zusätzlich');
+      if(!pc&&!teacher)add('strong',feedback,'← '+stats.early+' früh · → '+stats.late+' spät');
+      if(!pc&&!teacher)add('p',feedback,'× '+stats.miss+' verpasst · + '+extra.length+' zusätzlich');
       if(ladder&&!pc){
         const times=result.map(x=>x.delta).filter(t=>t!==null).sort((a,b)=>a-b);
         const n=times.length;
@@ -596,13 +615,21 @@
       else if(stats.early>stats.late)tip='Du bist oft etwas voraus. Zähl leise mit und warte auf den nächsten Puls.';
       else if(stats.late>stats.early)tip='Bereite die Hand vor dem Schlag vor. Ein Bluetooth-Kopfhörer kann den Klick verzögern.';
       else if(stats.early)tip='Lass den Fuss gleichmässig mitwippen und probiere es 5 BPM langsamer.';
-      // Der Live-Lehrer spricht den Tipp. Zum Nachlesen bleibt er in der Auswertung.
-      const spoken=teacher&&$('.liveSound')?.getAttribute('aria-pressed')==='true'&&window.Unterricht?.clip(195);
-      if(!spoken&&!pc)add('p',feedback,tip);
-      teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,klang,pc,faster:nextBpm!==null});
+      if(!teacher&&!pc)add('p',feedback,tip);
+      const focus=teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,klang,pc,
+        faster:nextBpm!==null,locations,extraTimes:extra,step,exact,ohne:r.ohne});
+      if(teacher){
+        // Nur Zeitwerte der abgeschlossenen Übung, niemals Audiodaten.
+        document.dispatchEvent(new CustomEvent('atelier:treffer',{detail:{
+          hits:stats.ok,total:result.length,extra:extra.length,matched,bpm,steps,pattern,
+          exactMs:Math.round(exact*1000),focusIndex:focus?.index??pc?.index??null,
+          result:result.map(({index,kind,delta})=>({index,kind,delta}))
+        }}));
+        if(active!==dispose||run||!root.isConnected)return;
+      }
       details.hidden=false;detail.replaceChildren();
-      if(pc)feedback.scrollIntoView({block:'nearest',behavior:'instant'});
-      if(spoken&&!pc)add('p',detail,tip);
+      if(pc||teacher)feedback.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(teacher&&!pc)add('p',detail,stats.early+' früh · '+stats.late+' spät · '+stats.miss+' verpasst · '+extra.length+' zusätzlich');
       if(pc){
         add('p',detail,stats.early+' früh · '+stats.late+' spät · '+stats.miss+' verpasst · '+extra.length+' zusätzlich');
         add('p',detail,'Streuung = mittlerer absoluter Abstand zum eigenen Puls (Median). Der Vergleich nutzt dasselbe Tempo, Klickmuster und dieselbe Anzahl Treffer.','bc-sub');
@@ -746,7 +773,7 @@
       root.classList.remove('pcFertig');
       teacher?.prepare();
       bereit();
-      const r={hits:[],rms:[],ohne:root.classList.contains('pcOhne'),start:Infinity,record:recording?.arm(),griffe:[],ziele:[]};
+      const r={hits:[],rms:[],vorlauf:new Map(),ohne:root.classList.contains('pcOhne'),start:Infinity,record:recording?.arm(),griffe:[],ziele:[]};
       run=r;
       const alive=()=>r===run && root.isConnected && !document.hidden;
       for(const {mark} of cells)mark.hidden=true;
@@ -778,6 +805,10 @@
             r.bis=data.bis;
           }else{
             const t=data.at-r.start-r.output-r.capture;
+            if(teacher&&enabled&&t<-gate){
+              const count=Math.round(t/beat);
+              if(count>=-4&&count<=-1&&Math.abs(t-count*beat)<.09)r.vorlauf.set(count,t-count*beat);
+            }
             if(t>=-gate && t<duration){r.hits.push(t);r.rms.push(data.rms)}
           }
         }

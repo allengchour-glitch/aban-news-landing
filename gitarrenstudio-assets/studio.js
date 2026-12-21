@@ -313,7 +313,7 @@
     complete();store();chapters();rhythm();assets();
     window.DanielLader?.wahl({nr,perc,reise,pro,slug:l.slug,fertig:assets});
     window.TippsUI?.zeigen(reise?3:pro?2:perc?1:0,nr);
-    if((reise||pro||drums)&&window.Nah)Handbild.prepare(true);
+    if(window.Nah)Handbild.prepare(true);
   }
   function complete(){
     const done=data.done.includes(nr);
@@ -413,7 +413,9 @@
     complete();store();chapters();
   };
   $('nextLesson').onclick=()=>nr===KURS.length-1?showCourse():select(nr+1);
+  let einzelstunde;
   function stop(){
+    einzelstunde?.schliessen();
     drill.cancel();probe.cancel();
     if($('notenband').childElementCount)Notenband.light($('notenband'),-1);
     ++serial;Zeitlupe.close();Unterricht.cancel();Handbild.stop();Sound.stop();
@@ -794,7 +796,7 @@
     if(pro)document.querySelector('.stage').scrollIntoView({block:'start',behavior:'instant'});
     speak(clip(true),()=>{if(serial===id)stop()}).catch(()=>{if(id===serial)fail()});
   };
-  document.addEventListener('DOMContentLoaded',()=>{loadSpeech();assets();if((pro||reise||l.slug==='drumming')&&!action&&!pop.open)Handbild.prepare(true)});
+  document.addEventListener('DOMContentLoaded',()=>{loadSpeech();assets();if(!action&&$('nah').parentElement===$('photo'))Handbild.prepare(true)});
   $('tune').onclick=$('ear').onclick=ear;
   $('liveClass').onclick=$('perLive').onclick=()=>{
     modal('Live-Timing');
@@ -931,6 +933,17 @@
     get:context,
     listen:next=>{stop();mode=next;rhythm();start()},
     pace:d=>{const teach=action==='teach';speed(d);if(teach)$('teach').click()}
+  });
+  einzelstunde=window.Einzelstunde?.init({
+    get:()=>({kurs:reise?'reise':pro?'pro':perc?'perc':'gitarre',nr,bar,action,l,pro,bpm,pattern,steps:l.a.length,
+      voice:clip(),tip:clip(true),tipText:$('extra').hidden?'':$('extraText').textContent}),
+    name:k=>names[k]||k,detail,stop,
+    play(row,end){
+      Unterricht.cancel(true);
+      action='teach';controls();
+      Unterricht.start({parts:[row],einzeln:true,bpm:row.bpm,reise,noten:reise&&l.solo,steps:l.a.length,light,sign,
+        close:perc,pro,second:l.b,fail,end});
+    }
   });
   load(initial.id??nr);
   // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
