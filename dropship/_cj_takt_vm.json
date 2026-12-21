@@ -1,12 +1,10 @@
 {
  "host": "vm",
- "stunde": "2026-12-21T12:00Z",
- "stand": "2026-12-21T12:10:14Z",
+ "stunde": "2026-12-21T13:00Z",
+ "stand": "2026-12-21T13:46:30Z",
  "fenster_min": 60,
  "summe": 73,
  "skripte": {
-  "cj_category_fill.mjs": 70,
-  "cj_order_engine.py": 2,
-  "cj_fulfill_engine.py": 1
+  "cj_category_fill.mjs": 73
  }
 }

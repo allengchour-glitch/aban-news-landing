@@ -22048,3 +22048,36 @@ gid://shopify/Product/16820425982343	19->0	Verstellbares LED-Hundegeschirr
 gid://shopify/Product/16820426146183	8->0	Schmuckständer aus Bambus
 gid://shopify/Product/16820426998151	12->0	Damen-Portemonnaie aus Kunstleder
 gid://shopify/Product/16820451574151	16->0	Hängetasche aus Oxford-Gewebe
+gid://shopify/Product/16820395016583	19->2	Elektrischer Bauchmuskeltrainer mit App-Steuerung
+gid://shopify/Product/16820456685959	54->3	Tennisball-Sammler mit Korb
+gid://shopify/Product/16820459700615	16->0	Schlagpolster für Taekwondo und Boxen
+gid://shopify/Product/16820462420359	14->0	Sport-Kniebandage mit Silikonpolster
+gid://shopify/Product/16820464124295	29->2	Beinmassagegerät für Fitness und Yoga
+gid://shopify/Product/16820465074567	152->0	Sandalen mit hohem Pfennigabsatz
+gid://shopify/Product/16820467401095	20->0	EMS-Bauchmuskeltrainer mit LCD-Anzeige
+gid://shopify/Product/16820468121991	56->2	Gemüseschneider 4-in-1
+gid://shopify/Product/16820469694855	14->1	Blindenführgeschirr für Hunde
+gid://shopify/Product/16820478280071	13->2	Herren Wanderschuhe mit Gummisohle
+gid://shopify/Product/16820478476679	31->2	Rutschfeste Fitness- und Yogamatte 183 x 61 cm
+gid://shopify/Product/16820480246151	22->0	Hunde-Regenmantel für kleine Hunde
+gid://shopify/Product/16820486734215	25->0	Fitnesskissen für Taille und Bauch
+gid://shopify/Product/16820487455111	39->0	Sneaker mit Schnürung
+gid://shopify/Product/16820494401927	41->0	Herren-Halbschuhe aus Leder
+gid://shopify/Product/16820494991751	28->0	Outdoor-Schlafsack 190 x 75 cm
+gid://shopify/Product/16820496630151	26->1	Badeschuhe mit Gummisohle
+gid://shopify/Product/16820498203015	20->1	Fitnessarmband mit Herzfrequenzmessung
+gid://shopify/Product/16820502659463	69->0	Projektionslampe für Weihnachtsbeleuchtung, 12-Karten, wasse
+gid://shopify/Product/16820502987143	14->1	Elektrische Nagelfräse mit Akku
+gid://shopify/Product/16820503937415	17->0	Camping-Kochset aus Aluminium 1.2 l und 0.62 l
+gid://shopify/Product/16820505280903	42->2	Herren-Fussballschuhe mit Stollen
+gid://shopify/Product/16820508819847	65->0	Isolierflasche aus Edelstahl 500 ml
+gid://shopify/Product/16820514718087	45->0	Tragbarer Lautsprecher mit Radio und Kartensteckplatz
+gid://shopify/Product/16820515012999	17->0	UV-LED-Nagellampe 36 W
+gid://shopify/Product/16820515340679	21->0	Geschirr mit Blumenmuster für Hunde und Katzen
+gid://shopify/Product/16820515930503	11->1	Bluetooth-Lautsprecher in Computer-Form
+gid://shopify/Product/16820516848007	21->0	Kompakter USB-Lautsprecher mit 6 W
+gid://shopify/Product/16820517863815	28->0	Kugellager-Set · 10 Stück
+gid://shopify/Product/16820518584711	51->1	Tragbarer Bluetooth-Lautsprecher
+gid://shopify/Product/16820519633287	29->3	Angelzange aus Edelstahl
+gid://shopify/Product/16820520386951	45->3	Bluetooth-Lautsprecher mit Wecker und Nachtlicht
+gid://shopify/Product/16820526350727	73->1	Nagelsticker für Fussnägel mit 3D-Effekt
