@@ -27,6 +27,10 @@ html.lehrerOffen .stage,html.lehrerOffen .left{overflow:visible}
  grid-area:1/1/2/3;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;min-width:0;object-fit:contain
 }
 #photo.grossBild img{background:#101815}
+/* Bei der Zeitlupe bleibt die Höhenanzeige neben den beiden Vollbildtasten frei. */
+#photo:not(.grossBild) #tapHoehe{right:auto;left:3%}
+#photo.grossBild #tapHoehe{top:var(--randO);right:50%;transform:translateX(50%)}
+#photo.grossBild #treffer[data-seite=links] #zielName{top:max(13%,calc(var(--randO) + 60px))}
 #photo.grossBild #grossStart,#photo.grossBild #grossFrei{top:var(--randO);right:var(--randR);width:44px;height:44px;border-radius:50%;padding:0;box-shadow:0 1px 7px #0003}
 #photo.grossBild #grossStart span{display:none}
 #photo.grossBild #grossStart svg,#photo.grossBild #grossFrei svg{height:22px;width:22px}

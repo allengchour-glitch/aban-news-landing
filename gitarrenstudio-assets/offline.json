@@ -1,6 +1,6 @@
 {
-  "version": "5bd1939acc2c6f41ee5d",
-  "bytes": 154645369,
+  "version": "8dcc5a35cdb822f28e49",
+  "bytes": 154645683,
   "count": 251,
   "files": [
     {
@@ -1180,8 +1180,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/vollbild.css",
-      "bytes": 7715,
-      "sha256": "7ff3195a19a9bceb87f9ec822064dd4aac9b62eb2ba3d5a7334a86e0e6504e10"
+      "bytes": 8029,
+      "sha256": "d23977205f5a33f89d0413e5a33967eb3ace6d68552b90daf7406692d56c9579"
     },
     {
       "url": "/gitarrenstudio-assets/vollbild.js",
