@@ -261,21 +261,26 @@ PRUEFUNGEN = [
     ("ACTIONS-ZEITPLAN", ["python3", "automation/actions_zeitplan_wache.py", "--wache"], "bekannt", "--wache"),
     # 21.12.2026 Index-Automatik (Betreiber «index in 24 h automatisieren», dropship/INDEX-AUTOMATIK-2112.md): die tägliche Index-Runde läuft über die Routine «Index-Runde täglich» und den
     # Workflow .claude/workflows/index-runde.js (Skill betreiber-seite, Abschnitt A0). Drei hermetische Selbsttests — kein Netz, schreiben nur in Wegwerf-Ordner, jeder läuft über eine Kopie
-    # an einem anderen Pfad: Ausschlussliste (Fenster 14 Tage, Status «angeboten», Pfadform, fail-closed bei fehlendem Ledger), die Ampelzeile INDEX-AUTOMATIK des Keepalive (je Zweig ein
-    # Fall, Uhrzeit eingespritzt) und der Trockenlauf des Workflow-Skripts mit Attrappen (Fenster, Saison je Stichtag, Probelauf, kein fest verdrahtetes Datum; Gegenprobe: 24 verschlechterte
-    # Skripte müssen auffallen — wird das Skript umgebaut, die Liste VERSCHLECHTERT im Werkzeug nachziehen). Mutationsproben von Hand mit --mutation (21.12.: 52/52, 35/35, 36/36).
+    # an einem anderen Pfad: Ausschlussliste (Fenster 14 Tage, Status «angeboten», Pfadform, fail-closed bei fehlendem/leerem Ledger und bei jeder unlesbaren Zeile), die Ampelzeile
+    # INDEX-AUTOMATIK des Keepalive (je Zweig ein Fall, Uhrzeit eingespritzt; «steht» erst mit Quittung der Seite), der Trockenlauf des Workflow-Skripts mit Attrappen (Fenster, jede
+    # Saison-Schwelle, Probelauf, kein fest verdrahtetes Datum, Sandbox ohne Node-API; Gegenprobe: 45 verschlechterte + 29 erzeugte Saison-Skripte müssen auffallen — wird das Skript
+    # umgebaut, die Liste VERSCHLECHTERT im Werkzeug nachziehen), der Schreiber tools/index_runde.py (zweite Runde am selben Tag, Haken je Runde, Quittung) und der Bau der Seite
+    # (Haken-ID der Index-Karte, in Node nachgerechnet). Mutationsproben von Hand mit --mutation (21.12. abends: 58/58, 42/42, 41/41, 23/23, 5/5).
     ("INDEX-AUSSCHLUSS-TEST", ["python3", "tools/index_ausschluss.py", "--selbsttest"], "exit", "--selbsttest"),
     ("INDEX-AUTOMATIK-TEST", ["python3", "automation/index_automatik_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("INDEX-WORKFLOW-TEST", [NODE, "tools/workflow_trockenlauf.mjs", "--selbsttest"], "exit", "--selbsttest"),
+    ("INDEX-RUNDE-TEST", ["python3", "tools/index_runde.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("KLICKLISTE-TEST", ["python3", "automation/betreiber_seite/klickliste_bauen.py", "--selbsttest"], "exit", "--selbsttest"),
     # 21.12.2026 Konnektoren-Inventar (Betreiber «alle conector nutzen automatisierung», dropship/KONNEKTOREN-AUTOMATIK-2112.md): KONNEKTOREN-WO liest nur data/konnektoren.json und
     # dropship/ERINNERUNGEN-SICHERUNG.tsv — jeder Anker «wo» zeigt auf eine Repo-Datei oder eine dort geführte Routine (Einmal-Termin > 3 Tage alt = Kette gerissen); ⚠️-Zeile bei Befund, Exit 2 =
     # unklar. Selbsttest hermetisch (Kopie an einem anderen Pfad, Wegwerf-Baum, kein Netz) + Mutationsprobe je Schutzbedingung (Kopien in Wegwerf-Ordnern, 4 parallel).
+    # Seit 21.12. abends prüft auch die stündliche Zeile KONNEKTOREN die Anker (dieser Lauf erreicht den Eintrag am 900-s-Deckel derzeit nicht); 157 Fälle, 84/84 Mutanten.
     ("KONNEKTOREN-WO", ["python3", "tools/konnektoren_inventar.py", "--pruefen"], "wache", "--pruefen"),
     ("KONNEKTOREN-TEST", ["python3", "tools/konnektoren_inventar.py", "--selbsttest"], "exit", "--selbsttest"),
     ("KONNEKTOREN-MUTATION", ["python3", "tools/konnektoren_inventar.py", "--mutation"], "exit", "--mutation"),
     # 21.12.2026 Meta-One-Entscheid (dropship/META-ONE-2112.md, Betreiber 18.12. «läuft es bis 23.12. gut, bleibe ich, sonst kündigen»): Regel BLEIBEN bei ≥ 1 Meta-Kauf oder
     # (≥ 100 Sitzungen und ≥ 3 Körbe, Schweiz+Liechtenstein), die Welle lm.facebook.com ohne UTM zählt nie. Hermetisch (kein Netz, Attrappen, Wegwerf-Ordner, Kommandozeile nur auf
-    # einer Kopie, Gegenprobe auf einer Kopie an einem anderen Pfad) + Mutationsprobe je Schutzbedingung (21.12., nach Prüfer-Nachtrag: 93 Prüfungen, 38/38 Mutanten erkannt, ≈ 20 s).
+    # einer Kopie, Gegenprobe auf einer Kopie an einem anderen Pfad) + Mutationsprobe je Schutzbedingung (21.12., nach Prüfer- und Bauer-Nachtrag: 97 Prüfungen, 43/43 Mutanten erkannt, ≈ 40 s).
     ("META-ONE-TEST", ["python3", "tools/meta_one_messung.py", "--selbsttest"], "exit", "--selbsttest"),
     ("META-ONE-MUTATION", ["python3", "tools/meta_one_messung.py", "--mutation"], "exit", "--mutation"),
     # 21.12.2026 Reel-Musik (Suno «Licht auf Gold» + 5 Mixkit-Stücke, dropship/SUNO-MUSIK-2112.md). MUSIK-INVENTAR liest nur: jede Audiodatei in automation/music/ hat eine

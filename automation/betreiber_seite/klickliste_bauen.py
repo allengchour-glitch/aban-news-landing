@@ -6,11 +6,20 @@ ITEM = {id, titel, warum, dauer, art: "klick"|"entscheid"|"info" (info = nur les
         vorschlag: "Text des Standardvorschlags" (nur bei entscheid), antworten: [{wert, label}] (nur bei entscheid), danach: "..."}
 Inline-Auszeichnung in Texten: **fett**, `code`, [Text](https://link)
 DYNAMISCHE KARTE: ein ITEM mit "dynamisch": "index" bekommt Titel, Text und Links aus dem db-Dokument index/heute
-({datum, runde, titel, warum, links:[{label,url}]}); die Haken-ID wird «index_<datum>», jeder Tag beginnt also ungehakt. Die Sitzung schreibt
-das Dokument bei einer neuen Runde mit ArtifactData (Sammlung «index», doc_id «heute») — die Seite muss dafür NICHT neu veröffentlicht werden.
+({datum, runde, titel, warum, links:[{label,url}], haken}); die Haken-ID ist das Feld «haken» (index_<datum> für die erste Runde des Tages,
+index_<datum>_<n> für die n-te; tools/index_runde.py schreibt es), ohne Feld «index_<datum>» — jeder Tag und jede weitere Runde beginnt also ungehakt.
+Die Sitzung schreibt das Dokument bei einer neuen Runde mit ArtifactData (Sammlung «index», doc_id «heute») — die Seite muss dafür NICHT neu
+veröffentlicht werden (nur eine Änderung DIESER Vorlage braucht ein neues Veröffentlichen).
+    python3 klickliste_bauen.py --selbsttest      Bau über eine Kopie an einem anderen Pfad + Haken-ID in Node nachgerechnet
+    python3 klickliste_bauen.py --mutation        jede Schutzbedingung einzeln ausgebaut: der Selbsttest muss fallen
 """
 import json
+import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 VORLAGE = r"""<title>Klickliste LuxeStyle</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -135,6 +144,14 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
   function hinweis(t){ var h = document.getElementById('dbhinweis'); h.textContent = t; h.hidden = !t; }
 
   // ---- Zeichnen ----
+  // Haken-ID der Index-Karte: das Feld «haken» des Dokuments (index_<datum> für die erste Runde des Tages, index_<datum>_<n> für die n-te —
+  // tools/index_runde.py), sonst wie bis 21.12. «index_<datum>». Jede Runde hat so ihren eigenen Haken: ein Haken der ersten Runde lässt die
+  // Karte der zweiten nicht schon «fertig» erscheinen. Ein Haken eines anderen Tages oder eine fremde Form zählt nicht.
+  function hakenId(doc, datum){
+    var h = doc && doc.haken;
+    if(typeof h === 'string' && /^index_\d{4}-\d{2}-\d{2}(_\d{1,2})?$/.test(h) && (h === 'index_' + datum || h.indexOf('index_' + datum + '_') === 0)) return h;
+    return 'index_' + datum;
+  }
   // Die Index-Runde erscheint als Klickfolge, sobald Datum und Links verfügbar sind.
   function wirksam(it){
     if(it.dynamisch !== 'index') return it;
@@ -152,7 +169,7 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
       };
     }
     var c = {}; for(var k in it) c[k] = it[k];
-    c.id = 'index_' + datum;
+    c.id = hakenId(indexDoc, datum);
     c.titel = indexDoc.titel || 'Google-Index: Seiten beantragen';
     c.warum = 'Linkliste vom ' + datum.split('-').reverse().join('.') + '. ' + (indexDoc.warum || '');
     c.links = links;
@@ -272,6 +289,10 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 
 
 def main():
+    if sys.argv[1:] == ["--selbsttest"]:
+        return selbsttest()
+    if sys.argv[1:] == ["--mutation"]:
+        return mutation()
     quelle, ziel = sys.argv[1], sys.argv[2]
     daten = json.load(open(quelle, encoding="utf-8"))
     # Wächter (19.12.2026): ohne dynamische Index-Karte sieht der Betreiber keine Index-Links («sehe kein index»).
@@ -283,5 +304,115 @@ def main():
     print("ok", ziel, n, "Punkte,", len(roh), "Zeichen Daten")
 
 
+# ==== AB HIER NUR SELBSTTEST UND MUTATIONSPROBE (die Mutationsprobe verändert ausschliesslich den Programmcode ÜBER dieser Zeile) ====
+
+NODE = shutil.which("node") or "/opt/node22/bin/node"
+ITEMS_TEST = {"stand": "21.12.2026", "gruppen": [{"titel": "Jetzt", "items": [{"id": "index_heute", "titel": "Index", "dynamisch": "index", "schritte": ["x"]}]}]}
+# Haken-ID der Index-Karte je Seiten-Dokument (Datum der Liste 2026-12-21): erste Runde «index_<datum>», weitere Runden ihr Feld «haken» (tools/index_runde.py)
+HAKEN_FAELLE = [
+    ("Dokument ohne Feld haken (bis 21.12.) → index_<datum>", {}, "index_2026-12-21"),
+    ("erste Runde → index_<datum>", {"haken": "index_2026-12-21"}, "index_2026-12-21"),
+    ("zweite Runde → eigener Haken index_<datum>_2", {"haken": "index_2026-12-21_2"}, "index_2026-12-21_2"),
+    ("zwölfte Runde → index_<datum>_12", {"haken": "index_2026-12-21_12"}, "index_2026-12-21_12"),
+    ("Haken eines anderen Tages zählt nicht", {"haken": "index_2026-12-20_2"}, "index_2026-12-21"),
+    ("fremde Form zählt nicht (Karte eines anderen Punkts)", {"haken": "meta_test"}, "index_2026-12-21"),
+    ("Form mit leerer Nummer zählt nicht", {"haken": "index_2026-12-21_"}, "index_2026-12-21"),
+    ("Form mit Buchstaben statt Nummer zählt nicht", {"haken": "index_2026-12-21_x"}, "index_2026-12-21"),
+    ("Anhang hinter der Nummer zählt nicht", {"haken": "index_2026-12-21_2_x"}, "index_2026-12-21"),
+    ("haken keine Zeichenkette zählt nicht", {"haken": 2}, "index_2026-12-21"),
+]
+
+
+def selbsttest():
+    """Baut die Seite über eine KOPIE dieses Werkzeugs an einem anderen Pfad (Kindprozess, Wegwerf-Ordner), zieht die Funktion hakenId aus dem
+    fertigen HTML und rechnet die Fälle in Node nach. Kein Netz; im Repo wird nichts gelesen und nichts geschrieben."""
+    fehler, n = [], [0]
+
+    def pruefe(name, ist, soll):
+        n[0] += 1
+        if ist != soll:
+            fehler.append("FEHLER %s: %r ≠ %r" % (name, ist, soll))
+
+    with tempfile.TemporaryDirectory(prefix="klickliste_test_") as t:
+        kopie = os.path.join(t, "anderer_pfad", "klickliste_bauen.py")
+        os.makedirs(os.path.dirname(kopie))
+        shutil.copyfile(os.path.abspath(__file__), kopie)
+        items, html = os.path.join(t, "items.json"), os.path.join(t, "seite.html")
+        with open(items, "w", encoding="utf-8") as f:
+            json.dump(ITEMS_TEST, f, ensure_ascii=False)
+        p = subprocess.run([sys.executable, kopie, items, html], capture_output=True, text=True, timeout=60)
+        pruefe("Bau: Exit 0, Seite liegt da", (p.returncode, os.path.exists(html)), (0, True))
+        seite = open(html, encoding="utf-8").read() if os.path.exists(html) else ""
+        m = re.search(r"\n  function hakenId\(doc, datum\)\{.*?\n  \}\n", seite, re.S)
+        pruefe("die Seite enthält die Funktion hakenId(doc, datum)", bool(m), True)
+        pruefe("die Index-Karte nimmt ihre Haken-ID aus hakenId", "c.id = hakenId(indexDoc, datum);" in seite, True)
+        if m:
+            js = m.group(0) + "\nconst faelle = %s;\nconsole.log(JSON.stringify(faelle.map(f => hakenId(f[1], '2026-12-21'))));\n" % json.dumps(HAKEN_FAELLE, ensure_ascii=False)
+            r = subprocess.run([NODE, "-e", js], capture_output=True, text=True, timeout=60)
+            try:
+                ist = json.loads(r.stdout)
+            except ValueError:
+                ist = ["(Node: %s)" % (r.stderr.strip()[:200] or "keine Ausgabe")] * len(HAKEN_FAELLE)
+            for (name, _doc, soll), wert in zip(HAKEN_FAELLE, ist):
+                pruefe("hakenId: " + name, wert, soll)
+        ohne = os.path.join(t, "ohne.json")
+        with open(ohne, "w", encoding="utf-8") as f:
+            json.dump({"stand": "x", "gruppen": [{"titel": "Jetzt", "items": [{"id": "a", "titel": "A"}]}]}, f)
+        p = subprocess.run([sys.executable, kopie, ohne, os.path.join(t, "ohne.html")], capture_output=True, text=True, timeout=60)
+        pruefe("Wächter: ohne dynamische Index-Karte → Abbruch, keine Seite", (p.returncode != 0, "dynamisch" in p.stderr, os.path.exists(os.path.join(t, "ohne.html"))), (True, True, False))
+    if fehler:
+        print("\n".join(fehler))
+    print("%s (klickliste_bauen, %d Prüfungen)" % ("SELBSTTEST OK" if not fehler else "SELBSTTEST FEHLER", n[0]))
+    return 0 if not fehler else 1
+
+
+MARKE = "\n# ==== AB HIER NUR SELBSTTEST UND MUTATIONSPROBE"
+MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im Programmcode über der Marke stehen
+    ("ein Haken je Tag (Feld haken wird übergangen)", "    c.id = hakenId(indexDoc, datum);\n", "    c.id = 'index_' + datum;\n"),
+    ("Haken eines anderen Tages zählt", "&& (h === 'index_' + datum || h.indexOf('index_' + datum + '_') === 0)) return h;", ") return h;"),
+    ("jede Form zählt (kein Muster)", "if(typeof h === 'string' && /^index_\\d{4}-\\d{2}-\\d{2}(_\\d{1,2})?$/.test(h) &&", "if(typeof h === 'string' &&"),
+    ("Muster ohne Ende-Anker (Anhang hinter der Nummer zählt)", "(_\\d{1,2})?$/.test(h)", "(_\\d{1,2})?/.test(h)"),
+    ("Wächter: Seite ohne dynamische Index-Karte wird gebaut", '    if not any(i.get("dynamisch") == "index" for g in daten["gruppen"] for i in g["items"]):', "    if False:"),
+]
+
+
+def mutation():
+    """Je Eintrag eine Kopie an einem anderen Pfad mit EINER ausgebauten Schutzbedingung; ihr Selbsttest muss fallen. Schreibt nur in einen Wegwerf-Ordner."""
+    if os.environ.get("KLICKLISTE_MUTATION"):
+        print("MUTATIONSPROBE ABGELEHNT: verschachtelter Aufruf — nichts gestartet")
+        return 2
+    quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
+    if quelle.count(MARKE) != 1:
+        print("MUTATIONSPROBE ROT: die Marke zwischen Programm und Selbsttest steht nicht genau 1× in der Datei")
+        return 1
+    programm, rest = quelle.split(MARKE)
+    env = dict(os.environ, KLICKLISTE_MUTATION="1")
+    erkannt, ueber = 0, []
+    with tempfile.TemporaryDirectory(prefix="klickliste_mut_") as td:
+        def selbsttest_von(name, text):
+            pfad = os.path.join(td, name, "klickliste_bauen.py")
+            os.makedirs(os.path.dirname(pfad))
+            with open(pfad, "w", encoding="utf-8") as f:
+                f.write(text)
+            return subprocess.run([sys.executable, pfad, "--selbsttest"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, timeout=300).returncode
+        if selbsttest_von("kontrolle", quelle) != 0:
+            print("KONTROLLE ROT: die unveränderte Kopie an einem anderen Pfad besteht den Selbsttest nicht — Probe wertlos")
+            return 1
+        for i, (name, alt, neu) in enumerate(MUTATIONEN, 1):
+            if programm.count(alt) != 1:
+                ueber.append("%s: Muster steht %d× im Programmcode (muss genau 1× stehen)" % (name, programm.count(alt)))
+                continue
+            if selbsttest_von("mutant_%02d" % i, programm.replace(alt, neu) + MARKE + rest) != 0:
+                erkannt += 1
+                print("  ✓ erkannt: %s" % name)
+            else:
+                ueber.append("%s (Selbsttest blieb grün)" % name)
+                print("  ✗ ÜBERLEBT: %s" % name)
+    print("MUTATIONSPROBE: %d von %d erkannt · unveränderte Kopie an anderem Pfad grün" % (erkannt, len(MUTATIONEN)))
+    if ueber:
+        print("ÜBERLEBT:\n  " + "\n  ".join(ueber))
+    return 1 if ueber else 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

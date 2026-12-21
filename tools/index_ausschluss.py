@@ -18,20 +18,23 @@ BAUEN — zwei Quellen:
      (Gross/Klein egal) und deren Datum im Fenster [datum − tage … datum] liegt, beide Grenzen eingeschlossen. «Kandidat (Reserve …)»,
      «Nachmessung …», «geprüft … (vorher angeboten)» zählen NICHT, Zeilen mit Zukunftsdatum auch nicht.
   B  dropship/_index_beantragt.tsv (datum, url, wer, status): JEDE Datenzeile, egal wie alt und mit welchem Status.
+  Jede Zeile eines Ledgers ist eine Datenzeile (Datum JJJJ-MM-TT, Adresse nicht leer), eine Leerzeile oder die Kopfzeile (erste nicht leere
+  Zeile, erste Spalte «datum»). Jede ANDERE Zeile (kein Tabulator, Datum «19.12.2026», leere Adresse, zweite Kopfzeile) bricht den Bau ab
+  (Exit 2, Meldung mit Zeilennummern) — still übergangen fehlte ihre Adresse in der Liste.
   Jede Adresse wird auf den Pfad ohne führenden Schrägstrich gebracht: Schema und Host (luxestyle.ch, www.luxestyle.ch) weg, Query und
-  Fragment weg, Schrägstriche am Rand weg. Ausgabe je Zeile «pfad<TAB>grund», sortiert, ohne Kopfzeile; grund = «angeboten JJJJ-MM-TT»
+  Fragment weg, Prozent-Kodierung dekodiert («%F0%9F%8E%81-…» = «🎁-…»), Schrägstriche am Rand weg. Ausgabe je Zeile «pfad<TAB>grund», sortiert, ohne Kopfzeile; grund = «angeboten JJJJ-MM-TT»
   bzw. «beantragt JJJJ-MM-TT» (jeweils das jüngste Datum); jeder Pfad nur einmal, «angeboten» gewinnt. Ein Eintrag, der kein Pfad der
   Form (collections|products|blogs|pages)/… ist, wird unverändert mitgeschrieben und als «Form unklar» gezählt.
   Geschrieben wird atomar (Temp-Datei im Zielordner + os.replace). Auf stdout EINE Zeile:
       AUSSCHLUSS: N Pfade (A angeboten seit JJJJ-MM-TT, B nur beantragt[; davon u Form unklar]) → DATEI
-  FAIL-CLOSED: fehlt ein Ledger, ist es leer oder hat es keine einzige Datenzeile → Exit 2 mit Meldung (stderr), es wird KEINE Datei
-  geschrieben — eine leere oder halbe Ausschlussliste böte alte Adressen wieder an.
+  FAIL-CLOSED: fehlt ein Ledger, ist es leer, hat es keine einzige Datenzeile oder auch nur eine unlesbare Zeile → Exit 2 mit Meldung
+  (stderr), es wird KEINE Datei geschrieben — eine leere oder halbe Ausschlussliste böte alte Adressen wieder an.
 
 PRÜFEN — liest top10 und reserve aus AUSWAHL.json (Feld url; Format im Kopf von tools/index_runde.py) und bringt jede Adresse auf dieselbe Pfadform:
   Pfad steht in der Liste (top10 oder reserve)   «IM AUSSCHLUSS: pfad (grund)»             Exit 1
-  Adresse doppelt in top10                       «DOPPELT: pfad»                           Exit 1
+  Adresse doppelt (top10 und reserve zusammen)   «DOPPELT: pfad»                           Exit 1
   Datei fehlt/kaputt, top10 leer, Liste leer     «AUSSCHLUSS-PRÜFUNG: unklar (…)»          Exit 2
-  sonst                                          «AUSSCHLUSS-PRÜFUNG: ok (n Adressen, …)»  Exit 0
+  sonst                                          «AUSSCHLUSS-PRÜFUNG: ok (n Adressen)»     Exit 0   (n = top10 + reserve)
 
 Mit INDEX_RUNDE_REPO=<ordner> lässt sich das Repo umlenken (wie tools/index_runde.py; der Selbsttest nutzt es).
 """
@@ -43,6 +46,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote
 
 REPO = os.environ.get("INDEX_RUNDE_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER_A = os.path.join("dropship", "_gsc_index_angefragt.tsv")
@@ -57,10 +61,12 @@ class Abbruch(Exception):
 
 
 def norm(adresse):
-    """Adresse → Pfad ohne führenden Schrägstrich (Fragment, Query, Schema und Host weg, Schrägstriche am Rand weg). Rein, ohne Datei."""
+    """Adresse → Pfad ohne führenden Schrägstrich (Fragment, Query, Schema und Host weg, Prozent-Kodierung dekodiert, Schrägstriche am Rand weg).
+    Rein, ohne Datei. Dekodiert wird, damit «%F0%9F%8E%81-…», «%f0%9f%8e%81-…» und «🎁-…» (so liefert die Admin-API den Handle) EIN Pfad sind."""
     s = str(adresse or "").strip()
     s = s.split("#", 1)[0]
     s = s.split("?", 1)[0]
+    s = unquote(s)
     s = HOST.sub("", s, count=1)
     return s.strip("/")
 
@@ -76,8 +82,10 @@ def tag(text):
 
 
 def datenzeilen(pfad, name):
-    """Liest ein Ledger → [(tag, spalten)]. Datenzeile = erste Spalte ist ein Datum JJJJ-MM-TT und die zweite ist nicht leer (die Kopfzeile fällt
-    so von selbst weg). Fail-closed: Datei fehlt, ist nicht lesbar, leer oder ohne Datenzeile → Abbruch."""
+    """Liest ein Ledger → [(tag, spalten)]. Datenzeile = erste Spalte ist ein Datum JJJJ-MM-TT und die zweite ist nicht leer. Übergangen werden nur
+    Leerzeilen (auch nur aus Leerraum) und die Kopfzeile (die erste nicht leere Zeile, wenn ihre erste Spalte «datum» heisst). Fail-closed: Datei
+    fehlt, ist nicht lesbar, leer, ohne Datenzeile — oder trägt AUCH NUR EINE andere Zeile (kein Tabulator, Datum «19.12.2026» oder «2026/12/19»,
+    leere Adresse, zweite Kopfzeile) → Abbruch mit den Zeilennummern. Still übergangen fehlte ihre Adresse in der Liste, und --pruefen sagte «ok»."""
     try:
         with open(pfad, encoding="utf-8") as f:
             roh = f.read()
@@ -85,12 +93,23 @@ def datenzeilen(pfad, name):
         raise Abbruch("Ledger %s fehlt oder ist nicht lesbar (%s: %s)" % (name, type(e).__name__, pfad))
     if not roh.strip():
         raise Abbruch("Ledger %s ist leer (%s)" % (name, pfad))
-    zeilen = []
-    for z in roh.split("\n"):
-        sp = z.rstrip("\r").split("\t")
+    zeilen, unlesbar = [], []
+    for nr, z in enumerate(roh.split("\n"), 1):
+        z = z.rstrip("\r")
+        if not z.strip():
+            continue
+        sp = z.split("\t")
+        if not zeilen and not unlesbar and sp[0].strip().lower() == "datum":
+            continue                                    # die Kopfzeile: nur als erste nicht leere Zeile
         t = tag(sp[0])
         if t and len(sp) >= 2 and sp[1].strip():
             zeilen.append((t, sp))
+        else:
+            unlesbar.append((nr, z))
+    if unlesbar:
+        raise Abbruch("Ledger %s: %d unlesbare Zeile%s (Zeile %s; die erste: «%s») — erwartet «JJJJ-MM-TT<Tab>Adresse<Tab>…»; erst reparieren (%s)"
+                      % (name, len(unlesbar), "" if len(unlesbar) == 1 else "n", ", ".join(str(n) for n, _ in unlesbar[:8]) + (" …" if len(unlesbar) > 8 else ""),
+                         unlesbar[0][1][:60], pfad))
     if not zeilen:
         raise Abbruch("Ledger %s hat keine einzige Datenzeile (%s)" % (name, pfad))
     return zeilen
@@ -238,14 +257,14 @@ def pruefen(auswahl_pfad, liste_pfad):
             gemeldet.add(p)
             befunde.append("IM AUSSCHLUSS: %s (%s)" % (p, liste[p]))
     gesehen, doppelt = set(), set()
-    for p in top:
+    for p in [*top, *reserve]:          # auch top10 ↔ Reserve und Reserve ↔ Reserve: sonst verschenkt eine Doppel-Adresse einen Reserveplatz
         if p in gesehen and p not in doppelt:
             doppelt.add(p)
             befunde.append("DOPPELT: %s" % p)
         gesehen.add(p)
     if befunde:
         return 1, befunde + ["AUSSCHLUSS-PRÜFUNG: %d Befund(e) — Auswahl korrigieren, dann erneut prüfen" % len(befunde)]
-    return 0, ["AUSSCHLUSS-PRÜFUNG: ok (%d Adressen, davon %d in top10; Liste mit %d Pfaden)" % (len(top) + len(reserve), len(top), len(liste))]
+    return 0, ["AUSSCHLUSS-PRÜFUNG: ok (%d Adressen)" % (len(top) + len(reserve))]
 
 
 def lauf_pruefen(auswahl_pfad, liste_pfad):
@@ -281,7 +300,17 @@ def argumente(argv):
     return aus
 
 
+def ausgabe_utf8():
+    """Die Zeilen tragen «», → und Umlaute: stdout/stderr schreiben UTF-8, auch wenn die Umgebung ASCII verlangt (sonst bräche der Lauf NACH dem Schreiben ab)."""
+    for strom in (sys.stdout, sys.stderr):
+        try:
+            strom.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv=None):
+    ausgabe_utf8()
     try:
         o = argumente(sys.argv[1:] if argv is None else argv)
     except Abbruch as e:
@@ -326,7 +355,10 @@ LEDGER_A_TEST = KOPF_A + "".join(z + "\n" for z in [
     "2026-12-13\tcollections/sechs-spalten\tURL is unknown to Google\t\tangeboten (Index-Runde 13)\tNotiz dahinter",              # 6 Spalten: 5. = Status
     "2026-12-13\tcollections/sechs-kandidat\tURL is unknown to Google\t\tKandidat (Reserve)\tangeboten erst in der nächsten Runde",  # 6 Spalten, 5. = Kandidat: draussen
     "2026-12-13\tangeboten-ohne-status",                                                                                          # 2 Spalten: die Seite ist nie der Status
-    "irgendwann\tcollections/kein-datum\tURL is unknown to Google\t\tangeboten",                                                  # keine Datenzeile
+    "",                                                                                                                           # Leerzeile: wird übergangen
+    "   \t ",                                                                                                                     # nur Leerraum: wird übergangen
+    "2026-12-17\tcollections/%F0%9F%8E%81-geschenke\tURL is unknown to Google\t\tangeboten (Index-Runde 17)\r",                    # Prozent-Kodierung (gross) + CRLF
+    "2026-12-18\thttps://luxestyle.ch/collections/%f0%9f%8e%81-geschenke\tURL is unknown to Google\t\tangeboten (Index-Runde 18)",  # dieselbe Seite, klein kodiert: EIN Pfad
 ])
 LEDGER_B_TEST = KOPF_B + "".join(z + "\n" for z in [
     "2026-06-04\thttps://luxestyle.ch/collections/vor-200-tagen\tBetreiber (GSC «Indexierung beantragen»)\tindexiert 2026-06-05 (inspect_urls)",   # 200 Tage alt: drin
@@ -345,6 +377,7 @@ LISTE_SOLL = "".join(z + "\n" for z in [
     "collections/vier-spalten\tangeboten 2026-12-13",
     "collections/vor-200-tagen\tbeantragt 2026-06-04",
     "collections/zweimal-beantragt\tbeantragt 2026-10-20",
+    "collections/\U0001F381-geschenke\tangeboten 2026-12-18",
     "rizinus-ratgeber (Artikel)\tangeboten 2026-12-14",
 ])
 
@@ -376,6 +409,10 @@ def selbsttest():
             ("Host nur am Anfang", "collections/luxestyle.ch/a", "collections/luxestyle.ch/a"),
             ("Leerraum am Rand", "  collections/a \n", "collections/a"),
             ("kein Pfad bleibt, wie er ist", "rizinus-ratgeber (Artikel)", "rizinus-ratgeber (Artikel)"),
+            ("Prozent-Kodierung (gross) wird dekodiert", "collections/%F0%9F%8E%81-geschenke-bis-chf-30", "collections/\U0001F381-geschenke-bis-chf-30"),
+            ("Prozent-Kodierung (klein) wird dekodiert", "https://luxestyle.ch/collections/%f0%9f%8e%81-geschenke-bis-chf-30/", "collections/\U0001F381-geschenke-bis-chf-30"),
+            ("Klartext bleibt Klartext", "collections/\U0001F381-geschenke-bis-chf-30", "collections/\U0001F381-geschenke-bis-chf-30"),
+            ("ein «+» bleibt ein «+» (kein Formular-Leerzeichen)", "collections/a+b", "collections/a+b"),
             ("leer", None, "")]:
         pruefe("norm: " + name, norm(roh), soll)
     pruefe("tag: nur JJJJ-MM-TT", [tag("2026-12-21"), tag("datum"), tag("21.12.2026"), tag("2026-02-30"), tag("20261221"), tag("")],
@@ -392,21 +429,23 @@ def selbsttest():
         os.makedirs(aus)
 
         def schreibe(pfad, text):
-            with open(pfad, "w", encoding="utf-8") as f:
+            with open(pfad, "w", encoding="utf-8", newline="") as f:      # newline="": ein «\r» im Testtext bleibt stehen (CRLF-Fall)
                 f.write(text)
 
         def lies(pfad):
-            with open(pfad, encoding="utf-8") as f:
+            with open(pfad, encoding="utf-8", newline="") as f:
                 return f.read()
 
-        def lauf(*argv, repo_env=repo, tz=None):
-            env = {k: v for k, v in os.environ.items() if k != "INDEX_RUNDE_REPO"}
+        def lauf(*argv, repo_env=repo, tz=None, kodierung=None):
+            env = {k: v for k, v in os.environ.items() if k not in ("INDEX_RUNDE_REPO", "PYTHONIOENCODING")}
             if repo_env is not None:
                 env["INDEX_RUNDE_REPO"] = repo_env
             if tz:
                 env["TZ"] = tz
-            p = subprocess.run([sys.executable, kopie] + list(argv), capture_output=True, text=True, env=env, cwd=t, timeout=120)
-            return p.returncode, p.stdout, p.stderr
+            if kodierung:
+                env["PYTHONIOENCODING"] = kodierung
+            p = subprocess.run([sys.executable, kopie] + list(argv), capture_output=True, env=env, cwd=t, timeout=120)
+            return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
 
         schreibe(pa, LEDGER_A_TEST)
         schreibe(pb, LEDGER_B_TEST)
@@ -438,12 +477,20 @@ def selbsttest():
         pruefe("Spalten: 6-spaltige Zeile, Status in der 5. Spalte → drin", "collections/sechs-spalten" in pfade, True)
         pruefe("Spalten: 6-spaltige Zeile mit «Kandidat» in der 5. Spalte → draussen (die Notiz dahinter zählt nicht)", "collections/sechs-kandidat" in pfade, False)
         pruefe("Spalten: 2-spaltige Zeile → draussen (die Seite ist nie der Status)", "angeboten-ohne-status" in pfade, False)
-        pruefe("keine Datenzeile ohne Datum", "collections/kein-datum" in pfade, False)
+        pruefe("Leerzeile und Zeile nur aus Leerraum werden übergangen (Exit 0, kein Abbruch)", (rc, err), (0, ""))
+        pruefe("Pfadform: Prozent-Kodierung gross/klein ergibt EINEN dekodierten Pfad mit dem jüngsten Datum", (pfade.count("collections/\U0001F381-geschenke"), gruende.get("collections/\U0001F381-geschenke")),
+               (1, "angeboten 2026-12-18"))
         pruefe("Zusammenfassung: EINE Zeile mit Zahlen, Stichtag − 14 und Zieldatei", out,
-               "AUSSCHLUSS: 10 Pfade (7 angeboten seit 2026-12-07, 3 nur beantragt; davon 1 Form unklar) → %s\n" % ziel)
+               "AUSSCHLUSS: 11 Pfade (8 angeboten seit 2026-12-07, 3 nur beantragt; davon 1 Form unklar) → %s\n" % ziel)
         pruefe("atomar: im Zielordner liegt nur die Liste (keine Temp-Datei bleibt zurück)", sorted(os.listdir(aus)), ["ausschluss.tsv"])
         pruefe("zweiter Lauf ersetzt die Liste mit demselben Inhalt (idempotent)", (lauf("--datum", "2026-12-21", "--aus", ziel)[0], lies(ziel), sorted(os.listdir(aus))),
                (0, LISTE_SOLL, ["ausschluss.tsv"]))
+
+        za = os.path.join(aus, "ascii.tsv")
+        rc, out, err = lauf("--datum", "2026-12-21", "--aus", za, kodierung="ascii")
+        pruefe("Umgebung verlangt ASCII (PYTHONIOENCODING): der Lauf endet trotzdem mit Exit 0 und der Zeile in UTF-8", (rc, out),
+               (0, "AUSSCHLUSS: 11 Pfade (8 angeboten seit 2026-12-07, 3 nur beantragt; davon 1 Form unklar) → %s\n" % za))
+        os.unlink(za)
 
         # 3) --tage und --datum
         z15 = os.path.join(aus, "tage15.tsv")
@@ -489,7 +536,17 @@ def selbsttest():
         schreibe(ziel, "ALTE LISTE\n")
         kaputt = [("Ledger A fehlt", pa, None), ("Ledger B fehlt", pb, None), ("Ledger A leer (0 Bytes)", pa, ""), ("Ledger B nur Leerraum", pb, " \n\n"),
                   ("Ledger A nur Kopfzeile", pa, KOPF_A), ("Ledger B nur Kopfzeile", pb, KOPF_B),
-                  ("Ledger A ohne gültiges Datum", pa, KOPF_A + "gestern\tcollections/x\ty\t\tangeboten\n"), ("Ledger B mit leerer Adresse", pb, KOPF_B + "2026-10-13\t \tBetreiber\tindexiert\n")]
+                  ("Ledger A ohne gültiges Datum", pa, KOPF_A + "gestern\tcollections/x\ty\t\tangeboten\n"), ("Ledger B mit leerer Adresse", pb, KOPF_B + "2026-10-13\t \tBetreiber\tindexiert\n"),
+                  # EINE unlesbare Zeile neben lauter guten: früher still übergangen (die Adresse fehlte in der Liste, --pruefen sagte «ok») — jetzt Abbruch
+                  ("Ledger A mit einer Zeile ohne Tabulator", pa, LEDGER_A_TEST + "collections/a-ohne-tab angeboten\n"),
+                  ("Ledger A mit Datum TT.MM.JJJJ", pa, LEDGER_A_TEST + "19.12.2026\tcollections/a-kaputt-datum\tURL is unknown to Google\t\tangeboten (Runde)\n"),
+                  ("Ledger A mit Datum JJJJ/MM/TT", pa, LEDGER_A_TEST + "2026/12/19\tcollections/a-kaputt-datum\tURL is unknown to Google\t\tangeboten (Runde)\n"),
+                  ("Ledger A mit Zeile ohne Datum («irgendwann»)", pa, LEDGER_A_TEST + "irgendwann\tcollections/kein-datum\tURL is unknown to Google\t\tangeboten\n"),
+                  ("Ledger A mit Datenzeile ohne Adresse neben guten Zeilen", pa, LEDGER_A_TEST + "2026-12-19\t\tURL is unknown to Google\t\tangeboten\n"),
+                  ("Ledger A mit zweiter Kopfzeile mitten in der Datei", pa, LEDGER_A_TEST + KOPF_A),
+                  ("Ledger B mit einer Zeile ohne Tabulator", pb, LEDGER_B_TEST + "https://luxestyle.ch/collections/b-ohne-tab\n"),
+                  ("Ledger B mit Datum TT.MM.JJJJ", pb, LEDGER_B_TEST + "19.12.2026\thttps://luxestyle.ch/collections/b-kaputt-datum\tBetreiber\tindexiert\n"),
+                  ("Ledger B mit Datenzeile ohne Adresse neben guten Zeilen", pb, LEDGER_B_TEST + "2026-10-13\t \tBetreiber\tindexiert\n")]
         for name, pfad, inhalt in kaputt:
             gut = lies(pfad)
             if inhalt is None:
@@ -503,6 +560,15 @@ def selbsttest():
             pruefe("%s → Exit 2 mit Meldung, keine Datei und kein Ordner entsteht" % name, (rc1, out1, "ABBRUCH" in err1 and "keine Datei geschrieben" in err1, os.path.exists(os.path.dirname(neu))), (2, "", True, False))
             pruefe("%s → eine vorhandene Liste bleibt unberührt, keine Temp-Datei" % name, (rc2, lies(ziel), [d for d in os.listdir(aus) if d.endswith(".tmp")]), (2, "ALTE LISTE\n", []))
         pruefe("nach den Fehlfällen baut derselbe Aufruf wieder die volle Liste", (lauf("--datum", "2026-12-21", "--aus", ziel)[0], lies(ziel)), (0, LISTE_SOLL))
+
+        # die Meldung nennt die unlesbaren Zeilen (Nummer in der Datei, Kopf- und Leerzeilen mitgezählt) und den Anfang der ersten
+        gut = lies(pa)
+        schreibe(pa, KOPF_A + "2026-12-20\tcollections/gut-1\tx\t\tangeboten (R)\n\n19.12.2026\tcollections/kaputt-1\tx\t\tangeboten (R)\n"
+                 "2026-12-20\tcollections/gut-2\tx\t\tangeboten (R)\nohne tab\n")
+        rc, out, err = lauf("--datum", "2026-12-21", "--aus", os.path.join(t, "zeilen", "a.tsv"))
+        schreibe(pa, gut)
+        pruefe("unlesbare Zeilen: Exit 2, die Meldung nennt Ledger, Zahl, Zeilennummern 4 und 6 und den Anfang der ersten",
+               (rc, out, LEDGER_A in err, "2 unlesbare Zeilen (Zeile 4, 6" in err, "«19.12.2026" in err, os.path.exists(os.path.join(t, "zeilen"))), (2, "", True, True, True, False))
 
         # 5) Kopie ohne Umlenkung: sie sucht die Ledger neben SICH (anderer Pfad), nicht im echten Repo
         rc, out, err = lauf("--datum", "2026-12-21", "--aus", os.path.join(t, "ohne_umlenkung", "a.tsv"), repo_env=None)
@@ -521,7 +587,7 @@ def selbsttest():
             return {"url": "https://luxestyle.ch/" + pfad, "link": "https://search.google.com/search-console/inspect?resource_id=x&id=y", "label": pfad}
 
         rc, out, err = lauf("--pruefen", auswahl("gut.json", [e("collections/neu-1"), e("blogs/ratgeber/neu-2")], [e("products/neu-3")]), "--liste", ziel)
-        pruefe("prüfen: kein Treffer → Exit 0 und ok-Zeile mit Zahl der Adressen", (rc, out), (0, "AUSSCHLUSS-PRÜFUNG: ok (3 Adressen, davon 2 in top10; Liste mit 10 Pfaden)\n"))
+        pruefe("prüfen: kein Treffer → Exit 0 und genau die ok-Zeile mit der Zahl der Adressen (top10 + reserve)", (rc, out), (0, "AUSSCHLUSS-PRÜFUNG: ok (3 Adressen)\n"))
         rc, out, err = lauf("--pruefen", auswahl("treffer.json", [e("collections/neu-1"), {"url": "https://www.luxestyle.ch/collections/vier-formen/?x=1#y"}]), "--liste", ziel)
         pruefe("prüfen: Treffer in top10 (andere Schreibweise derselben Adresse) → Exit 1 mit Pfad und Grund", (rc, out.splitlines()[:1]), (1, ["IM AUSSCHLUSS: collections/vier-formen (angeboten 2026-12-12)"]))
         rc, out, err = lauf("--pruefen", auswahl("treffer_reserve.json", [e("collections/neu-1")], [e("collections/vor-200-tagen")]), "--liste", ziel)
@@ -532,6 +598,14 @@ def selbsttest():
         pruefe("prüfen: doppelte Adresse in top10 (zwei Schreibweisen) → Exit 1 «DOPPELT»", (rc, out.splitlines()[:1]), (1, ["DOPPELT: collections/neu-1"]))
         rc, out, err = lauf("--pruefen", auswahl("unklar_form.json", [{"url": "rizinus-ratgeber (Artikel)"}]), "--liste", ziel)
         pruefe("prüfen: auch ein Eintrag «Form unklar» der Liste wird getroffen", (rc, out.splitlines()[:1]), (1, ["IM AUSSCHLUSS: rizinus-ratgeber (Artikel) (angeboten 2026-12-14)"]))
+        rc, out, err = lauf("--pruefen", auswahl("doppelt_reserve.json", [e("collections/neu-1"), e("collections/neu-2")], [e("collections/neu-3"), {"url": "https://luxestyle.ch/collections/neu-1/"}]), "--liste", ziel)
+        pruefe("prüfen: dieselbe Adresse in top10 UND in der Reserve → Exit 1 «DOPPELT» (sonst verschenkt sie einen Reserveplatz)", (rc, out.splitlines()[:1]), (1, ["DOPPELT: collections/neu-1"]))
+        rc, out, err = lauf("--pruefen", auswahl("doppelt_nur_reserve.json", [e("collections/neu-1")], [e("collections/neu-3"), e("collections/neu-3")]), "--liste", ziel)
+        pruefe("prüfen: dieselbe Adresse zweimal in der Reserve → Exit 1 «DOPPELT»", (rc, out.splitlines()[:1]), (1, ["DOPPELT: collections/neu-3"]))
+        rc, out, err = lauf("--pruefen", auswahl("prozent.json", [e("collections/neu-1"), {"url": "https://luxestyle.ch/collections/%F0%9F%8E%81-geschenke"}]), "--liste", ziel)
+        pruefe("prüfen: prozent-kodierte Adresse trifft den Eintrag der Liste (dekodierte Pfadform)", (rc, out.splitlines()[:1]), (1, ["IM AUSSCHLUSS: collections/\U0001F381-geschenke (angeboten 2026-12-18)"]))
+        rc, out, err = lauf("--pruefen", auswahl("prozent_doppelt.json", [{"url": "https://luxestyle.ch/collections/%F0%9F%8E%81-neu"}, {"url": "https://luxestyle.ch/collections/\U0001F381-neu"}]), "--liste", ziel)
+        pruefe("prüfen: Prozent-Kodierung und Klartext derselben Seite sind EINE Adresse → «DOPPELT»", (rc, out.splitlines()[:1]), (1, ["DOPPELT: collections/\U0001F381-neu"]))
         leer = os.path.join(t, "leer.tsv")
         schreibe(leer, "\n\n")
         gut = os.path.join(t, "gut.json")
@@ -593,7 +667,14 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im Progr
     ("Fail-closed: leeres Ledger läuft durch", '        raise Abbruch("Ledger %s ist leer (%s)" % (name, pfad))', "        return []"),
     ("Fail-closed: Ledger ohne Datenzeile läuft durch", '        raise Abbruch("Ledger %s hat keine einzige Datenzeile (%s)" % (name, pfad))', "        pass"),
     ("Datenzeile: leere Adresse zählt als Zeile", "if t and len(sp) >= 2 and sp[1].strip():", "if t and len(sp) >= 2:"),
+    ("unlesbare Zeilen werden still übergangen (Befund 21.12.: Exit 0, die Adresse fehlte)", "    if unlesbar:\n        raise Abbruch(", "    if False:\n        raise Abbruch("),
+    ("Leerzeilen gelten als unlesbar", "        if not z.strip():\n            continue\n", ""),
+    ("jede Zeile mit «datum» vorn gilt als Kopfzeile (auch mitten in der Datei)", "        if not zeilen and not unlesbar and sp[0].strip().lower() == \"datum\":", "        if sp[0].strip().lower() == \"datum\":"),
+    ("Meldung ohne Zeilennummern", '", ".join(str(n) for n, _ in unlesbar[:8])', '"?"'),
+    ("Pfadform: Prozent-Kodierung bleibt", "    s = unquote(s)\n", ""),
+    ("prüfen: Doppel nur innerhalb von top10 gesucht", "    for p in [*top, *reserve]:", "    for p in top:"),
     ("atomar: die Temp-Datei bleibt liegen", "        os.replace(tmp, ziel)\n", "        shutil.copyfile(tmp, ziel)\n"),
+    ("Ausgabe in der Kodierung der Umgebung (ASCII bricht ab)", "    ausgabe_utf8()\n    try:\n        o = argumente(", "    try:\n        o = argumente("),
     ("ohne --datum: ein festes Datum", "datum = dt.datetime.now(dt.timezone.utc).date()", "datum = dt.date(2020, 1, 1)"),
     ("ohne --datum: Ortszeit statt UTC", "datum = dt.datetime.now(dt.timezone.utc).date()", "datum = dt.datetime.now().date()"),
     ("ungültiges --datum fällt still auf heute zurück", '                raise Abbruch("--datum «%s» ist kein Datum der Form JJJJ-MM-TT" % datum_text)', "                datum = dt.datetime.now(dt.timezone.utc).date()"),
@@ -604,6 +685,7 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im Progr
      'REPO = os.environ.get("INDEX_RUNDE_REPO", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))'),
     ("prüfen: die Reserve wird nicht geprüft", "    for p in top + reserve:\n", "    for p in top:\n"),
     ("prüfen: ein Treffer bleibt Exit 0", '        return 1, befunde + ["AUSSCHLUSS-PRÜFUNG:', '        return 0, befunde + ["AUSSCHLUSS-PRÜFUNG:'),
+    ("prüfen: die ok-Zeile zählt die Reserve nicht mit", '"AUSSCHLUSS-PRÜFUNG: ok (%d Adressen)" % (len(top) + len(reserve))', '"AUSSCHLUSS-PRÜFUNG: ok (%d Adressen)" % len(top)'),
     ("prüfen: Doppel in top10 wird nicht erkannt", "        if p in gesehen and p not in doppelt:\n", "        if False:\n"),
     ("prüfen: Adressen der Auswahl werden nicht auf die Pfadform gebracht", '            p = norm(u) if isinstance(u, str) else ""', '            p = u if isinstance(u, str) else ""'),
     ("prüfen: leere Liste gilt als Liste", '        raise Abbruch("Ausschlussliste ist leer: %s" % pfad)', "        pass"),

@@ -688,8 +688,9 @@ timeout 180 python3 "$REPO_AUTO/bestell_ampel.py" 2>/dev/null || echo "BESTELLUN
 # 19.10.2026: Pflichten, die nur eine Claude-Sitzung erledigen kann (Search Console über den OpenSEO-Konnektor): als Zeile, die die 4-h-Routine liest
 python3 "$REPO/tools/gsc_schnappschuss.py" --faellig 2>/dev/null || true
 # 21.12.2026 (Betreiber «index in 24 h automatisieren»): steht die Index-Liste von heute? Die Runde läuft täglich über die Routine «Index-Runde täglich» + Workflow
-# .claude/workflows/index-runde.js (Skill betreiber-seite, Abschnitt A0). EINE Zeile «INDEX-AUTOMATIK: …»: ⚠️ ab 06:30 UTC ohne Liste von heute (Ledger + Seiten-Dokument),
-# ⚠️ bei Halb-Zuständen (Ledger ohne Dokument und umgekehrt), «unklar» bei fehlender Datei. Liest nur zwei Repo-Dateien, kein Netz; Exit 0 auch bei ⚠️ (sonst käme die Ersatzzeile dazu).
+# .claude/workflows/index-runde.js (Skill betreiber-seite, Abschnitt A0). EINE Zeile «INDEX-AUTOMATIK: …»: «steht» erst mit Quittung der Seite (tools/index_runde.py --quittung
+# → dropship/betreiber-seite/_index_gesetzt.tsv), ⚠️ ab 06:30 UTC ohne Liste von heute, ⚠️ bei Halb-Zuständen (Ledger ohne Dokument und umgekehrt, Seite nicht bestätigt),
+# «unklar» bei fehlender/unlesbarer Datei. Liest nur drei Repo-Dateien, kein Netz; Exit 0 auch bei ⚠️ (sonst käme die Ersatzzeile dazu).
 timeout 20 python3 "$REPO_AUTO/index_automatik_wache.py" 2>/dev/null || echo "INDEX-AUTOMATIK: unklar (Skript fehlt oder abgebrochen)"
 # 21.12.2026 (Konnektoren-Spur «Meta One», dropship/META-ONE-2112.md): META-ONE — Probe-Abo Meta One (CHF 74/Mt nach 25.12.) gegen Shop-Wirkung
 # (tools/meta_one_messung.py: ShopifyQL + Admin-API, nur lesen, ~3 s, Exit 0; schweigt ohne dropship/_meta_one_aktiv.txt; ab 23.12. ⚠️ bei KÜNDIGEN). Früh im Lauf, weil der Keepalive mit timeout 300 läuft.
@@ -785,9 +786,10 @@ python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar
 # 19.10.2026: die vier genehmigten Klaviyo-DNS-Einträge (send/mtd1/mtd2 + TXT) — nur der Betreiber kann sie bei Namecheap setzen; die Zeile sagt, wann sie öffentlich sichtbar sind (DoH, kein Schlüssel). ⚠️ ab 24.10.
 [ -f "$REPO_AUTO/klaviyo_dns_wache.py" ] && { timeout 60 python3 "$REPO_AUTO/klaviyo_dns_wache.py" 2>/dev/null || echo "KLAVIYO-DNS: unklar (Wache abgebrochen)"; }
 # 21.12.2026 (Betreiber «alle conector nutzen automatisierung»): KONNEKTOREN — welcher verbundene Konnektor arbeitet in der Automatik, welcher nur von Hand, welcher gar nicht
-# (Inventar data/konnektoren.json, Ablauf dropship/KONNEKTOREN-AUTOMATIK-2112.md). ⚠️, wenn eine Routine auf einen gesperrten/abgeschalteten Konnektor baut oder der Stand > 14 Tage alt ist.
-# Liest nur zwei Repo-Dateien, kein Netz; Exit 0 auch bei ⚠️ (sonst käme die Ersatzzeile dazu). Anker-Prüfung täglich in tools/taegliche_pruefungen.py (KONNEKTOREN-WO).
-[ -f "$REPO/tools/konnektoren_inventar.py" ] && { timeout 20 python3 "$REPO/tools/konnektoren_inventar.py" --zeile 2>/dev/null || echo "KONNEKTOREN: unklar (Werkzeug abgebrochen)"; }
+# (Inventar data/konnektoren.json, Ablauf dropship/KONNEKTOREN-AUTOMATIK-2112.md). ⚠️, wenn eine Routine auf einen gesperrten/abgeschalteten Konnektor baut, ein Anker bricht
+# (Datei fehlt, Routine nicht in der Sicherung, Kette > 3 Tage ohne Termin — seit 21.12. abends in der Zeile selbst, Prüfer: KONNEKTOREN-WO lief im Tageslauf nie)
+# oder der Stand > 14 Tage alt ist. Liest nur zwei Repo-Dateien, kein Netz; Exit 0 auch bei ⚠️. Ohne «[ -f … ] &&»: fehlt das Werkzeug, «unklar» statt Stille.
+timeout 20 python3 "$REPO/tools/konnektoren_inventar.py" --zeile 2>/dev/null || echo "KONNEKTOREN: unklar (Werkzeug fehlt oder abgebrochen)"
 # 19.10.2026: Kanarien in der LIVE-Theme-Datei (Rückgabe-Zusatz, Liechtenstein-Zweig am Lieferdatum, CH-Wortlaut): ein Schreiber mit altem Stand löscht sie sonst still. Eine Shopify-Leseanfrage.
 [ -f "$REPO_AUTO/theme_text_kanarien.py" ] && { timeout 60 python3 "$REPO_AUTO/theme_text_kanarien.py" 2>/dev/null || echo "THEME-KANARIEN: unklar (Wache abgebrochen)"; }
 # 19.10.2026: VARIANT-LINKS — tragen serverseitige Produkt-Kartenlinks im LIVE-Theme ein ?variant= ohne Zustandsbedingung? (EINE Quelle: snippets/lx-karten-href.liquid; Hygiene, Wirkung auf GSC «Alternative Seite» offen → Nachmessen 4–8 Wochen). Nur lesend; Prüfsummen-Cache /tmp/variant_links_cache.json (5 Listenabfragen, Inhalt nur bei Änderung); Fehler/fehlender Kanarienvogel = «unklar», nie «0».

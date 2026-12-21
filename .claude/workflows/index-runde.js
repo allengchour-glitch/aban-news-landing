@@ -16,12 +16,16 @@ export const meta = {
 const A = (args && typeof args === 'object') ? args : {}
 const DATUM = String(A.datum || '')
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DATUM)) return { fehler: 'args.datum fehlt oder ist nicht JJJJ-MM-TT' }
+const [JJ, MM, TT] = DATUM.split('-').map(Number)
+const TAG0 = Date.UTC(JJ, MM - 1, TT)
+const KALENDER = new Date(TAG0)   // 2026-02-30 würde sonst still zum 02.03. (tools/index_ausschluss.py lehnt es ab)
+if (KALENDER.getUTCFullYear() !== JJ || KALENDER.getUTCMonth() !== MM - 1 || KALENDER.getUTCDate() !== TT) return { fehler: `args.datum ${DATUM} ist kein Kalendertag` }
 const SCRATCH = String(A.scratch || '').replace(/\/+$/, '')
 if (!SCRATCH.startsWith('/')) return { fehler: 'args.scratch fehlt (absoluter Pfad eines Arbeitsordners)' }
+if (A.probe !== undefined && A.probe !== null && typeof A.probe !== 'boolean') return { fehler: 'args.probe muss true oder false sein (JSON-Wahrheitswert, kein Text)' }
 const PROBE = A.probe === true
-const [JJ, MM, TT] = DATUM.split('-').map(Number)
 const RUNDE = String(A.runde || ('Index-Runde ' + String(TT).padStart(2, '0') + '.' + String(MM).padStart(2, '0') + '.'))
-const SEIT = new Date(Date.UTC(JJ, MM - 1, TT) - 14 * 86400000).toISOString().slice(0, 10)
+const SEIT = new Date(TAG0 - 14 * 86400000).toISOString().slice(0, 10)
 const ZAHL = PROBE ? 2 : 10
 const RESERVE = PROBE ? 1 : 5
 const JE_FINDER = PROBE ? 3 : 10
@@ -33,12 +37,13 @@ const LISTE = SCRATCH + '/ausschluss.tsv'
 const md = MM * 100 + TT
 const SAISON_AUTO =
   md >= 1221 ? 'Silvester/Neujahr (Party-Outfit, Pailletten, Abendkleid, Partydeko OHNE Kostüme), Neujahrsvorsätze (Fitness zu Hause, Fitness-Tracker, Planer/Organizer, Ordnung), Winter (Jacken, Mützen, Handschuhe, Thermo, Decken), die digitale Geschenkkarte (/products/luxestyle-gutschein, kommt sofort per E-Mail); ab ~10.01. Valentinstag' :
-  md >= 1101 ? 'Black Friday/Cyber Monday, Advent, Weihnachtsgeschenke (Lieferzeit CN→CH 10–20 Tage: ab ~10.12. zählen vor allem Geschenkkarte, Winter und Silvester), Winter' :
+  md >= 1201 ? 'Advent, Weihnachtsgeschenke (Lieferzeit CN→CH 10–20 Tage: ab ~10.12. zählen vor allem Geschenkkarte, Winter und Silvester), Winter' :
+  md >= 1101 ? 'Black Friday/Cyber Monday (nur solange sie bevorstehen), Advent-Vorlauf, Weihnachtsgeschenke, Winter' :
   md >= 916 ? 'Herbst, Halloween-Deko OHNE Kostüme, Winter-Vorlauf (Jacken, Decken, Thermo), Weihnachts-Vorlauf (Geschenkideen)' :
   md >= 802 ? 'Schulanfang, Spätsommer, Herbst-Vorlauf' :
   md >= 621 ? 'Sommerferien, Reise, Bademode, Balkon/Garten, 1. August (Schweiz)' :
-  md >= 511 ? 'Sommer, Bademode, Reisen, Garten/Balkon, Vatertag (CH: 1. Sonntag im Juni)' :
-  md >= 321 ? 'Ostern, Frühling, Garten/Balkon, Muttertag (2. Sonntag im Mai)' :
+  md >= 511 ? 'Sommer, Bademode, Reisen, Garten/Balkon, Vatertag (CH: 1. Sonntag im Juni; nur solange er bevorsteht)' :
+  md >= 321 ? 'Frühling, Garten/Balkon, Ostern (beweglicher Feiertag: nur solange er bevorsteht), Muttertag (2. Sonntag im Mai; wegen der Lieferzeit CN→CH zählen Anträge vor allem bis Ende April)' :
   md >= 211 ? 'Frühling, Ostern-Vorlauf, Muttertag-Vorlauf, Fasnacht nur OHNE Kostüme' :
   md >= 110 ? 'Valentinstag (Schmuck, Geschenke für sie und ihn, Satin, Ewige Rose; Lieferzeit CN→CH 10–20 Tage, darum zählen Anträge bis ~25.01. am meisten), Winter, Neujahrsvorsätze' :
   'Neujahrsvorsätze (Fitness zu Hause, Planer/Organizer, Ordnung), Winter (Jacken, Mützen, Handschuhe, Thermo), Valentinstag-Vorlauf (ab ~10.01. Schwerpunkt)'
@@ -50,6 +55,7 @@ Datum der Runde: ${DATUM} («${RUNDE}»). Der Betreiber klickt je Adresse in der
 Verfahren = Skill .claude/skills/betreiber-seite/SKILL.md, Abschnitt A (lesen). Kurz:
 - Kandidaten: (1) nie beantragt und nicht indexiert, (2) NEU oder geändert in den letzten 14 Tagen (seit ${SEIT}) und veröffentlicht (Kollektionen nur mit >= 15 Produkten und >= 400 Zeichen Text), (3) Saison/Umsatz. Saison JETZT: ${SAISON}.
 - AUSSCHLIESSEN: alles in ${LISTE} (Spalte 1 = Pfad ohne führenden Schrägstrich; das sind alle in den letzten 14 Tagen angebotenen und alle je beantragten Adressen). Fehlt die Datei, zuerst bauen: cd /home/user/aban-news-landing && python3 tools/index_ausschluss.py --datum ${DATUM} --aus ${LISTE}
+  Abgleich exakt auf Spalte 1: cut -f1 ${LISTE} | grep -Fx '<pfad>' (ein blosses grep -F trifft auch längere Pfade, z. B. «uhren» in «uhren-auswahl»; die harte Prüfung macht --pruefen).
   Ausserdem ausschliessen: schon indexierte Seiten; Sperrklassen (Klingen/Messer, Erotik, Kostüme und Lizenzware, Tabak/Rauchzubehör, Waffenzubehör, Silber-Feingehalt-Schmuck auf Entwurf); unveröffentlichte Seiten und Entwürfe; Ware ab Schweizer Lager (Plüsch, Bruder-Spielzeug, Kostüme; Tags profil-ch-lager/ch-lager/fortura, Kollektionen *-ch-lager — der Betreiber will sie nicht bewerben). Alte Kollektionen mit «Crawled - currently not indexed» NUR, wenn Text oder Produkte NACH dem letzten Abruf geändert wurden (sonst ist der Antrag wirkungslos).${HINWEISE}
 Werkzeuge: Shopify-Admin per MCP mcp__Shopify__graphql_query (mit ToolSearch laden: "select:mcp__Shopify__graphql_query") oder Python-Helfer im Repo (automation/kaufwille_zeile.py: gql(query, variablen)); Google-Status per OpenSEO mcp__OpenSEO__inspect_urls (ToolSearch "select:mcp__OpenSEO__inspect_urls"; projectId 443c940c-93c9-4feb-9d0c-1e4d1d88c6cf; HÖCHSTENS 4 Adressen je Aufruf, ~10 s je Paket; gelesen wird indexStatusResult.coverageState, lastCrawlTime und der Direktlink der Search Console (Feld link bzw. inspectionResultLink)). Die öffentliche Seite ist von unserer IP nicht verlässlich prüfbar — Veröffentlichung über die Admin-API prüfen.`
 
@@ -65,11 +71,11 @@ AUFTRAG Finder BESTAND: Liefere bis zu ${JE_FINDER} Kandidaten aus dem vorhanden
 1) Zeilen in dropship/_gsc_index_angefragt.tsv der letzten 14 Tage mit Status «Kandidat (Reserve …)» oder «wieder anbietbar», die NICHT im Ausschluss stehen (jüngste zuerst);
 2) \`python3 tools/index_probe.py --antraege\` (Abschnitt «NICHT INDEXIERT, NIE BEANTRAGT»; der Stand kann Wochen alt sein, also nur als Hinweis) — POD-Seiten «zum Selbstgestalten» sind zulässig;
 3) Seiten aus dropship/_index_stand.tsv mit indexiert=0, die nicht im Ausschluss stehen und zu Saison/Umsatz passen.
-Prüfe jeden Kandidaten gegen ${LISTE} (grep -F auf den Pfad) und per Admin-API auf «veröffentlicht/aktiv» (Kollektion: im Online-Shop publiziert; Produkt: status ACTIVE; Artikel/Seite: veröffentlicht). Gib volle URLs (https://luxestyle.ch/…), art (kollektion/produkt/artikel/seite), titel, grund.` },
+Prüfe jeden Kandidaten gegen ${LISTE} (exakt, siehe oben) und per Admin-API auf «veröffentlicht/aktiv» (Kollektion: im Online-Shop publiziert; Produkt: status ACTIVE; Artikel/Seite: veröffentlicht). Gib volle URLs (https://luxestyle.ch/…), art (kollektion/produkt/artikel/seite), titel, grund.` },
   { key: 'neu', prompt: `${K}
 
 AUFTRAG Finder NEU/GEÄNDERT: Liefere bis zu ${JE_FINDER} Kandidaten, die seit ${SEIT} NEU angelegt oder inhaltlich geändert wurden und veröffentlicht sind:
-- Kollektionen: collections(first: 80, sortKey: UPDATED_AT, reverse: true) { handle title updatedAt productsCount{count} descriptionHtml } — nur >= 15 Produkte und >= 400 Zeichen Text; Vorsicht: updatedAt ändert sich bei Smart-Kollektionen auch durch neue Produkte — bevorzuge Kollektionen, deren TEXT nachweislich neu ist (Berichte der letzten 14 Tage: \`ls -t dropship/*.md | head -40\`; Journal: \`grep -n '^## ' GEDAECHTNIS-JOURNAL.md | head -60\` und die Einträge seit ${SEIT});
+- Kollektionen: collections(first: 80, sortKey: UPDATED_AT, reverse: true) { handle title updatedAt productsCount{count} descriptionHtml } — nur >= 15 Produkte und >= 400 Zeichen Text; Vorsicht: updatedAt ändert sich bei Smart-Kollektionen auch durch neue Produkte — bevorzuge Kollektionen, deren TEXT nachweislich neu ist (Berichte seit ${SEIT} laut git, nicht laut Dateidatum — das kippt nach einem Container-Rückfall: \`git log --since=${SEIT} --name-only --format= -- 'dropship/*.md' | sort -u\`; Journal, neueste Überschriften zuerst: \`grep -n '^## ' GEDAECHTNIS-JOURNAL.md | grep -iE 'kollektion|ratgeber|text|seo|landeseite' | head -80\`, lies bis zu den Einträgen vor ${SEIT});
 - Blog-Artikel: articles(first: 40, sortKey: UPDATED_AT, reverse: true) { handle title publishedAt updatedAt blog{handle} } (Adresse /blogs/<blog>/<handle>);
 - Seiten: pages(first: 40, sortKey: UPDATED_AT, reverse: true) { handle title publishedAt updatedAt };
 - neue Produkte nur, wenn sie zur Saison passen und schon Nachfrage zeigen (dropship/_gsc_seiten.json, falls vorhanden).
@@ -86,18 +92,19 @@ const FINDER = PROBE ? ALLE_FINDER.slice(0, 1) : ALLE_FINDER
 
 phase('Kandidaten')
 const roh = await parallel(FINDER.map(f => () => agent(f.prompt, { label: 'finder-' + f.key, phase: 'Kandidaten', schema: KAND })))
-const norm = u => {
+const norm = u => {   // jede Schreibweise einer Seite von luxestyle.ch (mit/ohne Schema, www, http, Grossbuchstaben) → https://luxestyle.ch/<typ>/…; fremde Hosts bleiben, wie sie sind
   let s = String(u || '').trim().split('#')[0].split('?')[0].replace(/\/+$/, '')
+  s = s.replace(/^(?:https?:)?\/\/(?:www\.)?luxestyle\.ch(?=\/|$)/i, '').replace(/^(?:www\.)?luxestyle\.ch(?=\/|$)/i, '')
   if (!s) return ''
-  if (!/^https?:\/\//.test(s)) s = 'https://luxestyle.ch/' + s.replace(/^\/+/, '')
-  return s.replace(/^http:\/\//, 'https://').replace('https://www.luxestyle.ch', 'https://luxestyle.ch')
+  if (/^[a-z][a-z0-9+.-]*:|^\/\//i.test(s)) return s
+  return 'https://luxestyle.ch/' + s.replace(/^\/+/, '').replace(/^(collections|products|blogs|pages)\//i, m => m.toLowerCase())
 }
 const gesehen = new Map()
 roh.forEach((r, i) => {
   if (!r || !Array.isArray(r.kandidaten)) { log(`Finder ${FINDER[i].key}: kein Ergebnis`); return }
   r.kandidaten.forEach(k => {
     const u = norm(k.url)
-    if (!u || !/^https:\/\/luxestyle\.ch\/(collections|products|blogs|pages)\//.test(u)) return
+    if (!u || !/^https:\/\/luxestyle\.ch\/(collections|products|blogs|pages)\//.test(u)) { log(`Finder ${FINDER[i].key}: Adresse verworfen (keine Inhaltsseite von luxestyle.ch): ${String(k.url).slice(0, 160)}`); return }
     if (!gesehen.has(u)) gesehen.set(u, { url: u, art: k.art || '', titel: k.titel || '', grund: k.grund || '', geaendert_am: k.geaendert_am || '', quelle: FINDER[i].key })
     else gesehen.get(u).grund += ' | ' + FINDER[i].key + ': ' + (k.grund || '')
   })
@@ -130,6 +137,7 @@ AUFTRAG Google-Status (Paket ${i + 1} von ${pakete.length}): Frage für JEDE der
 Adressen:\n${p.map(k => k.url).join('\n')}`, { label: 'google-' + (i + 1), phase: 'Google-Status', schema: INSP })))
 const status = new Map()
 inspiziert.forEach(r => { if (r && Array.isArray(r.ergebnisse)) r.ergebnisse.forEach(e => { const u = norm(e.url); if (u) status.set(u, e) }) })
+if (!status.size) return { fehler: 'Google-Status: kein Paket lieferte ein Ergebnis (OpenSEO inspect_urls?) — ohne Google-Status keine Auswahl', kandidatenZahl: kandidaten.length, datum: DATUM, runde: RUNDE, probe: PROBE }
 const geprueft = kandidaten.map(k => Object.assign({}, k, { google: status.get(k.url) || { fehler: 'kein Ergebnis' } }))
 const offen = geprueft.filter(k => k.google && k.google.coverageState && !/^(Submitted and indexed|Indexed, not submitted in sitemap)/i.test(k.google.coverageState) && k.google.link)
 log(`Bei Google geprüft: ${geprueft.length}, nicht indexiert mit Direktlink: ${offen.length}`)
@@ -145,17 +153,19 @@ Prüfe die Datei mit:
   cd /home/user/aban-news-landing && python3 tools/index_runde.py ${DATEI} ${DATUM} "${RUNDE}"     (OHNE --schreiben; zeigt nur an)
 Gib zurück: pfad, top10 (url, label, google_status, grund), reserve (URLs), hinweise.`, { label: 'auswahl', phase: 'Auswahl', schema: AUSW })
 if (!auswahl || !auswahl.pfad) return { fehler: 'Auswahl ohne Ergebnis', geprueft, datum: DATUM, runde: RUNDE, probe: PROBE }
+if (auswahl.pfad !== DATEI) return { fehler: `Auswahl schrieb ${auswahl.pfad} statt ${DATEI}`, auswahl, datum: DATUM, runde: RUNDE, probe: PROBE }
 
 phase('Prüfen')
 const pruef = await agent(`${K}
 
-Eine andere Instanz hat die Auswahl dieser Index-Runde geschrieben: ${auswahl.pfad}. Ihre Meldung: ${JSON.stringify(auswahl)}
+Eine andere Instanz hat die Auswahl dieser Index-Runde geschrieben: ${DATEI}. Ihre Meldung: ${JSON.stringify(auswahl)}
 AUFTRAG unabhängiger Prüfer (glaube nichts, prüfe selbst):
 a) Datei lesen: genau ${ZAHL} Einträge in top10 (oder begründet weniger), jeder mit url, link (beginnt mit https://search.google.com/search-console/inspect, enthält «&» und kein «&amp;»), google_status, label (<= 40 Zeichen, deutsch, ohne Nummer).
 b) Jede gewählte Adresse NEU bei Google abfragen (mcp__OpenSEO__inspect_urls, max. 4 je Aufruf): keine darf «Submitted and indexed»/indexiert sein; der Direktlink muss zur Adresse gehören (aus DEINER Abfrage übernehmen, falls er abweicht).
-c) \`python3 tools/index_ausschluss.py --pruefen ${auswahl.pfad} --liste ${LISTE}\` endet mit Exit 0 (keine Adresse im Ausschluss); dazu selbst: keine doppelt, höchstens drei je Thema.
+c) \`python3 tools/index_ausschluss.py --pruefen ${DATEI} --liste ${LISTE}\` endet mit Exit 0 (keine Adresse im Ausschluss); dazu selbst: keine doppelt, höchstens drei je Thema.
 d) Per Admin-API: jede Adresse ist veröffentlicht/aktiv (Kollektion im Online-Shop publiziert und nicht leer; Produkt ACTIVE; Artikel/Seite veröffentlicht) und keine Sperrklasse (Klingen, Erotik, Kostüme/Lizenz, Tabak, Waffenzubehör, Silber-Feingehalt) und keine CH-Lager-Werbung (Tags profil-ch-lager/ch-lager/fortura, Kollektionen *-ch-lager).
-e) \`python3 tools/index_runde.py --selbsttest\`, \`python3 tools/index_ausschluss.py --selbsttest\` und der Anzeigelauf \`python3 tools/index_runde.py ${auswahl.pfad} ${DATUM} "${RUNDE}"\` (ohne --schreiben) laufen fehlerfrei.
-Fällt eine Adresse durch: aus der Reserve nachrücken lassen (dieselben Prüfungen), Datei ${auswahl.pfad} entsprechend korrigieren (durchgefallene nach «verworfen» mit Grund) und erneut prüfen. NICHT --schreiben aufrufen. Gib zurück: ok (true nur wenn a–e für die Endfassung bestehen), pfad, top10 (die URLs der Endfassung), aenderungen, befunde, nebenbefunde (Mängel an den Seiten selbst, die dir beim Prüfen auffielen: abgeschnittene SEO-Titel, falsche Sprache, Fremdartikel in einer Kollektion … — je Mangel eine Zeile mit Adresse; leer, wenn nichts auffiel).`, { label: 'pruefer', phase: 'Prüfen', schema: PRUEF })
+e) \`python3 tools/index_runde.py --selbsttest\`, \`python3 tools/index_ausschluss.py --selbsttest\` und der Anzeigelauf \`python3 tools/index_runde.py ${DATEI} ${DATUM} "${RUNDE}"\` (ohne --schreiben) laufen fehlerfrei.
+Fällt eine Adresse durch: aus der Reserve nachrücken lassen (dieselben Prüfungen), Datei ${DATEI} entsprechend korrigieren (durchgefallene nach «verworfen» mit Grund) und erneut prüfen. NICHT --schreiben aufrufen. Gib zurück: ok (true nur wenn a–e für die Endfassung bestehen), pfad, top10 (die URLs der Endfassung), aenderungen, befunde, nebenbefunde (Mängel an den Seiten selbst, die dir beim Prüfen auffielen: abgeschnittene SEO-Titel, falsche Sprache, Fremdartikel in einer Kollektion … — je Mangel eine Zeile mit Adresse; leer, wenn nichts auffiel).`, { label: 'pruefer', phase: 'Prüfen', schema: PRUEF })
+if (!pruef || pruef.pfad !== DATEI) return { fehler: pruef ? `Prüfer prüfte ${pruef.pfad} statt ${DATEI}` : 'Prüfer ohne Ergebnis', datei: DATEI, auswahl, pruef, datum: DATUM, runde: RUNDE, probe: PROBE }
 
 return { datum: DATUM, runde: RUNDE, probe: PROBE, datei: DATEI, auswahl, pruef, kandidatenZahl: kandidaten.length, nichtIndexiert: offen.length }

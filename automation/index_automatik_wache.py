@@ -7,20 +7,24 @@ Routine «Index-Runde täglich» und den Workflow .claude/workflows/index-runde.
 Routinen aus, Verursacher unbekannt), fiele sonst erst auf, wenn der Betreiber eine leere oder alte Liste auf seiner Seite findet.
 Wer startet DICH? automation/engine_keepalive.sh, ein Aufruf bei den Ampelzeilen.
 
-Gelesen werden nur zwei Repo-Dateien (kein Netz, schreibt nichts):
+Gelesen werden nur drei Repo-Dateien (kein Netz, schreibt nichts):
   dropship/_gsc_index_angefragt.tsv            Zeilen mit Status «angeboten …» (dieselbe Regel wie tools/index_ausschluss.py — von dort geladen, EINE Regel)
-  dropship/betreiber-seite/index_heute.json    Feld «datum» (so schreibt es tools/index_runde.py) und die Zahl der «links»
+  dropship/betreiber-seite/index_heute.json    Felder «datum», «runde» (so schreibt es tools/index_runde.py) und die Zahl der «links»
+  dropship/betreiber-seite/_index_gesetzt.tsv  Quittungen der Seite (tools/index_runde.py --quittung nach ArtifactData set + get): datum, runde, version, …
 
 Die Zeile (Uhrzeit immer UTC):
-  Ledger hat heute «angeboten» UND das Dokument trägt das heutige Datum   INDEX-AUTOMATIK: Liste von heute steht (n Adressen)
+  Ledger hat heute «angeboten», das Dokument ist von heute UND die Seite
+  hat diese Runde quittiert (Quittung mit Datum + Runde des Dokuments)    INDEX-AUTOMATIK: Liste von heute steht (n Adressen)
+  … aber ohne Quittung für diese Runde                                    ⚠️ INDEX-AUTOMATIK: Liste von heute im Repo (n Adressen), Seite nicht bestätigt — ArtifactData get → set → get, dann --quittung (…)
   heute nichts, vor 06:30                                                  INDEX-AUTOMATIK: heute noch nicht fällig (letzte Liste JJJJ-MM-TT, n Adressen)
   heute nichts, ab 06:30                                                   ⚠️ INDEX-AUTOMATIK: bis HH:MM UTC keine Liste von heute — Routine «Index-Runde täglich» prüfen (get_trigger), sonst von Hand: Skill betreiber-seite A0
-  Ledger hat heute Zeilen, das Dokument ist älter                          ⚠️ INDEX-AUTOMATIK: Liste im Ledger, Seiten-Dokument aber vom JJJJ-MM-TT — ArtifactData set nachholen (…)
+  Ledger hat heute Zeilen, das Dokument ist älter                          ⚠️ INDEX-AUTOMATIK: Liste im Ledger, Seiten-Dokument aber vom JJJJ-MM-TT — tools/index_runde.py … --schreiben wiederholen, dann set + --quittung (…)
   Dokument von heute, aber keine Zeile von heute im Ledger                 ⚠️ INDEX-AUTOMATIK: Seiten-Dokument von heute, aber keine «angeboten»-Zeile von heute im Ledger — …
   Dokument von heute ohne Links                                            ⚠️ INDEX-AUTOMATIK: Seiten-Dokument von heute hat keine Links — …
-  eine Datei fehlt, ist leer oder nicht lesbar                             INDEX-AUTOMATIK: unklar (…)      — nie eine stille Entwarnung
-Die beiden Halb-Zustände (Ledger ohne Dokument, Dokument ohne Ledger) melden sich zu jeder Uhrzeit: tools/index_runde.py schreibt beides in einem
-Zug, auseinander laufen sie nur nach einem Container-Rückfall oder einem Handeingriff. Steht die Liste schon vor 06:30, heisst es «steht».
+  Ledger oder Dokument fehlt, ist leer oder nicht lesbar                   INDEX-AUTOMATIK: unklar (…)      — nie eine stille Entwarnung
+Die Halb-Zustände (Ledger ohne Dokument, Dokument ohne Ledger, Seite nicht bestätigt) melden sich zu jeder Uhrzeit: tools/index_runde.py schreibt
+Ledger und Dokument in einem Zug, ob ArtifactData set die Seite erreichte, belegt erst die Quittung (Befund 21.12.: ohne sie sagte die Zeile «steht»,
+auch wenn das Setzen scheiterte). Eine fehlende Quittungsdatei heisst «nicht bestätigt», nie «unklar». Steht die Liste schon vor 06:30, heisst es «steht».
 Der Exit-Code ist 0, sobald die Zeile gedruckt ist (auch bei ⚠️ und «unklar») — der Keepalive hängt sonst seine Ersatzzeile an.
 
     python3 automation/index_automatik_wache.py                           die Zeile für jetzt
@@ -43,6 +47,7 @@ BAUM = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # hier li
 REPO = os.environ.get("INDEX_RUNDE_REPO") or BAUM                      # hier liegen die zwei Dateien
 LEDGER = os.path.join("dropship", "_gsc_index_angefragt.tsv")
 DOKUMENT = os.path.join("dropship", "betreiber-seite", "index_heute.json")
+QUITTUNG = os.path.join("dropship", "betreiber-seite", "_index_gesetzt.tsv")
 REGELN = os.path.join("tools", "index_ausschluss.py")
 FAELLIG = (6, 30)                # ab 06:30 UTC muss die Liste von heute stehen
 NAME = "INDEX-AUTOMATIK"
@@ -89,8 +94,23 @@ def angebotene(repo, regeln):
     return aus
 
 
+def quittiert(repo, datum, runde):
+    """Hat die Seite die Runde «runde» vom Tag «datum» quittiert? Eine Zeile der Quittungsdatei mit genau diesem Datum, dieser Runde und einer
+    Version (ganze Zahl ab 1). Datei fehlt oder ist nicht lesbar → False («nicht bestätigt», nie eine Entwarnung)."""
+    try:
+        with open(os.path.join(repo, QUITTUNG), encoding="utf-8") as f:
+            zeilen = f.read().split("\n")
+    except (OSError, UnicodeDecodeError):
+        return False
+    for z in zeilen:
+        sp = z.rstrip("\r").split("\t")
+        if len(sp) >= 3 and sp[0] == datum.isoformat() and sp[1] == runde and re.fullmatch(r"[1-9]\d*", sp[2]):
+            return True
+    return False
+
+
 def dokument(repo, regeln):
-    """Seiten-Dokument → (tag, zahl der links). Fehlt es, ist es kein JSON oder trägt es kein gültiges «datum»/«links» → Unklar."""
+    """Seiten-Dokument → (tag, zahl der links, runde). Fehlt es, ist es kein JSON oder trägt es kein gültiges «datum»/«links» → Unklar."""
     pfad = os.path.join(repo, DOKUMENT)
     try:
         with open(pfad, encoding="utf-8") as f:
@@ -102,20 +122,25 @@ def dokument(repo, regeln):
         raise Unklar("Seiten-Dokument %s ohne gültiges Feld «datum» (JJJJ-MM-TT)" % DOKUMENT)
     if not isinstance(d.get("links"), list):
         raise Unklar("Seiten-Dokument %s ohne Liste «links»" % DOKUMENT)
-    return t, len(d["links"])
+    return t, len(d["links"]), d.get("runde") if isinstance(d.get("runde"), str) else ""
 
 
-def urteil(angeboten, dok_tag, dok_links, jetzt):
-    """Rein: die Ampelzeile aus dem Ledger-Stand ({tag: {pfade}}), dem Seiten-Dokument (Datum, Zahl der Links) und der Uhrzeit (UTC)."""
+def urteil(angeboten, dok_tag, dok_links, jetzt, bestaetigt=False, dok_runde=""):
+    """Rein: die Ampelzeile aus dem Ledger-Stand ({tag: {pfade}}), dem Seiten-Dokument (Datum, Zahl der Links, Runde), der Quittung der Seite
+    (bestaetigt: hat die Seite genau diese Runde von heute quittiert?) und der Uhrzeit (UTC)."""
     heute = jetzt.date()
     n_heute = len(angeboten.get(heute, ()))
     if n_heute and dok_tag == heute:
         if dok_links < 1:
             return "%s %s: Seiten-Dokument von heute hat keine Links — tools/index_runde.py … --schreiben und ArtifactData set wiederholen (Skill betreiber-seite A0, Schritt 4)" % (WARN, NAME)
         zusatz = "" if n_heute == dok_links else " · heute im Ledger angeboten: %d" % n_heute
+        if not bestaetigt:
+            return ("%s %s: Liste von heute im Repo (%d Adressen%s), Seite nicht bestätigt — ArtifactData get → set (if_version) → get, dann "
+                    "python3 tools/index_runde.py --quittung %s \"%s\" <version> (Skill betreiber-seite A0, Schritt 4)" % (WARN, NAME, dok_links, zusatz, heute.isoformat(), dok_runde))
         return "%s: Liste von heute steht (%d Adressen%s)" % (NAME, dok_links, zusatz)
     if n_heute:
-        return "%s %s: Liste im Ledger, Seiten-Dokument aber vom %s — ArtifactData set nachholen (Skill betreiber-seite A0, Schritt 4)" % (WARN, NAME, dok_tag.isoformat())
+        return ("%s %s: Liste im Ledger, Seiten-Dokument aber vom %s — tools/index_runde.py … --schreiben wiederholen, dann ArtifactData set und --quittung "
+                "(ein blosses set legte die Liste von gestern auf die Seite; Skill betreiber-seite A0, Schritt 4)" % (WARN, NAME, dok_tag.isoformat()))
     if dok_tag == heute:
         return ("%s %s: Seiten-Dokument von heute, aber keine «angeboten»-Zeile von heute im Ledger — Ledger nachtragen (tools/index_runde.py … --schreiben), "
                 "sonst bietet die nächste Runde dieselben Adressen wieder an" % (WARN, NAME))
@@ -135,8 +160,8 @@ def zeile(repo=None, jetzt_text=None):
         jetzt = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) if jetzt_text is None else zeitpunkt(jetzt_text)
         regeln = lade_regeln()
         angeboten = angebotene(repo or REPO, regeln)
-        dok_tag, dok_links = dokument(repo or REPO, regeln)
-        return urteil(angeboten, dok_tag, dok_links, jetzt)
+        dok_tag, dok_links, dok_runde = dokument(repo or REPO, regeln)
+        return urteil(angeboten, dok_tag, dok_links, jetzt, quittiert(repo or REPO, dok_tag, dok_runde), dok_runde)
     except Unklar as e:
         return "%s: unklar (%s)" % (NAME, e)
 
@@ -184,9 +209,17 @@ def _ledger(*bloecke):
     return KOPF + "".join(z + "\n" for z in zeilen)
 
 
-def _dok(datum, links):
-    return json.dumps({"datum": datum, "runde": "Index-Runde", "titel": "Google-Index", "warum": "…",
+def _dok(datum, links, runde="Index-Runde"):
+    return json.dumps({"datum": datum, "runde": runde, "titel": "Google-Index", "warum": "…",
                        "links": [{"label": "%d. Seite" % i, "url": "https://search.google.com/search-console/inspect?resource_id=x&id=%d" % i} for i in range(1, links + 1)]}, ensure_ascii=False)
+
+
+QUITTUNG_TEST = os.path.join("dropship", "betreiber-seite", "_index_gesetzt.tsv")      # so schreibt tools/index_runde.py --quittung
+
+
+def _quittung(*zeilen):
+    """zeilen = (datum, runde, version) → Quittungsdatei wie tools/index_runde.py --quittung sie schreibt."""
+    return "datum\trunde\tversion\thaken\tgesetzt_utc\n" + "".join("%s\t%s\t%s\tindex_%s\t%sT05:10:00Z\n" % (d, r, v, d, d) for d, r, v in zeilen)
 
 
 def selbsttest():
@@ -210,6 +243,7 @@ def selbsttest():
         os.makedirs(os.path.join(kopie_baum, "tools"))
         shutil.copyfile(os.path.abspath(__file__), kopie)
         shutil.copyfile(os.path.join(BAUM, REGELN), os.path.join(kopie_baum, REGELN))
+        shutil.copyfile(os.path.join(BAUM, "tools", "index_runde.py"), os.path.join(kopie_baum, "tools", "index_runde.py"))
 
         def schreibe(pfad, text):
             with open(pfad, "w", encoding="utf-8") as f:
@@ -228,13 +262,16 @@ def selbsttest():
             p = subprocess.run([sys.executable, skript] + list(argv), capture_output=True, env=env, cwd=t, timeout=120)
             return p.returncode, p.stdout.decode("utf-8", "replace")
 
-        def fall(name, ledger, dok, jetzt, soll):
+        pq = os.path.join(repo, QUITTUNG_TEST)
+
+        def fall(name, ledger, dok, jetzt, soll, quittung=None):
             schreibe(pl, ledger)
-            if dok is None:
-                if os.path.exists(pd):
-                    os.unlink(pd)
-            else:
-                schreibe(pd, dok)
+            for pfad, text in ((pd, dok), (pq, quittung)):
+                if text is None:
+                    if os.path.exists(pfad):
+                        os.unlink(pfad)
+                else:
+                    schreibe(pfad, text)
             pruefe(name, lauf("--jetzt", jetzt), (0, soll))
 
         gestern = ("2026-12-21", 10, "angeboten (Index-Runde 21.12.)")
@@ -256,22 +293,58 @@ def selbsttest():
         fall("Ledger ohne eine einzige angebotene Zeile → sagt das, statt ein Datum zu erfinden", _ledger(("2026-12-21", 3, "Kandidat (Reserve)")), _dok("2026-12-21", 10), "2026-12-22T05:00",
              "INDEX-AUTOMATIK: heute noch nicht fällig (noch keine Liste im Ledger)\n")
 
-        # Zweig «steht»
-        fall("ab 06:30 mit Ledger-Zeilen und Dokument von heute → steht", _ledger(gestern, heute, reserve_heute), _dok("2026-12-22", 10), "2026-12-22T07:00",
-             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n")
+        # Zweig «steht» (Ledger von heute + Dokument von heute + Quittung der Seite für genau diese Runde)
+        q_heute = _quittung(("2026-12-21", "Index-Runde", "17"), ("2026-12-22", "Index-Runde", "18"))
+        fall("ab 06:30 mit Ledger-Zeilen, Dokument und Quittung von heute → steht", _ledger(gestern, heute, reserve_heute), _dok("2026-12-22", 10), "2026-12-22T07:00",
+             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n", q_heute)
         fall("die Liste steht schon vor 06:30 → «steht», nicht «noch nicht fällig»", _ledger(gestern, heute), _dok("2026-12-22", 10), "2026-12-22T05:10",
-             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n")
-        fall("zwei Runden am selben Tag: die Zahl der Seite, dazu die Zahl im Ledger", _ledger(gestern, ("2026-12-22", 20, "angeboten (Index-Runde 22.12. (Teil 2))")), _dok("2026-12-22", 10), "2026-12-22T17:00",
-             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen · heute im Ledger angeboten: 20)\n")
+             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n", q_heute)
+        fall("zwei Runden am selben Tag: die Zahl der Seite, dazu die Zahl im Ledger", _ledger(gestern, ("2026-12-22", 20, "angeboten (Index-Runde 22.12. (Teil 2))")),
+             _dok("2026-12-22", 10, "Index-Runde 22.12. (Teil 2)"), "2026-12-22T17:00", "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen · heute im Ledger angeboten: 20)\n",
+             _quittung(("2026-12-22", "Index-Runde 22.12.", "18"), ("2026-12-22", "Index-Runde 22.12. (Teil 2)", "19")))
         doppel = _ledger(gestern, heute) + "2026-12-22\thttps://www.luxestyle.ch/collections/s-22-0/?x=1\tURL is unknown to Google\t\tangeboten (Index-Runde 22.12.)\n"
-        fall("dieselbe Adresse zweimal im Ledger (andere Schreibweise) zählt einmal", doppel, _dok("2026-12-22", 10), "2026-12-22T07:00", "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n")
+        fall("dieselbe Adresse zweimal im Ledger (andere Schreibweise) zählt einmal", doppel, _dok("2026-12-22", 10), "2026-12-22T07:00", "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n", q_heute)
         fall("«Angeboten» grossgeschrieben zählt (Regel aus tools/index_ausschluss.py)", _ledger(gestern, ("2026-12-22", 10, "Angeboten (von Hand)")), _dok("2026-12-22", 10), "2026-12-22T07:00",
-             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n")
-        fall("Jahreswechsel: 01.01. mit Liste von heute", _ledger(("2026-12-31", 10, "angeboten"), ("2027-01-01", 9, "angeboten (Index-Runde 01.01.)")), _dok("2027-01-01", 9), "2027-01-01T06:40",
-             "INDEX-AUTOMATIK: Liste von heute steht (9 Adressen)\n")
+             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n", q_heute)
+        fall("Jahreswechsel: 01.01. mit Liste von heute", _ledger(("2026-12-31", 10, "angeboten"), ("2027-01-01", 9, "angeboten (Index-Runde 01.01.)")), _dok("2027-01-01", 9, "Index-Runde 01.01."), "2027-01-01T06:40",
+             "INDEX-AUTOMATIK: Liste von heute steht (9 Adressen)\n", _quittung(("2027-01-01", "Index-Runde 01.01.", "30")))
+        fall("Quittungsdatei mit einer kaputten Zeile daneben: die gültige Zeile zählt", _ledger(gestern, heute), _dok("2026-12-22", 10), "2026-12-22T07:00",
+             "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n", q_heute + "kaputt ohne tab\n")
+
+        # Zweig «Seite nicht bestätigt» (Befund 21.12.: «steht» belegte nur die zwei Repo-Dateien; ob ArtifactData set die Seite erreichte, sah die Wache nicht)
+        def zeile_nicht_bestaetigt(n, runde, datum):
+            return (WARN + " INDEX-AUTOMATIK: Liste von heute im Repo (%d Adressen), Seite nicht bestätigt — ArtifactData get → set (if_version) → get, dann "
+                    "python3 tools/index_runde.py --quittung %s \"%s\" <version> (Skill betreiber-seite A0, Schritt 4)\n" % (n, datum, runde))
+        fall("Ledger und Dokument von heute, aber keine Quittungsdatei → ⚠️ «Seite nicht bestätigt» (nie «steht»)", _ledger(gestern, heute), _dok("2026-12-22", 10), "2026-12-22T07:00",
+             zeile_nicht_bestaetigt(10, "Index-Runde", "2026-12-22"), None)
+        fall("derselbe Halb-Zustand vor 06:30 → auch ⚠️", _ledger(gestern, heute), _dok("2026-12-22", 10), "2026-12-22T05:10",
+             zeile_nicht_bestaetigt(10, "Index-Runde", "2026-12-22"), None)
+        fall("nur eine Quittung von gestern → ⚠️ «Seite nicht bestätigt»", _ledger(gestern, heute), _dok("2026-12-22", 10), "2026-12-22T07:00",
+             zeile_nicht_bestaetigt(10, "Index-Runde", "2026-12-22"), _quittung(("2026-12-21", "Index-Runde", "17")))
+        fall("Quittung von heute für die ERSTE Runde, das Dokument ist Teil 2 → ⚠️ (die Seite trägt vielleicht noch Teil 1)",
+             _ledger(gestern, ("2026-12-22", 20, "angeboten (Index-Runde 22.12. (Teil 2))")), _dok("2026-12-22", 10, "Index-Runde 22.12. (Teil 2)"), "2026-12-22T17:00",
+             zeile_nicht_bestaetigt(10, "Index-Runde 22.12. (Teil 2)", "2026-12-22").replace("(10 Adressen)", "(10 Adressen · heute im Ledger angeboten: 20)"),
+             _quittung(("2026-12-22", "Index-Runde 22.12.", "18")))
+        fall("Quittungsdatei nur mit Kopfzeile → ⚠️", _ledger(gestern, heute), _dok("2026-12-22", 10), "2026-12-22T07:00",
+             zeile_nicht_bestaetigt(10, "Index-Runde", "2026-12-22"), _quittung())
+        fall("Quittung von heute ohne Version (von Hand, nicht zurückgelesen) → ⚠️", _ledger(gestern, heute), _dok("2026-12-22", 10), "2026-12-22T07:00",
+             zeile_nicht_bestaetigt(10, "Index-Runde", "2026-12-22"), _quittung(("2026-12-22", "Index-Runde", "")))
+
+        # Kette mit dem echten Schreiber: tools/index_runde.py --quittung (Kopie im Baum der Wache) schreibt, die Wache liest → «steht»
+        schreibe(pl, _ledger(gestern, heute))
+        schreibe(pd, _dok("2026-12-22", 10, "Index-Runde 22.12."))
+        if os.path.exists(pq):
+            os.unlink(pq)
+        env_q = {k: v for k, v in os.environ.items() if k != "INDEX_RUNDE_REPO"}
+        env_q["INDEX_RUNDE_REPO"] = repo
+        schreiber = subprocess.run([sys.executable, os.path.join(kopie_baum, "tools", "index_runde.py"), "--quittung", "2026-12-22", "Index-Runde 22.12.", "18", "--links", "10"],
+                                   capture_output=True, env=env_q, cwd=t, timeout=120)
+        pruefe("Kette: tools/index_runde.py --quittung schreibt, die Wache sagt «steht»", (schreiber.returncode, lauf("--jetzt", "2026-12-22T07:00")),
+               (0, (0, "INDEX-AUTOMATIK: Liste von heute steht (10 Adressen)\n")))
 
         # Halb-Zustände und Zeilen, die keine Liste sind
-        zeile_dok_alt = WARN + " INDEX-AUTOMATIK: Liste im Ledger, Seiten-Dokument aber vom 2026-12-21 — ArtifactData set nachholen (Skill betreiber-seite A0, Schritt 4)\n"
+        zeile_dok_alt = (WARN + " INDEX-AUTOMATIK: Liste im Ledger, Seiten-Dokument aber vom 2026-12-21 — tools/index_runde.py … --schreiben wiederholen, "
+                         "dann ArtifactData set und --quittung (ein blosses set legte die Liste von gestern auf die Seite; Skill betreiber-seite A0, Schritt 4)\n")
         fall("Ledger hat heute Zeilen, Dokument von gestern → ⚠️ mit dem Datum des Dokuments", _ledger(gestern, heute), _dok("2026-12-21", 10), "2026-12-22T07:00", zeile_dok_alt)
         fall("derselbe Halb-Zustand vor 06:30 → auch ⚠️ (kein «noch nicht fällig»)", _ledger(gestern, heute), _dok("2026-12-21", 10), "2026-12-22T05:00", zeile_dok_alt)
         zeile_ledger_fehlt = (WARN + " INDEX-AUTOMATIK: Seiten-Dokument von heute, aber keine «angeboten»-Zeile von heute im Ledger — Ledger nachtragen (tools/index_runde.py … --schreiben), "
@@ -303,6 +376,7 @@ def selbsttest():
         unklar_fall("Ledger fehlt", None, gut_d)
         unklar_fall("Ledger leer", "", gut_d)
         unklar_fall("Ledger nur Kopfzeile", KOPF, gut_d)
+        unklar_fall("Ledger mit einer unlesbaren Zeile neben guten (Regel aus tools/index_ausschluss.py)", gut_l + "22.12.2026\tcollections/x\tx\t\tangeboten\n", gut_d)
         unklar_fall("Seiten-Dokument fehlt (vor 06:30)", gut_l, None)
         unklar_fall("Seiten-Dokument fehlt (nach 06:30)", gut_l, None, jetzt="2026-12-22T09:00")
         unklar_fall("Seiten-Dokument ist kein JSON", gut_l, "{datum: ")
@@ -327,6 +401,7 @@ def selbsttest():
             h = jetzt.date().isoformat()
             schreibe(pl, _ledger(("2020-01-15", 3, "angeboten"), (h, 6, "angeboten (Index-Runde heute)")))    # der zweite Block trägt das ECHTE heutige Datum
             schreibe(pd, _dok(h, 6))
+            schreibe(pq, _quittung((h, "Index-Runde", "5")))
             ortszeit = "LXT12" if jetzt.hour < 12 else "LXT-12"      # POSIX-TZ: 12 h hinter bzw. vor UTC → die Ortszeit zeigt gestern bzw. morgen
             ergebnis = lauf(tz=ortszeit)
             if dt.datetime.now(dt.timezone.utc).date().isoformat() == h:
@@ -392,6 +467,13 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im Progr
     ("unbekanntes Argument wird übergangen", '    elif a:\n        print("%s: unklar (unbekanntes Argument', '    elif False:\n        print("%s: unklar (unbekanntes Argument'),
     ("Ausgabe in der Kodierung der Umgebung (ASCII macht aus der Warnung einen Absturz)", "    ausgabe_utf8()\n    a = list(sys.argv[1:]", "    a = list(sys.argv[1:]"),
     ("WARN ohne Variationsselektor", 'WARN = "\\u26a0\\ufe0f"', 'WARN = "\\u26a0"'),
+    ("«steht» ohne Quittung der Seite (Befund 21.12.)", "        if not bestaetigt:\n            return", "        if False:\n            return"),
+    ("Quittung eines anderen Tages zählt", "if len(sp) >= 3 and sp[0] == datum.isoformat() and sp[1] == runde and", "if len(sp) >= 3 and sp[1] == runde and"),
+    ("Quittung einer anderen Runde zählt", "if len(sp) >= 3 and sp[0] == datum.isoformat() and sp[1] == runde and", "if len(sp) >= 3 and sp[0] == datum.isoformat() and"),
+    ("Quittung ohne Version zählt", 'and re.fullmatch(r"[1-9]\\d*", sp[2]):', "and True:"),
+    ("fehlende Quittungsdatei gilt als bestätigt", "    except (OSError, UnicodeDecodeError):\n        return False\n", "    except (OSError, UnicodeDecodeError):\n        return True\n"),
+    ("die Quittung wird nicht gelesen (immer bestätigt)", "jetzt, quittiert(repo or REPO, dok_tag, dok_runde), dok_runde)", "jetzt, True, dok_runde)"),
+    ("Dokument alt: wieder «ArtifactData set nachholen» (legte die Liste von gestern auf die Seite)", "— tools/index_runde.py … --schreiben wiederholen, dann ArtifactData set und --quittung ", "— ArtifactData set nachholen "),
 ]
 
 
@@ -416,6 +498,7 @@ def mutation():
         os.makedirs(os.path.dirname(skript))
         os.makedirs(os.path.join(td, name, "tools"))
         shutil.copyfile(os.path.join(BAUM, REGELN), os.path.join(td, name, REGELN))
+        shutil.copyfile(os.path.join(BAUM, "tools", "index_runde.py"), os.path.join(td, name, "tools", "index_runde.py"))
         open(skript, "w", encoding="utf-8").write(text)
         return skript
 
