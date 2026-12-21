@@ -5771,3 +5771,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Werbung · Weihnachten | Widerspruch zum Pausenstand geprüft. Zwölf Texte für 25.12. mit gesichertem Stand verglichen. | Google pausiert, Microsoft-Kopie aktiv ohne Leistungszeile, Meta-Test abgelaufen. Microsoft am 22.12. abends prüfen. Texte unverändert, keine operativen Änderungen. |
 
 [LUXESTYLE_R513_20261221_UEBERGABE]
+
+### 20.42 Uhr Zürich · R514 · Manuelle Weiterarbeit am Bio-Regal
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 · LX1059 | Shopify chronologisch bis 20.30 Uhr und neue einschlägige Mails seit R513 geprüft. | Keine neue Bestellung im Fenster. #1059, #1062, #1068 ohne Fulfillment. Keine neue passende Mail im Teilabruf. |
+| Shop · DE/FR | [Rolle und Hemd](https://github.com/allengchour-glitch/aban-news-landing/blob/5425009d030a9b001d664a860a3f03a069681732/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) anhand von 16 Fotos und acht Varianten geprüft. 31 zuvor leere FR-Felder ergänzt. Rolle im manuellen Bio-Regal eingetragen. | 31/31 zurückgelesen, 20/20 mobile Zustände und 16/16 strukturierte Angebote korrekt. Vier Kurzlinks liefern Platz 4. Tatsächliche Profilziele offen. |
+| Bildvorschlag | Foto auf der Karte mit den Originalen der Varianten verglichen. | Rosa 45 cm bei CHF 22.90 statt des passenden 30-cm-Bilds. Bild 3 lokal getestet. Galerie unverändert. |
+| Metricool · Vorlauf | 21.–28.12. gegen Historie verglichen. Vier TikTok-Originale und Tags geprüft. | Zwölf PUBLISHED, 98 PENDING aus bestehender Planung. Threads 21.–28.12. offen. Alle drei TikToks des 22.12. mit rueckhol-0907. Entscheid vor 08.05 Uhr. Keine eigene Ausspielung. |
+
+[LUXESTYLE_R514_20261221_BIO]
