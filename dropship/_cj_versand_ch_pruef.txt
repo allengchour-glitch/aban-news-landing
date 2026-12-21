@@ -24296,3 +24296,16 @@ gemusterter-weiter-strickpullover-mit-rundhals-623400	2512070921371623600	16	10.
 rc-drift-fahrzeug-mit-uberrollkafig-e12503	211DEC3C-F56F-488C-9B37-2072A24A8A97	7	27.99	ok	landeseite
 hot-toys-deformations-dinosaurier-auto-mit-lic-9e0651	342D8257-C141-4D3E-8C95-8BAC5E11A082	16	9.29	ok	landeseite
 kissenbezug-nordic-plants-384704	1531840902635991040	16	6.96	ok	landeseite
+dickes-futon-haustierkissen-fur-meditation-475328	1531553477292470273	16	11.50	ok	landeseite
+atmungsaktiver-leichter-schulrucksack-fur-kind-629700	2409070723321629900	16	12.80	ok	landeseite
+kinder-pyjama-set-aus-flanell-87c149	1CF0BE43-5E9A-4CAD-A55B-6BEFA4515F0C	16	7.62	ok	landeseite
+leisure-computer-backpack-618200	2409060653091619000	16	18.52	ok	landeseite
+vier-jahreszeiten-holland-fleece-sitzkissen-241088	1531240738196041728	16	9.29	ok	landeseite
+schulrucksack-fur-alltag-und-reisen-628300	2409070654091628500	16	12.15	ok	landeseite
+business-rucksack-oxford-stoff-19-zoll-605300	2409051124221605500	16	22.35	ok	landeseite
+japanisches-gt-sportcoupe-modellauto-51610c	6212B68B-0DDE-4CDC-89B5-F985DCF39E67	7	12.83	ok	landeseite
+samtkissen-fur-sofa-stuhl-oder-boden-824512	1531236017129402368	11	35.98	ok	landeseite
+leichter-business-rucksack-fur-reise-und-allta-612800	2408311021131613000	16	17.46	ok	landeseite
+rc-panzer-gelandefahrzeug-mit-schussfunktion-808e43	16DE65D5-40B1-4C39-9FBC-782D97D883FF	0	-	KEINE CH-Option → DRAFT	landeseite
+vielseitiges-hufeisen-stuhlkissen-949120	1529422804804972544	16	6.80	ok	landeseite
+wanderrucksack-60l-ultraleicht-ergonomisch-608700	2408300826341600600	16	20.81	ok	landeseite

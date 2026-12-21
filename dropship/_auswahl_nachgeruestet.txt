@@ -5660,3 +5660,5 @@
 16821102084487	Farbe:4:4	2026-12-21	diagonal-business-leder-crossbody-tasche-c873a9
 16821101396359	Farbe:2:2+ki	2026-12-21	manner-shoulder-crossbody-tasche-aus-rinderled-624700
 16821100872071	Farbe:3:3	2026-12-21	mini-trinkbecher-mit-usb-trinkzubereiter-390080
+16820922155399	Farbe:3:3	2026-12-21	faltbare-trinkflasche-mit-karabiner-095616
+16820921172359	Farbe:4:4	2026-12-21	sport-trinkflasche-aus-tritan-900-ml-66bf78
