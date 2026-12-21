@@ -11,6 +11,10 @@ window.Livelehrer=(()=>{
         <div class="liveFallback">Folge den farbigen Feldern</div>
         <div class="liveCaption"><b>Dein Lehrer</b><span></span></div>
         <button type="button" class="liveSound" aria-pressed="true" aria-label="Gesprochene Tipps"><svg><use href="#speaker"/></svg></button>
+        <button type="button" class="liveExpand" aria-pressed="false" aria-label="Vollbild" title="Vollbild">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          <span>Vollbild</span>
+        </button>
         <div class="livePulse" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="liveCams" role="group" aria-label="Ansicht">
@@ -31,6 +35,35 @@ window.Livelehrer=(()=>{
     const cams=[...card.querySelectorAll('[data-angle]')];
     const dock=Handbild.dock(view);
     let speaking=true,mode='',focus='lehrer',serial=0,closed=false,review=null;
+    // Das Modal bleibt offen. Einzige Leinwand, Ton und Mikrofon laufen weiter.
+    const dialog=root.closest('dialog'),expand=$('.liveExpand');
+    let gross=false,letztePosition=0;
+    function bildmodus(an){
+      if(!dialog||gross===an)return;
+      if(an)letztePosition=dialog.scrollTop;
+      gross=an;
+      dialog.classList.toggle('liveBild',an);
+      const label=an?'Verkleinern':'Vollbild';
+      expand.setAttribute('aria-pressed',String(an));
+      expand.setAttribute('aria-label',label);
+      expand.title=label;
+      expand.querySelector('span').textContent=label;
+      expand.querySelector('path').setAttribute('d',an?
+        'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5');
+      if(closed)return;
+      dialog.scrollTop=an?0:letztePosition;
+      dialog.querySelector('#body').scrollTop=0;
+      Handbild.wake();
+    }
+    function verkleinern(e){
+      if(!gross)return;
+      e.preventDefault();
+      bildmodus(false);
+      expand.focus({preventScroll:true});
+    }
+    dialog?.addEventListener('cancel',verkleinern);
+    expand.hidden=!dialog;
+    expand.onclick=()=>bildmodus(!gross);
     const help=hint.textContent;
     const rows=[...root.querySelectorAll('.bc-bar')];
     function currentBar(i){
@@ -215,6 +248,8 @@ window.Livelehrer=(()=>{
     function dispose(){
       if(closed)return;
       stop();closed=true;
+      dialog?.removeEventListener('cancel',verkleinern);
+      bildmodus(false);
       root.removeEventListener('play',playback,true);
       dock.release();
     }

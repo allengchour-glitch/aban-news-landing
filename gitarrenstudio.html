@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
 <link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/vollbild.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/livebild.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -119,7 +121,33 @@
 </div>
 <div id="proRoster" role="group" aria-label="Profi-Lektionen" hidden></div>
 <section class="stage" aria-label="Aktuelle Lektion">
-<div id="photo">
+<div id="photo" class="mehrLehrer">
+<button type="button" id="grossStart" aria-label="Lehrer im Vollbild" title="Lehrer im Vollbild" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Vollbild</span>
+</button>
+<button type="button" id="grossFrei" aria-label="Bedienung ausblenden" aria-pressed="false" title="Bedienung ausblenden">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+<button type="button" id="grossNoten" aria-pressed="false" aria-controls="grossRaster">Tabs</button>
+<div id="grossPult">
+  <div id="grossInfo"><b id="grossTitel"></b><span id="grossStand"></span></div>
+  <div id="grossRaster" hidden></div>
+  <div id="grossAktion">
+    <button type="button" id="grossPlay" aria-label="Mitspielen"><svg><use href="#play"/></svg></button>
+    <div id="grossTempo">
+      <button type="button" id="grossMinus" aria-label="Langsamer">−</button>
+      <button type="button" id="grossBpm" aria-label="Starttempo"></button>
+      <button type="button" id="grossPlus" aria-label="Schneller">+</button>
+    </div>
+    <button type="button" id="grossTeach" data-aktion="teach"><svg><use href="#speaker"/></svg><span>Unterricht</span></button>
+    <button type="button" id="grossPause" data-aktion="pausePart" hidden>Pause</button>
+    <button type="button" id="grossWieder" data-aktion="againPart" aria-label="Teil wiederholen" hidden><svg><use href="#loop"/></svg></button>
+    <button type="button" id="grossWeiter" hidden>Weiter <svg><use href="#next"/></svg></button>
+    <button type="button" id="grossVor" data-aktion="vorbereiten" hidden>Ausholen</button>
+    <button type="button" id="grossKontakt" data-aktion="detailHit" hidden>Kontakt</button>
+    <button type="button" id="grossLos" data-aktion="loesen" hidden>Lösen</button>
+  </div>
+</div>
 <img src="gitarrenstudio-assets/studio.webp" width="1672" height="941" alt="Akustikgitarre im Holzstudio mit Markierungen für die Schlaghand">
 <canvas id="nah" aria-label="Animierter Gitarrenlehrer mit wählbarer Handansicht" hidden></canvas>
 <div id="treffer" aria-hidden="true" hidden>
@@ -130,7 +158,7 @@
 <div id="targets" aria-hidden="true" hidden><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
 <button id="view" disabled><svg><use href="#three"/></svg><span>3D-Lehrer</span></button>
 <div id="camBtns" hidden><button data-cam="lehrer">Lehrer</button><button data-cam="rechts">Schlaghand</button><button data-cam="links">Griffhand</button></div>
-<button id="voice" disabled aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
+<button id="voice" title="Erklärung anhören" disabled aria-pressed="false"><svg><use href="#speaker"/></svg>Erklärung</button>
 <button id="detailSpeak" aria-pressed="false" aria-label="Tipp zur Bewegung anhören" hidden><svg><use href="#speaker"/></svg><span>Tipp</span></button>
 <button class="spot k" data-pad="K" aria-label="Kick am Steg anhören">K</button>
 <button class="spot t" data-pad="T" aria-label="Tap auf dem Schlagbrett anhören">T</button>
@@ -465,9 +493,9 @@
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
 <script src="gitarrenstudio-assets/unterricht.js?v=15"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=16"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=17"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=7"></script>
-<script src="gitarrenstudio-assets/livelehrer.js?v=7"></script>
+<script src="gitarrenstudio-assets/livelehrer.js?v=8"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=2"></script>
 <script src="gitarrenstudio-assets/profistuecke.js?v=1"></script>
@@ -490,7 +518,8 @@
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/links.js?v=7" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=8" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=12" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=13" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
 </body>
 </html>

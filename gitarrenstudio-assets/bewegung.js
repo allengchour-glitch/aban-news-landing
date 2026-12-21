@@ -489,6 +489,11 @@ window.Handbild=(()=>{
     }
     return view==='lehrer'&&!reduce.matches;
   }
+  // Das Öffnen der grossen Ansicht wechselt weder den Takt noch die Tonspur.
+  function gross(){
+    if(view==='bild')show('lehrer',true);
+    else paint();
+  }
   // Im Live-Fenster dieselbe 3D-Szene und nur einen WebGL-Kontext nutzen.
   function dock(target){
     const prior={view,forced,current,still};
@@ -502,5 +507,5 @@ window.Handbild=(()=>{
       show(prior.view);
     }};
   }
-  return {reset,run,stop,ausklingen,einzelanschlag,react,closeView,prepare,speak,dock,griffAn,inspect,leave,wake:paint};
+  return {reset,run,stop,ausklingen,einzelanschlag,react,closeView,prepare,speak,gross,dock,griffAn,inspect,leave,wake:paint};
 })();
