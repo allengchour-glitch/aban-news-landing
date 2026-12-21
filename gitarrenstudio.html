@@ -9,7 +9,7 @@
 <meta name="description" content="Übe Gitarre und Percussion in 115 Lektionen mit 3D-Lehrer und Tabs. Im Profi-Studio trainierst du Timing und Tempo mit dem Mikrofon.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
-<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=12">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=13">
 <link rel="stylesheet" href="gitarrenstudio-assets/reise.css?v=2">
 <link rel="stylesheet" href="gitarrenstudio-assets/trommel.css?v=1">
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
@@ -246,12 +246,31 @@
 <button id="weiter" class="weiter" hidden><span class="weiterText"><small>Als Nächstes</small><strong id="weiterTitel"></strong></span><svg><use href="#play"/></svg></button>
 </div>
 <div id="chapters"></div>
+<button class="practiceLink" id="stueckOeffnen"><span class="badge"><svg><use href="#note"/></svg></span><span><strong>Ganze Stücke üben</strong><small>Eigene Stücke, dein Song und freie Volkslieder</small></span><svg><use href="#next"/></svg></button>
 <button class="practiceLink" id="ear"><span class="badge"><svg><use href="#wave"/></svg></span><span><strong>Triffst du den Ton?</strong><small>Mit Mikrofon üben und aufnehmen</small></span><svg><use href="#next"/></svg></button>
 <p class="local" id="save"></p>
 </aside>
 </main>
 <footer class="wrap"><a href="/">Abannews</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><button id="info">Quellen &amp; Datenschutz</button></footer>
 <dialog id="library" aria-label="Kursübersicht"></dialog>
+<dialog id="stuecke" aria-labelledby="stueckKopf">
+<div class="row stueckHead"><h2 id="stueckKopf">Ganze Stücke</h2><button class="dismiss" aria-label="Stücke schliessen"><svg><use href="#close"/></svg></button></div>
+<div id="stueckListe" class="stueckListe"></div>
+<div id="stueckSpieler" hidden>
+<button id="stueckZurueck" class="text">‹ Alle Stücke</button>
+<h3 id="stueckTitel"></h3><p class="stueckArt" id="stueckArt"></p>
+<p id="stueckHinweis"></p>
+<div id="stueckTeile" class="stueckTeile" role="group" aria-label="Teil wählen"></div>
+<div class="stueckTrack"><i id="stueckFill"></i></div>
+<div class="stueckBedienung">
+<div class="speed"><button id="stueckMinus" aria-label="4 BPM langsamer">−</button><b><span id="stueckTempo"></span> BPM</b><button id="stueckPlus" aria-label="4 BPM schneller">+</button></div>
+<button id="stueckPlay" class="circle" aria-label="Abspielen"><svg><use href="#play"/></svg></button>
+</div>
+<div class="stueckOptionen"><label><input type="checkbox" id="stueckKlick"> Metronom</label><label><input type="checkbox" id="stueckBand" checked> Begleitung</label></div>
+<a id="stueckLink" class="text" hidden></a>
+<p class="stueckFuss">Daniel zählt vor jedem Durchgang ein. Ein Teil läuft in Schleife, bis du stoppst.</p>
+</div>
+</dialog>
 <dialog id="pop" aria-labelledby="modalTitle">
 <div class="row"><h2 id="modalTitle"></h2><button class="dismiss" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
 <div id="body"></div>
@@ -285,6 +304,7 @@
 <script src="gitarrenstudio-assets/livelehrer.js?v=4"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=1"></script>
+<script src="gitarrenstudio-assets/stuecke.js?v=1"></script>
 <script src="gitarrenstudio-assets/studio.js?v=16"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>

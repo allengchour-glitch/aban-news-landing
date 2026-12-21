@@ -742,3 +742,31 @@ body:has(dialog[open]){overflow:hidden}
 .weiterText strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .weiter svg{width:22px;height:22px;flex:none}
 .chapter.fertig>button em{background:#2f4a2a;color:var(--green)}
+/* Ganze Stücke üben */
+#stuecke{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:22px;background:#151a18;color:inherit;padding:18px}
+#stuecke::backdrop{background:#000a}
+.stueckHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stueckListe{display:flex;flex-direction:column;gap:8px}
+.stueckListe button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:62px;padding:10px 14px;text-align:left;background:var(--soft);border-radius:14px}
+.stueckListe small{display:block;color:var(--grey);font-weight:500;font-size:12px;margin-top:3px}
+.stueckListe svg{width:18px;height:18px;flex:none}
+#stueckSpieler h3{margin:10px 0 2px;font-size:20px}
+.stueckArt{margin:0;color:var(--green);font-size:13px;font-weight:700}
+#stueckHinweis{color:#c9d6cf;font-size:14px;line-height:1.45}
+.stueckTeile{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.stueckTeile button{min-height:36px;padding:0 12px;border-radius:18px;background:#252d2a;font-size:13px}
+.stueckTeile button[aria-pressed=true]{background:var(--green);color:#0d1410}
+.stueckTeile button.jetzt{outline:2px solid var(--green);outline-offset:2px}
+.stueckTrack{height:6px;border-radius:3px;background:#ffffff14;overflow:hidden}
+.stueckTrack i{display:block;height:100%;width:0;background:var(--green);transition:width .2s linear}
+.stueckBedienung{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 8px}
+.stueckBedienung .speed{display:flex;align-items:center;gap:10px}
+.stueckBedienung .speed b{min-width:70px;text-align:center}
+#stueckPlay.laeuft{background:#f0f4ee}
+.stueckOptionen{display:flex;gap:18px;font-size:14px;color:#c9d6cf}
+.stueckOptionen input{accent-color:var(--green)}
+#stueckLink{display:inline-block;margin-top:12px}
+#stueckLink[hidden]{display:none}
+.stueckFuss{color:var(--grey);font-size:12px;margin-top:14px}
+#stueckPlay{position:static;inset:auto;transform:none;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#0d1410}
+#stueckPlay svg{width:22px;height:22px}
