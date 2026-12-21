@@ -699,7 +699,8 @@ timeout 120 python3 "$REPO/tools/meta_one_messung.py" --zeile --ledger 2>/dev/nu
 # liest nur diese Datei, kein Netz, Exit 0 auch bei ⚠️). Die Zahlen schreibt NUR die Sitzung (Routine «Werbe-Wache täglich», Text dropship/ads_tageswache_prompt.txt, Ablauf
 # dropship/ADS-AUTOMATION-2112.md §10). ⚠️ bei Summe eingeschalteter Tagesbudgets > CHF 10, eingeschaltet ohne Tagesbudget, Fremdwährung, ≥ CHF 15 ohne Warenkorb/Kauf,
 # Stand > 36 h oder fehlender Plattform; «unklar» ohne Ledger — nie eine stille Entwarnung. Selbsttest + Mutationsprobe: tools/taegliche_pruefungen.py (ADS-TAGESSTAND-*).
-timeout 20 python3 "$REPO/tools/ads_tagesstand.py" --zeile 2>/dev/null || echo "⚠️ ADS: unklar (Werkzeug fehlt, abgestürzt oder > 20 s)"
+# 21.12.2026 (Prüfer-Befund): eine LEERE Ausgabe ist ein Fehler, kein «alles gut» (Regel 06.12., wie GROQ/PUSH-KANAL) — erst prüfen, dann zeigen, sonst «unklar».
+ADS_ZEILE="$(timeout 20 python3 "$REPO/tools/ads_tagesstand.py" --zeile 2>/dev/null)" && [ -n "$ADS_ZEILE" ] && echo "$ADS_ZEILE" || echo "⚠️ ADS: unklar (Werkzeug fehlt, abgestürzt, ohne Ausgabe oder > 20 s)"
 # 21.12.2026 (Betreiber «merchant search analystig etc auch auto.»): Google-Tagesstand Merchant Center + Search Console + GA4. Lesen kann nur die Sitzung (Routine
 # «Google-Daten täglich», Ablauf dropship/google_daten_runde_prompt.txt); diese Zeile liest nur dropship/_google_daten.tsv + die Tagesdatei (Prüfsumme), kein Netz.
 # EINE Zeile «GOOGLE-DATEN: …»: ⚠️ bei Klick-Einbruch, neuem Ablehnungsgrund, Messfehler GA4/Shopify, fehlender Quelle, Stand > 36 h; «unklar» ohne lesbaren Stand. Exit 0 auch bei ⚠️.
@@ -822,7 +823,7 @@ fi
 # 21.12.2026 (dropship/METRICOOL-AUTOMATIK-2112.md): METRICOOL-ZEITEN — Uhrzeiten des Vorlaufs aus dem Metricool-Schnappschuss (dropship/metricool_schnappschuss.json, automation/metricool_zeiten.py).
 # EINE Zeile; ⚠️ bei Schnappschuss > 10 T, fehlend oder ungültig (Rückfall auf das Raster vom 18.10.), Rückfall einzelner Formate und geplanten Slots ausserhalb der Fenster
 # (Sperrfenster YouTube 05:00–09:05, keine passende Rasterzeit). --auffrischen: ab 7 T Alter liest es die vier Bestzeit-Kurven per REST nach (nur lesend, höchstens 1 Versuch je 20 h). Exit 0 auch bei ⚠️.
-[ -f "$REPO_AUTO/metricool_zeiten.py" ] && { timeout 90 python3 "$REPO_AUTO/metricool_zeiten.py" --zeile --auffrischen 2>/dev/null || echo "METRICOOL-ZEITEN: unklar (Zeile nicht lesbar)"; }
+{ timeout 90 python3 "$REPO_AUTO/metricool_zeiten.py" --zeile --auffrischen 2>/dev/null || echo "⚠️ METRICOOL-ZEITEN: unklar (Werkzeug fehlt, abgestürzt oder > 90 s)"; }   # Prüfer 21.12.: ohne «[ -f … ] &&» — fehlt das Werkzeug, erscheint die Zeile mit ⚠️ statt still zu verschwinden
 # 15.12.2026 (Codex-Lehre 4): «Link in Bio»-Regal folgt den Posts der letzten 7 Tage (automation/bio_regal_sync.py, Selbsttest vor SCHARF).
 [ -f "$REPO_AUTO/bio_regal_sync.py" ] && python3 "$REPO_AUTO/bio_regal_sync.py" --selbsttest >/dev/null 2>&1 && { SCHARF=1 timeout 240 python3 "$REPO_AUTO/bio_regal_sync.py" 2>/dev/null | tail -1 || echo "BIO-REGAL: unklar"; }
 # 06.12.2026: CJ-BESTANDSALTER — Alter der letzten GÜLTIGEN CJ-Bestandsprüfung je Risikogruppe (besuchte Seiten, bestellte Produkte, ganzer Katalog); ⚠️ bei zu altem Bestellten/Besuchten, ⏳ bei altem Stand (Wache cj_lager_alter_wache.py, Kette versprechen_kette.sh).

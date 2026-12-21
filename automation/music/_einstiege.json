@@ -6,7 +6,8 @@
    143.25,
    62.75,
    46.25
-  ]
+  ],
+  "nutzbar": 176.6
  },
  "electrodoodle.mp3": {
   "dauer": 166.1,
@@ -15,7 +16,8 @@
    154.5,
    151.5,
    146.25
-  ]
+  ],
+  "nutzbar": 165.65
  },
  "luxe-adventure-uplift.wav": {
   "dauer": 58.6,
@@ -24,7 +26,8 @@
    42.34,
    45.8,
    38.47
-  ]
+  ],
+  "nutzbar": 58.25
  },
  "luxe-anime-opening.wav": {
   "dauer": 59.0,
@@ -33,7 +36,8 @@
    37.5,
    43.0,
    32.75
-  ]
+  ],
+  "nutzbar": 57.8
  },
  "luxe-celtic-epic.wav": {
   "dauer": 61.6,
@@ -42,7 +46,8 @@
    13.5,
    23.56,
    18.69
-  ]
+  ],
+  "nutzbar": 60.45
  },
  "luxe-cinematic-house.wav": {
   "dauer": 75.1,
@@ -51,7 +56,8 @@
    33.48,
    39.38,
    50.2
-  ]
+  ],
+  "nutzbar": 71.5
  },
  "luxe-dnb-drive.wav": {
   "dauer": 48.5,
@@ -60,7 +66,8 @@
    27.75,
    16.75,
    33.25
-  ]
+  ],
+  "nutzbar": 47.35
  },
  "luxe-epic-anime.wav": {
   "dauer": 34.7,
@@ -69,7 +76,8 @@
    2.03,
    17.33,
    12.81
-  ]
+  ],
+  "nutzbar": 34.55
  },
  "luxe-epic-elegant.wav": {
   "dauer": 63.2,
@@ -78,7 +86,8 @@
    35.08,
    42.08,
    49.08
-  ]
+  ],
+  "nutzbar": 60.65
  },
  "luxe-epic-fantasy.wav": {
   "dauer": 62.4,
@@ -87,7 +96,8 @@
    28.08,
    39.25,
    22.0
-  ]
+  ],
+  "nutzbar": 59.65
  },
  "luxe-epic-glamour.wav": {
   "dauer": 66.2,
@@ -96,7 +106,8 @@
    43.17,
    48.0,
    7.73
-  ]
+  ],
+  "nutzbar": 63.55
  },
  "luxe-epic-herbst.wav": {
   "dauer": 62.0,
@@ -105,7 +116,8 @@
    38.0,
    46.73,
    42.5
-  ]
+  ],
+  "nutzbar": 59.55
  },
  "luxe-epic-hero.wav": {
   "dauer": 61.8,
@@ -114,7 +126,8 @@
    46.43,
    41.87,
    12.74
-  ]
+  ],
+  "nutzbar": 59.4
  },
  "luxe-epic-hybrid.wav": {
   "dauer": 59.5,
@@ -123,7 +136,8 @@
    30.0,
    36.17,
    23.99
-  ]
+  ],
+  "nutzbar": 56.9
  },
  "luxe-epic-spielerisch.wav": {
   "dauer": 65.7,
@@ -132,7 +146,8 @@
    31.04,
    21.52,
    34.75
-  ]
+  ],
+  "nutzbar": 63.3
  },
  "luxe-epic-sport.wav": {
   "dauer": 75.4,
@@ -141,7 +156,8 @@
    49.68,
    44.75,
    21.29
-  ]
+  ],
+  "nutzbar": 72.7
  },
  "luxe-epic-tech.wav": {
   "dauer": 62.6,
@@ -150,7 +166,8 @@
    43.19,
    47.16,
    17.03
-  ]
+  ],
+  "nutzbar": 59.9
  },
  "luxe-epic-trailer.wav": {
   "dauer": 63.1,
@@ -159,7 +176,8 @@
    12.31,
    7.42,
    38.64
-  ]
+  ],
+  "nutzbar": 60.4
  },
  "luxe-epic-warm.wav": {
   "dauer": 64.9,
@@ -168,7 +186,8 @@
    47.04,
    36.59,
    41.81
-  ]
+  ],
+  "nutzbar": 62.25
  },
  "luxe-epic-winter.wav": {
   "dauer": 64.1,
@@ -177,7 +196,8 @@
    29.92,
    22.43,
    39.75
-  ]
+  ],
+  "nutzbar": 61.5
  },
  "luxe-house1.wav": {
   "dauer": 16.5,
@@ -185,7 +205,8 @@
   "einstiege": [
    0.25,
    3.25
-  ]
+  ],
+  "nutzbar": 15.45
  },
  "luxe-house2.wav": {
   "dauer": 16.2,
@@ -193,7 +214,8 @@
   "einstiege": [
    0.25,
    4.25
-  ]
+  ],
+  "nutzbar": 15.25
  },
  "luxe-hype-pro.mp3": {
   "dauer": 17.7,
@@ -201,28 +223,32 @@
   "einstiege": [
    4.25,
    1.0
-  ]
+  ],
+  "nutzbar": 13.75
  },
  "luxe-hype1.wav": {
   "dauer": 13.8,
   "lufs": -14.9,
   "einstiege": [
    1.58
-  ]
+  ],
+  "nutzbar": 13.1
  },
  "luxe-hype2.wav": {
   "dauer": 14.2,
   "lufs": -16.6,
   "einstiege": [
    2.25
-  ]
+  ],
+  "nutzbar": 13.45
  },
  "luxe-hype3.wav": {
   "dauer": 13.6,
   "lufs": -14.2,
   "einstiege": [
    1.75
-  ]
+  ],
+  "nutzbar": 12.95
  },
  "luxe-liquid-dnb-electronic.wav": {
   "dauer": 71.2,
@@ -231,7 +257,8 @@
    1.75,
    4.75,
    10.37
-  ]
+  ],
+  "nutzbar": 67.0
  },
  "luxe-liquid-dnb.wav": {
   "dauer": 71.2,
@@ -240,7 +267,8 @@
    55.25,
    49.75,
    58.75
-  ]
+  ],
+  "nutzbar": 67.35
  },
  "luxe-lounge-sax.wav": {
   "dauer": 65.4,
@@ -249,7 +277,8 @@
    8.0,
    15.75,
    31.5
-  ]
+  ],
+  "nutzbar": 63.25
  },
  "luxe-orchestra.wav": {
   "dauer": 75.6,
@@ -258,7 +287,8 @@
    11.25,
    15.0,
    18.0
-  ]
+  ],
+  "nutzbar": 66.4
  },
  "luxe-premium.wav": {
   "dauer": 64.3,
@@ -267,7 +297,8 @@
    35.67,
    49.41,
    42.5
-  ]
+  ],
+  "nutzbar": 60.85
  },
  "voltaic.mp3": {
   "dauer": 196.1,
@@ -276,6 +307,66 @@
    164.07,
    159.75,
    78.07
-  ]
+  ],
+  "nutzbar": 193.0
+ },
+ "suno-licht-auf-gold.wav": {
+  "dauer": 16.4,
+  "lufs": -17.8,
+  "einstiege": [
+   3.25,
+   0.25
+  ],
+  "nutzbar": 16.35
+ },
+ "mixkit-serene-view-443.mp3": {
+  "dauer": 113.9,
+  "lufs": -14.8,
+  "einstiege": [
+   16.0,
+   52.75,
+   46.5
+  ],
+  "nutzbar": 96.63
+ },
+ "mixkit-majestic-475.mp3": {
+  "dauer": 108.7,
+  "lufs": -12.5,
+  "einstiege": [
+   14.0,
+   40.75,
+   26.5
+  ],
+  "nutzbar": 107.81
+ },
+ "mixkit-dreamy-jazz-645.mp3": {
+  "dauer": 136.4,
+  "lufs": -13.2,
+  "einstiege": [
+   11.0,
+   25.5,
+   30.25
+  ],
+  "nutzbar": 132.96
+ },
+ "mixkit-new-york-427.mp3": {
+  "dauer": 96.2,
+  "lufs": -10.7,
+  "einstiege": [
+   24.0,
+   43.75,
+   58.25
+  ],
+  "nutzbar": 95.68
+ },
+ "mixkit-violin-uplift-675.mp3": {
+  "dauer": 123.5,
+  "lufs": -11.8,
+  "einstiege": [
+   9.0,
+   76.5,
+   20.5
+  ],
+  "nutzbar": 121.8
  }
 }

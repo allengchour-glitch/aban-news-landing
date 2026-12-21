@@ -139,9 +139,11 @@ def musik_pruefen(stueck, pid, titel="", verlauf_pfad=None):
         import bild_reel_auswahl as bra
         th = bra.musik_thema(bra.thema(titel or ""), titel or "")
         pool = [x for x in bra._musik_pool(th) if x not in sperre and os.path.exists(os.path.join(REPO, "automation", "music", x))]
+        # 21.12.2026: nur Stück + Fenster, ab dem die Musik bis zum Reel-Ende reicht (make_reel.sh DUR 11) — kein stiller Schluss
+        pool, fenster = bra.reicht_filter(pool, bra._fenster_lesen(), bra._dauern_lesen(), bra.BILD_REEL_BEDARF_S)
         if pool:
             verlauf = sorted(_verlauf_lesen(verlauf_pfad) + _MUSIK_LAUF)
-            m, st = bra.waehle(pool, pid, verlauf, bra._fenster_lesen(), time.time() * 1000)
+            m, st = bra.waehle(pool, pid, verlauf, fenster, time.time() * 1000)
             if m and m not in sperre:
                 _lauf_merken(m, st)
                 return m, st

@@ -4260,21 +4260,41 @@ JSON
   fi
   # TÄGLICHE PRÜFUNGEN (07.12.2026, Aufgaben-Wellen): die fünf Nur-lesen-Prüfmodi (Article-JSON-LD, Datenschutz-Kontaktsatz, Puppen/Kinderkanäle,
   # Importer-Preisspanne, Uhren-Datenblatt) in EINEM Werkzeug. Jede behobene Klasse braucht einen Wächter, der auch NEUE Daten erfasst — ohne diesen Block
-  # startete sie niemand («wer startet DICH?»). Schreibt nichts im Shop (Repo: nur die Tageszeile des Uhren-Verlaufs); ≈ 30 s; meldet Zeilen, die mit ⚠️ beginnen, und EINE 📊-Zeile (Uhren-Datenblatt).
-  TP=/tmp/taegliche_pruefungen.log
+  # startete sie niemand («wer startet DICH?»). Schreibt nichts im Shop (Repo: nur die Tageszeile des Uhren-Verlaufs); meldet Zeilen, die mit ⚠️ beginnen, und EINE 📊-Zeile (Uhren-Datenblatt).
+  # 21.12.2026 IN SCHEIBEN (Prüfer Werbung/Meta One/Inventar): bis dahin lief das Register EINMAL am Tag synchron mit «timeout 900» — am 20.12. riss der Deckel
+  # den Lauf nach 30 von 140 Einträgen ab (ohne Schlusszeile), alles ab Platz 31 lief nie (ADS-TAGESSTAND, META-ONE, KONNEKTOREN-WO, INDEX, GOOGLE-PREIS/-TITEL),
+  # und der Aufseher stand 15 min still. Jetzt startet dieser Block stündlich EINE Scheibe im Hintergrund (setsid; Sperre, Reihenfolge und Zustand im Werkzeug:
+  # jeder Eintrag ≥ 1× in 20 h, seit > 48 h nicht gelaufen = ⚠️ ÜBERFÄLLIG) und meldet die letzte FERTIGE Scheibe genau einmal (das Werkzeug ersetzt das Log erst
+  # am Ende, auch nach TERM). Kommt 26 h lang keine fertige Scheibe, obwohl der Block seit ≥ 2 h läuft (Werkzeug stürzt beim Laden ab), meldet der Block selbst ⚠️
+  # (höchstens alle 6 h). Stand ansehen: python3 tools/taegliche_pruefungen.py --stand. ⚠️ Bash liest diese Schleife aus dem Speicher — wirkt erst nach einem
+  # NEUSTART des Aufsehers. Rückweg: den Block aus einem Commit vor dem 21.12.2026 zurückholen (das Werkzeug läuft ohne --log weiter als EINE Scheibe ≤ 870 s).
+  # Der Selbsttest des Werkzeugs liest den Block zwischen den Marken und führt ihn mit einer Attrappe aus (kehrt zurück, bevor die Scheibe fertig ist; meldet einmal).
+  # >>> TAEGLICHE-PRUEFUNGEN-BLOCK
+  TP=/tmp/taegliche_pruefungen.log; TPC=/tmp/taegliche_pruefungen.claim; TPG=/tmp/taegliche_pruefungen.gemeldet
+  TPA=/tmp/taegliche_pruefungen.aktiv; TPW=/tmp/taegliche_pruefungen.still
   if [ -f "$REPO/tools/taegliche_pruefungen.py" ]; then
-    if [ $(( $(date +%s) - $(stat -c %Y "$TP" 2>/dev/null || echo 0) )) -gt 86400 ]; then
-      touch "$TP"   # Anspruch VOR dem Start (Lehre 21.09.)
-      ( cd "$REPO" && timeout 900 python3 tools/taegliche_pruefungen.py > "$TP" 2>&1 )
+    [ -f "$TPA" ] || touch "$TPA"
+    if [ -s "$TP" ] && [ "$TP" -nt "$TPG" ] && [ $(( $(date +%s) - $(stat -c %Y "$TP") )) -lt 93600 ]; then
+      touch -r "$TP" "$TPG"
       grep -q "^⚠️" "$TP" && { echo "$(date -u +%H:%M) ⚠️ TÄGLICHE PRÜFUNGEN:"; grep "^⚠️" "$TP" | head -5; }
-      # 07.12.2026 (uhren-tempo, Folgeaufgabe 3 «mach du alle aufgaben für mich»): EINE Zeile je Tag mit der Uhren-Datenblatt-Zahl und dem Tempo — dieser Block druckt
-      # sonst nur ⚠️-Zeilen, darum blieb die Zahl («ohne Block … %», Ziel unter 60 % bis 20.12.2026) unsichtbar. Nur die ✅-Zeile: eine ⚠️-Zeile (zu langsam) steht
-      # schon im Block darüber und käme sonst doppelt. ⚠️ Bash liest diese Schleife aus dem Speicher — die Zeile wirkt erst nach einem NEUSTART des Aufsehers.
+      # 07.12.2026 (uhren-tempo, Folgeaufgabe 3): EINE Zeile je Tag mit der Uhren-Datenblatt-Zahl und dem Tempo — nur die ✅-Zeile (eine ⚠️-Zeile steht schon oben).
       # Rückweg: diese zwei Zeilen (UD=… und case …) löschen; soll auch nichts mehr geschrieben werden: VERLAUF_SCHREIBEN aus UMGEBUNG in tools/taegliche_pruefungen.py nehmen.
       UD=$(grep -m1 "UHREN-DATENBLATT" "$TP" 2>/dev/null)
       case "$UD" in "✅ "*) echo "$(date -u +%H:%M) 📊 ${UD#✅ }" ;; esac
     fi
+    if [ $(( $(date +%s) - $(stat -c %Y "$TPC" 2>/dev/null || echo 0) )) -gt 3300 ]; then
+      touch "$TPC"
+      ( cd "$REPO" && exec setsid bash -c 'exec 8>&- 9>&-; TAEGLICH_BUDGET=1200 exec timeout -k 60 1500 python3 tools/taegliche_pruefungen.py --log "$0"' "$TP" \
+          >> /tmp/taegliche_pruefungen_start.log 2>&1 & )
+    fi
+    if [ $(( $(date +%s) - $(stat -c %Y "$TP" 2>/dev/null || echo 0) )) -gt 93600 ] \
+       && [ $(( $(date +%s) - $(stat -c %Y "$TPA") )) -gt 7200 ] \
+       && [ $(( $(date +%s) - $(stat -c %Y "$TPW" 2>/dev/null || echo 0) )) -gt 21600 ]; then
+      touch "$TPW"
+      echo "$(date -u +%H:%M) ⚠️ TÄGLICHE PRÜFUNGEN: seit > 26 h keine fertige Scheibe — tail /tmp/taegliche_pruefungen_start.log; Zustand: tools/taegliche_pruefungen.py --stand"
+    fi
   fi
+  # <<< TAEGLICHE-PRUEFUNGEN-BLOCK
 
   # VERSANDAUSSAGEN-LIVE-KONTROLLE alle 3 Tage: Am 17.08. standen 4'356 Produkte WIEDER mit
   # dem alten EU/USA-Block da, obwohl sie im Ledger als erledigt geführt waren (Zombie-

@@ -22,6 +22,9 @@ import argparse, json, os, subprocess, sys, tempfile
 import av
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from musik_reicht import start_der_reicht, MusikZuKurz  # noqa: E402
+
 W, H, FPS = 1080, 1920, 30
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 F_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -157,6 +160,13 @@ def main():
     dauer = n / FPS
     musik = os.path.join(REPO, "automation/music", plan["musik"])
     ein = json.load(open(os.path.join(REPO, "automation/music/_einstiege.json"))).get(plan["musik"], {}).get("einstiege", [0])[0]
+    # 21.12.2026 (kurze Stücke, z. B. Suno «Licht auf Gold», 16,4 s): reicht die Musik ab dem Einstieg nicht bis zum Reel-Ende, nimmt
+    # musik_reicht einen Einstieg, bei dem es reicht (sonst Start 0); ist das Stück insgesamt kürzer → Abbruch statt einer Tonspur, die
+    # vor dem Bild endet (stiller Schluss).
+    try:
+        ein = start_der_reicht(musik, ein, dauer)[0]
+    except MusikZuKurz as e:
+        sys.exit(f"⛔ {e}")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f%05d.jpg", "-ss", str(ein), "-i", musik,
                     "-t", f"{dauer:.2f}", "-filter_complex",
                     f"[1:a]aresample=48000,afade=t=in:d=0.2,afade=t=out:st={dauer - 1:.2f}:d=1,loudnorm=I=-14:TP=-1.5:LRA=11[a]",

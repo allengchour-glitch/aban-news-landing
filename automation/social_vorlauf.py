@@ -336,16 +336,35 @@ def fenster_ende(regeln, jetzt_utc):
     return min(von_iso(fest), roll)
 
 
+def _sperr_netz(regeln, fmt, lokal_min):
+    """21.12.2026 (Prüfer): Netz des Formats, dessen Sperrfenster (vorlauf_regeln.json «sperrfenster», Zürcher Ortszeit [von, bis), auch über Mitternacht)
+    die Minute lokal_min trifft, sonst None. Eigene Prüfung OHNE metricool_zeiten.py — sie hält auch, wenn das Modul fehlt oder scheitert."""
+    sf = regeln.get("sperrfenster") or {}
+    for n in regeln["formate"].get(fmt, {}).get("netze", []):
+        for von, bis in sf.get(n) or []:
+            a, b = int(von[:2]) * 60 + int(von[3:]), int(bis[:2]) * 60 + int(bis[3:])
+            if (a <= lokal_min < b) if a <= b else (lokal_min >= a or lokal_min < b):
+                return n
+    return None
+
+
+def _sperrfrei(regeln, raster):
+    """Raster ohne Zeiten im Sperrfenster eines ihrer Netze. Die Entscheid-Zeit (YouTube 07:20 → 10:05) setzt metricool_zeiten.raster_fuer_planung ein;
+    wo das Modul fehlt oder scheitert, fällt die Zeit weg (Takt −1 statt eines Posts im Fenster; die Ampel METRICOOL-ZEITEN meldet dann «unklar»)."""
+    return {fmt: [z for z in zeiten if not _sperr_netz(regeln, fmt, int(z[:2]) * 60 + int(z[3:]))] for fmt, zeiten in raster.items()}
+
+
 def raster_heute(regeln, jetzt_utc):
     """21.12.2026: Raster für NEUE Slots — aus dem Metricool-Schnappschuss, wenn er ≤ 10 T alt und gültig ist und jede geänderte Zeit einen Entscheid mit
     Beleg hat (metricool_zeiten.raster_fuer_planung: YouTube 07:20 → 10:05, Reel IG/FB 20:15 → 18:15); sonst — auch bei jedem Fehler — das Raster aus
-    vorlauf_regeln.json. Gleiche Zahl Zeiten je Format, der Takt bleibt."""
+    vorlauf_regeln.json. Gleiche Zahl Zeiten je Format, der Takt bleibt. Prüfer 21.12.2026: in JEDEM Fall ohne Zeiten im Sperrfenster (der Rückfall
+    plante YouTube sonst wieder um 07:20; metricool_zeiten nimmt dort die Entscheid-Zeit, ohne das Modul fällt die Zeit weg)."""
     if MZ is None:
-        return regeln["raster"]
+        return _sperrfrei(regeln, regeln["raster"])
     try:
-        return MZ.raster_fuer_planung(regeln, jetzt_utc, ZEITEN_PFAD)[0]
+        return _sperrfrei(regeln, MZ.raster_fuer_planung(regeln, jetzt_utc, ZEITEN_PFAD)[0])
     except Exception:
-        return regeln["raster"]  # Rückfall
+        return _sperrfrei(regeln, regeln["raster"])  # Rückfall
 
 
 def _belegt(vorhanden, hhmm, zeiten):
@@ -360,7 +379,9 @@ def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
     """Neue Slots (noch nicht im Plan) bis max_tage_voraus/fenster_ende; verschiebt bei Konflikt um versatz_min, sonst «belegt».
     21.12.2026 (dropship/METRICOOL-AUTOMATIK-2112.md): Uhrzeiten aus raster_heute() und TAGESKAPPE je Format — ein Zürcher Tag bekommt nie mehr Slots, als
     das Raster Zeiten hat, und eine Rasterzeit gilt als belegt, wenn ein vorhandener Slot des Tages ihr am nächsten liegt (_belegt). Ohne Kappe erzeugte
-    eine Raster-Umstellung für schon geplante Tage Zusatz-Slots (Simulation des Spähers 21.12.: 13, YouTube und Reel 3 statt 2 je Tag = Takt-Erhöhung)."""
+    eine Raster-Umstellung für schon geplante Tage Zusatz-Slots (Simulation des Spähers 21.12.: 13, YouTube und Reel 3 statt 2 je Tag = Takt-Erhöhung).
+    Prüfer 21.12.2026: kein Slot im Sperrfenster eines Netzes des Formats (vorlauf_regeln.json «sperrfenster», YouTube 05:00–09:05) — auch nicht im Rückfall
+    oder durch den Versatz; liegt jede Variante im Fenster oder im Konflikt, bleibt der Platz leer («belegt»)."""
     ende = fenster_ende(regeln, jetzt_utc)
     frueh = jetzt_utc + timedelta(minutes=regeln["mindest_vorlauf_min"])
     neu, belegt = [], []
@@ -401,6 +422,8 @@ def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
                     t = basis + timedelta(minutes=v)
                     if t < frueh or t > ende or mehrdeutig(t.astimezone(TZ).replace(tzinfo=TZ)):
                         continue
+                    if _sperr_netz(regeln, fmt, t.astimezone(TZ).hour * 60 + t.astimezone(TZ).minute):
+                        continue   # 21.12.2026 (Prüfer): nie ein Slot im Sperrfenster eines Netzes — auch nicht durch den Versatz oder ein Raster am Modul vorbei
                     if konflikt(t, fmt, regeln, planer) is None and all(abs((t - x).total_seconds()) >= 60 * min(regeln["abstand_min"].get(n, 60) for n in regeln["formate"][fmt]["netze"]) for x in gesetzt.get(fmt, [])):
                         gewaehlt = t
                         break
@@ -1317,13 +1340,27 @@ def liste():
 
 # ───────────────────────── Selbsttest ─────────────────────────
 def selbsttest():
-    global SCHARF, ZEITEN_PFAD
+    global SCHARF, ZEITEN_PFAD, MZ, raster_heute   # MZ/raster_heute: die Hermetik-Prüfung und die Fälle 23/24 lesen bzw. tauschen sie
     SCHARF = False   # der Test schreibt nie in die echte Drossel/das Log/den Plan (Prüfung 18.10.: mit SCHARF=1 in der Umgebung tat er es)
     _zeiten_tmp = tempfile.mkdtemp()
     ZEITEN_PFAD = os.path.join(_zeiten_tmp, "kein_schnappschuss.json")   # 21.12.2026: die Fälle 1–22 laufen hermetisch mit dem Raster aus vorlauf_regeln.json
-    fehler = []
-    ok = lambda b, m: None if b else fehler.append(m)
+    fehler, _n_ok = [], [0]
+
+    def ok(b, m):
+        _n_ok[0] += 1
+        if not b:
+            fehler.append(m)
     regeln = regeln_laden()
+    # 21.12.2026 (Prüfer): die Fälle 1–22 laufen NUR dann hermetisch, wenn raster_heute hier den Rückfall liefert — sonst prüften sie still das Raster des
+    # echten Schnappschusses (Gegenprobe: mit dem echten Schnappschuss zu dessen eigenem Stand käme ein anderes Raster heraus)
+    if MZ is not None:
+        try:
+            _st0 = von_iso(json.load(open(MZ.pfade()["schnappschuss"], encoding="utf-8"))["stand"])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            _st0 = None
+        if _st0 is not None:
+            ok(raster_heute(regeln, _st0) == _sperrfrei(regeln, MZ.raster_fuer_planung(regeln, _st0, os.path.join(_zeiten_tmp, "fehlt.json"))[0]),
+               "Selbsttest nicht hermetisch: raster_heute nimmt in den Fällen 1–22 den echten Schnappschuss statt des Rückfalls")
     # 1. Sommerzeit: 25.10.2026 02:30 Zürich ist mehrdeutig, 08:05 nicht; UTC-Versatz vor/nach der Umstellung
     ok(mehrdeutig(datetime(2026, 10, 25, 2, 30, tzinfo=TZ)), "02:30 am 25.10. muss mehrdeutig sein")
     ok(not mehrdeutig(datetime(2026, 10, 25, 8, 5, tzinfo=TZ)), "08:05 am 25.10. darf nicht mehrdeutig sein")
@@ -1688,12 +1725,12 @@ def selbsttest():
         globals()["PLAN_SPERRE"] = alt_sperre
         shutil.rmtree(dp, ignore_errors=True)
     # 23. 21.12.2026 (dropship/METRICOOL-AUTOMATIK-2112.md): Rasterwahl aus dem Metricool-Schnappschuss + Tageskappe — jede Schutzbedingung mit eigenem Fall
-    global MZ, raster_heute
     _alt_mz, _alt_rh = MZ, raster_heute
     r_okt = {**regeln_r, "fenster_ende_utc": "rollend", "sperrfenster": {"youtube": [["05:00", "09:05"]]}}
     jk = datetime(2026, 12, 21, 17, 40, tzinfo=UTC)
     try:
-        ok(raster_heute(r_okt, jk) == r_okt["raster"], "Rasterwahl: Schnappschuss fehlt → Raster aus vorlauf_regeln.json")
+        _okt_frei = {**r_okt["raster"], "youtube": [z for z in r_okt["raster"]["youtube"] if z != "07:20"]}   # Prüfer 21.12.: 07:20 liegt im Sperrfenster
+        ok(raster_heute(r_okt, jk) == _okt_frei, f"Rasterwahl: Schnappschuss fehlt → Raster aus vorlauf_regeln.json ohne Zeit im Sperrfenster: {raster_heute(r_okt, jk)}")
         if MZ is None:
             ok(False, "metricool_zeiten.py nicht importierbar — der Vorlauf plant nur nach vorlauf_regeln.json")
         else:
@@ -1703,7 +1740,8 @@ def selbsttest():
             _rh = raster_heute(r_okt, jk)
             ok(_rh["youtube"] == ["10:05", "16:05"] and _rh["reel_igfb"] == ["12:15", "18:15"] and _rh["tiktok"] == r_okt["raster"]["tiktok"]
                and _rh["pin"] == r_okt["raster"]["pin"], f"Rasterwahl: frischer Schnappschuss → seine Zeiten, Rest wie vorlauf_regeln.json: {_rh}")
-            ok(raster_heute(r_okt, jk + timedelta(days=11)) == r_okt["raster"], "Rasterwahl: Schnappschuss 11 T alt → Raster aus vorlauf_regeln.json")
+            ok(raster_heute(r_okt, jk + timedelta(days=11)) == {**r_okt["raster"], "youtube": ["10:05", "16:05"]},
+               f"Rasterwahl: Schnappschuss 11 T alt → Raster aus vorlauf_regeln.json, YouTube 07:20 (Sperrfenster) → Entscheid-Zeit 10:05: {raster_heute(r_okt, jk + timedelta(days=11))}")
 
             class _Kaputt:
                 @staticmethod
@@ -1711,11 +1749,11 @@ def selbsttest():
                     raise RuntimeError("test")
             MZ = _Kaputt
             try:
-                ok(raster_heute(r_okt, jk) == r_okt["raster"], "Rasterwahl: Fehler im Modul → Rückfall")
+                ok(raster_heute(r_okt, jk) == _okt_frei, "Rasterwahl: Fehler im Modul → Rückfall (ohne Zeit im Sperrfenster)")
             except Exception as e:
                 ok(False, f"Rasterwahl: Fehler im Modul schlägt durch ({type(e).__name__}) — der Vorlauf würde abbrechen")
             MZ = None
-            ok(raster_heute(r_okt, jk) == r_okt["raster"], "Rasterwahl: Modul fehlt → Rückfall")
+            ok(raster_heute(r_okt, jk) == _okt_frei, "Rasterwahl: Modul fehlt → Rückfall (ohne Zeit im Sperrfenster)")
             MZ = _alt_mz
         neu_r = {**r_okt["raster"], "youtube": ["10:05", "16:05"], "reel_igfb": ["12:15", "18:15"]}
         raster_heute = lambda r, j: r["raster"]   # Phase 1: Plan nach dem alten Raster
@@ -1744,6 +1782,86 @@ def selbsttest():
         MZ, raster_heute = _alt_mz, _alt_rh
         ZEITEN_PFAD = None
         shutil.rmtree(_zeiten_tmp, ignore_errors=True)
+    # 24. 21.12.2026 (Prüfer, dropship/METRICOOL-AUTOMATIK-2112.md): «Rückfall plant nie 05:00–09:05». In JEDEM Rückfall (Schnappschuss fehlt, 11 T alt,
+    # ungültig, YouTube-Raster verworfen, Modul scheitert, Modul fehlt) und bei einem Raster am Modul vorbei entsteht kein YouTube-Slot im Sperrfenster;
+    # trägt der Schnappschuss einen Entscheid, nimmt der Rückfall dessen Zeit (10:05, 2 je Tag), sonst bleibt nur 16:05. Dazu die Tageskappe: Zuordnung
+    # nach Rasterplatz (basis_utc, nicht dem verschobenen Termin) und Zählung der Slots desselben Laufs.
+    _t24 = tempfile.mkdtemp()
+    _alt_mz24, _alt_rh24 = MZ, raster_heute
+    r24 = {**regeln_r, "fenster_ende_utc": "rollend", "sperrfenster": {"youtube": [["05:00", "09:05"]]}}
+    j24 = datetime(2026, 12, 21, 18, 30, tzinfo=UTC)
+
+    def _yt24(slots_):
+        im_, je_ = [], {}
+        for _, s_ in slots_:
+            if s_["format"] == "youtube":
+                l_ = von_iso(s_["termin_utc"]).astimezone(TZ)
+                je_.setdefault(l_.date(), []).append(l_.strftime("%H:%M"))
+                if 5 * 60 <= l_.hour * 60 + l_.minute < 9 * 60 + 5:
+                    im_.append(l_.strftime("%d.%m. %H:%M"))
+        return im_, je_
+
+    class _Kaputt24:
+        @staticmethod
+        def raster_fuer_planung(*a, **k):
+            raise RuntimeError("test")
+    try:
+        if MZ is None:
+            ok(False, "24: metricool_zeiten.py nicht importierbar")
+        else:
+            _g24 = MZ.beispiel_schnappschuss("2026-12-21T17:00:00Z")
+            _yt_weg = copy.deepcopy(_g24)
+            _yt_weg["raster"]["youtube"] = ["10:05", "13:05", "16:05"]
+            for i_, (name_, snap_, j_, modul_, soll_) in enumerate((
+                    ("Schnappschuss fehlt", None, j24, "echt", ["16:05"]),
+                    ("Schnappschuss 11 T alt", _g24, j24 + timedelta(days=11), "echt", ["10:05", "16:05"]),
+                    ("Schnappschuss ungültig (fremde Marke)", {**_g24, "marke": "6394001"}, j24, "echt", ["10:05", "16:05"]),
+                    ("YouTube-Raster verworfen (3 Zeiten)", _yt_weg, j24, "echt", ["10:05", "16:05"]),
+                    ("Modul scheitert", _g24, j24, "kaputt", ["16:05"]),
+                    ("Modul fehlt", _g24, j24, "fehlt", ["16:05"]),
+                    ("Raster am Modul vorbei (07:20)", _g24, j24, "vorbei", ["16:05"]))):
+                ZEITEN_PFAD = os.path.join(_t24, f"s{i_}.json")
+                if snap_ is not None:
+                    with open(ZEITEN_PFAD, "w", encoding="utf-8") as _f:
+                        json.dump(snap_, _f)
+                MZ = {"echt": _alt_mz24, "vorbei": _alt_mz24, "kaputt": _Kaputt24, "fehlt": None}[modul_]
+                raster_heute = (lambda r, j: r["raster"]) if modul_ == "vorbei" else _alt_rh24
+                n24, _ = slots_erzeugen(r24, j_, [], {"slots": {}}, nur={"youtube"})
+                im24, je24 = _yt24(n24)
+                voll24 = sum(1 for v in je24.values() if sorted(v) == soll_)
+                ok(not im24 and voll24 >= 6 and all(set(v) <= set(soll_) for v in je24.values()),
+                   f"24 Rückfall «{name_}»: YouTube nie 05:00–09:05 (im Fenster: {im24[:3]}), je Tag {soll_} (volle Tage {voll24}): {sorted(je24.items())[:3]}")
+                MZ, raster_heute = _alt_mz24, _alt_rh24
+            MZ = None
+            ok(raster_heute(r24, j24).get("youtube") == ["16:05"], f"24 Modul fehlt: raster_heute ohne Zeit im Sperrfenster: {raster_heute(r24, j24).get('youtube')}")
+            MZ = _alt_mz24
+            # Versatz ins Fenster: Rasterzeit 09:25 liegt draussen, ein fremder YouTube-Post 10:15 sperrt 0/+20/−20/+40/+60 — nur −40 (08:45) wäre frei, liegt im Fenster
+            raster_heute = lambda r, j: {"youtube": ["09:25", "16:05"]}
+            _fremd = {"id": 9, "draft": False, "publicationDate": {"dateTime": "2026-12-23T10:15:00", "timezone": "Europe/Zurich"}, "providers": [{"network": "youtube"}]}
+            n24v, _ = slots_erzeugen(r24, j24, [_fremd], {"slots": {}}, nur={"youtube"})
+            im24v, je24v = _yt24(n24v)
+            ok(not im24v and je24v.get(datetime(2026, 12, 23).date()) == ["16:05"] and "09:25" in je24v.get(datetime(2026, 12, 24).date(), []),
+               f"24 Versatz ins Sperrfenster: 23.12. bleibt bei 16:05, 24.12. hat 09:25 (im Fenster: {im24v}): {sorted(je24v.items())[:4]}")
+            # Tageskappe nach Rasterplatz: Slot mit Rasterplatz 10:05, Termin um +60 auf 11:05 verschoben → 11:35 ist frei, nicht «belegt»
+            raster_heute = lambda r, j: {"youtube": ["10:05", "11:35"]}
+            _b = datetime(2026, 12, 30, 10, 5, tzinfo=TZ).astimezone(UTC)
+            _v = {"format": "youtube", "termin_utc": iso(_b + timedelta(minutes=60)), "basis_utc": iso(_b), "status": "geplant", "versuche": 0, "mc_ids": [1]}
+            n24b, _ = slots_erzeugen(r24, datetime(2026, 12, 23, 18, 0, tzinfo=UTC), [], {"slots": {"yt-v": _v}}, nur={"youtube"})
+            _d30 = [von_iso(s_["basis_utc"]).astimezone(TZ).strftime("%H:%M") for _, s_ in n24b if von_iso(s_["basis_utc"]).astimezone(TZ).date() == _b.astimezone(TZ).date()]
+            ok(_d30 == ["11:35"], f"Tageskappe ordnet vorhandene Slots nach dem Rasterplatz (basis_utc), nicht nach dem verschobenen Termin: {_d30}")
+            # Tageskappe zählt die Slots DESSELBEN Laufs: TikTok 3 Rasterzeiten, 2 vorhandene nahe 08:05 → genau 1 neuer (nicht 2)
+            raster_heute = lambda r, j: {"tiktok": ["08:05", "13:05", "20:05"]}
+            _tt = lambda hh, mm: {"format": "tiktok", "termin_utc": iso(datetime(2026, 12, 29, hh, mm, tzinfo=TZ).astimezone(UTC)),
+                                  "basis_utc": iso(datetime(2026, 12, 29, hh, mm, tzinfo=TZ).astimezone(UTC)), "status": "geplant", "versuche": 0, "mc_ids": [1]}
+            n24k, _ = slots_erzeugen(r24, datetime(2026, 12, 23, 18, 0, tzinfo=UTC), [], {"slots": {"tt-a": _tt(8, 5), "tt-b": _tt(8, 45)}}, nur={"tiktok"})
+            _d30k = [s_ for _, s_ in n24k if von_iso(s_["basis_utc"]).astimezone(TZ).date() == datetime(2026, 12, 29).date()]   # ganzer Tag im Fenster (Ende 30.12. 19:00)
+            ok(len(_d30k) == 1, f"Tageskappe zählt die in diesem Lauf angelegten Slots mit (3 Rasterzeiten, 2 vorhanden → 1 neu): {[s_['basis_utc'] for s_ in _d30k]}")
+    except Exception as e:
+        ok(False, f"Test 24 abgebrochen: {type(e).__name__}: {str(e)[:160]}")
+    finally:
+        MZ, raster_heute = _alt_mz24, _alt_rh24
+        ZEITEN_PFAD = None
+        shutil.rmtree(_t24, ignore_errors=True)
     # 22. Schalter-Tor (Prüfung 19.10.): unbekannter Schalter / fehlender Wert / kein Modus → Exit 2 OHNE etwas zu starten; die echten Aufrufe bleiben gültig
     gute = ([], ["--help"], ["-h"], ["--zeile"], ["--liste"], ["--selbsttest"], ["--pruefen"], ["--notbremse"], ["--plan"], ["--plan", "--max-min", "38"],   # Autopilot-Form
             ["--plan", "--max-min", "35", "--format", "tiktok,pin", "--max-slots", "3"], ["--plan", "--format", ",".join(POSTER)])
@@ -1759,7 +1877,7 @@ def selbsttest():
         ok(r_.returncode == 2 and r_.stdout == "" and "unbekannter Schalter" in r_.stderr, f"unbekannter Schalter: erwarte Exit 2 ohne Ausgabe, habe rc={r_.returncode} stdout={r_.stdout[:60]!r} stderr={r_.stderr[:80]!r}")
     except Exception as e:
         ok(False, f"Test Einstieg abgebrochen: {type(e).__name__}: {str(e)[:160]}")
-    print("OK Selbsttest" if not fehler else "FEHLER:\n  " + "\n  ".join(fehler))
+    print(f"OK Selbsttest ({_n_ok[0]} Prüfungen)" if not fehler else f"FEHLER ({len(fehler)} von {_n_ok[0]}):\n  " + "\n  ".join(fehler))
     return 1 if fehler else 0
 
 

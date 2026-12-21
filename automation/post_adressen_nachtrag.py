@@ -121,7 +121,8 @@ def token():
 
 
 def _get(pfad, params):
-    q = urllib.parse.urlencode({"userId": os.environ.get("METRICOOL_USER_ID", "4801419"), "blogId": os.environ.get("METRICOOL_BLOG_ID", "6227837"), **params})
+    # 21.12.2026: leere Umgebungsvariable = Vorgabe (sie steht leer in der Umgebung; os.environ.get(…, Vorgabe) gäbe "" → Standard-Marke)
+    q = urllib.parse.urlencode({"userId": os.environ.get("METRICOOL_USER_ID") or "4801419", "blogId": os.environ.get("METRICOOL_BLOG_ID") or "6227837", **params})
     req = urllib.request.Request(f"{BASE}/{pfad}?{q}", headers={"X-Mc-Auth": token(), "User-Agent": "luxestyle-messung/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         j = json.load(r)

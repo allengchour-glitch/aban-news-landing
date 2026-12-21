@@ -33,7 +33,8 @@ Schreibt NIE in den Shop: nur ShopifyQL- und GraphQL-Lesen (automation/kaufwille
 
     python3 tools/meta_one_messung.py                 Bericht + Zeile (Exit 3 = unklar)
     python3 tools/meta_one_messung.py --zeile         nur die Zeile für den Aufseher (immer Exit 0; «unklar», nie eine erfundene 0)
-    python3 tools/meta_one_messung.py --ledger        dazu den Tagesstand ins Ledger (auch mit --zeile)
+    python3 tools/meta_one_messung.py --ledger        dazu den Tagesstand ins Ledger (auch mit --zeile). Schlägt das Schreiben fehl (OSError), hängt
+                                                      «· Ledger nicht geschrieben (…)» an: mit --zeile weiter EINE Zeile und Exit 0, im Bericht Exit 1
     python3 tools/meta_one_messung.py --json PFAD     Messung als JSON
     python3 tools/meta_one_messung.py --selbsttest    hermetisch (kein Netz, schreibt nur in Wegwerf-Ordner), mit Gegenprobe auf einer Kopie
     python3 tools/meta_one_messung.py --mutation      Mutationsprobe: je Schutzbedingung eine Kopie ohne sie, ihr Selbsttest MUSS rot werden
@@ -393,6 +394,11 @@ def ledger_schreiben(pfad, m, z, jetzt, erzwingen=False):
     return True
 
 
+def ledger_fehler_text(e):
+    """OSError beim Ledger-Schreiben → kurzer Hinweis für das Ende der Zeile (ohne Pfad, der steht im Kopf dieser Datei)."""
+    return f"Ledger nicht geschrieben ({type(e).__name__}: {str(e.strerror or e)[:80]})"
+
+
 def bericht_drucken(m, cfg):
     kauf_je = {}
     for b in m["bestellungen"]:
@@ -454,19 +460,31 @@ def main(argv):
         print(unklar_zeile(f"{type(e).__name__}: {e}"))
         return 0 if nur_zeile else 3
     z = zeile(m, cfg, jetzt, attrappe=bool(ATTRAPPE))
-    if not nur_zeile:
-        bericht_drucken(m, cfg)
-    print(z)
+    # Prüfer 21.12.2026: ein Schreibfehler am Ledger (OSError) endete mit Exit 1, der Aufseher druckte dann zur Messzeile noch
+    # «META-ONE: unklar …». Jetzt: mit --zeile immer EINE Zeile und Exit 0, der Hinweis hängt hinten an; im Bericht eigene Zeile, Exit 1.
+    hinweis, schreibfehler = "", False
     if "--ledger" in argv:
         if ATTRAPPE and not os.environ.get("META_ONE_LEDGER"):
-            print("Ledger: nicht geschrieben (Attrappen-Daten gehören nie ins Standard-Ledger)")
-        elif not ledger_schreiben(LEDGER, m, z, jetzt, erzwingen="--erzwingen" in argv) and not nur_zeile:
-            print("Ledger: heute schon geschrieben (--erzwingen schreibt trotzdem)")
+            hinweis = "Ledger nicht geschrieben (Attrappen-Daten gehören nie ins Standard-Ledger)"
+        else:
+            try:
+                geschrieben = ledger_schreiben(LEDGER, m, z, jetzt, erzwingen="--erzwingen" in argv)
+            except OSError as e:
+                geschrieben, hinweis, schreibfehler = True, ledger_fehler_text(e), True
+            if not geschrieben and not nur_zeile:
+                hinweis = "Ledger: heute schon geschrieben (--erzwingen schreibt trotzdem)"
+    if nur_zeile:
+        print(z + (" · " + hinweis if hinweis else ""))
+    else:
+        bericht_drucken(m, cfg)
+        print(z)
+        if hinweis:
+            print(hinweis)
     if "--json" in argv:
         pfad = argv[argv.index("--json") + 1]
         with open(pfad, "w", encoding="utf-8") as f:
             json.dump(dict(m, zeile=z), f, ensure_ascii=False, indent=1)
-    return 0
+    return 1 if schreibfehler and not nur_zeile else 0
 
 
 # === MUTATIONSLISTE === (die Mutationsprobe verändert nur den Code VOR dieser Zeile)
@@ -518,6 +536,13 @@ MUTATIONEN = [
     ("Zeile rechnet in UTC statt Zürich", "    heute = jetzt.astimezone(TZ).date()\n", "    heute = jetzt.astimezone(dt.timezone.utc).date()\n"),
     ("Sitzungsfenster ab dem UTC-Tag", "    seit_tag = seit.astimezone(TZ).date()\n", "    seit_tag = seit.astimezone(dt.timezone.utc).date()\n"),
     ("Bestellungen nur eine Seite", "    for _ in range(10):\n", "    for _ in range(1):\n"),
+    # Prüfer 21.12.2026: Ledger-Schreibfehler (OSError) — mit --zeile EINE Zeile und Exit 0, im Bericht Exit 1
+    ("Ledger-Schreibfehler nicht abgefangen", "            except OSError as e:\n", "            except ValueError as e:\n"),
+    ("--zeile verschluckt den Ledger-Hinweis", "        print(z + (\" · \" + hinweis if hinweis else \"\"))\n", "        print(z)\n"),
+    ("--zeile druckt den Ledger-Hinweis als zweite Zeile", "        print(z + (\" · \" + hinweis if hinweis else \"\"))\n",
+     "        print(z)\n        if hinweis:\n            print(hinweis)\n"),
+    ("Ledger-Fehler im Bericht mit Exit 0", "    return 1 if schreibfehler and not nur_zeile else 0\n", "    return 0\n"),
+    ("Ledger-Fehler mit --zeile: Exit 1", "    return 1 if schreibfehler and not nur_zeile else 0\n", "    return 1 if schreibfehler else 0\n"),
 ]
 
 
@@ -817,12 +842,25 @@ def selbsttest(kopie=True):
         rc, out = lauf("--zeile", META_ONE_AKTIV=aktiv, META_ONE_GROW=grow, META_ONE_ATTRAPPE=att)
         pruefe("CLI --zeile: Exit 0, eine Zeile, eigene Bestellung nicht gezählt",
                rc == 0 and out == "META-ONE (ATTRAPPE): 5 Sitz. CH+LI (alle 52) · 0 Körbe · 0 Käufe → KÜNDIGEN bis 31.12. (sonst CHF 74/Mt) · Welle lm.facebook.com 4'694 nicht gezählt")
-        for _ in range(2):
-            lauf("--zeile", "--ledger", META_ONE_AKTIV=aktiv, META_ONE_GROW=grow, META_ONE_ATTRAPPE=att, META_ONE_LEDGER=lc)
+        laeufe = [lauf("--zeile", "--ledger", META_ONE_AKTIV=aktiv, META_ONE_GROW=grow, META_ONE_ATTRAPPE=att, META_ONE_LEDGER=lc) for _ in range(2)]
         with open(lc, encoding="utf-8") as f:
             pruefe("CLI --ledger zweimal am selben Tag → 1 Zeile", sum(1 for x in f if x.strip()) == 1)
+        pruefe("CLI --zeile --ledger (schreibbar): beide Läufe Exit 0, je EINE Zeile ohne Ledger-Hinweis",
+               all(rc == 0 and len(out.splitlines()) == 1 and "Ledger" not in out for rc, out in laeufe))
         rc, out = lauf("--zeile", "--ledger", META_ONE_AKTIV=aktiv, META_ONE_GROW=grow, META_ONE_ATTRAPPE=att)
         pruefe("CLI: Attrappe schreibt nie ins Standard-Ledger", rc == 0 and not os.path.exists(os.path.join(werk, "dropship", "_meta_one_stand.jsonl")))
+        pruefe("CLI: … und mit --zeile steht der Hinweis in derselben EINEN Zeile (Prüfer 21.12.)", len(out.splitlines()) == 1
+               and out.endswith(" nicht gezählt · Ledger nicht geschrieben (Attrappen-Daten gehören nie ins Standard-Ledger)"))
+        # Prüfer 21.12.2026: Ledger nicht schreibbar (Ordner fehlt) — vorher Exit 1 und im Aufseher eine zweite Zeile «unklar»
+        kaputt = os.path.join(tmp, "gibt_es_nicht", "ledger.jsonl")
+        rc, out = lauf("--zeile", "--ledger", META_ONE_AKTIV=aktiv, META_ONE_GROW=grow, META_ONE_ATTRAPPE=att, META_ONE_LEDGER=kaputt)
+        pruefe("CLI --zeile --ledger, Ledger nicht schreibbar: Exit 0, EINE Zeile mit Messung und «Ledger nicht geschrieben (…)»",
+               rc == 0 and len(out.splitlines()) == 1 and out.startswith("META-ONE (ATTRAPPE): 5 Sitz. CH+LI (alle 52)")
+               and " nicht gezählt · Ledger nicht geschrieben (FileNotFoundError: " in out and out.endswith(")") and not os.path.exists(kaputt))
+        rc, out = lauf("--ledger", META_ONE_AKTIV=aktiv, META_ONE_GROW=grow, META_ONE_ATTRAPPE=att, META_ONE_LEDGER=kaputt)
+        pruefe("CLI Bericht --ledger, Ledger nicht schreibbar: Bericht, Zeile, Hinweis als eigene Zeile, Exit 1 (kein Absturz)",
+               rc == 1 and "GEZÄHLT" in out and out.splitlines()[-1].startswith("Ledger nicht geschrieben (FileNotFoundError")
+               and out.splitlines()[-2].startswith("META-ONE (ATTRAPPE): 5 Sitz."))
         rc, out = lauf("--zeile", META_ONE_AKTIV=os.path.join(tmp, "fehlt.txt"), META_ONE_ATTRAPPE=att)
         pruefe("CLI ohne Steuerdatei: --zeile schweigt (Exit 0)", rc == 0 and out == "")
         rc, out = lauf(META_ONE_AKTIV=os.path.join(tmp, "fehlt.txt"), META_ONE_ATTRAPPE=att)

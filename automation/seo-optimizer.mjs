@@ -100,9 +100,10 @@ const zuWortende = (s, n) => {      // höchstens n Zeichen, am Wortende, ohne h
   for (let g = r.replace(HANGEND, ''); g !== r && g; g = r.replace(HANGEND, '')) r = g.replace(/[\s,;:–·-]+$/, '');
   return r || heil(s.slice(0, n));
 };
-/** Titel für SEO: Trennzeichen («·», «–», «—», « - ») → « – »; ein Bindestrich im Wort bleibt. */
+/** Titel für SEO: Trennzeichen («·», «–», «—», « - ») MIT Leerraum daneben → « – »; ein Bindestrich im Wort bleibt, ebenso ein Bereich oder eine Einheit
+ *  ohne Leerraum («S–2XL», «58–61 cm», «N·m»; 21.12.2026: vorher wurden daraus «S – 2XL», «58 – 61 cm», «N – m»). */
 export function seoBasis(title) {
-  return String(title ?? '').replace(/\s+-\s+|\s*[·–—]\s*/g, ' – ').replace(/\s+/g, ' ').replace(/^[\s–]+|[\s–]+$/g, '');
+  return String(title ?? '').replace(/\s+-\s+|\s+[·–—]\s*|\s*[·–—]\s+/g, ' – ').replace(/\s+/g, ' ').replace(/^[\s–]+|[\s–]+$/g, '');
 }
 export function mkSeo(title) {
   const base = seoBasis(title);
@@ -361,6 +362,9 @@ export async function selbsttest() {
   // Text-Kanarien
   const s1 = mkSeo('Relaxed-Fit Hoodie «Cosy» · Fell-Panel'), s2 = mkSeo('Ein sehr langes Produkt mit vielen weiteren Wörtern im Titel, damit alles gekürzt werden muss '.repeat(2));
   ok('Text: Bindestrich im Wort bleibt, « · » wird « – »', s1.title.startsWith('Relaxed-Fit Hoodie «Cosy» – Fell-Panel'), s1.title);
+  // Bereich/Einheit ohne Leerzeichen ist kein Trenner (21.12.2026: «S–2XL» wurde «S – 2XL», «58–61 cm» «58 – 61 cm», «90 N·m» «90 N – m»; 261 Titel mit Bereich im Bestand)
+  const s5 = mkSeo('Leggings S–2XL · Bund 58–61 cm — Drehmoment 90 N·m - schwarz');
+  ok('Text: Bereich «S–2XL»/«58–61» und Einheit «N·m» bleiben, Trenner mit Leerraum werden « – »', s5.description.startsWith('Leggings S–2XL – Bund 58–61 cm – Drehmoment 90 N·m – schwarz bei LuxeStyle'), s5.description);
   ok('Kurzer Titel behält die Marke, die Beschreibung erhält keinen Rabattcode', s1.title.endsWith(SUFFIX) && s1.description.endsWith('Lieferung in die ganze Schweiz.') && !/WELCOME10|mit Code|Rabatt|Gutschein|\d\s*%/i.test(s1.description));
   ok('Text: langer Titel ≤ 60 mit Markenanhang, Beschreibung ≤ 155', s2.title.length <= 60 && /\| LuxeStyle( CH)?$/.test(s2.title) && s2.description.length <= 155, `${s2.title.length}/${s2.description.length}`);
   const halb = x => /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(x);

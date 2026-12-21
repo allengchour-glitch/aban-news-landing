@@ -37,6 +37,7 @@ REPO = os.path.abspath(os.path.join(HIER, "..", ".."))
 sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(REPO, "automation"))
 import overlay as ov  # noqa: E402  (Fonts, Farben, sichere Zone, wrap/spaced)
+from musik_reicht import start_der_reicht, MusikZuKurz  # noqa: E402  (21.12.2026: kein stiller Schluss)
 try:
     from eimer_etikette import nachlauf  # noqa: E402
 except Exception:  # pragma: no cover
@@ -209,8 +210,24 @@ def musik_plan(var):
     datei = os.path.join(REPO, "automation", "music", var["musik"])
     ein = json.load(open(os.path.join(REPO, "automation", "music", "_einstiege.json")))
     info = ein.get(var["musik"], {})
+    # 21.12.2026: die Sperrliste stand nur im Kommentar (Variante «kuscheltiere» nennt das seit 15.12. gesperrte luxe-orchestra.wav) —
+    # jetzt wird sie gelesen: ein gesperrtes Stück wird nicht gerendert.
+    try:
+        sperre = {z.split("\t")[0].strip() for z in open(os.path.join(REPO, "automation", "music", "_gesperrt.txt"), encoding="utf-8")
+                  if z.strip() and not z.startswith("#")}
+    except OSError:
+        sperre = set()
+    if var["musik"] in sperre:
+        sys.exit(f"   ⛔ Musik {var['musik']} steht in automation/music/_gesperrt.txt — anderes Stück wählen")
     starts = [s for s in info.get("einstiege", [0.0]) if s + DAUER + 0.6 <= info.get("dauer", 1e9)] or [0.0]
     start = starts[min(var.get("einstieg", 0), len(starts) - 1)]
+    # 21.12.2026: «or [0.0]» nahm Start 0 auch für ein Stück, das kürzer ist als die Montage (apad füllte mit Stille). Jetzt misst
+    # musik_reicht das hörbare Ende: anderer Einstieg, sonst Start 0, sonst Abbruch. (Der Beat-Anschnitt verschiebt den Start um
+    # höchstens einen Schlag; das deckt die 1,4-s-Ausblendung am Ende.)
+    try:
+        start = start_der_reicht(datei, start, DAUER, einstiege=starts)[0]
+    except MusikZuKurz as e:
+        sys.exit(f"   ⛔ {e}")
     sr = 22050
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(DAUER), "-i", datei, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout

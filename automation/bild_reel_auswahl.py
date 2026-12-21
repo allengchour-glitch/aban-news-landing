@@ -727,16 +727,25 @@ def _musik_pool(th=None):
     pool = re.findall(r"'([^']+)'", m.group(1)) if m else ["luxe-epic-elegant.wav", "luxe-epic-hero.wav", "luxe-orchestra.wav"]
     gesperrt = {z.split("\t")[0].strip() for z in _zeilen("automation/music/_gesperrt.txt") if z.strip() and not z.startswith("#")}
     credits = "\n".join(_zeilen("automation/music/CREDITS.txt"))
-    pool = [x for x in pool if x not in gesperrt and os.path.exists(os.path.join(HIER, "music", x)) and x in credits]
+
+    def erlaubt(x):
+        return x not in gesperrt and os.path.exists(os.path.join(HIER, "music", x)) and x in credits
+    pool = [x for x in pool if erlaubt(x)]
     try:
         import json as _json
         stimm = _json.load(open(os.path.join(HIER, "music", "_stimmung.json"), encoding="utf-8"))
     except Exception:
         stimm = None
     if stimm:
+        # 21.12.2026 (Prüfer-Befund Suno/Mixkit): «ruht» = steht in keinem Pool — auch nicht im Rückfall (EPISCH), sonst bekäme eine Warengruppe
+        # ohne Pool z. B. das Herbststück ausser Saison. Gegenstück im Reel-Motor: RUHT (cj_video_reel_engine.mjs); Test: musik_reicht_test.py Teil E.
+        ruht = set(stimm.get("ruht") or {})
+        pool = [x for x in pool if x not in ruht]
         w = stimm.get("winter") or {}
         if th and (stimm.get("pools") or {}).get(th):
-            eng = [x for x in stimm["pools"][th] if x in pool]
+            # 21.12.2026: die Pool-Datei ist die Quelle (wie im Reel-Motor) — auch Stücke, die nicht in EPISCH stehen (Suno, Mixkit;
+            # aufgenommen mit tools/musik_aufnehmen.py), sofern nicht gesperrt, vorhanden und mit CREDITS-Zeile. Vorher fielen sie hier still heraus.
+            eng = [x for x in stimm["pools"][th] if erlaubt(x)]
             if w and _winterzeit(stimm) and th in (w.get("gilt_fuer") or []) and w.get("datei") in pool and w["datei"] not in eng:
                 eng.append(w["datei"])
             pool = eng or pool
@@ -797,14 +806,103 @@ def _fenster_lesen():
             return {}
 
 
-def musik_waehle(handle, th=None):
+BILD_REEL_BEDARF_S = 11.0   # längstes Bild-Reel (bild_reel.dauer_fuer: 8–11 s); so viel Musik muss ab dem gewählten Fenster noch kommen
+
+
+def _dauern_lesen():
+    """Länge je Stück in Sekunden aus _einstiege.json: «nutzbar» (hörbares Ende, tools/musik_aufnehmen.py), sonst «dauer»."""
+    import json as _json
+    try:
+        e = _json.load(open(os.path.join(HIER, "music", "_einstiege.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: float(((v or {}).get("nutzbar") if (v or {}).get("nutzbar") is not None else (v or {}).get("dauer")) or 0) for k, v in e.items()}
+
+
+def reicht_filter(pool, fenster, dauern, bedarf):
+    """21.12.2026 (Suno «Licht auf Gold», 16,4 s) — Gegenstück zu automation/lib/musik_wahl.mjs reichtFilter (gleiche Antworten,
+    Parität in automation/musik_reicht_test.py): nur Fenster, ab denen das Stück noch `bedarf` Sekunden reicht; Stücke ohne solches
+    Fenster oder mit unbekannter Länge fallen aus dem Pool — make_reel.sh füllte den Rest sonst mit Stille. bedarf ≤ 0 = nichts filtern.
+    → (pool, fenster)"""
+    if not bedarf or bedarf <= 0:
+        return list(pool), fenster
+    p2, f2 = [], dict(fenster)
+    for m in pool:
+        d = dauern.get(m) or 0
+        ws = [w for w in (fenster.get(m) or [0.0]) if d > 0 and d - w >= bedarf - 1e-9]
+        if ws:
+            p2.append(m)
+            f2[m] = ws
+    return p2, f2
+
+
+def musik_waehle(handle, th=None, bedarf=BILD_REEL_BEDARF_S):
     """18.10.2026 (Betreiber «immer das gleiche ist nervend»): → (datei, start). Stück UND Fenster rotieren (vorher: nur das Stück,
-    der Einstieg war bei Bild-Reels immer einstiege[0])."""
-    return waehle(_musik_pool(th), handle, _verlauf_zeit(), _fenster_lesen(), time.time() * 1000)
+    der Einstieg war bei Bild-Reels immer einstiege[0]). 21.12.2026: nur Fenster, ab denen die Musik noch `bedarf` Sekunden reicht."""
+    pool, fenster = reicht_filter(_musik_pool(th), _fenster_lesen(), _dauern_lesen(), bedarf)
+    return waehle(pool, handle, _verlauf_zeit(), fenster, time.time() * 1000)
 
 
 def musik_fuer(handle, th=None):
     return musik_waehle(handle, th)[0]
+
+
+# 21.12.2026 (Prüfer-Befund 2 der Suno/Mixkit-Stufe, dropship/SUNO-MUSIK-2112.md): die NEBENWEGE tiktok_video.py (-musik.mp4 der Karussells, täglich
+# im Keepalive) und ads/anzeigen_studio.py (Kurzvideo der Anzeigen) wählten aus ALLEN luxe-*-Dateien — auch «ruht»-Stücken (House/Hype/DnB,
+# GM-SoundFont, Herbst) —, ohne Verlauf (zweimal hintereinander dasselbe möglich) und nie ein neues Stück. Jetzt dieselbe Regel wie Reel-Motor
+# und Bild-Reels. Eigener Verlauf statt social/_musik_verlauf.txt: der gehört den geposteten Reels (Lernschleife, A/B, Poster-Sortierung lesen
+# ihn je Reel-ID); gelesen wird er trotzdem, damit ein Nebenweg nicht das Stück nimmt, das die Reels gerade spielen.
+NEBENWEG_VERLAUF = os.path.join(REPO, "dropship", "_musik_nebenwege.tsv")
+
+
+def _nebenweg_lesen(pfad):
+    """Eigener Verlauf der Nebenwege → [(t_ms, datei, start, weg, id)] nach Zeit sortiert (Zeilen mit < 5 Spalten oder ohne Zeit zählen nicht)."""
+    import calendar
+    out = []
+    try:
+        zeilen = open(pfad, encoding="utf-8").read().split("\n")
+    except OSError:
+        return out
+    for z in zeilen:
+        f = z.split("\t")
+        if len(f) < 5:
+            continue
+        try:
+            out.append((calendar.timegm(time.strptime(f[0][:19], "%Y-%m-%dT%H:%M:%S")) * 1000.0, f[1].strip(), float(f[2] or 0), f[3].strip(), f[4].strip()))
+        except ValueError:
+            pass
+    return sorted(out)
+
+
+def musik_nebenweg(weg, pid, titel="", bedarf=0.0, jetzt_ms=None, verlauf_pfad=None, schreiben=True):
+    """Musik für einen Nebenweg (weg = «tiktok-video» | «anzeigen-studio») → (datei, start) oder ("", 0.0).
+    Regel wie musik_waehle(): Warengruppen-Pool aus _stimmung.json nach dem Titel (musik_thema/thema; ohne «ruht», ohne gesperrte, nur mit Datei
+    und CREDITS-Zeile), nur Stück + Fenster, ab dem die Musik noch `bedarf` Sekunden reicht, am längsten nicht benutzt (Verlauf der Reels +
+    eigener Verlauf). Dazu: (1) nie dasselbe Stück wie beim letzten Mal auf DIESEM Weg, (2) dieselbe ID (Neubau desselben Karussells bzw. derselben
+    Anzeige) → dasselbe Stück, ohne zweite Zeile. Eigener Verlauf: dropship/_musik_nebenwege.tsv (Zeit · Stück · Start · Weg · ID);
+    Umlenkung MUSIK_NEBENWEG_VERLAUF oder verlauf_pfad (Tests). Test: automation/musik_reicht_test.py Teil E."""
+    pfad = verlauf_pfad or os.environ.get("MUSIK_NEBENWEG_VERLAUF") or NEBENWEG_VERLAUF
+    pid = str(pid)
+    pool, fenster = reicht_filter(_musik_pool(musik_thema(thema(titel or ""), titel or "")), _fenster_lesen(), _dauern_lesen(), bedarf)
+    eigen = _nebenweg_lesen(pfad)
+    for _, m, st, w, i in reversed(eigen):
+        if w == weg and i == pid:
+            if m in pool and any(abs(st - x) < 1e-6 for x in (fenster.get(m) or [0.0])):
+                return m, st
+            break
+    jetzt = time.time() * 1000 if jetzt_ms is None else float(jetzt_ms)
+    letztes = next((m for _, m, _, w, _ in reversed(eigen) if w == weg), None)
+    kand = [m for m in pool if m != letztes] or pool
+    verlauf = sorted(_verlauf_zeit() + [(t, m, st) for t, m, st, _, _ in eigen])
+    m, st = waehle(kand, pid, verlauf, fenster, jetzt)
+    if m and schreiben:
+        try:
+            os.makedirs(os.path.dirname(os.path.abspath(pfad)), exist_ok=True)
+            with open(pfad, "a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(jetzt / 1000))}.000Z\t{m}\t{st}\t{weg}\t{pid}\n")
+        except OSError as e:   # das Video entsteht trotzdem; ohne Zeile kann das nächste Mal dasselbe Stück kommen — darum laut
+            print(f"musik_nebenweg: Verlauf {pfad} nicht schreibbar ({e})", file=sys.stderr)
+    return m, st
 
 
 def stimme_fuer(handle):

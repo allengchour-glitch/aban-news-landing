@@ -18,7 +18,7 @@ tools/taegliche_pruefungen.py (ADS-TAGESSTAND-TEST, ADS-TAGESSTAND-MUTATION).
 Umgebung: ADS_TAGESSTAND_DATEI (anderer Ledger-Pfad), ADS_TAGESSTAND_JETZT (ISO-Zeit mit Zone statt der Uhr).
 
 EINGABE (JSON): eine Liste von Zeilen ODER {"gelesen_utc": "2026-12-22T09:50:00Z", "zeilen": [ … ]}. Je Plattform/Kampagne/Tag EINE Zeile:
-  Pflicht   datum (JJJJ-MM-TT, Tag der Kosten), plattform (google|microsoft|meta|tiktok|instagram_app), kampagne_id, kampagne (Name),
+  Pflicht   datum (JJJJ-MM-TT, Tag der Kosten), plattform (google|microsoft|meta|tiktok|instagram_app|shop_campaigns), kampagne_id, kampagne (Name),
             status (Rohwert der Plattform), tagesbudget_chf (Zahl oder null), kosten_chf, klicks, impressionen, conversions (Käufe laut Plattform),
             waehrung (Kontowährung, z. B. CHF), quelle_konnektor (welches Werkzeug die Zahl geliefert hat)
   frei      warenkoerbe, kaeufe (Shopify je UTM-Kampagne; null = nicht messbar), ende (Enddatum der Kampagne)
@@ -31,10 +31,19 @@ AMPEL (immer UTC):
   ADS: eingeschaltet CHF x/Tag (Deckel 10) · gestern (TT.MM.) CHF y, k Klicks, c Käufe · Stand JJJJ-MM-TT
   ⚠️ ADS: <Gründe> · …     Summe eingeschalteter Tagesbudgets > 10 · eingeschaltete Kampagne ohne Tagesbudget (null oder 0) · Fremdwährung ·
                             eingeschaltete Kampagne mit ≥ CHF 15 Kosten seit dem letzten Warenkorb/Kauf (gezählt ab dem letzten Einschalten) ·
-                            Stand einer Plattform älter als 36 h · Plattform fehlt · gestern nicht für jede Kampagne gemessen · Tageslücke im Lauf
+                            Stand einer Plattform älter als 36 h · Plattform fehlt · gestern nicht für jede Kampagne gemessen · gestern nur als Teiltag
+                            gelesen · Tageslücke oder Teiltag im Lauf
   ⚠️ ADS: unklar (…)       Ledger fehlt, ist leer oder nicht lesbar, unbekannter Status, Stempel in der Zukunft — nie eine stille Entwarnung
 «eingeschaltet» = Status der Plattform steht auf an UND das Enddatum ist nicht vorbei (Enddatum ohne Zeitzone: 12 h Kulanz). «gestern» = der
 Tag vor dem Datum des Stands. Käufe = Shopify-Feld «kaeufe», wo es geliefert wurde, sonst «conversions» der Plattform.
+TEILTAG (21.12.2026, Prüfer-Befund): eine Tageszeile gilt erst als ganzer Tag, wenn sie nach dem Tagesende des Kontos gelesen wurde (Google, TikTok,
+Meta = Europe/Zurich bzw. Europe/Berlin: ab Mitternacht UTC des Folgetags; Microsoft = Pacific: ab 08:00 UTC des Folgetags). Die HEUTE-Zeile eines
+Laufs ist sonst morgen still «gestern gemessen» — mit den Kosten bis zum Lesen statt des ganzen Tags (CHF-15-Regel zählt zu wenig).
+HAND-PLATTFORMEN (nur Betreiber-Meldung, die jüngste gilt): instagram_app (Boost, braucht ein Enddatum) und shop_campaigns (Shopify «Shop Campaigns»,
+Abrechnung je Neukunde; zählt ohne Enddatum, bis PAUSIERT/BEENDET gemeldet ist).
+LEDGER nach einem Container-Rewind: die Schwanz-Union (automation/repo_vorspulen.sh) kann eine ältere Lesung desselben Schlüssels anhängen → die
+jüngere Lesung gilt (wie bei --eintragen); derselbe Schlüssel aus DERSELBEN Lesung mit anderem Wert = unklar. --eintragen schreibt das Ledger sauber zurück.
+Exit-Codes: --bericht 2 und --eintragen 2 auch bei unbrauchbarer ADS_TAGESSTAND_JETZT (kein Traceback mit Exit 1, der wie ⚠️ aussähe).
 """
 import datetime as dt
 import hashlib
@@ -60,6 +69,10 @@ ZUKUNFT_MIN = 5                  # ein Lesestempel darf höchstens so weit vor d
 OBERGRENZE_CHF = 10000.0         # Kosten/Budget darüber sind keine Franken, sondern Mikros oder Rappen → abgelehnt
 LEERLAUF_TAGE = 3                # Hinweis im Bericht: so viele Tage eingeschaltet ohne eine Einblendung
 NEUSTART_CHF = 5.0               # Hinweis im Bericht: pausierte Kampagne mit mehr Tagesbudget (Neustarts beginnen mit CHF 5, §2.1)
+# Tagesende je Plattform in Stunden nach Mitternacht UTC des Folgetags: erst eine danach gelesene Tageszeile ist ein GANZER Tag (sonst Teiltag, die Kosten
+# wachsen noch). Google/TikTok Europe/Zurich und Meta Europe/Berlin (gemessen 21.12.2026, HYPD meta_list_ad_accounts) enden um 23:00 UTC (Sommer 22:00),
+# Microsoft (Zeitzone Pacific) um 08:00 UTC (Sommer 07:00). Unbekannte Plattform: das späteste Tagesende.
+TAGESENDE_UTC_H = {"google": 0, "meta": 0, "tiktok": 0, "microsoft": 8}
 
 # Rohwerte der Plattformen, GROSS geschrieben. ein = kann Geld ausgeben, aus = pausiert, weg = gelöscht (muss im nächsten Stoss nicht mehr stehen).
 STATUS = {
@@ -68,9 +81,11 @@ STATUS = {
     "meta": {"ein": {"ACTIVE", "IN_PROCESS", "WITH_ISSUES"}, "aus": {"PAUSED"}, "weg": {"DELETED", "ARCHIVED"}},
     "tiktok": {"ein": {"ENABLE"}, "aus": {"DISABLE", "FROZEN"}, "weg": {"DELETE"}},
     "instagram_app": {"ein": {"AKTIV"}, "aus": {"BEENDET", "PAUSIERT"}, "weg": set()},
+    "shop_campaigns": {"ein": {"AKTIV"}, "aus": {"PAUSIERT", "BEENDET"}, "weg": set()},
 }
 PFLICHT_PLATTFORMEN = ("google", "microsoft", "meta", "tiktok")     # müssen täglich vollständig gelesen sein
-HAND_PLATTFORMEN = ("instagram_app",)                               # nur vom Betreiber gemeldet (Boost in der App): zählt bis zum Enddatum zum Deckel
+HAND_PLATTFORMEN = ("instagram_app", "shop_campaigns")             # nur vom Betreiber gemeldet: die jüngste Meldung gilt und zählt zum Deckel (Boost bis zum Enddatum)
+OHNE_ENDE = ("shop_campaigns",)                                     # Shopify «Shop Campaigns» (Prüfer 21.12.): läuft ohne Enddatum, bis PAUSIERT/BEENDET gemeldet ist
 LEER_STATUS = "KEINE_KAMPAGNE"                                      # Quittung «Plattform gelesen, keine Kampagne» (kampagne_id «-»)
 LEER_ID = "-"
 
@@ -247,7 +262,7 @@ def zeile_pruefen(roh, gelesen):
         z["ende"] = ende_normal(roh.get("ende"))
     except ValueError as e:
         raise Fehler(f"ende: {e}")
-    if z["plattform"] in HAND_PLATTFORMEN and art == "ein" and not z["ende"]:
+    if z["plattform"] in HAND_PLATTFORMEN and z["plattform"] not in OHNE_ENDE and art == "ein" and not z["ende"]:
         raise Fehler(f"{z['plattform']}: eine vom Betreiber gemeldete laufende Bewerbung braucht ein Enddatum (sonst zählt sie für immer)")
     z["quelle_konnektor"] = _text(roh["quelle_konnektor"], "quelle_konnektor")
     z["gelesen_utc"] = _stempel(gelesen)
@@ -398,7 +413,7 @@ def lese_ledger(pfad):
     inhalt = [(nr, z) for nr, z in enumerate(roh, 1) if z.strip() and not z.startswith("#")]
     if not inhalt or inhalt[0][1].split("\t") != list(SPALTEN):
         raise Unklar("Ledger ohne die erwartete Kopfzeile")
-    zeilen, gesehen = [], set()
+    gesehen = {}
     for nr, text in inhalt[1:]:
         feld = text.split("\t")
         if len(feld) != len(SPALTEN):
@@ -419,11 +434,15 @@ def lese_ledger(pfad):
             raise Unklar(f"Ledger Zeile {nr}: {e}")
         if z["plattform"] not in STATUS or not z["kampagne_id"] or not z["waehrung"]:
             raise Unklar(f"Ledger Zeile {nr}: Plattform, Kampagne oder Währung fehlt")
-        if schluessel(z) in gesehen:
-            raise Unklar(f"Ledger Zeile {nr}: doppelter Schlüssel {z['plattform']}:{z['kampagne_id']} {z['datum']}")
-        gesehen.add(schluessel(z))
-        zeilen.append(z)
-    return zeilen
+        k = schluessel(z)
+        if k in gesehen:
+            alt = gesehen[k]
+            if alt["gelesen_utc"] == z["gelesen_utc"] and alt != z:
+                raise Unklar(f"Ledger Zeile {nr}: doppelter Schlüssel {z['plattform']}:{z['kampagne_id']} {z['datum']} mit verschiedenen Werten aus derselben Lesung")
+            if z["gelesen_utc"] <= alt["gelesen_utc"]:
+                continue        # dieselbe Zeile doppelt oder eine ältere Lesung (Schwanz-Union nach einem Container-Rewind): die jüngere Lesung gilt
+        gesehen[k] = z
+    return list(gesehen.values())
 
 
 # ---------- Auswertung ----------
@@ -459,6 +478,13 @@ def kosten_ohne_signal(lauf):
         else:
             summe += z["kosten_chf"]
     return round(summe, 2)
+
+
+def ganzer_tag(z):
+    """Wurde die Tageszeile nach dem Tagesende ihres Kontos gelesen (TAGESENDE_UTC_H)? Sonst ist sie ein Teiltag: ihre Kosten wachsen noch."""
+    ende = dt.datetime.combine(_tag(z["datum"]) + dt.timedelta(days=1), dt.time(0), tzinfo=dt.timezone.utc)
+    ende += dt.timedelta(hours=TAGESENDE_UTC_H.get(z["plattform"], max(TAGESENDE_UTC_H.values())))
+    return _zeit(z["gelesen_utc"])[0] >= ende
 
 
 def _tage(von, bis):
@@ -524,7 +550,7 @@ def auswerten(zeilen, jetzt):
         verlauf.setdefault((z["plattform"], z["kampagne_id"]), []).append(z)
 
     gruende, hinweise, kampagnen = [], [], []
-    summe, ohne_budget, fremd, teuer, ungemessen, luecken = 0.0, [], [], [], [], []
+    summe, ohne_budget, fremd, teuer, ungemessen, teiltag, luecken = 0.0, [], [], [], [], [], []
     for z in sorted(aktuell, key=lambda x: (x["plattform"], x["kampagne_id"])):
         ein = ist_ein(z, jetzt)
         lauf = lauf_zeilen(verlauf[(z["plattform"], z["kampagne_id"])]) if ein else []
@@ -534,8 +560,11 @@ def auswerten(zeilen, jetzt):
             fremd.append(f"{z['waehrung']} {_wer(z)}")
             continue
         taeglich = z["plattform"] in PFLICHT_PLATTFORMEN
-        if taeglich and not any(v["datum"] == gestern.isoformat() for v in verlauf[(z["plattform"], z["kampagne_id"])]):
+        gestern_z = [v for v in verlauf[(z["plattform"], z["kampagne_id"])] if v["datum"] == gestern.isoformat()]
+        if taeglich and not gestern_z:
             ungemessen.append(_wer(z))
+        elif taeglich and not any(ganzer_tag(v) for v in gestern_z):
+            teiltag.append(_wer(z))
         if not ein:
             if status_art(z["plattform"], z["status"]) == "ein":
                 hinweise.append(f"ABGELAUFEN {_wer(z)} ({z['kampagne_id']}): Status «{z['status']}», Enddatum {z['ende']} ist vorbei — pausieren; wird das Enddatum verlängert, läuft sie sofort wieder")
@@ -550,8 +579,10 @@ def auswerten(zeilen, jetzt):
             continue
         if offen >= SCHWELLE_CHF:
             teuer.append(f"CHF {offen:.2f} {_wer(z)}")
-        da = {v["datum"] for v in lauf}
-        fehlt = [t.strftime("%d.%m.") for t in _tage(_tag(lauf[0]["datum"]), gestern - dt.timedelta(days=1)) if t.isoformat() not in da]
+        da = {v["datum"] for v in lauf if ganzer_tag(v)}
+        teil = {v["datum"] for v in lauf} - da
+        fehlt = [t.strftime("%d.%m.") + (" (Teiltag)" if t.isoformat() in teil else "")
+                 for t in _tage(_tag(lauf[0]["datum"]), gestern - dt.timedelta(days=1)) if t.isoformat() not in da]
         if fehlt:
             luecken.append(f"{_wer(z)} {_liste(fehlt, 3)}")
         if len(lauf) >= LEERLAUF_TAGE and sum(v["impressionen"] for v in lauf) == 0:
@@ -575,6 +606,8 @@ def auswerten(zeilen, jetzt):
         gruende.append("Plattform fehlt im Stand: " + ", ".join(fehlend))
     if ungemessen:
         gruende.append(f"gestern ({gestern.strftime('%d.%m.')}) nicht gemessen: " + _liste(ungemessen))
+    if teiltag:
+        gruende.append(f"gestern ({gestern.strftime('%d.%m.')}) nur als Teiltag gelesen (vor Tagesende des Kontos): " + _liste(teiltag))
     if luecken:
         gruende.append("Tageszeilen fehlen: " + _liste(luecken, 1))
 
@@ -621,7 +654,11 @@ def _json_laden(pfad):
 def eintragen(datei, trocken=False, pfad=None, jetzt=None):
     """Stoss prüfen und eintragen. Exit 0 = geschrieben (oder unverändert), 2 = abgelehnt, nichts geschrieben."""
     pfad = pfad or ledger_pfad()
-    jetzt = jetzt or jetzt_utc()
+    try:
+        jetzt = jetzt or jetzt_utc()
+    except ValueError as e:
+        print(f"ABGELEHNT (nichts geschrieben): ADS_TAGESSTAND_JETZT unbrauchbar — {e}")
+        return 2
     try:
         roh = _json_laden(datei)
     except (OSError, ValueError, Fehler) as e:
@@ -654,7 +691,11 @@ def eintragen(datei, trocken=False, pfad=None, jetzt=None):
 
 def bericht(pfad=None, jetzt=None):
     pfad = pfad or ledger_pfad()
-    jetzt = jetzt or jetzt_utc()
+    try:
+        jetzt = jetzt or jetzt_utc()
+    except ValueError as e:
+        print(f"{WARN} {NAME}: unklar (ADS_TAGESSTAND_JETZT unbrauchbar: {e})")
+        return 2
     u, zeilen = urteil(pfad, jetzt)
     if u["art"] == "unklar":
         print(u["zeile"])
@@ -813,6 +854,7 @@ def selbsttest():
     gleich("alter Stand zählt je Plattform: drei frisch, Meta 48 h alt → ⚠️", u["art"], "warn")
     enthaelt("alter Stand je Plattform: nur Meta genannt", u["zeile"], "Stand 48 h alt (meta)")
     enthaelt("Stand in der Zeile = die älteste Plattform", u["zeile"], "Stand 2026-12-22")
+    enthaelt("«gestern» = der Tag vor dem Stand der ÄLTESTEN Plattform (nicht der frischesten)", u["zeile"], "gestern (21.12.)")
 
     # --- leer, fehlend, unklar ---
     gleich("leeres Ledger → unklar", auswerten([], JETZT)["art"], "unklar")
@@ -887,6 +929,20 @@ def selbsttest():
     u = auswerten(alle, T("2026-12-25T12:01:00Z"))
     gleich("App-Bewerbung: nach dem Enddatum nur noch Google CHF 5, kein ⚠️ — und ihr alter Lesestempel macht den Stand nicht alt", (u["art"], u["zeile"].startswith("ADS: eingeschaltet CHF 5.00/Tag")), ("ok", True))
     gleich("App-Bewerbung laufend ohne Enddatum wird abgelehnt", len(stoss([_z("2026-12-18", "instagram_app", "boost", "AKTIV", 6)])[1]), 1)
+    alle = ledger((GELESEN, ruhig() + [_z("2026-12-21", "google", "g2", "ENABLED", 5), _z("2026-12-21", "instagram_app", "boost", "AKTIV", 6, ende="2026-12-28")]),
+                  ("2026-12-22T11:00:00Z", [_z("2026-12-22", "instagram_app", "boost", "BEENDET", 6)]))
+    u = auswerten(alle, T("2026-12-22T11:05:00Z"))
+    gleich("App-Bewerbung: die JÜNGSTE Meldung gilt (BEENDET nach AKTIV → nur Google CHF 5, kein ⚠️)", (u["art"], u["zeile"].startswith("ADS: eingeschaltet CHF 5.00/Tag")), ("ok", True))
+    gleich("App-Bewerbung: keine Tagesprüfung (Meldung vom 18.12. ohne Folgetage ist keine Tageslücke)",
+           fall(ruhig() + [_z("2026-12-18", "instagram_app", "boost", "AKTIV", 4, ende="2026-12-28")])["art"], "ok")
+
+    # --- Shopify «Shop Campaigns» (Prüfer 21.12.: bezahlter Kanal, Abrechnung je Neukunde, fehlte in der Plattformliste) ---
+    b = ruhig() + [_z("2026-12-21", "shop_campaigns", "shop-campaigns", "AKTIV", 24, quelle="Betreiber: Shopify Admin, Marketing, Shop Campaigns")]
+    u = fall(b)
+    gleich("Shop Campaigns AKTIV mit CHF 24/Tag zählen zum Deckel → ⚠️", (u["art"], "Deckel überschritten (CHF 24.00 > 10)" in u["zeile"]), ("warn", True))
+    gleich("Shop Campaigns ohne Enddatum werden angenommen (zählen bis zur Meldung PAUSIERT/BEENDET)", len(stoss([b[-1]])[1]), 0)
+    alle = ledger((GELESEN, b), ("2026-12-22T11:00:00Z", [_z("2026-12-22", "shop_campaigns", "shop-campaigns", "PAUSIERT", 24)]))
+    gleich("Shop Campaigns: Meldung PAUSIERT → zählen nicht mehr (nur Hinweis LATENT)", auswerten(alle, T("2026-12-22T11:05:00Z"))["art"], "ok")
 
     # --- Hinweise im Bericht ---
     b = ruhig() + [_z(t, "microsoft", "m2", "Active", 5) for t in ("2026-12-19", "2026-12-20", "2026-12-21")] + [_z("2026-12-21", "google", "g2", "PAUSED", 5.01), _z("2026-12-21", "google", "g3", "PAUSED", 5)]
@@ -897,6 +953,30 @@ def selbsttest():
     gleich("LEERLAUF: 2 Tageszeilen sind noch keiner", fall(b)["hinweise"], [])
     b = ruhig() + [_z(t, "microsoft", "m2", "Active", 5, impr=(1 if t.endswith("20") else 0)) for t in ("2026-12-19", "2026-12-20", "2026-12-21")]
     gleich("LEERLAUF: eine einzige Einblendung im Lauf → kein Hinweis", fall(b)["hinweise"], [])
+
+    # --- Rohstatus der Plattformen (Prüfer 21.12.: ohne Test) ---
+    gleich("Microsoft «Suspended» zählt als eingeschaltet (CHF 11 → Deckel ⚠️)", fall(ruhig() + [_z("2026-12-21", "microsoft", "m2", "Suspended", 11)])["art"], "warn")
+    gleich("Meta «WITH_ISSUES» zählt als eingeschaltet (CHF 11 → Deckel ⚠️)", fall(ruhig() + [_z("2026-12-21", "meta", "f2", "WITH_ISSUES", 11)])["art"], "warn")
+    gleich("TikTok «FROZEN» zählt nicht zum Deckel (CHF 20 eingefroren, nur Hinweis)", fall(ruhig() + [_z("2026-12-21", "tiktok", "t2", "FROZEN", 20)])["art"], "ok")
+
+    # --- Teiltag (Prüfer 21.12.: die HEUTE-Zeile des Vortags galt am nächsten Tag still als «gestern gemessen») ---
+    def zt(plattform, gelesen):
+        return {"datum": "2026-12-21", "plattform": plattform, "gelesen_utc": gelesen}
+
+    gleich("ganzer Tag Google (Zürich): 21.12. gelesen 21.12. 23:59 UTC → Teiltag", ganzer_tag(zt("google", "2026-12-21T23:59:00Z")), False)
+    gleich("ganzer Tag Google (Zürich): gelesen 22.12. 00:00 UTC → ganzer Tag (Grenze zählt)", ganzer_tag(zt("google", "2026-12-22T00:00:00Z")), True)
+    gleich("ganzer Tag Microsoft (Pacific): gelesen 22.12. 07:59 UTC → Teiltag", ganzer_tag(zt("microsoft", "2026-12-22T07:59:00Z")), False)
+    gleich("ganzer Tag Microsoft (Pacific): gelesen 22.12. 08:00 UTC → ganzer Tag", ganzer_tag(zt("microsoft", "2026-12-22T08:00:00Z")), True)
+    gleich("ganzer Tag: Plattform ohne Eintrag → spätestes Tagesende (07:59 UTC = Teiltag)", ganzer_tag(zt("instagram_app", "2026-12-22T07:59:00Z")), False)
+    alle = ledger(("2026-12-21T17:37:00Z", ruhig("2026-12-20") + ruhig("2026-12-21")), ("2026-12-22T09:50:00Z", ruhig("2026-12-22")))
+    u = auswerten(alle, JETZT)
+    gleich("Teiltag: gestern nur am Vortag um 17:37 UTC gelesen, der Lauf liest nur HEUTE → ⚠️ (vorher still «gemessen»)", u["art"], "warn")
+    enthaelt("Teiltag: Grund nennt Tag und Kampagnen", u["zeile"], "gestern (21.12.) nur als Teiltag gelesen (vor Tagesende des Kontos): google «Kampagne g1»")
+    alle = ledger(("2026-12-21T17:37:00Z", ruhig("2026-12-20") + ruhig("2026-12-21")), ("2026-12-22T09:50:00Z", ruhig("2026-12-21") + ruhig("2026-12-22")))
+    gleich("Teiltag: liest der nächste Lauf GESTERN nach, ersetzt der ganze Tag den Teiltag → ok", auswerten(alle, JETZT)["art"], "ok")
+    alle = ledger(("2026-12-20T17:00:00Z", ruhig("2026-12-19") + ruhig("2026-12-20") + [_z(t, "google", "g2", "ENABLED", 5, kosten=1, impr=9) for t in ("2026-12-19", "2026-12-20")]),
+                  (GELESEN, ruhig() + [_z("2026-12-21", "google", "g2", "ENABLED", 5, kosten=1, impr=9)]))
+    enthaelt("Teiltag im Lauf (20.12. nur am 20.12. um 17:00 gelesen) → Tageslücke mit Vermerk", auswerten(alle, JETZT)["zeile"], "Tageszeilen fehlen: google «Kampagne g2» 20.12. (Teiltag)")
 
     # --- Eingabe: was abgelehnt wird ---
     def abgelehnt(zeile_roh):
@@ -969,6 +1049,10 @@ def selbsttest():
     alle3, n, e, g = zusammenfuehren(alle, c)
     gleich("geänderter Wert: ersetzt, nicht verdoppelt", (len(alle3), n, e, [z["kosten_chf"] for z in alle3 if z["plattform"] == "google"]), (4, 0, 4, [3.0]))
 
+    if fehler and os.environ.get("ADS_TAGESSTAND_MUTATION"):   # in der Mutationsprobe genügt ein Fehler; der teure Teil (Befehle an einer Kopie) entfällt
+        print(f"SELBSTTEST FEHLER (früher Abbruch in der Mutationsprobe, {len(fehler)} Fehler):\n  " + "\n  ".join(fehler[:3]))
+        return 1
+
     # --- Datei: schreiben, lesen, Kopie an anderem Pfad ---
     echt = os.path.join(BAUM, LEDGER_REL)
 
@@ -990,8 +1074,27 @@ def selbsttest():
         gleich("Ledger mit unbekanntem Status (von Hand geändert) → unklar", urteil(p, JETZT)[0]["art"], "unklar")
         open(p, "w", encoding="utf-8").write(text + "kaputt\tzeile\n")
         gleich("Ledger mit kaputter Zeile → unklar", urteil(p, JETZT)[0]["art"], "unklar")
-        open(p, "w", encoding="utf-8").write(text + text.strip().split("\n")[-1] + "\n")
-        gleich("Ledger mit doppeltem Schlüssel → unklar", urteil(p, JETZT)[0]["art"], "unklar")
+        letzte = text.strip().split("\n")[-1]
+        open(p, "w", encoding="utf-8").write(text + letzte + "\n")
+        gleich("Ledger mit derselben Zeile doppelt (Schwanz-Union nach Rewind) → einmal gezählt, nicht unklar", lese_ledger(p), alle3)
+        anders = letzte.split("\t")
+        anders[SPALTEN.index("kosten_chf")] = "7.77"
+        open(p, "w", encoding="utf-8").write(text + "\t".join(anders) + "\n")
+        gleich("Ledger: doppelter Schlüssel aus DERSELBEN Lesung mit anderem Wert → unklar (nie geraten)", urteil(p, JETZT)[0]["art"], "unklar")
+        aelter = list(anders)
+        aelter[SPALTEN.index("gelesen_utc")] = "2026-12-21T17:37:00Z"
+        open(p, "w", encoding="utf-8").write(text + "\t".join(aelter) + "\n")
+        gleich("Ledger: ältere Lesung hinten angehängt (Union) → die jüngere gilt",
+               [z["kosten_chf"] for z in lese_ledger(p) if schluessel(z) == schluessel(alle3[-1])], [alle3[-1]["kosten_chf"]])
+        open(p, "w", encoding="utf-8").write(text.replace(letzte + "\n", "\t".join(aelter) + "\n") + letzte + "\n")
+        gleich("Ledger: jüngere Lesung hinten angehängt → die jüngere gilt",
+               [z["kosten_chf"] for z in lese_ledger(p) if schluessel(z) == schluessel(alle3[-1])], [alle3[-1]["kosten_chf"]])
+        open(p, "w", encoding="utf-8").write(text.replace("T09:55:00Z\n", "T09:55:00\n", 1))
+        gleich("Ledger mit Lesestempel ohne Zeitzone → unklar", urteil(p, JETZT)[0]["art"], "unklar")
+        open(p, "w", encoding="utf-8").write(text.replace("\tgoogle\tg1\t", "\tgoogle\t\t", 1))
+        gleich("Ledger mit leerer Kampagnen-ID → unklar", urteil(p, JETZT)[0]["art"], "unklar")
+        open(p, "w", encoding="utf-8").write(text.replace("\tPAUSED\t", "\t\t", 1))
+        gleich("Ledger mit leerem Status → unklar (nie als «ohne Kampagne» gelesen)", urteil(p, JETZT)[0]["art"], "unklar")
         open(p, "w", encoding="utf-8").write(text.replace("datum\tplattform", "tag\tplattform", 1))
         gleich("Ledger mit fremder Kopfzeile → unklar", urteil(p, JETZT)[0]["art"], "unklar")
 
@@ -1023,6 +1126,16 @@ def selbsttest():
             rc, aus = lauf("--zeile")
             gleich("Kopie ohne Ledger: --zeile Exit 0 und «unklar»", (rc, aus.startswith(f"{WARN} ADS: unklar (kein Ledger")), (0, True))
             gleich("Kopie: --zeile legt keine Datei an", os.path.exists(ziel), False)
+            rc, aus = lauf("--eintragen", eingabe, ADS_TAGESSTAND_JETZT="kaputt")
+            gleich("Kopie: --eintragen mit unbrauchbarer Uhr → Exit 2, nichts geschrieben",
+                   (rc, os.path.exists(ziel), aus.startswith("ABGELEHNT (nichts geschrieben): ADS_TAGESSTAND_JETZT")), (2, False, True))
+            rc, aus = lauf("--zeile", ADS_TAGESSTAND_JETZT="kaputt")
+            gleich("Kopie: --zeile mit unbrauchbarer Uhr → Exit 0 und «unklar» (nie ein Absturz ohne Zeile)", (rc, aus.startswith(f"{WARN} ADS: unklar (Werkzeug-Fehler ValueError")), (0, True))
+            nan_datei = os.path.join(td, "nan.json")
+            json.dump({"gelesen_utc": GELESEN, "zeilen": [dict(_z("2026-12-21", "google", "g1", "PAUSED", 5), kosten_chf=float("nan"))]}, open(nan_datei, "w", encoding="utf-8"))
+            rc, aus = lauf("--eintragen", nan_datei)
+            gleich("Kopie: NaN im JSON → Exit 2, nichts geschrieben", (rc, os.path.exists(ziel)), (2, False))
+            enthaelt("Kopie: NaN wird schon beim Lesen beim Namen genannt", aus, "«NaN» ist keine Zahl")
             rc, aus = lauf("--eintragen", schlecht)
             gleich("Kopie: fehlerhafter Stoss → Exit 2, nichts geschrieben", (rc, os.path.exists(ziel)), (2, False))
             enthaelt("Kopie: die Ablehnung nennt Zeile und Grund", aus, "Zeile 5 (microsoft:m2 2026-12-21): kosten_chf: «1.68%» ist keine Zahl")
@@ -1047,6 +1160,17 @@ def selbsttest():
             gleich("Kopie: zwei Tage später meldet --zeile den alten Stand, Exit bleibt 0", (rc, aus.startswith(f"{WARN} ADS: Stand 48 h alt")), (0, True))
             rc, aus = lauf("--bericht", ADS_TAGESSTAND_JETZT="2026-12-24T10:00:00Z")
             gleich("Kopie: --bericht Exit 1 bei ⚠️", rc, 1)
+            rc, aus = lauf("--bericht", ADS_TAGESSTAND_JETZT="kaputt")
+            gleich("Kopie: --bericht mit unbrauchbarer Uhr → Exit 2 und «unklar» (vorher Traceback mit Exit 1 = wie ⚠️)",
+                   (rc, aus.startswith(f"{WARN} ADS: unklar (ADS_TAGESSTAND_JETZT")), (2, True))
+            alt_zeile = open(ziel, encoding="utf-8").read().rstrip("\n").split("\n")[-1].split("\t")
+            alt_zeile[SPALTEN.index("kosten_chf")] = "9.99"
+            alt_zeile[SPALTEN.index("gelesen_utc")] = "2026-12-21T17:37:00Z"
+            open(ziel, "a", encoding="utf-8").write("\t".join(alt_zeile) + "\n")          # so hängt die Schwanz-Union eine ältere Lesung an
+            rc, aus = lauf("--zeile")
+            gleich("Kopie: Union-Doppelzeile (ältere Lesung) → --zeile wertet die jüngere, kein «unklar»", (rc, aus.startswith("ADS: eingeschaltet CHF 5.00/Tag")), (0, True))
+            rc, aus = lauf("--eintragen", eingabe)
+            gleich("Kopie: --eintragen räumt die Union-Doppelzeile weg (Datei Byte für Byte wie vorher)", (rc, abdruck(ziel)), (0, erster))
             rc, aus = lauf("--eintragen", eingabe, ADS_TAGESSTAND_DATEI=woanders)
             gleich("Kopie: mit Umlenkung geschrieben wird nur dort", (rc, os.path.exists(woanders), abdruck(ziel)), (0, True, erster))
             rc, aus = lauf("--bericht", ADS_TAGESSTAND_DATEI=os.path.join(td, "gibtesnicht.tsv"))
@@ -1058,6 +1182,24 @@ def selbsttest():
             rc, aus = lauf("--gibtesnicht")
             gleich("Kopie: unbekanntes Argument → Exit 2, nichts gestartet", rc, 2)
     gleich("das echte Ledger ist nach dem Selbsttest Byte für Byte unverändert", abdruck(echt), vorher)
+
+    # --- Verdrahtung im Keepalive (Prüfer 21.12.): genau EIN Aufruf von --zeile; fehlt das Werkzeug, stürzt es ab oder druckt es nichts → «unklar», nie Stille ---
+    ka = os.path.join(BAUM, "automation", "engine_keepalive.sh")
+    if os.path.exists(ka):                                   # die Kopien der Mutationsprobe haben keinen Keepalive
+        aufrufe = [z for z in open(ka, encoding="utf-8").read().split("\n") if "tools/ads_tagesstand.py" in z and "--zeile" in z and not z.lstrip().startswith("#")]
+        gleich("Verdrahtung: automation/engine_keepalive.sh ruft «tools/ads_tagesstand.py --zeile» genau einmal", len(aufrufe), 1)
+        if len(aufrufe) == 1:
+            with tempfile.TemporaryDirectory() as tk:
+                os.makedirs(os.path.join(tk, "tools"))
+                stub = os.path.join(tk, "tools", "ads_tagesstand.py")
+                for fall, inhalt in (("Werkzeug fehlt", None), ("Werkzeug ohne Ausgabe (Exit 0)", "pass\n"), ("Werkzeug stürzt ab", "print('ADS: halb')\nraise SystemExit(3)\n")):
+                    if inhalt is None:
+                        if os.path.exists(stub):
+                            os.remove(stub)
+                    else:
+                        open(stub, "w", encoding="utf-8").write(inhalt)
+                    r = subprocess.run(["bash", "-c", aufrufe[0]], capture_output=True, text=True, timeout=60, env=dict(os.environ, REPO=tk))
+                    gleich(f"Verdrahtung: {fall} → genau die Zeile «⚠️ ADS: unklar …»", (r.stdout.count("\n"), r.stdout.startswith(f"{WARN} ADS: unklar")), (1, True))
 
     if fehler:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(fehler))
@@ -1119,14 +1261,30 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     ("der Lauf endet nicht beim Ausschalten (alte Kosten zählen mit)", '        if status_art(z["plattform"], z["status"]) != "ein":\n            break\n        lauf.append(z)', "        lauf.append(z)"),
     ("pausierte Kampagnen lösen die CHF-15-Regel aus", '        lauf = lauf_zeilen(verlauf[(z["plattform"], z["kampagne_id"])]) if ein else []', '        lauf = verlauf[(z["plattform"], z["kampagne_id"])]'),
     # --- gestern gemessen, Tageslücken ---
-    ("«gestern nicht gemessen» aus", '        if taeglich and not any(v["datum"] == gestern.isoformat() for v in verlauf[(z["plattform"], z["kampagne_id"])]):', "        if False:"),
+    ("«gestern nicht gemessen» aus", "        if taeglich and not gestern_z:", "        if False:"),
+    ("Teiltag gilt als ganzer Tag (gestern)", "        elif taeglich and not any(ganzer_tag(v) for v in gestern_z):", "        elif False:"),
+    ("Teiltag-Grund wird nicht gemeldet", "    if teiltag:\n        gruende.append(", "    if False:\n        gruende.append("),
+    ("Teiltag im Lauf zählt als gemessener Tag", '        da = {v["datum"] for v in lauf if ganzer_tag(v)}', '        da = {v["datum"] for v in lauf}'),
+    ("Microsoft-Tag endet wie Zürich (Mitternacht UTC statt 08:00)", '"tiktok": 0, "microsoft": 8}', '"tiktok": 0, "microsoft": 0}'),
+    ("Tagesende-Grenze zählt nicht (> statt >=)", '    return _zeit(z["gelesen_utc"])[0] >= ende', '    return _zeit(z["gelesen_utc"])[0] > ende'),
+    ("Plattform ohne Eintrag: frühestes statt spätestes Tagesende", 'TAGESENDE_UTC_H.get(z["plattform"], max(TAGESENDE_UTC_H.values()))', 'TAGESENDE_UTC_H.get(z["plattform"], min(TAGESENDE_UTC_H.values()))'),
+    ("«gestern» = Tag vor der FRISCHESTEN Plattform", "    gestern = stand.date() - dt.timedelta(days=1)", "    gestern = max(zeit for zeit, _ in staende.values()).date() - dt.timedelta(days=1)"),
     ("Tageslücken im Lauf werden nicht gemeldet", "        if fehlt:\n            luecken.append(", "        if False:\n            luecken.append("),
     ("Tageslücke meldet gestern doppelt", '_tage(_tag(lauf[0]["datum"]), gestern - dt.timedelta(days=1))', '_tage(_tag(lauf[0]["datum"]), gestern)'),
     ("«gestern» ist der Tag des Stands", "    gestern = stand.date() - dt.timedelta(days=1)", "    gestern = stand.date()"),
     ("Käufe: das Shopify-Feld wird ignoriert", '    kaeufe = sum(z["kaeufe"] if z["kaeufe"] is not None else z["conversions"] for z in tag)', '    kaeufe = sum(z["conversions"] for z in tag)'),
     # --- gemeldete App-Bewerbung ---
     ("App-Bewerbung zählt nicht zum Deckel", '    aktuell += [z for z in hand.values() if status_art(z["plattform"], z["status"]) in ("ein", "aus")]', "    aktuell += []"),
-    ("App-Bewerbung ohne Enddatum wird eingetragen", '    if z["plattform"] in HAND_PLATTFORMEN and art == "ein" and not z["ende"]:', "    if False:"),
+    ("App-Bewerbung ohne Enddatum wird eingetragen", '    if z["plattform"] in HAND_PLATTFORMEN and z["plattform"] not in OHNE_ENDE and art == "ein" and not z["ende"]:', "    if False:"),
+    ("App-Bewerbung: die ÄLTESTE Meldung gilt", '(z["gelesen_utc"], z["datum"]) > (hand[k]["gelesen_utc"], hand[k]["datum"])', '(z["gelesen_utc"], z["datum"]) < (hand[k]["gelesen_utc"], hand[k]["datum"])'),
+    ("App-Bewerbung unterliegt der Tagesprüfung (Lücken, CHF 15)", "        if not taeglich:\n            continue\n", ""),
+    ("Shop Campaigns fehlen in der Plattformliste", '    "shop_campaigns": {"ein": {"AKTIV"}, "aus": {"PAUSIERT", "BEENDET"}, "weg": set()},\n', ""),
+    ("Shop Campaigns brauchen ein Enddatum (zählen sonst nie)", 'OHNE_ENDE = ("shop_campaigns",)', "OHNE_ENDE = ()"),
+    # --- Rohstatus (Prüfer 21.12.: ohne Test) ---
+    ("Microsoft «Suspended» gilt als aus", '"microsoft": {"ein": {"ACTIVE", "BUDGETPAUSED", "SUSPENDED"}, "aus": {"PAUSED", "BUDGETANDMANUALPAUSED"}', '"microsoft": {"ein": {"ACTIVE", "BUDGETPAUSED"}, "aus": {"PAUSED", "BUDGETANDMANUALPAUSED", "SUSPENDED"}'),
+    ("Meta «WITH_ISSUES» gilt als aus", '"meta": {"ein": {"ACTIVE", "IN_PROCESS", "WITH_ISSUES"}, "aus": {"PAUSED"}', '"meta": {"ein": {"ACTIVE", "IN_PROCESS"}, "aus": {"PAUSED", "WITH_ISSUES"}'),
+    ("TikTok «FROZEN» gilt als eingeschaltet", '"tiktok": {"ein": {"ENABLE"}, "aus": {"DISABLE", "FROZEN"}', '"tiktok": {"ein": {"ENABLE", "FROZEN"}, "aus": {"DISABLE"}'),
+    ("leerer Status gilt als «ohne Kampagne»", '    if status == LEER_STATUS:\n        return "leer"', '    if status in (LEER_STATUS, ""):\n        return "leer"'),
     ("der Lesestempel der App-Bewerbung macht den Stand alt", "    for plattform in PFLICHT_PLATTFORMEN:\n        stempel, stoss = letzter_stoss(zeilen, plattform)\n        if stempel is not None:", "    for plattform in STATUS:\n        stempel, stoss = letzter_stoss(zeilen, plattform)\n        if stempel is not None:"),
     # --- Hinweise ---
     ("LEERLAUF erst ab 4 Tageszeilen", "        if len(lauf) >= LEERLAUF_TAGE and sum(", "        if len(lauf) > LEERLAUF_TAGE and sum("),
@@ -1152,6 +1310,7 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     ("zwei Stände im selben Stoss werden hingenommen", "        if wer in stand and stand[wer] != _stand_felder(z):", "        if False:"),
     ("fremdes Feld oben wird übergangen", '        if fremd:\n            fehler.append("unbekannte Felder oben: "', '        if False:\n            fehler.append("unbekannte Felder oben: "'),
     ("gelesen_utc ohne Zeitzone wird angenommen", '            if not zone:\n                raise ValueError("gelesen_utc braucht eine Zeitzone (…Z)")', "            if False:\n                pass"),
+    ("NaN/Infinity im JSON werden erst später erkannt", "        return json.load(quelle, object_pairs_hook=paare, parse_constant=konstante)", "        return json.load(quelle, object_pairs_hook=paare)"),
     ("doppeltes Feld im JSON: der letzte Wert gewinnt still", '        if doppelt:\n            raise Fehler("Feld doppelt im selben Objekt: "', '        if False:\n            raise Fehler("Feld doppelt im selben Objekt: "'),
     # --- gegen das Ledger ---
     ("eine Kampagne darf still aus dem Stand fallen", "        if fehlt:\n            fehler.append(f\"{plattform}: Kampagne ", "        if False:\n            fehler.append(f\"{plattform}: Kampagne "),
@@ -1160,13 +1319,22 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     ("derselbe Schlüssel wird verdoppelt statt ersetzt", '    return (z["datum"], z["plattform"], z["kampagne_id"])', '    return (z["datum"], z["plattform"], z["kampagne_id"], z["gelesen_utc"])'),
     # --- Datei und Befehle ---
     ("fremde Kopfzeile wird hingenommen", '    if not inhalt or inhalt[0][1].split("\\t") != list(SPALTEN):', "    if not inhalt:"),
-    ("doppelter Schlüssel im Ledger wird hingenommen", "        if schluessel(z) in gesehen:\n            raise Unklar(", "        if False:\n            raise Unklar("),
+    ("doppelter Schlüssel aus derselben Lesung mit anderem Wert wird hingenommen", '            if alt["gelesen_utc"] == z["gelesen_utc"] and alt != z:\n                raise Unklar(', "            if False:\n                raise Unklar("),
+    ("bei doppeltem Schlüssel gilt die ältere Lesung (Union nach Rewind)", '            if z["gelesen_utc"] <= alt["gelesen_utc"]:\n                continue', '            if z["gelesen_utc"] >= alt["gelesen_utc"]:\n                continue'),
+    ("Ledger: Lesestempel ohne Zeitzone wird hingenommen", '            if not zone:\n                raise ValueError("Lesestempel ohne Zeitzone")', "            if False:\n                pass"),
+    ("Ledger: leere Kampagnen-ID/Währung oder fremde Plattform wird hingenommen", '        if z["plattform"] not in STATUS or not z["kampagne_id"] or not z["waehrung"]:', "        if False:"),
     ("fehlendes Ledger wird als leer gelesen", "    if not os.path.exists(pfad):\n        raise Unklar(f\"kein Ledger", "    if False:\n        raise Unklar(f\"kein Ledger"),
     ("ein nicht lesbares Ledger wird überschrieben", '            fehler.append(f"das bestehende Ledger ist nicht lesbar ({e}) — erst von Hand klären, nichts wird überschrieben")', "            pass"),
     ("abgelehnt und trotzdem geschrieben", '            print(f"  … und {len(fehler) - 25} weitere")\n        return 2', '            print(f"  … und {len(fehler) - 25} weitere")'),
     ("--trocken schreibt doch", "    if not trocken:\n        schreibe_ledger(pfad, alle)", "    if True:\n        schreibe_ledger(pfad, alle)"),
     ("halbe Datei bleibt liegen (nicht in einem Zug ersetzt)", "    os.replace(halb, pfad)", "    shutil.copy(halb, pfad)"),
     ("--zeile endet bei ⚠️ nicht mit 0 (der Keepalive hängte seine Ersatzzeile an)", '''        print(f"{WARN} {NAME}: unklar (Werkzeug-Fehler {type(e).__name__}: {str(e)[:120]})")\n    return 0''', '''        print(f"{WARN} {NAME}: unklar (Werkzeug-Fehler {type(e).__name__}: {str(e)[:120]})")\n    return 1'''),
+    ("--zeile ohne Absturzschutz", '    try:\n        u, _ = urteil(pfad or ledger_pfad(), jetzt or jetzt_utc())\n        print(u["zeile"])\n    except Exception as e:',
+     '    if True:\n        u, _ = urteil(pfad or ledger_pfad(), jetzt or jetzt_utc())\n        print(u["zeile"])\n    if False:\n        e = None'),
+    ("--bericht bricht bei unbrauchbarer Uhr mit Traceback ab", '    try:\n        jetzt = jetzt or jetzt_utc()\n    except ValueError as e:\n        print(f"{WARN} {NAME}: unklar (ADS_TAGESSTAND_JETZT unbrauchbar: {e})")\n        return 2',
+     "    jetzt = jetzt or jetzt_utc()"),
+    ("--eintragen bricht bei unbrauchbarer Uhr mit Traceback ab", '    try:\n        jetzt = jetzt or jetzt_utc()\n    except ValueError as e:\n        print(f"ABGELEHNT (nichts geschrieben): ADS_TAGESSTAND_JETZT unbrauchbar — {e}")\n        return 2',
+     "    jetzt = jetzt or jetzt_utc()"),
     ("--bericht meldet ⚠️ mit Exit 0", '    return 1 if u["art"] == "warn" else 0', "    return 0"),
     ("--bericht meldet unklar mit Exit 0", '    if u["art"] == "unklar":\n        print(u["zeile"])\n        return 2', '    if u["art"] == "unklar":\n        print(u["zeile"])\n        return 0'),
     ("die Umlenkung ADS_TAGESSTAND_DATEI wird ignoriert", '    return os.environ.get("ADS_TAGESSTAND_DATEI") or os.path.join(BAUM, LEDGER_REL)', "    return os.path.join(BAUM, LEDGER_REL)"),

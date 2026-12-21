@@ -13,7 +13,11 @@ Jede Prüfung bekommt eine bereinigte Umgebung (`umgebung()`: SCHARF/LIVE/HEIL_*
 Dazu (07.12.2026, Folgeaufgabe 4): POD-KAUFLEISTE — Browser-Messung der klebenden Handy-Leiste auf den vier Selbstgestalten-Seiten (tools/pod_kaufleiste_wache.mjs, Bericht
 dropship/POD-KAUFLEISTE-0712.md): öffnet 5 Seiten des Live-Shops im 10-s-Takt (≈ 1 min), schreibt weder Datei noch Shop; Eichprobe und Gegenprobe sind im Werkzeug eingebaut.
 
-  python3 tools/taegliche_pruefungen.py              alle Prüfungen (≈ 1 min); Exit 1, wenn eine Zeile mit ⚠️ beginnt
+  python3 tools/taegliche_pruefungen.py              EINE Scheibe (21.12.2026, «TAGESLAUF IN SCHEIBEN»): die fälligen Prüfungen, bis das Budget (TAEGLICH_BUDGET,
+                                                     Standard 780 s) verbraucht ist; Zustand /tmp/taegliche_pruefungen_stand.json; Exit 1 bei einer ⚠️-Zeile oder Abbruch
+  python3 tools/taegliche_pruefungen.py --log PFAD   dasselbe, Ausgabe nur in PFAD (am Ende atomar ersetzt, auch nach TERM) — so startet der Aufseher stündlich
+  python3 tools/taegliche_pruefungen.py --stand      Zustand aller Einträge: zuletzt gelaufen, Dauer, ✅/⚠️, fällig, ÜBERFÄLLIG (liest nur)
+  python3 tools/taegliche_pruefungen.py --alle       alle Prüfungen nacheinander ohne Budget und ohne Zustand (Handlauf, ≈ 1–2 h)
   python3 tools/taegliche_pruefungen.py --selbsttest Gegenprobe (kein Netz, schreibt nichts)
   python3 tools/taegliche_pruefungen.py --mutation   Mutationsprobe des Selbsttests (Kopien an einem anderen Pfad, kein Netz, schreibt nichts)
 
@@ -30,11 +34,14 @@ Auswertungsarten (Spalte «art»):
   heil     Wearable-Hauptbilder: Exit 0 UND eine «FERTIG: … Befunde 0»-Zeile = ok; Befunde > 0, Exit ≠ 0 (3 = Kandidatenliste unvollständig)
            oder keine FERTIG-Zeile («kein Shop-Token → No-op» ist KEIN Befund «sauber») = ⚠️
 """
+import fcntl
+import json
 import os
 import re
 import signal
 import subprocess
 import sys
+import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NODE = "/opt/node22/bin/node"
@@ -230,6 +237,11 @@ PRUEFUNGEN = [
     # stationärer Lasergravierer nur ohne Google (Tag google-kanal-laser-klasse4). Test = Kanarien+Mutation JS/PY+Gleichlauf+Verdrahtung der 3 Importer; Wache liest Shopify, schreibt nie, Exit 2 = ⚠️.
     ("GEFAHRGUT-TEST", [NODE, "automation/gefahrgut_regel_test.mjs"], "exit", "_test.mjs"),
     ("GEFAHRGUT", ["python3", "automation/gefahrgut_regel.py", "--wache"], "wache", "--wache"),
+    # 21.12.2026 (dropship/EROTIK-TOR-2112.md): Erotik-Ware (Sexspielzeug, Fetisch/Bondage, Gleitmittel/Kondome, Latex-Fetischhauben, per Bild geprüfte
+    # Einzelurteile) — Regel data/erotik_regel.json. Test = Kanarien (alle Korpus-Urteile) + Mutationsprobe + Gleichlauf py=js über /tmp/export.jsonl +
+    # Verdrahtung der 3 CJ-Importer; Wache = aktive Produkte (Export + Neuanlagen live, jeder Treffer live gegengeprüft), schreibt nie, Exit 2 = ⚠️.
+    ("EROTIK-TEST", [NODE, "automation/erotik_gleichlauf_test.mjs"], "exit", "_test.mjs"),
+    ("EROTIK", ["python3", "automation/erotik_regel.py", "--wache"], "wache", "--wache"),
     # 17.12.2026 Folgeaufgabe 33 (dropship/POWERBANK-BESTAND-1712.md): aktive Powerbanks/Starthilfegeräte (UN3480) brauchen ein CH-Linien-Urteil
     # (dropship/_cj_versand_ch_pruef.txt) und bei «ok» den Google-Tag google-kanal-powerbank-ungetestet. Test = 35 Kanarien + Mutationsprobe 15/15 (kein Netz, Stand 17.12. AKKU-LUECKEN-1712);
     # Wache = Shopify-Suche mit Komposita, liest nur (FIX fliegt hier raus), Exit 2 = ⚠️ Befund, 3 = unklar.
@@ -313,13 +325,14 @@ PRUEFUNGEN = [
     # 21.12.2026 Verschluckte Tabellen/Absätze (dropship/TABELLEN-SICHTBAR-2112.md, Codex R510): das Live-Theme schneidet Detailblöcke zur Laufzeit aus der Beschreibung
     # (custom-liquid lux_beschreibung) und zeigt daraus nur <li>-Zeilen mit </strong> (lux_spezifikationen). Wache = Nachbau beider Blöcke über einen frischen Bulk-Export ALLER
     # aktiven Produkte (auch Neuimporte; Cache 20 h, ~3–5 min) + md5 der beiden Blöcke in den drei Produkt-Vorlagen; Kandidaten live bestätigt; schreibt nie (SCHARF fliegt hier
-    # raus), Exit 2 = ⚠️ Verlust oder geänderter Theme-Block, 3 = unklar. Test = Köder/Gegenproben + Mutationsprobe (Kopien an anderem Pfad, kein Netz, ~7 s).
+    # raus), Exit 2 = ⚠️ Verlust oder geänderter Theme-Block, 3 = unklar. Test = Köder/Gegenproben + Schreiblauf/Rückweg/Wache mit Attrappen + Mutationsprobe
+    # (Kopien an anderem Pfad, kein Netz; 21.12. nach der Nachbesserung: 100 Prüfungen, 47/47 Mutanten, ~12 s).
     ("TABELLEN-SICHTBAR-TEST", ["python3", "automation/tabellen_vorziehen_2112.py", "--selbsttest"], "exit", "--selbsttest"),
     ("TABELLEN-SICHTBAR", ["python3", "automation/tabellen_vorziehen_2112.py", "--pruefen"], "wache", "--pruefen"),
     # 21.12.2026 Abgeschnittene Suchbeschreibungen (dropship/SEO-BESCHREIBUNG-2112.md, Codex R510/R511): Merchant nimmt die SEO-Beschreibung als Google-Beschreibung.
     # SUCHTEXT-WACHE liest nur: aktive Produkte, die seit 48 h angelegt/geändert wurden (≈ 6'500, gemessen 13 s); ⚠️ bei einer kaputten Vorlage, deren description_tag in
     # den 48 h geschrieben wurde, oder bei Rückfall (Ledger «ok», wieder kaputt); Exit 1 = Befund, 3 = unklar (nie «ok»). SUCHTEXT-HEILEN-TEST = Attrappen-Shop (kein Netz,
-    # Wegwerf-Ordner) + Mutationsprobe je Schutzbedingung an einer Kopie an anderem Pfad (21.12.: 166 Prüfungen, 38/38 Mutanten rot, ≈ 50–70 s). Geschrieben wird nur von Hand
+    # Wegwerf-Ordner) + Mutationsprobe je Schutzbedingung an einer Kopie an anderem Pfad (21.12. nach der Nachbesserung: 188 Prüfungen, 52/52 Mutanten rot, 1–3,5 min je nach Last). Geschrieben wird nur von Hand
     # (SCHARF=1 + Freigabe dropship/seo-beschreibung-2112/frei.txt), nie aus diesem Lauf.
     ("SUCHTEXT-WACHE", [NODE, "automation/seo_beschreibung_heilen.mjs", "--pruefen"], "wache", "--pruefen"),
     ("SUCHTEXT-HEILEN-TEST", [NODE, "automation/seo_beschreibung_heilen.mjs", "--selbsttest"], "exit", "--selbsttest"),
@@ -334,7 +347,7 @@ ZEIT_JE = {"WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu meh
            "TABELLEN-SICHTBAR": 900,  # Bulk-Export aller aktiven Produkte mit descriptionHtml (Cache 20 h) + Nachbau über ~35'000 Texte mit Detailblock
            "KONNEKTOREN-MUTATION": 600,  # 78 Mutanten, 4 parallel: gemessen 21.12. 153–260 s bei Last 12 auf 4 Kernen
            "SUCHTEXT-WACHE": 600,   # ≈ 26 Seiten à 250 Produkte + Export-Zählung (gemessen 21.12.: 13 s); Luft für einen leeren Eimer
-           "SUCHTEXT-HEILEN-TEST": 600,   # Selbsttest + 38 Mutanten nacheinander (gemessen 21.12.: 48–68 s ohne Last)
+           "SUCHTEXT-HEILEN-TEST": 600,   # Selbsttest + 52 Mutanten nacheinander (gemessen 21.12.: 52 s bei Last 4–5, 195 s bei Last 13 auf 4 Kernen)
            "POD-KAUFLEISTE": 600}   # 5 Seiten im 10-s-Takt ≈ 1 min; das Werkzeug hat ein eigenes Zeitbudget von 420 s und eine Wache bei 540 s, diese Grenze kommt danach
 WARN = "\u26a0\ufe0f"  # «⚠️» MIT Variationsselektor U+FE0F — so beginnen die Zeilen, die der Aufseher druckt (Selbsttest prüft die Bytes)
 SCHALTER_RAUS = ("SCHARF", "LIVE", "DRY", "CAP", "FIX")  # + alles mit Präfix HEIL_ (FIX 17.12.: powerbank_ch_wache/akku_einzeln_wache schreiben mit FIX=1)
@@ -416,14 +429,30 @@ def bewerte(name, art, rc, out):
     return False, f"unbekannte Art {art}"
 
 
-def _start(name, cmd):
-    """Startet EINE Prüfung mit bereinigter Umgebung. (rc, Ausgabe); rc None = Zeitüberschreitung. Der Selbsttest ruft genau diese Funktion mit einem Probe-Befehl."""
+def _start(name, cmd, zeit=None):
+    """Startet EINE Prüfung mit bereinigter Umgebung. (rc, Ausgabe); rc None = Zeitüberschreitung oder Abbruch. Der Selbsttest ruft genau diese Funktion mit einem Probe-Befehl.
+    21.12.2026: eigene Sitzung/Prozessgruppe; bei Zeitüberschreitung oder Abbruch der Scheibe (TERM/INT → _ABBRUCH, binnen 0,5 s bemerkt) stirbt die GANZE Gruppe
+    (_gruppe_toeten) — subprocess.run tötete nur das direkte Kind, Enkel (Chromium, Node-Kinder, Mutanten) liefen als Waisen weiter. zeit: Zeitgrenze in s
+    (Standard: die der Prüfung). Nicht startbar (Interpreter fehlt) = Exit 127 mit Text statt Absturz des ganzen Laufs."""
+    zeit = ZEIT_JE.get(name, ZEIT) if zeit is None else zeit
     try:
-        p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=ZEIT_JE.get(name, ZEIT),
-                           env=umgebung(name, dict(os.environ)))
-        return p.returncode, (p.stdout or "") + (p.stderr or "")
-    except subprocess.TimeoutExpired:
-        return None, ""
+        p = subprocess.Popen(cmd, cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8", errors="replace",
+                             env=umgebung(name, dict(os.environ)), start_new_session=True)
+    except OSError as e:
+        return 127, f"Start fehlgeschlagen: {e.__class__.__name__}: {e}"
+    ende = time.monotonic() + zeit
+    try:
+        while True:
+            try:
+                out, err = p.communicate(timeout=max(0.05, min(0.5, ende - time.monotonic())))
+                return p.returncode, (out or "") + (err or "")
+            except subprocess.TimeoutExpired:
+                if _ABBRUCH["signal"] or time.monotonic() >= ende:
+                    _gruppe_toeten(p)
+                    return None, ""
+    except BaseException:
+        _gruppe_toeten(p)
+        raise
 
 
 def lauf():
@@ -440,6 +469,761 @@ def lauf():
         schlecht += 0 if ok else 1
     print(f"TÄGLICHE PRÜFUNGEN: {len(PRUEFUNGEN) - schlecht} von {len(PRUEFUNGEN)} in Ordnung")
     return 1 if schlecht else 0
+
+
+# ═══ 21.12.2026 TAGESLAUF IN SCHEIBEN ═════════════════════════════════════════════════════════════════════════════════════════════════════
+# Befund (Prüfer Werbung, Meta One, Inventar, 21.12.2026): der Aufseher startete das Register einmal am Tag synchron mit «timeout 900». Am 20.12.
+# riss der Deckel den Lauf nach 30 von 140 Einträgen ab, ohne Schlusszeile (UHREN-DATENBLATT allein 300 s in seiner Zeitgrenze); alles ab Platz 31
+# lief nie (ADS-TAGESSTAND, META-ONE, KONNEKTOREN-WO, INDEX, GOOGLE-PREIS/-TITEL …), und der Aufseher stand 15 min still. Summe der Zeitgrenzen 44'700 s.
+# Jetzt läuft je Aufruf EINE Scheibe (scheibe()): fällig ist ein Eintrag, dessen letzter ABGESCHLOSSENER Lauf ≥ ABSTAND_H her ist (jeder läuft so
+# ≥ 1× am Tag, ohne zu wandern). Reihenfolge: seit ≥ VORRANG_H nicht gelaufen (Alterung gegen Verhungern) → Wächter → Selbsttests → Mutationsproben,
+# darin der am längsten nicht gelaufene zuerst. Gestartet wird nur, was nach der letzten gemessenen Dauer noch ins Budget passt — die erste Prüfung
+# jeder Scheibe immer (Fortschritt). Jede Zeitgrenze endet spätestens am Deckel (Budget + Reserve); wer am Deckel oder durch TERM/INT abgebrochen
+# wird, zählt NICHT als gelaufen und bleibt fällig. Die Schlusszeile «TÄGLICHE PRÜFUNGEN: …» kommt in jeder Scheibe, nach einem Abbruch mit den
+# offenen Einträgen. Kein Eintrag verschwindet still: wer seit > ALT_H nicht abgeschlossen lief, steht in einer ⚠️-Zeile ÜBERFÄLLIG (höchstens alle
+# ABSTAND_H, sofort bei einem neuen Namen). Zustand STAND (JSON, nach jeder Prüfung atomar geschrieben), Sperre STAND.lock (nie zwei Scheiben).
+# Wer startet DICH? automation/fixer_keepalive.sh, Block zwischen den Marken BLOCK_ANFANG/BLOCK_ENDE: stündlich im Hintergrund (TAEGLICH_BUDGET=1200,
+# --log), meldet die letzte FERTIGE Scheibe genau einmal; der Selbsttest liest den Block und führt ihn mit einer Attrappe aus.
+STAND = os.environ.get("TAEGLICH_STAND") or "/tmp/taegliche_pruefungen_stand.json"
+ABSTAND_H = 20    # fällig nach 20 h (nicht 24: sonst rutscht ein Eintrag jeden Tag eine Scheibe später und reisst irgendwann einen Tag)
+VORRANG_H = 36    # länger nicht gelaufen → vor allen anderen (unter Zeitnot drehen so alle Einträge reihum statt dass die hinteren verhungern)
+ALT_H = 48        # länger nicht gelaufen → ⚠️ ÜBERFÄLLIG
+BUDGET = 780      # s je Scheibe ohne TAEGLICH_BUDGET: Budget + Reserve bleibt unter dem bisherigen Aufruf «timeout 900» (gilt, bis der Aufseher neu startet)
+RESERVE = 90      # Deckel = Budget + Reserve: so lange darf die letzte Prüfung einer Scheibe laufen
+RANG = {"wache": 1, "test": 2, "mutation": 3}
+BLOCK_ANFANG, BLOCK_ENDE = "# >>> TAEGLICHE-PRUEFUNGEN-BLOCK", "# <<< TAEGLICHE-PRUEFUNGEN-BLOCK"
+_ABBRUCH = {"signal": None}   # setzt der Signal-Handler der Scheibe; _start bemerkt es binnen 0,5 s und tötet die Prozessgruppe der laufenden Prüfung
+
+
+def _abbruch_merken(signum, _frame):
+    """Signal-Handler der Scheibe (TERM vom «timeout» des Aufsehers, INT von Hand): nur merken — keine Ausnahme an beliebiger Stelle (halbe Zustandsdatei)."""
+    _ABBRUCH["signal"] = signal.Signals(signum).name
+
+
+def _gruppe_toeten(p):
+    """SIGKILL an die ganze Prozessgruppe einer Prüfung (eigene Sitzung, siehe _start), dann das Kind einsammeln und die Rohre schliessen."""
+    try:
+        os.killpg(p.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+    try:
+        p.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        pass
+    for rohr in (p.stdout, p.stderr):
+        try:
+            rohr.close()
+        except (OSError, AttributeError):
+            pass
+
+
+def klasse(name, cmd):
+    """Rein: «mutation» (Mutationsprobe), «test» (hermetischer Selbsttest) oder «wache» (liest Shop/Repo live) — aus Name und Befehl, damit jeder neue
+    Eintrag ohne Pflege einsortiert wird."""
+    teile = [str(t) for t in cmd[1:]]
+    if name.endswith("-MUTATION") or any(t in ("--mutation", "--mutationen") for t in teile):
+        return "mutation"
+    if (name.endswith("-TEST") or any(t in ("--selbsttest", "--test") for t in teile)
+            or any(re.search(r"(?:^|/)test_[^/]*$|_test\.(?:py|mjs|sh)$", t) for t in teile)):
+        return "test"
+    return "wache"
+
+
+def _wert(x, jetzt=None):
+    """Rein: Zahl als float oder None (fehlt, kein Zahlentyp, oder — mit jetzt — mehr als 1 h in der Zukunft: eine verstellte Uhr macht nie einen Eintrag «für immer frisch»)."""
+    if not isinstance(x, (int, float)) or isinstance(x, bool):
+        return None
+    if jetzt is not None and x > jetzt + 3600:
+        return None
+    return float(x)
+
+
+def erwartet(name, eintrag):
+    """Rein: erwartete Dauer in s — letzte abgeschlossene Dauer × 1,5 + 10, höchstens die Zeitgrenze; ohne Messung die volle Zeitgrenze (lieber eine Prüfung
+    weniger anfangen als eine am Deckel abbrechen); nach einem Abbruch (jünger als der letzte Lauf) mindestens die bis dahin gelaufene Zeit × 1,5 + 10."""
+    grenze = ZEIT_JE.get(name, ZEIT)
+    e = eintrag or {}
+    d = _wert(e.get("dauer"))
+    wert = grenze if d is None else min(grenze, d * 1.5 + 10)
+    ab, ab_zeit, zuletzt = _wert(e.get("abbruch_dauer")), _wert(e.get("abgebrochen")), _wert(e.get("zuletzt"))
+    if ab is not None and ab_zeit is not None and (zuletzt is None or ab_zeit > zuletzt):
+        wert = max(wert, min(grenze, ab * 1.5 + 10))
+    return wert
+
+
+def _bezug(e, jetzt):
+    """Rein: (letzter abgeschlossener Lauf oder None, Bezugszeit fürs Alter) — ohne Lauf zählt «erstmals im Register gesehen», ohne beides jetzt."""
+    zuletzt = _wert(e.get("zuletzt"), jetzt)
+    erst = _wert(e.get("erstmals"), jetzt)
+    return zuletzt, (zuletzt if zuletzt is not None else (erst if erst is not None else jetzt))
+
+
+def faellig(eintraege, stand, jetzt):
+    """Rein: die fälligen Einträge in Startreihenfolge. Fällig = letzter abgeschlossener Lauf ≥ ABSTAND_H her (oder nie). Schlüssel (Vorrang, letzter Lauf, Platz):
+    Vorrang 0 = seit ≥ VORRANG_H nicht gelaufen (ohne Lauf: seit ≥ VORRANG_H im Register), sonst RANG der Klasse (Wächter vor Tests vor Mutationsproben)."""
+    st = stand.get("eintraege") or {}
+    liste = []
+    for platz, (name, cmd, art, modus) in enumerate(eintraege):
+        zuletzt, bezug = _bezug(st.get(name) or {}, jetzt)
+        if zuletzt is not None and jetzt - zuletzt < ABSTAND_H * 3600:
+            continue
+        vorrang = 0 if jetzt - bezug >= VORRANG_H * 3600 else RANG[klasse(name, cmd)]
+        liste.append(((vorrang, zuletzt or 0.0, platz), (name, cmd, art, modus)))
+    return [x for _, x in sorted(liste, key=lambda t: t[0])]
+
+
+def ueberfaellig(eintraege, stand, jetzt):
+    """Rein: [(name, stunden, grund)] — Einträge, deren letzter abgeschlossener Lauf (ohne Lauf: seit sie im Register stehen) mehr als ALT_H her ist."""
+    st = stand.get("eintraege") or {}
+    aus = []
+    for name, cmd, art, modus in eintraege:
+        e = st.get(name) or {}
+        zuletzt, bezug = _bezug(e, jetzt)
+        stunden = (jetzt - bezug) / 3600
+        if not stunden > ALT_H:
+            continue
+        grund = "nie abgeschlossen" if zuletzt is None else "zuletzt " + time.strftime("%d.%m. %H:%M UTC", time.gmtime(zuletzt))
+        ab = _wert(e.get("abgebrochen"), jetzt)
+        if ab is not None and (zuletzt is None or ab > zuletzt):
+            grund += f", zuletzt abgebrochen ({e.get('abbruch_grund') or '?'} nach {_wert(e.get('abbruch_dauer')) or 0:.0f} s)"
+        aus.append((name, int(stunden), grund))
+    return aus
+
+
+def ueberfaellig_melden(liste, stand, jetzt):
+    """Rein: steht die ⚠️-Zeile ÜBERFÄLLIG in DIESER Scheibe? Ja, wenn es Überfällige gibt UND (ein Name neu dazukam ODER die letzte Meldung ≥ ABSTAND_H her ist) —
+    sonst stünde dieselbe Zeile jede Stunde im Aufseher («eine Zeile, die sich in jedem Durchgang wiederholt, ist keine Meldung», 29.08.)."""
+    if not liste:
+        return False
+    g = stand.get("ueberfaellig_gemeldet") or {}
+    zeit = _wert(g.get("zeit"), jetzt)
+    neu = {n for n, _, _ in liste} - set(g.get("namen") or [])
+    return bool(neu) or zeit is None or jetzt - zeit >= ABSTAND_H * 3600
+
+
+def lade_stand(pfad, beiseite=True):
+    """(stand, hinweis). Fehlt die Datei: leerer Stand, kein Hinweis. Unlesbar oder falsche Form: leerer Stand + Hinweis (⚠️-Zeile der Scheibe); die Datei wird
+    (beiseite=True) nach «.kaputt» verschoben — nie still überschrieben. --stand liest nur (beiseite=False)."""
+    leer = {"version": 1, "eintraege": {}}
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            d = json.load(f)
+        if not isinstance(d, dict) or not isinstance(d.get("eintraege"), dict):
+            raise ValueError("keine Zuordnung «eintraege»")
+        return d, None
+    except FileNotFoundError:
+        return leer, None
+    except (OSError, ValueError) as e:
+        if beiseite:
+            try:
+                os.replace(pfad, pfad + ".kaputt")
+            except OSError:
+                pass
+        return leer, (f"Zustand {pfad} unlesbar ({e.__class__.__name__}: {str(e)[:80]})"
+                      + (f" — beiseitegelegt als {os.path.basename(pfad)}.kaputt, neu begonnen" if beiseite else ""))
+
+
+def speichere_stand(pfad, stand):
+    """Atomar (temporäre Datei + os.replace): ein Abbruch mitten im Schreiben lässt den alten Stand stehen. Rückgabe: None oder der Fehlertext."""
+    try:
+        with open(pfad + ".neu", "w", encoding="utf-8") as f:
+            json.dump(stand, f, ensure_ascii=False, sort_keys=True)
+        os.replace(pfad + ".neu", pfad)
+        return None
+    except (OSError, TypeError, ValueError) as e:
+        return f"{e.__class__.__name__}: {str(e)[:80]}"
+
+
+class _Ausgabe:
+    """Ausgabe einer Scheibe: ohne Log auf stdout (Handaufruf, bisheriger Aufruf des Aufsehers); mit Log NUR in «<log>.neu», das am Ende — auch nach TERM/INT —
+    atomar zu <log> wird. So liest der Aufseher nie eine halbe Scheibe, und eine übersprungene Scheibe lässt das letzte Ergebnis stehen."""
+
+    def __init__(self, log=None):
+        self.log, self.zeilen = log, []
+        self.datei = open(log + ".neu", "w", encoding="utf-8") if log else None
+
+    def __call__(self, text):
+        self.zeilen.append(text)
+        if self.datei:
+            self.datei.write(text + "\n")
+            self.datei.flush()
+        else:
+            print(text, flush=True)
+
+    def fertig(self):
+        if self.datei:
+            self.datei.close()
+            os.replace(self.log + ".neu", self.log)
+
+
+def _env_zahl(name, ersatz):
+    try:
+        return float(os.environ.get(name) or ersatz)
+    except ValueError:
+        return float(ersatz)
+
+
+def _namen(liste, n=8, sep=", "):
+    return sep.join(liste[:n]) + (f" … (+{len(liste) - n})" if len(liste) > n else "")
+
+
+def scheibe(budget=None, reserve=None, log=None, stand_pfad=None, eintraege=None, starter=None, uhr=None, signale=True):
+    """EINE Scheibe des Tageslaufs (Kopf «TAGESLAUF IN SCHEIBEN»). Rückgabe: Exit-Code (1 = mindestens eine ⚠️-Zeile oder Abbruch, 0 sonst und beim Überspringen).
+    Die Parameter sind für den Selbsttest (Attrappen-Uhr und -Starter, Wegwerf-Zustand); der Aufseher setzt nur TAEGLICH_BUDGET und --log."""
+    budget = _env_zahl("TAEGLICH_BUDGET", BUDGET) if budget is None else budget
+    reserve = RESERVE if reserve is None else reserve
+    stand_pfad = stand_pfad or STAND
+    sperre = open(stand_pfad + ".lock", "a")
+    try:
+        fcntl.flock(sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sperre.close()
+        print(f"TÄGLICHE PRÜFUNGEN: übersprungen — eine andere Scheibe hält die Sperre ({stand_pfad}.lock); nichts gestartet, Log unverändert", flush=True)
+        return 0
+    alte = {}
+    _ABBRUCH["signal"] = None
+    try:
+        if signale:
+            for s in (signal.SIGTERM, signal.SIGINT):
+                alte[s] = signal.signal(s, _abbruch_merken)
+        return _scheibe_lauf(budget, budget + reserve, _Ausgabe(log), stand_pfad, PRUEFUNGEN if eintraege is None else eintraege,
+                             starter or _start, uhr or time.time)
+    finally:
+        for s, h in alte.items():
+            signal.signal(s, h)
+        sperre.close()
+
+
+def _scheibe_lauf(budget, deckel, aus, stand_pfad, eintraege, starter, uhr):
+    t0 = uhr()
+    schlecht, gelaufen, gut, abgebrochen, fehler = 0, [], 0, [], None
+    stand, hinweis = lade_stand(stand_pfad)
+    if hinweis:
+        aus(f"{WARN} TÄGLICHE PRÜFUNGEN: {hinweis}")
+        schlecht += 1
+    alt = stand.get("eintraege") or {}
+    st = {}
+    for name, *_ in eintraege:       # nur Einträge des Registers; wer neu ist, bekommt «erstmals» (Bezug der 48-h-Regel, solange er nie lief)
+        e = dict(alt[name]) if isinstance(alt.get(name), dict) else {}
+        if _wert(e.get("erstmals"), t0) is None:
+            e["erstmals"] = t0
+        st[name] = e
+    stand["eintraege"] = st
+
+    def sichern():
+        nonlocal fehler
+        f = speichere_stand(stand_pfad, stand)
+        if f and not fehler:
+            fehler = f
+    try:
+        for name, cmd, art, modus in faellig(eintraege, stand, t0):
+            if _ABBRUCH["signal"]:
+                break
+            vergangen = uhr() - t0
+            if vergangen >= budget:
+                break
+            if (gelaufen or abgebrochen) and vergangen + erwartet(name, st[name]) > budget:
+                continue      # passt nicht mehr — bleibt fällig, vielleicht passt ein kürzerer dahinter
+            grenze = ZEIT_JE.get(name, ZEIT)
+            zeit = min(grenze, max(1, int(deckel - vergangen)))
+            t1 = uhr()
+            if not os.path.exists(os.path.join(REPO, cmd[1])):
+                rc, ok, text = 1, False, f"Werkzeug fehlt ({cmd[1]})"
+            else:
+                try:
+                    rc, out = starter(name, cmd, zeit)
+                    ok, text = bewerte(name, art, rc, out)
+                except Exception as e:    # ein Fehler im Lauf selbst ist ein Befund dieses Eintrags, kein stiller Absturz der Scheibe
+                    rc, ok, text = 1, False, f"Fehler im Tageslauf: {e.__class__.__name__}: {str(e)[:120]}"
+            dauer = uhr() - t1
+            if rc is None and (_ABBRUCH["signal"] or zeit < grenze):
+                grund = _ABBRUCH["signal"] or "Deckel"
+                st[name].update(abgebrochen=uhr(), abbruch_dauer=round(dauer, 1), abbruch_grund=grund)
+                abgebrochen.append(name)
+                wie = f"Signal {grund}" if _ABBRUCH["signal"] else f"Deckel der Scheibe: {zeit} s statt {grenze} s"
+                aus(f"⏭ {name}: abgebrochen ({wie}) nach {dauer:.0f} s — zählt nicht als gelaufen, bleibt fällig")
+                sichern()
+                continue
+            st[name].update(zuletzt=uhr(), dauer=round(dauer, 1), ok=ok, text=text[:200])
+            aus(f"{'✅' if ok else '⚠️'} {name}: {text}")
+            gelaufen.append(name)
+            gut += 1 if ok else 0
+            schlecht += int(not ok)
+            sichern()
+    except Exception as e:                # Notausgang: die Schlusszeile kommt trotzdem, der Traceback geht nach stderr (Startlog des Aufsehers)
+        import traceback
+        traceback.print_exc()
+        _ABBRUCH["signal"] = _ABBRUCH["signal"] or f"Fehler {e.__class__.__name__}"
+    jetzt = uhr()
+    grund = _ABBRUCH["signal"]
+    ueber = ueberfaellig(eintraege, stand, jetzt)
+    if ueberfaellig_melden(ueber, stand, jetzt):
+        aus(f"{WARN} ÜBERFÄLLIG: {len(ueber)} Einträge seit > {ALT_H} h nicht gelaufen — "
+            + _namen([f"{n} ({h} h, {g})" for n, h, g in ueber], sep="; ") + " → python3 tools/taegliche_pruefungen.py --stand")
+        stand["ueberfaellig_gemeldet"] = {"zeit": jetzt, "namen": sorted(n for n, _, _ in ueber)}
+        schlecht += 1
+    elif not ueber:
+        stand.pop("ueberfaellig_gemeldet", None)
+    sichern()
+    if fehler:
+        aus(f"{WARN} TÄGLICHE PRÜFUNGEN: Zustand nicht geschrieben ({fehler}) — die nächste Scheibe wiederholt, was hier lief")
+        schlecht += 1
+    offen = [n for n, *_ in faellig(eintraege, stand, jetzt)]
+    aus("TÄGLICHE PRÜFUNGEN: "
+        + (f"ABGEBROCHEN ({grund} nach {jetzt - t0:.0f} s) · " if grund else "")
+        + f"{gut} von {len(gelaufen)} in Ordnung"
+        + (f" · abgebrochen: {', '.join(abgebrochen)}" if abgebrochen else "")
+        + f" · in {ABSTAND_H} h erledigt {len(eintraege) - len(offen)} von {len(eintraege)}"
+        + (f" · offen {'geblieben ' if grund else ''}{len(offen)}: {_namen(offen)}" if offen else " · nichts offen")
+        + f" · seit > {ALT_H} h nicht gelaufen: {len(ueber)}"
+        + f" · Scheibe {jetzt - t0:.0f} s (Budget {budget:.0f} s, Deckel {deckel:.0f} s)")
+    aus.fertig()
+    return 1 if (schlecht or grund) else 0
+
+
+def stand_zeigen(stand_pfad=None, eintraege=None, uhr=None):
+    """--stand: Zustand aller Einträge (liest nur: keine Sperre, startet nichts, legt keine kaputte Datei beiseite)."""
+    eintraege = PRUEFUNGEN if eintraege is None else eintraege
+    jetzt = (uhr or time.time)()
+    stand_pfad = stand_pfad or STAND
+    stand, hinweis = lade_stand(stand_pfad, beiseite=False)
+    if hinweis:
+        print(f"{WARN} {hinweis}")
+    st = stand.get("eintraege") or {}
+    faellige = {n for n, *_ in faellig(eintraege, stand, jetzt)}
+    ueber = {n for n, _, _ in ueberfaellig(eintraege, stand, jetzt)}
+    summe = 0.0
+    print(f"TAGESPRÜFUNGEN · Stand {time.strftime('%d.%m.%Y %H:%M UTC', time.gmtime(jetzt))} · {stand_pfad}")
+    for name, cmd, art, modus in eintraege:
+        e = st.get(name) or {}
+        zuletzt, _ = _bezug(e, jetzt)
+        d = _wert(e.get("dauer"))
+        summe += d or 0.0
+        zeichen = "⏳" if zuletzt is None else ("✅" if e.get("ok") else "⚠️")
+        wann = "nie gelaufen" if zuletzt is None else f"vor {(jetzt - zuletzt) / 3600:4.1f} h"
+        merk = "ÜBERFÄLLIG" if name in ueber else ("fällig" if name in faellige else "")
+        print(f"  {zeichen} {name:32s} {klasse(name, cmd):8s} {wann:13s} {('%.0f s' % d) if d is not None else '-':>6s}  {merk:10s} {(e.get('text') or '')[:100]}")
+    print(f"STAND: in {ABSTAND_H} h erledigt {len(eintraege) - len(faellige)} von {len(eintraege)} · fällig {len(faellige)} · seit > {ALT_H} h nicht gelaufen {len(ueber)}"
+          f" · Summe der letzten Dauern {summe:.0f} s")
+    return 0
+
+
+def aufseher_block(quelle):
+    """Rein: der Block der Tagesprüfungen aus automation/fixer_keepalive.sh (von BLOCK_ANFANG bis vor BLOCK_ENDE) oder None, wenn die Marken nicht genau je 1× stehen."""
+    if quelle.count(BLOCK_ANFANG) != 1 or quelle.count(BLOCK_ENDE) != 1:
+        return None
+    a, b = quelle.index(BLOCK_ANFANG), quelle.index(BLOCK_ENDE)
+    return quelle[a:b] if a < b else None
+
+
+def block_maengel(block):
+    """Rein: Mängel des Aufseher-Blocks (leer = in Ordnung) — alles, was den Aufseher blockieren, eine Scheibe abwürgen oder eine Meldung verschlucken/verdoppeln würde."""
+    if not block:
+        return ["Block fehlt (Marken nicht genau je 1×)"]
+    code = re.sub(r"\\\n\s*", " ", "\n".join(z for z in block.splitlines() if not z.lstrip().startswith("#")))
+    m = []
+    aufrufe = [z for z in code.splitlines() if "tools/taegliche_pruefungen.py" in z and "python3" in z]
+    if len(aufrufe) != 1:
+        return m + [f"{len(aufrufe)} Aufrufe des Werkzeugs (genau 1 verlangt)"]
+    z = aufrufe[0]
+    if not re.search(r"--log\s+\"\$0\"", z):
+        m.append("Aufruf ohne --log (das Log würde nicht am Ende atomar ersetzt)")
+    if "setsid" not in z:
+        m.append("Aufruf ohne setsid (hinge an Sitzung und Signalen des Aufsehers)")
+    if not re.search(r"&\s*\)\s*$", z):
+        m.append("Aufruf nicht im Hintergrund (blockiert den Aufseher)")
+    if not re.search(r"exec\s+8>&-\s+9>&-", z):
+        m.append("Sperr-Deskriptoren 8/9 des Aufsehers nicht geschlossen (die Scheibe hielte seine Einzel-Sperre)")
+    t, b = re.search(r"timeout(?:\s+-k\s+\d+)?\s+(\d+)\s+python3", z), re.search(r"TAEGLICH_BUDGET=(\d+)", z)
+    if not t or not b:
+        m.append("Zeitgrenze (timeout … python3) oder TAEGLICH_BUDGET fehlt")
+    else:
+        if int(t.group(1)) < int(b.group(1)) + RESERVE + 60:
+            m.append(f"timeout {t.group(1)} s < Budget {b.group(1)} + Reserve {RESERVE} + 60 s (TERM käme vor dem Deckel)")
+        if int(b.group(1)) + RESERVE < max([ZEIT] + list(ZEIT_JE.values())):
+            m.append(f"Deckel {int(b.group(1)) + RESERVE} s < grösste Zeitgrenze im Register (dieser Eintrag würde immer abgebrochen)")
+    if 'touch -r "$TP" "$TPG"' not in code:
+        m.append("Meldemarke fehlt (dieselbe Scheibe würde in jedem Durchgang erneut gemeldet)")
+    if not re.search(r'\[ "\$TP" -nt "\$TPG" \]', code):
+        m.append("Meldung nicht an eine NEUE Scheibe gebunden")
+    if 'grep -q "^⚠️" "$TP"' not in code:
+        m.append("⚠️-Zeilen der Scheibe werden nicht gemeldet")
+    if re.search(r'>\s*"\$TP"', code):
+        m.append("der Aufseher schreibt selbst ins Log (eine halbe Scheibe sähe fertig aus)")
+    if "keine fertige Scheibe" not in code:
+        m.append("Wächter des Wächters fehlt (stürzt das Werkzeug ab, meldet niemand etwas)")
+    return m
+
+
+_BLOCK_ATTRAPPE = r'''import os, sys, time
+mark = os.path.join(os.path.dirname(os.path.abspath(__file__)), "attrappe")
+open(mark + ".start", "w").write("%r %s %s" % (time.time(), os.environ.get("TAEGLICH_BUDGET", "-"), " ".join(sys.argv[1:])))
+try:
+    log = sys.argv[sys.argv.index("--log") + 1]
+    time.sleep(0.5)
+    with open(log + ".neu", "w", encoding="utf-8") as f:
+        f.write("\u26a0\ufe0f X-WACHE: Befund A\n\u2705 UHREN-DATENBLATT: 47.5 % ohne Block\nT\u00c4GLICHE PR\u00dcFUNGEN: 1 von 2 in Ordnung\n")
+    os.replace(log + ".neu", log)
+finally:
+    open(mark + ".ende", "w").write("%r" % time.time())
+'''
+
+
+def block_probe(block, td):
+    """Führt den Aufseher-Block mit einer Attrappe aus (td = Wegwerf-Ordner; jeder Pfad /tmp/taegliche_pruefungen… zeigt dorthin, REPO = Attrappen-Repo).
+    Rückgabe: Beobachtungen — kehrt der Block zurück, BEVOR die Scheibe fertig ist? Wird die fertige Scheibe genau einmal gemeldet? Meldet der Wächter des Wächters?"""
+    repo = os.path.join(td, "repo")
+    os.makedirs(os.path.join(repo, "tools"), exist_ok=True)
+    with open(os.path.join(repo, "tools", "taegliche_pruefungen.py"), "w", encoding="utf-8") as f:
+        f.write(_BLOCK_ATTRAPPE)
+    b = block.replace("/tmp/taegliche_pruefungen", os.path.join(td, "tp"))
+    mark = os.path.join(repo, "tools", "attrappe")
+    beob = {"fremde_tmp_pfade": [x for x in re.findall(r"/tmp/[\w./-]+", b) if not x.startswith(td)]}
+
+    def durchgang():      # Ausgabe in eine Datei wie beim Aufseher (/tmp/fixer_keepalive.log) — ein Rohr würde auf Hintergrund-Kinder warten
+        with open(os.path.join(td, "aufseher.out"), "w+", encoding="utf-8") as f:
+            r = subprocess.run(["bash", "-c", "REPO=" + repr(repo) + "\n" + b], stdout=f, stderr=subprocess.STDOUT, timeout=60,
+                               env=dict(os.environ, LC_ALL="C.UTF-8"))
+            zurueck = time.time()
+            f.seek(0)
+            return r.returncode, f.read(), zurueck
+
+    beob["rc1"], beob["aus1"], zurueck = durchgang()
+    ende = time.time() + 15
+    while not os.path.exists(mark + ".ende") and time.time() < ende:
+        time.sleep(0.05)
+    try:
+        start = open(mark + ".start", encoding="utf-8").read().split(" ", 2)
+        beob["budget"], beob["argv"] = start[1], start[2] if len(start) > 2 else ""
+        beob["hintergrund"] = zurueck < float(open(mark + ".ende", encoding="utf-8").read())
+    except (OSError, ValueError, IndexError):
+        beob["budget"], beob["argv"], beob["hintergrund"] = None, None, None
+    beob["rc2"], beob["aus2"], _ = durchgang()
+    beob["rc3"], beob["aus3"], _ = durchgang()
+    alt = time.time() - 30 * 3600
+    for endung, wann in ((".log", alt), (".aktiv", time.time() - 3 * 3600)):
+        if os.path.exists(os.path.join(td, "tp" + endung)):
+            os.utime(os.path.join(td, "tp" + endung), (wann, wann))
+    beob["rc4"], beob["aus4"], _ = durchgang()
+    beob["rc5"], beob["aus5"], _ = durchgang()
+    return beob
+
+
+def selbsttest_scheiben(gleich):
+    """Selbsttest der Scheiben (vom selbsttest() aufgerufen; für die Mutationsprobe gesperrter Bereich wie selbsttest()). Attrappen-Uhr und -Starter, Wegwerf-Zustand —
+    nie die echte Zustandsdatei, nie das echte Log. Dazu zwei echte Prozessproben: Signal TERM an eine laufende Scheibe, Aufseher-Block mit Attrappe."""
+    import contextlib
+    import io
+    import tempfile
+
+    def lies(p):
+        try:
+            return open(p, encoding="utf-8").read()
+        except OSError:
+            return None
+
+    class Uhr:
+        def __init__(self):
+            self.t = 1_800_000_000.0
+
+        def __call__(self):
+            return self.t
+
+    def starter(uhr, dauern, antworten=None, protokoll=None, zwischendurch=None):
+        def s(name, cmd, zeit):
+            if protokoll is not None:
+                protokoll.append((name, zeit))
+            if zwischendurch:
+                zwischendurch(name)
+            d = dauern.get(name, 1)
+            if d > zeit:
+                uhr.t += zeit
+                return None, ""
+            uhr.t += d
+            return (antworten or {}).get(name, (0, "ok\n"))
+        return s
+    w = os.path.join("tools", "taegliche_pruefungen.py")   # vorhandenes Werkzeug (lauf/scheibe prüfen nur die Existenz), gestartet wird die Attrappe
+
+    def e(name, *extra):
+        return (name, ["python3", w, *extra], "exit", "x")
+    alt_zj = dict(ZEIT_JE)
+    try:
+        # ---- Klasse aus Name und Befehl (Reihenfolge Wächter → Tests → Mutationsproben hängt daran)
+        pr = {n: (n, c) for n, c, *_ in PRUEFUNGEN}
+        gleich("Scheiben: Namen im Register eindeutig (der Zustand ist nach Namen geführt)", len(pr), len(PRUEFUNGEN))
+        gleich("Scheiben: Klasse echter Einträge", [klasse(*pr[n]) for n in ("ARTICLE-LD", "PIN-DOPPEL", "KONNEKTOREN-WO", "PREISSPANNE-FILTER", "TOKEN-MUSTER-TOR",
+                                                                         "JURY-SCHLUESSEL", "SAISON-SPERRE", "CAT-TAGS-TEST", "SOCIAL-LERNEN-HALT-MUTATION", "ADS-TAGESSTAND-MUTATION")
+                                                     if n in pr],
+               [k for n, k in (("ARTICLE-LD", "wache"), ("PIN-DOPPEL", "wache"), ("KONNEKTOREN-WO", "wache"), ("PREISSPANNE-FILTER", "test"), ("TOKEN-MUSTER-TOR", "test"),
+                               ("JURY-SCHLUESSEL", "test"), ("SAISON-SPERRE", "test"), ("CAT-TAGS-TEST", "test"), ("SOCIAL-LERNEN-HALT-MUTATION", "mutation"),
+                               ("ADS-TAGESSTAND-MUTATION", "mutation")) if n in pr])
+        gleich("Scheiben: Klasse aus dem Befehl allein (--mutation, --selbsttest, test_*.sh, *_test.mjs, Wache)",
+               [klasse("A", ["x", "a.py", "--mutation"]), klasse("A", ["x", "a.py", "--selbsttest"]), klasse("A", ["bash", "automation/test_x.sh"]),
+                klasse("A", ["n", "automation/x_test.mjs"]), klasse("A", ["x", "a.py", "--pruefen"]), klasse("A", ["x", "contest.py"])],
+               ["mutation", "test", "test", "test", "wache", "wache"])
+        # ---- Fälligkeit und Reihenfolge
+        T = 1_800_000_000.0
+        h = 3600.0
+        reg = [e("W1", "--pruefen"), e("T1", "--selbsttest"), e("M1", "--mutation"), e("W2", "--wache"), e("T2", "--selbsttest")]
+        st = {"eintraege": {"W1": {"zuletzt": T - 19 * h, "erstmals": T - 99 * h}, "T1": {"zuletzt": T - 21 * h}, "M1": {"erstmals": T - 1 * h},
+                            "W2": {"erstmals": T - 1 * h}, "T2": {"zuletzt": T - 40 * h}}}
+        gleich("faellig: 19 h her → nicht fällig; 21 h → fällig; nie → fällig; Reihenfolge Vorrang (40 h) → Wache → Test → Mutation",
+               [n for n, *_ in faellig(reg, st, T)], ["T2", "W2", "T1", "M1"])
+        st2 = {"eintraege": {"W1": {"zuletzt": T - 30 * h}, "W2": {"zuletzt": T - 25 * h}}}
+        gleich("faellig: in derselben Klasse der am längsten nicht gelaufene zuerst (nicht der Registerplatz)",
+               [n for n, *_ in faellig([e("W2", "--wache"), e("W1", "--wache")], st2, T)], ["W1", "W2"])
+        gleich("faellig: ein Zeitstempel > 1 h in der Zukunft (verstellte Uhr) macht nie «frisch»",
+               [n for n, *_ in faellig([e("W1", "--pruefen")], {"eintraege": {"W1": {"zuletzt": T + 5 * h}}}, T)], ["W1"])
+        gleich("faellig: ohne Zustand ist alles fällig, Wächter vorn", [n for n, *_ in faellig(reg, {}, T)], ["W1", "W2", "T1", "T2", "M1"])
+        # ---- Erwartete Dauer
+        ZEIT_JE["E-GROSS"] = 300
+        gleich("erwartet: ohne Messung die volle Zeitgrenze", erwartet("E-GROSS", {}), 300)
+        gleich("erwartet: gemessen 10 s → 25 s", erwartet("E-GROSS", {"dauer": 10}), 25)
+        gleich("erwartet: nie mehr als die Zeitgrenze", erwartet("E-GROSS", {"dauer": 400}), 300)
+        gleich("erwartet: nach einem Abbruch (jünger als der letzte Lauf) mindestens die gelaufene Zeit × 1,5 + 10",
+               erwartet("E-GROSS", {"dauer": 10, "zuletzt": T - 2 * h, "abgebrochen": T - h, "abbruch_dauer": 100}), 160)
+        gleich("erwartet: ein ÄLTERER Abbruch zählt nicht mehr", erwartet("E-GROSS", {"dauer": 10, "zuletzt": T - h, "abgebrochen": T - 2 * h, "abbruch_dauer": 100}), 25)
+        with tempfile.TemporaryDirectory() as td:
+            sp, logp = os.path.join(td, "stand.json"), os.path.join(td, "scheibe.log")
+            # ---- Budget: 5 Einträge à 100 s (gemessen), Budget 400 → 3 laufen (erwartet 160 s je weiterer), 2 bleiben offen
+            namen = ["A1", "A2", "A3", "A4", "A5"]
+            reg5 = [e(n, "--pruefen") for n in namen]
+            speichere_stand(sp, {"eintraege": {n: {"dauer": 100, "zuletzt": T - 30 * h, "erstmals": T - 30 * h} for n in namen}})
+            uhr = Uhr()
+            uhr.t = T
+            proto = []
+            rc = scheibe(budget=400, reserve=50, log=logp, stand_pfad=sp, eintraege=reg5, starter=starter(uhr, {n: 100 for n in namen}, protokoll=proto), uhr=uhr, signale=False)
+            zeilen = open(logp, encoding="utf-8").read().splitlines()
+            gleich("Budget: drei laufen, zwei bleiben offen (Exit 0, alle ✅)", (rc, [z.split(":")[0] for z in zeilen[:-1]], [n for n, _ in proto]),
+                   (0, ["✅ A1", "✅ A2", "✅ A3"], ["A1", "A2", "A3"]))
+            gleich("Budget: die Schlusszeile nennt Zahl, Erledigte und die offenen Namen", zeilen[-1].startswith("TÄGLICHE PRÜFUNGEN: 3 von 3 in Ordnung · in 20 h erledigt 3 von 5 · offen 2: A4, A5 · seit > 48 h nicht gelaufen: 0"), True)
+            gleich("Budget: kein «.neu» bleibt liegen, das Log ist ersetzt", (os.path.exists(logp + ".neu"), os.path.exists(sp + ".neu")), (False, False))
+            st5 = lade_stand(sp)[0]["eintraege"]
+            gleich("Zustand: die drei gelaufenen tragen «zuletzt» = Ende ihres Laufs und ihre Dauer", [(st5[n].get("zuletzt"), st5[n].get("dauer")) for n in namen],
+                   [(T + 100, 100), (T + 200, 100), (T + 300, 100), (T - 30 * h, 100), (T - 30 * h, 100)])
+            gleich("Zeitgrenze jeder Prüfung endet am Deckel (Budget 400 + Reserve 50 = 450): 300/300/250",
+                   [z for _, z in proto], [300, 300, 250])
+            uhr.t = T + h
+            proto.clear()
+            scheibe(budget=400, reserve=100, log=logp, stand_pfad=sp, eintraege=reg5, starter=starter(uhr, {n: 100 for n in namen}, protokoll=proto), uhr=uhr, signale=False)
+            gleich("Rotation: 1 h später laufen nur die zwei offenen", [n for n, _ in proto], ["A4", "A5"])
+            gleich("Rotation: danach ist nichts offen", open(logp, encoding="utf-8").read().splitlines()[-1].split(" · ")[1:3], ["in 20 h erledigt 5 von 5", "nichts offen"])
+            uhr.t = T + 3 * h
+            proto.clear()
+            scheibe(budget=400, reserve=100, log=logp, stand_pfad=sp, eintraege=reg5, starter=starter(uhr, {n: 100 for n in namen}, protokoll=proto), uhr=uhr, signale=False)
+            gleich("Rotation: nichts fällig → nichts gestartet, Schlusszeile trotzdem da", (proto, open(logp, encoding="utf-8").read().splitlines()[-1].startswith("TÄGLICHE PRÜFUNGEN: 0 von 0 in Ordnung")), ([], True))
+            uhr.t = T + 22 * h
+            proto.clear()
+            scheibe(budget=1000, reserve=100, log=logp, stand_pfad=sp, eintraege=reg5, starter=starter(uhr, {n: 100 for n in namen}, protokoll=proto), uhr=uhr, signale=False)
+            gleich("Rotation: nach 20 h ist jeder wieder dran, zuerst der am längsten nicht gelaufene", [n for n, _ in proto], ["A1", "A2", "A3", "A4", "A5"])
+            # ---- Deckel: B1 (Grenze 300) als erster Eintrag trotz Erwartung > Budget; braucht 500 s → am Deckel (150 s) abgebrochen, zählt NICHT; B2 (Grenze 100, Deckel weit) → eigene Grenze = ⚠️ Zeitüberschreitung, zählt
+            ZEIT_JE["B1"], ZEIT_JE["B2"] = 300, 100
+            sp2, log2 = os.path.join(td, "stand2.json"), os.path.join(td, "scheibe2.log")
+            speichere_stand(sp2, {"eintraege": {"B1": {"dauer": 10, "zuletzt": T - 30 * h}}})
+            uhr.t = T
+            proto = []
+            rc = scheibe(budget=100, reserve=50, log=log2, stand_pfad=sp2, eintraege=[e("B1", "--pruefen")], starter=starter(uhr, {"B1": 500}, protokoll=proto), uhr=uhr, signale=False)
+            z2 = open(log2, encoding="utf-8").read().splitlines()
+            sb = lade_stand(sp2)[0]["eintraege"]["B1"]
+            gleich("Deckel: die Zeitgrenze der Prüfung endet am Deckel (Budget 100 + Reserve 50 = 150 s statt ihrer 300 s)", proto, [("B1", 150)])
+            gleich("Deckel: abgebrochen zählt NICHT als gelaufen («zuletzt» unverändert), Grund Deckel, bleibt offen; Exit 0 (kein Befund)",
+                   (rc, sb.get("zuletzt"), sb.get("abbruch_grund"), sb.get("abbruch_dauer"), z2[0].startswith("⏭ B1: abgebrochen (Deckel der Scheibe: 150 s statt 300 s)"),
+                    " · abgebrochen: B1 · " in z2[-1], " · offen 1: B1 · " in z2[-1]),
+                   (0, T - 30 * h, "Deckel", 150, True, True, True))
+            gleich("Deckel: danach erwartet die Scheibe mindestens 150 × 1,5 + 10 s (höchstens die Grenze)", erwartet("B1", sb), 235)
+            uhr.t = T + h
+            rc = scheibe(budget=1000, reserve=50, log=log2, stand_pfad=sp2, eintraege=[e("B2", "--pruefen")], starter=starter(uhr, {"B2": 500}), uhr=uhr, signale=False)
+            sb2 = lade_stand(sp2)[0]["eintraege"]["B2"]
+            gleich("eigene Zeitgrenze (nicht der Deckel): ⚠️ Zeitüberschreitung, zählt als gelaufen, Exit 1",
+                   (rc, open(log2, encoding="utf-8").read().splitlines()[0], sb2.get("zuletzt") is not None, sb2.get("ok")), (1, "⚠️ B2: Zeitüberschreitung", True, False))
+            # ---- die erste Prüfung einer Scheibe startet immer, auch wenn sie nach Erwartung (ungemessen = Zeitgrenze 300 s) nicht ins Budget (100 s) passt — sonst liefe sie nie
+            ZEIT_JE["J1"] = 300
+            uhr.t = T
+            proto = []
+            scheibe(budget=100, reserve=50, log=os.path.join(td, "lj.log"), stand_pfad=os.path.join(td, "standj.json"), eintraege=[e("J1", "--pruefen"), e("J2", "--pruefen")],
+                    starter=starter(uhr, {"J1": 20, "J2": 20}, protokoll=proto), uhr=uhr, signale=False)
+            gleich("erste Prüfung startet immer (J1 ungemessen, Erwartung 300 s > Budget 100 s), die zweite (ebenso ungemessen) nicht mehr", proto, [("J1", 150)])
+            # ---- Budget-Lücke: C1 passt nicht mehr (erwartet 160 s), der kürzere C2 dahinter schon
+            sp3 = os.path.join(td, "stand3.json")
+            speichere_stand(sp3, {"eintraege": {"C0": {"dauer": 100, "zuletzt": T - 50 * h}, "C1": {"dauer": 100, "zuletzt": T - 40 * h}, "C2": {"dauer": 10, "zuletzt": T - 30 * h}}})
+            uhr.t = T
+            proto = []
+            scheibe(budget=200, reserve=100, log=os.path.join(td, "l3.log"), stand_pfad=sp3, eintraege=[e("C0", "--pruefen"), e("C1", "--pruefen"), e("C2", "--pruefen")],
+                    starter=starter(uhr, {"C0": 100, "C1": 100, "C2": 10}, protokoll=proto), uhr=uhr, signale=False)
+            gleich("Budget-Lücke: was nicht mehr passt, wird übersprungen, ein kürzerer dahinter läuft noch", [n for n, _ in proto], ["C0", "C2"])
+            # ---- Budget 0: nichts startet (auch nicht «der erste»)
+            uhr.t = T
+            proto = []
+            scheibe(budget=0, reserve=100, log=os.path.join(td, "l0.log"), stand_pfad=os.path.join(td, "stand0.json"), eintraege=[e("D1", "--pruefen")],
+                    starter=starter(uhr, {}, protokoll=proto), uhr=uhr, signale=False)
+            gleich("Budget 0: nichts gestartet, Schlusszeile da", (proto, open(os.path.join(td, "l0.log"), encoding="utf-8").read().splitlines()[-1].startswith("TÄGLICHE PRÜFUNGEN:")), ([], True))
+            # ---- Werkzeug fehlt: ⚠️, zählt als gelaufen (wie bisher in lauf())
+            uhr.t = T
+            rc = scheibe(budget=100, reserve=10, log=os.path.join(td, "lf.log"), stand_pfad=os.path.join(td, "standf.json"),
+                         eintraege=[("FEHLT", ["python3", os.path.join("tools", "gibt_es_nicht_xyz.py")], "exit", "x")], starter=starter(uhr, {}), uhr=uhr, signale=False)
+            gleich("Werkzeug fehlt: ⚠️-Zeile, Exit 1, zählt als gelaufen", (rc, open(os.path.join(td, "lf.log"), encoding="utf-8").read().splitlines()[0],
+                                                                         "zuletzt" in lade_stand(os.path.join(td, "standf.json"))[0]["eintraege"]["FEHLT"]),
+                   (1, "⚠️ FEHLT: Werkzeug fehlt (tools/gibt_es_nicht_xyz.py)", True))
+            # ---- Abbruch (TERM während der zweiten Prüfung, Attrappe setzt das Merkzeichen wie der Signal-Handler): Schlusszeile mit offenen Einträgen, Zustand vom ersten gesichert
+            sp4, log4 = os.path.join(td, "stand4.json"), os.path.join(td, "l4.log")
+            uhr.t = T
+            gesehen = {}
+
+            def bei_start(name):
+                if name == "F2":
+                    gesehen["F1_auf_platte"] = "zuletzt" in (lade_stand(sp4)[0]["eintraege"].get("F1") or {})
+                    _ABBRUCH["signal"] = "SIGTERM"
+            rc = scheibe(budget=1000, reserve=100, log=log4, stand_pfad=sp4, eintraege=[e("F1", "--pruefen"), e("F2", "--pruefen"), e("F3", "--pruefen")],
+                         starter=starter(uhr, {"F1": 5, "F2": 400}, zwischendurch=bei_start), uhr=uhr, signale=False)
+            z4 = open(log4, encoding="utf-8").read().splitlines()
+            s4 = lade_stand(sp4)[0]["eintraege"]
+            gleich("Abbruch: der Zustand des ersten Eintrags liegt schon VOR dem zweiten auf der Platte (nach jeder Prüfung gesichert)", gesehen.get("F1_auf_platte"), True)
+            gleich("Abbruch: Exit 1, ✅ F1, ⏭ F2 (Signal), F3 nie gestartet",
+                   (rc, z4[0], z4[1].startswith("⏭ F2: abgebrochen (Signal SIGTERM)"), "F3" in [z.split(":")[0][2:] for z in z4[:-1]]), (1, "✅ F1: ok", True, False))
+            gleich("Abbruch: Schlusszeile «ABGEBROCHEN …» mit dem abgebrochenen und den offen gebliebenen Einträgen",
+                   (z4[-1].startswith("TÄGLICHE PRÜFUNGEN: ABGEBROCHEN (SIGTERM nach "), " · abgebrochen: F2 · " in z4[-1], " · offen geblieben 2: F2, F3 · " in z4[-1]), (True, True, True))
+            gleich("Abbruch: F2 zählt nicht (kein «zuletzt», Grund SIGTERM), F1 schon", ("zuletzt" in s4["F2"], s4["F2"].get("abbruch_grund"), "zuletzt" in s4["F1"]), (False, "SIGTERM", True))
+            _ABBRUCH["signal"] = None
+            # ---- Überfällig: > 48 h nie abgeschlossen bzw. zuletzt > 48 h → ⚠️ (Budget 0, damit sie in dieser Scheibe nicht laufen); 47 h nicht; Meldung höchstens alle 20 h oder bei neuem Namen
+            sp5, log5 = os.path.join(td, "stand5.json"), os.path.join(td, "l5.log")
+            speichere_stand(sp5, {"eintraege": {"G1": {"zuletzt": T - 49 * h}, "G2": {"erstmals": T - 50 * h}, "G3": {"zuletzt": T - 47 * h},
+                                                "G4": {"zuletzt": T - 60 * h, "abgebrochen": T - 2 * h, "abbruch_dauer": 150, "abbruch_grund": "Deckel"}}})
+            reg_g = [e("G1", "--pruefen"), e("G2", "--pruefen"), e("G3", "--pruefen"), e("G4", "--pruefen")]
+            uhr.t = T
+            rc = scheibe(budget=0, reserve=10, log=log5, stand_pfad=sp5, eintraege=reg_g, starter=starter(uhr, {}), uhr=uhr, signale=False)
+            z5 = open(log5, encoding="utf-8").read().splitlines()
+            gleich("Überfällig: ⚠️-Zeile mit G1, G2 (nie abgeschlossen), G4 (mit Abbruchgrund), ohne G3; Exit 1; Schlusszeile zählt 3",
+                   (rc, z5[0].startswith(WARN + " ÜBERFÄLLIG: 3 Einträge seit > 48 h nicht gelaufen — G1 (49 h, zuletzt "), "G2 (50 h, nie abgeschlossen)" in z5[0],
+                    "G4 (60 h, zuletzt" in z5[0] and "zuletzt abgebrochen (Deckel nach 150 s)" in z5[0], "G3" in z5[0], z5[-1].count("seit > 48 h nicht gelaufen: 3")),
+                   (1, True, True, True, False, 1))
+            uhr.t = T + h
+            rc = scheibe(budget=0, reserve=10, log=log5, stand_pfad=sp5, eintraege=reg_g, starter=starter(uhr, {}), uhr=uhr, signale=False)
+            z5b = open(log5, encoding="utf-8").read().splitlines()
+            gleich("Überfällig: 1 h später dieselben Namen → keine neue ⚠️-Zeile (Exit 0), die Schlusszeile nennt die Zahl weiter",
+                   (rc, [z for z in z5b if z.startswith(WARN)], "seit > 48 h nicht gelaufen: 3" in z5b[-1]), (0, [], True))
+            uhr.t = T + 2 * h
+            rc = scheibe(budget=0, reserve=10, log=log5, stand_pfad=sp5, eintraege=reg_g, starter=starter(uhr, {}), uhr=uhr, signale=False)
+            z5c = open(log5, encoding="utf-8").read().splitlines()
+            gleich("Überfällig: G3 kommt neu dazu (jetzt > 48 h) → sofort wieder gemeldet", (rc, z5c[0].startswith(WARN + " ÜBERFÄLLIG: 4 Einträge")), (1, True))
+            uhr.t = T + 23 * h
+            rc = scheibe(budget=0, reserve=10, log=log5, stand_pfad=sp5, eintraege=reg_g, starter=starter(uhr, {}), uhr=uhr, signale=False)
+            gleich("Überfällig: ≥ 20 h nach der letzten Meldung wieder gemeldet", (rc, open(log5, encoding="utf-8").read().splitlines()[0].startswith(WARN + " ÜBERFÄLLIG: 4 Einträge")), (1, True))
+            puffer = io.StringIO()
+            with contextlib.redirect_stdout(puffer):
+                stand_zeigen(stand_pfad=sp5, eintraege=reg_g, uhr=lambda: T + 23 * h)
+            zsz = puffer.getvalue().splitlines()
+            gleich("--stand: Kopf, eine Zeile je Eintrag (alle ÜBERFÄLLIG), Summenzeile",
+                   (len(zsz), sum("ÜBERFÄLLIG" in z for z in zsz[1:-1]), zsz[-1].startswith("STAND: in 20 h erledigt 0 von 4 · fällig 4 · seit > 48 h nicht gelaufen 4")), (6, 4, True))
+            # ---- Zustand unlesbar: ⚠️, beiseitegelegt, neu begonnen; --stand legt nichts beiseite
+            sp6, log6 = os.path.join(td, "stand6.json"), os.path.join(td, "l6.log")
+            open(sp6, "w", encoding="utf-8").write("{kaputt")
+            gleich("lade_stand(beiseite=False) meldet, lässt die Datei aber liegen", (lade_stand(sp6, beiseite=False)[1] is not None, os.path.exists(sp6)), (True, True))
+            uhr.t = T
+            rc = scheibe(budget=100, reserve=10, log=log6, stand_pfad=sp6, eintraege=[e("H1", "--pruefen")], starter=starter(uhr, {}), uhr=uhr, signale=False)
+            z6 = open(log6, encoding="utf-8").read().splitlines()
+            gleich("Zustand unlesbar: ⚠️-Zeile, «.kaputt» liegt daneben, neuer Zustand mit H1, Exit 1",
+                   (rc, z6[0].startswith(WARN + " TÄGLICHE PRÜFUNGEN: Zustand ") and "unlesbar" in z6[0], lies(sp6 + ".kaputt"), "zuletzt" in (lade_stand(sp6)[0]["eintraege"].get("H1") or {})),
+                   (1, True, "{kaputt", True))
+            # ---- Sperre: hält eine andere Scheibe sie, startet nichts und das Log bleibt unberührt
+            import fcntl as _f
+            log7 = os.path.join(td, "l7.log")
+            open(log7, "w", encoding="utf-8").write("ALT\n")
+            halter = open(sp + ".lock", "a")
+            _f.flock(halter, _f.LOCK_EX | _f.LOCK_NB)
+            try:
+                proto = []
+                puffer = io.StringIO()
+                with contextlib.redirect_stdout(puffer):
+                    rc = scheibe(budget=100, reserve=10, log=log7, stand_pfad=sp, eintraege=reg5, starter=starter(uhr, {}, protokoll=proto), uhr=uhr, signale=False)
+            finally:
+                halter.close()
+            gleich("Sperre: zweite Scheibe startet nichts, Exit 0, Log unverändert, Schlusszeile «übersprungen» auf stdout",
+                   (rc, proto, lies(log7), puffer.getvalue().startswith("TÄGLICHE PRÜFUNGEN: übersprungen")), (0, [], "ALT\n", True))
+            # ---- ohne Log: alles auf stdout, keine Datei
+            puffer = io.StringIO()
+            uhr.t = T + 50 * h
+            with contextlib.redirect_stdout(puffer):
+                scheibe(budget=100, reserve=10, log=None, stand_pfad=os.path.join(td, "stand8.json"), eintraege=[e("I1", "--pruefen")], starter=starter(uhr, {}), uhr=uhr, signale=False)
+            gleich("ohne --log: Zeilen auf stdout (bisheriger Aufruf des Aufsehers leitet sie ins Log)", [z.split(":")[0] for z in puffer.getvalue().splitlines()], ["✅ I1", "TÄGLICHE PRÜFUNGEN"])
+            # ---- Standard-Scheibe passt unter den bisherigen Aufruf «timeout 900» (bis zum Neustart des Aufsehers)
+            gleich("Standard-Budget + Reserve < 900 s (bisheriger Aufruf des Aufsehers)", BUDGET + RESERVE < 900, True)
+            # ---- ECHTER Abbruch: Scheibe als eigener Prozess, Prüfung startet einen Enkel, TERM an die Scheibe → Schlusszeile im Log, Enkel tot (Prozessgruppe)
+            schlaf, enkel = os.path.join(td, "schlaf.py"), os.path.join(td, "enkel.pid")
+            open(schlaf, "w", encoding="utf-8").write("import subprocess, sys, time\np = subprocess.Popen(['sleep', '60'])\nopen(sys.argv[1], 'w').write(str(p.pid))\ntime.sleep(60)\n")
+            logs, sps = os.path.join(td, "signal.log"), os.path.join(td, "signal.json")
+            code = ("import importlib.util, sys\n"
+                    f"spec = importlib.util.spec_from_file_location('tp_signalprobe', {os.path.abspath(__file__)!r})\n"
+                    "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+                    "m.ZEIT_JE['SCHLAF-PROBE'] = 120\n"
+                    f"sys.exit(m.scheibe(budget=100, reserve=30, log={logs!r}, stand_pfad={sps!r}, eintraege=[('SCHLAF-PROBE', ['python3', {schlaf!r}, {enkel!r}], 'exit', 'x')]))\n")
+            p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
+            ende = time.time() + 20
+            while not (os.path.exists(enkel) and open(enkel).read().strip()) and time.time() < ende and p.poll() is None:
+                time.sleep(0.05)
+            enkel_pid = int(open(enkel).read().strip()) if os.path.exists(enkel) and open(enkel).read().strip() else None
+            p.send_signal(signal.SIGTERM)
+            try:
+                rc_s = p.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(p.pid, signal.SIGKILL)
+                rc_s = p.wait()
+            zs = open(logs, encoding="utf-8").read().splitlines() if os.path.exists(logs) else ["(kein Log) " + p.stderr.read().decode("utf-8", "replace")[-300:]]
+            p.stderr.close()
+
+            def lebt(pid):
+                try:
+                    return open(f"/proc/{pid}/stat").read().rsplit(")", 1)[1].split()[0] != "Z"
+                except (OSError, IndexError):
+                    return False
+            if enkel_pid and lebt(enkel_pid):
+                time.sleep(0.5)
+            gleich("echter TERM: Exit 1, Log ersetzt (kein .neu), letzte Zeile «ABGEBROCHEN (SIGTERM …)» mit SCHLAF-PROBE offen",
+                   (rc_s, os.path.exists(logs + ".neu"), zs[-1].startswith("TÄGLICHE PRÜFUNGEN: ABGEBROCHEN (SIGTERM nach "), " · offen geblieben 1: SCHLAF-PROBE · " in zs[-1]),
+                   (1, False, True, True))
+            gleich("echter TERM: der Enkel der Prüfung ist tot (ganze Prozessgruppe, nicht nur das Kind)", (enkel_pid is not None, enkel_pid is not None and lebt(enkel_pid)), (True, False))
+            if enkel_pid and lebt(enkel_pid):
+                os.kill(enkel_pid, signal.SIGKILL)
+            # ---- Zeitüberschreitung im echten Startweg: ganze Gruppe stirbt, rc None
+            enkel2 = os.path.join(td, "enkel2.pid")
+            t_z = time.time()
+            rc_z, _ = _start("SCHLAF-ZEIT", ["python3", schlaf, enkel2], zeit=1.5)
+            e2 = int(open(enkel2).read().strip()) if os.path.exists(enkel2) and open(enkel2).read().strip() else None
+            if e2 and lebt(e2):
+                time.sleep(0.5)
+            gleich("_start: Zeitüberschreitung → rc None nach ≈ Zeitgrenze, Enkel tot", (rc_z, time.time() - t_z < 8, e2 is not None and lebt(e2)), (None, True, False))
+            if e2 and lebt(e2):
+                os.kill(e2, signal.SIGKILL)
+            # ---- Aufseher-Block: Marken, Mängelprüfer mit Ködern, echte Ausführung mit Attrappe
+            quelle = open(os.path.join(REPO, "automation", "fixer_keepalive.sh"), encoding="utf-8").read()
+            blk = aufseher_block(quelle)
+            gleich("Aufseher-Block: Marken je genau 1×, Block gefunden", blk is not None, True)
+            gleich("Aufseher-Block: keine Mängel", block_maengel(blk), [])
+            if blk:
+                koeder = {"synchron (ohne &)": blk.replace("2>&1 & )", "2>&1 )"), "ohne Meldemarke": blk.replace('touch -r "$TP" "$TPG"', ": meldemarke"),
+                          "ohne --log": blk.replace('--log "$0"', ""), "timeout zu knapp": re.sub(r"timeout -k 60 \d+", "timeout -k 60 1250", blk),
+                          "Budget zu klein für die grösste Zeitgrenze": blk.replace("TAEGLICH_BUDGET=1200", "TAEGLICH_BUDGET=700"),
+                          "ohne setsid": blk.replace("setsid ", ""), "Deskriptoren offen": blk.replace("exec 8>&- 9>&-; ", ""),
+                          "ohne Wächter des Wächters": blk.replace("keine fertige Scheibe", "nichts"), "alter synchroner Aufruf":
+                          re.sub(r"\( cd \"\$REPO\" && exec setsid.*?& \)", lambda _m: '( cd "$REPO" && timeout 900 python3 tools/taegliche_pruefungen.py > "$TP" 2>&1 )', blk, flags=re.S),
+                          "ohne -nt": blk.replace('[ "$TP" -nt "$TPG" ]', "true"), "⚠️ nicht gemeldet": blk.replace('grep -q "^⚠️" "$TP"', "false")}
+                gleich("Aufseher-Block: jeder Köder hat mindestens einen Mangel", [k for k, v in koeder.items() if not block_maengel(v)], [])
+                with tempfile.TemporaryDirectory() as tb:
+                    bo = block_probe(blk, tb)
+                gleich("Aufseher-Block (echt ausgeführt): keine fremden /tmp-Pfade (alles zeigt in den Wegwerf-Ordner)", bo["fremde_tmp_pfade"], [])
+                gleich("Aufseher-Block (echt): 1. Durchgang still, kehrt zurück BEVOR die Scheibe fertig ist, Budget 1200, --log mit dem Log-Pfad",
+                       (bo["rc1"], bo["aus1"], bo["hintergrund"], bo["budget"], (bo["argv"] or "").startswith("--log ") and (bo["argv"] or "").endswith("tp.log")), (0, "", True, "1200", True))
+                gleich("Aufseher-Block (echt): 2. Durchgang meldet die fertige Scheibe (Kopf, ⚠️-Zeile, 📊 Uhren)",
+                       ("⚠️ TÄGLICHE PRÜFUNGEN:" in bo["aus2"], "⚠️ X-WACHE: Befund A" in bo["aus2"], "📊 UHREN-DATENBLATT: 47.5 % ohne Block" in bo["aus2"]), (True, True, True))
+                gleich("Aufseher-Block (echt): 3. Durchgang meldet nichts doppelt und startet keine zweite Scheibe in derselben Stunde", bo["aus3"], "")
+                gleich("Aufseher-Block (echt): Log 30 h alt, Block seit 3 h aktiv → Wächter des Wächters meldet ⚠️ einmal, danach 6 h nicht",
+                       ("⚠️ TÄGLICHE PRÜFUNGEN: seit > 26 h keine fertige Scheibe" in bo["aus4"], bo["aus5"]), (True, ""))
+                with tempfile.TemporaryDirectory() as tb:
+                    bk = block_probe(koeder["synchron (ohne &)"], tb)
+                gleich("Aufseher-Block Köder «synchron»: die Probe sieht es (kehrt erst NACH der Scheibe zurück)", bk["hintergrund"], False)
+    finally:
+        ZEIT_JE.clear()
+        ZEIT_JE.update(alt_zj)
+        _ABBRUCH["signal"] = None
 
 
 def _lade_uhren_modul():
@@ -699,10 +1483,16 @@ def selbsttest():
     gleich("SUCHTEXT: Zeitgrenzen mindestens 600 s", [ZEIT_JE.get(n, ZEIT) >= 600 for n in ("SUCHTEXT-WACHE", "SUCHTEXT-HEILEN-TEST")], [True, True])
     gleich("SUCHTEXT: beide stehen VOR der Browser-Messung POD-KAUFLEISTE", max([p[0] for p in PRUEFUNGEN].index(n) for n in ("SUCHTEXT-WACHE", "SUCHTEXT-HEILEN-TEST"))
            < [p[0] for p in PRUEFUNGEN].index("POD-KAUFLEISTE"), True)
-    gleich("wache SUCHTEXT-WACHE: Exit 1 mit ⚠️-Zeile → ⚠️", bewerte("SUCHTEXT-WACHE", "wache", 1, f"{WARN} SUCHTEXT: 3 neue kaputte Beschreibungen (a «…Code W…») · 48 h: 6484 Produkte geprüft\n")[0], False)
-    gleich("wache SUCHTEXT-WACHE: Exit 0 mit ok-Zeile → ✅", bewerte("SUCHTEXT-WACHE", "wache", 0, "SUCHTEXT: ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0\n"),
-           (True, "SUCHTEXT: ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0"))
-    gleich("wache SUCHTEXT-WACHE: unklar (Exit 3) → ⚠️", bewerte("SUCHTEXT-WACHE", "wache", 3, f"{WARN} SUCHTEXT: unklar (Netzfehler)\n")[0], False)
+    # Das Werkzeug druckt seit der Nachbesserung 21.12. den Eintragsnamen als Zeilenkopf («⚠️ SUCHTEXT-WACHE: …»); bewerte() nimmt ihn weg — vorher stand
+    # im Aufseher «⚠️ SUCHTEXT-WACHE: ⚠️ SUCHTEXT: …» (Prüfer-Befund). Die Kopplung an das Werkzeug wird statisch geprüft (Konstante WACHE_NAME).
+    gleich("SUCHTEXT-WACHE: Werkzeug druckt den Eintragsnamen als Zeilenkopf (WACHE_NAME)",
+           "export const WACHE_NAME = 'SUCHTEXT-WACHE';" in open(os.path.join(REPO, "automation/seo_beschreibung_heilen.mjs"), encoding="utf-8").read(), True)
+    gleich("wache SUCHTEXT-WACHE: Exit 1 mit ⚠️-Zeile → ⚠️ ohne doppelten Namen",
+           bewerte("SUCHTEXT-WACHE", "wache", 1, f"{WARN} SUCHTEXT-WACHE: 3 neue kaputte Beschreibungen (a «…Code W…») · 48 h: 6484 Produkte geprüft\n"),
+           (False, "3 neue kaputte Beschreibungen (a «…Code W…») · 48 h: 6484 Produkte geprüft"))
+    gleich("wache SUCHTEXT-WACHE: Exit 0 mit ok-Zeile → ✅ ohne doppelten Namen", bewerte("SUCHTEXT-WACHE", "wache", 0, "SUCHTEXT-WACHE: ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0\n"),
+           (True, "ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0"))
+    gleich("wache SUCHTEXT-WACHE: unklar (Exit 3) → ⚠️", bewerte("SUCHTEXT-WACHE", "wache", 3, f"{WARN} SUCHTEXT-WACHE: unklar (Netzfehler)\n"), (False, "unklar (Netzfehler)"))
     # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation()
     import ast
     q = open(os.path.abspath(__file__), encoding="utf-8").read()
@@ -714,6 +1504,7 @@ def selbsttest():
             and segm.index("TAEGLICH_MUTATION_EBENE") < segm.index("subprocess.Popen")), True)
     gleich("mutation() gibt den Kindern die Sperre mit und startet sie in eigener Prozessgruppe, die bei Zeitüberschreitung stirbt",
            ('TAEGLICH_MUTATION_EBENE="1"' in segm and "start_new_session=True" in segm and "os.killpg" in segm), True)
+    selbsttest_scheiben(gleich)   # 21.12.2026 TAGESLAUF IN SCHEIBEN (eigene Funktion, für die Mutationsprobe gesperrt wie selbsttest())
     if fehler:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(fehler))
         return 1
@@ -734,7 +1525,7 @@ MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss g
     ("UHREN-DATENBLATT bekommt keinen Schreibschalter", '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}', '"UHREN-DATENBLATT": {}}'),
     ("Schreibschalter der Uhren-Prüfung steht auf 0", '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}', '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "0"}}'),
     ("jede Prüfung bekommt die Werte ALLER Einträge", "env.update(UMGEBUNG.get(name, {}))", "env.update({k: v for d in UMGEBUNG.values() for k, v in d.items()})"),
-    ("Startweg ignoriert umgebung()", "env=umgebung(name, dict(os.environ)))", "env=dict(os.environ))"),
+    ("Startweg ignoriert umgebung()", "env=umgebung(name, dict(os.environ)), start_new_session=True)", "env=dict(os.environ), start_new_session=True)"),
     # ---- Härtung 07.12.2026 (Prüfbericht Mangel 1): die überlebenden Mutanten der Tagesprüfungen. Das vierte Feld nennt die Funktion, in der das Muster liegen MUSS (leer = Modulebene).
     ("Art des Eintrags UHREN-DATENBLATT «exit» (⚠️ TEMPO würde überhört)", '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "info", "--fortschritt"),', '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "exit", "--fortschritt"),'),
     ("Art des Eintrags UHREN-DATENBLATT «zeile» (⚠️ TEMPO würde überhört)", '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "info", "--fortschritt"),', '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "zeile", "--fortschritt"),'),
@@ -770,12 +1561,59 @@ MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss g
     ("SUCHTEXT-HEILEN-TEST bekommt nur die Standard-Zeitgrenze", '"SUCHTEXT-HEILEN-TEST": 600,', '"SUCHTEXT-HEILEN-TEST": 300,'),
     ("ACTIONS-ZEITPLAN hat die Art «exit» (bekannte rote lärmen)", '"automation/actions_zeitplan_wache.py", "--wache"], "bekannt", "--wache"),', '"automation/actions_zeitplan_wache.py", "--wache"], "exit", "--wache"),'),
     ("WARN verliert den Variationsselektor", 'WARN = "\\u26a0\\ufe0f"', 'WARN = "\\u26a0"'),
+    # ---- 21.12.2026 TAGESLAUF IN SCHEIBEN: jede Schutzbedingung der Scheibe, des Startwegs und des Prüfers für den Aufseher-Block einzeln
+    ("Startweg: keine eigene Prozessgruppe (killpg trifft nichts, Enkel überleben)", "env=umgebung(name, dict(os.environ)), start_new_session=True)", "env=umgebung(name, dict(os.environ)))", "_start"),
+    ("Startweg: Abbruch-Merkzeichen überhört (die Prüfung läuft bis zu ihrer Grenze weiter)", 'if _ABBRUCH["signal"] or time.monotonic() >= ende:', "if time.monotonic() >= ende:", "_start"),
+    ("Gruppe töten: nur das direkte Kind stirbt (Enkel bleiben als Waisen)", "os.killpg(p.pid, signal.SIGKILL)", "p.kill()", "_gruppe_toeten"),
+    ("Signal-Handler merkt nichts (TERM des Aufsehers ginge verloren)", '    _ABBRUCH["signal"] = signal.Signals(signum).name', "    pass", "_abbruch_merken"),
+    ("Klasse: Mutationsproben gelten als Wächter", '        return "mutation"\n', '        return "wache"\n', "klasse"),
+    ("Klasse: hermetische Tests gelten als Wächter", '        return "test"\n', '        return "wache"\n', "klasse"),
+    ("Zeitstempel aus der Zukunft gilt als frisch (verstellte Uhr)", "    if jetzt is not None and x > jetzt + 3600:\n        return None\n", "", "_wert"),
+    ("erwartet: Messung ignoriert (immer die volle Zeitgrenze)", "    wert = grenze if d is None else min(grenze, d * 1.5 + 10)\n", "    wert = grenze\n", "erwartet"),
+    ("erwartet: ein Abbruch ist keine Untergrenze", "        wert = max(wert, min(grenze, ab * 1.5 + 10))\n", "        pass\n", "erwartet"),
+    ("erwartet: auch ein ÄLTERER Abbruch zählt", "(zuletzt is None or ab_zeit > zuletzt)", "True", "erwartet"),
+    ("Bezug: ohne Lauf gilt «jetzt» statt «erstmals» (ein nie gelaufener Eintrag wird nie überfällig)",
+     "return zuletzt, (zuletzt if zuletzt is not None else (erst if erst is not None else jetzt))", "return zuletzt, (zuletzt if zuletzt is not None else jetzt)", "_bezug"),
+    ("faellig: alles ist immer fällig (ABSTAND_H ignoriert)", "        if zuletzt is not None and jetzt - zuletzt < ABSTAND_H * 3600:\n            continue\n", "", "faellig"),
+    ("faellig: Klassenrang ignoriert (Mutationsproben so früh wie Wächter)", "else RANG[klasse(name, cmd)]", "else 1", "faellig"),
+    ("faellig: Alterung ignoriert (wer lange nicht lief, wartet hinten)", "vorrang = 0 if jetzt - bezug >= VORRANG_H * 3600 else RANG[klasse(name, cmd)]", "vorrang = RANG[klasse(name, cmd)]", "faellig"),
+    ("faellig: Registerplatz statt «am längsten nicht gelaufen»", "liste.append(((vorrang, zuletzt or 0.0, platz), (name, cmd, art, modus)))", "liste.append(((vorrang, platz), (name, cmd, art, modus)))", "faellig"),
+    ("ueberfaellig: Grenze falsch herum", "        if not stunden > ALT_H:\n            continue\n", "        if stunden > ALT_H:\n            continue\n", "ueberfaellig"),
+    ("ueberfaellig_melden: nie gemeldet", "    return bool(neu) or zeit is None or jetzt - zeit >= ABSTAND_H * 3600\n", "    return False\n", "ueberfaellig_melden"),
+    ("ueberfaellig_melden: jede Stunde erneut gemeldet", "    return bool(neu) or zeit is None or jetzt - zeit >= ABSTAND_H * 3600\n", "    return True\n", "ueberfaellig_melden"),
+    ("ueberfaellig_melden: ein neuer Name wartet bis zu 20 h", "    return bool(neu) or zeit is None or jetzt - zeit >= ABSTAND_H * 3600\n", "    return zeit is None or jetzt - zeit >= ABSTAND_H * 3600\n", "ueberfaellig_melden"),
+    ("lade_stand: kaputter Zustand nicht beiseitegelegt (still überschrieben)", '                os.replace(pfad, pfad + ".kaputt")', "                pass", "lade_stand"),
+    ("Ausgabe: das Log wird nie ersetzt (die fertige Scheibe bleibt in «.neu»)", '            os.replace(self.log + ".neu", self.log)', "            pass"),
+    ("Sperre fehlt (zwei Scheiben gleichzeitig)", "        fcntl.flock(sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)", "        pass", "scheibe"),
+    ("Scheibe: Budget-Ende ignoriert", "            if vergangen >= budget:\n                break\n", "", "_scheibe_lauf"),
+    ("Scheibe: Erwartung ignoriert (startet, auch wenn es nicht mehr passt)", "vergangen + erwartet(name, st[name]) > budget", "False", "_scheibe_lauf"),
+    ("Scheibe: erste Prüfung nicht garantiert (ein langer Eintrag liefe nie)", "if (gelaufen or abgebrochen) and vergangen", "if True and vergangen", "_scheibe_lauf"),
+    ("Scheibe: Zeitgrenze endet nicht am Deckel", "zeit = min(grenze, max(1, int(deckel - vergangen)))", "zeit = grenze", "_scheibe_lauf"),
+    ("Scheibe: Abbruch am Deckel zählt als gelaufen", 'if rc is None and (_ABBRUCH["signal"] or zeit < grenze):', 'if rc is None and _ABBRUCH["signal"]:', "_scheibe_lauf"),
+    ("Scheibe: Signal-Abbruch zählt als gelaufen", 'if rc is None and (_ABBRUCH["signal"] or zeit < grenze):', "if rc is None and zeit < grenze:", "_scheibe_lauf"),
+    ("Scheibe: nach dem Signal startet die Schleife weiter", '            if _ABBRUCH["signal"]:\n                break\n', "", "_scheibe_lauf"),
+    ("Scheibe: Zustand erst am Ende gesichert (ein Neustart verlöre die ganze Scheibe)", "            schlecht += int(not ok)\n            sichern()\n", "            schlecht += int(not ok)\n", "_scheibe_lauf"),
+    ("Scheibe: unlesbarer Zustand ohne ⚠️-Zeile", '    if hinweis:\n        aus(f"{WARN} TÄGLICHE PRÜFUNGEN: {hinweis}")\n        schlecht += 1\n', "", "_scheibe_lauf"),
+    ("Scheibe: Überfällig-Zeile zählt nicht (Exit 0)", '        stand["ueberfaellig_gemeldet"] = {"zeit": jetzt, "namen": sorted(n for n, _, _ in ueber)}\n        schlecht += 1\n',
+     '        stand["ueberfaellig_gemeldet"] = {"zeit": jetzt, "namen": sorted(n for n, _, _ in ueber)}\n', "_scheibe_lauf"),
+    ("Scheibe: Meldevermerk nicht gespeichert (jede Stunde dieselbe Zeile)", '        stand["ueberfaellig_gemeldet"] = {"zeit": jetzt, "namen": sorted(n for n, _, _ in ueber)}\n', "", "_scheibe_lauf"),
+    ("Scheibe: Schlusszeile ohne ABGEBROCHEN-Kopf", '+ (f"ABGEBROCHEN ({grund} nach {jetzt - t0:.0f} s) · " if grund else "")', '+ ""', "_scheibe_lauf"),
+    ("Scheibe: offene Einträge fehlen in der Schlusszeile", """+ (f" · offen {'geblieben ' if grund else ''}{len(offen)}: {_namen(offen)}" if offen else " · nichts offen")""", '+ ""', "_scheibe_lauf"),
+    ("Scheibe: Exit 0 nach Abbruch", "    return 1 if (schlecht or grund) else 0\n", "    return 1 if schlecht else 0\n", "_scheibe_lauf"),
+    ("Standard-Scheibe sprengt den bisherigen Aufruf (timeout 900)", "BUDGET = 780 ", "BUDGET = 900 "),
+    ("Block-Prüfer: Hintergrund nicht geprüft", r'    if not re.search(r"&\s*\)\s*$", z):', "    if False:", "block_maengel"),
+    ("Block-Prüfer: --log nicht geprüft", r'    if not re.search(r"--log\s+\"\$0\"", z):', "    if False:", "block_maengel"),
+    ("Block-Prüfer: Deskriptoren 8/9 nicht geprüft", r'    if not re.search(r"exec\s+8>&-\s+9>&-", z):', "    if False:", "block_maengel"),
+    ("Block-Prüfer: Zeitgrenze gegen Budget nicht geprüft", "        if int(t.group(1)) < int(b.group(1)) + RESERVE + 60:", "        if False:", "block_maengel"),
+    ("Block-Prüfer: Deckel gegen die grösste Zeitgrenze nicht geprüft", "        if int(b.group(1)) + RESERVE < max([ZEIT] + list(ZEIT_JE.values())):", "        if False:", "block_maengel"),
+    ("Block-Prüfer: Meldemarke nicht geprüft", """    if 'touch -r "$TP" "$TPG"' not in code:""", "    if False:", "block_maengel"),
+    ("Block-Prüfer: Wächter des Wächters nicht geprüft", '    if "keine fertige Scheibe" not in code:', "    if False:", "block_maengel"),
 ]
 
 
 def _bereiche(quelle):
     """Für die Mutationsprobe: (gesperrt, funktionen) — beides Zeichenbereiche [von, bis) im Quelltext.
-    gesperrt: selbsttest(), mutation() und MUTATIONEN. Dort stehen die erwarteten Texte und die Muster selbst; ein Treffer dort wäre «ich habe den Test selbst kaputt gemacht», kein Mutant.
+    gesperrt: selbsttest(), selbsttest_*() (21.12.2026: selbsttest_scheiben), mutation() und MUTATIONEN. Dort stehen die erwarteten Texte und die Muster selbst; ein Treffer dort wäre «ich habe den Test selbst kaputt gemacht», kein Mutant.
     funktionen: alle Funktionen der obersten Ebene (Name → Bereich), damit jeder Mutant Zeile und Funktion nennt und ein Ziel-Feld prüfbar ist."""
     import ast
     anfang, summe = [], 0
@@ -788,7 +1626,7 @@ def _bereiche(quelle):
         von, bis = anfang[k.lineno - 1], anfang[k.end_lineno]
         if isinstance(k, ast.FunctionDef):
             funktionen[k.name] = (von, bis)
-            if k.name in ("selbsttest", "mutation"):
+            if k.name in ("selbsttest", "mutation") or k.name.startswith("selbsttest_"):
                 gesperrt.append((von, bis))
         elif isinstance(k, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "MUTATIONEN" for t in k.targets):
             gesperrt.append((von, bis))
@@ -812,7 +1650,7 @@ def mutation():
         return 1
     import tempfile
     gesperrt, funktionen = _bereiche(basis)
-    erkannt, ueber = 0, []
+    erkannt, ueber, auftraege = 0, [], []
 
     def selbsttest_von(pfad, env):
         # eigene Prozessgruppe: bei Zeitüberschreitung stirbt die ganze Gruppe, nicht nur das direkte Kind
@@ -856,14 +1694,20 @@ def mutation():
             except SyntaxError as e:
                 ueber.append(f"{name}: Mutant ist kein gültiger Python-Code ({e.msg})")
                 continue
-            kopie = os.path.join(td, "taegliche_pruefungen_mut.py")
+            ordner = os.path.join(td, "m%03d" % len(auftraege))   # 21.12.2026: jeder Mutant in eigenem Ordner, 4 parallel (Selbsttest ≈ 4 s seit den Scheiben)
+            os.makedirs(ordner)
+            kopie = os.path.join(ordner, "taegliche_pruefungen_mut.py")
             open(kopie, "w", encoding="utf-8").write(mutiert)
-            if selbsttest_von(kopie, env) != 0:
-                erkannt += 1
-                print(f"  ✓ erkannt: {name}  [{ort}]")
-            else:
-                ueber.append(f"{name} (Selbsttest blieb grün) [{ort}]")
-                print(f"  ✗ ÜBERLEBT: {name}  [{ort}]")
+            auftraege.append((name, ort, kopie))
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            for (name, ort, _k), rc in zip(auftraege, pool.map(lambda a: selbsttest_von(a[2], env), auftraege)):
+                if rc != 0:
+                    erkannt += 1
+                    print(f"  ✓ erkannt: {name}  [{ort}]")
+                else:
+                    ueber.append(f"{name} (Selbsttest blieb grün) [{ort}]")
+                    print(f"  ✗ ÜBERLEBT: {name}  [{ort}]")
     print(f"\nMUTATIONSPROBE: {erkannt} von {len(MUTATIONEN)} erkannt · unveränderte Kopie an anderem Pfad grün")
     if ueber:
         print("ÜBERLEBT:\n  " + "\n  ".join(ueber))
@@ -876,7 +1720,11 @@ if __name__ == "__main__":
         sys.exit(selbsttest())
     if a == ["--mutation"]:
         sys.exit(mutation())
-    if a:
-        print("Unbekanntes Argument — nichts gestartet.", file=sys.stderr)
-        sys.exit(2)
-    sys.exit(lauf())
+    if a == ["--alle"]:
+        sys.exit(lauf())
+    if a == ["--stand"]:
+        sys.exit(stand_zeigen())
+    if not a or (len(a) == 2 and a[0] == "--log" and a[1]):
+        sys.exit(scheibe(log=a[1] if a else None))
+    print("Unbekanntes Argument — nichts gestartet.", file=sys.stderr)
+    sys.exit(2)

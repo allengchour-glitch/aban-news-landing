@@ -13,6 +13,9 @@ Ein-/Ausblenden, loudnorm zweistufig −14 LUFS / −1.5 dBTP, 48 kHz Stereo, AA
 import json, os, subprocess, sys
 import av
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from musik_reicht import start_der_reicht, MusikZuKurz  # noqa: E402  (21.12.2026: hörbares Ende statt Dateilänge)
+
 MUSIK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "music")
 
 
@@ -29,9 +32,13 @@ def main(src, stueck, out):
         ein = json.load(open(os.path.join(MUSIK, "_einstiege.json"))).get(stueck, {}).get("einstiege", [0])
     except Exception:
         ein = [0]
-    start = next((e for e in ein if e + d <= lang - 0.5), 0.0)
-    if start + d > lang:
-        sys.exit(f"⛔ {stueck} ({lang:.1f} s) zu kurz für {d:.1f} s Reel")
+    # 21.12.2026 (Mixkit «Serene View» endet 17 s vor dem Dateiende, Suno «Licht auf Gold» dauert 16,4 s): gemessen wird das HÖRBARE Ende,
+    # nicht die Dateilänge — sonst gäbe ein Einstieg im stillen Schwanz einen stillen Schluss. Regel wie überall (reel/musik_reicht.py):
+    # erster Einstieg, ab dem es reicht, sonst Start 0, sonst Abbruch.
+    try:
+        start = start_der_reicht(pfad, (ein or [0.0])[0], d, einstiege=ein)[0]
+    except MusikZuKurz as e:
+        sys.exit(f"⛔ {e} (Datei {lang:.1f} s)")
     af = f"aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.04,afade=t=out:st={max(0, d - 1.2):.2f}:d=1.2"
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-ss", f"{start}", "-t", f"{d}", "-i", pfad, "-af",
                         af + ",loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr

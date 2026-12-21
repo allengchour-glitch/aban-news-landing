@@ -6,7 +6,8 @@ ANLASS: Betreiber 21.12.2026 «alle conector nutzen automatisierung, metricool u
 MCP-Konnektoren aufrufen, das kann nur eine Sitzung (Routinen). Was ein Konnektor für den Shop tut, stand verstreut in Journal und
 Routine-Prompts; der am 19.10. geplante Konnektor-Stand (KO-1) wurde nie gebaut. Dieses Werkzeug führt EIN Inventar (data/konnektoren.json)
 und druckt daraus EINE Ampelzeile. Es ruft selbst nichts auf (kein Netz) und schreibt nur im Modus --abgleich --schreiben, dort nur Datumsfelder.
-Wer startet DICH? automation/engine_keepalive.sh (--zeile, bei den Ampelzeilen) und tools/taegliche_pruefungen.py (--pruefen, --selbsttest, --mutation).
+Wer startet DICH? automation/engine_keepalive.sh (--zeile, bei den Ampelzeilen, jede Stunde; seit 21.12. abends mit der Ankerprüfung) und
+tools/taegliche_pruefungen.py (--pruefen, --selbsttest, --mutation; der Tageslauf bricht derzeit am 900-s-Deckel ab, bevor er dort ankommt).
 Ablauf für die Sitzung, die Tabelle in Worten und die schnellen Gewinne: dropship/KONNEKTOREN-AUTOMATIK-2112.md.
 
 INVENTAR data/konnektoren.json, je verbundenem Konnektor genau diese Felder:
@@ -25,10 +26,14 @@ oben mit in_automatik gesperrt: Werkzeuge, die es nicht mehr gibt, auf die aber 
 
   python3 tools/konnektoren_inventar.py --zeile
       KONNEKTOREN: n verbunden · a in der Automatik · h nur von Hand · u ungenutzt (Namen) · g gesperrt/leer · Stand JJJJ-MM-TT
-      ⚠️ KONNEKTOREN: …   wenn (1) eine Routine laut «wo» auf einen gesperrten oder abgeschalteten Konnektor baut oder (2) der älteste stand_datum
-                          mehr als 14 Tage zurückliegt. «Stand» ist immer der ÄLTESTE stand_datum der verbundenen Konnektoren.
-      Zusatz «Kontingent wieder da, neu messen: …», sobald ein reset_datum erreicht ist und der Eintrag seither nicht neu gemessen wurde.
-      KONNEKTOREN: unklar (…)   bei fehlender, kaputter oder widersprüchlicher Datei, nie eine stille Entwarnung.
+      ⚠️ KONNEKTOREN: …   wenn (1) eine Routine laut «wo» auf einen gesperrten oder abgeschalteten Konnektor baut, (2) die Ankerprüfung (dieselbe wie
+                          --pruefen, liest dieselben zwei Dateien) einen Befund hat — die Zeile nennt die ersten zwei, --pruefen alle — oder (3) der
+                          älteste stand_datum mehr als 14 Tage zurückliegt. «Stand» ist immer der ÄLTESTE stand_datum der verbundenen Konnektoren.
+      Zusatz «Kontingent wieder da, neu messen: …» ab dem Tag NACH dem reset_datum (die Resets kommen im Lauf des Tages, gemessen vidIQ 07:24 und
+      Firecrawl 16:51 UTC), solange stand_datum nicht nach dem reset_datum liegt: ein stand_datum AM Reset-Tag zählt nicht als Nachmessung (sie kann
+      vor dem Reset gelegen haben). Wer nach dem Reset nachmisst, setzt stand_datum und das NÄCHSTE reset_datum (oder lässt es weg).
+      KONNEKTOREN: unklar (…)   bei fehlender, kaputter oder widersprüchlicher Datei (auch: Sicherung fehlt, obwohl ein Anker eine Routine nennt),
+                                nie eine stille Entwarnung.
       Exit immer 0, sobald die Zeile gedruckt ist (sonst hängt der Keepalive seine Ersatzzeile an).
   python3 tools/konnektoren_inventar.py --pruefen
       Jeder Anker «wo» zeigt auf eine vorhandene Datei im Repo oder auf eine in dropship/ERINNERUNGEN-SICHERUNG.tsv geführte Routine. Geführt ist
@@ -36,6 +41,7 @@ oben mit in_automatik gesperrt: Werkzeuge, die es nicht mehr gibt, auf die aber 
       «# Termin<TAB>trig_…<TAB>Name» (so stehen dort die Routinen frischer Sitzungen und manche Nachträge). Eine ID, hinter der in irgendeiner Zeile
       «GELÖSCHT» steht, gilt NICHT als geführt. Ein Einmal-Termin, der mehr als 3 Tage zurückliegt, gilt als gerissene Kette bzw. erledigt.
       «ja» ohne Anker ist ein Befund. Exit 0 ok · 1 Befund (EINE ⚠️-Zeile, die Einzelheiten eingerückt darunter) · 2 unklar.
+      Dieselbe Prüfung läuft in --zeile mit (Prüfer 21.12.2026: im Tageslauf stand KONNEKTOREN-WO an Stelle 120 von 140 und lief nie).
   python3 tools/konnektoren_inventar.py --abgleich LISTE.json [--schreiben]
       LISTE.json = die Antwort von ListConnectors, so wie sie kommt. Meldet: verbunden, aber nicht im Inventar · im Inventar, aber getrennt oder
       verschwunden. Ohne Befund setzt --schreiben stand_datum = heute bei allen UNGENUTZTEN (für sie ist «weiter verbunden» die ganze Messung) und
@@ -199,8 +205,8 @@ def bauen_auf_gesperrt(inv):
     return aus
 
 
-def zeile_aus(inv, heute):
-    """Rein: die Ampelzeile aus dem geprüften Inventar und dem Tag."""
+def zeile_aus(inv, heute, anker=None):
+    """Rein: die Ampelzeile aus dem geprüften Inventar, dem Tag und den Befunden der Ankerprüfung (Liste aus pruefe_wo; None = nicht geprüft)."""
     k = inv["konnektoren"]
     je = {s: [e for e in k if e["in_automatik"] == s] for s in STUFEN}
     staende = [(tag(e["stand_datum"]), anzeige(e)) for e in k]
@@ -218,12 +224,17 @@ def zeile_aus(inv, heute):
         teile = "; ".join("%s (%s): %s" % (a, wort, ", ".join("«%s»" % x for x in r)) for a, wort, r in bau)
         ablauf = " (Ablauf: %s)" % inv["bericht"] if inv.get("bericht") else ""
         warn.append("%d Routine%s auf gesperrte Konnektoren — %s — Prompt umstellen, dann Inventar nachziehen%s" % (n, " baut" if n == 1 else "n bauen", teile, ablauf))
+    if anker:
+        n = len(anker)
+        rest = " … (+%d)" % (n - 2) if n > 2 else ""
+        warn.append("%d Anker-Befund%s — %s%s — Einzelheiten: tools/konnektoren_inventar.py --pruefen" % (n, "" if n == 1 else "e", "; ".join(anker[:2]), rest))
     if (heute - stand).days > ALT_TAGE:
         alt = [a for t, a in staende if (heute - t).days > ALT_TAGE]
         warn.append("Stand %s ist %d Tage alt (Grenze %d) bei %s — neu messen: ListConnectors und Guthaben lesen, dann tools/konnektoren_inventar.py --abgleich" % (
             stand.isoformat(), (heute - stand).days, ALT_TAGE, _kurzliste(alt)))
+    # Prüfer 21.12.2026: erst ab dem Tag NACH dem Reset-Tag (der Reset kommt im Lauf des Tages), und ein stand_datum AM Reset-Tag ist keine Nachmessung
     wieder = ["%s (Reset %s)" % (anzeige(e), e["reset_datum"]) for e in k
-              if "reset_datum" in e and tag(e["stand_datum"]) < tag(e["reset_datum"]) and tag(e["reset_datum"]) <= heute]
+              if "reset_datum" in e and tag(e["stand_datum"]) <= tag(e["reset_datum"]) < heute]
     zusatz = " · Kontingent wieder da, neu messen: " + ", ".join(wieder) if wieder else ""
     if warn:
         return "%s %s: %s · %s%s" % (WARN, NAME, " · ".join(warn), kern, zusatz)
@@ -231,9 +242,12 @@ def zeile_aus(inv, heute):
 
 
 def zeile(repo=None, heute_text=None):
-    """Die eine Zeile. Jede Störung wird zu «unklar (…)», nie zu einer Entwarnung."""
+    """Die eine Zeile, mit der Ankerprüfung (dieselben zwei Dateien wie --pruefen, kein Netz). Jede Störung wird zu «unklar (…)», nie zu einer Entwarnung."""
+    repo = repo or REPO
     try:
-        return zeile_aus(lade(repo or REPO), heute_von(heute_text))
+        inv = lade(repo)
+        heute = heute_von(heute_text)
+        return zeile_aus(inv, heute, pruefe_wo(inv, repo, heute)[0])
     except Unklar as e:
         return "%s: unklar (%s)" % (NAME, e)
 
@@ -510,7 +524,11 @@ def _tsv():
             + "# 2027-01-02T09:13:00Z\t%s\tSilvester-Reihe Startseite ausbauen (ZURUECK=1)\n" % _id("P")
             + "# 09.12. 09:45 UTC: %s (Gratis-Plan) abgearbeitet — nur Fliesstext, kein Eintrag\n" % _id("Q")
             + "%s\tcron\t0 9 * * *\tKundenmail-Nachfass alt (Löschvermerk ohne Umlaut)\tnotiz-t9\n" % _id("R")
-            + "# Nachtrag: %s GELOESCHT (Schreibweise ohne Umlaut)\n" % _id("R"))
+            + "# Nachtrag: %s GELOESCHT (Schreibweise ohne Umlaut)\n" % _id("R")
+            # die drei Routinen der Köder-Fälle (Routine auf gesperrtem Konnektor): geführt, damit die Ankerprüfung in --zeile dort nichts meldet
+            + "%s\tcron\tCRON_TZ=Europe/Zurich 47 8 4 * *\tBuchhaltung: Monatslauf (4. des Monats)\tnotiz-t10\n" % _id("K")
+            + "# %s | CRON_TZ=Europe/Zurich 37 5 * * * | Auswahl-Lauf täglich prüfen | frische Sitzung\n" % _id("L")
+            + "# %s | CRON_TZ=Europe/Zurich 43 3 * * 1 | Krypto-Wochenroutine | frische Sitzung\n" % _id("M"))
 
 
 def _liste(inv, **anders):
@@ -598,10 +616,11 @@ def selbsttest():
         inv = _gut()
         inv["konnektoren"][4]["stand_datum"] = "2026-12-10"
         inv["konnektoren"][0]["stand_datum"] = "2026-12-15"
+        inv["konnektoren"][2]["wo"] = ["dropship/ordner"]     # ohne die Kette «Werbe-Wache täglich»: die Ankerprüfung meldet sie ab dem 25.12. als gerissen
         pruefe("Stand = der ÄLTESTE stand_datum (11 Tage: keine Warnung)", zeile_von(inv), "KONNEKTOREN: " + KERN_GUT.replace("Stand 2026-12-21", "Stand 2026-12-10"))
-        pruefe("genau 14 Tage alt: noch keine Warnung (die Grenze gehört zu «frisch»); am 24.12. kommt nur der Reset-Zusatz", zeile_von(inv, "2026-12-24"),
-               "KONNEKTOREN: " + KERN_GUT.replace("Stand 2026-12-21", "Stand 2026-12-10") + " · Kontingent wieder da, neu messen: vidIQ (Reset 2026-12-24)")
-        pruefe("15 Tage alt: ⚠️ mit Stand, Alter, Namen der alten Einträge und dem Weg", zeile_von(inv, "2026-12-25"),
+        pruefe("genau 14 Tage alt: noch keine Warnung (die Grenze gehört zu «frisch»); am Reset-Tag 24.12. noch kein Reset-Zusatz", zeile_von(inv, "2026-12-24"),
+               "KONNEKTOREN: " + KERN_GUT.replace("Stand 2026-12-21", "Stand 2026-12-10"))
+        pruefe("15 Tage alt: ⚠️ mit Stand, Alter, Namen der alten Einträge und dem Weg; am Tag nach dem Reset der Zusatz", zeile_von(inv, "2026-12-25"),
                WARN + " KONNEKTOREN: Stand 2026-12-10 ist 15 Tage alt (Grenze 14) bei Canva — neu messen: ListConnectors und Guthaben lesen, dann tools/konnektoren_inventar.py --abgleich · "
                + KERN_GUT.replace("Stand 2026-12-21", "Stand 2026-12-10") + " · Kontingent wieder da, neu messen: vidIQ (Reset 2026-12-24)")
         alle_alt = _gut()
@@ -643,12 +662,49 @@ def selbsttest():
         z = zeile_von(inv)
         pruefe("beide Warnungen zusammen: erst die Routine, dann das Alter", (z.startswith(WARN + " KONNEKTOREN: 1 Routine baut"), " · Stand 2026-12-01 ist 20 Tage alt (Grenze 14) bei Canva — " in z, z.count(WARN)), (True, True, 1))
 
-        # ---- die Zeile: Kontingent wieder da
+        # ---- die Zeile: Kontingent wieder da (Prüfer 21.12.: der Reset kommt im Lauf des Tages — vidIQ 07:24, Firecrawl 16:51 UTC —, darum erst ab dem Tag
+        #      danach; ein stand_datum AM Reset-Tag kann vor dem Reset gemessen sein und löscht den Zusatz nicht)
+        zusatz = " · Kontingent wieder da, neu messen: vidIQ (Reset 2026-12-24)"
         pruefe("am Tag vor dem Reset: kein Zusatz", zeile_von(_gut(), "2026-12-23"), "KONNEKTOREN: " + KERN_GUT)
-        pruefe("am Reset-Tag: Zusatz mit Name und Datum", zeile_von(_gut(), "2026-12-24"), "KONNEKTOREN: " + KERN_GUT + " · Kontingent wieder da, neu messen: vidIQ (Reset 2026-12-24)")
+        pruefe("am Reset-Tag selbst: noch kein Zusatz (der Reset kommt erst im Lauf des Tages)", zeile_von(_gut(), "2026-12-24"), "KONNEKTOREN: " + KERN_GUT)
         inv = _gut()
+        inv["konnektoren"][2]["wo"] = ["dropship/ordner"]     # ohne Kette (s. o.)
+        pruefe("am Tag nach dem Reset: Zusatz mit Name und Datum", zeile_von(inv, "2026-12-25"), "KONNEKTOREN: " + KERN_GUT + zusatz)
         inv["konnektoren"][3]["stand_datum"] = "2026-12-24"
-        pruefe("nach dem Nachmessen (stand_datum = Reset-Tag): Zusatz weg", zeile_von(inv, "2026-12-26"), "KONNEKTOREN: " + KERN_GUT)
+        pruefe("stand_datum = Reset-Tag (vor oder nach dem Reset gemessen?): der Zusatz bleibt", zeile_von(inv, "2026-12-26"), "KONNEKTOREN: " + KERN_GUT + zusatz)
+        inv["konnektoren"][3]["stand_datum"] = "2026-12-25"
+        pruefe("nachgemessen am Tag nach dem Reset (stand_datum 25.12.): Zusatz weg", zeile_von(inv, "2026-12-26"), "KONNEKTOREN: " + KERN_GUT)
+        inv["konnektoren"][3].update(stand_datum="2026-12-24", reset_datum="2027-01-24")
+        pruefe("nachgemessen am Reset-Tag und das NÄCHSTE reset_datum gesetzt: Zusatz weg", zeile_von(inv, "2026-12-26"), "KONNEKTOREN: " + KERN_GUT)
+
+        # ---- die Zeile: Ankerprüfung jede Stunde (Prüfer 21.12.: KONNEKTOREN-WO stand im Tageslauf an Stelle 120 von 140 und lief am 900-s-Deckel nie)
+        weg = " — Einzelheiten: tools/konnektoren_inventar.py --pruefen · "
+        inv = _gut()
+        inv["konnektoren"][0]["wo"].append("automation/gibt_es_nicht.py")
+        pruefe("Anker zeigt auf eine fehlende Datei → ⚠️ in der Zeile, mit Befund und Weg zu den Einzelheiten", zeile_von(inv),
+               WARN + " KONNEKTOREN: 1 Anker-Befund — Shopify: Datei fehlt: automation/gibt_es_nicht.py" + weg + KERN_GUT)
+        pruefe("Kette «Werbe-Wache täglich» 4 Tage ohne neuen Termin → ⚠️ in der Zeile, ohne dass jemand --pruefen startet", zeile_von(_gut(), "2026-12-25"),
+               WARN + " KONNEKTOREN: 1 Anker-Befund — HYPD: Routine «Werbe-Wache täglich» zuletzt am 2026-12-21 geführt (Einmal-Termin, mehr als 3 Tage her):"
+               " Kette gerissen oder Termin erledigt, Eintrag nachziehen" + weg + KERN_GUT + zusatz)
+        inv = _gut()
+        inv["konnektoren"][0]["wo"] += ["automation/x1.py", "automation/x2.py", "automation/x3.py"]
+        pruefe("drei Anker-Befunde: die ersten zwei, der Rest als Zahl", zeile_von(inv),
+               WARN + " KONNEKTOREN: 3 Anker-Befunde — Shopify: Datei fehlt: automation/x1.py; Shopify: Datei fehlt: automation/x2.py … (+1)" + weg + KERN_GUT)
+        inv = _gut()
+        inv["konnektoren"][6]["wo"] = ["Routine: Buchhaltung: Monatslauf [%s]" % _id("K")]
+        inv["konnektoren"][4]["stand_datum"] = "2026-12-01"
+        inv["konnektoren"][0]["wo"].append("automation/gibt_es_nicht.py")
+        z = zeile_von(inv)
+        stellen = [z.find(t) for t in ("1 Routine baut", "1 Anker-Befund", "ist 20 Tage alt")]
+        pruefe("alle drei Warnungen: Routine, Anker, Alter — in dieser Reihenfolge, ein einziges ⚠️, Zahlen stimmen",
+               (min(stellen) >= 0 and stellen == sorted(stellen), z.count(WARN), z.startswith(WARN), _summen(z)), (True, 1, True, True))
+        os.unlink(ps)
+        pruefe("Sicherung fehlt, ein Anker nennt eine Routine → «unklar» mit Grund, nie eine Entwarnung", zeile_von(_gut()).startswith("KONNEKTOREN: unklar (Sicherung %s fehlt" % SICHERUNG), True)
+        inv = _gut()
+        for e in inv["konnektoren"]:
+            e["wo"] = [w for w in e["wo"] if not w.startswith("Routine")]
+        pruefe("Gegenprobe: Sicherung fehlt, aber kein Anker nennt eine Routine → normale Zeile", zeile_von(inv), "KONNEKTOREN: " + KERN_GUT)
+        schreib(ps, _tsv())
 
         # ---- «unklar»: nie eine Entwarnung; die Meldung nennt den Grund (sonst fiele ein Folgefehler mit anderem Grund nicht auf)
         def unklar(name, inhalt, heute="2026-12-21", teil=None):
@@ -773,8 +829,8 @@ def selbsttest():
                ["Canva: «Routine: Selbstlernen Werbestil [trig_kurz]» trägt keine gültige ID (trig_ + 24 Zeichen)"])
         pruefe("«routine» klein geschrieben ist keine Routine-Angabe und kein Pfad", wo(anker("routine: Selbstlernen Werbestil"))[0],
                ["Canva: «routine: Selbstlernen Werbestil» ist weder Pfad noch gültige Routine-Angabe (Form: Routine: Name [trig_ + 24 Zeichen])"])
-        pruefe("Anker eines abgeschalteten Werkzeugs werden mitgeprüft", wo(lambda i: i.update(abgeschaltet=[_e("GitHub-MCP", "gesperrt", ["Routine: Auswahl-Lauf täglich prüfen [%s]" % _id("L"), "dropship/FEHLT.md"])]))[0],
-               ["GitHub-MCP: Routine «Auswahl-Lauf täglich prüfen» [%s] ist in %s nicht geführt" % (_id("L"), SICHERUNG), "GitHub-MCP: Datei fehlt: dropship/FEHLT.md"])
+        pruefe("Anker eines abgeschalteten Werkzeugs werden mitgeprüft", wo(lambda i: i.update(abgeschaltet=[_e("GitHub-MCP", "gesperrt", ["Routine: Auswahl-Lauf täglich prüfen [%s]" % _id("S"), "dropship/FEHLT.md"])]))[0],
+               ["GitHub-MCP: Routine «Auswahl-Lauf täglich prüfen» [%s] ist in %s nicht geführt" % (_id("S"), SICHERUNG), "GitHub-MCP: Datei fehlt: dropship/FEHLT.md"])
         pruefe("Sicherung fehlt und eine Routine ist genannt → unklar", str(wo(tsv=None)).startswith("unklar: Sicherung %s fehlt" % SICHERUNG), True)
         pruefe("Sicherung fehlt, aber kein Routine-Anker → kein Befund", wo(lambda i: [e.update(wo=[w for w in e["wo"] if not w.startswith("Routine")]) for e in i["konnektoren"]], tsv=None), ([], 4, 0))
         pruefe("Sicherung ohne eine einzige Routine → jede genannte fehlt", len(wo(tsv="# leer\n")[0]), 3)
@@ -808,8 +864,15 @@ def selbsttest():
 
         # ---- die Zeile als Prozess: Exit immer 0, Tag aus Parameter/Umgebung/UTC
         pruefe("Prozess --zeile: gutes Inventar, Exit 0", lauf("--zeile", "--heute", "2026-12-21"), (0, "KONNEKTOREN: " + KERN_GUT + "\n"))
-        pruefe("Prozess --zeile: der Tag aus der Umgebung KONNEKTOREN_HEUTE", lauf("--zeile", heute_env="2026-12-24"), (0, "KONNEKTOREN: " + KERN_GUT + " · Kontingent wieder da, neu messen: vidIQ (Reset 2026-12-24)\n"))
-        pruefe("Prozess --zeile: der Parameter gewinnt gegen die Umgebung", lauf("--heute", "2026-12-21", "--zeile", heute_env="2026-12-24"), (0, "KONNEKTOREN: " + KERN_GUT + "\n"))
+        # Tag aus der Umgebung: 400 Tage nach dem echten heute — das Alter in der Zeile zeigt, welcher Tag galt, an JEDEM Kalendertag
+        # (vorher mit festem 24.12.: vom 25.12. bis 04.01. sah ein Werkzeug, das die Umgebung überhört, gleich aus — die Mutante überlebte dort)
+        fern = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=400)
+        setze({"konnektoren": [_e("Shopify", "ja", ["automation/a.sh"])]})
+        pruefe("Prozess --zeile: der Tag aus der Umgebung KONNEKTOREN_HEUTE gilt (das Alter in der Zeile beweist es)", lauf("--zeile", heute_env=fern.isoformat()),
+               (0, WARN + " KONNEKTOREN: Stand 2026-12-21 ist %d Tage alt (Grenze 14) bei Shopify — neu messen: ListConnectors und Guthaben lesen, dann tools/konnektoren_inventar.py --abgleich"
+                " · 1 verbunden · 1 in der Automatik · 0 nur von Hand · 0 ungenutzt · 0 gesperrt/leer · Stand 2026-12-21\n" % (fern - dt.date(2026, 12, 21)).days))
+        setze(_gut())
+        pruefe("Prozess --zeile: der Parameter gewinnt gegen die Umgebung", lauf("--heute", "2026-12-21", "--zeile", heute_env=fern.isoformat()), (0, "KONNEKTOREN: " + KERN_GUT + "\n"))
         inv = _gut()
         inv["konnektoren"][6]["wo"] = ["Routine: Buchhaltung: Monatslauf [%s]" % _id("K")]
         setze(inv)
@@ -821,7 +884,8 @@ def selbsttest():
         for _versuch in range(2):
             jetzt = dt.datetime.now(dt.timezone.utc)
             h = jetzt.date()
-            inv = {"konnektoren": [_e("Shopify", "ja", ["automation/a.sh"], stand=h.isoformat()), _e("vidIQ", "hand", stand=h.isoformat(), reset_datum=(h + dt.timedelta(days=1)).isoformat())]}
+            # Reset-Tag = heute: der Zusatz kommt erst am Tag danach (Prüfer 21.12.) — eine Ortszeit 12 h voraus («morgen») brächte ihn, UTC nicht
+            inv = {"konnektoren": [_e("Shopify", "ja", ["automation/a.sh"], stand=h.isoformat()), _e("vidIQ", "hand", stand=h.isoformat(), reset_datum=h.isoformat())]}
             setze(inv)
             ortszeit = "LXT12" if jetzt.hour < 12 else "LXT-12"      # POSIX-TZ: 12 h hinter bzw. vor UTC → die Ortszeit zeigt gestern bzw. morgen
             ergebnis = lauf("--zeile", tz=ortszeit)
@@ -860,8 +924,8 @@ def selbsttest():
                            "Opus Growth": "2026-12-21", "Higgsfield": "2026-12-21"}, "2026-12-28", True))
         pruefe("Abgleich --schreiben: die Ausgabe nennt Tag und Zahl", out.split(" · von Hand")[0], "KONNEKTOREN-ABGLEICH: ok — 8 von 8 Konnektoren weiter verbunden, kein neuer · stand_datum 2026-12-28 gesetzt bei 2 ungenutzten")
         text1 = open(pi, encoding="utf-8").read()
-        pruefe("geschriebene Datei: feste Form, kein «@» (die Liste trug Mailadressen), keine Nachbardatei übrig",
-               (text1 == json.dumps(nach, ensure_ascii=False, indent=2) + "\n", "@" in text1, os.path.exists(pi + ".neu"), m.zeile(repo, "2026-12-28").startswith("KONNEKTOREN: 8 verbunden")), (True, False, False, True))
+        pruefe("geschriebene Datei: feste Form, kein «@» (die Liste trug Mailadressen), keine Nachbardatei übrig, die Zeile liest sie (Zahlen stimmen, kein «unklar»)",
+               (text1 == json.dumps(nach, ensure_ascii=False, indent=2) + "\n", "@" in text1, os.path.exists(pi + ".neu"), _summen(m.zeile(repo, "2026-12-28"))), (True, False, False, True))
         schreib(liste, json.dumps(_liste(_gut())))
         lauf("--abgleich", liste, "--schreiben", "--heute", "2026-12-28")
         pruefe("zweiter Lauf am selben Tag: Datei Byte für Byte gleich", open(pi, encoding="utf-8").read(), text1)
@@ -926,8 +990,10 @@ def selbsttest():
         keep = os.path.join(BAUM, "automation", "engine_keepalive.sh")
         if os.path.exists(keep):
             aufrufe = [z for z in open(keep, encoding="utf-8").read().splitlines() if "konnektoren_inventar.py" in z and not z.lstrip().startswith("#")]
-            pruefe("Verdrahtung: der Keepalive ruft die Zeile genau einmal auf, mit Zeitgrenze und Ersatzzeile",
-                   (len(aufrufe), [("timeout " in z, '--zeile' in z, '|| echo "KONNEKTOREN: unklar' in z) for z in aufrufe]), (1, [(True, True, True)]))
+            pruefe("Verdrahtung: der Keepalive ruft die Zeile genau einmal auf, mit Zeitgrenze und Ersatzzeile, ohne «[ -f … ] &&» davor "
+                   "(sonst fiele die Zeile bei fehlendem Werkzeug still weg; Prüfer 21.12.)",
+                   (len(aufrufe), [("timeout " in z, '--zeile' in z, '|| echo "KONNEKTOREN: unklar' in z, not z.lstrip().startswith("[")) for z in aufrufe]),
+                   (1, [(True, True, True, True)]))
         tag_pr = os.path.join(BAUM, "tools", "taegliche_pruefungen.py")
         if os.path.exists(tag_pr):
             q = open(tag_pr, encoding="utf-8").read()
@@ -984,8 +1050,16 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im Progr
     ("Altersgrenze schon am 14. Tag", 'if (heute - stand).days > ALT_TAGE:', 'if (heute - stand).days >= ALT_TAGE:'),
     ("Altersgrenze einen Tag zu spät", 'if (heute - stand).days > ALT_TAGE:', 'if (heute - stand).days > ALT_TAGE + 1:'),
     ("Grenze 15 statt 14 Tage", 'ALT_TAGE = 14 ', 'ALT_TAGE = 15 '),
-    ("Reset-Zusatz fehlt am Reset-Tag", 'tag(e["reset_datum"]) <= heute]', 'tag(e["reset_datum"]) < heute]'),
-    ("Reset-Zusatz trotz Nachmessung", 'tag(e["stand_datum"]) < tag(e["reset_datum"]) and', 'tag(e["stand_datum"]) <= tag(e["reset_datum"]) and'),
+    # Kontingent wieder da (Prüfer 21.12.: erst am Tag nach dem Reset-Tag; stand_datum am Reset-Tag ist keine Nachmessung)
+    ("Reset-Zusatz schon am Reset-Tag", 'tag(e["reset_datum"]) < heute]', 'tag(e["reset_datum"]) <= heute]'),
+    ("Reset-Zusatz erst zwei Tage danach", 'tag(e["reset_datum"]) < heute]', 'tag(e["reset_datum"]) < heute - dt.timedelta(days=1)]'),
+    ("stand_datum am Reset-Tag löscht den Zusatz", 'tag(e["stand_datum"]) <= tag(e["reset_datum"])', 'tag(e["stand_datum"]) < tag(e["reset_datum"])'),
+    ("Reset-Zusatz trotz Nachmessung", 'and tag(e["stand_datum"]) <= tag(e["reset_datum"]) < heute]', 'and tag(e["reset_datum"]) < heute]'),
+    # Ankerprüfung in der Zeile (Prüfer 21.12.: KONNEKTOREN-WO lief im Tageslauf nie)
+    ("Ankerprüfung fehlt in der Zeile", 'return zeile_aus(inv, heute, pruefe_wo(inv, repo, heute)[0])', 'return zeile_aus(inv, heute)'),
+    ("Anker-Befunde ohne Warnung", '    if anker:\n        n = len(anker)', '    if False:\n        n = len(anker)'),
+    ("Anker-Befunde: nur der erste genannt", '"; ".join(anker[:2])', '"; ".join(anker[:1])'),
+    ("Anker-Befunde: Rest-Zahl fehlt", 'rest = " … (+%d)" % (n - 2) if n > 2 else ""', 'rest = ""'),
     ("Warnzeichen ohne Variationsselektor", r'WARN = "\u26a0\ufe0f"', r'WARN = "\u26a0"'),
     ("Tag in Ortszeit statt UTC", 'return dt.datetime.now(dt.timezone.utc).date()', 'return dt.date.today()'),
     ("Tag aus der Umgebung ignoriert", 'text = os.environ.get("KONNEKTOREN_HEUTE") or None', 'text = None'),

@@ -1,0 +1,28 @@
+{
+  "_zweck": "CJ-Punkte-Reserve im gemeinsamen Takt (21.12.2026, Betreiber «cj produkten lager sync?»). Gemessen 14.–21.12.: der Import (4 Grind-Runner + Nachträge) leert den CJ-Topf des Hauptkontos jeden Tag zwischen 05:35 und 17:04 UTC, danach steht der Eimer im Mittel 12,9 h auf null; die #1019-Nachprüfung (cj_ausgelistet_sichtbar, Stufe A = 1'152 sichtbare Produkte × 10 Punkte) wurde seit 17.12. 05:02 UTC nicht mehr fertig. Regel: Bestellungen ziehen immer, Pflichtprüfungen bis zum Boden, alles Übrige (Import, Nachträge, Sweeps) nur über der Reserve. Gelesen von automation/cj_punkte_reserve.py UND automation/cj_punkte_reserve.mjs (beide über cj_takt.py / cj_takt.mjs) — EINE Datei, damit Python und Node nicht auseinanderlaufen. Bericht: dropship/CJ-LAGER-RESERVE-2112.md.",
+  "stand": "2026-12-21",
+  "aktiv": false,
+  "aktiv_seit": null,
+  "aus": false,
+  "_schalter": "aktiv=false: SCHATTENLAUF — die Sonde misst, die Ampel zählt, was die Regel getan HÄTTE; gebremst wird nichts. aktiv=true: Import/Pflicht warten unter ihrer Schwelle (wartende Prozesse lesen die Datei alle warte_takt_s neu, ein Zurückschalten gibt sie sofort frei). aktiv_seit (ISO, UTC) setzt die Sitzung beim Scharfschalten — erst ab dem ersten vollen Tag danach prüft die Ampel «Stufe A fertig» und «Import ≥ 20 %». aus=true: Reserve ganz aus (keine Sonde, kein Zählen, Takt wie vor dem 21.12.) — Rückbau ohne Code.",
+  "reserve_import": 12000,
+  "boden_pflicht": 500,
+  "import_rampe_ab_uhr_utc": 23,
+  "_zahlen": "boden_pflicht 500 = 16 Bestellungen à 20–30 Punkte (gemessen höchstens 2/Tag), nachgefüllt in 500 ÷ 58 = 8,6 min. reserve_import 12'000 = Stufe A 1'152 × 10 + Boden 500 (11'520 + 500): ein voller Stufe-A-Durchgang geht aus dem Bestand, auch ohne Nachfluss. Absolut, weil der Pflichtbedarf nicht vom Total abhängt (Total 71'931–93'861 in zwei Wochen, Nachfluss = Total/1440 je Minute, heute 58). Ab 23:00 UTC genügt dem Import der Boden, sonst verfielen bis 11'500 Punkte um Mitternacht (der Topf wird auf Total gesetzt, nicht aufgefüllt).",
+  "stand_frisch_s": 60,
+  "stand_gueltig_s": 300,
+  "warte_takt_s": 30,
+  "warte_meldung_s": 600,
+  "_stand": "Stand = pointsInfo.remaining der Gratis-Sonde product/productComments (0 Punkte), höchstens eine Sonde je stand_frisch_s für alle Prozesse der Maschine, eigener Takt-Platz, im Takt-Protokoll als «cj_takt_sonde» (cj_punkte_anteil.py rechnet das Präfix cj_takt mit 0 Punkten). Ein Stand gilt bis stand_gueltig_s und nie über den UTC-Tageswechsel (00:00 UTC setzt CJ den Topf zurück). Unbekannter Stand (fehlt, kaputt, zu alt, Vortag, Sonde blind): Import wartet, Pflicht läuft (fail-safe für Bestellungen). Fehler in der Reserve-Logik selbst verhindern nie einen CJ-Aufruf (der Takt läuft dann wie vor dem 21.12., Ampel ⚠️).",
+  "pflicht_fertig_bis_uhr_utc": 18,
+  "warn_import_anteil": 0.2,
+  "import_kern": ["cj_category_fill", "cj_sku_import", "cj_perpetual", "cj_trending_import", "cj_gaps_import", "schulstart_import"],
+  "import_kern_basis_aufrufe_tag": 3288,
+  "import_kern_basis": "Median der Takt-Aufrufe je UTC-Tag 14.–20.12.2026 (3'288 / 2'380 / 2'108 / 3'271 / 4'320 / 3'349 / 3'911 → Median 3'288, Mittel 3'232; /tmp/cj_takt_<Tag>.log). ⚠️ in der Ampel, wenn der Import-Kern bei scharfer Regel an zwei vollen Tagen in Folge unter warn_import_anteil × Basis bleibt (dann ist die Reserve zu gross).",
+  "klassen": {
+    "bestellung": ["cj_order", "cj_fulfill", "cj_zahlung", "versand_stillstand", "paket_waechter", "cj_dispute", "bestell", "cj_takt"],
+    "pflicht": ["cj_ausgelistet", "besuchte_seiten", "cj_ersatz", "mobilfunk_netz", "eu_lager_de", "cj_lager_abgleich", "cj_verfuegbarkeit", "cj_varianten_wache", "cj_stock_guard"],
+    "import": ["cj_category_fill", "cj_sku_import", "cj_perpetual", "cj_trending_import", "cj_gaps_import", "cj_variant_backfill", "cj_variantenbild", "schulstart_import", "cj_kosten_backfill", "cj_video_backfill", "cj_video_index", "cj_video_reel_engine", "cj_video_vorrat", "cj_specs_backfill", "cj_bild_backfill", "cj_reviews_import", "auswahl_fehlt_messen", "auswahl_nachruesten", "masstabelle_probe", "uhren_wasser_beleg", "cj_stecker_pruefen", "bild_gross_nachladen", "tor_quellen_anfragen", "drohnen_preise_marge", "cj_versand_ch_sichtbar", "cj_versand_ch_guard", "cj_versand_ch_revive", "cj_stichprobe", "produkttext_duenn", "bewertungen_quote_probe"]
+  },
+  "_klassen": "Erkannt am Basisnamen des gestarteten Skripts (sys.argv[0] bzw. process.argv[1]), Präfix-Vergleich in der Reihenfolge bestellung → pflicht → import. Ein Name in KEINER Liste gilt als pflicht, nie als import (fail-safe: ein unbekannter Bestell-Helfer wird höchstens am Boden gebremst). CJ_KLASSE=bestellung|pflicht|import in der Umgebung überschreibt (Bestell-Wrapper mit anderem Namen). bestellung = die Liste IMMER_FREI aus cj_takt.py ohne die Prüfskripte; pflicht = #1019-Nachprüfung, besuchte Seiten, Ersatzsuche, 2G/3G-Netz, EU-Lager-Messung, Lagerabgleich (Hauptkonto-Teil), Verfügbarkeit/Varianten-Ghost-Sales, Lager-Wächter; import = Import, Nachträge und Sweeps (die Versand-CH-Prüfungen sind Sweeps über den ganzen sichtbaren Bestand, ~12'500 Punkte/Tag). Zusatzkonten (cj_lager_abgleich-Hauptteil, cj_specs_backfill/cj_video_vorrat mit CJ_KONTO=2) laufen ohne cj_takt und sind nicht betroffen. GitHub-Actions-Läufe (GITHUB_ACTIONS=true) haben keinen gemeinsamen Stand und sind ausgenommen."
+}

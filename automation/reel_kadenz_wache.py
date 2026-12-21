@@ -41,8 +41,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # post_url `metricool:<id>` ohne öffentliche Adresse fragt die Wache den Planer nach publicationDate (Token aus Env oder
 # /tmp/metricool.env); ohne Token bleibt die Planungszeit, aber mit dem Zusatz «(Planungszeit)».
 MC_BASE = "https://app.metricool.com/api"
-MC_USER = os.environ.get("METRICOOL_USER_ID", "4801419")
-MC_BLOG = os.environ.get("METRICOOL_BLOG_ID", "6227837")
+MC_USER = os.environ.get("METRICOOL_USER_ID") or "4801419"   # 21.12.2026: leere Umgebungsvariable = Vorgabe (sie steht leer in der Umgebung)
+MC_BLOG = os.environ.get("METRICOOL_BLOG_ID") or "6227837"
 MC_TZ = os.environ.get("MC_TZ", "Europe/Zurich")
 
 

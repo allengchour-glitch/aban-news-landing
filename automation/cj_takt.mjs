@@ -85,8 +85,26 @@ async function vorrangWarten() {
     await sleep(10000);
   }
 }
+// 21.12.2026 CJ-RESERVE (siehe cj_takt.py: Bestellungen immer, Pflicht bis zum Boden 500, Import/Nachträge/Sweeps nur über der Reserve 12'000;
+// Regel data/cj_punkte_regel.json, Logik cj_punkte_reserve.mjs; «aktiv»: false = nur zählen). Jeder Fehler dort verhindert NIE einen CJ-Aufruf:
+// der Takt läuft wie vor dem 21.12., eine Zeile geht nach /tmp/cj_reserve_fehler.log (höchstens eine je Minute und Prozess).
+let reserveLaden = null, reserveFehlerT = 0;   // EIN Ladeversuch je Prozess, auch bei gleichzeitigen takt()-Aufrufen
+function reserveFehler(e) {
+  const t = Date.now();
+  if (t - reserveFehlerT < 60000) return;
+  reserveFehlerT = t;
+  try { fs.appendFileSync('/tmp/cj_reserve_fehler.log', `${Math.floor(t / 1000)}\t${(process.argv[1] || '?').split('/').pop()}\t${process.pid}\t${String((e && e.message) || e).replace(/\s+/g, ' ').slice(0, 160)}\n`); } catch {}
+}
+async function reserveWarten() {
+  try {
+    if (!reserveLaden) reserveLaden = import('./cj_punkte_reserve.mjs').catch(e => { reserveFehler(e); return null; });
+    const mod = await reserveLaden;
+    if (mod) await mod.warten((process.argv[1] || '?').split('/').pop());
+  } catch (e) { reserveFehler(e); }  // MUT haken_try
+}
 export async function takt(abstand = ABSTAND) {
   await vorrangWarten();
+  await reserveWarten();  // MUT haken_ruf
   await sperren();
   let start;
   try {

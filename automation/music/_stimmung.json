@@ -1,12 +1,13 @@
 {
- "_doku": "Welche epischen Stücke zu welcher Warengruppe passen (18.10.2026, Betreiber «verbessere musik videos»). Gelesen von automation/cj_video_reel_engine.mjs und automation/bild_reel_auswahl.py. Auswahl = das am längsten nicht benutzte Stück des Pools (Verlauf social/_musik_verlauf.txt), Gleichstand per pid. Fehlt die Datei oder ein Stück, gilt EPISCH im Reel-Motor. 15.12.2026 (Musik-Workflow wf_bdcd1a27-68b): luxe-epic-herbst aus home/kueche genommen (Dezember, ab 01.09. wieder einsetzen — Sicherung dropship/_stimmung_vor_1512.json); luxe-orchestra gesperrt (_gesperrt.txt). 20.12.2026 (Werbestil R6, §4 Punkt 12): Pool «allgemein» (Alltagsware ohne Warengruppe, z. B. Gartenschere, Rückspiegel-Halter) = leicht/warm statt aller Stücke (vorher Trailer/Sport/Hybrid möglich); Uhren nimmt der Reel-Motor in den Schmuck-Pool (musikThema).",
+ "_doku": "Welche epischen Stücke zu welcher Warengruppe passen (18.10.2026, Betreiber «verbessere musik videos»). Gelesen von automation/cj_video_reel_engine.mjs und automation/bild_reel_auswahl.py. Auswahl = das am längsten nicht benutzte Stück des Pools (Verlauf social/_musik_verlauf.txt), Gleichstand per pid. Fehlt die Datei oder ein Stück, gilt EPISCH im Reel-Motor. 15.12.2026 (Musik-Workflow wf_bdcd1a27-68b): luxe-epic-herbst aus home/kueche genommen (Dezember, ab 01.09. wieder einsetzen — Sicherung dropship/_stimmung_vor_1512.json); luxe-orchestra gesperrt (_gesperrt.txt). 20.12.2026 (Werbestil R6, §4 Punkt 12): Pool «allgemein» (Alltagsware ohne Warengruppe, z. B. Gartenschere, Rückspiegel-Halter) = leicht/warm statt aller Stücke (vorher Trailer/Sport/Hybrid möglich); Uhren nimmt der Reel-Motor in den Schmuck-Pool (musikThema). 21.12.2026 (Suno/Mixkit, dropship/SUNO-MUSIK-2112.md): «ruht» = Stück liegt bereit, steht in keinem Pool (mit Grund) — jede Audiodatei steht in einem Pool, unter «ruht» oder in _gesperrt.txt (Wächter tools/musik_inventar.py); neue Stücke nur über tools/musik_aufnehmen.py (Originalbytes, CREDITS mit Lizenz, Fenster nach hörbarem Ende).",
  "pools": {
   "haustier": [
    "luxe-epic-spielerisch.wav",
    "luxe-epic-anime.wav",
    "luxe-epic-fantasy.wav",
    "luxe-adventure-uplift.wav",
-   "luxe-epic-warm.wav"
+   "luxe-epic-warm.wav",
+   "mixkit-violin-uplift-675.mp3"
   ],
   "kinder": [
    "luxe-epic-spielerisch.wav",
@@ -19,7 +20,8 @@
    "luxe-epic-hybrid.wav",
    "luxe-epic-trailer.wav",
    "luxe-epic-anime.wav",
-   "luxe-epic-sport.wav"
+   "luxe-epic-sport.wav",
+   "mixkit-new-york-427.mp3"
   ],
   "fitness": [
    "luxe-epic-sport.wav",
@@ -31,34 +33,44 @@
   "home": [
    "luxe-epic-warm.wav",
    "luxe-epic-hero.wav",
-   "luxe-epic-elegant.wav"
+   "luxe-epic-elegant.wav",
+   "mixkit-serene-view-443.mp3",
+   "mixkit-majestic-475.mp3"
   ],
   "kueche": [
    "luxe-epic-warm.wav",
    "luxe-epic-spielerisch.wav",
-   "luxe-adventure-uplift.wav"
+   "luxe-adventure-uplift.wav",
+   "mixkit-majestic-475.mp3",
+   "mixkit-dreamy-jazz-645.mp3"
   ],
   "beauty": [
    "luxe-epic-elegant.wav",
    "luxe-epic-glamour.wav",
-   "luxe-epic-hero.wav"
+   "luxe-epic-hero.wav",
+   "suno-licht-auf-gold.wav",
+   "mixkit-serene-view-443.mp3"
   ],
   "schmuck": [
    "luxe-epic-elegant.wav",
    "luxe-epic-glamour.wav",
-   "luxe-epic-hero.wav"
+   "luxe-epic-hero.wav",
+   "suno-licht-auf-gold.wav"
   ],
   "mode": [
    "luxe-epic-glamour.wav",
    "luxe-epic-elegant.wav",
    "luxe-epic-hero.wav",
    "luxe-epic-trailer.wav",
-   "luxe-epic-anime.wav"
+   "luxe-epic-anime.wav",
+   "mixkit-dreamy-jazz-645.mp3",
+   "mixkit-new-york-427.mp3"
   ],
   "allgemein": [
    "luxe-epic-warm.wav",
    "luxe-epic-spielerisch.wav",
-   "luxe-adventure-uplift.wav"
+   "luxe-adventure-uplift.wav",
+   "mixkit-violin-uplift-675.mp3"
   ]
  },
  "winter": {
@@ -75,5 +87,23 @@
    "schmuck",
    "allgemein"
   ]
+ },
+ "ruht": {
+  "digital-lemonade.mp3": "CC BY 4.0 (Kevin MacLeod): Quellenangabe in jeder Caption nötig — schnitt.py nimmt CC BY nicht; Betreiber 30.08. «musik passt mir gar nicht»",
+  "electrodoodle.mp3": "CC BY 4.0 (Kevin MacLeod): Quellenangabe in jeder Caption nötig — schnitt.py nimmt CC BY nicht; Betreiber 30.08. «musik passt mir gar nicht»",
+  "voltaic.mp3": "CC BY 4.0 (Kevin MacLeod): Quellenangabe in jeder Caption nötig — schnitt.py nimmt CC BY nicht; Betreiber 30.08. «musik passt mir gar nicht»",
+  "luxe-anime-opening.wav": "eigene GM-SoundFont-Produktion (FluidSynth) — seit 18.10.2026 nicht in den Warengruppen-Pools (Betreiber 27.09. «nimm instrumente wie top sounds»)",
+  "luxe-celtic-epic.wav": "eigene GM-SoundFont-Produktion (FluidSynth) — seit 18.10.2026 nicht in den Warengruppen-Pools (Betreiber 27.09. «nimm instrumente wie top sounds»)",
+  "luxe-cinematic-house.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-house1.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-house2.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-hype1.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-hype2.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-hype3.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-hype-pro.mp3": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-liquid-dnb.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-liquid-dnb-electronic.wav": "House/Hype/DnB — Betreiber 28.09.2026 «musik jetzt nur epischer guter sound instrumental orchester» (reel/musik_tauschen.py); nicht in den Warengruppen-Pools",
+  "luxe-premium.wav": "Marken-Musik, fest in freegen_hubreels.py und local/tiktok-upload-auto.mjs — nicht in den Warengruppen-Pools (GM-SoundFont)",
+  "luxe-epic-herbst.wav": "Saison Herbst: am 15.12.2026 aus home/kueche genommen (Dezember), ab 01.09. wieder in den Pool — Sicherung dropship/_stimmung_vor_1512.json"
  }
 }

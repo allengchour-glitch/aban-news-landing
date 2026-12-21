@@ -25,7 +25,7 @@ ENV: SLUG (Ordner unter social/tiktok, sonst der neueste) · SEK (Sekunden je Sl
 import os
 import re
 import subprocess
-import zlib
+import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HIER)
@@ -79,6 +79,27 @@ def fahrt(bild, ziel, hinein):
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", ziel])
 
 
+def musik_waehlen(slug, titel="", dauer=0.0, **kw):
+    """→ (stück, start) oder ("", 0.0).
+    21.12.2026 (Prüfer-Befund Suno/Mixkit): dieselbe Regel wie Reel-Motor und Bild-Reels über bild_reel_auswahl.musik_nebenweg —
+    Warengruppen-Pool aus automation/music/_stimmung.json nach dem Titel (ohne «ruht», ohne gesperrte), Stück + Fenster reichen für die ganze
+    Videolänge, am längsten nicht benutzt, nie dasselbe Stück wie beim letzten Karussell, derselbe Slug → dasselbe Stück (eigener Verlauf
+    dropship/_musik_nebenwege.tsv). Vorher: jedes luxe-*-Stück per crc32(slug) ab Sekunde 0 — auch «ruht»-Stücke (House/Hype/DnB, GM-SoundFont),
+    ohne Verlauf, nie Suno/Mixkit. ENV MUSIK=<datei> erzwingt ein bestimmtes Stück ab 0 s, aber nie ein gesperrtes (_gesperrt.txt)."""
+    wunsch = os.environ.get("MUSIK", "")
+    try:
+        gesperrt = {z.split("\t")[0].strip() for z in open(os.path.join(MUSIKORDNER, "_gesperrt.txt"), encoding="utf-8")
+                    if z.strip() and not z.startswith("#")}
+    except OSError:
+        gesperrt = set()
+    if wunsch and wunsch not in gesperrt and os.path.exists(os.path.join(MUSIKORDNER, wunsch)):
+        return wunsch, 0.0
+    if HIER not in sys.path:
+        sys.path.insert(0, HIER)
+    import bild_reel_auswahl as bra
+    return bra.musik_nebenweg("tiktok-video", slug, titel=titel, bedarf=dauer, **kw)
+
+
 def main():
     slug = os.environ.get("SLUG")
     if not slug:
@@ -122,25 +143,18 @@ def main():
         return
     print(f"   ✔ {os.path.relpath(clean, ROOT)}  ({dauer:.1f}s, {len(teile)} Schnitte, ohne Ton)")
 
-    # Nur die eigenen luxe-Stuecke: die generischen Loops (electrodoodle, digital-lemonade)
-    # passen nicht zur Marke — Betreiber-Feedback 30.08. («musik passt mir gar nicht»).
-    # ENV MUSIK=<datei> erzwingt ein bestimmtes Stueck.
-    wunsch = os.environ.get("MUSIK", "")
-    stuecke = ([f for f in os.listdir(MUSIKORDNER)
-                if f.lower().endswith((".wav", ".m4a", ".mp3")) and f.startswith("luxe-")]
-               if os.path.isdir(MUSIKORDNER) else [])
-    if wunsch and os.path.exists(os.path.join(MUSIKORDNER, wunsch)):
-        stuecke = [wunsch]
-    if not stuecke:
+    # Titel fuer die Warengruppe der Musik: erste Zeile der Caption (Produkt-Sets: «Partner-Ring … · CHF 24.90»), sonst der Slug
+    try:
+        titel = open(os.path.join(quelle, "caption.txt"), encoding="utf-8").readline().strip()
+    except OSError:
+        titel = ""
+    name, start = musik_waehlen(slug, titel=titel or slug.replace("-", " "), dauer=dauer)
+    if not name:
         print("   (keine eigene Musik gefunden — nur die Clean-Fassung)")
         return
-    # Abwechslung ist Vorgabe, Nachvollziehbarkeit auch: derselbe Slug soll dasselbe Stueck
-    # ergeben. ⚠️ NICHT hash() — Pythons hash() ist je Prozess zufaellig (PYTHONHASHSEED),
-    # zwei Laeufe gaben verschiedene Musik. crc32 ist stabil.
-    stueck = os.path.join(MUSIKORDNER,
-                          sorted(stuecke)[zlib.crc32(slug.encode()) % len(stuecke)])
+    stueck = os.path.join(MUSIKORDNER, name)
     musik = os.path.join(quelle, f"{slug}-musik.mp4")
-    ok = lauf([FF, "-y", "-loglevel", "error", "-i", clean, "-i", stueck,
+    ok = lauf([FF, "-y", "-loglevel", "error", "-i", clean, "-ss", f"{start:.2f}", "-i", stueck,
                "-filter_complex", f"[1:a]afade=t=out:st={max(0.1, dauer - 1.2):.2f}:d=1.2[a]",
                "-map", "0:v", "-map", "[a]", "-shortest",
                "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", musik])

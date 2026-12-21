@@ -33,6 +33,7 @@ const LEDGER='dropship/cj_niche_done.txt';
 // statt des Zustands. Ergebnis: am 27./28.08. erneut Produkte in 5 von 6 Kanaelen.
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör = nur Onlineshop + Shop
+import { istErotik, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 // nurLaden = Desinfektions-/Sterilisationsgerät (Biozid-Aussage) → nur Onlineshop + Shop (cj_publish.pubsNurLaden; Klasse dropship/DESINFEKTION-KLASSE-0512.md)
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
@@ -279,6 +280,7 @@ for(let page=PSTART;page<PSTART+PAGES;page++){
  for(const p of list){
   const nm=p.productNameEn||'';
   if(!nm||done.has(String(p.pid))||BAN.test(nm)||akkuEinzeln(nm,p.categoryName||''))continue;   // 07.12.2026: mit CJ-Kategorie
+  { const eg=istErotik(nm,p.categoryName||''); if(eg){console.log(`  ⛔ erotik-tor pid=${p.pid} (${eg}) übersprungen: ${nm.slice(0,60)}`);continue;} }   // 🔞 21.12.2026: Erotik-Tor schon an der Liste (BAN «sex|adult|vibrat» kennt kein Bondage/Dildo/Butt Plug)
   const _pp=(''+p.sellPrice).split('--'); const _lo=parseFloat(_pp[0])||0, _hi=parseFloat(_pp[1]||_pp[0])||_lo; if(_hi<1.5||_lo>90)continue;
   // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): _hi/_lo sieht nur «a -- b» — «4.41-12.22» (ein Bindestrich) bliebe _hi=_lo. Darum die gemeinsame
   // Entscheidung aus cj_preis.mjs (beide Schreibweisen). chf() preist mit der OBEREN Zahl; ab Faktor SPANNE_MAX (Standard 5; 0 = aus) nicht anlegen.
@@ -328,6 +330,10 @@ for(const p of cand){
  // 🔥 17.12.2026 Gefahrgut (automation/gefahrgut_regel.mjs, Folgeaufgabe 34): Brennstoff-Feuerzeug, Gas-Nachfüllung, Benzin-Motorgerät, Lasergravierer → nicht anlegen.
  { const gg=gefahrgutSperre(title, p.productNameEn||d?.productNameEn||'', d?.description||'');
    if(gg){ console.log('  ⛔ skip(gefahrgut)', gg.klasse, gg.stufe, '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+ // 🔞 21.12.2026 Erotik-Tor (automation/erotik_regel.mjs, Regel data/erotik_regel.json): deutscher Titel ODER englischer CJ-Name/-Kategorie trifft
+ // → NICHT anlegen (Hausregel: keine Erotik-Ware). Vor dem DRY-Ausstieg; Ledger nur scharf.
+ { const eg=erotikTor({titel:title, cjName:p.productNameEn||d?.productNameEn||'', cjKategorie:d?.categoryName||p.categoryName||''});
+   if(eg){ console.log('  ⛔ skip(erotik-tor) pid='+p.pid, eg, '|', title.slice(0,50), '|', nm.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
  { const tw=technikWache(title, g.html||'');
    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }

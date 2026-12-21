@@ -36,8 +36,10 @@ except ImportError:
     _mw = None
 
 TZ = ZoneInfo("Europe/Zurich")
-USER = os.environ.get("METRICOOL_USER_ID", "4801419")
-BLOG = os.environ.get("METRICOOL_BLOG_ID", "6227837")
+# 21.12.2026 (Prüfer Metricool): die Variablen stehen in der Umgebung, aber LEER — os.environ.get(…, Vorgabe) gab dann "" und Metricool nahm bei
+# «blogId=» die Standard-Marke (das Konto hat zwei). Leer gilt wie fehlend. Auch social_vorlauf.py liest USER/BLOG von hier.
+USER = os.environ.get("METRICOOL_USER_ID") or "4801419"
+BLOG = os.environ.get("METRICOOL_BLOG_ID") or "6227837"
 BASE = "https://app.metricool.com/api"
 TAGE_ZURUECK, TAGE_VORAUS = 3, 14
 UEBERFAELLIG_MIN, HAENGT_MIN, ENTWURF_STD = 15, 60, 72
@@ -334,11 +336,17 @@ def selbsttest():
         fehler.append("Zeile mit Befunden")
     if not zeile({k: [] for k in b}, 5).startswith("METRICOOL-PLANER: ok"):
         fehler.append("Zeile ohne Befunde")
+    # 21.12.2026 (Prüfer Metricool): leere METRICOOL_BLOG_ID/_USER_ID → Vorgabe (vorher «blogId=» und Metricool nahm die Standard-Marke)
+    import subprocess
+    r_ = subprocess.run([sys.executable, "-c", "import metricool_planer_wache as W; print(W.USER, W.BLOG)"], cwd=os.path.dirname(os.path.abspath(__file__)),
+                        env={**os.environ, "METRICOOL_BLOG_ID": "", "METRICOOL_USER_ID": ""}, capture_output=True, text=True, timeout=60)
+    if r_.stdout.split() != ["4801419", "6227837"]:
+        fehler.append(f"leere METRICOOL_BLOG_ID/_USER_ID → {r_.stdout.strip()!r} statt Vorgabe {r_.stderr[-120:]!r}")
     if _mw is None:
         fehler.append("tt_musik_wache nicht importierbar")
     elif _mw.selbsttest() != 0:
         fehler.append("tt_musik_wache Selbsttest")
-    print("SELBSTTEST metricool_planer_wache:", "OK (7 Klassen + Zeitzone + Zeilen + 5 Musikklassen)" if not fehler else "FEHLER " + "; ".join(fehler))
+    print("SELBSTTEST metricool_planer_wache:", "OK (7 Klassen + Zeitzone + Zeilen + 5 Musikklassen + leere Umgebung)" if not fehler else "FEHLER " + "; ".join(fehler))
     return 0 if not fehler else 1
 
 

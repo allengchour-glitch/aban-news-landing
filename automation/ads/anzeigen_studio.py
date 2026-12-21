@@ -1095,21 +1095,18 @@ def texte_erzeugen(f, vorlagen, ohne_ki=False, vorschlag=None):
 
 
 # ─────────────────────────────────────────── Video ───────────────────────────────────────────
-def musik_waehlen(saat=""):
-    md = os.path.join(REPO, "automation", "music")
-    gesperrt = {z.split("\t")[0] for z in open(os.path.join(md, "_gesperrt.txt"), encoding="utf-8")
-                if z.strip() and not z.startswith("#")}
-    zuletzt = []
-    try:
-        zuletzt = [z.split("\t")[1] for z in open(os.path.join(REPO, "social", "_musik_verlauf.txt"), encoding="utf-8")
-                   if "\t" in z][-5:]
-    except OSError:
-        pass
-    ein = json.load(open(os.path.join(md, "_einstiege.json")))
-    wahl = [n for n in sorted(ein) if n.startswith("luxe-") and n not in gesperrt and n not in zuletzt
-            and os.path.exists(os.path.join(md, n))]
-    n = random.Random(saat + "|" + "|".join(zuletzt)).choice(wahl)
-    return n, ein[n]["einstiege"][0]
+ADS_VIDEO_BEDARF_S = 12.0
+
+
+def musik_waehlen(saat="", titel="", **kw):
+    """→ (stück, start) oder ("", 0.0). 21.12.2026 (Prüfer-Befund Suno/Mixkit): dieselbe Regel wie Reel-Motor und Bild-Reels über
+    bild_reel_auswahl.musik_nebenweg — Warengruppen-Pool aus automation/music/_stimmung.json nach dem Produkttitel (ohne «ruht», ohne gesperrte),
+    Stück + Fenster reichen ADS_VIDEO_BEDARF_S (das Kurzvideo dauert bis ~11,8 s: 1,2 s Einstieg + bis 8 s Dias + 2,6 s Schlusskarte; ads_reel.py
+    schnitte die Tonspur sonst vor dem Bildende ab), am längsten nicht benutzt, nie dasselbe wie beim letzten Kurzvideo, dasselbe Produkt → dasselbe
+    Stück (eigener Verlauf dropship/_musik_nebenwege.tsv). Vorher: jedes luxe-*-Stück per Zufall (Saat = Handle), auch «ruht»-Stücke, ohne
+    eigenen Verlauf (gemessen 233 von 400 Ziehungen «ruht», 23 von 399 zweimal hintereinander), nie Suno/Mixkit."""
+    import bild_reel_auswahl as bra   # automation/ steht seit dem Kopf im sys.path
+    return bra.musik_nebenweg("anzeigen-studio", saat, titel=titel, bedarf=ADS_VIDEO_BEDARF_S, **kw)
 
 
 def video_bauen(ordner, f, mat, texte, medien_ordner):
@@ -1126,7 +1123,9 @@ def video_bauen(ordner, f, mat, texte, medien_ordner):
         dias.append({"bild": mat["held"]["pfad"], "z1": f["kurzname"], "preis": f["preis_text"], "dauer": 2.0})
     zeilen = ([f["pflicht"]] if f["pflicht"] else []) + ["Gratisversand CH ab CHF 50", "Lieferung 10–20 Werktage",
                                                           "TWINT · Klarna · Karte", "!luxestyle.ch · Link in Bio"]
-    musik, start = musik_waehlen(f["handle"])
+    musik, start = musik_waehlen(f["handle"], titel=f.get("titel") or f.get("kurzname") or "")
+    if not musik:
+        return {"fehler": f"keine Musik: kein Stück des Warengruppen-Pools reicht {ADS_VIDEO_BEDARF_S:.0f} s (automation/music/_stimmung.json)"}
     plan = {"out": os.path.join(ordner, "kurzvideo_9x16.mp4"), "musik": musik, "musik_start": start,
             "hook": texte["video_hook"][:24], "intro": intro, "dias": dias,
             "schluss": {"bild": mat["held"]["pfad"], "name": f["kurzname"], "preis": f["preis_text"], "zeilen": zeilen[:5]}}

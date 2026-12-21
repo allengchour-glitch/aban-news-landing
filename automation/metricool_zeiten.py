@@ -16,11 +16,16 @@ Regel für eine geänderte Zeit (Späher 21.12.): Aufnahme nur, wenn BEIDE Quell
 Tageshochs (Mittel der 7 Wochentage) UND eigene Messung neue Stunde ≥ 1,2 × alte Stunde bei je ≥ 10 Posts — oder die alte Zeit liegt in einem Sperrfenster
 (vorlauf_regeln.json «sperrfenster», z. B. YouTube 05:00–09:05). Fällt der Metricool-Vorsprung später unter +10 Punkte, meldet die Zeile «ℹ️ Entscheid
 prüfen» (kein automatischer Rückbau, die Sitzung entscheidet).
+Sperrfenster in JEDEM Raster (Prüfer 21.12.2026: der Rückfall plante YouTube wieder um 07:20): eine Zeit im Fenster eines Netzes ihres Formats ersetzt
+raster_fuer_planung durch die Entscheid-Zeit aus dem Schnappschuss (sperrfenster_ersetzen), sonst entfällt sie (Takt −1, Ampel ⚠️); social_vorlauf.py
+legt zusätzlich selbst nie einen Slot im Fenster an.
 
 Modi:
   --zeile [--auffrischen]  EINE Zeile «METRICOOL-ZEITEN: …», Exit 0 auch bei ⚠️. ⚠️ bei Schnappschuss > 10 T, fehlend oder ungültig (Rückfall), Rückfall
                            einzelner Formate, und wenn künftige Vorlauf-Slots ausserhalb der Fenster liegen (Sperrfenster eines Netzes oder keine passende
                            Rasterzeit). --auffrischen: ab 7 T Alter die vier Bestzeit-Kurven per REST nachlesen (nur lesend, höchstens 1 Versuch je 20 h).
+                           «⚠️ METRICOOL-ZEITEN: unklar (…)» bei unlesbaren Regeln, fehlendem/unlesbarem Plan, Plan ohne «slots» und bei jedem Absturz —
+                           nie die Entwarnung «0 Slots ausserhalb der Fenster», ohne dass ein Slot geprüft wurde (Prüfer 21.12.2026).
   --zeiten                 das Raster, das social_vorlauf.py jetzt nimmt (JSON: quelle, gruende, raster)
   --soll-ist               Soll/Ist-Tabelle (Markdown) je Format und Netz
   --einlesen ORDNER        gespeicherte Konnektor-Antworten → Schnappschuss (bestzeit_<netz>.json Pflicht für tiktok/instagram/facebook/youtube,
@@ -53,6 +58,7 @@ REPO = os.path.dirname(HIER)
 NAME = "METRICOOL-ZEITEN"
 WARN = "\u26a0\ufe0f"
 MARKE_ID = "6227837"            # Metricool-Marke «Luxestyle» (getBrandSettings 21.12.2026)
+NUTZER_ID = "4801419"           # Metricool-Nutzer (Vorgabe aller Poster und Wachen)
 ZONE = "Europe/Zurich"
 NETZE_KURVE = ("tiktok", "instagram", "facebook", "youtube")   # Pinterest/Threads: Metricool liefert keine Bestzeit («not available»)
 MAX_ALTER_TAGE = 10             # Auftrag 21.12.: älter → Rückfall auf das Raster in vorlauf_regeln.json
@@ -361,9 +367,43 @@ def raster_fehler(fmt, zeiten, regeln, snap):
     return []
 
 
-def raster_fuer_planung(regeln, jetzt_utc, pfad=None):
-    """→ (raster, quelle, gruende). Ausgang ist das Raster aus vorlauf_regeln.json; jedes Format, dessen Schnappschuss-Zeiten alle Wachen bestehen, nimmt
-    die Zeiten des Schnappschusses. quelle «schnappschuss» (gültig und ≤ 10 T alt) oder «rückfall». gruende = warum etwas NICHT aus dem Schnappschuss kommt."""
+def sperrfenster_ersetzen(regeln, raster, snap):
+    """Prüfer 21.12.2026: das Sperrfenster galt nur für Zeiten aus dem Schnappschuss — im Rückfall (Schnappschuss fehlt, ungültig oder > 10 T alt, ein Format
+    verworfen) plante der Vorlauf YouTube wieder um 07:20, mitten im Fenster (3 von 8 Shorts der Stunde 07 scheiterten am Upload-Kontingent). Jetzt gilt es
+    für JEDES Raster: eine Zeit im Sperrfenster eines Netzes ihres Formats wird durch die Entscheid-Zeit ersetzt (Entscheid im Schnappschuss mit diesem
+    Format und alt = diese Zeit, auch aus einem alten oder ungültigen Schnappschuss: für eine alte Zeit im Fenster ist das Fenster selbst der Beleg, s.
+    beleg_fehler), wenn die neue Zeit HH:MM ist, ausserhalb jedes Fensters der Netze liegt und den Abstand hält (w_abstand) — sonst entfällt die Zeit
+    (Takt −1, die Ampel meldet es mit ⚠️). → (raster, [(art, format, text)]), art «ersetzt» oder «entfällt»."""
+    sf = sperrfenster(regeln)
+    entscheide = [e for e in snap["entscheide"] if isinstance(e, dict)] if isinstance(snap, dict) and isinstance(snap.get("entscheide"), list) else []
+    out, notizen = {}, []
+    for fmt, zeiten in raster.items():
+        netze = (regeln.get("formate", {}).get(fmt) or {}).get("netze") or []
+        neu = list(zeiten)
+        for i, z in enumerate(zeiten):
+            n = im_sperrfenster(netze, minuten(z), sf) if isinstance(z, str) and HHMM.match(z) else None
+            if not n:
+                continue
+            ersatz = None
+            for e in entscheide:
+                k = e.get("neu")
+                if e.get("format") != fmt or e.get("alt") != z or not (isinstance(k, str) and HHMM.match(k)):
+                    continue
+                if im_sperrfenster(netze, minuten(k), sf) or w_abstand(fmt, [k if j == i else x for j, x in enumerate(neu)], regeln, snap):
+                    continue
+                ersatz = k
+                break
+            neu[i] = ersatz
+            notizen.append(("ersetzt", fmt, f"{fmt} {z} → {ersatz} (Fenster {n}, Entscheid)") if ersatz else
+                           ("entfällt", fmt, f"{fmt} {z} entfällt (Fenster {n}, kein gültiger Entscheid)"))
+        out[fmt] = [x for x in neu if x is not None]
+    return out, notizen
+
+
+def _raster_wahl(regeln, jetzt_utc, pfad=None):
+    """→ (raster, quelle, gruende) VOR der Sperrfenster-Durchsetzung (raster_fuer_planung). Ausgang ist das Raster aus vorlauf_regeln.json; jedes Format,
+    dessen Schnappschuss-Zeiten alle Wachen bestehen, nimmt die Zeiten des Schnappschusses. quelle «schnappschuss» (gültig und ≤ 10 T alt) oder «rückfall».
+    gruende = warum etwas NICHT aus dem Schnappschuss kommt."""
     basis = {k: list(v) for k, v in regeln["raster"].items()}
     pfad = pfad or pfade()["schnappschuss"]
     try:
@@ -388,6 +428,21 @@ def raster_fuer_planung(regeln, jetzt_utc, pfad=None):
             continue
         raster[fmt] = list(zeiten)
     return raster, "schnappschuss", gruende
+
+
+def raster_fuer_planung(regeln, jetzt_utc, pfad=None, notizen=None):
+    """→ (raster, quelle, gruende): die Wahl aus _raster_wahl, danach setzt sperrfenster_ersetzen die Sperrfenster durch — in JEDEM Fall, auch im Rückfall.
+    notizen (Liste, freiwillig) bekommt je ersetzte oder weggefallene Zeit ein Tripel (art, format, text)."""
+    pfad = pfad or pfade()["schnappschuss"]
+    raster, quelle, gruende = _raster_wahl(regeln, jetzt_utc, pfad)
+    try:
+        roh = laden(pfad)   # auch ein alter oder ungültiger Schnappschuss trägt die Entscheid-Zeit
+    except (OSError, ValueError):
+        roh = None
+    raster, n = sperrfenster_ersetzen(regeln, raster, roh)
+    if notizen is not None:
+        notizen.extend(n)
+    return raster, quelle, gruende
 
 
 def entscheid_hinweise(snap, regeln):
@@ -585,17 +640,23 @@ def einlesen(ordner, p, jetzt_utc):
     return neu, sorted(analytics)
 
 
+def marke_nutzer():
+    """→ (userId, blogId) für die REST-Abrufe. 21.12.2026 gemessen: METRICOOL_BLOG_ID/_USER_ID stehen in der Umgebung, aber LEER — leer gilt wie fehlend
+    (Vorgabe aus dem Repo; os.environ.get(…, Vorgabe) gäbe "" und Metricool nähme die Standard-Marke — das Konto hat zwei). Eine gesetzte FREMDE Marke
+    bricht ab (ValueError), statt fremde Daten zu lesen."""
+    blog = os.environ.get("METRICOOL_BLOG_ID") or MARKE_ID
+    user = os.environ.get("METRICOOL_USER_ID") or NUTZER_ID
+    if blog != MARKE_ID:
+        raise ValueError(f"METRICOOL_BLOG_ID {blog} ≠ {MARKE_ID} — fremde Marke, nichts gelesen")
+    return user, blog
+
+
 def rest_holen(jetzt_utc):
-    """GET /v2/scheduler/besttimes/{netz} für die vier Netze (nur lesend; Token und Nutzer wie automation/metricool_planer_wache.py)."""
+    """GET /v2/scheduler/besttimes/{netz} für die vier Netze (nur lesend; Token wie automation/metricool_planer_wache.py, Marke/Nutzer aus marke_nutzer)."""
     if HIER not in sys.path:
         sys.path.insert(0, HIER)
     import metricool_planer_wache as W
-    # 21.12.2026 gemessen: METRICOOL_BLOG_ID/_USER_ID stehen in der Umgebung, aber LEER — os.environ.get(…, Vorgabe) gibt dann "" (W.BLOG == "").
-    # Metricool nimmt bei leerem blogId die Standard-Marke; hier wird die Marke ausdrücklich gesetzt und eine FREMDE gesetzte Marke abgelehnt.
-    blog = os.environ.get("METRICOOL_BLOG_ID") or MARKE_ID
-    user = os.environ.get("METRICOOL_USER_ID") or "4801419"
-    if blog != MARKE_ID:
-        raise ValueError(f"METRICOOL_BLOG_ID {blog} ≠ {MARKE_ID} — fremde Marke, nichts gelesen")
+    user, blog = marke_nutzer()
     tok = W.token()
     if not tok:
         raise ValueError("kein METRICOOL_USER_TOKEN")
@@ -667,27 +728,39 @@ def zeile(jetzt_utc, p=None, auffrischen=False, holen_fn=None, aus=None):
         regeln = laden(p["regeln"])
         regeln["raster"], regeln["formate"]
     except Exception as e:
-        return f"{NAME}: unklar (vorlauf_regeln.json nicht lesbar: {type(e).__name__})"
+        return f"{WARN} {NAME}: unklar (vorlauf_regeln.json nicht lesbar: {type(e).__name__})"
     notiz = auffrischen_wenn_faellig(p, jetzt_utc, holen_fn) if auffrischen else ""
-    raster, quelle, gruende = raster_fuer_planung(regeln, jetzt_utc, p["schnappschuss"])
+    sf_notizen = []
+    raster, quelle, gruende = raster_fuer_planung(regeln, jetzt_utc, p["schnappschuss"], sf_notizen)
     try:
         snap = laden(p["schnappschuss"])
         if form_fehler(snap):
             snap = None
     except (OSError, ValueError):
         snap = None
+    # Prüfer 21.12.2026: Plan fehlt, unlesbar oder ohne «slots» → «⚠️ … unklar (Plan …)». Vorher stand dann die Entwarnung «0 Slots ausserhalb der
+    # Fenster», obwohl kein Slot geprüft war (Ampel-Regel: bei Fehler «unklar», nie 0).
+    plan_unklar = ""
     try:
         plan = laden(p["plan"])
-        plan_text = ""
+        if not isinstance(plan.get("slots"), dict):
+            plan_unklar = "Plan ohne slots"
+    except FileNotFoundError:
+        plan_unklar = "Plan fehlt"
     except (OSError, ValueError) as e:
-        plan, plan_text = {"slots": {}}, f"Plan unlesbar ({type(e).__name__})"
+        plan_unklar = f"Plan unlesbar: {type(e).__name__}"
+    if plan_unklar:
+        plan = {"slots": {}}
     aus = formate_aus() if aus is None else aus
     warn, info = [], []
     if quelle == "rückfall":
         warn.append(f"Rückfall auf Raster 18.10. ({gruende[0]})")
     elif gruende:
         warn.append(f"{len(gruende)} Format(e) zurück auf 18.10. ({gruende[0]})")
-    v = slot_verstoesse(plan, regeln, raster_bekannt(regeln, raster, snap), jetzt_utc)
+    for art, fmt, text in sf_notizen:   # ersetzte Zeit = ℹ️; weggefallene Zeit = ⚠️ (der Takt des Formats sinkt)
+        if fmt not in aus:
+            (warn if art == "entfällt" else info).append(f"Sperrfenster: {text}")
+    v = [] if plan_unklar else slot_verstoesse(plan, regeln, raster_bekannt(regeln, raster, snap), jetzt_utc)
     if v:
         sperr = [x for x in v if x[3].startswith("Sperrfenster")]
         teil = []
@@ -699,8 +772,6 @@ def zeile(jetzt_utc, p=None, auffrischen=False, holen_fn=None, aus=None):
         if rest:
             teil.append(f"{len(rest)} ohne passende Rasterzeit ({rest[0][1]} {rest[0][2]:%d.%m. %H:%M})" if rest[0][2] else f"{len(rest)} unlesbar")
         warn.append("geplante Slots ausserhalb der Fenster: " + " · ".join(teil))
-    if plan_text:
-        info.append(plan_text)
     if notiz:
         (warn if "gescheitert" in notiz else info).append(notiz)
     if snap:
@@ -709,13 +780,19 @@ def zeile(jetzt_utc, p=None, auffrischen=False, holen_fn=None, aus=None):
         stand = f"Schnappschuss {von_iso(snap['stand']).astimezone(TZ):%d.%m.} ({max(a, 0):.0f} T)"
     else:
         stand = "Schnappschuss fehlt/ungültig"
-    geaendert = [f"{fmt} {' '.join(z for z in raster[fmt] if z not in regeln['raster'].get(fmt, []))}"
-                 for fmt in sorted(raster) if raster[fmt] != regeln["raster"].get(fmt) and fmt not in aus]
+    geaendert = []   # nur Formate mit wirklich neuen Zeiten (eine weggefallene Zeit allein ist keine «neue»)
+    for fmt in sorted(raster):
+        neu_z = [z for z in raster[fmt] if z not in regeln["raster"].get(fmt, [])]
+        if neu_z and fmt not in aus:
+            geaendert.append(f"{fmt} {' '.join(neu_z)}")
     teil_raster = ("Raster aus Schnappschuss" + (f" (neu: {', '.join(geaendert)})" if geaendert else " (= 18.10.)")) if quelle == "schnappschuss" else "Raster 18.10."
-    ist = [z["ist_anteil"] for z in soll_ist(snap, regeln, raster, plan, jetzt_utc, aus) if z["ist_anteil"] is not None] if snap else []
-    soll = [a for z in (soll_ist(snap, regeln, raster, plan, jetzt_utc, aus) if snap else []) for a in (z["anteil"] or [])]
+    zl = soll_ist(snap, regeln, raster, plan, jetzt_utc, aus) if snap else []
+    ist = [z["ist_anteil"] for z in zl if z["ist_anteil"] is not None]
+    soll = [a for z in zl for a in (z["anteil"] or [])]
     kenn = f"Bestzeit-Anteil geplant 7 T Ø {100 * statistics.mean(ist):.0f} % · Raster Ø {100 * statistics.mean(soll):.0f} %" if ist and soll else ""
     teile = [stand, teil_raster] + ([kenn] if kenn else []) + [f"ℹ️ {i}" for i in info]   # kenn: Ø Anteil am Tageshoch der geplanten Slots (7 T) und des Rasters
+    if plan_unklar:
+        return f"{WARN} {NAME}: unklar ({plan_unklar}) · " + " · ".join(warn + teile)
     if warn:
         return f"{WARN} {NAME}: " + " · ".join(warn) + " · " + " · ".join(teile)
     return f"{NAME}: " + " · ".join(teile) + " · 0 Slots ausserhalb der Fenster"
@@ -787,14 +864,24 @@ def selbsttest():
         r, q, g = wahl(gut)
         ok(r["youtube"] == ["10:05", "16:05"] and r["reel_igfb"] == ["12:15", "18:15"] and q == "schnappschuss" and not g, f"A1 gültig: {r['youtube']} {q} {g}")
         ok(r["pin"] == R["raster"]["pin"] and r["bild"] == R["raster"]["bild"], "A1 Formate ohne Eintrag bleiben beim Raster 18.10.")
-        r, q, g = raster_fuer_planung(R, J, os.path.join(tmp, "gibt_es_nicht.json"))
-        ok(q == "rückfall" and r["youtube"] == ["07:20", "16:05"] and "fehlt" in g[0], f"A2 fehlender Schnappschuss: {q} {g}")
+        n2 = []
+        r, q, g = raster_fuer_planung(R, J, os.path.join(tmp, "gibt_es_nicht.json"), n2)
+        ok(q == "rückfall" and r["youtube"] == ["16:05"] and r["reel_igfb"] == ["12:15", "20:15"] and "fehlt" in g[0]
+           and [(a, f) for a, f, _ in n2] == [("entfällt", "youtube")],
+           f"A2 fehlender Schnappschuss: Raster 18.10., YouTube 07:20 entfällt (Sperrfenster, kein Entscheid): {q} {g} {r['youtube']} {n2}")
         with open(os.path.join(tmp, "kaputt.json"), "w") as f:
             f.write("{nicht json")
         ok(raster_fuer_planung(R, J, os.path.join(tmp, "kaputt.json"))[1] == "rückfall", "A3 unlesbarer Schnappschuss")
         ok(wahl(gut, J + timedelta(days=10.5))[1] == "rückfall", "A4 Köder: 10,5 Tage alt muss zurückfallen")
         ok(wahl(gut, J + timedelta(days=9.5))[1] == "schnappschuss", "A4 echter Fall: 9,5 Tage alt gilt noch")
         ok(wahl(gut, J - timedelta(days=2))[1] == "rückfall", "A5 Stand in der Zukunft muss zurückfallen")
+        n7 = []
+        r, q, g = raster_fuer_planung(R, J + timedelta(days=10.5), snap_datei(gut), n7)
+        ok(q == "rückfall" and r["youtube"] == ["10:05", "16:05"] and r["reel_igfb"] == ["12:15", "20:15"]
+           and [(a, f) for a, f, _ in n7] == [("ersetzt", "youtube")] and "07:20 → 10:05" in n7[0][2],
+           f"A7 Prüfer 21.12.: Rückfall (10,5 T alt) nimmt für YouTube 07:20 die Entscheid-Zeit 10:05, Reel bleibt 18.10.: {r} {n7}")
+        r, q, g = wahl(dict(gut, marke="6394001"))
+        ok(q == "rückfall" and r["youtube"] == ["10:05", "16:05"], f"A8 ungültiger Schnappschuss: Entscheid-Zeit gilt trotzdem (Fenster = Beleg): {r['youtube']} {g}")
         for was, aend in (("23 Stunden", lambda s: s["bestzeit"]["youtube"]["3"].pop()),
                           ("Wochentag fehlt", lambda s: s["bestzeit"]["tiktok"].pop("7")),
                           ("negativer Wert", lambda s: s["bestzeit"]["instagram"]["1"].__setitem__(5, -1)),
@@ -835,27 +922,30 @@ def selbsttest():
                                   "beleg": {"metricool": {"youtube": [0.30, 0.90]}, "eigen": {"youtube_short": [[0.5, 20], [1.5, 20]]}}}
         reel = gut["entscheide"][1]
         r, q, g = nur({"youtube": ["10:05", "13:05", "16:05"]})
-        ok(r["youtube"] == ["07:20", "16:05"] and r["reel_igfb"] == ["12:15", "18:15"] and g, f"B1 Takt (3 statt 2 Zeiten): {r['youtube']} {g}")
+        ok(r["youtube"] == ["10:05", "16:05"] and r["reel_igfb"] == ["12:15", "18:15"] and "Zeiten statt" in (g[0] if g else ""),
+           f"B1 Takt (3 statt 2 Zeiten): YouTube verworfen, Rückfall nimmt die Entscheid-Zeit 10:05 statt 07:20: {r['youtube']} {g}")
         r, q, g = nur({"youtube": ["10:5", "16:05"]})
-        ok(r["youtube"] == ["07:20", "16:05"] and g, "B2 Uhrzeit nicht HH:MM")
+        ok(r["youtube"] == ["10:05", "16:05"] and "HH:MM" in (g[0] if g else ""), f"B2 Uhrzeit nicht HH:MM: {r['youtube']} {g}")
         r, q, g = nur({"youtube": ["10:05", "11:00"]}, [stark("07:20", "10:05"), stark("16:05", "11:00"), reel])
-        ok(r["youtube"] == ["07:20", "16:05"] and "Abstand" in (g[0] if g else ""), f"B3 Köder Abstand 55 min: {g}")
+        ok(r["youtube"] == ["10:05", "16:05"] and "Abstand" in (g[0] if g else ""), f"B3 Köder Abstand 55 min: {r['youtube']} {g}")
         r, q, g = nur({"youtube": ["10:05", "11:35"]}, [stark("07:20", "10:05"), stark("16:05", "11:35"), reel])
-        ok(r["youtube"] == ["10:05", "11:35"], f"B3 echter Fall Abstand 90 min: {r['youtube']} {g}")
+        ok(r["youtube"] == ["10:05", "11:35"] and not g, f"B3 echter Fall Abstand 90 min: {r['youtube']} {g}")
         r, q, g = nur({"youtube": ["08:30", "16:05"]}, [stark("07:20", "08:30"), reel])
-        ok(r["youtube"] == ["07:20", "16:05"] and "Sperrfenster" in (g[0] if g else ""), f"B4 Köder Sperrfenster 08:30: {g}")
+        ok(r["youtube"] == ["16:05"] and "Sperrfenster" in (g[0] if g else ""),
+           f"B4 Köder Sperrfenster 08:30 (auch der Entscheid zeigt ins Fenster → 07:20 entfällt statt geplant): {r['youtube']} {g}")
         r, q, g = nur({"youtube": ["09:05", "16:05"]}, [stark("07:20", "09:05"), reel])
-        ok(r["youtube"] == ["09:05", "16:05"], f"B4 echter Fall 09:05 = Ende des Fensters (offen): {r['youtube']} {g}")
+        ok(r["youtube"] == ["09:05", "16:05"] and not g, f"B4 echter Fall 09:05 = Ende des Fensters (offen): {r['youtube']} {g}")
         r, q, g = nur({"linkedin": ["10:00"]})
         ok(r["youtube"] == ["10:05", "16:05"] and "linkedin" not in r and g, "B5 unbekanntes Format fällt weg, der Rest gilt")
         r, q, g = nur({}, [reel])
-        ok(r["youtube"] == ["07:20", "16:05"] and "kein Entscheid" in (g[0] if g else ""), f"B6 Köder geänderte Zeit ohne Entscheid: {g}")
+        ok(r["youtube"] == ["16:05"] and "kein Entscheid" in (g[0] if g else ""), f"B6 Köder geänderte Zeit ohne Entscheid (07:20 entfällt): {r['youtube']} {g}")
         r, q, g = nur({}, [dict(gut["entscheide"][0], alt="09:00"), reel])
-        ok(r["youtube"] == ["07:20", "16:05"] and "weggefallen" in (g[0] if g else ""), f"B7 Köder Entscheid ersetzt eine Zeit, die nicht im Raster stand: {g}")
+        ok(r["youtube"] == ["16:05"] and "weggefallen" in (g[0] if g else ""),
+           f"B7 Köder Entscheid ersetzt eine Zeit, die nicht im Raster stand (gilt auch nicht als Entscheid-Zeit für 07:20): {r['youtube']} {g}")
         schwach = {"format": "youtube", "alt": "07:20", "neu": "10:05",
                    "beleg": {"metricool": {"youtube": [0.80, 0.85]}, "eigen": {"youtube_short": [[1.0, 3], [1.0, 3]]}}}
         r, q, g = nur({}, [schwach, reel])
-        ok(r["youtube"] == ["10:05", "16:05"], f"B8 echter Fall: 07:20 im Sperrfenster → Verlegen gilt auch mit schwachem Beleg: {g}")
+        ok(r["youtube"] == ["10:05", "16:05"] and not g, f"B8 echter Fall: 07:20 im Sperrfenster → Verlegen gilt auch mit schwachem Beleg (kein Rückfall): {g}")
         def reel_mit(mc_ig=(0.48, 0.79), mc_fb=(0.59, 0.79), ig=((0.90, 16), (2.02, 19)), fb=((0.65, 17), (6.00, 19)), ohne=()):
             b = {"metricool": {"instagram": list(mc_ig), "facebook": list(mc_fb)},
                  "eigen": {"instagram_reel": [list(ig[0]), list(ig[1])], "facebook_reel": [list(fb[0]), list(fb[1])]}}
@@ -863,7 +953,7 @@ def selbsttest():
                 b.pop(k)
             return [gut["entscheide"][0], {"format": "reel_igfb", "alt": "20:15", "neu": "18:15", "beleg": b}]
         r, q, g = nur({}, reel_mit())
-        ok(r["reel_igfb"] == ["12:15", "18:15"], f"B9 echter Fall 21.12. (Instagram +31, Facebook +20, 2,24× / 9,2×): {g}")
+        ok(r["reel_igfb"] == ["12:15", "18:15"] and not g, f"B9 echter Fall 21.12. (Instagram +31, Facebook +20, 2,24× / 9,2×): {g}")
         r, q, g = nur({}, reel_mit(mc_fb=(0.59, 0.74)))
         ok(r["reel_igfb"] == ["12:15", "20:15"] and r["youtube"] == ["10:05", "16:05"] and "Metricool" in (g[0] if g else ""), f"B10 Köder Metricool +15: {g}")
         r, q, g = nur({}, reel_mit(ig=((0.90, 16), (0.99, 19))))
@@ -874,6 +964,20 @@ def selbsttest():
         ok(r["reel_igfb"] == ["12:15", "20:15"] and "fehlt" in (g[0] if g else ""), f"B13 Köder Beleg ohne eigene Messung: {g}")
         r, q, g = nur({}, reel_mit(ohne=("metricool",)))
         ok(r["reel_igfb"] == ["12:15", "20:15"] and "fehlt" in (g[0] if g else ""), f"B14 Köder Beleg ohne Metricool: {g}")
+        # B15–B17 Prüfer 21.12.: die Entscheid-Zeit für eine Zeit im Sperrfenster muss selbst taugen (Abstand, HH:MM, richtiges Format)
+        r, q, g = nur({"youtube": ["16:30", "16:05"]}, [stark("07:20", "16:30"), reel])
+        ok(r["youtube"] == ["16:05"] and "Abstand" in (g[0] if g else ""), f"B15 Köder Entscheid-Zeit 16:30 hält den Abstand zu 16:05 nicht → 07:20 entfällt: {r['youtube']} {g}")
+        r, q, g = nur({"youtube": ["10:5", "16:05"]}, [stark("07:20", "10:5"), reel])
+        ok(r["youtube"] == ["16:05"], f"B16 Köder Entscheid-Zeit «10:5» (nicht HH:MM) → 07:20 entfällt: {r['youtube']} {g}")
+        r, q, g = nur({}, [dict(gut["entscheide"][0], format="reel_igfb"), reel])
+        ok(r["youtube"] == ["16:05"], f"B17 Köder Entscheid 07:20→10:05 eines anderen Formats gilt nicht für YouTube: {r['youtube']} {g}")
+        # S. sperrfenster_ersetzen direkt
+        r_s, n_s = sperrfenster_ersetzen(R, {"tiktok": ["08:05"], "youtube": ["10:05", "16:05"]}, gut)
+        ok(r_s == {"tiktok": ["08:05"], "youtube": ["10:05", "16:05"]} and n_s == [], f"S1 ohne Zeit im Fenster: unverändert, keine Notiz: {r_s} {n_s}")
+        Rm = copy.deepcopy(R)
+        Rm["sperrfenster"]["pinterest"] = [["21:00", "01:00"]]
+        r_s, n_s = sperrfenster_ersetzen(Rm, {"pin": ["14:40", "21:50", "00:30"]}, None)
+        ok(r_s == {"pin": ["14:40"]} and [a for a, _, _ in n_s] == ["entfällt", "entfällt"], f"S2 Fenster über Mitternacht, ohne Schnappschuss: {r_s} {n_s}")
         # C. Fenster der geplanten Slots
         def slot(fmt, termin, status="geplant"):
             return {"format": fmt, "termin_utc": termin, "status": status}
@@ -977,7 +1081,7 @@ def selbsttest():
         ok(zeile(J, p, aus=set()).startswith(f"{WARN} {NAME}: Rückfall auf Raster 18.10. (Schnappschuss fehlt)"), "F4 fehlender Schnappschuss")
         with open(p["regeln"], "w") as f:
             f.write("{")
-        ok(zeile(J, p, aus=set()).startswith(f"{NAME}: unklar"), "F5 Regeln unlesbar → unklar")
+        ok(zeile(J, p, aus=set()).startswith(f"{WARN} {NAME}: unklar"), "F5 Regeln unlesbar → ⚠️ unklar")
         s = copy.deepcopy(gut)
         s["bestzeit"]["facebook"] = _kurve([10, 12, 20])
         atomar_json(p["regeln"], R)
@@ -985,6 +1089,46 @@ def selbsttest():
         atomar_json(p["schnappschuss"], s)
         z = zeile(J, p, aus=set())
         ok("ℹ️ Entscheid reel_igfb 20:15→18:15 prüfen (Metricool facebook" in z and not z.startswith(WARN), f"F6 Beleg trägt nicht mehr → nur ℹ️: {z}")
+        # F7 Prüfer 21.12.: Plan fehlt / 0 Byte / {} / slots als Liste / Liste statt Objekt → «⚠️ … unklar (Plan …)», nie «0 Slots ausserhalb der Fenster»
+        atomar_json(p["schnappschuss"], gut)
+        for was, inhalt, erwartet in (("fehlt", None, "Plan fehlt"), ("0 Byte", "", "Plan unlesbar: JSONDecodeError"), ("{}", "{}", "Plan ohne slots"),
+                                      ("slots als Liste", '{"slots": []}', "Plan ohne slots"), ("Liste statt Objekt", "[]", "Plan unlesbar: ValueError")):
+            if os.path.exists(p["plan"]):
+                os.remove(p["plan"])
+            if inhalt is not None:
+                with open(p["plan"], "w", encoding="utf-8") as f:
+                    f.write(inhalt)
+            z = zeile(J, p, aus=set())
+            ok(z.startswith(f"{WARN} {NAME}: unklar ({erwartet}) · Schnappschuss 21.12.") and "0 Slots" not in z, f"F7 Plan {was}: {z}")
+        atomar_json(p["plan"], {"slots": {}})
+        z = zeile(J, p, aus=set())
+        ok(z.startswith(f"{NAME}: Schnappschuss 21.12.") and z.endswith(" · 0 Slots ausserhalb der Fenster"), f"F7 echter Fall: lesbarer leerer Plan: {z}")
+        # F8 ein Format fällt zurück → ⚠️ (nicht nur ℹ️); die Entscheid-Zeit steht als ℹ️ dabei
+        s8 = copy.deepcopy(gut)
+        s8["raster"]["youtube"] = ["10:05", "13:05", "16:05"]
+        atomar_json(p["schnappschuss"], s8)
+        z = zeile(J, p, aus=set())
+        ok(z.startswith(f"{WARN} {NAME}: 1 Format(e) zurück auf 18.10. (youtube: 3 Zeiten statt 2") and "ℹ️ Sperrfenster: youtube 07:20 → 10:05" in z,
+           f"F8 Format-Rückfall → ⚠️: {z}")
+        # F9 Auffrischen gescheitert → ⚠️
+        atomar_json(p["schnappschuss"], beispiel_schnappschuss(iso(J - timedelta(days=8))))
+        if os.path.exists(p["marke"]):
+            os.remove(p["marke"])
+
+        def holen_netzfehler(j):
+            raise OSError("Netz weg (Test)")
+        z = zeile(J, p, auffrischen=True, holen_fn=holen_netzfehler, aus=set())
+        ok(z.startswith(f"{WARN} {NAME}: Auffrischen gescheitert (OSError"), f"F9 Auffrischen gescheitert → ⚠️: {z}")
+        # F10 Zeit im Sperrfenster ohne Entscheid (hier ein TikTok-Fenster, TikTok nicht im Schnappschuss-Raster) → entfällt mit ⚠️ (Takt −1)
+        R10 = copy.deepcopy(R)
+        R10["sperrfenster"]["tiktok"] = [["07:00", "09:00"]]
+        atomar_json(p["regeln"], R10)
+        s10 = copy.deepcopy(gut)
+        s10["raster"].pop("tiktok")
+        atomar_json(p["schnappschuss"], s10)
+        z = zeile(J, p, aus=set())
+        ok(z.startswith(f"{WARN} {NAME}: Sperrfenster: tiktok 08:05 entfällt"), f"F10 Zeit im Fenster ohne Entscheid → ⚠️: {z}")
+        atomar_json(p["regeln"], R)
         # G. Kommandozeile als KOPIE an einem anderen Pfad (keine fest verdrahteten Pfade), Exit 0 auch bei ⚠️
         kopie = os.path.join(tmp, "anderswo", "automation")
         os.makedirs(os.path.join(kopie, "data"))
@@ -1006,6 +1150,28 @@ def selbsttest():
             ok(False, f"G2 Kopie --zeiten kein JSON: {rc.stdout[:100]!r} {rc.stderr[-200:]!r}")
         rc = subprocess.run([sys.executable, os.path.join(kopie, "metricool_zeiten.py"), "--zeile", "--bogus"], capture_output=True, text=True, env=env, timeout=60)
         ok(rc.returncode == 2 and not rc.stdout, f"G3 unbekannter Schalter → Exit 2 ohne Zeile: {rc.returncode} {rc.stdout[:60]!r}")
+        atomar_json(os.path.join(tmp, "anderswo", "dropship", "_vorlauf_plan.json"), {"slots": {"kaputt": 5}})
+        rc = subprocess.run([sys.executable, os.path.join(kopie, "metricool_zeiten.py"), "--zeile"], capture_output=True, text=True, env=env, timeout=60)
+        ok(rc.returncode == 0 and rc.stdout.startswith(f"{WARN} {NAME}: unklar (AttributeError"), f"G7 Absturz → «⚠️ … unklar», Exit 0: {rc.returncode} {rc.stdout[:120]!r}")
+        # G6 Prüfer 21.12.: leere METRICOOL_BLOG_ID/_USER_ID = Vorgabe; eine fremde Marke bricht ab (kein Netz: die Prüfung kommt vor dem Abruf)
+        alt_env = {k: os.environ.get(k) for k in ("METRICOOL_BLOG_ID", "METRICOOL_USER_ID")}
+        try:
+            os.environ["METRICOOL_BLOG_ID"], os.environ["METRICOOL_USER_ID"] = "", ""
+            ok(marke_nutzer() == (NUTZER_ID, MARKE_ID), f"G6 leere Variablen → Vorgabe: {marke_nutzer()}")
+            del os.environ["METRICOOL_BLOG_ID"], os.environ["METRICOOL_USER_ID"]
+            ok(marke_nutzer() == (NUTZER_ID, MARKE_ID), "G6 fehlende Variablen → Vorgabe")
+            os.environ["METRICOOL_BLOG_ID"] = "6394001"
+            try:
+                marke_nutzer()
+                ok(False, "G6 Köder: fremde Marke 6394001 muss abbrechen")
+            except ValueError:
+                pass
+        finally:
+            for k, v in alt_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
         rp = runde_parameter(datetime(2026, 12, 21, 18, 0, tzinfo=UTC))
         ok(rp["bestzeit"][0]["fromDate"] == "2026-12-22T00:00:00+01:00" and rp["bestzeit"][0]["toDate"] == "2026-12-28T23:59:59+01:00"
            and [b["socialNetwork"] for b in rp["bestzeit"]] == list(NETZE_KURVE), f"G4 Runde-Parameter Winterzeit: {rp['bestzeit'][0]}")
@@ -1024,8 +1190,40 @@ def selbsttest():
                 ok(q == "schnappschuss" and not g, f"H2 echter Schnappschuss: Raster gilt zu seinem Stand ({q} {g[:2]})")
                 ok(all(len(r[f]) == len(er["raster"][f]) for f in er["raster"]), "H3 echtes Raster: Zahl der Zeiten je Format = vorlauf_regeln.json")
                 ok(er.get("sperrfenster", {}).get("youtube") == [["05:00", "09:05"]], f"H4 Regel «YouTube nie 05:00–09:05» steht in vorlauf_regeln.json: {er.get('sperrfenster')}")
+                rf = raster_fuer_planung(er, von_iso(es["stand"]), os.path.join(tmp, "fehlt.json"))[0]
+                sf_e = sperrfenster(er)
+                im = [f"{f} {z}" for f, zs in rf.items() for z in zs if im_sperrfenster(er["formate"][f]["netze"], minuten(z), sf_e)]
+                ok(not im, f"H5 echte Regeln, Schnappschuss fehlt: keine Rasterzeit im Sperrfenster ({im})")
+                ra, qa, _ = raster_fuer_planung(er, von_iso(es["stand"]) + timedelta(days=11), echt_s)
+                ok(qa == "rückfall" and ra.get("youtube") == es["raster"].get("youtube"),
+                   f"H6 echter Schnappschuss 11 T alt: Rückfall, YouTube nimmt die Entscheid-Zeit ({ra.get('youtube')})")
             except Exception as e:
                 ok(False, f"H echter Schnappschuss: {type(e).__name__}: {str(e)[:120]}")
+        # I. Verdrahtung (Prüfer 21.12.2026)
+        ek = os.path.join(HIER, "engine_keepalive.sh")
+        if os.path.exists(ek):
+            zl = [x for x in open(ek, encoding="utf-8").read().splitlines() if "metricool_zeiten.py" in x and "--zeile" in x and not x.lstrip().startswith("#")]
+            ok(len(zl) == 1 and not zl[0].lstrip().startswith("[ -f") and f"{WARN} {NAME}: unklar" in zl[0],
+               f"I1 Aufseher-Zeile: genau ein Aufruf, ohne «[ -f …] &&» (verschwände sonst still), Ersatzzeile mit ⚠️: {zl}")
+        muster_py = re.compile(r"""(?:environ\.get|getenv)\(\s*["']METRICOOL_(?:BLOG|USER)_ID["']\s*,""")
+        muster_js = re.compile(r"""process\.env\.METRICOOL_(?:BLOG|USER)_ID\s*\?\?""")
+        treffer = []
+        for wurzel, ordner_, dateien in os.walk(HIER):
+            ordner_[:] = [o for o in ordner_ if o != "node_modules"]
+            for d in dateien:
+                if d.endswith((".py", ".mjs", ".js")):
+                    try:
+                        txt = open(os.path.join(wurzel, d), encoding="utf-8", errors="replace").read()
+                    except OSError:
+                        continue
+                    if (muster_py if d.endswith(".py") else muster_js).search(txt):
+                        treffer.append(os.path.relpath(os.path.join(wurzel, d), HIER))
+        ok(not treffer, f"I2 leere METRICOOL_BLOG_ID/_USER_ID ergäbe «» statt der Vorgabe (os.environ.get(…, Vorgabe) → «… or Vorgabe»): {treffer}")
+        pw = os.path.join(HIER, "metricool_planer_wache.py")
+        if os.path.exists(pw):
+            r3 = subprocess.run([sys.executable, "-c", "import metricool_planer_wache as W; print(W.USER, W.BLOG)"], cwd=HIER, capture_output=True, text=True,
+                                env=dict(os.environ, METRICOOL_BLOG_ID="", METRICOOL_USER_ID=""), timeout=60)
+            ok(r3.stdout.split() == [NUTZER_ID, MARKE_ID], f"I3 metricool_planer_wache mit leeren Variablen: {r3.stdout[:60]!r} {r3.stderr[-160:]!r}")
     except Exception as e:
         ok(False, f"Selbsttest abgebrochen: {type(e).__name__}: {str(e)[:200]}")
     finally:
@@ -1073,12 +1271,38 @@ MUTATIONEN = [   # (Name, Stelle, Ersatz) in metricool_zeiten.py — der Selbstt
      "    except (OSError, ValueError):\n        snap = beispiel_schnappschuss(\"2000-01-01T00:00:00Z\")\n    if form_fehler(snap)"),
     ("Ampel ohne Fenster-Warnung", "        warn.append(\"geplante Slots ausserhalb der Fenster: \"", "        info.append(\"geplante Slots ausserhalb der Fenster: \""),
     ("Ampel ohne Rückfall-Warnung", "        warn.append(f\"Rückfall auf Raster 18.10. ({gruende[0]})\")", "        info.append(f\"Rückfall auf Raster 18.10. ({gruende[0]})\")"),
+    # Prüfer 21.12.2026
+    ("Sperrfenster im Rückfall nicht durchgesetzt", "    raster, n = sperrfenster_ersetzen(regeln, raster, roh)\n", "    n = []\n"),
+    ("Zeit im Fenster ohne Entscheid bleibt stehen", "            neu[i] = ersatz\n", "            neu[i] = ersatz or z\n"),
+    ("Entscheid-Zeit im Sperrfenster akzeptiert", "                if im_sperrfenster(netze, minuten(k), sf) or w_abstand(fmt, [k if j == i else x for j, x in enumerate(neu)], regeln, snap):\n",
+     "                if w_abstand(fmt, [k if j == i else x for j, x in enumerate(neu)], regeln, snap):\n"),
+    ("Entscheid-Zeit ohne Abstandsprüfung", " or w_abstand(fmt, [k if j == i else x for j, x in enumerate(neu)], regeln, snap):\n", ":\n"),
+    ("Entscheid einer anderen Zeit akzeptiert", "e.get(\"alt\") != z or ", ""),
+    ("Entscheid eines anderen Formats akzeptiert", "e.get(\"format\") != fmt or ", ""),
+    ("Entscheid-Zeit ohne HH:MM-Prüfung", " or not (isinstance(k, str) and HHMM.match(k)):\n", ":\n"),
+    ("Sperrfenster-Wegfall nur als Info", "            (warn if art == \"entfällt\" else info).append(f\"Sperrfenster: {text}\")", "            info.append(f\"Sperrfenster: {text}\")"),
+    ("Plan unklar verschwiegen", "    if plan_unklar:\n        return f\"{WARN} {NAME}: unklar ({plan_unklar}) · \"", "    if False:\n        return f\"{WARN} {NAME}: unklar ({plan_unklar}) · \""),
+    ("Plan ohne slots gilt als gültig", "        if not isinstance(plan.get(\"slots\"), dict):\n", "        if False:\n"),
+    ("Format-Rückfall nur als Info", "        warn.append(f\"{len(gruende)} Format(e) zurück auf 18.10. ({gruende[0]})\")", "        info.append(f\"{len(gruende)} Format(e) zurück auf 18.10. ({gruende[0]})\")"),
+    ("Auffrisch-Fehler nur als Info", "        (warn if \"gescheitert\" in notiz else info).append(notiz)", "        info.append(notiz)"),
+    ("Regeln unklar ohne ⚠️", "        return f\"{WARN} {NAME}: unklar (vorlauf_regeln.json nicht lesbar", "        return f\"{NAME}: unklar (vorlauf_regeln.json nicht lesbar"),
+    ("Absturz-Zeile ohne ⚠️", "            print(f\"{WARN} {NAME}: unklar ({type(e).__name__}", "            print(f\"{NAME}: unklar ({type(e).__name__}"),
+    ("fremde Marke beim REST-Abruf erlaubt", "    if blog != MARKE_ID:\n        raise ValueError(", "    if False:\n        raise ValueError("),
+    ("leere Umgebungsvariable gilt als Marke", "    blog = os.environ.get(\"METRICOOL_BLOG_ID\") or MARKE_ID\n", "    blog = os.environ.get(\"METRICOOL_BLOG_ID\", MARKE_ID)\n"),
 ]
 MUTATIONEN_VORLAUF = [   # (Name, Stelle, Ersatz) in social_vorlauf.py — dessen Selbsttest MUSS rot werden
     ("Tageskappe weg", "if len(vorhanden) >= len(zeiten) or _belegt(vorhanden, hhmm, zeiten):", "if _belegt(vorhanden, hhmm, zeiten):"),
     ("Belegt-Zuordnung weg (nur Kappe)", "if len(vorhanden) >= len(zeiten) or _belegt(vorhanden, hhmm, zeiten):", "if len(vorhanden) >= len(zeiten):"),
-    ("Rasterwahl ignoriert den Schnappschuss", "    if MZ is None:\n        return regeln[\"raster\"]", "    if True:\n        return regeln[\"raster\"]"),
-    ("Rasterwahl ohne Rückfall bei Fehler", "    except Exception:\n        return regeln[\"raster\"]  # Rückfall", "    except ZeroDivisionError:\n        return regeln[\"raster\"]  # Rückfall"),
+    ("Rasterwahl ignoriert den Schnappschuss", "    if MZ is None:\n        return _sperrfrei(regeln, regeln[\"raster\"])", "    if True:\n        return _sperrfrei(regeln, regeln[\"raster\"])"),
+    ("Rasterwahl ohne Rückfall bei Fehler", "    except Exception:\n        return _sperrfrei(regeln, regeln[\"raster\"])  # Rückfall",
+     "    except ZeroDivisionError:\n        return _sperrfrei(regeln, regeln[\"raster\"])  # Rückfall"),
+    # Prüfer 21.12.2026
+    ("Sperrfenster beim Anlegen nicht geprüft", "                    if _sperr_netz(regeln, fmt, t.astimezone(TZ).hour * 60 + t.astimezone(TZ).minute):\n", "                    if False:\n"),
+    ("Rückfall ohne Sperrfenster-Filter", "    return {fmt: [z for z in zeiten if not _sperr_netz(regeln, fmt, int(z[:2]) * 60 + int(z[3:]))] for fmt, zeiten in raster.items()}",
+     "    return {fmt: list(zeiten) for fmt, zeiten in raster.items()}"),
+    ("Tageskappe nach Termin statt Rasterplatz", "lb = von_iso(x.get(\"basis_utc\") or x[\"termin_utc\"]).astimezone(TZ)", "lb = von_iso(x[\"termin_utc\"]).astimezone(TZ)"),
+    ("Tageskappe zählt neue Slots des Laufs nicht mit", "                je_tag.setdefault((fmt, tag), []).append(h * 60 + m)\n", "                pass\n"),
+    ("Selbsttest nicht hermetisch", "    ZEITEN_PFAD = os.path.join(_zeiten_tmp, \"kein_schnappschuss.json\")", "    ZEITEN_PFAD = None"),
 ]
 
 
@@ -1103,6 +1327,9 @@ def mutation():
                 for m in ("metricool_planer_wache.py", "social_formate.py"):
                     shutil.copy(os.path.join(HIER, m), os.path.join(auto, m))
                 shutil.copy(os.path.join(HIER, "data", "vorlauf_regeln.json"), os.path.join(auto, "data", "vorlauf_regeln.json"))
+                echt = os.path.join(REPO, "dropship", "metricool_schnappschuss.json")   # Prüfer 21.12.: sonst fiele «Selbsttest nicht hermetisch» in der Kopie nie auf
+                if os.path.exists(echt):
+                    shutil.copy(echt, os.path.join(d, "dropship", "metricool_schnappschuss.json"))
                 with open(os.path.join(auto, "social_vorlauf.py"), "w", encoding="utf-8") as f:
                     f.write(vorlauf)
                 ziel = [sys.executable, os.path.join(auto, "social_vorlauf.py"), "--selbsttest"]
@@ -1171,12 +1398,13 @@ def main(argv):
         try:
             print(zeile(j, p, auffrischen="--auffrischen" in args))
         except Exception as e:
-            print(f"{NAME}: unklar ({type(e).__name__}: {str(e)[:100]})")
+            print(f"{WARN} {NAME}: unklar ({type(e).__name__}: {str(e)[:100]})")
         return 0
     regeln = laden(p["regeln"])
     if m == "--zeiten":
-        r, q, g = raster_fuer_planung(regeln, j, p["schnappschuss"])
-        print(json.dumps({"quelle": q, "gruende": g, "raster": r}, ensure_ascii=False))
+        sfn = []
+        r, q, g = raster_fuer_planung(regeln, j, p["schnappschuss"], sfn)
+        print(json.dumps({"quelle": q, "gruende": g, "raster": r, "sperrfenster": [x[2] for x in sfn]}, ensure_ascii=False))
         return 0
     if m == "--soll-ist":
         r, q, g = raster_fuer_planung(regeln, j, p["schnappschuss"])

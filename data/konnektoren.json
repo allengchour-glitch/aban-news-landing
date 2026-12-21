@@ -1,7 +1,7 @@
 {
   "_hinweis": "Inventar der verbundenen claude.ai-Konnektoren (ListConnectors). Werkzeug tools/konnektoren_inventar.py (--zeile, --pruefen, --abgleich); Ablauf dropship/KONNEKTOREN-AUTOMATIK-2112.md. Kein At-Zeichen (Mailadressen), keine Personendaten, keine Schlüssel; Werbekonto-IDs sind erlaubt.",
   "bericht": "dropship/KONNEKTOREN-AUTOMATIK-2112.md",
-  "gemessen_utc": "2026-12-21T17:44:28Z",
+  "gemessen_utc": "2026-12-21T18:51:00Z",
   "abgleich_datum": "2026-12-21",
   "konnektoren": [
     {
@@ -30,9 +30,10 @@
         "automation/metricool-schedule.mjs",
         "automation/metricool_planer_wache.py",
         "automation/social_lernen.mjs",
-        "Routine: Selbstlernen Werbestil [trig_01D6CAfpv4LjfFFd3K6QwXyP]"
+        "Routine: Selbstlernen Werbestil [trig_01D6CAfpv4LjfFFd3K6QwXyP]",
+        "Routine: Buchhaltung: Monatslauf [trig_01RmUDXibLKWqJuq4e8rekae]"
       ],
-      "rhythmus": "Poster nach Takt über den REST-Schlüssel (Reel 12 h, TikTok 6 h, Shorts 8 h, Karussell 24 h, Pinterest 48 h); Planer-Wache stündlich; Lernen alle 6 h; der Konnektor selbst wöchentlich Mo 07:17 Zürich",
+      "rhythmus": "Poster nach Takt über den REST-Schlüssel (Reel 12 h, TikTok 6 h, Shorts 8 h, Karussell 24 h, Pinterest 48 h); Planer-Wache stündlich; Lernen alle 6 h; der Konnektor selbst wöchentlich Mo 07:17 Zürich; dazu monatlich am 4. als zweiter Leseweg der Werbekosten in der Buchhaltung (Prompt seit 21.12. 18:31 UTC, erster Lauf 04.01.2027)",
       "kosten_grenze": "im Metricool-Abo; über den Konnektor NIE createScheduledPost oder updateScheduledPost (umgeht Ledger und Doppelpost-Sperre); nur Videos, Karussells, Pins",
       "stand_datum": "2026-12-21",
       "hinweis": "Marke 6227837: Google Ads 7198263241 und TikTok Ads 7691398659300179974 verbunden, Meta Ads nicht (Späher 21.12.). Die KI-Büro-Routine erwartet Metricool, hat den Konnektor aber nicht angehängt (get_trigger 21.12.)."
@@ -43,13 +44,14 @@
       "zweck": "Werbekonten, Merchant Center und GA4 lesen; Werbeänderungen nur als Entwurf",
       "in_automatik": "ja",
       "wo": [
-        "Routine: Werbe-Wache täglich",
+        "Routine: Werbe-Wache täglich [trig_01XQdM2E2k9m2ctxoUZBCrQy]",
+        "Routine: Buchhaltung: Monatslauf [trig_01RmUDXibLKWqJuq4e8rekae]",
         "automation/ads_wache_auswerten.py",
         "tools/ads_wache.md",
         "automation/merchant_sperren_klassen.py"
       ],
-      "rhythmus": "täglich 20:08 UTC in der Werbe-Wache (Kette bis zum Werbe-Neustart 26.12. bzw. 04.01.2027, danach Kontrolle alle 8 h); Merchant-Sperren-Stand durch die Sitzung",
-      "kosten_grenze": "Tarif Starter; Lesen frei, Recherche-Budget 500 je Monat (128 verbraucht, Preis je Aufruf ungeprüft); Schreiben NUR als Entwurf mit dem wörtlichen Ja des Betreibers zum gezeigten Entwurf",
+      "rhythmus": "täglich 10:52 Zürich in der Werbe-Wache (Cron trig_01XQdM…, ab 22.12.; ersetzt die Einmal-Kette, deren letzter Lauf 21.12. 20:08 UTC); monatlich am 4. um 08:47 Zürich in der Buchhaltung (Google google_ads_run_gaql, Microsoft, Meta meta_insights; erster Lauf 04.01.2027); Merchant-Sperren-Stand durch die Sitzung",
+      "kosten_grenze": "Tarif Starter; Lesen frei, Recherche-Budget 500 je Monat (137 verbraucht, davon 8 am 21.12., laut HYPD init 21.12. 18:13 UTC, Prüfer; Preis je Aufruf ungeprüft); Schreiben NUR als Entwurf mit dem wörtlichen Ja des Betreibers zum gezeigten Entwurf",
       "stand_datum": "2026-12-21",
       "hinweis": "Ausgewählt (gemessen 21.12.): Google Ads 7198263241, Merchant 5797470070, GA4 561291627, Meta act_1009159934884793, Microsoft 189309385; Search Console und Tag Manager verbunden, aber nicht ausgewählt; der Instagram-Boost läuft über ein anderes Meta-Konto (1015994337542948)."
     },
@@ -90,10 +92,11 @@
       "zweck": "Werbekonto lesen (Ausgaben, Klicks) für die Werbe-Wache",
       "in_automatik": "ja",
       "wo": [
-        "Routine: Werbe-Wache täglich",
+        "Routine: Werbe-Wache täglich [trig_01XQdM2E2k9m2ctxoUZBCrQy]",
+        "Routine: Buchhaltung: Monatslauf [trig_01RmUDXibLKWqJuq4e8rekae]",
         "dropship/ADS-AUTOMATION-2112.md"
       ],
-      "rhythmus": "täglich in der Werbe-Wache (report_integrated_get)",
+      "rhythmus": "täglich 10:52 Zürich in der Werbe-Wache (report_integrated_get; Cron ab 22.12.); monatlich am 4. in der Buchhaltung (report_integrated_get, erster Lauf 04.01.2027)",
       "kosten_grenze": "Konto 7691398659300179974 (gemessen 21.12.); schreibt OHNE Freigabe im Werkzeug: darum nur lesen, ausser innerhalb des Deckels CHF 10 je Tag über alle Plattformen; nie Guthaben nachladen",
       "stand_datum": "2026-12-21"
     },
@@ -238,12 +241,12 @@
       "zweck": "Werbekonten lesen und schreiben (Testphase abgelaufen)",
       "in_automatik": "gesperrt",
       "wo": [
-        "Routine: Buchhaltung: Monatslauf [trig_01RmUDXibLKWqJuq4e8rekae]"
+        "dropship/BUCHHALTUNG-STEUERN.md"
       ],
       "rhythmus": "—",
       "kosten_grenze": "gesperrt (Abo nötig): nicht aufrufen",
       "stand_datum": "2026-12-21",
-      "hinweis": "Der Buchhaltungs-Prompt liest die Werbekonten noch «lesend (Opus Growth)» (get_trigger 21.12.): vor dem 04.01.2027 auf HYPD, Metricool und TikTok Ads umstellen."
+      "hinweis": "Keine Routine baut mehr darauf: die Buchhaltung (trig_01RmUDXibLKWqJuq4e8rekae) liest die Werbekonten seit 21.12. 18:31 UTC über HYPD, TikTok Ads und Metricool, ihr Prompt sagt «Opus Growth ist gesperrt, nicht aufrufen» (get_trigger 21.12. 18:40 UTC); die Ablaufbeschreibung in dropship/BUCHHALTUNG-STEUERN.md ist nachgezogen."
     },
     {
       "name": "AnythingMCP",
@@ -554,15 +557,11 @@
       "kurz": "GitHub-MCP",
       "zweck": "Actions-Läufe ansehen, PRs mergen (eingebauter Server, in dieser Organisation abgeschaltet)",
       "in_automatik": "gesperrt",
-      "wo": [
-        "Routine: Auswahl-Lauf täglich prüfen [trig_014AWnT1TSnjdfVuQ9wJdyqw]",
-        "Routine: Mengenrabatt wöchentlich messen [trig_01V6qnrrKBSNQEzHzGc64VDp]",
-        "Routine: Krypto-Wochenroutine [trig_014aHh82mkc8RPpV1bQ3Qvzd]"
-      ],
+      "wo": [],
       "rhythmus": "—",
       "kosten_grenze": "Ersatz ist gh api (REST); von mcp__github__ bleiben nur subscribe_pr_activity und unsubscribe_pr_activity",
       "stand_datum": "2026-12-21",
-      "hinweis": "Die drei Prompts nennen mcp__github__actions_list, update_pull_request, merge_pull_request (get_trigger 21.12.). Indiz: dropship/mengenrabatt_ledger.txt auf main ohne neue Zeile seit 27.10."
+      "hinweis": "Auswahl-Lauf (trig_014AWnT1TSnjdfVuQ9wJdyqw) und Mengenrabatt (trig_01V6qnrrKBSNQEzHzGc64VDp) rufen seit 21.12. 18:32 UTC nur noch gh api auf (get_trigger 21.12. 18:40 UTC). Die Krypto-Wochenroutine (trig_014aHh82mkc8RPpV1bQ3Qvzd) nennt in Schritt 5 weiter mcp__github__actions_list; sie gehört nicht zum Shop (Prompt: «betrifft NUR tools/trading/ und docs/KRYPTO-*») und bleibt unverändert (Sitzung 21.12.): darum kein Anker und keine Warnung in dieser Shop-Ampel. Indiz von vorher: dropship/mengenrabatt_ledger.txt auf main ohne neue Zeile seit 27.10."
     }
   ],
   "nicht_verbunden": [

@@ -50,6 +50,12 @@ fi
 # Sekunde 0 — bei 11 s kam der Drop sonst oft gar nicht vor. Lautheit per loudnorm auf -14 LUFS (Plattform-Norm)
 # statt «volume=0.8» (Stücke lagen zwischen -9 und -15 LUFS).
 MUSIK_START="${MUSIK_START:-0}"
+# 21.12.2026 (kurze Stuecke, z. B. Suno «Licht auf Gold», 16,4 s): reichte die Musik ab MUSIK_START nicht bis zum Reel-Ende, fuellte apad
+# den Rest mit Stille (Zweig STIMME/LAUTHEIT_2PASS) bzw. schnitt -shortest das Bild samt Schlusskarte ab (Zweig ohne). musik_reicht.py misst
+# das HOERBARE Ende des Stuecks: passt der Start nicht, nimmt es einen gemessenen Einstieg, bei dem es reicht, sonst Start 0 (Regel wie
+# reel/musik_tauschen.py); ist das Stueck insgesamt kuerzer als das Reel -> Exit 6, es entsteht KEIN Reel mit stillem Schluss.
+# Test: automation/musik_reicht_test.py (Reel 20 s + Stueck 16,4 s).
+MUSIK_START="$(python3 "$HERE/musik_reicht.py" "$MUSIC" "$MUSIK_START" "$DUR")" || { echo "make_reel: Musik $(basename "$MUSIC") reicht nicht fuer ${DUR} s Reel - Abbruch statt stillem Schluss" >&2; exit 6; }
 # Stimme (23.09.2026, A/B): STIMME=<wav aus voiceover.py> legt die Sprache ab STIMME_START (0.4 s) ueber die Musik.
 # Die Musik laeuft als Bett (-20 LUFS) und wird per sidechaincompress unter der Stimme geduckt; die fertige Mischung
 # geht ZWEISTUFIG (messen, dann linear) auf -14 LUFS, 48 kHz Stereo. Gemessen 23.09.: die einstufige Fassung unten

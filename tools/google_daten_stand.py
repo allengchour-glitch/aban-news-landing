@@ -15,15 +15,20 @@ Wer startet DICH? --zeile: automation/engine_keepalive.sh (ein Aufruf bei den Am
 BEFEHLE
   --merchant-sperren AUS.json SEITE… [--ohne-shop]  Seiten von HYPD merchant_center_list_disapproved_products (Datei des Harness; die letzte,
         kleine Seite darf eine Kurzzeilen-Datei sein, siehe unten) → AUS.json (lebende Sperren je Feed-Sprache und Klasse) und erneuert
-        dropship/_merchant_sperren_stand.json im bestehenden Format (+ codes_je_sprache). Abbruch, wenn die letzte Seite ein nextPageToken hat,
-        eine mittlere keines, oder eine Zeile doppelt kommt. --ohne-shop: kein Abgleich mit dem Shop (dann gilt «lebend» als unbekannt).
+        dropship/_merchant_sperren_stand.json im bestehenden Format (+ codes_je_sprache, feed_labels, je Angebot erstellt/wartezustand).
+        Abbruch, wenn die letzte Seite ein nextPageToken hat, eine mittlere keines, oder eine Zeile doppelt kommt (Schlüssel: Sprache, Feed-Label,
+        Angebot — ein zweites Feed-Label ist KEIN Doppel, es wird gezählt). --ohne-shop: kein Abgleich mit dem Shop («lebend» unbekannt).
+        IMPORT-WARTEZUSTAND (Prüfer 21.12.): vorläufige Crawl-Codes (…pending…, …slow_crawl) an Produkten, die jünger als 72 h sind (Shopify
+        createdAt), zählen NICHT als lebende Sperre und lösen keinen Klassen-Alarm aus — eigene Zahl import_warten; ab 72 h zählen sie voll.
   --shopify AUS.json [JJJJ-MM-TT]   Bestellungen ab Tag − 12 (Kaufabgleich) + Landeseiten 28 T (ShopifyQL, Menschen, CH/LI) → AUS.json.
         Beide Abfragen mit Unsinn-Gegenprobe (Datum 2031 / Land «Atlantis» müssen 0 liefern). Speichert nur Host der Landeseite, keine Kundendaten.
   --eintragen STAND.json [--trocken]   prüfen, rechnen, idempotent ablegen: dropship/google-daten/JJJJ-MM-TT.json + Zeile in dropship/_google_daten.tsv
-        (Exit 0 geschrieben/unverändert, 2 abgelehnt = nichts geschrieben)
+        (Exit 0 geschrieben/unverändert · 1 geschrieben, aber EINE Quelle abgelehnt/unklar (Merchant-Quersumme oder GA4-Sitzungssumme) — Grund
+        steht da, neu abschreiben und erneut eintragen · 2 abgelehnt = nichts geschrieben)
   --zeile                            die Ampelzeile (Exit 0, sobald sie gedruckt ist — auch bei ⚠️ und «unklar»)
   --bericht                          Kennzahlen, Regeln, Gründe (Exit 0 ok, 1 ⚠️, 2 unklar)
-  --arbeitslisten [JJJJ-MM-TT]       Arbeitslisten aus dem jüngsten (oder genannten) Stand → dropship/google-daten/arbeit_JJJJ-MM-TT.md (nur Listen)
+  --arbeitslisten [JJJJ-MM-TT]       Arbeitslisten aus dem jüngsten (oder genannten) Stand → dropship/google-daten/arbeit_JJJJ-MM-TT.md (nur Listen;
+        Abschnitt 7 «Preise» aus dem Trockenlauf-Bericht dropship/PREIS-BENCHMARK-1612.md, wenn er höchstens 7 T alt ist — nie --scharf)
   --pfad                             wohin geschrieben würde (der Selbsttest fragt das die Kopie, BEVOR er sie schreiben lässt)
   --selbsttest                       Fälle je Regel + Gegenproben, Befehle an einer Kopie an einem anderen Pfad (kein Netz, nur Wegwerf-Ordner)
   --mutation                         jede Schutzbedingung einzeln ausgebaut: der Selbsttest der Kopie MUSS fallen
@@ -34,9 +39,16 @@ EINGABE STAND.json (Dateipfade absolut; «DATEI@N» = Antwort ab startRow N, «e
    "quelle": {"merchant": "…", "gsc": "…", "ga4": "…", "shopify": "…"},           je gelieferter Quelle ein Text
    "merchant": {"konto_probleme": n,                                               merchant_center_list_account_issues: Zahl der issues
                 "leistung_tage": [["JJJJ-MM-TT","ORGANIC"|"ADS",klicks,impr], …] oder {"datei": …}   performance [date, marketing_method], heute−14 … gestern
+                "leistung_summe": {"7t": [["ORGANIC",klicks,impr], ["ADS",klicks,impr]], "vorwoche": […]}   performance [marketing_method] je 7-T-Fenster
+                                  (Pflicht, wenn leistung_tage abgeschrieben ist; Klicks exakt, Impressionen ± max(2; 0,1 %) — gemessen 21.12.:
+                                  Tageszeilen ADS 7'584 gegen Summe 7'585)
                 "versand_veraltet_prozent": x oder null,                           wöchentliche Feed-Stichprobe (sonst null)
                 "sperren": {"datei": "<AUS.json von --merchant-sperren>"},
-                "angebote_28t": [["shopify_zz_<pid>_<vid>","Titel","ORGANIC",impr,klicks], …] oder {"datei": …}},
+                "angebote_28t": [["shopify_zz_<pid>_<vid>","Titel","ORGANIC",impr,klicks], …] oder {"datei": …},
+                "angebote_summe": [["ORGANIC",klicks,impr], …]}                     performance [marketing_method] 28 T (Pflicht bei abgeschriebener
+                                  Liste; Gratis-Klicks exakt, Impressionen der Liste ≤ Summe — Google meldet Angebote unter ~20 Impr. mit 0)
+  Weicht eine Merchant-Quersumme ab, wird NUR Merchant abgelehnt (Tagesdatei: {"fehlt": …, "zustand": "abgelehnt"}); weicht die GA4-Sitzungssumme
+  mehr als 2 % ab, wird NUR GA4 «unklar» — der Rest des Stands wird eingetragen (Exit 1). Sekunden und Warenkörbe bleiben exakt (sonst Exit 2).
    "gsc": {"tage_land": ["DATEI", "DATEI@250"], "seiten": [...], "anfrage_seite": [...],   OpenSEO: [date,country] / [page] / [query,page], 28 T
            "seiten_7t": [...], "seiten_vorwoche": [...]},                          nur montags (beide oder keines)
    "ga4": {"tage": [["JJJJ-MM-TT",sitzungen,sekunden,warenkoerbe], …], "tage_summe": [sitzungen,sekunden,warenkoerbe],
@@ -46,20 +58,30 @@ EINGABE STAND.json (Dateipfade absolut; «DATEI@N» = Antwort ab startRow N, «e
   Quersummen ungleich «totals» → abgelehnt, nichts geschrieben.
 KURZZEILEN (letzte, inline gekommene Sperren-Seite):  «# seite=2 zeilen=24 nextPageToken=null», dann je Zeile
   «de 15448803934593 56053019181441 image_unwanted_overlays:FREE_LISTINGS,SHOPPING_ADS item_limit_reached_ads_css:SHOPPING_ADS».
+  Erste Spalte = Sprache aus der id; mit Feed-Label «de~EUR_123» (ohne Label gilt CHF_99383214465 — sobald es ein zweites Label gibt, immer mit Label).
 
 KENNZAHLEN (je Quelle 8, gerechnet vom Werkzeug):
-  merchant  konto_probleme · abgelehnt_lebend (Angebote mit Gratis-Sperre, Variante lebt, ACTIVE, im Google-Kanal) · abgelehnt_lebend_de ·
-            gratis_klicks_7t [7 T, Vorwoche] · gratis_impr_7t · bezahlt_klicks_7t · versand_veraltet_prozent · feed_sprachen
+  merchant  konto_probleme · abgelehnt_lebend (Angebote mit Gratis-Sperre, Variante lebt, ACTIVE, im Google-Kanal; OHNE Import-Wartezustand) ·
+            abgelehnt_lebend_de · gratis_klicks_7t [7 T, Vorwoche] · gratis_impr_7t · bezahlt_klicks_7t · versand_veraltet_prozent · feed_sprachen
+            (daneben im Tagesstand, nicht im Ledger: import_warten, import_warten_de, wartezustand je Code, feed_labels)
   gsc       klicks_7t [7 T, Vorwoche] · impr_7t · klicks_28t · impr_28t · ch_anteil_prozent · klicks_gratis_eintrag_28t (utm_campaign=sag_organic) ·
             seiten_mit_klick_28t · staerkste_seite_prozent
   ga4       bestellungen_erwartet · kaeufe_gefunden · kaeufe_doppelt · kaeufe_fremd · nicht_messbar (Shop-App, shop.app-Kasse, Entwurf ohne Sitzung) ·
-            warenkoerbe_7t · sekunden_je_sitzung_7t (ohne Bot-Tage) · bot_tage_7t
+            warenkoerbe_7t · sekunden_je_sitzung_7t (nur Tage mit Urteil «ruhig», sonst leer — nie 0,1 s aus einer Welle) · bot_tage_7t
+            (daneben im Tagesstand: bot.ohne_urteil_7t, bot.referenz_vorlauf)
 
-AMPEL (UTC):  GOOGLE-DATEN: Merchant a abgelehnt (de d, ±n) · Gratis-Klicks 7 T k (±%) · Suche k Klicks/7 T (±%) · GA4 c Käufe gegen s Bestellungen · Stand JJJJ-MM-TT
-  ⚠️ davor mit Gründen: Stand > 36 h · Quelle fehlt/unvollständig · Merchant-Konto mit Problemen · neuer Ablehnungsgrund (≥ 5 lebende de/fr) oder
-  Zuwachs ≥ 5 · Feed-Sprachen geändert · Gratis-Klicks < 50 % der Vorwoche (Vorwoche ≥ 10) · Such-Klicks < 70 % der Vorwoche und ≥ 15 weniger ·
-  Suche-Fenster endet > 5 T vor dem Stand · GA4 ohne Kauf / doppelt / Kauf ohne Bestellung.
+AMPEL (UTC):  GOOGLE-DATEN: Merchant a abgelehnt (de d, ±n) · Import-Wartezustand w · Gratis-Klicks 7 T k (±%) · Suche k Klicks/7 T (±%) ·
+              GA4 c Käufe gegen s Bestellungen · Stand JJJJ-MM-TT
+  ⚠️ davor mit Gründen: Stand > 36 h · Quelle fehlt/abgelehnt/unklar · Merchant-Konto mit Problemen · neuer Ablehnungsgrund (≥ 5 lebende de/fr)
+  oder Zuwachs ≥ 5 (sind ≥ 80 % der Produkte der Klasse jünger als 48 h: «→ Importer prüfen») · Feed-Sprachen geändert · Gratis-Klicks < 50 %
+  der Vorwoche (Vorwoche ≥ 10) · Such-Klicks < 70 % der Vorwoche und ≥ 15 weniger · Suche-Fenster endet > 5 T vor dem Stand · GA4 ohne Kauf /
+  doppelt / Kauf ohne Bestellung · Bot-Welle anhaltend (Tage mit Abgraser-Aufmerksamkeit ohne ruhige Referenz).
+  Hinweise (kein ⚠️): Bot-Welle n T · neues Feed-Label X. Bot-Referenz = ruhige Tage mit ≥ 3 s je Sitzung, auch aus früheren Tagesständen;
+  ein Tag ohne Urteil wird nie Referenz.
   ⚠️ GOOGLE-DATEN: unklar (…) — Ledger fehlt/leer/kaputt, Tagesdatei fehlt oder passt nicht zur Prüfsumme, Stempel in der Zukunft. Nie stille Entwarnung.
+ARBEITSLISTEN: Titel-Kandidaten ohne Marken-/Navigationsanfragen (luxestyle, luxe style, luxestyle.ch …); «frei» erst nach den Sperrlisten
+  (Einfrier-, 90-T-Liste auch für Produktseiten aus der Suche) und wenn keine Seite aus einem laufenden Versuch (Zufallsversuch 1207, koll_seo_1712,
+  Batch 10) für dieselbe Anfrage rankt oder nach ihr benannt ist — sonst «gesperrt bis <Datum>».
 """
 import collections
 import datetime as dt
@@ -118,7 +140,18 @@ LISTE_MAX = 12
 TITEL_AUFTRAG_BIS = "2027-01-19"   # automation/google_titel_2112.py (Kontrollgruppe bis 19.01.2027): Produkt-SEO-Titel nur als Liste
 KOLL_VERSUCH_BIS = "2026-12-28"    # dropship/kollektionstexte-1207/zuteilung.json, Entscheid 28.12.
 KOLL_SEO_BIS = "2027-01-06"        # automation/koll_seo_1712.py, Nachmessung 06.01.2027
+KOLL_BATCH10_BIS = "2026-12-28"    # dropship/kollektionstexte-batch10-0812/AUFTRAG.json: volles Messfenster 08.–28.12. (KOLLEKTIONSTEXTE-BATCH10-0812.md)
 IMPR90_BIS = "2026-12-28"          # dropship/_google_impr_90t_2112.txt: frühestens ab 28.12.
+# ---- Nachbesserung 21.12.2026 abends (Prüfer-Befunde 1–11; Begründung in dropship/GOOGLE-DATEN-AUTOMATIK-2112.md, Abschnitt «Nachbesserung») ----
+WARTE_STUNDEN = 72         # Import-Wartezustand: vorläufige Crawl-Codes junger Produkte zählen erst ab 72 h als Sperre (gemessen 21.12. 18:26:
+                           # 346 von 421 «lebenden» Sperren hatten NUR pending/slow crawl, alle an 18 Produkten, angelegt ab 20.12.)
+IMPORTER_STUNDEN = 48      # Späher-Regel: sind ≥ 80 % der Produkte einer (echten) Klasse jünger als 48 h, liegt die Ursache im Importer
+IMPORTER_ANTEIL = 0.8
+FEED_LABEL_STANDARD = "CHF_99383214465"   # einziges Label bis zum DE-Markt (gemessen 21.12.: 1'042 von 1'042 Zeilen)
+BOT_VORLAUF_STAENDE = 21   # so viele frühere Tagesdateien liefern ruhige Referenztage (eine Welle kann länger als das 14-T-Fenster dauern)
+M_IMPR_TOLERANZ = (2, 0.001)   # Merchant-Quersumme Impressionen: |Δ| ≤ max(2; 0,1 %) — gemessen 21.12.: ADS-Tageszeilen 7'584, Summe 7'585
+PREIS_BERICHT = "PREIS-BENCHMARK-1612.md"   # Trockenlauf-Bericht von automation/preis_benchmark.py (fester Name im Werkzeug)
+PREIS_MAX_TAGE = 7         # Preis-Kandidaten nur aus einem Trockenlauf dieser Woche
 
 KENNZAHLEN = {
     "merchant": ("konto_probleme", "abgelehnt_lebend", "abgelehnt_lebend_de", "gratis_klicks_7t", "gratis_impr_7t", "bezahlt_klicks_7t",
@@ -143,12 +176,12 @@ SPALTEN = _spalten()
 
 WERKZEUG_KLASSE = {   # Ablehnungsklasse → wer sie abarbeitet (nur bestehende Werkzeuge; Kanal-Auswahl gehört dem GMC-Schaufenster)
     "image_unwanted_overlays": "automation/google_overlay_sichtung.py → automation/merchant_overlay_tausch.py (Stau: automation/overlay_stau_wache.py)",
-    "image_too_small": "automation/google_bild_tausch.py; sind ≥ 80 % jünger als 48 h, liegt die Ursache im Importer",
+    "image_too_small": "grösseres Bild nach vorne (automation/google_bild_tausch.py)",
     "landing_page_error": "nur melden: Seite fehlt/Entwurf läuft aus; zurück nur über das GMC-Schaufenster (PHASE=aufnehmen)",
     "tobacco_policy_violation": "Fehlurteil prüfen (automation/google_urteil_tags.py); nie von Hand in den Kanal zurück",
     "live_animals_policy_violation": "Fehlurteil prüfen (automation/google_urteil_tags.py); nie von Hand in den Kanal zurück",
-    "image_link_slow_crawl": "warten (Neuimport, Google crawlt); nach 4 T neu sichten",
-    "image_link_pending_crawl": "warten (Google crawlt)",
+    "image_link_slow_crawl": "Crawl hängt > 72 h: Bild-URL prüfen (HTTP 200, Grösse), Bild neu laden (automation/google_bild_tausch.py)",
+    "image_link_pending_crawl": "Crawl hängt > 72 h: Bild-URL prüfen (HTTP 200, Grösse), Bild neu laden (automation/google_bild_tausch.py)",
     "image_link_internal_error": "warten; nach 4 T Bild neu laden (automation/google_bild_tausch.py)",
     "item_missing_required_attribute": "automation/merchant_issue_fix.py",
     "price_mismatch": "automation/merchant_issue_fix.py (Preis-Synchronisation)",
@@ -158,6 +191,10 @@ WERKZEUG_KLASSE = {   # Ablehnungsklasse → wer sie abarbeitet (nur bestehende 
 
 class Fehler(Exception):
     """Eingabe abgelehnt: nichts wird geschrieben."""
+
+
+class QuelleAbgelehnt(Fehler):
+    """Nur EINE Quelle ist nicht glaubwürdig (Merchant-Quersumme, GA4-Sitzungssumme): sie wird «abgelehnt»/«unklar» eingetragen, der Rest bleibt."""
 
 
 class Unklar(Exception):
@@ -437,6 +474,19 @@ def titel_zeilen(anfrage_seite):
     return sorted(out, key=lambda r: (-r[2], r[0], r[1]))
 
 
+def anfrage_seiten(anfrage_seite, anfragen):
+    """Für die Anfragen der Titel-Kandidaten ALLE Seiten aus den Daten (auch unter 10 Impressionen) → {anfrage: [[seite, impr, pos], …]}.
+    Damit prüft die Arbeitsliste, ob für dieselbe Anfrage eine Seite aus einem laufenden Versuch rankt (Befund 7)."""
+    out = collections.defaultdict(dict)
+    for z in anfrage_seite:
+        if z["keys"][0] in anfragen:
+            a = out[z["keys"][0]].setdefault(_url_norm(z["keys"][1]), [0, 0.0])
+            a[0] += z["impr"]
+            a[1] += (z["pos"] or 0.0) * z["impr"]
+    return {q: sorted([[s, i, round(p / i, 1) if i else None] for s, (i, p) in d.items()], key=lambda r: (-r[1], r[0]))[:20]
+            for q, d in sorted(out.items())}
+
+
 def woche_zeilen(neu, alt):
     """Seiten der letzten 7 T gegen die 7 T davor, Sprach-Zwillinge und Parameter zusammengezählt → [seite, impr, klicks, impr_vor, klicks_vor]."""
     (nv, nb, nz), (av, ab, az) = neu, alt
@@ -473,12 +523,13 @@ def gsc_block(b, datum):
     kz, f28, f7 = gsc_kennzahlen(tl, se)
     if _tag(f28[1]) >= datum:
         raise Fehler(f"gsc: Fenster endet {f28[1]}, nicht vor dem Stand {datum} (endDate = heute − 3)")
-    out = {"fenster_28t": f28, "fenster_7t": f7, "kennzahlen": kz, "titel_zeilen": None, "woche": None}
+    out = {"fenster_28t": f28, "fenster_7t": f7, "kennzahlen": kz, "titel_zeilen": None, "anfrage_seiten": None, "woche": None}
     if "anfrage_seite" in b:
         aq = gsc_lesen(b["anfrage_seite"], ("query", "page"), "gsc.anfrage_seite")
         if [aq[0], aq[1]] != f28:
             raise Fehler(f"gsc.anfrage_seite: Fenster {aq[0]}–{aq[1]} ≠ {f28[0]}–{f28[1]}")
         out["titel_zeilen"] = titel_zeilen(aq[2])
+        out["anfrage_seiten"] = anfrage_seiten(aq[2], {r[1] for r in out["titel_zeilen"]})
     if ("seiten_7t" in b) != ("seiten_vorwoche" in b):
         raise Fehler("gsc: seiten_7t und seiten_vorwoche nur zusammen")
     if "seiten_7t" in b:
@@ -491,6 +542,13 @@ def gsc_block(b, datum):
 _ANGEBOT_RE = re.compile(r"^shopify_zz_(\d+)_(\d+)$", re.I)
 _ID_RE = re.compile(r"^([a-z]{2})~([^~]+)~(shopify_zz_\d+_\d+)$", re.I)
 _ZIEL_RE = re.compile(r"^[A-Z][A-Z_]+$")
+_LABEL_RE = re.compile(r"^[A-Za-z0-9_]+$")
+_WARTE_RE = re.compile(r"(?:^|_)pending(?:_|$)|(?:^|_)slow_crawl$")   # vorläufige Zustände: image_link_pending_crawl, image_link_slow_crawl, pending_…
+
+
+def ist_wartecode(code):
+    """Vorläufiger Crawl-/Verarbeitungszustand (Google holt das Bild noch), keine inhaltliche Sperre."""
+    return bool(_WARTE_RE.search(str(code)))
 
 
 def _sperr_zeile(r, quelle):
@@ -498,6 +556,7 @@ def _sperr_zeile(r, quelle):
     m = _ID_RE.match(str(rid))
     if not m:
         raise Fehler(f"{quelle}: unbekannte Angebots-ID «{rid}»")
+    label = m.group(2)
     pid, vid = _ANGEBOT_RE.match(m.group(3)).groups()
     codes = {}
     for iss in r.get("itemIssues") or []:
@@ -507,7 +566,7 @@ def _sperr_zeile(r, quelle):
         ziele = {c.get("reportingContext") for c in ((iss.get("severity") or {}).get("severityPerReportingContext") or [])
                  if c.get("disapprovedCountries") and c.get("reportingContext")}
         codes[code] = sorted(set(codes.get(code, [])) | ziele)
-    return {"sprache": m.group(1).lower(), "pid": pid, "vid": vid, "titel": str(r.get("title") or ""), "codes": codes}
+    return {"sprache": m.group(1).lower(), "label": label, "pid": pid, "vid": vid, "titel": str(r.get("title") or ""), "codes": codes}
 
 
 def _kurzzeilen(pfad, letzte):
@@ -522,8 +581,10 @@ def _kurzzeilen(pfad, letzte):
                 kopf = (int(n.group(1)), t.group(1))
             continue
         teile = z.split()
-        if len(teile) < 4 or not re.match(r"^[a-z]{2}$", teile[0]) or not teile[1].isdigit() or not teile[2].isdigit():
-            raise Fehler(f"{os.path.basename(pfad)} Zeile {nr}: «{z[:60]}» ist keine Kurzzeile (sprache pid vid code:ZIEL,ZIEL …)")
+        sprache, _, label = (teile[0] if teile else "").partition("~")
+        label = label or FEED_LABEL_STANDARD
+        if len(teile) < 4 or not re.match(r"^[a-z]{2}$", sprache) or not _LABEL_RE.match(label) or not teile[1].isdigit() or not teile[2].isdigit():
+            raise Fehler(f"{os.path.basename(pfad)} Zeile {nr}: «{z[:60]}» ist keine Kurzzeile (sprache[~label] pid vid code:ZIEL,ZIEL …)")
         codes = {}
         for c in teile[3:]:
             code, _, ziele = c.partition(":")
@@ -531,7 +592,7 @@ def _kurzzeilen(pfad, letzte):
             if not re.match(r"^[a-z0-9_]+$", code) or not ziele or not all(_ZIEL_RE.match(x) for x in ziele):
                 raise Fehler(f"{os.path.basename(pfad)} Zeile {nr}: «{c}» ist kein code:ZIEL,ZIEL")
             codes[code] = sorted(set(ziele))
-        zeilen.append({"sprache": teile[0], "pid": teile[1], "vid": teile[2], "titel": "", "codes": codes})
+        zeilen.append({"sprache": sprache, "label": label, "pid": teile[1], "vid": teile[2], "titel": "", "codes": codes})
     if kopf is None:
         raise Fehler(f"{os.path.basename(pfad)}: Kopfzeile «# … zeilen=N nextPageToken=…» fehlt")
     if kopf[0] != len(zeilen):
@@ -565,7 +626,8 @@ def sperren_seiten(dateien):
         if not letzte and not d["nextPageToken"]:
             raise Fehler(f"{os.path.basename(p)}: Seite ohne nextPageToken, danach folgen noch Dateien — doppelt oder Reihenfolge?")
         zeilen += [_sperr_zeile(r, os.path.basename(p)) for r in d["rows"]]
-    doppelt = [k for k, n in collections.Counter((z["sprache"], z["pid"], z["vid"]) for z in zeilen).items() if n > 1]
+    # Schlüssel MIT Feed-Label: derselbe Artikel unter einem zweiten Label (DE-Markt) ist kein Doppel (Prüfer 21.12., Befund 11)
+    doppelt = [k for k, n in collections.Counter((z["sprache"], z["label"], z["pid"], z["vid"]) for z in zeilen).items() if n > 1]
     if doppelt:
         raise Fehler(f"Zeile doppelt {doppelt[:3]} — dieselbe Seite zweimal?")
     return zeilen
@@ -581,64 +643,107 @@ def _art(pid, vid, produkte):
     return "lebend" if p.get("onG") else "ohneG"
 
 
-def sperren_auswerten(zeilen, produkte):
-    """produkte = {pid: {"status", "onG", "vids": set}} oder None (ohne Shop) → (fragment, angebote im Format von _merchant_sperren_stand.json)."""
+def _alter_stunden(p, jetzt):
+    """Alter des Produkts in Stunden (Shopify createdAt) oder None — unbekannt gilt als ALT (lieber ein Alarm zu viel als eine stille Sperre)."""
+    e = (p or {}).get("erstellt")
+    if not e or jetzt is None:
+        return None
+    try:
+        return (jetzt - _zeit(e, "produkt.erstellt")).total_seconds() / 3600
+    except Fehler:
+        return None
+
+
+def sperren_auswerten(zeilen, produkte, jetzt=None):
+    """produkte = {pid: {"status", "onG", "vids": set, "erstellt": ISO}} oder None (ohne Shop) → (fragment, angebote im Format von
+    _merchant_sperren_stand.json, um Felder ergänzt). IMPORT-WARTEZUSTAND: an einem Produkt, das jünger als WARTE_STUNDEN ist, zählen vorläufige
+    Codes (ist_wartecode) nicht als Sperre. Hat ein lebendes Angebot NUR solche Codes, zählt es in import_warten statt in abgelehnt_lebend und in
+    keiner Klasse; die Codes stehen dann unter «wartezustand». Je Klasse zählt jung48 die Produkte unter IMPORTER_STUNDEN (Importer-Regel)."""
     angebote = {}
     for z in zeilen:
-        a = angebote.setdefault((z["pid"], z["vid"]), {"titel": "", "sprachen": set(), "codes": {}, "je_sprache": {}})
+        a = angebote.setdefault((z["pid"], z["vid"]), {"titel": "", "sprachen": set(), "labels": set(), "codes": {}, "je_sprache": {}})
         if z["titel"] and (not a["titel"] or z["sprache"] == "de"):
             a["titel"] = z["titel"]
         a["sprachen"].add(z["sprache"])
+        a["labels"].add(z["label"])
         for c, ziele in z["codes"].items():
             a["codes"].setdefault(c, set()).update(ziele)
-            a["je_sprache"].setdefault(z["sprache"], {})[c] = list(ziele)
+            a["je_sprache"].setdefault(z["sprache"], {}).setdefault(c, set()).update(ziele)
 
     def gratis(codes):
         return {c for c, ziele in codes.items() if FREE in ziele}
 
+    def zaehle(ziel, c, sprache, pid, jung48):
+        k = ziel.setdefault(c, {"de": 0, "fr": 0, "it": 0, "pids": set(), "jung48": set()})
+        if sprache in SPRACHEN:
+            k[sprache] += 1
+        k["pids"].add(pid)
+        if jung48:
+            k["jung48"].add(pid)
+
     abgelehnt = sum(1 for a in angebote.values() if gratis(a["codes"]))
-    arten, klassen, lebend, de = collections.Counter(), {}, None, None
+    arten, klassen, warte, zustand = collections.Counter(), {}, {}, {}
+    lebend = de = wart = wart_de = None
     if produkte is not None:
-        lebend = de = 0
+        lebend = de = wart = wart_de = 0
         for (pid, vid), a in sorted(angebote.items()):
             if not gratis(a["codes"]):
                 continue
             x = _art(pid, vid, produkte)
-            arten[x] += 1
             if x != "lebend":
+                arten[x] += 1
                 continue
+            alter = _alter_stunden(produkte.get(pid), jetzt)
+            jung = alter is not None and alter < WARTE_STUNDEN
+            jung48 = alter is not None and alter < IMPORTER_STUNDEN
+            echt = {s: {c for c in gratis(cs) if not (jung and ist_wartecode(c))} for s, cs in a["je_sprache"].items()}
+            for s, cs in a["je_sprache"].items():
+                for c in gratis(cs) - echt[s]:
+                    zaehle(warte, c, s, pid, jung48)
+            if not any(echt.values()):
+                arten["warten"] += 1
+                wart += 1
+                wart_de += 1 if gratis(a["je_sprache"].get("de", {})) else 0
+                zustand[(pid, vid)] = True
+                continue
+            arten["lebend"] += 1
             lebend += 1
-            if gratis(a["je_sprache"].get("de", {})):
+            zustand[(pid, vid)] = False
+            if echt.get("de"):
                 de += 1
-            for sprache, codes in a["je_sprache"].items():
-                for c in gratis(codes):
-                    k = klassen.setdefault(c, {"de": 0, "fr": 0, "it": 0, "pids": set()})
-                    if sprache in SPRACHEN:
-                        k[sprache] += 1
-                    k["pids"].add(pid)
-    klassen = {c: {"de": k["de"], "fr": k["fr"], "it": k["it"], "produkte": len(k["pids"]), "pids": sorted(k["pids"])[:10]}
-               for c, k in sorted(klassen.items())}
+            for s, cs in echt.items():
+                for c in cs:
+                    zaehle(klassen, c, s, pid, jung48)
+
+    def fertig(d):
+        return {c: {"de": k["de"], "fr": k["fr"], "it": k["it"], "produkte": len(k["pids"]), "pids": sorted(k["pids"])[:10], "jung48": len(k["jung48"])}
+                for c, k in sorted(d.items())}
     fragment = {"zeilen": len(zeilen), "angebote": len(angebote), "abgelehnt": abgelehnt, "abgelehnt_lebend": lebend,
                 "abgelehnt_lebend_de": de, "feed_sprachen": sorted({z["sprache"] for z in zeilen}), "arten": dict(sorted(arten.items())),
-                "klassen": klassen if produkte is not None else None, "ohne_shop": produkte is None}
+                "klassen": fertig(klassen) if produkte is not None else None, "ohne_shop": produkte is None,
+                "import_warten": wart, "import_warten_de": wart_de, "wartezustand": fertig(warte) if produkte is not None else None,
+                "warte_stunden": WARTE_STUNDEN, "feed_labels": dict(sorted(collections.Counter(z["label"] for z in zeilen).items()))}
     liste = [{"pid": pid, "vid": vid, "titel": a["titel"], "sprachen": sorted(a["sprachen"]),
               "codes": {c: sorted(z) for c, z in sorted(a["codes"].items())},
-              "codes_je_sprache": {s: {c: sorted(z) for c, z in sorted(cs.items())} for s, cs in sorted(a["je_sprache"].items())}}
+              "codes_je_sprache": {s: {c: sorted(z) for c, z in sorted(cs.items())} for s, cs in sorted(a["je_sprache"].items())},
+              "feed_labels": sorted(a["labels"]), "erstellt": ((produkte or {}).get(pid) or {}).get("erstellt"),
+              "wartezustand": zustand.get((pid, vid))}
              for (pid, vid), a in sorted(angebote.items())]
     return fragment, liste
 
 
 def produkte_laden(pids):
-    """Admin-API (nur lesen): Status, Google-Kanal und Varianten je Produkt."""
+    """Admin-API (nur lesen): Status, Google-Kanal, Anlagedatum und Varianten je Produkt."""
     sys.path.insert(0, os.path.join(BAUM, "automation"))
     from kaufwille_zeile import gql
     out, pids = {}, sorted(set(pids))
     for i in range(0, len(pids), 50):
-        r = gql("query($ids:[ID!]!,$g:ID!){nodes(ids:$ids){... on Product{id status onG:publishedOnPublication(publicationId:$g)"
+        r = gql("query($ids:[ID!]!,$g:ID!){nodes(ids:$ids){... on Product{id status createdAt onG:publishedOnPublication(publicationId:$g)"
                 " variants(first:250){nodes{id}}}}}", {"ids": [f"gid://shopify/Product/{p}" for p in pids[i:i + 50]], "g": GOOGLE_KANAL})
         for n in r["nodes"]:
             if n:
-                out[n["id"].split("/")[-1]] = {"status": n["status"], "onG": n["onG"], "vids": {v["id"].split("/")[-1] for v in n["variants"]["nodes"]}}
+                out[n["id"].split("/")[-1]] = {"status": n["status"], "onG": n["onG"], "erstellt": n.get("createdAt"),
+                                               "vids": {v["id"].split("/")[-1] for v in n["variants"]["nodes"]}}
     return out
 
 
@@ -647,7 +752,7 @@ def merchant_sperren(aus, dateien, ohne_shop=False, jetzt=None, laden=None):
     try:
         zeilen = sperren_seiten(dateien)
         produkte = None if ohne_shop else (laden or produkte_laden)({z["pid"] for z in zeilen})
-        fragment, liste = sperren_auswerten(zeilen, produkte)
+        fragment, liste = sperren_auswerten(zeilen, produkte, jetzt)
     except Fehler as e:
         print(f"ABGELEHNT — nichts geschrieben: {e}")
         return 2
@@ -657,11 +762,14 @@ def merchant_sperren(aus, dateien, ohne_shop=False, jetzt=None, laden=None):
     fragment["abruf_utc"] = _iso(jetzt)
     schreibe(aus, kanonisch(fragment))
     stand = {"stand": jetzt.strftime("%Y-%m-%dT%H:%MZ"), "zeilen": len(zeilen), "angebote": liste,
-             "quelle": f"HYPD merchant_center_list_disapproved_products (vollständig, {len(dateien)} Seite(n), nextPageToken leer; tools/google_daten_stand.py)"}
+             "quelle": f"HYPD merchant_center_list_disapproved_products (vollständig, {len(dateien)} Seite(n), nextPageToken leer; tools/google_daten_stand.py)",
+             "feed_labels": fragment["feed_labels"], "warte_stunden": WARTE_STUNDEN}
     schreibe(sperren_stand_pfad(), json.dumps(stand, ensure_ascii=False, indent=1) + "\n")
     print(f"SPERREN: {len(zeilen)} Zeilen, {fragment['angebote']} Angebote, {fragment['abgelehnt']} mit Gratis-Sperre, lebend "
-          f"{fragment['abgelehnt_lebend'] if not ohne_shop else '?'} (de {fragment['abgelehnt_lebend_de'] if not ohne_shop else '?'}), Sprachen "
-          f"{','.join(fragment['feed_sprachen'])} → {aus} · Stand-Datei {os.path.relpath(sperren_stand_pfad(), BAUM) if sperren_stand_pfad().startswith(BAUM) else sperren_stand_pfad()}")
+          f"{fragment['abgelehnt_lebend'] if not ohne_shop else '?'} (de {fragment['abgelehnt_lebend_de'] if not ohne_shop else '?'}), "
+          f"Import-Wartezustand {fragment['import_warten'] if not ohne_shop else '?'}, Sprachen {','.join(fragment['feed_sprachen'])}, "
+          f"Feed-Labels {','.join(fragment['feed_labels'])} → {aus} · Stand-Datei "
+          f"{os.path.relpath(sperren_stand_pfad(), BAUM) if sperren_stand_pfad().startswith(BAUM) else sperren_stand_pfad()}")
     return 0
 
 
@@ -688,7 +796,37 @@ def _merchant_leistung_zeilen(x, was):
     return x
 
 
-def merchant_leistung(x, gestern):
+def _methoden_summe(x, was):
+    """Quersumme aus merchant_center_get_product_performance mit segments ["marketing_method"]: [["ORGANIC", klicks, impr], …] oder
+    {"datei": rohe Antwort} → {"ORGANIC": [klicks, impr], "ADS": [klicks, impr]}. Mehrere Zeilen derselben Methode werden addiert (gemessen
+    21.12.: 28 T lieferte ORGANIC zweimal, die zweite mit 0/0 und nur einem Conversion-Wert); eine fehlende Methode = 0."""
+    if isinstance(x, dict):
+        _nur(x, ("datei",), was)
+        d = roh_lesen(x["datei"])
+        if not isinstance(d, dict) or not isinstance(d.get("rows"), list):
+            raise Fehler(f"{was}: keine Antwort von merchant_center_get_product_performance")
+        if d.get("nextPageToken"):
+            raise Fehler(f"{was}: Antwort hat ein nextPageToken")
+        x = [[r.get("marketingMethod"), r.get("clicks"), r.get("impressions")] for r in d["rows"]]
+    if not isinstance(x, list):
+        raise Fehler(f"{was}: Liste [[\"ORGANIC\"|\"ADS\", klicks, impr], …] erwartet")
+    out = {"ORGANIC": [0, 0], "ADS": [0, 0]}
+    for nr, z in enumerate(x, 1):
+        if not isinstance(z, list) or len(z) != 3 or z[0] not in out:
+            raise Fehler(f"{was} Zeile {nr}: [\"ORGANIC\"|\"ADS\", klicks, impr] erwartet")
+        out[z[0]][0] += _ganz(z[1], f"{was} Zeile {nr} klicks")
+        out[z[0]][1] += _ganz(z[2], f"{was} Zeile {nr} impr")
+    return out
+
+
+def _impr_passt(ist, soll):
+    """Impressionen der Zeilen gegen die Summe: Google rundet die Summe minimal anders (gemessen 21.12.: ADS 7'584 gegen 7'585)."""
+    return abs(ist - soll) <= max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll)
+
+
+def merchant_leistung(x, gestern, quersumme=None):
+    """→ (kennzahlen, fenster_7t, abweichungen). Abgeschriebene Tageszeilen brauchen die Quersumme je 7-T-Fenster; Klicks müssen exakt stimmen."""
+    abgeschrieben = not isinstance(x, dict)
     zeilen = _merchant_leistung_zeilen(x, "merchant.leistung_tage")
     w7, w0 = gestern - dt.timedelta(days=6), gestern - dt.timedelta(days=13)
     summe = collections.defaultdict(lambda: [0, 0, 0, 0])
@@ -714,13 +852,32 @@ def merchant_leistung(x, gestern):
         else:
             s[2], s[3] = s[2] + k, s[3] + i
     g, a = summe["ORGANIC"], summe["ADS"]
-    return {"gratis_klicks_7t": [g[0], g[2]], "gratis_impr_7t": [g[1], g[3]], "bezahlt_klicks_7t": [a[0], a[2]]}, [w7.isoformat(), gestern.isoformat()]
+    abweichung = []
+    if quersumme is None:
+        if abgeschrieben:
+            raise Fehler("merchant.leistung_summe fehlt — die Quersumme je 7-T-Fenster (segments [\"marketing_method\"]) mitgeben")
+    else:
+        if not isinstance(quersumme, dict):
+            raise Fehler("merchant.leistung_summe: {\"7t\": [[methode, klicks, impr], …], \"vorwoche\": […]} erwartet")
+        _nur(quersumme, ("7t", "vorwoche"), "merchant.leistung_summe")
+        for fenster, i in (("7t", 0), ("vorwoche", 2)):
+            if fenster not in quersumme:
+                raise Fehler(f"merchant.leistung_summe.{fenster} fehlt")
+            soll = _methoden_summe(quersumme[fenster], f"merchant.leistung_summe.{fenster}")
+            for methode in ("ORGANIC", "ADS"):
+                k, im = summe[methode][i], summe[methode][i + 1]
+                if k != soll[methode][0] or not _impr_passt(im, soll[methode][1]):
+                    abweichung.append(f"Leistung {fenster} {methode}: Tageszeilen {k} Klicks/{im} Impr. ≠ Summe {soll[methode][0]}/{soll[methode][1]}")
+    return ({"gratis_klicks_7t": [g[0], g[2]], "gratis_impr_7t": [g[1], g[3]], "bezahlt_klicks_7t": [a[0], a[2]]}, [w7.isoformat(), gestern.isoformat()],
+            abweichung)
 
 
-def merchant_angebote(x):
-    """[[angebot, titel, methode, impr, klicks]] oder {"datei": …} → Gratis-Zeilen je (pid, titel): [pid, titel, impr, klicks]."""
+def merchant_angebote(x, quersumme=None):
+    """[[angebot, titel, methode, impr, klicks]] oder {"datei": …} → (Gratis-Zeilen je (pid, titel): [pid, titel, impr, klicks], abweichungen).
+    Quersumme (28 T, [marketing_method]): Gratis-Klicks exakt; Impressionen der Liste ≤ Summe (Google meldet kleine Angebote mit 0 Impressionen)."""
     if x is None:
-        return None
+        return None, []
+    abgeschrieben = not isinstance(x, dict)
     if isinstance(x, dict):
         _nur(x, ("datei",), "merchant.angebote_28t")
         d = roh_lesen(x["datei"])
@@ -732,6 +889,7 @@ def merchant_angebote(x):
     if not isinstance(x, list):
         raise Fehler("merchant.angebote_28t: Liste erwartet")
     summen = collections.defaultdict(lambda: [0, 0])
+    org = [0, 0]
     for nr, z in enumerate(x, 1):
         if not isinstance(z, list) or len(z) != 5:
             raise Fehler(f"merchant.angebote_28t Zeile {nr}: [angebot, titel, methode, impr, klicks] erwartet")
@@ -745,10 +903,24 @@ def merchant_angebote(x):
             raise Fehler(f"merchant.angebote_28t Zeile {nr}: {klicks} Klicks bei {impr} Impressionen")
         if z[2] != "ORGANIC":
             continue
+        org[0] += klicks
+        org[1] += impr
         s = summen[(m.group(1), re.sub(r"\s+", " ", str(z[1])).strip())]
         s[0] += impr
         s[1] += klicks
-    return sorted([[pid, titel, i, k] for (pid, titel), (i, k) in summen.items()], key=lambda r: (-r[2], r[0], r[1]))
+    abweichung = []
+    if quersumme is None:
+        if abgeschrieben:
+            raise Fehler("merchant.angebote_summe fehlt — die Quersumme 28 T (segments [\"marketing_method\"]) mitgeben")
+    else:
+        soll = _methoden_summe(quersumme, "merchant.angebote_summe")["ORGANIC"]
+        if org[0] != soll[0] or org[1] > soll[1] + max(M_IMPR_TOLERANZ[0], M_IMPR_TOLERANZ[1] * soll[1]):
+            abweichung.append(f"Angebote 28 T: Gratis-Klicks {org[0]} ≠ Summe {soll[0]} oder Impressionen {org[1]} > {soll[1]}")
+    return sorted([[pid, titel, i, k] for (pid, titel), (i, k) in summen.items()], key=lambda r: (-r[2], r[0], r[1])), abweichung
+
+
+SPERREN_FELDER = ("abgelehnt", "abgelehnt_lebend", "abgelehnt_lebend_de", "feed_sprachen", "klassen", "abruf_utc", "zeilen", "ohne_shop",
+                  "import_warten", "import_warten_de", "wartezustand", "feed_labels")
 
 
 def merchant_block(b, datum):
@@ -757,12 +929,12 @@ def merchant_block(b, datum):
     if "fehlt" in b:
         _nur(b, ("fehlt",), "merchant")
         return {"fehlt": str(b["fehlt"])[:200]}
-    _nur(b, ("konto_probleme", "leistung_tage", "versand_veraltet_prozent", "sperren", "angebote_28t"), "merchant")
+    _nur(b, ("konto_probleme", "leistung_tage", "leistung_summe", "versand_veraltet_prozent", "sperren", "angebote_28t", "angebote_summe"), "merchant")
     for pflicht in ("konto_probleme", "leistung_tage", "sperren"):
         if pflicht not in b:
             raise Fehler(f"merchant.{pflicht} fehlt (nicht gelesen: «sperren»: null)")
     kz = {"konto_probleme": _ganz(b["konto_probleme"], "merchant.konto_probleme")}
-    leistung, f7 = merchant_leistung(b["leistung_tage"], datum - dt.timedelta(days=1))
+    leistung, f7, abweichung = merchant_leistung(b["leistung_tage"], datum - dt.timedelta(days=1), b.get("leistung_summe"))
     kz.update(leistung)
     kz["versand_veraltet_prozent"] = _zahl(b.get("versand_veraltet_prozent"), "merchant.versand_veraltet_prozent", null=True, hoechstens=100)
     sp = None
@@ -771,9 +943,9 @@ def merchant_block(b, datum):
             raise Fehler("merchant.sperren: {\"datei\": …} oder null erwartet")
         _nur(b["sperren"], ("datei",), "merchant.sperren")
         sp = roh_lesen(b["sperren"]["datei"])
-        felder = ("abgelehnt", "abgelehnt_lebend", "abgelehnt_lebend_de", "feed_sprachen", "klassen", "abruf_utc", "zeilen", "ohne_shop")
-        if not isinstance(sp, dict) or any(f not in sp for f in felder):
-            raise Fehler("merchant.sperren: Datei stammt nicht von --merchant-sperren")
+        fehlen = [f for f in SPERREN_FELDER if not isinstance(sp, dict) or f not in sp]
+        if fehlen:
+            raise Fehler(f"merchant.sperren: Datei stammt nicht von --merchant-sperren dieser Fassung (fehlt {', '.join(fehlen[:4])}) — heute neu erzeugen")
         if _zeit(sp["abruf_utc"], "sperren.abruf_utc").date() != datum:
             raise Fehler(f"merchant.sperren: Abruf vom {sp['abruf_utc'][:10]}, Stand ist {datum} — heute neu lesen")
     kz["abgelehnt_lebend"] = None if sp is None else _ganz(sp["abgelehnt_lebend"], "sperren.abgelehnt_lebend", null=True)
@@ -781,28 +953,59 @@ def merchant_block(b, datum):
     kz["feed_sprachen"] = None if sp is None else len(sp["feed_sprachen"])
     if kz["abgelehnt_lebend"] is not None and kz["abgelehnt_lebend_de"] > kz["abgelehnt_lebend"]:
         raise Fehler("merchant.sperren: mehr lebende Sperren im de-Feed als insgesamt")
+    warten = None if sp is None else _ganz(sp["import_warten"], "sperren.import_warten", null=True)
+    warten_de = None if sp is None else _ganz(sp["import_warten_de"], "sperren.import_warten_de", null=True)
+    if warten is not None and warten_de > warten:
+        raise Fehler("merchant.sperren: mehr Import-Wartezustand im de-Feed als insgesamt")
+    angebote, abw_angebote = merchant_angebote(b.get("angebote_28t"), b.get("angebote_summe"))
+    if abweichung + abw_angebote:
+        raise QuelleAbgelehnt("Quersumme " + "; ".join(abweichung + abw_angebote) + " — Zeilen neu abschreiben")
     return {"fenster_7t": f7, "kennzahlen": {k: kz[k] for k in KENNZAHLEN["merchant"]},
             "klassen": None if sp is None else sp["klassen"], "abgelehnt_gesamt": None if sp is None else sp["abgelehnt"],
-            "sprachen": None if sp is None else list(sp["feed_sprachen"]), "angebote_28t": merchant_angebote(b.get("angebote_28t"))}
+            "sprachen": None if sp is None else list(sp["feed_sprachen"]), "angebote_28t": angebote,
+            "import_warten": warten, "import_warten_de": warten_de, "wartezustand": None if sp is None else sp["wartezustand"],
+            "feed_labels": None if sp is None else dict(sp["feed_labels"])}
 
 
 # ---------- GA4 + Shopify ----------
-def bot_tage(tage):
-    """tage = [[datum, sitzungen, sekunden, koerbe]] aufsteigend → {datum: True|False|None} (None = zu wenige wellenfreie Vortage)."""
-    urteil, ruhig = {}, []
+def bot_tage(tage, vorlauf=()):
+    """tage = [[datum, sitzungen, sekunden, koerbe]] aufsteigend; vorlauf = Sitzungen ruhiger Tage VOR dem Fenster (aus früheren Tagesständen,
+    aufsteigend) → {datum: True (Bot-Tag) | False (ruhig) | None (kein Urteil)}. Referenz sind NUR Tage mit Urteil False UND menschlicher
+    Aufmerksamkeit (≥ BOT_SEKUNDEN je Sitzung). Ein Tag ohne Urteil oder mit Abgraser-Aufmerksamkeit wird nie Referenz — sonst verschiebt eine
+    anhaltende Welle den Median, bis die Erkennung still erlischt (Prüfer 21.12., Befund 4: ab 01.01.2027 «0 Bot-Tage bei 0,1 s je Sitzung»)."""
+    urteil, ruhig = {}, [s for s in vorlauf if s > 0]
     for d, sitz, sek, _ in tage:
         ref = ruhig[-BOT_REFERENZ_TAGE:]
+        wenig = (sek / sitz if sitz else 0.0) < BOT_SEKUNDEN
         if len(ref) < BOT_REFERENZ_MIN:
-            urteil[d] = None
+            urteil[d] = None if wenig else False
         else:
             median = statistics.median(ref)
-            urteil[d] = sitz > BOT_FAKTOR * median and (sek / sitz if sitz else 0.0) < BOT_SEKUNDEN
-        if not urteil[d]:
+            urteil[d] = sitz > BOT_FAKTOR * median and wenig
+        if urteil[d] is False and not wenig:
             ruhig.append(sitz)
     return urteil
 
 
-def ga4_tage(tage, summe, datum):
+def bot_vorlauf(zeilen, datum):
+    """Ruhige Referenztage aus früheren Tagesdateien (Datum < datum) → {tag: sitzungen}: nur Urteil «ruhig» UND ≥ BOT_SEKUNDEN je Sitzung,
+    je Tag aus dem jüngsten Stand. Unlesbare Dateien werden übersprungen — dann fehlt Referenz, und das ergibt «kein Urteil», nie «ruhig»."""
+    out = {}
+    for z in sorted((z for z in zeilen if z["datum"] < str(datum)), key=lambda z: z["datum"], reverse=True)[:BOT_VORLAUF_STAENDE]:
+        try:
+            st = lade_tag(z)
+        except (Unklar, OSError, ValueError):
+            continue
+        g = st.get("ga4") if isinstance(st.get("ga4"), dict) else {}
+        for r in ([] if "fehlt" in g else (g.get("tage") or [])):
+            if (isinstance(r, list) and len(r) == 5 and r[4] is False and isinstance(r[1], int) and not isinstance(r[1], bool) and r[1] > 0
+                    and isinstance(r[2], (int, float)) and r[2] / r[1] >= BOT_SEKUNDEN):
+                out.setdefault(r[0], r[1])
+    return out
+
+
+def ga4_tage(tage, summe, datum, vorlauf=None):
+    """→ (kennzahlen, tage mit Urteil, fenster, bot, sitzungs_abweichung). sitzungs_abweichung ≠ None: nur GA4 wird «unklar» (Befund 3)."""
     if not isinstance(tage, list) or not tage:
         raise Fehler("ga4.tage: Liste [datum, sitzungen, sekunden, warenkoerbe] erwartet")
     if not isinstance(summe, list) or len(summe) != 3:
@@ -819,9 +1022,14 @@ def ga4_tage(tage, summe, datum):
     zeilen.sort()
     soll = [_ganz(summe[0], "tage_summe sitzungen"), _zahl(summe[1], "tage_summe sekunden"), _ganz(summe[2], "tage_summe warenkoerbe")]
     ist = [sum(z[1] for z in zeilen), sum(z[2] for z in zeilen), sum(z[3] for z in zeilen)]
-    # Sitzungen: GA4 SCHÄTZT die Summe (HyperLogLog) — gemessen 21.12.: Zeilen 49'375, totals 49'748 (0,75 %). Sekunden und Warenkörbe sind exakt.
-    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]) or abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:
-        raise Fehler(f"ga4.tage: Quersumme {ist} ≠ totals {soll} — abgeschrieben? (Sitzungen dürfen ≤ 2 % abweichen)")
+    # Sekunden und Warenkörbe sind exakt: eine Abweichung ist ein Abschreibfehler → der ganze Stand wird abgelehnt (Exit 2).
+    if abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:
+        raise Fehler(f"ga4.tage: Quersumme Sekunden/Warenkörbe {ist[1:]} ≠ totals {soll[1:]} — abgeschrieben?")
+    # Sitzungen: GA4 SCHÄTZT die Summe (HyperLogLog) — gemessen 21.12.: 0,31 % / 0,61 % / 0,75 %. Über 2 % wird NUR GA4 «unklar» (Befund 3).
+    abweichung = None
+    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):
+        abweichung = (f"Sitzungssumme der Tageszeilen {ist[0]} weicht {100.0 * abs(ist[0] - soll[0]) / max(soll[0], 1):.1f} % von totals {soll[0]} ab "
+                      "(GA4 schätzt höchstens ~1 %) — Tageszeilen neu abschreiben")
     gestern = datum - dt.timedelta(days=1)
     sieben = [(gestern - dt.timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
     if zeilen[-1][0] > gestern.isoformat():
@@ -829,13 +1037,15 @@ def ga4_tage(tage, summe, datum):
     fehlen = [d for d in sieben if d not in gesehen]
     if fehlen:
         raise Fehler(f"ga4.tage: es fehlen {', '.join(fehlen)} (dateRanges 14daysAgo…yesterday, keepEmptyRows true)")
-    urteil = bot_tage(zeilen)
+    vor = [s for d, s in sorted((vorlauf or {}).items()) if d < zeilen[0][0]]
+    urteil = bot_tage(zeilen, vor)
     letzte = [z for z in zeilen if z[0] in sieben]
-    ruhig = [z for z in letzte if not urteil[z[0]]]
+    ruhig = [z for z in letzte if urteil[z[0]] is False]
     sitz = sum(z[1] for z in ruhig)
     kz = {"warenkoerbe_7t": sum(z[3] for z in letzte), "bot_tage_7t": sum(1 for z in letzte if urteil[z[0]]),
           "sekunden_je_sitzung_7t": round(sum(z[2] for z in ruhig) / sitz, 1) if sitz else None}
-    return kz, [[z[0], z[1], z[2], z[3], urteil[z[0]]] for z in zeilen], [zeilen[0][0], zeilen[-1][0]]
+    bot = {"ohne_urteil_7t": sum(1 for z in letzte if urteil[z[0]] is None), "referenz_vorlauf": len(vor[-BOT_REFERENZ_TAGE:])}
+    return kz, [[z[0], z[1], z[2], z[3], urteil[z[0]]] for z in zeilen], [zeilen[0][0], zeilen[-1][0]], bot, abweichung
 
 
 def ga4_kaeufe(kaeufe, summe):
@@ -925,7 +1135,7 @@ def shopify_block(b, datum):
     return {"abruf_utc": d["abruf_utc"], "ab": d["ab"], "bestellungen": best, "landeseiten": seiten}
 
 
-def ga4_block(b, datum, gelesen, shop):
+def ga4_block(b, datum, gelesen, shop, vorlauf=None):
     if b is None:
         return {"fehlt": "nicht geliefert"}
     if "fehlt" in b:
@@ -935,8 +1145,10 @@ def ga4_block(b, datum, gelesen, shop):
     for pflicht in ("tage", "tage_summe", "kaeufe", "kaeufe_summe"):
         if pflicht not in b:
             raise Fehler(f"ga4.{pflicht} fehlt")
-    kz_tage, tage, fenster = ga4_tage(b["tage"], b["tage_summe"], datum)
+    kz_tage, tage, fenster, bot, abweichung = ga4_tage(b["tage"], b["tage_summe"], datum, vorlauf)
     kaeufe = ga4_kaeufe(b["kaeufe"], b["kaeufe_summe"])
+    if abweichung:
+        raise QuelleAbgelehnt(abweichung)
     if "fehlt" in shop:
         kz = dict.fromkeys(("bestellungen_erwartet", "kaeufe_gefunden", "kaeufe_doppelt", "kaeufe_fremd", "nicht_messbar"))
         abgleich, fremd = None, None
@@ -944,7 +1156,7 @@ def ga4_block(b, datum, gelesen, shop):
         kz, abgleich, fremd = kaufabgleich(shop["bestellungen"], kaeufe, gelesen)
     kz.update(kz_tage)
     return {"fenster": fenster, "kennzahlen": {k: kz[k] for k in KENNZAHLEN["ga4"]}, "tage": tage, "kaeufe": kaeufe,
-            "kaufabgleich": abgleich, "fremd": fremd}
+            "kaufabgleich": abgleich, "fremd": fremd, "bot": bot}
 
 
 def shopify_abruf(aus, datum=None, jetzt=None):
@@ -1002,7 +1214,8 @@ def stand_laden(datei):
         raise Fehler(f"{datei}: kein JSON ({str(e)[:80]})")
 
 
-def stand_bauen(roh, jetzt):
+def stand_bauen(roh, jetzt, vorlauf=None):
+    """vorlauf = ruhige GA4-Referenztage aus früheren Tagesständen (bot_vorlauf). Eine QuelleAbgelehnt trifft nur ihre Quelle (Befunde 3, 9)."""
     _nur(roh, ("datum", "gelesen_utc", "quelle", "merchant", "gsc", "ga4", "shopify"), "Stand")
     datum = _tag(roh.get("datum"))
     gelesen = _zeit(roh.get("gelesen_utc"))
@@ -1014,9 +1227,15 @@ def stand_bauen(roh, jetzt):
     _nur(quelle, QUELLEN, "quelle")
     st = {"version": VERSION, "datum": datum.isoformat(), "gelesen_utc": _iso(gelesen)}
     st["shopify"] = shopify_block(roh.get("shopify"), datum)
-    st["merchant"] = merchant_block(roh.get("merchant"), datum)
+    try:
+        st["merchant"] = merchant_block(roh.get("merchant"), datum)
+    except QuelleAbgelehnt as e:
+        st["merchant"] = {"fehlt": str(e)[:300], "zustand": "abgelehnt"}
     st["gsc"] = gsc_block(roh.get("gsc"), datum)
-    st["ga4"] = ga4_block(roh.get("ga4"), datum, gelesen, st["shopify"])
+    try:
+        st["ga4"] = ga4_block(roh.get("ga4"), datum, gelesen, st["shopify"], vorlauf)
+    except QuelleAbgelehnt as e:
+        st["ga4"] = {"fehlt": str(e)[:300], "zustand": "unklar"}
     for q in QUELLEN:
         if "fehlt" not in st[q] and not (isinstance(quelle.get(q), str) and quelle[q].strip()):
             raise Fehler(f"quelle.{q} fehlt (welcher Konnektor/Aufruf hat die Zahlen geliefert?)")
@@ -1090,16 +1309,17 @@ def lade_tag(zeile):
 
 def eintragen(datei, trocken=False, jetzt=None):
     jetzt = jetzt or jetzt_utc()
-    try:
-        st = stand_bauen(stand_laden(datei), jetzt)
-    except Fehler as e:
-        print(f"ABGELEHNT — nichts geschrieben:\n  {e}")
-        return 2
     pfad = ledger_pfad()
     try:
         alt = lese_ledger(pfad) if os.path.exists(pfad) else []
     except Unklar as e:
         print(f"ABGELEHNT: das bestehende Ledger ist nicht lesbar ({e}) — erst von Hand klären, nichts wird überschrieben")
+        return 2
+    try:
+        roh = stand_laden(datei)
+        st = stand_bauen(roh, jetzt, bot_vorlauf(alt, roh.get("datum")) if isinstance(roh, dict) else None)
+    except Fehler as e:
+        print(f"ABGELEHNT — nichts geschrieben:\n  {e}")
         return 2
     text = kanonisch(st)
     neu = ledger_zeile(st, sha16(text))
@@ -1114,6 +1334,11 @@ def eintragen(datei, trocken=False, jetzt=None):
           f"Merchant {('lebend ' + _fmt(m['abgelehnt_lebend']) + ', Gratis-Klicks ' + str(m['gratis_klicks_7t'])) if m else 'fehlt'} · "
           f"Suche {('Klicks ' + str(g['klicks_7t'])) if g else 'fehlt'} · "
           f"GA4 {(_fmt(a['kaeufe_gefunden']) + '/' + _fmt(a['bestellungen_erwartet'])) if a else 'fehlt'} · Ledger {len(alt) + (0 if vorher else 1)} Tage")
+    teil = [f"{LABEL[q]} {st[q]['zustand']}: {st[q]['fehlt']}" for q in QUELLEN if st[q].get("zustand")]
+    if teil:
+        print("TEILWEISE — nur diese Quelle ist ausgefallen, der Rest steht im Stand:\n  " + "\n  ".join(teil) +
+              "\n  → die Zeilen neu abschreiben und erneut eintragen (ersetzt den Tag)")
+        return 1
     return 0
 
 
@@ -1131,6 +1356,16 @@ def _diff(n, n0):
     return f"{'+' if d > 0 else (MINUS if d < 0 else '±')}{abs(d)}"
 
 
+def importer_ursache(w):
+    """Späher-Regel als Code: sind ≥ 80 % der Produkte einer (echten) Ablehnungsklasse jünger als 48 h, liegt die Ursache im Importer."""
+    p = w.get("produkte") or 0
+    return bool(p) and w.get("jung48", 0) >= IMPORTER_ANTEIL * p
+
+
+def _importer_text(w):
+    return f" → Importer prüfen: {w.get('jung48', 0)} von {w.get('produkte')} Produkten < {IMPORTER_STUNDEN} h" if importer_ursache(w) else ""
+
+
 def regeln(st, vor, jetzt):
     """→ (warnungen, hinweise). vor = der letzte frühere Stand oder None."""
     warn, hinw = [], []
@@ -1139,7 +1374,7 @@ def regeln(st, vor, jetzt):
         warn.append(f"Stand {alter:.0f} h alt")
     for q in QUELLEN:
         if "fehlt" in st[q]:
-            warn.append(f"{LABEL[q]} fehlt ({st[q]['fehlt']})")
+            warn.append(f"{LABEL[q]} {st[q].get('zustand') or 'fehlt'} ({st[q]['fehlt']})")
     m = st["merchant"]
     if "fehlt" not in m:
         k = m["kennzahlen"]
@@ -1157,11 +1392,14 @@ def regeln(st, vor, jetzt):
                 alt = vm["klassen"].get(code)
                 n0 = alt["de"] + alt["fr"] if alt else 0
                 if alt is None and n >= KLASSE_NEU_MIN:
-                    warn.append(f"neuer Ablehnungsgrund {code} ({n} de/fr)")
+                    warn.append(f"neuer Ablehnungsgrund {code} ({n} de/fr){_importer_text(w)}")
                 elif alt is not None and n - n0 >= KLASSE_ZUWACHS_MIN:
-                    warn.append(f"Ablehnungen {code} +{n - n0}")
+                    warn.append(f"Ablehnungen {code} +{n - n0}{_importer_text(w)}")
         if vm and m["sprachen"] is not None and vm.get("sprachen") is not None and m["sprachen"] != vm["sprachen"]:
             warn.append(f"Feed-Sprachen {','.join(vm['sprachen'])} → {','.join(m['sprachen'])}")
+        if vm and m.get("feed_labels") is not None and vm.get("feed_labels") is not None:
+            for label in sorted(set(m["feed_labels"]) - set(vm["feed_labels"])):
+                hinw.append(f"neues Feed-Label {label}")
     g = st["gsc"]
     if "fehlt" not in g:
         kl = g["kennzahlen"]["klicks_7t"]
@@ -1183,6 +1421,9 @@ def regeln(st, vor, jetzt):
                 warn.append(f"GA4 doppelt {', '.join(doppelt)}")
             if k["kaeufe_fremd"]:
                 warn.append(f"GA4-Kauf ohne Bestellung ({k['kaeufe_fremd']})")
+        ohne = (a.get("bot") or {}).get("ohne_urteil_7t")
+        if ohne:
+            warn.append(f"Bot-Welle anhaltend: {ohne} T mit Abgraser-Aufmerksamkeit ohne ruhige Referenz (Referenz verseucht)")
         if k["bot_tage_7t"]:
             hinw.append(f"Bot-Welle {k['bot_tage_7t']} T")
     return warn, hinw
@@ -1206,6 +1447,8 @@ def zeile_bauen(st, vor, warn, hinw):
                 if _tag(vor["datum"]) != _tag(st["datum"]) - dt.timedelta(days=1):
                     vergleich += f" seit {vor['datum'][8:10]}.{vor['datum'][5:7]}."
             teile.append(f"Merchant {k['abgelehnt_lebend']} abgelehnt (de {k['abgelehnt_lebend_de']}, {vergleich})")
+            if m.get("import_warten"):
+                teile.append(f"Import-Wartezustand {m['import_warten']}")
         teile.append(f"Gratis-Klicks 7 T {k['gratis_klicks_7t'][0]} ({_prozent(k['gratis_klicks_7t'])})")
     g = st["gsc"]
     if "fehlt" in g:
@@ -1272,12 +1515,18 @@ def bericht(jetzt=None):
     for q in ("merchant", "gsc", "ga4"):
         b = st[q]
         if "fehlt" in b:
-            print(f"  {LABEL[q]}: fehlt ({b['fehlt']})")
+            print(f"  {LABEL[q]}: {b.get('zustand') or 'fehlt'} ({b['fehlt']})")
             continue
         fenster = b.get("fenster_7t") or b.get("fenster")
         print(f"  {LABEL[q]} (Fenster {fenster[0]}…{fenster[1]}; Quelle {st['quelle'].get(q, '?')}):")
         for k in KENNZAHLEN[q]:
             print(f"    {k:28} {b['kennzahlen'][k]}")
+        if q == "merchant" and b.get("import_warten") is not None:
+            print(f"    {'import_warten (de)':28} {b['import_warten']} ({b['import_warten_de']}) — vorläufige Crawl-Codes an Produkten < {WARTE_STUNDEN} h: "
+                  + (", ".join(f"{c} {w['de']}/{w['fr']}/{w['it']}" for c, w in sorted((b.get("wartezustand") or {}).items())) or "keine"))
+            print(f"    {'feed_labels':28} {b.get('feed_labels')}")
+        if q == "ga4" and b.get("bot"):
+            print(f"    {'bot (ohne Urteil 7 T, Vorlauf)':28} {b['bot']['ohne_urteil_7t']}, {b['bot']['referenz_vorlauf']} ruhige Referenztage aus früheren Ständen")
     if "fehlt" not in st["ga4"] and st["ga4"]["kaufabgleich"]:
         print("  Kaufabgleich: " + " · ".join(f"{z[0]} {z[3]}" for z in st["ga4"]["kaufabgleich"]))
     for w in u["warn"]:
@@ -1289,8 +1538,8 @@ def bericht(jetzt=None):
 
 # ---------- Arbeitslisten ----------
 def sperrlisten():
-    """Laufende Messungen/Schonfristen, die eine Arbeitsliste respektieren muss (fail-closed: fehlende Quelle wird genannt)."""
-    d, s = dropship(), {"eingefroren": {}, "impr90": set(), "koll_versuch": set(), "koll_seo": set(), "fehlt": []}
+    """Laufende Messungen/Schonfristen, die eine Arbeitsliste respektieren muss (fail-closed: fehlende oder leere Quelle wird genannt)."""
+    d, s = dropship(), {"eingefroren": {}, "impr90": set(), "koll_versuch": set(), "koll_seo": set(), "koll_batch10": set(), "fehlt": []}
     p = os.path.join(d, "_seo_titel_einfrieren.tsv")
     if os.path.exists(p):
         for z in open(p, encoding="utf-8"):
@@ -1308,7 +1557,9 @@ def sperrlisten():
     try:
         z = json.load(open(p, encoding="utf-8"))
         s["koll_versuch"] = set(z.get("behandelt") or []) | set(z.get("kontrolle") or [])
-    except (OSError, ValueError):
+        if not s["koll_versuch"]:
+            raise ValueError("leer")
+    except (OSError, ValueError, AttributeError, TypeError):
         s["fehlt"].append("kollektionstexte-1207/zuteilung.json")
     p = os.path.join(BAUM, "automation", "koll_seo_1712.py")
     try:
@@ -1317,28 +1568,62 @@ def sperrlisten():
         s["koll_seo"] = set(re.findall(r'^    "([a-z0-9-]+)": \{', block, re.M))
     except (OSError, IndexError):
         s["fehlt"].append("automation/koll_seo_1712.py")
+    p = os.path.join(d, "kollektionstexte-batch10-0812", "AUFTRAG.json")
+    try:
+        hs = json.load(open(p, encoding="utf-8"))["handles"]
+        if not isinstance(hs, list) or not hs:
+            raise ValueError("leer")
+        s["koll_batch10"] = {str(h) for h in hs}
+    except (OSError, ValueError, KeyError, TypeError):
+        s["fehlt"].append("kollektionstexte-batch10-0812/AUFTRAG.json")
     return s
 
 
-def status_seite(url, datum, sp):
+# Versuche, die eine Titel-/Meta-Änderung verfälschen kann — Datei im Ordner dropship/ (bzw. automation/) und letzter Tag der Messung
+VERSUCH_DATEIEN = {"kollektionstexte-1207/zuteilung.json": KOLL_VERSUCH_BIS, "automation/koll_seo_1712.py": KOLL_SEO_BIS,
+                   "kollektionstexte-batch10-0812/AUFTRAG.json": KOLL_BATCH10_BIS}
+
+
+def versuche(sp):
+    return (("Zufallsversuch Kollektionstexte", sp["koll_versuch"], KOLL_VERSUCH_BIS),
+            ("automation/koll_seo_1712.py", sp["koll_seo"], KOLL_SEO_BIS),
+            ("Kollektionstexte Batch 10", sp["koll_batch10"], KOLL_BATCH10_BIS))
+
+
+def _produktlisten_fehlen(sp):
+    return "_seo_titel_einfrieren.tsv" in sp["fehlt"] or "_google_impr_90t_2112.txt" in sp["fehlt"]
+
+
+def status_seite(url, datum, sp, pid=None):
     pfad = _zwilling(url)
     if pfad.startswith("/products/"):
         if datum <= TITEL_AUFTRAG_BIS:
             return "nur Liste", f"Produkt-SEO-Titel gehört bis {TITEL_AUFTRAG_BIS} dem Google-Titel-Auftrag (automation/google_titel_2112.py)"
+        if pid:
+            return status_produkt(pid, datum, sp)
+        # Seite aus der Suche: nur das Handle ist bekannt. Frei erst, wenn die Listen vollständig sind und KEIN Eintrag mehr gilt (Befund 6).
+        if _produktlisten_fehlen(sp):
+            return "nur Liste", "Sperrliste unvollständig (_seo_titel_einfrieren.tsv / _google_impr_90t_2112.txt)"
+        aktiv = [p for p, (bis, _) in sp["eingefroren"].items() if datum <= bis] + (list(sp["impr90"]) if datum < IMPR90_BIS else [])
+        if aktiv:
+            return "nur Liste", f"Produkt-ID unbekannt, {len(aktiv)} Produkt(e) in _seo_titel_einfrieren.tsv/_google_impr_90t_2112.txt aktiv — erst die ID prüfen"
         return "frei", "automation/seo_suchbegriff_titel.py (vorher Endung-Regel an google_titel_2112 anpassen)"
-    if pfad.startswith("/collections/"):
-        h = pfad.split("/")[2] if len(pfad.split("/")) > 2 else ""
-        if h in sp["koll_versuch"] and datum <= KOLL_VERSUCH_BIS:
-            return "gesperrt", f"Zufallsversuch Kollektionstexte bis {KOLL_VERSUCH_BIS}"
-        if h in sp["koll_seo"] and datum <= KOLL_SEO_BIS:
-            return "gesperrt", f"automation/koll_seo_1712.py misst bis {KOLL_SEO_BIS}"
-        fehlt = [f for f in sp["fehlt"] if f in ("kollektionstexte-1207/zuteilung.json", "automation/koll_seo_1712.py")]
+    if pfad.startswith(("/collections/", "/pages/", "/blogs/")):
+        if pfad.startswith("/collections/"):
+            h = pfad.split("/")[2] if len(pfad.split("/")) > 2 else ""
+            if h in sp["koll_versuch"] and datum <= KOLL_VERSUCH_BIS:
+                return "gesperrt", f"Zufallsversuch Kollektionstexte bis {KOLL_VERSUCH_BIS}"
+            if h in sp["koll_seo"] and datum <= KOLL_SEO_BIS:
+                return "gesperrt", f"automation/koll_seo_1712.py misst bis {KOLL_SEO_BIS}"
+            if h in sp["koll_batch10"] and datum <= KOLL_BATCH10_BIS:
+                return "gesperrt", f"Kollektionstexte Batch 10 misst bis {KOLL_BATCH10_BIS}"
+        fehlt = [f for f in sp["fehlt"] if f in VERSUCH_DATEIEN and datum <= VERSUCH_DATEIEN[f]]
         if fehlt:
             return "nur Liste", f"Sperrliste unvollständig ({', '.join(fehlt)} fehlt)"
-        return "frei", "automation/seo_kollektion_suchbegriff.py (Trockenlauf, dann SCHARF=1)"
-    if pfad.startswith("/pages/"):
-        return "frei", "automation/seiten_seo_fuellen.py"
-    if pfad.startswith("/blogs/"):
+        if pfad.startswith("/collections/"):
+            return "frei", "automation/seo_kollektion_suchbegriff.py (Trockenlauf, dann SCHARF=1)"
+        if pfad.startswith("/pages/"):
+            return "frei", "automation/seiten_seo_fuellen.py"
         return "frei", "Ratgeber: Titel/Meta von Hand nach den Hausregeln"
     return "nur Liste", "Startseite" if pfad == "/" else "Seitentyp ohne Werkzeug"
 
@@ -1348,23 +1633,114 @@ def status_produkt(pid, datum, sp):
         return "gesperrt", f"eingefroren bis {sp['eingefroren'][pid][0]} ({sp['eingefroren'][pid][1][:60]})"
     if pid in sp["impr90"] and datum < IMPR90_BIS:
         return "gesperrt", f"Weihnachts-Messung: frühestens {IMPR90_BIS}"
-    if "_seo_titel_einfrieren.tsv" in sp["fehlt"] or "_google_impr_90t_2112.txt" in sp["fehlt"]:
+    if _produktlisten_fehlen(sp):
         return "nur Liste", "Sperrliste unvollständig"
     if datum <= TITEL_AUFTRAG_BIS:
         return "nur Liste", f"Produkt-SEO-Titel gehört bis {TITEL_AUFTRAG_BIS} dem Google-Titel-Auftrag"
     return "frei", "automation/seo_suchbegriff_titel.py"
 
 
-def listen_rechnen(st, vor, sp):
-    """→ dict mit allen Arbeitslisten (rein, ohne Datei)."""
+MARKE_RE = re.compile(r"lu+x+e?s+t[iy]+l")   # luxestyle, luxe style, luxestyle.ch, luxstyle, luxestil … (auf Buchstaben verdichtet)
+_STOPP = {"fuer", "und", "mit", "der", "die", "das", "den", "dem", "von", "kaufen", "online", "guenstig", "schweiz", "pour", "les", "des", "avec",
+          "the", "and", "for", "per", "con"}
+
+
+def _klein(text):
+    t = str(text).lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("é", "e"), ("è", "e"), ("ê", "e"), ("à", "a"), ("ç", "c")):
+        t = t.replace(a, b)
+    return t
+
+
+def ist_marke(anfrage):
+    """Marken- oder Navigationsanfrage: ihre Klicks gehören der Startseite, sie ist kein Titel-Kandidat (Befund 5: «luxestyle» machte
+    /pages/alle-kategorien zum Kandidaten). Geprüft auf den Buchstaben allein: «luxe style», «luxestyle.ch», «LuxeStyle CH», «lux-style»."""
+    return bool(MARKE_RE.search(re.sub(r"[^a-z]", "", _klein(anfrage))))
+
+
+def _stamm(w):
+    for suf in ("en", "er", "e", "n", "s"):
+        if w.endswith(suf) and len(w) - len(suf) >= 4:
+            return w[:-len(suf)]
+    return w
+
+
+def worte(text):
+    """Bedeutungstragende Wortstämme (Umlaute aufgelöst, Füllwörter weg) — «wanderschuhe herren» = «herren-wanderschuhe»."""
+    return {_stamm(w) for w in re.split(r"[^a-z0-9]+", _klein(text)) if len(w) >= 3 and w not in _STOPP}
+
+
+def versuch_konkurrenz(seite, anfrage, datum, sp, andere=None):
+    """Rankt für dieselbe Anfrage eine ANDERE Seite aus einem laufenden Versuch (andere = [[seite, impr, pos], …] aus den Search-Console-Daten)
+    oder ist eine solche Seite nach der Anfrage benannt (alle Wortstämme der Anfrage im Handle) → (bis, grund), sonst None (Befund 7)."""
+    eigene = _zwilling(seite)
+    q = worte(anfrage)
+    treffer = []
+    for name, handles, bis in versuche(sp):
+        if datum > bis:
+            continue
+        for s in andere or []:
+            m = re.match(r"^/collections/([^/]+)$", _zwilling(s[0]))
+            if m and _zwilling(s[0]) != eigene and m.group(1) in handles:
+                treffer.append((bis, f"{m.group(1)} ({name}) rankt für «{anfrage}»"))
+        for h in sorted(handles):
+            if q and f"/collections/{h}" != eigene and q <= worte(h):
+                treffer.append((bis, f"{h} ({name}) ist nach «{anfrage}» benannt"))
+    if not treffer:
+        return None
+    return max(t[0] for t in treffer), "; ".join(sorted({t[1] for t in treffer})[:3])
+
+
+def preis_kandidaten(datum, pfad=None):
+    """Abschnitt «Preise» aus dem Trockenlauf-Bericht von automation/preis_benchmark.py (Tabelle «Senken») → {"stand", "zeilen": [[handle, preis,
+    benchmark, ziel, senkung]] ohne Fortura, "fortura": n} oder {"fehlt": grund}. Nur lesen: die Routine schreibt NIE Preise (Befund 10);
+    preis_benchmark.py senkt auch Fortura und hat keinen CJ-Schalter — die Hauptsitzung prüft die SKU (CJ-…) und entscheidet."""
+    p = pfad or os.path.join(dropship(), PREIS_BERICHT)
+    try:
+        text = open(p, encoding="utf-8").read()
+    except OSError:
+        return {"fehlt": f"kein Trockenlauf-Bericht {PREIS_BERICHT}"}
+    m = re.search(r"Stand (\d{4}-\d{2}-\d{2})T\d", text)
+    if not m:
+        return {"fehlt": f"{PREIS_BERICHT} ohne «Stand JJJJ-MM-TT…» — Format geändert?"}
+    alter = (_tag(datum) - _tag(m.group(1))).days
+    if not 0 <= alter <= PREIS_MAX_TAGE:
+        return {"fehlt": f"Trockenlauf vom {m.group(1)} ist nicht aus dieser Woche (montags neu)"}
+    teil = text.split("## Senken (Trockenlauf-Tabelle, noch offen)", 1)
+    zeilen = [z.strip() for z in teil[1].split("\n## ", 1)[0].strip().split("\n")] if len(teil) == 2 else []
+    if not zeilen or zeilen[0] != "| Produkt | Fortura | Preis | EK | Boden | Benchmark | Ziel | Senkung |":
+        return {"fehlt": f"Tabelle «Senken» in {PREIS_BERICHT} nicht gefunden oder Kopf geändert — Bericht von Hand lesen"}
+    out, fortura = [], 0
+    for z in zeilen[2:]:
+        if not z.startswith("|"):
+            break
+        c = [x.strip() for x in z.strip().strip("|").split("|")]
+        if len(c) != 8:
+            return {"fehlt": f"Zeile «{z[:60]}» der Tabelle «Senken» hat {len(c)} statt 8 Spalten — Bericht von Hand lesen"}
+        if c[1] == "ja":
+            fortura += 1
+            continue
+        h = re.search(r"/products/([^)\s]+)\)", c[0])
+        out.append([h.group(1) if h else c[0][:60], c[2], c[5], c[6], c[7]])
+    return {"stand": m.group(1), "zeilen": out, "fortura": fortura}
+
+
+def listen_rechnen(st, vor, sp, preise=None):
+    """→ dict mit allen Arbeitslisten (rein, ohne Datei; preise = preis_kandidaten(), sonst «nicht gelesen»)."""
     datum = st["datum"]
-    out = {"klassen": None, "titel_suche": None, "titel_merchant": None, "versionen": None, "verlierer": None, "landeseiten": None, "kauf": None}
+    out = {"klassen": None, "warten": None, "titel_suche": None, "marke": 0, "titel_merchant": None, "versionen": None, "verlierer": None,
+           "landeseiten": None, "kauf": None, "preise": preise or {"fehlt": "Trockenlauf nicht gelesen"}}
     m = st["merchant"]
     if "fehlt" not in m and m["klassen"] is not None:
         alt = (vor["merchant"].get("klassen") if vor and "fehlt" not in vor["merchant"] else None)
         out["klassen"] = sorted(([c, w["de"], w["fr"], w["it"], w["produkte"], (alt is not None and c not in alt), w["pids"][:5],
-                                  WERKZEUG_KLASSE.get(c, "unbekannte Klasse — sichten")] for c, w in m["klassen"].items()),
+                                  (f"Importer prüfen ({w.get('jung48', 0)} von {w['produkte']} Produkten < {IMPORTER_STUNDEN} h); danach "
+                                   if importer_ursache(w) else "") + WERKZEUG_KLASSE.get(c, "unbekannte Klasse — sichten")]
+                                 for c, w in m["klassen"].items()),
                                 key=lambda r: (-(r[1] + r[2]), -r[3], r[0]))
+    if "fehlt" not in m and m.get("wartezustand") is not None:
+        out["warten"] = sorted(([c, w["de"], w["fr"], w["it"], w["produkte"], w["pids"][:5]] for c, w in m["wartezustand"].items()),
+                               key=lambda r: (-(r[1] + r[2]), r[0]))
     if "fehlt" not in m and m["angebote_28t"] is not None:
         je = collections.defaultdict(lambda: [0, 0, []])
         for pid, titel, impr, klicks in m["angebote_28t"]:
@@ -1382,11 +1758,19 @@ def listen_rechnen(st, vor, sp):
         out["versionen"] = sorted(versionen, key=lambda r: r[0])
     g = st["gsc"]
     if "fehlt" not in g and g["titel_zeilen"] is not None:
-        kand = []
+        kand, andere = [], g.get("anfrage_seiten") or {}
         for seite, anfrage, impr, klicks, pos in g["titel_zeilen"]:
+            if ist_marke(anfrage):
+                out["marke"] += 1
+                continue
             entgangen = impr * ctr_annahme(pos) - klicks
             if entgangen >= TITEL_MIN_ENTGANGEN:
-                kand.append([seite, anfrage, impr, klicks, pos, round(entgangen, 1)] + list(status_seite(seite, datum, sp)))
+                status = list(status_seite(seite, datum, sp))
+                if status[0] == "frei":
+                    v = versuch_konkurrenz(seite, anfrage, datum, sp, andere.get(anfrage))
+                    if v:
+                        status = [f"gesperrt bis {v[0]}", v[1]]
+                kand.append([seite, anfrage, impr, klicks, pos, round(entgangen, 1)] + status)
         out["titel_suche"] = sorted(kand, key=lambda r: (-r[5], r[0], r[1]))
     if "fehlt" not in g and g["woche"] is not None:
         ver = []
@@ -1418,8 +1802,8 @@ def _tabelle(kopf, zeilen):
     return "\n".join(["| " + " | ".join(kopf) + " |", "|" + "---|" * len(kopf)] + ["| " + " | ".join(str(x).replace("|", "/") for x in z) + " |" for z in zeilen]) + "\n"
 
 
-def arbeit_markdown(st, vor, sp):
-    L = listen_rechnen(st, vor, sp)
+def arbeit_markdown(st, vor, sp, preise=None):
+    L = listen_rechnen(st, vor, sp, preise)
     d = st["datum"]
     t = [f"# Google-Daten: Arbeitsliste {d}\n",
          f"Stand {d} (gelesen {st['gelesen_utc'][11:16]} UTC), Quelle `dropship/google-daten/{d}.json`. Nur Listen — dieses Werkzeug ändert nichts "
@@ -1432,9 +1816,15 @@ def arbeit_markdown(st, vor, sp):
     else:
         t.append(_tabelle(["Klasse", "de", "fr", "it", "Produkte", "neu", "Beispiele (pid)", "Werkzeug"],
                           [[c, de, fr, it, p, "ja" if neu else "", ", ".join(pids), w] for c, de, fr, it, p, neu, pids, w in L["klassen"]]))
+    if L["warten"] is not None:
+        m = st["merchant"]
+        t.append(f"\nImport-Wartezustand (vorläufige Crawl-Codes an Produkten < {WARTE_STUNDEN} h — zählt NICHT als Sperre, abwarten; ab {WARTE_STUNDEN} h "
+                 f"echte Sperre): {m.get('import_warten')} Angebote, davon de {m.get('import_warten_de')}.\n\n")
+        t.append(_tabelle(["Code", "de", "fr", "it", "Produkte", "Beispiele (pid)"], [[c, de, fr, it, p, ", ".join(pids)] for c, de, fr, it, p, pids in L["warten"]]))
     t.append("\n## 2. Titel-Kandidaten aus der Suche (Search Console 28 T, Position ≤ 20, ≥ 10 Impressionen, ≥ 1 entgangener Klick)\n")
     t.append("Entgangen = Impressionen × angenommene Klickrate der Position − Klicks (ANNAHME: Pos. ≤ 3 10 %, ≤ 5 5 %, ≤ 7 3 %, ≤ 9 2 %, ≤ 11 1,5 %, "
-             "≤ 16 1 %, ≤ 21 0,5 %). Handeln: höchstens 5 je Woche, nur «frei».\n\n")
+             "≤ 16 1 %, ≤ 21 0,5 %). Handeln: höchstens 5 je Woche, nur «frei». Ohne Marken-/Navigationsanfragen (luxestyle …); «gesperrt bis» = eine "
+             "Seite aus einem laufenden Versuch rankt für dieselbe Anfrage oder ist nach ihr benannt.\n\n")
     if L["titel_suche"] is None:
         t.append("_heute nicht gelesen_\n")
     else:
@@ -1442,6 +1832,8 @@ def arbeit_markdown(st, vor, sp):
                           [[_pfad_von(r[0])] + r[1:] for r in L["titel_suche"][:LISTE_MAX]]))
         if len(L["titel_suche"]) > LISTE_MAX:
             t.append(f"\n… und {len(L['titel_suche']) - LISTE_MAX} weitere (alle im Stand).\n")
+        if L["marke"]:
+            t.append(f"\nMarken-/Navigationsanfragen ausgelassen: {L['marke']}.\n")
     t.append(f"\n## 3. Titel-Kandidaten aus Merchant (Gratis-Einträge 28 T, ≥ {M_TITEL_MIN_IMPR} Impressionen, Klickrate < 1 %)\n")
     if L["titel_merchant"] is None:
         t.append("_heute nicht gelesen_\n")
@@ -1468,6 +1860,14 @@ def arbeit_markdown(st, vor, sp):
         t.append("_heute nicht gelesen_\n")
     else:
         t.append(_tabelle(["Bestellung", "Datum", "Status", "Shop CHF", "GA4 CHF"], [[r[0], r[2], r[3], f"{r[4]:.2f}", "" if r[5] is None else f"{r[5]:.2f}"] for r in L["kauf"]]))
+    t.append(f"\n## 7. Preise (Wochenschritt: NUR Trockenlauf von automation/preis_benchmark.py — die Routine schreibt nie Preise)\n")
+    p = L["preise"]
+    if "fehlt" in p:
+        t.append(f"_{p['fehlt']}_\n")
+    else:
+        t.append(f"Trockenlauf vom {p['stand']} (`dropship/{PREIS_BERICHT}`, Tabelle «Senken»). Liste für die Hauptsitzung: ohne Fortura (meist CJ — "
+                 f"SKU «CJ-…» prüfen, dann selbst entscheiden); Fortura/CH-Lager nur gezählt: {p['fortura']}.\n\n")
+        t.append(_tabelle(["Produkt (Handle)", "Preis", "Benchmark", "Ziel", "Senkung"], p["zeilen"][:LISTE_MAX]))
     return "".join(t), L
 
 
@@ -1495,7 +1895,7 @@ def arbeitslisten(datum=None, jetzt=None):
         print(f"KEINE ARBEITSLISTE: {e}")
         return 2
     sp = sperrlisten()
-    text, L = arbeit_markdown(st, vor, sp)
+    text, L = arbeit_markdown(st, vor, sp, preis_kandidaten(st["datum"]))
     pfad = arbeit_pfad(st["datum"])
     alt = open(pfad, encoding="utf-8").read() if os.path.exists(pfad) else None
     if alt != text:
@@ -1507,9 +1907,10 @@ def arbeitslisten(datum=None, jetzt=None):
         if frei is None:
             return str(len(liste))
         return f"{len(liste)} (frei {sum(1 for r in liste if r[frei] == 'frei')})"
-    print(f"ARBEITSLISTEN {st['datum']} ({'unverändert' if alt == text else 'geschrieben'}): Klassen {n(L['klassen'])} · Titel Suche {n(L['titel_suche'], 6)} · "
+    print(f"ARBEITSLISTEN {st['datum']} ({'unverändert' if alt == text else 'geschrieben'}): Klassen {n(L['klassen'])} · "
+          f"Import-Wartezustand {n(L['warten'])} · Titel Suche {n(L['titel_suche'], 6)} · "
           f"Titel Merchant {n(L['titel_merchant'], 4)} · Verlierer {n(L['verlierer'])} · Landeseiten {n(L['landeseiten'])} · "
-          f"Kaufabgleich {n(L['kauf'])} → {pfad}")
+          f"Kaufabgleich {n(L['kauf'])} · Preise {'–' if 'fehlt' in L['preise'] else len(L['preise']['zeilen'])} → {pfad}")
     for r in (L["titel_suche"] or [])[:5]:
         print(f"  Titel Suche: {_pfad_von(r[0])} «{r[1]}» {r[2]} Impr., Pos. {r[4]}, entgangen {r[5]} → {r[6]}")
     return 0

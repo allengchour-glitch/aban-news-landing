@@ -153,9 +153,54 @@ def _vorrang_warten():
         time.sleep(10)
 
 
+# 21.12.2026 CJ-RESERVE (Betreiber «cj produkten lager sync?»; Regel data/cj_punkte_regel.json, Logik cj_punkte_reserve.py, Bericht
+# dropship/CJ-LAGER-RESERVE-2112.md): der Import leerte den CJ-Topf jeden Morgen, danach standen Bestellungen und die #1019-Nachprüfung bis
+# Mitternacht ohne Punkte da. Jetzt ziehen Bestellungen immer, Pflichtprüfungen bis zum Boden (500), Import/Nachträge/Sweeps nur über der
+# Reserve (12'000); solange «aktiv»: false in der Regeldatei steht, wird nur GEZÄHLT (Schattenlauf). Jeder Fehler dort (auch eine fehlende
+# oder unlesbare Datei) verhindert NIE einen CJ-Aufruf: der Takt läuft dann wie vor dem 21.12., eine Zeile geht nach /tmp/cj_reserve_fehler.log
+# (höchstens eine je Minute und Prozess; Ampel «CJ-RESERVE: ⚠️»). Dieselbe Stelle steht in cj_takt.mjs.
+_RESERVE = []
+_RESERVE_FEHLER = [0.0]
+
+
+def _reserve_modul():
+    """Lädt cj_punkte_reserve.py EINMAL je Prozess: neben dieser Datei (auch neben der /tmp-Spiegelkopie), sonst aus dem Repo."""
+    if _RESERVE:
+        return _RESERVE[0]
+    _RESERVE.append(None)                    # ein Versuch je Prozess: eine kaputte Datei erzeugt keinen Fehlersturm
+    import importlib.util
+    import sys
+    for d in (os.path.dirname(os.path.abspath(__file__)), os.path.join(_repo(), "automation")):
+        p = os.path.join(d, "cj_punkte_reserve.py")
+        if os.path.exists(p):
+            spec = importlib.util.spec_from_file_location("cj_punkte_reserve", p)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            sys.modules.setdefault("cj_punkte_reserve", mod)
+            _RESERVE[0] = mod
+            return mod
+    raise FileNotFoundError("cj_punkte_reserve.py fehlt")
+
+
+def _reserve_warten():
+    try:
+        mod = _reserve_modul()
+        if mod is not None:
+            mod.warten(_skript())
+    except Exception as _e:  # MUT haken_try
+        if time.time() - _RESERVE_FEHLER[0] >= 60:
+            _RESERVE_FEHLER[0] = time.time()
+            try:
+                with open("/tmp/cj_reserve_fehler.log", "a") as f:
+                    f.write(f"{int(time.time())}\t{_skript()}\t{os.getpid()}\t{type(_e).__name__}: {' '.join(str(_e).split())[:160]}\n")
+            except Exception:
+                pass
+
+
 def takt(abstand=None):
     """Reserviert den naechsten freien Startpunkt und blockiert bis dahin (Start-zu-Start ABSTAND)."""
     _vorrang_warten()
+    _reserve_warten()  # MUT haken_ruf
     abstand = ABSTAND if abstand is None else abstand
     _sperren()
     try:

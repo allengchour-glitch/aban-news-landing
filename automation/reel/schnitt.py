@@ -1265,6 +1265,19 @@ def einstiege(name):
     return [float(x) for x in E.get(name, {}).get('einstiege', [])]
 
 
+def nutzbar(name):
+    """Hörbares Ende des Stücks in s aus _einstiege.json («nutzbar», geschrieben von tools/musik_aufnehmen.py und music/einstiege.py:
+    letztes 50-ms-Stück über −50 dBFS) — None, wenn kein Eintrag (dann gilt die Dateilänge wie bisher). Kaputtes JSON → Fehler."""
+    pf = os.path.join(MUSIK_DIR, '_einstiege.json')
+    if not os.path.isfile(pf):
+        return None
+    try:
+        e = json.load(open(pf)).get(name) or {}
+    except ValueError as err:
+        raise MusikFehler(f'_einstiege.json nicht lesbar: {err}')
+    return float(e['nutzbar']) if e.get('nutzbar') is not None else None
+
+
 def _audio_mono(p, start, dauer, sr=22050):
     raw = _run([FF, '-v', 'error', *_thr(), '-ss', f'{max(0, start):.3f}', '-i', p, '-t', f'{dauer:.3f}', '-vn', '-ac', '1',
                 '-ar', str(sr), '-f', 'f32le', '-'], text=False).stdout
@@ -1545,7 +1558,22 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
     else:
         E = 0.0; e_grund = 'KEIN Eintrag in _einstiege.json -> 0,0 s (Intro des Stuecks!) — automation/music/einstiege.py laufen lassen'
     L('musik', f'{mname} ab {E:.2f} s', e_grund, einstiege_json=ein_liste)
-    mdauer = info(mp, video=False)['dauer']
+    mdatei = info(mp, video=False)['dauer']
+    # 21.12.2026 (Prüfer-Befund 4 der Suno/Mixkit-Stufe, dropship/SUNO-MUSIK-2112.md): Musik reicht nur bis zum HÖRBAREN Ende. Mixkit
+    # «Serene View» ist 113,9 s lang, aber nur bis 96,6 s hörbar: mit der Dateilänge plante --einstieg 90 ein 10,2-s-Reel bis 100,2 s →
+    # stiller Schluss, Tor Exit 4 (Lautheit −15,4 LUFS), im Motor «dauerhaft ins Tor-Ledger» — ein gutes Produkt wäre gesperrt.
+    # Jetzt: mdauer = «nutzbar» aus _einstiege.json (ohne Eintrag die Dateilänge wie bisher); reicht die Musik ab dem Einstieg nicht bis
+    # zum Ziel, gilt der erste gemessene Einstieg, ab dem sie reicht (Regel wie reel/musik_reicht.py), sonst der alte Weg unten.
+    hb = nutzbar(mname)
+    mdauer = min(mdatei, hb) if hb else mdatei
+    if mdauer < mdatei - 0.05:
+        L('musik', f'hoerbar bis {mdauer:.2f} s', f'_einstiege.json «nutzbar» (Datei {mdatei:.2f} s) — Stille am Ende zaehlt nicht als Musik')
+    if mdauer - E < ziel_s - 1e-9 and ein_liste:
+        E3 = next((x for x in ein_liste if mdauer - x >= ziel_s - 1e-9), None)
+        if E3 is not None and E3 != E:
+            L('musik', f'Einstieg {E:.2f} -> {E3:.2f} s', f'ab {E:.2f} s bleiben nur {mdauer - E:.1f} s hoerbare Musik (Ziel {ziel_s} s) — '
+              'erster gemessener Einstieg, ab dem sie reicht')
+            E = E3
     if mdauer - E < 6.0 and ein_liste:
         E2 = max(ein_liste, key=lambda x: mdauer - x) if max(mdauer - x for x in ein_liste) > mdauer - E else E
         if E2 != E:
@@ -2310,7 +2338,7 @@ def plan(A, musik, ziel_s=12.0, einstieg=None, zone='organisch', hook_text=None,
     return dict(version=VERSION, quelle=quelle, analyse_fingerabdruck=A['fingerabdruck'], quelle_format=fmt,
                 quelle_masse=[qw, qh], modus=modus, zone=zone, fps=fps, dauer=_r(D, 4), frames=N, beats=nb,
                 band=dict(y=int(band_y), w=int(fw0), h=int(fh0)), kette={str(k_): v for k_, v in kette.items()},
-                musik=R, stuecke=stuecke, schnitt_frames=grenzen, loop=loop or dict(art='ueberblendung', dauer=0.4),
+                musik=dict(R, musik_hoerbar=_r(mdauer, 2)), stuecke=stuecke, schnitt_frames=grenzen, loop=loop or dict(art='ueberblendung', dauer=0.4),
                 text=text, regeln=regeln, entscheidungen=log)
 
 

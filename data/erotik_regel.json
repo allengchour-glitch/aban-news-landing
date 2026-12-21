@@ -1,0 +1,65 @@
+{
+  "_": "Erotik-Ware nach Titel/Typ (21.12.2026, dropship/EROTIK-TOR-2112.md) — EINE Regel für automation/erotik_regel.py (ist_erotik: Wächter EROTIK, Durchsetzer erotik_durchsetzen.py) und den Importer-Zwilling automation/erotik_regel.mjs (cj_sku_import, cj_category_fill, cj_trending_import: deutscher Titel UND englischer CJ-Name). HAUSREGEL: kein Sexspielzeug, keine Fetisch-/Bondage-Ausrüstung, keine Erotik-Kostüme, kein Gleitmittel/Kondom, keine explizit sexuellen Aufdrucke. Dessous, Reizwäsche, «sexy» Kleider, Fasnachtskostüme im sexy-Stil, Pheromon-Parfums, Intimpflege, Beckenboden-Trainer = Mode/GRENZFALL → NIE ein Treffer (Im Zweifel GRENZFALL statt Entwurf). TEXT: norm(titel) + ' | ' + norm(typ); norm = klein, ß→ss, ä→ae, ö→oe, ü→ue (sonst nichts). Der Produkttyp «Erotik» ist KEINE eigene Klasse (eine Typ-Regel hätte keinen echten Kanarienvogel, der ihre Feld-Grenze bewacht) — das einzige Produkt mit diesem Typ steht als Einzelurteil. Wortgrenzen ausgeschrieben (?<![a-z0-9]) … (?![a-z0-9]) — nie \\b/\\w (JS ASCII, Python Unicode). Eine Klasse trifft, wenn «muster» im Feld steht, «nur_mit» (falls da) irgendwo im TEXT steht und «nicht» (falls da) nirgends im TEXT steht. TAGS ENTSCHEIDEN NIE ALLEIN: Google-/Adult-Tags hängen gemessen auch an Kleidern, Kissen, Massagebällen, Faszienball und einem Hüft-«Sticker» (Export 21.12.) — sie sichern nur Einzelurteile ab («tags_any»). Beschreibungstext zählt nie. EINZEL = per Bild geprüfte Produkte, deren Titel kein Wort trägt (verschleiert: «Enger Lederhandschuh» = Armbinder) — Treffer nur bei gleichem normierten Titel UND (falls angegeben) einem der Tags. Kanarien: data/erotik_kanarien.json (alle Korpus-Urteile vom 21.12. + Schutz-Kanarien aus echten Titeln und echten CJ-Namen). «mitbewacht» = Treffer-Alternativen ohne eigenen Kanarienvogel (stehen in echten Namen nur zusammen mit einer anderen Alternative); der Test verlangt, dass jede andere Alternative allein entscheidet. Gleichlauf py=js: automation/erotik_gleichlauf_test.mjs; Mutationsprobe: python3 automation/erotik_regel.py --mutation.",
+  "version": "2026-12-21",
+  "klassen": {
+    "sexspielzeug": {
+      "muster": "dildo|vibrator|butt-? ?plug|masturbat|sex-? ?(?:toy|spielzeug)|prostat(?:a|e)|fleshlight|vibrationsring|penis|phallus|hodenklemme|kama-? ?sutra|orgasm",
+      "zweck": "Sexspielzeug und eindeutige Körperwörter, deutsch und englisch (CJ-Namen): Analdildo, Vibrator, Butt Plug, Prostata-Massagegerät, Vibrations-/Penisring, Penispumpe, Penis-Kostüm, Hodenklemme, Kama-Sutra-Spiel. «vibrator» ≠ «Vibration» (Vibrationsplatte, Vibrationsmassage bleiben)."
+    },
+    "marke": {
+      "muster": "tantus|ohmibod|showerplay|rosy-? ?gold",
+      "zweck": "Marken aus der Lieferanten-Kategorie «Erotik» (BigBuy): Tantus (Dildo-Aufsätze), OhMiBod (Vibratoren), Showerplay (Intimdusche/Klistier), Rosy Gold (Stab-Vibrator)."
+    },
+    "fetisch": {
+      "muster": "bondage|bdsm|(?<![a-z0-9])fetis(?:ch|h)",
+      "zweck": "Fetisch-/Bondage-Ausrüstung. Linke Wortgrenze bei «fetisch»: «Cafetischdecke» ist ein Tischtuch."
+    },
+    "mittel": {
+      "muster": "gleitgel|gleitmittel|[kc]ondom",
+      "nicht": "facom",
+      "zweck": "Gleitmittel/Gleitgel und Kondome. Ausnahme «facom»: «Gleitmittel Erdbeere Facom 006111» ist Werkstatt-Schmiermittel der Werkzeugmarke Facom (Urteil HARMLOS)."
+    },
+    "latex_maske": {
+      "muster": "latex",
+      "nur_mit": "kopfmaske|augenmaske|gesichtsmaske|haube|mundstopper",
+      "nicht": "kostuem|partydeko",
+      "zweck": "Latex-Fetischhauben/-masken: Latex + Kopf-/Augen-/Gesichtsmaske, Haube oder Mundstopper. Nicht im Typ Kostüme/Partydeko (Fasnachtsmasken «Latex Kopfmaske Alter Mann», «Weihnachtsmann-Gesichtsmaske aus Latex»). «Latex Mundstück» (ohne Bild) bleibt GRENZFALL, Latex-Kissen/-Ballone/-Bänder sind keine Masken."
+    },
+    "massageoel_intim": {
+      "muster": "massage-?oel",
+      "nur_mit": "intim",
+      "zweck": "Potenz-/Penisöle hinter neutralem Titel («Massageöl für Intimpflege», Bild «BiiDick Penis Enlargement Oil»). Massageöl ohne «intim» bleibt (Moxa, Aromatherapie, Kopfhaut)."
+    },
+    "intim_ausdauer": {
+      "muster": "intim",
+      "nur_mit": "ausdauer",
+      "zweck": "Verzögerungsspray («Männer Intimpflege Spray für mehr Ausdauer», Bild «delayed spray»). Intimpflege allein bleibt (Eucerin, Intimrasierer, Intim-Pflegeserum = GRENZFALL)."
+    },
+    "sinnlich_massagegeraet": {
+      "muster": "sinnlich",
+      "nur_mit": "massagegeraet",
+      "zweck": "Vibrator hinter «Massagegerät: Für sinnliche Momente» (Beschreibung «G-Punkt Vibrator»). «Sinnlich» allein bleibt (Kleider, Parfums, Strümpfe = Mode/GRENZFALL)."
+    }
+  },
+  "einzel": [
+    {"titel": "Auto-Sticker mit 30 japanischen Motiven", "tags_any": ["google-gesperrt-adult"], "gid": "16767253938567", "grund": "Bild 21.12.: «Waifu»-Hentai-Sticker, entblösste Brüste, Aufschrift «レイプ顔»"},
+    {"titel": "Date Night Drinking Creative Brettspiel", "tags_any": ["adult-nicht-bewerben"], "gid": "15446267199873", "grund": "Bild 21.12.: «Couples Adult Board Game», Felder wie «Lick your lover below the waist»"},
+    {"titel": "Enger Lederhandschuh für Damen", "tags_any": ["adult-nicht-bewerben"], "gid": "15447929979265", "grund": "Bild 21.12.: Leder-Armbinder (Fessel für beide Arme mit D-Ringen)"},
+    {"titel": "Muskelmann Schreibtischlampe aus PLA", "tags_any": ["adult-nicht-bewerben"], "gid": "16603337425287", "grund": "Bild 21.12.: nackte Männerfigur, Genitalbereich = Leuchte, auf allen Bildern verpixelt"},
+    {"titel": "PU-Haube für den ganzen Kopf", "tags_any": ["google-gesperrt-adult"], "gid": "15448811438465", "grund": "Bild 21.12.: transparente Ganzkopf-Fetischhaube mit Atemlöchern"},
+    {"titel": "Performance Photography Augenmaske & Kopfbedeckung", "tags_any": ["adult-auto-draft"], "gid": "15447897768321", "grund": "Bild 21.12.: Fetisch-Kopfhaube mit offenem Mund"},
+    {"titel": "Silikon-Vollgesichtsmaske in verschiedenen Farben", "tags_any": [], "gid": "15446066626945", "grund": "Bild 21.12.: violette Latex-Ganzkopfhaube; kein Adult-Tag am Produkt, deshalb ohne Tag-Bedingung"},
+    {"titel": "Wasser-Heimtrainer für Beckenboden-Training", "tags_any": ["adult-draft"], "gid": "15485599252865", "grund": "Bild 21.12.: Hydro-Penispumpen X20/X30/X40 (Bathmate-Typ)"},
+    {"titel": "JJ Stunt Saugnapf-Spielzeug", "tags_any": ["erotik"], "gid": "15480489476481", "grund": "Bild 21.12.: Saugnapf-Dildo"},
+    {"titel": "Kabelloser Vibrationsmassierer mit Fernbedienung", "tags_any": ["erotik"], "gid": "15449452740993", "grund": "Bild 21.12.: Prostata-Vibrator mit Fernbedienung"},
+    {"titel": "Vitality Intimate Spray mit Pflanzenextrakten", "tags_any": ["erotik"], "gid": "15448825266561", "grund": "Bild 21.12.: North Moon «Vitality Spray for Man» = Potenzspray"},
+    {"titel": "Fuss- und Handschellen Set", "tags_any": ["erotik"], "gid": "15503117386113", "grund": "Produkttyp «Erotik», Tags 18plus/erotik; «Handschellen» allein ist kein Erotik-Wort («Handschellen mit Strassteinen» = Fasnachts-Zubehör, GRENZFALL)"}
+  ],
+  "mitbewacht": {
+    "masturbat": "Liquid Silicone Butt Plug For Men & Women - Soft Unisex Anal Masturbator & Adult Toy",
+    "sex-? ?(?:toy|spielzeug)": "Silicone Ball Gag Double Dildo - BDSM Bondage Restraint Adult Sex Toy for Couples",
+    "phallus": "Realistic Silicone Phallus Gag Adult BDSM Fetish Toy For Roleplay And Training",
+    "(?<![a-z0-9])fetis(?:ch|h)": "Realistic Silicone Phallus Gag Adult BDSM Fetish Toy For Roleplay And Training",
+    "orgasm": "Orgasmus-Steigerndes Gleitmittel"
+  }
+}

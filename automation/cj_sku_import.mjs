@@ -49,6 +49,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 // Regel: data/schusswaffen_zubehoer_regel.json (= google_sperrliste.ist_schusswaffen_zubehoer, Bestand-Wächter).
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
+import { istErotik, erotikTor, kanarienFehler as eroKanarienFehler } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 // 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
   sgql, tok, pid,
@@ -287,7 +288,10 @@ if (process.argv.includes('--selbsttest')) {
   const tag = tagKanarienFehler();   // 16.12.2026: Teil-als-Gerät-Regel
   for (const k of tag) console.log(`  ✗ Teil-als-Gerät-Kanarie: ${k[0]} / ${k[1]} (Soll ${k[4]})`);
   console.log(`TEIL-ALS-GERÄT-SELBSTTEST: ${tag.length ? 'ROT' : 'grün'}`);
-  process.exit(a && b && !swz.length && !tag.length ? 0 : 1);
+  const ero = eroKanarienFehler();   // 21.12.2026: Erotik-Regel (rot = Queue bleibt zu)
+  for (const k of ero.slice(0, 5)) console.log(`  ✗ Erotik-Kanarie: ${k[0]} (Soll ${k[3]})`);
+  console.log(`EROTIK-SELBSTTEST: ${ero.length ? 'ROT (' + ero.length + ')' : 'grün'}`);
+  process.exit(a && b && !swz.length && !tag.length && !ero.length ? 0 : 1);
 }
 if (process.argv.includes('--stand')) {
   // Eine Zeile für den Aufseher: heutige Suchaufträge, verworfene Fremdware, #ohne-treffer (aus der Queue-Datei).
@@ -379,6 +383,8 @@ for (let ji = 0; ji < JOBS.length; ji++) {
         if (pt && pt !== 'ORDINARY_PRODUCT') { continue; }
         // 07.12.2026: Einzel-Akku (Kategorie «Batteries» oder Name) schon an der Liste, vor der Detailabfrage (spart 10 CJ-Punkte); gemessen: der GoPro-Akku mit «Charger Kit» ging am selben Tag aktiv ins Sortiment.
         { const ag = akkuGrund(cand.productNameEn || '', cand.categoryName || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
+        // 🔞 21.12.2026 Erotik-Tor schon an der Liste (englischer CJ-Name + Kategorie, vor der Detailabfrage = keine CJ-Punkte); zählt nicht als Abdeckung des Begriffs.
+        { const eg = istErotik(cand.productNameEn || '', cand.categoryName || ''); if (eg) { console.log(`  ⛔ erotik-tor pid=${cand.pid} (${eg}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
         st.n++;   // relevant UND einzeln lieferbar — schon importiert zählt mit (der Begriff ist dann abgedeckt)
         if (!done.has(String(cand.pid)) && !versucht.has(String(cand.pid))) st.kand.push(String(cand.pid));
       }
@@ -502,6 +508,10 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // nur, wenn keine Kategorie passt (nie raten; produkttyp_vereinheitlichen.py räumt den Rest täglich).
   const gkatImport = googleKategorie(title, tagsFinal, 'Trend-Produkt');
   const typImport = typAusKategorie(gkatImport, title) || 'Trend-Produkt';
+  // 🔞 21.12.2026 Erotik-Tor (automation/erotik_regel.mjs, Regel data/erotik_regel.json): deutscher Titel (+ Typ, Tags) ODER englischer
+  // CJ-Name/-Kategorie trifft → NICHT anlegen (Hausregel: keine Erotik-Ware). Steht VOR productSet; Ledger, damit der Fall nicht wiederkommt.
+  { const eg = erotikTor({ titel: title, typ: typImport, tags: tagsFinal, cjName: d.productNameEn || '', cjKategorie: d.categoryName || '' });
+    if (eg) { console.log('  ⛔ skip(erotik-tor) pid=' + pid, eg, '|', title.slice(0, 50), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   const input = { title, handle: slug, productType: typImport, vendor: 'LuxeStyle',
     status: (med || tsch || ess) ? 'DRAFT' : 'ACTIVE',
     tags: tagsFinal,

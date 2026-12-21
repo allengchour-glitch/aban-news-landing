@@ -100,12 +100,15 @@ const EPISCH_NUR = true;
 const STIMM_JSON = (() => { try { return JSON.parse(fs.readFileSync('automation/music/_stimmung.json', 'utf8')); } catch { return null; } })();
 const WINTERZEIT = (() => { const w = STIMM_JSON && STIMM_JSON.winter; if (!w) return true; const d = new Date(), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
   const [am, ad] = w.ab.split('-').map(Number), [bm, bd] = w.bis.split('-').map(Number); return md >= am * 100 + ad || md <= bm * 100 + bd; })();
+// 21.12.2026 (Prüfer-Befund Suno/Mixkit): «ruht» in _stimmung.json = steht in keinem Pool — auch nicht im EPISCH-Rückfall (dort stand z. B. das
+// Herbststück ausser Saison). Gegenstück: bild_reel_auswahl._musik_pool; Test: automation/musik_reicht_test.py Teil E.
+const RUHT = new Set(Object.keys((STIMM_JSON && STIMM_JSON.ruht) || {}));
 if (EPISCH_NUR) {
   for (const k of Object.keys(STIMMUNG)) {
     const pool = STIM_POOL(k);
-    STIMMUNG[k] = pool.length ? pool : [...EPISCH];
+    STIMMUNG[k] = pool.length ? pool : EPISCH.filter(m => !RUHT.has(m));
   }
-  MUSIC.splice(0, MUSIC.length, ...EPISCH);
+  MUSIC.splice(0, MUSIC.length, ...EPISCH.filter(m => !RUHT.has(m)));
 }
 function STIM_POOL(k) {
   if (!STIMM_JSON || !STIMM_JSON.pools || !STIMM_JSON.pools[k]) return [];
@@ -121,6 +124,7 @@ for (const k of Object.keys(STIMMUNG)) STIMMUNG[k] = STIMMUNG[k].filter(m => !GE
 for (let i = MUSIC.length - 1; i >= 0; i--) if (GESPERRT.has(MUSIC[i])) MUSIC.splice(i, 1);
 const ALLE_EIGENEN = [...new Set(Object.values(STIMMUNG).flat())].filter(m => !(STIMM_JSON && STIMM_JSON.winter && !WINTERZEIT && m === STIMM_JSON.winter.datei));
 const VERLAUF = 'social/_musik_verlauf.txt';
+const REEL_BEDARF_S = 12;   // Sekunden Musik, die ein Reel braucht (schnitt.py --ziel 12); gilt für jedes gewählte Fenster
 // 20.12.2026 (Werbestil §4 Punkt 12: «Schmuck/Uhren elegant, kein Trailer unter Haushalt»): Musik-Stimmung nach der WARE, nicht nur
 // nach dem groben Titel-Raster — thema() legt «Sportuhr» wegen «sport» in fitness (Pool sport/hybrid/trailer). Uhren (nicht Smartwatch/
 // Tracker, nicht Uhren-Zubehör) bekommen den Schmuck-Pool (elegant/glamour). thema() selbst bleibt (Gleichlauf mit bild_reel_auswahl.py).
@@ -134,8 +138,14 @@ function musikWahl(th, pid, title = '') {
   // 18.10.2026 (Betreiber «immer das gleiche ist nervend»): Regel v3 in lib/musik_wahl.mjs — kein Stück zweimal hintereinander,
   // am längsten nicht benutztes Stück des Warengruppen-Pools (zeitbasiert), und das am längsten nicht benutzte FENSTER des Stücks
   // (automation/music/_fenster.json, ≥ 9 s Abstand; vorher 3 Einstiege, die sich bis 75 % überlappten).
+  // 21.12.2026 (Suno «Licht auf Gold», 16,4 s): nur Stück + Fenster, ab dem die Musik noch REEL_BEDARF_S reicht (lib/musik_wahl.mjs
+  // reichtFilter) — sonst kürzt schnitt.py das Reel oder scheitert mit «Musik ab Einstieg zu kurz». Bleibt im Warengruppen-Pool nichts
+  // übrig, gilt der Gesamt-Pool; bleibt auch dort nichts, steht es im Log und schnitt.py meldet den Musikfehler (Exit 1, vorübergehend).
   const pool = (STIMMUNG[musikThema(th, title)] || ALLE_EIGENEN).filter(m => fs.existsSync('automation/music/' + m));
-  return musikWahlV3(pool.length ? pool : MUSIC, pid, { verlaufPfad: VERLAUF });
+  let mw = musikWahlV3(pool.length ? pool : MUSIC, pid, { verlaufPfad: VERLAUF, bedarf: REEL_BEDARF_S });
+  if (!mw.datei) mw = musikWahlV3(MUSIC.filter(m => fs.existsSync('automation/music/' + m)), pid, { verlaufPfad: VERLAUF, bedarf: REEL_BEDARF_S });
+  if (!mw.datei) console.log(`   ⚠ Musik: kein Stück reicht ${REEL_BEDARF_S} s (Pool ${musikThema(th, title)})`);
+  return mw;
 }
 // Verlauf-Zeile: Zeit · Musik · Einstieg · Thema · Reel-ID · stimme:ja|nein · Stimme (bei ja) bzw. Grund (anteil|fehler) · (leer) · ab:A|B
 // 15.12.2026: Spalte 9 = Musik-A/B-Gruppe (lib/musik_ab.mjs; Spalte 8 bleibt hier leer, Bild-Reels tragen dort «quelle:bild»).
