@@ -1,0 +1,1587 @@
+{
+ "gesichert": "2026-12-21T00:33:54Z",
+ "quelle": "Shopify Admin API, live gelesen",
+ "hinweis": "Preise je Variante vor dem Senken (neu_preisfehler_varianten); Rückweg: SCHARF=1 python3 automation/preisfehler_varianten.py --zurueck",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15448837030273",
+   "handle": "pizza-und-teigradchen-aus-kunststoff-464513",
+   "titel": "Pizza- und Teigrädchen aus Kunststoff",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "kochen",
+    "kueche",
+    "mengenrabatt-a",
+    "rueckhol-0907",
+    "sort-kuechengadgets",
+    "sort-kuechenhelfer",
+    "teigraedchen"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/55877816811905",
+     "sku": "CJ-2057362185718464513",
+     "preis": 49.9,
+     "streich": null,
+     "ek": 15.38,
+     "gramm": 62.0,
+     "werte": "Default Title"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16610071019911",
+   "handle": "kugelzelt-bausatz-fur-kinder-762112",
+   "titel": "Kugelzelt-Bausatz für Kinder",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "gadgets",
+    "kat-kinder-baby",
+    "kinder",
+    "neuheit",
+    "sort-bausteine",
+    "sort-bausteine-gebaeude-staedte",
+    "sort-kinder-baby",
+    "sort-klemmbausteine-bausaetze",
+    "spielzeug",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67844040786311",
+     "sku": "CJJM137588601AZ",
+     "preis": 67.9,
+     "streich": null,
+     "ek": 21.31,
+     "gramm": 870.0,
+     "werte": "A"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844040819079",
+     "sku": "CJJM137588602BY",
+     "preis": 69.9,
+     "streich": null,
+     "ek": 23.92,
+     "gramm": 960.0,
+     "werte": "B"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844040851847",
+     "sku": "CJJM137588603CX",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 26.95,
+     "gramm": 1180.0,
+     "werte": "C"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844040884615",
+     "sku": "CJJM137588604DW",
+     "preis": 69.9,
+     "streich": null,
+     "ek": 29.55,
+     "gramm": 1270.0,
+     "werte": "D"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844040917383",
+     "sku": "CJJM137588605EV",
+     "preis": 70.9,
+     "streich": null,
+     "ek": 32.09,
+     "gramm": 1380.0,
+     "werte": "E"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844040950151",
+     "sku": "CJJM137588606FU",
+     "preis": 72.9,
+     "streich": null,
+     "ek": 34.42,
+     "gramm": 1460.0,
+     "werte": "F"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844040982919",
+     "sku": "CJJM137588607GT",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 37.57,
+     "gramm": 1680.0,
+     "werte": "G"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041015687",
+     "sku": "CJJM137588608HS",
+     "preis": 72.9,
+     "streich": null,
+     "ek": 40.06,
+     "gramm": 1770.0,
+     "werte": "H"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041048455",
+     "sku": "CJJM137588609IR",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 37.05,
+     "gramm": 1630.0,
+     "werte": "I"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041081223",
+     "sku": "CJJM137588610JQ",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 40.51,
+     "gramm": 1770.0,
+     "werte": "J"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041113991",
+     "sku": "CJJM137588611KP",
+     "preis": 72.9,
+     "streich": null,
+     "ek": 42.7,
+     "gramm": 1940.0,
+     "werte": "K"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041146759",
+     "sku": "CJJM137588612LO",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 45.34,
+     "gramm": 2030.0,
+     "werte": "L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041179527",
+     "sku": "CJJM137588613MN",
+     "preis": 74.9,
+     "streich": null,
+     "ek": 49.33,
+     "gramm": 2240.0,
+     "werte": "M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041212295",
+     "sku": "CJJM137588614NM",
+     "preis": 75.9,
+     "streich": null,
+     "ek": 51.89,
+     "gramm": 2330.0,
+     "werte": "N"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041245063",
+     "sku": "CJJM137588615OL",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 29.89,
+     "gramm": 1354.0,
+     "werte": "55 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041277831",
+     "sku": "CJJM137588617QJ",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 33.0,
+     "gramm": 1298.0,
+     "werte": "120 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041310599",
+     "sku": "CJJM137588618RI",
+     "preis": 68.9,
+     "streich": null,
+     "ek": 23.94,
+     "gramm": 1000.0,
+     "werte": "O"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041343367",
+     "sku": "CJJM137588619SH",
+     "preis": 70.9,
+     "streich": null,
+     "ek": 33.27,
+     "gramm": 1455.0,
+     "werte": "P"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041376135",
+     "sku": "CJJM137588620TG",
+     "preis": 72.9,
+     "streich": null,
+     "ek": 42.33,
+     "gramm": 1911.0,
+     "werte": "Q"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041408903",
+     "sku": "CJJM137588621UF",
+     "preis": 78.9,
+     "streich": null,
+     "ek": 53.87,
+     "gramm": 2282.0,
+     "werte": "Leuchtversion 120 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67844041441671",
+     "sku": "CJJM137588622VE",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 26.32,
+     "gramm": 1001.0,
+     "werte": "86 Stück"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16775645364615",
+   "handle": "led-gesichtsmaske-mit-roten-lichtwellen-625800",
+   "titel": "LED-Gesichtsmaske mit roten Lichtwellen",
+   "status": "ACTIVE",
+   "tags": [
+    "beauty",
+    "cj-real",
+    "dropship",
+    "haarstyling",
+    "maske",
+    "neuheit",
+    "pflege",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68480377651591",
+     "sku": "CJYD270944204DW",
+     "preis": 214.9,
+     "streich": null,
+     "ek": 160.3,
+     "gramm": null,
+     "werte": "Hautfarben"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68480377684359",
+     "sku": "CJYD270944205EV",
+     "preis": 214.9,
+     "streich": null,
+     "ek": 67.31,
+     "gramm": null,
+     "werte": "Braun"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68480377717127",
+     "sku": "CJYD270944206FU",
+     "preis": 214.9,
+     "streich": null,
+     "ek": 68.9,
+     "gramm": null,
+     "werte": "Elfenbein"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15484710715777",
+   "handle": "usb-stick-schildkrote-204608",
+   "titel": "USB-Stick Schildkröte",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kat-usb-sticks",
+    "mengenrabatt-a",
+    "neuheit",
+    "rueckhol-0907",
+    "schildkroete",
+    "sort-pc-komponenten",
+    "sort-usb-flash-sticks",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67874446967175",
+     "sku": "CJUS113152401AZ",
+     "preis": 25.9,
+     "streich": null,
+     "ek": 8.42,
+     "gramm": 120.0,
+     "werte": "Grün / 4GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874446999943",
+     "sku": "CJUS113152402BY",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 8.84,
+     "gramm": 120.0,
+     "werte": "Grün / 8GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447032711",
+     "sku": "CJUS113152403CX",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 9.25,
+     "gramm": 120.0,
+     "werte": "Grün / 16GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447065479",
+     "sku": "CJUS113152404DW",
+     "preis": 35.9,
+     "streich": null,
+     "ek": 11.57,
+     "gramm": 120.0,
+     "werte": "Grün / 32GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447098247",
+     "sku": "CJUS113152405EV",
+     "preis": 55.9,
+     "streich": null,
+     "ek": 18.25,
+     "gramm": 120.0,
+     "werte": "Grün / 64GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447131015",
+     "sku": "CJUS113152406FU",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 8.69,
+     "gramm": 120.0,
+     "werte": "Braun / 4GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447163783",
+     "sku": "CJUS113152407GT",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 9.14,
+     "gramm": 120.0,
+     "werte": "Braun / 8GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447196551",
+     "sku": "CJUS113152408HS",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 9.59,
+     "gramm": 120.0,
+     "werte": "Braun / 16GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447229319",
+     "sku": "CJUS113152409IR",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 12.11,
+     "gramm": 120.0,
+     "werte": "Braun / 32GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447262087",
+     "sku": "CJUS113152410JQ",
+     "preis": 55.9,
+     "streich": null,
+     "ek": 18.25,
+     "gramm": 120.0,
+     "werte": "Braun / 64GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447294855",
+     "sku": "CJUS113152411KP",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 8.69,
+     "gramm": 120.0,
+     "werte": "Hellbraun / 4GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447327623",
+     "sku": "CJUS113152412LO",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 9.14,
+     "gramm": 120.0,
+     "werte": "Hellbraun / 8GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447360391",
+     "sku": "CJUS113152413MN",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 9.59,
+     "gramm": 120.0,
+     "werte": "Hellbraun / 16GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447393159",
+     "sku": "CJUS113152414NM",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 12.11,
+     "gramm": 120.0,
+     "werte": "Hellbraun / 32GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447425927",
+     "sku": "CJUS113152415OL",
+     "preis": 55.9,
+     "streich": null,
+     "ek": 18.25,
+     "gramm": 120.0,
+     "werte": "Hellbraun / 64GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447458695",
+     "sku": "CJUS113152416PK",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 8.69,
+     "gramm": 120.0,
+     "werte": "Rosa / 4GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447491463",
+     "sku": "CJUS113152417QJ",
+     "preis": 28.9,
+     "streich": null,
+     "ek": 9.14,
+     "gramm": 120.0,
+     "werte": "Rosa / 8GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447524231",
+     "sku": "CJUS113152418RI",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 9.59,
+     "gramm": 120.0,
+     "werte": "Rosa / 16GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447556999",
+     "sku": "CJUS113152419SH",
+     "preis": 36.9,
+     "streich": null,
+     "ek": 12.11,
+     "gramm": 120.0,
+     "werte": "Rosa / 32GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874447589767",
+     "sku": "CJUS113152420TG",
+     "preis": 55.9,
+     "streich": null,
+     "ek": 18.25,
+     "gramm": 120.0,
+     "werte": "Rosa / 64GB"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15496705999233",
+   "handle": "mobiler-gamecontroller-fur-diverse-plattformen-19bf9c",
+   "titel": "Mobiler Gamecontroller für diverse Plattformen",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "gadgets",
+    "gaming",
+    "konsole",
+    "menue-kern-0906",
+    "neuheit",
+    "ps4",
+    "ps5",
+    "sort-controller-handy-mobile",
+    "sort-gamepads-controller",
+    "sort-pc-komponenten",
+    "xbox"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/56096083804545",
+     "sku": "CJXFSPYX00366-Green 2pcs",
+     "preis": 91.9,
+     "streich": null,
+     "ek": 30.32,
+     "gramm": 228.0,
+     "werte": "Grün · 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759285639",
+     "sku": "CJXFSPYX00366-Pink 2pcs",
+     "preis": 91.9,
+     "streich": null,
+     "ek": 30.32,
+     "gramm": 228.0,
+     "werte": "Pink · 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759318407",
+     "sku": "CJXFSPYX00366-Yellow 2pcs",
+     "preis": 91.9,
+     "streich": null,
+     "ek": 30.51,
+     "gramm": 240.0,
+     "werte": "Gelb · 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759351175",
+     "sku": "CJXFSPYX00366-Green 3pcs",
+     "preis": 137.9,
+     "streich": null,
+     "ek": 43.78,
+     "gramm": 342.0,
+     "werte": "Grün · 3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759383943",
+     "sku": "CJXFSPYX00366-Pink 3pcs",
+     "preis": 137.9,
+     "streich": null,
+     "ek": 43.78,
+     "gramm": 342.0,
+     "werte": "Pink · 3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759416711",
+     "sku": "CJXFSPYX00366-Yellow 3pcs",
+     "preis": 137.9,
+     "streich": null,
+     "ek": 43.78,
+     "gramm": 342.0,
+     "werte": "Gelb · 3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759449479",
+     "sku": "CJXFSPYX00366-Pink",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 16.96,
+     "gramm": 120.0,
+     "werte": "Pink"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759482247",
+     "sku": "CJXFSPYX00366-Green",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 16.96,
+     "gramm": 120.0,
+     "werte": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67737759515015",
+     "sku": "CJXFSPYX00366-Yellow",
+     "preis": 45.9,
+     "streich": null,
+     "ek": 16.96,
+     "gramm": 120.0,
+     "werte": "Gelb"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16779133550983",
+   "handle": "smartwatch-4g-mit-videoanruf-und-720-mah-akku-512000",
+   "titel": "Smartwatch 4G mit Videoanruf und 720-mAh-Akku",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "netz-geprueft",
+    "neuheit",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68513223180679",
+     "sku": "CJZN107475501AZ",
+     "preis": 86.9,
+     "streich": null,
+     "ek": 66.67,
+     "gramm": null,
+     "werte": "Hellblau"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68513223213447",
+     "sku": "CJZN107475502BY",
+     "preis": 86.9,
+     "streich": null,
+     "ek": 28.12,
+     "gramm": null,
+     "werte": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68513223246215",
+     "sku": "CJZN107475503CX",
+     "preis": 86.9,
+     "streich": null,
+     "ek": 63.27,
+     "gramm": null,
+     "werte": "Rosenrot"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68513223278983",
+     "sku": "CJZN107475504DW",
+     "preis": 86.9,
+     "streich": null,
+     "ek": 28.12,
+     "gramm": null,
+     "werte": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68513223311751",
+     "sku": "CJZN107475505EV",
+     "preis": 86.9,
+     "streich": null,
+     "ek": 63.27,
+     "gramm": null,
+     "werte": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68513223344519",
+     "sku": "CJZN107475506FU",
+     "preis": 86.9,
+     "streich": null,
+     "ek": 66.67,
+     "gramm": null,
+     "werte": "Hellgrün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68513223377287",
+     "sku": "CJZN107475507GT",
+     "preis": 86.9,
+     "streich": null,
+     "ek": 66.67,
+     "gramm": null,
+     "werte": "Violett"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16652108398983",
+   "handle": "smartwatch-mit-bluetooth-anruf-602700",
+   "titel": "Smartwatch mit Bluetooth-Anruf",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "neuheit",
+    "sort-smartwatches",
+    "sort-smartwatches-anruf",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67801764757895",
+     "sku": "CJJX316294901AZ",
+     "preis": 67.9,
+     "streich": null,
+     "ek": 48.84,
+     "gramm": 210.0,
+     "werte": "Premium Schwarz Silikon"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801764790663",
+     "sku": "CJJX316294902BY",
+     "preis": 67.9,
+     "streich": null,
+     "ek": 48.84,
+     "gramm": 210.0,
+     "werte": "Premium Rot Silikon"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801764823431",
+     "sku": "CJJX316294903CX",
+     "preis": 67.9,
+     "streich": null,
+     "ek": 48.84,
+     "gramm": 210.0,
+     "werte": "Premium Blau Silikon"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801764856199",
+     "sku": "CJJX316294904DW",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 54.46,
+     "gramm": 270.0,
+     "werte": "Top Schwarz Stahl"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801764888967",
+     "sku": "CJJX316294905EV",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 54.46,
+     "gramm": 270.0,
+     "werte": "Top Silber Stahl"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801764921735",
+     "sku": "CJJX316294906FU",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 54.46,
+     "gramm": 270.0,
+     "werte": "Top Schwarz Bambus Stahl"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801764954503",
+     "sku": "CJJX316294907GT",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 54.46,
+     "gramm": 270.0,
+     "werte": "Top Silber Bambus Stahl"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801764987271",
+     "sku": "CJJX316294908HS",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 54.46,
+     "gramm": 270.0,
+     "werte": "Top Schwarz Milanaise"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801765020039",
+     "sku": "CJJX316294909IR",
+     "preis": 73.9,
+     "streich": null,
+     "ek": 54.46,
+     "gramm": 270.0,
+     "werte": "Silber Milanaise Armband"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801765052807",
+     "sku": "CJJX316294910JQ",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 51.65,
+     "gramm": 210.0,
+     "werte": "Schwarz Leder"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801765085575",
+     "sku": "CJJX316294911KP",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 51.65,
+     "gramm": 210.0,
+     "werte": "Braun Leder"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801765118343",
+     "sku": "CJJX316294912LO",
+     "preis": 71.9,
+     "streich": null,
+     "ek": 52.63,
+     "gramm": 270.0,
+     "werte": "Schwarz Dreiglied Stahl"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801765151111",
+     "sku": "CJJX316294913MN",
+     "preis": 67.9,
+     "streich": null,
+     "ek": 21.95,
+     "gramm": 210.0,
+     "werte": "TK29 Brustgurt Set"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16615817675143",
+   "handle": "tie-dye-hoodie-fur-hunde-600100",
+   "titel": "Tie-Dye Hoodie für Hunde",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-hunde",
+    "katze",
+    "neuheit",
+    "pet",
+    "sort-haustier",
+    "sort-hunde",
+    "sort-tier-pullover",
+    "sort-tier-pullover-hoodies"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67668296532359",
+     "sku": "CJYD270399401AZ",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 11.15,
+     "gramm": 330.0,
+     "werte": "Rosa / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935198087",
+     "sku": "CJYD270399402BY",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 11.39,
+     "gramm": 335.0,
+     "werte": "Rosa / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935230855",
+     "sku": "CJYD270399403CX",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 11.79,
+     "gramm": 340.0,
+     "werte": "Rosa / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935263623",
+     "sku": "CJYD270399404DW",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 12.03,
+     "gramm": 345.0,
+     "werte": "Rosa / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935296391",
+     "sku": "CJYD270399405EV",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 12.43,
+     "gramm": 350.0,
+     "werte": "Rosa / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935329159",
+     "sku": "CJYD270399406FU",
+     "preis": 31.9,
+     "streich": null,
+     "ek": 12.82,
+     "gramm": 355.0,
+     "werte": "Rosa / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935361927",
+     "sku": "CJYD270399407GT",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 13.22,
+     "gramm": 360.0,
+     "werte": "Rosa / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935394695",
+     "sku": "CJYD270399408HS",
+     "preis": 34.9,
+     "streich": null,
+     "ek": 13.46,
+     "gramm": 365.0,
+     "werte": "Rosa / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935427463",
+     "sku": "CJYD270399409IR",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 13.86,
+     "gramm": 370.0,
+     "werte": "Rosa / 5XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935460231",
+     "sku": "CJYD270399410JQ",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 14.26,
+     "gramm": 375.0,
+     "werte": "Rosa / 6XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935492999",
+     "sku": "CJYD270399411KP",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 14.37,
+     "gramm": 380.0,
+     "werte": "Rosa / 7XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935525767",
+     "sku": "CJYD270399412LO",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 15.06,
+     "gramm": 395.0,
+     "werte": "Rosa / 8XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935558535",
+     "sku": "CJYD270399413MN",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 15.59,
+     "gramm": 400.0,
+     "werte": "Rosa / 9XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935591303",
+     "sku": "CJYD270399414NM",
+     "preis": 23.9,
+     "streich": null,
+     "ek": 11.15,
+     "gramm": 330.0,
+     "werte": "Grün / XS"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935624071",
+     "sku": "CJYD270399415OL",
+     "preis": 24.9,
+     "streich": null,
+     "ek": 11.39,
+     "gramm": 335.0,
+     "werte": "Grün / S"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935656839",
+     "sku": "CJYD270399416PK",
+     "preis": 26.9,
+     "streich": null,
+     "ek": 11.79,
+     "gramm": 340.0,
+     "werte": "Grün / M"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935689607",
+     "sku": "CJYD270399417QJ",
+     "preis": 27.9,
+     "streich": null,
+     "ek": 12.03,
+     "gramm": 345.0,
+     "werte": "Grün / L"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935722375",
+     "sku": "CJYD270399418RI",
+     "preis": 29.9,
+     "streich": null,
+     "ek": 12.43,
+     "gramm": 350.0,
+     "werte": "Grün / XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935755143",
+     "sku": "CJYD270399419SH",
+     "preis": 31.9,
+     "streich": null,
+     "ek": 12.82,
+     "gramm": 355.0,
+     "werte": "Grün / 2XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935787911",
+     "sku": "CJYD270399420TG",
+     "preis": 33.9,
+     "streich": null,
+     "ek": 13.22,
+     "gramm": 360.0,
+     "werte": "Grün / 3XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935820679",
+     "sku": "CJYD270399421UF",
+     "preis": 34.9,
+     "streich": null,
+     "ek": 13.46,
+     "gramm": 365.0,
+     "werte": "Grün / 4XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935853447",
+     "sku": "CJYD270399422VE",
+     "preis": 37.9,
+     "streich": null,
+     "ek": 13.86,
+     "gramm": 370.0,
+     "werte": "Grün / 5XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935886215",
+     "sku": "CJYD270399423WD",
+     "preis": 39.9,
+     "streich": null,
+     "ek": 14.26,
+     "gramm": 375.0,
+     "werte": "Grün / 6XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935918983",
+     "sku": "CJYD270399424XC",
+     "preis": 40.9,
+     "streich": null,
+     "ek": 14.37,
+     "gramm": 380.0,
+     "werte": "Grün / 7XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935951751",
+     "sku": "CJYD270399425YB",
+     "preis": 43.9,
+     "streich": null,
+     "ek": 15.06,
+     "gramm": 395.0,
+     "werte": "Grün / 8XL"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67738935984519",
+     "sku": "CJYD270399426ZA",
+     "preis": 47.9,
+     "streich": null,
+     "ek": 15.59,
+     "gramm": 400.0,
+     "werte": "Grün / 9XL"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16617713303943",
+   "handle": "modernes-wandbild-fur-wohnzimmer-613700",
+   "titel": "Modernes Wandbild für Wohnzimmer",
+   "status": "ACTIVE",
+   "tags": [
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "sort-wandbilder",
+    "sort-wandbilder-wanddeko",
+    "sort-wanddeko",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68193790067079",
+     "sku": "CJJT226281402BY",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 21.22,
+     "gramm": 975.0,
+     "werte": "Typ A"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790099847",
+     "sku": "CJJT226281403CX",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 21.22,
+     "gramm": 975.0,
+     "werte": "Typ B"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790132615",
+     "sku": "CJJT226281404DW",
+     "preis": 64.9,
+     "streich": null,
+     "ek": 21.22,
+     "gramm": 975.0,
+     "werte": "Typ C"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790165383",
+     "sku": "CJJT226281405EV",
+     "preis": 69.9,
+     "streich": null,
+     "ek": 53.28,
+     "gramm": 2725.0,
+     "werte": "ABC 3 Stück"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16616719647111",
+   "handle": "tarn-rucksack-fur-herren-b98711",
+   "titel": "Tarn-Rucksack für Herren",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "cj-real",
+    "dropship",
+    "kat-taschen",
+    "kategorie-tasche",
+    "neuheit",
+    "sort-herren-weitere-taschen",
+    "sort-rucksaecke",
+    "sort-takt-tarn",
+    "sort-taktische-tarn-rucksaecke",
+    "tasche",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68165006852487",
+     "sku": "CJBHNSNS14993-Army Geen",
+     "preis": 117.9,
+     "streich": null,
+     "ek": 90.94,
+     "gramm": 1720.0,
+     "werte": "Armeegrün"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68165006885255",
+     "sku": "CJBHNSNS14993-Desert camouflage",
+     "preis": 117.9,
+     "streich": null,
+     "ek": 38.99,
+     "gramm": 1720.0,
+     "werte": "Wüstentarnung"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68165006918023",
+     "sku": "CJBHNSNS14993-Black",
+     "preis": 117.9,
+     "streich": null,
+     "ek": 38.99,
+     "gramm": 1720.0,
+     "werte": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68165006950791",
+     "sku": "CJBHNSNS14993-Desert camouflage2",
+     "preis": 117.9,
+     "streich": null,
+     "ek": 38.99,
+     "gramm": 1720.0,
+     "werte": "Wüstentarnung2"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68165006983559",
+     "sku": "CJBHNSNS14993-Rainforest camouflage",
+     "preis": 117.9,
+     "streich": null,
+     "ek": 38.99,
+     "gramm": 1720.0,
+     "werte": "Regenwaldtarnung"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68165007016327",
+     "sku": "CJBHNSNS14993-Variegated tiger",
+     "preis": 117.9,
+     "streich": null,
+     "ek": 38.99,
+     "gramm": 1720.0,
+     "werte": "Tigerbunt"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68165007049095",
+     "sku": "CJBHNSNS14993-Jungle camouflage",
+     "preis": 117.9,
+     "streich": null,
+     "ek": 38.99,
+     "gramm": 1720.0,
+     "werte": "Dschungeltarnung"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16615201800583",
+   "handle": "robuste-umhangetasche-aus-canvas-610100",
+   "titel": "Robuste Umhängetasche aus Canvas",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "cj-real",
+    "dropship",
+    "kategorie-tasche",
+    "neuheit",
+    "sort-damen-umhaengetaschen",
+    "sort-damen-umhaengetaschen-nylon-canvas",
+    "sort-handtaschen-umhaengetaschen",
+    "sort-herren-umhaengetaschen",
+    "sort-herren-umhaengetaschen-nylon-canvas",
+    "tasche",
+    "taschen",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67797534474631",
+     "sku": "CJYD300819601AZ",
+     "preis": 94.9,
+     "streich": null,
+     "ek": 31.51,
+     "gramm": 1245.0,
+     "werte": "Braun / 19 Zoll (48 cm)"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67797534507399",
+     "sku": "CJYD300819604DW",
+     "preis": 145.9,
+     "streich": null,
+     "ek": 67.71,
+     "gramm": 830.0,
+     "werte": "Khaki / 35 × 28 × 10 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16610069545351",
+   "handle": "verdrehter-ring-mit-steinbesatz-611300",
+   "titel": "Verdrehter Ring mit Steinbesatz",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-ringe",
+    "neuheit",
+    "schmuck",
+    "sort-ringe",
+    "sort-schmuck",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67790716076423",
+     "sku": "CJYD287967101AZ",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 5 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716109191",
+     "sku": "CJYD287967102BY",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716141959",
+     "sku": "CJYD287967103CX",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 5 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716174727",
+     "sku": "CJYD287967104DW",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 5.5 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716207495",
+     "sku": "CJYD287967105EV",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 5.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716240263",
+     "sku": "CJYD287967106FU",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 5.5 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716273031",
+     "sku": "CJYD287967107GT",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 6 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716305799",
+     "sku": "CJYD287967108HS",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 6 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716338567",
+     "sku": "CJYD287967109IR",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 6 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716371335",
+     "sku": "CJYD287967110JQ",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 6.5 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716404103",
+     "sku": "CJYD287967111KP",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 6.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716436871",
+     "sku": "CJYD287967112LO",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 6.5 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716469639",
+     "sku": "CJYD287967113MN",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 7 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716502407",
+     "sku": "CJYD287967114NM",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 7 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716535175",
+     "sku": "CJYD287967115OL",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 7 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716567943",
+     "sku": "CJYD287967116PK",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 7.5 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716600711",
+     "sku": "CJYD287967117QJ",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 7.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716633479",
+     "sku": "CJYD287967118RI",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 7.5 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716666247",
+     "sku": "CJYD287967119SH",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 8 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716699015",
+     "sku": "CJYD287967120TG",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 8 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716731783",
+     "sku": "CJYD287967121UF",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 8 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716764551",
+     "sku": "CJYD287967122VE",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 8.5 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716797319",
+     "sku": "CJYD287967123WD",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 8.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716830087",
+     "sku": "CJYD287967124XC",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 8.5 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716862855",
+     "sku": "CJYD287967125YB",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 9 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716895623",
+     "sku": "CJYD287967126ZA",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 9 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716928391",
+     "sku": "CJYD287967127AZ",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 9 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716961159",
+     "sku": "CJYD287967128BY",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 9.5 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790716993927",
+     "sku": "CJYD287967129CX",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 9.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790717026695",
+     "sku": "CJYD287967130DW",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 9.5 / Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790717059463",
+     "sku": "CJYD287967131EV",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 65.89,
+     "gramm": 26.0,
+     "werte": "US-Grösse 10 / Hauptring Nebenring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790717092231",
+     "sku": "CJYD287967132FU",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 23.0,
+     "werte": "US-Grösse 10 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790717124999",
+     "sku": "CJYD287967133GT",
+     "preis": 85.9,
+     "streich": null,
+     "ek": 28.58,
+     "gramm": 23.0,
+     "werte": "US-Grösse 10 / Nebenring"
+    }
+   ]
+  }
+ ]
+}

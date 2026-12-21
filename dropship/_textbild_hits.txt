@@ -21972,3 +21972,10 @@ gid://shopify/Product/16819940262279	11->1	Glasvase mit Aschendurchgangs-Gradien
 gid://shopify/Product/16819940393351	23->0	Kaffeebecher aus Hochboronglas
 gid://shopify/Product/16819942195591	67->0	Durchsichtige Trinkgläser 400 ml
 gid://shopify/Product/16819943965063	31->2	Koffehalter aus Edelstahl
+gid://shopify/Product/16819945275783	11->0	Bodenverschluss aus Edelstahl
+gid://shopify/Product/16819945341319	69->0	Bohrer- und Werkzeugset · 398-teilig
+gid://shopify/Product/16819945406855	27->2	Spannzangenset MT3-ER32 · 18 Stück
+gid://shopify/Product/16819945439623	24->0	Präzisions-Schraubendreher-Set mit Lederetui
+gid://shopify/Product/16819949109639	147->2	26-Stück Präzisionsschraubendreher-Set
+gid://shopify/Product/16819949437319	14->1	Elektrische Nagelfräse mit 35'000 U/min
+gid://shopify/Product/16819949568391	68->0	EVA-Neopren-Werkzeugtasche für Fahrrad
