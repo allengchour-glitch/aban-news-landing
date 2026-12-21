@@ -1,5 +1,5 @@
 /* Ganze Stücke üben: Teile hintereinander, ein Teil in Schleife, Tempo, Daniel zählt ein.
-   Ein Takt hat 8, 12 oder 16 Schritte. Zeichen wie im Kurs: K Kick, T Tap, g leiser Tap, N Snare,
+   Ein Takt hat 8, 12 oder 16 Schritte. Zeichen wie im Kurs: K Kick, T Tap, g leiser Tap, S Slap, N Snare,
    E/A/D Akkord, 0–6 Ton (0 H, 1 C, 2 D, 3 E, 4 F, 5 G, 6 A), «.» kein neuer Anschlag.
    Nur eigene Stücke, Begleitungen und gemeinfreie Melodien (keine geschützten Lieder). */
 window.STUECKE = Object.freeze([
@@ -42,7 +42,8 @@ window.STUECKE = Object.freeze([
     {name:'Zeile 1', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','3..2.2..']},
     {name:'Zeile 2', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','2..1.1..']}]},
   ...(window.PROFISTUECKE || []),
-  ...(window.SPIELBUCH || [])
+  ...(window.SPIELBUCH || []),
+  ...(window.SONGTAB || [])
 ]);
 
 window.Stuecke = (() => {
@@ -108,6 +109,17 @@ window.Stuecke = (() => {
 
   let stueck = null, takte = [], teil = -1, nr = 1, bpm, modus = 'mit', einzeln = false, test = 2;
   let lauf = 0, spielt = false, fortschritt = {}, licht = null;
+  let schlaege = '', bild = 0, band = null, weiterNr = null;
+  const ruhig = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const technik = {
+    K:'Der weiche Handballen setzt neben dem Steg auf und federt gleich zurück.',
+    T:'Zeige- und Mittelfinger tippen mit den Kuppen aufs Schlagbrett.',
+    S:'Die linke Hand dämpft locker. Der Daumen trifft die dicke E-Saite.',
+    g:'Beide Fingerkuppen tippen aus wenigen Millimetern Höhe aufs Schlagbrett.',
+    N:'Zwei Fingerkuppen geben dem Schlagbrett einen kurzen, kräftigen Akzent.',
+    X:'Der Zeigefinger hebt die gedämpfte tiefe E-Saite leicht an und lässt sie los.',
+    F:'Daumen und Mittelfinger schnipsen.'
+  };
   const speicher = s => 'aban.stueck.1.' + s.id;
   function lesen(s) {
     try {
@@ -124,6 +136,9 @@ window.Stuecke = (() => {
   }
   const zeit = sek => Math.floor(sek/60) + ':' + String(sek%60).padStart(2,'0');
   function liste(profi) {
+    // Die alten Indizes gehören zu den eingesprochenen Tipps.
+    const neu = window.SONGTAB || [];
+    const katalog = [...neu,...STUECKE.filter(s=>!neu.includes(s))];
     const zeile = s => {
       const fort = lesen(s);
       const takte = ablauf(s).length;
@@ -133,11 +148,11 @@ window.Stuecke = (() => {
         zeit(dauer(s,s.bpm)) + '<svg><use href="#next"/></svg></span></button>';
     };
     if (window.Musikauswahl) {
-      Musikauswahl.anzeigen({box:$('stueckListe'), stuecke:STUECKE, zeile, profi,
+      Musikauswahl.anzeigen({box:$('stueckListe'), stuecke:katalog, zeile, profi,
         importieren:() => waehlen('eigen')});
       return;
     }
-    const gruppe = pro => STUECKE.filter(s => !!s.profi === pro).map(zeile).join('');
+    const gruppe = pro => katalog.filter(s => !!s.profi === pro).map(zeile).join('');
     $('stueckListe').innerHTML = (window.PROFISTUECKE?.length ?
       '<h3>Profi · Originalstücke</h3>' + gruppe(true) : '') + '<h3>Zum Einstieg &amp; Mitspielen</h3>' + gruppe(false);
   }
@@ -161,30 +176,81 @@ window.Stuecke = (() => {
   const abschnitt = () => stueck.teile[aktuell().teil];
   const auswahl = () => teil < 0 ? takte : takte.filter(t => t.teil === teil);
   const testlaenge = () => Math.min(test, auswahl().at(-1).nr - nr + 1);
-  function tafel(k, noch = false) {
+  function kopf(k, rechts) {
+    return '<div class="stZeile"><b>' + k.nr + '</b> ' + esc(stueck.teile[k.teil].name) +
+      '<span>' + rechts + '</span></div>';
+  }
+  function beschriftung() {
+    return '<div class="stSaite"><small>4/4</small><strong>Ton</strong>' +
+      [...'eHGDAE'].map(s => '<i>' + s + '</i>').join('') +
+      (schlaege ? '<span class="stBeat">Beat</span>' : '') + '</div>';
+  }
+  function spalten(k, statisch) {
+    if (!k) return '';
     const steps = k.muster.length;
-    let html = '<div class="stBlatt' + (noch ? ' stWeiter' : '') + '" data-nr="' + k.nr + '">' +
-      '<div class="stZeile"><b>' + k.nr + '</b> ' + esc(stueck.teile[k.teil].name) +
-      '<span>' + (noch ? 'Danach' : '4/4') + '</span></div><div class="stSystem">' +
-      '<div class="stSaite"><small></small><strong></strong>' + [...'eHGDAE'].map(s => '<i>' + s + '</i>').join('') + '</div>';
+    let html = '';
     for (let i=0; i<steps; i++) {
       const key = k.muster[i], sp = spalte(key);
       const sub = silben[steps][i % (steps/4)];
       const label = 'Takt ' + k.nr + ' auf ' + zaehlzeit(i,steps) + ' · ' + sp.beschreibung;
-      const tag = key !== '.' && modus !== 'hoer' ? 'button' : 'div';
-      html += '<' + tag + ' class="stSpalte' + (sub ? '' : ' stSchlag') + '" data-key="' + key + '"' +
+      const tag = statisch && key !== '.' && modus !== 'hoer' ? 'button' : 'div';
+      const ton = window.SAITE[key]?.name || (Sound.tab[key] ? sp.zeichen : '');
+      const stumm = modus !== 'hoer' && key!=='.' && spur(key,$('stSpur').value)==='.' && $('stSpur').value!=='klick';
+      html += '<' + tag + ' class="stSpalte' + (sub ? '' : ' stSchlag') + (stumm ? ' stStumm' : '') + '" data-key="' + key + '"' +
         (tag === 'button' ? ' aria-label="' + esc(label) + '"' : '') + '><small>' +
-        (sub || zaehlzeit(i,steps)) + '</small><strong>' + sp.zeichen + '</strong>' +
-        [...sp.tab].map(z => z === ' ' ? '<i></i>' : '<i><b>' + z + '</b></i>').join('') + '</' + tag + '>';
+        (sub || zaehlzeit(i,steps)) + '</small><strong>' + ton + '</strong>' +
+        [...sp.tab].map(z => z === ' ' ? '<i></i>' : '<i><b>' + z + '</b></i>').join('') +
+        (schlaege ? '<span class="stBeat">' + (technik[key] ? key : '') + '</span>' : '') +
+        '</' + tag + '>';
     }
-    return html + '</div></div>';
+    return html;
+  }
+  function tafel(k, noch = false) {
+    return '<div class="stBlatt' + (noch ? ' stWeiter' : '') + '" data-nr="' + k.nr + '">' +
+      kopf(k, noch ? 'Danach' : '4/4') + '<div class="stSystem">' + beschriftung() +
+      spalten(k,true) + '</div></div>';
+  }
+  function schrittMelden(i,takt=nr) {
+    if (stueck) $('stTab').dispatchEvent(new CustomEvent('stTaktschritt',{detail:{
+      index:i,key:licht?.dataset.key,nr:takt,spiel:stueck,steps:schritte(stueck),folge:takte,modus,
+      danach:takt===nr ? weiterNr : takte[takt]?.nr ?? null
+    }}));
   }
   function lichtAn(i) {
     licht?.classList.remove('stJetzt');
-    licht = i < 0 ? null : $('stTab').querySelectorAll('.stSpalte')[i];
+    licht = i < 0 ? null : (band?.mitte || $('stTab')).querySelectorAll('.stSpalte')[i];
     licht?.classList.add('stJetzt');
+    schrittMelden(i);
+    for(const b of $('stPads').children) b.classList.toggle('stTreffer', b.dataset.stPad===licht?.dataset.key);
   }
-  function blatt(folge) {
+  function bandAus() {
+    if (bild) cancelAnimationFrame(bild);
+    bild = 0;
+    band = null;
+  }
+  // Die Spielmarke liegt fest. Die Tabulatur folgt der hörbaren Zeit,
+  // auch nach einem langsamen Bild und bei jeder Wiederholung.
+  function schieben() {
+    if (!band || !plan) return;
+    const {zeile,beginn,dauer} = band;
+    const anteil = Math.min(1, Math.max(0, (Sound.audible()-beginn)/dauer));
+    zeile.style.transform = 'translate3d(' + ((.20 - 1 - anteil - .5/plan.uhr.steps)*100) + '%,0,0)';
+    bild = requestAnimationFrame(schieben);
+  }
+  function laufband(vorher, k, danach, schritt) {
+    const {start,interval,steps} = plan.uhr;
+    const dauer = steps*interval;
+    const runde = Math.round((Sound.audible()-start-schritt*interval)/dauer);
+    const rahmen = (t, mitte) => '<div class="stTaktfeld' + (mitte?' stMitte':'') + '">' + spalten(t,false) + '</div>';
+    $('stTab').innerHTML = kopf(k, danach ? 'Danach · '+danach.nr : 'Schluss') +
+      '<div class="stSystem">' + beschriftung() +
+      '<div class="stSicht"><div class="stBand">' + rahmen(vorher) + rahmen(k,true) + rahmen(danach) + '</div></div></div>';
+    band = {zeile:$('stTab').querySelector('.stBand'),mitte:$('stTab').querySelector('.stMitte'),
+      beginn:start+runde*dauer,dauer};
+    schieben();
+  }
+  function blatt(folge, vorher, schritt) {
+    bandAus();
     const k = aktuell(), teil = abschnitt();
     $('stTakt').value = nr;
     $('stVor').disabled = nr === 1;
@@ -192,10 +258,14 @@ window.Stuecke = (() => {
     $('stueckFill').style.width = ((nr-1)/takte.length*100) + '%';
     $('stFinger').textContent = teil.tipp || '';
     $('stLehrer').hidden = !teil.tipp;
+    $('stTipp').hidden = !stueck.profi;
     if (folge === undefined) folge = modus === 'hoer' ? (testlaenge() > 1 && takte[nr])
       : !einzeln && auswahl().find(t => t.nr === nr + 1);
     licht = null;
-    $('stTab').innerHTML = tafel(k) + (folge && folge !== k ? tafel(folge, true) : '');
+    weiterNr = folge?.nr ?? (einzeln ? nr : null);
+    if (schritt != null && plan && !ruhig?.matches) laufband(vorher,k,folge,schritt);
+    else $('stTab').innerHTML = tafel(k) + (folge && folge !== k ? tafel(folge, true) : '');
+    if (schritt == null) schrittMelden(-1);
   }
   function bestwert() {
     const werte = Array.from({length:testlaenge()}, (_,i) => fortschritt.best[nr-1+i] || 0);
@@ -291,6 +361,7 @@ window.Stuecke = (() => {
     $('stueckPlay').querySelector('use').setAttribute('href', spielt ? '#stop' : '#play');
     $('stueckPlay').classList.toggle('laeuft', spielt);
     $('stTipp').disabled = spielt;
+    $('stPads').hidden = !schlaege || modus === 'hoer';
   }
   function anzeigen() {
     const hoer = modus === 'hoer';
@@ -315,6 +386,7 @@ window.Stuecke = (() => {
   }
   function stopp() {
     ++lauf;
+    bandAus();
     plan = null;
     if (buehne) Handbild.stop(true);
     spielt = false;
@@ -376,7 +448,9 @@ window.Stuecke = (() => {
           if (takt !== pos) {
             takt = pos;
             nr = karte[index].nr;
-            blatt(karte[index+1] || (loop ? karte[0] : null));
+            const vorher = karte[index-1] || (loop ? karte.at(-1) : null);
+            const danach = karte[index+1] || (loop ? karte[0] : null);
+            blatt(vor && pos%2===0 ? karte[index] : danach, vor && pos%2 ? karte[index] : vorher, i%steps);
             status.textContent = (vor ? (pos % 2 ? 'Jetzt du' : 'Hör zu') : abschnitt().name) +
               ' · Takt ' + nr + ' / ' + takte.length + (loop ? ' · Schleife' : '');
           }
@@ -387,6 +461,7 @@ window.Stuecke = (() => {
           if (token !== lauf) return;
           plan = null;
           if (buehne) Handbild.stop(true);
+          lichtAn(-1);
           spielt = false; nr = 1;
           merken(); anzeigen();
           status.textContent = 'Bis zum Schluss gespielt · Noch einmal ab Takt 1';
@@ -439,6 +514,9 @@ window.Stuecke = (() => {
       ...s.teile.map((t,i) => new Option('↻ ' + t.name,i)));
     $('stTakt').replaceChildren(...takte.map(k => new Option('Takt ' + k.nr,k.nr)));
     const mix = takte.map(t => t.muster).join('');
+    schlaege = [...'KTSgNXF'].filter(c=>mix.includes(c)).join('');
+    $('stPads').innerHTML = [...schlaege].map(c=>'<button type="button" data-st-pad="'+c+
+      '" aria-label="'+namen[c]+' anhören"><b>'+c+'</b>'+namen[c]+'</button>').join('');
     $('stSpur').value = 'alles';
     const gemischt = /[0-6EAD]/.test(mix) && /[KTgSXN]/.test(mix);
     for (const i of [1,2]) {
@@ -469,6 +547,27 @@ window.Stuecke = (() => {
   }
   function init() {
     const dlg = $('stuecke'); if (!dlg) return;
+    const pads = document.createElement('div');
+    pads.id = 'stPads';
+    pads.hidden = true;
+    pads.setAttribute('role','group');
+    pads.setAttribute('aria-label','Schläge auf der Gitarre anhören');
+    $('stTab').before(pads);
+    pads.onclick = e => {
+      const b = e.target.closest('[data-st-pad]');
+      if(!b || modus==='hoer') return;
+      const key=b.dataset.stPad;
+      if (!spielt) {
+        stopp();
+        $('stueckStatus').textContent = namen[key]+' · '+technik[key];
+      }
+      const token = lauf;
+      Sound.pad(key,at=>{
+        if(!spielt && buehne && token===lauf) Handbild.einzelanschlag(key,at,bpm);
+      }).catch(()=>{
+        if(token===lauf) $('stueckStatus').textContent='Bitte den Schlag erneut antippen.';
+      });
+    };
     dlg.addEventListener('click',hinweis);
     $('stueckListe').onclick = e => {
       const b = e.target.closest('[data-stueck]');
@@ -509,7 +608,9 @@ window.Stuecke = (() => {
       stopp();
       const token = lauf;
       licht = b; licht.classList.add('stJetzt');
-      $('stueckStatus').textContent = b.getAttribute('aria-label');
+      const seite = b.closest('.stBlatt');
+      schrittMelden([...seite.querySelectorAll('.stSpalte')].indexOf(b), Number(seite.dataset.nr));
+      $('stueckStatus').textContent = b.getAttribute('aria-label') + (technik[b.dataset.key] ? ' · '+technik[b.dataset.key] : '');
       Sound.pad(b.dataset.key,at => {
         if (buehne && token === lauf) Handbild.einzelanschlag(b.dataset.key,at,bpm);
       }).catch(() => {

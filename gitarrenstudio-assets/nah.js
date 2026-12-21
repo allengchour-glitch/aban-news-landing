@@ -344,7 +344,9 @@ void main(){
     frag=vec4(base+.12*pow(1.-clamp(eye,0.,1.),2.),1.);
     return;
   }
-  if(part>=3){frag=vec4(person(N,V,L,lit),1.);return;}
+  // Dieselbe Hautbeleuchtung auf Hand und anschliessendem Unterarm.
+  bool unterarm=part==5&&attr.r>.66&&attr.g<.64;
+  if(part>=3&&!unterarm){frag=vec4(person(N,V,L,lit),1.);return;}
   float gloss=.095,exponent=32.;
   vec3 color=attr.rgb;
   if(part==1){
@@ -512,7 +514,7 @@ void main(){
   float vignette=dot(shadowPos.xy-.5,shadowPos.xy-.5);
   result*=1.-.58*vignette;
   if(part==0&&abs(world.z)<.001)result+=vec3(.067,.065,.051)*exp(-.004*pow(abs(world.x+world.y*.61-16.),2.))*lit;
-  if(part==1||(part==2&&attr.r>.8&&attr.g<.65))result=haut(result,diff,lit);
+  if(unterarm||part==1||(part==2&&attr.r>.8&&attr.g<.65))result=haut(result,diff,lit);
   if(part==0 && glanz>0.){
     // Saitenreflex bleibt unter der Fingerkuppe und folgt der Note.
     vec3 licht=vec3(.20,1.,.89)*(.72+.28*lit);
@@ -582,6 +584,52 @@ function normals(p,f,n){
    n[k]*=q;n[k+1]*=q;n[k+2]*=q;
  }
 }
+// Handballen in den Unterarm rollen. Die Saitenauflage der Finger und
+// des Daumens bleibt fest. Die Bogenlänge ist in Zentimetern vorgegeben.
+const gerollt=new WeakMap();
+function handwurzel(pts){
+ if(!pts)return pts;
+ if(gerollt.has(pts))return gerollt.get(pts);
+ const [x,y,z,o]=cfg.basis.map(row=>[0,1,2].map(c=>row.reduce((s,b,i)=>s+b*pts[3*cfg.indices[i]+c],0)));
+ const quer=x.map((a,i)=>-.735*a-.678*z[i]),p=pts.slice();
+ const winkel=.657,laenge=5.6,r=laenge/winkel;
+ for(let i=0;i<p.length;i+=3){
+   const a=p[i]-o[0],b=p[i+1]-o[1],c=p[i+2]-o[2];
+   const weg=a*y[0]+b*y[1]+c*y[2]+7.05;
+   if(weg<=0)continue;
+   // Das geschlossene Ende des Handnetzes läuft unter der Haut aus.
+   // Kein überstehender Abschlussring in der Streiflichtansicht.
+   const kante=Math.max(0,Math.min(1,(weg-6.05)/3));
+   const schmal=1-.24*kante*kante;
+   const querabstand=(a*quer[0]+b*quer[1]+c*quer[2])*schmal;
+   const u=Math.min(laenge,weg)/r,rest=Math.max(0,weg-laenge);
+   const vorne=(r-querabstand)*Math.sin(u)+rest*Math.cos(u)-weg;
+   const seitlich=(r-querabstand)*(1-Math.cos(u))+rest*Math.sin(u);
+   for(let k=0;k<3;k++){
+     const radial=p[i+k]-o[k]-(weg-7.05)*y[k];
+     p[i+k]+=vorne*y[k]+seitlich*quer[k]+(schmal-1)*radial;
+   }
+ }
+ gerollt.set(pts,p);
+ return p;
+}
+// Die Haut auf beiden Seiten der Handwurzel teilt sich ein
+// elliptisches Normalenfeld. Die Überlappung bleibt beim Beugen glatt.
+function hautNormalen(p,n,[x,y,z,o]){
+ for(let j=0;j<p.length;j+=3){
+   const a=p[j]-o[0],b=p[j+1]-o[1],c=p[j+2]-o[2];
+   const d=a*y[0]+b*y[1]+c*y[2],r=Math.abs(d-.5);
+   if(r>=2.26||a*a+b*b+c*c>20)continue;
+   const u=(a*x[0]+b*x[1]+c*x[2])/2.66;
+   const v=(a*z[0]+b*z[1]+c*z[2])/1.38;
+   const m=1/Math.sqrt(u*u+v*v+.012);
+   const t=Math.min(1,(2.26-r)/1.45),w=t*t*(3-2*t);
+   for(let k=0;k<3;k++){
+     const radial=(u*x[k]+v*z[k]-.09*y[k])*m;
+     n[j+k]+=w*(radial-n[j+k]);
+   }
+ }
+}
 const rings=[
  [-.34,2.24,1.61],[.10,2.83,2.04],[.32,3.02,2.23],[.50,3.11,2.29],
  [.70,3.17,2.31],[.81,3.16,2.32],[1.11,3.17,2.37],[1.27,3.18,2.38],
@@ -594,7 +642,7 @@ function wrist(pts,left,p){
  const A=cfg.basis.map(row=>[0,1,2].map(c=>row.reduce((s,b,i)=>s+b*pts[3*cfg.indices[i]+c],0)));
  const [x,y,z,o]=A;
  const unit=v=>{const len=Math.hypot(...v)||1;return v.map(a=>a/len)};
- const dir=unit((left?[67,-36,3]:[-17,27,11.4]).map((a,i)=>a-o[i]));
+ const dir=left?unit(y):unit([-17,27,11.4].map((a,i)=>a-o[i]));
  const side=unit(left?[-dir[1],dir[0],0]:[dir[1],-dir[0],0]);
  const up=[-dir[2]*side[1],dir[2]*side[0],side[1]*dir[0]-side[0]*dir[1]].map(a=>left?a:-a);
  let offset=0;
@@ -616,8 +664,8 @@ function makeSleeve(left) {
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const unit=a=>{const z=1/Math.sqrt(Math.max(dot(a,a),1e-12));return [z*a[0],z*a[1],z*a[2]]};
-  const pole=left?[.52,-1,.04]:[-.98,-.23,.46];
-  const upper=31.1,lower=27.6, sectors=24;
+  const pole=left?[-.05,-1,-.18]:[-.98,-.23,.46];
+  const upper=left?33.5:31.1,lower=27.6, sectors=24;
   const raw=[],faces=[],attrs=[];
   const shirt=0x205056,seam=0x397578,edge=0xf6b462,skin=0xdb926a,strap=0x16242d;
   function strip(top,rows,base,folds=0) {
@@ -647,10 +695,11 @@ function makeSleeve(left) {
   strip(true,[[-6.16,.02,.02],[-5.75,2.26,2.26],[-4.84,3.87,3.86],[-3.4,5.16,5.18],
     [-1.68,5.98,6.01],[0,6.2,6.2],[3.6,6.45,6.54],[5.4,6.27,6.4],[6.3,6.7,6.89],
     [8.1,6.85,6.85],[10.4,6.51,6.65],[15,6.92,6.8],[21.8,7.13,7.29],[26.2,7.49,7.51],
-    [29.4,7.94,7.8],[31.1,7.91,7.74],[33.2,7.61,7.44],[35.2,6.7,6.62],
-    [37.2,4.95,4.92],[38.45,2.63,2.62],[38.88,.02,.02]],shirt,.81);
+    [28,7.58,7.68],[29.4,7.68,7.73],[31.1,7.67,7.53],[33.2,7.31,7.16],
+    [35.2,6.91,6.82],[37.2,6.24,6.31],[38.45,5.83,5.57],[40.4,4.74,4.56],
+    [42.6,2.71,2.51],[43.8,.02,.02]],shirt,.81);
   if(left)strip(false,[[-.64,.01,.01],[-.21,1.69,1.07],[.13,2.15,1.37],
-    [.30,2.5,1.84],[.61,2.65,1.96],[.98,2.75,2.07],[1.46,2.82,2.15],[2.45,3.03,2.36],
+    [.30,2.55,1.83],[.61,2.64,1.92],[.98,2.71,1.99],[1.46,2.81,2.12],[2.45,3.03,2.36],
     [3.5,3.28,2.78],[4.6,3.39,2.9],[5.8,3.51,3.08],[7.1,3.68,3.24],[9.4,3.97,3.52],
     [13.45,4.35,3.97],[16.,4.79,4.28]],skin);
   else strip(false,[[-.94,.04,.04],[-.71,1.45,1.08],[-.51,1.9,1.41],
@@ -671,7 +720,7 @@ function makeSleeve(left) {
   const xyz=new Float32Array(raw.length/4*3),f=new Uint16Array(faces),attr=new Float32Array(attrs);
   // Oberkante der Gitarrendecke im lokalen Raum, alle 2 cm ab x = −16.
   const rand=[6.9,12.37,15.52,17.34,18.47,19.33,19.93,20,19.8,19.1,18,16.3,14.5,13.4,12.6,12.6,13.4,14.1,14.6];
-  function pose(shoulder,wrist,instrument,pts){
+  function pose(shoulder,wrist,instrument,pts,jacket){
     const span=add(wrist,shoulder,-1);
     const dist=Math.max(.01,Math.sqrt(dot(span,span))),axis=unit(span);
     // Schnittkreis der beiden Gliedlängen. Der Pole-Vektor legt die
@@ -684,7 +733,7 @@ function makeSleeve(left) {
     const bend=unit(side), elbow=add(add(shoulder,axis,along),bend,radius);
     const normal=unit(cross(bend,axis));
     const axes=[add(elbow,wrist,-1),add(shoulder,elbow,-1)];
-    const scales=[Math.sqrt(dot(axes[0],axes[0]))/lower,Math.sqrt(dot(axes[1],axes[1]))/upper];
+    const scales=[Math.sqrt(dot(axes[0],axes[0]))/lower,Math.sqrt(dot(axes[1],axes[1]))/31.1];
     const dirs=axes.map(unit), across=dirs.map(y=>unit(cross(y,normal)));
     // Dieselben sechs Punkte wie in der Handkamera bestimmen die
     // Richtung der Handwurzel. Der Ärmel setzt tangential an.
@@ -692,7 +741,7 @@ function makeSleeve(left) {
     const lokal=[0,1,2].map(d=>cfg.basis[1].reduce((r,q,k)=>r+q*pts[cfg.indices[k]*3+d],0));
     const wurzel=unit([0,1,2].map(d=>m[d]*lokal[0]+m[d+4]*lokal[1]+m[d+8]*lokal[2]));
     const knick=add(wurzel,dirs[0],-1),weite=left?24:17;
-    const biegung=left?1:.62;
+    const biegung=left?.90:.62;
     // Breite Handwurzelachse aus den Handdaten übernehmen, anstatt
     // den elliptischen Unterarm um die Ellenbogenachse enden zu lassen.
     const randachse=[0,1,2].map(d=>cfg.basis[0].reduce((r,q,k)=>r+q*pts[cfg.indices[k]*3+d],0));
@@ -701,12 +750,31 @@ function makeSleeve(left) {
     for(let i=0,j=0;i<raw.length;i+=4,j+=3){
       const k=raw[i],o=k?elbow:wrist,u=across[k],v=dirs[k];
       const x=raw[i+1],y=raw[i+2]*scales[k],z=raw[i+3];
+      if(k&&y>21){
+        if(y!==last){
+          // Den Stoff über die Schulter zum Schlüsselbein führen. Die
+          // Querschnitte drehen sich dabei kontinuierlich zum Brustkorb.
+          const d=y/scales[1],r=Math.min(1,Math.max(0,(d-21)/13));
+          const t=r*r*(3-2*r),sign=left?-1:1;
+          const innen=[0,1,2].map(j=>sign*jacket[j]-.28*jacket[8+j]+.095*jacket[4+j]);
+          const ziel=add(shoulder,innen,d-30.3);
+          const achse=unit(add(add(v,v,-t),innen,t));
+          const turn=unit(cross(v,achse)),mate=cross(turn,v),next=cross(turn,achse);
+          const adjust=a=>add(a,add(next,mate,-1),dot(mate,a));
+          dx=adjust(u);dz=adjust(normal);
+          const gerade=add(o,v,y);
+          root=add(gerade,add(ziel,gerade,-1),t);
+          last=y;
+        }
+        for(let p=0;p<3;p++)xyz[j+p]=root[p]+x*dx[p]+z*dz[p];
+        continue;
+      }
       if(!k&&y<weite){
         if(y!==last){
           // Der Querschnitt folgt der Ableitung der kubischen Mittellinie.
           // Die ersten 13 mm der Greifhand verlaufen parallel zur
           // Handwurzel. Erst danach rollt der Unterarm zum Ellenbogen.
-          const start=left?1.3:0,len=weite-start;
+          const start=left?.25:0,len=weite-start;
           const t=Math.max(0,y-start)/len;
           const kurve=(1-t)*(1-3*t-6*start/len*t);
           const aim=unit(add(v,knick,biegung*kurve));
@@ -775,8 +843,8 @@ function performer(model,hands){
    const attr=Float32Array.from(decode(data.c,Uint8Array).subarray(0,ende*4),(a,i)=>i%4===3?a:a/255);
    // Die alten Knöpfe und Taschen sind getrennte Netze hinter dem Kragen.
    const f=decode(data.f,Uint16Array).filter(i=>i<ende);
-   const rumpf=[[19,20.6,11.76,0],[23.4,20.3,10.55,.85],
-     [26.24,16.7,8.86,1.96],[28.21,10,7.81,5.61],[28.45,5.5,6.1,6.6]];
+   const rumpf=[[19,20.6,11.76,0],[23.4,21.55,10.62,.85],
+     [26.62,18.53,9.64,1.86],[28.34,11.72,8.13,5.12],[28.45,5.5,6.1,6.6]];
    const hals=[[19,11.4,10.1],[23.6,7.1,6.5],[28.6,5.87,5.24],[35,5.33,5.43],[41,6,6]];
    const bund=[[7.47,8.09,28.74,24,55,61],[7.46,8.06,28.89,218,189,135],
      [7.32,7.99,28.99,227,212,177],[7.12,7.82,28.86,69,110,112],
@@ -935,9 +1003,72 @@ function performer(model,hands){
    };
    return mesh;
  }
- // Oberschenkel ab der Hüfte absenken, der Korpus ruht auf dem Bein.
- const sitz=rot(4.5,0,0,[0,-.64,-4.13]);
- const face=shape(actorData.head),legs=shape(actorData.lower),torso=pullover(actorData.torso);
+ // Die Schuhe und der Hocker haben festen Bodenkontakt. Von der Hüfte
+ // bis zum Bund am Knöchel gehört jedes Hosenbein zu einem einzigen Netz.
+ function hose(data){
+   const punkte=Float32Array.from(decode(data.v,Int16Array),x=>x/data.scale);
+   const attr=Array.from(decode(data.c,Uint8Array),(x,i)=>i%4===3?x:x/255);
+   const reicht=i=>i<2176||(i>=3036&&i<4078);
+   const f=Array.from(decode(data.f,Uint16Array)).filter(reicht);
+   const ringe=[[-3,7.8],[0,8.93],[3,9.22],[7,9.38],[13,9.54],[19,9.24],[24,8.89],
+     [28,8.43],[31,8.09],[33,7.95],[35,7.81],[37,7.71],[39,7.58],[41,7.5],
+     [43,7.45],[45,7.37],[47,7.19],[49,6.9],[51,6.94],[54,6.78],[58,6.42],
+     [62,5.98],[68,5.52],[72,5.48],[74,5.2],[76,5.31],[78,5.13],[79,5.16],[80,4.82]];
+   const n=28,prof=[];
+   for(const seite of [-1,1])for(const [d,r] of ringe)for(let k=0;k<n;k++){
+     const i=attr.length/4,q=k===n-1?i-n+1:i+1;
+     if(d!==ringe[0][0])f.push(i-n,i,q-n,q-n,i,q);
+     const a=k*tau/n,c=cos(a),b=sin(a);
+     const falte=.45*pulse(d-41+2*c,8)*sin(d*1.04+2.5*c)+.27*pulse(d-74,6)*sin(d*1.31+b*3);
+     const naht=pulse(c-seite,.025);
+     const ton=(1+.18*falte+.09*naht+.035*cos(3*a-.13*d))*(d>=78?1.28:1);
+     attr.push(.186*ton,.266*ton,.348*ton,11);
+     prof.push(c*(r+falte),b*(r+falte)*(.99-.09*pulse(d-36,11)));
+   }
+   const mesh=model(new Uint16Array(f),new Float32Array(attr));
+   const xyz=new Float32Array(3*attr.length/4);
+   xyz.set(punkte);
+   const diff=(a,b)=>a.map((v,i)=>v-b[i]);
+   const einheit=v=>{const h=Math.hypot(...v);return v.map(x=>x/h)};
+   const quer=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+   mesh.stand=(hoch,vor,takt)=>{
+     for(let i=1008*3;i<1134*3;i+=3){
+       xyz[i+1]=punkte[i+1]+hoch;
+       xyz[i+2]=punkte[i+2]+vor;
+     }
+     // Die Ferse bleibt stehen, der Vorderfuss hält den Viertelpuls.
+     for(let i=1134*3;i<2176*3;i+=3)xyz[i+1]=punkte[i+1]+takt*ease((punkte[i+2]-34)/22);
+     let j=punkte.length,k=0;
+     for(const seite of [-1,1]){
+       const huefte=[9*seite,54+hoch,2+vor],fuss=[25*seite,9,41+6*seite];
+       const achse=diff(fuss,huefte),u=einheit(achse),pol=[seite*.31,0,1];
+       const b=einheit(quer(u,quer(pol,u)));
+       const h=Math.sqrt(max(.1,40.5**2-.25*Math.hypot(...achse)**2));
+       const knie=huefte.map((x,i)=>x+.5*achse[i]+h*b[i]);
+       // Quadratischer Bogen über der Kniescheibe. Die Naht bleibt
+       // seitlich, wenn sich Ober- und Unterschenkel zueinander drehen.
+       const mitte=d=>{
+         const t=clamp((d-30)/21);
+         const a=d<=30?d:30+10.5*(2*t-t*t);
+         const c=d>=51?d-40.5:10.5*t*t;
+         return huefte.map((x,i)=>x+((knie[i]-x)*a+(fuss[i]-knie[i])*c)/40.5);
+       };
+       for(const [d] of ringe){
+         const p=mitte(d),v=einheit(diff(mitte(d+.1),mitte(d-.1)));
+         const z=einheit([0,-v[2],v[1]]),x=quer(v,z);
+         for(let i=0;i<n;i++,k+=2){
+           for(let m=0;m<3;m++)xyz[j++]=p[m]+prof[k]*x[m]+prof[k+1]*z[m];
+           // Die rechte Hüfte trägt die gerundete Unterkante der Gitarre.
+           if(seite<0)xyz[j-2]-=3.1*pulse(xyz[j-1]-22,12)*ease((xyz[j-2]-49)/9)*(1-ease(hoch/8));
+         }
+       }
+     }
+     mesh.update(xyz);
+   };
+   return mesh;
+ }
+ const sitz=rot(0,0,0,[0,0,0]);
+ const face=shape(actorData.head),legs=hose(actorData.lower),torso=pullover(actorData.torso);
  const arms=[false,true].map(left=>{
    const arm=makeSleeve(left);
    return {mesh:model(arm.f,arm.attr),pose:arm.pose};
@@ -1008,11 +1139,19 @@ function performer(model,hands){
    const tongue=talk?clamp(options.tongue)*(1-close)*(1-fv):0;
    // Beim I bilden die Lippen die Breite, beim O schwingt der Kiefer weiter.
    // Die Zungenspitze braucht bei T und L einen schmalen offenen Spalt.
-   const jaw=talk?mix(clamp(options.jaw*(1.17+.16*round-.21*wide)+.052*tongue),.148,fv)*(1-close*close):0;
+   const antwort=options.reduce?null:options.reaktion;
+   const freude=antwort?.lachen||0,zuwendung=antwort?.ermutigen||0;
+   const jaw=talk?mix(clamp(options.jaw*(1.17+.16*round-.21*wide)+.052*tongue),.148,fv)*(1-close*close):
+      .13*freude+.115*(options.anfeuern||0);
    const rede=speaking&&!options.reduce;
    const pause=rede?options.speechLook||0:0;
    const neu=rede?options.speechLift||0:0;
-   const smile=clamp(.31+.072*breath+.085*gesture+.18*listenNow+.16*yes+.09*neu
+   // Die Wangen heben sich etwas später als die Brauen. Während der
+   // Ansage behalten gerundete Vokale und geschlossene Lippen Vorrang.
+   const ermuntern=freude+.33*zuwendung;
+   const neigen=(antwort?.seite||0)*(1.75*freude+3.7*zuwendung);
+   const bestaetigen=6.3*(antwort?.nick||0)-2.7*(options.anfeuern||0);
+   const smile=clamp(.31+.61*ermuntern*(1-.86*round)*(1-.71*close)*(1-.49*jaw)+.072*breath+.085*gesture+.18*listenNow+.16*yes+.09*neu
      -.145*fluss+.22*luft-.10*greifen+
      .26*wide-.37*round-.13*close-.13*fv-.30*jaw);
    // Blick zum Schüler kurz vor der Übergabe. Die Augen führen die Bewegung
@@ -1036,42 +1175,47 @@ function performer(model,hands){
    const cameraYaw=2.5*sin(drift*1.28)-1.55*cos(drift*2.16)+(speaking?1.8*lift:0);
    const yaw=glide('kopfseite',mix(cameraYaw,9+25*drehung+.8*breath,down),.049);
    const eyes=mix(glance-.025*yaw+.32*pause,.10+.64*blickseite+.42*(blickseite-drehung),eyesDown);
-   const up=mix(.06+.053*sin(drift*.87)+(speaking?.095*nod:0)-.25*Math.abs(pause)+.09*neu,-.79+.10*blickseite+.04*cos(phase*.25)-.10*greifen,eyesDown);
+   const up=mix(.06+.018*bestaetigen+.053*sin(drift*.87)+(speaking?.095*nod:0)-.25*Math.abs(pause)+.09*neu,-.79+.10*blickseite+.04*cos(phase*.25)-.10*greifen,eyesDown);
    // Beim Blick nach unten folgt das Oberlid der Iris. Kurzer Lidschluss,
    // längeres Öffnen. Kein Neustart bei jedem Satz oder einzelnen Zählwort.
-   let blink=.021+.026*(1+sin(drift*1.58))+.058*smile+.17*eyesDown;
+   let blink=.021+.145*freude+.038*zuwendung+.026*(1+sin(drift*1.58))+.058*smile+.17*eyesDown;
    if(rede&&options.speechBlink!=null){
      blink=max(options.speechBlink,clamp(blink+.10*stress+.06*Math.abs(pause)-.10*neu));
    }else if(!options.reduce)for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
      const d=drift%21.4-b;
      if(Math.abs(d)<.36)blink=max(blink,min(1,1.22*pulse(d,d>0?.088:.052)));
    }
-   const brow=glide('brauen',.16*focus+.19*luft-.10*greifen+(speaking?.12+.44*stress+.41*lift+.36*neu:.065+.21*bob+.26*listenNow),.04)-.15*blink;
+   const brow=glide('brauen',.38*(antwort?.heben||0)+.13*zuwendung+.16*focus+.19*luft-.10*greifen+(speaking?.12+.44*stress+.41*lift+.36*neu:.065+.21*bob+.26*listenNow),.04)-.15*blink;
    const hairBob=glide('nachlauf',bob+.55*(drehung-blickseite)*down,.082);
    const hair=glide('haare',.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16+.21*nod,.059);
    const teeth=clamp(jaw*7.5)*(1-.19*round)-jaw;
    face.morph([jaw,blink,max(0,eyes),smile,round,hair,jaw*round,max(0,-eyes),blink*smile,
      brow+.20*sin(drift*1.53)+.12*pause,brow*.73+.16*cos(drift*1.27)-.12*pause,close,up*(1-blink),teeth,
-     smile*.58+.41*wide+.26*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
+     smile*.58+.35*freude+.41*wide+.26*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
      round,fv,tongue*clamp(jaw*4.2)]);
    const fuss=.45*strength*(1-.36*luft+.12*impuls+.11*fluss*breath);
-   legs.morph([glide('fuss',fuss*(1-cos(phase-.11-.045*fluss*lean)),.04)]);
-   // Die Hüfte bleibt auf dem Hocker, Brustkorb und Nacken tragen die
-   // Verlagerung. Nur ein kleiner Teil davon erreicht den Gitarrenkorpus.
+   // Schwerpunkt über die Füsse verlagern, dann die Knie strecken.
+   const stand=clamp(options.jubel),schwung=sin(Math.PI*stand),jubeln=clamp(options.anfeuern);
+   const hoch=33*stand,vor=37*(stand+.15*schwung);
+   legs.stand(hoch,vor,glide('fuss',fuss*(1-cos(phase-.11-.045*fluss*lean)),.04)*(1-stand));
    const origin=[.68*sway+.16*sin(drift*1.25)+.39*schulter,75.32+.13*breath-.23*bob,
      2.1+.33*lean+.3*bob+.43*gesture+.74*listenNow+.62*greifen-.64*luft];
-   const jacket=rot(4.6+.83*breath+1.28*bob+.85*gesture+1.45*listenNow+1.62*down+1.48*greifen-.95*luft+.53*anlauf,
+   origin[1]+=hoch-1.43*schwung;
+   origin[2]+=vor+3.56*schwung;
+   const jacket=rot(4.6+8.4*schwung-3.7*stand+.83*breath+1.28*bob+.85*gesture+1.45*listenNow+1.62*down+1.48*greifen-.95*luft+.53*anlauf,
      -3.8+.88*lean+2.18*sway+2.6*schulter,.81*sin(drift*1.39)-2.72*sway-.54*schulter,origin);
    const neck=point(jacket,[0,34,1.62]);
    const greeting=2.+1.68*sin(1.95*drift)+(speaking?3.25*nod+.86*stress:2.8*bob);
    const spiel=30.6+1.26*lean+4.7*bob-5.6*drehung-1.5*auftakt+.74*breath+1.7*greifen;
-   const pitch=glide('nicken',5.6*yes+mix(greeting,spiel,down),.068);
-   const roll=glide('neigung',-3.15*focus+mix(2.15*lean+1.15*sin(drift*2.68)-1.46*lift,
+   const pitch=glide('nicken',bestaetigen+5.6*yes+mix(greeting,spiel,down),.068);
+   const roll=glide('neigung',neigen-3.15*focus+mix(2.15*lean+1.15*sin(drift*2.68)-1.46*lift,
      1.58*breath-2.65*sway+2.9*drehung+2.3*anlauf-2.4*greifen,down),.095);
    const cranium=rot(pitch,yaw,roll,neck);
    cranium.set(point(cranium,[0,9.7,1.6]),12);
    const bridge=[-16.5+.32*origin[0],73.57-.17*bob+.13*breath,26.78+.16*lean+.18*gesture];
-   const instrument=rot(-12.7-.43*bob,-5.4+.35*breath+1.24*sway,18.25-.48*sway+.36*lean+.09*accent,bridge);
+   bridge[1]+=hoch+1.38*jubeln;
+   bridge[2]+=vor+4.34*schwung;
+   const instrument=rot(-12.7-.43*bob,-5.4+.35*breath+1.24*sway,18.25+3.48*jubeln-.48*sway+.36*lean+.09*accent,bridge);
    // Hände und Instrument benutzen exakt denselben Transform. Der Unterarm
    // schließt die Kette erst am tatsächlichen, aus sechs Punkten gelesenen Gelenk.
    // Zuerst setzt das Schulterblatt an. Nach dem Akzent sinkt es
@@ -1082,17 +1226,20 @@ function performer(model,hands){
    const linkeHoehe=.59*greifen+.37*anlauf-.4*luft+.21*atem;
    torso.anschmiegen(atem,rechteHoehe+.66*max(0,-schulter),linkeHoehe+.66*max(0,schulter));
    for(let side=0;side<2;side++){
-     const pts=(side?left:right)||rest[side];
+     const pts=side?handwurzel(left||rest[side]):right||rest[side];
      if(pts.length!==cfg.n*3)throw Error('Das Handmodell braucht '+cfg.n+' Punkte.');
-     hands[side][0].update(pts);
+     const feld=side?cfg.basis.map(row=>[0,1,2].map(d=>row.reduce((r,q,k)=>r+q*pts[cfg.indices[k]*3+d],0))):null;
+     hands[side][0].update(pts,pts,feld);
      const joint=[0,1,2].map(d=>cfg.basis[3].reduce((r,q,k)=>r+q*pts[cfg.indices[k]*3+d],0));
      const folgen=side?max(0,schulter):max(0,-schulter);
      const shoulder=point(jacket,[side?18.3:-18.3,
-       20.68+.8*folgen+(side?linkeHoehe:rechteHoehe),2.2+1.34*folgen]);
+       19.82+.8*folgen+(side?linkeHoehe:rechteHoehe),2.2+1.34*folgen]);
      // Der Spielarm kommt von oben über die Zarge.
-     shoulder[2]+=side?.43*greifen:3.5+.36*zug;
+     shoulder[2]+=side?1.3+.43*greifen:2.85+.36*zug;
      const arm=arms[side];
-     arm.mesh.update(arm.pose(shoulder,point(instrument,joint),instrument,pts));
+     const netz=arm.pose(shoulder,point(instrument,joint),instrument,pts,jacket);
+     const welt=feld&&feld.map((v,i)=>[0,1,2].map(j=>instrument[j]*v[0]+instrument[j+4]*v[1]+instrument[j+8]*v[2]+(i===3?instrument[j+12]:0)));
+     arm.mesh.update(netz,netz,welt);
    }
    return {jacket,cranium,instrument,sitz,legs,face,torso,arms,eyes,up};
  }
@@ -1358,12 +1505,13 @@ function create(canvas){
      const normal=p?null:new Float32Array(attr.length*3/4);
      let handnetz;
      return {
-       update(x,pose=x){
+       update(x,pose=x,feld=null){
          // Nur die Hand liefert unveränderliche Posen. Arm und Gesicht
          // schreiben neue Koordinaten in ihre bestehenden Puffer.
          if(haut&&handnetz===pose)return;
          if(haut)handnetz=pose;
          normals(x,f,normal);
+         if(feld)hautNormalen(x,normal,feld);
          gl.bindBuffer(gl.ARRAY_BUFFER,bufs[0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,x);
          gl.bindBuffer(gl.ARRAY_BUFFER,bufs[1]);gl.bufferSubData(gl.ARRAY_BUFFER,0,normal);
        },
@@ -1506,7 +1654,7 @@ function create(canvas){
        if(!stage)stage=makeStage(gl,program,trash);
        actor=animate(options,rightXYZ,leftXYZ);
      }
-     const left=view==='links',xyz=left?leftXYZ:rightXYZ;
+     const left=view==='links',xyz=left?handwurzel(leftXYZ):rightXYZ;
      aktualisiereSaiten(schwingung,options.klang,options.reduce,ober,anregung,
        options.detail?.welle ? 0 : options.detail?.viertel ? .00105 : .00365);
      const snap=options.snap;
@@ -1578,6 +1726,12 @@ function create(canvas){
        centre=nah.map((a,i)=>blend(a,bodyCentre[i]));
        yaw=blend(.037*Math.sin(t*.61),options.solo?-.19:-.143);
        pitch=blend(.019,options.solo?.063:.039);
+     }
+     if(full&&options.jubel>0){
+       const t=Math.min(1,options.jubel*1.78),u=t*t*(3-2*t);
+       span+=(Math.max(129,195*aspect)-span)*u;
+       centre=centre.map((x,i)=>x+([0,82,33][i]-x)*u);
+       pitch+=(.058-pitch)*u;
      }
      // In der Lupe die echte Projektion ändern, damit Fingermarken,
      // Saiten und Schatten auch vergrössert deckungsgleich bleiben.

@@ -18,6 +18,39 @@ window.Handbild=(()=>{
     if(now-reactionAt<.6)return;
     reactionAt=now;peaked=false;direction=kind==='ok'?1:-1;
   }
+  // Rückmeldungen erst nach einer ausgewerteten Runde. Die Stimme darf
+  // früher ausklingen als die Geste. Ein neuer Versuch bricht beides ab.
+  let antwort=null,versuche=0,perfekt=0,letzterJubel=-Infinity;
+  function rueckblick({treffer,gesamt,extra,klang}){
+    antwort=null;
+    if(line||detail||view!=='lehrer'||reduce.matches||!gesamt)return;
+    const zeit=idleTime();
+    const sauber=!(klang&&Object.values(klang).some(k=>k.ist!==k.soll));
+    const gut=sauber&&treffer>0&&treffer/(gesamt+extra)>=.8;
+    const ganz=gut&&treffer===gesamt&&!extra&&gesamt>=4;
+    // Erster vollständig gespielter Takt, danach nur gelegentlich.
+    const gross=ganz&&++perfekt%3===1&&zeit-letzterJubel>15;
+    if(gross)letzterJubel=zeit;
+    antwort={zeit,gross,gut,stark:ganz,art:versuche++%3};
+    paint();
+  }
+  function ausdruckNachVersuch(now){
+    if(!antwort)return null;
+    const {zeit,gross,gut,stark,art}=antwort;
+    const t=now-zeit;
+    if(t<0||t>(gross?3.2:2.15)||line||detail||reduce.matches||view!=='lehrer'){
+      antwort=null;return null;
+    }
+    const bogen=(mitte,dauer)=>Math.exp(-(((t-mitte)/dauer)**2));
+    const jubel=gross?ease(t/1.1)*ease((3.2-t)/1.1):0;
+    const anfeuern=gross?ease((t-1.04)/.34)*ease((2.18-t)/.41):0;
+    const staerke=ease(t/.32)*ease(((gross?3.15:2.08)-t)/.74);
+    const lachen=gut?staerke*(stark?.94:.68):0;
+    const nick=gut?bogen(.49+.055*art,.16)-.25*bogen(.24,.11)
+      +(art===1?.54*bogen(.92,.16):0):.3*bogen(.86,.25);
+    return {jubel,anfeuern,lachen,nick,ermutigen:gut?0:staerke,seite:[1,-1,.45][art],
+      heben:bogen(.29,.17)+.43*anfeuern};
+  }
   function halt(){cancelAnimationFrame(raf);raf=0;clearTimeout(idle);idle=0}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function refresh(){
@@ -480,9 +513,11 @@ window.Handbild=(()=>{
         reaction=direction*(peak?1:Math.sin(Math.PI*u)**2);
         if(peak||u>=.42)peaked=true;
       }
+      const reaktion=ausdruckNachVersuch(motionTime);
       scene.draw(detail&&speech?'lehrer':view,right,left,{time,beat,phrase,stress,snap,snapLesson,talk:talking,solo,accent,...face,
         bewegung:line&&items.length&&!talking&&!reduce.matches?ausdruck(items,hit,p.speed):null,
         motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
+        reaktion,jubel:reaktion?.jubel||0,anfeuern:reaktion?.anfeuern||0,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
         makro:anzeige?.kamera?.(!detail&&(view==='links'||view==='rechts')),
@@ -494,7 +529,7 @@ window.Handbild=(()=>{
     }catch(e){disable();return}
     // Auch das Ausfedern mit der Bildrate des Displays zeichnen.
     const rueckweg=!detail&&!reduce.matches&&ausgang?.modus===still&&idleTime()-ausgang.zeit<.31;
-    if((line||speech||rueckweg)&&!Sound.paused())raf=requestAnimationFrame(paint);
+    if((line||speech||rueckweg||antwort)&&!Sound.paused())raf=requestAnimationFrame(paint);
     else if(!detail&&!reduce.matches&&sichtbar&&document.visibilityState==='visible'&&!Sound.paused())
       idle=setTimeout(()=>{idle=0;raf=requestAnimationFrame(paint)},50);
   }
@@ -507,6 +542,7 @@ window.Handbild=(()=>{
     paint();
   }
   function einzelanschlag(k,start,bpm){
+    antwort=null;
     if(detail||speech||view==='bild'||reduce.matches||!scene)return;
     const items=data(k,1,1);
     if(!items.length)return;
@@ -516,6 +552,7 @@ window.Handbild=(()=>{
     paint();
   }
   function reset(pattern,bpm,steps,defer=false){
+    antwort=null;
     if(line?.bis!=null){line=null;halt()}
     current=pattern;
     const dt=240/bpm/steps,items=data(pattern,dt,1);
@@ -526,6 +563,7 @@ window.Handbild=(()=>{
     if(!defer)paint();
   }
   function run(pattern,bpm,clock,repeat,turn={}){
+    antwort=null;
     reactionAt=-Infinity;
     const {start,interval,steps=Math.round(240/(bpm*clock.interval))}=clock;
     line={start,now:clock.now,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat,steps),
@@ -544,8 +582,9 @@ window.Handbild=(()=>{
     line=null;speech={id,start,markieren,aktiv:-1,...vortrag(id,dauer)};
     paint();
   }
-  function stop(holdFrame=false){
-    const moving=speech||line;
+  function stop(holdFrame=false,ausgesprochen=false){
+    const moving=speech||line||antwort;
+    if(!ausgesprochen)antwort=null;
     speech=line=null;
     if(holdFrame){halt()}
     else if(moving)paint();
@@ -571,7 +610,7 @@ window.Handbild=(()=>{
     detail=null;
     show(forced?'bild':prior);
   }
-  function closeView(){ausgang=speech=line=null;forced=manual=false;show('bild')}
+  function closeView(){antwort=ausgang=speech=line=null;forced=manual=false;show('bild')}
   perspective.onclick=()=>show(view==='bild'?'lehrer':'bild',true);
   for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>show(b.dataset.cam,true);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();disable()});
@@ -600,5 +639,5 @@ window.Handbild=(()=>{
       show(prior.view);
     }};
   }
-  return {reset,run,stop,ausklingen,einzelanschlag,react,closeView,prepare,speak,gross,dock,griffAn,inspect,leave,wake:paint};
+  return {reset,run,stop,ausklingen,einzelanschlag,react,rueckblick,closeView,prepare,speak,gross,dock,griffAn,inspect,leave,wake:paint};
 })();

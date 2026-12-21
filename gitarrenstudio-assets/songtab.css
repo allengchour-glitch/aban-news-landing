@@ -1,0 +1,42 @@
+/* Sechs Saiten und eine eigene Zeile für die Schläge auf der Gitarre. */
+#stPads{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+#stPads button{flex:1 1 78px;padding:5px 8px;min-height:42px;background:#222f2b;gap:7px;font-size:13px}
+#stPads b{display:grid;place-items:center;border-radius:6px;width:23px;height:23px;color:#101a18;background:var(--beat);font-size:14px}
+#stPads button,#stTab .stSpalte{--beat:var(--tap)}
+#stPads [data-st-pad=K],#stTab [data-key=K]{--beat:var(--gold)}
+#stPads :is([data-st-pad=S],[data-st-pad=N]),#stTab :is([data-key=S],[data-key=N]){--beat:#ffa1bd}
+#stPads button:is(:active,.stTreffer){background:var(--beat);color:var(--ink)}
+#stPads button:is(:active,.stTreffer) b{background:#101a18;color:var(--beat)}
+#stTab .stSaite{width:34px}
+#stTab .stSaite strong,#stTab .stSaite small,#stTab .stSaite .stBeat{font-size:10px;color:var(--grey);font-weight:650;letter-spacing:0}
+#stTab .stBeat{margin-top:4px;height:25px;display:grid;place-items:center;background:#1c2824;color:var(--beat);font-weight:800;line-height:1}
+#stTab .stJetzt .stBeat{background:var(--beat);color:var(--ink)}
+#stTab .stJetzt .stBeat:empty{background:var(--green)}
+#stTab .stSpalte:not(.stJetzt) i b{color:#f7fbf8}
+#stTab .stSpalte i:nth-of-type(n+4){background-size:100% 1.5px}
+#stTab .stSpalte i:nth-of-type(6){background-size:100% 2px}
+#stTab .stStumm :is(strong,i b,.stBeat){opacity:.5}
+#stTab .stSicht{position:relative;min-width:0;flex:1;overflow:hidden;isolation:isolate}
+#stTab .stBand{display:flex;width:100%;will-change:transform}
+#stTab .stTaktfeld{position:relative;display:flex;flex:none;width:100%;min-width:0}
+#stTab .stTaktfeld:not(:empty):before{content:'';position:absolute;inset:0 auto 0 0;border-left:1px solid #92aca1}
+#stTab .stBand .stJetzt{--grund:#26392b;--spur:#719979;background:#26392b}
+#stTab .stBand .stJetzt :is(small,strong,i b){color:var(--green)}
+#stTab .stBand .stJetzt i b,#stTab .stBand .stJetzt :is(strong,small):not(:empty){position:relative;z-index:1;background:#26392b}
+#stTab .stBand .stJetzt .stBeat:not(:empty){position:relative;z-index:1;background:var(--beat)}
+#stTab .stSicht:before{content:'';position:absolute;left:20%;top:0;bottom:0;width:2px;background:#b8f67299;z-index:1;pointer-events:none}
+#stTab .stBand .stJetzt .stBeat:empty{background:#293f30}
+#stuecke .stueckHead>div{min-width:0}
+#stuecke #stueckKopf{overflow-wrap:anywhere}
+#stuecke #stFinger{line-height:1.45}
+@media(max-height:850px){
+  #stueckSpieler:has(#stueckHoeren[hidden]):has(#stPads:not([hidden])) .stWeiter{display:none}
+}
+@media(max-width:390px){
+  #stTab .stSaite{width:27px}
+  #stTab .stSaite .stBeat{font-size:10px}
+  #stTab .stSpalte{font-size:13px}
+  #stPads{gap:4px}
+  #stPads button{padding:3px;gap:5px}
+}
+@media(hover:hover){#stPads button:hover{box-shadow:inset 0 0 0 1px var(--beat)}}
