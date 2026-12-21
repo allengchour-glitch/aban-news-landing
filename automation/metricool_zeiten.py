@@ -840,6 +840,77 @@ def _antwort(kurve):
                      for d in ("2", "3", "4", "5", "6", "7", "1")]}
 
 
+# ───────────────────────── Verdrahtungs-Prüfungen (Prüfer 21.12.2026, zweite Runde) ─────────────────────────
+def aufseher_zeile_fehler(text):
+    """Mangel der Aufseher-Zeile in engine_keepalive.sh ('' = in Ordnung): genau EIN Aufruf «metricool_zeiten.py --zeile», er beginnt mit «{ timeout N python3 »
+    (keine Bedingung davor — weder «[ -f … ] &&» noch «[ -r … ] &&», «test … &&» oder «if …; then»: fehlt das Werkzeug, verschwände die Zeile still) und
+    trägt die Ersatzzeile «|| echo "⚠️ METRICOOL-ZEITEN: unklar …"»."""
+    zl = [x for x in text.splitlines() if "metricool_zeiten.py" in x and "--zeile" in x and not x.lstrip().startswith("#")]
+    if len(zl) != 1:
+        return f"{len(zl)} Aufrufe statt genau einem"
+    if not re.match(r"\s*\{\s*timeout\s+\d+\s+python3\s", zl[0]):
+        return "Aufruf steht hinter einer Bedingung oder ohne timeout (fehlt das Werkzeug, verschwände die Zeile still)"
+    if not re.search(r"\|\|\s*echo\s+\"" + re.escape(f"{WARN} {NAME}: unklar"), zl[0]):
+        return "Ersatzzeile mit ⚠️ fehlt"
+    return ""
+
+
+_ENV_NAME = r"""["']METRICOOL_(?:BLOG|USER)_ID["']"""
+ENV_MUSTER_PY = (   # Lesarten, bei denen eine LEERE Umgebungsvariable «» statt der Vorgabe ergäbe (sie steht leer in der Umgebung) oder das Lesen abstürzt
+    ("Vorgabe als zweites Argument", re.compile(r"(?:environ\.get|getenv)\(\s*" + _ENV_NAME + r"\s*,")),
+    ("Lesen ohne «or Vorgabe»", re.compile(r"(?:environ\.get|getenv)\(\s*" + _ENV_NAME + r"\s*\)(?!\s*or\b)")),
+    ("direkter Zugriff environ[…]", re.compile(r"environ\[\s*" + _ENV_NAME + r"\s*\](?!\s*=(?!=))")),
+    ("Abfrage «in os.environ»", re.compile(_ENV_NAME + r"\s+(?:not\s+)?in\s+(?:os\.)?environ")),
+)
+ENV_MUSTER_JS = (("?? statt ||", re.compile(r"process\.env\.METRICOOL_(?:BLOG|USER)_ID\s*\?\?")),)
+
+
+def env_lint(txt, py=True, nur_erstes=False):
+    """Namen der Muster, die txt trifft. nur_erstes: nur das alte Muster (für diese Datei selbst — ihr Selbsttest setzt und löscht die Variablen)."""
+    muster = ENV_MUSTER_PY[:1] if (py and nur_erstes) else (ENV_MUSTER_PY if py else ENV_MUSTER_JS)
+    return [name for name, m in muster if m.search(txt)]
+
+
+def lint_wurzeln():
+    """Ordner, die der Selbsttest nach den Mustern durchsucht: automation/ UND tools/ (Prüfer: tools/ fehlte)."""
+    return [HIER, os.path.join(REPO, "tools")]
+
+
+def env_lint_baum(wurzeln):
+    treffer = []
+    for w in wurzeln:
+        for wurzel, ordner_, dateien in os.walk(w):
+            ordner_[:] = [o for o in ordner_ if o not in ("node_modules", "__pycache__")]
+            for d in dateien:
+                if d.endswith((".py", ".mjs", ".js")):
+                    try:
+                        txt = open(os.path.join(wurzel, d), encoding="utf-8", errors="replace").read()
+                    except OSError:
+                        continue
+                    g = env_lint(txt, d.endswith(".py"), nur_erstes=(d == "metricool_zeiten.py"))
+                    if g:
+                        treffer.append(f"{os.path.relpath(os.path.join(wurzel, d), os.path.dirname(w))} ({g[0]})")
+    return treffer
+
+
+def rueckfall_erwartet(regeln, snap):
+    """Sollform des Rückfall-Rasters, unabhängig von sperrfenster_ersetzen formuliert: das Raster aus vorlauf_regeln.json; eine Zeit im Sperrfenster eines
+    Netzes ihres Formats wird zur «neu»-Zeit des Entscheids mit diesem Format und alt = diese Zeit, ohne Entscheid entfällt sie. (Prüfer, zweite Runde: H6
+    verglich mit dem Schnappschuss-Raster und wurde bei einem zweiten gültigen YouTube-Entscheid oder ohne YouTube-Zeile rot, obwohl das Verhalten stimmte.)"""
+    sf, out = sperrfenster(regeln), {}
+    for fmt, zeiten in regeln["raster"].items():
+        netze, neu = regeln["formate"][fmt]["netze"], []
+        for z in zeiten:
+            if not im_sperrfenster(netze, minuten(z), sf):
+                neu.append(z)
+                continue
+            k = next((e.get("neu") for e in (snap.get("entscheide") or []) if isinstance(e, dict) and e.get("format") == fmt and e.get("alt") == z), None)
+            if k:
+                neu.append(k)
+        out[fmt] = neu
+    return out
+
+
 def selbsttest():
     fehler, zaehler = [], [0]
 
@@ -1195,30 +1266,68 @@ def selbsttest():
                 im = [f"{f} {z}" for f, zs in rf.items() for z in zs if im_sperrfenster(er["formate"][f]["netze"], minuten(z), sf_e)]
                 ok(not im, f"H5 echte Regeln, Schnappschuss fehlt: keine Rasterzeit im Sperrfenster ({im})")
                 ra, qa, _ = raster_fuer_planung(er, von_iso(es["stand"]) + timedelta(days=11), echt_s)
-                ok(qa == "rückfall" and ra.get("youtube") == es["raster"].get("youtube"),
-                   f"H6 echter Schnappschuss 11 T alt: Rückfall, YouTube nimmt die Entscheid-Zeit ({ra.get('youtube')})")
+                im6 = [f"{f} {z}" for f, zs in ra.items() for z in zs if im_sperrfenster(er["formate"][f]["netze"], minuten(z), sf_e)]
+                ok(qa == "rückfall" and ra == rueckfall_erwartet(er, es) and not im6,
+                   f"H6 echter Schnappschuss 11 T alt: Rückfall = Raster 18.10., Zeiten im Sperrfenster durch die Entscheid-Zeit ersetzt, keine im Fenster "
+                   f"(YouTube {ra.get('youtube')}, Soll {rueckfall_erwartet(er, es).get('youtube')}, im Fenster {im6})")
             except Exception as e:
                 ok(False, f"H echter Schnappschuss: {type(e).__name__}: {str(e)[:120]}")
+        # J. Prüfer 21.12.2026 (zweite Runde): Sollform des Rückfalls (H6), Aufseher-Zeile (I1) und Variablen-Lint (I2) je mit Köder
+        _g2 = copy.deepcopy(gut)
+        _g2["raster"]["youtube"] = ["10:05", "17:05"]
+        _g2["entscheide"].append({"format": "youtube", "alt": "16:05", "neu": "17:05", "beleg": {}})
+        _ra, _qa, _ = raster_fuer_planung(R, J + timedelta(days=11), snap_datei(_g2, "j1.json"))
+        ok(_qa == "rückfall" and _ra == rueckfall_erwartet(R, _g2) and _ra["youtube"] == ["10:05", "16:05"] and _ra["youtube"] != _g2["raster"]["youtube"],
+           f"J1 zweiter YouTube-Entscheid (16:05 → 17:05): Rückfall = Raster 18.10. mit Entscheid-Zeit, nicht das Schnappschuss-Raster: {_ra.get('youtube')}")
+        _g3 = copy.deepcopy(gut)
+        del _g3["raster"]["youtube"]
+        _ra, _qa, _ = raster_fuer_planung(R, J + timedelta(days=11), snap_datei(_g3, "j2.json"))
+        ok(_qa == "rückfall" and _ra == rueckfall_erwartet(R, _g3) and _ra["youtube"] == ["10:05", "16:05"], f"J2 Schnappschuss ohne YouTube-Zeile: Rückfall nimmt die Entscheid-Zeit: {_ra.get('youtube')}")
+        _g4 = copy.deepcopy(gut)
+        _g4["entscheide"] = [e for e in _g4["entscheide"] if e["format"] != "youtube"]
+        ok(rueckfall_erwartet(R, _g4)["youtube"] == ["16:05"] and raster_fuer_planung(R, J + timedelta(days=11), snap_datei(_g4, "j3.json"))[0] == rueckfall_erwartet(R, _g4),
+           f"J3 ohne YouTube-Entscheid entfällt die Zeit im Fenster: {rueckfall_erwartet(R, _g4)['youtube']}")
+        _gute_z = '{ timeout 90 python3 "$REPO_AUTO/metricool_' + 'zeiten.py" --zeile --auffrischen 2>/dev/null || echo "' + f"{WARN} {NAME}: unklar (Werkzeug fehlt, abgestürzt oder > 90 s)" + '"; }   # Kommentar'
+        ok(aufseher_zeile_fehler("x\n" + _gute_z + "\ny") == "", f"J4 gute Aufseher-Zeile abgelehnt: {aufseher_zeile_fehler(_gute_z)}")
+        ok(aufseher_zeile_fehler("# " + _gute_z + "\n" + _gute_z) == "", "J4 auskommentierte Zeile zählt nicht")
+        for _vor in ('[ -f "$REPO_AUTO/metricool_zeiten.py" ] && ', '[ -r "$REPO_AUTO/metricool_zeiten.py" ] && ', 'test -e "$REPO_AUTO/metricool_zeiten.py" && ',
+                     'if [ -s "$REPO_AUTO/metricool_zeiten.py" ]; then ', '[[ -x x ]] && '):
+            ok(aufseher_zeile_fehler(_vor + _gute_z) != "", f"J5 Köder: Aufseher-Zeile hinter «{_vor.strip()}» muss auffallen")
+        ok(aufseher_zeile_fehler(_gute_z.replace(WARN + " ", "")) != "", "J6 Köder: Ersatzzeile ohne ⚠️ muss auffallen")
+        ok(aufseher_zeile_fehler(_gute_z + "\n" + _gute_z) != "" and aufseher_zeile_fehler("nichts") != "", "J7 Köder: zwei Aufrufe oder keiner müssen auffallen")
+        _nb, _nu = "METRICOOL_" + "BLOG_ID", "METRICOOL_" + "USER_ID"   # zusammengesetzt, damit diese Datei ihre eigenen Köder nicht findet
+        for _txt, _soll in ((f'BLOG = os.environ.get("{_nb}") or "6227837"', False), (f'x = os.getenv("{_nu}") or "4801419"', False),
+                            (f'env={{**os.environ, "{_nb}": ""}}', False), (f'os.environ["{_nb}"] = "1"', False),
+                            (f'BLOG = os.environ.get("{_nb}", "6227837")', True), (f"x = os.getenv('{_nu}', '4801419')", True),
+                            (f'BLOG = os.environ.get("{_nb}")', True), (f'BLOG = os.environ["{_nb}"]', True), (f'if os.environ["{_nb}"] == "":', True),
+                            (f'b = (os.environ["{_nb}"] if "{_nb}" in os.environ else "6227837")', True), (f'if "{_nu}" not in os.environ:', True)):
+            ok(bool(env_lint(_txt)) is _soll, f"J8 Variablen-Lint Python: «{_txt}» → {'Befund' if _soll else 'in Ordnung'} erwartet, habe {env_lint(_txt)}")
+        ok(env_lint(f"const B = process.env.{_nb} ?? '6227837';", py=False) and not env_lint(f"const B = process.env.{_nb} || '6227837';", py=False), "J8 Variablen-Lint JS: ?? ist ein Befund, || nicht")
+        _lw = os.path.join(tmp, "lint")
+        os.makedirs(os.path.join(_lw, "tools"))
+        os.makedirs(os.path.join(_lw, "automation"))
+        with open(os.path.join(_lw, "tools", "koeder.py"), "w", encoding="utf-8") as _f:
+            _f.write(f'b = (os.environ["{_nb}"] if "{_nb}" in os.environ else "6227837")\n')
+        with open(os.path.join(_lw, "automation", "gut.py"), "w", encoding="utf-8") as _f:
+            _f.write(f'b = os.environ.get("{_nb}") or "6227837"\n')
+        _tb = env_lint_baum([os.path.join(_lw, "automation"), os.path.join(_lw, "tools")])
+        ok(len(_tb) == 1 and _tb[0].startswith(os.path.join("tools", "koeder.py")), f"J9 Lint über den Baum: genau der Köder in tools/ ({_tb})")
+        ok([os.path.basename(w_) for w_ in lint_wurzeln()] == ["automation", "tools"] and lint_wurzeln()[0] == HIER, f"J9 der Lint durchsucht automation/ und tools/: {lint_wurzeln()}")
         # I. Verdrahtung (Prüfer 21.12.2026)
         ek = os.path.join(HIER, "engine_keepalive.sh")
         if os.path.exists(ek):
-            zl = [x for x in open(ek, encoding="utf-8").read().splitlines() if "metricool_zeiten.py" in x and "--zeile" in x and not x.lstrip().startswith("#")]
-            ok(len(zl) == 1 and not zl[0].lstrip().startswith("[ -f") and f"{WARN} {NAME}: unklar" in zl[0],
-               f"I1 Aufseher-Zeile: genau ein Aufruf, ohne «[ -f …] &&» (verschwände sonst still), Ersatzzeile mit ⚠️: {zl}")
-        muster_py = re.compile(r"""(?:environ\.get|getenv)\(\s*["']METRICOOL_(?:BLOG|USER)_ID["']\s*,""")
-        muster_js = re.compile(r"""process\.env\.METRICOOL_(?:BLOG|USER)_ID\s*\?\?""")
-        treffer = []
-        for wurzel, ordner_, dateien in os.walk(HIER):
-            ordner_[:] = [o for o in ordner_ if o != "node_modules"]
-            for d in dateien:
-                if d.endswith((".py", ".mjs", ".js")):
-                    try:
-                        txt = open(os.path.join(wurzel, d), encoding="utf-8", errors="replace").read()
-                    except OSError:
-                        continue
-                    if (muster_py if d.endswith(".py") else muster_js).search(txt):
-                        treffer.append(os.path.relpath(os.path.join(wurzel, d), HIER))
-        ok(not treffer, f"I2 leere METRICOOL_BLOG_ID/_USER_ID ergäbe «» statt der Vorgabe (os.environ.get(…, Vorgabe) → «… or Vorgabe»): {treffer}")
+            ok(aufseher_zeile_fehler(open(ek, encoding="utf-8").read()) == "",
+               f"I1 Aufseher-Zeile: genau ein Aufruf, ohne Bedingung davor (verschwände sonst still), Ersatzzeile mit ⚠️: {aufseher_zeile_fehler(open(ek, encoding='utf-8').read())}")
+        treffer = env_lint_baum(lint_wurzeln())
+        ok(not treffer, f"I2 leere METRICOOL_BLOG_ID/_USER_ID ergäbe «» statt der Vorgabe (richtig: os.environ.get(…) or Vorgabe), automation/ und tools/: {treffer}")
+        st = os.path.join(HIER, "lib", "sperrfenster_test.mjs")
+        if os.path.exists(st):   # Poster ohne PUBLISH_AT (Autopilot nach Ablauf der Vorlauf-Drossel) wählt nie eine Zeit im Sperrfenster
+            node = shutil.which("node") or "/opt/node22/bin/node"
+            try:
+                r4 = subprocess.run([node, st], capture_output=True, text=True, timeout=120)
+                ok(r4.returncode == 0, f"I4 lib/sperrfenster_test.mjs: {(r4.stdout + r4.stderr)[-300:]!r}")
+            except OSError as e:
+                ok(False, f"I4 node nicht startbar ({type(e).__name__}) — lib/sperrfenster_test.mjs lief nicht")
         pw = os.path.join(HIER, "metricool_planer_wache.py")
         if os.path.exists(pw):
             r3 = subprocess.run([sys.executable, "-c", "import metricool_planer_wache as W; print(W.USER, W.BLOG)"], cwd=HIER, capture_output=True, text=True,
@@ -1289,6 +1398,15 @@ MUTATIONEN = [   # (Name, Stelle, Ersatz) in metricool_zeiten.py — der Selbstt
     ("Absturz-Zeile ohne ⚠️", "            print(f\"{WARN} {NAME}: unklar ({type(e).__name__}", "            print(f\"{NAME}: unklar ({type(e).__name__}"),
     ("fremde Marke beim REST-Abruf erlaubt", "    if blog != MARKE_ID:\n        raise ValueError(", "    if False:\n        raise ValueError("),
     ("leere Umgebungsvariable gilt als Marke", "    blog = os.environ.get(\"METRICOOL_BLOG_ID\") or MARKE_ID\n", "    blog = os.environ.get(\"METRICOOL_BLOG_ID\", MARKE_ID)\n"),
+    # Prüfer 21.12.2026, zweite Runde
+    ("Aufseher-Zeile hinter einer Bedingung erlaubt", "    if not re.match(r\"\\s*\\{\\s*timeout\\s+\\d+\\s+python3\\s\", zl[0]):\n", "    if zl[0].lstrip().startswith(\"[ -f\"):\n"),
+    ("Aufseher-Ersatzzeile ohne ⚠️ erlaubt", "        return \"Ersatzzeile mit ⚠️ fehlt\"", "        return \"\""),
+    ("Aufseher-Zeile: Zahl der Aufrufe nicht geprüft", "    if len(zl) != 1:\n        return f\"{len(zl)} Aufrufe statt genau einem\"", "    if len(zl) < 1:\n        return f\"{len(zl)} Aufrufe statt genau einem\""),
+    ("Lint: «in os.environ» nicht geprüft", "    (\"Abfrage «in os.environ»\", re.compile(_ENV_NAME + r\"\\s+(?:not\\s+)?in\\s+(?:os\\.)?environ\")),\n", ""),
+    ("Lint: direkter Zugriff nicht geprüft", "    (\"direkter Zugriff environ[…]\", re.compile(r\"environ\\[\\s*\" + _ENV_NAME + r\"\\s*\\](?!\\s*=(?!=))\")),\n", ""),
+    ("Lint: Lesen ohne «or» nicht geprüft", "    (\"Lesen ohne «or Vorgabe»\", re.compile(r\"(?:environ\\.get|getenv)\\(\\s*\" + _ENV_NAME + r\"\\s*\\)(?!\\s*or\\b)\")),\n", ""),
+    ("Lint ohne tools/", "    return [HIER, os.path.join(REPO, \"tools\")]", "    return [HIER]"),
+    ("Rückfall-Soll ohne Entscheid-Zeit", "            if k:\n                neu.append(k)\n        out[fmt] = neu\n", "        out[fmt] = neu\n"),
 ]
 MUTATIONEN_VORLAUF = [   # (Name, Stelle, Ersatz) in social_vorlauf.py — dessen Selbsttest MUSS rot werden
     ("Tageskappe weg", "if len(vorhanden) >= len(zeiten) or _belegt(vorhanden, hhmm, zeiten):", "if _belegt(vorhanden, hhmm, zeiten):"),
@@ -1303,6 +1421,24 @@ MUTATIONEN_VORLAUF = [   # (Name, Stelle, Ersatz) in social_vorlauf.py — desse
     ("Tageskappe nach Termin statt Rasterplatz", "lb = von_iso(x.get(\"basis_utc\") or x[\"termin_utc\"]).astimezone(TZ)", "lb = von_iso(x[\"termin_utc\"]).astimezone(TZ)"),
     ("Tageskappe zählt neue Slots des Laufs nicht mit", "                je_tag.setdefault((fmt, tag), []).append(h * 60 + m)\n", "                pass\n"),
     ("Selbsttest nicht hermetisch", "    ZEITEN_PFAD = os.path.join(_zeiten_tmp, \"kein_schnappschuss.json\")", "    ZEITEN_PFAD = None"),
+    # Prüfer 21.12.2026, zweite Runde: wieder geöffnete Slots im Sperrfenster (Fall 25) und Fensterkanten
+    ("offene Slots im Sperrfenster werden nicht umgesetzt", "    umgesetzt, ohne_platz = fenster_umsetzen(regeln, jetzt(), planer, plan, nur)", "    umgesetzt, ohne_platz = [], []"),
+    ("offener Slot im Sperrfenster gilt als bedienbar", "            and not _slot_sperre(regeln, s)]", "            ]"),
+    ("Poster startet mit Termin im Sperrfenster", "    if _slot_sperre(regeln, slot):\n        return 3,", "    if False:\n        return 3,"),
+    ("Umsetzen: Ziel im Sperrfenster erlaubt", "                        continue   # auch das Ziel des Umsetzens liegt nie im Sperrfenster", "                        pass"),
+    ("Umsetzen ohne Tageskappe", "        if len(vorhanden) < len(zeiten):   # Tageskappe", "        if True:   # Tageskappe"),
+    ("Umsetzen ignoriert Planer-Konflikt", "                    if konflikt(t, fmt, regeln, planer) is None and all(abs((t - x).total_seconds()) >= 60 * ab for x in gesetzt):",
+     "                    if all(abs((t - x).total_seconds()) >= 60 * ab for x in gesetzt):"),
+    ("Umsetzen ohne Abstand zu eigenen Slots", "                    if konflikt(t, fmt, regeln, planer) is None and all(abs((t - x).total_seconds()) >= 60 * ab for x in gesetzt):",
+     "                    if konflikt(t, fmt, regeln, planer) is None:"),
+    ("Umsetzen fasst gefüllte Slots an", "        if s.get(\"status\") not in OFFEN_STATUS or (nur and s.get(\"format\") not in nur):\n            continue\n        netz = _slot_sperre(regeln, s)",
+     "        if (nur and s.get(\"format\") not in nur):\n            continue\n        netz = _slot_sperre(regeln, s)"),
+    ("Umsetzen ohne Adoption des früheren Versuchs", "            if da:\n                s[\"status\"] = \"geplant\"; s[\"mc_ids\"] = [p[\"id\"] for p in da]; s[\"grund\"] = \"adoptiert vor dem Umsetzen",
+     "            if False:\n                s[\"status\"] = \"geplant\"; s[\"mc_ids\"] = [p[\"id\"] for p in da]; s[\"grund\"] = \"adoptiert vor dem Umsetzen"),
+    ("Vorlauf-Fenster geschlossen [von, bis] (09:05 gesperrt)", "            if (a <= lokal_min < b) if a <= b else (lokal_min >= a or lokal_min < b):\n",
+     "            if (a <= lokal_min <= b) if a <= b else (lokal_min >= a or lokal_min < b):\n"),
+    ("Vorlauf-Fenster über Mitternacht nie gesperrt", "            if (a <= lokal_min < b) if a <= b else (lokal_min >= a or lokal_min < b):\n",
+     "            if (a <= lokal_min < b) if a <= b else False:\n"),
 ]
 
 

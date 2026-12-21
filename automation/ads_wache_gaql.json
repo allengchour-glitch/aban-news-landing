@@ -1,9 +1,10 @@
 {
-  "_doc": "Fertige GAQL-Abfragen und Schwellen der Google-Ads-Wache (17.12.2026; HYPD-Format seit 21.12.2026). Nur LESEN. Aufruf nur in Sitzungen ueber HYPD google_ads_run_gaql (Konto 7198263241), nie aus Skripten. `python3 automation/ads_wache_auswerten.py --abfragen` druckt die Abfragen mit eingesetztem Zeitraum {START} bis {HEUTE}; die HYPD-Antworten UNVERAENDERT unter den Schluesseln von eingabe_schema in EIN JSON legen und mit automation/ads_wache_auswerten.py DATEI auswerten. Lies tools/ads_wache.md.",
+  "_doc": "Fertige GAQL-Abfragen und Schwellen der Google-Ads-Wache (17.12.2026; HYPD-Format seit 21.12.2026). Nur LESEN. Aufruf nur in Sitzungen ueber HYPD google_ads_run_gaql (Konto 7198263241), nie aus Skripten. `python3 automation/ads_wache_auswerten.py --abfragen` druckt die Abfragen mit eingesetztem Zeitraum {START} bis {HEUTE}; die HYPD-Antworten UNVERAENDERT unter den Schluesseln von eingabe_schema in EIN JSON legen (genau diese Schluessel — die Abfrage heisst «produkt», der Schluessel «produkte»; --abfragen druckt ihn mit; alle vier Antworten, auch leere) und mit automation/ads_wache_auswerten.py DATEI auswerten. Lies tools/ads_wache.md.",
   "konto": "7198263241",
   "zeitzone": "Europe/Zurich",
   "start": "2026-12-17",
   "start_hinweis": "Tag des letzten Einschaltens (JJJJ-MM-TT, Kontozeit): untere Grenze aller Abfragen ({START}) und Beginn der 14-Tage-Laufzeit. Nach jedem Neustart auf den Tag des Einschaltens setzen; bleibt er stehen, zaehlen alte Kosten mit (strenger, nie milder).",
+  "kampagnen_hinweis": "Nur Merkzettel (Namen → IDs vom 17.12.2026). Die Abfragen filtern seit 21.12.2026 NICHT mehr nach diesen IDs: sie lesen alle Kampagnen des Kontos, damit eine neu angelegte Kampagne (Neustart 26.12.) nicht unsichtbar bleibt. Nicht wieder «campaign.id IN (…)» einbauen (die Konfig-Prüfung im Selbsttest schlägt sonst an).",
   "kampagnen": {
     "Bessere Produkte 1712": "24637553211",
     "Schmuck 1712": "24648692050"
@@ -79,17 +80,18 @@
     ]
   },
   "abfragen": {
-    "kampagne": "SELECT campaign.id, campaign.name, campaign.status, campaign.start_date, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM campaign WHERE campaign.id IN (24637553211, 24648692050) AND segments.date BETWEEN '{START}' AND '{HEUTE}'",
-    "produkt": "SELECT campaign.id, segments.product_item_id, segments.product_title, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.all_conversions FROM shopping_performance_view WHERE campaign.id IN (24637553211, 24648692050) AND segments.date BETWEEN '{START}' AND '{HEUTE}' AND metrics.cost_micros > 0 ORDER BY metrics.cost_micros DESC LIMIT 1000",
-    "suchbegriff": "SELECT campaign.id, search_term_view.search_term, metrics.cost_micros, metrics.clicks, metrics.conversions FROM search_term_view WHERE campaign.id IN (24637553211, 24648692050) AND segments.date BETWEEN '{START}' AND '{HEUTE}' ORDER BY metrics.cost_micros DESC LIMIT 1000",
+    "kampagne": "SELECT campaign.id, campaign.name, campaign.status, campaign.start_date, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM campaign WHERE segments.date BETWEEN '{START}' AND '{HEUTE}'",
+    "produkt": "SELECT campaign.id, segments.product_item_id, segments.product_title, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.all_conversions FROM shopping_performance_view WHERE segments.date BETWEEN '{START}' AND '{HEUTE}' AND metrics.cost_micros > 0 ORDER BY metrics.cost_micros DESC LIMIT 1000",
+    "suchbegriff": "SELECT campaign.id, search_term_view.search_term, metrics.cost_micros, metrics.clicks, metrics.conversions FROM search_term_view WHERE segments.date BETWEEN '{START}' AND '{HEUTE}' ORDER BY metrics.cost_micros DESC LIMIT 1000",
     "kauf_aktion": "SELECT conversion_action.id, conversion_action.name, conversion_action.status, metrics.conversion_last_received_request_date_time, metrics.conversion_last_conversion_date FROM conversion_action WHERE conversion_action.id = 7840141331",
-    "abfragen_hinweis": "{START}/{HEUTE} setzt --abfragen ein. HYPD lehnt «segments.date >= …» ohne Obergrenze ab (gemessen 21.12.2026: «Expects filters on the following field to limit a finite date range: 'segments.date'»). HYPD liefert Geld als metrics__cost in FRANKEN, Felder mit Doppel-Unterstrich (campaign__id), Zeiten ohne Zone in Kontozeit, start_date als campaign__start_date_time. Abgelehnt, abgeschnitten (truncated) oder genau LIMIT Zeilen = unklar: Zeitraum teilen. Kauf-Aktion: beide metrics-Felder gemessen am 21.12.2026."
+    "abfragen_hinweis": "{START}/{HEUTE} setzt --abfragen ein. HYPD lehnt «segments.date >= …» ohne Obergrenze ab (gemessen 21.12.2026: «Expects filters on the following field to limit a finite date range: 'segments.date'»). HYPD liefert Geld als metrics__cost in FRANKEN, Felder mit Doppel-Unterstrich (campaign__id), Zeiten ohne Zone in Kontozeit, start_date als campaign__start_date_time. Abgelehnt, abgeschnitten (truncated) oder genau LIMIT Zeilen = unklar: Zeitraum teilen. Kauf-Aktion: beide metrics-Felder gemessen am 21.12.2026. Seit 21.12.2026 ohne Kampagnen-Filter (gemessen: liefert alle 6 Kampagnen des Kontos, auch pausierte ohne Kosten und entfernte; «Uhren-Test 1205» mit CHF 13.60 seit 17.12. war vorher unsichtbar)."
   },
   "eingabe_schema": {
     "stand": "ISO-Zeit der Messung mit Zone (…Z)",
     "kampagnen": "HYPD-Antwort der Abfrage «kampagne» unveraendert ({googleAdsId, result: {columns, rows}, truncated}) oder nur ihre rows; Altformat [{id, name, status, start_date, cost_micros, clicks, conversions}] gilt weiter",
     "produkte": "HYPD-Antwort der Abfrage «produkt» (oder rows; Altformat [{kampagne_id, item_id, cost_micros, clicks, conversions, all_conversions}])",
     "suchbegriffe": "HYPD-Antwort der Abfrage «suchbegriff» (oder rows; Altformat [{kampagne_id, term, cost_micros}])",
-    "kauf_aktion": "HYPD-Antwort der Abfrage «kauf_aktion» (oder Altformat {last_received, last_conversion} mit Zone)"
+    "kauf_aktion": "HYPD-Antwort der Abfrage «kauf_aktion» (oder Altformat {last_received, last_conversion} mit Zone); aus mehreren Zeilen gilt die mit conversion_action.id = «kauf_aktion» der Konfig",
+    "_pflicht": "Laeuft eine Kampagne oder hat eine im Zeitraum Kosten, muessen «produkte» und «suchbegriffe» da sein (leere Antwort zaehlt); fehlen sie oder steht ein anderer Schluessel in der Datei (ausser solchen mit «_» am Anfang), ist das Ergebnis «unklar»."
   }
 }

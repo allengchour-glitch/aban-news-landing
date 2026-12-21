@@ -438,6 +438,111 @@ def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
     return neu, belegt
 
 
+OFFEN_STATUS = ("offen", "fehler", "leer")   # Slots, die ein Plan-Lauf (wieder) bedient
+
+
+def _slot_sperre(regeln, s):
+    """Netz, in dessen Sperrfenster der TERMIN des Slots liegt (Zürcher Ortszeit), sonst None. Unlesbarer Termin = None (den meldet die Ampel)."""
+    try:
+        lokal = von_iso(s["termin_utc"]).astimezone(TZ)
+    except (KeyError, TypeError, ValueError):
+        return None
+    return _sperr_netz(regeln, s.get("format"), lokal.hour * 60 + lokal.minute)
+
+
+def fenster_umsetzen(regeln, jetzt_utc, planer, plan, nur=None):
+    """21.12.2026 (Prüfer, zweite Runde): das Sperrfenster galt nur beim ANLEGEN eines Slots. Ein bestehender Slot im Fenster, der wieder aufging (Prüfer zog
+    den Post zurück, Post in Metricool gelöscht, Status fehler/leer), wurde zum alten Termin neu bedient — youtube-20261228T0620 am 21.12. 22:21 UTC wieder
+    um 07:20. Jetzt: jeder OFFENE künftige Slot mit Termin im Sperrfenster eines seiner Netze wird auf eine freie Rasterzeit DESSELBEN Zürcher Tages
+    umgesetzt (raster_heute = Entscheid-Zeit, YouTube 07:20 → 10:05; nächste freie Zeit zuerst), mit denselben Regeln wie ein neuer Slot: Tageskappe und
+    Zuordnung (_belegt, ohne diesen Slot), Versatz, Mindestvorlauf, Fensterende, Konflikt mit dem Planer, Abstand zu den übrigen Slots des Formats, nie im
+    Sperrfenster. termin_utc und basis_utc wechseln, der Slot-Name bleibt (plan_speichern führt je Name zusammen), «umgesetzt_von» trägt den alten Termin.
+    Findet sich kein Platz, bleibt der Slot stehen und wird NICHT bedient (bedienbar() lässt ihn aus). Ein Eintrag eines früheren Versuchs zum alten
+    Termin wird vorher adoptiert statt verwaist. Gefüllte Slots (geplant/reserviert) fasst diese Funktion nicht an. → (umgesetzt, ohne_platz) Namen."""
+    ende = fenster_ende(regeln, jetzt_utc)
+    frueh = jetzt_utc + timedelta(minutes=regeln["mindest_vorlauf_min"])
+    raster = None
+    umgesetzt, ohne_platz = [], []
+    for name, s in sorted(plan["slots"].items()):
+        if s.get("status") not in OFFEN_STATUS or (nur and s.get("format") not in nur):
+            continue
+        netz = _slot_sperre(regeln, s)
+        if not netz:
+            continue
+        alt = von_iso(s["termin_utc"])
+        if alt <= jetzt_utc:
+            continue
+        fmt = s["format"]
+        if s.get("letzter_versuch"):
+            try:
+                da = adoptierbare(plan, s, planer, von_iso(s["letzter_versuch"]) - timedelta(minutes=2))
+            except Exception:
+                da = []
+            if da:
+                s["status"] = "geplant"; s["mc_ids"] = [p["id"] for p in da]; s["grund"] = "adoptiert vor dem Umsetzen aus dem Sperrfenster"
+                log(name, "adoptiert-vorab", s["mc_ids"])
+                continue
+        if raster is None:
+            raster = raster_heute(regeln, jetzt_utc)
+        zeiten = raster.get(fmt, [])
+        tag = alt.astimezone(TZ).date()
+        vorhanden, gesetzt = [], []
+        for n2, x in plan["slots"].items():
+            if n2 == name or x.get("format") != fmt:
+                continue
+            try:
+                gesetzt.append(von_iso(x["termin_utc"]))
+                platz = von_iso(x.get("basis_utc") or x["termin_utc"]).astimezone(TZ)   # Rasterplatz, nicht der verschobene Termin
+            except (KeyError, TypeError, ValueError):
+                continue
+            if platz.date() == tag:
+                vorhanden.append(platz.hour * 60 + platz.minute)
+        alt_min = alt.astimezone(TZ).hour * 60 + alt.astimezone(TZ).minute
+        ab = min(regeln["abstand_min"].get(n, 60) for n in regeln["formate"][fmt]["netze"])
+        wahl = None
+        if len(vorhanden) < len(zeiten):   # Tageskappe: der Tag hat ohne diesen Slot noch einen Rasterplatz frei
+            for hhmm in sorted(zeiten, key=lambda z: (abs(int(z[:2]) * 60 + int(z[3:]) - alt_min), z)):
+                if _belegt(vorhanden, hhmm, zeiten):
+                    continue
+                lokal = datetime(tag.year, tag.month, tag.day, int(hhmm[:2]), int(hhmm[3:]), tzinfo=TZ)
+                if mehrdeutig(lokal):
+                    continue
+                basis = lokal.astimezone(UTC)
+                for v in regeln["versatz_min"]:
+                    t = basis + timedelta(minutes=v)
+                    if t < frueh or t > ende or mehrdeutig(t.astimezone(TZ).replace(tzinfo=TZ)):
+                        continue
+                    ziel = t.astimezone(TZ)
+                    if _sperr_netz(regeln, fmt, ziel.hour * 60 + ziel.minute):
+                        continue   # auch das Ziel des Umsetzens liegt nie im Sperrfenster
+                    if konflikt(t, fmt, regeln, planer) is None and all(abs((t - x).total_seconds()) >= 60 * ab for x in gesetzt):
+                        wahl = (t, basis)
+                        break
+                if wahl:
+                    break
+        if wahl is None:
+            s["grund"] = f"Termin im Sperrfenster {netz}, am selben Tag kein freier Platz ausserhalb: wird nicht bedient"
+            ohne_platz.append(name)
+            continue
+        s["umgesetzt_von"] = s["termin_utc"]
+        s["termin_utc"], s["basis_utc"] = iso(wahl[0]), iso(wahl[1])
+        s["grund"] = f"aus dem Sperrfenster {netz} umgesetzt ({alt.astimezone(TZ):%H:%M} → {wahl[0].astimezone(TZ):%H:%M} Zürich)"
+        log(name, "umgesetzt", s["grund"])
+        umgesetzt.append(name)
+    return umgesetzt, ohne_platz
+
+
+def bedienbar(plan, regeln, jetzt_utc, nur=None):
+    """[(termin, name)] der Slots, die ein Plan-Lauf bedienen darf: offen/fehler/leer, weiter als der Mindestvorlauf entfernt, Format nicht abgeschaltet
+    (01.12.2026: schon offene Slots abgeschalteter Formate werden nicht mehr bedient) und — 21.12.2026 (Prüfer) — Termin NICHT im Sperrfenster eines
+    Netzes: ein wieder geöffneter Slot im Fenster wird umgesetzt (fenster_umsetzen) oder bleibt liegen, bedient wird er dort nie."""
+    return [(von_iso(s["termin_utc"]), n) for n, s in plan["slots"].items()
+            if s["status"] in OFFEN_STATUS and von_iso(s["termin_utc"]) > jetzt_utc + timedelta(minutes=regeln["mindest_vorlauf_min"])
+            and (not nur or s["format"] in nur)
+            and not SF.planer_format_aus(s["format"])
+            and not _slot_sperre(regeln, s)]
+
+
 # ───────────────────────── Poster-Aufruf ─────────────────────────
 def story_vorbereiten():
     """Wie der Autopilot: ohne ready-Karte erst story_bauen (Jury Pflicht), dann der Poster."""
@@ -479,6 +584,8 @@ def poster_aufruf(slot_name, slot, regeln):
     fmt = slot["format"]
     if SF.planer_format_aus(fmt):
         return 0, "format aus (Betreiber 01.12.2026: keine Bild-Beiträge/Bild-Storys) — stopp gesetzt, Poster nicht gestartet"   # Gürtel zum Hosenträger: die Schleife erreicht das nie
+    if _slot_sperre(regeln, slot):
+        return 3, f"kein Post — Termin im Sperrfenster {_slot_sperre(regeln, slot)}, Poster nicht gestartet"   # Gürtel zum Hosenträger (bedienbar): PUBLISH_AT liegt nie im Fenster
     cmd, extra = POSTER[fmt]
     env = {**os.environ, **extra, "PUBLISH_AT": slot["termin_utc"], "NODE": NODE}
     if fmt == "tiktok" and tt_trend_modus() == "an":
@@ -720,12 +827,13 @@ def plan_lauf(max_min=35, nur=None, max_slots=10**9):
         plan["slots"][name] = s
     print(f"Slots: {len(plan['slots'])} im Plan · neu {len(neu)} · wegen Konflikt ausgelassen {len(belegt)}"
           f"{' · ' + ', '.join(belegt[:6]) if belegt else ''}")
+    umgesetzt, ohne_platz = fenster_umsetzen(regeln, jetzt(), planer, plan, nur)   # 21.12.2026: wieder geöffnete Slots im Sperrfenster → Entscheid-Zeit desselben Tages
+    if umgesetzt or ohne_platz:
+        print(f"Sperrfenster: {len(umgesetzt)} offene Slots umgesetzt{' (' + ', '.join(umgesetzt[:6]) + ')' if umgesetzt else ''}"
+              f" · {len(ohne_platz)} ohne freien Platz, nicht bedient{' (' + ', '.join(ohne_platz[:6]) + ')' if ohne_platz else ''}")
     gefuellt = versucht = verarbeitet = 0
     format_leer = set()
-    offene = offene_sortieren([(von_iso(s["termin_utc"]), n) for n, s in plan["slots"].items()
-                               if s["status"] in ("offen", "fehler", "leer") and von_iso(s["termin_utc"]) > jetzt() + timedelta(minutes=regeln["mindest_vorlauf_min"])
-                               and (not nur or s["format"] in nur)
-                               and not SF.planer_format_aus(s["format"])], plan, jetzt())   # 01.12.2026: schon offene Slots abgeschalteter Formate werden nicht mehr bedient
+    offene = offene_sortieren(bedienbar(plan, regeln, jetzt(), nur), plan, jetzt())
     tag_zaehler = {}
     for p in planer:
         te = eintrag_utc(p)
@@ -1340,7 +1448,7 @@ def liste():
 
 # ───────────────────────── Selbsttest ─────────────────────────
 def selbsttest():
-    global SCHARF, ZEITEN_PFAD, MZ, raster_heute   # MZ/raster_heute: die Hermetik-Prüfung und die Fälle 23/24 lesen bzw. tauschen sie
+    global SCHARF, ZEITEN_PFAD, MZ, raster_heute   # MZ/raster_heute: die Hermetik-Prüfung und die Fälle 23–25 lesen bzw. tauschen sie
     SCHARF = False   # der Test schreibt nie in die echte Drossel/das Log/den Plan (Prüfung 18.10.: mit SCHARF=1 in der Umgebung tat er es)
     _zeiten_tmp = tempfile.mkdtemp()
     ZEITEN_PFAD = os.path.join(_zeiten_tmp, "kein_schnappschuss.json")   # 21.12.2026: die Fälle 1–22 laufen hermetisch mit dem Raster aus vorlauf_regeln.json
@@ -1862,6 +1970,112 @@ def selbsttest():
         MZ, raster_heute = _alt_mz24, _alt_rh24
         ZEITEN_PFAD = None
         shutil.rmtree(_t24, ignore_errors=True)
+    # 25. 21.12.2026 (Prüfer, zweite Runde): «ein wieder geöffneter Slot im Sperrfenster wird nie im Fenster bedient». Ein offener Slot im Fenster wird auf
+    # die Entscheid-Zeit desselben Tages umgesetzt (Tageskappe, Konflikt, Abstand, Ziel nie im Fenster) oder bleibt liegen; bedienbar() und poster_aufruf()
+    # lassen ihn im Fenster nie zum Poster. Dazu die Fensterkanten von _sperr_netz ([von, bis), über Mitternacht).
+    import contextlib, io
+    _t25 = tempfile.mkdtemp()
+    _alt25 = {k: globals()[k] for k in ("MZ", "raster_heute", "jetzt", "planer_lesen", "plan_laden", "handles_nachtragen", "zeile", "regeln_laden", "STOPP", "HALT")}
+    _alt_tok25, _alt_aus25, _alt_poster25 = W.token, SF.planer_format_aus, POSTER["youtube"]
+    r25 = {**regeln_r, "fenster_ende_utc": "rollend", "sperrfenster": {"youtube": [["05:00", "09:05"]]}}
+    j25 = datetime(2026, 12, 21, 22, 30, tzinfo=UTC)
+    _z25 = lambda tag_, hh, mm: iso(datetime(2026, 12, tag_, hh, mm, tzinfo=TZ).astimezone(UTC))
+    _s25 = lambda tag_, hh, mm, status="geplant", **k: {"format": "youtube", "termin_utc": _z25(tag_, hh, mm), "basis_utc": _z25(tag_, hh, mm), "status": status,
+                                                         "versuche": 0, "mc_ids": [1] if status == "geplant" else [], **k}
+    _zh25 = lambda s_: von_iso(s_["termin_utc"]).astimezone(TZ).strftime("%d.%m. %H:%M")
+    _auf25 = lambda: {"slots": {"youtube-20261223T0620": _s25(23, 7, 20, "offen", grund="zurueckgezogen (Preis veraltet)"), "youtube-20261223T1505": _s25(23, 16, 5)}}
+    _fremd25 = lambda hh, mm: {"id": 9, "draft": False, "publicationDate": {"dateTime": f"2026-12-23T{hh:02d}:{mm:02d}:00", "timezone": "Europe/Zurich"}, "providers": [{"network": "youtube"}]}
+    try:
+        ok(_sperr_netz(r25, "youtube", 5 * 60) == "youtube" and _sperr_netz(r25, "youtube", 9 * 60 + 4) == "youtube", "25 Fensterkante: 05:00 und 09:04 sind gesperrt")
+        ok(_sperr_netz(r25, "youtube", 9 * 60 + 5) is None and _sperr_netz(r25, "youtube", 4 * 60 + 59) is None, "25 Fensterkante: [von, bis) — 09:05 und 04:59 sind frei")
+        _rn = {**r25, "sperrfenster": {"youtube": [["22:00", "02:00"]]}}
+        ok([_sperr_netz(_rn, "youtube", m_) for m_ in (22 * 60, 23 * 60 + 59, 0, 119, 120, 12 * 60, 21 * 60 + 59)] == ["youtube"] * 4 + [None] * 3,
+           f"25 Fenster über Mitternacht 22:00–02:00: {[_sperr_netz(_rn, 'youtube', m_) for m_ in (22 * 60, 23 * 60 + 59, 0, 119, 120, 12 * 60, 21 * 60 + 59)]}")
+        ok(_sperr_netz(r25, "tiktok", 7 * 60 + 20) is None, "25 das YouTube-Fenster sperrt TikTok nicht")
+        if MZ is None:
+            ok(False, "25: metricool_zeiten.py nicht importierbar")
+        else:
+            ZEITEN_PFAD = os.path.join(_t25, "schnappschuss.json")
+            with open(ZEITEN_PFAD, "w", encoding="utf-8") as _f:
+                json.dump(MZ.beispiel_schnappschuss("2026-12-21T17:00:00Z"), _f)
+            SF.planer_format_aus = lambda f_: False
+            # a) wieder geöffnet, 10:05 frei → umgesetzt (Termin UND Rasterplatz), Name bleibt, alter Termin vermerkt
+            p_a = _auf25()
+            p_a["slots"]["youtube-20261224T0620"] = _s25(24, 7, 20)   # gefüllter Slot im Fenster: bleibt, wie er ist
+            um_a, op_a = fenster_umsetzen(r25, j25, [], p_a)
+            s_a = p_a["slots"]["youtube-20261223T0620"]
+            ok(um_a == ["youtube-20261223T0620"] and not op_a and _zh25(s_a) == "23.12. 10:05" and s_a["basis_utc"] == s_a["termin_utc"]
+               and s_a.get("umgesetzt_von") == _z25(23, 7, 20) and s_a["status"] == "offen",
+               f"25a offener Slot 07:20 → Entscheid-Zeit 10:05 desselben Tages: {um_a} {op_a} {s_a}")
+            ok(_zh25(p_a["slots"]["youtube-20261224T0620"]) == "24.12. 07:20" and "umgesetzt_von" not in p_a["slots"]["youtube-20261224T0620"],
+               f"25b ein GEFÜLLTER Slot im Fenster wird nicht umgesetzt: {p_a['slots']['youtube-20261224T0620']}")
+            ok([n_ for _, n_ in bedienbar(p_a, r25, j25)] == ["youtube-20261223T0620"] and all(not _slot_sperre(r25, p_a["slots"][n_]) for _, n_ in bedienbar(p_a, r25, j25)),
+               f"25a der umgesetzte Slot ist bedienbar, ausserhalb des Fensters: {bedienbar(p_a, r25, j25)}")
+            # c) kein freier Platz (Modul fehlt → Raster nur 16:05, schon belegt) → bleibt liegen und ist NICHT bedienbar
+            MZ = None
+            p_c = _auf25()
+            um_c, op_c = fenster_umsetzen(r25, j25, [], p_c)
+            ok(not um_c and op_c == ["youtube-20261223T0620"] and _zh25(p_c["slots"]["youtube-20261223T0620"]) == "23.12. 07:20" and bedienbar(p_c, r25, j25) == [],
+               f"25c ohne freien Platz bleibt der Slot im Fenster liegen und wird nie bedient: {um_c} {op_c} {bedienbar(p_c, r25, j25)}")
+            MZ = _alt25["MZ"]
+            # e) Planer-Konflikt: fremder YouTube-Post 10:15 sperrt 10:05 und jeden Versatz → kein Umsetzen
+            p_e = _auf25()
+            um_e, op_e = fenster_umsetzen(r25, j25, [_fremd25(10, 15)], p_e)
+            ok(not um_e and op_e == ["youtube-20261223T0620"], f"25e Konflikt mit fremdem Post 10:15: nicht umgesetzt: {um_e} {_zh25(p_e['slots']['youtube-20261223T0620'])}")
+            p_e2 = _auf25()
+            um_e2, _ = fenster_umsetzen(r25, j25, [_fremd25(11, 45)], p_e2)
+            ok(um_e2 and _zh25(p_e2["slots"]["youtube-20261223T0620"]) == "23.12. 10:05", f"25e Gegenprobe: fremder Post 11:45 (100 min) stört nicht: {um_e2}")
+            # f) das ZIEL liegt nie im Fenster: Raster 09:25, fremder Post 10:15 — frei wäre nur der Versatz −40 (08:45, im Fenster)
+            raster_heute = lambda r, j: {"youtube": ["09:25", "16:05"]}
+            p_f = _auf25()
+            um_f, op_f = fenster_umsetzen(r25, j25, [_fremd25(10, 15)], p_f)
+            ok(not um_f and op_f == ["youtube-20261223T0620"], f"25f Versatz ins Sperrfenster (08:45) darf kein Ziel sein: {um_f} {_zh25(p_f['slots']['youtube-20261223T0620'])}")
+            raster_heute = _alt25["raster_heute"]
+            # g) Tageskappe: der Tag hat schon zwei andere YouTube-Slots (15:00 und 16:05) → kein dritter Platz
+            p_g = _auf25()
+            p_g["slots"]["youtube-20261223T1400"] = _s25(23, 15, 0)
+            um_g, op_g = fenster_umsetzen(r25, j25, [], p_g)
+            ok(not um_g and op_g == ["youtube-20261223T0620"], f"25g Tageskappe beim Umsetzen: {um_g} {_zh25(p_g['slots']['youtube-20261223T0620'])}")
+            # g2) Abstand zu den übrigen Slots des Formats: der 16:05-Platz steht (verschoben) um 10:35 → 10:05 und jeder Versatz liegen < 90 min daneben
+            p_g2 = _auf25()
+            p_g2["slots"]["youtube-20261223T1505"]["termin_utc"] = _z25(23, 10, 35)
+            um_g2, op_g2 = fenster_umsetzen(r25, j25, [], p_g2)
+            ok(not um_g2 and op_g2 == ["youtube-20261223T0620"], f"25g2 Abstand zu eigenen Slots beim Umsetzen: {um_g2} {_zh25(p_g2['slots']['youtube-20261223T0620'])}")
+            # i) ein Eintrag eines früheren Versuchs zum alten Termin wird adoptiert, nicht verwaist
+            p_i = _auf25()
+            p_i["slots"]["youtube-20261223T0620"]["letzter_versuch"] = "2026-12-21T22:00:00Z"
+            _da = {"id": 77, "draft": False, "autoPublish": True, "publicationDate": {"dateTime": "2026-12-23T07:20:00", "timezone": "Europe/Zurich"},
+                   "creationDate": {"dateTime": "2026-12-21T23:05:00"}, "providers": [{"network": "youtube"}]}
+            um_i, op_i = fenster_umsetzen(r25, j25, [_da], p_i)
+            s_i = p_i["slots"]["youtube-20261223T0620"]
+            ok(not um_i and not op_i and s_i["status"] == "geplant" and s_i["mc_ids"] == [77] and _zh25(s_i) == "23.12. 07:20", f"25i Eintrag des früheren Versuchs adoptiert statt umgesetzt: {s_i}")
+            # h) Gürtel im Poster-Aufruf: Termin im Fenster → Poster wird nicht gestartet (Gegenprobe: ausserhalb startet er)
+            _mk = os.path.join(_t25, "poster_lief")
+            POSTER["youtube"] = (["/bin/sh", "-c", f"touch '{_mk}'"], {})
+            rc_h, tail_h = poster_aufruf("x", _s25(23, 7, 20, "offen"), r25)
+            ok(rc_h == 3 and not os.path.exists(_mk) and "Sperrfenster" in tail_h, f"25h Poster mit Termin im Sperrfenster gestartet: rc={rc_h} {tail_h[:80]!r}")
+            rc_h2, _ = poster_aufruf("x", _s25(23, 10, 5, "offen"), r25)
+            ok(rc_h2 == 0 and os.path.exists(_mk), f"25h Gegenprobe: ausserhalb des Fensters muss der Poster starten (rc={rc_h2})")
+            POSTER["youtube"] = _alt_poster25
+            # d) der ganze Plan-Lauf (trocken): der wieder geöffnete Slot wird mit PUBLISH_AT 10:05 bedient, nie mit 07:20
+            p_d = {"slots": {"youtube-20261223T0620": _s25(23, 7, 20, "offen")}}
+            W.token = lambda: "x"
+            globals().update(jetzt=lambda: j25, planer_lesen=lambda: [], plan_laden=lambda *a: p_d, handles_nachtragen=lambda p_: None, zeile=lambda *a: "Z",
+                             regeln_laden=lambda *a: r25, STOPP=os.path.join(_t25, "kein_stopp"), HALT=os.path.join(_t25, "kein_halt"))
+            _aus = io.StringIO()
+            with contextlib.redirect_stdout(_aus):
+                rc_d = plan_lauf(35, {"youtube"})
+            _dry = [z_ for z_ in _aus.getvalue().splitlines() if z_.startswith("[DRY]")]
+            _im = [z_ for z_ in _dry if (lambda l_: 5 * 60 <= l_.hour * 60 + l_.minute < 9 * 60 + 5)(von_iso(re.search(r"PUBLISH_AT=(\S+)", z_).group(1)).astimezone(TZ))]
+            ok(rc_d == 0 and any("youtube-20261223T0620" in z_ and "PUBLISH_AT=" + _z25(23, 10, 5) in z_ for z_ in _dry) and not _im,
+               f"25d Plan-Lauf: wieder geöffneter Slot im Fenster wird mit 10:05 bedient, nie im Fenster (im Fenster: {_im[:2]}): rc={rc_d} {_dry[:3]}")
+    except Exception as e:
+        ok(False, f"Test 25 abgebrochen: {type(e).__name__}: {str(e)[:200]}")
+    finally:
+        globals().update(_alt25)
+        W.token, SF.planer_format_aus, POSTER["youtube"] = _alt_tok25, _alt_aus25, _alt_poster25
+        ZEITEN_PFAD = None
+        shutil.rmtree(_t25, ignore_errors=True)
     # 22. Schalter-Tor (Prüfung 19.10.): unbekannter Schalter / fehlender Wert / kein Modus → Exit 2 OHNE etwas zu starten; die echten Aufrufe bleiben gültig
     gute = ([], ["--help"], ["-h"], ["--zeile"], ["--liste"], ["--selbsttest"], ["--pruefen"], ["--notbremse"], ["--plan"], ["--plan", "--max-min", "38"],   # Autopilot-Form
             ["--plan", "--max-min", "35", "--format", "tiktok,pin", "--max-slots", "3"], ["--plan", "--format", ",".join(POSTER)])

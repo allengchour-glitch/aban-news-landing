@@ -23,6 +23,15 @@ HYPD lehnt offene Zeiträume ab), legt die HYPD-Antworten UNVERÄNDERT in EINE J
 und übergibt die Datei. Es schreibt nichts (weder Shop noch Konto noch Repo). Pause-Entwürfe sind nur TEXT für google_ads_draft_*; approve/apply nur
 auf Betreiber-Wort.
 
+21.12.2026 spät (zweiter Prüfer-Befund «stille Entwarnung bei unvollständiger Eingabe», nachgemessen):
+  - Fehlt «produkte» oder «suchbegriffe», während eine Kampagne läuft oder Kosten hat → «unklar» (vorher ✅, die Produktregel lief gar nicht).
+    Ein unbekannter Schlüssel der obersten Ebene («produkt» statt «produkte») → «unklar». Eine leere HYPD-Antwort (rows []) gilt als «gelesen, nichts».
+  - Die Abfragen filtern nicht mehr nach zwei festen Kampagnen-IDs (eine am 26.12. neu angelegte Kampagne wäre unsichtbar gewesen; gemessen:
+    «Uhren-Test 1205» hatte seit 17.12. CHF 13.60 und stand in keiner Antwort). Produkt-/Suchbegriffzeilen einer Kampagne, die in der
+    Kampagnenantwort fehlt → «unklar».
+  - Kauf-Aktion: es gilt die Zeile mit der Aktions-ID aus der Konfig («kauf_aktion»), nicht die erste Zeile.
+  - `--mutation` baut zusätzlich Text-Mutanten des Rechenteils (Kopie im Speicher) und lässt Selbsttest + Datei-Proben dagegen laufen.
+
   python3 automation/ads_wache_auswerten.py DATEI.json             Auswerten. Exit 0 = ok, 1 = ⚠️ (Stopp/Entwurf nötig), 2 = unklar (Eingabe leer/kaputt/unvollständig)
   python3 automation/ads_wache_auswerten.py --abfragen [JJJJ-MM-TT] die GAQL-Abfragen mit START (Konfig) bis HEUTE (ohne Angabe: heute in Kontozeit)
   python3 automation/ads_wache_auswerten.py --selbsttest           Köder + Gegenproben + Grenzwerte + echte HYPD-Antworten (kein Netz, schreibt nichts)
@@ -50,6 +59,10 @@ _TAG_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _SHOPIFY_ARTIKEL = re.compile(r"^shopify_[a-z]{2}_(\d+)_(\d+)$", re.I)   # Google-Artikel-ID der Shopify-App: Land, Produkt-ID, Varianten-ID
 _PLATZHALTER = ("{START}", "{HEUTE}")
 _BEREICH = "segments.date BETWEEN '{START}' AND '{HEUTE}'"
+# Name der Abfrage (ads_wache_gaql.json «abfragen») → Schlüssel der Eingabedatei. Die Namen unterscheiden sich (Einzahl/Mehrzahl):
+# genau daran scheiterte die Eingabe still (Befund 21.12.2026), darum druckt --abfragen den Schlüssel mit und _bewerte lehnt fremde ab.
+EINGABE_SCHLUESSEL = {"kampagne": "kampagnen", "produkt": "produkte", "suchbegriff": "suchbegriffe", "kauf_aktion": "kauf_aktion"}
+ERLAUBTE_SCHLUESSEL = ("stand",) + tuple(EINGABE_SCHLUESSEL.values())
 
 
 class Unlesbar(Exception):
@@ -266,7 +279,7 @@ def glatt_term(r, mut=None):
     return {"kid": _id(_hole(fl, "campaign.id", "kampagne_id")[1]), "term": str(term).lower(), "chf": _chf(fl, f"Suchbegriff «{term}»", mut)}
 
 
-def kauf_aus(wert, zone, mut=None):
+def kauf_aus(wert, zone, cfg, mut=None):
     """Kauf-Aktion → {"lr": Zeit|None, "lc": Text|None}; None = nicht gelesen (keine Abfrage, Aktion nicht gefunden).
     Altformat {last_received, last_conversion} (von Hand übertragen) oder HYPD-Antwort/-Zeile der Abfrage «kauf_aktion»."""
     if wert is None:
@@ -279,7 +292,17 @@ def kauf_aus(wert, zone, mut=None):
             return None
         if mut == "kauf_ohne_hypd":
             return {"lr": None, "lc": None}
-        fl = _flach(zeilen[0], mut=mut)
+        flach = [_flach(r, mut=mut) for r in zeilen]
+        if mut == "kauf_erste_zeile":
+            fl = flach[0]
+        else:
+            # Die Zeile der Aktion «Kauf» (ID aus der Konfig), nicht die erste: eine breitere Abfrage liefert auch fremde, frische Aktionen.
+            soll = _id(cfg.get("kauf_aktion"))
+            passend = [x for x in flach if soll and _id(_hole(x, "conversion_action.id")[1]) == soll]
+            if len(passend) != 1:
+                raise Unlesbar(f"kauf_aktion: Aktion {soll or '?'} («Kauf») steht {len(passend)}× in der Antwort ({len(flach)} Zeilen) — "
+                               "Abfrage «kauf_aktion» aus ads_wache_gaql.json nehmen (mit conversion_action.id)")
+            fl = passend[0]
         gefunden, lr = _hole(fl, "metrics.conversion_last_received_request_date_time")
         if not gefunden:
             raise Unlesbar("kauf_aktion: metrics.conversion_last_received_request_date_time fehlt (Abfrage «kauf_aktion» aus ads_wache_gaql.json nehmen)")
@@ -317,14 +340,26 @@ def abfragen_text(cfg, heute, mut=None):
     return aus
 
 
+def abfragen_zeilen(cfg, heute, mut=None):
+    """Die Zeilen von --abfragen: je Abfrage der Schlüssel, unter dem ihre Antwort in die Eingabedatei gehört."""
+    aus = []
+    for name, q in abfragen_text(cfg, heute, mut):
+        ziel = EINGABE_SCHLUESSEL.get(name)
+        if ziel and mut != "ohne_schluessel":
+            aus.append(f"{name} → Antwort in die Datei unter «{ziel}»: {q}")
+        else:
+            aus.append(f"{name}: {q}")
+    return aus
+
+
 def konfig_befunde(cfg):
     """Was an der Konfig nicht stimmt (leer = gut). Schwellen wie im Bericht (Schmuck §5), IDs, Zeitzone, endlicher Datumsbereich."""
     f = []
     s = cfg.get("schwellen", {})
     if (s.get("kampagne_ohne_kauf_chf"), s.get("produkt_ohne_warenkorb_chf"), s.get("laufzeit_max_tage")) != (30, 8, 14):
         f.append("Schwellen weichen von GOOGLE-ADS-SCHMUCK-1712.md §5 ab")
-    if not {"24637553211", "24648692050"} <= set(cfg.get("kampagnen", {}).values()):
-        f.append("Kampagnen-IDs fehlen in der Konfig")
+    if not re.match(r"^\d+$", str(cfg.get("kauf_aktion", ""))):
+        f.append("«kauf_aktion» (ID der Aktion «Kauf») fehlt in der Konfig")
     if not _TAG_RE.match(str(cfg.get("start", ""))):
         f.append("«start» fehlt oder ist kein Datum JJJJ-MM-TT")
     if cfg.get("zeitzone") != "Europe/Zurich":
@@ -332,10 +367,17 @@ def konfig_befunde(cfg):
     for name, q in cfg.get("abfragen", {}).items():
         if name.endswith("_hinweis") or not isinstance(q, str):
             continue
+        if re.search(r"campaign\.id\s+(IN\b|=)", q):
+            f.append(f"Abfrage «{name}» filtert nach festen Kampagnen-IDs — eine neu angelegte Kampagne wäre unsichtbar (Befund 21.12.2026)")
         if "segments.date" in q and _BEREICH not in q:
             f.append(f"Abfrage «{name}»: segments.date ohne «{_BEREICH}» — HYPD lehnt offene Zeiträume ab (gemessen 21.12.2026)")
-    if "metrics.conversion_last_received_request_date_time" not in str(cfg.get("abfragen", {}).get("kauf_aktion", "")):
+    kq = str(cfg.get("abfragen", {}).get("kauf_aktion", ""))
+    if "metrics.conversion_last_received_request_date_time" not in kq:
         f.append("Abfrage «kauf_aktion» liest den letzten Aufruf nicht (metrics.conversion_last_received_request_date_time)")
+    if "conversion_action.id" not in kq.split(" FROM ")[0]:
+        f.append("Abfrage «kauf_aktion» fragt conversion_action.id nicht ab (die Auswertung sucht die Zeile der Aktion über die ID)")
+    if set(EINGABE_SCHLUESSEL) - set(cfg.get("abfragen", {})):
+        f.append("Abfragen fehlen in der Konfig: " + ", ".join(sorted(set(EINGABE_SCHLUESSEL) - set(cfg.get("abfragen", {})))))
     return f
 
 
@@ -355,19 +397,16 @@ def _bewerte(daten, cfg, mut):
     zone = konto_zone(cfg)
     if not isinstance(daten, dict):
         raise Unlesbar("Eingabe ist kein Objekt {stand, kampagnen, produkte, suchbegriffe, kauf_aktion}")
+    fremd = sorted(str(k) for k in daten if k not in ERLAUBTE_SCHLUESSEL and not str(k).startswith("_"))
+    if fremd and mut != "fremde_schluessel_ok":
+        tipp = "; ".join(f"«{k}» heisst «{EINGABE_SCHLUESSEL[k]}»" for k in fremd if EINGABE_SCHLUESSEL.get(k, k) != k)
+        raise Unlesbar(f"unbekannte Schlüssel in der Eingabe: {', '.join(fremd)} (erlaubt: {', '.join(ERLAUBTE_SCHLUESSEL)}"
+                       + (f"; {tipp}" if tipp else "") + ")")
     kamp_roh = zeilen_aus(daten.get("kampagnen"), "kampagne", mut)
     if not kamp_roh:
         raise Unlesbar("keine Kampagnenzeilen in der Eingabe (Abfrage «kampagne» aus ads_wache_gaql.json leer oder nicht gelaufen)")
     stand = _zeit(daten.get("stand"), streng=True) or datetime.now(timezone.utc)
     kamp = kampagnen_summe([glatt_kampagne(r, mut) for r in kamp_roh], mut)
-    prod_roh = zeilen_aus(daten.get("produkte"), "produkt", mut) or []
-    _nicht_gekappt(prod_roh, cfg, "produkt", mut)
-    prod = [glatt_produkt(r, mut) for r in prod_roh]
-    term_roh = zeilen_aus(daten.get("suchbegriffe"), "suchbegriff", mut) or []
-    _nicht_gekappt(term_roh, cfg, "suchbegriff", mut)
-    terme = [glatt_term(r, mut) for r in term_roh]
-    kauf = kauf_aus(daten.get("kauf_aktion"), zone, mut)
-    warn, draft = [], []
     namen = {k["id"]: k["name"] or k["id"] for k in kamp}
     if mut == "ignoriere_status":
         laufend = {k["id"] for k in kamp}
@@ -375,6 +414,29 @@ def _bewerte(daten, cfg, mut):
         laufend = {k["id"] for k in kamp if k["status"] == "ENABLED"}
     else:
         laufend = {k["id"] for k in kamp if k["status"] not in RUHEND}
+    # Produkte und Suchbegriffe sind Pflicht, sobald eine Kampagne läuft oder Kosten hat: ohne sie liefen Produkt- und Suchbegriffregel
+    # gar nicht und die Zeile hiesse trotzdem ✅ (Befund 21.12.2026). None = Schlüssel fehlt; [] oder eine leere HYPD-Antwort = gelesen, nichts.
+    pflicht = bool(laufend) or any(k["chf"] > 0 for k in kamp)
+    roh = {}
+    for abfrage in ("produkt", "suchbegriff"):
+        schl = EINGABE_SCHLUESSEL[abfrage]
+        z = zeilen_aus(daten.get(schl), abfrage, mut)
+        if z is None:
+            if pflicht and mut != "fehlend_ok":
+                raise Unlesbar(f"«{schl}» fehlt in der Eingabe, während eine Kampagne läuft oder Kosten hat — Abfrage «{abfrage}» ausführen und die "
+                               f"Antwort unter «{schl}» ablegen (auch eine leere Antwort)")
+            z = []
+        _nicht_gekappt(z, cfg, abfrage, mut)
+        roh[abfrage] = z
+    prod = [glatt_produkt(r, mut) for r in roh["produkt"]]
+    terme = [glatt_term(r, mut) for r in roh["suchbegriff"]]
+    # Eine Zeile aus einer Kampagne, die in der Kampagnenantwort fehlt, kann nicht beurteilt werden (läuft sie?) → unklar statt still übergangen.
+    unbekannt = sorted({x["kid"] for x in prod + terme if x["kid"] and x["kid"] not in namen})
+    if unbekannt and mut != "fremde_kampagne_ok":
+        raise Unlesbar(f"Produkt-/Suchbegriffzeilen aus Kampagne {', '.join(unbekannt)}, die in der Antwort «kampagne» fehlt — "
+                       "Abfragen aus --abfragen nehmen (ohne Kampagnen-Filter)")
+    kauf = kauf_aus(daten.get("kauf_aktion"), zone, cfg, mut)
+    warn, draft = [], []
 
     def ge(a, b):
         return a > b if mut == "gt_statt_ge" else a >= b
@@ -513,6 +575,22 @@ ECHT_KAUF = {"googleAdsId": "7198263241", "result": {"columns": ["conversion_act
              "metrics__conversion_last_received_request_date_time", "metrics__conversion_last_conversion_date"], "rows": [
     {"conversion_action__id": 7840141331, "conversion_action__name": "Kauf", "conversion_action__status": "ENABLED",
      "metrics__conversion_last_received_request_date_time": "2026-12-16 20:56:35.018800", "metrics__conversion_last_conversion_date": None}]}, "truncated": False}
+# Echte Antwort der Abfrage «kampagne» OHNE Kampagnen-Filter (HYPD, gelesen 21.12.2026 ~22:50 UTC, Zeitraum 17.–21.12., wörtlich): alle 6 Kampagnen
+# des Kontos, auch ohne Kosten und entfernte. «Uhren-Test 1205» (CHF 13.60) stand mit dem alten Filter auf zwei IDs in keiner Antwort.
+ECHT_KAMPAGNE_ALLE = {"googleAdsId": "7198263241", "result": {"columns": ["campaign__id", "campaign__name", "campaign__status", "campaign__start_date_time", "metrics__cost",
+                      "metrics__clicks", "metrics__impressions", "metrics__conversions", "metrics__conversions_value"], "rows": [
+    {"campaign__id": 24340093418, "campaign__name": "Sales-Shopping-1", "campaign__status": "PAUSED", "campaign__start_date_time": "2026-10-10 20:22:19",
+     "metrics__cost": 0, "metrics__clicks": 0, "metrics__impressions": 0, "metrics__conversions": 0, "metrics__conversions_value": 0},
+    {"campaign__id": 24346397893, "campaign__name": "PMax: Sales-Shopping-1", "campaign__status": "REMOVED", "campaign__start_date_time": "2026-10-10 22:36:05",
+     "metrics__cost": 0, "metrics__clicks": 0, "metrics__impressions": 0, "metrics__conversions": 0, "metrics__conversions_value": 0},
+    {"campaign__id": 24403263741, "campaign__name": "LuxeStyle | Weihnachtspyjamas | CH | 58 CHF", "campaign__status": "PAUSED", "campaign__start_date_time": "2026-10-30 00:00:00",
+     "metrics__cost": 0, "metrics__clicks": 0, "metrics__impressions": 0, "metrics__conversions": 0, "metrics__conversions_value": 0},
+    {"campaign__id": 24606001564, "campaign__name": "Uhren-Test 1205", "campaign__status": "PAUSED", "campaign__start_date_time": "2026-12-05 22:33:24",
+     "metrics__cost": 13.6, "metrics__clicks": 29, "metrics__impressions": 2271, "metrics__conversions": 0, "metrics__conversions_value": 0},
+    {"campaign__id": 24637553211, "campaign__name": "Bessere Produkte 1712", "campaign__status": "PAUSED", "campaign__start_date_time": "2026-12-17 22:15:12",
+     "metrics__cost": 22.85, "metrics__clicks": 59, "metrics__impressions": 5321, "metrics__conversions": 0, "metrics__conversions_value": 0},
+    {"campaign__id": 24648692050, "campaign__name": "Schmuck 1712", "campaign__status": "PAUSED", "campaign__start_date_time": "2026-12-17 22:15:19",
+     "metrics__cost": 1.78, "metrics__clicks": 5, "metrics__impressions": 642, "metrics__conversions": 0, "metrics__conversions_value": 0}]}, "truncated": False}
 ECHT_ABGELEHNT = {"query_rejected": True, "guidance": "Expects filters on the following field to limit a finite date range: 'segments.date'"}   # Abfrage mit «segments.date >= '2026-12-17'»
 
 
@@ -554,7 +632,7 @@ GUT = {"last_received": "2026-12-18T08:00:00Z", "last_conversion": None}
 
 
 def _d(**kw):
-    d = {"stand": JETZT, "kampagnen": [_k()], "kauf_aktion": GUT}
+    d = {"stand": JETZT, "kampagnen": [_k()], "produkte": [], "suchbegriffe": [], "kauf_aktion": GUT}
     d.update(kw)
     return d
 
@@ -605,7 +683,7 @@ def suite(cfg=None, mut=None, zaehler=None):
     pruefe("T2 Aufruf 5 Tage alt → ⚠️", _d(kauf_aktion={"last_received": "2026-12-13T08:00:00Z", "last_conversion": None}), 1, "Tag pruefen")
     pruefe("T3 Aktion nicht gelesen bei laufender Kampagne → ⚠️", _d(kauf_aktion=None), 1, "nicht gelesen")
     # Eingabeform
-    nested = {"stand": JETZT, "kampagnen": [{"campaign": {"id": "24648692050", "name": "N", "status": "ENABLED", "startDate": "2026-12-17"}, "metrics": {"costMicros": "31000000", "clicks": "9", "conversions": 0}}], "kauf_aktion": GUT}
+    nested = {"stand": JETZT, "kampagnen": [{"campaign": {"id": "24648692050", "name": "N", "status": "ENABLED", "startDate": "2026-12-17"}, "metrics": {"costMicros": "31000000", "clicks": "9", "conversions": 0}}], "produkte": [], "suchbegriffe": [], "kauf_aktion": GUT}
     pruefe("E1 verschachtelte GAQL-Zeile (camelCase, Strings) → ⚠️", nested, 1, "24648692050")
     pruefe("E2 leere Eingabe → unklar (2)", {"kampagnen": []}, 2, "unklar")
     pruefe("E3 kein Objekt → unklar (2)", [], 2, "unklar")
@@ -615,7 +693,7 @@ def suite(cfg=None, mut=None, zaehler=None):
     GUT_H = {"last_received": "2026-12-21T08:00:00Z", "last_conversion": None}
 
     def h(**kw):
-        d = {"stand": STAND_H, "kampagnen": copy.deepcopy(ECHT_KAMPAGNE), "kauf_aktion": GUT_H}
+        d = {"stand": STAND_H, "kampagnen": copy.deepcopy(ECHT_KAMPAGNE), "produkte": [], "suchbegriffe": [], "kauf_aktion": GUT_H}
         d.update(kw)
         return d
 
@@ -623,7 +701,7 @@ def suite(cfg=None, mut=None, zaehler=None):
     pruefe("H1b echte Kauf-Aktion: 20:56 Kontozeit Zürich = 19:56 UTC", h(kauf_aktion=copy.deepcopy(ECHT_KAUF)), 0, "Kauf-Aufruf zuletzt 16.12. 19:56 UTC")
     pruefe("H2 echte HYPD-Zeile ENABLED mit CHF 31 → ⚠️ (vorher ✅ CHF 0.00)", h(kampagnen=[_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=31.0)]), 1, "CHF 31.00 ohne Kauf")
     pruefe("H2b dasselbe als ganze HYPD-Hülle → Pause-Entwurf", h(kampagnen=_huelle([_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=31.0)])), 1, "google_ads_draft_status_changes")
-    bp_laeuft = h(kampagnen=_huelle([_echt_kampagne(0, campaign__status="ENABLED")]))       # CHF 22.85 < 30
+    bp_laeuft = h(kampagnen=_huelle([_echt_kampagne(0, campaign__status="ENABLED"), _echt_kampagne(1)]))   # «Bessere Produkte» läuft mit CHF 22.85 < 30, «Schmuck» ruht
     pruefe("H3 echte Produktzeilen (höchstens CHF 6.87 je Produkt) bei laufender Kampagne → ✅", dict(bp_laeuft, produkte=copy.deepcopy(ECHT_PRODUKTE)), 0, "✅")
     drei = copy.deepcopy(ECHT_PRODUKTE)
     drei["result"]["rows"].append(_hypd_produkt("shopify_zz_15443496927617_56052116062593", 1.13))
@@ -668,9 +746,72 @@ def suite(cfg=None, mut=None, zaehler=None):
     neustart["start"] = "2026-12-26"
     lauf_k = _huelle([_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=5.0)])
     pruefe("H13 Laufzeit ab dem letzten Einschalten (Konfig start 26.12.): 08.01. = 13 Tage → kein ⚠️",
-           {"stand": "2027-01-08T10:00:00Z", "kampagnen": lauf_k, "kauf_aktion": {"last_received": "2027-01-08T08:00:00Z"}}, 0, "✅", c=neustart)
+           {"stand": "2027-01-08T10:00:00Z", "kampagnen": lauf_k, "produkte": [], "suchbegriffe": [], "kauf_aktion": {"last_received": "2027-01-08T08:00:00Z"}}, 0, "✅", c=neustart)
     pruefe("H13b … 09.01. = 14 Tage → ⚠️ Laufzeit",
-           {"stand": "2027-01-09T10:00:00Z", "kampagnen": lauf_k, "kauf_aktion": {"last_received": "2027-01-09T08:00:00Z"}}, 1, "Laufzeit", c=neustart)
+           {"stand": "2027-01-09T10:00:00Z", "kampagnen": lauf_k, "produkte": [], "suchbegriffe": [], "kauf_aktion": {"last_received": "2027-01-09T08:00:00Z"}}, 1, "Laufzeit", c=neustart)
+
+    # --- 21.12.2026 spät, zweiter Prüfer-Befund: stille Entwarnung bei unvollständiger Eingabe ---
+    lauf20 = [_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=20.0)]
+
+    def roh(**kw):                                       # Eingabe OHNE vorbelegte «produkte»/«suchbegriffe»
+        d = {"stand": STAND_H, "kampagnen": copy.deepcopy(lauf20), "kauf_aktion": GUT_H}
+        d.update(kw)
+        return d
+
+    neun = [_hypd_produkt("shopify_zz_1_2", 9.0)]
+    pruefe("U1 läuft CHF 20, «produkte» fehlt ganz → unklar (vorher ✅, Produktregel lief nicht)", roh(suchbegriffe=[]), 2, "«produkte» fehlt")
+    pruefe("U1b läuft, noch ohne Kosten (frisch eingeschaltet), «produkte» fehlt → unklar",
+           roh(suchbegriffe=[], kampagnen=[_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=0, metrics__clicks=0)]), 2, "«produkte» fehlt")
+    pruefe("U2 «produkt» statt «produkte» mit 9-Franken-Produkt → unklar, nennt den richtigen Schlüssel (vorher ✅)",
+           roh(suchbegriffe=[], produkt=copy.deepcopy(neun)), 2, "«produkt» heisst «produkte»")
+    pruefe("U2b derselbe Inhalt unter dem richtigen Schlüssel → ⚠️ Produkt", roh(suchbegriffe=[], produkte=copy.deepcopy(neun)), 1, "item_id ausschliessen")
+    pruefe("U3 «suchbegriffe» fehlt bei laufender Kampagne → unklar", roh(produkte=[]), 2, "«suchbegriffe» fehlt")
+    pruefe("U4 leere HYPD-Antworten (rows []) gelten als «gelesen, nichts» → ✅",
+           roh(produkte=_huelle([], ECHT_PRODUKTE), suchbegriffe=_huelle([], ECHT_SUCHBEGRIFFE)), 0, "✅")
+    pruefe("U5 beide pausiert, aber mit Kosten im Zeitraum, «produkte» fehlt → unklar",
+           {"stand": STAND_H, "kampagnen": copy.deepcopy(ECHT_KAMPAGNE), "suchbegriffe": [], "kauf_aktion": GUT_H}, 2, "«produkte» fehlt")
+    pruefe("U6 pausiert ohne Kosten, sonst nichts geliefert → ✅ (nichts zu prüfen)",
+           {"stand": STAND_H, "kampagnen": [_echt_kampagne(0, metrics__cost=0, metrics__clicks=0)]}, 0, "✅")
+    pruefe("U7 unbekannter Schlüssel der obersten Ebene → unklar", h(notiz="x"), 2, "unbekannte Schlüssel in der Eingabe: notiz")
+    pruefe("U7b Schlüssel mit «_» vorn (Notiz) ist erlaubt", h(_notiz="x"), 0, "✅")
+    # Kampagnen ausserhalb der zwei IDs vom 17.12.
+    pruefe("F1 Produkt CHF 9 in einer Kampagne, die in der Kampagnenantwort fehlt → unklar (vorher ✅)",
+           roh(suchbegriffe=[], produkte=[_hypd_produkt("shopify_zz_1_2", 9.0, kid=999)]), 2, "Kampagne 999")
+    pruefe("F1b Suchbegriff aus einer Kampagne, die in der Kampagnenantwort fehlt → unklar",
+           roh(produkte=[], suchbegriffe=[{"campaign__id": 999, "search_term_view__search_term": "apple watch", "metrics__cost": 5.0, "metrics__clicks": 3, "metrics__conversions": 0}]), 2, "Kampagne 999")
+    pruefe("F2 echte Antwort der Abfrage ohne Kampagnen-Filter (6 Kampagnen, alle ruhend): «Uhren-Test 1205» zählt mit → ✅",
+           h(kampagnen=copy.deepcopy(ECHT_KAMPAGNE_ALLE)), 0, "6 Kampagnen (0 laufen), CHF 38.23, 93 Klicks")
+    neue = copy.deepcopy(ECHT_KAMPAGNE_ALLE)
+    neue["result"]["rows"][3].update(campaign__status="ENABLED", metrics__cost=31.0)
+    pruefe("F2b eine Kampagne ausserhalb der zwei IDs vom 17.12. läuft mit CHF 31 → ⚠️ mit Pause-Entwurf",
+           h(kampagnen=neue), 1, "Kampagne 24606001564 «Uhren-Test 1205» → PAUSED")
+    ohne_kid = {k: v for k, v in _hypd_produkt("shopify_zz_1_2", 9.0).items() if k != "campaign__id"}
+    pruefe("F3 Produktzeile ohne Kampagnen-ID, CHF 9 → zählt wie laufend (fail-closed)", roh(suchbegriffe=[], produkte=[ohne_kid]), 1, "item_id ausschliessen")
+    # Kauf-Aktion: die Zeile mit der ID aus der Konfig, nicht die erste
+    fremd_k = {"conversion_action__id": 1, "conversion_action__name": "Seitenaufruf", "conversion_action__status": "ENABLED",
+               "metrics__conversion_last_received_request_date_time": "2026-12-21 17:00:00", "metrics__conversion_last_conversion_date": None}
+    echt_k = copy.deepcopy(ECHT_KAUF["result"]["rows"][0])
+    lauf5 = _huelle([_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=5.0)])
+    pruefe("A1 Kauf-Antwort mit fremder, frischer Aktion zuerst → es gilt Aktion 7840141331 (118 h alt → ⚠️; vorher ✅ «zuletzt 21.12. 16:00»)",
+           h(kampagnen=lauf5, kauf_aktion=_huelle([fremd_k, echt_k], ECHT_KAUF)), 1, "letzter Aufruf vor 118 h")
+    pruefe("A2 Kauf-Antwort nur mit fremder Aktion → unklar", h(kampagnen=lauf5, kauf_aktion=_huelle([fremd_k], ECHT_KAUF)), 2, "steht 0× in der Antwort")
+    ohne_id = {k: v for k, v in echt_k.items() if k != "conversion_action__id"}
+    pruefe("A3 Kauf-Zeile ohne conversion_action__id → unklar", h(kampagnen=lauf5, kauf_aktion=_huelle([ohne_id], ECHT_KAUF)), 2, "steht 0× in der Antwort")
+    # Schutzbedingungen, die der Selbsttest bisher nicht festhielt (11 überlebende Text-Mutanten des Prüfers)
+    pruefe("M1 negative Kosten → unklar", h(kampagnen=[_echt_kampagne(0, metrics__cost=-1)]), 2, "negativ")
+    gekappt_s = copy.deepcopy(cfg)
+    gekappt_s["abfragen"]["suchbegriff"] = re.sub(r"LIMIT \d+", "LIMIT 6", gekappt_s["abfragen"]["suchbegriff"])
+    pruefe("M2 genau LIMIT Suchbegriffzeilen (womöglich gekappt) → unklar", dict(bp_laeuft, suchbegriffe=copy.deepcopy(ECHT_SUCHBEGRIFFE)), 2, "LIMIT 6", c=gekappt_s)
+    ohne_conv_p = {k: v for k, v in _hypd_produkt("shopify_zz_1_2", 9.0).items() if "conversions" not in k}
+    pruefe("M3 Produktzeile ohne Conversion-Spalten → unklar (nicht still «ohne Warenkorb»)", roh(suchbegriffe=[], produkte=[ohne_conv_p]), 2, "weder metrics.conversions")
+    pruefe("M4 zwei Stati derselben Kampagne in einer Antwort → unklar", h(kampagnen=[_echt_kampagne(0, campaign__status="ENABLED"), _echt_kampagne(0)]), 2, "zwei verschiedene Stati")
+    pruefe("M5 Fremdmarke 100 % in einer PAUSIERTEN Kampagne → kein ⚠️",
+           h(suchbegriffe=[{"campaign__id": 24637553211, "search_term_view__search_term": "apple watch", "metrics__cost": 5.0, "metrics__clicks": 3, "metrics__conversions": 0}]), 0, "✅")
+    pruefe("M6 eine Zeile ist kein Objekt → unklar", h(kampagnen=[_echt_kampagne(0), "x"]), 2, "kein Objekt")
+    pruefe("M7 Zeit der Kauf-Aktion unlesbar → unklar (nicht still «nie»)", h(kauf_aktion={"last_received": "gestern", "last_conversion": None}), 2, "keine Zeit")
+    pruefe("M8 «stand» unlesbar → unklar (nicht still jetzt)", h(stand="heute"), 2, "keine Zeit")
+    pruefe("M9 Conversion 0.5 bei CHF 31 → kein ⚠️ «ohne Kauf»",
+           h(kampagnen=[_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=31.0, metrics__conversions=0.5)]), 0, "✅")
 
     # --- Konfig und --abfragen ---
     zahl[0] += 1
@@ -686,17 +827,30 @@ def suite(cfg=None, mut=None, zaehler=None):
     zahl[0] += 1
     if set(abf) != {"kampagne", "produkt", "suchbegriff", "kauf_aktion"}:
         fehler.append(f"--abfragen: erwartet kampagne/produkt/suchbegriff/kauf_aktion, da sind {sorted(abf)}")
+    zahl[0] += 1
+    zeilen_a = abfragen_zeilen(cfg, "2026-12-21", mut)
+    for name, schl in EINGABE_SCHLUESSEL.items():
+        if not any(z.startswith(f"{name} → ") and f"«{schl}»" in z for z in zeilen_a):
+            fehler.append(f"--abfragen: bei «{name}» fehlt der Schlüssel der Eingabedatei «{schl}»")
+    zahl[0] += 1
+    gefiltert = copy.deepcopy(cfg)
+    gefiltert["abfragen"]["produkt"] = gefiltert["abfragen"]["produkt"].replace(" WHERE ", " WHERE campaign.id IN (24637553211, 24648692050) AND ", 1)
+    if not any("festen Kampagnen-IDs" in b for b in konfig_befunde(gefiltert)):
+        fehler.append("Konfig-Prüfung: eine Abfrage mit «campaign.id IN (…)» wird nicht beanstandet")
+    zahl[0] += 1
+    ohne_kauf_id = copy.deepcopy(cfg)
+    ohne_kauf_id.pop("kauf_aktion", None)
+    if not any("kauf_aktion" in b for b in konfig_befunde(ohne_kauf_id)):
+        fehler.append("Konfig-Prüfung: fehlende «kauf_aktion» wird nicht beanstandet")
     if zaehler is not None:
         zaehler.append(zahl[0])
     return fehler
 
 
-def selbsttest():
-    cfg = lade_cfg()
-    zaehler = []
-    f = suite(cfg, zaehler=zaehler)
-    n = zaehler[0] if zaehler else 0
-    # Datei-Weg + Exit-Codes über auswerten_datei
+def datei_proben():
+    """Datei-Weg + Exit-Codes über auswerten_datei. Gibt (Fehlschläge, Zahl der Prüfungen) zurück."""
+    f = []
+    n = 0
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         def datei(name, inhalt):
@@ -725,6 +879,40 @@ def selbsttest():
         z, ex = auswerten_datei(datei("text.json", '{"kampagnen": "kaputt"}'))
         if ex != 2 or not z[0].startswith("ADS: unklar"):
             f.append(f"Datei-Weg kampagnen als Text: {ex} {z[0][:60]} (muss unklar/2 sein, nie Traceback)")
+        n += 1
+        z, ex = auswerten_datei(datei("ohne.json", {"stand": "2026-12-21T18:45:00Z", "kauf_aktion": {"last_received": "2026-12-21T08:00:00Z"},
+                                                    "kampagnen": [_echt_kampagne(0, campaign__status="ENABLED", metrics__cost=20.0)]}))
+        if ex != 2 or "«produkte» fehlt" not in z[0]:
+            f.append(f"Datei-Weg ohne «produkte» bei laufender Kampagne: {ex} {z[0][:80]} (muss unklar/2 sein)")
+        # Ein Absturz im Rechenteil (kein Unlesbar) muss «unklar»/2 ergeben, nie Exit 1 (= ⚠️) und nie ein Traceback.
+        n += 1
+        echt = globals()["bewerte"]
+
+        def _kracht(daten, cfg=None, mut=None):
+            raise RuntimeError("Probe: Absturz im Rechenteil")
+
+        globals()["bewerte"] = _kracht
+        try:
+            z, ex = auswerten_datei(datei("absturz.json", _d()))
+        except Exception as e:
+            z, ex = [f"Traceback {type(e).__name__}"], -1
+        finally:
+            globals()["bewerte"] = echt
+        if ex != 2 or not z[0].startswith("ADS: unklar — Werkzeug-Fehler"):
+            f.append(f"Absturz im Rechenteil: Exit {ex} «{z[0][:60]}» (muss unklar/2 sein)")
+    return f, n
+
+
+def alle_proben():
+    """Selbsttest-Suite + Datei-Proben. Gibt (Fehlschläge, Zahl der Prüfungen) zurück; druckt nichts (auch die Text-Mutanten rufen das)."""
+    zaehler = []
+    f = suite(lade_cfg(), zaehler=zaehler)
+    f2, n2 = datei_proben()
+    return f + f2, (zaehler[0] if zaehler else 0) + n2
+
+
+def selbsttest():
+    f, n = alle_proben()
     if f:
         print("⚠️ ADS-WACHE Selbsttest: " + "; ".join(f))
         return 1
@@ -765,12 +953,65 @@ MUTANTEN = [
     ("Kampagnenabfrage mit offenem Datumsbereich (HYPD lehnt ab)", lambda c: _abfrage_mit(c, "kampagne", "BETWEEN '{START}' AND '{HEUTE}'", ">= '{START}'"), None),
     ("Kauf-Abfrage ohne letzten Aufruf", lambda c: _abfrage_mit(c, "kauf_aktion", "metrics.conversion_last_received_request_date_time, ", ""), None),
     ("Kontozeit UTC statt Europe/Zurich", lambda c: c.update(zeitzone="UTC"), None),
+    # 21.12.2026 spät: unvollständige Eingabe, Kampagnen ausserhalb der alten IDs, Kauf-Aktion nach ID
+    ("fehlende «produkte»/«suchbegriffe» gelten still als leer", lambda c: None, "fehlend_ok"),
+    ("unbekannte Schlüssel der Eingabe werden übergangen", lambda c: None, "fremde_schluessel_ok"),
+    ("Zeilen aus einer Kampagne ausserhalb der Kampagnenantwort werden übergangen", lambda c: None, "fremde_kampagne_ok"),
+    ("Kauf-Aktion: die erste Zeile gilt, ohne Abgleich der Aktions-ID", lambda c: None, "kauf_erste_zeile"),
+    ("--abfragen nennt den Schlüssel der Eingabedatei nicht", lambda c: None, "ohne_schluessel"),
+    ("Produktabfrage wieder mit festen Kampagnen-IDs", lambda c: _abfrage_mit(c, "produkt", " WHERE ", " WHERE campaign.id IN (24637553211, 24648692050) AND "), None),
+    ("Kampagnenabfrage wieder mit festen Kampagnen-IDs", lambda c: _abfrage_mit(c, "kampagne", " WHERE ", " WHERE campaign.id IN (24637553211, 24648692050) AND "), None),
+    ("Kauf-Abfrage ohne conversion_action.id", lambda c: _abfrage_mit(c, "kauf_aktion", "conversion_action.id, ", ""), None),
+    ("«kauf_aktion» fehlt in der Konfig", lambda c: c.pop("kauf_aktion"), None),
 ]
+
+# Text-Mutanten (automation/ads_wache_mutanten.json): der Rechenteil (alles VOR der Zeile «# ---------- Selbsttest ----------») wird im Speicher
+# geändert, zusammen mit dem unveränderten Testteil ausgeführt und muss alle_proben() rot machen. Die Schalter-Mutanten oben treffen nur Stellen,
+# die jemand dafür vorgesehen hat; die Text-Mutanten treffen auch Schutzbedingungen ohne Schalter (Prüfer 21.12.2026: 11 von 27 überlebten).
+# Die Texte liegen in einer eigenen Datei, damit sie nicht ein zweites Mal in diesem Skript stehen.
+MUTANTEN_PFAD = os.path.join(REPO, "automation", "ads_wache_mutanten.json")
+_TEST_MARKE = "# ---------- " + "Selbsttest ----------"
+
+
+def text_mutation():
+    """Gibt (überlebt, veraltet, anzahl) zurück. Führt je Mutant eine geänderte Kopie dieser Datei im Speicher aus (schreibt nichts)."""
+    pfad = os.path.abspath(__file__)
+    with open(pfad, encoding="utf-8") as fh:
+        quelle = fh.read()
+    kopf, marke, rest = quelle.partition(_TEST_MARKE)
+    if not marke:
+        return [], ["Trennzeile «# ---------- Selbsttest ----------» fehlt"], 0
+
+    def rot(text):
+        raum = {"__name__": "ads_wache_mutant", "__file__": pfad}
+        try:
+            exec(compile(text, pfad, "exec"), raum)
+            return bool(raum["alle_proben"]()[0])
+        except Exception:                                   # ein Absturz der Proben ist auch «rot»
+            return True
+
+    if rot(quelle):
+        return [], ["die unveränderte Kopie ist schon rot"], 0
+    try:
+        with open(MUTANTEN_PFAD, encoding="utf-8") as fh:
+            liste = json.load(fh)["mutanten"]
+        liste = [(m["name"], m["alt"], m["neu"]) for m in liste]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return [], [f"automation/ads_wache_mutanten.json nicht lesbar ({type(e).__name__})"], 0
+    if len(liste) < 38:
+        return [], [f"automation/ads_wache_mutanten.json trägt nur {len(liste)} Mutanten (erwartet mindestens 38)"], len(liste)
+    ueberlebt, veraltet = [], []
+    for name, alt, neu in liste:
+        if not alt or kopf.count(alt) != 1:
+            veraltet.append(f"{name} ({kopf.count(alt) if alt else 0}× gefunden)")
+        elif not rot(kopf.replace(alt, neu) + marke + rest):
+            ueberlebt.append(name)
+    return ueberlebt, veraltet, len(liste)
 
 
 def mutation():
     cfg0 = lade_cfg()
-    if suite(cfg0):
+    if alle_proben()[0]:
         print("⚠️ ADS-WACHE Mutation: der unveränderte Selbsttest ist schon rot")
         return 1
     ueberlebt = []
@@ -783,10 +1024,17 @@ def mutation():
             rot = True
         if not rot:
             ueberlebt.append(name)
-    if ueberlebt:
-        print("⚠️ ADS-WACHE Mutation: überlebende Mutanten (Selbsttest zu schwach): " + "; ".join(ueberlebt))
+    t_ueberlebt, veraltet, t_zahl = text_mutation()
+    ueberlebt += [f"Text: {n}" for n in t_ueberlebt]
+    if ueberlebt or veraltet:
+        teile = []
+        if ueberlebt:
+            teile.append("überlebende Mutanten (Selbsttest zu schwach): " + "; ".join(ueberlebt))
+        if veraltet:
+            teile.append("Text-Mutanten veraltet (Text nicht genau einmal im Rechenteil, nachführen): " + "; ".join(veraltet))
+        print("⚠️ ADS-WACHE Mutation: " + " | ".join(teile))
         return 1
-    print(f"ADS-WACHE Mutation OK: {len(MUTANTEN)} von {len(MUTANTEN)} Mutanten vom Selbsttest erkannt")
+    print(f"ADS-WACHE Mutation OK: {len(MUTANTEN)} von {len(MUTANTEN)} Schalter- und {t_zahl} von {t_zahl} Text-Mutanten vom Selbsttest erkannt")
     return 0
 
 
@@ -799,14 +1047,15 @@ def main(argv):
         cfg = lade_cfg()
         heute = argv[2] if len(argv) > 2 else datetime.now(konto_zone(cfg)).strftime("%Y-%m-%d")
         try:
-            liste = abfragen_text(cfg, heute)
+            liste = abfragen_zeilen(cfg, heute)
         except ValueError as e:
             print(f"--abfragen: {e}")
             return 2
         print(f"# HYPD google_ads_run_gaql, googleAdsId {cfg.get('konto', KONTO)}, Zeitraum {cfg['start']} bis {heute} "
               f"(START = Tag des letzten Einschaltens laut ads_wache_gaql.json; nach einem Neustart dort anpassen)")
-        for name, q in liste:
-            print(f"{name}: {q}")
+        print("# Eine Datei: {" + ", ".join(f'"{k}": …' for k in ERLAUBTE_SCHLUESSEL) + "} — genau diese Schlüssel, alle vier Antworten (auch leere).")
+        for zeile in liste:
+            print(zeile)
         return 0
     if len(argv) < 2:
         print(__doc__)

@@ -20,6 +20,7 @@
  */
 import { hashtagSet } from './lib/hashtags.mjs';
 import { publishAt } from './lib/publish_at.mjs';
+import { besteStunde, fensterLaden } from './lib/sperrfenster.mjs';   // 21.12.2026: ohne PUBLISH_AT nie eine Zeit im Sperrfenster des Netzes (YouTube 05:00–09:05)
 import { fbText, mitFolgen } from './lib/fb_text.mjs';   // 07.10.: FB-eigener Text (klickbarer Link + Folge-Zeile)
 import fs from 'node:fs';
 import { trendTrack, trendMerken, videoDauer } from './lib/tt_trend.mjs';   // 18.10.2026: TikTok-Trendton (Commercial Music Library) ueber Metricool
@@ -71,23 +72,18 @@ const FENSTER_H = parseInt(process.env.FENSTER_H || '6', 10);
 async function besteZeit() {
   if ((process.env.PUBLISH_AT || '').trim()) return publishAt(VORLAUF * 60000);   // 18.10.2026: Vorlauf-Slot (automation/social_vorlauf.py) — Bestzeit-Suche entfällt
   const jetzt = Date.now() + VORLAUF * 60000;
+  const wert = {};   // "wochentag-stunde" → Wert (Metricool: dayOfWeek 1=Mo … 7=So)
   try {
     const tag = d => d.toISOString().slice(0, 19);
     const r = await fetch(`${BASE}/v2/scheduler/besttimes/${NETZ}?userId=${USER}&blogId=${BLOG}&start=${tag(new Date(Date.now() - 28 * 86400000))}&end=${tag(new Date())}&timezone=${encodeURIComponent(TZ)}`, { headers: { 'X-Mc-Auth': TOKEN } });
     const j = await r.json();
-    const wert = {};   // "wochentag-stunde" → Wert (Metricool: dayOfWeek 1=Mo … 7=So)
     for (const d of j.data || []) for (const h of d.bestTimesByHour || []) wert[`${d.dayOfWeek}-${h.hourOfDay}`] = h.value;
-    let best = null;
-    for (let k = 0; k <= FENSTER_H; k++) {
-      const t = new Date(jetzt + k * 3600000);
-      const f = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', hour: '2-digit', hour12: false }).formatToParts(t).map(p => [p.type, p.value]));
-      const wd = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[f.weekday], hh = parseInt(f.hour, 10) % 24;
-      const v = wert[`${wd}-${hh}`] ?? -1;
-      if (!best || v > best.v) best = { t: k === 0 ? t : new Date(Math.floor(t.getTime() / 3600000) * 3600000 + 5 * 60000), v, wd, hh };
-    }
-    if (best && best.v > 0) { console.log(`   Bestzeit ${NETZ}: Tag ${best.wd} ${best.hh}:05 (Wert ${best.v}, Fenster ${FENSTER_H} h)`); return best.t < new Date(jetzt) ? new Date(jetzt) : best.t; }
   } catch (e) { console.log('   Bestzeit nicht lesbar → sofort:', String(e.message || e).slice(0, 80)); }
-  return new Date(jetzt);
+  // 21.12.2026 (Prüfer): dieselbe Wahl wie bisher, aber nie im Sperrfenster des Netzes — die Vorlauf-Drossel kann ablaufen, dann plant dieser Weg selbst
+  const b = besteStunde({ jetzt, fensterH: FENSTER_H, wert, fenster: fensterLaden(NETZ), tz: TZ });
+  if (b.quelle === 'bestzeit') console.log(`   Bestzeit ${NETZ}: Tag ${b.wd} ${b.hh}:05 (Wert ${b.v}, Fenster ${FENSTER_H} h)`);
+  else if (b.quelle === 'fensterende') console.log(`   Sperrfenster ${NETZ}: «jetzt» liegt im Fenster → ${b.t.toISOString()} (Fensterende)`);
+  return b.t;
 }
 if (!TOKEN && !DRY) { console.log('Kein METRICOOL_USER_TOKEN (Env oder /tmp/metricool.env) → No-op.'); process.exit(0); }
 

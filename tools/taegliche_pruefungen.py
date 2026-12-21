@@ -319,7 +319,8 @@ PRUEFUNGEN = [
     # 21.12.2026 CJ-RESERVE (Betreiber «cj produkten lager sync?», Regel data/cj_punkte_regel.json, Bericht dropship/CJ-LAGER-RESERVE-2112.md): der gemeinsame
     # CJ-Takt (cj_takt.py/.mjs) lässt Bestellungen immer, Pflichtprüfungen bis zum Boden 500 und Import/Nachträge/Sweeps nur über der Reserve 12'000 ziehen.
     # Selbsttest hermetisch (Wegwerf-Ordner, Attrappen-Sonde, Kopien von cj_takt.py/.mjs an einem anderen Pfad, Gleichlauf Python = Node, kein CJ-Aufruf);
-    # Mutationsprobe: 28 Kopien mit je einer entfernten Schutzbedingung müssen rot werden, die unveränderte Kopie grün (≈ 1 min).
+    # Mutationsprobe: je Schutzbedingung eine Kopie ohne sie (21.12. abends: 58 Mutanten, 4 parallel; eine mutierte Datei, die kein gültiger Code ist, zählt als
+    # Fehler) muss rot werden, die unveränderte Kopie an anderem Pfad grün (gemessen 21.12.: 2 min 13 s bei Last 12–16, 4 min 34 s bis 4 min 55 s bei Last 13–27 auf 4 Kernen).
     ("CJ-RESERVE-TEST", ["python3", "automation/cj_punkte_reserve.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-RESERVE-MUTATION", ["python3", "automation/cj_punkte_reserve.py", "--mutation"], "exit", "--mutation"),
     # 21.12.2026 Verschluckte Tabellen/Absätze (dropship/TABELLEN-SICHTBAR-2112.md, Codex R510): das Live-Theme schneidet Detailblöcke zur Laufzeit aus der Beschreibung
@@ -345,7 +346,9 @@ ZEIT = 300  # Sekunden je Prüfung
 ZEIT_JE = {"WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu mehrere Bilder
            "GOOGLE-TITEL": 900,     # ohne frischen Cache ein Bulk-Export der ~25'000 Google-Produkte (gemessen 21.12.: ~70 s, bei Stau länger)
            "TABELLEN-SICHTBAR": 900,  # Bulk-Export aller aktiven Produkte mit descriptionHtml (Cache 20 h) + Nachbau über ~35'000 Texte mit Detailblock
+           "METRICOOL-ZEITEN-MUTATION": 900,  # 78 Mutanten NACHEINANDER (davon 20 mit dem Vorlauf-Selbsttest): gemessen 21.12. 209 s für 59 bei Last 21 auf 4 Kernen
            "KONNEKTOREN-MUTATION": 600,  # 78 Mutanten, 4 parallel: gemessen 21.12. 153–260 s bei Last 12 auf 4 Kernen
+           "CJ-RESERVE-MUTATION": 900,  # 58 Mutanten, 4 parallel, jede Integrations-Kopie wartet eine 10-s-Vorrang-Runde ab: gemessen 21.12. 133–295 s bei Last 12–27
            "SUCHTEXT-WACHE": 600,   # ≈ 26 Seiten à 250 Produkte + Export-Zählung (gemessen 21.12.: 13 s); Luft für einen leeren Eimer
            "SUCHTEXT-HEILEN-TEST": 600,   # Selbsttest + 52 Mutanten nacheinander (gemessen 21.12.: 52 s bei Last 4–5, 195 s bei Last 13 auf 4 Kernen)
            "POD-KAUFLEISTE": 600}   # 5 Seiten im 10-s-Takt ≈ 1 min; das Werkzeug hat ein eigenes Zeitbudget von 420 s und eine Wache bei 540 s, diese Grenze kommt danach
@@ -640,7 +643,10 @@ class _Ausgabe:
 
     def __init__(self, log=None):
         self.log, self.zeilen = log, []
+        waise = waise_lesen(log + ".neu") if log else []
         self.datei = open(log + ".neu", "w", encoding="utf-8") if log else None
+        for z in waise:      # 21.12.2026 spät: Zeilen einer Scheibe, die ohne Schlusszeile starb (KILL, Container-Neustart) — sonst sähe der Aufseher ihre ⚠️ nie
+            self(z)
 
     def __call__(self, text):
         self.zeilen.append(text)
@@ -653,7 +659,56 @@ class _Ausgabe:
     def fertig(self):
         if self.datei:
             self.datei.close()
+            kopf = warn_kopf(self.zeilen)
+            if kopf:          # mehr ⚠️ als der Aufseher zeigt: EINE Sammelzeile nach vorn (sonst gingen die hinteren still verloren)
+                try:
+                    with open(self.log + ".kopf", "w", encoding="utf-8") as f:
+                        f.write("\n".join([kopf] + self.zeilen) + "\n")
+                    os.replace(self.log + ".kopf", self.log + ".neu")
+                except OSError:
+                    pass      # dann bleibt die Scheibe ohne Sammelzeile — besser als kein Log
             os.replace(self.log + ".neu", self.log)
+
+
+AUFSEHER_ZEIGT = 5   # der Block des Aufsehers druckt je Scheibe «grep "^⚠️" | head -5» (der Selbsttest prüft, dass die Zahl im Block dieselbe ist)
+
+
+def warn_kopf(zeilen):
+    """Rein: None, solange die Scheibe höchstens AUFSEHER_ZEIGT ⚠️-Zeilen trägt; sonst EINE ⚠️-Zeile für den Anfang des Logs, die ALLE Namen nennt — der Aufseher
+    zeigt nur die ersten AUFSEHER_ZEIGT ⚠️-Zeilen, und was dahinter stand, sah bis zum nächsten Lauf des Eintrags (ABSTAND_H) niemand (21.12.: 8 ⚠️ in einer Scheibe)."""
+    w = [z for z in zeilen if z.startswith(WARN)]
+    if len(w) <= AUFSEHER_ZEIGT:
+        return None
+    namen = [z[len(WARN):].strip().split(":")[0].strip()[:40] for z in w]
+    return (f"{WARN} TÄGLICHE PRÜFUNGEN: {len(w)} ⚠️-Zeilen in dieser Scheibe, der Aufseher zeigt {AUFSEHER_ZEIGT} (diese mitgezählt) — alle: "
+            + _namen(namen, n=40) + " → python3 tools/taegliche_pruefungen.py --stand")
+
+
+WAISE_MAX = 400   # so viele Zeilen einer gestorbenen Scheibe werden höchstens übernommen (mehrere Neustarts in Folge schaukeln das Log nicht auf)
+
+
+def waise_lesen(pfad):
+    """Zeilen einer Scheibe, die ohne Schlusszeile starb: SIGKILL oder Container-Neustart (hier etwa stündlich) lassen «<log>.neu» liegen; ihre Prüfungen stehen
+    im Zustand als gelaufen und kämen erst in ABSTAND_H wieder — ihre ⚠️-Zeilen hätte der Aufseher nie gesehen (gemessen 21.12.: Scheibe 19:29–19:32 UTC,
+    27 Zeilen, 8 davon ⚠️, Log nie ersetzt). Aufgerufen NUR unter der Sperre der Scheibe (eine laufende Scheibe ist also nie die Quelle). Rückgabe: die vollständigen
+    Ergebniszeilen (ohne Schlusszeile, ohne Doppelte, höchstens WAISE_MAX) und danach EINE ℹ️-Zeile mit Zahl und Alter — oder [] (keine Datei, leer, unlesbar)."""
+    try:
+        with open(pfad, encoding="utf-8", errors="replace") as f:
+            roh = f.read()
+        alter = time.time() - os.path.getmtime(pfad)
+    except OSError:
+        return []
+    zeilen, gesehen = [], set()
+    for z in roh.split("\n")[:-1]:     # das letzte Stück ist leer oder eine halb geschriebene Zeile (Abbruch mitten im Schreiben) — nie übernehmen
+        if not z.strip() or z in gesehen or z.startswith(("TÄGLICHE PRÜFUNGEN:", "ℹ️ TÄGLICHE PRÜFUNGEN: vorige Scheibe")):
+            continue
+        gesehen.add(z)
+        zeilen.append(z)
+    zeilen = zeilen[-WAISE_MAX:]
+    if not zeilen:
+        return []
+    warn = sum(1 for z in zeilen if z.startswith(WARN))
+    return zeilen + [f"ℹ️ TÄGLICHE PRÜFUNGEN: vorige Scheibe endete ohne Schlusszeile (KILL oder Neustart vor {alter / 3600:.1f} h) — {len(zeilen)} Zeilen übernommen, davon {warn} ⚠️"]
 
 
 def _env_zahl(name, ersatz):
@@ -1139,6 +1194,43 @@ def selbsttest_scheiben(gleich):
                 halter.close()
             gleich("Sperre: zweite Scheibe startet nichts, Exit 0, Log unverändert, Schlusszeile «übersprungen» auf stdout",
                    (rc, proto, lies(log7), puffer.getvalue().startswith("TÄGLICHE PRÜFUNGEN: übersprungen")), (0, [], "ALT\n", True))
+            # ---- Waise: eine gestorbene Scheibe (KILL/Neustart) liess «.neu» liegen — die nächste Scheibe übernimmt ihre Zeilen, die ⚠️ erreichen den Aufseher
+            log9, sp9 = os.path.join(td, "l9.log"), os.path.join(td, "stand9.json")
+            open(log9, "w", encoding="utf-8").write("ALTES LOG\n")
+            open(log9 + ".neu", "w", encoding="utf-8").write("✅ V1: ok\n" + WARN + " V2: kaputt\n" + WARN + " V2: kaputt\nTÄGLICHE PRÜFUNGEN: alt\n✅ V3: halb geschr")
+            uhr.t = T + 49 * h
+            rc9 = scheibe(budget=100, reserve=10, log=log9, stand_pfad=sp9, eintraege=[e("N1", "--pruefen")], starter=starter(uhr, {}), uhr=uhr, signale=False)
+            z9 = (lies(log9) or "").splitlines()
+            gleich("Waise: Zeilen der gestorbenen Scheibe stehen vorn (ohne Doppelte, ohne alte Schlusszeile, ohne halbe Zeile), dann ℹ️, dann die neue Scheibe",
+                   (z9[:2], z9[2].startswith("ℹ️ TÄGLICHE PRÜFUNGEN: vorige Scheibe endete ohne Schlusszeile") and z9[2].endswith("2 Zeilen übernommen, davon 1 ⚠️"),
+                    z9[3], z9[-1].startswith("TÄGLICHE PRÜFUNGEN: 1 von 1 in Ordnung"), len(z9), os.path.exists(log9 + ".neu"), rc9),
+                   (["✅ V1: ok", WARN + " V2: kaputt"], True, "✅ N1: ok", True, 5, False, 0))
+            gleich("Waise: die übernommene ⚠️-Zeile beginnt mit den Bytes, die der Aufseher sucht (grep ^⚠️)", [z for z in z9 if z.startswith(WARN)], [WARN + " V2: kaputt"])
+            uhr.t = T + 70 * h
+            scheibe(budget=100, reserve=10, log=log9, stand_pfad=sp9, eintraege=[e("N1", "--pruefen")], starter=starter(uhr, {}), uhr=uhr, signale=False)
+            gleich("Waise: eine FERTIGE Scheibe hinterlässt nichts — die nächste übernimmt keine Zeile", [z.split(":")[0] for z in (lies(log9) or "").splitlines()], ["✅ N1", "TÄGLICHE PRÜFUNGEN"])
+            gleich("waise_lesen: keine Datei, leere Datei, nur Schlusszeile → nichts", [waise_lesen(os.path.join(td, "gibtsnicht")),
+                   waise_lesen(sp9 + ".lock"), (open(log9 + ".w", "w", encoding="utf-8").write("TÄGLICHE PRÜFUNGEN: x\n"), waise_lesen(log9 + ".w"))[1]], [[], [], []])
+            open(log9 + ".w", "w", encoding="utf-8").write("".join(f"✅ Z{i}: ok\n" for i in range(WAISE_MAX + 7)))
+            gleich("waise_lesen: höchstens WAISE_MAX Zeilen (die jüngsten) + die ℹ️-Zeile", (len(waise_lesen(log9 + ".w")), waise_lesen(log9 + ".w")[0]), (WAISE_MAX + 1, "✅ Z7: ok"))
+            # ---- mehr ⚠️ als der Aufseher zeigt: Sammelzeile vorn, die alle Namen nennt; bei genau AUFSEHER_ZEIGT keine
+            for anzahl, soll_kopf in ((AUFSEHER_ZEIGT + 2, True), (AUFSEHER_ZEIGT, False)):
+                logk, regk = os.path.join(td, f"k{anzahl}.log"), [e(f"K{i}", "--pruefen") for i in range(anzahl)]
+                uhr.t = T + 80 * h
+                scheibe(budget=1000, reserve=10, log=logk, stand_pfad=os.path.join(td, f"standk{anzahl}.json"), eintraege=regk,
+                        starter=starter(uhr, {}, antworten={f"K{i}": (1, "kaputt\n") for i in range(anzahl)}), uhr=uhr, signale=False)
+                zk = (lies(logk) or "").splitlines()
+                gleich(f"Sammelzeile bei {anzahl} ⚠️-Zeilen: {'vorn, nennt alle Namen' if soll_kopf else 'keine'}; Schlusszeile bleibt die letzte, kein .kopf/.neu bleibt liegen",
+                       (zk[0].startswith(WARN + f" TÄGLICHE PRÜFUNGEN: {anzahl} ⚠️-Zeilen in dieser Scheibe") and all(f"K{i}" in zk[0] for i in range(anzahl)),
+                        len(zk), zk[-1].startswith("TÄGLICHE PRÜFUNGEN: 0 von"), os.path.exists(logk + ".kopf"), os.path.exists(logk + ".neu")),
+                       (soll_kopf, anzahl + 1 + int(soll_kopf), True, False, False))
+            try:
+                with open(os.path.join(REPO, "automation", "fixer_keepalive.sh"), encoding="utf-8") as f:
+                    blk = aufseher_block(f.read()) or ""
+            except OSError:
+                blk = ""
+            gleich("Sammelzeile: AUFSEHER_ZEIGT ist die Zahl im Block des Aufsehers (grep \"^⚠️\" \"$TP\" | head -N)",
+                   re.findall(r'grep "\^' + WARN + r'" "\$TP" \| head -(\d+)', blk), [str(AUFSEHER_ZEIGT)])
             # ---- ohne Log: alles auf stdout, keine Datei
             puffer = io.StringIO()
             uhr.t = T + 50 * h
@@ -1493,6 +1585,29 @@ def selbsttest():
     gleich("wache SUCHTEXT-WACHE: Exit 0 mit ok-Zeile → ✅ ohne doppelten Namen", bewerte("SUCHTEXT-WACHE", "wache", 0, "SUCHTEXT-WACHE: ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0\n"),
            (True, "ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0"))
     gleich("wache SUCHTEXT-WACHE: unklar (Exit 3) → ⚠️", bewerte("SUCHTEXT-WACHE", "wache", 3, f"{WARN} SUCHTEXT-WACHE: unklar (Netzfehler)\n"), (False, "unklar (Netzfehler)"))
+    # CJ-RESERVE (21.12.2026, Prüfer-Nachtrag): Selbsttest + Mutationsprobe je genau einmal, Art «exit», Lesemodus im Befehl; kein Eintrag startet das Werkzeug ohne
+    # Modus (Exit 2) oder mit --sonde (ein CJ-Aufruf aus dem Tageslauf) bzw. --scharf-pruefen; Zeitgrenze für die Mutationsprobe; vor der Browser-Messung; Scheiben-Klasse
+    namen_cj = [p[0] for p in PRUEFUNGEN]
+    gleich("CJ-RESERVE-TEST steht genau einmal in PRUEFUNGEN, Art «exit», Befehl mit --selbsttest", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "CJ-RESERVE-TEST"],
+           [("exit", ["python3", "automation/cj_punkte_reserve.py", "--selbsttest"])])
+    gleich("CJ-RESERVE-MUTATION steht genau einmal in PRUEFUNGEN, Art «exit», Befehl mit --mutation", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "CJ-RESERVE-MUTATION"],
+           [("exit", ["python3", "automation/cj_punkte_reserve.py", "--mutation"])])
+    gleich("CJ-RESERVE: kein Eintrag startet das Werkzeug ohne --selbsttest/--mutation (ohne Modus Exit 2, --sonde wäre ein CJ-Aufruf)",
+           [p[0] for p in PRUEFUNGEN if "cj_punkte_reserve.py" in " ".join(p[1]) and not ({"--selbsttest", "--mutation"} & set(p[1]))], [])
+    gleich("CJ-RESERVE: kein Eintrag ruft --sonde oder --scharf-pruefen",
+           [p[0] for p in PRUEFUNGEN if "cj_punkte_reserve.py" in " ".join(p[1]) and ({"--sonde", "--scharf-pruefen"} & set(p[1]))], [])
+    gleich("METRICOOL-ZEITEN-MUTATION: Zeitgrenze mindestens 900 s (78 Mutanten nacheinander, gemessen 209 s für 59 unter Last)", ZEIT_JE.get("METRICOOL-ZEITEN-MUTATION", ZEIT) >= 900, True)
+    gleich("CJ-RESERVE-MUTATION: Zeitgrenze mindestens 900 s (58 Mutanten, gemessen bis 295 s unter Last)", ZEIT_JE.get("CJ-RESERVE-MUTATION", ZEIT) >= 900, True)
+    gleich("CJ-RESERVE: beide stehen VOR der Browser-Messung POD-KAUFLEISTE (die bleibt zuletzt)",
+           [n for n in ("CJ-RESERVE-TEST", "CJ-RESERVE-MUTATION") if n not in namen_cj or "POD-KAUFLEISTE" not in namen_cj or namen_cj.index(n) > namen_cj.index("POD-KAUFLEISTE")], [])
+    gleich("CJ-RESERVE: Scheiben-Klasse «test» für den Selbsttest, «mutation» für die Mutationsprobe",
+           [(p[0], klasse(p[0], p[1])) for p in PRUEFUNGEN if p[0] in ("CJ-RESERVE-TEST", "CJ-RESERVE-MUTATION")], [("CJ-RESERVE-TEST", "test"), ("CJ-RESERVE-MUTATION", "mutation")])
+    gleich("CJ-RESERVE: SCHARF/HEIL-Schalter des Aufsehers erreichen Test und Mutationsprobe nicht",
+           [n for n in ("CJ-RESERVE-TEST", "CJ-RESERVE-MUTATION") if {"SCHARF", "HEIL_X"} & set(umgebung(n, {"SCHARF": "1", "HEIL_X": "1", "PATH": "/bin"}))], [])
+    gleich("exit CJ-RESERVE-TEST: Exit 1 (Selbsttest rot) → ⚠️ mit der Schlusszeile", bewerte("CJ-RESERVE-TEST", "exit", 1, "  FEHL x\nSELBSTTEST cj_punkte_reserve (alles): ROT (1 Fehler)\n"),
+           (False, "SELBSTTEST cj_punkte_reserve (alles): ROT (1 Fehler)"))
+    gleich("exit CJ-RESERVE-MUTATION: Exit 0 → ✅ mit der Schlusszeile", bewerte("CJ-RESERVE-MUTATION", "exit", 0, "MUTATION cj_punkte_reserve: 58/58 Mutanten rot, Gegenprobe grün — GRÜN\n"),
+           (True, "MUTATION cj_punkte_reserve: 58/58 Mutanten rot, Gegenprobe grün — GRÜN"))
     # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation()
     import ast
     q = open(os.path.abspath(__file__), encoding="utf-8").read()
@@ -1560,6 +1675,13 @@ MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss g
      '"automation/seo_beschreibung_heilen.mjs", "--pruefen"], "exit", "--pruefen"),'),
     ("SUCHTEXT-HEILEN-TEST bekommt nur die Standard-Zeitgrenze", '"SUCHTEXT-HEILEN-TEST": 600,', '"SUCHTEXT-HEILEN-TEST": 300,'),
     ("ACTIONS-ZEITPLAN hat die Art «exit» (bekannte rote lärmen)", '"automation/actions_zeitplan_wache.py", "--wache"], "bekannt", "--wache"),', '"automation/actions_zeitplan_wache.py", "--wache"], "exit", "--wache"),'),
+    ("CJ-RESERVE-TEST startet das Werkzeug ohne Lesemodus (Exit 2 an jedem Tag)", '"automation/cj_punkte_reserve.py", "--selbsttest"], "exit", "--selbsttest"),',
+     '"automation/cj_punkte_reserve.py"], "exit", "cj_punkte_reserve.py"),'),
+    ("CJ-RESERVE-TEST hat die Art «zeile» (verlangt eine «NAME: ok»-Zeile, die der Selbsttest nicht druckt)", '"automation/cj_punkte_reserve.py", "--selbsttest"], "exit", "--selbsttest"),',
+     '"automation/cj_punkte_reserve.py", "--selbsttest"], "zeile", "--selbsttest"),'),
+    ("CJ-RESERVE-MUTATION ruft die Sonde statt der Mutationsprobe (CJ-Aufruf aus dem Tageslauf)", '"automation/cj_punkte_reserve.py", "--mutation"], "exit", "--mutation"),',
+     '"automation/cj_punkte_reserve.py", "--sonde"], "exit", "--sonde"),'),
+    ("CJ-RESERVE-MUTATION bekommt nur die Standard-Zeitgrenze", '"CJ-RESERVE-MUTATION": 900,', '"CJ-RESERVE-MUTATION": 300,'),
     ("WARN verliert den Variationsselektor", 'WARN = "\\u26a0\\ufe0f"', 'WARN = "\\u26a0"'),
     # ---- 21.12.2026 TAGESLAUF IN SCHEIBEN: jede Schutzbedingung der Scheibe, des Startwegs und des Prüfers für den Aufseher-Block einzeln
     ("Startweg: keine eigene Prozessgruppe (killpg trifft nichts, Enkel überleben)", "env=umgebung(name, dict(os.environ)), start_new_session=True)", "env=umgebung(name, dict(os.environ)))", "_start"),
@@ -1584,6 +1706,13 @@ MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss g
     ("ueberfaellig_melden: ein neuer Name wartet bis zu 20 h", "    return bool(neu) or zeit is None or jetzt - zeit >= ABSTAND_H * 3600\n", "    return zeit is None or jetzt - zeit >= ABSTAND_H * 3600\n", "ueberfaellig_melden"),
     ("lade_stand: kaputter Zustand nicht beiseitegelegt (still überschrieben)", '                os.replace(pfad, pfad + ".kaputt")', "                pass", "lade_stand"),
     ("Ausgabe: das Log wird nie ersetzt (die fertige Scheibe bleibt in «.neu»)", '            os.replace(self.log + ".neu", self.log)', "            pass"),
+    ("Waise: Zeilen einer gestorbenen Scheibe werden nicht übernommen (ihre ⚠️ sieht niemand)", '        waise = waise_lesen(log + ".neu") if log else []', "        waise = []"),
+    ("Waise: die alte Schlusszeile wird mit übernommen", 'z.startswith(("TÄGLICHE PRÜFUNGEN:", "ℹ️ TÄGLICHE PRÜFUNGEN: vorige Scheibe"))', "False", "waise_lesen"),
+    ("Waise: die halb geschriebene letzte Zeile wird übernommen", '    for z in roh.split("\\n")[:-1]:', '    for z in roh.split("\\n"):', "waise_lesen"),
+    ("Waise: kein Deckel für übernommene Zeilen", "    zeilen = zeilen[-WAISE_MAX:]\n", "", "waise_lesen"),
+    ("Sammelzeile: nie (ab der 6. ⚠️-Zeile sieht der Aufseher nichts mehr)", "    if len(w) <= AUFSEHER_ZEIGT:\n        return None\n", "    return None\n", "warn_kopf"),
+    ("Sammelzeile: Schwelle zu hoch (zeigt der Aufseher 5, fehlt sie bei 6 und 7)", "    if len(w) <= AUFSEHER_ZEIGT:", "    if len(w) <= AUFSEHER_ZEIGT + 2:", "warn_kopf"),
+    ("Sammelzeile: wird gebaut, aber nie ins Log geschrieben", '                    os.replace(self.log + ".kopf", self.log + ".neu")', "                    os.remove(self.log + \".kopf\")"),
     ("Sperre fehlt (zwei Scheiben gleichzeitig)", "        fcntl.flock(sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)", "        pass", "scheibe"),
     ("Scheibe: Budget-Ende ignoriert", "            if vergangen >= budget:\n                break\n", "", "_scheibe_lauf"),
     ("Scheibe: Erwartung ignoriert (startet, auch wenn es nicht mehr passt)", "vergangen + erwartet(name, st[name]) > budget", "False", "_scheibe_lauf"),

@@ -1,0 +1,195 @@
+{
+ "_doc": "Text-Mutanten der Google-Ads-Wache (21.12.2026). Jeder Eintrag ersetzt im RECHENTEIL von automation/ads_wache_auswerten.py (alles vor der Zeile «# ---------- Selbsttest ----------») den Text «alt» durch «neu»; die geänderte Kopie läuft nur im Speicher und MUSS Selbsttest + Datei-Proben rot machen (`python3 automation/ads_wache_auswerten.py --mutation`). Steht «alt» nicht genau einmal im Rechenteil, ist der Mutant veraltet und die Probe rot, bis er nachgeführt ist. Eigene Datei, damit die Texte nicht ein zweites Mal im Skript stehen. Neue Schutzbedingung im Rechenteil = neuer Eintrag hier + ein Testfall.",
+ "mutanten": [
+  {
+   "name": "Doppelunterstrich nicht übersetzt",
+   "alt": "            k = k.replace(\"__\", \".\")",
+   "neu": "            pass"
+  },
+  {
+   "name": "Produkt je Artikel-ID statt Produkt-ID",
+   "alt": "p[\"item\"] if mut == \"je_item\" else p[\"pid\"]",
+   "neu": "p[\"item\"] if mut == \"je_item\" else p[\"item\"]"
+  },
+  {
+   "name": "Produktzeile ohne Kampagnen-ID wird ignoriert",
+   "alt": "aktiv = sorted(kid for kid in g[\"kids\"] if kid in laufend or not kid)",
+   "neu": "aktiv = sorted(kid for kid in g[\"kids\"] if kid in laufend)"
+  },
+  {
+   "name": "UNKNOWN gilt als ruhend",
+   "alt": "RUHEND = (\"PAUSED\", \"REMOVED\")",
+   "neu": "RUHEND = (\"PAUSED\", \"REMOVED\", \"UNKNOWN\")"
+  },
+  {
+   "name": "Laufzeit: min statt max",
+   "alt": "st = cfg_start if st is None else max(st, cfg_start)",
+   "neu": "st = cfg_start if st is None else min(st, cfg_start)"
+  },
+  {
+   "name": "abgelehnte Abfrage → leere Liste",
+   "alt": "            raise Unlesbar(f\"HYPD hat die Abfrage «{name}» abgelehnt",
+   "neu": "            return []\n            raise Unlesbar(f\"HYPD hat die Abfrage «{name}» abgelehnt"
+  },
+  {
+   "name": "abgeschnittene Antwort wird hingenommen",
+   "alt": "if wert.get(\"truncated\") and mut != \"truncated_ok\":",
+   "neu": "if False:"
+  },
+  {
+   "name": "negative Zahl erlaubt",
+   "alt": "or x < 0:",
+   "neu": "or False:"
+  },
+  {
+   "name": "leere Kampagnenliste wird hingenommen",
+   "alt": "    if not kamp_roh:\n        raise Unlesbar(\"keine Kampagnenzeilen",
+   "neu": "    if kamp_roh is None:\n        raise Unlesbar(\"keine Kampagnenzeilen"
+  },
+  {
+   "name": "Absturz → Exit 1 statt 2",
+   "alt": "{str(e)[:160]}\"], 2",
+   "neu": "{str(e)[:160]}\"], 1"
+  },
+  {
+   "name": "all_conversions zählt nicht",
+   "alt": "_zahl(a, f\"{wo}: all_conversions\") if a_da else 0.0)",
+   "neu": "0.0)"
+  },
+  {
+   "name": "Produkt-Conversions werden nicht summiert",
+   "alt": "        g[\"conv\"] += p[\"conv\"]\n",
+   "neu": ""
+  },
+  {
+   "name": "Produkte: Kappung ungeprüft",
+   "alt": "        _nicht_gekappt(z, cfg, abfrage, mut)",
+   "neu": "        if abfrage != \"produkt\":\n            _nicht_gekappt(z, cfg, abfrage, mut)"
+  },
+  {
+   "name": "Suchbegriffe: Kappung ungeprüft",
+   "alt": "        _nicht_gekappt(z, cfg, abfrage, mut)",
+   "neu": "        if abfrage != \"suchbegriff\":\n            _nicht_gekappt(z, cfg, abfrage, mut)"
+  },
+  {
+   "name": "Produkt ohne Conversion-Spalten wird hingenommen",
+   "alt": "    if not c_da and not a_da:\n        raise Unlesbar(f\"{wo}: weder",
+   "neu": "    if False:\n        raise Unlesbar(f\"{wo}: weder"
+  },
+  {
+   "name": "zwei Stati derselben Kampagne werden hingenommen",
+   "alt": "        if a[\"status\"] != k[\"status\"]:",
+   "neu": "        if False:"
+  },
+  {
+   "name": "Status fehlt → PAUSED",
+   "alt": "if st not in (None, \"\") else \"ENABLED\"",
+   "neu": "if st not in (None, \"\") else \"PAUSED\""
+  },
+  {
+   "name": "Suchbegriffe pausierter Kampagnen warnen",
+   "alt": "        if (kid in laufend or not kid) and ge(anteil",
+   "neu": "        if ge(anteil"
+  },
+  {
+   "name": "Kauf: nie ein Aufruf → kein ⚠️",
+   "alt": "        if laufend and lr is None:",
+   "neu": "        if False and lr is None:"
+  },
+  {
+   "name": "Kauf nicht gelesen → kein ⚠️",
+   "alt": "        if laufend:\n            warn.append(\"Aktion «Kauf» nicht gelesen",
+   "neu": "        if False:\n            warn.append(\"Aktion «Kauf» nicht gelesen"
+  },
+  {
+   "name": "Obergrenze 10'000 → 1e12",
+   "alt": "OBERGRENZE_CHF = 10000.0",
+   "neu": "OBERGRENZE_CHF = 1e12"
+  },
+  {
+   "name": "cost_micros wird nicht geteilt",
+   "alt": "((\"metrics.cost_micros\", 1e6),",
+   "neu": "((\"metrics.cost_micros\", 1.0),"
+  },
+  {
+   "name": "Kampagnenkosten: nur die erste Tageszeile",
+   "alt": "        for f in (\"chf\", \"klicks\", \"conv\"):\n            a[f] += k[f]",
+   "neu": "        for f in (\"klicks\", \"conv\"):\n            a[f] += k[f]"
+  },
+  {
+   "name": "Zeile kein Objekt wird hingenommen",
+   "alt": "        if not isinstance(r, dict):\n            raise Unlesbar(f\"«{name}» Zeile {nr} ist kein Objekt\")",
+   "neu": "        pass"
+  },
+  {
+   "name": "Kauf-Zeit unlesbar → still None",
+   "alt": "return {\"lr\": _zeit(lr, zone, mut, streng=True), \"lc\": lc}",
+   "neu": "return {\"lr\": _zeit(lr, zone, mut), \"lc\": lc}"
+  },
+  {
+   "name": "stand unlesbar → jetzt",
+   "alt": "stand = _zeit(daten.get(\"stand\"), streng=True) or",
+   "neu": "stand = _zeit(daten.get(\"stand\")) or"
+  },
+  {
+   "name": "Entwurf nennt die Varianten nicht",
+   "alt": "item_id {', '.join(sorted(g['items']))}",
+   "neu": "item_id …"
+  },
+  {
+   "name": "halbe Conversion zählt nicht als Kauf",
+   "alt": "ge(round(k[\"chf\"], 2), s[\"kampagne_ohne_kauf_chf\"]) and conv <= 0",
+   "neu": "ge(round(k[\"chf\"], 2), s[\"kampagne_ohne_kauf_chf\"]) and conv <= 0.9"
+  },
+  {
+   "name": "«produkte»/«suchbegriffe» sind nie Pflicht",
+   "alt": "    pflicht = bool(laufend) or any(k[\"chf\"] > 0 for k in kamp)",
+   "neu": "    pflicht = False"
+  },
+  {
+   "name": "Pflicht nur bei laufender Kampagne (Kosten zählen nicht)",
+   "alt": "    pflicht = bool(laufend) or any(k[\"chf\"] > 0 for k in kamp)",
+   "neu": "    pflicht = bool(laufend)"
+  },
+  {
+   "name": "Pflicht nur bei Kosten (laufende Kampagne ohne Kosten zählt nicht)",
+   "alt": "    pflicht = bool(laufend) or any(k[\"chf\"] > 0 for k in kamp)",
+   "neu": "    pflicht = any(k[\"chf\"] > 0 for k in kamp)"
+  },
+  {
+   "name": "unbekannte Schlüssel werden übergangen",
+   "alt": "    if fremd and mut != \"fremde_schluessel_ok\":",
+   "neu": "    if False:"
+  },
+  {
+   "name": "Schlüssel mit «_» vorn gelten als unbekannt",
+   "alt": " and not str(k).startswith(\"_\"))",
+   "neu": ")"
+  },
+  {
+   "name": "Zeilen aus fremder Kampagne werden übergangen",
+   "alt": "    if unbekannt and mut != \"fremde_kampagne_ok\":",
+   "neu": "    if False:"
+  },
+  {
+   "name": "Kauf-Aktion: erste Zeile statt Aktions-ID",
+   "alt": "            passend = [x for x in flach if soll and _id(_hole(x, \"conversion_action.id\")[1]) == soll]",
+   "neu": "            passend = flach[:1]"
+  },
+  {
+   "name": "Konfig-Prüfung lässt feste Kampagnen-IDs durch",
+   "alt": "        if re.search(r\"campaign\\.id\\s+(IN\\b|=)\", q):",
+   "neu": "        if False:"
+  },
+  {
+   "name": "Konfig-Prüfung verlangt «kauf_aktion» nicht",
+   "alt": "    if not re.match(r\"^\\d+$\", str(cfg.get(\"kauf_aktion\", \"\"))):",
+   "neu": "    if False:"
+  },
+  {
+   "name": "--abfragen ohne Schlüssel der Eingabedatei",
+   "alt": "        if ziel and mut != \"ohne_schluessel\":",
+   "neu": "        if False:"
+  }
+ ]
+}
