@@ -9,43 +9,124 @@ window.Zeitlupe=(()=>{
   let active=null,frame=0,version=0,playing=false,speaking=false,symbol='',limit=400,lastView;
   const label=$('treffer'),folge=$('tapFolge'),schritte=[...folge.querySelectorAll('b')];
   const tapsymbol=k=>k==='g'||k==='T'||k==='N';
-  let vergleich=false,ursprung,zeigePhase;
+  let vergleich=false,ursprung,vergleichGriff,zeigePhase;
   const hints={
     K:'Den weichen Handballen neben dem Steg kurz aufsetzen.',
     T:'Mit zwei Kuppen locker aufs Schlagbrett tippen.',
     g:'Zeige- und Mittelfinger zusammen aufs Schlagbrett tippen. Nur wenige Millimeter ausholen.',
     N:'Beide Kuppen kurz aufs Schlagbrett federn lassen.',
     S:'Den Daumen auf die gedämpfte tiefe E-Saite fallen lassen.',
-    X:'Die gedämpfte E-Saite leicht anheben und loslassen.',
-    E:'Ab der D-Saite über die vier dünnen Saiten streichen.',
-    D:'Ab der D-Saite über die vier dünnen Saiten streichen.',
-    A:'Ab der A-Saite über fünf Saiten streichen.'
+    X:'Mit dem Zeigefinger die gedämpfte tiefe E-Saite leicht anheben und loslassen.',
+    E:'Mit dem Daumen ab Saite 4 abwärts streichen. Tippe auf eine Saite, um sie einzeln zu hören.',
+    D:'Mit dem Daumen ab Saite 4 abwärts streichen. Tippe auf eine Saite, um sie einzeln zu hören.',
+    A:'Mit dem Daumen ab Saite 5 abwärts streichen. Tippe auf eine Saite, um sie einzeln zu hören.'
   };
   const grips={
     E:'Mittelfinger auf A, Ringfinger auf D. Beide im zweiten Bund.',
     A:'Zeigefinger auf H im ersten Bund. Mittel- und Ringfinger auf D und G im zweiten.',
-    D:'G und hohe e im zweiten Bund greifen, H im dritten.'
+    D:'Zeigefinger auf G, Mittelfinger auf die hohe e im zweiten Bund. Ringfinger auf H im dritten.'
   };
-  // Dieselben Auflagepunkte wie im Griffmodell, in Zentimetern ab Steg.
-  const string=(x,n,z=1.16)=>[x,(n-3.5)*(1.1-.4*x/64.8),z];
-  const frets={E:[[59.68,5],[58.27,4]],A:[[62.13,2],[59.88,4],[58.18,3]],
-    D:[[60.04,3],[58.16,1],[55.77,2]]};
-  const taps=[[11.10,-6.34,.09],[9.80,-7.95,.09]];
-  function points(left,t){
-    const n=SAITE[symbol];
-    if(left){
-      if(n)return [string(({0:64.7,1:62.01,3:55.4,5:49.8})[n.fret],n.string)];
-      return (frets[symbol]||[[59.46,6]]).map(([x,s])=>string(x,s));
+  const strip=$('fingerWahl');
+  const finger=['','Zeigefinger','Mittelfinger','Ringfinger','Kleiner Finger'];
+  const saiten=['','e','H','G','D','A','E'];
+  const akkord={E:'Em',A:'Am',D:'D'};
+  // Finger, Saite, Bund, Kontaktpunkt der Haut. In der Dämpfhaltung
+  // liegen die Kontakte auf Kanten zwischen zwei Modellpunkten.
+  const griffe={
+    E:[[2,5,2,468],[3,4,2,1627]],
+    A:[[1,2,1,779],[2,4,2,468],[3,3,2,1627]],
+    D:[[1,3,2,779],[2,1,2,2632],[3,2,3,1627]],
+    M:[[1,6,0,803,3637,.181203],[1,4,0,823,3683,.322847],[1,1,0,839,3746,.338829],
+       [2,5,0,535,2798,.760833],[2,2,0,561,2886,.899532],[3,3,0,266,2018,.076967]],
+    R:[[2,6,0,468]]
+  };
+  const taps=[[1,0,0,3565],[2,0,0,2694]];
+  const string=(x,n,z)=>[x,(n-3.5)*(1.1-.4*x/64.8),z];
+  const punkt=(mesh,[,,,i,j=i,u=0])=>[0,1,2].map(k=>mesh[3*i+k]*(1-u)+mesh[3*j+k]*u);
+  let griff,links,rechts,wahl=0,reihe=[],saitenfolge=false;
+  function aufbauen(schritt){
+    const index=active.mark(symbol,schritt);
+    griff=vergleich?vergleichGriff:Handbild.griffAn(active.pattern,index);
+    const note=SAITE[symbol];
+    const ton=note||SAITE.find(s=>s.pose===griff.ziel);
+    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:18})[ton.fret]]]:[];
+    const l=Links.pose(griff.ziel,griff.ziel,1);
+    const r=Rechts.pose(note?.pose||symbol,null,0,10,1);
+    const ziele=(liste,hand)=>liste.map(e=>({nr:e[0],saite:e[1],bund:e[2],daten:e,ziel:punkt(hand,e)}));
+    links=ziele(griffe[griff.ziel]||solo,l);
+    if(!links.length&&ton)links=[{nr:0,ziel:string(64.7,ton.string,1.1)}];
+    rechts=ziele(tapsymbol(symbol)?taps:note?[note.string===1?[2,1,0,2634]:[1,2,0,3565]]:
+      symbol==='K'?[[0,0,0,3901]]:symbol==='X'?[]:[['D',6,0,1121]],r);
+    if(symbol==='X')rechts=[{nr:1,ziel:string(15,6,1.1)}];
+    wahl=0;
+  }
+  function reihenfolge(view){
+    const left=view==='links';
+    saitenfolge=view==='rechts'&&!!akkord[symbol];
+    reihe=[];
+    if(saitenfolge){
+      const tab=active.tab[symbol].trimEnd();
+      for(let i=tab.length;i;i--)reihe.push({nr:i,text:'Saite '+i,sub:saiten[i],bund:Number(tab[i-1])});
+    }else if(left||view==='rechts'&&tapsymbol(symbol)&&!vergleich){
+      const punkte=left?links:rechts;
+      for(const nr of new Set(punkte.map(p=>p.nr))){
+        if(!nr)continue;
+        const gruppe=punkte.filter(p=>p.nr===nr);
+        const {saite,bund}=gruppe[0];
+        const text=bund?saiten[saite]+' · '+bund+'. Bund':gruppe.map(p=>saiten[p.saite]).join(' · ');
+        reihe.push({nr,text:finger[nr],sub:text});
+      }
     }
-    if(n)return [string(n.string===1?11.94:14.12,n.string)];
-    if(frets[symbol]){
-      const k=symbol==='A'?5:4;
-      return [string(13.75,Math.max(1,k-Math.max(0,t)/15))];
+    strip.hidden=reihe.length<2;
+    strip.classList.toggle('anschlag',saitenfolge);
+    if(!strip.hidden)strip.setAttribute('aria-label',saitenfolge?'Saite im Abschlag anhören':'Finger einzeln hervorheben');
+    strip.replaceChildren();
+    wahl=0;
+    if(strip.hidden)return;
+    for(const {nr,text,sub,bund} of reihe){
+      const btn=document.createElement('button'),zahl=document.createElement('b'),name=document.createElement('span');
+      zahl.textContent=saitenfolge?sub:nr;
+      name.textContent=saitenfolge?nr:text.replace('finger','');
+      btn.dataset.finger=saitenfolge?'D':nr;
+      btn.setAttribute('aria-label',saitenfolge?text+' · '+sub+' anhören':text+(sub?' · '+sub:''));
+      btn.append(zahl,name);
+      if(!saitenfolge){
+        const ort=document.createElement('small');
+        ort.textContent=sub;
+        btn.append(ort);
+      }
+      btn.onclick=()=>{
+        if(speaking)return;
+        if(saitenfolge){
+          interrupt();Sound.stop();
+          display((reihe[0].nr-nr)*15);
+          const id=version;
+          Sound.tone('n'+nr,bund).catch(()=>{if(id===version)tip.textContent='Einzelton nicht verfügbar.'});
+        }else{
+          wahl=wahl===nr?0:nr;
+          zeigePhase=null;
+          if(!playing)display(range.valueAsNumber);
+        }
+      };
+      strip.append(btn);
     }
-    if(symbol==='K')return [[4.45,7.70,0]];
-    if(symbol==='X'||symbol==='S')return [string(symbol==='X'?15:13.92,6)];
-    if(symbol==='g')return [[11.11,-6.37,.089],[9.81,-7.98,.089]];
-    return taps;
+  }
+  function hinweis(left,phase){
+    if(wahl&&left){
+      const gruppe=links.filter(p=>p.nr===wahl);
+      if(griff.ziel==='M')return finger[wahl]+' locker an Saite '+gruppe.map(p=>p.saite).join(', ')+' anlegen. Keinen Bund drücken.';
+      const {saite,bund}=gruppe[0];
+      return finger[wahl]+' auf Saite '+saite+' ('+saiten[saite]+') im '+bund+'. Bund. Lass die Nachbarsaiten frei.';
+    }
+    if(wahl)return finger[wahl]+' im Blick behalten. Beide Kuppen landen zusammen und federn gleich wieder ab.';
+    if(left&&akkord[griff.ziel]){
+      const halten=griff.von===griff.ziel||tapsymbol(symbol)||symbol==='K';
+      return (halten?akkord[griff.ziel]+' halten. ':'')+grips[griff.ziel];
+    }
+    if(left&&SAITE[symbol]==null&&/^[ph]/.test(griff.ziel))return 'Halte die Griffhand in der letzten Lage.';
+    if(left&&griff.ziel==='M')return 'Mit drei Fingern alle sechs Saiten locker berühren. Kein Bund wird gedrückt.';
+    if(!left&&!saitenfolge&&akkord[symbol])return 'Mit dem Daumen ab Saite '+(symbol==='A'?5:4)+' abwärts streichen.';
+    return explain(left,phase);
   }
   function explain(left,phase){
     if(tapsymbol(symbol)){
@@ -67,51 +148,81 @@ window.Zeitlupe=(()=>{
     }
     return left?(grips[symbol]||'Die tiefe E-Saite sanft berühren. Keinen Bund drücken.'):hints[symbol];
   }
-  function project(view,screen,hand){
+  function project(view,screen,hand,greifhand,snap){
     const ms=range.valueAsNumber;
-    const left=view==='links';
-    const phase=playing&&Math.abs(ms)<=24?0:Math.sign(ms);
-    if(view!==lastView||phase!==zeigePhase){
-      tip.textContent=explain(left,phase);lastView=view;zeigePhase=phase;
+    const left=view==='links',wechsel=view!==lastView;
+    if(wechsel)reihenfolge(view);
+    const ende=akkord[symbol]?(symbol==='A'?60:45):0;
+    const phase=ms<0?-1:ms>ende?1:0;
+    if(wechsel||phase!==zeigePhase){
+      tip.textContent=hinweis(left,phase);lastView=view;zeigePhase=phase;
       for(const [i,el] of [...$('phasen').children].entries())
         el.setAttribute('aria-pressed',String(i-1===phase));
-      label.hidden=!(tapsymbol(symbol)&&view!=='lehrer')||speaking;
+      label.hidden=!(tapsymbol(symbol)&&(view==='rechts'||left&&griff.ziel==='R'))||speaking;
       label.dataset.seite=view;
       $('zielName').textContent=left?'6 · Tiefe E-Saite':'Schlagbrett';
-      targets.classList.toggle('daempfen',left&&tapsymbol(symbol));
+      targets.classList.toggle('daempfen',left&&['M','R'].includes(griff.ziel));
       targets.classList.toggle('beruehrt',phase===0);
     }
+    const hoehe=p=>Math.max(0,10*(hand[3*p.daten[3]+2]-.089));
+    const abstand=mm=>mm<.1?'Kontakt':mm<1?'< 1 mm':'≈ '+Math.round(mm)+' mm';
     if(!label.hidden){
       const xy=([x,y])=>(x*100).toFixed(2)+' '+(y*100).toFixed(2);
       if(left){
-        const ziel=xy(screen(59.46,1.83241,1.181));
+        const ziel=xy(screen(...links[0].ziel));
         $('saiteSechs').setAttribute('d','M'+xy(screen(...string(44,6,1.1)))+' L'+xy(screen(...string(64.8,6,1.1))));
         $('zeiger').setAttribute('d','M19 16 L19 25 L'+ziel);
       }else{
-        // Abstand der beiden Kontaktpunkte des Modells zum Schlagbrett.
-        // Das kleine Profil vergrössert den kaum sichtbaren Weg beim leisen Tap.
         if(hand){
-          const mm=Math.max(0,10*(Math.min(hand[3565*3+2],hand[2694*3+2])-.089));
+          // Erst melden, wenn auch die zweite Kuppe angekommen ist.
+          const mm=Math.max(...rechts.map(hoehe));
           const h=$('tapHoehe');
           h.style.setProperty('--weg',Math.min(19,mm*1.5).toFixed(2)+'px');
-          const wert=mm<.1?'Kontakt':mm<1?'< 1 mm':'≈ '+Math.round(mm)+' mm';
-          if(h.lastElementChild.textContent!==wert)h.lastElementChild.textContent=wert;
+          if(h.lastElementChild.textContent!==abstand(mm))h.lastElementChild.textContent=abstand(mm);
         }
-        const [a,b]=points(false,ms).map(p=>xy(screen(...p)));
+        const [a,b]=rechts.map(p=>xy(screen(...p.ziel)));
         $('zeiger').setAttribute('d','M82 81 L72 81 L'+a+' M72 81 L'+b);
       }
     }
-    const spots=points(left,ms);
-    const strength=Math.max(0,1-Math.abs(ms)/100);
+    if(!strip.hidden)for(const [i,btn] of [...strip.children].entries()){
+      const an=saitenfolge?phase===0&&i===Math.round(ms/15):wahl===reihe[i].nr;
+      if(btn.ariaPressed!==String(an))btn.setAttribute('aria-pressed',String(an));
+      if(!left&&!saitenfolge&&hand){
+        const text=abstand(hoehe(rechts[i]));
+        if(btn.lastElementChild.textContent!==text)btn.lastElementChild.textContent=text;
+      }
+    }
+    const spots=left?links:rechts;
+    const strength=Math.max(0,1-Math.max(-ms,ms-ende)/100);
     targets.classList.toggle('wide',view==='lehrer');
     targets.classList.toggle('pair',spots.length>1);
     targets.style.setProperty('--power',strength.toFixed(3));
     for(let j=0;j<targets.children.length;j++){
-      const ring=targets.children[j];
-      ring.hidden=!spots[j];
+      const ring=targets.children[j],p=spots[j];
+      ring.hidden=!p||!!wahl&&p.nr!==wahl;
       if(ring.hidden)continue;
-      const [x,y]=screen(...spots[j]);
-      ring.style.left=x*100+'%';ring.style.top=y*100+'%';
+      let ziel=p.ziel;
+      if(!left&&symbol==='X'&&snap)ziel=[snap.x,snap.y,snap.z];
+      if(!left&&ende&&ms>0&&hand){
+        // Daumenkuppe während des Abstrichs direkt aus der Animation.
+        // Der letzte Kontakt bleibt anschliessend auf der hohen e-Saite.
+        ziel=ms<=ende?punkt(hand,p.daten):string(13.2228,1,1.1503);
+      }
+      const [x,y]=screen(...ziel);
+      const nummer=view!=='lehrer'&&Number.isInteger(p.nr)&&p.nr>0;
+      ring.firstElementChild.style.left=x*100+'%';ring.firstElementChild.style.top=y*100+'%';
+      const mesh=left?greifhand:hand;
+      const marke=ring.lastElementChild;
+      marke.hidden=!nummer;
+      if(!nummer)delete ring.dataset.finger;
+      if(nummer){
+        const [a,b]=mesh&&p.daten?screen(...punkt(mesh,p.daten)):[x,y];
+        if(ring.dataset.finger!==String(p.nr)){
+          marke.textContent=p.nr;
+          ring.dataset.finger=p.nr;
+        }
+        marke.style.left=a*100+'%';marke.style.top=b*100+'%';
+      }
     }
   }
   function interrupt(){
@@ -157,7 +268,7 @@ window.Zeitlupe=(()=>{
     range.value=Math.round(ms);
     const value=range.valueAsNumber;
     range.setAttribute('aria-valuetext',value===0?'Kontakt':Math.abs(value)+' Millisekunden '+(value<0?'vor':'nach')+' dem Anschlag');
-    Handbild.inspect(symbol,value/1000,project,failed,paar||vergleich);
+    Handbild.inspect(symbol,value/1000,project,failed,paar||vergleich,griff,active.links);
   }
   function contact(){
     interrupt();
@@ -200,7 +311,7 @@ window.Zeitlupe=(()=>{
     targets.dataset.note=panel.dataset.note=k;
     $('detailName').textContent=SAITE[k]?.name||active.names[k];
     for(const el of picks.children)el.setAttribute('aria-pressed',String(el.dataset.note===k));
-    active.mark(k,schritt);
+    aufbauen(schritt);
   }
   function choose(k,auto,still=false){
     interrupt();auswahl(k);
@@ -214,7 +325,7 @@ window.Zeitlupe=(()=>{
     interrupt();
     if(halt){display(0);return}
     const id=version;
-    ursprung=symbol;vergleich=playing=true;
+    ursprung=symbol;vergleichGriff={von:griff.ziel,ziel:griff.ziel};vergleich=playing=true;
     folge.setAttribute('aria-pressed','true');
     folge.querySelector('use').setAttribute('href','#stop');
     folge.querySelector('span').textContent='Stopp';

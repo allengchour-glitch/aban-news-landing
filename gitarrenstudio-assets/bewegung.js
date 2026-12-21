@@ -66,22 +66,57 @@ window.Handbild=(()=>{
     }
     const from=grip?grip.arm:change?change.arm:'R';
     const to=change?change.arm:from;
-    const duration=change&&grip?Math.max(.045,Math.min(.24,(change.t-grip.t)*.60)):.19;
-    let mix=from===to?1:Math.max(0,1-(change.t-time)/duration);
+    let mix=1;
+    if(from!==to){
+      // Erst die letzte Saite des Abschlags ausspielen. Den Folgegriff
+      // vor dem nächsten Ton schliessen, beim Snap bereits vor dem Zug.
+      const gap=change.t-grip.t;
+      const frei=gap-(grip.c==='A'?.060:chord(grip.c)?.045:0)-.005;
+      const vorlauf=Math.min(change.c==='X'?.10:.014,Math.max(0,frei)*.27);
+      const duration=Math.max(.001,Math.min(.24,gap*.60,frei-vorlauf));
+      mix=Math.min(1,Math.max(0,1-(change.t-time-vorlauf)/duration));
+    }
     return {before:before&&before.c,after:after&&after.c,since:before?time-before.t:10,
       until:after?after.t-time:10,from,to,mix};
   }
   function data(pattern,dt,reps){
     const items=[];
     const len=pattern.length;
+    // Bei reinen Korpusgrooves mit Kick alle Saiten locker dämpfen.
+    // Ein Akkord gilt auch auf dazwischenliegenden Holzschlägen weiter.
+    let arm=pattern.includes('K')&&!/[EAD0-6SX]/.test(pattern)?'M':'';
     for(let r=(reps===Infinity?-1:0);r<(reps===Infinity?2:reps);r++){
       for(let i=0;i<len;i++){
         const c=pattern[i];
+        if(c==='.')continue;
         const note=SAITE[c];
-        if(c!=='.')items.push({t:dt*(r*len+i),c:note?.pose||c,arm:note?.pose||(chord(c)?c:(c==='S'||c==='X')?'R':'')});
+        if(note||chord(c))arm=note?.pose||c;
+        else if(c==='S'||c==='X')arm='M';
+        // Den Griff auch beim letzten Tap vor dem Wechsel noch halten.
+        items.push({t:dt*(r*len+i),c:note?.pose||c,arm});
       }
     }
     return items;
+  }
+  // Exakt die gewählte Zählzeit auswerten. Derselbe Tap kann z. B. im
+  // ersten Takt Em und im zweiten Am halten. Die Lupe zeigt auch den Weg
+  // vom vorigen Griff. Am Anfang wird das Aufsetzen einzeln vorgeführt.
+  function griffAn(pattern,index){
+    const items=data(pattern,1,1);
+    const {from:ziel}=locate(index,items);
+    const davor=items.filter(e=>e.t<index).pop();
+    const halten=/^[KTgN]$/.test(pattern[index]);
+    const von=halten?ziel:davor?(davor.arm||ziel):soloRest(pattern[index]);
+    return {von,ziel};
+  }
+  function tapPhase(since,until){
+    const gap=since+until;
+    if(gap<=.32)return since/gap;
+    // Nicht über eine ganze Pause in Zeitlupe abheben. Den Bogen
+    // in der Mitte sanft anhalten, die Ankunft wieder beschleunigen.
+    const u=Math.min(1,Math.min(since,until)/.16);
+    const weg=.5*u*(1+u-u*u);
+    return since<until?weg:1-weg;
   }
   const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
   const fenster=(t,a,b,r)=>ease((t-a)/r)*ease((b-t)/r);
@@ -164,7 +199,11 @@ window.Handbild=(()=>{
       const alt=ausgang;
       ausgang={modus,zeit,from:alt?.angles,griff:alt?.links};
     }
-    const dauer=modus===line?Math.min(.30,Math.max(0,vorlauf+zeit-ausgang.zeit)):.31;
+    // Beim Snap braucht die Kuppe bis zu 143 ms / 0,72 für den Haken.
+    // Die Geste aus der Ruhepose muss bis dahin vollständig abgeklungen sein.
+    const erster=modus===line&&line.first[0];
+    const reserve=erster?.c==='X' ? .20-erster.t : 0;
+    const dauer=modus===line?Math.min(.30,Math.max(0,vorlauf+zeit-ausgang.zeit-reserve)):.31;
     return {from:ausgang.from,blend:dauer>0?ease((zeit-ausgang.zeit)/dauer):1};
   }
   function paint(){
@@ -223,17 +262,21 @@ window.Handbild=(()=>{
       };
       // Bei einer Folge bleiben die Finger nahe am Schlagbrett. Der Wechsel
       // der Beschriftung in der Mitte des Wegs verändert die Hand nicht.
-      const paar=tapLoop&&hit.before&&hit.after?
-        {von:hit.before,zu:hit.after,u:hit.since/(hit.since+hit.until)}:einzeln&&detail.folge;
+      // Auch in einem gemischten Takt denselben kurzen Weg zwischen
+      // zwei Kuppenschlägen verwenden wie in der reinen Tap-Übung.
+      const kuppen=k=>k==='T'||k==='g'||k==='N';
+      const paar=line&&kuppen(hit.before)&&kuppen(hit.after)?
+        {von:hit.before,zu:hit.after,u:tapPhase(hit.since,hit.until)}:einzeln&&detail.folge;
       const bogen=paar&&paar.von==='g'&&paar.zu==='g'?.057:.112;
       const right=zeigen?Rechts.pose(zeigen.before,zeigen.after,zeigen.since,zeigen.until,1,coach):
         speech||ruhend?Rechts.pose(null,null,10,10,1,coach):
         paar?.von?Rechts.pose(paar.von,paar.zu,bogen*paar.u,bogen*(1-paar.u),1,coach):
         Rechts.pose(hit.before,hit.after,armweg(hit.since,hit.before),armweg(hit.until,hit.after),tapLoop?1:p.speed,coach);
-      const griff=hit.mix<.5?hit.from:hit.to;
+      const lupe=detail?.griff;
+      const griff=lupe?.ziel||(hit.mix<.5?hit.from:hit.to);
       const umgreifen=coach?.blend<1&&ausgang.griff&&ausgang.griff!==griff;
-      const left=detail&&hit.to!=='R'?
-        Links.pose(soloRest(detail.symbol),hit.to,Math.max(0,Math.min(1,1+t/.33))):
+      const left=lupe&&lupe.ziel!=='R'?
+        Links.pose(lupe.von,lupe.ziel,(t+.34)/(detail.symbol==='X'?.24:.30)):
         umgreifen?Links.pose(ausgang.griff,griff,coach.blend):
         Links.pose(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
       if(coach){ausgang.angles=coach.angles;ausgang.links=umgreifen&&coach.blend<.5?ausgang.griff:griff}
@@ -256,7 +299,7 @@ window.Handbild=(()=>{
       const accent=talking ? Math.min(1,face.jaw*.6+face.wide*.2) :
         line&&hit.before ? moment*(hit.before==='g' ? .22 : beat%1<.12 ? 1 : .52) : 0;
       const snapLesson=detail?detail.symbol==='X':current.includes('X');
-      const snap=snapLesson&&(!talking||count)&&Rechts.snap ? Rechts.snap(hit.before,hit.after,hit.since,hit.until,p.speed) : null;
+      const snap=snapLesson&&!ruhend&&(!talking||count)&&Rechts.snap ? Rechts.snap(hit.before,hit.after,hit.since,hit.until,p.speed) : null;
       const solo=detail?!!SAITE[detail.symbol]:/[0-6]/.test(current);
       const untilStart=Math.max(0,-elapsed);
       const cycleTime=line&&elapsed>=0?elapsed%line.cycle:elapsed;
@@ -322,14 +365,15 @@ window.Handbild=(()=>{
   // Die Lupe verwendet dieselben Handdaten und denselben WebGL-Kontext.
   // Der Regler legt direkt den Zeitpunkt auf der originalen Gelenkbahn fest.
   const soloRest=k=>SAITE[k]?SAITE[k].pose[0]+'0':'R';
-  function inspect(symbol,offset,project,failed,folge=false){
+  function inspect(symbol,offset,project,failed,folge=false,griff=null,links=false){
     const first=!detail;
     if(first||detail.symbol!==symbol){
       const prior=first?view:detail.prior;
       detail={symbol,prior,items:data(symbol,1,1),speed:1,project,failed,offset};
     }
     detail.offset=offset;detail.folge=folge;
-    if(first)show(SAITE[symbol]?'links':'rechts');
+    detail.griff=griff||griffAn(symbol,0);
+    if(first)show(links||SAITE[symbol]?'links':'rechts');
     else paint();
   }
   function leave(){
@@ -361,5 +405,5 @@ window.Handbild=(()=>{
       show(prior.view);
     }};
   }
-  return {reset,run,stop,react,closeView,prepare,speak,dock,inspect,leave,wake:paint};
+  return {reset,run,stop,react,closeView,prepare,speak,dock,griffAn,inspect,leave,wake:paint};
 })();

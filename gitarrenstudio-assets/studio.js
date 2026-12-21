@@ -28,7 +28,7 @@
   const names={X:'Snap',N:'Snare',F:'Schnipsen',K:'Kick',T:'Tap',E:'E-Moll',A:'A-Moll',D:'D-Dur',S:'Slap',g:'Leiser Tap'};
   const sign=k=>SAITE[k]?.name||({E:'Em',A:'Am','.':'·'})[k]||k;
   const pos={E:'022000',A:'x02210',D:'xx0232'};
-  const tab={E:'0002  ',A:'01220 ',D:'2320  '};
+  const tab={...Sound.tab};
   for(const [key,note] of Object.entries(SAITE)){
     names[key]=note.name+' · Saite '+note.string+' · '+(note.fret?'Bund '+note.fret:'leer');
     tab[key]=(note.string===1?'':' ')+note.fret+' '.repeat(6-note.string);
@@ -89,6 +89,8 @@
     loadSpeech();
   }
   function route(){
+    const solo=/^#solo-([1-4])$/i.exec(location.hash);
+    if(solo)return {perc:false,id:window.KURS.findIndex(row=>row.solo)+Number(solo[1])-1};
     const nummer=/^#reise(?:-([1-9]|[12][0-9]|3[0-6]))?$/i.exec(location.hash);
     if(nummer)return {perc:'reise',id:nummer[1]?Number(nummer[1])-1:null};
     const profi=/^#profi(?:-([1-8]))?$/i.exec(location.hash);
@@ -244,7 +246,7 @@
     });
     controls();
   }
-  function detail(i,trigger,auto,still=false){
+  function detail(i,trigger,auto,still=false,links=false){
     if(i<0||!pattern[i]||pattern[i]==='.')return;
     stop();
     if($('magnify').disabled){
@@ -253,7 +255,7 @@
       return;
     }
     action='detail';
-    Zeitlupe.open({symbol:pattern[i],pattern,names,sign,trigger,auto,still,exit:stop,
+    Zeitlupe.open({symbol:pattern[i],pattern,names,sign,trigger,auto,still,links,tab,exit:stop,
       mark(k,schritt){
         // Nach dem Vergleich die angetippte Zählzeit wiederfinden, auch in Takt 2.
         let pos=pattern[i]===k?i:pattern.indexOf(k);
@@ -264,6 +266,7 @@
         }
         cells.forEach((c,j)=>c.classList.toggle('on',pos===j));
         $('status').textContent=schritt!=null?'Mitspielen · T g g':'Zeitlupe · ¼×';
+        return pos;
       }
     });
   }
@@ -320,7 +323,10 @@
     if(lib.open)lib.close();
     load(id);
     if(reise)address('#reise-'+(id+1));
+    else if(pro)address('#profi-'+(id+1));
     else if(perc)address(l.slug?'#'+l.slug:'#percussion-'+letter(id));
+    else if(l.solo)address('#solo-'+(id-KURS.findIndex(row=>row.solo)+1));
+    else if(location.hash.startsWith('#solo-'))address('#gitarre');
     window.scrollTo({top:0,behavior:'instant'});
   }
   function address(hash){
@@ -331,7 +337,7 @@
     if(lib.open)lib.close();
     stop();useCourse(percussion);
     select(id??(percussion===true&&KURS[data.nr]?.slug==='drumming'?lastAZ:data.nr));
-    if(!percussion)address('#gitarre');
+    if(!percussion&&!l.solo)address('#gitarre');
   }
   $('reisePath').onclick=()=>reise?showCourse():switchTo('reise');
   $('guitarPath').onclick=()=>perc?switchTo(false):showCourse();
@@ -873,7 +879,7 @@
   load(initial.id??nr);
   // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
   const url=new URL(location.href),lupe=url.searchParams.get('lupe');
-  const live=url.searchParams.get('live')==='1';
+  const live=url.searchParams.get('live')==='1',linksLupe=url.searchParams.get('hand')==='links';
   const ganzerBeat=url.searchParams.get('lehrer')==='beat'&&l.slug==='drumming';
   if(ganzerBeat||live||(lupe&&/^[KTgNSXEAD0-6]$/.test(lupe))){
     window.addEventListener('load',()=>{
@@ -882,9 +888,9 @@
       if(ganzerBeat){drill.beat();return}
       if(live){if(!l.solo)$('liveClass').click();return}
       const i=pattern.indexOf(lupe);
-      if(i>=0&&cells[i]&&!$('magnify').disabled)detail(i,cells[i],false,true);
+      if(i>=0&&cells[i]&&!$('magnify').disabled)detail(i,cells[i],false,true,linksLupe);
     },{once:true});
-    if(ganzerBeat)url.searchParams.delete('lehrer');else if(live)url.searchParams.delete('live');else url.searchParams.delete('lupe');
+    if(ganzerBeat)url.searchParams.delete('lehrer');else if(live)url.searchParams.delete('live');else {url.searchParams.delete('lupe');url.searchParams.delete('hand')}
     history.replaceState(history.state,'',url);
   }
 })();

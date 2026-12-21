@@ -2,7 +2,7 @@
    Texte aus tipps-<kurs>.json, Daniels Aufnahmen aus tipps/t<kennung>.js (erst beim Öffnen der Lektion). */
 window.TippsUI=(()=>{
   'use strict';
-  const KURSE=['kurs','percussion','meister','reise'],V='1';
+  const KURSE=['kurs','percussion','meister','reise'],V='2';
   const daten={},pakete=new Map();
   let jetzt=null; // {k, nr, tipps}
   const $=id=>document.getElementById(id);

@@ -981,7 +981,7 @@ function create(canvas){
          const dot=axis=>axis[0]*p[0]+axis[1]*p[1]+axis[2]*p[2];
          const d=span*(full?1-dot(Z)/430:1);
          return [.5+dot(X)/d,.5-dot(Y)*aspect/d];
-       },rightXYZ);
+       },rightXYZ,leftXYZ,snap);
      }
      function pass(shadow){
        gl.useProgram(shadow?depth:main);

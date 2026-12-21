@@ -15,7 +15,7 @@ window.MEISTER = [
       "In Takt zwei auf drei leise tippen, auf drei und tief klopfen.",
       "Verbinde beide Takte ohne Pause nach der Snare."
     ],
-    "finger": "Der Ballen hebt gleich ab. Für den leisen Tipp bleibt die Kuppe ganz nah am Schlagbrett.",
+    "finger": "Heb den Ballen gleich wieder ab. Auf drei tippen Zeige- und Mittelfinger zusammen aus wenigen Millimetern Höhe.",
     "focus": "Spiel auf drei nur einen Hauch mit der Fingerkuppe. Der Ballen antwortet auf und, die Snare landet genau auf vier.",
     "finish": "Spiel beide Takte viermal im Wechsel. Die letzte Snare soll jedes Mal genau dieselbe Stelle treffen."
   },
@@ -72,7 +72,7 @@ window.MEISTER = [
       "Takt eins hat leise Tipps auf dem letzten Feld vor zwei und vier.",
       "Takt zwei hat leise Tipps auf eins und, zwei a und vier und. Der zweite Kick sitzt auf drei und."
     ],
-    "finger": "Die Kuppe tippt leise vor. Für die Snare treffen Zeige- und Mittelfingerkuppen gemeinsam auf.",
+    "finger": "Tipp mit Zeige- und Mittelfinger zusammen. Für die Snare holst du mit denselben beiden Kuppen etwas weiter aus.",
     "focus": "Im zweiten Takt bleibt die Drei frei. Der Kick kommt genau auf halbem Weg zur Vier. Lass die Snare auf der Vier stehen.",
     "finish": "Spiel nur den zweiten Takt dreimal. Wenn du die stumme Drei noch spürst, nimm den ersten Takt wieder dazu."
   },
@@ -110,7 +110,7 @@ window.MEISTER = [
       "Tipp auf eins a, spiel Snare auf zwei, Kick auf zwei und.",
       "Greif A-Moll auf drei und oder E-Moll auf drei e. Auf vier die Snare, auf vier und den leisen Tipp."
     ],
-    "finger": "Streich mit dem Zeigefinger abwärts. Lass die Greifhand beim leisen Tipp und bei der Snare stehen.",
+    "finger": "Streich mit dem Daumen abwärts. Lass die Greifhand beim leisen Tipp und bei der Snare stehen.",
     "focus": "Vergleiche die beiden Einsätze nach drei. A-Moll sitzt im dritten Feld, E-Moll schon im zweiten. Die Vier bleibt fest.",
     "finish": "Spiel erst nur die Akkorde. Wenn beide Wechsel nach drei sauber landen, bau die Schläge wieder ein."
   },
@@ -148,7 +148,7 @@ window.MEISTER = [
       "Takt eins hat Snap auf zwei und, A-Moll auf drei und, leisen Tipp auf vier, Snare auf vier und.",
       "Takt zwei hat Slap auf zwei und, Kick auf drei, Snap auf drei und, Snare auf vier, leisen Tipp auf vier und."
     ],
-    "finger": "Der Zeigefinger streicht die Akkorde abwärts und zupft den Snap. Der Daumen übernimmt den Slap.",
+    "finger": "Der Daumen streicht die Akkorde abwärts und spielt den Slap. Beim Snap zieht der Zeigefinger die tiefe E-Saite kurz an und lässt sie los.",
     "focus": "Auf zwei und hörst du erst einen Snap, im nächsten Takt einen Slap. Dämpfe dafür links die Basssaite und löse den Griff.",
     "finish": "Spiel beide Takte wie auf der Bühne. Nimm vier Durchgänge auf und hör gezielt auf den Übergang von der Snare zu D-Dur."
   }

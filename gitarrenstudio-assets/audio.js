@@ -18,8 +18,10 @@
   'use strict';
   const notes = new Map(), voices = new Map(), playing = new Set();
   const chords = new Set(['E', 'A', 'D', ...Object.keys(SAITE)]);
-  const sourceFor = key => SAITE[key] ? 'n'+SAITE[key].string : key;
-  const rateFor = key => SAITE[key] ? 2**(SAITE[key].fret/12) : 1;
+  // Tab von hoher e nach tiefer E. Griffanzeige und Anschlag lesen dieselbe Tabelle.
+  const tab=Object.freeze({E:'0002  ',A:'01220 ',D:'2320  '});
+  const offen=[0,64,59,55,50,45,40];
+  const farben=new Map();
   let ctx, bus, transport, generation = 0, lastDamp = 0, serial = 0;
   let hold = null;
 
@@ -45,6 +47,7 @@
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) throw new Error('Dieser Browser unterstützt keine Web-Audio-Wiedergabe.');
       ctx = new Audio({latencyHint: 'interactive'});
+      farben.clear();
       bus = ctx.createGain();
       // Linear bis 0,76. Gleichzeitige Treffer oberhalb davon weich begrenzen,
       // ohne die zusätzliche Verzögerung eines Kompressors.
@@ -83,7 +86,7 @@
     const cache = speech ? voices : notes;
     if (cache.has(key)) return cache.get(key);
     const custom=speech&&window.Unterricht?.clip(key);
-    const src = custom ? 'data:audio/mpeg;base64,'+custom.audio : !speech ? window.KLANG?.[key] : key<36 ? window.STIMME?.[key] :
+    const src = custom ? 'data:audio/mpeg;base64,'+custom.audio : !speech ? (typeof key==='number'?window.AKUSTIK?.[key]:window.KLANG?.[key]) : key<36 ? window.STIMME?.[key] :
       key<46 ? window.LOB?.[key-36] : key<68 ? window.TIPPS?.[key-46]?.mp3 : key<73 ? window.NOTENSTIMME?.[key-68] :
       key<81 ? window.SOLOSTIMME?.[key-73]?.mp3 : key<133 ? window.PERCSTIMME?.[key-81] :
       key<141 ? window.SNAPSTIMME?.[key-133] : window.DRUMMINGSTIMME?.[key-141];
@@ -112,15 +115,70 @@
     }
   }
 
-  function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true, loop = false} = {}) {
+  // Leiser gezupfte Saiten haben einen weicheren Anschlag. Die drei
+  // Klangfarben teilen sich ihre Filter, auch bei langen Wiederholungen.
+  function klangfarbe(staerke,nr){
+    if(!staerke||!ctx.createBiquadFilter)return bus;
+    const db=staerke<.91?-3.2:staerke<1?-.9:.6;
+    const pos=db+'/'+nr;
+    if(!farben.has(pos)){
+      const filter=ctx.createBiquadFilter();
+      filter.type='highshelf';
+      filter.frequency.value=3200;
+      filter.gain.value=db;
+      // Schmale Stereobreite wie vor dem Schallloch. Die Saiten bleiben
+      // auch beim Zusammenlegen beider Kanäle auf dem Handy hörbar.
+      if(ctx.createStereoPanner){
+        const stereo=ctx.createStereoPanner();
+        stereo.pan.value=(nr-3.5)*.055;
+        filter.channelCountMode='explicit';
+        filter.channelCount=2;
+        filter.connect(stereo);
+        stereo.connect(bus);
+      }else filter.connect(bus);
+      farben.set(pos,filter);
+    }
+    return farben.get(pos);
+  }
+
+  // Eine eigene akustische Aufnahme pro Tonhöhe. Bei fehlendem Zusatzpaket
+  // bleibt die bestehende Bank mit den sechs offenen Saiten spielbar.
+  async function saite(nr,bund){
+    const midi=offen[nr]+bund;
+    if(window.AKUSTIK?.[midi]){
+      try{return {buffer:await sample(midi),rate:1,nr}}
+      catch(_){/* Einzelne Aufnahme beschädigt. Offene Saite transponieren. */}
+    }
+    return {buffer:await sample('n'+nr),rate:2**(bund/12),nr};
+  }
+  async function laden(key,bund=0,lupe=false){
+    if(tab[key]&&(lupe||window.AKUSTIK)){
+      return Promise.all(Array.from(tab[key].trimEnd(),(f,i)=>saite(i+1,Number(f))).reverse());
+    }
+    const note=SAITE[key];
+    if(note)return [await saite(note.string,note.fret)];
+    if(/^n[1-6]$/.test(key))return [await saite(Number(key[1]),bund)];
+    return [{buffer:await sample(key),rate:1}];
+  }
+  function anschlag(key,noten,at,staerke=1,damp=true,zeitlupe=false){
+    // Erst die Basssaite, zuletzt die hohe e. Nur der erste Ton dämpft
+    // den vorherigen Griff, die übrigen Saiten schwingen gemeinsam weiter.
+    const schritt=zeitlupe?.060:.015;
+    noten.forEach(({buffer,rate,nr},i)=>{
+      const pegel=noten.length>1?[0,.34,.37,.40,.42,.44][nr]:nr?.82:1;
+      play(key,buffer,at+i*schritt,pegel*staerke,{rate,damp:damp&&i===0,nr,staerke});
+    });
+  }
+
+  function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true, loop = false, nr, staerke} = {}) {
     const src = ctx.createBufferSource(), level = ctx.createGain();
-    const node = {src, level, at, volume, done, end: at + buffer.duration / rate, fade: Infinity,
+    const node = {src, level, at, volume, done, nr, end: at + buffer.duration / rate, fade: Infinity,
                   chord: chords.has(key), damp: damp && (chords.has(key) || key === 'K' || key === 'S' || key === 'X')};
     src.buffer = buffer;
     src.loop = loop;
     src.playbackRate.value = rate;
     src.connect(level);
-    level.connect(bus);
+    level.connect(nr?klangfarbe(staerke,nr):bus);
     level.gain.setValueAtTime(0, at);
     level.gain.linearRampToValueAtTime(volume, at + 0.0005);
     src.onended = () => {
@@ -132,7 +190,12 @@
     src.start(at);
     // Ein Pad kann zeitlich vor einem schon vorausgeplanten Schlag liegen.
     for (const other of playing) {
-      if (node.damp && other.chord && other.at <= at) release(other, at);
+      if (node.damp && other.chord && other.at <= at) {
+        // Bei Saitenwechsel etwas Resonanz mitnehmen, auf derselben
+        // Saite den vorigen Ton schon mit dem nächsten Anschlag lösen.
+        const wechsel=nr&&other.nr&&nr!==other.nr;
+        release(other,at,wechsel?.064:.022);
+      }
       if (node.chord && other.damp && other.at > at && other.fade > other.at) release(node, other.at);
     }
     playing.add(node);
@@ -171,25 +234,25 @@
     }
   }
 
-  async function hit(symbol, rate) {
+  async function hit(symbol, bund=0) {
     if (hold) return false;
     const token = generation, order = ++serial;
-    const [, buffer] = await Promise.all([unlock(), sample(sourceFor(symbol))]);
+    const [, noten] = await Promise.all([unlock(), laden(symbol,bund)]);
     if (token !== generation) return false;
     // Beim ersten Tipp können verschiedene MP3s in anderer Reihenfolge fertig werden.
     if (chords.has(symbol) && order < lastDamp) return false;
     if (chords.has(symbol) || symbol === 'K' || symbol === 'S' || symbol === 'X') lastDamp = Math.max(lastDamp, order);
-    play(symbol, buffer, now() + 0.002, 1, {rate, damp: order >= lastDamp});
+    anschlag(symbol,noten,now()+.002,1,order>=lastDamp);
     return true;
   }
 
-  function pad(symbol) { return hit(symbol, rateFor(symbol)); }
+  function pad(symbol) { return hit(symbol); }
 
   async function tone(symbol, frets) {
     if (!/^n[1-6]$/.test(symbol) || !Number.isInteger(frets) || frets < 0 || frets > 5) {
       throw new Error('Bitte Saite n1 bis n6 und Bund 0 bis 5 wählen.');
     }
-    return hit(symbol, 2 ** (frets / 12));
+    return hit(symbol, frets);
   }
 
   async function voice(index, onDone, onReady) {
@@ -264,8 +327,10 @@
       if (slot >= 0 && !t.practice) {
         const key = pattern[slot % pattern.length];
         if (key !== '.') {
-          const weight=SAITE[key] ? (slot%4===0 ? 1.10 : slot%2===0 ? .94 : .84) : 1;
-          play(key, t.bank[key], at, weight, {rate:rateFor(key)});
+          const viertel=t.steps/4;
+          const weight=SAITE[key] ? (slot%viertel===0 ? 1.08 : slot%(viertel/2)===0 ? .95 : .84)
+            : tab[key] ? (slot%t.steps===0 ? 1.04 : slot%viertel===0 ? 1 : .92) : 1;
+          anschlag(key,t.bank[key],at,weight);
         }
       }
     }
@@ -338,7 +403,7 @@
                next: practice||countIn ? -4 : 0, total: rounds * pattern.length};
     transport = t;
     try {
-      await Promise.all([unlock(), ...Array.from(keys, async key => { bank[key] = await sample(sourceFor(key)); })]);
+      await Promise.all([unlock(), ...Array.from(keys, async key => { bank[key] = key==='accent'||key==='click' ? await sample(key) : await laden(key); })]);
       if (token !== generation) return false;
       t.beat = 60 / bpm;
       t.interval = t.beat * 4 / steps;
@@ -347,7 +412,12 @@
         t.numbers=await Promise.all(ids.map(async id=>numberClip(await sample(id,true),id,t.beat)));
         if (token !== generation) return false;
       }
-      t.start = now() + 0.045 + (practice||countIn ? 4 * t.beat : 0);
+      // Vor dem ersten Snap muss die Kuppe an die Saite, bevor sie zieht.
+      // Einzählen und Auftaktpausen liefern schon Vorlauf auf derselben Uhr.
+      const erster = pattern.search(/[^.]/);
+      const vorlauf = !practice && !countIn && pattern[erster] === 'X'
+        ? Math.max(.045, .36 - erster * t.interval) : .045;
+      t.start = now() + vorlauf + (practice||countIn ? 4 * t.beat : 0);
       if(song&&rounds===Infinity&&!practice)loopSong(song,t.start,t.interval*pattern.length);
       pump(t);
       // Begleitung nur beim Mitspielen: nie im Takt-Test (Mikrofon) und nie über einem Song.
@@ -363,18 +433,18 @@
     }
   }
 
-  // Die Zeitlupe streckt nur die Bewegung. Der Ton beginnt am Kontakt
-  // und behält Tonhöhe und Klangfarbe des Originalanschlags.
+  // Beim langsamen Abschlag die einzelnen Saiten auf derselben Uhr
+  // vorplanen. Vierfacher Abstand, die Tonhöhe bleibt erhalten.
   async function strike(symbol,delay,onReady){
     stop();
     const token=generation;
-    const [,buffer]=await Promise.all([unlock(),sample(sourceFor(symbol))]);
+    const [,noten]=await Promise.all([unlock(),laden(symbol,0,true)]);
     if(token!==generation)return;
     const at=now()+delay+.035;
-    play(symbol,buffer,at,1,{rate:rateFor(symbol)});
+    anschlag(symbol,noten,at,1,true,true);
     onReady(at);
   }
 
-  window.Sound = Object.freeze({unlock, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  window.Sound = Object.freeze({tab, unlock, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();

@@ -54,3 +54,31 @@
  body:has(.studying){--dock:0px}
  body:has(.studying) .studioNav{display:none}
 }
+/* Dieselben Farben am Finger und im Griffplan. Die kleinen Zielringe
+   bleiben am Instrument, die Zahlen gehen mit der jeweiligen Kuppe. */
+:is(#fingerWahl,#targets) [data-finger="1"]{--digit:#80ebce}
+:is(#fingerWahl,#targets) [data-finger="2"]{--digit:#98dbfd}
+:is(#fingerWahl,#targets) [data-finger="3"]{--digit:#ffb4ca}
+:is(#fingerWahl,#targets) [data-finger="4"]{--digit:#dac1ff}
+#targets b{display:grid;place-content:center;position:absolute;transform:translate(-50%,-50%);background:#0d211ff2;color:var(--digit);border:1.5px solid currentColor;border-radius:50%;width:clamp(16px,4vw,25px);aspect-ratio:1;line-height:1;font-size:clamp(10px,2.8vw,15px);box-shadow:0 1px 4px #000c}
+#targets.beruehrt b{background:var(--digit);color:#08201b;border-color:#0d211f}
+#targets span[data-finger] i{border-color:var(--digit,var(--tone));box-shadow:0 0 0 1px #0c191888;outline-width:1px}
+#targets.wide.pair span:not(:first-child){display:none}
+#fingerWahl{display:flex;gap:6px;margin-top:9px}
+#fingerWahl button{display:grid;grid-template-columns:auto 1fr;gap:0 7px;flex:1;min-width:0;min-height:51px;padding:6px 9px;background:#0f1b18;color:#f4faf6;border:1px solid #ffffff21;border-radius:10px;justify-items:start;align-items:center;line-height:1.2;font-size:14px}
+#fingerWahl button[aria-pressed=true]{border-color:var(--digit,var(--tone));background:#264038}
+#fingerWahl b{grid-row:span 2;display:grid;place-content:center;width:24px;aspect-ratio:1;background:var(--digit,var(--tone));color:#08201b;border-radius:50%}
+#fingerWahl small{font-size:12px;font-weight:600;color:#c2d6d0;font-variant-numeric:tabular-nums}
+#fingerWahl.anschlag button{display:flex;justify-content:center;min-height:43px;font-variant-numeric:tabular-nums}
+#fingerWahl.anschlag button:not([aria-pressed=true]) b{color:#deede8;background:#2a3c36}
+@media(max-width:490px){
+ #fingerWahl button{padding:5px;gap:0 5px;font-size:13px}
+ #fingerWahl small{font-size:11px}
+ #fingerWahl b{width:20px}
+}
+@media(max-width:360px){
+ #fingerWahl{gap:4px}
+ #fingerWahl button{padding:5px 3px;gap:0 3px;font-size:12px}
+ #fingerWahl small{font-size:10px}
+ #fingerWahl b{width:17px}
+}
