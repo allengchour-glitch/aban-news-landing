@@ -352,3 +352,4 @@ gid://shopify/Product/16815011070343	Boxhandschuh Sanda Training
 gid://shopify/Product/16815267512711	Weltkarte Holzpuzzle 80 Teile
 gid://shopify/Product/16815807463815	Malachit-Stud-Ohrstecker – silberner geometrischer Stil
 gid://shopify/Product/16816980459911	Handbemalter Comic-Stift – 9 Nadelgrössen
+gid://shopify/Product/16820400030087	Klapphocker für Camping und Ausflüge
