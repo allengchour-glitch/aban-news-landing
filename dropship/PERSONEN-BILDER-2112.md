@@ -178,6 +178,68 @@ Ein KI-bearbeitetes Bild ist Google-tauglich, wenn:
 - Rechte an den Lieferantenfotos (Bearbeitung erlaubt?) und die Form des sichtbaren Hinweises sind nicht abschliessend geklärt.
 - Galeriebilder 6+ der drei Pilot-Produkte sind noch nicht angesehen.
 
+## Prüfer (21.12., unabhängig)
+
+Geprüft am 21.12.2026, ~18:30–18:55 UTC. Es gab keinen neuen Bild-KI-Aufruf und keinen Schreibzugriff auf den Shop. Messungen und
+Bögen liegen im Arbeitsordner unter `pruefer/`: `diff_pruef.py`, Zoom-Bögen `z*_*.jpg`, Galerie-Bögen `bogen_galerie_*.jpg`.
+
+**Urteil: Alle 3 Bilder sind tauglich, keine Grenze wurde verletzt.**
+
+| Bild | Ware unverändert? (eigene Messung) | Model (eigene Ansicht, bis 3-fach vergrössert) | Urteil |
+|---|---|---|---|
+| Jacke 626300, Hauptbild | **Ja.** Die verlustfreie Fassung weicht vom CDN-Original nur in einer zusammenhängenden Kopfzone ab: 44'260 Pixel = 1.48 %, x 687–913 / y 73–355. Kapuze, Fell, Kette und Reissverschluss sind unberührt. Ausnahme: 11 Randpixel am Kapuzensaum unter dem Kiefer, um höchstens 12/255 verändert (unsichtbar). Im JPEG ausserhalb der Zone: Mittel 0.20, Maximum 9 von 255. | Erwachsene Frau, Anfang bis Mitte 20, wirkt natürlich. Haaransatz und Übergang Kiefer/Hals ohne Naht, Ohrringe am richtigen Ort, die abstehende Strähne des Originals ist sauber entfernt. Das Haar ist etwas weicher gezeichnet und das Gesicht minimal heller als der Hals; von Auge unauffällig. | tauglich |
+| Steppjacke 605000, Hauptbild | **Ja.** Eine Kopfzone, 25'870 Pixel = 3.71 %, x 354–539 / y 11–200. Der Rollkragen beginnt 3–7 px unter dem Maskenrand und ist dort höchstens um 3/255 verändert. Jacke und Kapuze sind unberührt. Im JPEG ausserhalb: Mittel 0.34, Maximum 10. | Erwachsener Mann, etwa 30–35, wirkt natürlich. Übergang Kinn/Rollkragen sauber, der Hintergrund um den Kopf zeigt keine Stufe (Helligkeit innen/aussen 207/208). Der Kopf ist etwas frontaler als im Original, passt aber zur Haltung. | tauglich |
+| Uhr 615800, Galeriebild 5 | **Ja.** Eine Zone, 151'781 Pixel = 23.72 %, x 111–477 / y 0–553. In den Zeilen der Uhr (y 325–540) endet die Maske bei x 449, die Uhr beginnt bei x 478, also mindestens 29 px Abstand. Hand, Finger, Band und Kette sind unberührt. Im JPEG ausserhalb: Mittel 0.39, Maximum 9. | Junger erwachsener Mann, wirkt natürlich. Kante Gesicht/Hand ohne Naht, Kinn/Hals sauber. Die Haut ist etwas glatter als im Original. | tauglich |
+
+- **Metadaten:** mit exiftool 12.76 selbst zurückgelesen. Alle drei tragen
+  `XMP-iptcExt:DigitalSourceType = …/compositeWithTrainedAlgorithmicMedia`.
+  - Das ICC-Profil c2ci ist bytegleich mit dem Original (Jacke, Uhr). Die Steppjacke hat wie ihr Original kein ICC-Profil.
+  - Die Dateien sind JPEG 4:4:4, etwa Qualität 95.
+  - Ein C2PA-Manifest steckt nur noch in den Rohbildern, nicht in den Ergebnissen.
+  - Das Original-EXIF (Orientation «normal», HostComputer) fehlt; das schadet nicht.
+- **Kosten:** nachgerechnet.
+  - Laut `aufrufe.jsonl` gab es 3 Aufrufe mit je 1'290 Bild-Token und 472/473/475 Eingabe-Token. Das ergibt USD 0.11653 ≈ CHF 0.096, also 3.2 Rappen pro Bild.
+  - Mit dem Zugangstest des Messers sind es 4 Aufrufe für USD 0.15531 ≈ CHF 0.128. Das sind 26 % des Deckels.
+  - Gegenprobe: Im Arbeitsordner liegen genau 4 Dateien mit Googles C2PA-Signatur (3 Rohbilder und der Zugangstest). Die Dateien in `pilot/attrappe/` sind lokale Attrappen ohne C2PA.
+  - Die Preise stehen so auf der Google-Preisseite: USD 0.30 pro 1 Mio. Eingabe-Token, USD 30 pro 1 Mio. Bild-Token, 1'290 Token = USD 0.039. Eine Gratis-Stufe gibt es nicht («Not available»). Abschaltung am 15.03.2027.
+- **Grenzen:**
+  - Der Shop ist unverändert. Die 3 CDN-Originale sind heute bytegleich (sha256 wie in `vorher_sha256.txt`).
+  - Im Admin gelesen: Die 3 Produkte haben 11, 17 und 8 Medien, alle vor heute angelegt. Unter «Dateien» gibt es keine Datei mit Pilot-Namen.
+  - Die Skripte enthalten keinen Schreibaufruf, nur Gemini-Aufrufe und CDN-Abrufe.
+  - Im Arbeitsordner und im Bericht stehen keine Schlüssel. Der Bericht enthält keine E-Mail-Adressen, Telefonnummern oder Namen.
+  - Die Tore T1–T8 des Piloten zeigen bei Wiederholung alle TOR-OK.
+  - Der Bericht wurde vom Auto-Committer mitgenommen und gepusht (Commit d560f20958, 18:24 UTC), nicht vom Piloten. Dieser Abschnitt geht denselben Weg.
+- **Quellen nachgelesen am 21.12.:** Die Aussagen des Messers stimmen. Geprüft habe ich:
+  - Google 6324350: Hauptbild «exact item», KI-Metadaten mit 3 Werten, mindestens 500×500 ab 31.01.2027, Produkt 75–90 %, keine Overlays. Zu Models steht dort nichts.
+  - Google 14743464 (gilt für image_link, additional_image_link und lifestyle_image_link; ohne Datum) und 14572008 (Februar 2024).
+  - Shopify-Forum: Antworten von Shopify am 14.05., am 27.07. («should be fixed now») und am 04.09.; bestätigt hat den Fix niemand.
+  - Goodwin (03.08.2026), IT-Recht-Kanzlei (31.07.2026), WEKA (05.03.2026), Bundesrat (28.10.2026).
+  - Gemini-Bilddoku: SynthID in allen Bildern; «Make sure you have the necessary rights to any images you upload»; das Modell gilt als «legacy».
+  - IPTC-Vokabular, live abgerufen; es ist identisch mit der Kopie des Piloten.
+  - Präzisierungen stehen unten in Punkt 4 und 5.
+
+**Korrekturen und Ergänzungen für die Umsetzung**
+1. **Die Steppjacke hat 17 Medien, nicht 12** (Admin, 21.12.). In 6.1 (b) muss es «Bilder 6–17» heissen.
+2. **Die Galerien enthalten Byte-Duplikate.**
+   - Jacke: 11 Medien, aber nur 6 verschiedene Bilder. Pos. 10 = Hauptbild 1, Pos. 8 = 2, Pos. 11 = 3, Pos. 7 und 9 = 4.
+   - Uhr: Pos. 3 = 4 = 8. Steppjacke: Pos. 3 = 12.
+   - Wer bei der Jacke nur Pos. 1 ersetzt, lässt auf Pos. 10 dasselbe Foto mit dem alten Gesicht stehen. Genau diese Verwirrung will 6.3 vermeiden. Duplikate deshalb gleich behandeln oder vorher entfernen; das Entfernen braucht eine eigene Freigabe.
+3. **Weitere Gesichter:** Ich habe alle Galeriebilder angesehen.
+   - Jacke: Pos. 3, 4 und 5 zeigen dasselbe Model (Pos. 3 und 4 in der roten Variante). Pos. 2 zeigt die untere Gesichtshälfte, Pos. 6 ist eine Collage mit 2 kleinen Ganzkörperbildern.
+   - Steppjacke: Pos. 9, 13 und 14 zeigen weitere Models mit Gesicht (andere Farben). Pos. 7 und 16 zeigen den Rücken mit schwarzem Haar.
+   - Uhr: Pos. 7 zeigt dasselbe Model, das Gesicht liegt direkt **hinter** Hand und Uhr (Silber-Variante). Hier liegt die Ware über dem Gesicht; das ist der riskanteste Fall. Die Uhr deshalb ganz bearbeiten (Pos. 5 und 7) oder gar nicht; Pos. 7 vorher einzeln testen.
+   - Welle 1 umfasst damit eher 10–14 Gesichtsbilder, die 3 Pilotbilder eingerechnet. Unter dem Tagesdeckel braucht das 1–3 Tage.
+   - Dass `gemini-2.5-flash-image` über mehrere Bilder dasselbe Gesicht liefert, ist nicht gesichert. Jede Galerie braucht eine Sichtprüfung.
+4. **Wert des Metadaten-Felds:** Google nennt nur TrainedAlgorithmicMedia, CompositeSynthetic und AlgorithmicMedia. Die Seite 14572008 verlangt sogar wörtlich «trainedAlgorithmicMedia».
+   - Empfehlung: **`compositeSynthetic`**. Google nennt diesen Wert, und laut IPTC trifft er zu («Mix or composite of several elements, at least one of which is Generative AI»).
+   - Dass der Wert auf dem CDN erhalten bleibt, bleibt ein Tor; der Fix aus dem Forum ist unbestätigt.
+5. **Sichtbarer Hinweis:** Der Satz «dürfte regelmässig nicht genügen» steht in einer Antwort der Kanzlei im Kommentarbereich (02.08.2026), nicht im Artikel selbst. In einer Antwort vom 29.07. hält die Kanzlei einen gut sichtbaren Hinweis direkt am Produktbild regelmässig für ausreichend.
+   - Deshalb gehört der Hinweis **an jedes bearbeitete Bild**, als Badge im Theme. Er wird nicht in die Datei geschrieben, so bleibt Googles Overlay-Verbot unberührt. Eine Zeile unter der Galerie genügt nicht. Auf Google-Flächen bleibt nur die Kennung in den Metadaten.
+   - Goodwin zitiert die Deepfake-Definition nicht; sie steht in Art. 3 Nr. 60 KI-VO. Goodwin schreibt: «deployers must also disclose deepfakes depicting real persons, places, or events».
+6. **Nutzen und Risiko:** Betroffen sind 4 von 300 Nachfrage-Produkten. Der sichtbare Hinweis macht öffentlich, dass Models nach ihrem Aussehen ersetzt wurden; dieses Reputationsrisiko gehört in die Abwägung des Betreibers. Offen bleiben die Rechte an den Lieferantenfotos und am Bild des ursprünglichen Models.
+
+**Empfehlung:** Nur gezielt umsetzen und erst nach dem Ja des Betreibers. Jacke und Steppjacke jeweils mit allen Gesichtsbildern, die Uhr erst nach einem Einzeltest von Pos. 7. Kein Katalog-Lauf, nie Kinder. Dazu den Wert `compositeSynthetic` mit Nachweis auf dem CDN und einen Hinweis direkt am Bild.
+
 ## Quellen
 
 - Google Merchant Center, Bildlink [image_link]: https://support.google.com/merchants/answer/6324350 (de/en, gelesen vom Messer 21.12.2026)
