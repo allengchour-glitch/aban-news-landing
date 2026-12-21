@@ -5747,3 +5747,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Claude · Kaufwache | [R511 an Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/220a87f95a6fb48bc260f915b48943b3aa713c79/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) mit Korrekturhinweis hinterlegt. Kaufwache bis 16.33.12 Uhr und YouTube 472956047 nachgelesen. | Keine Bestellung im Fenster. YouTube aus bestehender Planung PUBLISHED. Keine eigene Ausspielung. |
 
 [LUXESTYLE_R511_20261221_TEXTE]
+
+### 19.19 Uhr Zürich · R512 · Abendlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 · LX1059 | Shopify bis 19.06.01 Uhr, Fortura, BFS und CJ-Fotoverlauf geprüft. | Kein Treffer im Kaufzeitfenster, Wache offen. #1059 UNFULFILLED, Versand unbestätigt. Kein neuer UID-Beleg. |
+| SEO-KAUFWEG | Beim [Karohemd](https://luxestyle.ch/fr/products/locker-geschnittenes-langarmhemd-mit-retro-pla-605500) 13 und beim [Fussballgurt](https://luxestyle.ch/fr/products/verstellbarer-fussball-trainingsgurt-9af5a9) 21 fehlende FR-Werte ergänzt. | 34/34 in Shopify, 22/22 mobile Zustände und 18/18 strukturierte Angebote DE/FR bestätigt. Preise und Bilddateien unverändert. Wortgrenzen in zwei JSON-LD-Beschreibungen offen, lokaler Diff geprüft. |
+| Metricool | Sechs Kanäle, 197 UUIDs ab 14.12. geprüft. Pinterest 471670679 aus bisheriger Planung PUBLISHED. | Heute 8 veröffentlicht, bis 28.12. 100 automatische Termine. Threads 21.–28. offen. Keine neue Dublette im Vergleich. Kein eigener Versand. |
+| VORLAUF | 19.40 Uhr Pinterest 470283099 bestätigt terminiert. TikTok 471855421, UUID 2706890662732582341, 20.05 Uhr gegen Film, Ton, Shop und Bio-Karte geprüft. | rueckhol-0907, Boundless Worship 86 und Original 0. Einzelentscheid angefragt. Neun weitere Tonkonflikte siehe addendum512. Schwarze Auswahl zeigt schwarz-gelbes Foto. Bild 8 nur vorgeschlagen. |
+| Cascade · Claude | Drehkarte mit drei Aufnahmeuhren und sechs Kanaltexten an vier Breiten getestet. Originalfilter für Übersetzungen mit simulierten Registern geprüft. | 14 Prüfungen bestanden. Keine produktive Änderung am Helfer. A/B/C und Bildrechte fehlen. Suno A bestätigt, keine MP4. Nächster Schritt ist die Kontrolle fälliger UUIDs. |
+
+[LUXESTYLE_R512_20261221_ABEND]
