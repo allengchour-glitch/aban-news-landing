@@ -3599,3 +3599,5 @@ gid://shopify/Product/16820554924423	ok	Magnetische künstliche Wimpern · 10 Pa
 gid://shopify/Product/16820382400903	nicht-versendbar	Hantelset mit verstellbarem Gewicht
 gid://shopify/Product/16820423721351	ok	Faltbarer Bollerwagen mit Geländerädern
 gid://shopify/Product/16821101068679	ok	Portabler 3,5-Zoll-Holzkohlegrill
+gid://shopify/Product/16817639063943	nicht-versendbar	Reisekoffer aus Aluminium-Magnesium-Legierung
+gid://shopify/Product/16820463403399	ok	Whiskygläser-Set aus Glas · 6 Stück
