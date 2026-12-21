@@ -24039,3 +24039,16 @@ doppelwandige-isolierkanne-1-5l-601000	2501030842061601200	16	7.62	ok	landeseite
 gepolstertes-stuhlkissen-fur-liegestuhle-067264	1549230532112953344	16	17.42	ok	landeseite
 kinder-geschirr-set-aus-bambusfaser-623700	2501030654171624000	16	11.64	ok	landeseite
 u-formiges-nackenkissen-aus-memory-schaum-607900	2503130922171608200	16	11.11	ok	landeseite
+elegantes-v-ausschnitt-midi-kleid-mit-print-637000	2607211458541637600	16	9.54	ok	landeseite
+lcd-graffiti-zeichentafel-151168	1369954587636797440	7	9.37	ok	landeseite
+nackenmassagekissen-mit-airbag-knetfunktion-604600	2503100927451604900	16	8.73	ok	landeseite
+lassiges-v-neck-t-shirt-mit-kurzen-armeln-609200	2605290754311600000	16	7.28	ok	landeseite
+rc-kletterauto-1-16-offroad-modell-676224	1369500574948659200	7	25.36	ok	landeseite
+manuelle-espresso-kaffeemaschine-608400	2406140130291608600	16	9.94	ok	landeseite
+capybara-kissen-603200	2503100612131603500	16	11.45	ok	landeseite
+automatisches-haar-flechtsystem-fur-kinder-762112	1364471299124105216	7	20.88	ok	landeseite
+gemustertes-armelloses-damen-t-shirt-mit-rundh-632800	2605290535021633900	16	6.96	ok	landeseite
+beauty-gesichtskissen-mit-memory-schaum-614500	2503100337581614700	16	10.77	ok	landeseite
+kuhlendes-kurzarm-polo-shirt-mit-schnelltrockn-638000	2605290517361630500	16	7.25	ok	landeseite
+kinder-buchweizenkissen-aus-baumwolle-605000	2503080900191605200	0	-	KEINE CH-Option → DRAFT	landeseite
+damen-hemd-mit-reverskragen-und-3d-effekt-617800	2605290403371618400	16	6.80	ok	landeseite

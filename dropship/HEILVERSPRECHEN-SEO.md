@@ -1,6 +1,6 @@
-# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-20 12:16 UTC
+# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-21 08:17 UTC
 
-Geprüft: 66502 aktive Produkte · SEO bereinigt: 1 · Fehler: 0
+Geprüft: 67346 aktive Produkte · SEO bereinigt: 0 · Fehler: 0
 
 ## Offen (Produkttitel selbst noch mit Muster → Hauptwache/Ersatztabelle)
 
@@ -16,12 +16,14 @@ Geprüft: 66502 aktive Produkte · SEO bereinigt: 1 · Fehler: 0
 - `herbalkrauter-akne-creme-30-ml-748480` — SEO-Titel: Herbalkräuter-Akne-Creme 30 ml | LuxeStyle CH
 - `haltungsstutz-gurtel-fur-rundrucken-1b5a86` — SEO-Titel: Haltungsstütz-Gürtel für Rundrücken | LuxeStyle CH
 - `korean-olive-young-akne-patch-102-stuck-625792` — SEO-Titel: Korean Olive Young Akne-Patch 102 Stück | LuxeStyle CH
+- `anatomisches-lehrmodell-zu-diabetes-605300` — SEO-Titel: Anatomisches Lehrmodell zu Diabetes | LuxeStyle CH
 - `waschbare-inkontinenz-pads-fur-senioren-630800` — SEO-Titel: Waschbare Inkontinenz-Pads für Senioren | LuxeStyle CH
 
-## Handles mit Krankheitswort (5) — Umbenennen nur mit 301, Betreiber-/Sichtprüfung
+## Handles mit Krankheitswort (6) — Umbenennen nur mit 301, Betreiber-/Sichtprüfung
 
 - `kuhlende-migrane-mutze-b228d4` — Kühlende Gel-Mütze für Kopf & Augen
 - `vein-cream-gegen-besenreiser-krampfadern-202304` — Vein Cream · Pflege für müde Beine
 - `lehrmodell-rheumatischer-handflachenlasionen-602900` — Lehrmodell rheumatischer Handflächenläsionen
 - `inkontinenzunterwasche-fur-senioren-grosse-s-9a2f29` — Inkontinenzunterwäsche für Senioren – Grösse S
+- `anatomisches-lehrmodell-zu-diabetes-605300` — Anatomisches Lehrmodell zu Diabetes
 - `waschbare-inkontinenz-pads-fur-senioren-630800` — Waschbare Inkontinenz-Pads für Senioren
