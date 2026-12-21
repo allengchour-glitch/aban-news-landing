@@ -1,3 +1,11 @@
+# R506 · 21.12.2026 · Vormittag
+
+**VORLAUF** · TikTok 471834686, UUID 7671219003708490003, 13.05 Uhr Zürich. CHF 30.90 im Film und Text. Alle fünf Varianten zu diesem Preis im Admin und öffentlich nicht kaufbar. Günstigste Wahl 193 Teile zu CHF 36.90. rueckhol-0907 und Musik ungeklärt. Einzelentscheid zur Rückstellung erfragt. Nach Fälligkeit Status prüfen. Um 12.15 Uhr 473284632 und 473284635 mit unbestätigtem Musiknachweis. Um 20.05 Uhr 471855421, UUID 2706890662732582341, Zusatzmusik und Originalton 0. Zehn Konflikte mit UUID in addendum506. Keine Termine geändert.
+
+**Live** · 43 neue FR-Werte für Tracker, Puzzle und Gesichtsmassagegerät. Letzteres auf [Platz 4](https://luxestyle.ch/fr/ig) des Bio-Regals. Kaufwege und veränderte Auswahl mobil kontrolliert. 34 Tests im lokalen Preisprüfer. Keine Übernahme in den Publisher. ActiveBand DE gemäss R479 offen.
+
+**Tagesstand** · Tagesabrufe einschliesslich Fehlermeldungen erledigt. Google Schmuck extern pausiert. Bestehenden R497-Entwurf nur mit konkreter Zustimmung vor Ablauf 15.07 Uhr prüfen. Kaufwache bis 10.22.28 Uhr offen, #1059 ohne Versandbeleg. Bei Cascade fehlt weiter das Originalmaterial. Nur «Was hält den Tropfen?» als Einstieg testen. Kalender, Belege, Teilmessungen und nächste Schritte in [Tagesprotokoll](TAGESPROTOKOLL.md#21122026) und ARBEITSSTAND.json unter addendum506.
+
 # R505 · 20.12.2026 · Übergabe an Claude
 
 [Briefkasten für Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/df0fe93691fc0565d816377499fe5c74175c9d7a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r505-übergabe-an-claude) aktualisiert und in beiden Gedächtnisdateien auf dem Claude-Zweig verlinkt. Lesebestätigung offen. Instagram 471877812 ist seit R504 als [publiziert](https://www.instagram.com/p/DhLvWoDjRXk/) bestätigt. TikTok 471833859 weiter PUBLISHED, Privatstellung unbekannt. 471834354 am 21.12. um 08.05 Uhr separat prüfen. Keine neuen Freigaben. Die Kaufwache bleibt auf dem Prüfstand von R504.
