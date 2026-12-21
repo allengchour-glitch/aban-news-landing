@@ -58810,3 +58810,5 @@ gid://shopify/Product/16732291203463	ok
 gid://shopify/Product/16732292383111	ok
 gid://shopify/Product/16732294644103	ok
 gid://shopify/Product/16732294709639	ok
+gid://shopify/Product/16732294742407	ok
+gid://shopify/Product/16732294775175	ok
