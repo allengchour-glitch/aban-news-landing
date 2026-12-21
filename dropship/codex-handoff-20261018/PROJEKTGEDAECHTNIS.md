@@ -1,3 +1,9 @@
+# R508 · 21.12.2026 · Suno
+
+Nur [Licht auf Gold A](https://suno.com/song/0b911596-234a-49ed-9b5b-121fee983e86) aus R498 für Cascade Modell 1. Pro-Beleg und Download im verbundenen Konto bestätigt. Original und 18-Sekunden-WAV stimmen mit R498 überein. Keine Stimme. Drei Hörschleifen und gleichnamige Schnittpunkte bei 4, 10 und 15 Sekunden. Pegelanstiege 20, 0 und 5 ms nach dem Bildwechsel. Die Taktzeiten der acht Originale separat halten. Dateien und Prüfsummen in addendum508. Keine neuen Credits.
+
+Shopify und privater Materialeingang ohne neue Originale. Die Kameraaufnahmen A/B/C mit Werbe- und Bearbeitungsrechten sowie die Filmabnahme fehlen. Keine Ausspielung. Letzte Kaufprüfung aus R506 und Übergabe R507 bleiben massgebend.
+
 # R507 · 21.12.2026 · Manuelle Hilfe für Claude
 
 [Übergabe und lokale Prüfungen](https://github.com/allengchour-glitch/aban-news-landing/blob/4b878391e23a67e9146fcefebbe1c7b6340cd2fd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) auf dem Claude-Zweig verlinkt. Kenntnisnahme offen. Silber-Wächter am 12.12. mit 29 Treffern über der Grenze 25, am 20.12. 64. Beide geprüften Anlagen stammen laut Shopify von autopilot2. Konkreten Importweg anhand der Zeitpunkte prüfen. Kissenbezug als möglichen Farbnamen separat bewerten. Keine Ausnahme oder Statusänderung.
