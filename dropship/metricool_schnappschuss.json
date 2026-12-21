@@ -1343,8 +1343,11 @@
    "werte": {
     "YTEV01": 15.0,
     "YTEV04": 44.0,
-    "YTEV02": 11550.0
-   }
+    "YTEV02": 11550.0,
+    "YTEV13": 10348.0,
+    "YTEV05": 2.0
+   },
+   "nachtrag": "YTEV13, YTEV05 nachgetragen 2026-12-21 19:02 UTC (Prüfer-Befund: fehlten in der Erstanlage) — Konnektor getAnalyticsDataByMetrics, gleiches Fenster 21.11.–20.12., YTEV01/04/02 dabei unverändert bestätigt"
   },
   "pinterest": {
    "von": "2026-11-21",

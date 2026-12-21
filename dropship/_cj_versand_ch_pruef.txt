@@ -24472,3 +24472,14 @@ outdoor-rucksack-fur-uni-reise-und-berg-621800	2407021008371622100	16	14.08	ok	l
 wasserdichter-motorradhelm-rucksack-624600	2407010451201624800	7	34.02	ok	landeseite
 motorrad-rucksack-hartschale-619400	2407010356101619600	16	22.98	ok	landeseite
 funktionaler-canvas-rucksack-600800	2407010152211601000	16	10.09	ok	landeseite
+business-multifunktionsrucksack-622100	2406161113341622300	16	22.73	ok	landeseite
+kulturbeutel-aus-echtleder-610600	2406160951381610800	16	11.61	ok	landeseite
+outdoor-reise-und-wanderrucksack-614700	2406160848291614900	16	28.48	ok	landeseite
+litschi-muster-laptop-rucksack-aus-rindsleder-515712	1798261085934596096	16	19.16	ok	landeseite
+business-commute-laptop-rucksack-aus-leder-294784	1798232052677095424	16	16.68	ok	landeseite
+wasserdichte-freizeit-brusttasche-fur-herren-675648	1798186476274978816	16	13.37	ok	landeseite
+laptop-rucksack-fur-studium-freizeit-949056	1798184523876806656	16	17.88	ok	landeseite
+leder-rucksack-758464	1797963252509450240	16	20.43	ok	landeseite
+leichter-reise-rucksack-mit-grossem-fassungsve-050496	1797922383458742272	16	16.68	ok	landeseite
+smarte-fernbedienung-maus-fur-katzen-604200	2409210549391605200	7	6.92	ok	landeseite
+leichter-business-rucksack-fur-laptop-406336	1797857925256458240	16	11.50	ok	landeseite

@@ -112,3 +112,31 @@ Befund nebenbei: In der Umgebung stehen `METRICOOL_BLOG_ID` und `METRICOOL_USER_
 - `metricool_planer_wache.py`: leere Umgebungsvariablen → leeres userId/blogId (siehe Befund); kleine Korrektur `or`-Vorgabe als eigener Auftrag.
 - `automation/metricool-schedule.mjs` trägt die Vorgabe 6394001 (falsche Marke). Nicht geändert: der Poster ruht, die falsche Marke lässt ihn scheitern statt posten.
 - Pinterest: Vorlauf plant 4 Pins je Tag, die Takt-Wahrheit nennt 48 h — nicht angefasst. Threads unbespielt (Betreiber-Entscheid).
+
+## Nachtrag 21.12.2026, 18:45–19:05 UTC: Prüfer-Befunde behoben (Bauer, zweite Runde)
+
+Nichts gepostet, kein Metricool-Schreibzugriff (ein Konnektor-Lesezugriff für YouTube-Kennzahlen), kein Werbekonto berührt. Dateien atomar ersetzt.
+
+- **Ampel ohne stille Entwarnung:** Plan fehlt, unlesbar oder ohne «slots» → `⚠️ METRICOOL-ZEITEN: unklar (Plan …)`, nie mehr «0 Slots ausserhalb der Fenster».
+  Auch unlesbare Regeln und ein Absturz tragen jetzt ⚠️. Die Aufseher-Zeile in `engine_keepalive.sh` hat kein `[ -f … ] &&` mehr: fehlt das Werkzeug, steht
+  `⚠️ METRICOOL-ZEITEN: unklar (Werkzeug fehlt, abgestürzt oder > 90 s)` statt nichts.
+- **Sperrfenster auch im Rückfall:** `metricool_zeiten.raster_fuer_planung` ersetzt eine Rasterzeit im Fenster durch die Entscheid-Zeit aus dem Schnappschuss
+  (YouTube 07:20 → 10:05, auch bei altem oder ungültigem Schnappschuss). Ohne gültigen Entscheid entfällt die Zeit (⚠️ in der Ampel, Takt −1).
+  `social_vorlauf.py` prüft das Fenster zusätzlich selbst (`_sperr_netz`): kein neuer Slot im Fenster, auch nicht durch den Versatz und auch dann nicht, wenn
+  `metricool_zeiten.py` fehlt oder scheitert. Gegenprobe auf einer Kopie des echten Plans (8 Läufe, 48 h): gültiger Schnappschuss → alte und neue Fassung
+  identisch (19 neue Slots); Schnappschuss fehlt → alte Fassung 2 YouTube-Slots um 07:20 (29./30.12.), neue 0.
+- **Leere Umgebungsvariablen:** `METRICOOL_BLOG_ID`/`_USER_ID` stehen leer in der Umgebung. Jetzt gilt «leer = Vorgabe» (`… or "6227837"`) in
+  `metricool_planer_wache.py` (damit auch im Vorlauf), `post_adressen_nachtrag.py`, `reel_kadenz_wache.py` und `metricool_zeiten.marke_nutzer()`;
+  eine fremde Marke bricht ab. Die JS-Poster nutzten schon `||`. Der Selbsttest durchsucht `automation/` nach dem alten Muster.
+- **Ungefangene Mutanten des Prüfers** (Format-/Auffrisch-Rückfall nur ℹ️, fremde Marke, unlesbarer Plan, Tageskappe nach Termin statt Rasterplatz,
+  Kappe ohne die Slots desselben Laufs, nicht hermetischer Vorlauf-Test) haben jetzt je einen Testfall. **Analytics:** YTEV13 = 10'348 und YTEV05 = 2
+  (21.11.–20.12.) im Schnappschuss nachgetragen; YTEV01/04/02 beim selben Abruf unverändert bestätigt.
+- **Tests:** `metricool_zeiten.py --selbsttest` 72 → 96 Prüfungen, `--mutation` 38/38 → 59/59, `social_vorlauf.py --selbsttest` 133 → 145 Prüfungen
+  (gibt jetzt die Zahl aus), `metricool_planer_wache.py --selbsttest` grün. Die drei Einträge in `tools/taegliche_pruefungen.py` über den echten Startweg ✅.
+- **Rückbau** (Prüfer-Befund): nur über den Schnappschuss (Format auf die Zeiten vom 18.10. zurückstellen, danach `--selbsttest`), nie per
+  `git checkout` von `social_vorlauf.py`: die Fassung vor dem 21.12. hat keine Tageskappe und legte am 28.12. einen dritten Reel um 20:15 an.
+- **Die 7 YouTube-Shorts 22.–28.12. um 07:20** (gelesen 19:01 UTC): alle PENDING mit autoPublish. Die drei 07:20-Shorts vom 19.–21.12. sind erschienen.
+  Einen sicheren Repo-Weg zum Verschieben gibt es nicht: Der ERSETZE-Weg der Poster tauscht den Inhalt per PUT und lässt den Plan-Termin stehen.
+  Ein in Metricool gelöschter Post öffnet den Slot wieder, und der Vorlauf füllt ihn zum alten Termin, also wieder um 07:20. `--notbremse` löscht
+  alle künftigen Posts, und `--pruefen` kennt das Fenster nicht als Befund. Ein Verschiebe-Weg (PUT nur mit neuem `publicationDate`, Rücklesen,
+  Plan-Termin im selben Lauf nachführen) wäre ein eigener Auftrag.
