@@ -20,6 +20,12 @@
 
 
 
+## 🔍 Google-Gratis-Einträge fast unsichtbar (21.12.2026 ~15:30 UTC, Befund vor Workflow wf_4a561cc9-800)
+- Merchant 5797470070 ORGANIC: KW 23.11. 1'484 Impr./18 Klicks, 30.11. 1'380/34, 07.12. 715/20, 14.12. 993/3 — bei ~67k aktiven Produkten. Stichprobe 5'000 Angebote: 90 % ELIGIBLE → Zulassung ist NICHT der Engpass.
+- Google-Titel = SEO-Titel + bei Mehrvarianten der (oft englische) Variantentitel: «Magnetische Wimpern «Set» – natürlich | LuxeStyle CH KS02 4Fuller-A Set Of Neutral Box». Shop-Suffix «| LuxeStyle CH» in praktisch jedem Merchant-Titel.
+- Preisvergleich (Market Insights): viele Angebote 1,5–2,6× über Google-Vergleich (Party Skibrille 24.90 vs 9.54, aber EK 16.65 → nicht senkbar; Hüfttasche 24.90 vs 8.88).
+- ChatGPT-Verweise sind NICHT eingebrochen (Nov–Dez ~16–41/Tag, Rauschen). Meta-Werbekonto act_1009159934884793: 14.–21.12. keine Auslieferung → die Bot-Welle ab 18.12. kommt NICHT aus unserem Meta-Konto (Kandidat: Shopify Marketing-Autopilot, Regionen vom Betreiber am 21.12. auf CH+LI gestellt; nicht bewiesen).
+
 ## 🎄 Laufband bis Weihnachten (21.12.2026 ~15:00 UTC, Betreiber «mach selbständig … ohne zu fragen» auf die Laufband-Frage)
 - Live-Theme 214565814663 `sections/header-group.json` (md5 1b0a18b1… → 13fb5250…): Geschenkkarte zuerst mit «🎁 Zu spät für die Post? Digitale Geschenkkarte ab CHF 25 – kommt sofort per E-Mail», CH-Lager-Werbung (Plüsch/Spielzeug ls_announce_xmas, Kostüme ls_announce_4) disabled; Versand/WELCOME10/Mengenrabatt bleiben. Werkzeug `automation/laufband_2112.py` (Selbsttest mit Gegenprobe, Trocken-Standard, md5-Tor), Sicherung `dropship/laufband-2112/header-group.json.vor-laufband-2112`, Rückweg `SCHARF=1 python3 automation/laufband_2112.py --zurueck`. 25.12.: Text zurück auf neutral (in Erinnerung trig_01DvhX4… ergänzt), CH-Lager-Blöcke bleiben aus.
 - Befund Verkaufsanalyse (dropship/MEHR-VERKAEUFE-2112.md): seit 18.12. 0 Käufe — Lieferung Asien «nach Weihnachten» + Bot-Welle ab 18.12. 16:00 UTC (~25k Bot- und ~6.7k bot-artige «human»-Sitzungen, mobil, 6 s, 99 % Absprung, Start zeitgleich mit TikTok-/Meta-Katalog-Verbindung, nicht bewiesen).

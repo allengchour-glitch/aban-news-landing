@@ -311,3 +311,4 @@ CJLY292897401AZ	2026-12-21	schnitt 3: UNGEEIGNET: nur 5.8 s sauberes Material (<
 2074734645383774210	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: eingebranntes Logo/Einschub bei [180, 164, 52, 22]; eingebranntes Logo/Einschub bei [14, 192, 234, 230]; eingebranntes Logo/Einschub bei [8, 388, 86, 78]; Fremdtext: eingebranntes Logo/Einschub
 CJJT191512801AZ	2026-12-21	FREMDMARKE: TELEISIN
 CJYZ129111501AZ	2026-12-21	schnitt 3: UNGEEIGNET: nur 4.3 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+CJBJPFMB00479-Cream	2026-12-21	FREMDMARKE: Pudaier
