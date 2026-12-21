@@ -74,3 +74,6 @@ Seit 17.12.: Bessere Produkte 1712 CHF 14.48 / 36 Klicks / 3396 Impr. / 0 Conv.;
 
 ## Lauf 21.12. 12:06 UTC
 Bessere Produkte 1712: CHF 21.64 · 54 Klicks · 5036 Impr. · 0 Conv. (ENABLED). Schmuck 1712: CHF 1.78 · 5 · 642 · 0 (PAUSED seit 21.12. ~07:45, Betreiber). Top-Produkt Senioren-Smartwatch CHF 4.72/11 Klicks, Fitness-Tracker 4.25/10, Plüsch Berner 2.53/8. Stopp-Regeln (≥ CHF 30 / Produkt ≥ CHF 8) nicht erreicht → nichts geändert. Hinweis: Ad-Titel zeigen noch alte SEO-Titel mit «| LuxeStyle CH» — Google übernimmt die neuen Titel vom 21.12. mit Verzögerung.
+
+## 21.12.2026 ~15:35 UTC · Kampagne pausiert (Werbefreigabe des Betreibers)
+«Bessere Produkte 1712» 24637553211 ENABLED → PAUSED (Adspirer `pause_campaign`), zurückgelesen per HYPD-GAQL: 5 von 5 Kampagnen PAUSED. Schlussstand 17.–21.12.: CHF 22.85 · 59 Klicks · 5'291 Impr. · 0 Conv. (heute CHF 2.85/10 Klicks). Die 8-h-Kette endet; ab jetzt tägliche Werbe-Wache (nur lesen) und Neustart-Entwurf am 26.12. Regeln: `dropship/ADS-AUTOMATION-2112.md`.
