@@ -144,3 +144,4 @@ trig_01VmmeY4MgjQrAdtqBpNAbqz	einmal	2026-12-21T12:23:00Z	Weiter verbessern bis 
 trig_01FRMrHm9zUzxshdKke4otD8	einmal	2026-12-21T20:08:00Z	Google Ads Kontrolle	Kette 8h, Schmuck pausiert
 trig_01DPbwTBnvkCZGPw6JEs16At	einmal	2026-12-21T14:26:00Z	Weiter verbessern bis Verkauf	Kette 2h: Bestellungen, Zoho Eldris/EAS, DE-Tore, Index-Haken
 trig_011KQgJUqU39xg4or9W6iuCr	einmal	2026-12-21T16:27:00Z	Weiter verbessern bis Verkauf	Kette 2h: Bestellungen, Zoho Eldris/EAS, DE-Tore, Index-Haken, mehr-verkaeufe-Bericht
+trig_01DvhX4GymDWpMW2sVnNhy4f	einmal	2026-12-25T06:37:00Z	Gutschein-Satz weg + Nach-Weihnachten-Texte	SCHARF=1 python3 automation/gutschein_xmas_2112.py --nach-weihnachten, dann --pruefen

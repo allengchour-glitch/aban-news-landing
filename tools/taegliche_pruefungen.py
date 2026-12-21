@@ -153,6 +153,10 @@ PRUEFUNGEN = [
     ("MERCHANT-KLASSEN-TEST", ["python3", "automation/merchant_sperren_klassen.py", "--selbsttest"], "exit", "--selbsttest"),
     # 21.12.2026: Overlay-Fälle dürfen nicht als «variantenbild»-Vermerk liegen bleiben (Ampel OVERLAY-STAU im Aufseher).
     ("OVERLAY-STAU-TEST", ["python3", "automation/overlay_stau_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 «mach mehr verkäufe» (dropship/MEHR-VERKAEUFE-2112.md): bis 24.12. Geschenkkarten-Satz auf 6 Landeseiten + Karte auf Platz 1 (weihnachten-2026,
+    # uhren-auswahl); ab 25.12. ⚠️, solange der Satz noch steht (→ SCHARF=1 … --nach-weihnachten). Dazu Klasse «Kollektionstext verspricht Moissanit/Edelstein/Zertifikat ohne aktives Produkt».
+    ("GUTSCHEIN-XMAS", ["python3", "automation/gutschein_xmas_2112.py", "--pruefen"], "exit", "--pruefen"),
+    ("GUTSCHEIN-XMAS-TEST", ["python3", "automation/gutschein_xmas_2112.py", "--selbsttest"], "exit", "--selbsttest"),
     # 15.12.2026: sichtbarer deutscher Theme-Text ohne fr-Übersetzung (13 Lücken am 15.12. geschlossen), nur melden.
     ("FR-THEME-TEST", ["python3", "tools/fr_theme_luecken.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MENUE-UNTERKAT-TEST", ["python3", "automation/menue_unterkat_ordnen.py", "--selbsttest"], "exit", "--selbsttest"),

@@ -22,7 +22,7 @@ Sicherungen: `dropship/mehr-verkaeufe-2112/sicherung_gutschein_xmas.json` (DE-/F
    Bei den zwei Familien-Seiten steht er direkt hinter der Einleitung von `kollektion_landing_1612.py` (deren Wache: 3/3 aktuell, 0 Befunde).
    Block «Spielzeug ab Schweizer Lager» (`<!--lx-vor-weihnachten-->`) aus weihnachten-2026 DE+FR und weihnachtspyjama-familie FR entfernt.
    uhren-auswahl hatte keine FR-Übersetzung → ganze FR-Fassung neu (Gutschein-Absatz + übersetzter Text).
-2. **weihnachten-2026**: Geschenkkarte Platz 1, Plätze 2–48 nur aktive Ware ohne CH-Lager/Kostüm/Plüsch (124 Moves). Vorher `----G` + 43 × CH-Lager in den ersten 48, nachher `G` + 47 × Direktversand-Ware.
+2. **weihnachten-2026**: Geschenkkarte Platz 1, Plätze 2–48 nur aktive Ware ohne CH-Lager/Kostüm/Plüsch (124 Moves). Vorher 44 von 48 vorderen Plätzen CH-Lager/Kostüm/Plüsch (Geschenkkarte Platz 5), nachher `G` + 47 × Direktversand-Ware.
 3. **uhren-auswahl**: Geschenkkarte hinzugefügt (20 → 21 Produkte) und auf Platz 1.
 4. **premium-schmuck**: Satz korrigiert → «Schmuck mit feiner Verarbeitung — Ketten, Ohrringe und Armbänder in Gold- und Silberoptik, mit Perlen oder Zirkonia» (DE+FR); Sortierung CREATED_DESC → BEST_SELLING.
 - Rücklesen Admin: 6/6 DE-Block, 6/6 FR-Block, 0 Altblock, 0 «Moissanit»; Wache `GUTSCHEIN-XMAS: ok (xmas, 6 Kollektionen …)`.

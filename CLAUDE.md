@@ -460,6 +460,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-21 · 🎁 **«mach mehr verkäufe»: Geschenkkarten-Absatz auf 6 Landeseiten DE+FR, Karte Platz 1 in weihnachten-2026 (CH-Lager/Plüsch aus den vorderen 48) und uhren-auswahl, premium-schmuck ohne falsches Moissanit-Versprechen + BEST_SELLING; Rückbau/Hebel 2 am 25.12. per Erinnerung. Kopftext der Kollektion = erster Teil mit wörtlich `<p>` — `<p class=…>` landet nur unten in «Details».** `dropship/MEHR-VERKAEUFE-2112.md`
 - 2026-12-21 · 🥈 **Silber-Stau: 67 CJ-Silberprodukte seit 12.12. aktiv (Grind suchte CJ-Kategorie «925 Silver», Tor nur auf main) → 66 auf Entwurf, Tor `lib/silber_tor.mjs` in 3 Importern, Kategorie raus. Tore auf main schützen die Runner des Sitzungszweigs nicht.** `dropship/SILBER-STAU-2112.md`
 - 2026-12-21 · 🛎️ **Zeitplan-Actions scheiterten still: fortura-bestand 19× rot (Secrets veraltet), silber-waechter 9× rot (64 Silber-Produkte über Obergrenze, bleiben aktiv). Wächter ACTIONS-ZEITPLAN (≥3 rot in Folge, Ursachen-Tabelle) täglich.** `dropship/ACTIONS-ZEITPLAN-2112.md`
 - 2026-12-21 · 📊 **Kollektionstexte-Versuch Zwischenmessung: kein Schaden, kein messbarer Effekt (Ausreisser eine Kollektion; GSC DiD 1.08), Entscheid 28.12.** `dropship/KOLLEKTIONSTEXTE-1207.md` §6

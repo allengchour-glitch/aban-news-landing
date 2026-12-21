@@ -5595,3 +5595,7 @@
 16820008452487	Farbe:5:5	2026-12-21	sporttasche-mit-trocken-wettscheidung-619840
 16820005077383	Farbe:3:3	2026-12-21	hundelernmatte-mit-dufttraining-051648
 16820004913543	Farbe:3:3	2026-12-21	silikon-universal-licking-bowl-fur-hund-katze-633900
+16820532543879	Grösse:2:2	2026-12-21	perlenarmband-aus-jinshen-holz-mit-108-perlen-552373
+16820526809479	Farbe:4:4	2026-12-21	schutzblech-set-fur-mountainbikes-2caf46
+16820526350727	Typ:6:6	2026-12-21	nagelsticker-fur-fussnagel-mit-3d-effekt-743872
+16820525793671	Ausführung:2:2+ki	2026-12-21	uhrenoffner-set-mit-halterung-46ff0c
