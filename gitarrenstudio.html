@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
 <link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=2">
-<link rel="stylesheet" href="gitarrenstudio-assets/musikauswahl.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/musikauswahl.css?v=2">
 <link rel="stylesheet" href="gitarrenstudio-assets/musikraum.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/songregal.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/vollbild.css?v=1">
@@ -75,7 +75,7 @@
   <div class="row"><h2 id="ladeTitel">Downloads</h2><button class="dismiss" aria-label="Downloads schliessen" autofocus><svg><use href="#close"/></svg></button></div>
   <section class="mitnehmen">
     <h3>Offline üben</h3>
-    <p>Alle Lektionen, Daniels Erklärungen und die Mitspielmusik auf diesem Gerät. Suno und Fragen an Daniel brauchen Internet.</p>
+    <p>Alle Lektionen, Daniels Erklärungen und die Mitspielmusik auf diesem Gerät. Live-Tabs, Suno und Fragen an Daniel brauchen Internet.</p>
     <progress id="ladeBalken" hidden aria-label="Fortschritt beim Speichern"></progress>
     <p id="ladeStand" role="status">Speicher wird geprüft …</p>
     <button class="prime" id="ladeStart" disabled>Offline speichern</button>
@@ -386,6 +386,7 @@
     <button id="stueckZurueck" aria-label="Alle Stücke" hidden><svg><use href="#next"/></svg></button>
     <div><h2 id="stueckKopf">Ganze Stücke</h2><p id="stueckArt" class="stueckArt"></p></div>
     <button class="dismiss" aria-label="Stücke schliessen"><svg><use href="#close"/></svg></button>
+    <a id="stLiveTabs" href="/gitarrenstudio-mitspielen"><svg aria-hidden="true"><use href="#wave"/></svg>Live-Tabs · Mit Tonprüfung<svg aria-hidden="true"><use href="#next"/></svg></a>
   </div>
   <div id="stueckListe" class="stueckListe"></div>
   <div id="musikraum" hidden></div>
@@ -542,7 +543,7 @@
 <script src="gitarrenstudio-assets/links.js?v=8" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=9" defer></script>
 <script src="gitarrenstudio-assets/nah.js?v=16" defer></script>
-<script src="gitarrenstudio-assets/app.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/app.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/vollbild.js?v=1" defer></script>
 </body>
 </html>

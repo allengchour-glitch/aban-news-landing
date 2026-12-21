@@ -174,8 +174,16 @@
     dialog.scrollTop = 0;
     refresh();
   };
-  window.addEventListener('online', () => { if (auto.checked || dialog.open) refresh(auto.checked) });
-  window.addEventListener('offline', () => { if (dialog.open) refresh() });
+  const liveTabs = $('stLiveTabs');
+  liveTabs.hidden = !online();
+  window.addEventListener('online', () => {
+    liveTabs.hidden = false;
+    if (auto.checked || dialog.open) refresh(auto.checked);
+  });
+  window.addEventListener('offline', () => {
+    liveTabs.hidden = true;
+    if (dialog.open) refresh();
+  });
   const url = new URL(location.href);
   if (url.searchParams.get('downloads') === '1') {
     url.searchParams.delete('downloads');

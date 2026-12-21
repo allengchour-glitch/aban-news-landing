@@ -2,6 +2,15 @@
 #stuecke[open]:has(#stueckListe:not([hidden]) .maLieder){
  display:flex;flex-direction:column;height:min(890px,calc(100dvh - 16px));gap:12px
 }
+#stuecke:has(#stueckListe:not([hidden]),#musikraum:not([hidden]) #mrStart:not([hidden])) .stueckHead{
+ flex-wrap:wrap;flex:none;--liveTabs:flex
+}
+#stLiveTabs{
+ display:var(--liveTabs,none);flex-basis:100%;align-items:center;gap:10px;min-height:46px;padding:6px 13px;border-radius:13px;
+ color:var(--tap);background:#19352f;font-size:15px;font-weight:800
+}
+#stLiveTabs svg:last-child{margin-left:auto;width:17px}
+#stLiveTabs:hover{background:#23483f}
 #stueckListe:has(.maLieder){gap:10px;min-height:0;flex:1}
 #stueckListe:has(.maLieder)>*{flex:none}
 #stueckListe:has(.maLieder) button::before{content:none}
@@ -70,6 +79,8 @@
 
 @media(max-height:500px) and (min-width:560px){
  #stuecke[open]:has(#stueckListe:not([hidden]) .maLieder){width:min(910px,calc(100vw - 12px));gap:7px;padding:9px 12px}
+ #stLiveTabs{flex-basis:auto;margin-left:auto}
+ .stueckHead .dismiss{order:1}
  #stueckListe:has(.maLieder){display:grid;grid-template-columns:max(250px,44%) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;gap:6px 12px}
  #stueckListe .maLieder{grid-area:1/2/-1/3}
  #stueckListe .maStatus{margin:0}

@@ -1,12 +1,12 @@
 {
-  "version": "243ff06a875faede378b",
-  "bytes": 155000843,
+  "version": "0ff2fc064661f261adf2",
+  "bytes": 155001708,
   "count": 262,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 41742,
-      "sha256": "6eadb8b8718c31db0b0708f76c94208c7c542f6bac6a3673da7fd769808e361c"
+      "bytes": 41941,
+      "sha256": "7a6e2beaff5c4370b6c78b13993bb8910657723b7a1c75411de6082d6d17f659"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -55,8 +55,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/app.js",
-      "bytes": 7528,
-      "sha256": "dd20ca0b74d392fabf2aa185d396706fdbbc685d8de8999f4cf7db09776e083d"
+      "bytes": 7666,
+      "sha256": "9991d1b18b200fa16afaf9876621602eece32b36132bc0704e9ef7f4f48c855a"
     },
     {
       "url": "/gitarrenstudio-assets/artikulation.js",
@@ -320,8 +320,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/musikauswahl.css",
-      "bytes": 5894,
-      "sha256": "daa20f20769ec958ec893fbc4ed7903c4a45fcce54d8b1cff779722879ab7549"
+      "bytes": 6422,
+      "sha256": "1c0a97a88de5d41ca40dbaf028e2a7bd23a537d29459cafc09eb71a626b9298a"
     },
     {
       "url": "/gitarrenstudio-assets/musikauswahl.js",
