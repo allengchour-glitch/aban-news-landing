@@ -1452,3 +1452,6 @@ slug:herren-stiefeletten-mit-dicker-sohle
 name:samtenerrollkragenpulloverfürdamen
 pid:15472066986369
 slug:samtener-rollkragenpullover-fur-damen
+name:alarmschaltermitcartoondesign
+pid:16816770646407
+slug:alarmschalter-mit-cartoon-design
