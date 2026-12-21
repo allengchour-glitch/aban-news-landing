@@ -23943,3 +23943,16 @@ ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
 anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
 trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
 mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+retro-armband-mit-tupfen-und-breitem-band-603300	2606290921051603900	16	5.06	ok	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+umhangetasche-fur-herren-wasserdicht-941184	1774968639163215872	16	13.03	ok	landeseite
+wasserdichte-reisetasche-fur-outdoor-sport-615700	2409270145551615900	16	21.30	ok	landeseite
+ladestation-fur-haarschneidemaschinen-480960	1358683181666144256	16	7.09	ok	landeseite
+leichte-umhangetasche-fur-alltag-und-reisen-053504	1774038761131745280	16	10.85	ok	landeseite
