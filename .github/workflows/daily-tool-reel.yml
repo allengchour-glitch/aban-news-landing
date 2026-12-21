@@ -24,8 +24,8 @@ jobs:
       contents: write
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Install deps (Pillow + ffmpeg)
@@ -67,7 +67,7 @@ jobs:
             echo "Keine Änderung an media/reels."
           fi
       - name: Upload reels (Artefakt)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ki-reels
           path: video-pipeline/ausgabe
