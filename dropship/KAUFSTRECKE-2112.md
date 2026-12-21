@@ -164,3 +164,10 @@ Geprüft wurden beide Entwürfe per HYPD, die 21 Artikel per Shopify-Admin-API u
 - **Entwurf `ns78fdr3ch0j3zcweqbaxeyryd8mhd06`** (validated, 1 Operation): «Schmuck 1712» ENABLED → PAUSED, sonst nichts. Die 7 beworbenen Produkte sind nachgeprüft: alle `cj-real`, keines mit ch-lager, profil-ch-lager oder fortura. Die Warnung R5_TOO_NEW betrifft nur die Lernphase und hindert die Pause nicht.
 - **Budgets unverändert:** beide CHF 5/Tag (Budgets 16191140356 und 16185967410), Strategie TARGET_SPEND. Kein Entwurf berührt Budgets.
 - **Hinweise, kein Fehler:** (1) Der JCB MIDI hat nur 2 Stück. Nach dem Ausverkauf meldet Google ihn als nicht vorrätig und die übrigen 20 laufen weiter. (2) Die Wurzel-Unterteilung meldet den Status PAUSED, war aber schon vorher so, und der Baum hat damit ausgespielt. (3) Titel «Plüsch Kuh mit braunen» ist abgeschnitten, das ist kosmetisch und eine eigene Klasse.
+
+### B3b Freigabe-Schritt (21.12., Unteragent): NICHT angewendet
+
+- Beide Entwürfe (`ns7dwfschmra7zryzb3gefz3d98mhbsb` Baum, `ns78fdr3ch0j3zcweqbaxeyryd8mhd06` Schmuck-Pause) stehen weiter auf `validated`, gültig bis 22.12. 07:23 UTC. `ns79rkmj28dp3gx3zn38ddrsh18mg9ps` ist `superseded`.
+- Grund: HYPD verlangt in `approve_change_draft` das wörtliche «ja» des Betreibers zu GENAU diesen Änderungen, nachdem er sie gesehen hat. Sein Satz «ja mach nur schweizer lager bis weihnachten …» (~07:10) fiel VOR den Entwürfen (07:23) und nennt weder die 21 Artikel noch die Schmuck-Pause; er kam zudem nur über den Workflow-Auftrag, nicht als eigene Nachricht. Das reicht nach HYPD-Regel nicht.
+- Zurückgelesen (GAQL, unverändert): «Bessere Produkte 1712» ENABLED, CHF 5/Tag; «Schmuck 1712» ENABLED, CHF 5/Tag.
+- Betreiber-Schritt: in der Hauptsitzung «ja» zu beiden Entwürfen (21 CH-Lager-Spielwaren à CHF 0.20, Rest ausgeschlossen + Schmuck pausiert, R5_TOO_NEW akzeptiert); dann approve + apply + Rücklesen.
