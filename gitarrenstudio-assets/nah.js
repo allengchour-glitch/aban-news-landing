@@ -177,6 +177,8 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
     if(mat==1&&p.y>7.24+.025*p.x*p.x-.22*max(0.,4.3-p.z)){mat=2;c=vec3(57.,36.,29.)/255.;}
     float ax=abs(p.x),vorne=smoothstep(2.,6.,p.z);
     bool bart=mat==3||(mat==2&&p.y<-.45&&p.z>2.);
+    bool lidhaut=mat==13;
+    if(lidhaut){mat=1;c=vec3(.859,.573,.416);}
     if(mat==1||bart){
       // Die Bartdichte wächst über Wange, Kinn und Oberlippe hinweg.
       // Alle Flächen teilen sich denselben Verlauf bis zur Haarwurzel.
@@ -184,7 +186,7 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       // An den Lidern und den Bartwurzeln den Lichtübergang zum
       // Gesicht abrunden. Der lokale Bezug folgt der Drehung des Kopfs.
       float innen=vorne*exp(-.203*q.x*q.x-.31*q.y*q.y);
-      float sockel=bart?.54:min(1.,1.91*innen);
+      float sockel=bart?.54:min(1.,1.84*innen);
       if(sockel>.005){
         vec3 flaeche=mat3(pose)*normalize(vec3(p.x*.093,p.y*.045,p.z*.123));
         N=normalize(mix(N,flaeche,sockel));
@@ -196,16 +198,27 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       float cheek=exp(-dot(w*w,vec2(.19,.39)));
       float under=exp(-.62*p.x*p.x-3.*(p.y+4.63)*(p.y+4.63));
       float lid=exp(-.32*q.x*q.x-.91*(q.y-1.16)*(q.y-1.16));
-      float linie=q.y-.81+.227*q.x*q.x-.044*q.x;
-      float crease=exp(-.56*q.x*q.x-36.*linie*linie);
-      float tear=q.y+1.15-.21*q.x*q.x;
-      float rim=exp(-.66*q.x*q.x-10.*tear*tear);
+      float tear=q.y+1.08-.18*q.x*q.x;
+      float rim=exp(-.57*q.x*q.x-11.*tear*tear);
       if(bart)c=vec3(.859,.573,.416);
       c=mix(c,vec3(.859,.573,.416),.85*min(1.,innen));
-      c*=vec3(.966,1.03,1.098);
-      c*=1.-vorne*(.154*socket+.22*under+.18*lid+.27*crease+.055*rim);
-      c+=vec3(.029,-.026,-.013)*vorne*cheek;
-      c*=1.-.17*smoothstep(4.7,7.4,p.y)-.078*smoothstep(5.6,9.8,ax);
+      c*=vec3(.952,1.025,1.091);
+      c*=1.-vorne*(.089*socket+.18*under+.095*lid+.049*rim);
+      c+=vec3(.037,-.024,-.012)*vorne*cheek;
+      c*=1.-.155*smoothstep(4.7,7.4,p.y)-.066*smoothstep(5.6,9.8,ax);
+      // Lidkante und feiner Umschlag folgen der Form beim Blicksenken,
+      // Lächeln und Blinzeln. Der Tränenkanal läuft nach innen rosa aus.
+      if(lidhaut){
+        float t=attr.r;
+        float w=attr.b*(1.-smoothstep(.69,1.,t));
+        float knick=t-.52+.046*q.x;
+        float breit=.115+.27*fwidth(t);
+        float falz=exp(-knick*knick/(breit*breit));
+        float rand=1.-smoothstep(.0,.34,t);
+        float wulst=exp(-69.*(t-.21)*(t-.21));
+        c*=1.+w*mix(.084*wulst-.095*rand,.132*wulst-.372*falz-.187*rand,attr.g);
+        c+=vec3(.057,-.059,-.042)*smoothstep(.73,1.63,-q.x)*rand;
+      }
       float nase=exp(-1.9*p.x*p.x-.34*(p.y+2.5)*(p.y+2.5))*vorne;
       // Umgebungslicht erreicht die Augenhöhlen und den Ansatz der
       // Nasenflügel nur indirekt. Alles sitzt im Bezugsraum des Kopfs.
@@ -216,46 +229,73 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       float fluegel=exp(-6.2*(ax-1.58)*(ax-1.58)-1.33*pow(abs(p.y+3.71),2.));
       float rille=exp(-6.8*(ax-1.76+.52*(p.y+4.13))*(ax-1.76+.52*(p.y+4.13))
         -.57*(p.y+5.)*(p.y+5.));
-      float augenrand=exp(-.45*q.x*q.x-14.*pow(abs(q.y+.65-.21*q.x*q.x),2.));
-      float unterlid=exp(-.63*q.x*q.x-6.*pow(abs(q.y+.84-.21*q.x*q.x),2.));
-      c*=1.-vorne*(.126*flanke+.13*fluegel+.128*rille+.124*mulde+.14*augenrand
-             +.116*socket+.076*lid+.073*under);
-      c+=vec3(.049,.04,.033)*(nase+vorne*(.80*bogen+.67*unterlid+.45*cheek));
+      float unterlid=exp(-.63*q.x*q.x-12.*pow(abs(q.y+.862-.17*q.x*q.x),2.));
+      float auge=exp(-.57*q.x*q.x-39.*pow(abs(q.y+.966-.171*q.x*q.x),2.));
+      c*=1.-.071*vorne*auge;
+      float ansatz=exp(-.26*q.x*q.x-1.78*(q.y-1.49)*(q.y-1.49));
+      float n=abs(ax-1.64+.33*(p.y+4.));
+      float falz=exp(-32.*n*n-3.2*(p.y+4.07)*(p.y+4.07));
+      float seite=exp(-7.2*(ax-1.27)*(ax-1.27)-5.7*(p.y+3.99)*(p.y+3.99));
+      c*=1.-vorne*(.117*flanke+.081*fluegel+.116*rille+.097*mulde
+             +.084*socket+.18*ansatz+.073*under+.22*falz);
+      c+=vec3(.043,.036,.029)*(nase+vorne*(.80*bogen+.67*unterlid+.45*cheek+1.32*seite));
+      c+=vec3(.06,-.015,-.017)*vorne*exp(-.35*p.x*p.x-.86*(p.y+3.8)*(p.y+3.8));
+      if(vorne>.1&&abs(p.y+4.32)<1.1&&ax<2.1){
+        float x=ax-.99;
+        float y=p.y+4.36-.245*x+.58*x*x;
+        float dist=length(vec2(x/.425,y/.159));
+        float weich=.23+.55*fwidth(dist);
+        float hohl=1.-smoothstep(.89-weich,1.+weich,dist);
+        float rand=exp(-5.*(dist-1.21)*(dist-1.21));
+        c*=1.+.14*rand;
+        c=mix(c,vec3(.198,.087,.072),hohl);
+        saum=1.-hohl;
+      }
       float schlaefe=smoothstep(4.77,7.96,ax)*exp(-.18*(p.y-2.85)*(p.y-2.85));
       c*=1.-.105*schlaefe;
       float px=max(fwidth(p.x),fwidth(p.y));
       float fein=1.-smoothstep(.06,.28,px);
       vec2 uv=vec2(p.x+.27*p.y-.41*sign(p.x)*min(p.z-8.,0.),p.y-.16*p.x);
       float korn=(quality<2&&fein>.001)?fleck(uv*vec2(12.,11.))-.5:0.;
-      c*=1.+.059*fein*korn;
+      c*=1.+.072*fein*korn;
       if(quality<2&&fein>.01){
-        float pore=poren(uv*8.7,px*8.7);
-        c*=1.-.104*fein*pore;
+        float pore=poren(uv*7.96,px*7.96);
+        c*=1.-.142*fein*pore;
         float weich=fleck(uv*vec2(2.21,2.08))-.5;
-        c+=vec3(.017,.009,.004)*weich*fein;
+        c+=vec3(.025,.013,.007)*weich*fein;
+        // Kleine Pigmentunterschiede im Wangenbereich.
+        float sommersprossen=smoothstep(.79,.99,fleck(uv*5.3));
+        c*=1.-.086*fein*sommersprossen*cheek;
       }
       if(p.y<.85&&(bart||ax<8.25)){
         float seite=max(ax-5.,0.);
-        float kante=-6.10+.49*(ax-2.85)+.27*seite*seite;
-        float bewegung=.21*noise1(3.4*ax)+.61*fein*korn;
+        float kante=-5.74+.51*(ax-2.85)+.29*seite*seite;
+        float bewegung=.11*noise1(3.4*ax)+.43*fein*korn;
         float wange=smoothstep(1.92,3.42,ax)*smoothstep(-1.54,1.68,kante-p.y+bewegung);
         float kinn=smoothstep(7.58,9.64,-p.y+bewegung+.70*exp(-2.21*p.x*p.x));
-        float lippe=exp(-1.95*pow(abs(p.y+5.71+.094*ax),2.))*(1.-smoothstep(2.52,3.63,ax));
-        float dichte=max(kinn,max(wange,.97*lippe*vorne))*smoothstep(-.6,2.,p.z);
-        if(bart)dichte=max(dichte,.04+.70*smoothstep(5.32,10.,-p.y));
+        float lippe=exp(-1.42*pow(abs(p.y+5.64+.15*ax),2.))*(1.-smoothstep(2.49,3.63,ax));
+        float saumBart=exp(-11.*pow(abs(p.y+5.04+.13*ax),2.))*(1.-smoothstep(2.,3.1,ax));
+        c*=1.-.195*saumBart*vorne;
+        lippe*=.83+.17*smoothstep(.04,.57,ax);
+        float dichte=max(kinn,max(wange,1.17*lippe*vorne))*smoothstep(-.6,2.,p.z);
+        if(bart)dichte=max(dichte,.14+.64*smoothstep(5.32,10.,-p.y));
         float stoppel=0.;
-        if(quality<2&&fein>.001)stoppel=fleck(vec2(13.46*uv.x-.36*p.x*p.y,5.7*p.y+.83*p.x))-.5;
+        if(quality<2&&fein>.001)stoppel=fleck(vec2(13.1*(uv.x-.019*p.x*p.y+.014*sin(3.4*ax+1.37*p.y)),4.2*p.y+.57*p.x))-.5;
         vec3 wurzel=mix(vec3(.286,.196,.155),vec3(.213,.142,.117),smoothstep(6.,11.,-p.y));
-        wurzel*=1.+fein*(.53*stoppel+.47*korn);
+        wurzel*=1.+fein*(.65*stoppel+.49*korn);
         float lichtung=exp(-.22*p.x*p.x-.34*(p.y+9.41)*(p.y+9.41));
         wurzel*=.9+.28*lichtung+.11*(1.-smoothstep(5.61,8.72,-p.y));
-        c=mix(c,wurzel,min(.95,dichte+.24*fein*korn*dichte));
+        c=mix(c,wurzel,clamp(dichte+.19*fein*korn*dichte,0.,.969));
         if(bart){
           diffuse=max(0.,(dot(N,L)+.33)/1.33);
           gloss=.014;saum=.56;shade=.63+.37*visibility;
         }
       }
     }
+    // Der Winkel im jeweiligen Haarbüschel bleibt beim Kopfdrehen fest.
+    // Unterschiedliche Haarwurzeln unterbrechen die regelmässigen Streifen.
+    bool locke=mat==14;
+    if(locke){mat=2;c=vec3(.198,.123,.091);}
     if(mat==2&&!bart) {
       bool braue=p.y<3.73&&p.z>5.55&&ax<6.4;
       // Der Wirbel am Scheitel teilt zwei Kammrichtungen. Engere
@@ -263,68 +303,92 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       float seite=smoothstep(5.12,8.03,ax);
       float f=p.y-.33*p.x+.064*p.x*p.x+.24*p.z+.13*sin(.78*p.x+.26*p.y);
       f=mix(f,.76*p.z-.49*ax+.086*p.y*p.y,seite);
+      if(locke){
+        float laenge=attr.r;
+        float quer=atan(attr.g,attr.b+.00001);
+        f=quer*1.56+.13*sin(.56*laenge+quer)+.034*sin(1.74*laenge+.73*quer);
+      }
       if(braue)f=p.y+.18*ax-.26*exp(-.61*(ax-4.)*(ax-4.));
       float px=fwidth(f);
-      float fein=1.-smoothstep(.08,.31,px);
-      float breiter=1.-smoothstep(.19,.67,px);
-      float grob=noise1(2.86*f+.11*p.x);
-      float strich=quality<2?noise1(11.42*f+.49*grob+.44*p.x):0.;
+      float fein=1.-smoothstep(.046,.207,px);
       float licht=exp(-.18*(p.y+.14*p.x-10.08)*(p.y+.14*p.x-10.08));
-      c=mix(c,vec3(.193,.135,.118),.55);
-      c*=1.+breiter*.17*grob+fein*.53*strich;
-      if(quality<2&&fein>.001){
-        float satt=1.-smoothstep(.036,.15,px);
-        c+=vec3(.122,.092,.058)*satt*(fleck(vec2(13.7*f,.81*p.x+.47*p.y))-.5);
+      c=mix(c,vec3(.177,.114,.092),locke?.32:.74);
+      if(quality<2){
+        float laenge=locke?attr.r:.81*p.x+.45*p.y;
+        float mantel=fleck(vec2(4.3*f,1.61*laenge))-.50;
+        float haar=fleck(vec2(12.32*f+.48*mantel,1.11*laenge))-.50;
+        float feinheit=fleck(vec2(23.67*f+.29*mantel,1.76*laenge))-.50;
+        c*=1.+fein*(.192*mantel+.38*haar+.233*feinheit);
+        c+=vec3(.067,.043,.022)*fein*max(0.,haar+feinheit);
       }
-      c+=vec3(.035,.019,.009)*licht;
-      if(braue)c+=vec3(.082,.063,.05)*(.6+smoothstep(4.4,6.3,ax));
-      gloss=braue?.018:.056;rough=braue?28.:18.;
-      saum=braue?.46:1.12;
+      c+=vec3(.021,.015,.009)*licht;
+      if(braue){
+        float flaum=fleck(vec2(11.*(ax-.18*p.y*(ax-1.1)),4.5*p.y))-.50;
+        float rand=1.-smoothstep(1.22,2.38,ax)+.46*smoothstep(4.4,6.3,ax);
+        c+=vec3(.108,.068,.05)*(.5+1.34*rand+.68*fein*flaum);
+        c*=1.+.32*flaum;
+        c+=vec3(.114,.079,.059)*smoothstep(.3,.89,1.-side);
+        N=normalize(mix(N,mat3(pose)*normalize(vec3(.098*p.x,.212,.93)),.79));
+      }
+      gloss=braue?.014:.019;rough=braue?28.:21.;
+      saum=braue?.46:.74;
       schimmer=vec3(1.,.81,.69);
     }
+    if(mat==15)return c*(.81+.22*visibility);
     if(mat==4){
       float rand=smoothstep(1.45,2.91,abs(p.x));
-      c*=vec3(.983,1.11,1.16)*(1.-.26*rand);
-      c*=1.-.19*smoothstep(-7.,-6.27,p.y);
-      gloss=.071*(1.-rand);
-      rough=33.;shade=.36+.64*visibility;
+      c=mix(c,vec3(.733,.403,.36),.66)*(1.-.19*rand);
+      c*=1.-.124*smoothstep(-7.,-6.27,p.y);
+      float v=1.-smoothstep(.046,.22,fwidth(p.x));
+      if(quality<2&&v>.01)c*=1.+v*.11*(fleck(vec2(13.*p.x+.91*p.y,4.*p.y))-.5);
+      N=normalize(mix(N,mat3(pose)*normalize(vec3(.137*p.x,-.11,.94)),.46));
+      gloss=.057*(1.-rand);
+      rough=26.;shade=.41+.59*visibility;
       schimmer=vec3(1.,.75,.74);
     }
     if(mat==5){
       float split=abs(fract(abs(p.x)*1.24+.015*p.y)-.50);
       float strich=1.-smoothstep(.08,.31,fwidth(p.x));
-      float seam=.125*strich*smoothstep(.394,.487,split);
+      float seam=.172*strich*smoothstep(.38,.496,split);
       float rand=min(1.,abs(p.x)*.35);
       vec3 ivory=vec3(.984,.926,.856)*(1.-seam-.48*rand*rand);
-      return ivory*(.70+.142*diffuse+.11*visibility);
+      return ivory*(.628+.148*diffuse+.11*visibility);
     }
     if(mat>=6&&mat<=8){
       // Iris, Reflex und Augapfel teilen sich eine Oberfläche. So
       // verschwindet die Pupille beim Blick nach unten nicht im Auge.
-      vec2 ort=vec2(p.x-sign(p.x)*3.22,p.y-.041*sign(p.x)-.053);
-      vec2 iris=(ort-blick*vec2(.47,.52))/vec2(.704,.69);
+      vec2 ort=vec2(p.x-sign(p.x)*3.237,p.y-.041*sign(p.x)-.039);
+      vec2 iris=(ort-blick*vec2(.47,.52))/vec2(.664,.67);
       float r=length(iris);
       float aa=clamp(fwidth(r)*.68,.025,.40);
       float u=atan(iris.y,iris.x+.00001);
       float fibre=(.13*sin(28.*u+3.*r)+.11*cos(18.*u-5.*r))*(1.-smoothstep(.04,.20,aa));
-      vec3 eye=mix(vec3(.57,.356,.153),vec3(.253,.31,.242),smoothstep(.34,.73,r));
-      eye*=.94+fibre-.34*iris.y;
+      vec3 eye=mix(vec3(.634,.46,.233),vec3(.282,.401,.367),smoothstep(.34,.76,r));
+      eye*=.98+fibre-.33*iris.y;
       eye=mix(eye,vec3(.060,.099,.112),smoothstep(.71,.96,r));
       eye=mix(vec3(.024,.038,.043),eye,smoothstep(.43-aa,.52+aa,r));
       float socket=length(ort*vec2(.58,.92));
-      vec3 white=vec3(.892,.834,.785)*(.906-.196*socket-.245*smoothstep(.01,.68,p.y));
+      vec3 white=vec3(.923,.879,.852)*(.92-.262*socket-.29*smoothstep(.02,.54,ort.y));
+      float innen=smoothstep(.97,1.46,-ort.x*sign(p.x));
+      white=mix(white,vec3(.543,.268,.221),.87*innen);
+      float rand=ort.y+.537-.209*ort.x*ort.x;
+      white+=vec3(.091,.066,.054)*exp(-197.*rand*rand);
       vec3 result=mix(eye,white,smoothstep(1.-aa,1.+aa,r));
-      float reflex=1.-smoothstep(.056,.165+aa*.57,length(iris-vec2(-.305,.29)));
-      float himmel=1.-smoothstep(.02,.13+aa*.41,length(iris-vec2(.395,.17)));
+      float reflex=1.-smoothstep(.066,.171+aa*.58,length(iris-vec2(-.305,.29)));
+      float himmel=1.-smoothstep(.031,.127+aa*.45,length(iris-vec2(.418,.21)));
       float glas=exp(-10.*(iris.x*iris.x+(iris.y-.44)*(iris.y-.44)));
       // Lidschatten und Reflex folgen der Augenkugel im Kopf.
-      float hautrand=smoothstep(.34,.95,abs(ort.x)*.42+abs(ort.y)*.52);
+      float hautrand=smoothstep(.23,.86,abs(ort.x)*.42+abs(ort.y)*.52);
       result*=.79+.134*visibility+.12*diffuse;
-      result*=1.-.15*hautrand-.20*smoothstep(.12,.52,ort.y);
+      result*=1.-.18*hautrand-.24*smoothstep(.125,.61,ort.y);
       result*=.99+.21*min(0.,blick.y);
-      return result+vec3(.98,.962,.89)*reflex+vec3(.55,.77,.96)*(.52*himmel+.13*glas);
+      return result+vec3(.98,.962,.89)*reflex+vec3(.55,.77,.96)*(.67*himmel+.154*glas);
     }
-    if(mat==10)return c*mix(.48,.66,smoothstep(-9.,-7.,p.y));
+    if(mat==9)return vec3(.163,.091,.068)*(.78+.21*diffuse);
+    if(mat==10){
+      if(p.y> -5.)return mix(vec3(.14,.049,.034),vec3(.53,.214,.16),.72*smoothstep(.17,.98,1.-side));
+      return c*mix(.53,.71,smoothstep(-9.,-7.,p.y));
+    }
   }
   if(mat==1){
     skin=1.;
@@ -334,7 +398,15 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       float sehne=abs(world.x)-1.57-.29*(world.y-25.);
       float falte=.085*exp(-1.16*sehne*sehne)-.061*exp(-.75*(sehne-1.1)*(sehne-1.1));
       c*=vec3(.924,1.022,1.092);
-      c*=.80+.17*smoothstep(27.,33.,world.y)*(1.-smoothstep(34.,39.,world.y))+falte;
+      // Halbschatten an Kragen und Kinn. Der Bart lässt nur einen
+      // kleinen Teil des Fensterlichts auf die vordere Halspartie.
+      float vorn=smoothstep(1.2,5.2,world.z);
+      float kehle=exp(-.75*world.x*world.x-.71*(world.y-30.)*(world.y-30.));
+      float untermKinn=smoothstep(28.,35.,world.y-.18*abs(world.x));
+      float kragen=smoothstep(24.4,27.,world.y-.062*world.x*world.x);
+      c*=(.865+.086*kragen+falte+.068*kehle)*(.90+.10*kragen);
+      c*=1.-(.081+.16*vorn)*untermKinn;
+      visibility=mix(visibility,.4+.44*visibility,.56*vorn);
     }
     rough=38.;
     shade=.22+.78*visibility;
@@ -383,7 +455,7 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
     float form=clamp((dot(N,quelle)+.19)/1.19,0.,1.);
     float randlicht=max(0.,dot(N,normalize(vec3(.99,.24,-.09))));
     key=mix(key,vec3(.859,.774,.68)*form*shade,.79);
-    fill=vec3(.273,.298,.351)+.091*max(0.,dot(N,V))
+    fill=vec3(.316,.329,.369)+.077*max(0.,dot(N,V))
        +vec3(.098,.127,.162)*randlicht*randlicht;
     if(mat==1)spot=.051*pow(max(0.,dot(N,normalize(quelle+V))),28.);
     if(mat==2)fill*=.93;
@@ -541,6 +613,16 @@ void main(){
     color=mix(color,platte,nail);
     gloss=.048+.131*nail-.019*crease;
     exponent=28.+82.*nail;
+  }else if(unterarm||(part==2&&attr.r>.8)){
+    float abstand=attr.w;
+    // Im Saum liegt der Unterarm im Halbschatten. Der Glanz nimmt von
+    // der Handwurzel zum Ärmel hin ab, auch in der Nahaufnahme.
+    float wurzel=exp(-.44*(abstand-1.5)*(abstand-1.5));
+    float rand=smoothstep(10.8,13.74,abstand);
+    if(part==5)color*=1.-.27*rand;
+    color+=vec3(.014,-.018,-.012)*wurzel;
+    gloss=.037+.011*wurzel;
+    exponent=24.;
   }else if(part==0){
     vec2 p=world.xy;
     float px=max(fwidth(p.y),fwidth(p.x));
@@ -610,7 +692,17 @@ void main(){
   float vignette=dot(shadowPos.xy-.5,shadowPos.xy-.5);
   result*=1.-.58*vignette;
   if(part==0&&abs(world.z)<.001)result+=vec3(.067,.065,.051)*exp(-.004*pow(abs(world.x+world.y*.61-16.),2.))*lit;
-  if(unterarm||part==1||(part==2&&attr.r>.8&&attr.g<.65))result=haut(result*vec3(.924,1.022,1.092),diff,lit);
+  if(unterarm||part==1||(part==2&&attr.r>.8&&attr.g<.65)){
+    // Das seitliche Hauptlicht des Gesichts auch auf die Hände legen.
+    // Das zweite, kühle Fensterlicht zeichnet nur die abgewandte Kante.
+    float form=clamp((dot(N,normalize(vec3(-.79,.69,.86)))+.19)/1.19,0.,1.);
+    vec3 indirekt=vec3(.303,.305,.353)+.092*eye;
+    float fenster=max(0.,dot(N,normalize(vec3(.99,.24,-.09))));
+    indirekt+=vec3(.092,.126,.147)*fenster*fenster;
+    vec3 weich=color*(indirekt+vec3(.813,.76,.704)*form*lit);
+    result+=.71*(weich-color*(key+fill))*(1.-.58*vignette);
+    result=haut(result*vec3(.921,1.016,1.081),diff,lit);
+  }
   if(part==0 && glanz>0.){
     // Saitenreflex bleibt unter der Fingerkuppe und folgt der Note.
     vec3 licht=vec3(.20,1.,.89)*(.72+.28*lit);
@@ -743,7 +835,11 @@ function wrist(pts,left,p){
  const up=[-dir[2]*side[1],dir[2]*side[0],side[1]*dir[0]-side[0]*dir[1]].map(a=>left?a:-a);
  let offset=0;
  for(let i=0;i<rings.length;i++){
-   const [d,rx,rz]=rings[i],turn=1-Math.exp(-Math.max(0,d)*.44);
+   const [d,r,t]=rings[i],turn=1-Math.exp(-Math.max(0,d)*.44);
+   // An der Griffhand verläuft die Haut glatt, ohne den Rand des Lederbands.
+   const u=Math.min(1,Math.max(0,(d-.32)/2));
+   const rx=left&&i>2&&i<10?3.02-.05*u+.055*Math.sin(u*Math.PI):r;
+   const rz=left&&i>2&&i<10?2.23+.07*u+.03*Math.sin(u*Math.PI):t;
    for(let j=0;j<slices;j++){
      const u=rx*Math.cos(j*2*Math.PI/slices),v=rz*Math.sin(j*2*Math.PI/slices);
      for(let k=0;k<3;k++){
@@ -779,13 +875,24 @@ function makeSleeve(left) {
         const falte=top?huegel(5.8+1.6*c,5.5)+.53*huegel(18-1.9*s,5.1):huegel(21.5-1.7*s,4.2);
         const crease=kante*(.69*Math.sin(3*theta+d*.13)+.39*Math.cos(5*theta-d*.2));
         const zug=falte*kante*Math.cos(1.46*d+1.8*s+.51*c);
-        const rr=druck*(1+.038*crease+.047*zug);
+        let rr=druck*(1+.038*crease+.047*zug);
+        // Zwei unterschiedlich lange Knochenvorsprünge und die flache
+        // Sehnengruppe. Die Merkmale drehen mit dem Querschnitt mit.
+        if(base===skin&&d>0){
+          const a=(left?theta:-theta)+.046*d;
+          const speiche=huegel(2.1,1.03)*Math.max(0,Math.cos(a-.12))**8;
+          const elle=huegel(1.55,.85)*Math.max(0,-Math.cos(a+.2))**10;
+          const sehnen=huegel(5.2,3.55)*Math.sin(a)**4*Math.cos(6*a+.62);
+          const muskel=huegel(11.3,4.9)*(.46+.56*Math.cos(a-1)+.51*Math.sin(3*a-.64));
+          rr+=Math.min(1,d)*(.044*speiche+.056*elle+.015*sehnen+.044*muskel);
+        }
         const v=attrs.length/4, next=i===sectors-1?v+1-sectors:v+1;
         if(r>0)faces.push(v-sectors,v,next-sectors,next-sectors,v,next);
         const innen=top&&d< -10.6;
         raw.push(top&&!innen?1:0,c*wide*rr,d+(innen?lower:0)+.35*crease+zug*.17,s*deep*rr);
         const faden=base===seam&&color===garn&&i%3===0?.66:1;
-        const tone=folds&&color!==edge?saum*faden*(1+.072*crease+.102*zug):1;
+        const tone=base===skin?1+.018*Math.sin(3*theta+.13*d)*huegel(8,4.8)
+          :folds&&color!==edge?saum*faden*(1+.072*crease+.102*zug):1;
         attrs.push(((color>>16)&255)*tone/255,((color>>8)&255)*tone/255,(color&255)*tone/255,d);
       }
     }
@@ -802,11 +909,12 @@ function makeSleeve(left) {
     [36.8,7.4,7.41],[37.1,7.42,7.46]],shirt,.94);
   if(left)strip(false,[[-.64,.01,.01],[-.21,1.69,1.07],[.13,2.15,1.37],
     [.30,2.55,1.83],[.61,2.64,1.92],[.98,2.71,1.99],[1.46,2.81,2.12],[2.45,3.03,2.36],
-    [3.5,3.28,2.78],[4.6,3.39,2.9],[5.8,3.51,3.08],[7.1,3.68,3.24],[9.4,3.97,3.52],
-    [13.45,4.35,3.97],[16.,4.79,4.28]],skin);
+    [3.5,3.28,2.78],[4.6,3.39,2.9],[5.8,3.51,3.08],[7.1,3.68,3.24],[8.3,3.84,3.38],[9.4,3.97,3.52],
+    [10.75,4.14,3.71],[12.1,4.27,3.85],[13.45,4.35,3.97],[16.,4.79,4.28]],skin);
   else strip(false,[[-.94,.04,.04],[-.71,1.45,1.08],[-.51,1.9,1.41],
-    [-.14,2.38,1.69],[.36,2.86,2.43],[1.5,3.13,2.64],[5.6,3.51,3.08],
-    [9.4,3.97,3.52],[13.45,4.35,3.97],[16.,4.79,4.28]],skin);
+    [-.14,2.38,1.69],[.36,2.86,2.43],[1.5,3.13,2.64],[2.35,3.16,2.72],[3.25,3.22,2.8],
+    [4.22,3.31,2.89],[5.6,3.51,3.08],[6.9,3.67,3.21],[8.1,3.8,3.37],
+    [9.4,3.97,3.52],[10.75,4.14,3.71],[12.1,4.27,3.85],[13.45,4.35,3.97],[16.,4.79,4.28]],skin);
   // Umgelegter Saum mit einer vertieften Doppelnaht.
   strip(false,[[13.17,4.19,3.79,schatten],[13.3,4.77,4.55,schatten],
     [13.57,5.21,5.05],[13.89,5.63,5.46],[14.32,5.84,5.71],[14.56,5.81,5.69],
@@ -873,9 +981,10 @@ function makeSleeve(left) {
         for(let h=0;h<3;h++){
           const ziel=naht[w]*jacket[h]+naht[w+1]*jacket[4+h]+naht[w+2]*jacket[8+h]+jacket[12+h];
           const start=elbow[h]+v[h]*19*scales[1]+u[h]*x+normal[h]*z;
-          const a=start+v[h]*8;
-          const b=ziel+sign*jacket[h]*9.7-jacket[4+h]*1.45+
-            jacket[8+h]*(naht[w+2]*.075+1.1);
+          const a=start+v[h]*7.65;
+          // Flach abfallende Schulter entlang der Raglannaht.
+          const b=ziel+sign*jacket[h]*9.05-jacket[4+h]*1.93+
+            jacket[8+h]*(naht[w+2]*.084+.81);
           xyz[j+h]=q*q*q*start+3*q*q*t*a+3*q*t*t*b+t*t*t*ziel;
         }
         continue;
@@ -987,7 +1096,9 @@ function performer(model,hands){
      }else if(i<kragen){
        const t=i-front,s=sin(t%26*tau/26),c=cos(t%26*tau/26);
        const [y,rx,rz]=hals[Math.floor(t/26)];
-       basis[j]=c*rx;basis[j+1]=y;basis[j+2]=rz*s+.64;
+       const sehne=Math.abs(c*rx)-1.57-.29*(y-25);
+       const relief=.31*Math.exp(-.64*sehne*sehne)+.2*Math.exp(-.53*(c*rx)**2);
+       basis[j]=c*rx;basis[j+1]=y;basis[j+2]=rz*s+.64+relief*max(0,s);
      }else{
        const t=i-kragen,s=sin(t%28*tau/28),c=cos(t%28*tau/28);
        const [rx,rz,y,r,g,b]=bund[Math.floor(t/28)];
@@ -1038,16 +1149,51 @@ function performer(model,hands){
    return mesh;
  }
  function shape(data){
-   const xyz=Float32Array.from(decode(data.v,Int16Array),x=>x/data.scale);
-   const indices=decode(data.f,Uint16Array),colors=Float32Array.from(decode(data.c,Uint8Array),(a,i)=>i%4===3?a:a/255);
+   let xyz=Float32Array.from(decode(data.v,Int16Array),x=>x/data.scale);
+   let indices=decode(data.f,Uint16Array),colors=Float32Array.from(decode(data.c,Uint8Array),(a,i)=>i%4===3?a:a/255);
    if(!data.shapes.length){
      const nrm=new Float32Array(xyz.length);
      normals(xyz,indices,nrm);
      return model(indices,colors,xyz,nrm);
    }
-   const mesh=model(indices,colors,null,null,data.low?decode(data.low,Uint16Array):null), p=new Float32Array(xyz.length);
    const deltas=data.shapes.map(([ids,delta])=>[decode(ids,Uint16Array),Float32Array.from(decode(delta,Int16Array),x=>x/4096)]);
    if(data===actorData.head){
+     // Die Nasenspitze erhält eine zusätzliche Reihe zwischen den Stützpunkten.
+     // Nur unbewegte Haut verfeinern, damit die Indizes der Mimik erhalten bleiben.
+     // Die beiden Nachbardreiecke teilen sich dieselbe neue Kantenmitte.
+     const lokal=new Uint8Array(xyz.length/3);
+     for(let i=0;i<lokal.length;i++){
+       const x=xyz[3*i],y=xyz[3*i+1];
+       if(colors[4*i+3]===1&&xyz[3*i+2]>8&&Math.abs(x)<2.53&&y> -5.46&&y< -2.45)lokal[i]=1;
+     }
+     for(const [ids] of deltas)for(const i of ids)lokal[i]=0;
+     const mitte=new Map(),punkte=[],farbe=[],dreiecke=[];
+     const teilen=(a,b)=>{
+       const key=Math.min(a,b)*65536+Math.max(a,b);
+       if(!mitte.has(key)){
+         mitte.set(key,(xyz.length+punkte.length)/3);
+         for(let k=0;k<3;k++)punkte.push((xyz[3*a+k]+xyz[3*b+k])*.5);
+         farbe.push(colors[4*a],colors[4*a+1],colors[4*a+2],1);
+       }
+       return mitte.get(key);
+     };
+     for(let j=0;j<indices.length;j+=3){
+       let a=indices[j],b=indices[j+1],c=indices[j+2];
+       const n=lokal[a]+lokal[b]+lokal[c];
+       if(n<2){dreiecke.push(a,b,c);continue}
+       if(!lokal[a])[a,b,c]=[b,c,a];
+       else if(!lokal[b])[a,b,c]=[c,a,b];
+       const ab=teilen(a,b);
+       if(n===2){dreiecke.push(a,ab,c,ab,b,c);continue}
+       const bc=teilen(b,c),ca=teilen(c,a);
+       dreiecke.push(a,ab,ca,ab,b,bc,ca,bc,c,ab,bc,ca);
+     }
+     const verbinden=(a,b)=>{
+       const neu=new Float32Array(a.length+b.length);
+       neu.set(a);neu.set(b,a.length);
+       return neu;
+     };
+     xyz=verbinden(xyz,punkte);colors=verbinden(colors,farbe);
      // Zusätzliche lokale Bewegungen aus der neutralen Gesichtsgeometrie.
      // Die Haut folgt den Mundwinkeln. Die Zahnreihe bleibt im Oberkiefer.
      const shape=fn=>{
@@ -1077,9 +1223,9 @@ function performer(model,hands){
      for(let k=0;k<jawIds.length;k++){
        const i=jawIds[k], m=colors[4*i+3], x=xyz[3*i], y=xyz[3*i+1];
        if(m===5){
-         const top=.39*Math.sqrt(arch(x))-.24;
-         jawDelta[k*3+1]=mix(jawDelta[k*3+1],top,.31);
-         jawDelta[k*3+2]+=.11*arch(x);
+         const top=.33*Math.sqrt(arch(x))-.60;
+         jawDelta[k*3+1]=mix(jawDelta[k*3+1],top,.22);
+         jawDelta[k*3+2]+=.19*arch(x);
        }else if(y< -7.65){
          jawDelta[k*3+2]-=.32*ease((-y-7.65)/4.1);
        }
@@ -1121,7 +1267,7 @@ function performer(model,hands){
        for(let j=0;j<ids.length;j++){
          const i=ids[j],w=eyeWeight(i);
          delta[3*j]*=1-.245*w;
-         delta[3*j+1]*=1-.338*w;
+         delta[3*j+1]*=1-.266*w;
          // Zähne behalten beim Runden der Lippen ihre Breite und Tiefe.
          if(colors[4*i+3]===5&&k!==0&&k!==13){
            delta[3*j]*=.09;delta[3*j+2]*=.09;
@@ -1138,10 +1284,16 @@ function performer(model,hands){
        const jaw=ease((-y-3.36)/5.95);
        const hollow=pulse(y+5.16,2.28)*pulse(a-6.36,2.35);
        const chin=pulse(y+10.22,1.84)*pulse(a,2.73);
-       xyz[j]=x*(.952-.060*jaw-.029*temple-.055*hollow+.030*cheek)
+       const mund=pulse(y+6.69,1.15)*front;
+       xyz[j]=x*(.917-.029*jaw-.014*temple-.037*hollow+.011*cheek+.029*w)
          -.245*(x-side*3.54)*w+.054*front*pulse(y+3.88,2.1);
-       xyz[j+1]=y*(1-.338*w)+.013*(a-3.54)*w+.031*side*w
-         +.33*jaw*ease(a/6.3)+.059*x*pulse(y+6.5,1.4)*front*.33;
+       xyz[j+1]=y*(1-.266*w)+.013*(a-3.54)*w+.031*side*w
+         +.30*jaw*ease(a/6.3)+.024*x*mund+.035*(a-3.54)*w
+         +.057*mund*pulse(a-2.62,.97)+.26*chin;
+       // Kinnfurche, Amorbogen und ein leicht gewölbter Lippenrand.
+       if(m===4){
+         xyz[j+1]+=.087*(y+6.78)*arch(x);
+       }
        const brow=pulse(y-1.88,1.4)*pulse(a-3.6,2.18);
        const nose=pulse(y+3.73,1.47);
        // Gemeinsame Tiefenkontur für Wange, Schläfe und Augenhöhle.
@@ -1149,25 +1301,96 @@ function performer(model,hands){
        const bruecke=pulse(x,.95)*pulse(y+1.33,2.69);
        const gaube=pulse(a-1.49,.67)*pulse(y+1.74,1.76);
        const kante=pulse(a-5.08,2.27)*pulse(y+7.96,1.55);
-       xyz[j+2]=z+front*(.52*cheek-.61*hollow+.49*chin+.33*brow-.39*w
-         +.23*kante+.39*bruecke-.13*gaube+.11*pulse(x,.85)*nose
-         +nose*(.31*pulse(a-1.17,.60)-.13*pulse(a,.68)));
+       const fluegel=pulse(a-1.51,.37)*pulse(y+3.97,.49);
+       const furche=pulse(a-1.96+.22*(y+4),.18)*pulse(y+4.11,.74);
+       const nasal=pulse(a-1.08,.33)*pulse(y+4.36-.2*(a-1.08),.19);
+       const ruecken=pulse(a-.89,.29)*pulse(y+3.53,.53);
+       const spitze=pulse(a-.32,.59)*pulse(y+3.76,.52);
+       const steg=pulse(a,.39)*pulse(y+4.51,.4);
+       const kinnfalte=pulse(y+7.75,.61)*pulse(a,1.75);
+       xyz[j+2]=z+front*(.43*cheek-.48*hollow+.58*chin+.47*brow-.53*w
+         +.18*kante+.50*bruecke-.24*gaube-.17*pulse(x,.85)*nose
+         +.17*spitze+.21*steg+.65*fluegel-.26*furche-.32*nasal-.12*ruecken-.19*kinnfalte);
+       // Die dunkle Tiefe der Öffnung liegt hinter dem modellierten Rand.
+       if(m===10&&y> -5)xyz[j+2]-=.83;
+       // Die beiden Lidnetze haben je neun Ringreihen mit 26 Punkten.
+       // Die Koordinate der Lidfalte wird mit dem Oberlid mitanimiert.
+       const reihe=i-(x<0?4980:7071);
+       if(m===1&&reihe>=0&&reihe<732){
+         const oben=reihe<234,k=oben?reihe:reihe-366;
+         const tiefe=k>=234?0:oben?Math.floor(k/26)/8:1-Math.floor(k/26)/8;
+         const rand=pulse(a-3.57,1.89);
+         colors.set([tiefe,oben?1:0,rand,13],4*i);
+         xyz[j+2]+=rand*(oben?.041*pulse(tiefe-.18,.18)-.062*pulse(tiefe-.52,.14)
+           :.058*pulse(tiefe-.38,.24));
+       }
        if(m===2&&y>1.65&&y<3.67&&z>5.7){
-         // Etwas flachere, nach aussen schmaler auslaufende Brauen.
-         xyz[j+1]=1.88+.77*(y-2.52)-.155*side+.31*pulse(a-4.2,1.74)-.059*(a-3.6);
-         xyz[j+2]-=.21;
+         // Brauen dichter an den Augenbogen, die äusseren Haare laufen aus.
+         xyz[j+1]=1.58+.912*(y-2.52)-.155*side+.32*pulse(a-4.52,1.58)-.042*(a-3.6);
+         xyz[j+2]-=.17;
        }
        if((m===2||m===1)&&y>3.7){
          // Kürzere Schläfen, links höher gekämmte Tolle und eine
          // unregelmässige Kontur im Gegenlicht.
          const lift=ease((y-3.7)/3.9);
+         // Einzelne Haarpartien entlang der Strähnen unterschiedlich biegen.
+         const welle=m===2?.051*sin(3.4*x+.45*z+1.6*y)+.032*sin(6.7*z+1.6*x):0;
+         xyz[j+2]+=lift*welle;
+         xyz[j+1]+=lift*welle*.59;
          const sweep=.52*pulse(x+3.72,3.23)-.58*pulse(x-5,2.3);
-         xyz[j+1]+=lift*(sweep-.145*(y-7)+.047*sin(2.36*x+z)+.03*sin(3.14*z-y));
+         xyz[j+1]+=lift*(sweep-.19*(y-7)+.081*sin(2.36*x+z)+.04*sin(3.14*z-y));
          xyz[j]-=lift*.65*pulse(y-11,2.6);
          xyz[j+2]+=lift*(.16*sin(.86*x+.43*y)-.17);
        }
      }
+     // Sieben grosse Haarbüschel, jeweils 19 Ringe mit 10 Punkten. Der
+     // Winkel wird als Sinus/Cosinus hinterlegt, so bleibt die Naht geschlossen.
+     // Feine, abstehende Haare folgen dem vorhandenen Bewegungsziel.
+     const [haarIds,haarDelta]=deltas[5],folgt=new Map();
+     for(let k=0;k<haarIds.length;k++)folgt.set(haarIds[k],3*k);
+     const delta=[],ids=[];
+     punkte.length=farbe.length=0;
+     for(let nr=0;nr<7;nr++){
+       const start=12797+406*nr;
+       for(let i=0;i<190;i++){
+         const a=(i%10)*Math.PI*.2;
+         colors.set([Math.floor(i/10),sin(a),cos(a),14],(start+i)*4);
+       }
+       // Leicht variierende Bogenhöhe und Breite, ohne Zufall pro Bild.
+       for(let h=0;h<9;h++){
+         const phase=nr*19.27+h*2.39;
+         const ton=.21+.067*cos(phase),erste=xyz.length/3+punkte.length/3;
+         for(let k=0;k<=14;k++){
+           const bogen=sin(Math.PI*k/14),u=2+k;
+           const winkel=(h*.62+.21*sin(phase+.41*k)+10)%10;
+           const ring=start+u*10;
+           const a=ring+Math.floor(winkel),b=ring+(Math.floor(winkel)+1)%10;
+           const t=winkel-Math.floor(winkel),von=folgt.get(a);
+           const hub= -.061+(.132+.083*sin(phase))*bogen;
+           const r=.014*bogen*(1+.23*cos(phase));
+           for(const rand of [-1,1]){
+             for(let j=0;j<3;j++){
+               const ort=mix(xyz[a*3+j],xyz[b*3+j],t);
+               const normal=j===0?0:j===1?-cos(.6283*winkel):sin(.6283*winkel);
+               punkte.push(ort+normal*hub+(j===1?rand*r:0));
+               delta.push(von==null?0:haarDelta[von+j]);
+             }
+             ids.push(erste+k*2+(rand===1?1:0));
+             farbe.push(ton,ton*.67,ton*.49,15);
+           }
+           if(k>0){
+             const i=erste+2*k;
+             dreiecke.push(i-2,i-1,i,i,i-1,i+1);
+           }
+         }
+       }
+     }
+     deltas[5]=[new Uint16Array([...haarIds,...ids]),verbinden(haarDelta,delta)];
+     indices=new Uint16Array(dreiecke);
+     xyz=verbinden(xyz,punkte);colors=verbinden(colors,farbe);
    }
+   const p=new Float32Array(xyz.length);
+   const mesh=model(indices,colors,null,null,data.low?decode(data.low,Uint16Array):null);
    mesh.morph=weights=>{
      p.set(xyz);
      for(let k=0;k<deltas.length;k++){
@@ -1331,7 +1554,7 @@ function performer(model,hands){
    const ermuntern=freude+.33*zuwendung;
    const neigen=(antwort?.seite||0)*(1.75*freude+3.7*zuwendung);
    const bestaetigen=6.3*(antwort?.nick||0)-2.7*(options.anfeuern||0);
-   const smile=clamp(.31+.61*ermuntern*(1-.86*round)*(1-.71*close)*(1-.49*jaw)+.072*breath+.085*gesture+.18*listenNow+.16*yes+.09*neu
+   const smile=clamp(.45+.61*ermuntern*(1-.86*round)*(1-.71*close)*(1-.49*jaw)+.072*breath+.085*gesture+.18*listenNow+.16*yes+.09*neu
      -.145*fluss+.22*luft-.10*greifen+
      .26*wide-.37*round-.13*close-.13*fv-.30*jaw);
    // Blick zum Schüler kurz vor der Übergabe. Die Augen führen die Bewegung
@@ -1358,7 +1581,7 @@ function performer(model,hands){
    const up=mix(.06+.018*bestaetigen+.053*sin(drift*.87)+(speaking?.095*nod:0)-.25*Math.abs(pause)+.09*neu,-.79+.10*blickseite+.04*cos(phase*.25)-.10*greifen,eyesDown);
    // Beim Blick nach unten folgt das Oberlid der Iris. Kurzer Lidschluss,
    // längeres Öffnen. Kein Neustart bei jedem Satz oder einzelnen Zählwort.
-   let blink=.021+.145*freude+.038*zuwendung+.026*(1+sin(drift*1.58))+.058*smile+.17*eyesDown;
+   let blink=.014+.15*freude+.038*zuwendung+.019*(1+sin(drift*1.58))+.051*smile+.17*eyesDown;
    if(rede&&options.speechBlink!=null){
      blink=max(options.speechBlink,clamp(blink+.10*stress+.06*Math.abs(pause)-.10*neu));
    }else if(!options.reduce)for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
@@ -1368,7 +1591,7 @@ function performer(model,hands){
    const brow=glide('brauen',.38*(antwort?.heben||0)+.13*zuwendung+.16*focus+.19*luft-.10*greifen+(speaking?.12+.44*stress+.41*lift+.36*neu:.065+.21*bob+.26*listenNow),.04)-.15*blink;
    const hairBob=glide('nachlauf',bob+.55*(drehung-blickseite)*down,.082);
    const hair=glide('haare',.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16+.21*nod,.059);
-   const teeth=clamp(jaw*6.6)*(1-.16*round)-.76*jaw;
+   const teeth=clamp(jaw*6.6)*(1-.16*round)-.42*jaw;
    face.morph([jaw,blink,max(0,eyes),smile,round,hair,jaw*round,max(0,-eyes),blink*smile,
      brow+.119*sin(drift*1.53)+.12*pause,brow*.79+.11*cos(drift*1.27)-.12*pause,close,up*(1-blink),teeth,
      smile*.58+.35*freude+.41*wide+.26*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
@@ -1654,8 +1877,22 @@ function aktualisiereSaiten(out,klang,reduce,ober,impuls,belichtung=.00365,breit
   }
   return aktiv;
 }
+// Die Auswahl gilt für alle drei Kameras. Ein Link ändert die gespeicherte
+// Geräteeinstellung erst, wenn die Person sie selbst umschaltet.
+const hdKey='aban.studio.hd';
+let hd=(()=>{
+  try{
+    const wahl=new URLSearchParams(w.location?.search).get('hd');
+    if(wahl==='1'||wahl==='0')return wahl==='1';
+    return w.localStorage?.getItem(hdKey)==='1';
+  }catch{return false}
+})();
+function setHD(on){
+  hd=!!on;
+  try{w.localStorage.setItem(hdKey,hd?'1':'0')}catch{}
+}
 function create(canvas){
- let gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'low-power'});
+ let gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});
  if(!gl)throw new Error('Diese Ansicht braucht WebGL 2. Aktualisiere deinen Browser.');
  let dead=false, lost=false,render;
  const trash=[];
@@ -1788,11 +2025,13 @@ function create(canvas){
    const hands=[false,true].map(left=>{
      const f=decode(pack.h,Uint16Array);
      const a=Float32Array.from(decode(pack.details,Int8Array),v=>v/30);
+     if(!left)w.Links?.anatomie?.(f,a,hautFeld,normals);
      const arms=[],tint=[];
      for(let i=0;i<rings.length;i++){
-       const color=i===4||i===5?[1,.71,.29]:i>=3&&i<9?[.063,.193,.208]:[.859,.573,.416];
+       const band=!left&&i>=3&&i<10;
+       const color=band?(i===4||i===8?[.78,.57,.39]:[.206,.143,.152]):[.859,.573,.416];
        for(let j=0;j<slices;j++){
-         tint.push(...color,0);
+         tint.push(...color,rings[i][0]);
          if(i){
            const k=(i-1)*slices+j,q=(i-1)*slices+(j+1)%slices;
            arms.push(k,k+slices,q,q,k+slices,q+slices);
@@ -1810,7 +2049,8 @@ function create(canvas){
        ()=>makroHand||(makroHand=detailhand(f,a))];
    });
    const lernspur=new Float32Array(24),schwingung=new Float32Array(24),ober=new Float32Array(24),anregung=new Float32Array(24),breiten=new Float32Array(24);
-   let size=1024;
+   const maxDepth=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+   let size=hd?maxDepth:1024;
    const tex=gl.createTexture(),fb=gl.createFramebuffer();
    trash.push(()=>{gl.deleteFramebuffer(fb);gl.deleteTexture(tex)});
    gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -1824,7 +2064,7 @@ function create(canvas){
    gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Tiefenpuffer fehlt.');
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-   let animate,stage,lens=null,quality=0,lastTick=0,slow=0,fast=0,mode='',warmup=0;
+   let animate,stage,lens=null,quality=0,spielstufe=0,lastTick=0,slow=0,fast=0,mode='',warmup=0;
    function adapt(label){
      const stamp=performance.now(),elapsed=stamp-lastTick;
      lastTick=stamp;
@@ -1835,14 +2075,12 @@ function create(canvas){
      if(elapsed>3000){slow=fast=0;return}
      // Bei schnellen Läufen zuerst die Auflösung der Schatten und der
      // Ausgabe senken. Erst bei anhaltend langen Bildern Schatten auslassen.
-     const grenze=quality===0?27:quality===1?35:55;
+     const grenze=spielstufe===0?27:spielstufe===1?35:55;
      slow=elapsed>grenze?slow+(elapsed>90?2:1):Math.max(0,slow-1);
      fast=elapsed>0&&elapsed<24?fast+1:0;
-     const next=slow>=(quality===2?8:5)?Math.min(3,quality+1):fast>=120?Math.max(0,quality-1):quality;
-     if(next===quality)return;
-     quality=next;warmup=2;slow=fast=0;
-     size=1024>>Math.min(2,quality);
-     gl.bindTexture(gl.TEXTURE_2D,tex);allocateDepth();
+     const next=slow>=(spielstufe===2?8:5)?Math.min(3,spielstufe+1):fast>=120?Math.max(0,spielstufe-1):spielstufe;
+     if(next===spielstufe)return;
+     spielstufe=next;warmup=2;slow=fast=0;
    }
    return function draw(view,rightXYZ,leftXYZ,options={}){
      const full=view==='lehrer';
@@ -1851,8 +2089,17 @@ function create(canvas){
      const talking=full&&!!options.talk,solo=full&&!talking&&!!options.solo;
      // Denkpausen beim Schieben und das absichtlich langsame Standbild
      // sind keine Messung der GPU-Leistung.
-     if(options.continuous!==false)adapt(talking?'talk':solo?'solo':view);
+     const laufend=!hd&&options.continuous!==false;
+     if(laufend)adapt(talking?'talk':solo?'solo':view);
      else {mode='';lastTick=slow=fast=0}
+     // Im Stand und beim Einzelschritt alle Details wiederherstellen.
+     // Der nächste Lauf beginnt auf der gemessenen Leistungsstufe.
+     quality=laufend?spielstufe:0;
+     const tiefe=hd?maxDepth:1024>>Math.min(2,quality);
+     if(tiefe!==size){
+       size=tiefe;
+       gl.bindTexture(gl.TEXTURE_2D,tex);allocateDepth();
+     }
      let actor;
      if(full){
        if(!animate)animate=performer(model,hands);
@@ -1868,18 +2115,22 @@ function create(canvas){
      const dz=snap&&Number.isFinite(snap.dz)?snap.dz:0;
      const glow=full||left?0:Math.sqrt(Math.min(1,Math.abs(dz)/.245));
      const [normalHand,arm,feineHand]=hands[+left];
-     const skin=!full&&options.makro&&quality===0?feineHand():normalHand;
+     const skin=!full&&!quality&&(hd||options.makro||options.detail)?feineHand():normalHand;
      if(!full&&xyz){
        if(xyz.length!==cfg.n*3)throw Error('Das Handmodell braucht '+cfg.n+' Punkte.');
        skin.update(xyz);wrist(xyz,left,sleeve);arm.update(sleeve);
      }
      const rect=canvas.getBoundingClientRect();
-     // Die Detailaufnahme darf das Pixeldisplay ausnutzen. Auf langsamen
-     // Geräten bleiben die automatischen Grenzen der laufenden Szene aktiv.
+     // Zusätzliche Abtastung glättet Saiten, Augenlider und Nägel auf
+     // normalen Displays. Beide Bildachsen und die Gesamtfläche begrenzen.
      const makro=options.makro&&!full&&!options.detail;
-     const budget=makro?Math.sqrt(2400000/Math.max(1,rect.width*rect.height)):Infinity;
-     const ratio=Math.min(budget,[makro?2.75:2,1.35,1,1][quality],w.devicePixelRatio||1,[1600,960,640,520][quality]/(rect.width||800));
-     const width=Math.max(1,Math.round((rect.width||640)*ratio)),height=Math.max(1,Math.round((rect.height||356)*ratio));
+     const rw=rect.width||640,rh=rect.height||356;
+     const budget=Math.sqrt((hd?3686400:2400000)/(rw*rh));
+     const dpr=w.devicePixelRatio||1;
+     const ideal=hd?Math.max(2.25,Math.min(dpr,3)):quality?dpr:Math.max(1.35,dpr);
+     const ratio=Math.min(budget,ideal,hd?3:[makro?2.75:2,1.35,1,1][quality],
+       (hd?2560:[1920,1100,760,560][quality])/Math.max(rw,rh));
+     const width=Math.max(1,Math.round(rw*ratio)),height=Math.max(1,Math.round(rh*ratio));
      if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
      const aspect=width/height;
      let span=left?Math.max(20.8,11.3*aspect):Math.max(37.,22.*aspect);
@@ -2108,7 +2359,7 @@ function wellenform(nr,bund,alter,solo){
     return a[j+1]*Math.sin(x)+b[j]*Math.sin(2*x)+b[j+1]*Math.sin(3*x)+b[j+2]*Math.sin(4*x);
   }};
 }
-w.Nah=Object.freeze({create,frequenz,wellenform});
+w.Nah=Object.freeze({create,frequenz,wellenform,setHD,get hd(){return hd}});
 })(window);
 
 /* MIT License

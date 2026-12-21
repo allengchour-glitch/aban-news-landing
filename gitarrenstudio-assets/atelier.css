@@ -92,6 +92,8 @@ main #photo:not(.grossBild) :is(#view,#voice,#grossStart){
  font-size:13px;font-weight:700;min-height:40px;gap:7px
 }
 main #photo:not(.grossBild) #view{background:#272720}
+/* Die Lupe lässt die Finger in der Bildmitte frei. */
+main .stage>.intro+#photo.hand:not(.grossBild) #handnah{left:auto;right:10px;transform:none}
 main #photo:not(.grossBild) :is(#view,#voice,#grossStart) svg{width:18px}
 main #photo:not(.grossBild) #voice[aria-pressed=true]{background:var(--green);color:var(--ink)}
 main #photo:not(.grossBild) #camBtns{background:#252522;border:1px solid #ffffff21;border-radius:12px;bottom:8px}

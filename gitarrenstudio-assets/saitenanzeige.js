@@ -4,6 +4,8 @@ window.Saitenanzeige = canvas => {
   'use strict';
   const namen=['','hohes e','H','G','D','A','tiefes E'];
   const schlag={
+    M:['Dämpfen','Locker auflegen','ohne Druck'],
+    R:['Pause','Hand locker','lassen'],
     K:['Kick','Handballen','neben dem Steg'],
     g:['Leiser Tap','Kuppen','Schlagbrett'],
     T:['Tap','Kuppen','Schlagbrett'],

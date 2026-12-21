@@ -380,8 +380,16 @@ window.Handbild=(()=>{
       if(!chord(c)&&!SAITE[detail.symbol])return anzeige.aus();
       return anzeige.zeige(c,Math.max(0,detail.offset),detail.einzeln);
     }
-    if(!line)return anzeige.zeige(items[0].c,Infinity);
-    return hit.since<.66?anzeige.zeige(hit.before,hit.since):anzeige.aus();
+    const code=line?hit.before:items[0].c;
+    if(!code||line&&hit.since>=.66)return anzeige.aus();
+    // Bei einem Korpusschlag zählt in der Griffkamera die linke Hand.
+    // Den wirklich gehaltenen Griff zeigen, auch wenn der gleiche Tap
+    // im nächsten Takt über einem anderen Akkord liegt.
+    if(view==='links'&&/^[KTgNSXF]$/.test(code)){
+      if(hit.from!==hit.to&&hit.mix>0&&hit.mix<1)return anzeige.aus();
+      return anzeige.zeige(hit.mix===1?hit.to:hit.from,Infinity);
+    }
+    return anzeige.zeige(code,line?hit.since:Infinity);
   }
   function paint(){
     halt();
