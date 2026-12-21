@@ -27,9 +27,11 @@ def finde_sequenz(name):
     treffer = [d for d in daten if str(d.asset_name) == name]
     if not treffer:
         raise RuntimeError('Keine Level Sequence mit dem Namen %s gefunden. Oben im Skript SEQUENZ anpassen.' % name)
+    # In GPStudio liegt Beat01 je Durchgang (/Game/Groove/Take01, Take02 ...): den neuesten nehmen.
+    treffer.sort(key=lambda d: str(d.package_name))
     if len(treffer) > 1:
-        melde('Mehrere Sequenzen heissen %s, nehme %s' % (name, treffer[0].package_name))
-    return treffer[0].get_asset()
+        melde('Mehrere Sequenzen heissen %s, nehme die neueste: %s' % (name, treffer[-1].package_name))
+    return treffer[-1].get_asset()
 
 
 def aktuelles_level():
