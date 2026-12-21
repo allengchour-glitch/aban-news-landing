@@ -24494,3 +24494,15 @@ robuster-zahnreinigungs-trainingsball-602700	2408131134491602900	16	6.64	ok	land
 sportliche-umhangetasche-aus-rindsleder-995136	1795709265919881216	16	18.26	ok	landeseite
 shiralee-outdoor-rucksack-fur-schule-freizeit-511104	1795690367610785792	16	19.16	ok	landeseite
 dinosaurier-ei-futterspender-kauspielzeug-609400	2407110211521609500	16	9.38	ok	landeseite
+rucksack-fur-schule-und-freizeit-788992	1794913282604675072	16	11.50	ok	landeseite
+tau-spielzeug-fur-hunde-zahne-reinigen-starken-617800	2406240354081618000	16	11.76	ok	landeseite
+gedruckter-outdoor-rucksack-408832	1794311371396489216	16	6.96	ok	landeseite
+hohlball-spielzeug-fur-hund-katze-323264	1778398690596626432	16	4.60	ok	landeseite
+multifunktionaler-rucksack-grosses-volumen-625920	1793841268540317696	16	22.35	ok	landeseite
+business-laptop-rucksack-440704	1793542908080041984	16	18.64	ok	landeseite
+elektrischer-spielball-fur-haustiere-607600	2412310512251607800	7	6.42	ok	landeseite
+rucksack-mit-geschwungener-kante-730112	1793196376256421888	16	18.18	ok	landeseite
+smart-funny-cat-ferngesteuertes-auto-607500	2412130939061607700	7	8.38	ok	landeseite
+urbaner-freizeitrucksack-fur-herbst-und-winter-370368	1792455952273256448	16	19.54	ok	landeseite
+interaktives-gummispielzeug-877952	1769963432486375424	16	9.78	ok	landeseite
+vocal-rugby-haustierspielzeug-aus-naturkautsch-068928	1729732524068315136	16	7.99	ok	landeseite

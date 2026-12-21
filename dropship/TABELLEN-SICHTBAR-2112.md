@@ -153,7 +153,7 @@ Tests (Endstand nach der Nachbesserung, 21.12. 19:03 UTC):
 - Selbsttest: **100 Prüfungen**, Mutationsprobe **47/47** erkannt. Beide arbeiten mit Kopien an einem anderen Pfad, Wegwerf-Ordner für
   Sicherung und Sperre, ohne Netz, etwa 12 s. Neu seit der Nachbesserung: Schreiblauf, Rückweg, Wache, HANDLES und Bulk-Export laufen mit
   Attrappen-gql durch (siehe «Nachbesserung»).
-- Register-Selbsttest in `taegliche_pruefungen.py`: 417 Prüfungen grün (19:06 UTC), Register-Mutationsprobe 40/40 (19:07 UTC).
+- Register-Selbsttest in `taegliche_pruefungen.py`: grün (19:06 UTC 417 Prüfungen, 19:13/19:14 UTC 472 — wächst durch parallele Workflows), Register-Mutationsprobe 40/40 (19:07 UTC).
 
 ⚠️ **Der Tageslauf erreicht diesen Eintrag heute nicht.** Der Aufseher startet `tools/taegliche_pruefungen.py` mit `timeout 900`
 (`automation/fixer_keepalive.sh`, Block «TÄGLICHE PRÜFUNGEN»). Das Log vom 20.12. 20:43 UTC endet nach Prüfung 30 von 136

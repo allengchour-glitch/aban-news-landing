@@ -142,8 +142,8 @@ Schlusszeile: «FERTIG (trocken): 5889 würden geschrieben · Plan … · keine 
     vorher stand der Name doppelt («⚠️ SUCHTEXT-WACHE: ⚠️ SUCHTEXT: …»). Das ⚠️ bleibt, bis die 3 B-Texte geheilt sind oder aus dem 48-h-Fenster fallen.
 - **SUCHTEXT-HEILEN-TEST** `--selbsttest`:
   - Attrappen-Shop mit der SEOInput-Regel, kein Netz, Wegwerf-Ordner. Dazu ein echtes `mkApi` gegen ein gefälschtes fetch.
-  - Endstand 21.12. (nach der Nachbesserung): **188/188 Prüfungen, Mutationsprobe 52/52 rot** (Kopie an einem anderen Pfad unverändert grün), ≈ 1 min.
-- Register: Selbsttest 417/417 (19:06 UTC), Mutationsprobe 40/40 (19:07 UTC).
+  - Endstand 21.12. (nach der Nachbesserung): **188/188 Prüfungen, Mutationsprobe 52/52 rot** (Kopie an einem anderen Pfad unverändert grün), 52 s bei Last 4–5, 195 s bei Last 13 (19:10 UTC).
+- Register: Selbsttest grün (19:06 UTC 417 Prüfungen, 19:13/19:14 UTC 472 — die Zahl wächst durch parallele Workflows), Mutationsprobe 40/40 (19:07 UTC).
 
 ## 8. Startbefehl für die Sitzung
 
