@@ -161,6 +161,9 @@ def musik_thema(th, title=""):
 HOOK_MAX = 24
 FARBE_MASS = re.compile(r"^(schwarz|weiss|weiß|rot|blau|grün|gruen|gelb|orange|rosa|pink|lila|violett|grau|braun|beige|gold|silber|bunt|multicolor|mehrfarbig|transparent|damen|herren|unisex|paar|stück|stueck|stk|pack|packung|grösse|größe|farbe|farben|edelstahl|holz|bambus|leder|baumwolle|kunststoff|silikon|glas|keramik|metall|aluminium|satin|seide|samt|wolle|neu)$", re.I)
 ADJ_FEST = re.compile(r"^[^-]+(bar|los|voll|frei|dicht|fest|sicher|tauglich)$", re.I)
+# 21.12.2026 (Lernrunde 2112): Einheiten sind kein Produktwort — gemessen «Zoll» (Steel Tongue Drum 12 Zoll), «Zoll für jeden Tag»,
+# «Blatt», «Liter», «Set 19-Teilig» als Hook; geprüft auf dem LETZTEN Bindestrich-Teil («19-Teilig», «12-Zoll»). Gleichlauf mit der Engine.
+EINHEIT = re.compile(r"^(zoll|liter|blatt|teilig|teilige|teiliges|stück|stueck|stk|ml|cm|mm|watt)$", re.I)
 ADJ_FLEX = re.compile(r"(ig|isch|lich|end|haft|sam|förmig|farbig|teilig|seitig|köpfig|stufig|bar|los|voll|frei|dicht|fest|sicher|tauglich)(e|er|es|en|em)$", re.I)
 NOMEN_AUSNAHME = re.compile(r"(reiniger|spender|kalender|sender|wender|ständer)$", re.I)
 PRAEP = re.compile(r"^(mit|für|fuer|fürs|aus|zum|zur|zu|in|im|ins|ohne|und|&|\+|von|vom|gegen|bei|beim|als|auf|an|am|ans|unter|über|ueber|nach|je|pro|per|inkl\.?|inklusive|oder|/|–|—|-)$", re.I)
@@ -185,7 +188,7 @@ def kurz_titel(title):
 def _ist_nomen(x, letztes):
     return (bool(re.match(r"^[A-ZÄÖÜ0-9]", x)) and not x.endswith("-") and len(re.sub(r"[^A-Za-zÄÖÜäöüß]", "", x)) >= 3
             and not ADJ_FEST.search(x.split("-")[-1]) and (letztes or NOMEN_AUSNAHME.search(x) or not ADJ_FLEX.search(x))
-            and not FARBE_MASS.search(x) and not re.match(r"^[A-ZÄÖÜ0-9-]{2,5}$", x))
+            and not FARBE_MASS.search(x) and not EINHEIT.search(x.split("-")[-1]) and not re.match(r"^[A-ZÄÖÜ0-9-]{2,5}$", x))
 
 
 def produkt_wort(title):

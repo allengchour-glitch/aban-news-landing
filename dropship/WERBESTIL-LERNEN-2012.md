@@ -50,3 +50,33 @@ Grundlage: Funde der Trupps codex, github und netz, stichprobenartig gegen das R
 - Die Wirkungszahlen der Plattformen (TikTok, Meta, Google) sind durchweg Eigenstudien, für LuxeStyle nicht gemessen.
 
 Relevante Dateien: /home/user/aban-news-landing/dropship/WERBESTIL-1912.md, /home/user/aban-news-landing/dropship/VIDEO-PRAEFERENZEN.md, /home/user/aban-news-landing/automation/reel/make_reel.sh, /home/user/aban-news-landing/automation/reel/schnitt.py, /home/user/aban-news-landing/automation/cj_video_reel_engine.mjs, /home/user/aban-news-landing/automation/metricool-schedule.mjs, /home/user/aban-news-landing/automation/metricool_tiktok_post.mjs, /home/user/aban-news-landing/automation/music/_gesperrt.txt
+## Lernrunde 2112 (Mo 21.12.2026, wöchentliche Routine)
+
+**Messung der Woche:** Ein Urteil zum neuen Stil ist noch nicht möglich. Seit dem Start am 20.12. ~21:50 UTC wurden 0 Beiträge veröffentlicht und erst 4 an Metricool übergeben (neu n=0 < 30). Die Basis des alten Stils steht in `dropship/werbestil-2012/MESSUNG-WOECHENTLICH.md` §«Messung 2112»: IG-Reels Median 52 Aufrufe und 2,1 s Sehdauer, TikTok Median 249 Aufrufe und 1 s, Shorts Median 324 Aufrufe und 2 s. Nächste Messung am 28.12.
+
+### Funde
+
+| # | Fund | Quelle | Art |
+|---|---|---|---|
+| L1 | **Einheitswörter als Hook.** Über alle 15'714 Shoptitel (`dropship/_auswahl_fehlt.jsonl`) lieferte der Karussell-Bauer rund 40 Hooks wie «Zoll» (14×, Steel Tongue Drum), «Teilig» (7×), «Zoll für jeden Tag» (4×, Computer-Rucksack 15 Zoll), «Liter (für jeden Tag)» (7×), «Blatt», «Stück», «Paar», «Zoll Hochschale», «Zoll Schaft». Der Reel-Motor hatte denselben Fehler, weil derselbe Port verwendet wird: «Zoll», «Blatt», «Set 19-Teilig». Ursache: `FARBE_MASS` kennt keine Einheiten (`automation/cj_video_reel_engine.mjs:391`, `automation/bild_reel_auswahl.py:162`). | Messskript /tmp/selbstlernen_2112/hookscan.py, Ausgabe vorher/nachher in /tmp/selbstlernen_2112/ | GEMESSEN |
+| L2 | **Fremdtext auf Karussell-Folien bleibt bei kleinen Etiketten durch.** Der Kontaktbogen Computer-Rucksack zeigt auf Folie 4 «Water repellent fabric» (englischer Lieferantentext) und auf Folie 5 den Rest «Butte…». Das Bild-Tor lässt grosse Montagen weg (Steel Tongue Drum: 8/8 Bilder ausgelassen), kleine Etiketten erkennt es nicht. | `dropship/werbestil-2012/bogen_einheit_hook_2112.jpg` | GEMESSEN |
+| L3 | **Titel und Bild widersprechen sich:** «Computer-Rucksack 15 Zoll in Schwarz», aber 4 von 5 Folien zeigen den weissen Rucksack. Das passt nicht zu WERBESTIL R1 (Produkt im ersten Bild = gekaufte Ware). Ein Varianten-/Farbbild-Abgleich für Folie 1 fehlt. | derselbe Kontaktbogen | GEMESSEN (Einzelfall, Häufigkeit nicht gemessen) |
+| L4 | **Rest-Hooks ohne Einheit, aber schwach:** «Malen» (12×, Malen nach Zahlen), «Set mit …», «Modell für …», «Farben-Set», «18-Zoll-Farbroller mit variabler» (Kürzungsrückfall). Gehört zu einer anderen Klasse: Verb- bzw. Gattungsnomen als Produktwort. | hookscan.py nachher | GEMESSEN |
+| L5 | **Codex R505:** Das Diffuser-Video 69682464358785 liegt bei 720×720 / 24 fps ohne Ton. Dazu kommt der Befund vom 20.12. «alle 155 CJ-Quellen 25 fps». Shopify-Videos können also 24 fps haben; die Frage `ziel_fps` 24 gegen 25 hängt an der Quelle, nicht am Motor. | `git show origin/codex/luxestyle-claude-handoff-20261018:dropship/codex-handoff-20261018/TAGESPROTOKOLL.md` Z.193 | BEHAUPTUNG (Codex-Messung, nicht selbst nachgemessen) |
+| L6 | **Codex hält an einem 18-s-Master fest** (Projektor, Hook A «Dein Raum. Neues Licht.»). Stimme gibt es dort nur für diesen Film auf ausdrücklichen Inhaberwunsch. Für unsere Kette ändert sich nichts, die Hausregel «keine Stimme» gilt weiter. | gleiche Datei Z.208, 212 | BEHAUPTUNG |
+| L7 | **Offizielle YouTube-Shorts-Hilfe zu Hook und Textebene:** Die Suche fand nur Drittquellen (vidIQ, Opus, CapCut). Diese nennen 1–3 s für den Hook und höchstens ca. 5 Wörter Text. Neu ist das nicht, es deckt sich mit R1/R5. | WebSearch 21.12. (vidiq.com/blog/post/viral-video-hooks-youtube-shorts, opus.pro/blog/youtube-shorts-hook-formulas) | BEHAUPTUNG (keine Plattformquelle) |
+| L8 | **GitHub, MIT-Werkzeuge für Reel-Schnitt:** fralapo/clippyme, MarioRodrigues10/shorts, MMhaidra/edit-reel, AskEditor/ai-video-editing-skills. Alle setzen auf Whisper-Untertitel und Sprecher-Reframing für Talking-Head-Material. Für Produktclips ohne Sprache bringen sie gegenüber schnitt.py nichts Neues, nichts übernehmen. | `gh api search/repositories` (MIT, gepusht ab 09/2026) | BEHAUPTUNG (nur Beschreibungen gelesen) |
+
+### Umgesetzt (eine Verbesserung): Einheiten sind kein Produktwort
+
+- `automation/cj_video_reel_engine.mjs` und `automation/bild_reel_auswahl.py` haben jetzt beide `EINHEIT` (zoll, liter, blatt, teilig, stück, stk, ml, cm, mm, watt), geprüft auf dem letzten Bindestrich-Teil in `istNomen`/`_ist_nomen` (Gleichlauf py=js).
+- `automation/tiktok_karussell.py` hat `_EINHEIT` (zusätzlich «paar») in `_produktwort_ok` und `_nomen_aus_titel`.
+- **Vorher/nachher (15'714 Titel):** Einheits-Hooks von ~40 auf 0. Reel: Computer-Rucksack «Zoll für jeden Tag» → «Computer-Rucksack», Steel Tongue Drum «Zoll» → «Steel Tongue Drum», «Set 19-Teilig» → «Akkuschrauber Set», «Blatt» → «Cartoon A5 Notizbuch».
+- **Prüfung:** schnitt_test 70/70, hook_start, reel_neu_rendern, reel_hook (Gleichlauf py = Motor), bild_reel_auswahl 99/99, karussell_tor 9/9 (Gegenprobe), tiktok_karussell --werbestil-test 46/46; Kontaktbogen Computer-Rucksack Tor 9/9 mit Hook «Computer-Rucksack».
+
+### Offen für die nächste Runde (Reihenfolge)
+
+1. L2: Fremdtext-Tor für kleine Etiketten auf Karussell-Folien (OCR-Box oder Ausschnitt statt ganzes Bild).
+2. L3: Folie 1 = Bild der Farbvariante aus dem Titel.
+3. L4: «Malen»/«Set mit …» als Produktwort sperren, Rückfall auf die beschreibende Form.
+4. Weiter offen: 4 Queue-Zeilen ohne «Titel»-Caption, `ziel_fps` 24/25 (siehe L5), Bestandspfad übernimmt alten Caption-Hook.

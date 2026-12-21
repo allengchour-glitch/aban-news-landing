@@ -392,6 +392,8 @@ const FARBE_MASS = /^(schwarz|weiss|weiß|rot|blau|grün|gruen|gelb|orange|rosa|
 // Adjektiv: unflektiert («wasserdicht», «faltbar») immer; flektiert («Leuchtendes», «Doppelköpfige») nur, wenn noch ein Wort
 // folgt — als LETZTES Wort sind -er/-e/-en meist Nomen (Spender, Reiniger, Sandalen, Futterschale).
 const ADJ_FEST = /^[^-]+(bar|los|voll|frei|dicht|fest|sicher|tauglich)$/i;      // auf dem letzten Bindestrich-Teil: «Yoga-Bar» bleibt Nomen
+// 21.12.2026 (Lernrunde 2112): Einheiten sind kein Produktwort («Zoll», «Zoll für jeden Tag», «Blatt», «Set 19-Teilig» als Hook gemessen) — Gleichlauf bild_reel_auswahl.py
+const EINHEIT = /^(zoll|liter|blatt|teilig|teilige|teiliges|stück|stueck|stk|ml|cm|mm|watt)$/i;
 const ADJ_FLEX = /(ig|isch|lich|end|haft|sam|förmig|farbig|teilig|seitig|köpfig|stufig|bar|los|voll|frei|dicht|fest|sicher|tauglich)(e|er|es|en|em)$/i;
 const NOMEN_AUSNAHME = /(reiniger|spender|kalender|sender|wender|ständer)$/i;
 // PRAEP steht seit 14.10.2026 in ./lib/reel_titel.mjs (Import oben).
@@ -400,7 +402,7 @@ const RAUM_FREMD = /auto|kfz|fahrzeug|reise|outdoor|camping|garten|büro|buero|u
 const HOOK_HEIL = /therap|heilung|genesung|medizin|linder/i;          // zusätzlich zu HEIL (Pinterest-Liste) — nur für den Hook
 const istNomen = (x, letztes) => /^[A-ZÄÖÜ0-9]/.test(x) && !/-$/.test(x) && x.replace(/[^A-Za-zÄÖÜäöüß]/g, '').length >= 3
   && !ADJ_FEST.test(x.split('-').pop()) && (letztes || NOMEN_AUSNAHME.test(x) || !ADJ_FLEX.test(x))
-  && !FARBE_MASS.test(x) && !/^[A-ZÄÖÜ0-9-]{2,5}$/.test(x);          // LED, USB, XL, 115W … sind kein Produktwort
+  && !FARBE_MASS.test(x) && !EINHEIT.test(x.split('-').pop()) && !/^[A-ZÄÖÜ0-9-]{2,5}$/.test(x);          // LED, USB, XL, 115W … sind kein Produktwort
 // Produktwort: im ersten Komma-Teil vor der ersten Präposition, der ein Nomen trägt, das LETZTE Nomen (deutsche Titel:
 // Adjektive + Nomen + «mit/für …»). «Frucht- und Gemüseabtropfkorb»: «und» nach «X-» ist kein Ende. Namen in
 // Anführungszeichen («Schwebende Kette») zählen nicht. satz = «mit …»/«für …» direkt nach dem Produktwort (bis zur nächsten

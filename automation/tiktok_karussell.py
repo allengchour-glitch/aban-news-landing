@@ -710,10 +710,19 @@ def _produktwort_ok(h):
             and not re.search(r"-(optik|look|stil)$", h, re.I) and not _HOOK_SPERRE.search(h)):
         return False
     kopf = _ZUSATZ.split(h, maxsplit=1)[0].strip()       # «Superleicht für Kinder» → «Superleicht»
+    if _einheit_wort(kopf.split()[0]) or _einheit_wort(kopf.split()[-1]):
+        return False
     return not (len(kopf.split()) == 1 and _ADJ_ENDUNG.search(kopf))
 
 
 _ZUSATZ = re.compile(r"\s(?:für|fürs|zum|zur|im|in|mit|gegen)\s")
+# 21.12.2026 (Lernrunde 2112): Einheiten sind kein Hook — gemessen «Zoll», «Zoll Hochschale», «Zoll-Farbroller», «Blatt», «Paar»
+# (15'714 Shoptitel). Prüft jeden Bindestrich-Teil des ersten Worts; Gleichlauf mit EINHEIT in bild_reel_auswahl.py (+ «paar»).
+_EINHEIT = re.compile(r"^(zoll|liter|blatt|teilig|teilige|teiliges|stück|stueck|stk|ml|cm|mm|watt|paar)$", re.I)
+
+
+def _einheit_wort(w):
+    return any(_EINHEIT.match(t) for t in re.split(r"-", w or "") if t)
 _ZUSATZ_ALLGEMEIN = {"für jeden tag", "fürs zuhause", "für zuhause", "für unterwegs"}
 
 
@@ -742,7 +751,7 @@ def _nomen_aus_titel(titel):
     Outdoor-Grill mit Seitenablage» → «Outdoor-Grill» (vorher wurde daraus «Äusserst»), «Kinderrucksack Superleicht» → «Kinderrucksack»."""
     vorn = _VOR_ZUSATZ.split(titel or "", maxsplit=1)[0]
     for w in reversed(re.findall(r"[A-ZÄÖÜ][\wäöüß\-]*[\wäöüß]", vorn)):
-        if not _ADJ_ENDUNG.search(w) and not re.search(r"[0-9]", w) and len(w) >= 4:
+        if not _ADJ_ENDUNG.search(w) and not re.search(r"[0-9]", w) and len(w) >= 4 and not _einheit_wort(w):
             return w
     return ""
 
