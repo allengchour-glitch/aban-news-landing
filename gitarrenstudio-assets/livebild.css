@@ -1,0 +1,64 @@
+/* Live-Üben bleibt im Dialog. Die Leinwand bleibt beim Blättern sichtbar. */
+.bc .liveCard .liveView button.liveExpand{
+ position:absolute;z-index:1;right:54px;top:8px;background:#101e1be8;color:#edfff4;
+ gap:6px;padding:0 11px;border-radius:22px;min-height:38px;font-size:12px
+}
+.liveExpand svg{width:18px;height:18px}
+.liveExpand[aria-pressed=true] svg{color:var(--green)}
+.liveView .liveCaption{max-width:calc(100% - 174px);line-height:1.3}
+@media(max-width:450px){
+ .bc .liveCard .liveView button.liveExpand{width:38px;padding:0}
+ .liveExpand span{display:none}
+ .liveView .liveCaption{max-width:calc(100% - 112px)}
+}
+dialog#pop.liveBild[open]{
+ --oberkante:env(safe-area-inset-top,0px);
+ --unten:env(safe-area-inset-bottom,0px);
+ --links:env(safe-area-inset-left,0px);
+ --rechts:env(safe-area-inset-right,0px);
+ --bild:min(68dvh,128vw);
+ position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-height:none;max-width:none;
+ border:none;border-radius:0;overflow:hidden;background:#0d1412;
+ padding:var(--bild) var(--rechts) var(--unten) var(--links)
+}
+#pop.liveBild>.row{display:none}
+#pop.liveBild #body{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#pop.liveBild .bc{
+ container-type:normal;margin:0;gap:8px;padding:8px 12px 16px;grid-template-columns:minmax(0,1fr)
+}
+#pop.liveBild .bc-panel{container-type:inline-size;padding:8px;gap:6px}
+#pop.liveBild .liveCard{
+ position:fixed;inset:var(--oberkante) var(--rechts) auto var(--links);z-index:3;
+ height:calc(var(--bild) - var(--oberkante));background:#151f1b;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:5px;padding-bottom:6px
+}
+#pop.liveBild .liveView{aspect-ratio:auto;width:100%;height:100%;max-height:none;border-radius:0}
+#pop.liveBild :is(.liveModes,.liveCams){padding:0 8px}
+#pop.liveBild .liveHint{display:none}
+#pop.liveBild .liveCams [aria-pressed=true]{color:#0d211b;background:var(--green)}
+#pop.liveBild .bc:is(.liveShowing,.liveMeasuring) .bc-panel{order:-6}
+#pop.liveBild .bc:is(.liveShowing,.liveMeasuring)>.bc-sub{display:none}
+#pop.liveBild .bc.liveShowing>.bc-buttons{display:none}
+#pop.liveBild .bc.liveMeasuring>.bc-buttons{order:-5;position:sticky;top:0;bottom:auto}
+#pop.liveBild .bc.pcFertig:not(.liveMeasuring,.liveShowing)>.bc-feedback{order:-6}
+#pop.liveBild #body .pcTakt select{margin:0;padding:5px 7px}
+#pop.liveBild .pcOhne.pcSpielen::after{top:0;height:52px}
+#pop.liveBild .pcOhne.pcSpielen .liveExpand{visibility:visible}
+@media(orientation:landscape) and (min-width:565px){
+ dialog#pop.liveBild[open]{--leiste:clamp(282px,32vw,452px);padding:var(--oberkante) var(--rechts) var(--unten) calc(100% - var(--rechts) - var(--leiste))}
+ #pop.liveBild .liveCard{right:calc(var(--leiste) + var(--rechts));height:calc(100dvh - var(--oberkante) - var(--unten))}
+ #pop.liveBild .bc{padding:9px;gap:8px}
+ #pop.liveBild .bc button:not(.liveExpand,.liveSound){font-size:13px;white-space:normal;padding-inline:6px}
+ #pop.liveBild .liveModes{gap:8px}
+ #pop.liveBild .liveCard :is(.liveModes,.liveCams){width:min(100%,620px);margin:auto}
+}
+@media(max-height:520px){
+ #pop.liveBild .liveCard :is(.liveModes,.liveCams) button{min-height:36px}
+ #pop.liveBild .bc-panel .bc-track{gap:4px}
+ #pop.liveBild .bc-panel .bc-group{gap:2px}
+ #pop.liveBild .bc-panel .bc-cell strong{font-size:12px;line-height:24px}
+}
+@media(max-width:770px) and (orientation:landscape){
+ #pop.liveBild .liveExpand span{display:none}
+ #pop.liveBild .liveCaption{max-width:calc(100% - 117px)}
+}

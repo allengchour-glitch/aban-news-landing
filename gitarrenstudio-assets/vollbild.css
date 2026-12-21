@@ -1,0 +1,113 @@
+/* Die Schaltflächen bleiben ausserhalb der spielenden Hände. */
+#photo:not(.grossBild) :is(#grossFrei,#grossPult,#grossNoten){display:none}
+#grossStart,#grossFrei{position:absolute;top:18px;right:18px;z-index:7;background:#09100de3;border:1px solid #ffffff42;border-radius:24px;min-height:42px;gap:7px;font-size:13px;padding:0 13px}
+#photo:not(.grossBild) #voice{right:158px}
+#photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) img{aspect-ratio:1.54}
+@media(max-width:700px){
+ #grossStart{top:10px;right:10px;min-height:39px;font-size:12px;padding:0 11px}
+ #grossStart svg{width:18px}
+ #photo:not(.grossBild) #voice{right:121px;min-width:39px;min-height:39px;font-size:0;gap:0;padding:0}
+ #photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) img{aspect-ratio:1.14}
+}
+@media(max-width:410px){
+ #photo:not(.grossBild) #voice{right:10px;top:54px}
+}
+html.lehrerOffen,html.lehrerOffen body{overflow:hidden;overscroll-behavior:none}
+html.lehrerOffen .stage,html.lehrerOffen .left{overflow:visible}
+#photo.grossBild{
+ --saite:clamp(12px,1.85dvh,19px);
+ --randL:max(10px,env(safe-area-inset-left));--randR:max(10px,env(safe-area-inset-right));
+ --randO:max(10px,env(safe-area-inset-top));--randU:max(10px,env(safe-area-inset-bottom));
+ position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:200;display:grid;
+ grid-template: minmax(0,1fr) auto auto / minmax(0,1fr) auto;
+ padding:0 0 var(--randU);background:#101815;isolation:isolate;overflow:hidden
+}
+#photo.grossBild:before,#photo.grossBild:after,#photo.grossBild :is(#voice,#view,#listen,.intro,.spot,#detailSpeak,.ue5Video){display:none}
+#photo.grossBild :is(#nah,img,#targets,#treffer){
+ grid-area:1/1/2/3;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;min-width:0;object-fit:contain
+}
+#photo.grossBild img{background:#101815}
+#photo.grossBild #grossStart,#photo.grossBild #grossFrei{top:var(--randO);right:var(--randR);width:44px;height:44px;border-radius:50%;padding:0;box-shadow:0 1px 7px #0003}
+#photo.grossBild #grossStart span{display:none}
+#photo.grossBild #grossStart svg,#photo.grossBild #grossFrei svg{height:22px;width:22px}
+#photo.grossBild #grossFrei{left:var(--randL);right:auto}
+#photo.grossBild #grossFrei[aria-pressed=true] path:last-child{display:none}
+#photo.grossBild #camBtns{
+ grid-area:2/1;position:static;display:flex;align-items:stretch;gap:2px;border:0;border-radius:14px;
+ margin:8px 0 0 var(--randL);padding:3px;background:#24312c;backdrop-filter:none;justify-self:stretch
+}
+#photo.grossBild #camBtns button{min-height:40px;font-size:13px;flex:1;padding:0 6px;border-radius:11px;line-height:1.15}
+#photo.grossBild #grossNoten{grid-area:2/2;background:#25332e;color:var(--tap);min-width:60px;border:1px solid #3d534d;padding:0 10px;margin:8px var(--randR) 0 6px}
+#photo.grossBild #grossNoten[aria-pressed=true]{background:var(--tap);color:#10261e}
+#photo.grossBild.grossFoto #grossNoten{grid-column:1/-1;margin-left:var(--randL)}
+#photo.grossBild #grossPult{grid-area:3/1/4/3;display:grid;gap:8px;min-width:0;padding:8px var(--randR) 0 var(--randL)}
+#grossInfo,#grossAktion,#grossTempo{display:flex;align-items:center;gap:6px;justify-content:space-between;min-width:0}
+#grossInfo{font-size:13px}
+#grossInfo>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grossStand{color:var(--tap);font-size:12px;text-align:right;min-width:36%}
+#grossAktion button{min-height:46px;background:#283732;padding:0 12px;gap:5px}
+#grossAktion #grossPlay{background:var(--green);color:var(--ink);border-radius:50%;width:50px;height:50px;padding:0;flex:none}
+#grossAktion #grossTeach,#grossAktion #grossPause{color:#14211c;background:var(--tap)}
+#grossTempo{border-radius:12px;background:#26342f;gap:0}
+#grossAktion #grossTempo button{padding:0 5px;background:none;min-width:39px;font-size:21px}
+#grossAktion #grossTempo #grossBpm{min-width:62px;font-size:13px;font-variant-numeric:tabular-nums}
+#grossRaster{--bg:#0c120f;display:flex;background:var(--bg);border-radius:10px;padding:5px 4px;min-width:0;line-height:1}
+#grossRaster>div{flex:1;min-width:0;text-align:center;border-radius:5px}
+#grossRaster small,#grossRaster b,#grossRaster i{display:grid;place-items:center;font-size:12px;letter-spacing:-.04em;font-weight:700;font-style:normal}
+#grossRaster small{height:17px;color:#c1cfc9}
+#grossRaster b{height:19px;color:var(--em);font-size:13px}
+#grossRaster [data-ton=K] b{color:var(--gold)}
+#grossRaster [data-ton=N] b,#grossRaster [data-ton=S] b{color:#ff9aba}
+#grossRaster [data-ton=T] b,#grossRaster [data-ton=g] b{color:var(--tap)}
+#grossRaster i{height:var(--saite)}
+#grossRaster [data-ton] i{background:linear-gradient(#697673,#697673) center/100% 1px no-repeat}
+#grossRaster em{font-style:normal;background:var(--bg);padding:0 1px}
+#grossRaster .an{--bg:var(--green);background:var(--bg)}
+#grossRaster .an :is(small,b,em){color:#0b1c11}
+#photo.grossBild.ohnePult{grid-template:100%/100%;padding:0}
+#photo.grossBild.ohnePult :is(#grossPult,#grossNoten,#camBtns){display:none}
+#photo.grossBild.ohnePult :is(#grossStart,#grossFrei){opacity:.62}
+#photo.grossBild.ohnePult :is(#grossStart,#grossFrei):focus-visible{opacity:1}
+@media(max-width:400px){
+ #photo.grossBild #camBtns button{font-size:12px;padding-inline:4px}
+ #grossAktion button{font-size:13px;padding:0 9px}
+ #grossAktion #grossTeach svg{display:none}
+ #grossRaster b{font-size:12px}
+}
+@media(max-width:359px){
+ #photo.grossBild #camBtns button{font-size:11px;padding:0 2px}
+ #photo.grossBild #grossNoten{min-width:48px;padding:0 5px;font-size:12px}
+ #grossAktion button{font-size:12px;padding:0 7px}
+ #grossAktion #grossTempo button{min-width:32px}
+ #grossAktion #grossPlay{width:44px;height:44px}
+ #grossWeiter svg{display:none}
+}
+@media(orientation:landscape) and (min-width:545px){
+ #photo.grossBild:not(.ohnePult){
+  --breite:clamp(201px,26vw,324px);
+  grid-template:minmax(0,1fr) auto auto auto minmax(0,1fr)/minmax(0,1fr) var(--breite);
+  padding:var(--randO) var(--randR) var(--randU) 0;column-gap:10px
+ }
+ #photo.grossBild:not(.ohnePult) :is(#nah,img,#targets,#treffer){grid-area:1/1/-1/2;top:calc(-1 * var(--randO));height:calc(100% + var(--randO) + var(--randU))}
+ #photo.grossBild:not(.ohnePult) #camBtns{grid-area:2/2;margin:0;border-radius:12px}
+ #photo.grossBild #camBtns button{font-size:11px;padding:0 2px}
+ #photo.grossBild:not(.ohnePult) #grossNoten{grid-area:3/2;margin:7px 0 0}
+ #photo.grossBild:not(.ohnePult) #grossPult{grid-area:4/2;padding:8px 0 0}
+ #grossInfo{display:grid;gap:3px;text-align:left}
+ #grossStand{text-align:left}
+ #grossAktion{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ #grossAktion button{padding:0 6px}
+ #grossAktion #grossTeach{grid-column:1/-1}
+ #grossTempo{width:100%}
+ #grossAktion #grossTempo button{min-width:30px;padding:0 2px}
+ #grossAktion #grossTempo #grossBpm{font-size:12px;min-width:55px}
+ #photo.grossBild:not(.ohnePult) #grossStart{right:calc(var(--breite) + var(--randR) + 18px)}
+ #grossRaster{position:fixed;bottom:var(--randU);left:var(--randL);right:calc(var(--breite) + var(--randR) + 18px);z-index:5;background:#0c120ff2}
+ #photo.grossBild:has(#grossRaster:not([hidden])):not(.ohnePult) :is(#nah,img,#targets,#treffer){height:calc(100% + var(--randO) - 47px - 6 * var(--saite))}
+ #photo.grossBild:has(#grossRaster:not([hidden],.mitBund)):not(.ohnePult) :is(#nah,img,#targets,#treffer){height:calc(100% + var(--randO) - 47px)}
+}
+@media(orientation:landscape) and (min-width:545px) and (max-height:355px){
+ #grossInfo b{display:none}
+ #grossAktion button,#photo.grossBild #camBtns button,#photo.grossBild #grossNoten{min-height:35px}
+ #grossAktion #grossPlay{height:39px;width:39px}
+}

@@ -824,7 +824,7 @@ function performer(model,hands){
    // Beim Blick nach unten folgt das Oberlid der Iris. Kurzer Lidschluss,
    // längeres Öffnen. Kein Neustart bei jedem Satz oder einzelnen Zählwort.
    let blink=.021+.026*(1+sin(drift*1.58))+.058*smile+.17*eyesDown;
-   for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
+   if(!options.reduce)for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
      const d=drift%21.4-b;
      if(Math.abs(d)<.36)blink=max(blink,min(1,1.22*pulse(d,d>0?.088:.052)));
    }
@@ -1206,6 +1206,8 @@ function create(canvas){
    }
    return function draw(view,rightXYZ,leftXYZ,options={}){
      const full=view==='lehrer';
+     const rahmen=full&&canvas.id==='nah'&&canvas.closest?.('#photo.grossBild,#photo.mehrLehrer,#pop.liveBild');
+     const gross=!!rahmen;
      const talking=full&&!!options.talk,solo=full&&!talking&&!!options.solo;
      // Denkpausen beim Schieben und das absichtlich langsame Standbild
      // sind keine Messung der GPU-Leistung.
@@ -1269,11 +1271,19 @@ function create(canvas){
        const pull=Math.max(options.pullback||0,options.anweisung?.wide||0);
        const k=talking?pull*pull*(3-2*pull):1;
        const medium=options.playing||options.detail||talking;
-       const bodyWidth=medium?Math.max(128,92*aspect):Math.max(145,104*aspect);
-       const bodyCentre=medium?[6,93,16]:[5,89,16];
+       // In der grossen Ansicht begrenzen Kopf und Korpus die Bildhöhe,
+       // Ellbogen und Kopfplatte die Breite. Mehr Platz im Hochformat geht
+       // unter die Gitarre, während die Augen im oberen Bilddrittel bleiben.
+       const bodyWidth=gross?Math.max(121,89*aspect):medium?Math.max(128,92*aspect):Math.max(145,104*aspect);
+       const bodyCentre=gross?[5,Math.max(58,93-.43*(bodyWidth/aspect-89)),16]:medium?[6,93,16]:[5,89,16];
        const blend=(a,b)=>a+(b-a)*k;
-       span=blend(Math.max(62,45*aspect),bodyWidth);
-       centre=[.18,114.5,8.].map((a,i)=>blend(a,bodyCentre[i]));
+       // Im Übevollbild beide Hände auch bei Erklärungen im Blick behalten.
+       // Beim Live-Gespräch bleibt die Nahaufnahme auf Daniels Gesicht.
+       const mitHand=gross&&rahmen.classList.contains('grossBild');
+       const nahBreite=mitHand?Math.max(93,80*aspect):Math.max(62,45*aspect);
+       span=blend(nahBreite,bodyWidth);
+       const nah=mitHand?[8,Math.max(67,97-.38*(nahBreite/aspect-80)),13]:[.18,114.5,8.];
+       centre=nah.map((a,i)=>blend(a,bodyCentre[i]));
        yaw=blend(.037*Math.sin(t*.61),options.solo?-.19:-.143);
        pitch=blend(.019,options.solo?.063:.039);
      }
@@ -1294,14 +1304,14 @@ function create(canvas){
      // müssen beim Springen auf eine Phase sofort deckungsgleich sein.
      if(full&&!options.detail&&!options.reduce){
        const when=performance.now();
-       if(lens&&when-lens.when<400&&Math.abs(lens.aspect-aspect)<.03){
+       if(lens&&lens.gross===gross&&when-lens.when<400&&Math.abs(lens.aspect-aspect)<.03){
          const w=1-Math.exp(-(when-lens.when)/105);
          centre=centre.map((v,i)=>lens.centre[i]+(v-lens.centre[i])*w);
          span=lens.span+(span-lens.span)*w;
          pitch=lens.pitch+(pitch-lens.pitch)*w;
          yaw=lens.yaw+(yaw-lens.yaw)*w;
        }
-       lens={when,aspect,centre,span,pitch,yaw};
+       lens={when,aspect,centre,span,pitch,yaw,gross};
      }else lens=null;
      const X=[Math.cos(yaw),0,Math.sin(yaw)],Y=[Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),-Math.cos(yaw)*Math.sin(pitch)];
      if(options.detail){
