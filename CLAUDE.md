@@ -105,6 +105,10 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-21 vormittags, spät («weiter» als Ja auf meine Frage zum Einrichten; PR für leere Antworten):**
+- **Daniels echte Stimme in «Frag Daniel» ist LIVE:** Handstart `cf-deploy-mainsite.yml` mit `einrichten=true` (Lauf 50767371232, grün, «Uploaded secret ELEVENLABS_API_KEY», alle Schlüssel neu geschrieben). GEMESSEN live 09:15 UTC: `/api/gitarre-frage` liefert Text plus `stimme` (Ton 431 KB Base64, Lippenkurve). Deckel 6 000 Zeichen am Tag gesamt, 1 500 je Gerät.
+- **Fund:** 1 von 4 Live-Anfragen kam ohne Text zurück (`grund: leer`). Behoben: einmal neu fragen, Test 40 Prüfungen, Mutant erkannt. Ursache der leeren Antwort ungeklärt. Eine andere Sitzung hat parallel #3491 ins Gitarrenstudio gebracht (Suno öffnen, Übungsstelle merken, offline laden).
+- **Ungemessen:** Daniels Stimme im echten Browser des Besitzers gehört, Verbrauch pro Tag.
 **📌 2026-12-21 mittags, später («freude und alles auch», «nutze alles», «wie ein mensch stimme», «für fortgeschritene müssen keine einfachen sachen anzeigen»; PRs #3484 gemergt, #3489):**
 - **KORREKTUR Guthaben:** ElevenLabs zog für die 690 Tipps (75 151 Zeichen) nur rund 30 000 Credits ab; GEMESSEN nach dem Lauf 45 411 von 90 000 frei (Bild des Besitzers und `elevenlabs-check`, 08:29 UTC). Der Satz «bis 24.12. praktisch leer» im Block darunter war falsch. Vor der nächsten Aufnahme immer nachmessen statt rechnen.
 - **Stück-Tipps:** `tipps-stuecke.json` (6 Stücke × 6), im Stücke-Fenster «Tipps vom Lehrer», Tipp nach «Daniel hört zu», Daniels Aufnahmen als Kurs 4 (Kennung 14000 + Stück·10 + Tipp in der Reihenfolge von `STUECKE`, Pakete `tipps/t14000.js`…`t14050.js`, 36 Aufnahmen, 4 047 Zeichen, Lauf 50761162932). Browser 20 von 20.

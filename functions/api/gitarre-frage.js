@@ -95,7 +95,9 @@ export async function antworten(env, prompt, complete = llmComplete) {
     // Modellname unbekannt: einmal mit dem Standardmodell des Kontos versuchen.
     if (e && (e.status === 400 || e.status === 404)) r = await complete(env, opts); else throw e;
   }
-  const t = aufbereiten(r && r.text);
+  let t = aufbereiten(r && r.text);
+  // Selten kommt eine leere Antwort zurück (gemessen 1 von 4 am 21.12.): einmal neu fragen.
+  if (!t) { const r2 = await complete(env, { ...opts, anthropicModel: env.GITARRE_MODEL || "claude-haiku-5-5" }).catch(() => null); t = aufbereiten(r2 && r2.text); }
   if (!t) throw Object.assign(new Error("leer"), { code: "leer" });
   return t;
 }
