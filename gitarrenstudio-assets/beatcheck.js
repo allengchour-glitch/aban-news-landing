@@ -15,6 +15,7 @@
     const block = Math.round(rate * .003), hp = Math.exp(-2 * Math.PI * 36 / rate);
     let last = 0, filtered = 0, n = 0, energy = 0, treble = 0, peak = 0;
     let lock = -1, meter = 0, nextMeter = 0, age = 0;
+    let impuls=null;
     const bands = [0, 1].map(() => ({floor:.00035, avg:.00035, tail:0}));
     function attack(b, value) {
       const limit = Math.max(.0018, b.floor * 2.42, b.avg * 2.25, b.tail * .68);
@@ -38,12 +39,22 @@
         const high = 2*Math.sqrt(treble/n);
         const a = attack(bands[0], low), b = attack(bands[1], high);
         if (++age > 30 && at >= lock && (a || b)) {
-          send({at});
+          impuls={at,summe:0,spitze:0,rest:6};
           lock = at + .072; // Ein Akkord mit fünf Saiten zählt als ein Anschlag.
+        }
+        // Pro Anschlag nur den Effektivwert der ersten ca. 18 ms melden.
+        // Der Zeitstempel bleibt am Anfang. Kein Audiopuffer verlässt den Thread.
+        if(impuls){
+          impuls.summe+=energy;
+          impuls.spitze=Math.max(impuls.spitze,peak);
+          if(!--impuls.rest){
+            send({at:impuls.at,rms:impuls.spitze>=.99?null:Math.sqrt(impuls.summe/(6*block))});
+            impuls=null;
+          }
         }
         meter = Math.max(meter, peak);
         if (at >= nextMeter) {
-          send({level:meter});
+          send({level:meter,bis:at});
           nextMeter = at + .05;
           meter = 0;
         }
@@ -189,7 +200,7 @@
   const colors={N:'#ff97c7',X:'#80dafe',K:'#ffba68',T:'#61decd',g:'#8bbab1',S:'#ff9780',E:'#c2b0ff',A:'#c2b0ff',D:'#c2b0ff'};
   const nameOf = key => ({E:'Em',A:'Am','.':'·'})[key] || key;
 
-  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach}) {
+  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach,training}) {
     close();
     if (typeof pattern!=='string'||!/^[KTgSNXEAD.]+$/.test(pattern)||!/[KTgSNXEAD]/.test(pattern)||
         ![8,12,16].includes(steps)||![steps,2*steps].includes(pattern.length)||!Number.isFinite(bpm)||bpm<30||bpm>140) {
@@ -221,6 +232,32 @@
     const $=sel=>root.querySelector(sel);
     const panel=$('.bc-panel'), state=$('.bc-state'), count=$('.bc-count'), level=$('.bc-level');
     const action=$('.bc-action'), toggle=$('.bc-click'), feedback=$('.bc-feedback');
+    let puls=training?.puls==='back'?'back':training?.puls==='gap'&&bars===2?'gap':'all';
+    const muster=()=>enabled?puls:'off';
+    let wahl;
+    if(training){
+      root.classList.add('pcLive');
+      const label=document.createElement('label');
+      label.className='pcTakt';label.textContent='Klick';
+      wahl=add('select',label,'');
+      wahl.id='proPuls';
+      for(const [k,name] of Object.entries(ProfiCoach.pulse)){
+        if(k==='off'||k==='gap'&&bars===1)continue;
+        add('option',wahl,name).value=k;
+      }
+      wahl.value=puls;
+      toggle.before(label);
+      const frei=add('label',root,'','pcFrei');
+      const ohne=add('input',frei,'');ohne.type='checkbox';
+      add('span',frei,'Nach dem Einzählen ohne Bildhilfe spielen');
+      root.querySelector('.bc-buttons').before(frei);
+      ohne.onchange=()=>root.classList.toggle('pcOhne',ohne.checked);
+      wahl.onchange=()=>{
+        if(run)return;
+        puls=wahl.value;enabled=true;
+        training.wechsel(muster());intro();
+      };
+    }
     const details=$('details'), detail=$('.bc-detail'), meter=$('.bc-meter');
     const tickNames=steps===8?['','&']:steps===12?(ladder?['','te','le']:['','tri','o']):['','e','&','a'];
     const cells=[], locations=[];
@@ -336,7 +373,7 @@
     }
     const recording=ladder?recordingControls():null;
     $('.bc-privacy').textContent=(ohr?'Timing und Akkordklang bleiben getrennt. Ich kann deine Fingerhaltung nicht hören. ':
-      'Nur Anschläge und Timing, keine Ton- oder Technikerkennung. ')+(ladder?
+      (training?'Ich messe Timing und relative Pegel. Die Schlagarten stammen aus der Aufgabe. ':'Nur Anschläge und Timing, keine Ton- oder Technikerkennung. '))+(ladder?
       'Mit Haken nimmt das Mikrofon diesen Versuch samt Umgebungsgeräuschen auf. Kein Upload. Die Aufnahme bleibt im Browser bis zum Verwerfen, Neustart oder Schliessen. Downloads bleiben auf deinem Gerät.':
       'Lokal im Browser, ohne Aufnahme oder Upload.');
     const griff=ohr?add('div',panel,'','bc-griff'):null;
@@ -437,17 +474,23 @@
       }
     }
     function intro() {
+      if(wahl)wahl.value=puls;
       toggle.textContent=enabled?'Klick an':'Klick aus';
       toggle.setAttribute('aria-pressed',String(enabled));
       if(!details.hidden)return;
       feedback.replaceChildren();
+      if(training){
+        add('strong',feedback,training.fokus);
+        add('p',feedback,enabled?(puls==='gap'?'Im zweiten Takt verstummt der Klick.':Profi.pulseHints[puls])+' Spiele nach vier Klicks mit Kopfhörern.':'Zähle die vier Zahlen auf dem Bildschirm mit.');
+        return;
+      }
       add('p',feedback,ohr?'Nach der Vier spielen. Lass die Akkorde bis zum nächsten Schlag klingen.':'Nach der Vier je Farbfeld einmal klopfen. Punkte sind Pausen.');
       add('p',feedback,enabled?'Mit Kopfhörern zählt der Klick nicht mit.':'Folge den vier Zahlen auf dem Bildschirm.', 'bc-sub');
     }
-    const teacher=coach?.mount(root,{pattern,steps,tempo:()=>bpm,signal,enabled:()=>enabled,
+    const teacher=coach?.mount(root,{pattern,steps,tempo:()=>bpm,signal,enabled:()=>enabled,puls:()=>puls,
       pauseTake:()=>recording?.pause()});
     intro();
-    toggle.onclick=()=>{if(!run){enabled=!enabled;intro();}};
+    toggle.onclick=()=>{if(!run){enabled=!enabled;training?.wechsel(muster());intro();}};
     function signal(i) {
       cells.forEach(({cell},j)=>cell.classList.toggle('bc-go',j===i));
       Array.from(count.children).forEach((span,j)=>span.classList.toggle('bc-go',j===i+4));
@@ -478,7 +521,7 @@
           r.displayed=r.hits.length;
           const last=r.hits[r.hits.length-1];
           const hit=result.find(x=>x.delta!==null && Math.abs(x.index*step+x.delta-last)<1e-6);
-          teacher?.heard(hit?.delta??null,hit?.kind);
+          if(!r.ohne)teacher?.heard(hit?.delta??null,hit?.kind);
           feedback.textContent=hit ? locations[hit.index]+' · '+deviation(hit.delta) : 'Zusätzlicher Anschlag';
         }
         return;
@@ -486,13 +529,21 @@
       const klang=ohr?auswerten(r,result):null;
       state.textContent=stats.ok+' von '+result.length+' im Takt';
       feedback.replaceChildren();
+      let pc=null;
       if(ladder && r.hits.length){
         // Das Mikrofon ist bereits aus. Fremde Änderungen dürfen die
         // Trefferliste und die Anzeige des aktuellen Tempos nicht verändern.
         try {
-          const hint=onGrade({result:result.map(item=>({...item})),extra:extra.slice(),exact,bpm});
+          const pegel={};
+          for(const {index,delta} of result){
+            if(delta===null)continue;
+            const j=r.hits.findIndex(t=>Math.abs(t-index*step-delta)<1e-6);
+            pegel[index]=r.rms[j];
+          }
+          const hint=onGrade({result:result.map(item=>({...item})),extra:extra.slice(),exact,bpm,klang,pegel,puls:muster()});
+          pc=hint?.pc;
           if(active!==dispose || run || !root.isConnected)return;
-          if(typeof hint?.message==='string' && hint.message.trim())add('strong',feedback,hint.message);
+          if(!pc&&typeof hint?.message==='string' && hint.message.trim())add('strong',feedback,hint.message);
           if(Number.isFinite(hint?.nextBpm) && hint.nextBpm>bpm && hint.nextBpm<=140){
             nextBpm=hint.nextBpm;
             action.textContent='Weiter · '+nextBpm+' BPM';
@@ -501,9 +552,22 @@
           add('p',feedback,'Die nächste Tempostufe konnte nicht bestimmt werden.');
         }
       }
-      add('strong',feedback,'← '+stats.early+' früh · → '+stats.late+' spät');
-      add('p',feedback,'× '+stats.miss+' verpasst · + '+extra.length+' zusätzlich');
-      if(ladder){
+      if(pc){
+        root.classList.add('pcFertig');
+        ProfiCoach.karte(feedback,pc,result,btn=>teacher?.probe(btn,pc.index),()=>{
+          if(run||active!==dispose)return;
+          const plan=pc.weiter;
+          if(plan.ganz||plan.ziel!=null){training.transfer(plan);return}
+          puls=plan.puls==='off'?puls:plan.puls;enabled=plan.puls!=='off';
+          training.wechsel(muster(),plan.bpm);nextBpm=plan.bpm;
+          wahl.value=puls;toggle.textContent=enabled?'Klick an':'Klick aus';
+          toggle.setAttribute('aria-pressed',String(enabled));
+          start();
+        },()=>{teacher?.stop();recording?.pause();FragDaniel.oeffnen(true)});
+      }
+      if(!pc)add('strong',feedback,'← '+stats.early+' früh · → '+stats.late+' spät');
+      if(!pc)add('p',feedback,'× '+stats.miss+' verpasst · + '+extra.length+' zusätzlich');
+      if(ladder&&!pc){
         const times=result.map(x=>x.delta).filter(t=>t!==null).sort((a,b)=>a-b);
         const n=times.length;
         if(n){
@@ -520,10 +584,16 @@
       else if(stats.early)tip='Lass den Fuss gleichmässig mitwippen und probiere es 5 BPM langsamer.';
       // Der Live-Lehrer spricht den Tipp. Zum Nachlesen bleibt er in der Auswertung.
       const spoken=teacher&&$('.liveSound')?.getAttribute('aria-pressed')==='true'&&window.Unterricht?.clip(195);
-      if(!spoken)add('p',feedback,tip);
-      teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,faster:nextBpm!==null});
+      if(!spoken&&!pc)add('p',feedback,tip);
+      teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,pc,faster:nextBpm!==null});
       details.hidden=false;detail.replaceChildren();
-      if(spoken)add('p',detail,tip);
+      if(pc)feedback.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(spoken&&!pc)add('p',detail,tip);
+      if(pc){
+        add('p',detail,stats.early+' früh · '+stats.late+' spät · '+stats.miss+' verpasst · '+extra.length+' zusätzlich');
+        add('p',detail,'Streuung = mittlerer absoluter Abstand zum eigenen Puls (Median). Der Vergleich nutzt dasselbe Tempo, Klickmuster und dieselbe Anzahl Treffer.','bc-sub');
+        if(pc.db!==null)add('p',detail,'Pegel der vorgesehenen Snare- und Tap-Felder im Vergleich. Der Mikrofonabstand beeinflusst ihn. Die Schlagart wird nicht erkannt.','bc-sub');
+      }
       add('p',detail,'✓ Im Takt bis ±'+Math.round(exact*1000)+' ms. Die Zeitwerte sind Schätzungen. Mikrofon und Kopfhörer können sie verschieben.','bc-sub');
       const events=result.map(x=>({...x,t:x.index*step}));
       for(const t of extra)events.push({t,kind:'extra'});
@@ -565,9 +635,10 @@
       teacher?.stop();
       meter.hidden=count.hidden=true;
       signal(-10);
+      root.classList.remove('pcSpielen');
       action.textContent='Noch einmal';
       action.classList.remove('bc-stop');
-      toggle.disabled=false;
+      toggle.disabled=false;if(wahl)wahl.disabled=false;
     }
     function cancel(r,why) {
       if(!r || r!==run)return;
@@ -594,6 +665,7 @@
       if(!enabled)return;
       const ctx=r.ctx;
       for(let i=-4;i<4*bars;i++) {
+        if(i>=0&&(puls==='back'&&i%2===0||puls==='gap'&&i>=4))continue;
         const at=r.start+i*beat, osc=ctx.createOscillator(), gain=ctx.createGain();
         osc.frequency.value=i%4===0?1320:880;
         gain.gain.setValueAtTime(0,at);
@@ -608,6 +680,11 @@
       if(!root.isConnected || (dialog && !dialog.open)){dispose();return;}
       if(document.hidden){pause();return;}
       const time=r.ctx.currentTime-r.start-r.output;
+      if(training&&time>=0&&!r.frei){
+        r.frei=true;
+        root.classList.add('pcSpielen');
+        if(root.classList.contains('pcOhne'))feedback.textContent='Dein Puls. Spiele bis zum Schluss weiter.';
+      }
       if(r.record && time>=-gate-.05 && time<duration){
         r.record=false;
         recording.begin(r.stream);
@@ -616,7 +693,7 @@
       if(r.current!==i){
         r.current=i;
         count.hidden=time>=0;
-        signal(i);teacher?.tick(i);
+        if(!r.ohne||i<0){signal(i);teacher?.tick(i)}
         state.textContent=time < -4*beat?'Kurz still halten':time<0?'Einzählen':
           i>=pattern.length?'Auswertung …':'Spielen · '+(bars===2?'Takt '+(1+Math.floor(i/steps))+' · ':'')+r.hits.length+' erkannt';
       }
@@ -629,6 +706,16 @@
         if(ohr)akkorde(r,time-r.capture,time>=duration+r.capture+.12);
       }
       if(time>=duration+r.capture+.12) {
+        // Pegel und Anschläge kommen geordnet über denselben Port. Bei einer
+        // langsamen 3D-Ansicht kann das Bild schon hinter dem Ende liegen,
+        // während der letzte Anschlag noch wartet (inkl. 18 ms Pegelfenster).
+        if(r.node.port&&!(r.bis>=r.start+r.output+r.capture+duration+.022)){
+          r.warteSeit??=performance.now();
+          if(performance.now()-r.warteSeit>2500){
+            cancel(r,'Die letzten Schläge kamen nicht vollständig an. Wiederhole die Runde ohne Bildhilfe.');
+          }else r.frame=requestAnimationFrame(()=>paint(r));
+          return;
+        }
         shutdown(r,true);
         grade(r,duration,true);
       }else r.frame=requestAnimationFrame(()=>paint(r));
@@ -639,9 +726,10 @@
         setTempo(nextBpm);
         nextBpm=null;
       }
+      root.classList.remove('pcFertig');
       teacher?.prepare();
       bereit();
-      const r={hits:[],start:Infinity,record:recording?.arm(),griffe:[],ziele:[]};
+      const r={hits:[],rms:[],ohne:root.classList.contains('pcOhne'),start:Infinity,record:recording?.arm(),griffe:[],ziele:[]};
       run=r;
       const alive=()=>r===run && root.isConnected && !document.hidden;
       for(const {mark} of cells)mark.hidden=true;
@@ -649,7 +737,7 @@
       state.textContent=continuing?'Mikrofon starten':'Mikrofon freigeben';
       action.classList.add('bc-stop');
       action.textContent='Stoppen';
-      toggle.disabled=true;
+      toggle.disabled=true;if(wahl)wahl.disabled=true;
       feedback.textContent=continuing?'Vier Schläge zählen das neue Tempo ein.':'Erlaube den Zugriff im Browser. Danach zählen vier Schläge ein.';
       try {
         const Audio=window.AudioContext||window.webkitAudioContext;
@@ -670,9 +758,10 @@
           if(data.level!==undefined){
             level.style.transform='scaleX('+Math.min(1,Math.sqrt(data.level*2.5))+')';
             r.seen=true;
+            r.bis=data.bis;
           }else{
             const t=data.at-r.start-r.output-r.capture;
-            if(t>=-gate && t<duration)r.hits.push(t);
+            if(t>=-gate && t<duration){r.hits.push(t);r.rms.push(data.rms)}
           }
         }
         // Freigabe und Audiokontext innerhalb derselben Nutzergeste starten.
@@ -697,7 +786,7 @@
         r.output=enabled?Math.min(.20,Math.max(0,(ctx.baseLatency||0)+(ctx.outputLatency||0))):0;
         r.start=ctx.currentTime+.45+4*beat;
         metronome(r);
-        teacher?.follow({start:r.start,interval:step,staticView:!node.port,now:()=>ctx.currentTime-r.output});
+        teacher?.follow({start:r.start,interval:step,staticView:!node.port||r.ohne,now:()=>ctx.currentTime-r.output});
         ctx.onstatechange=()=>{
           if(run===r && ctx.state!=='running')cancel(r,'Audio unterbrochen. Starte erneut, wenn dein Gerät bereit ist.');
         };

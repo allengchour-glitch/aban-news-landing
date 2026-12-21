@@ -13,6 +13,8 @@
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
 <link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=20">
+<link rel="stylesheet" href="gitarrenstudio-assets/fragdaniel.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/proficoach.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/reise.css?v=2">
 <link rel="stylesheet" href="gitarrenstudio-assets/trommel.css?v=1">
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
@@ -284,17 +286,23 @@
 </section>
 <button id="soloLive" class="text" hidden><svg><use href="#wave"/></svg>Dieses Solo mit Toncheck üben</button>
 <section id="proCoach" aria-label="Training" hidden>
-<div class="proLine"><h3>Tempo trainieren</h3><b id="proRange"></b></div>
+<div class="proLine"><h3>Training mit Daniel</h3><b id="proRange"></b></div>
+<div class="pcAufgabe">
+  <small id="pcArt"></small>
+  <b id="pcTitel"></b>
+  <p id="pcRat"></p>
+  <div class="pcWahl"><button type="button" id="pcStart"><svg><use href="#play"/></svg>Vor &amp; nach</button><button type="button" id="pcBuehne">Bühnenprobe</button></div>
+</div>
 <div id="proPick">
 <button id="proTest"><svg><use href="#target"/></svg><span id="testLabel">Tasten-Test</span><small></small></button>
 <button id="proMic"><svg><use href="#mic"/></svg>Live-Timing <small></small></button>
 </div>
 <details id="proOptions"><summary>Klick &amp; Übetipps</summary>
 <p id="proTip"></p>
-<p>Beim Vor- und Nachspielen und im Tasten-Test kannst du den Klick ausdünnen. Beim Einzählen hörst du immer alle vier Schläge.</p>
+<p>Wähle den Klick für Vorspiel und Tests. Bei der Bühnenprobe startest du mit beiden Takten im Zieltempo und Klick auf zwei und vier.</p>
 <div id="proClicks" role="group" aria-label="Klickmuster"><button data-pulse="all">Viertel</button><button data-pulse="back">2 und 4</button><button data-pulse="gap">Taktpause</button></div>
 <p id="pulseHint"></p>
-<p>Im Tasten-Test zählen Zeitpunkt und Taste. Beim Live-Timing zählt nur der Zeitpunkt. Nimm dafür Kopfhörer. Die beiden Ergebnisse bleiben getrennt.</p>
+<p>Der Tasten-Test zählt Zeitpunkt und Taste. Beim Live-Timing zählt für die Tempoleiter der Zeitpunkt. Daniel vergleicht zusätzlich bei passenden Übungen die Akkorde und die Anschlagstärke. Nimm Kopfhörer. Die Ergebnisse bleiben getrennt.</p>
 </details>
 </section>
 <div id="compare" hidden>
@@ -401,8 +409,10 @@
 <script src="gitarrenstudio-assets/kurs.js?v=3"></script>
 <script src="gitarrenstudio-assets/percussion.js?v=1"></script>
 <script src="gitarrenstudio-assets/meister.js?v=2"></script>
-<script src="gitarrenstudio-assets/profi.js?v=2"></script>
-<script src="gitarrenstudio-assets/beatcheck.js?v=7"></script>
+<script src="gitarrenstudio-assets/profistimme.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/proficoach.js?v=1"></script>
+<script src="gitarrenstudio-assets/profi.js?v=3"></script>
+<script src="gitarrenstudio-assets/beatcheck.js?v=8"></script>
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/akustik.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
@@ -416,21 +426,21 @@
 <script src="gitarrenstudio-assets/artikulation.js?v=1"></script>
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
-<script src="gitarrenstudio-assets/unterricht.js?v=13"></script>
+<script src="gitarrenstudio-assets/unterricht.js?v=14"></script>
 <script src="gitarrenstudio-assets/bewegung.js?v=16"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=7"></script>
-<script src="gitarrenstudio-assets/livelehrer.js?v=6"></script>
+<script src="gitarrenstudio-assets/livelehrer.js?v=7"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=2"></script>
 <script src="gitarrenstudio-assets/stuecke.js?v=4"></script>
 <script src="gitarrenstudio-assets/ue5.js?v=3"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=3"></script>
-<script src="gitarrenstudio-assets/fragdaniel.js?v=2"></script>
+<script src="gitarrenstudio-assets/fragdaniel.js?v=3"></script>
 <script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/grifftrainer.js?v=2"></script>
-<script src="gitarrenstudio-assets/livebegleiter.js?v=2"></script>
-<script src="gitarrenstudio-assets/studio.js?v=26"></script>
+<script src="gitarrenstudio-assets/livebegleiter.js?v=3"></script>
+<script src="gitarrenstudio-assets/studio.js?v=27"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>

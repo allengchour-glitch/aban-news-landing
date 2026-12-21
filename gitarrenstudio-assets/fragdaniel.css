@@ -1,0 +1,25 @@
+/* Beim Diktat und bei Vorschlägen bleibt die Frage vor dem Senden sichtbar. */
+#fragDaniel{gap:8px;max-height:min(80dvh,620px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#fragDaniel .fdKopf{gap:6px}
+#fragDaniel .fdKopf button{min-height:40px;padding-inline:9px}
+#fragDaniel #fdZu{min-width:40px;font-size:22px}
+#fdThema{font-size:13px;font-weight:750;color:var(--tap);line-height:1.4}
+#fdLog{flex:0 1 auto;min-height:88px}
+#fdLog:has(> :only-child){min-height:58px}
+#fdLog p{overflow-wrap:anywhere;max-width:95%;font-size:14px}
+#fdVorschlaege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:none;overflow:visible}
+#fdVorschlaege button{min-height:40px;border-radius:10px;font-weight:700;padding:5px;white-space:normal;line-height:1.25}
+#fdVorschlaege button[aria-pressed=true]{color:var(--tap);background:#203b36;border-color:var(--tap)}
+#fdForm{display:grid;grid-template-columns:auto 1fr}
+#fdFrage{grid-column:1/-1;line-height:1.38;padding:9px 11px;resize:none;field-sizing:content;max-height:136px}
+#fdFrage:focus{border-color:var(--tap)}
+@supports not (field-sizing:content){#fdFrage:not(:placeholder-shown){height:104px}}
+#fdForm #fdMic{background:var(--soft);width:54px}
+#fdForm #fdSenden{background:var(--green);color:var(--ink)}
+#fdMic[hidden]+#fdSenden{grid-column:1/-1}
+#fragDaniel .fdHinweis{opacity:1;color:var(--grey)}
+@media(max-height:680px){
+ #fragDaniel{max-height:calc(100dvh - 18px);gap:6px;padding:10px}
+ #fdFrage{max-height:132px}
+}
+@media(max-height:470px){#fdLog{min-height:62px}#fdFrage{max-height:90px}}

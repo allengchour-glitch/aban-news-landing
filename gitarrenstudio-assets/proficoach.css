@@ -1,0 +1,39 @@
+/* Training mit Daniel */
+.pcAufgabe,.pcBefund{min-width:0;display:grid;gap:5px;overflow-wrap:anywhere;background:#13201d;border:1px solid #375047;border-radius:15px;padding:14px;color:#f2f6f3}
+.pcAufgabe{margin:11px 0;background:#192420}
+.pcBefund small,.pcAufgabe small{font-size:12px;line-height:1.5;color:#87e8d7;font-weight:750}
+.pcBefund b,.pcAufgabe b{font-size:17px;line-height:1.27;letter-spacing:-.02em}
+.pcBefund p,#proCoach .pcAufgabe p{font-size:14px;line-height:1.5;color:#d4e1da;margin:0}
+.pcWahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px}
+.pcWahl button,.bc .pcWahl button{border-radius:11px;line-height:1.25;min-height:45px;font-size:13px;white-space:normal;background:#304139;color:#ecfcf2;font-weight:800;padding:7px 5px}
+.pcWahl .pcWeiter,.bc .pcWahl .pcWeiter{background:#8cede0;color:#0d2624}
+.pcWahl #pcBuehne{background:#493827;color:#ffd899}
+.pcAufgabe svg{width:16px}
+.pcSpur{margin:6px 0 0;display:flex;align-items:center;justify-content:space-around;height:52px;background:linear-gradient(transparent 49%,#577a6e 49% 51%,transparent 51%),linear-gradient(transparent 37%,#67d7b721 37% 63%,transparent 63%),#0e1816;border-radius:9px}
+.pcSpur i{position:relative;width:8px;height:8px;border-radius:50%;top:calc(-1 * var(--lage));background:#88e4cf}
+.pcSpur :is(.early,.late){background:#ffbc7f}
+.pcSpur .miss{background:none;color:#ffa6a5;font:800 17px/7px system-ui}
+.pcSpur .ziel{outline:1px solid #fff;outline-offset:4px}
+.pcLegende,.pcZahl{font-size:12px;color:#b2c7be;line-height:1.5}
+.pcZahl{color:#ffda9f;font-weight:700;font-variant-numeric:tabular-nums}
+.pcVerlauf{grid-column:1/-1}
+.bc.pcLive .bc-buttons{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.pcLive .bc-action{grid-column:1/-1}
+.pcTakt{display:flex;align-items:center;gap:10px;padding:0 11px;font-size:13px;color:#b8c4bc;border-radius:11px;background:#26332e}
+.pcTakt select{color:#eef8f3;font-weight:800;flex:1;min-height:44px;background:#26332e;min-width:0}
+.bc.pcLive.liveMeasuring .pcTakt,.bc.pcLive.liveShowing .pcTakt{display:none}
+.bc.pcLive:not(.liveMeasuring,.liveShowing)>.bc-sub{order:-5}
+.bc.pcLive:not(.liveMeasuring,.liveShowing)>.liveCard{order:-4}
+.bc.pcLive.pcFertig:not(.liveMeasuring,.liveShowing)>.bc-feedback{order:-3}
+.pcFertig .liveHint{display:none}
+.pcFertig.liveShowing .liveHint{display:block}
+.bc.pcLive .bc-feedback{min-width:0}
+@media(max-width:385px){.pcBefund,.pcAufgabe{padding:10px}.pcWahl button,.bc .pcWahl button{font-size:12px}.pcTakt{gap:3px;padding:0 6px}}
+.pcBefund .pcFrage,.bc .pcBefund .pcFrage{display:block;background:transparent;padding:6px 2px;min-height:40px;height:auto;font-size:13px;font-weight:750;line-height:1.35;color:#92e9dc;white-space:normal}
+.pcFrei{display:flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;font-size:13px}
+.pcFrei input{margin:0;flex:none;width:20px;height:20px;accent-color:#8cede0}
+.pcLive.liveMeasuring .pcFrei,.pcLive.liveShowing .pcFrei{display:none}
+.pcLive.pcOhne.pcSpielen{position:relative}
+.pcLive.pcOhne.pcSpielen :is(.bc-panel,.liveCard,.bc-feedback){visibility:hidden}
+.pcLive.pcOhne.pcSpielen::after{content:'Jetzt du';position:absolute;inset:55px 0 auto;height:120px;display:grid;place-items:center;color:#8cede0;font-size:24px;font-weight:800;pointer-events:none}
+@media(max-height:850px){.bc.pcLive:not(.liveMeasuring,.liveShowing)>.pcFrei{order:-1}}
