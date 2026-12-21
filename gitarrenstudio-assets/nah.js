@@ -506,7 +506,7 @@ function makeSleeve(left) {
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const unit=a=>{const z=1/Math.sqrt(Math.max(dot(a,a),1e-12));return [z*a[0],z*a[1],z*a[2]]};
-  const pole=left?[.88,-1,.10]:[-.98,.215,.36];
+  const pole=left?[.88,-1,.10]:[-.98,.056,.44];
   const upper=31.1,lower=27.6, sectors=24;
   const raw=[],faces=[],attrs=[];
   const shirt=0x205056,seam=0x397578,edge=0xf6b462,skin=0xdb926a,strap=0x16242d;
@@ -782,14 +782,25 @@ function performer(model,hands){
    };
    const pass=handover(.56);
    const listenNow=glide('wechsel',pass,.068);
-   const strength=mix(count?.18:0,solo?.86:.63,ready)*(1-.33*listenNow);
+   // Aufeinanderfolgende Töne bilden eine gemeinsame Bewegung. Ein Atemzug
+   // zum Ende der Gruppe lockert die Schultern vor dem nächsten Ansetzen.
+   const spielzug=options.bewegung;
+   const luft=glide('luft',spielzug?.atmen||0,.11);
+   const anlauf=glide('anlauf',spielzug?.anlauf||0,.085);
+   const greifen=glide('wechselgriff',spielzug?.spannung||0,.115);
+   const impuls=glide('impuls',spielzug?.impuls||0,.046);
+   const aktiv=glide('aktiv',spielzug?spielzug.gruppe:1,.145);
+   const locker=glide('lockern',spielzug?1:0,.14)*(1-listenNow);
+   const fluss=locker*(.6+.4*aktiv);
+   const strength=mix(count?.18:0,solo?.86:.63,ready)*(1-.33*listenNow)*(.14+.86*aktiv);
    // Der Fuss hält den Puls. Das Gewicht verlagert sich langsamer und
    // der Oberkörper folgt nur den stärker betonten Schlägen.
    const auftakt=glide('ansetzen',options.vorgriff||0,.095);
    const groove=.64+.23*cos(phase*.25)+.13*cos(phase*.5-.16);
-   const bob=glide('puls',strength*(.48*groove*cos(phase-.23)+.51*accent-.26*auftakt),.072);
+   const bob=glide('puls',strength*mix(.48*groove*cos(phase-.23)+.51*accent-.26*auftakt,
+      .19*groove*cos(phase-.38)+.92*impuls-.32*anlauf+.12*accent,locker),.072);
    const sway=glide('gewicht',strength*(.54*sin(phase*.125-.8)+.25*sin(phase*.25-.44))
-     +.19*sin(.84*drift+.24*breath),.16);
+     +.19*sin(.84*drift+.24*breath)+.33*greifen-.21*luft+.12*anlauf,.16);
    // Das Nicken folgt den hervorgehobenen Silben der jeweiligen Aufnahme.
    const lift=hinweis?.lift??0,nod=hinweis?.nick??0;
    const speaking=talk&&!count;
@@ -802,25 +813,31 @@ function performer(model,hands){
    const fv=talk?clamp(options.fv)*(1-close):0;
    const tongue=talk?clamp(options.tongue)*(1-close)*(1-fv):0;
    const jaw=talk?mix(clamp(options.jaw*1.12),.153,fv)*(1-close*close):0;
-   const smile=clamp(.31+.072*breath+.085*gesture+.18*listenNow+.16*yes+
+   const smile=clamp(.31+.072*breath+.085*gesture+.18*listenNow+.16*yes
+     -.145*fluss+.22*luft-.10*greifen+
      .26*wide-.37*round-.13*close-.13*fv-.30*jaw);
    // Blick zum Schüler kurz vor der Übergabe. Die Augen führen die Bewegung
    // an, der Kopf folgt und hält den Blick auch über die Taktgrenze.
    // Erst die Augen, dann der Kopf, zum Schluss folgt die Schulter.
    // Positives X zeigt zum Griffbrett, negatives X zum Gitarrenkorpus.
-   const ziel=options.ziel??(solo?.88:-.57);
+   const grund=options.ziel??(solo?.88:-.57);
+   const ort=spielzug?mix(grund,spielzug.ort,spielzug.gewicht):grund;
+   // Bei einer Lücke schon zum Schüler schauen, während der Kopf noch
+   // der letzten Lage folgt. Ein Lagenwechsel bindet den Blick erneut.
+   const ziel=ort*(1-.32*luft)+.048*fluss*breath;
+   const bindung=1-fluss*(.15+.076*lean)-.55*luft+.10*greifen;
    const aufgabe=clamp(zeigen+ready*(1-listenNow));
    const vorblick=(count?ease(1-(options.untilStart??1)/.72):ready)*(1-handover(.69));
-   const eyesDown=glide('blick',clamp(zeigen+vorblick),.035);
-   const down=glide('senken',aufgabe,.108);
+   const eyesDown=glide('blick',clamp(zeigen+vorblick*clamp(bindung-.13*luft)),.045);
+   const down=glide('senken',aufgabe*clamp(bindung),.135);
    const blickseite=glide('augen',ziel,.054);
    const drehung=glide('drehen',blickseite,.112);
    const schulter=glide('schulter',drehung*down,.16);
    const glance=.052*Math.tanh(7*sin(drift*2.24))+.034*Math.tanh(9*sin(drift*3.78));
    const cameraYaw=2.5*sin(drift*1.28)-1.55*cos(drift*2.16)+(speaking?1.8*lift:0);
    const yaw=glide('kopfseite',mix(cameraYaw,9+25*drehung+.8*breath,down),.049);
-   const eyes=mix(glance-.042*yaw,.10+.64*blickseite,eyesDown);
-   const up=mix(.06+.053*sin(drift*.87)+(speaking?.095*nod:0),-.79+.10*blickseite+.04*cos(phase*.25),eyesDown);
+   const eyes=mix(glance-.025*yaw,.10+.64*blickseite+.42*(blickseite-drehung),eyesDown);
+   const up=mix(.06+.053*sin(drift*.87)+(speaking?.095*nod:0),-.79+.10*blickseite+.04*cos(phase*.25)-.10*greifen,eyesDown);
    // Beim Blick nach unten folgt das Oberlid der Iris. Kurzer Lidschluss,
    // längeres Öffnen. Kein Neustart bei jedem Satz oder einzelnen Zählwort.
    let blink=.021+.026*(1+sin(drift*1.58))+.058*smile+.17*eyesDown;
@@ -828,7 +845,7 @@ function performer(model,hands){
      const d=drift%21.4-b;
      if(Math.abs(d)<.36)blink=max(blink,min(1,1.22*pulse(d,d>0?.088:.052)));
    }
-   const brow=glide('brauen',.16*focus+(speaking?.12+.44*stress+.41*lift:.065+.21*bob+.26*listenNow),.04)-.15*blink;
+   const brow=glide('brauen',.16*focus+.19*luft-.10*greifen+(speaking?.12+.44*stress+.41*lift:.065+.21*bob+.26*listenNow),.04)-.15*blink;
    const hairBob=glide('nachlauf',bob+.55*(drehung-blickseite)*down,.082);
    const hair=glide('haare',.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16+.21*nod,.059);
    const teeth=clamp(jaw*7.5)*(1-.19*round)-jaw;
@@ -836,19 +853,20 @@ function performer(model,hands){
      brow+.20*sin(drift*1.53),brow*.73+.16*cos(drift*1.27),close,up*(1-blink),teeth,
      smile*.58+.29*wide+.23*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
      round,fv,tongue*clamp(jaw*3.55)]);
-   legs.morph([glide('fuss',strength*.45*(1-cos(phase-.11)),.04)]);
+   const fuss=.45*strength*(1-.36*luft+.12*impuls+.11*fluss*breath);
+   legs.morph([glide('fuss',fuss*(1-cos(phase-.11-.045*fluss*lean)),.04)]);
    // Die Hüfte bleibt auf dem Hocker, Brustkorb und Nacken tragen die
    // Verlagerung. Nur ein kleiner Teil davon erreicht den Gitarrenkorpus.
    const origin=[.68*sway+.16*sin(drift*1.25)+.39*schulter,75.32+.13*breath-.23*bob,
-     2.1+.33*lean+.3*bob+.43*gesture+.74*listenNow];
-   const jacket=rot(4.6+.83*breath+1.28*bob+.85*gesture+1.45*listenNow+1.62*down,
+     2.1+.33*lean+.3*bob+.43*gesture+.74*listenNow+.62*greifen-.64*luft];
+   const jacket=rot(4.6+.83*breath+1.28*bob+.85*gesture+1.45*listenNow+1.62*down+1.48*greifen-.95*luft+.53*anlauf,
      -3.8+.88*lean+2.18*sway+2.6*schulter,.81*sin(drift*1.39)-2.72*sway-.54*schulter,origin);
    const neck=point(jacket,[0,34,1.62]);
    const greeting=2.+1.68*sin(1.95*drift)+(speaking?3.25*nod+.86*stress:2.8*bob);
-   const spiel=30.6+1.26*lean+3.2*bob-5.6*drehung-1.5*auftakt+.74*breath;
+   const spiel=30.6+1.26*lean+4.7*bob-5.6*drehung-1.5*auftakt+.74*breath+1.7*greifen;
    const pitch=glide('nicken',5.6*yes+mix(greeting,spiel,down),.068);
    const roll=glide('neigung',-3.15*focus+mix(2.15*lean+1.15*sin(drift*2.68)-1.46*lift,
-     1.58*breath-2.65*sway+2.9*drehung,down),.095);
+     1.58*breath-2.65*sway+2.9*drehung+2.3*anlauf-2.4*greifen,down),.095);
    const cranium=rot(pitch,yaw,roll,neck);
    cranium.set(point(cranium,[0,9.7,1.6]),12);
    const bridge=[-16.5+.32*origin[0],73.57-.17*bob+.13*breath,26.78+.16*lean+.18*gesture];
@@ -864,7 +882,8 @@ function performer(model,hands){
      const shoulder=point(jacket,[side?18.3:-18.3,
        20.68+.8*folgen+(side?0:1.1*einladen),2.2+1.34*folgen]);
      // Der Spielarm kommt von oben über die Zarge.
-     if(!side){shoulder[1]+=1.9;shoulder[2]+=3.5}
+     if(!side){shoulder[1]+=1.9-.65*fluss-.42*luft+.37*anlauf;shoulder[2]+=3.5}
+     else{shoulder[1]+=.55*greifen-.27*luft;shoulder[2]+=.43*greifen}
      const arm=arms[side];
      arm.mesh.update(arm.pose(shoulder,point(instrument,joint),instrument,pts));
    }
