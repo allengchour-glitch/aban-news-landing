@@ -24140,3 +24140,7 @@ hundesofa-queen-bed-fur-mensch-und-tier-602900	2412280317381603500	9	142.91	ok	l
 titan-stahl-armband-mit-zirkonia-630600	2606231100511631200	16	4.58	ok	landeseite
 loose-straight-jeans-fur-herren-608800	2506170101121609200	16	14.08	ok	landeseite
 hundebett-und-katzenhohle-pfote-ganzjahresmode-625500	2412150818281625700	16	11.37	ok	landeseite
+armband-good-fortune-608200	2606231056401608800	16	4.57	ok	landeseite
+herren-straight-bootcut-jeans-washed-black-615500	2506150725221616300	16	17.46	ok	landeseite
+hundebett-four-seasons-gemutlich-waschbar-620600	2411301134461620801	11	62.48	ok	landeseite
+minimalistisches-armband-mit-einzelstein-627800	2606231048411628400	16	4.58	ok	landeseite
