@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 511,
-  "updatedAt": "2026-12-21T15:37:34Z",
+  "revision": 512,
+  "updatedAt": "2026-12-21T18:19:54Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -96907,5 +96907,458 @@
       "source": "Aus der bestehenden Planung, kein eigener Versand. TikTok-Konflikt R510 nicht umgestellt."
     },
     "local": "/workspace/luxestyle-review/r511"
+  },
+  "addendum512": {
+    "run": "R512",
+    "at": "2026-12-21T18:19:54Z",
+    "manual": false,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Abend 21.12.2026 Zürich. Tagesgrenze aus R506–511 übernommen. Keine erneuten Kennzahl-, Ads-, CJ-, Google-, Flow- oder umfassenden Verkaufsabrufe.",
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T18:06:01Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Shopify im offenen Startintervall, bis einschliesslich Ende, CREATED_AT aufsteigend. Keine Bestellzeile, hasNextPage=false. Unabhängig offline gegengeprüft, keine Attribution."
+    },
+    "LX1059": "UNFULFILLED, fortura-59774 einmal, keine Fulfillments. Gmail-Verlauf und Fortura-Suche ohne neuen Versandbeleg. Keine Aktion, nie an CJ.",
+    "UID": "Kein neuer UID-Brief oder relevanter Mailbefund im Prüfbereich. CJYD1999610 im Verlauf nur Belege vom 28.11. Keine Sendung oder Löschung.",
+    "calendar": {
+      "window": "21.–28.12. Zürich. Historie 14.–20.12., Gegenprobe am 28. nach 18.15 Uhr und 29.–30.12. ohne weitere Zeilen.",
+      "counts": {
+        "pinterest": {
+          "published": 2,
+          "scheduled": 28,
+          "other": 0,
+          "perDay": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2
+          ]
+        },
+        "tiktok": {
+          "published": 2,
+          "scheduled": 21,
+          "other": 0,
+          "perDay": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2
+          ]
+        },
+        "instagram": {
+          "published": 1,
+          "scheduled": 22,
+          "other": 0,
+          "perDay": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2
+          ]
+        },
+        "youtube": {
+          "published": 2,
+          "scheduled": 14,
+          "other": 0,
+          "perDay": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "facebook": {
+          "published": 1,
+          "scheduled": 15,
+          "other": 0,
+          "perDay": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "fired": [
+        [
+          471670679,
+          "2537445241061527376",
+          "2026-12-21T17:10:00",
+          "pinterest",
+          "https://www.pinterest.es/pin/1111333645588648299"
+        ],
+        [
+          471834354,
+          "-8749837773912915337",
+          "2026-12-21T08:05:00",
+          "tiktok",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721649860717415713"
+        ],
+        [
+          471834686,
+          "7671219003708490003",
+          "2026-12-21T13:05:00",
+          "tiktok",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721727517152890151"
+        ],
+        [
+          472955660,
+          "-862494046160664422",
+          "2026-12-21T07:20:00",
+          "youtube",
+          "https://www.youtube.com/shorts/Sxsgp9NwQLM"
+        ],
+        [
+          472956047,
+          "5957188465721688385",
+          "2026-12-21T16:05:00",
+          "youtube",
+          "https://www.youtube.com/shorts/uLhWLgbZVCI"
+        ],
+        [
+          473284632,
+          "-2138899696289627580",
+          "2026-12-21T12:15:00",
+          "instagram",
+          "https://www.instagram.com/reel/DhNWSbOIUBJ/"
+        ],
+        [
+          473284635,
+          "7955934804340196836",
+          "2026-12-21T12:15:00",
+          "facebook",
+          "https://facebook.com/reel/1949765833134722"
+        ],
+        [
+          473579067,
+          "4443821396704183379",
+          "2026-12-21T14:40:00",
+          "pinterest",
+          "https://www.pinterest.es/pin/1111333645588638445"
+        ]
+      ],
+      "risk": [
+        [
+          471855421,
+          0
+        ],
+        [
+          472112705,
+          0
+        ],
+        [
+          472178374,
+          0
+        ],
+        [
+          473369587,
+          0
+        ],
+        [
+          475099762,
+          0
+        ],
+        [
+          474982375,
+          0
+        ],
+        [
+          476276312,
+          0
+        ],
+        [
+          477348777,
+          0
+        ],
+        [
+          477441071,
+          0
+        ],
+        [
+          477597316,
+          0
+        ]
+      ],
+      "open": [],
+      "collisions": [],
+      "conflicts": [],
+      "dups": [],
+      "uuidCount": 197,
+      "total": 197,
+      "history": [
+        [
+          472080270,
+          "2098913545389624519",
+          "2026-12-17T07:05:00",
+          "youtube",
+          "ERROR Uploads pro Tag"
+        ],
+        [
+          472252320,
+          "7446439976399029422",
+          "2026-12-17T07:20:00",
+          "youtube",
+          "ERROR Uploads pro Tag"
+        ],
+        [
+          472341186,
+          "7125821336540038478",
+          "2026-12-18T07:20:00",
+          "youtube",
+          "ERROR Uploads pro Tag"
+        ]
+      ],
+      "threads": "Keine Zeile am 21.–28.12. Die übrigen fünf Kanäle haben an jedem Tag einen Eintrag. Im Bestand 8 PUBLISHED, 100 PENDING. Prüfung nach UUID, Netz, Slot, genauem Text und Medienpfad. Kein vollständiger Filmhash-Abgleich. Keine eigenen Termin- oder Publikationsänderungen.",
+      "delta": "Pinterest 471670679 inzwischen PUBLISHED. Am 28. gegenüber R510 weitere 4 Fremdtermine. Keine Fehlzeile heute. Geschützte Entwürfe nicht aktiviert."
+    },
+    "VORLAUF": {
+      "pinterest": [
+        470283099,
+        "3945299965672311865",
+        "21.12. 19.40 Uhr PENDING",
+        "1111333714239531706",
+        "Produktbild 1, Titel, CHF 27.90 und Link stimmen. Angabe 30 Fäden nicht unabhängig belegt."
+      ],
+      "tiktok": {
+        "id": 471855421,
+        "uuid": "2706890662732582341",
+        "date": "2026-12-21T20:05:00+01:00",
+        "status": "PENDING",
+        "product": "15450854195585",
+        "tag": "rueckhol-0907",
+        "guard": "Zusatzregel Inhaber greift trotz leerer Liste aus sperrTags.",
+        "audio": "Original 11,28 s AAC, Pegel vorhanden. Kein eindeutiger Nachweis der Pflichtmusik. TikTok zusätzlich Boundless Worship 86, originalVolume 0.",
+        "sha256": "c32857ba82f327fb2921210be81bfe5687fb3067c9731bab28184b82f8882977",
+        "next": "Geschützten Termin belassen. Nur auf Einzelentscheid als Entwurf zurückstellen, Sperrgrund und Musikrechte klären. Kein Doppelversand.",
+        "check": "PENDING 19.16 Uhr nochmals bestätigt. Originaldatei mit Instrumentalmusik, keine hörbare Stimme. Dateiname und Bild passen zu Schwarz. Zusatzton 86 statt Original. Entscheidung für Entwurf und Autopublish aus angefragt, nichts umgestellt."
+      },
+      "risksColumns": [
+        "Europe/Zurich",
+        "id",
+        "uuid",
+        "subject",
+        "music",
+        "soundVolume",
+        "originalVolume"
+      ],
+      "risks": [
+        [
+          "2026-12-21T20:05:00",
+          471855421,
+          "2706890662732582341",
+          "Fussball-Trainingsgurt",
+          "Boundless Worship",
+          86,
+          0
+        ],
+        [
+          "2026-12-23T08:05:00",
+          472112705,
+          "-3534494556995893211",
+          "Herzförmiger Zircon-Stud für Bauchnabel",
+          "Mind Control",
+          39,
+          0
+        ],
+        [
+          "2026-12-23T13:05:00",
+          472178374,
+          "-7732598163677822571",
+          "Holzuhr mit Hardlex-Glas, 47,9 mm",
+          "Coolzone (nasty jamz)",
+          60,
+          0
+        ],
+        [
+          "2026-12-24T13:05:00",
+          475099762,
+          "-8179941818477559460",
+          "RGB-Nachtlicht",
+          "Queria Tanto Te Ligar",
+          100,
+          0
+        ],
+        [
+          "2026-12-24T20:05:00",
+          473369587,
+          "-4525716560186355714",
+          "Futterautomat",
+          "Fashionable chill pop truck ♪(1285675)",
+          73,
+          0
+        ],
+        [
+          "2026-12-25T08:05:00",
+          477348777,
+          "2999842475070605355",
+          "Saugglas-Buerste",
+          "A gentle chill out to sleep(1088173)",
+          72,
+          0
+        ],
+        [
+          "2026-12-25T20:05:00",
+          474982375,
+          "5275623989521107702",
+          "Tierische 3D-Lichtlampe",
+          "Bryan Ferry",
+          99,
+          0
+        ],
+        [
+          "2026-12-26T08:05:00",
+          477597316,
+          "4347104776607384047",
+          "Yoga-Hosen für zuhause",
+          "Por Causa Dele (Instrumental Piano)",
+          100,
+          0
+        ],
+        [
+          "2026-12-26T20:05:00",
+          476276312,
+          "5726829391608368126",
+          "Nachttischlampe",
+          "Force",
+          54,
+          0
+        ],
+        [
+          "2026-12-27T20:05:00",
+          477441071,
+          "-1764860382523341925",
+          "Türschloss für Kinder",
+          "3 minutes cooking parody song",
+          74,
+          0
+        ]
+      ],
+      "next": "Bei späteren neun Terminen sind nur die Musikparameter ausgewertet. Kein eigener Push. Jeweils Original, Sperrtags, Rechte und Zuordnung prüfen. Keine Ersatzposts."
+    },
+    "SEO-KAUFWEG": {
+      "products": [
+        {
+          "id": "gid://shopify/Product/15509285962113",
+          "url": "https://luxestyle.ch/fr/products/locker-geschnittenes-langarmhemd-mit-retro-pla-605500",
+          "beforeAfter": [
+            1,
+            1
+          ],
+          "frAdded": 13,
+          "fields": [
+            "title",
+            "body_html",
+            "meta_title",
+            "meta_description",
+            "product_type",
+            "option.name",
+            "7 Bildtexte"
+          ],
+          "variants": [
+            [
+              "56155988033921",
+              "27.90"
+            ],
+            [
+              "56155988066689",
+              "27.90"
+            ],
+            [
+              "56155988099457",
+              "27.90"
+            ],
+            [
+              "56155988132225",
+              "27.90"
+            ],
+            [
+              "56155988164993",
+              "27.90"
+            ]
+          ]
+        },
+        {
+          "id": "gid://shopify/Product/15450854195585",
+          "url": "https://luxestyle.ch/fr/products/verstellbarer-fussball-trainingsgurt-9af5a9",
+          "beforeAfter": [
+            1,
+            1
+          ],
+          "frAdded": 21,
+          "fields": [
+            "title",
+            "body_html",
+            "meta_title",
+            "meta_description",
+            "product_type",
+            "option.name",
+            "4 Optionswerte und 11 Bildtexte"
+          ],
+          "variants": [
+            [
+              "55889959321985",
+              "15.90"
+            ],
+            [
+              "55889959354753",
+              "23.90"
+            ],
+            [
+              "55889959387521",
+              "15.90"
+            ],
+            [
+              "55889959420289",
+              "19.90"
+            ]
+          ]
+        }
+      ],
+      "test": "Alle 34 FR-Werte vorab leer, nachher bestätigt. ACTIVE, CHF, untracked CONTINUE. DE/FR mobil 22 Zustände inkl. Rückwechsel mit Preis, Kaufknopf, ausgewähltem Wert und korrekter Formular-ID. 18 strukturierte Angebote bestätigt. FR noindex, follow. Kein IndexNow, keine Bestellung. Strukturierte FR-Beschreibungen verbinden Wörter bei Blockgrenzen. Whitespace-Diff lokal an 2 Beispielen und 9 Randfällen getestet. Zustimmung zum erneuten Schreiben angefragt.",
+      "bio": "/tt und /fr/tt führen zur Kollektion 756379189639. Gurt auf Seite 2 an Position 32 in DE/FR, je ein Ziel. Schwarzer Gurt im Film. Stammlink wählt Schwarzgelb, Direktlink ?variant=55889959387521 wählt Schwarz für CHF 15.90. Alle vier Varianten ohne Fotozuordnung, erstes Foto immer schwarz-gelb. Vorschlag nach Bestätigung nur Bild 8 (69887468700033) der schwarzen Variante zuordnen. Keine Änderung, kein Vorrücken mit rueckhol. Cascade nicht im Regal, externe Profile unbestätigt.",
+      "compare": "Gleiche URLs für CH 14.–20. gegen 22.–28.12. frühestens 29.12. getrennt nach Quelle prüfen. Für FR mit noindex kein SEO-Erfolg ableitbar."
+    },
+    "claude": "automation/translate_content.mjs 4d9542906e144aaf2b0e0550e176097d8d26896e Z. 60–82. Kein Zielsprachenabgleich bei Registerauswahl. Pro Fall 7 lokale Prüfungen mit simulierten Registern. Ursache offen. Kein Deployment, Kenntnisnahme unbekannt.",
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "priceCHF": "26.90",
+      "music": "Nur Suno A R498. SHA-256 bestätigt. R508 bleibt Rechtebeleg zur Musik, Hörabnahme am Film offen.",
+      "sha256Wav": "def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "check": "Foto 77410490384775 bestätigt. Vier Shopify-Fotos und altes Video 69697518698881. Keine neuen Drive-Dateien sichtbar. Neu stummer Timer für B 8 s, A 11 s, C 7 s, vier Bildschirmbreiten offline geprüft. Sechs Textentwürfe mit UTM. Keine neuen Credits, keine Stimme, keine MP4. Kameraoriginale und Bildrechte fehlen.",
+      "mp4": false,
+      "published": false
+    },
+    "SOCIAL_WACHSTUM_1212": "R506 bleibt offen. Nur Einstieg «Was hält den Tropfen?» testen. Vergleich frühestens nach 72 Stunden ab PUBLISHED.",
+    "local": "/workspace/luxestyle-review/r512",
+    "archiveSHA256": "b6057b78a978bffbfa69de7809fabf4b1b0f1118f8480cbd0e171924cea3f8ab",
+    "next": "Fällige UUIDs kanalweise nachlesen. Weiteren Kaufweg mit Bild und Formular prüfen. Preisfehler im publizierten Puzzle R507 bleibt getrennt. TikTok- und Textentscheid ausstehend."
   }
 }
