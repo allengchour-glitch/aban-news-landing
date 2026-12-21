@@ -790,3 +790,21 @@ body:has(dialog[open]){overflow:hidden}
 #photo.ue5>img{visibility:hidden}
 #photo.ue5 .spot{display:none}
 #photo.hand .ue5Video{display:none}
+/* Frag Daniel: nicht modal, unten rechts, Lehrer bleibt sichtbar */
+#fragDaniel{position:fixed;inset:auto 12px 12px auto;margin:0;width:min(420px,calc(100vw - 24px));max-height:min(62dvh,560px);display:none;flex-direction:column;gap:10px;padding:14px;z-index:60;box-shadow:0 16px 40px #000a}
+#fragDaniel[open]{display:flex}
+#fragDaniel .fdKopf{display:flex;align-items:center;gap:8px}
+#fragDaniel .fdKopf strong{font-size:17px;margin-right:auto}
+#fragDaniel .fdKopf button{min-height:36px;padding:0 10px;border-radius:10px;border:1px solid #ffffff38;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+#fdLog{flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#fdLog p{margin:0;padding:9px 12px;border-radius:14px;max-width:88%;line-height:1.45;font-size:15px}
+#fdLog .fdDu{align-self:flex-end;background:#2f6b4f}
+#fdLog .fdDaniel{align-self:flex-start;background:#ffffff12}
+#fdVorschlaege{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+#fdVorschlaege button{flex:0 0 auto;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #ffffff30;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+#fdForm{display:flex;gap:6px}
+#fdFrage{flex:1;min-width:0;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid #ffffff38;background:#0d1210;color:inherit;font:inherit;font-size:16px}
+#fdForm button{min-height:42px;padding:0 12px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+#fdMic.hoert{outline:2px solid #e85d5d}
+#fragDaniel .fdHinweis{margin:0;font-size:12px;opacity:.7;line-height:1.35}
+@media (max-width:560px){#fragDaniel{inset:auto 8px 8px 8px;width:auto;max-height:58dvh}}
