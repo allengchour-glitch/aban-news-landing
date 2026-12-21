@@ -1,0 +1,124 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:50Z",
+ "product": {
+  "id": "gid://shopify/Product/15510920757633",
+  "title": "Multifunktionale Sport-Chronograph Uhr",
+  "handle": "multifunktionale-sport-chronograph-uhr-693120",
+  "status": "ACTIVE",
+  "tags": [
+   "accessoire",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "geschenk",
+   "kategorie-uhr",
+   "uhren",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><!-- lx-uhrseite-1612 --><p><strong>Grosse Herren-Quarzuhr mit Chronograph im Military-Look</strong> – 53-mm-Gehäuse mit Hilfszifferblättern und Datumsanzeige, gehärtetes Mineralglas und Lederarmband mit Dornschliesse. Sie fällt gross aus und passt eher zu kräftigen Handgelenken. Lieferung in 10–20 Werktagen aus dem Lieferantenlager in China, 30 Tage Rückgabe.</p><div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 53 mm</li>\n<li>\n<strong>Dicke:</strong> 12.5 mm</li>\n<li>\n<strong>Armbandmaterial:</strong> Leder (Herstellerangabe)</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Uhrglas:</strong> Mineralglas (gehärtet)</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Gewicht:</strong> ca. 75 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Quarzuhr</li>\n</ul>\n</div><!-- lx-wasser-1612 --><p>Wasserschutz: Für diese Uhr nennt der Hersteller keinen Wasserschutz. Leg sie vor dem Händewaschen, Duschen oder Schwimmen ab.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ausführungen: schwarzes Gehäuse mit hellbraunem Lederarmband oder silbernes Gehäuse mit grauem Lederarmband</li>\n<li>Chronograph und Datumsanzeige, Quarzwerk mit Batterie</li>\n<li>Gehärtetes Mineralglas</li>\n<li>Dornschliesse, Gewicht nur ca. 75 g</li>\n</ul><div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Multifunktionale Sport-Chronograph Uhr | LuxeStyle CH",
+   "description": "Multifunktionale Sport-Chronograph Uhr – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "lz": null,
+  "tt": {
+   "value": "Multifunktionale Sport-Chronograph Uhr | LuxeStyle CH"
+  },
+  "dt": {
+   "value": "Multifunktionale Sport-Chronograph Uhr – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67802026606983",
+     "title": "Schwarz · hellbraunes Lederarmband",
+     "sku": "CJSY121967301AZ",
+     "price": "34.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Schwarz · hellbraunes Lederarmband"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67802026639751",
+     "title": "Silber · graues Lederarmband",
+     "sku": "CJSY121967302BY",
+     "price": "34.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Silber · graues Lederarmband"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70640610902401",
+     "alt": "Sport-Chronograph, schwarzes Gehäuse mit hellbraunem Lederarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5ea003df-6439-4195-a80c-2fd864efbc22.jpg?v=1787534362",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640610738561",
+     "alt": "Sport-Chronograph, Rückseite mit Dornschliesse, hellbraunes Lederarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7d40fb87-6741-4004-b9a4-2a3d711c8395.jpg?v=1787534362",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640610771329",
+     "alt": "Sport-Chronograph, silbernes Gehäuse mit grauem Lederarmband, schräge Ansicht",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/190e5e05-bce5-4416-abb3-98e08183c2e6.jpg?v=1787534362",
+      "width": 790,
+      "height": 548
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640610804097",
+     "alt": "Sport-Chronograph, silbernes Gehäuse mit grauem Lederarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f55e6cde-106a-4a4d-a4c2-cfba1f7eb661.jpg?v=1787534362",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640610836865",
+     "alt": "Sport-Chronograph, schwarzes Gehäuse mit hellbraunem Lederarmband, Detailansichten",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/211c4c83-6ad8-48ed-aa0f-90665a6ec6f8.jpg?v=1787534363",
+      "width": 790,
+      "height": 609
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70640610869633",
+     "alt": "Sport-Chronograph am Handgelenk",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6c467332-0fc3-4ddc-a1f1-32bef04af36a.jpg?v=1787534362",
+      "width": 800,
+      "height": 800
+     }
+    }
+   ]
+  }
+ }
+}

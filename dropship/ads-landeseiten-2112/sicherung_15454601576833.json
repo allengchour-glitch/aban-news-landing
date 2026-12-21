@@ -1,0 +1,177 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:43Z",
+ "product": {
+  "id": "gid://shopify/Product/15454601576833",
+  "title": "Herren-Uhr mit Automatikwerk",
+  "handle": "herren-uhr-mit-automatikwerk-614000",
+  "status": "ACTIVE",
+  "tags": [
+   "accessoire",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "geschenk",
+   "geschenkwelt-unter100",
+   "herren",
+   "kategorie-uhr",
+   "markt-de-test",
+   "rueckhol-0907",
+   "such-mechanische-uhren",
+   "uhren",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><!-- lx-uhrseite-1612 --><p><strong>Herren-Automatikuhr mit Gliederarmband aus Edelstahl</strong> – sie läuft ohne Batterie und zieht sich beim Tragen selbst auf. Dazu Datumsfenster und gehärtetes Mineralglas, in vier Farben von Goldweiss bis Silberweiss. Lieferung in 10–20 Werktagen aus dem Lieferantenlager in China, 30 Tage Rückgabe.</p><div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Armbandmaterial:</strong> Edelstahl</li>\n<li>\n<strong>Gehäuseboden:</strong> Edelstahl</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Uhrglas:</strong> Mineralglas (gehärtet)</li>\n<li>\n<strong>Uhrwerk:</strong> Automatik (mechanisch)</li>\n<li>\n<strong>Anzeige:</strong> Analog (Zeiger) mit Datumsfenster</li>\n<li>\n<strong>Wasserdichtigkeit:</strong> 30 m (nur spritzwassergeschützt, nicht zum Schwimmen)</li>\n<li>\n<strong>Gewicht:</strong> ca. 160 g</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Uhr</li>\n</ul>\n</div><!-- lx-wasser-1612 --><p>Wasserschutz: 3 ATM (30 m) laut Herstellerangabe. Das heisst: spritzwassergeschützt im Alltag, nicht zum Schwimmen, Duschen oder Tauchen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ausführungen: Goldweiss, Goldschwarz und Goldblau (goldene Lünette, Armband zweifarbig Silber/Gold) sowie Silberweiss (ganz in Silber)</li>\n<li>Automatikwerk: kein Batteriewechsel. Liegt die Uhr länger, bleibt sie stehen – dann kurz bewegen und die Zeit neu stellen</li>\n<li>Datumsfenster bei 3 Uhr</li>\n<li>Gehärtetes Mineralglas, Gliederarmband und Gehäuseboden aus Edelstahl</li>\n<li>Den Gehäusedurchmesser nennt der Hersteller nicht</li>\n</ul><div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Herren-Uhr mit Automatikwerk | LuxeStyle CH",
+   "description": "Herren-Uhr mit Automatikwerk bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "lz": null,
+  "tt": {
+   "value": "Herren-Uhr mit Automatikwerk | LuxeStyle CH"
+  },
+  "dt": {
+   "value": "Herren-Uhr mit Automatikwerk bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67814863143303",
+     "title": "Goldweiss",
+     "sku": "CJJX245380501AZ",
+     "price": "43.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Goldweiss"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863176071",
+     "title": "Goldschwarz",
+     "sku": "CJJX245380502BY",
+     "price": "43.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Goldschwarz"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863208839",
+     "title": "Goldblau",
+     "sku": "CJJX245380503CX",
+     "price": "43.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Goldblau"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814863241607",
+     "title": "Silberweiss",
+     "sku": "CJJX245380504DW",
+     "price": "43.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Silberweiss"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/69937100030337",
+     "alt": "Herren-Automatikuhr, Ausführung Goldschwarz: schwarzes Zifferblatt, goldene Lünette, zweifarbiges Edelstahlarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/803c90cc-9a98-429f-8d8b-6c007bfd37ec.jpg?v=1783965989",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69937100128641",
+     "alt": "Herren-Automatikuhr, Ausführung Goldblau: blaues Zifferblatt, goldene Lünette, zweifarbiges Edelstahlarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a6720994-bb1a-445a-9c29-68fdbcb1cb69.jpg?v=1783965990",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69937100161409",
+     "alt": "Herren-Automatikuhr, Ausführung Silberweiss: weisses Zifferblatt, silbernes Gehäuse und Armband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6b3b4fde-0753-455f-ad90-ab853660b894.jpg?v=1783965990",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69937100194177",
+     "alt": "Herren-Automatikuhr, Ausführung Goldweiss, Nahaufnahme mit Datumsfenster",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/065d7209-4c40-438a-beb9-85e1b0fe80d9.jpg?v=1783965990",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69937100226945",
+     "alt": "Herren-Automatikuhr, Ausführung Goldweiss, am Handgelenk",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/20cb9d89-946f-4c19-bb5c-00bcaf470491.jpg?v=1783965990",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69937100259713",
+     "alt": "Herren-Automatikuhr, Ausführung Goldweiss: weisses Zifferblatt, goldene Lünette, zweifarbiges Edelstahlarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5b49cb1f-fef5-46a9-8d21-abdc0fc00f2b.jpg?v=1783965990",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69937100292481",
+     "alt": "Herren-Automatikuhr, Ausführung Goldweiss, schräge Ansicht",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cc97c534-967e-4834-bc85-ba64a114db63.jpg?v=1783965990",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/77862460260743",
+     "alt": "Herren-Automatikuhr, Ausführung Goldschwarz, Frontansicht",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/803c90cc-9a98-429f-8d8b-6c007bfd37ec_131eee5b-151b-411d-be49-409b2e8aeed9.jpg?v=1793240551",
+      "width": 800,
+      "height": 800
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:56Z",
+ "product": {
+  "id": "gid://shopify/Product/15522117452161",
+  "title": "Quarzuhr mit sechs Zeigern und Edelstahlarmband",
+  "handle": "edle-quarzuhr-aus-edelstahl-eca88d",
+  "status": "ACTIVE",
+  "tags": [
+   "accessoire",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "geschenk",
+   "kategorie-uhr",
+   "such-quarzuhren",
+   "uhr",
+   "uhren",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><!-- lx-uhrseite-1612 --><p><strong>Auffällige Herren-Quarzuhr mit sechs Zeigern</strong> – farbiges Zifferblatt mit drei kleinen Zifferblättern, dazu ein Gliederarmband aus Edelstahl (140–230 mm lang). Das Gehäuse ist 52 mm breit und fällt gross aus. Lieferung in 10–20 Werktagen aus dem Lieferantenlager in China, 30 Tage Rückgabe.</p><div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusebreite:</strong> 52 mm</li>\n<li>\n<strong>Dicke:</strong> 11 mm</li>\n<li>\n<strong>Armbandbreite:</strong> 22 mm</li>\n<li>\n<strong>Armbandlänge:</strong> 140-230 mm</li>\n<li>\n<strong>Gehäusematerial:</strong> Metall-Legierung</li>\n<li>\n<strong>Armbandmaterial:</strong> Edelstahl</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Gewicht:</strong> ca. 85 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Quarzuhr</li>\n</ul>\n</div><!-- lx-wasser-1612 --><p>Wasserschutz: Für diese Uhr nennt der Hersteller keinen Wasserschutz. Leg sie vor dem Händewaschen, Duschen oder Schwimmen ab.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ausführungen: Silber-Gold mit rotem Zifferblatt, Blau-Gold mit blauem Zifferblatt, Schwarz</li>\n<li>Gehäuse aus Metall-Legierung mit Vakuumbeschichtung (Herstellerangabe), 52 mm breit, 11 mm dick</li>\n<li>Gliederarmband aus Edelstahl, 22 mm breit, 140–230 mm lang</li>\n<li>Quarzwerk mit Batterie</li>\n</ul><div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Quarzuhr mit sechs Zeigern und Edelstahlarmband | LuxeStyle CH",
+   "description": "Diese modische Quarzuhr ist ein echter Blickfang an jedem Handgelenk. Gehäusebreite: 52 mm."
+  },
+  "lz": null,
+  "tt": {
+   "value": "Quarzuhr mit sechs Zeigern und Edelstahlarmband | LuxeStyle CH"
+  },
+  "dt": {
+   "value": "Diese modische Quarzuhr ist ein echter Blickfang an jedem Handgelenk. Gehäusebreite: 52 mm."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67801818562951",
+     "title": "Silber-Gold · rotes Zifferblatt",
+     "sku": "CJZBNSSY02865-Between gold red",
+     "price": "34.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Silber-Gold · rotes Zifferblatt"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801818595719",
+     "title": "Blau-Gold · blaues Zifferblatt",
+     "sku": "CJZBNSSY02865-Golden Blue",
+     "price": "34.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Blau-Gold · blaues Zifferblatt"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67801818628487",
+     "title": "Schwarz",
+     "sku": "CJZBNSSY02865-Black shell black",
+     "price": "34.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Schwarz"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70742941335937",
+     "alt": "Quarzuhr mit sechs Zeigern, Ausführung Schwarz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/29811319833354.jpg?v=1788221521",
+      "width": 1000,
+      "height": 999
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70742942056833",
+     "alt": "Quarzuhr mit sechs Zeigern, Ausführung Blau-Gold mit blauem Zifferblatt",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/693045818181.jpg?v=1788221522",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70742942089601",
+     "alt": "Quarzuhr mit sechs Zeigern, Ausführung Schwarz, Nahaufnahme des Zifferblatts",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1661679134773.jpg?v=1788221522",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70742942122369",
+     "alt": "Quarzuhr mit sechs Zeigern, Ausführung Silber-Gold mit rotem Zifferblatt, Nahaufnahme",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/27669851875889.jpg?v=1788221521",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/77843168264583",
+     "alt": "Quarzuhr mit sechs Zeigern, Ausführung Silber-Gold mit rotem Zifferblatt und Edelstahlarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2144820584736.jpg?v=1793131376",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/77843168297351",
+     "alt": "Quarzuhr mit sechs Zeigern, Ausführung Blau-Gold mit blauem Edelstahlarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1429729811.jpg?v=1793131377",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/77843168330119",
+     "alt": "Quarzuhr mit sechs Zeigern, Ausführung Schwarz mit schwarzem Edelstahlarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3149349269320.jpg?v=1793131376",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   ]
+  }
+ }
+}

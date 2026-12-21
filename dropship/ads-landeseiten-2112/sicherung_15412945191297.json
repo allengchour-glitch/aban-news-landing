@@ -1,0 +1,208 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:52Z",
+ "product": {
+  "id": "gid://shopify/Product/15412945191297",
+  "title": "Herrenuhr «Executive» – Business Quarz",
+  "handle": "herrenuhr-executive-business-quarz",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "cj-real",
+   "dropship",
+   "geschenk",
+   "geschenkwelt-preishits",
+   "herren",
+   "herrenuhr",
+   "neu",
+   "schmuck",
+   "uhr",
+   "Uhren"
+  ],
+  "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p><!-- lx-uhrseite-1612 --><p><strong>Flache Herren-Business-Uhr mit Quarzwerk</strong> – das Gehäuse ist nur 9 mm dünn (49.5 mm Durchmesser) und passt unter den Hemdsärmel, mit Wochentagsanzeige und in sechs Farben. Versand aus China, 30 Tage Rückgabe.</p><div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 49.5 mm</li>\n<li>\n<strong>Dicke:</strong> 9 mm</li>\n<li>\n<strong>Armbandbreite:</strong> 22 mm</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Anzeige:</strong> Analog (Zeiger)</li>\n<li>\n<strong>Wasserdicht:</strong> nein</li>\n<li>\n<strong>Gewicht:</strong> ca. 100 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Uhr</li>\n<li>\n<strong>Versand:</strong> 🇨🇭 Schweiz · Lieferung 10–20 Werktage</li>\n<li>\n<strong>Farbe:</strong> Schwarz, Blau, Silberschwarz, Blau-Weiss, Gold, Braun</li>\n</ul>\n</div><!-- lx-wasser-1612 --><p>Wasserschutz: Diese Uhr ist laut Hersteller nicht wasserdicht. Leg sie vor dem Händewaschen, Duschen oder Schwimmen ab.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Flaches Gehäuse: 9 mm dick, 49.5 mm Durchmesser, Armbandbreite 22 mm</li>\n<li>Wochentagsanzeige im Fenster</li>\n<li>Quarzwerk mit Batterie</li>\n<li>Sechs Ausführungen: Schwarz, Blau, Silberschwarz, Blau-Weiss, Gold, Braun</li>\n<li>Die Box auf den Bildern steht nicht auf der Packliste des Herstellers – geliefert wird die Uhr</li>\n</ul><!--gdetails--><!--xsell--><p>👉 Passt dazu: <a href=\"/collections/uhren-auswahl\">⌚ Weitere Uhren</a> · <a href=\"/collections/premium-schmuck\">💎 Premium Schmuck</a></p>\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/herrenuhr-kaufen-ratgeber-schweiz\">Herrenuhr kaufen – worauf achten? Der ehrliche Ratgeber</a>\n</div>",
+  "seo": {
+   "title": "Herrenuhr «Executive» – Business Quarz | LuxeStyle CH",
+   "description": "Herrenuhr «Executive» – Business Quarz bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "lz": {
+   "id": "gid://shopify/Metafield/198742179971457",
+   "value": "{\"ch\":\"10–20\",\"tier\":\"direkt\",\"weg\":\"Direktversand ab Lieferantenlager\"}",
+   "type": "json"
+  },
+  "tt": {
+   "value": "Herrenuhr «Executive» – Business Quarz | LuxeStyle CH"
+  },
+  "dt": {
+   "value": "Herrenuhr «Executive» – Business Quarz bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/55747980984705",
+     "title": "Schwarz",
+     "sku": "CJSY291459601AZ",
+     "price": "17.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Schwarz"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981017473",
+     "title": "Blau",
+     "sku": "CJSY291459602BY",
+     "price": "17.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Blau"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981050241",
+     "title": "Silberschwarz",
+     "sku": "CJSY291459603CX",
+     "price": "17.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Silberschwarz"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981083009",
+     "title": "Blau-Weiss",
+     "sku": "CJSY291459604DW",
+     "price": "17.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Blau-Weiss"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981115777",
+     "title": "Gold",
+     "sku": "CJSY291459605EV",
+     "price": "17.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Gold"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55747981148545",
+     "title": "Braun",
+     "sku": "CJSY291459606FU",
+     "price": "17.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Braun"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/69552064921985",
+     "alt": "Herrenuhr «Executive», Ausführung Blau, Nahaufnahme mit Wochentagsanzeige",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/36246801-f182-4260-a341-e134add8e179.jpg?v=1780245456",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552033005953",
+     "alt": "Herrenuhr «Executive», Ausführung Schwarz: schwarzes Gehäuse und Zifferblatt, schwarzes Armband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cb2874fb-fc9a-466f-a2e7-71650fad1d05.jpg?v=1780244316",
+      "width": 1200,
+      "height": 1200
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552033038721",
+     "alt": "Herrenuhr «Executive», Ausführung Blau: blaues Zifferblatt, braunes Armband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/48fb2a52-f31a-40e0-8d5e-ba46f198bce5.jpg?v=1780244317",
+      "width": 1200,
+      "height": 1200
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552033071489",
+     "alt": "Herrenuhr «Executive», Ausführung Silberschwarz: silbernes Gehäuse, schwarzes Zifferblatt",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2a43f069-de28-43a2-a5b4-0865f1fee6c9.jpg?v=1780244316",
+      "width": 1200,
+      "height": 1200
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552033104257",
+     "alt": "Herrenuhr «Executive», Ausführung Blau-Weiss: weisses Zifferblatt, blaues Armband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f3e63ba6-4dc9-4a8c-bec1-1ef97ce9c9f1.jpg?v=1780244316",
+      "width": 1200,
+      "height": 1200
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552033137025",
+     "alt": "Herrenuhr «Executive», Ausführung Gold: roségoldenes Gehäuse, schwarzes Zifferblatt",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c391e129-7648-4d31-8538-24fc7eb97284.jpg?v=1780244316",
+      "width": 1200,
+      "height": 1200
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69552033169793",
+     "alt": "Herrenuhr «Executive», Ausführung Braun: roségoldenes Gehäuse, weisses Zifferblatt, braunes Armband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f591140a-0acd-46d9-9789-351f0d7d4ef3.jpg?v=1780244317",
+      "width": 1200,
+      "height": 1200
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69650096685441",
+     "alt": "Herrenuhr «Executive», Ausführung Schwarz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/herrenuhr-executive-business-quarz-edit.jpg?v=1781097343",
+      "width": 1080,
+      "height": 1080
+     }
+    }
+   ]
+  }
+ }
+}

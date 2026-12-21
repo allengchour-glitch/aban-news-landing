@@ -1,0 +1,137 @@
+[
+ {
+  "produkt_id": "15443496927617",
+  "felder": [
+   "descriptionHtml",
+   "seo_titel"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {
+   "seo_titel": "Fitness-Tracker Armband mit Herzfrequenz, Schrittzähler und"
+  },
+  "nachher": {
+   "seo_titel": "Fitness-Tracker «ActiveBand» mit Herzfrequenz und Schrittzähler"
+  }
+ },
+ {
+  "produkt_id": "15516100788609",
+  "felder": [
+   "descriptionHtml",
+   "metafeld"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {},
+  "nachher": {}
+ },
+ {
+  "produkt_id": "15454601576833",
+  "felder": [
+   "descriptionHtml",
+   "seo_titel",
+   "metafeld"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {
+   "seo_titel": "Herren-Uhr mit Automatikwerk | LuxeStyle CH"
+  },
+  "nachher": {
+   "seo_titel": "Herren-Automatikuhr mit Edelstahlarmband und Datumsfenster"
+  }
+ },
+ {
+  "produkt_id": "15430462669185",
+  "felder": [
+   "seo_titel"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {
+   "seo_titel": "Herren Cargohose «Trail» mit vielen Taschen, Outdoor-Hose im"
+  },
+  "nachher": {
+   "seo_titel": "Herren Cargohose «Trail» mit vielen Taschen, Grössen S–XXL"
+  }
+ },
+ {
+  "produkt_id": "15479417635201",
+  "felder": [
+   "descriptionHtml",
+   "metafeld"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {},
+  "nachher": {}
+ },
+ {
+  "produkt_id": "15470023541121",
+  "felder": [
+   "descriptionHtml"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {},
+  "nachher": {}
+ },
+ {
+  "produkt_id": "15510920757633",
+  "felder": [
+   "descriptionHtml",
+   "seo_titel",
+   "metafeld"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {
+   "seo_titel": "Multifunktionale Sport-Chronograph Uhr | LuxeStyle CH"
+  },
+  "nachher": {
+   "seo_titel": "Herren-Chronograph im Military-Look, 53 mm, mit Lederarmband"
+  }
+ },
+ {
+  "produkt_id": "15412945191297",
+  "felder": [
+   "seo_titel"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {
+   "seo_titel": "Herrenuhr «Executive» – Business Quarz | LuxeStyle CH"
+  },
+  "nachher": {
+   "seo_titel": "Herrenuhr «Executive» – flache Business-Quarzuhr, 9 mm"
+  }
+ },
+ {
+  "produkt_id": "15509364179329",
+  "felder": [
+   "descriptionHtml",
+   "title",
+   "seo_titel",
+   "seo_text",
+   "metafeld"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {
+   "title": "Herren Quarz-Armbanduhr, quadratisch",
+   "seo_titel": "Herren Quarz-Armbanduhr, quadratisch | LuxeStyle CH",
+   "seo_text": "Herren Quarz-Armbanduhr, quadratisch – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "nachher": {
+   "title": "Herren Quarz-Armbanduhr, rechteckig",
+   "seo_titel": "Rechteckige Herren-Quarzuhr mit Lederarmband und Skelett-Zifferblatt",
+   "seo_text": "Rechteckige Herren-Quarzuhr mit Lederarmband – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ {
+  "produkt_id": "15522117452161",
+  "felder": [
+   "descriptionHtml",
+   "seo_titel",
+   "metafeld"
+  ],
+  "zurueckgelesen": true,
+  "vorher": {
+   "seo_titel": "Quarzuhr mit sechs Zeigern und Edelstahlarmband | LuxeStyle CH"
+  },
+  "nachher": {
+   "seo_titel": "Herren-Quarzuhr mit sechs Zeigern und Edelstahl-Gliederarmband"
+  }
+ }
+]

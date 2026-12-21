@@ -1,0 +1,88 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:49Z",
+ "product": {
+  "id": "gid://shopify/Product/15470023541121",
+  "title": "Plüsch Berner Sennenhund 70 cm",
+  "handle": "plusch-berner-sennenhund-70-cm-fga41665",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0907",
+   "ch-lager",
+   "dropship",
+   "fortura",
+   "gb-google",
+   "google-behalten",
+   "kat-kinder-baby",
+   "neu",
+   "pluesch",
+   "profil-ch-lager",
+   "schweiz-versand",
+   "sort-kinder-baby",
+   "sort-puppen",
+   "spielzeug-ch-front"
+  ],
+  "descriptionHtml": "<p>Plüsch Berner Sennenhund 70 cm – hochwertige Qualität ab Schweizer Lager.</p><h4>Warum bei LuxeStyle kaufen?</h4><ul>\n<li>🇨🇭 <strong>Versand ab Schweizer Lager</strong> mit DPD – der voraussichtliche Lieferzeitraum steht beim Artikel und in der Kasse</li>\n\n<li>↩️ 30 Tage Rückgaberecht</li>\n<li>🔒 Kauf auf Rechnung mit Klarna · TWINT · Karten · PayPal · Apple Pay</li>\n<li>💬 Schweizer Support: info@luxestyle.ch</li>\n</ul><p class=\"ls-warnhinweis\" style=\"background:#fff6f6;border:1px solid #f0d4d4;border-radius:10px;padding:10px 14px;font-size:13px;margin:14px 0 0\">⚠️ <strong>Achtung!</strong> Nicht für Kinder unter 36 Monaten geeignet. Erstickungsgefahr wegen verschluckbarer Kleinteile. Altersempfehlung: ab 3 Jahren.</p>",
+  "seo": {
+   "title": "Plüschtier Berner Sennenhund 70 cm, liegender Stoffhund, ab 3 Jahren",
+   "description": "Plüsch Berner Sennenhund 70 cm bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "lz": null,
+  "tt": {
+   "value": "Plüschtier Berner Sennenhund 70 cm, liegender Stoffhund, ab 3 Jahren"
+  },
+  "dt": {
+   "value": "Plüsch Berner Sennenhund 70 cm bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code WELCOME10."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/55970888876417",
+     "title": "Default Title",
+     "sku": "fortura-41665",
+     "price": "91.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "DENY",
+     "inventoryQuantity": 1,
+     "selectedOptions": [
+      {
+       "name": "Title",
+       "value": "Default Title"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70164399194497",
+     "alt": "Liegender Plüsch-Berner-Sennenhund, 70 cm",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/41665_3.jpg?v=1784967908",
+      "width": 1655,
+      "height": 1194
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70130847842689",
+     "alt": "Plüsch Berner Sennenhund 70 cm – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/41665_1_0dbb949e-45e9-486b-9502-f9e2b25bef52.jpg?v=1784843660",
+      "width": 560,
+      "height": 477
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70164399161729",
+     "alt": "Plüsch Berner Sennenhund 70 cm – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/41665_2.jpg?v=1784967908",
+      "width": 953,
+      "height": 1020
+     }
+    }
+   ]
+  }
+ }
+}

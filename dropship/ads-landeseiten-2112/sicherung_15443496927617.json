@@ -1,0 +1,257 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:39Z",
+ "product": {
+  "id": "gid://shopify/Product/15443496927617",
+  "title": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte",
+  "handle": "fitness-tracker-activeband-herzfrequenz-schrit-635800",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "fitness",
+   "gadgets",
+   "gb-google",
+   "google-behalten",
+   "hype-jetzt",
+   "hype-seit-2026-12-16",
+   "rueckhol-0907",
+   "sort-fitness-tracker-smartbands",
+   "sort-tracker-herzfrequenz",
+   "tech",
+   "trend"
+  ],
+  "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p>\n<p><strong>Fitness-Tracker «ActiveBand» · Herzfrequenz &amp; Schritte</strong> — Behalte Gesundheit &amp; Aktivität im Blick.</p>\n<h3>Eigenschaften</h3>\n<ul>\n<li>\n<strong>Tracking:</strong> Herzfrequenz, Schritte, Kalorien</li>\n<li>\n<strong>Anzeige:</strong> Touch-Display</li>\n<li>\n<strong>Smart:</strong> Benachrichtigungen</li>\n<li>\n<strong>Betrieb:</strong> Akku mit langer Laufzeit</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 119 g</li>\n<li>\n<strong>Bildschirmgrösse:</strong> 1</li>\n<li>\n<strong>Akku-Kapazität:</strong> 18 mAh</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> 🇨🇭 Schweizer Shop · 📦 Lieferung ca. 10–20 Tage · 🔄 30 Tage Rückgabe · 💳 TWINT, Karte &amp; Klarna.</div>\n<p><strong>Technische Details:</strong> Gewicht ca. 119 g · Farben: Rose Gold Steel Belt, Black Steel Belt Silicone Band, Silver Steel Strip, Rose Gold Magnetic Strip, Black Magnetic Silicone Strap, Silver Magnetic Silicone Strap</p><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Fitness-Tracker Armband mit Herzfrequenz, Schrittzähler und",
+   "description": "Fitness-Tracker «ActiveBand» – Herzfrequenz & Schritte bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit…"
+  },
+  "lz": {
+   "id": "gid://shopify/Metafield/202782576411009",
+   "value": "{\"ch\":\"10–20\",\"tier\":\"direkt\",\"weg\":\"Direktversand ab Lieferantenlager\"}",
+   "type": "json"
+  },
+  "tt": {
+   "value": "Fitness-Tracker Armband mit Herzfrequenz, Schrittzähler und"
+  },
+  "dt": {
+   "value": "Fitness-Tracker «ActiveBand» – Herzfrequenz & Schritte bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit…"
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/56052115964289",
+     "title": "Roségold Stahlband",
+     "sku": "CJ-CJYD274999801AZ",
+     "price": "35.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Roségold Stahlband"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052115997057",
+     "title": "Schwarz Stahlband Silikonband",
+     "sku": "CJ-CJYD274999802BY",
+     "price": "35.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Schwarz Stahlband Silikonband"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052116029825",
+     "title": "Silber Stahlband",
+     "sku": "CJ-CJYD274999803CX",
+     "price": "35.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Silber Stahlband"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052116062593",
+     "title": "Roségold Magnetband",
+     "sku": "CJ-CJYD274999804DW",
+     "price": "35.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Roségold Magnetband"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052116095361",
+     "title": "Schwarz Magnetisch Silikonarmband",
+     "sku": "CJ-CJYD274999805EV",
+     "price": "35.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Schwarz Magnetisch Silikonarmband"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/56052116128129",
+     "title": "Silber Magnetisch Silikonarmband",
+     "sku": "CJ-CJYD274999806FU",
+     "price": "35.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Silber Magnetisch Silikonarmband"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/69816379900289",
+     "alt": "Fitness-Tracker mit LED-Anzeige und roségoldenem Stahlband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7a9f97ee-5484-47a0-a673-b6c614e50ba0.jpg?v=1782880724",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816379933057",
+     "alt": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Ansicht 2",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/91d11df7-13cd-4fec-9698-37c3a9a42e3c.jpg?v=1782880725",
+      "width": 783,
+      "height": 783
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816379965825",
+     "alt": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Ansicht 3",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a93ad49e-c9a9-40e4-bc4a-cf56c9356678.jpg?v=1782880723",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816379998593",
+     "alt": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Ansicht 4",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1cd8b58f-7a75-423e-bc79-ca578883c2b1.jpg?v=1782880724",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380031361",
+     "alt": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Ansicht 5",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/62182800-e077-44dd-a747-adf8cdca4177.jpg?v=1782880724",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380064129",
+     "alt": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Ansicht 6",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34856aa5-2142-46f8-ae7b-7bf0cfa0a4a7.jpg?v=1782880724",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380096897",
+     "alt": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Ansicht 7",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/25c2632e-2f22-4d87-b7f6-db1fed59cffd.jpg?v=1782880724",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235062657",
+     "alt": "LuxeStyle Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Bild 8 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7a9f97ee-5484-47a0-a673-b6c614e50ba0_ada8d4b5-b2dd-4623-95d9-5139922f5cf8.jpg?v=1786736676",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235095425",
+     "alt": "LuxeStyle Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Bild 9 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1cd8b58f-7a75-423e-bc79-ca578883c2b1_c12bf097-c2ee-4995-a00e-8aecb3296491.jpg?v=1786736676",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235128193",
+     "alt": "LuxeStyle Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Bild 10 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34856aa5-2142-46f8-ae7b-7bf0cfa0a4a7_22b26fa3-3894-4387-9f41-8537cd57b743.jpg?v=1786736676",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235160961",
+     "alt": "LuxeStyle Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Bild 11 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/62182800-e077-44dd-a747-adf8cdca4177_8606a5e1-5a71-4139-9b3d-2a2cc8e34b16.jpg?v=1786736676",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235193729",
+     "alt": "LuxeStyle Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Bild 12 – LuxeStyle Schweiz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/25c2632e-2f22-4d87-b7f6-db1fed59cffd_bc4ca8fe-4540-45b4-9249-b5667eade6da.jpg?v=1786736676",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235226497",
+     "alt": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte – Bild 1 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a93ad49e-c9a9-40e4-bc4a-cf56c9356678_bb9ce685-da68-4214-8c69-3bc3dab12bfc.jpg?v=1786736676",
+      "width": 800,
+      "height": 800
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:47Z",
+ "product": {
+  "id": "gid://shopify/Product/15479417635201",
+  "title": "Smartwatch für Damen mit Bluetooth-Telefonie",
+  "handle": "smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+  "status": "ACTIVE",
+  "tags": [
+   "anschluss-bluetooth",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "elektronik",
+   "gadget",
+   "gb-google",
+   "google-behalten",
+   "kategorie-uhr",
+   "rueckhol-0907",
+   "sort-smartwatches",
+   "sort-smartwatches-anruf",
+   "sort-smartwatches-damen",
+   "such-smartband",
+   "tech",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><p>Verbinde die Uhr per Bluetooth mit deinem Smartphone. Dann kannst du am Handgelenk Anrufe tätigen und entgegennehmen. Du bedienst die Uhr über den 1,2 Zoll grossen AMOLED-Touchscreen und den seitlichen Knopf.</p><h3>Welche Farbe passt zu dir?</h3><ul>\n<li>\n<strong>Rosa</strong> – rosafarbenes Armband und Gehäuse mit goldfarbenen Reflexen.</li>\n<li>\n<strong>Silber</strong> – silberfarbenes Gehäuse und helles Armband, das auf dem Foto cremefarben wirkt.</li>\n</ul><p>Wähle eine Farbe, um das passende Foto zu sehen.</p><p>Die Uhr zählt deine Schritte, zeigt deine Herzfrequenz an und zeichnet deinen Schlaf auf.</p>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gewicht:</strong> ca. 195 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Damen-Smartwatch mit Bluetooth-Telefonie und AMOLED-Display",
+   "description": "Verbinde die Damen-Smartwatch per Bluetooth mit deinem Smartphone und telefoniere am Handgelenk. Wähle zwischen Rosa und Silber."
+  },
+  "lz": null,
+  "tt": {
+   "value": "Damen-Smartwatch mit Bluetooth-Telefonie und AMOLED-Display"
+  },
+  "dt": {
+   "value": "Verbinde die Damen-Smartwatch per Bluetooth mit deinem Smartphone und telefoniere am Handgelenk. Wähle zwischen Rosa und Silber."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67814858031495",
+     "title": "Rosa",
+     "sku": "CJJX257816201AZ",
+     "price": "59.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Rosa"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814858064263",
+     "title": "Silber",
+     "sku": "CJJX257816202BY",
+     "price": "59.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": -1,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Silber"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70342635487617",
+     "alt": "Damen-Smartwatch mit rundem Display und schwarzem Armband am Handgelenk",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d38bd2e0-f8dd-467d-aec3-a8e40668d35f.jpg?v=1785460094",
+      "width": 1080,
+      "height": 1080
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70342635389313",
+     "alt": "Smartwatch für Damen mit Bluetooth-Telefonie – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1a08e341-18e9-408b-9c08-cb7e7203a0aa.jpg?v=1785460093",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70342635422081",
+     "alt": "Smartwatch für Damen mit Bluetooth-Telefonie – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b806e586-d335-4fdb-9d9e-b2351f4190b5.jpg?v=1785460094",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70342635454849",
+     "alt": "Smartwatch für Damen mit Bluetooth-Telefonie – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/af290b6a-627a-43b7-ba5d-75453e7fa8c9.jpg?v=1785460094",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70342635520385",
+     "alt": "Smartwatch für Damen mit Bluetooth-Telefonie – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3e7b1953-63ef-4a99-978b-e90b13bc17ac.jpg?v=1785460094",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70342635553153",
+     "alt": "Smartwatch für Damen mit Bluetooth-Telefonie – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/eb6b9648-e180-4bff-a71d-d68485743600.jpg?v=1785460094",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/77862454886791",
+     "alt": "Smartwatch für Damen mit Bluetooth-Telefonie – Bild 1 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1a08e341-18e9-408b-9c08-cb7e7203a0aa_d41e5b2c-f6df-4b7d-bf83-080994b09709.jpg?v=1793240451",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:45Z",
+ "product": {
+  "id": "gid://shopify/Product/15430462669185",
+  "title": "Herren Cargo-Hose «Trail» · Multi-Pocket Outdoor",
+  "handle": "herren-cargo-hose-trail-multi-pocket-outdoor",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "cj-real",
+   "dropship",
+   "gb-google",
+   "google-behalten",
+   "herren",
+   "herren-mode",
+   "neu",
+   "sommer-2026",
+   "sort-herren-hosen",
+   "sort-herren-hosen-cargo",
+   "sort-herren-hosen-outdoor"
+  ],
+  "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p>\n<p>Robuste <strong>Cargo-Hose</strong> im American-Outdoor-Stil mit vielen Taschen – funktional, bequem und vielseitig für Stadt und Trail.</p><div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Grösse:</strong> S, M, L, XL, XXL</li>\n<li>\n<strong>Muster:</strong> Unifarben</li>\n</ul>\n</div>\n<!--gdetails--><!--xsell--><p>👉 Passt dazu: <a href=\"/collections/fur-ihn\">Für Ihn</a> · <a href=\"/collections/herren-grooming\">Herren-Grooming</a></p>\n\n",
+  "seo": {
+   "title": "Herren Cargohose «Trail» mit vielen Taschen, Outdoor-Hose im",
+   "description": "Herren Cargo-Hose «Trail» – Multi-Pocket Outdoor bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code…"
+  },
+  "lz": {
+   "id": "gid://shopify/Metafield/202041357074817",
+   "value": "{\"ch\":\"10–20\",\"tier\":\"direkt\",\"weg\":\"Direktversand ab Lieferantenlager\"}",
+   "type": "json"
+  },
+  "tt": {
+   "value": "Herren Cargohose «Trail» mit vielen Taschen, Outdoor-Hose im"
+  },
+  "dt": {
+   "value": "Herren Cargo-Hose «Trail» – Multi-Pocket Outdoor bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. Jetzt –10% mit Code…"
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/55802471154049",
+     "title": "S",
+     "sku": "CJXX293373601AZ",
+     "price": "44.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Grösse",
+       "value": "S"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55802471186817",
+     "title": "M",
+     "sku": "CJXX293373602BY",
+     "price": "44.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": -2,
+     "selectedOptions": [
+      {
+       "name": "Grösse",
+       "value": "M"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55802471219585",
+     "title": "L",
+     "sku": "CJXX293373603CX",
+     "price": "44.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Grösse",
+       "value": "L"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55802471252353",
+     "title": "XL",
+     "sku": "CJXX293373604DW",
+     "price": "44.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Grösse",
+       "value": "XL"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55802471285121",
+     "title": "XXL",
+     "sku": "CJXX293373605EV",
+     "price": "44.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Grösse",
+       "value": "XXL"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/69684582908289",
+     "alt": "Herren Cargohose «Trail» in Olivgrün mit aufgesetzten Taschen, getragen",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8c9bdb4c-ea0e-4d3b-a793-d4560a10a3c2.jpg?v=1781424604",
+      "width": 1785,
+      "height": 1785
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69684582941057",
+     "alt": "Herren Cargo-Hose Trail",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b6d8a992-3ff7-453b-be79-8dc451e1340b.jpg?v=1781424603",
+      "width": 1785,
+      "height": 1785
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69684582973825",
+     "alt": "Herren Cargo-Hose Trail",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/256e442e-f1ac-4ed7-87a9-409443282e66.jpg?v=1781424604",
+      "width": 1785,
+      "height": 1785
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69684583006593",
+     "alt": "Herren Cargo-Hose Trail",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/efab0b8e-4fb3-4d1c-8559-db8d4128745c.jpg?v=1781424604",
+      "width": 1785,
+      "height": 1785
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/69684583039361",
+     "alt": "Herren Cargo-Hose Trail",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a88fe587-54c1-42ff-930a-c67323879c97.jpg?v=1781424605",
+      "width": 1785,
+      "height": 1785
+     }
+    }
+   ]
+  }
+ }
+}

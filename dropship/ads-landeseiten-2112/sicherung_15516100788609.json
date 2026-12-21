@@ -1,0 +1,115 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:41Z",
+ "product": {
+  "id": "gid://shopify/Product/15516100788609",
+  "title": "Smartwatch für Senioren mit GPS und 4G",
+  "handle": "smartwatch-fur-senioren-mit-gps-und-4g-180352",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "elektronik",
+   "gadget",
+   "gb-google",
+   "google-behalten",
+   "kategorie-uhr",
+   "netz-geprueft",
+   "sort-smartwatches",
+   "sort-smartwatches-anruf",
+   "sort-smartwatches-gps",
+   "such-smartband",
+   "tech"
+  ],
+  "descriptionHtml": "<p>Diese Senioren-Smartwatch wurde entwickelt, um Sicherheit und Konnektivität zu gewährleisten. Mit integriertem GPS können Angehörige den Standort des Trägers jederzeit nachvollziehen. Die Uhr unterstützt 4G-, WCDMA- und GSM-Netzwerke, was eine zuverlässige Kommunikation ermöglicht. Das robuste Silikonarmband und das 1,3-Zoll-IPS-Touchscreen-Display sorgen für eine einfache Bedienung und hohen Tragekomfort. Eine einfache Kamera (0,3 Megapixel) ist ebenfalls integriert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>800 mAh Akkukapazität für bis zu 72 Stunden Standby-Zeit</li>\n<li>1,3-Zoll-IPS-Touchscreen für einfache Bedienung</li>\n<li>Unterstützt 4G, WCDMA und GSM Netzwerke</li>\n<li>Integrierte Kamera (0,3 Megapixel) und 512 MB Arbeitsspeicher</li>\n<li>Lieferumfang: Uhr, USB-Kabel, Handbuch, Schraubendreher</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Armbandmaterial:</strong> Silikon</li>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 70 g</li>\n<li>\n<strong>Akku-Kapazität:</strong> 800 mAh</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Senioren-Smartwatch mit GPS und 4G, Silikonarmband, 1,3 Zoll",
+   "description": "Smartwatch für Senioren mit GPS und 4G – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "lz": null,
+  "tt": {
+   "value": "Senioren-Smartwatch mit GPS und 4G, Silikonarmband, 1,3 Zoll"
+  },
+  "dt": {
+   "value": "Smartwatch für Senioren mit GPS und 4G – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/56177791664513",
+     "title": "Default Title",
+     "sku": "CJ-1435072651470180352",
+     "price": "65.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Title",
+       "value": "Default Title"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70674705318273",
+     "alt": "Senioren-Smartwatch mit schwarzem Silikonarmband und Touchscreen",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ad9b1732-a840-40b1-9c10-4a33fb80cce8.jpg?v=1787706973",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70674705351041",
+     "alt": "Smartwatch für Senioren mit GPS und 4G – Bild 2 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/92779aad-d54c-46a9-88d7-f475e114e5e6.jpg?v=1787706974",
+      "width": 1000,
+      "height": 1000
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70674705383809",
+     "alt": "Smartwatch für Senioren mit GPS und 4G – Bild 3 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0441a273-ae5c-4c71-80cf-1c34e97522fd.jpg?v=1787706973",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70674705416577",
+     "alt": "Smartwatch für Senioren mit GPS und 4G – Bild 4 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1a632259-294f-4533-99d3-d8f5a2cce41b.jpg?v=1787706974",
+      "width": 790,
+      "height": 841
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70674705449345",
+     "alt": "Smartwatch für Senioren mit GPS und 4G – Bild 5 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/72e271dd-5815-418a-b8b1-bff39778149a.jpg?v=1787706973",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70674705482113",
+     "alt": "Smartwatch für Senioren mit GPS und 4G – Bild 6 | LuxeStyle",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d7864863-f116-4a45-b049-fd414cd0dab1.jpg?v=1787706973",
+      "width": 800,
+      "height": 800
+     }
+    }
+   ]
+  }
+ }
+}

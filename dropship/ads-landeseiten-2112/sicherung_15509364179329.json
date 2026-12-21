@@ -1,0 +1,160 @@
+{
+ "gelesen_utc": "2026-12-21T06:05:54Z",
+ "product": {
+  "id": "gid://shopify/Product/15509364179329",
+  "title": "Herren Quarz-Armbanduhr, quadratisch",
+  "handle": "herren-quarz-armbanduhr-quadratisch-996672",
+  "status": "ACTIVE",
+  "tags": [
+   "accessoire",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "geschenk",
+   "herren",
+   "kategorie-uhr",
+   "such-quarzuhren",
+   "uhr",
+   "uhren",
+   "varianten-nachgezogen-1025"
+  ],
+  "descriptionHtml": "<!-- ls-var-v1 --><!-- lx-uhrseite-1612 --><p><strong>Rechteckige Herren-Quarzuhr mit Lederarmband</strong> – ein markantes Gehäuse (43.5 mm) mit Zifferblatt in Skelett-Optik, das im Büro wie am Wochenende auffällt. Das Quarzwerk läuft mit Batterie, du musst nichts aufziehen. Lieferung in 10–20 Werktagen aus dem Lieferantenlager in China, 30 Tage Rückgabe.</p><div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 43.5 mm</li>\n<li>\n<strong>Dicke:</strong> 15.5 mm</li>\n<li>\n<strong>Gehäusematerial:</strong> Edelstahl (Herstellerangabe)</li>\n<li>\n<strong>Armbandmaterial:</strong> Leder (Herstellerangabe)</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Zifferblattform:</strong> rechteckig</li>\n<li>\n<strong>Gewicht:</strong> ca. 87 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Uhr</li>\n</ul>\n</div><!-- lx-wasser-1612 --><p>Wasserschutz: Für diese Uhr nennt der Hersteller keinen Wasserschutz. Leg sie vor dem Händewaschen, Duschen oder Schwimmen ab.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ausführungen: <strong>Blau</strong> (silbernes Gehäuse, blaues Zifferblatt, blaues Armband), <strong>Weiss</strong> (silbernes Gehäuse, weisses Zifferblatt, braunes Armband), <strong>Schwarz</strong> (roségoldenes Gehäuse, schwarzes Zifferblatt, schwarzes Armband)</li>\n<li>Zifferblatt in Skelett-Optik mit zwei kleinen Zifferblättern</li>\n<li>Spiral-Krone zum Einstellen der Uhrzeit</li>\n<li>Ein Bild zeigt ein roségoldenes Gehäuse mit weissem Zifferblatt – diese Ausführung bieten wir nicht an</li>\n</ul><div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+  "seo": {
+   "title": "Herren Quarz-Armbanduhr, quadratisch | LuxeStyle CH",
+   "description": "Herren Quarz-Armbanduhr, quadratisch – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "lz": null,
+  "tt": {
+   "value": "Herren Quarz-Armbanduhr, quadratisch | LuxeStyle CH"
+  },
+  "dt": {
+   "value": "Herren Quarz-Armbanduhr, quadratisch – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/67814756319623",
+     "title": "Blau",
+     "sku": "CJSY137362701AZ",
+     "price": "33.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Blau"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814756352391",
+     "title": "Weiss",
+     "sku": "CJSY137362702BY",
+     "price": "33.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Weiss"
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814756385159",
+     "title": "Schwarz",
+     "sku": "CJSY137362703CX",
+     "price": "33.90",
+     "compareAtPrice": null,
+     "inventoryPolicy": "CONTINUE",
+     "inventoryQuantity": 0,
+     "selectedOptions": [
+      {
+       "name": "Farbe",
+       "value": "Schwarz"
+      }
+     ]
+    }
+   ]
+  },
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/70625125138817",
+     "alt": "Herren-Quarzuhr rechteckig, Ausführung Schwarz (roségoldenes Gehäuse) auf Zahnrädern",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94907f48-7e1f-4fcb-afbd-f98b8fec6546.jpg?v=1787361278",
+      "width": 1600,
+      "height": 1600
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625125499265",
+     "alt": "Rechteckige Quarzuhr mit roségoldenem Gehäuse und weissem Zifferblatt (diese Ausführung ist nicht bestellbar)",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7a3353a3-49a1-4f9a-b7c6-dc0dd380a14d.jpg?v=1787361279",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625125532033",
+     "alt": "Herren-Quarzuhr rechteckig, Ausführung Schwarz: roségoldenes Gehäuse, schwarzes Zifferblatt, schwarzes Lederarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/41bcd6ad-8d82-46bf-b41a-26e023562f50.jpg?v=1787361278",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625125564801",
+     "alt": "Herren-Quarzuhr rechteckig, Ausführung Weiss: silbernes Gehäuse, weisses Zifferblatt, braunes Lederarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3193b4f5-fa03-49c1-acfa-c493c3592c7a.jpg?v=1787361279",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625125597569",
+     "alt": "Herren-Quarzuhr rechteckig, Ausführung Schwarz, Nahaufnahme von Zifferblatt und Krone",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/50878a93-128e-44dd-860f-2ce846bbb90f.jpg?v=1787361279",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625125630337",
+     "alt": "Herren-Quarzuhr rechteckig, Ausführung Schwarz, schräge Ansicht",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/25f16a42-798d-4792-9bb0-607a23e148ac.jpg?v=1787361279",
+      "width": 1600,
+      "height": 1600
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625125663105",
+     "alt": "Rechteckige Quarzuhr am Handgelenk, Ausführung Schwarz",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6ac6c034-5317-42b3-a1ed-ccfa2ba3a6ac.jpg?v=1787361278",
+      "width": 800,
+      "height": 800
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/70625125695873",
+     "alt": "Herren-Quarzuhr rechteckig, Ausführung Blau: silbernes Gehäuse, blaues Zifferblatt, blaues Lederarmband",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bd73a985-ff44-411e-879d-18213fff0e49.jpg?v=1787361279",
+      "width": 800,
+      "height": 800
+     }
+    }
+   ]
+  }
+ }
+}
