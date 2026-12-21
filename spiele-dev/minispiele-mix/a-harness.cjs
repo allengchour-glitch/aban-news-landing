@@ -114,10 +114,17 @@ function loadGame(name, {bridge = true} = {}) {
   });
   sandbox.window = sandbox;
   const context = vm.createContext(sandbox);
+  // Oberfläche und Audio werden separat im Browser geprüft.
+  const presentation = ['/js/arcade.js','/js/arcade-audio.js','/js/minispiele-mix/sound.js'];
   let inlineSeen = false, loaders = 0;
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     const src = match[1].match(/\bsrc=["']([^"']+)["']/)?.[1];
     if (src) {
+      if (presentation.length) {
+        assert.equal(inlineSeen,false);
+        assert.equal(src.split('?')[0],presentation.shift());
+        continue;
+      }
       assert.match(src, /^\/js\/minispiele-mix\/result\.js(?:[?#].*)?$/);
       assert.equal(inlineSeen, false, 'Ergebnis-Modul muss vor der Spiellogik laden');
       loaders++;

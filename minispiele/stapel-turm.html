@@ -57,6 +57,8 @@
   .big{font-size:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
   <div class="top">
@@ -180,7 +182,7 @@
       if(curX+curW>right){ falling.push({x:right,w:(curX+curW)-right,y:curY,vy:0,vx:2,c:pl,rot:0}); }
       t.push({x:left,w:overlap,c:pl});
     }
-    flash=1;
+    flash=1; window.MiniSound?.cue("drop");
     moving=false;
     afterPlace(pl,false);
   }

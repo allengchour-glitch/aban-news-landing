@@ -129,6 +129,8 @@
   }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button class="zurueck" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -271,7 +273,7 @@
       infoF.textContent="⏳ Warte auf das Wort!";
       return;
     }
-    if(key===state.ziel){
+    if(key===state.ziel){ window.MiniSound?.cue("point");
       /* Punkt */
       if(spieler===1){ state.p1++; flash(flUnten,"#3fcf7a"); }
       else { state.p2++; flash(flOben,"#ff9a3d"); }

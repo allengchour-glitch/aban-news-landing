@@ -117,6 +117,8 @@
   #start.hidden{display:none}
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -272,7 +274,7 @@
       /* Punkt! */
       roundActive=false;setEnabled(false);
       btn.classList.add('right');
-      scores[player]++;refreshScore();
+      scores[player]++; window.MiniSound?.cue("point");refreshScore();
       var otherMsg=player===1?el.m2:el.m1;
       var myMsg=player===1?el.m1:el.m2;
       myMsg.textContent='✅ Punkt!';
@@ -284,7 +286,7 @@
       }
     }else{
       /* falsch – dieser Spieler ist diese Runde gesperrt */
-      locked[player]=true;
+      locked[player]=true; window.MiniSound?.cue("miss");
       btn.classList.add('wrong');
       var m=player===1?el.m1:el.m2;
       m.textContent='❌ Falsch – warte!';

@@ -126,6 +126,8 @@
   }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
   <button type="button" class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -237,7 +239,7 @@ var GameLogic = (function(){
   }
   function roundEnd(){
     var result=game.result; phase='pause'; release();
-    if(result) wins[result-1]++;
+    if(result) wins[result-1]++; window.MiniSound?.cue("point");
     render();
     if(wins[0]>=2 || wins[1]>=2){
       phase='idle'; $('endTitle').textContent='Spieler '+(wins[0]>wins[1]?'1 (Rot)':'2 (Blau)')+' gewinnt!';

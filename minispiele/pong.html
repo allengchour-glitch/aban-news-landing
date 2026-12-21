@@ -68,6 +68,8 @@
   .winP1 { color: #ffb0a6; } .winP2 { color: #a5cbf7; }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -165,7 +167,7 @@
     }
   }
 
-  function point(to){
+  function point(to){ window.MiniSound?.cue("point");
     burst(clamp(ball.x, ballR, W - ballR), clamp(ball.y, ballR, H - ballR), COL[to]);
     score[to]++; updateScore();
     if (score[to] >= WIN){ winner = to; endGame(); return; }
@@ -231,7 +233,7 @@
     }
   }
 
-  function bounce(p, snapY){
+  function bounce(p, snapY){ window.MiniSound?.cue("bounce");
     ball.y = snapY;
     ball.vy = -ball.vy;
     /* add angle based on where it hit the paddle */

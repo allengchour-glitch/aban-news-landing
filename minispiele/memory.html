@@ -170,6 +170,8 @@
   .btn:active { transform: translateY(2px); box-shadow: 0 2px 6px rgba(255,140,42,.35); }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -273,7 +275,7 @@
     }
   }
 
-  function matchFound(){
+  function matchFound(){ window.MiniSound?.cue("point");
     first.matched = second.matched = true;
     first.el.classList.add("matched");
     second.el.classList.add("matched");
@@ -290,7 +292,7 @@
     }
   }
 
-  function noMatch(){
+  function noMatch(){ window.MiniSound?.cue("miss");
     first.el.classList.remove("flipped");
     second.el.classList.remove("flipped");
     first = second = null;

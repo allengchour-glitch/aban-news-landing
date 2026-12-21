@@ -106,6 +106,8 @@
   @keyframes cfall { to { transform: translateY(112vh) rotate(720deg); } }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -219,7 +221,7 @@
     // in 'done' oder 'idle': ignorieren
   }
 
-  function resolve(winner, tooEarly, earlyPlayer){
+  function resolve(winner, tooEarly, earlyPlayer){ window.MiniSound?.cue(tooEarly?"miss":"point");
     var rt = tooEarly ? 0 : Math.round(performance.now() - goTime);
     if(winner===1) score1++; else score2++;
     round++;

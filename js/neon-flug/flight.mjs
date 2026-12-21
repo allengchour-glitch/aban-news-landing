@@ -32,8 +32,8 @@ import {
   routeCache,
   eventX,
 } from "./core.mjs";
-import { FlightView } from "./hybrid-view.mjs";
-import { FlightAudio } from "./audio.mjs";
+import { FlightView } from "./hybrid-view.mjs?v=146f23d43c35";
+import { FlightAudio } from "./audio.mjs?v=da785698e813";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search),
   isStation = parent !== window && params.get("station") === "1";
@@ -57,8 +57,8 @@ function write(key, value) {
   }
 }
 let settings = {
-  music: 35,
-  effects: 55,
+  music: 47,
+  effects: 70,
   quality: "auto",
   reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
   ...read("aether-settings", {}),
@@ -373,20 +373,25 @@ function saveSettings() {
     : "Dein Browser erlaubt keine Speicherung. Spielen funktioniert trotzdem.";
 }
 function enableAudio() {
-  audio.unlock();
+  if (navigator.userActivation?.hasBeenActive !== false) audio.unlock();
+}
+function displayAudio() {
+  $("soundState").textContent = audio.enabled ? " AN" : " AUS";
+  $("soundBtn").setAttribute("aria-pressed", String(audio.enabled));
+  $("soundBtn").setAttribute("aria-label", audio.enabled ? "Ton ausschalten" : "Ton einschalten");
 }
 function toggleAudio() {
-  enableAudio();
-  audio.enabled = !audio.enabled;
-  $("soundState").textContent = audio.enabled ? " AN" : " AUS";
-  $("soundBtn").setAttribute(
-    "aria-label",
-    audio.enabled ? "Ton ausschalten" : "Ton einschalten",
-  );
-  if (!audio.enabled) audio.silence();
-  else audio.unlock();
+  settings.sound = !audio.enabled;
+  audio.setEnabled(settings.sound);
+  displayAudio();
+  saveSettings();
+  if (audio.enabled) audio.effect("ring");
 }
+displayAudio();
 $("soundBtn").onclick = toggleAudio;
+document.addEventListener("pointerup", e => {
+  if (!e.target.closest("#soundBtn")) enableAudio();
+}, true);
 for (const [id, key] of [
   ["musicVolume", "music"],
   ["effectsVolume", "effects"],
@@ -394,6 +399,7 @@ for (const [id, key] of [
   $(id).value = settings[key];
   $(id).oninput = () => {
     settings[key] = Number($(id).value);
+    audio.volumes();
     saveSettings();
   };
 }
@@ -1143,7 +1149,7 @@ function triggerDash() {
   enableAudio();
   if (state.phase !== "playing") return;
   if (host) {
-    if (dash(state, local)) audio.effect("dash");
+    dash(state, local);
   } else {
     dashSerial++;
     sendInput();
@@ -1366,9 +1372,12 @@ function hud(dt) {
         : "RETTEN " + Math.ceil(state.players[i].down) + "s";
     if (state.players[i].rings > oldRings[i]) {
       audio.effect("ring");
+      view.burst(state.players[i].x, i ? 0xffc45d : 0x70fff3, state.players[i].y);
     }
     if (state.players[i].hp < oldHp[i]) {
       audio.effect("hit");
+      if (i === local && !settings.reduced)
+        $("vignette").animate?.([{boxShadow:"inset 0 0 12vmin #ff543ea1"},{boxShadow:"inset 0 0 0 #ff543e00"}],380);
       view.burst(state.players[i].x, 0xff6655, state.players[i].y);
     }
     if (state.players[i].hp > oldHp[i]) {
@@ -1468,7 +1477,7 @@ function frame(now) {
       hudElapsed = 0;
     }
   } else document.body.classList.remove("overdrive");
-  audio.update(screen === "game" && state.phase === "playing", state.level);
+  audio.update(screen === "game" && state.phase === "playing", state, local);
   let renderState = state;
   if (!host && state.phase === "playing") {
     renderState = {

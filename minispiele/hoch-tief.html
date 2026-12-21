@@ -110,6 +110,8 @@
   .btn.again { background: #5aa9e6; }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button id="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -256,7 +258,7 @@
 
     var player = state.turn;
     if(correct){
-      state.scores[player]++;
+      state.scores[player]++; window.MiniSound?.cue("point");
       feedback.className = "feedback ok";
       feedback.textContent = (next.v===state.cur.v ? "🎉 Gleich! Punkt geschenkt!" : "✅ Richtig! +1 Punkt");
     } else {

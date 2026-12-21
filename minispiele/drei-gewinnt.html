@@ -114,6 +114,8 @@
   @keyframes cfall{to{transform:translateY(112vh) rotate(720deg)}}
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
   <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -193,7 +195,7 @@
 
   function play(idx){
     if(over || grid[idx]!=='') return;
-    grid[idx]=current;
+    grid[idx]=current; window.MiniSound?.cue("drop");
     var c=cells[idx];
     c.textContent=symbol(current);
     c.classList.add(current==='X'?'x':'o','pop');

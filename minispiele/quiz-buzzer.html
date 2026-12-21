@@ -103,6 +103,8 @@
   .hidden { display: none !important; }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -214,7 +216,7 @@
     var all = answersEl.querySelectorAll(".ans");
     all.forEach(function(a){ a.disabled = true; });
     var item = QUESTIONS[qi];
-    var correct = idx === item.c;
+    var correct = idx === item.c; window.MiniSound?.cue(correct?"point":"miss");
     if (correct){
       btn.classList.add("correct");
       if (buzzed === 1) p1++; else p2++;
