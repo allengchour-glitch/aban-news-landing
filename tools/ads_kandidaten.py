@@ -46,6 +46,10 @@ FREMDMARKE = re.compile(r"apple|iwatch|garmin|fenix|samsung|huawei|xiaomi|fitbit
 SPERRE_BILD = os.path.join(ROOT, "dropship", "google-ads-0512", "bild_sperre.txt")   # Handles, deren Hauptbild Fremdmarken-/«Swiss»-Schrift trägt (tools/ads_bild_ocr.py)
 NIE_BEWERBEN_TAGS = {"nicht-bewerben", "lizenz-nicht-bewerben", "heilversprechen-risiko", "google-kanal-desinfektion",
                      "18plus", "adult", "waffe-pruefen", "kostuem"}
+# 21.12.2026 (Betreiber «ch lager sind doofe produkten», danach «ads gebe ich dir frei …»): Ware ab Schweizer Lager (Fortura: Plüsch, Bruder-Spielzeug,
+# Kostüme) wird NIE beworben. Anlass: der «Plüsch Berner Sennenhund 70 cm» stand seit 17.12. in der Auswahl von «Bessere Produkte 1712» und bekam
+# 9 bezahlte Klicks. Eigener Grund (nicht «sperre»), damit die Zählung zeigt, wie viele Kandidaten NUR daran scheitern. Regeln: dropship/ADS-AUTOMATION-2112.md §2.
+CH_LAGER_TAGS = {"profil-ch-lager", "ch-lager", "fortura"}
 
 
 def nur_li(meldung):
@@ -86,6 +90,8 @@ def bewerte(p, nachfrage=None, best=None, sperr_ids=frozenset(), sperr_fn=None, 
     gid = str(p.get("id", "")).split("/")[-1]
     if (sperr_fn and sperr_fn(p.get("tags"))) or gid in sperr_ids or (tags & NIE_BEWERBEN_TAGS) or any(t.startswith("google-gesperrt") or t.startswith("google-kanal-") for t in tags):
         g.append("sperre")
+    if tags & CH_LAGER_TAGS:
+        g.append("ch_lager_nicht_bewerben")
     if heikel_fn and heikel_fn(p.get("title", "")):
         g.append("heikler_titel")
     if GESUND.search(p.get("title", "") or ""):
@@ -276,6 +282,15 @@ def selbsttest():
     m = copy.deepcopy(gut); m["publishedOnGoogle"] = False; pruefe("nur Google-Kanal", m, False, "nicht_im_google_kanal")
     m = copy.deepcopy(gut); m["tags"] = ["uhren", "google-gesperrt-adult"]; pruefe("nur Sperr-Tag-Präfix", m, False, "sperre")
     m = copy.deepcopy(gut); m["tags"] = ["uhren", "heilversprechen-risiko"]; pruefe("nur Risiko-Tag", m, False, "sperre")
+    for t in sorted(CH_LAGER_TAGS):
+        m = copy.deepcopy(gut); m["tags"] = ["uhren", t]; pruefe(f"nur CH-Lager-Tag «{t}»", m, False, "ch_lager_nicht_bewerben")
+    m = copy.deepcopy(gut); m["tags"] = ["uhren", "Profil-CH-Lager"]; pruefe("CH-Lager-Tag in anderer Schreibweise", m, False, "ch_lager_nicht_bewerben")
+    m = copy.deepcopy(gut); m["tags"] = ["uhren", "eu-lager", "lager-schweiz-geplant", "fortura-aehnlich"]; pruefe("ähnliche Tags (eu-lager …) sperren nicht", m, True)
+    m = copy.deepcopy(gut); m["tags"] = ["uhren", "profil-ch-lager"]; r = bewerte(m)
+    if r["gruende"] != ["ch_lager_nicht_bewerben"]:
+        fehler += 1; print("  FEHLER CH-Lager-Fall hat weitere Gründe:", r["gruende"])
+    else:
+        print("  ok     CH-Lager-Fall scheitert NUR an der neuen Regel")
     pruefe("nur Sperrliste-ID", gut, False, "sperre", sperr_ids=frozenset({"1"}))
     pruefe("nur heikler Titel", gut, False, "heikler_titel", heikel_fn=lambda t: True)
     m = copy.deepcopy(gut); m["exd"] = {"value": '["Shopping_ads"]'}; pruefe("nur Ads-Ausschluss", m, False, "ads_ausgeschlossen")

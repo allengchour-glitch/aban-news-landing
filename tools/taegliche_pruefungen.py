@@ -175,6 +175,10 @@ PRUEFUNGEN = [
     # als Selbsttest mit Koedern + Gegenproben. Die LIVE-Auswertung braucht ein GAQL-Ergebnis aus HYPD (nur in Sitzungen): die Verbesserungsrunde fuehrt sie jede Runde aus, nicht dieser Tageslauf.
     ("ADS-WACHE-TEST", ["python3", "automation/ads_wache_auswerten.py", "--selbsttest"], "exit", "--selbsttest"),
     ("ADS-WACHE-MUTATION", ["python3", "automation/ads_wache_auswerten.py", "--mutation"], "exit", "--mutation"),
+    # 21.12.2026 Werbeauswahl ohne CH-Lager-Ware (dropship/ADS-AUTOMATION-2112.md §2): der Plüsch-Sennenhund (Tag profil-ch-lager) stand seit 17.12. in der
+    # Shopping-Auswahl und bekam 9 bezahlte Klicks, obwohl der Betreiber CH-Lager-Ware nicht beworben haben will. Regel CH_LAGER_TAGS in tools/ads_kandidaten.py
+    # (eigener Grund «ch_lager_nicht_bewerben»); der Selbsttest hat je Tag einen Fall, in dem NUR die Regel entscheidet, und lief am 21.12. gegen 4 Mutanten rot.
+    ("ADS-KANDIDATEN-TEST", ["python3", "tools/ads_kandidaten.py", "--selbsttest"], "exit", "--selbsttest"),
     # 17.12.2026 Uhr oder Uhrenarmband (dropship/UHREN-ARMBAND-1712.md): Uhren hiessen «Wasserdichtes Herrenarmband», Uhrenarmbänder «Silikon-Armband» mit Tag uhren.
     # Regel data/uhren_titel_regel.json = lib/uhren_titel.mjs (Importer: fallenSicher + cj_category_fill). Wache liest nur: ⚠️ bei Uhrenarmband/-zubehör unter Tag uhren
     # oder Produkt der Uhren-Familie ohne Uhr-Wort (Tracker und bekannte Ausnahmen aus dropship/uhren-armband-1712/plan.json «offen» erlaubt), fail-closed.

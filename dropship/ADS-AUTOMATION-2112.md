@@ -7,7 +7,7 @@ Zugesagt wurde ihm: Kampagnen abstellen, neu aufbauen und umstellen ohne Rückfr
 ## 2. Feste Grenzen
 1. **Budget-Deckel:** Summe der Tagesbudgets aller EINGESCHALTETEN Kampagnen über alle Plattformen höchstens **CHF 10** (Stand 21.12. vor der Pause: Google «Bessere Produkte 1712» CHF 5 + Microsoft-Kopie CHF 5). Neustarts beginnen mit CHF 5/Tag auf Google.
 2. Kein Guthaben nachladen, keine Zahlungsdaten, kein Abo für ein Werkzeug (Betreiber-Entscheid).
-3. **Nie beworben:** CH-Lager-Ware (Tags `profil-ch-lager`, `ch-lager`, `fortura`: Plüsch, Bruder-Spielzeug, Kostüme; Betreiber 21.12. «ch lager sind doofe produkten»), Sperrklassen (Klingen, Rauchzubehör, Erotik, Kostüme, Heil- und Messversprechen, Silber über der Obergrenze, Lizenzware) und alles, was nicht im Google-Kanal steht.
+3. **Nie beworben:** CH-Lager-Ware (Tags `profil-ch-lager`, `ch-lager`, `fortura`: Plüsch, Bruder-Spielzeug, Kostüme; Betreiber 21.12. «ch lager sind doofe produkten»), Sperrklassen (Klingen, Rauchzubehör, Erotik, Kostüme, Heil- und Messversprechen, Silber über der Obergrenze, Lizenzware) und alles, was nicht im Google-Kanal steht. Durchgesetzt in der Auswahl: `CH_LAGER_TAGS` in `tools/ads_kandidaten.py` (Grund `ch_lager_nicht_bewerben`), Selbsttest täglich als ADS-KANDIDATEN-TEST, am 21.12. gegen 4 Mutanten rot.
 4. Zielgebiet nur CH und LI. Deutschland erst, wenn `dropship/tore/de-start.md` erfüllt ist.
 5. Jede Änderung: vorher messen, danach über einen ZWEITEN Weg zurücklesen, eine Zeile in §7.
 
