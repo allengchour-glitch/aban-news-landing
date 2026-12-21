@@ -1,12 +1,12 @@
 {
-  "version": "fd7d38094643c8384b58",
-  "bytes": 155137203,
+  "version": "5e2c02fd623321e37f39",
+  "bytes": 155137465,
   "count": 273,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 43434,
-      "sha256": "eec24ef1ca70cb6af1ed8212dc3c8803818c50e58bebd735b9b2fa762ae2d781"
+      "bytes": 43491,
+      "sha256": "c406d31cce52384b8120d460bee4f78cf9aa871e4b029e06b41ee7d90ad6e97e"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -1275,8 +1275,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/ue5.js",
-      "bytes": 2464,
-      "sha256": "60d974d4e9a59e6528936f024ba1b20bdf5e82f1f72ed10e9d44f474ef85b6e8"
+      "bytes": 2669,
+      "sha256": "e7b0e8c7d90bbefab0fbdf936e99c2fe90127ef14d12d8e2c1f66bd8bc7921f0"
     },
     {
       "url": "/gitarrenstudio-assets/unterricht.js",

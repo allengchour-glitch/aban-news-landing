@@ -21,7 +21,9 @@ window.UE5Lehrer=(()=>{
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});
   }
   async function start(){
-    const photo=document.getElementById('photo');if(!photo)return;
+    const photo=document.getElementById('photo');
+    // Die interaktive Bühne hat ihre eigene Uhr und braucht keinen Hintergrundfilm.
+    if(!photo||photo.classList.contains('hand')||!photo.querySelector('img'))return;
     try{
       const r=await fetch('gitarrenstudio-assets/ue5/ue5.json',{cache:'no-cache'});
       if(!r.ok)return;
@@ -33,7 +35,9 @@ window.UE5Lehrer=(()=>{
     video=document.createElement('video');
     video.className='ue5Video';video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
     video.addEventListener('ended',()=>{if(!video.loop){jetzt='';document.body.dataset.lehrer==='feedback'||wechseln()}});
-    photo.insertBefore(video,photo.querySelector('img').nextSibling);
+    const ziel=photo.querySelector('img');
+    if(!ziel||photo.classList.contains('hand'))return;
+    ziel.after(video);
     document.addEventListener('visibilitychange',wechseln);
     new MutationObserver(wechseln).observe(photo,{attributes:true,attributeFilter:['class']});
     new MutationObserver(wechseln).observe(document.body,{attributes:true,attributeFilter:['data-lehrer']});
