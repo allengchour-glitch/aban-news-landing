@@ -1,0 +1,45 @@
+name: Gitarrenstudio UE5-Clips einbauen
+
+# Clips aus Unreal Engine 5 in gitarrenstudio-ue5-eingang/ hochladen (eigener Zweig, nie direkt main).
+# Dieser Lauf prüft Namen und Länge, rechnet auf 1280x720 H.264 ohne Ton (höchstens 3 MB),
+# legt sie nach gitarrenstudio-assets/ue5/, schreibt ue5.json und leert den Eingang.
+# Anleitung: docs/GITARRE-UE5-ANLEITUNG.md
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['gitarrenstudio-ue5-eingang/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitarre-ue5-clips-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  einbauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Clips prüfen und einbauen
+        run: bash tools/ue5/clips_einbauen.sh
+      - name: Zurück in den Zweig
+        env:
+          ZWEIG: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A gitarrenstudio-assets/ue5 gitarrenstudio-ue5-eingang || true
+          if git diff --cached --quiet; then echo "Nichts zu übernehmen."; exit 0; fi
+          git commit -m "UE5-Clips eingebaut (geprüft und komprimiert)"
+          for i in 1 2 3; do
+            git push origin "HEAD:$ZWEIG" && exit 0
+            git pull --rebase origin "$ZWEIG" || true
+            sleep 3
+          done
+          echo "::error::Push in den Zweig nicht möglich"; exit 1

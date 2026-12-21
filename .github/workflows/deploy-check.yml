@@ -69,6 +69,8 @@ jobs:
         run: node automation/gitarre_daniel_bauen_test.mjs
       - name: Gitarrenstudio, ganze Stücke pruefen
         run: node spiele-dev/tools/gitarre-stuecke.test.mjs
+      - name: Gitarrenstudio, UE5-Lehrer pruefen
+        run: node spiele-dev/tools/gitarre-ue5.test.mjs
 
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py

@@ -1,0 +1,38 @@
+/* Lehrer-Clips aus Unreal Engine 5 (docs/GITARRE-UE5-ANLEITUNG.md).
+   Liegt gitarrenstudio-assets/ue5/ue5.json vor, zeigt das Foto-Feld den passenden Clip:
+   ruhe (Vorgabe), spricht (Erklärung, Tipp, Unterricht), spielt (Groove, Test, Song), lob (Rückmeldung).
+   Ohne Manifest bleibt alles wie bisher. Die 3D-Ansicht hat Vorrang. */
+window.UE5Lehrer=(()=>{
+  'use strict';
+  const zustand=a=>/^(talk|tip|teach)$/.test(a)?'spricht':/^(beat|check|song)$/.test(a)?'spielt':a==='feedback'?'lob':'ruhe';
+  let clips=null,video=null,jetzt='';
+  function wechseln(){
+    if(!video)return;
+    const z=zustand(document.body.dataset.lehrer||'');
+    const name=clips[z]||clips.ruhe||Object.values(clips)[0];
+    if(name===jetzt)return;
+    jetzt=name;video.src='gitarrenstudio-assets/ue5/'+name;
+    video.loop=z!=='lob';
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});
+  }
+  async function start(){
+    const photo=document.getElementById('photo');if(!photo)return;
+    try{
+      const r=await fetch('gitarrenstudio-assets/ue5/ue5.json',{cache:'no-cache'});
+      if(!r.ok)return;
+      const m=await r.json();
+      if(!m||typeof m.clips!=='object')return;
+      clips=Object.fromEntries(Object.entries(m.clips).filter(([k,v])=>/^(ruhe|spricht|spielt|lob)$/.test(k)&&/^ue5-[a-z]+\.mp4$/.test(v)));
+      if(!Object.keys(clips).length)return;
+    }catch(_){return}
+    video=document.createElement('video');
+    video.className='ue5Video';video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
+    video.addEventListener('ended',()=>{if(!video.loop){jetzt='';document.body.dataset.lehrer==='feedback'||wechseln()}});
+    photo.insertBefore(video,photo.querySelector('img').nextSibling);
+    photo.classList.add('ue5');
+    new MutationObserver(wechseln).observe(document.body,{attributes:true,attributeFilter:['data-lehrer']});
+    wechseln();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  return Object.freeze({zustand});
+})();

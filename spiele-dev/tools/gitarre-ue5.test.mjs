@@ -1,0 +1,26 @@
+// Test ohne Browser: node spiele-dev/tools/gitarre-ue5.test.mjs
+import fs from 'node:fs';
+import vm from 'node:vm';
+let ok = 0, rot = 0;
+const pr = (n, w) => { if (w) ok++; else { rot++; console.log('ROT ' + n); } };
+const W = {document: {readyState: 'loading', addEventListener() {}}, matchMedia: () => ({matches: false})};
+W.window = W;
+vm.runInNewContext(fs.readFileSync(new URL('../../gitarrenstudio-assets/ue5.js', import.meta.url), 'utf8'), W);
+const z = W.UE5Lehrer.zustand;
+pr('Erklärung, Tipp, Unterricht → spricht', ['talk', 'tip', 'teach'].every(a => z(a) === 'spricht'));
+pr('Groove, Test, Song → spielt', ['beat', 'check', 'song'].every(a => z(a) === 'spielt'));
+pr('Rückmeldung → lob', z('feedback') === 'lob');
+pr('sonst → ruhe', ['', 'detail', 'x'].every(a => z(a) === 'ruhe'));
+const studio = fs.readFileSync(new URL('../../gitarrenstudio-assets/studio.js', import.meta.url), 'utf8');
+pr('studio.js meldet den Zustand', /function controls\(\)\{\n\s*document\.body\.dataset\.lehrer=action;/.test(studio));
+const html = fs.readFileSync(new URL('../../gitarrenstudio.html', import.meta.url), 'utf8');
+pr('Seite lädt ue5.js', /gitarrenstudio-assets\/ue5\.js\?v=\d+/.test(html));
+const sh = fs.readFileSync(new URL('../../tools/ue5/clips_einbauen.sh', import.meta.url), 'utf8');
+pr('Einbau: nur die vier Namen', /ERLAUBT="ruhe spricht spielt lob"/.test(sh));
+pr('Einbau: höchstens 3 MB', sh.includes('3145728'));
+const js = fs.readFileSync(new URL('../../gitarrenstudio-assets/ue5.js', import.meta.url), 'utf8');
+pr('Seite nimmt nur ue5-*.mp4 aus dem Manifest', js.includes('/^ue5-[a-z]+\\.mp4$/'));
+const py = fs.readFileSync(new URL('../../tools/ue5/gitarrenlehrer.py', import.meta.url), 'utf8');
+pr('Unreal-Skript: vier Clips mit gleichen Namen', ['ruhe', 'spricht', 'spielt', 'lob'].every(n => py.includes("'" + n + "':")));
+console.log(`${ok} bestanden, ${rot} rot`);
+process.exit(rot ? 1 : 0);

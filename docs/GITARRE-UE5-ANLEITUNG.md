@@ -35,9 +35,16 @@ Dateinamen genau so, alle MP4, ohne Ton, höchstens 3 MB je Clip:
 
 Mehr braucht es für den Anfang nicht; einzelne Lektionen bekommen später eigene Clips.
 
-## Wie die Clips zu mir kommen
+## Automatisch: Rendern und Einbauen
 
-Lade die vier MP4 in deinen Google-Drive-Ordner `gitarrenstudio-ue5` und schreib «ue5 clips sind im drive». Ich prüfe Grösse und Länge, komprimiere bei Bedarf und baue sie ein. Ohne Clips bleibt alles wie heute.
+1. In Unreal einmal: Edit → Plugins → «Python Editor Script Plugin» und «Movie Render Queue» einschalten, Editor neu starten.
+2. Level, Lehrer, Gitarre, Kamera und die vier Animationen anlegen (Schritte oben). Im Outliner den Lehrer `Lehrer` und die Kamera `Kamera` nennen. Animationen unter `/Game/Gitarrenlehrer/Anim/` als `Ruhe`, `Spricht`, `Spielt`, `Lob` speichern (oder oben im Skript die Pfade anpassen).
+3. Tools → Execute Python Script… → `tools/ue5/gitarrenlehrer.py` aus dem Repo. Es baut die vier Sequenzen und rendert sie nach `C:\Gitarrenlehrer\render`.
+4. `tools/ue5/mp4_machen.bat` doppelklicken (braucht einmal `winget install Gyan.FFmpeg`). Es entstehen vier MP4 in `C:\Gitarrenlehrer\fertig`.
+5. Auf GitHub im Ordner `gitarrenstudio-ue5-eingang` «Add file» → «Upload files», die vier MP4 hineinziehen, «Create a new branch» → «Propose changes».
+6. Der Workflow «Gitarrenstudio UE5-Clips einbauen» prüft Namen und Länge, rechnet auf 1280 × 720 ohne Ton, höchstens 3 MB, legt sie nach `gitarrenstudio-assets/ue5/` und schreibt `ue5.json`. Pull Request mergen: die Seite zeigt den Lehrer ab dann als Video (Ruhe, spricht, spielt, Lob).
+
+Das Unreal-Skript ist nicht auf einem echten Projekt getestet (in der Cloud gibt es kein Unreal). Gibt es eine Fehlermeldung, den Text aus dem Output Log an Claude geben.
 
 ## Grenzen
 
