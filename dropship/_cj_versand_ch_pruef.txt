@@ -24323,3 +24323,10 @@ outdoor-rucksack-fur-velo-und-wandern-619900	2408260249251610000	16	19.02	ok	lan
 outdoor-velo-trinkrucksack-610300	2408260707481610500	16	8.73	ok	landeseite
 japanisches-nackenkissen-aus-sojafasern-606400	2501070609001606600	16	17.88	ok	landeseite
 business-rucksack-fur-kurztrips-20-35l-611000	2408250241401611200	16	18.52	ok	landeseite
+memory-foam-nackenstutzkissen-616600	2501060758401616800	16	18.00	ok	landeseite
+wasserabweisender-rucksack-mit-grosser-kapazit-616700	2408230811351616900	16	14.34	ok	landeseite
+dekokissen-fur-sofa-und-bett-618600	2501050947201618800	16	10.39	ok	landeseite
+grosser-computer-rucksack-fur-alltag-reisen-606300	2408220814531606500	16	13.19	ok	landeseite
+jacquard-schulrucksack-mit-ruckenpolsterung-605700	2408200519591606100	16	10.09	ok	landeseite
+trendiger-rucksack-mit-laptopfach-625700	2408220803191626100	16	12.80	ok	landeseite
+kokosnuss-matcha-tee-set-mit-eierschlager-621800	2412240301031622400	16	16.42	ok	landeseite

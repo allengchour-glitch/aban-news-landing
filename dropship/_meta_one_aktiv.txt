@@ -1,0 +1,10 @@
+# Steuerdatei für tools/meta_one_messung.py (21.12.2026). Solange diese Datei existiert, misst das Gerät das Meta-One-Abo und liefert die Zeile «META-ONE: …».
+# Nach der Kündigung LÖSCHEN (dann verstummt die Zeile). Bleibt der Betreiber trotz «KÜNDIGEN», entscheid_tag auf das nächste Prüfdatum setzen (sonst trägt die Zeile ⚠️).
+# Quelle: Google-Play-Beleg «Meta One Advanced (Instagram)», Bestelldatum 18.12.2026 00:23:23 MEZ, Testzeitraum endet 25.12.2026, danach CHF 74.00/Monat.
+# Regel (Betreiber 18.12.2026): BLEIBEN bei mindestens 1 Kauf aus Meta-Kanälen ODER mindestens 100 Sitzungen mit mindestens 3 Warenkörben; sonst KÜNDIGEN.
+start	2026-12-17T23:23:23Z
+probe_ende	2026-12-25
+entscheid_tag	2026-12-23
+kuendigen_bis	2026-12-24
+preis	CHF 74/Mt
+stufe	Meta One Advanced (Instagram)

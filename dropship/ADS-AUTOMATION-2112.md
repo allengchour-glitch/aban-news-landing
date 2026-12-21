@@ -62,3 +62,119 @@ Nicht geändert: Microsoft-Kopie (liefert nichts aus, Pause ginge nur mit «ja»
 
 ## 8. Tägliche Werbe-Wache bis zum Neustart
 Einmal täglich lesen (nur HYPD und TikTok direkt, kein Schreibaufruf): Google alle Kampagnen pausiert? Microsoft 572639574 weiter ohne Einblendungen? TikTok und Meta ohne Ausgaben? Bei Abweichung: Entwurf zur Pause und EINE Zeile an den Betreiber.
+Ab 22.12.2026 läuft diese Wache nach §10 (Text der Routine: `dropship/ads_tageswache_prompt.txt`): dieselben Grenzen, dazu Ledger `dropship/_ads_tagesstand.tsv` und die Ampelzeile «ADS:» im stündlichen Keepalive.
+
+## 9. Konnektor-Matrix (gemessen 21.12.2026, 16:47–17:50 UTC, nur Lesen)
+Die Konnektoren gibt es nur in der Sitzung. Keepalive und Repo-Skripte können sie nicht aufrufen, darum: die Sitzung liest (§10), `tools/ads_tagesstand.py` prüft und speichert, der Keepalive zeigt EINE Zeile.
+
+| Konto | Lesen (frei) | Schreiben | Grenzen, Kosten |
+|---|---|---|---|
+| **Google Ads 7198263241** (CHF, Europe/Zurich) | HYPD `google_ads_run_gaql` (Geld in CHF, Felder `campaign__id`, `metrics__cost`); `google_ads_list_changes` nur mit `draftStatus` + `limit` | (a) Adspirer `google_ads_write` (Pause = 1 Aufruf, eigene Bestätigung im Werkzeug, ohne Betreiber); (b) HYPD-Entwurf → `approve_change_draft` nur mit seinem wörtlichen «ja» → `apply_change_draft` | Adspirer 15/15 verbraucht, neu ab **04.01.2027** (gemessen 17:36 UTC); HYPD-Entwürfe verfallen nach 24 h; Einschalten braucht einen eigenen Entwurf |
+| **Adspirer** (3 Konnektoren: Ads Performance, Search Ads, Marketing Analytics) | `get_usage_status`, `get_connections_status`, `search_tools`, `get_tool_schema` kosten nichts | siehe Google | ein gemeinsames Kontingent (alle drei 15/15, Ende 2027-01-04); nur Google verbunden (9076249080 nicht aktiviert); nie zum Lesen verwenden |
+| **Microsoft Ads 189309385** (Nr. G107RP8C, Active, CHF, Zeitzone Pacific) | HYPD `microsoft_ads_list_campaigns`, `microsoft_ads_get_campaign_performance` (Werte als Text; Kampagne ohne Auslieferung hat KEINE Zeile), `microsoft_ads_list_changes` (mit `accountHistoryDays` auch Änderungen ausserhalb HYPD) | nur HYPD-Entwurf mit «ja»; Adspirer nicht verbunden | **Google-Import** im Konto spiegelt Google ungefragt (Werkzeug «Import», täglich 01:29 Pacific = 09:29 UTC, am 17./18.12. auch 15:29 Pacific): legte am 17.12. beide 1712-Kampagnen an, zog das Budget von «Uhren-Test 1205» 5 → 10 → 20, pausierte am 21.12. «Schmuck 1712». Die Kopien haben keine Tracking-Vorlage. |
+| **Meta act_1009159934884793** (CHF) | HYPD `meta_get_campaigns`, `meta_get_adsets`, `meta_insights` (leere Liste mit `emptyReason` = nichts ausgeliefert), `meta_list_changes`; Aufrufe nacheinander | HYPD-Entwurf mit «ja» — Meta lehnt aber jede Anzeigen-Anlage ab (Subcode 3858385 «Konto authentifizieren», 6 Versuche 17./18.12.) | Sperre per Lesen unsichtbar (account_status 1). Higgsfield `meta_ads_*` nicht verbunden, Opus Growth gesperrt (Späher). «Uhren-Test Meta 1205» steht auf ACTIVE, Gruppe «Neukunden CH 25-60» Gesamtbudget CHF 100, Ende 16.12. vorbei |
+| **TikTok 7691398659300179974** (BC 7691398566996197382, CHF, Europe/Zurich) | `TikTok_Ads` `campaign_get`, `adgroup_get`, `report_integrated_get`, `advertiser_balance_get` | direkt (`campaign_status_update`), ohne Freigabeschritt | Guthaben **CHF 19.53**; Tagesbudget je Anzeigengruppe mindestens ≈ CHF 20 (TikTok-Hilfe: über USD 20) → passt nicht unter den Deckel; kein Pixel. `TikTok_for_Business` = derselbe Advertiser, kein Mehrwert; HYPD-TikTok nicht verbunden |
+| **Instagram-Boost** (in der App) | in keinem Konnektor sichtbar | — | nur über Betreiber-Meldung (Ledger-Plattform `instagram_app` mit Enddatum) |
+| **Shopify** (Wahrheit für Besuche, Körbe, Käufe) | ShopifyQL `FROM sessions … GROUP BY day, utm_source, utm_medium, utm_campaign` OHNE Menschen-Filter; Käufe über Bestellungen (`customerJourneySummary`) | — | `human_or_bot_session = 'human'` versteckt echte Käufe; jede gefilterte Zahl mit Unsinn-Filter gegenprüfen |
+
+Selbständigkeit: TikTok allein (sinnvoll nur zum Pausieren); Google bis 04.01. nur mit seinem «ja», danach 15 Aufrufe je Monat allein; Microsoft nur mit «ja» oder über den Import-Spiegel; Meta gar nicht, bis er authentifiziert hat.
+
+Lage 05.–21.12. (gemessen, Plattform + Shopify): Google CHF 94.18 · 211 Klicks · 17'860 Einblendungen · 0 Conversions (alle 5 Kampagnen pausiert); Microsoft CHF 10.52 · 35 Klicks · 2'084 Einblendungen (nur «Uhren CH - Test 1205»; die Kopie 572639574 steht seit 17.12. auf Active mit CHF 5 und hat keine einzige Einblendung); TikTok CHF 30.47 · 315 Klicks · 88'583 Einblendungen (19./20.12.); Meta CHF 0. Zusammen **CHF 135.17 · 561 Klicks · 4 Warenkörbe · 0 Käufe**. Shopify je UTM: google/cpc/uhren-test 101 Sitzungen, 3 Körbe; google/cpc/weihnachtspyjama_ch_58 14, 1; bing/cpc/ms-uhren-1205 44, 0; tiktok/paid/test-1812 391, 0; instagram/paid/boost-schmuck-1712 48, 0 (nur 18.12.); facebook/paid 3, 0; Unsinn-Filter 0. Bestellungen seit 05.12.: 14 (#1055–#1068), keine mit bezahlter UTM.
+
+## 10. Tagesablauf der Sitzung («Werbe-Wache täglich»)
+### 10.1 Wann, womit
+Täglich nach **09:45 UTC** (Microsoft-Import 09:29 UTC; der Pacific-Tag von Microsoft ist um 08:00 UTC fertig). Der vollständige Text der Routine mit allen Aufrufen und Parametern steht in `dropship/ads_tageswache_prompt.txt` (lesen → eintragen → Regeln → melden → nächster Lauf). Kosten: nur freie Leseaufrufe; Adspirer nur zum Schreiben.
+
+### 10.2 Lesen je Plattform (Kurzfassung, genaue Parameter im Routinetext)
+- Google: `google_ads_run_gaql` Struktur (`campaign.status != 'REMOVED'`) + Leistung (`segments.date BETWEEN gestern AND heute`) + `google_ads_list_changes {draftStatus "validated", limit 5}`.
+- Microsoft: `microsoft_ads_list_campaigns` + `microsoft_ads_get_campaign_performance {aggregation "Daily"}`.
+- Meta: `meta_get_campaigns` + `meta_get_adsets` + `meta_insights {level "campaign", timeIncrement 1}`.
+- TikTok: `campaign_get` + `adgroup_get` + `report_integrated_get` (Kampagne × Tag, `campaign_status` STATUS_ALL) + `advertiser_balance_get`.
+- Shopify: ShopifyQL Körbe je Tag und UTM (+ Unsinn-Filter), Bestellungen mit Herkunft.
+- Fällt eine Plattform aus, fehlt sie im Stoss (keine erfundenen Nullen); nach 36 h meldet die Ampel sie als alt.
+
+### 10.3 Eingabe für `python3 tools/ads_tagesstand.py --eintragen DATEI.json`
+Je Plattform/Kampagne/Tag EINE Zeile; für JEDE nicht gelöschte Kampagne eine Zeile für gestern und eine für heute (fehlt sie im Leistungsbericht: 0 — die Plattformen lassen Nulltage weg). Ein Stoss ist je Plattform vollständig: fehlt eine Kampagne des letzten Stands, lehnt das Werkzeug den ganzen Stoss ab (gelöschte einmal mit REMOVED/DELETED/DELETE eintragen). Schlüssel (datum, plattform, kampagne_id): derselbe Stoss zweimal ändert nichts.
+
+| Feld | Google | Microsoft | Meta | TikTok |
+|---|---|---|---|---|
+| datum | `segments.date` (Zürich) | `TimePeriod` (Pacific) | Tag der Insights-Zeile | `stat_time_day` (Zürich) |
+| status (roh) | `campaign.status` ENABLED/PAUSED/REMOVED | `Status` Active/Paused/BudgetPaused/Deleted | `status` (nicht effective_status) | `operation_status` der Kampagne ENABLE/DISABLE |
+| tagesbudget_chf | `campaign_budget__amount` | `DailyBudget` | `daily_budget` der Kampagne; sonst Summe `daily_budget` der ACTIVE-Gruppen; nur Gesamtbudget → `null` | Kampagnenbudget bei BUDGET_MODE_DAY, sonst Summe der ENABLE-Gruppen mit BUDGET_MODE_DAY; Gesamtbudget → `null` |
+| ende | `campaign__end_date_time` (ohne Zone) | leer (HYPD liefert keines) | `stop_time` (mit Zone) | spätestes `schedule_end_time` der ENABLE-Gruppen; leer, wenn eine ohne Ende ist |
+| kosten_chf / klicks / impressionen | `metrics__cost` / `clicks` / `impressions` | `Spend` / `Clicks` / `Impressions` | `spend` / `clicks` / `impressions` | `spend` / `clicks` / `impressions` |
+| conversions | `metrics__conversions` | `Conversions` | Käufe aus `key_results` (sonst 0) | `complete_payment` (NICHT `conversion`) |
+| waehrung | `customer.currency_code` (CHF) | CHF (Konto, gemessen 07.12.) | Kontowährung (CHF) | `currency` aus dem Guthaben (CHF) |
+
+Dazu frei: `warenkoerbe` (Shopify `sessions_with_cart_additions` der UTM der Kampagne an diesem Tag), `kaeufe` (Bestellungen, deren erster oder letzter Besuch die UTM trägt); beide `null`, wenn die Kampagne keine eigene UTM hat oder zwei Kampagnen sich eine teilen. `null` heisst «nicht messbar», nie 0. `quelle_konnektor` nennt die Werkzeuge. `gelesen_utc` einmal oben (ISO mit Z).
+
+```json
+{"gelesen_utc": "2026-12-22T09:50:00Z", "zeilen": [
+ {"datum": "2026-12-21", "plattform": "google", "kampagne_id": "24637553211", "kampagne": "Bessere Produkte 1712", "status": "PAUSED", "tagesbudget_chf": 5,
+  "kosten_chf": 2.85, "klicks": 10, "impressionen": 619, "conversions": 0, "waehrung": "CHF", "quelle_konnektor": "HYPD google_ads_run_gaql + ShopifyQL", "warenkoerbe": null, "kaeufe": null},
+ {"datum": "2026-12-21", "plattform": "tiktok", "kampagne_id": "1884929311152193", "kampagne": "Test 1812 Schmuck-Uhren CH", "status": "DISABLE", "tagesbudget_chf": 20,
+  "kosten_chf": 0, "klicks": 0, "impressionen": 0, "conversions": 0, "waehrung": "CHF", "quelle_konnektor": "TikTok_Ads report_integrated_get + ShopifyQL",
+  "warenkoerbe": 0, "kaeufe": 0, "ende": "2026-12-20 16:55:29"}]}
+```
+Abgelehnt (Exit 2, nichts geschrieben) werden u. a.: Rohformat eines Konnektors (`campaign__id`, `metrics__cost`), fehlende Pflichtzahl, Prozent-/Tausenderzeichen, Mikros statt Franken (> 10'000), unbekannter Status, Datum nach dem Lesen, Lesestempel in der Zukunft, eine still verschwundene Kampagne, ein Stoss älter als der Stand im Ledger.
+
+### 10.4 UTM je Kampagne (für Körbe und Käufe)
+| Kampagne | utm_source/medium/campaign |
+|---|---|
+| Google 24606001564 «Uhren-Test 1205» | google/cpc/uhren-test (Tracking-Vorlage) |
+| Google 24403263741 «Weihnachtspyjamas» | google/cpc/weihnachtspyjama_ch_58 (Anzeigen-URL) |
+| Google 24340093418 «Sales-Shopping-1» | google/cpc/sirene-test (final_url_suffix) |
+| Google 24637553211 «Bessere Produkte 1712», 24648692050 «Schmuck 1712» | keine — Klicks landen als google/product_sync/sag_organic, nicht trennbar → `null` (vor jedem Einschalten Vorlage setzen, §11.1) |
+| Microsoft 572585615 «Uhren CH - Test 1205» | bing/cpc/ms-uhren-1205 |
+| Microsoft 572418004 «Uhren-Test 1205» | bing/cpc/uhren-test (Tracking-Vorlage) |
+| Microsoft 571810575 «Sales-Shopping-1» | bing/cpc/sirene-test |
+| Microsoft 572639574, 572639575, 571875521 | keine → `null` |
+| Meta 120254915757330202 «Uhren-Test Meta 1205» | facebook/paid/meta-test-1205 |
+| Meta 120255113765430202 + 120255113759740202 «Schmuck Meta 1712 (B)» | facebook/paid/meta-schmuck-1712 — geteilt → `null` |
+| TikTok 1884929311152193 «Test 1812» | tiktok/paid/test-1812 |
+| Instagram-Boost (App) | instagram/paid/boost-schmuck-1712 |
+Neue Kampagne: UTM aus Tracking-Vorlage, final_url_suffix oder Anzeigen-URL ablesen und hier nachtragen.
+
+### 10.5 Ledger, Ampel, Prüfungen
+- `tools/ads_tagesstand.py` (21.12.2026): `--eintragen` (prüft, schreibt idempotent `dropship/_ads_tagesstand.tsv`, schreibt bei Ablehnung nichts), `--zeile`, `--bericht`, `--selbsttest` (165 Prüfungen, Befehle an einer Kopie an anderem Pfad, kein Netz), `--mutation` (91 von 91 Mutanten erkannt, je Schutzbedingung einer). Das Werkzeug ruft nie eine Plattform auf.
+- Ampel im stündlichen Keepalive (`automation/engine_keepalive.sh`): `ADS: eingeschaltet CHF x/Tag (Deckel 10) · gestern (TT.MM.) CHF y, k Klicks, c Käufe · Stand JJJJ-MM-TT`; `⚠️ ADS:` bei Summe eingeschalteter Tagesbudgets > 10, eingeschaltet ohne Tagesbudget (null oder 0), Fremdwährung, ≥ CHF 15 Kosten seit dem letzten Warenkorb/Kauf (ab dem letzten Einschalten gezählt), Stand einer Plattform > 36 h, fehlender Plattform, gestern nicht gemessen, Tageslücke; `⚠️ ADS: unklar (…)` ohne Ledger, bei leerem oder nicht lesbarem Ledger und unbekanntem Status — nie eine stille Entwarnung. Käufe in der Zeile = Shopify-Feld, wo geliefert, sonst Conversions der Plattform.
+- `--bericht` nennt zusätzlich LEERLAUF (eingeschaltet, ≥ 3 Tageszeilen ohne Einblendung), LATENT (pausiert mit mehr als CHF 5/Tag), ABGELAUFEN (Status an, Enddatum vorbei).
+- Täglich in `tools/taegliche_pruefungen.py`: ADS-TAGESSTAND-TEST und ADS-TAGESSTAND-MUTATION.
+
+### 10.6 Erster Stand (21.12.2026, gelesen 17:37 UTC)
+69 Zeilen: gelieferte Tageszeilen 05.–21.12., je Kampagne 20. und 21.12., die eingeschaltete Microsoft-Kopie lückenlos ab 17.12. Gegenprobe: Summen = Lage oben (Google 94.18/211/17'860, Microsoft 10.52/35/2'084, TikTok 30.47/315/88'583, Meta 0), 4 Warenkörbe, Unsinn-Filter 0.
+Zeile: `ADS: eingeschaltet CHF 5.00/Tag (Deckel 10) · gestern (20.12.) CHF 19.57, 124 Klicks, 0 Käufe · Stand 2026-12-21`. Hinweise: LEERLAUF Microsoft 572639574 (5 Tage ohne Einblendung), ABGELAUFEN Meta 120254915757330202, LATENT Google 24606001564 (20) und 24340093418 (10), Microsoft 572418004 (20), 571810575 (10), 572585615 (7), TikTok 1884929311152193 (20).
+
+## 11. Regeln ab 26.12.2026
+### 11.1 Grenzen
+1. Deckel CHF 10 = Summe der Tagesbudgets aller eingeschalteten Kampagnen inkl. Microsoft-Spiegel und gemeldeter App-Boosts (das Ledger zählt, die Ampel meldet ab CHF 10.01).
+2. Nie einschalten: «Uhren-Test 1205» (Google 24606001564 CHF 20, Microsoft 572418004 CHF 20), «Sales-Shopping-1» (CHF 10 auf beiden), TikTok (Mindestbudget ≈ CHF 20 > Deckel) — ausser er sagt es ausdrücklich.
+3. Vor jedem Einschalten: Tracking-Vorlage gesetzt (`{lpurl}&utm_source=google&utm_medium=cpc&utm_campaign=bessere-produkte`), Auswahl ohne CH-Lager und Sperrklassen, Enddatum oder Budget so, dass der Deckel hält.
+4. Der Microsoft-Import kopiert jedes Einschalten und jede Budgetänderung von Google binnen 24 h, ohne UTM. Darum vor dem Neustart den Import-Zeitplan löschen lassen (Betreiber, nach dem Lauf vom 22.12. 09:29 UTC) — oder die Kopie zum Deckel zählen (Google 5 + Kopie 5 = 10, voll).
+
+### 11.2 Handlungsmatrix (was die Sitzung selbst tut)
+| Plattform | bei ⚠️ (Deckel, CHF 15 ohne Korb/Kauf, ohne Budget, CH-Lager/Sperrklasse) | Einschalten, Budget, Auswahl |
+|---|---|---|
+| TikTok | sofort selbst pausieren (`campaign_status_update` DISABLE), zurücklesen, §7 | nie, solange der Deckel CHF 10 gilt |
+| Google | Pause über Adspirer, solange Rest ≥ 1 (5 der 15 Monatsaufrufe bleiben Notreserve für Pausen, nie zum Lesen); sonst HYPD-Entwurf + EINE Zeile an ihn | nur als HYPD-Entwurf am Morgen + EINE Zeile; erst nach seinem «ja» anwenden |
+| Microsoft | nichts selbst; der Import spiegelt Google binnen 24 h; danach noch falsch → HYPD-Entwurf + Zeile | nie selbst |
+| Meta | kein Schreibversuch, bis er «meta ok» meldet | nie selbst |
+Jede Änderung: vorher messen, über einen zweiten Weg zurücklesen, Zeile in §7, neuer Stoss ins Ledger.
+Stopp-Regeln zusammen: Kampagne ≥ CHF 15 seit dem letzten Warenkorb/Kauf → pausieren (Ampel); Kampagne CHF 30 neue Kosten ohne Kauf → pausieren; Produkt CHF 8 ohne Warenkorb → aus der Auswahl (je Produkt-ID über alle Varianten summieren, GAQL `shopping_performance_view` mit `segments.product_item_id`). ⚠️ `automation/ads_wache_auswerten.py` liest das HYPD-Rohformat nicht (gemessen: ENABLED mit CHF 31 ohne Kauf → «✅ … CHF 0.00») und prüft die Produktregel je Zeile statt je Produkt — bis das behoben ist, die Produktkosten von Hand je Produkt-ID summieren.
+
+### 11.3 Neustart ab 26.12.
+- Bestehende Google-Kampagne «Bessere Produkte 1712» 24637553211 wiederverwenden (nicht neu bauen), CHF 5/Tag.
+- EIN HYPD-Paket mit Produktbaum aus `tools/ads_kandidaten.py` (belegte Käufer und ihre nächsten Verwandten, kein CH-Lager, keine Sperrklasse) und der Tracking-Vorlage aus §11.1; danach der eigene Einschalt-Entwurf. Zweimal «ja» am selben Tag (Entwürfe verfallen nach 24 h).
+- Offener Entwurf ns7dwfschmra7zryzb3gefz3d98mhbsb (21.12. 07:23 UTC, 61 Änderungen: 21 CH-Lager-Artikel, 4 Plüsch, 17 BRUDER) widerspricht §2.3 → nicht freigeben; verfällt am 22.12. 07:23 UTC.
+- Eine zweite CHF 5 erst nach dem ersten Kauf aus google/cpc.
+
+### 11.4 Ehrliche Erwartung
+CHF 5/Tag bei CHF 0.39–0.45 je Klick (Bessere Produkte 22.85/59, Google gesamt 94.18/211) = rund 11–13 Klicks/Tag. Käufe je Klick: bezahlt bisher 0 aus 561 (95-%-Obergrenze 0.53 %), Google 0 aus 211 (Obergrenze 1.4 %); der ganze Shop 0.12 % (30 T mit Menschen-Filter: 11'233 Sitzungen, 69 mit Warenkorb, 14 mit Kauf); ChatGPT-Besuche 0.95 % (4 aus 422, Späher). Ein Kauf kostet damit bei 0.95 % rund CHF 41–47, bei 0.53 % CHF 73–84, bei 0.12 % CHF 320–370 Werbung — gegen CHF 12–17 Marge. Der Neustart ist ein Messversuch mit harten Stopp-Regeln, kein Gewinnbringer.
+
+### 11.5 Geschenkkarten-Suchkampagne 22.–24.12.: **Nein**
+- Nachfrage (Späher 21.12., HYPD `research_get_search_volume` = Google Keyword Planner, Schweiz/Deutsch, Dezember 2025; nicht nachgemessen, kostet Recherche-Credits): «geschenkgutschein» 2'400 · «geschenkkarte» 2'400 · «last minute geschenk» 2'400 · «last minute weihnachtsgeschenke» 720 · «gutschein zum ausdrucken» 720 · «gutschein per e-mail/mail» 0–10; 25 Begriffe zusammen 12'970. Wettbewerb 94–100 von 100; Gebot oben auf der Seite CHF 0.53–1.98 (tief) bis 2.08–6.40 (hoch). Gesucht werden vor allem Gutscheine bekannter Marken.
+- Shop (gemessen 17:45 UTC): noch nie eine Geschenkkarte ausgegeben (`giftCardsCount` 0 bei 66 Bestellungen 2026).
+- Rechnung: 3 Tage × CHF 5 = CHF 15; bei CHF 1–3 je Klick 5–15 Klicks. Bei 0.12–1.4 % Kaufquote (Shop gesamt bis Obergrenze Google bezahlt) 0.01–0.2 erwartete Käufe; mit 81–99 % Wahrscheinlichkeit kein einziger Verkauf. Dazu zwei «ja» (Aufbau, Einschalten) und die Anzeigenprüfung (meist innerhalb eines Werktags): höchstens 1–2 Tage Laufzeit.
+- Stattdessen laufen seit 21.12. die Gratis-Hebel: Geschenkkarten-Absatz vorn in 6 Kollektionen (DE + FR), Karte auf Platz 1 in «weihnachten-2026» und «uhren-auswahl» (`dropship/MEHR-VERKAEUFE-2112.md`).
+
+Quellen (abgerufen 21.12.2026): HYPD-Hilfe Credits https://feedback.hypd.ai/en/help/articles/2598049-marketing-intelligence-usage-and-credits · HYPD-Tarife https://feedback.hypd.ai/en/help/articles/3876895-hypd-plans-and-pricing-overview · Adspirer-Preise https://www.adspirer.com/docs/knowledge-base/pricing · TikTok-Budgets https://ads.tiktok.com/help/article/budget?lang=en · Google-Anzeigenprüfung https://support.google.com/google-ads/answer/1722120

@@ -1,0 +1,70 @@
+Werbe-Wache täglich — Ablauf für die Sitzung (Stand 21.12.2026). Regeln: dropship/ADS-AUTOMATION-2112.md §2, §3, §9–§11.
+Auftrag Betreiber 21.12.2026: «alle conector nutzen automatisierung, metricool und ads», «ads gebe ich dir frei für ganze automation abstellen neu machen etc».
+Ziel: jeden Tag alle Werbekonten über die Konnektoren lesen, den Tagesstand ins Ledger schreiben, die Regeln anwenden. Melden nur, wenn der Betreiber etwas tun muss.
+
+HARTE GRENZEN (gelten in jedem Lauf)
+- Summe der Tagesbudgets aller EINGESCHALTETEN Kampagnen über alle Plattformen höchstens CHF 10 (inkl. Microsoft-Spiegel und App-Boosts). Mehr nur auf sein Wort.
+- Kein Guthaben nachladen, keine Zahlungsdaten, kein Werkzeug-Abo. Opus Growth nicht aufrufen (gesperrt). Higgsfield meta_ads_write nie.
+- HYPD: approve_change_draft NUR mit dem wörtlichen «ja» des Betreibers zu GENAU diesem gezeigten Entwurf (Pauschalfreigabe genügt nicht). Nie selbst freigeben.
+- Adspirer nur zum Schreiben (15 Gratis-Aufrufe je Monat, Neubeginn 04.01.2027). Frei sind nur get_usage_status, get_connections_status, search_tools, get_tool_schema.
+- Nie bewerben: CH-Lager-Ware (Tags profil-ch-lager, ch-lager, fortura), Sperrklassen (Klingen, Rauchzubehör, Erotik, Kostüme, Heil-/Messversprechen, Silber über Obergrenze, Lizenzware).
+- Einschalten, Budget erhöhen, Auswahl ändern: nie selbst. Ab 26.12. nur als HYPD-Entwurf nach §11, mit seinem «ja».
+- Keine Kundenmails, keine Posts, nichts am Shop ändern.
+
+0. ZEIT
+   `date -u` messen. Lauf erst nach 09:45 UTC (Microsoft-Import 09:29 UTC; der Pacific-Tag von Microsoft ist um 08:00 UTC fertig).
+   GESTERN = UTC-Datum minus 1 Tag, HEUTE = UTC-Datum. Einen Lesestempel GELESEN (ISO mit Z) für alle Plattformen notieren.
+
+1. LESEN (nur freie Leseaufrufe; Meta-Aufrufe nacheinander)
+   a) Adspirer: get_usage_status → Rest = limit − used (ein Kontingent für alle drei Adspirer-Konnektoren).
+   b) Google, googleAdsId "7198263241" (CHF, Europe/Zurich), HYPD google_ads_run_gaql:
+      Struktur: SELECT campaign.id, campaign.name, campaign.status, campaign_budget.amount_micros, campaign.end_date, campaign.tracking_url_template, campaign.final_url_suffix FROM campaign WHERE campaign.status != 'REMOVED' ORDER BY campaign.id
+      Leistung: SELECT campaign.id, segments.date, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions FROM campaign WHERE segments.date BETWEEN 'GESTERN' AND 'HEUTE'
+      Entwürfe: google_ads_list_changes {googleAdsId "7198263241", draftStatus "validated", limit 5}
+      HYPD liefert Geld in CHF (metrics__cost, campaign_budget__amount), Felder mit Doppel-Unterstrich.
+   c) Microsoft, accountId "189309385" (Nr. G107RP8C, CHF, Zeitzone Pacific), HYPD:
+      microsoft_ads_list_campaigns → Id, Name, Status, DailyBudget
+      microsoft_ads_get_campaign_performance {startDate GESTERN, endDate HEUTE, aggregation "Daily"} → CampaignId, TimePeriod, Spend, Clicks, Impressions, Conversions (Zeichenketten)
+      Am 22.12.: prüfen, ob der Import 09:29 UTC «Bessere Produkte 1712» 572639574 pausiert hat (Google ist seit 21.12. ~15:35 UTC pausiert).
+   d) Meta, accountId "act_1009159934884793" (CHF), HYPD:
+      meta_get_campaigns {fields [id,name,status,effective_status,daily_budget,lifetime_budget,budget_remaining,start_time,stop_time]}
+      meta_get_adsets {fields [id,name,campaign_id,status,effective_status,daily_budget,lifetime_budget,end_time]}
+      meta_insights {level "campaign", since GESTERN, until HEUTE, timeIncrement 1} (leere Liste mit emptyReason = nichts ausgeliefert = 0)
+   e) TikTok, advertiser_id "7691398659300179974" (CHF, Europe/Zurich), TikTok_Ads direkt:
+      campaign_get {fields [campaign_id,campaign_name,operation_status,secondary_status,budget,budget_mode], page_size 100}
+      adgroup_get {fields [adgroup_id,campaign_id,operation_status,secondary_status,budget,budget_mode,schedule_end_time,pixel_id], page_size 100}
+      report_integrated_get {report_type "BASIC", data_level "AUCTION_CAMPAIGN", dimensions ["campaign_id","stat_time_day"], metrics ["spend","impressions","clicks","complete_payment","onsite_on_web_cart","campaign_name"], start_date GESTERN, end_date HEUTE, page_size 200, filtering [{"field_name":"campaign_status","filter_type":"IN","filter_value":"[\"STATUS_ALL\"]"}]}
+      advertiser_balance_get {bc_id "7691398566996197382"} → Guthaben
+   f) Shopify (Wahrheit für Warenkörbe und Käufe), über automation/kaufwille_zeile.py (gql → shopifyqlQuery), OHNE Menschen-Filter:
+      FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_completed_checkout GROUP BY day, utm_source, utm_medium, utm_campaign WHERE utm_medium IN ('cpc','paid') SINCE GESTERN UNTIL HEUTE ORDER BY day ASC LIMIT 1000
+      Gegenprobe: dieselbe Abfrage mit WHERE utm_campaign = 'zzzgibtesnichtxyz' muss 0 Sitzungen geben, sonst Shopify-Werte = null.
+      Käufe: orders(query: "created_at:>=GESTERN") mit customerJourneySummary { firstVisit lastVisit { utmParameters { source medium campaign } } }; ein Kauf zählt für die Kampagne, deren UTM im ersten oder letzten Besuch steht.
+   Fällt eine Plattform aus: sie im Stoss WEGLASSEN (nie Nullen erfinden). Die Ampel meldet sie nach 36 h als alt.
+
+2. EINTRAGEN (Feldregeln und Beispiel: ADS-AUTOMATION-2112.md §10.3)
+   Für JEDE nicht gelöschte Kampagne je eine Zeile für GESTERN und für HEUTE; fehlt sie im Leistungsbericht, Zeile mit 0 (die Plattformen lassen Nulltage weg).
+   Eine Kampagne, die verschwunden ist, einmal mit REMOVED/DELETED/DELETE eintragen, danach weglassen.
+   JSON nach /tmp/…/scratchpad/ads_stoss_JJJJMMTT.json, dann:
+      python3 tools/ads_tagesstand.py --eintragen DATEI --trocken
+      python3 tools/ads_tagesstand.py --eintragen DATEI
+      python3 tools/ads_tagesstand.py --bericht
+   Exit 2 = abgelehnt, nichts geschrieben: die genannte Zeile richtig stellen. Nie Felder weglassen oder Status umschreiben, damit es durchgeht.
+
+3. REGELN ANWENDEN (Handlungsmatrix §11.2)
+   Auslöser: Zeile «⚠️ ADS:» mit Deckel > 10, ≥ CHF 15 ohne Warenkorb/Kauf, eingeschaltet ohne Tagesbudget, Fremdwährung; dazu ein beworbener Artikel aus CH-Lager oder Sperrklasse.
+   - TikTok: selbst pausieren: campaign_status_update {advertiser_id "7691398659300179974", campaign_ids [ID], operation_status "DISABLE"}; zurücklesen mit campaign_get; Zeile in §7. Nie einschalten (Mindestbudget je Anzeigengruppe ≈ CHF 20 > Deckel).
+   - Google: Pause über Adspirer, solange Rest ≥ 1 (search_tools «pause campaign» → get_tool_schema → google_ads_write execute); zurücklesen über HYPD-GAQL; Zeile in §7.
+     Ohne Adspirer-Rest: HYPD google_ads_draft_status_changes {googleAdsId "7198263241", operations [{level "campaign", campaign_id ID, status "PAUSED"}], reasoning …} und EINE Zeile an den Betreiber («Pause Google ‹Name›: ja?»).
+     Adspirer für anderes als Pausen nur, solange danach noch 5 Aufrufe übrig bleiben (Notreserve für Pausen).
+   - Microsoft: nichts selbst schreiben. Der Import spiegelt Google binnen 24 h. Steht eine Microsoft-Kampagne nach 24 h noch gegen eine Regel: HYPD microsoft_ads_draft_status_changes + EINE Zeile an den Betreiber.
+   - Meta: kein Schreibversuch, bis der Betreiber «meta ok» geschrieben hat (Sperre 3858385 ist per Lesen nicht sichtbar). Danach wie Microsoft.
+   - Offener HYPD-Entwurf gegen eine Regel (z. B. ns7dwfschmra7zryzb3gefz3d98mhbsb: Bessere Produkte auf 21 CH-Lager-Artikel): nicht freigeben, verfallen lassen, in §7 vermerken.
+   - Hinweise aus --bericht: LATENT (pausiert mit mehr als CHF 5/Tag) nie einschalten; ABGELAUFEN (Status an, Enddatum vorbei) beim nächsten erlaubten Schreibweg pausieren; LEERLAUF belegt Deckel ohne Nutzen → Pause vorschlagen.
+   - Jede Änderung: vorher messen, danach über einen zweiten Weg zurücklesen, Zeile in ADS-AUTOMATION-2112.md §7, danach neuen Stoss eintragen.
+
+4. MELDEN
+   Nur wenn der Betreiber etwas tun muss (ein «ja» zu einem gezeigten Entwurf, ein Klick): höchstens 3 kurze Zeilen, Menüpfad oder Entwurf + was er antworten soll.
+   Sonst nichts an ihn; eine Zeile ins GEDAECHTNIS-JOURNAL.md (Datum, Ampelzeile, was getan wurde). Meldet er einen App-Boost (Instagram), als plattform «instagram_app» mit Status AKTIV/BEENDET, Budget und Enddatum eintragen.
+
+5. NÄCHSTER LAUF
+   Ist dieser Lauf eine Einmal-Erinnerung: Nachfolger in 24 h anlegen (send_later, nach 09:45 UTC), Text: «Werbe-Wache täglich — Ablauf dropship/ads_tageswache_prompt.txt abarbeiten.» Steht eine tägliche Routine dafür, keinen Nachfolger anlegen.
