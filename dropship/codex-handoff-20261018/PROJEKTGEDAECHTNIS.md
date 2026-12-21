@@ -1,3 +1,9 @@
+# R509 · 21.12.2026 · Musik 2027
+
+Die zwölf Stücke sind lokale Instrumentalentwürfe. Die Hörprobe folgt von Januar bis Dezember dem Kalender in addendum509. Für Gadgets zuerst «Kiesel» mit dem Akzent bei 8,018 s in der langen Fassung prüfen. Bei den sechs Sekunden von «Sandrose» und «Neonspur» bleiben rund 0,47 s für eine ruhige Endkarte. Die bisherigen R500-Schmuckentwürfe bleiben getrennt. Dateien und SHA-256 unter addendum509.files. Die angegebenen Pfade gehören zum Arbeitsrechner.
+
+Die 19 Suno-Zeitfenster unter addendum509.suno.windows beziehen sich auf die acht bestehenden Originale. Die 15 Sekunden bei «Blaupause B» starten auf der Vier. Keine Neugenerierung oder zusätzlichen Credits. Die zwölf Vorlagen unter addendum509.calendar sind für eine spätere Freigabe vorbereitet. Cascade behält den 18-Sekunden-Schnitt R498 ohne Zusatzspur. Keine Änderung an Shop, Ads, Metricool, Publikationsregister oder Zeitplan.
+
 # R508 · 21.12.2026 · Suno
 
 Nur [Licht auf Gold A](https://suno.com/song/0b911596-234a-49ed-9b5b-121fee983e86) aus R498 für Cascade Modell 1. Pro-Beleg und Download im verbundenen Konto bestätigt. Original und 18-Sekunden-WAV stimmen mit R498 überein. Keine Stimme. Drei Hörschleifen und gleichnamige Schnittpunkte bei 4, 10 und 15 Sekunden. Pegelanstiege 20, 0 und 5 ms nach dem Bildwechsel. Die Taktzeiten der acht Originale separat halten. Dateien und Prüfsummen in addendum508. Keine neuen Credits.
