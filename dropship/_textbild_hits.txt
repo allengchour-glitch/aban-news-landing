@@ -21979,3 +21979,9 @@ gid://shopify/Product/16819945439623	24->0	Präzisions-Schraubendreher-Set mit L
 gid://shopify/Product/16819949109639	147->2	26-Stück Präzisionsschraubendreher-Set
 gid://shopify/Product/16819949437319	14->1	Elektrische Nagelfräse mit 35'000 U/min
 gid://shopify/Product/16819949568391	68->0	EVA-Neopren-Werkzeugtasche für Fahrrad
+gid://shopify/Product/16819949076871	11->0	Schraubenausdreher-Set für Reparaturen
+gid://shopify/Product/16819953172871	22->2	Kaffeetasse aus Keramik mit Akazienholz
+gid://shopify/Product/16819953205639	17->1	Doppelwandige Teetasse mit Teesieb 200 ml
+gid://shopify/Product/16819953959303	38->1	Kaffeebecher aus Keramik mit Farbverlauf
+gid://shopify/Product/16819954090375	17->0	Kaffeetasse aus Porzellan mit Unterteller
+gid://shopify/Product/16819954123143	108->0	Kaffeetasse Trump mit 3D-Motiv
