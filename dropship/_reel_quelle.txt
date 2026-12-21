@@ -625,3 +625,4 @@ CJLY292833102BY	2026-12-21	vorrat	540	fremdmarke	schwach<720
 2074742726599757825	2026-12-21	vorrat	540	schnitt-3	schwach<720
 2003756732104765441	2026-12-21	vorrat	540	ready	schwach<720
 CJDK1733856-Electric	2026-12-21	vorrat	960	ready	
+CJNS1568944-Black-Size35	2026-12-21	vorrat	960	ready	

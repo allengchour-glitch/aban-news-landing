@@ -1,0 +1,2 @@
+workflow	muster_im_log	ursache	wer_behebt	seit
+fortura-bestand.yml	Login von Fortura abgelehnt	Repo-Secrets FORTURA_FTP_USER/FORTURA_FTP_PW veraltet (neue Zugangsdaten seit Geräteersatz Dez. 2026); lokaler Abgleich läuft, Bestand geschützt	Betreiber (GitHub Settings → Secrets)	2026-12-02
