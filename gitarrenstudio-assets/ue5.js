@@ -9,7 +9,11 @@ window.UE5Lehrer=(()=>{
   function wechseln(){
     if(!video)return;
     const z=zustand(document.body.dataset.lehrer||'');
-    const name=clips[z]||clips.ruhe||Object.values(clips)[0];
+    // Ohne passenden Clip (und ohne Ruhe-Clip) bleibt Daniels Foto sichtbar.
+    const name=clips[z]||clips.ruhe||'';
+    const photo=document.getElementById('photo');
+    photo.classList.toggle('ue5',!!name);
+    if(!name){video.pause();jetzt='';return}
     if(name===jetzt)return;
     jetzt=name;video.src='gitarrenstudio-assets/ue5/'+name;
     video.loop=z!=='lob';
@@ -29,7 +33,6 @@ window.UE5Lehrer=(()=>{
     video.className='ue5Video';video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
     video.addEventListener('ended',()=>{if(!video.loop){jetzt='';document.body.dataset.lehrer==='feedback'||wechseln()}});
     photo.insertBefore(video,photo.querySelector('img').nextSibling);
-    photo.classList.add('ue5');
     new MutationObserver(wechseln).observe(document.body,{attributes:true,attributeFilter:['data-lehrer']});
     wechseln();
   }

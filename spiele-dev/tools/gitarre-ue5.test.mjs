@@ -20,6 +20,7 @@ pr('Einbau: nur die vier Namen', /ERLAUBT="ruhe spricht spielt lob"/.test(sh));
 pr('Einbau: höchstens 3 MB', sh.includes('3145728'));
 const js = fs.readFileSync(new URL('../../gitarrenstudio-assets/ue5.js', import.meta.url), 'utf8');
 pr('Seite nimmt nur ue5-*.mp4 aus dem Manifest', js.includes('/^ue5-[a-z]+\\.mp4$/'));
+pr('Ohne passenden Clip bleibt das Foto (kein Ersatzclip)', js.includes("clips[z]||clips.ruhe||''") && !js.includes('Object.values(clips)[0]'));
 const py = fs.readFileSync(new URL('../../tools/ue5/gitarrenlehrer.py', import.meta.url), 'utf8');
 pr('Unreal-Skript: vier Clips mit gleichen Namen', ['ruhe', 'spricht', 'spielt', 'lob'].every(n => py.includes("'" + n + "':")));
 console.log(`${ok} bestanden, ${rot} rot`);

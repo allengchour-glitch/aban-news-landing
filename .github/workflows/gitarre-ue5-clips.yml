@@ -1,18 +1,19 @@
 name: Gitarrenstudio UE5-Clips einbauen
 
-# Clips aus Unreal Engine 5 in gitarrenstudio-ue5-eingang/ hochladen (eigener Zweig, nie direkt main).
+# Clips aus Unreal Engine 5 in gitarrenstudio-ue5-eingang/ hochladen (auf main oder einem eigenen Zweig).
+# Auf main baut der Lauf direkt ein und startet danach den Deploy (Pushes mit GITHUB_TOKEN lösen keinen aus).
 # Dieser Lauf prüft Namen und Länge, rechnet auf 1280x720 H.264 ohne Ton (höchstens 3 MB),
 # legt sie nach gitarrenstudio-assets/ue5/, schreibt ue5.json und leert den Eingang.
 # Anleitung: docs/GITARRE-UE5-ANLEITUNG.md
 
 on:
   push:
-    branches-ignore: [main]
     paths: ['gitarrenstudio-ue5-eingang/**']
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: gitarre-ue5-clips-${{ github.ref }}
@@ -31,6 +32,7 @@ jobs:
       - name: Zurück in den Zweig
         env:
           ZWEIG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,7 +40,10 @@ jobs:
           if git diff --cached --quiet; then echo "Nichts zu übernehmen."; exit 0; fi
           git commit -m "UE5-Clips eingebaut (geprüft und komprimiert)"
           for i in 1 2 3; do
-            git push origin "HEAD:$ZWEIG" && exit 0
+            if git push origin "HEAD:$ZWEIG"; then
+              if [ "$ZWEIG" = main ]; then gh workflow run cf-deploy-mainsite.yml --ref main || echo "::warning::Deploy nicht gestartet"; fi
+              exit 0
+            fi
             git pull --rebase origin "$ZWEIG" || true
             sleep 3
           done
