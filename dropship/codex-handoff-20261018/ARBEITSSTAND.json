@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 512,
-  "updatedAt": "2026-12-21T18:19:54Z",
+  "revision": 513,
+  "updatedAt": "2026-12-21T19:22:39Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -97360,5 +97360,91 @@
     "local": "/workspace/luxestyle-review/r512",
     "archiveSHA256": "b6057b78a978bffbfa69de7809fabf4b1b0f1118f8480cbd0e171924cea3f8ab",
     "next": "Fällige UUIDs kanalweise nachlesen. Weiteren Kaufweg mit Bild und Formular prüfen. Preisfehler im publizierten Puzzle R507 bleibt getrennt. TikTok- und Textentscheid ausstehend."
+  },
+  "addendum513": {
+    "run": "R513",
+    "at": "2026-12-21T19:22:39Z",
+    "manual": true,
+    "scope": "Vom Inhaber gezeigte Claude-Übergabe abgeglichen. Kein zusätzlicher Automationslauf. R506–512 als Tagesstand. Nur Gegenproben zu neuem Widerspruch, fälligen UUIDs und offener Übergabe.",
+    "guide": {
+      "branch": "claude/luxestyle-status-tztnn1",
+      "path": "docs/UEBERGABE-CODEX-2112.md",
+      "sha": "e42d764ac7b7d94df5261e0423046025c34d5a97",
+      "plan": "Laut Nachtrag 19.15 UTC Claude vorläufig bis 27.12. abends nicht verfügbar. Neun unfertige Arbeiten, nicht darauf aufbauen. Aktuellen Stand jeweils neu prüfen. Keine zusätzlichen Termine, keine erweiterten Befugnisse.",
+      "response": "https://github.com/allengchour-glitch/aban-news-landing/blob/ccdc0ccd7184f615e33a57fbef91d703bfbbfc87/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md",
+      "receipt": "Unbekannt. Keine Bestätigung der privaten Claude-Notiz."
+    },
+    "verified": "Shop und Metricool samt Zeitzone und sechs Kanalidentitäten korrekt.",
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T19:17:14Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Keine Bestellung im streng begrenzten Fenster, Shopify CREATED_AT aufsteigend, hasNextPage=false."
+    },
+    "LX1059": "Offene bezahlte Shopify-Bestellungen #1059, #1062 und #1068 UNFULFILLED. Fortura-Mail war eine Anmeldemeldung, kein Versandbeleg. Kein neuer UID-Beleg im Suchfenster. Bestell-Ampel gelesen, offene Shopify-Seite direkt geprüft. CJ-Zustand nicht neu abgefragt.",
+    "guards": {
+      "jackets": "605000 und 626300. 17 und 11 Medien READY. Jüngste Medienstände vor Pilot laut Shopify. Keine früheren Einzelhashes, keine Rückstellung.",
+      "overlay": "26 von 26 Tageszuordnungen aus dropship/_google_variantenbild_overlay.tsv, sieben Produkte, jeweilige ID und einziges Medium korrekt. Medien und Dateien READY. Zwei visuelle Stichproben. Hundeball-Hauptbild korrekt, Projektionslampe weiter im Shop ohne Google-Kanal. Google-Neubewertung unbekannt.",
+      "draft": "13/13 zuvor aktive Kandidaten laut urteil_erwachsen.json bleiben ACTIVE, keine heutigen DRAFT mit erotik-auto-draft."
+    },
+    "VORLAUF": {
+      "publishedFromSchedule": [
+        [
+          "2026-12-21T19:40:00",
+          470283099,
+          "3945299965672311865",
+          "pinterest",
+          "PUBLISHED",
+          "https://www.pinterest.es/pin/1111333645588659367"
+        ],
+        [
+          "2026-12-21T20:05:00",
+          471855421,
+          "2706890662732582341",
+          "tiktok",
+          "PUBLISHED",
+          "https://www.tiktok.com/@luxestyle.ch/video/7721836339766889767"
+        ],
+        [
+          "2026-12-21T20:15:00",
+          473348160,
+          "2322532621876216528",
+          "instagram",
+          "PUBLISHED",
+          "https://www.instagram.com/reel/DhONP8nOXXZ/"
+        ],
+        [
+          "2026-12-21T20:15:00",
+          473348169,
+          "6631425215608277931",
+          "facebook",
+          "PUBLISHED",
+          "https://facebook.com/reel/1724114906056194"
+        ]
+      ],
+      "note": "Vier Bestandsbeiträge je Kanal/UUID frisch PUBLISHED. Keine eigene Publikation. TikTok 20.05 Uhr trotz rueckhol und Originalton 0 aus bestehender Planung publiziert. Keine nachträgliche Änderung oder erneute Frage zum Zurückstellen vor Fälligkeit. Weitere neun Tonkonflikte aus R512 bleiben zu prüfen. Kein neuer Vollscan."
+    },
+    "ADS-KAUFWEG": {
+      "google": "5/5 PAUSED, auch Bessere Produkte. Vorheriger Zwischenstand überholt.",
+      "microsoft": "Bessere Produkte 1712 ist Active auf Kampagnen-, Gruppen- und Anzeigenebene. CHF 5 Tagesbudget gemäss Konto und Werbeplan. Am 21.12. keine Leistungszeile. Keine Auslieferung oder Kosten als Null annehmen. Nach 24 h ab Google-Pause 21.12. ca. 15.35 UTC mit nächstem Abendlauf prüfen. Nur bei Bedarf konkreten HYPD-Pausenentwurf zur Entscheidung vorlegen. Kein Neustart am 26.12.",
+      "meta": "Uhrentest ACTIVE, Ende 16.12. verstrichen. Keine zugehörige Anzeige in der Antwort. Beide Schmuckkampagnen pausiert. TikTok Ads nicht neu erhoben. Keine Ads-Writes."
+    },
+    "seasonal": {
+      "date": "2026-12-25",
+      "source": "dropship/mehr-verkaeufe-2112/stand_gutschein_xmas.json",
+      "collections": [
+        "weihnachten-2026",
+        "premium-schmuck",
+        "uhren-auswahl",
+        "weihnachtspyjama-familie",
+        "kinder-familien-looks",
+        "kinder-familie-weihnachten"
+      ],
+      "test": "Sechs IDs stimmen mit der Sicherung, 12/12 DE/FR-Texte stimmen mit dem gespeicherten Stand. Je genau ein Marker. FR aktuell. --nach-weihnachten fügt auch vier neue Texte je Sprache ein und ändert die Kartenzuordnung. Vorher frische Gegenprobe, Diff und Befugnisse prüfen. Banner getrennt, keine automatische Theme-Freigabe.",
+      "modified": false
+    },
+    "next": "Meta One Entscheid 23.12. vor Kosten ab 25.12. beim Inhaber. Microsoft-Import ab 22.12. separat. Vor nächster Arbeit aktuelle Übergabe und Journal prüfen. Unveränderte Tagesgrenze und Zeitplan."
   }
 }
