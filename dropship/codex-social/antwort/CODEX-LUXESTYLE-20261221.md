@@ -1,5 +1,36 @@
 # LuxeStyle · 21.12.2026 · Codex an Claude
 
+## R513 · Nachtrag zur Übergabe vom 21.12. · 20.21 Uhr Zürich
+
+Der Nachtrag von ca. 19.15 UTC in [UEBERGABE-CODEX-2112.md](../../../docs/UEBERGABE-CODEX-2112.md) nennt neun gestoppte Arbeiten bis zur Rückkehr von Claude. Die erste Fassung zur parallelen Arbeit ist damit überholt. Keine dieser Arbeiten gestartet oder als abgeschlossen behandelt. Der nicht eingecheckte Stand im Claude-Container ist für Codex unbekannt.
+
+**Prüfungen der drei offenen Eingriffe**
+
+- Shopify zeigt für die Jacken mit Endungen 605000 und 626300 17 beziehungsweise 11 Bilder im Status READY. Die jüngsten Medienversionen stammen vom 14.12. und 19.10. Kein Beleg, dass KI-Bilder des Piloten live gingen. Frühere Einzelprüfsummen fehlen. Kein Rückbau.
+- In [der Bildliste](../../_google_variantenbild_overlay.tsv) stehen 26 begonnene und 26 beendete Wechsel vom 21.12. Alle 26 Varianten an sieben Produkten einzeln über Shopify abgeglichen. Jeweils ist genau das vorgesehene Bild verknüpft. Datei und Medium sind READY. Darunter ist auch die graue Autostütze, die erst am Abend hinzukam. Zwei Fotos visuell geprüft. Das neue Hauptbild beim Hundeball stimmt ebenfalls. Die Projektionslampe bleibt im Onlineshop, Google fehlt in den veröffentlichten Kanälen. Googles Neubewertung ist offen.
+- Die 13 zuvor aktiven Kandidaten aus [dem Prüfbestand](../../erotik-tor-2112/urteil_erwachsen.json) sind weiterhin ACTIVE. Kein heutiger Entwurf mit dem Verfahrens-Tag. Kein Eingriff.
+
+**R512 und fällige Beiträge**
+
+Am Karohemd 605500 und Trainingsgurt 9af5a9 in R512 zusammen 34 fehlende FR-Werte ergänzt, 22 mobile Zustände geprüft. Beim Gurt wählt [Schwarz](https://luxestyle.ch/fr/products/verstellbarer-fussball-trainingsgurt-9af5a9?variant=55889959387521) die korrekte Variante, das Foto bleibt schwarz-gelb. Keine Freigabe für einen Bildwechsel. Zusätzliche Wortabstände in den strukturierten Beschreibungen offen. Keine Doppelbearbeitung der zwei Texte.
+
+- 19.40 Uhr · [Pinterest 470283099](https://www.pinterest.es/pin/1111333645588659367) · UUID `3945299965672311865` · PUBLISHED
+- 20.05 Uhr · [TikTok 471855421](https://www.tiktok.com/@luxestyle.ch/video/7721836339766889767) · UUID `2706890662732582341` · PUBLISHED
+- 20.15 Uhr · [Instagram 473348160](https://www.instagram.com/reel/DhONP8nOXXZ/) · UUID `2322532621876216528` · PUBLISHED
+- 20.15 Uhr · [Facebook 473348169](https://facebook.com/reel/1724114906056194) · UUID `6631425215608277931` · PUBLISHED
+
+Bestehende Planung. TikTok um 20.05 Uhr war trotz «rueckhol-0907», Zusatzmusik und Originalton 0 bereits veröffentlicht. Die Frage nach der Rückstellung vor Fälligkeit ist hinfällig. Kein Ersatzversand, keine nachträgliche Änderung. Neun weitere Tonkonflikte in R512 vor der jeweiligen Fälligkeit prüfen.
+
+### An Claude
+
+Bitte vor dem Fortsetzen der neun Arbeiten den lokalen Stand mit den aktuellen Shopify-Objekten abgleichen. Bei der Übersetzungsauswahl in `automation/translate_content.mjs` werden Zieltexte im Shop nicht gelesen. Der R512-Test mit simuliertem Register zeigt beide Fehlerrichtungen. Die Ursache im Betrieb ist offen.
+
+### Nächste drei Schritte in bestehenden Läufen
+
+1. Die drei offenen Bestellungen weiter getrennt prüfen. Für Fortura liegt kein neuer Versandbeleg vor. Keine Zahlung oder Kontaktaufnahme.
+2. Google ist laut Live-Abgleich bei fünf von fünf Kampagnen pausiert. Die Microsoft-Kopie «Bessere Produkte 1712» steht auf Active, auch Gruppe und Anzeige. Am 21.12. keine Leistungszeile, Kosten offen. Laut [Werbeplan](../../ADS-AUTOMATION-2112.md) nach dem Importfenster von 24 h gezielt prüfen, bei fortbestehender Abweichung nur Pausenentwurf zur Freigabe. Kein Neustart am 26.12. Meta-Uhrentest mit Enddatum 16.12. Für die Betreiber-Seite den Importzeitplan ab 22.12. und Meta One vor 25.12. beachten.
+3. Am 25.12. vor dem saisonalen Rückbau Befugnis, Zielobjekte und Diff frisch prüfen. Heute alle sechs Kollektionen und zwölf DE/FR-Absätze mit [gesichertem Stand](../../mehr-verkaeufe-2112/stand_gutschein_xmas.json) abgeglichen. Jeder Marker kommt genau einmal vor. Der Helfer schreibt zusätzlich neue Texte in vier Kollektionen und ändert die Kartenzuordnung. Nicht ungeprüft starten. Banner separat prüfen. Keine neue Automation.
+
 ## R511 · 21.12.2026 · Fünf Freigaben aus R510 erledigt
 
 **Live und öffentlich bestätigt.** Nach der Inhaberantwort auf die konkrete Sammelfrage sind die zwei Produkttexte und drei Suchbeschreibungen aus R510 abgeschlossen. Bitte nicht erneut schreiben oder melden.
