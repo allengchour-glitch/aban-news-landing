@@ -248,7 +248,7 @@ youtube-learn:
 # 🤖 Autopilot-Intelligence (Phase 1) — macht das Gehirn HANDLUNGSFÄHIG. Reines Node, KEIN API/Quota.
 # Liest die gelernte Wissensbasis (von brain/youtube) + Katalog → erzeugt Produkt-Ideen, Caption-
 # Vorschläge und einen Tages-Digest. Pusht Reports auf EIGENEN Branch `brain/intel` (nie main).
-# Optional Telegram-Digest: CI/CD-Variablen TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID. Doku: automation/autopilot/AUTOPILOT.md
+# Berichte bleiben im Laufprotokoll.
 autopilot-intel:
   stage: brain
   allow_failure: true
@@ -286,7 +286,7 @@ autopilot-intel:
 
 # 🛒 Shop-Autopilot (Phase 2) — READ-ONLY Shopify-Intelligenz. Braucht SHOPIFY_CLIENT_ID/SECRET.
 # conversion_radar (Reviews/SEO/Bild-Lecks) + merchant_feed (Google-Shopping) + shop_seo_guides.
-# Pusht Reports/Feed auf EIGENEN Branch `brain/intel` (nie main). Optional Telegram (TELEGRAM_*).
+# Pusht Reports/Feed auf EIGENEN Branch `brain/intel` (nie main).
 shop-autopilot:
   stage: brain
   allow_failure: true
@@ -304,8 +304,8 @@ shop-autopilot:
     - node automation/autopilot/conversion_radar.mjs
     - node automation/autopilot/merchant_feed.mjs
     - node automation/autopilot/shop_seo_guides.mjs
-    - node automation/autopilot/shop_pulse.mjs   # 📈 Tages-Cockpit (Bestellungen/Umsatz) → Telegram
-    - node automation/autopilot/conversion_guard.mjs   # 🛡️ Funnel-Wächter: Alarm bei Kauf-Blockern → Telegram
+    - node automation/autopilot/shop_pulse.mjs   # 📈 Tages-Cockpit (Bestellungen/Umsatz)
+    - node automation/autopilot/conversion_guard.mjs   # 🛡️ Funnel-Wächter: Alarm bei Kauf-Blockern
     - |
       git config user.email "brain@aban"; git config user.name "aban-brain"
       git fetch origin brain/intel:brain/intel 2>/dev/null || true

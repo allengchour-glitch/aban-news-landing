@@ -8,11 +8,11 @@
  *   • Empfänger = Shopify-Lieferadresse
  * Vor dem Auftrag optional Quote (POST /quotes) → echte Lieferzeit/Kosten in den Log.
  * KONTROLL-GATE (wie Printful): Gemini prüft jede Druckdatei → PASS bestätigt (callback Confirmed), FAIL = Entwurf (Draft) +
- *   Tag prodigi-review + Telegram. (Prodigi: status "Draft" wird nicht produziert, bis manuell freigegeben.)
+ *   Tag prodigi-review. (Prodigi: status "Draft" wird nicht produziert, bis manuell freigegeben.)
  * Idempotent: erledigte Bestellungen → Tag prodigi-synced + Metafeld prodigi.order_id.
  * No-op ohne PRODIGI_API_KEY oder Shopify-Creds. ENV:
  *   PRODIGI_API_KEY (zwingend), [PRODIGI_SANDBOX=1], [PRODIGI_AUTO_CONFIRM=1|0 (Default 1)], [PRODIGI_SHIPPING=Budget|Standard|Express],
- *   SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN), [GEMINI_API_KEY], [TELEGRAM_*], [MAX=20], [DRY_RUN=1]
+ *   SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN), [GEMINI_API_KEY], [MAX=20], [DRY_RUN=1]
  */
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 const SHOPraw=process.env.SHOPIFY_SHOP||'';
@@ -24,8 +24,6 @@ const PBASE=process.env.PRODIGI_SANDBOX==='1' ? 'https://api.sandbox.prodigi.com
 const AUTO_CONFIRM=(process.env.PRODIGI_AUTO_CONFIRM||'1')!=='0';
 const SHIPPING=(process.env.PRODIGI_SHIPPING||'Standard').trim();
 const GEMINI=(process.env.GEMINI_API_KEY||'').trim();
-const TG_TOKEN=(process.env.TELEGRAM_BOT_TOKEN||'').trim();
-const TG_CHAT=(process.env.TELEGRAM_CHAT_ID||'').trim();
 const MAX=Math.max(1,parseInt(process.env.MAX||'20',10)||20);
 const DRY=process.env.DRY_RUN==='1';
 const API='2025-01';
@@ -42,7 +40,6 @@ async function clientCredentials(){ const r=await fetch(`https://${SHOP}/admin/o
 async function resolveToken(){ if(ADMIN_TOKEN){ const s=await works(ADMIN_TOKEN); if(s) return ADMIN_TOKEN; } if(CID&&CSEC){ const t=await clientCredentials(); if(t&&await works(t)) return t; } console.error('❌ Keine funktionierende Shopify-Auth.'); process.exit(0); }
 
 async function prodigi(path,method,body){ const r=await fetch(PBASE+path,{method:method||'GET',headers:{'X-API-Key':KEY,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}); const j=await r.json().catch(()=>({})); return {ok:r.ok,status:r.status,j}; }
-async function tg(text){ if(!TG_TOKEN||!TG_CHAT) return; try{ await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG_CHAT,text,parse_mode:'HTML',disable_web_page_preview:true})}); }catch{} }
 
 async function fetchB64(url){ const r=await fetch(url); if(!r.ok) throw new Error('img '+r.status); const ab=await r.arrayBuffer(); const ct=r.headers.get('content-type')||'image/png'; return {b64:Buffer.from(ab).toString('base64'),mime:ct.split(';')[0]}; }
 async function controlDesign(url){ if(!GEMINI) return {pass:true,reason:'(keine Gemini-Prüfung konfiguriert)'};
@@ -109,11 +106,9 @@ async function tagOrder(tok,id,tags,pId){ if(DRY) return;
     const pId=res.j.order.id;
     await tagOrder(tok,o.id,['prodigi-synced',confirm?'prodigi-confirmed':'prodigi-review'],pId);
     if(confirm){ created++; } else { drafts++; }
-    if(needReview){ await tg(`🟡 LuxeStyle Prodigi: Bestellung <b>${o.name}</b> → Auftrag ${pId||'?'} (Kontrolle prüfen):\n${reviewMsg.join('\n')}`); }
     console.log(`${o.name} → Prodigi ${pId||'?'} ${confirm?'OK':'REVIEW'}`);
   }
-  if(fails.length){ await tg(`🔴 LuxeStyle Prodigi-Sync Fehler:\n${fails.join('\n')}`); fails.forEach(f=>console.error('✗',f)); }
+  fails.forEach(f=>console.error('✗',f));
   const summary=`Prodigi-Sync fertig: ${created} bestätigt, ${drafts} Entwurf/Review, ${skipped} Item übersprungen.`;
   console.log(summary);
-  if((created||drafts) && !DRY) await tg(`✅ LuxeStyle Prodigi: ${summary}`);
 })().catch(e=>{ console.error('Fataler Fehler:',e); process.exit(0); });

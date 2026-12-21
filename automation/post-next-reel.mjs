@@ -4,8 +4,7 @@
  * veröffentlicht es über die GLEICHE Mechanik wie das abannews-Eigentool social/post.py:
  *   - PUBLISH_WEBHOOK_URL  → generischer Fan-out an n8n (gratis, self-hosted) → TikTok + Instagram.
  *     (n8n-Workflow liegt im Repo: social/n8n-publish-workflow.json · Doku: social/N8N-WEBHOOK.md)
- *   - TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID → direkte Benachrichtigung (Zero-Relay, ohne SaaS).
- * Markiert die Zeile als posted, sobald MINDESTENS ein Kanal geklappt hat.
+ * Markiert die Zeile als posted, sobald der Webhook erfolgreich war.
  * Wird von .github/workflows/reel-autopost.yml alle 4h aufgerufen.
  * No-op (Exit 0), wenn kein Kanal konfiguriert ist oder keine Zeile 'ready' ist — nie ein harter Fehler.
  *
@@ -13,18 +12,12 @@
  * ENV:
  *   PUBLISH_WEBHOOK_URL   (n8n/generischer Webhook → IG/TikTok; abannews-kompatibel)
  *   MAKE_REEL_WEBHOOK     (Legacy-Alias, optional — falls jemand noch Make nutzt)
- *   TELEGRAM_BOT_TOKEN    + TELEGRAM_CHAT_ID  (direkte Telegram-Meldung)
  *   DRY_RUN=1             (optional: nur loggen, nichts senden/schreiben)
  */
 import fs from 'node:fs';
 
 const CSV = new URL('./reels_seed.csv', import.meta.url).pathname;
 const WEBHOOK = process.env.PUBLISH_WEBHOOK_URL || process.env.MAKE_REEL_WEBHOOK || '';
-// Telegram-Ping pro Reel ist STANDARD AUS (User-Wunsch: nur 1×/Tag Telegram = Tages-Digest
-// reel-analytics.mjs). Opt-in über REEL_TELEGRAM_PING=1, falls man doch je Post eine Meldung will.
-const TG_PING = process.env.REEL_TELEGRAM_PING === '1';
-const TG_TOKEN = TG_PING ? (process.env.TELEGRAM_BOT_TOKEN || '') : '';
-const TG_CHAT = TG_PING ? (process.env.TELEGRAM_CHAT_ID || '') : '';
 const DRY = process.env.DRY_RUN === '1';
 const COLS = ['id','scheduled_date','video_url','caption','hashtags','platforms','status','posted_at','post_url'];
 
@@ -62,9 +55,9 @@ const payload = {
 };
 console.log('Nächstes Reel:', payload.id, '→', payload.platforms, '|', videoUrl);
 
-const active = [WEBHOOK && 'webhook', (TG_TOKEN && TG_CHAT) && 'telegram'].filter(Boolean);
+const active = [WEBHOOK && 'webhook'].filter(Boolean);
 if(active.length===0){
-  console.log('Kein Kanal konfiguriert (PUBLISH_WEBHOOK_URL oder TELEGRAM_*) → No-op (nichts gepostet).');
+  console.log('Kein Kanal konfiguriert (PUBLISH_WEBHOOK_URL) → No-op (nichts gepostet).');
   process.exit(0);
 }
 if(DRY){ console.log('DRY_RUN: würde senden an:', active.join(', ')); process.exit(0); }
@@ -78,18 +71,6 @@ if(WEBHOOK){
     else console.error('webhook: HTTP', res.status);
   }catch(e){ console.error('webhook: Fehler', e.message); }
 }
-// 2) Direkte Telegram-Meldung (Zero-Relay)
-if(TG_TOKEN && TG_CHAT){
-  try{
-    const body = new URLSearchParams({ chat_id: TG_CHAT,
-      text: `🎬 Neues Reel live → ${payload.platforms}\n${payload.text}\n${videoUrl}`,
-      disable_web_page_preview: 'false' });
-    const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method:'POST', body });
-    if(res.ok){ ok = true; console.log('telegram: gesendet'); }
-    else console.error('telegram: HTTP', res.status);
-  }catch(e){ console.error('telegram: Fehler', e.message); }
-}
-
 if(!ok){ console.error('Kein Kanal erfolgreich — Zeile bleibt ready (nächster Lauf versucht erneut).'); process.exit(1); }
 
 next[idx.status] = 'posted';

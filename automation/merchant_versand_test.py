@@ -144,6 +144,7 @@ def laufe(api, modus, env=None):
         summary = open(os.path.join(d, "summary.md")).read() if os.path.exists(os.path.join(d, "summary.md")) else ""
         artefakt = open(os.path.join(d, "versand_vorher.json")).read() if os.path.exists(os.path.join(d, "versand_vorher.json")) else ""
         AUSGABE[:] = [puffer.getvalue(), summary, artefakt]
+        pruef("Keine Telegram-Anfrage im Modus " + modus, not api.telegram)
         return code
     finally:
         os.chdir(cwd); os.environ.clear(); os.environ.update(alt)
@@ -180,29 +181,29 @@ pruef("Lieferzeit LI: 1-3 Bearbeitung, 10-29 Transit", len(s) == 3 and s[2]["del
 pruef("etag mitgeschickt", a.inserts and a.inserts[0].get("etag") == "e1")
 pruef("Lager unverändert mitgeschickt", a.inserts and a.inserts[0].get("warehouses") == LAGER)
 pruef("name nicht im insert-Body", a.inserts and "name" not in a.inserts[0])
-pruef("waechter meldet Eingriff per Telegram", len(a.telegram) == 1 and "angelegt" in a.telegram[0] and a.telegram[0].startswith("✅"))
+pruef("waechter protokolliert Eingriff", not a.telegram and "angelegt" in AUSGABE[1])
 pruef("Artefakt nur mit Diensten", json.loads(AUSGABE[2]) == {"services": [CH1, CH2]})
 pruef("Kontonummer nirgends (Erfolg)", ohne_konto(a))
 # 3. waechter, Dienst vorhanden: nichts tun, keine Meldung
 a = FalscheApi([CH1, CH2]); laufe(a, "waechter"); a.stand, a.neu = a.neu or a.stand, None
 n_vorher = len(a.inserts); c = laufe(a, "waechter")
 pruef("vorhanden: Exit 0", c == 0); pruef("vorhanden: kein zweites insert", len(a.inserts) == n_vorher)
-pruef("vorhanden: keine zweite Meldung", len(a.telegram) == 1)
+pruef("vorhanden: keine zweite Meldung", not a.telegram)
 # 4. Verzögerung beim Rücklesen (Lehre 11.11./15.11.): 3 Lesungen alt, dann neu; mit Pausen
 a = FalscheApi([CH1, CH2], verzug=3); c = laufe(a, "waechter")
 pruef("Verzug: Exit 0 nach Wiederholen", c == 0); pruef("Verzug: mehrfach gelesen", a.gets >= 5)
 pruef("Verzug: Pausen je 15 s", SCHLAEFE == [15.0, 15.0, 15.0])
 # 5. Verzug länger als alle Versuche: Antwort von Google bestätigt, darum Exit 0 mit Hinweis
 a = FalscheApi([CH1, CH2], verzug=99); c = laufe(a, "waechter")
-pruef("dauernder Verzug: Exit 0", c == 0); pruef("dauernder Verzug: Hinweis", a.telegram and "noch nicht sichtbar" in a.telegram[0])
+pruef("dauernder Verzug: Exit 0", c == 0); pruef("dauernder Verzug: Hinweis", not a.telegram and "noch nicht sichtbar" in AUSGABE[1])
 pruef("dauernder Verzug: alle Versuche", a.gets == 1 + mv.RUECKLESEN_VERSUCHE and len(SCHLAEFE) == mv.RUECKLESEN_VERSUCHE - 1)
 pruef("dauernder Verzug: nur ein insert", len(a.inserts) == 1)
 # 5b. dauernder Verzug ohne lesbare insert-Antwort: Exit 7
 a = FalscheApi([CH1, CH2], verzug=99); a.antwort_ohne_json = True; c = laufe(a, "waechter")
-pruef("Verzug ohne Antwort: Exit 7", c == 7); pruef("Verzug ohne Antwort: Warnung", a.telegram and a.telegram[0].startswith("⚠️"))
+pruef("Verzug ohne Antwort: Exit 7", c == 7); pruef("Verzug ohne Antwort: Warnung", not a.telegram and bool(AUSGABE[1]))
 # 6. insert abgelehnt: Exit 6, Warnung ohne Kontonummer, kein zweiter Versuch
 a = FalscheApi([CH1, CH2], insert_code=409); c = laufe(a, "waechter")
-pruef("insert abgelehnt: Exit 6", c == 6); pruef("insert abgelehnt: Warnung", a.telegram and "ABBRUCH" in a.telegram[0])
+pruef("insert abgelehnt: Exit 6", c == 6); pruef("insert abgelehnt: Warnung", not a.telegram and "ABBRUCH" in AUSGABE[1])
 pruef("insert abgelehnt: ein Versuch", len(a.inserts) == 1)
 pruef("insert abgelehnt: Kontonummer geschwärzt", ohne_konto(a))
 # 7. kein Schweizer Dienst: nichts anlegen
@@ -271,11 +272,11 @@ pruef("ohne etag: Exit 4", c == 4); pruef("ohne etag: kein insert", a.inserts ==
 a = FalscheApi([CH1, eigen], etag=None); pruef("zurueck ohne etag: Exit 4", laufe(a, "zurueck") == 4 and a.inserts == [])
 # 20. Netzfehler (Meldung mit Kontonummer): Exit 9, Warnung ohne Kontonummer
 a = FalscheApi([CH1, CH2]); a.wirf_beim_lesen = True; c = laufe(a, "waechter")
-pruef("Netzfehler: Exit 9", c == 9); pruef("Netzfehler: Warnung", a.telegram and "ConnectionError" in a.telegram[0])
+pruef("Netzfehler: Exit 9", c == 9); pruef("Netzfehler: Warnung", not a.telegram and "ConnectionError" in AUSGABE[1])
 pruef("Netzfehler: ohne Kontonummer", ohne_konto(a))
 a = FalscheApi([CH1, CH2]); a.wirf_nach_insert = True; c = laufe(a, "waechter")
-pruef("Netzfehler nach insert: Exit 7 und Warnung", c == 7 and len(a.inserts) == 1 and a.telegram and a.telegram[0].startswith("⚠️"))
-pruef("Netzfehler nach insert: nennt das Senden", a.telegram and "gesendet" in a.telegram[0] and "nicht sofort wiederholen" in a.telegram[0])
+pruef("Netzfehler nach insert: Exit 7 und Warnung", c == 7 and len(a.inserts) == 1 and not a.telegram and bool(AUSGABE[1]))
+pruef("Netzfehler nach insert: nennt das Senden", not a.telegram and "gesendet" in AUSGABE[1] and "nicht sofort wiederholen" in AUSGABE[1])
 pruef("Netzfehler nach insert: alle Versuche", len(SCHLAEFE) == mv.RUECKLESEN_VERSUCHE - 1)
 pruef("Netzfehler nach insert: ohne Kontonummer", ohne_konto(a))
 # 21. schwaerzen
@@ -311,11 +312,6 @@ try:
     mv.einfuegen({}, "x", {"services": [], "etag": "e"}); pruef("einfuegen wirft", False)
 except mv.Abbruch as e:
     pruef("einfuegen: Fehlertext geschwärzt", KONTO not in str(e))
-t = Nur(R(200, "")); mv.HTTP = t
-os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"] = "t", "c"
-mv.telegram(f"Text accounts/{KONTO}")
-pruef("telegram: schwärzt selbst", KONTO not in t.gesendet["text"])
-del os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
 d = tempfile.mkdtemp(); os.environ["GITHUB_STEP_SUMMARY"] = os.path.join(d, "s.md")
 mv.zusammenfassung(f"Text accounts/{KONTO}")
 pruef("zusammenfassung: schwärzt selbst", KONTO not in open(os.path.join(d, "s.md")).read())
@@ -338,14 +334,14 @@ pruef("zweiter Lauf im Verzug: genau ein LI-Dienst gespeichert", sum(1 for d in 
 # 27. Lesefehler beim Zurücklesen: wiederholen, dann Erfolg
 a = FalscheApi([CH1, CH2]); a.lesefehler_nach_insert = 2; c = laufe(a, "waechter")
 pruef("Lesefehler beim Zurücklesen: Exit 0", c == 0); pruef("Lesefehler beim Zurücklesen: zweimal gewartet", SCHLAEFE == [15.0, 15.0])
-pruef("Lesefehler beim Zurücklesen: Meldung ✅", a.telegram and a.telegram[0].startswith("✅"))
+pruef("Lesefehler beim Zurücklesen: Meldung ✅", not a.telegram and bool(AUSGABE[1]))
 # 28. GET liefert eine JSON-Liste: Exit 4, kein insert
 a = FalscheApi([CH1, CH2]); a.get_liste = True; c = laufe(a, "waechter")
 pruef("GET JSON-Liste: Exit 4", c == 4 and a.inserts == [])
 # 29. Google speichert inaktiv, Antwort aktiv (mit JSON): sofort Exit 7, nicht ✅
 a = FalscheApi([CH1, CH2]); a.speicher_inaktiv = True; c = laufe(a, "waechter")
 pruef("inaktiv gespeichert, Antwort aktiv: Exit 7", c == 7); pruef("inaktiv gespeichert, Antwort aktiv: nicht gewartet", SCHLAEFE == [])
-pruef("inaktiv gespeichert, Antwort aktiv: Warnung", a.telegram and a.telegram[0].startswith("⚠️"))
+pruef("inaktiv gespeichert, Antwort aktiv: Warnung", not a.telegram and bool(AUSGABE[1]))
 # 30. Vorlage: nur aktive Schweizer Dienste mit Zustellung
 CH_LOKAL = dict(CH1, serviceName="lokal", shipmentType="LOCAL_DELIVERY", deliveryTime={"minTransitDays": 0, "maxTransitDays": 1})
 CH_INAKTIV = dict(CH1, serviceName="alt", active=False, deliveryTime={"minTransitDays": 30, "maxTransitDays": 40})
@@ -384,7 +380,7 @@ def wirft_key(*a_): raise KeyError("x")
 mv.nach_dem_senden = wirft_key
 a = FalscheApi([CH1, CH2]); c = laufe(a, "waechter"); mv.nach_dem_senden = alt_nds
 pruef("Fehler nach Senden: Exit 9", c == 9)
-pruef("Fehler nach Senden: Meldung nennt Senden", a.telegram and "nach dem Senden" in a.telegram[0] and "KeyError" in a.telegram[0])
+pruef("Fehler nach Senden: Meldung nennt Senden", not a.telegram and "nach dem Senden" in AUSGABE[1] and "KeyError" in AUSGABE[1])
 def wirft_abbruch(*a_): raise mv.Abbruch(4, f"lesen kaputt accounts/{KONTO}")
 mv.nach_dem_senden = wirft_abbruch
 a = FalscheApi([CH1, CH2]); c = laufe(a, "schreiben"); mv.nach_dem_senden = alt_nds
@@ -602,8 +598,8 @@ class PostZeitlimit(FalscheApi):
 a = PostZeitlimit([CH1, CH2, alt_eigen]); c = laufe(a, "schreiben")
 pruef("POST-Zeitlimit beim Angleichen: Exit 9 möglicherweise gesendet", c == 9 and "möglicherweise gesendet" in AUSGABE[0] and ohne_konto(a))
 a = PostZeitlimit([CH1, CH2]); c = laufe(a, "waechter")
-pruef("POST-Zeitlimit beim Anlegen: Exit 9, Telegram ohne Konto", c == 9 and "möglicherweise gesendet" in AUSGABE[0]
-      and len(a.telegram) == 1 and ohne_konto(a))
+pruef("POST-Zeitlimit beim Anlegen: Exit 9, kein Telegram, kein Konto im Log", c == 9 and "möglicherweise gesendet" in AUSGABE[0]
+      and not a.telegram and ohne_konto(a))
 # 62. insert-Antwort mit Eintrag, der kein Objekt ist: Exit 9 «nach dem Senden», kein Absturz in der Anzeige
 class AntwortKaputt(FalscheApi):
     def post(self, url, json=None, **kw):
@@ -734,7 +730,7 @@ for titel, bau, modus in FAELLE:
     pruef(f"nach dem Senden: {titel}: Exit 7", c == 7)
     pruef(f"nach dem Senden: {titel}: Text nennt das Senden", "Senden" in e or "gesendet" in e)
     if modus == "waechter":
-        pruef(f"nach dem Senden: {titel}: Telegram nennt das Senden", len(a.telegram) == 1 and ("Senden" in a.telegram[0] or "gesendet" in a.telegram[0]))
+        pruef(f"nach dem Senden: {titel}: Protokoll nennt das Senden", not a.telegram and ("Senden" in AUSGABE[1] or "gesendet" in AUSGABE[1]))
 # 71. Anlegen: gespeichert mit Schweizer Zeit oder ohne unseren Dienst: sofort Exit 7 (nicht warten)
 a = SpeichertSchweizerZeit([CH1, CH2]); c = laufe(a, "waechter")
 pruef("Anlegen, Schweizer Zeit gespeichert: ohne Warten", c == 7 and SCHLAEFE == [] and "Lieferzeit" in ergebnis())

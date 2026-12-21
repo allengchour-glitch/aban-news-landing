@@ -41,6 +41,7 @@ def pruefe(name, bed, info=""):
 
 TOKEN = "123456789:AAEhBOweik6ad9r_QXMENQjcrOTz-abcdefg"       # erfundener Token in der richtigen Form
 CODE = "A1B2C3"
+START = "/start " + CODE
 
 
 class Telegram:
@@ -200,12 +201,12 @@ for n_, m_ in NEIN.items():
 
 # ───────────────────────── 3) Der gute Weg ─────────────────────────
 tg = Telegram(updates=[
-    nachricht(10, -100123, CODE, typ="group"),                      # Gruppe mit dem Code: zählt nicht
+    nachricht(10, -100123, START, typ="group"),                      # Gruppe mit dem Code: zählt nicht
     nachricht(11, 777, "hallo"),                                    # privat, falscher Text
-    nachricht(12, 888, CODE, bot=True, vorname="Spam"),             # ein Bot schickt den Code: zählt nicht
-    nachricht(13, 999, CODE + "X"),                                 # Code plus etwas: zählt nicht
-    nachricht(14, 4242, " a1b2c3 \n"),                              # du: Leerzeichen und Kleinschrift sind egal
-    nachricht(15, 555, CODE, vorname="Fremder"),                    # ein zweiter echter Mensch NACH dir: du warst zuerst
+    nachricht(12, 888, START, bot=True, vorname="Spam"),             # ein Bot schickt den Code: zählt nicht
+    nachricht(13, 999, START + "X"),                                 # Code plus etwas: zählt nicht
+    nachricht(14, 4242, " /start A1B2C3 \n"),                              # du: Leerzeichen und Kleinschrift sind egal
+    nachricht(15, 555, START, vorname="Fremder"),                    # ein zweiter echter Mensch NACH dir: du warst zuerst
     nachricht(16, 4242, "/stop"),                                   # ein /stop von dir, während der Einrichtung
 ])
 env = {}
@@ -213,25 +214,26 @@ rc, aus, gesp, fragen = lauf(tg, env=env)
 pruefe("Gut: Rückgabewert 0", rc == 0, aus)
 pruefe("Gut: es wählt den Chat von «Anna» (4242), nicht Gruppe, Bot, Fremde", ("TELEGRAM_CHAT_ID", "4242") in gesp and all(w != "555" for n, w in gesp))
 pruefe("Gut: Token zuerst, dann die Chat-Nummer; beide im Fenster gesetzt", gesp == [("TELEGRAM_BOT_TOKEN", TOKEN), ("TELEGRAM_CHAT_ID", "4242")] and env == {"TELEGRAM_BOT_TOKEN": TOKEN, "TELEGRAM_CHAT_ID": "4242"})
-pruefe("Gut: zwei Nachrichten an 4242: erst die Bestätigungszahl, dann die Testnachricht mit /uebersicht und /stop", len(tg.gesendet) == 2 and all(c == "4242" for c, _ in tg.gesendet) and tg.gesendet[0][1].startswith("Bestätigung: ")
-       and "/uebersicht" in tg.gesendet[1][1] and "/stop" in tg.gesendet[1][1], tg.gesendet)
+pruefe("Gut: nur die angeforderte Bestätigungszahl, keine weitere Nachricht", len(tg.gesendet) == 1
+       and tg.gesendet[0][0] == "4242" and tg.gesendet[0][1].startswith("Bestätigung: "), tg.gesendet)
+pruefe("Gut: einmaliger Start-Link im lokalen Fenster", "https://t.me/MeinTestBot?start=" + CODE in aus)
 pruefe("Gut: die Zahl wird im Fenster abgefragt (eine Frage) und der Code und der Bot-Name stehen auf dem Bildschirm", len(fragen) == 1 and "Bestätigungszahl" in fragen[0] and CODE in aus and "@MeinTestBot" in aus)
 pruefe("Gut: der TOKEN steht in keiner Zeile der Ausgabe", TOKEN not in aus and TOKEN.split(":")[1] not in aus and "AAEhBOweik" not in aus, aus)
 pruefe("Gut: Abschluss nennt das Neuöffnen des Cockpits, der Anfang das Schliessen", "cockpit.bat neu öffnen" in aus and "zuerst schliessen" in aus)
-pruefe("Gut: Reihenfolge der Telegram-Aufrufe getMe → getUpdates → sendMessage (Zahl) → sendMessage (Test)", tg.anfragen[0] == "getMe" and "getUpdates" in tg.anfragen and tg.anfragen[-2:] == ["sendMessage", "sendMessage"])
+pruefe("Gut: nur eine Antwort nach Start", tg.anfragen[0] == "getMe" and "getUpdates" in tg.anfragen and tg.anfragen.count("sendMessage") == 1)
 pruefe("Gut: es wird NIE ein offset gesendet und nichts bestätigt: das /stop und alle anderen Nachrichten liegen noch für das Cockpit bereit",
        all("offset" not in p_ for p_ in tg.update_parameter) and len(tg.updates) == 7 and any(u["message"]["text"] == "/stop" for u in tg.updates), (tg.update_parameter[:2], len(tg.updates)))
 tg.stopp()
 
 # ───────────────────────── 4) Die Anmeldung gehört der Person am PC ─────────────────────────
-tg = Telegram(updates=[nachricht(1, 555, CODE, vorname="Fremder"), nachricht(2, 4242, CODE)])
-rc, aus, gesp, fragen = lauf(tg, eingabe=lambda frage: "0000")   # der Besitzer sieht die Zahl nicht: sie ging an den Fremden
+tg = Telegram(updates=[nachricht(1, 555, START, vorname="Fremder"), nachricht(2, 4242, START)])
+rc, aus, gesp, fragen = lauf(tg, eingabe=lambda frage: "")   # der Besitzer sieht die Zahl nicht: sie ging an den Fremden
 pruefe("Fremder zuerst: die Zahl geht NUR an den Fremden (555), der Besitzer tippt etwas anderes → 1, nichts gespeichert, keine Testnachricht",
        rc == 1 and gesp == [] and [c for c, _ in tg.gesendet] == ["555"] and "Abgebrochen" in aus, (rc, tg.gesendet, aus))
 pruefe("Fremder zuerst: der Token steht nicht in der Ausgabe", TOKEN not in aus)
 tg.stopp()
 for falsch in ("", "abc", "12345", " ", "0000"):
-    tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+    tg = Telegram(updates=[nachricht(1, 4242, START)])
     zahl_echt = {}
 
     def tippe_falsch(frage, falsch=falsch, tg=tg):
@@ -240,20 +242,20 @@ for falsch in ("", "abc", "12345", " ", "0000"):
     rc, aus, gesp, _ = lauf(tg, eingabe=tippe_falsch)
     pruefe(f"Falsche Zahl {falsch!r}: 1, nichts gespeichert, nur die Bestätigungsnachricht gesendet", rc == 1 and gesp == [] and len(tg.gesendet) == 1 and "nicht die Zahl" in aus, (rc, aus))
     tg.stopp()
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+tg = Telegram(updates=[nachricht(1, 4242, START)])
 rc, aus, gesp, _ = lauf(tg, eingabe=lambda frage: " " + zahl_aus_telegram(tg, "4242") + " \n")
 pruefe("Richtige Zahl mit Leerzeichen und Zeilenende geht", rc == 0 and len(gesp) == 2)
 tg.stopp()
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+tg = Telegram(updates=[nachricht(1, 4242, START)])
 tg.sende_fehler = True
 rc, aus, gesp, fragen = lauf(tg)
 pruefe("Die Bestätigungszahl lässt sich nicht senden (403): 1, nichts gespeichert, keine Frage am PC", rc == 1 and gesp == [] and fragen == [] and "Bestätigungszahl ging nicht raus" in aus, aus)
 tg.stopp()
 
 # ───────────────────────── 5) Nachrichten, die NICHT zählen, führen zu «nichts gefunden» ─────────────────────────
-for n_, m_ in (("weitergeleitet", nachricht(1, 4242, CODE, forward_origin={"type": "user"})), ("über einen Bot", nachricht(1, 4242, CODE, via_bot={"id": 7})), ("Gruppe", nachricht(1, -100123, CODE, typ="group")),
-               ("von einem Bot", nachricht(1, 4242, CODE, bot=True)), ("bearbeitet", {"update_id": 1, "edited_message": nachricht(1, 4242, CODE)["message"]}),
-               ("Kanalbeitrag", {"update_id": 1, "channel_post": nachricht(1, -100123, CODE, typ="channel")["message"]})):
+for n_, m_ in (("Code ohne Start", nachricht(1, 4242, CODE)), ("weitergeleitet", nachricht(1, 4242, START, forward_origin={"type": "user"})), ("über einen Bot", nachricht(1, 4242, START, via_bot={"id": 7})), ("Gruppe", nachricht(1, -100123, START, typ="group")),
+               ("von einem Bot", nachricht(1, 4242, START, bot=True)), ("bearbeitet", {"update_id": 1, "edited_message": nachricht(1, 4242, START)["message"]}),
+               ("Kanalbeitrag", {"update_id": 1, "channel_post": nachricht(1, -100123, START, typ="channel")["message"]})):
     tg = Telegram(updates=[m_])
     rc, aus, gesp, fragen = lauf(tg, warte_s=20)
     pruefe(f"Nur «{n_}»: Rückgabewert 2, nichts gespeichert, keine Zahl gesendet", rc == 2 and gesp == [] and tg.gesendet == [] and fragen == [], (rc, aus))
@@ -271,7 +273,7 @@ rc, aus, gesp, _ = lauf(tg, warte_s=30)
 pruefe("Kein Code kommt an: Rückgabewert 2, nichts gespeichert, keine Testnachricht, Hinweis auf privaten Chat", rc == 2 and gesp == [] and tg.gesendet == [] and "privaten Chat" in aus, aus)
 tg.stopp()
 
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+tg = Telegram(updates=[nachricht(1, 4242, START)])
 tg.fehler_409 = "Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"
 rc, aus, gesp, _ = lauf(tg)
 pruefe("Zweiter Leser (409): 1, nichts gespeichert, Hinweis auf das laufende Cockpit", rc == 1 and gesp == [] and "Cockpit" in aus and "woanders" in aus, aus)
@@ -280,12 +282,12 @@ rc, aus, gesp, _ = lauf(tg)
 pruefe("Webhook (409): eigener Text über den Webhook, NICHT «Cockpit schliessen»", rc == 1 and gesp == [] and "Webhook" in aus and "Cockpit-Fenster schliessen" not in aus, aus)
 tg.stopp()
 
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+tg = Telegram(updates=[nachricht(1, 4242, START)])
 tg.netz_weg = 3
 rc, aus, gesp, _ = lauf(tg)
 pruefe("Netz wackelt (3× HTTP 500): er versucht es weiter und findet den Chat", rc == 0 and ("TELEGRAM_CHAT_ID", "4242") in gesp, aus)
 tg.stopp()
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+tg = Telegram(updates=[nachricht(1, 4242, START)])
 tg.netz_weg = 10_000
 rc, aus, gesp, _ = lauf(tg)
 pruefe("Netz nach getMe ganz weg (HTTP 500 ohne Ende): nach sechs Fehlern in Folge 1 und «nicht erreichbar» (nicht still 2 «Es kam nichts an»)", rc == 1 and gesp == [] and "nicht erreichbar" in aus and "Es kam nichts an" not in aus, aus)
@@ -293,21 +295,21 @@ pruefe("Netz weg: genau sechs getUpdates-Versuche, dann Schluss", len(tg.update_
 tg.stopp()
 
 # Speichern: erst der Token, dann die Chat-Nummer; ehrliche Texte
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+tg = Telegram(updates=[nachricht(1, 4242, START)])
 rc, aus, gesp, _ = lauf(tg, speichern=lambda n, w: (False, "setx gibt es nur unter Windows") if n == "TELEGRAM_CHAT_ID" else (True, "gespeichert"), env={})
 pruefe("Chat-Nummer lässt sich nicht speichern: 1, der Token IST gespeichert (das sagt der Text), Handbefehl mit der Chat-Nummer, KEIN «verbunden» an Telegram",
        rc == 1 and "Der Token ist gespeichert, die Chat-Nummer NICHT" in aus and 'setx TELEGRAM_CHAT_ID "4242"' in aus and len(tg.gesendet) == 1 and TOKEN not in aus, (rc, aus, tg.gesendet))
 tg.stopp()
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
+tg = Telegram(updates=[nachricht(1, 4242, START)])
 env = {}
 rc, aus, gesp, _ = lauf(tg, speichern=lambda n, w: (False, "kaputt"), env=env)
 pruefe("Token lässt sich nicht speichern: 1, die Chat-Nummer wird GAR NICHT erst versucht, Umgebung leer, kein «verbunden»", rc == 1 and gesp == [("TELEGRAM_BOT_TOKEN", TOKEN)] and env == {} and len(tg.gesendet) == 1, (rc, gesp, env))
 pruefe("Token lässt sich nicht speichern: der Handbefehl nennt nur den Platzhalter <token>, nie den Token", "<token>" in aus and TOKEN not in aus, aus)
 tg.stopp()
-tg = Telegram(updates=[nachricht(1, 4242, CODE)])
-tg.sende_fehler_ab = 2                    # die Zahl geht (1. Nachricht), die Testnachricht (2.) nicht
+tg = Telegram(updates=[nachricht(1, 4242, START)])
+tg.sende_fehler_ab = 2
 rc, aus, gesp, _ = lauf(tg)
-pruefe("Testnachricht scheitert (403): 1, aber alles ist gespeichert, und der Text sagt NICHT «von Hand setx», sondern «Alles ist gespeichert»", rc == 1 and len(gesp) == 2 and "Alles ist gespeichert" in aus and "von Hand" not in aus, aus)
+pruefe("Keine automatische Testnachricht nach dem Speichern", rc == 0 and len(gesp) == 2 and tg.anfragen.count("sendMessage") == 1, aus)
 tg.stopp()
 
 # Netz ganz weg: Basis zeigt auf einen geschlossenen Port
@@ -349,7 +351,7 @@ pruefe("Böser Server: auch die Ausgabe des Programms enthält den Token nicht",
 tg.stopp()
 
 # ───────────────────────── 8) Namen aus Telegram werden sauber ausgegeben ─────────────────────────
-tg = Telegram(updates=[nachricht(1, 4242, CODE, vorname="Anna\x1b[31m‮Evil")])
+tg = Telegram(updates=[nachricht(1, 4242, START, vorname="Anna\x1b[31m‮Evil")])
 rc, aus, gesp, _ = lauf(tg)
 pruefe("Vorname mit ESC und Umkehrzeichen: nichts davon landet auf dem Bildschirm", rc == 0 and "\x1b" not in aus and "‮" not in aus and "Gefunden: Chat von Anna31mEvil" in aus, aus)
 tg.stopp()

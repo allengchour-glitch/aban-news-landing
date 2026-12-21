@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Täglicher Bericht zum KI-Helfer per Telegram (nur lesend bei Stripe und Cloudflare).
+"""Täglicher Bericht zum KI-Helfer im Protokoll (nur lesend bei Stripe und Cloudflare).
 
 Zählt Abos nach Status (Stripe, Preise mit lookup_key ki_helfer_*), neue Abos und Kündigungen
 der letzten 24 Stunden und die Demo-Nutzung von gestern (KV-Zähler demo:alle:<datum>).
-Meldet nur, wenn etwas passiert ist; montags immer eine Wochenübersicht.
+Montags enthält der Bericht eine Wochenübersicht.
 
-Env: STRIPE_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+Env: STRIPE_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 TROCKEN=1: nichts senden, nur ausgeben. Fehlende Zugänge werden als «nicht messbar» gemeldet, nie geraten.
 """
 import datetime as dt
@@ -198,21 +198,10 @@ def main():
             wuensche = wuensche_monat(os.environ["CLOUDFLARE_API_TOKEN"].strip(), os.environ["CLOUDFLARE_ACCOUNT_ID"].strip(), jetzt.strftime("%Y-%m"))
         except Exception as e:
             fehler.append(f"Wunschzähler nicht lesbar ({type(e).__name__})")
-    text, senden = bericht(abos, demo, jetzt, stat=stat, klaviyo=bool(os.environ.get("KLAVIYO_PRIVATE_KEY")), wuensche=wuensche)
+    text, _ = bericht(abos, demo, jetzt, stat=stat, klaviyo=bool(os.environ.get("KLAVIYO_PRIVATE_KEY")), wuensche=wuensche)
     if fehler:
         text += "\nWarnung: " + "; ".join(fehler)
-        senden = True
     print(text)
-    print("senden:", senden)
-    if senden and os.environ.get("TROCKEN") != "1":
-        tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-        if not (tok and chat):
-            print("Telegram nicht eingerichtet, nichts gesendet")
-            return 0
-        body = json.dumps({"chat_id": chat, "text": text}).encode()
-        req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=body, headers={"content-type": "application/json"})
-        urllib.request.urlopen(req, timeout=20).read()
-        print("Telegram gesendet")
     return 1 if fehler and not abos and demo is None else 0
 
 

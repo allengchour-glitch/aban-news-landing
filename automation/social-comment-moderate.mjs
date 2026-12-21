@@ -13,7 +13,7 @@
  *   META_GRAPH_VERSION (Default v21.0)
  *   FB_PAGE_ID + FB_PAGE_ACCESS_TOKEN (oder META_ACCESS_TOKEN)   → Facebook-Seite
  *   IG_USER_ID + IG_ACCESS_TOKEN     (oder META_ACCESS_TOKEN)    → Instagram Business
- *   LOOKBACK_POSTS (Default 12) · DRY_RUN · TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (optional Digest)
+ *   LOOKBACK_POSTS (Default 12) · DRY_RUN
  *
  * Nötige Scopes: pages_read_engagement + pages_manage_engagement (FB),
  *                instagram_manage_comments (IG). Fehlen sie → Skript meldet es und macht No-op.
@@ -25,8 +25,6 @@ const IG_ID = process.env.IG_USER_ID || '';
 const IG_TOK = process.env.IG_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN || '';
 const LOOKBACK = Math.max(1, parseInt(process.env.LOOKBACK_POSTS || '12', 10) || 12);
 const DRY = process.env.DRY_RUN === '1';
-const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
 
 // --- Spam-Klassifikation (regelbasiert, deterministisch) ---
 // Solicitation / Scam / Wachstums-Angebote / Geld → ausblenden.
@@ -113,12 +111,6 @@ async function moderateIG(){
   }
 }
 
-async function telegram(text){
-  if(!TG_TOKEN || !TG_CHAT) return;
-  await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {method:'POST',
-    body: new URLSearchParams({chat_id:TG_CHAT, text, disable_web_page_preview:'true'})}).catch(()=>{});
-}
-
 (async () => {
   if(!FB_TOK && !IG_TOK){ console.log('Keine Meta-Tokens → No-op. (FB_PAGE_ACCESS_TOKEN / IG_ACCESS_TOKEN als Secret setzen.)'); process.exit(0); }
   try { await moderateFB(); } catch(e){ errors.push('FB: '+e.message); }
@@ -130,7 +122,5 @@ async function telegram(text){
     if(errors.some(e=>/permission|scope|OAuth|#10|#200|#3/i.test(e)))
       console.log('→ Token braucht Scopes: pages_read_engagement + pages_manage_engagement (FB), instagram_manage_comments (IG).');
   }
-  if(hidden.length || errors.length)
-    await telegram(`🧹 Spam-Moderation: ${hidden.length} ausgeblendet${errors.length?` · ${errors.length} Hinweise`:''}`);
   process.exit(0);
 })();

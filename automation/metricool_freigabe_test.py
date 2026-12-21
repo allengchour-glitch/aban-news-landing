@@ -312,7 +312,8 @@ with tempfile.TemporaryDirectory() as ordner, contextlib.redirect_stdout(io.Stri
          patch.object(m.Metricool, 'planer', return_value=[alter_entwurf]), \
          patch.object(m, 'shopify_token', return_value='test'), \
          patch.object(m, 'wegweiser_produkte', return_value=PRODUKTE), \
-         patch.object(m, 'telegram') as bot:
+         patch.object(m, 'medium_erreichbar', return_value=True), \
+         patch.object(m.urllib.request, 'urlopen') as bot:
         gl(m.main([]), 0, 'Freigabe prüft den abgelaufenen Entwurf weiter')
         ok(not bot.called, 'auch im Live-Modus keine Telegram-Nachricht für gehaltene Entwürfe')
 

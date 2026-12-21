@@ -7,7 +7,6 @@
  *                        (der bekannte Import-Defekt). Gebatcht, idempotent.
  *   2) BILD-QA         — meldet Produkte mit FAILED-Medien (kein Auto-Fix, nur Report).
  *   3) HEALTH-REPORT   — Kennzahlen im Laufprotokoll (aktive Produkte, ohne SEO, FAILED-Bilder, Bestellungen 30 T).
- *   4) DIGEST          — bei manuellem Aufruf auf Wunsch zusätzlich per Telegram.
  *
  * No-op-sicher: ohne gültigen Shopify-Token passiert nichts. DRY ist Default, LIVE=1 schreibt.
  *
@@ -16,7 +15,6 @@
  *      TASK=all|seo|images|health   (Default all)
  *      SCAN=250            (wie viele zuletzt geänderte Produkte gescannt werden)
  *      LIVE=1             (schreibt; sonst Trockenlauf)
- *      SHOP_AUTOPILOT_TELEGRAM=1 + TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID  (optional)
  */
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 const SHOP    = process.env.SHOPIFY_SHOP || '';
@@ -115,16 +113,6 @@ async function main(){
 
   console.log(JSON.stringify(report,null,2));
 
-  // 4) Telegram-Digest (optional)
-  const TG=process.env.TELEGRAM_BOT_TOKEN, CH=process.env.TELEGRAM_CHAT_ID;
-  if(process.env.SHOP_AUTOPILOT_TELEGRAM==='1'&&TG&&CH){
-    const msg=[`🤖 LuxeStyle Autopilot ${report.ts.slice(0,16).replace('T',' ')}`,
-      report.activeProducts!=null?`📦 ${report.activeProducts} aktive Produkte · 🛒 ${report.orders30d} Bestellungen/30T`:'',
-      report.missingSeo!=null?`🔎 SEO fehlte: ${report.missingSeo}${report.seoFixed!=null?` → ${report.seoFixed} gefixt`:' (DRY)'}`:'',
-      report.failedImages!=null?`🖼️ FAILED-Bilder: ${report.failedImages}`:''].filter(Boolean).join('\n');
-    await fetch(`https://api.telegram.org/bot${TG}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:CH,text:msg})}).catch(()=>{});
-  }
   return report;
 }
 main().catch(e=>{ console.error('Fehler:', e.message); process.exit(0); });

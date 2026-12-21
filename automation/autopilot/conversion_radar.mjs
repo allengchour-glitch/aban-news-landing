@@ -5,11 +5,10 @@
  *   - Produkte OHNE Reviews/Sterne (laut Memory der #1-Hebel)
  *   - FAILED-Bilder, fehlende SEO-Titel
  *   - schwach bewertete Produkte (<4★) in Ad-Landing-Collections
- * Schreibt automation/autopilot/CONVERSION-RADAR.md + optional Telegram.
+ * Schreibt automation/autopilot/CONVERSION-RADAR.md.
  * NUR LESEN — ändert nichts. No-op ohne Shopify-Creds.
  *
  * ENV: SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET (+ SHOPIFY_SHOP)  ODER  SHOPIFY_ADMIN_TOKEN.
- *      Optional TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -93,8 +92,3 @@ ${lowList.length ? '**Schwach bewertete (Stichprobe):**\n' + lowList.map(x => `-
 `;
 fs.writeFileSync(OUT, report);
 console.log(`✅ CONVERSION-RADAR.md: ${n} geprüft · ${noReviews} ohne Reviews (${pct}%) · ${lowRated} <4★ · ${failed} FAILED · ${noSeo} ohne SEO.`);
-
-const TOK = process.env.TELEGRAM_BOT_TOKEN, CHAT = process.env.TELEGRAM_CHAT_ID;
-if (TOK && CHAT) {
-  try { await fetch(`https://api.telegram.org/bot${TOK}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: CHAT, text: `🩹 Conversion-Radar ${today}\n${noReviews}/${n} Produkte OHNE Sterne (${pct}%) · ${failed} FAILED-Bilder · ${noSeo} ohne SEO.\nGrößter Hebel: Reviews.`, disable_web_page_preview: true }) }); console.log('✅ Telegram gesendet.'); } catch {}
-}

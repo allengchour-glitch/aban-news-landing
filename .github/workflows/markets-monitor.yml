@@ -1,7 +1,5 @@
 name: Märkte-Monitor (Daten-Wächter)
 
-# Prüft regelmäßig, ob data/markets.json frisch & vollständig ist. Schlägt per
-# Telegram Alarm, wenn der Daten-Job hängt. Nur lesend (kein Commit). No-op ohne Secrets.
 on:
   # schedule:  # PAUSIERT 2026-06-13 (Cron-Nulldiaet — GitHub Fair-Use)
     # - cron: '17 */12 * * *'   # alle 6 Stunden
@@ -24,9 +22,4 @@ jobs:
         with:
           python-version: '3.11'
       - name: Daten-Frische prüfen
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
-          TELEGRAM_ALERT_CHAT: ${{ secrets.TELEGRAM_ALERT_CHAT }}
-          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
         run: python automation/markets_monitor.py

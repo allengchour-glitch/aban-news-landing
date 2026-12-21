@@ -15,7 +15,7 @@ MODUS (Umgebung):
   pruefen   (Vorgabe) lesen und Trockenlauf; mit ZEITPLAN=1 Exit 10, wenn Liechtenstein fehlt (Lauf wird rot)
   schreiben Dienst anlegen, wenn er fehlt, dann frisch zurücklesen (mit Wartezeit); steht unser Dienst schon,
             aber mit anderer Lieferzeit, wird nur diese an LIEFERZEIT_LI angeglichen
-  waechter  wie schreiben, für den täglichen Zeitplan: meldet per Telegram, wenn er eingreifen musste oder scheitert;
+  waechter  wie schreiben, für den täglichen Zeitplan: protokolliert, wenn er eingreifen musste oder scheitert;
             gleicht nie eine Lieferzeit an (nennt die Abweichung nur im Protokoll)
   zurueck   nur den hier angelegten Dienst (Name, nur LI, CHF 14.90) wieder entfernen
 Gibt keine Merchant-Nummer aus: Fehlertexte werden geschwärzt, unerwartete Fehler nur mit ihrem Typ gemeldet.
@@ -62,7 +62,7 @@ def anmelden():
 
 
 def schwaerzen(text):
-    """Entfernt Kontonummern und lange Ziffernfolgen aus Texten, die ins öffentliche Log oder Telegram gehen."""
+    """Entfernt Kontonummern und lange Ziffernfolgen aus Texten, die ins öffentliche Log gehen."""
     t = re.sub(r"accounts/\d+", "accounts/…", str(text))
     return re.sub(r"\d{7,}", "…", t)
 
@@ -325,22 +325,6 @@ def einmal_zeigen(h, name):
         print(f"Nach dem Senden gelesen: nicht möglich ({type(e).__name__})")
 
 
-def telegram(text):
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat:
-        print("Telegram: keine Zugangsdaten, nichts gesendet")
-        return False
-    try:
-        r = HTTP.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                      json={"chat_id": chat, "text": schwaerzen(text), "disable_web_page_preview": True}, timeout=20)
-        print("Telegram:", "gesendet" if r.status_code == 200 else f"HTTP {r.status_code}")
-        return r.status_code == 200
-    except Exception as e:
-        print("Telegram: Fehler", type(e).__name__)
-        return False
-
-
 def zusammenfassung(text):
     pfad = os.environ.get("GITHUB_STEP_SUMMARY")
     if pfad:
@@ -532,8 +516,6 @@ def main():
         code, text, eingegriffen = 9, f"ABBRUCH: unerwarteter Fehler {type(e).__name__}", False
     print("ERGEBNIS:", text)
     zusammenfassung(f"Merchant-Versand Liechtenstein ({modus}): {text}")
-    if modus == "waechter" and (eingegriffen or code != 0):
-        telegram(("✅" if code == 0 else "⚠️") + f" Merchant-Versand Liechtenstein: {text}")
     return code
 
 

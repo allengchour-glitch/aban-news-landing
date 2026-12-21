@@ -71,14 +71,14 @@ for (const [abstand, erwartet] of [[-301, false], [-300, true], [300, true], [30
   ok(r.status === 200 && j.ignoriert && stripeCalls.length === 0 && !env.HELFER_KV.m.has('evt:evt_1'), 'anderer Typ ignoriert'); }
 { reset(); const env = await mk(); const b = '{kaputt'; const r = await post(env, b, await sign(b)); ok(r.status === 400, 'kaputtes JSON -> 400'); }
 { reset(); const env = await mk(); const b = JSON.stringify({ type: 'customer.subscription.updated', data: {} }); const r = await post(env, b, await sign(b)); ok((await r.json()).ignoriert && stripeCalls.length === 0, 'ohne Ereignis-ID ignoriert'); }
-// Abgleich: frisch von Stripe lesen, Plan und Status übernehmen, genau eine Meldung
+// Abgleich: frisch von Stripe lesen, Plan und Status übernehmen, keine Telegram-Meldung
 { reset(); const env = await mk(); const b = ereignis(); const r = await post(env, b, await sign(b)); const k = await H.kontoLesen(env, 'cus_1');
   ok(r.status === 200 && stripeCalls.length === 1 && k.status === 'past_due' && k.plan === 'pro', 'Status und Plan aus Stripe');
-  ok(telegramCalls.length === 1 && /active auf past_due|von active auf past_due/.test(telegramCalls[0]) && !/cus_1|sub_1/.test(telegramCalls[0]), 'eine Meldung ohne Kennungen');
+  ok(telegramCalls.length === 0, 'Abo-Änderung ohne Telegram');
   ok(env.HELFER_KV.m.has('evt:evt_1'), 'Ereignis-Marke gesetzt');
   // Doppelzustellung
   const r2 = await post(env, b, await sign(b)); const j2 = await r2.json();
-  ok(r2.status === 200 && j2.doppelt && stripeCalls.length === 1 && telegramCalls.length === 1, 'Doppelzustellung tut nichts'); }
+  ok(r2.status === 200 && j2.doppelt && stripeCalls.length === 1 && telegramCalls.length === 0, 'Doppelzustellung tut nichts'); }
 // Der Nutzlast wird nicht getraut: Stripe sagt active, Nutzlast past_due
 { reset(); stripeAntwort = [200, { id: 'sub_1', status: 'active', items: { data: [{ price: { lookup_key: 'ki_helfer_starter_monat' } }] } }];
   const env = await mk(); const b = ereignis(); await post(env, b, await sign(b)); const k = await H.kontoLesen(env, 'cus_1');

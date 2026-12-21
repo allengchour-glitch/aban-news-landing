@@ -1,53 +1,13 @@
 name: Telegram Steuerbot
 
-# Pollt Telegram-Befehle (/status /next /skip /post /gen /draft) und fuehrt sie aus.
-# Reagiert NUR auf TELEGRAM_OWNER_ID. No-op ohne Secrets. Cron nur vom Default-Branch.
-
+# Nur der private Empfänger darf nach einem Klick eine Nachricht senden.
 on:
-  # schedule:  # PAUSIERT 2026-06-13 (Cron-Nulldiaet — GitHub Fair-Use)
-    # - cron: '0 7 * * *'   # 1x/Tag (Cron-Diaet 2026-06-13, GitHub-Last); sofort via Dispatch
   workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: telegram-control
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  control:
+  versand_aus:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Befehle verarbeiten
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
-          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-          GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
-          GCP_LOCATION: ${{ vars.GCP_LOCATION }}
-          VERTEX_IMAGE_MODEL: ${{ vars.VERTEX_IMAGE_MODEL }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          ABAN_IMAGE_SOURCE: ${{ vars.ABAN_IMAGE_SOURCE }}
-          ABAN_DISABLE_IMAGE_GEN: ${{ vars.ABAN_DISABLE_IMAGE_GEN }}
-        run: |
-          pip install --quiet pillow google-auth requests || true
-          python3 automation/telegram_control.py
-      - name: Zustand/Queues sichern
-        run: |
-          if ! git diff --quiet -- automation/tg_state.json social/ automation/entwurf-gemini-*.md 2>/dev/null; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add automation/tg_state.json social/ automation/entwurf-gemini-*.md 2>/dev/null || true
-            git commit -m "Telegram-Steuerbot: Zustand/Queues aktualisiert [skip ci]" || echo "nichts"
-            for _i in 1 2 3 4 5; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
-          else
-            echo "Keine Aenderung."
-          fi
+      - run: echo "Telegram ist in GitHub Actions ausgeschaltet."

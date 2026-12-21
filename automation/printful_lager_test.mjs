@@ -279,9 +279,9 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   gleich(w.mut[0].ziel, DATEI, '2: richtige Datei');
   ok(r.ledger.includes('printful-lager') && r.ledger.includes(' theme assets/luxe-clothing-ausblenden.json vorher='), '2: Ledger-Zeile mit vorher= vor dem Schreiben');
   ok(r.ledger.includes(JSON.stringify(alt).slice(1, 60)), '2: das Ledger trägt den alten Dateiinhalt');
-  gleich(w.tg.length, 2, '2: zwei Telegram (Datei, neuer Befund)');
-  ok(/Datei neu/.test(w.tg[0]), '2: Telegram nennt die Datei');
-  ok(/1 neue\(r\) Befund/.test(w.tg[1]) && /Variante 5000_1002 ist bei Printful ausverkauft/.test(w.tg[1]) && /nichts geändert/.test(w.tg[1]), '2: das zweite Telegram nennt die ausverkaufte Einzelvariante, die im Shop kaufbar bleibt');
+  gleich(w.tg, [], '2: Datei und neuer Befund nur im Protokoll');
+  ok(/Datei neu/.test(r.text), '2: Protokoll nennt die Datei');
+  ok(/Variante 5000_1002 ist bei Printful ausverkauft/.test(r.text), '2: Protokoll nennt die ausverkaufte Variante');
   ok(/Datei geschrieben und zurückgelesen/.test(r.text), '2: Rücklesen der Datei bestätigt');
   allgemein(w, '2');
   // zweiter Lauf: unverändert, kein Schreiben, kein Telegram
@@ -311,7 +311,7 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   ok(dateiObjekt(w).modelle.includes(11), '3: Modell steht in der Datei');
   ok(r.ledger.includes('entwurf gid://shopify/Product/2 vorher={"status":"ACTIVE"'), '3: Ledger mit vorher=ACTIVE');
   gleich(status(w, 3), 'ACTIVE', '3: Produkt am Dienst-Standort (anderes Modell) unberührt');
-  ok(/auf ENTWURF/.test(w.tg[0]) && /neu ausgeblendet: 11/.test(w.tg[0]), '3: Telegram nennt ENTWURF und das Modell');
+  ok(/auf ENTWURF/.test(r.text) && /neu aus: 11/.test(r.text), '3: Protokoll nennt ENTWURF und das Modell');
   allgemein(w, '3');
 }
 
@@ -440,14 +440,14 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   const w3b = standardWelt(); w3b.modelle.get(14).skript = ['ohneVarianten'];
   const r3b = await lauf(w3b);
   ok(/unbekannt 14: ohne Varianten/.test(r3b.text), '7d: Antwort ohne Varianten gilt als unbekannt');
-  // e) zwei unbekannte von zwölf: Bremse, nichts geschrieben, Telegram nur live
+  // e) zwei unbekannte von zwölf: Bremse, nichts geschrieben
   const w4 = standardWelt(); w4.modelle.get(13).skript = ['500', '500', '500', '500']; w4.modelle.get(14).skript = ['500', '500', '500', '500'];
   w4.modelle.get(11).varianten.forEach((v) => { v.status = AUS; });
   const r4 = await lauf(w4, LIVE, { freigabe: true });
   gleich(r4.code, 2, '7e: zu viele unbekannte Modelle: Exit 2');
   gleich(w4.mut, [], '7e: nichts geschrieben');
   ok(/BREMSE zu-viele-unbekannt: 2 von 12/.test(r4.text), '7e: Bremse genannt');
-  ok(/ABBRUCH ohne Schreiben/.test(w4.tg[0]), '7e: Telegram meldet den Abbruch');
+  ok(/ABBRUCH ohne Schreiben/.test(r4.text) && !w4.tg.length, '7e: Abbruch im Protokoll, kein Telegram');
   // FORCE hebt diese Bremse nicht auf
   w4.modelle.get(13).skript = ['500', '500', '500', '500']; w4.modelle.get(14).skript = ['500', '500', '500', '500'];
   const r4b = await lauf(w4, { ...LIVE, FORCE: '1' }, { freigabe: true });
@@ -615,7 +615,7 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   const r3 = await lauf(w3, LIVE, { freigabe: true });
   gleich(r3.code, 1, '12c: userErrors: Exit 1');
   ok(r3.errs.some((x) => /schreiben: .*abgelehnt/.test(x)), '12c: Meldung');
-  ok(w3.tg.some((t) => /Fehler/.test(t)), '12c: Telegram meldet den Fehler');
+  gleich(w3.tg, [], '12c: kein Telegram bei Fehler');
   // d) Rücklesen der Datei bleibt aus: nach der Wartezeit ein Fehler
   const w4 = standardWelt(); w4.modelle.get(10).varianten[0].status = AUS; w4.theme.upsertIgnorieren = true;
   const r4 = await lauf(w4, { ...LIVE, WARTE_THEME_MS: '25000' }, { freigabe: true });
@@ -689,14 +689,14 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   const pruefe = async (f, muster, text) => { try { await f(); sondeFehler.push(`${text}: wurde NICHT abgelehnt`); } catch (e) { if (!muster.test(e.message)) sondeFehler.push(`${text}: falsche Meldung «${e.message}»`); } };
   await main({ PRINTFUL_API_KEY: 'pk', SHOPIFY_ADMIN_TOKEN: 'st', TELEGRAM_BOT_TOKEN: 'tt', TELEGRAM_CHAT_ID: 'cc', BASIS_MODELLE: join(dir, 'm.json'), BASIS_AUSBLENDEN: join(dir, 'a.json'), PF_ABSTAND_MS: '0', MODELLE: '10', LEDGER: join(dir, 'l.txt') }, {
     fetch: fetchFuer(w), sleep: async () => {}, now: () => START, log: () => {}, err: () => {},
-    sonde: async ({ pf, schreibenGql, lesenGql, tg, schreiben }) => {
+    sonde: async ({ pf, schreibenGql, lesenGql, schreiben }) => {
       sondeLief = true;
       if (schreiben !== false) sondeFehler.push('Trockenlauf erwartet');
       for (const [m, pfad] of [['POST', '/orders'], ['POST', '/orders/1/confirm'], ['DELETE', '/orders/1'], ['GET', '/orders'], ['POST', '/products/19'], ['PUT', '/products/19']]) await pruefe(() => pf(m, pfad, {}), /nicht erlaubt/, `Printful ${m} ${pfad}`);
       if (printfulAnfragen(w).length !== 0) sondeFehler.push('verbotene Printful-Anfrage ist hinausgegangen');
       for (const q of ['mutation($id:ID!){ tagsAdd(id:$id,tags:["x"]){ userErrors{ message } } }', 'mutation { productUpdate(product:{id:"x",status:DRAFT}){ product{ id } } }']) await pruefe(() => schreibenGql(q, { id: 'gid://shopify/Product/1' }), /Schreibzugriff im Trockenlauf/, 'Shopify-Schreiben im Trockenlauf');
       if (w.mut.length) sondeFehler.push('im Trockenlauf wurde geschrieben');
-      if ((await tg('Probe')) !== null) sondeFehler.push('Telegram im Trockenlauf gesendet');
+
       if (w.tg.length) sondeFehler.push('Telegram im Trockenlauf hinausgegangen');
       await lesenGql('{ themes(first:5, roles:[MAIN]){ nodes{ id name } } }');
     },
@@ -708,10 +708,10 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   writeFileSync(join(dir, 'FREI.txt'), 'frei');
   await main({ PRINTFUL_API_KEY: 'pk', SHOPIFY_ADMIN_TOKEN: 'st', TELEGRAM_BOT_TOKEN: 'tt', TELEGRAM_CHAT_ID: 'cc', BASIS_MODELLE: join(dir, 'm.json'), BASIS_AUSBLENDEN: join(dir, 'a.json'), PF_ABSTAND_MS: '0', MODELLE: '10', LEDGER: join(dir, 'l.txt'), LIVE: '1', FREIGABE_DATEI: join(dir, 'FREI.txt') }, {
     fetch: fetchFuer(w2), sleep: async () => {}, now: () => START, log: () => {}, err: () => {},
-    sonde: async ({ schreibenGql, tg, schreiben }) => { sonde2.push(schreiben); await schreibenGql('mutation($id:ID!,$tags:[String!]!){ tagsAdd(id:$id,tags:$tags){ userErrors{ message } } }', { id: 'gid://shopify/Product/9', tags: ['probe'] }); sonde2.push(await tg('Probe')); },
+    sonde: async ({ schreibenGql, schreiben }) => { sonde2.push(schreiben); await schreibenGql('mutation($id:ID!,$tags:[String!]!){ tagsAdd(id:$id,tags:$tags){ userErrors{ message } } }', { id: 'gid://shopify/Product/9', tags: ['probe'] }); },
   });
-  gleich(sonde2, [true, true], '13b: mit Freigabe darf geschrieben und Telegram gesendet werden');
-  gleich([w2.mut.length, w2.tg], [1, ['Probe']], '13b: die Probe-Anfragen kamen an');
+  gleich(sonde2, [true], '13b: mit Freigabe darf geschrieben werden');
+  gleich([w2.mut.length, w2.tg], [1, []], '13b: nur die Shopify-Anfrage kam an');
 }
 
 // ═════════════════════════════════════════════════════════════ 14. Gesamtsicht: fremde Ware, Zugangsschlüssel, Modus
@@ -804,7 +804,7 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   const w = standardWelt(); alsEntwurfVonUns(w, 2); w.fehler.publishIgnorieren = true;
   const r1 = await lauf(w, LIVE, { freigabe: true });
   gleich([r1.code, status(w, 2), tags(w, 2).includes(TAG_AUS), p2(w).marker, p2(w).pubs], [1, 'ACTIVE', true, KANAELE.join(','), []], '16a: Veröffentlichen scheitert: Exit 1, Produkt aktiv ohne Kanäle, Tag und Merkfeld bleiben als Spur');
-  ok(w.tg.some((t) => /\[Fehler\]/.test(t) && /nicht wiederhergestellt/.test(t)), '16a: Telegram meldet den Fehler mit dem Grund');
+  ok(r1.errs.some((t) => /nicht wiederhergestellt/.test(t)) && !w.tg.length, '16a: Grund im Protokoll, kein Telegram');
   w.fehler.publishIgnorieren = false; w.mut.length = 0; w.tg.length = 0;
   const t = await lauf(w, {}, { dir: r1.dir, uhr: r1.uhr });
   gleich(w.mut, [], '16a: Trockenlauf am Folgetag schreibt nichts');
@@ -813,7 +813,7 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   gleich(r2.code, 0, '16a: Folgetag Exit 0');
   gleich([status(w, 2), tags(w, 2).includes(TAG_AUS), p2(w).marker, [...p2(w).pubs].sort()], ['ACTIVE', false, null, KANAELE], '16a: Folgetag: Kanäle wieder da, Tag und Merkfeld entfernt');
   gleich(mutTypen(w), ['publish', 'tagsRemove', 'metafeldWeg'], '16a: Folgetag: nur veröffentlichen und aufräumen (der Status wird nicht angefasst)');
-  ok(/1 zu Ende geführt/.test(w.tg[0]), '16a: Telegram nennt das Zu-Ende-Führen');
+  ok(/1 zu Ende geführt/.test(r2.text), '16a: Protokoll nennt das Zu-Ende-Führen');
   allgemein(w, '16a');
   // b) von Hand aktiviert, Kanäle vollständig: nur aufräumen
   const w2 = standardWelt(); p2(w2).tags.push(TAG_AUS); p2(w2).marker = KANAELE.join(',');
@@ -835,7 +835,7 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   const r7 = await lauf(w5, LIVE, { freigabe: true });
   const r8 = await lauf(w5, LIVE, { freigabe: true, dir: r7.dir, uhr: r7.uhr });
   gleich([r7.code, r8.code, tags(w5, 2).includes(TAG_AUS), p2(w5).marker], [1, 1, true, KANAELE.join(',')], '16e: scheitert das Nachziehen, meldet es jeder Lauf erneut (Exit 1), Tag und Merkfeld bleiben');
-  gleich(w5.tg.filter((x) => /\[Fehler\]/.test(x)).length, 2, '16e: zwei Fehler-Telegram (eines je Lauf)');
+  gleich(w5.tg, [], '16e: wiederholter Fehler ohne Telegram');
   ok(r7.errs.some((x) => /nachziehen produkt-2: Verkaufskanäle nach dem Aktivieren nicht wiederhergestellt/.test(x)), '16e: Meldung nennt «nachziehen»');
   // f) das Rücklesen prüft die Kanäle (die Kanäle verschwinden nach dem Tag-Entfernen)
   const w6 = standardWelt(); alsEntwurfVonUns(w6, 2); w6.fehler.kanaeleWegNachTag = true;
@@ -849,37 +849,41 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   ok(r10.ledger.indexOf('reaktivieren gid://shopify/Product/2') >= 0 && r10.ledger.split('\n').length >= 2, '16g: Zeile steht im Ledger');
 }
 
-// ═════════════════════════════════════════════════════════════ 17. Neue Befunde gehen einmal an Telegram
+// 17. Neue Befunde bleiben im Protokoll. Keine automatische Zustellung.
 {
-  const befundTg = (w) => w.tg.filter((x) => /neue\(r\) Befund/.test(x));
+
   const zustandVon = (dir) => JSON.parse(readFileSync(join(dir, 'zustand.json'), 'utf8'));
   // a) ausverkaufte Einzelvariante (Strategie B): Trockenlauf zeigt, sendet nicht, merkt nichts
   const w = standardWelt(); w.modelle.get(10).varianten[1].status = AUS;
   const t = await lauf(w);
-  ok(/\[Trockenlauf\] Telegram: [\s\S]*5000_1002/.test(t.text), '17a: Trockenlauf zeigt, was gesendet würde');
+  ok(/5000_1002/.test(t.text), '17a: Trockenlauf zeigt die Variante');
   gleich([w.tg, zustandVon(t.dir).gemeldet], [[], {}], '17a: Trockenlauf sendet nichts und merkt nichts als gemeldet');
   const r1 = await lauf(w, LIVE, { freigabe: true, dir: t.dir, uhr: t.uhr });
-  gleich(befundTg(w).length, 1, '17a: live: genau ein Telegram für den Befund');
-  ok(/Variante 5000_1002 ist bei Printful ausverkauft/.test(befundTg(w)[0]) && /nichts geändert/.test(befundTg(w)[0]), '17a: Text nennt Variante und «nichts geändert»');
-  gleich(Object.keys(zustandVon(t.dir).gemeldet), ['variante-ausverkauft:5000_1002'], '17a: gemeldet ist im Zustand gemerkt');
+  gleich(w.tg, [], '17a: kein Telegram für den Befund');
+  ok(/Variante 5000_1002 ist bei Printful ausverkauft/.test(r1.text), '17a: Protokoll nennt Variante');
+  gleich(zustandVon(t.dir).gemeldet, {}, '17a: keine Zustellung vorgemerkt');
+  // Eine vor der Umstellung bestätigte Meldung mit dem ursprünglichen Datum übernehmen.
+  const frueher = { 'variante-ausverkauft:5000_1002': new Date(START - 86400000).toISOString() };
+  writeFileSync(join(t.dir, 'zustand.json'), JSON.stringify({ ...zustandVon(t.dir), gemeldet: frueher }));
   w.tg.length = 0;
   const r2 = await lauf(w, LIVE, { freigabe: true, dir: t.dir, uhr: t.uhr });
   gleich(w.tg, [], '17a: zweiter Lauf: derselbe Befund wird nicht noch einmal gemeldet');
-  // Rückkehr und erneuter Ausfall: wird wieder gemeldet
+  gleich(zustandVon(t.dir).gemeldet, frueher, '17a: vorhandene Zustellbestätigung bleibt unverändert');
+  // Rückkehr und erneuter Ausfall bleiben ohne Versand.
   w.modelle.get(10).varianten[1].status = DA;
   await lauf(w, LIVE, { freigabe: true, dir: t.dir, uhr: t.uhr });
   gleich(zustandVon(t.dir).gemeldet, {}, '17a: ist die Variante zurück, fällt der Befund aus dem Zustand');
   w.modelle.get(10).varianten[1].status = AUS; w.tg.length = 0;
   await lauf(w, LIVE, { freigabe: true, dir: t.dir, uhr: t.uhr });
-  gleich(befundTg(w).length, 1, '17a: fällt sie erneut aus, wird erneut gemeldet');
+  gleich(w.tg, [], '17a: erneuter Ausfall ohne Telegram');
   ok(r1.code === 0 && r2.code === 0, '17a: Exit 0');
-  // b) Telegram fällt aus: nicht als gemeldet gemerkt, der nächste Lauf versucht es wieder
+  // b) Kein automatischer Nachversand.
   const w2 = standardWelt(); w2.modelle.get(10).varianten[1].status = AUS; w2.fehler.tgAus = true;
   const b1 = await lauf(w2, LIVE, { freigabe: true });
   gleich(zustandVon(b1.dir).gemeldet, {}, '17b: Telegram-Ausfall: nichts als gemeldet gemerkt');
   w2.fehler.tgAus = false; w2.tg.length = 0;
   await lauf(w2, LIVE, { freigabe: true, dir: b1.dir, uhr: b1.uhr });
-  gleich(befundTg(w2).length, 1, '17b: der nächste Lauf sendet es');
+  gleich(w2.tg, [], '17b: kein Nachversand');
   // c) ohne Telegram-Zugang (null): auch nicht gemerkt
   const w3 = standardWelt(); w3.modelle.get(10).varianten[1].status = AUS;
   const c1 = await lauf(w3, { ...LIVE, TELEGRAM_BOT_TOKEN: null }, { freigabe: true });
@@ -889,8 +893,8 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   const w4 = bauen();
   const d1 = await lauf(w4, LIVE, { freigabe: true });
   ok(/Befund variante-nicht-im-katalog: Variante 5000_99991 \(produkt-11\) steht nicht mehr im Printful-Katalog/.test(d1.text), '17d: Befund «Variante fehlt im Katalog» mit SKU');
-  gleich(befundTg(w4).length, 1, '17d: genau ein Telegram dazu');
-  ok(/5000_99991/.test(befundTg(w4)[0]), '17d: das Telegram nennt die SKU');
+  gleich(w4.tg, [], '17d: kein Telegram bei fehlender Variante');
+
   gleich(w4.mut.filter((m) => m.ziel === 'gid://shopify/Product/11' || m.produkt === 'gid://shopify/Product/11'), [], '17d: das Produkt wird nicht angefasst');
   const w5 = bauen();
   const d2 = await lauf(w5, { MODELLE: '10,11' });
@@ -898,14 +902,14 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   const w6 = bauen(); w6.modelle.get(13).skript = ['500', '500', '500', '500'];
   const d3 = await lauf(w6, LIVE, { freigabe: true });
   ok(/unbekannt 13:/.test(d3.text) && !/variante-nicht-im-katalog/.test(d3.text), '17d: bei einem nicht lesbaren Modell kein solcher Befund');
-  // e) unbekanntes Statuswort: Befund und Telegram einmal, die Variante bleibt unbekannt
+  // e) unbekanntes Statuswort: Befund, die Variante bleibt unbekannt
   const w7 = standardWelt();
   w7.modelle.set(17, modell(17, { status: [DA, { EU: 'neuwort', US: 'neuwort' }, DA] }));
   w7.modelle.set(16, modell(16, { status: [{ EU: 'neuwort' }, { EU: 'neuwort' }, { EU: 'neuwort' }] }));
   const e1 = await lauf(w7, LIVE, { freigabe: true });
   gleich(e1.code, 0, '17e: Exit 0 (ein Modell unbekannt, 1 von 12)');
   ok(/Befund: Printful meldet das unbekannte Statuswort «neuwort» \(Modelle 16, 17\)/.test(e1.text), '17e: Befund nennt Wort und Modelle');
-  gleich(befundTg(w7).length, 1, '17e: ein Telegram für das Wort (nicht eines je Modell)');
+  gleich(w7.tg, [], '17e: kein Telegram für das Wort');
   ok(!dateiObjekt(w7).modelle.includes(16) && !dateiObjekt(w7).modelle.includes(17) && dateiObjekt(w7).varianten[17] === undefined, '17e: unbekannte Varianten werden nicht ausgeblendet');
 }
 

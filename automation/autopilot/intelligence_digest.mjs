@@ -1,13 +1,12 @@
 #!/usr/bin/env node
-/* 📊 intelligence_digest.mjs — Tages-Intelligence-Digest (1 Datei + optional Telegram)
+/* 📊 intelligence_digest.mjs — Tages-Intelligence-Digest (1 Datei)
  *
  * Fasst zusammen, was die Autopilot-Suite gelernt & vorgeschlagen hat:
  *   - Wissensbasis-Kennzahlen (SECOND-BRAIN.md)
  *   - Top Trend-Produkt-Ideen (PRODUKT-IDEEN.md)
  *   - Anzahl Caption-Vorschläge (CAPTION-VORSCHLAEGE.md)
  *   - Seiten-Health-Score (automation/brain-state.json), falls vorhanden
- * Schreibt automation/autopilot/TAGES-DIGEST.md und sendet ihn — falls TELEGRAM_BOT_TOKEN +
- * TELEGRAM_CHAT_ID gesetzt sind — an Telegram. Reines Node, no-op-safe.
+ * Schreibt automation/autopilot/TAGES-DIGEST.md. Reines Node, no-op-safe.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,17 +45,3 @@ _Quellen: SECOND-BRAIN.md · PRODUKT-IDEEN.md · CAPTION-VORSCHLAEGE.md · brain
 `;
 fs.writeFileSync(path.join(AP, 'TAGES-DIGEST.md'), digest);
 console.log(`✅ TAGES-DIGEST.md geschrieben.`);
-
-// Optional: Telegram
-const TOK = process.env.TELEGRAM_BOT_TOKEN, CHAT = process.env.TELEGRAM_CHAT_ID;
-if (TOK && CHAT) {
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${TOK}/sendMessage`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: CHAT, text: digest, parse_mode: 'Markdown', disable_web_page_preview: true }),
-    });
-    console.log(r.ok ? '✅ Digest an Telegram gesendet.' : `⚠️ Telegram HTTP ${r.status}`);
-  } catch (e) { console.log('⚠️ Telegram-Fehler:', e.message); }
-} else {
-  console.log('ℹ️ TELEGRAM_BOT_TOKEN/CHAT_ID nicht gesetzt → nur Datei (kein Versand).');
-}

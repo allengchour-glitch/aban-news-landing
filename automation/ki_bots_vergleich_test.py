@@ -20,11 +20,11 @@ b = k.bericht(s, t, 2)
 ok("+20.0 Punkte gegen Ausgleich" in b, "Abstand zur Vergleichslinie: " + b)
 ok("kein Beleg für einen Vorteil" in b and "Ergebnis des Bots steht nicht im Logbuch" in b, "ehrliche Grenzen im Text")
 ok(k.rendite(0, 5) is None, "Start 0 gibt None")
-import datetime as dt
-mo, mi = dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc), dt.datetime(2026, 12, 9, tzinfo=dt.timezone.utc)
-ok(k.soll_senden(mo, True) and not k.soll_senden(mi, True) and not k.soll_senden(mo, False), "Senden nur montags und nur mit Schalter")
-gesendet = []
-ok(k.telegram_senden("x", "tok", "chat", post=lambda u, d: (gesendet.append((u, d)), 200)[1]) is True and gesendet[0][1]["text"] == "x" and "bottok" in gesendet[0][0], "Telegram-Aufruf")
-def kaputt(u, d): raise OSError("netz")
-ok(k.telegram_senden("x", "tok", "chat", post=kaputt) is False, "Netzfehler bricht nicht ab")
+from unittest.mock import mock_open, patch
+import json
+with patch.dict("os.environ", BERICHT_SENDEN="1", TELEGRAM_BOT_TOKEN="t", TELEGRAM_CHAT_ID="c"), \
+     patch("builtins.open", side_effect=[mock_open(read_data=json.dumps(d))() for d in (S, T)]), \
+     patch("urllib.request.urlopen") as netz, patch("builtins.print") as ausgabe:
+    k.main()
+ok(not netz.called and ausgabe.called, "Nur Protokoll, auch mit gesetzten Telegram-Zugängen")
 print(f"ok Prüfungen KI-Bots-Vergleich: {n}")

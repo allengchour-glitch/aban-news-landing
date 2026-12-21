@@ -1,7 +1,7 @@
 name: Gemini Site-Kritik
 
 # Lässt Gemini den Live-Shop (Desktop + Mobil) bewerten und erzeugt einen priorisierten Fix-Report
-# unter reports/site-critique-<datum>.md (+ Telegram-Kurzfassung). No-op ohne GEMINI_API_KEY.
+# unter reports/site-critique-<datum>.md. No-op ohne GEMINI_API_KEY.
 
 on:
   # schedule:  # PAUSIERT 2026-06-13 (Cron-Nulldiaet — GitHub Fair-Use)
@@ -46,8 +46,6 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
           CRITIQUE_PATHS: ${{ inputs.paths }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NODE_PATH: ${{ github.workspace }}/.pw/node_modules
         run: node automation/gemini-site-critique.mjs
 

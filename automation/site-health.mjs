@@ -6,12 +6,12 @@
  *   3) Kein fremder Admin-Link-Leak (admin.shopify.com/store/aban-192).
  * AUTO-FIX: Eine Homepage-Kollektion, die 404 ist, wird automatisch im Onlineshop veröffentlicht
  *   (publishablePublish) — genau der Bug, der die Platzhalter verursacht.
- * Meldet das Ergebnis per Telegram (nur bei Problemen/Fixes, sonst still + Log).
+ * Schreibt das Ergebnis ins Protokoll.
  * No-op-safe: fehlen Secrets, läuft die URL-Prüfung trotzdem; Auto-Fix nur mit Shopify-Credentials.
  *
  * ENV: SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET (oder SHOPIFY_ADMIN_TOKEN),
- *      TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, BASEURL(=https://luxestyle.ch), ALWAYS_NOTIFY=1(optional)
- *      DRY=1 → nur messen: kein Auto-Publish, kein Telegram.
+ *      BASEURL(=https://luxestyle.ch)
+ *      DRY=1 → nur messen: kein Auto-Publish.
  */
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 import { statusMitGeduld } from './lib/url_status.mjs';
@@ -19,10 +19,7 @@ const SHOP = process.env.SHOPIFY_SHOP || '';
 const TOK_STATIC = process.env.SHOPIFY_ADMIN_TOKEN || '';
 const CID = process.env.SHOPIFY_CLIENT_ID || '';
 const CSECRET = shopifyClientSecret(process.env.SHOPIFY_CLIENT_SECRET) || '';
-const TG_T = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_C = process.env.TELEGRAM_CHAT_ID || '';
 const BASE = (process.env.BASEURL || 'https://luxestyle.ch').replace(/\/$/, '');
-const ALWAYS = process.env.ALWAYS_NOTIFY === '1';
 // DRY=1: nur messen — nichts publizieren, nichts senden. Damit kann eine Sitzung den
 // Wächter gefahrlos laufen lassen, bevor er von sich aus am Shop etwas ändert.
 const DRY = process.env.DRY === '1';
@@ -102,10 +99,4 @@ if(unmessbar.length) lines.push(...unmessbar);
 const msg = lines.join('\n');
 console.log(msg);
 
-// Telegram nur bei Problemen/Fixes (oder ALWAYS_NOTIFY)
-if(!DRY && TG_T && TG_C && (!ok || fixes.length || ALWAYS)){
-  try{ await fetch(`https://api.telegram.org/bot${TG_T}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({chat_id:TG_C,text:msg,disable_web_page_preview:true})}); console.log('Telegram gesendet.'); }
-  catch(e){ console.error('Telegram-Fehler:', e.message); }
-}
 process.exit(0);

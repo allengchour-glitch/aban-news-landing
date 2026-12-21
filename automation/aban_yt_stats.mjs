@@ -6,10 +6,10 @@
  *
  * Quelle der IDs: video-prototypes/aban-files/video_ids.json  { "ep21": "<videoId>", ... }
  * API: YouTube Data API v3 videos.list?part=statistics,snippet (braucht YT_API_KEY).
- * No-op ohne YT_API_KEY oder ohne IDs (kein Hard-Fail). Optional Telegram-Digest.
+ * No-op ohne YT_API_KEY oder ohne IDs (kein Hard-Fail).
  *
  * Nutzung:  node automation/aban_yt_stats.mjs
- * ENV: YT_API_KEY (Pflicht für Live-Zahlen) · TELEGRAM_BOT_TOKEN/CHAT_ID (optional)
+ * ENV: YT_API_KEY (Pflicht für Live-Zahlen)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +18,6 @@ const ROOT = process.cwd();
 const IDS = path.join(ROOT, 'video-prototypes/aban-files/video_ids.json');
 const SCRIPTS = path.join(ROOT, 'video-prototypes/aban-files/aban_scripts.json');
 const KEY = process.env.YT_API_KEY || '';
-const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
 
 const ids = fs.existsSync(IDS) ? JSON.parse(fs.readFileSync(IDS, 'utf8')) : {};
 const scripts = fs.existsSync(SCRIPTS) ? JSON.parse(fs.readFileSync(SCRIPTS, 'utf8')) : {};
@@ -36,16 +34,6 @@ async function fetchStats(videoIds) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { console.error('YT-API-Fehler:', r.status, JSON.stringify(j).slice(0, 300)); return []; }
   return j.items || [];
-}
-
-async function telegram(text) {
-  if (!TG_TOKEN || !TG_CHAT) return;
-  try {
-    await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: TG_CHAT, text, disable_web_page_preview: true }),
-    });
-  } catch {}
 }
 
 (async () => {
@@ -84,6 +72,4 @@ async function telegram(text) {
   const top = rows.slice(0, 3).map(r => `${r.views} ${r.title || r.ep}`).join(' · ');
   const zero = rows.filter(r => r.views <= 1).length;
   console.log(`Top: ${top} | ${zero} Videos mit ≤1 Aufruf`);
-  await telegram(`📊 ABAN Files (${date}): bestes ${rows[0].views} Aufrufe (${rows[0].title || rows[0].ep}), `
-    + `Median ${median}, ${zero}/${rows.length} mit ≤1. Gewinner-Stil = echte Menschen/warm (s. WINNER-ANALYSE).`);
 })();

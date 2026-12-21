@@ -76,15 +76,10 @@ _quelle = open(__file__, encoding="utf-8").read()
 gelesen = {f".github/workflows/{n_}.yml" for n_ in NAMEN + re.findall(r'WF\("([\w-]+)"\)', _quelle)}
 ok(gelesen <= liste, f"Sparse-Checkout des Wächters fehlt: {sorted(gelesen - liste)}")
 ok("automation/ki_helfer_workflows_test.py" in liste, "Sparse-Checkout des Wächters ohne diesen Test")
-# Ein roter KI-Helfer-Job muss gemeldet werden (auch wenn er vor dem Skript scheitert).
-m = re.search(r"^  ki-helfer-melden:\n((?:    .*\n|\n)+)", tages, re.M)
-ok(m is not None, "tages-update: Job ki-helfer-melden fehlt")
-if m:
-    b = m.group(1)
-    for n_ in NAMEN:
-        ok(n_ in b.split("steps:")[0], f"ki-helfer-melden: wartet nicht auf {n_}")
-    ok("contains(needs.*.result, 'failure')" in b, "ki-helfer-melden: läuft nicht bei Fehler")
-    ok("TELEGRAM_BOT_TOKEN" in b and "TELEGRAM_CHAT_ID" in b, "ki-helfer-melden: Telegram-Zugang fehlt")
+# Auch bei Fehlern vor dem Skript keine automatische Telegram-Meldung.
+for name in ["tages-update", *NAMEN]:
+    workflow = WF(name)
+    ok("api.telegram.org" not in workflow and "secrets.TELEGRAM_" not in workflow, f"{name}: Telegram-Versand darf nicht automatisch laufen")
 # Büro-Pflege im Tages-Update: Tests laufen schon bei jedem PR, der tägliche Aufruf überspringt sie, der Pflege-Schritt läuft trotzdem.
 bp = WF("buero-tagespflege")
 ok("tests: 'nein'" in tages.split("buero-pflege:")[1].split("\n\n")[0], "tages-update: buero-pflege ohne tests: false")

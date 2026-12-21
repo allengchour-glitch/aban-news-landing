@@ -6,11 +6,11 @@
 Ablauf:
   1. In Telegram «@BotFather» öffnen → /newbot → Namen wählen → den langen Token kopieren («123456789:AA…»).
   2. Dieses Programm fragt den Token. Die Eingabe bleibt UNSICHTBAR (richtig so; Rechtsklick fügt ein). Den Token nie in einen Chat schicken.
-  3. Es zeigt einen Einmalcode. Du schickst diesen Code deinem neuen Bot. So findet das Programm DEINEN Chat.
+  3. Öffne den Einmallink auf dem PC und tippe in Telegram auf «Start». So findet das Programm deinen privaten Chat.
   4. Der Bot schickt dir darauf eine Bestätigungszahl. Die gibst du im Fenster auf dem PC ein: nur wer am PC sitzt UND den Chat besitzt, kommt durch
      (hätte sich ein Fremder mit dem Code vor dich gedrängt, bekäme er die Zahl, nicht du: nichts wird gespeichert).
-  5. Es speichert Token und Chat-Nummer für dein Windows-Benutzerkonto (setx) und schickt eine Testnachricht.
-  6. Cockpit-Fenster schliessen und cockpit.bat neu öffnen. Danach in Telegram: /uebersicht, /status, /profit, /handy, /stop …
+  5. Es speichert Token und Chat-Nummer für dein Windows-Benutzerkonto (setx).
+  6. Cockpit-Fenster schliessen und cockpit.bat neu öffnen. Danach in Telegram mit /start das Menü öffnen.
 
 Der Token steht nie in einer Ausgabe oder Fehlermeldung (Telegram trägt ihn in der Adresse: Fehler werden darum nur als Typ und Nummer gezeigt).
 Nur Python-Standardbibliothek; im Test läuft alles gegen einen simulierten Telegram-Server."""
@@ -164,9 +164,13 @@ def lauf(token, ausgabe=print, basis=BASIS, speichern=setx, code=None, warte_s=W
         return 1
     ausgabe(f"✅ Bot gefunden: @{name}" if name else "✅ Bot gefunden.")
     code = code or neuer_code()
-    ausgabe(f"\nJetzt in Telegram deinem Bot @{name or 'dein Bot'} diese Nachricht schicken (genau so):\n\n    {code}\n\nIch warte bis zu {warte_s // 60} Minuten …")
+    if not re.fullmatch(r"[A-Za-z0-9_]+", name):
+        ausgabe("❌ Der Bot hat keinen gültigen Nutzernamen.")
+        return 1
+    ausgabe(f"\nÖffne den Einmallink selbst und tippe in Telegram auf «Start». Nicht weitergeben.\n"
+            f"https://t.me/{name}?start={code}\nIch warte bis zu {warte_s // 60} Minuten …")
     try:
-        treffer = chat_finden(basis, token, code, warte_s=warte_s, uhr=uhr, schlafen=schlafen)
+        treffer = chat_finden(basis, token, "/start " + code, warte_s=warte_s, uhr=uhr, schlafen=schlafen)
     except TelegramFehler as ex:
         if ex.code == 409 and "webhook" in ex.text.lower():
             ausgabe("❌ Für diesen Bot ist ein Webhook eingerichtet (eine andere Software nutzt ihn). Lege bei @BotFather mit /newbot einen neuen Bot an.")
@@ -178,7 +182,7 @@ def lauf(token, ausgabe=print, basis=BASIS, speichern=setx, code=None, warte_s=W
             ausgabe(f"❌ Telegram meldet einen Fehler ({ex.code}).")
         return 1
     if treffer is None:
-        ausgabe("⏳ Es kam nichts an. Bitte nochmals starten und den Code deinem Bot in einem privaten Chat schicken (nicht in einer Gruppe, nicht weitergeleitet).")
+        ausgabe("⏳ Es kam nichts an. Bitte nochmals starten und über den Einmallink im privaten Chat auf «Start» tippen.")
         return 2
     chat, vorname = treffer
     ausgabe(f"✅ Gefunden: Chat von {vorname or 'dir'}.")
@@ -202,13 +206,7 @@ def lauf(token, ausgabe=print, basis=BASIS, speichern=setx, code=None, warte_s=W
         ausgabe(f"⚠️ Der Token ist gespeichert, die Chat-Nummer NICHT ({text}). Telegram bleibt aus, bis du in der Eingabeaufforderung eingibst:  setx TELEGRAM_CHAT_ID \"{chat}\"")
         return 1
     env["TELEGRAM_CHAT_ID"] = chat
-    try:
-        senden(basis, token, chat, "✅ Krypto-Cockpit verbunden. Probier /uebersicht, /status, /profit oder /hilfe. Der Not-Aus ist /stop.")
-    except TelegramFehler as ex:
-        ausgabe(f"⚠️ Alles ist gespeichert, aber die Testnachricht ging nicht raus ({ex.code}). Nach dem Neuöffnen des Cockpits in Telegram /uebersicht schicken, um es zu prüfen.")
-        return 1
-    ausgabe("✅ Testnachricht gesendet: schau in Telegram.")
-    ausgabe("\nFertig. Jetzt das Cockpit-Fenster schliessen und cockpit.bat neu öffnen. Danach in Telegram /uebersicht schicken.")
+    ausgabe("✅ Gespeichert. Jetzt das Cockpit-Fenster schliessen und cockpit.bat neu öffnen. In Telegram öffnet /start das Menü.")
     return 0
 
 

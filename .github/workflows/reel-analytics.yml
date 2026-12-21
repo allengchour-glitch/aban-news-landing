@@ -1,7 +1,7 @@
-name: Reel Analytics (Täglicher Telegram-Report + Tagesreel)
+name: Reel Analytics
 
-# Schickt TÄGLICH einen Report (Bestellungen/Umsatz + Reel-Queue) per Telegram — plus 1 Reel als Video.
-# Secrets (optional): SHOPIFY_SHOP, SHOPIFY_ADMIN_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+# Prüft Bestellungen, Umsatz und Reel-Queue.
+# Secrets (optional): SHOPIFY_SHOP, SHOPIFY_ADMIN_TOKEN.
 # Ohne Secrets = nur Log, kein Fehler.
 
 on:
@@ -27,7 +27,5 @@ jobs:
           SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DAYS: '7'
         run: node automation/reel-analytics.mjs
