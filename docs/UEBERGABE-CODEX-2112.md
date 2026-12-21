@@ -3,6 +3,9 @@
 Betreiber am 21.12.2026 ~19:05 UTC, wörtlich: «speichere für codex».
 Das ist der **aktuelle Einstieg**. Die Übergaben vom 08.12. (`docs/UEBERGABE-CODEX-0812.md`) und 27.11. (`docs/UEBERGABE-CODEX-2711.md`) bleiben für Zugänge, Fortura und Fallen gültig; **wo sie diesem Blatt widersprechen, gilt dieses Blatt.** Regeln für Codex: `AGENTS.md`. Kern-Gedächtnis: `CLAUDE.md` (nur den Block «Aktueller Stand») und `GEDAECHTNIS-JOURNAL.md` (neueste Abschnitte oben; Suche `python3 tools/gedaechtnis.py "stichwort"`).
 
+## ✅ NACHTRAG 21.12. ~22:10 UTC — Claude arbeitet WIEDER (Betreiber: «fable 5.2 aktiv für alles machen, bis 1 verkauf kommt»)
+Der Stopp-Nachtrag unten ist überholt: Routinen sind wieder an, die 8 gestoppten Workflows sind um ~22:10 UTC wieder aufgenommen (Google-Daten-Nachbesserung, Personen-Bilder 2 Jacken, Erotik-Tor, Suchtexte/Tabellen, Suno-Musik, CJ-Lager-Reserve, Medien-Eingang, Konnektoren-Nachbesserung). **§4 gilt wieder: diese Objekte nicht anfassen.** Der Rückbau am 25.12. und der Werbe-Entwurf am 26.12. laufen wieder über Claude. Fällt Claude erneut aus (Limit), gilt der Stopp-Nachtrag.
+
 ## ⛔ NACHTRAG 21.12. ~19:15 UTC — Claude-Wochenlimit 99 % (Screenshot des Betreibers), Reset 27.12. 21:00 Zürich
 **Codex übernimmt allein bis 27.12. abends.** Claude hat alle 9 laufenden Workflows um ~19:15 UTC GESTOPPT (Google-Daten-Nachbesserung, Suchtexte/Tabellen, Suno-Musik, CJ-Lager-Reserve, Medien-Eingang, Erotik-Tor, Konnektoren-Nachbesserung, Personen-Bilder 2 Jacken, Übergabe-Prüfung). Ihre Änderungen liegen **halbfertig und NICHT committet** im Arbeitsbaum des Claude-Containers (Syntax aller geänderten .py/.mjs/.sh geprüft: ok) — Codex sieht sie nicht und baut darauf nicht auf. §4 gilt damit als «gestoppt, unfertig»: nichts davon ist freigegeben.
 **Zuerst prüfen (nur lesen, dann ggf. zurück):**

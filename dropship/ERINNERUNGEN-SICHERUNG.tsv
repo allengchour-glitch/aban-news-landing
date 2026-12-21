@@ -168,3 +168,4 @@ trig_01UAb8U5BjUHaZ4LTPKQEBDt	einmal	2027-02-01T07:43:00Z	CJ-Queue: Frühling/Mu
 trig_01XQdM2E2k9m2ctxoUZBCrQy	cron	CRON_TZ=Europe/Zurich 52 10 * * *	Werbe-Wache täglich	Ablauf dropship/ads_tageswache_prompt.txt (Grenzen CHF 10/Tag, HYPD nur mit seinem Ja), ersetzt ab 22.12. die Einmal-Kette
 trig_017VNz7G4KPkWaZZifykhrSc	cron	40 4 * * *	Index-Runde täglich	Skill betreiber-seite A0 Schritte 1–7 (Workflow .claude/workflows/index-runde.js, Quittung, Haken von gestern, Nachmessung); angelegt 21.12. 18:58 UTC, Betreiber «index in 24 h automatisieren»
 trig_01Rza81zshjwMFyoXk5gpHE7	einmal	2026-12-21T20:59:00Z	Weiter verbessern bis Verkauf	Kette +120 min (Bestell-Ampel, Dispute, Zoho LUCID/IOSS, Index-Haken, offene Aufträge 21.12., Nachfolger + TSV)
+trig_01WJYh15F7p3N2dXDJJh6nov	einmal	2026-12-22T00:10:00Z	Weiter verbessern bis Verkauf	Kette +120 min, neu nach «fable 5.2 aktiv für alles» (21.12. ~22:10 UTC); Routinen wieder an, 8 Workflows wieder aufgenommen
