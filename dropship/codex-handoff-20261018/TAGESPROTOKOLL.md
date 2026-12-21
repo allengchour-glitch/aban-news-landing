@@ -5679,3 +5679,20 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Vorlauf | Shop, Marke und drei bestehende Beiträge geprüft. | Instagram 471877812 und TikTok 471833859 PUBLISHED, Privatstellung unbekannt. TikTok 471834354 PENDING. Keine Änderung im Planer. |
 
 [LUXESTYLE_R505_20261220_UEBERGABE]
+
+## 21.12.2026
+
+### 10.39 Uhr Zürich · R506 · Vormittag
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 · LX1059 | Shopify chronologisch bis 10.22.28 Uhr und Gmail einschliesslich Fortura und BFS geprüft. | Seit 20.12. 09.38.20 Uhr keine neue Bestellung in diesem Fenster. Wache offen. #1059 UNFULFILLED, Versand ungeklärt. Keine neue UID-Antwort. |
+| Metricool | Marke, sechs Kanäle und 189 UUIDs im Verlauf ab 14.12. geprüft. [YouTube](https://www.youtube.com/shorts/Sxsgp9NwQLM) und [TikTok](https://www.tiktok.com/@luxestyle.ch/video/7721649860717415713) heute aus bestehender Planung publiziert. | 98 automatische Termine bis Ende 28.12., keine Dublette im Vergleich. Threads 21.–28. offen. Am 28. auch Instagram, Facebook und Pinterest offen. Drei frühere YouTube-Fehler wegen Uploadlimit bestätigt. Kein eigener Versand. |
+| VORLAUF | 471834686, UUID 7671219003708490003, 13.05 Uhr. Video, Ton und 18 Varianten verglichen. Lokale Vorprüfung um Filmfehler ergänzt. | Im Film und Text ab CHF 30.90, kaufbar ab CHF 36.90. rueckhol-0907. Einzelentscheid erfragt. 34 Tests bestanden, ohne Deployment. Zehn spätere TikToks mit Originalton 0. Details in addendum506. |
+| SEO-KAUFWEG | [ActiveBand](https://luxestyle.ch/fr/products/fitness-tracker-activeband-herzfrequenz-schrit-635800?variant=56052115964289) 13 Bildtexte, [Schraubpuzzle](https://luxestyle.ch/fr/products/kreatives-schraubpuzzle-set-fur-kinder-c800b9?variant=55889992384897) 24 FR-Werte, [Gesichtsmassagegerät](https://luxestyle.ch/fr/products/gesichtsmassagegerat-mit-mikrostrom-732224?variant=68462460109191) sechs FR-Werte ergänzt. Je ein Direktziel erhalten. | 43/43 Admin, öffentlich DE/FR nachgeprüft. 26 mobile Auswahlzustände bei Tracker und Puzzle bestanden. Bio-Regal 156 Produkte, Gerät von 41 auf 4. Auf vier Kurzlinks vorne neu sichtbar, je 37 verschiedene Ziele. Vergleich frühestens 29.12. |
+| ADS-KAUFWEG · MERCHANT-CH | Google, Meta und TikTok getrennt geprüft. ActiveBand als positive Produktgruppe und für beide CH-Ziele bestätigt. | 20.12. Google Shopping 22 Klicks für CHF 9.10. Kaufziel ohne Tageszeile. Schmuck extern pausiert. R497 bleibt Entwurf bis 15.07 Uhr. DE-Suchtext abgebrochen, Zustimmung aus R479 offen. Meta ohne Kostenzeile, Windsor gesperrt, GSC-CH offen. |
+| FOTOTASSE-CH · CJ-EU | 325 und 444 ml, vier DE/FR-Seiten und acht simulierte Formularfälle geprüft. CJ-Helfer und Wächter gegengeprüft. | Alle Tests bestanden. Druck, Fracht, Steuern, echte CHF-Messung und CHF 21 Gesamtbudget für sieben Tage offen. CJ-Lesezugriff fehlt. |
+| Klaviyo | Beide Verbindungen, Newsletter-Einstieg und vier DNS-Werte geprüft. | UNAUTHORIZED. Placed Order, Flow-Report, Welcome-Anbindung und Bestell-Sync offen. DNS 4/4 korrekt. |
+| SOCIAL_WACHSTUM_1212 · Cascade | 14.–20.12. kanalweise ausgewertet, Referenz und Suno A geprüft. Vier Texte mit 48 Marken in drei Formaten synchronisiert. R500 separat als interne Hörprobe. | Damenuhr 8 Speicherungen, 4 Teilungen, bezahlter Anteil offen. Nur Einstiegsfrage testen, ab 72 h nach Publikation prüfen. Originale A/B/C und Rechte fehlen. Keine MP4. Nächste Prüfung der 12.15- und 13.05-Uhr-UUIDs im bestehenden Lauf. |
+
+[LUXESTYLE_R506_20261221_VORMITTAG]
