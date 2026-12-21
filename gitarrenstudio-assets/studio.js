@@ -440,7 +440,8 @@
   }
   function tap(k){
     const t=Sound.audible();
-    Sound.pad(k).catch(fail);
+    const id=serial;
+    Sound.pad(k,at=>{if(!action&&serial===id)Handbild.einzelanschlag(k,at,bpm)}).catch(fail);
     light(k);
     const btn=$('pads').querySelector('[data-pad="'+k+'"]');
     if(btn){btn.classList.add('flash');setTimeout(()=>btn.classList.remove('flash'),120)}
@@ -583,7 +584,7 @@
           if(id!==serial)return;
           cells.forEach(e=>e.classList.remove('on'));
           if(!$('notenband').hidden)Notenband.light($('notenband'),-1);
-          Handbild.stop();action='';clock=null;controls();$('status').textContent='Fertig';
+          Handbild.ausklingen();action='';clock=null;controls();$('status').textContent='Fertig';
           if(echo)cue(null);
           if(practice)grade();
         }
@@ -792,7 +793,8 @@
     '<button data-example="'+k+'" data-note="'+k+'"><i></i>'+names[k]+'</button>').join('');
   all('[data-example]').forEach(btn=>btn.onclick=()=>{
     stop();const k=btn.dataset.example;
-    Sound.pad(k).catch(fail);
+    const id=serial;
+    Sound.pad(k,at=>{if(!action&&serial===id)Handbild.einzelanschlag(k,at,bpm)}).catch(fail);
     btn.classList.add('flash');
     setTimeout(()=>btn.classList.remove('flash'),350);
   });
@@ -890,6 +892,7 @@
   // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
   const url=new URL(location.href),lupe=url.searchParams.get('lupe');
   const live=url.searchParams.get('live')==='1',linksLupe=url.searchParams.get('hand')==='links';
+  const saitenLupe=url.searchParams.get('welle')==='1';
   const ganzerBeat=url.searchParams.get('lehrer')==='beat'&&l.slug==='drumming';
   if(ganzerBeat||live||(lupe&&/^[KTgNSXEAD0-6]$/.test(lupe))){
     window.addEventListener('load',()=>{
@@ -898,9 +901,12 @@
       if(ganzerBeat){drill.beat();return}
       if(live){if(!l.solo)$('liveClass').click();return}
       const i=pattern.indexOf(lupe);
-      if(i>=0&&cells[i]&&!$('magnify').disabled)detail(i,cells[i],false,true,linksLupe);
+      if(i>=0&&cells[i]&&!$('magnify').disabled){
+        detail(i,cells[i],false,true,linksLupe);
+        if(saitenLupe)Zeitlupe.schwingung();
+      }
     },{once:true});
-    if(ganzerBeat)url.searchParams.delete('lehrer');else if(live)url.searchParams.delete('live');else {url.searchParams.delete('lupe');url.searchParams.delete('hand')}
+    if(ganzerBeat)url.searchParams.delete('lehrer');else if(live)url.searchParams.delete('live');else {url.searchParams.delete('lupe');url.searchParams.delete('hand');url.searchParams.delete('welle')}
     history.replaceState(history.state,'',url);
   }
 })();

@@ -54,6 +54,96 @@ window.Zeitlupe=(()=>{
   const finger=['','Zeigefinger','Mittelfinger','Ringfinger','Kleiner Finger'];
   const saiten=['','e','H','G','D','A','E'];
   const akkord={E:'Em',A:'Am',D:'D'};
+  const lupe=$('saitenLupe'),welle=$('wellenStart'),regler=$('wellenRegler');
+  let einzeln=null,wellenlauf=false;
+  // In der Lupe bleiben wir zeitlich vor dem Kontakt mit der nächsten
+  // Saite. So zeigt die Hand nur den gewählten Einzelton.
+  function einzelnWaehlen(nr){
+    const note=SAITE[symbol],tab=active.tab[symbol]?.trimEnd();
+    if(!note&&!tab){einzeln=null;lupe.hidden=true;return}
+    if(note)nr=note.string;
+    else if(!nr)nr=tab.length;
+    const bund=note?.fret??Number(tab[nr-1]),hz=Nah.frequenz(nr,bund);
+    const ton=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'][([0,4,11,7,2,9,4][nr]+bund)%12];
+    einzeln={nr,bund,hz,ton,solo:!!note,ms:note?0:(tab.length-nr)*15,
+      dauer:Math.max(1,Math.floor(.011*hz))/hz};
+    $('wellenTon').textContent='Saite '+nr+' · '+ton+' · '+Math.round(hz)+' Hz';
+    $('wellenBund').textContent=bund?bund+'. Bund':'Sattel';
+    lupe.hidden=false;
+  }
+  function wellenPhase(u){
+    const {nr,bund,solo,ms,dauer}=einzeln;
+    const alter=u*dauer;
+    const {ort,wert}=Nah.wellenform(nr,bund,alter,solo);
+    // Längenmassstab horizontal, Ausschlag in Zentimetern vergrössert.
+    const x=t=>(6+308*t).toFixed(2),y=t=>(28-115*wert(t)).toFixed(2);
+    let pfad='M6 28';
+    for(let i=1;i<=90;i++)pfad+='L'+x(i/90)+' '+y(i/90);
+    $('wellenDraht').setAttribute('d',pfad);
+    $('wellenOrt').setAttribute('d','M'+x(ort)+' 3V53');
+    $('wellenPunkt').setAttribute('cx',x(ort));
+    $('wellenPunkt').setAttribute('cy',y(ort));
+    const zeit=(alter*1000).toFixed(2).replace('.',',')+' ms';
+    $('wellenZeit').textContent='Nach dem Anschlag · '+zeit;
+    regler.value=Math.round(u*1000);regler.setAttribute('aria-valuetext',zeit);
+    display(ms+alter*1000,null,{nr,welle:true,alter});
+  }
+  function wellenTaste(text,laeuft=false){
+    wellenlauf=laeuft;
+    welle.querySelector('use').setAttribute('href',laeuft?'#stop':$('wellensicht').hidden?'#wave':'#play');
+    welle.lastElementChild.textContent=text;
+  }
+  function welleHalt(){
+    cancelAnimationFrame(frame);
+    wellenTaste('Erneut');
+  }
+  function aufklappen(still=false){
+    if(!einzeln||!active)return;
+    interrupt();Sound.stop();
+    const id=version,{nr,bund}=einzeln;
+    $('wellensicht').hidden=$('wellenZu').hidden=false;
+    welle.setAttribute('aria-expanded','true');
+    if(lastView!=='rechts')document.querySelector('[data-cam="rechts"]').click();
+    if(!active||id!==version)return;
+    targets.hidden=true;
+    const manuell=still||reduced.matches;
+    wellenTaste(manuell?(reduced.matches?'Anhören':'Abspielen'):'Stopp',!manuell);
+    wellenPhase(manuell ? .2 : 0);
+    if(still)return;
+    Sound.tone('n'+nr,bund,start=>{
+      if(id!==version||manuell)return;
+      function lauf(){
+        if(id!==version||!wellenlauf)return;
+        const u=Math.min(1,Math.max(0,(Sound.audible()-start)/3.1));
+        wellenPhase(u);
+        if(u<1&&id===version)frame=requestAnimationFrame(lauf);
+        else if(id===version)welleHalt();
+      }
+      frame=requestAnimationFrame(lauf);
+    }).catch(()=>{if(id===version){welleHalt();tip.textContent='Ton nicht verfügbar. Ziehe den Regler von Hand.'}});
+  }
+  welle.onclick=()=>{
+    if(wellenlauf){welleHalt();Sound.stop();return}
+    aufklappen();
+  };
+  regler.oninput=()=>{welleHalt();Sound.stop();wellenPhase(regler.valueAsNumber/1000)};
+  $('wellenZu').onclick=()=>{interrupt();display(einzeln.ms);welle.focus({preventScroll:true})};
+  function einzelton(nr){
+    interrupt();Sound.stop();einzelnWaehlen(nr);
+    const id=version,{ms,bund,ton}=einzeln;
+    display(ms,null,{nr,alter:0});
+    tip.textContent='Saite '+nr+' · '+(bund?bund+'. Bund':'leer')+' · Ton '+ton+'.';
+    Sound.tone('n'+nr,bund,begin=>{
+      if(id!==version||reduced.matches)return;
+      function ring(){
+        if(id!==version)return;
+        const alter=Math.max(0,Sound.audible()-begin);
+        display(ms,null,{nr,alter});
+        if(alter<.6&&id===version)frame=requestAnimationFrame(ring);
+      }
+      frame=requestAnimationFrame(ring);
+    }).catch(()=>{if(id===version)tip.textContent='Einzelton nicht verfügbar.'});
+  }
   // Finger, Saite, Bund, Kontaktpunkt der Haut. In der Dämpfhaltung
   // liegen die Kontakte auf Kanten zwischen zwei Modellpunkten.
   const griffe={
@@ -122,13 +212,7 @@ window.Zeitlupe=(()=>{
       btn.onclick=()=>{
         if(speaking)return;
         if(saitenfolge){
-          interrupt();Sound.stop();
-          display((reihe[0].nr-nr)*15);
-          const ton=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'][([0,4,11,7,2,9,4][nr]+bund)%12];
-          tip.textContent='Saite '+nr+' · '+(bund?bund+'. Bund':'leer')+' · Ton '+ton+'.';
-          zeigePhase=null;
-          const id=version;
-          Sound.tone('n'+nr,bund).catch(()=>{if(id===version)tip.textContent='Einzelton nicht verfügbar.'});
+          einzelton(nr);
         }else{
           wahl=wahl===nr?0:nr;
           zeigePhase=null;
@@ -261,6 +345,14 @@ window.Zeitlupe=(()=>{
   }
   function interrupt(){
     ++version;
+    if(!$('wellensicht').hidden){
+      Sound.stop();
+      $('wellensicht').hidden=$('wellenZu').hidden=true;
+      welle.setAttribute('aria-expanded','false');
+      wellenTaste('Saitenlupe');
+      targets.hidden=false;
+      zeigePhase=null;
+    }
     if(vergleich){
       vergleich=false;folge.setAttribute('aria-pressed','false');
       folge.querySelector('use').setAttribute('href','#play');
@@ -287,6 +379,7 @@ window.Zeitlupe=(()=>{
   }
   function close(){
     if(!active)return;
+    if(einzeln)Sound.stop();
     active=null;
     interrupt();
     stage.classList.remove('studying');
@@ -298,11 +391,14 @@ window.Zeitlupe=(()=>{
     active.exit();
     $('status').textContent='3D fehlt · Ton & Tabs aktiv';
   }
-  function display(ms,paar=null){
+  function display(ms,paar=null,auszug=null){
     range.value=Math.round(ms);
     const value=range.valueAsNumber;
     range.setAttribute('aria-valuetext',value===0?'Kontakt':Math.abs(value)+' Millisekunden '+(value<0?'vor':'nach')+' dem Anschlag');
-    Handbild.inspect(symbol,value/1000,project,failed,paar||vergleich,griff,active.links,zoomziel);
+    // Die Eingabe zeigt ganze Millisekunden, die Animation folgt auch
+    // bei hohen Tönen dem ungerundeten Zeitpunkt der Audiouhr.
+    const zeit=auszug?ms:value;
+    Handbild.inspect(symbol,zeit/1000,project,failed,paar||vergleich,griff,active.links,zoomziel,auszug);
   }
   function contact(){
     interrupt();
@@ -327,7 +423,7 @@ window.Zeitlupe=(()=>{
         // Auch langsame Geräte zeigen mindestens ein Bild am Anschlag.
         const contact=!contactSeen&&ms>=0;
         if(contact)contactSeen=true;
-        display(contact?0:Math.min(limit,Math.max(-limit,ms)));
+        display(contact?0:Math.min(limit,Math.max(-limit,ms)),null,{viertel:true});
         if(id!==version)return;
         if(ms<limit||contact)frame=requestAnimationFrame(tick);
         else interrupt();
@@ -345,7 +441,7 @@ window.Zeitlupe=(()=>{
     targets.dataset.note=panel.dataset.note=k;
     $('detailName').textContent=SAITE[k]?.name||active.names[k];
     for(const el of picks.children)el.setAttribute('aria-pressed',String(el.dataset.note===k));
-    aufbauen(schritt);
+    aufbauen(schritt);einzelnWaehlen();
   }
   function choose(k,auto,still=false){
     interrupt();auswahl(k);
@@ -457,5 +553,5 @@ window.Zeitlupe=(()=>{
   document.addEventListener('keydown',e=>{
     if(active&&e.key==='Escape'){e.preventDefault();exit()}
   });
-  return {open,close};
+  return {open,close,schwingung:()=>aufklappen(true)};
 })();
