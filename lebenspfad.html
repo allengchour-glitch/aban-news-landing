@@ -360,6 +360,9 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
+<script src="/js/mp.js?v=duo2"></script>
+<script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+<script src="/js/koop-wechsel.js?v=2"></script>
 <script src="/js/arcade-net.js?v=1"></script>
 <script>
 (function(){
@@ -2529,7 +2532,7 @@ function showEnd(){
 // ===================== Musik: echte Produktion (Piano + Streicher, automation/music/produce) =====================
 var music={on:false};
 var MUS=new Audio("/audio/premium.mp3");MUS.loop=true;MUS.volume=0;MUS.preload="none";
-function musicStart(){if(music.on)return;music.on=true;MUS.play().catch(function(){});}
+function musicStart(){if(window.koopBeendet||music.on)return;music.on=true;MUS.play().catch(function(){});}
 function updMusic(dt){
   if(!music.on){if(running&&!muted&&OPT.music)musicStart();return;}
   // Lebensabend (Kapitel 7-8): Musik dezenter
@@ -2991,6 +2994,7 @@ window.__lp={
 if(window.LPInstanceChunks)window._lpInstanceBatches=LPInstanceChunks(THREE,scene.children.filter(function(m){return m.isInstancedMesh;}),{chunkSize:48});
 var last=performance.now();
 function loop(now){
+  if(window.koopBeendet)return;
   requestAnimationFrame(loop);
   var rawDt=(now-last)/1000,dt=Math.min(0.05,rawDt);last=now;window._lastLoopT=now; // Schwarm-4: Lebenszeichen der Simulation (Checksum/Sync-Sender prüfen das)
   if(lpLocalPaused())return;
@@ -3630,7 +3634,49 @@ function netKick(idx){if(!NET.host||idx<1||NET.started||(G&&running))return fals
   setTimeout(function(){try{c.close();}catch(e){}},150);return true;}
 function netMyName(){var el=document.getElementById("netName");var n=(el&&el.value.trim())||"Spieler";return n.slice(0,12);}
 // Erst die alte Verbindung abmelden, dann schliessen. PeerJS kann "close" synchron auslösen.
+// Für eine Partie zu zweit bleibt der Peer von Lebenspfad auch beim Spielwechsel offen.
+var lpWire=null,lpRoom=null;
+function lpKanal(){
+  if(lpWire||!window.KoopAnbinden||NET.names.length!==2||NET.bots?.some(Boolean))return;
+  var data=[],states=[];
+  lpWire={
+    role:NET.host?"host":"join",code:NET.code,status:"connected",
+    send:netSend,sendFast:netSend,onMessage:f=>data.push(f),onStatus:f=>states.push(f),
+    receive:m=>data.forEach(f=>f(m)),
+    update(st){if(st===this.status)return;this.status=st;states.forEach(f=>f(st));},
+    close:netDisconnect
+  };
+  lpRoom=window.KoopAnbinden(lpWire);
+}
+addEventListener("koopwechsel",function(){
+  window.koopBeendet=true;MUS.pause();music.on=false;voiceStop();clearInterval(NET._chk);
+},{once:true});
+window.KoopStart=function(s){
+  NET.host=s.role==="host";NET.my=NET.host?0:1;NET.code=s.code;
+  var c={open:true,_idx:1,send:text=>s.send(JSON.parse(text)),close:()=>s.close()};
+  NET.conns=[c];
+  s.onStatus(function(st){
+    c.open=st==="connected";
+    if(c.open&&!NET.host)s.send({t:"beitritt",n:netMyName(),cfg:loadChar(0)});
+    if(NET.on){NET.present=[NET.host||c.open,!NET.host||c.open];netCheckPause();}
+  });
+  s.onMessage(function(m){
+    if(!m||typeof m!=="object")return;
+    if(!NET.host){netApply(m);return;}
+    if(m.t==="beitritt"){
+      if(NET.started){netSyncTo(c);netBroadcastPres();return;}
+      NET.names=[netMyName(),String(m.n||"Gast").replace(/[<>]/g,"").slice(0,12)];
+      NET.ready=[true,true];NET.cfgs=[loadChar(0),sanCfg(m.cfg)||loadChar(1)];
+      NET.on=true;netLaunch();return;
+    }
+    if(m.t==="resync"){netSyncTo(c);return;}
+    if(!["roll","pick","chat","emo","meetact"].includes(m.t))return;
+    if((m.t==="roll"||m.t==="pick")&&G&&G.turn!==1)return;
+    m.i=1;netOnMsg(m,c);
+  });
+};
 function netDisconnect(){
+  lpRoom?.dispose();lpRoom=lpWire=null;
   var peer=NET.peer;NET.peer=null;NET.conns=[];NET._signalLost=false;
   clearInterval(NET._hb);clearTimeout(NET._tmo);clearTimeout(NET._retryT);clearTimeout(NET._reTO);
   try{voiceStop();}catch(e){}try{if(peer)peer.destroy();}catch(e){}
@@ -3674,7 +3720,7 @@ function netGuestChannel(peer,c,connected){
   function active(){return NET.peer===peer&&NET.conns[0]===c;}
   function lost(){
     if(!active())return;
-    NET.conns=[];clearInterval(NET._hb);
+    NET.conns=[];lpWire?.update("lost");clearInterval(NET._hb);
     try{c.close();}catch(e){}
     if(connected&&!c._lpOpened)return; // Der erste Beitritt hat einen eigenen Retry-Timer.
     netConnInfo();
@@ -3697,6 +3743,9 @@ function netGuestChannel(peer,c,connected){
     try{var m=JSON.parse(d);}catch(e){return;}
     if(!m||typeof m!=="object")return;
     if(m.t==="welcome"||m.t==="sync"){NET._reTries=0;c._needsSync=false;}
+    if(m.t==="pong"||m.t==="sync")lpWire?.update("connected");
+    if(m.t==="__aban_pair1"){lpWire?.receive(m);return;}
+    if(window.koopBeendet&&m.t!=="pong")return;
     netApply(m);
   });
 }
@@ -3829,7 +3878,7 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
         if(!NET.started||ri<1||ri>=NET.names.length||NET.owners[ri]!==c.peer){ // wirklich ungültig -> ablehnen (Slot 0 = Host, nie per Rejoin)
           try{c.send(JSON.stringify({t:"full"}));}catch(e){}
           NET.conns.splice(NET.conns.indexOf(c),1);setTimeout(function(){c.close();},250);return;}
-        c._idx=ri;
+        c._idx=ri;lpWire?.update("connected");
         if(NET.present)NET.present[ri]=true;
         if(window._cardOpts&&G&&G.turn===ri){try{sendPick((Math.random()*window._cardOpts.length)|0);}catch(e){} /* 🩹 Schwarm-P1: offene Karte des Rückkehrers auflösen — sonst hing der Zug bis zum AFK-Timeout (~2,5 Min Gummiband) */
           (function warte(n){ /* Schwarm-4: Snapshot erst NACH verarbeiteter Auto-Wahl + Zugende ziehen — sonst kehrt der Gast einen halben Zug hinter dem Host zurück (sofortiger Desync) */
@@ -3838,6 +3887,8 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
         else{netSyncTo(c);netBroadcastPres();netConnInfo();}
         if(G&&G.players[ri])chatAdd("System",G.players[ri].name+" ist wieder da");return;}
       if(c._idx==null)return;
+      if(m.t==="__aban_pair1"){lpWire?.receive(m);return;}
+      if(window.koopBeendet&&m.t!=="ping")return;
       if(m.t==="bye"&&!NET.started){c._leaving=true;removeGuest();try{c.close();}catch(e){}return;}
       if(m.t==="resync"){netSyncTo(c);return;} // Gast hat Desync erkannt -> Snapshot nachliefern
       if(m.t==="ping"){try{c.send(JSON.stringify({t:"pong",ts:m.ts}));}catch(e){}return;} // gezielte Ping-Antwort
@@ -3852,7 +3903,7 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
       var wasIdx=c._idx,ci=NET.conns.indexOf(c);
       if(NET.peer!==peer||ci<0)return;
       NET.conns.splice(ci,1);
-      if(wasIdx==null)return;
+      if(wasIdx==null)return;lpWire?.update("lost");
       if(NET.on&&running){ // im laufenden Spiel: NICHT auto-rauswerfen -> Präsenz melden + ggf. pausieren (Reconnect möglich)
         if(wasIdx!=null&&G&&G.players[wasIdx])announce("📴 "+G.players[wasIdx].name+" ist getrennt — warte …","#ffb46e");
         netBroadcastPres();
@@ -4126,7 +4177,7 @@ function beginNet(init){
   g0.goal=null; // 🎯 zufälliges freshState-Ziel verwerfen -> begin() setzt es seed-deterministisch (sonst hat jeder Client ein anderes Rundenziel)
   for(var i=0;i<g0.players.length;i++){g0.players[i].name=init.names[i];
     if(init.bots&&init.bots[i])g0.players[i].bot=true;} // 🤖 Robo-Sitze auf ALLEN Clients markieren
-  begin(g0,true);   /* frische Online-Runde, keine Fortsetzung */
+  begin(g0,true);lpKanal();   /* frische Online-Runde, keine Fortsetzung */
   document.getElementById("chatToggle").style.display="block";
   chatAdd("System","Online-Spiel gestartet — viel Glück! Du bist "+init.names[NET.my]+".");
   rollBtn.disabled=!myTurn();

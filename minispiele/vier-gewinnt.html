@@ -124,9 +124,13 @@
   </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
-  const COLS = 7, ROWS = 6;
+
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+  if(window.DuoClock)window.DuoClock.turn=()=>current;
+const COLS = 7, ROWS = 6;
   const canvas = document.getElementById('board');
   const ctx = canvas.getContext('2d');
   let cell, pad, W, H;

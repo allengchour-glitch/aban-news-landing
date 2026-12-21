@@ -145,9 +145,13 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+  if(window.DuoClock)window.DuoClock.turn=()=>buzzed;
+
 
   var QUESTIONS = [
     { q: "Welche Farbe hat der Himmel bei schönem Wetter?", a: ["Blau","Grün","Lila"], c: 0 },

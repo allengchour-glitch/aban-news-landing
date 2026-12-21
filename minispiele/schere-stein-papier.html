@@ -156,9 +156,12 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var EMO = { schere:"✌️", stein:"✊", papier:"✋" };
   var NAME = { schere:"Schere", stein:"Stein", papier:"Papier" };
   var TARGET = 3;          // best of 5 -> erster mit 3
