@@ -1,0 +1,73 @@
+/* Die Bühne wechselt ausschließlich auf Wunsch. */
+body,.bg{background:#101424}
+.bg .stars{display:none}
+.top,.wrap{max-width:1192px;padding-inline:clamp(16px,4vw,40px)}
+.wrap{padding-top:12px}
+.top{border-bottom:1px solid #ffffff16}
+.mast,.sign,.program,#openGame{display:flex;align-items:center}
+.mast{justify-content:space-between;gap:18px;flex-wrap:wrap;margin:12px 0 24px}
+.sign{font:bold 30px/1 Georgia,serif;letter-spacing:-1.5px;color:#fff1ce;text-decoration:none;gap:7px}
+.sign svg{margin-right:5px}.sign i{font-weight:400}
+.mast .game-filter{margin:0;border-color:#434659;background:#181d30;border-radius:30px}
+.mast .game-filter a{border-radius:24px;color:#dddff0;min-height:37px;font-weight:600}
+.mast .game-filter a[aria-current]{background:#ffdc9a;color:#221b30}
+.mast .game-filter a:hover:not([aria-current]){background:#34354c}
+.marquee{isolation:isolate;position:relative;overflow:hidden;border-radius:22px;min-height:426px;background:#151126;box-shadow:0 18px 36px -25px #000}
+#poster,.marquee:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:67% 50%;z-index:-2}
+.marquee:after{content:"";z-index:-1;background:linear-gradient(90deg,#100f23fa 1%,#161127e8 23%,#10102199 40%,transparent 65%),linear-gradient(0deg,#100e2199,transparent 24%);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f}
+.caption{padding:50px 5% 94px;width:53%;text-align:left}
+#genre,.library .card .tag{font:700 11px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase}
+#genre{color:#ffcf8f;display:flex;align-items:center;gap:12px}
+#genre:before{content:"";width:24px;height:2px;background:currentColor}
+#bill{font:500 clamp(48px,5.8vw,77px)/.98 Georgia,serif;color:#fff3d9;letter-spacing:-.055em;margin:16px 0;text-wrap:balance}
+#pitch{font:400 16px/1.55 system-ui;max-width:360px;color:#fff5ef}
+#openGame{margin-top:24px;border-radius:10px;gap:25px;width:fit-content;background:#ffda92;color:#2a1830;font-size:16px;font-weight:750;text-decoration:none;padding:11px 22px}
+#openGame span{font-size:23px;line-height:1}
+#openGame:hover{background:#fff1cb}
+.program{position:absolute;left:5%;bottom:24px;gap:20px}
+.program button{cursor:pointer;background:none;color:#d0c8df;font:600 14px system-ui;min-height:42px;border:none;border-bottom:2px solid transparent;padding:0 1px}
+.program button[aria-pressed=true]{border-color:#ffda92;color:#ffda92}
+.program button:hover{color:#fff}
+.marquee :focus-visible,.sign:focus-visible{outline:3px solid white;outline-offset:4px}
+.library .sect,.more-games>summary{font:500 clamp(25px,3vw,38px)/1.2 Georgia,serif;color:#fff3dc;text-shadow:none;letter-spacing:-.03em;text-transform:none;border:0;padding:0;margin:36px 0 15px}
+.library .pbar{background:none;border:0;margin:18px 0 0;padding:0;justify-content:flex-start}
+.pbar .pname{color:#e2deec;border-color:#69667a}
+.library .card .emo{display:none!important}
+.library .card img.print{object-fit:cover;object-position:62% center}
+html:not(.four) .grid-games{gap:22px;margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+html:not(.four) .more-games .grid-games{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:not(.four) .library .card:not(.main-game,.rift){margin:0;flex-flow:column nowrap;align-items:flex-start;text-align:left;gap:0;padding:0 22px 22px;background:#1b2135;box-shadow:none;border:1px solid #ffffff16;overflow:hidden;border-radius:18px}
+html:not(.four) .library .card:has(.print):not([href="/minispiele/"]){grid-column:auto}
+html:not(.four) .library .card[href="/minispiele/"]{grid-column:1/-1}
+html:not(.four) .library .card:not(.main-game,.rift)>img{display:block;width:calc(100% + 44px)!important;max-width:none!important;height:auto!important;aspect-ratio:2.22;object-fit:cover;margin:0 -22px 20px!important;border-radius:0!important;box-shadow:none}
+html:not(.four) .library .card>img.arenaPrint{max-height:220px;object-fit:contain;background:#19182e}
+html:not(.four) .library .card .body{display:flex;flex-direction:column;align-items:flex-start;width:100%}
+html:not(.four) .library .card:not(.main-game,.rift) h2{font:600 25px/1.1 Georgia,serif;letter-spacing:-.02em;color:#fff3dd;margin-bottom:12px}
+html:not(.four) .library .card:not(.main-game,.rift) p{color:#c7cdde;line-height:1.55}
+html:not(.four) .library .card:not(.main-game,.rift) .tag{padding:0;margin:0 0 8px;border:none;background:none;color:var(--c);font-size:10px}
+.library .card:not(.main-game,.rift) .feats{display:none}
+.library .card .play{border-radius:9px;box-shadow:none;font-size:14px}
+.realm-link{display:block;color:#bdbcec;margin-top:20px}
+@media(max-width:900px){
+ html:not(.four) .more-games .grid-games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .caption{width:61%}
+ #poster{object-position:53% center}
+}
+@media(max-width:680px){
+ .mast{gap:14px;margin:6px 0 16px}
+ .sign{font-size:24px}.sign svg{width:30px}
+ .mast .game-filter a{font-size:13px;padding:6px 11px;min-height:32px}
+ .mast .game-filter svg{display:none}
+ .marquee{min-height:0;background:#211b35;border-radius:18px}
+ #poster{height:auto;position:relative;display:block;aspect-ratio:2.08;object-fit:cover}
+ .marquee:after{background:linear-gradient(0deg,#211b35,transparent 34%);bottom:auto;height:auto;aspect-ratio:2.08;box-shadow:none}
+ .caption{width:auto;position:relative;padding:0 21px 15px;margin-top:-14px}
+ #genre{font-size:10px}
+ #bill{font-size:clamp(32px,8.5vw,49px);margin:10px 0;line-height:1.08}
+ #pitch{font-size:14px;line-height:1.48}
+ #openGame{margin-top:16px;width:100%;justify-content:space-between;font-size:15px}
+ .program{position:static;justify-content:space-between;padding:0 22px 14px;gap:4px}
+ .program button{font-size:13px}
+ html:not(.four) .library .grid-games,html:not(.four) .more-games .grid-games{grid-template-columns:minmax(0,1fr);gap:16px}
+ .library .sect,.more-games>summary{margin-top:25px}
+}

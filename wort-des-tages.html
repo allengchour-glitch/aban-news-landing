@@ -74,13 +74,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
 }
 </style>
 <script src="/js/arcade.js?v=2112"></script>
+<link rel="stylesheet" href="/assets/arcade/paper.css">
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wort des Tages · tägliches Worträtsel</span></header>
 <main>
   <h1>Wort des Tages</h1>
-  <p class="lead">Errate das geheime 5-Buchstaben-Wort in 6 Versuchen. Jeden Tag ein neues. <span id="puzzlenr"></span></p>
-  <p class="lead">Grün ✓: richtige Stelle · Gelb ●: andere Stelle · Grau: nicht enthalten.<br>Nur A–Z · Tagesfortschritt bleibt auf diesem Gerät erhalten.</p>
+  <p class="lead">5 Buchstaben · 6 Versuche · täglich neu <span id="puzzlenr"></span></p>
+  <p class="lead">Grün ✓ richtig · Gelb ● versetzt · Grau fehlt</p>
   <div id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="board" role="group" aria-label="Spielfeld"></div>
   <div class="stats">
@@ -90,6 +91,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
   </div>
   <div id="kb" role="group" aria-label="Bildschirmtastatur"></div>
 
+  <small style="margin:8px auto;text-align:center">Nur A–Z · Dein Fortschritt bleibt auf diesem Gerät.</small>
   <aside class="cta" id="endcta" style="display:none">
     <strong id="ctah">Stark gelöst! 🎉</strong>
     <p>Magst du täglich 5 Minuten KI ohne Hype — für Selbstständige? Gratis, werktäglich.</p>

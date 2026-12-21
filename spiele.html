@@ -207,6 +207,7 @@ footer a{color:var(--purple);text-decoration:none}
   .four .library .play{font-size:.82rem;padding-inline:10px}
 }
 </style>
+<link rel="stylesheet" href="/assets/arcade/library.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="glowline"></div><div class="grid"></div></div>
@@ -217,6 +218,7 @@ footer a{color:var(--purple);text-decoration:none}
 </div>
 
 <div class="wrap">
+  <div class="mast"><a href="/spiele.html" class="sign"><svg viewBox="0 0 40 36" width="42" aria-hidden="true"><path fill="#ffad73" d="M0 33L17 3h8L9 33Z"/><path fill="#91e7cf" d="M15 33L27 11l13 22h-9l-4-7-4 7Z"/></svg>aban <i>Arcade</i></a>
   <nav class="game-filter" aria-label="Spiele nach Gruppengröße">
     <a href="?">Alle Spiele</a>
     <a href="?spieler=4">
@@ -228,7 +230,7 @@ footer a{color:var(--purple);text-decoration:none}
       </svg>
       4 Spieler
     </a>
-  </nav>
+  </nav></div>
   <script>
     (function () {
       const filters = document.querySelectorAll(".game-filter a");
@@ -263,13 +265,45 @@ footer a{color:var(--purple);text-decoration:none}
     <button id="netCheck" type="button" hidden>Verbindung prüfen</button>
     <p id="netResult" role="status"></p>
   </div>
-  <div class="hero all-only">
-    <div class="kick">aban arcade</div>
-    <h1>Deine Stadt wartet.</h1>
-    <p>Baue in <b>Traumhaus</b> dein Zuhause und erkunde mit Max &amp; Mia die Stadt. Spiele allein oder online mit bis zu drei Freunden.</p>
-    <a class="hero-start" href="/traumhaus.html" data-game-name="Traumhaus">Traumhaus spielen <span aria-hidden="true">→</span></a>
-  </div>
-
+  <section class="marquee all-only" aria-label="Spielauswahl">
+    <img id="poster" alt="" width="1000" height="480" src="/assets/arcade/neon-park.svg" fetchpriority="high">
+    <div class="caption" aria-live="polite">
+      <div id="genre">Lichterpremiere · 1–2 Spieler</div>
+      <h1 id="bill">Neon-Park</h1>
+      <p id="pitch">Steuert das Piratenschiff und bremst die Achterbahn. Nach vier Probefahrten gehört euch die Lichtshow.</p>
+      <a id="openGame" href="/neon-park.html" data-game-name="Die Lichterpremiere">Zum Park <span aria-hidden="true">→</span></a>
+    </div>
+    <nav class="program" aria-label="Spiel im Titelbild">
+      <button type="button" aria-pressed="true">Park</button>
+      <button type="button" aria-pressed="false">Wildnis</button>
+      <button type="button" aria-pressed="false">Dungeon</button>
+      <button type="button" aria-pressed="false">Rallye</button>
+    </nav>
+  </section>
+  <script>
+  (() => {
+    const buttons = document.querySelectorAll(".program button");
+    const entries = [
+      ["park","Neon-Park","Lichterpremiere · 1–2 Spieler","Steuert das Piratenschiff und bremst die Achterbahn. Nach vier Probefahrten gehört euch die Lichtshow.","Zum Park"],
+      ["wildnis","Neon Wildnis","Überleben · Online-Koop","Der erste Abend bricht an. Sammelt Holz, baut euer Lager und haltet gemeinsam die Nachtwache.","Ins Lager"],
+      ["dungeon","Katakomben","Abenteuer · 1–2 Spieler","Hinter dem Tor wartet der Koloss. Springt über seine Steinwellen und nutzt die kurze Pause für einen Treffer.","Hinabsteigen"],
+      ["racer","Prisma Rallye","Zeitfahren · Solo","Schalte im richtigen Moment die Polarität um. Jedes passende Tor bringt dir Schub für die nächste Kurve.","An den Start"]
+    ];
+    function show(i) {
+      const [key,title,genre,pitch,cta] = entries[i];
+      const link = document.getElementById("openGame");
+      document.getElementById("poster").src = "/assets/arcade/neon-"+key+".svg";
+      document.getElementById("bill").textContent = title;
+      document.getElementById("pitch").textContent = pitch;
+      document.getElementById("genre").textContent = genre;
+      link.firstChild.nodeValue = cta+" ";
+      link.dataset.gameName = title.replace("\u00ad","");
+      link.href = "/neon-"+key+".html"+(i>1?"?station=1":"");
+      buttons.forEach((button,n) => button.setAttribute("aria-pressed",String(n===i)));
+    }
+    buttons.forEach((button,i) => button.onclick = () => show(i));
+  })();
+  </script>
   <div id="contBar" style="display:none;margin:10px 0;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(106,255,192,.14),rgba(94,242,255,.10));border:1px solid rgba(106,255,192,.35);text-align:center">
     <a id="contLink" href="#" style="font-weight:800;font-size:1.05rem;text-decoration:none;color:#6affc0">▶ Weiterspielen: <span id="contName"></span></a>
   </div>
@@ -293,30 +327,78 @@ footer a{color:var(--purple);text-decoration:none}
 
 
   <div class="library">
-  <h2 class="sect">Unser Hauptspiel</h2>
-  <div class="grid-games main-game-grid">
-    <a data-four class="card main-game" href="/traumhaus.html" style="--c:#9db78a">
-      <div class="main-game-body">
-        <span class="tag">Hauptspiel · Stadtleben &amp; Bauen</span>
-        <h2>Traumhaus</h2>
-        <p class="four-only">Baut gemeinsam ein Zuhause und erkundet die Stadt im Online-Koop.</p>
-        <p>Dein Zuhause in einer lebendigen Stadt. Richte Räume ein, erkunde die Quartiere und begleite Max &amp; Mia durch ihren Alltag.</p>
-        <ul class="feats"><li>Haus bauen &amp; einrichten</li><li>Die Stadt entdecken</li><li>Online-Koop mit 2–4 Spielern</li></ul>
-        <span class="play" id="traumhausStart">Stadt betreten</span>
-        <small>Gratis im Browser · Ab 18 · Spielstand wird automatisch gespeichert</small>
-      </div>
-      <img src="/assets/traumhaus/stadt-v1.webp" alt="Geschäfts- und Wohnhäuser mit breiten Gehwegen, Bäumen und Passanten in Traumhaus" width="1100" height="700" fetchpriority="high" decoding="async">
-    </a>
-  </div>
-
   <div class="pbar">
     <button class="pname" id="pName" type="button">👤 Namen wählen</button>
     <button class="pname" id="installBtn" type="button" style="display:none;border-color:#6affc0;color:#eafff5">📲 Als App installieren</button>
     <div class="chips" id="chips" role="group" aria-label="Deine Rekorde"></div>
   </div>
 
-  <h2 class="sect">Weitere Spielwelten</h2>
+  <h2 class="sect">Gemeinsam spielen</h2>
   <div class="grid-games">
+    <a data-four class="card feat" data-game-name="Lebenspfad" href="/lebenspfad.html" style="--c:#ffcf6e">
+      <img class="print" src="/assets/arcade/lebenspfad.svg" alt="" width="1000" height="480" loading="lazy">
+      <div class="emo"><span>🎲</span>
+        <svg class="four-only" viewBox="0 0 200 185" aria-hidden="true">
+          <path d="M-8 53Q40 -6 139 43T212 112Q186 173 112 148T-12 155" fill="none" stroke="#b46e37" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 15"/>
+          <g transform="translate(41 25) rotate(-14 55 65)">
+            <path d="M6 51L61 20 116 51 116 108 61 139 6 108Z" fill="#89462d" opacity=".2"/>
+            <path d="M6 43L61 13 116 43 61 74Z" fill="#fffdfa"/>
+            <path d="M6 43L61 74V130L6 100Z" fill="#f9ebd9"/>
+            <path d="M61 74L116 43V100L61 130Z" fill="#ccb7a6"/>
+            <ellipse cx="61" cy="43" rx="11" ry="6" fill="#df5543"/>
+            <g fill="#305448">
+              <ellipse cx="21" cy="66" rx="5" ry="7"/><ellipse cx="45" cy="107" rx="5" ry="7"/>
+              <ellipse cx="75" cy="81" rx="5" ry="7"/><ellipse cx="102" cy="67" rx="5" ry="7"/>
+              <ellipse cx="75" cy="108" rx="5" ry="7"/><ellipse cx="102" cy="94" rx="5" ry="7"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="tag">Brettspiel · 1–4 Spieler</span>
+        <h2>Lebenspfad</h2>
+        <p class="four-only">Würfelt euch durch acht Lebenskapitel und entscheidet, wie ihr leben wollt.</p>
+        <p>Wähle einen Beruf, gründe eine Familie oder riskiere einen Neuanfang. Am Ende wird aus euren Entscheidungen eine Biografie.</p>
+        <ul class="feats">
+          <li>🌐 <b>Online-Koop</b> mit Raum-Code</li>
+          <li>🎙️ <b>Voice-Chat</b> am Brett</li>
+          <li>🎮 <b>20 Minispiele</b> eingebaut</li>
+          <li>🎡 Drehrad &amp; Würfel</li>
+          <li>🔞 Echtes-Leben-Modus: der Tod spielt mit</li>
+          <li>📖 Biografie zum Schluss</li>
+        </ul>
+        <div class="recs">
+          <span class="rec" data-best="lp_save1" data-json="round" data-icon="💾" data-prefix="Spielstand: Runde " data-chip="🎲 Lebenspfad · Runde #"></span>
+        </div>
+        <span class="play">Leben beginnen</span>
+      </div>
+    </a>
+
+    <a class="card feat" href="/neon-wildnis.html" style="--c:#6affc0">
+      <img class="print" src="/assets/arcade/neon-wildnis.svg" alt="" width="1000" height="480" loading="lazy">
+      <div class="emo">🌲</div>
+      <div class="body">
+        <span class="tag">Offene Welt · Online-Koop</span>
+        <h2>Neon Wildnis</h2>
+        <p>Fälle Bäume, sammle Kristalle und halte Monster von deiner Basis fern. Im Park warten sechs weitere Abenteuer auf dich.</p>
+        <ul class="feats">
+          <li>🤝 <b>Tempel der Zwei</b> — gemeinsame Element-Rätsel <span style="color:#7dffc8;font-weight:800">NEU</span></li>
+          <li>🏰 <b>Dungeon</b> — Katakomben-Parcours + KOLOSS-Bosskampf <span style="color:#c98bff;font-weight:800">NEU</span></li>
+          <li>⚔️ <b>Arena</b> — Roguelite mit Bossen &amp; Online-Koop</li>
+          <li>✈️ <b>Flugfeld</b> — Arcade-Flug durch den Canyon</li>
+          <li>🛤️ <b>Lichtschienen</b> — Sprung, Gleitfahrt und gemeinsames Portal</li>
+          <li>🏎️ <b>Prisma Rallye</b> — Polwechsel, Energie und Zieleinlauf</li>
+        </ul>
+        <div class="recs">
+          <span class="rec" data-best="nw_save1" data-json="level" data-icon="⭐" data-prefix="Dein Held: Level " data-suffix="" data-chip="🌲 Wildnis · Level #"></span> <!-- P7: zeigte nie etwas — las nr_save1/lvl statt nw_save1/level -->
+
+          <span class="rec" data-best="ns_best" data-icon="⚔️" data-prefix="Arena: " data-suffix="s überlebt" data-chip="⚔️ Arena · #s"></span>
+          <span class="rec" data-best="nj_best" data-icon="🏃" data-prefix="Parcours: " data-suffix="s Bestzeit" data-chip="🏃 Parcours · #s"></span>
+          <span class="rec" data-best="nr_best" data-icon="🏎️" data-prefix="Rennstrecke: " data-suffix=" m" data-chip="🏎️ Rennstrecke · # m"></span>
+        </div>
+        <span class="play">Wildnis betreten</span>
+      </div>
+    </a>
     <a data-four class="card feat" href="/coast-rush.html" style="--c:#60f7e9" data-game-name="Coast Rush 4 · Nitro">
       <img class="race-cover" src="/assets/coast-rush.webp?v=blitz11" loading="lazy" width="1280" height="720" alt="Blauer GT auf der Küstenstrecke von Sturmkap">
       <div class="body">
@@ -346,80 +428,34 @@ footer a{color:var(--purple);text-decoration:none}
         <b>VS</b>
       </div>
     </a>
-    <a data-four class="card feat" data-game-name="Lebenspfad" href="/lebenspfad.html" style="--c:#ffcf6e">
-      <div class="emo"><span>🎲</span>
-        <svg class="four-only" viewBox="0 0 200 185" aria-hidden="true">
-          <path d="M-8 53Q40 -6 139 43T212 112Q186 173 112 148T-12 155" fill="none" stroke="#b46e37" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 15"/>
-          <g transform="translate(41 25) rotate(-14 55 65)">
-            <path d="M6 51L61 20 116 51 116 108 61 139 6 108Z" fill="#89462d" opacity=".2"/>
-            <path d="M6 43L61 13 116 43 61 74Z" fill="#fffdfa"/>
-            <path d="M6 43L61 74V130L6 100Z" fill="#f9ebd9"/>
-            <path d="M61 74L116 43V100L61 130Z" fill="#ccb7a6"/>
-            <ellipse cx="61" cy="43" rx="11" ry="6" fill="#df5543"/>
-            <g fill="#305448">
-              <ellipse cx="21" cy="66" rx="5" ry="7"/><ellipse cx="45" cy="107" rx="5" ry="7"/>
-              <ellipse cx="75" cy="81" rx="5" ry="7"/><ellipse cx="102" cy="67" rx="5" ry="7"/>
-              <ellipse cx="75" cy="108" rx="5" ry="7"/><ellipse cx="102" cy="94" rx="5" ry="7"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-      <div class="body">
-        <span class="tag">Brettspiel · 1–4 Spieler · 🌐 Online-Koop · 🎙️ Voice-Chat</span>
-        <h2>Lebenspfad</h2>
-        <p class="four-only">Würfelt euch durch acht Lebenskapitel und entscheidet, wie ihr leben wollt.</p>
-        <p>Das riesige Würfel-Brettspiel übers ganze Leben: <b>272 Ereignisse</b> über 8 Lebenskapitel, Berufswahl, Heirat &amp; Kinder, die dir übers Brett folgen, der Storch, 8 animierte Wahrzeichen — und am Ende <b>deine Biografie mit Lebenskurven</b>. Im <b>Online-Koop</b> treten Freunde per Raum-Code vom eigenen Handy bei und reden per <b>Voice-Chat</b> mit.</p>
-        <ul class="feats">
-          <li>🌐 <b>Online-Koop</b> mit Raum-Code</li>
-          <li>🎙️ <b>Voice-Chat</b> am Brett</li>
-          <li>🎮 <b>20 Minispiele</b> eingebaut</li>
-          <li>🎡 Drehrad &amp; Würfel</li>
-          <li>🔞 Echtes-Leben-Modus: der Tod spielt mit</li>
-          <li>📖 Biografie zum Schluss</li>
-        </ul>
-        <div class="recs">
-          <span class="rec" data-best="lp_save1" data-json="round" data-icon="💾" data-prefix="Spielstand: Runde " data-chip="🎲 Lebenspfad · Runde #"></span>
-        </div>
-        <span class="play">Leben beginnen</span>
-      </div>
-    </a>
+  </div>
 
-    <a class="card feat" href="/neon-wildnis.html" style="--c:#6affc0">
-      <div class="emo">🌲</div>
-      <div class="body">
-        <span class="tag">3D · Offene Welt · Stadt-Hub · 6 Stationen · 🌐 Koop</span>
-        <h2>Neon Wildnis</h2>
-        <p>Die offene 3D-Neon-Welt: <b>fälle Bäume</b>, sammle Kristalle, <b>baue deine Basis</b>, erfülle Quests am Quest-Brett und überlebe die Nacht — allein oder im <b>Online-Koop</b>. Von der <b>Stadt</b> aus erreichst du die Spiel-Stationen; hier leben die früheren Neon-Spiele (Flug, Jump, Racer, Survivor, Duo, Colossus, Abyss, Realm) weiter:</p>
-        <ul class="feats">
-          <li>🤝 <b>Tempel der Zwei</b> — gemeinsame Element-Rätsel <span style="color:#7dffc8;font-weight:800">NEU</span></li>
-          <li>🏰 <b>Dungeon</b> — Katakomben-Parcours + KOLOSS-Bosskampf <span style="color:#c98bff;font-weight:800">NEU</span></li>
-          <li>⚔️ <b>Arena</b> — Roguelite mit Bossen &amp; Online-Koop</li>
-          <li>✈️ <b>Flugfeld</b> — Arcade-Flug durch den Canyon</li>
-          <li>🛤️ <b>Lichtschienen</b> — Sprung, Gleitfahrt und gemeinsames Portal</li>
-          <li>🏎️ <b>Prisma Rallye</b> — Polwechsel, Energie und Zieleinlauf</li>
-        </ul>
-        <div class="recs">
-          <span class="rec" data-best="nw_save1" data-json="level" data-icon="⭐" data-prefix="Dein Held: Level " data-suffix="" data-chip="🌲 Wildnis · Level #"></span> <!-- P7: zeigte nie etwas — las nr_save1/lvl statt nw_save1/level -->
-
-          <span class="rec" data-best="ns_best" data-icon="⚔️" data-prefix="Arena: " data-suffix="s überlebt" data-chip="⚔️ Arena · #s"></span>
-          <span class="rec" data-best="nj_best" data-icon="🏃" data-prefix="Parcours: " data-suffix="s Bestzeit" data-chip="🏃 Parcours · #s"></span>
-          <span class="rec" data-best="nr_best" data-icon="🏎️" data-prefix="Rennstrecke: " data-suffix=" m" data-chip="🏎️ Rennstrecke · # m"></span>
-        </div>
-        <span class="play">Wildnis betreten</span>
+  <h2 class="sect">Stadtleben</h2>
+  <div class="grid-games main-game-grid">
+    <a data-four class="card main-game" href="/traumhaus.html" style="--c:#9db78a">
+      <div class="main-game-body">
+        <span class="tag">Hauptspiel · Stadtleben &amp; Bauen</span>
+        <h2>Traumhaus</h2>
+        <p class="four-only">Baut gemeinsam ein Zuhause und erkundet die Stadt im Online-Koop.</p>
+        <p>Dein Zuhause in einer lebendigen Stadt. Richte Räume ein, erkunde die Quartiere und begleite Max &amp; Mia durch ihren Alltag.</p>
+        <ul class="feats"><li>Haus bauen &amp; einrichten</li><li>Die Stadt entdecken</li><li>Online-Koop mit 2–4 Spielern</li></ul>
+        <span class="play" id="traumhausStart">Stadt betreten</span>
+        <small>Gratis im Browser · Ab 18 · Spielstand wird automatisch gespeichert</small>
       </div>
+      <img src="/assets/traumhaus/stadt-v1.webp" alt="Geschäfts- und Wohnhäuser mit breiten Gehwegen, Bäumen und Passanten in Traumhaus" width="1100" height="700" fetchpriority="high" decoding="async">
     </a>
   </div>
 
   <h2 class="sect">Ein Spiel für euren Spieleabend</h2>
   <div class="grid-games">
     <a class="card" href="/minispiele/" style="--c:#b5f36d" data-game-name="Mix Arena">
-      <div class="emo">🏆</div><span class="tag">2 Spieler · 1 Gerät · Minispiele-Meisterschaft</span>
+      <img class="print arenaPrint" src="/assets/minispiele-mix/arena.svg" alt="" loading="lazy"><span class="tag">2 Spieler · 1 Gerät · Minispiele-Meisterschaft</span>
       <h2>Mix Arena</h2><p>Eure Figuren, 20 Disziplinen und ein großes Finale. Spielt 3, 5 oder 7 Runden, sammelt Arena-XP und schaltet neue Figuren frei. Danach wartet die Revanche.</p><span class="play">Ab in die Arena</span>
     </a>
   </div>
 
-  <details open class="more-games"><summary>Weitere Spielwelten &amp; einzelne Disziplinen</summary>
-  <h2 class="sect">Ausserdem in der Arcade</h2>
+  <details open class="more-games"><summary>Alle Einzelspiele</summary>
+
   <div class="grid-games">
     <a class="card" href="/neon-flug.html" style="--c:#81e9df">
       <img src="/assets/neon-flug/aether-cover-v1.webp" alt="Zwei Gleiter über einer Felsschlucht" width="640" height="360" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
@@ -442,30 +478,42 @@ footer a{color:var(--purple);text-decoration:none}
 
 
     <a class="card" href="/neon-racer.html?station=1" style="--c:#71e4e8">
+      <img class="print" src="/assets/arcade/neon-racer.svg" alt="" width="1000" height="480" loading="lazy">
       <div class="emo">🏎️</div><span class="tag">Solo · 3 Sektoren · Medaillen</span>
       <h2>Prisma Rallye</h2><p>Wechsle zwischen Plus und Minus, durchfahre 18 Resonanztore und lade deinen Energie-Boost. Finde die perfekte Linie bis ins Ziel – oder übe im Endlosmodus.</p>
       <span class="rec" data-best="prisma_racer_v1" data-json="bestScore" data-icon="◆" data-prefix="Rallye: " data-suffix=" Punkte" data-chip="◆ Prisma · #"></span><span class="play">An die Startlinie</span>
     </a>
     <a class="card" href="/neon-jump.html?station=1" style="--c:#82e1d4">
+      <img class="print" src="/assets/arcade/neon-jump.svg" alt="" width="1000" height="480" loading="lazy">
       <div class="emo">🛤️</div><span class="tag">Solo oder lokaler Koop · 3 Strecken</span>
       <h2>Lichtschienen · Neon Jump</h2><p>Fange leuchtende Schienen im Sprung, gleite über Abgründe und sichere drei Impulse. Geteilte Checkpoints helfen euch bis zum gemeinsamen Portal-Finale.</p><span class="play">Auf die erste Schiene</span>
     </a>
     <a class="card" href="/neon-park.html" style="--c:#f3cf7a">
+      <img class="print" src="/assets/arcade/neon-park.svg" alt="" width="1000" height="480" loading="lazy">
       <div class="emo">🎡</div><span class="tag">Solo oder Online-Koop · Park-Regie</span>
       <h2>Die Lichterpremiere</h2><p>Regelt vier verschiedene Probefahrten: Motor, Drehung, Schiffsschwung und Achterbahnbremse. Besteht die Vorgaben und eröffnet gemeinsam die Lichtshow.</p><span class="play">Premiere vorbereiten</span>
     </a>
     <a class="card" href="/neon-survivor.html?station=1" style="--c:#8dd7a8">
+      <img class="print" src="/assets/arcade/neon-survivor.svg" alt="" width="1000" height="480" loading="lazy">
       <div class="emo">⚡</div><span class="tag">Solo oder Online-Koop · Basisverteidigung</span>
       <h2>Nexus-Wacht · Arena</h2><p>Beschützt euren Reaktor, weicht Gegnerwellen aus und entwickelt eure Waffen. Investiert Schrott in Reparaturen oder Verteidigung, bis der Nexus zum letzten Kampf erscheint.</p><span class="play">Reaktor verteidigen</span>
     </a>
     <a class="card" href="/neon-dungeon.html?station=1" style="--c:#d8b7ee">
+      <img class="print" src="/assets/arcade/neon-dungeon.svg" alt="" width="1000" height="480" loading="lazy">
       <div class="emo">🏰</div><span class="tag">Solo oder Online-Koop · Drei Bossprüfungen</span>
       <h2>Katakomben des Koloss</h2><p>Überwinde den Fackel-Parcours und lies die Angriffe des Koloss: Steinwellen, gerichteter Frost und sichere Lava-Zonen verlangen unterschiedliche Antworten.</p><span class="play">In die Katakomben</span>
     </a>
 
 
 
+    <a class="card" href="/neon-realm.html?station=1" style="--c:#dcbdff">
+      <img class="print" src="/assets/arcade/neon-realm.svg" alt="" width="1000" height="480" loading="lazy">
+      <span class="tag">Rollenspiel · Solo</span><h2>Neon Realm</h2>
+      <p>Wähle deinen Helden und durchstreife vier Gebiete auf der Suche nach dem letzten Gegner.</p>
+      <span class="play">Reich betreten</span>
+    </a>
     <a class="card" href="/wort-des-tages.html" style="--c:#ffcf6e">
+      <img class="print" src="/assets/arcade/wort-des-tages.svg" alt="" width="1000" height="480" loading="lazy">
       <div class="emo">🔤</div>
       <span class="tag">täglich · Rätsel</span>
       <h2>Wort des Tages</h2>
@@ -475,6 +523,7 @@ footer a{color:var(--purple);text-decoration:none}
     </a>
 
     <a class="card" href="/wortbruecke.html" style="--c:#6affab">
+      <img class="print" src="/assets/arcade/wortbruecke.svg" alt="" width="1000" height="480" loading="lazy">
       <div class="emo">🌉</div>
       <span class="tag">täglich · Rätsel</span>
       <h2>Wortbrücke</h2>
@@ -483,28 +532,9 @@ footer a{color:var(--purple);text-decoration:none}
     </a>
   </div>
 
-  <!-- 🔗 Direktlinks zu den Bereichen. Die Karten oben sind selbst <a>-Elemente,
-       darin waeren weitere Links ungueltiges HTML — darum eine eigene Zeile.
-       Ohne sie hatten diese vier Seiten KEINEN einzigen eingehenden Link
-       (gemessen mit tools/verwaiste_seiten.py) und waren nur ueber die Adresse
-       oder aus dem Spiel heraus erreichbar. -->
-  <div class="direkt" style="max-width:900px;margin:6px auto 22px;padding:14px 18px;
-       background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;
-       font-size:.93rem;line-height:1.9;text-align:center">
-    <strong>Direkt zum Spiel</strong><br>
-    <a href="/neon-realm.html?station=1">🌌 Neon Realm</a> ·
-    <a href="/neon-survivor.html?station=1">⚔️ Neon Survivor</a> ·
-    <a href="/neon-jump.html?station=1">💎 Neon Jump</a> ·
-    <a href="/neon-racer.html?station=1">🏁 Prisma Rallye</a> ·
-    <a href="/neon-dungeon.html?station=1">🏰 Katakomben — drei Kolossprüfungen</a> ·
-    <a href="/neon-zusammen.html?station=1">🤝 Tempel der Zwei — Koop-Rätsel</a> ·
-    <a href="/neon-park.html">🎢 Lichterpremiere — vier Regie-Fahrten</a>
-  </div>
 
   </details>
-
   </div>
-
   <div class="cta">
     <strong>Mehr von aban?</strong>
     <p>5 Minuten KI ohne Hype — werktäglich, für Selbstständige. Gratis.</p>
@@ -551,9 +581,7 @@ footer a{color:var(--purple);text-decoration:none}
         var t=document.createElement("span");t.className="chip total";
         t.textContent="🏆 Fortschritt in "+withProgress+" von "+GAMES_TOTAL+" Spielen und Bereichen";bar.appendChild(t);
         for(var j=0;j<chips.length;j++){var s=document.createElement("span");s.className="chip";s.textContent=chips[j];bar.appendChild(s);}
-      }else{
-        var e0=document.createElement("span");e0.className="chip";
-        e0.textContent="✨ Noch keine Rekorde — such dir unten ein Spiel aus!";bar.appendChild(e0);
+
       }
       try{var _xp=+(localStorage.getItem('aban_neon_xp')||0)||0,_co=+(localStorage.getItem('ns_cores')||0)||0; /* 💠 geteilte Cross-Game-Brieftasche IMMER zeigen (auch ohne Rekorde) */
         if(_xp>0){var w=document.createElement('span');w.className='chip';w.textContent='💠 '+_xp+' XP';bar.appendChild(w);}

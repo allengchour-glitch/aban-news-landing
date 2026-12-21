@@ -71,6 +71,7 @@
 </style>
 <link rel="stylesheet" href="/css/neon-park.css?v=60b6a961230e">
 <script src="/js/arcade.js?v=2112"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
 
@@ -100,20 +101,18 @@
   </section>
 </div>
 <div id="showLight"></div>
-<div id="ov">
-  <h1>🎢 NEON-PARK</h1>
-  <p>Heute ist <b>Lichterpremiere</b>! Besteht vier Probefahrten: Motor regeln, Teetassen lenken,
-     Schiffsschwung dosieren und die Achterbahn sanft bremsen. Haltet jede grüne Vorgabe,
-     dann eröffnet ihr am <b>Stern auf dem Hauptplatz</b> die Lichtshow.</p>
-  <div class="chips"><span class="chip">🎠 Kettenflieger</span><span class="chip">☕ Teetassen</span>
-    <span class="chip">🏴‍☠️ Piratenschiff</span><span class="chip">🎢 Achterbahn zum Mitfahren</span></div>
-  <button class="big" id="bCoop" style="background:#ffb066">⚡ Online zu zweit — 1 Tipp</button>
-  <p>Gehen: WASD / Pfeile · Blick: Maus / rechts wischen · Pult starten: E / Start.<br>
-     Fahrt steuern: Q / R oder die beiden Regie-Tasten. Solo vollständig spielbar;
-     zu zweit könnt ihr helfen oder die Fahrten aufteilen. Kein Zeitlimit.</p>
-  <button class="big" id="bSolo">🧍 Premiere allein starten ▶</button>
+<div id="ov" class="edition" data-game="neon-park" style="--scene:url('/assets/arcade/neon-park.svg')">
+  <h1>Neon-Park</h1>
+  <p>Der Park ist noch dunkel. Bringt alle vier Fahrgeschäfte zum Laufen und eröffnet die Lichtshow am Stern auf dem Hauptplatz.</p>
+  <button class="big" id="bCoop">Online zu zweit spielen</button>
+  <button class="big" id="bSolo">Allein starten</button>
+  <details>
+    <summary>So steuerst du die Fahrten</summary>
+    <p>Gehe mit WASD oder den Pfeiltasten zum Pult. Mit der Maus drehst du den Blick. Drücke E und regle mit Q und R. Auf dem Handy ziehst du zum Gehen und Schauen und tippst am Pult auf Start.</p>
+    <p>Regle den Kettenflieger, lenke die Teetassen, dosiere den Schwung des Piratenschiffs und bremse die Achterbahn. Halte die Anzeige jeweils im grünen Bereich.</p>
+  </details>
   <details style="margin:6px auto;max-width:340px;color:#bfe9ff;font-size:.9rem">
-    <summary style="cursor:pointer;opacity:.85">oder gezielt mit einem Freund ▾</summary>
+    <summary style="cursor:pointer;opacity:.85">Privaten Raum öffnen oder beitreten</summary>
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px">
       <button class="ghost" id="bHost" style="margin:0">🏠 Raum erstellen</button>
       <input id="iCode" maxlength="4" placeholder="CODE" autocomplete="off"

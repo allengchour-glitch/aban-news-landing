@@ -139,8 +139,30 @@
         if (CSS.supports("justify-content", "safe center")) panel.style.justifyContent = "safe center";
       }
     }
-    if (window.parent !== window || document.getElementById("pName")) return;
     var back = document.querySelector('button[onclick*="mini-back"]');
+    var badge;
+    if (back) {
+      var game = location.pathname.split("/").pop().replace(/\.html$/, "");
+      var ns = "http://www.w3.org/2000/svg";
+      badge = document.createElementNS(ns, "svg");
+      badge.setAttribute("aria-hidden", "true");
+      badge.setAttribute("viewBox", "0 0 104 64");
+      badge.style.cssText = "display:block;width:116px;height:clamp(42px,9svh,72px);margin:0 auto 8px";
+      var icon = document.createElementNS(ns, "use");
+      icon.setAttribute("href", "/assets/arcade/badges.svg#" + game);
+      badge.appendChild(icon);
+      var card = document.querySelector(":is(#ovStart,#startScreen,#startOv,#startOverlay,#startO,#start)>.card");
+      if (card) {
+        var old = card.querySelector("div.big,div.emoji,div.sieger");
+        if (old) old.replaceWith(badge);
+        else {
+          var label = card.querySelector("h1");
+          if (label) label.textContent = label.textContent.replace(/^[🐍🌟]\s*/u, "");
+          card.prepend(badge);
+        }
+      }
+    }
+    if (window.parent !== window || document.getElementById("pName")) return;
     var heading = document.querySelector("#start h1,#ov h1,main h1,header h1");
     if (!heading && !back) return;
     var bar = document.createElement("nav");
@@ -186,12 +208,13 @@
       style.textContent = "dialog.arcadeBox{margin:auto;color:#f5faff;max-width:90vw;box-shadow:0 20px 70px #0006}dialog.arcadeBox::backdrop{background:#060e23ad;backdrop-filter:blur(5px)}";
       document.head.appendChild(style);
       box.className = "arcadeBox";
-      box.style.cssText = "background:#0b192d;border:1px solid #46607c;border-radius:18px;padding:12px";
+      box.style.cssText = "background:linear-gradient(#badef4,#fdf9ef 54%);color:#182c48;border:2px solid white;border-radius:24px;padding:20px";
       item("Minispiele","arcMini","/minispiele/index.html");
       item("Weiter","arcClose").onclick = function () { box.close(); };
       var title = document.createElement("strong");
       title.textContent = document.title.split("|")[0];
       title.style.cssText="display:block;text-align:center;font:700 18px system-ui;margin:6px 0 14px";
+      box.appendChild(badge.cloneNode(true));
       box.appendChild(title);
       box.appendChild(bar);
       document.body.appendChild(box);

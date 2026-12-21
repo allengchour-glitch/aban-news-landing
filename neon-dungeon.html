@@ -66,6 +66,7 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
 </style>
 <link rel="stylesheet" href="/css/dungeon-trials.css?v=71aca788e383">
 <script src="/js/arcade.js?v=2112"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
 <div id="hud">
@@ -80,14 +81,14 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
   <div id="wpTag" style="position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(258px + env(safe-area-inset-bottom));background:rgba(20,14,40,.7);border:1px solid rgba(160,140,220,.4);border-radius:8px;padding:3px 9px;font-size:.8rem;font-weight:800;color:#c8b8ff;pointer-events:none">⚔️ Schwert</div>
   <div id="stick"><div id="knob"></div></div>
 </div>
-<div id="ov">
-  <h1>🏰 NEON DUNGEON</h1>
+<div id="ov" class="edition" data-game="neon-dungeon" style="--scene:url('/assets/arcade/neon-dungeon.svg')">
+  <h1>Neon Dungeon</h1>
   <p>Meistere den Fackel-Parcours mit <b>Doppelsprung</b>. Dann wartet der Koloss: drei Ebenen, drei eigene Bossprüfungen.</p>
   <div id="trialBrief"></div>
   <div class="chips" id="ovChips"><span class="chip">⤴ Doppelsprung</span><span class="chip">💎 Kristalle sammeln</span><span class="chip">🗿 Schockwellen überspringen</span><span class="chip">⚔️ Glühende Fäuste treffen</span></div>
   <button class="big" id="startBtn">Hinabsteigen ▶</button>
-  <button class="big" id="dCoopBtn" style="background:#ffb066;margin-top:8px">🤝 Zu zweit hinabsteigen — 1 Tipp</button>
-  <details style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85">oder gezielt mit einem Freund ▾</summary>
+  <button class="big" id="dCoopBtn" style="background:#ffb066;margin-top:8px">Zu zweit hinabsteigen</button>
+  <details style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85">Privaten Raum öffnen oder beitreten</summary>
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px">
       <button class="big sec" id="dHostBtn" style="margin:0;font-size:.9rem;padding:9px 13px">🏠 Raum erstellen</button>
       <input id="dCode" maxlength="4" placeholder="CODE" autocomplete="off" style="width:80px;text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:800;border-radius:8px;border:1px solid #4a3a70;background:rgba(255,255,255,.92);color:#212;padding:6px">

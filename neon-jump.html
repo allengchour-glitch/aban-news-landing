@@ -76,6 +76,7 @@ canvas{display:block}
 </style>
 <link rel="stylesheet" href="/css/parcours.css?v=5f568c1d0dca">
 <script src="/js/arcade.js?v=2112"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
 <div id="wrap"></div>
@@ -89,9 +90,9 @@ canvas{display:block}
 <div id="pauseLayer" class="hide"><strong>⏸ Pause</strong><button id="resumeBtn">Weiterspielen ▶</button><span>Esc / P</span></div>
 <div id="touch"><div class="z" id="tzL" style="left:0" data-g="◀"></div><div class="z" id="tzR" style="left:33%" data-g="▶"></div><div class="z" id="tzJ" style="right:0;width:34%" data-g="⤴ SPRUNG"></div></div>
 
-<div class="overlay" id="start">
+<div id="start" class="overlay edition" data-game="neon-jump" style="--scene:url('/assets/arcade/neon-jump.svg')">
   <div class="tag">aban news · Synthwave-Platformer</div>
-  <h1>NEON JUMP</h1>
+  <h1>Neon Jump</h1>
   <p class="railIntro"><b>3 Lichtschienen → 3 Impulse → Zielportal.</b><br>Spring auf und gleite bis zum Ende. Sprung löst dich von der Schiene. Nach einem Sturz bleiben Impulse gesichert.</p>
   <p>Solo oder <b>zu zweit</b>: Checkpoints teilen, Tore mit Schaltern öffnen, gemeinsam ins Portal. <b>↺ / R:</b> zurück zum Checkpoint.</p>
   <p style="font-size:.85rem;color:#a890b8"><b style="color:#ff7ad9">P1:</b> A/D + W · <b style="color:#5ef2ff">P2:</b> ←/→ + ↑ · 2× springen möglich · Handy: Solo mit Tipp-Zonen</p>
