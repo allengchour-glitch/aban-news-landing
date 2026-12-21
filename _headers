@@ -43,13 +43,13 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; media-src 'self' blob:; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
   ! Permissions-Policy
-  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 
 /gitarrenstudio-mitspielen.html
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; media-src 'self' blob:; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
   ! Permissions-Policy
-  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 
 # Long-cache static assets
 /css/*

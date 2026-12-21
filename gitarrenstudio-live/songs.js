@@ -25,7 +25,10 @@ function surface(canvas){
  return {c,w,h};
 }
 const colors=['#f6d098','#eabdb5','#c8b2ee','#85c9e5','#8de0c3','#dcf395'];
-globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
+globalThis.mountBeatSongs=function(container,memory={},save=()=>{},config={}){
+ const root=document.createElement('div');
+ container.replaceChildren(root);
+ let coach;
  root.innerHTML='<div class="s-line s-top"><div class="s-info"><h1 id="bsTitle"></h1><small id="bsComposer"></small></div>'+
   '<select id="bsList" aria-label="Stück wählen"></select><input type="file" accept="audio/*,.mid,.midi,.mp3,.wav,.m4a,.flac,.ogg" id="bsFile" hidden>'+
   '<button id="bsUpload" class="s-open">'+svg('open')+'Eigene Musik</button></div>'+
@@ -145,7 +148,7 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
   $('Region').textContent=stamp(a)+' – '+stamp(b)+' · '+(song.bpm?Math.round(song.bpm*rate())+' BPM':notes.length+' Tonschätzungen');
  }
  function remember(graded){
-  if(!song)return;
+  if(!song||song.id==='studioStudy')return;
   const row={id:song.id,position:clamp(at,0,end),rate:rate(),hits:graded?.hits||0,total:graded?.attempts||0};
   memory[song.id]={...row,...(!row.total&&memory[song.id]?{hits:memory[song.id].hits,total:memory[song.id].total}:{})};
   try{save(row)}catch{}
@@ -212,6 +215,11 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
   $('Cents').textContent=state.cent===null?'–':state.cent+' ct';
   $('Offset').textContent=state.ms===null?'–':'≈ '+(state.ms>0?'+':'')+state.ms+' ms';
  }
+ function focus(n){
+  a=Math.max(0,n.time-.8);b=Math.min(end,n.time+n.duration+1);repeat=true;
+  if(rate()>.65)$('Speed').value='.65';
+  source.value='clean';at=a;
+ }
  function debrief(){
   stats=score.state(until,true);displayStats(stats);
   const rest=stats.total-stats.attempts;
@@ -221,10 +229,16 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
   else if(problem){
    issue=problem;
    advice+='Bei '+stamp(issue.time)+' liegt '+note(issue.midi)+' auf Saite '+(issue.row+1)+(issue.fret?' im Bund '+issue.fret+'.':' als Leersaite.');
-   if(missed.get(issue.time)>1)advice+=' Unter „Für Fortgeschrittene“ findest du dafür einen neuen Ansatz.';
+   if(missed.get(issue.time)>1){
+    focus(issue);
+    advice+=' Die Schleife ist bei '+Math.round(rate()*100)+' % vorbereitet. Unter „Für Fortgeschrittene“ findest du einen neuen Ansatz.';
+   }
    $('Fix').hidden=false;
   }else if(!rest)advice+='Alle Töne getroffen. Probier dieselbe Stelle noch einmal ohne hinzuschauen.';
   else advice+='Alle messbaren Töne getroffen. Dämpfe vor jedem neuen Anschlag kurz ab.';
+  if(stats.attempts)coach?.record({skill:'songs',label:song.file?'Eigene Musik':song.title,
+   bpm:song.bpm?Math.round(song.bpm*rate()):null,score:stats.accuracy,
+   detail:stats.hits+' / '+stats.attempts+' messbare Töne · '+advice},problem?{id:song.id,time:problem.time}:null);
   advise(advice);
  }
  function sound(){
@@ -266,7 +280,7 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
  }
  function tick(now){
   if(!mode||!active)return;
-  at=clock();
+  at=clock()-(mode==='test'?(coach?.latency()||0)/1000*rate():0);
   if(mode==='test'&&now-last>20){
    last=now;analyser.getFloatTimeDomainData(frame);
    mid=BeatNotes.pitch(frame,ctx.sampleRate);
@@ -434,16 +448,40 @@ globalThis.mountBeatSongs=function(root,memory={},save=()=>{}){
  $('Loop').onclick=()=>{if(mode==='test')stop();repeat=!repeat;update()};
  $('Fix').onclick=()=>{
   if(!issue)return;
-  a=Math.max(0,issue.time-.8);b=Math.min(end,issue.time+issue.duration+1);repeat=true;
-  $('Speed').value='.65';source.value='clean';reposition(a);begin('demo');
+  focus(issue);reposition(a);begin('demo');
  };
  const hide=()=>{if(document.hidden)stop()};
  const observer=new ResizeObserver(paint);observer.observe($('Lane'));
  document.addEventListener('visibilitychange',hide);
  choose(all.find(s=>s.id==='freude')||all[0]);
- return {close(){
+ coach=window.mountCoach?.(container,root,{
+  pause(){++job;task?.abort();uploading=false;stop()},
+  paint,
+  song(key){const item=all.find(s=>s.id===key);if(item)choose(item)},
+  review(passage){
+   const item=all.find(s=>s.id===passage?.id);
+   if(!item){
+    msg(passage?.id==='studioStudy'?'Die kurze Aufnahme ist nur in der ursprünglichen Sitzung vorhanden. Du kannst sie unter „Mithören“ erneut öffnen.':'Für diese Stelle kannst du deine Datei unter „Eigene Musik“ erneut öffnen.');return;
+   }
+   if(item!==song)choose(item);
+   const n=notes.find(n=>n.time===passage.time);
+   if(!n){msg('Die Stelle ist in dieser Fassung nicht verfügbar.');return}
+   focus(n);reposition(a);advise('Die Stelle bei '+stamp(n.time)+' ist bereit. Mit „Vorspielen“ hörst du die Schleife.');
+  },
+  practice(data){
+   const tones=data.notes.filter(n=>Number.isInteger(n.midi)&&n.midi>=40&&n.midi<=88&&Number.isFinite(n.time)&&n.time>=0&&n.duration>0);
+   if(!tones.length){msg('Die Tonlage liegt außerhalb des angezeigten Griffbretts.');return}
+   const id='studioStudy',item={id,notes:tones,title:data.title,author:'Deine Aufnahme',level:'Langsam üben',bpm:null};
+   const pos=all.findIndex(t=>t.id===id);
+   if(pos!==-1){all.splice(pos,1);list.remove(pos)}
+   all.unshift(item);
+   list.add(new Option('Eigene Hörübung',id),0);choose(item);
+   advise('Das ist die ausgewählte Stelle aus deiner Aufnahme. Die Schätzung ist eine mögliche Melodie. Du kannst sie zuerst mit „Vorspielen“ hören.');
+  }
+ },config);
+ return {go(view){coach?.go(view)},close(){
   if(!active)return;
-  active=false;++job;task?.abort();stop();observer.disconnect();cleanFile();ctx?.close();
+  active=false;coach?.close();++job;task?.abort();stop();observer.disconnect();cleanFile();ctx?.close();
   document.removeEventListener('visibilitychange',hide);
   window.speechSynthesis?.removeEventListener?.('voiceschanged',voices);
  }};
