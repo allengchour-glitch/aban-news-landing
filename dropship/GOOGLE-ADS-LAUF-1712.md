@@ -71,3 +71,6 @@ Seit 17.12.: Bessere Produkte 1712 CHF 14.48 / 36 Klicks / 3396 Impr. / 0 Conv.;
 - 20.12. 20:00 UTC: Bessere Produkte 1712 CHF 19.23/47 Klicks/4267 Impr./0 Conv.; Schmuck 1712 CHF 0.98/3/523/0; Stopp-Regeln nicht erreicht, keine Aenderung. Folge-Kontrolle 21.12. 04:03 UTC.
 
 - 21.12. 04:05 UTC: Bessere Produkte 1712 CHF 20.37/50 Klicks/4766 Impr./0 Conv.; Schmuck 1712 CHF 1.78/5/633/0; Top-Produkt Senioren-Smartwatch CHF 4.39/10 Klicks. Stopp-Regeln (30/8) nicht erreicht, keine Aenderung. Folge 21.12. 12:05 UTC.
+
+## Lauf 21.12. 12:06 UTC
+Bessere Produkte 1712: CHF 21.64 · 54 Klicks · 5036 Impr. · 0 Conv. (ENABLED). Schmuck 1712: CHF 1.78 · 5 · 642 · 0 (PAUSED seit 21.12. ~07:45, Betreiber). Top-Produkt Senioren-Smartwatch CHF 4.72/11 Klicks, Fitness-Tracker 4.25/10, Plüsch Berner 2.53/8. Stopp-Regeln (≥ CHF 30 / Produkt ≥ CHF 8) nicht erreicht → nichts geändert. Hinweis: Ad-Titel zeigen noch alte SEO-Titel mit «| LuxeStyle CH» — Google übernimmt die neuen Titel vom 21.12. mit Verzögerung.
