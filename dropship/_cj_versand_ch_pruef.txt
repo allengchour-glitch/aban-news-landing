@@ -23956,3 +23956,9 @@ umhangetasche-fur-herren-wasserdicht-941184	1774968639163215872	16	13.03	ok	land
 wasserdichte-reisetasche-fur-outdoor-sport-615700	2409270145551615900	16	21.30	ok	landeseite
 ladestation-fur-haarschneidemaschinen-480960	1358683181666144256	16	7.09	ok	landeseite
 leichte-umhangetasche-fur-alltag-und-reisen-053504	1774038761131745280	16	10.85	ok	landeseite
+retro-leder-rucksack-fur-freizeit-reisen-615400	2409250726281615600	16	23.93	ok	landeseite
+led-display-anion-glattburste-351104	1357596107491905536	16	9.29	ok	landeseite
+business-freizeit-laptoptasche-875456	1772808610649743360	16	13.16	ok	landeseite
+smarter-zahlring-mit-oled-display-343488	1622791276812840960	7	6.28	ok	landeseite
+kabelloser-reise-haarglatter-mit-turmalin-kera-158272	1355084392116129792	7	10.27	ok	landeseite
+grosse-umhangetasche-im-koreanischen-stil-767296	1772558608560041984	16	21.30	ok	landeseite
