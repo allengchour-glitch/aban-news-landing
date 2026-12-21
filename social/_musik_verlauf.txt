@@ -906,3 +906,4 @@
 2026-12-21T07:57:02.000Z	luxe-epic-anime.wav	2.02	mode	bildreel-muslimisches-langrock-kleid-aus-saudi-arabien-780608	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-21T08:02:32.492Z	luxe-epic-spielerisch.wav	31.04	allgemein	cjreel-1642086762388393984	stimme:nein	anteil		ab:A
 2026-12-21T08:07:17.715Z	luxe-epic-warm.wav	17.04	kueche	cjreel-2007359182103932930	stimme:nein	anteil		ab:B
+2026-12-21T08:10:41.438Z	luxe-adventure-uplift.wav	45.8	allgemein	cjreel-2007357799527116801	stimme:nein	anteil		ab:A
