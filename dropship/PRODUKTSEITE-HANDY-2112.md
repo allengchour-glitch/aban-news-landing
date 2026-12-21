@@ -38,3 +38,12 @@ Exit-Code 4 beim Vergleich bedeutet, dass sich das Desktop-Layout verändert hat
 
 ## Messgerät
 `tools/produktseite_erster_bildschirm.mjs` hat zwei neue Optionen: `--css DATEI` (Simulation) und `--theme ID` (Vorschau per `?preview_theme_id=`, prüft `window.Shopify.theme.id`). Selbsttest 21/21. Abrufe: 12 Handy-Seiten in 3 Läufen mit 8 s Pause, kein 429.
+
+## Unabhängige Prüfung (21.12.2026, zweite Sitzung)
+**Ergebnis: nichts live, nichts zurückzuschreiben.** Das Live-Theme `214565814663` ist genau im Stand der Sicherung.
+- Admin-API frisch gelesen: `layout/theme.liquid` md5 `c86ed7ccecacc4af0d3aedc1a825328f` = `live_2112/layout__theme.liquid`, Marke `LX-PRODUKT-HANDY-2112` fehlt (`--pruefen`: «nicht live»). `sections/product-information.liquid` (5456a323…), `templates/product.json` (421a8716…) und `assets/base.css` (15dbb784…) sind gleich wie die Kopien in `live_2112/`. Ein Diff gibt es darum nicht. Der Trockenlauf würde nur die beschriebene `<style>`-Einfügung (82'662 → 83'771 Zeichen) vor `lx-meister-0111` setzen. Alle Regeln liegen in `@media screen and (max-width:749px)` und beginnen mit `body.template-product`.
+- Selbsttests: Messgerät 21/21, Skript 14/14.
+- Eigene Messung live (`pruefung_2112.json`, Bilder `bilder_pruefung/`): Handy `Preis 4/4 · Kaufknopf 0/4`, auch mit Cookie-Banner. Die Werte sind identisch mit `basis.json` (Knopf 1577/1520/1378/1037). Desktop 4/4 Pixel gleich und 4/4 Layout gleich, Exit 0. Kein 429.
+- Simulationsbilder angesehen (`bilder_simulation/2-` Uhr, `3-` Plüsch): Die Bilder sind ganz sichtbar, «contain», nichts beschnitten. Beim Plüsch sind Preis, Menge und «In den Warenkorb legen» im ersten Bildschirm. Bei der Uhr bleibt die Kaufleiste «Auswählen» unten und verdeckt keinen Preis. Kleinigkeiten: Die Galerie-Punkte liegen bei der Uhr auf dem unteren Armbandrand, und die Chat-Blase verdeckt den rechten Rand des Shop-Pay-Knopfs. Das war vorher schon so und ist kein Hindernis.
+- Kaufprobe nicht gemacht: Es wurde nichts geändert, also auch nichts, was den Korb betreffen könnte. Sie gehört direkt nach `SCHARF=1`.
+- Offen bleibt die Betreiber-Freigabe für das Schreiben. Danach die drei Befehle oben ausführen und dann die Kaufprobe.

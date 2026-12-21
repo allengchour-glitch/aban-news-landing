@@ -16,7 +16,8 @@
 //   (ohne neuen Abruf) und misst bei scrollY = 0 erneut. Beide stehen in der Schlusszeile.
 //
 //   /opt/node22/bin/node tools/produktseite_erster_bildschirm.mjs --selbsttest        (offline: reine Funktionen + lokale HTML-Köder)
-//   /opt/node22/bin/node tools/produktseite_erster_bildschirm.mjs [--json DATEI] [--bild ORDNER] [--vergleich basis.json] [--pause MS] [--nur-handy|--nur-desktop] [URL ...]
+//   /opt/node22/bin/node tools/produktseite_erster_bildschirm.mjs [--json DATEI] [--bild ORDNER] [--vergleich basis.json] [--pause MS] [--nur-handy|--nur-desktop]
+//       [--css DATEI (Simulation: Stilregel im Browser nachladen)] [--theme ID (Vorschau ?preview_theme_id=, prüft window.Shopify.theme.id)] [URL ...]
 //       ohne URL: die 4 Testprodukte aus B2. Schlusszeile «PDP-ERSTER-BILDSCHIRM: Preis n/4 · Kaufknopf n/4 …».
 //
 // CLOUDFLARE: Chromium direkt von unserer IP bekommt 429 «Just a moment». Darum gehen ALLE luxestyle.ch-Anfragen des
@@ -151,11 +152,16 @@ async function kontext(browser, fenster) {
   return ctx;
 }
 
-export async function messeSeite(browser, url, fenster, bild) {
+export async function messeSeite(browser, url, fenster, bild, { css = null, theme = null } = {}) {
   const ctx = await kontext(browser, fenster);
   const p = await ctx.newPage();
+  // --css: SIMULATION — eine Stilregel wird im Browser nachgeladen (nichts im Theme geändert), um Werte vor dem Schreiben zu prüfen.
+  if (css) await p.addInitScript((t) => { const f = () => { const s = document.createElement('style'); s.id = 'lx-sim-css'; s.textContent = t; document.head.appendChild(s); };
+    if (document.head) f(); else document.addEventListener('DOMContentLoaded', f); }, css);
+  // --theme: Vorschau einer UNVERÖFFENTLICHTEN Theme-Kopie; im Ergebnis bleibt die Original-URL (für --vergleich).
+  const ziel = theme ? `${url}${url.includes('?') ? '&' : '?'}preview_theme_id=${theme}` : url;
   try {
-    const resp = await p.goto(url, { waitUntil: 'load', timeout: 150000 });
+    const resp = await p.goto(ziel, { waitUntil: 'load', timeout: 150000 });
     await p.waitForTimeout(3000);
     await p.evaluate(() => window.scrollTo(0, 0));
     await p.waitForTimeout(400);
@@ -182,7 +188,8 @@ export async function messeSeite(browser, url, fenster, bild) {
       hash = crypto.createHash('sha256').update(png).digest('hex');
     }
     const titelSeite = await p.title();
-    return { url, fenster: fenster.name, http: resp ? resp.status() : null, seitentitel: titelSeite.slice(0, 60), ...m, hash,
+    const themeIst = await p.evaluate(() => (window.Shopify && window.Shopify.theme) ? String(window.Shopify.theme.id) : null).catch(() => null);
+    return { url, fenster: fenster.name, themeIst, sim: !!css, http: resp ? resp.status() : null, seitentitel: titelSeite.slice(0, 60), ...m, hash,
       fingerabdruck: fingerabdruck(m),
       urteilPreis: urteil(m.preis, fenster.h, m.cookie, m.leiste), urteilKnopf: urteil(m.knopf, fenster.h, m.cookie, m.leiste),
       urteilPreisOhneDeckel: urteil(m.preis, fenster.h), urteilKnopfOhneDeckel: urteil(m.knopf, fenster.h), mitBanner };
@@ -266,6 +273,7 @@ async function main(argv) {
   let args = [...argv];
   const opt = (k) => { const i = args.indexOf(k); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
   const jsonOut = opt('--json'), bildOrdner = opt('--bild'), vergleich = opt('--vergleich'); const pause = Number(opt('--pause') ?? 8000);
+  const cssDatei = opt('--css'), theme = opt('--theme'); const css = cssDatei ? fs.readFileSync(cssDatei, 'utf8') : null;
   const nurHandy = args.includes('--nur-handy'), nurDesktop = args.includes('--nur-desktop'); args = args.filter((a) => a !== '--nur-handy' && a !== '--nur-desktop');
   const urls = args.length ? args : TESTPRODUKTE;
   if (bildOrdner) fs.mkdirSync(bildOrdner, { recursive: true });
@@ -275,7 +283,8 @@ async function main(argv) {
     for (const [i, u] of urls.entries()) {
       for (const fe of nurHandy ? [HANDY] : nurDesktop ? [DESKTOP] : [HANDY, DESKTOP]) {
         if (erg.length) await new Promise((r) => setTimeout(r, pause));
-        const r = await messeSeite(browser, u, fe, bildOrdner ? `${bildOrdner}/${i}-${fe.name}.png` : null);
+        const r = await messeSeite(browser, u, fe, bildOrdner ? `${bildOrdner}/${i}-${fe.name}.png` : null, { css, theme });
+        if (theme && r.themeIst && r.themeIst !== String(theme)) { r.fehler = `Vorschau zeigt Theme ${r.themeIst} statt ${theme}`; }
         erg.push(r);
         const pfad = u.replace(BASIS, '').slice(0, 46);
         if (fe.handy) console.log(`${fe.name} ${pfad.padEnd(46)} http ${r.http ?? '-'} band ${r.band?.hoehe ?? '-'} kopf ${r.kopf?.hoehe ?? '-'} galerie ${r.galerie ? r.galerie.top + '+' + r.galerie.hoehe : '-'} h1 ${kurz(r.h1)} preis ${kurz(r.preis)} → ${r.urteilPreis.ja ? 'JA' : 'nein'} · knopf ${kurz(r.knopf)} → ${r.urteilKnopf.ja ? 'JA' : 'nein'}${r.urteilKnopf.fehlt ? ' (fehlt ' + r.urteilKnopf.fehlt + ')' : ''} · cookie ${r.cookie?.top ?? '-'} leiste ${r.leiste ? r.leiste.top + ' «' + r.leiste.knopf + '»' : '-'} · MIT BANNER (${r.mitBanner?.cookie?.top ?? 'keiner'}): preis ${r.mitBanner?.urteilPreis.ja ? 'JA' : 'nein'} knopf ${r.mitBanner?.urteilKnopf.ja ? 'JA' : 'nein'}${r.fehler ? ' FEHLER ' + r.fehler : ''}`);
