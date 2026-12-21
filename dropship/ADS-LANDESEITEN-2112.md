@@ -49,3 +49,7 @@ Lieferzeit-Kasten = derselbe `<p class="ls-liefer" data-tier="direkt">` wie `ver
 - Französische Übersetzungen der geänderten Texte nicht nachgezogen (FR-Anzeige «Pantalon cargo» betrifft nur den SEO-Titel der Cargo-Hose).
 
 Nachmessung: Klicks/Warenkörbe dieser 10 Landeseiten ab 22.12. gegen 17.–21.12.
+
+## Nachtrag 21.12. ~06:25 UTC
+- Rechteckuhr 15509364179329: Bild der nicht bestellbaren Ausführung (MediaImage 70625125499265) per productReorderMedia von Position 2 ans Ende (8/8) verschoben, nichts gelöscht, zurückgelesen.
+- Fitness-Tracker 15443496927617: Die 6 «Duplikate» (Bild 8–13) sind die Variantenbilder (je Variante eins) — bleiben. Löschen der Originale 1/3–7 wäre Löschung → nicht gemacht.
