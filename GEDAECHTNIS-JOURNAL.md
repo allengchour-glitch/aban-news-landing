@@ -259,6 +259,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 ## 2026-12-19 · 🔄 Runde 22:33 UTC: 4 offen (#1062 9 T unversandt, CJ gefragt), CJ $121.75, nichts zu zahlen, keine Disputes, Zoho leer; TikTok-Test CHF 20.00/213 Klicks/0 Käufe (Stopp CHF 30 nicht erreicht). Nichts für den Betreiber.
 
+
+## 2026-12-21 · 🎯 Anzeigen-Landeseiten (10 Produkte mit Klicks, 0 Warenkorb)
+Workflow messen → beheben → unabhängig prüfen (Prüfer ok, nichts zurückgesetzt). Geändert: Lieferzeit-Kasten oben (custom.lieferzeit bei 9), SEO-Titel ohne «| LuxeStyle CH» und nicht mehr abgeschnitten, Fitness-Tracker ohne englische Farbliste/«Bildschirmgrösse: 1»/unbelegte Akkuaussage, Senioren-Uhr mit SIM- und 2G/3G-Hinweis, «quadratisch»→«rechteckig» (Bild + Datenblock belegt), Plüschtier ohne «hochwertig». Keine Preise/Kanäle/Theme. Sicherungen `dropship/ads-landeseiten-2112/`, Bericht `dropship/ADS-LANDESEITEN-2112.md`. Offen: Galeriebild falscher Ausführung (Rechteckuhr Pos. 2), Duplikatbilder Fitness-Tracker, Masstabelle Cargo-Hose. Nachmessung mit Ads-Kontrolle.
+
 ## 2026-12-20 · 🚬 Runde 00:25 UTC: Rauchzubehör aus der Büro-Queue trug Tags schule/schreibwaren/buero/homeoffice (Grinder, 2 Aschenbecher, Kräutermühle). GEMESSEN: alle nur Onlineshop+Shop, nie Google (Tor hält). GETAN: Tags bei den 4 aktiven Produkten entfernt (zurückgelesen), `cj_category_fill.mjs` filtert die vier Tags bei Rauchtreffer. OFFEN: Suchindex zeigt tag:schule noch kurz alt (Verzug); Bestand ältere Funde (Kupferfeuerzeug, Feuerzeug-Etui) mit Tag schule: nächste Runde prüfen. Sonde ok (2/2 Routinen), Social gesund (30 ready, Vorlauf 84 Slots), keine neuen Bestellungen/Mails, TikTok CHF 20.
 
 ## 2026-12-20 · 🔫 Waffen-Bildprüfung (Keepalive-Hinweis, 4 Produkte seit 2 T): Kontaktbogen angesehen — 3× Tasche/Rucksack/Brusttasche, 1× Helm-Montageplatte (NVG-Halterung); alle 4 als bild_ok in schusswaffen_zubehoer_regel.json. OFFEN: «MOLLE-Tasche aus Nylon» (16813308346759) hat ein Bild, das keine Tasche zeigt → Titel/Bild-Abgleich nächste Runde. Keepalive: GSC-Schnappschuss 71 h alt (Session-Aufgabe, nächste Runde).
