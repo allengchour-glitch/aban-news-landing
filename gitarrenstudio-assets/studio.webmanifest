@@ -1,0 +1,20 @@
+{
+  "id":"/gitarrenstudio",
+  "start_url":"/gitarrenstudio#drumming",
+  "scope":"/gitarrenstudio",
+  "display":"standalone",
+  "lang":"de-CH",
+  "name":"Gitarrenstudio mit Daniel",
+  "short_name":"Gitarrenstudio",
+  "background_color":"#0b1110",
+  "theme_color":"#101815",
+  "icons":[
+    {"src":"studio-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"studio-512.png","sizes":"512x512","type":"image/png"}
+  ],
+  "shortcuts":[
+    {"name":"Gitarre üben","url":"/gitarrenstudio"},
+    {"name":"Zum Song spielen","url":"/gitarrenstudio-song#datei"},
+    {"name":"Downloads","url":"/gitarrenstudio?downloads=1#drumming"}
+  ]
+}

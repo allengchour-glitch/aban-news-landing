@@ -10,8 +10,9 @@ window.UE5Lehrer=(()=>{
     if(!video)return;
     const z=zustand(document.body.dataset.lehrer||'');
     // Ohne passenden Clip (und ohne Ruhe-Clip) bleibt Daniels Foto sichtbar.
-    const name=clips[z]||clips.ruhe||'';
     const photo=document.getElementById('photo');
+    const sichtbar=!photo.classList.contains('hand')&&!document.hidden;
+    const name=sichtbar?(clips[z]||clips.ruhe||''):'';
     photo.classList.toggle('ue5',!!name);
     if(!name){video.pause();jetzt='';return}
     if(name===jetzt)return;
@@ -33,6 +34,8 @@ window.UE5Lehrer=(()=>{
     video.className='ue5Video';video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
     video.addEventListener('ended',()=>{if(!video.loop){jetzt='';document.body.dataset.lehrer==='feedback'||wechseln()}});
     photo.insertBefore(video,photo.querySelector('img').nextSibling);
+    document.addEventListener('visibilitychange',wechseln);
+    new MutationObserver(wechseln).observe(photo,{attributes:true,attributeFilter:['class']});
     new MutationObserver(wechseln).observe(document.body,{attributes:true,attributeFilter:['data-lehrer']});
     wechseln();
   }

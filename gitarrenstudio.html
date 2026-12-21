@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101312">
+<meta name="theme-color" content="#101815">
+<link rel="manifest" href="gitarrenstudio-assets/studio.webmanifest">
+<link rel="icon" href="gitarrenstudio-assets/studio-192.png">
+<link rel="apple-touch-icon" href="gitarrenstudio-assets/studio-192.png">
 <meta name="aban-nav" content="off">
 <title>Gitarrenstudio – Gitarre lernen mit Toncheck | Abannews</title>
 <meta name="description" content="Übe Gitarre und Percussion in 115 Lektionen mit 3D-Lehrer und Tabs. Im Profi-Studio trainierst du Timing und Tempo mit dem Mikrofon.">
@@ -14,6 +17,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/trommel.css?v=1">
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -35,17 +39,53 @@
 <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
 <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 7v4"/></symbol>
 <symbol id="time" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 0 20M8 3l-2 1M3 8l-1 2m0 4 1 2m3 4 2 1"/><path d="M10 8v8l6-4Z" fill="currentColor"/></symbol>
+<symbol id="ablage" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="fragen" viewBox="0 0 24 24"><path d="M8 19l-5 3V6q0-3 3-3h12q3 0 3 3v10q0 3-3 3zM8 9h8m-8 4h5"/></symbol>
+<symbol id="platte" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.4"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></symbol>
 </svg>
 <header class="mast"><div class="wrap top">
-<a href="/" class="brand" aria-label="Abannews Startseite"><i></i>aban news</a>
+<a href="/" class="brand" aria-label="Abannews Startseite"><img src="gitarrenstudio-assets/studio-192.png" width="38" height="38" alt=""></a>
 <h1>Gitarrenstudio</h1>
 <nav aria-label="Werkzeuge">
 <button id="tune" class="live"><svg><use href="#wave"/></svg>Toncheck</button>
 <button id="notes"><svg><use href="#note"/></svg>Noten</button>
 <button id="chords"><svg><use href="#neck"/></svg>Griffe</button>
+
+</nav>
+<nav class="studioNav" aria-label="Schnellzugriff">
 <button id="lessons"><svg><use href="#list"/></svg>Kurs</button>
+<button id="direktStuecke" aria-haspopup="dialog"><svg><use href="#note"/></svg>Stücke</button>
+<a href="/gitarrenstudio-song#suno" id="direktSuno"><svg><use href="#platte"/></svg>Suno</a>
+<button id="direktDaniel" aria-haspopup="dialog" aria-label="Frag Daniel"><svg><use href="#fragen"/></svg>Daniel</button>
+<button id="pakete" aria-haspopup="dialog" aria-controls="downloads"><svg><use href="#ablage"/></svg>Downloads</button>
 </nav>
 </div></header>
+<dialog id="downloads" aria-labelledby="ladeTitel">
+  <div class="row"><h2 id="ladeTitel">Downloads</h2><button class="dismiss" aria-label="Downloads schliessen" autofocus><svg><use href="#close"/></svg></button></div>
+  <section class="mitnehmen">
+    <h3>Offline üben</h3>
+    <p>Alle Lektionen, Daniels Erklärungen und die Mitspielmusik auf diesem Gerät. Suno und Fragen an Daniel brauchen Internet.</p>
+    <progress id="ladeBalken" hidden aria-label="Fortschritt beim Speichern"></progress>
+    <p id="ladeStand" role="status">Speicher wird geprüft …</p>
+    <button class="prime" id="ladeStart" disabled>Offline speichern</button>
+    <button id="ladeStopp" hidden>Abbrechen</button>
+    <label><input type="checkbox" id="ladeAuto" disabled> Beim Öffnen automatisch aktualisieren</label>
+    <button id="ladeWeg" hidden>Offline-Kopie entfernen</button>
+  </section>
+  <h3>Drumming mit Daniel</h3>
+  <a class="medium" href="gitarrenstudio-assets/material/Drumming-Schritt-fuer-Schritt.mp3" download><svg><use href="#wave"/></svg><span>Drei Kicks, eine Snare<small>MP3 · 6 Min. 26 Sek. · 10,8 MB</small></span><svg><use href="#ablage"/></svg></a>
+  <a class="medium" href="gitarrenstudio-assets/material/Drumming-Uebungskarte.pdf" download><svg><use href="#metro"/></svg><span>Übungskarte<small>PDF · Schlagfolge und Tipps</small></span><svg><use href="#ablage"/></svg></a>
+  <a class="medium" href="gitarrenstudio-assets/material/Mein-6-Wochen-Plan.pdf" download><svg><use href="#list"/></svg><span>Mein 6-Wochen-Plan<small>PDF · Übungen zum Abhaken</small></span><svg><use href="#ablage"/></svg></a>
+  <a class="medium" href="/gitarrenstudio-song#datei"><svg><use href="#platte"/></svg><span>Mit eigener Musik üben<small>Song vom Gerät auswählen und merken</small></span><svg><use href="#next"/></svg></a>
+  <details id="unrealBlick"><summary>Unreal Engine 5 · Vorschau</summary>
+    <video playsinline muted controls preload="none" aria-label="Stumme UE5-Vorschau" src="gitarrenstudio-assets/ue5/ue5-spielt.mp4"></video>
+    <a class="medium" href="gitarrenstudio-assets/ue5/ue5-spielt.mp4" download><span>UE5-Clip speichern<small>MP4 · 10 Sekunden ohne Ton</small></span><svg><use href="#ablage"/></svg></a>
+  </details>
+  <details id="appHilfe"><summary>Auf den Startbildschirm legen</summary>
+    <p>Auf dem iPhone in Safari „Teilen“ und „Zum Home-Bildschirm“ wählen. Auf Android im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Danach die App öffnen und dort offline speichern.</p>
+    <button class="prime" id="installieren" hidden>App installieren</button>
+  </details>
+</dialog>
 <noscript>Die Wiedergabe und der Toncheck brauchen JavaScript.</noscript>
 <main class="wrap layout">
 <div class="left">
@@ -315,7 +355,7 @@
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=1"></script>
 <script src="gitarrenstudio-assets/stuecke.js?v=3"></script>
-<script src="gitarrenstudio-assets/ue5.js?v=2"></script>
+<script src="gitarrenstudio-assets/ue5.js?v=3"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=2"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=2"></script>
 <script src="gitarrenstudio-assets/studio.js?v=19"></script>
@@ -329,5 +369,6 @@
 <script src="gitarrenstudio-assets/links.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=5" defer></script>
 <script src="gitarrenstudio-assets/nah.js?v=6" defer></script>
+<script src="gitarrenstudio-assets/app.js?v=1" defer></script>
 </body>
 </html>

@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Suno und Gitarrenstudio · 21.12.2026
+
+[Übergabe an Claude Code](docs/GITARRE-SUNO.md).
+Die beiden Suno-Links öffnen denselben Titel. Der Player und der
+lokale Song-Import sind getrennt. Die Originaldatei bleibt beim Nutzer.
+Die Übung mit drei Kicks und einer Snare ist eine eigene Begleitung.
+Der Kurs lässt sich auf Wunsch offline speichern.
+
 ## Codex · Workbook bei Stripe prüfen · 21.12.2026
 
 Der bestehende [Stripe-Shop](.github/workflows/stripe-shop.yml) prüft

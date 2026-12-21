@@ -1,0 +1,132 @@
+/* Gemeinsame Navigation für den Kurs, die Hörübungen und den Song. */
+:root{--ink:#0b1110;--box:#161f1c;--soft:#222e2a;--line:#2d3c36;--green:#c1f67d;--grey:#adbbb3}
+body{background:radial-gradient(ellipse at 24% 0,#172821 0,transparent 46rem),var(--ink)}
+.mast{background:#101815}
+.mast .top{gap:10px;min-height:70px}
+.mast .brand{display:flex}
+.mast .top #chords{display:inline-flex}
+.mast h1{border:0;padding:0;font-size:19px;letter-spacing:-.055em}
+.top nav{gap:5px}
+.top nav button,.studioNav a{border-radius:12px;font-size:13px;gap:7px;min-height:42px;padding:0 12px}
+.top nav button:not(.live),.studioNav a{color:#d1ddd5;background:transparent}
+.top nav svg{width:19px;height:19px}
+.studioNav{margin:0;border-left:1px solid var(--line);padding-left:10px}
+.studioNav a{display:flex;align-items:center;font-weight:750}
+#pakete{position:relative}
+#pakete:is(.gespeichert,.laedt)::after{content:'';position:absolute;top:5px;right:3px;background:var(--green);border-radius:50%;width:7px;height:7px}
+#pakete.laedt::after{background:var(--gold)}
+#direktSuno svg{color:#f6b6d6}
+@media(hover:hover){
+ .mast .top nav :is(button,a):hover,#downloads a:hover,.paths button:not([aria-pressed=true]):hover{background:#ffffff10;color:white}
+}
+.layout{margin-top:20px}
+.paths{background:#111a17}
+.stage,.box{box-shadow:0 10px 42px #0002}
+#sidebar .courseHead{background:linear-gradient(125deg,#233027,transparent)}
+#sidebar .track{background:#ffffff12}
+#sidebar .stunde{background:transparent;padding:0;margin-top:18px}
+#sidebar .stunde li button{background:#ffffff07}
+#sidebar .stunde li button:hover{background:#ffffff0f}
+#sidebar .group [aria-current=true]{box-shadow:inset 3px 0 var(--green)}
+#trommel #drGo{background:var(--green);font-weight:800}
+#drPads button{min-height:68px}
+#drPads [data-drum=N],#drGrid [data-sound=N]{--shade:#372332}
+#drPads [data-drum=K],#drGrid [data-sound=K]{--shade:#392b1c}
+#drGoal{color:#8fe6d3}
+#drTip{line-height:1.43}
+#drFoot{gap:6px}
+@media(min-width:761px){
+ .trommeln:not(.drFree) .left{display:contents}
+ .trommeln:not(.drFree) .layout{row-gap:16px}
+ .trommeln:not(.drFree) .paths{grid-column:1/-1;margin:0}
+ .trommeln:not(.drFree) .stage{grid-column:1/-1}
+ .trommeln:not(.drFree) .stage:not(.studying,.teaching){display:grid;grid-template-columns:minmax(0,1.22fr) minmax(418px,1fr);background:#0a100e;align-items:center}
+ .trommeln:not(.drFree) .stage>:not(#photo,#trommel){grid-column:1/-1}
+ .trommeln:not(.drFree) #trommel{align-self:stretch;border:0;padding:18px;display:flex;flex-direction:column;justify-content:center}
+ .trommeln:not(.drFree) #drGrid>div{flex-direction:column;gap:2px}
+ .trommeln:not(.drFree) #drTip{min-height:64px}
+ .trommeln:not(.drFree) #drPads button{display:grid;grid-template-columns:auto auto;justify-items:start;gap:0 10px;padding:7px 4px}
+ .trommeln:not(.drFree) #drPads svg{grid-row:span 2}
+ .trommeln:not(.drFree) #drMode{border-top:1px solid var(--line);background:#12201b}
+ .trommeln:not(.drFree) .guide{margin:0}
+ .trommeln:not(.drFree) #drFoot{min-height:49px}
+ .trommeln:not(.drFree) .stage #photo #camBtns{left:12px;bottom:10px;gap:0}
+ .trommeln:not(.drFree) .stage #camBtns button{padding:0 10px;font-size:13px}
+ .trommeln:not(.drFree) #listen{right:12px;bottom:8px;width:50px;height:50px}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .trommeln:not(.drFree) .stage:not(.studying,.teaching){grid-template-columns:minmax(0,1fr) minmax(365px,1fr)}
+ .trommeln:not(.drFree) #trommel{padding:12px}
+ .trommeln:not(.drFree) .stage #camBtns button{font-size:12px;padding:0 6px}
+ .trommeln:not(.drFree) #drStep{font-size:14px}
+ .drActions button{padding:0 8px;font-size:13px}
+}
+@media(max-width:950px){
+ :root{--dock:calc(62px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--dock) + 10px)}
+ body{padding-bottom:var(--dock)}
+ .mast .top{min-height:58px;gap:6px}
+ .mast .studioNav{z-index:25;position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:0;border-top:1px solid #415047;background:#121d19f7;gap:1px;height:var(--dock);padding:3px max(6px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 3px) max(6px,env(safe-area-inset-right));backdrop-filter:blur(15px);box-shadow:0 -6px 22px #0003}
+ .mast .studioNav :is(button,a){flex-direction:column;justify-content:center;gap:4px;font-size:clamp(10px,2.8vw,13px);padding:0;min-height:54px}
+ .mast .studioNav svg{display:block;width:21px;height:21px}
+ .mast .studioNav :is(button,a):active{background:#25392c;color:var(--green)}
+ #fragDaniel[open]{z-index:27}
+ .layout{margin-top:10px}
+}
+@media(max-width:660px){
+ .mast h1{font-size:16px}
+ .mast .brand img{width:29px;height:29px}
+ .mast .top nav:first-of-type{gap:1px}
+ .mast .top nav:first-of-type button{display:flex;min-height:39px;padding:0 7px;gap:4px;font-size:12px}
+ .mast .top nav:first-of-type svg{width:16px;height:16px}
+ .paths button{min-height:38px}
+ .guide .end{flex-wrap:wrap;gap:8px}
+ .guide .end button{flex:1}
+ #drFoot{min-height:44px}
+}
+@media(max-width:436px){
+ .mast .top nav:first-of-type button:not(.live) svg{display:none}
+}
+@media(max-width:375px){
+ .mast .top nav:first-of-type button{padding:0 5px;font-size:11.5px}
+ .mast h1{font-size:14.5px}
+ .mast .brand img{width:25px;height:25px}
+ .guide .end button{flex-basis:100%}
+}
+@media(max-width:345px){
+ .mast .top{gap:3px}
+ .mast .top nav:first-of-type button{padding:0 4px;font-size:11px}
+ .mast .top nav:first-of-type button svg{display:none}
+ .mast h1{font-size:13px}
+}
+@media(max-height:510px) and (max-width:950px){
+ :root{--dock:calc(44px + env(safe-area-inset-bottom))}
+ .mast .studioNav :is(button,a){min-height:36px;flex-direction:row}
+ .mast .studioNav svg{width:16px;height:16px}
+}
+#downloads{padding:0 20px 18px;overscroll-behavior:contain;scrollbar-width:thin;width:min(94vw,485px)}
+#downloads>.row{position:sticky;top:0;background:var(--box);z-index:1;padding:14px 0 10px}
+#downloads h3{font-size:16px;margin:15px 0 6px;letter-spacing:-.025em}
+#downloads p,#downloads label{font-size:13px;line-height:1.5;color:#c6d6cb}
+#downloads .mitnehmen{padding:15px;border:1px solid #465c47;background:linear-gradient(125deg,#273c30,#192721);border-radius:16px}
+#downloads .mitnehmen h3{margin-top:0}
+#downloads .mitnehmen label{display:flex;align-items:center;gap:8px;min-height:39px;margin-top:5px;cursor:pointer}
+#ladeAuto{accent-color:var(--green);width:17px;height:17px;flex-shrink:0;margin:0}
+#downloads .mitnehmen button,#installieren{width:100%;min-height:44px}
+#ladeStopp,#ladeWeg{background:#ffffff0c}
+#ladeBalken{width:100%;height:8px;margin-top:14px;accent-color:var(--green)}
+#downloads #ladeStand{font-size:13px;color:var(--green);font-weight:750;margin:11px 0}
+#downloads .medium{display:flex;align-items:center;min-height:58px;gap:12px;font-size:14px;font-weight:750;border-bottom:1px solid var(--line)}
+#downloads .medium span{flex:1}
+#downloads .medium small{display:block;font-size:12px;color:var(--grey);font-weight:500}
+#downloads .medium svg{color:var(--green)}
+#downloads .medium svg:last-child{width:17px;color:#c2cdc7}
+#downloads details{margin:5px 0 0}
+#downloads summary{color:var(--text);font-size:14px;padding:12px 0}
+#downloads video{display:block;width:100%;background:black;border-radius:10px;aspect-ratio:16/9}
+#installieren{margin-top:10px}
+@media(display-mode:standalone){#appHilfe{display:none}}
+@media(max-width:540px){
+ #downloads{width:100%;max-width:100%;max-height:90dvh;border-radius:22px 22px 0 0;margin:auto 0 0;padding:0 16px calc(14px + env(safe-area-inset-bottom))}
+}
+
+.paths #proPath span{margin-left:-6px}
