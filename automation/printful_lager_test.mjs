@@ -862,9 +862,13 @@ const dateiObjekt = (w) => ausblendenPruefen(w.theme.text);
   gleich(w.tg, [], '17a: kein Telegram für den Befund');
   ok(/Variante 5000_1002 ist bei Printful ausverkauft/.test(r1.text), '17a: Protokoll nennt Variante');
   gleich(zustandVon(t.dir).gemeldet, {}, '17a: keine Zustellung vorgemerkt');
+  // Eine vor der Umstellung bestätigte Meldung mit dem ursprünglichen Datum übernehmen.
+  const frueher = { 'variante-ausverkauft:5000_1002': new Date(START - 86400000).toISOString() };
+  writeFileSync(join(t.dir, 'zustand.json'), JSON.stringify({ ...zustandVon(t.dir), gemeldet: frueher }));
   w.tg.length = 0;
   const r2 = await lauf(w, LIVE, { freigabe: true, dir: t.dir, uhr: t.uhr });
   gleich(w.tg, [], '17a: zweiter Lauf: derselbe Befund wird nicht noch einmal gemeldet');
+  gleich(zustandVon(t.dir).gemeldet, frueher, '17a: vorhandene Zustellbestätigung bleibt unverändert');
   // Rückkehr und erneuter Ausfall bleiben ohne Versand.
   w.modelle.get(10).varianten[1].status = DA;
   await lauf(w, LIVE, { freigabe: true, dir: t.dir, uhr: t.uhr });
