@@ -125,3 +125,17 @@ Bei Cargo, Damen-Smartwatch und Senioren-Smartwatch lag der Betrag in der eingek
 
   Nach jedem Test den Korb geleert. Keine JS-Fehler. Die Gegenprobe Cargo-Hose lief erst im 2. Versuch (curl-Route bekam Cloudflare 429).
 - **Rückweg:** Sicherung per `themeFilesUpsert` zurückschreiben oder den Block bis `/LX-KAUFLEISTE-VARIANTE-2112` löschen.
+
+## Unabhängige Gegenprüfung B1 + B3 (21.12.2026, skeptisch, nichts geändert)
+**B1 Code: korrekt, Handy-Test nicht wiederholbar.**
+- Die Live-Datei `assets/sticky-add-to-cart.js` im MAIN-Theme `214565814663` wurde frisch geholt (updatedAt 07:04:15Z). MD5 `e00efd3debd6e4e549b5cb75d84eb7e1` ist gleich `nach-variante-2112__…js`.
+- Diff gegen die Sicherung (`vor-variante-2112__…js` = `theme_backup/…vor-kaufleiste-variante-2112`, MD5 `f5f4e682…`): Es sind nur die 16 eingefügten Zeilen 96–111 (Block `LX-KAUFLEISTE-VARIANTE-2112`) am Ende von `connectedCallback` neu, sonst ist nichts verändert. `#lxGewaehlt` und `#lxLabel` gibt es schon (Z. 74/360), und `#lxLabel` tut nichts, wenn `lxLeiste` nicht «an» ist. Der Block steht in `try/catch` und greift nur, wenn `?variant` = `data-current-variant-id` ist. `node --check`: ok.
+- Das ausgelieferte Asset `/cdn/shop/t/36/assets/sticky-add-to-cart.js` antwortet mit HTTP 200 und enthält `lxUrlVariante` (1 Treffer).
+- **Handy-Test (390×844) mit und ohne `?variant` NICHT wiederholt:** Die Produktseiten liefern von unserer IP dreimal hintereinander (über ~5 Min.) die Cloudflare-Prüfseite «Just a moment…» mit HTTP 429 (5 Fälle, auch curl). Einen Umweg um die Bot-Prüfung hat der Auto-Modus blockiert, und er wurde nicht genommen. Das Ergebnis aus `b1_test_2112.json` ist also nicht unabhängig bestätigt. Der Code-Befund gibt keinen Grund für einen Rückbau, darum wurde **nicht zurückgeschrieben**. Den Test später wiederholen: `node <scratchpad>/b1_pruef.mjs` (Fälle tracker/hose mit und ohne Variante, plus `?variant=1`, der wie «ohne» wirken muss).
+
+**B3 Entwurf: korrekt, nur Entwurf, schliesst nichts Falsches aus.**
+- HYPD `google_ads_list_changes` (Konto 7198263241): `ns79rkmj28dp3gx3zn38ddrsh18mg9ps` hat den Status **`validated`**, also nicht freigegeben und nicht angewendet (kein `approvedAt`/`appliedAt`). **Er verfällt am 22.12.2026 07:04 UTC**, danach muss er bei Bedarf neu angelegt werden.
+- Die 39 Operationen setzen alle nur Einheiten in der Anzeigengruppe 203238801735 auf `REMOVED`. Stehen bleiben die Wurzel, «alles andere» (ausgeschlossen) und der Berner Sennenhund `…15470023541121_55970888876417` (0.20). Neu angelegt wird nichts, und Budget, Strategie und «Schmuck 1712» sind nicht betroffen. Der Baum ist danach gültig: Nur der Berner bietet.
+- Shopify-Gegenprobe zu den bisher bietenden Produkten: Cargo-Hose, Damen-Smartwatch, Epoxid-Set, Fitness-Tracker, Senioren-Smartwatch und Katzengeschirr haben **kein** CH-Lager-Tag (Bestand 0, CJ). Nur der Berner hat `ch-lager`/`profil-ch-lager` (Bestand 1). Die entfernten Ausschluss-Einheiten (Rizinusöl-Wickel, Ladestation) fallen unter «alles andere» und bleiben damit ausgeschlossen. Es wird also kein CH-Lager-Produkt falsch ausgeschlossen.
+- Korrekturen am Bericht oben: Entfernt werden 39 Einheiten, nicht 38 plus eine. Seit dem 17.12. läuft die Kampagne mit `TARGET_SPEND` (Klicks maximieren, Obergrenze 0.50), das Einzelgebot 0.20 wirkt also nicht. Der Entwurf wurde **nicht verworfen.**
+- Nicht committet.

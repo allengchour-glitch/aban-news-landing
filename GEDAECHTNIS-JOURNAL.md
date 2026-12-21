@@ -263,6 +263,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+
+## 2026-12-21 · 📱 Kaufleiste: Google-Shopping-Variante sofort kaufbar (LX-KAUFLEISTE-VARIANTE-2112)
+assets/sticky-add-to-cart.js (Live-Theme 214565814663): Mit ?variant=<ID> zeigt die Handy-Kaufleiste sofort «In den Warenkorb», erster Tipp legt ein (getestet Fitness-Tracker + Cargo-Hose, item_count 1); ohne ?variant unverändert «Auswählen». 16 Zeilen, try/catch, Sicherung theme_backup/assets__sticky-add-to-cart.js.vor-kaufleiste-variante-2112, MD5 zurückgelesen. Prüfer: Code ok, Handytest wegen Cloudflare-429 auf unsere IP nicht wiederholbar. Ads-Entwurf ns79… (nur Berner) NICHT angewendet; ersetzt durch Workflow wf_28f4453b-591 (CH-Lager 20–40 Produkte, Betreiber-Freigabe 21.12.). Hinweis: Gebotsstrategie seit 17.12. TARGET_SPEND → 0.20-Gebot wirkungslos.
+
 ## 2026-12-21 · 🎓 Selbstlernen Werbestil, Woche 1
 Messung: alter Stil n=40 (IG 11, TikTok 24, YT 5; Basis Median IG 52 / TikTok 249 / YT 324 Aufrufe, Sehdauer 1–2 s), neuer Stil n=0 → «zu wenig Daten» (`dropship/werbestil-2012/MESSUNG-WOECHENTLICH.md`). Eine Verbesserung übernommen (Commit 1f51cb9559, Prüfer ok): Einheitswörter (Zoll, Liter, Blatt, Teilig, Stück, Paar …) sind kein Hook mehr in Reel-Motor, bild_reel_auswahl und Karussell — ~40 → 0 Einheits-Hooks («Zoll für jeden Tag» → «Computer-Rucksack»). Offen für nächste Woche: Fremdtext-Tor übersieht kleine englische Etiketten auf Karussell-Folien; Titelfarbe vs. Folienbild; Rest-Hooks «Malen».
 
