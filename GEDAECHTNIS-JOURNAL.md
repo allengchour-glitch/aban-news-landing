@@ -261,6 +261,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+
+## 2026-12-21 · 🛒 Kaufstrecke Handy getestet (7 Ads-Produkte)
+Alle 7: in den Korb + Kasse lädt (HTTP 200), nichts bestellt. Also kein technischer Blocker. Befunde: B1 Handy-Kaufleiste zeigt «Auswählen» auch bei ?variant aus Google Shopping → erster Tipp scrollt nur (Fix-Workflow wf_92430c86-532). B2 Kaufknopf/Preis erst unter dem ersten Bildschirm. B3 6/7 Produkte «Kommt erst nach Weihnachten» (Asien 6.–20.01.) = plausibelster Grund für 0 Warenkörbe aus Geschenksuche → Ads-Entwurf CH-Lager vorbereitet, Freigabe Betreiber. Cloudflare blockt unsere IP nach ~20 Abrufen (Messartefakt). Bericht `dropship/KAUFSTRECKE-2112.md`.
+
 ## 2026-12-21 · 📏 CJ-Fakten für Anzeigen-Produkte nachgetragen
 Cargo-Hose: Material (Polyester, ohne Stretch), Passform, Masstabelle S–XXL in cm aus dem CJ-Bild, Grössenhinweis. Damen-Smartwatch: Akku 7–14 Tage, Magnet-Ladekabel, Lieferumfang, «Paketgewicht». Senioren-Uhr, Automatikuhr, Plüschtier: CJ/Fortura belegt nichts Neues → unverändert (4G-Bänder, SIM-Format, App, Gehäusedurchmesser bleiben unbekannt). Prüfer ok. **Falle:** CJ `product/query?productSku=CJXX2933736` lieferte ein FREMDES Produkt (Damen-Smartwatch) — immer per `variantSku` abfragen und Varianten gegenprüfen.
 

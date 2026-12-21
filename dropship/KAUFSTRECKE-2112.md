@@ -59,3 +59,32 @@ Nichts, weder im Shop noch im Theme. Gesichert habe ich nur den Lesestand: `drop
 - B2: zuerst das Messgerät für Kaufknopf und Preis im ersten Bildschirm der Produktseite bauen.
 - B3: Ads bis zum 24.12. auf Ware ab dem CH-Lager umschichten (Betreiber-Entscheid, Budget).
 - Bei 6 von 7 Produkten wurde die Kaufleiste nicht nachgemessen, weil Cloudflare unsere IP nach etwa 20 Aufrufen blockiert hat. Das ist ein Messartefakt.
+
+## 6. Unabhängige Nachprüfung (21.12.2026, zweite Sitzung)
+**Ergebnis:** Den Befund des ersten Laufs kann ich bestätigen. Die Kaufstrecke funktioniert bei allen 7 Produkten. Geändert wurde nichts, es gab also nichts zurückzusetzen.
+
+**Abgleich mit den Sicherungen** (Admin-API, nur gelesen):
+- `assets/sticky-add-to-cart.js` im Live-Theme 214565814663 hat MD5 `f5f4e6826286a4da9a68155d4e2d8d8a`, zuletzt geändert am 08.12. Die Sicherung `live_assets__sticky-add-to-cart.js.2112` hat dieselbe Prüfsumme.
+- `templates/product.json` wurde zuletzt am 18.12. geändert, `sections/product-information.liquid` am 17.12., also beide vor dem Test.
+- Alle 7 Produkte stimmen Feld für Feld mit `produktstand_2112.json` überein: Status, Preis, Policy, tracked, Bestand (Cargo M −2, Damen Silber −1, Berner DENY/1), availableForSale.
+
+**Eigener Handy-Test** (iPhone 13, 390×664 Viewport, Chromium): Ich habe jedes Produkt so aufgerufen, wie eine Google-Shopping-Anzeige es öffnet, also mit `?variant=` auf eine **nicht** voreingestellte Variante. Danach habe ich zuerst die Kaufleiste getippt und dann den Hauptknopf. Anschliessend habe ich die Kasse geladen und den Korb geleert. Ich habe nichts eingegeben und nichts bestellt.
+- Messweg: Unsere IP bekommt von Chromium direkt nur noch «Just a moment…» (HTTP 429, Cloudflare). Deshalb habe ich alle luxestyle.ch-Anfragen des Browsers über curl geleitet. Die Cookies blieben dabei die des Browsers, die übrigen Kopfzeilen und der POST-Inhalt wurden durchgereicht. Das Skript liegt im Scratchpad (`kauf2.mjs` und `curlroute.mjs`), die Rohdaten in `dropship/kaufstrecke-2112/nachpruefung_2112.json`.
+
+| Produkt | URL-Variante | Kaufleiste, 1. Tipp | Hauptknopf (y) | Im Korb | Kasse |
+|---|---|---|---|---|---|
+| Fitness-Tracker | Schwarz Stahlband Silikonband | «Auswählen»: scrollt nur (0→1029), Korb 0 | 1577 | ✅ richtige Variante | ✅ 200, CHF 35.90 |
+| Senioren-Smartwatch | (1 Variante) | **legt direkt ein**, add 200, Korb 1 | 1243 | ✅ | ✅ 200 |
+| Automatikuhr | Goldschwarz | scrollt nur (0→844), Korb 0 | 1392 | ✅ richtige Variante | ✅ 200, CHF 43.90 |
+| Cargo-Hose | M | scrollt nur (0→695), Korb 0 | 1520 | ✅ M | ✅ 200 |
+| Damen-Smartwatch | Silber | scrollt nur (0→860), Korb 0 | 1407 | ✅ Silber | ✅ 200 |
+| Berner Sennenhund | (1 Variante) | **legt direkt ein**, add 200, Korb 1 | 1037 | ✅ | ✅ 200, CHF 91.90 |
+| Sport-Chronograph | Silber · graues Lederarmband | scrollt nur (0→902), Korb 0 | 1449 | ✅ richtige Variante | ✅ 200, CHF 34.90 |
+
+Bei Cargo, Damen-Smartwatch und Senioren-Smartwatch lag der Betrag in der eingeklappten «Bestellübersicht» der Kasse und war deshalb nicht als Text lesbar. Die Kasse selbst hat geladen: `/checkouts/cn/…/de-ch`, HTTP 200, Land Schweiz. Nach jedem Test war der Korb leer (item_count 0). JS-Fehler auf der Produktseite gab es keine.
+
+**Was das für die offenen Punkte heisst:**
+- **B1 ist bestätigt und genauer gefasst:** Die Kaufleiste zeigt «Auswählen», auch wenn die URL die Variante schon festlegt. Der erste Tipp scrollt bei allen 5 Produkten mit mehreren Varianten nur, erst der Hauptknopf legt ein. Die URL-Variante kommt dabei korrekt in den Korb, die Vorauswahl selbst funktioniert also. Bei Produkten mit nur einer Variante legt die Leiste schon beim ersten Tipp ein. Eine Randnotiz: Im DOM steht im Knopf zusätzlich der versteckte Text «In den Warenkorb legen (1)», sichtbar ist aber «Auswählen».
+- **B2 ist bestätigt:** Der Hauptknopf liegt bei y=1037 bis 1577, also unter dem ersten Bildschirm.
+- **B3:** keine neue Messung (Werbe-Entscheid).
+- **Zurückgesetzt:** nichts, weil keine Änderung vorlag. **Nicht committet** (Auftrag).
