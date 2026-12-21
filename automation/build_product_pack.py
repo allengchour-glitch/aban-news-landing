@@ -21,6 +21,7 @@ import re
 import shutil
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -98,15 +99,6 @@ def gen_prompts(label: str, lang: str = "de") -> str:
     return tmpl.format(label=label)
 
 
-def _bundle_slugs(catalog: Path) -> set:
-    """Slugs aus dem Katalog, die als Bundle (bundle:true) markiert sind."""
-    import json
-    try:
-        return {k["slug"] for k in json.loads(catalog.read_text(encoding="utf-8")) if k.get("bundle")}
-    except Exception:  # noqa: BLE001
-        return set()
-
-
 def _catalog_rows(catalog: Path) -> list:
     """Unbekannte Katalogzuordnung ist keine Fallback-Freigabe."""
     import json
@@ -115,11 +107,6 @@ def _catalog_rows(catalog: Path) -> list:
             or not isinstance(k.get("slug"), str) or not k["slug"] for k in rows):
         raise ValueError("Ungültiger Produktkatalog")
     return rows
-
-
-def _standalone_slugs(catalog: Path) -> set:
-    """Eigenständige Produkte gehören nicht ins Branchen-Bundle."""
-    return {k["slug"] for k in _catalog_rows(catalog) if k.get("standalone")}
 
 
 def _base_slug(slug: str, lang: str) -> str:
@@ -262,14 +249,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--slugs", default="aerzte,handwerker,steuerberater")
     ap.add_argument("--lang", default="de", choices=["de", "en"])
-    ap.add_argument("--catalog", default=None, help="Katalog für Bundle-Erkennung (sonst sprachabh.)")
+    ap.add_argument("--catalog", default=None, help="Produktkatalog (sonst sprachabhängig)")
     args = ap.parse_args()
     catalog = Path(args.catalog) if args.catalog else (
         REPO / "data" / ("kit-catalog-en.json" if args.lang == "en" else "kit-catalog.json"))
-    bundles = _bundle_slugs(catalog)
-    standalone = _standalone_slugs(catalog)
+    # Die gesamte Auswahl vor dem ersten Bau klären. Sonst wird eine unbekannte
+    # Kennung als Branche behandelt und ein falsches Paket als fertig gemeldet.
+    rows = _catalog_rows(catalog)
     all_slugs = [s.strip() for s in args.slugs.split(",") if s.strip()]
-    gesperrt = {k["slug"] for k in _catalog_rows(catalog) if k.get("available", True) is not True}
+    counts = Counter(k["slug"] for k in rows)
+    if any(counts[s] != 1 for s in all_slugs):
+        raise ValueError("Produktauswahl nicht eindeutig im Katalog zugeordnet")
+    bundles = {k["slug"] for k in rows if k.get("bundle")}
+    standalone = {k["slug"] for k in rows if k.get("standalone")}
+    gesperrt = {k["slug"] for k in rows if k.get("available", True) is not True}
     for slug in all_slugs:
         if slug in gesperrt:
             print(f"::warning::Paket {slug}: Quelle nicht freigegeben, kein Ersatzbau.")
@@ -284,13 +277,13 @@ def main() -> int:
     for slug in singles:
         zip_path = build_single(slug, args.lang, require_curated=(slug in standalone))
         built += 1
-        print(f"✓ Paket gebaut: downloads/packs/{sub}{slug}/  →  {zip_path.name} (upload-fertig)")
+        print(f"✓ Paket gebaut: downloads/packs/{sub}{slug}/  →  {zip_path.name}")
     # Bundles ZULETZT (brauchen die fertigen Einzel-Packs). Mitglieder = nur Branchen-Kits.
     for slug in [s for s in all_slugs if s in bundles]:
         zip_path = build_bundle(slug, bundle_members, args.lang)
         built += 1
         print(f"✓ Bundle gebaut: downloads/packs/{sub}{slug}/  →  {zip_path.name} ({len(bundle_members)} Kits)")
-    print(f"Fertig: {built} [{args.lang}] Paket(e). ZIPs werden vom Stripe-Workflow gehasht abgelegt + verkauft.")
+    print(f"Fertig: {built} [{args.lang}] Paket(e). Kaufziel und Auslieferung separat prüfen.")
     return 0
 
 

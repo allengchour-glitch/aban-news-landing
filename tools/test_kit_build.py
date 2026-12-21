@@ -229,6 +229,22 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                         generieren.assert_not_called()
                     self.unveraendert(pack, archive, vorher)
 
+    def test_cli_stoppt_bei_fehlender_oder_doppelter_zuordnung_vor_dem_ersten_paket(self):
+        for lang, slug in [('de', 'notfall-ordner'), ('en', 'emergency-binder')]:
+            pack, archiv, vorher = self.altstand(slug, lang)
+            for treffer in ([], [{'slug': slug}, {'slug': slug, 'standalone': True}]):
+                with self.subTest(lang=lang, treffer=len(treffer)):
+                    self.katalog(lang, [{'slug': 'branche'}, *treffer])
+                    argv = ['build_product_pack.py', '--lang', lang, '--slugs', 'branche,' + slug]
+                    with patch.object(produktbau, 'REPO', self.root), patch.object(sys, 'argv', argv), \
+                         patch.object(produktbau, 'gen_prompts', return_value='DEMO') as generieren, \
+                         redirect_stdout(io.StringIO()):
+                        with self.assertRaisesRegex(ValueError, 'nicht eindeutig'):
+                            produktbau.main()
+                    generieren.assert_not_called()
+                    self.assertFalse((pack.parent / 'branche.zip').exists())
+                    self.unveraendert(pack, archiv, vorher)
+
     def test_cli_verwendet_pflicht_aus_ausdruecklich_gewaehltem_katalog(self):
         for lang in ('de', 'en'):
             with self.subTest(lang=lang):
@@ -538,6 +554,26 @@ class KitBauTest(unittest.TestCase):
 
 
 class DeploySperreTest(unittest.TestCase):
+    def test_website_enthaelt_nur_die_oeffentliche_leseprobe(self):
+        # Echter Kopierschritt, auch lokal ignorierte Dateien liegen im Arbeitsverzeichnis.
+        source = (ROOT / 'build-pages.sh').read_text()
+        start = source.index('tar -cf - ')
+        ende = source.index('# Pflicht-Checks', start)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / '_site').mkdir()
+            for datei in ('produkt-imperium/generate_notfallordner.py',
+                          'produkt-imperium/ausgabe/notfall-ordner.pdf',
+                          'downloads/notfall-ordner-leseprobe.pdf', 'notfall-ordner.html'):
+                pfad = root / datei
+                pfad.parent.mkdir(exist_ok=True, parents=True)
+                pfad.write_bytes(b'DEMO')
+            subprocess.run(['bash', '-eo', 'pipefail', '-c', source[start:ende]], cwd=root,
+                           check=True, capture_output=True, timeout=10)
+            self.assertFalse((root / '_site/produkt-imperium').exists())
+            for datei in ('downloads/notfall-ordner-leseprobe.pdf', 'notfall-ordner.html'):
+                self.assertEqual((root / '_site' / datei).read_bytes(), b'DEMO')
+
     def prefix(self):
         source = (ROOT / "build-pages.sh").read_text()
         marker = "# Seitensuche-Index"

@@ -158,8 +158,8 @@ jobs:
           ZONE=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/zones?name=abannews.com" | python3 -c "import json,sys;r=json.load(sys.stdin).get('result') or [];print(r[0]['id'] if r else '')")
           if [ -z "$ZONE" ]; then echo "::warning::Zone abannews.com nicht lesbar (Token ohne Zone:Read) — Cache nicht geleert."; exit 0; fi
-          # Auch frühere Monitorquellen können nach dem Ausschluss im Cache liegen.
-          git ls-files '*.md' 'content/*' 'monitor/*' | grep -v '^downloads/' | python3 -c "
+          # Auch frühere Monitor- und Produktquellen können noch im Cache liegen.
+          git ls-files '*.md' 'content/*' 'monitor/*' 'produkt-imperium/*' | grep -v '^downloads/' | python3 -c "
           import json,sys
           urls=['https://abannews.com/'+l.strip() for l in sys.stdin if l.strip()]
           # Bis 01.10.2026 lagen die bezahlten Pakete ungeschützt unter /downloads/packs/ (Klartext-Namen) und stecken
