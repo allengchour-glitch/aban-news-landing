@@ -1,3 +1,18 @@
+window.Griffziele=(()=>{
+  // Finger, Saite, Bund, Kontaktpunkt der Haut. In der Dämpfhaltung
+  // liegen die Kontakte auf Kanten zwischen zwei Modellpunkten.
+  const griffe={
+    E:[[2,5,2,468],[3,4,2,1627]],
+    A:[[1,2,1,779],[2,4,2,468],[3,3,2,1627]],
+    D:[[1,3,2,779],[2,1,2,2632],[3,2,3,1627]],
+    M:[[1,6,0,803,3637,.181203],[1,4,0,823,3683,.322847],[1,1,0,839,3746,.338829],
+       [2,5,0,535,2798,.760833],[2,2,0,561,2886,.899532],[3,3,0,266,2018,.076967]],
+    R:[[2,6,0,468]]
+  };
+  const punkt=(mesh,[,,,i,j=i,u=0])=>[0,1,2].map(k=>mesh[3*i+k]*(1-u)+mesh[3*j+k]*u);
+  const solo=ton=>ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:1206})[ton.fret]]]:[];
+  return {griffe,punkt,solo};
+})();
 /* Die Mini-Tabulatur und das Licht auf der 3D-Gitarre lesen denselben
    Fingersatz. Reihenfolge wie bei den Tabs, Saite 1 (hohes e) oben. */
 window.Saitenanzeige = canvas => {
@@ -92,5 +107,128 @@ window.Saitenanzeige = canvas => {
     if(knopf.hidden)knopf.hidden=false;
     return nah;
   }
-  return {zeige,aus,kamera};
+  // Die Zeitlupe und der laufende Unterricht benutzen dieselben Hautpunkte.
+  // Zielpositionen aus der fertigen Pose holen. Ein Ziel vor dem Anschlag
+  // bleibt am Griffbrett, auch wenn die Kuppe noch zu ihm unterwegs ist.
+  const finger=['Leersaite','Zeigefinger','Mittelfinger','Ringfinger','Kleiner Finger'];
+  const ebene=document.createElement('div');
+  ebene.id='griffOrte';
+  const marken=[],ziele=new Map();
+  let zustand='',auswahl=null;
+  function kontakte(view,code){
+    const rechts=view==='rechts';
+    const key=(rechts?'r':'l')+code;
+    if(ziele.has(key))return ziele.get(key);
+    const solo=window.SAITE.find(n=>n.pose===code);
+    let list=[];
+    if(rechts){
+      if(code==='X')list=[{pos:[15,2.75-15/32.4,1.1],label:'Snap'}];
+      else if(/^[KTgNS]$/.test(code)||solo){
+        const hand=Rechts.pose(code,null,0,10,1);
+        const ids=solo?[solo.string===1?2634:3565]:code==='K'?[3901]:code==='S'?[1121]:[3565,2694];
+        list=ids.map(i=>({pos:Griffziele.punkt(hand,[0,0,0,i]),label:schlag[code]?.[0]||solo?.name}));
+      }
+    }else if(code!=='R'){
+      const hand=Links.pose(code,code,1);
+      const daten=Griffziele.griffe[code]||Griffziele.solo(solo);
+      list=daten.map(e=>({pos:Griffziele.punkt(hand,e),nr:e[0],saite:e[1],bund:e[2]}));
+      if(solo&&!solo.fret)list=[{pos:[64.7,(solo.string-3.5)*.7,1.1],nr:0,saite:solo.string,bund:0}];
+    }
+    ziele.set(key,list);
+    return list;
+  }
+  function verbergen(){
+    ebene.hidden=true;
+    if(auswahl){vorher='';auswahl=null}
+    zustand='';
+  }
+  function beschriften(pos,w,h) {
+    // Höchstens drei Zahlen. In der Ich-Sicht kehrt sich die Reihenfolge
+    // der Finger um. Kurze Wege nach aussen halten Zahl und Kuppe zusammen.
+    const x=pos.map(([u])=>u*w), y=pos.map(([,v])=>v*h);
+    let beste=[],kosten=Infinity;
+    function pruefe(ab,k){
+      const i=ab.length;
+      if(k>=kosten)return;
+      if(i===pos.length){beste=ab;kosten=k;return}
+      for(const dx of [0,-18,18]){
+        const a=x[i]+dx;
+        let wert=k+Math.abs(dx)+Math.max(0,14-a,14+a-w)*100;
+        for(let j=0;j<i;j++){
+          const b=x[j]+ab[j];
+          wert+=Math.max(0,30-Math.hypot(a-b,y[i]-y[j]))*12;
+          if((a-b)*(x[i]-x[j])<0&&Math.abs(y[i]-y[j])<26)wert+=90;
+        }
+        pruefe([...ab,dx],wert);
+      }
+    }
+    pruefe([],0);
+    return beste;
+  }
+  function zeigePunkte(view,hit,still,stumm,wechsel){
+    if(stumm||view==='lehrer'||view==='bild'){verbergen();return}
+    const rechts=view==='rechts';
+    const vorschau=rechts&&!still&&hit.after&&hit.until<=.135&&hit.since>.105;
+    const code=rechts?(still|| (vorschau?hit.after:hit.since<.42?hit.before:null)):
+      (hit.from!==hit.to&&hit.mix>0?hit.to:hit.from);
+    const naechster=rechts?vorschau:wechsel||hit.mix>0&&hit.mix<1;
+    const punkte=code&&kontakte(view,code);
+    if(!punkte?.length){verbergen();return}
+    const einzeln=!rechts&&!!still&&code!=='M';
+    const neu=view+code+(einzeln?'wahl':'');
+    if(neu!==zustand){
+      if(auswahl){vorher='';auswahl=null}
+      zustand=neu;
+    }
+    return projekt=>{
+      if(ebene.parentNode!==canvas.parentNode)canvas.parentNode.append(ebene);
+      const w=canvas.offsetWidth,h=canvas.offsetHeight;
+      const pos=punkte.map(({pos})=>projekt(...pos));
+      const abstand=!rechts&&pos.length<=3?beschriften(pos,w,h):[];
+      const rahmen=[canvas.offsetLeft,canvas.offsetTop,w,h].join(' ');
+      if(ebene.dataset.rahmen!==rahmen){
+        ebene.dataset.rahmen=rahmen;
+        ebene.style.cssText='left:'+canvas.offsetLeft+'px;top:'+canvas.offsetTop+'px;width:'+w+'px;height:'+h+'px';
+      }
+      ebene.hidden=false;
+      ebene.classList.toggle('anflug',!!naechster);
+      ebene.classList.toggle('anschlag',!!rechts);
+      ebene.classList.toggle('locker',code==='M');
+      for(let i=0;i<Math.max(punkte.length,marken.length);i++){
+        if(i>=punkte.length){marken[i].hidden=true;continue}
+        const p=punkte[i],[u,v]=pos[i];
+        let btn=marken[i];
+        if(!btn){
+          btn=document.createElement('button');btn.type='button';
+          btn.innerHTML='<i></i><b></b>';
+          ebene.append(btn);marken.push(btn);
+        }
+        const weg=!(u>=0&&v>=0&&u<=1&&v<=1);
+        if(btn.hidden!==weg)btn.hidden=weg;
+        if(weg)continue;
+        const text=p.label||finger[p.nr]+' · Saite '+p.saite+' · '+(code==='M'?'dämpfen':p.bund?p.bund+'. Bund':'leer');
+        if(btn.title!==text||btn.disabled===einzeln){
+          btn.disabled=!einzeln;
+          btn.title=text;btn.setAttribute('aria-label',text+(einzeln?' anhören':''));
+          btn.lastElementChild.textContent=code==='M'||rechts?'':String(p.nr);
+          btn.onclick=einzeln?()=>{
+            auswahl=p;
+            ton.textContent=p.nr?finger[p.nr]:'Leer';
+            ort.textContent='Saite '+p.saite+' · '+namen[p.saite];
+            bund.textContent=p.bund?p.bund+'. Bund':'leer';
+            linien.hidden=true;box.hidden=false;
+            for(const b of marken)b.classList.toggle('gewaehlt',b===btn);
+            Sound.tone('n'+p.saite,p.bund).catch(()=>{ort.textContent='Ton nicht verfügbar'});
+          }:null;
+        }
+        btn.classList.toggle('gewaehlt',auswahl===p);
+        // Zahlen an eng benachbarten Saiten auseinanderziehen, ohne
+        // den projizierten Kontaktpunkt unter den Fingern zu versetzen.
+        const versatz=abstand[i]||0;
+        const css='left:'+(u*100).toFixed(3)+'%;top:'+(v*100).toFixed(3)+'%;--ab:'+versatz+'px;';
+        if(btn.dataset.ort!==css){btn.dataset.ort=css;btn.style.cssText=css}
+      }
+    };
+  }
+  return {zeige,aus,kamera,zeigePunkte,verbergen};
 };

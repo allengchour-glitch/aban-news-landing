@@ -56,7 +56,7 @@ window.Handbild=(()=>{
   function refresh(){
     photo.classList.add('hand');
     canvas.hidden=view==='bild';
-    if(canvas.hidden){anzeige?.aus();anzeige?.kamera?.(false);}
+    if(canvas.hidden){anzeige?.verbergen?.();anzeige?.aus();anzeige?.kamera?.(false);}
     $('camBtns').hidden=canvas.hidden;
     $('nowPlaying').hidden=false;
     $('ladeBuehne').hidden=!canvas.hidden;
@@ -385,7 +385,7 @@ window.Handbild=(()=>{
     // Bei einem Korpusschlag zählt in der Griffkamera die linke Hand.
     // Den wirklich gehaltenen Griff zeigen, auch wenn der gleiche Tap
     // im nächsten Takt über einem anderen Akkord liegt.
-    if(view==='links'&&/^[KTgNSXF]$/.test(code)){
+    if((view==='links'||view==='ich')&&/^[KTgNSXF]$/.test(code)){
       if(hit.from!==hit.to&&hit.mix>0&&hit.mix<1)return anzeige.aus();
       return anzeige.zeige(hit.mix===1?hit.to:hit.from,Infinity);
     }
@@ -529,7 +529,8 @@ window.Handbild=(()=>{
         reaktion,jubel:reaktion?.jubel||0,anfeuern:reaktion?.anfeuern||0,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
-        makro:anzeige?.kamera?.(!detail&&(view==='links'||view==='rechts')),
+        makro:anzeige?.kamera?.(!detail&&(view==='links'||view==='ich'||view==='rechts')),
+        griffProjektion:anzeige?.zeigePunkte?.(view,hit,!line&&items[0]?.c,!!(detail||speech||talking||!items.length),umgreifen),
         tonspur:hinweis(hit,items),
         klang:!talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit,detail):null,
         ziel,vorgriff,anweisung,playing:!!line,detail:speech?null:detail,
@@ -610,7 +611,7 @@ window.Handbild=(()=>{
     detail.tonZeit=auszug?.alter;detail.viertel=!!auszug?.viertel;detail.einzeln=auszug?.nr;detail.welle=!!auszug?.welle;
     detail.offset=offset;detail.folge=folge;detail.zoomziel=zoomziel;
     detail.griff=griff||griffAn(symbol,0);
-    if(first)show(links||SAITE[symbol]?'links':'rechts');
+    if(first)show(detail.prior==='ich'?'ich':links||SAITE[symbol]?'links':'rechts');
     else paint();
   }
   function leave(){

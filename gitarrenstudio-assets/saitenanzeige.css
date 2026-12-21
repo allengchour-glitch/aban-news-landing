@@ -52,3 +52,34 @@
  #handnah span{display:none}
  #photo.grossBild #handnah span{display:inline}
 }
+
+/* Dieselben Zielpunkte wie in der Zeitlupe, projiziert auf den aktiven
+   Kamerarahmen. Das Feld selbst blockiert keine Kameratasten. */
+#griffOrte{
+ --punkt:#adffe0;position:absolute;overflow:hidden;z-index:2;pointer-events:none;
+ margin:0;padding:0;grid-area:1/1/-1/-1
+}
+#griffOrte.anschlag{--punkt:#ffcd81}
+#griffOrte button{
+ position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);
+ width:26px;height:26px;min-width:0;min-height:0;margin:0;padding:0;background:none;
+ border:0;box-shadow:none;opacity:1;overflow:visible;border-radius:50%;pointer-events:auto
+}
+#griffOrte button[hidden]{display:none}
+#griffOrte button:disabled{pointer-events:none}
+#griffOrte :is(i,b){grid-area:1/1;display:grid;place-items:center;border-radius:50%;box-sizing:border-box}
+#griffOrte i{
+ width:9px;height:9px;background:var(--punkt);border:1.5px solid #102722;
+ box-shadow:0 0 0 2px #ffffffb8,0 1px 5px #101612ee
+}
+#griffOrte b:not(:empty){
+ position:relative;transform:translateX(var(--ab));min-width:22px;height:22px;
+ color:#0d2119;background:var(--punkt);border:1.5px solid #182c25;
+ box-shadow:0 0 0 2px #ffffffb5,0 2px 5px #10161296;font:800 13px/1 system-ui
+}
+#griffOrte button:not(:disabled):is(:hover,:focus-visible,.gewaehlt){--punkt:#fff5b6}
+#griffOrte button:not(:disabled) b{pointer-events:auto;cursor:pointer}
+#griffOrte.locker i{width:8px;height:8px;box-shadow:0 0 0 1px #fff9,0 0 4px #0009}
+#griffOrte.anschlag i{width:15px;height:15px;border:3px solid var(--punkt);background:#391e1277;box-shadow:0 0 0 2px #22190693,0 0 0 7px #ffc76a40}
+#griffOrte.anflug :is(b:not(:empty),i){color:white;background:#123a38ad;border:1.5px dashed var(--punkt);box-shadow:none}
+#photo.ohnePult #griffOrte{display:none}

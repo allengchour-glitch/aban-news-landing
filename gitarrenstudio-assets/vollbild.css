@@ -93,6 +93,7 @@ html.lehrerOffen .stage,html.lehrerOffen .left{overflow:visible}
   padding:var(--randO) var(--randR) var(--randU) 0;column-gap:10px
  }
  #photo.grossBild:not(.ohnePult) :is(#nah,.buehnenMass,#targets,#treffer){grid-area:1/1/-1/2;top:calc(-1 * var(--randO));height:calc(100% + var(--randO) + var(--randU))}
+ #photo.grossBild:not(.ohnePult) #handnah{grid-area:1/1/-1/2;top:0}
  #photo.grossBild:not(.ohnePult) #camBtns{grid-area:2/2;margin:0;border-radius:12px}
  #photo.grossBild #camBtns button{font-size:11px;padding:0 2px}
  #photo.grossBild:not(.ohnePult) #grossNoten{grid-area:3/2;margin:7px 0 0}
@@ -109,6 +110,10 @@ html.lehrerOffen .stage,html.lehrerOffen .left{overflow:visible}
  #grossRaster{position:fixed;bottom:var(--randU);left:var(--randL);right:calc(var(--breite) + var(--randR) + 18px);z-index:5;background:#0c120ff2}
  #photo.grossBild:has(#grossRaster:not([hidden])):not(.ohnePult) :is(#nah,.buehnenMass,#targets,#treffer){height:calc(100% + var(--randO) - 47px - 6 * var(--saite))}
  #photo.grossBild:has(#grossRaster:not([hidden],.mitBund)):not(.ohnePult) :is(#nah,.buehnenMass,#targets,#treffer){height:calc(100% + var(--randO) - 47px)}
+}
+@media(orientation:landscape) and (min-width:545px) and (max-width:1020px){
+ #photo.grossBild:not(.ohnePult) #camBtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #photo.grossBild #camBtns button{font-size:12px}
 }
 @media(orientation:landscape) and (min-width:545px) and (max-height:355px){
  #grossInfo b{display:none}

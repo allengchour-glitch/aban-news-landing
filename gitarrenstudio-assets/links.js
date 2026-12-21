@@ -182,7 +182,7 @@ function pose(from,to,phase,abstand=0,locker=0){
     // ihre genaue Höhe, damit bei einem Kick kein Bundton entsteht.
     const angle=(p,u)=>a[offset+p]+(b[offset+p]-a[offset+p])*u+
       (digit===3?frei*[1.8,-2.3,4.9,6.1][p]:0);
-    const yaw=rad*angle(0,s),cy=Math.cos(yaw),sy=Math.sin(yaw);
+    let yaw=rad*angle(0,s);
     // Das Endglied folgt dem Grundgelenk um wenige Millisekunden.
     // Alle Bahnen hängen direkt von der Audiouhr ab, auch in Zeitlupe.
     const nachlauf=tap?0:solo?.009:.014;
@@ -200,7 +200,26 @@ function pose(from,to,phase,abstand=0,locker=0){
       const minimum=freiheit-(1-hoch)*Math.max(0,freiheit-vorher)
         -(1-runter)*Math.max(0,freiheit-nachher)+.14*s*(1-s);
       abheben(digit,w,minimum,Math.min(1.2,Math.abs(vorher-nachher))*s*(1-s));
+      // Erst wenn die Kuppe den Draht verlassen hat, den Finger im Bogen
+      // führen. Der ablösende Finger federt früher, der Zielfinger greift
+      // beim Lagenwechsel etwas voraus. Die lockeren Finger folgen leicht.
+      if(s>0&&s<1){
+        // Beim Dämpfen berührt auch das Mittelglied die Saiten.
+        const spielraum=daempfen?smooth((Math.min(t,1-t)-.28)/.16):1;
+        const freiheitKuppe=smooth((abheben(digit,w)-1.24)/.15);
+        const last=smooth((vorher-1.18)/.16)-smooth((nachher-1.18)/.16);
+        const u=s-.34*last*s*(1-s);
+        const bogen=16*u*u*(1-u)*(1-u)*spielraum*freiheitKuppe*rad;
+        const lage=Math.max(-1,Math.min(1,(b[16]-a[16])/2.6));
+        const beugung=Math.abs(b[offset+2]-a[offset+2]);
+        const hub=bogen*Math.min(1,.22+.62*Math.abs(last)+.32*Math.abs(lage)+beugung/27);
+        yaw-=1.85*lage*last*bogen;
+        w[0]+=hub*(3.6-1.4*u);
+        w[1]+=hub*(1.1+u);
+        w[2]-=hub*(2.1+2.5*u);
+      }
     }
+    const cy=Math.cos(yaw),sy=Math.sin(yaw);
     for(let part=0;part<3;part++){
       const pitch=w[part],cp=Math.cos(pitch),sp=Math.sin(pitch);
       const [indices,coeff]=vectors[digit*3+part];

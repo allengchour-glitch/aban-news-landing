@@ -21,6 +21,7 @@ window.Livelehrer=(()=>{
         <button type="button" data-angle="lehrer">Lehrer</button>
         <button type="button" data-angle="rechts">Schlaghand</button>
         <button type="button" data-angle="links">Griffhand</button>
+        <button type="button" data-angle="ich" title="Über die eigene Griffhand schauen">Ich-Sicht</button>
       </div>
       <div class="liveModes">
         <button type="button" class="liveDemo">Vor &amp; nach</button>

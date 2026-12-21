@@ -3,6 +3,7 @@
  position:absolute;z-index:1;right:54px;top:8px;background:#101e1be8;color:#edfff4;
  gap:6px;padding:0 11px;border-radius:22px;min-height:38px;font-size:12px
 }
+.bc .liveCard .liveCams button[data-angle]{flex:1 0 auto;white-space:nowrap;padding-inline:2px}
 .liveExpand svg{width:18px;height:18px}
 .liveExpand[aria-pressed=true] svg{color:var(--green)}
 .liveView .liveCaption{max-width:calc(100% - 174px);line-height:1.3}
@@ -48,7 +49,7 @@ dialog#pop.liveBild[open]{
  dialog#pop.liveBild[open]{--leiste:clamp(282px,32vw,452px);padding:var(--oberkante) var(--rechts) var(--unten) calc(100% - var(--rechts) - var(--leiste))}
  #pop.liveBild .liveCard{right:calc(var(--leiste) + var(--rechts));height:calc(100dvh - var(--oberkante) - var(--unten))}
  #pop.liveBild .bc{padding:9px;gap:8px}
- #pop.liveBild .bc button:not(.liveExpand,.liveSound){font-size:13px;white-space:normal;padding-inline:6px}
+ #pop.liveBild .bc button:not(.liveExpand,.liveSound,[data-angle]){font-size:13px;white-space:normal;padding-inline:6px}
  #pop.liveBild .liveModes{gap:8px}
  #pop.liveBild .liveCard :is(.liveModes,.liveCams){width:min(100%,620px);margin:auto}
 }

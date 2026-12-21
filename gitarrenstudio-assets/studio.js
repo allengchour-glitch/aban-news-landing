@@ -1037,6 +1037,12 @@
   load(initial.id??nr);
   // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
   const url=new URL(location.href),lupe=url.searchParams.get('lupe');
+  const kamera=url.searchParams.get('kamera');
+  if(!lupe&&['links','rechts','ich'].includes(kamera)){
+    document.addEventListener('DOMContentLoaded',()=>{
+      if(!action&&$('nah').parentElement===$('photo'))document.querySelector('[data-cam="'+kamera+'"]')?.click();
+    },{once:true});
+  }
   const live=url.searchParams.get('live')==='1',linksLupe=url.searchParams.get('hand')==='links';
   const saitenLupe=url.searchParams.get('welle')==='1';
   if(pro&&url.searchParams.get('check')==='1'&&window.Buehnencheck){

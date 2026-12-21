@@ -126,7 +126,7 @@
 #stStudio{overflow:hidden;border-radius:14px;background:#0b1210;margin-bottom:7px;min-width:0}
 #stBild{position:relative;width:100%;height:clamp(158px,38dvh,374px)}
 #stWinkel{display:flex;padding:4px;gap:3px;background:#25332e}
-#stWinkel button{flex:1;min-height:38px;background:none;padding:0 3px;font-size:13px;border-radius:10px}
+#stWinkel button{flex:1 0 auto;white-space:nowrap;min-height:38px;background:none;padding:0 3px;font-size:13px;border-radius:10px}
 #st3D[aria-pressed=true],#stWinkel [aria-pressed=true]{background:var(--green);color:var(--ink)}
 #stStudio:not([hidden])~#stTab .stWeiter{display:none}
 @media(max-width:430px){
@@ -159,6 +159,10 @@
 @media(orientation:landscape) and (max-width:760px){
  #st3D svg{display:none}
  #stWinkel button{font-size:11px}
+}
+@media(orientation:landscape) and (max-width:610px){
+ #stWinkel{gap:1px;padding:2px}
+ #stWinkel button{padding-inline:1px}
 }
 
 /* Griff und Vorschau stehen neben dem Bild, ohne die Hände zu überdecken. */
