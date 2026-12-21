@@ -817,3 +817,6 @@ body:has(dialog[open]){overflow:hidden}
 #lehrerTipps em,.tippTag em{font-style:normal;font-weight:600}
 .tippVersuch{margin:10px 0 0}
 .tippHoeren{padding:2px 8px;font-size:13px}
+.stueckTipps ol{padding-left:20px;font-size:14px;line-height:1.6;color:var(--grey)}
+.stueckTipps li{margin:6px 0}
+.stueckTipps em{font-style:normal;font-weight:600}

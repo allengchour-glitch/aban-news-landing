@@ -1,0 +1,50 @@
+{
+ "auftritt": [
+  {"art": "Haltung", "text": "Lass die linke Hand über dem Hals schweben, wenn du den Griff wechselst. Die Finger bleiben nah an den Saiten, dann landet der nächste Akkord schneller."},
+  {"art": "Häufiger Fehler", "text": "Viele warten mit dem Wechsel bis zur Eins. Dann kommt der Akkord zu spät. Löse den alten Griff schon auf der letzten Achtel des Takts."},
+  {"art": "Übe-Idee", "text": "Übe zuerst nur die Strophe in Schleife. Spiel E, A, D und A, bis die Wechsel ohne Blick auf die Hand klappen."},
+  {"art": "Hören", "text": "Im Refrain wechseln die Akkorde doppelt so oft. Hör, ob jeder Akkord gleich laut klingt und keine Saite schnarrt."},
+  {"art": "Tempo", "text": "80 ist das Ziel. Beginne bei 64 und geh in kleinen Schritten hoch, sobald zwei Durchgänge sauber laufen."},
+  {"art": "Mut", "text": "Ein ganzes Stück mit Intro und Schluss ist ein echter Auftritt. Spiel es einmal ganz durch, auch wenn ein Wechsel hakt."}
+ ],
+ "stomp": [
+  {"art": "Haltung", "text": "Der Kick kommt aus dem Handballen, die Snare aus den Fingern. Halte das Handgelenk locker, damit beide Schläge kurz bleiben."},
+  {"art": "Häufiger Fehler", "text": "In der Strophe ersetzt der Akkord den ersten Kick. Wer trotzdem einen Kick spielt, verliert den Takt. Auf der Eins klingt nur der Akkord."},
+  {"art": "Übe-Idee", "text": "Spiel den Groove so lange, bis er von selbst läuft. Danach nimmst du die Strophe dazu und lässt auf der Eins den Akkord klingen."},
+  {"art": "Hören", "text": "Im Break schweigen die Akkorde. Hör, ob die Snare-Schläge gleichmässig kommen und nicht schneller werden."},
+  {"art": "Tempo", "text": "72 ist ruhig für einen Stomp. Bleib dort, bis der Break sitzt, erst dann probierst du 80."},
+  {"art": "Mut", "text": "Drei Kicks und eine Snare klingen schon nach Band. Trau dich, laut und klar zu spielen."}
+ ],
+ "abendlied": [
+  {"art": "Haltung", "text": "Zupfe mit Daumen oder Zeigefinger und lass die anderen Finger ruhig. Die linke Hand greift mit der Fingerkuppe knapp hinter dem Bundstäbchen."},
+  {"art": "Häufiger Fehler", "text": "Wer den nächsten Ton zu früh vorbereitet, dämpft den alten. Lass jeden Ton bis zum nächsten Anschlag klingen."},
+  {"art": "Übe-Idee", "text": "Sing die Melodie von Teil A leise mit, bevor du sie spielst. Wenn du sie singen kannst, finden die Finger sie leichter."},
+  {"art": "Hören", "text": "Die langen Töne am Zeilenende tragen das Lied. Hör, ob sie ruhig ausklingen und nicht abreissen."},
+  {"art": "Tempo", "text": "76 ist schon ruhig. Wenn Teil B hakt, nimm 64 und lass dir für den Abstieg der Töne Zeit."},
+  {"art": "Mut", "text": "Eine Melodie allein zu spielen fühlt sich nackt an. Genau das macht sie schön: jeder Ton zählt."}
+ ],
+ "getit": [
+  {"art": "Haltung", "text": "Sitz so, dass du den Song und deine Hände gleichzeitig hörst. Die Schulter bleibt unten, der Arm schwingt aus dem Ellbogen."},
+  {"art": "Häufiger Fehler", "text": "Nach drei Kicks kommt die Snare oft zu früh. Warte, bis die Vier wirklich da ist, dann schlag die Snare."},
+  {"art": "Übe-Idee", "text": "Spiel den Einstieg viermal und zähl laut eins, zwei, drei, Snare. Erst dann nimmst du den Groove mit dem leisen Tap dazu."},
+  {"art": "Hören", "text": "Im Groove kommt im zweiten Takt ein leiser Tap dazu. Er soll kaum hörbar sein, die Kicks bleiben stärker."},
+  {"art": "Tempo", "text": "64 ist das Übetempo des Songs. Bleib dabei, bis du auf der Songseite mit dem Original mithalten kannst."},
+  {"art": "Mut", "text": "Zu deinem eigenen Song zu spielen ist das schönste Ziel. Fang einfach an, der Song wartet auf dich."}
+ ],
+ "saints": [
+  {"art": "Haltung", "text": "Die Melodie liegt auf der H-Saite und der hohen E-Saite. Halte die Hand so, dass der Ringfinger den dritten Bund ohne Strecken erreicht."},
+  {"art": "Häufiger Fehler", "text": "Der lange Ton nach den vier Tönen am Zeilenanfang wird oft zu kurz gehalten. Zähl den ganzen Takt mit, bevor die Zeile weitergeht."},
+  {"art": "Übe-Idee", "text": "Übe zuerst nur Zeile 1. Sie kommt im Lied immer wieder, wenn sie sitzt, hast du schon einen grossen Teil."},
+  {"art": "Hören", "text": "Das Lied marschiert. Hör, ob die vier Töne am Zeilenanfang wie Schritte gleich lang klingen."},
+  {"art": "Tempo", "text": "96 ist ein flotter Marsch. Beginne bei 72 und steigere, sobald Zeile 3 ohne Stocken läuft."},
+  {"art": "Mut", "text": "Dieses Lied kennen viele Menschen. Wenn du es spielst, singt bestimmt bald jemand mit."}
+ ],
+ "freude": [
+  {"art": "Haltung", "text": "Die Melodie liegt fast ganz auf der H-Saite und der hohen E-Saite. Die linke Hand bleibt an einer Stelle, alle Töne liegen in den ersten drei Bünden."},
+  {"art": "Häufiger Fehler", "text": "Am Ende von Zeile 1 kommt ein langer Ton und dann ein kurzer. Viele spielen beide gleich lang. Halte das E etwas länger, dann kommt das D."},
+  {"art": "Übe-Idee", "text": "Die beiden Zeilen beginnen gleich und enden verschieden. Übe nur die letzten Takte beider Zeilen nacheinander."},
+  {"art": "Hören", "text": "Fast jeder Ton ist der Nachbar des vorigen. Hör, ob die Wechsel weich klingen, ohne Lücke zwischen den Tönen."},
+  {"art": "Tempo", "text": "88 ist ein festliches Tempo. Beginne bei 68 und lass jeden Ton klingen, bevor du schneller wirst."},
+  {"art": "Mut", "text": "Du spielst gerade Beethoven. Diese Melodie ist zweihundert Jahre alt und klingt mit deinen Händen neu."}
+ ]
+}

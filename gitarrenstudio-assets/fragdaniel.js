@@ -38,7 +38,7 @@ window.FragDaniel=(()=>{
     try{window.Handbild?.stop()}catch(_){}
     lehrer('');
   }
-  function vorlesen(text){
+  function vorlesen(text,immer){
     lehrer('talk');
     const ende=()=>{try{window.Handbild?.stop()}catch(_){}lehrer('')};
     const lippenStart=()=>{
@@ -49,7 +49,7 @@ window.FragDaniel=(()=>{
         window.Handbild?.speak(ID,window.Sound?.audible?window.Sound.audible():0);
       }catch(_){}
     };
-    if(!sprechen||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance!=='function'){
+    if(!(sprechen||immer)||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance!=='function'){
       lippenStart();setTimeout(ende,dauer(text)*1000);return;
     }
     try{
@@ -159,5 +159,5 @@ window.FragDaniel=(()=>{
     liste.prepend(b);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',einhaengen);else einhaengen();
-  return Object.freeze({oeffnen,fragen,lippen,dauer});
+  return Object.freeze({oeffnen,fragen,lippen,dauer,vorlesen});
 })();
