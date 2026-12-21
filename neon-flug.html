@@ -15,7 +15,7 @@
     />
     <link rel="canonical" href="https://abannews.com/neon-flug" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=a9e32596ebf5" />
+    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=ecc564cb6e21" />
     <style>
       @media(max-width:600px){
         .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
@@ -251,60 +251,30 @@
       </div>
     </section>
     <div id="hud" hidden>
-      <div class="hud-top">
-        <div class="chapter-hud">
-          <span id="hudChapter" class="tiny-label">01 / LICHTSCHLUCHT</span
-          ><strong id="distance">00%</strong>
+      <div class="telemetry">
+        <div class="route">
+          <span id="hudChapter"></span><strong id="distance"></strong>
+          <div class="course"><i id="progressFill"></i></div>
         </div>
-        <div class="progress-track">
-          <i id="progressFill"></i><span>LEUCHTFEUER</span>
+        <div class="crew">
+          <div><span id="youLabel"></span><strong id="hp0"></strong></div>
+          <div><span id="partnerLabel"></span><strong id="hp1"></strong></div>
         </div>
-        <button
-          type="button"
-          id="pauseBtn"
-          class="glass-button"
-          aria-label="Spiel pausieren"
-        >
-          II
-        </button>
+        <div class="points">TEAM<strong id="score">0</strong></div>
       </div>
-      <div class="team-hud">
-        <div class="health-block">
-          <span class="pilot-tag cyan">1</span>
-          <div>
-            <span id="youLabel" class="tiny-label">DU</span
-            ><strong id="hp0">◆ ◆ ◆</strong>
-          </div>
-        </div>
-        <span class="team-divider"></span>
-        <div class="health-block">
-          <span class="pilot-tag amber">2</span>
-          <div>
-            <span id="partnerLabel" class="tiny-label">PARTNER</span
-            ><strong id="hp1">◆ ◆ ◆</strong>
-          </div>
-        </div>
-        <div class="score-hud">
-          <span class="tiny-label">TEAM-PUNKTE</span
-          ><strong id="score">0</strong>
-        </div>
-      </div>
-      <div class="resonance-hud">
-        <div>
-          <span class="tiny-label">TEAM-RESONANZ</span
-          ><strong id="resonanceValue">0%</strong>
-        </div>
+      <button type="button" id="pauseBtn" aria-label="Spiel pausieren">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1h3v14H3zm7 0h3v14h-3z"/></svg>
+      </button>
+      <div class="power">
+        <span id="comboValue"></span>
         <div class="resonance-track"><i id="resonanceFill"></i></div>
-        <span id="resonanceHint">Doppelringe · Zwillingsschub · Rettung</span>
-        <div class="flight-feedback">
-          <span id="comboValue">KETTE ×0</span
-          ><span id="heatValue" hidden></span>
-        </div>
+        <span id="resonanceHint">RESONANZ</span> <strong id="resonanceValue"></strong>
+        <div id="heatValue" hidden></div>
       </div>
       <div id="notice" role="status"></div>
       <div id="touchStick" aria-hidden="true" hidden><i></i></div>
       <div id="rescueNotice" hidden role="status"></div>
-      <div class="bottom-hud">
+      <div class="thrusters">
         <span id="controlHint"
           >WASD / PFEILE &nbsp; LENKEN <span class="key">SPACE</span> DASH
           <span class="key">E</span> RETTEN · F FEUER</span
@@ -314,9 +284,9 @@
             FEUER · F
           </button>
           <button type="button" id="rescueBtn" class="rescue-button">
-            ↟ <span>RETTEN</span></button
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7v9q-2 9-12 14Q6 25 4 16V7Z M10 15h12M16 9v12"/></svg><span>RETTEN</span></button
           ><button type="button" id="dashBtn" class="dash-button">
-            <span id="dashText">DASH</span><i id="dashFill"></i>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 19 13-14 13 14-13-7zM6 26l10-8 10 8"/></svg><span id="dashText">DASH</span><i id="dashFill"></i>
           </button>
         </div>
       </div>
@@ -513,6 +483,6 @@
     <script src="/js/vendor/peerjs.min.js"></script>
     <script src="/js/arcade-net.js?v=1"></script>
 <script src="/js/mp.js?v=2112b"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs?v=3713075299d5"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=90107835fe94"></script>
   </body>
 </html>
