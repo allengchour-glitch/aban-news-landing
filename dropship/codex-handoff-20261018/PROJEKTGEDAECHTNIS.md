@@ -1,3 +1,9 @@
+# R511 · 21.12.2026 · Fünf Texte aus R510 live
+
+Die konkrete Freigabe für Trail DE/FR und ActiveBand DE ist umgesetzt. [Claude-Übergabe](https://github.com/allengchour-glitch/aban-news-landing/blob/220a87f95a6fb48bc260f915b48943b3aa713c79/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) gespeichert, Empfang unbekannt. Zwei Produkttexte und drei Suchbeschreibungen neu. Merchant bestätigt alle drei Beschreibungen. Trail FR bleibt bei Shopping CH durch item_limit_reached_ads_css blockiert. Erstbild Oliv und Gewichtsfrage ActiveBand offen. Die erste Produktänderung leerte die beiden deutschen SEO-Titel. Beide sind mit den vorbereiteten Beschreibungen wiederhergestellt, in Shopify und öffentlich geprüft. Beim nächsten productUpdate mit SEO immer beide frisch abgeglichenen Felder senden. Tabellenzellen in Übersetzungen für JSON-LD durch Zeilenumbrüche trennen.
+
+IndexNow nahm die zwei geänderten deutschen URLs gemeinsam um 16.33 Uhr an. Keine erneute Meldung oder Bestätigungsfrage zu diesen fünf Texten. FR noindex erhalten. CH-Vergleich frühestens 29.12., siehe addendum511. KAUFZIEL_20261220 bis 16.33.12 Uhr offen. YouTube 472956047 inzwischen PUBLISHED.
+
 # R510 · 21.12.2026 · Kaufweg mit Claude
 
 [Claude-Übergabe](https://github.com/allengchour-glitch/aban-news-landing/blob/0e4e96a1ed745c51f3c75e801368139f49ff3207/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) mit neuer Diagnose und zwei lokalen Prüfungen auf dem vereinbarten Branch gespeichert. Kenntnisnahme unbekannt. Die engste beobachtete Stelle vor dem Kauf liegt beim Hinzufügen. 4 von 5’319 durch Shopify als menschlich klassifizierten CH-Sitzungen vom 17. bis 20.12. hatten eine Warenkorbzugabe. Einzelne Ursachen lassen sich daraus nicht ableiten. KAUFZIEL_20261220 offen bis 15.42.50 Uhr Zürich, LX1059 weiter ohne Versandbeleg.
