@@ -5716,3 +5716,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Cascade | DE/FR, Foto und Variante 67870931517831 für CHF 26.90 bestätigt. Drei Hörschleifen und drei Musikmarken je Schnittvorlage ergänzt. | Player bei 320, 390 und 1280 Pixeln geprüft. 48 Bildmarken erhalten. Kein Final-Cut-Importtest. Aufnahmen A/B/C und Rechte fehlen weiterhin. Keine MP4 oder Schaltung. |
 
 [LUXESTYLE_R508_20261221_SUNO]
+
+### 15.39 Uhr Zürich · R509 · Musik 2027
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Musik | Zwölf Instrumentalstücke lokal komponiert und auf 6, 15 und 18 Sekunden geschnitten. | 36 WAV/MP3-Paare technisch geprüft. Hörprobe mit 72 Sekunden. R500 separat im Player. Beide Archive geprüft. |
+| Suno | Acht vorhandene Titel mit Suno abgeglichen. 19 Schnittfenster markiert und zwölf Musikbeschreibungen vorbereitet. | Keine neuen Credits. Keine Veröffentlichung. Cascade bleibt bei R498 ohne Stimme. Hörabnahme am Film offen. |
+
+[LUXESTYLE_R509_20261221_MUSIK]
