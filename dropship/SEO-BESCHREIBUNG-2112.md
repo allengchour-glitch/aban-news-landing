@@ -144,6 +144,7 @@ Schlusszeile: «FERTIG (trocken): 5889 würden geschrieben · Plan … · keine 
   - Attrappen-Shop mit der SEOInput-Regel, kein Netz, Wegwerf-Ordner. Dazu ein echtes `mkApi` gegen ein gefälschtes fetch.
   - Endstand 21.12. (nach der Nachbesserung): **188/188 Prüfungen, Mutationsprobe 52/52 rot** (Kopie an einem anderen Pfad unverändert grün), 52 s bei Last 4–5, 195 s bei Last 13 (19:10 UTC).
 - Register: Selbsttest grün (19:06 UTC 417 Prüfungen, 19:13/19:14 UTC 472 — die Zahl wächst durch parallele Workflows), Mutationsprobe 40/40 (19:07 UTC).
+- Wiederholung nach dem Container-Neustart, 21.12. 22:11–22:16 UTC (Last 25 auf 4 Kernen): Werkzeug 188/188 und Mutationsprobe 52/52 rot, Register 472 Prüfungen grün, Register-Mutationsprobe 84 von 84.
 
 ## 8. Startbefehl für die Sitzung
 
@@ -216,15 +217,14 @@ SCHARF=1 /opt/node22/bin/node automation/seo_beschreibung_heilen.mjs --zurueck  
 - Werkzeuge, die Texte per Ersatz umschreiben (z. B. `uhren_wasser_beleg.py`), speichern noch nicht geheilte Vorlagen neu. Die Wache meldet das als «neu kaputt», bis Welle 1 durch ist.
 - 3 der vom Messer gezählten 250 B-Texte lassen sich nicht sicher als Vorlage erkennen. Sie bleiben in F.
 - Für die FR-Übersetzung der Meta-Beschreibung meldet Shopify «veraltet». Der FR-Text ist vollständig und bleibt.
-- **Werkzeug noch nicht im Repo:** `automation/seo_beschreibung_heilen.mjs` ist untracked, die Einträge SUCHTEXT-WACHE/SUCHTEXT-HEILEN-TEST
-  stehen aber seit 5ab329e661 (18:30 UTC, anderer Workflow) auf origin. Auf einem frischen Checkout meldet der Register-Selbsttest dann
-  «Werkzeug vorhanden: False» und der Tageslauf zweimal «Werkzeug fehlt». Die Nachbesserung durfte nicht committen — **die Sitzung committet und
-  pusht** `automation/seo_beschreibung_heilen.mjs`, `automation/seo-optimizer.mjs` (Bereichs-Striche) und `tools/taegliche_pruefungen.py` (nur die
-  SUCHTEXT-/TABELLEN-Teile sind aus diesem Auftrag; der Rest stammt von parallelen Workflows, nichts davon verlieren).
+- **Werkzeug im Repo:** erledigt. Die Sitzung hat `automation/seo_beschreibung_heilen.mjs`, `automation/seo-optimizer.mjs` und
+  `tools/taegliche_pruefungen.py` mit dem Sammel-Commit bc69114113 (19:16 UTC) eingecheckt und gepusht; um 22:17 UTC gemessen: Werkzeug und
+  seo-optimizer gleich `origin/claude/luxestyle-status-tztnn1`.
 - `automation/seo-optimizer.mjs` läuft auch als Actions-Workflow auf main (`seo-optimizer.yml`); die Bereichs-Änderung in `seoBasis` wirkt dort erst
   nach einem Merge nach main.
-- Der Tageslauf (`timeout 900`) erreicht die hinteren Einträge heute nicht (bricht nach ~30 von 140 ab). Die Reparatur macht der Workflow
-  «Konnektoren-Nachbesserung» (wf_01b1a837-b47). Bis dahin SUCHTEXT-WACHE von Hand: `node automation/seo_beschreibung_heilen.mjs --pruefen`.
+- Der Tageslauf läuft seit 19:09 UTC in Scheiben (Workflow «Konnektoren-Nachbesserung»). SUCHTEXT-WACHE lief darin um 19:31 UTC selbst
+  (⚠️ 3 neue kaputte Beschreibungen, die bekannten B-Texte, 16 s). SUCHTEXT-HEILEN-TEST steht in `tools/taegliche_pruefungen.py --stand` noch als
+  «fällig» (nie im Tageslauf gelaufen). Seit dem Container-Neustart 22:02 UTC ist bis 22:17 UTC keine neue Scheibe gestartet.
 
 ## 12. Nachbesserung nach der unabhängigen Prüfung (21.12. 18:50–19:10 UTC)
 
