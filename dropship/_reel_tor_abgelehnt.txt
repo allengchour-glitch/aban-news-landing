@@ -312,3 +312,4 @@ CJLY292897401AZ	2026-12-21	schnitt 3: UNGEEIGNET: nur 5.8 s sauberes Material (<
 CJJT191512801AZ	2026-12-21	FREMDMARKE: TELEISIN
 CJYZ129111501AZ	2026-12-21	schnitt 3: UNGEEIGNET: nur 4.3 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJBJPFMB00479-Cream	2026-12-21	FREMDMARKE: Pudaier
+CJJT138944501AZ	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
