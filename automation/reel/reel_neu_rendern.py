@@ -52,6 +52,12 @@ CSV = "automation/reels_seed.csv"
 # Postern/Motoren, frisch lesen, atomar über eine Nachbardatei je Prozess (die feste reels_seed.csv.tmp konnte kollidieren).
 sys.path.insert(0, os.path.join(REPO, "automation"))
 from queue_csv import umbauen as queue_umbauen
+# 21.12.2026 (Pruefer-Befund): der Hook kam unbesehen aus der alten Caption («10 Minuten, jeden Tag» auf dem Yoga-Rueckenstab, eine
+# unbelegte Zahl, die der Motor seit 20.12. verbietet). Jetzt dieselbe Pruefung wie im Motor (reel/reel_hook.py = Port von
+# hookPruefen/hookFuer mit Gleichlauf-Test gegen cj_video_reel_engine.mjs): alter Hook besteht → bleibt, sonst Ersatz aus den
+# Motor-Familien, sonst leer. Nichts erfinden.
+sys.path.insert(0, os.path.join(REPO, "automation", "reel"))
+from reel_hook import hook_neurender, caption_hook_setzen, caption_teile
 
 
 def hook_start_info(quelle, d):
@@ -535,6 +541,22 @@ def selbsttest():
     pr("main() rendert nur ueber render_eins", "make_reel.sh" not in mb and "render_eins(" in mb)
     pr("render_eins: Reihenfolge im Code (nicht Docstring)", rb.index("hs = hook_start_info(") < rb.index('"bash", "automation/reel/make_reel.sh"')
        < rb.index('"automation/meisterwerk_tor.py"') < rb.index("fremdmarke_pruefen(out)"))
+    # 21.12.2026 (Pruefer-Befund «Hook ohne Motor-Regeln»): EINE Hook-Pruefung fuer Motor und Neu-Render
+    h, g = hook_neurender("10 Minuten, jeden Tag", "Haltungskorrektur Yoga-Rückenstab", "29.90", "1590231024234147840")
+    pr(f"Hook: Yoga-Rückenstab «10 Minuten, jeden Tag» → «{h}» ({g})", h and "10" not in h and g.startswith("ersetzt"))
+    pr("Hook: bestehender Hook bleibt", hook_neurender("Training ohne Studio?", "Yoga-Matte rutschfest", "24.90", "x")[1] == "alt besteht")
+    def vor(text, a, b):
+        return a in text and b in text and text.index(a) < text.index(b)
+    pr("main(): Hook laeuft vor dem Render durch hook_neurender, Caption-Hook zieht mit",
+       vor(mb, "= hook_neurender(hook_alt,", "status, info, det = render_eins(") and "caption_hook_setzen(cap, hook)" in mb
+       and 'zeile_ersetzen(r["id"], "meisterwerk-tor-skip", "ready", neue_cap' in mb)
+    msb = src[src.index("\ndef messlauf("):src.index("\ndef main():")]
+    pr("messlauf(): dieselbe Hook-Pruefung", vor(msb, '= hook_neurender(j["hook_alt"]', "status, info, det = render_eins("))
+    pr("kein zweiter Hook-Weg: render_eins bekommt nur den geprueften Hook (keine Caption-Zeile im Renderpfad)",
+       "cap.split(" not in rb and mb.count("render_eins(") == 1)
+    hk = subprocess.run([sys.executable, os.path.join(REPO, "automation", "reel", "reel_hook.py"), "--selbsttest"], capture_output=True,
+                        text=True, timeout=600)
+    pr(f"reel_hook.py --selbsttest (Gleichlauf py = Motor): {(hk.stdout.strip().splitlines() or ['?'])[-1]}", hk.returncode == 0)
     print(f"SELBSTTEST {'OK' if not fehler else f'ROT ({fehler})'}")
     return 1 if fehler else 0
 
@@ -619,6 +641,8 @@ def messlauf():
         auftraege = [dict(quelle=arg("--quelle"), titel=arg("--titel"), preis=arg("--preis"), hook=arg("--hook"), pid=arg("--pid", "test"),
                           out=arg("--out", "/tmp/reelneu_test.mp4"))]
     for j in auftraege:
+        j["hook_alt"] = j.get("hook", "")
+        j["hook"], j["hook_grund"] = hook_neurender(j["hook_alt"], j["titel"], j["preis"], j["pid"])   # dieselbe Pruefung wie main()
         stueck, ein_wahl = musik_pruefen("", j["pid"], j["titel"])
         ein = ein_wahl if ein_wahl is not None else \
             json.load(open("automation/music/_einstiege.json")).get(stueck, {}).get("einstiege", [0])[0]
@@ -628,7 +652,8 @@ def messlauf():
         except subprocess.CalledProcessError as e:
             status, info, det = "RENDER-FEHLER", (e.stderr or b"")[-200:].decode("utf-8", "replace"), {}
         hs = det.pop("hs", {}) if det else {}
-        print(json.dumps(dict(pid=j["pid"], status=status, info=info, musik=stueck, musik_start=ein, out=j["out"] if status == "OK" else "",
+        print(json.dumps(dict(pid=j["pid"], status=status, info=info, hook=j["hook"], hook_alt=j["hook_alt"], hook_grund=j["hook_grund"],
+                              musik=stueck, musik_start=ein, out=j["out"] if status == "OK" else "",
                               fremdtext=(hs or {}).get("fremdtext"), **{k: v for k, v in (det or {}).items() if k != "schwach_txt"}),
                          ensure_ascii=False), flush=True)
     return 0
@@ -662,6 +687,7 @@ def main():
         hook = re.sub(r"\s*👀\s*$", "", cap.split("\n")[0]).strip()
         m = re.search(r"«([^»]+)»", cap); titel = m.group(1) if m else ""
         p = re.search(r"CHF (\d+\.\d\d)", cap); preis = p.group(1) if p else ""
+        hook_alt = hook
         if MODUS == "preis":
             hd = re.search(r"/products/([a-z0-9-]+)", cap)
             lp = live_preis(hd.group(1)) if hd else None
@@ -681,8 +707,12 @@ def main():
         stueck, ein_wahl = musik_pruefen(stueck, pid, titel)
         ein = ein_wahl if ein_wahl is not None else \
             json.load(open("automation/music/_einstiege.json")).get(stueck, {}).get("einstiege", [0])[0]
+        # Hook durch die Motor-Pruefung (nach einer Preis-Reparatur mit dem NEUEN Preis; «ab CHF» = Spanne → kein Anlass-Hook)
+        hook, hook_grund = hook_neurender(hook_alt, titel, caption_teile(cap)[2] if MODUS != "preis" else float(preis), pid)
+        if hook != hook_alt:
+            cap = caption_hook_setzen(cap, hook)
         z1, z2 = zeilen(titel)
-        print(f"{pid}: Fenster {b} px → neu · «{titel[:40]}» CHF {preis} · Hook «{hook}» · {stueck} ab {ein}s", flush=True)
+        print(f"{pid}: Fenster {b} px → neu · «{titel[:40]}» CHF {preis} · Hook «{hook}» ({hook_grund}) · {stueck} ab {ein}s", flush=True)
         if not SCHARF:
             erg.append((pid, b, "TROCKEN", "")); continue
         tmp = f"/tmp/reelneu_{pid}.mp4"
@@ -704,16 +734,19 @@ def main():
             except Exception as e:
                 erg.append((pid, b, "CDN-ERSATZ GESCHEITERT", f"lokal neu, Status bleibt {soll}: {str(e)[:140]}")); continue
         try:
+            neue_cap = cap if cap != r["caption"] else None          # Hook ersetzt → Caption-Hook mit (Video und Text gleich)
             if MODUS == "hook":
-                zurueck = zeile_ersetzen(r["id"], "meisterwerk-tor-skip", "ready", None, neue_url)
+                zurueck = zeile_ersetzen(r["id"], "meisterwerk-tor-skip", "ready", neue_cap, neue_url)
             elif MODUS == "preis":
                 zurueck = zeile_ersetzen(r["id"], "preis-veraltet-skip", "ready", cap, neue_url)
             else:
-                zurueck = zeile_ersetzen(r["id"], "ready", "ready", None, neue_url) if neue_url else 0
+                zurueck = zeile_ersetzen(r["id"], "ready", "ready", neue_cap, neue_url) if (neue_url or neue_cap) else 0
         except RuntimeError as e:
             # 14.10.2026 (Prüfer): Queue-Sperre belegt / Datei halb — nicht den ganzen Lauf abbrechen; neue URL steht im CDN-Ledger
             erg.append((pid, b, "ZEILE NICHT NACHGETRAGEN", f"{neue_url or 'lokal'} · {str(e)[:120]}")); continue
-        erg.append((pid, b, "ERSETZT", f"neu {nb} px · Einstieg {st}s · {bg} · {fps_txt}-fps · {stueck}{schwach_txt}{cdn_info}" + (" · wieder ready" if zurueck and MODUS in ("hook", "preis") else "")))
+        erg.append((pid, b, "ERSETZT", f"neu {nb} px · Einstieg {st}s · {bg} · {fps_txt}-fps · {stueck}{schwach_txt}{cdn_info}"
+                    + (f" · Hook «{hook_alt}» → «{hook}»" if hook != hook_alt else "")
+                    + (" · wieder ready" if zurueck and MODUS in ("hook", "preis") else "")))
     print("\nERGEBNIS:")
     for e in erg:
         print("  " + " · ".join(str(x) for x in e))
