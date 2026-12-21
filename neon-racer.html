@@ -66,6 +66,8 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/prisma-racer.css?v=71ac9b805c7d">
+<script src="/js/arcade.js?v=2112"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
 <div id="wrap"></div>
@@ -86,9 +88,9 @@ canvas{display:block}
 <button type="button" id="polarityBtn" class="hide" data-pol="0">+ Cyan · E</button>
 <button type="button" id="chargeBtn" class="hide" disabled>Boost 0/3 · F</button>
 <div id="gateNotice" class="hide" role="status" aria-live="polite"></div>
-<div class="overlay" id="start">
+<div id="start" class="overlay edition" data-game="neon-racer" style="--scene:url('/assets/arcade/neon-racer.svg')">
   <div class="tag">18 Resonanzen · 3 Sektoren · Dein perfekter Lauf</div>
-  <h1>PRISMA RALLYE</h1>
+  <h1>Prisma Rallye</h1>
   <p>Wechsle zwischen <b>+ Cyan</b> und <b>− Pink</b>, bevor du durch ein Resonanztor fährst. Drei passende Tore laden deinen Extra-Boost. Sichere mindestens <b>8 Resonanzen</b> und fahre durch alle drei Sektoren bis ins Ziel – ab 16 gibt es Gold!</p>
   <div id="raceModes" aria-label="Rennmodus"><button type="button" data-race="race" aria-pressed="true">Resonanz-Rallye</button><button type="button" data-race="endless" aria-pressed="false">Endlos üben</button></div>
   <div id="raceRecord"></div>

@@ -16,7 +16,14 @@
     <link rel="canonical" href="https://abannews.com/neon-flug" />
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/js/neon-flug/flight.css" />
-  </head>
+    <style>
+      @media(max-width:600px){
+        .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
+        .menu-screen .hero-copy{padding-top:clamp(80px,13vh,140px)}
+      }
+    </style>
+    <script src="/js/arcade.js?v=2112"></script>
+</head>
   <body>
     <div id="scene" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
@@ -504,7 +511,8 @@
     </div>
     <script src="/js/vendor/three.min.js"></script>
     <script src="/js/vendor/peerjs.min.js"></script>
-    <script src="/js/mp.js"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs"></script>
+    <script src="/js/arcade-net.js?v=1"></script>
+<script src="/js/mp.js?v=2112"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=9a257eed3d5d"></script>
   </body>
 </html>

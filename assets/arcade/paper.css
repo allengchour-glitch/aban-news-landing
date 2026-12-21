@@ -1,0 +1,22 @@
+body{
+  background:linear-gradient(90deg,#bb924417,transparent 28%,transparent 72%,#bb924417),
+    repeating-linear-gradient(0deg,transparent 0 26px,#a6814c0b 26px 27px),#fffaf0;
+  color:#202e36
+}
+main h1{
+  width:100%;margin:4px auto 6px;font:700 clamp(24px,5vw,34px)/1.05 Georgia,serif;
+  letter-spacing:-.045em;display:flex;align-items:center;justify-content:center;gap:14px
+}
+main h1::before,main h1::after{content:"";width:11%;border-block:1px solid #a36730;height:3px}
+main [aria-label="Spielmenü"] :is(a,button){background:#fffaf0!important;border:1px solid #a48a69!important;color:#653f22!important;border-radius:6px!important}
+main [aria-label="Spielmenü"] :is(a,button):hover{background:#f6e6c9!important}
+main .lead{max-width:42ch;margin-inline:auto;text-wrap:balance;color:#49453e}
+.tile{border-radius:5px;box-shadow:0 2px 0 #ac7d4220;font-family:Georgia,serif}
+@media(max-height:720px){main h1{font-size:21px;margin:0 auto}main .lead{margin-bottom:6px}}
+@media(max-height:750px){
+  main:has(#kb) .lead{font-size:12px;margin:0 auto}
+  #board{margin:2px auto 6px;gap:4px}
+  #board .tile{height:clamp(30px,5.6dvh,42px);width:clamp(30px,5.6dvh,42px)}
+  main:has(#kb) #msg:empty{display:none}
+  main:has(#kb) .stats{order:1}
+}

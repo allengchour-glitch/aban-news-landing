@@ -109,6 +109,7 @@ canvas{display:block}
 </style>
 <link rel="stylesheet" href="/css/arena-nexus.css?v=1484b0e2e6c3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
 <div id="wrap"></div>
@@ -147,9 +148,9 @@ canvas{display:block}
 <button id="okBtn" title="Platzieren" style="position:fixed;left:50%;transform:translateX(-118px);bottom:26px;z-index:9;width:94px;height:64px;border-radius:14px;border:2px solid #6aff9e;background:rgba(16,50,30,.85);color:#6aff9e;font-size:1.5rem;font-weight:800;cursor:pointer;display:none">✓</button>
 <button id="cancelBtn" title="Abbrechen (Esc)" style="position:fixed;left:50%;transform:translateX(24px);bottom:26px;z-index:9;width:94px;height:64px;border-radius:14px;border:2px solid #ff6b6b;background:rgba(50,16,20,.85);color:#ff9e9e;font-size:1.5rem;font-weight:800;cursor:pointer;display:none">✕</button>
 
-<div class="overlay" id="start">
+<div id="start" class="overlay edition" data-game="neon-survivor" style="--scene:url('/assets/arcade/neon-survivor.svg')">
   <div class="tag">aban news · Reaktor-Verteidigung</div>
-  <h1>NEON SURVIVOR</h1>
+  <h1>Neon Survivor</h1>
   <p>Halte den <b>Reaktor in der Mitte</b> am Leben. Orange Angreifer marschieren auf ihn zu; Mauern und Türme schützen ihn. In Wellenpausen: <b>12 Schrott für 60 Reaktor-HP</b> oder neue Verteidigung?</p>
   <p>Du schiesst <b>automatisch</b>. Sammle XP für deinen Waffen-Build. Nach 10 Minuten erscheint <b>NEXUS</b>: Besiege ihn, solange der Reaktor steht. Bei 0 Reaktor-HP endet die Runde.</p>
   <p style="font-size:.85rem;color:#8890b8">Bewegen: WASD / Pfeile / Finger ziehen</p>
@@ -235,9 +236,10 @@ canvas{display:block}
   <p class="small">Geschafft! Mehr Spiele: <a href="/spiele.html">spiele</a></p>
 </div>
 
-<script src="/js/arcade.js"></script>
+<script src="/js/arcade.js?v=2112"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/arcade-net.js?v=1"></script>
+<script src="/js/mp.js?v=2112"></script>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script>/* 🚑 Robust-Loader: r128-FileLoader (Stream-Reader) scheitert auf manchen Geraeten hinter dem
@@ -651,7 +653,7 @@ var moveX=0,moveZ=0,keys={};
 function clearMoveInput(){keys={};touch=null;moveX=moveZ=0;}
 function canManualPause(){return running&&coopMode!=='client'&&document.getElementById("levelup").classList.contains("hide")&&!buildMenuOpen&&!structMenuOpen&&!placing&&!demolishMode;}
 function manualPause(value){if(!canManualPause())return;paused=value;clearMoveInput();last=performance.now();
-  var pb=document.getElementById("pauseBtn");if(pb)pb.textContent=paused?"▶":"⏸";announce(paused?"⏸ Pause (Esc/P)":"");musSync();}
+  var pb=document.getElementById("pauseBtn");if(pb)pb.textContent=paused?"▶":"⏸";announce(paused?"⏸ Pause (Esc/P)":"");}
 addEventListener("blur",function(){clearMoveInput();if(!coopMode||coopMode==='ai')manualPause(true);});
 document.addEventListener("visibilitychange",function(){if(document.hidden){clearMoveInput();if(!coopMode||coopMode==='ai')manualPause(true);}});
 addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("input,textarea,select,[contenteditable=true]"))return;
@@ -934,12 +936,9 @@ function schedMusic(){if(!actx||muted||paused||!running){if(actx)music.next=actx
     var n=MSCALE[(music.step*2)%MSCALE.length]+((music.step%8)<4?0:12);
     mtone(220*Math.pow(2,n/12),t,beat*0.8,"triangle",0.04);
     music.next+=beat;music.step++;}}
-var MUS=new Audio("/audio/hype.mp3");MUS.loop=true;MUS.volume=0.3;MUS.preload="none";
-function startMusic(){if(!muted)MUS.play().catch(function(){});}
-function stopMusic(){MUS.pause();}
-function musSync(){if(muted||paused||!running)MUS.pause();else MUS.play().catch(function(){});}
+AbanArcade.soundtrack(function(){return running&&!muted&&!paused;});
 var muteBtn=document.getElementById("muteBtn");
-function applyMute(){muteBtn.textContent=muted?"🔇":"🔊";try{localStorage.setItem("ns_muted",muted?"1":"0");}catch(e){}musSync();}
+function applyMute(){muteBtn.textContent=muted?"🔇":"🔊";try{localStorage.setItem("ns_muted",muted?"1":"0");}catch(e){}}
 applyMute();
 muteBtn.onclick=function(){muted=!muted;applyMute();};
 addEventListener("keydown",function(e){if(e.key.toLowerCase()==="m"){muted=!muted;applyMute();}});
@@ -1660,15 +1659,15 @@ var curName="";
 function start(){
   // Name aus dem Feld übernehmen (oder gespeichertes Profil) → ins gemeinsame Arcade-Profil schreiben
   var input=document.getElementById("nameInput");
-  curName=nsSetName((input&&input.value)?input.value:nsGetName());
+  curName=nsGetName();if(input&&input.value!==curName)curName=nsSetName(input.value);
   var hn=document.getElementById("hudName");if(hn)hn.textContent=curName?("👤 "+curName):"";
   clearMoveInput();last=performance.now();if(dailyMode)_srng=mulberry32((dayNo*2654435761)>>>0);reset();running=true;paused=false;document.getElementById("levelup").classList.add("hide");document.getElementById("start").classList.add("hide");document.getElementById("over").classList.add("hide");document.getElementById("win").classList.add("hide");document.getElementById("hud").classList.remove("hide");
   hurt=0;hurtEl.style.opacity=0;showTouchBtns(true);updateBuildBtn();
   var mi=(coopMode==='client'&&pendingMap!=null)?pendingMap:(dailyMode?(dayNo%MAPS.length):Math.floor(rnd()*MAPS.length));
-  curMapIdx=mi;var m=applyMap(mi);coopSetup();reactorHUD();announce("» "+m.name+" « · Reaktor in der Mitte schützen!");startMusic();
+  curMapIdx=mi;var m=applyMap(mi);coopSetup();reactorHUD();announce("» "+m.name+" « · Reaktor in der Mitte schützen!");
   if(!coopMode){try{if(!localStorage.getItem("ns_moveTip")){localStorage.setItem("ns_moveTip","1");setTimeout(function(){if(running&&!paused)announce(IS_TOUCH?"🕹️ Finger ziehen = laufen · 🔫 Schuss automatisch!":"⌨️ WASD/Pfeile = laufen · 🔫 Schuss automatisch!");},1600);}}catch(e){}}} /* 🆕 Anfänger-Hinweis beim allerersten Start */
 function showBest(){var b=bestTime();document.getElementById("best").textContent=b>0?"🏆 Rekord: "+b+"s":"";nsRefreshWelcome();}
-function gameOver(reason){if(!running||!ArenaReactor.finish(S.reactor,"loss",reason==="reactor"?"reactor":"crew",coopMode))return;running=false;shake=1.2;hurt=0;hurtEl.style.opacity=0;stopMusic();
+function gameOver(reason){if(!running||!ArenaReactor.finish(S.reactor,"loss",reason==="reactor"?"reactor":"crew",coopMode))return;running=false;shake=1.2;hurt=0;hurtEl.style.opacity=0;
   paused=false;document.getElementById("levelup").classList.add("hide"); /* Tod im Level-Up-Frame: sonst startete «Nochmal» eingefroren (paused=true) hinter der alten Karte */
   if(coopMode==='host')netEv({e:'ov',s:Math.floor(S.t),lv:S.lvl,kk:S.kills,wv:S.wave,rx:ArenaReactor.pack(S.reactor)});showTouchBtns(false);cancelPlacing();closeBuildMenu();closeStructMenu();demolishMode=false;S.bossWave=false;cb_abort();showPlaceButtons(false);updateBuildBtn();var s=Math.floor(S.t),b=bestTime(),rec=!dailyMode&&coopMode!=='ai'&&s>b;if(rec)setBest(s); /* 🤖-Läufe (Gratis-Revives+Doppel-Feuer) setzen keinen Zeitrekord */
   document.getElementById("reactorEnd").textContent=S.reactor.reason==="reactor"?"Reaktor zerstört. Nächster Versuch: Angreifer abfangen, Schrott für Reparaturen sparen.":"Team gefallen. Der Reaktor braucht euch — versuche es erneut.";reactorHUD();
@@ -1682,7 +1681,7 @@ function gameOver(reason){if(!running||!ArenaReactor.finish(S.reactor,"loss",rea
   nsShowGameOver(recordRun(curName,S.t,S.wave,S.kills,dailyMode?'dry':(coopMode==='ai'?'soft':0)));
   reactorStationDone();
   document.getElementById("over").classList.remove("hide");}
-function win(){if(!running||!ArenaReactor.finish(S.reactor,"win","nexus",coopMode))return;S.won=true;running=false;shake=1.5;hurt=0;hurtEl.style.opacity=0;stopMusic();
+function win(){if(!running||!ArenaReactor.finish(S.reactor,"win","nexus",coopMode))return;S.won=true;running=false;shake=1.5;hurt=0;hurtEl.style.opacity=0;
   paused=false;document.getElementById("levelup").classList.add("hide"); /* wie gameOver: Sieg im Level-Up-Frame darf die neue Runde nicht einfrieren */
   if(coopMode==='host')netEv({e:'wn',s:Math.floor(S.t),lv:S.lvl,kk:S.kills,wv:S.wave,rx:ArenaReactor.pack(S.reactor)});showTouchBtns(false);cancelPlacing();closeBuildMenu();closeStructMenu();demolishMode=false;S.bossWave=false;cb_abort();showPlaceButtons(false);updateBuildBtn();reactorHUD();
   if(coopMode==='host')hostNetFrame(0.066);
@@ -1727,7 +1726,7 @@ var musicPauseState=null,musicRunState=null;
 function loop(now){
   requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(0.05,(now-last)/1000)); last=now;
-  if(musicPauseState!==paused||musicRunState!==running){musicPauseState=paused;musicRunState=running;musSync();}
+  if(musicPauseState!==paused||musicRunState!==running){musicPauseState=paused;musicRunState=running;}
   if(hitstop>0){hitstop-=dt;dt*=0.12;} // Hitstop-Juice: kurzer Zeit-Stopp bei großen Treffern
   if(running&&!paused&&coopMode==='client'){clientFrame(dt);} /* Online-Client: nur rendern + Input senden — Host simuliert */
   else if(running&&!paused){
@@ -2280,7 +2279,7 @@ function clientEnd(m,outcome){
   if(coopMode!=='client'||!running||S.endReceived||m.rid!==S.runId||!m.rx||m.rx[2]!==outcome)return false;
   if(!ArenaReactor.read(S.reactor,m.rx))return false;
   S.endReceived=true;S.won=outcome==="win";S.t=m.s||0;S.lvl=m.lv||1;S.kills=m.kk||0;S.wave=m.wv||1;
-  running=false;paused=false;stopMusic();showTouchBtns(false);cancelPlacing();closeBuildMenu();closeStructMenu();cb_abort();cliClear();reactorHUD();return true;
+  running=false;paused=false;showTouchBtns(false);cancelPlacing();closeBuildMenu();closeStructMenu();cb_abort();cliClear();reactorHUD();return true;
 }
 function clientOver(m){ /* Game-Over-Anzeige aus dem Host-Event */
   if(!clientEnd(m,"loss"))return;
@@ -2341,41 +2340,6 @@ function coopNetStatus(st){ /* Disconnect: sauberer Fallback statt Crash */
     else{coopMode='ai';announce("🔌 Verbindung weg — Solo-Neustart mit 🤖 KI-Partner");start();}
   }else{coopMode=null;mpState("🔌 Verbindung beendet.");}
 }
-function hostFixed(code){ /* Offener Raum: mp.js kann keine festen Codes hosten → Mini-Host im mp.js-Sessionformat */
-  var S2={role:"host",code:code,status:"connecting",_msg:[],_st:[],
-    onMessage:function(f){S2._msg.push(f);},onStatus:function(f){S2._st.push(f);},
-    send:function(){},sendFast:function(){},close:function(){}};
-  S2._emit=function(d){for(var i=0;i<S2._msg.length;i++){try{S2._msg[i](d);}catch(e){}}};
-  S2._set=function(st){if(S2.status===st||S2.status==="closed")return;S2.status=st;for(var i=0;i<S2._st.length;i++){try{S2._st[i](st);}catch(e){}}};
-  S2.ready=new Promise(function(res,rej){S2._res=res;S2._rej=rej;});
-  if(!window.Peer){S2._set("closed");S2._rej(new Error("PeerJS nicht geladen (js/vendor/peerjs.min.js)."));return S2;}
-  var peer=null,main=null,fast=null,byUs=false,tmo=null,lastRecv=0,wd=null;
-  /* Watchdog wie js/mp.js: harter Abriss (Netz weg/Tab-Crash) feuert das DataChannel-close oft NIE →
-     Stille >6s bei laufendem Traffic (Inputs/Keepalive im Sekundentakt) gilt als Abriss, sonst steht P2 als Statue rum */
-  function startWd(){lastRecv=Date.now();if(wd)clearInterval(wd);
-    wd=setInterval(function(){if(S2.status==="closed"){clearInterval(wd);wd=null;return;}
-      if(S2.status==="connected"&&Date.now()-lastRecv>6000){clearInterval(wd);wd=null;S2._set("closed");try{peer.destroy();}catch(e){}}},2000);}
-  try{peer=new window.Peer("aban-"+SURVIVOR_NET_GAME+"-"+code,{debug:0});}catch(e){S2._set("closed");S2._rej(e);return S2;}
-  tmo=setTimeout(function(){if(S2.status==="connecting"){S2._set("closed");try{peer.destroy();}catch(e){}S2._rej(new Error("Vermittlungs-Server (0.peerjs.com) nicht erreichbar — Internet prüfen."));}},15000);
-  peer.on("open",function(){clearTimeout(tmo);S2._set("waiting");});
-  peer.on("connection",function(c){
-    if(c.label==="fast"){fast=c;c.on("data",function(d){lastRecv=Date.now();S2._emit(d);});return;}
-    if(main&&main.open){try{c.close();}catch(e){}return;} /* Raum voll (2 Spieler) */
-    main=c;
-    c.on("open",function(){S2._set("connected");startWd();S2._res(S2);});
-    c.on("data",function(d){lastRecv=Date.now();S2._emit(d);});
-    c.on("close",function(){if(!byUs)S2._set("closed");});
-  });
-  peer.on("disconnected",function(){if(!byUs){try{peer.reconnect();}catch(e){}}});
-  peer.on("error",function(err){var t=err&&err.type;
-    if(t==="unavailable-id"&&S2.status==="connecting"){clearTimeout(tmo);S2._set("closed");try{peer.destroy();}catch(e){}
-      S2._rej(new Error("Offener Raum ist gerade belegt — gleich nochmal «🌍 Offener Raum» drücken (dann trittst du bei)."));}
-  });
-  S2.send=function(o){try{if(main&&main.open)main.send(o);}catch(e){}};
-  S2.sendFast=function(o){try{if(fast&&fast.open)fast.send(o);else if(main&&main.open)main.send(o);}catch(e){}};
-  S2.close=function(){byUs=true;clearTimeout(tmo);if(wd){clearInterval(wd);wd=null;}S2._set("closed");try{peer.destroy();}catch(e){}};
-  return S2;
-}
 function hostStart(){coopMode='host';dailyMode=false;start();netEv({e:'bg',mi:curMapIdx});netEv({e:'nm',n:nsGetName()||"Gastgeber"});}
 (function(){ /* Buttons verdrahten — alles try/catch-frei haltbar, IDs existieren im Start-Overlay */
   var mk=document.getElementById("mpMakeBtn"),go=document.getElementById("mpGoBtn"),
@@ -2408,8 +2372,8 @@ function hostStart(){coopMode='host';dailyMode=false;start();netEv({e:'bg',mi:cu
     s.onStatus(coopNetStatus);s.onMessage(netMsg);
     s.ready.then(function(){mpState("✅ Offenen Raum gefunden — der Host startet gleich…");})
       .catch(function(){ /* keiner da → selbst offenen Raum aufmachen */
-        if(netSess===s)netSess=null;
-        var h=hostFixed("OFEN");netSess=h;
+        if(netSess!==s)return;
+        var h=MP._hostFixed(SURVIVOR_NET_GAME,"OFEN");netSess=h;
         mpState("🌍 Offener Raum steht — warte auf Mitspieler…<br><span style='color:#8890b8'>Die andere Person drückt einfach auch «🌍 Offener Raum».</span>");
         h.onStatus(coopNetStatus);h.onMessage(netMsg);
         h.ready.then(hostStart).catch(function(e){mpState("⚠ "+e.message);if(netSess===h)netSess=null;});

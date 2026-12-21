@@ -109,6 +109,7 @@
   }
 
 </style>
+<script src="/js/arcade.js?v=2112"></script>
 </head>
 <body>
 <div id="hud">
@@ -170,7 +171,8 @@
 <script src="/js/tempel-zwei/heroes.js"></script>
 <script src="/js/tempel-zwei/props.js?v=a963faa848f8"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/arcade-net.js?v=1"></script>
+<script src="/js/mp.js?v=2112"></script>
 <script>
 (function(){
 "use strict";
@@ -335,6 +337,7 @@ window.TempleProps(THREE,scene,{gates:gates,plateA:plateA,plateB:plateB,vines:vi
 /* Nur die Darstellung folgt erhöhten Platten; Netzwerk/Bewegung bleiben zweidimensional. */
 var walkSurfaces=[plateA,plateB,shadA,shadB,shadC,podium].map(function(o){var p=o.geometry.parameters;return {x:o.position.x,z:o.position.z,r:p.radiusTop,y:o.position.y+p.height/2};});
 function supportHeight(x,z){var y=0;for(var i=0;i<walkSurfaces.length;i++){var s=walkSurfaces[i],d=Math.hypot(x-s.x,z-s.z);y=Math.max(y,s.y*Math.max(0,Math.min(1,(s.r+.2-d)/.3)));}return y;}
+AbanArcade.soundtrack(function(){return running&&!won&&!paused&&!muted;});
 var active=0,gemN=0,room=1,running=false,won=false,t0=0,taughtHalf=false,stuck1=0;
 var lookFx=0,lookFz=2; /* #16 geglätteter Kamera-Blickpunkt (Start = Figuren-Mitte) */
 var _pOnA=false,_pOnB=false,_blWas=false; /* #29 Platten-Flankenerkennung · _blWas = Waechter war im letzten Frame geblendet */

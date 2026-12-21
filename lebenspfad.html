@@ -179,6 +179,8 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 <link rel="stylesheet" href="/css/lebenspfad.css?v=06f69089d9f9">
+<script src="/js/arcade.js?v=2112"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
 <div id="lpvig"></div>
@@ -250,10 +252,10 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 </div>
 <button id="muteBtn" title="Ton an/aus (M)" style="position:fixed;top:10px;right:12px;z-index:16;border:2px solid rgba(120,110,80,.3);background:rgba(255,253,246,.9);color:#5a6272;border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer;box-shadow:0 2px 8px rgba(60,40,10,.2)">🔊</button>
 
-<div class="overlay" id="start">
-  <div class="kicker">aban news · das große Würfel-Brettspiel · 1–4 Spieler</div>
-  <h1>LEBENSPFAD</h1>
-  <p>Würfle durch <b>acht Kapitel eines ganzen Lebens</b> — Kindheit bis Lebensabend. Über <b>100 Ereignisse</b> formen deine Werte: <b>💰 Geld · ❤️ Glück · 🧠 Wissen · 👥 Freunde</b>. Am Ende schreibt das Spiel <b>deine Biografie</b>.</p>
+<div id="start" class="overlay edition" data-game="lebenspfad" style="--scene:url('/assets/arcade/lebenspfad.svg')">
+  <div class="kicker">Ein Brettspiel für 1–4 Spieler</div>
+  <h1>Lebenspfad</h1>
+  <p>Würfle dich durch acht Kapitel vom Kind bis ins hohe Alter. Aus deinen Entscheidungen entsteht am Ende deine Biografie.</p>
   <div id="startStats" style="margin:2px 0 10px"></div>
   <div style="font-size:.85rem;color:#9fb2ff">Wie viele spielen mit (ein Gerät, reihum)?</div>
   <label id="botRow" style="display:none;align-items:center;gap:8px;background:#fffdf6;border:2px solid #cbb8e8;border-radius:14px;padding:8px 14px;font-size:.82rem;color:#3a4252;cursor:pointer;font-weight:700;margin:6px auto 0;width:max-content">
@@ -4034,7 +4036,7 @@ document.getElementById("netReadyBtn").onclick=function(){
   if(!rb||!rf||!ri||!ro)return;
   var close=function(){rf.hidden=true;rb.setAttribute("aria-expanded","false");};
   rb.onclick=function(){if(!rf.hidden){close();return;}var mine=NET.host?0:NET.my;ri.value=String(NET.names[mine]||netMyName()).slice(0,12);rf.hidden=false;rb.setAttribute("aria-expanded","true");ri.focus();ri.select();};
-  var save=function(){if(netRename(ri.value))beep(720,.05,"triangle",.04);close();rb.focus();};
+  var save=function(){if(netRename(ri.value)){AbanArcade.setName(netCleanName(ri.value));beep(720,.05,"triangle",.04);}close();rb.focus();};
   ro.onclick=save;ri.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save();}else if(e.key==="Escape"){e.preventDefault();close();rb.focus();}});})();
 function netCopy(text,done){
   var peer=NET.peer;

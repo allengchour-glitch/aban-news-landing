@@ -65,6 +65,8 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
 #pauseLayer[hidden]{display:none}#resumeBtn{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/dungeon-trials.css?v=71aca788e383">
+<script src="/js/arcade.js?v=2112"></script>
+<link rel="stylesheet" href="/assets/arcade/entry.css">
 </head>
 <body>
 <div id="hud">
@@ -79,14 +81,14 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
   <div id="wpTag" style="position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(258px + env(safe-area-inset-bottom));background:rgba(20,14,40,.7);border:1px solid rgba(160,140,220,.4);border-radius:8px;padding:3px 9px;font-size:.8rem;font-weight:800;color:#c8b8ff;pointer-events:none">⚔️ Schwert</div>
   <div id="stick"><div id="knob"></div></div>
 </div>
-<div id="ov">
-  <h1>🏰 NEON DUNGEON</h1>
+<div id="ov" class="edition" data-game="neon-dungeon" style="--scene:url('/assets/arcade/neon-dungeon.svg')">
+  <h1>Neon Dungeon</h1>
   <p>Meistere den Fackel-Parcours mit <b>Doppelsprung</b>. Dann wartet der Koloss: drei Ebenen, drei eigene Bossprüfungen.</p>
   <div id="trialBrief"></div>
   <div class="chips" id="ovChips"><span class="chip">⤴ Doppelsprung</span><span class="chip">💎 Kristalle sammeln</span><span class="chip">🗿 Schockwellen überspringen</span><span class="chip">⚔️ Glühende Fäuste treffen</span></div>
   <button class="big" id="startBtn">Hinabsteigen ▶</button>
-  <button class="big" id="dCoopBtn" style="background:#ffb066;margin-top:8px">🤝 Zu zweit hinabsteigen — 1 Tipp</button>
-  <details style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85">oder gezielt mit einem Freund ▾</summary>
+  <button class="big" id="dCoopBtn" style="background:#ffb066;margin-top:8px">Zu zweit hinabsteigen</button>
+  <details style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85">Privaten Raum öffnen oder beitreten</summary>
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px">
       <button class="big sec" id="dHostBtn" style="margin:0;font-size:.9rem;padding:9px 13px">🏠 Raum erstellen</button>
       <input id="dCode" maxlength="4" placeholder="CODE" autocomplete="off" style="width:80px;text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:800;border-radius:8px;border:1px solid #4a3a70;background:rgba(255,255,255,.92);color:#212;padding:6px">
@@ -99,7 +101,9 @@ if(window.parent===window&&!/[?&](station=1|raum=|lvl=)/.test(location.search)){
 <div id="pauseLayer" hidden><strong>⏸ Pause</strong><button id="resumeBtn">Weiterspielen ▶</button><span>Esc / P</span></div>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/vendor/peerjs.min.js"></script>
+<script src="/js/arcade-net.js?v=1"></script>
+<script src="/js/mp.js?v=2112"></script>
 <script src="/js/dungeon-trials/state.js?v=1c52bbf044bc"></script>
 <script src="/js/dungeon-trials/view.js?v=13b2c678b33b"></script>
 <script>
@@ -348,7 +352,7 @@ function updCoop(dt){
   if(!NETON)return;
   /* Senden (throttled) */
   _netT-=dt;if(_netT<=0&&dnet){_netT=0.06;var il=Math.hypot(kx,kz)||((keys.a||keys.d||keys.w||keys.s)?1:0);
-    try{dnet.send({t:"p",x:+px.toFixed(2),y:+py.toFixed(2),z:+pz.toFixed(2),il:il>0.1?1:0});}catch(e){}}
+    try{dnet.sendFast({t:"p",x:+px.toFixed(2),y:+py.toFixed(2),z:+pz.toFixed(2),il:il>0.1?1:0});}catch(e){}}
   /* Partner interpolieren + Anim */
   if(remote.on&&remote.grp){
     var ox=remote.x;remote.x+=(remote.tx-remote.x)*Math.min(1,dt*10);remote.y+=(remote.ty-remote.y)*Math.min(1,dt*10);remote.z+=(remote.tz-remote.z)*Math.min(1,dt*10);
@@ -416,15 +420,17 @@ function trialRetryRequest(){
 function checkTrialRetry(){if(!trialAuthority()||!finish._done||!trialRetry[0]||!trialRetry[1])return;
   trialRound++;trial=TR.create(_dlv,trial.run+"-"+trialRound);resetDungeonRun();publishTrial(true);}
 function wireDungeonNet(){
+  var session=dnet;
+  session.ready.catch(function(e){if(session===dnet&&!_dcCancel)dcStatus(e.message||"Raum nicht erreichbar.");});
   dnet.onStatus(function(st){
-    if(_dcCancel)return;
+    if(_dcCancel||session!==dnet)return;
     if(st==="connected"){NETON=true;trialOnline=true;coopWait=false;dcStatus("");
       buildRemoteAvatar();buildCoopExtras();remote.on=true;if(remote.grp)remote.grp.visible=true;
       trialBrief();
       if(trialAuthority()){trialReady=true;publishTrial(true);if(!running&&!finish._done)start();}
       else sendTrial({t:"trialHello",v:1});
       announce("🤝 Partner verbunden · gemeinsame Bossprüfung","#7dffc8");
-    }else if(st==="waiting")dcStatus((dnet.code&&dnet.role==="host")?("🏠 Raum-Code: "+dnet.code+" — Link kopiert 📋"):"⏳ Warte auf Mitspieler …");
+    }else if(st==="waiting")dcStatus((dnet.code&&dnet.role==="host")?("🏠 Raum-Code: "+dnet.code+" · Warte auf Mitspieler"):"⏳ Warte auf Mitspieler …");
     else if(st==="lost")hint("📡 Verbindung wackelt · Gast wartet auf die Prüfungsuhr",2400);
     else if(st==="closed"){NETON=false;trialReady=true;remote.on=false;coopWait=false;if(remote.grp)remote.grp.visible=false;
       for(var i=0;i<coopPlates.length;i++){coopPlates[i].bridge.off=true;coopPlates[i].bridge.g.visible=false;}
@@ -445,8 +451,8 @@ function _dcPre(){if(!window.MP){dcStatus("Koop-Lib fehlt");return false;}
 function dQuick(){if(!_dcPre())return;try{dnet=MP.quick("dungeon-trials1");}catch(e){dcStatus("Fehler: "+e.message);coopWait=false;return;}wireDungeonNet();}
 function dHost(){if(!_dcPre())return;try{dnet=MP.host("dungeon-trials1");}catch(e){dcStatus("Fehler: "+e.message);coopWait=false;return;}
   wireDungeonNet();var code=dnet.code||"",link=location.origin+location.pathname+"?raum="+code+"&lvl="+_dlv+(NG?"&ng=1":"");
-  try{if(navigator.clipboard&&code)navigator.clipboard.writeText(link);}catch(e){}
-  dcStatus("🏠 Raum-Code: "+code+" — Link kopiert 📋, Freund tippt Beitreten");}
+  try{if(navigator.clipboard&&code)navigator.clipboard.writeText(link).catch(function(){});}catch(e){}
+  dcStatus("🏠 Raum-Code: "+code+" · Verbinde …");}
 function dJoin(code){code=(code||"").toUpperCase().replace(/[^A-Z]/g,"");
   if(code.length<4){dcStatus("Bitte 4-stelligen Code eingeben.");return;}
   if(!_dcPre())return;dcStatus("🚪 Trete Raum "+code+" bei …");
@@ -465,6 +471,7 @@ function heroAtk(){if(!heroRig||!heroRig.acts.attack)return;var a=heroRig.acts.a
   if(from&&from!==a&&from.isRunning&&from.isRunning())from.fadeOut(0.04);
   heroRig.cur="attack";heroRig.lock=0.5;}
 var px=0,py=0,pz=0,vy=0,onG=true,jumps=0,coyote=0,jBuf=0,ckpt=0,invT=0,gy=0,stepT=0,secFound=false;
+AbanArcade.soundtrack(function(){return running&&!dead&&!won&&!paused;});
 var hearts=NG?3:4,gemN=0,stage=1,running=false,paused=false,won=false,dead=false,runT=0;
 var kx=0,kz=0; /* Eingabe */
 

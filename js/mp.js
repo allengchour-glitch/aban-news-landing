@@ -83,6 +83,7 @@
       for (var i = 0; i < S._st.length; i++) { try { S._st[i](st); } catch (e) {} }
     };
     S.ready = new Promise(function (res, rej) { S._res = res; S._rej = rej; });
+    S.ready.catch(function () {}); // Manche Spiele nutzen nur onStatus.
     return S;
   }
 
@@ -96,6 +97,32 @@
     if (!window.Peer) { S._setStatus("closed"); S._rej(new Error("PeerJS nicht geladen (js/vendor/peerjs.min.js)")); return; }
     var peer = null, main = null, fast = null, ever = false, byUs = false, dying = false /* absichtliches Zerstoeren — unterdrueckt den Reconnect-Handler */, tmo = null, tries = 0, brokerVersuche = 0;
     var lastRecv = 0, wd = null, reconns = 0, MAX_RECONN = 5;
+    // App-Wechsel ankündigen. Der andere Spieler hält den Platz bis zu zwei Minuten frei.
+    var awayUntil = 0, hidden = false;
+    function resume() {
+      if (byUs || dying || S.status === "closed") return;
+      hidden = !!document.hidden;
+      if (main && main.open) {
+        try { main.send({t:"__ka", away:hidden}); } catch (e) {}
+      }
+      if (hidden) return;
+      if (!window.AbanNet && peer && peer.disconnected && !peer.destroyed) {
+        try { peer.reconnect(); } catch (e) {}
+      }
+      if (S.status === "lost" && !main) { reconns = 0; lost(); }
+      else if (S.status === "connected") lastRecv = Date.now();
+    }
+    if (typeof document !== "undefined" && window.addEventListener) {
+      document.addEventListener("visibilitychange", resume);
+      window.addEventListener("pageshow", resume);
+      window.addEventListener("online", resume);
+      S.onStatus(function (st) {
+        if (st !== "closed") return;
+        document.removeEventListener("visibilitychange", resume);
+        window.removeEventListener("pageshow", resume);
+        window.removeEventListener("online", resume);
+      });
+    }
     var sendQ = []; /* 🩹 Schwarm4: "zuverlässige" Events während lost/Reconnect puffern statt still verwerfen */
     // Ein App-Wechsel kann beide Spielschleifen anhalten, während WebRTC noch steht.
     function startWd() {
@@ -116,6 +143,7 @@
         var jetzt = Date.now(), spaet = jetzt - takt - 2000; takt = jetzt;
         if (spaet > 800) lastRecv += spaet;
         if (S.status === "closed") { clearInterval(wd); return; }
+        if (hidden || jetzt < awayUntil) return;
         var pc = main && main.peerConnection;
         var lebendig = main && main.open && pc &&
           (pc.connectionState === "connected" || (!pc.connectionState && /^(connected|completed)$/.test(pc.iceConnectionState)));
@@ -148,7 +176,10 @@
          ersten echten Datenpaket gueltig, damit ein Reconnect des eigenen Gasts nie daran stirbt. */
       if (d && d.t === "__voll") { if (!isHost && !gotData) { S._voll = true; fail("Raum ist voll."); } return; }
       if (d && d.t !== "__ka") gotData = true;
-      if (d && d.t === "__ka") return; /* Transport-Keepalive zählt nur für lastRecv, geht NICHT ans Spiel */ S._emit(d); }
+      if (d && d.t === "__ka") {
+        if (typeof d.away === "boolean") awayUntil = d.away ? Date.now() + 120000 : 0;
+        return;
+      } /* Transport-Keepalive zählt nur für lastRecv, geht NICHT ans Spiel */ S._emit(d); }
     function wireFast(c) { c.on("data", function (d) { if (c !== fast) return; recv(d); }); } /* A1: Zombie-Kanal füttert lastRecv nicht */
     function wireMain(c, platzNehmen) {
       /* A1 (Rest-Audit): Identitäts-Guards — Events eines ERSETZTEN Kanals (ICE-Timeout
@@ -156,7 +187,7 @@
       c.on("open", function () {
         if (platzNehmen) platzNehmen();
         if (c !== main) return; // Identitaets-Guard (Audit A1)
-        ever = true; clearTimeout(tmo); clearTimeout(rt); reconns = 0; // erfolgreicher (Re)Connect -> Reconnect-Budget erneuern + Kettentimer stoppen
+        ever = true; awayUntil = 0; clearTimeout(tmo); clearTimeout(rt); reconns = 0; // erfolgreicher (Re)Connect -> Reconnect-Budget erneuern + Kettentimer stoppen
         try { localStorage.setItem("aban_broker", String(S._broker)); } catch (e) {}
         S._setStatus("connected"); startWd();
         while (sendQ.length) { try { c.send(sendQ.shift()); } catch (e) { break; } } /* 🩹 Schwarm4: gepufferte Events in Reihenfolge nachliefern */
@@ -190,6 +221,8 @@
       try { if (oldFast) oldFast.close(); } catch (e) {}
       S._setStatus("lost");
       if (byUs || dying) return;
+      if (hidden) { rt = setTimeout(lost, 3000); return; }
+      if (Date.now() < awayUntil) reconns = Math.min(reconns, 2);
       if (reconns >= MAX_RECONN) { giveUp(); return; }
       var backoff = Math.min(6000, 600 * Math.pow(1.7, reconns++));
       if (isHost) {
@@ -198,7 +231,7 @@
         rt = setTimeout(function () {
           if (S.status !== "lost") return;
           rt = setTimeout(function () { if (S.status === "lost") lost(); }, backoff + 7000);
-          if (peer.disconnected) return;
+          if (hidden || peer.disconnected) return;
           try {
             main = peer.connect(pid(gameId, S.code), { reliable: true });
             if (main) wireMain(main);

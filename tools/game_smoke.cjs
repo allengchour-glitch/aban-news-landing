@@ -38,10 +38,13 @@ if (!process.argv.slice(2).length && ENTDECKT.length < 8) {
   console.error(`Nur ${ENTDECKT.length} Spiele gefunden (erwartet >= 8) — Muster oder Verzeichnis pruefen.`);
   process.exit(2);
 }
-const GAMES = process.argv.slice(2).length ? process.argv.slice(2) : ENTDECKT;
+// Stationen direkt prüfen. Ohne Parameter würde nur die Wildnis geladen.
+const STATION = /^neon-(dungeon|flug|jump|racer|realm|survivor|zusammen)\.html$/;
+const MINIS = fs.readdirSync("minispiele").filter(f=>f.endsWith(".html")).map(f=>"minispiele/"+f);
+const GAMES = process.argv.slice(2).length ? process.argv.slice(2) : ENTDECKT.concat(MINIS);
 
 const MIME = {
-  ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
+  ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
   ".json": "application/json", ".wav": "audio/wav", ".mp3": "audio/mpeg",
   ".glb": "model/gltf-binary", ".svg": "image/svg+xml", ".png": "image/png",
 };
@@ -83,15 +86,19 @@ function serve() {
     const errors = [];
     const page = await browser.newPage({ viewport: { width: 900, height: 600 } });
     page.on("pageerror", (e) => errors.push(String(e.message)));
-    const tag = game.replace(/\.html$/, "");
+    const tag = game.replace("/", "_").replace(/\.html$/, "");
     try {
       /* traumhaus laedt ~640 GLB-Modelle (~55 s) — "networkidle" in 15 s ist dort
          unerreichbar und liess den Smoke als Harness-Fehler durchfallen, obwohl das
          Spiel fehlerfrei lief. Schwere Seiten: nur "load" abwarten, dann Puffer. */
       const schwer = /traumhaus/.test(game);
-      await page.goto(`http://localhost:${PORT}/${game}`,
+      await page.goto(`http://localhost:${PORT}/${game}${STATION.test(game) ? "?station=1" : ""}`,
         schwer ? { waitUntil: "load", timeout: 60000 } : { waitUntil: "networkidle", timeout: 15000 });
       await page.waitForTimeout(schwer ? 8000 : 700);
+      if (!/^(spiele|neon-(abyss|colossus|duo))\.html$/.test(game)) {
+        if (!await page.$("#arcProfile")) errors.push("Profilmenü fehlt");
+        if (await page.evaluate(() => window.MP && !window.Peer)) errors.push("PeerJS fehlt");
+      }
       await page.screenshot({ path: path.join(OUT, `${tag}_menu.png`), timeout: schwer ? 90000 : 30000 });
       await page.keyboard.press("Space"); // Start (bei den meisten Spielen)
       // Spiele mit explizitem Start-Knopf (z. B. neon-realm #startBtn): zusätzlich klicken
