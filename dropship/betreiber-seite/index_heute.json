@@ -1,24 +1,48 @@
 {
- "datum": "2026-12-20",
- "runde": "Index-Runde 20.12. (2)",
- "titel": "Google-Index: 4 Seiten beantragen (Index-Runde 20.12. (2))",
+ "datum": "2026-12-21",
+ "runde": "Index-Runde 21.12.",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 21.12.)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Silvester & Neujahr",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=EdqMsjpmLp401wd0BTDSRA&utm_medium=link&utm_source=api"
+   "label": "1. Mützen Damen (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=8RyA5gM4PIcgo6qITtAvLQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Widerstandsbänder & Expander",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=VHTd1lVPB9D8BcV1z_j42w&utm_medium=link&utm_source=api"
+   "label": "2. 9 Geschenkideen Frauen unter CHF 60",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=v77GTrX-tgfnFb6hJVdjpw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Yogazubehör & Pilates-Zubehör",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=URlRsDxJZcYZOMQ3YAHyQA&utm_medium=link&utm_source=api"
+   "label": "3. Geschenkideen für Frauen (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=BqcvK4elIz1YbL3ic1Sp1A&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Hunde-Zubehör",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=N3sqskgmA2ienraplvuiRg&utm_medium=link&utm_source=api"
+   "label": "4. Geschenke für Kinder",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ORd7bPTcZrMfJ_wtb2QPZg&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "5. Klemmbausteine Weihnachten",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=BFzGl0OIniE85G5ypBAP8A&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "6. Männerpflege-Guide",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=4QlsYXX3lMSEGsh46slS8g&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "7. Winterjacken Damen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=FMfw70RneZtMzt6yDhUufw&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "8. Hoodies Herren (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Dfj_J2uDGmLGE7gzoEo2Xw&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "9. Herrenuhren",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=-JOZkOxcnarjM2Rt9y3TNQ&utm_medium=link&utm_source=api"
+  },
+  {
+   "label": "10. Audio & Kopfhörer",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Mzx_M3zOxRWvBlYqygLnNQ&utm_medium=link&utm_source=api"
   }
  ]
 }
