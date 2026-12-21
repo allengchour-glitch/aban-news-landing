@@ -127,9 +127,11 @@ CJ_TYPISCH = [   # (Name, soll) — konstruiert nach CJ-Muster; jedes true-Beisp
     ("PU Leather Spanking Paddle", True), ("Realistic Dil Do With Suction Cup Base", True), ("Mini Bullet Vib Rator For Women", True),
     ("Male Chastity Cage Stainless Steel", True), ("Clitoral Sucking Stimulator Rose Toy", True), ("Realistic Vagina Male Stroker Toy", True),
     ("Vintage Peacock Ring Adjustable Enamel", False), ("Baby Bottle Nipple Cleaning Brush", False), ("Strap On Headlamp Rechargeable", False),
-    ("Bicycle Chain Lubricant 50ml", False), ("Stainless Steel Egg Cup Holder", False)]
-for n, soll in CJ_TYPISCH:
-    kan.append({"t": n, "typ": "", "tags": [], "soll": soll, "q": "cj-typisch", "f": "cj", "u": "konstruiert nach CJ-Muster"})
+    ("Bicycle Chain Lubricant 50ml", False), ("Stainless Steel Egg Cup Holder", False),
+    # CJ-KATEGORIE (zweites Feld): neutraler Name, die Kategorie trägt das Wort — und umgekehrt eine harmlose Kategorie mit «Unisex»
+    ("Soft Silicone Massage Wand For Couples", True, "Adult Products"), ("Cotton Hoodie With Front Pocket", False, "Unisex Clothing")]
+for n, soll, *kat in CJ_TYPISCH:
+    kan.append({"t": n, "typ": kat[0] if kat else "", "tags": [], "soll": soll, "q": "cj-typisch", "f": "cj", "u": "konstruiert nach CJ-Muster"})
 for t, typ in (("Intimrasierer für Damen mit langer Akku-Ausdauer", "Beauty-Tools"), ("Badehaube aus Latex für Erwachsene", "Sport & Outdoor"),
                ("Latex-Schwimmhaube für Damen", "Sport & Outdoor")):
     kan.append({"t": t, "typ": typ, "tags": [], "soll": False, "q": "pruefer-r1", "u": "Kompositum-Fehltreffer (Prüfbericht R1)"})

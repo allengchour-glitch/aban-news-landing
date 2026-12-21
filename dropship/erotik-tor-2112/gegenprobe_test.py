@@ -61,7 +61,8 @@ MUT = [
     ("P5 cj_trending_import: Anlege-Tor ohne Detail-Namen", [(TREND, "cjName:[p.productNameEn,d?.productNameEn].filter(Boolean).join(' | '),", "cjName:p.productNameEn||'',")]),
     ("P6 cj_trending_import: Listen-Tor entschärft", [(TREND, "{ const eg=istErotikCj(nm,p.categoryName||''); if(eg){", "{ const eg=istErotikCj(nm,p.categoryName||''); if(eg&&0){")]),
     ("P7 cj_sku_import: Anlege-Tor entschärft", [(SKU, "    if (eg) { console.log('  ⛔ skip(erotik-tor) pid=' + pid,", "    if (eg && 0) { console.log('  ⛔ skip(erotik-tor) pid=' + pid,")]),
-    ("P8 cj_sku_import: Anlege-Tor ohne Ledger", [(SKU, "String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\\n'); continue; }", "String(d.productNameEn || '').slice(0, 50)); continue; }")]),
+    ("P8 cj_sku_import: Anlege-Tor ohne Ledger", [(SKU, "skip(erotik-tor) pid=' + pid, eg, '|', title.slice(0, 50), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\\n'); continue; }",
+       "skip(erotik-tor) pid=' + pid, eg, '|', title.slice(0, 50), '|', String(d.productNameEn || '').slice(0, 50)); continue; }")]),
     ("P9 Regel: gid-Treffer der Einzelurteile weg, py+js",
      [(PY, '            if gz and gz == e["gid"] and "ohne_gid" not in k["opt"]:\n                return "einzel:" + e["gid"]\n', ''),
       (JS, "      if (gz && gz === e.gid) return 'einzel:' + e.gid;\n", "")]),
@@ -74,7 +75,7 @@ MUT = [
     ("P14 Wache: eine Abfrage je Kandidat statt Sammelabfrage", [(PY, "for b in range(0, len(pruef), 50):", "for b in range(0, len(pruef), 1):")]),
     ("P15 Regel: Ausnahme «rasier» weg (Intimrasierer mit Akku-Ausdauer)", [(REGEL, '"nicht": "rasier",', '')]),
     ("P16 Regel: Ausnahme «badehaube» weg", [(REGEL, '"nicht": "kostuem|partydeko|badehaube|schwimm"', '"nicht": "kostuem|partydeko|schwimm"')]),
-    ("P17 Regel: «cock ring» ohne linke Wortgrenze wäre egal? — Wort ganz weg", [(REGEL, "|cock ?(?:ring|cage|sleeve)s?", "")]),
+    ("P17 Regel: cj_name ohne «cock ring»", [(REGEL, "|cock ?(?:ring|cage|sleeve)s?", "")]),
     ("P18 Kanarie umgedreht: Partygag-Puppe soll Treffer sein", [(KAN, '"t": "Aufblasbare Frauenpuppe", "typ": "Spielzeug & Spiele", "tags": [], "soll": false', '"t": "Aufblasbare Frauenpuppe", "typ": "Spielzeug & Spiele", "tags": [], "soll": true')]),
     # ── aus der ersten Fassung (16) ──
     ("Q1 JS ohne Kleinschreibung", [(JS, ".toLowerCase()\n", "\n")]),
