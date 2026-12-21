@@ -599,7 +599,7 @@
       // Der Live-Lehrer spricht den Tipp. Zum Nachlesen bleibt er in der Auswertung.
       const spoken=teacher&&$('.liveSound')?.getAttribute('aria-pressed')==='true'&&window.Unterricht?.clip(195);
       if(!spoken&&!pc)add('p',feedback,tip);
-      teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,pc,faster:nextBpm!==null});
+      teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,klang,pc,faster:nextBpm!==null});
       details.hidden=false;detail.replaceChildren();
       if(pc)feedback.scrollIntoView({block:'nearest',behavior:'instant'});
       if(spoken&&!pc)add('p',detail,tip);

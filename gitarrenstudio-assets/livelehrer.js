@@ -96,13 +96,13 @@ window.Livelehrer=(()=>{
       bulbs.forEach((b,j)=>b.classList.toggle('on',j===n));
       position.textContent=i<0?(i>=-4?String(n+1):''):i>=part.length?'':names[part[i]];
     }
-    function stop(){
+    function stop(ausgesprochen=false){
       ++serial;preview=null;lastHit=0;
       if(temporary){temporary.node.textContent=temporary.text;temporary=null}
       if(mode)Sound.stop();
       mode='';
       root.classList.remove('liveMeasuring','liveShowing');
-      Handbild.stop();
+      Handbild.stop(false,ausgesprochen===true);
       clearPulse();
       signal(-10);
       reps.disabled=fast.disabled=slow.disabled=false;
@@ -183,7 +183,7 @@ window.Livelehrer=(()=>{
       const key=serial;
       caption.textContent='Dein Tipp';
       if(!$('.liveCams').hidden)angle('lehrer');
-      const done=()=>{if(key===serial)stop()};
+      const done=()=>{if(key===serial)stop(true)};
       Sound.voice(id,done,Handbild.speak).catch(done);
     }
     function probe(btn,index){
@@ -191,7 +191,7 @@ window.Livelehrer=(()=>{
       if(start&&index%steps<steps/4)practice(btn,pattern,0,true);
       else practice(btn,pattern.slice(start,start+steps),start,true);
     }
-    function feedback({stats,extra,hits,result,faster,pc}){
+    function feedback({stats,extra,hits,result,faster,pc,klang}){
       review=!hits?200:extra?199:stats.miss?198:stats.early>stats.late?196:
         stats.late>stats.early?197:stats.early?201:faster?202:195;
       if(pc)review=Unterricht.clip(pc.id)?pc.id:null;
@@ -212,6 +212,7 @@ window.Livelehrer=(()=>{
         box.append(replay);
       }
       if(review)tip(review);
+      if(hits)Handbild.rueckblick?.({treffer:stats.ok,gesamt:result.length,extra,klang});
     }
     function prepare(){
       stop();review=null;mode='mic';

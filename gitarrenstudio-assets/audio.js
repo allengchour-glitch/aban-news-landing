@@ -250,6 +250,12 @@
     return holz.get(key);
   }
   async function laden(key,bund=0,lupe=false){
+    // Eigene Korpusschläge ersetzen nur die entsprechende Spielart.
+    // Pads, Unterricht, Stücke und Zeitlupe benutzen dieselbe Aufnahme.
+    if(window.Eigenklang && /^[KTgSN]$/.test(key)){
+      const buffer=await window.Eigenklang.ton(key,ctx);
+      if(buffer)return [{buffer,rate:1}];
+    }
     if(koerper[key]&&ctx.createBuffer)return [{bank:holzbank(key),rate:1}];
     if(tab[key]&&(lupe||window.AKUSTIK)){
       return Promise.all(Array.from(tab[key].trimEnd(),(f,i)=>saite(i+1,Number(f))).reverse());

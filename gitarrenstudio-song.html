@@ -13,12 +13,23 @@
 <title>Do You Get It ? ? ? · Gitarre zum Mitspielen</title>
 <link rel="stylesheet" href="gitarrenstudio-kurs/stunde.css?v=508dd3f1be">
 <link rel="stylesheet" href="gitarrenstudio-kurs/ablage.css?v=df1eba54fe">
+<link rel="stylesheet" href="gitarrenstudio-kurs/lieder.css?v=a29a7ad9c5">
 </head>
 <body>
 <main>
 <header>
   <a class="home" href="/gitarrenstudio#drumming" target="_blank" rel="noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-9v6"/></svg>Gitarrenstudio</a>
-  <span>SONGÜBUNG &nbsp; / &nbsp; 4 ⁄ 4</span>
+  <details class="lieder">
+    <summary>Lied wechseln</summary>
+    <div class="liedliste">
+      <a href="/gitarrenstudio?stueck=jakobbeat">Bruder Jakob<small>Start · 64 BPM</small></a>
+      <a href="/gitarrenstudio?stueck=sternbeat">Morgen kommt der Weihnachtsmann<small>Aufbau · 72 BPM</small></a>
+      <a href="/gitarrenstudio?stueck=freudebeat">Ode an die Freude<small>Profi · 68 BPM</small></a>
+      <a href="/gitarrenstudio?stueck=feuerfalter">Feuerfalter<small>Solo · 76 BPM</small></a>
+      <a href="/gitarrenstudio?stueck=alle">Alle Stücke ansehen</a>
+      <a href="/gitarrenstudio-mitspielen">Eigene Musik üben</a>
+    </div>
+  </details>
 </header>
 <section class="title"><div><h1>Do You Get It ? ? ?</h1><p>VEGAN GELA &nbsp;·&nbsp; Percussion auf der Gitarre</p></div>
 <a href="https://suno.com/song/b6657f1b-473f-483e-b66d-79bd6a6c0d75" target="_blank" rel="noreferrer" class="link">Auf Suno <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13 13 3 M4 3H13V12"/></svg></a></section>
@@ -94,17 +105,18 @@
 <button id="again">Von vorn spielen</button>
 <button id="toSong">Zum Song</button>
 </section>
+<p class="wahlart">Wie möchtest du dieses Lied üben?</p>
 <nav id="methods" aria-label="Übungsart">
 <button aria-pressed="true" data-mode="beat">Drumming</button>
 <button aria-pressed="false" data-mode="suno">Mit Suno</button>
 <button aria-pressed="false" data-mode="file">Mit Datei</button>
 </nav>
 <section class="block" id="beat">
-  <h2>Drumming · drei Kicks, eine Snare</h2>
-  <p>Leg die linke Hand locker über die Saiten, bis sie stumm sind. Zähl gleichmässig bis vier.</p>
+  <h2>Drei Kicks, eine Snare</h2>
+  <p>Übe zuerst ohne den Song. Die linke Hand liegt locker auf den Saiten und dämpft sie. Zähl gleichmässig bis vier.</p>
   <div class="directions"><button id="low" class="gold">1 2 3</button><div><strong>Kick</strong><p>Tippe mit dem weichen Handballen neben den Steg. Lass ihn sofort zurückfedern.</p></div></div>
   <div class="directions"><button id="high" class="pink">4</button><div><strong>Snare</strong><p>Zeige- und Mittelfinger tippen gleichzeitig aufs Schlagbrett. Ohne Schlagbrett nimm dein Bein.</p></div></div>
-  <div class="callout"><b>Jetzt zum Original</b><p>Bei „Mit Suno“ tippst du den Puls mit. Mit einer MP3 oder WAV bekommst du zusätzlich Bass- und Griffvorschläge.</p></div>
+  <div class="callout"><b>Zum Lied spielen</b><p>„Mit Suno“ öffnet den Player für den Originalsong. „Mit Datei“ zeigt dir zu deiner MP3 oder WAV passende Bass- und Griffvorschläge.</p></div>
   <p class="small">Die 64 BPM sind dein Übetempo. Das 3+1-Muster ist eine eigene Begleitung.</p>
 </section>
 <section class="block" id="suno" hidden>
@@ -167,7 +179,7 @@
 <script defer src="gitarrenstudio-assets/snapton.js?v=c2cbfd985f"></script>
 <script defer src="gitarrenstudio-assets/links.js?v=b6b36e2d9e"></script>
 <script defer src="gitarrenstudio-assets/rechts.js?v=9f7c35864a"></script>
-<script defer src="gitarrenstudio-assets/nah.js?v=02447af2a3"></script>
+<script defer src="gitarrenstudio-assets/nah.js?v=9c308ae246"></script>
 <script defer src="gitarrenstudio-assets/artikulation.js?v=f829a7d024"></script>
 <script defer src="gitarrenstudio-assets/lehrerlippen.js?v=6d668a52b6"></script>
 <script defer src="gitarrenstudio-kurs/ansagen.js?v=f19c432595"></script>

@@ -504,6 +504,7 @@
       outcome.median!==null&&Math.abs(outcome.median)>exact*1000?(outcome.median<0?196:197):201;
     if(pc&&Unterricht.clip(pc.id))feedback(pc.id);
     else if(Unterricht.clip(answer))feedback(answer);
+    Handbild.rueckblick?.({treffer:outcome.correct,gesamt:outcome.total,extra:extras});
   }
   function grade(){
     if(pro){proGrade();return}
@@ -527,6 +528,7 @@
     $('result').scrollIntoView({block:'nearest'});
     window.TippsUI?.nachVersuch(max?0:fb);
     if(!max)comment(fb);
+    Handbild.rueckblick?.({treffer:hits,gesamt:total,extra:extras});
   }
   function speak(index,end){
     Handbild.prepare(true);
@@ -538,7 +540,7 @@
   }
   function feedback(voice){
     const id=++serial;action='feedback';controls();
-    speak(voice,()=>{if(serial===id){Handbild.stop();action='';controls()}}).catch(()=>{if(serial===id){action='';controls()}});
+    speak(voice,()=>{if(serial===id){Handbild.stop(false,true);action='';controls()}}).catch(()=>{if(serial===id){action='';controls()}});
   }
   function cue(reply){
     const box=$('echoInfo');
