@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-21T12:40:18Z",
+ "pruefer_stand": "2026-12-21T14:41:42Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2393,7 +2393,7 @@
   "reel_igfb-20261223T1915": {
    "basis_utc": "2026-12-23T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Produkt silber-twistarmband-3-strang-design-007488 nicht kaufbar/nicht veröffentlicht",
    "handle": "silber-twistarmband-3-strang-design-007488",
    "handles": [
     "pid:16797801644423",
@@ -2401,19 +2401,16 @@
     "silber-twistarmband-3-strang-design-007488"
    ],
    "letzter_versuch": "2026-12-17T20:12:54Z",
-   "mc_ids": [
-    473450551,
-    473450558
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-17T20:12:54Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-23T19:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20261224T1115": {
    "basis_utc": "2026-12-24T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Produkt ring-mit-bunten-rechteckigen-strasssteinen-925-602300 nicht kaufbar/nicht veröffentlicht",
    "handle": "ring-mit-bunten-rechteckigen-strasssteinen-925-602300",
    "handles": [
     "pid:16798264197511",
@@ -2422,14 +2419,11 @@
     "ring-mit-bunten-rechteckigen-strasssteinen-925-602300"
    ],
    "letzter_versuch": "2026-12-17T20:13:11Z",
-   "mc_ids": [
-    473450955,
-    473450963
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-17T20:13:11Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-24T11:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20261224T1915": {
    "basis_utc": "2026-12-24T19:15:00Z",
@@ -4542,6 +4536,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-21T14:25:54Z",
+ "stand": "2026-12-21T14:41:44Z",
  "version": 1
 }

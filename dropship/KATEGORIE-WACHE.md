@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-21T13:47Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-21T14:43Z
 
-Aktive gescannt: 112 · ohne Kategorie: 112 · heute gesetzt: 51 (SCHARF, CAP 1500) · danach offen: 61 · Fehler: 0
+Aktive gescannt: 73 · ohne Kategorie: 73 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 61 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- unterarmtasche-in-premium-pu-6-farben-365888 · Taschen → Luggage & Bags
-- mikrowellen-reisdampfgarer-2-l-630f1d · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- eu-standard-schnellladegerat-4dfe21 · Elektronik → Electronics
-- cortical-leder-manner-brusttasche-538dd1 · Taschen → Luggage & Bags
-- kuchen-wasserhahn-bubbler-filter-813440 · Aufbewahrung & Organizer → Home & Garden > Kitchen & Dining
+- drei-schichtiger-schwarzer-topfregal-aus-eisen-669376 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- mini-trinkbecher-mit-usb-trinkzubereiter-390080 · Aufbewahrung & Organizer → Electronics
+- portabler-3-5-zoll-holzkohlegrill-369600 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- crossbody-tasche-aus-rindleder-schwarz-849024 · Taschen → Luggage & Bags
+- luminous-fussball-c32976 · Sport & Outdoor → Sporting Goods
 
