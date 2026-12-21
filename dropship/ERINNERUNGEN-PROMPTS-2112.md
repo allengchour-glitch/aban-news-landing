@@ -41,3 +41,4 @@ Google-Daten-Runde: dropship/google_daten_runde_prompt.txt lesen und vollständi
 - AUFSEHER-WAHRHEIT-TEST und PIN-RESERVIERT-TEST sind rot.
 - Weihnachts-Teppich 613600: Titel/Text passen nicht zum Bild.
 - Betreiber: Trichterpixel 403079559 trennen (Doppelzählung), Merchant-Fehlurteile zur Überprüfung anfordern.
+- Suchtexte: Welle 1 fertig 21.12. 23:34 UTC (2980 geschrieben, Rücklesen gleich). Rest mit demselben Befehl am 22.12.; Wache meldet 2 NEU kaputte Beschreibungen (B-clip) aus frischen Importen → Quelle im Importer suchen und beheben; Merchant nach App-Sync nachmessen.
