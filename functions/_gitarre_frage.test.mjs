@@ -78,4 +78,12 @@ ok(st && st.audio.length === 8000 && st.lip.length > 0, "Stimme mit Ton und Lipp
 ok(gesendet.url.includes("with-timestamps") && gesendet.body.text === "Der Fuß" && gesendet.key === "k1", "Anfrage an ElevenLabs");
 eq(await stimme({ ELEVENLABS_API_KEY: "k" }, "x", async () => ({ ok: false })), null, "Fehler ergibt null");
 
+// Leere Antwort: einmal neu fragen
+let nAufrufe = 0;
+const einmalLeer = async () => ({ text: nAufrufe++ === 0 ? "" : "Zähle laut mit." });
+eq(await antworten({}, "x", einmalLeer), "Zähle laut mit.", "leere Antwort wird wiederholt");
+eq(nAufrufe, 2, "genau ein zweiter Versuch");
+let fehlerLeer = null; try { await antworten({}, "x", async () => ({ text: "" })); } catch (e) { fehlerLeer = e.code; }
+eq(fehlerLeer, "leer", "zweimal leer bleibt Fehler");
+
 console.log(`gitarre-frage: ${n} Prüfungen ok`);
