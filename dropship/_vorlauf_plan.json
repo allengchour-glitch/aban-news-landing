@@ -3797,6 +3797,17 @@
    "termin_utc": "2026-12-27T19:05:00Z",
    "versuche": 1
   },
+  "tiktok-20261228T0705": {
+   "basis_utc": "2026-12-28T07:05:00Z",
+   "format": "tiktok",
+   "grund": "rc=3: F21550264A (Strafe 20, vorher Platz 1)\n\n⛔ Kein Post — Produkt nicht kaufbar/pruefbar (Produkt existiert nicht mehr): cjreel-9E55F577-9748-407D-B6DB-2EF21550264A",
+   "letzter_versuch": "2026-12-21T07:20:36Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-21T07:20:36Z",
+   "status": "offen",
+   "termin_utc": "2026-12-28T07:05:00Z",
+   "versuche": 4
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -4467,6 +4478,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-21T07:04:49Z",
+ "stand": "2026-12-21T07:20:46Z",
  "version": 1
 }
