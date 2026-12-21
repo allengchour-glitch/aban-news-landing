@@ -311,7 +311,8 @@ while true; do
   # GOOGLE-TITEL (21.12.2026, Betreiber «mach mehr verkäufe»; dropship/GOOGLE-TITEL-2112.md): Shop-Zusatz «| LuxeStyle (CH)» aus den
   # SEO-Titeln der Google-Produkte (= Google-Titel). Stündlicher Versuch, nur mit Freigabe dropship/google-titel-2112/frei.txt (Datei
   # weg = Stopp). Das Werkzeug schreibt erst nach dem heutigen Shop-Autopilot-Lauf (Actions, gh) und vor 22:00 UTC, höchstens den
-  # Tagesdeckel; Exit 10 = wartet → nächste Stunde, Exit 11 = Freigabe abgelaufen, Exit 0 = für heute fertig (Tagesmarke).
+  # Tagesdeckel; Exit 10 = wartet → nächste Stunde, Exit 11 = Freigabe abgelaufen, Exit 12 = anderer Schreiblauf hält die Sperre IM
+  # Werkzeug (21.12.: Handlauf + Aufseher-Lauf schrieben parallel, 1'497 statt 1'000), Exit 0 = für heute fertig (Tagesmarke).
   GT=/tmp/google_titel_2112.log
   if [ -f "$REPO/automation/google_titel_2112.py" ] && [ -f "$REPO/dropship/google-titel-2112/frei.txt" ] \
      && [ ! -f "/tmp/google_titel_2112_fertig_$(date -u +%F)" ]; then

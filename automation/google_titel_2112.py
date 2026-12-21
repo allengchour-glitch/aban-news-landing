@@ -40,7 +40,8 @@ SCHUTZ BEIM SCHREIBEN (SCHARF=1):
                                                             unsichtbar, darum ohne Autopilot-Sperre) + 5 mit null-Ergebnis, Freigabe nötig
   python3 automation/google_titel_2112.py --pruefen        Wächter-Zeile «GOOGLE-TITEL: …» (liest nur, Export ≤ 6 h aus dem Cache)
   python3 automation/google_titel_2112.py --messen         Zahlen in den Bericht (Block zwischen den Messmarken)
-  python3 automation/google_titel_2112.py --zurueck [--scharf]   alte SEO-Titel zurück, nur wo live noch unser Wert steht
+  python3 automation/google_titel_2112.py --zurueck [--nur pid,pid] [--scharf]   alte SEO-Titel zurück, nur wo live noch unser Wert steht
+                                                            (--nur: nur diese Produkte, z. B. Rückweg-Probe an 2 Produkten; ohne --nur ALLE)
   python3 automation/google_titel_2112.py --t0 [--scharf]  T0: die 5 mitten im Satz abgeschnittenen SEO-Titel der Ads-Produkte (21.12.)
   python3 automation/google_titel_2112.py --t0-zurueck [--scharf]
   python3 automation/google_titel_2112.py --selbsttest     Kanarienvögel + Gegenproben (kein Netz)
@@ -49,6 +50,7 @@ Exit: 0 fertig (Deckel erreicht / nichts mehr offen) · 10 wartet (Autopilot, Uh
       --pruefen: 0 ok, 2 Warnung, 3 unklar.
 """
 import datetime as dt
+import fcntl
 import hashlib
 import json
 import os
@@ -80,6 +82,10 @@ SCHLUSS_UTC = 22
 PAKET = 25
 REPO_GH = "allengchour-glitch/aban-news-landing"
 POD = re.compile(r"^(pod|printful|selbst-gestalten)$", re.I)
+# Schreib-Sperre IM Werkzeug (21.12.2026 gelernt: der Aufseher-Block startete um 16:29 einen zweiten SCHARF-Lauf, während der Handlauf
+# von 16:18 noch schrieb — beide lasen denselben Stand, Welle 1 wurde 1'497 statt 1'000, stand.json verlor einen Lauf). Eigene Datei,
+# NICHT die flock-Datei des Aufsehers (dessen fd 9 erbt der Kindprozess, dieselbe Datei würde sich selbst sperren).
+SPERR_DATEI = os.environ.get("GT_SPERRE", "/tmp/lock_google_titel_2112_schreiben.lock")
 
 # ── Regel ───────────────────────────────────────────────────────────────────────────────────────────────────
 # Trenner PFLICHT («|» oder Leerzeichen + Gedankenstrich) und Ende-Anker: «LuxeStyle Geschenkkarte …» und «Kette – LuxeStyle Edition 2026»
@@ -213,6 +219,17 @@ def autopilot_heute(jetzt):
     return bewerte_autopilot([r for r in runs if (r.get("created_at") or "")[:10] == heute], jetzt)
 
 
+def schreib_sperre(pfad=None):
+    """→ offene Datei mit exklusivem flock (bis Prozessende halten) oder None, wenn schon ein Schreiblauf läuft."""
+    fh = open(pfad or SPERR_DATEI, "a")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    return fh
+
+
 def lies_freigabe(pfad, heute):
     """→ dict (bis, deckel, gesamt, impressionen) oder None, wenn die Datei fehlt, kein bis= hat oder abgelaufen ist.
     deckel = höchstens so viele je UTC-Tag; gesamt (optional) = höchstens so viele verschiedene Produkte insgesamt (Welle 1: 1000,
@@ -288,15 +305,17 @@ def lies_ledger():
     return out
 
 
-def lies_sicherung():
-    """→ {pid: erste Sicherungszeile} (die erste = Zustand vor T1, auch wenn später ein Rückfall gesichert wurde)."""
+def lies_sicherung(ordner=None):
+    """→ {pid: erste Sicherungszeile} (die erste = Zustand vor T1, auch wenn später ein Rückfall gesichert wurde).
+    ordner nur für den Selbsttest (sonst ORDNER)."""
+    ordner = ordner or ORDNER
     out = {}
     try:
-        namen = sorted(n for n in os.listdir(ORDNER) if n.startswith("sicherung_") and n.endswith(".jsonl"))
+        namen = sorted(n for n in os.listdir(ordner) if n.startswith("sicherung_") and n.endswith(".jsonl"))
     except OSError:
         namen = []
     for n in namen:
-        for z in open(os.path.join(ORDNER, n), encoding="utf-8"):
+        for z in open(os.path.join(ordner, n), encoding="utf-8"):
             try:
                 d = json.loads(z)
             except ValueError:
@@ -629,7 +648,12 @@ def lauf(scharf, probe=0):
     heute = jetzt.strftime("%Y-%m-%d")
     zeit = jetzt.strftime("%Y-%m-%dT%H:%M:%SZ")
     frei = lies_freigabe(FREI, heute)
+    sperre = None
     if scharf:
+        sperre = schreib_sperre()
+        if sperre is None:
+            print("LÄUFT SCHON: ein anderer SCHARF-Lauf hält die Schreib-Sperre — nichts geschrieben")
+            return 12
         if not frei:
             print(f"KEINE FREIGABE: {os.path.relpath(FREI, REPO)} fehlt, ohne bis= oder abgelaufen — nichts geschrieben")
             return 11
@@ -690,7 +714,7 @@ def lauf(scharf, probe=0):
         print(f"   {k['pid']} [{k['regel']}{', Rückfall' if k['rueckfall'] else ''}] {k['seo']!r}\n      → {k['neu']!r}" +
               (" (= Produkttitel → null)" if k["neu"] == k["titel"] else ""))
     if not scharf:
-        print(f"FERTIG (trocken): {len(kand)} Kandidaten, davon heute erlaubt {min(rest, len(kand)) if frei else 0}"
+        print(f"FERTIG (trocken): {len(kand)} Kandidaten, davon heute erlaubt {min(rest, len(reihe)) if frei else 0}"
               + ("" if frei else " (keine gültige Freigabe)"))
         return 0
     ok, fehler, weg, pids = schreibe(reihe, rest, zeit, lies_sicherung())
@@ -700,6 +724,8 @@ def lauf(scharf, probe=0):
         stand["tage"].append(heute)
     stand["letzter_lauf"] = {"zeit": zeit, "ok": ok, "fehler": fehler, "uebersprungen": weg, "probe": probe}
     stand["offen_nach_lauf"] = max(0, len(kand) - ok)
+    if not probe and stand["offen_nach_lauf"] == 0 and not stand.get("durch"):
+        stand["durch"] = heute      # alle Wellen durch: ab jetzt meldet der Wächter auch unbearbeitete Neuware > 48 h
     schreib_stand(stand)
     gut, n = stichprobe(pids)
     try:
@@ -714,11 +740,23 @@ def lauf(scharf, probe=0):
     return 0
 
 
-def zurueck(scharf):
+def rueckweg_ids(sich, led, nur=None):
+    """→ pids für den Rückweg: in der Sicherung UND letzte Ledger-Zeile «ok». nur (--nur) = Menge von pids, sonst alle.
+    (21.12.2026, Prüfer: ohne --nur gab es nur «alles zurück» — die Rückweg-Probe an 2 Produkten war nicht möglich.)"""
+    return [p for p in sich if led.get(p, ("", "", "", ""))[3] == "ok" and (nur is None or p in nur)]
+
+
+def zurueck(scharf, nur=None):
+    sperre = schreib_sperre() if scharf else None
+    if scharf and sperre is None:
+        print("LÄUFT SCHON: ein anderer SCHARF-Lauf hält die Schreib-Sperre — Rückweg später")
+        return 12
     sich = lies_sicherung()
     led = lies_ledger()
     gql = _gql()
-    ids = [p for p in sich if led.get(p, ("", "", "", ""))[3] == "ok"]
+    ids = rueckweg_ids(sich, led, nur)
+    if nur is not None and len(ids) != len(nur):
+        print(f"   --nur: {sorted(set(nur) - set(ids))} nicht mit Ledger «ok» in der Sicherung (nie bearbeitet oder schon zurück) — übersprungen")
     zur = nicht = 0
     for i in range(0, len(ids), PAKET):
         live = lies_live([f"gid://shopify/Product/{p}" for p in ids[i:i + PAKET]])
@@ -732,8 +770,11 @@ def zurueck(scharf):
             alt = sich[p].get("seo_titel") or ""
             zur += 1
             if scharf:
-                r = gql(MUT, {"p": {"id": L["id"], "seo": {"title": alt, "description": (L["seo"] or {}).get("description") or ""}}})["productUpdate"]
-                gut = not r["userErrors"] and (((r.get("product") or {}).get("seo") or {}).get("title") or "") == alt
+                desc_live = (L["seo"] or {}).get("description") or ""
+                r = gql(MUT, {"p": {"id": L["id"], "seo": {"title": alt, "description": desc_live}}})["productUpdate"]
+                # antwort_ok statt Textvergleich: alt = Produkttitel speichert Shopify als null (wäre sonst «FEHLER Rückweg»), und die
+                # Beschreibung muss unverändert zurückkommen (SEOInput ersetzt beide Felder)
+                gut = not r["userErrors"] and antwort_ok(alt, L.get("title") or "", desc_live, r.get("product"))
                 if not gut:
                     print(f"   ⚠️ {p}: {r['userErrors']}")
                 with open(LEDGER, "a", encoding="utf-8") as fl:   # «zurueck» = nie wieder automatisch anfassen (klassifiziere)
@@ -744,12 +785,31 @@ def zurueck(scharf):
     return 0
 
 
+def warnungen(rueck_n, letzter, jetzt, durch, offen_alt_n):
+    """Rein: Warngründe des Wächters. Einzelne Rückfälle sind Alltag (der Autopilot füllt leere SEO-Titel der zuletzt geänderten Produkte,
+    der Nachlauf repariert sie nach dem Autopilot-Lauf samt Beschreibung) — ⚠️ nur, wenn der Nachlauf > 26 h nicht lief oder > 50 betroffen
+    sind; Neuware > 48 h unbearbeitet erst nach Abschluss der Wellen (stand.durch) und ab 51."""
+    g = []
+    lauf_alt = (letzter or "") < (jetzt - dt.timedelta(hours=26)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if rueck_n and (lauf_alt or rueck_n > 50):
+        g.append(f"Rückfall {rueck_n} (Ledger-Produkte tragen den Zusatz nach > 24 h wieder; letzter Nachlauf {(letzter or 'nie')[:16]})")
+    if durch and offen_alt_n > 50:
+        g.append(f"{offen_alt_n} Google-Produkte älter als 48 h mit Zusatz, nie bearbeitet (Nachlauf hält nicht Schritt)")
+    return g
+
+
 def pruefen(nur_zahlen=False, frisch=False):
     """Wächter (liest nur). Zusatz im Google-Kanal je Klasse, Rückfall, Rest, Varianten Code/EN. frisch=True: neuer Export statt Cache."""
     jetzt = dt.datetime.utcnow()
     heute = jetzt.strftime("%Y-%m-%d")
     try:
-        pfad = export(max_alter_s=0 if frisch else 6 * 3600)
+        try:
+            pfad = export(max_alter_s=0 if frisch else 6 * 3600)
+        except Exception:
+            # Bulk belegt/gestört: ein Export bis 30 h genügt für den Wächter (die Zeile nennt sein Alter), sonst «unklar»
+            if frisch or not os.path.exists(EXPORT) or time.time() - os.path.getmtime(EXPORT) > 30 * 3600:
+                raise
+            pfad = EXPORT
         prod = lade_export(pfad)
         if len(prod) < 15000:
             raise RuntimeError(f"Export unplausibel klein ({len(prod)})")
@@ -782,14 +842,8 @@ def pruefen(nur_zahlen=False, frisch=False):
             f"bearbeitet {z['geschrieben_gesamt']} · Varianten Code/EN {var_bef} von {var_off} Angeboten · Export {z['export']}")
     warn = []
     letzter = ((stand.get("letzter_lauf") or {}).get("zeit") or "")
-    lauf_alt = letzter < (jetzt - dt.timedelta(hours=26)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    if rueck and (lauf_alt or len(rueck) > 50):
-        # Einzelne Rückfälle sind Alltag (der Autopilot füllt leere SEO-Titel der zuletzt geänderten Produkte; der Nachlauf repariert sie
-        # nach dem Autopilot-Lauf samt Beschreibung). Warnung nur, wenn der Nachlauf > 26 h nicht lief oder der Rückfall systematisch ist.
-        warn.append(f"Rückfall {len(rueck)} (Ledger-Produkte tragen den Zusatz wieder, älter als 24 h, z. B. {rueck[0]['pid']} {rueck[0]['seo']!r}; "
-                    f"letzter Nachlauf {letzter[:16] or 'nie'})")
-    if stand.get("durch") and len(offen_alt) > 50:
-        warn.append(f"{len(offen_alt)} Google-Produkte älter als 48 h mit Zusatz, nie bearbeitet (Nachlauf hält nicht Schritt)")
+    for grund in warnungen(len(rueck), letzter, jetzt, bool(stand.get("durch")), len(offen_alt)):
+        warn.append(grund + (f" (z. B. {rueck[0]['pid']} {rueck[0]['seo']!r})" if grund.startswith("Rückfall") else ""))
     if warn:
         print("⚠️ GOOGLE-TITEL: " + " · ".join(warn) + " → SCHARF=1 python3 automation/google_titel_2112.py (Freigabe nötig) · " + text)
         return 2, z
@@ -873,6 +927,10 @@ def selbsttest():
     soll("Gegenprobe: Titel selbst mit …", V("Weihnachtsdeko…", "Weihnachtsdeko… | LuxeStyle CH"), None)
     soll("Gegenprobe: Produkttitel genau 70 (gekappt)", V("Multifunktionaler Herren-Armbanduhr mit Sonne Mond Stern Kalender, Was",
                                                           "Multifunktionaler Herren-Armbanduhr mit Sonne Mond Stern…"), None)
+    # Prüfer 21.12.2026: drei eigene Mutanten überlebten den Selbsttest (89/89 grün) — ASCII-«...», Mindestlänge 8, erste Sicherungszeile
+    soll("... (ASCII) ohne Zusatz → Titel", V("Land Rover Defender, Einachsanhänger, JCB Mikrobag.+Bauarbeiter", "Land Rover Defender, Einachsanhänger, JCB..."),
+         "Land Rover Defender, Einachsanhänger, JCB Mikrobag.+Bauarbeiter")
+    soll("Gegenprobe: Rest unter 8 Zeichen bleibt (von Hand: «Bulle», «Lacetop»)", V("Bulle", "Bulle | LuxeStyle CH"), None)
     soll("70er-Produkttitel, Zusatz am handgeschriebenen Kern bleibt Regel «Zusatz weg»",
          V("High-quality Slanted-button Placket Design Straight-leg No-stretch Sho", "Damen-Stoffhose gerades Bein ohne Stretch – LuxeStyle"),
          "Damen-Stoffhose gerades Bein ohne Stretch")
@@ -928,6 +986,29 @@ def selbsttest():
         soll("Freigabe abgelaufen", lies_freigabe(fp, "2026-12-24"), None)
         open(fp, "w").write("deckel=3000\n")
         soll("Freigabe ohne bis", lies_freigabe(fp, heute), None)
+    # Schreib-Sperre: zweiter Schreiblauf darf nicht starten
+    with tempfile.TemporaryDirectory() as td:
+        sp = os.path.join(td, "sperre.lock")
+        a = schreib_sperre(sp)
+        soll("Sperre: erster Lauf bekommt sie", a is not None, True)
+        soll("Sperre: zweiter Lauf wird abgewiesen", schreib_sperre(sp), None)
+        a.close()
+        b = schreib_sperre(sp)
+        soll("Sperre: nach Ende wieder frei", b is not None, True)
+        b.close()
+    # Sicherung: die ERSTE Zeile je Produkt ist der Zustand vor T1 — ein später gesicherter Rückfall (Autopilot-Zusatz) darf sie nicht ersetzen
+    with tempfile.TemporaryDirectory() as td:
+        open(os.path.join(td, "sicherung_20261221.jsonl"), "w", encoding="utf-8").write(
+            json.dumps({"pid": 7, "seo_titel": "Leine | LuxeStyle CH"}) + "\n" + json.dumps({"pid": 7, "seo_titel": "zweite Zeile"}) + "\n")
+        open(os.path.join(td, "sicherung_20261222.jsonl"), "w", encoding="utf-8").write(
+            json.dumps({"pid": 7, "seo_titel": "Leine | LuxeStyle"}) + "\n" + json.dumps({"pid": 8, "seo_titel": "Napf | LuxeStyle CH"}) + "\n")
+        s = lies_sicherung(td)
+        soll("Sicherung: erste Zeile gewinnt (über Dateien und in der Datei)", (s[7]["seo_titel"], sorted(s)), ("Leine | LuxeStyle CH", [7, 8]))
+    # Rückweg-Auswahl (--nur)
+    _s, _l = {1: {}, 2: {}, 3: {}, 4: {}}, {1: ("", "", "", "ok"), 2: ("", "", "", "ok"), 3: ("", "", "", "zurueck")}
+    soll("Rückweg: alle Ledger-«ok» der Sicherung", rueckweg_ids(_s, _l), [1, 2])
+    soll("Rückweg --nur: nur die genannten", rueckweg_ids(_s, _l, {2, 4}), [2])
+    soll("Rückweg --nur: schon zurück bleibt draussen", rueckweg_ids(_s, _l, {3}), [])
     # Rücklesen
     soll("Rücklesen gleich", antwort_ok("Hand", "Titel", "d", {"title": "Titel", "seo": {"title": "Hand", "description": "d"}}), True)
     soll("Rücklesen null = Titel", antwort_ok("Titel", "Titel", "d", {"title": "Titel", "seo": {"title": None, "description": "d"}}), True)
@@ -936,6 +1017,15 @@ def selbsttest():
     soll("Rücklesen leer = null", antwort_ok("Hand", "Titel", "", {"title": "Titel", "seo": {"title": "Hand", "description": None}}), True)
     soll("Rücklesen gekappt", antwort_ok("Hand mit langem Titel", "T", "", {"title": "T", "seo": {"title": "Hand mit", "description": ""}}), False)
     soll("Rücklesen ohne Produkt", antwort_ok("Hand", "Titel", "", None), False)
+    # Wächter-Regeln
+    jw = dt.datetime(2026, 12, 23, 10, 0)
+    soll("Wächter: ruhig", warnungen(0, "2026-12-23T09:00:00Z", jw, True, 0), [])
+    soll("Wächter: 3 Rückfälle, Nachlauf frisch → ruhig", warnungen(3, "2026-12-23T09:00:00Z", jw, False, 0), [])
+    soll("Wächter: 3 Rückfälle, Nachlauf alt → ⚠️", len(warnungen(3, "2026-12-22T07:00:00Z", jw, False, 0)), 1)
+    soll("Wächter: 51 Rückfälle → ⚠️", len(warnungen(51, "2026-12-23T09:00:00Z", jw, False, 0)), 1)
+    soll("Wächter: nie gelaufen + Rückfall → ⚠️", len(warnungen(1, "", jw, False, 0)), 1)
+    soll("Wächter: Neuware offen vor Abschluss → ruhig", warnungen(0, "2026-12-23T09:00:00Z", jw, False, 500), [])
+    soll("Wächter: Neuware offen nach Abschluss → ⚠️", len(warnungen(0, "2026-12-23T09:00:00Z", jw, True, 51)), 1)
     # Werbetext des Autopiloten
     soll("Autopilot-Text erkannt", bool(AUTOPILOT_TEXT.search("Leine – jetzt bei LuxeStyle Schweiz (Hund). Gratis-Versand ab CHF 50, 30 Tage "
                                                               "Rückgabe, sichere Zahlung. Code WELCOME10 für –10 %.")), True)
@@ -972,7 +1062,15 @@ MUTATIONEN = [
     ("Gekürzt-Erkennung weg", "if gekuerzt:", "if False:"),
     ("Freigabe ohne Ablauf", 'or f["bis"] < heute:', ":"),
     ("Rückweg nicht respektiert", 'g = "zurueckgenommen" if p["pid"] in zurueckgenommen else ausnahme(', 'g = ausnahme('),
+    ("Wächter: Rückfall-Schwelle weg", "if rueck_n and (lauf_alt or rueck_n > 50):", "if False:"),
+    ("Wächter: Nachlauf-Alter egal", "if rueck_n and (lauf_alt or rueck_n > 50):", "if rueck_n and rueck_n > 50:"),
+    ("Schreib-Sperre wirkungslos", "        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)", "        pass"),
     ("70er-Wache weg", "if len(t) == GRENZE:\n            # Produkttitel", "if False:\n            # Produkttitel"),
+    # Prüfer 21.12.2026 (überlebten vorher alle drei):
+    ("ELL ohne ASCII-Punkte", r'ELL = re.compile(r"(?:…|\.\.\.)\s*$")', r'ELL = re.compile(r"(?:…)\s*$")'),
+    ("Mindestlänge 8 weg", "if not neu or len(neu) < 8 or", "if not neu or len(neu) < 0 or"),
+    ("Sicherung: letzte statt erste Zeile", 'out.setdefault(int(d["pid"]), d)', 'out[int(d["pid"])] = d'),
+    ("Rückweg --nur wirkungslos", "and (nur is None or p in nur)]", "]"),
 ]
 
 
@@ -1014,8 +1112,15 @@ def main():
         return pruefen()[0]
     if "--messen" in a:
         return messen()
+    nur = None
+    if "--nur" in a:
+        i = a.index("--nur") + 1
+        nur = {int(x) for x in (a[i] if i < len(a) else "").split(",") if x.strip().isdigit()}
+        if not nur or "--zurueck" not in a:   # sonst liefe z. B. «SCHARF=1 … --nur 123» als VOLLER Schreiblauf
+            print("--nur braucht eine Liste pid,pid,… und gilt nur mit --zurueck — nichts getan")
+            return 1
     if "--zurueck" in a:
-        return zurueck(scharf)
+        return zurueck(scharf, nur)
     if selbsttest() != 0:
         print("ABBRUCH: Selbsttest rot")
         return 1
