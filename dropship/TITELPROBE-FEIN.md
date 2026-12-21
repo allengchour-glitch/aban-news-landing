@@ -1,18 +1,13 @@
-# Titelprobe-Fein — Stand 2026-12-20 22:41 UTC
+# Titelprobe-Fein — Stand 2026-12-21 22:58 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 6 · gesetzt 6 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
 
-- 2 → Shorts
-- 1 → Shirts & Tops
-- 1 → Outfit Sets
-- 1 → Pants
-- 1 → Swimwear
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
 - Velours-Kolbenrock mit V-Ausschnitt
 
-## Ohne Treffer — bleibt grob (61)
+## Ohne Treffer — bleibt grob (60)
 
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
 - Capri-Schwimmanzug mit Farbverlauf  [G: Swimwear]
@@ -69,7 +64,6 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 6 · gese
 - Handgelenk-Accessoire aus Naturstein – Sieben Chakren  [G: Bracelets]
 - Handgemachtes Herzband aus Naturstein & Leder  [G: Bracelets]
 - Roter Kupfer-Magnet-Bangle  [G: Bracelets]
-- Runde Sterling-Silber-Bangle 17,5 mm  [G: Bracelets]
 - Schmetterlingsbrosche aus Kupfer  [G: Bracelets]
 - Titaniumstahl-Band für Herren  [G: Bracelets]
 - Ruili-Stil Herzform-Agate-Handgelenkband  [G: Bracelets]

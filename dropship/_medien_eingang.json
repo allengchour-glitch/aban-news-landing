@@ -1,11 +1,12 @@
 {
- "zeit_utc": "2026-12-21T18:26:48Z",
+ "zeit_utc": "2026-12-21T22:58:37Z",
  "dienste": {
   "elevenlabs": {
    "status": "fehlt",
    "http": 401,
    "grund": "invalid_api_key",
    "meldung": "Invalid API key",
+   "stufe": 0,
    "letzter_bekannter": "fehlt",
    "seit_utc": "2026-12-21T18:13:11Z",
    "bereit_gemeldet_utc": null,
@@ -16,6 +17,7 @@
    "http": 401,
    "grund": "unauthorized",
    "meldung": "Unauthorized",
+   "stufe": 0,
    "letzter_bekannter": "fehlt",
    "seit_utc": "2026-12-21T18:13:11Z",
    "bereit_gemeldet_utc": null,
@@ -27,6 +29,7 @@
    "region": "switzerlandnorth",
    "grund": "Schlüssel abgelehnt (401)",
    "meldung": "",
+   "stufe": 0,
    "letzter_bekannter": "abgelehnt",
    "seit_utc": "2026-12-21T18:13:11Z",
    "bereit_gemeldet_utc": null,

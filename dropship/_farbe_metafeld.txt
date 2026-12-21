@@ -699,3 +699,5 @@ gid://shopify/Product/16818466095495	Gold
 gid://shopify/Product/16820577468807	Braun
 gid://shopify/Product/16820914356615	Schwarz
 gid://shopify/Product/16821101101447	Schwarz
+gid://shopify/Product/16821881176455	Flieder
+gid://shopify/Product/16822083387783	Mehrfarbig

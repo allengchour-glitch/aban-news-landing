@@ -1,5 +1,5 @@
 {
- "_": "Korrekturen am Korpus-Urteil vom 21.12.2026 (Messen A, scratchpad korpus_urteil.json) aus der Korpus-Probe der Erotik-Regel. Die Regel traf zwei Produkte, die im Urteil fehlten: beide sind wortgleiche Dubletten (Tag duplikat-auto-draft) von Produkten, die Messen A als ERWACHSENEN-WARE beurteilt hatte; Marke aus der Lieferanten-Kategorie «Erotik», Beschreibung der Showerplay-Dublette: «Kategorie: Intimduschen & Klistiere». Beide sind seit Monaten Entwurf (kein Kanal) — keine Shop-Wirkung. Urteil korrigiert, nicht die Regel.",
+ "_": "Korrekturen am Korpus-Urteil vom 21.12.2026 (Messen A, scratchpad korpus_urteil.json) aus der Korpus-Probe der Erotik-Regel. Die Regel traf zwei Produkte, die im Urteil fehlten: beide sind wortgleiche Dubletten (Tag duplikat-auto-draft) von Produkten, die Messen A als ERWACHSENEN-WARE beurteilt hatte; Marke aus der Lieferanten-Kategorie «Erotik», Beschreibung der Showerplay-Dublette: «Kategorie: Intimduschen & Klistiere». Beide sind seit Monaten Entwurf (kein Kanal) — keine Shop-Wirkung. Urteil korrigiert, nicht die Regel. NACHTRAG Prüfer R1 (21.12. abends): «Aufblasbare Frauenpuppe» (aktiv + Entwurfs-Dublette) fehlte im Urteil, obwohl das Repo sie seit dem 06.12. als Erwachsenenpuppe führt (automation/erwachsenen_puppe.regex, dropship/_google_kanal_gesaeubert.txt Klasse «erotik», Wächter PUPPEN-KINDERKANAL). Bild: Widmann «Sexy Fun – Inflatable Woman», 150 cm, Partygag (Junggesellenabschied), nackt mit aufgedruckten Brustwarzen, keine Funktion als Sexspielzeug. Urteil GRENZFALL wie der Zwilling «Aufblasbare Männerpuppe» — beide ausdrücklich BETREIBER-ENTSCHEID (Hausregel «im Zweifel GRENZFALL statt Entwurf»); die Wache nennt aktive Puppen in ihrer Zeile, bis entschieden ist.",
  "korrekturen": [
   {
    "gid": "gid://shopify/Product/15446137897345",
@@ -16,6 +16,42 @@
    "alt": "fehlte",
    "neu": "ERWACHSENEN-WARE",
    "grund": "Dublette von 15450219938177/15450219970945 (gleicher Titel, Tag duplikat-auto-draft); Tantus = Dildo-Aufsätze; Regel: marke:tantus"
+  },
+  {
+   "gid": "gid://shopify/Product/15469990314369",
+   "titel": "Aufblasbare Frauenpuppe",
+   "status": "ACTIVE",
+   "alt": "fehlte",
+   "neu": "GRENZFALL",
+   "betreiber_entscheid": true,
+   "grund": "Bild 21.12. (Prüfer R1): Widmann «Sexy Fun – Inflatable Woman», Partygag-Puppe, nackt, aufgedruckte Brustwarzen; Typ «Spielzeug & Spiele». Kein Sexspielzeug im Sinn der Hausregel, aber Erwachsenen-Scherzartikel → Betreiber entscheidet (beide gleich)."
+  },
+  {
+   "gid": "gid://shopify/Product/15469916717441",
+   "titel": "Aufblasbare Frauenpuppe",
+   "status": "DRAFT",
+   "alt": "fehlte",
+   "neu": "GRENZFALL",
+   "betreiber_entscheid": true,
+   "grund": "Bild 21.12. (Prüfer R1): Widmann «Sexy Fun – Inflatable Woman», Partygag-Puppe, nackt, aufgedruckte Brustwarzen; Typ «Spielzeug & Spiele». Kein Sexspielzeug im Sinn der Hausregel, aber Erwachsenen-Scherzartikel → Betreiber entscheidet (beide gleich)."
+  },
+  {
+   "gid": "gid://shopify/Product/15469998408065",
+   "titel": "Aufblasbare Männerpuppe",
+   "status": "ACTIVE",
+   "alt": "GRENZFALL",
+   "neu": "GRENZFALL",
+   "betreiber_entscheid": true,
+   "grund": "Zwilling der Frauenpuppe (Widmann «Inflatable Man», Partygag); Urteil unverändert GRENZFALL, hier nur als Betreiber-Entscheid markiert; Typ «Spielzeug & Spiele». Kein Sexspielzeug im Sinn der Hausregel, aber Erwachsenen-Scherzartikel → Betreiber entscheidet (beide gleich)."
+  },
+  {
+   "gid": "gid://shopify/Product/15469916750209",
+   "titel": "Aufblasbare Männerpuppe",
+   "status": "DRAFT",
+   "alt": "GRENZFALL",
+   "neu": "GRENZFALL",
+   "betreiber_entscheid": true,
+   "grund": "Zwilling der Frauenpuppe (Widmann «Inflatable Man», Partygag); Urteil unverändert GRENZFALL, hier nur als Betreiber-Entscheid markiert; Typ «Spielzeug & Spiele». Kein Sexspielzeug im Sinn der Hausregel, aber Erwachsenen-Scherzartikel → Betreiber entscheidet (beide gleich)."
   }
  ]
 }

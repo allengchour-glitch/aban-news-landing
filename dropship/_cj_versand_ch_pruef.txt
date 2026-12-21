@@ -24547,3 +24547,16 @@ business-commute-rucksack-3er-set-063808	1784782678055727104	16	11.50	ok	landese
 futterball-katzenspielzeug-gegen-langeweile-607700	2411220852101607800	16	8.40	ok	landeseite
 led-hufttasche-fur-outdoor-reiten-553728	1784125496352051200	7	13.37	ok	landeseite
 lederrucksack-gross-vintage-braun-074688	1780595984884572160	16	24.39	ok	landeseite
+lederrucksack-mit-nieten-und-diamanten-570560	1780494809740873728	16	20.18	ok	landeseite
+oxford-sporttasche-fur-damen-und-herren-079552	1780475079952965632	16	14.73	ok	landeseite
+polygonum-multiflorum-beissspielzeug-fur-katze-711744	1666382098803986432	0	-	KEINE CH-Option → DRAFT	landeseite
+vintage-crazy-horse-leder-rucksack-404544	1780170808866902016	11	34.01	ok	landeseite
+smart-rolling-ball-katzenspielzeug-603200	1636202620794712064	7	5.51	ok	landeseite
+lederrucksack-crazy-horse-36-55l-766400	1780165700477263872	7	34.64	ok	landeseite
+regenbogen-maus-beissfestes-plusch-katzenspiel-330048	1629770254748495872	16	6.01	ok	landeseite
+pluschtier-radieschen-puppe-fur-haustiere-713728	1613155911692988416	16	13.74	ok	landeseite
+spaceman-schulrucksack-oxford-stoff-545024	1779475800077643776	16	15.97	ok	landeseite
+automatischer-tease-katzen-spielball-510016	1593413442487201792	16	7.43	ok	landeseite
+lederrucksack-grosses-fassungsvermogen-145216	1779448370403225600	16	20.43	ok	landeseite
+smart-touch-tier-spielzeug-mit-usb-ladefunktio-034688	1588823340125532160	0	-	KEINE CH-Option → DRAFT	landeseite
+lederrucksack-crazy-horse-041408	1779447825852538880	16	17.70	ok	landeseite
