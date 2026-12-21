@@ -29,3 +29,15 @@ trig_014AWnT1TSnjdfVuQ9wJdyqw (Auswahl-Lauf täglich) und trig_01V6qnrrKBSNQEzHz
 
 ## trig_01H84jk4DoTWavqGbB4zaLJv — 23.12. 08:10 UTC — CJ-Punkte-Reserve scharf schalten?
 Schattentag 22.12. auswerten (`python3 automation/cj_punkte_reserve.py --tage 8`, dropship/CJ-LAGER-RESERVE-2112.md §6/§7). Wenn Sonden den ganzen Tag liefen, 0 Haken-Fehler, Bestellungen nie «hätte gewartet»: scharf schalten, Selbsttests vorher, Journal, pushen. Sonst beheben, Schatten verlängern. Nachmessung 28.12.
+
+## trig_01Lxa3vYJ8UxwBQEG9KY6i4S — täglich 10:17 UTC — Google-Daten täglich
+Google-Daten-Runde: dropship/google_daten_runde_prompt.txt lesen und vollständig ausführen (Merchant Center, Search Console, Analytics über die Konnektoren; montags die W-Schritte). Unteragenten sonnet, Prüfer opus. Nie --scharf bei Preisen. Journal, committen, pushen; Betreiber nur melden, wenn er etwas tun muss.
+
+### Offen aus der Prüfung 21.12. (für die nächste Verbesserungsrunde)
+- Wandregal wandregal-fur-bad-mit-handtuchstange-und-haken-266048: neues Variantenbild hat weisse Rechtecke in der Ware → sauber neu bauen oder gegen textfreies Galeriebild tauschen.
+- overlay_stau_wache.py: 9 von 20 Mutanten überleben den Selbsttest → Testfälle ergänzen.
+- merchant_sperren_klassen.py soll wartezustand==true überspringen.
+- Tor für seo_kollektion_suchbegriff.py (nur Status frei, höchstens 5 je Woche).
+- AUFSEHER-WAHRHEIT-TEST und PIN-RESERVIERT-TEST sind rot.
+- Weihnachts-Teppich 613600: Titel/Text passen nicht zum Bild.
+- Betreiber: Trichterpixel 403079559 trennen (Doppelzählung), Merchant-Fehlurteile zur Überprüfung anfordern.
