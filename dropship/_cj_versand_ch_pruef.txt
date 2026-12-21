@@ -24102,3 +24102,23 @@ mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed f
 lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+damen-baumwollhemd-mit-knopfleiste-626600	2605281001061627300	16	6.80	ok	landeseite
+ferngesteuertes-baustein-auto-zum-selberbauen-628800	2511160237481629000	7	23.55	ok	landeseite
+automatischer-seifenspender-mit-sensor-619400	2501020805401619700	7	9.34	ok	landeseite
+swat-helikopter-bausteine-set-620000	2511141045481620200	16	24.30	ok	landeseite
+edelstahl-suppentopf-mit-glasdeckel-24-cm-626100	2501020652001626800	16	23.60	ok	landeseite
+kreative-runde-kuchenpresse-aus-holz-626900	2412300644541627900	16	25.67	ok	landeseite
+multifunktionale-elektrische-muhle-615800	2412290331251616000	7	17.99	ok	landeseite
+antihaft-bratpfanne-aus-edelstahl-621000	2412261243371621200	16	23.75	ok	landeseite
+sippy-cup-mit-skala-hitzebestandig-618700	2412260759041618900	16	8.54	ok	landeseite
+3d-hoodie-fur-herren-610400	2512030706501610600	16	10.09	ok	landeseite
+dragon-sword-kelch-drachenform-weinglas-610300	2412260330251610500	16	9.71	ok	landeseite
+vintage-kapuzenpullover-aus-reiner-baumwolle-612400	2512030651521612600	16	15.70	ok	landeseite
+vintage-baumwoll-sweatshirt-fur-herren-618300	2512030350171618500	16	14.41	ok	landeseite
+12-teiliges-silikon-kuchenhelfer-set-624500	2412250834261624600	16	19.22	ok	landeseite
+usb-tischventilator-mit-schuttelkopf-098048	1395553908499288064	7	15.06	ok	landeseite
+langarmshirt-aus-baumwolle-mit-kordelzug-620000	2512030321061620700	16	10.39	ok	landeseite
+doppelwandiger-oler-aus-farbigem-glas-608700	2412250400091608900	16	8.92	ok	landeseite
+4k-game-capture-box-fur-streaming-381696	1395287334769004544	16	7.62	ok	landeseite
