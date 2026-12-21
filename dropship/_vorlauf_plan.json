@@ -1878,6 +1878,24 @@
    "termin_utc": "2026-12-28T13:40:00Z",
    "versuche": 1
   },
+  "pin-20261228T1610": {
+   "basis_utc": "2026-12-28T16:10:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "manner-crazy-horse-leder-crossbody-tasche",
+    "pid:16821102281095"
+   ],
+   "letzter_versuch": "2026-12-21T16:11:17Z",
+   "mc_ids": [
+    478835406
+   ],
+   "reserviert_um": "2026-12-21T16:11:17Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-28T16:10:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -4560,6 +4578,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T15:56:08Z",
+ "stand": "2026-12-21T16:12:23Z",
  "version": 1
 }

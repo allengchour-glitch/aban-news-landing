@@ -1475,3 +1475,5 @@ slug:diy-diamantpuzzle-coaster-mit-halterung
 name:diamondpaintinguntersetzer
 pid:15452706472321
 slug:diy-kaffeemuster-diamant-kunst-untersetzer
+pid:16821102281095
+slug:manner-crazy-horse-leder-crossbody-tasche

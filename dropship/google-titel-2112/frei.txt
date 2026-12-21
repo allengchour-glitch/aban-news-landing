@@ -1,0 +1,8 @@
+# Freigabe für automation/google_titel_2112.py (SCHARF). Datei löschen = Stopp. Ohne gültiges bis= schreibt das Werkzeug nichts.
+# Welle 1 (21.12.2026): höchstens 1'000 Produkte insgesamt (zufällig, ohne Impressionen-Produkte), danach Pause bis zur
+# 24–48-h-Prüfung (dropship/GOOGLE-TITEL-2112.md, Messplan). Danach diese Datei ersetzen durch:
+#   bis=2027-01-31 / deckel=3000 / impressionen=nein   (ab 28.12. impressionen=ja nur, wenn die Grenzwerte gehalten haben)
+bis=2026-12-23
+deckel=1000
+gesamt=1000
+impressionen=nein

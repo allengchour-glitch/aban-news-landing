@@ -764,3 +764,4 @@ gid://shopify/Product/16820009632135	sportliches-damen-set-mit-shorts-und-print-
 gid://shopify/Product/16820098793863	silikonsaugnapf-hundeschussel-348288	Silikonsaugnapf Hundeschüssel
 gid://shopify/Product/16820297990535	tischvase-aus-glas-mit-kugelform-507392	Tischvase aus Glas mit Kugelform
 gid://shopify/Product/16820426998151	damen-portemonnaie-aus-kunstleder-518592	Damen-Portemonnaie aus Kunstleder
+gid://shopify/Product/16820926415239	basketball-grosse-7-fur-das-training-482c1e	Basketball Grösse 7 für das Training

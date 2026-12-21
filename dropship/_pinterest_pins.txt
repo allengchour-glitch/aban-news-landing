@@ -145,3 +145,4 @@
 2026-12-20T22:30:11.939Z	gefutterte-worker-boots-mit-dicker-sohle-624600	Herrenmode Schweiz	metricool:477601569	neu-eingetroffen	bild=roh
 2026-12-20T22:30:54.580Z	herren-stiefeletten-mit-dicker-sohle-039936	Herrenmode Schweiz	metricool:477602365	neu-eingetroffen	bild=roh
 2026-12-21T13:47:03.808Z	tragbarer-mixer-mit-akku-380-ml-619136	Küche & Genuss	metricool:478565341	neu-eingetroffen	bild=roh
+2026-12-21T16:12:14.384Z	manner-crazy-horse-leder-crossbody-tasche-613312	Herrenmode Schweiz	metricool:478835406	neu-eingetroffen	bild=roh
