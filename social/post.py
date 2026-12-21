@@ -3,8 +3,6 @@
 
 Kanäle (alle optional, jeder per Secret aktiviert; nicht gesetzt = übersprungen):
     DISCORD_WEBHOOK_URL   = https://discord.com/api/webhooks/....
-    TELEGRAM_BOT_TOKEN    = 123456:ABC...
-    TELEGRAM_CHAT_ID      = @deinkanal   (oder numerische Chat-ID)
     MASTODON_INSTANCE     = https://mastodon.social   (deine Instanz)
     MASTODON_TOKEN        = Access-Token (Einstellungen → Entwicklung → Anwendung)
     PUBLISH_WEBHOOK_URL   = generischer Webhook (POST JSON) — DER "überall"-Hebel:
@@ -44,6 +42,20 @@ POSTS = HERE / "posts.json"
 
 # --- Kanäle (geben True/False zurück; False = nicht konfiguriert oder Fehler) -----
 
+def _ziel(name):
+    # Auch versehentlich als Webhook eingetragene Telegram-Ziele sperren.
+    url = os.environ.get(name)
+    if not url:
+        return None
+    try:
+        host = (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
+    except ValueError:
+        return None
+    if host in ("telegram.org", "t.me") or host.endswith((".telegram.org", ".t.me")):
+        return None
+    return url
+
+
 def _post_json(url, payload, headers=None, ok=(200, 201, 204)):
     data = json.dumps(payload).encode("utf-8")
     h = {"Content-Type": "application/json"}
@@ -55,29 +67,15 @@ def _post_json(url, payload, headers=None, ok=(200, 201, 204)):
 
 
 def send_discord(text, link=None):
-    url = os.environ.get("DISCORD_WEBHOOK_URL")
+    url = _ziel("DISCORD_WEBHOOK_URL")
     if not url:
         return None
     body = text + (f"\n{link}" if link else "")
     return _post_json(url, {"content": body})
 
 
-def send_telegram(text, link=None):
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not (token and chat):
-        return None
-    body = text + (f"\n{link}" if link else "")
-    api = f"https://api.telegram.org/bot{token}/sendMessage"
-    data = urllib.parse.urlencode({
-        "chat_id": chat, "text": body, "disable_web_page_preview": "false",
-    }).encode("utf-8")
-    with urllib.request.urlopen(urllib.request.Request(api, data=data), timeout=20) as r:
-        return r.status == 200
-
-
 def send_mastodon(text, link=None):
-    inst = (os.environ.get("MASTODON_INSTANCE") or "").rstrip("/")
+    inst = (_ziel("MASTODON_INSTANCE") or "").rstrip("/")
     token = os.environ.get("MASTODON_TOKEN")
     if not (inst and token):
         return None
@@ -92,7 +90,7 @@ def send_mastodon(text, link=None):
 
 def send_webhook(text, link=None, post=None):
     """Generischer Fan-out: schickt das Post-JSON an einen Webhook (Make/n8n/Zapier)."""
-    url = os.environ.get("PUBLISH_WEBHOOK_URL")
+    url = _ziel("PUBLISH_WEBHOOK_URL")
     if not url:
         return None
     payload = {"id": (post or {}).get("id"), "text": text, "url": link,
@@ -102,7 +100,6 @@ def send_webhook(text, link=None, post=None):
 
 CHANNELS = {
     "discord": send_discord,
-    "telegram": send_telegram,
     "mastodon": send_mastodon,
     "webhook": send_webhook,
 }
@@ -110,10 +107,9 @@ CHANNELS = {
 
 def _is_set(name):
     return {
-        "discord": bool(os.environ.get("DISCORD_WEBHOOK_URL")),
-        "telegram": bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")),
-        "mastodon": bool(os.environ.get("MASTODON_INSTANCE") and os.environ.get("MASTODON_TOKEN")),
-        "webhook": bool(os.environ.get("PUBLISH_WEBHOOK_URL")),
+        "discord": bool(_ziel("DISCORD_WEBHOOK_URL")),
+        "mastodon": bool(_ziel("MASTODON_INSTANCE") and os.environ.get("MASTODON_TOKEN")),
+        "webhook": bool(_ziel("PUBLISH_WEBHOOK_URL")),
     }[name]
 
 
@@ -161,7 +157,7 @@ def main() -> int:
     if not active and not args.dry_run:
         sys.stderr.write(
             "Kein Kanal konfiguriert. Setze mindestens einen: DISCORD_WEBHOOK_URL, "
-            "TELEGRAM_BOT_TOKEN+TELEGRAM_CHAT_ID, MASTODON_INSTANCE+MASTODON_TOKEN "
+            "MASTODON_INSTANCE+MASTODON_TOKEN "
             "oder PUBLISH_WEBHOOK_URL.\n")
         return 2
     if not args.dry_run:

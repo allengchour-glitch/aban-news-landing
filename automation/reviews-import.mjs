@@ -13,7 +13,6 @@
  *   JUDGEME_SHOP_DOMAIN     z.B. au3j0y-hq.myshopify.com  (default unten)
  *   SEED_FILE               default dropship/reviews_seed.json
  *   DRY_RUN=1               nur zeigen, nichts senden
- *   TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID   (optional: Report)
  *
  * Seed-Schema (dropship/reviews_seed.json) — NUR echte Reviews eintragen:
  *   [{ "product_external_id": 15412915339649,        // Shopify-Produkt-ID (numerisch)
@@ -32,8 +31,6 @@ const TOKEN = process.env.JUDGEME_PRIVATE_TOKEN || '';
 const SHOP_DOMAIN = process.env.JUDGEME_SHOP_DOMAIN || 'au3j0y-hq.myshopify.com';
 const SEED_FILE = process.env.SEED_FILE || 'dropship/reviews_seed.json';
 const DRY = process.env.DRY_RUN === '1';
-const TG_T = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_C = process.env.TELEGRAM_CHAT_ID || '';
 const API = 'https://judge.me/api/v1/reviews';
 
 function loadSeed() {
@@ -91,13 +88,5 @@ async function postReview(pid, r) {
   const msg = `⭐ Judge.me-Import: ${sent} echte Reviews ${DRY ? '(DRY)' : 'gesendet'} auf ${products} Produkt(e)`
     + (failed ? ` · ${failed} Fehler` : '');
   console.log(msg);
-  if (TG_T && TG_C && !DRY && (sent || failed)) {
-    try {
-      await fetch(`https://api.telegram.org/bot${TG_T}/sendMessage`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TG_C, text: msg, disable_web_page_preview: true }),
-      });
-    } catch (e) { /* still */ }
-  }
   process.exit(0);
 })();

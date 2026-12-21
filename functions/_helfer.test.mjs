@@ -107,30 +107,29 @@ r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'constructor'
 r = await call(demo.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'fr', text: 'Guten Tag, danke für die Anfrage.' }, { ip: '9.9.9.9' }); ok(r.s === 400, 'Demo: Überarbeiten nur für Kunden');
 ok(H.PLAENE.starter.aufgaben.includes('ueberarbeiten') && H.PLAENE.pro.aufgaben.includes('ueberarbeiten'), 'Überarbeiten in beiden Paketen');
 r = await call(profil.onRequestGet, null, { key: k2, method: 'GET' }); ok(r.j.plan === 'pro' && r.j.limit === 600, 'Plan nachgeführt');
-// Wunsch-Kanal: nur für Kunden, Text nur per Telegram (ohne Kundenangaben), nicht gespeichert, höchstens 3 am Tag
-telegramCalls.length = 0;
+ok(telegramCalls.length === 0, 'Kauf und Planwechsel ohne Telegram');
+// Der einzige Zustellweg für Kundenwünsche ist aus. Weiterhin Eingaben und Anfragelimit prüfen.
 r = await call(wunsch.onRequestPost, { text: 'Bitte mehr Vorlagen für Treuhänder' }, {}); ok(r.s === 401, 'Wunsch: ohne Zugang abgelehnt');
 r = await call(wunsch.onRequestPost, { text: 'kurz' }, { key: k2 }); ok(r.s === 400, 'Wunsch: zu kurz');
 r = await call(wunsch.onRequestPost, { text: 'x'.repeat(801) }, { key: k2 }); ok(r.s === 400, 'Wunsch: zu lang');
-r = await call(wunsch.onRequestPost, { text: '  Bitte mehr Vorlagen   für Treuhänder  ' }, { key: k2 }); ok(r.s === 200 && r.j.ok, 'Wunsch: angenommen');
-ok(telegramCalls.length === 1 && telegramCalls[0].includes('Bitte mehr Vorlagen für Treuhänder') && telegramCalls[0].includes('Paket pro') && !telegramCalls[0].includes('cus_1') && !telegramCalls[0].includes('@'), 'Wunsch: Telegram mit Paket, ohne Kundenangaben');
+r = await call(wunsch.onRequestPost, { text: '  Bitte mehr Vorlagen   für Treuhänder  ' }, { key: k2 }); ok(r.s === 503 && !r.j.ok && r.j.fehler, 'Wunsch: keine falsche Zustellbestätigung');
+ok(telegramCalls.length === 0, 'Wunsch: kein Versand');
 ok([...env.HELFER_KV.m.entries()].every(([k, v]) => !String(v).includes('Treuhänder')), 'Wunsch: Text nicht gespeichert');
-ok(env.HELFER_KV.m.get('wuensche:' + H.monat()) === '1', 'Wunsch: Monatszähler');
 await call(wunsch.onRequestPost, { text: 'Zweiter Wunsch für die App' }, { key: k2 }); await call(wunsch.onRequestPost, { text: 'Dritter Wunsch für die App' }, { key: k2 });
-r = await call(wunsch.onRequestPost, { text: 'Vierter Wunsch für die App' }, { key: k2 }); ok(r.s === 429 && telegramCalls.length === 3, 'Wunsch: höchstens 3 am Tag'); ok(env.HELFER_KV.m.get('wuensche:' + H.monat()) === '3', 'Wunsch: Monatszähler zählt weiter (3)');
+r = await call(wunsch.onRequestPost, { text: 'Vierter Wunsch für die App' }, { key: k2 }); ok(r.s === 429 && telegramCalls.length === 0, 'Wunsch: drei Versuche am Tag');
+ok(!env.HELFER_KV.m.has('wuensche:' + H.monat()), 'Wunsch: keine unzugestellten Texte gezählt');
 // Kündigung sperrt
 stripe['/subscriptions/sub_1'] = [200, abo('canceled', 'ki_helfer_pro_monat')];
 const a3 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a3.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a3));
 r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 402 && r.j.abo, 'gekündigt sperrt');
-ok(telegramCalls.some(x => x.includes('auf canceled') && !x.includes('@')), 'Besitzer erfährt die Kündigung (ohne Namen)');
-// Zahlung offen: Zugang bleibt, Besitzer wird einmal informiert
-telegramCalls.length = 0;
+ok(telegramCalls.length === 0, 'Kündigung ohne Telegram');
+// Zahlung offen: Zugang bleibt.
 stripe['/subscriptions/sub_1'] = [200, abo('past_due', 'ki_helfer_pro_monat')];
 const a5 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a5.status = 'active'; a5.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a5));
 r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 200, 'Zahlung offen: Zugang bleibt');
-ok(telegramCalls.length === 1 && telegramCalls[0].includes('auf past_due'), 'Zahlung offen: genau eine Meldung');
+ok(telegramCalls.length === 0, 'Zahlung offen: kein Telegram');
 const a6 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a6.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a6));
-r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 200 && telegramCalls.length === 1, 'Zahlung offen: keine zweite Meldung ohne Wechsel');
+r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 200 && telegramCalls.length === 0, 'Zahlung offen: auch bei erneuter Prüfung kein Telegram');
 // Stripe nicht erreichbar: letzter Stand gilt bis 24 h
 const a4 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a4.status = 'active'; a4.aboStand = Date.now() - 2 * 3600e3; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a4));
 stripe['/subscriptions/sub_1'] = [500, {}];
@@ -254,7 +253,7 @@ await call(verlauf.onRequestPost, { leeren: true }, { key: k3 });
 
 // --- Löschen
 telegramCalls.length = 0;
-r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht'); ok(r.j.aboAktiv === true && telegramCalls.some(x => x.includes('Abo läuft aber weiter')), 'Löschen bei laufendem Abo: Kunde und Besitzer wissen es');
+r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht'); ok(r.j.aboAktiv === true && telegramCalls.length === 0, 'Löschen bei laufendem Abo: Hinweis für Kunden ohne Telegram');
 ok(!env.HELFER_KV.m.has('acc:cus_1') && ![...env.HELFER_KV.m.keys()].some(x => x.startsWith('tok:')), 'Konto und Schlüssel weg');
 ok(![...env.HELFER_KV.m.keys()].some(x => x.startsWith('verl:')), 'Löschen entfernt auch den Server-Verlauf');
 r = await call(profil.onRequestGet, null, { key: k3, method: 'GET' }); ok(r.s === 401, 'nach Löschen kein Zugang');

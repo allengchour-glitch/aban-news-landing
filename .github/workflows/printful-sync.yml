@@ -11,7 +11,7 @@ name: Printful-Sync (POD-Bestellungen → Druckauftrag)
 # 13.06.): Crons nur einzeln und höchstens 1× am Tag. Eine zweite Tageszeit (z. B. 06:41 UTC) ist ein Entscheid des Besitzers; dann hier eine Zeile ergänzen. Zeile auskommentieren = nur Handstart.
 # Ohne Freigabedatei liest der Lauf nur (Trockenlauf, öffentliches Protokoll ohne Befundtexte).
 #
-# Zugang: Repo-Secrets PRINTFUL_API_KEY, [PRINTFUL_STORE_ID], SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET (oder SHOPIFY_ADMIN_TOKEN), [TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID].
+# Zugang: Repo-Secrets PRINTFUL_API_KEY, [PRINTFUL_STORE_ID], SHOPIFY_SHOP, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET (oder SHOPIFY_ADMIN_TOKEN).
 # KI-Kontrolle der Druckdatei: GEMINI_API_KEY. OHNE funktionierenden Schlüssel (oder bei Guthaben leer, HTTP 402) bleibt jeder Auftrag ein ENTWURF mit Meldung; wer die KI bewusst nicht will,
 # setzt das Secret PRINTFUL_KI_KONTROLLE auf «aus» (die mechanischen Prüfungen bleiben). PRINTFUL_AUTO_CONFIRM=0 schaltet das automatische Bestätigen ganz ab.
 # Einstellungen (Secrets ODER Variablen unter Settings → Secrets and variables → Actions → Variables; leer = Vorgabe): PRINTFUL_MIN_NETTO_CHF (Vorgabe 4: Mindestgewinn je Auftrag in CHF, 0 = nur Verluste halten),
@@ -91,7 +91,5 @@ jobs:
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
           SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ steps.modus.outputs.dry == '1' && '1' || '' }}
         run: node automation/printful_sync.mjs

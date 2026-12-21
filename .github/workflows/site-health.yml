@@ -2,7 +2,7 @@ name: Site Health (alle 4h Live-Check + Auto-Fix)
 
 # Kontrolliert luxestyle.ch alle 4h: 404-Kollektionen, Startseiten-Platzhalter, Admin-Link-Leak.
 # Auto-Fix: 404-Homepage-Kollektion wird automatisch im Onlineshop veröffentlicht.
-# Meldung per Telegram nur bei Problemen/Fixes. Secrets siehe unten; ohne Shopify-Creds = nur URL-Check.
+# Secrets siehe unten; ohne Shopify-Creds = nur URL-Check.
 
 on:
   # schedule:  # PAUSIERT 2026-06-13 (Cron-Nulldiaet — GitHub Fair-Use)
@@ -31,6 +31,4 @@ jobs:
           SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node automation/site-health.mjs

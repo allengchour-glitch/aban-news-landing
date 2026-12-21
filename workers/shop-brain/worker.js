@@ -3,7 +3,7 @@
  * ------------------------
  * Vollautonome Produkt-Veredelung per Cloudflare-Cron (gratis, ohne GitHub Actions).
  * Holt die neuesten cj-real-Produkte, setzt fehlende SEO + Kategorie automatisch,
- * loggt Status nach KV und optional per Telegram.
+ * loggt den Status in KV.
  *
  * Auth: Shopify Client-Credentials-Grant (SHOPIFY_CLIENT_ID/SECRET, ~24h Token).
  * Manueller Test: GET https://<worker>/?key=<TRIGGER_KEY>  (wenn MANUAL_ENABLED=1).
@@ -194,12 +194,6 @@ async function run(env, manual) {
     await env.BRAIN_KV.put("last_run", status);
     await env.BRAIN_KV.put("last_no_image", JSON.stringify(noImage));
     await env.BRAIN_KV.put("last_alerts", JSON.stringify({ dupes: uDupes, priceZero: uZero }));
-    if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID && (prodFixes.length || cDone || csDone || noImage.length || uDupes.length || uZero.length)) {
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: status }),
-      }).catch(() => {});
-    }
     return { ok: true, checked: nodes.length, fixed: prodFixes.length, pDone, covers: cDone, collSeo: csDone, noImage: noImage.length, dupes: uDupes.length, priceZero: uZero.length, log };
   } catch (e) {
     return { ok: false, error: e.message, log };

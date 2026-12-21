@@ -1,7 +1,7 @@
 /**
  * Test des Kaufweg-Wächters (automation/lib/kaufweg.mjs und automation/kaufweg_waechter.mjs): kein Zugang, kein Shop, kein Warten.
  * Ein nachgebauter Shop läuft zweifach: als `fetch`-Attrappe (schnell, jeder Fehlerfall) und als echter lokaler HTTP-Server
- * (echtes `fetch` von Node: Cookies, Weiterleitung ohne Folgen, das ganze Startskript samt Telegram-Meldung).
+ * (echtes `fetch` von Node: Cookies, Weiterleitung ohne Folgen, das ganze Startskript ohne Telegram-Meldung).
  * Lauf: node automation/lib/kaufweg_test.mjs
  */
 import http from 'node:http';
@@ -470,7 +470,7 @@ function startskript(env) {
   const ok = await startskript(e);
   pruef('Startskript: gesunder Shop → Exit 0, keine Telegram-Meldung', ok.code === 0 && shop.st.tg.length === 0 && /Kaufweg in Ordnung/.test(ok.aus), ok.aus.slice(0, 300));
   const immer = await startskript({ ...e, ALWAYS_NOTIFY: '1' });
-  pruef('Startskript: ALWAYS_NOTIFY meldet auch «in Ordnung»', immer.code === 0 && shop.st.tg.length === 1 && shop.st.tg[0].chat_id === '42' && /in Ordnung/.test(shop.st.tg[0].text), JSON.stringify(shop.st.tg));
+  pruef('Startskript: ALWAYS_NOTIFY löst keinen Versand aus', immer.code === 0 && shop.st.tg.length === 0 && /in Ordnung/.test(immer.aus), JSON.stringify(shop.st.tg));
   s.close();
 }
 {
@@ -479,12 +479,12 @@ function startskript(env) {
   const url = `http://127.0.0.1:${s.address().port}`;
   const e = { BASEURL: url, TELEGRAM_BOT_TOKEN: 'TESTTOKEN', TELEGRAM_CHAT_ID: '42', TELEGRAM_BASIS: url };
   const k = await startskript(e);
-  pruef('Startskript: Fehler → Exit 1 und genau eine Telegram-Meldung', k.code === 1 && shop.st.tg.length === 1 && /Kasse/.test(shop.st.tg[0].text), `${k.code} ${JSON.stringify(shop.st.tg)}`);
-  pruef('Startskript: Telegram-Adresse enthält den Token, die Meldung nicht', shop.st.aufrufe.some((a) => a === 'POST /botTESTTOKEN/sendMessage') && !JSON.stringify(shop.st.tg).includes('TESTTOKEN'));
+  pruef('Startskript: Fehler → Exit 1 und nur Protokoll', k.code === 1 && shop.st.tg.length === 0 && /Kasse/.test(k.aus), `${k.code} ${JSON.stringify(shop.st.tg)}`);
+  pruef('Startskript: Kein Telegram-Zugriff, kein Token im Protokoll', !shop.st.aufrufe.some((a) => a.includes('/bot')) && !k.aus.includes('TESTTOKEN'));
   const dry = await startskript({ ...e, DRY: '1' });
-  pruef('Startskript: DRY meldet nichts, Exit bleibt 1', dry.code === 1 && shop.st.tg.length === 1, `${dry.code} ${shop.st.tg.length}`);
+  pruef('Startskript: DRY meldet nichts, Exit bleibt 1', dry.code === 1 && shop.st.tg.length === 0, `${dry.code} ${shop.st.tg.length}`);
   const ohne = await startskript({ BASEURL: url });
-  pruef('Startskript: ohne Zugangsdaten keine Meldung, Exit 1', ohne.code === 1 && /Keine Telegram-Meldung/.test(ohne.aus) && shop.st.tg.length === 1);
+  pruef('Startskript: ohne Zugangsdaten keine Meldung, Exit 1', ohne.code === 1 && shop.st.tg.length === 0);
   s.close();
 }
 {

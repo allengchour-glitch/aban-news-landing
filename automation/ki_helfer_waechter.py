@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Wächter für den KI-Helfer: prüft live, nur lesend, ob alles funktioniert. Telegram nur bei Fehlern.
+"""Wächter für den KI-Helfer: prüft live, nur lesend, ob alles funktioniert. Fehler im Protokoll.
 
 Prüfungen: Angebotsseite (200, Bezahlknöpfe), CSS/JS-Version im HTML = ausgelieferte Datei,
 Bezahllinks (stripe.json, buy.stripe.com antwortet), Demo-Funktion (ungültige Anfrage = 400),
 Profil ohne Schlüssel = 401. Mit ECHT=1 zusätzlich eine echte Demo-Anfrage (kostet einen KI-Aufruf).
 Bestätigung nur mit HTTP200, ok=true und nichtleerem Antworttext; 429 bleibt unbestätigt.
 Zustand (Fehlerzähler) in ZUSTAND (Datei); gemeldet wird beim 1. Fehler, dann alle 8 Läufe, und bei Erholung.
-Env: BASIS (Vorgabe https://abannews.com), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TROCKEN=1, ZUSTAND.
+Env: BASIS (Vorgabe https://abannews.com), ZUSTAND.
 """
 import hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
@@ -77,12 +77,7 @@ def pruefen(holen=holen, echt=False):
 
 
 def melden(text):
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if os.environ.get("TROCKEN") == "1" or not (tok and chat):
-        print("(nicht gesendet)", text)
-        return
-    body = json.dumps({"chat_id": chat, "text": text}).encode()
-    urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=body, headers={"content-type": "application/json"}), timeout=20).read()
+    print(text)
 
 
 def entscheiden(fehler, vorher):

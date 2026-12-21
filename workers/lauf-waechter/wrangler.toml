@@ -1,6 +1,5 @@
-# Lauf-Wächter: meldet per Telegram, wenn der tägliche Sammellauf ausbleibt. Gratis (Cloudflare-Cron).
+# Lauf-Wächter: prüft, ob der tägliche Sammellauf ausbleibt. Gratis (Cloudflare-Cron).
 # Deploy:  cd workers/lauf-waechter && npx wrangler deploy
-# Secrets: npx wrangler secret put TELEGRAM_BOT_TOKEN ; npx wrangler secret put TELEGRAM_CHAT_ID
 name = "aban-lauf-waechter"
 main = "worker.js"
 compatibility_date = "2026-01-01"

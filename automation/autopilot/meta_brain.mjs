@@ -8,7 +8,7 @@
  * Es BENOTET sich selbst (Composite 0–100), vergleicht mit dem letzten Lauf (↑/↓ = Selbst-Verbesserung
  * sichtbar), leitet die 3 wichtigsten Maßnahmen ab und führt einen Evolutions-Log.
  *
- * Reines Node, kein API. No-op-safe. Output: automation/autopilot/META-BRAIN.md (+ optional Telegram).
+ * Reines Node, kein API. No-op-safe. Output: automation/autopilot/META-BRAIN.md.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,9 +85,3 @@ ${log}
 fs.writeFileSync(OUT, md);
 console.log(`✅ META-BRAIN.md: Note ${meta}/100 (${trend}) · Wissen ${knowledgeScore} · Seite ${siteS} · Ergebnis ${resultScore}.`);
 todo.forEach(t => console.log('   • ' + t.replace(/\*\*/g, '')));
-
-const TT = process.env.TELEGRAM_BOT_TOKEN, CH = process.env.TELEGRAM_CHAT_ID;
-if (TT && CH) {
-  const msg = `🧠 Meta-Brain ${today}: Note ${meta}/100 (${trend})\nWissen ${knowledgeScore} · Seite ${siteS} · Ergebnis ${resultScore} (${orders30} Käufe/30T)\nTop: ${todo[0] ? todo[0].replace(/\*\*/g, '').slice(0, 160) : '—'}`;
-  try { await fetch(`https://api.telegram.org/bot${TT}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: CH, text: msg, disable_web_page_preview: true }) }); console.log('✅ Telegram gesendet.'); } catch {}
-}

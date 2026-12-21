@@ -3,8 +3,7 @@
  * ------------------------------------------------------------------------------
  * Läuft serverless per Cron (gratis, OHNE GitHub Actions / GitLab). Prüft die
  * wichtigsten Seiten LIVE: HTTP 200, <title>, canonical, og:title, meta-description.
- * Berechnet einen Health-Score, speichert den Verlauf in KV und alarmiert optional
- * per Telegram, sobald etwas kaputt ist.
+ * Berechnet einen Health-Score und speichert den Verlauf in KV.
  *
  * WICHTIG — was dieser Worker NICHT tut: Er fixt nichts und deployt nichts. Das braucht
  * den Quellcode + Review (Branch + PR + Deploy) und macht der GitLab-Brain-Job oder eine
@@ -92,14 +91,6 @@ async function run(env) {
   snap.revenueOk = REV.length - revBroken.length;
   snap.revenueTotal = REV.length;
   snap.revenueBroken = revBroken;
-  if (revBroken.length && env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-    try {
-      await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: ("💰 aban Geld-Wächter: " + revBroken.length + " Einnahme-Quelle(n) gestört:\n" + revBroken.map(function (x) { return "• " + x; }).join("\n")).slice(0, 3900) }),
-      });
-    } catch (_) {}
-  }
 
   if (env.BRAIN_KV) {
     await env.BRAIN_KV.put("last", JSON.stringify(snap));
@@ -110,32 +101,6 @@ async function run(env) {
     await env.BRAIN_KV.put("history", JSON.stringify(hist));
   }
 
-  // Wöchentlicher Digest (Montag 06:00 UTC) — Lebenszeichen, auch wenn alles grün ist.
-  try {
-    const now = new Date();
-    if (now.getUTCDay() === 1 && now.getUTCHours() === 6 && env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-      const txt = "📊 aban Wochen-Report\nScore: " + score + " (" + ok + "/" + total + " Seiten ok)\n" +
-        "💰 Einnahmen: " + snap.revenueOk + "/" + snap.revenueTotal + " Quellen ok" + (revBroken.length ? " (" + revBroken.join("; ") + ")" : "") + "\n" +
-        (broken.length ? broken.map((b) => "• " + b.path + ": " + b.issues.join(", ")).join("\n") : "Seiten alle grün. ✅");
-      await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: txt.slice(0, 3900) }),
-      });
-    }
-  } catch (_) {}
-
-  if (broken.length && env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-    const msg = "⚠️ aban Site-Brain: " + broken.length + "/" + total +
-      " Seiten mit Problemen (Score " + score + ").\n" +
-      broken.map((b) => "• " + b.path + ": " + b.issues.join(", ")).join("\n");
-    try {
-      await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: msg.slice(0, 3900) }),
-      });
-    } catch (_) {}
-  }
   return snap;
 }
 

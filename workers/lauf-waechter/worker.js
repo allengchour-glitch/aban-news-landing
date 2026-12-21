@@ -1,10 +1,8 @@
 /**
- * Lauf-Wächter (nur lesen): meldet per Telegram, wenn der tägliche Sammellauf `tages-update.yml` ausbleibt oder rot ist.
+ * Lauf-Wächter (nur lesen): prüft den täglichen Sammellauf `tages-update.yml` ohne Telegram-Versand.
  * Grund: GitHubs eigener Zeitplan ist «best effort», Läufe verspäten sich oder fallen still aus; ein Wächter INNERHALB
  * des Laufs kann sein eigenes Ausbleiben nie melden. Dieser Worker läuft auf Cloudflare (Cron gratis) und fragt die
  * öffentliche GitHub-API (Repo ist öffentlich, keine Anmeldung nötig, 60 Abfragen je Stunde reichen für 1 am Tag).
- *
- * Secrets (wrangler secret put): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Variablen siehe wrangler.toml.
  */
 export const MAX_ALTER_H = 30;
 
@@ -36,23 +34,9 @@ export async function pruefen(env, { fetchFn = fetch, jetzt = Date.now() } = {})
   return bewerten(runs, jetzt, Number(env.MAX_ALTER_H) || MAX_ALTER_H);
 }
 
-export async function melden(env, text, fetchFn = fetch) {
-  const t = (env.TELEGRAM_BOT_TOKEN || "").trim(), c = (env.TELEGRAM_CHAT_ID || "").trim();
-  if (!t || !c) return false;
-  try {
-    const r = await fetchFn(`https://api.telegram.org/bot${t}/sendMessage`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: c, text, disable_web_page_preview: true }),
-    });
-    return r.ok;
-  } catch { return false; }
-}
-
 async function lauf(env) {
   const e = await pruefen(env);
-  if (e.ok) return e;
-  const gesendet = await melden(env, `Lauf-Wächter: ${env.WORKFLOW || "tages-update.yml"} — ${e.grund}.${e.url ? " " + e.url : ""}`);
-  return { ...e, gemeldet: gesendet };
+  return e.ok ? e : { ...e, gemeldet: false };
 }
 
 export default {

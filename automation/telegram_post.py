@@ -1,137 +1,79 @@
 #!/usr/bin/env python3
-"""aban news — Telegram-Autopost (no-op-sicher, reine Standardbibliothek).
-
-Postet den nächsten fälligen Eintrag aus social/telegram_queue.json in einen
-Telegram-Kanal — nur wenn die Secrets gesetzt sind. Ohne Token: Exit 0, no-op.
-
-Telegram ist der einfachste autonom+gratis Kanal:
-  - Bot in 2 Min via @BotFather → TELEGRAM_BOT_TOKEN
-  - Bot als Admin in den Kanal → TELEGRAM_CHANNEL (z. B. "@abannews")
-  Kein OAuth, keine Company Page, kein Token-Ablauf. Setup: docs/TELEGRAM-SETUP.md
-
-Aufrufe:
-  python3 automation/telegram_post.py --dry-run
-  python3 automation/telegram_post.py
-"""
+"""Warteschlange der Telegram-Posts anzeigen und für die Freigabe prüfen."""
 from __future__ import annotations
 
 import argparse
-import datetime as dt
+from collections import Counter
+from datetime import date, datetime
+from hashlib import sha256
 import json
-import os
-import sys
-import uuid
-import urllib.error
-import urllib.parse
-import urllib.request
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # Geschwister-Module
-from visuals import build_visual  # gemeinsame KI-Bild/Karten-Logik
-
-QUEUE = Path(__file__).resolve().parent.parent / "social" / "telegram_queue.json"
+from zoneinfo import ZoneInfo
 
 
-def load_queue():
-    if not QUEUE.exists():
-        print(f"Keine Queue: {QUEUE}")
+QUEUE = Path(__file__).resolve().parent.parent / 'social' / 'telegram_queue.json'
+ZURICH = ZoneInfo('Europe/Zurich')
+MAX_TEXT_UNITS = 4000
+
+
+def load_queue(path=QUEUE):
+    try:
+        with path.open(encoding='utf-8') as source:
+            items = json.load(source)
+    except FileNotFoundError:
         return []
-    return json.loads(QUEUE.read_text(encoding="utf-8"))
+    if not isinstance(items, list) or any(not isinstance(item, dict) for item in items):
+        raise ValueError('Telegram-Warteschlange unbestätigt.')
+    return items
 
 
-def next_due(items):
-    today = dt.date.today().isoformat()
-    for it in items:
-        if it.get("status") == "posted":
+def next_due(items, *, excluded=(), selected_id=None, today=None):
+    """Vorschau und Freigabe verlangen denselben eindeutigen, fälligen Entwurf."""
+    today = today or datetime.now(ZURICH).date()
+    counts = Counter(item.get('id') for item in items if type(item.get('id')) is str)
+    for item in items:
+        item_id = item.get('id')
+        if (type(item_id) is not str or not 0 < len(item_id) <= 200
+                or counts[item_id] != 1 or item_id in excluded or item.get('status') != 'ready'
+                or (selected_id is not None and item_id != selected_id)):
             continue
-        if it.get("date") and it["date"] > today:
+        due = item.get('date')
+        if due is not None:
+            try:
+                day = date.fromisoformat(due)
+            except (ValueError, TypeError):
+                continue
+            if due != day.isoformat() or day > today:
+                continue
+        message = item.get('text')
+        if type(message) is not str or not message.strip():
             continue
-        return it
+        try:
+            if len(message.encode('utf-16-le')) // 2 > MAX_TEXT_UNITS:
+                continue
+        except UnicodeError:
+            continue
+        return item
     return None
 
 
-def send(token, chat, text):
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    data = urllib.parse.urlencode({
-        "chat_id": chat,
-        "text": text,
-        "disable_web_page_preview": "false",
-    }).encode("utf-8")
-    with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+def fingerprint(item, owner, channel):
+    raw = json.dumps([item['id'], item.get('date'), item['text'], owner, channel],
+                     ensure_ascii=False).encode('utf-8')
+    return sha256(raw).hexdigest()
 
 
-def send_photo(token, chat, image_path, caption):
-    """sendPhoto via multipart/form-data (reine stdlib). Caption max 1024 Zeichen."""
-    boundary = "----aban" + uuid.uuid4().hex
-    with open(image_path, "rb") as f:
-        img = f.read()
-
-    def field(name, val):
-        return (f"--{boundary}\r\nContent-Disposition: form-data; "
-                f'name="{name}"\r\n\r\n{val}\r\n').encode("utf-8")
-
-    body = field("chat_id", chat) + field("caption", caption[:1024])
-    body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; "
-             f"filename=\"card.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n").encode("utf-8")
-    body += img + b"\r\n" + f"--{boundary}--\r\n".encode("utf-8")
-    req = urllib.request.Request(
-        f"https://api.telegram.org/bot{token}/sendPhoto", data=body,
-        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.loads(r.read().decode("utf-8"))
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--dry-run", action="store_true")
-    args = ap.parse_args()
-
-    items = load_queue()
-    item = next_due(items)
-    if not item:
-        print("Nichts Fälliges in der Queue — nichts zu tun.")
-        return 0
-
-    print(f"Nächster Eintrag [{item.get('id','?')}]: " + item["text"][:80].replace("\n", " ") + "…")
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dry-run', action='store_true', help='Nur prüfen, ob ein Entwurf fällig ist.')
+    args = parser.parse_args(argv)
     if args.dry_run:
-        print("--dry-run: nicht gepostet.")
-        return 0
-
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat = os.environ.get("TELEGRAM_CHANNEL", "").strip()
-    if not token or not chat:
-        print("TELEGRAM_BOT_TOKEN / TELEGRAM_CHANNEL nicht gesetzt → no-op (Exit 0).")
-        return 0
-
-    text = item["text"]
-    img = build_visual(text, aspect="1:1", channel="telegram")  # KI-Bild → Karte → None
-    try:
-        if img and len(text) <= 1024:
-            res = send_photo(token, chat, img, text)
-        elif img:
-            # Bild mit kurzer Caption, danach voller Text (Caption-Limit 1024)
-            send_photo(token, chat, img, text.splitlines()[0][:1024])
-            res = send(token, chat, text)
-        else:
-            res = send(token, chat, text)
-    except urllib.error.HTTPError as e:
-        print(f"::warning::Telegram HTTP {e.code}: {e.read().decode('utf-8','ignore')[:300]}")
-        return 0
-    except Exception as e:  # noqa: BLE001
-        print(f"::warning::Telegram-Post fehlgeschlagen: {e}")
-        return 0
-
-    if res.get("ok"):
-        item["status"] = "posted"
-        item["posted_at"] = dt.datetime.utcnow().isoformat(timespec="seconds") + "Z"
-        item["telegram_message_id"] = res.get("result", {}).get("message_id")
-        QUEUE.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("✓ Gepostet. Queue aktualisiert.")
+        item = next_due(load_queue())
+        print('Ein Entwurf ist zur Prüfung bereit.' if item else 'Kein fälliger Entwurf.')
     else:
-        print(f"::warning::Telegram-Antwort nicht ok: {res}")
+        print('Telegram veröffentlicht nach Freigabe im privaten Bot-Menü.')
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == '__main__':
+    raise SystemExit(main())

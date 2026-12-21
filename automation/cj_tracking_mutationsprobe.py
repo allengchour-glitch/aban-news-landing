@@ -78,7 +78,7 @@ M = [
     ('R28 hängender Seitencursor wird nicht erkannt', RUN, "if (!next || next === after || neu === 0) break;", "if (!next) break;"),
     ('R29 fehlende CJ-Zugangsdaten werden nicht geprüft', RUN, "if (!CJ_EMAIL || !CJ_KEY || (!ADMIN_TOKEN && !(CID && CSEC))) {", "if ((!ADMIN_TOKEN && !(CID && CSEC))) {"),
     ('R30 vollständig gemeldete Bestellungen werden erneut gelesen', RUN, "if (!offen && !ohneNummer) { zaehler.uebersprungen++; return false; }", ""),
-    ('R31 Telegram-Alarm erst nach dem Tag (kein Tag bei Ausfall)', RUN, "const hinzu = await tagsHinzu(tok, o, ['cj-problem', artTag]);", "const hinzu = { ok: true };"),
+    ('R31 Befund-Tag fehlt', RUN, "const hinzu = await tagsHinzu(tok, o, ['cj-problem', artTag]);", "const hinzu = { ok: true };"),
     ('R32 alte Problem-Tags bleiben stehen', RUN, "if (alt.length) await tagsWeg(tok, o, alt);", ""),
     ('R33 Problem-Tags verschwinden nie', RUN, "if (!befund) { if (vorhanden.length) return (await tagsWeg(tok, o, vorhanden)).ok; return true; }", "if (!befund) return true;"),
     ('R34 Anmeldung des Shop-Zugangs wird nicht geprüft', RUN, "if (!tok) { console.error('❌ Keine funktionierende Shopify-Auth.');", "if (false) { console.error('❌ Keine funktionierende Shopify-Auth.');"),

@@ -306,7 +306,7 @@ Prüfung: `docs/cockpit-uebersicht-pruefung/README.md`.
 Gewinns, Balken pro Tag und die offenen Positionen mit Einstieg, aktuellem Preis, Gewinn und Liquidationspreis.
 Die Zahlen kommen direkt vom Binance-Konto (`/fapi/v1/income`, nur lesen). **Ein- und Auszahlungen zählen nicht als
 Gewinn.** Weil Binance die Geschichte nur einige Monate herausgibt, speichert `profit.py` jeden Eintrag in
-`data/krypto-profit.json` (ohne Schlüssel). Auch per Telegram: `/profit`. Im Terminal: `py tools\trading\krypto_bot\profit.py`.
+`data/krypto-profit.json` (ohne Schlüssel). Im Telegram-Menü unter «Positionen». Im Terminal: `py tools\trading\krypto_bot\profit.py`.
 Ehrlich gerechnet: **Testnetz und Echtgeld haben getrennte Bücher** (Spielgeld-Gewinne erscheinen nie als echter Gewinn).
 Gebühren in BNB werden in USDT umgerechnet, Rückvergütungen senken die Gebühren. Der offene Gewinn eines Zeitraums braucht
 einen gemerkten Stand an dessen Beginn (der tägliche Lauf merkt ihn vor seinen Aufträgen, das offene Cockpit alle 15 Min.);
@@ -377,29 +377,15 @@ wie oft Haiku dann auch gilt (ohne Eskalation), zeigt erst der Betrieb. Die echt
 Anfragen und Kosten je Modell, heute, insgesamt, «dieselben Tokens nur auf Opus» als Vergleich, die letzten Anfragen). Der Vergleich nimmt gleiche Tokens an;
 Opus denkt meist länger, die Ersparnis ist also eher grösser. Tests: `test_cockpit.py` und `test_calls.py`.
 
-**Telegram-Steuerung** läuft mit dem Cockpit, sobald `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` gesetzt sind
-(Einrichtung: `tools/trading/ki_bot/README.md`). Befehle nur aus deinem eigenen Chat: `/status`, `/konto`, `/ki`, `/lage`,
-`/stop` (Not-Aus mit Schliessen), `/weiter`, `/profit`, `/calls`, `/scalp` (Scalping-Labor, Papier), `/uebersicht` (Konto, Märkte, Satellit, Labor und Ampel in einem kurzen Text),
-`/handy` (Stand der Handy-Ansicht; `/handy aus`, `/handy erneuern`), `/hilfe`. Was ankam, während das Cockpit aus war, wird
-**nicht** ausgeführt (sonst könnte ein altes `/weiter` einen Not-Aus aufheben); der Bot antwortet dann «bitte nochmals
-senden». Das hängt nicht an der PC-Uhr und gilt auch, wenn beim Start das Netz noch fehlt (dann wird bis dahin nichts
-ausgeführt). `/stop` und `/weiter` laufen sofort — langsame Info-Befehle (`/lage`, `/status`, `/profit`) laufen nebenher
-und halten den Not-Aus nie auf.
+**Telegram-Steuerung** läuft mit dem Cockpit. Im privaten Chat öffnet **Start** das Menü für Auskünfte. Alte Abfragen und automatische Meldungen bleiben stumm. Der Not-Aus `/stop` mit Schliessen, `/weiter`, `/handy aus` und `/handy erneuern` bleiben unmittelbar bedienbar. Der Start des Cockpits verwirft wartende Befehle.
 
-### 📱 Handy: Telegram einrichten und die Handy-Ansicht (nur lesend)
+### Handy einrichten
 
-**1. Telegram einrichten (einmalig, 2 bis 3 Minuten, auf dem PC):** Doppelklick auf `tools\trading\krypto_bot\telegram-einrichten.bat`.
-In Telegram bei `@BotFather` mit `/newbot` einen eigenen Bot anlegen und den langen Token kopieren. Das Programm fragt ihn **unsichtbar** ab (es erscheint beim Einfügen
-nichts, das ist richtig) und zeigt einen Einmalcode, den du deinem neuen Bot schickst: so findet es DEINEN Chat (nur private Chats von Menschen zählen, keine Weiterleitungen, keine Gruppen). Danach schickt der Bot dir eine
-**Bestätigungszahl**, die du im Fenster auf dem PC eintippst: nur wer am PC sitzt UND den Chat besitzt kommt durch (hätte sich ein Fremder mit dem Code vor dich gedrängt, bekäme er die Zahl, nichts würde gespeichert).
-Erst dann speichert es Token und Chat-Nummer per `setx` (zuerst den Token, dann die Chat-Nummer; scheitert die zweite, sagt es das und nennt den Handbefehl), schickt eine Testnachricht und sagt, dass das Cockpit neu geöffnet werden muss.
-Ein offenes Cockpit-Fenster vorher schliessen (es würde denselben Bot mitlesen). Das Programm bestätigt keine Nachrichten bei Telegram: ein `/stop`, das du währenddessen schickst, bleibt für das Cockpit liegen.
-**Den Token nie in einen Chat schicken**; er steht in keiner Ausgabe und keiner Fehlermeldung.
-Telegram antwortet nur, **solange das Cockpit auf dem PC läuft** (Fenster offen lassen).
+**1. Telegram** Bei vorhandener Verbindung reicht ein Neustart des aktualisierten Cockpits. Bei der Ersteinrichtung das Cockpit schliessen und `telegram-einrichten.bat` öffnen. Den Bot-Token ausschliesslich im lokalen Eingabefenster eingeben. Im angezeigten Einmallink **Start** antippen und die Bestätigungszahl am PC eingeben. Danach das Cockpit neu öffnen. Nur einen Empfänger pro Bot betreiben.
 
 **2. Handy-Ansicht: dieselbe Übersicht auf dem Handy, nur lesen.** Ab Werk **aus**. Cockpit öffnen → «Details» → Karte **📱 Handy-Ansicht** → Schalter AN. Windows fragt beim ersten Mal nach dem Netzwerk:
 nur **«Privat»** ankreuzen, nie «Öffentlich». Die Karte zeigt die Links (Heimnetz, bei Tailscale zusätzlich der Tailscale-Link) mit dem Zugangsschlüssel; den Link einmal am Handy öffnen (zum Beispiel per Telegram an dich selbst schicken),
-danach merkt sich der Browser den Zugang 30 Tage und die Adresszeile wird gesäubert. Die Karte nennt auch jeden Zugriff, jeden abgewiesenen Versuch und die zuletzt gesehenen Geräte; ein neues Gerät meldet sich zusätzlich per Telegram.
+danach merkt sich der Browser den Zugang 30 Tage und die Adresszeile wird gesäubert. Die Karte nennt auch jeden Zugriff, jeden abgewiesenen Versuch und die zuletzt gesehenen Geräte.
 
 - **Nur lesen:** zweiter, eigener Server (Port 8766) mit nur GET und HEAD und vier festen Adressen. Es gibt dort keine Knöpfe und keine Schreib-Adresse: kein Auftrag, keine Einstellung, **kein Not-Aus**. Not-Aus bleibt am PC oder Telegram `/stop`.
 - **Nur aus dem Heimnetz und dem privaten Tunnel:** Quell-Adressen aus 192.168.x.x, 10.x.x.x, 172.16–31.x.x, Tailscale (100.64–127.x.x) und dieser PC; eine Verbindung aus dem öffentlichen Internet bekommt nicht einmal eine Antwort (der Server schliesst sie, bevor ein Faden startet), **auch wenn jemand am Router einen Port freigibt**. Dazu Host-Prüfung gegen DNS-Rebinding.

@@ -8,8 +8,8 @@ name: CJ-Rückmeldung (Sendungen → Shopify)
 # TROCKENLAUF IST DIE VORGABE: ohne die Datei dropship/CJ-TRACKING-FREI.txt (= das Ja des Besitzers) wird nichts geschrieben und nichts gesendet,
 # der Lauf zeigt nur den Plan in der Zusammenfassung. Mit der Datei läuft er scharf und löst die normale Shopify-Versandmail an die Kundschaft aus;
 # steht das Wort «stumm» in der Datei, werden die Bestellungen ohne Kundenmail gemeldet. Datei löschen = zurück im Trockenlauf.
-# Ein roter Lauf heisst: ein technischer Fehler (Lesen/Schreiben/Zugangsdaten/Alarm nicht zugestellt). Befunde (kein CJ-Auftrag, unbezahlt, hängt im
-# CJ-Lager, Stückzahl weicht ab …) gehen einmal per Telegram raus und sind nicht rot.
+# Ein roter Lauf heisst: ein technischer Fehler (Lesen/Schreiben/Zugangsdaten). Befunde (kein CJ-Auftrag, unbezahlt, hängt im
+# CJ-Lager, Stückzahl weicht ab …) stehen im Laufprotokoll und sind nicht rot.
 # Zeitplan: 1x täglich (SHARED-MEMORY: «Crons nur einzeln, sparsam, max. 1x/Tag»), 16:11 UTC = 17:11 Schweizer Winterzeit. Dazwischen von Hand startbar.
 # Bei Änderungen an den Dateien läuft nur der Testjob (kein Netz, keine Zugangsdaten).
 
@@ -114,8 +114,6 @@ jobs:
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
           SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ steps.frei.outputs.dry == '0' && '0' || '1' }}
           KUNDIN_MAILEN: ${{ steps.frei.outputs.mailen == '1' && '1' || '0' }}
           NUR: ${{ github.event.inputs.nur }}

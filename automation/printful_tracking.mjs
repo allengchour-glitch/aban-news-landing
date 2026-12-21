@@ -16,18 +16,19 @@
  *      und gemeldet. Lässt sich eine Sendung nicht eindeutig zuordnen, wird sie NICHT gemeldet.
  *   3. «Befund» (Mensch muss hinsehen: failed/canceled/onhold, nicht zuordenbar, Position ohne Variante, fulfilled/archived aber Shop offen, Entwurf nie
  *      bestätigt, ohne Fortschritt, unbekannter Status, Auftrag fehlt, Metafeld fehlt, Empfänger passt nicht, Fulfillment-Order nicht meldbar):
- *      Telegram EINMAL je Befundart + Tags printful-problem und printful-problem-<art>; WECHSELT die Art, wird neu alarmiert; verschwindet der Befund,
+ *      Tags printful-problem und printful-problem-<art>; WECHSELT die Art, wechselt das Tag; verschwindet der Befund,
  *      werden alle Problem-Tags entfernt.
  *   4. Alles gemeldet und Printful «fulfilled» → Tag printful-shipped (die Bestellung wird nicht mehr gelesen).
- * Wächter: bezahlte, unversendete POD-Bestellung ohne Tag printful-synced, älter als 12 Stunden → einmal Telegram + Tag printful-wartet.
+ * Wächter: bezahlte, unversendete POD-Bestellung ohne Tag printful-synced, älter als 12 Stunden → Tag printful-wartet.
  * Idempotent: bekannte Sendungsnummern (auch Gross-/Kleinschreibung) und die verbleibende Menge der Fulfillment-Orders verhindern doppelte Meldungen.
- * Exit 1 bei technischem Fehler (nicht lesbar, Schreiben abgelehnt oder Ausgang unbekannt, Alarm nicht zugestellt, Zugangsdaten fehlen, Shopify-Anmeldung
- * scheitert, Gesamtzeitlimit überschritten). Befunde sind KEIN Exit 1 (sie stehen in der Zusammenfassung und gehen einmal per Telegram raus).
+ * Exit 1 bei technischem Fehler (nicht lesbar, Schreiben abgelehnt oder Ausgang unbekannt, Zugangsdaten fehlen, Shopify-Anmeldung
+ * scheitert, Gesamtzeitlimit überschritten). Befunde sind KEIN Exit 1 (sie stehen in der Zusammenfassung).
  * DRY_RUN: alles ausser '', '0', 'false', 'no', 'nein', 'off' gilt als Trockenlauf.
- * ENV: PRINTFUL_API_KEY, [PRINTFUL_STORE_ID], SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN), [TELEGRAM_*], [MAX=50], [FENSTER_TAGE=45],
+ * ENV: PRINTFUL_API_KEY, [PRINTFUL_STORE_ID], SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN), [MAX=50], [FENSTER_TAGE=45],
  *      [RUN_LIMIT_MS=480000 (Gesamtzeitlimit, der Workflow bricht bei 10 Minuten ab)], [DRY_RUN]
  * Logik (rein, getestet): automation/lib/printful_tracking.mjs; Verhalten: automation/printful_tracking_test.mjs.
  */
+import { channel } from 'node:diagnostics_channel';
 import { appendFileSync } from 'node:fs';
 import { shopifyClientSecret } from './lib/shopify_secret.mjs';
 import { planVersand, empfaengerPasst, nachOrtUndFulfillmentOrder, variantIdVonSku } from './lib/printful_tracking.mjs';
@@ -38,8 +39,6 @@ const CID = (process.env.SHOPIFY_CLIENT_ID || '').trim();
 const CSEC = (shopifyClientSecret(process.env.SHOPIFY_CLIENT_SECRET) || '').trim();
 const PF_KEY = (process.env.PRINTFUL_API_KEY || '').trim();
 const PF_STORE = (process.env.PRINTFUL_STORE_ID || '').trim();
-const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
-const TG_CHAT = (process.env.TELEGRAM_CHAT_ID || '').trim();
 const MAX = Math.max(1, parseInt(process.env.MAX || '50', 10) || 50);
 const FENSTER_TAGE = Math.max(1, parseInt(process.env.FENSTER_TAGE || '45', 10) || 45);
 // Bestellungen je Abfrage. Kosten der verschachtelten Abfrage, gemessen 03.11.2026: 10 je Seite = 710 von 1000 angefragten Punkten (verbraucht ca. 40);
@@ -60,14 +59,11 @@ if (!/myshopify\.com$/.test(SHOP)) SHOP = 'au3j0y-hq.myshopify.com';
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// ---------- Telegram: true = zugestellt, false = Zustellung gescheitert, null = nicht konfiguriert oder Trockenlauf ----------
-async function tg(text) {
-  if (DRY) { console.log('[DRY] Telegram: ' + String(text).replace(/<[^>]+>/g, '').slice(0, 200)); return null; }
-  if (!TG_TOKEN || !TG_CHAT) return null;
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TG_CHAT, text, parse_mode: 'HTML', disable_web_page_preview: true }), signal: AbortSignal.timeout(15000) });
-    return !!r.ok;
-  } catch { return false; }
+// Privater Bericht nur im laufenden Prozess. Kein Versand, keine Speicherung im öffentlichen Protokoll.
+const bericht = channel('luxestyle.bestellweg.befund');
+function befundText(text) {
+  if (DRY) { console.log('[DRY] Bericht: ' + String(text).replace(/<[^>]+>/g, '').slice(0, 200)); return; }
+  if (bericht.hasSubscribers) bericht.publish(text);
 }
 
 // ---------- Shopify ----------
@@ -201,7 +197,7 @@ function podZeilen(o) {
 const bekannteNummern = (o) => (o.fulfillments || []).filter((f) => !ANDERE_ZUSTAENDE_ERLEDIGT.has(f && f.status)).flatMap((f) => (f.trackingInfo || []).map((t) => t && t.number)).filter(Boolean);
 
 // Befund {art, text} melden oder aufheben. Die ART steckt im Tag (printful-problem-<art>): wechselt der Befund, wird neu alarmiert; derselbe Befund nur einmal.
-// Telegram-Ausfall → kein Tag, damit der nächste Lauf den Alarm wiederholt. Rückgabe false = ein Schreiben ist gescheitert.
+// Rückgabe false = ein Schreiben ist gescheitert.
 async function befundBehandeln(tok, o, befund) {
   const tags = o.tags || [];
   const vorhanden = tags.filter((t) => t === 'printful-problem' || t.startsWith('printful-problem-'));
@@ -210,8 +206,7 @@ async function befundBehandeln(tok, o, befund) {
   zusammenfassung.push(`${o.name}: ${befund.text}`);
   const artTag = 'printful-problem-' + befund.art;
   if (tags.includes(artTag)) return true; // diese Art schon gemeldet
-  const ok = await tg(`🔴 LuxeStyle POD: Bestellung <b>${esc(o.name)}</b>: ${esc(befund.text)}.`);
-  if (ok === false) { fehler.push(`${o.name}: Telegram-Alarm nicht zugestellt (Befund: ${befund.text})`); return false; }
+  befundText(`🔴 LuxeStyle POD: Bestellung <b>${esc(o.name)}</b>: ${esc(befund.text)}.`);
   const hinzu = await tagsHinzu(tok, o, ['printful-problem', artTag]);
   const alt = vorhanden.filter((t) => t !== 'printful-problem' && t !== artTag);
   if (alt.length) await tagsWeg(tok, o, alt); // Tags einer früheren Befundart aufräumen
@@ -269,7 +264,7 @@ async function verarbeite(tok, o) {
       }, false);
       if (!res.ok) {
         meldungFehler = true;
-        await tg(res.unbekannt
+        befundText(res.unbekannt
           ? `🔴 LuxeStyle POD: Versandmeldung für <b>${esc(o.name)}</b> (${esc(a.nummer)}): Ausgang unbekannt. ERST in Shopify nachsehen, ob die Bestellung schon als versendet steht; sonst meldet der nächste Lauf selbst. Nicht von Hand eintragen, bevor das geprüft ist.`
           : `🔴 LuxeStyle POD: Versandmeldung für <b>${esc(o.name)}</b> (${esc(a.nummer)}) von Shopify abgelehnt, bitte von Hand eintragen.`);
         break;
@@ -279,7 +274,7 @@ async function verarbeite(tok, o) {
     zaehler.gemeldet++;
     zusammenfassung.push(`${o.name}: ${DRY ? '[DRY] ' : ''}versendet gemeldet, ${a.firma} ${a.nummer}`);
     console.log(`${o.name}: ${DRY ? '[DRY] ' : ''}versendet gemeldet (${a.firma} ${a.nummer}, ${a.positionen.length} Position(en))`);
-    if (!DRY) await tg(`📦 LuxeStyle POD: <b>${esc(o.name)}</b> versendet (${esc(a.firma)} ${esc(a.nummer)}). Kundenmail ausgelöst.`);
+    if (!DRY) befundText(`📦 LuxeStyle POD: <b>${esc(o.name)}</b> versendet (${esc(a.firma)} ${esc(a.nummer)}). Kundenmail ausgelöst.`);
   }
   if (meldungFehler) return;
   if (plan.wartet.length) { zaehler.wartet++; zusammenfassung.push(`${o.name}: Sendung ohne Sendungsnummer, warte`); }
@@ -311,8 +306,7 @@ async function waechter(tok, seit) {
     const text = angehalten
       ? `🟠 LuxeStyle POD: Bestellung <b>${esc(o.name)}</b> ist bezahlt und wartet seit über ${WAECHTER_STUNDEN} h: der Sync hat sie angehalten (Tag printful-review, die Art steht im Tag printful-review-… und in der ersten Meldung). Ursache beheben, dann das Tag printful-review entfernen; ein Neustart des Syncs allein ändert nichts.`
       : `🟠 LuxeStyle POD: Bestellung <b>${esc(o.name)}</b> ist bezahlt, trägt aber kein Tag printful-synced (Druckauftrag unbekannt). Im Printful-Dashboard nachsehen, ob es schon einen Auftrag gibt: dann die Bestellung mit dem Tag printful-synced markieren. Sonst «Printful-Sync» starten: er fragt vorher über die external_id LX<Nr> bei Printful nach, ein Doppelauftrag ist ausgeschlossen.`;
-    const ok = await tg(text);
-    if (ok === false) { fehler.push(`${o.name}: Telegram-Alarm nicht zugestellt (Wächter)`); continue; }
+    befundText(text);
     await tagsHinzu(tok, o, ['printful-wartet']);
   }
 }
@@ -322,18 +316,18 @@ async function ende(zeile) {
   if (process.env.GITHUB_STEP_SUMMARY) {
     try { appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Printful-Rückmeldung\n\n${zeile}\n\n${zusammenfassung.map((x) => '- ' + x).join('\n')}\n${fehler.length ? '\n**Fehler:**\n' + fehler.map((x) => '- ' + x).join('\n') + '\n' : ''}`); } catch { /* Zusammenfassung ist Zugabe */ }
   }
-  if (fehler.length) { await tg(`🔴 LuxeStyle POD-Rückmeldung Fehler:\n${fehler.slice(0, 8).map(esc).join('\n')}`); process.exit(1); }
+  if (fehler.length) { befundText(`🔴 LuxeStyle POD-Rückmeldung Fehler:\n${fehler.slice(0, 8).map(esc).join('\n')}`); process.exit(1); }
 }
 
 (async function main() {
   if (!PF_KEY || (!ADMIN_TOKEN && !(CID && CSEC))) {
     const fehlt = [!PF_KEY && 'PRINTFUL_API_KEY', (!ADMIN_TOKEN && !(CID && CSEC)) && 'Shopify-Zugang'].filter(Boolean).join(' und ');
     console.error(`❌ Zugangsdaten fehlen (${fehlt}): die Rückmeldung läuft NICHT.`);
-    await tg(`🔴 LuxeStyle POD-Rückmeldung: ${esc(fehlt)} fehlt, die Rückmeldung läuft nicht.`);
+    befundText(`🔴 LuxeStyle POD-Rückmeldung: ${esc(fehlt)} fehlt, die Rückmeldung läuft nicht.`);
     process.exit(1); return;
   }
   const tok = await resolveToken();
-  if (!tok) { console.error('❌ Keine funktionierende Shopify-Auth.'); await tg('🔴 LuxeStyle POD-Rückmeldung: keine funktionierende Shopify-Anmeldung, die Rückmeldung läuft nicht.'); process.exit(1); return; }
+  if (!tok) { console.error('❌ Keine funktionierende Shopify-Auth.'); befundText('🔴 LuxeStyle POD-Rückmeldung: keine funktionierende Shopify-Anmeldung, die Rückmeldung läuft nicht.'); process.exit(1); return; }
   const seit = new Date(Date.now() - FENSTER_TAGE * 86400 * 1000).toISOString().slice(0, 10);
   const q = `tag:printful-synced -tag:printful-shipped -tag:printful-storniert created_at:>=${seit}`;
   let liste = [];
@@ -346,4 +340,4 @@ async function ende(zeile) {
   try { await waechter(tok, seit); } catch (e) { fehler.push('Wächter: ' + e.message); }
   if (apiVersionGesehen && apiVersionGesehen !== API) zusammenfassung.push(`Hinweis: Shopify antwortete mit API-Version ${apiVersionGesehen} statt ${API}`);
   await ende(`Printful-Rückmeldung fertig: ${zaehler.offen} offene Bestellung(en), ${zaehler.gelesen} bei Printful gelesen, ${zaehler.gemeldet} Sendung(en) gemeldet, ${zaehler.fertig} abgeschlossen, ${zaehler.wartet} warten auf Sendungsnummer, ${zaehler.befunde} Befund(e), ${zaehler.dienst} am Service-Standort übersprungen, ${zaehler.wartetAufSync} ohne Printful-Auftrag, ${fehler.length} Fehler${DRY ? ' (DRY_RUN)' : ''}.`);
-})().catch(async (e) => { console.error('Fataler Fehler:', e); await tg(`🔴 LuxeStyle POD-Rückmeldung: fataler Fehler ${esc(e && e.message)}`); process.exit(1); });
+})().catch(async (e) => { console.error('Fataler Fehler:', e); befundText(`🔴 LuxeStyle POD-Rückmeldung: fataler Fehler ${esc(e && e.message)}`); process.exit(1); });

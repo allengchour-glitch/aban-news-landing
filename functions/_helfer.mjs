@@ -1,7 +1,7 @@
 // KI-Helfer für Kleinfirmen: gemeinsame Teile der Pages Functions unter functions/api/helfer-*.js.
 // Speicher: KV HELFER_KV. Bezahlung: Stripe-Abo (Payment Link, Kundenportal). KI: functions/_llm.mjs.
 // Env: STRIPE_API_KEY, HELFER_KV, ANTHROPIC_API_KEY (oder ein anderer Schlüssel aus _llm.mjs),
-//      optional HELFER_MODEL, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+//      optional HELFER_MODEL.
 // Gespeichert wird nur der SHA-256-Hash des Zugangsschlüssels, nie der Schlüssel selbst.
 import { llmComplete, llmAvailable } from "./_llm.mjs";
 
@@ -84,15 +84,10 @@ export async function kontoAusSchluessel(env, request) {
 }
 
 // Frisch von Stripe gelesenes Abo (j) in das Konto übernehmen und speichern. Wird vom stündlichen Abgleich
-// und vom Stripe-Webhook genutzt: gleiche Regeln, gleiche Meldung.
-export async function aboAnwenden(env, aktuell, j, { fetchFn = fetch, jetzt = Date.now() } = {}) {
-  const vorher = aktuell.status;
+// und vom Stripe-Webhook genutzt: gleiche Regeln für beide.
+export async function aboAnwenden(env, aktuell, j, { jetzt = Date.now() } = {}) {
   aktuell.status = j.status; aktuell.plan = planAusAbo(j) || aktuell.plan; aktuell.aboStand = jetzt;
   await kontoSchreiben(env, aktuell);
-  // Dem Besitzer genau einmal je Wechsel melden (ohne Namen oder E-Mail): Zahlung offen oder gekündigt.
-  if (vorher !== aktuell.status && ["past_due", "canceled"].includes(aktuell.status)) {
-    try { await telegram(env, `KI-Helfer: ein Abo wechselt von ${vorher || "neu"} auf ${aktuell.status} (Paket ${aktuell.plan || "?"}).`, fetchFn); } catch {}
-  }
   return aktuell;
 }
 
@@ -106,7 +101,7 @@ export async function aboPruefen(env, k, { fetchFn = fetch, jetzt = Date.now() }
   const aktuell = await kontoLesen(env, k.kunde);
   if (!aktuell || aktuell.kunde !== k.kunde || aktuell.abo !== k.abo || aktuell.tokHash !== k.tokHash
       || await env.HELFER_KV.get("tok:" + k.tokHash) !== k.kunde) return null;
-  if (r && r.ok && r.j && r.j.status) return aboAnwenden(env, aktuell, r.j, { fetchFn, jetzt });
+  if (r && r.ok && r.j && r.j.status) return aboAnwenden(env, aktuell, r.j, { jetzt });
   if (r && r.status === 404) { aktuell.status = "canceled"; aktuell.aboStand = jetzt; await kontoSchreiben(env, aktuell); return aktuell; }
   if (!aktuell.aboStand || jetzt - aktuell.aboStand > 24 * 3600e3) aktuell.status = "unbekannt";
   return aktuell;
@@ -177,11 +172,6 @@ export function profilBereinigen(p) {
   for (const [f, n] of Object.entries(PROFIL_FELDER)) out[f] = String(p && p[f] != null ? p[f] : "").trim().slice(0, n);
   if (!["de", "fr", "en", "it"].includes(out.sprache)) out.sprache = "de";
   return out;
-}
-
-export async function telegram(env, text, fetchFn = fetch) {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return false;
-  try { await fetchFn(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text }) }); return true; } catch { return false; }
 }
 
 // Klaviyo: Ereignis für Service-Mails (Willkommen, Tipp, Testphasen-Erinnerung). Ohne Schlüssel: nichts.

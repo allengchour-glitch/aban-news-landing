@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Handy-Steuerung der Papier-Bots ueber Telegram (/status, /pause, /weiter, /reset). Nur Spielgeld, keine Boersenschluessel, keine Orders.
+# Handy-Steuerung der Papier-Bots ueber Telegram (Start und private Tasten). Nur Spielgeld, keine Boersenschluessel, keine Orders.
 # Voraussetzung: V3 laeuft (BTC-TREND-PAPIER-V3.sh). Der Bot-Token wird hier auf dem Server getippt, nie im Chat.
 # Rueckgaengig: bash BTC-TREND-PAPIER-STEUERUNG.sh weg   (stoppt den Dienst und loescht die Token-Datei; Ledger bleiben)
 set -euo pipefail
 SHA3="fed3ce8bfed7b275dec25dcc20c8f2353302b20339dcaecf4d3cc2e8ef9fdc64"
-SHAS="0c6659bce9aa83494ff863fa392850a0a7cc21132896609f5f29fe701cfbc27d"
-SHAT="98c315fff1f9ea859421f75d37718a0d301fafc83ead04c0512431091f79f1e6"
+SHAS="03c5586a17f18416ac18199b5f25c55ab6f01940023aaace94f30595f96a68ce"
+SHAT="1523512a45dc426bc1cf10c640482417e37111c60bb8bc013364d1285191a612"
 DIR=/opt/aban-btc-trend; ENVF=/etc/aban-steuerung.env
 [ "$(id -u)" = 0 ] || { echo "Als root ausfuehren"; exit 1; }
 if [ "${1:-}" = "weg" ]; then systemctl disable --now aban-steuerung.service 2>/dev/null || true; rm -f /etc/systemd/system/aban-steuerung.service "$ENVF"; systemctl daemon-reload; echo "STEUERUNG_WEG_OK"; exit 0; fi
@@ -41,4 +41,4 @@ UNIT
 systemctl daemon-reload
 systemctl enable --now aban-steuerung.service
 sleep 2; systemctl is-active aban-steuerung.service
-echo "STEUERUNG_OK: schreibe deinem Bot /status"
+echo "STEUERUNG_OK: im privaten Chat Start antippen"

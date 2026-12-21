@@ -3,7 +3,7 @@
  *
  * Screenshottet die Live-Seiten von luxestyle.ch (Startseite + 1 Produkt- + 1 Collection-Seite)
  * in Desktop- UND Mobil-Viewport, schickt sie an Gemini (multimodal) als CRO/UX-Experte und
- * erzeugt einen PRIORISIERTEN Fix-Report (reports/site-critique-<datum>.md) + Telegram-Kurzfassung.
+ * erzeugt einen PRIORISIERTEN Fix-Report (reports/site-critique-<datum>.md).
  *
  * Die "Fixes" wendet eine Claude-Session anschliessend an (der Report ist ihre Arbeits-Queue) —
  * optische Theme-Eingriffe automatisch live zu schreiben wäre zu riskant.
@@ -15,7 +15,6 @@
  *   GEMINI_MODEL          (optional, Default gemini-2.5-flash; bei Bedarf als Repo-Variable überschreiben)
  *   SITE_BASE_URL         (optional, Default https://luxestyle.ch)
  *   CRITIQUE_PATHS        (optional, Komma-Liste; Default "/, /collections/damen-mode, <erstes Produkt>")
- *   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID  (optional — Kurzfassung)
  *   DRY_RUN=1             (optional)
  */
 import fs from 'node:fs';
@@ -25,8 +24,6 @@ const KEY = process.env.GEMINI_API_KEY || '';
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const BASE = (process.env.SITE_BASE_URL || 'https://luxestyle.ch').replace(/\/$/, '');
 const GEMINI_BASE = process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta';
-const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
 const DRY = process.env.DRY_RUN === '1';
 
 if(!KEY && !DRY){
@@ -169,12 +166,6 @@ function toMarkdown(c, date){
   return m;
 }
 
-async function telegram(text){
-  if(!TG_TOKEN || !TG_CHAT) return;
-  const body = new URLSearchParams({ chat_id: TG_CHAT, text, disable_web_page_preview: 'true' });
-  await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method:'POST', body }).catch(()=>{});
-}
-
 // --- Hauptlauf ---
 const date = new Date().toISOString().slice(0,10);
 if(DRY){ console.log('DRY_RUN: würde', paths.length, 'Pfade × 2 Viewports screenshotten und an Gemini senden.'); process.exit(0); }
@@ -197,7 +188,4 @@ const outFile = path.join(outDir, fname);
 fs.writeFileSync(outFile, md);
 console.log('✅ Report:', outFile);
 
-const note = c.gesamtnote ? `Note ${c.gesamtnote}/10` : '';
-const topProbs = (c.kritische_probleme||[]).filter(p=>p.prio==='hoch').slice(0,3).map(p=>`• ${p.bereich}: ${p.problem}`).join('\n');
-await telegram(`🎨 Gemini Site-Kritik ${LABEL || ''} ${date} ${note}\nTop-Baustellen:\n${topProbs||'(keine hoch-prio)'}\n\nVoller Report im Repo: reports/${fname}`);
 console.log('Fertig.');

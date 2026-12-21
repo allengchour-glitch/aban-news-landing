@@ -5,7 +5,7 @@ name: Vorlagen-Artikel (automatisch)
 # Kein eigener Zeitplan (Regel des Repos: Crons nur einzeln und höchstens 1x täglich; der eigene Cron
 # «Di und Fr» hat am 04.12.2026 nicht gefeuert): hängt als Aufruf am Tages-Update (tages-update.yml).
 # Claude schreibt, das Skript prüft (Länge, keine Prozente/Studien/Preise, Brand-Voice-Linter),
-# dazu html-validate. Nur wenn alles grün ist: Commit nach main und Deploy. Sonst Telegram.
+# dazu html-validate. Nur wenn alles grün ist: Commit nach main und Deploy. Fehler stehen im Laufprotokoll.
 # Pause: Datei data/vorlagen-PAUSE. Handstart mit «trocken» zeigt den Text nur im Protokoll.
 on:
   workflow_call:
@@ -81,12 +81,3 @@ jobs:
           git commit -m "Vorlagen: neuer Artikel (automatisch, Prüfungen bestanden)"
           bash automation/lib/git_push_retry.sh
           gh workflow run cf-deploy-mainsite.yml --ref main || echo "::warning::Deploy nicht gestartet"
-      - name: Melden bei Fehler
-        if: ${{ failure() }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          [ -n "$TELEGRAM_BOT_TOKEN" ] || exit 0
-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -H 'content-type: application/json' \
-            -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"text\":\"Vorlagen-Artikel: nicht veröffentlicht (Prüfung durchgefallen). Details im Lauf ${GITHUB_RUN_ID}.\"}" >/dev/null

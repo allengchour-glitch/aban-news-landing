@@ -4,7 +4,7 @@
  * Hält zwei Dinge frisch, täglich:
  *   (1) die Datei `assets/luxe-clothing-ausblenden.json` im MAIN-Theme (Katalogfenster «Selbst gestalten»: welche Modelle und Varianten nicht erscheinen),
  *   (2) im Shop die Produkte mit Printful-Zuordnung (SKU `<Nummer>_<Printful-Variante>`): fällt jede Variante eines Produkts aus, geht es auf ENTWURF
- *       (mit Tag `printful-lager-aus`; nur solche Produkte werden später wieder aktiviert); einzelne ausverkaufte Varianten melden wir als Befund (einmal je Variante per Telegram)
+ *       (mit Tag `printful-lager-aus`; nur solche Produkte werden später wieder aktiviert); einzelne ausverkaufte Varianten melden wir als Befund im Protokoll
  *       oder sperren sie (Strategie A, siehe unten). Ein AKTIVES Produkt, das noch unser Tag trägt (Veröffentlichen schlug fehl, Statuswechsel schlug fehl, von Hand aktiviert), wird zu Ende
  *       geführt (gemerkte Kanäle nachziehen, Tag und Merkfeld entfernen).
  * Gelesen wird Printful (GET /products/<id> für jedes Modell; POST /shipping/rates mit CH nur bei Änderung, sonst nicht) und Shopify (nur lesend, solange nicht freigegeben).
@@ -27,7 +27,7 @@
  * Was nicht gelesen werden konnte, ändert nichts (unbekannt ist kein Befund). Vor jedem ENTWURF wird das Modell frisch nachgemessen.
  * Fremde Ware (Fortura, CJ, Dienst-Produkte anderer Anbieter) und Produkte ohne SKU-Muster werden nie angefasst. Nichts wird gelöscht.
  *
- * ENV  PRINTFUL_API_KEY, [PRINTFUL_STORE_ID], SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN), [TELEGRAM_BOT_TOKEN/CHAT_ID: nur bei LIVE],
+ * ENV  PRINTFUL_API_KEY, [PRINTFUL_STORE_ID], SHOPIFY_SHOP, SHOPIFY_CLIENT_ID/SECRET (oder SHOPIFY_ADMIN_TOKEN),
  *      [LIVE=1] [ZURUECK=1] [STRATEGIE] [FORCE=1: hebt die Bremsen «neu verschwindende Modelle» und «Entwürfe» auf, nur Handstart] [MODELLE=1,19 (Teilmenge, schreibt nie die Datei)]
  *      [VOLL=1: alle Versandraten neu] [MAX_RATEN=250] [PF_ABSTAND_MS=650] [RUN_LIMIT_MS=780000] [ZUSTAND_DATEI] [LEDGER] [FREIGABE_DATEI] [THEME_DATEI]
  *      [BASIS_MODELLE=dropship/codex-katalog/modelle.json] [BASIS_AUSBLENDEN=dropship/codex-katalog/ausblenden.json] [WARTE_THEME_MS=150000] [GITHUB_STEP_SUMMARY]
@@ -50,7 +50,6 @@ const API = '2026-01';
 const THEME_DATEI_VORGABE = 'assets/luxe-clothing-ausblenden.json';
 const num = (v, d) => { const n = Number(v); return v !== undefined && v !== '' && Number.isFinite(n) ? n : d; };
 const md5 = (t) => createHash('md5').update(t).digest('hex');
-const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 class PfFehler extends Error { constructor(m, art) { super(m); this.art = art; this.fatal = art === 'fatal'; } }
 /** Das Produkt hat sich seit dem Lesen geändert (z. B. von Hand auf ENTWURF gesetzt): nichts schreiben, als Befund melden, kein Fehler. */
@@ -65,7 +64,6 @@ function konfig(env) {
   const c = {
     pfKey: (env.PRINTFUL_API_KEY || '').trim(), pfStore: (env.PRINTFUL_STORE_ID || '').trim(),
     shop, adminToken: (env.SHOPIFY_ADMIN_TOKEN || '').trim(), cid: (env.SHOPIFY_CLIENT_ID || '').trim(), csec: (shopifyClientSecret(env.SHOPIFY_CLIENT_SECRET) || '').trim(),
-    tgToken: (env.TELEGRAM_BOT_TOKEN || '').trim(), tgChat: (env.TELEGRAM_CHAT_ID || '').trim(),
     live: env.LIVE === '1', zurueck: env.ZURUECK === '1', force: env.FORCE === '1', voll: env.VOLL === '1',
     strategie: strategie === 'AUTO' ? 'auto' : strategie, modelleTeil: modelle && modelle.length ? modelle : null,
     maxRaten: Math.max(0, num(env.MAX_RATEN, 250)), abstandMs: Math.max(0, num(env.PF_ABSTAND_MS, 650)), parallel: Math.max(1, num(env.PF_PARALLEL, 2)),
@@ -118,17 +116,6 @@ export async function main(env = process.env, deps = {}) {
   else if (C.live) sagen(`Freigabedatei ${C.freigabe} fehlt: Lauf bleibt ein Trockenlauf (nichts wird geschrieben).`);
   const modusText = C.zurueck ? (schreiben ? 'RÜCKNAHME (live)' : 'Rücknahme im Trockenlauf') : (schreiben ? 'LIVE (Freigabe liegt im Repo)' : 'Trockenlauf (nur lesen)');
   sagen(`Printful-Lager-Wächter · ${modusText} · Strategie ${C.strategie}${C.modelleTeil ? ` · Teilmenge ${C.modelleTeil.length} Modelle` : ''}`);
-
-  // ── Telegram (nur LIVE)
-  async function tg(text) {
-    if (!schreiben) { log('[Trockenlauf] Telegram: ' + String(text).replace(/<[^>]+>/g, '').slice(0, 200)); return null; }
-    if (!C.tgToken || !C.tgChat) return null;
-    try {
-      const r = await fetchFn(`https://api.telegram.org/bot${C.tgToken}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: C.tgChat, text, parse_mode: 'HTML', disable_web_page_preview: true }), signal: AbortSignal.timeout(15000) });
-      z.geschrieben++;
-      return !!r.ok;
-    } catch { return false; }
-  }
 
   // ── Shopify
   let tok = C.adminToken;
@@ -337,7 +324,7 @@ export async function main(env = process.env, deps = {}) {
   }
   // ── Hauptablauf
   try {
-    if (deps.sonde) await deps.sonde({ pf, schreibenGql, lesenGql, tg, schreiben });          // nur für Tests: prüft die Schutzschalter von aussen
+    if (deps.sonde) await deps.sonde({ pf, schreibenGql, lesenGql, schreiben });          // nur für Tests: prüft die Schutzschalter von aussen
     // Eingaben aus dem Repo (Inventur 05.11.)
     let basisDatei, basisAus;
     try { basisDatei = JSON.parse(readFileSync(C.basisModelle, 'utf8')); basisAus = JSON.parse(readFileSync(C.basisAusblenden, 'utf8')); }
@@ -461,26 +448,19 @@ export async function main(env = process.env, deps = {}) {
     // Zustand fortschreiben (auch im Trockenlauf: lokale Datei, kein Shopify/Printful)
     zustandSchreiben(zustand, lesungen, raten, urteile);
 
-    // Neue Befunde (ausverkaufte Variante bleibt kaufbar, Variante fehlt im Katalog, neues Statuswort): einmal je Befund per Telegram. Gemerkt wird nur, was wirklich gesendet wurde.
-    async function befundeMelden() {
+    // Nur frühere Bestätigungen fortschreiben. Ein protokollierter Befund ist keine Zustellung.
+    function meldestandPflegen() {
       const mb = befundeNeu(befunde, zustand.gemeldet);
-      let gesendet = [];
-      if (mb.neu.length) {
-        const zeilenT = mb.neu.slice(0, 8).map((b) => '- ' + esc(b.text)).join('\n');
-        const r = await tg(`[Lager] LuxeStyle Printful-Lager: ${mb.neu.length} neue(r) Befund(e), es wurde nichts geändert:\n${zeilenT}${mb.neu.length > 8 ? `\n... und ${mb.neu.length - 8} weitere (siehe Protokoll)` : ''}`);
-        if (r === true) gesendet = mb.neu;
-      }
-      if (schreiben) { zustand.gemeldet = gemeldetFortschreiben(zustand.gemeldet, mb.aktuell, gesendet, new Date(jetztMs()).toISOString()); zustandSchreiben(zustand, lesungen, raten, urteile); }
+      zustand.gemeldet = gemeldetFortschreiben(zustand.gemeldet, mb.aktuell, [], new Date(jetztMs()).toISOString());
+      zustandSchreiben(zustand, lesungen, raten, urteile);
     }
 
     if (abbruch) {
       const text = `ABBRUCH ohne Schreiben (Bremse): ${hart.map((v) => v.text).join('; ')}`;
       sagen(text);
-      if (schreiben) await tg(`[Warnung] LuxeStyle Printful-Lager-Wächter: ${esc(text)}. Per Handstart mit FORCE=1 nur nach Prüfung der Zahlen im Protokoll.`);
       return await ende(2, `Bremse: ${hart.map((v) => v.art).join(', ')}`);
     }
     if (!schreiben) {
-      await befundeMelden();
       sagen(geaendert ? `Trockenlauf: ÄNDERN WÜRDE: ${plan.aktionen.length} Shop-Aktion(en), Datei ${dateiNeu ? (dateiGleich ? 'nur Stand' : 'neu') : 'nein'}. Schreibzugriffe: ${z.geschrieben}.` : `Trockenlauf: nichts zu ändern. Schreibzugriffe: ${z.geschrieben}.`);
       return await ende(fehler.length ? 1 : 0, 'Trockenlauf');
     }
@@ -559,8 +539,7 @@ export async function main(env = process.env, deps = {}) {
       }
     }
     const kurz = `${gemacht.filter((a) => a.typ === 'entwurf').length} auf ENTWURF, ${gemacht.filter((a) => a.typ === 'reaktivieren').length} reaktiviert, ${gemacht.filter((a) => a.typ === 'nachziehen').length} zu Ende geführt, ${gemacht.filter((a) => a.typ === 'sperre').length} gesperrt, ${gemacht.filter((a) => a.typ === 'freigabe').length} freigegeben, Datei ${dateiNeu ? (dateiGleich ? 'Stand erneuert' : 'neu') : 'unverändert'}`;
-    if (plan.aktionen.length || (dateiNeu && !dateiGleich) || fehler.length) await tg(`${fehler.length ? '[Fehler]' : '[Lager]'} LuxeStyle Printful-Lager: ${esc(kurz)}${neuAusModelle.length ? `; neu ausgeblendet: ${esc(neuAusModelle.join(', '))}` : ''}${fehler.length ? `\nFehler: ${esc(fehler.slice(0, 5).join(' | '))}` : ''}`);
-    await befundeMelden();
+    meldestandPflegen();
     return await ende(fehler.length ? 1 : 0, kurz);
   } catch (e) {
     fehler.push(e.message);
