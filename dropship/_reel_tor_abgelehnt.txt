@@ -313,3 +313,4 @@ CJJT191512801AZ	2026-12-21	FREMDMARKE: TELEISIN
 CJYZ129111501AZ	2026-12-21	schnitt 3: UNGEEIGNET: nur 4.3 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJBJPFMB00479-Cream	2026-12-21	FREMDMARKE: Pudaier
 CJJT138944501AZ	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJJJJTYS00557-Pink	2026-12-21	schnitt 3: UNGEEIGNET: nur 3.9 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
