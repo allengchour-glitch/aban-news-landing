@@ -472,7 +472,16 @@
     box.hidden=false;
     box.innerHTML='<strong></strong><p></p><div class="proFeedback"></div><div class="proAction"><button id="again" class="prime"></button><button class="text" id="isolate">Takt einzeln üben</button></div>';
     box.querySelector('strong').textContent=outcome.score+' % · '+outcome.correct+' von '+outcome.total+' genau';
-    box.querySelector('p').textContent=outcome.message;
+    const pc=outcome.pc;
+    box.querySelector('p').textContent=pc?'':outcome.message;
+    if(pc){
+      const feld=box.querySelector('p');
+      const feedback=document.createElement('div');feld.replaceWith(feedback);
+      ProfiCoach.karte(feedback,pc,result,()=>{
+        const takt=bar==='b'||pc.index>=l.a.length?'b':'a';
+        profiRunde({bar:takt,bpm:Math.max(30,Math.round(measured*.75)),puls:'all'});
+      },()=>profiRunde(pc.weiter,true),()=>{stop();FragDaniel.oeffnen(true)});
+    }
     const trace=box.querySelector('.proFeedback');
     for(const r of result){
       const b=document.createElement('span');
@@ -493,7 +502,8 @@
     box.scrollIntoView({block:'nearest'});
     const answer=outcome.score===100?(outcome.nextBpm>measured?202:195):
       outcome.median!==null&&Math.abs(outcome.median)>exact*1000?(outcome.median<0?196:197):201;
-    if(Unterricht.clip(answer))feedback(answer);
+    if(pc&&Unterricht.clip(pc.id))feedback(pc.id);
+    else if(Unterricht.clip(answer))feedback(answer);
   }
   function grade(){
     if(pro){proGrade();return}
@@ -552,7 +562,7 @@
     if(practice||(pro&&echo))document.querySelector('.sheet').scrollIntoView({block:'start',behavior:'instant'});
     try{
       const ansetzen=!practice&&Handbild.prepare(false,!!l.slug||reise&&!l.solo,demo);
-      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,ansetzen,metronome:clickOn(),pulse:pro?data.pulse:'all',practice,song,backing:!practice&&!echo,
+      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,ansetzen,metronome:clickOn(),pulse:pro?Profi.puls(data,bar):'all',practice,song,backing:!practice&&!echo,
         countIn:(reise||pro&&!!window.Daniel)&&(practice||echo),
         onReady(t){
           if(!practice){
@@ -594,6 +604,7 @@
   function speed(delta){
     const go=action==='beat';
     stop();bpm=delta?Math.max(30,Math.min(maxTempo(),bpm+delta)):l.bpm;data.tempo[tempoKey()]=bpm;store();controls();
+    window.Livebegleiter?.aktualisieren();
     if(go)start();
   }
   $('slowBeat').onclick=()=>speed(bpm===slowTempo()?0:slowTempo()-bpm);
@@ -677,6 +688,25 @@
     stop();data.click=true;data.pulse=btn.dataset.pulse;store();controls();
     if(playing)start();
   });
+  function profiPuls(puls,tempo){
+    if(!pro)return;
+    data.click=puls!=='off';
+    if(data.click)data.pulse=puls;
+    if(tempo){bpm=tempo;data.tempo[tempoKey()]=bpm}
+    store();controls();window.Livebegleiter?.aktualisieren();
+  }
+  function profiRunde(plan,test=false){
+    if(!pro)return;
+    if(pop.open){Beatcheck.close();pop.close()}
+    stop();
+    if(plan.ziel!=null)select(plan.ziel);
+    if(plan.ganz||plan.ziel!=null||plan.bar)changeBar(plan.bar||'ab');
+    if(plan.puls)profiPuls(plan.puls,plan.bpm);
+    mode=test&&!plan.ganz&&plan.ziel==null?'test':'echo';tabs=false;
+    rhythm();start();
+  }
+  $('pcStart').onclick=()=>profiRunde({});
+  $('pcBuehne').onclick=()=>profiRunde({ganz:true,bpm:l.target,puls:'back'});
   $('proTest').onclick=()=>{
     if(!pro)return;
     if(action==='check'){stop();return}
@@ -776,7 +806,9 @@
       if(!pro||l!==lesson||bar!==selected||!pop.open)return null;
       return applyPro('mic',measurement);
     }:null;
-    Beatcheck.open($('body'),{pattern,bpm,steps:l.a.length,title:(reise||pro?nr2(nr+1):letter(nr))+' · '+l.title,click:clickOn(),onGrade,coach:window.Livelehrer});
+    const training=pro?{puls:Profi.puls(data,bar),wechsel:profiPuls,
+      transfer:plan=>profiRunde(plan),fokus:ProfiCoach.figuren[nr][0]}:null;
+    Beatcheck.open($('body'),{pattern,bpm,steps:l.a.length,training,title:(reise||pro?nr2(nr+1):letter(nr))+' · '+l.title,click:clickOn(),onGrade,coach:window.Livelehrer});
   };
   const gestures=[
     ['K','Kick','Tief und kurz','Tippe mit dem weichen Handballen neben dem Steg auf die Decke. Löse die Hand gleich wieder. Bleibt der Bass aus, verändere die Stelle um einen Fingerbreit.',0],
@@ -862,6 +894,15 @@
     },
     stand:()=>({action,serial,echo:mode==='echo'&&$('echoInfo').dataset.phase==='answer',
       index:cells.findIndex(c=>c.classList.contains('on'))})
+  });
+  window.Studio=Object.freeze({
+    coachInfo(){
+      const last=pro?ProfiCoach.zuletzt(data,nr,bar):null;
+      return {pro:pro||l.level>=2||!!l.solo||document.body.classList.contains('fortgeschritten'),
+        titel:l.title,bpm,pattern,steps:l.a.length,bar,
+        befund:last?last.pc.titel+' ('+last.bpm+' BPM, '+(last.method==='mic'?'Mikrofon':'Tasten')+')':'',
+        fokus:last?.pc.fokus||(pro?ProfiCoach.figuren[nr][0]:'')};
+    }
   });
   const context=()=>({nr,l,action,bpm,data,mode,bar,active:reise});
   const probe=Bandprobe.init({

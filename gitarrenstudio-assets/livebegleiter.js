@@ -12,17 +12,24 @@ window.Livebegleiter=(()=>{
 
   /* Reine Rechnungen, ohne Browser testbar. */
   function tempo(){const m=/(\d{2,3})/.exec(document.getElementById('tempo')?.textContent||'');const b=m?+m[1]:0;return b>=30&&b<=200?b:0}
-  // Abstände zweier Anschläge gegen das Achtelraster: Anteil innerhalb von 35 ms und Neigung (eilen/schleppen).
-  function bewerten(zeiten,bpm){
-    if(!bpm||zeiten.length<4)return null;
-    const g=60/bpm/2;let gut=0,n=0,sum=0;
+  const RASTER={8:'Achtel',12:'Triolen',16:'Sechzehntel'};
+  // Beim freien Spielen kennen wir die Abstände, aber keine absolute Eins.
+  // Ein Fünftel eines Felds, höchstens 35 ms, gilt als passend.
+  function bewerten(zeiten,bpm,steps=8){
+    if(!Number.isFinite(bpm)||bpm<30||bpm>200||![8,12,16].includes(steps)||zeiten.length<4)return null;
+    const g=240/bpm/steps,grenze=Math.min(.035,g*.2);
+    let gut=0,n=0,sum=0,kurz=0,lang=0;
     for(let i=1;i<zeiten.length;i++){
       const d=zeiten[i]-zeiten[i-1],k=Math.round(d/g);
-      if(k<1||k>8)continue;
-      const f=d-k*g;n++;sum+=f/k;if(Math.abs(f)<=0.035)gut++;
+      if(!Number.isFinite(d)||k<1||k>steps)continue;
+      const f=d-k*g;n++;sum+=f/k;
+      if(Math.abs(f)<=grenze+1e-9)gut++;
+      if(f < -grenze/2)kurz++;
+      if(f > grenze/2)lang++;
     }
     if(n<3)return null;
-    return {prozent:Math.round(100*gut/n),neigung:Math.round(1000*sum/n),n};
+    const tendenz=n<5?0:kurz>=.75*n?-1:lang>=.75*n?1:0;
+    return {prozent:Math.round(100*gut/n),neigung:Math.round(1000*sum/n),n,gut,tendenz};
   }
   function fortschritt(){
     let geuebt=0,hoechste=-1,besten=[];
@@ -59,26 +66,36 @@ window.Livebegleiter=(()=>{
 
   /* Anzeige und Mikrofon. */
   let leiste,text,knopf,mic,anfordern,anfrage,ruhe,ablauf;
-  let zeiten=[],letzte=-1,pausen=0,fehler='';
+  let zeiten=[],bezug=null,letzte=-1,pausen=0,fehler='';
   const trainer=window.GriffTrainer;
-  function rat(r){
-    if(r.prozent>=85)return 'Sehr ruhig im Takt.';
-    if(r.neigung<=-20)return 'Du eilst leicht. Warte auf den Klick.';
-    if(r.neigung>=20)return 'Du schleppst leicht. Hol früher aus.';
-    return r.prozent>=60?'Gut. Halte die Achtel gleichmässig.':'Nimm das Tempo etwas zurück.';
+  function aufgabe(){
+    const {bpm=tempo(),steps=8,titel,bar,pattern,pro}=window.Studio?.coachInfo?.()||{};
+    return {bpm,steps,pro,id:JSON.stringify([titel,bar,pattern,bpm,steps,pro])};
+  }
+  function verwerfen(){
+    clearTimeout(ruhe);zeiten=[];bezug=null;
+  }
+  function rat(r,{steps,pro}){
+    if(r.tendenz<0)return 'Abstände oft kurz. Lass mehr Platz.';
+    if(r.tendenz>0)return 'Abstände oft lang. Hol früher aus.';
+    if(r.prozent>=85)return pro&&r.n>=6?'Stabil. Übe mit Klick auf 2 und 4.':'Gleichmässige Abstände.';
+    if(r.prozent<60)return 'Nimm das Tempo etwas zurück.';
+    return steps===12?'Zähl «eins te le».':steps===16?'Zähl «eins e und a».':'Zähl «eins und zwei und».';
   }
   function zeigen(nachricht){
     if(!leiste)return;
     const e=einschaetzen(fortschritt(),liveSchnitt(),trainer?.sicherheit());
     const hinweis=pausen?'Pause während des Mikrofontests.':anfrage?'Mikrofon wird gestartet …':
       !mic?fehler||'Tippe zum Starten.':[trainer?.kurz(),nachricht].filter(Boolean).join(' ')||'Hört zu. Spiel mit.';
-    text.textContent=hinweis+(e?' · '+e.name:'');
+    // Eine kurze Historie sagt bei einer anspruchsvollen Lektion wenig aus.
+    const pro=window.Studio?.coachInfo?.()?.pro;
+    text.textContent=hinweis+(e&&!pro?' · '+e.name:'');
     leiste.dataset.an=mic?'ja':'nein';
     leiste.title=e?'Einschätzung · '+e.gruende.join(', '):'Live-Lehrer';
     if(e&&e.stufe!==zustand.stufe&&mic&&!trainer?.offen){
       const vorher=zustand.stufe;zustand.stufe=e.stufe;merken();
       const f=document.getElementById('fortgeschritten');
-      if(e.stufe>=2&&f&&f.getAttribute('aria-pressed')!=='true'&&vorher<2)text.textContent+=' · Grundlagen unter «Mehr» ausblendbar.';
+      if(!pro&&e.stufe>=2&&f&&f.getAttribute('aria-pressed')!=='true'&&vorher<2)text.textContent+=' · Grundlagen unter «Mehr» ausblendbar.';
     }
   }
   function treffer(){
@@ -86,10 +103,12 @@ window.Livebegleiter=(()=>{
     clearTimeout(ablauf);ablauf=setTimeout(()=>zeigen(),9600);
   }
   function phraseFertig(){
-    const r=bewerten(zeiten,tempo());zeiten=[];
+    const a=aufgabe();
+    const r=bezug?.id===a.id?bewerten(zeiten,a.bpm,a.steps):null;
+    verwerfen();
     if(!r)return;
-    zustand.werte.push(r.prozent);merken();
-    zeigen(r.prozent+' % im Raster ('+r.n+' Abstände). '+rat(r));
+    zustand.werte=zustand.werte.slice(-39).concat(r.prozent);merken();
+    zeigen(RASTER[a.steps]+' · '+r.gut+'/'+r.n+' Abstände im Raster. '+rat(r,a));
   }
   function freigeben(m){
     if(!m)return;
@@ -109,7 +128,10 @@ window.Livebegleiter=(()=>{
       if(anfrage!==lauf||document.hidden){freigeben(lauf);if(anfrage===lauf)stoppen(true);return}
       const quelle=ctx.createMediaStreamSource(s),an=ctx.createAnalyser();
       const sr=ctx.sampleRate;
-      an.fftSize=sr>48000?4096:2048;quelle.connect(an);
+      // 20 ms Vorlauf für die Flanke und Reserve für verspätete Abfragen,
+      // auch bei hoher Abtastrate und aufwendiger 3D-Ansicht.
+      an.fftSize=Math.min(32768,2**Math.ceil(Math.log2(sr*.075)));quelle.connect(an);
+      lauf.ab=ctx.currentTime;
       const hoeren=trainer?.eingang(ctx,quelle,treffer),buf=new Float32Array(an.fftSize);
       let boden=0.01;
       const ende=()=>{if(mic===lauf)stoppen(false,'Mikrofon getrennt. Starte es erneut.')};
@@ -119,7 +141,8 @@ window.Livebegleiter=(()=>{
         const ende=ctx.currentTime;an.getFloatTimeDomainData(buf);
         hoeren?.(buf);
         if(lauf.einmal||trainer?.offen||trainer?.ausgabe||document.body.dataset.lehrer==='talk'||window.speechSynthesis?.speaking){
-          if(zeiten.length){clearTimeout(ruhe);zeiten=[]}
+          lauf.ab=ende;
+          if(zeiten.length)verwerfen();
           return;
         }
         let q=0;for(const v of buf)q+=v*v;const rms=Math.sqrt(q/buf.length);
@@ -130,8 +153,13 @@ window.Livebegleiter=(()=>{
           if(spitzen[j]<schwelle||spitzen[j]<3*Math.max(spitzen[j-1],spitzen[j-2],spitzen[j-3],spitzen[j-4]))continue;
           let i=j*B;while(i<j*B+B&&Math.abs(buf[i])<schwelle)i++;
           const t=ende-(buf.length-i)/sr;
-          if(t-letzte<0.09)continue;
-          letzte=t;zeiten.push(t);clearTimeout(ruhe);ruhe=setTimeout(phraseFertig,1500);if(zeiten.length>=12)phraseFertig();
+          if(t<lauf.ab||t-letzte<.072)continue;
+          const a=aufgabe();
+          if(bezug&&bezug.id!==a.id)verwerfen();
+          bezug=a;letzte=t;zeiten.push(t);clearTimeout(ruhe);
+          if(zeiten.length>=12)phraseFertig();
+          // Auch bei langsamem Üben ein ganzes Viertel abwarten.
+          else ruhe=setTimeout(phraseFertig,Math.max(1500,1.15*60000/(a.bpm||60)));
         }
         boden=boden*0.98+Math.min(rms,schwelle)*0.02;
       },15);
@@ -146,7 +174,7 @@ window.Livebegleiter=(()=>{
   function stoppen(behalten=false,nachricht=''){
     const lauf=mic||anfrage;
     mic=anfrage=null;freigeben(lauf);
-    clearTimeout(ruhe);clearTimeout(ablauf);zeiten=[];letzte=-1;
+    verwerfen();clearTimeout(ablauf);letzte=-1;
     if(!behalten){zustand.an=false;merken()}
     fehler=lauf?.einmal?'':nachricht;knopfZeigen(nachricht);zeigen();
   }
@@ -205,7 +233,7 @@ window.Livebegleiter=(()=>{
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bauen);else bauen();
   }
   return Object.freeze({bewerten,einschaetzen,fortschritt,starten,stoppen,stufen:STUFEN,
-    aktualisieren(){if(mic){clearTimeout(ruhe);zeiten=[];zeigen()}},
+    aktualisieren(){if(mic){mic.ab=mic.ctx.currentTime;verwerfen();zeigen()}},
     get an(){return zustand.an},get dauerhaft(){return !!zustand.an},
     get wartet(){return !!anfrage},get hoert(){return !!mic}});
 })();

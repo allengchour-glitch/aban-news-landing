@@ -2,7 +2,7 @@
 window.Livelehrer=(()=>{
   'use strict';
   const names={K:'Kick',N:'Snare',T:'Tap',g:'Ghost',X:'Snap',S:'Slap',E:'Em',A:'Am',D:'D','.' : '·'};
-  function mount(root,{pattern,steps,tempo,signal,enabled,pauseTake}){
+  function mount(root,{pattern,steps,tempo,signal,enabled,puls,pauseTake}){
     const card=document.createElement('section');
     card.className='liveCard';
     card.setAttribute('aria-label','Mit dem Lehrer üben');
@@ -78,13 +78,13 @@ window.Livelehrer=(()=>{
       caption.textContent='Dein Lehrer';
       hint.textContent=help;
     }
-    function practice(button,part=pattern,offset=0){
+    function practice(button,part=pattern,offset=0,studie=false){
       if(mode==='mic'||closed)return;
       const stopping=mode==='demo';
       stop();
       if(stopping)return;
       pauseTake();
-      const id=serial, bpm=button===fast?tempo():Math.round(tempo()/2);
+      const id=serial, bpm=studie?Math.max(30,Math.round(tempo()*.75)):button===fast?tempo():Math.round(tempo()/2);
       mode='demo';
       currentBar(offset);
       root.classList.add('liveShowing');
@@ -105,7 +105,7 @@ window.Livelehrer=(()=>{
         if(id!==serial)return;
         preview=null;
         Handbild.stop(true);
-        Sound.start({pattern:part+'.'.repeat(part.length),bpm,steps,rounds,metronome:enabled(),countIn:!!window.Stundenstimme,
+        Sound.start({pattern:part+'.'.repeat(part.length),bpm,steps,rounds,pulse:studie?'all':puls?.()||'all',metronome:studie||enabled(),countIn:!!window.Stundenstimme,
           onReady:clock=>{
             if(id!==serial)return;
             // Die zweite Runde ist stumm, die Hände zeigen weiterhin die Vorlage.
@@ -153,26 +153,32 @@ window.Livelehrer=(()=>{
       const done=()=>{if(key===serial)stop()};
       Sound.voice(id,done,Handbild.speak).catch(done);
     }
-    function feedback({stats,extra,hits,result,faster}){
+    function probe(btn,index){
+      const start=Math.floor(index/steps)*steps;
+      if(start&&index%steps<steps/4)practice(btn,pattern,0,true);
+      else practice(btn,pattern.slice(start,start+steps),start,true);
+    }
+    function feedback({stats,extra,hits,result,faster,pc}){
       review=!hits?200:extra?199:stats.miss?198:stats.early>stats.late?196:
         stats.late>stats.early?197:stats.early?201:faster?202:195;
+      if(pc)review=Unterricht.clip(pc.id)?pc.id:null;
       const box=root.querySelector('.bc-feedback');
       const trouble=result.filter(x=>x.kind!=='ok')
         .sort((a,b)=>(b.delta===null?1:Math.abs(b.delta))-(a.delta===null?1:Math.abs(a.delta)))[0];
-      if(trouble&&pattern.length>steps&&hits){
+      if(!pc&&trouble&&pattern.length>steps&&hits){
         const i=Math.floor(trouble.index/steps);
         const b=document.createElement('button');
         b.type='button';b.textContent='Takt '+(i+1)+' langsam mit Lehrer';
         b.onclick=()=>practice(b,pattern.slice(i*steps,(i+1)*steps),i*steps);
         box.append(b);
       }
-      if(Unterricht.clip(review)){
+      if(review&&Unterricht.clip(review)){
         const replay=document.createElement('button');
         replay.type='button';replay.textContent='Tipp anhören';
         replay.onclick=()=>{speaking=true;sound.setAttribute('aria-pressed','true');tip(review)};
         box.append(replay);
       }
-      tip(review);
+      if(review)tip(review);
     }
     function prepare(){
       stop();review=null;mode='mic';
@@ -214,7 +220,7 @@ window.Livelehrer=(()=>{
     }
     Handbild.reset(pattern,tempo(),steps);
     angle(focus);
-    return {prepare,follow,tick,heard,feedback,stop,dispose};
+    return {prepare,follow,tick,heard,feedback,probe,stop,dispose};
   }
   return {mount};
 })();
