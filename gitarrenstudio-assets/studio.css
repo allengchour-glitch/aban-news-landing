@@ -809,3 +809,11 @@ body:has(dialog[open]){overflow:hidden}
 #fdMic.hoert{outline:2px solid #e85d5d}
 #fragDaniel .fdHinweis{margin:0;font-size:12px;opacity:.7;line-height:1.35}
 @media (max-width:560px){#fragDaniel{inset:auto 8px 8px 8px;width:auto;max-height:58dvh}}
+
+.tippTag{font-size:14px;line-height:1.6;color:var(--grey);background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0}
+.tippTag b,.tippVersuch b{display:block;color:var(--green);font-size:13px}
+#lehrerTipps ol{padding-left:20px;font-size:14px;line-height:1.6;color:var(--grey)}
+#lehrerTipps li{margin:6px 0}
+#lehrerTipps em,.tippTag em{font-style:normal;font-weight:600}
+.tippVersuch{margin:10px 0 0}
+.tippHoeren{padding:2px 8px;font-size:13px}

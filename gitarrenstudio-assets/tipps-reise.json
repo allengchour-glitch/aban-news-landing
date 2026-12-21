@@ -1,0 +1,938 @@
+{
+ "0": [
+  {
+   "art": "Haltung",
+   "text": "Setz dich aufrecht, die Gitarre liegt ruhig auf dem Oberschenkel. Der Ballen schlägt am Steg, die Schulter bleibt unten."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Aus Gewohnheit schlägt der Ballen auf der Drei doch noch zu. Halte dort bewusst still, die Pause gehört zum Muster."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Klopf Takt zwei zuerst auf dem Oberschenkel, ohne Gitarre. Zähl dabei eins, zwei, drei-still, vier."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör auf die Lücke zwischen dem zweiten Kick und der Snare. Sie soll genauso lang wirken wie die Schläge davor."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 56 hast du reichlich Zeit. Bleib dort, bis die stille Drei ohne Mitzählen trägt."
+  },
+  {
+   "art": "Mut",
+   "text": "Eine Pause auszuhalten ist schwerer, als einen Ton zu spielen. Zuckt dein Ballen auf der Drei, übst du genau das Richtige."
+  }
+ ],
+ "1": [
+  {
+   "art": "Haltung",
+   "text": "Der Handballen pendelt locker auf und ab. Für die zwei schnellen Kicks reicht ein kleiner Hub aus dem Handgelenk."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der erste der beiden schnellen Kicks kommt oft zu früh, direkt auf die Zwei. Er gehört auf das Und danach."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Sprich laut «zwei und drei» und klopf nur auf Und und Drei. Erst dann nimmst du den ersten Kick und die Snare dazu."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob die beiden nahen Kicks gleich laut klingen. Meist ist der zweite schwächer, weil der Ballen zu kurz nachfedert."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 60 passen beide Kicks noch bequem hintereinander. Zieh erst an, wenn sie nicht mehr klappern."
+  },
+  {
+   "art": "Mut",
+   "text": "Zwei Kicks dicht hintereinander fühlen sich erst unbeholfen an. Nach ein paar Minuten findet der Ballen seinen Schwung."
+  }
+ ],
+ "2": [
+  {
+   "art": "Haltung",
+   "text": "Nutze das Zurückfedern des ersten Kicks für den zweiten. Der Unterarm bleibt locker, der Ballen springt fast von selbst."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der zweite Kick fällt häufig leiser aus als der erste. Beide sollen am Steg gleich satt klingen."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel nur den Doppelkick am Anfang, zehnmal, mit Pause bis zur Drei. Danach schliesst du den Kick auf der Drei und die Snare an."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob das Paar am Anfang wie ein einziger Doppelschlag klingt. Klingen zwei getrennte Kicks, sind sie noch zu weit auseinander."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 62 liegen die beiden Kicks eng beieinander. Werden sie unsauber, geh ein paar Schläge herunter."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Doppelschlag klingt zuerst nach Stolpern. Mit jeder Runde wird daraus Schwung."
+  }
+ ],
+ "3": [
+  {
+   "art": "Haltung",
+   "text": "Nimm die Kuppen nach der Snare gleich vom Brett, damit der Ballen frei zum nächsten Kick kippen kann."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Die Snare rutscht oft auf die Vier, weil sie dort sonst immer sitzt. Hier gehört sie ans Und danach."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Übe nur den Übergang: sag «vier und eins» und spiel Pause, Snare, Kick. Danach hängst du den Takt davor."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, wie die Snare in die nächste Eins hineinläuft. Klingt der Kick direkt danach gehetzt, kam die Snare zu spät."
+  },
+  {
+   "art": "Tempo",
+   "text": "64 ist ruhig genug, um die Snare am Und zu fühlen. Erst wenn sie dort ohne Nachdenken landet, wird es schneller."
+  },
+  {
+   "art": "Mut",
+   "text": "Zum ersten Mal schaut das Muster in den nächsten Takt hinein. Das fühlt sich fremd an und ist genau der Fortschritt."
+  }
+ ],
+ "4": [
+  {
+   "art": "Haltung",
+   "text": "Die Kuppen bleiben für beide hellen Schläge zusammen. Nach der Snare federn sie zurück und landen aus halber Höhe noch einmal."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der zweite helle Schlag kommt oft gleich laut wie die Snare. Das Echo soll hörbar leiser sein."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel nur Snare und Tap, achtmal hintereinander, mit Pause dazwischen. Das Echo muss jedes Mal gleich zart ausfallen."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob die zwei hellen Schläge wie ein kleines Echo klingen. Wirkt es wie ein Klatschen, ist das Echo zu hart."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 66 sitzt das Echo knapp hinter der Snare. Fehlt dir die Luft, nimm das Tempo zurück und entspann die Kuppen."
+  },
+  {
+   "art": "Mut",
+   "text": "Feingefühl wächst langsam. Klingt das Echo noch grob, ist das normal und heisst: weiter weich spielen."
+  }
+ ],
+ "5": [
+  {
+   "art": "Haltung",
+   "text": "Der Ballen schwingt bei den schnellen Paaren aus dem Handgelenk. Hängt die Schulter hoch, wird das Paar steif."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "In Takt zwei schlägt der Ballen gern schon auf die Eins. Die Eins bleibt leer, der erste Kick kommt erst auf dem Und."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Zähl nach der Snare weiter und klopf nur die Lücke: eins still, und Kick. Beide Takte schliesst du erst nach ein paar Anläufen an."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, wo die Lücke sitzt. In Takt eins liegt sie auf der Drei, in Takt zwei wandert sie auf die Eins."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 68 kommt das schnelle Paar früh. Wer dabei verkrampft, geht zehn Schläge zurück."
+  },
+  {
+   "art": "Mut",
+   "text": "Wandernde Lücken bringen jeden ins Rutschen. Zählst du weiter, fängst du dich im nächsten Takt wieder."
+  }
+ ],
+ "6": [
+  {
+   "art": "Haltung",
+   "text": "Für den Slap nutzt du die Daumenseite an der tiefen E-Saite. Danach federt der Daumen hoch, und die Kuppe wartet knapp über dem Holz."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der leise Tipp wird nach dem Slap zu laut, weil die Hand noch Schwung hat. Er soll kaum mehr als ein Hauch sein."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel Slap und Tipp als Paar, zehnmal ohne Kick und Snare. Erst danach setzt du sie wieder ein."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob die Saite nach dem Slap kurz nachsummt. Dann liegt die Daumenseite nicht flach genug."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 60 bleibt zwischen Slap und Tipp genug Zeit für die Hand. Mehr Tempo lohnt erst, wenn der Tipp leise bleibt."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Slap klingt anfangs oft dumpf oder schief. Das ist normal, bis die Daumenseite den richtigen Winkel findet."
+  }
+ ],
+ "7": [
+  {
+   "art": "Haltung",
+   "text": "Zieh die tiefe E-Saite mit der Zeigefingerkuppe nur wenige Millimeter vom Korpus. Die Hand bleibt weich, kein ruckartiges Reissen."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Beim Snap wird das Loslassen gern vergessen. Erst der Moment des Loslassens macht das Knacken."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Übe den Snap zuerst allein auf einer Zählzeit. Danach verschiebst du ihn um ein Feld nach hinten."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob der Snap knackt oder summt. Summt er, zieht der Finger zu lange an der Saite."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 62 hast du zwischen Kick und Snap genug Platz. Auch beim Verschieben hörst du so, wo er hingehört."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Snap, der noch schwächelt, ist kein Rückschlag. Er braucht schlicht einige Anläufe, bis Zug und Loslassen zusammenpassen."
+  }
+ ],
+ "8": [
+  {
+   "art": "Haltung",
+   "text": "Halte die Fingerkuppe dicht über dem Schlagbrett. Der leise Tipp braucht kaum Anlauf, die Hand schwebt."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Tipp vor der Drei rutscht oft zu laut oder zu früh. Er fällt auf das «a», kurz vor dem Ballen."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Sprich «zwei e und a drei» und klopf nur das «a» leise mit. Danach spielst du Kick und Snare dazu."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, wie im zweiten Takt ein Tipp näher an die Drei rückt. Klingt er lauter als die Snare, nimm ihn zurück."
+  },
+  {
+   "art": "Tempo",
+   "text": "Sechzehntel sind schneller, als sie wirken. Bei 56 zählst du die vier Silben noch bequem mit."
+  },
+  {
+   "art": "Mut",
+   "text": "Viele leise Töne in kurzer Zeit fordern die Finger. Spiel sie lieber zu zart als zu hart, dann lernt die Hand den Abstand."
+  }
+ ],
+ "9": [
+  {
+   "art": "Haltung",
+   "text": "Tippe vor der Snare mit einer Kuppe und nimm für den Akzent auf der Vier die zweite dazu. Die Hand bleibt dabei locker."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Das «a» wird gern so laut wie die Zahl gespielt. Dann verliert die Vier ihren Akzent."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Sag «a drei, a vier» im Takt und klopf nur die Anläufe. So kommt der Unterschied zwischen weichem a und klarer Zahl ins Gefühl."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör im zweiten Takt auf den Tipp vor der Vier. Er soll wie ein kleiner Anlauf in die Snare klingen."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 60 reicht die Zeit für beide Anläufe. Wer schneller wird, verliert zuerst das weiche a."
+  },
+  {
+   "art": "Mut",
+   "text": "Du spielst jetzt vier verschiedene Schläge in einem Muster. Dass das noch hakt, ist kein Wunder."
+  }
+ ],
+ "10": [
+  {
+   "art": "Haltung",
+   "text": "Dämpf die Saiten durchgehend. Rechts löst der Zeigefinger den Snap aus, die Daumenseite spielt den Slap."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "In Takt zwei rutscht der Kick von der Drei auf das «drei und». Viele spielen ihn trotzdem auf die Drei."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Zähl die Drei mit dem Fuss und spiel den Kick im Wechsel auf die Drei und auf «drei und». Den Unterschied spürst du sofort."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob der Snap sauber knackt und nicht in den Slap verläuft. Beide liegen weit genug auseinander, um getrennt zu klingen."
+  },
+  {
+   "art": "Tempo",
+   "text": "68 gibt dir Platz zwischen Snap, Kick und Slap. Beschleunige erst, wenn die Pausen gleich lang bleiben."
+  },
+  {
+   "art": "Mut",
+   "text": "Snap und Slap im selben Muster sind keine Anfängerübung. Dass du hier bist, heisst, dass du schon einiges kannst."
+  }
+ ],
+ "11": [
+  {
+   "art": "Haltung",
+   "text": "Halte die Finger für das Finale dicht am Schlagbrett. Den mittleren Ton spielst du mit nur einer Kuppe."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Beim Fill werden alle drei Töne gern gleich laut. Der mittlere Ton gehört deutlich leiser."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Klopf den Fill im Wechsel mit dem Rest des Takts. Die letzte Silbe bleibt dabei immer frei."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob der Tap am Schluss hell abgesetzt klingt. Er soll die Vier abschliessen, nicht in sie hineinfallen."
+  },
+  {
+   "art": "Tempo",
+   "text": "72 ist das schnellste Tempo der ersten Stufen. Nimm es ruhig langsamer, bis der Fill nicht mehr hastet."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Fill ist ein kleines Wagnis. Klappt er nicht, spielst du ihn einfach noch einmal, dafür ist die Übung da."
+  }
+ ],
+ "12": [
+  {
+   "art": "Haltung",
+   "text": "Setz Mittel- und Ringfinger im zweiten Bund auf A und D. Die G-Saite bleibt frei, damit der Akkord klar klingt."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Ballen trifft gern die Saiten statt des Holzes. Er soll nur das Schlagbrett erwischen."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Lass den Akkord ausklingen, bis du ihn kaum noch hörst. Erst dann tippst du den Tap und spielst den Takt neu."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob alle Saiten des Akkords klingen. Ein dumpfer Ton verrät einen Finger, der die Nachbarsaite berührt."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 60 hast du Zeit zum Ausklingen. Würg den Akkord nicht ab, nur weil der Takt weiterläuft."
+  },
+  {
+   "art": "Mut",
+   "text": "Dein erster Akkord im Takt: Auch wenn eine Saite schnarrt, spielst du schon mehr als nur ein Klopfmuster."
+  }
+ ],
+ "13": [
+  {
+   "art": "Haltung",
+   "text": "Halte E-Moll durch beide Takte. Der Daumen der Greifhand ruht locker am Hals."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Beim hellen Schlag lockert sich oft die Greifhand. Der Griff bleibt stehen, nur die rechte Hand arbeitet."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel Takt eins ohne Kick, dann Takt zwei, je viermal. Danach beide hintereinander."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör auf den Unterschied zwischen Snare und Akkord. Der Akkord trägt, die Snare setzt nur einen hellen Punkt."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 64 hast du zwischen den hellen Schlägen genug Luft. Zieh das Tempo nur an, solange der Griff ruhig bleibt."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Griff, der zwei Takte gehalten wird, fordert die Greifhand mehr, als du denkst. Wird sie müde, mach eine Pause."
+  }
+ ],
+ "14": [
+  {
+   "art": "Haltung",
+   "text": "Wölbe den Ringfinger über der D-Saite und prüf, ob die G-Saite frei schwingt. Der Griff sitzt locker, nicht verkrampft."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Akkord wird oft nur bis zur mittleren Saite gestrichen. Streich ganz durch bis zur hohen E-Saite."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel nur Akkord und Snare als Paar, zehnmal. Dann ergänzt du den Kick davor und den Rest."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, wie Akkord und Snare dicht aufeinander folgen. Der Akkord darf von der Snare nicht erstickt werden."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 66 folgt die Snare dicht auf den Akkord. Bleib langsamer, bis beide Schläge einzeln klingen."
+  },
+  {
+   "art": "Mut",
+   "text": "Akkord und Snare dicht hintereinander gelingen selten gleich. Fünf Wiederholungen mehr, und der Wechsel läuft."
+  }
+ ],
+ "15": [
+  {
+   "art": "Haltung",
+   "text": "Greif A und D dicht hinter dem zweiten Bundstäbchen und drück nur so fest wie nötig. Der Daumen rechts wartet über der D-Saite."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Akkord rutscht gern auf die Drei. Er gehört auf das Und danach, also sag es laut mit."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Sag «drei und» und schlag erst beim Und an. Das Mitsprechen hält den Akkord am richtigen Ort."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob die Snare ausklingt, bevor der Akkord einsetzt. Überlappen sie, rückt der Akkord zu früh."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 68 kommt der Akkord spät, aber nicht zu spät. Spielst du ihn zu früh, geh langsamer."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Akkord auf dem Und fühlt sich wie ein Zögern an. Dieses Zögern ist gewollt, du spielst es richtig."
+  }
+ ],
+ "16": [
+  {
+   "art": "Haltung",
+   "text": "Lass beide Finger im zweiten Bund stehen. Für den leisen Tipp reicht rechts eine Kuppe, ganz nah am Schlagbrett."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der leise Tipp klingt oft wie eine kleine Snare. Er soll kaum hörbar sein, sonst fehlt der Abstand zur Snare."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel in Takt eins nur Akkord und Tipp, in Takt zwei nur Tipp und Snare. Danach beides zusammen."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör auf die Tropfen: leise Tipps zwischen den lauteren Schlägen. Ein ungleichmässiger Rhythmus fällt hier sofort auf."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 72 liegen Tipp und Snare am Taktende fast nebeneinander. Geh auf 60 zurück, wenn sie ineinander laufen."
+  },
+  {
+   "art": "Mut",
+   "text": "Viele kleine Schläge in kurzer Folge wirken zuerst überladen. Spiel einen Takt dreimal, dann sortiert sich das Ohr."
+  }
+ ],
+ "17": [
+  {
+   "art": "Haltung",
+   "text": "Greif E-Moll locker durch und führ den rechten Daumen vor jedem Abschlag zur D-Saite."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Akkord direkt nach dem Kick wird oft hektisch gespielt. Er braucht trotzdem einen sauberen Abschlag."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Verbinde das Taktende mit dem nächsten Anfang: Akkord auf «vier und», Kick auf «eins». Spiel diese zwei Töne zehnmal."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob der Akkord direkt nach dem Kick klar klingt und nicht verwischt. Verwischt er, kommt die Greifhand zu spät."
+  },
+  {
+   "art": "Tempo",
+   "text": "74 ist die obere Grenze dieser Stufe. Bei 56 hörst du, ob jeder Akkord wirklich sauber steht."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Akkord direkt hinter dem Kick ist eng und damit anspruchsvoll. Hast du zwei saubere Durchgänge, hast du die Stufe im Griff."
+  }
+ ],
+ "18": [
+  {
+   "art": "Haltung",
+   "text": "Für A-Moll greift der Zeigefinger H im ersten Bund, Mittel- und Ringfinger D und G im zweiten. Alle drei setzen gleichzeitig auf."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Wechsel wird oft erst begonnen, wenn der Akkord schon ausgeklungen ist. Plane ihn früher, noch während der Tap läuft."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Wechsle ohne Schlag von E-Moll zu A-Moll und zurück, jeweils vier Zählzeiten lang. Der Tap kommt später dazu."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob beim Wechsel alle Saiten klingen. Ein toter Ton zeigt dir, welcher Finger zu spät kam."
+  },
+  {
+   "art": "Tempo",
+   "text": "56 ist langsam und genau richtig. Zwischen den Akkorden hast du ganze Takte Zeit, nutze sie."
+  },
+  {
+   "art": "Mut",
+   "text": "Der Akkordwechsel ist die erste echte Hürde auf der Gitarre. Er wird besser, je öfter du ihn langsam übst, nicht je mehr du kämpfst."
+  }
+ ],
+ "19": [
+  {
+   "art": "Haltung",
+   "text": "Für D-Dur greifen Zeige- und Mittelfinger G und hohes E im zweiten Bund, der Ringfinger H im dritten. Der Daumen bleibt hinter dem Hals."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Beim D-Dur schwingt die tiefste Saite gern mit und trübt den Klang. Lass den Anschlag erst an der vierten Saite beginnen."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Greif D-Dur und löse alle Finger gemeinsam wieder. Wiederhole das zwanzigmal, bis die Finger den Griff ohne Hinsehen finden."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör die dünnste Saite einzeln durch. Ist sie dumpf, berührt ein Nachbarfinger sie."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 60 klopft der Kick zwischen den Akkorden. Bleib dort, bis der Wechsel ohne Zögern klappt."
+  },
+  {
+   "art": "Mut",
+   "text": "D-Dur wirkt anfangs wie ein Fingerknoten. Mit Wiederholung merkt sich die Hand den Griff."
+  }
+ ],
+ "20": [
+  {
+   "art": "Haltung",
+   "text": "Beim Wechsel zu A-Moll beginnt der Abschlag auf der fünften Saite, bei D-Dur und E-Moll auf der vierten. Dein Daumen zeigt dir die Startsaite."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Abschlag setzt oft an der falschen Saite ein. Dann klingt der Akkord trüb, obwohl der Griff stimmt."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel jeden Akkord einmal mit Abschlag und prüf Saite für Saite, ob alles klingt. Erst dann kommt der Wechsel im Takt."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob beim Wechsel ein Ton des alten Akkords stehen bleibt. Das zeigt, dass ein Finger zu spät gelöst wurde."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 62 bleibt ein halber Takt zwischen den Akkorden. Verkürze ihn erst, wenn beide Wechsel sicher sind."
+  },
+  {
+   "art": "Mut",
+   "text": "Weiterspielen, auch wenn ein Griff misslingt, ist hier die wichtigste Fähigkeit. Der Takt wartet nicht, und das übst du gerade."
+  }
+ ],
+ "21": [
+  {
+   "art": "Haltung",
+   "text": "Halte beim Wechsel zu A-Moll die hohe E-Saite frei und prüf sie einmal einzeln. Die Finger bleiben nah am Hals."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Die Greifhand springt gern schon vor der Snare los. Sie hat bis zum Und der Drei Zeit."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel Akkord, Snare und den Einsatz auf dem Und zuerst nur mit E-Moll in der Greifhand. Dann tauschst du den Griff."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob E-Moll und A-Moll gleich laut klingen. Meist ist der zweite Akkord schwächer, weil die Hand mit dem Wechsel beschäftigt ist."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 66 tanzt der Rhythmus noch gemächlich. Hakt der Wechsel, geh auf 56."
+  },
+  {
+   "art": "Mut",
+   "text": "Wechsel, Fuss und Zählen auf einmal überfordern jeden zuerst. Lass eines davon weg und füg es nach und nach wieder an."
+  }
+ ],
+ "22": [
+  {
+   "art": "Haltung",
+   "text": "Für den Wechsel von D-Dur zu E-Moll landen Mittel- und Ringfinger auf A und D im zweiten Bund. Heb sie gemeinsam und setz sie gemeinsam."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der Tap sitzt gern zu früh und schiebt den Kick weg. Er gehört hinter den Akkord, nicht davor."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel nur die Reihenfolge der Griffe, ohne Kick und Tap, zwei Takte lang. Dann ergänzt du erst den Kick, zuletzt den Tap."
+  },
+  {
+   "art": "Hören",
+   "text": "Auf der Drei arbeitet der Ballen, während die linke Hand sucht. Hör, ob der Kick dabei sauber bleibt oder wackelt."
+  },
+  {
+   "art": "Tempo",
+   "text": "70 verlangt Wechsel in fast jedem Feld. Starte bei 56 und steigere in kleinen Schritten, wenn beide Takte laufen."
+  },
+  {
+   "art": "Mut",
+   "text": "Vier Schläge pro Takt mit zwei Griffwechseln sind anspruchsvoll. Wer das übt, wird bei allem Folgenden ruhiger."
+  }
+ ],
+ "23": [
+  {
+   "art": "Haltung",
+   "text": "Für D-Dur löst der Ringfinger die G-Saite und greift H im dritten Bund, der Zeigefinger übernimmt G im zweiten. Die Finger bleiben dicht am Hals."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Beim schnellen Wechsel bleibt oft ein Finger am alten Akkord hängen. Lies jede Griffänderung einzeln, bevor du sie im Takt spielst."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel zehnmal nur das Ende von Takt eins und den Anfang von Takt zwei hintereinander. Dort liegt der schwerste Wechsel."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob der leise Tipp wirklich leiser klingt als Kick und Snare. Die Akkorde tragen das Muster."
+  },
+  {
+   "art": "Tempo",
+   "text": "76 ist sportlich. Wer bei 56 beginnt, hört, wo der Griff noch zögert."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein schnelles Muster mit vielen Akkorden ist keine Prüfung. Spiel es unvollkommen, hör zu und verbessere eine Stelle pro Durchgang."
+  }
+ ],
+ "24": [
+  {
+   "art": "Haltung",
+   "text": "Greife C mit der Spitze des linken Zeigefingers. Die dünnste Saite braucht dahinter Platz zum Schwingen."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Die Lücken werden gern mit einem Zusatzton gefüllt. Hier gehört nichts hin, die Stille ist Teil der Linie."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Sing die drei Töne leise mit, wenn du kannst. Eine Linie, die du singen kannst, spielst du sicherer."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob jeder der drei Töne klingt, bis der nächste kommt. Ein abgewürgter Ton verrät, dass der Finger zu früh loslässt."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 60 hast du zwischen den Tönen genug Zeit zum Hören. Eile bringt hier nichts, die Lücken tragen die Linie."
+  },
+  {
+   "art": "Mut",
+   "text": "Drei Töne klingen wenig, sind aber schon eine echte Melodie. Spiel sie so, dass du sie selbst gern hörst."
+  }
+ ],
+ "25": [
+  {
+   "art": "Haltung",
+   "text": "Links liegt der Zeigefinger fest auf C. Die rechte Hand zupft ruhig, ohne den Arm mitzunehmen."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Das wiederkehrende E wird immer lauter, weil sich die Hand daran gewöhnt. Gleich laut zu spielen ist schwerer, als es klingt."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel nur das Muster 1 3 2 3 im Kreis, bis es von selbst läuft. Takt zwei folgt erst danach."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob das E jedes Mal gleich klingt. Es ist der Ton, der immer wiederkommt, und er verrät jede Ungleichheit."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 64 hast du zwischen den Tönen Platz zum Atmen. Verkürze ihn erst, wenn das E gleichmässig kommt."
+  },
+  {
+   "art": "Mut",
+   "text": "Derselbe Ton mehrfach wirkt einfach und ist trotzdem Feinarbeit. Wer ihn gleichmässig spielt, hat schon viel gelernt."
+  }
+ ],
+ "26": [
+  {
+   "art": "Haltung",
+   "text": "Nach dem F hebst du den linken Zeigefinger gerade an, damit kein zusätzlicher Ton entsteht. Die Finger bleiben nah am Hals."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Die zweite Welle wird oft einen Ton zu hoch begonnen. Sie startet auf C, nicht auf D."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel nur die ersten drei Töne beider Wellen, einmal ab D, einmal ab C. So spürst du den Abstand, bevor du die ganze Welle spielst."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob die zweite Welle genau wie die erste klingt, nur etwas tiefer. Passt das nicht, hat sich ein Ton verschoben."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 68 laufen die Töne dicht hintereinander. Nimm 56, wenn der Finger beim F noch hängen bleibt."
+  },
+  {
+   "art": "Mut",
+   "text": "Zwei gleiche Wellen auf zwei Stufen zu spielen ist eine echte Melodieübung. Du bist hier schon beim Phrasieren."
+  }
+ ],
+ "27": [
+  {
+   "art": "Haltung",
+   "text": "Der Ringfinger wechselt die Saite, während das leere E klingt. Plane diesen Wechsel schon beim Ton davor."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Das G wird oft zu hastig angesprungen. Lass dem Anlauf seine Zeit, dann trifft der Finger den Ton."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel nur die ersten vier Töne und wiederhole sie. Das G hängst du erst an, wenn der Anlauf sicher sitzt."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör auf den Aufstieg zum G: Jeder Ton soll etwas höher wirken. Klingt einer wie der vorige, stimmt eine Zahl nicht."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 70 kommt das G schnell. Starte bei 60 und lass zuerst den Aufstieg sicher werden."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein Sprung nach oben gelingt nicht auf Anhieb. Ein paar verpasste Anläufe gehören dazu, bis der Finger weiss, wohin."
+  }
+ ],
+ "28": [
+  {
+   "art": "Haltung",
+   "text": "Für das F setzt du den Zeigefinger dicht vor das erste Bundstäbchen der dünnsten Saite. Drück nur so fest wie nötig."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Die Antwort kommt oft zu früh, weil man die Pause nicht aushält. Die Stille nach dem ersten Ton ist Teil der Frage."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Klopf zuerst nur den Rhythmus ohne Tonhöhen: ein Schlag, Lücke, dann zwei kurze. Die Tonhöhen kommen danach."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, wie der erste Ton allein steht und die Antwort in zwei schnellen Tönen folgt. Frage und Antwort sollen klar getrennt klingen."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 74 folgt die Antwort ohne Atem. Auf 60 hörst du, ob die Lücke gleich lang bleibt."
+  },
+  {
+   "art": "Mut",
+   "text": "Pausen in einer Melodie zu halten braucht Nerven. Wenn du hier hastest, übst du genau die richtige Sache."
+  }
+ ],
+ "29": [
+  {
+   "art": "Haltung",
+   "text": "Der Lagenwechsel geht aus dem Unterarm, nicht aus der Schulter. Der Daumen gleitet mit, die Hand bleibt locker."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Das F wird oben noch gesucht, obwohl die Hand zurück muss. Führ sie beim leeren E bewusst nach unten."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel den Weg nach oben und zurück ohne Rhythmus, nur als langsame Wanderung. Dann legst du den Takt darüber."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob G und A oben genauso klar klingen wie die tieferen Töne. Schnarrt es, drück etwas fester."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 76 kommt die Hilfslinie schnell. Nimm 60, bis der Lagenwechsel sicher trifft."
+  },
+  {
+   "art": "Mut",
+   "text": "Beim ersten Mal wirkt die Hilfslinie fremd. Nach einigen Wiederholungen gehört der Ton zur Reihe."
+  }
+ ],
+ "30": [
+  {
+   "art": "Haltung",
+   "text": "Der Unterarm führt die Hand zwischen G und A hin und her. Die Finger folgen locker."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der leise H im zweiten Takt wird oft vergessen oder zu laut gespielt. Er soll da sein, aber kaum auffallen."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Spiel zuerst nur 3 5 6 5 3 im Kreis, ohne die Pausen. Dann setzt du die Lücken wieder ein."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob das letzte E den Takt abrundet. Klingt es hart abgesetzt, spiel das H davor noch leiser."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 78 verlangt die Phrase einen Lagenwechsel pro Takt. Nimm 64, bis die Hand ihn blind findet."
+  },
+  {
+   "art": "Mut",
+   "text": "Der Kurs wird jetzt anspruchsvoll, und du bist trotzdem hier. Ein holpriger Durchgang ist ein Durchgang mehr."
+  }
+ ],
+ "31": [
+  {
+   "art": "Haltung",
+   "text": "Für die zwei D auf Saite 2 nutzt du links den Ringfinger, dazwischen greift der Zeigefinger das C. Die Hand bleibt entspannt."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Der erste Ton beginnt oft zu früh, weil man den Takt schon spürt. Die Töne sitzen zwischen den Schlägen, nie auf ihnen."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Klopf die Schläge laut mit dem Fuss und zupf nur auf dem Und. So hörst du, wie die Töne zwischen die Schläge fallen."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob die Töne wirklich im Zwischenraum liegen. Fallen sie mit dem Fuss zusammen, bist du auf der Zahl gelandet."
+  },
+  {
+   "art": "Tempo",
+   "text": "82 ist dicht. Bei 64 hörst du erst, ob jeder Ton genau zwischen den Fusstritten sitzt."
+  },
+  {
+   "art": "Mut",
+   "text": "Zwischen die Schläge zu spielen ist anfangs ungewohnt. Hast du den Fuss im Griff, trägt dich der Rhythmus."
+  }
+ ],
+ "32": [
+  {
+   "art": "Haltung",
+   "text": "Rechts zupft der Mittelfinger die dünnste Saite. Für die schnellen Töne D und H wechselst du Zeigefinger und Daumen ab."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Das pendelnde E wird gern zu laut, weil es immer wiederkommt. Spiel es als Anker, nicht als Hauptton."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Sprich die Tonnamen im Takt mit: E, H, E, D, E, C. Bleiben die Namen im Fluss, folgt der Griff."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, wie das E zwischen den anderen Tönen pendelt. Es bildet die Mitte, an die sich alles andere anlehnt."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 80 pendelt das E in Sechzehnteln. Bei 64 hörst du, ob die Abstände gleich lang sind."
+  },
+  {
+   "art": "Mut",
+   "text": "Ein langes Muster mit einem Ton, der ständig zurückkehrt, ermüdet den Kopf. Mach lieber kurze, saubere Runden als eine lange schlampige."
+  }
+ ],
+ "33": [
+  {
+   "art": "Haltung",
+   "text": "Die Akzente kommen aus dem Zupffinger, nicht aus der Schulter. Lass die linke Hand beim Wechsel zwischen G und D locker."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Wer 3+3+2 nicht zählt, rutscht in vier Zweiergruppen. Das Muster klingt dann gerade, obwohl es schief sein sollte."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Sprich die Silben «DA-da-da DA-da-da DA-da» und spiel die Töne dazu. Die Betonung zieht die Finger mit."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör auf den zweiten Akzent, er liegt nicht auf der Vier. Das Muster klingt nach Schwung, nicht nach Marsch."
+  },
+  {
+   "art": "Tempo",
+   "text": "88 verlangt gleichmässiges Zupfen. Starte bei 66, bis jeder Akzent ohne Zählen kommt."
+  },
+  {
+   "art": "Mut",
+   "text": "3+3+2 braucht Zeit im Ohr, bevor es sich selbstverständlich anfühlt. Zähl ruhig laut mit, solange du es brauchst."
+  }
+ ],
+ "34": [
+  {
+   "art": "Haltung",
+   "text": "Wechsle beim Zupfen konsequent zwischen Zeige- und Mittelfinger. Die Hand bleibt locker, die Schulter unten."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Beim Lagenwechsel wird oft gebremst. Nutze die leere Saite als Atempause für die linke Hand, dann bleibt das Tempo gleich."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Übe die beiden Wellen einzeln, je viermal, und spiel sie dann hintereinander. Die Übergänge zwischen den Wellen sind der heikle Punkt."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob alle Gruppen gleich lang klingen. Eine Gruppe, die kürzer wirkt, zeigt, dass du dort gehetzt hast."
+  },
+  {
+   "art": "Tempo",
+   "text": "Bei 90 laufen Sechzehntel im Fluss. Nimm 72, bis die Wellen ohne Nachdenken laufen."
+  },
+  {
+   "art": "Mut",
+   "text": "Zwei Wellen am Stück sind eine kleine Herausforderung. Verlierst du mittendrin den Faden, setz bei der nächsten Gruppe wieder ein."
+  }
+ ],
+ "35": [
+  {
+   "art": "Haltung",
+   "text": "Lass die Schultern unten und die Hände weich. Ein Finale mit Tempo gelingt nur, wenn nichts verkrampft."
+  },
+  {
+   "art": "Häufiger Fehler",
+   "text": "Zu schnell gestartet, und das Finale bricht in der Mitte ein. Wähle ein Tempo, das du bis zum letzten Ton hältst."
+  },
+  {
+   "art": "Übe-Idee",
+   "text": "Bau das Stück von hinten auf: erst die letzte Gruppe, dann die vorletzte dazu. So kennt dein Gehör den Schluss schon."
+  },
+  {
+   "art": "Hören",
+   "text": "Hör, ob die Töne wie Funken aufblitzen und nicht ineinander verlaufen. Jeder Ton braucht seinen eigenen Raum."
+  },
+  {
+   "art": "Tempo",
+   "text": "98 ist das höchste Ziel dieser Reise. Es lohnt sich, bei 60 zu beginnen und das Tempo in kleinen Schritten zu steigern."
+  },
+  {
+   "art": "Mut",
+   "text": "Du bist am Ende der Reise angekommen. Auch ein unfertiges Finale zeigt, wie viel du unterwegs gelernt hast."
+  }
+ ]
+}
