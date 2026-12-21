@@ -1,5 +1,5 @@
 {
- "stand": "21.12.2026 ~17:50 UTC",
+ "stand": "21.12.2026 ~18:00 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -152,6 +152,18 @@
    "titel": "Einmal einstellen, dann nie wieder",
    "hinweis": "Drei Klicks, danach läuft es ohne dich. Alles andere macht die Sitzung.",
    "items": [
+    {
+     "id": "pr_3507_mergen",
+     "titel": "PR #3507 mergen: Google-Titel bleiben ohne «| LuxeStyle»",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "warum": "Der Shop-Autopilot auf main hängt bei neuen Produkten «| LuxeStyle» an den Google-Titel und schreibt Werbetext mit WELCOME10 in die Google-Beschreibung. Beides verbietet Google. Heute habe ich bei 1'502 Google-Produkten den Zusatz entfernt; ohne diesen Merge kommt er bei neuer Ware wieder.",
+     "schritte": [
+      "[PR #3507 öffnen](https://github.com/allengchour-glitch/aban-news-landing/pull/3507) → unten **Merge pull request** → **Confirm merge**.",
+      "Rote «Workers Builds» sind auf main genauso rot und haben mit dieser Änderung nichts zu tun."
+     ],
+     "danach": "Ich messe am 23.12. selbst, ob neue Produkte ohne Zusatz ankommen, und nehme diese Karte dann weg."
+    },
     {
      "id": "uid_meta_einmal",
      "titel": "UID + Meta-Identität in einem Gang",

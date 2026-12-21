@@ -127,6 +127,13 @@ PRUEFUNGEN = [
     ("SEO-PREIS-TEST", ["python3", "automation/seo_preis_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("PREIS-BENCHMARK", ["python3", "automation/preis_benchmark.py", "--pruefen"], "exit", "--pruefen"),
     ("PREIS-BENCHMARK-TEST", ["python3", "automation/preis_benchmark.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Google-Vergleichspreis P (dropship/GOOGLE-PREIS-2112.md): einmalige Senkung weniger CJ-Angebote auf ≤ 0,99 × Google-Vergleichspreis (keine
+    # Dauerautomatik). Liest nur: jede gesenkte Variante (Ledger dropship/google-preis-2112/ledger.tsv, ohne Zurückgesetzte) steht ≥ Boden (EK live, dieselbe
+    # Quelle wie die Rückholer) und ohne Streichpreis — sonst ⚠️-Zeile (Exit 1; Exit 3 = unklar/kein Shop), Art «wache» (Name nicht doppelt). Selbsttest (Attrappen-Shop,
+    # Wegwerf-Ordner) + Mutationsprobe (Kopie an anderem Pfad, 72 Mutanten; Prüfer 21.12.: +8, u. a. Teil-Rückweg NUR=…).
+    ("GOOGLE-PREIS", ["python3", "automation/google_preis_2112.py", "--pruefen"], "wache", "--pruefen"),
+    ("GOOGLE-PREIS-TEST", ["python3", "automation/google_preis_2112.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("GOOGLE-PREIS-MUTATION", ["python3", "automation/google_preis_2112.py", "--mutation"], "exit", "--mutation"),
     # 21.12.2026 Google-Titel T1 (dropship/GOOGLE-TITEL-2112.md): Shop-Zusatz «| LuxeStyle (CH)» im SEO-Titel = Google-Titel. Liest nur (Bulk-Export ≤ 6 h aus
     # dem Cache): Zusatz im Google-Kanal je Klasse (offen/Kontrollgruppe/Ruhefrist/gesperrt/Impressionen/POD), Rückfall (Ledger-Produkte nach > 24 h wieder mit
     # Zusatz → ⚠️), nach Abschluss der Wellen auch Neuware > 48 h unbearbeitet (> 50 → ⚠️), Varianten mit Code/EN als Kennzahl (T2). Selbsttest + Mutationsprobe.
@@ -185,6 +192,11 @@ PRUEFUNGEN = [
     # Shopping-Auswahl und bekam 9 bezahlte Klicks, obwohl der Betreiber CH-Lager-Ware nicht beworben haben will. Regel CH_LAGER_TAGS in tools/ads_kandidaten.py
     # (eigener Grund «ch_lager_nicht_bewerben»); der Selbsttest hat je Tag einen Fall, in dem NUR die Regel entscheidet, und lief am 21.12. gegen 4 Mutanten rot.
     ("ADS-KANDIDATEN-TEST", ["python3", "tools/ads_kandidaten.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Tagesstand der bezahlten Werbung (tools/ads_tagesstand.py, dropship/ADS-AUTOMATION-2112.md §9–§11): Ledger dropship/_ads_tagesstand.tsv, das nur die Sitzung
+    # füllt (Routine «Werbe-Wache täglich», Konnektoren); Ampel «ADS:» im Keepalive. Selbsttest (165 Prüfungen, Befehle an einer Kopie an anderem Pfad, kein Netz, echtes Ledger
+    # Byte für Byte unverändert) und Mutationsprobe (91 Mutanten, je Schutzbedingung einer: Deckel, nur CHF, eingeschaltet ohne Budget, Stand > 36 h, leeres Ledger = unklar …; ≈ 85 s).
+    ("ADS-TAGESSTAND-TEST", ["python3", "tools/ads_tagesstand.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("ADS-TAGESSTAND-MUTATION", ["python3", "tools/ads_tagesstand.py", "--mutation"], "exit", "--mutation"),
     # 21.12.2026 Versand-Stillstand ohne Fehlalarm bei abgeschlossenen Bestellungen: #1061 (von CJ erstattet, in Shopify ganz erstattet) rief vier Tage lang
     # «⛔ VERSAND STEHT STILL … JETZT Iris melden». Regel ist_abgeschlossen() in automation/versand_stillstand.py (REFUNDED oder storniert; Teil-Erstattung bleibt offen),
     # Kandidatenwahl als reine Funktion; der Selbsttest hat je Bedingung einen Fall und lief am 21.12. gegen 8 Mutanten rot.
@@ -247,6 +259,29 @@ PRUEFUNGEN = [
     # überschreibt den Bericht dropship/ACTIONS-ZEITPLAN.md. Art «bekannt»: Exit 1 = nur Ursachen aus dropship/_actions_bekannt.tsv → ✅-Hinweis, Exit 2 (UNBEKANNT) / 3 (unklar) = ⚠️.
     ("ACTIONS-ZEITPLAN-TEST", ["python3", "automation/actions_zeitplan_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("ACTIONS-ZEITPLAN", ["python3", "automation/actions_zeitplan_wache.py", "--wache"], "bekannt", "--wache"),
+    # 21.12.2026 Index-Automatik (Betreiber «index in 24 h automatisieren», dropship/INDEX-AUTOMATIK-2112.md): die tägliche Index-Runde läuft über die Routine «Index-Runde täglich» und den
+    # Workflow .claude/workflows/index-runde.js (Skill betreiber-seite, Abschnitt A0). Drei hermetische Selbsttests — kein Netz, schreiben nur in Wegwerf-Ordner, jeder läuft über eine Kopie
+    # an einem anderen Pfad: Ausschlussliste (Fenster 14 Tage, Status «angeboten», Pfadform, fail-closed bei fehlendem Ledger), die Ampelzeile INDEX-AUTOMATIK des Keepalive (je Zweig ein
+    # Fall, Uhrzeit eingespritzt) und der Trockenlauf des Workflow-Skripts mit Attrappen (Fenster, Saison je Stichtag, Probelauf, kein fest verdrahtetes Datum; Gegenprobe: 23 verschlechterte
+    # Skripte müssen auffallen — wird das Skript umgebaut, die Liste VERSCHLECHTERT im Werkzeug nachziehen). Mutationsproben von Hand mit --mutation (21.12.: 50/50, 34/34, 36/36).
+    ("INDEX-AUSSCHLUSS-TEST", ["python3", "tools/index_ausschluss.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("INDEX-AUTOMATIK-TEST", ["python3", "automation/index_automatik_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("INDEX-WORKFLOW-TEST", [NODE, "tools/workflow_trockenlauf.mjs", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Meta-One-Entscheid (dropship/META-ONE-2112.md, Betreiber 18.12. «läuft es bis 23.12. gut, bleibe ich, sonst kündigen»): Regel BLEIBEN bei ≥ 1 Meta-Kauf oder
+    # (≥ 100 Sitzungen und ≥ 3 Körbe, Schweiz+Liechtenstein), die Welle lm.facebook.com ohne UTM zählt nie. Hermetisch (kein Netz, Attrappen, Wegwerf-Ordner, Kommandozeile nur auf
+    # einer Kopie, Gegenprobe auf einer Kopie an einem anderen Pfad) + Mutationsprobe je Schutzbedingung (21.12.: 87 Prüfungen, 32/32 Mutanten erkannt, ≈ 15 s).
+    ("META-ONE-TEST", ["python3", "tools/meta_one_messung.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("META-ONE-MUTATION", ["python3", "tools/meta_one_messung.py", "--mutation"], "exit", "--mutation"),
+    # 21.12.2026 Reel-Musik (Suno «Licht auf Gold» + 5 Mixkit-Stücke, dropship/SUNO-MUSIK-2112.md). MUSIK-INVENTAR liest nur: jede Audiodatei in automation/music/ hat eine
+    # CREDITS-Zeile mit Quelle/Lizenz und einen Stimmungs-Eintrag (Pool, Winter, «ruht» mit Grund oder gesperrt), kein gesperrtes Stück ist wählbar (Reel-Motor und Bild-Reels
+    # werden dafür ausgeführt), jedes Pool-Stück hat Tempo, Länge und ein Fenster mit ≥ 12 s Musik bis zum hörbaren Ende. Dazu die hermetischen Selbsttests (Kopien in Wegwerf-
+    # Ordnern, kein Netz): Aufnahme-Werkzeug (Gegenproben still/kurz/gesperrt/ohne Lizenz/zweiter Aufruf), «kein stiller Schluss» über alle Musik-Stellen (Auswahl JS+PY,
+    # make_reel.sh und musik_tauschen.py mit echtem Render, Verdrahtung, einstiege.py) und die Musik-Wahl v3. Mutationsproben von Hand mit --mutation.
+    ("MUSIK-INVENTAR", ["python3", "tools/musik_inventar.py"], "wache", "musik_inventar.py"),
+    ("MUSIK-INVENTAR-TEST", ["python3", "tools/musik_inventar.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("MUSIK-AUFNEHMEN-TEST", ["python3", "tools/musik_aufnehmen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("MUSIK-REICHT-TEST", ["python3", "automation/musik_reicht_test.py"], "exit", "_test.py"),
+    ("MUSIK-WAHL-TEST", [NODE, "automation/lib/musik_wahl.mjs", "--selbsttest"], "exit", "--selbsttest"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

@@ -158,3 +158,8 @@ trig_01Js7bgAuYJpZHYfssKT8ohf	einmal	2026-12-23T18:00:00Z	Meta One: bleiben oder
 # trig_014AWnT1TSnjdfVuQ9wJdyqw | CRON_TZ=Europe/Zurich 37 5 * * * | Auswahl-Lauf täglich prüfen | frische Sitzung, keine Konnektoren, Prompt nennt mcp__github__ (abgeschaltet)
 # trig_01V6qnrrKBSNQEzHzGc64VDp | CRON_TZ=Europe/Zurich 23 6 * * 1 | Mengenrabatt wöchentlich messen | frische Sitzung, keine Konnektoren, Prompt nennt merge_pull_request (abgeschaltet)
 # trig_014aHh82mkc8RPpV1bQ3Qvzd | CRON_TZ=Europe/Zurich 43 3 * * 1 | Krypto-Wochenroutine | frische Sitzung, keine Konnektoren, Prompt nennt mcp__github__actions_list (abgeschaltet)
+trig_01NmFm1iVhxVxqSc64Zo1iBx	einmal	2026-12-23T08:47:00Z	Google-Titel Welle 1 prüfen + Welle 2	30 Ledger-Angebote Merchant, --pruefen, WebFetch; dann frei.txt bis=2027-01-31 deckel=3000; PR #3507 gemergt?
+trig_01Ngjhsqa1WsnRbVuTHp5fEu	einmal	2026-12-29T09:13:00Z	Google-Titel 7-Tage-Messung	Versand/Probleme/Rückfall gegen basis_2112.json; hält alles → impressionen=ja
+trig_01MzQedthq3biqhSSTX2HxdF	einmal	2027-01-04T09:21:00Z	Google-Preise 14-Tage-Messung	4 Angebote: Vergleichspreis neu, Leistung 22.12.–03.01., Bestellungen; GOOGLE-PREIS ✅
+trig_01PnRu1GGeRSyUviwMo1y8hk	einmal	2027-01-13T09:17:00Z	Google-Titel 14-Tage-Vergleich	behandelt vs. sha1-Kontrollgruppe und Vorperiode; Rückweg nur bei >30 % unter Trend UND Probleme steigen
+trig_01TuPCLivv3Gz9wKN5szsRnL	einmal	2027-01-19T09:19:00Z	Google-Titel Schlussmessung	28 T; ab 20.01. Kontrollgruppe mitbehandeln, wenn nicht schlechter
