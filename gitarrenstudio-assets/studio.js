@@ -197,6 +197,7 @@
   function rhythm(){
     const keys=bar==='ab'?['a','b']:[bar];
     pattern=keys.map(k=>l[k]).join('');
+    window.GriffTrainer?.lektion(pattern);
     const noteKeys=(l.solo?Object.keys(SAITE):['K','T','g','S','N','X','E','A','D']).filter(k=>pattern.includes(k));
     const steps=l.a.length;
     const chord=noteKeys.find(k=>tab[k]);
@@ -851,6 +852,15 @@
     }
   });
   window.addEventListener('pagehide',()=>{if(pop.open)pop.close();stop()});
+  window.GriffTrainer?.binden({
+    vorbereiten(){stop();reiseUI.stopMic();$('mehr').open=false},
+    lupe(k){
+      const i=pattern.indexOf(k);
+      if(i>=0&&!$('magnify').disabled)detail(i,cells[i],false,true,true);
+    },
+    stand:()=>({action,serial,echo:mode==='echo'&&$('echoInfo').dataset.phase==='answer',
+      index:cells.findIndex(c=>c.classList.contains('on'))})
+  });
   const context=()=>({nr,l,action,bpm,data,mode,bar,active:reise});
   const probe=Bandprobe.init({
     get:context,stop,select,pace:speed,save:()=>{store();complete();chapters()},

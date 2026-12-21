@@ -1,6 +1,5 @@
-/* Live-Lehrer: hört dauerhaft zu, auch wenn du andere Knöpfe klickst,
-   misst nur Zeitpunkte von Anschlägen und schätzt daraus und aus deinem
-   Fortschritt dein Können. Alles bleibt im Browser, keine Aufnahme. */
+/* Der Live-Lehrer teilt einen Mikrofonstrom für Rhythmus und Akkorde.
+   Gespeichert werden ausschliesslich Einstellungen und Übungsergebnisse. */
 window.Livebegleiter=(()=>{
   'use strict';
   const K='aban.livebegleiter.v1';
@@ -37,7 +36,7 @@ window.Livebegleiter=(()=>{
     return {geuebt,hoechste,schnitt};
   }
   // Einschätzung aus Fortschritt und Live-Timing. Ohne Daten bleibt sie offen.
-  function einschaetzen(f,timing){
+  function einschaetzen(f,timing,griffe=null){
     let p=0,gruende=[];
     if(f.geuebt>=3){p+=1;gruende.push(f.geuebt+' Lektionen geübt')}
     if(f.geuebt>=12)p+=1;
@@ -48,6 +47,10 @@ window.Livebegleiter=(()=>{
       gruende.push('live '+timing+' % im Raster');
       if(timing>=85)p+=1;else if(timing<55)p-=1;
     }
+    if(timing!==null&&griffe!==null){
+      gruende.push(griffe+' % Zielakkorde getroffen');
+      if(griffe>=85)p++;else if(griffe<55)p--;
+    }
     if(!gruende.length)return null;
     const stufe=Math.max(0,Math.min(3,p<=0?0:p<=2?1:p<=4?2:3));
     return {stufe,name:STUFEN[stufe],gruende};
@@ -55,7 +58,9 @@ window.Livebegleiter=(()=>{
   function liveSchnitt(){const w=zustand.werte.slice(-12);return w.length>=1?Math.round(w.reduce((a,b)=>a+b,0)/w.length):null}
 
   /* Anzeige und Mikrofon. */
-  let eigen=false,leiste=null,text=null,knopf=null,mic=null,pausiert=false,zeiten=[],letzte=0,ruhe=null;
+  let leiste,text,knopf,mic,anfordern,anfrage,ruhe,ablauf;
+  let zeiten=[],letzte=-1,pausen=0,fehler='';
+  const trainer=window.GriffTrainer;
   function rat(r){
     if(r.prozent>=85)return 'Sehr ruhig im Takt.';
     if(r.neigung<=-20)return 'Du eilst leicht. Warte auf den Klick.';
@@ -64,15 +69,21 @@ window.Livebegleiter=(()=>{
   }
   function zeigen(nachricht){
     if(!leiste)return;
-    const e=einschaetzen(fortschritt(),liveSchnitt());
-    text.textContent=(pausiert?'Pause, ein anderer Test nutzt das Mikrofon. ':nachricht||(mic?'Hört zu. Spiel mit.':'Tippe, um das Mikrofon zu starten.'))+(e?' · Stufe: '+e.name:' · Stufe: noch offen');
-    leiste.title=e?'Daniel schätzt dich ein: '+e.name+' ('+e.gruende.join(', ')+')':'';
-    if(e&&e.stufe!==zustand.stufe){
+    const e=einschaetzen(fortschritt(),liveSchnitt(),trainer?.sicherheit());
+    const hinweis=pausen?'Pause während des Mikrofontests.':anfrage?'Mikrofon wird gestartet …':
+      !mic?fehler||'Tippe zum Starten.':[trainer?.kurz(),nachricht].filter(Boolean).join(' ')||'Hört zu. Spiel mit.';
+    text.textContent=hinweis+(e?' · '+e.name:'');
+    leiste.dataset.an=mic?'ja':'nein';
+    leiste.title=e?'Einschätzung · '+e.gruende.join(', '):'Live-Lehrer';
+    if(e&&e.stufe!==zustand.stufe&&mic&&!trainer?.offen){
       const vorher=zustand.stufe;zustand.stufe=e.stufe;merken();
-      if(vorher>=0&&mic)window.FragDaniel?.vorlesen('Ich höre, du bist jetzt auf der Stufe '+e.name+'.',true);
       const f=document.getElementById('fortgeschritten');
-      if(e.stufe>=2&&f&&f.getAttribute('aria-pressed')!=='true'&&vorher<2)text.textContent+=' · Tipp: Grundlagen unter «Mehr» ausblenden.';
+      if(e.stufe>=2&&f&&f.getAttribute('aria-pressed')!=='true'&&vorher<2)text.textContent+=' · Grundlagen unter «Mehr» ausblendbar.';
     }
+  }
+  function treffer(){
+    zeigen();
+    clearTimeout(ablauf);ablauf=setTimeout(()=>zeigen(),9600);
   }
   function phraseFertig(){
     const r=bewerten(zeiten,tempo());zeiten=[];
@@ -80,16 +91,37 @@ window.Livebegleiter=(()=>{
     zustand.werte.push(r.prozent);merken();
     zeigen(r.prozent+' % im Raster ('+r.n+' Abstände). '+rat(r));
   }
-  async function starten(){
-    if(mic||pausiert)return;
+  function freigeben(m){
+    if(!m)return;
+    clearInterval(m.takt);
+    m.s?.getTracks().forEach(x=>x.stop());
+    if(m.ctx&&m.ctx.state!=='closed')m.ctx.close().catch(()=>{});
+  }
+  async function starten(einmal=false){
+    if(mic||anfrage)return;
+    if(pausen){trainer?.mikro('Beende zuerst den anderen Mikrofontest.');return}
+    const lauf=anfrage={einmal};
+    fehler='';knopfZeigen();
     try{
-      eigen=true;let s;try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}finally{eigen=false}
-      const ctx=new (window.AudioContext||window.webkitAudioContext)();
-      const an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(s).connect(an);
-      const buf=new Float32Array(an.fftSize),sr=ctx.sampleRate;let boden=0.01;
+      const ctx=lauf.ctx=new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+      const s=lauf.s=await anfordern({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+      if(anfrage!==lauf||document.hidden){freigeben(lauf);if(anfrage===lauf)stoppen(true);return}
+      const quelle=ctx.createMediaStreamSource(s),an=ctx.createAnalyser();
+      const sr=ctx.sampleRate;
+      an.fftSize=sr>48000?4096:2048;quelle.connect(an);
+      const hoeren=trainer?.eingang(ctx,quelle,treffer),buf=new Float32Array(an.fftSize);
+      let boden=0.01;
+      const ende=()=>{if(mic===lauf)stoppen(false,'Mikrofon getrennt. Starte es erneut.')};
+      s.getAudioTracks().forEach(t=>t.addEventListener('ended',ende,{once:true}));
       // Der Anschlag wird auf das Sample genau zurückgerechnet; verspätete Abfragen verschieben ihn nicht.
-      const takt=setInterval(()=>{
+      lauf.takt=setInterval(()=>{
         const ende=ctx.currentTime;an.getFloatTimeDomainData(buf);
+        hoeren?.(buf);
+        if(lauf.einmal||trainer?.offen||trainer?.ausgabe||document.body.dataset.lehrer==='talk'||window.speechSynthesis?.speaking){
+          if(zeiten.length){clearTimeout(ruhe);zeiten=[]}
+          return;
+        }
         let q=0;for(const v of buf)q+=v*v;const rms=Math.sqrt(q/buf.length);
         const schwelle=Math.max(0.05,boden*4),B=Math.round(sr*0.005),spitzen=[];
         for(let j=0;j+B<=buf.length;j+=B){let m=0;for(let k=j;k<j+B;k++)m=Math.max(m,Math.abs(buf[k]));spitzen.push(m)}
@@ -103,51 +135,77 @@ window.Livebegleiter=(()=>{
         }
         boden=boden*0.98+Math.min(rms,schwelle)*0.02;
       },15);
-      mic={s,ctx,takt};zustand.an=true;merken();knopfZeigen();zeigen();
-    }catch(_){zeigen('Kein Mikrofon erlaubt. Live-Lehrer bleibt aus.');zustand.an=false;merken();knopfZeigen()}
+      mic=lauf;anfrage=null;
+      if(!einmal){zustand.an=true;merken()}
+      knopfZeigen();zeigen();
+    }catch(err){
+      if(anfrage!==lauf)return;
+      stoppen(false,err.name==='NotAllowedError'?'Erlaube in den Website-Einstellungen das Mikrofon und versuch es erneut.':'Kein Mikrofon verfügbar. Prüfe die Verbindung und versuch es erneut.');
+    }
   }
-  function stoppen(behalten){
-    if(mic){clearInterval(mic.takt);mic.s.getTracks().forEach(x=>x.stop());mic.ctx.close().catch(()=>{});mic=null}
-    clearTimeout(ruhe);zeiten=[];
+  function stoppen(behalten=false,nachricht=''){
+    const lauf=mic||anfrage;
+    mic=anfrage=null;freigeben(lauf);
+    clearTimeout(ruhe);clearTimeout(ablauf);zeiten=[];letzte=-1;
     if(!behalten){zustand.an=false;merken()}
-    knopfZeigen();zeigen();
+    fehler=lauf?.einmal?'':nachricht;knopfZeigen(nachricht);zeigen();
   }
-  function knopfZeigen(){
-    if(knopf){knopf.setAttribute('aria-pressed',String(zustand.an));knopf.textContent=zustand.an?'Live-Lehrer: aus':'Live-Lehrer: immer zuhören'}
-    if(leiste)leiste.hidden=!zustand.an;
+  function knopfZeigen(hinweis=fehler){
+    if(knopf){
+      knopf.setAttribute('aria-pressed',String(!!zustand.an));
+      knopf.textContent=anfrage?'Anfrage abbrechen':zustand.an?'Live-Lehrer ausschalten':'Live-Lehrer dauerhaft starten';
+    }
+    if(leiste)leiste.hidden=!zustand.an&&!fehler;
+    trainer?.mikro(hinweis);
   }
   function bauen(){
     const liste=document.querySelector('#mehr .mehrListe');
     if(liste&&!document.getElementById('liveImmer')){
       knopf=document.createElement('button');knopf.id='liveImmer';knopf.className='text';
-      knopf.onclick=()=>{if(zustand.an)stoppen();else{zustand.an=true;merken();knopfZeigen();starten()}};
+      knopf.onclick=()=>{if(zustand.an||anfrage)stoppen();else starten()};
       liste.prepend(knopf);
     }
-    leiste=document.createElement('button');leiste.type='button';leiste.id='liveLeiste';
-    leiste.setAttribute('aria-live','polite');
-    leiste.innerHTML='<i aria-hidden="true"></i><span></span>';
+    leiste=document.createElement('div');leiste.id='liveLeiste';
+    leiste.innerHTML='<button type="button"><i aria-hidden="true"></i><span aria-live="polite"></span></button><button type="button" aria-label="Live-Lehrer ausschalten">×</button>';
     text=leiste.querySelector('span');
-    leiste.onclick=()=>{if(!mic)starten()};
+    leiste.firstChild.onclick=()=>{if(!mic)starten();else trainer?.anzeigen()};
+    leiste.lastChild.onclick=()=>stoppen();
     document.body.append(leiste);
-    // Andere Mikrofon-Tests haben Vorrang: der Live-Lehrer pausiert, bis deren Mikrofon wieder aus ist.
+    // Während eines anderen Mikrofontests auch bei überlappenden Anfragen
+    // oder verweigerter Freigabe höchstens einmal wieder einschalten.
     const md=navigator.mediaDevices;
-    if(md&&md.getUserMedia&&!md.__live){
-      const orig=md.getUserMedia.bind(md);md.__live=true;
+    if(md?.getUserMedia){
+      anfordern=md.getUserMedia.bind(md);
+      const fertig=()=>{if(--pausen===0){if(zustand.an&&!document.hidden)starten();else zeigen()}};
       md.getUserMedia=async c=>{
-        if(eigen)return orig(c);
-        if(mic){pausiert=true;stoppen(true)}
-        const s=await orig(c);
-        const warten=setInterval(()=>{
-          if(s.getTracks().every(t=>t.readyState==='ended')){clearInterval(warten);if(pausiert){pausiert=false;if(zustand.an)starten();else zeigen()}}
-        },500);
-        return s;
+        if(!c?.audio)return anfordern(c);
+        pausen++;if(mic||anfrage)stoppen(true);
+        try{
+          const s=await anfordern(c);
+          const warten=setInterval(()=>{
+            if(s.getAudioTracks().every(t=>t.readyState==='ended')){clearInterval(warten);fertig()}
+          },400);
+          return s;
+        }catch(err){fertig();throw err}
       };
     }
+    function fortsetzen(){
+      if(!zustand.an||trainer?.offen||document.hidden)return;
+      navigator.permissions?.query({name:'microphone'}).then(p=>{
+        if(p.state==='granted'&&zustand.an&&!document.hidden&&!trainer?.offen)starten();
+      }).catch(()=>{});
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stoppen(true);else fortsetzen()});
+    window.addEventListener('pagehide',()=>stoppen(true));
     knopfZeigen();zeigen();
-    if(zustand.an)navigator.permissions?.query({name:'microphone'}).then(p=>{if(p.state==='granted')starten()}).catch(()=>{});
+    const params=new URL(location.href).searchParams;
+    if(!params.has('akkord')&&!params.has('live'))fortsetzen();
   }
   if(typeof document!=='undefined'){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bauen);else bauen();
   }
-  return Object.freeze({bewerten,einschaetzen,fortschritt,starten,stoppen,stufen:STUFEN,get an(){return zustand.an},get hoert(){return !!mic}});
+  return Object.freeze({bewerten,einschaetzen,fortschritt,starten,stoppen,stufen:STUFEN,
+    aktualisieren(){if(mic){clearTimeout(ruhe);zeiten=[];zeigen()}},
+    get an(){return zustand.an},get dauerhaft(){return !!zustand.an},
+    get wartet(){return !!anfrage},get hoert(){return !!mic}});
 })();

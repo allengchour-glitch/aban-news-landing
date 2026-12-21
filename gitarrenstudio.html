@@ -19,6 +19,7 @@
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=3">
+<link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -192,6 +193,7 @@
 <button id="teach" disabled><svg><use href="#speaker"/></svg><span>Unterricht starten</span></button>
 <button id="liveClass"><svg><use href="#mic"/></svg>Live üben</button>
 <details id="mehr"><summary aria-label="Weitere Werkzeuge"><span aria-hidden="true">⋯</span> Mehr</summary><div class="mehrListe">
+<button id="griffMehr" aria-haspopup="dialog"><svg><use href="#mic"/></svg>Akkordtrainer</button>
 <button id="magnify" aria-controls="detail" disabled><svg><use href="#time"/></svg>Zeitlupe</button>
 <div id="beatTools" hidden>
 <button id="perLive"><svg><use href="#wave"/></svg>Live-Timing</button>
@@ -201,6 +203,7 @@
 <button id="fortgeschritten" class="text" aria-pressed="false">Fortgeschritten: Grundlagen ausblenden</button>
 </div></details>
 </div>
+<button id="griffAuf" aria-haspopup="dialog" hidden><svg><use href="#wave"/></svg>Akkorde prüfen<span></span><svg><use href="#next"/></svg></button>
 <div id="reiseAktionen" hidden>
   <div class="reiseLeiste"><button id="reiseQuiz"><svg><use href="#wave"/></svg>Hörtest</button><button id="reiseSprache" aria-controls="reiseHinweis" aria-expanded="false"><svg><use href="#mic"/></svg><span>Sprachsteuerung</span></button><a href="gitarrenstudio-assets/Uebungsreise.pdf" download="Uebungsreise.pdf">Heft ↓</a></div>
   <div id="bandBogen">
@@ -339,6 +342,33 @@
 <p class="stueckFuss">Daniel zählt vor jedem Durchgang ein. Ein Teil läuft in Schleife, bis du stoppst.</p>
 </div>
 </dialog>
+<dialog id="griffStudio" aria-labelledby="griffTitel">
+  <div class="griffReihe"><div><small class="griffKopf">DANIEL · LIVE</small><h2 id="griffTitel" tabindex="-1" autofocus>Akkordtrainer</h2></div>
+    <button id="griffZu" class="dismiss" aria-label="Akkordtrainer schliessen"><svg><use href="#close"/></svg></button></div>
+  <div class="griffReihe griffWerte">
+    <label>Dein Ziel<select id="griffZiel" aria-label="Zielakkord"></select></label>
+    <div>Gehört<output id="griffIst" aria-live="polite">–</output></div>
+  </div>
+  <div id="griffBild" role="group" aria-label="Saiten von tief nach hoch. Antippen zum Anhören."></div>
+  <div class="griffLegende"><b>1</b> Zeige · <b>2</b> Mittel · <b>3</b> Ring · ○ leer · × auslassen</div>
+  <div class="griffReihe griffReferenz">
+    <button id="griffKlang"><svg><use href="#play"/></svg>Anhören</button>
+    <button id="griffLupe" hidden>3D-Griff</button>
+    <button id="griffTipp"><svg><use href="#speaker"/></svg>Tipp</button>
+  </div>
+  <div class="griffAntwort" role="status"><strong id="griffBefund"></strong><p id="griffRat"></p></div>
+  <div class="griffReihe griffAktion">
+    <button id="griffStart"><svg><use href="#mic"/></svg>Mikrofon starten</button>
+    <button id="griffStop" hidden>Mikro aus</button>
+    <button id="griffWeiter" hidden></button>
+  </div>
+  <div class="griffReihe griffOptionen">
+    <label><input type="checkbox" id="griffAuto"> Tipps vorlesen</label>
+    <span id="griffSerie"></span>
+  </div>
+  <p class="griffHinweis" id="griffStatus"></p>
+  <p class="griffHinweis">Ohne Kapo in Standardstimmung. Nutze Kopfhörer. Der Ton wird nur hier ausgewertet und nicht gespeichert.</p>
+</dialog>
 <dialog id="pop" aria-labelledby="modalTitle">
 <div class="row"><h2 id="modalTitle"></h2><button class="dismiss" aria-label="Schliessen"><svg><use href="#close"/></svg></button></div>
 <div id="body"></div>
@@ -353,13 +383,13 @@
 <script src="gitarrenstudio-assets/percussion.js?v=1"></script>
 <script src="gitarrenstudio-assets/meister.js?v=2"></script>
 <script src="gitarrenstudio-assets/profi.js?v=2"></script>
-<script src="gitarrenstudio-assets/beatcheck.js?v=6"></script>
+<script src="gitarrenstudio-assets/beatcheck.js?v=7"></script>
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/akustik.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
 <script src="gitarrenstudio-assets/begleitung.js?v=2"></script>
-<script src="gitarrenstudio-assets/audio.js?v=13"></script>
+<script src="gitarrenstudio-assets/audio.js?v=14"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=4"></script>
@@ -368,7 +398,7 @@
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
 <script src="gitarrenstudio-assets/unterricht.js?v=13"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=14"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=15"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=6"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=6"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
@@ -377,8 +407,11 @@
 <script src="gitarrenstudio-assets/ue5.js?v=3"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=3"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=2"></script>
-<script src="gitarrenstudio-assets/livebegleiter.js?v=1"></script>
-<script src="gitarrenstudio-assets/studio.js?v=24"></script>
+<script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
+<script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/grifftrainer.js?v=2"></script>
+<script src="gitarrenstudio-assets/livebegleiter.js?v=2"></script>
+<script src="gitarrenstudio-assets/studio.js?v=25"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>

@@ -1,0 +1,63 @@
+/* Akkordtrainer · dicke E-Saite links, erster Bund oben */
+#griffAuf{margin-top:10px;width:100%;background:#17322d;border:1px solid #396256;color:#c3f9e9}
+#griffAuf span{margin-left:auto;color:var(--tap);font-variant-numeric:tabular-nums}
+.teaching #griffAuf{display:none}
+#griffStudio{--treffer:var(--tap);width:min(94vw,450px);padding:clamp(12px,4vw,20px);background:linear-gradient(160deg,#1f322e,#15221e 36%,#111a17);box-shadow:0 20px 80px #0009;line-height:1.35}
+#griffStudio[data-treffer=ja]{--treffer:var(--green)}
+#griffStudio[data-treffer=probe]{--treffer:var(--gold)}
+#griffStudio[data-treffer=offen]{--treffer:#c3cfc9}
+.griffReihe{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.griffKopf{font-size:11px;letter-spacing:.16em;color:var(--tap);font-weight:800}
+#griffTitel{font-size:23px;margin:1px 0 0;line-height:1.2}
+.griffWerte{margin-top:14px}
+.griffWerte>*{flex:1;min-width:0;color:#bfcdc7;font-size:12px;font-weight:650}
+#griffZiel,#griffIst{display:block;box-sizing:border-box;width:100%;height:43px;line-height:41px;background:#0c1513;border:1px solid #39524a;border-radius:10px;font-size:19px;font-weight:760;color:var(--text);padding:0 10px;margin-top:4px}
+#griffIst{color:var(--treffer);border-color:#2b413a}
+#griffBild{display:grid;grid-template-columns:repeat(6,1fr);margin:11px 0 4px;background:#0e1815;border:1px solid var(--line);border-radius:13px;padding:5px 7px 9px}
+#griffBild button{--saite:2px;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;border-radius:7px;color:#e3eeea}
+#griffBild button:nth-child(n+4){--saite:1px}
+#griffBild button:disabled{opacity:.58}
+#griffBild button:enabled:is(:hover,:active){background:#274940}
+#griffBild button.pruefen{background:#f8ba6529;color:var(--gold);outline:1px solid var(--gold)}
+#griffBild span{line-height:16px;height:19px;color:#abd5c8;font-size:16px;font-weight:500;border-bottom:3px solid #d7ccb2}
+#griffBild i{position:relative;display:grid;place-items:center;height:clamp(25px,4dvh,34px);border-bottom:1px solid #82958d}
+#griffBild i:before{content:"";position:absolute;inset-block:0;width:var(--saite);background:#adc7ba}
+#griffBild em{position:relative;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--green);color:#102115;font-style:normal;font-weight:800;box-shadow:0 1px 3px #07120c}
+.griffReferenz button,.griffAktion button{flex:1 1 auto;gap:5px;min-width:0;padding:0 6px;background:#253630;color:#e6f5ee;border:1px solid #3a5048}
+#griffTipp[aria-pressed=true],#griffWeiter{color:#112b22;background:var(--tap)}
+.griffAntwort{margin:13px 0;padding-left:12px;border-left:3px solid var(--treffer);font-size:15px}
+#griffBefund{color:var(--treffer);font-size:16px}
+#griffRat{margin:3px 0 0}
+#griffStart{color:#0d2317;background:var(--green);font-size:16px}
+#griffStop{color:#ffc2a4;background:#392822;border-color:#694337}
+.griffAktion button{min-height:47px}
+.griffOptionen{font-size:13px;font-weight:650;color:#d2e6dc;flex-wrap:wrap}
+.griffOptionen label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+#griffAuto{width:18px;height:18px;accent-color:var(--green);margin:0}
+#griffSerie{color:var(--green);font-variant-numeric:tabular-nums}
+.griffHinweis{font-size:12px;color:var(--grey);margin:5px 0 0}
+#griffStatus{color:#c6d8cf;margin-top:0}
+#liveLeiste{padding:3px 5px 3px 10px;gap:3px}
+#liveLeiste button{font:inherit;color:inherit;padding:3px;white-space:normal;text-align:left}
+#liveLeiste button:last-child{width:40px;flex:none;font-size:24px}
+#liveLeiste[data-an=nein] i{animation:none;background:var(--gold)}
+@media(max-width:365px){
+ .griffReihe{gap:5px}
+ .griffReferenz button,.griffAktion button{font-size:12px;padding:0 4px}
+ .griffAntwort{font-size:14px}
+ .griffOptionen{font-size:12px}
+}
+@media(max-height:720px){
+ .griffWerte,#griffBild,.griffAntwort{margin-block:8px}
+ #griffTitel{font-size:20px}
+}
+
+.griffLegende{margin-bottom:10px;font-size:clamp(11px,3.3vw,13px);color:#c3d5ca;text-align:center}
+#griffBild em[data-finger="1"]{background:#7cebd1}
+#griffBild em[data-finger="2"]{background:#9cdbf3}
+#griffBild em[data-finger="3"]{background:#f4a8bb}
+#griffBild button.pruefen em{background:var(--gold)}
+.griffLegende b{color:#7cebd1}
+.griffLegende b:nth-child(2){color:#9cdbf3}
+.griffLegende b:nth-child(3){color:#f4a8bb}
+#griffTitel:focus{outline:none}

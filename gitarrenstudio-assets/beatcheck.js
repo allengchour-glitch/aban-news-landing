@@ -3,7 +3,8 @@
  * Optional liefert onGrade({result, extra, exact, bpm}) nach der Messung
  * synchron null oder {message, nextBpm}. Die Zeitwerte sind in Sekunden.
  * Erst der Startknopf fragt nach dem Mikrofon. Beatcheck.close() beendet sie.
- * Aus der Analyse kommen nur Zeitpunkt und Pegel. Ein lokaler Mitschnitt
+ * Der Audiothread meldet nur Zeitpunkt und Pegel. Akkorde prüft der
+ * Live-Lehrer lokal am selben Eingang. Ein lokaler Mitschnitt
  * ist im Profi-Modus freiwillig und muss je Versuch gewählt werden. */
 (function () {
   'use strict';
@@ -144,6 +145,10 @@
   .bc .bc-panel{background:#101613;border-radius:16px;padding:13px;display:grid;gap:11px}
   .bc .bc-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .bc .bc-state{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .bc .bc-griff{display:grid;gap:3px;border-left:3px solid #c2b0ff;padding-left:9px;font-size:13px;line-height:1.4}
+  .bc .bc-griff b{color:#d6cbff}.bc .bc-griff[data-wert=passt]{border-color:#b8f672}
+  .bc .bc-griff[data-wert=passt] b{color:#b8f672}.bc .bc-griff[data-wert=anders]{border-color:#ffbd74}
+  .bc .bc-griff[data-wert=anders] b{color:#ffbd74}.bc.liveShowing .bc-griff{display:none}
   .bc .bc-meter{background:#334039;height:6px;width:58px;border-radius:6px;overflow:hidden}
   .bc .bc-level{height:100%;width:100%;background:#b8f672;transform-origin:left;transform:scaleX(0);transition:transform 55ms}
   .bc .bc-count,.bc .bc-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -192,6 +197,7 @@
       return;
     }
     const bars=pattern.length/steps, ladder=typeof onGrade==='function';
+    const ohr=coach&&/[EAD]/.test(pattern)?window.AkkordOhr:null;
     let beat, step, duration, gate, nextBpm=null;
     let run=null, enabled=Boolean(click);
     const root=document.createElement('section');
@@ -210,7 +216,7 @@
       </div>
       <div class="bc-feedback" role="status"></div>
       <details hidden><summary>Treffer im Detail</summary><div class="bc-detail"></div></details>
-      <p class="bc-privacy">Nur Anschläge und Timing, keine Ton- oder Technikerkennung. Lokal im Browser, ohne Aufnahme oder Upload.</p>`;
+      <p class="bc-privacy"></p>`;
     container.replaceChildren(root);
     const $=sel=>root.querySelector(sel);
     const panel=$('.bc-panel'), state=$('.bc-state'), count=$('.bc-count'), level=$('.bc-level');
@@ -247,7 +253,6 @@
       box.className='bc-take';
       box.hidden=true;
       feedback.after(box);
-      $('.bc-privacy').textContent='Nur Timing und Anschläge, keine Ton- oder Technikerkennung. Mit Haken nimmt das Mikrofon diesen Versuch samt Umgebungsgeräuschen auf. Kein Upload. Die Aufnahme bleibt im Browser bis zum Verwerfen, Neustart oder Schliessen. Downloads bleiben auf deinem Gerät.';
       let take=null;
       function discard() {
         const old=take;
@@ -330,6 +335,79 @@
       return {arm,begin,finish,discard,pause:()=>take?.audio?.pause()};
     }
     const recording=ladder?recordingControls():null;
+    $('.bc-privacy').textContent=(ohr?'Timing und Akkordklang bleiben getrennt. Ich kann deine Fingerhaltung nicht hören. ':
+      'Nur Anschläge und Timing, keine Ton- oder Technikerkennung. ')+(ladder?
+      'Mit Haken nimmt das Mikrofon diesen Versuch samt Umgebungsgeräuschen auf. Kein Upload. Die Aufnahme bleibt im Browser bis zum Verwerfen, Neustart oder Schliessen. Downloads bleiben auf deinem Gerät.':
+      'Lokal im Browser, ohne Aufnahme oder Upload.');
+    const griff=ohr?add('div',panel,'','bc-griff'):null;
+    let letzterFehler='',versuch=0;
+    function bereit(){
+      if(!griff)return;
+      griff.dataset.wert='';
+      const namen=new Set(Array.from(pattern).filter(k=>'EAD'.includes(k)).map(nameOf));
+      griff.textContent='Kopfhörer aufsetzen. Ich prüfe '+[...namen].join(' · ')+'.';
+    }
+    bereit();
+    // Nur kurze Ausschnitte ab einem zum Raster passenden Anschlag.
+    // Pegelspitzen von Kicks und Taps beenden das Fenster. Zeitangaben
+    // sind wie bei der Trefferliste um Geräteverzögerungen bereinigt.
+    function akkorde(r,zeit,fertig){
+      if(!r.fenster)return;
+      for(const {index,delta} of r.ziele){
+        if(delta===null||!'EAD'.includes(pattern[index]))continue;
+        const start=index*step+delta;
+        if(r.griffe[index]?.start===start)continue;
+        const rate=r.ctx.sampleRate;
+        const folgt=r.ziele.find(z=>z.index>index)?.index??pattern.length;
+        const ende=Math.min(folgt*step,r.hits.find(t=>t>start+.09)??duration);
+        const laenge=Math.min(.45,r.fenster.length/rate-.045,ende-start-.015);
+        if(!fertig&&zeit<start+laenge+.015)continue;
+        const von=r.fenster.length-Math.round((zeit-start)*rate);
+        const bis=von+Math.floor(laenge*rate);
+        let ist='?';
+        if(bis-Math.max(0,von)>=.26*rate){
+          try{
+            r.analyser.getFloatTimeDomainData(r.fenster);
+            ist=ohr.analyse(r.fenster.subarray(Math.max(0,von),bis),rate)||'?';
+          }catch(_){/* Timing auch bei fehlender Klangmessung weiterführen. */}
+        }
+        const soll=nameOf(pattern[index]);
+        r.griffe[index]={start,ist,kurz:laenge<.26};
+        griff.dataset.wert=ist==='?'?'offen':ist===soll?'passt':'anders';
+        griff.textContent=locations[index]+' · '+soll+' gesucht';
+        add('b',griff,ist==='?'?'Gehört · ?':ohr.name(ist)+' gehört'+(ist===soll?' ✓':''));
+      }
+    }
+    function auswerten(r,result){
+      const klang={};
+      for(const {index,delta} of result){
+        if(delta===null||!'EAD'.includes(pattern[index]))continue;
+        const messung=r.griffe[index];
+        const ist=messung?.start===index*step+delta?messung.ist:'?';
+        klang[index]={index,soll:nameOf(pattern[index]),ist,kurz:messung?.kurz};
+      }
+      const alle=Object.values(klang),bekannt=alle.filter(x=>x.ist!=='?');
+      const fehler=bekannt.find(x=>x.ist!==x.soll);
+      const fall=fehler||alle.find(x=>x.ist==='?')||bekannt[0];
+      griff.replaceChildren();
+      if(!fall){
+        griff.dataset.wert='offen';
+        griff.textContent='Kein Akkordanschlag im Zeitfenster.';
+        return klang;
+      }
+      const {index,soll,ist}=fall;
+      const key=soll+'-'+ist;
+      versuch=fehler&&letzterFehler===key?versuch+1:1;
+      letzterFehler=fehler?key:'';
+      griff.dataset.wert=fehler?'anders':ist==='?'?'offen':'passt';
+      const passt=bekannt.filter(x=>x.ist===x.soll).length;
+      add('b',griff,fehler||ist==='?'?locations[index]+' · '+soll+' gesucht · '+(fehler?ohr.name(ist)+' gehört':'Klang unklar (?)'):
+        passt===1?'Ein Akkord passt.':passt+' Akkorde passen.');
+      add('span',griff,fall.kurz?'Zu kurz zum Prüfen. Übe '+soll+' einmal für sich und lass ihn klingen.':
+        ist===soll?'Wiederhole die Runde und halte die Schlaghand locker.':
+        ohr.tipp(soll,ist,versuch,document.body.classList.contains('fortgeschritten')));
+      return klang;
+    }
     function setTempo(value) {
       bpm=value;
       beat=60/bpm;
@@ -363,7 +441,7 @@
       toggle.setAttribute('aria-pressed',String(enabled));
       if(!details.hidden)return;
       feedback.replaceChildren();
-      add('p',feedback,'Nach der Vier je Farbfeld einmal klopfen. Punkte sind Pausen.');
+      add('p',feedback,ohr?'Nach der Vier spielen. Lass die Akkorde bis zum nächsten Schlag klingen.':'Nach der Vier je Farbfeld einmal klopfen. Punkte sind Pausen.');
       add('p',feedback,enabled?'Mit Kopfhörern zählt der Klick nicht mit.':'Folge den vier Zahlen auf dem Bildschirm.', 'bc-sub');
     }
     const teacher=coach?.mount(root,{pattern,steps,tempo:()=>bpm,signal,enabled:()=>enabled,
@@ -395,6 +473,7 @@
         if(!mark.textContent)mark.textContent='+';
       }
       if(!final){
+        if(ohr)r.ziele=result;
         if((teacher||ladder) && r.hits.length && r.displayed!==r.hits.length){
           r.displayed=r.hits.length;
           const last=r.hits[r.hits.length-1];
@@ -404,6 +483,7 @@
         }
         return;
       }
+      const klang=ohr?auswerten(r,result):null;
       state.textContent=stats.ok+' von '+result.length+' im Takt';
       feedback.replaceChildren();
       if(ladder && r.hits.length){
@@ -453,7 +533,8 @@
           add('span',line,(e.t>=0?'+':'')+e.t.toFixed(2).replace('.',',')+' s');
           add('b',line,'Zusätzlich');
         }else{
-          add('span',line,locations[e.index]+' · '+nameOf(pattern[e.index]));
+          const ton=klang?.[e.index];
+          add('span',line,locations[e.index]+' · '+nameOf(pattern[e.index])+(ton?' · gehört '+ton.ist:''));
           const ms=Math.round(e.delta*1000);
           add('b',line,labels[e.kind]+(e.delta===null?'':' '+(ms>0?'+':'')+ms+' ms'));
         }
@@ -476,6 +557,7 @@
         r.node.disconnect();
       }
       if(r.source)r.source.disconnect();
+      if(r.analyser){r.analyser.disconnect();r.fenster=null;}
       if(r.ctx){
         r.ctx.onstatechange=null;
         if(r.ctx.state!=='closed')r.ctx.close().catch(()=>{});
@@ -490,6 +572,7 @@
     function cancel(r,why) {
       if(!r || r!==run)return;
       shutdown(r);
+      bereit();
       state.textContent='Mikrofon aus';
       feedback.textContent=why;
       for(const {mark} of cells)mark.hidden=true;
@@ -543,6 +626,7 @@
           r.lastCount=r.hits.length;r.epoch=epoch;
           grade(r,time-r.capture,false);
         }
+        if(ohr)akkorde(r,time-r.capture,time>=duration+r.capture+.12);
       }
       if(time>=duration+r.capture+.12) {
         shutdown(r,true);
@@ -556,7 +640,8 @@
         nextBpm=null;
       }
       teacher?.prepare();
-      const r={hits:[],start:Infinity,record:recording?.arm()};
+      bereit();
+      const r={hits:[],start:Infinity,record:recording?.arm(),griffe:[],ziele:[]};
       run=r;
       const alive=()=>r===run && root.isConnected && !document.hidden;
       for(const {mark} of cells)mark.hidden=true;
@@ -598,7 +683,12 @@
         r.node=node;
         node.onprocessorerror=r.lost;
         r.source=ctx.createMediaStreamSource(r.stream);
-        r.source.connect(node);
+        if(ohr){
+          const an=r.analyser=ctx.createAnalyser();
+          an.fftSize=Math.min(32768,2**Math.ceil(Math.log2(ctx.sampleRate*.58)));
+          r.fenster=new Float32Array(an.fftSize);
+          r.source.connect(an);an.connect(node);
+        }else r.source.connect(node);
         node.connect(ctx.destination); // ausschliesslich Stille, niemals den Mikrofoneingang
         // Gemeldete Gerätelatenzen berücksichtigen. Bluetooth und manche
         // Mobilbrowser melden unvollständige oder ungenaue Werte.
@@ -613,7 +703,7 @@
         };
         r.timer=setTimeout(()=>{if(!r.seen)cancel(r,'Kein Mikrofonsignal. Prüfe die Gerätefreigabe und starte erneut.');},1700);
         meter.hidden=false;level.style.transform='scaleX(0)';
-        feedback.textContent='Einmal pro farbigem Feld klopfen. Bei Punkten pausieren.';
+        feedback.textContent=ohr?'Farbfelder spielen. Bei Punkten pausieren.':'Einmal pro farbigem Feld klopfen. Bei Punkten pausieren.';
         paint(r);
       }catch(e){cancel(r,explain(e));}
     }

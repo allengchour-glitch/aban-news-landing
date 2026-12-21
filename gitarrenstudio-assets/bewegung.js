@@ -262,7 +262,7 @@ window.Handbild=(()=>{
   }
   function paint(){
     halt();
-    if(view==='bild'||!scene)return;
+    if(view==='bild'||!scene||window.GriffTrainer?.offen)return;
     const p=detail||line||still;
     if(!p)return;
     const now=(speech||line)?(line?.now||Sound.audible)():0;
