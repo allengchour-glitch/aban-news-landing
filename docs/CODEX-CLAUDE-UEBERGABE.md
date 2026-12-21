@@ -1,5 +1,18 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Audit-Workbook im Stripe-Shop prüfen
+
+GEMESSEN am 21.12.2026. Lokal endet der Einzelcheck ohne Stripe-Zugang
+mit Status 2. Der bisherige Handstart hätte auch den Shop abgeglichen.
+Im selben [Workflow](../.github/workflows/stripe-shop.yml) auf `main`
+jetzt `workbook-pruefen` wählen. Die [Anleitung](STRIPE-SHOP.md#vorhandenen-kaufweg-nur-lesen)
+beschreibt den Wiederanlauf. Keinen alten Abgleich wiederholen.
+
+Die Gegenprobe mit simulierten Antworten erkannte falsche Rückkehrseiten
+und akzeptierte die korrigierten Ziele. Für eine Bestätigung durch Stripe
+im jeweiligen Lauf die Ausgabe von `pruefen` und den übersprungenen Job
+`shop` kontrollieren. Kauf und geschützte Zustellung bleiben offen.
+
 ## Drumming mit Daniel
 
 QUELLE Die bestehende Percussion-Lektion «Drei Kicks, eine Snare» hat
