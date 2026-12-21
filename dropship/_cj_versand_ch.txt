@@ -3587,3 +3587,15 @@ gid://shopify/Product/16819953107335	nicht-versendbar	Selbstrührende magnetisch
 gid://shopify/Product/16819963003271	ok	Eisenkessel für Aufläufe – 2–3 L
 gid://shopify/Product/16819945406855	ok	Spannzangenset MT3-ER32 · 18 Stück
 gid://shopify/Product/16820502987143	ok	Elektrische Nagelfräse mit Akku
+gid://shopify/Product/16820914127239	ok	Tragbarer Mini-Mixer mit Akku 350 ml
+gid://shopify/Product/16820917272967	ok	Tragbarer Mixer mit Akku (380 ml)
+gid://shopify/Product/16820912554375	ok	Elektrischer Rührkaffee-Becher mit Magnet
+gid://shopify/Product/16820563444103	ok	Magnetischer Wimpernapplikator
+gid://shopify/Product/16820153352583	ok	Kabellose 4-in-1-Magnet-Ladestation
+gid://shopify/Product/16820398784903	ok	Füllfederhalter mit Magnet
+gid://shopify/Product/16820452950407	ok	Kartenetui mit RFID-Schutz und Magnetverschluss
+gid://shopify/Product/16820531495303	ok	Magnetisches Schminkpinsel-Set 5-in-1
+gid://shopify/Product/16820554924423	ok	Magnetische künstliche Wimpern · 10 Paar
+gid://shopify/Product/16820382400903	nicht-versendbar	Hantelset mit verstellbarem Gewicht
+gid://shopify/Product/16820423721351	ok	Faltbarer Bollerwagen mit Geländerädern
+gid://shopify/Product/16821101068679	ok	Portabler 3,5-Zoll-Holzkohlegrill
