@@ -1,6 +1,6 @@
 # Google-Vergleichspreis 21.12.2026 — Plan (automatisch, `automation/google_preis_2112.py`)
 
-Stand 2026-12-21T17:21:28Z. Quelle: HYPD merchant_center_get_price_competitiveness, Konto 5797470070, Bericht CH, 5 Seiten à 250, 1243 Zeilen (de 430, fr 419, it 394), 462 Angebote. Schwellen: Ziel ≤ 0.99 × Vergleichspreis, Senkung 5%–25%, Anker ≤ 3 ×, Deckel 20/Tag. Nur CJ-Ware; Fortura, CH-Lager, Sperrklassen, Streichpreise nie.
+Stand 2026-12-21T17:26:57Z. Quelle: HYPD merchant_center_get_price_competitiveness, Konto 5797470070, Bericht CH, 5 Seiten à 250, 1243 Zeilen (de 430, fr 419, it 394), 462 Angebote. Schwellen: Ziel ≤ 0.99 × Vergleichspreis, Senkung 5%–25%, Anker ≤ 3 ×, Deckel 20/Tag. Nur CJ-Ware; Fortura, CH-Lager, Sperrklassen, Streichpreise nie.
 
 - Angebote mit Vergleichspreis: **462** · Klassen A 59, B 2, C 32, D 364, – 5.
 - Plan: aus 5, klein 1, melden 397, ok 59.
