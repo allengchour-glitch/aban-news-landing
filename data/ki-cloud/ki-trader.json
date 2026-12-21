@@ -980,6 +980,34 @@
     "btc": 47046.83984375,
     "eth": 1563.358154296875
    }
+  },
+  {
+   "stand": "2026-12-20",
+   "zeit": "2026-12-21T11:55:00+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 759,
+   "kosten_usd": 0.022313,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.50 sicher bei Bitcoin"
+   },
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Klarer Abwärtstrend: -22 % unter dem 50-Tage-Schnitt, -46 % in 90 Tagen. Seit dem Crash pendelt der Kurs zwischen 44'000 und 47'500 und bildet eine Bodenzone. Angst&Gier 13 und MVRV 0,93 sprechen für eine Unterbewertung und Kapitulation. Ein Momentum-Signal nach oben fehlt aber, deshalb nur eine kleine Long-Position. Ich halte sie unverändert, um Gebühren zu sparen. Das Funding ist mit ca. 0,011 %/Tag gering.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "ETH ist relativ stärker als BTC: +4,8 % in 7 Tagen, Erholung von 1'359 auf 1'540 und nur noch -11 % unter dem 50-Tage-Schnitt. MVRV 0,82 ist tief. Der langfristige Trend bleibt negativ und die Schwankung liegt bei 74 %/Jahr. Daher bleibt die Position klein und unverändert.",
+    "sicherheit": 0.32
+   },
+   "kommentar": "Positionen bleiben gleich (BTC +0,10, ETH +0,15), also keine Gebühren. Extreme Angst und MVRV unter 1 sprechen für Bodenbildung, der Trend für Vorsicht. Ich erhöhe erst, wenn BTC nachhaltig über 47'500 und ETH über 1'560 schliesst. Fällt BTC unter 44'000, reduziere ich auf 0.",
+   "kurse": {
+    "btc": 46406.328125,
+    "eth": 1540.157470703125
+   }
   }
  ]
 }
