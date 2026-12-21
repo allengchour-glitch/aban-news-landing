@@ -48,3 +48,4 @@
 @media(max-width:400px){
   :is(#start,#ov).edition>p{font-size:14px}
 }
+.edition button[aria-busy="true"]::after{content:" · Lädt …";font-weight:500}

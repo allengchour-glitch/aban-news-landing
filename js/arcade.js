@@ -115,6 +115,37 @@
     setInterval(sync, 400);
   };
 
+  // Die Startkarte erscheint vor den großen 3D-Skripten. Nur einen noch
+  // unbehandelten Startwunsch merken. Eine neue Auswahl ersetzt die vorige.
+  if (document.readyState === "loading" && /^\/(?:neon-|lebenspfad(?:\.html)?$)/.test(location.pathname)) {
+    var pendingStart = null;
+    function rememberStart(event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      if (pendingStart) pendingStart.removeAttribute("aria-busy");
+      pendingStart = null;
+      if (button.onclick || !button.matches("#startBtn,#soloBtn,#bSolo,#trainingBtn")) return;
+      pendingStart = button;
+      button.setAttribute("aria-busy", "true");
+    }
+    document.addEventListener("click", rememberStart, true);
+    document.addEventListener("DOMContentLoaded", function () {
+      document.removeEventListener("click", rememberStart, true);
+      var button = pendingStart;
+      pendingStart = null;
+      if (!button) return;
+      button.removeAttribute("aria-busy");
+      // Ein vorhandener Lebenspfad-Spielstand darf durch einen frühen Tipp
+      // vor dem Einblenden von „Weiterspielen“ nicht überschrieben werden.
+      var savedGame = document.getElementById("contBtn");
+      if (savedGame && savedGame.getClientRects().length) return;
+      // Neon Jump zeigt nach der Geräteerkennung nur noch eine Taste.
+      if (button.id === "soloBtn" && !button.getClientRects().length)
+        button = document.getElementById("startBtn");
+      if (button && button.onclick && button.getClientRects().length) button.click();
+    }, {once:true});
+  }
+
   function mount() {
     document.addEventListener("change", function (e) {
       if (e.target.matches(fields)) {

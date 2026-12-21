@@ -98,19 +98,30 @@
     var peer = null, main = null, fast = null, ever = false, byUs = false, dying = false /* absichtliches Zerstoeren — unterdrueckt den Reconnect-Handler */, tmo = null, tries = 0, brokerVersuche = 0;
     var lastRecv = 0, wd = null, reconns = 0, MAX_RECONN = 5;
     // App-Wechsel ankündigen. Der andere Spieler hält den Platz bis zu zwei Minuten frei.
-    var awayUntil = 0, hidden = false;
+    var awayUntil = 0, hidden = false, checkingReturn = false;
     function resume() {
       if (byUs || dying || S.status === "closed") return;
+      var wasHidden = hidden;
       hidden = !!document.hidden;
       if (main && main.open) {
-        try { main.send({t:"__ka", away:hidden}); } catch (e) {}
+        try { main.send({t:"__ka", away:hidden, ping:!hidden}); } catch (e) {}
       }
       if (hidden) return;
       if (!window.AbanNet && peer && peer.disconnected && !peer.destroyed) {
         try { peer.reconnect(); } catch (e) {}
       }
       if (S.status === "lost" && !main) { reconns = 0; lost(); }
-      else if (S.status === "connected") lastRecv = Date.now();
+      else if (S.status === "connected") {
+        // Nach dem Aufwachen kann WebRTC trotz Netzwechsel noch „connected“ melden.
+        // Ein Lebenszeichen vom Hauptkanal beendet die kurze Empfangsprüfung.
+        var pc = main && main.peerConnection;
+        if (!main || !main.open || (pc && /^(failed|closed)$/.test(pc.connectionState))) {
+          lost();
+          return;
+        }
+        if (wasHidden || !checkingReturn) lastRecv = Date.now();
+        checkingReturn = true;
+      }
     }
     if (typeof document !== "undefined" && window.addEventListener) {
       document.addEventListener("visibilitychange", resume);
@@ -141,13 +152,13 @@
       var takt = Date.now();
       wd = setInterval(function () {
         var jetzt = Date.now(), spaet = jetzt - takt - 2000; takt = jetzt;
-        if (spaet > 800) lastRecv += spaet;
+        if (spaet > 800) lastRecv = Math.min(jetzt, lastRecv + spaet);
         if (S.status === "closed") { clearInterval(wd); return; }
         if (hidden || jetzt < awayUntil) return;
         var pc = main && main.peerConnection;
         var lebendig = main && main.open && pc &&
           (pc.connectionState === "connected" || (!pc.connectionState && /^(connected|completed)$/.test(pc.iceConnectionState)));
-        if (S.status === "connected" && jetzt - lastRecv > (lebendig ? 90000 : 12000)) { lost(); return; }
+        if (S.status === "connected" && jetzt - lastRecv > (checkingReturn ? 8000 : lebendig ? 90000 : 12000)) { lost(); return; }
         /* 🩹 Schwarm4: eigener Transport-Keepalive — in der Lobby sendet das Spiel oft
            nichts (hb läuft erst im Match), ohne Keepalive feuerte der 6s-Watchdog dann
            beidseitig mitten im Warten und riss die Verbindung im Sekundentakt ab. */
@@ -171,25 +182,31 @@
       try { if (peer) { dying = true; peer.destroy(); try { peer.socket && peer.socket.close(); } catch (e2) {} } } catch (e) {}
     }
     var gotData = false;
-    function recv(d) { lastRecv = Date.now();
+    function recv(d, fromFast) {
+      if (!fromFast) checkingReturn = false;
+      if (!checkingReturn) lastRecv = Date.now();
       /* Mehrspieler: ein belegter Platz sagt "__voll", statt nur aufzulegen. Nur vor dem
          ersten echten Datenpaket gueltig, damit ein Reconnect des eigenen Gasts nie daran stirbt. */
       if (d && d.t === "__voll") { if (!isHost && !gotData) { S._voll = true; fail("Raum ist voll."); } return; }
       if (d && d.t !== "__ka") gotData = true;
       if (d && d.t === "__ka") {
+        if (d.ping === true && !fromFast && main && main.open) {
+          try { main.send({t:"__ka", away:hidden}); } catch (e) {}
+        }
         if (typeof d.away === "boolean") awayUntil = d.away ? Date.now() + 120000 : 0;
         return;
       } /* Transport-Keepalive zählt nur für lastRecv, geht NICHT ans Spiel */ S._emit(d); }
-    function wireFast(c) { c.on("data", function (d) { if (c !== fast) return; recv(d); }); } /* A1: Zombie-Kanal füttert lastRecv nicht */
+    function wireFast(c) { c.on("data", function (d) { if (c !== fast) return; recv(d, true); }); } /* A1: Zombie-Kanal füttert lastRecv nicht */
     function wireMain(c, platzNehmen) {
       /* A1 (Rest-Audit): Identitäts-Guards — Events eines ERSETZTEN Kanals (ICE-Timeout
          feuert close oft erst nach dem erfolgreichen Reconnect) dürfen die neue Verbindung nicht töten. */
       c.on("open", function () {
         if (platzNehmen) platzNehmen();
         if (c !== main) return; // Identitaets-Guard (Audit A1)
-        ever = true; awayUntil = 0; clearTimeout(tmo); clearTimeout(rt); reconns = 0; // erfolgreicher (Re)Connect -> Reconnect-Budget erneuern + Kettentimer stoppen
+        ever = true; checkingReturn = false; awayUntil = 0; clearTimeout(tmo); clearTimeout(rt); reconns = 0; // erfolgreicher (Re)Connect -> Reconnect-Budget erneuern + Kettentimer stoppen
         try { localStorage.setItem("aban_broker", String(S._broker)); } catch (e) {}
         S._setStatus("connected"); startWd();
+        if (hidden) { try { c.send({t:"__ka", away:true}); } catch (e) {} }
         while (sendQ.length) { try { c.send(sendQ.shift()); } catch (e) { break; } } /* 🩹 Schwarm4: gepufferte Events in Reihenfolge nachliefern */
         if (!isHost) { // 2. Kanal: unreliable für Positions-Spam
           try { fast = peer.connect(pid(gameId, S.code), { label: "fast", reliable: false }); wireFast(fast); } catch (e) {}
@@ -360,7 +377,7 @@
       var takt = Date.now();   /* Blockade der eigenen Seite zaehlt nicht als Funkstille — siehe Engine A */
       wd = setInterval(function () {
         var jetzt = Date.now(), spaet = jetzt - takt - 2000; takt = jetzt;
-        if (spaet > 800) lastRecv += spaet;
+        if (spaet > 800) lastRecv = Math.min(jetzt, lastRecv + spaet);
         if (S.status === "closed") { clearInterval(wd); return; }
         /* 🤝 EIN BESCHAEFTIGTER PARTNER IST KEIN VERLORENER PARTNER.
            Bis hierher galt: 6 s ohne Nachricht = Verbindung verloren. Die Zeile
