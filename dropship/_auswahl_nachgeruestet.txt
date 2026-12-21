@@ -5633,3 +5633,4 @@
 16820912947591	Farbe:3:3	2026-12-21	teeglas-mit-griff-659264
 16820912783751	Menge:3:3	2026-12-21	kuchenfilter-fur-leitungswasser-616600
 16820912554375	Farbe:2:2	2026-12-21	elektrischer-ruhrkaffee-becher-mit-magnet-408896
+16820912128391	Farbe:3:3	2026-12-21	business-shoulder-bag-herren-mit-grossem-staur-787840
