@@ -3,7 +3,9 @@
 #
 # In Unreal: Werkzeuge → Python-Skript ausführen… → diese Datei.
 # Ergebnis: Bilder in C:\Gitarrenlehrer\render\spielt\0000.png …, danach mp4_machen.bat doppelklicken.
-# Nicht in echtem Unreal getestet (in der Cloud gibt es kein Unreal). Fehler: Output-Log an Claude schicken.
+# Am 21.12.2026 in UE 5.9 (Projekt GPStudio) gelaufen: 1280x720, 300 Bilder, 32 s.
+# Automatisch: tools/ue5/alles_automatisch.bat startet Unreal mit -GitarreAuto; dann lädt das
+# Skript das Level selbst und schliesst Unreal nach dem Rendern.
 import os
 import shutil
 import unreal
@@ -20,6 +22,10 @@ def melde(text):
 
 def finde_sequenz(name):
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    try:
+        reg.wait_for_completion()   # beim Start über die Kommandozeile ist der Index noch nicht fertig
+    except Exception:
+        pass
     try:
         daten = reg.get_assets_by_class(unreal.TopLevelAssetPath('/Script/LevelSequence', 'LevelSequence'))
     except Exception:
@@ -41,9 +47,29 @@ def aktuelles_level():
     return welt.get_path_name()
 
 
+AUTO = '-gitarreauto' in unreal.SystemLibrary.get_command_line().lower()
+_halten = []   # Referenz auf den Executor, damit Python ihn nicht vorzeitig aufräumt
+
+
+def level_zur_sequenz(seq):
+    # GPStudio legt Level und Sequenz in denselben Ordner (/Game/Groove/Take02/Studio, .../Beat01).
+    ordner = seq.get_path_name().rsplit('/', 1)[0]
+    kandidat = ordner + '/Studio'
+    if unreal.EditorAssetLibrary.does_asset_exist(kandidat):
+        unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(kandidat)
+        return kandidat + '.Studio'
+    return aktuelles_level()
+
+
+def fertig(executor, erfolg):
+    melde('Rendern fertig (%s).' % ('ok' if erfolg else 'mit Fehlern'))
+    if AUTO:
+        unreal.SystemLibrary.quit_editor()
+
+
 def main():
     seq = finde_sequenz(SEQUENZ)
-    level = aktuelles_level()
+    level = level_zur_sequenz(seq) if AUTO else aktuelles_level()
     ordner = os.path.join(AUSGABE, ZIEL)
     if os.path.isdir(ordner):
         shutil.rmtree(ordner)      # alte Bilder weg, sonst landen sie im Clip
@@ -69,7 +95,10 @@ def main():
     aa = cfg.find_or_add_setting_by_class(unreal.MoviePipelineAntiAliasingSetting)
     aa.spatial_sample_count = 4
     melde('Rendere %s aus Level %s nach %s ...' % (SEQUENZ, level, ordner))
-    sub.render_queue_with_executor(unreal.MoviePipelinePIEExecutor)
+    ausfuehrer = sub.render_queue_with_executor(unreal.MoviePipelinePIEExecutor)
+    if ausfuehrer:
+        _halten.append(ausfuehrer)
+        ausfuehrer.on_executor_finished_delegate.add_callable(fertig)
     melde('Läuft. Wenn das Render-Fenster fertig ist: mp4_machen.bat doppelklicken.')
 
 

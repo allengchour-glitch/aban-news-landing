@@ -46,6 +46,14 @@ Mehr braucht es für den Anfang nicht; einzelne Lektionen bekommen später eigen
 
 Das Unreal-Skript ist nicht auf einem echten Projekt getestet (in der Cloud gibt es kein Unreal). Gibt es eine Fehlermeldung, den Text aus dem Output Log an Claude geben.
 
+## Ein Klick (automatisch)
+
+1. Aus `tools/ue5/` drei Dateien in denselben Ordner laden: `alles_automatisch.bat`, `beat01_rendern.py`, `mp4_machen.bat`.
+2. `alles_automatisch.bat` doppelklicken. Unreal öffnet sich, rendert Beat01 und schliesst sich wieder; danach entsteht `ue5-spielt.mp4`, und die Upload-Seite auf GitHub geht auf.
+3. Datei hineinziehen, «Commit changes». Der Workflow baut sie ein und startet den Deploy, auch direkt auf `main`.
+
+Unreal- und Projektpfad stehen oben in der `.bat` (Vorgabe: UE 5.9, GPStudio in Downloads).
+
 ## Schnellweg: fertige Sequenz rendern (z. B. «Beat01»)
 
 Für ein Projekt ohne Figur «Lehrer»: `tools/ue5/beat01_rendern.py` nimmt eine vorhandene Level Sequence mit ihren Kameras und rendert sie als einen Clip.

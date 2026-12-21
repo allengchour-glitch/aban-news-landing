@@ -14,5 +14,6 @@ for %%n in (ruhe spricht spielt lob) do (
 )
 echo.
 echo Fertig. Jetzt die MP4 aus %FERTIG% auf GitHub in den Ordner gitarrenstudio-ue5-eingang hochladen (Anleitung).
+if defined OHNE_PAUSE exit /b 0
 explorer "%FERTIG%"
 pause
