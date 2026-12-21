@@ -4,7 +4,11 @@ window.Handbild=(()=>{
   const $=id=>document.getElementById(id);
   const canvas=$('nah'),photo=$('photo'),perspective=$('view');
   let speech=null,scene=null, view='bild', raf=0, line=null, current='', still=null, forced=false;
-  let detail=null, manual=false;
+  let detail=null, manual=false, idle=0, sichtbar=true;
+  // Leerlauf: auch ohne Ton atmet, blinzelt und wiegt sich der Lehrer leicht
+  // (rund 20 Bilder je Sekunde, nur sichtbar, nie bei «weniger Bewegung»).
+  const idleTime=()=>performance.now()/1000;
+  function halt(){cancelAnimationFrame(raf);raf=0;clearTimeout(idle);idle=0}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function refresh(){
     photo.classList.toggle('hand',view!=='bild');
@@ -16,7 +20,7 @@ window.Handbild=(()=>{
     for (const btn of document.querySelectorAll('[data-cam]')) btn.setAttribute('aria-pressed',String(btn.dataset.cam===view));
   }
   function disable(){
-    cancelAnimationFrame(raf);raf=0;
+    halt();
     if(scene){try{scene.dispose()}catch(_){}scene=null}
     view='bild';refresh();forced=true;
     $('magnify').disabled=true;
@@ -31,13 +35,15 @@ window.Handbild=(()=>{
     }
     view=next;
     refresh();
-    if(next==='bild'){cancelAnimationFrame(raf);raf=0;return}
+    if(next==='bild'){halt();return}
     try{
       if(!scene)scene=Nah.create(canvas);
       $('magnify').disabled=false;
       if(!defer)paint();
     }catch(e){disable()}
   }
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>{sichtbar=e[e.length-1].isIntersecting;if(sichtbar&&!raf&&!idle)paint()}).observe(canvas);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!raf&&!idle)paint()});
   const chord=s=>s==='E'||s==='D'||s==='A';
   function locate(time,items){
     let before=null,after=null,grip=null,change=null;
@@ -69,7 +75,7 @@ window.Handbild=(()=>{
     return items;
   }
   function paint(){
-    cancelAnimationFrame(raf);raf=0;
+    halt();
     if(view==='bild'||!scene)return;
     const p=detail||line||still;
     if(!p)return;
@@ -127,13 +133,15 @@ window.Handbild=(()=>{
       const listen=!!line&&cycleTime>=line.listenAt;
       const listenDelay=!line?Infinity:!listen?line.listenAt-cycleTime:
         line.listenAt>0&&elapsed-cycleTime+line.cycle<line.duration?line.cycle-cycleTime:Infinity;
-      const motionTime=detail&&!speech?time:now;
+      const motionTime=detail&&!speech?time:(speech||line)?now:idleTime();
       scene.draw(detail&&speech?'lehrer':view,right,left,{time,beat,phrase,stress,snap,snapLesson,talk:talking,solo,accent,...face,
         motionTime,listen,listenDelay,countIn:count,untilStart,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
         playing:!!line,detail:speech?null:detail,impact:line&&!talking&&!reduce.matches?hit.before:null,since:hit.since});
     }catch(e){disable();return}
     if((line||speech)&&!Sound.paused())raf=requestAnimationFrame(paint);
+    else if(!detail&&!reduce.matches&&sichtbar&&document.visibilityState==='visible'&&!Sound.paused())
+      idle=setTimeout(()=>{idle=0;raf=requestAnimationFrame(paint)},50);
   }
   function reset(pattern,bpm,steps,defer=false){
     current=pattern;
@@ -161,7 +169,7 @@ window.Handbild=(()=>{
   function stop(holdFrame=false){
     const moving=speech||line;
     speech=line=null;
-    if(holdFrame){cancelAnimationFrame(raf);raf=0}
+    if(holdFrame){halt()}
     else if(moving)paint();
   }
   // Die Lupe verwendet dieselben Handdaten und denselben WebGL-Kontext.
