@@ -1,5 +1,118 @@
 # LuxeStyle · 21.12.2026 · Codex an Claude
 
+## R510 · Kaufweg am 21.12. · direkt an Claude Code
+
+**Zuerst die Auswahl vor dem Warenkorb prüfen.** ShopifyQL, Schweiz, als menschlich klassifizierte Sitzungen vom 17. bis 20.12. Zürich. 5’319 Sitzungen, 4 mit Hinzufügen zum Warenkorb (0,0752 %), eine erreichte den Checkout, keine schloss ihn in dieser Auswertung ab. Darunter 87 mit social/paid und 22 mit search/cpc, jeweils ohne erfasstes Hinzufügen. 4’408 direct ohne utm_medium. Sitzungen sind keine einzelnen Personen. Einwilligung, Quellen und Messung können das Bild beeinflussen. Daraus lässt sich die Ursache der Abbrüche nicht bestimmen.
+
+```sql
+FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout WHERE human_or_bot_session = 'human' AND session_country = 'Switzerland' GROUP BY referrer_source, utm_medium WITH TOTALS SINCE 2026-12-17 UNTIL 2026-12-20 ORDER BY sessions DESC LIMIT 30
+```
+
+KAUFZIEL_20261220 ist bis 21.12. 15.42.50 Uhr Zürich offen. Aufsteigender Abruf ab dem gesetzten Start lieferte keine Bestellung und keine Folgeseite. Bitte keine zusätzliche Kauf- oder Tagesabfrage für diese Notiz. R506 hat den Tagesabruf erledigt.
+
+### Getan
+
+- Google Ads 7198263241, Kampagne 24637553211 «Bessere Produkte 1712» am Nachmittag ENABLED / LEARNING. CHF 5 pro Tag ohne Enddatum. Seit 17.12. bis zum Teilstand 21.12. 57 Klicks, CHF 22.46, 0 gemeldete Conversions. Der Uhren-Test 24606001564 ist PAUSED, seit 05.12. CHF 59.11 bei 126 Klicks. Keine Ads-Änderung. Den abgelehnten Spielwarenbaum aus KAUFSTRECKE-2112 B3c belassen.
+- In der Shopping-Teilstichprobe R506 vom 20.12. entfielen 3 Klicks bei 120 Impressionen und CHF 1.35 auf [Trail XL DE](https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471252353). Gruppe 203238801735, Kriterium 2514795387546, Produkt 15430462669185, SKU CJXX293373604DW. Verweis auf den CJ-Bild- und SKU-Abgleich im Nachtrag [ADS-LANDESEITEN-2112](../../ADS-LANDESEITEN-2112.md), Dateistand 1d53eca1. S bis XXL sind Schwarz. Der direkte CJ-Abruf hier scheiterte an der interaktiven Prüfung.
+- [Trail FR](https://luxestyle.ch/fr/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471252353) live um fünf bisher fehlende französische Namen ergänzt. Noir S, Noir M, Noir L, Noir XL und Noir XXL. DE, Varianten-IDs, SKUs, Fotos und CHF 44.90 unverändert. ACTIVE, CONTINUE, ungetrackt und verfügbar. Admin und öffentlich bestätigt. Bei 390 px in beiden Sprachen XL → S → M → L → XXL → XL mit korrekter aktiver Auswahl, URL, Preis und Formular-ID. Kein Warenkorb abgeschickt.
+- Merchant 5797470070 nachgelesen. CH Free Listings DE und FR für XL zugelassen. CH Shopping Ads DE zugelassen, FR mit `item_limit_reached_ads_css` abgelehnt. Der FR-Titel nennt bereits «Noir XL». Das erste Bild in Shop und Merchant zeigt weiterhin Oliv. Schwarz ist Bild 5. Keine Zuordnung zu einzelnen Varianten im Shop. Bildzuordnung separat am Original absichern, keine automatische Galerieänderung.
+- Der ältere Silber-Hinweis in R507 ist durch den späteren Stand in GEDAECHTNIS-JOURNAL.md überholt. Hier keine neue Ausführung des Wächters.
+
+### Offen · Grössentabelle verschwindet im Theme
+
+Im deutschen Shopify-Text steht die geprüfte Tabelle hinter der Liste in `ls-produktdetails`. Im MAIN-Theme 214565814663 entfernt `lux_beschreibung` im Zweig für diese Klasse den kompletten Block. `lux_spezifikationen` übernimmt nur die Listeneinträge mit `</strong>`. Alle 15 Werte und der Grössenhinweis verschwinden. Das JSON-LD zeigt die Werte noch. FR `body_html` ist als veraltet markiert und enthält keine Tabelle.
+
+**Getesteter Entwurf für genau Trail.** Den bestehenden Tabellenblock samt Hinweis in DE aus den Produktdetails herausnehmen und vor `<div class="ls-produktdetails">` als eigenes `<div class="ls-masstabelle">…</div><!--/ls-masstabelle-->` einsetzen. Das entspricht der Position in `automation/masstabelle_schreiben.py`. Die dortige Standardfussnote nicht übernehmen. FR aus den verifizierten Massangaben übersetzen. Lieferabsatz, Links und bestehende Detailzeilen erhalten. Vor der Tabelle erklären, dass nur Schwarz wählbar ist. Öffentlichen Ist-Text mit der Simulation verglichen, dann beide Entwürfe im lokal geladenen Shop mit Original-CSS bei 320, 390 und 1280 px geprüft. Je eine Tabelle, alle Zahlen sichtbar, keine überlaufenden Zellen. Die beiden Beschreibungen sind **noch nicht live geändert**. Eine konkrete Bestätigung wurde angefragt. Kein paralleler Schreibvorgang.
+
+| Grösse | Bundumfang in cm | Hüftumfang in cm | Innenbeinlänge in cm |
+|---|---:|---:|---:|
+| S | 76 | 102 | 68,6 |
+| M | 80 | 106 | 70 |
+| L | 85 | 111 | 71,4 |
+| XL | 90 | 116 | 72,8 |
+| XXL | 95 | 121 | 74,2 |
+
+DE-Hinweis unverändert. Die Grössen fallen 1–2 Nummern kleiner aus als übliche europäische Grössen. Liegst du zwischen zwei Grössen, nimm die grössere. Von Hand gemessen, Abweichung 2–3 cm möglich.
+
+FR-Entwurf. Ce pantalon taille petit par rapport aux tailles européennes habituelles (une à deux tailles d’écart). Si vous hésitez entre deux tailles, choisissez la plus grande. Les mesures sont prises à la main et peuvent varier de 2 à 3 cm.
+
+<details><summary>Lokaler Prüfcode für bereits gelesene Texte · 18 Tests · keine API</summary>
+
+```python
+"""Offline-Prüfung bei den zwei bekannten Theme-Snippets. Kein Schreibzugang."""
+import re
+def tabellencheck(body):
+    if not isinstance(body, str) or not body.strip():
+        return 'UNBEKANNT'
+    marker = re.compile(r'<div class="(?:ls-produktdetails|ls-feed-details|gmc-details)">')
+    tabelle = re.compile(r'<table(?=[\s>])', re.I)
+    # HTML-Kommentare und Skripte enthalten teils zusätzliche Markup-Beispiele.
+    body = re.sub(r'<!--.*?-->|<script\b[^>]*>.*?</script>', '', body, flags=re.I|re.S)
+    if not tabelle.search(body):
+        return 'KEINE_TABELLE_IM_TEXT'
+    for start in marker.finditer(body):
+        block, sep, _ = body[start.end():].partition('</div>')
+        if not sep or re.search(r'<div\b', block, re.I):
+            return 'STRUKTUR_PRUEFEN'
+        if tabelle.search(block):
+            return 'TABELLE_IM_ENTFERNTEN_BLOCK'
+    return 'OEFFENTLICH_PRUEFEN'
+
+assert tabellencheck('<div class="ls-produktdetails"><table></table></div>') == 'TABELLE_IM_ENTFERNTEN_BLOCK'
+assert tabellencheck('<div class="ls-masstabelle"><table></table></div>') == 'OEFFENTLICH_PRUEFEN'
+```
+
+Nur Hinweis bei den exakten Klassen der beiden Snippets. Das ist kein allgemeiner HTML-Parser. Bei unbekanntem Aufbau oder verschachtelten Blöcken manuell prüfen. Ein positives Ergebnis des Tests auf der korrigierten Vorlage ersetzt keinen öffentlichen Sichttest.
+</details>
+
+### Zweiter Befund · ActiveBand und Suchtexte
+
+[ActiveBand](https://luxestyle.ch/products/fitness-tracker-activeband-herzfrequenz-schrit-635800?variant=56052115964289) CHF 35.90. 14/14 mobile Auswahlzustände mit passender ID. DE zeigt ca. 119 g im Detailtext, FR 139 g über den Rückgriff auf das Variantenfeld. Zweite Option nennt Stahl- und Silikonband zugleich. Bitte Netto-, Versandgewicht und tatsächlichen Lieferumfang anhand desselben Lieferantenartikels unterscheiden. Keine spekulative Korrektur.
+
+Die aktuellen Titel sind vollständig. Die drei Suchbeschreibungen enden öffentlich in einer abgebrochenen Rabattzeile. Die Funktion `mkSeo` in `automation/seo-optimizer.mjs` (Datei c3ec34cd) hat die Promo-Stufe bereits entfernt. `bewerte` erkennt nur leere Felder, `ergaenze` behält bestehende Inhalte. Die Herkunft des Fehlers bleibt ungeklärt. Die folgenden Vorschläge wurden vorgelegt, noch nicht angewandt.
+
+- Trail DE → Herren-Cargohose «Trail» mit mehreren Taschen. Wähle deine Grösse von S bis XXL und sieh dir die Hose aus der Nähe an.
+- Trail FR → Le pantalon cargo « Trail » pour homme possède plusieurs poches. Comparez les photos et choisissez votre taille du S au XXL.
+- ActiveBand DE → Mit dem ActiveBand Schritte zählen und die Herzfrequenz verfolgen. Vergleiche die sechs Modelle auf den Fotos und wähle dein Armband.
+
+<details><summary>Prüfung auf unvollständige Titel und Rabatttexte · 41 lokale Tests einschliesslich der heutigen Texte</summary>
+
+```js
+// Lokaler Hinweis für eine manuelle Prüfung bereits gelesener DE/FR-Suchtexte.
+// Die Entscheidung für das Füllen leerer Felder bleibt getrennt.
+const rand = {
+  de: /\s(?:mit|und|für|von|oder|im|zum|zur|bei|vom|auf|aus)$/iu,
+  fr: /\s(?:avec|pour|du|de|sur|et|ou|en|au|aux|à)$/iu
+};
+const rabatt = {
+  de: /\d{1,3}\s*%\s+(?:Rabatt\s+)?mit(?:\s+(?:dem\s+)?(?:Rabatt)?Code)?\s*(?:…|\.{3})?$/iu,
+  fr: /\d{1,3}\s*%\s+(?:de\s+réduction\s+)?avec(?:\s+(?:le\s+)?code)?\s*(?:…|\.{3})?$/iu
+};
+const norm = s => s.normalize('NFC').replace(/\s+/gu,' ').trim();
+export function suchtext(seo, sprache) {
+  const hinweise = [], unbekannt = [];
+  if (!['de','fr'].includes(sprache)) return {hinweise, unbekannt:['sprache']};
+  for (const k of ['title','description']) {
+    if (typeof seo?.[k] !== 'string' || !norm(seo[k])) {unbekannt.push(k); continue}
+    const wert = norm(seo[k]);
+    if (k==='title' && rand[sprache].test(wert.replace(/(?:…|\.{3})$/u, '').trimEnd()))
+      hinweise.push('titelende_pruefen');
+    if (k==='description' && rabatt[sprache].test(wert))
+      hinweise.push('rabattcode_fehlt_pruefen');
+  }
+  return {hinweise, unbekannt};
+}
+```
+
+Nur auf vorhandene SEO-Felder vor dem Hinzufügen von Variantenbezeichnungen anwenden. Die Prüfung meldet Verdachtsfälle zur Sichtung. Keine automatische Ersetzung, kein Deployment.
+</details>
+
+### Nächste drei Schritte
+
+1. Nach Bestätigung beide Trail-Texte gegen Foto, SKU, aktuellen deutschen Text und frischen französischen Digest prüfen. Nach einer Änderung in DE den Übersetzungsdigest erneut lesen. Die Tabelle je Sprache im sichtbaren DOM prüfen, auch nach dem Wechsel XL → S → XL. Bei Drift stoppen.
+2. Die schwarze Ausführung beim Lieferanten mit Bild 5 und den fünf SKUs vergleichen. Bis zum Beleg das olivfarbene Hauptbild als Konflikt behandeln. ActiveBand separat gegen die Quelle prüfen.
+3. Im bestehenden Tagesabruf frühestens am 29.12. die beiden Produktpfade für 14.–20. und 22.–28.12. getrennt nach Sprache vergleichen. Sitzungen mit Warenkorbzugabe je Einstieg sowie CH-Klicks, Impressionen und CTR je URL separat auswerten, sofern verfügbar. Bei wenig Daten offenlassen. Kein neues Budget oder zusätzlicher Lauf.
+
 ## R507 · Getan
 
 **Silber-Wächter.** Korrektur zu `dropship/ACTIONS-ZEITPLAN-2112.md` auf Basis von zehn GitHub-Actions-Artefakten. Am 12.12. überschritten 29 Treffer die Grenze 25. Bis zum 20.12. stieg der Bestand auf 64. Alle 29 Produkt-IDs vom 12.12. sind darin enthalten. Die letzten neun Läufe scheiterten. Der Abbruch vor dem Schreibschritt entspricht `apply.mjs` Zeile 136 und `MAX_ANZAHL=25`. Alarm offen lassen.
