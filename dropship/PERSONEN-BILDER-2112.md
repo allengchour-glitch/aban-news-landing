@@ -240,6 +240,103 @@ Bögen liegen im Arbeitsordner unter `pruefer/`: `diff_pruef.py`, Zoom-Bögen `z
 
 **Empfehlung:** Nur gezielt umsetzen und erst nach dem Ja des Betreibers. Jacke und Steppjacke jeweils mit allen Gesichtsbildern, die Uhr erst nach einem Einzeltest von Pos. 7. Kein Katalog-Lauf, nie Kinder. Dazu den Wert `compositeSynthetic` mit Nachweis auf dem CDN und einen Hinweis direkt am Bild.
 
+## Umsetzung 21.12. (Live-Gang «Nur 2 Jacken», 23:45–23:56 UTC)
+
+Betreiber-Entscheid 21.12. ~19:00 UTC: «Nur 2 Jacken umsetzen». Umgesetzt wurden genau zwei Produkte; die Uhr 615800 und
+alle anderen Produkte sind unberührt. Keine Bilder mit Kindern. Bild-KI: 11 Aufrufe, USD 0.43 (alle im Schritt «Bilder
+bauen»; im Live-Gang 0 Aufrufe). Deckel war 30 Aufrufe / USD 1.50.
+
+### Was ersetzt wurde
+
+Weg: `fileUpdate` mit `originalSource` (hochgeladene Datei). Medien-ID, Position, Alt-Text und Variantenzuordnung bleiben;
+der Dateiname in der Adresse bleibt, nur `?v=` ändert sich. Nach jedem Bild zurückgelesen: Status READY, Pixelmasse wie
+vorher, Alt-Text gleich, die bei Shopify gespeicherte Originaldatei ist bytegleich mit der Ergebnisdatei (15 von 15).
+
+**A) Steppjacke `kurze-herren-steppjacke-mit-stehkragen-oder-ka-605000`** (4 von 17 Medien; 13 bleiben Original, kein Gesicht)
+
+| Pos. | Medien-ID | ersetzt (UTC) | neue CDN-Fassung | Sicherung (Datei-ID) | CDN gegen Ergebnisdatei (Mittel / Max von 255) |
+|---|---|---|---|---|---|
+| 1 | 78624255213959 | 23:47:39 | v=1797896855 | 78729530769799 | 0.828 / 29 |
+| 9 | 78624255377799 | 23:47:45 | v=1797896863 | 78729530999175 | 0.0 / 0 |
+| 13 | 78624255508871 | 23:47:52 | v=1797896868 | 78729531031943 | 0.0 / 0 |
+| 14 | 78624255541639 | 23:47:58 | v=1797896876 | 78729531261319 | 0.0 / 0 |
+
+**B) Kapuzenjacke `kurze-kapuzenjacke-mit-fellkragen-626300`** (11 von 11 Medien; gleiche Fotos haben dasselbe Ergebnis: 1=10, 2=8, 3=11, 4=7=9)
+
+| Pos. | Medien-ID | ersetzt (UTC) | neue CDN-Fassung | Sicherung (Datei-ID) | CDN gegen Ergebnisdatei (Mittel / Max von 255) |
+|---|---|---|---|---|---|
+| 1 | 77777942184327 | 23:48:22 | v=1797896900 | 78729531490695 | 0.798 / 55 |
+| 2 | 77777942086023 | 23:48:57 | v=1797896932 | 78729532047751 | 1.875 / 42 |
+| 3 | 77777942118791 | 23:49:14 | v=1797896953 | 78729532506503 | 1.097 / 56 |
+| 4 | 77777942151559 | 23:49:36 | v=1797896972 | 78729532965255 | 1.364 / 55 |
+| 5 | 77777942217095 | 23:50:07 | v=1797897003 | 78729533849991 | 1.804 / 54 |
+| 6 | 77777942249863 | 23:50:14 | v=1797897012 | 78729534112135 | 0.114 / 33 |
+| 7 | 77777942282631 | 23:49:47 | v=1797896982 | 78729533391239 | 1.364 / 55 |
+| 8 | 77777942348167 | 23:49:08 | v=1797896944 | 78729532211591 | 1.875 / 42 |
+| 9 | 77777942380935 | 23:49:57 | v=1797896992 | 78729533620615 | 1.364 / 55 |
+| 10 | 77777942413703 | 23:48:47 | v=1797896925 | 78729531851143 | 0.798 / 55 |
+| 11 | 77777942446471 | 23:49:25 | v=1797896960 | 78729532735879 | 1.097 / 56 |
+
+Schlussvergleich gegen die Sicherung vom Start (beide Produkte): Reihenfolge und Alt-Texte gleich, Variantenbilder gleich
+(96 bzw. 12 Varianten), Hauptbild gleich, alle Medien READY, geänderte Adressen 4 bzw. 11, ungeplante Änderungen 0.
+
+### CDN-Umkodierung (dokumentiert)
+
+Shopify behält die hochgeladene Datei unverändert als Original, liefert über das CDN aber teils eine neu komprimierte
+Fassung aus. Steppjacke Pos. 9, 13, 14: CDN-Pixel = Ergebnisdatei (Abweichung 0). Steppjacke Pos. 1 (Datei mit Qualität 95)
+und alle Jackenbilder: neu komprimiert, mittlere Abweichung 0.1–1.9 von 255. Das ist dieselbe Grössenordnung wie bei den
+Originalfotos vor dem Tausch (Pilot: 0.81) und betrifft das ganze Bild gleichmässig, nicht die Ware im Besonderen.
+
+### Metadaten nach dem Hochladen
+
+`XMP-iptcExt:DigitalSourceType = http://cv.iptc.org/newscodes/digitalsourcetype/compositeSynthetic` ist bei allen 15
+Bildern vorhanden: in der gespeicherten Originaldatei, in der CDN-Fassung (JPEG) und in der verkleinerten Fassung
+`width=600` (AVIF). Gelesen mit exiftool an den vom CDN geladenen Dateien. Shopify behält das Feld also. Nach dem
+Rückweg-Test (Original zurück) war das Feld erwartungsgemäss leer.
+
+### Rückweg
+
+- **Getestet** an Steppjacke Pos. 1 (23:47 UTC): Original zurück → gespeicherte Datei bytegleich mit dem Original, CDN-Fassung
+  bytegleich mit der alten CDN-Fassung; danach wieder das Ergebnis eingesetzt.
+- **Sicherungen:** 15 Originale als unverknüpfte Dateien in Shopify (Inhalte > Dateien, Namen
+  `sicherung-personen-2112-<produkt>-posNN.jpg`, je bytegleich mit dem Original geprüft), Liste mit Prüfsummen in
+  `dropship/personen-bilder-2112/sicherung.json`; dazu alle 28 Originale im Arbeitsordner `rollout/original/`.
+- **Befehl:** `python3 dropship/personen-bilder-2112/rueckweg.py` (Trockenlauf, prüft alle 15 Sicherungen),
+  `… --los` setzt alle zurück und leert das Metafeld, `… --los --nur <Medien-ID>` nur ein Bild. Trockenlauf 23:56 UTC: 15 von 15 Sicherungen geprüft.
+- Protokoll jeder Schreibaktion: `dropship/personen-bilder-2112/protokoll.jsonl`.
+
+### Sichtbarer Hinweis «KI-bearbeitet» (Theme, nicht im Bild)
+
+- Produkt-Metafeld `luxe.ki_medien` (Liste der Medien-IDs, Typ `list.single_line_text_field`) an beiden Produkten gesetzt
+  und zurückgelesen (4 bzw. 11 IDs). Namespace und Schlüssel sind hier festgelegt worden; ein früherer Theme-Plan lag nicht vor.
+- Neues Snippet `snippets/lx-ki-hinweis.liquid`: kleines Etikett unten links, nur wenn die Medien-ID im Metafeld steht.
+  Text DE «KI-bearbeitet», FR «Retouché par IA», IT «Ritoccato con IA».
+- Eingebunden im Live-Theme «Startseite 21.11.2026» (214565814663) in `snippets/product-media.liquid` (ein Aufruf nach dem
+  Bild; gilt für Galerie, Zoom und Produktkarte), `snippets/card-gallery.liquid` (1 Parameter),
+  `snippets/product-media-gallery-content.liquid` (6 Aufrufe, je 1 Parameter) und `sections/luxe-edit-home.liquid`
+  (4 Kartenbilder der Startseite). Live-Dateien direkt vorher frisch gelesen, geschrieben 23:52 UTC, zurückgelesen: Inhalt gleich (5 von 5), keine Fehlermeldung der API.
+- Sicherungen: `theme_backup/<datei>.vor-ki-hinweis-2112` (4 Dateien). Rücknahme des Hinweises: Metafeld leeren (dann gibt
+  das Snippet nichts aus) oder die 4 Dateien aus der Sicherung zurückschreiben und das Snippet löschen.
+
+### Prüfung der öffentlichen Seiten (23:53–23:55 UTC)
+
+- WebFetch (anderer Ausgang): beide Produktseiten und die Startseite laden ohne «Liquid error»; die Kapuzenjacke zeigt auf
+  Produktseite und Startseite («Trends entdecken») die neuen Bildfassungen (`v=17978969…`). Den Hinweistext gibt WebFetch
+  nicht wieder (es liefert umgewandelten Text, kein HTML).
+- Rohes HTML (frische Fassung, erkennbar an den neuen `v=`-Nummern): Kapuzenjacke 24 Hinweise, an allen 8 gezeigten Medien
+  (jedes Medium steht 3-mal im HTML), FR-Seite 24× «Retouché par IA»; Startseite 1 Hinweis (Karte der Kapuzenjacke); Steppjacke mit
+  gewählter Variante (Marineblau, Weinrot, Armeegrün, Saphirblau, je «mit Kapuze») je 3 Hinweise am richtigen Medium, ohne
+  gewählte Variante 0 (die vier Bilder sind Variantenbilder und erscheinen erst mit der Farbe). Gegenprobe Kollektion
+  `hype-jetzt` (83 Karten): 0 Hinweise, kein Fehler.
+- Browser in Handybreite (390 px): Etikett sitzt unten links im Bild, überdeckt die Ware nicht.
+
+### Offen nach der Umsetzung
+
+- Merchant-Meldungen beider Produkte in 2–3 Tagen ansehen (`automation/google_feedback_wache.py`); bei neuer Bildmeldung Rückweg.
+- Kapuzenjacke Pos. 2 und 8 (nur untere Gesichtshälfte) bleiben ein Grenzfall: Gesicht wirkt etwas weicher als der Hals.
+- Steppjacke Pos. 7 und 16 (Rückenansichten, schwarzes Haar) sind bewusst Original geblieben.
+- Nicht geprüft: Stellen, die das Produktbild ohne das Galerie-Snippet ausgeben (z. B. Suchvorschläge, Warenkorb); dort ist kein Etikett zu erwarten.
+
 ## Quellen
 
 - Google Merchant Center, Bildlink [image_link]: https://support.google.com/merchants/answer/6324350 (de/en, gelesen vom Messer 21.12.2026)

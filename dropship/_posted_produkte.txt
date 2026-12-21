@@ -1491,3 +1491,6 @@ slug:pu-leder-kuchenmatte-45x75-cm-dd4013
 pid:2007342704126357505
 pid:15452706603393
 slug:diy-diamantmalerei-coaster-mit-halterung
+slug:cjreel-cjjt172452201az
+pid:15450854359425
+slug:elektrische-kaffeemuhle-mit-keramikmahlwerk

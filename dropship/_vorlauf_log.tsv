@@ -748,3 +748,11 @@
 2026-12-21T22:05:34Z	pin-20261228T2050	geplant	[479404800] ['pid:16821881274759', 'pu-leder-kuchenmatte-45x75-cm-dd4013']
 2026-12-21T22:06:21Z	youtube-20261228T0620	zurueckgezogen	Preis veraltet (alarmschalter-mit-cartoon-design-599040): Text 24.90 ≠ live 27.90–27.90
 2026-12-21T22:21:57Z	youtube-20261228T0620	geplant	[479428745] ['diy-diamantmalerei-coaster-mit-halterung', 'diy-diamantmalerei-coaster-mit-halterung-357505', 'pid:15452706603393', 'pid:2007342704126357505']
+2026-12-21T23:54:51Z	youtube-20261222T0620	umgesetzt	473150113->479542727 aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben
+2026-12-21T23:54:56Z	youtube-20261223T0620	umgesetzt	473150876->479542811 aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben
+2026-12-21T23:55:03Z	youtube-20261224T0620	umgesetzt	473231166->479542940 aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben
+2026-12-21T23:55:07Z	youtube-20261225T0620	umgesetzt	473995942->479543041 aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben
+2026-12-21T23:55:13Z	youtube-20261226T0620	umgesetzt	477617931->479543121 aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben
+2026-12-21T23:55:18Z	youtube-20261227T0620	umgesetzt	477598463->479543244 aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben
+2026-12-21T23:55:24Z	youtube-20261228T0620	umgesetzt	479428745->479543336 aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben
+2026-12-21T23:56:51Z	youtube-20261229T0905	geplant	ersetzt 479443582 -> 479544857

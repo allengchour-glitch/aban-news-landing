@@ -24653,3 +24653,5 @@ vielseitiges-herbst-winterkleid-616600	2607190318241617300	16	12.80	ok	landeseit
 sommerlicher-a-linien-minirock-620500	2607190257061621500	16	10.24	ok	landeseite
 kuechen-schurze-611900	2604160747311612400	16	6.01	ok	landeseite
 salatschleuder-mit-pressfunktion-624900	2409140904011625100	16	13.00	ok	landeseite
+kratzbaum-mit-kuschelhohle-099520	1769570774932791296	11	58.25	ok	landeseite
+figurbetonendes-strickkleid-637800	2607180955061638700	16	13.82	ok	landeseite

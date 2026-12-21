@@ -24,6 +24,7 @@
  * Fehlt ein Pflicht-Secret → sauberer No-Op (exit 0). Keine Secrets im Log.
  */
 import https from 'node:https';
+import { istErotikCj, erotikTor } from '../automation/erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): keine Erwachsenen-Ware anlegen (dropship/EROTIK-TOR-2112.md)
 import { akkuEinzeln } from '../automation/lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
 
 const { CJ_EMAIL, CJ_API_KEY, SHOPIFY_SHOP, SHOPIFY_ADMIN_TOKEN, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, GEMINI_API_KEY } = process.env;
@@ -209,6 +210,7 @@ async function geminiEnrich(name, rawDesc) {
     await sleep(1600);
     const list = (r.data?.list || []).filter(p => {
       const n = (p.productNameEn || '').toLowerCase();
+      { const eg = istErotikCj(p.productNameEn || '', p.categoryName || ''); if (eg) { console.log(`  erotik-tor pid=${p.pid} ${eg} · ${(p.productNameEn || '').slice(0, 60)}`); return false; } }   // Listen-Tor: vor Dedupe und Detailabfrage
       return must.every(w => n.includes(w)) && !BAD.test(n);
     }).sort((a, b) => (Number(b.listedNum) || 0) - (Number(a.listedNum) || 0));
 
@@ -224,6 +226,7 @@ async function geminiEnrich(name, rawDesc) {
       const name = (d.productNameEn || kw);
       if (BAD.test(name.toLowerCase())) continue;
       if (akkuEinzeln(name, d.categoryName || p.categoryName || '')) continue;   // 07.12.2026
+      { const eg = istErotikCj(name, d.categoryName || p.categoryName || ''); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + name.slice(0, 60)); continue; } }   // abweichender Detail-Name / CJ-Kategorie
 
       // Varianten + Bilder
       let vars = parseVariants(d);
@@ -278,6 +281,7 @@ async function geminiEnrich(name, rawDesc) {
         return o;
       });
 
+      { const eg = erotikTor({ titel: title, typ: '', tags, cjName: name, cjKategorie: d.categoryName || '' }); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + title.slice(0, 60)); continue; } }   // Anlege-Tor: deutscher Titel (Text-KI) + CJ-Name, VOR productSet
       const input = { title, descriptionHtml: html, vendor: 'LuxeStyle', productType: d.categoryName || 'Mode',
         status, tags, productOptions, files, variants };
       const cm = await shopify(

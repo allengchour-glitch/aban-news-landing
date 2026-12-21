@@ -4410,9 +4410,9 @@
    "versuche": 1
   },
   "youtube-20261222T0620": {
-   "basis_utc": "2026-12-22T06:20:00Z",
+   "basis_utc": "2026-12-22T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben",
    "handle": "hangematte-mit-moskitonetz-260-140-cm-1cbefa",
    "handles": [
     "hangematte-mit-moskitonetz-260-140-cm-1cbefa",
@@ -4420,11 +4420,12 @@
    ],
    "letzter_versuch": "2026-12-17T16:41:51Z",
    "mc_ids": [
-    473150113
+    479542727
    ],
    "reserviert_um": "2026-12-17T16:41:51Z",
    "status": "geplant",
-   "termin_utc": "2026-12-22T06:20:00Z",
+   "termin_utc": "2026-12-22T09:05:00Z",
+   "umgesetzt_von": "2026-12-22T06:20:00Z",
    "versuche": 1
   },
   "youtube-20261222T1505": {
@@ -4446,9 +4447,9 @@
    "versuche": 1
   },
   "youtube-20261223T0620": {
-   "basis_utc": "2026-12-23T06:20:00Z",
+   "basis_utc": "2026-12-23T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben",
    "handle": "fidget-ring-mit-naturstein-217536",
    "handles": [
     "fidget-ring-mit-naturstein",
@@ -4457,11 +4458,12 @@
    ],
    "letzter_versuch": "2026-12-17T16:42:21Z",
    "mc_ids": [
-    473150876
+    479542811
    ],
    "reserviert_um": "2026-12-17T16:42:21Z",
    "status": "geplant",
-   "termin_utc": "2026-12-23T06:20:00Z",
+   "termin_utc": "2026-12-23T09:05:00Z",
+   "umgesetzt_von": "2026-12-23T06:20:00Z",
    "versuche": 1
   },
   "youtube-20261223T1505": {
@@ -4483,9 +4485,9 @@
    "versuche": 1
   },
   "youtube-20261224T0620": {
-   "basis_utc": "2026-12-24T06:20:00Z",
+   "basis_utc": "2026-12-24T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben",
    "handle": "weihnachtsdeko-heissluftballon-fur-decke-40-90-479296",
    "handles": [
     "pid:1463389254087479296",
@@ -4493,11 +4495,12 @@
    ],
    "letzter_versuch": "2026-12-17T17:33:50Z",
    "mc_ids": [
-    473231166
+    479542940
    ],
    "reserviert_um": "2026-12-17T17:33:50Z",
    "status": "geplant",
-   "termin_utc": "2026-12-24T06:20:00Z",
+   "termin_utc": "2026-12-24T09:05:00Z",
+   "umgesetzt_von": "2026-12-24T06:20:00Z",
    "versuche": 1
   },
   "youtube-20261224T1505": {
@@ -4520,9 +4523,9 @@
    "versuche": 1
   },
   "youtube-20261225T0620": {
-   "basis_utc": "2026-12-25T06:20:00Z",
+   "basis_utc": "2026-12-25T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben",
    "handle": "wasserfester-rucksack-mit-usb-ladeanschluss-9e51aa",
    "handles": [
     "pid:16639484887431",
@@ -4530,11 +4533,12 @@
    ],
    "letzter_versuch": "2026-12-18T06:27:50Z",
    "mc_ids": [
-    473995942
+    479543041
    ],
    "reserviert_um": "2026-12-18T06:27:50Z",
    "status": "geplant",
-   "termin_utc": "2026-12-25T06:20:00Z",
+   "termin_utc": "2026-12-25T09:05:00Z",
+   "umgesetzt_von": "2026-12-25T06:20:00Z",
    "versuche": 1
   },
   "youtube-20261225T1505": {
@@ -4556,9 +4560,9 @@
    "versuche": 1
   },
   "youtube-20261226T0620": {
-   "basis_utc": "2026-12-26T06:20:00Z",
+   "basis_utc": "2026-12-26T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben",
    "handle": "samtener-rollkragenpullover-fur-damen-616700",
    "handles": [
     "pid:15472066986369",
@@ -4567,11 +4571,12 @@
    ],
    "letzter_versuch": "2026-12-20T22:46:07Z",
    "mc_ids": [
-    477617931
+    479543121
    ],
    "reserviert_um": "2026-12-20T22:46:07Z",
    "status": "geplant",
-   "termin_utc": "2026-12-26T06:20:00Z",
+   "termin_utc": "2026-12-26T09:05:00Z",
+   "umgesetzt_von": "2026-12-26T06:20:00Z",
    "versuche": 5
   },
   "youtube-20261226T1505": {
@@ -4594,9 +4599,9 @@
    "versuche": 1
   },
   "youtube-20261227T0620": {
-   "basis_utc": "2026-12-27T06:20:00Z",
+   "basis_utc": "2026-12-27T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben",
    "handle": "unifarbener-hoodie-mit-reissverschluss-621400",
    "handles": [
     "pid:15476165443969",
@@ -4605,11 +4610,12 @@
    ],
    "letzter_versuch": "2026-12-20T22:26:53Z",
    "mc_ids": [
-    477598463
+    479543244
    ],
    "reserviert_um": "2026-12-20T22:26:53Z",
    "status": "geplant",
-   "termin_utc": "2026-12-27T06:20:00Z",
+   "termin_utc": "2026-12-27T09:05:00Z",
+   "umgesetzt_von": "2026-12-27T06:20:00Z",
    "versuche": 1
   },
   "youtube-20261227T1505": {
@@ -4632,9 +4638,9 @@
    "versuche": 2
   },
   "youtube-20261228T0620": {
-   "basis_utc": "2026-12-28T06:20:00Z",
+   "basis_utc": "2026-12-28T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "aus dem Sperrfenster youtube umgesetzt (07:20 → 10:05 Zürich), Planer-Eintrag per PUT verschoben",
    "handle": "diy-diamantmalerei-coaster-mit-halterung-357505",
    "handles": [
     "diy-diamantmalerei-coaster-mit-halterung",
@@ -4644,11 +4650,12 @@
    ],
    "letzter_versuch": "2026-12-21T22:21:29Z",
    "mc_ids": [
-    479428745
+    479543336
    ],
    "reserviert_um": "2026-12-21T22:21:29Z",
    "status": "geplant",
-   "termin_utc": "2026-12-28T06:20:00Z",
+   "termin_utc": "2026-12-28T09:05:00Z",
+   "umgesetzt_von": "2026-12-28T06:20:00Z",
    "versuche": 1
   },
   "youtube-20261228T1505": {
@@ -4669,8 +4676,25 @@
    "status": "geplant",
    "termin_utc": "2026-12-28T15:05:00Z",
    "versuche": 2
+  },
+  "youtube-20261229T0905": {
+   "basis_utc": "2026-12-29T09:05:00Z",
+   "format": "youtube",
+   "grund": "Video-Reel statt des für YouTube gesperrten Bild-Reels (Eintrag 479443582 per PUT ersetzt)",
+   "handle": "elektrische-kaffeemuhle-mit-keramikmahlwerk-160512",
+   "handles": [
+    "elektrische-kaffeemuhle-mit-keramikmahlwerk-160512"
+   ],
+   "letzter_versuch": "2026-12-21T23:56:51Z",
+   "mc_ids": [
+    479544857
+   ],
+   "reserviert_um": "2026-12-21T23:56:51Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-29T09:05:00Z",
+   "versuche": 1
   }
  },
- "stand": "2026-12-21T23:41:05Z",
+ "stand": "2026-12-21T23:56:51Z",
  "version": 1
 }

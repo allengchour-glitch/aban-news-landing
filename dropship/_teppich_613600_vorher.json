@@ -1,0 +1,95 @@
+{
+ "id": "gid://shopify/Product/16814745911687",
+ "title": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm",
+ "handle": "weihnachts-teppich-aus-kristall-samt-160-200-c-613600",
+ "status": "ACTIVE",
+ "descriptionHtml": "<p>Für festliche Küchenmomente bietet dieser Bodenmatte Schutz und Stil. Hergestellt aus Kristall‑Samt, misst die Matte 160 cm × 200 cm und hat eine quadratische Form. Der Lieferumfang umfasst ein Stück Bodenmatte.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Rutschfeste Unterseite</li>\n<li>Maschinenwaschbar</li>\n<li>UV‑beständige Farben</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Masse:</strong> 160 × 200 cm (63 × 79 Zoll)</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.4 kg</li>\n<li>\n<strong>Form:</strong> eckig</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kat-teppiche",
+  "kueche",
+  "neuheit",
+  "wohnen"
+ ],
+ "productType": "Haushalt & Wohnen",
+ "seo": {
+  "title": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm | LuxeStyle CH",
+  "description": "Für festliche Küchenmomente bietet dieser Bodenmatte Schutz und Stil. Masse: 160 × 200 cm (63 × 79 Zoll)."
+ },
+ "variants": {
+  "nodes": [
+   {
+    "sku": "CJ-2612160941381613600",
+    "price": "44.90",
+    "compareAtPrice": null
+   }
+  ]
+ },
+ "media": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MediaImage/78701714604423",
+    "alt": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm – Bild 2 | LuxeStyle",
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9a552c54-c3ed-4222-9bed-58f60c5e76e9.jpg?v=1797636790"
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78701714375047",
+    "alt": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm | LuxeStyle",
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fbe4df4e-e533-46b6-8b6c-c4d549a82de3.jpg?v=1797636790"
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78701714637191",
+    "alt": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm – Bild 3 | LuxeStyle",
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0c4013f6-fc67-444c-8248-bbf761448865.png?v=1797636790"
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78701714669959",
+    "alt": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm – Bild 4 | LuxeStyle",
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3465bcbe-1c60-486f-8154-03ceaaf6899c.png?v=1797636790"
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78701714702727",
+    "alt": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm – Bild 5 | LuxeStyle",
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3b1210df-ee04-4941-a540-51cd7acc5648.png?v=1797636790"
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78701714735495",
+    "alt": "Weihnachts-Teppich aus Kristall-Samt, 160×200 cm – Bild 6 | LuxeStyle",
+    "image": {
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/eb9120ea-b5a7-4b1f-8e7a-7589d46f297b.png?v=1797636790"
+    }
+   }
+  ]
+ },
+ "collections": {
+  "nodes": [
+   {
+    "handle": "bestseller-unter-50"
+   },
+   {
+    "handle": "wohnen-dekoration"
+   },
+   {
+    "handle": "neu-eingetroffen"
+   },
+   {
+    "handle": "sub-kueche"
+   },
+   {
+    "handle": "teppiche"
+   }
+  ]
+ }
+}

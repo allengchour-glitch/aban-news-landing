@@ -5693,3 +5693,5 @@
 16822112715143	Grösse:4:4	2026-12-21	weihnachtspullover-fur-haustiere-rot-8bb9e9
 16822112059783	Farbe:2+Grösse:6:12	2026-12-21	kleiner-hund-strickpullover-mit-kaninchenohren-5a80cf
 16822111732103	Grösse:5:5	2026-12-21	hundemantel-mit-schneemotiv-fur-kleine-hunde-688960
+16822087319943	Typ:3:3	2026-12-21	keramischer-gewurzbehalter-set-mit-akazienholz-929728
+16822085288327	Modell:9:9+ki	2026-12-21	retro-auto-anhanger-schlusselanhanger-390336
