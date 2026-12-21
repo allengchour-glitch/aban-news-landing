@@ -1,0 +1,219 @@
+{
+ "stand": "2026-12-21T23:11:48Z",
+ "modus": "TROCKENLAUF",
+ "urteil": "/home/user/aban-news-landing/dropship/erotik-tor-2112/urteil_erwachsen.json",
+ "kandidaten": "Export /tmp/export.jsonl (21.12. 21:47 UTC) + Neuanlagen seit 2026-12-21T20:47:18Z",
+ "deckel": 50,
+ "heute_schon": 0,
+ "probe": null,
+ "setzen": [
+  {
+   "gid": "15446267199873",
+   "titel": "Date Night Drinking Creative Brettspiel",
+   "status": "ACTIVE",
+   "typ": "Gaming-Zubehör",
+   "grund": "einzel:15446267199873",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "15447896916353",
+   "titel": "Latex-Gesichtsmaske mit Kopfband",
+   "status": "ACTIVE",
+   "typ": "Damenmode",
+   "grund": "latex_maske:latex",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "15447929979265",
+   "titel": "Enger Lederhandschuh für Damen",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "einzel:15447929979265",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "15448811438465",
+   "titel": "PU-Haube für den ganzen Kopf",
+   "status": "ACTIVE",
+   "typ": "Hautpflege",
+   "grund": "einzel:15448811438465",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "15448816320897",
+   "titel": "Latex Augenmaske",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "latex_maske:latex",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "15486323097985",
+   "titel": "3D Latex-Kopfmaske Lila",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "latex_maske:latex",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "16603337425287",
+   "titel": "Muskelmann Schreibtischlampe aus PLA",
+   "status": "ACTIVE",
+   "typ": "Beleuchtung",
+   "grund": "einzel:16603337425287",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "16732211872135",
+   "titel": "Weiblicher Soft-Kunstleder-Bondage-Gürtel",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "fetisch:bondage",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "16741636768135",
+   "titel": "Elektrischer Bondage-Timer mit USB-Ladung",
+   "status": "ACTIVE",
+   "typ": "Elektronik",
+   "grund": "fetisch:bondage",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "16767253938567",
+   "titel": "Auto-Sticker mit 30 japanischen Motiven",
+   "status": "ACTIVE",
+   "typ": "Auto-Zubehör",
+   "grund": "einzel:16767253938567",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "16767304139143",
+   "titel": "Massageöl für Intimpflege · 44,6 g",
+   "status": "ACTIVE",
+   "typ": "Werkzeug & Heimwerken",
+   "grund": "massageoel_intim:massageoel",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "16774535872903",
+   "titel": "Männer-Massageöl für den Intimbereich",
+   "status": "ACTIVE",
+   "typ": "Werkzeug & Heimwerken",
+   "grund": "massageoel_intim:massageoel",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "16801094205831",
+   "titel": "Penispumpe mit Vakuumpumpe und Expander",
+   "status": "ACTIVE",
+   "typ": "Sport & Outdoor",
+   "grund": "sexspielzeug:penis",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  }
+ ],
+ "in_diesem_lauf": [
+  "15446267199873",
+  "15447896916353",
+  "15447929979265",
+  "15448811438465",
+  "15448816320897",
+  "15486323097985",
+  "16603337425287",
+  "16732211872135",
+  "16741636768135",
+  "16767253938567",
+  "16767304139143",
+  "16774535872903",
+  "16801094205831"
+ ],
+ "nicht_im_urteil": [],
+ "regel_nein": [],
+ "schon_entwurf": 40
+}
