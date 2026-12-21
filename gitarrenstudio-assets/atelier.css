@@ -55,7 +55,7 @@ main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath){
  flex:0 1 auto;min-height:43px;padding:0 4px;gap:8px;border-radius:0;
  color:var(--grey);background:none;font-size:14px;font-weight:650
 }
-main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath)[aria-pressed=true]{box-shadow:0 2px var(--green);color:var(--green);font-weight:800}
+main .paths>button:is(#guitarPath,#drumPath,#percPath,#proPath,#reisePath)[aria-pressed=true]{background:transparent;box-shadow:0 2px var(--green);color:var(--green);font-weight:800}
 main .paths #percPath span{margin-left:-4px}
 main .paths #proPath span{margin-left:-8px}
 @media(max-width:1090px){
@@ -218,3 +218,16 @@ main>#sidebar .badge{background:#c7ed8510}
  main #photo:not(.grossBild) #listen:hover{background:var(--green)}
 }
 main.layout :is(button,summary,a,select):focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+
+/* Bei einer zweiten Kurszeile bleibt die Starttaste im ersten Bildschirm. */
+@media(min-width:1101px){
+ body:not(.trommeln) main .left:has(:is(#percLevels,#snapLevels,#proRoster,#reiseNav):not([hidden])) .stage:not(.studying,.teaching) #photo.mehrLehrer.hand:not(.grossBild):has([data-cam=lehrer][aria-pressed=true]) .buehnenMass {
+  height:clamp(310px,calc(100dvh - 412px),620px)
+ }
+}
+@media(max-width:500px){
+ body.percussion main .controls{gap:6px;justify-content:space-between}
+ body.percussion main .controls .togs{gap:4px}
+ body.percussion main .controls .togs button{width:clamp(33px,10vw,42px);padding-inline:2px}
+ body.percussion main .controls .speed button{min-width:29px;padding-inline:4px}
+}

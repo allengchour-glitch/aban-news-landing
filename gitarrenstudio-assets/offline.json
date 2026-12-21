@@ -1,12 +1,12 @@
 {
-  "version": "946053455ee9956b411a",
-  "bytes": 155136473,
+  "version": "fd7d38094643c8384b58",
+  "bytes": 155137203,
   "count": 273,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 43434,
-      "sha256": "2190a8c0f933d17c6b1ed3bf8379de249f4b4585d91911c994304a8e5bf8611e"
+      "sha256": "eec24ef1ca70cb6af1ed8212dc3c8803818c50e58bebd735b9b2fa762ae2d781"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -65,8 +65,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/atelier.css",
-      "bytes": 12284,
-      "sha256": "9fe252957a72483ab7555138a4b056a211cac549bc485aa9f28bd7c1de94bed6"
+      "bytes": 13014,
+      "sha256": "0c1329a335812353926300448ae9157014a8771ae7cdffc920fa658e301e4876"
     },
     {
       "url": "/gitarrenstudio-assets/audio.js",
