@@ -1458,3 +1458,9 @@ slug:alarmschalter-mit-cartoon-design
 slug:cjreel-cjzn285469601az
 pid:15448884609409
 slug:elektrisches-verdunkelungsrollo-mit-solarpanel
+name:30steinehautroller
+pid:15452719743361
+slug:30-steine-hautroller-b724cc
+name:diamondartcoastersetmithalterung
+pid:15452706537857
+slug:diamond-art-coaster-set-mit-halterung

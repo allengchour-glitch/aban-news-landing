@@ -2549,6 +2549,26 @@
    "termin_utc": "2026-12-27T19:15:00Z",
    "versuche": 1
   },
+  "reel_igfb-20261228T1115": {
+   "basis_utc": "2026-12-28T11:15:00Z",
+   "format": "reel_igfb",
+   "grund": "",
+   "handle": "diamond-art-coaster-set-mit-halterung-712962",
+   "handles": [
+    "diamond-art-coaster-set-mit-halterung",
+    "diamond-art-coaster-set-mit-halterung-712962",
+    "pid:15452706537857"
+   ],
+   "letzter_versuch": "2026-12-21T12:10:28Z",
+   "mc_ids": [
+    478410541,
+    478410546
+   ],
+   "reserviert_um": "2026-12-21T12:10:28Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-28T11:15:00Z",
+   "versuche": 2
+  },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
    "format": "story",
@@ -3816,6 +3836,24 @@
    "termin_utc": "2026-12-28T07:05:00Z",
    "versuche": 6
   },
+  "tiktok-20261228T1205": {
+   "basis_utc": "2026-12-28T12:05:00Z",
+   "format": "tiktok",
+   "grund": "",
+   "handle": "30-steine-hautroller-b724cc",
+   "handles": [
+    "30-steine-hautroller-b724cc",
+    "pid:15452719743361"
+   ],
+   "letzter_versuch": "2026-12-21T12:09:46Z",
+   "mc_ids": [
+    478409522
+   ],
+   "reserviert_um": "2026-12-21T12:09:46Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-28T12:05:00Z",
+   "versuche": 2
+  },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
    "format": "youtube",
@@ -4486,6 +4524,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-21T10:27:13Z",
+ "stand": "2026-12-21T12:10:45Z",
  "version": 1
 }
