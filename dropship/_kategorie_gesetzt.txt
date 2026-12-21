@@ -66543,3 +66543,5 @@ herren-schnurstiefel-mit-keilabsatz-620600	aa-8	Herrenschuhe	2026-12-20T22:07Z
 herren-arbeitsstiefel-mit-rutschfester-gummiso-d382af	aa-8	Herrenschuhe	2026-12-20T22:07Z
 herren-halbschuhe-mit-plateausohle-617900	aa-8	Herrenschuhe	2026-12-20T22:07Z
 herren-stiefeletten-mit-mittelhohem-absatz-615600	aa-8	Herrenschuhe	2026-12-20T22:07Z
+haustierpullover-fur-haarlose-katzen-hellgrun-172992	ap-2	Haustierbedarf	2026-12-21T00:00Z
+hollow-knit-hundemantel-363264	ap-2	Haustierbedarf	2026-12-21T00:00Z
