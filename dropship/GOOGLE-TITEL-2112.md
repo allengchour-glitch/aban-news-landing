@@ -8,9 +8,9 @@ Plan: Strategen-Bauplan «Google-Gratis-Einträge, 21.12.2026» (Workflow wf_4a5
   + « » + Variantentitel). 92 % der Google-Produkte trugen « | LuxeStyle (CH)» — Google-Richtlinie 6324415: «Don't add … your company's name»;
   die Marke steht im brand-Attribut, das Theme hängt im `<title>` selbst « – LuxeStyle» an (WebFetch 21.12.: «Zebra Quarzuhr aus Holz – LuxeStyle»).
 - **T0:** 5 mitten im Satz abgeschnittene SEO-Titel der Ads-Produkte repariert, zurückgelesen, bei Google angekommen (Qi2 16:11:20 UTC).
-- **T1 Welle 1:** Zusatz bei 1'000 Google-Produkten entfernt (20 Probe + 980 Zufall, Startwert 2112), Rücklesen gleich, 0 Fehler
-  (Zahlen im Messblock unten). Danach Pause bis zur 24–48-h-Prüfung.
-- Werkzeug `automation/google_titel_2112.py` (Selbsttest 77/77, Mutationsprobe 16/16), Wächter `GOOGLE-TITEL` im Tageslauf, Aufseher-Block
+- **T1 Welle 1:** Zusatz bei **1'497** Google-Produkten entfernt (20 Probe + 980 Zufall + 497 aus einem parallelen Aufseher-Lauf, siehe §3),
+  Rücklesen gleich, 0 Fehler, 6 Merchant-Stichproben ohne Zusatz angekommen. Danach Pause (nur Rückfall-Reparatur) bis zur 24–48-h-Prüfung.
+- Werkzeug `automation/google_titel_2112.py` (Selbsttest 89/89, Mutationsprobe 20/20), Wächter `GOOGLE-TITEL` im Tageslauf, Aufseher-Block
   (stündlich, nur mit Freigabe und nach dem Shop-Autopiloten).
 - Importer: Regel «ohne Zusatz» in `seo_titel.mjs` + `seo_titel_grenze.py` gebaut, **schaltet aber erst mit dem reparierten Shop-Autopiloten auf
   main um** (Patch liegt bereit) — sonst überschreibt der Autopilot jeden Neuimport mit Zusatz + Werbetext (gemessen, siehe unten).
@@ -61,8 +61,29 @@ Er steht bis 18.01.2027 in `dropship/_seo_titel_einfrieren.tsv` (kein Massen-Wer
   Merchant (HYPD get_product) 1–2 min später: «Zebra Quarzuhr aus Holz | LuxeStyle CH Modell B» → «Zebra Quarzuhr aus Holz Modell B»;
   «Tarnweste Set – Herren | LuxeStyle CH Schwarz CP / Einheitsgrösse» → ohne Zusatz, **Versand dabei 7.00 → 4.90** (der veraltete Tarif erneuert
   sich mit jedem Schreiben); Gratis-Einträge CH/LI weiter freigegeben.
-- **Welle 1 ab ~16:19 UTC:** bis zur Freigabe-Gesamtzahl 1'000 (Zufall, Startwert 2112, ohne Impressionen-Produkte). Ergebnis im Messblock und in
-  `dropship/google-titel-2112/stand.json`.
+- **Welle 1, Handlauf 16:18–16:39 UTC:** 980 geschrieben (Zufall, Startwert 2112, ohne Impressionen-Produkte), 0 Fehler, 8 übersprungen
+  «seit Export geändert», Stichprobe frisch 20/20, Eimer-Etikette 57× gewartet (292 s).
+- **Überschreitung (gelernt):** Die Hauptsitzung startete den Aufseher ~16:28 neu; der neue Block fand `frei.txt` und startete um 16:29:24 einen
+  ZWEITEN SCHARF-Lauf, während der Handlauf noch schrieb. Beide lasen denselben Stand → **497 weitere** (0 Fehler, 6 übersprungen, Stichprobe 20/20,
+  keine Doppelschreibung: der Live-Abgleich vor jedem Schreiben hielt). Welle 1 = **1'497 statt 1'000** (unter dem Plan-Tagesdeckel 3'000).
+  Ursache: die flock-Sperre lag nur im Aufseher-Wrapper, nicht im Werkzeug. **Behoben:** `schreib_sperre()` (eigene Datei
+  `/tmp/lock_google_titel_2112_schreiben.lock`, Exit 12 «läuft schon»), Kanarienvogel + Mutation im Selbsttest; `stand.json` von Hand auf 1'497
+  korrigiert (Läufe einzeln in `laeufe_2112`). Die Gesamtzahl 1'000 der Freigabe ist damit erreicht → bis zur neuen Freigabe nur Rückfall-Reparatur.
+- Merchant-Stichproben nach dem Schreiben (alle ohne Zusatz, Gratis-Einträge CH/LI freigegeben, Versand 4.90): Qi2 (T0), Zebra-Quarzuhr (null),
+  Tarnweste (handgeschrieben, Versand vorher 7.00), Herren-Mechanik-Uhr (null, Mehrvarianten: «… mit Silikonband Rot Silikonband»),
+  Sport-BH Plus-Size (null, Neuimport 19.12.).
+
+### Zahlen vorher / nachher (Bulk-Export der aktiven Google-Produkte, `publication_ids:302872297857`)
+| | vorher 16:15 UTC | nachher 16:41 UTC |
+|---|---|---|
+| Google-Produkte | 25'012 | 25'012 |
+| SEO-Titel mit Zusatz (inkl. «…»-Klasse) | 23'086 | 21'589 |
+| davon offen (keine Ausnahme) | 20'715 (null-Ergebnis 20'283, handgeschrieben 432) | 19'218 |
+| Kontrollgruppe / Impressionen / Ruhefrist / POD / gesperrt | 2'301 / 62 / 5 / 2 / 1 | unverändert |
+| ohne Zusatz oder leer | 1'918 | 3'415 |
+| bearbeitet (Ledger ok) | 0 | 1'497 (+ T0: 5) |
+| Rückfall | – | 0 |
+Regeln der 20'715 offenen: «Zusatz weg» 20'567, «aus Produkttitel (Kern gekürzt)» 64, «aus Produkttitel (… ohne Zusatz)» 84.
 
 ## 4. Importer-Quelle (wo der Zusatz bei NEUEN Produkten entsteht)
 - Quelle: `automation/seo_titel.mjs` (`seoTitel`, Liste MARKE) — benutzt von `cj_sku_import.mjs:509`, `cj_category_fill.mjs:1040`,
@@ -87,17 +108,20 @@ Er steht bis 18.01.2027 in `dropship/_seo_titel_einfrieren.tsv` (kein Massen-Wer
 - Bis dahin nimmt der Nachlauf (`google_titel_2112.py`, Aufseher, nach dem Autopilot-Lauf) den Zusatz bei Google-Neuware täglich weg.
 
 ## 5. Wächter und Aufseher
-- `tools/taegliche_pruefungen.py`: `GOOGLE-TITEL` (`--pruefen`, Art «zeile»: Zusatz im Google-Kanal je Klasse, Rückfall > 24 h → ⚠️, nach
+- `tools/taegliche_pruefungen.py`: `GOOGLE-TITEL` (`--pruefen`, Art «zeile»: Zusatz im Google-Kanal je Klasse, Rückfall > 24 h → ⚠️ wenn der
+  Nachlauf > 26 h nicht lief oder > 50 betroffen sind (einzelne Rückfälle sind Alltag: der Autopilot füllt leere SEO-Titel, der Nachlauf repariert), nach
   Abschluss der Wellen Neuware > 48 h unbearbeitet > 50 → ⚠️, Varianten mit Code/EN als Kennzahl für T2), `GOOGLE-TITEL-TEST` (`--selbsttest`),
-  `GOOGLE-TITEL-MUTATION` (`--mutation`); Zeitgrenze 900 s (ohne Cache ein Bulk-Export, gemessen ~70 s). Selbsttest des Tageslaufs 332 Prüfungen
+  `GOOGLE-TITEL-MUTATION` (`--mutation`); Zeitgrenze 900 s (ohne Cache ein Bulk-Export, gemessen ~70 s). Selbsttest des Tageslaufs 334 Prüfungen
   grün, seine Mutationsprobe 34/34.
 - `automation/fixer_keepalive.sh` (vorn bei den Hintergrund-Startern, nach KATEGORIE-FEIN): stündlicher Versuch, nur mit `frei.txt`, Selbsttest
-  vorher, flock, Log `/tmp/google_titel_2112.log`, Tagesmarke `/tmp/google_titel_2112_fertig_<Datum>` bei Exit 0. **Wirkt erst nach einem Neustart
-  des Aufsehers** (Bash hält die Schleife im Speicher).
+  vorher, flock, Log `/tmp/google_titel_2112.log`, Tagesmarke `/tmp/google_titel_2112_fertig_<Datum>` bei Exit 0 (Exit 10 = wartet auf
+  Autopilot/Uhrzeit, 11 = Freigabe abgelaufen, 12 = anderer Schreiblauf hält die Sperre → nächste Stunde). **Aktiv seit dem Aufseher-Neustart
+  der Hauptsitzung ~16:28 UTC** (lief um 16:29 schon einmal, siehe §3); Tagesmarke für den 21.12. ist gesetzt.
 
 ## 6. Rückweg
 - Alles zurück (nur wo live noch unser Wert steht, Beschreibung bleibt): `python3 automation/google_titel_2112.py --zurueck` (trocken), dann
-  `--zurueck --scharf`. Quelle: erste Sicherungszeile je Produkt in `dropship/google-titel-2112/sicherung_*.jsonl`.
+  `--zurueck --scharf`. Quelle: erste Sicherungszeile je Produkt in `dropship/google-titel-2112/sicherung_*.jsonl`. Jede Rücknahme bekommt die
+  Ledger-Zeile «zurueck» — solche Produkte fasst kein späterer Lauf wieder an (Ausnahme «zurueckgenommen»).
 - T0: `python3 automation/google_titel_2112.py --t0-zurueck --scharf` (Sicherung `dropship/sicherung/ads-titel-2112.json`).
 - Stopp sofort: `dropship/google-titel-2112/frei.txt` löschen.
 - Importer: Weiche bleibt alt, solange die Marke nicht auf main steht; erzwingen mit `SEO_MARKE=an`.
@@ -117,8 +141,11 @@ Er steht bis 18.01.2027 in `dropship/_seo_titel_einfrieren.tsv` (kein Massen-Wer
 - Ehrlich: bei ~1'000 organischen Impressionen/Woche ist eine Wirkung kaum nachweisbar; die Messung prüft vor allem «schadet nicht, kommt an».
 
 ## 8. Offen (Hauptsitzung)
-1. Committen/pushen (dieser Bauer hat nichts committet).
-2. Aufseher neu starten, damit der Stunden-Block läuft.
+1. Committen/pushen (dieser Bauer hat nichts committet). Zwischenstände sind über die Sammel-Commits e408c7606e/7ff3b98711 der Hauptsitzung
+   und den Auto-Committer schon auf dem Zweig; **offen im Arbeitsbaum: `automation/google_titel_2112.py` (Schreib-Sperre!),
+   `automation/fixer_keepalive.sh` (Kommentar Exit 12), dieser Bericht** — bald committen, sonst fehlt nach einem Snapshot-Rückfall die Sperre.
+2. Aufseher läuft schon mit dem Block (Neustart ~16:28). Nach diesem Stand (Schreib-Sperre im Werkzeug) ist kein weiterer Neustart nötig —
+   das Werkzeug wird bei jedem Lauf frisch gelesen.
 3. PR nach main mit `dropship/google-titel-2112/shop_autopilot_main.patch` (Betreiber merged) — erst danach kommen Neuimporte ohne Zusatz.
 4. 24–48-h-Prüfung + neue Freigabe; Erinnerungen 23.12., 29.12., 13.01., 19.01. setzen.
 5. T1b: FR/IT-Übersetzungen von meta_title mit « | LuxeStyle» (translationsRegister), vorher an zwei Angeboten prüfen.
@@ -126,5 +153,5 @@ Er steht bis 18.01.2027 in `dropship/_seo_titel_einfrieren.tsv` (kein Massen-Wer
 7. Von Hand: 6 Google-Produkte mit Produkttitel genau 70 Zeichen (3 selbst gekappt, z. B. «…Ionentherapie u», «…Kalender, Was», «…Sommer Mi»).
 
 <!-- MESSUNG-START -->
-(wird von `python3 automation/google_titel_2112.py --messen` gefüllt)
+**Letzte Messung 2026-12-21T16:41Z** (Werkzeug `--messen`, Bulk-Export der aktiven Google-Produkte): 25012 Google-Produkte · Zusatz im SEO-Titel 21589 · davon offen 19218 · ausgenommen gesperrt 1, impressionen 62, kontrolle 2301, pod 2, ruhefrist 5 · Rückfall 0 · bearbeitet (Ledger ok) 1497 · Varianten mit Code/EN 1078 von 69329 Mehrvarianten-Angeboten.
 <!-- MESSUNG-ENDE -->
