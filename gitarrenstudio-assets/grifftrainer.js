@@ -42,21 +42,32 @@ window.GriffTrainer=(()=>{
   }
   function ruhe(){
     clearTimeout(rufen);
-    if(laut){laut.pause();laut=null;warte=performance.now()+300}
+    if(laut){
+      laut.pause();laut.onended=laut.onerror=null;
+      URL.revokeObjectURL(laut.src);
+      laut.removeAttribute('src');laut.load();
+      laut=null;warte=performance.now()+300;
+    }
     $('griffTipp').setAttribute('aria-pressed','false');
   }
   const sprachausgabe=new Audio();
   function sprechen(key){
     ruhe();
-    const uri=window.GriffStimme?.[key];
-    if(!uri)return;
+    const daten=window.GriffStimme?.[key];
+    if(!daten){$('griffStatus').textContent='Die Stimme lädt noch. Tippe gleich auf „Tipp“.';return}
+    // Die Seite erlaubt als Audioquelle nur lokale Dateien und Blobs.
+    const bytes=Uint8Array.from(atob(daten.split(',')[1]),c=>c.charCodeAt(0));
+    const uri=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
     const clip=laut=sprachausgabe;
     clip.src=uri;
     $('griffTipp').setAttribute('aria-pressed','true');
-    const ende=()=>{if(laut===clip)ruhe()};
-    clip.onended=ende;
-    clip.onerror=()=>{ende();$('griffStatus').textContent='Sprachhinweis nicht verfügbar.'};
-    clip.play().catch(()=>{if(clip.src===uri)ende()});
+    clip.onended=()=>{if(laut===clip&&clip.src===uri)ruhe()};
+    const fehler=()=>{
+      if(laut!==clip||clip.src!==uri)return;
+      ruhe();$('griffStatus').textContent='Tippe auf „Tipp“, um den Hinweis anzuhören.';
+    };
+    clip.onerror=fehler;
+    clip.play().catch(fehler);
   }
   function vorstellen(i){
     ruhe();version++;

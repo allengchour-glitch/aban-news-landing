@@ -1,12 +1,12 @@
 {
-  "version": "e1536889031916977730",
-  "bytes": 140117117,
+  "version": "8310bed89bb90ffb3b05",
+  "bytes": 140117635,
   "count": 236,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 33490,
-      "sha256": "461b5da6ddc1c735d1c6a3a0caa692d81cb57d7da2197cb5063d2fa37e434e55"
+      "sha256": "5e812e35225b602b3ec1deadfcae4e5ca92ab97f05ff2fc0e3cb2adda4855a70"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -185,8 +185,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.js",
-      "bytes": 11885,
-      "sha256": "53516c14bd6ca062fd79c722e1e0e521b00576e5e6e0efc2b035a3942f29284b"
+      "bytes": 12403,
+      "sha256": "2e96e3c262fe57be2bbda12b3b0380128a8f655dcc9d6de787b32f1e799cf4f0"
     },
     {
       "url": "/gitarrenstudio-assets/hoerstimme.js",
