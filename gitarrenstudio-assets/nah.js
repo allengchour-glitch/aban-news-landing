@@ -47,6 +47,7 @@ uniform highp int part, quality;
 uniform vec4 snap;
 uniform vec4 pulse;
 uniform vec3 hue;
+uniform vec2 blick;
 out vec4 frag;
 float lightAt(vec3 p,float facing) {
   if(quality>=3)return .94;
@@ -120,29 +121,30 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       rough=14.;
     }
     if(mat==4){gloss=.093;rough=46.;shade=.31+.69*visibility;}
-    if(mat==5||mat==6) {
-      vec3 ivory=mat==5?vec3(.952,.889,.797):vec3(.91,.905,.86);
-      if(mat==5){
-        float split=abs(fract(abs(p.x)*1.24+.015*p.y)-.50);
-        float seam=.11*smoothstep(.408,.482,split);
-        ivory*=1.-seam-.27*pow(min(1.,abs(p.x)*.34),2.1);
-      } else {
-        float socket=length(vec2((abs(p.x)-3.53)*.45,p.y*.8));
-        ivory*=vec3(1.,.985,.97)*(1.-.105*socket-.12*smoothstep(.20,1.,p.y));
-      }
+    if(mat==5){
+      float split=abs(fract(abs(p.x)*1.24+.015*p.y)-.50);
+      float seam=.11*smoothstep(.408,.482,split);
+      vec3 ivory=vec3(.952,.889,.797)*(1.-seam-.27*pow(min(1.,abs(p.x)*.34),2.1));
       return ivory*(.74+.139*diffuse+.113*visibility);
     }
-    if(mat==7)return vec3(1.);
-    if(mat==8) {
-      vec2 iris=(attr.rg-.5)*2.476;
+    if(mat>=6&&mat<=8){
+      // Iris, Reflex und Augapfel teilen sich eine Oberfläche. So
+      // verschwindet die Pupille beim Blick nach unten nicht im Auge.
+      vec2 ort=vec2(p.x-sign(p.x)*3.46,p.y);
+      vec2 iris=(ort-blick*vec2(.47,.52))/vec2(.78,.75);
       float r=length(iris);
-      float u=atan(iris.y,iris.x);
-      float fibre=.13*sin(36.*u+3.*r)+.19*noise1(u*21.+r*2.);
-      vec3 eye=mix(vec3(.402,.493,.367),vec3(.16,.286,.275),smoothstep(.54,1.,r));
-      eye*=.91+fibre-.33*iris.y;
-      eye=mix(eye,vec3(.075,.135,.129),smoothstep(.98,1.16,r));
-      eye=mix(vec3(.039,.064,.077),eye,smoothstep(.54,.66,r));
-      return eye+vec3(.067,.097,.12)*smoothstep(-.12,.84,iris.y);
+      float aa=clamp(fwidth(r)*.68,.025,.40);
+      float u=atan(iris.y,iris.x+.00001);
+      float fibre=(.13*sin(36.*u+3.*r)+.19*noise1(u*21.+r*2.))*(1.-smoothstep(.04,.17,aa));
+      vec3 eye=mix(vec3(.40,.49,.37),vec3(.15,.27,.26),smoothstep(.48,.90,r));
+      eye*=.91+fibre-.25*iris.y;
+      eye=mix(eye,vec3(.065,.11,.125),smoothstep(.79,.96,r));
+      eye=mix(vec3(.033,.044,.052),eye,smoothstep(.50-aa,.57+aa,r));
+      float socket=length(ort*vec2(.58,.92));
+      vec3 white=vec3(.94,.925,.89)*(.96-.16*socket-.14*smoothstep(.08,.77,p.y));
+      vec3 result=mix(eye,white,smoothstep(1.-aa,1.+aa,r));
+      float reflection=1.-smoothstep(.055,.145+aa*.45,length(iris-vec2(-.29,.31)));
+      return result*(.79+.15*visibility+.06*diffuse)*(.99+.21*min(0.,blick.y))+vec3(.86)*reflection;
     }
     if(mat==10)return c*.60;
   }
@@ -316,7 +318,7 @@ function makeSleeve(left) {
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const unit=a=>{const z=1/Math.sqrt(Math.max(dot(a,a),1e-12));return [z*a[0],z*a[1],z*a[2]]};
-  const pole=left?[.545,-1,.245]:[-.98,.25,.23];
+  const pole=left?[.49,-1,.26]:[-.98,-.14,.32];
   const upper=31.1,lower=27.6, sectors=24;
   const raw=[],faces=[],attrs=[];
   const shirt=0x205056,seam=0x397578,edge=0xf6b462,skin=0xdb926a,strap=0x16242d;
@@ -537,45 +539,48 @@ function performer(model,hands){
  });
  const rest=[actorData.right,actorData.left].map(data=>Float32Array.from(decode(data,Int16Array),x=>x/480));
  // Alle Zeitfunktionen sind deterministisch, auch nach Sprüngen im Audioplayer.
- let haltung=null;
+ // Trägheit von Kopf, Blick und Oberkörper. Die Spielhand folgt weiterhin
+ // der Audiouhr. Die Zeitlupe muss in beide Richtungen reproduzierbar sein.
+ let vorher=null;
+ const weich=Object.create(null);
  function animate(options,right,left){
    const t=Number.isFinite(options.time)?options.time:0;
    const drift=Number.isFinite(options.motionTime)?options.motionTime:t;
    const talk=!!options.talk,count=!!options.countIn,listen=!!options.listen;
    const solo=(!talk||count)&&!!options.solo;
-   const seed=(options.phrase||0)*.6741;
-   // Der Einzähler endet auf der Null des ersten Taktes. Blinzeln, Atmen und
-   // Gewichtsverlagerung laufen über den Wechsel der Tonspuren hinweg weiter.
+   const dt=vorher===null?Infinity:drift-vorher;
+   const sofort=options.detail||options.reduce;
+   vorher=sofort?null:drift;
+   const glide=(name,x,tau)=>{
+     const y=weich[name];
+     if(sofort||y===undefined||dt<0||dt>.45)return weich[name]=x;
+     return weich[name]=mix(y,x,1-exp(-dt/tau));
+   };
+   const hinweis=options.anweisung;
    const beat=(Number.isFinite(options.beat)?options.beat:t*1.4)-(count?4:0);
    const phase=beat*tau;
-   const accent=clamp(options.accent);
+   const accent=glide('anschlag',clamp(options.accent),.055);
    const stress=talk?clamp(options.stress??accent):0;
    const breath=sin(1.53*drift+.22*sin(.49*drift)),lean=cos(drift*1.18);
    const yes=max(0,options.reaction||0),focus=max(0,-(options.reaction||0));
-   let ready=options.idle?0:count?ease(1-(options.untilStart??1)/.58):talk?0:1;
-   if(options.detail||options.reduce)haltung=null;
-   else{
-     const dt=haltung?drift-haltung.t:Infinity;
-     if(dt>=0&&dt<.4)ready=mix(haltung.w,ready,1-exp(-dt/.09));
-     haltung={t:drift,w:ready};
-   }
+   const ready=glide('spielen',options.idle?0:count?ease(1-(options.untilStart??1)/.58):talk?0:1,.08);
    // Zeit bis zum nächsten Wechsel, in beiden Richtungen.
    const handover=lead=>{
      const weight=ease(1-(options.listenDelay??Infinity)/lead);
      return listen?1-weight:weight;
    };
    const pass=handover(.56);
-   const listenNow=pass*(1-.36*ease((-cos(phase*.125)-.52)/.48));
+   const listenNow=glide('wechsel',pass,.068);
    const strength=mix(count?.23:0,solo?1:.54,ready)*(1-.22*listenNow);
    const groove=.82+.18*cos(phase*.25);
-   const bob=strength*groove*(.90*cos(phase-.44)+.10*cos(2*phase-.35));
-   const sway=strength*(.71*sin(phase*.25-.86)+.29*sin(phase*.5-.61));
-   // Der Kopf betont die Phrase, der Kiefer artikuliert die einzelnen Laute.
-   const phrase=2.72+.32*sin(seed*.71);
-   const local=t%phrase;
-   const lift=pulse(local-.57,.24), nod=pulse(local-.94,.19)-.62*pulse(local-.69,.19);
+   const bob=glide('puls',strength*groove*(.90*cos(phase-.44)+.10*cos(2*phase-.35)),.036);
+   const sway=glide('gewicht',strength*(.71*sin(phase*.25-.86)+.29*sin(phase*.5-.61)),.115);
+   // Das Nicken folgt den hervorgehobenen Silben der jeweiligen Aufnahme.
+   const lift=hinweis?.lift??0,nod=hinweis?.nick??0;
    const speaking=talk&&!count;
-   const gesture=speaking?.35*stress+.65*lift:strength*.5+.28*listenNow;
+   const zeigen=hinweis?.focus??0;
+   const einladen=glide('einladen',hinweis?.offer??0,.057);
+   const gesture=glide('geste',speaking?.32*stress+.54*lift+.22*einladen:strength*.5+.28*listenNow,.073);
    const wide=talk?clamp(options.wide):0;
    const round=talk?clamp(options.round*1.08):0;
    const close=talk?clamp(options.closed):0;
@@ -586,40 +591,44 @@ function performer(model,hands){
      .26*wide-.37*round-.13*close-.13*fv-.30*jaw);
    // Blick zum Schüler kurz vor der Übergabe. Die Augen führen die Bewegung
    // an, der Kopf folgt und hält den Blick auch über die Taktgrenze.
-   const watchAhead=handover(.69);
-   const down=ready*(1-listenNow);
-   const eyesDown=(count?ease(1-(options.untilStart??1)/.72):ready)*
-     (1-watchAhead*(1-.36*ease((-cos(phase*.125+.1)-.52)/.48)));
-   const towards=dt=>solo?sin((phase+dt)*.125-.1):sin((drift+dt)*.89-.53);
-   const shift=Math.tanh(2.55*towards(0));
-   const glance=.084*Math.tanh(7*sin(drift*2.24))+.046*Math.tanh(9*sin(drift*3.78));
-   const cameraYaw=2.66*sin(drift*1.28)-1.65*cos(drift*2.16)+(speaking?2.15*lift:0);
-   const yaw=mix(cameraYaw,shift*(solo?19:13)-1.86+1.72*breath,down);
-   const eyes=mix(glance-.049*cameraYaw,(solo?.78:.56)*Math.tanh(4.4*towards(solo?.93:.15)),eyesDown);
-   const up=mix(.08+.059*sin(drift*.87)+(speaking?.095*nod:0),-.61+.11*cos(phase*.25),eyesDown);
+   // Erst die Augen, dann der Kopf, zum Schluss folgt die Schulter.
+   // Positives X zeigt zum Griffbrett, negatives X zum Gitarrenkorpus.
+   const ziel=options.ziel??(solo?1:-1);
+   const aufgabe=clamp(zeigen+ready*(1-listenNow));
+   const vorblick=(count?ease(1-(options.untilStart??1)/.72):ready)*(1-handover(.69));
+   const eyesDown=glide('blick',clamp(zeigen+vorblick),.035);
+   const down=glide('senken',aufgabe,.108);
+   const blickseite=glide('augen',ziel,.054);
+   const drehung=glide('drehen',ziel,.16);
+   const schulter=glide('schulter',drehung*down,.16);
+   const glance=.052*Math.tanh(7*sin(drift*2.24))+.034*Math.tanh(9*sin(drift*3.78));
+   const cameraYaw=2.5*sin(drift*1.28)-1.55*cos(drift*2.16)+(speaking?1.8*lift:0);
+   const yaw=glide('kopfseite',mix(cameraYaw,5+19*drehung+1.13*breath,down),.049);
+   const eyes=mix(glance-.042*yaw,.09+.59*blickseite,eyesDown);
+   const up=mix(.06+.053*sin(drift*.87)+(speaking?.095*nod:0),-.66+.049*cos(phase*.25),eyesDown);
    // Beim Blick nach unten folgt das Oberlid der Iris. Kurzer Lidschluss,
    // längeres Öffnen. Kein Neustart bei jedem Satz oder einzelnen Zählwort.
-   let blink=.021+.026*(1+sin(drift*1.58))+.058*smile+.082*eyesDown;
+   let blink=.021+.026*(1+sin(drift*1.58))+.058*smile+.17*eyesDown;
    for(const b of [2.06,5.26,8.21,8.51,12.43,15.38,19.6]){
      const d=drift%21.4-b;
      if(Math.abs(d)<.36)blink=max(blink,min(1,1.22*pulse(d,d>0?.088:.052)));
    }
-   const brow=.16*focus+(speaking?.12+.44*stress+.41*lift:.065+.21*bob+.26*listenNow)-.15*blink;
+   const brow=glide('brauen',.16*focus+(speaking?.12+.44*stress+.41*lift:.065+.21*bob+.26*listenNow),.04)-.15*blink;
    const lag=tau*(options.speed||1)*.09;
    const hairBob=strength*groove*(.90*cos(phase-.44-lag)+.10*cos(2*phase-.35-2*lag));
-   const hair=.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16;
+   const hair=glide('haare',.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16+.21*nod,.059);
    const teeth=clamp(jaw*7.5)*(1-.19*round)-jaw;
    face.morph([jaw,blink,max(0,eyes),smile,round,hair,jaw*round,max(0,-eyes),blink*smile,
      brow+.20*sin(drift*1.53),brow*.73+.16*cos(drift*1.27),close,up*(1-blink),teeth,
      smile*.58+.29*wide+.23*stress,wide*(1-round),close*(1-jaw),.55*sin(drift*1.3)*smile,
      round,fv,tongue*clamp(jaw*3.55)]);
-   legs.morph([strength*.45*(1-cos(phase-.11))]);
-   const origin=[1.76*sway+.34*sin(drift*1.25),75.32+.22*breath-.57*bob,2.1+.56*lean+.55*bob+.43*gesture];
-   const jacket=rot(4.6+.73*breath+1.96*bob+.85*gesture+1.45*listenNow,-3.8+1.36*lean+4.13*sway,1.19*sin(drift*1.39)-3.63*sway,origin);
+   legs.morph([glide('fuss',strength*.45*(1-cos(phase-.11)),.04)]);
+   const origin=[1.56*sway+.34*sin(drift*1.25)+.87*schulter,75.32+.22*breath-.57*bob,2.1+.56*lean+.55*bob+.43*gesture+.74*listenNow];
+   const jacket=rot(4.6+.73*breath+1.96*bob+.85*gesture+1.45*listenNow+1.38*down,-3.8+1.36*lean+3.23*sway+3.4*schulter,1.19*sin(drift*1.39)-3.63*sway,origin);
    const neck=point(jacket,[0,34,1.62]);
    const greeting=2.+1.68*sin(1.95*drift)+(speaking?3.25*nod+.86*stress:4.5*bob);
-   const pitch=4.7*yes+mix(greeting,20.4+3.4*lean+6.2*bob,down);
-   const roll=-2.65*focus+mix(2.45*lean+1.15*sin(drift*2.68)-(speaking?1.46*lift:0),2.12*breath-4.1*sway,down);
+   const pitch=glide('nicken',5.6*yes+mix(greeting,24.4+1.7*lean+4.3*bob-3.4*drehung,down),.046);
+   const roll=glide('neigung',-3.15*focus+mix(2.15*lean+1.15*sin(drift*2.68)-1.46*lift,2.12*breath-3.6*sway,down),.064);
    const cranium=rot(pitch,yaw,roll,neck);
    cranium.set(point(cranium,[0,9.7,1.6]),12);
    const bridge=[-18.+.52*origin[0],76.57-.47*bob+.22*breath,28.48+.31*sin(drift*1.45)+.32*gesture];
@@ -631,11 +640,13 @@ function performer(model,hands){
      if(pts.length!==cfg.n*3)throw Error('Das Handmodell braucht '+cfg.n+' Punkte.');
      hands[side][0].update(pts);
      const joint=[0,1,2].map(d=>cfg.basis[3].reduce((r,q,k)=>r+q*pts[cfg.indices[k]*3+d],0));
-     const shoulder=point(jacket,[side?18.3:-18.3,20.68,2.2]);
+     const folgen=side?max(0,schulter):max(0,-schulter);
+     const shoulder=point(jacket,[side?18.3:-18.3,
+       20.68+.8*folgen+(side?0:1.1*einladen),2.2+1.34*folgen]);
      const arm=arms[side];
      arm.mesh.update(arm.pose(shoulder,point(instrument,joint)));
    }
-   return {jacket,cranium,instrument,legs,face,torso,arms};
+   return {jacket,cranium,instrument,legs,face,torso,arms,eyes,up};
  }
  return animate;
 }
@@ -775,7 +786,7 @@ function create(canvas){
    }
    const bg=program(backgroundV,backgroundF),main=program(vertex,surface);
    const depth=program(vertex,'#version 300 es\nprecision highp float;void main(){}');
-   const loc=p=>Object.fromEntries(['centre','axisX','axisY','width','aspect','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue'].map(k=>[k,gl.getUniformLocation(p,k)]));
+   const loc=p=>Object.fromEntries(['centre','axisX','axisY','width','aspect','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick'].map(k=>[k,gl.getUniformLocation(p,k)]));
    const mainU=loc(main),shadowU=loc(depth);
    function upload(target,array,dynamic){
      const b=gl.createBuffer();
@@ -935,8 +946,9 @@ function create(canvas){
        // Von der Erklärung zur Spielhaltung. Die Kamera erreicht die
        // Gitarre schon vor dem ersten Anschlag, auch bei halbem Tempo.
        const t=options.motionTime??options.time??0;
-       const pull=options.pullback||0,k=talking?pull*pull*(3-2*pull):1;
-       const medium=options.playing||options.detail;
+       const pull=Math.max(options.pullback||0,options.anweisung?.wide||0);
+       const k=talking?pull*pull*(3-2*pull):1;
+       const medium=options.playing||options.detail||talking;
        const bodyWidth=medium?Math.max(128,92*aspect):Math.max(145,104*aspect);
        const bodyCentre=medium?[6,93,16]:[5,89,16];
        const blend=(a,b)=>a+(b-a)*k;
@@ -981,6 +993,7 @@ function create(canvas){
        gl.uniform1f(u.width,span);gl.uniform1f(u.aspect,aspect);
        gl.uniform1f(u.shadowScale,(full?1.42:1.89)/span);
        if(!shadow){
+         if(full)gl.uniform2f(u.blick,actor.eyes,actor.up);
          gl.uniform1i(u.depthMap,0);gl.uniform1i(u.quality,full?quality:Math.min(2,quality));
          const mark=strikes[options.impact],s=options.since/.24;
          if(!left&&mark&&s>=0&&s<1){
@@ -1001,7 +1014,7 @@ function create(canvas){
          show(5,identity,actor.arms[1].mesh);
          show(0,actor.instrument,body);
          show(4,actor.jacket,actor.torso);
-         if(!talking||options.pullback>0)show(6,identity,actor.legs);
+         if(centre[1]-.5*span/aspect<82)show(6,identity,actor.legs);
        }else{
          show(0,identity,body);
          if(xyz){

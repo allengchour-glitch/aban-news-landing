@@ -195,23 +195,52 @@ function snap(before,after,since,until,speed=1){
   if(!dz)return null;
   return {x:15,y:2.75-15/64.8,z:1.1+dz,dz};
 }
-function pluck(before,after,since,until,speed){
+function pluck(before,after,since,until,speed,coach){
   const {pre,post,arrive,leave,blend,amount,tempo,u,v}=snapPhase(before,after,since,until,speed);
   if((before==='A'&&since<.060)||(kind(before)==='B'&&since<.045)){
-    return clear(skin(angles(before,after,since,until,speed)),false);
+    return render(angles(before,after,since,until,speed),false,coach);
   }
   const prev=kind(before),next=kind(after),linked=!!(before&&after);
   const a=arc(prev+'+',post?leave:u*tempo,linked);
   const b=amount?mix(data.clips['X-'][0][1],data.clips['X+'][0][1],amount):
         arc(next+'-',pre?arrive:v*tempo,linked);
   const q=!before?b:!after?a:glide(a,b,blend,prev,next,u+v-pre-post);
-  return clear(skin(q),(pre&&arrive<=.143)||(post&&leave<=.052));
+  return render(q,(pre&&arrive<=.143)||(post&&leave<=.052),coach);
 }
 // before / after sind Anschläge oder null. since und until in Sekunden,
 // speed = BPM / 60. MP3-Saitenabstand ist tempo-unabhängig exakt 15 ms.
-function pose(before,after,since,until,speed=1){
-  if(before==='X'||after==='X')return pluck(before,after,since,until,speed);
-  return clear(skin(angles(before,after,since,until,speed)),false);
+function pose(before,after,since,until,speed=1,coach){
+  if(before==='X'||after==='X')return pluck(before,after,since,until,speed,coach);
+  return render(angles(before,after,since,until,speed),false,coach);
+}
+// Die Unterrichtsgesten werden vor der Hautberechnung aus Gelenkwinkeln
+// aufgebaut. So behalten die Finger auch im Übergang ihre Länge.
+function render(q,hook,coach){
+  if(coach){
+    const {offer=0,direct,weight=0,from,blend}=coach;
+    if(offer>0){
+      // Die lockere Hand aufrichten und öffnen, dann die Finger etwas
+      // später als das Handgelenk schliessen. Der Unterarm folgt der Wurzel.
+      const cue=[1.8,13.6,12.3, -15,-13,78, 8,9,6, 9,14,7, 12,19,8, 17,23,10, -19,-4,-9,4];
+      q=mix(q,cue,offer);
+      q[1]+=1.4*offer*(1-offer);
+      q[2]+=4.4*offer*(1-offer);
+      for(let i=6;i<18;i++)q[i]+=(coach.curl||0)*6;
+    }
+    if(direct&&weight>0){
+      // Vormachen ohne Anschlag. Bei den Lautbeispielen gibt die
+      // normale Anschlagbahn anstelle dieser Schwebepose den Kontakt vor.
+      const aim=arc(kind(direct)+'-',.016,true);
+      q=mix(q,aim,weight);
+      q[2]+=.62*weight;
+    }
+    if(from&&blend<1){
+      q=mix(from,q,blend);
+      q[2]+=.94*4*blend*(1-blend);
+    }
+    coach.angles=q;
+  }
+  return clear(skin(q),hook);
 }
 window.Rechts=Object.freeze({pose,snap});
 })();
