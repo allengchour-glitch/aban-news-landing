@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 508,
-  "updatedAt": "2026-12-21T14:20:26Z",
+  "revision": 509,
+  "updatedAt": "2026-12-21T14:39:57Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -96154,5 +96154,382 @@
       "zipSHA256": "4ed3b4fd31d04fa4b63666d623d6df90bb489ff0d35619c1602bd2cc7cf45b95"
     },
     "next": "Originale A/B/C, Bearbeitungs- und Werberechte und Abnahme am fertigen Film ausstehend. Zeitplan, Ads und Kanäle unverändert."
+  },
+  "addendum509": {
+    "run": "R509",
+    "at": "2026-12-21T14:39:57Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Manuelle Musikproduktion für 2027. Keine weiteren Tagesberichte oder neuen Kaufabfragen. Stand aus R506 übernommen.",
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T09:22:28Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "CREATED_AT aufsteigend nach Start bis inkl. Ende. Keine Bestellung. hasNextPage=false. Gegenprüfung des Ergebnisses mit gpt-6.3-astra ultra ohne zusätzlichen Bestellabruf."
+    },
+    "masterId": "luxe_cascade_creolen_20261122",
+    "master": "Cascade unverändert. Nur Licht auf Gold A aus R498 mit 18 s ohne Stimme. Keine MP4.",
+    "audio": "12 lokale synthetische Eigenkompositionen für interne Hörproben. Keine Fremdsamples, Stimme oder neuen Suno-Aufnahmen. 36 Fassungen, je 6/15/18 s als WAV 48 kHz 24 Bit Stereo und MP3 224 kbit/s. Vergleich aus R500 getrennt, vier bestehende Musikentwürfe für Schmuck mit Stimme B bei 6/15 s und ohne Stimme bei 18 s.",
+    "checks": "36 Paare dekodiert und Dauer, Zuordnung zur Quelle und Signalgrenzen geprüft. WAV −16 LUFS-I, maximal −4 dBTP. MP3 −16.2 bis −16.1 LUFS-I, maximal −4.1 dBTP. Player mit 48 eingebetteten MP3 bei 320/390/810/1280 px geprüft. Beide ZIP auf CRC und alle Einträge auf SHA-256 geprüft. Technischer Test, keine Hörabnahme am Film.",
+    "files": {
+      "player": {
+        "path": "/workspace/shared/downloads/LuxeStyle-Musik-2027.html",
+        "sha256": "2740596b047dc7559ecc398daf183bac612e677201c5c3aba1c417ae7a56a8ca",
+        "bytes": 24296563
+      },
+      "preview": {
+        "path": "/workspace/shared/downloads/LuxeStyle-Musik-2027.mp3",
+        "sha256": "ca3528e231949c455e3fa12bf69a6caaa709f822a5e879e89ddb7891cca7258f",
+        "bytes": 2017482
+      },
+      "mp3": {
+        "path": "/workspace/shared/downloads/LuxeStyle-Musik-2027-MP3.zip",
+        "sha256": "d9980ffe223261dcd2affd2f81943f3de2a4d6fa8a8ea2199868783fb77338a4",
+        "bytes": 15039663
+      },
+      "full": {
+        "path": "/workspace/shared/downloads/LuxeStyle-Musik-2027.zip",
+        "sha256": "756e822d393bd8d8f1c24e203a901e1593b7b732110f7269019825e224a33dba",
+        "bytes": 168020394
+      },
+      "suno": {
+        "path": "/workspace/shared/downloads/LuxeStyle-Musik-2027-Suno.csv",
+        "sha256": "e516d1658108eb399864a855d0656c4cff9010f40be37209f50b42eadf915ed2",
+        "bytes": 4473
+      }
+    },
+    "calendar": [
+      {
+        "month": "Januar",
+        "name": "Kiesel",
+        "style": "Glitch-Pop",
+        "bpm": 90,
+        "topic": "Gadgets",
+        "hook": "Welcher Knopf macht was?",
+        "cue": 8.018,
+        "note": "Die kurzen Tonwiederholungen auf dem Detail stehen lassen und mit der Rückkehr des Beats die ganze Bedienfläche zeigen.",
+        "prompt": "Original instrumental, 90 BPM. Playful microhouse and glitch pop. An intimate glass tap on the first beat, miniature broken rhythms bouncing left to right, felt electric piano in the centre. A two-note answer opens into a crisp spacious groove after a short rest. One dry click for the ending. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "Februar",
+        "name": "Facetten",
+        "style": "Minimal Music",
+        "bpm": 120,
+        "topic": "Schmuck",
+        "hook": "Was siehst du im zweiten Winkel?",
+        "cue": 8.04,
+        "note": "Im kurzen Freiraum die Nahaufnahme halten und auf den hohen Holzton die zweite Perspektive öffnen.",
+        "prompt": "Original instrumental, 120 BPM. Small ensemble minimalism. Open on two complementary pitched wood strikes. Interlocking marimba, rosewood tick, quiet dry pulse. Leave a breath halfway for a bright high note. A single brushed harp chord fades to silence. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "März",
+        "name": "Aufwind",
+        "style": "Future Bass",
+        "bpm": 148,
+        "topic": "Sneaker",
+        "hook": "Ein Schritt. Zwei Perspektiven.",
+        "cue": 6.504,
+        "note": "Die Bewegung in der kurzen Pause anhalten und auf den ersten vollen Akkord zur frontalen Ansicht wechseln.",
+        "prompt": "Original instrumental, 148 BPM. Half-time future bass. Three rising celesta notes against close syncopated handclaps, a compact snare climb and a sharp breath of silence. Wide airy detuned chords land on the reveal. Resolve with one small bell, clear sub bass. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "April",
+        "name": "Neon",
+        "style": "French House",
+        "bpm": 120,
+        "topic": "Taschen",
+        "hook": "Was verändert die Tasche?",
+        "cue": 8,
+        "note": "Beim Wiedereinstieg der hohen Melodie von der Nahaufnahme zur Gesamtansicht wechseln.",
+        "prompt": "Original instrumental, 120 BPM. French house with a bright, clipped octave bass. Open on an upbeat chord stab. Filtered disco keys bloom from a narrow sound to full stereo, handclap on two and four. A short break gives way to the returning lead. Clean full-band stop. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "Mai",
+        "name": "Palme",
+        "style": "Latin Jazz",
+        "bpm": 100,
+        "topic": "Sonnenbrillen",
+        "hook": "Eine Fassung aus drei Blickwinkeln",
+        "cue": 9.6,
+        "note": "Wenn die Flöte nach dem kurzen Trommelsolo zurückkehrt, das ganze Motiv zeigen.",
+        "prompt": "Original instrumental, 100 BPM. Breezy small-room Latin jazz. Nylon guitar answers a mellow alto flute over a light conga pattern. A close rim tap leads to a tiny timbale solo, then the flute sings a short descending phrase. Warm muted brass lands on the last chord. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "Juni",
+        "name": "Sandrose",
+        "style": "Wüstenrock",
+        "bpm": 87,
+        "topic": "Sommermode",
+        "hook": "Von der Naht zur Form",
+        "cue": 12.432,
+        "note": "Mit dem Oktavsprung der Gitarre aus der Nahaufnahme der Naht zur Tasche im Seitenlicht wechseln.",
+        "prompt": "Original instrumental, 87 BPM. Instrumental desert rock in rolling 6/8. Start with the scrape of a picked low guitar, then a resonant melody against a hand drum and a sparse bass drone. A delayed high octave blooms late in the phrase. End on two acoustic drum hits. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "Juli",
+        "name": "Wolkenflug",
+        "style": "Dream Pop",
+        "bpm": 108,
+        "topic": "Reise",
+        "hook": "Was kommt mit auf die Reise?",
+        "cue": 8.92,
+        "note": "Zum hohen Gitarrenton nach der kurzen Pause aus dem Detail in die Weite schneiden.",
+        "prompt": "Original instrumental, 108 BPM. Sunlit dream pop. A picked chorus guitar ripples into a dotted echo, slowly carried by brushed kick and rounded bass. A beat of clear space leads to a high open guitar answer. Soft glowing chord with a short controlled tail. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "August",
+        "name": "Asphalt",
+        "style": "Big Beat",
+        "bpm": 132,
+        "topic": "Sport",
+        "hook": "Woran bleibt dein Blick hängen?",
+        "cue": 7.273,
+        "note": "Nach dem Trommelwirbel im ersten vollen Takt auf die Bewegung schneiden.",
+        "prompt": "Original instrumental, 132 BPM. Big beat, sharply syncopated live-feel breaks, gritty short bass, tiny brass calls between the snare hits. Start with a bold two-hit figure. A dry fill at the midpoint makes space for a heavy downbeat. End on a single tight unison strike. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "September",
+        "name": "Neonspur",
+        "style": "Synthwave",
+        "bpm": 116,
+        "topic": "Audio",
+        "hook": "Erkennst du die Form schon im Detail?",
+        "cue": 8.294,
+        "note": "Beim Sprung der Melodie in die höhere Lage vom Detail der Ohrmuschel auf die ganze Silhouette schneiden.",
+        "prompt": "Original instrumental, 116 BPM. Midnight synthwave. A narrow pulsing bass under a rippling arpeggio, precise electronic kick, slightly worn analogue lead moving up one octave. Open the stereo field at the midpoint. Give the final two notes a glassy descending tail. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "Oktober",
+        "name": "Sandelholz",
+        "style": "Amapiano",
+        "bpm": 112,
+        "topic": "Wohnen",
+        "hook": "Morgenlicht auf dem Tisch",
+        "cue": 8.571,
+        "note": "Die Pause vor dem tiefen Trommelton für einen ruhigen Blick aufs Detail nutzen.",
+        "prompt": "Original instrumental, 112 BPM. Understated amapiano. Start with a quiet thumb-piano figure over brushed shakers, warm electric piano, carefully tuned log drum. Briefly leave just one percussion sound, then bring the rolling bass back. Gentle bell answer and a short decay. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "November",
+        "name": "Nachtzug",
+        "style": "Neo-Soul",
+        "bpm": 90,
+        "topic": "Abendmode",
+        "hook": "Was trägst du heute Abend?",
+        "cue": 10.71,
+        "note": "Beim Wiedereinstieg des Anfangsmotivs von der Handbewegung auf den vollständigen Look wechseln.",
+        "prompt": "Original instrumental, 90 BPM. Late-night neo-soul trio. Close-miked warm electric piano pickups, a syncopated low bass and an unhurried snare slightly behind the beat. Answer the opening chord in the higher register after a pocket of silence. Resolve with a soft major ninth. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      },
+      {
+        "month": "Dezember",
+        "name": "Goldfaden",
+        "style": "Kammermusik im Dreiertakt",
+        "bpm": 90,
+        "topic": "Festmode",
+        "hook": "Wie fällt der Stoff in Bewegung?",
+        "cue": 8.04,
+        "note": "Den schnellen Harfenlauf mit einer langsamen Kamerafahrt begleiten und beim Streicherakzent die ganze Form zeigen.",
+        "prompt": "Original instrumental, 90 BPM. Chamber waltz in 3/4. A single warm harp harmonic leads into plucked triplets. Muted strings carry the theme through a broad bow stroke. A rising harp flourish signals a reveal. Return to a quiet solo harmonic with a short, delicate tail. Compact 18-second editorial cue. Start immediately, clear ending by second 18. No vocals, speech, ad-libs, samples or watermark."
+      }
+    ],
+    "suno": {
+      "playlist": "https://suno.com/playlist/7c2ef2eb-2c90-4cfd-b2d3-07420a6737f7",
+      "checked": "Acht vollständige Originale mit Suno abgeglichen. 19 Zeitfenster aus R508, davon 18 auf der Eins. Interne Schnittvorschläge, noch keine Audioschnitte. Kein Write.",
+      "extraCredits": 0,
+      "extraDownloadCredits": 0,
+      "windows": [
+        {
+          "title": "Licht auf Gold",
+          "take": "A",
+          "url": "https://suno.com/song/0b911596-234a-49ed-9b5b-121fee983e86",
+          "bpm": 78.6,
+          "duration": 16.4,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 6.279,
+              "end": 12.279,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 0.18996,
+              "end": 15.18996,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "title": "Licht auf Gold",
+          "take": "B",
+          "url": "https://suno.com/song/d03475e2-49e8-47c5-89cc-0e0642012b01",
+          "bpm": 146.5,
+          "duration": 17.6,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 7.64329,
+              "end": 13.64329,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 0.15112,
+              "end": 15.15112,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "title": "Blaupause",
+          "take": "A",
+          "url": "https://suno.com/song/85a01d2d-1b90-47de-aa88-23f90b4c0aa0",
+          "bpm": 119.9,
+          "duration": 17.16,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 6.65259,
+              "end": 12.65259,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 0.6475,
+              "end": 15.6475,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "title": "Blaupause",
+          "take": "B",
+          "url": "https://suno.com/song/db12c761-9cb0-482e-a098-04a09b84b76e",
+          "bpm": 118.7,
+          "duration": 16.48,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 5.92415,
+              "end": 11.92415,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 1.37256,
+              "end": 16.37256,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "title": "Samt und Seide",
+          "take": "A",
+          "url": "https://suno.com/song/1e3230eb-8c3e-4cfb-b0a5-73ddfca37339",
+          "bpm": 151.1,
+          "duration": 18.76,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 8.59399,
+              "end": 14.59399,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 2.61595,
+              "end": 17.61595,
+              "position": 1
+            },
+            {
+              "seconds": 18,
+              "start": 0.22055,
+              "end": 18.22055,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "title": "Samt und Seide",
+          "take": "B",
+          "url": "https://suno.com/song/d8ce006e-1e51-4393-883d-19992777b115",
+          "bpm": 150,
+          "duration": 16.88,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 5.01662,
+              "end": 11.01662,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 1.42175,
+              "end": 16.42175,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "title": "Fünf Szenen",
+          "take": "A",
+          "url": "https://suno.com/song/21c4b609-e57e-49c6-bbe7-b8d68c53d1be",
+          "bpm": 115.9,
+          "duration": 88,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 58.12335,
+              "end": 64.12335,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 16.74369,
+              "end": 31.74369,
+              "position": 1
+            },
+            {
+              "seconds": 18,
+              "start": 64.33954,
+              "end": 82.33954,
+              "position": 1
+            }
+          ]
+        },
+        {
+          "title": "Fünf Szenen",
+          "take": "B",
+          "url": "https://suno.com/song/db81368e-98cc-42b0-97b9-3ca90acba417",
+          "bpm": 115.1,
+          "duration": 98.76,
+          "windows": [
+            {
+              "seconds": 6,
+              "start": 62.67075,
+              "end": 68.67075,
+              "position": 1
+            },
+            {
+              "seconds": 15,
+              "start": 39.71419,
+              "end": 54.71419,
+              "position": 1
+            },
+            {
+              "seconds": 18,
+              "start": 6.33375,
+              "end": 24.33375,
+              "position": 1
+            }
+          ]
+        }
+      ]
+    },
+    "next": "Vor einer allfälligen Suno-Produktion separate Creditfreigabe beachten. Keine Terminierung. Hörabnahme, Produktabgleich, Rechte und Freigaben am konkreten Film bleiben offen."
   }
 }
