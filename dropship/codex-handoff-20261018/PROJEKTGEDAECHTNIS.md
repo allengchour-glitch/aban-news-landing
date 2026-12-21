@@ -1,3 +1,9 @@
+# R515 · 21.12.2026 · Manuelle Prüfung der Wächter
+
+**Korrektur zu R514 für 22.12. ab 08.05 Uhr Zürich.** Drei bestehende TikToks trotz rueckhol-0907 PENDING. Blosse Rückstellung kann Löschung und Neubelegung auslösen. Die Halteliste allein reicht nicht. Erst konkrete Entscheidung und Schutz von UUID, Termin und Produkt vor Löschung, Ersatz und Wiederfreigabe. Der flexible Start 08.00 Uhr garantiert keine rechtzeitige Prüfung. [Belege und UUIDs für Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/f9976c24ea02221e47103f16edadc09d1dab8890/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md).
+
+14 von 17 letzten geplanten GitHub-Läufen erfolgreich. Fortura-Login, Silber-Grenze und Printful-Drosselung noch ohne neuen erfolgreichen Planlauf in der Stichprobe. Vier neue Starts seit jüngster Sollzeit bis 21.35 Uhr offen. Lokal fehlende Warnung bei deaktiviertem Zeitplan, fehlenden Läufen und #1059 im Fortura-Status «bestellt» nach 13 Tagen reproduziert. Weiter nur Versandbelege prüfen. Keine Änderung an Automation, Shop oder Planung. KAUFZIEL_20261220 bis 21.26 Uhr offen.
+
 # R514 · 21.12.2026 · Bio-Regal und TikTok
 
 **Vor 22.12. um 08.05 Uhr Zürich** zuerst Inhaberentscheid prüfen. Die drei externen TikTok-Termine 471855663, 471855852 und 471856059 am 22.12. sind PENDING. Alle haben rueckhol-0907. Tags allein belegen keinen tatsächlichen Rückruf. Zusatzprüfung nötig, auch wenn sperrTags keine Treffer liefert. Originalton vorhanden, Pflichtmusik unbelegt. Keine Rückstellung ohne konkreten Entscheid. [UUIDs, Produktprüfung und Bildvorschlag](https://github.com/allengchour-glitch/aban-news-landing/blob/5425009d030a9b001d664a860a3f03a069681732/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md). Für 23.12. 08.05 Uhr zusätzlich Mind Control 39, Original 0. Geschützte Planung unverändert.
