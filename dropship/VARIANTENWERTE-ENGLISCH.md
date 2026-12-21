@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 08:52 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-21 08:48 UTC, Stand 2026-12-21 08:57 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **6'619**
-- Optionen mit englischen Werten (Kandidaten): 271
+- Produkte gesehen: **21'007**
+- Optionen mit englischen Werten (Kandidaten): 846
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 566
+- Werte mit unbekanntem Wort (unverändert): 2'540
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 11
-- übersprungen «kollision-nach-uebersetzung»: 11
+- übersprungen «kollision-nach-uebersetzung»: 23
+- übersprungen «kleidungsstueck-im-wert»: 18
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -43,6 +43,18 @@
 - `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
 - `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
+- `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
+- `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
+- `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
+- `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
+- `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
+- `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -126,5 +138,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`european` 26, `code` 24, `tea` 14, `one` 13, `water` 12, `hat` 11, `straight` 10, `⟨satzbau:adjektiv-vor-nomen⟩` 10, `insert` 10, `perforated` 10, `dark` 8, `color` 8, `01schwarz` 8, `01braun` 8, `waist` 8, `degrees` 8, `rope` 8, `elegant` 7, `two` 7, `fur` 7, `braunes` 7, `cherry` 7, `hot` 7, `blossom` 7, `cocoa` 7, `soft` 6, `sunflower` 6, `milk` 6, `handle` 6, `stone` 6, `washed` 6, `skin` 5, `zipper` 5, `cover` 5, `machine` 5, `meter` 5, `cap` 4, `oat` 4, `light` 4, `powder` 4, `gallium` 4, `nitride` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `otg` 4, `for` 4, `galvanisierung` 4, `layer` 3, `mokka` 3, `size` 3, `⟨satzbau:material-vor-farbe⟩` 3, `foot` 3
+`french` 84, `⟨satzbau:adjektiv-vor-nomen⟩` 80, `light` 52, `high` 49, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `one` 41, `chain` 37, `⟨satzbau:nomen-nomen⟩` 37, `elegant` 36, `cherry` 35, `space` 33, `tc` 31, `european` 30, `powder` 30, `bicolor` 28, `code` 27, `end` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `four` 24, `opp` 24, `you` 24, `eyelashes` 23, `two` 21, `of` 21, `carbon` 21, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `lamp` 19, `holder` 19, `basic` 19, `dark` 18, `color` 18, `full` 18, `blossom` 18, `line` 18, `lotus` 18, `sky` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `waist` 16, `no` 16, `love` 16, `the` 16, `rain` 16, `diamond` 15, `rabbit` 15, `speed` 15, `hard` 15, `disk` 15, `straight` 14, `size` 14, `card` 14, `sunflower` 13, `⟨satzbau:nomen-vor-farbe⟩` 13
 

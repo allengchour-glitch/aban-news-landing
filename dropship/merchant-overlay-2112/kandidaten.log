@@ -1,0 +1,31 @@
+✓ tassen-fur-heissen-tee-6_99944839            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['ey', 'ta', 'SS', 'SS', 'SS', 'SN']
+✓ tassen-fur-heissen-tee-6_99977607            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['Ve', 'Ne', 'RS']
+✓ tassen-fur-heissen-tee-6_00010375            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['rs', 'yd', 'wy', 'iff', 'lig', 'we']
+✓ tassen-fur-heissen-tee-6_00043143            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['ty,', 'WA', 'Vig', 'LING']
+✓ tassen-fur-heissen-tee-6_00075911            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['ae', 'YA', 'of']
+✓ tassen-fur-heissen-tee-6_00108679            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['ty', 'Ve', 'th', 'SS', 'fe']
+✓ tassen-fur-heissen-tee-6_00141447            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['ve', 'AKS', 'ta', 'ty']
+✓ tassen-fur-heissen-tee-6_00174215            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['Ga', 'G4', 'Vig', 'ty', 'IN', 'SS']
+✓ tassen-fur-heissen-tee-6_00206983            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['42', 'mS', 'YA']
+✓ tassen-fur-heissen-tee-6_00272519            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['AG.']
+✓ tassen-fur-heissen-tee-6_00305287            crop     Zuschnitt [0, 0, 1, 0.875] → (800, 700) · OCR-Rest ['th', 'NS', 'SS', 'SS', '33;', 'BS']
+✓ tassen-fur-heissen-tee-6_00370823            crop     Zuschnitt [0, 0, 1, 0.855] → (800, 684) · OCR-Rest ['46', 'Lg', 'Vi', 'Li', 'Zi', 'Vj']
+✓ multifunktionales-make-u_78992513            crop     Zuschnitt [0, 0, 1, 1] → (800, 800) · 1 Rest(e) übermalt · OCR-Rest []
+✓ multifunktionales-make-u_79025281            tausch   Tausch → 79058049 (Ersatzbild gesichtet?) · OCR-Rest []
+✓ pilates-stange-mit-wider_06438535            crop     Zuschnitt [0, 0, 1, 1] → (800, 800) · 1 Rest(e) übermalt · OCR-Rest ['an', 'ae', 'sPorT', '33']
+✓ pilates-stange-mit-wider_06504071            crop     Zuschnitt [0, 0, 1, 1] → (800, 800) · 1 Rest(e) übermalt · OCR-Rest ['an', 'ae', 'sPorT', '33']
+✓ pilates-stange-mit-wider_06635143            crop     Zuschnitt [0, 0, 1, 1] → (800, 800) · 1 Rest(e) übermalt · OCR-Rest ['an', 'ae', 'sPorT', '33']
+✓ led-photon-hautgerat-mit_86495111            crop     Zuschnitt [0.56, 0, 1, 1] → (352, 800) · OCR-Rest ['LEO', 'SEL']
+✓ elektrische-gesichtsrein_69737351            crop     Zuschnitt [0, 0, 1, 0.86] → (1000, 860) · OCR-Rest ['ge']
+✓ elektrische-gesichtsrein_69770119            crop     Zuschnitt [0, 0, 1, 0.86] → (1000, 860) · OCR-Rest ['SS', 'SEE', '44']
+✓ smartes-springseil-mit-b_07212935            crop     Zuschnitt [0, 0.12, 1, 1] → (614, 528) · 1 Rest(e) übermalt · OCR-Rest []
+✓ smartes-springseil-mit-b_07344007            crop     Zuschnitt [0, 0.105, 1, 0.91] → (1920, 1546) · 1 Rest(e) übermalt · OCR-Rest ['SSE']
+✓ smartes-springseil-mit-b_07376775            crop     Zuschnitt [0, 0.118, 1, 0.9] → (1920, 1502) · 1 Rest(e) übermalt · OCR-Rest ['de>']
+✓ smartes-springseil-mit-b_07409543            crop     Zuschnitt [0, 0.1, 1, 0.92] → (1920, 1574) · 1 Rest(e) übermalt · OCR-Rest ['fj']
+✓ smartes-springseil-mit-b_07507847            crop     Zuschnitt [0, 0.12, 1, 1] → (600, 552) · 1 Rest(e) übermalt · OCR-Rest []
+Prüfbogen /tmp/overlay_sichtung/pruef/tassen-fur-heissen-tee-619300.jpg
+Prüfbogen /tmp/overlay_sichtung/pruef/multifunktionales-make-up-kit-870080.jpg
+Prüfbogen /tmp/overlay_sichtung/pruef/pilates-stange-mit-widerstandsbandern-dd3223.jpg
+Prüfbogen /tmp/overlay_sichtung/pruef/led-photon-hautgerat-mit-rf-technik-2826d5.jpg
+Prüfbogen /tmp/overlay_sichtung/pruef/elektrische-gesichtsreinigungsburste-fur-poren-f14262.jpg
+Prüfbogen /tmp/overlay_sichtung/pruef/smartes-springseil-mit-bluetooth-und-zahler-605800.jpg

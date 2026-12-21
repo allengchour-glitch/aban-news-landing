@@ -475,3 +475,4 @@
 2026-12-21T07:52:49Z	up2min	NEUSTART-STOSS	min1999	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-21T08:14:39Z	up24min	anlaufend	min1999	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-21T08:35:47Z	up45min	DAUERZUSTAND	min1990	med1999	max1999	von2000	frei	3Skripte	auswahl_nachruesten,cj_fulfill_runner,website_hygiene_runner	aufseher
+2026-12-21T08:55:11Z	up64min	DAUERZUSTAND	min594	med891	max959	von2000	Etikette arbeitet (Boden)	3Skripte	auswahl_nachruesten,cj_fulfill_runner,website_hygiene_runner	aufseher
