@@ -16,22 +16,19 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-20T12:52:16Z — SCHARF
+## Letzter Lauf 2026-12-21T09:02:12Z — SCHARF
 
-Gescannt 66651 aktive von 66637 (EXACT); Wächter-Stand 2 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 0x gewartet, 0 s gesamt.
+Gescannt 67358 aktive von 67358 (EXACT); Wächter-Stand 2 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 40x gewartet, 177 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
-| aluminium-tabakmuhle-4-teilig-50-mm-820672 | RAUCH | Typ Werkzeug & Heimwerken → Raucherzubehör; Kategorie → hg-19; −heimwerken,werkzeug | ok |
 | resin-figur-trump-635584 | — | ⚠️ PERSON: Name steht nicht vor einem Wort — von Hand prüfen | nur Notiz |
-| vierteilige-krautermuhle-aus-aluminium-b71571 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19 | ok |
-| aschenbecher-mit-deckel-aus-zinklegierung-667648 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19-1 | ok |
-| stoneware-gilt-keramik-aschenbecher-mit-deckel-007424 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19-1 | ok |
-| elektrischer-grinder-zubehor-set-150-stuck-386656 | RAUCH | Typ Büro & Home Office → Raucherzubehör; Kategorie → hg-19 | ok |
+| wasserpfeife-in-kesselform-1000-ml-277376 | RAUCH | Typ Küche & Bar → Raucherzubehör; Kategorie → hg-19; −kochen,kueche | ok |
+| kaffeetasse-trump-mit-3d-motiv-188032 | PERSON | Titel «Kaffeetasse Trump mit 3D-Motiv» → «Kaffeetasse mit 3D-Motiv»; SEO; 5 Bild-Alt-Texte | ok |
 
 ## Ledger gesamt
 
-70 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
+72 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
 
 Geschriebene Titel (rückgelesen):
 
@@ -66,6 +63,7 @@ Geschriebene Titel (rückgelesen):
 - 2026-09-23 EINZEL: «Ripsband in Silber mit Glanzeffekt, 75 mm, 50 Yards» → «Ripsband in Gold mit Hologramm-Glanz, 75 mm, 50 Yards»
 - 2026-10-04 USED: «Taillierte Jeansjacke für Herren – Schwarz im Used-Look» → «Taillierte Jeansjacke für Herren – Schwarz im Vintage-Look»
 - 2026-10-09 USED: «Blaue Damen-Jeans, gerader weiter Schnitt, Used-Look» → «Blaue Damen-Jeans, gerader weiter Schnitt, Vintage-Look»
+- 2026-12-21 PERSON: «Kaffeetasse Trump mit 3D-Motiv» → «Kaffeetasse mit 3D-Motiv»
 
 Typ-/Tag-Korrekturen (rückgelesen):
 
@@ -110,6 +108,15 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - taktisches-outdoor-stativ-faltbar-ausziehbar-519234: tags_dazu google-policy-flag,google-policy-waffen
 - tiger-aschenbecher-e2d400: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - vierteilige-krautermuhle-aus-aluminium-b71571: typ Raucherzubehör
+- wasserpfeife-in-kesselform-1000-ml-277376: typ Raucherzubehör
 - zigarrenschneider-011392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zigarrenschneider-gezackt-und-doppelklingig-769728: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zisha-keramik-gongfu-teetasse-tenmoku-glasur-638100: typ Küche & Bar
+
+## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
+
+- aluminium-tabakmuhle-4-teilig-50-mm-820672: keine Google-Meldung
+- vierteilige-krautermuhle-aus-aluminium-b71571: keine Google-Meldung
+- aschenbecher-mit-deckel-aus-zinklegierung-667648: keine Google-Meldung
+- stoneware-gilt-keramik-aschenbecher-mit-deckel-007424: keine Google-Meldung
+- elektrischer-grinder-zubehor-set-150-stuck-386656: keine Google-Meldung

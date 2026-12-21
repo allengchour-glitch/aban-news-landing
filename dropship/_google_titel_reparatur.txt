@@ -512,3 +512,18 @@
 2026-12-20T12:52:15Z	SCHREIB	gid://shopify/Product/16815928803719	stoneware-gilt-keramik-aschenbecher-mit-deckel-007424	RAUCH	kategorie	gid://shopify/TaxonomyCategory/hg-19	gid://shopify/TaxonomyCategory/hg-19-1	ok
 2026-12-20T12:52:16Z	SCHREIB	gid://shopify/Product/16816775004551	elektrischer-grinder-zubehor-set-150-stuck-386656	RAUCH	typ	Büro & Home Office	Raucherzubehör	ok
 2026-12-20T12:52:16Z	SCHREIB	gid://shopify/Product/16816775004551	elektrischer-grinder-zubehor-set-150-stuck-386656	RAUCH	kategorie	gid://shopify/TaxonomyCategory/ha-15	gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-21T09:02:08Z	SCHREIB	gid://shopify/Product/16818543526279	wasserpfeife-in-kesselform-1000-ml-277376	RAUCH	typ	Küche & Bar	Raucherzubehör	ok
+2026-12-21T09:02:08Z	SCHREIB	gid://shopify/Product/16818543526279	wasserpfeife-in-kesselform-1000-ml-277376	RAUCH	kategorie	gid://shopify/TaxonomyCategory/hg-11	gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-21T09:02:08Z	SCHREIB	gid://shopify/Product/16818543526279	wasserpfeife-in-kesselform-1000-ml-277376	RAUCH	tags_weg	kochen,kueche		ok
+2026-12-21T09:02:10Z	SCHREIB	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	PERSON	titel	Kaffeetasse Trump mit 3D-Motiv	Kaffeetasse mit 3D-Motiv	ok
+2026-12-21T09:02:10Z	SCHREIB	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	PERSON	seo_titel	Kaffeetasse Trump mit 3D-Motiv | LuxeStyle CH	Kaffeetasse mit 3D-Motiv | LuxeStyle CH	ok
+2026-12-21T09:02:10Z	SCHREIB	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	PERSON	bild_alt	Kaffeetasse Trump mit 3D-Motiv – Bild 3 | LuxeStyle	Kaffeetasse mit 3D-Motiv – Bild 3 | LuxeStyle	ok
+2026-12-21T09:02:10Z	SCHREIB	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	PERSON	bild_alt	Kaffeetasse Trump mit 3D-Motiv | LuxeStyle	Kaffeetasse mit 3D-Motiv | LuxeStyle	ok
+2026-12-21T09:02:10Z	SCHREIB	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	PERSON	bild_alt	Kaffeetasse Trump mit 3D-Motiv – Bild 2 | LuxeStyle	Kaffeetasse mit 3D-Motiv – Bild 2 | LuxeStyle	ok
+2026-12-21T09:02:10Z	SCHREIB	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	PERSON	bild_alt	Kaffeetasse Trump mit 3D-Motiv – Bild 4 | LuxeStyle	Kaffeetasse mit 3D-Motiv – Bild 4 | LuxeStyle	ok
+2026-12-21T09:02:10Z	SCHREIB	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	PERSON	bild_alt	Kaffeetasse Trump mit 3D-Motiv – Bild 5 | LuxeStyle	Kaffeetasse mit 3D-Motiv – Bild 5 | LuxeStyle	ok
+2026-12-21T09:02:11Z	NACHMESSUNG	gid://shopify/Product/16767323013511	aluminium-tabakmuhle-4-teilig-50-mm-820672	-	google		keine Google-Meldung	ok
+2026-12-21T09:02:11Z	NACHMESSUNG	gid://shopify/Product/16815760441735	vierteilige-krautermuhle-aus-aluminium-b71571	-	google		keine Google-Meldung	ok
+2026-12-21T09:02:11Z	NACHMESSUNG	gid://shopify/Product/16815841411463	aschenbecher-mit-deckel-aus-zinklegierung-667648	-	google		keine Google-Meldung	ok
+2026-12-21T09:02:12Z	NACHMESSUNG	gid://shopify/Product/16815928803719	stoneware-gilt-keramik-aschenbecher-mit-deckel-007424	-	google		keine Google-Meldung	ok
+2026-12-21T09:02:12Z	NACHMESSUNG	gid://shopify/Product/16816775004551	elektrischer-grinder-zubehor-set-150-stuck-386656	-	google		keine Google-Meldung	ok
