@@ -84,6 +84,7 @@
     $('guitarPath').setAttribute('aria-pressed',String(!perc));
     $('percPath').setAttribute('aria-pressed',String(perc&&!pro&&!reise));
     $('proPath').setAttribute('aria-pressed',String(pro));
+    $('langprobe').hidden=!pro||!window.Buehnencheck;
     $('proStrip').hidden=$('proRoster').hidden=$('downloadPro').hidden=$('proCoach').hidden=!pro;
     $('perLive').hidden=pro;
     $('percLevels').hidden=$('beatTools').hidden=$('downloadPerc').hidden=$('slowBeat').hidden=document.querySelector('[data-mode=echo]').hidden=!perc;
@@ -290,6 +291,7 @@
     $('liveClass').hidden=!!l.solo;
     if(perc&&!reise&&!l.slug)lastAZ=nr;
     $('percLevels').hidden=reise||!perc||!!l.slug;
+    $('holzWahl').hidden=!window.KORPUS_STUDIO||!/[KTgSNX]/.test(l.a+l.b);
     $('beatTools').hidden=!perc||!!l.solo;
     $('reiseZiel').hidden=!reise;
     const drums=l.slug==='drumming';
@@ -405,20 +407,24 @@
   }
   function stunde(naechste){
     const box=$('stunde'),f=aufgabe();
-    if((reise||pro)&&!f){box.hidden=true;return}
+    if(reise&&!f){box.hidden=true;return}
     const best=id=>Number(data.best[id]),geuebt=data.done.filter(id=>KURS[id] && id!==f?.nr);
     const tag=Math.floor(Date.now()/864e5);
     const sicher=geuebt.filter(id=>!(best(id)<80));
     const warm=sicher.length?sicher[tag%sicher.length]:-1;
     const wackelt=geuebt.filter(id=>id!==warm&&best(id)>=0&&best(id)<100).sort((a,b)=>best(a)-best(b))[0];
     const name=id=>(perc&&!pro&&!reise?letter(id):nr2(id+1))+' · '+KURS[id].title;
-    const stueck=pro?'asphalt':perc?data.done.length<6?'dreimal':data.done.length<14?'holzsaiten':'asphalt':
+    const stueck=pro?(window.Buehnencheck?.lied(nr)||'asphalt'):perc?data.done.length<6?'dreimal':data.done.length<14?'holzsaiten':'asphalt':
       data.done.length<6?'blauestunde':data.done.length<16?'salzluft':'feuerfalter';
     const schritte=[];
-    if(f)schritte.push({key:'fokus',was:'Dein Schwerpunkt · '+f.tempo+' BPM',text:name(f.nr)+' · '+f.grund,lesson:f.nr});
-    if(warm>=0)schritte.push({key:'warm',was:'Aufwärmen',text:name(warm),lesson:warm});
-    if(!f&&wackelt>=0)schritte.push({key:'wieder',was:'Wiederholen',text:name(wackelt)+' ('+best(wackelt)+' %)',lesson:wackelt});
-    if(naechste>=0&&naechste!==f?.nr)schritte.push({key:'neu',was:'Neu',text:name(naechste),lesson:naechste});
+    if(f)schritte.push({key:'fokus',was:'Dein Schwerpunkt · '+f.tempo+' BPM',text:name(f.nr)+' · '+f.grund,lesson:f.nr,bereich:f.bar});
+    if(pro&&window.Buehnencheck){
+      const plan=Buehnencheck.empfehlung(nr);
+      schritte.push({key:'check',was:plan.grund,text:name(plan.nr),lesson:plan.nr});
+    }
+    if(!pro&&warm>=0)schritte.push({key:'warm',was:'Aufwärmen',text:name(warm),lesson:warm});
+    if(!f&&!pro&&wackelt>=0)schritte.push({key:'wieder',was:'Wiederholen',text:name(wackelt)+' ('+best(wackelt)+' %)',lesson:wackelt});
+    if(!pro&&naechste>=0&&naechste!==f?.nr)schritte.push({key:'neu',was:'Neu',text:name(naechste),lesson:naechste});
     const st=window.STUECKE?.find(x=>x.id===stueck);
     if(st)schritte.push({key:'stueck',was:'Zum Schluss',text:st.titel,stueck});
     const v=stundeLesen();
@@ -427,7 +433,7 @@
       const li=document.createElement('li'),b=document.createElement('button');
       b.dataset.schritt=x.key;
       if(x.stueck)b.dataset.stueckAuf=x.stueck;else b.dataset.lesson=x.lesson;
-      b.dataset.ziel=x.stueck?'lied-'+x.stueck:'lektion-'+x.lesson;
+      b.dataset.ziel=x.bereich&&x.bereich!=='ab'?'stelle-'+x.lesson+'-'+x.bereich:x.key==='check'?'check-'+x.lesson:x.stueck?'lied-'+x.stueck:'lektion-'+x.lesson;
       b.setAttribute('aria-pressed',String(v.erledigt.includes(b.dataset.ziel)));
       const was=document.createElement('span'),text=document.createElement('strong');
       was.textContent=x.was;text.textContent=x.text;b.append(was,text);li.append(b);return li;
@@ -438,6 +444,7 @@
     if(b.dataset.stueckAuf){window.Stuecke?.oeffnen(b.dataset.stueckAuf);return}
     const f=b.dataset.schritt==='fokus'&&aufgabe();
     select(Number(b.dataset.lesson));
+    if(b.dataset.schritt==='check'){ $('langprobe').click();return }
     if(f&&f.nr===nr){
       if(['a','b','ab'].includes(f.bar)&&bar!==f.bar)changeBar(f.bar);
       $('einzel').click();
@@ -446,7 +453,7 @@
   document.addEventListener('atelier:treffer',()=>queueMicrotask(()=>chapters()));
   document.addEventListener('atelier:geschafft',e=>{
     const d=e.detail;
-    if(d?.kurs===kursName()&&nr===d.nr)tagesziel('lektion-'+nr);
+    if(d?.kurs===kursName()&&nr===d.nr)tagesziel(d.bar==='ab'?'lektion-'+nr:'stelle-'+nr+'-'+d.bar);
   });
   document.addEventListener('atelier:stueck',e=>tagesziel('lied-'+e.detail));
   $('weiter').onclick=()=>select(Number($('weiter').dataset.lesson));
@@ -597,7 +604,16 @@
     box.lastElementChild.textContent=reply===null?'Drück auf Play. Der Lehrer spielt vor, danach bist du dran.':
       reply?'Spiel dieselbe Folge. Das Raster läuft mit.':'Merke dir das Muster. Danach spielst du es allein.';
   }
-  async function start(demo=false,song=null){
+  const klangWahl=()=>{
+    for(const b of all('[data-holz]'))b.setAttribute('aria-pressed',String(b.dataset.holz===Sound.klang()));
+  };
+  klangWahl();
+  for(const b of all('[data-holz]'))b.onclick=()=>{
+    Sound.klang(b.dataset.holz);
+    klangWahl();
+    start(true,null,true);
+  };
+  async function start(demo=false,song=null,vergleich=false){
     stop();
     const id=serial,practice=mode==='test'&&!demo;
     const echo=mode==='echo'&&!demo;
@@ -610,8 +626,8 @@
     if(practice||(pro&&echo))document.querySelector('.sheet').scrollIntoView({block:'start',behavior:'instant'});
     try{
       const ansetzen=!practice&&Handbild.prepare(false,!!l.slug||reise&&!l.solo,demo);
-      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,ansetzen,metronome:clickOn(),pulse:pro?Profi.puls(data,bar):'all',practice,song,backing:!practice&&!echo,
-        countIn:(reise||pro&&!!window.Daniel)&&(practice||echo),
+      await Sound.start({pattern:sequence,steps:l.a.length,bpm,rounds,ansetzen,vergleich,metronome:!vergleich&&clickOn(),pulse:pro?Profi.puls(data,bar):'all',practice,song,backing:!practice&&!echo,
+        countIn:!vergleich&&(reise||pro&&!!window.Daniel)&&(practice||echo),
         onReady(t){
           if(!practice){
             cells[0]?.classList.add('on');
@@ -753,6 +769,17 @@
     mode=test&&!plan.ganz&&plan.ziel==null?'test':'echo';tabs=false;
     rhythm();start();
   }
+  $('langprobe').onclick=()=>{
+    if(!pro)return;
+    const id=nr;
+    modal('Bühnencheck');
+    Buehnencheck.oeffnen($('body'),nr,bpm,{
+      gemessen:()=>{tagesziel('check-'+id);chapters()},
+      zeigen:(bar,bpm)=>{if(pro&&id===nr)profiRunde({bar,bpm,puls:'all'})},
+      spiel:song=>{pop.close();window.Stuecke?.oeffnen(song)}
+    });
+    pop.scrollTop=0;
+  };
   $('pcStart').onclick=()=>profiRunde({});
   $('pcBuehne').onclick=()=>profiRunde({ganz:true,bpm:l.target,puls:'back'});
   $('proTest').onclick=()=>{
@@ -925,7 +952,7 @@
   };
   $('info').onclick=()=>{
     modal('Quellen & Datenschutz');
-    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck, das Live-Üben unter Noten und der Timing-Check brauchen deine Zustimmung zum Mikrofon. Der Timing-Check misst den Zeitpunkt hörbarer Anschläge. Im Profi-Studio kannst du auf Wunsch einen Versuch aufnehmen, anhören und herunterladen. Nur dein lokaler Verlauf mit Ergebnissen bleibt gespeichert. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche KI-Stimmen von ElevenLabs (Daniel) und Piper mit Sherpa-ONNX (Thorsten-Voice, CC0). Die Sprachaufnahmen sind vorproduziert. KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. Kick, Tap und Slap wurden modelliert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>';
+    $('body').innerHTML='<p>Deine Lektion, dein Tempo und deine Testergebnisse bleiben im Browser auf diesem Gerät. Beim Löschen der Websitedaten geht der Fortschritt verloren.</p><p>Der Toncheck, das Live-Üben unter Noten und der Timing-Check brauchen deine Zustimmung zum Mikrofon. Der Timing-Check misst den Zeitpunkt hörbarer Anschläge. Im Profi-Studio kannst du auf Wunsch einen Versuch aufnehmen, anhören und herunterladen. Nur dein lokaler Verlauf mit Ergebnissen bleibt gespeichert. Tonhöhe und Aufnahme werden im Browser verarbeitet. Beim Schliessen des Tonchecks wird die Aufnahme verworfen. Es gibt keinen Upload.</p><p>Deutsche KI-Stimmen von ElevenLabs (Daniel) und Piper mit Sherpa-ONNX (Thorsten-Voice, CC0). Die Sprachaufnahmen sind vorproduziert. KI-generiertes Studiobild. Die interaktiven Handmodelle basieren auf WebXR Input Profiles (© 2019 Amazon, MIT-Lizenz).</p><p>Gitarrenklänge der Iowa-Sammlung, aufbereitet von Nicholaus P. Brosowsky für <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>. Für diese Übungen gestimmt, geschnitten und neu arrangiert. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p><p>Die Gitarrenpercussion nutzt Mikrofonaufnahmen aus <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar">Shinyguitar von D. Smolken und Karoryfer Lecolds</a> (CC0). „Natur“ nutzt einzelne Aufnahmen. „Studio“ kombiniert Korpus und gedämpfte Saiten mit angepasster Tonhöhe und Klangfarbe. Eigene Aufnahmen haben beim Üben Vorrang.</p>';
   };
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){
@@ -994,6 +1021,13 @@
   const url=new URL(location.href),lupe=url.searchParams.get('lupe');
   const live=url.searchParams.get('live')==='1',linksLupe=url.searchParams.get('hand')==='links';
   const saitenLupe=url.searchParams.get('welle')==='1';
+  if(pro&&url.searchParams.get('check')==='1'&&window.Buehnencheck){
+    window.addEventListener('load',()=>{
+      if(!action&&!document.querySelector('dialog[open]'))$('langprobe').click();
+    },{once:true});
+    url.searchParams.delete('check');
+    history.replaceState(history.state,'',url);
+  }
   const ganzerBeat=url.searchParams.get('lehrer')==='beat'&&l.slug==='drumming';
   if(ganzerBeat||live||(lupe&&/^[KTgNSXEAD0-6]$/.test(lupe))){
     window.addEventListener('load',()=>{

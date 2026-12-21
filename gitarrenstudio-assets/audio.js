@@ -162,19 +162,30 @@
   // Vier getrennte Mikrofonaufnahmen pro Schlag, im Kreis gespielt.
   const holz = new Map();
   const koerper = {K:true,T:true,g:true,N:true,S:true,X:true};
+  let mix=window.KORPUS_STUDIO?'studio':'natur';
+  try{if(localStorage.getItem('aban.korpus.v1')==='natur')mix='natur'}catch(_){}
+  function klang(wahl){
+    if(wahl==='natur'||wahl==='studio'&&window.KORPUS_STUDIO){
+      if(wahl!==mix)holz.clear();
+      mix=wahl;
+      try{localStorage.setItem('aban.korpus.v1',mix)}catch(_){}
+    }
+    return mix;
+  }
   function holzbank(key) {
     if(!holz.has(key)) {
-      const task=Promise.all(window.KORPUS[key].map(wave=>decode(wave,key)))
+      const gruppe=mix==="studio"?window.KORPUS_STUDIO:window.KORPUS;
+      const task=Promise.all(gruppe[key].map(wave=>decode(wave,key)))
         .then(takes=>({takes,pos:0}));
       holz.set(key,task);
       task.catch(()=>{if(holz.get(key)===task) holz.delete(key)});
     }
     return holz.get(key);
   }
-  async function laden(key,bund=0,lupe=false){
+  async function laden(key,bund=0,lupe=false,vergleich=false){
     // Eigene Korpusschläge ersetzen nur die entsprechende Spielart.
     // Pads, Unterricht, Stücke und Zeitlupe benutzen dieselbe Aufnahme.
-    if(window.Eigenklang && /^[KTgSN]$/.test(key)){
+    if(!vergleich && window.Eigenklang && /^[KTgSN]$/.test(key)){
       const buffer=await window.Eigenklang.ton(key,ctx);
       if(buffer)return [{buffer,rate:1}];
     }
@@ -395,7 +406,8 @@
       const {buffer,rate}=t.instrument.get(note);
       const start=at+delay;
       const node=play('duett',buffer,start,level,{rate,damp:false,nr:note<51?6:5,staerke:.86});
-      const ende=at+dur*t.beat;
+      const beat=t.treppe?t.treppe.stufe(slot).interval*t.steps/4:t.beat;
+      const ende=at+dur*beat;
       release(node,Math.max(start+.018,ende-.045),.045);
     }
   }
@@ -423,10 +435,11 @@
     if (transport !== t) return;
     const time = now();
     const {start, interval, beat, pattern, total, pending} = t;
-    const date = slot => start + slot * (slot < 0 ? beat : interval);
+    const date = slot => start + (slot < 0 ? slot*beat : t.treppe ? t.treppe.zeit(slot) : slot*interval);
     // Nach längerer Hintergrunddrosselung ohne Schwall veralteter Treffer fortfahren.
     if (time - date(t.next) > 0.25) {
-      const slot = Math.floor((time - start) / (time < start ? beat : interval));
+      const slot = t.treppe && time >= start ? t.treppe.slot(time-start)
+        : Math.floor((time - start) / (time < start ? beat : interval));
       t.next = Math.min(total, Math.max(t.next, slot));
     }
     // Kurze Vorführungen und Tests vollständig im Audiothread vorplanen.
@@ -502,7 +515,7 @@
   }
 
   async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false, pulse = 'all',
-                        practice = false, backing = false, arrangement = null, bandPattern = null, ansetzen = false, onStep, onDone, onReady}) {
+                        practice = false, vergleich = false, backing = false, arrangement = null, bandPattern = null, treppe = null, ansetzen = false, onStep, onDone, onReady}) {
     if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
         ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
         !(rounds === Infinity || (Number.isSafeInteger(rounds) && rounds > 0))) {
@@ -510,13 +523,16 @@
     }
     stop();
     const token = generation;
+    // Zum direkten Hörvergleich spielt die erste Gitarre allein.
+    if(vergleich)backing=false;
     const bank = Object.create(null), keys = new Set(['accent', 'click']);
     if (!practice) for (const key of pattern) if (key !== '.') keys.add(key);
     const t = {pattern, steps, metronome, pulse, practice, onStep, onDone, bank, pending: [],
+               treppe,
                next: practice||countIn ? -4 : 0, total: rounds * pattern.length};
     transport = t;
     try {
-      await Promise.all([unlock(), begleitbank(t,song?null:arrangement,!song && backing), ...Array.from(keys, async key => { bank[key] = key==='accent'||key==='click' ? await sample(key) : await laden(key); })]);
+      await Promise.all([unlock(), begleitbank(t,song?null:arrangement,!song && backing), ...Array.from(keys, async key => { bank[key] = key==='accent'||key==='click' ? await sample(key) : await laden(key,0,false,vergleich); })]);
       if (token !== generation) return false;
       t.beat = 60 / bpm;
       t.interval = t.beat * 4 / steps;
@@ -567,6 +583,6 @@
     for(const node of playing)if(node.vorgabe&&node.at<=t&&node.end>t)return true;
     return false;
   }
-  window.Sound = Object.freeze({tab, gewicht, unlock, griff, vorspiel, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  window.Sound = Object.freeze({klang,tab, gewicht, unlock, griff, vorspiel, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     bewegungszeit, paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();

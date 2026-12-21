@@ -6,7 +6,15 @@ window.Konzertspuren = (() => {
   const griff = {
     C:[48,43,52,55,60], G:[43,47,50,55,59], Am:[45,40,52,57,60],
     F:[41,48,53,57,60], Dm:[50,45,53,57,62], D:[50,45,57,62,66],
-    Em:[40,47,52,55,59], E:[40,47,56,59,64], B7:[47,42,57,59,63]
+    Em:[40,47,52,55,59], E:[40,47,56,59,64], B7:[47,42,57,59,63],
+    // Die obere Stimme der Begleitgriffe bleibt meist unter der Melodie.
+    Am7:[45,40,52,55,60], Am6:[45,40,54,57,60], A7:[45,40,52,55,61],
+    Dm7:[50,45,53,60,62], Dm6:[50,45,53,59,62], G7:[43,50,53,59,62],
+    Cmaj7:[48,43,52,55,59], C7:[48,43,52,58,60], Fmaj7:[41,48,52,57,60],
+    Fm6:[41,48,50,56,60], Hm7b5:[47,45,53,57,62], E7:[40,47,50,56,59],
+    E7b9:[40,47,53,56,62], Em7:[40,47,50,55,59], G6:[43,50,52,55,59],
+    Cadd9:[48,43,52,55,62], Dadd9:[50,45,54,62,64], Hm7:[47,42,57,62,66],
+    'H7#9':[47,42,51,57,62]
   };
   const song = new Map();
   function satz(ids,stil,folge) {
@@ -84,6 +92,51 @@ window.Konzertspuren = (() => {
       if (k.nr===anzahl && !/[KTNSgX0-6EAD]/.test(k.muster.slice(steps/2+1))) {
         bass(0,false,3.9);
         griffzug(0,3.9,false,.29);
+      } else if (stil==='bossa') {
+        // Bass auf eins und drei. Die Finger greifen fast gleichzeitig,
+        // die Synkopen der Oberstimme bilden einen zweitaktigen Bogen.
+        const leise=k.teil===2;
+        const farbe=(zeit,dauer,pegel)=>{
+          [2,3,4].forEach((n,i)=>zupf(zeit,n,pegel*(leise?.82:1)*(1-.06*i),dauer,.008+.003*i));
+        };
+        bass(0,false,1.38);
+        bass(2,true,1.34);
+        if (k.teil===3 && (k.nr===27 || k.nr===29)) {
+          // Der Auftakt aus dem vorigen Takt klingt über den Bass weiter.
+          farbe(.5,.68,.23); farbe(1.5,.37,.18); farbe(3,.7,.24);
+        } else if (antwort) {
+          farbe(.5,.82,.22); farbe(2,.69,.25);
+          if (k.nr%8!==0) farbe(3.5,.39,.19);
+        } else {
+          farbe(0,.72,.25); farbe(1.5,.46,.20); farbe(3,.58,.24);
+        }
+        if (k.nr%8===0) zupf(3.5,2,.23,.45);
+        else if (!leise && !antwort) zupf(1.5,0,.24,.36);
+      } else if (stil==='strom') {
+        // Alle Einsatzpunkte auf demselben Triolenraster wie die Melodie.
+        const tri=(i,n,pegel,dauer=2)=>zupf(i/3,n,pegel,dauer/3);
+        const quer=k.teil===2 || k.nr===45 || k.nr===46;
+        if (quer) {
+          // Die Gitarre hält vier Viertel gegen die drei Kicks.
+          tri(0,0,.56,2.55); tri(3,1,.43,2.4);
+          tri(6,0,.51,2.55); tri(9,1,.42,2.4);
+          griffzug(1,.48,true,.20); griffzug(3,.49,false,.22);
+        } else if (k.teil===3) {
+          // Zwischen den Läufen steht der gebrochene Griff frei im Raum.
+          tri(0,0,.39,5.6); tri(1,2,.24,4.8); tri(2,3,.22,5.7);
+          tri(3,4,.21,5.4); tri(6,1,.35,5.6);
+          tri(8,2,.20,3.6); tri(9,3,.21,2.7);
+          if (k.nr!==32) tri(11,4,.18,1);
+        } else {
+          const lauf=k.teil===4;
+          tri(0,0,.52,4.6); tri(6,1,.47,4.3);
+          tri(1,2,.31,2.4); tri(3,3,.25,2.7);
+          if(!lauf) tri(4,4,.23,2.4);
+          if(k.teil===1 || k.teil===5) griffzug(2+2/3,.42,true,.22);
+          else tri(7,antwort?2:4,.25,2.6);
+          if(!lauf || antwort) tri(9,3,.27,1.8);
+          if(k.nr%4!==0) tri(11,2,.20,1);
+        }
       } else if (stil==='ballade') {
         bass(0); zupf(.5,2,.30,1.4); zupf(1,3,.29,1.5);
         if (!antwort || k.teil>0) zupf(1.5,4,.20,1.15);

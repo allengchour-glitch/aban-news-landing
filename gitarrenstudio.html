@@ -33,8 +33,10 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/eigenklang.css?v=27eec4e1f2">
 <link rel="stylesheet" href="gitarrenstudio-assets/nachspielen.css?v=98156d60a0">
 <link rel="stylesheet" href="gitarrenstudio-assets/auswahl.css?v=38566b0a66">
-<link rel="stylesheet" href="gitarrenstudio-assets/atelier.css?v=ab8eafcbf9">
+<link rel="stylesheet" href="gitarrenstudio-assets/atelier.css?v=d4e26db8ec">
 <link rel="stylesheet" href="gitarrenstudio-assets/einzelstunde.css?v=d12e7808f7">
+<link rel="stylesheet" href="gitarrenstudio-assets/phrasen.css?v=6f7bad9162">
+<link rel="stylesheet" href="gitarrenstudio-assets/buehnencheck.css?v=d613e49c10">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -88,7 +90,8 @@
     <label><input type="checkbox" id="ladeAuto" disabled> Beim Öffnen automatisch aktualisieren</label>
     <button id="ladeWeg" hidden>Offline-Kopie entfernen</button>
   </section>
-  <h3>Profi-Stücke</h3>
+  <h3>Noten und Begleitung</h3>
+  <a class="medium" href="gitarrenstudio-assets/Gitarrenduette.pdf" download><svg><use href="#note"/></svg><span>Sechs Gitarrenduette<small>PDF · 176 Takte mit Tabs, Akkorden und Spieltipps</small></span><svg><use href="#ablage"/></svg></a>
   <a class="medium" href="gitarrenstudio-assets/Profi-Stuecke-Tabs.pdf" download><svg><use href="#note"/></svg><span>Tab-Heft für vier Stücke<small>PDF · 16 Seiten · 144 Takte mit Spieltipps</small></span><svg><use href="#ablage"/></svg></a>
   <a class="medium" href="?stueck=profi"><svg><use href="#play"/></svg><span>Stücke öffnen<small>Mitspielen und einzelne MP3s speichern</small></span><svg><use href="#next"/></svg></a>
   <h3>Drumming mit Daniel</h3>
@@ -129,6 +132,9 @@
 <button data-extra="30" aria-label="Drei Kicks und eine Snare">3+1</button>
 </div>
 <div id="proRoster" role="group" aria-label="Profi-Lektionen" hidden></div>
+<button id="langprobe" type="button" aria-haspopup="dialog" hidden>
+  <svg aria-hidden="true"><use href="#wave"/></svg><strong>Bühnencheck</strong><span>8 bis 32 Takte</span><svg aria-hidden="true"><use href="#next"/></svg>
+</button>
 <section class="stage" aria-label="Aktuelle Lektion">
 <div class="intro"><div class="over" id="category"></div><h2 id="title"></h2></div>
 <div id="photo" class="mehrLehrer hand">
@@ -311,6 +317,12 @@
 <div class="speed"><button id="minus" aria-label="5 BPM langsamer">−</button><button id="tempo" title="Originaltempo wiederherstellen"></button><button id="plus" aria-label="5 BPM schneller">+</button></div>
 <div class="togs"><button id="slowBeat" hidden title="Langsam üben" aria-pressed="false"></button><button id="click" title="Metronom" aria-label="Metronom"><svg><use href="#metro"/></svg></button><button id="repeat" title="Wiederholen" aria-label="Wiederholen"><svg><use href="#loop"/></svg></button></div>
 </div>
+<div id="holzWahl" hidden role="group" aria-label="Korpusklang wählen und vorhören">
+  <span><svg aria-hidden="true"><use href="#speaker"/></svg>Klang</span>
+  <button type="button" data-holz="studio" aria-pressed="true" title="Kräftiger Bass und knackiger Saitenanschlag">Studio</button>
+  <button type="button" data-holz="natur" aria-pressed="false" title="Direkt vom Gitarrenmikrofon">Natur</button>
+  <small id="holzInfo">Zum Vergleichen antippen</small>
+</div>
 <div class="sheet">
 <div id="nowPlaying" hidden></div>
 <div class="rail"><div class="bars" aria-label="Takte auswählen"><button data-bar="ab">Beide Takte</button><button data-bar="a">1</button><button data-bar="b">2</button></div><span id="status" role="status"></span></div>
@@ -474,12 +486,12 @@
       <p>Oben steht die dünne e-Saite, unten die dicke E-Saite. Zahlen zeigen die Bünde, 0 bedeutet leer. Spiele übereinander stehende Zahlen zusammen. Eine freie Spalte bedeutet weiterzählen.</p>
       <p><b>K</b> Kick · <b>N</b> Snare · <b>T</b> Tap · <b>g</b> leiser Tap · <b>S</b> Slap · <b>X</b> Snap</p>
       <p>Mit „Nur Begleitung“ spielt die zweite Gitarre weiter. Über den Tabs siehst du ihren Akkord. Du übernimmst Daniels Stimme auf der Gitarre.</p>
-      <p>Tippe bei gestoppter Musik auf eine Note, um sie zu hören. Wähle einen Teil für eine Schleife. Mit ↻ 1 wiederholst du den aktuellen Takt. „Vor &amp; nach“ lässt dir nach jedem Takt Platz zum Antworten.</p>
+      <p>Tippe bei gestoppter Musik auf eine Note, um sie zu hören. Bei „A–B“ wählst du die Takte für die Schleife. Auf Wunsch steigt das Tempo alle zwei Runden. Mit ↻ 1 wiederholst du den aktuellen Takt. „Vor &amp; nach“ lässt dir nach jedem Takt Platz zum Antworten.</p>
       <p>Gitarrentöne aus der <a href="https://github.com/nbrosowsky/tonejs-instruments/tree/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic" target="_blank" rel="noopener">Iowa-Sammlung von N. P. Brosowsky</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>), gekürzt und im Pegel angepasst. Korpusschläge und gedämpfte Saiten aus <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar" target="_blank" rel="noopener">Shinyguitar von D. Smolken</a> (CC0).</p>
     </details>
     <details id="stueckTipps" class="stueckTipps" hidden><summary>Tipps vom Lehrer</summary><ol></ol></details>
     <a id="stueckLink" class="text" hidden></a>
-    <div id="stMaterial" hidden><a id="stProfiPdf" href="gitarrenstudio-assets/Profi-Stuecke-Tabs.pdf" download>Alle Profi-Tabs · PDF</a><a id="stMp3" download>Stück · MP3</a></div>
+    <div id="stMaterial" hidden><a id="stProfiPdf" href="gitarrenstudio-assets/Profi-Stuecke-Tabs.pdf" download>Alle Profi-Tabs · PDF</a><a id="stDuettPdf" href="gitarrenstudio-assets/Gitarrenduette.pdf" download hidden>Duette · PDF</a><a id="stMp3" download>Stück · MP3</a></div>
   </div>
 </dialog>
 <dialog id="griffStudio" aria-labelledby="griffTitel">
@@ -526,14 +538,15 @@
 <script src="gitarrenstudio-assets/profistimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/proficoach.js?v=1"></script>
 <script src="gitarrenstudio-assets/profi.js?v=3"></script>
-<script src="gitarrenstudio-assets/beatcheck.js?v=c19c25719c"></script>
+<script src="gitarrenstudio-assets/beatcheck.js?v=5c0d1a46df"></script>
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/akustik.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
 <script src="gitarrenstudio-assets/begleitung.js?v=13b26596f9"></script>
 <script src="gitarrenstudio-assets/korpus.js?v=c3b178450e"></script>
-<script src="gitarrenstudio-assets/audio.js?v=0b9f15fd26"></script>
+<script src="gitarrenstudio-assets/studioklang.js?v=a70e76015f"></script>
+<script src="gitarrenstudio-assets/audio.js?v=8f7a199f82"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=2c0143680a"></script>
@@ -562,19 +575,21 @@
 <script src="gitarrenstudio-assets/musikraum.js?v=338ef32330"></script>
 <script src="gitarrenstudio-assets/songtab.js?v=5711b05def"></script>
 <script src="gitarrenstudio-assets/spielhilfe.js?v=0efeef2219"></script>
-<script src="gitarrenstudio-assets/konzertlieder.js?v=9e3248cf40"></script>
-<script src="gitarrenstudio-assets/konzert.js?v=3bd220813f"></script>
-<script src="gitarrenstudio-assets/auswahl.js?v=b3d1f624aa"></script>
+<script src="gitarrenstudio-assets/konzertlieder.js?v=0633e56ee0"></script>
+<script src="gitarrenstudio-assets/konzert.js?v=8b60ca45c4"></script>
+<script src="gitarrenstudio-assets/auswahl.js?v=72d4b114e2"></script>
 <script src="gitarrenstudio-assets/nachspielen.js?v=e86eb0d68a"></script>
-<script src="gitarrenstudio-assets/stuecke.js?v=a5d7b09849"></script>
+<script src="gitarrenstudio-assets/phrasen.js?v=92bafca06f"></script>
+<script src="gitarrenstudio-assets/stuecke.js?v=99c23ecc24"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=6026bdbe7b"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=f0a2a3ef66"></script>
 <script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/grifftrainer.js?v=fef5e1bbb5"></script>
 <script src="gitarrenstudio-assets/livebegleiter.js?v=a056ca7dc1"></script>
-<script src="gitarrenstudio-assets/einzelstunde.js?v=e63842529e"></script>
-<script src="gitarrenstudio-assets/studio.js?v=3a315b5e85"></script>
+<script src="gitarrenstudio-assets/einzelstunde.js?v=aaa26e8112"></script>
+<script src="gitarrenstudio-assets/buehnencheck.js?v=656759a85e"></script>
+<script src="gitarrenstudio-assets/studio.js?v=7535f76fe6"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>

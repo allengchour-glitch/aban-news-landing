@@ -1,0 +1,75 @@
+#langprobe{background:#312b22;color:#ffdda9;display:flex;width:100%;height:46px;border-radius:13px;margin:6px 0 10px;padding:0 14px;gap:9px}
+#langprobe span{font-size:12px;color:#ead9c1;font-weight:600;margin-left:auto}
+#langprobe svg{width:17px}
+#langprobe:hover{background:#493922}
+#pop:has(.lang){width:min(96vw,586px);background:#1b1b19;border-color:#45433e;color:#faf8f1;scrollbar-width:thin}
+#pop:has(.lang) .row{margin:0 0 12px}
+.lang{display:grid;gap:12px;font-size:14px;line-height:1.47;--ton:#f7c580;font-variant-numeric:tabular-nums}
+.lang button{white-space:normal;line-height:1.3;min-height:44px;background:#383734;color:#f5f1ea;padding:6px 10px}
+.lang button:hover{filter:brightness(1.13)}
+.lang p{margin:0!important;line-height:1.48}
+.lang small,.lgHilfe,.lang .lgInfo,.lgHinweis{font-size:12px;color:#c6c3bc}
+.lgKopf{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lgKopf small{color:var(--ton);letter-spacing:.1em;font-size:11px;font-weight:750;text-transform:uppercase}
+.lgKopf h3{font-size:21px;line-height:1.22;margin:4px 0;color:#fff9ed}
+.lang .lgKopf button{color:var(--ton);background:#3d3224;padding-inline:15px;flex-shrink:0}
+.lgKopf svg,.lgStart svg{width:17px}
+.lgMuster{display:grid;background:#100f0e;border-radius:12px;padding:10px;gap:7px}
+.lgMuster>div{display:grid;grid-template-columns:18px repeat(4,1fr);align-items:center;gap:4px;font-size:13px;color:#ebe6db}
+.lgMuster span{display:flex;gap:1px}
+.lgMuster i{flex:1;background:#252421;color:#99948c;font-style:normal;font-weight:800;line-height:32px;border-radius:4px;text-align:center}
+.lgMuster [data-note]{background:#c4b2e9;color:#15131e}
+.lgMuster :is([data-note=K],[data-note=X]){background:var(--ton)}
+.lgMuster :is([data-note=N],[data-note=S]){background:#fc998e}
+.lgMuster [data-note=g]{background:#6fd8c6}
+.lgMuster .lgAn{outline:2px solid #fff;outline-offset:1px}
+.lgHinweis{margin-top:-4px;text-align:center;white-space:pre-wrap}
+.lgWahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.lgWahl label{display:grid;gap:4px;color:#d0cabc;font-size:12px;min-width:0}
+#body .lgWahl :is(select,input[type=number]){margin:0;width:100%;min-width:0;font:700 16px Manrope,sans-serif;background:#2b2a27;color:#fff;border:1px solid #43413a;padding-inline:9px;min-height:43px;border-radius:9px}
+.lgWahl label:nth-child(4){grid-column:1/3}
+.lgWahl .lgCheck{display:flex;gap:6px;align-items:center;line-height:1.25;min-height:43px}
+.lgWahl input[type=checkbox]{min-width:17px;height:17px;margin:0;accent-color:var(--ton)}
+.lgWahl>p,.lgStart{grid-column:1/-1}
+.lgStart,.lgZahlen{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
+.lang .lgStart button:first-child,.lang [data-id=pad]{background:var(--ton);color:#221a10}
+.lgAlt,.lgRat{padding:10px 13px;border-left:2px solid var(--ton);background:#2a2721;border-radius:1px 8px 8px 1px;color:#f1debf}
+.lgRat p{color:#e1d9ce;padding-top:4px}
+.lgHilfe summary{cursor:pointer;padding-block:7px;font-weight:700}
+.lgHilfe p{padding-block:6px;font-size:13px}
+.lgLauf,.lgErgebnis{display:grid;gap:11px}
+.lgStand,.lgMeldung{font-weight:700;text-align:center;color:#ffdaac}
+.lgMeldung:empty,.lgBlind :is(.lgMeter,.lgMuster,.lgPuls),.lgSpielt .lgHilfe{display:none}
+.lgPuls{display:flex;gap:10px;justify-content:center}
+.lgPuls b{width:50px;line-height:50px;border-radius:50%;background:#353431;color:#e3d7be;font-size:20px;text-align:center}
+.lgPuls b.lgAn{background:var(--ton);color:#252118}
+.lgMeter{height:5px;background:#43433e;border-radius:9px;overflow:hidden}
+.lgMeter i{display:block;background:#8de3c9;height:100%}
+.lang [data-id=pad]{user-select:none;touch-action:none;min-height:100px;font-size:17px}
+.lang [data-id=pad]:active{background:#ffedd0}
+.lgZahlen{grid-template-columns:repeat(3,1fr);text-align:center;padding-block:8px 12px;border-block:1px solid #43413a}
+.lgZahlen div+div{border-left:1px solid #43413a}
+.lgZahlen b{display:block;font-size:clamp(17px,4.6vw,24px);color:var(--ton);letter-spacing:-.04em}
+.lgDiagramm{display:grid;gap:4px;margin-top:4px}
+.lang .lgDiagramm button{min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px;background:none;padding:0;border-radius:4px}
+.lgDiagramm i{border-radius:3px 3px 1px 1px;background:#7cd6ba}
+.lgDiagramm i.lgFehler{background:#ee945f}
+.lgDiagramm button[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+.lgDiagramm small{font-size:11px}
+.lang .lgLesen,.lang .lgVergleich{font-size:13px;color:#fff7ed}
+.lgErgebnis>small{margin-top:-6px}
+.lang .lgZurueck{background:transparent;color:var(--ton)}
+@media(max-width:480px){
+ #pop:has(.lang){padding:13px}
+ .lang{gap:9px;font-size:13px}
+ .lgMuster{padding:8px}
+ .lgMuster>div{gap:3px;grid-template-columns:13px repeat(4,1fr);font-size:12px}
+ .lgKopf h3{font-size:18px}
+ .lgWahl{gap:7px}
+ #body .lgWahl select{font-size:14px;padding-inline:4px}
+ #body .lgWahl input[type=number]{padding-inline:5px}
+ .lgWahl .lgCheck{font-size:11px;overflow-wrap:anywhere}
+ .lgStart button{font-size:13px;padding-inline:6px}
+ .lgDiagramm{gap:3px}
+ .lgDiagramm small{font-size:10px}
+}

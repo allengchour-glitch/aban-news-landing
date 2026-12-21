@@ -71,7 +71,9 @@ async function sounds(){
     const bank={141:DRUMMINGSTIMME[0],142:DRUMMINGSTIMME[1]};
     for(const k in Daniel)if(Daniel[k].audio)bank[k]=Daniel[k].audio;
     for(const k of ['K','N','click','accent','n6','n5','n4','n3','n2','n1'])bank[k]=KLANG[k];
-    for(const k of ['K','N']) window.KORPUS?.[k]?.forEach((ton,i)=>{bank[k+i]=ton});
+    let holz=window.KORPUS_STUDIO||window.KORPUS;
+    try{if(localStorage.getItem('aban.korpus.v1')==='natur')holz=window.KORPUS}catch(_){}
+    for(const k of ['K','N']) holz?.[k]?.forEach((ton,i)=>{bank[k+i]=ton});
     kit=Promise.all(Object.entries(bank).map(async ([id,data])=>[id,await c.decodeAudioData(raw(data))]))
       .then(Object.fromEntries).catch(e=>{kit=null;throw e});
   }

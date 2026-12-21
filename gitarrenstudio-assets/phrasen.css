@@ -1,0 +1,29 @@
+/* Die Schleife steht beim Tempo, Unterlagen und Tipps bleiben darunter. */
+#stuecke .phLeiste:not([hidden]){display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px;margin:6px 0;container-type:inline-size}
+#stuecke #stPhrase{flex:1;min-width:0;margin:0;padding:0;border:none;background:#1e2a27;border-radius:10px;font-size:13px}
+#stuecke #stPhrase summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;line-height:1.2;color:var(--text);font-size:13px;cursor:pointer;list-style:none}
+#stPhrase summary::-webkit-details-marker{display:none}
+#stPhrase summary b{color:var(--tap);font-variant-numeric:tabular-nums}
+#stPhrase summary small{margin-left:auto;font-size:12px;font-weight:500;color:#bfd0c9}
+#stuecke #stPhrase summary::after{content:'';width:7px;height:7px;border:solid #bfcec7;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 auto}
+#stuecke #stPhrase[open] summary::after{transform:rotate(225deg);margin-top:3px}
+#stuecke .phAktiv #stPhrase{background:#1c3731}
+#stuecke #phEnde{padding:0 10px;min-height:40px;font-size:13px;background:#343e3b}
+#stPhrase .phPlan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;padding:2px 10px 12px}
+#stPhrase label{display:flex;flex-direction:column;gap:4px;color:#d2dfda;font-size:12px;font-weight:650}
+#stuecke #stPhrase :is(select,input){min-width:0;width:100%;border:1px solid #43534d;border-radius:9px;background:#0e1815;color:var(--text);font:inherit;font-size:16px;min-height:42px;padding:0 6px}
+#stPhrase input:disabled{opacity:.5}
+#stPhrase .phPlus{grid-column:span 2}
+#stPhrase .phLos{grid-column:span 2;align-self:end;min-height:42px;background:var(--green);color:var(--ink);font-size:13px;padding:0 4px;gap:4px;white-space:normal;line-height:1.2}
+#stPhrase .phLos svg{width:16px}
+@container(max-width:430px){
+ #stuecke #stPhrase[open]{flex-basis:100%}
+ #stPhrase .phPlan{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stPhrase .phPlus,#stPhrase .phLos{grid-column:span 1}
+ #stPhrase .phLos svg{display:none}
+}
+@container(max-width:355px){
+ #stuecke .phAktiv #stPhrase summary small{display:none}
+ #stuecke #stPhrase summary{gap:6px;padding-inline:7px}
+ #stPhrase summary small{font-size:11px}
+}
