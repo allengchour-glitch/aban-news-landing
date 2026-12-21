@@ -186,7 +186,9 @@ ohne Voiceover» gilt weiter, bis der Betreiber anders entscheidet. Hörproben n
 und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.
 Bei «NEU BEREIT: heygen» die HEYGEN-Zeile lesen. Sagt die HEYGEN-Zeile «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber
 ein Recht (die Zeile nennt es, meist account:read): dem Betreiber in einem Satz sagen, er soll dem Schlüssel unter
-https://platform.heygen.com/api-keys dieses Recht geben. Sonst Avatare und deutsche Stimmen auflisten mit
+https://platform.heygen.com/api-keys dieses Recht geben. Sagt sie «automatisches Nachladen an oder unklar», ist Guthaben da, aber
+ein Clip könnte eine Abbuchung auslösen: keinen Clip, dem Betreiber in einem Satz sagen, dass ein Probe-Clip erst geht, wenn er das
+automatische Nachladen im HeyGen-Konto abschaltet. In jedem anderen Fall Avatare und deutsche Stimmen auflisten mit
 NODE_USE_ENV_PROXY=1 HEYGEN_API_KEY=platzhalter-proxy /opt/node22/bin/node automation/heygen_clone.mjs avatars
 und mit demselben Anfang und am Ende voices german statt avatars. Der Platzhalter wird vom Proxy durch den echten Schlüssel
 ersetzt; ohne NODE_USE_ENV_PROXY=1 geht Node nicht über den Proxy. Antwortet HeyGen mit 404 oder 410, sind die alten
@@ -195,9 +197,10 @@ direkt abfragen (Kopfzeile X-Api-Key mit dem Wert platzhalter-proxy). Den Preis 
 https://api.heygen.com/v3/pricing/estimate rechnen (kostet nichts) und im Journal notieren. EINEN Probe-Clip (Hochformat,
 Deutsch, höchstens 20 Sekunden, ein echtes Produkt aus dem Shop) nur, wenn die HEYGEN-Zeile «ein Probe-Clip möglich» sagt, und
 erst nach python3 tools/medien_eingang.py --probe-clip "<Produkt, Länge>" mit Exit 0; der Aufruf vermerkt den Clip, bevor er
-bezahlt wird. Exit 3 (schon einer vermerkt) oder Exit 4 (kein Guthaben laut letzter Prüfung): keinen Clip. Bei «nur auflisten»
-keinen. Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen und nirgends einplanen (keine Queue, kein Metricool), bis er
-ausdrücklich Ja sagt.
+bezahlt wird. Den Vermerk sofort sichern (git add dropship/_medien_eingang*, git commit, git push) und erst danach den Clip
+beauftragen; ohne den Push kann ein Neustart des Rechners den Vermerk verlieren. Exit 3 (schon einer vermerkt) oder Exit 4 (kein
+Guthaben laut letzter Prüfung): keinen Clip. Bei «nur auflisten» keinen. Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen
+und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.
 
 Schritt 2, Suno-Lieder. a) Drive durchsuchen mit dem Konnektor-Werkzeug mcp__Google_Drive__search_files, excludeContentSnippets
 true und pageSize 100, Abfrage genau so (eine Zeile; sie bringt die Unterordner des Musikordners mit und nur Dateien des
@@ -209,8 +212,10 @@ leeren Ordner im Scratchpad, zum Beispiel drive-JJJJMMTT/suche.json. c) Ausführ
 <Pfad zu suche.json>. Jede Zeile, die mit NEU beginnt, ist ein neues Lied; die Spalten sind drive_id, Titel, Bytes, createdTime,
 Namensvorschlag, Endung. Steht dort UNVOLLSTÄNDIG, die fehlenden Seiten holen, mit in die Datei nehmen und c) höchstens einmal
 wiederholen; steht es dann noch da, im Journal vermerken und mit den NEU-Zeilen weitermachen (der nächste Lauf holt den Rest).
-Zeilen mit IGNORIERT sind Audiodateien ausserhalb des Musikordners und seiner Unterordner ohne den Titel «LuxeStyle · …»: nichts
-tun. d) Für jede NEU-Zeile der Reihe nach:
+Steht dort ABFRAGE PRÜFEN, fehlt in der Suche der Musikordner selbst: die Abfrage aus a) wörtlich verwenden und a) bis c) höchstens
+einmal wiederholen; steht es dann noch da, wurde der Ordner umbenannt, verschoben oder gelöscht: dem Betreiber in einem Satz
+melden und nur die NEU-Zeilen bearbeiten. Zeilen mit IGNORIERT sind Audiodateien ausserhalb des Musikordners und seiner Unterordner
+ohne den Titel «LuxeStyle · …» oder Dateien eines anderen Google-Kontos: nichts tun. d) Für jede NEU-Zeile der Reihe nach:
 1. Die Datei mit mcp__Google_Drive__download_file_content (fileId = drive_id) holen und als Namensvorschlag plus Endung in einem
 neuen leeren Ordner im Scratchpad speichern. Schlägt das fehl, nichts eintragen; der nächste Lauf versucht es wieder.
 2. python3 tools/medien_eingang.py --pruefen <Datei> --drive-id <drive_id>. Exit 3 (schon da): python3 tools/medien_eingang.py
@@ -225,11 +230,13 @@ python3 tools/musik_aufnehmen.py <Datei> --name <Namensvorschlag> --quelle suno 
 «ruht» heisst: das Lied liegt bereit und rotiert noch nicht; in einen Pool (Warengruppe) kommt es erst nach einer Hörprobe der
 Musik-Runde, mit demselben Aufruf und --stimmung <pool>.
 5. Ergebnis eintragen. Exit 0: --erledigt <drive_id> --status aufgenommen --notiz "automation/music/<Namensvorschlag><Endung>".
-Exit 2 (verweigert): --erledigt <drive_id> --status verweigert --notiz "<Grund aus der Meldung VERWEIGERT>". Antwortet --erledigt
-mit AUFRUFFEHLER, lag der Fehler im Aufruf von Punkt 4, nicht im Lied: den Aufruf nach der Vorlage berichtigen und einmal
-wiederholen; klappt es dann nicht, nichts eintragen (der nächste Lauf versucht es wieder) und im Journal vermerken. Ein Lied mit
-unsicherem Tempo nimmt später die Musik-Runde von Hand auf (mit --bpm). Exit 1 (Werkzeugfehler): --erledigt <drive_id> --status
-fehler --notiz "<Fehlertext>"; die Datei bleibt dann liegen, bis jemand ihre Zeile in dropship/_medien_eingang.tsv löscht.
+Exit 2 (verweigert): --erledigt <drive_id> --status verweigert --notiz "<Grund aus der Meldung VERWEIGERT>". Beginnt der Grund
+mit «Tempo unsicher», stattdessen --erledigt <drive_id> --status von-hand --notiz "<Grund aus der Meldung VERWEIGERT>"; das Lied
+ist dann gut, nur das Tempo muss ein Mensch oder die Musik-Runde festlegen (derselbe Aufruf aus Punkt 4 mit --bpm). Antwortet
+--erledigt mit AUFRUFFEHLER, lag der Fehler im Aufruf von Punkt 4, nicht im Lied: den Aufruf nach der Vorlage berichtigen und
+einmal wiederholen; klappt es dann nicht, nichts eintragen (der nächste Lauf versucht es wieder) und im Journal vermerken. Exit 1
+(Werkzeugfehler): --erledigt <drive_id> --status fehler --notiz "<Fehlertext>"; die Datei bleibt dann liegen, bis jemand ihre
+Zeile in dropship/_medien_eingang.tsv löscht.
 e) Zum Schluss --drive-neu noch einmal laufen lassen: keine der bearbeiteten drive_id darf mehr als NEU erscheinen, ausser einer
 mit AUFRUFFEHLER (die bleibt bewusst neu).
 

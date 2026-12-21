@@ -4634,19 +4634,22 @@
   "youtube-20261228T0620": {
    "basis_utc": "2026-12-28T06:20:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen: Preis veraltet (alarmschalter-mit-cartoon-design-599040): Text 24.90 ≠ live 27.90–27.90",
-   "handle": "alarmschalter-mit-cartoon-design-599040",
+   "grund": "",
+   "handle": "diy-diamantmalerei-coaster-mit-halterung-357505",
    "handles": [
-    "alarmschalter-mit-cartoon-design",
-    "alarmschalter-mit-cartoon-design-599040",
-    "pid:16816770646407"
+    "diy-diamantmalerei-coaster-mit-halterung",
+    "diy-diamantmalerei-coaster-mit-halterung-357505",
+    "pid:15452706603393",
+    "pid:2007342704126357505"
    ],
-   "letzter_versuch": "2026-12-21T06:34:24Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-21T06:34:24Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-21T22:21:29Z",
+   "mc_ids": [
+    479428745
+   ],
+   "reserviert_um": "2026-12-21T22:21:29Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T06:20:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261228T1505": {
    "basis_utc": "2026-12-28T15:05:00Z",
@@ -4668,6 +4671,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T22:06:21Z",
+ "stand": "2026-12-21T22:21:57Z",
  "version": 1
 }

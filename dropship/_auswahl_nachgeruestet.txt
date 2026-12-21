@@ -5673,3 +5673,5 @@
 16820921041287	Farbe:3:3+ki	2026-12-21	umhangetasche-aus-cordura-20-35-l-ad00fb
 16820909638023	Grösse:2+Ausführung:3:3+ki	2026-12-21	runddisplay-mit-drehschalter-fur-hausgerate-604300
 16821881176455	Motiv:2:2+ki	2026-12-21	lavendel-pfauenblutenring-mit-brosche-627900
+16821880914311	Grösse:3+Menge:4:6+ki	2026-12-21	frischbehalter-fur-kuhlschrank-transparent-pet-571584
+16821879865735	Farbe:2:2	2026-12-21	brosche-mit-butterfly-design-aus-legierung-222080
