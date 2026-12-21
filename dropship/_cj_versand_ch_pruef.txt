@@ -24330,3 +24330,15 @@ grosser-computer-rucksack-fur-alltag-reisen-606300	2408220814531606500	16	13.19	
 jacquard-schulrucksack-mit-ruckenpolsterung-605700	2408200519591606100	16	10.09	ok	landeseite
 trendiger-rucksack-mit-laptopfach-625700	2408220803191626100	16	12.80	ok	landeseite
 kokosnuss-matcha-tee-set-mit-eierschlager-621800	2412240301031622400	16	16.42	ok	landeseite
+duale-usb-katzen-speichersticks-fur-handy-pc-648704	1394499564215603200	16	4.50	ok	landeseite
+multifunktionaler-rucksack-fur-alltag-reise-611200	2408200911011611400	16	12.28	ok	landeseite
+quadratisches-geschirr-set-mit-goldrand-613600	2412240209301613800	11	47.96	ok	landeseite
+mini-drohne-mit-hd-kamera-faltbar-075072	1394180530525835264	7	10.34	ok	landeseite
+silikon-kuchenhelfer-set-mit-holzgriff-12-teil-621900	2412240154481622300	16	14.60	ok	landeseite
+usb-luftbefeuchter-mit-aromatherapie-560576	1393816675857600512	16	11.89	ok	landeseite
+kindergeschirr-set-aus-silikon-11-teilig-622900	2412230913301623300	16	17.34	ok	landeseite
+usb-sturmfeuerzeug-aus-metall-519680	1393751861034618880	0	-	KEINE CH-Option → DRAFT	landeseite
+antihaft-silikon-backutensilien-set-628600	2412230716041628900	16	15.25	ok	landeseite
+tragerloses-bodycon-partykleid-fur-damen-615200	2607210611241616000	16	16.68	ok	landeseite
+big-edge-doppel-jet-luftbefeuchter-mit-digital-433088	1393141795721973760	7	15.68	ok	landeseite
+edelstahl-schneidebrett-mit-ebenholzgriff-615700	2412210556381616000	16	13.32	ok	landeseite
