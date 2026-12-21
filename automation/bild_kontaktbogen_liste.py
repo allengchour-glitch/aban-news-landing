@@ -16,7 +16,7 @@ Nutzung:  python3 automation/bild_kontaktbogen_liste.py <liste.json> [name]
 Ergebnis: /tmp/kontaktbogen_<name>.png  +  gleichnamiges .json mit der Nummerierung.
 Danach mit dem Read-Werkzeug ANSEHEN — das ist der ganze Sinn.
 """
-import json, os, subprocess, sys
+import hashlib, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
 PROXY = os.environ.get('HTTPS_PROXY', '')
@@ -28,8 +28,9 @@ gut = []
 for i, n in enumerate(daten):
     if not n.get('url'):
         continue
-    f = f'/tmp/kbogen/{name}_{i}.jpg'
-    if not os.path.exists(f):
+    # Cache-Schlüssel = URL, nicht Name+Position (21.12.2026: ein zweiter Lauf «waffen» zeigte die Bilder des Vortags)
+    f = '/tmp/kbogen/' + hashlib.sha1(n['url'].encode()).hexdigest()[:16] + '.jpg'
+    if not os.path.exists(f) or os.path.getsize(f) < 1000:
         subprocess.run(['curl', '-sS', '--max-time', '25', '-x', PROXY, '-o', f,
                         n['url'] + '&width=400'], capture_output=True)
     try:
