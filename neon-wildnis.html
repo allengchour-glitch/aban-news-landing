@@ -195,6 +195,7 @@ canvas{display:block;touch-action:none}
 }
 </style>
 <link rel="stylesheet" href="/css/wildnis.css?v=510431116396">
+<script src="/js/arcade.js?v=2112"></script>
 </head>
 <body>
 <div id="hud" class="hide">
@@ -297,7 +298,8 @@ canvas{display:block;touch-action:none}
   };})();
 </script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/arcade-net.js?v=1"></script>
+<script src="/js/mp.js?v=2112"></script>
 <script>
 "use strict";
 (function(){
@@ -3408,6 +3410,7 @@ var hp=100,maxHp=100,dead=false;
 var xp=0,level=1; // ⭐ RPG-Progression (Fusion Survival+RPG)
 var kills=0; // 🗡️ Gesamt-Abschüsse (für Rekord/Sucht-Faktor)
 var day=1,dayT=0,DAYLEN=240,NIGHTLEN=90,isNight=false,nights=0,duskWarned=false,ambNight=0,dayAmt=1;
+AbanArcade.soundtrack(function(){return running&&!muted&&!paused&&!stationOpen&&!dead;});
 var running=false,paused=false,muted=false;
 var buildMode=false,ghost=null,ghostType=null,ghostValid=false;
 var felled=[]; // Regrow-Timer
@@ -4524,35 +4527,6 @@ function updAmbience(dt){
     if(near){sfx(320+Math.random()*260,0.03+Math.random()*0.03,"sawtooth",0.01);_crackT=0.18+Math.random()*0.4;}
     else _crackT=0.5;}
 }
-/* 🎵 Prozedurale Hintergrundmusik: Tag-Pad / Nacht-Moll / Wellen-Puls — kein Asset, koop-sicher (Math.random, nie rnd) */
-var _musT=0,_musPluckT=3,_musPulseT=0,_musGains=[],_musIdx=0;
-var _MUS_DAY=[[261.6,392.0],[220.0,329.6],[174.6,261.6],[196.0,293.7]],_MUS_NIGHT=[[220.0,329.6],[174.6,261.6],[146.8,220.0],[164.8,246.9]];
-function updMusic(dt){try{
-  if(muted){for(var mi=_musGains.length-1;mi>=0;mi--){try{_musGains[mi].gain.linearRampToValueAtTime(0.0001,_AC.currentTime+0.1);}catch(e){}_musGains.splice(mi,1);}return;}
-  if(!running||paused||!_AC)return;
-  _musT-=dt;
-  if(_musT<=0){_musT=8;
-    var prog=isNight?_MUS_NIGHT:_MUS_DAY,chd=prog[_musIdx%prog.length];_musIdx++;
-    for(var c=0;c<chd.length;c++){
-      var o=_AC.createOscillator(),ga=_AC.createGain();o.type="sine";o.frequency.value=chd[c];
-      ga.gain.setValueAtTime(0.0001,_AC.currentTime);
-      ga.gain.linearRampToValueAtTime(0.018,_AC.currentTime+1.6);
-      ga.gain.linearRampToValueAtTime(0.0001,_AC.currentTime+6.5);
-      o.connect(ga);ga.connect(_MB||_AC.destination);o.start();o.stop(_AC.currentTime+6.8);
-      _musGains.push(ga);(function(g2){setTimeout(function(){var gi=_musGains.indexOf(g2);if(gi>=0)_musGains.splice(gi,1);},7000);})(ga);}}
-  _musPluckT-=dt;
-  if(_musPluckT<=0){_musPluckT=2+Math.random()*3;
-    var pf=[523.3,587.3,659.3,784.0,880.0][(Math.random()*5)|0]*(isNight?0.5:1);
-    var o2=_AC.createOscillator(),g3=_AC.createGain();o2.type="triangle";o2.frequency.value=pf;
-    g3.gain.setValueAtTime(0.0001,_AC.currentTime);g3.gain.linearRampToValueAtTime(0.014,_AC.currentTime+0.03);g3.gain.linearRampToValueAtTime(0.0001,_AC.currentTime+0.4);
-    o2.connect(g3);g3.connect(_MB||_AC.destination);o2.start();o2.stop(_AC.currentTime+0.45);}
-  var _boss=false;for(var bi=0;bi<monsters.length;bi++)if(monsters[bi].boss){_boss=true;break;}
-  if(waveActive||_boss){_musPulseT-=dt;
-    if(_musPulseT<=0){_musPulseT=Math.max(0.25,0.5-waveNum*0.02);
-      var o3=_AC.createOscillator(),g4=_AC.createGain();o3.type="square";o3.frequency.value=55+(waveNum%3)*5;
-      g4.gain.setValueAtTime(0.0001,_AC.currentTime);g4.gain.linearRampToValueAtTime(0.022,_AC.currentTime+0.01);g4.gain.linearRampToValueAtTime(0.0001,_AC.currentTime+0.15);
-      o3.connect(g4);g4.connect(_MB||_AC.destination);o3.start();o3.stop(_AC.currentTime+0.2);}}
-}catch(e){}}
 function sfxSeq(seq){seq.forEach(function(sq,i){setTimeout(function(){sfx(sq[0],sq[1]||0.12,sq[2]||"triangle",sq[3]||0.05);},i*95);});}
 function toggleMute(){muted=!muted;lsSet("nw_mute",muted?"1":"0");
   var mb=document.getElementById("muteBtn2");if(mb)mb.textContent=muted?"🔇":"🔊";
@@ -4878,7 +4852,7 @@ function frame(now){
   else{_stepT=0;}
   player.position.y=groundH(player.position.x,player.position.z);
 
-  updDayNight(dt);updAmbience(dt);updMusic(dt);updMonsters(dt);updResources(dt);updParticles(dt);updStructures(dt);updSkill(dt);updShock(dt);updMotes(dt);updDowned(dt);updEmotes(dt);updThrow(dt);updDodge(dt);updBolt2(dt);updLoot(dt);updBossBar();updWaveHud();updProps(dt);netTick(dt);_mmT+=dt;if(_mmT>0.15){_mmT=0;updMinimap();}updSmoke(dt);updDucks(dt);updPotions(dt);updNPCs(dt);updHub(dt);if(PERK.regen>0&&hp<maxHp&&!dead){hp=Math.min(maxHp,hp+PERK.regen*dt);hpUpd();}
+  updDayNight(dt);updAmbience(dt);updMonsters(dt);updResources(dt);updParticles(dt);updStructures(dt);updSkill(dt);updShock(dt);updMotes(dt);updDowned(dt);updEmotes(dt);updThrow(dt);updDodge(dt);updBolt2(dt);updLoot(dt);updBossBar();updWaveHud();updProps(dt);netTick(dt);_mmT+=dt;if(_mmT>0.15){_mmT=0;updMinimap();}updSmoke(dt);updDucks(dt);updPotions(dt);updNPCs(dt);updHub(dt);if(PERK.regen>0&&hp<maxHp&&!dead){hp=Math.min(maxHp,hp+PERK.regen*dt);hpUpd();}
   updAnimals(dt);updAnimalSpawns(dt);updAmbient(dt);updSway(dt);updGrassTufts(dt);updWater(dt);updCritters(dt);updLively(dt);
   _fnT+=dt;if(_fnT>0.12){_fnT=0;findNear();}updPrompt(); /* G9: findNear ~8×/s statt jeden Frame (Tap/Fire rufen weiterhin direkt) */
   if(buildMode)updGhost();

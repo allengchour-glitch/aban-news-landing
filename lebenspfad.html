@@ -179,6 +179,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 <link rel="stylesheet" href="/css/lebenspfad.css?v=06f69089d9f9">
+<script src="/js/arcade.js?v=2112"></script>
 </head>
 <body>
 <div id="lpvig"></div>
@@ -4034,7 +4035,7 @@ document.getElementById("netReadyBtn").onclick=function(){
   if(!rb||!rf||!ri||!ro)return;
   var close=function(){rf.hidden=true;rb.setAttribute("aria-expanded","false");};
   rb.onclick=function(){if(!rf.hidden){close();return;}var mine=NET.host?0:NET.my;ri.value=String(NET.names[mine]||netMyName()).slice(0,12);rf.hidden=false;rb.setAttribute("aria-expanded","true");ri.focus();ri.select();};
-  var save=function(){if(netRename(ri.value))beep(720,.05,"triangle",.04);close();rb.focus();};
+  var save=function(){if(netRename(ri.value)){AbanArcade.setName(netCleanName(ri.value));beep(720,.05,"triangle",.04);}close();rb.focus();};
   ro.onclick=save;ri.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save();}else if(e.key==="Escape"){e.preventDefault();close();rb.focus();}});})();
 function netCopy(text,done){
   var peer=NET.peer;

@@ -71,6 +71,13 @@ let records = read("aether-records", { best: [0, 0, 0], medals: [0, 0, 0] });
 if (!Array.isArray(records.best) || !Array.isArray(records.medals))
   records = { best: [0, 0, 0], medals: [0, 0, 0] };
 let pilotProfile = profile(read("aether-pilot", {}));
+const arcadeName = window.AbanArcade?.profile().name;
+if (arcadeName) pilotProfile.name = nickname(arcadeName);
+window.addEventListener("arcade-name", event => {
+  $("pilotName").value = event.detail;
+  saveProfile();
+});
+$("pilotName").addEventListener("change", () => window.AbanArcade?.setName($("pilotName").value));
 let pilotSetups = [loadout(pilotProfile), loadout(null)],
   pilotNames = [pilotProfile.name, "Mitspieler"];
 let cancelScan = null,

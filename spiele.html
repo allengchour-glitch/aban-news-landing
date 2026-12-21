@@ -418,7 +418,7 @@ footer a{color:var(--purple);text-decoration:none}
     </a>
   </div>
 
-  <details class="more-games"><summary>Weitere Spielwelten &amp; einzelne Disziplinen</summary>
+  <details open class="more-games"><summary>Weitere Spielwelten &amp; einzelne Disziplinen</summary>
   <h2 class="sect">Ausserdem in der Arcade</h2>
   <div class="grid-games">
     <a class="card" href="/neon-flug.html" style="--c:#81e9df">
@@ -430,7 +430,7 @@ footer a{color:var(--purple);text-decoration:none}
       <span class="play">Zum Hangar</span>
     </a>
 
-    <a class="card" href="/neon-zusammen.html" style="--c:#e3bf86">
+    <a class="card" href="/neon-zusammen.html?station=1" style="--c:#e3bf86">
       <img src="/assets/tempel-zwei/cover-v1.webp" alt="Feuerwächter Ember und Wasserwächter Aqua öffnen gemeinsam eine Brücke" width="1672" height="941" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
       <span class="tag">2 Spieler · Online-Koop · 4 Siegel</span>
       <h2>Tempel der Zwei</h2>
@@ -491,10 +491,13 @@ footer a{color:var(--purple);text-decoration:none}
   <div class="direkt" style="max-width:900px;margin:6px auto 22px;padding:14px 18px;
        background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;
        font-size:.93rem;line-height:1.9;text-align:center">
-    <strong>Einzelne Welten direkt öffnen:</strong><br>
-    <a href="/neon-realm.html">🌲 Zur Wildnis (früher Neon Realm)</a> ·
+    <strong>Direkt zum Spiel</strong><br>
+    <a href="/neon-realm.html?station=1">🌌 Neon Realm</a> ·
+    <a href="/neon-survivor.html?station=1">⚔️ Neon Survivor</a> ·
+    <a href="/neon-jump.html?station=1">💎 Neon Jump</a> ·
+    <a href="/neon-racer.html?station=1">🏁 Prisma Rallye</a> ·
     <a href="/neon-dungeon.html?station=1">🏰 Katakomben — drei Kolossprüfungen</a> ·
-    <a href="/neon-zusammen.html">🤝 Tempel der Zwei — Koop-Rätsel</a> ·
+    <a href="/neon-zusammen.html?station=1">🤝 Tempel der Zwei — Koop-Rätsel</a> ·
     <a href="/neon-park.html">🎢 Lichterpremiere — vier Regie-Fahrten</a>
   </div>
 
@@ -511,7 +514,7 @@ footer a{color:var(--purple);text-decoration:none}
 
 <footer>© 2026 aban news · <a href="/online-tools.html">Alle Tools</a> · <a href="/ki-themen.html">KI-Ratgeber</a> · <a href="/suchmaschine.html">Suche</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
 
-<script src="/js/arcade.js"></script>
+<script src="/js/arcade.js?v=2112"></script>
 <script>
 (function(){
   try{var stadtStand=JSON.parse(localStorage.getItem("th_save1")||"null");

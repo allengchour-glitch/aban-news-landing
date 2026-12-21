@@ -63,7 +63,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
 .key{min-width:0;padding:0;touch-action:manipulation}
 @media(max-width:360px){.tile{width:52px;height:52px}.krow{gap:3px}.key{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile.dance{animation:none}.tile.pop{transform:none}}
+#board .tile{border-radius:9px;box-shadow:0 2px 0 #4228000c}
+#board .tile:not(.ok):not(.mid):not(.no){background:#fff}
+@media(max-height:900px){
+  header{padding-block:6px}header .sub{display:none}
+  main{padding-top:3px}.lead{margin-bottom:3px}
+  #board .tile{width:clamp(32px,6.1dvh,54px);height:clamp(32px,6.1dvh,54px);font-size:clamp(18px,3.5dvh,26px)}
+  .key{height:clamp(38px,5.7dvh,50px)}
+  .stats{margin:2px 0}
+}
 </style>
+<script src="/js/arcade.js?v=2112"></script>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wort des Tages · tägliches Worträtsel</span></header>

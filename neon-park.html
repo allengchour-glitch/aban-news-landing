@@ -70,6 +70,7 @@
   #pauseResume{min-height:48px;padding:12px 24px;border:0;border-radius:14px;background:#7de3ff;color:#102638;font:900 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/neon-park.css?v=60b6a961230e">
+<script src="/js/arcade.js?v=2112"></script>
 </head>
 <body>
 
@@ -125,7 +126,8 @@
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js"></script>
+<script src="/js/arcade-net.js?v=1"></script>
+<script src="/js/mp.js?v=2112"></script>
 <script src="/js/neon-park/premiere.js?v=a1d8fa7c6595"></script>
 <script>
 (function(){
@@ -475,6 +477,7 @@ function frei(x,z){
 }
 
 /* ---------- Eingabe ---------- */
+AbanArcade.soundtrack(function(){return laeuft&&!gewonnen&&!paused;});
 var keys={},mx=0,mz=0,lookDX=0,lookDY=0,laeuft=false,gewonnen=false,t0=0;
 var paused=false,resetTouch=function(){},pauseAt=0,pauseOnline=false;
 function resetControls(){keys={};mx=0;mz=0;resetTouch();}
@@ -865,7 +868,7 @@ function frame(now){
     if(NET)try{NET.sendFast({t:"pos",x:+ich.x.toFixed(2),z:+ich.z.toFixed(2),y:+ich.yaw.toFixed(2)});}catch(e){}}}
 
   if(annT>0){annT-=dt;if(annT<=0)document.getElementById("ann").style.opacity=0;}
-  renderer.render(scene,camera);
+  if(laeuft)renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
 hud();

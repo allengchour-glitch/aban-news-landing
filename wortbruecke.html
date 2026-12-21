@@ -66,7 +66,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3p
   .slots{font-size:inherit;letter-spacing:1px}
 }
 @media(prefers-reduced-motion:reduce){.shake,.solved .big{animation:none}}
+main .bridge{border-radius:22px;background:linear-gradient(130deg,#fff1d8,#fff9eb);padding:20px 8px;border:1px solid #f2dfbc}
+.bridge .word{box-shadow:0 3px 0 #c0782817}
+@media(max-width:480px){
+  .bridge{gap:5px}.bridge .word{padding:12px 7px;font-size:clamp(.79rem,3.8vw,1rem);overflow-wrap:anywhere}
+  .bridge .mid{min-width:65px}.bridge .slots{letter-spacing:2px}.bridge .plus{font-size:1rem}
+}
 </style>
+<script src="/js/arcade.js?v=2112"></script>
 </head>
 <body>
 <header><b>aban news</b><span class="sub">Wortbrücke · tägliches Kompositum-Rätsel</span></header>
