@@ -1255,3 +1255,6 @@
 15493856559489	keine-linie	baustein-spielzeugpistole-mit-schussfunktion-630800
 15493858361729	keine-linie	uv-led-gel-nagel-starter-kit-600500
 15493872746881	keine-linie	kinder-buchweizenkissen-aus-baumwolle-605000
+15493923111297	keine-linie	rc-panzer-gelandefahrzeug-mit-schussfunktion-808e43
+15493928157569	keine-linie	usb-sturmfeuerzeug-aus-metall-519680
+15494223102337	keine-linie	ferngesteuertes-spielzeug-fur-haustiere-616400

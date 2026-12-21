@@ -1,3 +1,18 @@
+# Netzstecker unklar — Stand 2026-12-21
+
+CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
+
+- `16820282098055` Ionen-Haartrockner 1600 W – Schnell trocknen — CJ EU/JP/UK/US · unsere SKU `CJ-2612200417231602300` · EU-SKU `CJYD384650613MN`
+- `16822083322247` Elektrischer Fritteuse 3,5 L — CJ EU/UK · unsere SKU `CJ-1372466725462872064` · EU-SKU `CJCF104692601AZ`
+
+## Auf DRAFT (keine EU-Version bei CJ)
+
+- `16819959300487` Toaster aus Edelstahl mit Auftaufunktion — nur US
+- `16820524745095` Kompakter Bodenstaubsauger mit 600 W — nur US
+- `16822068412807` Mini-Reiskocher 1,2 l – 200 W — nur US
+- `16822087352711` Heizdecke mit Temperaturregler, waschbar — nur US
+
+---
 # Netzstecker unklar — Stand 2026-12-20
 
 CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
@@ -133,6 +148,7 @@ Ledger `dropship/_cj_stecker_eu_varianten.txt`):
 Preise: heutiger Preis für alle Varianten bis 15 % über der günstigsten EU-Variante, teurere proportional
 (auf .90), nie darunter. Lager wie zuvor (CJ-Ware, keine Bestandsführung). Bilder je Farbe kommen nach dem
 Grow-Plan (~21.10., Dateispeicher). Jede Variante wurde nach dem Schreiben am Objekt zurückgelesen.
+
 
 
 

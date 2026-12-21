@@ -1,13 +1,12 @@
-## Wache-Lauf 2026-12-20 20:24 UTC
+## Wache-Lauf 2026-12-21 22:13 UTC
 
-Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1807 · verdient: 1632 · klar falsch: 0 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 175
+Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1881 · verdient: 1707 · klar falsch: 0 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 174
 
 ### Klar falsch (erste 100)
 
 
 ### Unverdient, nicht eindeutig fremd (erste 60, nie geschrieben)
 - LED Laser Offroad-Scheinwerfer
-- Bass Drum Pedal mit Filzschlegel
 - Handmassagegerät fürs Handgelenk
 - Bauchwärmer mit Massage
 - Taille-Trimmer-Gürtel für Fettverlust
@@ -66,3 +65,4 @@ Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1807 · verdient: 1632 
 - Fleecejacke für Damen
 - Bedruckte Weste aus Denim
 - Herren Jacke für Frühling und Herbst
+- Wasserdichte Herren-Jacke mit Reissverschluss

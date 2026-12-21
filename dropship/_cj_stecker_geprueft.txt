@@ -1358,3 +1358,15 @@
 16817770168711	draft-kein-eu-stecker:CN/US	2026-12-20	Heissluftfritteuse aus Glas mit 4 l Kapazität
 16817818501511	kein-stecker-merkmal	2026-12-20	Tragbarer Standmixer in Rosa
 15501899727233	mehrere-varianten	2026-12-20	Magnetisches kabelloses Ladegerät für Smartwatch
+16819959300487	draft-kein-eu-stecker:US	2026-12-21	Toaster aus Edelstahl mit Auftaufunktion
+16819963101575	mehrere-varianten	2026-12-21	Kabelloser Standmixer für unterwegs
+16820097352071	kein-stecker-merkmal	2026-12-21	Haarschneider mit Buddha-Head – Edelstahl
+16820153352583	mehrere-varianten	2026-12-21	Kabellose 4-in-1-Magnet-Ladestation
+16820282098055	unklar-eu-vorhanden:EU/JP/UK/US	2026-12-21	Ionen-Haartrockner 1600 W – Schnell trocknen
+16820524745095	draft-kein-eu-stecker:US	2026-12-21	Kompakter Bodenstaubsauger mit 600 W
+16820908884359	kein-stecker-merkmal	2026-12-21	USB Type-C Ladegerät 65 W
+16820909080967	kein-stecker-merkmal	2026-12-21	Bluetooth-Adapter B6 für TV und PC
+16820911210887	nur-eu-version	2026-12-21	EU-Standard Schnellladegerät
+16822068412807	draft-kein-eu-stecker:US	2026-12-21	Mini-Reiskocher 1,2 l – 200 W
+16822083322247	unklar-eu-vorhanden:EU/UK	2026-12-21	Elektrischer Fritteuse 3,5 L
+16822087352711	draft-kein-eu-stecker:US	2026-12-21	Heizdecke mit Temperaturregler, waschbar

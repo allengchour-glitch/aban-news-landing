@@ -129,3 +129,4 @@ gid://shopify/Product/16801166819719	1	HL325 Braun → Braun	Tier-Puppen Sticker
 gid://shopify/Product/16800310624647	2	C01 Natürliche Farbe → Natürliche Farbe | C02 Elfenbeinweiss → Elfenbeinweiss	Concealer – langanhaltende Feuchtigkeitskontrolle
 gid://shopify/Product/16809418293639	8	P1170 Rosa → Rosa | P1171 Nelke → Nelke | P1172 Sonnenblume → Sonnenblume | P1173 Tulpe → Tulpe | P1174 Lilie → Lilie | P1175 Chrysantheme → Chrysantheme | P1176 Lotos → Lotos | P1177 Kaktus → Kaktus	Klemmbausteine Blumenstrauss mit Holzsockel
 gid://shopify/Product/16809491497351	1	A152 Animal Park Kissenbezug → Animal Park Kissenbezug	Kissenbezug in U-Form für Stillkissen
+gid://shopify/Product/16817819812231	5	Hölzerne Aprikose X60 → Hölzerne Aprikose | Verrücktes Schwarz X60 → Verrücktes Schwarz | Eyu Schwarz X60 → Eyu Schwarz | Karbon-Schwarz X60 → Karbon-Schwarz | Blau X60 → Blau	Kartenetui mit RFID-Schutz aus Aluminium
