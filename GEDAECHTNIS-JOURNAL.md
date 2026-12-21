@@ -265,6 +265,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+
+## 2026-12-21 · 📱 Produktseite Handy kompakter (LX-PRODUKT-HANDY-2112, live auf Betreiber-Ja)
+layout/theme.liquid: nur ≤749px + template-product — Galerie max 40svh, Abstände 16 px, bei Einzelware Kaufblock vor Lieferbox. Messgerät `tools/produktseite_erster_bildschirm.mjs` (Selbsttest 21/21): vorher Preis 4/4 / Kaufknopf 0/4, nachher Preis 4/4 (72–100 px höher) / Kaufknopf 1/4 (Plüsch 707 statt 1037). Desktop Layout 4/4 gleich. Warenkorb-Test Plüsch + Uhr ok. Rückweg `SCHARF=1 python3 automation/produkt_handy_2112.py --zurueck`. **Lehre:** Auto-Modus sperrt Live-Theme-Schreiben ohne ausdrückliches Betreiber-Ja; Shop hat 20 Themes = Maximum, keine Kopie möglich → Simulation per CSS-Injektion im Testbrowser. Variantenprodukte: Kaufblock NICHT vorziehen (sonst verschwindet Kaufleiste, kein Knopf sichtbar).
+
 ## 2026-12-21 · ⏸️ Schmuck-Kampagne pausiert, CH-Lager-Ware abgelehnt
 Betreiber «2 pausieren, ch lager sind doofe produkten»: «Schmuck 1712» pausiert (HYPD apply, zurückgemeldet PAUSED). CH-Lager-Baum (21 Bruder/Plüsch) NICHT angewendet. **Nicht wieder vorschlagen:** CH-Lager/Fortura-Spielwaren als Werbeware. Erinnerung 27.12. fragt nur noch nach Schmuck-Reaktivierung.
 
