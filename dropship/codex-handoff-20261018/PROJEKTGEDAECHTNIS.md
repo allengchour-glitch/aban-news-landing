@@ -1,3 +1,9 @@
+# R507 · 21.12.2026 · Manuelle Hilfe für Claude
+
+[Übergabe und lokale Prüfungen](https://github.com/allengchour-glitch/aban-news-landing/blob/4b878391e23a67e9146fcefebbe1c7b6340cd2fd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) auf dem Claude-Zweig verlinkt. Kenntnisnahme offen. Silber-Wächter am 12.12. mit 29 Treffern über der Grenze 25, am 20.12. 64. Beide geprüften Anlagen stammen laut Shopify von autopilot2. Konkreten Importweg anhand der Zeitpunkte prüfen. Kissenbezug als möglichen Farbnamen separat bewerten. Keine Ausnahme oder Statusänderung.
+
+**VORLAUF** · Puzzle 471834686 (7671219003708490003) jetzt PUBLISHED mit falschem Preis in Film und Text. Nur separater Entscheid zur Privatstellung. Trainingsgurt 471855421 (2706890662732582341) 20.05 Uhr Zürich mit Zusatzton und rueckhol. Pinterest 473579067 (4443821396704183379) 14.40 Uhr mit «langanhaltende1». DE-Tippfehler auf der Hemdseite noch offen. Sechs fehlende FR-Felder ergänzt und geprüft. Keine Ads- oder Planeränderung. Letzter Stand Kaufwache, Tagesmessungen und #1059 aus R506.
+
 # R506 · 21.12.2026 · Vormittag
 
 **VORLAUF** · TikTok 471834686, UUID 7671219003708490003, 13.05 Uhr Zürich. CHF 30.90 im Film und Text. Alle fünf Varianten zu diesem Preis im Admin und öffentlich nicht kaufbar. Günstigste Wahl 193 Teile zu CHF 36.90. rueckhol-0907 und Musik ungeklärt. Einzelentscheid zur Rückstellung erfragt. Nach Fälligkeit Status prüfen. Um 12.15 Uhr 473284632 und 473284635 mit unbestätigtem Musiknachweis. Um 20.05 Uhr 471855421, UUID 2706890662732582341, Zusatzmusik und Originalton 0. Zehn Konflikte mit UUID in addendum506. Keine Termine geändert.
