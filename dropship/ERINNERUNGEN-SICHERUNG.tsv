@@ -132,11 +132,11 @@ trig_01L6CMY1x5eT1MAKocXxfcXi	einmal	2026-12-20T16:52:00Z	Weiter verbessern (rot
 trig_01SXmQP2vCStZe9PCajNLA2q	einmal	2026-12-20T22:03:00Z	Weiter verbessern (rotierend)	Runde 20.12. 22:03
 trig_01JNmcQuEiWJYkxPThymCc3W	einmal	2026-12-21T04:03:00Z	Google Ads Kontrolle	Nachfolger von trig_01QZSr7tYxi3sfFfEC66uZZF
 trig_012SdQYPEDP364LTozmnVDDG	einmal	2026-12-21T00:10:00Z	Weiter verbessern (rotierend)	Runde 21.12. 00:10
-trig_01D6CAfpv4LjfFFd3K6QwXyP	routine	CRON_TZ=Europe/Zurich 17 7 * * 1	Selbstlernen Werbestil (wöchentlich)	Betreiber 20.12. «lerne selber»
+trig_01D6CAfpv4LjfFFd3K6QwXyP	cron	CRON_TZ=Europe/Zurich 17 7 * * 1	Selbstlernen Werbestil (wöchentlich)	Betreiber 20.12. «lerne selber»
 trig_01XynSXgUFcYgReLWaFY88ny	einmal	2026-12-21T02:11:00Z	Weiter verbessern (rotierend)	Runde 21.12. 02:11
 trig_01Lv1rrTfriuBE3MGh9RwqxT	einmal	2026-12-21T04:14:00Z	Weiter verbessern (rotierend)	Runde 21.12. 04:14
 trig_01UX9X9iRSRp4nzUvTEgUWQ5	einmal	2026-12-21T12:05:00Z	Google Ads Kontrolle	Nachfolger von trig_01JNmcQuEiWJYkxPThymCc3W
 trig_01AZi1GrqK7ZXf1x88qbAYbu	einmal	2026-12-21T06:18:00Z	Weiter verbessern (rotierend)	Runde 21.12. 06:18
-trig_01VFdAYSeU7wi6Too6WYxMDg	einmal	2026-12-21T08:21Z	Weiter verbessern bis Verkauf	Kette ~2h, Zoho Builder-Query
-trig_01MMCPtxws59zqTS8BuCk89J	einmal	2026-12-27T06:37Z	Google Ads nach Weihnachten: Schmuck wieder an?	nur Schmuck pausiert 21.12.
-trig_01Gaqvb7SKLpaKc3zo83Fj59	einmal	2026-12-21T10:22Z	Weiter verbessern bis Verkauf	Kette ~2h, Eldris/EAS-Nummern
+trig_01VFdAYSeU7wi6Too6WYxMDg	einmal	2026-12-21T08:21:00Z	Weiter verbessern bis Verkauf	Kette ~2h, Zoho Builder-Query
+trig_01MMCPtxws59zqTS8BuCk89J	einmal	2026-12-27T06:37:00Z	Google Ads nach Weihnachten: Schmuck wieder an?	nur Schmuck pausiert 21.12.
+trig_01Gaqvb7SKLpaKc3zo83Fj59	einmal	2026-12-21T10:22:00Z	Weiter verbessern bis Verkauf	Kette ~2h, Eldris/EAS-Nummern

@@ -1,0 +1,9 @@
+@media screen and (max-width:749px){
+body.template-product .product-information__media :not(.dialog-zoomed-gallery)>.product-media-container{max-height:40vh;max-height:40svh}
+body.template-product .product-details>.group-block{padding-block-start:8px}
+body.template-product .product-details>.group-block>.group-block-content{gap:16px}
+body.template-product .product-details>.group-block>.group-block-content:not(:has(variant-picker))>.buy-buttons-block{order:1}
+body.template-product .product-details>.group-block>.group-block-content:not(:has(variant-picker))>div:has(>[data-lx-delivery]),
+body.template-product .product-details>.group-block>.group-block-content:not(:has(variant-picker))>div:has(.lux-anlass-hinweis){order:2}
+body.template-product .product-details>.group-block>.group-block-content:not(:has(variant-picker))>.buy-buttons-block~*{order:3}
+}
