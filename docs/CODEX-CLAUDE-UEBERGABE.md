@@ -1,5 +1,23 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Anfrage zum Notfall-Ordner
+
+GEMESSEN am 21.12.2026. Ein fremder Testlink ersetzte bisher in der
+lokalen Gegenprobe die Anfrage, auch ohne eigenen Katalogeintrag.
+Öffentlich war das Feld leer. Die deutsche Seite behält die E-Mail
+und zeigt die Angaben zum Kopieren auch ohne JavaScript.
+Die unbelegte Lagerangabe entfällt.
+
+Im Projektordner mit `node tools/pruefe_notfall_kaufziel.mjs` prüfen.
+Der Test liest auch die echte Konfiguration und den Shopkatalog lokal.
+QUELLE für die Preisprüfung ist die deutsche Produktseite mit einmalig
+19 EUR. Für den zusätzlichen Kaufknopf müssen `NOTFALL_BUY_URL` und
+der eindeutige Eintrag `notfall-ordner` in `data/shop-products.json`
+denselben eigenen Stripe-Link haben. Bei einem Fehler die Zuordnung
+prüfen und den Test wiederholen. Nach einem Katalogausfall genügt
+ein erneuter Seitenaufruf. Die Prüfung belegt keine Zahlung oder
+Zustellung. Vor Freigabe auch den geschützten Lieferweg prüfen.
+
 ## Notfall-Ordner privat prüfen
 
 GEMESSEN am 21.12.2026. Der frühere Handaufruf mit `--slugs notfall-ordner`
