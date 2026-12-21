@@ -2178,3 +2178,36 @@ gid://shopify/Product/16817462706567	w	Kleinteile	Elektronische Bausteine für K
 gid://shopify/Product/16817503273351	w	Kleinteile	Holzpuzzle mit Tiermotiven
 gid://shopify/Product/16817510220167	w	Kleinteile	Sportwagen-Bausatz aus Klemmbausteinen
 gid://shopify/Product/16818566693255	w	Kleinteile	Kugelbahn-Bausteineset mit Tieren (207 Teile)
+gid://shopify/Product/16818636194183	w	Kleinteile	Bausteine-Set zum Zusammenbauen
+gid://shopify/Product/16818637439367	w	Kleinteile	Kriegsschiff-Klemmbausteine aus ABS
+gid://shopify/Product/16818641535367	w	Kleinteile	Holzpuzzle Tangram
+gid://shopify/Product/16818643403143	w	Kleinteile	Klemmbaustein-Rennwagen · 336 Teile
+gid://shopify/Product/16818644222343	w	Kleinteile	Klemmbausteine-Set Rennwagen Zeitmaschine
+gid://shopify/Product/16818645238151	w	Kleinteile	Klemmbausteine Sportwagen RS6 · 325 Teile
+gid://shopify/Product/16818671911303	w	Kleinteile	Klemmbaustein-Rennwagen M3 GTR · 146 Teile
+gid://shopify/Product/16818853478791	w	Kleinteile	Tiere-Formiges Holzpuzzle für Kinder
+gid://shopify/Product/16820162986375	w	Kleinteile	3D-Puzzle Lokomotive aus Metall
+gid://shopify/Product/16820165214599	w	Kleinteile	Klemmbausteine Pickup-Truck
+gid://shopify/Product/16820170719623	w	Kleinteile	Klemmbausteine-Set aus Kunststoff
+gid://shopify/Product/16820170883463	w	Kleinteile	Bausteine-Bausatz aus Kunststoff · 317 Teile
+gid://shopify/Product/16820171211143	w	Kleinteile	Kleine Partikelbausteine – 400–800 Stück
+gid://shopify/Product/16820171342215	w	Kleinteile	Klemmbausteine Rennwagen
+gid://shopify/Product/16820174946695	w	Kleinteile	Bausteine-Set aus Kunststoff
+gid://shopify/Product/16820175044999	w	Kleinteile	Bausteine-Set für Kinder mit über 800 Teilen
+gid://shopify/Product/16820175143303	w	Kleinteile	Regenbogen-Bausteine aus Holz
+gid://shopify/Product/16820548370823	w	Kleinteile	Baustein-Spielfigur aus Kunststoff · 4,5 cm
+gid://shopify/Product/16820550697351	w	Kleinteile	Geländewagen-Bausatz aus Klemmbausteinen
+gid://shopify/Product/16820554793351	w	Kleinteile	3D-Holzpuzzle zum Zusammenbauen
+gid://shopify/Product/16820556169607	w	Kleinteile	Klemmbaustein-Modell zum Zusammenbauen
+gid://shopify/Product/16820561772935	w	Kleinteile	Bausteine-Set Weihnachtshaus
+gid://shopify/Product/16820563181959	w	Kleinteile	Klemmbausteine Blumen-Serie
+gid://shopify/Product/16813600637319	a	kids
+gid://shopify/Product/16815830696327	a	kids
+gid://shopify/Product/16816122691975	a	kids
+gid://shopify/Product/16817412669831	a	kids
+gid://shopify/Product/16817723998599	a	kids
+gid://shopify/Product/16817765745031	a	kids
+gid://shopify/Product/16819304890759	a	toddler
+gid://shopify/Product/16819511099783	a	toddler
+gid://shopify/Product/16819511198087	a	toddler
+gid://shopify/Product/16820529496455	a	toddler
