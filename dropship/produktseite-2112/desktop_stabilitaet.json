@@ -1,25 +1,25 @@
 {
- "zeit": "2026-12-21T08:01:24.468Z",
+ "zeit": "2026-12-21T08:06:57.954Z",
  "zeile": "PDP-ERSTER-BILDSCHIRM: Preis 0/0 · Kaufknopf 0/0 im ersten Bildschirm (390×844 beim Laden, Kaufleiste als Deckel) · mit Cookie-Banner Preis 0/0 Knopf 0/0 · ohne Deckel Preis 0/0 Knopf 0/0",
  "desktopGleich": [
   {
    "url": "https://luxestyle.ch/products/fitness-tracker-activeband-herzfrequenz-schrit-635800",
-   "hashGleich": false,
+   "hashGleich": true,
    "layoutGleich": true
   },
   {
    "url": "https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor",
-   "hashGleich": false,
+   "hashGleich": true,
    "layoutGleich": true
   },
   {
    "url": "https://luxestyle.ch/products/herren-uhr-mit-automatikwerk-614000",
-   "hashGleich": false,
+   "hashGleich": true,
    "layoutGleich": true
   },
   {
    "url": "https://luxestyle.ch/products/plusch-berner-sennenhund-70-cm-fga41665",
-   "hashGleich": false,
+   "hashGleich": true,
    "layoutGleich": true
   }
  ],
@@ -208,7 +208,7 @@
    "liquidFehler": false,
    "titel": "Fitness-Tracker «ActiveBand» · Herzfrequenz & Schritte",
    "scrollHoehe": 4272,
-   "hash": "c2af98496ddd5f93c72cc0c61dfdb0faf881a9d5306f31229d695c53902f51d5",
+   "hash": "c206f5b1ef881b809181eb0a37e55774b21423a432ff30882585121188237ab0",
    "fingerabdruck": "{\"h1\":[263,333,971,429],\"preis\":[345,371,971,429],\"knopf\":[1170,1222,1108,292],\"band\":[0,72,0,1440],\"kopf\":[72,160,0,1440],\"galerie\":[160,1932,40,883]}",
    "urteilPreis": {
     "ja": true,
@@ -424,7 +424,7 @@
    "liquidFehler": false,
    "titel": "Herren Cargo-Hose «Trail» · Multi-Pocket Outdoor",
    "scrollHoehe": 3794,
-   "hash": "e9182d400f8895645142f7976e632b99094fed138e1259135e27d8fb73f60cb7",
+   "hash": "e72c0ff58b96d6aaa40252a10212ac02b11603d371a5242fb72ff99740934468",
    "fingerabdruck": "{\"h1\":[241,311,971,429],\"preis\":[323,349,971,429],\"knopf\":[1055,1107,1108,292],\"band\":[0,72,0,1440],\"kopf\":[72,160,0,1440],\"galerie\":[160,1488,40,883]}",
    "urteilPreis": {
     "ja": true,
@@ -486,7 +486,7 @@
     "hoehe": 72,
     "links": 0,
     "breite": 1440,
-    "text": "🎄 Frohe Festtage! Plüsch & Spielzeug ab Schweizer"
+    "text": "🇨🇭 Schweizer Shop · TWINT · Klarna (Rechnung) · "
    },
    "kopf": {
     "top": 72,
@@ -632,7 +632,7 @@
    "liquidFehler": false,
    "titel": "Herren-Uhr mit Automatikwerk",
    "scrollHoehe": 4320,
-   "hash": "b93e126ab1f08aececce973ec5212b12ffe6ecfb98f5b85b46e252269c80b135",
+   "hash": "dc45904c65691d63874fe6dff3080431894deafd78c9d8c14567bfa731efb16e",
    "fingerabdruck": "{\"h1\":[241,311,971,429],\"preis\":[323,349,971,429],\"knopf\":[964,1016,1108,292],\"band\":[0,72,0,1440],\"kopf\":[72,160,0,1440],\"galerie\":[160,1488,40,883]}",
    "urteilPreis": {
     "ja": true,
@@ -694,7 +694,7 @@
     "hoehe": 72,
     "links": 0,
     "breite": 1440,
-    "text": "🎄 Frohe Festtage! Plüsch & Spielzeug ab Schweizer"
+    "text": "🇨🇭 Schweizer Shop · TWINT · Klarna (Rechnung) · "
    },
    "kopf": {
     "top": 72,
@@ -824,7 +824,7 @@
    "liquidFehler": false,
    "titel": "Plüsch Berner Sennenhund 70 cm",
    "scrollHoehe": 3297,
-   "hash": "f1fa90b493bbbe88f3f78e0d2935064a14504c65cadd32c64824b5b6f4793c7a",
+   "hash": "ef0b5c6e1330d13af37417bcaac0f771da4ffa828abdfc8adfbe3b61b5461f6d",
    "fingerabdruck": "{\"h1\":[263,333,971,429],\"preis\":[345,371,971,429],\"knopf\":[647,699,1108,292],\"band\":[0,72,0,1440],\"kopf\":[72,160,0,1440],\"galerie\":[160,1009,40,883]}",
    "urteilPreis": {
     "ja": true,
