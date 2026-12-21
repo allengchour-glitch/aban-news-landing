@@ -1,0 +1,232 @@
+{
+ "stand": "2026-12-21 ~07:25 UTC",
+ "auftrag": "Betreiber 21.12. ~07:10 UTC: «ja mach nur schweizer lager bis weihnachten, klicks nur ohne verkauf leider»",
+ "kampagne": "Bessere Produkte 1712 (24637553211), Anzeigengruppe 203238801735",
+ "entwurf_bessere": "ns7dwfschmra7zryzb3gefz3d98mhbsb (validated, 61 Operationen, keine Warnung, verfällt 2026-12-22 07:23 UTC)",
+ "ersetzt": "ns79rkmj28dp3gx3zn38ddrsh18mg9ps (jetzt superseded)",
+ "entwurf_schmuck": "ns78fdr3ch0j3zcweqbaxeyryd8mhd06 Kampagne Schmuck 1712 (24648692050) PAUSED (validated, Warnung R5_TOO_NEW: 4 Tage alt; verfällt 2026-12-22 07:23 UTC)",
+ "kriterien": "ACTIVE, Tag ch-lager/profil-ch-lager, Kanal Google & YouTube, Bestand >=2 (DENY), CHF 25-150 (Ausnahme keine), Spielzeug/Plüsch, keine Sperrklassen; Google shopping_product vorhanden und OHNE Meldung item_limit_reached_ads_css (Over capacity for Shopping ads, CSS) in allen Zeilen",
+ "messung": {
+  "ch_lager_google_25_150": 538,
+  "geprueft_spielwaren_vollstaendig": 99,
+  "davon_mit_css_deckel": 78,
+  "davon_frei": 21,
+  "impressionen_30t_ch_lager": "nur Berner Sennenhund 70 cm (598 Impr., 7 Klicks) - Bestand 1, daher raus"
+ },
+ "nicht_genommen_beispiele": {
+  "Plüsch Berner Sennenhund 70 cm": "Bestand 1",
+  "Plüsch Löwe 66 cm / Australian Shepherd / Tiger 66 cm / Liegender Berner / Känguru Mama": "CSS-Kapazitätsdeckel in Google (würde trotz Gebot nicht ausgespielt)"
+ },
+ "produkte": [
+  {
+   "product_id": 15470019805569,
+   "variant_id": 55970885009793,
+   "item_id": "shopify_zz_15470019805569_55970885009793",
+   "titel": "Plüsch Gary Classic 15 cm",
+   "art": "pluesch",
+   "preis_chf": 25.9,
+   "bestand": 119,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470034125185,
+   "variant_id": 55970907324801,
+   "item_id": "shopify_zz_15470034125185_55970907324801",
+   "titel": "Plüsch Zebra",
+   "art": "pluesch",
+   "preis_chf": 34.9,
+   "bestand": 36,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470075675009,
+   "variant_id": 55970997567873,
+   "item_id": "shopify_zz_15470075675009_55970997567873",
+   "titel": "Plüsch Kuh mit braunen Flecken",
+   "art": "pluesch",
+   "preis_chf": 31.9,
+   "bestand": 45,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470026752385,
+   "variant_id": 55970898542977,
+   "item_id": "shopify_zz_15470026752385_55970898542977",
+   "titel": "Plüsch Tiger braun 23 cm",
+   "art": "pluesch",
+   "preis_chf": 34.9,
+   "bestand": 110,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470021083521,
+   "variant_id": 55970886451585,
+   "item_id": "shopify_zz_15470021083521_55970886451585",
+   "titel": "BRUDER Bauset JCB 4CX Baggerlader mit Spielhelm",
+   "art": "spielfahrzeug",
+   "preis_chf": 48.9,
+   "bestand": 209,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470016758145,
+   "variant_id": 55970881896833,
+   "item_id": "shopify_zz_15470016758145_55970881896833",
+   "titel": "BRUDER bworld Tankstelle",
+   "art": "spielset",
+   "preis_chf": 74.9,
+   "bestand": 100,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470015545729,
+   "variant_id": 55970880586113,
+   "item_id": "shopify_zz_15470015545729_55970880586113",
+   "titel": "Scania Super 560R Liebherr Kran-LKW mit Light & Sound",
+   "art": "spielfahrzeug",
+   "preis_chf": 139.9,
+   "bestand": 64,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470026523009,
+   "variant_id": 55970898313601,
+   "item_id": "shopify_zz_15470026523009_55970898313601",
+   "titel": "Scania Super 560R UPS Logistik-LKW mit Mitnahmestapler",
+   "art": "spielfahrzeug",
+   "preis_chf": 111.5,
+   "bestand": 11,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470022918529,
+   "variant_id": 55970888253825,
+   "item_id": "shopify_zz_15470022918529_55970888253825",
+   "titel": "Claas Axion 950 mit Räumschild",
+   "art": "spielfahrzeug",
+   "preis_chf": 67.9,
+   "bestand": 65,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470017282433,
+   "variant_id": 55970882421121,
+   "item_id": "shopify_zz_15470017282433_55970882421121",
+   "titel": "John Deere 6920 mit Frontlader",
+   "art": "spielfahrzeug",
+   "preis_chf": 48.9,
+   "bestand": 113,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470019969409,
+   "variant_id": 55970885239169,
+   "item_id": "shopify_zz_15470019969409_55970885239169",
+   "titel": "John Deere Gator XUV 855D mit Fahrer",
+   "art": "spielfahrzeug",
+   "preis_chf": 42.9,
+   "bestand": 58,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470011318657,
+   "variant_id": 55970875703681,
+   "item_id": "shopify_zz_15470011318657_55970875703681",
+   "titel": "John Deere Gator XUV 855D",
+   "art": "spielfahrzeug",
+   "preis_chf": 36.9,
+   "bestand": 50,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470019379585,
+   "variant_id": 55970884551041,
+   "item_id": "shopify_zz_15470019379585_55970884551041",
+   "titel": "Liebherr Radlader",
+   "art": "spielfahrzeug",
+   "preis_chf": 60.9,
+   "bestand": 27,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470018462081,
+   "variant_id": 55970883600769,
+   "item_id": "shopify_zz_15470018462081_55970883600769",
+   "titel": "Pöttinger Jumbo 6600 Profiline Ladewagen",
+   "art": "spielfahrzeug",
+   "preis_chf": 57.9,
+   "bestand": 89,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470016135553,
+   "variant_id": 55970881274241,
+   "item_id": "shopify_zz_15470016135553_55970881274241",
+   "titel": "BRUDER LKW Tank-Anhänger",
+   "art": "spielfahrzeug",
+   "preis_chf": 52.9,
+   "bestand": 47,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470028587393,
+   "variant_id": 55970901229953,
+   "item_id": "shopify_zz_15470028587393_55970901229953",
+   "titel": "MAN TGA LKW mit Kippmulde",
+   "art": "spielfahrzeug",
+   "preis_chf": 49.9,
+   "bestand": 16,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470010728833,
+   "variant_id": 55970875113857,
+   "item_id": "shopify_zz_15470010728833_55970875113857",
+   "titel": "Cat Kettendozer",
+   "art": "spielfahrzeug",
+   "preis_chf": 37.9,
+   "bestand": 23,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470033437057,
+   "variant_id": 55970906636673,
+   "item_id": "shopify_zz_15470033437057_55970906636673",
+   "titel": "Quad mit Fahrer",
+   "art": "spielfahrzeug",
+   "preis_chf": 36.9,
+   "bestand": 37,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470016561537,
+   "variant_id": 55970881700225,
+   "item_id": "shopify_zz_15470016561537_55970881700225",
+   "titel": "Tandemachs-Transportanhänger mit Aufsteckbordwand",
+   "art": "spielfahrzeug",
+   "preis_chf": 34.9,
+   "bestand": 26,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470026457473,
+   "variant_id": 55970898248065,
+   "item_id": "shopify_zz_15470026457473_55970898248065",
+   "titel": "Schaeff HR16 Mini-Bagger",
+   "art": "spielfahrzeug",
+   "preis_chf": 32.9,
+   "bestand": 33,
+   "gebot_chf": 0.2
+  },
+  {
+   "product_id": 15470019248513,
+   "variant_id": 55970884419969,
+   "item_id": "shopify_zz_15470019248513_55970884419969",
+   "titel": "JCB MIDI CX Baggerlader",
+   "art": "spielfahrzeug",
+   "preis_chf": 38.9,
+   "bestand": 2,
+   "gebot_chf": 0.2
+  }
+ ]
+}

@@ -139,3 +139,19 @@ Bei Cargo, Damen-Smartwatch und Senioren-Smartwatch lag der Betrag in der eingek
 - Shopify-Gegenprobe zu den bisher bietenden Produkten: Cargo-Hose, Damen-Smartwatch, Epoxid-Set, Fitness-Tracker, Senioren-Smartwatch und Katzengeschirr haben **kein** CH-Lager-Tag (Bestand 0, CJ). Nur der Berner hat `ch-lager`/`profil-ch-lager` (Bestand 1). Die entfernten Ausschluss-Einheiten (Rizinusöl-Wickel, Ladestation) fallen unter «alles andere» und bleiben damit ausgeschlossen. Es wird also kein CH-Lager-Produkt falsch ausgeschlossen.
 - Korrekturen am Bericht oben: Entfernt werden 39 Einheiten, nicht 38 plus eine. Seit dem 17.12. läuft die Kampagne mit `TARGET_SPEND` (Klicks maximieren, Obergrenze 0.50), das Einzelgebot 0.20 wirkt also nicht. Der Entwurf wurde **nicht verworfen.**
 - Nicht committet.
+
+## B3b CH-Lager bis Weihnachten (21.12.2026 ~07:25 UTC, nur Entwurf, NICHT freigegeben)
+**Auftrag (Betreiber ~07:10 UTC):** «ja mach nur schweizer lager bis weihnachten, klicks nur ohne verkauf leider». Budgets bleiben unverändert.
+
+**Entwürfe in HYPD (beide `validated`, verfallen am 22.12. um 07:23 UTC):**
+- `ns7dwfschmra7zryzb3gefz3d98mhbsb` betrifft «Bessere Produkte 1712» (Anzeigengruppe 203238801735). Der Baum ist nach item_id aufgeteilt: **21 CH-Lager-Produkte mit Gebot CHF 0.20, alles andere ausgeschlossen.** Die 40 alten Einheiten (Asien-Ware und alte Ausschlüsse) werden entfernt. Keine Warnung. Er ersetzt `ns79rkmj28dp3gx3zn38ddrsh18mg9ps` (jetzt `superseded`).
+- `ns78fdr3ch0j3zcweqbaxeyryd8mhd06` setzt «Schmuck 1712» (24648692050) auf **PAUSED**. Alle 7 beworbenen Schmuckstücke sind Asien-Ware ohne ch-lager/fortura-Tag, deshalb gibt es dort nichts aus dem Schweizer Lager zu bewerben. HYPD warnt mit `R5_TOO_NEW` (Kampagne 4 Tage alt).
+
+**Auswahl** (`dropship/kaufstrecke-2112/ads_ch_lager_auswahl_2112.json`): 4 Plüschtiere (Gary, Zebra, Kuh, Tiger braun 23 cm) und 17 BRUDER-Spielfahrzeuge bzw. -Spielsets (u. a. Bauset JCB mit Spielhelm, bworld Tankstelle, Scania Liebherr Kran-LKW, Claas Axion, John Deere Gator). Alle sind ACTIVE, ch-lager/profil-ch-lager, im Kanal Google & YouTube und kosten CHF 25.90–139.90. Der Bestand liegt bei 11–209 Stück, beim JCB MIDI bei 2.
+
+**Wichtigster Befund: Kapazitätsdeckel bei Google.** Von 99 vollständig geprüften CH-Lager-Spielwaren tragen 78 in Google Ads (`shopping_product.issues`) die Meldung «Over capacity for Shopping ads (in CSS program)» (`item_limit_reached_ads_css`, Region CH). Darunter sind fast alle grossen Plüschtiere: Löwe 66 cm, Australian Shepherd, Tiger 66 cm, liegender Berner. Diese Artikel kämen mit Gebot nicht in Anzeigen. Deshalb enthält der Baum nur die 21 Artikel ohne diese Meldung. Bisherige Impressionen von CH-Lager-Ware gab es in 30 Tagen nur beim Berner Sennenhund 70 cm (598 Impressionen, 7 Klicks). Er bleibt draussen, weil nur 1 Stück am Lager ist.
+Der Deckel gehört zum Kontingent des Merchant-Kontos (Schaufenster-Budget 78'000 Varianten). Mehr CH-Lager-Ware käme in die Anzeigen, wenn das GMC-Schaufenster sie bevorzugt («Ware ab CH-Lager zuerst»). Das ist eine Code-Änderung per PR nach main und nicht Teil dieses Auftrags.
+
+**Rückweg nach Weihnachten (27.12.):** Den alten Baum aus `ads_bessere_produkte_baum_vorher_2112.json` mit einem neuen Entwurf wiederherstellen (oder `google_ads_draft_revert` auf `ns7dwfschmra7zryzb3gefz3d98mhbsb`) und «Schmuck 1712» mit einem eigenen Entwurf wieder einschalten.
+
+**Betreiber-Schritt:** In diesem Chat «ja» zu beiden Entwürfen, dann `approve_change_draft` und `apply_change_draft`. Ohne dieses Wort ändert sich nichts. Nach dem 22.12. um 07:23 UTC müssten die Entwürfe neu erstellt werden.
