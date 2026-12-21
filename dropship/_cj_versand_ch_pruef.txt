@@ -24483,3 +24483,14 @@ leder-rucksack-758464	1797963252509450240	16	20.43	ok	landeseite
 leichter-reise-rucksack-mit-grossem-fassungsve-050496	1797922383458742272	16	16.68	ok	landeseite
 smarte-fernbedienung-maus-fur-katzen-604200	2409210549391605200	7	6.92	ok	landeseite
 leichter-business-rucksack-fur-laptop-406336	1797857925256458240	16	11.50	ok	landeseite
+handtasche-rindsleder-vintage-738880	1797472250715705344	16	19.29	ok	landeseite
+ferngesteuertes-spielzeug-fur-haustiere-616400	2409210543011616600	0	-	KEINE CH-Option → DRAFT	landeseite
+brusttasche-retro-leder-762752	1796851253998260224	16	12.15	ok	landeseite
+futterball-aus-naturkautschuk-fur-haustiere-612900	2409210257081613100	16	10.90	ok	landeseite
+herren-retro-umhangetasche-aus-crazy-horse-led-827392	1796094119064907776	16	15.51	ok	landeseite
+schmetterlingsknochen-beiss-spielzeug-621800	2409190722091622100	16	4.81	ok	landeseite
+3d-holografischer-ventilator-rucksack-470784	1795753929016356864	7	32.79	ok	landeseite
+robuster-zahnreinigungs-trainingsball-602700	2408131134491602900	16	6.64	ok	landeseite
+sportliche-umhangetasche-aus-rindsleder-995136	1795709265919881216	16	18.26	ok	landeseite
+shiralee-outdoor-rucksack-fur-schule-freizeit-511104	1795690367610785792	16	19.16	ok	landeseite
+dinosaurier-ei-futterspender-kauspielzeug-609400	2407110211521609500	16	9.38	ok	landeseite

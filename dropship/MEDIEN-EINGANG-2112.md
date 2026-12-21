@@ -11,17 +11,20 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
 - **Schlüssel:** Ein «Network secret» lesen wir nie. Der Proxy setzt es in jede Anfrage an den Host ein und ersetzt dabei den
   Platzhalter in der Kopfzeile. Ob es da ist, zeigt nur die Antwort eines **kostenlosen Lese-Endpunkts**: 2xx = da, 401 = fehlt.
 - **Suno-Lieder:** Repo-Skripte lesen kein Drive. Die Sitzung speichert die Drive-Suche als JSON-Datei; das Werkzeug entscheidet,
-  was neu ist, und führt das Ledger. Herunterladen und Aufnehmen macht die Sitzung (Routine unten).
+  was neu ist, prüft das Werberecht, schreibt die Lizenzzeile und führt das Ledger. Herunterladen und Aufnehmen macht die Sitzung
+  (Routine unten).
+- **Geld:** Der EINE bezahlte HeyGen-Probe-Clip wird vor dem Auftrag vermerkt (`--probe-clip`); ein zweiter ist nicht möglich.
 
 ## Aufrufe
 
 | Aufruf | Ergebnis |
 |---|---|
-| `--schluessel [--json]` | je Dienst eine Zeile (ELEVENLABS, HEYGEN, AZURE), davor genau einmal «NEU BEREIT: elevenlabs\|heygen» beim Wechsel von nicht-da auf da. Zustand `dropship/_medien_eingang.json` (nie ein Schlüssel). Exit 0, auch bei «fehlt». |
-| `--drive-neu <suche.json> [--json]` | Zeilen `NEU` (drive_id, Titel, Bytes, createdTime, Namensvorschlag, Endung), `BEKANNT`, `IGNORIERT` (nur «weder im Musikordner …»), Summe `DRIVE: …`, bei fehlenden Seiten `UNVOLLSTÄNDIG`. Legt das Ledger `dropship/_medien_eingang.tsv` beim ersten Mal mit Kopfzeile und Seed an, schreibt sonst keine Zeile. |
-| `--pruefen <datei> [--json]` | Exit 3 «schon da: <datei>» (gleiche Bytes oder gleiche Suno-ID in `automation/music/`) · Exit 4 «vor Pro-Abo erstellt (kein Werberecht)» · Exit 0 «neu · erstellt …». Liest nur. |
-| `--erledigt <drive_id> --status aufgenommen\|verweigert\|schon-da\|fehler [--titel] [--bytes] [--notiz]` | hängt eine Ledger-Zeile an (Titel und Bytes aus dem letzten `--drive-neu`, wenn nicht angegeben). Gleiche ID + gleicher Status ein zweites Mal: ändert nichts. Exit 2 bei ungültiger ID. |
-| `--selbsttest` / `--mutation` | Kopie an anderem Pfad, umgelenkte Pfade (`MEDIEN_EINGANG_ZUSTAND`, `MEDIEN_EINGANG_LEDGER`, `LUXE_MUSIK_DIR`, `LUXE_REPO`), Netz-Attrappe (`MEDIEN_EINGANG_NETZ_ATTRAPPE`). |
+| `--schluessel [--json]` | je Dienst eine Zeile (ELEVENLABS, HEYGEN, AZURE), davor «NEU BEREIT: elevenlabs\|heygen» beim Wechsel von nicht-da auf da **und** von «da, Recht fehlt» auf «da». Zustand `dropship/_medien_eingang.json` (nie ein Schlüssel). Exit 0, auch bei «fehlt». |
+| `--probe-clip "<Produkt, Länge>"` | vermerkt den EINEN HeyGen-Probe-Clip VOR dem Auftrag in `dropship/_medien_eingang_probeclip.json` (Datei wird exklusiv angelegt). Exit 0 = vermerkt, jetzt genau einen Clip · 3 = schon einer vermerkt · 4 = die letzte `--schluessel`-Prüfung (höchstens 3 h alt) sagt nicht «ein Probe-Clip möglich». |
+| `--drive-neu <suche.json> [--json]` | Zeilen `NEU` (drive_id, Titel, Bytes, createdTime, Namensvorschlag, Endung), `BEKANNT`, `IGNORIERT` (nur «weder im Musikordner …»), Summe `DRIVE: …` mit Zahl der Unterordner, bei fehlenden Seiten `UNVOLLSTÄNDIG`. Legt das Ledger `dropship/_medien_eingang.tsv` beim ersten Mal mit Kopfzeile und Seed an, schreibt sonst keine Zeile. Der NEU-Eintrag (mit Fundort) bleibt im Zustand für `--pruefen --drive-id`. |
+| `--pruefen <datei> [--drive-id <id>] [--json]` | Exit 3 «schon da: …» (gleiche Bytes oder gleiche Suno-ID in `automation/music/`) · Exit 4 «vor Pro-Abo erstellt (kein Werberecht)» · Exit 5 «von Hand prüfen: …» · Exit 0 «neu · erstellt …». Mit `--drive-id` (NEU-Eintrag des letzten `--drive-neu`; Grösse muss passen, sonst Exit 2) zählt auch die Drive-Anlage, und bei Exit 0 kommen die Zeilen `LIZENZ: …` und `BESCHREIBUNG: …` für `musik_aufnehmen.py`. Liest nur. |
+| `--erledigt <drive_id> --status aufgenommen\|verweigert\|schon-da\|von-hand\|fehler [--titel] [--bytes] [--notiz]` | hängt eine Ledger-Zeile an (Titel und Bytes aus dem letzten `--drive-neu`, wenn nicht angegeben). Gleiche ID + gleicher Status ein zweites Mal: ändert nichts. Exit 2 bei ungültiger ID und bei `AUFRUFFEHLER` (siehe unten). |
+| `--selbsttest` / `--mutation` | Kopie an anderem Pfad, umgelenkte Pfade (`MEDIEN_EINGANG_ZUSTAND`, `MEDIEN_EINGANG_LEDGER`, `MEDIEN_EINGANG_PROBECLIP`, `LUXE_MUSIK_DIR`, `LUXE_REPO`), Netz-Attrappe (`MEDIEN_EINGANG_NETZ_ATTRAPPE`); prüft auch den Routine-Text unten (Block R). |
 
 ## Statuswerte
 
@@ -30,20 +33,48 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   unbekannt → nur Hörproben) · `fehlt` (401) · `unklar` (Netz, Zeitüberschreitung, 429, 5xx, 403 ohne Rechte-Hinweis, 401 ohne
   JSON des Dienstes = vermutlich Proxy, 200 ohne `tier`, Widerspruch der zweiten Probe). Werberecht nur, wenn `tier` nicht
   `free`/`trial` und Abo-Status nicht `free`/`free_disabled`/`incomplete`.
-- **HeyGen:** `da` mit Guthaben (Wallet `remaining_balance`, Abo `premium_credits` + `add_on_credits`, nutzungsbasiert
-  Deckel minus Verbrauch; ohne Deckel = unbekannt) → «ein Probe-Clip möglich» nur bei Guthaben > 0, sonst «nur auflisten» ·
-  `fehlt` (401/403 mit HeyGen-Fehlerobjekt) · `unklar` (Netz, 404, 5xx, Antwort ohne `data`, 401 ohne Dienst-Antwort).
+- **HeyGen:** `da` mit der Abrechnung aus `GET /v3/users/me`. **«ein Probe-Clip möglich» nur aus vorhandenem API-Guthaben:**
+  `billing_type` = `wallet`, `remaining_balance` > 0, `auto_reload.enabled` nicht an (ein automatisches Nachladen wäre eine
+  Zahlung) und noch kein Probe-Clip vermerkt. Alles andere heisst «nur auflisten»: Wallet 0 oder ohne Betrag, Abo-Credits
+  (`subscription`: Plan-Credits gelten laut HeyGen nur für OAuth-Apps und MCP, nicht für API-Schlüssel), `usage_based` (wird
+  nachträglich belastet, ein Deckel ist kein Guthaben). · `da, Recht fehlt` (403 mit HeyGen-Fehlerobjekt: `/v3/users/me` braucht den
+  Scope `account:read`; Gegenprobe `GET /v3/api_keys/self`, die keinen Scope braucht: 200 = bestätigt, 401 = widersprüchlich →
+  `unklar`, keine Antwort = «Bestätigung offen» bei `insufficient_api_key_scope`/`forbidden`; ein anderer 403-Code zählt nur mit
+  bestätigender Gegenprobe) · `fehlt` (401 mit HeyGen-Fehlerobjekt) · `unklar` (Netz, 404, 5xx, Antwort ohne `data`, 401/403 ohne
+  Dienst-Antwort).
 - **Azure:** `da` (Stimmen gezählt) · `abgelehnt` (401) · `fehlt` (`AZURE_SPEECH_KEY` nicht gesetzt) · `unklar`.
 - **«NEU BEREIT»:** nur ElevenLabs und HeyGen; Vergleich mit dem letzten **bekannten** Stand (ein «unklar» dazwischen löst
-  nichts aus). Erst wird der Zustand gespeichert, dann gemeldet — scheitert das Speichern (Exit 1), kommt die Meldung beim
-  nächsten Lauf, nie zweimal.
-- **Drive neu** = Audio (`audio/*`), höchstens 50 MB, nicht im Papierkorb, Eltern-Ordner = Musikordner
-  `1ygbZYokclJeYuT52ynfUIG_KNQtFM20d` **oder** Titel «LuxeStyle · …», keine alte Werbe-Tonspur `LuxeStyle_…_atmo.aac`
-  (Mai 2026, auch wenn sie im Ordner läge), drive_id nicht im Ledger. Doppelt gelieferte Einträge zählen einmal.
-  Namensvorschlag `suno-<kebab>` wie `suno-licht-auf-gold.wav`; Umlaute vor jeder Normalisierung ersetzt (auch die
-  zerlegte Mac-Form u + U+0308); besetzte Namen bekommen `-2`, `-3`.
+  nichts aus). Kommt beim ersten «da»/«da, Recht fehlt» und noch einmal beim Wechsel «da, Recht fehlt» → «da» (Recht ergänzt:
+  dann sind Plan, Werberecht bzw. Guthaben erst bekannt). Erst wird der Zustand gespeichert, dann gemeldet — scheitert das
+  Speichern (Exit 1), kommt die Meldung beim nächsten Lauf, nie zweimal.
+- **Probe-Clip-Vermerk:** `dropship/_medien_eingang_probeclip.json` (Zeit, Notiz, Guthaben). Solange er besteht, sagt die
+  HEYGEN-Zeile «Probe-Clip schon vermerkt (…) → nur auflisten», auch wenn der Schlüssel weg war und wiederkommt. Ein unlesbarer
+  Vermerk gilt als vorhanden. Löschen nur auf Wort des Betreibers (dann ist ein weiterer Clip frei).
+- **Drive neu** = Audio (`audio/*`), höchstens 50 MB, nicht im Papierkorb, im Musikordner `1ygbZYokclJeYuT52ynfUIG_KNQtFM20d`
+  **oder einem seiner Unterordner** (beliebig tief; die Abfrage bringt die Ordner-Einträge mit, das Werkzeug baut daraus den
+  Baum) **oder** Titel «LuxeStyle · …», keine alte Werbe-Tonspur `LuxeStyle_…_atmo.aac` (Mai 2026, auch wenn sie im Ordner
+  läge), drive_id nicht im Ledger. Ordner-Einträge zählen weder als neu noch als ignoriert. Doppelt gelieferte Einträge zählen
+  einmal. Die Abfrage nimmt nur Dateien des Betreiber-Kontos (`owner = 'me'`). Namensvorschlag `suno-<kebab>` wie
+  `suno-licht-auf-gold.wav`; Umlaute vor jeder Normalisierung ersetzt (auch die zerlegte Mac-Form u + U+0308); besetzte Namen
+  bekommen `-2`, `-3`.
+- **Seiten:** Der Konnektor meldet «keine (weiteren) Treffer» als leere Antwort `{}`. Sie zählt als Seite ohne `nextPageToken`
+  (als ganze Antwort, als Listenelement oder als Text der MCP-Hülle). `UNVOLLSTÄNDIG` heisst: jede gespeicherte Seite trägt ein
+  Token.
+- **Werberecht (`--pruefen`):** Pro-Zeit = [`PRO_AB` 20.12.2026 13:55 UTC, `PRO_BIS` 20.01.2027 13:55 UTC). Suno: Rechte für
+  Lieder, die **während** des Abos entstanden und heruntergeladen wurden. Reihenfolge: Drive-Anlage vor `PRO_AB` → Exit 4
+  (das Lied ist sicher älter) · keine Erstellzeit in der Datei → Exit 5 · Erstellzeit vor `PRO_AB` → Exit 4 · ab `PRO_BIS` →
+  Exit 5 (Abo verlängert? Quittung prüfen, dann `PRO_BIS` im Werkzeug nachtragen) · nur ein Tag bekannt und an ihm beginnt oder
+  endet das Abo → Exit 5 · Drive-Anlage ab `PRO_BIS` → Exit 5 (Herunterladen in der Abo-Zeit nicht belegt) · sonst Exit 0.
+- **LIZENZ-Zeile** (eine Zeile, ohne «BPM», mit Link, nur Belegtes): Abo-Zeit, Erstellzeit samt Quelle und Suno-ID, Drive-Datei
+  mit Fundort (Musikordner / Unterordner / «gefunden über den Titel …, ausserhalb des Musikordners») und Anlagezeit, Suno-Terms mit
+  Links, Prüfdatum. Keine Aussage, wer hochgeladen hat. **BESCHREIBUNG** = «Suno «<Titel ohne Präfix und Endung>»» ohne
+  `"`, `$`, Backtick, Backslash und mit «bpm» statt «BPM».
 - **Ledger-Status:** `uebernommen-suno-lauf-2112` (Seed: «Licht auf Gold», der andere Lauf hat es aufgenommen) ·
-  `aufgenommen` · `verweigert` · `schon-da` · `fehler`. Jede Zeile macht die Datei «bekannt»; eine Zeile löschen = neu versuchen.
+  `aufgenommen` · `verweigert` · `schon-da` · `von-hand` · `fehler`. Jede Zeile macht die Datei «bekannt»; eine Zeile löschen =
+  neu versuchen. **`AUFRUFFEHLER`:** Meldet die Notiz zu `verweigert`/`fehler` einen Aufruffehler von `musik_aufnehmen.py`
+  (kein kebab-Name, Quelle unbekannt, Lizenzangabe, `--stimmung` fehlt, unbekannte Stimmung, Beschreibung/Stimme mehrzeilig,
+  Datei fehlt, Name mit anderem Inhalt belegt, `_stimmung.json` fehlt), trägt `--erledigt` nichts ein (Exit 2): ein falsch
+  gebauter Aufruf sperrt kein gutes Lied. Lied-Gründe (Format, Dauer, still, Clipping, Tempo unsicher, gesperrt) werden eingetragen.
 
 ## Quellen der Endpunkte (geprüft 21.12.2026, Context7 und Microsoft Learn)
 
@@ -55,9 +86,17 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   401 `missing_permissions` bei fehlendem Schlüssel-Recht: https://elevenlabs.io/docs/changelog · zweite Probe: https://elevenlabs.io/docs/api-reference/models/list
 - ElevenLabs Lizenz (Gratis-Plan ohne kommerzielle Lizenz, alle bezahlten Pläne mit):
   https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
-- HeyGen `GET https://api.heygen.com/v3/users/me`, Kopfzeile `X-Api-Key`, `billing_type` + `wallet`/`subscription`/`usage_based`:
+- HeyGen `GET https://api.heygen.com/v3/users/me`, Kopfzeile `X-Api-Key`, `billing_type` + `wallet` (mit `auto_reload`)/`subscription`/`usage_based`:
   https://developers.heygen.com/docs/reference/get-current-user, https://developers.heygen.com/docs/user-profile ·
-  401 `unauthorized`: https://developers.heygen.com/docs/error-codes · Schlüsselprobe laut HeyGen: https://developers.heygen.com/docs/api-key
+  braucht den Scope `account:read` (https://developers.heygen.com/docs/api-key-permissions); ohne ihn 403 `insufficient_api_key_scope`
+  («The API key is valid but its permission scopes don't cover this endpoint»), `forbidden` = «authenticated but cannot use the
+  current workspace or action», 401 `unauthorized` = ungültig oder fehlt: https://developers.heygen.com/docs/error-codes ·
+  Gegenprobe `GET https://api.heygen.com/v3/api_keys/self` («does not require the key to grant itself a permission scope»,
+  liefert `scope_mode`, `scopes`): https://developers.heygen.com/docs/reference/get-current-api-key · Schlüsselprobe laut HeyGen:
+  https://developers.heygen.com/docs/api-key
+- HeyGen Abrechnung: `cost_unit` `api_credit` = «API keys on a self-serve API wallet», `plan_credit` = «OAuth apps and MCP clients
+  on a web plan» (https://developers.heygen.com/docs/pricing-estimate) — darum zählen Abo-Credits nicht für den Probe-Clip.
+  Betreiber-Anleitung dazu: dropship/BETREIBER-ANLEITUNG-0612.md (API-Guthaben separat vom App-Abo).
 - **Warum v3 statt `v2/user/remaining_quota`:** HeyGen schreibt «Replace GET /v1/user/me and GET /v2/user/remaining_quota with
   GET /v3/users/me»; v1/v2 sind seit 31.10.2026 abgekündigt und werden abgebaut («calls may fail intermittently»):
   https://developers.heygen.com/docs/endpoint-version-comparison. Gemessen 21.12.: v2 antwortet noch, aber mit
@@ -65,6 +104,15 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
 - Azure `GET https://switzerlandnorth.tts.speech.microsoft.com/cognitiveservices/voices/list`, Kopfzeile
   `Ocp-Apim-Subscription-Key` (200 / 401 / 429 / 502): https://learn.microsoft.com/azure/ai-services/speech-service/rest-text-to-speech#get-a-list-of-voices
   (Region aus `AZURE_SPEECH_REGION`, nur `[a-z0-9]`, sonst switzerlandnorth).
+- Drive-Konnektor `search_files`: `parentId` = nur direkte Kinder, `'<id>' in ancestors` = auch Unterordner, `owner = 'me'`,
+  «empty response means no more results» (Werkzeugbeschreibung, gelesen 21.12.). Gemessen: `title contains 'LuxeStyle ·'`
+  trifft wortweise auch «luxestyle-dashboard» oder «LuxeStyle_…_atmo.aac» (der Punkt zählt nicht) — darum prüft das Werkzeug
+  das Präfix selbst. Die verschachtelte Form `('…' in ancestors and (A or B)) or (C and D)` lehnt der Konnektor ab
+  («Request contains an invalid argument»); die Abfrage in der Routine ist die geprüfte Form.
+- Suno-Rechte: https://suno.com/terms (Fassung 03.09.2026, «Pro and Premier Accounts», «Permitted Commercial Use … permitted
+  download»), https://help.suno.com/en/articles/9601665 («Songs downloaded while subscribed …»),
+  https://help.suno.com/en/articles/2416769 («If you were subscribed … when the song was created …»). Abo-Ende 20.01.2027 laut
+  dropship/SUNO-MUSIK-2112.md.
 - Gemessene 401-Antworten mit Platzhalter (21.12. ~18:00 UTC): ElevenLabs
   `{"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key",…}}`,
   HeyGen v3 `{"error":{"code":"unauthorized","message":"Unauthorized",…}}`. Beide Hosts sind über den Proxy erreichbar.
@@ -76,6 +124,25 @@ und `ISFT` = Lavf60.16.100, (2) am Ende einen `C2PA`-Block (13'641 Bytes) mit de
 (`contentId` 0b911596-…, `createdAt` **2026-12-20T14:04:25Z**, Suno v6.1), signiert von «Suno Content Credentials»,
 Zeitstempel DigiCert 2026-12-20 14:14:03Z. `--pruefen` nimmt die früheste genaue Zeit (C2PA 14:04:25, also nach dem Pro-Abo
 13:55); ein reines Datum (`ICRD`) zählt nur ohne genaue Zeit. Die Suno-ID findet dasselbe Lied auch als MP3 wieder.
+Drive-Anlage 2026-12-20T14:16:11Z (nach Erstellen und Herunterladen).
+
+## Nachbesserung Runde 1 (21.12.2026, Befunde des unabhängigen Prüfers)
+
+| Befund | Behebung | Selbsttest (rot ohne Behebung) |
+|---|---|---|
+| 1 Routine: beim Avatar-Clip fehlt die Ja-Grenze | Satz «Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.» im HeyGen- und im ElevenLabs-Teil | R1 (2 Fälle) |
+| 2 HeyGen 403 Scope → «fehlt» | 403 = Gegenprobe `/v3/api_keys/self` → «da, Recht fehlt» mit fehlendem Recht; 401 dort = «unklar · widersprüchlich» | A10 (7 Fälle), B12 |
+| 3 Probe-Clip auch ohne Guthaben (usage_based, Abo-Credits) | nur Wallet > 0 ohne automatisches Nachladen | A6 (8 Fälle, darunter beide Prüfer-Fälle) |
+| 4 Unterordner: Routine sucht sie, Werkzeug verwarf sie | Abfrage bringt Ordner-Einträge mit, Werkzeug baut den Baum (beliebig tief), Fundort «unterordner» | D18 (2), R4 |
+| 5 `--pruefen` ohne Zeitstempel = «neu», kein Abo-Ende, Lizenztext mit unbelegten Aussagen | Exit 5 «von Hand prüfen», Drive-Anlage vor Pro = Exit 4, `PRO_BIS` mit Prüfung, Lizenzzeile vom Werkzeug (nur Belegtes), Grösse gegen Drive | F2, F11–F19 |
+| 6 `{}` nach einer Token-Seite = «UNVOLLSTÄNDIG», Schleife ohne Grenze | `{}` zählt als letzte Seite; Routine: höchstens einmal wiederholen | D19 (3), R5 |
+| 7 Aufruffehler von `musik_aufnehmen.py` als «verweigert» = Lied für immer gesperrt; Lizenz-Vorlage über vier Zeilen | `--erledigt` trägt Aufruffehler nicht ein (`AUFRUFFEHLER`, Exit 2); Lizenz und Beschreibung kommen fertig aus `--pruefen` | E7–E10, R3, R6, R10 |
+| 8 Probe-Clip nicht dauerhaft gesichert; «Recht fehlt → da» ohne Meldung | `--probe-clip` (exklusiver Vermerk, frische Prüfung ≤ 3 h); «NEU BEREIT» auch beim Wechsel «da, Recht fehlt» → «da» | P0–P9, B11, R7 |
+| 9 Journal-Zeile ohne `git add` | `git add GEDAECHTNIS-JOURNAL.md dropship/_medien_eingang*` | R2 |
+
+Belegt: Vor dem Umschreiben der Doku lief der neue Selbsttest gegen den alten Routine-Text: 11 von 151 rot, genau die
+Doku-Prüfungen R1–R10. Die Mutation (eine Kopie je Schutzbedingung ohne sie) zeigt für jede Code-Behebung, dass der Selbsttest
+ohne sie rot wird.
 
 ## Live-Probe 21.12.2026
 
@@ -95,6 +162,10 @@ Selbsttest 86/86 grün · Mutation 57 von 57 Mutanten rot.
   Vor dem ersten bezahlten Clip nachziehen (heute nicht geändert, die Datei gehört einem anderen Lauf).
 - Azure-Schlüssel in der Umgebung antwortet 401 (Karte 4 auf der Betreiber-Seite).
 - Routine noch nicht angelegt (macht die Sitzung); Vorschlag zweimal täglich, z. B. 07:17 und 19:17 Uhr Zürich.
+- Suno-Abo: verlängert es sich am 20.01.2027, `PRO_BIS` in `tools/medien_eingang.py` nach Sicht der Quittung nachtragen; bis dahin
+  landen später erstellte Lieder bei «von Hand prüfen».
+- Karte auf der Betreiber-Seite: Unterordner im Musikordner sind jetzt erlaubt; Lieder nur aus dem eigenen Google-Konto
+  hochladen (die Suche nimmt nur `owner = 'me'`).
 
 ## Routine-Text
 
@@ -104,57 +175,71 @@ im Proxy und legt Suno-Lieder in den Google-Drive-Ordner «LuxeStyle Musik (für
 Keine Zahlungen, keine Abos, kein Guthaben nachladen. Doku: dropship/MEDIEN-EINGANG-2112.md.
 
 Schritt 1, Schlüssel. Führe aus: python3 tools/medien_eingang.py --schluessel. Die Ausgabe hat je Dienst eine Zeile (ELEVENLABS,
-HEYGEN, AZURE). Nur bei einem frischen Wechsel steht davor «NEU BEREIT: elevenlabs» oder «NEU BEREIT: heygen». «fehlt» und
-«unklar» (Netz- oder Dienststörung) heissen: nichts tun, der nächste Lauf prüft wieder.
-Bei «NEU BEREIT: elevenlabs»: einen Stimmen-Test planen und im Journal festhalten (welche Stimme, für welche Reels, wie viele
-Zeichen). Sagt die ELEVENLABS-Zeile «nur Hörproben», darf nichts davon öffentlich verwendet werden, weder in Reels noch in Anzeigen
-(der Gratis-Plan hat kein Werberecht, auch nicht mit Namensnennung); höchstens eine kurze Hörprobe für den Betreiber. Sagt sie
-«Werbung erlaubt», nennt sie auch die freien Zeichen. Die Hausregel «Reels ohne Voiceover» gilt weiter, bis der Betreiber anders
-entscheidet. Sagt sie «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber ein Leserecht: dem Betreiber in einem Satz sagen,
-er soll dem Schlüssel im ElevenLabs-Konto bei den API-Schlüsseln das genannte Recht geben.
-Bei «NEU BEREIT: heygen»: Avatare und deutsche Stimmen auflisten mit
+HEYGEN, AZURE). Davor steht «NEU BEREIT: elevenlabs» oder «NEU BEREIT: heygen», wenn ein Schlüssel neu ankommt oder ein fehlendes
+Recht dazukommt. «fehlt» und «unklar» (Netz- oder Dienststörung) heissen: nichts tun, der nächste Lauf prüft wieder.
+Bei «NEU BEREIT: elevenlabs» die ELEVENLABS-Zeile lesen. Sagt sie «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber ein
+Leserecht: dem Betreiber in einem Satz sagen, er soll dem Schlüssel im ElevenLabs-Konto bei den API-Schlüsseln das genannte Recht
+geben. Sagt sie «nur Hörproben», hat das Konto kein Werberecht (Gratis-Plan, auch nicht mit Namensnennung): höchstens eine kurze
+Hörprobe für den Betreiber, nichts davon in Reels oder Anzeigen. Sagt sie «Werbung erlaubt», einen Stimmen-Test planen und im
+Journal festhalten (welche Stimme, für welche Reels, wie viele Zeichen; die Zeile nennt die freien Zeichen). Die Hausregel «Reels
+ohne Voiceover» gilt weiter, bis der Betreiber anders entscheidet. Hörproben nur dem Betreiber vorspielen. Nichts veröffentlichen
+und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.
+Bei «NEU BEREIT: heygen» die HEYGEN-Zeile lesen. Sagt die HEYGEN-Zeile «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber
+ein Recht (die Zeile nennt es, meist account:read): dem Betreiber in einem Satz sagen, er soll dem Schlüssel unter
+https://platform.heygen.com/api-keys dieses Recht geben. Sonst Avatare und deutsche Stimmen auflisten mit
 NODE_USE_ENV_PROXY=1 HEYGEN_API_KEY=platzhalter-proxy /opt/node22/bin/node automation/heygen_clone.mjs avatars
 und mit demselben Anfang und am Ende voices german statt avatars. Der Platzhalter wird vom Proxy durch den echten Schlüssel
 ersetzt; ohne NODE_USE_ENV_PROXY=1 geht Node nicht über den Proxy. Antwortet HeyGen mit 404 oder 410, sind die alten
 v2-Adressen abgeschaltet: dann GET https://api.heygen.com/v3/avatars und GET https://api.heygen.com/v3/models/audio/voices
 direkt abfragen (Kopfzeile X-Api-Key mit dem Wert platzhalter-proxy). Den Preis je Clip mit POST
 https://api.heygen.com/v3/pricing/estimate rechnen (kostet nichts) und im Journal notieren. EINEN Probe-Clip (Hochformat,
-Deutsch, höchstens 20 Sekunden, ein echtes Produkt aus dem Shop) nur, wenn die HEYGEN-Zeile «ein Probe-Clip möglich» sagt; bei
-«nur auflisten» keinen. Jeden Clip vor einer Veröffentlichung dem Betreiber zeigen.
+Deutsch, höchstens 20 Sekunden, ein echtes Produkt aus dem Shop) nur, wenn die HEYGEN-Zeile «ein Probe-Clip möglich» sagt, und
+erst nach python3 tools/medien_eingang.py --probe-clip "<Produkt, Länge>" mit Exit 0; der Aufruf vermerkt den Clip, bevor er
+bezahlt wird. Exit 3 (schon einer vermerkt) oder Exit 4 (kein Guthaben laut letzter Prüfung): keinen Clip. Bei «nur auflisten»
+keinen. Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen und nirgends einplanen (keine Queue, kein Metricool), bis er
+ausdrücklich Ja sagt.
 
-Schritt 2, Suno-Lieder. a) Drive durchsuchen mit dem Konnektor-Werkzeug mcp__Google_Drive__search_files, Abfrage
-('1ygbZYokclJeYuT52ynfUIG_KNQtFM20d' in ancestors or title contains 'LuxeStyle ·') and mimeType contains 'audio/'
-mit excludeContentSnippets true und pageSize 100. Kommt ein nextPageToken zurück, mit pageToken weitere Seiten holen, bis keines
-mehr kommt. b) Die Antwort unverändert als Datei speichern (mehrere Seiten als JSON-Liste der Antworten), in einem neuen leeren
-Ordner im Scratchpad, zum Beispiel drive-JJJJMMTT/suche.json. c) Ausführen: python3 tools/medien_eingang.py --drive-neu
+Schritt 2, Suno-Lieder. a) Drive durchsuchen mit dem Konnektor-Werkzeug mcp__Google_Drive__search_files, excludeContentSnippets
+true und pageSize 100, Abfrage genau so (eine Zeile; sie bringt die Unterordner des Musikordners mit und nur Dateien des
+Betreiber-Kontos):
+('1ygbZYokclJeYuT52ynfUIG_KNQtFM20d' in ancestors or title contains 'LuxeStyle ·') and (mimeType contains 'audio/' or mimeType = 'application/vnd.google-apps.folder') and owner = 'me'
+Kommt ein nextPageToken zurück, mit pageToken weitere Seiten holen, bis keines mehr kommt; eine leere Antwort {} heisst: keine
+weiteren Treffer. b) Die Antworten unverändert als Datei speichern (mehrere Seiten als JSON-Liste der Antworten), in einem neuen
+leeren Ordner im Scratchpad, zum Beispiel drive-JJJJMMTT/suche.json. c) Ausführen: python3 tools/medien_eingang.py --drive-neu
 <Pfad zu suche.json>. Jede Zeile, die mit NEU beginnt, ist ein neues Lied; die Spalten sind drive_id, Titel, Bytes, createdTime,
-Namensvorschlag, Endung. Steht dort UNVOLLSTÄNDIG, fehlen Seiten: zurück zu a). Zeilen mit IGNORIERT sind Audiodateien ausserhalb
-des Ordners: nichts tun. d) Für jede NEU-Zeile der Reihe nach:
+Namensvorschlag, Endung. Steht dort UNVOLLSTÄNDIG, die fehlenden Seiten holen, mit in die Datei nehmen und c) höchstens einmal
+wiederholen; steht es dann noch da, im Journal vermerken und mit den NEU-Zeilen weitermachen (der nächste Lauf holt den Rest).
+Zeilen mit IGNORIERT sind Audiodateien ausserhalb des Musikordners und seiner Unterordner ohne den Titel «LuxeStyle · …»: nichts
+tun. d) Für jede NEU-Zeile der Reihe nach:
 1. Die Datei mit mcp__Google_Drive__download_file_content (fileId = drive_id) holen und als Namensvorschlag plus Endung in einem
 neuen leeren Ordner im Scratchpad speichern. Schlägt das fehl, nichts eintragen; der nächste Lauf versucht es wieder.
-2. python3 tools/medien_eingang.py --pruefen <Datei>. Exit 3 (schon da): python3 tools/medien_eingang.py --erledigt <drive_id>
---status schon-da --notiz "<die Ausgabezeile>". Exit 4 (vor dem Pro-Abo erstellt): --erledigt <drive_id> --status verweigert
---notiz "vor Pro-Abo erstellt, kein Werberecht". Exit 0: weiter; die Zeile nennt die Erstellzeit, wenn die Datei eine trägt.
+2. python3 tools/medien_eingang.py --pruefen <Datei> --drive-id <drive_id>. Exit 3 (schon da): python3 tools/medien_eingang.py
+--erledigt <drive_id> --status schon-da --notiz "<die Ausgabezeile>". Exit 4 (vor dem Pro-Abo erstellt): --erledigt <drive_id>
+--status verweigert --notiz "vor Pro-Abo erstellt, kein Werberecht". Exit 5 (von Hand prüfen, zum Beispiel keine Erstellzeit in
+der Datei oder nach dem bekannten Abo-Ende): --erledigt <drive_id> --status von-hand --notiz "<die Ausgabezeile>", nicht aufnehmen
+und in Schritt 3 dem Betreiber Titel und Grund nennen. Exit 2 (Datei passt nicht zur drive_id, oder drive_id fehlt im letzten
+--drive-neu): nichts eintragen, die Datei neu holen. Exit 0: weiter; die Ausgabe hat die Zeilen LIZENZ: und BESCHREIBUNG:.
 3. python3 tools/musik_aufnehmen.py --messen <Datei> und python3 tools/musik_aufnehmen.py --stimme-pruefen <Datei> ausführen.
-4. Aufnehmen: python3 tools/musik_aufnehmen.py <Datei> --name <Namensvorschlag> --quelle suno --stimmung ruht
---beschreibung "Suno «<Titel ohne LuxeStyle · und ohne Endung>»" --stimme "<Befund aus --stimme-pruefen, eine Zeile>"
---lizenz "Suno Pro des Betreibers seit 20.12.2026 13:55 UTC (Abo 20.12.2026–20.01.2027); Lied danach erstellt (<Erstellzeit aus
---pruefen, sonst: Erstellzeit nicht eingebettet>); vom Betreiber am <createdTime als TT.MM.JJJJ> in den Drive-Ordner «LuxeStyle
-Musik (für Reels)» geladen; Suno-Terms «Permitted Commercial Use» (https://suno.com/terms, https://help.suno.com/en/articles/9601665),
-geprüft <heutiges Datum>". «ruht» heisst: das Lied liegt bereit und rotiert noch nicht; in einen Pool (Warengruppe) kommt es erst
-nach einer Hörprobe der Musik-Runde, mit demselben Aufruf und --stimmung <pool>.
+4. Aufnehmen, alles in EINER Befehlszeile, die Texte aus Punkt 2 und 3 unverändert eingesetzt:
+python3 tools/musik_aufnehmen.py <Datei> --name <Namensvorschlag> --quelle suno --stimmung ruht --beschreibung "<Text nach BESCHREIBUNG:>" --stimme "<Befund aus --stimme-pruefen, eine Zeile>" --lizenz "<Text nach LIZENZ:>"
+«ruht» heisst: das Lied liegt bereit und rotiert noch nicht; in einen Pool (Warengruppe) kommt es erst nach einer Hörprobe der
+Musik-Runde, mit demselben Aufruf und --stimmung <pool>.
 5. Ergebnis eintragen. Exit 0: --erledigt <drive_id> --status aufgenommen --notiz "automation/music/<Namensvorschlag><Endung>".
-Exit 2 (verweigert): --erledigt <drive_id> --status verweigert --notiz "<Grund aus der Meldung>"; ein Lied mit unsicherem Tempo
-nimmt später die Musik-Runde von Hand auf (mit --bpm). Exit 1 (Werkzeugfehler): --erledigt <drive_id> --status fehler --notiz
-"<Fehlertext>"; die Datei bleibt dann liegen, bis jemand ihre Zeile in dropship/_medien_eingang.tsv löscht.
-e) Zum Schluss --drive-neu noch einmal laufen lassen: keine der bearbeiteten drive_id darf mehr als NEU erscheinen.
+Exit 2 (verweigert): --erledigt <drive_id> --status verweigert --notiz "<Grund aus der Meldung VERWEIGERT>". Antwortet --erledigt
+mit AUFRUFFEHLER, lag der Fehler im Aufruf von Punkt 4, nicht im Lied: den Aufruf nach der Vorlage berichtigen und einmal
+wiederholen; klappt es dann nicht, nichts eintragen (der nächste Lauf versucht es wieder) und im Journal vermerken. Ein Lied mit
+unsicherem Tempo nimmt später die Musik-Runde von Hand auf (mit --bpm). Exit 1 (Werkzeugfehler): --erledigt <drive_id> --status
+fehler --notiz "<Fehlertext>"; die Datei bleibt dann liegen, bis jemand ihre Zeile in dropship/_medien_eingang.tsv löscht.
+e) Zum Schluss --drive-neu noch einmal laufen lassen: keine der bearbeiteten drive_id darf mehr als NEU erscheinen, ausser einer
+mit AUFRUFFEHLER (die bleibt bewusst neu).
 
-Schritt 3, Melden. Nur wenn etwas neu ist (eine Zeile NEU BEREIT, ein aufgenommenes oder verweigertes Lied), dem Betreiber EINEN
-Satz schreiben, zum Beispiel: «2 Suno-Lieder aufgenommen, sie ruhen bis zur Hörprobe; HeyGen-Schlüssel ist da, Guthaben 0, Avatare
-aufgelistet.» Sonst nichts melden; «fehlt» und «unklar» sind kein Grund für eine Meldung.
+Schritt 3, Melden. Nur wenn etwas neu ist (eine Zeile NEU BEREIT, ein aufgenommenes, verweigertes oder von Hand zu prüfendes Lied,
+ein vermerkter Probe-Clip), dem Betreiber EINEN Satz schreiben, zum Beispiel: «2 Suno-Lieder aufgenommen, sie ruhen bis zur
+Hörprobe; HeyGen-Schlüssel ist da, Guthaben 0, Avatare aufgelistet.» Sonst nichts melden; «fehlt» und «unklar» sind kein Grund
+für eine Meldung.
 
-Schritt 4, Sichern. Bei Neuem eine kurze Zeile oben in GEDAECHTNIS-JOURNAL.md. Dann git add dropship/_medien_eingang.json
-dropship/_medien_eingang.tsv und, falls aufgenommen wurde, die neue Datei in automation/music sowie automation/music/CREDITS.txt,
+Schritt 4, Sichern. Bei Neuem eine kurze Zeile oben in GEDAECHTNIS-JOURNAL.md. Dann git add GEDAECHTNIS-JOURNAL.md
+dropship/_medien_eingang* und, falls aufgenommen wurde, die neue Datei in automation/music sowie automation/music/CREDITS.txt,
 automation/music/_einstiege.json, automation/music/_fenster.json und automation/music/_stimmung.json (nichts anderes aus diesem
 Ordner, dort arbeiten auch andere Läufe). Danach git commit mit einer kurzen Nachricht «Medien-Eingang: …» und git push auf den
 Branch der Sitzung. Heruntergeladene Dateien im Scratchpad nicht committen.

@@ -77,3 +77,6 @@ Bessere Produkte 1712: CHF 21.64 · 54 Klicks · 5036 Impr. · 0 Conv. (ENABLED)
 
 ## 21.12.2026 ~15:35 UTC · Kampagne pausiert (Werbefreigabe des Betreibers)
 «Bessere Produkte 1712» 24637553211 ENABLED → PAUSED (Adspirer `pause_campaign`), zurückgelesen per HYPD-GAQL: 5 von 5 Kampagnen PAUSED. Schlussstand 17.–21.12.: CHF 22.85 · 59 Klicks · 5'291 Impr. · 0 Conv. (heute CHF 2.85/10 Klicks). Die 8-h-Kette endet; ab jetzt tägliche Werbe-Wache (nur lesen) und Neustart-Entwurf am 26.12. Regeln: `dropship/ADS-AUTOMATION-2112.md`.
+
+## 21.12.2026 19:05 UTC · Ads-Wache repariert, Probelauf mit echten HYPD-Antworten (nur Lesen)
+HYPD lehnte die Abfragen mit `segments.date >= …` ab (gemessen: «Expects filters … finite date range»), der Auswerter las das HYPD-Format nicht (ENABLED mit CHF 31 → ✅ CHF 0.00) und prüfte die Produktregel je Zeile. Jetzt `--abfragen` (BETWEEN START AND HEUTE), HYPD-Antworten unverändert, Produktregel je Produkt-ID über alle Varianten. Probelauf 17.–21.12.: `ADS: ✅ 2 Kampagnen (0 laufen), CHF 24.63, 64 Klicks, 0 Kaeufe; Kauf-Aufruf zuletzt 16.12. 19:56 UTC`. Je Produkt-ID ist der Fitness-Tracker (3 Varianten, CHF 6.87) teurer als die Senioren-Smartwatch (CHF 5.34) — die Läufe oben verglichen nur Einzelzeilen. Kein Produkt ≥ CHF 8. Der Kauf-Tag hat seit 16.12. 19:56 UTC keinen Aufruf: vor dem Neustart prüfen.

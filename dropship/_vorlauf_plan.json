@@ -3930,10 +3930,19 @@
   "tiktok-20261228T1905": {
    "basis_utc": "2026-12-28T19:05:00Z",
    "format": "tiktok",
+   "grund": "",
+   "handle": "stapelbare-eierbox-in-u-form-916928",
+   "handles": [
+    "pid:16819962970503",
+    "stapelbare-eierbox-in-u-form",
+    "stapelbare-eierbox-in-u-form-916928"
+   ],
    "letzter_versuch": "2026-12-21T19:05:01Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479131134
+   ],
    "reserviert_um": "2026-12-21T19:05:01Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-28T19:05:00Z",
    "versuche": 1
   },
@@ -4626,6 +4635,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T19:05:01Z",
+ "stand": "2026-12-21T19:05:22Z",
  "version": 1
 }

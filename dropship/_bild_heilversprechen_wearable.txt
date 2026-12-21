@@ -1126,3 +1126,6 @@ smartwatch-astronaut-dt94-1-78-zoll-zinklegier-642560	sauber	2026-12-20T20:37Z
 smartwatch-mit-touchscreen-und-kamera-794560	sauber	2026-12-20T20:37Z
 sport-smartwatch-mit-telefonfunktion-217600	sauber	2026-12-20T20:37Z
 smartwatch-mit-herzfrequenzmessung-und-schritt-678656	sauber	2026-12-20T20:37Z
+hundegeschirr-mit-halterung-fur-tracker-634400	sauber	2026-12-21T19:10Z
+smartwatch-mit-musikfunktion-schlafanalyse-614272	sauber	2026-12-21T19:10Z
+smartwatch-f67s-mit-touchscreen-519232	sauber	2026-12-21T19:10Z

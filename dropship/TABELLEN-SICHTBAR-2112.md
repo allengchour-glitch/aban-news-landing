@@ -7,8 +7,10 @@ Werkzeug: `automation/tabellen_vorziehen_2112.py`. Sicherungen und Ergebnisse: `
 ## Ergebnis in einem Satz
 
 Das Theme hat am 21.12. **keine einzige Tabelle** verschluckt. Echter Verlust lag bei **2 Produkten** vor, beide Male Absätze.
-Beide sind behoben (18:07 und 18:08 UTC) und öffentlich bestätigt. Am Theme wurde nichts geändert. Ein täglicher Wächter (TABELLEN-SICHTBAR)
-ist eingetragen.
+Beide sind behoben (18:07 und 18:08 UTC) und öffentlich bestätigt; um 19:05 UTC live nachgelesen: unser Stand steht, 0 Verlust. Am Theme wurde
+nichts geändert. Der Wächter TABELLEN-SICHTBAR ist gebaut, getestet und im Tageslauf eingetragen — **täglich läuft er aber erst, wenn der
+Tageslauf über seinen 900-s-Deckel hinauskommt** (heute bricht er nach ~30 von 140 Einträgen ab; die Reparatur macht der Workflow
+«Konnektoren-Nachbesserung» wf_01b1a837-b47, danach Aufseher-Neustart). Bis dahin von Hand: `python3 automation/tabellen_vorziehen_2112.py --pruefen`.
 
 ## Befund
 
@@ -147,11 +149,11 @@ und «TABELLEN-SICHTBAR-TEST» (Art «exit»). Die Prüfung läuft so:
 
 Exit 2 = ⚠️ mit Handle und Handlungshinweis, Exit 3 = unklar (nie «0»).
 
-Tests:
-- Selbsttest: 84 Prüfungen, Mutationsprobe 37/37 erkannt. Beide arbeiten mit Kopien an einem anderen Pfad, Wegwerf-Ordner für Sicherung
-  und Sperre, ohne Netz, etwa 7 s.
-- Register-Selbsttest in `taegliche_pruefungen.py`: 395 Prüfungen grün, dort zusätzlich 3 neue Mutanten (Art, Befehl, Zeitgrenze),
-  Mutationsprobe 37/37.
+Tests (Endstand nach der Nachbesserung, 21.12. 19:03 UTC):
+- Selbsttest: **100 Prüfungen**, Mutationsprobe **47/47** erkannt. Beide arbeiten mit Kopien an einem anderen Pfad, Wegwerf-Ordner für
+  Sicherung und Sperre, ohne Netz, etwa 12 s. Neu seit der Nachbesserung: Schreiblauf, Rückweg, Wache, HANDLES und Bulk-Export laufen mit
+  Attrappen-gql durch (siehe «Nachbesserung»).
+- Register-Selbsttest in `taegliche_pruefungen.py`: 417 Prüfungen grün (19:06 UTC), Register-Mutationsprobe 40/40 (19:07 UTC).
 
 ⚠️ **Der Tageslauf erreicht diesen Eintrag heute nicht.** Der Aufseher startet `tools/taegliche_pruefungen.py` mit `timeout 900`
 (`automation/fixer_keepalive.sh`, Block «TÄGLICHE PRÜFUNGEN»). Das Log vom 20.12. 20:43 UTC endet nach Prüfung 30 von 136
@@ -176,11 +178,32 @@ Wächterzeile: `TABELLEN-SICHTBAR: ok · VERSCHLUCKT: Tabellen 0 · Absätze 0 �
 harmlos 193127 · Bestand tabellen_sichtbar_export.jsonl (0.0 h alt), 67395 aktive geprüft, 34476 mit Bereich · Theme-Blöcke unverändert`
 (Exit 0). Im frischen Export stehen beide Produkte mit `updatedAt` 18:07:42 bzw. 18:08:33 UTC und 0 Verlust.
 
+## Nachbesserung nach der unabhängigen Prüfung (21.12. 18:50–19:10 UTC)
+
+- **Schutzbedingungen im Schreiblauf und in der Wache waren ohne Test** (Prüfer: 10 von 10 eigenen Mutanten überlebten). `lauf()`, `zurueck()`,
+  `pruefen()`, `_kandidaten()` und `export_laden()` nehmen jetzt gql, Ordner, Sperre, Theme-Urteil, Handles und Export als Parameter (ohne
+  Verhaltensänderung im echten Lauf; einzige Änderung: `sperre_holen` vergleicht `>=` statt `>` mit der Wartezeit, damit 0 s sofort aufgibt).
+  Die 10 Mutanten stehen in `MUTATIONEN`; **vor den neuen Tests überlebten alle 10** (19:02 UTC, 37 von 47), danach 47/47 (19:03 UTC).
+  Abgedeckt, je mit Gegenprobe: geänderte Theme-Prüfsumme bei SCHARF (Exit 3, kein Ordner), PROBE-Deckel, live-Entwurf wird nie geschrieben,
+  belegte Sperre in `lauf()` und `zurueck()` (Exit 3, keine Mutation), Wache: Ausfall = Exit 3, Mini-Export = Exit 3, Theme-Ergebnis erreicht
+  die ⚠️-Zeile, HANDLES nur exakt, Bulk-Export ohne url (0 Objekte) wird abgelehnt.
+- **Falsch geschriebenes Produkt: keines.** Live nachgelesen 19:05 UTC: Armbanduhr 0ba651 (updatedAt 18:07:42) und Keramiktasse 632400
+  (18:08:33) tragen genau unseren Stand (Rückweg-Trockenlauf «würde zurückgesetzt»), Nachbau 0 Verlust, die Sätze sind sichtbar. Nichts
+  zurückgestellt.
+- **Aussage «täglich»** in Kopfsatz und Betreiber-Meldung korrigiert (siehe oben). Die Ursache (Tageslauf mit `timeout 900`) behebt der
+  Workflow «Konnektoren-Nachbesserung» (wf_01b1a837-b47, Bauer «Tagesprüfungen»); hier bewusst nicht angefasst, um keine gleichzeitigen
+  Änderungen an `automation/fixer_keepalive.sh` und `tools/taegliche_pruefungen.py` zu erzeugen.
+
+Vorschlag Betreiber-Meldung (höchstens 3 Zeilen):
+> Verschluckte Tabellen gab es nie; 2 Produkttexte mit unsichtbaren Sätzen (Uhr: Hinweis «nicht zum Schwimmen», Tasse: Füllmenge) sind seit 18:08 UTC sichtbar.
+> Der Wächter dafür ist gebaut und getestet; täglich läuft er, sobald der Tageslauf repariert ist (läuft schon).
+> Du musst nichts tun.
+
 ## Offen
 
-1. **Tageslauf gekürzt** (siehe oben): Die Sitzung entscheidet, wie `taegliche_pruefungen.py` vollständig läuft. Ein Vorschlag ist ein
-   eigener Hintergrund-Start mit eigener Zeitgrenze statt des Inline-Laufs mit `timeout 900`. Danach muss der Aufseher neu gestartet werden,
-   weil Bash die Schleife im Speicher hält.
+1. **Tageslauf gekürzt** (siehe oben): wird im Workflow «Konnektoren-Nachbesserung» (wf_01b1a837-b47) behoben. Danach muss der Aufseher
+   neu gestartet werden, weil Bash die Schleife im Speicher hält, und TABELLEN-SICHTBAR muss im Log `/tmp/taegliche_pruefungen.log` einmal
+   erscheinen (Nachweis «läuft täglich»). Bis dahin von Hand `--pruefen`.
 2. **masstabelle_schreiben.py** schreibt Zellen ohne Zeilenumbruch (`<tr><td>S</td><td>40</td>…`). Im JSON-LD verketten sich deshalb
    die Zahlen (Codex R510). Betroffen sind die 24 vorhandenen ls-masstabelle-Blöcke ausser Trail. Sichtbar ist das nicht, es betrifft
    nur strukturierte Daten.
@@ -189,3 +212,16 @@ harmlos 193127 · Bestand tabellen_sichtbar_export.jsonl (0.0 h alt), 67395 akti
    Diese Klasse ist nicht Teil von Spur B.
 4. **10 Fortura-Kostüme**: Vor der Vertrauensliste steht eine leere `<h4>Details</h4>`. Die Spezifikationstabelle zeigt deshalb eine Zeile
    «🇨🇭 Versand ab Schweizer Lager · mit DPD, meist in 2–3 Werktagen». Der Inhalt stimmt, harmlos.
+5. **Werkzeug und Registrierung versionieren:** `automation/tabellen_vorziehen_2112.py` ist noch nicht committet (diese Nachbesserung durfte
+   nicht committen). Der Rückweg für beide Sicherungen hängt am Werkzeug — die Sitzung committet und pusht es zusammen mit
+   `tools/taegliche_pruefungen.py` (dort stehen die Einträge schon seit 5ab329e661 auf origin; ohne das Werkzeug meldet der Register-Selbsttest
+   auf einem frischen Checkout «Werkzeug vorhanden: False»).
+6. **Schreiber ohne gemeinsames Schloss:** `automation/cj_specs_backfill.mjs` (lief 21.12. als PID 29981) schreibt `descriptionHtml` ohne
+   `/tmp/lock_produkttext.lock`. Bestand schon vorher; Zielmengen überschneiden sich kaum, bei den 2 Produkten gab es keinen Wettlauf.
+   Behebung beim nächsten Neustart des Backfills (flock wie `sperreNehmen` in `seo_beschreibung_heilen.mjs`); nicht Teil dieses Auftrags.
+7. **Nachbau ohne Optionsfilter:** `lux_spezifikationen` blendet eine `<li><strong>Farbe:</strong>`-Zeile aus, wenn es eine gleichnamige
+   Variantenoption gibt (`unless optnames contains kdc`). Der Nachbau zählt sie als sichtbare Zeile. Der Inhalt steht dann in der Variantenwahl,
+   es geht nichts verloren, und Vorher-nachher-Vergleiche bleiben gleich — bewusste Vereinfachung (Export trägt keine Optionen).
+8. **Keramiktasse: leere Hülle** `<div class="ls-produktdetails"><!--ls-feed-details--><h4>Produktdetails</h4></div>` blieb nach dem
+   Vorziehen stehen. Das Theme schneidet sie weg (für Kundinnen unsichtbar); im Rohtext/JSON-LD steht das Wort «Produktdetails» ohne Inhalt.
+   Ein weiterer Schreibvorgang dafür war nicht freigegeben (Nachbesserung: nur falsch geschriebene Produkte zurückstellen).

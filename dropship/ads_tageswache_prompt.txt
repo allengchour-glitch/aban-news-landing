@@ -39,10 +39,15 @@ HARTE GRENZEN (gelten in jedem Lauf)
       FROM sessions SHOW sessions, sessions_with_cart_additions, sessions_that_completed_checkout GROUP BY day, utm_source, utm_medium, utm_campaign WHERE utm_medium IN ('cpc','paid') SINCE GESTERN UNTIL HEUTE ORDER BY day ASC LIMIT 1000
       Gegenprobe: dieselbe Abfrage mit WHERE utm_campaign = 'zzzgibtesnichtxyz' muss 0 Sitzungen geben, sonst Shopify-Werte = null.
       Käufe: orders(query: "created_at:>=GESTERN") mit customerJourneySummary { firstVisit lastVisit { utmParameters { source medium campaign } } }; ein Kauf zählt für die Kampagne, deren UTM im ersten oder letzten Besuch steht.
+      Stolperdraht Shopify «Shop Campaigns» (kein Konnektor sieht sie): zeigt die Abfrage Sitzungen mit utm_source 'shop_campaigns' und steht im Ledger keine
+      Meldung mit plattform «shop_campaigns», EINE Zeile an den Betreiber: «Shop Campaigns laufen? Status und Tagesobergrenze (Shopify Admin, Marketing)». Seine Meldung
+      als plattform «shop_campaigns» eintragen (AKTIV/PAUSIERT/BEENDET, Tagesobergrenze als tagesbudget_chf, Kosten laut Admin, ohne Enddatum).
    Fällt eine Plattform aus: sie im Stoss WEGLASSEN (nie Nullen erfinden). Die Ampel meldet sie nach 36 h als alt.
 
 2. EINTRAGEN (Feldregeln und Beispiel: ADS-AUTOMATION-2112.md §10.3)
    Für JEDE nicht gelöschte Kampagne je eine Zeile für GESTERN und für HEUTE; fehlt sie im Leistungsbericht, Zeile mit 0 (die Plattformen lassen Nulltage weg).
+   GESTERN nie weglassen: die HEUTE-Zeile ist ein Teiltag, ganz ist ein Tag erst nach Tagesende des Kontos (Google/TikTok/Meta ab 00:00 UTC, Microsoft ab 08:00 UTC);
+   sonst meldet die Ampel «gestern … nur als Teiltag gelesen». Fiel ein Lauf aus: die fehlenden Tage mit lesen (Zeitraum ab dem ersten Teiltag).
    Eine Kampagne, die verschwunden ist, einmal mit REMOVED/DELETED/DELETE eintragen, danach weglassen.
    JSON nach /tmp/…/scratchpad/ads_stoss_JJJJMMTT.json, dann:
       python3 tools/ads_tagesstand.py --eintragen DATEI --trocken
@@ -53,6 +58,8 @@ HARTE GRENZEN (gelten in jedem Lauf)
 3. REGELN ANWENDEN (Handlungsmatrix §11.2)
    Auslöser: Zeile «⚠️ ADS:» mit Deckel > 10, ≥ CHF 15 ohne Warenkorb/Kauf, eingeschaltet ohne Tagesbudget, Fremdwährung; dazu ein beworbener Artikel aus CH-Lager oder Sperrklasse.
    - TikTok: selbst pausieren: campaign_status_update {advertiser_id "7691398659300179974", campaign_ids [ID], operation_status "DISABLE"}; zurücklesen mit campaign_get; Zeile in §7. Nie einschalten (Mindestbudget je Anzeigengruppe ≈ CHF 20 > Deckel).
+   - Google, solange eine Kampagne läuft oder im Zeitraum Kosten hat: zusätzlich die Ads-Wache nach tools/ads_wache.md (python3 automation/ads_wache_auswerten.py --abfragen,
+     HYPD-Antworten unverändert in eine Datei, dann auswerten: Produkt ≥ CHF 8 je Produkt-ID über alle Varianten, Suchbegriffe, Laufzeit, Kauf-Tag).
    - Google: Pause über Adspirer, solange Rest ≥ 1 (search_tools «pause campaign» → get_tool_schema → google_ads_write execute); zurücklesen über HYPD-GAQL; Zeile in §7.
      Ohne Adspirer-Rest: HYPD google_ads_draft_status_changes {googleAdsId "7198263241", operations [{level "campaign", campaign_id ID, status "PAUSED"}], reasoning …} und EINE Zeile an den Betreiber («Pause Google ‹Name›: ja?»).
      Adspirer für anderes als Pausen nur, solange danach noch 5 Aufrufe übrig bleiben (Notreserve für Pausen).
@@ -64,7 +71,7 @@ HARTE GRENZEN (gelten in jedem Lauf)
 
 4. MELDEN
    Nur wenn der Betreiber etwas tun muss (ein «ja» zu einem gezeigten Entwurf, ein Klick): höchstens 3 kurze Zeilen, Menüpfad oder Entwurf + was er antworten soll.
-   Sonst nichts an ihn; eine Zeile ins GEDAECHTNIS-JOURNAL.md (Datum, Ampelzeile, was getan wurde). Meldet er einen App-Boost (Instagram), als plattform «instagram_app» mit Status AKTIV/BEENDET, Budget und Enddatum eintragen.
+   Sonst nichts an ihn; eine Zeile ins GEDAECHTNIS-JOURNAL.md (Datum, Ampelzeile, was getan wurde). Meldet er einen App-Boost (Instagram), als plattform «instagram_app» mit Status AKTIV/BEENDET, Budget und Enddatum eintragen; Shop Campaigns als «shop_campaigns» (ohne Enddatum).
 
 5. NÄCHSTER LAUF
    Ist dieser Lauf eine Einmal-Erinnerung: Nachfolger in 24 h anlegen (send_later, nach 09:45 UTC), Text: «Werbe-Wache täglich — Ablauf dropship/ads_tageswache_prompt.txt abarbeiten.» Steht eine tägliche Routine dafür, keinen Nachfolger anlegen.
