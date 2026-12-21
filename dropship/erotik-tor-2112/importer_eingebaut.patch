@@ -1,0 +1,107 @@
+diff --git a/automation/cj_category_fill.mjs b/automation/cj_category_fill.mjs
+index b2b1633463..6695e67c35 100644
+--- a/automation/cj_category_fill.mjs
++++ b/automation/cj_category_fill.mjs
+@@ -73,6 +73,7 @@ const LEDGER='dropship/cj_niche_done.txt';
+ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
+ import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
+ import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
++import { istErotik, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
+ import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = bis zur Antwort der Edelmetallkontrolle nicht anlegen (dropship/SILBER-STAU-2112.md)
+ import { uhrenTags } from './lib/uhren_titel.mjs';
+ import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
+@@ -763,6 +764,7 @@ for(const [cat,label] of grp.cats){
+    if(laserVerboten(nm)){console.log(`  ⛔ Laserpointer (V-NISSG) übersprungen: ${nm.slice(0,60)}`);continue;}
+    if(akkuEinzeln(nm,p.categoryName||'')){console.log(`  ⛔ Einzel-Akku (kein CH-Versand) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: mit CJ-Kategorie («Batteries») — der Namens-Anker allein liess 15 von 15 durch
+    if(waffenNachbildung(nm)){console.log(`  ⛔ Schusswaffen-Nachbildung übersprungen: ${nm.slice(0,60)}`);continue;}
++   { const eg=istErotik(nm,p.categoryName||''); if(eg){console.log(`  ⛔ erotik-tor pid=${p.pid} (${eg}) übersprungen: ${nm.slice(0,60)}`);continue;} }   // 🔞 21.12.2026: Erotik-Tor schon an der Liste (keine CJ-Punkte)
+    const pr=parseFloat((''+p.sellPrice).split('--')[0])||0; if(pr<grp.minP||pr>grp.maxP)continue;
+    // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): das Fenster oben liest nur die UNTERE Zahl, chf() preist mit der OBEREN
+    // («3.2 -- 390» → Standardvariante CHF 500). Ab Faktor SPANNE_MAX (Standard 5; SPANNE_MAX=0 = aus) gar nicht erst anlegen — vor product/query,
+@@ -856,6 +858,11 @@ for(const [cat,label] of grp.cats){
+    // (CJ ohne Linie CN→CH, gemessen 4/4) und Lasergravierer (Hand = Laserpointer nach BAG; stationär Klasse 4 = nicht mehr anlegen) → nicht anlegen.
+    { const gg=gefahrgutSperre(title, d.productNameEn||p.productNameEn||'', d.description||'');
+      if(gg){ console.log('  ⛔ skip(gefahrgut)', gg.klasse, gg.stufe, '|', title.slice(0,50)); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); continue; } }
++   // 🔞 21.12.2026 Erotik-Tor (automation/erotik_regel.mjs, Regel data/erotik_regel.json): deutscher Titel (+ Gruppentyp/-Tags) ODER englischer
++   // CJ-Name/-Kategorie trifft → NICHT anlegen (Hausregel: keine Erotik-Ware; die Gruppen «cjaccessoires»/«cjgadgets» lieferten Bondage-Gürtel und -Timer).
++   // Steht VOR dem DRY-Ausstieg (ein Trockenlauf zeigt das Tor); Ledger nur scharf.
++   { const eg=erotikTor({titel:title, typ:grp.type||'', tags:grp.tags||[], cjName:d.productNameEn||p.productNameEn||'', cjKategorie:d.categoryName||p.categoryName||''});
++     if(eg){ console.log('  ⛔ skip(erotik-tor) pid='+p.pid, eg, '|', title.slice(0,50), '|', nm.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+    { const tw=technikWache(title, g.html||'');
+      if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
+      if(tw.grund) console.log('  technik-korrigiert', tw.grund);
+diff --git a/automation/cj_sku_import.mjs b/automation/cj_sku_import.mjs
+index 7ecec4dd54..02b456aaf2 100644
+--- a/automation/cj_sku_import.mjs
++++ b/automation/cj_sku_import.mjs
+@@ -49,6 +49,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
+ // Regel: data/schusswaffen_zubehoer_regel.json (= google_sperrliste.ist_schusswaffen_zubehoer, Bestand-Wächter).
+ import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
+ import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
++import { istErotik, erotikTor, kanarienFehler as eroKanarienFehler } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
+ // 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
+ const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
+   sgql, tok, pid,
+@@ -287,7 +288,10 @@ if (process.argv.includes('--selbsttest')) {
+   const tag = tagKanarienFehler();   // 16.12.2026: Teil-als-Gerät-Regel
+   for (const k of tag) console.log(`  ✗ Teil-als-Gerät-Kanarie: ${k[0]} / ${k[1]} (Soll ${k[4]})`);
+   console.log(`TEIL-ALS-GERÄT-SELBSTTEST: ${tag.length ? 'ROT' : 'grün'}`);
+-  process.exit(a && b && !swz.length && !tag.length ? 0 : 1);
++  const ero = eroKanarienFehler();   // 21.12.2026: Erotik-Regel (rot = Queue bleibt zu)
++  for (const k of ero.slice(0, 5)) console.log(`  ✗ Erotik-Kanarie: ${k[0]} (Soll ${k[3]})`);
++  console.log(`EROTIK-SELBSTTEST: ${ero.length ? 'ROT (' + ero.length + ')' : 'grün'}`);
++  process.exit(a && b && !swz.length && !tag.length && !ero.length ? 0 : 1);
+ }
+ if (process.argv.includes('--stand')) {
+   // Eine Zeile für den Aufseher: heutige Suchaufträge, verworfene Fremdware, #ohne-treffer (aus der Queue-Datei).
+@@ -379,6 +383,8 @@ for (let ji = 0; ji < JOBS.length; ji++) {
+         if (pt && pt !== 'ORDINARY_PRODUCT') { continue; }
+         // 07.12.2026: Einzel-Akku (Kategorie «Batteries» oder Name) schon an der Liste, vor der Detailabfrage (spart 10 CJ-Punkte); gemessen: der GoPro-Akku mit «Charger Kit» ging am selben Tag aktiv ins Sortiment.
+         { const ag = akkuGrund(cand.productNameEn || '', cand.categoryName || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
++        // 🔞 21.12.2026 Erotik-Tor schon an der Liste (englischer CJ-Name + Kategorie, vor der Detailabfrage = keine CJ-Punkte); zählt nicht als Abdeckung des Begriffs.
++        { const eg = istErotik(cand.productNameEn || '', cand.categoryName || ''); if (eg) { console.log(`  ⛔ erotik-tor pid=${cand.pid} (${eg}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
+         st.n++;   // relevant UND einzeln lieferbar — schon importiert zählt mit (der Begriff ist dann abgedeckt)
+         if (!done.has(String(cand.pid)) && !versucht.has(String(cand.pid))) st.kand.push(String(cand.pid));
+       }
+@@ -502,6 +508,10 @@ for (let ji = 0; ji < JOBS.length; ji++) {
+   // nur, wenn keine Kategorie passt (nie raten; produkttyp_vereinheitlichen.py räumt den Rest täglich).
+   const gkatImport = googleKategorie(title, tagsFinal, 'Trend-Produkt');
+   const typImport = typAusKategorie(gkatImport, title) || 'Trend-Produkt';
++  // 🔞 21.12.2026 Erotik-Tor (automation/erotik_regel.mjs, Regel data/erotik_regel.json): deutscher Titel (+ Typ, Tags) ODER englischer
++  // CJ-Name/-Kategorie trifft → NICHT anlegen (Hausregel: keine Erotik-Ware). Steht VOR productSet; Ledger, damit der Fall nicht wiederkommt.
++  { const eg = erotikTor({ titel: title, typ: typImport, tags: tagsFinal, cjName: d.productNameEn || '', cjKategorie: d.categoryName || '' });
++    if (eg) { console.log('  ⛔ skip(erotik-tor) pid=' + pid, eg, '|', title.slice(0, 50), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
+   const input = { title, handle: slug, productType: typImport, vendor: 'LuxeStyle',
+     status: (med || tsch || ess) ? 'DRAFT' : 'ACTIVE',
+     tags: tagsFinal,
+diff --git a/automation/cj_trending_import.mjs b/automation/cj_trending_import.mjs
+index d664cd8762..af4dda4a69 100644
+--- a/automation/cj_trending_import.mjs
++++ b/automation/cj_trending_import.mjs
+@@ -33,6 +33,7 @@ const LEDGER='dropship/cj_niche_done.txt';
+ // statt des Zustands. Ergebnis: am 27./28.08. erneut Produkte in 5 von 6 Kanaelen.
+ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
+ import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör = nur Onlineshop + Shop
++import { istErotik, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
+ import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
+ // nurLaden = Desinfektions-/Sterilisationsgerät (Biozid-Aussage) → nur Onlineshop + Shop (cj_publish.pubsNurLaden; Klasse dropship/DESINFEKTION-KLASSE-0512.md)
+ const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
+@@ -279,6 +280,7 @@ for(let page=PSTART;page<PSTART+PAGES;page++){
+  for(const p of list){
+   const nm=p.productNameEn||'';
+   if(!nm||done.has(String(p.pid))||BAN.test(nm)||akkuEinzeln(nm,p.categoryName||''))continue;   // 07.12.2026: mit CJ-Kategorie
++  { const eg=istErotik(nm,p.categoryName||''); if(eg){console.log(`  ⛔ erotik-tor pid=${p.pid} (${eg}) übersprungen: ${nm.slice(0,60)}`);continue;} }   // 🔞 21.12.2026: Erotik-Tor schon an der Liste (BAN «sex|adult|vibrat» kennt kein Bondage/Dildo/Butt Plug)
+   const _pp=(''+p.sellPrice).split('--'); const _lo=parseFloat(_pp[0])||0, _hi=parseFloat(_pp[1]||_pp[0])||_lo; if(_hi<1.5||_lo>90)continue;
+   // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): _hi/_lo sieht nur «a -- b» — «4.41-12.22» (ein Bindestrich) bliebe _hi=_lo. Darum die gemeinsame
+   // Entscheidung aus cj_preis.mjs (beide Schreibweisen). chf() preist mit der OBEREN Zahl; ab Faktor SPANNE_MAX (Standard 5; 0 = aus) nicht anlegen.
+@@ -328,6 +330,10 @@ for(const p of cand){
+  // 🔥 17.12.2026 Gefahrgut (automation/gefahrgut_regel.mjs, Folgeaufgabe 34): Brennstoff-Feuerzeug, Gas-Nachfüllung, Benzin-Motorgerät, Lasergravierer → nicht anlegen.
+  { const gg=gefahrgutSperre(title, p.productNameEn||d?.productNameEn||'', d?.description||'');
+    if(gg){ console.log('  ⛔ skip(gefahrgut)', gg.klasse, gg.stufe, '|', title.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
++ // 🔞 21.12.2026 Erotik-Tor (automation/erotik_regel.mjs, Regel data/erotik_regel.json): deutscher Titel ODER englischer CJ-Name/-Kategorie trifft
++ // → NICHT anlegen (Hausregel: keine Erotik-Ware). Vor dem DRY-Ausstieg; Ledger nur scharf.
++ { const eg=erotikTor({titel:title, cjName:p.productNameEn||d?.productNameEn||'', cjKategorie:d?.categoryName||p.categoryName||''});
++   if(eg){ console.log('  ⛔ skip(erotik-tor) pid='+p.pid, eg, '|', title.slice(0,50), '|', nm.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+  // Technik-Plausibilitaet — siehe automation/technik_plausibel.mjs (24.08.2026).
+  { const tw=technikWache(title, g.html||'');
+    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
