@@ -2,6 +2,8 @@
 (() => {
   "use strict";
   const games = {
+    lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
+    traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
     flug: ["Neon-Flug", "hostBtn", "roomInput", "joinForm", "✈"],
     wildnis: ["Neon Wildnis", "coopHost", "coopCode", "coopJoin", "♠"],
     dungeon: ["Neon Dungeon", "dHostBtn", "dCode", "dJoinBtn", "♜"],
@@ -9,9 +11,25 @@
     park: ["Neon-Park", "bHost", "iCode", "bJoin", "◎"],
     zusammen: ["Tempel der Zwei", "tHostBtn", "tCode", "tJoinBtn", "◇"],
   };
-  const initial = location.pathname.match(/neon-([a-z]+)/)?.[1];
+  const initial = location.pathname
+    .split("/")
+    .pop()
+    .replace(/^(neon-)|\.html$/g, "");
+  const minis = new Set();
+  for (const { s, n, e } of window.MixCatalog || []) {
+    if (!/^[a-z-]+$/.test(s)) continue;
+    minis.add(s);
+    games[s] = [n, null, null, null, e];
+  }
+  function path(key) {
+    return minis.has(key)
+      ? "/minispiele/" + key
+      : ["traumhaus", "lebenspfad"].includes(key)
+        ? "/" + key
+        : "/neon-" + key;
+  }
   const api = window.MP;
-  if (!api || !Object.hasOwn(games, initial)) return;
+  if (!api || (initial !== "online" && !Object.hasOwn(games, initial))) return;
   if (
     parent !== window &&
     new URLSearchParams(location.search).get("duo") === "1"
@@ -26,8 +44,15 @@
   }
   const tag = "__aban_pair1";
   let current;
+  window.KoopAnbinden = (wire) => {
+    current?.dispose();
+    current = room(wire, () => wire.retire?.());
+    return current;
+  };
   window.MP = Object.create(api);
-  for (const name of ["host", "join", "quick", "hostPublic", "_hostFixed"]) {
+  for (const name of initial === "traumhaus"
+    ? ["mehrHost", "joinMehr"]
+    : ["host", "join", "quick", "hostPublic", "_hostFixed"]) {
     window.MP[name] = (...args) => {
       const wire = api[name](...args);
       const first = Object.create(wire);
@@ -40,6 +65,10 @@
           if (!retired) return wire[method](...a);
         };
       let retired = false;
+      if (wire.gaeste)
+        wire.onMessage((m) => {
+          if (m?.t === "__da" || m?.t === "__weg") current?.roster?.();
+        });
       first.onMessage = (fn) =>
         wire.onMessage((d) => {
           if (!retired && d?.t !== tag) fn(d);
@@ -74,11 +103,13 @@
       dialog{margin:auto;width:min(355px,94vw);max-height:90dvh;overflow:auto;background:linear-gradient(145deg,#172944,#080f21 80%);color:#f6f8ff;border:1px solid #92dcff50;border-radius:24px;padding:20px;box-shadow:0 20px 90px #0009}
       dialog::backdrop{background:#02091eb3}
       small{font:bold 11px system-ui;letter-spacing:2px;color:#80f7de}h2{font:bold 22px system-ui;margin:8px 0}p{color:#c2ccdf;margin:0 0 14px}
-      section{display:grid;gap:7px}section button{text-align:left;display:flex;align-items:center;gap:13px}i{font:21px system-ui;color:#8ff8e2;width:24px;text-align:center}
+      section{display:grid;gap:7px;overflow-y:auto;max-height:49dvh;overscroll-behavior:contain}section h3{font-size:12px;letter-spacing:1px;color:#9bdedd;margin:8px 0 2px}section button{text-align:left;display:flex;align-items:center;gap:13px}i{font:21px system-ui;color:#8ff8e2;width:24px;text-align:center}
       #yes{background:#7af6df;color:#092938;justify-content:center}#back{width:100%;margin-top:9px;background:transparent}
     </style><button id="open" aria-label="Spiel wechseln"><b>⇄</b>Spiel</button>
     <dialog aria-labelledby="heading"><small></small><h2 id="heading"></h2><p></p><section></section><button id="back">Zurück</button></dialog>`;
     document.documentElement.append(root);
+    const fit = () => active?.fit?.();
+    addEventListener("resize", fit);
     const el = (s) => ui.querySelector(s),
       dialog = el("dialog"),
       tab = el("#open");
@@ -98,6 +129,7 @@
       el("h2").textContent = title;
       el("p").textContent = detail;
       el("section").replaceChildren();
+      el("section").scrollTop = 0;
       el("#back").disabled = false;
       el("#back").textContent = back;
       if (!dialog.open) dialog.showModal();
@@ -121,7 +153,11 @@
         offer = null;
       }
       clearTimeout(timer);
-      if (note) screen(note, "Ihr bleibt bei " + games[game][0] + ".");
+      if (note)
+        screen(
+          note,
+          "Ihr bleibt bei " + (games[game]?.[0] || "der Spielauswahl") + ".",
+        );
       else {
         dialog.close();
         active?.frame.focus();
@@ -144,8 +180,17 @@
         "Spiel wechseln",
         "Ihr bleibt zusammen. Die laufende Runde endet erst, wenn ihr beide bereit seid.",
       );
-      for (const key of Object.keys(games))
-        if (game !== key) option(games[key][0], () => propose(key), key);
+      for (const mini of [
+        minis.has(game) || initial === "online",
+        !(minis.has(game) || initial === "online"),
+      ]) {
+        const heading = document.createElement("h3");
+        heading.textContent = mini ? "20 MINISPIELE" : "ABENTEUER";
+        el("section").append(heading);
+        for (const key of Object.keys(games))
+          if (game !== key && minis.has(key) === mini)
+            option(games[key][0], () => propose(key), key);
+      }
     };
     function arm() {
       clearTimeout(timer);
@@ -186,21 +231,27 @@
             const w = f.contentWindow,
               d = w.document;
             if (
-              !w.MP ||
-              w.location.pathname.replace(/\.html$/, "") !== "/neon-" + o.key
+              (!w.MP && !minis.has(o.key)) ||
+              w.location.pathname.replace(/\.html$/, "") !== path(o.key)
             )
               throw Error();
             const s = (o.session = channel(o));
-            w.MP.host = w.MP.join = () => s;
-            const [, make, input, join] = games[o.key];
-            if (host) d.getElementById(make).click();
-            else {
-              const field = d.getElementById(input);
-              field.value = wire.code;
-              field.dispatchEvent(new w.Event("input", { bubbles: true }));
-              const button = d.getElementById(join);
-              if (button.tagName === "FORM") button.requestSubmit();
-              else button.click();
+            if (minis.has(o.key) || o.key === "lebenspfad") {
+              w.KoopStart(s, o.id);
+            } else {
+              w.MP.host = w.MP.join = () => s;
+              if (o.key === "traumhaus")
+                w.MP.mehrHost = w.MP.joinMehr = () => s;
+              const [, make, input, join] = games[o.key];
+              if (host) d.getElementById(make).click();
+              else {
+                const field = d.getElementById(input);
+                field.value = wire.code;
+                field.dispatchEvent(new w.Event("input", { bubbles: true }));
+                const button = d.getElementById(join);
+                if (button.tagName === "FORM") button.requestSubmit();
+                else button.click();
+              }
             }
             if (!s.listeners.length) throw Error();
             // Nach der Ladebestätigung entscheidet nur der Host über Start oder Abbruch.
@@ -216,7 +267,25 @@
         },
         { once: true },
       );
-      f.src = "/neon-" + o.key + ".html?duo=1";
+      if (minis.has(o.key)) {
+        // Identische Spielfeldabmessungen auch bei zwei verschiedenen Geräten.
+        o.fit = () => {
+          const scale = Math.min(innerWidth / 390, innerHeight / 720);
+          f.style.width = "390px";
+          f.style.height = "720px";
+          f.style.transformOrigin = "top left";
+          f.style.transform =
+            "translate(" +
+            (innerWidth - scale * 390) / 2 +
+            "px," +
+            (innerHeight - scale * 720) / 2 +
+            "px) scale(" +
+            scale +
+            ")";
+        };
+        o.fit();
+      }
+      f.src = path(o.key) + ".html?duo=1&seed=" + o.id.slice(1).split("-")[0];
       document.documentElement.append(f);
     }
     function channel(o) {
@@ -267,6 +336,9 @@
     function activate(o) {
       clearTimeout(timer);
       if (!active) {
+        wire.lockPair?.();
+        document.documentElement.style.background = "#081226";
+        document.documentElement.style.overflow = "hidden";
         retire();
         window.dispatchEvent(new Event("koopwechsel"));
         document.body.inert = true;
@@ -274,8 +346,11 @@
       } else {
         const old = active;
         active = null;
+        if (old.key === "traumhaus")
+          old.frame.contentWindow.dispatchEvent(new Event("koopwechsel"));
         old.frame.remove();
       }
+      o.fit?.();
       game = o.key;
       id = o.id;
       active = o;
@@ -284,7 +359,7 @@
       o.frame.inert = false;
       o.frame.style.opacity = "1";
       o.frame.style.pointerEvents = "auto";
-      document.title = games[game][0] + " · Koop";
+      document.title = (games[game]?.[0] || "der Spielauswahl") + " · Koop";
       dialog.close();
       o.frame.focus();
       o.session.update("connected");
@@ -299,12 +374,34 @@
       clearTimeout(timer);
       clearInterval(hello);
       offer?.frame?.remove();
+      removeEventListener("resize", fit);
       root.remove();
     }
     function receive(m) {
-      if (disposed || m?.t !== tag) return;
+      if (
+        disposed ||
+        m?.t !== tag ||
+        (wire.gaeste && wire.gaeste().length !== 1)
+      )
+        return;
+      if (m.op === "gruppe" && !host && initial === "traumhaus") {
+        compatible = false;
+        tab.hidden = true;
+        cancel();
+        clearInterval(hello);
+        return;
+      }
       if (m.op === "hi" || m.op === "ok") {
         if (m.op === "hi") send("ok");
+        if (!compatible && host && initial === "online" && !active && !offer) {
+          const key = new URLSearchParams(location.search).get("spiel");
+          setTimeout(() => {
+            if (!offer && !active && !disposed) {
+              if (minis.has(key)) propose(key);
+              else tab.click();
+            }
+          }, 100);
+        }
         compatible = true;
         clearInterval(hello);
         tab.hidden = false;
@@ -394,6 +491,18 @@
       active?.session.update(st);
     });
     handshake();
-    return { wire, dispose };
+    return {
+      wire,
+      dispose,
+      roster() {
+        if (wire.gaeste().length !== 1) {
+          send("gruppe");
+          compatible = false;
+          tab.hidden = true;
+          cancel();
+          clearInterval(hello);
+        } else handshake();
+      },
+    };
   }
 })();

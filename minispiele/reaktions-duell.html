@@ -150,9 +150,12 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var TOTAL = 5, NEED = 3;
   var arena = document.getElementById('arena');
   var startScreen = document.getElementById('startScreen');

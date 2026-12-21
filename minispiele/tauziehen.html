@@ -208,9 +208,12 @@ var GameLogic = (function(){
   return {state:state,step:step};
 }());
 </script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var $=function(id){return document.getElementById(id);};
   var game=GameLogic.state(),wins=[0,0],phase='idle',phaseEnd=0,lastTs=0;
   var pointers=[new Set(),new Set()],keys=new Set();
@@ -283,8 +286,8 @@ var GameLogic = (function(){
     e.preventDefault(); if(e.repeat) return; keys.add(k);sync();
   });
   window.addEventListener('keyup',function(e){keys.delete(e.key.toLowerCase());sync();});
-  window.addEventListener('blur',release);
-  document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
+  if(!window.DuoClock)window.addEventListener('blur',release);
+  if(!window.DuoClock)document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
   $('startBtn').addEventListener('click',reset); $('againBtn').addEventListener('click',reset);
   render(); requestAnimationFrame(loop);
 })();

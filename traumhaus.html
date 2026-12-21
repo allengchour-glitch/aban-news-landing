@@ -744,7 +744,9 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=2112b"></script>
+<script src="/js/mp.js?v=duo2"></script>
+<script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
+<script src="/js/koop-wechsel.js?v=2"></script>
 <script src="/js/traumhaus-profil.js?v=1"></script>
 <link rel="stylesheet" href="/js/traumhaus-stadt.css?v=3">
 <script src="/js/traumhaus-stadt.js?v=5"></script>
@@ -15453,7 +15455,8 @@ function onNetMsg(m){
     if(MPs.sendAn){MPs.sendAn(_hk,_hs);if(LOBBY.gestartet)MPs.sendAn(_hk,{t:"los"});}
     else{netSend(_hs);if(LOBBY.gestartet)netSend({t:"los"});}
     chatAdd("System",_hn+" baut jetzt mit!");if(running)hint(_hn+" ist dabei. Ihr seid jetzt zu "+["","","zweit","dritt","viert"][spielerZahl()]+".");
-    if(typeof kmAnAlle==="function")kmAnAlle();propsSenden();}
+    if(typeof kmAnAlle==="function")kmAnAlle();propsSenden();
+    if(MPs&&MPs.paired&&!LOBBY.gestartet)lobbyStarten();}
   /* Antwort fuer den Raum-Browser: ohne die bleibt der eigene Raum in MP.suche()
      unsichtbar, weil die Probe nur auf „__lobby" hoert. */
   else if(m.t==="__lobby?"&&mpHost)netSend({t:"__lobby",n:myName,p:spielerZahl()});
@@ -21136,7 +21139,14 @@ try{var vorhandenerStand=JSON.parse(localStorage.getItem(SAVE)||"null");
    Spiel (MPs=null bei running), schrieb der 6-s-Autosave den KOOP-Stand in den
    SOLO-Slot und zerstoerte den Solo-Spielstand. Slot wird jetzt beim Start
    eingefroren (window._saveSlot in startGame). */
-function saveGame(){if(window._profilWechsel)return;   /* nach einem Profilwechsel laedt die Seite neu: der alte Stand im Speicher darf nicht ins neue Profil */
+addEventListener("koopwechsel",function(){
+  if(running)saveGame();
+  window.koopBeendet=true;running=false;MUS.pause();
+  if(typeof radioAud!=="undefined"&&radioAud)radioAud.pause();
+  if(voice.stream)voice.stream.getTracks().forEach(function(t){t.stop()});
+  if(voice.call)voice.call.close();
+},{once:true});
+function saveGame(){if(window.koopBeendet||window._profilWechsel)return;   /* nach einem Profilwechsel laedt die Seite neu: der alte Stand im Speicher darf nicht ins neue Profil */
   if(MPs&&!mpHost)return;try{var _s=snapshot();_s.zt=Date.now();localStorage.setItem(window._saveSlot||(MPs?"th_save_coop":SAVE),JSON.stringify(_s));}catch(e){}} /* Runde 103: zt = wann zuletzt gespielt, fuer "Willkommen zurueck" */ /* 🩹 Schwarm-P1: Host sichert Koop-Haus unter eigenem Slot — vorher zerstörte EIN Reload alles */
 function startGame(){
   /* ⚠️ Wer schneller ist als die 9-Sekunden-Marke, startet in eine unaufgewaermte
@@ -21470,6 +21480,7 @@ function himmelFolgen(){
   if(window.sterne){window.sterne.position.copy(camera.position);window.sterne.updateMatrix();}
 }
 function loop(now){
+  if(window.koopBeendet)return;
   requestAnimationFrame(loop);
   var _roh=(now-last)/1000;                 /* echte Bildzeit — dt ist gedeckelt */
   var dt=Math.min(0.05,_roh)*(window._zeitFaktor||1);last=now;   /* 🎬 Zeitlupe (GTA-Einblendungen, Stunt) */

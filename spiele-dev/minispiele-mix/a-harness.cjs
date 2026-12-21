@@ -120,6 +120,10 @@ function loadGame(name, {bridge = true} = {}) {
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     const src = match[1].match(/\bsrc=["']([^"']+)["']/)?.[1];
     if (src) {
+      if (src.split('?')[0] === '/js/minispiele-mix/duo.js') {
+        assert.equal(loaders,1);
+        continue;
+      }
       if (presentation.length) {
         assert.equal(inlineSeen,false);
         assert.equal(src.split('?')[0],presentation.shift());

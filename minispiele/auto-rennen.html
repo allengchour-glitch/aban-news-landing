@@ -152,9 +152,12 @@ var GameLogic = (function(){
   return {car:car,step:step,shift:shift};
 }());
 </script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var canvas = document.getElementById('track');
   var ctx = canvas.getContext('2d');
   var msg = document.getElementById('msg');
@@ -248,8 +251,8 @@ var GameLogic = (function(){
     keys.add(k); if(k==='s') shift('red'); if(k==='l') shift('blue'); syncGas();
   });
   window.addEventListener('keyup',function(e){keys.delete(e.key.toLowerCase());syncGas();});
-  window.addEventListener('blur',release);
-  document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
+  if(!window.DuoClock)window.addEventListener('blur',release);
+  if(!window.DuoClock)document.addEventListener('visibilitychange',function(){if(document.hidden) release();});
   startBtn.addEventListener('click',startGame);
 
   // Drawing

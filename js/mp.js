@@ -684,6 +684,14 @@
     max = Math.max(2, Math.min(8, max || 4));
     var outer = mkSession("host", basis.code), slots = [], zu = false, _info = null, bereit = false, da = {}, pause = {};
     outer.multi = true; outer.max = max;
+    var fixedSlot = 0;
+    outer.lockPair = function () {
+      fixedSlot = outer.gaeste()[0];
+      if (!fixedSlot) return;
+      for (var k=1;k<max;k++) if(k!==fixedSlot && slots[k]) {
+        var old=slots[k]; slots[k]=null; old.close();
+      }
+    };
     try {
       Object.defineProperty(outer, "info", {
         get: function () { return _info; },
@@ -699,7 +707,7 @@
     function neuAuf(k) {
       if (zu) return;
       pause[k] = Math.min(10000, (pause[k] || 600) * 1.6);
-      setTimeout(function () { if (!zu && !slots[k]) haenge(k, MP._hostFixed(slotGameId(gameId, k), outer.code, outer._broker)); }, pause[k]);
+      setTimeout(function () { if (!zu && (!fixedSlot||fixedSlot===k) && !slots[k]) haenge(k, MP._hostFixed(slotGameId(gameId, k), outer.code, outer._broker)); }, pause[k]);
     }
     function haenge(k, sess) {
       slots[k] = sess; sess.info = _info;

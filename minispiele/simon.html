@@ -123,9 +123,13 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
-  var pads=[document.getElementById('g'),document.getElementById('r'),document.getElementById('y'),document.getElementById('b')];
+
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+  if(window.DuoClock)window.DuoClock.turn=()=>current+1;
+var pads=[document.getElementById('g'),document.getElementById('r'),document.getElementById('y'),document.getElementById('b')];
   var freq=[392,523,659,784]; // g r y b tones
   var statusEl=document.getElementById('status');
   var startBtn=document.getElementById('startBtn');

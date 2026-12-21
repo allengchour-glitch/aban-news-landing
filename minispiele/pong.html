@@ -91,9 +91,12 @@
   </div>
 </div>
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   var ov = document.getElementById("ov"), startBtn = document.getElementById("startBtn");
   var ptsEl = { 1: document.getElementById("ptsP1"), 2: document.getElementById("ptsP2") };
@@ -351,7 +354,7 @@
     draw();
     raf = requestAnimationFrame(loop);
   }
-  document.addEventListener("visibilitychange",function(){ lastFrame=null; active={}; });
+  if(!window.DuoClock)document.addEventListener("visibilitychange",function(){ lastFrame=null; active={}; });
 
   /* ---- Input: pointer/touch. Top half controls P2, bottom half controls P1 ---- */
   var active = {}; /* pointerId -> player */

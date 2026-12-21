@@ -166,9 +166,12 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
+<script src="/js/minispiele-mix/duo.js?v=1"></script>
 <script>
 (function(){
   "use strict";
+  const {Math,Date,performance,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval}=window.DuoClock||globalThis;
+
   var STARS = ["⭐","🌟","✨","💫"];
   var GAME_SECONDS = 30;
 
@@ -339,7 +342,7 @@
   document.getElementById("againBtn").addEventListener("click", startGame);
 
   // Safety: pause loop if tab hidden, resume by recomputing endAt offset
-  document.addEventListener("visibilitychange", function(){
+  if(!window.DuoClock)document.addEventListener("visibilitychange", function(){
     if(document.hidden && state.running){
       state._pausedRemain = state.endAt - performance.now();
       cancelAnimationFrame(state.rafId);
