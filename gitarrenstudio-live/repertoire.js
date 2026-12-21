@@ -85,6 +85,60 @@
       C4:0.75 H3:0.25 G3:0.5 E3:0.25 G3:0.25 A3:2`)
   ];
 
+  // Hörversuche für weitere Durchgänge, bezogen auf die Fassungen oben.
+  globalThis.BeatPhrasing = {
+    enten: [
+      'Beim Aufstieg von C über D und E zum F wechselt die Hand schon beim zweiten Ton die Saite. Wie gleichmäßig wächst die Lautstärke, wenn du die leere D-Saite etwas sanfter anschlägst?',
+      'Vier kurze A führen zweimal zum langen G. Beim ersten Mal kann der dritte Anschlag einen kleinen Akzent bekommen, beim zweiten der vierte. Welche Variante zieht dich stärker zum G?',
+      'Am Schluss wechselt die Melodie von der leeren D-Saite zum C auf der A-Saite. Wenn ein Finger der Anschlaghand beim C die D-Saite berührt, hörst du den Schlusston allein ausklingen.'
+    ],
+    freude: [
+      'Das erste G steht am Ende des Takts, das zweite gleich auf der nächsten Eins. Ein leiseres zweites G verbindet den Aufstieg mit dem Abstieg. Wie klingt die Stelle mit dem Akzent auf der Eins?',
+      'Vor dem ersten langen D teilen sich E und D zwei Schläge. Das E dauert drei Achtel, das kurze D nur eines. Wenn du den Achtelpuls leise mitsingst, hörst du genau, wo das zweite D einsetzt.',
+      'Die erste Hälfte endet auf der leeren D-Saite, die zweite auf dem gegriffenen C. Ein feines Vibrato in der zweiten Hälfte des langen C gibt dem Schluss eine andere Farbe als dem offenen D.'
+    ],
+    stern: [
+      'Am Anfang springt die Melodie vom zweiten C eine Quinte aufwärts zum G. Bei einem weicheren Anschlag der leeren G-Saite bleibt der Sprung deutlich, auch wenn beide Töne gleich laut klingen.',
+      'Die absteigenden Paare von G über F und E bis zum langen D kommen zweimal. Für ein Echo kann die Anschlaghand beim zweiten Durchgang näher zum Griffbrett wandern. Wie verändert sich der Klang bei gleicher Lautstärke?',
+      'Vom zweiten A geht es zurück zum langen G auf derselben Saite. Wie klingt das G, wenn du es einmal anschlägst und einmal durch Abziehen im zweiten Bund erzeugst? Besonders der Tonanfang verrät den Unterschied.'
+    ],
+    jakob: [
+      'Am Ende der ersten beiden Takte geht es vom E zurück zum C. Ein knapp abgedämpftes erstes C am Taktende lässt vor der Wiederholung etwas Luft. Wie deutlich hörst du dann die beiden C als getrennte Einsätze?',
+      'In der schnellen Figur folgen auf die vier Achtel G, A, G und F zwei Viertel. Wenn du auf dem E den Achtelpuls innerlich weiterzählst, behält das folgende C seinen Platz, auch bei sehr leisen Achteln.',
+      'Die Schlussfigur springt zwischen C und dem tieferen G hin und her. Beide liegen im dritten Bund auf benachbarten Saiten. Zwei getrennte Greiffinger erlauben dir, jede Saite genau beim Einsatz der anderen stumm zu schalten.'
+    ],
+    bells: [
+      'Die ersten drei E teilen sich in zwei Viertel und eine Halbe. Wie verändert sich der Schwung, wenn du die Viertel früher abdämpfst und die Halbe voll ausklingen lässt? Die drei Anschläge bleiben dabei an derselben Stelle.',
+      'Auf den Sprung vom E zum G folgt sofort das tiefere C. Wenn der Anschlagfinger beim C auf die leere G-Saite zurückkehrt, endet das G genau dort. Im Aufstieg von C über D zum langen E bleibt so jeder Ton einzeln hörbar.',
+      'Kurz vor Schluss stehen zwei schnelle E vor den beiden G. Ein leiser Aufschlag auf dem zweiten E kann den Akzent für das erste G freihalten. Wie deutlich bleibt das kurze E dabei hörbar?'
+    ],
+    elise: [
+      'Am Anfang wechseln sich die leere hohe E-Saite und das Dis im vierten Bund der H-Saite ab. Wenn ein Finger beim Dis die hohe Saite berührt, verschwindet die Reibung der beiden nahen Töne.',
+      'Nach dem ersten A liegt eine Sechzehntelpause vor dem tiefen C. Wie wirkt der folgende Aufstieg von C über E zum A, wenn du die Pause einmal ganz still lässt und einmal das erste A hineinklingen lässt?',
+      'Beim Aufstieg von E über Gis zum H führt der letzte Saitenwechsel auf die leere H-Saite. Wie verändert sich die Betonung, wenn du das Gis im ersten Bund der G-Saite hervorhebst und das H sehr weich anschlägst?'
+    ],
+    bach: [
+      'Die tiefsten Töne der vier Takte ergeben die Folge C, C, H und C. Wenn du diese Töne mit dem Daumen etwas hervorhebst, kannst du die Bewegung im Bass auch unter den schnellen Sechzehnteln verfolgen.',
+      'Im ersten Takt kommt die Gruppe G, C und E zweimal direkt hintereinander. Eine etwas leisere zweite Dreiergruppe klingt wie eine Antwort. Wie deutlich bleibt die Wiederholung, wenn alle sechs Anschläge gleich weit auseinanderliegen?',
+      'Ganz oben hörst du im Verlauf der vier Takte E, F, F und E. Das F liegt im ersten Bund der hohen E-Saite. Wie ähnlich klingen die Spitzentöne, wenn du das offene E etwas weiter über dem Griffbrett anschlägst?'
+    ],
+    kiesel: [
+      'Gleich am Anfang teilen sich das tiefe E und das G den ersten Schlag im Verhältnis drei zu eins. Wenn das G nur einen kurzen Impuls bekommt, hörst du das H auf der Zwei besonders deutlich.',
+      'Das erste D setzt zwischen der Zwei und der Drei ein und klingt einen ganzen Schlag. Wenn dein Fuß die Drei markiert, hörst du sie mitten im gehaltenen D. Wie wirkt danach der Einsatz des E auf der nächsten Achtel?',
+      'Im vierten Takt führt der Abstieg von H über A und G in eine Achtelpause. Ein Finger der Anschlaghand kann die leere G-Saite dort stoppen. Wie klar hebt sich das folgende E aus der Stille ab?'
+    ],
+    licht: [
+      'Die ersten drei Takte beginnen auf A, H und C und haben denselben Rhythmus. Wenn du nur die drei Anfangstöne etwas kräftiger spielst, hörst du den Aufstieg im Bass unter den schnellen Saitenwechseln.',
+      'Im vierten Takt trennt eine Sechzehntelpause das C vom H. Beide liegen auf der H-Saite. Ein Finger der Anschlaghand kann sie vor dem Lösen des Griffs berühren, damit das offene H erst nach der Pause erklingt.',
+      'Im fünften Takt führt das hohe E über ein kurzes G zum Fis. Wie klingt die Wendung mit einem Abziehen vom dritten zum zweiten Bund? Bei gleich lautem Fis lässt sich der weichere Tonanfang gut mit einem neuen Anschlag vergleichen.'
+    ],
+    own: [
+      'Welche Note deiner Melodie würdest du beim Singen am stärksten betonen? Wenn du diesen Akzent beim zweiten Durchgang um einen Ton verschiebst, hörst du, ob dieselbe Folge plötzlich in andere Gruppen zerfällt.',
+      'Bei zwei aufeinanderfolgenden Tönen kannst du die Länge des ersten variieren. Wie kurz darf er werden, bevor du zwischen den beiden Anschlägen eine Pause hörst? Der zweite Einsatz bleibt dabei an seinem Platz.',
+      'Eine kurze Stelle lässt sich einmal nah am Steg und einmal über dem Griffbrett spielen. Wenn du die Lautstärke beider Fassungen angleichst, hörst du besonders am Anfang jedes Tons, wie sich der Anteil der hellen Obertöne verändert.'
+    ]
+  };
+
   // Additive Saitensynthese. Je höher der Teilton, desto kürzer klingt er aus.
   // Zweipolige Rekursion spart trigonometrische Funktionen pro Sample.
   const banks = new WeakMap();
