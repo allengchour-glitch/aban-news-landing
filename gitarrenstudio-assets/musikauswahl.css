@@ -1,0 +1,94 @@
+/* Die Stücke scrollen unter den Filtern. Das Notenpult bleibt unabhängig. */
+#stuecke[open]:has(#stueckListe:not([hidden]) .maLieder){
+ display:flex;flex-direction:column;height:min(890px,calc(100dvh - 16px));gap:12px
+}
+#stueckListe:has(.maLieder){gap:10px;min-height:0;flex:1}
+#stueckListe:has(.maLieder)>*{flex:none}
+#stueckListe:has(.maLieder) button::before{content:none}
+#stueckListe .maLaden{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:13px;min-height:84px;padding:13px 15px;
+ color:#112619;background:radial-gradient(ellipse at 86% 115%,#cafb85 0,transparent 50%),linear-gradient(113deg,#65dfca,#a9efac);
+ border-radius:17px;line-height:1.2
+}
+#stueckListe .maLaden strong{font-size:19px;letter-spacing:-.03em}
+#stueckListe .maLaden small{margin-top:5px;color:#184834;font-weight:700;font-size:13px}
+#stueckListe .maUpload{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#133d32;color:#92f2cd}
+#stueckListe .maUpload svg{width:24px;height:24px}
+.maFilter{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+.maFilter label{display:flex;align-items:center;gap:7px;min-width:0;border-radius:11px;background:#0d1412;box-shadow:inset 0 0 0 1px #36433e;padding:0 10px;color:var(--grey)}
+.maFilter input{font:inherit;font-size:16px;border:0;outline:none;background:none;color:var(--text);min-width:0;width:100%;height:44px;padding:0}
+.maFilter label:focus-within{outline:2px solid var(--green)}
+.maFilter input::placeholder{color:var(--grey);font-size:14px}
+#stueckListe .maHerz{padding:0;justify-content:center;width:44px;min-height:44px;color:#a6b9b1;background:var(--soft);border-radius:11px}
+#stueckListe .maHerz svg{width:20px;height:20px}
+#stueckListe .maHerz[aria-pressed=true]{color:#ff9dbd;background:#452b37}
+#stueckListe .maHerz[aria-pressed=true] svg{fill:currentColor}
+.maStil{display:flex;gap:4px}
+#stueckListe .maStil button{color:#c4d1cb;flex:1 1 auto;justify-content:center;min-height:39px;padding:0 6px;font-size:13px;width:auto;border-radius:22px;white-space:nowrap}
+#stueckListe .maStil button[aria-pressed=true]{color:var(--ink);background:var(--tap)}
+.maStatus{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:31px;margin:-4px 2px -6px;color:var(--grey);font-weight:700;font-size:13px}
+#stueckListe .maStatus button{width:auto;min-height:31px;padding:0 4px;font-size:13px;background:none;color:var(--tap)}
+#stueckListe .maLieder{flex:1;min-height:120px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4d645b transparent;scroll-padding:6px}
+.maLied{display:flex;align-items:center;border-radius:14px;background:#1e2926;padding-right:3px;--cover:#b3ef91;--sillon:#234b3c}
+.maLied+.maLied{margin-top:6px}
+.maLied[data-stil=Groove]{--cover:#ffc47e;--sillon:#572d23}
+.maLied[data-stil=Akkorde]{--cover:#6ee0d3;--sillon:#163849}
+.maLied[data-stil=Solo]{--cover:#cfb9ff;--sillon:#452767}
+#stueckListe .maLied [data-stueck]{flex:1;min-width:0;justify-content:flex-start;background:none;gap:11px;padding:10px;line-height:1.25;overflow-wrap:anywhere}
+#stueckListe .maLied button{outline-offset:-3px}
+#stueckListe .maLied .maHerz{background:none;flex:none}
+#stueckListe .maCover{
+ display:grid;place-items:center;flex:none;width:44px;height:44px;color:var(--sillon);border-radius:10px;
+ background:repeating-radial-gradient(circle at 0 110%,transparent 0 5px,#0001 5px 7px),var(--cover)
+}
+#stueckListe .maLied small{font-size:12px;line-height:1.35;margin-top:4px}
+#stueckListe .maLied .stLaenge{flex:none;font-size:12px;color:#b3c3bb}
+#stueckListe .maLied .stLaenge svg{display:none}
+.maLieder p{font-size:15px;color:var(--grey);text-align:center;padding:25px;text-wrap:balance}
+@media(hover:hover){
+ #stueckListe .maLaden:hover{filter:brightness(1.08)}
+ #stueckListe .maLied:hover,#stueckListe .maStil button[aria-pressed=false]:hover{background:#2a3a35}
+ #stueckListe .maHerz:hover{color:#ff9dbd}
+}
+@media(max-width:415px){
+ #stueckListe .maLaden{gap:9px;padding:12px 10px}
+ #stueckListe .maUpload{width:40px;height:40px}
+ #stueckListe .maLaden small{font-size:12px}
+ #stueckListe .maLaden strong{font-size:17px}
+ #stueckListe .maLied [data-stueck]{gap:9px;padding:8px}
+ #stueckListe .maCover{width:37px;height:40px}
+ #stueckListe .maStil button{font-size:12px;padding:0 4px}
+}
+@media(max-width:359px){
+ #stueckListe .maLaden{grid-template-columns:auto 1fr}
+ #stueckListe .maLaden>svg,#stueckListe .maLied .stLaenge{display:none}
+ #stueckListe .maStil button{font-size:11px;padding:0 2px}
+ #stueckListe .maStil{gap:2px}
+ #stueckListe .maLied strong{font-size:15px}
+ #stueckListe .maFilter{gap:4px}
+}
+
+@media(max-height:500px) and (min-width:560px){
+ #stuecke[open]:has(#stueckListe:not([hidden]) .maLieder){width:min(910px,calc(100vw - 12px));gap:7px;padding:9px 12px}
+ #stueckListe:has(.maLieder){display:grid;grid-template-columns:max(250px,44%) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;gap:6px 12px}
+ #stueckListe .maLieder{grid-area:1/2/-1/3}
+ #stueckListe .maStatus{margin:0}
+ #stueckListe .maLaden{grid-template-columns:auto 1fr;gap:9px;padding:8px;min-height:62px}
+ #stueckListe .maUpload{width:35px;height:35px}
+ #stueckListe .maLaden>svg{display:none}
+ #stueckListe .maLaden strong{font-size:16px}
+ #stueckListe .maLaden small{font-size:11px}
+ #stueckListe .maFilter{gap:4px}
+ #stueckListe .maStil{gap:3px}
+ #stueckListe .maStil button{font-size:12px;padding:0 3px}
+}
+@media(max-height:500px) and (min-width:560px) and (max-width:690px){
+ #stueckListe .maLied .stLaenge{display:none}
+ #stueckListe .maLied [data-stueck]{gap:6px;padding:6px}
+ #stueckListe .maLied strong{font-size:14px}
+ #stueckListe .maLied small{font-size:11px}
+ #stueckListe .maCover{height:39px;width:33px}
+ #stueckListe .maStil button{font-size:11px;padding:0 1px}
+ #stueckListe .maFilter label{padding:0 5px}
+ #stueckListe .maFilter input::placeholder{font-size:12px}
+}

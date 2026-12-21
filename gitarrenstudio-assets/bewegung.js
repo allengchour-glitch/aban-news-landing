@@ -3,6 +3,7 @@ window.Handbild=(()=>{
   'use strict';
   const $=id=>document.getElementById(id);
   const canvas=$('nah'),photo=$('photo'),perspective=$('view');
+  const anzeige=window.Saitenanzeige?.(canvas);
   let speech=null,scene=null, view='bild', raf=0, line=null, current='', still=null, forced=false;
   let detail=null, manual=false, idle=0, sichtbar=true;
   // Leerlauf: auch ohne Ton atmet, blinzelt und wiegt sich der Lehrer leicht
@@ -22,6 +23,7 @@ window.Handbild=(()=>{
   function refresh(){
     photo.classList.toggle('hand',view!=='bild');
     canvas.hidden=view==='bild';
+    if(canvas.hidden){anzeige?.aus();anzeige?.kamera?.(false);}
     $('camBtns').hidden=canvas.hidden;
     $('nowPlaying').hidden=canvas.hidden;
     perspective.lastElementChild.textContent=canvas.hidden?'3D-Lehrer':'Übersicht';
@@ -320,11 +322,24 @@ window.Handbild=(()=>{
     return {gruppe,impuls:Math.tanh(impuls),anlauf,spannung,atmen,
       ort:gewicht>0?lage/gewicht:0,gewicht:ease(gewicht/.44)};
   }
+  // Nur echte Anschläge markieren, keinen alten Griff über die Pause
+  // hinweg. Bei Einzelnoten in der Lupe genau die gewählte Saite zeigen.
+  function hinweis(hit,items){
+    if(!anzeige)return null;
+    if(speech||!items.length)return anzeige.aus();
+    if(detail){
+      const c=items[0].c;
+      if(!chord(c)&&!SAITE[detail.symbol])return anzeige.aus();
+      return anzeige.zeige(c,Math.max(0,detail.offset),detail.einzeln);
+    }
+    if(!line)return anzeige.zeige(items[0].c,Infinity);
+    return hit.since<.66?anzeige.zeige(hit.before,hit.since):anzeige.aus();
+  }
   function paint(){
     halt();
     if(view==='bild'||!scene||window.GriffTrainer?.offen)return;
     const p=detail||line||still;
-    if(!p)return;
+    if(!p){anzeige?.aus();return}
     const now=(speech||line)?(line?.now||Sound.audible)():0;
     const elapsed=now-((speech||line)?.start??0);
     if(line?.bis!=null&&elapsed>=line.bis){stop();return}
@@ -450,6 +465,8 @@ window.Handbild=(()=>{
         motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
+        makro:anzeige?.kamera?.(!detail&&(view==='links'||view==='rechts')),
+        tonspur:hinweis(hit,items),
         klang:!talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit,detail):null,
         ziel,vorgriff,anweisung,playing:!!line,detail:speech?null:detail,
         impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
@@ -482,8 +499,8 @@ window.Handbild=(()=>{
     if(line?.bis!=null){line=null;halt()}
     current=pattern;
     const dt=240/bpm/steps,items=data(pattern,dt,1);
-    if(!items.length)return;
-    const offset=items[0].t;
+    // Auch ein leerer Takt ersetzt die vorherige Griffanzeige.
+    const offset=items[0]?.t??0;
     for(const e of items)e.t-=offset;
     still={items,speed:bpm/60};
     if(!defer)paint();
@@ -495,6 +512,10 @@ window.Handbild=(()=>{
       first:data(pattern,interval,2,steps),period:interval*pattern.length,loop:repeat===Infinity,
       cycle:(turn.cycle||repeat)*pattern.length*interval,duration:repeat*pattern.length*interval,
       listenAt:(turn.play??Infinity)*pattern.length*interval};
+    // Bei importierten Melodien liegen die Einsätze zwischen den Rasterpunkten.
+    if(repeat===1 && clock.zeiten?.length===line.items.length){
+      line.items.forEach((ton,i)=>{ton.t=clock.zeiten[i];});
+    }
     speech=null;
     if(view==='bild'&&!forced&&window.Nah)show('lehrer');
     else paint();

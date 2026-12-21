@@ -1,0 +1,54 @@
+/* Transparent für Berührungen. Dieselbe Anzeige wandert mit der Leinwand. */
+#saitenanzeige{
+ --farbe:#8ffae0;position:absolute;z-index:3;bottom:7px;left:50%;transform:translateX(-50%);
+ pointer-events:none;display:flex;align-items:center;gap:8px;padding:3px 9px 3px 3px;
+ color:#f3faf7;background:#071613ef;border:1px solid #b7ffeb4a;border-radius:11px;
+ font-size:clamp(12px,1.4vw,15px);font-weight:700;line-height:1.1;white-space:nowrap;
+ font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #030b0a33
+}
+#saitenanzeige b{display:grid;place-items:center;min-width:2em;height:1.8em;padding:0 .42em;color:#082119;background:var(--farbe);border-radius:7px;font-size:1.08em}
+#saitenanzeige strong{color:var(--farbe)}
+#saitenanzeige span:first-of-type{display:grid;gap:2px;width:16px;flex:none}
+#saitenanzeige i{height:1px;background:#89a099}
+#saitenanzeige i.an{background:var(--farbe);box-shadow:0 0 0 .5px var(--farbe)}
+#saitenanzeige[data-ton=K]{--farbe:#ffbe6e}
+#saitenanzeige:is([data-ton=N],[data-ton=S]){--farbe:#ffabbe}
+#saitenanzeige:is([data-ton=g],[data-ton=X]){--farbe:#9bddff}
+#photo:not(.grossBild) #saitenanzeige{bottom:72px}
+#photo.grossBild #saitenanzeige{grid-area:1/1/2/3;bottom:9px;font-size:clamp(13px,1.55vw,18px)}
+#photo.ohnePult #saitenanzeige,#photo:not(.hand) #saitenanzeige{display:none}
+.liveView #saitenanzeige{bottom:27px}
+.liveHand #saitenanzeige{bottom:9px}
+@media(max-width:660px){
+ #photo:not(.grossBild) #saitenanzeige{bottom:64px}
+}
+@media(orientation:landscape) and (min-width:545px){
+ #photo.grossBild:not(.ohnePult) #saitenanzeige{grid-area:1/1/-1/2;bottom:1px}
+ #photo.grossBild:has(#grossRaster:not([hidden])) #saitenanzeige{bottom:calc(52px + 6 * var(--saite))}
+ #photo.grossBild:has(#grossRaster:not([hidden],.mitBund)) #saitenanzeige{bottom:52px}
+}
+@media(max-width:359px),(orientation:landscape) and (max-width:675px){
+ #saitenanzeige{font-size:11px;gap:5px}
+ #stBild #saitenanzeige span:first-of-type,.liveView #saitenanzeige span:first-of-type{display:none}
+}
+/* Im verkleinerten Live-Fenster bleibt bei wenig Höhe nur das Licht.
+   Die zusätzliche Zeile würde dort die Hand verdecken. */
+@media(max-height:480px){
+ #pop:not(.liveBild) .bc:is(.liveShowing,.liveMeasuring) #saitenanzeige{display:none}
+}
+#handnah,#musikraum #handnah{
+ position:absolute;z-index:4;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;
+ background:#08120fdc;color:#eff8f5;border:1px solid #ffffff42;border-radius:20px;
+ min-height:36px;min-width:38px;font-size:12px;padding:0 10px;box-shadow:0 2px 6px #0002
+}
+#handnah svg,#musikraum #handnah svg{width:17px;height:17px}
+#handnah[aria-pressed=true],#musikraum #handnah[aria-pressed=true]{color:#10201b;background:#8ffae0}
+#handnah[aria-pressed=true] path{d:path("M15 15l6 6M7 10h6")}
+#photo #handnah{left:50%;transform:translateX(-50%);top:10px}
+#photo.grossBild #handnah{top:var(--randO);min-height:42px;grid-area:1/1/2/3}
+#photo.ohnePult #handnah,#photo:not(.hand) #handnah,#pop #handnah{display:none}
+@media(max-width:400px),(max-height:480px){
+ #handnah,#musikraum #handnah{padding:0 8px}
+ #handnah span{display:none}
+ #photo.grossBild #handnah span{display:inline}
+}

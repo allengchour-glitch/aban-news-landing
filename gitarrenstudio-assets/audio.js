@@ -271,6 +271,31 @@
     });
     return true;
   }
+  // Freie Übestelle. Alle Saiten und die Antwortpause auf einer Audiouhr
+  // planen, auch wenn der Browser beim ersten Laden mehrere Töne dekodiert.
+  async function vorspiel(folge, klicks = []) {
+    stop();
+    const id = generation;
+    const bereit = unlock();
+    const stimmen = await Promise.all(folge.map(e =>
+      Promise.all(e.griff.map(([nr,bund]) => saite(nr,bund)))));
+    const klick = klicks.length ? await sample('click') : null;
+    await bereit;
+    if (id !== generation) return null;
+    const start = now()+.055;
+    for (const [i,e] of folge.entries()) {
+      const griff = stimmen[i];
+      griff.forEach(({buffer,rate,nr},j) => {
+        const at = start+e.zeit+.014*j;
+        const pegel = (.91+.07*(i%4===0)) / Math.sqrt(griff.length);
+        const ton = play('vorlage',buffer,at,pegel,{rate,nr,staerke:.97,damp:false});
+        release(ton,Math.max(at+.026,start+e.bis-.02),.03);
+      });
+    }
+    for (const zeit of klicks) play('click',klick,start+zeit,.42,{damp:false});
+    return start;
+  }
+
   function pad(symbol,amTon) { return hit(symbol,0,amTon); }
 
   async function tone(symbol, frets, amTon) {
@@ -482,6 +507,6 @@
     for(const node of playing)if(node.vorgabe&&node.at<=t&&node.end>t)return true;
     return false;
   }
-  window.Sound = Object.freeze({tab, gewicht, unlock, griff, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  window.Sound = Object.freeze({tab, gewicht, unlock, griff, vorspiel, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     bewegungszeit, paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();
