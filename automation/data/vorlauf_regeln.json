@@ -23,6 +23,15 @@
     "pinterest": 90,
     "threads": 120
   },
+  "sperrfenster": {
+    "_doku": "21.12.2026 (dropship/METRICOOL-AUTOMATIK-2112.md): Zürcher Ortszeit [von, bis), zu der ein Netz NICHT geplant wird. YouTube: das Upload-Kontingent des Metricool-Projekts ist vor der Neufüllung um Mitternacht Pazifikzeit (09:00 Zürich, in den Wochen zwischen den Zeitumstellungen 08:00) oft erschöpft — 3 von 8 Shorts der Stunde 07 scheiterten («Quota exceeded … Video Uploads per day»), 0 von 61 zu anderen Stunden (01.11.–21.12.2026). Geprüft von automation/metricool_zeiten.py (Raster aus dem Schnappschuss + Ampel METRICOOL-ZEITEN); social_vorlauf.py liest das Raster über metricool_zeiten.",
+    "youtube": [
+      [
+        "05:00",
+        "09:05"
+      ]
+    ]
+  },
   "raster": {
     "tiktok": [
       "08:05",

@@ -1,0 +1,584 @@
+{
+  "_hinweis": "Inventar der verbundenen claude.ai-Konnektoren (ListConnectors). Werkzeug tools/konnektoren_inventar.py (--zeile, --pruefen, --abgleich); Ablauf dropship/KONNEKTOREN-AUTOMATIK-2112.md. Kein At-Zeichen (Mailadressen), keine Personendaten, keine Schlüssel; Werbekonto-IDs sind erlaubt.",
+  "bericht": "dropship/KONNEKTOREN-AUTOMATIK-2112.md",
+  "gemessen_utc": "2026-12-21T17:44:28Z",
+  "abgleich_datum": "2026-12-21",
+  "konnektoren": [
+    {
+      "name": "Shopify",
+      "kurz": "Shopify",
+      "zweck": "Bestellungen, Produkte und Kennzahlen des Shops lesen; Zustandsspeicher der Routinen (Metafelder bestellwache, lage)",
+      "in_automatik": "ja",
+      "wo": [
+        "Routine: LuxeStyle: Bestellwächter [trig_01WN8eRRFJ5q4qEegtgoQTzg]",
+        "Routine: LuxeStyle: Lagebeurteilung [trig_017r619TeGtaS9Rsjjw24E96]",
+        "Routine: KI-Büro auffrischen [trig_0111wEXMJw4N3ZWyiWskPt5F]",
+        "automation/bestell_ampel.py"
+      ],
+      "rhythmus": "Bestellwächter 08:20 und 18:20, Lagebeurteilung 07:33, KI-Büro 07:16 (Zürich, je frische Sitzung); der Aufseher liest stündlich über die Admin-API",
+      "kosten_grenze": "im Shopify-Abo; die Routinen schreiben nur ihre eigenen Metafelder, nie Produkte, Bestellungen, Rabatte oder das Theme",
+      "stand_datum": "2026-12-21",
+      "hinweis": "run-analytics-query steht nicht mehr in der Werkzeugliste: ShopifyQL über graphql_query (shopifyqlQuery). Bestellwächter und Lagebeurteilung tragen je 19 Konnektoren und brauchen 1 bzw. 2 (get_trigger 21.12.)."
+    },
+    {
+      "name": "Metricool Social Media Management",
+      "kurz": "Metricool",
+      "zweck": "Social-Planer (Instagram, Facebook, Threads, TikTok, YouTube, Pinterest) und Kennzahlen; Werbezahlen Google/TikTok als zweiter Leseweg",
+      "in_automatik": "ja",
+      "wo": [
+        "automation/social_autopilot.sh",
+        "automation/metricool-schedule.mjs",
+        "automation/metricool_planer_wache.py",
+        "automation/social_lernen.mjs",
+        "Routine: Selbstlernen Werbestil [trig_01D6CAfpv4LjfFFd3K6QwXyP]"
+      ],
+      "rhythmus": "Poster nach Takt über den REST-Schlüssel (Reel 12 h, TikTok 6 h, Shorts 8 h, Karussell 24 h, Pinterest 48 h); Planer-Wache stündlich; Lernen alle 6 h; der Konnektor selbst wöchentlich Mo 07:17 Zürich",
+      "kosten_grenze": "im Metricool-Abo; über den Konnektor NIE createScheduledPost oder updateScheduledPost (umgeht Ledger und Doppelpost-Sperre); nur Videos, Karussells, Pins",
+      "stand_datum": "2026-12-21",
+      "hinweis": "Marke 6227837: Google Ads 7198263241 und TikTok Ads 7691398659300179974 verbunden, Meta Ads nicht (Späher 21.12.). Die KI-Büro-Routine erwartet Metricool, hat den Konnektor aber nicht angehängt (get_trigger 21.12.)."
+    },
+    {
+      "name": "HYPD AI for Google Ads, Google Analytics, Meta Ads/Facebook Ads, Keyword Planner & Merchant Center",
+      "kurz": "HYPD",
+      "zweck": "Werbekonten, Merchant Center und GA4 lesen; Werbeänderungen nur als Entwurf",
+      "in_automatik": "ja",
+      "wo": [
+        "Routine: Werbe-Wache täglich",
+        "automation/ads_wache_auswerten.py",
+        "tools/ads_wache.md",
+        "automation/merchant_sperren_klassen.py"
+      ],
+      "rhythmus": "täglich 20:08 UTC in der Werbe-Wache (Kette bis zum Werbe-Neustart 26.12. bzw. 04.01.2027, danach Kontrolle alle 8 h); Merchant-Sperren-Stand durch die Sitzung",
+      "kosten_grenze": "Tarif Starter; Lesen frei, Recherche-Budget 500 je Monat (128 verbraucht, Preis je Aufruf ungeprüft); Schreiben NUR als Entwurf mit dem wörtlichen Ja des Betreibers zum gezeigten Entwurf",
+      "stand_datum": "2026-12-21",
+      "hinweis": "Ausgewählt (gemessen 21.12.): Google Ads 7198263241, Merchant 5797470070, GA4 561291627, Meta act_1009159934884793, Microsoft 189309385; Search Console und Tag Manager verbunden, aber nicht ausgewählt; der Instagram-Boost läuft über ein anderes Meta-Konto (1015994337542948)."
+    },
+    {
+      "name": "OpenSEO",
+      "kurz": "OpenSEO",
+      "zweck": "Search Console lesen (Seiten, Suchbegriffe, Klicks) und Index-Anträge",
+      "in_automatik": "ja",
+      "wo": [
+        "tools/gsc_schnappschuss.py",
+        "dropship/_gsc_seiten.json",
+        "tools/index_runde.py",
+        "Routine: LuxeStyle: Autonome Verbesserungsrunde [trig_01XDyghjogoXy7aZ5MvJri1m]"
+      ],
+      "rhythmus": "täglich in der Verbesserungsrunde (Schnappschuss, Index-Runde nach 05:00 UTC)",
+      "kosten_grenze": "1 Credit übrig (gemessen 21.12.): nur Gratis-Funktionen (Search Console lesen, inspect_urls, IndexNow); keine Recherche-Aufrufe",
+      "stand_datum": "2026-12-21",
+      "hinweis": "Audit-Crawler-Signatur läuft am 08.01.2027 ab (Erinnerung trig_019VQahr7GnQk5bvFbpFjG7F am 05.01.)."
+    },
+    {
+      "name": "Klaviyo",
+      "kurz": "Klaviyo",
+      "zweck": "Warenkorb- und Willkommens-Flows prüfen, Anlass-Kampagnen als Entwurf",
+      "in_automatik": "ja",
+      "wo": [
+        "automation/klaviyo_flow_pruefen.py",
+        "dropship/_klaviyo_flow_stand.json",
+        "automation/saison_wache.py"
+      ],
+      "rhythmus": "Stand-Datei misst die Sitzung (Grenze 7 Tage, Zeile KLAVIYO-WARENKORB stündlich); Anlass-Entwürfe über die Saison-Wache",
+      "kosten_grenze": "Gratis-Tarif; Kampagnen nur als ENTWURF, Senden = Betreiber; keine Profile ändern",
+      "stand_datum": "2026-12-21",
+      "hinweis": "15 Flows, 4 live; Newsletter-Liste 22 Profile; letzte Kampagne 29.11. (Späher 21.12.). Stand-Datei vom 15.12."
+    },
+    {
+      "name": "TikTok Ads",
+      "kurz": "TikTok Ads",
+      "zweck": "Werbekonto lesen (Ausgaben, Klicks) für die Werbe-Wache",
+      "in_automatik": "ja",
+      "wo": [
+        "Routine: Werbe-Wache täglich",
+        "dropship/ADS-AUTOMATION-2112.md"
+      ],
+      "rhythmus": "täglich in der Werbe-Wache (report_integrated_get)",
+      "kosten_grenze": "Konto 7691398659300179974 (gemessen 21.12.); schreibt OHNE Freigabe im Werkzeug: darum nur lesen, ausser innerhalb des Deckels CHF 10 je Tag über alle Plattformen; nie Guthaben nachladen",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Gmail",
+      "kurz": "Gmail",
+      "zweck": "Postfach lesen (CJ-Support, Rechnungen, Kundenanfragen) und Entwürfe",
+      "in_automatik": "ja",
+      "wo": [
+        "Routine: CJ-Zahlungswache [trig_018pcfjdDQdm33wLCx3yd1bq]",
+        "Routine: LuxeStyle: Lagebeurteilung [trig_017r619TeGtaS9Rsjjw24E96]",
+        "Routine: Buchhaltung: Monatslauf [trig_01RmUDXibLKWqJuq4e8rekae]"
+      ],
+      "rhythmus": "alle 3 h 07:42 bis 22:42 Zürich (Zahlungswache), täglich 07:33 (Lagebeurteilung), monatlich am 4. (Buchhaltung)",
+      "kosten_grenze": "privates Postfach des Betreibers: lesen und Entwürfe; Mails an Einzelpersonen, Behörden und Fortura nur als fertiger Entwurf (Dauerfreigabe 15.12.)",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Zoho Mail",
+      "kurz": "Zoho Mail",
+      "zweck": "Geschäftspostfach lesen; Nachfragen an den CJ-Support senden",
+      "in_automatik": "ja",
+      "wo": [
+        "Routine: CJ-Zahlungswache [trig_018pcfjdDQdm33wLCx3yd1bq]",
+        "automation/cj_nachfrage_queue.py",
+        "automation/zoho_mail.py"
+      ],
+      "rhythmus": "alle 3 h in der Zahlungswache (Schritt 4b); Wiedervorlagen nach Termin",
+      "kosten_grenze": "sendet als Geschäftsadresse NUR an den CJ-Support (Regel 16.12.); alles andere lesen oder Entwurf",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Google Drive",
+      "kurz": "Drive",
+      "zweck": "Buchhaltung: Belege lesen, Aufstellung ablegen",
+      "in_automatik": "ja",
+      "wo": [
+        "Routine: Buchhaltung: Monatslauf [trig_01RmUDXibLKWqJuq4e8rekae]",
+        "dropship/BUCHHALTUNG-STEUERN.md"
+      ],
+      "rhythmus": "monatlich am 4. um 08:47 Zürich, erster Lauf 04.01.2027",
+      "kosten_grenze": "nur der Ordner «LuxeStyle Buchhaltung»; Tabellen nie ins Repo",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "#memory",
+      "kurz": "#memory",
+      "zweck": "private Sicherung der Routine-Prompts (Notizen luxestyle-erinnerungen-sicherung)",
+      "in_automatik": "ja",
+      "wo": [
+        "dropship/ERINNERUNGEN-SICHERUNG.tsv",
+        "tools/erinnerungen_vergleich.py",
+        "Routine: LuxeStyle: Autonome Verbesserungsrunde [trig_01XDyghjogoXy7aZ5MvJri1m]"
+      ],
+      "rhythmus": "jede Verbesserungsrunde (Erinnerungen-Sonde, Schritt 9); Prompt-Kopie bei jeder neuen Routine",
+      "kosten_grenze": "Gratis-Plan (Notiz bis 10'000 Zeichen); nur auf Anweisung speichern, nie teilen",
+      "stand_datum": "2026-12-21",
+      "hinweis": "14 Notizen «luxestyle» (Späher 21.12.); die Prompts von Keepalive und Meta-One-Entscheid fehlen dort noch."
+    },
+    {
+      "name": "Firecrawl",
+      "kurz": "Firecrawl",
+      "zweck": "Preisvergleich mit dem Schweizer Markt (Suche und Seiten lesen)",
+      "in_automatik": "ja",
+      "wo": [
+        "automation/firecrawl_preisvergleich.py",
+        "automation/engine_keepalive.sh",
+        "dropship/PREISVERGLEICH.md"
+      ],
+      "rhythmus": "täglich im Keepalive über den REST-Schlüssel (40 Produkte je Lauf); der Konnektor selbst nur von Hand",
+      "kosten_grenze": "Hobby 5'000 Credits je Monat, 1'261 übrig (gemessen 21.12. 17:38 UTC), Reserve 1'500: der Preisvergleich ruht bis zum Reset 24.12. 16:51 UTC; kein Agent-Auftrag",
+      "stand_datum": "2026-12-21",
+      "reset_datum": "2026-12-24",
+      "hinweis": "Ob der Konnektor dasselbe Guthaben nutzt wie der REST-Schlüssel, ist ungeprüft."
+    },
+    {
+      "name": "vidIQ",
+      "kurz": "vidIQ",
+      "zweck": "Hook- und Titel-Ideen, Instagram- und TikTok-Kennzahlen",
+      "in_automatik": "hand",
+      "wo": [],
+      "rhythmus": "auf Zuruf; nach dem Reset höchstens 1 Hook-Abfrage je Woche im Selbstlernen-Lauf",
+      "kosten_grenze": "4 Zusatz-Credits, Plan 0 von 150 (gemessen 21.12.), neu am 24.12. 07:24 UTC; nie Video-, Stimmen- oder Bild-Generierung, nie veröffentlichen",
+      "stand_datum": "2026-12-21",
+      "reset_datum": "2026-12-24",
+      "hinweis": "Die Meta-One-Erinnerung (23.12.) nennt vidiq_ig_profile «falls verfügbar»."
+    },
+    {
+      "name": "Semrush",
+      "kurz": "Semrush",
+      "zweck": "alte Schnappschüsse; Wettbewerb und Suchbegriffe",
+      "in_automatik": "hand",
+      "wo": [
+        "dropship/semrush"
+      ],
+      "rhythmus": "auf Zuruf",
+      "kosten_grenze": "Abo gekündigt; Berichte kosten API-Einheiten: keine Berichte ohne Betreiber",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Adspirer Ads & Performance Marketing Agent",
+      "kurz": "Adspirer Agent",
+      "zweck": "Google Ads ohne Rückfrage schreiben (einziger Weg ohne Betreiber-Ja)",
+      "in_automatik": "gesperrt",
+      "wo": [
+        "dropship/ADS-AUTOMATION-2112.md"
+      ],
+      "rhythmus": "ab 04.01.2027 nur fürs Schreiben bei Google",
+      "kosten_grenze": "Gratis 15 Aufrufe je Monat, gemeinsam für alle drei Adspirer-Konnektoren: 15 von 15 verbraucht (gemessen 21.12.); frei bleiben get_usage_status, get_connections_status, search_tools, get_tool_schema; ab 04.01.2027 nur fürs Schreiben bei Google aufsparen",
+      "stand_datum": "2026-12-21",
+      "reset_datum": "2027-01-04"
+    },
+    {
+      "name": "Adspirer Marketing Analytics & Attribution",
+      "kurz": "Adspirer Analytics",
+      "zweck": "Werbe-, GA4- und Search-Console-Berichte lesen (gleiches Kontingent)",
+      "in_automatik": "gesperrt",
+      "wo": [
+        "dropship/ADS-AUTOMATION-2112.md"
+      ],
+      "rhythmus": "—",
+      "kosten_grenze": "Gratis 15 Aufrufe je Monat, gemeinsam für alle drei Adspirer-Konnektoren: 15 von 15 verbraucht (gemessen 21.12.); frei bleiben get_usage_status, get_connections_status, search_tools, get_tool_schema; ab 04.01.2027 nur fürs Schreiben bei Google aufsparen",
+      "stand_datum": "2026-12-21",
+      "reset_datum": "2027-01-04"
+    },
+    {
+      "name": "Adspirer Search Ads",
+      "kurz": "Adspirer Search",
+      "zweck": "Google- und Microsoft-Suchanzeigen lesen und schreiben (gleiches Kontingent)",
+      "in_automatik": "gesperrt",
+      "wo": [
+        "dropship/ADS-AUTOMATION-2112.md"
+      ],
+      "rhythmus": "—",
+      "kosten_grenze": "Gratis 15 Aufrufe je Monat, gemeinsam für alle drei Adspirer-Konnektoren: 15 von 15 verbraucht (gemessen 21.12.); frei bleiben get_usage_status, get_connections_status, search_tools, get_tool_schema; ab 04.01.2027 nur fürs Schreiben bei Google aufsparen",
+      "stand_datum": "2026-12-21",
+      "reset_datum": "2027-01-04"
+    },
+    {
+      "name": "Opus Growth",
+      "kurz": "Opus Growth",
+      "zweck": "Werbekonten lesen und schreiben (Testphase abgelaufen)",
+      "in_automatik": "gesperrt",
+      "wo": [
+        "Routine: Buchhaltung: Monatslauf [trig_01RmUDXibLKWqJuq4e8rekae]"
+      ],
+      "rhythmus": "—",
+      "kosten_grenze": "gesperrt (Abo nötig): nicht aufrufen",
+      "stand_datum": "2026-12-21",
+      "hinweis": "Der Buchhaltungs-Prompt liest die Werbekonten noch «lesend (Opus Growth)» (get_trigger 21.12.): vor dem 04.01.2027 auf HYPD, Metricool und TikTok Ads umstellen."
+    },
+    {
+      "name": "AnythingMCP",
+      "kurz": "AnythingMCP",
+      "zweck": "Brücke zu weiteren Geschäfts-APIs",
+      "in_automatik": "gesperrt",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "Testphase am 18.11.2026 abgelaufen (Späher 21.12.); kein Abo",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Higgsfield",
+      "kurz": "Higgsfield",
+      "zweck": "KI-Bilder und -Videos",
+      "in_automatik": "gesperrt",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "0 Credits, Tarif free (gemessen 21.12.); kann bei TikTok veröffentlichen (tiktok_prepare_publish): nie",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Apollo.io",
+      "kurz": "Apollo",
+      "zweck": "B2B-Kontakte (B2B ist aus)",
+      "in_automatik": "gesperrt",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "verlangt eine Anmeldung, in der Sitzung nicht nutzbar (21.12.); Betreiber 15.09.: B2B sein lassen",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "TikTok for Business",
+      "kurz": "TikTok4Business",
+      "zweck": "zweiter Zugang zum selben Werbekonto wie TikTok Ads",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "Doppel zu TikTok Ads; kann Kampagnen anlegen und schalten: nicht nutzen",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Cloudinary",
+      "kurz": "Cloudinary",
+      "zweck": "Bilder und Videos ablegen und umwandeln",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "Free, 0.34 von 25 Credits, 393 Dateien (gemessen 21.12.); seit dem Grow-Plan kein Bedarf",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Google Calendar",
+      "kurz": "Kalender",
+      "zweck": "Fristen, die nur der Betreiber erledigen kann, als Termine",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "privater Kalender des Betreibers: nur mit seinem Ja",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Google Docs",
+      "kurz": "Docs",
+      "zweck": "Dokumente",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bedarf: Berichte liegen im Repo",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Google Sheets",
+      "kurz": "Sheets",
+      "zweck": "Tabellen",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bedarf: Ledger liegen im Repo",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Google Slides",
+      "kurz": "Slides",
+      "zweck": "Folien",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bedarf",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Google Cloud BigQuery",
+      "kurz": "BigQuery",
+      "zweck": "Datenlager",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bedarf; Abfragen können kosten",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Coupler.io",
+      "kurz": "Coupler",
+      "zweck": "Daten-Pipelines (0 Datasets, Späher 21.12.)",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bedarf",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Canva",
+      "kurz": "Canva",
+      "zweck": "Grafiken (0 Brand Kits, Späher 21.12.)",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "Reels und Karussells kommen aus der eigenen ffmpeg-Strecke; KI-Funktionen kosten",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Adobe for creativity",
+      "kurz": "Adobe",
+      "zweck": "Bild- und Videobearbeitung",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "KI-Funktionen kosten; eigene Strecke reicht",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Figma",
+      "kurz": "Figma",
+      "zweck": "Entwürfe",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bedarf",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Picsart Media Studio",
+      "kurz": "Picsart",
+      "zweck": "Bild- und Videobearbeitung",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "5 Credits, neu am 28.12. 16:48 UTC (gemessen 21.12.); kann veröffentlichen (picsart_social_publish): nie",
+      "stand_datum": "2026-12-21",
+      "reset_datum": "2026-12-28"
+    },
+    {
+      "name": "Notion",
+      "kurz": "Notion",
+      "zweck": "Notizen und Wikis",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Slack",
+      "kurz": "Slack",
+      "zweck": "Nachrichten",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop; nichts senden",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Asana",
+      "kurz": "Asana",
+      "zweck": "Aufgaben",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "HubSpot",
+      "kurz": "HubSpot",
+      "zweck": "CRM",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop; kann Social-Posts anlegen (manage_social_posts): nie",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Dropbox",
+      "kurz": "Dropbox",
+      "zweck": "Dateien",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Zoho CRM",
+      "kurz": "Zoho CRM",
+      "zweck": "CRM",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Zoho Sign",
+      "kurz": "Zoho Sign",
+      "zweck": "Signaturen",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Context7",
+      "kurz": "Context7",
+      "zweck": "Programmier-Doku nachschlagen",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "gratis; von Hand beim Programmieren sinnvoll",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Microsoft Learn",
+      "kurz": "MS Learn",
+      "zweck": "Microsoft-Doku nachschlagen",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "gratis; von Hand sinnvoll",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Netlify",
+      "kurz": "Netlify",
+      "zweck": "zweite Webseite (abannews)",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Gemini",
+      "kurz": "Gemini",
+      "zweck": "Krypto-Marktdaten (Krypto-Projekt)",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "kein Bezug zum Shop",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Expedia",
+      "kurz": "Expedia",
+      "zweck": "Reisen",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "fachfremd",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Rome2Rio",
+      "kurz": "Rome2Rio",
+      "zweck": "Reisen",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "fachfremd",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "Spotify",
+      "kurz": "Spotify",
+      "zweck": "Musik",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "fachfremd; Reel-Musik nur aus der eigenen Bibliothek (Rechte)",
+      "stand_datum": "2026-12-21"
+    },
+    {
+      "name": "HyperFrames by HeyGen",
+      "kurz": "HeyGen HyperFrames",
+      "zweck": "Effekte auf EIGENE Clips (Titel, Banner, Untertitel); erzeugt laut Server-Anleitung keine Bilder, Videos, Stimmen oder Musik",
+      "in_automatik": "nein",
+      "wo": [],
+      "rhythmus": "—",
+      "kosten_grenze": "seit 21.12. verbunden; Werkzeugliste in dieser Sitzung nicht ladbar: erst in einer neuen Sitzung prüfen; Preise ungeprüft",
+      "stand_datum": "2026-12-21",
+      "hinweis": "Betreiber 21.12.: Produkte und Avatar, «asiatische Personen mit europäischen austauschen»: dieser Konnektor tauscht keine Personen und baut keine Avatare (eigener Clip ist das Material)."
+    }
+  ],
+  "abgeschaltet": [
+    {
+      "name": "GitHub-MCP (eingebaut)",
+      "kurz": "GitHub-MCP",
+      "zweck": "Actions-Läufe ansehen, PRs mergen (eingebauter Server, in dieser Organisation abgeschaltet)",
+      "in_automatik": "gesperrt",
+      "wo": [
+        "Routine: Auswahl-Lauf täglich prüfen [trig_014AWnT1TSnjdfVuQ9wJdyqw]",
+        "Routine: Mengenrabatt wöchentlich messen [trig_01V6qnrrKBSNQEzHzGc64VDp]",
+        "Routine: Krypto-Wochenroutine [trig_014aHh82mkc8RPpV1bQ3Qvzd]"
+      ],
+      "rhythmus": "—",
+      "kosten_grenze": "Ersatz ist gh api (REST); von mcp__github__ bleiben nur subscribe_pr_activity und unsubscribe_pr_activity",
+      "stand_datum": "2026-12-21",
+      "hinweis": "Die drei Prompts nennen mcp__github__actions_list, update_pull_request, merge_pull_request (get_trigger 21.12.). Indiz: dropship/mengenrabatt_ledger.txt auf main ohne neue Zeile seit 27.10."
+    }
+  ],
+  "nicht_verbunden": [
+    "Ahrefs",
+    "Amazon Selling Partner",
+    "Bling MCP",
+    "Docusign",
+    "ElevenLabs",
+    "Elevenlabs MCP",
+    "Google Compute Engine",
+    "Graph of Thought",
+    "Linear",
+    "MagicSchool AI",
+    "Microsoft 365",
+    "PayPal",
+    "Porter Metrics",
+    "Personal Finance"
+  ]
+}

@@ -36,6 +36,11 @@ REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 import metricool_planer_wache as W  # noqa: E402  (holen, termin, netze, handle, token — nur lesend)
 import social_formate as SF  # noqa: E402  (01.12.2026: Formate, die der Betreiber abgeschaltet hat — dropship/_social_formate_aus.txt)
+try:   # 21.12.2026: Uhrzeiten für NEUE Slots aus dem Metricool-Schnappschuss (automation/metricool_zeiten.py, dropship/METRICOOL-AUTOMATIK-2112.md)
+    import metricool_zeiten as MZ  # noqa: E402
+except Exception:   # Modul fehlt oder ist kaputt → Raster aus vorlauf_regeln.json wie bis zum 21.12.
+    MZ = None
+ZEITEN_PFAD = None   # None = dropship/metricool_schnappschuss.json; der Selbsttest lenkt ihn auf eine Wegwerf-Datei
 
 TZ = ZoneInfo("Europe/Zurich")
 UTC = timezone.utc
@@ -331,19 +336,49 @@ def fenster_ende(regeln, jetzt_utc):
     return min(von_iso(fest), roll)
 
 
+def raster_heute(regeln, jetzt_utc):
+    """21.12.2026: Raster für NEUE Slots — aus dem Metricool-Schnappschuss, wenn er ≤ 10 T alt und gültig ist und jede geänderte Zeit einen Entscheid mit
+    Beleg hat (metricool_zeiten.raster_fuer_planung: YouTube 07:20 → 10:05, Reel IG/FB 20:15 → 18:15); sonst — auch bei jedem Fehler — das Raster aus
+    vorlauf_regeln.json. Gleiche Zahl Zeiten je Format, der Takt bleibt."""
+    if MZ is None:
+        return regeln["raster"]
+    try:
+        return MZ.raster_fuer_planung(regeln, jetzt_utc, ZEITEN_PFAD)[0]
+    except Exception:
+        return regeln["raster"]  # Rückfall
+
+
+def _belegt(vorhanden, hhmm, zeiten):
+    """Gehört ein vorhandener Slot des Tages (Minuten Zürich seines Rasterplatzes) zur Rasterzeit hhmm — liegt er ihr näher als jeder anderen Zeit des
+    Formats? Dann ist sie belegt, auch wenn der Slot aus einem älteren Raster stammt (YouTube 07:20 deckt nach der Umstellung 10:05, nicht 16:05)."""
+    ziele = [int(z[:2]) * 60 + int(z[3:]) for z in zeiten]
+    soll = int(hhmm[:2]) * 60 + int(hhmm[3:])
+    return any(min(ziele, key=lambda z: (abs(v - z), z)) == soll for v in vorhanden)
+
+
 def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
-    """Neue Slots (noch nicht im Plan) bis max_tage_voraus/fenster_ende; verschiebt bei Konflikt um versatz_min, sonst «belegt»."""
+    """Neue Slots (noch nicht im Plan) bis max_tage_voraus/fenster_ende; verschiebt bei Konflikt um versatz_min, sonst «belegt».
+    21.12.2026 (dropship/METRICOOL-AUTOMATIK-2112.md): Uhrzeiten aus raster_heute() und TAGESKAPPE je Format — ein Zürcher Tag bekommt nie mehr Slots, als
+    das Raster Zeiten hat, und eine Rasterzeit gilt als belegt, wenn ein vorhandener Slot des Tages ihr am nächsten liegt (_belegt). Ohne Kappe erzeugte
+    eine Raster-Umstellung für schon geplante Tage Zusatz-Slots (Simulation des Spähers 21.12.: 13, YouTube und Reel 3 statt 2 je Tag = Takt-Erhöhung)."""
     ende = fenster_ende(regeln, jetzt_utc)
     frueh = jetzt_utc + timedelta(minutes=regeln["mindest_vorlauf_min"])
     neu, belegt = [], []
     tag = jetzt_utc.astimezone(TZ).date()
     letzter_tag = ende.astimezone(TZ).date()
     gesetzt = {}
+    je_tag = {}   # (Format, Zürcher Tag) → Minuten (Zürich) der Rasterplätze vorhandener Slots, für die Tageskappe
     for x in plan["slots"].values():
         gesetzt.setdefault(x["format"], []).append(von_iso(x["termin_utc"]))
+        try:
+            lb = von_iso(x.get("basis_utc") or x["termin_utc"]).astimezone(TZ)
+            je_tag.setdefault((x["format"], lb.date()), []).append(lb.hour * 60 + lb.minute)
+        except (KeyError, TypeError, ValueError):
+            pass
     basen = {(x["format"], x.get("basis_utc")) for x in plan["slots"].values()}
+    raster = raster_heute(regeln, jetzt_utc)
     while tag <= letzter_tag:
-        for fmt, zeiten in regeln["raster"].items():
+        for fmt, zeiten in raster.items():
             if nur and fmt not in nur:
                 continue
             if SF.planer_format_aus(fmt):
@@ -356,6 +391,9 @@ def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
                 basis = lokal.astimezone(UTC)
                 if (fmt, iso(basis)) in basen:
                     continue   # dieser Raster-Platz ist schon im Plan (ggf. verschoben)
+                vorhanden = je_tag.get((fmt, tag), [])
+                if len(vorhanden) >= len(zeiten) or _belegt(vorhanden, hhmm, zeiten):
+                    continue   # 21.12.2026 Tageskappe: der Tag hat so viele Slots wie Rasterzeiten, oder ein vorhandener Slot gehört zu dieser Zeit
                 if basis < frueh or basis > ende:
                     continue
                 gewaehlt = None
@@ -372,6 +410,7 @@ def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
                 s = {"format": fmt, "termin_utc": iso(gewaehlt), "basis_utc": iso(basis), "status": "offen", "versuche": 0, "mc_ids": []}
                 neu.append((slot_id(fmt, gewaehlt), s))
                 gesetzt.setdefault(fmt, []).append(gewaehlt)
+                je_tag.setdefault((fmt, tag), []).append(h * 60 + m)
         tag += timedelta(days=1)
     return neu, belegt
 
@@ -1278,8 +1317,10 @@ def liste():
 
 # ───────────────────────── Selbsttest ─────────────────────────
 def selbsttest():
-    global SCHARF
+    global SCHARF, ZEITEN_PFAD
     SCHARF = False   # der Test schreibt nie in die echte Drossel/das Log/den Plan (Prüfung 18.10.: mit SCHARF=1 in der Umgebung tat er es)
+    _zeiten_tmp = tempfile.mkdtemp()
+    ZEITEN_PFAD = os.path.join(_zeiten_tmp, "kein_schnappschuss.json")   # 21.12.2026: die Fälle 1–22 laufen hermetisch mit dem Raster aus vorlauf_regeln.json
     fehler = []
     ok = lambda b, m: None if b else fehler.append(m)
     regeln = regeln_laden()
@@ -1646,6 +1687,63 @@ def selbsttest():
     finally:
         globals()["PLAN_SPERRE"] = alt_sperre
         shutil.rmtree(dp, ignore_errors=True)
+    # 23. 21.12.2026 (dropship/METRICOOL-AUTOMATIK-2112.md): Rasterwahl aus dem Metricool-Schnappschuss + Tageskappe — jede Schutzbedingung mit eigenem Fall
+    global MZ, raster_heute
+    _alt_mz, _alt_rh = MZ, raster_heute
+    r_okt = {**regeln_r, "fenster_ende_utc": "rollend", "sperrfenster": {"youtube": [["05:00", "09:05"]]}}
+    jk = datetime(2026, 12, 21, 17, 40, tzinfo=UTC)
+    try:
+        ok(raster_heute(r_okt, jk) == r_okt["raster"], "Rasterwahl: Schnappschuss fehlt → Raster aus vorlauf_regeln.json")
+        if MZ is None:
+            ok(False, "metricool_zeiten.py nicht importierbar — der Vorlauf plant nur nach vorlauf_regeln.json")
+        else:
+            ZEITEN_PFAD = os.path.join(_zeiten_tmp, "schnappschuss.json")
+            with open(ZEITEN_PFAD, "w", encoding="utf-8") as _f:
+                json.dump(MZ.beispiel_schnappschuss("2026-12-21T17:00:00Z"), _f)
+            _rh = raster_heute(r_okt, jk)
+            ok(_rh["youtube"] == ["10:05", "16:05"] and _rh["reel_igfb"] == ["12:15", "18:15"] and _rh["tiktok"] == r_okt["raster"]["tiktok"]
+               and _rh["pin"] == r_okt["raster"]["pin"], f"Rasterwahl: frischer Schnappschuss → seine Zeiten, Rest wie vorlauf_regeln.json: {_rh}")
+            ok(raster_heute(r_okt, jk + timedelta(days=11)) == r_okt["raster"], "Rasterwahl: Schnappschuss 11 T alt → Raster aus vorlauf_regeln.json")
+
+            class _Kaputt:
+                @staticmethod
+                def raster_fuer_planung(*a, **k):
+                    raise RuntimeError("test")
+            MZ = _Kaputt
+            try:
+                ok(raster_heute(r_okt, jk) == r_okt["raster"], "Rasterwahl: Fehler im Modul → Rückfall")
+            except Exception as e:
+                ok(False, f"Rasterwahl: Fehler im Modul schlägt durch ({type(e).__name__}) — der Vorlauf würde abbrechen")
+            MZ = None
+            ok(raster_heute(r_okt, jk) == r_okt["raster"], "Rasterwahl: Modul fehlt → Rückfall")
+            MZ = _alt_mz
+        neu_r = {**r_okt["raster"], "youtube": ["10:05", "16:05"], "reel_igfb": ["12:15", "18:15"]}
+        raster_heute = lambda r, j: r["raster"]   # Phase 1: Plan nach dem alten Raster
+        p_alt = {"slots": dict(slots_erzeugen(r_okt, jk, [], {"slots": {}})[0])}
+        raster_heute = lambda r, j: neu_r         # Phase 2: einen Tag später umgestellt
+        n2, _ = slots_erzeugen(r_okt, jk + timedelta(days=1), [], copy.deepcopy(p_alt))
+        _je = Counter((s_["format"], von_iso(s_["basis_utc"]).astimezone(TZ).date()) for s_ in list(p_alt["slots"].values()) + [s_ for _, s_ in n2])
+        _zu_viel = {f"{k[0]} {k[1]}": v for k, v in _je.items() if v > len(neu_r.get(k[0], []))}
+        ok(not _zu_viel, f"Tageskappe: nach der Umstellung mehr Slots als Rasterzeiten an {_zu_viel}")
+        _neu_zeiten = {(s_["format"], von_iso(s_["basis_utc"]).astimezone(TZ).strftime("%d.%m. %H:%M")) for _, s_ in n2}
+        ok(("youtube", "29.12. 10:05") in _neu_zeiten and ("youtube", "29.12. 07:20") not in _neu_zeiten and ("reel_igfb", "28.12. 18:15") in _neu_zeiten,
+           f"neue Tage bekommen die neuen Zeiten (YouTube 29.12. 10:05, Reel 28.12. 18:15 neben dem vorhandenen 12:15): {sorted(_neu_zeiten)[:12]}")
+        _t07 = datetime(2026, 12, 30, 7, 20, tzinfo=TZ).astimezone(UTC)
+        _slot = lambda t: {"format": "youtube", "termin_utc": iso(t), "basis_utc": iso(t), "status": "geplant", "versuche": 0, "mc_ids": [1]}
+        n3, _ = slots_erzeugen(r_okt, datetime(2026, 12, 23, 18, 0, tzinfo=UTC), [], {"slots": {"yt-a": _slot(_t07)}})
+        _yt30 = sorted(von_iso(s_["basis_utc"]).astimezone(TZ).strftime("%H:%M") for _, s_ in n3
+                       if s_["format"] == "youtube" and von_iso(s_["basis_utc"]).astimezone(TZ).date() == _t07.astimezone(TZ).date())
+        ok(_yt30 == ["16:05"], f"Zuordnung: ein Tag mit YouTube 07:20 bekommt nach der Umstellung 16:05, nicht 10:05: {_yt30}")
+        _t08 = datetime(2026, 12, 30, 8, 0, tzinfo=TZ).astimezone(UTC)
+        n4, _ = slots_erzeugen(r_okt, datetime(2026, 12, 23, 18, 0, tzinfo=UTC), [], {"slots": {"yt-a": _slot(_t07), "yt-b": _slot(_t08)}})
+        _yt30b = [s_ for _, s_ in n4 if s_["format"] == "youtube" and von_iso(s_["basis_utc"]).astimezone(TZ).date() == _t07.astimezone(TZ).date()]
+        ok(not _yt30b, f"Tageskappe: zwei vorhandene Slots (07:20, 08:00) → kein dritter: {[s_['basis_utc'] for s_ in _yt30b]}")
+    except Exception as e:
+        ok(False, f"Test 23 abgebrochen: {type(e).__name__}: {str(e)[:160]}")
+    finally:
+        MZ, raster_heute = _alt_mz, _alt_rh
+        ZEITEN_PFAD = None
+        shutil.rmtree(_zeiten_tmp, ignore_errors=True)
     # 22. Schalter-Tor (Prüfung 19.10.): unbekannter Schalter / fehlender Wert / kein Modus → Exit 2 OHNE etwas zu starten; die echten Aufrufe bleiben gültig
     gute = ([], ["--help"], ["-h"], ["--zeile"], ["--liste"], ["--selbsttest"], ["--pruefen"], ["--notbremse"], ["--plan"], ["--plan", "--max-min", "38"],   # Autopilot-Form
             ["--plan", "--max-min", "35", "--format", "tiktok,pin", "--max-slots", "3"], ["--plan", "--format", ",".join(POSTER)])

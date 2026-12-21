@@ -687,6 +687,22 @@ fi
 timeout 180 python3 "$REPO_AUTO/bestell_ampel.py" 2>/dev/null || echo "BESTELLUNGEN: unklar (Ampel-Skript fehlt oder > 180 s)"   # 19.10. (AMP-6): timeout
 # 19.10.2026: Pflichten, die nur eine Claude-Sitzung erledigen kann (Search Console über den OpenSEO-Konnektor): als Zeile, die die 4-h-Routine liest
 python3 "$REPO/tools/gsc_schnappschuss.py" --faellig 2>/dev/null || true
+# 21.12.2026 (Betreiber «index in 24 h automatisieren»): steht die Index-Liste von heute? Die Runde läuft täglich über die Routine «Index-Runde täglich» + Workflow
+# .claude/workflows/index-runde.js (Skill betreiber-seite, Abschnitt A0). EINE Zeile «INDEX-AUTOMATIK: …»: ⚠️ ab 06:30 UTC ohne Liste von heute (Ledger + Seiten-Dokument),
+# ⚠️ bei Halb-Zuständen (Ledger ohne Dokument und umgekehrt), «unklar» bei fehlender Datei. Liest nur zwei Repo-Dateien, kein Netz; Exit 0 auch bei ⚠️ (sonst käme die Ersatzzeile dazu).
+timeout 20 python3 "$REPO_AUTO/index_automatik_wache.py" 2>/dev/null || echo "INDEX-AUTOMATIK: unklar (Skript fehlt oder abgebrochen)"
+# 21.12.2026 (Konnektoren-Spur «Meta One», dropship/META-ONE-2112.md): META-ONE — Probe-Abo Meta One (CHF 74/Mt nach 25.12.) gegen Shop-Wirkung
+# (tools/meta_one_messung.py: ShopifyQL + Admin-API, nur lesen, ~3 s, Exit 0; schweigt ohne dropship/_meta_one_aktiv.txt; ab 23.12. ⚠️ bei KÜNDIGEN). Früh im Lauf, weil der Keepalive mit timeout 300 läuft.
+timeout 120 python3 "$REPO/tools/meta_one_messung.py" --zeile --ledger 2>/dev/null || echo "META-ONE: unklar (Skript fehlt oder abgebrochen)"
+# 21.12.2026 (vorgezogen 18:35 UTC hinter INDEX-AUTOMATIK, weil spätere Zeilen den 300-s-Deckel oft nicht erreichen; Betreiber «alle conector nutzen automatisierung … ads»): ADS — Tagesstand der bezahlten Werbung aus dropship/_ads_tagesstand.tsv (tools/ads_tagesstand.py --zeile:
+# liest nur diese Datei, kein Netz, Exit 0 auch bei ⚠️). Die Zahlen schreibt NUR die Sitzung (Routine «Werbe-Wache täglich», Text dropship/ads_tageswache_prompt.txt, Ablauf
+# dropship/ADS-AUTOMATION-2112.md §10). ⚠️ bei Summe eingeschalteter Tagesbudgets > CHF 10, eingeschaltet ohne Tagesbudget, Fremdwährung, ≥ CHF 15 ohne Warenkorb/Kauf,
+# Stand > 36 h oder fehlender Plattform; «unklar» ohne Ledger — nie eine stille Entwarnung. Selbsttest + Mutationsprobe: tools/taegliche_pruefungen.py (ADS-TAGESSTAND-*).
+timeout 20 python3 "$REPO/tools/ads_tagesstand.py" --zeile 2>/dev/null || echo "⚠️ ADS: unklar (Werkzeug fehlt, abgestürzt oder > 20 s)"
+# 21.12.2026 (Betreiber «merchant search analystig etc auch auto.»): Google-Tagesstand Merchant Center + Search Console + GA4. Lesen kann nur die Sitzung (Routine
+# «Google-Daten täglich», Ablauf dropship/google_daten_runde_prompt.txt); diese Zeile liest nur dropship/_google_daten.tsv + die Tagesdatei (Prüfsumme), kein Netz.
+# EINE Zeile «GOOGLE-DATEN: …»: ⚠️ bei Klick-Einbruch, neuem Ablehnungsgrund, Messfehler GA4/Shopify, fehlender Quelle, Stand > 36 h; «unklar» ohne lesbaren Stand. Exit 0 auch bei ⚠️.
+timeout 20 python3 "$REPO/tools/google_daten_stand.py" --zeile 2>/dev/null || echo "⚠️ GOOGLE-DATEN: unklar (Werkzeug fehlt oder abgebrochen)"
 # 08.12.2026 (Betriebs-Prüfer F1/R1, Nachbesserung Runde 1): TOTMANN-WÄCHTER — meldet (Zeile + Handy-Push, einmal je Tag), wenn der Bestell-Automat seit 3 h keinen Lauf beendet hat (bei offener Bestellung; ohne sie
 # als Zeile ab 3 h, mit Push ab 12 h) oder der Zugang fehlt/abgelehnt ist. Er steht VOR der Engine: er liest nur den Stempel des Vorlaufs, meldet also auch dann, wenn die Engine in diesem Lauf den Aufrufer-Timeout
 # reisst oder der ganze Keepalive danach vom Aufseher (timeout 300) abgebrochen wird. timeout 30 = Budget der Handy-Meldungen (fortura_xml.ZEIT_PUSH = 20 s) + Start; ein Test pinnt beide Zahlen.
@@ -719,6 +735,11 @@ TAGE=14 timeout 60 python3 "$REPO_AUTO/kaufwille_zeile.py" 2>/dev/null || echo "
 # 02.12.2026 (Spähtrupp cj-punkte): der Takt-Bericht zählt AUFRUFE — cj_perpetual stand bei 5,9 %, verbrannte aber 39 % der Tagespunkte bei 0 Produkten.
 # Diese Zeile rechnet PUNKTE je Skript und warnt, wenn ≥ 10 % an Verbraucher ohne Ergebnis gehen (cj_perpetual/cj_trending_import).
 ( cd "$K_REPO" && python3 automation/cj_punkte_anteil.py 2>/dev/null )
+# 21.12.2026 CJ-RESERVE (Betreiber «cj produkten lager sync?», Regel data/cj_punkte_regel.json, Bericht dropship/CJ-LAGER-RESERVE-2112.md): Rest-Punkte
+# aus der Gratis-Sonde, Schwellen (Import > 12'000, Pflicht > 500, Bestellung immer), was die Reserve heute gebremst hat bzw. im Schattenlauf
+# («aktiv»: false) gebremst HÄTTE, #1019-Stufe A, Import-Kern gestern. ⚠️ bei Sonde > 10 min blind, Stufe A bis 18:00 UTC nicht fertig, Import-Kern
+# 2 Tage < 20 % der Basis, Fehlern im Takt-Haken (cj_takt.py/.mjs), unlesbarer Regel. Nur lesen, kein Netz.
+timeout 20 python3 "$REPO_AUTO/cj_punkte_reserve.py" --zeile 2>/dev/null || echo "CJ-RESERVE: unklar (Zeile nicht lesbar)"
 for f in "$K_REPO"/dropship/_cj_takt_*.json; do
   [ -f "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('CJ-TAKT', d['host'], d['stunde'][5:16], '·', d['summe'], 'Aufrufe/h ·', ', '.join(f'{k} {v}' for k,v in list(d['skripte'].items())[:4]))" "$f" 2>/dev/null
 done
@@ -763,6 +784,10 @@ python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar
 [ -f "$REPO_AUTO/codex_github_wache.py" ] && { timeout 100 python3 "$REPO_AUTO/codex_github_wache.py" 2>/dev/null || echo "CODEX-GITHUB: unklar (Wache abgebrochen)"; }
 # 19.10.2026: die vier genehmigten Klaviyo-DNS-Einträge (send/mtd1/mtd2 + TXT) — nur der Betreiber kann sie bei Namecheap setzen; die Zeile sagt, wann sie öffentlich sichtbar sind (DoH, kein Schlüssel). ⚠️ ab 24.10.
 [ -f "$REPO_AUTO/klaviyo_dns_wache.py" ] && { timeout 60 python3 "$REPO_AUTO/klaviyo_dns_wache.py" 2>/dev/null || echo "KLAVIYO-DNS: unklar (Wache abgebrochen)"; }
+# 21.12.2026 (Betreiber «alle conector nutzen automatisierung»): KONNEKTOREN — welcher verbundene Konnektor arbeitet in der Automatik, welcher nur von Hand, welcher gar nicht
+# (Inventar data/konnektoren.json, Ablauf dropship/KONNEKTOREN-AUTOMATIK-2112.md). ⚠️, wenn eine Routine auf einen gesperrten/abgeschalteten Konnektor baut oder der Stand > 14 Tage alt ist.
+# Liest nur zwei Repo-Dateien, kein Netz; Exit 0 auch bei ⚠️ (sonst käme die Ersatzzeile dazu). Anker-Prüfung täglich in tools/taegliche_pruefungen.py (KONNEKTOREN-WO).
+[ -f "$REPO/tools/konnektoren_inventar.py" ] && { timeout 20 python3 "$REPO/tools/konnektoren_inventar.py" --zeile 2>/dev/null || echo "KONNEKTOREN: unklar (Werkzeug abgebrochen)"; }
 # 19.10.2026: Kanarien in der LIVE-Theme-Datei (Rückgabe-Zusatz, Liechtenstein-Zweig am Lieferdatum, CH-Wortlaut): ein Schreiber mit altem Stand löscht sie sonst still. Eine Shopify-Leseanfrage.
 [ -f "$REPO_AUTO/theme_text_kanarien.py" ] && { timeout 60 python3 "$REPO_AUTO/theme_text_kanarien.py" 2>/dev/null || echo "THEME-KANARIEN: unklar (Wache abgebrochen)"; }
 # 19.10.2026: VARIANT-LINKS — tragen serverseitige Produkt-Kartenlinks im LIVE-Theme ein ?variant= ohne Zustandsbedingung? (EINE Quelle: snippets/lx-karten-href.liquid; Hygiene, Wirkung auf GSC «Alternative Seite» offen → Nachmessen 4–8 Wochen). Nur lesend; Prüfsummen-Cache /tmp/variant_links_cache.json (5 Listenabfragen, Inhalt nur bei Änderung); Fehler/fehlender Kanarienvogel = «unklar», nie «0».
@@ -792,6 +817,10 @@ fi
 [ -f "$REPO_AUTO/publish_guard.mjs" ] && { env -u SHOPIFY_CLIENT_ID -u SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" timeout 120 /opt/node22/bin/node "$REPO_AUTO/publish_guard.mjs" --zeile 2>/dev/null || echo "PUBLISH-GUARD: unklar (Wächter abgebrochen)"; }   # 19.10.: EINE Zeile, nur lesend (--zeile schreibt nie): fehlen Verkaufskanäle bei aktiven Produkten, die NICHT absichtlich gesperrt sind?
 # 18.10.2026: 7-Tage-Vorlauf (automation/social_vorlauf.py) — eine Zeile aus dem Plan; ⚠️ bei Lücken in den nächsten 12 h oder altem Stand.
 [ -f "$REPO_AUTO/social_vorlauf.py" ] && { timeout 30 python3 "$REPO_AUTO/social_vorlauf.py" --zeile 2>/dev/null || echo "VORLAUF: unklar (Zeile nicht lesbar)"; }
+# 21.12.2026 (dropship/METRICOOL-AUTOMATIK-2112.md): METRICOOL-ZEITEN — Uhrzeiten des Vorlaufs aus dem Metricool-Schnappschuss (dropship/metricool_schnappschuss.json, automation/metricool_zeiten.py).
+# EINE Zeile; ⚠️ bei Schnappschuss > 10 T, fehlend oder ungültig (Rückfall auf das Raster vom 18.10.), Rückfall einzelner Formate und geplanten Slots ausserhalb der Fenster
+# (Sperrfenster YouTube 05:00–09:05, keine passende Rasterzeit). --auffrischen: ab 7 T Alter liest es die vier Bestzeit-Kurven per REST nach (nur lesend, höchstens 1 Versuch je 20 h). Exit 0 auch bei ⚠️.
+[ -f "$REPO_AUTO/metricool_zeiten.py" ] && { timeout 90 python3 "$REPO_AUTO/metricool_zeiten.py" --zeile --auffrischen 2>/dev/null || echo "METRICOOL-ZEITEN: unklar (Zeile nicht lesbar)"; }
 # 15.12.2026 (Codex-Lehre 4): «Link in Bio»-Regal folgt den Posts der letzten 7 Tage (automation/bio_regal_sync.py, Selbsttest vor SCHARF).
 [ -f "$REPO_AUTO/bio_regal_sync.py" ] && python3 "$REPO_AUTO/bio_regal_sync.py" --selbsttest >/dev/null 2>&1 && { SCHARF=1 timeout 240 python3 "$REPO_AUTO/bio_regal_sync.py" 2>/dev/null | tail -1 || echo "BIO-REGAL: unklar"; }
 # 06.12.2026: CJ-BESTANDSALTER — Alter der letzten GÜLTIGEN CJ-Bestandsprüfung je Risikogruppe (besuchte Seiten, bestellte Produkte, ganzer Katalog); ⚠️ bei zu altem Bestellten/Besuchten, ⏳ bei altem Stand (Wache cj_lager_alter_wache.py, Kette versprechen_kette.sh).

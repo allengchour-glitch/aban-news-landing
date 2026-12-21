@@ -262,14 +262,20 @@ PRUEFUNGEN = [
     # 21.12.2026 Index-Automatik (Betreiber «index in 24 h automatisieren», dropship/INDEX-AUTOMATIK-2112.md): die tägliche Index-Runde läuft über die Routine «Index-Runde täglich» und den
     # Workflow .claude/workflows/index-runde.js (Skill betreiber-seite, Abschnitt A0). Drei hermetische Selbsttests — kein Netz, schreiben nur in Wegwerf-Ordner, jeder läuft über eine Kopie
     # an einem anderen Pfad: Ausschlussliste (Fenster 14 Tage, Status «angeboten», Pfadform, fail-closed bei fehlendem Ledger), die Ampelzeile INDEX-AUTOMATIK des Keepalive (je Zweig ein
-    # Fall, Uhrzeit eingespritzt) und der Trockenlauf des Workflow-Skripts mit Attrappen (Fenster, Saison je Stichtag, Probelauf, kein fest verdrahtetes Datum; Gegenprobe: 23 verschlechterte
-    # Skripte müssen auffallen — wird das Skript umgebaut, die Liste VERSCHLECHTERT im Werkzeug nachziehen). Mutationsproben von Hand mit --mutation (21.12.: 50/50, 34/34, 36/36).
+    # Fall, Uhrzeit eingespritzt) und der Trockenlauf des Workflow-Skripts mit Attrappen (Fenster, Saison je Stichtag, Probelauf, kein fest verdrahtetes Datum; Gegenprobe: 24 verschlechterte
+    # Skripte müssen auffallen — wird das Skript umgebaut, die Liste VERSCHLECHTERT im Werkzeug nachziehen). Mutationsproben von Hand mit --mutation (21.12.: 52/52, 35/35, 36/36).
     ("INDEX-AUSSCHLUSS-TEST", ["python3", "tools/index_ausschluss.py", "--selbsttest"], "exit", "--selbsttest"),
     ("INDEX-AUTOMATIK-TEST", ["python3", "automation/index_automatik_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("INDEX-WORKFLOW-TEST", [NODE, "tools/workflow_trockenlauf.mjs", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Konnektoren-Inventar (Betreiber «alle conector nutzen automatisierung», dropship/KONNEKTOREN-AUTOMATIK-2112.md): KONNEKTOREN-WO liest nur data/konnektoren.json und
+    # dropship/ERINNERUNGEN-SICHERUNG.tsv — jeder Anker «wo» zeigt auf eine Repo-Datei oder eine dort geführte Routine (Einmal-Termin > 3 Tage alt = Kette gerissen); ⚠️-Zeile bei Befund, Exit 2 =
+    # unklar. Selbsttest hermetisch (Kopie an einem anderen Pfad, Wegwerf-Baum, kein Netz) + Mutationsprobe je Schutzbedingung (Kopien in Wegwerf-Ordnern, 4 parallel).
+    ("KONNEKTOREN-WO", ["python3", "tools/konnektoren_inventar.py", "--pruefen"], "wache", "--pruefen"),
+    ("KONNEKTOREN-TEST", ["python3", "tools/konnektoren_inventar.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("KONNEKTOREN-MUTATION", ["python3", "tools/konnektoren_inventar.py", "--mutation"], "exit", "--mutation"),
     # 21.12.2026 Meta-One-Entscheid (dropship/META-ONE-2112.md, Betreiber 18.12. «läuft es bis 23.12. gut, bleibe ich, sonst kündigen»): Regel BLEIBEN bei ≥ 1 Meta-Kauf oder
     # (≥ 100 Sitzungen und ≥ 3 Körbe, Schweiz+Liechtenstein), die Welle lm.facebook.com ohne UTM zählt nie. Hermetisch (kein Netz, Attrappen, Wegwerf-Ordner, Kommandozeile nur auf
-    # einer Kopie, Gegenprobe auf einer Kopie an einem anderen Pfad) + Mutationsprobe je Schutzbedingung (21.12.: 87 Prüfungen, 32/32 Mutanten erkannt, ≈ 15 s).
+    # einer Kopie, Gegenprobe auf einer Kopie an einem anderen Pfad) + Mutationsprobe je Schutzbedingung (21.12., nach Prüfer-Nachtrag: 93 Prüfungen, 38/38 Mutanten erkannt, ≈ 20 s).
     ("META-ONE-TEST", ["python3", "tools/meta_one_messung.py", "--selbsttest"], "exit", "--selbsttest"),
     ("META-ONE-MUTATION", ["python3", "tools/meta_one_messung.py", "--mutation"], "exit", "--mutation"),
     # 21.12.2026 Reel-Musik (Suno «Licht auf Gold» + 5 Mixkit-Stücke, dropship/SUNO-MUSIK-2112.md). MUSIK-INVENTAR liest nur: jede Audiodatei in automation/music/ hat eine
@@ -282,6 +288,36 @@ PRUEFUNGEN = [
     ("MUSIK-AUFNEHMEN-TEST", ["python3", "tools/musik_aufnehmen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MUSIK-REICHT-TEST", ["python3", "automation/musik_reicht_test.py"], "exit", "_test.py"),
     ("MUSIK-WAHL-TEST", [NODE, "automation/lib/musik_wahl.mjs", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Metricool-Postzeiten (dropship/METRICOOL-AUTOMATIK-2112.md): social_vorlauf.py nimmt die Uhrzeiten neuer Slots aus dropship/metricool_schnappschuss.json (≤ 10 T alt,
+    # jede geänderte Zeit mit Beleg, sonst Raster aus automation/data/vorlauf_regeln.json) und hat eine Tageskappe je Format (kein Takt mehr). Hermetische Selbsttests (Wegwerf-Ordner,
+    # Kopie an anderem Pfad, kein Netz) und Mutationsprobe (je Schutzbedingung eine Kopie, auch Tageskappe/Rasterwahl in social_vorlauf.py). Die Ampel METRICOOL-ZEITEN steht im Aufseher.
+    ("METRICOOL-ZEITEN-TEST", ["python3", "automation/metricool_zeiten.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("METRICOOL-ZEITEN-MUTATION", ["python3", "automation/metricool_zeiten.py", "--mutation"], "exit", "--mutation"),
+    ("VORLAUF-TEST", ["python3", "automation/social_vorlauf.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 Google-Daten täglich (Betreiber «merchant search analystig etc auch auto.», dropship/GOOGLE-DATEN-AUTOMATIK-2112.md): Tagesstand Merchant Center, Search Console,
+    # GA4 (tools/google_daten_stand.py; Routine «Google-Daten täglich», Ablauf dropship/google_daten_runde_prompt.txt; Ampel GOOGLE-DATEN im Aufseher). Hermetischer Selbsttest (kein Netz,
+    # Wegwerf-Ordner): Regeln an jeder Schwelle, Vollständigkeit (hasMore/nextPageToken/Lücke/Doppel), Quersummen, Kaufabgleich, Ablage mit Prüfsumme, Befehle an einer Kopie an einem
+    # anderen Pfad. Mutationsprobe von Hand: python3 tools/google_daten_stand.py --mutation (≈ 5 min).
+    ("GOOGLE-DATEN-TEST", ["python3", "tools/google_daten_stand.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 21.12.2026 CJ-RESERVE (Betreiber «cj produkten lager sync?», Regel data/cj_punkte_regel.json, Bericht dropship/CJ-LAGER-RESERVE-2112.md): der gemeinsame
+    # CJ-Takt (cj_takt.py/.mjs) lässt Bestellungen immer, Pflichtprüfungen bis zum Boden 500 und Import/Nachträge/Sweeps nur über der Reserve 12'000 ziehen.
+    # Selbsttest hermetisch (Wegwerf-Ordner, Attrappen-Sonde, Kopien von cj_takt.py/.mjs an einem anderen Pfad, Gleichlauf Python = Node, kein CJ-Aufruf);
+    # Mutationsprobe: 28 Kopien mit je einer entfernten Schutzbedingung müssen rot werden, die unveränderte Kopie grün (≈ 1 min).
+    ("CJ-RESERVE-TEST", ["python3", "automation/cj_punkte_reserve.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("CJ-RESERVE-MUTATION", ["python3", "automation/cj_punkte_reserve.py", "--mutation"], "exit", "--mutation"),
+    # 21.12.2026 Verschluckte Tabellen/Absätze (dropship/TABELLEN-SICHTBAR-2112.md, Codex R510): das Live-Theme schneidet Detailblöcke zur Laufzeit aus der Beschreibung
+    # (custom-liquid lux_beschreibung) und zeigt daraus nur <li>-Zeilen mit </strong> (lux_spezifikationen). Wache = Nachbau beider Blöcke über einen frischen Bulk-Export ALLER
+    # aktiven Produkte (auch Neuimporte; Cache 20 h, ~3–5 min) + md5 der beiden Blöcke in den drei Produkt-Vorlagen; Kandidaten live bestätigt; schreibt nie (SCHARF fliegt hier
+    # raus), Exit 2 = ⚠️ Verlust oder geänderter Theme-Block, 3 = unklar. Test = Köder/Gegenproben + Mutationsprobe (Kopien an anderem Pfad, kein Netz, ~7 s).
+    ("TABELLEN-SICHTBAR-TEST", ["python3", "automation/tabellen_vorziehen_2112.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("TABELLEN-SICHTBAR", ["python3", "automation/tabellen_vorziehen_2112.py", "--pruefen"], "wache", "--pruefen"),
+    # 21.12.2026 Abgeschnittene Suchbeschreibungen (dropship/SEO-BESCHREIBUNG-2112.md, Codex R510/R511): Merchant nimmt die SEO-Beschreibung als Google-Beschreibung.
+    # SUCHTEXT-WACHE liest nur: aktive Produkte, die seit 48 h angelegt/geändert wurden (≈ 6'500, gemessen 13 s); ⚠️ bei einer kaputten Vorlage, deren description_tag in
+    # den 48 h geschrieben wurde, oder bei Rückfall (Ledger «ok», wieder kaputt); Exit 1 = Befund, 3 = unklar (nie «ok»). SUCHTEXT-HEILEN-TEST = Attrappen-Shop (kein Netz,
+    # Wegwerf-Ordner) + Mutationsprobe je Schutzbedingung an einer Kopie an anderem Pfad (21.12.: 166 Prüfungen, 38/38 Mutanten rot, ≈ 50–70 s). Geschrieben wird nur von Hand
+    # (SCHARF=1 + Freigabe dropship/seo-beschreibung-2112/frei.txt), nie aus diesem Lauf.
+    ("SUCHTEXT-WACHE", [NODE, "automation/seo_beschreibung_heilen.mjs", "--pruefen"], "wache", "--pruefen"),
+    ("SUCHTEXT-HEILEN-TEST", [NODE, "automation/seo_beschreibung_heilen.mjs", "--selbsttest"], "exit", "--selbsttest"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
@@ -290,6 +326,10 @@ UMGEBUNG = {"WEARABLE-BILDER": {"HEIL_KANDIDATEN": "wearable"},
 ZEIT = 300  # Sekunden je Prüfung
 ZEIT_JE = {"WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu mehrere Bilder
            "GOOGLE-TITEL": 900,     # ohne frischen Cache ein Bulk-Export der ~25'000 Google-Produkte (gemessen 21.12.: ~70 s, bei Stau länger)
+           "TABELLEN-SICHTBAR": 900,  # Bulk-Export aller aktiven Produkte mit descriptionHtml (Cache 20 h) + Nachbau über ~35'000 Texte mit Detailblock
+           "KONNEKTOREN-MUTATION": 600,  # 78 Mutanten, 4 parallel: gemessen 21.12. 153–260 s bei Last 12 auf 4 Kernen
+           "SUCHTEXT-WACHE": 600,   # ≈ 26 Seiten à 250 Produkte + Export-Zählung (gemessen 21.12.: 13 s); Luft für einen leeren Eimer
+           "SUCHTEXT-HEILEN-TEST": 600,   # Selbsttest + 38 Mutanten nacheinander (gemessen 21.12.: 48–68 s ohne Last)
            "POD-KAUFLEISTE": 600}   # 5 Seiten im 10-s-Takt ≈ 1 min; das Werkzeug hat ein eigenes Zeitbudget von 420 s und eine Wache bei 540 s, diese Grenze kommt danach
 WARN = "\u26a0\ufe0f"  # «⚠️» MIT Variationsselektor U+FE0F — so beginnen die Zeilen, die der Aufseher druckt (Selbsttest prüft die Bytes)
 SCHALTER_RAUS = ("SCHARF", "LIVE", "DRY", "CAP", "FIX")  # + alles mit Präfix HEIL_ (FIX 17.12.: powerbank_ch_wache/akku_einzeln_wache schreiben mit FIX=1)
@@ -626,6 +666,38 @@ def selbsttest():
     gleich("bekannt: Exit 2 (UNBEKANNT) → ⚠️", bewerte("ACTIONS-ZEITPLAN", "bekannt", 2, f"{WARN} ACTIONS: x 4× rot (UNBEKANNT: y)\n"), (False, "x 4× rot (UNBEKANNT: y)"))
     gleich("bekannt: Exit 3 (unklar) → ⚠️", bewerte("ACTIONS-ZEITPLAN", "bekannt", 3, "ACTIONS: unklar (gh api: HTTP 502)\n")[0], False)
     gleich("bekannt: Zeitüberschreitung → ⚠️", bewerte("ACTIONS-ZEITPLAN", "bekannt", None, "")[0], False)
+    # TABELLEN-SICHTBAR (21.12.2026): Wache + Eigentest je genau einmal, Art «wache» bzw. «exit», Lesemodus im Befehl, kein Schreibschalter erreicht die Wache, Zeitgrenze für den Bulk-Export
+    gleich("TABELLEN-SICHTBAR steht genau einmal in PRUEFUNGEN, Art «wache», Befehl mit --pruefen", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "TABELLEN-SICHTBAR"],
+           [("wache", ["python3", "automation/tabellen_vorziehen_2112.py", "--pruefen"])])
+    gleich("TABELLEN-SICHTBAR-TEST steht genau einmal in PRUEFUNGEN, Art «exit», Befehl mit --selbsttest", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "TABELLEN-SICHTBAR-TEST"],
+           [("exit", ["python3", "automation/tabellen_vorziehen_2112.py", "--selbsttest"])])
+    gleich("TABELLEN-SICHTBAR: kein Eintrag startet das Werkzeug ohne Lesemodus (Standard wäre der Trockenlauf mit Bulk-Export)",
+           [p[0] for p in PRUEFUNGEN if "tabellen_vorziehen_2112.py" in " ".join(p[1]) and not ({"--pruefen", "--selbsttest"} & set(p[1]))], [])
+    gleich("TABELLEN-SICHTBAR: SCHARF/PROBE-Schalter des Aufsehers erreichen die Wache nicht", [k for k in ("SCHARF", "HEIL_X") if k in umgebung("TABELLEN-SICHTBAR", {"SCHARF": "1", "HEIL_X": "1", "PATH": "/bin"})], [])
+    gleich("TABELLEN-SICHTBAR: Zeitgrenze mindestens 900 s (eigener Bulk-Export)", ZEIT_JE.get("TABELLEN-SICHTBAR", ZEIT) >= 900, True)
+    gleich("TABELLEN-SICHTBAR: steht VOR der Browser-Messung POD-KAUFLEISTE (die bleibt zuletzt)",
+           [p[0] for p in PRUEFUNGEN].index("TABELLEN-SICHTBAR") < [p[0] for p in PRUEFUNGEN].index("POD-KAUFLEISTE") == len(PRUEFUNGEN) - 1, True)
+    gleich("wache TABELLEN-SICHTBAR: Exit 2 mit ⚠️-Zeile → ⚠️ ohne doppelten Namen",
+           bewerte("TABELLEN-SICHTBAR", "wache", 2, f"{WARN} TABELLEN-SICHTBAR: VERSCHLUCKT in 1 aktiven Produkten (Tabellen 1 · Absätze 0 · Listen 0 · Text 0) — z. B. a\n"),
+           (False, "VERSCHLUCKT in 1 aktiven Produkten (Tabellen 1 · Absätze 0 · Listen 0 · Text 0) — z. B. a"))
+    gleich("wache TABELLEN-SICHTBAR: Exit 0 mit ok-Zeile → ✅", bewerte("TABELLEN-SICHTBAR", "wache", 0, "TABELLEN-SICHTBAR: ok · VERSCHLUCKT: Tabellen 0 · Absätze 0\n"),
+           (True, "ok · VERSCHLUCKT: Tabellen 0 · Absätze 0"))
+    gleich("wache TABELLEN-SICHTBAR: unklar (Exit 3) → ⚠️", bewerte("TABELLEN-SICHTBAR", "wache", 3, f"{WARN} TABELLEN-SICHTBAR: unklar (Bulk FAILED)\n")[0], False)
+    # SUCHTEXT (21.12.2026): Wache + Eigentest je genau einmal, Lesemodus im Befehl (nie der Trockenlauf/SCHARF), kein Schreibschalter erreicht sie, vor der Browser-Messung
+    gleich("SUCHTEXT-WACHE steht genau einmal in PRUEFUNGEN, Art «wache», Befehl mit --pruefen", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "SUCHTEXT-WACHE"],
+           [("wache", [NODE, "automation/seo_beschreibung_heilen.mjs", "--pruefen"])])
+    gleich("SUCHTEXT-HEILEN-TEST steht genau einmal in PRUEFUNGEN, Art «exit», Befehl mit --selbsttest", [(p[2], p[1]) for p in PRUEFUNGEN if p[0] == "SUCHTEXT-HEILEN-TEST"],
+           [("exit", [NODE, "automation/seo_beschreibung_heilen.mjs", "--selbsttest"])])
+    gleich("SUCHTEXT: kein Eintrag startet das Werkzeug ohne Lesemodus (Standard wäre der Trockenlauf, mit SCHARF das Schreiben)",
+           [p[0] for p in PRUEFUNGEN if "seo_beschreibung_heilen.mjs" in " ".join(p[1]) and not ({"--pruefen", "--selbsttest"} & set(p[1]))], [])
+    gleich("SUCHTEXT: SCHARF des Aufsehers erreicht Wache und Test nicht", [n for n in ("SUCHTEXT-WACHE", "SUCHTEXT-HEILEN-TEST") if "SCHARF" in umgebung(n, {"SCHARF": "1", "PATH": "/bin"})], [])
+    gleich("SUCHTEXT: Zeitgrenzen mindestens 600 s", [ZEIT_JE.get(n, ZEIT) >= 600 for n in ("SUCHTEXT-WACHE", "SUCHTEXT-HEILEN-TEST")], [True, True])
+    gleich("SUCHTEXT: beide stehen VOR der Browser-Messung POD-KAUFLEISTE", max([p[0] for p in PRUEFUNGEN].index(n) for n in ("SUCHTEXT-WACHE", "SUCHTEXT-HEILEN-TEST"))
+           < [p[0] for p in PRUEFUNGEN].index("POD-KAUFLEISTE"), True)
+    gleich("wache SUCHTEXT-WACHE: Exit 1 mit ⚠️-Zeile → ⚠️", bewerte("SUCHTEXT-WACHE", "wache", 1, f"{WARN} SUCHTEXT: 3 neue kaputte Beschreibungen (a «…Code W…») · 48 h: 6484 Produkte geprüft\n")[0], False)
+    gleich("wache SUCHTEXT-WACHE: Exit 0 mit ok-Zeile → ✅", bewerte("SUCHTEXT-WACHE", "wache", 0, "SUCHTEXT: ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0\n"),
+           (True, "SUCHTEXT: ok · 48 h: 6484 Produkte geprüft · neu kaputt 0 · Rückfall 0"))
+    gleich("wache SUCHTEXT-WACHE: unklar (Exit 3) → ⚠️", bewerte("SUCHTEXT-WACHE", "wache", 3, f"{WARN} SUCHTEXT: unklar (Netzfehler)\n")[0], False)
     # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation()
     import ast
     q = open(os.path.abspath(__file__), encoding="utf-8").read()
@@ -681,6 +753,16 @@ MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss g
     ("POD-KAUFLEISTE bekommt eine zu kurze Zeitgrenze", '"POD-KAUFLEISTE": 600}', '"POD-KAUFLEISTE": 60}'),
     ("bekannt: Exit 1 wird ⚠️ (bekannte Ursache lärmt täglich)", '        if rc == 1:\n            return True, "bekannt – " + zeile\n', '        if rc == 1:\n            return False, "bekannt – " + zeile\n', "bewerte"),
     ("bekannt: jeder Exit ≠ 0 wird ✅ (UNBEKANNT/unklar verschluckt)", "        return False, zeile\n    if art == \"heil\":", "        return True, zeile\n    if art == \"heil\":", "bewerte"),
+    ("TABELLEN-SICHTBAR hat die Art «exit» (⚠️-Zeile bei Exit 0 überhört, Name doppelt)", '"automation/tabellen_vorziehen_2112.py", "--pruefen"], "wache", "--pruefen"),',
+     '"automation/tabellen_vorziehen_2112.py", "--pruefen"], "exit", "--pruefen"),'),
+    ("TABELLEN-SICHTBAR startet den Trockenlauf statt der Wache", '"automation/tabellen_vorziehen_2112.py", "--pruefen"], "wache", "--pruefen"),',
+     '"automation/tabellen_vorziehen_2112.py"], "wache", "tabellen_vorziehen_2112.py"),'),
+    ("TABELLEN-SICHTBAR bekommt nur die Standard-Zeitgrenze", '"TABELLEN-SICHTBAR": 900,', '"TABELLEN-SICHTBAR": 300,'),
+    ("SUCHTEXT-WACHE startet den Trockenlauf statt der Wache", '"automation/seo_beschreibung_heilen.mjs", "--pruefen"], "wache", "--pruefen"),',
+     '"automation/seo_beschreibung_heilen.mjs"], "wache", "seo_beschreibung_heilen.mjs"),'),
+    ("SUCHTEXT-WACHE hat die Art «exit» (⚠️-Zeile bei Exit 0 überhört)", '"automation/seo_beschreibung_heilen.mjs", "--pruefen"], "wache", "--pruefen"),',
+     '"automation/seo_beschreibung_heilen.mjs", "--pruefen"], "exit", "--pruefen"),'),
+    ("SUCHTEXT-HEILEN-TEST bekommt nur die Standard-Zeitgrenze", '"SUCHTEXT-HEILEN-TEST": 600,', '"SUCHTEXT-HEILEN-TEST": 300,'),
     ("ACTIONS-ZEITPLAN hat die Art «exit» (bekannte rote lärmen)", '"automation/actions_zeitplan_wache.py", "--wache"], "bekannt", "--wache"),', '"automation/actions_zeitplan_wache.py", "--wache"], "exit", "--wache"),'),
     ("WARN verliert den Variationsselektor", 'WARN = "\\u26a0\\ufe0f"', 'WARN = "\\u26a0"'),
 ]
