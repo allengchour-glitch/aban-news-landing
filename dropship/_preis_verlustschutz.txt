@@ -430423,3 +430423,6 @@
 68609606877575	heben	26.90	27.90	21.56	2026-12-20	silikonreinigungsgerat-mit-vibration-dacf6b
 68609606910343	heben	26.90	27.90	21.56	2026-12-20	silikonreinigungsgerat-mit-vibration-dacf6b
 68609606943111	heben	26.90	27.90	21.56	2026-12-20	silikonreinigungsgerat-mit-vibration-dacf6b
+68625030906247	sperren	16.90	78.90	63.26	2026-12-21	badeschuhe-mit-gummisohle-910848
+68625031299463	sperren	16.90	78.90	63.26	2026-12-21	badeschuhe-mit-gummisohle-910848
+68625032479111	sperren	16.90	78.90	63.26	2026-12-21	badeschuhe-mit-gummisohle-910848

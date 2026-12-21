@@ -315,3 +315,4 @@ CJBJPFMB00479-Cream	2026-12-21	FREMDMARKE: Pudaier
 CJJT138944501AZ	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 CJJJJTYS00557-Pink	2026-12-21	schnitt 3: UNGEEIGNET: nur 3.9 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 CJJT160797701AZ	2026-12-21	JURY 6.5: Das Video wirkt stark wie ein billiges AliExpress-Unboxing oder Tutorial (Kabel einstecken), anstatt das fertige Produkt
+CJBJMRAM00077-Regular	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Handle/URL (ig.com); halbtransparentes Wasserzeichen bei [256, 483, 387, 106] (Dropshipping.cor, sell); Fremdtext: halbtransparentes Wasserzeichen bei [256, 483, 387, 106] (Dropshipping.cor, se
