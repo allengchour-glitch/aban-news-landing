@@ -24052,3 +24052,4 @@ beauty-gesichtskissen-mit-memory-schaum-614500	2503100337581614700	16	10.77	ok	l
 kuhlendes-kurzarm-polo-shirt-mit-schnelltrockn-638000	2605290517361630500	16	7.25	ok	landeseite
 kinder-buchweizenkissen-aus-baumwolle-605000	2503080900191605200	0	-	KEINE CH-Option → DRAFT	landeseite
 damen-hemd-mit-reverskragen-und-3d-effekt-617800	2605290403371618400	16	6.80	ok	landeseite
+big-bee-metall-bausatz-3d-modell-631000	2511170713551632100	16	8.54	ok	landeseite

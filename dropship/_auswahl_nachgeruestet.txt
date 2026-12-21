@@ -5591,3 +5591,7 @@
 16820008812935	Farbe:2:2	2026-12-21	audio-sonnenbrille-mit-bluetooth-und-tr90-rahm-114368
 16820008747399	Farbe:3:3	2026-12-21	teeset-aus-gusseisen-mit-kanne-und-4-tassen-69a568
 16820008616327	Modell:11:11	2026-12-21	keramiktasse-leichte-luxusausfuhrung-4f1c09
+16820008485255	Typ:2:2	2026-12-21	nordic-luxury-keramiktasse-mit-loffel-8855a4
+16820008452487	Farbe:5:5	2026-12-21	sporttasche-mit-trocken-wettscheidung-619840
+16820005077383	Farbe:3:3	2026-12-21	hundelernmatte-mit-dufttraining-051648
+16820004913543	Farbe:3:3	2026-12-21	silikon-universal-licking-bowl-fur-hund-katze-633900

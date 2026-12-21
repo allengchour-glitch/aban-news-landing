@@ -42,3 +42,4 @@ gid://shopify/Product/15446271721857	2026-10-20T15:22Z	google-gesperrt-fehlalarm
 15483793244545	google-gesperrt-fehlalarm	Automatischer Seifenspender | Google-Diagnose 02.12. (Tobacco products & related equipment); Onlineshop bleibt
 15525512544641	google-gesperrt-fehlalarm	Plüsch-Hundegeschirr mit Leine | Google-Diagnose 02.12. (Adult-oriented content); Onlineshop bleibt
 15519830147457	google-gesperrt-fehlalarm	Business Travel Rucksack mit Laptopfach | Google-Diagnose 02.12. (Promotional overlay on image; 6 von 8 Variantenbildern mit Text/Balken, nicht reparierbar); Onlineshop bleibt
+16743242891655	google-gesperrt-fehlalarm	Sonnenuntergangs-Projektion Lampenlicht für Kinderzimmer | Google-Diagnose 21.12. (Promotional overlay on image; 4 von 5 Variantenbildern mit Masslinien/Text am Artikel, Zuschnitt liess Masse stehen, nicht reparierbar); Onlineshop bleibt
