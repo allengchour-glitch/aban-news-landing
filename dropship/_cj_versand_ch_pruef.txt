@@ -24629,3 +24629,12 @@ weinflasche-aus-glas-600800	2410311248541601000	11	34.29	ok	landeseite
 weindekanter-aus-kristallglas-626000	2410311151121626200	11	34.29	ok	landeseite
 elegantes-armelloses-plaid-kleid-607200	2607191400421607900	16	7.89	ok	landeseite
 wand-aufbewahrungstasche-fur-kinderspielzeug-615200	2512040815261615400	16	6.01	ok	landeseite
+lassiges-sommer-jeanskleid-fur-damen-617700	2607191210411618400	16	8.54	ok	landeseite
+halterneck-loungewear-pyjama-aus-eisseide-603800	2607190950301604500	16	6.80	ok	landeseite
+keramik-seifenspender-mit-pumpfunktion-617000	2512030835501617200	16	11.52	ok	landeseite
+doppelwand-milchschaumer-609900	2410290905121600100	16	10.06	ok	landeseite
+turbo-duschkopf-mit-wasserspar-stopp-627000	2512020619211627200	16	7.28	ok	landeseite
+edelstahl-grillzange-fur-buffet-607500	2410290626301607700	16	5.04	ok	landeseite
+durchsichtige-nachtrobe-613300	2607190938291614100	16	6.80	ok	landeseite
+elegantes-strickkleid-mit-spaghettitragern-631100	2607190815081631900	16	10.85	ok	landeseite
+antibakterielles-schneidebrett-aus-titan-und-e-629800	2410090302151620000	16	24.27	ok	landeseite

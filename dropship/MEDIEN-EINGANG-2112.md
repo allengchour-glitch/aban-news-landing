@@ -14,29 +14,35 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   was neu ist, prüft das Werberecht, schreibt die Lizenzzeile und führt das Ledger. Herunterladen und Aufnehmen macht die Sitzung
   (Routine unten).
 - **Geld:** Der EINE bezahlte HeyGen-Probe-Clip wird vor dem Auftrag vermerkt (`--probe-clip`); ein zweiter ist nicht möglich.
+  Seit Runde 2 gibt es ihn nur mit bekanntem Preis (`--preis`), der unter dem Guthaben und unter 5 USD liegt, und erst ab
+  5 USD API-Guthaben. Der bezahlte Aufruf selbst steht fest im Routine-Text.
 
 ## Aufrufe
 
 | Aufruf | Ergebnis |
 |---|---|
 | `--schluessel [--json]` | je Dienst eine Zeile (ELEVENLABS, HEYGEN, AZURE), davor «NEU BEREIT: elevenlabs\|heygen» genau einmal bei jedem Schritt nach oben (Stufen unten). Zustand `dropship/_medien_eingang.json` (nie ein Schlüssel). Exit 0, auch bei «fehlt». |
-| `--probe-clip "<Produkt, Länge>"` | vermerkt den EINEN HeyGen-Probe-Clip VOR dem Auftrag in `dropship/_medien_eingang_probeclip.json` (Datei wird exklusiv angelegt). Exit 0 = vermerkt, jetzt genau einen Clip · 3 = schon einer vermerkt · 4 = die letzte `--schluessel`-Prüfung (höchstens 3 h alt) sagt nicht «ein Probe-Clip möglich». |
+| `--probe-clip "<Produkt, Länge>" --preis <USD>` | vermerkt den EINEN HeyGen-Probe-Clip VOR dem Auftrag in `dropship/_medien_eingang_probeclip.json` (Datei wird exklusiv angelegt; mit Preis und Guthaben). Exit 0 = vermerkt, jetzt genau einen Clip · 3 = schon einer vermerkt · 4 = kein Clip: die letzte `--schluessel`-Prüfung (höchstens 3 h alt) sagt nicht «ein Probe-Clip möglich», **Preis unbekannt** (`--preis` fehlt, ist `nan`, 0 oder negativ), Preis über dem Guthaben (HeyGen würde mit 402 ablehnen) oder Preis über der Obergrenze `PROBE_MAX_PREIS` = 5. Bei Exit 4 entsteht kein Vermerk. |
 | `--drive-neu <suche.json> [--json]` | Zeilen `NEU` (drive_id, Titel, Bytes, createdTime, Namensvorschlag, Endung), `BEKANNT`, `IGNORIERT` (nur «weder im Musikordner …» und «gehört einem anderen Konto …»), Summe `DRIVE: …` mit Zahl der Unterordner, bei fehlenden Seiten `UNVOLLSTÄNDIG`, bei fehlendem Musikordner-Eintrag `ABFRAGE PRÜFEN`. Legt das Ledger `dropship/_medien_eingang.tsv` beim ersten Mal mit Kopfzeile und Seed an, schreibt sonst keine Zeile. Der NEU-Eintrag (mit Fundort) bleibt im Zustand für `--pruefen --drive-id`. |
 | `--pruefen <datei> [--drive-id <id>] [--json]` | Exit 3 «schon da: …» (gleiche Bytes oder gleiche Suno-ID in `automation/music/`) · Exit 4 «vor Pro-Abo erstellt (kein Werberecht)» · Exit 5 «von Hand prüfen: …» · Exit 0 «neu · erstellt …». Mit `--drive-id` (NEU-Eintrag des letzten `--drive-neu`; Grösse muss passen, sonst Exit 2) zählt auch die Drive-Anlage, und bei Exit 0 kommen die Zeilen `LIZENZ: …` und `BESCHREIBUNG: …` für `musik_aufnehmen.py`. Liest nur. |
-| `--erledigt <drive_id> --status aufgenommen\|verweigert\|schon-da\|von-hand\|fehler [--titel] [--bytes] [--notiz]` | hängt eine Ledger-Zeile an (Titel und Bytes aus dem letzten `--drive-neu`, wenn nicht angegeben). Gleiche ID + gleicher Status ein zweites Mal: ändert nichts. Exit 2 bei ungültiger ID und bei `AUFRUFFEHLER` (siehe unten). |
+| `--erledigt <drive_id> --status aufgenommen\|verweigert\|schon-da\|von-hand\|fehler [--titel] [--bytes] [--notiz]` | hängt eine Ledger-Zeile an (Titel und Bytes aus dem letzten `--drive-neu`, wenn nicht angegeben). Gleiche ID + gleicher Status ein zweites Mal: ändert nichts — ausser bei `fehler`: dort zählt jeder Aufruf als ein Versuch («Versuch 1 von 2 — die Datei bleibt NEU», «Versuch 2 von 2 — GESPERRT»). Exit 2 bei ungültiger ID und bei `AUFRUFFEHLER` (siehe unten). |
 | `--selbsttest` / `--mutation` | Kopie an anderem Pfad, umgelenkte Pfade (`MEDIEN_EINGANG_ZUSTAND`, `MEDIEN_EINGANG_LEDGER`, `MEDIEN_EINGANG_PROBECLIP`, `LUXE_MUSIK_DIR`, `LUXE_REPO`), Netz-Attrappe (`MEDIEN_EINGANG_NETZ_ATTRAPPE`). Der Selbsttest prüft auch den Routine-Text unten (Block R) und liest `tools/musik_aufnehmen.py` (Block E11). `MEDIEN_EINGANG_MUTANT=<Text>` = Teil-Lauf der Mutation beim Entwickeln (kein Gesamturteil). |
 
 ## Statuswerte
 
 - **ElevenLabs:** `da` (Plan, Werberecht ja/nein, freie Zeichen) · `da, Recht fehlt` (401 `missing_permissions` oder
   403 `insufficient_permissions`: Schlüssel kommt an, ihm fehlt z. B. `user_read`; zweite Probe `/v1/models` bestätigt; Plan
-  unbekannt → nur Hörproben) · `fehlt` (401) · `unklar` (Netz, Zeitüberschreitung, 429, 5xx, 403 ohne Rechte-Hinweis, 401 ohne
-  JSON des Dienstes = vermutlich Proxy, 200 ohne `tier`, Widerspruch der zweiten Probe). Werberecht nur, wenn `tier` nicht
+  unbekannt → nur Hörproben) · `fehlt` (401 mit `detail.status` `invalid_api_key` oder `needs_authorization`, sonst nichts) ·
+  `unklar` (Netz, Zeitüberschreitung, 429, 5xx, 403 ohne Rechte-Hinweis, 401 ohne JSON des Dienstes = vermutlich Proxy, 200 ohne
+  `tier`, Widerspruch der zweiten Probe, **401 aus einem anderen Grund** wie `detected_unusual_activity` oder `quota_exceeded`:
+  der Schlüssel kann gültig sein; die Zeile nennt den Grund, die Stufe bleibt, ein späteres «da» meldet nicht noch einmal). Werberecht nur, wenn `tier` nicht
   `free`/`trial` und Abo-Status nicht `free`/`free_disabled`/`incomplete`.
 - **HeyGen:** `da` mit der Abrechnung aus `GET /v3/users/me`. **«ein Probe-Clip möglich» nur aus vorhandenem API-Guthaben:**
-  `billing_type` = `wallet`, `remaining_balance` eine Zahl > 0, automatisches Nachladen aus (`auto_reload` fehlt, ist `null` oder
+  `billing_type` = `wallet`, `remaining_balance` eine Zahl **ab 5** (`PROBE_MIN_GUTHABEN`; USD bzw. API-Credits, laut HeyGen ist
+  1 Credit = 1 USD), automatisches Nachladen aus (`auto_reload` fehlt, ist `null` oder
   `{"enabled": false}`; jede andere Angabe gilt als «an oder unklar», denn ein Nachladen wäre eine Zahlung) und noch kein
-  Probe-Clip vermerkt. Alles andere heisst «nur auflisten»: Wallet 0 oder ohne Betrag, Abo-Credits (`subscription`: Plan-Credits
+  Probe-Clip vermerkt. Alles andere heisst «nur auflisten»: Wallet 0 oder ohne Betrag, Wallet unter 5 (Zeile «API-Guthaben
+  0.06 USD (unter 5 für einen Probe-Clip) → nur auflisten», Stufe 2 — so löst echtes Aufladen später «NEU BEREIT: heygen» aus), Abo-Credits (`subscription`: Plan-Credits
   gelten laut HeyGen nur für OAuth-Apps und MCP, nicht für API-Schlüssel), `usage_based` (wird nachträglich belastet, ein Deckel
   ist kein Guthaben). · `da, Recht fehlt` (403 mit HeyGen-Fehlerobjekt: `/v3/users/me` braucht den Scope `account:read`;
   Gegenprobe `GET /v3/api_keys/self`, die keinen Scope braucht: 200 = bestätigt, 401 = widersprüchlich → `unklar`, keine Antwort
@@ -50,7 +56,13 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   später bezahlten Plan und später geladenes Guthaben. Erst wird der Zustand gespeichert, dann gemeldet — scheitert das Speichern
   (Exit 1), kommt die Meldung beim nächsten Lauf, nie zweimal. Ein Zustand ohne Feld `stufe` (Fassung vor Runde 1) wird aus dem
   letzten bekannten Status gelesen.
-- **Probe-Clip-Vermerk:** `dropship/_medien_eingang_probeclip.json` (Zeit, Notiz, Guthaben). Solange er besteht, sagt die
+- **Preis des Probe-Clips:** HeyGen nennt ihn nicht vorab. `POST /v3/pricing/estimate` kennt `POST /v3/videos` nicht (400
+  `invalid_parameter`, «can't be estimated yet») und antwortet für dieses Konto auch bei bepreisbaren Aufrufen mit 422
+  `not_estimable` («unsupported_wallet … Create it to see its charge»; gemessen 21.12. 23:4x UTC). Die Preisliste steht nur nach
+  Anmeldung unter https://platform.heygen.com/pricing. Darum gilt: **der Preis kommt vom Betreiber, nie geschätzt.** Stand:
+  noch kein Preis genannt. (Nennt er einen, hier mit Datum und Wortlaut eintragen; die Routine liest diese Zeile.) Die Grenzen
+  5 USD Mindestguthaben und 5 USD Obergrenze sind eine vorsichtige Annahme, kein gemessener Preis.
+- **Probe-Clip-Vermerk:** `dropship/_medien_eingang_probeclip.json` (Zeit, Notiz, Preis, Guthaben). Solange er besteht, sagt die
   HEYGEN-Zeile «Probe-Clip schon vermerkt (…) → nur auflisten», auch wenn der Schlüssel weg war und wiederkommt. Ein unlesbarer
   Vermerk gilt als vorhanden. Die Routine pusht den Vermerk, bevor sie den Clip beauftragt (ein Neustart des Rechners stellt
   sonst einen alten Stand ohne Vermerk her). Der Clip hängt an der HEYGEN-Zeile, nicht am einmaligen «NEU BEREIT»: geht ein Lauf
@@ -76,7 +88,10 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   **während** des Abos entstanden und heruntergeladen wurden. Reihenfolge: Drive-Anlage vor `PRO_AB` → Exit 4 (das Lied ist
   sicher älter) · keine Erstellzeit in der Datei → Exit 5 · Erstellzeit sicher vor `PRO_AB` → Exit 4 · ab `PRO_BIS` → Exit 5
   (Abo verlängert? Quittung prüfen, dann `PRO_BIS` und `ABO_BELEG` im Werkzeug nachtragen) · Erstellzeit ungenau und je nach
-  Zeitzone ausserhalb → Exit 5 · Drive-Anlage ab `PRO_BIS` → Exit 5 (Herunterladen in der Abo-Zeit nicht belegt) · sonst Exit 0.
+  Zeitzone ausserhalb → Exit 5 · **Widerspruch** (die gewählte Zeit liegt in der Pro-Zeit, eine andere Zeit der Datei sicher
+  davor oder sicher nach `PRO_BIS`, z. B. `ICRD` 10.12. neben Suno-Kommentar 25.12.) → Exit 5 · mit `--drive-id`: Drive-Anlagezeit
+  fehlt oder ist nur ein Datum → Exit 5 · Drive-Anlage ab `PRO_BIS` → Exit 5 (Herunterladen in der Abo-Zeit nicht belegt) · sonst
+  Exit 0. Liegt die früheste genaue Zeit sicher vor `PRO_AB`, bleibt es bei Exit 4 (das ist kein Widerspruch, sondern das Urteil).
   **Ungenau** heisst: eine Zeit ohne Zeitzone kann Ortszeit sein (Spanne −14 h bis +12 h), ein reines Datum gilt für den ganzen
   Tag in jeder Zeitzone (Vortag 10:00 UTC bis Folgetag 12:00 UTC). Suno selbst schreibt Zeiten mit «Z». Bei mehreren genauen
   Zeiten zählt die mit der frühesten möglichen UTC-Zeit; ein reines Datum zählt nur ohne genaue Zeit.
@@ -86,7 +101,9 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   und Endung>»» ohne `"`, `$`, Backtick, Backslash und mit «bpm» statt «BPM».
 - **Ledger-Status:** `uebernommen-suno-lauf-2112` (Seed: «Licht auf Gold», der andere Lauf hat es aufgenommen) ·
   `aufgenommen` · `verweigert` · `schon-da` · `von-hand` · `fehler`. Jede Zeile macht die Datei «bekannt»; eine Zeile löschen =
-  neu versuchen. `von-hand` = braucht einen Menschen oder die Musik-Runde (keine Erstellzeit, Abo-Grenze, «Tempo unsicher»).
+  neu versuchen. **Ausnahme `fehler`** (Werkzeugfehler von `musik_aufnehmen.py`, Exit 1): Hat eine Datei nur `fehler`-Zeilen und
+  weniger als `FEHLER_VERSUCHE` = 2 davon, bleibt sie NEU («(Versuch 2 nach Werkzeugfehler)»); erst der zweite Werkzeugfehler
+  sperrt sie, und die Routine meldet das. Ein vorübergehender Fehler (Platte, ffmpeg) sperrt so kein gutes Lied still. `von-hand` = braucht einen Menschen oder die Musik-Runde (keine Erstellzeit, Abo-Grenze, «Tempo unsicher»).
 - **`AUFRUFFEHLER`:** Meldet die Notiz zu `verweigert`/`fehler` einen Aufruffehler von `musik_aufnehmen.py` (kein kebab-Name,
   Quelle unbekannt, Lizenzangabe, `--stimmung` fehlt, unbekannte Stimmung, Beschreibung/Stimme mehrzeilig, Datei fehlt, Name mit
   anderem Inhalt belegt, `_stimmung.json` fehlt, «in keinem Pool wählbar»), trägt `--erledigt` nichts ein (Exit 2): ein falsch
@@ -118,8 +135,19 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   Betreiber-Anleitung dazu: dropship/BETREIBER-ANLEITUNG-0612.md (API-Guthaben separat vom App-Abo).
 - **Warum v3 statt `v2/user/remaining_quota`:** HeyGen schreibt «Replace GET /v1/user/me and GET /v2/user/remaining_quota with
   GET /v3/users/me»; v1/v2 sind seit 31.10.2026 abgekündigt und werden abgebaut («calls may fail intermittently»):
-  https://developers.heygen.com/docs/endpoint-version-comparison. Gemessen 21.12.: v2 antwortet noch, aber mit
-  `warning` «This v2 endpoint is Legacy … migrate to GET /v3/users/me». v3 liefert zudem die Abrechnungsart und das Guthaben.
+  https://developers.heygen.com/docs/endpoint-version-comparison. Gemessen 21.12. 18:00 UTC: `v2/user/remaining_quota`
+  antwortete noch mit `warning` «This v2 endpoint is Legacy … migrate to GET /v3/users/me». **Gemessen 21.12. ~23:10 UTC (Prüfer)
+  und 23:4x UTC: `GET /v2/avatars` → 410 «has been retired. Use GET /v3/avatars», `GET /v2/voices` → 404.** Damit ist
+  `automation/heygen_clone.mjs` tot; die Routine ruft es nicht mehr auf.
+- HeyGen v3 für die Routine (gemessen 21.12. 23:4x UTC mit dem echten Schlüssel, nur Lesen): `GET /v3/avatars/looks?limit=…` → 200
+  (Felder `id` = `avatar_id`, `avatar_type`, `preferred_orientation`, `default_voice_id`), `GET /v3/models/audio/voices?type=public&language=de`
+  → 200 (`voice_id`, `locale` de-DE; `language` geht nur mit `type=public`, «German» statt «de» → 400). Auftrag `POST /v3/videos`
+  mit `type: "avatar"`, `avatar_id`, `script`, `voice_id`, `engine`, `resolution` (Standard 720p), `aspect_ratio`:
+  https://developers.heygen.com/docs/generate-avatar-video, https://developers.heygen.com/docs/reference/create-video («when
+  omitted, the server uses Avatar IV until January 1, 2027 and Avatar 6 from then» — darum steht die Engine fest im Auftrag).
+  Preis vorab: https://developers.heygen.com/docs/pricing-estimate («Other calls, including POST /v3/videos … can't be estimated
+  yet»; `cost_unit` `api_credit`: «One credit is $1»; Abschnitt «Check a balance before you generate»). 402 `insufficient_credit`
+  = «refused before any work starts»: https://developers.heygen.com/docs/error-codes.
 - Azure `GET https://switzerlandnorth.tts.speech.microsoft.com/cognitiveservices/voices/list`, Kopfzeile
   `Ocp-Apim-Subscription-Key` (200 / 401 / 429 / 502): https://learn.microsoft.com/azure/ai-services/speech-service/rest-text-to-speech#get-a-list-of-voices
   (Region aus `AZURE_SPEECH_REGION`, nur `[a-z0-9]`, sonst switzerlandnorth).
@@ -200,9 +228,13 @@ Selbsttest 179/179 grün · Mutation 99 von 99 Mutanten rot (voller Lauf auf dem
 
 ## Offen
 
-- `automation/heygen_clone.mjs` ruft `/v2/avatars`, `/v2/voices`, `/v2/video/generate` und `/v1/video_status.get` — alle
-  abgekündigt. Ersatz laut HeyGen: `GET /v3/avatars`, `GET /v3/models/audio/voices`, `POST /v3/videos`, `GET /v3/videos/{id}`.
-  Vor dem ersten bezahlten Clip nachziehen (heute nicht geändert, die Datei gehört einem anderen Lauf).
+- `automation/heygen_clone.mjs` ruft `/v2/avatars` (410), `/v2/voices` (404), `/v2/video/generate` und `/v1/video_status.get` —
+  abgeschaltet. Die Routine braucht die Datei seit Runde 2 nicht mehr (v3 direkt, fester Auftrag). Die Datei selbst umstellen
+  oder stilllegen: gehört einem anderen Lauf, heute nicht geändert.
+- Preis des Probe-Clips: der Betreiber muss ihn nennen (Preisliste nach Anmeldung, https://platform.heygen.com/pricing). Das
+  echte Konto hat 0.06 USD, Nachladen aus: heute «nur auflisten». Ab 5 USD kommt «NEU BEREIT: heygen».
+- Ein 402 nach dem Vermerk bleibt möglich, wenn der genannte Preis nicht stimmt. HeyGen belastet dann nichts; der Vermerk bleibt
+  trotzdem (Löschen nur auf Wort des Betreibers).
 - Azure-Schlüssel in der Umgebung antwortet 401 (Karte 4 auf der Betreiber-Seite).
 - Routine noch nicht angelegt (macht die Sitzung); Vorschlag zweimal täglich, z. B. 07:17 und 19:17 Uhr Zürich.
 - Suno-Abo: verlängert es sich am 20.01.2027, `PRO_BIS` und `ABO_BELEG` in `tools/medien_eingang.py` nach Sicht der Quittung
@@ -225,7 +257,9 @@ Keine Zahlungen, keine Abos, kein Guthaben nachladen. Doku: dropship/MEDIEN-EING
 Schritt 1, Schlüssel. Führe aus: python3 tools/medien_eingang.py --schluessel. Die Ausgabe hat je Dienst eine Zeile (ELEVENLABS,
 HEYGEN, AZURE). Davor steht «NEU BEREIT: elevenlabs» oder «NEU BEREIT: heygen», wenn ein Schlüssel neu ankommt oder mehr hergibt als
 beim letzten Lauf (fehlendes Recht ergänzt, bezahlter ElevenLabs-Plan, HeyGen-Guthaben für einen Probe-Clip). «fehlt» und «unklar»
-(Netz- oder Dienststörung) heissen: nichts tun, der nächste Lauf prüft wieder.
+(Netz- oder Dienststörung) heissen: nichts tun, der nächste Lauf prüft wieder. Nennt eine «unklar»-Zeile einen 401-Grund in «…»,
+lehnt der Dienst einen Schlüssel aus einem anderen Grund ab (gesperrt, Kontingent): im Journal vermerken; steht derselbe Grund
+dort schon vom vorigen Lauf, dem Betreiber in einem Satz melden.
 Bei «NEU BEREIT: elevenlabs» die ELEVENLABS-Zeile lesen. Sagt sie «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber ein
 Leserecht: dem Betreiber in einem Satz sagen, er soll dem Schlüssel im ElevenLabs-Konto bei den API-Schlüsseln das genannte Recht
 geben. Sagt sie «nur Hörproben», hat das Konto kein Werberecht (Gratis-Plan, auch nicht mit Namensnennung): höchstens eine kurze
@@ -236,24 +270,38 @@ und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sa
 Bei «NEU BEREIT: heygen» die HEYGEN-Zeile lesen. Sagt die HEYGEN-Zeile «da, Recht fehlt», kommt der Schlüssel an, ihm fehlt aber
 ein Recht (die Zeile nennt es, meist account:read): dem Betreiber in einem Satz sagen, er soll dem Schlüssel unter
 https://platform.heygen.com/api-keys dieses Recht geben; sonst nichts tun. In jedem anderen Fall Avatare und deutsche Stimmen
-auflisten mit
-NODE_USE_ENV_PROXY=1 HEYGEN_API_KEY=platzhalter-proxy /opt/node22/bin/node automation/heygen_clone.mjs avatars
-und mit demselben Anfang und am Ende voices german statt avatars. Der Platzhalter wird vom Proxy durch den echten Schlüssel
-ersetzt; ohne NODE_USE_ENV_PROXY=1 geht Node nicht über den Proxy. Antwortet HeyGen mit 404 oder 410, sind die alten
-v2-Adressen abgeschaltet: dann GET https://api.heygen.com/v3/avatars und GET https://api.heygen.com/v3/models/audio/voices
-direkt abfragen (Kopfzeile X-Api-Key mit dem Wert platzhalter-proxy). Den Preis je Clip mit POST
-https://api.heygen.com/v3/pricing/estimate rechnen (kostet nichts) und im Journal notieren. Sagt die Zeile «automatisches
-Nachladen an oder unklar», ist Guthaben da, aber ein Clip könnte eine Abbuchung auslösen: keinen Clip, dem Betreiber in einem Satz
-sagen, dass ein Probe-Clip erst geht, wenn er das automatische Nachladen im HeyGen-Konto abschaltet.
+auflisten, je ein Aufruf (beide lesen nur und kosten nichts; der Platzhalter wird vom Proxy durch den echten Schlüssel ersetzt):
+curl -sS --max-time 30 -H "X-Api-Key: platzhalter-proxy" "https://api.heygen.com/v3/avatars/looks?limit=50"
+curl -sS --max-time 30 -H "X-Api-Key: platzhalter-proxy" "https://api.heygen.com/v3/models/audio/voices?type=public&language=de&limit=50"
+Im Journal festhalten: Zahl der Avatare, zwei bis drei passende im Hochformat (Feld id, preferred_orientation portrait) und zwei
+deutsche Stimmen (Feld voice_id). Sagt die Zeile «unter 5 für einen Probe-Clip», reicht das Guthaben nicht sicher für einen Clip:
+keinen Clip; dem Betreiber in einem Satz sagen, dass ein Probe-Clip ab 5 USD API-Guthaben geht (nur die Auskunft, nichts
+aufladen). Sagt die Zeile «automatisches Nachladen an oder unklar», ist Guthaben da, aber ein Clip könnte eine Abbuchung
+auslösen: keinen Clip, dem Betreiber in einem Satz sagen, dass ein Probe-Clip erst geht, wenn er das automatische Nachladen im
+HeyGen-Konto abschaltet.
 Probe-Clip, in jedem Lauf zu prüfen, auch ohne «NEU BEREIT»: Sagt die HEYGEN-Zeile «ein Probe-Clip möglich», EINEN Probe-Clip
-machen (Hochformat, Deutsch, höchstens 20 Sekunden, ein echtes Produkt aus dem Shop). Zuerst python3 tools/medien_eingang.py
---probe-clip "<Produkt, Länge>". Nur bei Exit 0 weiter; der Aufruf vermerkt den Clip, bevor er bezahlt wird. Den Vermerk sofort
-sichern (git add dropship/_medien_eingang*, git commit, git push) und erst danach den Clip beauftragen; ohne den Push kann ein
-Neustart des Rechners den Vermerk verlieren. Der Auftrag: derselbe Anfang wie beim Auflisten, am Ende
-gen "<Text, höchstens 20 Sekunden gesprochen>" --avatar <avatar_id> --voice <voice_id> --w 1080 --h 1920
-(sind die v2-Adressen abgeschaltet: POST https://api.heygen.com/v3/videos). Exit 3 (schon einer vermerkt) oder Exit 4 (kein Guthaben
-laut letzter Prüfung): keinen Clip. Sagt die Zeile «nur auflisten»: keinen Clip. Scheitert der Auftrag, den Vermerk nicht löschen
-und es dem Betreiber melden (ob HeyGen etwas belastet hat, ist dann offen). Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen
+vorbereiten (Hochformat, Deutsch, höchstens 20 Sekunden gesprochen, das sind höchstens 300 Zeichen Text, ein echtes Produkt aus
+dem Shop, ein Avatar und eine deutsche Stimme aus den Listen oben). Zuerst der Preis. HeyGen nennt ihn für diesen Aufruf nicht
+vorab (die Preisabfrage pricing/estimate kennt ihn nicht). Er gilt nur, wenn er in dropship/MEDIEN-EINGANG-2112.md unter «Preis
+des Probe-Clips» mit Datum und Wortlaut des Betreibers steht. Steht dort keiner, ist der Preis unbekannt: keinen Clip; nur beim
+«NEU BEREIT: heygen» dieses Laufs dem Betreiber in einem Satz sagen, dass das Guthaben reicht und er den Preis eines
+20-Sekunden-Clips (Avatar IV, 720p) aus https://platform.heygen.com/pricing nennen soll. Den Preis nie schätzen. Mit Preis:
+python3 tools/medien_eingang.py --probe-clip "<Produkt, Länge>" --preis <Preis in USD>
+Nur bei Exit 0 weiter; der Aufruf vermerkt den Clip, bevor er bezahlt wird. Den Vermerk sofort sichern (git add
+dropship/_medien_eingang*, git commit, git push) und erst danach den Clip beauftragen; ohne den Push kann ein Neustart des
+Rechners den Vermerk verlieren. Der Auftrag ist genau EIN Aufruf: POST https://api.heygen.com/v3/videos. Der Körper kommt in eine
+Datei im Scratchpad und lautet genau so, nur die drei Platzhalter in spitzen Klammern ersetzt (keine weiteren Felder, keine
+andere Engine, keine andere Auflösung, kein service_tier):
+{"type": "avatar", "avatar_id": "<avatar_id>", "script": "<Text>", "voice_id": "<voice_id>", "engine": {"type": "avatar_iv"}, "resolution": "720p", "aspect_ratio": "9:16"}
+Senden mit
+curl -sS --max-time 60 -X POST -H "X-Api-Key: platzhalter-proxy" -H "Content-Type: application/json" --data-binary @<Datei> https://api.heygen.com/v3/videos
+Die Antwort trägt data.video_id; den Stand mit GET https://api.heygen.com/v3/videos/<video_id> abfragen (gleiche Kopfzeile,
+höchstens 20 Mal im Abstand von 30 Sekunden). Antwortet der Auftrag mit 402 (insufficient_credit), reicht das Guthaben nicht für
+den wahren Preis; HeyGen hat dann nichts begonnen und nichts belastet: nicht wiederholen, den Vermerk nicht löschen, dem
+Betreiber in einem Satz melden. Exit 3 (schon einer vermerkt) oder Exit 4 (Preis unbekannt, Preis über dem Guthaben oder über
+5 USD, kein Guthaben laut letzter Prüfung, Prüfung älter als 3 Stunden): keinen Clip. Sagt die Zeile «nur auflisten»: keinen
+Clip. Scheitert der Auftrag auf andere Weise, den Auftrag nicht wiederholen, den Vermerk nicht löschen und es dem Betreiber
+melden (ob HeyGen etwas belastet hat, ist dann offen). Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen
 und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.
 
 Schritt 2, Suno-Lieder. a) Drive durchsuchen mit dem Konnektor-Werkzeug mcp__Google_Drive__search_files, excludeContentSnippets
@@ -289,13 +337,16 @@ mit «Tempo unsicher», stattdessen --erledigt <drive_id> --status von-hand --no
 ist dann gut, nur das Tempo muss ein Mensch oder die Musik-Runde festlegen (derselbe Aufruf aus Punkt 4 mit --bpm). Antwortet
 --erledigt mit AUFRUFFEHLER, lag der Fehler im Aufruf von Punkt 4, nicht im Lied: den Aufruf nach der Vorlage berichtigen und
 einmal wiederholen; klappt es dann nicht, nichts eintragen (der nächste Lauf versucht es wieder) und im Journal vermerken. Exit 1
-(Werkzeugfehler): --erledigt <drive_id> --status fehler --notiz "<Fehlertext>"; die Datei bleibt dann liegen, bis jemand ihre
-Zeile in dropship/_medien_eingang.tsv löscht.
+(Werkzeugfehler, zum Beispiel ffmpeg oder Platte): genau einmal --erledigt <drive_id> --status fehler --notiz "<Fehlertext>".
+Antwortet der Aufruf mit «Versuch 1 von 2», bleibt die Datei neu und der nächste Lauf versucht es noch einmal: nichts melden, im
+Journal vermerken. Antwortet er mit GESPERRT, ist das Lied nach zwei Werkzeugfehlern gesperrt, bis jemand seine Zeilen in
+dropship/_medien_eingang.tsv löscht: in Schritt 3 melden.
 e) Zum Schluss --drive-neu noch einmal laufen lassen: keine der bearbeiteten drive_id darf mehr als NEU erscheinen, ausser einer
-mit AUFRUFFEHLER (die bleibt bewusst neu).
+mit AUFRUFFEHLER oder mit dem ersten Werkzeugfehler (die bleiben bewusst neu).
 
 Schritt 3, Melden. Nur wenn etwas neu ist (eine Zeile NEU BEREIT, ein aufgenommenes, verweigertes oder von Hand zu prüfendes Lied,
-ein vermerkter Probe-Clip), dem Betreiber EINEN Satz schreiben, zum Beispiel: «2 Suno-Lieder aufgenommen, sie ruhen bis zur
+ein nach zwei Werkzeugfehlern als GESPERRT gemeldetes Lied, ein vermerkter Probe-Clip, eine der Meldungen aus Schritt 1), dem
+Betreiber EINEN Satz schreiben, zum Beispiel: «2 Suno-Lieder aufgenommen, sie ruhen bis zur
 Hörprobe; HeyGen-Schlüssel ist da, Guthaben 0, Avatare aufgelistet.» Sonst nichts melden; «fehlt» und «unklar» sind kein Grund
 für eine Meldung.
 
