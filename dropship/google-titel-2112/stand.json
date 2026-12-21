@@ -1,15 +1,44 @@
 {
  "datum": "2026-12-21",
- "geschrieben": 20,
+ "geschrieben": 1497,
  "tage": [
   "2026-12-21"
  ],
  "letzter_lauf": {
-  "zeit": "2026-12-21T16:15:28Z",
-  "ok": 20,
+  "zeit": "2026-12-21T16:39:35Z",
+  "ok": 1497,
   "fehler": 0,
-  "uebersprungen": {},
-  "probe": 20
+  "uebersprungen": {
+   "seit Export geändert": 6
+  },
+  "probe": 0,
+  "hinweis": "Summe beider Läufe (16:18 von Hand 980 + 16:29 Aufseher 497) + Probe 20"
  },
- "offen_nach_lauf": 20695
+ "offen_nach_lauf": 19715,
+ "laeufe_2112": [
+  {
+   "zeit": "2026-12-21T16:15:28Z",
+   "ok": 20,
+   "fehler": 0,
+   "art": "Probe (15 handgeschrieben + 5 null), von Hand"
+  },
+  {
+   "zeit": "2026-12-21T16:18:22Z",
+   "ok": 980,
+   "fehler": 0,
+   "uebersprungen": {
+    "seit Export geändert": 8
+   },
+   "art": "Welle 1, von Hand"
+  },
+  {
+   "zeit": "2026-12-21T16:29:24Z",
+   "ok": 497,
+   "fehler": 0,
+   "uebersprungen": {
+    "seit Export geändert": 6
+   },
+   "art": "PARALLEL vom Aufseher-Block gestartet (Aufseher-Neustart ~16:28) — Ursache der Überschreitung 1'497 statt 1'000; seither Schreib-Sperre im Werkzeug"
+  }
+ ]
 }
