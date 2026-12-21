@@ -76,8 +76,10 @@ window.Handbild=(()=>{
       // für den kleinen Finger auf dem fünften Bund.
       const lauf=/^[ph]/.test(from)&&/^[ph]/.test(to);
       const wechsel=lauf&&(to==='p5'||from==='p5');
-      const vorlauf=Math.min(change.c==='X'?.10:lauf?.009:.014,Math.max(0,frei)*.27);
-      const dauer=lauf?Math.min(wechsel?.32:.245,gap*(wechsel?.93:.82)):Math.min(.24,gap*.65);
+      // Die Kuppe sitzt vor dem Zupfen. In dichten Folgen den Weg früh
+      // beginnen, in Pausen den klingenden Griff länger stehen lassen.
+      const vorlauf=Math.min(change.c==='X'?.10:lauf?.006:.014,Math.max(0,frei)*.27);
+      const dauer=lauf?Math.min(wechsel?.34:.275,gap*(wechsel?.94:.90)):Math.min(.29,gap*.79);
       const duration=Math.max(.001,Math.min(dauer,frei-vorlauf));
       mix=Math.min(1,Math.max(0,1-(change.t-time-vorlauf)/duration));
     }
@@ -273,6 +275,51 @@ window.Handbild=(()=>{
     const dauer=modus===line?Math.min(.30,Math.max(0,vorlauf+zeit-ausgang.zeit-reserve)):.31;
     return {from:ausgang.from,blend:dauer>0?ease((zeit-ausgang.zeit)/dauer):1};
   }
+  // Bei einem gehaltenen Griff bleiben die Knochen relativ zur Gitarre
+  // unverändert. Nur das Instrument und der Arm bewegen sich weiter.
+  let fest,netz;
+  function greife(von,zu,t,abstand=0){
+    const ziel=von===zu||t>=1?zu:t<=0?von:null;
+    if(!ziel||abstand>0)return Links.pose(von,zu,t,abstand);
+    if(ziel!==fest){netz=Links.pose(ziel,ziel,1);fest=ziel}
+    return netz;
+  }
+  // Die Augen lesen die nächste Lage, der Körper formt eine Gruppe von
+  // Tönen. Keine Zufallswerte pro Bild, auch bei Pausen und Kameraschnitten.
+  function ausdruck(items,hit,speed){
+    const j=hit.index;
+    const jetzt=j?items[j-1].t+hit.since:items[j].t-hit.until;
+    // Auch bei langsam gezählten Vierteln bleiben die Schläge verbunden.
+    const viertel=1/Math.max(.5,speed), halten=Math.max(.88,viertel+.31);
+    let gruppe=0,impuls=0,anlauf=0,lage=0,gewicht=0,spannung=0;
+    for(let i=Math.max(0,j-12);i<Math.min(items.length,j+9);i++){
+      const note=items[i], d=jetzt-note.t;
+      if(d<-.65||d>halten)continue;
+      const vorher=items[i-1], pause=vorher?note.t-vorher.t:10;
+      const auftakt=ease((pause-.29)/.44)*ease((pause/viertel-.87)/.74);
+      const blick=ease((d+.56)/.39)*ease((.45-d)/.37);
+      const ton=/^[ph]/.test(note.c);
+      const hart=note.c==='K'||note.c==='S'||note.c==='N'||note.c==='X';
+      const ziel=ton?1-.078*Number(note.c[1]):chord(note.c)?.82:note.c==='K'?-.84:hart?-.54:-.39;
+      const w=blick*(.55+.45*auftakt);
+      lage+=w*ziel;
+      gewicht+=w;
+      const weg=ton&&vorher?.arm?Math.abs(Number(note.c[1])-(Number(vorher.arm[1])||0)):0;
+      spannung=Math.max(spannung,blick*Math.min(1,weg/3));
+      gruppe=Math.max(gruppe,ease((d+.51)/.39)*ease((halten-d)/.59));
+      anlauf=Math.max(anlauf,auftakt*ease((d+.48)/.31)*ease((.26-d)/.37));
+      // Ein kurzer Vorimpuls vor dem Akzent, der Kopf erreicht den tiefsten
+      // Punkt etwas nach dem Ton. Schnelle Nebennoten lösen kein Nicken aus.
+      const schlag=note.t*speed, betont=Math.abs(schlag-Math.round(schlag))<.001;
+      const staerke=note.c==='g'?0:Math.max(.76*auftakt,hart?.86:0,betont?(Math.round(schlag)%4===0?1:.57):.06);
+      const punkt=(d-.061)/(d<.061?.118:.202);
+      impuls+=staerke*(Math.exp(-punkt*punkt)-.49*Math.exp(-(((d+.123)/.134)**2)));
+    }
+    const luecke=ease(((hit.since+hit.until)/viertel-.94)/.82);
+    const atmen=luecke*ease((hit.since-.07)/.39)*ease((hit.until-.105)/.44);
+    return {gruppe,impuls:Math.tanh(impuls),anlauf,spannung,atmen,
+      ort:gewicht>0?lage/gewicht:0,gewicht:ease(gewicht/.44)};
+  }
   function paint(){
     halt();
     if(view==='bild'||!scene||window.GriffTrainer?.offen)return;
@@ -319,9 +366,11 @@ window.Handbild=(()=>{
         }
       }
       const bewegung=idleTime();
-      const folge=(lehrer||speech)&&(!detail||speech)&&!reduce.matches;
+      // Dieselbe Anschlussbewegung in allen Kameras. Beim Kameraschnitt
+      // weder den laufenden Griff noch die Rückkehr nach dem letzten Ton kappen.
+      const folge=(!detail||speech)&&!reduce.matches;
       if(!folge)ausgang=null;
-      const coach=folge?Object.assign(uebergang(line||speech||still,bewegung,-elapsed),anweisung):null;
+      const coach=folge?Object.assign(uebergang(line||speech||still,line?elapsed:bewegung,-elapsed),anweisung):null;
       const armweg=(zeit,k)=>{
         if(!einzeln&&!tapLoop)return zeit;
         const max=k==='g'?.030:k==='T'?.031:.039;
@@ -351,8 +400,8 @@ window.Handbild=(()=>{
           ease((t-.105)/.43)*(lupe.weiter?.65:1)):
         lupe&&lupe.ziel!=='R'?
         Links.pose(lupe.von,lupe.ziel,(t+.34)/(detail.symbol==='X'?.24:.30)):
-        umgreifen?Links.pose(ausgang.griff,griff,coach.blend):
-        Links.pose(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
+        umgreifen?greife(ausgang.griff,griff,coach.blend):
+        greife(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
       if(coach){ausgang.angles=coach.angles;ausgang.links=umgreifen&&coach.blend<.5?ausgang.griff:griff}
       const custom=talking&&window.Unterricht?.clip(voice);
       const curves=voice>=141?window.Drumminglippen:voice>=133?window.Snaplippen:voice>=81?window.Perclippen:window.Lippen;
@@ -397,6 +446,7 @@ window.Handbild=(()=>{
         if(peak||u>=.42)peaked=true;
       }
       scene.draw(detail&&speech?'lehrer':view,right,left,{time,beat,phrase,stress,snap,snapLesson,talk:talking,solo,accent,...face,
+        bewegung:line&&items.length&&!talking&&!reduce.matches?ausdruck(items,hit,p.speed):null,
         motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
@@ -405,7 +455,9 @@ window.Handbild=(()=>{
         impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
         since:vormachen?zeigen.since:hit.since});
     }catch(e){disable();return}
-    if((line||speech)&&!Sound.paused())raf=requestAnimationFrame(paint);
+    // Auch das Ausfedern mit der Bildrate des Displays zeichnen.
+    const rueckweg=!detail&&!reduce.matches&&ausgang?.modus===still&&idleTime()-ausgang.zeit<.31;
+    if((line||speech||rueckweg)&&!Sound.paused())raf=requestAnimationFrame(paint);
     else if(!detail&&!reduce.matches&&sichtbar&&document.visibilityState==='visible'&&!Sound.paused())
       idle=setTimeout(()=>{idle=0;raf=requestAnimationFrame(paint)},50);
   }
@@ -487,7 +539,7 @@ window.Handbild=(()=>{
     if(!manual&&!forced&&window.Nah&&(talk||view==='bild'||(followingVoice&&close))){
       show(close?'rechts':'lehrer',false,defer);
     }
-    return view==='lehrer'&&!reduce.matches;
+    return view!=='bild'&&!reduce.matches;
   }
   // Das Öffnen der grossen Ansicht wechselt weder den Takt noch die Tonspur.
   function gross(){

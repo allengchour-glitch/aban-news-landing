@@ -99,11 +99,13 @@
 #stueckMessung .bc-ueben{background:#263c34;color:var(--tap)}
 #stueckMessung .bc-feedback{order:-1}
 #stueckMessung .bc-buttons button{font-size:13px;padding:0 8px;white-space:normal}
-@media(max-height:470px) and (min-width:570px){
+@media(max-height:470px) and (min-width:560px){
  #stuecke{padding:8px 12px;max-height:calc(100dvh - 6px)}
  #stuecke:has(#stueckListe[hidden]) .stueckHead{min-height:36px}
  #stuecke:has(#stueckListe[hidden]) #stueckKopf{font-size:17px}
  #stuecke:has(#stueckListe[hidden]) .stueckArt{display:none}
+ #stuecke:has(#stueckListe[hidden]) .stueckHead>div{max-width:calc(54% - 110px)}
+ #stueckKopf{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  #stueckModus{margin:0 0 0 auto;position:absolute;top:7px;right:64px;width:46%;padding:2px}
  #stueckModus button{font-size:11px;min-height:38px;padding:1px}
  .stNavigation{margin:4px 0}
@@ -116,3 +118,45 @@
 #stueckMessung .bc-line,#stueckMessung .bc-count{order:-2}
 #stueckMessung .bc-line{min-height:24px}
 #stueckMessung .bc-bar{padding:8px;border-radius:12px;background:#101613}
+/* Der laufende Takt bleibt unter der Kamera sichtbar. */
+.stNavigation:has(#st3D:not([hidden])){grid-template-columns:minmax(0,1fr) 40px auto 40px auto}
+#st3D{background:#213c36;color:var(--tap);font-size:13px;padding:0 9px;gap:5px}
+#st3D svg{width:18px;height:18px}
+#stOhneBild{color:var(--tap);font-size:13px;margin:8px 0}
+#stStudio{overflow:hidden;border-radius:14px;background:#0b1210;margin-bottom:7px;min-width:0}
+#stBild{position:relative;width:100%;height:clamp(158px,38dvh,374px)}
+#stWinkel{display:flex;padding:4px;gap:3px;background:#25332e}
+#stWinkel button{flex:1;min-height:38px;background:none;padding:0 3px;font-size:13px;border-radius:10px}
+#st3D[aria-pressed=true],#stWinkel [aria-pressed=true]{background:var(--green);color:var(--ink)}
+#stStudio:not([hidden])~#stTab .stWeiter{display:none}
+@media(max-width:430px){
+ #st3D{padding:0 6px}
+ #st3D svg{display:none}
+}
+@media(max-height:740px){
+ #stBild{height:clamp(139px,calc(100dvh - 465px),274px)}
+ #stWinkel button{font-size:12px;min-height:34px}
+}
+@media(orientation:portrait) and (max-height:740px){
+ #stuecke:has(#stStudio:not([hidden])) .stueckArt{display:none}
+ #stuecke:has(#stStudio:not([hidden])) #stueckKopf{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #stuecke:has(#stStudio:not([hidden])) .stueckHead>div{min-width:0}
+ #stuecke:has(#stStudio:not([hidden])) :is(.stNavigation,#stueckModus){margin:4px 0}
+ #stuecke:has(#stStudio:not([hidden])) #stueckModus button{min-height:32px}
+ #stStudio{margin-bottom:4px}
+ #stStudio:not([hidden])~#stTab .stZeile{height:21px}
+ #stStudio:not([hidden])~#stTab{--saite:13px}
+ #stStudio:not([hidden])~#stueckSpielen #stueckPlay{width:42px;height:42px}
+}
+@media(orientation:landscape) and (min-width:560px){
+ #stuecke:has(#stStudio:not([hidden])){width:min(1060px,calc(100vw - 12px))}
+ #stueckSpieler:has(#stStudio:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,49%);column-gap:10px;align-items:start}
+ #stueckSpieler:has(#stStudio:not([hidden]))>*{grid-column:2;min-width:0}
+ #stueckSpieler #stStudio:not([hidden]){grid-area:1/1/10/2;position:sticky;top:0}
+ #stBild{height:clamp(159px,calc(100dvh - 123px),482px)}
+ #stWinkel button{font-size:12px;min-width:0}
+}
+@media(orientation:landscape) and (max-width:760px){
+ #st3D svg{display:none}
+ #stWinkel button{font-size:11px}
+}

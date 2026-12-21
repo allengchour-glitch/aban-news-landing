@@ -205,6 +205,39 @@ function angles(before,after,since,until,speed){
   const s=(gap-.18)/.14;
   return mix(kurz,q,s*s*(3-2*s));
 }
+// Die zupfende Kuppe rollt am Kontakt tangential ab. Gleicher Winkel
+// und gleiche Geschwindigkeit von beiden Seiten, auch am Taktwechsel.
+function abrollen(q,prev,next,t,rest,tempo){
+  if(t<=0||rest<=0)return q;
+  // Den ersten Rückweg nach dem Ton abfedern. Die Kuppe bleibt in
+  // Reichweite. Beim Wechsel zu einem Holzschlag bleibt der Arm frei.
+  if((prev==='p'||prev==='h')&&(!next||next==='p'||next==='h')){
+    const j=prev==='p'?9:6, kontakt=data.clips[prev+'+'][0][1];
+    const x=t*tempo/.064, r=Math.min(1,rest/.095);
+    const hub=.35*Math.min(1,(t+rest)/.28)*x*x*Math.exp(2-2*x)*r*r*(3-2*r);
+    for(let i=j;i<j+3;i++)q[i]+=(kontakt[i]-q[i])*hub;
+  }
+  const vor=t>rest, note=vor?next:prev;
+  if(note!=='p'&&note!=='h')return q;
+  const dt=vor?-rest:t, nachbar=vor?prev:next;
+  // Vor einem Korpusschlag braucht der Arm mehr Zeit für den Ortswechsel.
+  const wechsel=nachbar&&nachbar!=='p'&&nachbar!=='h';
+  const fenster=Math.min((wechsel?.22:.5)*(t+rest),(wechsel?.05:.085)/tempo);
+  if(Math.abs(dt)>=fenster)return q;
+  const u=dt/fenster, z=u*u, f=(1-z)**2;
+  const kontakt=data.clips[note+'+'][0][1], j=note==='p'?9:6;
+  // Nur das Handgelenk und die beiden Spielfinger führen. Ringfinger
+  // und kleiner Finger behalten ihren zeitversetzten Nachlauf.
+  for(let i=0;i<12;i++)q[i]+=(kontakt[i]-q[i])*f;
+  // Die Grundgelenke kompensieren die unterschiedliche Fingerlänge.
+  // Ein leichter Handhub schafft beim Loslassen Platz für die Saite.
+  const winkel=dt*150*tempo*f;
+  q[j]-=(note==='p'?.33:.46)*winkel;
+  q[j+1]+=winkel;
+  q[j+2]+=.5*winkel;
+  q[2]+=.22*z*f;
+  return q;
+}
 // Finger geben unter dem eigenen Gewicht etwas nach. Die Gelenke
 // rollen zeitversetzt ein und öffnen vor dem nächsten Schlag wieder.
 function nachlauf(q,prev,next,t,rest,speed){
@@ -239,7 +272,7 @@ function nachlauf(q,prev,next,t,rest,speed){
     out[j+1]+=19*(kraft+folge*impuls(s/phase));
     out[j+2]+=8*(kraft+folge*impuls(s/(phase+.012)));
   }
-  return out;
+  return abrollen(out,prev,next,t,rest,speed);
 }
 function snapPhase(before,after,since,until,speed){
   const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
