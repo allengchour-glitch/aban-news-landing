@@ -8,6 +8,15 @@ window.Handbild=(()=>{
   // Leerlauf: auch ohne Ton atmet, blinzelt und wiegt sich der Lehrer leicht
   // (rund 20 Bilder je Sekunde, nur sichtbar, nie bei «weniger Bewegung»).
   const idleTime=()=>performance.now()/1000;
+  // Ein erkannter Anschlag löst nur eine kleine Geste im laufenden Bild aus.
+  // Schnelle Folgen dürfen keine neue Render-Schleife oder hektisches Nicken auslösen.
+  let reactionAt=-Infinity, direction=0, peaked=false;
+  function react(delta,kind){
+    if(!line||reduce.matches||!Number.isFinite(delta))return;
+    const now=idleTime();
+    if(now-reactionAt<.6)return;
+    reactionAt=now;peaked=false;direction=kind==='ok'?1:-1;
+  }
   function halt(){cancelAnimationFrame(raf);raf=0;clearTimeout(idle);idle=0}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function refresh(){
@@ -103,10 +112,27 @@ window.Handbild=(()=>{
       }
       const talking=voice!==undefined;
       const count=!!(talking&&line&&elapsed<0);
-      const right=talking&&!count?Rechts.pose(null,null,10,10,1):Rechts.pose(hit.before,hit.after,hit.since,hit.until,p.speed);
+      // Einzelne leise Taps beginnen direkt über dem Schlagbrett.
+      // Dieselben Gelenkbahnen bis zum Originalkontakt mit verkürztem Ausholen.
+      const einzeln=detail&&!talking&&/^[TgN]$/.test(detail.symbol);
+      const tapLoop=!detail&&!talking&&/^[TgN.]+$/.test(current);
+      const armweg=(zeit,k)=>{
+        if(!einzeln&&!tapLoop)return zeit;
+        const max=k==='g'?.030:k==='T'?.031:.039;
+        const u=Math.min(1,zeit/.175);
+        return max*u*(2-u);
+      };
+      // Bei einer Folge bleiben die Finger nahe am Schlagbrett. Der Wechsel
+      // der Beschriftung in der Mitte des Wegs verändert die Hand nicht.
+      const paar=tapLoop&&hit.before&&hit.after?
+        {von:hit.before,zu:hit.after,u:hit.since/(hit.since+hit.until)}:einzeln&&detail.folge;
+      const bogen=paar&&paar.von==='g'&&paar.zu==='g'?.057:.112;
+      const right=talking&&!count?Rechts.pose(null,null,10,10,1):
+        paar?.von?Rechts.pose(paar.von,paar.zu,bogen*paar.u,bogen*(1-paar.u),1):
+        Rechts.pose(hit.before,hit.after,armweg(hit.since,hit.before),armweg(hit.until,hit.after),tapLoop?1:p.speed);
       const left=detail&&hit.to!=='R'?
         Links.pose(soloRest(detail.symbol),hit.to,Math.max(0,Math.min(1,1+t/.33))):
-        Links.pose(hit.from,hit.to,hit.mix);
+        Links.pose(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
       const custom=talking&&window.Unterricht?.clip(voice);
       const curves=voice>=141?window.Drumminglippen:voice>=133?window.Snaplippen:voice>=81?window.Perclippen:window.Lippen;
       const face=custom ? Lehrerlippen.pose(custom.lip,stamp,voice) : talking&&curves ? curves.pose(voice,stamp) : {jaw:0,wide:0,round:0,closed:0};
@@ -133,9 +159,18 @@ window.Handbild=(()=>{
       const listen=!!line&&cycleTime>=line.listenAt;
       const listenDelay=!line?Infinity:!listen?line.listenAt-cycleTime:
         line.listenAt>0&&elapsed-cycleTime+line.cycle<line.duration?line.cycle-cycleTime:Infinity;
-      const motionTime=detail&&!speech?time:(speech||line)?now:idleTime();
+      const motionTime=detail&&!speech?time:idleTime();
+      const u=(motionTime-reactionAt)/.56;
+      let reaction=0;
+      if(listen&&!reduce.matches&&u>=0&&u<1){
+        // Auch bei niedriger Bildrate den höchsten Punkt der Geste zeigen.
+        const peak=!peaked&&u>=.5;
+        reaction=direction*(peak?1:Math.sin(Math.PI*u)**2);
+        if(peak||u>=.42)peaked=true;
+      }
       scene.draw(detail&&speech?'lehrer':view,right,left,{time,beat,phrase,stress,snap,snapLesson,talk:talking,solo,accent,...face,
-        motionTime,listen,listenDelay,countIn:count,untilStart,
+        motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
+        continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
         playing:!!line,detail:speech?null:detail,impact:line&&!talking&&!reduce.matches?hit.before:null,since:hit.since});
     }catch(e){disable();return}
@@ -153,6 +188,7 @@ window.Handbild=(()=>{
     if(!defer)paint();
   }
   function run(pattern,bpm,clock,repeat,turn={}){
+    reactionAt=-Infinity;
     const {start,interval}=clock;
     line={start,now:clock.now,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat),
       first:data(pattern,interval,2),period:interval*pattern.length,loop:repeat===Infinity,
@@ -175,13 +211,13 @@ window.Handbild=(()=>{
   // Die Lupe verwendet dieselben Handdaten und denselben WebGL-Kontext.
   // Der Regler legt direkt den Zeitpunkt auf der originalen Gelenkbahn fest.
   const soloRest=k=>SAITE[k]?SAITE[k].pose[0]+'0':'R';
-  function inspect(symbol,offset,project,failed){
+  function inspect(symbol,offset,project,failed,folge=false){
     const first=!detail;
     if(first||detail.symbol!==symbol){
       const prior=first?view:detail.prior;
       detail={symbol,prior,items:data(symbol,1,1),speed:1,project,failed,offset};
     }
-    detail.offset=offset;
+    detail.offset=offset;detail.folge=folge;
     if(first)show(SAITE[symbol]?'links':'rechts');
     else paint();
   }
@@ -214,5 +250,5 @@ window.Handbild=(()=>{
       show(prior.view);
     }};
   }
-  return {reset,run,stop,closeView,prepare,speak,dock,inspect,leave,wake:paint};
+  return {reset,run,stop,react,closeView,prepare,speak,dock,inspect,leave,wake:paint};
 })();

@@ -47,6 +47,7 @@ window.Livelehrer=(()=>{
     };
     function angle(cam){
       focus=cam;
+      view.classList.toggle('liveHand',cam!=='lehrer');
       const ready=dock.camera(cam);
       $('.liveFallback').hidden=ready;
       $('.liveCams').hidden=!ready;
@@ -195,9 +196,10 @@ window.Livelehrer=(()=>{
       currentBar(i);move(i);
       if(i<0||performance.now()-lastHit>600)caption.textContent=i<0?'Zähl mit':'Spiel mit';
     }
-    function heard(delta){
+    function heard(delta,kind){
+      Handbild.react?.(delta,kind);
       lastHit=performance.now();
-      caption.textContent=delta===null?'Zusatzschlag':Math.abs(delta)<.001?'Im Takt':
+      caption.textContent=delta===null?'Zusatzschlag':kind==='ok'?'Im Takt':
         Math.round(Math.abs(delta)*1000)+' ms '+(delta<0?'früh':'spät');
     }
     function playback(e){

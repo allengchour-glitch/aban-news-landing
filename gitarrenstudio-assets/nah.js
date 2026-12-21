@@ -77,6 +77,12 @@ float grain(vec2 p) {
   float w=y+.063*noise1(p.x*.46+p.y*.32);
   return .058*noise1(w*9.2)+.047*noise1(w*23.)+.035*noise1(.79*w)+.012*sin(51.*w);
 }
+// Indirektes, warmes Streulicht an der Lichtgrenze, auch am Handgelenk.
+vec3 haut(vec3 color,float facing,float visibility){
+  float h=clamp((facing+.24)/1.24,0.,1.);
+  float streuung=4.*h*(1.-h)*(.3+.7*visibility);
+  return color*(vec3(1.)+vec3(.065,-.022,-.027)*streuung);
+}
 // Matte Wolle und Leder, weiches Hautlicht und zwei seitliche Streiflichter.
 vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
   vec3 c=attr.rgb;
@@ -99,7 +105,8 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       c*=1.-.145*socket-.20*under;
       float crease=exp(-abs(length(vec2(q.x*.46,q.y*.68))-.98)*8.);
       c*=1.-.036*crease;
-      c*=1.+.023*noise1(53.*p.x+7.*noise1(13.*p.y));
+      float detail=1.-smoothstep(.18,.55,53.*fwidth(p.x)+13.*fwidth(p.y));
+      c*=1.+.023*detail*noise1(53.*p.x+7.*noise1(13.*p.y));
       if(p.y<-5.8 && p.z>5.) c*=1.-.18*smoothstep(2.,3.5,abs(p.x));
       c*=vec3(1.)+vec3(.063,-.047,-.026)*cheek;
       c*=1.-.15*smoothstep(5.,8.,p.y);
@@ -112,9 +119,9 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       gloss=mat==2?.108:.05;
       rough=14.;
     }
-    if(mat==4){gloss=.15;rough=46.;shade=.31+.69*visibility;}
+    if(mat==4){gloss=.093;rough=46.;shade=.31+.69*visibility;}
     if(mat==5||mat==6) {
-      vec3 ivory=mat==5?vec3(.952,.889,.797):vec3(.944,.96,.937);
+      vec3 ivory=mat==5?vec3(.952,.889,.797):vec3(.91,.905,.86);
       if(mat==5){
         float split=abs(fract(abs(p.x)*1.24+.015*p.y)-.50);
         float seam=.11*smoothstep(.408,.482,split);
@@ -131,7 +138,7 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       float r=length(iris);
       float u=atan(iris.y,iris.x);
       float fibre=.13*sin(36.*u+3.*r)+.19*noise1(u*21.+r*2.);
-      vec3 eye=mix(vec3(.407,.642,.47),vec3(.135,.389,.374),smoothstep(.54,1.,r));
+      vec3 eye=mix(vec3(.402,.493,.367),vec3(.16,.286,.275),smoothstep(.54,1.,r));
       eye*=.91+fibre-.33*iris.y;
       eye=mix(eye,vec3(.075,.135,.129),smoothstep(.98,1.16,r));
       eye=mix(vec3(.039,.064,.077),eye,smoothstep(.54,.66,r));
@@ -142,7 +149,7 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
   if(mat==1){
     skin=1.;
     diffuse=max(0.,(dot(N,L)+.18)/1.18);
-    gloss=.085;
+    gloss=.045;
     rough=38.;
     shade=.22+.78*visibility;
     c*=vec3(.99,.968,.985);
@@ -160,7 +167,7 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
   vec3 edge=vec3(.50,.847,.951)*pow(max(0.,dot(N,normalize(vec3(.94,.38,-.39)))),2.2);
   edge+=vec3(1.,.602,.31)*pow(max(0.,dot(N,normalize(vec3(-.76,.72,-.39)))),2.);
   color+=edge*(.145+.39*tr);
-  color+=vec3(.12,.022,.012)*skin*(1.-diffuse*.8);
+  if(skin>.5)color=haut(color,dot(N,L),visibility);
   if(part==6)color*=.81+.16*smoothstep(.5,30.,world.y);
   return color;
 }
@@ -171,7 +178,7 @@ void main(){
   vec3 H=normalize(V+L);
   float diff=dot(N,L),eye=max(0.,dot(N,V));
   float lit=lightAt(shadowPos,diff);
-  if(quality>=2 && part>=4){
+  if(quality>=2 && part>=4 && !(part==4&&abs(attr.w-1.)<.5) && !(part==5&&attr.r>.66&&attr.g<=.64)){
     vec3 base=attr.rgb*(.49+.61*max(diff,0.)*lit);
     frag=vec4(base+.12*pow(1.-clamp(eye,0.,1.),2.),1.);
     return;
@@ -180,11 +187,11 @@ void main(){
   float gloss=.095,exponent=32.;
   vec3 color=attr.rgb;
   if(part==1){
-    color=mix(vec3(.86,.548,.410),vec3(.793,.414,.349),attr.w);
+    color=mix(vec3(.859,.573,.416),vec3(.79,.454,.38),attr.w);
     float nail=(1.-smoothstep(.84,1.02,length(attr.xy)))*smoothstep(.12,.45,attr.z);
     color=mix(color,mix(vec3(.985,.679,.548),vec3(1.,.858,.716),smoothstep(.54,.72,attr.y)),nail);
     color*=1.-.064*exp(-58.*pow(abs(length(attr.xy)-1.),2.))*smoothstep(.15,.55,attr.z);
-    gloss=.072+.26*nail;exponent=32.+54.*nail;
+    gloss=.045+.17*nail;exponent=32.+54.*nail;
   }else if(part==0){
     vec2 p=world.xy;
     if(abs(world.z)<.003 && color.r>.70 && color.b<.60){
@@ -218,7 +225,7 @@ void main(){
   float vignette=dot(shadowPos.xy-.5,shadowPos.xy-.5);
   result*=1.-.58*vignette;
   if(part==0&&abs(world.z)<.001)result+=vec3(.067,.065,.051)*exp(-.004*pow(abs(world.x+world.y*.61-16.),2.))*lit;
-  if(part==1)result+=vec3(.092,.038,.023)*(1.-max(diff,0.));
+  if(part==1||(part==2&&attr.r>.8&&attr.g<.65))result=haut(result,diff,lit);
   if(part==0 && attr.w>.5 && snap.w>0.){
     // Kurzer türkisfarbener Lichtreflex direkt auf der gezogenen Saite.
     float contact=1.-smoothstep(4.,14.,abs(world.x-15.));
@@ -484,6 +491,29 @@ function performer(model,hands){
          return [0,.32*tip,.083*tip];
        }
      });
+     // Die Lidkante, Iris und der angrenzende Augenbereich verändern
+     // ihren Massstab gemeinsam, auch wenn sich die Lider schliessen.
+     const eyeWeight=i=>{
+       const x=Math.abs(xyz[i*3]),y=xyz[i*3+1],z=xyz[i*3+2];
+       return ease((z-4)/2)*ease((4.-Math.abs(y))/2.6)*ease((3.5-Math.abs(x-3.54))/1.3);
+     };
+     for(let k=0;k<deltas.length;k++){
+       const [ids,delta]=deltas[k];
+       for(let j=0;j<ids.length;j++){
+         const i=ids[j],w=eyeWeight(i);
+         delta[3*j]*=1-.19*w;
+         delta[3*j+1]*=1-.27*w;
+         // Zähne behalten beim Runden der Lippen ihre Breite und Tiefe.
+         if(colors[4*i+3]===5&&k!==0&&k!==13){
+           delta[3*j]*=.09;delta[3*j+2]*=.09;
+         }
+       }
+     }
+     for(let i=0;i<xyz.length/3;i++){
+       const w=eyeWeight(i),x=xyz[3*i];
+       xyz[3*i]-=.19*(x-Math.sign(x)*3.54)*w;
+       xyz[3*i+1]*=1-.27*w;
+     }
    }
    mesh.morph=weights=>{
      p.set(xyz);
@@ -507,6 +537,7 @@ function performer(model,hands){
  });
  const rest=[actorData.right,actorData.left].map(data=>Float32Array.from(decode(data,Int16Array),x=>x/480));
  // Alle Zeitfunktionen sind deterministisch, auch nach Sprüngen im Audioplayer.
+ let haltung=null;
  function animate(options,right,left){
    const t=Number.isFinite(options.time)?options.time:0;
    const drift=Number.isFinite(options.motionTime)?options.motionTime:t;
@@ -520,7 +551,14 @@ function performer(model,hands){
    const accent=clamp(options.accent);
    const stress=talk?clamp(options.stress??accent):0;
    const breath=sin(1.53*drift+.22*sin(.49*drift)),lean=cos(drift*1.18);
-   const ready=count?ease(1-(options.untilStart??1)/.58):talk?0:1;
+   const yes=max(0,options.reaction||0),focus=max(0,-(options.reaction||0));
+   let ready=options.idle?0:count?ease(1-(options.untilStart??1)/.58):talk?0:1;
+   if(options.detail||options.reduce)haltung=null;
+   else{
+     const dt=haltung?drift-haltung.t:Infinity;
+     if(dt>=0&&dt<.4)ready=mix(haltung.w,ready,1-exp(-dt/.09));
+     haltung={t:drift,w:ready};
+   }
    // Zeit bis zum nächsten Wechsel, in beiden Richtungen.
    const handover=lead=>{
      const weight=ease(1-(options.listenDelay??Infinity)/lead);
@@ -544,7 +582,7 @@ function performer(model,hands){
    const fv=talk?clamp(options.fv)*(1-close):0;
    const tongue=talk?clamp(options.tongue)*(1-close)*(1-fv):0;
    const jaw=talk?mix(clamp(options.jaw*1.12),.153,fv)*(1-close*close):0;
-   const smile=clamp(.43+.072*breath+.085*gesture+.18*listenNow+
+   const smile=clamp(.31+.072*breath+.085*gesture+.18*listenNow+.16*yes+
      .26*wide-.37*round-.13*close-.13*fv-.30*jaw);
    // Blick zum Schüler kurz vor der Übergabe. Die Augen führen die Bewegung
    // an, der Kopf folgt und hält den Blick auch über die Taktgrenze.
@@ -566,8 +604,10 @@ function performer(model,hands){
      const d=drift%21.4-b;
      if(Math.abs(d)<.36)blink=max(blink,min(1,1.22*pulse(d,d>0?.088:.052)));
    }
-   const brow=(speaking?.12+.44*stress+.41*lift:.065+.21*bob+.26*listenNow)-.15*blink;
-   const hair=.16*sin(drift*2.17)+sway*.42+.31*bob+gesture*.16;
+   const brow=.16*focus+(speaking?.12+.44*stress+.41*lift:.065+.21*bob+.26*listenNow)-.15*blink;
+   const lag=tau*(options.speed||1)*.09;
+   const hairBob=strength*groove*(.90*cos(phase-.44-lag)+.10*cos(2*phase-.35-2*lag));
+   const hair=.16*sin((drift-.09)*2.17)+sway*.42+.31*hairBob+gesture*.16;
    const teeth=clamp(jaw*7.5)*(1-.19*round)-jaw;
    face.morph([jaw,blink,max(0,eyes),smile,round,hair,jaw*round,max(0,-eyes),blink*smile,
      brow+.20*sin(drift*1.53),brow*.73+.16*cos(drift*1.27),close,up*(1-blink),teeth,
@@ -578,8 +618,8 @@ function performer(model,hands){
    const jacket=rot(4.6+.73*breath+1.96*bob+.85*gesture+1.45*listenNow,-3.8+1.36*lean+4.13*sway,1.19*sin(drift*1.39)-3.63*sway,origin);
    const neck=point(jacket,[0,34,1.62]);
    const greeting=2.+1.68*sin(1.95*drift)+(speaking?3.25*nod+.86*stress:4.5*bob);
-   const pitch=mix(greeting,20.4+3.4*lean+6.2*bob,down);
-   const roll=mix(2.45*lean+1.15*sin(drift*2.68)-(speaking?1.46*lift:0),2.12*breath-4.1*sway,down);
+   const pitch=4.7*yes+mix(greeting,20.4+3.4*lean+6.2*bob,down);
+   const roll=-2.65*focus+mix(2.45*lean+1.15*sin(drift*2.68)-(speaking?1.46*lift:0),2.12*breath-4.1*sway,down);
    const cranium=rot(pitch,yaw,roll,neck);
    cranium.set(point(cranium,[0,9.7,1.6]),12);
    const bridge=[-18.+.52*origin[0],76.57-.47*bob+.22*breath,28.48+.31*sin(drift*1.45)+.32*gesture];
@@ -796,7 +836,7 @@ function create(canvas){
      const a=Float32Array.from(decode(pack.details,Int8Array),v=>v/30);
      const arms=[],tint=[];
      for(let i=0;i<rings.length;i++){
-       const color=i===4||i===5?[1,.71,.29]:i>=3&&i<9?[.063,.193,.208]:[.862,.544,.41];
+       const color=i===4||i===5?[1,.71,.29]:i>=3&&i<9?[.063,.193,.208]:[.859,.573,.416];
        for(let j=0;j<slices;j++){
          tint.push(...color,0);
          if(i){
@@ -827,7 +867,7 @@ function create(canvas){
    gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Tiefenpuffer fehlt.');
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-   let animate,stage,quality=0,lastTick=0,slow=0,fast=0,mode='',warmup=0;
+   let animate,stage,lens=null,quality=0,lastTick=0,slow=0,fast=0,mode='',warmup=0;
    function adapt(label){
      const stamp=performance.now(),elapsed=stamp-lastTick;
      lastTick=stamp;
@@ -847,7 +887,10 @@ function create(canvas){
    return function draw(view,rightXYZ,leftXYZ,options={}){
      const full=view==='lehrer';
      const talking=full&&!!options.talk,solo=full&&!talking&&!!options.solo;
-     adapt(talking?'talk':solo?'solo':view);
+     // Denkpausen beim Schieben und das absichtlich langsame Standbild
+     // sind keine Messung der GPU-Leistung.
+     if(options.continuous!==false)adapt(talking?'talk':solo?'solo':view);
+     else {mode='';lastTick=slow=fast=0}
      let actor;
      if(full){
        if(!animate)animate=performer(model,hands);
@@ -875,6 +918,16 @@ function create(canvas){
      let yaw=left?-.12:-.065,pitch=left?.40:.12;
      // Während des gesamten Snap-Takts bleibt der Blick auf derselben
      // Seite der Fingerkuppe, auch wenn die Saite gerade nicht schwingt.
+     // In der Lupe sieht man den Abstand der Kuppen zum Holz seitlich.
+     if(!full&&(options.tapLoop||/^[TgN]$/.test(options.detail?.symbol))){
+       if(left){
+         span=Math.max(19.7,11.4*aspect);centre=[59.3,-.5,1.25];yaw=-.12;pitch=.47;
+       }else if(options.tapLoop){
+         span=Math.max(32,18.4*aspect);centre=[9,-3,1.25];yaw=-.17;pitch=-.36;
+       }else{
+         span=Math.max(27.6,16.3*aspect);centre=[10.4,-3.9,1.25];yaw=-.26;pitch=-.57;
+       }
+     }
      if(!left&&!full&&options.snapLesson){
        span=Math.max(31.,19.*aspect);centre=[9.,1.4,1.4];pitch=.45;
      }
@@ -884,14 +937,27 @@ function create(canvas){
        const t=options.motionTime??options.time??0;
        const pull=options.pullback||0,k=talking?pull*pull*(3-2*pull):1;
        const medium=options.playing||options.detail;
-       const bodyWidth=medium?Math.max(134,96*aspect):Math.max(194,154*aspect);
-       const bodyCentre=medium?[6,93,16]:[5,63.85,16];
+       const bodyWidth=medium?Math.max(128,92*aspect):Math.max(145,104*aspect);
+       const bodyCentre=medium?[6,93,16]:[5,89,16];
        const blend=(a,b)=>a+(b-a)*k;
-       span=blend(Math.max(52,38*aspect),bodyWidth);
-       centre=[.18,116.55,8.].map((a,i)=>blend(a,bodyCentre[i]));
+       span=blend(Math.max(62,45*aspect),bodyWidth);
+       centre=[.18,114.5,8.].map((a,i)=>blend(a,bodyCentre[i]));
        yaw=blend(.037*Math.sin(t*.61),options.solo?.085*Math.sin(.73*t):-.016);
        pitch=blend(.019,options.solo?.054+.012*Math.sin(t*.44):.026);
      }
+     // Nur die Lehrerkamera weich führen. Die Lupe und ihre Projektion
+     // müssen beim Springen auf eine Phase sofort deckungsgleich sein.
+     if(full&&!options.detail&&!options.reduce){
+       const when=performance.now();
+       if(lens&&when-lens.when<400&&Math.abs(lens.aspect-aspect)<.03){
+         const w=1-Math.exp(-(when-lens.when)/105);
+         centre=centre.map((v,i)=>lens.centre[i]+(v-lens.centre[i])*w);
+         span=lens.span+(span-lens.span)*w;
+         pitch=lens.pitch+(pitch-lens.pitch)*w;
+         yaw=lens.yaw+(yaw-lens.yaw)*w;
+       }
+       lens={when,aspect,centre,span,pitch,yaw};
+     }else lens=null;
      const X=[Math.cos(yaw),0,Math.sin(yaw)],Y=[Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),-Math.cos(yaw)*Math.sin(pitch)];
      if(options.detail){
        // Dieselbe Projektion wie im Vertex-Shader, einschliesslich des
@@ -903,7 +969,7 @@ function create(canvas){
          const dot=axis=>axis[0]*p[0]+axis[1]*p[1]+axis[2]*p[2];
          const d=span*(full?1-dot(Z)/430:1);
          return [.5+dot(X)/d,.5-dot(Y)*aspect/d];
-       });
+       },rightXYZ);
      }
      function pass(shadow){
        gl.useProgram(shadow?depth:main);

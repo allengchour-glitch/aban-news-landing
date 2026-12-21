@@ -574,6 +574,8 @@ body:has(dialog[open]){overflow:hidden}
 .livePulse{position:absolute;z-index:1;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:5px 8px;border-radius:12px;background:#0c100dcf}
 .livePulse i{height:5px;width:22px;border-radius:4px;background:#ffffff4a}
 .livePulse i.on{background:var(--green)}
+.liveHand .livePulse{bottom:0;gap:3px;width:100%;border-radius:0;padding:1px 0}
+.liveHand .livePulse i{flex:1;height:4px}
 .liveFallback{position:absolute;inset:0;display:grid;place-items:center;color:#ffcf8f}
 .liveModes,.liveCams{display:flex;gap:6px;align-items:center}
 .bc .liveCard button:not(.liveSound){flex:1;font-size:13px;padding:0 3px;min-height:40px;line-height:1.1}
@@ -581,6 +583,10 @@ body:has(dialog[open]){overflow:hidden}
 .bc .liveCams button[aria-pressed=true]{color:#fff;background:#3e493f}
 .bc .liveModes button{background:#443724;color:#ffd59f}
 .bc .liveHint{font-size:12px;color:#c0c8c2}
+/* Auf kleinen Displays stehen die Mikrofon-Optionen vor dem langen Raster. */
+@media(max-height:850px){
+ .bc:has(.liveCard):not(.liveMeasuring,.liveShowing)>:is(.bc-sub,.liveCard,.bc-opt,.bc-recording,.bc-buttons){order:-1}
+}
 .bc.liveMeasuring :is(.liveHint,.liveModes,.bc-opt,.bc-privacy,.bc-click){display:none}
 .bc.liveMeasuring .bc-buttons{position:sticky;bottom:0;z-index:2}
 .bc.liveMeasuring .bc-action{min-height:42px}

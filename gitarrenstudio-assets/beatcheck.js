@@ -399,7 +399,7 @@
           r.displayed=r.hits.length;
           const last=r.hits[r.hits.length-1];
           const hit=result.find(x=>x.delta!==null && Math.abs(x.index*step+x.delta-last)<1e-6);
-          teacher?.heard(hit?.delta??null);
+          teacher?.heard(hit?.delta??null,hit?.kind);
           feedback.textContent=hit ? locations[hit.index]+' · '+deviation(hit.delta) : 'Zusätzlicher Anschlag';
         }
         return;

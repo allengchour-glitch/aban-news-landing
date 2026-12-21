@@ -12,12 +12,13 @@
 <meta name="description" content="Übe Gitarre und Percussion in 115 Lektionen mit 3D-Lehrer und Tabs. Im Profi-Studio trainierst du Timing und Tempo mit dem Mikrofon.">
 <link rel="canonical" href="https://abannews.com/gitarrenstudio.html">
 <meta property="og:image" content="https://abannews.com/gitarrenstudio-assets/studio.png">
-<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=18">
+<link rel="stylesheet" href="gitarrenstudio-assets/studio.css?v=19">
 <link rel="stylesheet" href="gitarrenstudio-assets/reise.css?v=2">
 <link rel="stylesheet" href="gitarrenstudio-assets/trommel.css?v=1">
 <meta name="profi-audio" id="profiSource" data-file="gitarrenstudio-assets/meisterstimme.js?v=2">
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -114,6 +115,11 @@
 <div id="photo">
 <img src="gitarrenstudio-assets/studio.webp" width="1672" height="941" alt="Akustikgitarre im Holzstudio mit Markierungen für die Schlaghand">
 <canvas id="nah" aria-label="Animierter Gitarrenlehrer mit wählbarer Handansicht" hidden></canvas>
+<div id="treffer" aria-hidden="true" hidden>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="saiteSechs"/><path id="zeiger"/></svg>
+  <span id="zielName"></span>
+  <span id="tapHoehe"><i></i><b></b></span>
+</div>
 <div id="targets" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 <button id="view" disabled><svg><use href="#three"/></svg><span>3D-Lehrer</span></button>
 <div id="camBtns" hidden><button data-cam="lehrer">Lehrer</button><button data-cam="rechts">Schlaghand</button><button data-cam="links">Griffhand</button></div>
@@ -161,12 +167,20 @@
 </div>
 <div id="detailTip"></div>
 <div class="detailPlay">
-<button id="detailReplay" aria-label="In Vierteltempo abspielen"><svg><use href="#play"/></svg>¼×</button>
-<div class="detailSlider">
-<input id="detailSeek" type="range" min="-400" max="400" step="1" value="0" aria-label="Bewegung vor oder nach dem Anschlag">
-<div aria-hidden="true"><span>Vorbereiten</span><b>Kontakt</b><span>Lösen</span></div>
+  <button id="detailReplay" aria-label="In Vierteltempo abspielen"><svg><use href="#play"/></svg>¼×</button>
+  <div class="detailSlider"><input id="detailSeek" type="range" min="-400" max="400" step="1" value="0" aria-label="Bewegung vor oder nach dem Anschlag"></div>
 </div>
-<button id="detailHit" aria-label="Kontakt zeigen und anhören" title="Kontakt zeigen und anhören"><svg><use href="#target"/></svg></button>
+<div id="phasen" role="group" aria-label="Bewegung schrittweise ansehen">
+  <button id="vorbereiten">Vorbereiten</button>
+  <button id="detailHit" aria-label="Kontakt zeigen und anhören"><svg><use href="#target"/></svg>Kontakt</button>
+  <button id="loesen">Lösen</button>
+</div>
+<div id="tapVergleich" hidden>
+  <button id="tapFolge" aria-pressed="false" aria-label="Betont, leise, leise vormachen">
+    <svg><use href="#play"/></svg><span>Mitspielen</span>
+    <b>T</b><b>g</b><b>g</b>
+  </button>
+  <small id="tapHilfe">Betont · leise · leise</small>
 </div>
 </section>
 <section id="unterricht" aria-label="Geführter Unterricht">
@@ -335,7 +349,7 @@
 <script src="gitarrenstudio-assets/percussion.js?v=1"></script>
 <script src="gitarrenstudio-assets/meister.js?v=1"></script>
 <script src="gitarrenstudio-assets/profi.js?v=2"></script>
-<script src="gitarrenstudio-assets/beatcheck.js?v=5"></script>
+<script src="gitarrenstudio-assets/beatcheck.js?v=6"></script>
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
 <script src="gitarrenstudio-assets/snapton.js?v=1"></script>
@@ -349,16 +363,16 @@
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
 <script src="gitarrenstudio-assets/unterricht.js?v=12"></script>
-<script src="gitarrenstudio-assets/bewegung.js?v=9"></script>
-<script src="gitarrenstudio-assets/zeitlupe.js?v=1"></script>
-<script src="gitarrenstudio-assets/livelehrer.js?v=4"></script>
+<script src="gitarrenstudio-assets/bewegung.js?v=10"></script>
+<script src="gitarrenstudio-assets/zeitlupe.js?v=2"></script>
+<script src="gitarrenstudio-assets/livelehrer.js?v=5"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=1"></script>
 <script src="gitarrenstudio-assets/stuecke.js?v=3"></script>
 <script src="gitarrenstudio-assets/ue5.js?v=3"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=2"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=2"></script>
-<script src="gitarrenstudio-assets/studio.js?v=19"></script>
+<script src="gitarrenstudio-assets/studio.js?v=20"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>
@@ -366,9 +380,9 @@
 <script src="gitarrenstudio-assets/notenstimme.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/solo.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/lippen.js?v=3" defer></script>
-<script src="gitarrenstudio-assets/links.js?v=3" defer></script>
+<script src="gitarrenstudio-assets/links.js?v=4" defer></script>
 <script src="gitarrenstudio-assets/rechts.js?v=5" defer></script>
-<script src="gitarrenstudio-assets/nah.js?v=6" defer></script>
+<script src="gitarrenstudio-assets/nah.js?v=7" defer></script>
 <script src="gitarrenstudio-assets/app.js?v=1" defer></script>
 </body>
 </html>

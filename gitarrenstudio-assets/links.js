@@ -8,7 +8,7 @@ const shape=unpack(data.neutral,Float32Array), thumb=unpack(data.thumb,Float32Ar
 const vectors=data.coefficients.map(pair=>[unpack(pair[0],Uint16Array),unpack(pair[1],Float32Array)]);
 const rad=Math.PI/180;
 function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-function pose(from,to,phase){
+function pose(from,to,phase,abstand=0){
   const a=data.poses[from]||data.poses.R,b=data.poses[to]||data.poses.R;
   const t=a===b?1:Math.max(0,Math.min(1,Number.isFinite(phase)?phase:1));
   const travel=smooth((t-.18)/.64);
@@ -28,7 +28,10 @@ function pose(from,to,phase){
     const involved=solo&&(digit===Number(from[1])-1||digit===Number(to[1])-1||
       digit===3&&(from==='p5'||to==='p5'));
     const pressure=tap?0:solo?(involved?.62:.14):digit===3?.23:1;
-    const height=smooth(t/.27)*smooth((1-t)/.27)*pressure;
+    // Die Kuppe setzt beim isolierten Dämpfen schon vor dem Anschlag auf.
+    // Nur die drei Gelenke des Mittelfingers öffnen. Der Daumen stützt weiter.
+    const height=digit===1 && from==='R' && to==='R' ? .38*smooth(abstand) :
+      smooth(t/.27)*smooth((1-t)/.27)*pressure;
     const angle=p=>a[offset+p]+(b[offset+p]-a[offset+p])*s;
     const yaw=rad*angle(0),cy=Math.cos(yaw),sy=Math.sin(yaw);
     for(let part=0;part<3;part++){
