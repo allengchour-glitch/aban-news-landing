@@ -2393,37 +2393,42 @@
   "reel_igfb-20261223T1915": {
    "basis_utc": "2026-12-23T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Produkt silber-twistarmband-3-strang-design-007488 nicht kaufbar/nicht veröffentlicht",
-   "handle": "silber-twistarmband-3-strang-design-007488",
+   "grund": "",
+   "handle": "durchsichtiges-glas-honigglas-450-ml-372992",
    "handles": [
-    "pid:16797801644423",
-    "silber-twistarmband-3-strang-design",
-    "silber-twistarmband-3-strang-design-007488"
+    "durchsichtiges-glas-honigglas-450-ml",
+    "durchsichtiges-glas-honigglas-450-ml-372992",
+    "pid:16819940327815"
    ],
-   "letzter_versuch": "2026-12-17T20:12:54Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T20:12:54Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-21T15:01:52Z",
+   "mc_ids": [
+    478704245,
+    478704257
+   ],
+   "reserviert_um": "2026-12-21T15:01:52Z",
+   "status": "geplant",
    "termin_utc": "2026-12-23T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261224T1115": {
    "basis_utc": "2026-12-24T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Produkt ring-mit-bunten-rechteckigen-strasssteinen-925-602300 nicht kaufbar/nicht veröffentlicht",
-   "handle": "ring-mit-bunten-rechteckigen-strasssteinen-925-602300",
+   "grund": "",
+   "handle": "diy-diamantpuzzle-coaster-mit-halterung-467265",
    "handles": [
-    "pid:16798264197511",
-    "pid:2412290211181602300",
-    "ring-mit-bunten-rechteckigen-strasssteinen-925",
-    "ring-mit-bunten-rechteckigen-strasssteinen-925-602300"
+    "diy-diamantpuzzle-coaster-mit-halterung",
+    "diy-diamantpuzzle-coaster-mit-halterung-467265",
+    "pid:15452706570625"
    ],
-   "letzter_versuch": "2026-12-17T20:13:11Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-17T20:13:11Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-21T15:02:12Z",
+   "mc_ids": [
+    478704987,
+    478704995
+   ],
+   "reserviert_um": "2026-12-21T15:02:12Z",
+   "status": "geplant",
    "termin_utc": "2026-12-24T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261224T1915": {
    "basis_utc": "2026-12-24T19:15:00Z",
@@ -4536,6 +4541,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-21T14:41:44Z",
+ "stand": "2026-12-21T15:02:28Z",
  "version": 1
 }

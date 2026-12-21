@@ -1466,3 +1466,9 @@ pid:15452706537857
 slug:diamond-art-coaster-set-mit-halterung
 pid:16820917272967
 slug:tragbarer-mixer-mit-akku-380-ml
+name:durchsichtigesglashonigglas450ml
+pid:16819940327815
+slug:durchsichtiges-glas-honigglas-450-ml
+name:diamondpaintinguntersetzermithalter
+pid:15452706570625
+slug:diy-diamantpuzzle-coaster-mit-halterung
