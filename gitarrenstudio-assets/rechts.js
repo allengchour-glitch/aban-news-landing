@@ -163,9 +163,29 @@ function angles(before,after,since,until,speed){
   if(!before)return arc(next+'-',right*tempo);
   if(!after||!elapsed)return arc(prev+'+',elapsed*tempo);
   if(!right)return arc(next+'-',0);
+  const gap=elapsed+right,u=elapsed/gap;
+  let kurz;
+  // Schnelle Soli: Nur der zupfende Finger rollt ab. Der andere bereitet
+  // bereits seinen Ton vor, der Handrücken bleibt dicht über den Saiten.
+  if(gap<.32&&(prev==='h'||prev==='p')&&(next==='h'||next==='p')){
+    const ab=data.clips[prev+'+'],an=data.clips[next+'-'];
+    const r=1-u, f=u*u*(3-2*u);
+    kurz=mix(ab[0][1],an[0][1],f);
+    // Die Fingerspitzen folgen den originalen Gelenkrichtungen der
+    // Abroll- und Ansetzpose. Die Impulse laufen am Gegenende flach aus.
+    const weg=5.25*u*r**3,hin=5.5*r*u**3;
+    kurz[2]+=.11*4*u*r;
+    for(let j=6;j<12;j++){
+      kurz[j]+=weg*(ab[2][1][j]-ab[0][1][j])+hin*(an[2][1][j]-an[0][1][j]);
+    }
+    if(gap<=.18)return kurz;
+  }
   const a=arc(prev+'+',elapsed*tempo,true), b=arc(next+'-',right*tempo,true);
-  const gap=elapsed+right;
-  return glide(a,b,elapsed/gap,prev,next,gap);
+  const q=glide(a,b,u,prev,next,gap);
+  if(!kurz)return q;
+  // Bei längeren Pausen gleitend in die normale Ausholbewegung wechseln.
+  const s=(gap-.18)/.14;
+  return mix(kurz,q,s*s*(3-2*s));
 }
 function snapPhase(before,after,since,until,speed){
   const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));

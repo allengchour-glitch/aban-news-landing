@@ -12,6 +12,21 @@ data.poses.M=[
   -8, 56, 12, -45,
   -0.52, -0.045
 ];
+// Beim Solo ruhen die freien Finger knapp über den beiden Melodiesaiten.
+// Der Zeigefinger kehrt nach Bund 1 in die jeweilige Leersaitenhaltung zurück.
+for(const key of ['h0','h1','h3','p0','p1','p3','p5']){
+  const q=data.poses[key];
+  q.splice(4,4,-2.62,52,-45,-92.5);
+  q.splice(12,4,16,46,8,-40);
+  if(key[1]==='0'||key[1]==='1')q.splice(8,4,-.8,54,-24.2,-88.6);
+  else q.splice(0,4,...data.poses[key[0]+'0'].slice(0,4));
+}
+// Ring- und Kleinfinger für G und A vorbereiten. Nur 14 mm Lagenwechsel.
+data.poses.p3.splice(8,10,
+  -1.045109065,57.152582354,-38.908591666,-91.640714648,19,43,9,-37,-1.75,-.65);
+data.poses.p5.splice(8,10,
+  -1.050288364,59.777596418,-35.076855005,-91.389544756,
+  24.254453172,35.525924771,8.384645439,-31.534746421,-3.15,-.65);
 const unpack=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
 const shape=unpack(data.neutral,Float32Array), thumb=unpack(data.thumb,Float32Array);
 const vectors=data.coefficients.map(pair=>[unpack(pair[0],Uint16Array),unpack(pair[1],Float32Array)]);
@@ -36,7 +51,7 @@ function pose(from,to,phase,abstand=0){
     const s=smooth((t-.16-.014*digit)/.63);
     const involved=solo&&(digit===Number(from[1])-1||digit===Number(to[1])-1||
       digit===3&&(from==='p5'||to==='p5'));
-    const pressure=tap?0:solo?(involved?.62:.14):digit===3?.23:1;
+    const pressure=tap?0:solo?(involved?.07:0):digit===3?.23:1;
     // Die Kuppe setzt beim isolierten Dämpfen schon vor dem Anschlag auf.
     // Nur die drei Gelenke des Mittelfingers öffnen. Der Daumen stützt weiter.
     const height=digit===1 && from==='R' && to==='R' ? .38*smooth(abstand) :

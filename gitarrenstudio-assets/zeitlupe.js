@@ -49,7 +49,7 @@ window.Zeitlupe=(()=>{
     griff=vergleich?vergleichGriff:Handbild.griffAn(active.pattern,index);
     const note=SAITE[symbol];
     const ton=note||SAITE.find(s=>s.pose===griff.ziel);
-    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:1206})[ton.fret]]]:[];
+    const solo=ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:18})[ton.fret]]]:[];
     const l=Links.pose(griff.ziel,griff.ziel,1);
     const r=Rechts.pose(note?.pose||symbol,null,0,10,1);
     const ziele=(liste,hand)=>liste.map(e=>({nr:e[0],saite:e[1],bund:e[2],daten:e,ziel:punkt(hand,e)}));
@@ -299,7 +299,7 @@ window.Zeitlupe=(()=>{
         else interrupt();
       }
       tick();
-    },active.tab[symbol]).catch(()=>{
+    }).catch(()=>{
       if(id!==version)return;
       interrupt();display(0);tip.textContent='Ton nicht verfügbar. Ziehe den Regler von Hand.';
     });
