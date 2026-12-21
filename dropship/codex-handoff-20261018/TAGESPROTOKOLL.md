@@ -5696,3 +5696,14 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | SOCIAL_WACHSTUM_1212 · Cascade | 14.–20.12. kanalweise ausgewertet, Referenz und Suno A geprüft. Vier Texte mit 48 Marken in drei Formaten synchronisiert. R500 separat als interne Hörprobe. | Damenuhr 8 Speicherungen, 4 Teilungen, bezahlter Anteil offen. Nur Einstiegsfrage testen, ab 72 h nach Publikation prüfen. Originale A/B/C und Rechte fehlen. Keine MP4. Nächste Prüfung der 12.15- und 13.05-Uhr-UUIDs im bestehenden Lauf. |
 
 [LUXESTYLE_R506_20261221_VORMITTAG]
+
+### 14.09 Uhr Zürich · R507 · Hilfe für Claude
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Claude · Silber | [Übergabe mit Tests](https://github.com/allengchour-glitch/aban-news-landing/blob/4b878391e23a67e9146fcefebbe1c7b6340cd2fd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) verlinkt, zehn archivierte Läufe und zwei Shopify-Ereignisfolgen geprüft. | 29 Treffer am 12.12., 64 am 20.12. Alle ersten 29 weiter enthalten. Zwei Anlagen über autopilot2. Importer offen. Lokal 18/18 und 527/527 Tests. Kein Eingriff in den Wächter. Empfang unbekannt. |
+| VORLAUF | IG 473284632, FB 473284635 und TikTok 471834686 aus bestehender Planung PUBLISHED. Puzzlefilm und 18 Varianten nachgeprüft. | CHF 30.90 im Film und Text, kaufbar ab CHF 36.90. Preisprüfung lokal 42/42. Pinterest 473579067 mit Tippfehler und TikTok 471855421 mit Zusatzmusik, Originalton 0 und rueckhol offen. Keine Terminänderung. |
+| SEO-KAUFWEG | [Hemd](https://luxestyle.ch/fr/products/herren-hemd-mit-textur-und-patchwork-619300?variant=56099872964993) um sechs fehlende FR-Werte ergänzt, Shopify und mobil DE/FR geprüft. | Zehn Ansichten mit korrektem Foto, CHF 33.90 und Formular-ID. Deutscher Tippfehler und abweichendes sechstes Galeriebild offen. |
+| ADS-KAUFWEG | Status beider Google-Entwürfe gezielt verglichen. | Um 13.53 Uhr validiert. Nichts angewandt. Nächster Schritt ist der Abgleich der Importzeiten im Betriebsprotokoll. |
+
+[LUXESTYLE_R507_20261221_CLAUDE]
