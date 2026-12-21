@@ -82,11 +82,12 @@
             <option value="shoot">Neon-Schießen · 60 Sekunden</option>
           </select>
           <span
-            >Der Gastgeber wählt. Training nutzt denselben Modus ohne XP.</span
+            >Solo mit Autopilot oder zu zweit online. Flug-XP gibt es im Koop.</span
           >
         </label>
         <div class="hero-actions">
-          <button type="button" id="findBtn" class="primary">
+          <button type="button" id="trainingBtn" class="primary">Allein fliegen <span>→</span></button>
+          <button type="button" id="findBtn" class="secondary">
             Mitspieler finden <span>→</span>
           </button>
           <button type="button" id="hostBtn" class="primary">
@@ -114,9 +115,7 @@
         <button type="button" id="hangarBtn" class="text-btn">
           Dein Pilot · <span id="pilotRank">Rang 1</span> →
         </button>
-        <button type="button" id="trainingBtn" class="text-btn">
-          Erst die Steuerung kennenlernen <span>→</span>
-        </button>
+
       </section>
       <div class="hero-side">
         <span>01 — 03</span>
@@ -321,7 +320,7 @@
         </div>
       </div>
       <span id="trainingLabel" hidden
-        >TRAININGSFLUG · PARTNER IM AUTOPILOT</span
+        >SOLO · PARTNER IM AUTOPILOT</span
       >
     </div>
     <section id="pauseScreen" class="screen panel-screen" hidden>
@@ -512,7 +511,7 @@
     <script src="/js/vendor/three.min.js"></script>
     <script src="/js/vendor/peerjs.min.js"></script>
     <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=2112"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs?v=9a257eed3d5d"></script>
+<script src="/js/mp.js?v=2112b"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=07bc3837c41b"></script>
   </body>
 </html>

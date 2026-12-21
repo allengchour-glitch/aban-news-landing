@@ -319,7 +319,7 @@ function show(name) {
   $("hud").hidden = name !== "game" && name !== "pauseScreen";
   $("trainingLabel").hidden = !training;
   $("connectionLabel").textContent = training
-    ? "TRAINING · AUTOPILOT"
+    ? "SOLO · AUTOPILOT"
     : session
       ? connected
         ? "VERBUNDEN · 2 PILOTEN"
@@ -330,7 +330,7 @@ function show(name) {
 function updateRotate() {
   const inFlight = ["game", "pauseScreen", "briefing"].includes(screen);
   $("rotateHint").hidden = !(
-    !portraitAllowed &&
+    !training && !portraitAllowed &&
     navigator.maxTouchPoints > 0 &&
     innerHeight > innerWidth &&
     inFlight
@@ -595,12 +595,13 @@ function connect(asHost, code, publicRoom = false) {
       hello = false;
       send(helloPacket());
       lobbyUI();
-      updateReadyLabels();
+      if (state.phase === "briefing" && screen === "pauseScreen") phaseUI();
       if (state.phase === "paused") {
         $("pauseReason").textContent =
           "Verbindung wiederhergestellt. Bestätigt beide „Weiter“. ";
         stageReady = [false, false];
       }
+      updateReadyLabels();
     } else if (st === "lost" || st === "closed") {
       connected = false;
       netLost = true;
@@ -768,7 +769,8 @@ function receive(m) {
         old.phase !== state.phase ||
         old.level !== state.level ||
         old.runId !== state.runId ||
-        screen === "lobby"
+        screen === "lobby" ||
+        (screen === "pauseScreen" && state.phase !== "paused")
       )
         phaseUI();
       else updateReadyLabels();
@@ -839,20 +841,20 @@ function updateReadyLabels() {
   const ready = stageReady[local],
     other = stageReady[1 - local];
   $("upgradeBtn").disabled = ready;
-  $("launchBtn").disabled = ready;
+  $("launchBtn").disabled = ready || (!training && (!connected || netLost));
   $("nextBtn").disabled =
     state.phase !== "victory" &&
     (ready || (!training && (!connected || netLost)));
   $("resumeBtn").disabled = ready || (!training && (!connected || netLost));
   $("briefReady").textContent = training
-    ? "Training mit Autopilot. Kein Kampagnenfortschritt."
+    ? "Du steuerst den ersten Gleiter. Der Autopilot begleitet dich durch alle drei Kapitel."
     : ready
       ? "Du bist bereit. Warte auf deinen Partner."
       : other
         ? "Dein Partner ist bereit. Ihr könnt starten."
         : "Beide Piloten müssen bestätigen.";
   $("resultReady").textContent = training
-    ? "Training beendet. Bestwerte bleiben unverändert."
+    ? "Soloflug · Deine Koop-Bestwerte bleiben unverändert."
     : state.phase === "victory"
       ? "Flug beendet. Du kannst zum Hangar zurück."
       : !connected || netLost
@@ -877,7 +879,7 @@ function tryAdvance() {
     release();
     audio.unlock();
   } else if (["result", "failed", "victory"].includes(phase)) {
-    if (training || phase === "victory") {
+    if (phase === "victory") {
       exit();
       return;
     }
@@ -1024,8 +1026,9 @@ function phaseUI() {
     try {
       sessionStorage.removeItem("aether-last-result");
     } catch {}
+    $("launchBtn").textContent = training ? "Allein starten →" : "Ich bin bereit →";
     $("chapterLabel").textContent =
-      `KAPITEL 0${state.level + 1} / 03${training ? " · TRAINING" : ""}`;
+      `KAPITEL 0${state.level + 1} / 03${training ? " · SOLO" : ""}`;
     $("chapterName").textContent =
       l.name.toLowerCase().replace(/^./, (c) => c.toUpperCase()) + ".";
     $("chapterSubtitle").textContent =
@@ -1034,12 +1037,13 @@ function phaseUI() {
         : l.subtitle;
     if (state.mode === "shoot") {
       $("chapterLabel").textContent =
-        "NEON-SCHIESSEN" + (training ? " · TRAINING" : "");
+        "NEON-SCHIESSEN" + (training ? " · SOLO" : "");
       $("chapterName").textContent = "Drohnenflug.";
     }
     show("briefing");
   } else if (state.phase === "playing") show("game");
   else if (state.phase === "paused") {
+    $("resumeBtn").textContent = training ? "Weiterfliegen →" : "Gemeinsam weiter →";
     show("pauseScreen");
     audio.silence();
   } else if (["result", "failed", "victory"].includes(state.phase)) {
@@ -1098,7 +1102,7 @@ function phaseUI() {
       didLevelUp && !training && !fail,
     );
     $("xpResult").textContent = training
-      ? "Training · keine Flug-XP"
+      ? "Soloflug · keine Flug-XP"
       : fail
         ? "Ein neuer Anlauf zählt. Eure Ausrüstung bleibt erhalten."
         : xpMessage;
@@ -1114,10 +1118,10 @@ function phaseUI() {
           : records.best[state.level] || 0
         ).toLocaleString("de-CH");
     $("nextBtn").textContent =
-      training || win
+      win
         ? "Zurück zum Hangar →"
         : fail
-          ? "Gemeinsam erneut versuchen →"
+          ? training ? "Noch einmal fliegen →" : "Gemeinsam erneut versuchen →"
           : "Nächstes Leuchtfeuer →";
     $("resultCombo").textContent =
       "Beste Kette ×" +
@@ -1495,7 +1499,7 @@ show("menu");
 try {
   const result = JSON.parse(sessionStorage.getItem("aether-last-result"));
   if (
-    !params.has("room") &&
+    !params.has("room") && !params.has("solo") &&
     validSnapshot(result) &&
     ["result", "victory", "failed"].includes(result.phase)
   ) {
@@ -1506,7 +1510,9 @@ try {
 } catch {}
 $("boot").hidden = true;
 requestAnimationFrame(frame);
-if (params.get("room") && /^[A-Z]{4}$/i.test(params.get("room"))) {
+if (params.get("solo") === "1" && !params.has("room")) {
+  $("trainingBtn").click();
+} else if (params.get("room") && /^[A-Z]{4}$/i.test(params.get("room"))) {
   $("joinForm").hidden = false;
   $("roomInput").value = params.get("room").toUpperCase();
 }

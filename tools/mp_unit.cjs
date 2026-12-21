@@ -4,7 +4,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 
-function freshMP() {
+function freshMP(clock = {}) {
   // Frische mp.js-Instanz je Testfall (eigener window/Peer-Stub-Kontext)
   const code = fs.readFileSync(path.join(__dirname, "..", "js", "mp.js"), "utf8");
   const created = []; // alle erzeugten Peer-Stubs
@@ -37,6 +37,7 @@ function freshMP() {
     localStorage: { getItem: () => null, setItem: () => {} },
     setTimeout, clearTimeout, setInterval, clearInterval, Date, Math, JSON, Promise, console, Error, String
   };
+  Object.assign(sandbox, clock);
   sandbox.window.Peer = StubPeer;
   vm.createContext(sandbox);
   vm.runInContext(code, sandbox);
@@ -61,6 +62,52 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail });
     p.emit("open");
     check("Erneute Anmeldung " + S.role, S.status === "connected" && p.conns.length === (host ? 0 : 2));
     S.close();
+  }
+  // Der Browser kann beim Aufwachen noch „open“ melden, obwohl ICE gescheitert ist.
+  {
+    const { MP, created, doc } = freshMP();
+    const s = MP.join("t", "ABCD"), p = created[0];
+    p.emit("open");
+    const c = p.conns[0], sent = [];
+    c.send = d => sent.push(d);
+    c.open_();
+    c.emit("data", {t:"__ka", ping:true, away:false});
+    check("Empfang bestätigt ohne Ping-Schleife", sent.length === 1 && sent[0].away === false && !sent[0].ping);
+    doc.hidden = true;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    c.peerConnection = {connectionState:"failed"};
+    doc.hidden = false;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    check("Defekter ICE-Kanal beim Aufwachen sofort erkannt", s.status === "lost" && c.closeCalled);
+    s.close();
+  }
+  // Nach dem Wechsel kann nur der unzuverlässige Positionskanal weiterlaufen.
+  for (const ack of [false, true]) {
+    let now = 1000, tick;
+    const { MP, created, doc } = freshMP({
+      Date: {now: () => now},
+      setInterval(fn) { tick = fn; return 1; }, clearInterval() {}
+    });
+    const s = MP.join("t", "ABCD"), p = created[0];
+    p.emit("open");
+    const c = p.conns[0];
+    c.peerConnection = {connectionState:"connected"};
+    c.open_();
+    doc.hidden = true;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    now += 45000;
+    tick();
+    doc.hidden = false;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    if (ack) c.emit("data", {t:"__ka",away:false});
+    for (let i = 0; i < 5; i++) {
+      now += 2000;
+      p.conns[1].emit("data", {t:"pos"});
+      tick();
+    }
+    check(ack ? "Bestätigter Hauptkanal bleibt" : "Stummer Hauptkanal trotz Positionen erkannt",
+      s.status === (ack ? "connected" : "lost"));
+    s.close();
   }
   // App-Wechsel, Kanalverlust im Hintergrund, Rückkehr und bewusstes Beenden.
   {
