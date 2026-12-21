@@ -1,40 +1,74 @@
-# Auswahl nachrüsten — scharf 2026-12-20 22:37 UTC
+# Auswahl nachrüsten — scharf 2026-12-21 00:16 UTC
 
-umgebaut: 15 · MANUELL: 167 · Fehler: 0
+umgebaut: 26 · MANUELL: 514 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- 12-Farben-Stift mit Doppelkopf – Set (`12-farben-stift-mit-doppelkopf-set-009408`): KI-Übersetzung fehlt/abgelehnt: ['Twelve colors', 'Eight colors']
-- Retro-Stamp Ring aus 304 Edelstahl (`retro-stamp-ring-aus-304-edelstahl-662200`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
-- Herzpendant-Set für Paare – Kette & Ring (`herzpendant-set-fur-paare-kette-ring-666900`): KI-Übersetzung fehlt/abgelehnt: ['XY3003', 'XY3004', 'XY2806', 'XY3003 XY3004 Combination']
-- Rutschfeste, fleckenresistente Küchenmatte (`rutschfeste-fleckenresistente-kuchenmatte-638300`): Preisspreizung > 4× (2.65–12.5)
-- Nordisches Herringbone Chenille Kissenbezug (`nordisches-herringbone-chenille-kissenbezug-615000`): KI-Übersetzung fehlt/abgelehnt: ['Olive Green', 'Yellow Green', 'Caramel Color', 'Classic Blue'] | ['50x70cm Pillowcase', '50x70cm with core']
-- Americanischer Weihnachtsmann Rundteppich 120×120 cm (`americanischer-weihnachtsmann-rundteppich-120-620400`): Titel nennt nur «120×120 cm» (Grösse: ['100×100 cm', '120×120 cm', '140×140 cm', '160×160 cm']) → Titel prüfen (Mensch)
-- Weihnachtskissenbezug mit Elch- und Schneeflockenmuster (`weihnachtskissenbezug-mit-elch-und-schneeflock-662300`): KI-Übersetzung fehlt/abgelehnt: ['Fluffy House', 'Little Fuzzy Deer']
-- Mauspad mit grosser Arbeitsfläche (`mauspad-mit-grosser-arbeitsflache-639936`): KI-Übersetzung fehlt/abgelehnt: ['Color', 'Dark khaki', 'Fluorescent green', 'Lake blue']
-- Englisches Bilderbuch aus Karton für Kinder (`englisches-bilderbuch-aus-karton-fur-kinder-979968`): KI-Übersetzung fehlt/abgelehnt: ['Enlightenment Cognition 1000 W', 'First 100 Animals', 'First 100 Trucks', 'Red']
-- DIY 3D-Druckstift mit Federmechanismus (`diy-3d-druckstift-mit-federmechanismus-770514`): kein EU-Stecker bei CJ
+- Gesticktes Kissenbezug (`gesticktes-kissenbezug-382272`): KI-Übersetzung fehlt/abgelehnt: ['Childlike', 'Elegant Beige', 'Elegant Dark Blue', 'Fanxin Beige']
+- Buntes Perlenhalsband für kleine Hunde (`buntes-perlenhalsband-fur-kleine-hunde-667200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Mutterstützkissen U-Form zum Seitenschlafen (`mutterstutzkissen-u-form-zum-seitenschlafen-626300`): KI-Übersetzung fehlt/abgelehnt: ['Remote Mountain Gray Extension', 'Matcha Green Extension', 'Lilac Pink Extension', 'Light Empty Blue Extension']
+- Uhrarmband für iWatch – Transparent Braun (`uhrarmband-fur-iwatch-transparent-braun-605952`): KI-Übersetzung fehlt/abgelehnt: ['Glass transparent', 'Brown', 'Haze blue', 'Light black']
+- Grosses A4 Crossbody-Umhängetäschli aus Nylon (`grosses-a4-crossbody-umhangetaschli-aus-nylon-d0b952`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Keramik-Lackstift mit Pfirsichholz-Griff (`keramik-lackstift-mit-pfirsichholz-griff-729536`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Lendenkissen mit Krone, Plüsch, 56 x 36 cm (`lendenkissen-mit-krone-plusch-56-x-36-cm-980348`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Bauklötze Set Hochzeit 200-400 Teile (`bauklotze-set-hochzeit-200-400-teile-748736`): Typ-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Hundebike-Anhänger-Leine aus Edelstahl (`hundebike-anhanger-leine-aus-edelstahl-619400`): KI-Übersetzung fehlt/abgelehnt: ['Curved Style', 'Straight Style']
+- Aufblasbares Halsband für Hund und Katze (`aufblasbares-halsband-fur-hund-und-katze-646000`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Bluetooth-Mechanisches Zahlenpad – rot (`bluetooth-mechanisches-zahlenpad-rot-411328`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Herzförmiger Schlüsselanhänger in Schwarz-Eis (`herzformiger-schlusselanhanger-in-schwarz-eis-746944`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Thermisches Etikettpapier 50 mm × 40 mm (`thermisches-etikettpapier-50-mm-40-mm-953088`): Preisspreizung > 4× (3.19–15.59)
+- 365 Tage Schloss-Notizbuch A5 Hardcover (`365-tage-schloss-notizbuch-a5-hardcover-570816`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- 12-Farb-Set Outline Hand-Account-Highlighter (`12-farb-set-outline-hand-account-highlighter-656000`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Quadratischer Cartoon-Stiftbeutel mit grosser Kapazität (`quadratischer-cartoon-stiftbeutel-mit-grosser-138624`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Schreibfeder mit Metallverpackung – Blau/Schwarz (`schreibfeder-mit-metallverpackung-blau-schwarz-043648`): KI-Übersetzung fehlt/abgelehnt: ['Single black core', 'Single blue core', 'Single 5 black cores', 'Single 5 Blue cores']
+- Hundeleine im Denim-Design, klein (`hundeleine-im-denim-design-klein-429504`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Mosaik-Puzzle-Set 17 × 8 × 8 cm (`mosaik-puzzle-set-17-8-8-cm-909120`): KI-Übersetzung fehlt/abgelehnt: ['G63 Black Knight', 'G63 Mairui white', 'G63 Mairui black', 'AMG GTR']
+- Memory-Kissen für Nackenschutz – Schmetterlingsform (`memory-kissen-fur-nackenschutz-schmetterlingsf-929280`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Cartoon A5 Notizbuch 30 Blatt (`cartoon-a5-notizbuch-30-blatt-596800`): KI-Übersetzung fehlt/abgelehnt: ['Strawberry Rabbit', 'Star bear', 'Kumamoto Rabbit', 'Vitality girl']
+- Type-C-Kabel 1,2 m – 100 W PD (`type-c-kabel-1-2-m-100-w-pd-132480`): KI-Übersetzung fehlt/abgelehnt: ['One meter two', 'Two meters']
+- Neutrale Kugelschreiber – Schwarzer Signatur-Stift (`neutrale-kugelschreiber-schwarzer-signatur-sti-457344`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- LED-Fan Lampe mit drei Blättern, faltbar (`led-fan-lampe-mit-drei-blattern-faltbar-468288`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Elefant-Plüschtierkissen – kurzplüsch, PP-Baumwolle (`elefant-pluschtierkissen-kurzplusch-pp-baumwol-c838a1`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Hund Brustgeschirr aus Leder für kleine Hunde (`hund-brustgeschirr-aus-leder-fur-kleine-hunde-772672`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Oxford Stoff Crossbody Rucksack (`oxford-stoff-crossbody-rucksack-e2aa6d`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Sofa-Herzblatt-chenille Kissenhülle (`sofa-herzblatt-chenille-kissenhulle-161088`): KI-Übersetzung fehlt/abgelehnt: ['Haze Blue', 'Pink', 'Coffee', 'Cream']
+- Mini Crossbody Tasche für Handy (`mini-crossbody-tasche-fur-handy-607500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kabellose Maus M618mini – normal (100-120 mm) (`kabellose-maus-m618mini-normal-100-120-mm-1704dc`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Acrylmarker-Set 0,9 mm – 8 Farben (`acrylmarker-set-0-9-mm-8-farben-755776`): Titel verspricht «8 Farben», CJ führt 4 Einzelvarianten → Titel prüfen (Mensch)
+- Transparente Macintosh-Keycap – Retro-Design (`transparente-macintosh-keycap-retro-design-412416`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Mauskabelhalter V3 mit Magie-Farbe (`mauskabelhalter-v3-mit-magie-farbe-29c37a`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Bluetooth-Tastatur mit 3-Modus (`bluetooth-tastatur-mit-3-modus-443008`): KI-Übersetzung fehlt/abgelehnt: ['Xinghe Cable', 'Sea And Air Shaft Pro']
+- Handwärmer Tischmatte aus PVC-Leder (`handwarmer-tischmatte-aus-pvc-leder-caaab4`): kein EU-Stecker bei CJ
+- Kilim-Handgewebte Kissenhülle – Amerikanischer Landhausstil (`kilim-handgewebte-kissenhulle-amerikanischer-l-332032`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Doppelseitiger Soft-Tip Wasserfarben-Stift – 48 Farben (`doppelseitiger-soft-tip-wasserfarben-stift-48-c91dc9`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Acryl-Graffiti-Stift-Set (`acryl-graffiti-stift-set-530944`): KI-Übersetzung fehlt/abgelehnt: ['Eight colors', '15colors', '17Colours Gold and Silver', '7Warm colors']
+- Holzstift mit Metallgriff (`holzstift-mit-metallgriff-618944`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Vertikale Bluetooth-Maus mit RGB (`vertikale-bluetooth-maus-mit-rgb-308928`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Griffschlauch 6er-Pack – 10 mm bis 20 mm (`griffschlauch-6er-pack-10-mm-bis-20-mm-607000`): Titel nennt nur «6er-Pack» (Menge: ['6er-Pack', '9er-Pack']) → Titel prüfen (Mensch)
+- Reissfestes, atmungsaktives Hundegurt – 600D Oxford (`reissfestes-atmungsaktives-hundegurt-600d-oxfo-826368`): KI-Übersetzung fehlt/abgelehnt: ['Blue', 'Black', 'Red', 'Purple']
+- College Planner Notizbuch mit Metallklammer (`college-planner-notizbuch-mit-metallklammer-608500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Pastoral-Style Sofa-Rückenkissen mit Blumenstickerei (`pastoral-style-sofa-ruckenkissen-mit-blumensti-601200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Vintage Kilim Geometrisches Kissenbezug Extra Large (`vintage-kilim-geometrisches-kissenbezug-extra-606800`): KI-Übersetzung fehlt/abgelehnt: ['Crimson Square Meadow', 'Wasteland Overlapping Diamonds', 'Red Earth Emblem', 'Domain Of Rhombus Light'] | ['45×45cm pillowcase', '60×60cm Pillowcase', '60×60cm Feather velvet Pillow', '60×60cm Pillow']
+- Wasserdichtes TPU-Laminat Sofa-Cover (`wasserdichtes-tpu-laminat-sofa-cover-630900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Wasserbasierter Aquarellmarker (`wasserbasierter-aquarellmarker-5c8b10`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Pastorale Blumen-Studenten-Stiftbeutel (`pastorale-blumen-studenten-stiftbeutel-541056`): KI-Übersetzung fehlt/abgelehnt: ['Water blue', 'Dark blue blue and white flora', 'Dark cyan pink yellow floral', 'Light pink']
+- RGB-LED-Grafikkartenhalter mit Lichtleiste (`rgb-led-grafikkartenhalter-mit-lichtleiste-974336`): KI-Übersetzung fehlt/abgelehnt: ['ROG Big 4pin', 'ROG Small 4pin', 'AORUS big 4pin', 'AORUS Small 4pin']
+- Touchscreen-Stift für iPhone & iPad (`touchscreen-stift-fur-iphone-ipad-682688`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Büro- und Schreibset mit Holzstift (`buro-und-schreibset-mit-holzstift-339651`): KI-Übersetzung fehlt/abgelehnt: ['Eight ink suit', 'Four Ink Set']
+- Notizbuch mit Soft-Leder-Cover, 416 Seiten (`notizbuch-mit-soft-leder-cover-416-seiten-931264`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Stationäres 3G-Mobilfunktelefon ETS-6688 (`stationares-3g-mobilfunktelefon-ets-6688-23ab39`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Federmäppchen aus Baumwolle und Leinen (`federmappchen-aus-baumwolle-und-leinen-126016`): KI-Übersetzung fehlt/abgelehnt: ['Blue purple', 'Cherry blossom powder', 'Turquoise', 'Blue Ocean Legend']
 - Heringechenille Sofa-Bezug – Katzenresistent (`heringechenille-sofa-bezug-katzenresistent-601900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Drehbares Heftgerät mit 8 Richtungen (`drehbares-heftgerat-mit-8-richtungen-998528`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Mechanische Tastatur mit Beleuchtung (`mechanische-tastatur-mit-beleuchtung-098018`): KI-Übersetzung fehlt/abgelehnt: ['Standard Edition', 'Deluxe Edition']
-- Chronograph mit Quarzwerk und Lederarmband (`chronograph-mit-quarzwerk-und-lederarmband-490560`): KI-Übersetzung fehlt/abgelehnt: ['Makinkhaki', 'Rose gold and black', 'Rose gold and blue noodles', 'Black shell and black face']
-- Herrenuhr mit Quarzuhrwerk und Armband (`herrenuhr-mit-quarzuhrwerk-und-armband-728320`): KI-Übersetzung fehlt/abgelehnt: ['All Black', 'Black Silver', 'Black And Blue', 'Coffee Silver Case']
-- Schlüsselkappe aus Silikon mit Tiermotiv (`schlusselkappe-aus-silikon-mit-tiermotiv-238912`): KI-Übersetzung fehlt/abgelehnt: ['Black White Ghost', 'Demon Angel', 'Fairy Unicorn', 'Blue Phantom']
 - Quarz-Armbanduhr mit Sonnen- und Mondanzeige (`quarz-armbanduhr-mit-sonnen-und-mondanzeige-623400`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Sport-Shorts mit hohem B (`sport-shorts-mit-hohem-b-258368`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Damen-Sportshorts aus Nylon (`damen-sportshorts-aus-nylon-643976`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Polka-Dot-Velvet-Sitzkissenbezug (`polka-dot-velvet-sitzkissenbezug-660200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Taillenstützkissen 70 × 140 cm (`taillenstutzkissen-70-140-cm-303104`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Bambus-gestickter Fan 7" (`bambus-gestickter-fan-7-856960`): KI-Übersetzung fehlt/abgelehnt: ['Orchid', 'Butterfly', 'Laurel rabbit', 'Ninetailed fox']
-- Sitzorthese für Aufrechte Haltung (`sitzorthese-fur-aufrechte-haltung-169216`): KI-Übersetzung fehlt/abgelehnt: ['Card table', 'Desktop model']
 - Rutschfeste Yogamatte aus Gummi (`rutschfeste-yogamatte-aus-gummi-9d5280`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Echtleder Watch-Armband für Apple Watch (`echtleder-watch-armband-fur-apple-watch-593920`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Yogamatte aus TPE 183 x 61 cm (8 mm) (`yogamatte-aus-tpe-183-x-61-cm-8-mm-517184`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Bettwäsche-Set Streifen – 200×230 cm (`bettwasche-set-streifen-200-230-cm-762112`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kleine bemalte Vogel-Fensterdeko (`kleine-bemalte-vogel-fensterdeko-599552`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Sport-BH mit Frontreissverschluss für Plus-Size (`sport-bh-mit-frontreissverschluss-fur-plus-siz-998272`): KI-Übersetzung fehlt/abgelehnt: ['Black', 'Laguna', 'Pink lychee', 'Rhino Grey']
 - Flugauto-Drohne mit Kamera 2,4 GHz (`flugauto-drohne-mit-kamera-2-4-ghz-778176`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Britische Herrenleder-Schuhe (`britische-herrenleder-schuhe-440832`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Gefütterte Skihose aus Polyester (`gefutterte-skihose-aus-polyester-667700`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
@@ -53,14 +87,14 @@ umgebaut: 15 · MANUELL: 167 · Fehler: 0
 - LED-Lichterkette aus Kupferdraht mit App-Steuerung (`led-lichterkette-aus-kupferdraht-mit-app-steue-223424`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Verdunkelungsvorhang für Wohn- und Schlafzimmer (`verdunkelungsvorhang-fur-wohn-und-schlafzimmer-926336`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kompakter tragbarer Lautsprecher (`kompakter-tragbarer-lautsprecher-312640`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Kissenbezug aus Chenille fürs Sofa (`kissenbezug-aus-chenille-furs-sofa-110080`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kissenbezug aus Chenille fürs Sofa (`kissenbezug-aus-chenille-furs-sofa-110080`): KI-Übersetzung fehlt/abgelehnt: ['Lanfeng Bell 45x45cm', 'Herringbone 43x43cm', 'Oat Houndstooth 43x43cm', 'Rabbit Fur Embossed 45x45cm'] | ['Pillowcase Without Core', 'With Feather Velvet Core', 'With Brushed Fabric Core', 'With Non Woven Fabric Core']
 - Latex-Taillen-Trainingsgürtel (`latex-taillen-trainingsgurtel-b7251c`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Verstellbares Nylon-gewebtes Uhrenarmband (`verstellbares-nylon-gewebtes-uhrenarmband-023872`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kniebeinschutz für Sport – Grau/Weiss (`kniebeinschutz-fur-sport-grau-weiss-610800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Weitbeinige Hose mit kariertem Viskose-Fleece (`weitbeinige-hose-mit-kariertem-viskose-fleece-655500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Holzbausteine Mathe-Domino mit Tiermotiven (`holzbausteine-mathe-domino-mit-tiermotiven-d3a60e`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Duschvorhang aus Polyestergewebe (`duschvorhang-aus-polyestergewebe-653760`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Plüsch-Sitzkissen mit Landschafts-Motiv (`plusch-sitzkissen-mit-landschafts-motiv-198157`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Plüsch-Sitzkissen mit Landschafts-Motiv (`plusch-sitzkissen-mit-landschafts-motiv-198157`): KI-Übersetzung fehlt/abgelehnt: ['Cactus', 'Dinosaur', 'Two ha', 'Carrot']
 - Kinder-Bauklötze-Spielzeug aus ABS-Kunststoff (`kinder-bauklotze-spielzeug-aus-abs-kunststoff-1fc21d`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - U-Form Memory-Schaumkissen (`u-form-memory-schaumkissen-447488`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Hunde-Hoodie mit Fleece (`hunde-hoodie-mit-fleece-6c9823`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
@@ -80,7 +114,6 @@ umgebaut: 15 · MANUELL: 167 · Fehler: 0
 - Taktisches Outdoor-Training-Reflektierendes Hundeharnisch (`taktisches-outdoor-training-reflektierendes-hu-312000`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - 4-in-1 elektrische Rasier- und Epilator-Maschine (`4-in-1-elektrische-rasier-und-epilator-maschin-2b36de`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Reflektierender Hundeharnisch mit Stossdämpfung (`reflektierender-hundeharnisch-mit-stossdampfun-267328`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Soft-Leather-Harnisch für kleine Hunde (`soft-leather-harnisch-fur-kleine-hunde-511360`): KI-Übersetzung fehlt/abgelehnt: ['Harnessdeer brown', 'Chest HarnessCrystal Pink', 'Chest harnesslavender', 'Chest harnessclassic black'] | ['S', 'M', 'L', '150cmX2cm']
 - 13 mm Kupferarmband mit Zirkon-Einsatz (`13-mm-kupferarmband-mit-zirkon-einsatz-631104`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Spot-Entfernungspenner mit 5-Stufen-Regelung (`spot-entfernungspenner-mit-5-stufen-regelung-f039ba`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Schmuckarmband mit Perlenkette für iWatch (`schmuckarmband-mit-perlenkette-fur-iwatch-601152`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
@@ -88,7 +121,6 @@ umgebaut: 15 · MANUELL: 167 · Fehler: 0
 - Handgefertigtes Holzarmband – Ethnischer Stil (`handgefertigtes-holzarmband-ethnischer-stil-d5a7dc`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Dreifach-Body-Shaping-Gerät mit Gel (`dreifach-body-shaping-gerat-mit-gel-61ebe5`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Mini-Beamer HY300 PRO mit Android 14 (`mini-beamer-hy300-pro-mit-android-14-616500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Handyhülle mit Schafleder-Optik, magnetisch (`handyhulle-mit-schafleder-optik-magnetisch-604500`): KI-Übersetzung fehlt/abgelehnt: ['Cangling Green', 'Graphite Gray', 'Far Peak Blue', 'Galactic Gray']
 - Notizbuch Student Set – 93x170 mm (`notizbuch-student-set-93x170-mm-841178`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kombi-Stiftehalter für den Schreibtisch (`kombi-stiftehalter-fur-den-schreibtisch-842880`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Boxhandschuhe · Taekwondo-Handschutz (`boxhandschuhe-taekwondo-handschutz-36ab86`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
@@ -99,18 +131,16 @@ umgebaut: 15 · MANUELL: 167 · Fehler: 0
 - Künstliche Wimpern mit magnetischem Eyeliner-Set (`kunstliche-wimpern-mit-magnetischem-eyeliner-s-2a5885`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Titaniumstahl-Gold-Glanzarmband mit Zirkon (`titaniumstahl-gold-glanzarmband-mit-zirkon-230656`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kissenhülle mit Schneeflocken-Stickerei (`kissenhulle-mit-schneeflocken-stickerei-617200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Flüssiger Rouge-Stift mit Glitzer-Effekt (`flussiger-rouge-stift-mit-glitzer-effekt-623100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Flüssiger Rouge-Stift mit Glitzer-Effekt (`flussiger-rouge-stift-mit-glitzer-effekt-623100`): KI-Übersetzung fehlt/abgelehnt: ['A02 Blush', 'S01 Repair', 'S02 Repair', '01 Highlight']
 - Elektrischer Mitesserentferner mit Aufladung (`elektrischer-mitesserentferner-mit-aufladung-567552`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Puzzle-Bauspielzeug aus Kunststoff (`puzzle-bauspielzeug-aus-kunststoff-d3acf6`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Uhrenarmband aus Silikon (`uhrenarmband-aus-silikon-429440`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Klapbarer Laptop-Ständer aus Aluminium (`klapbarer-laptop-stander-aus-aluminium-baa243`): KI-Übersetzung fehlt/abgelehnt: ['Q3 sets', 'Q1 set', 'Q2 sets']
 - Leder-Hundegeschirr Brust- und Rücken (`leder-hundegeschirr-brust-und-rucken-581376`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Elektrischer Reise-Wasserkocher, 500 W, 1 l (`elektrischer-reise-wasserkocher-500-w-1-l-702528`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kristall-Bienenbrosche im Antik-Look (`kristall-bienenbrosche-im-antik-look-618300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Hundegeschirr-Set mit Leine und Halsband (`hundegeschirr-set-mit-leine-und-halsband-634800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kinder-Smartwatch mit Telefonfunktion, 4G (`kinder-smartwatch-mit-telefonfunktion-4g-915072`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Chenille Sofabezug rutschfest (`chenille-sofabezug-rutschfest-615400`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Sofabezug aus Polar-Fleece für Dreisitzer (`sofabezug-aus-polar-fleece-fur-dreisitzer-608100`): hat inzwischen mehrere Varianten
 - Herzform-Sitzkissen mit Kissen · 68 x 54 cm (`herzform-sitzkissen-mit-kissen-68-x-54-cm-629500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Chenille-Decke · 230x300 cm (`chenille-decke-230x300-cm-623600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Hundelampe aus Resin – verschiedene Rassen (`hundelampe-aus-resin-verschiedene-rassen-618500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
@@ -118,52 +148,32 @@ umgebaut: 15 · MANUELL: 167 · Fehler: 0
 - 3D-gedruckter Feuerdrache-Lampen-Design (`3d-gedruckter-feuerdrache-lampen-design-cd7653`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Fidget-Ring mit Naturstein (`fidget-ring-mit-naturstein-217536`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kissen mit Eisseiden-Memory-Schaum für Paare (`kissen-mit-eisseiden-memory-schaum-fur-paare-589184`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Tischleuchte mit Metallsockel und Fernbedienung (`tischleuchte-mit-metallsockel-und-fernbedienun-637824`): hat inzwischen mehrere Varianten
 - Velvet Stretch Sofa Einzelplatz-Sitzkissen-Deckel (`velvet-stretch-sofa-einzelplatz-sitzkissen-dec-620600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Autositzbezug aus Frottee, wasser- und schweissfest (`autositzbezug-aus-frottee-wasser-und-schweissf-601500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Chenille Sofabettbezug in nordischem Stil (`chenille-sofabettbezug-in-nordischem-stil-626100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Armreif mit Zirkonia (`armreif-mit-zirkonia-a23d7f`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Goldfarbene Hüftkette · Kunststoff · 91 cm (`goldfarbene-huftkette-kunststoff-91-cm-201472`): hat inzwischen mehrere Varianten
 - Couple Bracelet Edelstahl – Gold 19+5 cm, Schwarz 21+5 cm (`couple-bracelet-edelstahl-gold-19-5-cm-schwarz-8ad06f`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Silberring mit Blumen (`silberring-mit-blumen-181504`): nicht mehr aktiv
-- Goldene Hochzeitsringe aus Edelstahl (`goldene-hochzeitsringe-aus-edelstahl-023360`): hat inzwischen mehrere Varianten
-- Partnerring aus S925 Silber (`partnerring-aus-s925-silber-70a684`): nicht mehr aktiv
-- Schwarzes Mehrschicht Lederarmband für Herren (`schwarzes-mehrschicht-lederarmband-fur-herren-933056`): hat inzwischen mehrere Varianten
 - Lidschatten-Glitter mit metallischem Glanz (`lidschatten-glitter-mit-metallischem-glanz-311552`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Lidschatten-Palette mit 9 Farben, perlmutt (`lidschatten-palette-mit-9-farben-perlmutt-411840`): hat inzwischen mehrere Varianten
-- Panzerkette aus Titanstahl, 18–22 cm (`panzerkette-aus-titanstahl-18-22-cm-540416`): hat inzwischen mehrere Varianten
 - Modeschmuck-Armband mit Zirkonia und Krone (`modeschmuck-armband-mit-zirkonia-und-krone-24d98c`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Schmaler Sterlingsilber-Ring mit Regenbogen-Zircon (`schmaler-sterlingsilber-ring-mit-regenbogen-zi-396288`): nicht mehr aktiv
 - Hip Hop Metallic Wassertröpfchen Armband (`hip-hop-metallic-wassertropfchen-armband-619200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Tageslinsen farbig, 14,1–14,2 mm, 58% Wassergehalt (`tageslinsen-farbig-14-1-14-2-mm-58-wassergehal-334592`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Herrenring aus Wolframstahl, goldfarben (`herrenring-aus-wolframstahl-goldfarben-341ab6`): hat inzwischen mehrere Varianten
-- Edelstahl-Becken Fünfer-Set (`edelstahl-becken-funfer-set-cac52c`): hat inzwischen mehrere Varianten
-- Perlenarmband 118 Stück · 8 mm (`perlenarmband-118-stuck-8-mm-e89e73`): hat inzwischen mehrere Varianten
-- Trinkflasche 1 l, Farbverlauf (`trinkflasche-1-l-farbverlauf-191424`): hat inzwischen mehrere Varianten
-- Leder-Handgepäcktasche · 41 x 19,5 x 24 cm (`leder-handgepacktasche-41-x-19-5-x-24-cm-682752`): hat inzwischen mehrere Varianten
 - LED-Sternenprojektor Vier Jahreszeiten · 220 V (`led-sternenprojektor-vier-jahreszeiten-220-v-f96dfd`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Wasserfester Sportrucksack 36–55 L (`wasserfester-sportrucksack-36-55-l-617900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Minimalistischer Travel-Rucksack für Handgepäck (`minimalistischer-travel-rucksack-fur-handgepac-618300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Minimalistischer Travel-Rucksack für Handgepäck (`minimalistischer-travel-rucksack-fur-handgepac-618300`): KI-Übersetzung fehlt/abgelehnt: ['Black 40 X 25 X 20', 'Gray 40 X 25 X 20', 'Pink 40 X 25 X 20', 'Beige 40 X 25 X 20']
 - Hundeharnisch für verletzte Hunde (`hundeharnisch-fur-verletzte-hunde-613800`): Lesefehler: KI-Antwort unvollständig (2 statt 1 Listen)
 - Tragbarer atmungsaktiver Tiertransporter für Katzen und Hunde (`tragbarer-atmungsaktiver-tiertransporter-fur-k-636100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kissen mit Memory Foam, weiss (`kissen-mit-memory-foam-weiss-557641`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Sportuhr mit Herzfrequenz& Sauerstoff (`sportuhr-mit-herzfrequenz-sauerstoff-878784`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Brustgeschirr für Hunde – Nylon, mehrere Farben (`brustgeschirr-fur-hunde-nylon-mehrere-farben-676672`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Chenille Sofabezug – Leopardenmuster (`chenille-sofabezug-leopardenmuster-613800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Wasserdichte Luminöse Multifunktions-Uhr für Herren (`wasserdichte-luminose-multifunktions-uhr-fur-h-623600`): hat inzwischen mehrere Varianten
 - Luminous Herren-Armbanduhr 10 mm (`luminous-herren-armbanduhr-10-mm-625800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Sportuhr mit Herzfrequenz& Bluetooth-Anruf (`sportuhr-mit-herzfrequenz-bluetooth-anruf-329536`): hat inzwischen mehrere Varianten
 - Wasserdichte Multifunktions-Quarz-Uhr für Herren (`wasserdichte-multifunktions-quarz-uhr-fur-herr-602200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Edelstahl-Armband für Herren (`edelstahl-armband-fur-herren-338784`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Automatischer Futterspender für Haustiere (`automatischer-haustierfa-tterer-mit-doppelscha-635700`): hat inzwischen mehrere Varianten
-- Smartwatch 4G mit Videoanruf und 720-mAh-Akku (`smartwatch-4g-mit-videoanruf-und-720-mah-akku-512000`): hat inzwischen mehrere Varianten
 - Herrenarmbanduhr mit Lederband und Datumsanzeige (`herrenarmbanduhr-mit-lederband-und-datumsanzei-862208`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Edelstahl Uhrenarmband (`edelstahl-uhrenarmband-156224`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Häkel-DIY-Set mit Hochlandrind-Anleitung (`hakel-diy-set-mit-hochlandrind-anleitung-621500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Schlafmaske aus Maulbeerseide (`schlafmaske-aus-maulbeerseide-624800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Herren-Quarzuhr, 48 mm, mit Kalender (`herren-quarzuhr-48-mm-mit-kalender-660480`): hat inzwischen mehrere Varianten
 - Golfkeil-Nutwerkzeug · 11 cm (`golfkeil-nutwerkzeug-11-cm-a904f5`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
-- Chenille-Sofakissenbezug rutschfest · 70×70 cm (`chenille-sofakissenbezug-rutschfest-70-70-cm-601100`): Titel nennt nur «70×70 cm» (Grösse: ['70×70 cm', '70×90 cm', '70×120 cm', '70×150 cm']) → Titel prüfen (Mensch)
 - Kissenhülle mit geometrischem Muster (`kissenhulle-mit-geometrischem-muster-639100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Seilzug-Trainingsgerät mit Kletterseil (`seilzug-trainingsgerat-mit-kletterseil-0c1d1d`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Zugseil-Set für Krafttraining · 1,4–2,5 m (`zugseil-set-fur-krafttraining-1-4-2-5-m-9a1c19`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
@@ -171,3 +181,340 @@ umgebaut: 15 · MANUELL: 167 · Fehler: 0
 - Fahrrad-Rücklicht mit Bremserkennung · 2 Halterungen (`fahrrad-rucklicht-mit-bremserkennung-2-halteru-615800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Kissenhülle aus Baumwoll-Canvas (`kissenhulle-aus-baumwoll-canvas-398b01`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
 - Futternapf aus Melamin mit Edelstahleinsatz (`futternapf-aus-melamin-mit-edelstahleinsatz-698176`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kissenbezug aus Kunstfell (`kissenbezug-aus-kunstfell-605100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kissenbezug 70x70 cm aus Crystal Velvet (`kissenbezug-70x70-cm-aus-crystal-velvet-609100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Flexibles Silikon-Wärmepad 260 W (`flexibles-silikon-warmepad-260-w-614800`): kein EU-Stecker bei CJ
+- Nagelfräse mit Fusspedal · 66 W · 35.000 U/min (`nagelfrase-mit-fusspedal-66-w-35-000-u-min-09a962`): kein EU-Stecker bei CJ
+- Huang Caishan Tee-Porzellan – r, schlicht (`huang-caishan-tee-porzellan-r-schlicht-628800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Edelstahl-Becher mit Griff · 40 oz (`edelstahl-becher-mit-griff-40-oz-314816`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Fotohintergrund Vinyl Chanukka-Fest 150×100 cm (`fotohintergrund-vinyl-chanukka-fest-150-100-cm-623900`): Titel nennt nur «150×100 cm» (Grösse: ['150×240 cm', '150×210 cm', '150×100 cm', '180×130 cm']) → Titel prüfen (Mensch)
+- Schwertfisch-Dekofigur aus Harz, 1 Stück (`schwertfisch-dekofigur-aus-harz-1-stuck-621000`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Beheizter Futternapf · 3 l · 25 cm (`beheizter-futternapf-3-l-25-cm-831104`): kein EU-Stecker bei CJ
+- Keramik-Trinkbrunnen für Katzen, automatisch (`keramik-trinkbrunnen-fur-katzen-automatisch-788160`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Edelstahl-Vakuumflasche mit Trinkhalm · 43 cm (`edelstahl-vakuumflasche-mit-trinkhalm-43-cm-b46f26`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Stoffkörbchen gesteppt 23 × 12 × 12 cm (`stoffkorbchen-gesteppt-23-12-12-cm-608500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Elektrischer Mixer, Entsafter & Grinder (`elektrischer-mixer-entsafter-grinder-603500`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Garnhalter mit Ringöffnung · Alpaka (`garnhalter-mit-ringoffnung-alpaka-638200`): hat inzwischen mehrere Varianten
+- Camping-Kochgeschirr-Aufbewahrungstasche · 41 cm (`camping-kochgeschirr-aufbewahrungstasche-41-cm-640200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Aluminium-Schnellkochtopf, 18 cm, 3 L (`aluminium-schnellkochtopf-18-cm-3-l-623100`): hat inzwischen mehrere Varianten
+- Schmuckkästchen aus Walnussholz mit Samt (`schmuckkastchen-aus-walnussholz-mit-samt-619100`): hat inzwischen mehrere Varianten
+- Badezimmer Kniestuhl und Ellbogenauflage Set (`badezimmer-kniestuhl-und-ellbogenauflage-set-627400`): hat inzwischen mehrere Varianten
+- Grosse Trinkflasche 2000 ml, 2-teilig (`grosse-trinkflasche-2000-ml-2-teilig-411904`): hat inzwischen mehrere Varianten
+- Yogakissen mit Memory-Foam-Füllung (`yogakissen-mit-memory-foam-fullung-017434`): hat inzwischen mehrere Varianten
+- 3D LED Nachtlicht Volleyball (`3d-led-nachtlicht-volleyball-7a35ac`): hat inzwischen mehrere Varianten
+- Kopfkissenbezug aus Satin · 48 × 74 cm (`kopfkissenbezug-aus-satin-48-74-cm-450432`): hat inzwischen mehrere Varianten
+- Kissenbezug marokkanisch geometrisch 45 × 45 cm (`kissenbezug-marokkanisch-geometrisch-45-45-cm-928439`): nicht mehr aktiv
+- Quallen-Nachtlicht mit USB & Sprachsteuerung (`quallen-nachtlicht-mit-usb-sprachsteuerung-601800`): hat inzwischen mehrere Varianten
+- Schranklicht mit Bewegungsmelder · 2 LEDs (`schranklicht-mit-bewegungsmelder-2-leds-2f9d54`): hat inzwischen mehrere Varianten
+- Magnetisches Kühlschrankregal mit Küchenrollenhalter (`magnetisches-kuhlschrankregal-mit-kuchenrollen-dd5dd2`): hat inzwischen mehrere Varianten
+- Elektrisches Sitzkissen 100 W für Sofa (`elektrisches-sitzkissen-100-w-fur-sofa-605600`): hat inzwischen mehrere Varianten
+- Aromadiffuser mit Bergmotiv (`aromadiffuser-mit-bergmotiv-378176`): hat inzwischen mehrere Varianten
+- Sofakissen (`sofakissen-603500`): Preisspreizung > 4× (3.13–15.45)
+- Kreatives Bergnachtlicht mit Akku (`kreatives-bergnachtlicht-mit-akku-8e33bc`): hat inzwischen mehrere Varianten
+- Sofabezug mit Streifenmuster, 180 x 130 cm (`sofabezug-mit-streifenmuster-180-x-130-cm-621700`): hat inzwischen mehrere Varianten
+- Bluetooth-Audiobrille mit Lautsprecher (`bluetooth-audiobrille-mit-lautsprecher-528192`): hat inzwischen mehrere Varianten
+- Edelstahl-Hakenleiste für die Küche (`edelstahl-hakenleiste-fur-die-kuche-d4eaa7`): hat inzwischen mehrere Varianten
+- Sofabezug aus Samt mit Herzdruck · 70 x 70 cm (`sofabezug-aus-samt-mit-herzdruck-70-x-70-cm-615500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- 3D-LED-Nachtlicht Delfin, Touch/Remote (`3d-led-nachtlicht-delfin-touch-remote-224512`): hat inzwischen mehrere Varianten
+- Sitzkissen mit Rückenstütze und Heizfunktion (`sitzkissen-mit-ruckenstutze-und-heizfunktion-619500`): hat inzwischen mehrere Varianten
+- 3D-Glas-Aromalampe mit Wachsschmelzfunktion (`3d-glas-aromalampe-mit-wachsschmelzfunktion-77e8fb`): hat inzwischen mehrere Varianten
+- Weinbelüfter mit Ständer und Filter (`weinbelufter-mit-stander-und-filter-8370d3`): hat inzwischen mehrere Varianten
+- Sofabezug aus PU, wasserabweisend, 180 × 130 cm (`sofabezug-aus-pu-wasserabweisend-180-130-cm-600200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- USB-Spieltastatur mit Regenbogen-Beleuchtung (`usb-spieltastatur-mit-regenbogen-beleuchtung-720000`): hat inzwischen mehrere Varianten
+- Luxuriöser Kissenbezug aus Plüsch – Vintage Blattmuster (`luxurioser-kissenbezug-aus-plusch-vintage-blat-601200`): hat inzwischen mehrere Varianten
+- Multifunktionales Küchenmörser aus Siliziumkarbid (`multifunktionales-kuchenmorser-aus-siliziumkar-616500`): hat inzwischen mehrere Varianten
+- 3D-Farbwechselndes Katzennachtlicht LED (`3d-farbwechselndes-katzennachtlicht-led-d46f89`): hat inzwischen mehrere Varianten
+- Vertikale Funkmaus mit 2,4 GHz & Bluetooth (`vertikale-funkmaus-mit-2-4-ghz-bluetooth-3f9a54`): hat inzwischen mehrere Varianten
+- Augenmassagegerät mit Lifting-Funktion · 173 mm (`augenmassagegerat-mit-lifting-funktion-173-mm-b05ad0`): hat inzwischen mehrere Varianten
+- Make-up-Schwämme aus hydrophilem Polyurethan (`make-up-schwamme-aus-hydrophilem-polyurethan-a49cb0`): hat inzwischen mehrere Varianten
+- Haarentfernungsgerät für zu Hause (`haarentfernungsgerat-fur-zu-hause-635b9b`): hat inzwischen mehrere Varianten
+- Staubsaugerroboter mit App-Steuerung · 35 cm (`staubsaugerroboter-mit-app-steuerung-35-cm-397504`): hat inzwischen mehrere Varianten
+- Elektrischer Kamm-Aromatherapie-Ofen · 200 g (`elektrischer-kamm-aromatherapie-ofen-200-g-275200`): hat inzwischen mehrere Varianten
+- Steampunk-Tastatur (`steampunk-tastatur-44c8ec`): hat inzwischen mehrere Varianten
+- IPL-Gerät für Gesicht und Hals (`ipl-gerat-fur-gesicht-und-hals-678976`): hat inzwischen mehrere Varianten
+- Keramik-Zigarrenascher · tragbar (`keramik-zigarrenascher-tragbar-309760`): hat inzwischen mehrere Varianten
+- Dual Typ-C HUB Sieben-in-Eins Dockingstation (`dual-typ-c-hub-sieben-in-eins-dockingstation-79ea55`): hat inzwischen mehrere Varianten
+- Gua-Stein Gesichtsmassage-Set · 2-teilig (`gua-stein-gesichtsmassage-set-2-teilig-148672`): hat inzwischen mehrere Varianten
+- Klauehammer mit Kunststoffgriff · 13 oz (`klauehammer-mit-kunststoffgriff-13-oz-4944ff`): hat inzwischen mehrere Varianten
+- Spray-Reparaturwerkzeug – 25 MPA Druckpumpe (`spray-reparaturwerkzeug-25-mpa-druckpumpe-3b736e`): hat inzwischen mehrere Varianten
+- Mini tragbarer Silikon-Kessel 600 ml (`mini-tragbarer-silikon-kessel-600-ml-276224`): hat inzwischen mehrere Varianten
+- LED-Gesichtsmaske mit roten Lichtwellen (`led-gesichtsmaske-mit-roten-lichtwellen-625800`): hat inzwischen mehrere Varianten
+- Nietmutternzange für M3–M12 (`nietmutternzange-fur-m3-m12-3c7f8d`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Drohne mit Dual-Kameras und 3 Akkus (`drohne-mit-dual-kameras-und-3-akkus-662300`): nicht mehr aktiv
+- Ultraschall-Gesichtsreiniger mit Ionenfunktion (`ultraschall-gesichtsreiniger-mit-ionenfunktion-8216d6`): hat inzwischen mehrere Varianten
+- 10-teiliges Schraubenausdreher-Set mit Box (`10-teiliges-schraubenausdreher-set-mit-box-dd86e3`): hat inzwischen mehrere Varianten
+- Wasserdichtes Reparaturklebeband (`wasserdichtes-reparaturklebeband-e68510`): hat inzwischen mehrere Varianten
+- Musik-Spieluhr Weihnachtsbaum aus Bausteinen · 400–800 Teile (`musik-spieluhr-weihnachtsbaum-aus-bausteinen-4-734464`): hat inzwischen mehrere Varianten
+- Ratschen-Schraubendreher-Set 24-in-1 mit Griff (`ratschen-schraubendreher-set-24-in-1-mit-griff-e39dfb`): hat inzwischen mehrere Varianten
+- 3D-Holzpuzzle zum Selberbauen (`3d-holzpuzzle-zum-selberbauen-feb073`): hat inzwischen mehrere Varianten
+- Elektrische Mini-Luftpumpe für Reifen · 12 V (`elektrische-mini-luftpumpe-fur-reifen-12-v-983232`): hat inzwischen mehrere Varianten
+- Kaschmirschal, einfarbig, 30 x 180 cm (`kaschmirschal-einfarbig-30-x-180-cm-f8d7ab`): hat inzwischen mehrere Varianten
+- Leder-Schultertasche mit Klappe (`leder-schultertasche-mit-klappe-c4234d`): hat inzwischen mehrere Varianten
+- Strickpullover mit Bluetooth-Funktion (`strickpullover-mit-bluetooth-funktion-233be8`): hat inzwischen mehrere Varianten
+- Leder Brusttasche Herren First Layer Rindsleder (`leder-brusttasche-herren-first-layer-rindslede-122752`): hat inzwischen mehrere Varianten
+- Elektrisches Gua-Sha-Gerät mit Bianstein · 185 mm (`elektrisches-gua-sha-gerat-mit-bianstein-185-m-921152`): hat inzwischen mehrere Varianten
+- Strickmütze mit Schal für Herbst (`strickmutze-mit-schal-fur-herbst-397056`): hat inzwischen mehrere Varianten
+- Kleine quadratische Umhängetasche Retro (`kleine-quadratische-umhangetasche-retro-299200`): hat inzwischen mehrere Varianten
+- Umhängetasche mit Tiger-Design (`umhangetasche-mit-tiger-design-204992`): hat inzwischen mehrere Varianten
+- Mini-Stickschere im Vintage-Look (`mini-stickschere-im-vintage-look-24bab5`): hat inzwischen mehrere Varianten
+- IPL-Haarentfernungsgerät für Zuhause (`ipl-haarentfernungsgerat-fur-zuhause-194816`): hat inzwischen mehrere Varianten
+- Karomuster Schal (`karomuster-schal-602300`): hat inzwischen mehrere Varianten
+- Mathematik-Lernspielzeug aus Holz · 100–200 Teile (`mathematik-lernspielzeug-aus-holz-100-200-teil-a47c23`): hat inzwischen mehrere Varianten
+- Holzmaserungs-Werkzeug-Set (`holzmaserungs-werkzeug-set-ad93f8`): hat inzwischen mehrere Varianten
+- Fleece-Gesichtsmaske für Radfahren (`fleece-gesichtsmaske-fur-radfahren-609500`): hat inzwischen mehrere Varianten
+- Kariertes Winterschal · 190 x 60 cm (`kariertes-winterschal-190-x-60-cm-690240`): hat inzwischen mehrere Varianten
+- Holz-Küchenspielzeug Kaffeemaschine Mixer (`holz-kuchenspielzeug-kaffeemaschine-mixer-228416`): hat inzwischen mehrere Varianten
+- Duschvorhang mit afrikanischem Frauen-Motiv (`duschvorhang-mit-afrikanischem-frauen-motiv-630784`): hat inzwischen mehrere Varianten
+- Crazy Horse Leder Reisetasche Grosses Fassungsvermögen (`crazy-horse-leder-reisetasche-grosses-fassungs-044544`): hat inzwischen mehrere Varianten
+- Rasierset mit Holzgriff und Zubehör (`rasierset-mit-holzgriff-und-zubehor-acef49`): hat inzwischen mehrere Varianten
+- Grosse Leder-Reisehandtasche für Business (`grosse-leder-reisehandtasche-fur-business-546240`): hat inzwischen mehrere Varianten
+- Gesichtsmassagegerät aus Bianstein · Gesichtsyoga (`gesichtsmassagegerat-aus-bianstein-gesichtsyog-403023`): hat inzwischen mehrere Varianten
+- Doppelseitiger Damenschal, 60 x 190 cm (`doppelseitiger-damenschal-60-x-190-cm-739904`): hat inzwischen mehrere Varianten
+- Gestrickter Wollschal mit farblich abgestimmtem Rand (`gestrickter-wollschal-mit-farblich-abgestimmte-625500`): hat inzwischen mehrere Varianten
+- Fahrradnabe für Mountainbike · Vorder- oder Hinterrad (`fahrradnabe-fur-mountainbike-vorder-oder-hinte-430080`): hat inzwischen mehrere Varianten
+- Doppelseitiger langer Schal mit Fransen (`doppelseitiger-langer-schal-mit-fransen-683840`): hat inzwischen mehrere Varianten
+- Wärmeschal zum Tragen als Umhang · 190×65 cm (`warmeschal-zum-tragen-als-umhang-190-65-cm-616700`): hat inzwischen mehrere Varianten
+- Wasserdichte Fahrradtasche aus Nylon (`wasserdichte-fahrradtasche-aus-nylon-a6a37d`): hat inzwischen mehrere Varianten
+- Flachmeissel-Set aus Stahl und Holz – 4 Grössen (`flachmeissel-set-aus-stahl-und-holz-4-grossen-073600`): hat inzwischen mehrere Varianten
+- Herren-Umhängetasche Nylon · 18 × 30 × 10 cm (`herren-umhangetasche-nylon-18-30-10-cm-683968`): hat inzwischen mehrere Varianten
+- Baby-Fitnessgestell aus Holz (`baby-fitnessgestell-aus-holz-5700a0`): hat inzwischen mehrere Varianten
+- A3-Schneidematte selbstheilend 450 × 300 mm (`a3-schneidematte-selbstheilend-450-300-mm-415678`): hat inzwischen mehrere Varianten
+- Quadratischer Turban-Schal aus Baumwolle (`quadratischer-turban-schal-aus-baumwolle-747328`): hat inzwischen mehrere Varianten
+- LED-Gesichtsmaske mit 7 Lichtfarben (`led-gesichtsmaske-mit-7-lichtfarben-805f1a`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Herren-Umhängetasche für Brust oder Schulter (`herren-umhangetasche-fur-brust-oder-schulter-721024`): hat inzwischen mehrere Varianten
+- Damen-Quadratschal 140 x 140 cm (`damen-quadratschal-140-x-140-cm-629300`): hat inzwischen mehrere Varianten
+- Fixierspray für das Make-up, 100 ml (`fixierspray-fur-das-make-up-100-ml-137024`): hat inzwischen mehrere Varianten
+- Weihnachtshaus-Bausatz mit 400–800 Klemmbausteinen (`weihnachtshaus-bausatz-mit-400-800-klemmbauste-560896`): hat inzwischen mehrere Varianten
+- Herren-Reisetasche aus Leder, Vintage-Look (`herren-reisetasche-aus-leder-vintage-look-891904`): hat inzwischen mehrere Varianten
+- Aromatherapie-Ofen aus Eisen · 70 ml (`aromatherapie-ofen-aus-eisen-70-ml-fa093a`): hat inzwischen mehrere Varianten
+- Gestrickter Schal mit Fransen und Streifen (`gestrickter-schal-mit-fransen-und-streifen-264704`): hat inzwischen mehrere Varianten
+- Feuchtigkeits-Sprühgerät für das Gesicht – USB-Ladung (`feuchtigkeits-spruhgerat-fur-das-gesicht-usb-l-787328`): hat inzwischen mehrere Varianten
+- Kapuzen-Cape mit Hörnerknopf, 132 x 135–175 cm (`kapuzen-cape-mit-hornerknopf-132-x-135-175-cm-6e8461`): hat inzwischen mehrere Varianten
+- Knight Crossbody Tasche – 5 L (`knight-crossbody-tasche-5-l-880069`): hat inzwischen mehrere Varianten
+- Gesichtsgerät mit Licht, Vibration und Kälte/Wärme (`gesichtsgerat-mit-licht-vibration-und-kalte-wa-985152`): hat inzwischen mehrere Varianten
+- Daunenschal · 110 × 20 cm (`daunenschal-110-20-cm-359680`): hat inzwischen mehrere Varianten
+- Reisehandtasche mit Nass-Trocken-Fach (`reisehandtasche-mit-nass-trocken-fach-515072`): hat inzwischen mehrere Varianten
+- Gesichtsmassage-Roller aus Aluminium (`gesichtsmassage-roller-aus-aluminium-4560ec`): hat inzwischen mehrere Varianten
+- Unisex Imitationskaschmir-Schal mit Fransen (`unisex-imitationskaschmir-schal-mit-fransen-286aac`): hat inzwischen mehrere Varianten
+- Wollstaubtuch mit elektrostatischer Reinigung (`wollstaubtuch-mit-elektrostatischer-reinigung-659264`): hat inzwischen mehrere Varianten
+- Wasserdichte Crossbody Bag aus Leinen (`wasserdichte-crossbody-bag-aus-leinen-944256`): hat inzwischen mehrere Varianten
+- Seidentuch · 53 x 53 cm (`seidentuch-53-x-53-cm-578496`): hat inzwischen mehrere Varianten
+- Aromatherapie-Gerät für 21–30 m² (`aromatherapie-gerat-fur-21-30-m-472b9c`): hat inzwischen mehrere Varianten
+- Ärmellose Blazer-Jacke für Damen (`armellose-blazer-jacke-fur-damen-f8b1e4`): hat inzwischen mehrere Varianten
+- USB-Gesichtsbürste mit Silikonborsten (`usb-gesichtsburste-mit-silikonborsten-3ff786`): hat inzwischen mehrere Varianten
+- Fellkragen-Strickumhang für Damen (`fellkragen-strickumhang-fur-damen-551936`): hat inzwischen mehrere Varianten
+- Baumwollschal mit Kontraststreifen (`baumwollschal-mit-kontraststreifen-625400`): hat inzwischen mehrere Varianten
+- PET-Borstenpinsel mit langem Griff (`pet-borstenpinsel-mit-langem-griff-e2942b`): hat inzwischen mehrere Varianten
+- LED-Silicon-Maske für Gesicht und Nacken – Rot/Blau (`led-silicon-maske-fur-gesicht-und-nacken-rot-b-745856`): hat inzwischen mehrere Varianten
+- Tragbarer Outdoor-Notwasserfilter (`tragbarer-outdoor-notwasserfilter-269504`): hat inzwischen mehrere Varianten
+- Rotierender Wassersprinkler für Kinder (`rotierender-wassersprinkler-fur-kinder-678272`): hat inzwischen mehrere Varianten
+- Augenbrauen- und Lidschattenpinsel-Set – 6 Stück (`augenbrauen-und-lidschattenpinsel-set-6-stuck-715264`): hat inzwischen mehrere Varianten
+- Diamant-Seidenschal (`diamant-seidenschal-eeb6ac`): hat inzwischen mehrere Varianten
+- Porzellan-Scheiben-Dreieckbohrer-Set 2-er-Pack (`porzellan-scheiben-dreieckbohrer-set-2-er-pack-352896`): hat inzwischen mehrere Varianten
+- Satin-Headband für Kopf und Nacken (`satin-headband-fur-kopf-und-nacken-489280`): hat inzwischen mehrere Varianten
+- Schal mit Leopardenmuster aus Imitationskaschmir (`schal-mit-leopardenmuster-aus-imitationskaschm-db1d50`): hat inzwischen mehrere Varianten
+- Grosses Seidenschal für Herbst und Winter (`grosses-seidenschal-fur-herbst-und-winter-457472`): hat inzwischen mehrere Varianten
+- Automatisches Bindegerät aus ABS-Kunststoff (`automatisches-bindegerat-aus-abs-kunststoff-4ea3af`): hat inzwischen mehrere Varianten
+- Heizendes Halstuch aus Fleece (`heizendes-halstuch-aus-fleece-288320`): hat inzwischen mehrere Varianten
+- Nano-Spray Feuchtigkeits-Humidifier 40 ml (`nano-spray-feuchtigkeits-humidifier-40-ml-898624`): hat inzwischen mehrere Varianten
+- Schimmelresistentes Lückenband für Keramikfliesen (`schimmelresistentes-luckenband-fur-keramikflie-1174a2`): hat inzwischen mehrere Varianten
+- Dicker Wollschal – Wärme für kalte Tage (`dicker-wollschal-warme-fur-kalte-tage-955008`): hat inzwischen mehrere Varianten
+- Gesichtsdampfer – Weiss/Roségold (`gesichtsdampfer-weiss-rosegold-374336`): hat inzwischen mehrere Varianten
+- Wandhängender unsichtbarer Saugnapf-Balkontrockner (`wandhangender-unsichtbarer-saugnapf-balkontroc-779200`): hat inzwischen mehrere Varianten
+- Dicker Schal mit Quasten – 70 × 180 cm (`dicker-schal-mit-quasten-70-180-cm-003456`): hat inzwischen mehrere Varianten
+- Gesichts-Massagegerät für Reinigung (`gesichts-massagegerat-fur-reinigung-378048`): hat inzwischen mehrere Varianten
+- Barber Shop Haartool DIY Wanduhr (`barber-shop-haartool-diy-wanduhr-e8070c`): hat inzwischen mehrere Varianten
+- Stichnadel-Set mit Wachstauwerkzeug (`stichnadel-set-mit-wachstauwerkzeug-594240`): hat inzwischen mehrere Varianten
+- Elektrischer Schraubenschlüssel mit 90 N·m Drehmoment (`elektrischer-schraubenschlussel-mit-90-n-m-dre-5d530a`): hat inzwischen mehrere Varianten
+- Schaberbürste für Schaf, Rind und Pferd (`schaberburste-fur-schaf-rind-und-pferd-105792`): hat inzwischen mehrere Varianten
+- Holzbohrer zum Feuer machen – Survival Tool (`holzbohrer-zum-feuer-machen-survival-tool-016704`): hat inzwischen mehrere Varianten
+- Verstellbarer Drehmomentschlüssel 1/2" (`verstellbarer-drehmomentschlussel-1-2-b4f38b`): hat inzwischen mehrere Varianten
+- Gewindeschneid-Set Handgewindebohrer 20-teilig (`gewindeschneid-set-handgewindebohrer-20-teilig-929024`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Schraubendreher mit Kreuzschlitz 45# Stahl (`schraubendreher-mit-kreuzschlitz-45-stahl-8145d7`): CJ-variantSku passt nicht zum Bestell-Automaten: 'CJJZGJSD00022-+word-2075 cross'
+- Kerzenanzünder aus Holz – Retro-Licht (`kerzenanzunder-aus-holz-retro-licht-412992`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Mini-Chopper elektrisch – Kunststoff, modern (`mini-chopper-elektrisch-kunststoff-modern-296960`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Thermostatischer Milchmixer in Glas (`thermostatischer-milchmixer-in-glas-225216`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Weihnachtliche Fuchssocken aus Stoff (`weihnachtliche-fuchssocken-aus-stoff-695744`): hat inzwischen mehrere Varianten
+- Silikon-Spielspielzeugkugel für Hund & Katze (`silikon-spielspielzeugkugel-fur-hund-katze-630100`): hat inzwischen mehrere Varianten
+- Tastatur-Maus-Set kabellos · 2,4 GHz (`tastatur-maus-set-kabellos-2-4-ghz-af2499`): hat inzwischen mehrere Varianten
+- Elektrowerkzeug-Set mit Zange (`elektrowerkzeug-set-mit-zange-ab0b9a`): hat inzwischen mehrere Varianten
+- Mini-Waffeleisen für Bubble Waffles (`mini-waffeleisen-fur-bubble-waffles-094912`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Blumenkissen aus Plüsch, 30 cm (`blumenkissen-aus-plusch-30-cm-240896`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Hundegeschirr mit Leine, verstellbar (`hundegeschirr-mit-leine-verstellbar-840128`): KI-Übersetzung fehlt/abgelehnt: ['Blue', 'Black', 'Red', 'Purple']
+- Fahrrad-Rücklicht mit Bremsinduktion (`fahrrad-rucklicht-mit-bremsinduktion-634900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Stillkissen in U-Form (`stillkissen-in-u-form-205120`): KI-Übersetzung fehlt/abgelehnt: ['Green', 'Yellow', 'Pink', 'Purple']
+- Gesichtspflegegerät mit Mikrostrom (`gesichtspflegegerat-mit-mikrostrom-6fafd3`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Bettwäsche-Set aus Mink-Velours, Herbst/Winter (`bettwasche-set-aus-mink-velours-herbst-winter-604100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Liegestützbrett 3-in-1 für Brust- und Rumpftraining (`liegestutzbrett-3-in-1-fur-brust-und-rumpftrai-666700`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Flanell-Decke mit Bärenmotiv (`flanell-decke-mit-barenmotiv-632700`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Faux-Fellkragen-Jacke mit 3D-Muster (`faux-fellkragen-jacke-mit-3d-muster-606600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Portemonnaie aus Kaltblutleder – burgundy (`portemonnaie-aus-kaltblutleder-burgundy-295652`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Steampunk Damen Long Wallet (`steampunk-damen-long-wallet-b5cbb0`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kinder-Maltafel zum Abwischen mit 12 Stiften (`kinder-maltafel-zum-abwischen-mit-12-stiften-972032`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Holzbuchstaben-Pendellampe mit LED (`holzbuchstaben-pendellampe-mit-led-791616`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Federmäppchen mit Tiermotiv, 1 Fach (`federmappchen-mit-tiermotiv-1-fach-600200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kalligraphie-Übungsheft für Kinder, 4 Hefte (`kalligraphie-ubungsheft-fur-kinder-4-hefte-799360`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Magnetisches Wireless-Ladegerät für Smartwatch (`magnetisches-wireless-ladegerat-fur-smartwatch-31a79c`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Elektrischer Mini-Entsafter · USB-magnetisch · 350 ml (`elektrischer-mini-entsafter-usb-magnetisch-350-800256`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Rennauto-Bausatz mit kleinen Bausteinen (`rennauto-bausatz-mit-kleinen-bausteinen-938688`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Hund Sweater aus Baumwolle für kleine Hunde (`hund-sweater-aus-baumwolle-fur-kleine-hunde-9001cf`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Hunderegenmantel mit Beinabdeckung, wasserdicht (`hunderegenmantel-mit-beinabdeckung-wasserdicht-610900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- LED-Sternenhimmel-Projektor mit Musiksteuerung (`led-sternenhimmel-projektor-mit-musiksteuerung-1a5f2a`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Futterautomat für Katzen & Hunde · 6 L (`futterautomat-fur-katzen-hunde-6-l-473664`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Dekobild Katze, Aluminiumrahmen, 30–50 cm (`dekobild-katze-aluminiumrahmen-30-50-cm-613100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kissenhülle mit Stickerei · 45 x 45 cm (`kissenhulle-mit-stickerei-45-x-45-cm-407552`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Seitliches Schwangerschaftskissen mit Blattmuster (`seitliches-schwangerschaftskissen-mit-blattmus-135232`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Digitale Küchenwaage · 10 kg (`digitale-kuchenwaage-10-kg-b024a1`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Multifunktions-Klapphammer für Outdoor (`multifunktions-klapphammer-fur-outdoor-951552`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Elektrische Gesichtsreinigungsbürste Silikon (`elektrische-gesichtsreinigungsburste-silikon-fec1ba`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- DIY-Set für Seidenblumen-Brosche Orchidee (`diy-set-fur-seidenblumen-brosche-orchidee-642600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Elektronische Messlöffelwaage 300-500 g (`elektronische-messloffelwaage-300-500-g-400499`): hat inzwischen mehrere Varianten
+- Silikon-Mushroom-Eiswürfelform – leicht lösbar (`silikon-mushroom-eiswurfelform-leicht-losbar-440320`): hat inzwischen mehrere Varianten
+- Aufbewahrungsbox aus Baumwollseil mit Deckel (`aufbewahrungsbox-aus-baumwollseil-mit-deckel-635300`): hat inzwischen mehrere Varianten
+- Gesichtsprimer für mattes Finish – 30 g (`gesichtsprimer-fur-mattes-finish-30-g-239471`): hat inzwischen mehrere Varianten
+- Barberschere 17,5 cm – Edelstahl, 62 HRC (`barberschere-17-5-cm-edelstahl-62-hrc-60163a`): hat inzwischen mehrere Varianten
+- LED Gesichtsmasken-Set mit Farblicht (`led-gesichtsmasken-set-mit-farblicht-278656`): hat inzwischen mehrere Varianten
+- Fleece-gefülltes A-Line-T-Shirt-Set (`fleece-gefulltes-a-line-t-shirt-set-653700`): hat inzwischen mehrere Varianten
+- Automatikuhr mit Datumsanzeige und Sichtboden (`automatikuhr-mit-datumsanzeige-und-sichtboden-df7ac2`): hat inzwischen mehrere Varianten
+- Ausziehbare Küchenarmatur für Kochfeld (`ausziehbare-kuchenarmatur-fur-kochfeld-408960`): hat inzwischen mehrere Varianten
+- Automatik-Armbanduhr mit Skelett-Zifferblatt (`automatik-armbanduhr-mit-skelett-zifferblatt-804160`): hat inzwischen mehrere Varianten
+- Kissenhülle aus Baumwolle · 35 x 50 cm (`kissenhulle-aus-baumwolle-35-x-50-cm-545728`): hat inzwischen mehrere Varianten
+- Süsswasserperlen-Armband · 18 cm (`susswasserperlen-armband-18-cm-53d7bf`): hat inzwischen mehrere Varianten
+- Tree of Life Charmsarmband aus Kunststoff (`tree-of-life-charmsarmband-aus-kunststoff-2359f3`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Armband mit Krone-Charme, verstellbar 16 cm (`armband-mit-krone-charme-verstellbar-16-cm-392000`): hat inzwischen mehrere Varianten
+- U-förmiges Schwangerschaftskissen – Taillenstütze (`u-formiges-schwangerschaftskissen-taillenstutz-204416`): hat inzwischen mehrere Varianten
+- Partnerarmband mit Kreuz-Design · 1 Paar (`partnerarmband-mit-kreuz-design-1-paar-5ac601`): hat inzwischen mehrere Varianten
+- Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne (`holzfrasscheibe-fur-winkelschleifer-90-mm-6-za-15c4dd`): hat inzwischen mehrere Varianten
+- Teleskop-Gehstock mit Sitzfunktion und Klappgriff (`teleskop-gehstock-mit-sitzfunktion-und-klappgr-2b3b9a`): hat inzwischen mehrere Varianten
+- Sofahusse elastisch · geometrisch · 90–140 cm (`sofahusse-elastisch-geometrisch-90-140-cm-981248`): hat inzwischen mehrere Varianten
+- Runder Eckziegel-Entferner für Rasenmäher (`runder-eckziegel-entferner-fur-rasenmaher-32fa8a`): hat inzwischen mehrere Varianten
+- Pflanzenbindemaschine für Garten (`pflanzenbindemaschine-fur-garten-eb1d09`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kosmetikspiegel mit LED und Vergrösserung (`kosmetikspiegel-mit-led-und-vergrosserung-624300`): hat inzwischen mehrere Varianten
+- Spiralbohrer für Baumsaat – A3 Kohlenstoffstahl (`spiralbohrer-fur-baumsaat-a3-kohlenstoffstahl-423232`): hat inzwischen mehrere Varianten
+- Universal-Maulschlüssel 6 Zoll, 14-in-1 (`universal-maulschlussel-6-zoll-14-in-1-091299`): hat inzwischen mehrere Varianten
+- Elektrische Silikon-Flaschenbürste mit Akku (`elektrische-silikon-flaschenburste-mit-akku-597888`): hat inzwischen mehrere Varianten
+- Vase aus Keramik · nordisches Design (`vase-aus-keramik-nordisches-design-59ba98`): hat inzwischen mehrere Varianten
+- Schwingständer mit Glasvase für Hydroponik (`schwingstander-mit-glasvase-fur-hydroponik-344768`): hat inzwischen mehrere Varianten
+- Teekanne mit Magnetfilter und Holzgriff (`teekanne-mit-magnetfilter-und-holzgriff-612900`): hat inzwischen mehrere Varianten
+- MagSafe-Ladeständer aus Aluminium, silber (`magsafe-ladestander-aus-aluminium-silber-725952`): hat inzwischen mehrere Varianten
+- Haartrockner mit Ionen-Funktion und Klappgriff (`haartrockner-mit-ionen-funktion-und-klappgriff-326144`): hat inzwischen mehrere Varianten
+- Elektrische Gesichtsreinigungsbürste · 5 Stufen (`elektrische-gesichtsreinigungsburste-5-stufen-b65654`): hat inzwischen mehrere Varianten
+- Gesichtspflegegerät mit Lichttherapie (`gesichtspflegegerat-mit-lichttherapie-dceb89`): hat inzwischen mehrere Varianten
+- Autoschutzmatte für Türen · 66 × 56 cm (`autoschutzmatte-fur-turen-66-56-cm-154816`): hat inzwischen mehrere Varianten
+- Stiftetui Student – rechteckig, Canvas (`stiftetui-student-rechteckig-canvas-261376`): hat inzwischen mehrere Varianten
+- Hundepullover in Lila mit Rollkragen (`hundepullover-in-lila-mit-rollkragen-684736`): hat inzwischen mehrere Varianten
+- Hundepullover mit Blattmuster (`hundepullover-mit-blattmuster-6302cc`): hat inzwischen mehrere Varianten
+- Klare Acryl-Displaykiste für Sportbälle (`klare-acryl-displaykiste-fur-sportballe-619600`): hat inzwischen mehrere Varianten
+- Lichterkranz mit LED-Flammen – Weihnachtsdeko (`lichterkranz-mit-led-flammen-weihnachtsdeko-242176`): hat inzwischen mehrere Varianten
+- Mehrzweck-Obst- und Gemüseaufschneider mit Drainage (`mehrzweck-obst-und-gemuseaufschneider-mit-drai-225792`): hat inzwischen mehrere Varianten
+- Bambus-Dampfdämpfer aus Fichtenholz (`bambus-dampfdampfer-aus-fichtenholz-600000`): hat inzwischen mehrere Varianten
+- Bauchtasche für Balance Bikes (`bauchtasche-fur-balance-bikes-625200`): hat inzwischen mehrere Varianten
+- Motivkissen mit Bildaufdruck (`motivkissen-mit-bildaufdruck-349824`): hat inzwischen mehrere Varianten
+- Kissenbezug 50 × 50 cm grau (`kissenbezug-50-50-cm-grau-849280`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- U-förmiges Nackenkissen mit Samtbezug (`u-formiges-nackenkissen-mit-samtbezug-40aa18`): hat inzwischen mehrere Varianten
+- Schwangerschaftskissen in Schmetterlingsform (`schwangerschaftskissen-in-schmetterlingsform-b89a59`): hat inzwischen mehrere Varianten
+- Seitkissen für Babys (`seitkissen-fur-babys-355200`): hat inzwischen mehrere Varianten
+- U-Form-Mütze für Schwangere 70x130 cm (`u-form-mutze-fur-schwangere-70x130-cm-353728`): hat inzwischen mehrere Varianten
+- Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`): hat inzwischen mehrere Varianten
+- Campingmatratze (`campingmatratze-063788`): hat inzwischen mehrere Varianten
+- Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`): hat inzwischen mehrere Varianten
+- Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`): hat inzwischen mehrere Varianten
+- Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`): hat inzwischen mehrere Varianten
+- Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`): hat inzwischen mehrere Varianten
+- Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`): hat inzwischen mehrere Varianten
+- Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`): hat inzwischen mehrere Varianten
+- Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`): hat inzwischen mehrere Varianten
+- Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`): hat inzwischen mehrere Varianten
+- Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`): hat inzwischen mehrere Varianten
+- Winter-Haustierbett mit langem Fell (`winter-haustierbett-mit-langem-fell-604200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Warmes Hundesweatshirt für grosse Hunde (`warmes-hundesweatshirt-fur-grosse-hunde-697280`): hat inzwischen mehrere Varianten
+- Männer-Fleece-Halbbereiz-Strick mit Rollkragen (`manner-fleece-halbbereiz-strick-mit-rollkragen-636300`): hat inzwischen mehrere Varianten
+- Hundepullover mit Holzknopf und Schleife (`hundepullover-mit-holzknopf-und-schleife-348928`): hat inzwischen mehrere Varianten
+- Hundemütze aus gestricktem Herzgarn (`hundemutze-aus-gestricktem-herzgarn-798336`): hat inzwischen mehrere Varianten
+- Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`): hat inzwischen mehrere Varianten
+- Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`): hat inzwischen mehrere Varianten
+- Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`): hat inzwischen mehrere Varianten
+- Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`): hat inzwischen mehrere Varianten
+- Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`): hat inzwischen mehrere Varianten
+- LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`): hat inzwischen mehrere Varianten
+- Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`): hat inzwischen mehrere Varianten
+- Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`): Titel nennt nur «500 g» (Gewicht: ['300 g', '500 g']) → Titel prüfen (Mensch)
+- Mini Akku-Kettensäge 4 Zoll (`mini-akku-kettensage-4-zoll-905088`): Stecker-Varianten ohne eindeutige EU-Fassung: ['AU', 'US']
+- 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`): hat inzwischen mehrere Varianten
+- Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`): hat inzwischen mehrere Varianten
+- Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`): hat inzwischen mehrere Varianten
+- Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`): hat inzwischen mehrere Varianten
+- Hundekühlweste für Sommer (`hundekuhlweste-fur-sommer-559872`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`): hat inzwischen mehrere Varianten
+- Taktische Outdoor-Weste aus 800D Oxford (`taktische-outdoor-weste-aus-800d-oxford-8410bb`): hat inzwischen mehrere Varianten
+- Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`): hat inzwischen mehrere Varianten
+- Holz-Uhr mit Quarzwerk – 40,5 mm Zifferblatt (`holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Sportuhr für Männer – 40,5 mm Quarz mit 30 m Wassertest (`sportuhr-fur-manner-40-5-mm-quarz-mit-30-m-was-8b1a81`): hat inzwischen mehrere Varianten
+- Sportuhr mit Luminanz, Kalender, 30 m Wasserfest (`sportuhr-mit-luminanz-kalender-30-m-wasserfest-127360`): hat inzwischen mehrere Varianten
+- Ingwer-Massagecreme 50 g (`ingwer-massagecreme-50-g-023616`): hat inzwischen mehrere Varianten
+- LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`): hat inzwischen mehrere Varianten
+- Stahlcup-Waschgerät mit Hochdruck-Schub (`stahlcup-waschgerat-mit-hochdruck-schub-755840`): hat inzwischen mehrere Varianten
+- Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`): hat inzwischen mehrere Varianten
+- Elektrischer Trauben-Schäler, wiederaufladbar (`elektrischer-trauben-schaler-wiederaufladbar-603700`): hat inzwischen mehrere Varianten
+- Multifunktionale elektronische Uhr mit Feuerzeug (`multifunktionale-elektronische-uhr-mit-feuerze-427136`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`): hat inzwischen mehrere Varianten
+- Camouflage Fahrzeugfolie 30 cm × 1,2 m (`camouflage-fahrzeugfolie-30-cm-1-2-m-392231`): hat inzwischen mehrere Varianten
+- Faltbarer Taschenrechner mit Schreibfeld (`faltbarer-taschenrechner-mit-schreibfeld-187264`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Ozon-Reiniger für Obst und Gemüse (`ozon-reiniger-fur-obst-und-gemuse-604100`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Weihnachtspullover mit Knochenstreifen für Hunde (`weihnachtspullover-mit-knochenstreifen-fur-hun-325760`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- LED-Neon-Wandlicht mit USB-Anschluss (`led-neon-wandlicht-mit-usb-anschluss-cec70f`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Bauklötze – Blumen-Set mit Schmutzschutz (`bauklotze-blumen-set-mit-schmutzschutz-513408`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Rucksack mit 20-35 L Kapazität (`rucksack-mit-20-35-l-kapazitat-1ba34e`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Barstuhllampe mit Weinflaschenlicht – USB-Ladefunktion (`barstuhllampe-mit-weinflaschenlicht-usb-ladefu-998272`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- 3-D Lernpuzzle aus Holz für Zahlen, Buchstaben und Farben (`3-d-lernpuzzle-aus-holz-fur-zahlen-buchstaben-3fb1e7`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Mondlicht Lampe aus Kupferdraht (`mondlicht-lampe-aus-kupferdraht-593600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Sonnenuntergangs-Projektion Lampenlicht für Kinderzimmer (`sonnenuntergangs-projektion-lampenlicht-fur-ki-138752`): hat inzwischen mehrere Varianten
+- 3D-Rotierendes Nachtlicht in Herzform (`3d-rotierendes-nachtlicht-in-herzform-921472`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- EMS-RF-Gesichtspflegegerät (`ems-rf-gesichtspflegegerat-3060a7`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Geister-Silikon Nachttischlampe mit Touch-Bedienung (`geister-silikon-nachttischlampe-mit-touch-bedi-603800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- DIY-Resin-Nachtlicht mit Bluetooth-Lautsprecher (`diy-resin-nachtlicht-mit-bluetooth-lautspreche-978688`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Nachtlicht mit Lava-Lampe (`nachtlicht-mit-lava-lampe-178688`): CJ-Antwort ungültig (code 1602002: Product has been removed from shelves, pid:14684402976241786)
+- Tierische 3D-Lichtlampe – Nachtlicht mit farbigem Glas (`tierische-3d-lichtlampe-nachtlicht-mit-farbige-329216`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- LED Neonlicht mit Pilz-Muster (`led-neonlicht-mit-pilz-muster-609300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Magnetische Levitation Sternenhimmel-Lampe 14 cm (`magnetische-levitation-sternenhimmel-lampe-14-635100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Titanium-Kochgeschirr-Set für Outdoor (`titanium-kochgeschirr-set-fur-outdoor-601900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Retro Nachtlicht mit Kerzenlicht-Design (`retro-nachtlicht-mit-kerzenlicht-design-603600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Auto Luftpumpe mit Notstarter 100W (`auto-luftpumpe-mit-notstarter-100w-606100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Leichtes Imitations-Leinen-Bambusgewebe 75 g/m² (`leichtes-imitations-leinen-bambusgewebe-75-g-m-628300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Heizhandschuhe für Outdoor und Radfahren (`heizhandschuhe-fur-outdoor-und-radfahren-618800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Unisex Fitnessschuhe Atmungsaktiv Rutschfest (`unisex-fitnessschuhe-atmungsaktiv-rutschfest-950848`): KI-Übersetzung fehlt/abgelehnt: ['Candy Yellow', 'Candy Pink', 'Sapphire Blue', 'Lake Blue'] | ['35to36', '37to38', '39to40', '41to42']
+- Stoppuhr mit grossem Display und Zyklus-Timer (`stoppuhr-mit-grossem-display-und-zyklus-timer-639700`): Produkt trägt schon eine echte Option: ['Farbe']
+- Musikalische Taschenuhr – individuell (`musikalische-taschenuhr-individuell-609100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kashmirähnlicher Karomuster-Schal (`kashmirahnlicher-karomuster-schal-619500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Neon Wandleuchte «Moon cloud» (`neon-wandleuchte-moon-cloud-605600`): KI-Übersetzung fehlt/abgelehnt: ['Moon Cloud 43.5X30cm', 'Mountain 43X20cm', 'CELTICS 30X30CM', 'Gear 34X28cm'] | ['5v Dimmable', '5V USB']
+- Keramik-Essteller im nordischen Stil (`keramik-essteller-im-nordischen-stil-612800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Schal aus Wolle (`schal-aus-wolle-633300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Winterthermal-Schal mit langen Pompons (`winterthermal-schal-mit-langen-pompons-622700`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Leichter Schal aus Kaschmirimitat (`leichter-schal-aus-kaschmirimitat-616200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Chiffon-Schal mit Strasssteinen und Perlen (`chiffon-schal-mit-strasssteinen-und-perlen-610300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Aufladbare Tischlampe im Band-Design, 3-Farb-Touch (`aufladbare-tischlampe-im-band-design-3-farb-to-626200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Buchstaben-Armband aus Kupfer (`buchstaben-armband-aus-kupfer-638600`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Herren-Armband aus Edelstahl und Leder (`herren-armband-aus-edelstahl-und-leder-639900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- 3D-Drucker-Motherboard SKR V1.4 (`3d-drucker-motherboard-skr-v1-4-d72290`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Atmungsaktiver Vierjahres-Sitzkissen aus Nappa-Leder (`atmungsaktiver-vierjahres-sitzkissen-aus-nappa-618300`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Sitzlücken-Organizer (`sitzlucken-organizer-9e8e33`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- USB-C-Hub mit HDMI, VGA, Ethernet und Kartenleser (`usb-c-hub-mit-hdmi-vga-ethernet-und-kartenlese-d8ea0f`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Weihnachts-Solar-Lampe für den Garten (`weihnachts-solar-lampe-fur-den-garten-612100`): KI-Übersetzung fehlt/abgelehnt: ['Christmas Red Boots', 'Christmas Gold Shoes', 'Christmas Love', 'Pine Needle Christmas Tree']
+- Diamant-Band für Apple Watch – Edelstahl (`diamant-band-fur-apple-watch-edelstahl-495040`): KI-Übersetzung fehlt/abgelehnt: ['Black', 'Gold', 'Rose Gold', 'Silver'] | ['Strap only', 'Strap and case']
+- Edelstahl-Uhrarmband mit Drachendesign (`edelstahl-uhrarmband-mit-drachendesign-408576`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Wandlampe im Schlauch-Stil mit minimalistischem LED-Spot (`hose-style-wandlampe-mit-minimalistischem-led-636200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Milan Magnetisches Armband aus Edelstahl (`milan-magnetisches-armbandband-aus-edelstahl-653504`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Smartwatch-Armband aus Harz (`smartwatch-armband-aus-harz-006016`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Silikon-Uhrarmband 41-45 mm – Schwarz, Weiss, Blau, Rot, Gelb, Grün (`silicone-uhrarmband-41-45-mm-schwarz-weiss-bla-835136`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Tragbarer Heimkino-Projektor (`tragbarer-heimkino-projektor-631000`): KI-Übersetzung fehlt/abgelehnt: ['B21 Android', 'B21 Same Screen']
+- Einfarbiger Schal aus Baumwoll-Modal-Mischung (`einfarbiger-schal-aus-baumwoll-modal-mischung-615500`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Kopfbedeckung aus Mercerisiertem Baumwollgarn (`kopfbedeckung-aus-mercerisiertem-baumwollgarn-611800`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Sonnenschutz-Schal für Frauen (`sonnenschutz-schal-fur-frauen-626200`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Tischdecke mit Quasten (`tischdecke-mit-quasten-638900`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Fussmatte aus Kieselgur, rutschfest (`fussmatte-aus-kieselgur-rutschfest-639100`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Oxford-Polyester Rucksack Outdoor Camping (`oxford-polyester-rucksack-outdoor-camping-334720`): Lesefehler: Zweitprüfer nicht erreichbar: heute aussetzen — Gemini ausgeschlossen (Prüfer ist Gemini) · Kimi-Guthaben USD 8.00 am Bo
+- Aluminiumlegierung Klapplichthalter für Fahrrad (`aluminiumlegierung-klapplichthalter-fur-fahrra-609800`): KI-Übersetzung fehlt/abgelehnt: ['013 Original Bracket', '013 Original Bracket Taillight', '013 Original Brompton Bracket', '013 Set']
