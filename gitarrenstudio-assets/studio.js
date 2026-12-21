@@ -874,15 +874,17 @@
   // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
   const url=new URL(location.href),lupe=url.searchParams.get('lupe');
   const live=url.searchParams.get('live')==='1';
-  if(live||(lupe&&/^[KTgNSXEAD0-6]$/.test(lupe))){
+  const ganzerBeat=url.searchParams.get('lehrer')==='beat'&&l.slug==='drumming';
+  if(ganzerBeat||live||(lupe&&/^[KTgNSXEAD0-6]$/.test(lupe))){
     window.addEventListener('load',()=>{
       if(action||document.querySelector('dialog[open]'))return;
       // Öffnet nur den Lehrer. Das Mikrofon bleibt bis zum Antippen aus.
+      if(ganzerBeat){drill.beat();return}
       if(live){if(!l.solo)$('liveClass').click();return}
       const i=pattern.indexOf(lupe);
       if(i>=0&&cells[i]&&!$('magnify').disabled)detail(i,cells[i],false,true);
     },{once:true});
-    if(live)url.searchParams.delete('live');else url.searchParams.delete('lupe');
+    if(ganzerBeat)url.searchParams.delete('lehrer');else if(live)url.searchParams.delete('live');else url.searchParams.delete('lupe');
     history.replaceState(history.state,'',url);
   }
 })();

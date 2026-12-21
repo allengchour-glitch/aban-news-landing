@@ -83,6 +83,90 @@ window.Handbild=(()=>{
     }
     return items;
   }
+  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  const fenster=(t,a,b,r)=>ease((t-a)/r)*ease((b-t)/r);
+  // Impulse der mitgelieferten deutschen Aufnahmen in Sekunden.
+  // Die Kontakte verwenden die gleichen Gelenkbahnen wie das Vorspiel.
+  const beispiele={
+    213:[[4.42,'K']],215:[[3.05,'K']],216:[[8.38,'N']],217:[[7.03,'N']],
+    219:[[3.30,'K'],[3.54,'K'],[3.82,'K'],[4.05,'N']]
+  };
+  function vortrag(id,dauer){
+    const clip=window.Unterricht?.clip(id);
+    const zeit=Number.isFinite(dauer)?dauer:(clip?.lip?.length||0)*.75/200;
+    const schlaege=clip&&window.Reisestimme?.[id]?.lip===clip.lip&&beispiele[id];
+    // Die Betonung der Aufnahme gibt die Kopfgesten vor. Nur deutliche,
+    // voneinander getrennte Silben bekommen einen eigenen Akzent.
+    const akzente=[];
+    if(clip?.lip&&window.Lehrerlippen){
+      let vorher=0,wert=0;
+      for(let i=1;i/20<Math.min(zeit,120);i++){
+        const x=Lehrerlippen.pose(clip.lip,i/20,id).accent||0;
+        const t=(i-1)/20;
+        if(wert>.24&&wert>=vorher&&wert>x&&t>.25&&t<zeit-.28){
+          const alt=akzente[akzente.length-1];
+          if(!alt||t-alt.t>1.14)akzente.push({t,wert});
+          else if(wert>alt.wert+.14)Object.assign(alt,{t,wert});
+        }
+        vorher=wert;wert=x;
+      }
+    }
+    return {zeit,akzente,beispiel:schlaege?schlaege.map(([t,c])=>({t,c})):null};
+  }
+  function erklaeren(s,t){
+    const {id,zeit,akzente,beispiel}=s;
+    let nick=0,lift=0;
+    for(const a of akzente){
+      const x=t-a.t;
+      if(Math.abs(x)>.65)continue;
+      const b=a.wert*Math.exp(-((x+.15)**2)/.039);
+      lift+=b;nick+=a.wert*Math.exp(-((x-.10)**2)/.032)-.59*b;
+    }
+    const mitte=akzente.find(a=>a.t>.84&&a.t<zeit-.78)?.t??Math.min(1.2,zeit*.45);
+    const invite=[160,161,194,195,202].includes(id)||id>=9000;
+    const k=detail?.symbol||({145:'K',147:'N',108:'T',88:'g',138:'X'})[id]||current.replaceAll('.','')[0];
+    const ziel=beispiel?.[0].c||k;
+    const direct=/^[KTgNSXEAD]$/.test(ziel)?ziel:null;
+    const fret=!!SAITE[ziel]||chord(ziel);
+    let focus=0,offer=0,curl=0,weight=0,wide=0;
+    if(beispiel){
+      const an=beispiel[0].t,aus=beispiel[beispiel.length-1].t;
+      focus=fenster(t,an-.88,aus+.67,.40);
+      wide=fenster(t,Math.max(.1,an-1.85),zeit+.24,.86);
+      if(id===219){
+        // Nach «Schau» die Vorbereitung der Snare einmal langsam zeigen.
+        weight=fenster(t,5.80,8.68,.72);
+        focus+=fenster(t,5.42,8.35,.54);
+      }else{
+        weight=fenster(t,.25,an-.32,.46);
+        focus+=.72*fenster(t,.1,an-.32,.48);
+        wide=Math.max(wide,fenster(t,0,an,.68));
+      }
+    }else if(zeit>1.2){
+      const zeigen=direct&&!invite&&!fret;
+      const laenge=Math.min(zeit-.15,mitte+1.24);
+      if(zeigen||fret){
+        weight=zeigen?fenster(t,mitte-.46,laenge,.48):0;
+        focus=fenster(t,mitte-.65,laenge-.10,.32);
+      }else{
+        const hand=x=>fenster(x,mitte-.54,laenge,.56);
+        offer=hand(t);curl=hand(t)-hand(t-.09);
+      }
+      wide=fenster(t,Math.max(0,mitte-1.08),Math.min(zeit+.35,laenge+.64),.66);
+    }
+    return {nick,lift,offer,curl,weight,direct:id===219?'N':direct,focus:Math.min(1,focus),fret,wide};
+  }
+  // Im Stand und nach einer Ansage federt das Handgelenk aus. Die
+  // Animation wechselt nur zwischen Posen, nie zwischen einzelnen Noten.
+  let ausgang=null;
+  function uebergang(modus,zeit,vorlauf){
+    if(!ausgang||ausgang.modus!==modus){
+      const alt=ausgang;
+      ausgang={modus,zeit,from:alt?.angles,griff:alt?.links};
+    }
+    const dauer=modus===line?Math.min(.30,Math.max(0,vorlauf+zeit-ausgang.zeit)):.31;
+    return {from:ausgang.from,blend:dauer>0?ease((zeit-ausgang.zeit)/dauer):1};
+  }
   function paint(){
     halt();
     if(view==='bild'||!scene)return;
@@ -95,10 +179,9 @@ window.Handbild=(()=>{
     // Beim ersten Durchgang gibt es noch keinen Schlag aus der letzten Runde.
     const items=p.loop&&elapsed<p.period?p.first:p.items;
     let hit=locate(t,items);
-    if(!detail){
-      if(hit.until<.008&&hit.after)hit=locate(t+hit.until+.0000001,items);
-      if(hit.since<.009)hit.since=0;
-    }
+    // Nur Rundungsfehler an der Taktgrenze ausgleichen. Ein Vorziehen
+    // um ein halbes Bild würde den Finger kurz vor dem Ton versetzen.
+    if(!detail&&hit.after&&hit.until<1e-7)hit=locate(t+hit.until+1e-8,items);
     try{
       // Auch beim Einzählen dem tatsächlich gespielten Ausschnitt folgen.
       let voice=speech?.id, stamp=elapsed;
@@ -115,7 +198,23 @@ window.Handbild=(()=>{
       // Einzelne leise Taps beginnen direkt über dem Schlagbrett.
       // Dieselben Gelenkbahnen bis zum Originalkontakt mit verkürztem Ausholen.
       const einzeln=detail&&!talking&&/^[TgN]$/.test(detail.symbol);
-      const tapLoop=!detail&&!talking&&/^[TgN.]+$/.test(current);
+      const tapLoop=!detail&&!speech&&/^[TgN.]+$/.test(current);
+      const lehrer=view==='lehrer'||(detail&&speech);
+      const ruhend=lehrer&&!line&&!speech&&!detail;
+      const anweisung=speech&&!reduce.matches?erklaeren(speech,elapsed):null;
+      const zeigen=anweisung&&speech.beispiel?locate(elapsed,speech.beispiel):null;
+      if(speech?.markieren&&speech.beispiel){
+        const nr=zeigen&&zeigen.since<.38?speech.beispiel.length-1-
+          speech.beispiel.filter(s=>s.t>elapsed).length:-1;
+        if(nr!==speech.aktiv){
+          speech.aktiv=nr;
+          speech.markieren(nr,zeigen?.before);
+        }
+      }
+      const bewegung=idleTime();
+      const folge=(lehrer||speech)&&(!detail||speech)&&!reduce.matches;
+      if(!folge)ausgang=null;
+      const coach=folge?Object.assign(uebergang(line||speech||still,bewegung,-elapsed),anweisung):null;
       const armweg=(zeit,k)=>{
         if(!einzeln&&!tapLoop)return zeit;
         const max=k==='g'?.030:k==='T'?.031:.039;
@@ -127,12 +226,17 @@ window.Handbild=(()=>{
       const paar=tapLoop&&hit.before&&hit.after?
         {von:hit.before,zu:hit.after,u:hit.since/(hit.since+hit.until)}:einzeln&&detail.folge;
       const bogen=paar&&paar.von==='g'&&paar.zu==='g'?.057:.112;
-      const right=talking&&!count?Rechts.pose(null,null,10,10,1):
-        paar?.von?Rechts.pose(paar.von,paar.zu,bogen*paar.u,bogen*(1-paar.u),1):
-        Rechts.pose(hit.before,hit.after,armweg(hit.since,hit.before),armweg(hit.until,hit.after),tapLoop?1:p.speed);
+      const right=zeigen?Rechts.pose(zeigen.before,zeigen.after,zeigen.since,zeigen.until,1,coach):
+        speech||ruhend?Rechts.pose(null,null,10,10,1,coach):
+        paar?.von?Rechts.pose(paar.von,paar.zu,bogen*paar.u,bogen*(1-paar.u),1,coach):
+        Rechts.pose(hit.before,hit.after,armweg(hit.since,hit.before),armweg(hit.until,hit.after),tapLoop?1:p.speed,coach);
+      const griff=hit.mix<.5?hit.from:hit.to;
+      const umgreifen=coach?.blend<1&&ausgang.griff&&ausgang.griff!==griff;
       const left=detail&&hit.to!=='R'?
         Links.pose(soloRest(detail.symbol),hit.to,Math.max(0,Math.min(1,1+t/.33))):
+        umgreifen?Links.pose(ausgang.griff,griff,coach.blend):
         Links.pose(hit.from,hit.to,hit.mix,einzeln&&!detail.folge?(-t-.17)/.23:0);
+      if(coach){ausgang.angles=coach.angles;ausgang.links=umgreifen&&coach.blend<.5?ausgang.griff:griff}
       const custom=talking&&window.Unterricht?.clip(voice);
       const curves=voice>=141?window.Drumminglippen:voice>=133?window.Snaplippen:voice>=81?window.Perclippen:window.Lippen;
       const face=custom ? Lehrerlippen.pose(custom.lip,stamp,voice) : talking&&curves ? curves.pose(voice,stamp) : {jaw:0,wide:0,round:0,closed:0};
@@ -159,7 +263,12 @@ window.Handbild=(()=>{
       const listen=!!line&&cycleTime>=line.listenAt;
       const listenDelay=!line?Infinity:!listen?line.listenAt-cycleTime:
         line.listenAt>0&&elapsed-cycleTime+line.cycle<line.duration?line.cycle-cycleTime:Infinity;
-      const motionTime=detail&&!speech?time:idleTime();
+      const motionTime=detail&&!speech?time:bewegung;
+      const target=detail?.symbol||(hit.until<.26?hit.after:hit.before)||hit.after;
+      const griffblick=solo||chord(target);
+      // Der Blick geht schon vor dem nächsten Griffwechsel zum Bund.
+      const ziel=anweisung?(anweisung.fret?1:-1):griffblick?1:-1;
+      const vormachen=zeigen?.before&&zeigen.since<.17;
       const u=(motionTime-reactionAt)/.56;
       let reaction=0;
       if(listen&&!reduce.matches&&u>=0&&u<1){
@@ -172,7 +281,9 @@ window.Handbild=(()=>{
         motionTime,listen,listenDelay,countIn:count,untilStart,reaction,speed:p.speed,tapLoop,
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
-        playing:!!line,detail:speech?null:detail,impact:line&&!talking&&!reduce.matches?hit.before:null,since:hit.since});
+        ziel,anweisung,playing:!!line,detail:speech?null:detail,
+        impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
+        since:vormachen?zeigen.since:hit.since});
     }catch(e){disable();return}
     if((line||speech)&&!Sound.paused())raf=requestAnimationFrame(paint);
     else if(!detail&&!reduce.matches&&sichtbar&&document.visibilityState==='visible'&&!Sound.paused())
@@ -198,8 +309,8 @@ window.Handbild=(()=>{
     if(view==='bild'&&!forced&&window.Nah)show('lehrer');
     else paint();
   }
-  function speak(id,start){
-    line=null;speech={id,start};
+  function speak(id,start,dauer,markieren){
+    line=null;speech={id,start,markieren,aktiv:-1,...vortrag(id,dauer)};
     paint();
   }
   function stop(holdFrame=false){
@@ -227,7 +338,7 @@ window.Handbild=(()=>{
     detail=null;
     show(forced?'bild':prior);
   }
-  function closeView(){speech=line=null;forced=manual=false;show('bild')}
+  function closeView(){ausgang=speech=line=null;forced=manual=false;show('bild')}
   perspective.onclick=()=>show(view==='bild'?'lehrer':'bild',true);
   for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>show(b.dataset.cam,true);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();disable()});

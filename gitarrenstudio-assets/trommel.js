@@ -153,8 +153,16 @@ window.Trommel=(()=>{
     }
     function say(id,clip,after){
       Handbild.prepare(true,false,false,true);
-      Sound.voice(clip,()=>{if(id===token)after()},(v,t)=>{
-        if(id===token)Handbild.speak(v,t);
+      // Die vier Felder folgen beim Vorsprechen dem sichtbaren Handkontakt.
+      const markiere=(nr,klang)=>{
+        if(id!==token||phase!=='intro')return;
+        const aktiv=nr<0?-1:clip===219?nr:klang==='N'?3:0;
+        cells.forEach((feld,i)=>feld.classList.toggle('active',i===aktiv));
+      };
+      Sound.voice(clip,()=>{
+        if(id===token){markiere(-1);after()}
+      },(v,t,dauer)=>{
+        if(id===token)Handbild.speak(v,t,dauer,markiere);
       }).catch(()=>fail(id));
     }
     function hintFor(n){
@@ -233,6 +241,7 @@ window.Trommel=(()=>{
             turn.textContent=index===5?'Spiel mit Daniel':'Daniel spielt vor';
             hits.textContent=bar+1===bars?'Im nächsten Takt bist du dran.':'Achte auf die Schlaghand.';
           }else{
+            if(bar===bars)Handbild.prepare(true);
             turn.textContent='Jetzt du · '+(bar-bars+1)+' / 2';
             if(bar===bars&&!attempt.length)hits.textContent='Spiel auf der Gitarre oder tippe im Takt.';
           }
@@ -346,7 +355,13 @@ window.Trommel=(()=>{
       else return false;
       return true;
     }
-    return {cancel,change,command,guided};
+    // Der Direktlink zeigt die Übung stumm. Erst Start übernimmt die Wahl.
+    function beat(){
+      if(!guided()||phase)return;
+      index=3;paint();
+      document.querySelector('.stage').scrollIntoView({block:'start',behavior:'instant'});
+    }
+    return {cancel,change,command,guided,beat};
   }
   return {init,assess};
 })();

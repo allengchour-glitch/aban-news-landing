@@ -104,7 +104,7 @@ window.Livelehrer=(()=>{
       function play(){
         if(id!==serial)return;
         preview=null;
-        Handbild.stop();
+        Handbild.stop(true);
         Sound.start({pattern:part+'.'.repeat(part.length),bpm,steps,rounds,metronome:enabled(),countIn:!!window.Stundenstimme,
           onReady:clock=>{
             if(id!==serial)return;

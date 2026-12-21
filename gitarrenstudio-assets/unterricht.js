@@ -281,8 +281,8 @@ window.Unterricht=(()=>{
       }).catch(error);
     }
     Handbild.prepare(true,false,false,true);
-    Sound.voice(row.clip,showBeat,(voice,start)=>{
-      if(valid()){Handbild.speak(voice,start);captions(voice,start,valid)}
+    Sound.voice(row.clip,showBeat,(voice,start,dauer)=>{
+      if(valid()){Handbild.speak(voice,start,dauer);captions(voice,start,valid)}
     }).catch(error);
   }
   function start(options){
