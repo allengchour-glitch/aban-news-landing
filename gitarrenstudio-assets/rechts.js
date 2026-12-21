@@ -132,7 +132,18 @@ function arc(name,t,linked=false){
   while(t>keys[k][0])k++;
   const [a,x,v]=keys[k-1],[b,y,w]=keys[k],h=b-a,u=(t-a)/h,r=1-u;
   const f=u*u*(3-2*u),l=u*r*r*h,m=-u*u*r*h;
-  return x.map((e,i)=>e+(y[i]-e)*f+l*v[i]+m*w[i]);
+  const q=x.map((e,i)=>e+(y[i]-e)*f+l*v[i]+m*w[i]);
+  if(linked){
+    // Bei wiederholten Schlägen aus dem Handgelenk federn, ohne jedes
+    // Mal weit vom Korpus abzuheben. Die Anschlagpose bleibt erhalten.
+    const k=name[0],z=k==='K'?.27:k==='S'?.25:k==='T'?.23:k==='N'?.15:0;
+    if(z){
+      const start=keys[0][1],u=Math.min(1,t/.045),d=z*u*u*(3-2*u);
+      q[2]+=(start[2]-q[2])*d;
+      if(k==='K')q[3]+=(start[3]-q[3])*d;
+    }
+  }
+  return q;
 }
 function mix(a,b,u){return a.map((v,i)=>v+(b[i]-v)*u);}
 function kind(symbol){
@@ -145,7 +156,14 @@ function glide(a,b,u,prev,next,gap){
   // Kleine Ausweichbewegung des Handgelenks in der Mitte des Wegs.
   const small=prev==='g'||next==='g'||prev==='p'||prev==='h';
   const height=small?.12:.38;
-  q[2]+=16*u*u*(1-u)*(1-u)*height*Math.min(1,gap/.32);
+  const bogen=16*u*u*(1-u)*(1-u)*Math.min(1,gap/.32);
+  q[2]+=bogen*height;
+  // Bei einem Wechsel führt der Unterarm das Handgelenk in einem
+  // kleinen Bogen. Hin- und Rückweg verlaufen auf verschiedenen Seiten.
+  if(prev!==next&&prev!=='X'&&next!=='X'&&!small&&next!=='h'&&next!=='p'){
+    q[0]-=.14*bogen*(b[1]-a[1]);
+    q[1]+=.14*bogen*(b[0]-a[0]);
+  }
   return q;
 }
 function angles(before,after,since,until,speed){
@@ -187,6 +205,42 @@ function angles(before,after,since,until,speed){
   const s=(gap-.18)/.14;
   return mix(kurz,q,s*s*(3-2*s));
 }
+// Finger geben unter dem eigenen Gewicht etwas nach. Die Gelenke
+// rollen zeitversetzt ein und öffnen vor dem nächsten Schlag wieder.
+function nachlauf(q,prev,next,t,rest,speed){
+  if(!prev&&!next)return q;
+  const s=Math.max(0,t)*speed,r=Math.max(0,rest)*speed;
+  const weich=x=>x*x*(3-2*x);
+  const ruhe=x=>1-weich(Math.min(1,Math.max(0,(x-.14)/.27)));
+  const f=prev&&next&&s+r>0?weich(s/(s+r)):0;
+  const von=!prev?0:next?1-f:ruhe(s);
+  const zu=!next?0:prev?f:ruhe(r);
+  const passiv=k=>k==='K'||k==='S'||k==='A'||k==='B';
+  const lose=(passiv(prev)?von:0)+(passiv(next)?zu:0);
+  const locker=(prev!=='X'?von:0)+(next!=='X'?zu:0);
+  const out=q.slice();
+  out[21]-=2.5*lose;
+  const impuls=x=>x*x*Math.exp(2-2*x);
+  const frei=weich(Math.min(1,s/.035))*weich(Math.min(1,r/.05));
+  const schlag=passiv(prev)?.64:prev==='g'?.18:prev==='T'||prev==='N'?.39:0;
+  const vor=passiv(next)?.27:next==='T'||next==='N'?.14:0;
+  const zupfer=prev==='p'?1:prev==='h'?0:-1;
+  const anteile=[.82,1,.93,.72];
+  for(let i=0;i<4;i++){
+    const j=6+3*i;
+    const haltung=i<2?lose*(.67+i*.17):locker*(.95+(i-2)*.19);
+    const zupf=zupfer<0?0:i===zupfer?.23:i<2?.03:i===2?.11:.07;
+    const kraft=haltung-vor*frei*impuls(r/(.075+.006*i));
+    const folge=(schlag*anteile[i]+zupf)*frei;
+    const phase=.046+.009*i;
+    // Am Grundgelenk leicht öffnen. Mittel- und Endgelenk geben
+    // nacheinander nach, ohne die Position der Anschläge zu versetzen.
+    out[j]-=6*(kraft+folge*impuls(s/(phase-.007)));
+    out[j+1]+=19*(kraft+folge*impuls(s/phase));
+    out[j+2]+=8*(kraft+folge*impuls(s/(phase+.012)));
+  }
+  return out;
+}
 function snapPhase(before,after,since,until,speed){
   const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
   const sweep=before==='A'?.060:kind(before)==='B'?.045:0;
@@ -218,20 +272,25 @@ function snap(before,after,since,until,speed=1){
 function pluck(before,after,since,until,speed,coach){
   const {pre,post,arrive,leave,blend,amount,tempo,u,v}=snapPhase(before,after,since,until,speed);
   if((before==='A'&&since<.060)||(kind(before)==='B'&&since<.045)){
-    return render(angles(before,after,since,until,speed),false,coach);
+    return render(nachlauf(angles(before,after,since,until,speed),kind(before),'X',0,until,tempo),false,coach);
   }
   const prev=kind(before),next=kind(after),linked=!!(before&&after);
   const a=arc(prev+'+',post?leave:u*tempo,linked);
   const b=amount?mix(data.clips['X-'][0][1],data.clips['X+'][0][1],amount):
         arc(next+'-',pre?arrive:v*tempo,linked);
   const q=!before?b:!after?a:glide(a,b,blend,prev,next,u+v-pre-post);
-  return render(q,(pre&&arrive<=.143)||(post&&leave<=.052),coach);
+  const frei=nachlauf(q,prev,next,u-post,v-pre,tempo);
+  return render(frei,(pre&&arrive<=.143)||(post&&leave<=.052),coach);
 }
 // before / after sind Anschläge oder null. since und until in Sekunden,
 // speed = BPM / 60. MP3-Saitenabstand ist tempo-unabhängig exakt 15 ms.
 function pose(before,after,since,until,speed=1,coach){
   if(before==='X'||after==='X')return pluck(before,after,since,until,speed,coach);
-  return render(angles(before,after,since,until,speed),false,coach);
+  const prev=kind(before),next=kind(after);
+  const sweep=prev==='A'?.060:prev==='B'?.045:0;
+  const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
+  const q=angles(before,after,since,until,speed);
+  return render(nachlauf(q,prev,next,since-sweep,until,tempo),false,coach);
 }
 // Die Unterrichtsgesten werden vor der Hautberechnung aus Gelenkwinkeln
 // aufgebaut. So behalten die Finger auch im Übergang ihre Länge.

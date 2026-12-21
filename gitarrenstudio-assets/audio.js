@@ -23,7 +23,14 @@
   const offen=[0,64,59,55,50,45,40];
   const farben=new Map();
   let ctx, bus, transport, generation = 0, lastDamp = 0, serial = 0;
-  let hold = null;
+  let hold = null, pausendauer = 0;
+  // Auch Atmung, Blick und Gesten beim Fortsetzen am selben Bild halten.
+  const bewegungszeit = () => ((hold?.seit ?? performance.now()) - pausendauer) / 1000;
+  function pauseBeenden() {
+    if (!hold) return;
+    pausendauer += performance.now() - hold.seit;
+    hold = null;
+  }
 
   function now() { return ctx ? ctx.currentTime : 0; }
 
@@ -213,7 +220,7 @@
       if (hold) node.level.disconnect();
       release(node, at, 0.014);
     }
-    hold = null;
+    pauseBeenden();
   }
 
   // Nur im geführten Unterricht. Die Audiouhr und damit alle bereits
@@ -221,14 +228,14 @@
   async function setPaused(pause) {
     if (pause) {
       if (hold || !ctx) return;
-      hold = {at:audible()};
+      hold = {at:audible(), seit:performance.now()};
       if (transport) clearTimeout(transport.timer);
       await ctx.suspend();
     } else if (hold) {
       const saved = hold;
       await ctx.resume();
       if (hold !== saved) return; // Inzwischen beendet oder Teil gewechselt.
-      hold = null;
+      pauseBeenden();
       if (saved.next) saved.next();
       else if (transport?.start != null) pump(transport);
     }
@@ -389,7 +396,7 @@
   }
 
   async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false, pulse = 'all',
-                        practice = false, backing = false, bandPattern = null, onStep, onDone, onReady}) {
+                        practice = false, backing = false, bandPattern = null, ansetzen = false, onStep, onDone, onReady}) {
     if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
         ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
         !(rounds === Infinity || (Number.isSafeInteger(rounds) && rounds > 0))) {
@@ -415,8 +422,11 @@
       // Vor dem ersten Snap muss die Kuppe an die Saite, bevor sie zieht.
       // Einzählen und Auftaktpausen liefern schon Vorlauf auf derselben Uhr.
       const erster = pattern.search(/[^.]/);
-      const vorlauf = !practice && !countIn && pattern[erster] === 'X'
-        ? Math.max(.045, .36 - erster * t.interval) : .045;
+      // Die sichtbare Hand braucht aus der Ruhepose Zeit zum Ansetzen.
+      // Pads und Mitspieltests behalten ihre direkte Reaktion.
+      const anlauf = pattern[erster] === 'X' ? .36 : ansetzen ? .215 : 0;
+      const vorlauf = !practice && !countIn && erster >= 0
+        ? Math.max(.045, anlauf - erster * t.interval) : .045;
       t.start = now() + vorlauf + (practice||countIn ? 4 * t.beat : 0);
       if(song&&rounds===Infinity&&!practice)loopSong(song,t.start,t.interval*pattern.length);
       pump(t);
@@ -446,5 +456,5 @@
   }
 
   window.Sound = Object.freeze({tab, unlock, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
-    paused:()=>hold!==null, clearVoices:()=>voices.clear()});
+    bewegungszeit, paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();
