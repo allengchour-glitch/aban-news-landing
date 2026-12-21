@@ -42,3 +42,4 @@ Google-Daten-Runde: dropship/google_daten_runde_prompt.txt lesen und vollständi
 - Weihnachts-Teppich 613600: Titel/Text passen nicht zum Bild.
 - Betreiber: Trichterpixel 403079559 trennen (Doppelzählung), Merchant-Fehlurteile zur Überprüfung anfordern.
 - Suchtexte: Welle 1 fertig 21.12. 23:34 UTC (2980 geschrieben, Rücklesen gleich). Rest mit demselben Befehl am 22.12.; Wache meldet 2 NEU kaputte Beschreibungen (B-clip) aus frischen Importen → Quelle im Importer suchen und beheben; Merchant nach App-Sync nachmessen.
+- 22.12. 00:05 UTC: LX1062 bei CJ nachgefragt (Zoho 1797897377034001200, Ersatz-Uhr zugeteilt? Versanddatum?). Antwort lesen; kein Ersatz an Lager → Dispute/Erstattung CJ, dann #1062 dem Betreiber zur Kundenerstattung vorlegen.
