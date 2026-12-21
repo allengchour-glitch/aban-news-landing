@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 510,
-  "updatedAt": "2026-12-21T15:08:21Z",
+  "revision": 511,
+  "updatedAt": "2026-12-21T15:37:34Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -96809,5 +96809,103 @@
       "sha256": "2e2462025103be1f8c96cc726e2143767fd20ab330ab511c278afe2521035460"
     },
     "next": "Vor Weiterarbeit zu Trail Diff und Bestätigung abgleichen. YouTube 472956047 je Provider erneut lesen, TikTok vor 20.05 Uhr prüfen. Bestehenden Rhythmus erhalten."
+  },
+  "addendum511": {
+    "run": "R511",
+    "at": "2026-12-21T15:37:34Z",
+    "manual": true,
+    "shopId": "94368563585",
+    "brandId": 6227837,
+    "sixChannels": true,
+    "scope": "Inhaberantwort auf die Sammelfrage zu den fünf R510-Texten. Genau diese fünf Inhalte geändert. Keine erneuten Tagesberichte.",
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-21T15:33:12Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Shopify eng ab gesetztem Start bis inkl. Ende. CREATED_AT aufsteigend, nodes leer und hasNextPage=false. Keine Attribution."
+    },
+    "claude": {
+      "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/220a87f95a6fb48bc260f915b48943b3aa713c79/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md",
+      "sha": "84329e4ce618a263b23a205dfeace7839ad78f1f",
+      "acknowledgement": "unbekannt"
+    },
+    "SEO-KAUFWEG": {
+      "targetsBeforeAfter": [
+        2,
+        2
+      ],
+      "trail": {
+        "id": "15430462669185",
+        "variants": [
+          "55802471154049",
+          "55802471186817",
+          "55802471219585",
+          "55802471252353",
+          "55802471285121"
+        ],
+        "price": "44.90 CHF",
+        "fields": [
+          "de.descriptionHtml",
+          "fr.body_html",
+          "de.seo.description",
+          "fr.meta_description"
+        ],
+        "change": "Vor dem Detailblock 15 Masse, Grössenhinweis und Hinweis nur Schwarz. Beide Suchtexte vollständig. Trennzeichen in FR für JSON-LD nachgezogen, HTML-Zellen und Screenshot identisch. 12 mobile Zustände und FR XL/S/XL bestätigt. Oliv bleibt erstes Galeriebild."
+      },
+      "activeBand": {
+        "id": "15443496927617",
+        "variants": [
+          "56052115964289",
+          "56052115997057",
+          "56052116029825",
+          "56052116062593",
+          "56052116095361",
+          "56052116128129"
+        ],
+        "price": "35.90 CHF",
+        "fields": [
+          "de.seo.description"
+        ],
+        "change": "Deutschen aktiven Suchtext ersetzt. FR meta_description nach Sichtprüfung wortgleich an neue Quelle gebunden. 14 mobile Zustände bestanden. Gewicht und Bandbezeichnungen unverändert."
+      },
+      "titles": "productUpdate mit seo.description allein leerte beide DE-SEO-Titel. Um 15:29:51Z gemeinsam mit der neuen Beschreibung auf die beiden frischen Originaltitel zurückgesetzt. In Admin und öffentlich wie vorher. Bei künftigen Änderungen beide SEO-Felder zusammen übergeben.",
+      "tested": "4 kanonische Seiten und 4 Variantenlinks nachgelesen. Preis, Foto, Auswahl, aktive Kaufknöpfe, Formular-IDs, Metatexte und strukturierte Angebote für fünf und sechs Varianten je Sprache bestätigt. Keine Warenkorbeingabe. Vorbestehende veraltete FR-Markierungen für meta_title beider Produkte und body_html von ActiveBand unverändert.",
+      "indexNow": {
+        "at": "2026-12-21T16:33:43+01:00",
+        "previous": "2026-10-03",
+        "http": 200,
+        "urls": [
+          "https://luxestyle.ch/products/herren-cargo-hose-trail-multi-pocket-outdoor",
+          "https://luxestyle.ch/products/fitness-tracker-activeband-herzfrequenz-schrit-635800"
+        ],
+        "scope": "Beide DE kanonisch, eine gemeinsame Meldung angenommen. FR weiterhin noindex, follow und nicht gemeldet. Keine Wiederholung für diese Änderungen. Aufnahme unbekannt."
+      },
+      "next": "Erst ab 29.12. je URL und Sprache im Tagesabruf 14.–20.12. gegen 22.–28.12. CH vergleichen. Siehe R510."
+    },
+    "MERCHANT-CH": {
+      "id": "5797470070",
+      "matches": 3,
+      "versions": [
+        "Trail XL DE",
+        "Trail XL FR",
+        "ActiveBand Roségold DE"
+      ],
+      "result": "Drei Suchbeschreibungen nachgelesen. FR spätestens um 16.36 Uhr ebenfalls aktuell. CH Free Listings bei allen drei zugelassen. CH Shopping Ads DE zugelassen, FR Trail item_limit_reached_ads_css. Keine Ads- oder Feedänderung."
+    },
+    "VORLAUF": {
+      "id": 472956047,
+      "uuid": "5957188465721688385",
+      "provider": {
+        "network": "youtube",
+        "id": "uLhWLgbZVCI",
+        "status": "PUBLISHED",
+        "publicUrl": "https://www.youtube.com/shorts/uLhWLgbZVCI",
+        "detailedStatus": "Published"
+      },
+      "source": "Aus der bestehenden Planung, kein eigener Versand. TikTok-Konflikt R510 nicht umgestellt."
+    },
+    "local": "/workspace/luxestyle-review/r511"
   }
 }
