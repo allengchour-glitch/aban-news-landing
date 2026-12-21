@@ -543,14 +543,15 @@
       const offsets=[...r.vorlauf.values()];
       const mean=offsets.reduce((a,b)=>a+b,0)/Math.max(1,offsets.length);
       const echo=offsets.length>=3&&Math.max(...offsets)-Math.min(...offsets)<.025&&
-        r.hits.filter(t=>Math.abs(t-Math.round(t/beat)*beat-mean)<.025).length>=Math.max(2,r.hits.length*.6);
-      if(teacher&&(echo||matched<Math.min(result.length,Math.max(2,Math.ceil(result.length*.4)))||
+        r.hits.filter(t=>r.klicks.some(k=>Math.abs(t-k-mean)<.025)).length>=Math.max(2,r.hits.length*.6);
+      if(echo||teacher&&(matched<Math.min(result.length,Math.max(2,Math.ceil(result.length*.4)))||
           extra.length>Math.max(1,matched*.5))){
         feedback.replaceChildren();
         for(const {mark} of cells)mark.hidden=true;
         state.textContent=r.hits.length?'Signal unklar':'Kein Anschlag erkannt';
         if(griff){griff.dataset.wert='';griff.textContent='Keine sichere Klangmessung.'}
-        teacher.feedback({reliable:false,echo,hits:r.hits.length,extra:extra.length,matched,result,stats});
+        if(teacher)teacher.feedback({reliable:false,echo,hits:r.hits.length,extra:extra.length,matched,result,stats});
+        else feedback.textContent='Ohne Wertung · Das Mikrofon hört vermutlich den Klick mit. Nutze Kopfhörer und spiele erst nach der Vier.';
         feedback.scrollIntoView({block:'nearest',behavior:'instant'});
         return;
       }
@@ -707,10 +708,13 @@
       return 'Hier ist kein Live-Timingcheck möglich. Öffne das Studio in einer aktuellen Version von Chrome, Safari oder Firefox.';
     }
     function metronome(r) {
+      r.klicks=[];
       if(!enabled)return;
       const ctx=r.ctx;
       for(let i=-4;i<4*bars;i++) {
         if(i>=0&&(puls==='back'&&i%2===0||puls==='gap'&&i>=4))continue;
+        // In den Klickpausen kann ein eigener Treffer kein Echo sein.
+        if(i>=0)r.klicks.push(i*beat);
         const at=r.start+i*beat, osc=ctx.createOscillator(), gain=ctx.createGain();
         osc.frequency.value=i%4===0?1320:880;
         gain.gain.setValueAtTime(0,at);
@@ -808,7 +812,7 @@
             r.bis=data.bis;
           }else{
             const t=data.at-r.start-r.output-r.capture;
-            if(teacher&&enabled&&t<-gate){
+            if(enabled&&t<-gate){
               const count=Math.round(t/beat);
               if(count>=-4&&count<=-1&&Math.abs(t-count*beat)<.09)r.vorlauf.set(count,t-count*beat);
             }
@@ -875,5 +879,5 @@
     action.onclick=()=>{if(run)cancel(run,'Der Durchlauf wurde gestoppt.');else start();};
   }
   function close(){if(active)active();}
-  window.Beatcheck=Object.freeze({open,close});
+  window.Beatcheck=Object.freeze({open,close,evaluate,input});
 })();

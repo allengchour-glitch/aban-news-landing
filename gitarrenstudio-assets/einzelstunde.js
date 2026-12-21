@@ -229,13 +229,19 @@ window.Einzelstunde=(()=>{
       const m=daten(s).messung;
       if(cmd==='live'){
         const pending=lauf,vorher=api.get().bpm;
-        if(!s.l.solo&&!s.pro)api.setTempo?.(tempo);
+        if(!s.l.solo)api.setTempo?.(tempo);
         $(s.l.solo?'soloLive':'liveClass').click();
         if($('pop').open)$('pop').addEventListener('close',()=>{
           if(lauf||stand().id!==s.id||$('pop').open||api.get().action)return;
-          // Ein Test der verlangsamten Stelle verschiebt das gewählte
-          // Zieltempo nicht. Die Profi-Tempoleiter verwaltet sich selbst.
-          if(!s.l.solo&&!s.pro&&api.get().bpm===tempo)api.setTempo?.(vorher);
+          // Bis zur nächsten Stufe der Tempoleiter gilt das Übetempo
+          // nur für die Korrektur. Eine neue Stufe auch beim Wiederholen halten.
+          const jetzt=api.get().bpm;
+          if(!s.l.solo&&jetzt===tempo)api.setTempo?.(vorher);
+          else if(s.pro&&jetzt!==tempo){
+            pending.tempo=jetzt;
+            pending.s={...s,bpm:jetzt};
+            sichern(s.id,{tempo:jetzt});
+          }
           lauf=pending;
           btn.setAttribute('aria-expanded','true');
           frage();
@@ -258,9 +264,9 @@ window.Einzelstunde=(()=>{
       }
       if(cmd==='weiter'){
         if(stelle)return unterrichten(s,takt,tempo,true);
-        sichern(s.id,{bestaetigt:true});
-        geschafft(s);
         if(takt===-1&&tempo>=s.bpm){
+          sichern(s.id,{bestaetigt:true});
+          geschafft(s);
           schliessen();$('nextLesson').click();
           return;
         }

@@ -111,6 +111,28 @@ window.Stuecke = (() => {
   let stueck = null, takte = [], teil = -1, nr = 1, bpm, modus = 'mit', einzeln = false, test = 2;
   let lauf = 0, spielt = false, fortschritt = {}, licht = null;
   let schlaege = '', bild = 0, band = null, weiterNr = null;
+  let phrasen, phrase = null, vorherigesTempo;
+  function bereich() {
+    return phrase.von === phrase.bis ? 'Takt '+phrase.von : 'Takte '+phrase.von+'–'+phrase.bis;
+  }
+  function freigeben() {
+    if (!phrase) return;
+    bpm = vorherigesTempo;
+    phrase = null;
+  }
+  // Die Startwerte bleiben pro Stück im Lernprofil. Eine Endlosschleife
+  // beginnt aber immer erst auf ausdrücklichen Wunsch.
+  function schleife(wahl) {
+    aendern(() => {
+      if (!phrase) vorherigesTempo = bpm;
+      phrase = fortschritt.phrase = wahl;
+      teil = -1; einzeln = false;
+      bpm = wahl.start; nr = wahl.von;
+    },true);
+    $('stueckPlay').focus({preventScroll:true});
+    $('stuecke').scrollTop = 0;
+    $('stueckStatus').scrollIntoView({block:'nearest'});
+  }
   const ruhig = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const technik = {
     K:'Der weiche Handballen setzt neben dem Steg auf und federt gleich zurück.',
@@ -131,7 +153,7 @@ window.Stuecke = (() => {
   }
   function merken() {
     if (!stueck) return;
-    fortschritt.bpm = bpm;
+    fortschritt.bpm = phrase ? vorherigesTempo : bpm;
     fortschritt.nr = nr;
     try { localStorage.setItem(speicher(stueck), JSON.stringify(fortschritt)); } catch (_) {}
   }
@@ -175,7 +197,8 @@ window.Stuecke = (() => {
   }
   const aktuell = () => takte[nr - 1];
   const abschnitt = () => stueck.teile[aktuell().teil];
-  const auswahl = () => teil < 0 ? takte : takte.filter(t => t.teil === teil);
+  const auswahl = () => phrase ? takte.slice(phrase.von-1,phrase.bis) :
+    teil < 0 ? takte : takte.filter(t => t.teil === teil);
   const testlaenge = () => Math.min(test, auswahl().at(-1).nr - nr + 1);
   function kopf(k, rechts) {
     const akkord = modus==='mit' && ($('stSpur').value==='duett' || ($('stSpur').value==='alles' && $('stueckBand').checked))
@@ -264,7 +287,7 @@ window.Stuecke = (() => {
     $('stLehrer').hidden = !teil.tipp;
     $('stTipp').hidden = !stueck.profi;
     if (folge === undefined) folge = modus === 'hoer' ? (testlaenge() > 1 && takte[nr])
-      : !einzeln && auswahl().find(t => t.nr === nr + 1);
+      : !einzeln && (auswahl().find(t => t.nr === nr + 1) || (phrase && takte[phrase.von-1]));
     licht = null;
     weiterNr = folge?.nr ?? (einzeln ? nr : null);
     if (schritt != null && plan && !ruhig?.matches) laufband(vorher,k,folge,schritt);
@@ -379,7 +402,10 @@ window.Stuecke = (() => {
     $('stueckModus').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.modus === modus));
     $('stueckSpielen').hidden = hoer;
     $('stueckHoeren').hidden = !hoer;
-    $('stueckTeile').value = teil;
+    phrasen?.zeigen(modus==='mit',phrase);
+    $('stueckTeile').querySelector('[value="-2"]')?.remove();
+    if(phrase) $('stueckTeile').append(new Option('↻ '+bereich(),-2));
+    $('stueckTeile').value = phrase ? -2 : teil;
     $('stueckTempo').textContent = bpm;
     $('stLangsam').setAttribute('aria-pressed', bpm === stueck.bpm / 2);
     $('stLoop').setAttribute('aria-pressed', einzeln);
@@ -390,6 +416,7 @@ window.Stuecke = (() => {
     $('stueckBand').parentElement.hidden = !stueck.begleitung || modus!=='mit' || $('stSpur').value!=='alles';
     $('stueckTipps').hidden = hoer || stueck.profi || !$('stueckTipps').querySelector('li');
     $('stueckStatus').textContent = modus === 'vor' ? 'Hör einen Takt, dann spiel ihn nach.' :
+      phrase ? bereich() + ' · Bereit bei ' + bpm + ' BPM' :
       einzeln ? 'Takt ' + nr + ' in Schleife' : teil >= 0 ? abschnitt().name + ' in Schleife' :
       nr > 1 ? 'Weiter ab Takt ' + nr + ' von ' + takte.length : 'Vier Schläge zum Einzählen · ' + takte.length + ' Takte';
     knopf();
@@ -417,6 +444,7 @@ window.Stuecke = (() => {
   function aendern(fn, weiter = spielt && !nachspiel?.aktiv()) {
     stopp();
     fn();
+    if (phrase) nr = phrase.von;
     merken();
     anzeigen();
     if (weiter && modus !== 'hoer') spielen();
@@ -424,6 +452,7 @@ window.Stuecke = (() => {
   function springen(ziel) {
     if (ziel < 1 || ziel > takte.length) return;
     aendern(() => {
+      freigeben();
       nr = ziel;
       if (teil !== aktuell().teil) teil = -1;
     });
@@ -432,7 +461,7 @@ window.Stuecke = (() => {
     if (spielt) return aendern(() => {},false);
     stopp();
     const token = lauf, vor = modus === 'vor', steps = schritte(stueck);
-    const loop = einzeln || teil >= 0;
+    const loop = !!phrase || einzeln || teil >= 0;
     const quelle = auswahl();
     const karte = einzeln ? [aktuell()] : quelle.filter(k => k.nr >= nr);
     if (loop && !einzeln) karte.push(...quelle.filter(k => k.nr < nr));
@@ -446,33 +475,50 @@ window.Stuecke = (() => {
       $('stueckStatus').textContent = 'Diese Spur hat hier Pause. Wähle „Alle Stimmen“.';
       return;
     }
+    const treppe = phrase && Phrasen.treppe(phrase,pattern.length,steps);
     spielt = true;
     knopf();
     const status = $('stueckStatus');
     status.textContent = 'Ton wird vorbereitet …';
-    let takt = -1;
+    let takt = -1, durchgang = -1, anfang;
     try {
-      await Sound.start({pattern, bpm, steps, rounds:loop ? Infinity : 1, countIn:true,
+      await Sound.start({pattern, bpm, steps, treppe, rounds:loop ? Infinity : 1, countIn:true,
         metronome:art === 'klick' || $('stueckKlick').checked,
         backing:mitBand && !arrangement, arrangement,
         onReady:uhr => {
           if (token !== lauf) return;
           // Beim reinen Klick bleibt die Vorlage sichtbar, in Antworttakten kein Anschlag.
+          anfang = uhr.start;
           plan = {muster:duett || art === 'klick' ? noten : pattern, uhr, runden:loop ? Infinity : 1};
           if (buehne) haltung();
         },
-        onStep:i => {
+        onStep:(i,runde) => {
           if (token !== lauf) return;
           if (i < 0) { status.textContent = 'Einzählen · ' + (i+5) + ' / 4'; return; }
           const pos = Math.floor(i / steps);
           const index = vor ? Math.floor(pos/2) : pos;
-          if (takt !== pos) {
+          if (takt !== pos || durchgang !== runde) {
             takt = pos;
+            durchgang = runde;
+            // Zum Wechsel die Uhr auf das neue Raster setzen. Die Zahl
+            // gespielter Takte und damit die Haltung am Übergang bleiben gleich.
+            if (treppe && plan) {
+              const s = treppe.stufe(runde*pattern.length);
+              if ((plan.tempo || bpm) !== s.bpm) {
+                plan.tempo = s.bpm;
+                $('stLangsam').setAttribute('aria-pressed', s.bpm===stueck.bpm/2);
+                plan.uhr = {start:anfang+s.zeit-s.beginn*s.interval,interval:s.interval,steps};
+                $('stueckTempo').textContent = s.bpm;
+                if (buehne) haltung();
+              }
+            }
             nr = karte[index].nr;
             const vorher = karte[index-1] || (loop ? karte.at(-1) : null);
             const danach = karte[index+1] || (loop ? karte[0] : null);
             blatt(vor && pos%2===0 ? karte[index] : danach, vor && pos%2 ? karte[index] : vorher, i%steps);
-            status.textContent = (vor ? (pos % 2 ? 'Jetzt du' : 'Hör zu') : abschnitt().name) +
+            status.textContent = phrase ? 'Runde '+(runde+1)+' · Takt '+nr+
+              (treppe ? (plan?.tempo===phrase.ziel ? ' · Zieltempo' : ' · Ziel '+phrase.ziel+' BPM') : '') :
+              (vor ? (pos % 2 ? 'Jetzt du' : 'Hör zu') : abschnitt().name) +
               ' · Takt ' + nr + ' / ' + takte.length + (loop ? ' · Schleife' : '');
           }
           lichtAn(i % steps);
@@ -556,7 +602,7 @@ window.Stuecke = (() => {
     });
   }
   function waehlen(id, ab) {
-    merken(); stopp(); ausblenden();
+    merken(); stopp(); ausblenden(); freigeben();
     const eigen = (id === 'eigen'||id === 'probe') && !!window.Musikraum;
     const raum = $('musikraum');
     if (!raum.hidden) Musikraum.verlassen();
@@ -594,6 +640,7 @@ window.Stuecke = (() => {
     const download = s.profi || s.konzert || s.id==='feuerfalter';
     $('stMaterial').hidden = !download;
     $('stProfiPdf').hidden = !s.profi;
+    $('stDuettPdf').hidden = !s.konzert && s.id!=='feuerfalter';
     if (download) $('stMp3').href = 'gitarrenstudio-assets/' + s.id + '.mp3';
     const link = $('stueckLink');
     link.hidden = !s.link;
@@ -611,6 +658,7 @@ window.Stuecke = (() => {
       const option = $('stSpur').options[i];
       option.hidden = option.disabled = !gemischt;
     }
+    phrasen?.laden(fortschritt.phrase,nr,takte.length,bpm,s.bpm);
     tippsZeigen(s); anzeigen();
   }
   function oeffnen(id, ab) {
@@ -636,6 +684,7 @@ window.Stuecke = (() => {
   }
   function init() {
     const dlg = $('stuecke'); if (!dlg) return;
+    phrasen = window.Phrasen?.einrichten(schleife,() => aendern(freigeben,false));
     nachspiel = window.Nachspielen?.erstellen(begleiten);
     const pads = document.createElement('div');
     pads.id = 'stPads';
@@ -665,6 +714,7 @@ window.Stuecke = (() => {
     };
     $('stueckZurueck').onclick = () => waehlen(null);
     $('stueckTeile').onchange = () => aendern(() => {
+      freigeben();
       teil = Number($('stueckTeile').value);
       einzeln = false;
       nr = auswahl()[0].nr;
@@ -672,14 +722,24 @@ window.Stuecke = (() => {
     $('stVor').onclick = () => springen(nr-1);
     $('stNach').onclick = () => springen(nr+1);
     $('stTakt').onchange = e => springen(Number(e.target.value));
-    $('stLangsam').onclick = () => aendern(() => { bpm = bpm === stueck.bpm/2 ? stueck.bpm : stueck.bpm/2; });
-    $('stLoop').onclick = () => aendern(() => { einzeln = !einzeln; });
+    function tempoAuf(neu) {
+      aendern(() => {
+        bpm = neu;
+        if (phrase) {
+          phrase.start = bpm;
+          phrase.ziel = Math.max(phrase.ziel,bpm);
+          phrasen.laden(phrase,nr,takte.length,bpm,stueck.bpm);
+        }
+      });
+    }
+    $('stLangsam').onclick = () => tempoAuf((phrase && plan?.tempo||bpm) === stueck.bpm/2 ? stueck.bpm : stueck.bpm/2);
+    $('stLoop').onclick = () => aendern(() => { freigeben(); einzeln = !einzeln; });
     $('stueckPlay').onclick = spielen;
     $('st3D').onclick = () => kamera(blick);
     for (const b of $('stWinkel').children) b.onclick = () => { blick=b.dataset.blick; kamera(blick); };
     $('stueckModus').onclick = e => {
       const b = e.target.closest('[data-modus]');
-      if (b && b.dataset.modus !== modus) aendern(() => { modus = b.dataset.modus; },false);
+      if (b && b.dataset.modus !== modus) aendern(() => { freigeben(); modus = b.dataset.modus; },false);
     };
     $('stueckFenster').onclick = e => {
       const b = e.target.closest('[data-takte]');
@@ -688,8 +748,8 @@ window.Stuecke = (() => {
     $('stueckMessung').addEventListener('click', e => {
       if (e.target.closest('.bc-action')) Sound.stop();
     },true);
-    $('stueckMinus').onclick = () => aendern(() => { bpm = Math.max(30,bpm-4); });
-    $('stueckPlus').onclick = () => aendern(() => { bpm = Math.min(160,bpm+4); });
+    $('stueckMinus').onclick = () => tempoAuf(Math.max(30,(phrase && plan?.tempo||bpm)-4));
+    $('stueckPlus').onclick = () => tempoAuf(Math.min(160,(phrase && plan?.tempo||bpm)+4));
     $('stueckKlick').onchange = e => { if (spielt) Sound.clicks(e.target.checked); };
     $('stueckBand').onchange = $('stSpur').onchange = () => aendern(() => {});
     $('stTab').onclick = e => {
@@ -722,7 +782,7 @@ window.Stuecke = (() => {
     dlg.addEventListener('close', () => {
       if (dlg.open) return;
       if (!$('musikraum').hidden) Musikraum.verlassen();
-      merken(); stopp(); ausblenden(); stueck = null;
+      merken(); stopp(); ausblenden(); freigeben(); stueck = null;
       const url = new URL(location.href);
       if (url.searchParams.has('stueck')) {
         url.searchParams.delete('stueck'); url.searchParams.delete('takt'); url.searchParams.delete('kamera');

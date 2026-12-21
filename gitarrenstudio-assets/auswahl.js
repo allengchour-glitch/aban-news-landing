@@ -2,7 +2,7 @@
    zur Stückauswahl. Die Reihenfolge der Unterrichtsdaten bleibt unverändert. */
 window.Auswahl = (() => {
   'use strict';
-  const empfehlung = ['blauestunde','salzluft','asphalt','rauch','feuerfalter','tintenblau',
+  const empfehlung = ['blauestunde','salzluft','asphalt','mondbucht','stromschnellen','rauch','feuerfalter','tintenblau',
     'holzsaiten','nachtfahrt','insel','segelflug','lichtermeer','pflaesterli','hinterhof','prisma',
     'kupferregen','garage','weidenweg','achtkanten','ufer','funkenflug','limone','bahnsteig'];
   function sortieren(stuecke) {
