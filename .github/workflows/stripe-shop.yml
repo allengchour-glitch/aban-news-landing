@@ -1,24 +1,59 @@
 name: Stripe-Shop (autonom)
 
-# Vollautonomer Shop: baut die Kits, legt sie geschützt ab (gehashter Name),
-# erstellt Stripe-Produkte + Bezahllinks per API und schreibt data/shop-products.json.
-# Danach ist shop.html live — ohne manuelles Hochladen. EINMALIGE Voraussetzung:
-# Secrets STRIPE_API_KEY + DOWNLOAD_SALT (GitHub), und im Cloudflare-Pages-Projekt
-# dieselben als Env (für functions/api/kit-download.js).
+# Der Einzelcheck liest nur den vorhandenen Workbook-Link auf main.
+# Nur der ausdrücklich gewählte Abgleich kann Angebote und Shopdateien ändern.
 
 on:
   workflow_dispatch:
+    inputs:
+      modus:
+        description: 'Workbook nur lesen oder den gesamten Shop schreibend abgleichen'
+        type: choice
+        required: true
+        default: workbook-pruefen
+        options:
+          - workbook-pruefen
+          - shop-abgleichen
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 concurrency:
-  group: stripe-shop
+  group: ${{ inputs.modus == 'shop-abgleichen' && 'stripe-shop' || 'stripe-shop-pruefen' }}
   cancel-in-progress: false
 
 jobs:
+  pruefen:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.modus == 'workbook-pruefen'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/shop_selfcheck.py
+            /automation/stripe_sync.py
+            /shop.html
+            /danke-kit.html
+            /functions/api/kit-download.js
+            /data/kit-catalog.json
+            /data/kit-catalog-en.json
+            /data/shop-products.json
+            /data/shop-products-en.json
+            /data/stripe-state.json
+            /data/stripe-state-en.json
+      - name: Kaufziel und Rückkehr des Workbooks bei Stripe prüfen
+        env:
+          STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+        run: python3 -I -B tools/shop_selfcheck.py --stripe-link ki-sichtbarkeit-audit
+
   shop:
+    if: github.event_name == 'workflow_dispatch' && inputs.modus == 'shop-abgleichen'
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

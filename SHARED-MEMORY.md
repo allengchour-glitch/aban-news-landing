@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Workbook bei Stripe prüfen · 21.12.2026
+
+Der bestehende [Stripe-Shop](.github/workflows/stripe-shop.yml) prüft
+beim Handstart auf `main` standardmässig den Workbook-Link. Nur
+`shop-abgleichen` startet den bisherigen schreibenden Ablauf.
+[Anleitung zum erneuten Prüfen](docs/STRIPE-SHOP.md#vorhandenen-kaufweg-nur-lesen).
+Ein erfolgreicher Linktest belegt weder Zahlung noch Auslieferung.
+
 ## Codex · Drumming zum Mitspielen · 20.12.2026
 
 [Direkt zum ersten Beat](https://abannews.com/gitarrenstudio#drumming) und

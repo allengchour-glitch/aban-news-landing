@@ -2,6 +2,17 @@
 
 ## Vorhandenen Kaufweg nur lesen
 
+Für das deutsche Audit-Workbook unter **Actions → Stripe-Shop (autonom) →
+Run workflow** den Branch `main` und die Vorgabe `workbook-pruefen` wählen.
+Der Job `pruefen` nutzt den vorhandenen Stripe-Zugang für den Einzelcheck.
+Er baut keine Pakete und startet kein Deployment. Nur wenn der Prüfschritt
+die Rückkehr bestätigt und `shop` übersprungen wurde, ist der Lesetest
+belegt. Ein übersprungener Prüfschritt zählt nicht.
+
+Bei einer Störung die Ursache klären und danach denselben Lesemodus
+erneut wählen. Für eine alte Ausführung vor Einführung der Moduswahl
+keinen Wiederholungslauf starten. Dieser würde den alten Abgleich ausführen.
+
 Im Projektordner prüft `python3 -B tools/shop_selfcheck.py` die lokalen
 Kataloge und die gespeicherten Zuordnungen ohne Netz. Für einen bestimmten
 Artikel lässt sich zusätzlich die aktuelle Stripe-Antwort prüfen.
@@ -27,8 +38,9 @@ Bei Drosselung stoppt der Abruf. Für die Prüfung keinen schreibenden
 Shop-Abgleich starten und keine Schlüssel in die Kommandozeile eintragen.
 
 ## Wie es funktioniert
-1. Der manuell gestartete Workflow `stripe-shop.yml` kann Produkte, Preise
-   und Links anlegen oder ersetzen. `automation/stripe_sync.py` prüft die
+1. Nur mit der ausdrücklichen Auswahl `shop-abgleichen` kann ein neuer
+   Handlauf von `stripe-shop.yml` Produkte, Preise und Links anlegen
+   oder ersetzen. `automation/stripe_sync.py` prüft die
    Stripe-Antwort vor der Übernahme eines neuen Links und vor dem Abschalten
    des bisherigen Links. Bei einer Abweichung bleibt der alte Status erhalten.
    Den schon angelegten Link vor einem erneuten schreibenden Lauf im Konto prüfen.
