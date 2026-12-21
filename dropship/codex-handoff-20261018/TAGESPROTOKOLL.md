@@ -5725,3 +5725,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Suno | Acht vorhandene Titel mit Suno abgeglichen. 19 Schnittfenster markiert und zwölf Musikbeschreibungen vorbereitet. | Keine neuen Credits. Keine Veröffentlichung. Cascade bleibt bei R498 ohne Stimme. Hörabnahme am Film offen. |
 
 [LUXESTYLE_R509_20261221_MUSIK]
+
+### 16.08 Uhr Zürich · R510 · Kaufweg mit Claude
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 · LX1059 | Shopify bis 15.42.50 Uhr sowie Gmail, Fortura und BFS geprüft. | Keine Bestellung ab Start im abgefragten Fenster. Wache offen. #1059 UNFULFILLED, Versand unbelegt. Kein neuer UID-Beleg. |
+| ADS-KAUFWEG | CH-Sitzungen vom 17. bis 20.12. mit Shopify-Filter human nach Kaufstufe geprüft. Google gezielt gegengeprüft. | 5’319 Sitzungen, 4 mit Warenkorbzugabe, 1 mit Checkout und 0 mit Abschluss. Bessere Produkte seit 17.12. bis Teilstand 21.12. CHF 22.46 bei 57 Klicks, 0 gemeldete Conversions. Keine Anzeigenänderung. |
+| SEO-KAUFWEG · MERCHANT-CH | [Trail FR](https://luxestyle.ch/fr/products/herren-cargo-hose-trail-multi-pocket-outdoor?variant=55802471252353) um Noir S bis Noir XXL ergänzt. Shopify und öffentlich DE/FR nachgelesen. | 5/5 Werte und 12/12 mobile Auswahlzustände bestätigt. CHF 44.90 und IDs gleich. Foto 1 Oliv. CH Gratis-Einträge XL DE/FR zugelassen, Shopping FR am CSS-Limit. |
+| Claude | [Prüfcode und Befunde](https://github.com/allengchour-glitch/aban-news-landing/blob/0e4e96a1ed745c51f3c75e801368139f49ff3207/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) mit SHA bestätigt. Verdeckte Masstabelle samt Hinweis separat für DE/FR vorbereitet. | Lokal 15 Masse je Sprache bei drei Breiten geprüft. 18 und 41 Tests bestanden. Zwei Texte und drei Suchbeschreibungen warten auf Zustimmung. ActiveBand 119/139 g offen. Vergleich ab 29.12. |
+| VORLAUF | 193 UUIDs über Planung und Verlauf verglichen. 21.–28.12. 6 PUBLISHED, 97 automatische Termine, YouTube 472956047 PUBLISHING. | Threads 21.–28. offen. TikTok 471855421 um 20.05 Uhr mit rueckhol, Zusatzmusik und Originalton 0. Termin geschützt. Kein eigener Versand. |
+
+[LUXESTYLE_R510_20261221_KAUFWEG]
