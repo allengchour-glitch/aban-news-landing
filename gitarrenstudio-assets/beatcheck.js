@@ -619,9 +619,12 @@
       const focus=teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,klang,pc,
         faster:nextBpm!==null,locations,extraTimes:extra,step,exact,ohne:r.ohne});
       if(teacher){
-        // Nur Zeitwerte der abgeschlossenen Übung, niemals Audiodaten.
+        // Nur abgeschlossene Messungen. Unsichere Akkorde, Rohpegel und
+        // Audiodaten gehören nicht in die persönliche Übungshistorie.
+        const griffe=Object.values(klang||{}).filter(x=>!x.kurz&&x.ist&&x.ist!=='?');
         document.dispatchEvent(new CustomEvent('atelier:treffer',{detail:{
           hits:stats.ok,total:result.length,extra:extra.length,matched,bpm,steps,pattern,
+          puls:muster(),ohne:!!r.ohne,klang:Object.fromEntries(griffe.map(({index,soll,ist})=>[index,{index,soll,ist}])),
           exactMs:Math.round(exact*1000),focusIndex:focus?.index??pc?.index??null,
           result:result.map(({index,kind,delta})=>({index,kind,delta}))
         }}));

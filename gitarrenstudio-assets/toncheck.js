@@ -44,8 +44,10 @@
     return codes.length?[title,codes.join(' '),groups]:null;
   }
   for(const solo of solos)exercises.push(melody(solo,exercises.length+' · '+solo.title));
+  const schluessel = key => w.Schueler?.key(key) || key;
+  const fortschritt = schluessel('aban.toncheck.v1');
   const done = new Set();
-  try {for(const i of JSON.parse(localStorage.getItem('aban.toncheck.v1')||'[]')) if(Number.isInteger(i)&&i>0&&i<exercises.length)done.add(i);} catch(_) {}
+  try {for(const i of JSON.parse(localStorage.getItem(fortschritt)||'[]')) if(Number.isInteger(i)&&i>0&&i<exercises.length)done.add(i);} catch(_) {}
   const note = m => names[m % 12] + (Math.floor(m / 12) - 1);
   const frequency = m => 440 * Math.pow(2, (m-69)/12);
   const hz = f => f.toFixed(1).replace('.', ',') + ' Hz';
@@ -74,7 +76,7 @@
           initial=options.push(entry)-1;
           // Die temporäre Auswahl hat bei jedem Öffnen dieselbe Nummer.
           // Der Haken gehört zur Melodie, nicht zu dieser Nummer.
-          soloKey='aban.toncheck.solo.v1.'+lesson.a+'-'+lesson.b;
+          soloKey=schluessel('aban.toncheck.solo.v1.'+lesson.a+'-'+lesson.b);
           try{soloDone=localStorage.getItem(soloKey)==='1'}catch(_){}
         }
       }
@@ -245,7 +247,7 @@
           try {localStorage.setItem(soloKey,'1')} catch(_) {}
         }else{
           done.add(exercise);
-          try {localStorage.setItem('aban.toncheck.v1', JSON.stringify([...done]));} catch(_) {}
+          try {localStorage.setItem(fortschritt, JSON.stringify([...done]));} catch(_) {}
         }
         select.options[exercise].textContent=label(exercise);
         showTarget(); meter.hidden=true;

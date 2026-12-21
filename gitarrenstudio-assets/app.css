@@ -7,15 +7,13 @@ body{background:radial-gradient(ellipse at 24% 0,#172821 0,transparent 46rem),va
 .mast .top #chords{display:inline-flex}
 .mast h1{border:0;padding:0;font-size:19px;letter-spacing:-.055em}
 .top nav{gap:5px}
-.top nav button,.studioNav a{border-radius:12px;font-size:13px;gap:7px;min-height:42px;padding:0 12px}
-.top nav button:not(.live),.studioNav a{color:#d1ddd5;background:transparent}
+.top nav button{border-radius:12px;font-size:13px;gap:7px;min-height:42px;padding:0 12px}
+.top nav button:not(.live){color:#d1ddd5;background:transparent}
 .top nav svg{width:19px;height:19px}
 .studioNav{margin:0;border-left:1px solid var(--line);padding-left:10px}
-.studioNav a{display:flex;align-items:center;font-weight:750}
 #pakete{position:relative}
 #pakete:is(.gespeichert,.laedt)::after{content:'';position:absolute;top:5px;right:3px;background:var(--green);border-radius:50%;width:7px;height:7px}
 #pakete.laedt::after{background:var(--gold)}
-#direktSuno svg{color:#f6b6d6}
 @media(hover:hover){
  .mast .top nav :is(button,a):hover,#downloads a:hover,.paths button:not([aria-pressed=true]):hover{background:#ffffff10;color:white}
 }
@@ -65,7 +63,7 @@ body{background:radial-gradient(ellipse at 24% 0,#172821 0,transparent 46rem),va
  :root{--dock:calc(62px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--dock) + 10px)}
  body{padding-bottom:var(--dock)}
  .mast .top{min-height:58px;gap:6px}
- .mast .studioNav{z-index:25;position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:0;border-top:1px solid #415047;background:#121d19f7;gap:1px;height:var(--dock);padding:3px max(6px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 3px) max(6px,env(safe-area-inset-right));backdrop-filter:blur(15px);box-shadow:0 -6px 22px #0003}
+ .mast .studioNav{z-index:25;position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;border-top:1px solid #415047;background:#121d19f7;gap:1px;height:var(--dock);padding:3px max(6px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 3px) max(6px,env(safe-area-inset-right));backdrop-filter:blur(15px);box-shadow:0 -6px 22px #0003}
  .mast .studioNav :is(button,a){flex-direction:column;justify-content:center;gap:4px;font-size:clamp(10px,2.8vw,13px);padding:0;min-height:54px}
  .mast .studioNav svg{display:block;width:21px;height:21px}
  .mast .studioNav :is(button,a):active{background:#25392c;color:var(--green)}

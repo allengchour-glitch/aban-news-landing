@@ -3,7 +3,7 @@
 window.Trommel=(()=>{
   'use strict';
   const $=id=>document.getElementById(id);
-  const key='aban.drumming.schritte.v1';
+  const key=window.Schueler?.key('aban.drumming.schritte.v1')||'aban.drumming.schritte.v1';
   const full='K.K.K.N.';
   const steps=[
     {title:'Kick auf eins',clip:213,pattern:'K.......',bpm:48,

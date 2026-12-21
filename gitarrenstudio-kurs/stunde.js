@@ -71,6 +71,7 @@ async function sounds(){
     const bank={141:DRUMMINGSTIMME[0],142:DRUMMINGSTIMME[1]};
     for(const k in Daniel)if(Daniel[k].audio)bank[k]=Daniel[k].audio;
     for(const k of ['K','N','click','accent','n6','n5','n4','n3','n2','n1'])bank[k]=KLANG[k];
+    for(const k of ['K','N']) window.KORPUS?.[k]?.forEach((ton,i)=>{bank[k+i]=ton});
     kit=Promise.all(Object.entries(bank).map(async ([id,data])=>[id,await c.decodeAudioData(raw(data))]))
       .then(Object.fromEntries).catch(e=>{kit=null;throw e});
   }
@@ -97,13 +98,16 @@ function countClip(input,beat){
   word.copyToChannel(pcm.subarray(first,end),0);
   return {word,offset:first/rate,rate:Math.max(1,word.duration/(beat*.96))};
 }
+function schlag(buf,key,i){
+  return buf[key+(i%4)] || buf[key];
+}
 function buildLoop(buf){
   const dur=length(),size=Math.round(dur*ctx.sampleRate),loop=ctx.createBuffer(2,size,ctx.sampleRate);
   const n=local()&&half?4:8;
   for(let ch=0;ch<2;ch++){
     const channel=loop.getChannelData(ch);
     for(let i=0;i<n;i++){
-      const sample=buf[pattern[i%4]],data=sample.getChannelData(Math.min(ch,sample.numberOfChannels-1));
+      const sample=schlag(buf,pattern[i%4],i+Math.floor(i/4)),data=sample.getChannelData(Math.min(ch,sample.numberOfChannels-1));
       const pos=Math.round(i*size/n);
       for(let j=0;j<data.length;j++)channel[(pos+j)%size]+=data[j];
     }
@@ -161,7 +165,7 @@ async function run(kind,idx){
     const bank=await sounds();if(id!==token)return;
     if(idx!=null){
       t.start=ctx.currentTime+.03;
-      play(bank[pattern[idx]],t.start,.62);
+      play(schlag(bank,pattern[idx],idx),t.start,.62);
     }else{
       t.song=!!(t.loop&&local());
       const loop=buildLoop(bank),music=t.song?songSlice():null;
@@ -1002,7 +1006,7 @@ function createCoach(mic){
       s.words=[];
       for(let i=0;i<4;i++){
         const demo=s.demoAt+i*beat,at=demo+4*beat;
-        if(s.pattern[i]!=='.')play(bank[s.pattern[i]],demo,.58);
+        if(s.pattern[i]!=='.')play(schlag(bank,s.pattern[i],i),demo,.58);
         play(bank[i?'click':'accent'],demo,.23);
         const {word,offset,rate}=countClip(bank[154+i],beat);
         s.words.push({at,offset,rate});play(word,at,.76,rate);play(bank[i?'click':'accent'],at,.25);

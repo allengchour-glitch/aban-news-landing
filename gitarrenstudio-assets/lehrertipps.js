@@ -88,7 +88,8 @@ window.TippsUI=(()=>{
 })();
 /* Schalter «Fortgeschritten»: blendet die Einstiegs-Stufe und Grundlagen-Tipps aus (gespeichert). */
 (()=>{
-  const K='aban.fortgeschritten.v1',b=document.getElementById('fortgeschritten');
+  const K=window.Schueler?.key('aban.fortgeschritten.v1')||'aban.fortgeschritten.v1';
+  const b=document.getElementById('fortgeschritten');
   let an=false;try{an=localStorage.getItem(K)==='1'}catch(_){}
   const setzen=v=>{an=v;document.body.classList.toggle('fortgeschritten',v);if(b){b.setAttribute('aria-pressed',String(v));b.textContent=v?'Fortgeschritten: Grundlagen einblenden':'Fortgeschritten: Grundlagen ausblenden'}
     try{localStorage.setItem(K,v?'1':'0')}catch(_){}window.TippsUI?.neu()};

@@ -6,7 +6,7 @@ window.GriffTrainer=(()=>{
   const box=$('griffStudio'),ziel=$('griffZiel'),ist=$('griffIst'),rat=$('griffRat'),befund=$('griffBefund');
   const akkorde=Object.keys(ohr.griffe),namen=['E','A','D','G','H','e'];
   const finger={Em:'023000',Am:'x02310',D:'xx0132',E:'023100',A:'x01230',C:'x32010',G:'210003'};
-  const speicher='aban.griffe.v1';
+  const speicher=window.Schueler?.key('aban.griffe.v1')||'aban.griffe.v1';
   let kurs='',ziele=[],position=0,studio,version=0,folge=0,fehler=0,stimme='',laut=null,warte=0,rufen;
   let dauer=false,profil={},letzter='',letzteZeit=0,aktiv=false;
   try{

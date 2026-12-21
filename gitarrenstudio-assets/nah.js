@@ -16,7 +16,9 @@ uniform float width,aspect,shadowScale;
 uniform int mode,part;
 uniform vec4 snap;
 uniform mat4 pose;
-uniform vec4 saiten[6]; // Länge, Grundschwingung, Bewegungsbreite, Licht
+uniform vec4 saiten[6]; // Länge, Grundschwingung, Tiefenschwingung, Licht
+uniform vec4 belichtung[6]; // Halbe Schwingungsbreite je Mode
+uniform bool bewegungsspur;
 uniform vec4 obersaite[6]; // Schwingungen 2 bis 4, Neigung der Schwingungsebene
 uniform vec4 anschlag[6]; // Kontaktpunkt, Reflex, Daumendruck, Breite
 uniform vec4 lernspur[6]; // Kraft, Bundposition, Abstützpunkt, Drahtbreite
@@ -41,7 +43,7 @@ void main() {
       float spiel=1.-smoothstep(2.,8.,abs(x-13.5));
       float hub=ton.x*(ton.w+.055*spiel+.09*stark);
       world.yz+=normal.yz*hub;
-      markierung=ton.xyz;
+      if(!bewegungsspur)markierung=ton.xyz;
     }
     // Gezogene Basssaite mit festem Steg, Kontaktpunkt und Sattel.
     if(index==5){
@@ -59,13 +61,20 @@ void main() {
       float weg=dot(amp,b);
       float steigung=dot(amp*k,cos(k*phase))*3.14159265/s.x;
       float kontakt=min(x/a.x,(s.x-x)/(s.x-a.x));
-      float breite=s.z*b.x;
+      // Die Saite selbst bleibt scharf. Ihre Bewegungsbreite entsteht
+      // aus den mittleren Quadraten der vier stehenden Teilwellen.
+      float breite=0.;
+      if(bewegungsspur){
+        vec4 w=belichtung[index]*b;
+        breite=length(w);
+        markierung=vec3(breite,normal.y,normal.z);
+      }
       world.y+=weg+breite*normal.y;
-      world.z+=weg*h.w+a.z*kontakt+breite*.36*normal.z;
-      localNormal.x-=steigung*(normal.y+h.w*normal.z);
+      world.z+=weg*h.w+s.z*b.x+a.z*kontakt+breite*.39*normal.z;
+      localNormal.x-=steigung*(normal.y+h.w*normal.z)+normal.z*s.z*cos(phase)*3.14159265/s.x;
       localNormal.x-=normal.z*a.z*(x<a.x?1./a.x:-1./(s.x-a.x));
       float fokus=1.-smoothstep(.4,a.w,abs(x-a.x));
-      glanz=s.w*min(1.,.55+.45*b.x+a.y*fokus);
+      glanz=s.w*min(1.,.24+.48*b.x+.51*a.y*fokus);
     }
   }
   vec3 p=(pose*vec4(world,1.)).xyz-centre;
@@ -97,6 +106,7 @@ uniform vec4 snap;
 uniform vec4 pulse;
 uniform vec3 hue;
 uniform vec2 blick;
+uniform bool bewegungsspur;
 out vec4 frag;
 float lightAt(vec3 p,float facing) {
   if(quality>=3)return .94;
@@ -147,6 +157,7 @@ vec3 haut(vec3 color,float facing,float visibility){
   return color*(vec3(1.)+vec3(.065,-.022,-.027)*streuung);
 }
 // Matte Wolle und Leder, weiches Hautlicht und zwei seitliche Streiflichter.
+float poren(vec2 q,float pixel);
 vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
   vec3 c=attr.rgb;
   int mat=int(attr.w+.5);
@@ -173,7 +184,7 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       // An den Lidern und den Bartwurzeln den Lichtübergang zum
       // Gesicht abrunden. Der lokale Bezug folgt der Drehung des Kopfs.
       float innen=vorne*exp(-.203*q.x*q.x-.31*q.y*q.y);
-      float sockel=bart?.72:min(1.,2.23 * innen);
+      float sockel=bart?.54:min(1.,1.91*innen);
       if(sockel>.005){
         vec3 flaeche=mat3(pose)*normalize(vec3(p.x*.093,p.y*.045,p.z*.123));
         N=normalize(mix(N,flaeche,sockel));
@@ -190,32 +201,55 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       float tear=q.y+1.15-.21*q.x*q.x;
       float rim=exp(-.66*q.x*q.x-10.*tear*tear);
       if(bart)c=vec3(.859,.573,.416);
-      c=mix(c,vec3(.859,.573,.416),.72*min(1.,innen));
+      c=mix(c,vec3(.859,.573,.416),.85*min(1.,innen));
       c*=vec3(.966,1.03,1.098);
       c*=1.-vorne*(.154*socket+.22*under+.18*lid+.27*crease+.055*rim);
       c+=vec3(.029,-.026,-.013)*vorne*cheek;
       c*=1.-.17*smoothstep(4.7,7.4,p.y)-.078*smoothstep(5.6,9.8,ax);
       float nase=exp(-1.9*p.x*p.x-.34*(p.y+2.5)*(p.y+2.5))*vorne;
-      c+=vec3(.042,.026,.018)*nase;
+      // Umgebungslicht erreicht die Augenhöhlen und den Ansatz der
+      // Nasenflügel nur indirekt. Alles sitzt im Bezugsraum des Kopfs.
+      vec2 bruecke=vec2(ax-1.24,p.y+1.74);
+      float flanke=exp(-dot(bruecke*bruecke,vec2(3.54,.21)));
+      float bogen=exp(-.31*(ax-3.83)*(ax-3.83)-1.54*(p.y-1.77)*(p.y-1.77));
+      float mulde=exp(-.27*(ax-5.01)*(ax-5.01)-.65*pow(abs(p.y+5.35-.44*(ax-5.)),2.));
+      float fluegel=exp(-6.2*(ax-1.58)*(ax-1.58)-1.33*pow(abs(p.y+3.71),2.));
+      float rille=exp(-6.8*(ax-1.76+.52*(p.y+4.13))*(ax-1.76+.52*(p.y+4.13))
+        -.57*(p.y+5.)*(p.y+5.));
+      float augenrand=exp(-.45*q.x*q.x-14.*pow(abs(q.y+.65-.21*q.x*q.x),2.));
+      float unterlid=exp(-.63*q.x*q.x-6.*pow(abs(q.y+.84-.21*q.x*q.x),2.));
+      c*=1.-vorne*(.126*flanke+.13*fluegel+.128*rille+.124*mulde+.14*augenrand
+             +.116*socket+.076*lid+.073*under);
+      c+=vec3(.049,.04,.033)*(nase+vorne*(.80*bogen+.67*unterlid+.45*cheek));
+      float schlaefe=smoothstep(4.77,7.96,ax)*exp(-.18*(p.y-2.85)*(p.y-2.85));
+      c*=1.-.105*schlaefe;
       float px=max(fwidth(p.x),fwidth(p.y));
       float fein=1.-smoothstep(.06,.28,px);
       vec2 uv=vec2(p.x+.27*p.y-.41*sign(p.x)*min(p.z-8.,0.),p.y-.16*p.x);
       float korn=(quality<2&&fein>.001)?fleck(uv*vec2(12.,11.))-.5:0.;
-      c*=1.+.045*fein*korn;
+      c*=1.+.059*fein*korn;
+      if(quality<2&&fein>.01){
+        float pore=poren(uv*8.7,px*8.7);
+        c*=1.-.104*fein*pore;
+        float weich=fleck(uv*vec2(2.21,2.08))-.5;
+        c+=vec3(.017,.009,.004)*weich*fein;
+      }
       if(p.y<.85&&(bart||ax<8.25)){
         float seite=max(ax-5.,0.);
-        float kante=-6.14+.41*(ax-2.85)+.29*seite*seite;
-        float bewegung=.18*noise1(3.4*ax)+.12*fein*korn;
+        float kante=-6.10+.49*(ax-2.85)+.27*seite*seite;
+        float bewegung=.21*noise1(3.4*ax)+.61*fein*korn;
         float wange=smoothstep(1.92,3.42,ax)*smoothstep(-1.54,1.68,kante-p.y+bewegung);
         float kinn=smoothstep(7.58,9.64,-p.y+bewegung+.70*exp(-2.21*p.x*p.x));
         float lippe=exp(-1.95*pow(abs(p.y+5.71+.094*ax),2.))*(1.-smoothstep(2.52,3.63,ax));
         float dichte=max(kinn,max(wange,.97*lippe*vorne))*smoothstep(-.6,2.,p.z);
-        if(bart)dichte=max(dichte,.12+.72*smoothstep(5.32,10.,-p.y));
+        if(bart)dichte=max(dichte,.04+.70*smoothstep(5.32,10.,-p.y));
         float stoppel=0.;
         if(quality<2&&fein>.001)stoppel=fleck(vec2(13.46*uv.x-.36*p.x*p.y,5.7*p.y+.83*p.x))-.5;
         vec3 wurzel=mix(vec3(.286,.196,.155),vec3(.213,.142,.117),smoothstep(6.,11.,-p.y));
         wurzel*=1.+fein*(.53*stoppel+.47*korn);
-        c=mix(c,wurzel,min(.956,dichte+.24*fein*korn*dichte));
+        float lichtung=exp(-.22*p.x*p.x-.34*(p.y+9.41)*(p.y+9.41));
+        wurzel*=.9+.28*lichtung+.11*(1.-smoothstep(5.61,8.72,-p.y));
+        c=mix(c,wurzel,min(.95,dichte+.24*fein*korn*dichte));
         if(bart){
           diffuse=max(0.,(dot(N,L)+.33)/1.33);
           gloss=.014;saum=.56;shade=.63+.37*visibility;
@@ -250,8 +284,8 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
     }
     if(mat==4){
       float rand=smoothstep(1.45,2.91,abs(p.x));
-      c*=vec3(1.025,1.14,1.17)*(1.-.26*rand);
-      c*=1.-.16*smoothstep(-7.,-6.27,p.y);
+      c*=vec3(.983,1.11,1.16)*(1.-.26*rand);
+      c*=1.-.19*smoothstep(-7.,-6.27,p.y);
       gloss=.071*(1.-rand);
       rough=33.;shade=.36+.64*visibility;
       schimmer=vec3(1.,.75,.74);
@@ -283,7 +317,10 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
       float reflex=1.-smoothstep(.056,.165+aa*.57,length(iris-vec2(-.305,.29)));
       float himmel=1.-smoothstep(.02,.13+aa*.41,length(iris-vec2(.395,.17)));
       float glas=exp(-10.*(iris.x*iris.x+(iris.y-.44)*(iris.y-.44)));
-      result*=.83+.11*visibility+.06*diffuse;
+      // Lidschatten und Reflex folgen der Augenkugel im Kopf.
+      float hautrand=smoothstep(.34,.95,abs(ort.x)*.42+abs(ort.y)*.52);
+      result*=.79+.134*visibility+.12*diffuse;
+      result*=1.-.15*hautrand-.20*smoothstep(.12,.52,ort.y);
       result*=.99+.21*min(0.,blick.y);
       return result+vec3(.98,.962,.89)*reflex+vec3(.55,.77,.96)*(.52*himmel+.13*glas);
     }
@@ -341,8 +378,15 @@ vec3 person(vec3 N,vec3 V,vec3 L,float visibility) {
   vec3 fill=vec3(.339,.365,.426)+.115*max(0.,dot(N,V));
   float spot=gloss*pow(max(0.,dot(N,normalize(L+V))),rough);
   if(part==3){
-    key*=vec3(.88,.914,.96);
-    fill+=vec3(.023,.018,.017);
+    // Weiches Seitenlicht von links und kühles Fensterlicht im Schatten.
+    vec3 quelle=normalize(vec3(-.79,.69,.86));
+    float form=clamp((dot(N,quelle)+.19)/1.19,0.,1.);
+    float randlicht=max(0.,dot(N,normalize(vec3(.99,.24,-.09))));
+    key=mix(key,vec3(.859,.774,.68)*form*shade,.79);
+    fill=vec3(.273,.298,.351)+.091*max(0.,dot(N,V))
+       +vec3(.098,.127,.162)*randlicht*randlicht;
+    if(mat==1)spot=.051*pow(max(0.,dot(N,normalize(quelle+V))),28.);
+    if(mat==2)fill*=.93;
   }
   vec3 color=c*(key+fill)+schimmer*spot*shade;
   vec3 edge=vec3(.50,.847,.951)*pow(max(0.,dot(N,normalize(vec3(.94,.38,-.39)))),2.2);
@@ -376,6 +420,16 @@ float poren(vec2 q,float pixel){
   return (d-.66*e)*(.56+.44*zufall.z)*(1.-smoothstep(.19,.55,pixel));
 }
 void main(){
+  if(bewegungsspur){
+    // An den beiden Umkehrpunkten hält sich der Draht länger auf.
+    // Die Spur sitzt im gleichen Tiefenraum wie die Finger und der Steg.
+    float rand=abs(markierung.y);
+    float licht=smoothstep(.36,.96,rand);
+    float deckung=smoothstep(.001,.064,markierung.x)*(.16+.43*licht);
+    vec3 metall=mix(vec3(.69,.81,.91),vec3(1.,.72,.43),step(3.5,attr.w));
+    frag=vec4(mix(metall,vec3(.29,.98,.93),.69*glanz),deckung);
+    return;
+  }
   vec3 N=normalize(nrm);
   vec3 V=normalize(cross(axisX,axisY)),L=normalize(vec3(-.53,.66,1.));
   vec3 H=normalize(V+L);
@@ -560,7 +614,7 @@ void main(){
   if(part==0 && glanz>0.){
     // Saitenreflex bleibt unter der Fingerkuppe und folgt der Note.
     vec3 licht=vec3(.20,1.,.89)*(.72+.28*lit);
-    result=mix(result,licht+.16*result,glanz*.82);
+    result=mix(result,licht+.18*result,glanz*.71);
   }
   if(part==0 && attr.w>5.5 && snap.w>0.){
     // Kurzer türkisfarbener Lichtreflex direkt auf der gezogenen Saite.
@@ -1084,14 +1138,20 @@ function performer(model,hands){
        const jaw=ease((-y-3.36)/5.95);
        const hollow=pulse(y+5.16,2.28)*pulse(a-6.36,2.35);
        const chin=pulse(y+10.22,1.84)*pulse(a,2.73);
-       xyz[j]=x*(.956-.075*jaw-.019*temple-.044*hollow+.022*cheek)
+       xyz[j]=x*(.952-.060*jaw-.029*temple-.055*hollow+.030*cheek)
          -.245*(x-side*3.54)*w+.054*front*pulse(y+3.88,2.1);
        xyz[j+1]=y*(1-.338*w)+.013*(a-3.54)*w+.031*side*w
          +.33*jaw*ease(a/6.3)+.059*x*pulse(y+6.5,1.4)*front*.33;
        const brow=pulse(y-1.88,1.4)*pulse(a-3.6,2.18);
        const nose=pulse(y+3.73,1.47);
-       xyz[j+2]=z+front*(.29*cheek-.44*hollow+.24*chin+.164*brow-.28*w+
-         nose*(.26*pulse(a-1.17,.59)-.16*pulse(a,.68))+.16*pulse(x,.82)*pulse(y+1.3,1.93));
+       // Gemeinsame Tiefenkontur für Wange, Schläfe und Augenhöhle.
+       // Nasensteg, Flügel, Kinn und Kiefer bleiben Teil derselben Mimik.
+       const bruecke=pulse(x,.95)*pulse(y+1.33,2.69);
+       const gaube=pulse(a-1.49,.67)*pulse(y+1.74,1.76);
+       const kante=pulse(a-5.08,2.27)*pulse(y+7.96,1.55);
+       xyz[j+2]=z+front*(.52*cheek-.61*hollow+.49*chin+.33*brow-.39*w
+         +.23*kante+.39*bruecke-.13*gaube+.11*pulse(x,.85)*nose
+         +nose*(.31*pulse(a-1.17,.60)-.13*pulse(a,.68)));
        if(m===2&&y>1.65&&y<3.67&&z>5.7){
          // Etwas flachere, nach aussen schmaler auslaufende Brauen.
          xyz[j+1]=1.88+.77*(y-2.52)-.155*side+.31*pulse(a-4.2,1.74)-.059*(a-3.6);
@@ -1483,8 +1543,12 @@ const strikes={
 // und an den benutzten Bundstäbchen, damit beide Enden fest bleiben.
 function besaiten(p,n,f,c){
   const bund=k=>cfg.span*2**(-k/12);
-  const xs=[0,6,10,12,13.5,cfg.snapX,17,20,24,28,32,36,40,44,47,bund(5),52,
-    bund(3),bund(2),bund(1),cfg.span];
+  // Ein Ring genau auf jedem Bund verhindert bewegliche Endpunkte auch
+  // bei einem anderen Fingersatz. Weitere Ringe glätten die kurzen Moden.
+  const xs=[0,cfg.span,cfg.snapX,kontaktX(1,true),kontaktX(2,true),...daumen.slice(1)];
+  for(let k=1;k<=20;k++)xs.push(bund(k));
+  for(let x=1.5;x<cfg.span;x+=1.5)if(xs.every(a=>Math.abs(a-x)>.18))xs.push(x);
+  xs.sort((a,b)=>a-b);
   const count=cfg.bassStart+6*xs.length*8;
   const pts=new Float32Array(count*3),nn=new Float32Array(count*3);
   const attr=new Float32Array(count*4);
@@ -1503,6 +1567,7 @@ function besaiten(p,n,f,c){
       index[m++]=j;
     }
   }
+  const ab=m;
   for(let nr=1;nr<=6;nr++){
     const radius=[0,.05,.056,.065,.072,.08,.085][nr];
     const delta=(nr-3.5)*.4/cfg.span;
@@ -1521,54 +1586,73 @@ function besaiten(p,n,f,c){
       }
     }
   }
-  return [index.subarray(0,m),attr,pts,nn];
+  return {ab,daten:[index.subarray(0,m),attr,pts,nn]};
 }
 // Zupfstellen in Zentimetern ab Steg, an der jeweiligen Kontaktpose
 // gemessen. Beim Abschlag ist das die Daumenkuppe, beim Solo Zeige/Mittel.
 const daumen=[0,13.22279,13.42060,13.58978,13.72950,13.83903,13.91778];
 const midi=[0,64,59,55,50,45,40];
 const frequenz=(nr,bund)=>440*2**((midi[nr]+bund-69)/12);
-function aktualisiereSaiten(out,klang,reduce,ober,impuls,belichtung=.00365){
-  out.fill(0);ober?.fill(0);impuls?.fill(0);
-  if(!klang)return;
-  for(const {nr,bund,alter:t,stumm,slap,solo,kraft=1} of klang){
+const kontaktX=(nr,solo)=>solo?(nr===1?11.93563:14.12144):daumen[nr];
+function aktualisiereSaiten(out,klang,reduce,ober,impuls,belichtung=.00365,breiten){
+  // Aus der Audioposition neu aufbauen. Stopp, Dämpfen, Sprünge und
+  // Kamerawechsel dürfen keinen Impuls des vorigen Bilds übernehmen.
+  out.fill(0);ober.fill(0);impuls.fill(0);breiten?.fill(0);
+  let aktiv=false;
+  if(!klang)return aktiv;
+  for(const {nr,bund=0,alter:t,stumm,slap,solo,kraft=1} of klang){
     const ende=stumm?.12:.6;
-    if(t<0||t>=ende)continue;
-    const j=(nr-1)*4,L=cfg.span*2**(-bund/12);
-    const x=solo?(nr===1?11.93563:14.12144):daumen[nr];
-    const env=Math.exp(-t*(stumm?30:6.9-.37*nr))*(1-(t/ende)**3);
+    if(!(t>=0&&t<ende&&kraft>0&&nr>=1&&nr<=6&&bund>=0&&bund<=20))continue;
+    const j=(nr-1)*4,L=cfg.span*2**(-bund/12),x=kontaktX(nr,solo);
+    const rest=1-(t/ende)**3;
+    const env=Math.exp(-t*(stumm?30:4.35-.22*nr))*rest*rest;
     out[j]=L;out[j+3]=Math.min(1,env*kraft);
-    if(impuls){
-      impuls[j]=x;
-      impuls[j+1]=reduce?0:Math.exp(-t*21);
-      impuls[j+3]=3.4+Math.min(10,t*125);
-      // Ein Slap drückt den Draht kurz zur Decke. Beim Snap übernimmt
-      // Rechts.snap den gesamten Zug und die gedämpfte Rückkehr.
-      if(slap&&!reduce)impuls[j+2]=-.121*Math.sin(Math.min(1,t/.031)*Math.PI)*Math.exp(-t*32);
+    impuls[j]=x;
+    impuls[j+1]=reduce?0:Math.exp(-t*17);
+    impuls[j+3]=3.4+Math.min(10,t*125);
+    // Ein Slap drückt den Draht kurz zur Decke. Beim Snap übernimmt
+    // Rechts.snap den gesamten Zug und die gedämpfte Rückkehr.
+    if(slap&&!reduce){
+      const u=Math.min(1,t/.043);
+      impuls[j+2]=-.145*Math.sin(u*Math.PI)*(1-u*u)*Math.exp(-t*23);
     }
     if(reduce||stumm)continue;
+
     const hz=frequenz(nr,bund),winkel=2*Math.PI*hz*t;
     const punkt=Math.PI*x/L, norm=Math.sin(punkt);
-    const a=(solo?1:-1)*(.080+.013*nr)*kraft*env;
-    // Eine kurze Belichtung mittelt die Phasen, die das Display nicht
-    // auflösen kann. In der Saitenlupe ist jede Einzelphase sichtbar.
+    const a=(solo?1:-1)*(.114+.010*nr)*kraft*env;
+    // Leicht verschiedene Eigenfrequenzen parallel und senkrecht zur
+    // Decke drehen die Schwingungsebene. Aus der Zeit seit dem Zupfen,
+    // unabhängig von der Anzahl der tatsächlich gezeichneten Bilder.
+    const drehung=belichtung?2*Math.PI*(1.42+.0028*hz)*t:0;
     const sigma=2*Math.PI*hz*belichtung;
-    const sichtbar=Math.exp(-.5*sigma*sigma);
+    const start=Math.min(1,t/.006);
     for(let k=1;k<=4;k++){
-      const anteil=Math.sin(k*punkt)/(k*k*norm);
-      const wert=a*anteil*Math.sin(k*winkel)*Math.exp(-(k*k-1)*t*2.7)*sichtbar**(k*k);
-      if(k===1)out[j+1]=wert;
-      else if(ober)ober[j+k-2]=wert;
+      const kk=k*k;
+      const anteil=Math.sin(k*punkt)/(kk*norm);
+      const amplitude=a*anteil*Math.exp(-(kk-1)*t*1.8);
+      const sichtbar=Math.exp(-.5*kk*sigma*sigma);
+      const wert=amplitude*(.80*Math.sin(k*winkel)+.20*Math.sin(k*(winkel+drehung)))*sichtbar;
+      if(k===1){
+        out[j+1]=wert;
+        out[j+2]=.31*amplitude*Math.sin(drehung)*Math.cos(winkel)*sichtbar;
+      }else ober[j+k-2]=wert;
+      // Die Kamera mittelt schnelle Phasen, die Lupe zeigt sie einzeln.
+      // Die nicht auflösbare Energie bleibt als durchscheinende Spur.
+      if(breiten&&belichtung){
+        const energie=(.68+.32*Math.cos(k*drehung))*(1-sichtbar*sichtbar);
+        breiten[j+k-1]=Math.abs(amplitude)*Math.sqrt(Math.max(0,energie))*start;
+        if(breiten[j+k-1]>.001)aktiv=true;
+      }
     }
-    if(ober)ober[j+3]=solo?-.32:.24;
-    out[j+2]=Math.abs(a)*Math.sqrt(.5*(1-sichtbar*sichtbar))*Math.min(1,t/.005);
-    // Die erste Bewegung folgt dem Finger aus der Ruhelage. Ohne diesen
-    // kurzen Impuls wäre bei hohen Tönen nur ein breiter Streifen sichtbar.
+    ober[j+3]=solo?-.32:.24;
     if(belichtung){
+      // Kurze elastische Auslenkung in Spielrichtung, bevor die Saite frei ist.
       const u=t/.014;
-      out[j+1]+=a*.57*(1-sichtbar)*u*Math.exp(1-u);
+      out[j+1]+=a*.69*(1-Math.exp(-.5*sigma*sigma))*u*Math.exp(1-u);
     }
   }
+  return aktiv;
 }
 function create(canvas){
  let gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'low-power'});
@@ -1592,7 +1676,7 @@ function create(canvas){
    }
    const bg=program(backgroundV,backgroundF),main=program(vertex,surface);
    const depth=program(vertex,'#version 300 es\nprecision highp float;void main(){}');
-   const loc=p=>Object.fromEntries(['lernspur[0]','saiten[0]','obersaite[0]','anschlag[0]','centre','axisX','axisY','width','aspect','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick'].map(k=>[k,gl.getUniformLocation(p,k)]));
+   const loc=p=>Object.fromEntries(['lernspur[0]','bewegungsspur','belichtung[0]','saiten[0]','obersaite[0]','anschlag[0]','centre','axisX','axisY','width','aspect','mode','part','shadowScale','depthMap','pose','quality','snap','pulse','hue','blick'].map(k=>[k,gl.getUniformLocation(p,k)]));
    const mainU=loc(main),shadowU=loc(depth);
    function upload(target,array,dynamic){
      const b=gl.createBuffer();
@@ -1635,10 +1719,10 @@ function create(canvas){
          gl.bindBuffer(gl.ARRAY_BUFFER,bufs[0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,x);
          gl.bindBuffer(gl.ARRAY_BUFFER,bufs[1]);gl.bufferSubData(gl.ARRAY_BUFFER,0,normal);
        },
-       draw(low){
+       draw(low,ab=0){
          gl.bindVertexArray(vao);
          if(compact)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,low?compact:index);
-         gl.drawElements(gl.TRIANGLES,low&&compact?reduced.length:f.length,gl.UNSIGNED_SHORT,0)
+         gl.drawElements(gl.TRIANGLES,(low&&compact?reduced.length:f.length)-ab,gl.UNSIGNED_SHORT,ab*2)
        }
      };
    }
@@ -1647,7 +1731,8 @@ function create(canvas){
      const p=Float32Array.from(raw,(value,i)=>value/640-[17,21,11][i%3]);
      const n=new Float32Array(p.length);
      normals(p,f,n);
-     return model(...besaiten(p,n,f,c));
+     const {ab,daten}=besaiten(p,n,f,c);
+     return Object.assign(model(...daten),{ab});
    })();
    const sleeve=new Float32Array(rings.length*slices*3);
    // Eine statische Bindepose für beide Hände. Vier Bytes pro Punkt.
@@ -1724,7 +1809,7 @@ function create(canvas){
      return [model(f,a,null,null,low,hautDaten),model(new Uint16Array(arms),new Float32Array(tint)),
        ()=>makroHand||(makroHand=detailhand(f,a))];
    });
-   const lernspur=new Float32Array(24),schwingung=new Float32Array(24),ober=new Float32Array(24),anregung=new Float32Array(24);
+   const lernspur=new Float32Array(24),schwingung=new Float32Array(24),ober=new Float32Array(24),anregung=new Float32Array(24),breiten=new Float32Array(24);
    let size=1024;
    const tex=gl.createTexture(),fb=gl.createFramebuffer();
    trash.push(()=>{gl.deleteFramebuffer(fb);gl.deleteTexture(tex)});
@@ -1775,8 +1860,8 @@ function create(canvas){
        actor=animate(options,rightXYZ,leftXYZ);
      }
      const left=view==='links',xyz=left?handwurzel(leftXYZ):rightXYZ;
-     aktualisiereSaiten(schwingung,options.klang,options.reduce,ober,anregung,
-       options.detail?.welle ? 0 : options.detail?.viertel ? .00105 : .00365);
+     const zeigtSpur=aktualisiereSaiten(schwingung,options.klang,options.reduce,ober,anregung,
+       options.detail?.welle ? 0 : options.detail?.viertel ? .00105 : .00365,breiten);
      const snap=options.snap;
      const sx=snap&&Number.isFinite(snap.x)?snap.x:cfg.snapX;
      const sy=snap&&Number.isFinite(snap.y)?snap.y:2.75-sx/cfg.span;
@@ -1927,6 +2012,7 @@ function create(canvas){
        const u=shadow?shadowU:mainU;
        gl.uniform1i(u.mode,(full?2:0)+(shadow?1:0));
        gl.uniform4fv(u['lernspur[0]'],lernspur);
+       gl.uniform1i(u.bewegungsspur,0);
        gl.uniform4fv(u['saiten[0]'],schwingung);
        gl.uniform4fv(u['obersaite[0]'],ober);
        gl.uniform4fv(u['anschlag[0]'],anregung);
@@ -1965,6 +2051,22 @@ function create(canvas){
            show(2,identity,arm);
          }
        }
+       if(zeigtSpur&&!shadow){
+         // Nur die sechs Drahtnetze nochmals zeichnen. Die Tiefenprüfung
+         // verdeckt sie hinter der Hand und der Greiffinger bleibt scharf.
+         gl.uniformMatrix4fv(u.pose,false,full?actor.instrument:identity);
+         gl.uniform1i(u.part,0);
+         gl.uniform1i(u.bewegungsspur,1);
+         gl.uniform4fv(u['belichtung[0]'],breiten);
+         gl.enable(gl.CULL_FACE);
+         gl.enable(gl.BLEND);
+         gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
+         gl.depthMask(false);
+         body.draw(false,body.ab);
+         gl.depthMask(true);
+         gl.disable(gl.BLEND);
+         gl.disable(gl.CULL_FACE);
+       }
        gl.bindVertexArray(null);
      }
      // Bei sehr schwacher Softwaregrafik den zweiten Geometriedurchlauf nur
@@ -2000,7 +2102,7 @@ function wellenform(nr,bund,alter,solo){
   const a=new Float32Array(24),b=new Float32Array(24),p=new Float32Array(24);
   aktualisiereSaiten(a,[{nr,bund,alter,solo}],false,b,p,0);
   const j=(nr-1)*4;
-  return {ort:p[j]/a[j],wert(u){
+  return {ort:kontaktX(nr,solo)/(cfg.span*2**(-bund/12)),wert(u){
     if(u<=0||u>=1)return 0;
     const x=Math.PI*u;
     return a[j+1]*Math.sin(x)+b[j]*Math.sin(2*x)+b[j+1]*Math.sin(3*x)+b[j+2]*Math.sin(4*x);

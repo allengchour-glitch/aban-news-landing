@@ -4,7 +4,10 @@
 #privatMessung {display:block;color:#c4c7bc;margin:0 0 12px;font-size:13px}
 #privat .einzelAktionen {display:flex;flex-wrap:wrap;gap:7px}
 #privat .einzelAktionen button{background:#363a32;font-size:14px;min-height:44px;padding:7px 11px;border-radius:10px;flex:auto}
-#privat .einzelAktionen button:first-child {background:var(--green);color:#161811}
+#privat .einzelAktionen [data-einz="fokus"],
+#privat .einzelAktionen [data-einz="fokus"][hidden]+[data-einz="weiter"] {background:var(--green);color:#161811;font-weight:800}
+#privat .einzelAktionen [data-einz="leicht"] {color:#d1efa1}
+#privat .einzelAktionen button:focus-visible {outline:2px solid var(--green);outline-offset:2px}
 #privat .einzelAktionen button:hover {filter:brightness(1.15)}
 main .stage.teaching #unterricht.privatAktiv>.teacherRow:first-child>:not(#einzel),
 main .stage.teaching #unterricht.privatAktiv :is(#prevPart,#nextPart),
@@ -17,7 +20,8 @@ main .stage.teaching #unterricht.privatAktiv #einzel {display:flex;flex:0 1 auto
  #privat{padding:12px}
  #privat .einzelAktionen {display:grid;grid-template-columns:1fr 1fr}
  #privat .einzelAktionen button {font-size:13px;padding-inline:7px}
- #privat .einzelAktionen button:first-child {grid-column:1/-1}
+ #privat .einzelAktionen [data-einz="fokus"],
+ #privat .einzelAktionen [data-einz="fokus"][hidden]+[data-einz="weiter"] {grid-column:1/-1}
 }
 /* Beim Vorspielen bleibt unter der Kamera Platz für den Antworttakt. */
 main .stage.teaching:has(#unterricht.privatAktiv) #photo:not(.grossBild) .buehnenMass{max-height:clamp(208px,calc(100svh - 425px),560px)}

@@ -121,3 +121,38 @@
  #musikraum .mrTon button{min-height:38px}
  #musikraum #mrStandText,#musikraum #mrAnweisung{font-size:12px;margin:2px 0}
 }
+
+/* Ein Einstieg für Link, Stimme und lokale Audiodatei. */
+#musikraum:has(#mrStart:not([hidden])){max-width:650px;width:100%}
+#mrLink{margin-block:0 12px;display:grid;gap:12px;min-width:0}
+#mrLink>*{min-width:0}
+#mrLink [hidden]{display:none!important}
+#mrLink .slForm,.vsMelodie,#slTitel{background:#101817;border:1px solid #ffffff21;padding:16px;border-radius:17px}
+#mrLink label{font-size:15px;font-weight:700}
+#mrLink .slForm>div,.slZeile,.vsZeile{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#mrLink .slForm>div{margin-top:10px;flex-wrap:nowrap}
+#mrLink input{font:inherit;font-size:16px;color:#fff;min-width:0;height:46px;border:1px solid #ffffff30;outline-offset:2px;border-radius:11px;background:#0b100f;padding:0 11px}
+#mrLink input:focus-visible{outline:2px solid var(--mrMint)}
+#slAdresse{flex:1;width:100%}
+#mrLink p{margin:9px 0 0;font-size:13px;color:#c4cfca;line-height:1.45}
+#mrLink :is(#slLaden,.vsStart,#slBeat){color:#161f15;background:var(--green);font-weight:750;padding-inline:15px;min-height:46px}
+#mrLink .vsStart{color:#8deed8;background:#213b35;border:1px solid #ffffff1a}
+#mrLink .vsMelodie[data-status=aufnahme] .vsStart{background:#ffb6ae;color:#281712}
+#mrLink .vsZeit{font-variant-numeric:tabular-nums;font-size:14px}
+#mrLink #slMeldung{margin:0;color:#ffe2a5}
+#mrLink #slTitel{padding:12px}
+#slBild iframe{display:block;border:0;border-radius:11px;width:100%;aspect-ratio:16/9;min-height:200px}
+#slOriginal{color:var(--mrMint);font-size:14px;font-weight:650}
+#slVon{width:74px}
+.slZeile{justify-content:space-between;margin-top:10px}
+#slTempo{font-size:14px;color:var(--mrMint);font-weight:650}
+#mrLink #slWieder label{font-size:13px;color:#c4cfca}
+#musikraum #mrWaehlen{min-height:76px}
+@media(max-width:530px){
+ #mrLink .slForm,.vsMelodie{padding:12px}
+ #mrLink input::placeholder{font-size:13px}
+ #mrLink #slLaden{padding-inline:10px}
+ #mrLink #slTitel{padding:9px}
+ #mrLink .slZeile button{font-size:13px}
+ #slWieder label{display:flex;align-items:center;gap:4px}
+}

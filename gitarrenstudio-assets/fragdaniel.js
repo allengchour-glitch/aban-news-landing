@@ -5,7 +5,7 @@
 window.FragDaniel=(()=>{
   'use strict';
   const $=id=>document.getElementById(id);
-  const ID=9001, HZ=50, VERLAUF='aban.fragdaniel.v1';
+  const ID=9001, HZ=50, VERLAUF=window.Schueler?.key('aban.fragdaniel.v1')||'aban.fragdaniel.v1';
   const basis=[
     ['Haltung','Wie halte ich die Gitarre richtig?'],
     ['Im Takt bleiben','Was mache ich, wenn ich aus dem Takt komme?'],

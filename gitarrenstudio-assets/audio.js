@@ -75,7 +75,7 @@
 
   async function decode(uri, label) {
     try {
-      if (typeof uri !== 'string' || !/^data:audio\/mpeg;base64,/i.test(uri)) throw Error();
+      if (typeof uri !== 'string' || !/^data:audio\/(?:mpeg|wav);base64,/i.test(uri)) throw Error();
       const text = atob(uri.slice(uri.indexOf(',') + 1));
       const bytes = new Uint8Array(text.length);
       for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
@@ -159,93 +159,15 @@
     }
     return {buffer:await sample('n'+nr),rate:2**(bund/12),nr};
   }
-  // Eigene Korpersynthese. Ein kurzer Kontakt regt Luft, Decke und Boden an.
-  // Pro Anschlag wechseln Druckpunkt, Obertonanteil und Abklingzeit leicht.
-  // Alle Varianten liegen vor der ersten Zählzeit als fertige Puffer vor.
+  // Vier getrennte Mikrofonaufnahmen pro Schlag, im Kreis gespielt.
   const holz = new Map();
-  const koerper = {
-    // Zielpegel der ersten 120 ms, Reibung, Moden von der Luft bis zum Steg
-    K:[.232,.15,[1,.71,.51,.39,.34,.24,.21,.19,.15,.12,.10,.08,.06,.05,.04]],
-    T:[.167,.33,[.20,.46,.69,.55,.45,.71,.58,.63,.39,.37,.31,.25,.21,.17,.13]],
-    g:[.078,.19,[.23,.45,.70,.60,.53,.69,.53,.52,.37,.26,.21,.15,.11,.08,.05]],
-    N:[.179,.57,[.16,.38,.54,.46,.57,.69,.55,.69,.49,.54,.48,.41,.38,.28,.22]]
-  };
-  function korpuston(key, take) {
-    const [ziel, reibung, staerke] = koerper[key];
-    const sr = ctx.sampleRate, n = Math.ceil(sr * .46);
-    const buffer = ctx.createBuffer(2,n,sr), dry = new Float32Array(n);
-    let seed = 128153 + 3721 * take + key.charCodeAt(0) * 3987;
-    function zufall() {
-      seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-      return seed / 2147483648 - 1;
-    }
-    // Reale Plattenresonanzen sind unharmonisch. Die Luft klingt länger
-    // nach als die hohen Moden. Gedämpfte Saiten schwingen schwach mit.
-    const weich = key === 'K', hell = key === 'N';
-    const dauer = (weich ? 1 : key === 'g' ? .70 : .82) * (1 + .057 * zufall());
-    function mode(hz, amplitude, tau) {
-      const omega = 2*Math.PI*hz/sr, loss = Math.exp(-1/(sr*tau));
-      const phase = zufall() * 2.55;
-      const coeff = 2 * loss * Math.cos(omega);
-      let y = amplitude * Math.sin(phase), last = amplitude * Math.sin(phase-omega)/loss;
-      const end = Math.min(n,Math.ceil(sr*tau*7));
-      for(let i=0;i<end;i++){
-        dry[i]+=y;
-        const next=coeff*y-loss*loss*last;
-        last=y; y=next;
-      }
-    }
-    [101,174,208,251,321,383,463,548,669,816,1042,1348,1752,2261,3006].forEach((hz,k)=>{
-      const tau = .067 / (1 + hz / 405) * dauer;
-      mode(hz*(1+.004*zufall()),staerke[k]*(1+.15*zufall()),tau);
-    });
-    [82.4,110,146.8,196,246.9,329.6].forEach(hz=>mode(hz,.039,.070*dauer));
-    // Der zweite Finger kommt bei der Snare wenige Millisekunden später.
-    // Bandbegrenzte, sehr kurze Reibung statt eines anhaltenden Rauschteppichs.
-    const cut = weich ? 1800 : hell ? 5500 : key==='g' ? 2850 : 4200;
-    const alpha = 1-Math.exp(-2*Math.PI*cut/sr), kontakt = weich ? .0036 : .0013;
-    const abstand = .006 + .0015*zufall();
-    let noise = 0, tief = 0, power = 0;
-    for(let i=0;i<n;i++){
-      const t=i/sr;
-      const attack=Math.min(1,t/kontakt);
-      if(t<.067){
-        noise+=alpha*(zufall()-noise);
-        tief+=(noise-tief)*alpha*.17;
-        let env = Math.exp(-t/(hell ? .009 : .005));
-        if(hell && t>abstand)env+=.76*Math.exp(-(t-abstand)/.006);
-        dry[i]+=reibung*(noise-tief)*env*3;
-      }
-      dry[i]*=attack*(2-attack)*Math.min(1,(n-i)/(sr*.038));
-      if(t<.12)power+=dry[i]*dry[i];
-    }
-    // Frühe, leise Reflexionen in einem kleinen Raum. Direktsignal mittig,
-    // auch beim Zusammenlegen auf einen einzigen Handylautsprecher.
-    const scale=ziel*Math.sqrt(.12*sr/Math.max(power,1e-8));
-    for(let ch=0;ch<2;ch++){
-      const out=buffer.getChannelData(ch);
-      const spiegel=[.0082,.0131,.0213,.031,.046,.069].map((s,k)=>[
-        Math.round(sr*(s+zufall()*.0017)),[.115,-.088,.062,.052,-.038,.025][k]]);
-      out.set(dry);
-      for(const [delay,gain] of spiegel){
-        let wand=0;
-        for(let i=delay;i<n;i++){
-          wand+=.30*(dry[i-delay]-wand);
-          out[i]+=gain*wand;
-        }
-      }
-      for(let i=0;i<n;i++){
-        const x=out[i]*scale;
-        // Kopffreiheit für den gleichzeitig spielenden Taktgeber.
-        out[i]=.94*Math.tanh(x/.94);
-      }
-    }
-    return buffer;
-  }
-  function holzbank(key){
-    if(!holz.has(key)){
-      const takes=Array.from({length:key==='g'?4:3},(_,i)=>korpuston(key,i));
-      holz.set(key,{takes,pos:0});
+  const koerper = {K:true,T:true,g:true,N:true,S:true,X:true};
+  function holzbank(key) {
+    if(!holz.has(key)) {
+      const task=Promise.all(window.KORPUS[key].map(wave=>decode(wave,key)))
+        .then(takes=>({takes,pos:0}));
+      holz.set(key,task);
+      task.catch(()=>{if(holz.get(key)===task) holz.delete(key)});
     }
     return holz.get(key);
   }
@@ -256,7 +178,7 @@
       const buffer=await window.Eigenklang.ton(key,ctx);
       if(buffer)return [{buffer,rate:1}];
     }
-    if(koerper[key]&&ctx.createBuffer)return [{bank:holzbank(key),rate:1}];
+    if(window.KORPUS?.[key]?.length && ctx.createBuffer)return [{bank:await holzbank(key),rate:1}];
     if(tab[key]&&(lupe||window.AKUSTIK)){
       return Promise.all(Array.from(tab[key].trimEnd(),(f,i)=>saite(i+1,Number(f))).reverse());
     }
@@ -442,7 +364,7 @@
       // Platz für den Anschlag auf der Zahl lassen. Der Einzähler und
       // der Klick zum alleinigen Mitspielen behalten ihren Pegel.
       const gewicht = koerper[t.pattern[slot % t.pattern.length]] ? .57 : 1;
-      event.tick = play(key, t.bank[key], at, count ? 1.85 : t.practice ? 1.45 : gewicht);
+      event.tick = play(key, t.bank[key], at, count ? 1.85 : t.practice ? 1.45 : gewicht*.49);
     }
   }
 
@@ -466,6 +388,37 @@
     if(SAITE[key])return slot%viertel===0?1.08:slot%(viertel/2)===0?.95:.84;
     return tab[key]?(slot%steps===0?1.04:slot%viertel===0?1:.92):1;
   }
+  // Die zweite Gitarre läuft auf derselben Uhr wie die sichtbare Hand.
+  // Beim Abbruch greift die gemeinsame Ausblende auch für vorgemerkte Töne.
+  function zweiteGitarre(t,slot,at){
+    for(const {note,level,dur,delay} of t.arrangement[slot%t.arrangement.length]){
+      const {buffer,rate}=t.instrument.get(note);
+      const start=at+delay;
+      const node=play('duett',buffer,start,level,{rate,damp:false,nr:note<51?6:5,staerke:.86});
+      const ende=at+dur*t.beat;
+      release(node,Math.max(start+.018,ende-.045),.045);
+    }
+  }
+  async function begleitbank(t,arrangement,backing){
+    const midi=Object.keys(window.AKUSTIK||{}).map(Number);
+    if(!midi.length || t.practice || (!arrangement && !backing))return;
+    const saiten=new Map();
+    if(!arrangement){
+      await Promise.all(midi.map(async m=>saiten.set(m,await sample(m).catch(()=>null))));
+      t.saiten=saiten;
+      return;
+    }
+    const noten=new Set(arrangement.flat().map(e=>e.note));
+    await Promise.all(Array.from(noten,async note=>{
+      for(const m of [...midi].sort((a,b)=>Math.abs(a-note)-Math.abs(b-note))){
+        const buffer=await sample(m).catch(()=>null);
+        if(buffer){saiten.set(note,{buffer,rate:2**((note-m)/12)});return}
+      }
+      throw Error('Die Aufnahmen der zweiten Gitarre fehlen.');
+    }));
+    t.instrument=saiten;
+    t.arrangement=arrangement;
+  }
   function pump(t) {
     if (transport !== t) return;
     const time = now();
@@ -486,6 +439,7 @@
       if (at < time - 0.045) continue;
       clickFor(t, event);
       if (slot >= 0 && !t.practice) {
+        if(t.arrangement) zweiteGitarre(t,slot,at);
         const key = pattern[slot % pattern.length];
         if (key !== '.') {
           const weight=gewicht(key,slot,t.steps);
@@ -548,7 +502,7 @@
   }
 
   async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false, pulse = 'all',
-                        practice = false, backing = false, bandPattern = null, ansetzen = false, onStep, onDone, onReady}) {
+                        practice = false, backing = false, arrangement = null, bandPattern = null, ansetzen = false, onStep, onDone, onReady}) {
     if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
         ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
         !(rounds === Infinity || (Number.isSafeInteger(rounds) && rounds > 0))) {
@@ -562,7 +516,7 @@
                next: practice||countIn ? -4 : 0, total: rounds * pattern.length};
     transport = t;
     try {
-      await Promise.all([unlock(), ...Array.from(keys, async key => { bank[key] = key==='accent'||key==='click' ? await sample(key) : await laden(key); })]);
+      await Promise.all([unlock(), begleitbank(t,song?null:arrangement,!song && backing), ...Array.from(keys, async key => { bank[key] = key==='accent'||key==='click' ? await sample(key) : await laden(key); })]);
       if (token !== generation) return false;
       t.beat = 60 / bpm;
       t.interval = t.beat * 4 / steps;
@@ -584,7 +538,7 @@
       pump(t);
       // Begleitung nur beim Mitspielen: nie im Takt-Test (Mikrofon) und nie über einem Song.
       if (backing && !song && !practice && window.Begleitung) {
-        window.Begleitung.plan({pattern:bandPattern||pattern, probe:!!bandPattern, steps, start:t.start, interval:t.interval, total:t.total}, ctx, bus);
+        if (!arrangement) window.Begleitung.plan({saiten:t.saiten, pattern:bandPattern||pattern, probe:!!bandPattern, steps, start:t.start, interval:t.interval, total:t.total}, ctx, bus);
       }
       if (onReady) onReady({start:t.start, interval:t.interval, steps, numbers:t.numbers});
       return token === generation;
