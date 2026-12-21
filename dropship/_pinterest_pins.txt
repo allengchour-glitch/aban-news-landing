@@ -147,3 +147,4 @@
 2026-12-21T13:47:03.808Z	tragbarer-mixer-mit-akku-380-ml-619136	Küche & Genuss	metricool:478565341	neu-eingetroffen	bild=roh
 2026-12-21T16:12:14.384Z	manner-crazy-horse-leder-crossbody-tasche-613312	Herrenmode Schweiz	metricool:478835406	neu-eingetroffen	bild=roh
 2026-12-21T18:49:06.734Z	langarm-t-shirt-mit-farbblock-print-615800	Herrenmode Schweiz	metricool:479103702	neu-eingetroffen	bild=roh
+2026-12-21T22:05:28.271Z	pu-leder-kuchenmatte-45x75-cm-dd4013	Leder & Accessoires	metricool:479404800	neu-eingetroffen	bild=roh

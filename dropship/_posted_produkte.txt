@@ -1486,3 +1486,5 @@ name:stapelbareeierboxinuform
 pid:16819962970503
 slug:stapelbare-eierbox-in-u-form
 slug:goldfarbene-huftkette-kunststoff-91-cm
+pid:16821881274759
+slug:pu-leder-kuchenmatte-45x75-cm-dd4013

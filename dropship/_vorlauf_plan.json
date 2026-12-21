@@ -569,11 +569,17 @@
   "karussell-20261228T2015": {
    "basis_utc": "2026-12-28T20:15:00Z",
    "format": "karussell",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "goldfarbene-huftkette-kunststoff-91-cm"
+   ],
    "letzter_versuch": "2026-12-21T22:03:46Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479402699
+   ],
    "reserviert_um": "2026-12-21T22:03:46Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-28T20:15:00Z",
    "versuche": 2
   },
@@ -1928,10 +1934,20 @@
   "pin-20261228T2050": {
    "basis_utc": "2026-12-28T20:50:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16821881274759",
+    "pu-leder-kuchenmatte-45x75-cm-dd4013"
+   ],
+   "letzter_versuch": "2026-12-21T22:04:23Z",
+   "mc_ids": [
+    479404800
+   ],
+   "reserviert_um": "2026-12-21T22:04:23Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
@@ -4654,6 +4670,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T22:03:46Z",
+ "stand": "2026-12-21T22:05:34Z",
  "version": 1
 }
