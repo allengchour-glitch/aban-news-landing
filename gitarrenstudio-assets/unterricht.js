@@ -44,7 +44,7 @@ window.Unterricht=(()=>{
   }
   function voices(container){
     ++selection;
-    container.innerHTML='<p id="voiceName"></p><p>Daniel spricht die Lektionen in Gitarre und Percussion, die Übungsreise, den Profikurs und die Live-Tipps. Piper spricht noch das Lob, die Notenübungen und die Snap- und Snare-Lektionen. In der Zeitlupe hörst du je nach Technik eine der beiden Stimmen.</p>'+
+    container.innerHTML='<p id="voiceName"></p><p>Daniel spricht alle Lektionen in Gitarre und Percussion, die Übungsreise, den Profikurs, die Live-Tipps, das Lob nach dem Takt-Test, den Toncheck und die Noten-Tipps. In der Zeitlupe hörst du je nach Technik eine der beiden Stimmen.</p>'+
       '<input type="file" hidden id="voiceFile" accept=".json,application/json"><div class="voiceBtns"><button class="prime" id="chooseVoice">ElevenLabs.json öffnen</button><button id="resetVoice">Standardstimme</button></div>'+
       '<p id="importInfo" role="status"></p><p class="help">Optionales Sprachpaket für diese Sitzung. Kein API-Schlüssel nötig.</p>';
     const name=$('voiceName'),status=$('importInfo'),reset=$('resetVoice'),file=$('voiceFile');
@@ -300,5 +300,5 @@ window.Unterricht=(()=>{
   $('againPart').onclick=()=>block(index);
   pauseButton.onclick=()=>pause(!Sound.paused());
   refresh();
-  return {start,plan,clip,cancel,pause,voices};
+  return {start,plan,clip,cancel,pause,voices,refresh};
 })();

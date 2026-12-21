@@ -58,7 +58,7 @@ for (const p of vorhanden) {
   vm.runInNewContext(fs.readFileSync(new URL(`../gitarrenstudio-assets/daniel-${p}.js`, import.meta.url), 'utf8'), b);
   const soll = L.filter(a => a.paket === p);
   pruefe(`Paket ${p} vollständig`, soll.every(a => { const c = b.window.Danielkurs[a.id]; if (!c) return false;
-    const sek = Buffer.from(c.audio, 'base64').length * 8 / 64000; return sek > 3 && sek < 25 && Math.abs(Buffer.from(c.lip, 'base64').length / 200 - sek) < .4; }));
+    const sek = Buffer.from(c.audio, 'base64').length * 8 / 64000; return sek > 1.5 && sek < 25 && Math.abs(Buffer.from(c.lip, 'base64').length / 200 - sek) < .4; }));
 }
 pruefe('Pakete: alle zwölf Lektionspakete da, z nach dem Aufnahmelauf', vorhanden.filter(p => p !== 'z').length === 12);
 console.log(`${ok} bestanden, ${rot} rot`);
