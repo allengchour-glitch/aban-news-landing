@@ -117,6 +117,7 @@ window.Livebegleiter=(()=>{
     if(m.ctx&&m.ctx.state!=='closed')m.ctx.close().catch(()=>{});
   }
   async function starten(einmal=false){
+    if(document.getElementById('stuecke')?.open)return;
     if(mic||anfrage)return;
     if(pausen){trainer?.mikro('Beende zuerst den anderen Mikrofontest.');return}
     const lauf=anfrage={einmal};
@@ -227,7 +228,9 @@ window.Livebegleiter=(()=>{
     window.addEventListener('pagehide',()=>stoppen(true));
     knopfZeigen();zeigen();
     const params=new URL(location.href).searchParams;
-    if(!params.has('akkord')&&!params.has('live'))fortsetzen();
+    const stuecke=document.getElementById('stuecke');
+    stuecke?.addEventListener('close',fortsetzen);
+    if(!params.has('akkord')&&!params.has('live')&&!stuecke?.open)fortsetzen();
   }
   if(typeof document!=='undefined'){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bauen);else bauen();

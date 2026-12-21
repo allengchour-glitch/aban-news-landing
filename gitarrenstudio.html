@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
 <link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=1">
+<link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -76,6 +77,9 @@
     <label><input type="checkbox" id="ladeAuto" disabled> Beim Öffnen automatisch aktualisieren</label>
     <button id="ladeWeg" hidden>Offline-Kopie entfernen</button>
   </section>
+  <h3>Profi-Stücke</h3>
+  <a class="medium" href="gitarrenstudio-assets/Profi-Stuecke-Tabs.pdf" download><svg><use href="#note"/></svg><span>Tab-Heft für vier Stücke<small>PDF · 16 Seiten · 144 Takte mit Spieltipps</small></span><svg><use href="#ablage"/></svg></a>
+  <a class="medium" href="?stueck=profi"><svg><use href="#play"/></svg><span>Stücke öffnen<small>Mitspielen und einzelne MP3s speichern</small></span><svg><use href="#next"/></svg></a>
   <h3>Drumming mit Daniel</h3>
   <a class="medium" href="gitarrenstudio-assets/material/Drumming-Schritt-fuer-Schritt.mp3" download><svg><use href="#wave"/></svg><span>Drei Kicks, eine Snare<small>MP3 · 6 Min. 26 Sek. · 10,8 MB</small></span><svg><use href="#ablage"/></svg></a>
   <a class="medium" href="gitarrenstudio-assets/material/Drumming-Uebungskarte.pdf" download><svg><use href="#metro"/></svg><span>Übungskarte<small>PDF · Schlagfolge und Tipps</small></span><svg><use href="#ablage"/></svg></a>
@@ -338,7 +342,7 @@
 <div id="stunde" class="stunde" hidden><b>Deine Stunde heute</b><ol id="stundeSchritte"></ol></div>
 </div>
 <div id="chapters"></div>
-<button class="practiceLink" id="stueckOeffnen"><span class="badge"><svg><use href="#note"/></svg></span><span><strong>Ganze Stücke üben</strong><small>Eigene Stücke, dein Song und freie Volkslieder</small></span><svg><use href="#next"/></svg></button>
+<button class="practiceLink" id="stueckOeffnen"><span class="badge"><svg><use href="#note"/></svg></span><span><strong>Ganze Stücke üben</strong><small>Profi-Stücke, Melodien und dein Song mit Tabs</small></span><svg><use href="#next"/></svg></button>
 <button class="practiceLink" id="ear"><span class="badge"><svg><use href="#wave"/></svg></span><span><strong>Triffst du den Ton?</strong><small>Mit Mikrofon üben und aufnehmen</small></span><svg><use href="#next"/></svg></button>
 <p class="local" id="save"></p>
 </aside>
@@ -346,28 +350,62 @@
 <footer class="wrap"><a href="/">Abannews</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><button id="info">Quellen &amp; Datenschutz</button></footer>
 <dialog id="library" aria-label="Kursübersicht"></dialog>
 <dialog id="stuecke" aria-labelledby="stueckKopf">
-<div class="row stueckHead"><h2 id="stueckKopf">Ganze Stücke</h2><button class="dismiss" aria-label="Stücke schliessen"><svg><use href="#close"/></svg></button></div>
-<div id="stueckListe" class="stueckListe"></div>
-<div id="stueckSpieler" hidden>
-<button id="stueckZurueck" class="text">‹ Alle Stücke</button>
-<h3 id="stueckTitel"></h3><p class="stueckArt" id="stueckArt"></p>
-<p id="stueckHinweis"></p>
-<div id="stueckModus" class="stueckModus" role="group" aria-label="Übeart"><button data-modus="mit" aria-pressed="true">Mitspielen</button><button data-modus="vor">Vormachen</button><button data-modus="hoer">Daniel hört zu</button></div>
-<div id="stueckTeile" class="stueckTeile" role="group" aria-label="Teil wählen"></div>
-<div id="stueckSpielen">
-<div class="stueckTrack"><i id="stueckFill"></i></div>
-<div class="stueckBedienung">
-<div class="speed"><button id="stueckMinus" aria-label="4 BPM langsamer">−</button><b><span id="stueckTempo"></span> BPM</b><button id="stueckPlus" aria-label="4 BPM schneller">+</button></div>
-<button id="stueckPlay" class="circle" aria-label="Abspielen"><svg><use href="#play"/></svg></button>
-</div>
-<div class="stueckOptionen"><label><input type="checkbox" id="stueckKlick"> Metronom</label><label><input type="checkbox" id="stueckBand" checked> Begleitung</label></div>
-<p id="stueckStatus" class="stueckStatus" role="status"></p>
-</div>
-<div id="stueckHoeren" hidden><p class="stueckStatus">Wähle zwei Takte, spiel sie ins Mikrofon. Daniel sagt dir danach, welcher Takt wackelt.</p><div id="stueckFenster" class="stueckTeile" role="group" aria-label="Takte wählen"></div><div id="stueckMessung"></div></div>
-<details id="stueckTipps" class="stueckTipps" hidden><summary>Tipps vom Lehrer</summary><ol></ol></details>
-<a id="stueckLink" class="text" hidden></a>
-<p class="stueckFuss">Daniel zählt vor jedem Durchgang ein. Ein Teil läuft in Schleife, bis du stoppst.</p>
-</div>
+  <div class="row stueckHead">
+    <button id="stueckZurueck" aria-label="Alle Stücke" hidden><svg><use href="#next"/></svg></button>
+    <div><h2 id="stueckKopf">Ganze Stücke</h2><p id="stueckArt" class="stueckArt"></p></div>
+    <button class="dismiss" aria-label="Stücke schliessen"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="stueckListe" class="stueckListe"></div>
+  <div id="stueckSpieler" hidden>
+    <div id="stueckModus" class="stueckModus" role="group" aria-label="Übeart">
+      <button data-modus="mit">Mitspielen</button><button data-modus="vor">Vor &amp; nach</button><button data-modus="hoer">Timing-Test</button>
+    </div>
+    <div class="stNavigation">
+      <select id="stueckTeile" aria-label="Ganzes Stück oder Teil wiederholen"></select>
+      <button id="stVor" aria-label="Voriger Takt"><svg><use href="#next"/></svg></button>
+      <select id="stTakt" aria-label="Zum Takt springen"></select>
+      <button id="stNach" aria-label="Nächster Takt"><svg><use href="#next"/></svg></button>
+    </div>
+    <div id="stTab" aria-label="Tabulatur"></div>
+    <div class="stueckTrack"><i id="stueckFill"></i></div>
+    <div id="stueckSpielen">
+      <div class="stueckBedienung">
+        <button id="stueckPlay" aria-label="Abspielen"><svg><use href="#play"/></svg></button>
+        <div class="speed"><button id="stueckMinus" aria-label="4 BPM langsamer">−</button><b><span id="stueckTempo"></span> BPM</b><button id="stueckPlus" aria-label="4 BPM schneller">+</button></div>
+        <button id="stLangsam" aria-label="Halbes Tempo" aria-pressed="false">½×</button>
+        <button id="stLoop" aria-label="Einen Takt wiederholen" aria-pressed="false"><svg><use href="#loop"/></svg>1</button>
+      </div>
+      <p id="stueckStatus" class="stueckStatus" role="status"></p>
+      <div class="stueckOptionen">
+        <label><input type="checkbox" id="stueckKlick"> Klick</label>
+        <label><input type="checkbox" id="stueckBand" checked> Begleitung</label>
+        <select id="stSpur" aria-label="Hörbare Stimmen">
+          <option value="alles">Alle Stimmen</option><option value="puls">Nur Percussion</option>
+          <option value="saiten">Nur Gitarre</option><option value="klick">Nur Klick</option>
+        </select>
+      </div>
+      <div id="stLehrer" hidden>
+        <button id="stTipp" aria-label="Spielhinweis anhören"><svg><use href="#speaker"/></svg></button>
+        <p id="stFinger"></p>
+      </div>
+    </div>
+    <div id="stueckHoeren" hidden>
+      <div id="stueckFenster" class="stueckTeile" role="group" aria-label="Testlänge">
+        <button data-takte="1">1 Takt</button><button data-takte="2">2 Takte</button><span id="stBest"></span>
+      </div>
+      <div id="stueckMessung"></div>
+      <p class="stueckFuss">Mit Kopfhörern spielen. Gemessen wird der Zeitpunkt der Anschläge. Tonhöhe und Griff bleiben hier unbewertet. Der Ton bleibt auf deinem Gerät.</p>
+    </div>
+    <details id="stHilfe"><summary>Tabs lesen &amp; Spielweise</summary>
+      <p id="stueckHinweis"></p>
+      <p>Oben steht die dünne e-Saite, unten die dicke E-Saite. Zahlen zeigen die Bünde, 0 bedeutet leer. Spiele übereinander stehende Zahlen zusammen. Eine freie Spalte bedeutet weiterzählen.</p>
+      <p><b>K</b> Kick · <b>N</b> Snare · <b>T</b> Tap · <b>g</b> leiser Tap · <b>S</b> Slap · <b>X</b> Snap</p>
+      <p>Tippe bei gestoppter Musik auf eine Note, um sie zu hören. Wähle einen Teil für eine Schleife. Mit ↻ 1 wiederholst du den aktuellen Takt. „Vor &amp; nach“ lässt dir nach jedem Takt Platz zum Antworten.</p>
+    </details>
+    <details id="stueckTipps" class="stueckTipps" hidden><summary>Tipps vom Lehrer</summary><ol></ol></details>
+    <a id="stueckLink" class="text" hidden></a>
+    <div id="stMaterial" hidden><a href="gitarrenstudio-assets/Profi-Stuecke-Tabs.pdf" download>Alle Profi-Tabs · PDF</a><a id="stMp3" download>Stück · MP3</a></div>
+  </div>
 </dialog>
 <dialog id="griffStudio" aria-labelledby="griffTitel">
   <div class="griffReihe"><div><small class="griffKopf">DANIEL · LIVE</small><h2 id="griffTitel" tabindex="-1" autofocus>Akkordtrainer</h2></div>
@@ -412,7 +450,7 @@
 <script src="gitarrenstudio-assets/profistimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/proficoach.js?v=1"></script>
 <script src="gitarrenstudio-assets/profi.js?v=3"></script>
-<script src="gitarrenstudio-assets/beatcheck.js?v=8"></script>
+<script src="gitarrenstudio-assets/beatcheck.js?v=9"></script>
 <script src="gitarrenstudio-assets/drummingbeat.js?v=1"></script>
 <script src="gitarrenstudio-assets/akustik.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/klang.js?v=3"></script>
@@ -426,21 +464,23 @@
 <script src="gitarrenstudio-assets/artikulation.js?v=1"></script>
 <script src="gitarrenstudio-assets/lehrerlippen.js?v=4"></script>
 <script src="gitarrenstudio-assets/daniellader.js?v=2"></script>
-<script src="gitarrenstudio-assets/unterricht.js?v=14"></script>
+<script src="gitarrenstudio-assets/unterricht.js?v=15"></script>
 <script src="gitarrenstudio-assets/bewegung.js?v=16"></script>
 <script src="gitarrenstudio-assets/zeitlupe.js?v=7"></script>
 <script src="gitarrenstudio-assets/livelehrer.js?v=7"></script>
 <script src="gitarrenstudio-assets/livestimme.js?v=2" defer></script>
 <script src="gitarrenstudio-assets/trommel.js?v=2"></script>
-<script src="gitarrenstudio-assets/stuecke.js?v=4"></script>
+<script src="gitarrenstudio-assets/profistuecke.js?v=1"></script>
+<script src="gitarrenstudio-assets/stueckstimme.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/stuecke.js?v=5"></script>
 <script src="gitarrenstudio-assets/ue5.js?v=3"></script>
 <script src="gitarrenstudio-assets/lehrertipps.js?v=3"></script>
 <script src="gitarrenstudio-assets/fragdaniel.js?v=3"></script>
 <script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/grifftrainer.js?v=2"></script>
-<script src="gitarrenstudio-assets/livebegleiter.js?v=3"></script>
-<script src="gitarrenstudio-assets/studio.js?v=27"></script>
+<script src="gitarrenstudio-assets/livebegleiter.js?v=4"></script>
+<script src="gitarrenstudio-assets/studio.js?v=28"></script>
 <script src="gitarrenstudio-assets/stundenstimme.js?v=1" defer></script>
 <script src="gitarrenstudio-assets/lob.js?v=3" defer></script>
 <script src="gitarrenstudio-assets/stimme.js?v=3" defer></script>

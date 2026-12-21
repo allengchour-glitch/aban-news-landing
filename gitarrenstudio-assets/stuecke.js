@@ -1,6 +1,6 @@
 /* Ganze Stücke üben: Teile hintereinander, ein Teil in Schleife, Tempo, Daniel zählt ein.
-   Ein Takt = 8 Achtel. Zeichen wie im Kurs: K Kick, T Tap, g leiser Tap, N Snare,
-   E/A/D Akkord, 0–6 Ton (0 H, 1 C, 2 D, 3 E, 4 F, 5 G, 6 A), «.» Pause.
+   Ein Takt hat 8, 12 oder 16 Schritte. Zeichen wie im Kurs: K Kick, T Tap, g leiser Tap, N Snare,
+   E/A/D Akkord, 0–6 Ton (0 H, 1 C, 2 D, 3 E, 4 F, 5 G, 6 A), «.» kein neuer Anschlag.
    Nur eigene Stücke, Begleitungen und gemeinfreie Melodien (keine geschützten Lieder). */
 window.STUECKE = Object.freeze([
   {id:'auftritt', titel:'Erster Auftritt', art:'Eigenes Stück', bpm:80, begleitung:true,
@@ -40,162 +40,441 @@ window.STUECKE = Object.freeze([
    hinweis:'Ludwig van Beethoven, 9. Sinfonie (1824). Fast nur Nachbartöne: ideal für saubere Wechsel.',
    teile:[
     {name:'Zeile 1', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','3..2.2..']},
-    {name:'Zeile 2', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','2..1.1..']}]}
+    {name:'Zeile 2', mal:1, takte:['3.3.4.5.','5.4.3.2.','1.1.2.3.','2..1.1..']}]},
+  ...(window.PROFISTUECKE || [])
 ]);
 
 window.Stuecke = (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  let stueck = null, teil = -1, bpm = 0, laeuft = false, karte = [], modus = 'mit', fenster = 0;
-  // Vormachen: nach jedem Takt ein leerer Takt zum Nachspielen.
-  const vormachen = liste => liste.map(k => k.muster + '........').join('');
-  // Zuhören: Beatcheck misst ein oder zwei Takte. Melodietöne zählen als Anschlag (T).
-  const fensterListe = (s, nur) => {
-    const takte = ablauf(s, nur < 0 ? 0 : nur).map(k => k.muster);
-    const out = [];
-    for (let i = 0; i < takte.length; i += 2) {
-      const paar = takte.slice(i, i + 2).join('').replace(/[0-6F]/g, 'T');
-      if (/[KTgSNXEAD]/.test(paar) && !out.some(f => f.muster === paar)) out.push({von: i + 1, bis: Math.min(takte.length, i + 2), muster: paar});
-    }
-    return out;
-  };
-  // Wie ein Lehrer: den schwächsten Takt benennen und ein Tempo vorschlagen.
-  function urteil(result, tempo, f) {
-    const takte = [0, 1].map(() => ({ok: 0, early: 0, late: 0, miss: 0, n: 0, summe: 0}));
-    for (const r of result) { const t = takte[r.index < 8 ? 0 : 1]; t[r.kind]++; t.n++; if (r.delta !== null) t.summe += r.delta; }
-    const alle = result.length, ok = result.filter(r => r.kind === 'ok').length;
-    const schwach = takte.map((t, i) => ({...t, nr: f.von + i})).filter(t => t.n).sort((a, b) => (a.ok / a.n) - (b.ok / b.n))[0];
-    const langsamer = Math.max(30, tempo - 8);
-    if (ok === alle) return {stimme: 36, message: 'Sauber gespielt, alles im Takt. Nimm das nächste Taktpaar oder werde schneller.', nextBpm: Math.min(140, tempo + 4)};
-    if (ok / alle >= .8) return {stimme: 37, message: 'Sehr gut. Nur Takt ' + schwach.nr + ' wackelt noch. Spiel ihn zweimal bewusst langsam.'};
-    const grund = schwach.miss >= Math.max(schwach.early, schwach.late) ? 'fehlen Schläge' : schwach.early > schwach.late ? 'kommst du zu früh' : 'kommst du zu spät';
-    const stimme = grund.includes('früh') ? 38 : grund.includes('spät') ? 39 : 40;
-    return {stimme, message: 'In Takt ' + schwach.nr + ' ' + grund + '. Übe ihn bei ' + langsamer + ' BPM, dann wieder bei ' + tempo + '.'};
-  }
-  const ablauf = (s, nur) => {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
+  const namen = {K:'Kick', N:'Snare', S:'Slap', X:'Snap', g:'Leiser Tap', T:'Tap', F:'Schnipsen', E:'Em', A:'Am', D:'D'};
+  const silben = {8:['','&'], 12:['','te','le'], 16:['','e','&','a']};
+  const zaehlzeit = (i, steps) => (1 + Math.floor(i % steps / (steps / 4))) + silben[steps][i % (steps / 4)];
+  const schritte = s => s.steps || 8;
+  const ablauf = (s, nur = -1) => {
     const liste = [];
-    s.teile.forEach((t, i) => { if (nur < 0 || nur === i) for (let m = 0; m < t.mal; m++) t.takte.forEach(k => liste.push({teil: i, muster: k})); });
-    return liste;
+    s.teile.forEach((t, teil) => {
+      for (let m = 0; m < t.mal; m++)
+        for (const muster of t.takte) liste.push({teil, muster, nr:liste.length + 1});
+    });
+    return nur < 0 ? liste : liste.filter(k => k.teil === nur);
   };
-  const dauer = (s, tempo) => Math.round(ablauf(s, -1).length * 4 * 60 / tempo);
-  function liste() {
-    $('stueckListe').innerHTML = STUECKE.map(s =>
-      '<button data-stueck="' + s.id + '"><span><strong>' + s.titel + '</strong><small>' + s.art + ' · ' + s.bpm + ' BPM · ' +
-      Math.max(1, Math.round(dauer(s, s.bpm) / 10) * 10) + ' s</small></span><svg><use href="#next"/></svg></button>').join('');
+  const dauer = (s, tempo) => Math.round(ablauf(s).length * 240 / tempo);
+  const vormachen = liste => liste.map(k => k.muster + '.'.repeat(k.muster.length)).join('');
+  const spur = (muster, art) => muster.replace(/[^.]/g, k => {
+    const saite = /[0-6EAD]/.test(k);
+    return art === 'klick' || art === 'puls' && saite || art === 'saiten' && !saite ? '.' : k;
+  });
+  // Eine Position im Takt entspricht immer einer Spalte, auch bei Triolen.
+  function spalte(key) {
+    const ton = window.SAITE[key];
+    const griff = window.Sound.tab[key];
+    const tab = griff || (ton ? String(ton.fret).padStart(ton.string).padEnd(6) : '      ');
+    const beschreibung = ton ? ton.name + ' · Saite ' + ton.string + (ton.fret ? ' · Bund ' + ton.fret : ' · leer')
+      : griff ? namen[key] + ' · ab Saite ' + griff.trimEnd().length : namen[key] || '';
+    return {tab, beschreibung, zeichen:griff ? namen[key] : ton || key === '.' ? '' : key};
   }
-  let tipps = null;
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+
+  function urteil(result, tempo, f, extra = []) {
+    const steps = f.steps || 8;
+    const fehler = result.filter(r => r.kind !== 'ok');
+    if (!result.length) return {message:'Versuche es noch einmal mit einem hörbaren Anschlag.'};
+    if (!fehler.length) {
+      if (extra.length) return {message:'Alle Einsätze passen. Ich höre noch ' + extra.length +
+        (extra.length === 1 ? ' zusätzlichen Anschlag.' : ' zusätzliche Anschläge.') + ' Dämpfe die Saiten in den Lücken und wiederhole das Tempo.'};
+      return {stimme:36, message:'Alle Anschläge im Puls. Nimm den nächsten Abschnitt oder steigere das Tempo.',
+        nextBpm:Math.min(140, tempo + 4)};
+    }
+    // Nach Anteil unsauberer Einsätze vergleichen, damit dichte Takte nicht benachteiligt sind.
+    const teile = [0,1].map(i => {
+      const hits = result.filter(r => Math.floor(r.index / steps) === i);
+      const falsch = hits.filter(r => r.kind !== 'ok');
+      return {falsch, nr:f.von + i, anteil:falsch.length / (hits.length || 1)};
+    });
+    const t = teile[0].anteil >= teile[1].anteil ? teile[0] : teile[1];
+    const zahl = art => t.falsch.filter(r => r.kind === art).length;
+    const art = ['miss','early','late'].sort((a,b) => zahl(b)-zahl(a))[0];
+    const r = t.falsch.find(r => r.kind === art);
+    const wo = 'Takt ' + t.nr + ' auf ' + zaehlzeit(r.index, steps);
+    const grund = art === 'miss' ? 'fehlt der Anschlag' : 'kommst du zu ' + (art === 'early' ? 'früh' : 'spät');
+    const langsamer = Math.max(30, tempo - 8);
+    const fast = fehler.length <= .2 * result.length && !extra.length;
+    return {takt:t.nr, ueben:fast ? tempo : langsamer, stimme:fast ? 37 : {miss:40,early:38,late:39}[art],
+      message:'In ' + wo + ' ' + grund + '. ' + (fast ? 'Übe diese Stelle zweimal einzeln.' :
+        'Spiel den Takt erst bei ' + langsamer + ' BPM, dann bei ' + tempo + '.')};
+  }
+
+  let stueck = null, takte = [], teil = -1, nr = 1, bpm, modus = 'mit', einzeln = false, test = 2;
+  let lauf = 0, spielt = false, fortschritt = {}, licht = null;
+  const speicher = s => 'aban.stueck.1.' + s.id;
+  function lesen(s) {
+    try {
+      const daten = JSON.parse(localStorage.getItem(speicher(s)));
+      if (daten && typeof daten === 'object' && Array.isArray(daten.best)) return daten;
+    } catch (_) {}
+    return {best:[]};
+  }
+  function merken() {
+    if (!stueck) return;
+    fortschritt.bpm = bpm;
+    fortschritt.nr = nr;
+    try { localStorage.setItem(speicher(stueck), JSON.stringify(fortschritt)); } catch (_) {}
+  }
+  const zeit = sek => Math.floor(sek/60) + ':' + String(sek%60).padStart(2,'0');
+  function liste() {
+    const zeile = s => {
+      const fort = lesen(s);
+      const takte = ablauf(s).length;
+      const bis = Number.isInteger(fort.nr) && fort.nr > 1 && fort.nr <= takte ? ' · ab Takt ' + fort.nr : '';
+      return '<button data-stueck="' + s.id + '"><span><strong>' + esc(s.titel) + '</strong><small>' +
+        esc(s.art) + ' · ' + s.bpm + ' BPM' + bis + '</small></span><span class="stLaenge">' +
+        zeit(dauer(s,s.bpm)) + '<svg><use href="#next"/></svg></span></button>';
+    };
+    const gruppe = pro => STUECKE.filter(s => !!s.profi === pro).map(zeile).join('');
+    $('stueckListe').innerHTML = (window.PROFISTUECKE?.length ?
+      '<h3>Profi · Originalstücke</h3>' + gruppe(true) : '') + '<h3>Zum Einstieg &amp; Mitspielen</h3>' + gruppe(false);
+  }
+  let tipps;
   function tippsLaden() {
     if (!tipps) tipps = fetch('gitarrenstudio-assets/tipps-stuecke.json?v=2').then(r => r.ok ? r.json() : {}).catch(() => ({}));
     return tipps;
   }
-  async function tippsZeigen() {
-    const box = $('stueckTipps'), id = stueck?.id, j = await tippsLaden(), t = j[id];
-    if (!box || stueck?.id !== id) return;
-    box.hidden = !t?.length;
-    if (t?.length) box.querySelector('ol').innerHTML = t.map((x, i) => '<li data-art="' + esc(x.art) + '"><em>' + esc(x.art) + '</em> ' + esc(x.text) +
+  async function tippsZeigen(s) {
+    const box = $('stueckTipps');
+    box.hidden = true;
+    box.querySelector('ol').replaceChildren();
+    if (s.profi) return;
+    const t = (await tippsLaden())[s.id];
+    if (s !== stueck || !t?.length) return;
+    box.querySelector('ol').innerHTML = t.map((x,i) => '<li data-art="' + esc(x.art) + '"><em>' + esc(x.art) + '</em> ' + esc(x.text) +
       ' <button class="text tippHoeren" data-stueck-tipp="' + i + '" aria-label="Tipp anhören">Hören</button></li>').join('');
+    box.hidden = modus === 'hoer';
   }
-  // Nach dem Zuhören: ein Tipp, der zum Fehler passt.
-  async function tippFuer(stimme) {
-    const t = (await tippsLaden())[stueck?.id];
-    if (!t?.length) return '';
-    const art = {36: 'Mut', 37: 'Hören', 38: 'Tempo', 39: 'Tempo', 40: 'Häufiger Fehler'}[stimme] || 'Übe-Idee';
-    return (t.find(x => x.art === art) || t[0]).text;
+  const aktuell = () => takte[nr - 1];
+  const abschnitt = () => stueck.teile[aktuell().teil];
+  const auswahl = () => teil < 0 ? takte : takte.filter(t => t.teil === teil);
+  const testlaenge = () => Math.min(test, auswahl().at(-1).nr - nr + 1);
+  function tafel(k, noch = false) {
+    const steps = k.muster.length;
+    let html = '<div class="stBlatt' + (noch ? ' stWeiter' : '') + '" data-nr="' + k.nr + '">' +
+      '<div class="stZeile"><b>' + k.nr + '</b> ' + esc(stueck.teile[k.teil].name) +
+      '<span>' + (noch ? 'Danach' : '4/4') + '</span></div><div class="stSystem">' +
+      '<div class="stSaite"><small></small><strong></strong>' + [...'eHGDAE'].map(s => '<i>' + s + '</i>').join('') + '</div>';
+    for (let i=0; i<steps; i++) {
+      const key = k.muster[i], sp = spalte(key);
+      const sub = silben[steps][i % (steps/4)];
+      const label = 'Takt ' + k.nr + ' auf ' + zaehlzeit(i,steps) + ' · ' + sp.beschreibung;
+      const tag = key !== '.' && modus !== 'hoer' ? 'button' : 'div';
+      html += '<' + tag + ' class="stSpalte' + (sub ? '' : ' stSchlag') + '" data-key="' + key + '"' +
+        (tag === 'button' ? ' aria-label="' + esc(label) + '"' : '') + '><small>' +
+        (sub || zaehlzeit(i,steps)) + '</small><strong>' + sp.zeichen + '</strong>' +
+        [...sp.tab].map(z => z === ' ' ? '<i></i>' : '<i><b>' + z + '</b></i>').join('') + '</' + tag + '>';
+    }
+    return html + '</div></div>';
   }
-  function zeigen() {
-    $('stueckListe').hidden = !!stueck; $('stueckSpieler').hidden = !stueck;
-    if (!stueck) return;
-    tippsZeigen();
-    $('stueckTitel').textContent = stueck.titel;
-    $('stueckArt').textContent = stueck.art;
-    $('stueckHinweis').textContent = stueck.hinweis;
-    $('stueckTempo').textContent = bpm;
-    $('stueckBand').parentElement.hidden = !stueck.begleitung;
-    const link = $('stueckLink'); link.hidden = !stueck.link;
-    if (stueck.link) { link.href = stueck.link; link.textContent = stueck.linkText; }
-    $('stueckTeile').innerHTML = '<button data-teil="-1" aria-pressed="' + (teil < 0) + '">Ganzes Stück</button>' +
-      stueck.teile.map((t, i) => '<button data-teil="' + i + '" aria-pressed="' + (teil === i) + '">' + t.name + (t.mal > 1 ? ' ×' + t.mal : '') + '</button>').join('');
-    $('stueckModus').querySelectorAll('[data-modus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modus === modus)));
-    const hoer = modus === 'hoer';
-    $('stueckSpielen').hidden = hoer; $('stueckHoeren').hidden = !hoer;
-    if (hoer) hoeren(); else { try { window.Beatcheck?.close(); } catch (_) {} }
-    if (!laeuft) $('stueckStatus').textContent = modus === 'vor' ? 'Daniel spielt einen Takt vor, im leeren Takt danach spielst du ihn nach.' : '';
-    $('stueckPlay').setAttribute('aria-label', laeuft ? 'Stoppen' : 'Abspielen');
-    $('stueckPlay').firstElementChild.firstElementChild.setAttribute('href', laeuft ? '#stop' : '#play');
-    $('stueckPlay').classList.toggle('laeuft', laeuft);
+  function lichtAn(i) {
+    licht?.classList.remove('stJetzt');
+    licht = i < 0 ? null : $('stTab').querySelectorAll('.stSpalte')[i];
+    licht?.classList.add('stJetzt');
+  }
+  function blatt(folge) {
+    const k = aktuell(), teil = abschnitt();
+    $('stTakt').value = nr;
+    $('stVor').disabled = nr === 1;
+    $('stNach').disabled = nr === takte.length;
+    $('stueckFill').style.width = ((nr-1)/takte.length*100) + '%';
+    $('stFinger').textContent = teil.tipp || '';
+    $('stLehrer').hidden = !teil.tipp;
+    if (folge === undefined) folge = modus === 'hoer' ? (testlaenge() > 1 && takte[nr])
+      : !einzeln && auswahl().find(t => t.nr === nr + 1);
+    licht = null;
+    $('stTab').innerHTML = tafel(k) + (folge && folge !== k ? tafel(folge, true) : '');
+  }
+  function bestwert() {
+    const werte = Array.from({length:testlaenge()}, (_,i) => fortschritt.best[nr-1+i] || 0);
+    const min = Math.min(...werte);
+    $('stBest').textContent = min > 0 ? 'Im Puls · ' + min + ' BPM' : 'Nur Timing';
   }
   function hoeren() {
-    const liste = fensterListe(stueck, teil);
-    if (fenster >= liste.length) fenster = 0;
-    $('stueckFenster').innerHTML = liste.map((f, i) => '<button data-fenster="' + i + '" aria-pressed="' + (i === fenster) + '">Takt ' + f.von + (f.bis > f.von ? '–' + f.bis : '') + '</button>').join('');
-    const f = liste[fenster]; if (!f || !window.Beatcheck) return;
-    const tempo = Math.max(30, Math.min(140, bpm));
-    Beatcheck.open($('stueckMessung'), {pattern: f.muster, bpm: tempo, steps: 8, title: stueck.titel, click: true,
-      onGrade: ({result}) => {
-        const u = urteil(result, tempo, f);
-        try { if (u.stimme && window.Sound) Sound.voice(u.stimme).catch(() => {}); } catch (_) {}
-        tippFuer(u.stimme).then(t => {
-          if (!t) return;
-          const p = document.createElement('p'); p.className = 'tippVersuch'; p.innerHTML = '<b>Tipp vom Lehrer</b> ' + esc(t);
-          $('stueckMessung').append(p);
-        });
-        return {message: u.message, nextBpm: u.nextBpm};
+    const anzahl = testlaenge(), token = lauf;
+    const pattern = takte.slice(nr-1,nr-1+anzahl).map(k => k.muster).join('');
+    const steps = schritte(stueck);
+    $('stueckFenster').querySelectorAll('[data-takte]').forEach(b => {
+      b.setAttribute('aria-pressed', Number(b.dataset.takte) === anzahl);
+      b.disabled = Number(b.dataset.takte) === 2 && nr === auswahl().at(-1).nr;
+    });
+    bestwert();
+    const f = {von:nr, steps};
+    Beatcheck.open($('stueckMessung'), {pattern, steps, firstBar:nr, bpm:Math.min(140,bpm), title:stueck.titel, click:true,
+      onStep:i => { if (lauf === token) lichtAn(i); },
+      onGrade:({result,extra,bpm:tempo}) => {
+        if (lauf !== token) return;
+        const u = urteil(result,tempo,f,extra);
+        if (u.stimme === 36) {
+          for (let i=0; i<anzahl; i++) {
+            const j = nr-1+i;
+            fortschritt.best[j] = Math.max(fortschritt.best[j] || 0, tempo);
+          }
+          merken(); bestwert();
+        }
+        if (u.stimme) Sound.voice(u.stimme).catch(() => {});
+        if (stueck.profi && u.stimme !== 36) u.message += ' ' + stueck.teile[takte[(u.takt || nr)-1].teil].tipp;
+        if (!stueck.profi && u.stimme) {
+          const art = {36:'Mut',37:'Hören',38:'Tempo',39:'Tempo',40:'Häufiger Fehler'}[u.stimme];
+          const tipps = $('stueckTipps');
+          const t = !tipps.hidden && tipps.querySelector('[data-art="' + art + '"]');
+          if (t) u.message += ' ' + t.childNodes[1].textContent.trim();
+        }
+        if (u.takt) {
+          u.knopf = 'Takt ' + u.takt + ' üben · ' + u.ueben + ' BPM';
+          u.weiter = () => {
+            aendern(() => {
+              nr = u.takt; bpm = u.ueben; modus = 'mit'; einzeln = true;
+              $('stSpur').value = 'alles';
+            },true);
+            $('stuecke').scrollTop = 0;
+          };
+        } else if (u.stimme === 36 && nr + anzahl <= auswahl().at(-1).nr) {
+          u.knopf = 'Weiter ab Takt ' + (nr+anzahl);
+          u.weiter = () => {
+            aendern(() => { nr += anzahl; bpm = tempo; });
+            $('stuecke').scrollTop = 0;
+          };
+        }
+        return u;
       }});
   }
-  function markieren(i) {
-    const k = karte[i];
-    $('stueckTeile').querySelectorAll('[data-teil]').forEach(b => b.classList.toggle('jetzt', k && Number(b.dataset.teil) === k.teil));
-    const vor = karte.length ? Math.min(1, (i + 1) / karte.length) : 0;
-    $('stueckFill').style.width = (vor * 100) + '%';
+
+  function knopf() {
+    $('stueckPlay').setAttribute('aria-label', spielt ? 'Stoppen' : 'Abspielen');
+    $('stueckPlay').querySelector('use').setAttribute('href', spielt ? '#stop' : '#play');
+    $('stueckPlay').classList.toggle('laeuft', spielt);
+    $('stTipp').disabled = spielt;
+  }
+  function anzeigen() {
+    const hoer = modus === 'hoer';
+    $('stueckModus').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.modus === modus));
+    $('stueckSpielen').hidden = hoer;
+    $('stueckHoeren').hidden = !hoer;
+    $('stueckTeile').value = teil;
+    $('stueckTempo').textContent = bpm;
+    $('stLangsam').setAttribute('aria-pressed', bpm === stueck.bpm / 2);
+    $('stLoop').setAttribute('aria-pressed', einzeln);
+    $('stueckKlick').disabled = $('stSpur').value === 'klick';
+    $('stueckBand').parentElement.hidden = !stueck.begleitung || modus === 'vor' || $('stSpur').value === 'klick';
+    $('stueckTipps').hidden = hoer || stueck.profi || !$('stueckTipps').querySelector('li');
+    $('stueckStatus').textContent = modus === 'vor' ? 'Hör einen Takt, dann spiel ihn nach.' :
+      einzeln ? 'Takt ' + nr + ' in Schleife' : teil >= 0 ? abschnitt().name + ' in Schleife' :
+      nr > 1 ? 'Weiter ab Takt ' + nr + ' von ' + takte.length : 'Vier Schläge zum Einzählen · ' + takte.length + ' Takte';
+    knopf();
+    blatt();
+    if (hoer) hoeren();
   }
   function stopp() {
-    laeuft = false; try { window.Sound?.stop(); } catch (_) {}
-    markieren(-1); $('stueckFill').style.width = '0%'; zeigen();
+    ++lauf;
+    spielt = false;
+    window.Sound?.stop();
+    window.Beatcheck?.close();
+    lichtAn(-1);
+    $('stTipp').setAttribute('aria-pressed',false);
+    knopf();
+  }
+  function aendern(fn, weiter = spielt) {
+    stopp();
+    fn();
+    merken();
+    anzeigen();
+    if (weiter && modus !== 'hoer') spielen();
+  }
+  function springen(ziel) {
+    if (ziel < 1 || ziel > takte.length) return;
+    aendern(() => {
+      nr = ziel;
+      if (teil !== aktuell().teil) teil = -1;
+    });
   }
   async function spielen() {
-    if (laeuft) return stopp();
-    karte = ablauf(stueck, teil);
-    const vor = modus === 'vor';
-    const muster = vor ? vormachen(karte) : karte.map(k => k.muster).join('');
-    laeuft = true; zeigen();
+    if (spielt) return aendern(() => {},false);
+    stopp();
+    const token = lauf, vor = modus === 'vor', steps = schritte(stueck);
+    const loop = einzeln || teil >= 0;
+    const quelle = auswahl();
+    const karte = einzeln ? [aktuell()] : quelle.filter(k => k.nr >= nr);
+    if (loop && !einzeln) karte.push(...quelle.filter(k => k.nr < nr));
+    const noten = vor ? vormachen(karte) : karte.map(k => k.muster).join('');
+    const art = $('stSpur').value;
+    const pattern = spur(noten,art);
+    if (art !== 'klick' && !/[^.]/.test(pattern)) {
+      $('stueckStatus').textContent = 'Diese Spur hat hier Pause. Wähle „Alle Stimmen“.';
+      return;
+    }
+    spielt = true;
+    knopf();
+    const status = $('stueckStatus');
+    status.textContent = 'Ton wird vorbereitet …';
+    let takt = -1;
     try {
-      await Sound.start({pattern: muster, bpm, steps: 8, rounds: teil < 0 ? 1 : Infinity, countIn: true,
-        metronome: !!$('stueckKlick').checked, backing: !vor && !!stueck.begleitung && !!$('stueckBand').checked,
-        onStep: i => {
-          const takt = Math.floor(i / 8);
-          markieren((vor ? Math.floor(takt / 2) : takt) % karte.length);
-          if (vor) $('stueckStatus').textContent = takt % 2 ? 'Jetzt du' : 'Hör zu';
+      await Sound.start({pattern, bpm, steps, rounds:loop ? Infinity : 1, countIn:true,
+        metronome:art === 'klick' || $('stueckKlick').checked,
+        backing:!vor && art !== 'klick' && !!stueck.begleitung && $('stueckBand').checked,
+        onStep:i => {
+          if (token !== lauf) return;
+          if (i < 0) { status.textContent = 'Einzählen · ' + (i+5) + ' / 4'; return; }
+          const pos = Math.floor(i / steps);
+          const index = vor ? Math.floor(pos/2) : pos;
+          if (takt !== pos) {
+            takt = pos;
+            nr = karte[index].nr;
+            blatt(karte[index+1] || (loop ? karte[0] : null));
+            status.textContent = (vor ? (pos % 2 ? 'Jetzt du' : 'Hör zu') : abschnitt().name) +
+              ' · Takt ' + nr + ' / ' + takte.length + (loop ? ' · Schleife' : '');
+          }
+          lichtAn(i % steps);
+          $('stueckFill').style.width = ((nr-1 + (i%steps+1)/steps) * 100 / takte.length) + '%';
         },
-        onDone: () => { laeuft = false; markieren(-1); zeigen(); }});
-    } catch (e) { laeuft = false; zeigen(); $('stueckHinweis').textContent = 'Wiedergabe nicht möglich: ' + e.message; }
+        onDone:() => {
+          if (token !== lauf) return;
+          spielt = false; nr = 1;
+          merken(); anzeigen();
+          status.textContent = 'Bis zum Schluss gespielt · Noch einmal ab Takt 1';
+        }});
+    } catch (_) {
+      if (token !== lauf) return;
+      stopp();
+      status.textContent = 'Ton konnte nicht starten. Bitte erneut versuchen.';
+    }
   }
-  function waehlen(id) { stopp(); try { window.Beatcheck?.close(); } catch (_) {} stueck = STUECKE.find(s => s.id === id) || null; teil = -1; fenster = 0; bpm = stueck ? stueck.bpm : 0; zeigen(); }
-  function oeffnen(id) { $('library')?.open && $('library').close(); $('stuecke').showModal(); if (id) waehlen(id); }
+  function waehlen(id, ab) {
+    merken(); stopp();
+    stueck = STUECKE.find(s => s.id === id) || null;
+    $('stuecke').scrollTop = 0;
+    $('stueckListe').hidden = !!stueck;
+    $('stueckSpieler').hidden = $('stueckZurueck').hidden = !stueck;
+    $('stueckKopf').textContent = stueck?.titel || 'Ganze Stücke';
+    if (!stueck) {
+      $('stueckArt').textContent = 'Tabs zum Mitspielen · mit Tempo & Takt-Test';
+      liste(); return;
+    }
+    const s = stueck;
+    teil = -1; einzeln = false; modus = 'mit'; test = 2;
+    fortschritt = lesen(s);
+    takte = ablauf(s);
+    const start = ab || fortschritt.nr;
+    nr = Number.isInteger(start) && start > 0 && start <= takte.length ? start : 1;
+    bpm = Number.isInteger(fortschritt.bpm) && fortschritt.bpm >= 30 && fortschritt.bpm <= 160 ? fortschritt.bpm : s.bpm;
+    $('stueckArt').textContent = s.art + ' · ' + s.bpm + ' BPM · ' + zeit(dauer(s,s.bpm));
+    $('stueckHinweis').textContent = s.hinweis;
+    $('stHilfe').open = $('stueckTipps').open = false;
+    $('stMaterial').hidden = !s.profi;
+    if (s.profi) $('stMp3').href = 'gitarrenstudio-assets/' + s.id + '.mp3';
+    const link = $('stueckLink');
+    link.hidden = !s.link;
+    if (s.link) { link.href = s.link; link.textContent = s.linkText; }
+    $('stueckTeile').replaceChildren(new Option('Ganzes Stück','-1'),
+      ...s.teile.map((t,i) => new Option('↻ ' + t.name,i)));
+    $('stTakt').replaceChildren(...takte.map(k => new Option('Takt ' + k.nr,k.nr)));
+    const mix = takte.map(t => t.muster).join('');
+    $('stSpur').value = 'alles';
+    const gemischt = /[0-6EAD]/.test(mix) && /[KTgSXN]/.test(mix);
+    for (const i of [1,2]) {
+      const option = $('stSpur').options[i];
+      option.hidden = option.disabled = !gemischt;
+    }
+    tippsZeigen(s); anzeigen();
+  }
+  function oeffnen(id, ab) {
+    if ($('library')?.open) $('library').close();
+    window.Studio?.stop();
+    if (window.Livebegleiter?.hoert || window.Livebegleiter?.wartet) window.Livebegleiter.stoppen(true);
+    waehlen(id,ab);
+    if (!$('stuecke').open) $('stuecke').showModal();
+  }
+  async function hinweis(e) {
+    const b = e.target.closest('[data-stueck-tipp]');
+    if (!b || !stueck || modus === 'hoer') return;
+    if (spielt) aendern(() => {},false);
+    stopp();
+    const i = Number(b.dataset.stueckTipp), token = lauf;
+    const basis = 14000 + STUECKE.indexOf(stueck)*10, ui = window.TippsUI;
+    const t = (await tippsLaden())[stueck?.id]?.[i];
+    if (!t || token !== lauf) return;
+    const bereit = ui && await ui.paket(basis);
+    if (token !== lauf || bereit && ui.spielen(basis+i)) return;
+    window.FragDaniel?.vorlesen(t.text,true);
+  }
   function init() {
     const dlg = $('stuecke'); if (!dlg) return;
-    dlg.addEventListener('click', async e => {
-      const b = e.target.closest('[data-stueck-tipp]'); if (!b) return;
-      const i = Number(b.dataset.stueckTipp), t = (await tippsLaden())[stueck?.id]?.[i];
-      if (!t) return;
-      // Daniels Aufnahme (Paket t14000 + Stück·10), sonst die Browserstimme.
-      const basis = 14000 + STUECKE.indexOf(stueck) * 10, ui = window.TippsUI;
-      if (ui && await ui.paket(basis) && ui.spielen(basis + i)) return;
-      window.FragDaniel?.vorlesen(t.text, true);
-    });
-    liste(); zeigen();
-    $('stueckListe').onclick = e => { const b = e.target.closest('[data-stueck]'); if (b) waehlen(b.dataset.stueck); };
+    dlg.addEventListener('click',hinweis);
+    $('stueckListe').onclick = e => {
+      const b = e.target.closest('[data-stueck]');
+      if (b) waehlen(b.dataset.stueck);
+    };
     $('stueckZurueck').onclick = () => waehlen(null);
-    $('stueckTeile').onclick = e => { const b = e.target.closest('[data-teil]'); if (!b) return; const war = laeuft; stopp(); teil = Number(b.dataset.teil); fenster = 0; zeigen(); if (war) spielen(); };
-    $('stueckPlay').onclick = () => spielen();
-    $('stueckModus').onclick = e => { const b = e.target.closest('[data-modus]'); if (!b) return; stopp(); modus = b.dataset.modus; zeigen(); };
-    $('stueckFenster').onclick = e => { const b = e.target.closest('[data-fenster]'); if (!b) return; fenster = Number(b.dataset.fenster); hoeren(); };
-    $('stueckMinus').onclick = () => { bpm = Math.max(40, bpm - 4); if (laeuft) { stopp(); spielen(); } else zeigen(); };
-    $('stueckPlus').onclick = () => { bpm = Math.min(160, bpm + 4); if (laeuft) { stopp(); spielen(); } else zeigen(); };
+    $('stueckTeile').onchange = () => aendern(() => {
+      teil = Number($('stueckTeile').value);
+      einzeln = false;
+      nr = auswahl()[0].nr;
+    });
+    $('stVor').onclick = () => springen(nr-1);
+    $('stNach').onclick = () => springen(nr+1);
+    $('stTakt').onchange = e => springen(Number(e.target.value));
+    $('stLangsam').onclick = () => aendern(() => { bpm = bpm === stueck.bpm/2 ? stueck.bpm : stueck.bpm/2; });
+    $('stLoop').onclick = () => aendern(() => { einzeln = !einzeln; });
+    $('stueckPlay').onclick = spielen;
+    $('stueckModus').onclick = e => {
+      const b = e.target.closest('[data-modus]');
+      if (b && b.dataset.modus !== modus) aendern(() => { modus = b.dataset.modus; },false);
+    };
+    $('stueckFenster').onclick = e => {
+      const b = e.target.closest('[data-takte]');
+      if (b) aendern(() => { test = Number(b.dataset.takte); });
+    };
+    $('stueckMessung').addEventListener('click', e => {
+      if (e.target.closest('.bc-action')) Sound.stop();
+    },true);
+    $('stueckMinus').onclick = () => aendern(() => { bpm = Math.max(30,bpm-4); });
+    $('stueckPlus').onclick = () => aendern(() => { bpm = Math.min(160,bpm+4); });
+    $('stueckKlick').onchange = e => { if (spielt) Sound.clicks(e.target.checked); };
+    $('stueckBand').onchange = $('stSpur').onchange = () => aendern(() => {});
+    $('stTab').onclick = e => {
+      const b = e.target.closest('button[data-key]');
+      if (!b || spielt || modus === 'hoer') return;
+      stopp();
+      const token = lauf;
+      licht = b; licht.classList.add('stJetzt');
+      $('stueckStatus').textContent = b.getAttribute('aria-label');
+      Sound.pad(b.dataset.key).catch(() => {
+        if (token === lauf) $('stueckStatus').textContent = 'Bitte den Ton erneut antippen.';
+      });
+    };
+    $('stTipp').onclick = async () => {
+      const an = $('stTipp').getAttribute('aria-pressed') === 'true';
+      stopp();
+      if (an) return;
+      const token = lauf;
+      const ende = () => { if (token === lauf) $('stTipp').setAttribute('aria-pressed',false); };
+      $('stTipp').setAttribute('aria-pressed',true);
+      try { await Sound.voice(1000 + 20*PROFISTUECKE.indexOf(stueck) + aktuell().teil, ende); }
+      catch (_) { ende(); if (token === lauf) $('stueckStatus').textContent = 'Spieltipp gerade nur als Text verfügbar.'; }
+    };
     $('stueckOeffnen').onclick = () => oeffnen(null);
     dlg.querySelector('.dismiss').onclick = () => dlg.close();
-    dlg.addEventListener('close', () => { stopp(); try { window.Beatcheck?.close(); } catch (_) {} });
+    dlg.addEventListener('close', () => {
+      if (dlg.open) return;
+      merken(); stopp(); stueck = null;
+      const url = new URL(location.href);
+      if (url.searchParams.has('stueck')) {
+        url.searchParams.delete('stueck'); url.searchParams.delete('takt');
+        history.replaceState(history.state,'',url);
+      }
+    });
+    window.addEventListener('pagehide', () => { if (dlg.open) { merken(); stopp(); } });
+    window.addEventListener('pageshow', e => { if (dlg.open && stueck && e.persisted) anzeigen(); });
+    const params = new URL(location.href).searchParams;
+    const id = params.get('stueck');
+    if (id === 'profi' || STUECKE.some(s => s.id === id)) oeffnen(id,Number(params.get('takt')));
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  return Object.freeze({ablauf, dauer, vormachen, fensterListe, urteil, oeffnen});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init); else init();
+  return Object.freeze({ablauf, dauer, vormachen, urteil, spalte, spur, zaehlzeit, oeffnen});
 })();

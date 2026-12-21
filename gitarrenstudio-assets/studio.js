@@ -896,6 +896,7 @@
       index:cells.findIndex(c=>c.classList.contains('on'))})
   });
   window.Studio=Object.freeze({
+    stop,
     coachInfo(){
       const last=pro?ProfiCoach.zuletzt(data,nr,bar):null;
       return {pro:pro||l.level>=2||!!l.solo||document.body.classList.contains('fortgeschritten'),
