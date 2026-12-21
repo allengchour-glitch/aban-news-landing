@@ -97,9 +97,10 @@ Befund nebenbei: In der Umgebung stehen `METRICOOL_BLOG_ID` und `METRICOOL_USER_
 2. Routine: «Metricool-Runde wöchentlich» (Montag) an eine bestehende Montags-Routine hängen oder neu anlegen, Text = `dropship/metricool_runde_prompt.txt`.
    Für die Zeiten nicht zwingend (der Aufseher frischt per REST auf), aber nötig für Kennzahlen und die Prüfung der Entscheide.
 3. Die 7 geplanten YouTube-Shorts 22.–28.12. um 07:20 (Slots `youtube-2026122xT0620`): belassen (erwartet 2–3 Kontingent-Fehler, ⚠️ bis 28.12.) oder auf 10:05
-   verschieben. Einen Repo-Weg zum Verschieben gibt es noch nicht (der ERSETZE-Weg des Posters behält den Termin).
+   verschieben. Weg seit 22:40 UTC: Post in Metricool zurückziehen, der Vorlauf setzt den offenen Slot auf 10:05 um (Nachtrag dritte Runde).
 4. Nachmessung um den 04.01.2027 (Erinnerung anlegen): YouTube-Fehler seit 29.12. (Soll 0) und Median der Reels 18:15 gegen 20:15 (Planer + Analytics).
-   Bei Verschlechterung im Schnappschuss das Format auf die Zeiten vom 18.10. zurückstellen.
+   Bei Verschlechterung der Reels im Schnappschuss `reel_igfb` auf die Zeiten vom 18.10. zurückstellen. YouTube nie auf 07:20 zurück (Sperrfenster):
+   nur auf eine Zeit ausserhalb 05:00–09:05, mit Entscheid und Beleg.
 5. Kein Prozess-Neustart nötig: `social_vorlauf.py` startet je Lauf neu, `engine_keepalive.sh` wurde atomar ersetzt (der laufende Durchgang las die alte Fassung zu Ende).
    `social_autopilot.sh` ist unverändert.
 6. Journal-Eintrag und Index-Zeile in CLAUDE.md.
@@ -133,10 +134,41 @@ Nichts gepostet, kein Metricool-Schreibzugriff (ein Konnektor-Lesezugriff für Y
   (21.11.–20.12.) im Schnappschuss nachgetragen; YTEV01/04/02 beim selben Abruf unverändert bestätigt.
 - **Tests:** `metricool_zeiten.py --selbsttest` 72 → 96 Prüfungen, `--mutation` 38/38 → 59/59, `social_vorlauf.py --selbsttest` 133 → 145 Prüfungen
   (gibt jetzt die Zahl aus), `metricool_planer_wache.py --selbsttest` grün. Die drei Einträge in `tools/taegliche_pruefungen.py` über den echten Startweg ✅.
-- **Rückbau** (Prüfer-Befund): nur über den Schnappschuss (Format auf die Zeiten vom 18.10. zurückstellen, danach `--selbsttest`), nie per
+- **Rückbau** (Prüfer-Befund): nur über den Schnappschuss (`reel_igfb` auf die Zeiten vom 18.10. zurückstellen, danach `--selbsttest`; YouTube nur auf eine
+  Zeit ausserhalb des Sperrfensters, s. Nachtrag dritte Runde), nie per
   `git checkout` von `social_vorlauf.py`: die Fassung vor dem 21.12. hat keine Tageskappe und legte am 28.12. einen dritten Reel um 20:15 an.
 - **Die 7 YouTube-Shorts 22.–28.12. um 07:20** (gelesen 19:01 UTC): alle PENDING mit autoPublish. Die drei 07:20-Shorts vom 19.–21.12. sind erschienen.
   Einen sicheren Repo-Weg zum Verschieben gibt es nicht: Der ERSETZE-Weg der Poster tauscht den Inhalt per PUT und lässt den Plan-Termin stehen.
   Ein in Metricool gelöschter Post öffnet den Slot wieder, und der Vorlauf füllt ihn zum alten Termin, also wieder um 07:20. `--notbremse` löscht
   alle künftigen Posts, und `--pruefen` kennt das Fenster nicht als Befund. Ein Verschiebe-Weg (PUT nur mit neuem `publicationDate`, Rücklesen,
   Plan-Termin im selben Lauf nachführen) wäre ein eigener Auftrag.
+
+## Nachtrag 21.12.2026, 22:35–22:50 UTC: Prüfer-Befunde der zweiten Runde behoben (Bauer, dritte Runde)
+
+Nichts gepostet, kein Metricool-Schreibzugriff (eine Planer-Lesung für die Simulation), kein Werbekonto berührt, nichts committet. Dateien atomar ersetzt.
+
+- **Blockierend, behoben: wieder geöffnete Slots im Sperrfenster.** Das Fenster galt nur beim Anlegen. Ein Slot im Fenster, der wieder aufging
+  (Prüfer zog den Post zurück, Post in Metricool gelöscht), wurde zum alten Termin neu bedient: `youtube-20261228T0620` um 22:21 UTC wieder um 07:20.
+  Jetzt setzt `social_vorlauf.fenster_umsetzen` jeden OFFENEN künftigen Slot im Fenster auf die Entscheid-Zeit desselben Tages um (YouTube 07:20 → 10:05;
+  Termin und Rasterplatz, der Slot-Name bleibt, `umgesetzt_von` trägt den alten Termin), mit Tageskappe, Planer-Konflikt, Abstand und Versatz wie bei
+  einem neuen Slot. Ohne freien Platz bleibt der Slot liegen und wird nicht bedient: `bedienbar()` lässt Slots im Fenster aus, und `poster_aufruf()`
+  startet keinen Poster mit einem Termin im Fenster. Gefüllte Slots fasst der Vorlauf nicht an.
+  Simulation an einer Kopie des echten Plans mit dem echten Planer (156 Einträge, nur gelesen): Ist-Plan unverändert; 23.12. 07:20 geöffnet → 10:05;
+  alle sieben geöffnet → sieben Mal 10:05, 0 YouTube-Slots im Fenster, kein Zusatz-Slot.
+- **Weg für die 7 YouTube-Shorts 22.–28.12. (noch 07:20, PENDING):** den Post in Metricool zurückziehen (löschen), der nächste Vorlauf-Lauf setzt den Slot
+  auf 10:05 und füllt ihn neu. Das Zurückziehen ist ein Metricool-Schreibzugriff und bleibt ein Entscheid der Sitzung; `--pruefen` meldet das Fenster
+  weiter nicht als Befund (ein solcher Befund würde die Posts automatisch löschen).
+- **Autopilot ohne PUBLISH_AT:** `metricool_tiktok_post.mjs` wählte nach Ablauf der Vorlauf-Drossel die beste Stunde der nächsten 6 h, ohne das Fenster
+  zu kennen. Die Wahl steht jetzt in `automation/lib/sperrfenster.mjs` (`besteStunde`): Zeiten im Fenster des Netzes scheiden aus, «jetzt» im Fenster
+  wird zum Fensterende (09:05). Sind die Regeln unlesbar, gilt für YouTube die Notfall-Regel 05:00–09:05. `social_autopilot.sh` ist unverändert.
+- **H6 und Rückbau:** H6 vergleicht den Rückfall jetzt mit der Sollform (`rueckfall_erwartet`: Raster 18.10., Zeit im Fenster → Entscheid-Zeit) statt mit
+  dem Schnappschuss-Raster; ein zweiter gültiger YouTube-Entscheid oder ein Schnappschuss ohne YouTube-Zeile macht den Test nicht mehr rot.
+  Der Rückbau «Format auf die Zeiten vom 18.10. zurückstellen» gilt nur für `reel_igfb`. YouTube lässt sich nur auf eine Zeit AUSSERHALB 05:00–09:05
+  stellen; 07:20 im Schnappschuss macht `--selbsttest` (H2, H3) zu Recht rot und der Vorlauf plante nur noch 16:05.
+- **Zeitgrenze:** `METRICOOL-ZEITEN-MUTATION` hat in `tools/taegliche_pruefungen.py` 900 s (78 Mutanten nacheinander; über den echten Startweg 71 s bei Last 15).
+- **Ungefangene Mutanten des Prüfers:** Fensterkanten im Vorlauf ([von, bis), über Mitternacht), Aufseher-Zeile hinter «[ -r … ] &&» (jede Bedingung vor
+  dem Aufruf fällt auf), Variablen-Lint auch für `environ[…]`, «in os.environ», Lesen ohne «or» und in `tools/`. MA3, MB5, MB6, MC4 werden gefangen; MB7 ist gleichwertig.
+- **Tests:** `social_vorlauf.py --selbsttest` 145 → 162 Prüfungen, `metricool_zeiten.py --selbsttest` 96 → 123, `--mutation` 59/59 → 78/78,
+  `lib/sperrfenster_test.mjs` 18 Prüfungen (6 Handmutanten gefangen), `metricool_planer_wache.py --selbsttest` grün, `taegliche_pruefungen.py --selbsttest` 491.
+- **Offen, nicht vom Bauer zu beheben:** die Zeile METRICOOL-ZEITEN steht in `engine_keepalive.sh` auf Zeile 828 von 977; bricht der Aufseher-Lauf
+  (`timeout 300`) vorher ab, fehlt sie ohne Hinweis. Kein Prozess-Neustart nötig (alle geänderten Dateien starten je Lauf neu).

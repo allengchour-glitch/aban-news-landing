@@ -3611,3 +3611,5 @@ gid://shopify/Product/16820004979079	ok	Induktions-Feeder mit Doppelbecher für 
 gid://shopify/Product/16819949437319	ok	Elektrische Nagelfräse mit 35'000 U/min
 gid://shopify/Product/16818670928263	ok	Holz-Kuchen-Set Strawberry für Kinder
 gid://shopify/Product/16820515275143	ok	Herren-Golfschuhe mit Drehverschluss
+gid://shopify/Product/16815841706375	ok	Sofakissen im nordischen Stil (50 x 50 cm)
+gid://shopify/Product/16820387316103	ok	Monitorhalterung aus Aluminium zur Wandmontage

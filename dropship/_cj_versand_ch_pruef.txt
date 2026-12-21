@@ -24536,3 +24536,10 @@ mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed f
 lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+elektrischer-spielball-fur-kleine-bis-mittelgr-618100	2412130932501618600	7	9.63	ok	landeseite
+360-rollende-maus-mit-feder-fur-katzen-622700	2412130227411622900	7	8.38	ok	landeseite
+erweiterbarer-business-rucksack-065856	1784858780790951936	16	28.10	ok	landeseite
+wasserdichte-anti-rutsch-hundeschuhe-620900	2412051318031621100	16	9.10	ok	landeseite
+retro-lederrucksack-fur-herren-120768	2512101048211601800	16	24.27	ok	landeseite

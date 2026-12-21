@@ -1,5 +1,4 @@
-bis=2026-12-23
-deckel=20
-gesamt=20
+bis=2026-12-31
+deckel=3000
 wellen=1
 leer=nein

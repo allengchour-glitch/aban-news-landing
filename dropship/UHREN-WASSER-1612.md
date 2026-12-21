@@ -1,4 +1,4 @@
-# Uhren: Wasseraussagen nur mit Datenblatt-Wert (20.12.2026 22:42 UTC)
+# Uhren: Wasseraussagen nur mit Datenblatt-Wert (21.12.2026 22:46 UTC)
 
 Werkzeug `automation/uhren_wasser_beleg.py`, Regel `automation/data/uhren_wasser_regel.json`.
 
