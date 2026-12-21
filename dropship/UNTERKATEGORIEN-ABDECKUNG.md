@@ -1,4 +1,4 @@
-# Unterkategorien: Wo fehlen Chips? (gemessen 2026-12-15T00:27:57Z)
+# Unterkategorien: Wo fehlen Chips? (gemessen 2026-12-21T00:41:46Z)
 
 Die Chips oben in der App (und die Menü-Unterpunkte im Web) sind die Unterpunkte der Hauptkategorie im Menü `main-menu`. Ein Produkt, das in keiner Unterkollektion (Kind oder Enkel) steht, erreicht man nur über die lange Gesamtliste.
 
@@ -8,43 +8,42 @@ Ausnahmen (Hauptkollektion ist selbst das Thema, kein Befund): `jacken-outdoor` 
 
 | Hauptkategorie | aktiv | ohne Unterkollektion | Anteil | zu grobe Unterkollektion | Befund |
 |---|---:|---:|---:|---|---|
-| 🎁 Geschenke & Weihnachten | 393 | 9 | 2 % | – | ok |
-| Damen | 11757 | 1219 | 10 % | – | ok |
-| Herren | 3940 | 560 | 14 % | – | ok |
-| Schuhe | 4753 | 6 | 0 % | – | ok |
-| Taschen & Rucksäcke | 4007 | 431 | 10 % | – | ok |
-| Schmuck | 2142 | 79 | 3 % | – | ok |
-| Uhren | 3320 | 495 | 14 % | – | ok |
-| Beauty & Pflege | 4705 | 475 | 10 % | – | ok |
-| Küche | 1408 | 0 | 0 % | – | ok |
-| Geschirr | 833 | 0 | 0 % | – | ok |
-| Wohnen & Garten | 3853 | 930 | 24 % | – | ⚠️ |
-| Elektronik | 3486 | 1124 | 32 % | – | ⚠️ |
-| Auto & Motorrad | 551 | 180 | 32 % | – | ⚠️ |
-| Gaming & Gadgets | 372 | 54 | 14 % | – | ok |
-| Kinder & Baby | 3596 | 466 | 13 % | – | ok |
-| Haustiere | 4128 | 172 | 4 % | haustier-hunde | ⚠️ |
+| 🎁 Geschenke & Weihnachten | 400 | 9 | 2 % | – | ok |
+| Damen | 12136 | 1446 | 11 % | – | ok |
+| Herren | 4281 | 813 | 19 % | – | ok |
+| Schuhe | 4994 | 9 | 0 % | – | ok |
+| Taschen & Rucksäcke | 4123 | 561 | 13 % | – | ok |
+| Schmuck | 2246 | 165 | 7 % | – | ok |
+| Uhren | 3423 | 456 | 13 % | – | ok |
+| Beauty & Pflege | 5005 | 550 | 11 % | – | ok |
+| Küche | 1388 | 0 | 0 % | – | ok |
+| Geschirr | 827 | 0 | 0 % | – | ok |
+| Wohnen & Garten | 4282 | 885 | 20 % | – | ⚠️ |
+| Elektronik | 3569 | 1160 | 32 % | – | ⚠️ |
+| Auto & Motorrad | 550 | 180 | 32 % | – | ⚠️ |
+| Gaming & Gadgets | 373 | 54 | 14 % | – | ok |
+| Kinder & Baby | 3814 | 513 | 13 % | – | ok |
+| Haustiere | 4283 | 203 | 4 % | haustier-hunde | ⚠️ |
 | Highlights | 32 | 21 | 65 % | – | ok |
 | Herbst & Übergang | 400 | 37 | 9 % | herren-jacken-maentel | ok |
-| Sport & Party | 1642 | 463 | 28 % | – | ok |
+| Sport & Party | 1919 | 720 | 37 % | – | ok |
 | Retro & Vintage | – | – | – | – | keine Unterpunkte oder zu klein |
 
 ## Wohnen & Garten — häufigste Titelwörter der Produkte OHNE Unterkollektion
 
-sofabezug (23), plüsch (18), muster (15), baumwolle (13), rutschfest (13), chenille (13), keramiktasse (11), weihnachtskranz (11), weihnachtsdeko (11), runde (9), trinkflasche (9), wandteppich (9), er-set (8), geometrischem (8), blumenmuster (8), schwangerschaftskissen (8), babys (8), wasserdichte (8), sitzkissen (8), edelstahl (7)
+sofabezug (27), plüsch (21), baumwolle (20), chenille (18), muster (15), wandteppich (15), rutschfest (14), sitzkissen (11), edelstahl (10), trinkflasche (10), polyester (10), u-form (10), runde (9), u-förmiges (9), sofaabdeckung (8), geometrischem (8), memory-schaum (8), schwangerschaftskissen (8), rechteckig (8), massagekissen (8)
 
 Bestehende Kollektionen, die Lücken-Produkte abdecken (noch nicht im Menü unter dieser Kategorie):
 
 | Kollektion | Handle | Lücken-Produkte | Grösse gesamt | davon in der Kategorie |
 |---|---|---:|---:|---:|
-| Party & Deko | `party-deko-ch` | 188 | 523 | 53 % |
-| Keramik & Porzellan | `tassen-kaffeebecher-keramik` | 31 | 53 | 57 % |
+| Fliegengitter & Insektenschutz-Vorhänge | `fliegengitter-insektenschutz-vorhaenge` | 15 | 28 | 89 % |
 
 Hinweis: Eine fehlende Unterkollektion zeigt sich hier als Wortgruppe (z. B. «mikrofon», «projektor»). Erst prüfen, ob es die Kollektion schon gibt (`automation/menue_unterkat_ordnen.py` hängt vorhandene Fachkollektionen ins Menü), sonst `automation/data/suchbegriff_kollektionen.json` (Feeder oder neue Kollektion).
 
 ## Elektronik — häufigste Titelwörter der Produkte OHNE Unterkollektion
 
-elektrischer (34), quarzuhr (29), wasserdichte (24), sportuhr (22), herrenuhr (21), elektrische (18), smart (17), wasserdicht (17), digitale (15), intelligenter (14), watch (14), lederarmband (14), kabelloser (13), armbanduhr (12), automatikuhr (12), tragbarer (12), automatischer (12), edelstahl (12), kalender (12), apple (11)
+elektrischer (37), quarzuhr (29), wasserdichte (23), sportuhr (23), elektrische (21), herrenuhr (21), smart (16), digitale (16), armbanduhr (14), intelligenter (14), lederarmband (14), edelstahl (14), tragbarer (13), wasserdicht (13), mechanische (13), kalender (13), automatikuhr (12), automatischer (12), kabelloser (12), kabellose (11)
 
 Bestehende Kollektionen, die Lücken-Produkte abdecken (noch nicht im Menü unter dieser Kategorie):
 
@@ -62,6 +61,6 @@ Hinweis: Eine fehlende Unterkollektion zeigt sich hier als Wortgruppe (z. B. «m
 
 ## Haustiere — häufigste Titelwörter der Produkte OHNE Unterkollektion
 
-haustiere (32), automatischer (11), futternapf (10), futterautomat (8), leine (5), halsband (5), edelstahl (4), haustierbett (4), ständer (4), futterspender (4), timer (4), kamera (4), fotorahmen (3), haustier (3), silikon (3), anti-schling-napf (3), grösse (3), keramik (3), faltbare (2), haustiertasche (2)
+haustiere (37), automatischer (14), futternapf (11), futterautomat (9), leine (6), halsband (6), edelstahl (5), haustierpullover (5), haustier (4), haustierbett (4), brustgeschirr (4), ständer (4), futterspender (4), timer (4), kamera (4), silikon (3), anti-schling-napf (3), gestreifter (3), grösse (3), wassernapf (3)
 
 Hinweis: Eine fehlende Unterkollektion zeigt sich hier als Wortgruppe (z. B. «mikrofon», «projektor»). Erst prüfen, ob es die Kollektion schon gibt (`automation/menue_unterkat_ordnen.py` hängt vorhandene Fachkollektionen ins Menü), sonst `automation/data/suchbegriff_kollektionen.json` (Feeder oder neue Kollektion).
