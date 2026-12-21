@@ -160,6 +160,7 @@
   }
   const clickOn=()=>l.slug==='drumming'?!!data.drumClick:data.click;
   function controls(){
+    document.body.dataset.lehrer=action;
     const testing=mode==='test';
     if(pro&&l?.target&&bpm)Profi.refresh(data,nr,bar,l,bpm);
     const step=pro?4:5;
