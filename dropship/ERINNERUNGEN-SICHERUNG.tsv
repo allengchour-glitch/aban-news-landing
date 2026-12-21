@@ -166,3 +166,5 @@ trig_01TuPCLivv3Gz9wKN5szsRnL	einmal	2027-01-19T09:19:00Z	Google-Titel Schlussme
 trig_01ARvp1WgJnWnQiwohf6sULw	einmal	2027-01-15T07:43:00Z	CJ-Queue: Ostern/Anzucht einreihen	spaeter_ab_2027-01-15.json (6) trocken, dann --schreiben; vorher #done-Quote der 21.12.-Begriffe messen
 trig_01UAb8U5BjUHaZ4LTPKQEBDt	einmal	2027-02-01T07:43:00Z	CJ-Queue: Frühling/Muttertag einreihen	spaeter_ab_2027-02-01.json (14) trocken, dann --schreiben; Queue <30 offen → neue Auffüll-Runde
 trig_01XQdM2E2k9m2ctxoUZBCrQy	cron	CRON_TZ=Europe/Zurich 52 10 * * *	Werbe-Wache täglich	Ablauf dropship/ads_tageswache_prompt.txt (Grenzen CHF 10/Tag, HYPD nur mit seinem Ja), ersetzt ab 22.12. die Einmal-Kette
+trig_017VNz7G4KPkWaZZifykhrSc	cron	40 4 * * *	Index-Runde täglich	Skill betreiber-seite A0 Schritte 1–7 (Workflow .claude/workflows/index-runde.js, Quittung, Haken von gestern, Nachmessung); angelegt 21.12. 18:58 UTC, Betreiber «index in 24 h automatisieren»
+trig_01Rza81zshjwMFyoXk5gpHE7	einmal	2026-12-21T20:59:00Z	Weiter verbessern bis Verkauf	Kette +120 min (Bestell-Ampel, Dispute, Zoho LUCID/IOSS, Index-Haken, offene Aufträge 21.12., Nachfolger + TSV)

@@ -3,7 +3,7 @@
 **Anlass.** Betreiber 21.12.2026: «index in 24 h automatisieren». Bisher wählte die Sitzung die ~10 Adressen, die er in der Search Console von Hand
 beantragt, nur auf Zuruf (Skill `betreiber-seite`, Abschnitt A). Ab 22.12. läuft die Runde jeden Tag ohne Zuruf; seine Klicks bleiben.
 
-Routine: <wird von der Sitzung eingetragen>
+Routine: «Index-Runde täglich» trig_017VNz7G4KPkWaZZifykhrSc, täglich 04:40 UTC (angelegt 21.12.2026 18:58 UTC, an die Hauptsitzung gebunden)
 
 ## Ablauf — wer startet wen
 
