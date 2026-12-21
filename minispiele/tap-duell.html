@@ -90,6 +90,8 @@
   }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -192,9 +194,12 @@ var GameLogic = (function(){
     $('endOverlay').classList.remove('hidden');
     window.MiniMix && MiniMix.finish(a===b?0:a>b?1:2);
   }
+  var lastPulse=-1;
   function loop(now){
     if(!running) return;
     var elapsed=now-started; render(elapsed);
+    var pulse=Math.floor((elapsed-1000)/750);
+    if(pulse>=0 && pulse<GameLogic.beats && pulse>lastPulse){lastPulse=pulse;window.MiniSound?.cue("pulse");}
     if(elapsed>=GameLogic.duration){finish(); return;}
     raf=requestAnimationFrame(loop);
   }
@@ -202,12 +207,12 @@ var GameLogic = (function(){
     if(!running) return;
     var elapsed=performance.now()-started;
     if(elapsed>=GameLogic.duration){render(elapsed); finish(); return;}
-    GameLogic.tap(players[i],elapsed); render(elapsed);
+    var oldScore=players[i].score; GameLogic.tap(players[i],elapsed); window.MiniSound?.cue(players[i].score>oldScore?"point":"miss"); render(elapsed);
   }
   function start(){
     if(raf!==null) cancelAnimationFrame(raf);
     players=[GameLogic.player(),GameLogic.player()]; keys.clear();
-    started=performance.now(); running=true;
+    started=performance.now(); running=true; lastPulse=-1; window.MiniSound?.bus.align(.5);
     $('startOverlay').classList.add('hidden'); $('endOverlay').classList.add('hidden');
     render(0); raf=requestAnimationFrame(loop);
   }

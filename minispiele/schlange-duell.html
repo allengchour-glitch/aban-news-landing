@@ -69,6 +69,8 @@
   .hidden { display: none !important; }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -255,7 +257,7 @@
       for(var a=0;a<apples.length;a++){ if(apples[a].x===head.x && apples[a].y===head.y){ ate=a; break; } }
       if(ate>=0){
         apples.splice(ate,1);
-        s3.score++;
+        s3.score++; window.MiniSound?.cue("point");
         s3.grow += 2;
         spawnApple();
       }

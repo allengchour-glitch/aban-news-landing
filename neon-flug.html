@@ -15,13 +15,14 @@
     />
     <link rel="canonical" href="https://abannews.com/neon-flug" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/js/neon-flug/flight.css" />
+    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=a9e32596ebf5" />
     <style>
       @media(max-width:600px){
         .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
         .menu-screen .hero-copy{padding-top:clamp(80px,13vh,140px)}
       }
     </style>
+    <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
     <script src="/js/arcade.js?v=2112c"></script>
 </head>
   <body>
@@ -38,10 +39,10 @@
           type="button"
           id="soundBtn"
           class="icon"
-          aria-label="Ton einschalten"
+          aria-label="Ton ausschalten"
           title="Ton ein/aus"
         >
-          ♪<span id="soundState"> AUS</span></button
+          ♪<span id="soundState"> AN</span></button
         ><button
           type="button"
           id="settingsBtn"
@@ -432,7 +433,7 @@
           type="range"
           min="0"
           max="100"
-          value="35" /></label
+          value="47" /></label
       ><label
         >Effekte
         <input
@@ -440,7 +441,7 @@
           type="range"
           min="0"
           max="100"
-          value="55" /></label
+          value="70" /></label
       ><label
         >Grafik
         <select id="quality">
@@ -479,7 +480,7 @@
         erhaltet eine Fehlermeldung statt eines gestarteten Spiels.
       </p>
       <p>
-        Grafik und prozedurale Klänge: ABAN Arcade. 3D-Darstellung: Three.js
+        Musik „Nachthimmel“, Grafik und Klänge von ABAN Arcade. 3D-Darstellung: Three.js
         (MIT). Verbindung: PeerJS (MIT). Hintergrundmotiv mit KI erstellt.
       </p>
       <p>
@@ -512,6 +513,6 @@
     <script src="/js/vendor/peerjs.min.js"></script>
     <script src="/js/arcade-net.js?v=1"></script>
 <script src="/js/mp.js?v=2112b"></script>
-    <script type="module" src="/js/neon-flug/flight.mjs?v=07bc3837c41b"></script>
+    <script type="module" src="/js/neon-flug/flight.mjs?v=3713075299d5"></script>
   </body>
 </html>

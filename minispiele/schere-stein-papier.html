@@ -110,6 +110,8 @@
   @keyframes cfall { to { transform: translateY(112vh) rotate(720deg); } }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -231,7 +233,7 @@
     else if(BEATS[p1] === p2){ winner = 1; }
     else { winner = 2; }
 
-    if(winner) score[winner]++;
+    if(winner) score[winner]++; window.MiniSound?.cue("drop");
     refreshScores();
 
     // Auflösungs-Overlay

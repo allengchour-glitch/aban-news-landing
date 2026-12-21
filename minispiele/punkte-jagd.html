@@ -120,6 +120,8 @@
   .go-label { font-size: 15px; color:#8090a5; font-weight:700; }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button class="backbtn" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -222,7 +224,7 @@
   }
 
   function hit(player, x, y){
-    state.score[player]++;
+    state.score[player]++; window.MiniSound?.cue("point");
     updateScores();
     showFloat(player, x, y);
     showSparks(player, x, y);

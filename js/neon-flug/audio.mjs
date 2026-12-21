@@ -1,91 +1,78 @@
-// Eigene prozedurale Klangwelt: keine externen Tracks, kein Autoplay.
-export class FlightAudio {
+export class FlightAudio extends window.ArcadeMixer {
   constructor(settings) {
+    super("nachthimmel", settings.sound !== false);
     this.settings = settings;
-    this.enabled = false;
-    this.ctx = null;
-    this.active = false;
-    this.next = 0;
-    this.beat = 0;
+    this.volumes();
+  }
+  volumes() {
+    this.music = this.settings.music / 100;
+    this.effects = this.settings.effects / 100;
+    this.mix();
   }
   unlock() {
-    if (!this.ctx) {
-      const A = window.AudioContext || window.webkitAudioContext;
-      if (!A) return;
-      this.ctx = new A();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = 0.65;
-      const limiter = this.ctx.createDynamicsCompressor();
-      limiter.threshold.value = -18;
-      limiter.ratio.value = 5;
-      this.master.connect(limiter);
-      limiter.connect(this.ctx.destination);
-    }
-    if (this.enabled) this.ctx.resume().catch(() => {});
-    else this.silence();
-  }
-  tone(freq, duration, volume, type = "sine", delay = 0) {
-    if (
-      !this.enabled ||
-      !this.ctx ||
-      this.ctx.state !== "running" ||
-      volume <= 0
-    )
-      return;
-    const c = this.ctx,
-      o = c.createOscillator(),
-      g = c.createGain(),
-      t = c.currentTime + delay;
-    o.type = type;
-    o.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(volume, t + 0.025);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-    o.connect(g);
-    g.connect(this.master);
-    o.start(t);
-    o.stop(t + duration + 0.05);
+    super.unlock();
+    if (!this.ctx || this.engine) return;
+    const c = this.ctx;
+    this.engine = c.createGain();
+    this.engine.gain.value = 0;
+    this.air = c.createBiquadFilter();
+    this.air.type = "bandpass";
+    this.air.Q.value = .8;
+    const wind = c.createBufferSource();
+    wind.buffer = this.noise;
+    wind.loop = true;
+    wind.connect(this.air).connect(this.engine).connect(this.fx);
+    wind.start();
   }
   effect(kind) {
-    const v = (this.settings.effects / 100) * 0.17;
+    if (!this.enabled || !this.ctx) return;
+    const n = this.note.bind(this);
     if (kind === "ring") {
-      this.tone(659, 0.16, v);
-      this.tone(988, 0.25, v * 0.5, "sine", 0.06);
-    }
-    if (kind === "hit") {
-      this.tone(82, 0.32, v, "triangle");
-      this.tone(61, 0.4, v, "sawtooth");
-    }
-    if (kind === "dash") {
-      this.tone(165, 0.2, v, "triangle");
-      this.tone(440, 0.35, v * 0.35, "sine", 0.06);
-    }
-    if (kind === "rescue" || kind === "win") {
-      [262, 330, 392, 523].forEach((f, i) =>
-        this.tone(f, 0.8, v * 0.55, "sine", i * 0.12),
-      );
+      for (const [i,f] of [880,1320,1760].entries()) n(f,f,.38,.21/(i+1),"sine",.054*i);
+    } else if (kind === "hit" || kind === "kill") {
+      n(210,38,.4,.58,"triangle");
+      n(3200,130,.52,.79,"noise");
+      n(650,80,.28,.3,"noise",.08);
+    } else if (kind === "shoot") {
+      n(1320,135,.145,.17,"triangle");
+      n(5400,720,.105,.28,"noise");
+    } else if (kind === "dash" || kind === "launch") {
+      n(140,4900,.68,.85,"noise");
+      n(95,kind === "launch" ? 310 : 750,.55,.28,"triangle");
+      n(3400,220,.7,.58,"noise",.14);
+    } else if (kind === "rescue" || kind === "win") {
+      [370,440,554,740,1109].forEach((f,i)=>n(f,f,.9,.2,"sine",i*.1));
     }
   }
-  update(active, level) {
-    if (!active || !this.enabled || !this.ctx) return;
-    const t = this.ctx.currentTime;
+  update(active, state, local) {
+    if (!this.enabled || !this.ctx || !this.engine) return;
+    if (active !== this.playing) {
+      this.play(active);
+      if (active) this.effect("launch");
+      else this.engine.gain.setTargetAtTime(0,this.ctx.currentTime,.06);
+    }
+    if (!active || document.hidden) return;
+    const p = state.players[local], t = this.ctx.currentTime;
+    const boost = p.dash > 0 || state.overdrive > 0;
+    if (this.run === state.runId) {
+      if (state.shotSerial > this.shots) this.effect("shoot");
+      if (state.kills > this.kills) this.effect("kill");
+      if (p.dash > 0 && !this.dashing) this.effect("dash");
+    }
+    this.dashing = p.dash > 0;
+    this.shots = state.shotSerial;
+    this.kills = state.kills;
+    this.run = state.runId;
     if (t < this.next) return;
-    this.next = t + 0.42;
-    const chords = [
-        [130.81, 164.81, 196, 246.94],
-        [110, 130.81, 164.81, 196],
-        [98, 123.47, 146.83, 196],
-        [110, 146.83, 174.61, 220],
-      ],
-      ch = chords[Math.floor(this.beat / 16) % 4],
-      v = (this.settings.music / 100) * 0.06;
-    this.tone(ch[(this.beat + level) % 4] * 2, 0.85, v);
-    if (this.beat % 4 === 0) this.tone(ch[0] / 2, 1.3, v * 1.5, "triangle");
-    if (this.beat % 16 === 0) ch.forEach((f) => this.tone(f, 2.5, v * 0.25));
-    this.beat++;
+    this.next=t+.08;
+    this.air.frequency.setTargetAtTime(boost ? 1750 : 340+Math.abs(p.x)*22,t,.12);
+    this.engine.gain.setTargetAtTime(!p.hp ? 0 : boost ? .34 : .13,t,.1);
+    const rate = 1+state.level*.025+(state.overdrive > 0 ? .055 : 0);
+    if (rate !== this.rate) { this.rate=rate; this.mix(); }
   }
   silence() {
-    if (this.ctx && this.ctx.state === "running")
-      this.ctx.suspend().catch(() => {});
+    this.play(false);
+    if (this.engine) this.engine.gain.value=0;
+    this.suspend();
   }
 }

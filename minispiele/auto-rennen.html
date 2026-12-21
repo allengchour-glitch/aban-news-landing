@@ -89,6 +89,8 @@
   @media(max-height:550px){#app{gap:4px;padding:4px}.title{font-size:17px}.title small{font-size:11px}.driver{padding:4px}.controls .pad,.shift{min-height:48px;font-size:13px}.drive-feedback{min-height:16px;font-size:11px}#overlay{gap:10px;padding:14px}#overlay p{font-size:14px}.trophy{font-size:32px}}
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -203,7 +205,7 @@ var GameLogic = (function(){
   }
   function shift(which){
     if(!running) return;
-    GameLogic.shift(cars[which]); updateScores();
+    if(GameLogic.shift(cars[which])) window.MiniSound?.cue(cars[which].feedback==="Sauber geschaltet!"?"shift":"miss"); updateScores();
   }
   function updateScores(){
     ['red','blue'].forEach(function(which){

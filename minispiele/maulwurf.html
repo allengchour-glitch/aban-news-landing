@@ -116,6 +116,8 @@
   .hidden{display:none!important}
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -204,7 +206,7 @@
     st.el.classList.remove('up');
     st.el.classList.add('bonk');
     setTimeout(function(){st.el.classList.remove('bonk');},120);
-    scores[player]++;
+    scores[player]++; window.MiniSound?.cue("drop");
     (player===1?s1El:s2El).textContent=scores[player];
     showPop(st.el,'+1');
   }

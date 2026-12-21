@@ -199,7 +199,7 @@ export class FastFlightView {
     const f = Math.min(this.h * 0.88, this.w * 0.54);
     return {
       x: this.w * 0.5 + ((x - this.cameraX) * f) / d,
-      y: this.h * 0.34 + ((4.3 - y) * f) / d,
+      y: this.h * (this.h>this.w ? .43 : .34) + ((4.3 - y) * f) / d,
       k: f / d,
     };
   }
@@ -286,18 +286,18 @@ export class FastFlightView {
         l = this.level,
         pal =
           l === 0
-            ? ["#101e30", "#685044", "#d7a170"]
+            ? ["#10203f", "#d67362", "#ffd396"]
             : l === 1
               ? ["#071d30", "#335363", "#92a7a3"]
               : ["#0b102c", "#3a315c", "#82708c"];
-      const gradient = g.createLinearGradient(0, 0, 0, this.h * 0.58);
+      const gradient = g.createLinearGradient(0, 0, 0, this.h * 0.46);
       gradient.addColorStop(0, pal[0]);
       gradient.addColorStop(0.65, pal[1]);
       gradient.addColorStop(1, pal[2]);
       g.fillStyle = gradient;
       g.fillRect(0, 0, this.w, this.h);
       const sx = this.w * 0.32,
-        sy = this.h * 0.34,
+        sy = this.h * (this.h>this.w ? .32 : .26),
         r = this.h * 0.17,
         glow = g.createRadialGradient(sx, sy, 0, sx, sy, r);
       glow.addColorStop(0, l === 0 ? "#ffdda8" : "#b6d5e788");
@@ -305,12 +305,25 @@ export class FastFlightView {
       glow.addColorStop(1, "#d6925000");
       g.fillStyle = glow;
       g.fillRect(sx - r, sy - r, r * 2, r * 2);
+      // Horizontlicht und dünne, vom Wind auseinandergezogene Wolkenbänder.
+      g.fillStyle=l===0?"#fff4c8":"#d2eef7";
+      g.beginPath();
+      g.arc(sx,sy,Math.min(this.w*.056,r*.27),0,Math.PI*2);
+      g.fill();
+      for (let i=0;i<52;i++) {
+        const x=this.w*((i*.618)%1), y=this.h*(.12+.205*((i*.417)%1));
+        const span=this.w*(.025+(i%11)*.012);
+        g.fillStyle=i%3===0?"#ffcea82b":"#29274728";
+        g.beginPath();
+        g.ellipse(x,y,span,.5+(i%4)*.55,-.026,0,Math.PI*2);
+        g.fill();
+      }
       for (let band = 0; band < 3; band++) {
         g.beginPath();
         g.moveTo(0, this.h * 0.5);
         for (let x = 0; x <= this.w + 30; x += 30) {
           const y =
-            this.h * (0.37 + band * 0.026) +
+            this.h * ((this.h > this.w ? .39 : .32) + band * 0.026) +
             Math.sin(x * 0.006 + band * 3) * this.h * 0.03 +
             Math.sin(x * 0.031 + band) * this.h * 0.012;
           g.lineTo(x, y);
@@ -318,7 +331,7 @@ export class FastFlightView {
         g.lineTo(this.w, this.h);
         g.lineTo(0, this.h);
         g.closePath();
-        g.fillStyle = ["#273543", "#20313d", "#162c39"][band];
+        g.fillStyle = l===0 ? ["#835668","#533f53","#213647"] : ["#273543","#20313d","#162c39"][band];
         g.fill();
       }
       if (l === 2) {
@@ -359,10 +372,13 @@ export class FastFlightView {
     g.lineWidth = Math.max(1, r * 0.085);
     g.strokeStyle = "#152e3b";
     g.stroke();
-    g.lineWidth = Math.max(1, r * 0.035);
+    g.shadowColor = color;
+    g.shadowBlur = this.low ? 0 : Math.min(13, r*.42);
+    g.lineWidth = Math.max(1.5, r * 0.055);
     g.strokeStyle = color;
     g.stroke();
     g.beginPath();
+    g.shadowBlur = 0;
     g.arc(p.x, p.y, r * 0.89, -Math.PI * 0.85, -Math.PI * 0.25);
     g.strokeStyle = "#e4e5cf";
     g.lineWidth = Math.max(1, r * 0.018);
@@ -390,13 +406,26 @@ export class FastFlightView {
       Math.min(1, dt * 4);
     this.sky();
     const water = g.createLinearGradient(0, this.h * 0.34, 0, this.h);
-    water.addColorStop(0, "#233c46");
+    water.addColorStop(0, this.level === 0 ? "#ffca8b" : "#699aa7");
+    water.addColorStop(.13, this.level === 0 ? "#905752" : "#345369");
+    water.addColorStop(.28, "#243e50");
     water.addColorStop(0.45, "#163340");
     water.addColorStop(1, "#0b2535");
     g.fillStyle = water;
-    g.fillRect(0, this.h * 0.49, this.w, this.h * 0.51);
+    const horizon = this.h * (this.h>this.w ? .43 : .34);
+    g.fillRect(0,horizon,this.w,this.h-horizon);
     g.strokeStyle = this.level === 0 ? "#cda47b38" : "#85bbcc30";
     g.lineWidth = 1;
+    // Sonnenreflexe ziehen in Blickrichtung über das Wasser.
+    for (let i=0;i<(this.low?58:132);i++) {
+      const u=(i*.618034+(this.reduced?0:t*.09))%1;
+      const x=this.w*(.32+Math.sin(i*31.42+i*.28)*(.06+u*.23)) - this.cameraX*5;
+      const y=horizon+(this.h-horizon)*u*u;
+      g.fillStyle=this.level===0?"#ffc482":"#8ce6fc";
+      g.globalAlpha=(1-u)*(.11+.2*Math.abs(Math.sin(i*11.4+t*2)));
+      g.fillRect(x,y,(i%13+2)*(1+u),.6+u*1.8);
+    }
+    g.globalAlpha=1;
     const waveStart = Math.floor(travel / 13);
     for (let i = 0; i < 28; i++) {
       const index = waveStart + i,
@@ -422,6 +451,37 @@ export class FastFlightView {
         this.worldPolygon(segment.roof, side < 0 ? "#36434a" : "#6a5641");
         const haze = clamp(-segment.face[3].z / 430, 0, 0.8);
         this.worldPolygon(segment.face, `rgba(51,65,73,${haze * 0.65})`);
+        // An den Fels verankerte Landelichter und Antennen, mit Spiegelung im Wasser.
+        const node=segment.face[1];
+        if (node.z < -7 && node.z > -195) {
+          const lamp=this.project(node.x,node.y+.3,node.z);
+          if (!lamp || lamp.x < -24 || lamp.x > this.w+24) continue;
+          const tint=side<0?"#90f5ed":"#ffc08a";
+          const k=lamp.k;
+          g.save();
+          g.translate(lamp.x,lamp.y);
+          if (segment.index%4===0) {
+            const height=k*(8+Math.sin(segment.index)*3);
+            g.fillStyle="#202531";
+            g.fillRect(-k,-3*k,2*k,3.5*k);
+            g.fillRect(-.18*k,-height,.36*k,height);
+            g.fillRect(-1.25*k,-height*.66,k*2.5,.45*k);
+            g.fillStyle=tint;
+            g.fillRect(-k*.3,-height,k*.6,1.15*k);
+            g.fillRect(-.65*k,-2.5*k,k*1.3,.52*k);
+          }
+          g.fillStyle=tint;
+          g.shadowBlur=this.low?0:9;
+          g.shadowColor=tint;
+          g.fillRect(-k*.6,0,k*1.2,Math.max(1,k*.5));
+          g.shadowBlur=0;
+          const base=this.project(node.x,-4.7,node.z);
+          g.globalAlpha=.35;
+          for(let j=0;j<6;j++){
+            g.fillRect(-k*.6+Math.sin(j*6.74+segment.index)*k,base.y-lamp.y+j*k*.9,k*(1.1-j*.13),1);
+          }
+          g.restore();
+        }
       }
     }
     const arch = this.project(0, 15, -285);
@@ -573,6 +633,21 @@ export class FastFlightView {
         }
         g.globalAlpha = 1;
       });
+    // Perspektivische Strömungslinien am Rand, freie Sicht in der Mitte.
+    if (playing && !this.reduced && (s.players[local].dash > 0 || s.overdrive > 0)) {
+      g.save();
+      g.translate(this.w*.5,this.h*.43);
+      g.scale(this.w*.55,this.h*.65);
+      for (let k=0;k<32;k++) {
+        const angle=k*2.39996, dist=(k*.38197+t*2.3)%1;
+        g.rotate(angle);
+        g.globalAlpha=.48*Math.sin(Math.PI*dist);
+        g.fillStyle=k%4 ? "#abfff6" : "#fff0b7";
+        g.fillRect(.52+dist*.62,0,.05+.24*dist,.0035);
+        g.rotate(-angle);
+      }
+      g.restore();
+    }
     // Eigener Gleiter zuletzt und stets sichtbar.
     for (const i of [1 - local, local]) {
       const p = s?.players[i],
@@ -585,9 +660,16 @@ export class FastFlightView {
       g.rotate(this.reduced ? 0 : p?.hp === 0 ? 0.6 : this.banks[i]);
       if (playing && p?.hp > 0) {
         const len =
-          (boost ? size * 0.8 : size * 0.35) *
+          (boost ? size * 1.28 : size * 0.58) *
           (this.reduced ? 1 : 1 + Math.sin(this.clock * 24 + i) * 0.12);
         for (const side of [-1, 1]) {
+          const nozzle = side*size*.1;
+          const glow = g.createRadialGradient(nozzle,size*.18,0,nozzle,size*.18,size*.21);
+          glow.addColorStop(0, "#fffde6");
+          glow.addColorStop(.29, i ? "#ff986bcd" : "#33eaffbd");
+          glow.addColorStop(1, "#57caff00");
+          g.fillStyle=glow;
+          g.fillRect(nozzle-size*.21,-size*.03,size*.42,size*.42);
           const flame = g.createLinearGradient(
             0,
             size * 0.16,
@@ -634,7 +716,12 @@ export class FastFlightView {
       if (p) {
         g.globalAlpha = Math.max(0, e.life);
         g.fillStyle = e.color;
-        g.fillRect(p.x, p.y, Math.max(1, p.k * 0.06), Math.max(1, p.k * 0.06));
+        g.save();
+        g.translate(p.x,p.y);
+        g.rotate(Math.atan2(-e.vy,e.vx));
+        g.globalAlpha=Math.min(1,e.life*2.2);
+        g.fillRect(0,0,Math.max(3,p.k*.3),Math.max(1.3,p.k*.06));
+        g.restore();
         g.globalAlpha = 1;
       }
       if (e.life <= 0) this.effects.splice(i, 1);

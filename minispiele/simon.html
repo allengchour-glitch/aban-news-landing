@@ -82,6 +82,8 @@
   .trophy{font-size:56px;margin-bottom:6px}
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <button class="back" onclick="if(window.parent!==window){parent.postMessage('mini-back','*')}else{history.back()}">← Zurück</button>
@@ -143,6 +145,10 @@
   var actx=null;
 
   function beep(i,dur){
+    if(window.MiniSound){
+      MiniSound.bus.note(freq[i],freq[i],dur/1000,.36);
+      return;
+    }
     if(window.MiniMix && window.MiniMix.active && !window.MiniMix.sound)return;
     try{
       if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
@@ -215,7 +221,7 @@
       var reached=seq.length-1;
       if(reached>best[current]){/* schon gesetzt bei Erfolg */}
       statusEl.textContent='Ups! '+nextPlayerLabel()+' geschafft: '+reached;
-      wrongFlash();
+      wrongFlash(); window.MiniSound?.cue("miss");
       timers.push(setTimeout(afterTurn,1200));
     }
   }

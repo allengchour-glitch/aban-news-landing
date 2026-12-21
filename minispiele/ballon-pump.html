@@ -91,6 +91,8 @@
   }
 </style>
 <script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
+<script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
 <body>
 <div id="app">
@@ -194,7 +196,7 @@
   function pump(p){
     var s=P[p];
     if(s.status!=="pump") return;
-    s.fill += 0.05+Math.random()*0.045;   // pro Pump
+    s.fill += 0.05+Math.random()*0.045; window.MiniSound?.cue("pump");   // pro Pump
     if(s.fill>=s.limit){
       s.fill=s.limit;
       s.status="burst";
@@ -221,7 +223,7 @@
   function lock(p){ el.half[p].classList.add("locked"); }
   function unlock(p){ el.half[p].classList.remove("locked"); }
 
-  function burstAnim(p){
+  function burstAnim(p){ window.MiniSound?.cue("pop");
     var b=el.bal[p];
     b.textContent="💥";
     b.style.transform="scale(1.9)";
