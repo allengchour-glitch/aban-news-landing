@@ -1,6 +1,6 @@
 {
-  "version": "0b1886a26aa3994f1303",
-  "bytes": 140778053,
+  "version": "8ccdb94876aa37330cdc",
+  "bytes": 140778735,
   "count": 240,
   "files": [
     {
@@ -80,8 +80,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/beatcheck.js",
-      "bytes": 41265,
-      "sha256": "4eaf050bd3b7e169b96c7d8a6ad8389c65c608fd62059bfe88d9f35e0f6430d8"
+      "bytes": 41947,
+      "sha256": "0a3bd87005a8bfb46c56debc1d55fc9f36ea64ce6e2bc173e64ddcec6a25456b"
     },
     {
       "url": "/gitarrenstudio-assets/begleitung.js",

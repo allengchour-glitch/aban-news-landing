@@ -54,7 +54,7 @@
         }
         meter = Math.max(meter, peak);
         if (at >= nextMeter) {
-          send({level:meter});
+          send({level:meter,bis:at});
           nextMeter = at + .05;
           meter = 0;
         }
@@ -521,7 +521,7 @@
           r.displayed=r.hits.length;
           const last=r.hits[r.hits.length-1];
           const hit=result.find(x=>x.delta!==null && Math.abs(x.index*step+x.delta-last)<1e-6);
-          teacher?.heard(hit?.delta??null,hit?.kind);
+          if(!r.ohne)teacher?.heard(hit?.delta??null,hit?.kind);
           feedback.textContent=hit ? locations[hit.index]+' · '+deviation(hit.delta) : 'Zusätzlicher Anschlag';
         }
         return;
@@ -693,7 +693,7 @@
       if(r.current!==i){
         r.current=i;
         count.hidden=time>=0;
-        signal(i);teacher?.tick(i);
+        if(!r.ohne||i<0){signal(i);teacher?.tick(i)}
         state.textContent=time < -4*beat?'Kurz still halten':time<0?'Einzählen':
           i>=pattern.length?'Auswertung …':'Spielen · '+(bars===2?'Takt '+(1+Math.floor(i/steps))+' · ':'')+r.hits.length+' erkannt';
       }
@@ -706,6 +706,16 @@
         if(ohr)akkorde(r,time-r.capture,time>=duration+r.capture+.12);
       }
       if(time>=duration+r.capture+.12) {
+        // Pegel und Anschläge kommen geordnet über denselben Port. Bei einer
+        // langsamen 3D-Ansicht kann das Bild schon hinter dem Ende liegen,
+        // während der letzte Anschlag noch wartet (inkl. 18 ms Pegelfenster).
+        if(r.node.port&&!(r.bis>=r.start+r.output+r.capture+duration+.022)){
+          r.warteSeit??=performance.now();
+          if(performance.now()-r.warteSeit>2500){
+            cancel(r,'Die letzten Schläge kamen nicht vollständig an. Wiederhole die Runde ohne Bildhilfe.');
+          }else r.frame=requestAnimationFrame(()=>paint(r));
+          return;
+        }
         shutdown(r,true);
         grade(r,duration,true);
       }else r.frame=requestAnimationFrame(()=>paint(r));
@@ -719,7 +729,7 @@
       root.classList.remove('pcFertig');
       teacher?.prepare();
       bereit();
-      const r={hits:[],rms:[],start:Infinity,record:recording?.arm(),griffe:[],ziele:[]};
+      const r={hits:[],rms:[],ohne:root.classList.contains('pcOhne'),start:Infinity,record:recording?.arm(),griffe:[],ziele:[]};
       run=r;
       const alive=()=>r===run && root.isConnected && !document.hidden;
       for(const {mark} of cells)mark.hidden=true;
@@ -748,6 +758,7 @@
           if(data.level!==undefined){
             level.style.transform='scaleX('+Math.min(1,Math.sqrt(data.level*2.5))+')';
             r.seen=true;
+            r.bis=data.bis;
           }else{
             const t=data.at-r.start-r.output-r.capture;
             if(t>=-gate && t<duration){r.hits.push(t);r.rms.push(data.rms)}
@@ -775,7 +786,7 @@
         r.output=enabled?Math.min(.20,Math.max(0,(ctx.baseLatency||0)+(ctx.outputLatency||0))):0;
         r.start=ctx.currentTime+.45+4*beat;
         metronome(r);
-        teacher?.follow({start:r.start,interval:step,staticView:!node.port||root.classList.contains('pcOhne'),now:()=>ctx.currentTime-r.output});
+        teacher?.follow({start:r.start,interval:step,staticView:!node.port||r.ohne,now:()=>ctx.currentTime-r.output});
         ctx.onstatechange=()=>{
           if(run===r && ctx.state!=='running')cancel(r,'Audio unterbrochen. Starte erneut, wenn dein Gerät bereit ist.');
         };
