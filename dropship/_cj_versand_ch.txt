@@ -3582,3 +3582,6 @@ gid://shopify/Product/16817757159815	nicht-versendbar	Motorrad-Topcase aus Alumi
 gid://shopify/Product/16818548146567	ok	Teeset aus Keramik mit Golddekor
 gid://shopify/Product/16818548769159	ok	Projektor P50 H723 mit Android 14
 gid://shopify/Product/16818643927431	nicht-versendbar	Brutapparat fuer Huehnereier
+gid://shopify/Product/16819940196743	nicht-versendbar	Parfümspray 30 ml – Florale Duftnote
+gid://shopify/Product/16819953107335	nicht-versendbar	Selbstrührende magnetische Kaffeetasse
+gid://shopify/Product/16819963003271	ok	Eisenkessel für Aufläufe – 2–3 L
