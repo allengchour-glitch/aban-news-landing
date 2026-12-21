@@ -93,7 +93,7 @@ window.Stuecke = (() => {
     const box = $('stueckTipps'), id = stueck?.id, j = await tippsLaden(), t = j[id];
     if (!box || stueck?.id !== id) return;
     box.hidden = !t?.length;
-    if (t?.length) box.querySelector('ol').innerHTML = t.map((x, i) => '<li><em>' + esc(x.art) + '</em> ' + esc(x.text) +
+    if (t?.length) box.querySelector('ol').innerHTML = t.map((x, i) => '<li data-art="' + esc(x.art) + '"><em>' + esc(x.art) + '</em> ' + esc(x.text) +
       ' <button class="text tippHoeren" data-stueck-tipp="' + i + '" aria-label="Tipp anhören">Hören</button></li>').join('');
   }
   // Nach dem Zuhören: ein Tipp, der zum Fehler passt.
@@ -176,8 +176,12 @@ window.Stuecke = (() => {
     const dlg = $('stuecke'); if (!dlg) return;
     dlg.addEventListener('click', async e => {
       const b = e.target.closest('[data-stueck-tipp]'); if (!b) return;
-      const t = (await tippsLaden())[stueck?.id]?.[Number(b.dataset.stueckTipp)];
-      if (t) window.FragDaniel?.vorlesen(t.text, true);
+      const i = Number(b.dataset.stueckTipp), t = (await tippsLaden())[stueck?.id]?.[i];
+      if (!t) return;
+      // Daniels Aufnahme (Paket t14000 + Stück·10), sonst die Browserstimme.
+      const basis = 14000 + STUECKE.indexOf(stueck) * 10, ui = window.TippsUI;
+      if (ui && await ui.paket(basis) && ui.spielen(basis + i)) return;
+      window.FragDaniel?.vorlesen(t.text, true);
     });
     liste(); zeigen();
     $('stueckListe').onclick = e => { const b = e.target.closest('[data-stueck]'); if (b) waehlen(b.dataset.stueck); };
