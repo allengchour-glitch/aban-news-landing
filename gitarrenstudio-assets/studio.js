@@ -244,7 +244,7 @@
     });
     controls();
   }
-  function detail(i,trigger,auto){
+  function detail(i,trigger,auto,still=false){
     if(i<0||!pattern[i]||pattern[i]==='.')return;
     stop();
     if($('magnify').disabled){
@@ -253,11 +253,17 @@
       return;
     }
     action='detail';
-    Zeitlupe.open({symbol:pattern[i],pattern,names,sign,trigger,auto,exit:stop,
-      mark(k){
-        if(pattern[i]!==k)i=pattern.indexOf(k);
-        cells.forEach((c,j)=>c.classList.toggle('on',i===j));
-        $('status').textContent='Zeitlupe · ¼×';
+    Zeitlupe.open({symbol:pattern[i],pattern,names,sign,trigger,auto,still,exit:stop,
+      mark(k,schritt){
+        // Nach dem Vergleich die angetippte Zählzeit wiederfinden, auch in Takt 2.
+        let pos=pattern[i]===k?i:pattern.indexOf(k);
+        if(schritt!=null){
+          const start=pattern.lastIndexOf('Tgg',i);
+          const gruppe=start>=0?start:pattern.indexOf('Tgg');
+          if(gruppe>=0)pos=gruppe+schritt;
+        }
+        cells.forEach((c,j)=>c.classList.toggle('on',pos===j));
+        $('status').textContent=schritt!=null?'Mitspielen · T g g':'Zeitlupe · ¼×';
       }
     });
   }
@@ -865,4 +871,18 @@
     pace:d=>{const teach=action==='teach';speed(d);if(teach)$('teach').click()}
   });
   load(initial.id??nr);
+  // Geteilte Übungen öffnen ein stummes Kontaktbild. Erst Antippen startet den Ton.
+  const url=new URL(location.href),lupe=url.searchParams.get('lupe');
+  const live=url.searchParams.get('live')==='1';
+  if(live||(lupe&&/^[KTgNSXEAD0-6]$/.test(lupe))){
+    window.addEventListener('load',()=>{
+      if(action||document.querySelector('dialog[open]'))return;
+      // Öffnet nur den Lehrer. Das Mikrofon bleibt bis zum Antippen aus.
+      if(live){if(!l.solo)$('liveClass').click();return}
+      const i=pattern.indexOf(lupe);
+      if(i>=0&&cells[i]&&!$('magnify').disabled)detail(i,cells[i],false,true);
+    },{once:true});
+    if(live)url.searchParams.delete('live');else url.searchParams.delete('lupe');
+    history.replaceState(history.state,'',url);
+  }
 })();
