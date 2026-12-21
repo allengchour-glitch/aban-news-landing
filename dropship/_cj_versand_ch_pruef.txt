@@ -24439,3 +24439,11 @@ edler-teller-fur-hauptspeisen-615800	2412140219051616000	16	22.02	ok	landeseite
 damen-v-ausschnitt-print-tragerkleid-603200	2607210259341604100	16	8.54	ok	landeseite
 damen-canvas-schuhe-ohne-absatz-311296	1636629991532277760	16	9.38	ok	landeseite
 drohne-mit-gestensteuerung-am-handgelenk-7dd169	67D9568D-B718-4B73-A883-6E27D72FD4BB	7	11.34	ok	landeseite
+metall-kristall-spiegel-tablett-aus-acryl-607300	2412130537451607500	16	14.47	ok	landeseite
+ausziehbarer-wasserhahn-fur-waschtisch-warm-ka-625400	2412070247301626200	16	24.00	ok	landeseite
+maxikleid-mit-retro-print-fur-kurvige-frauen-616200	2607210117091616800	16	9.29	ok	landeseite
+h37-mini-drohne-mit-hd-kamera-und-wlan-a8a540	C946862F-12E5-44EB-B3BB-B198E5F473FE	7	8.11	ok	landeseite
+olfiltertopf-mit-sieb-aus-edelstahl-609300	2412040919531609500	16	14.25	ok	landeseite
+usb-lederrucksack-fur-herren-605900	2408100930051606400	16	19.54	ok	landeseite
+canvas-laptop-schutzhulle-629200	2408090847081629400	16	7.28	ok	landeseite
+grosse-pu-leder-reisetasche-fur-herren-625600	2407290603151625800	16	13.62	ok	landeseite

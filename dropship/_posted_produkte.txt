@@ -1480,3 +1480,5 @@ slug:manner-crazy-horse-leder-crossbody-tasche
 name:bisshundespielzeugtumblerverstellbar
 pid:16820008518023
 slug:biss-hundespielzeug-tumbler-verstellbar
+pid:16821612315015
+slug:langarm-t-shirt-mit-farbblock-print

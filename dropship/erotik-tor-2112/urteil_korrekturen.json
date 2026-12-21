@@ -1,0 +1,21 @@
+{
+ "_": "Korrekturen am Korpus-Urteil vom 21.12.2026 (Messen A, scratchpad korpus_urteil.json) aus der Korpus-Probe der Erotik-Regel. Die Regel traf zwei Produkte, die im Urteil fehlten: beide sind wortgleiche Dubletten (Tag duplikat-auto-draft) von Produkten, die Messen A als ERWACHSENEN-WARE beurteilt hatte; Marke aus der Lieferanten-Kategorie «Erotik», Beschreibung der Showerplay-Dublette: «Kategorie: Intimduschen & Klistiere». Beide sind seit Monaten Entwurf (kein Kanal) — keine Shop-Wirkung. Urteil korrigiert, nicht die Regel.",
+ "korrekturen": [
+  {
+   "gid": "gid://shopify/Product/15446137897345",
+   "titel": "Einlauf Showerplay Blau Weiß Schwarz Rot Durchsichtig Lila Purpur · Generalüberholt (Note",
+   "status": "DRAFT",
+   "alt": "fehlte",
+   "neu": "ERWACHSENEN-WARE",
+   "grund": "Dublette von 15446137864577 (gleicher Titel, Tag duplikat-auto-draft); Beschreibung «Kategorie: Intimduschen & Klistiere»; Regel: marke:showerplay"
+  },
+  {
+   "gid": "gid://shopify/Product/15450220003713",
+   "titel": "Ersatzkopf Tantus Schwarz",
+   "status": "DRAFT",
+   "alt": "fehlte",
+   "neu": "ERWACHSENEN-WARE",
+   "grund": "Dublette von 15450219938177/15450219970945 (gleicher Titel, Tag duplikat-auto-draft); Tantus = Dildo-Aufsätze; Regel: marke:tantus"
+  }
+ ]
+}

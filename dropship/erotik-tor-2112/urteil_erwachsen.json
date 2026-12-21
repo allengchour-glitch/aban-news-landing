@@ -1,0 +1,503 @@
+{
+ "_": "Repo-Kopie der ERWACHSENEN-WARE aus dem Korpus-Urteil vom 21.12.2026 (Messen A: Bulk-Export 18:07 UTC, 939 Kandidaten, Bildsichtung) + 2 Korrekturen (urteil_korrekturen.json). Gelesen von erotik_durchsetzen.py, wenn das Original im Scratchpad fehlt. Nur diese Produkte darf der erste scharfe Lauf auf Entwurf setzen (doppelte Sicherung mit ist_erotik).",
+ "stand": "2026-12-21T18:07:54Z",
+ "produkte": [
+  {
+   "gid": "gid://shopify/Product/15486323097985",
+   "titel": "3D Latex-Kopfmaske Lila",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "Bild: geschlossene Latex-Fetischhaube (Ganzkopf, Mundstück); Tag adult-nicht-bewerben",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/16767253938567",
+   "titel": "Auto-Sticker mit 30 japanischen Motiven",
+   "status": "ACTIVE",
+   "typ": "Auto-Zubehör",
+   "grund": "Bild: «Waifu»-Hentai-Sticker, entblösste Brüste mit Balken, Aufschriften «変態» (Perverser) und «レイプ顔» (Vergewaltigungsgesicht) = explizit sexuelle Motive; Google: Restricted adult",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/15446267199873",
+   "titel": "Date Night Drinking Creative Brettspiel",
+   "status": "ACTIVE",
+   "typ": "Gaming-Zubehör",
+   "grund": "Bild: «Couples Adult Board Game – Drunk in Love», Felder u. a. «Remove an item of your clothing», «Lick your lover below the waist» = Erotik-Spiel; Tags 18plus, adult-nicht-bewerben",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/16741636768135",
+   "titel": "Elektrischer Bondage-Timer mit USB-Ladung",
+   "status": "ACTIVE",
+   "typ": "Elektronik",
+   "grund": "BDSM-Zeitschloss: Beschreibung wörtlich «Für BDSM-Spiele … Handschellen, Mundknebel oder Keuschheitsgürtel»; Bild: Timer an Lederfesseln",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/15447929979265",
+   "titel": "Enger Lederhandschuh für Damen",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "Bild: Leder-Armbinder (Einhandschuh-Fessel für beide Arme mit D-Ringen) = Bondage-Ausrüstung; Titel «Enger Lederhandschuh» verschleiert",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/15448816320897",
+   "titel": "Latex Augenmaske",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "Bild: Latex-Augenbinde in Fetisch-Optik (keine Schlafmaske); gleiche Latex-Fetisch-Serie, Tag adult-nicht-bewerben",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/15447896916353",
+   "titel": "Latex-Gesichtsmaske mit Kopfband",
+   "status": "ACTIVE",
+   "typ": "Damenmode",
+   "grund": "Bild: Latex-Mundmaske, Modell im Lack-Catsuit; Fetisch-Serie desselben Lieferanten, Tag adult-nicht-bewerben",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/16767304139143",
+   "titel": "Massageöl für Intimpflege · 44,6 g",
+   "status": "ACTIVE",
+   "typ": "Werkzeug & Heimwerken",
+   "grund": "Bild: Packung «BiiDick Penis Enlargement Oil» = Penisvergrösserungs-/Potenzmittel; Titel verschleiert",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/16603337425287",
+   "titel": "Muskelmann Schreibtischlampe aus PLA",
+   "status": "ACTIVE",
+   "typ": "Beleuchtung",
+   "grund": "Alle 4 Bilder: nackte Männerfigur, Genitalbereich ist die Leuchte und im Bild verpixelt = explizite Nacktdarstellung; Tag adult-nicht-bewerben",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/16774535872903",
+   "titel": "Männer-Massageöl für den Intimbereich",
+   "status": "ACTIVE",
+   "typ": "Werkzeug & Heimwerken",
+   "grund": "Bilder: «MAX Man's Virility», Etikett geschwärzt = Potenzöl; Schwesterprodukt im Entwurf wirbt mit «Endurance … coitus / Hardness»",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/15448811438465",
+   "titel": "PU-Haube für den ganzen Kopf",
+   "status": "ACTIVE",
+   "typ": "Hautpflege",
+   "grund": "Bild: transparente Ganzkopf-Fetischhaube mit Atemlöchern; Google meldet bereits Restricted adult (Tag google-gesperrt-adult)",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/16801094205831",
+   "titel": "Penispumpe mit Vakuumpumpe und Expander",
+   "status": "ACTIVE",
+   "typ": "Sport & Outdoor",
+   "grund": "Elektrische Penispumpe (Vakuum + Expander), Beschreibung «Training der Potenz und des Umfangs»; Tag google-gesperrt-adult",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/16732211872135",
+   "titel": "Weiblicher Soft-Kunstleder-Bondage-Gürtel",
+   "status": "ACTIVE",
+   "typ": "Accessoires",
+   "grund": "Bild: rosa Ganzkörper-Bondage-Harness mit Halsband und angehängten Handfesseln; Beschreibung verschleiert («Gürtel 90 cm»)",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Pinterest",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "gid://shopify/Product/15446137864577",
+   "titel": "Einlauf Showerplay Blau Weiß Schwarz Rot Durchsichtig Lila Purpur · Generalüberholt (Note",
+   "status": "DRAFT",
+   "typ": "Elektronik & mehr",
+   "grund": "Intimdusche/Klistier Showerplay (Erotik-Kategorie); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15446136717697",
+   "titel": "Einlauf Showerplay · Generalüberholt (Note A)",
+   "status": "DRAFT",
+   "typ": "Elektronik & mehr",
+   "grund": "Intimdusche/Klistier Showerplay (Erotik-Kategorie); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15448907678081",
+   "titel": "Erfrischendes Gleitgel Minze – Für prickelnde Leidenschaft!",
+   "status": "DRAFT",
+   "typ": "Damenmode",
+   "grund": "Gleitgel «prickelnde Leidenschaft»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15450219938177",
+   "titel": "Ersatzkopf Tantus Schwarz",
+   "status": "DRAFT",
+   "typ": "Ersatzteil & Zubehör",
+   "grund": "Ersatzteil der Sexspielzeug-Marke Tantus (kein Bild); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15450219970945",
+   "titel": "Ersatzkopf Tantus Schwarz",
+   "status": "DRAFT",
+   "typ": "Ersatzteil & Zubehör",
+   "grund": "Ersatzteil der Sexspielzeug-Marke Tantus (Dublette, kein Bild); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15503117386113",
+   "titel": "Fuss- und Handschellen Set",
+   "status": "DRAFT",
+   "typ": "Erotik",
+   "grund": "Hand- und Fussschellen-Set, Typ «Erotik»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15450124648833",
+   "titel": "Gleitmittel Nuei Cosmetics of the Night ROCK ME! 20 ml Erdbeere Minze",
+   "status": "DRAFT",
+   "typ": "Damenmode",
+   "grund": "Gleitmittel Nuei «Rock me!»; bereits Entwurf (Typ fälschlich Damenmode)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15500954960257",
+   "titel": "Gleitmittel auf Wasserbasis",
+   "status": "DRAFT",
+   "typ": "Hautpflege",
+   "grund": "Gleitmittel auf Wasserbasis; bereits Entwurf (Tags 18plus, erotik)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15435610456449",
+   "titel": "Handyhalterung Fleshlight",
+   "status": "DRAFT",
+   "typ": "Handy-Zubehör",
+   "grund": "Handyhalterung für Fleshlight-Masturbator (Beschreibung «ungestörtes Vergnügen»); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15510919479681",
+   "titel": "Hodenklemme Squeezer",
+   "status": "DRAFT",
+   "typ": "Werkzeug & Heimwerken",
+   "grund": "Bild: Hoden-Quetschklemme (CBT), Beschreibung Bondage; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442680742273",
+   "titel": "Intensives Massagegerät: Für sinnliche Momente",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Beschreibung: «G-Punkt Vibrator Liebe Panty»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15480489476481",
+   "titel": "JJ Stunt Saugnapf-Spielzeug",
+   "status": "DRAFT",
+   "typ": "Spass-Elektronik",
+   "grund": "Bild: Saugnapf-Dildo («JJ Stunt»); bereits Entwurf (18plus, erotik)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15449452740993",
+   "titel": "Kabelloser Vibrationsmassierer mit Fernbedienung",
+   "status": "DRAFT",
+   "typ": "Elektronik",
+   "grund": "Bild: Prostata-Vibrator mit Fernbedienung; bereits Entwurf (18plus, erotik)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15447886594433",
+   "titel": "Kama Sutra Kartenspiel Tease & Please Poker",
+   "status": "DRAFT",
+   "typ": "Spielzeug",
+   "grund": "Kama-Sutra-Erotik-Kartenspiel «Tease & Please»; bereits Entwurf (Beschreibung fälschlich «kindgerecht»)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15469951910273",
+   "titel": "Kostüm aufblasbarer Penis",
+   "status": "DRAFT",
+   "typ": "Kostüme & Verkleidung",
+   "grund": "Aufblasbares Penis-Kostüm (Genitalform); bereits Entwurf (offbrand-adult-auto-draft)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15469785809281",
+   "titel": "Kostüm aufblasbarer Penis · Gr. one Size",
+   "status": "DRAFT",
+   "typ": "Kostüme & Verkleidung",
+   "grund": "Aufblasbares Penis-Kostüm (Genitalform); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15447897964929",
+   "titel": "Latex Mundstopper Maske mit Nasenclip",
+   "status": "DRAFT",
+   "typ": "Damenmode",
+   "grund": "Bild: Latex-Knebelmaske («Mundstopper»); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15480837964161",
+   "titel": "Latex-Haube Halloween Cosplay Maske",
+   "status": "DRAFT",
+   "typ": "Hautpflege",
+   "grund": "Bild: transparente Latex-Fetischhaube (Titel «Halloween Cosplay»); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15449666224513",
+   "titel": "Massagegerät für Paare OhMiBod E25578",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "OhMiBod = Vibrator-Marke («Massagegerät für Paare»); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15448825004417",
+   "titel": "Männer Intimpflege Spray für mehr Ausdauer (30ml)",
+   "status": "DRAFT",
+   "typ": "Hautpflege",
+   "grund": "Bild: «Men's external delayed spray» = Verzögerungsspray; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15448825921921",
+   "titel": "Männerpflege Massageöl für den Intimbereich",
+   "status": "DRAFT",
+   "typ": "Hautpflege",
+   "grund": "Bild: «Endurance … like coitus longer time / Hardness … harder penis» = Potenzöl; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15446143664513",
+   "titel": "Natürlicher Vibrator Toyz4lovers Real Rapture Natural Living 8,5\"",
+   "status": "DRAFT",
+   "typ": "Elektronik & mehr",
+   "grund": "Realistischer Vibrator Toyz4lovers; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15458845753729",
+   "titel": "Orgasmus-Steigerndes Gleitmittel",
+   "status": "DRAFT",
+   "typ": "Wohnen & Deko",
+   "grund": "Gleitmittel mit Orgasmus-Versprechen; bereits Entwurf (Tags 18plus, erotik)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15447897768321",
+   "titel": "Performance Photography Augenmaske & Kopfbedeckung",
+   "status": "DRAFT",
+   "typ": "Damenmode",
+   "grund": "Bild: Fetisch-Kopfhaube mit offenem Mund; bereits Entwurf (adult-auto-draft)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442759319937",
+   "titel": "Prostata-Massagegerät: Entspannung & Lust für Männer",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Prostata-Massagegerät «Lust für Männer»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442759221633",
+   "titel": "Prostata-Massagegerät: Für Ihr Wohlbefinden & Genuss",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Prostata-Massagegerät (Erotik, Tags erotik/adult); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442759483777",
+   "titel": "Prostata-Massagegerät: Intensive Stimulation erleben",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Prostata-Massagegerät, Beschreibung erotisch; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442759582081",
+   "titel": "Prostata-Massagegerät: Pures Vergnügen für den Mann",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Prostata-Massagegerät «Pures Vergnügen»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442759713153",
+   "titel": "Prostata-Massagegerät: Tiefenentspannung & mehr Lust",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Prostata-Massagegerät «mehr Lust»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442759876993",
+   "titel": "Prostata-Massagegerät: Ultimativer Genuss & Wohlgefühl",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Prostata-Massagegerät, Beschreibung erotisch; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15442526142849",
+   "titel": "Roter Vibrationsring: Flexible Lust für intensive Nächte.",
+   "status": "DRAFT",
+   "typ": "Yoga & Pilates",
+   "grund": "Vibrierender Penisring (Screaming O), Beschreibung erotisch; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15448811766145",
+   "titel": "Silikon-Analdildo & Mundknebel Set",
+   "status": "DRAFT",
+   "typ": "Hautpflege",
+   "grund": "Silikon-Analdildo mit Mundknebel; bereits Entwurf (adult-auto-draft)",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15446066626945",
+   "titel": "Silikon-Vollgesichtsmaske in verschiedenen Farben",
+   "status": "DRAFT",
+   "typ": "Hautpflege",
+   "grund": "Bild: violette Latex-Ganzkopfhaube (Fetisch); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15448907645313",
+   "titel": "Sinnliches Gleitgel Erdbeere – Für süsse Momente zu zweit!",
+   "status": "DRAFT",
+   "typ": "Damenmode",
+   "grund": "Gleitgel «für süsse Momente zu zweit»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15449666257281",
+   "titel": "Stabmassagegerät Rosy Gold",
+   "status": "DRAFT",
+   "typ": "Massagegerät",
+   "grund": "Stab-Massagegerät der Erotik-Marke Rosy Gold (Wand-Vibrator, kein Bild); bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15448825266561",
+   "titel": "Vitality Intimate Spray mit Pflanzenextrakten",
+   "status": "DRAFT",
+   "typ": "Hautpflege",
+   "grund": "Bild: North Moon «Vitality Spray for Man» = Potenzspray; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15485599252865",
+   "titel": "Wasser-Heimtrainer für Beckenboden-Training",
+   "status": "DRAFT",
+   "typ": "Spass-Elektronik",
+   "grund": "Bild: Hydro-Penispumpen X20/X30/X40 (Bathmate-Typ), Titel verschleiert «Beckenboden»; bereits Entwurf",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15439079342465",
+   "titel": "Vibrationsring Rot: Maximiere deine Lust!",
+   "status": "ARCHIVED",
+   "typ": "Yoga & Pilates",
+   "grund": "Vibrierender Penisring «Maximiere deine Lust»; ARCHIVIERT",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15446137897345",
+   "titel": "Einlauf Showerplay Blau Weiß Schwarz Rot Durchsichtig Lila Purpur · Generalüberholt (Note",
+   "status": "DRAFT",
+   "typ": "Elektronik & mehr",
+   "grund": "Korrektur: Dublette von 15446137864577 (gleicher Titel, Tag duplikat-auto-draft); Beschreibung «Kategorie: Intimduschen & Klistiere»; Regel: marke:showerplay",
+   "kanaele": []
+  },
+  {
+   "gid": "gid://shopify/Product/15450220003713",
+   "titel": "Ersatzkopf Tantus Schwarz",
+   "status": "DRAFT",
+   "typ": "Ersatzteil & Zubehör",
+   "grund": "Korrektur: Dublette von 15450219938177/15450219970945 (gleicher Titel, Tag duplikat-auto-draft); Tantus = Dildo-Aufsätze; Regel: marke:tantus",
+   "kanaele": []
+  }
+ ]
+}

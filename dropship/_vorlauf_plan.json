@@ -1896,6 +1896,24 @@
    "termin_utc": "2026-12-28T16:10:00Z",
    "versuche": 1
   },
+  "pin-20261228T1840": {
+   "basis_utc": "2026-12-28T18:40:00Z",
+   "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "langarm-t-shirt-mit-farbblock-print",
+    "pid:16821612315015"
+   ],
+   "letzter_versuch": "2026-12-21T18:47:51Z",
+   "mc_ids": [
+    479103702
+   ],
+   "reserviert_um": "2026-12-21T18:47:51Z",
+   "status": "geplant",
+   "termin_utc": "2026-12-28T18:40:00Z",
+   "versuche": 1
+  },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
    "format": "reel_igfb",
@@ -4598,6 +4616,6 @@
    "versuche": 2
   }
  },
- "stand": "2026-12-21T18:32:41Z",
+ "stand": "2026-12-21T18:49:13Z",
  "version": 1
 }
