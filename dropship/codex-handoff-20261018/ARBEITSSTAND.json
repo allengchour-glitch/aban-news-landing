@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 517,
-  "updatedAt": "2026-12-22T13:22:04Z",
+  "revision": 518,
+  "updatedAt": "2026-12-22T18:22:17Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -98218,6 +98218,359 @@
       "deployed": false
     },
     "adsCheck": "24637553211 nur Sa/So/Mo. interdiscount bereits ausgeschlossen. Kriterium 2517620551890 auf blaue Kinderuhr.",
+    "adsChanges": false,
+    "workflowChanges": false
+  },
+  "addendum518": {
+    "run": "R518",
+    "at": "2026-12-22T18:22:17Z",
+    "manual": false,
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "stop": true,
+      "reference": "addendum517",
+      "queried": false
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/865d5630decb7fedbb6dc32de8049eb78d0a530d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md",
+    "claudeReceipt": null,
+    "LX1059": {
+      "status": "UNFULFILLED",
+      "quantity": 1,
+      "sku": "fortura-59774",
+      "dispatch": null,
+      "mail": "Kein neuer Versandbeleg",
+      "paid": true,
+      "packedUnits": 10,
+      "alert": "Fortura-Anmeldung 16.26 aus gleichem Netz wie früherer Abgleich. Zuordnung offen."
+    },
+    "dailyRead": {
+      "date": "2026-12-22",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 15.–21.12. Teilfenster",
+        "ADS-KAUFWEG",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Klaviyo beide UNAUTHORIZED",
+        "CJ-EU DE 68513061208455 Zugriff fehlt",
+        "FOTOTASSE-CH",
+        "DNS 4/4"
+      ],
+      "noRepeat": true
+    },
+    "SEO_KAUFWEG": {
+      "targetsBefore": 2,
+      "targetsAfter": 2,
+      "fr": [
+        {
+          "product": "15503626142081",
+          "variant": "56126471176577",
+          "link": "https://luxestyle.ch/fr/products/freizeit-shirt-aus-polyester-mit-print-603600?variant=56126471176577",
+          "at": "2026-12-22T18:10:39Z",
+          "added": 15,
+          "priceCHF": "25.90",
+          "variants": 14
+        },
+        {
+          "product": "16775785120135",
+          "variant": "68462766621063",
+          "link": "https://luxestyle.ch/fr/products/eierkocher-fur-7-eier-350-w-schwarz-rot-848128?variant=68462766621063",
+          "at": "2026-12-22T18:10:46Z",
+          "added": 10,
+          "priceCHF": "29.90",
+          "variants": 1
+        }
+      ],
+      "readback": "14 mobile Zustände, 30 Angebote, 11 Bildtexte. FR-Tabellen 470 g und Env. 800 g wie DE.",
+      "pending": "Zwei body_html FR und separat DE Flasche 15449425445249 und Filter-Optionswert 12034362671489. Ohne Bestätigung nicht überschreiben.",
+      "correctionPath": "/workspace/luxestyle-review/r517/edits.json",
+      "review": "2026-12-30, Vergleich 15.–21. mit 23.–29.12."
+    },
+    "MERCHANT_CH": {
+      "merchant": 5797470070,
+      "freeListings": null,
+      "adsAccount": 7198263241,
+      "egg": "shopify_ZZ_16775785120135_68462766621063 FR Deutscher Titel, CHF 29.90, not_eligible_in_any_campaign",
+      "shirt": null,
+      "recheck": "2026-12-23"
+    },
+    "VORLAUF": {
+      "start": "2026-12-22",
+      "lastDay": "2026-12-29",
+      "timezone": "Europe/Zurich",
+      "brandId": 6227837,
+      "readUUIDs": 229,
+      "published": [
+        {
+          "id": 471855663,
+          "uuid": "-6401218897244176234",
+          "ch": "tiktok",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T08:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_CJCF110963101AZ.mp4"
+          ],
+          "url": "https://www.tiktok.com/@luxestyle.ch/video/7722020910596771105",
+          "providerId": "7722020910596771105",
+          "why": "Published"
+        },
+        {
+          "id": 479542727,
+          "uuid": "158368811686184697",
+          "ch": "youtube",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T10:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_27210957-777D-4B55-B212-FBA75F1CBEFA.mp4"
+          ],
+          "url": "https://www.youtube.com/shorts/jqdcmsUF6R4",
+          "providerId": "jqdcmsUF6R4",
+          "why": "Published"
+        },
+        {
+          "id": 473348547,
+          "uuid": "-7135323107041394037",
+          "ch": "instagram",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T12:15:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "ia": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_DD99C962-10F3-4D55-9CF1-9F16C42FA59D.mp4"
+          ],
+          "url": "https://www.instagram.com/reel/DhP7E9BN-nv/",
+          "providerId": "https://www.instagram.com/reel/DhP7E9BN-nv/",
+          "why": "Published"
+        },
+        {
+          "id": 473348553,
+          "uuid": "6624367878104959426",
+          "ch": "facebook",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T12:15:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_DD99C962-10F3-4D55-9CF1-9F16C42FA59D.mp4"
+          ],
+          "url": "https://facebook.com/reel/2356100854964093",
+          "providerId": "2356100854964093",
+          "why": "Published"
+        },
+        {
+          "id": 471855852,
+          "uuid": "8281548802147633133",
+          "ch": "tiktok",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T13:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_CJMY179795801AZ.mp4"
+          ],
+          "url": "https://www.tiktok.com/@luxestyle.ch/video/7722098664381959463",
+          "providerId": "7722098664381959463",
+          "why": "Published"
+        },
+        {
+          "id": 470390313,
+          "uuid": "-8712896603406187820",
+          "ch": "pinterest",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T14:40:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0ecc0356-aecc-4f39-b28e-70c7eea91d03.jpg"
+          ],
+          "url": "https://www.pinterest.es/pin/1111333645588723107",
+          "providerId": "1111333645588723107",
+          "why": "Published"
+        },
+        {
+          "id": 473800695,
+          "uuid": "6650485846934572823",
+          "ch": "youtube",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T16:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_58CE196D-34FC-4BD8-BFFD-E17723E880A0.mp4"
+          ],
+          "url": "https://www.youtube.com/shorts/m9fS23gfw5A",
+          "providerId": "m9fS23gfw5A",
+          "why": "Published"
+        },
+        {
+          "id": 470390979,
+          "uuid": "-5453485884321935930",
+          "ch": "pinterest",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T17:10:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/29cf8362-80a0-4f9d-83cb-2c6a109a2f6a.jpg"
+          ],
+          "url": "https://www.pinterest.es/pin/1111333645588733058",
+          "providerId": "1111333645588733058",
+          "why": "Published"
+        }
+      ],
+      "pending": {
+        "tiktok": 22,
+        "instagram": 22,
+        "youtube": 14,
+        "facebook": 15,
+        "pinterest": 30
+      },
+      "threads": "22.–29.12. offen",
+      "conflicts": [
+        {
+          "id": 471676147,
+          "uuid": "-2189765810079314455",
+          "ch": "pinterest",
+          "s": "PENDING",
+          "t": "2026-12-22T19:40:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/71597696-8ded-4c46-9610-19c58197cb5a.jpg"
+          ],
+          "why": "Pending"
+        },
+        {
+          "id": 471856059,
+          "uuid": "-2457400012466140472",
+          "ch": "tiktok",
+          "s": "PENDING",
+          "t": "2026-12-22T20:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_CJMY170695801AZ.mp4"
+          ],
+          "why": "Pending"
+        },
+        {
+          "id": 473369911,
+          "uuid": "5963019764889567390",
+          "ch": "instagram",
+          "s": "PENDING",
+          "t": "2026-12-22T20:15:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "ia": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_1392708963228848128.mp4"
+          ],
+          "why": "Pending"
+        },
+        {
+          "id": 473369921,
+          "uuid": "5433472174449839349",
+          "ch": "facebook",
+          "s": "PENDING",
+          "t": "2026-12-22T20:15:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_1392708963228848128.mp4"
+          ],
+          "why": "Pending"
+        },
+        {
+          "id": 472112705,
+          "uuid": "-3534494556995893211",
+          "ch": "tiktok",
+          "s": "PENDING",
+          "t": "2026-12-23T08:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bildreel_herzformiger-zircon-stud-fur-bauchnabel-664300.mp4"
+          ],
+          "why": "Pending",
+          "music": "Mind Control",
+          "orig": 0,
+          "vol": 39
+        }
+      ],
+      "mutedTiktok": 12,
+      "ownWrites": false,
+      "checkedTodayAt": "2026-12-22T19:18:00+01:00",
+      "notes": [
+        "Grüner Pin öffnet Schwarz. Vorschlag nur pinLink ergänzen um variant=56126471176577.",
+        "Bürste rueckhol-0907, Bildzuordnung und Ton offen.",
+        "Eierkocher Musik nicht bestätigt.",
+        "Herz originalVolume 0 und Trendtitel."
+      ],
+      "errorsPrior": [
+        [
+          472080270,
+          "2098913545389624519",
+          "2026-12-17T07:05:00",
+          "YouTube upload quota"
+        ],
+        [
+          472252320,
+          "7446439976399029422",
+          "2026-12-17T07:20:00",
+          "YouTube upload quota"
+        ]
+      ]
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-22",
+      "channel": "instagram",
+      "format": "Reel",
+      "subject": "Cascade",
+      "compare": "18.12. Wanduhr 112 Aufrufe Ø 3.165 s, Rosen 23 Ø 2.039 s, keine Speicherungen oder Teilungen. Impressionen unbekannt.",
+      "onlyChange": "Erster Einblender «Was hält den Tropfen?»",
+      "next": "Tagesabruf frühestens 72 h nach PUBLISHED",
+      "status": "Entwurf"
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R518.html",
+      "sha256Html": "52e8e0cd9ee392f68eb199888f2c0a35eab9d4410c7a08cd3ad79de6739da26e",
+      "status": "A/B/C, Bildrechte und Filmabnahme fehlen",
+      "tested": "28 Ausschnittprüfungen, vier Breiten, sechs UTM-Ziele, drei Schnittkontrollen 119/120, 299/300 und 449/450"
+    },
+    "guards": {
+      "main": "6cb144cc",
+      "branch": "02f74fdb",
+      "printful": 50916719284,
+      "openOrders": null,
+      "printfulResult": "Shopify-Lesefehler, zehn Offline-Tests, sieben gleichlautende Fehler",
+      "fortura": "51038812386 Code 400",
+      "silver": "51062066268 success",
+      "release": "51063246263 success ohne geprüften Entwurf",
+      "test": "Nur im Arbeitszweig. Leere und rueckhol-Tags durchgelassen. Acht Zeitpunkte geprüft. Öffnen des ersten von 40 Slots kann TikTok-Sperrzeile beseitigen.",
+      "next": "Regulären Trackinglauf und Schrittzusammenfassung prüfen."
+    },
     "adsChanges": false,
     "workflowChanges": false
   }
