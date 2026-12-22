@@ -206655,3 +206655,4 @@ gid://shopify/Product/16820544766343	dc108d413a99	2026-12-21	sauber
 gid://shopify/Product/16820545126791	245af91304c9	2026-12-21	sauber
 gid://shopify/Product/16820545487239	21289a62d200	2026-12-21	sauber
 gid://shopify/Product/16820546371975	ca3ae23d676c	2026-12-21	sauber
+gid://shopify/Product/15430462669185	48ec068a0b99	2026-12-22	sauber

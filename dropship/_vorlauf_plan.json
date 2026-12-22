@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (02:12 UTC)",
-   "letzter_versuch": "2026-12-22T02:12:29Z",
+   "grund": "Vorrat leer (03:58 UTC)",
+   "letzter_versuch": "2026-12-22T03:57:54Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T02:12:29Z",
+   "reserviert_um": "2026-12-22T03:57:54Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 1
@@ -3248,19 +3248,22 @@
   "reel_igfb-20261228T1715": {
    "basis_utc": "2026-12-28T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (02:12 UTC)",
-   "handle": "biss-hundespielzeug-tumbler-verstellbar-815488",
+   "grund": "",
+   "handle": "faltbare-geldborse-mit-blumenmuster-288064",
    "handles": [
-    "biss-hundespielzeug-tumbler-verstellbar",
-    "biss-hundespielzeug-tumbler-verstellbar-815488",
-    "pid:16820008518023"
+    "faltbare-geldborse-mit-blumenmuster",
+    "faltbare-geldborse-mit-blumenmuster-288064",
+    "pid:16822339240327"
    ],
-   "letzter_versuch": "2026-12-22T02:12:15Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T02:12:15Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T03:57:18Z",
+   "mc_ids": [
+    479763034,
+    479763037
+   ],
+   "reserviert_um": "2026-12-22T03:57:18Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261229T1115": {
    "basis_utc": "2026-12-29T11:15:00Z",
@@ -3324,10 +3327,10 @@
   "reel_igfb-20261230T1715": {
    "basis_utc": "2026-12-30T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (00:23 UTC)",
-   "letzter_versuch": "2026-12-22T00:23:11Z",
+   "grund": "Vorrat leer (03:57 UTC)",
+   "letzter_versuch": "2026-12-22T03:57:41Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:23:11Z",
+   "reserviert_um": "2026-12-22T03:57:41Z",
    "status": "offen",
    "termin_utc": "2026-12-30T17:15:00Z",
    "versuche": 3
@@ -5862,13 +5865,21 @@
   "youtube-20261230T1505": {
    "basis_utc": "2026-12-30T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (02:12 UTC)",
-   "letzter_versuch": "2026-12-22T02:12:00Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T02:12:00Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "kompaktes-portemonnaie-mit-blumenmuster-105472",
+   "handles": [
+    "kompaktes-portemonnaie-mit-blumenmuster",
+    "kompaktes-portemonnaie-mit-blumenmuster-105472",
+    "pid:16822339469703"
+   ],
+   "letzter_versuch": "2026-12-22T03:56:47Z",
+   "mc_ids": [
+    479762721
+   ],
+   "reserviert_um": "2026-12-22T03:56:47Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261231T0905": {
    "basis_utc": "2026-12-31T09:05:00Z",
@@ -6058,6 +6069,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-22T02:13:46Z",
+ "stand": "2026-12-22T03:58:04Z",
  "version": 1
 }

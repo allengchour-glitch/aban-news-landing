@@ -380,3 +380,5 @@
 16740937892231	repariert:10	Lace-Kleid mit Hohlmuster in Blau
 16740938318215	repariert:16	Langes Damenkleid aus Polyester
 16786784944519	repariert:24	Roter Jumpsuit-Overall für Abendanlässe
+16809512206727	repariert:10	Umstandskleid aus Mesh für Fotoshootings
+16815823159687	repariert:28	Herren-Golfschuhe mit Spikes
