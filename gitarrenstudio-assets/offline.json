@@ -1,12 +1,12 @@
 {
-  "version": "2049b5fd820acda3e88c",
-  "bytes": 169346425,
+  "version": "95e3aa276f639da88cec",
+  "bytes": 169354120,
   "count": 311,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 51920,
-      "sha256": "097f480fa4fcd83863221558ceeac4d05993258e054a61c72f1f5348e2b438c8"
+      "bytes": 52051,
+      "sha256": "999c71b10e410daca544634a7c23b8c060999781ccf1e70218748462203f8672"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -115,8 +115,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/beatcheck.js",
-      "bytes": 45673,
-      "sha256": "5c0d1a46df3a8267d9a60a7ba93221b9607e8443f5ba64a3ce05b0584551b24e"
+      "bytes": 45896,
+      "sha256": "6bf83ba1ca6622ff4f6506e68acfa7a069fea6ed844d393a244431724b31e659"
     },
     {
       "url": "/gitarrenstudio-assets/begleitung.js",
@@ -295,13 +295,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.css",
-      "bytes": 11619,
-      "sha256": "638b4fec9588529264978a7eeee26abe26287f684cfa452f7625f79e5936b8b2"
+      "bytes": 11982,
+      "sha256": "98b337b9d0cfec6fe730bcdf0ae7e16fce82e9f7167e57d87ddf1245c719821c"
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.js",
-      "bytes": 32069,
-      "sha256": "6835dc0fc9639361e5d3a183f42e9346004730cfbf993a089f8b0e94d0ac74bf"
+      "bytes": 35091,
+      "sha256": "83eaa756150be8ae50e2d0cd90750576122a46c091e6fabd5323cd626652eb89"
     },
     {
       "url": "/gitarrenstudio-assets/hoerstimme.js",
@@ -630,8 +630,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/schlagmuster.js",
-      "bytes": 2155,
-      "sha256": "29f17ae882ec635a73f465988c315742ea29f91e02e2392f7e2eb954fbd3d4b8"
+      "bytes": 6111,
+      "sha256": "a4c0f8663ae29736079e5d56874ba4d55a4d3d8259772e92d16b26095058d6a4"
     },
     {
       "url": "/gitarrenstudio-assets/schueler.js",

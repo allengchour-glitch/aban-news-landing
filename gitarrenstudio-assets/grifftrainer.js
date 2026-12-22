@@ -184,7 +184,7 @@ window.GriffTrainer=(()=>{
     for(const el of [tempo,art,$('griffKlang'),$('griffTipp'),$('griffStart')])el.disabled=!!demo;
   }
   function beenden(){
-    stoppbild();
+    stoppbild();hoerenZu();
     if(!demo)return;
     demo=null;version++;musterzeile();
     Sound.stop();warte=performance.now()+360;
@@ -195,7 +195,7 @@ window.GriffTrainer=(()=>{
   // Acht Felder: was die Hand auf jeder Achtel macht.
   function musterzeile(jetzt=-1){
     const form=griffe&&Muster.muster[art.value],feld=$('gMuster');
-    feld.hidden=!form;
+    feld.hidden=!form;$('gHoeren').hidden=!form||!!messung;
     if(!form)return;
     if(feld.dataset.form!==art.value){
       feld.dataset.form=art.value;
@@ -207,6 +207,67 @@ window.GriffTrainer=(()=>{
       feld.setAttribute('aria-label','Schlagmuster: '+Array.from(form,(z,i)=>z==='.'?'':(z==='D'?'ab':'auf')+' auf '+Muster.zaehlzeit(i)).filter(Boolean).join(', '));
     }
     [...feld.children].forEach((el,i)=>el.classList.toggle('an',i===jetzt));
+  }
+  // Daniel hört zwei Takte lang zu. Gemessen wird nur, wann die Schläge
+  // kommen. Ob die Hand ab- oder aufschlägt, verrät der Ton nicht.
+  let messung=null;
+  function hoerenZu(){
+    if(!messung)return;
+    messung=null;Beatcheck.close();
+    if(warte===Infinity)warte=performance.now()+300;
+    $('gMessung').hidden=true;musterzeile();
+  }
+  function hoeren(bpm=+tempo.value,ab=idx-idx%2){
+    beenden();ruhe();Sound.stop();
+    const name=art.value,form=griffe&&Muster.muster[name];
+    if(!form)return;
+    const folge=[ab,ab+1].map(i=>i%griffe.length),ich=messung={};
+    const zeigen=i=>{
+      if(ziel.value===griffe[i]&&idx===i)return;
+      const von=ziel.value;
+      idx=i;ziel.value=griffe[i];
+      zeichnen();uebergang(von,griffe[i]);
+    };
+    treffer=versuche=0;zeigen(folge[0]);takt();musterzeile();
+    befund.textContent='Zwei Takte · '+folge.map(i=>griffe[i]).join(' → ');
+    rat.textContent='Starte das Mikrofon und spiel nach der Vier. Mit Kopfhörern zählt der Klick nicht mit.';
+    $('gHinweis').textContent='Daniel hört, wann deine Schläge kommen.';
+    $('gMessung').hidden=false;
+    Beatcheck.open($('gMessung'),{pattern:(form+form).replace(/D/g,'T').replace(/U/g,'X'),steps:8,firstBar:folge[0]+1,bpm,
+      title:art.selectedOptions[0].textContent,
+      anzeige:{felder:Array.from(form+form,z=>z==='D'?'↓':z==='U'?'↑':'·'),takte:folge.map(i=>ohr.name(griffe[i]))},
+      onStep:i=>{
+        if(messung!==ich)return;
+        if(i<0){musterzeile();zeigen(folge[0]);takt();return}
+        if(i%8===0)zeigen(folge[i>>3]);
+        if(i%2===0)takt((i%8)/2);
+        musterzeile(i%8);
+        const z=form[i%8];
+        $('gHinweis').textContent=(z==='.'?'Hand schwingt mit':(z==='D'?'Abschlag':'Aufschlag')+' auf '+Muster.zaehlzeit(i%8))+' · '+ohr.name(ziel.value);
+      },
+      onGrade:({result,extra,exact,bpm:schnell})=>{
+        if(messung!==ich)return null;
+        const u=Muster.urteil(name,{result,extra,exact,bpm:schnell,step:30/schnell});
+        befund.textContent=result.filter(x=>x.kind==='ok').length+' von '+result.length+' im Takt';
+        rat.textContent=u.message;
+        $('gHinweis').textContent='Daniel hat zugehört.';
+        if(u.stimme){
+          // Solange Daniel spricht, wertet der Live-Lehrer nichts.
+          warte=Infinity;
+          const frei=()=>{warte=performance.now()+300};
+          Sound.voice(u.stimme,frei).then(ok=>{if(ok===false)frei()},frei);
+        }
+        if(u.langsamer){
+          u.knopf='Noch einmal · '+u.langsamer+' BPM';
+          u.weiter=()=>hoeren(u.langsamer,ab);
+        }else if(u.nextBpm&&griffe.length>2){
+          const zu=(ab+2)%griffe.length;
+          u.knopf='Weiter ab Takt '+(zu+1);
+          u.weiter=()=>hoeren(schnell,zu);
+        }
+        return u;
+      }});
+    $('gMessung').scrollIntoView({block:'nearest',behavior:verhalten.matches?'instant':'smooth'});
   }
   const silben=['','hohes e','H','G','D','A','tiefes E'];
   const zupfen=['','Ringfinger','Mittelfinger','Zeigefinger','Daumen','Daumen','Daumen'];
@@ -381,7 +442,7 @@ window.GriffTrainer=(()=>{
   }
   function vorstellen(i){
     if(demo)return;
-    stoppbild();ruhe();version++;
+    stoppbild();hoerenZu();ruhe();version++;
     fokusSaite(i==null?0:6-i);aktualisiereBild();
     $('gHinweis').textContent=i==null?ohr.name(ziel.value)+' · von der Basssaite zur hohen e-Saite':
       (finger[ziel.value][i]==='0'?'Leersaite':tastennamen[finger[ziel.value][i]])+' · Saite '+(6-i)+' ('+namen[i]+') · '+
@@ -602,7 +663,8 @@ window.GriffTrainer=(()=>{
   $('gIch').onclick=()=>ansicht('ich');
   $('gFront').onclick=()=>ansicht('links');
   $('gRechte').onclick=()=>ansicht('rechts');
-  art.onchange=()=>ansicht(blick);
+  art.onchange=()=>{hoerenZu();ansicht(blick)};
+  $('gHoeren').onclick=()=>hoeren();
   $('gZoom').onclick=()=>{nah=!nah;ansicht(blick)};
   $('gLoop').onclick=()=>{const b=$('gLoop');b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
   for(const id of ['gVon','gZu']){
@@ -628,7 +690,7 @@ window.GriffTrainer=(()=>{
     }
     modusWahl(true);
   };
-  tempo.onchange=speichern;
+  tempo.onchange=()=>{hoerenZu();speichern()};
   zeigen.onclick=()=>{if(demo){beenden();auswahl(griffe[idx])}else vorspiel()};
   if(window.ResizeObserver)new ResizeObserver(()=>{
     if(!box.open)return;
