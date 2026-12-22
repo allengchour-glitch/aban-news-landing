@@ -178,17 +178,72 @@ function abheben(d,w,minimum,breite=0){
     w[0]+=hub;w[1]+=hub;w[2]+=.56*hub;
   }
 }
+// Einzeltöne in den ersten fünf Bünden. Für jede Lage sind der Drehwinkel
+// und die drei Beugewinkel der greifenden Kuppe sowie die Verschiebung des
+// Handgelenks in cm vorab aus dem Netz bestimmt. Der Sollkontakt liegt
+// 9,1 mm vor dem jeweiligen Bundstäbchen. Bei leeren Saiten bleibt die
+// Kuppe des Zeigefingers rund 2 mm darüber. Bestehende p/h-Posen bleiben.
+const diskant=[-4,54.45,-52,-108, -2,55.45,-53.5,-113, -4,65.27693,-45.77229,-92.79799, 1,66.45,-11,-55];
+const bass=[2,38.74085,-22.98038,-74.89549, -2,36.70126,-29.58942,-76.82931, -8,42.49884,-11.356,-65.58999, -5,57.45,12,-45];
+for(const [saite,bund,drehung,grund,mitte,spitze,x,y] of [
+  [3,0,  -3.52441,  43.78477, -36.50655, -82.68235,  -0.74844,  -0.57516],
+  [4,0,  -3.14090,  39.79758, -30.22885, -77.61507,  -0.73955,  -0.39977],
+  [5,0,  -2.82096,  35.36433, -23.81508, -72.14642,  -0.73045,  -0.21341],
+  [6,0,  -2.55943,  30.43342, -17.32822, -66.09547,  -0.72209,  -0.00813],
+  [3,1,  -3.52440,  41.36705, -38.97551, -83.97213,  -0.74844,  -0.57516],
+  [4,1,  -3.14089,  37.53436, -32.42708, -78.88986,  -0.73955,  -0.39977],
+  [5,1,  -2.82096,  33.22110, -25.76800, -73.40102,  -0.73045,  -0.21341],
+  [6,1,  -2.55943,  28.37403, -19.05026, -67.31700,  -0.72209,  -0.00813],
+  [1,2,  -1.72055,  49.13022, -57.43275,-103.87469,  -1.18422,  -0.87782],
+  [2,2,  -1.37127,  47.03065, -51.22741, -98.81133,  -1.17155,  -0.71477],
+  [3,2,  -1.08054,  44.43468, -45.26119, -93.61333,  -1.15748,  -0.55339],
+  [4,2,  -0.85075,  41.32449, -39.45792, -88.27612,  -1.14398,  -0.39064],
+  [5,2,  -0.67971,  37.73637, -33.66345, -82.74058,  -1.13261,  -0.22347],
+  [6,2,  -0.56528,  33.61331, -27.82360, -76.91240,  -1.12488,  -0.04806],
+  [3,3,  -2.06588,  47.32011, -25.49626, -78.82467,  -1.87936,  -0.56549],
+  [4,3,  -1.99110,  42.78736, -20.52567, -72.08529,  -1.89178,  -0.38194],
+  [5,3,  -1.98292,  37.78628, -15.54639, -64.95029,  -1.91027,  -0.18441],
+  [6,3,  -2.77548,  30.76430,  -5.76205, -62.83010,  -2.02891,   0.10000],
+  [1,4,  -1.63441,  61.63697, -13.75760, -54.46152,  -3.05573,  -0.42900],
+  [2,4,  -3.04178,  54.51193,  -8.65551, -47.94432,  -3.20185,  -0.26111],
+  [3,4,  -2.84790,  47.51074, -25.71543, -79.08817,  -5.01635,  -0.57167],
+  [4,4,  -2.75581,  42.86151, -20.60081, -72.19114,  -5.03547,  -0.38450],
+  [5,4,  -2.72715,  37.72875, -15.49590, -64.86483,  -5.05966,  -0.18213],
+  [6,4,  -3.56461,  30.24629,  -5.03866, -62.68683,  -5.19173,   0.10000],
+  [2,5,   5.22061,  52.27404,  -7.37837, -45.32343,  -5.32583,  -0.18262],
+  [3,5,  -2.84053,  47.56479, -25.77778, -79.16262,  -7.90190,  -0.57337],
+  [4,5,  -2.76312,  42.80425, -20.54277, -72.10941,  -7.92326,  -0.38255],
+  [5,5,  -2.75002,  37.54773, -15.33776, -64.59531,  -7.95002,  -0.17517],
+  [6,5,  -3.76190,  29.48780,  -3.98500, -62.46002,  -8.10683,   0.10000]
+]){
+  // Die freien Finger folgen der Hand von der hohen zur tiefen E-Saite.
+  // Auf den vier tieferen Saiten gleitet die Hand ab Bund vier mit dem
+  // Ringfinger weiter, damit sich der kleine Finger nicht überstreckt.
+  const q=diskant.map((a,i)=>a+(bass[i]-a)*(saite-1)/5);
+  const finger=Math.min(bund||1,saite<=2?4:3);
+  q.splice((finger-1)*4,4,drehung,grund,mitte,spitze);
+  q.push(x,y);
+  data.poses['s'+saite+'b'+bund]=q;
+}
+function einzel(saite,bund){
+  if(!Number.isInteger(saite)||saite<1||saite>6||!Number.isInteger(bund)||bund<0||bund>5)return null;
+  const code='s'+saite+'b'+bund;
+  if(data.poses[code])return code;
+  const alt=(saite===1?'p':'h')+bund;
+  return saite<=2&&data.poses[alt]?alt:null;
+}
+const einzelcode=/^(?:[ph][0135]|s[1-6]b[0-5])$/;
 const auflage=new Map(Object.values(data.poses).map(q=>[
   q,kuppen.map((_,d)=>abheben(d,q.slice(d*4+1,d*4+4).map(v=>v*rad)))
 ]));
 function pose(from,to,phase,abstand=0,locker=0){
   const a=data.poses[from]||data.poses.R,b=data.poses[to]||data.poses.R;
   const t=a===b?1:Math.max(0,Math.min(1,Number.isFinite(phase)?phase:1));
-  const solo=/^[ph][0135]$/.test(from)&&/^[ph][0135]$/.test(to);
+  const solo=einzelcode.test(from)&&einzelcode.test(to);
   const travel=solo?gleiten((t-.08)/.84):gleiten((t-.135)/.73);
   // Nur Loslassen bzw. Aufsetzen am ersten Bund. Der restliche Griff
   // bleibt hier in Ruhe. Beim Lagenwechsel löst sich die Hand zuerst.
-  const tap=solo&&from[0]===to[0]&&Number(from[1])+Number(to[1])===1;
+  const tap=solo&&from.slice(0,-1)===to.slice(0,-1)&&Number(from.at(-1))+Number(to.at(-1))===1;
   const daempfen=from==='M'||to==='M';
   const frei=from==='M'&&to==='M'?Math.max(-1,Math.min(1,locker)):0;
   const move=i=>a[i]+(b[i]-a[i])*travel;
@@ -206,7 +261,7 @@ function pose(from,to,phase,abstand=0,locker=0){
     const versatz=(digit-1)*(daempfen?.042:solo?.012:.024);
     const loesen=from==='M'?-versatz:versatz,anlegen=to==='M'?versatz:-versatz;
     const rand=solo?.085:.135;
-    const beginn=tap?(from[1]==='0'?.27:.03):rand+loesen;
+    const beginn=tap?(from.endsWith('0')?.27:.03):rand+loesen;
     const dauer=tap?.69:1-2*rand+anlegen-loesen;
     const s=gleiten((t-beginn)/dauer);
     // Der vierte Finger federt frei mit. Die drei Kontaktfinger halten
@@ -272,7 +327,7 @@ function pose(from,to,phase,abstand=0,locker=0){
   }
   return modellieren(v,true);
 }
-window.Links={pose,anatomie,modellieren};
+window.Links={pose,anatomie,modellieren,einzel};
 })(window);
 
 /* MIT License

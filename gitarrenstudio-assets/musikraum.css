@@ -52,6 +52,8 @@
 #musikraum .mrTon button{flex:1;padding:0 4px;min-height:45px;gap:4px;font-size:13px}
 #musikraum .mrTon svg{width:15px;height:15px}
 #musikraum #mrGitarre{background:var(--green);color:#172313}
+#mrSpiel:has(#mrVorbild:not([hidden])) #mrOriginal{background:var(--green);color:#172313}
+#mrSpiel:has(#mrVorbild:not([hidden])) #mrGitarre{background:#273330;color:var(--text)}
 #musikraum #mrVorbild{position:relative;width:100%;padding:0;margin-top:6px;overflow:hidden;background:#070c0b;border-radius:12px}
 #mrVideo{display:block;width:100%;height:clamp(154px,min(32dvh,52vw),320px);object-fit:contain}
 #mrClipAktion{position:absolute;bottom:7px;left:7px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:12px;color:white;background:#080f0edd;border:1px solid #ffffff4d;border-radius:32px}
@@ -94,6 +96,10 @@
 #musikraum #mrSicht{margin-top:4px;gap:4px}
 #musikraum #mrSicht button{flex:1;min-height:34px;font-size:12px;padding:0 3px;background:transparent;color:var(--grey);border-radius:8px}
 #musikraum #mrSicht button[aria-pressed=true]{background:#263531;color:var(--text)}
+#musikraum #mrKamera{gap:4px;margin-block:4px 7px}
+#musikraum #mrKamera button{flex:1;padding:0 3px;font-size:12px;min-height:34px;background:#1c2926;border-radius:8px}
+#musikraum #mrKamera button[aria-pressed=true]{color:#111c17;background:var(--green)}
+#musikraum #mrZeigDaniel[aria-pressed=true]{background:#1d4239;color:var(--mrMint)}
 #mrHand{height:clamp(168px,28dvh,295px);position:relative;overflow:hidden;margin:6px 0;border-radius:8px}
 #mrHand #saitenanzeige{font-size:11px}
 #mrHals{margin:4px auto 9px;padding-right:5px;background:linear-gradient(180deg,transparent 14.28%,#3d2a21 14.28%,#271a15);border-radius:6px}
@@ -121,6 +127,7 @@
  #mrHals div{height:17px}
  #mrHals b{width:16px;height:16px}
  #mrHand{height:137px}
+ #musikraum #mrKamera button{font-size:11px;min-height:30px}
  #musikraum .mrTon{margin-top:3px}
  #musikraum .mrTon button{min-height:38px}
  #musikraum #mrStandText,#musikraum #mrAnweisung{font-size:12px;margin:2px 0}
@@ -137,6 +144,14 @@
 }
 @media(min-width:560px) and (max-height:640px){
  #mrSpiel:has(#mrVorbild:not([hidden])) :is(#mrVorbild,#mrPult){grid-row:2}
+}
+@media(max-width:759px) and (min-height:641px){
+ #mrSpiel:has(#mrVorbild:not([hidden])) #mrHand{height:clamp(156px,48vw,260px)}
+ #mrSpiel:has(#mrVorbild:not([hidden])) #mrBild{height:31px}
+ #mrSpiel:has(#mrVorbild:not([hidden])) #mrVideo{height:clamp(154px,46vw,255px)}
+}
+@media(max-width:360px){
+ #musikraum #mrKamera button,#musikraum #mrSpiel:has(#mrVorbild:not([hidden])) .mrForm button{font-size:11px;padding:0 2px}
 }
 
 /* Ein Einstieg für Link, Stimme und lokale Aufnahme. */

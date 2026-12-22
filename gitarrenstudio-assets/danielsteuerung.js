@@ -204,6 +204,12 @@ window.DanielSteuerung=(()=>{
       if(aktion==='stopp'||aktion==='pause'){
         $('slVergleich').dispatchEvent(new Event('vorbild:stopp'));return true;
       }
+      if(kamera.has(ziel)&&sichtbar($('vbKamera')))
+        return musikTaste($('vbKamera').querySelector('[data-blick="'+kamera.get(ziel)+'"]'));
+      if(sichtbar($('vbFolge'))){
+        if(aktion==='langsamer'||ziel==='halbes tempo')return musikTaste($('vbHalb'));
+        if(ziel==='folge'||ziel==='tonfolge'||ziel==='griffwechsel'||aktion==='schneller')return musikTaste($('vbNach'));
+      }
       if(aktion==='tipp'||/^(?:welche saite|welcher griff|welcher bund|wo muss ich greifen)$/.test(ziel)){
         if(sichtbar($('vbErgebnis')))$('slVergleich').dispatchEvent(new Event('vorbild:erklaeren'));
         else info('Vergleiche einen Griff oder starte die Tonerkennung.');
@@ -225,6 +231,11 @@ window.DanielSteuerung=(()=>{
   const gedrueckt=el=>el?.getAttribute('aria-pressed')==='true';
   let unterbrochen=null;
   function aufnahme(ziel,aktion){
+    if(sichtbar($('mrZeigDaniel'))&&kamera.has(ziel)&&ziel!=='von vorn'){
+      if(!gedrueckt($('mrZeigDaniel')))musikTaste($('mrZeigDaniel'));
+      return musikTaste($('mrKamera').querySelector('[data-blick="'+kamera.get(ziel)+'"]'));
+    }
+    if(ziel==='auto'&&sichtbar($('mrAuto')))return musikTaste($('mrAuto'));
     const aktiv=tonquellen.find(id=>gedrueckt($(id)));
     // Der Musikraum startet immer an der Abschnittsgrenze. Nach der Wahl
     // eines anderen Abschnitts oder Songs wird die Tabelle neu aufgebaut.

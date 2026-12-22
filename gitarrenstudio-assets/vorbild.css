@@ -49,3 +49,22 @@
 @media(max-width:374px){
  #mrLink #slWieder button{min-width:100%}
 }
+#vbKamera{display:flex;gap:3px;background:#0a1411;padding:4px;border-radius:13px}
+#mrLink #vbKamera button{flex:1;padding:5px 3px;background:none;border:0;font-size:clamp(11px,1.2vw,13px);min-height:38px;letter-spacing:-.02em}
+#mrLink #vbKamera button[aria-pressed=true]{color:#092320;background:var(--mrMint);font-weight:750}
+#vbFolge{display:grid;gap:7px}
+#vbDauer{font-weight:650;color:var(--mrMint)}
+#mrLink #vbFolge button{background:#28463c}
+#mrLink #vbFolge button[aria-pressed=true]{background:#ffbda7;color:#1a1611}
+#mrLink #vbHand{min-width:0;aspect-ratio:1.54}
+#mrLink #vbHand #nah{position:absolute;inset:0;width:100%;height:100%}
+#slVergleich:has(#vbHand:not([hidden])) #vbInfo{display:none}
+@media(max-width:899px){
+ #slTitel.vbVideo:has(#vbHand:not([hidden])) .vbOriginal{display:contents}
+ #slTitel.vbVideo:has(#vbHand:not([hidden])) .vbOriginal .slZeile{order:1}
+ #slTitel.vbVideo .vbPuls{order:2}
+}
+@media(max-width:375px){
+ #vbKamera{display:grid;grid-template-columns:1fr 1fr}
+}
+#vbHinweis{position:absolute;z-index:3;pointer-events:none;left:10px;bottom:9px;padding:6px 10px;border:1px solid #9bd9c950;background:#071610ed;border-radius:9px;color:#e0fff9;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;white-space:pre}

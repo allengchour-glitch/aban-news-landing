@@ -13,8 +13,24 @@ window.Griffziele=(()=>{
        [2,5,0,535,2798,.760833],[2,2,0,561,2886,.899532],[3,3,0,266,2018,.076967]],
     R:[[2,6,0,468]]
   };
-  const punkt=(mesh,[,,,i,j=i,u=0])=>[0,1,2].map(k=>mesh[3*i+k]*(1-u)+mesh[3*j+k]*u);
-  const solo=ton=>ton?.fret?[[({1:1,3:3,5:4})[ton.fret],ton.string,ton.fret,({1:779,3:1627,5:1206})[ton.fret]]]:[];
+  const kuppe=[null,779,468,1627,1206];
+  const solo=ton=>{
+    if(!ton?.fret)return [];
+    const finger=Math.min(ton.fret,ton.string<=2?4:3);
+    return [[finger,ton.string,ton.fret,kuppe[finger]]];
+  };
+  // Die Anzeige wird vor dem 3D-Modul geladen. Alle Einzelpositionen
+  // sind dadurch schon beim ersten Bild und in der Zeitlupe verfügbar.
+  for(let saite=1;saite<=6;saite++)for(let bund=0;bund<=5;bund++){
+    const code=saite===1&&[0,1,3,5].includes(bund)?'p'+bund:
+      saite===2&&[0,1,3].includes(bund)?'h'+bund:'s'+saite+'b'+bund;
+    griffe[code]=bund?solo({string:saite,fret:bund}):[[0,saite,0]];
+  }
+  function punkt(mesh,[,saite,,i,j=i,u=0]){
+    // Die leere Saite am Sattel markieren, unabhängig von der Kuppe.
+    if(i===undefined)return [64.7,(saite-3.5)*(1.1-.4*64.7/64.8),1.1];
+    return [0,1,2].map(k=>mesh[3*i+k]*(1-u)+mesh[3*j+k]*u);
+  }
   return {griffe,punkt,solo};
 })();
 /* Die Mini-Tabulatur und das Licht auf der 3D-Gitarre lesen denselben
@@ -50,7 +66,12 @@ window.Saitenanzeige = canvas => {
     const griff=window.Sound?.tab?.[code]?.trimEnd();
     const start=griff?.length||0;
     if(code!==vorher||wahl!==einzeln){
-      const note=window.SAITE.find(n=>n.pose===code);
+      let note=window.SAITE.find(n=>n.pose===code);
+      if(!note&&/^s[1-6]b[0-5]$/.test(code)){
+        const [,string,fret]=Griffziele.griffe[code][0];
+        const tonklasse=([0,4,11,7,2,9,4][string]+fret)%12;
+        note={string,fret,name:['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'][tonklasse]};
+      }
       const nr=wahl||note?.string;
       let text;
       spur.saiten.fill(0);
@@ -136,7 +157,6 @@ window.Saitenanzeige = canvas => {
       const hand=Links.pose(code,code,1);
       const daten=Griffziele.griffe[code]||Griffziele.solo(solo);
       list=daten.map(e=>({pos:Griffziele.punkt(hand,e),nr:e[0],saite:e[1],bund:e[2]}));
-      if(solo&&!solo.fret)list=[{pos:[64.7,(solo.string-3.5)*.7,1.1],nr:0,saite:solo.string,bund:0}];
     }
     ziele.set(key,list);
     return list;
