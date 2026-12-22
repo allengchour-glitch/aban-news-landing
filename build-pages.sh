@@ -177,6 +177,14 @@ python3 -B tools/buero/projektstatus.py _site/ki-buero.html
 # Begrenzte technische Reparatur mit Gegenprüfung; Fehler stoppen die Veröffentlichung.
 python3 -B tools/buero/auto_reparatur.py _site --anwenden --bericht _site/buero-reparatur.json
 
+# Alte Worker würden die Zahlungsprüfung weiter aus dem Spielespeicher beantworten.
+for datei in sw.js functions/api/kit-download.js; do
+  if ! cmp -s "$datei" "_site/$datei"; then
+    echo "FEHLER: $datei fehlt oder weicht vom geprüften Lieferweg ab." >&2
+    exit 1
+  fi
+done
+
 # Erst die fertige Ausgabe abgleichen. Die Kaufkarten müssen auch in
 # der Vorschau ohne geschützte Pakete zum gespeicherten Preis passen.
 if [ -n "${DOWNLOAD_SALT:-}" ]; then

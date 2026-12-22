@@ -1,5 +1,34 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kit-Download nach einer Dateistörung
+
+QUELLE [Stripe-Leselauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50942532408)
+vom 22.12.2026. Stripe bestätigte 32 deutsche und 20 englische Kaufziele
+mit Preis und Rückkehrseite. Der schreibende Job blieb aus.
+GEMESSEN Beide öffentlichen Kataloge stimmen mit diesem Stand überein.
+
+GEMESSEN In Chromium zeigte die bisherige Seite mit aktivem Spiele-Worker
+nach einem simulierten Dateiausfall beim Neuladen noch die alte Freigabe.
+Nach erfolgreicher Aktivierung entfernt der aktualisierte Worker die alten
+Liefereinträge aus seinem Speicher. Beide Rückkehrseiten lassen die Bestellung
+auch nach einer Freigabe erneut prüfen. Die bisherige Freigabe verschwindet
+sofort. Nur wenn Stripe die Zahlung bestätigt hat und die Datei fehlt oder
+nicht prüfbar ist, meldet die Seite eine bestätigte Zahlung ohne Download.
+
+Zur Gegenprobe im Projektordner ohne Anbieterzugriff ausführen.
+
+```sh
+node functions/_kit_cache.test.mjs
+node functions/_kit_download.test.mjs
+python3 -B -m unittest tools.test_shop_selfcheck.LieferTest
+```
+
+Wenn der Bau abbricht, die Kopien des Workers und der Downloadfunktion
+in der Website mit dem geprüften Stand vergleichen. Bei einer Dateistörung
+zuerst die Paketzuordnung und den Bau prüfen. Dann dieselbe Bestellung
+erneut prüfen. Keine Bestellkennung oder Downloadadresse in Protokolle
+übernehmen. Eine echte Zahlung und Zustellung bleiben ungeprüft.
+
 ## Einzelbuch zur KI-Sichtbarkeit
 
 GEMESSEN am 22.12.2026. Ohne JavaScript blieb der Kaufknopf auf der Seite

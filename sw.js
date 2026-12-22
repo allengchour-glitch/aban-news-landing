@@ -25,14 +25,32 @@ self.addEventListener("install", function (e) {
   );
 });
 
+// Der Spiele-Worker gilt für die ganze Website. Rückkehr, Zahlungsprüfung
+// und ZIP gehören weder in den Offline-Speicher noch in den Spiele-Fallback.
+function istKitLieferung(url) {
+  return url.searchParams.has("session_id") ||
+    /^\/(?:en\/)?danke-kit(?:\.html)?\/?$/.test(url.pathname) ||
+    /^\/api\/kit-download\/?$/.test(url.pathname) ||
+    url.pathname.startsWith("/downloads/kits/");
+}
+
+async function spielespeicherBereinigen() {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith("aban-arcade-")) continue;
+    if (name !== VERSION) {
+      await caches.delete(name);
+      continue;
+    }
+    // Aus der aktuellen Version nur frühere Lieferdaten entfernen.
+    const cache = await caches.open(name);
+    const eintraege = await cache.keys();
+    const privat = eintraege.filter(req => istKitLieferung(new URL(req.url)));
+    await Promise.all(privat.map(req => cache.delete(req, {ignoreVary:true})));
+  }
+}
+
 self.addEventListener("activate", function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) {
-        if (k !== VERSION && !k.startsWith("aban-gitarrenstudio-")) return caches.delete(k);
-      }));
-    }).then(function () { return self.clients.claim(); })
-  );
+  e.waitUntil(spielespeicherBereinigen().then(function () { return self.clients.claim(); }));
 });
 
 function isHTML(req) {
@@ -45,6 +63,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // fremde Hosts unangetastet
+  if (istKitLieferung(url)) return;
   if (url.pathname.startsWith("/gitarrenstudio")) return; // eigener Offline-Speicher
   if (url.pathname === "/api/spielserver") return; // Netzwerkdiagnose braucht aktuelle Daten
   // Grosse Binaerdateien NICHT anfassen: clone/put von MB-GLBs brach auf manchen Geraeten

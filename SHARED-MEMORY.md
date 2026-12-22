@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Kit-Download nach einer Dateistörung
+
+Der Spiele-Worker lässt den [Lieferweg](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-nach-einer-dateistörung)
+beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrseiten
+kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
+Der Test verwendete simulierte Zahlungen und Dateien.
+
 ## Claude · Tempel der Zwei, Kampagne · 22.12.2026
 
 Neu `tempel-kampagne.html` (Code `js/tempel-zwei/kampagne/`, Anleitung `spiele-dev/tempel-zwei/kampagne/README.md`). Level nur in `level.js` ändern, danach `wege-bauen.cjs` und `kampagne.test.cjs`. Der Klassiker `neon-zusammen.html` bleibt. Der Besitzer will zuerst Bescheid, bevor das nächste Spiel drankommt.

@@ -260,11 +260,13 @@ class LieferTest(unittest.TestCase):
         shutil.copyfile(check.__file__, self.root / 'tools/shop_selfcheck.py')
         shutil.copyfile(anzeigen.__file__, self.root / 'tools/shop_jsonld.py')
         (self.site / 'js').mkdir(parents=True)
-        for rel in ('shop.html', 'danke-kit.html', 'en/shop.html', 'en/danke-kit.html',
-                    'functions/api/kit-download.js'):
+        for rel in ('shop.html', 'danke-kit.html', 'en/shop.html', 'en/danke-kit.html'):
             (self.site / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.site / rel).touch()
         for basis in (self.root, self.site):
+            (basis / 'functions/api').mkdir(parents=True)
+            for rel in ('sw.js', 'functions/api/kit-download.js'):
+                (basis / rel).write_text('aktuell')
             (basis / 'data').mkdir()
             (basis / 'downloads/kits').mkdir(parents=True)
         self.pakete = {}
@@ -304,6 +306,17 @@ class LieferTest(unittest.TestCase):
 
     def test_nur_freigegebene_pakete_erforderlich(self):
         self.pruefe(0)
+
+    def test_fehlender_oder_veralteter_worker_und_downloadfunktion(self):
+        for rel in ('sw.js', 'functions/api/kit-download.js'):
+            with self.subTest(datei=rel):
+                kopie = self.site / rel
+                kopie.unlink()
+                self.pruefe(1)
+                kopie.write_text('alt')
+                self.pruefe(1)
+                shutil.copyfile(self.root / rel, kopie)
+                self.pruefe(0)
 
     def test_vorschau_ohne_pakete_prueft_trotzdem_die_kaufkarten(self):
         for paket in self.pakete.values():
