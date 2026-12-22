@@ -1721,3 +1721,6 @@ slug:kompaktes-portemonnaie-mit-blumenmuster
 slug:bildreel-faltbare-geldborse-mit-blumenmuster
 pid:16822339240327
 slug:faltbare-geldborse-mit-blumenmuster
+slug:bildreel-platinierter-edelstahl-spacer-perlenarmband
+pid:16822437183879
+slug:platinierter-edelstahl-spacer-perlenarmband
