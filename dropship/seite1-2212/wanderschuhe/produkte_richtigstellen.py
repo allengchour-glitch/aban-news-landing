@@ -44,9 +44,10 @@ if '--zurueck' in sys.argv:
     upd({'id':v['id'],'title':v['title'],'descriptionHtml':v['descriptionHtml'],'tags':v['tags'],'seo':v['seo']});gql('mutation($i:ID!,$m:[MoveInput!]!){productReorderMedia(id:$i,moves:$m){mediaUserErrors{message}}}',{'i':v['id'],'m':[{'id':v['media']['nodes'][0]['id'],'newPosition':'0'}]})
   sys.exit('zurueckgestellt (Farbnamen von 15523862905217 bleiben)')
 if scharf and not os.path.exists(SI):json.dump(A,open(SI,'w'),ensure_ascii=False,indent=1)
+V=json.load(open(SI)) if os.path.exists(SI) else A   # Sicherung = Bildreihenfolge vor dem ersten Lauf
 for k,(t,st,sd,kopf,weg,dazu,bild) in D.items():
   n=A[k]
-  if t:
+  if t and n['title']!=t:   # schon geschrieben = ueberspringen (Lauf ist fortsetzbar)
     b=n['descriptionHtml']
     if kopf:
       m=re.search(r'<div class="ls-produktdetails">|<div style="background:#f7faf7',b);assert m,k;b=kopf+b[m.start():]
@@ -57,13 +58,13 @@ for k,(t,st,sd,kopf,weg,dazu,bild) in D.items():
     assert len(t)<=60 and len(st)<=60 and len(sd)<=160,(k,len(t),len(st),len(sd))
     print(k,n['title'],'→',t)
     if scharf:upd({'id':n['id'],'title':t,'descriptionHtml':b,'tags':tags,'seo':{'title':st,'description':sd}})
-  if bild is not None and scharf:
-    print(gql('mutation($i:ID!,$m:[MoveInput!]!){productReorderMedia(id:$i,moves:$m){mediaUserErrors{message}}}',{'i':n['id'],'m':[{'id':n['media']['nodes'][bild]['id'],'newPosition':'0'}]}))
+  if bild is not None and scharf and n['media']['nodes'][0]['id']!=V[k]['media']['nodes'][bild]['id']:
+    print(gql('mutation($i:ID!,$m:[MoveInput!]!){productReorderMedia(id:$i,moves:$m){mediaUserErrors{message}}}',{'i':n['id'],'m':[{'id':V[k]['media']['nodes'][bild]['id'],'newPosition':'0'}]}))
 if scharf:
   o=next(o for o in A['15523862905217']['options'] if o['name']=='Farbe')
   print(gql('mutation($p:ID!,$o:OptionUpdateInput!,$v:[OptionValueUpdateInput!]){productOptionUpdate(productId:$p,option:$o,optionValuesToUpdate:$v){userErrors{message}}}',{'p':A['15523862905217']['id'],'o':{'id':o['id']},'v':[{'id':v['id'],'name':FARBE[v['name']]} for v in o['optionValues'] if v['name'] in FARBE]}))
   time.sleep(6);Z=lies();f=0
   for k,d in D.items():
     if d[0] and (Z[k]['title']!=d[0] or Z[k]['seo']['description']!=d[2] or set(d[4])&set(Z[k]['tags']) or not set(d[5])<=set(Z[k]['tags'])):f+=1;print('ABWEICHUNG',k,Z[k]['title'])
-    if d[6] is not None and Z[k]['media']['nodes'][0]['id']!=A[k]['media']['nodes'][d[6]]['id']:f+=1;print('BILD',k)
+    if d[6] is not None and Z[k]['media']['nodes'][0]['id']!=V[k]['media']['nodes'][d[6]]['id']:f+=1;print('BILD',k)
   print('zurueckgelesen, Abweichungen:',f,[v['name'] for v in Z['15523862905217']['options'][0]['optionValues']])

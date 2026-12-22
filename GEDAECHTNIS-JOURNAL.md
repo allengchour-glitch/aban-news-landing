@@ -471,6 +471,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 - Rechtslage an der Quelle gelesen: VO (EG) 1223/2009 Anhang III Nr. 12 f (Wasserstoffperoxid an Wimpern, «nur für gewerbliche Verwendung»), Nr. 2a d (Wimpernwellmittel mit Thioglycolsäure), CH-Verweis LGV Art. 54 Abs. 2. Kein wörtliches Verkaufsverbot an Private, geregelt sind Verwendung und Etikett; Sperre trotzdem behalten. Insgesamt 21 Produkte auf Entwurf (Tag wimpernchemie-nur-fachpersonal bzw. falsch-beschrieben-wimpernfarbe). Bericht `dropship/importtore-2212/BERICHT.md`, Rückweg `wimpernchemie_wache.py --zurueck`.
 - Prüfer fand 4 CJ-Sets, deren Name die Chemie verschweigt («Mascara», «Electric») → Regel ergänzt. **Lehre: Ein Tor gegen echte CJ-Suchlisten testen (682 Artikel), nicht nur gegen den eigenen Bestand.** Offen: cj_gaps_import, cj_autopilot, premium_import ohne diese Tore.
 
+## 2026-12-22 · 🥾 «Wanderschuhe» enthielt Gamaschen, Veloschuhe, Sandalen und Mules (23:00 UTC)
+12 Titel/Texte nach Bild und Datenblatt berichtigt, 7 davon umsortiert, 3 Hauptbilder (`dropship/seite1-2212/wanderschuhe/`). Google-Empfehlung «alle Shopping-Produkte bewerben» abgelehnt (nähme CH-Lager mit).
+Lehre: Vor einer Seiten-Überarbeitung `grep -r <handle> dropship/` — heute früh lag dort schon ein Bericht mit Sperre bis 29.12. (Zufallsversuch).
+
 ## 2026-12-22 · 🇮🇹 Private Meta-Werbung pausiert, Rizinus-Wickel Italienisch (20:55 UTC)
 - Betreiber: «ist pausiert». Facebook-Sitzungen fielen schon ab ~15 UTC (37 → 16 → 8 je Stunde), Landeseiten zufällig verteilt über DE/FR/IT-Produkte, 0 Körbe: spricht eher für einen Abrufdienst als für Anzeigenklicks. Urteil morgen in der Kette 06:40 UTC.
 - Bestseller (GSC 28 T: «rizinusöl wickel» 368 Impressionen, Position 8.7): Ratgeber und Produktseite DE/FR in Ordnung. Italienisch war veraltet: «in cotone» (nicht belegt) und Links auf zwei Entwürfe. Neu geschrieben, zurückgelesen; Rückweg `python3 dropship/reste-2212/rizinus_it.py --zurueck`.

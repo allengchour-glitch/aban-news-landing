@@ -53,3 +53,8 @@ Die heutige Meta behauptet pauschal «rutschfeste Sohle für Damen und Herren» 
 - 645312 heisst «Bergwanderschuhe», ist laut Bild Gamaschen (Einheitsgrösse).
 - 788224 heisst «Trekking-Schuhe», Varianten «Rennrad/Mountainbike Stil».
 - wasserfeste-anti-rutsch-wanderschuhe-626200: Text nennt Grössen 36–48, Optionen nur 36–40.
+
+## Titel-Lauf 22.12. ~23:00 UTC (`produkte_richtigstellen.py`, Rückweg `--zurueck`, Sicherung `produkte_vorher.json`)
+12 Produkte richtig benannt und beschrieben: Gamaschen, Veloschuhe, zwei Sandalen, Mules und ein Slip-on-Sneaker aus «Wanderschuhe» in die passende Kategorie; 626200 ist ein Damenmodell (Grössen 36–40, stand unter Herren); «FiveFingers» (fremde Marke) entfernt.
+Drei Hauptbilder: Rückansicht oder Collage durch Seitenansicht ersetzt. Titel, Text und Meta der Kollektion bleiben bis 29.12. gesperrt.
+Offen: 15454046552449 (Farbliste mit Grössen vermischt, «Meirot»), 15495087915393 (Slogan einer Marke auf den Socken im Bild).
