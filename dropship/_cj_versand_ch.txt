@@ -3624,3 +3624,10 @@ gid://shopify/Product/16822292218247	nicht-versendbar	Elektrischer Handtuchwaerm
 gid://shopify/Product/16822338945415	ok	Holzbausteine-Set · 115 Teile
 gid://shopify/Product/16815758213511	ok	Kuechen-Organizer mit Messerhalter
 gid://shopify/Product/16817750933895	ok	Notizbuch aus Wasserbüffelleder mit Füllfederhalter
+gid://shopify/Product/16820395016583	ok	Elektrischer Bauchmuskeltrainer mit App-Steuerung
+gid://shopify/Product/16817766236551	nicht-versendbar	Aufbewahrungsbox für Roller und Elektrofahrzeuge
+gid://shopify/Product/16820175405447	ok	Automatischer Futterautomat für Katzen
+gid://shopify/Product/16821101396359	ok	Männer-Shoulder-Crossbody-Tasche aus Rinderleder
+gid://shopify/Product/16820408320391	ok	Fitnessreifen mit Massagekontakten und Gewicht
+gid://shopify/Product/16822296445319	ok	Kabellose Rückfahrkamera mit Bildschirm 7 Zoll
+gid://shopify/Product/16820560855431	ok	Kabelloser Lautsprecher mit zwei Mikrofonen
