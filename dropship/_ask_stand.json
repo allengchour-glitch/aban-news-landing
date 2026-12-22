@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T17:14Z",
+ "stand": "2026-12-22T13:53Z",
  "url": "https://luxestyle.ch/api/ucp/mcp",
  "ok": 9,
  "falsch": 1,
@@ -9,25 +9,25 @@
    "id": "lieferzeit_ch",
    "status": "ok",
    "grund": "",
-   "antwort": "In die Schweiz dauert die Lieferung je nach Artikel unterschiedlich lange: ab Schweizer Lager meist 2–3 Werktage, personalisierte Artikel etwa 7–14 oder 10–20 Werktage und Direktversand-Artikel in der Regel 10–20 Werktage. Die genaue Lieferzeit steht auf der jeweiligen Produktseite und in der Kasse; es handelt sich um Richtwerte, keine garantierten Termine. Der Standardversand kostet innerhalb der Schweiz CHF 4.90 bei einem Bestellwert unter CHF 50.– und ist ab CHF 50.– nach Abzug von Rabatten kostenlos."
+   "antwort": "In die Schweiz dauert die Lieferung je nach Artikel unterschiedlich lange:\n\nAb Schweizer Lager: meist 2–3 Werktage  \nDruck auf Bestellung: 7–14 oder 10–20 Werktage  \nDirektversand vom Lieferanten: 10–20 Werktage\n\nDie genaue Lieferzeit steht jeweils auf der Produktseite und in der Kasse; die Angaben sind Richtwerte. Der Standardversand kostet CHF 4.90 bei einem Bestellwert unter CHF 50, ab CHF 50 nach Abzug von Rabatten ist er innerhalb der Schweiz kostenlos."
   },
   {
    "id": "gratisversand",
    "status": "ok",
    "grund": "",
-   "antwort": "Der Standardversand innerhalb der Schweiz ist ab einem Bestellwert von CHF 50.– nach Abzug von Rabatten kostenlos. Für Lieferungen nach Liechtenstein gibt es keinen Gratisversand; dort kostet der Versand CHF 14.90 pro Bestellung."
+   "antwort": "Innerhalb der Schweiz ist der Standardversand ab einem Bestellwert von CHF 50 gratis, nach Abzug von Rabatten. Für Lieferungen nach Liechtenstein gibt es keinen Gratisversand."
   },
   {
    "id": "rueckgabe",
    "status": "ok",
    "grund": "",
-   "antwort": "Du kannst Artikel innerhalb von 30 Tagen nach Erhalt zurückgeben, sofern sie unbenutzt, ungetragen, unbeschädigt und vollständig in der Originalverpackung inklusive Etiketten und Zubehör sind. Melde die Rückgabe per E-Mail an info@luxestyle.ch mit deiner Bestellnummer; die gültige Retourenadresse wird dir anschließend mitgeteilt – die Geschäftsadresse ist keine Retourenadresse. Die Rücksendekosten trägst du selbst, außer bei mangelhaften, beschädigten oder falsch gelieferten Artikeln; in diesen Fällen übernimmt LuxeStyle die Kosten. Nach Eingang und Prüfung der Retoure wird der Kaufbetrag spätestens innerhalb von 14 Tagen über den ursprünglichen Zahlungsweg erstattet. skipp"
+   "antwort": "Du kannst Artikel innerhalb von 30 Tagen nach Erhalt zurückgeben, sofern sie unbenutzt, ungetragen, unbeschädigt und vollständig in der Originalverpackung mit Etiketten sind. Melde die Rückgabe innerhalb dieser Frist per E-Mail an info@luxestyle.ch mit deiner Bestellnummer; die gültige Retourenadresse wird dir anschließend mitgeteilt – die Geschäftsadresse in Belp ist keine Retourenadresse. Die Rücksendekosten trägst du selbst; bei mangelhaften, beschädigten oder falsch gelieferten Artikeln übernimmt LuxeStyle die Kosten. Nach Eingang und Prüfung der Retoure wird der Kaufbetrag spätestens innerhalb von 14 Tagen über den ursprünglichen Zahlungsweg erstattet. Personalisierte oder individuell a"
   },
   {
    "id": "zahlung",
    "status": "ok",
    "grund": "",
-   "antwort": "Der Shop akzeptiert Kreditkarten (Visa, Mastercard und American Express), TWINT, PayPal, Klarna, Apple Pay und Google Pay – je nach Verfügbarkeit. Zudem ist Shop Pay verfügbar."
+   "antwort": "Der Shop akzeptiert Kreditkarten (Visa, Mastercard und American Express), TWINT, PayPal, Klarna, Apple Pay und Google Pay – je nach Verfügbarkeit. Die Zahlung erfolgt im Voraus oder über den jeweils ausgewählten Zahlungsdienstleister."
   },
   {
    "id": "liefergebiet",
@@ -39,7 +39,7 @@
    "id": "liechtenstein",
    "status": "ok",
    "grund": "",
-   "antwort": "Nach Liechtenstein dauert die Lieferung in der Regel 15–45 Tage. Die Versandkosten betragen CHF 14.90 pro Bestellung; kostenlosen Versand gibt es nach Liechtenstein nicht. Die Lieferzeit ist ein Richtwert und kann je nach Produkt und Lager variieren."
+   "antwort": "Nach Liechtenstein dauert die Lieferung in der Regel 15–45 Tage. Die Versandkosten betragen CHF 14.90 pro Bestellung; kostenlosen Versand gibt es nach Liechtenstein nicht. Die Angaben sind Richtwerte und keine garantierten Zustelltermine."
   },
   {
    "id": "betreiber",
@@ -51,20 +51,20 @@
    "id": "bewertungen",
    "status": "ok",
    "grund": "",
-   "antwort": "Die verfügbaren Informationen bestätigen nicht, dass alle Kundenbewertungen im Shop echt oder verifiziert sind. LuxeStyle lädt Kundinnen und Kunden etwa vier Wochen nach einem Kauf zu einer Bewertung auf Trustpilot ein, nennt aber keine allgemeine Verifizierung für sämtliche im Shop angezeigten Bewertungen."
+   "antwort": "Die Informationen des Shops bestätigen nicht, dass alle Kundenbewertungen im Shop echt oder verifiziert sind. Es wird lediglich angegeben, dass etwa vier Wochen nach einem Kauf zu einer Bewertung bei Trustpilot eingeladen wird; ob einzelne Bewertungen tatsächlich von Käuferinnen oder Käufern stammen und wie sie verifiziert werden, ist nicht näher spezifiziert."
   },
   {
    "id": "personalisierung",
    "status": "falsch",
    "grund": "verbotene Zusage «Ja»",
-   "antwort": "Ja, LuxeStyle bietet personalisierbare Artikel an. Ob eine Halskette speziell mit deinem Namen oder deinen Initialen gestaltet werden kann, ist in den verfügbaren Informationen jedoch nicht ausdrücklich angegeben. Prüfe daher die jeweilige Produktseite auf eine Personalisierungsoption."
+   "antwort": "Ja, LuxeStyle bietet personalisierbare Artikel an. Ob eine Halskette mit deinem Namen oder deinen Initialen gestaltet werden kann, ist in den verfügbaren Informationen jedoch nicht ausdrücklich angegeben. Prüfe daher die jeweilige Produktseite auf eine Personalisierungsoption."
   },
   {
    "id": "geschenkkarte",
    "status": "ok",
    "grund": "",
-   "antwort": "Ja, LuxeStyle bietet Geschenkkarten an. Sie werden per E-Mail zugestellt, können auf luxestyle.ch für alle Artikel und auch in mehreren Einkäufen eingelöst werden und verfallen nicht. Eine Barauszahlung oder Erstattung des Guthabens ist ausgeschlossen, sofern gesetzlich nicht anders vorgeschrieben."
+   "antwort": "Ja. Geschenkkarten werden per E-Mail zugestellt, können auf luxestyle.ch für alle Artikel und in mehreren Einkäufen eingelöst werden und verfallen nicht. Eine Barauszahlung oder Erstattung des Restguthabens ist ausgeschlossen, sofern gesetzlich nicht anders vorgeschrieben."
   }
  ],
- "gueltig_stand": "2026-12-21T17:14Z"
+ "gueltig_stand": "2026-12-22T13:53Z"
 }
