@@ -5568,3 +5568,17 @@ gid://shopify/Product/16822553870727	kleider	Trägerkleid mit abstraktem Druck
 gid://shopify/Product/16822554263943	kleider	Elegantes Satin-Trägerkleid mit freiem Rücken
 gid://shopify/Product/16822558065031	kleider	Plissiertes Sommerkleid mit Taillenband
 gid://shopify/Product/16822558228871	kleider	Latzkleid mit Puffärmel und quadratischem Ausschnitt
+gid://shopify/Product/16822558687623	kleider	Kurzärmliges Hemdblusenkleid mit Gürtel
+gid://shopify/Product/16822561145223	kleider	Midikleid mit Pailletten und Netzstoff
+gid://shopify/Product/16822561571207	kleider	Spitzenkleid im Cardigan-Stil aus Chiffon
+gid://shopify/Product/16822778364295	kleider	Weisses A-Linien-Strandkleid mit Kordel und Latzärmel
+gid://shopify/Product/16822778462599	kleider	Schlank geschnittenes Langkleid, einfarbig
+gid://shopify/Product/16822778495367	kleider	Rückenfreies Wickelkleid mit langem Bleistiftrock
+gid://shopify/Product/16822778528135	kleider	Etuikleid mit Rüschen, Perlendetail und Gürtel, V-Ausschnitt
+gid://shopify/Product/16822778560903	kleider	Langes Abendkleid
+gid://shopify/Product/16822778593671	kleider	Printkleid mit Muster in Weiss-Schwarz
+gid://shopify/Product/16822778626439	kleider	Langärmliges bedrucktes Damenkleid in Pink
+gid://shopify/Product/16822778691975	kleider	Schwarzes Wickelkleid mit hohem Kragen
+gid://shopify/Product/15466876207489	taschen	Schlägertasche für Pickleball, Badminton und Tennis, 55 cm
+gid://shopify/Product/15472540320129	taschen	Damen-Hoodie mit halbem Reissverschluss und Fronttasche, S–XXL
+gid://shopify/Product/15478425944449	taschen	Weiter Damen-Hoodie mit Kordelzug und Kängurutasche
