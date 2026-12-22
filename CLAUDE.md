@@ -461,6 +461,8 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-21 · 🌙 **Spätrunde: Limit-Stopp/Wiederaufnahme (Halbfertiges sieht Codex nicht), Suchtexte Welle 1 (3'000), Musik Suno+Mixkit, CJ-Reserve im Schatten (scharf ab 23.12.), Overlay 38/52, Teppich «Weihnachten» war Spinnennetz → Variantenbild prüfen.** Journal 21.12. 🌙
+- 2026-12-21 · 🔑 **Network secret: Feld «Header-Name» = Header (xi-api-key / X-Api-Key, Präfix leer), nicht Host; HeyGen-API braucht Wallet-Guthaben; request_credential scheitert in sehr langen Sitzungen; Fortura-NAS-Login-Mail = eigener Lagerabgleich (Cloud-IP USA).** Journal 21.12. 🌙
 - 2026-12-21 · 🔌 **Konnektoren-Automatik: Werbe-Wache als TÄGLICHE Routine (Einmal-Erinnerung lässt sich nicht in Cron umwandeln), Ampeln ADS/META-ONE/KONNEKTOREN/METRICOOL-ZEITEN; Social organisch 0 Warenkörbe in 30 T; Keepalive-Änderungen sofort pushen (Routine holt die Datei von origin); Tagesprüfungen liefen nur ~30 von 140 Einträgen (900-s-Deckel).** `dropship/KONNEKTOREN-AUTOMATIK-2112.md`
 - 2026-12-21 · 🏷️ **Google-Titel ohne «| LuxeStyle» (1'502 SEO-Titel, Sync ~1 min) + 6 Preise an den Vergleichspreis (EK-Boden); Autopilot-Fix als PR #3507 (Betreiber merged). Lehren: Shopify-Produkt-IDs sind alle ungerade → Kontrollgruppe per Hash; Schreib-Sperre gehört INS Werkzeug (Aufseher + Handlauf schrieben parallel); Rückweg je Produkt (`--nur`) statt alles oder nichts.** `dropship/GOOGLE-TITEL-2112.md`, `dropship/GOOGLE-PREIS-2112.md`
 - 2026-12-21 · 🎙️ **Stimme/Avatar/Musik: ein Network secret setzt KEINE Umgebungsvariable; ob der Schlüssel da ist, zeigt nur die Antwort auf eine Anfrage mit Platzhalter (2xx da, 401 fehlt, Netzfehler unklar). ElevenLabs gratis = keine Werbung, HeyGen-API = eigenes Guthaben, Suno nur Pro-Lieder; Drive-Ordner «LuxeStyle Musik (für Reels)».** `dropship/MEDIEN-EINGANG-2112.md`
@@ -468,10 +470,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-21 · 🎁 **«mach mehr verkäufe»: Geschenkkarten-Absatz auf 6 Landeseiten DE+FR, Karte Platz 1 in weihnachten-2026 (CH-Lager/Plüsch aus den vorderen 48) und uhren-auswahl, premium-schmuck ohne falsches Moissanit-Versprechen + BEST_SELLING; Rückbau/Hebel 2 am 25.12. per Erinnerung. Kopftext der Kollektion = erster Teil mit wörtlich `<p>` — `<p class=…>` landet nur unten in «Details».** `dropship/MEHR-VERKAEUFE-2112.md`
 - 2026-12-21 · 🥈 **Silber-Stau: 67 CJ-Silberprodukte seit 12.12. aktiv (Grind suchte CJ-Kategorie «925 Silver», Tor nur auf main) → 66 auf Entwurf, Tor `lib/silber_tor.mjs` in 3 Importern, Kategorie raus. Tore auf main schützen die Runner des Sitzungszweigs nicht.** `dropship/SILBER-STAU-2112.md`
 - 2026-12-21 · 🛎️ **Zeitplan-Actions scheiterten still: fortura-bestand 19× rot (Secrets veraltet), silber-waechter 9× rot (64 Silber-Produkte über Obergrenze, bleiben aktiv). Wächter ACTIONS-ZEITPLAN (≥3 rot in Folge, Ursachen-Tabelle) täglich.** `dropship/ACTIONS-ZEITPLAN-2112.md`
-- 2026-12-21 · 📊 **Kollektionstexte-Versuch Zwischenmessung: kein Schaden, kein messbarer Effekt (Ausreisser eine Kollektion; GSC DiD 1.08), Entscheid 28.12.** `dropship/KOLLEKTIONSTEXTE-1207.md` §6
-- 2026-12-21 · 🖼️ **Overlay-Stau: «variantenbild»-Vermerke ohne Abnehmer lagen 11 T → 25 Variantenbilder gesichtet+getauscht, Wache OVERLAY-STAU (gelöst/offen mit Grund/liegt, ⚠️ ab 2 T). Ohne Variantenbilder nimmt Google das Hauptbild.** `dropship/MERCHANT-OVERLAY-2112.md`
-- 21.12.2026 · [Codex R507](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md) · Silber-Wächter, Preisprüfung, französische Hemdseite und TikTok vor 20.05 Uhr Zürich.
-- 20.12.2026 · Codex R485–R505 · [Übergabe an Claude](dropship/codex-social/antwort/CODEX-LUXESTYLE-20261220.md#r505-übergabe-an-claude) · TikTok 21.12. 08.05 Uhr, Kaufwache und Bio-Regal.
 
 
 

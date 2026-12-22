@@ -125,13 +125,16 @@ def _art(angebot, produkt):
 def _ledger(basis):
     """→ (vgo_handle {h: datum}, vgo_var {(pid, vid): datum}, bildtausch {h: (art, datum)}, grund {h: [(vids|None, text)]},
     geloest {(pid, vid): datum})."""
-    vgo, vgo_var = {}, {}
+    je_bild, vgo, vgo_var = {}, {}, {}
     for z in _tsv(os.path.join(basis, "dropship", "_google_variantenbild_overlay.tsv")):
         if len(z) < 4 or not _tag(z[0]):
             continue
         d = _tag(z[0])
+        k_bild = (z[1], z[4] if len(z) > 4 else "")          # je ALTEM Medium: eine «zurueck»-Zeile hebt nur diese Änderung auf
         if z[3] in ("zuschneiden", "tauschen"):
-            vgo[z[1]] = max(vgo.get(z[1], d), d)
+            je_bild[k_bild] = max(je_bild.get(k_bild, d), d)
+        elif z[3] == "zurueck":
+            je_bild.pop(k_bild, None)
         if len(z) > 6 and z[3] in ("zuschneiden", "tauschen", "zurueck"):
             for v in z[6].split(","):
                 if v.strip():
@@ -139,6 +142,8 @@ def _ledger(basis):
                         vgo_var.pop((z[2], v.strip()), None)
                     else:
                         vgo_var[(z[2], v.strip())] = max(vgo_var.get((z[2], v.strip()), d), d)
+    for (h, _), d in je_bild.items():
+        vgo[h] = max(vgo.get(h, d), d)
     bt = {}
     for z in _tsv(os.path.join(basis, "dropship", "_google_bild_tausch.tsv")):
         if len(z) > 2 and _tag(z[1]):
@@ -373,10 +378,100 @@ def selbsttest():
         # Merchant ohne Shop-Abgleich: Zeile bleibt, sagt «unklar», behauptet nicht «0 liegen» ohne Zusatz
         e2, me = bewerten(tmp, produkte=False)
         soll("Merchant unklar" in zeile(e2, me), True, "ohne Shop: Merchant-Teil «unklar»")
+        # ── Mutationslücken (21.12. nachts) ──
+        w("_merchant_overlay_geloest.json", json.dumps({"eintraege": []}))
+        w("_overlay_offen_grund.tsv", "# kopf\n")
+        w("_google_variantenbild_overlay.tsv", "")
+        w("_google_bild_tausch.tsv", "")
+        w("_google_feedback_stand.json", json.dumps({"stand": "2026-12-21T07:29Z", "handles": {KLASSE: []}}))
+        w("_merchant_sperren_stand.json", json.dumps({"stand": "2026-12-21T18:02Z", "angebote": [
+            A("20", "21", J("de")), A("20", "22", J("de"))]}))
+        nur = {"20": P("m", {"21", "22"})}
+        V = lambda d, art, var: f"{d}\tm\t20\t{art}\talt1\tneu1\t{var}\tmeth\tn\n"
+        lage = lambda: dict((x[0], x[2]) for x in bewerten(tmp, produkte=nur)[0]["m"][4])
+        soll(lage(), {"21": "liegt", "22": "liegt"}, "Ausgangslage ohne Ledger")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-20", "zuschneiden", "21"))
+        soll(lage(), {"21": "gelöst", "22": "liegt"}, "Varianten-Zeile im Ledger zählt als gelöst, nur für ihre Variante")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-20", "tauschen", "21,22"))
+        soll(lage(), {"21": "gelöst", "22": "gelöst"}, "Tausch-Zeile mit zwei Varianten löst beide")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-20", "begonnen-zuschneiden", "21"))
+        soll(lage(), {"21": "liegt", "22": "liegt"}, "begonnen-Zeile löst keine Variante")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-10", "zuschneiden", "21,22"))
+        al = bewerten(tmp, produkte=nur)[0]
+        soll((al["m"][0], al["m"][1]), ("wartet-lange", 11), "Merchant: Lösung 11 T alt und noch gesperrt = wartet-lange")
+        soll(zeile(*bewerten(tmp, produkte=nur)).startswith("⚠️ "), True, "Merchant: wartet-lange warnt")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-15", "zuschneiden", "21,22"))
+        soll(bewerten(tmp, produkte=nur)[0]["m"][:2], ("gelöst", 6), "Grenze: 6 T ist noch «gelöst»")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-01", "zuschneiden", "21,22"))
+        w("_google_bild_tausch.tsv", "m\t2026-12-20\ttausch-m\tx\ty\tg\n")
+        soll(bewerten(tmp, produkte=nur)[0]["m"][:2], ("gelöst", 1), "die JÜNGSTE Lösung zählt, nicht die älteste")
+        w("_google_variantenbild_overlay.tsv", "")
+        w("_google_bild_tausch.tsv", "m\t2026-12-20\ttausch-m\tx\ty\tg\n")
+        soll(lage(), {"21": "gelöst", "22": "gelöst"}, "Hauptbild-Tausch zählt für alle Merchant-Varianten")
+        w("_google_bild_tausch.tsv", "m\t2026-12-20\ttausch-m\tx\ty\tg\nm\t2026-12-21\tvariantenbild\tx\t\tg\n")
+        soll(lage(), {"21": "liegt", "22": "liegt"}, "nur die LETZTE Bildtausch-Zeile zählt")
+        w("_google_bild_tausch.tsv", "")
+        w("_overlay_offen_grund.tsv", "# kopf\nm\t2026-12-21\tganzes Produkt\n")
+        soll(lage(), {"21": "offen-grund", "22": "offen-grund"}, "Grund ohne Variantenspalte gilt fürs ganze Produkt")
+        w("_overlay_offen_grund.tsv", "# kopf\nm\t2026-12-21\tganzes Produkt\t\n")
+        soll(lage(), {"21": "offen-grund", "22": "offen-grund"}, "Grund mit LEERER Variantenspalte gilt fürs ganze Produkt")
+        w("_overlay_offen_grund.tsv", "# kopf\n")
+        # «zurueck» hebt auch den product.feedback-Fall auf — aber nur für dieses Bild
+        w("_google_feedback_stand.json", json.dumps({"stand": "2026-12-21T07:29Z", "handles": {KLASSE: ["m"]}}))
+        w("_google_variantenbild_overlay.tsv", V("2026-12-20", "zuschneiden", "21") + V("2026-12-21", "zurueck", "21"))
+        soll(bewerten(tmp, produkte=False)[0]["m"][0], "liegt", "feedback: «zurueck» hebt «gelöst» auf")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-20", "zuschneiden", "21")
+          + V("2026-12-20", "zuschneiden", "22").replace("alt1", "alt2") + V("2026-12-21", "zurueck", "21"))
+        soll(bewerten(tmp, produkte=False)[0]["m"][0], "gelöst", "feedback: «zurueck» eines anderen Bildes lässt die übrige Lösung")
+        # verschluckter Fehler beim Shop-Abgleich → «unklar», nie eine stille Null
+        w("_google_variantenbild_overlay.tsv", "")
+        echt = globals()["produkte_laden"]
+
+        def kaputt(pids):
+            raise OSError("Netz weg")
+        globals()["produkte_laden"] = kaputt
+        try:
+            u, mu = bewerten(tmp, produkte=None)
+        finally:
+            globals()["produkte_laden"] = echt
+        soll((mu["merchant"].startswith("unklar (OSError: Netz weg"), mu["m_angebote"], sorted(u), u["m"][0]),
+             (True, 0, ["m"], "liegt"), "Ladefehler: Merchant «unklar», feedback zählt weiter")
+        soll(("Merchant unklar (OSError" in zeile(u, mu), "Merchant 0 P." in zeile(u, mu)), (True, False),
+             "Ladefehler steht in der Zeile, keine erfundene 0")
+        # ── Prüfer 21.12.: Rangfolge, Grenzen, Datumswahl ──
+        m2 = lambda: bewerten(tmp, produkte=nur)[0]["m"]
+        w("_google_feedback_stand.json", json.dumps({"stand": "2026-12-21T07:29Z", "handles": {KLASSE: []}}))
+        w("_google_variantenbild_overlay.tsv", V("2026-12-10", "zuschneiden", "21"))
+        soll(m2()[0], "liegt", "Rang: liegt vor wartet-lange")
+        w("_overlay_offen_grund.tsv", "m\t2026-12-21\tnur 22\t22\n")
+        soll(m2()[0], "wartet-lange", "Rang: wartet-lange vor offen-grund")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-20", "zuschneiden", "21"))
+        soll(m2()[0], "offen-grund", "Rang: offen-grund vor gelöst")
+        w("_overlay_offen_grund.tsv", "m\t2026-12-21\tganzes Produkt\n")
+        soll(lage(), {"21": "gelöst", "22": "offen-grund"}, "eine Lösung schlägt den Grund")
+        w("_overlay_offen_grund.tsv", "# kopf\n")
+        w("_google_variantenbild_overlay.tsv", "")
+        w("_google_bild_tausch.tsv", "m\t2026-12-19\tvariantenbild\tx\t\tg\n")
+        soll(zeile(*bewerten(tmp, produkte=nur)).startswith("OVERLAY-STAU"), True, "Grenze: 2 T liegen warnt noch nicht")
+        w("_google_bild_tausch.tsv", "")
+        w("_merchant_overlay_geloest.json", json.dumps({"eintraege": [
+            {"pid": "20", "vid": "21", "datum": "2026-12-20", "codes": ["image_too_small"]}]}))
+        soll(lage()["21"], "liegt", "Gelöst-Liste: Eintrag einer anderen Klasse zählt nicht")
+        w("_merchant_overlay_geloest.json", json.dumps({"eintraege": []}))
+        w("_google_feedback_stand.json", json.dumps({"stand": "2026-12-21T07:29Z", "handles": {KLASSE: ["m"]}}))
+        fbz = lambda: bewerten(tmp, produkte=False)[0]["m"][:2]
+        w("_google_variantenbild_overlay.tsv", V("2026-12-15", "zuschneiden", "21"))
+        soll(fbz(), ("gelöst", 6), "Grenze feedback: 6 T ist noch «gelöst»")
+        w("_google_variantenbild_overlay.tsv", V("2026-12-20", "zuschneiden", "21") + V("2026-12-01", "zuschneiden", "22").replace("alt1", "alt2"))
+        soll(fbz(), ("gelöst", 1), "feedback: jüngste Lösung über mehrere Bilder")
+        w("_google_variantenbild_overlay.tsv", "")
+        # zurück auf den Stand vor den Mutationslücken für den Kopie-Vergleich
+        d2, md = bewerten(tmp, produkte=nur)
+
         # Kopie an anderem Pfad liefert dasselbe Urteil (kein fester Pfad im Code)
         tmp2 = tmp + "_kopie"
         shutil.copytree(tmp, tmp2)
-        soll(bewerten(tmp2, produkte=prod), (d2, md), "Kopie an anderem Pfad: gleiches Urteil")
+        soll(bewerten(tmp2, produkte=nur), (d2, md), "Kopie an anderem Pfad: gleiches Urteil")
         shutil.rmtree(tmp2, ignore_errors=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

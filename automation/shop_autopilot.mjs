@@ -3,8 +3,13 @@
  * shop_autopilot.mjs — autonome Shop-Wartung in EINEM Lauf.
  *
  * Automatisiert die wiederkehrenden Aufgaben, die sonst jede Session von Hand laufen:
- *   1) SEO-AUTOFIX     — neue/aktive Produkte ohne seo.title bekommen Titel + Meta-Description
- *                        (der bekannte Import-Defekt). Gebatcht, idempotent.
+ *   1) SEO-AUTOFIX     — LX-SEO-OHNE-MARKE-2112 (21.12.2026, dropship/GOOGLE-TITEL-2112.md): ein LEERER seo.title ist KEIN Defekt —
+ *                        Shopify speichert null, wenn SEO-Titel = Produkttitel; Google & YouTube nimmt dann den Produkttitel, das Theme
+ *                        hängt « – LuxeStyle» im <title> selbst an. Früher schrieb der Autopilot hier «clip(titel,57) | LuxeStyle» + eine
+ *                        Werbe-Beschreibung (WELCOME10) — das hat den Shop-Zusatz in den Google-Titel und Werbetext in die Google-Beschreibung
+ *                        gebracht (Richtlinien 6324415/6324468). Jetzt: nur Produkttitel > 70 Zeichen bekommen einen SEO-Titel
+ *                        (an der Wortgrenze gekürzt, ohne Marke, ohne «…»), die vorhandene Meta-Beschreibung bleibt unverändert.
+ *                        Diese Marke schaltet automation/seo_titel.mjs + seo_titel_grenze.py auf «ohne Zusatz» um (git show origin/main).
  *   2) BILD-QA         — meldet Produkte mit FAILED-Medien (kein Auto-Fix, nur Report).
  *   3) HEALTH-REPORT   — Kennzahlen (aktive Produkte, ohne SEO, FAILED-Bilder, Bestellungen 30 T).
  *   4) DIGEST          — optionaler Telegram-Tagesreport (wenn TELEGRAM_BOT_TOKEN/CHAT_ID gesetzt).
@@ -49,14 +54,25 @@ const clip=(s,n)=>s.length>n?s.slice(0,n-1).replace(/[\s\-–,:]+$/,'')+'…':s;
 const gqstr=s=>String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ');
 const stripE=s=>String(s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}️‍]/gu,'').replace(/\s{2,}/g,' ').trim();
 
-// SEO aus Titel + Typ/Marke generieren
-function seoFor(p){
+// LX-SEO-OHNE-MARKE-2112: SEO-Titel nur für Produkttitel > 70 Zeichen — an der Wortgrenze gekürzt (dieselbe Regel wie
+// automation/seo_titel.mjs kuerzen), OHNE Marke und OHNE «…»; die Meta-Beschreibung bleibt, wie sie ist (kein Werbetext).
+export function kuerzen(s, n = 70) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= n) return s;
+  let k = s.slice(0, n + 1);
+  for (const z of ['. ', ' · ', ' – ', ', ']) {
+    const i = k.lastIndexOf(z);
+    if (i > n * 0.6) { k = k.slice(0, i + (z === '. ' ? 1 : 0)); break; }
+  }
+  if (k.length > n) k = k.slice(0, k.lastIndexOf(' ') > 0 ? k.lastIndexOf(' ') : n);
+  k = k.replace(/[\s,;:–\-·|(]+$/u, '');
+  if ((k.match(/\(/g) || []).length > (k.match(/\)/g) || []).length) k = k.slice(0, k.lastIndexOf('(')).replace(/[\s,;:–\-·|]+$/u, '');
+  return k.trim();
+}
+export function seoFor(p){
   const t = stripE(p.title);
-  const title = clip(t,57)+' | LuxeStyle';
-  const what = [p.vendor && p.vendor!=='LuxeStyle' ? p.vendor : '', p.productType].filter(Boolean).join(' ');
-  const ctx = what ? ` (${what})` : '';
-  const desc = clip(`${t} – jetzt bei LuxeStyle Schweiz${ctx}. Gratis-Versand ab CHF 50, 30 Tage Rückgabe, sichere Zahlung. Code WELCOME10 für –10 %.`,158);
-  return { title, desc };
+  if (t.length <= 70) return null;                                  // leer = Produkttitel: nichts zu tun
+  return { title: kuerzen(t, 70), desc: (p.seo && p.seo.description) || '' };
 }
 
 // zuletzt geänderte Produkte scannen
@@ -92,8 +108,9 @@ async function main(){
 
   // 1) SEO-Autofix
   if(TASK==='all'||TASK==='seo'){
-    const missing = prods.filter(p=>!(p.seo&&p.seo.title));
+    const missing = prods.filter(p=>!(p.seo&&p.seo.title) && seoFor(p));   // LX-SEO-OHNE-MARKE-2112: nur Titel > 70
     report.missingSeo = missing.length;
+    report.leerOk = prods.filter(p=>!(p.seo&&p.seo.title)).length - missing.length;
     if(LIVE && missing.length){
       let fixed=0;
       for(let i=0;i<missing.length;i+=25){
@@ -128,4 +145,19 @@ async function main(){
   }
   return report;
 }
-main().catch(e=>{ console.error('Fehler:', e.message); process.exit(0); });
+if (process.argv.includes('--test')) {
+  const faelle = [[{ title: 'Haustier Leine', seo: { title: null, description: 'Leine aus Nylon.' } }, null],
+    [{ title: 'Ergonomisches Kopfkissen aus Memory-Schaum mit Armauflagen (Schmetterlingsform) für Rücken- und Seitenschläfer', seo: { title: null, description: 'Kissen.' } },
+     { title: 'Ergonomisches Kopfkissen aus Memory-Schaum mit Armauflagen', desc: 'Kissen.' }],
+    [{ title: 'Multifunktionaler Herren-Armbanduhr mit Sonne Mond Stern Kalender, wasserdicht bis 30 m und Leuchtzeigern', seo: null },
+     { title: 'Multifunktionaler Herren-Armbanduhr mit Sonne Mond Stern Kalender', desc: '' }]];
+  let f = 0;
+  for (const [p, soll] of faelle) {
+    const ist = seoFor(p);
+    if (JSON.stringify(ist) !== JSON.stringify(soll) || (ist && (/LuxeStyle|…|WELCOME10/.test(ist.title + ist.desc) || ist.title.length > 70))) { f++; console.log('❌', p.title, ist); }
+  }
+  console.log(f ? `${f} Fehler` : `✅ ${faelle.length}/${faelle.length} SEO-Fälle (ohne Marke, ohne Werbetext)`);
+  process.exit(f ? 1 : 0);
+} else {
+  main().catch(e=>{ console.error('Fehler:', e.message); process.exit(0); });
+}

@@ -61,6 +61,18 @@ def geloest_laden(pfad=GELOEST):
             for e in d.get("eintraege", []) if e.get("pid") and e.get("vid")}
 
 
+def im_wartezustand(angebot):
+    """True nur bei wartezustand == true (tools/google_daten_stand.py: junges Produkt mit NUR vorläufigen Crawl-Codes). Fehlt das
+    Feld, ist es false oder null (ohne Shop-Abgleich), zählt das Angebot normal."""
+    return angebot.get("wartezustand") is True
+
+
+def wartezustand_zahl(angebote):
+    """Übersprungene Angebote mit Gratis-Sperre — getrennt ausgewiesen, in keiner Klasse."""
+    return sum(1 for a in angebote
+               if im_wartezustand(a) and any("FREE_LISTINGS" in (ctx or []) for ctx in (a.get("codes") or {}).values()))
+
+
 def zaehlen(angebote, produkte, geloest=None, heute=None):
     """geloest = geloest_laden(); heute = date (für «zu lange gewartet»). «wartet»/«ueberfaellig» sind TEILMENGEN von «lebend»."""
     geloest = geloest or {}
@@ -68,6 +80,8 @@ def zaehlen(angebote, produkte, geloest=None, heute=None):
     k = collections.defaultdict(collections.Counter)
     lebend_prod = collections.defaultdict(set)
     for a in angebote:
+        if im_wartezustand(a):
+            continue
         for code, ctx in (a.get("codes") or {}).items():
             if "FREE_LISTINGS" not in (ctx or []):
                 continue
@@ -86,7 +100,7 @@ def zaehlen(angebote, produkte, geloest=None, heute=None):
     return {c: dict(v, produkte_lebend=len(lebend_prod[c])) for c, v in k.items()}
 
 
-def zeile(klassen, stand, alter_t):
+def zeile(klassen, stand, alter_t, warten=0):
     lebend = sum(v.get("lebend", 0) for v in klassen.values())
     rest = sum(v.get(x, 0) for v in klassen.values() for x in ("tot", "draft", "ohneG"))
     teile = sorted(((v.get("lebend", 0), v.get("produkte_lebend", 0), c) for c, v in klassen.items() if v.get("lebend")), reverse=True)
@@ -96,6 +110,7 @@ def zeile(klassen, stand, alter_t):
                 + (f" ⚠️ {u} trotz Lösung > {WARTE_TAGE} T gesperrt" if u else ""))
     top = " · ".join(teil(n, p, c) for n, p, c in teile[:4]) or "keine"
     return (f"MERCHANT-SPERREN: {lebend} lebende Angebote ({top}) · {rest} laufen aus (tot/Draft/ohne Kanal)"
+            f" · Import-Wartezustand {warten}"
             f" · Stand {stand} ({alter_t:.1f} T)" + (" ⚠️ Stand veraltet — Sitzung liest HYPD neu" if alter_t > MAX_TAGE else ""))
 
 
@@ -118,11 +133,12 @@ def main():
         s = json.load(open(STAND))
         alter = (datetime.datetime.utcnow() - datetime.datetime.strptime(s["stand"], "%Y-%m-%dT%H:%MZ")).total_seconds() / 86400
         klassen = zaehlen(s["angebote"], produkte_laden(a["pid"] for a in s["angebote"]), geloest_laden())
+        warten = wartezustand_zahl(s["angebote"])
     except Exception as e:
         print(f"MERCHANT-SPERREN: unklar ({type(e).__name__}: {str(e)[:80]})")
         return 1
-    z = zeile(klassen, s["stand"], alter)
-    json.dump({"stand": s["stand"], "gezaehlt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "klassen": klassen, "zeile": z},
+    z = zeile(klassen, s["stand"], alter, warten)
+    json.dump({"stand": s["stand"], "gezaehlt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "klassen": klassen, "import_wartezustand": warten, "zeile": z},
               open(AUS, "w"), ensure_ascii=False, indent=1)
     print(z)
     return 0
@@ -175,6 +191,17 @@ def selbsttest():
         ("Zeile nennt wartet", "1 gelöst, warten" in zeile({O: dict(ko[O], ueberfaellig=0, wartet=1)}, "x", 0.1), True),
         ("Zeile warnt überfällig", "trotz Lösung" in zeile(ko, "x", 0.1), True),
         ("fehlende Liste = leer", geloest_laden("/nicht/da.json"), {}),
+    ]
+    PC = "image_link_pending_crawl"
+    W = lambda wz, pid="1", vid="11", ctx=("FREE_LISTINGS",): dict(A(pid, vid, PC, ctx), wartezustand=wz)
+    wa = [W(True), W(True, vid="12"), W(False), W(None, vid="12"), A("1", "11", PC), W(True, ctx=("SHOPPING_ADS",))]
+    kw = zaehlen(wa, P)
+    faelle += [
+        ("Wartezustand true wird übersprungen; false/null/fehlend zählen", kw[PC].get("lebend"), 3),
+        ("Wartezustand getrennt gezählt (nur Gratis-Sperren)", wartezustand_zahl(wa), 2),
+        ("nur Wartezustand = keine Klasse", zaehlen([W(True)], P), {}),
+        ("Zeile weist Import-Wartezustand aus", "Import-Wartezustand 2 · Stand" in zeile(kw, "x", 0.1, wartezustand_zahl(wa)), True),
+        ("ohne Wartezustand steht 0", "Import-Wartezustand 0" in zeile(k, "x", 0.1), True),
     ]
     f = 0
     for n, ist, soll in faelle:
