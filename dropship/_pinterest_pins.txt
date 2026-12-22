@@ -155,3 +155,4 @@
 2026-12-22T00:26:19.948Z	notizbuch-mit-astronauten-kugelschreiber-635904	Geschenkideen Schweiz	metricool:479577050	kalender-planer	bild=roh
 2026-12-22T00:26:46.617Z	widerstandsband-trainer-fur-beine-und-sprungkr-6a714e	Geschenkideen Schweiz	metricool:479577459	fitness-geraete	bild=roh
 2026-12-22T00:27:13.315Z	rattan-aufbewahrungskorb-nordischer-stil-605100	Wohnen & Deko	metricool:479577896	ordnung-aufbewahrung	bild=roh
+2026-12-22T00:28:15.600Z	brosche-herbst-winter-kollege-167c5c	Schmuck & Accessoires	metricool:479579076	winter-kaelte	bild=roh

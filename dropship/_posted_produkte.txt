@@ -1609,3 +1609,5 @@ slug:widerstandsband-trainer-fur-beine-und-sprungkr-6a714e
 pid:16822087483783
 slug:rattan-aufbewahrungskorb-nordischer-stil
 slug:automatischer-futter-und-wassernapf
+pid:16822082896263
+slug:brosche-herbst-winter-kollege-167c5c
