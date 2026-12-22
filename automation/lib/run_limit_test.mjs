@@ -227,7 +227,9 @@ function laufe(datei, umgebung, { timeoutMs = 30000, quelle = ['--import', SPUR,
   try { spur = fs.readFileSync(spurDatei, 'utf8').split('\n').filter(Boolean).map(z => { const i = z.indexOf('\t'); return [z.slice(0, i), z.slice(i + 1)]; }); } catch {}
   return { status: r.status, signal: r.signal, stdout: r.stdout || '', stderr: r.stderr || '', spur };
 }
-const wirkungen = spur => spur.filter(([art]) => art !== 'exit');
+// Reine Regeldateien, die beim Import gelesen werden, sind keine Wirkung (seit dem Social-Tor rot, 22.12.2026).
+const REGELDATEI = /\/automation\/(?:klingenregel|data\/social_tor)\.json$/;
+const wirkungen = spur => spur.filter(([art, ziel]) => art !== 'exit' && !(art === 'readFileSync' && REGELDATEI.test(ziel)));
 
 function dateienZumPruefen() {
   const social = fs.readdirSync(path.join(REPO, 'social')).filter(f => f.endsWith('.csv')).map(f => `social/${f}`);

@@ -79,3 +79,6 @@ Betreiber-Seite (ArtifactData index/heute und klick/index_<Datum>) lesen. Abgeha
 
 ## trig_017WFyc8brbDakaBZWz1Poh2 (22.12. 16:46 UTC, Kette «Weiter verbessern bis Verkauf»)
 1) bestell_ampel.py, cj_zahlung_offen.py, Gmail (LUCID/IOSS → T1/T3), Shop-Kampagne messen (shop_campaign_insights nach Name, CAC 22.84, Budget 23); 2) Workflows wf_1dac7e93-0b0 und wf_55a0ce92-bbd auswerten/committen; 3) social_vorlauf.py --pruefen; 4) ein offener Punkt aus FOLGEAUFGABEN.md; 5) send_later neu + TSV; nur Betreiber-Schritte melden.
+
+## trig_01NxfK4d3gaJJmjiqzyuVDu3 (23.12. 10:20 UTC, Bildfrage nach erstem Importtag)
+Laufen die cj_category_fill-Prozesse mit neuem Code? Zeile BILD-FRAGE (Anfragen, Tagesgrenze, vertagt)? 50 Neuimporte seit 00:00 UTC als Kontaktbogen ansehen, Tags bild-pruefen/bild-ungeprueft abarbeiten, Falsches berichtigen, Journal. Not-Aus dropship/_bild_frage_aus.txt. Melden nur, wenn der Import steht.
