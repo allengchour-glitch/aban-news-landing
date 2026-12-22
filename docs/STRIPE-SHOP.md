@@ -2,12 +2,19 @@
 
 ## Vorhandenen Kaufweg nur lesen
 
-Für das deutsche Audit-Workbook unter **Actions → Stripe-Shop (autonom) →
-Run workflow** den Branch `main` und die Vorgabe `workbook-pruefen` wählen.
-Der Job `pruefen` nutzt den vorhandenen Stripe-Zugang für den Einzelcheck.
-Er baut keine Pakete und startet kein Deployment. Nur wenn der Prüfschritt
-die Rückkehr bestätigt und `shop` übersprungen wurde, ist der Lesetest
-belegt. Ein übersprungener Prüfschritt zählt nicht.
+Unter **Actions → Stripe-Shop (autonom) → Run workflow** den Branch
+`main` wählen. Die beiden Lesemodi verwenden den Job `pruefen`.
+
+- `workbook-pruefen` bleibt die Vorgabe für das deutsche Audit-Workbook.
+- `kaufziele-pruefen` liest die Zahlungslinks mit ihren Kaufpositionen.
+  Der Test vergleicht alle verlinkten Angebote beider Shop-Exporte.
+  Leere Kaufziele zählen nicht mit. Beide Sprachen müssen vertreten sein.
+
+Im Lauf den gewählten Prüfschritt öffnen. Die Meldung muss die Rückkehr
+bestätigen. Bei der Gesamtprüfung die Anzahl je Sprache mit dem Shop
+vergleichen. Der jeweils andere Prüfschritt und der Job `shop` müssen
+übersprungen sein. Beide Lesemodi lassen Preise und Links unverändert.
+Sie bauen keine Pakete und starten kein Deployment.
 
 Bei einer Störung die Ursache klären und danach denselben Lesemodus
 erneut wählen. Für eine alte Ausführung vor Einführung der Moduswahl
@@ -19,6 +26,7 @@ Artikel lässt sich zusätzlich die aktuelle Stripe-Antwort prüfen.
 
 ```sh
 python3 -B tools/shop_selfcheck.py --stripe-link ki-sichtbarkeit-audit
+python3 -B tools/shop_selfcheck.py --stripe-kaufziele
 ```
 
 Der Aufruf verwendet den vorhandenen Lesezugang aus `STRIPE_API_KEY`.
@@ -28,11 +36,16 @@ im Live-Modus, Kaufposition, Einmalpreis, Währung, Paketkennung und
 sprachlich passende Rückkehrseite mit Bestellkennung. Shopdateien und Konto
 bleiben unverändert. Eine Zahlung oder Zustellung ist damit nicht belegt.
 
-| Exitcode | Bedeutung beim Einzelcheck |
+Die Gesamtprüfung ordnet die Antworten anhand der exakten Shopadresse
+zu und vergleicht vorhandene Link-IDs. Sie prüft auch die Folgeseiten
+auf doppelte Treffer. SETZUNG Nach höchstens 20 Seiten zu je 100 Einträgen
+endet der Abruf. Sind weitere Seiten angekündigt, bleibt das Ergebnis offen.
+
+| Exitcode | Bedeutung beim Lesetest |
 | --- | --- |
-| 0 | Lokale Zuordnung und ausgewählter Link stimmen mit der Stripe-Antwort überein. |
+| 0 | Alle ausgewählten Kaufziele stimmen mit der Stripe-Antwort überein. |
 | 1 | Eine Prüfung ist fehlgeschlagen. Die gemeldete Zuordnung kontrollieren. |
-| 2 | Der Quellenabruf ist offen. Nach Klärung des Zugangs oder Ende der Störung denselben Einzelcheck erneut ausführen. |
+| 2 | Der Quellenabruf ist offen. Nach Klärung des Zugangs oder Ende der Störung denselben Lesemodus erneut ausführen. |
 
 Bei Drosselung stoppt der Abruf. Für die Prüfung keinen schreibenden
 Shop-Abgleich starten und keine Schlüssel in die Kommandozeile eintragen.

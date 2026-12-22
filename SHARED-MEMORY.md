@@ -1,5 +1,13 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Kaufziele beider Shopsprachen
+
+Der bestehende Stripe-Shop kann mit `kaufziele-pruefen` die verlinkten
+Angebote beider Sprachen beim Anbieter prüfen. Der bisherige
+Workbook-Test bleibt die Vorgabe. Ergebnisse nur aus dem ausgeführten
+[Lesetest](docs/CODEX-CLAUDE-UEBERGABE.md#kaufziele-beider-shopsprachen-prüfen)
+übernehmen. Kein Preiswechsel oder Versand.
+
 ## Codex · Anfrage zum Notfall-Ordner
 
 Die deutsche Seite bietet Adresse und Anfragetext auch zum Kopieren an.

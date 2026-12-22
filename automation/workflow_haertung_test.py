@@ -139,13 +139,13 @@ for d in dateien:
     ok(v == [], f"{d.name}: {', '.join(v)}")
 
 def pruefe_stripe_shop(text):
-    """Der manuelle Workbook-Test darf weder den Abgleich starten noch Schreibrechte erben."""
+    """Beide Lesemodi dürfen weder den Abgleich starten noch Schreibrechte erben."""
     workflow, on = lade(text)
     eingaben = (on.get("workflow_dispatch") or {}).get("inputs", {})
     modus = eingaben.get("modus", {})
     ok(set(on) == {"workflow_dispatch"} and set(eingaben) == {"modus"}, "Stripe-Shop nur mit manueller Moduswahl")
     ok(modus.get("type") == "choice" and modus.get("required") is True
-       and modus.get("options") == ["workbook-pruefen", "shop-abgleichen"]
+       and modus.get("options") == ["workbook-pruefen", "kaufziele-pruefen", "shop-abgleichen"]
        and modus.get("default") == "workbook-pruefen", "Stripe-Shop muss standardmässig nur lesen")
     jobs = workflow["jobs"]
     ok(set(jobs) == {"pruefen", "shop"}, "Stripe-Shop braucht getrennte Lese- und Schreibjobs")
@@ -154,25 +154,29 @@ def pruefe_stripe_shop(text):
     if "pruefen" not in jobs:
         return
     lesen = jobs["pruefen"]
-    ok(lesen.get("if") == "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.modus == 'workbook-pruefen'",
-       "Workbook nur auf main prüfen")
+    ok(lesen.get("if") == "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' "
+       "&& (inputs.modus == 'workbook-pruefen' || inputs.modus == 'kaufziele-pruefen')",
+       "Kaufziele nur auf main prüfen")
     ok(workflow.get("permissions") == {"contents": "read"} and "permissions" not in lesen
-       and "env" not in workflow and "env" not in lesen, "Workbook darf keine Schreibrechte oder weiteren Zugänge erben")
+       and "env" not in workflow and "env" not in lesen, "Lesetest darf keine Schreibrechte oder weiteren Zugänge erben")
     schritte = lesen["steps"]
     checkout = schritte[0].get("with", {})
-    ok(len(schritte) == 2 and schritte[0].get("uses", "").startswith("actions/checkout@")
+    ok(len(schritte) == 3 and schritte[0].get("uses", "").startswith("actions/checkout@")
        and checkout.get("persist-credentials") is False and "env" not in schritte[0] and "ref" not in checkout,
-       "Workbook nur auschecken und prüfen, ohne gespeicherten Git-Zugang")
+       "Nur auschecken und prüfen, ohne gespeicherten Git-Zugang")
     dateien = {"/tools/shop_selfcheck.py", "/automation/stripe_sync.py", "/shop.html",
                "/danke-kit.html", "/functions/api/kit-download.js"}
     dateien.update(f"/data/{name}{sprache}.json" for name in ("kit-catalog", "shop-products", "stripe-state")
                    for sprache in ("", "-en"))
     ok(checkout.get("sparse-checkout-cone-mode") is False and set(checkout.get("sparse-checkout", "").split()) == dateien,
-       "Workbook braucht beide Kataloge, Exporte und Zuordnungen, keine Paketdateien")
-    schritt = schritte[-1]
-    ok(set(schritt) == {"name", "env", "run"} and schritt["env"] == {"STRIPE_API_KEY": "${{ secrets.STRIPE_API_KEY }}"}
-       and schritt["run"] == "python3 -I -B tools/shop_selfcheck.py --stripe-link ki-sichtbarkeit-audit"
-       and "continue-on-error" not in lesen, "Workbook nur per Einzelcheck prüfen, Fehler weitergeben")
+       "Lesetest braucht beide Kataloge, Exporte und Zuordnungen, keine Paketdateien")
+    for auswahl, option in (("workbook-pruefen", "--stripe-link ki-sichtbarkeit-audit"),
+                            ("kaufziele-pruefen", "--stripe-kaufziele")):
+        treffer = [s for s in schritte[1:] if s.get("if") == f"inputs.modus == '{auswahl}'"]
+        ok(len(treffer) == 1 and set(treffer[0]) == {"name", "if", "env", "run"}
+           and treffer[0]["env"] == {"STRIPE_API_KEY": "${{ secrets.STRIPE_API_KEY }}"}
+           and treffer[0]["run"] == "python3 -I -B tools/shop_selfcheck.py " + option
+           and "continue-on-error" not in lesen, f"{auswahl} nur lesend ausführen, Fehler weitergeben")
 
 
 pruefe_stripe_shop((wurzel / ".github/workflows/stripe-shop.yml").read_text(encoding="utf-8"))
