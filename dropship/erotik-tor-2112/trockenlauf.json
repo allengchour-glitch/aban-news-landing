@@ -1,38 +1,12 @@
 {
- "stand": "2026-12-21T23:59:28Z",
- "modus": "TROCKENLAUF",
+ "stand": "2026-12-22T00:46:33Z",
+ "modus": "SCHARF",
  "urteil": "/home/user/aban-news-landing/dropship/erotik-tor-2112/urteil_erwachsen.json",
  "kandidaten": "Export /tmp/export.jsonl (21.12. 21:47 UTC) + Neuanlagen seit 2026-12-21T20:47:18Z",
  "deckel": 50,
- "heute_schon": 0,
+ "heute_schon": 2,
  "probe": null,
  "setzen": [
-  {
-   "gid": "15446267199873",
-   "titel": "Date Night Drinking Creative Brettspiel",
-   "status": "ACTIVE",
-   "typ": "Gaming-Zubehör",
-   "grund": "einzel:15446267199873",
-   "urteil": "ERWACHSENEN-WARE",
-   "kanaele": [
-    "Onlineshop",
-    "Shop",
-    "Headless"
-   ]
-  },
-  {
-   "gid": "15447896916353",
-   "titel": "Latex-Gesichtsmaske mit Kopfband",
-   "status": "ACTIVE",
-   "typ": "Damenmode",
-   "grund": "latex_maske:latex",
-   "urteil": "ERWACHSENEN-WARE",
-   "kanaele": [
-    "Onlineshop",
-    "Shop",
-    "Headless"
-   ]
-  },
   {
    "gid": "15447929979265",
    "titel": "Enger Lederhandschuh für Damen",
@@ -212,8 +186,6 @@
   }
  ],
  "in_diesem_lauf": [
-  "15446267199873",
-  "15447896916353",
   "15447929979265",
   "15448811438465",
   "15448816320897",
@@ -228,33 +200,8 @@
   "16801094205831"
  ],
  "tag_nachholen": [],
- "entschaerfen": [
-  {
-   "gid": "15450850623873",
-   "titel": "Date Night Würfel Spiel für Paare",
-   "status": "ACTIVE",
-   "typ": "Spielzeug & Spiele",
-   "grund": "GRENZFALL mit Betreiber-Entscheid — bleibt aktiv",
-   "urteil": "GRENZFALL",
-   "kanaele": [
-    "Onlineshop",
-    "Shop",
-    "TikTok",
-    "Facebook & Instagram",
-    "Google & YouTube",
-    "Pinterest",
-    "Headless"
-   ],
-   "tags_weg": [
-    "kat-kinder-baby",
-    "sort-kinder-baby"
-   ],
-   "tags_dazu": [
-    "adult-nicht-bewerben"
-   ]
-  }
- ],
+ "entschaerfen": [],
  "nicht_im_urteil": [],
  "regel_nein": [],
- "schon_entwurf": 40
+ "schon_entwurf": 42
 }

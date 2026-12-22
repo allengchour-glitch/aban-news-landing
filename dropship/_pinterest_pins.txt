@@ -177,3 +177,8 @@
 2026-12-22T00:41:24.717Z	riesen-partybrille-mit-strass-fga928624	Geschenkideen Schweiz	metricool:479592881	silvester-neujahr	bild=roh
 2026-12-22T00:41:54.860Z	partybrille-skibrille-fgack14552	Geschenkideen Schweiz	metricool:479593440	silvester-neujahr	bild=roh
 2026-12-22T00:43:41.188Z	notizbuch-mit-stoffeinband-und-stickerei-321856	Geschenkideen Schweiz	metricool:479595106	kalender-planer	bild=roh
+2026-12-22T00:44:32.789Z	abdominalroller-fitness-equipment-fur-bauchmus-951296	Geschenkideen Schweiz	metricool:479595895	fitness-geraete	bild=roh
+2026-12-22T00:45:08.576Z	aufbewahrungskorb-mit-deckel-639100	Wohnen & Deko	metricool:479596295	ordnung-aufbewahrung	bild=roh
+2026-12-22T00:45:48.281Z	winter-schal-mit-personalisierung-779328	Geschenkideen Schweiz	metricool:479596935	winter-kaelte	bild=roh
+2026-12-22T00:46:11.863Z	damen-uhr-mit-strasssteinen-625300	Schmuck & Accessoires	metricool:479597246	damen-uhren	bild=roh
+2026-12-22T00:46:47.768Z	katzen-trinkbrunnen-mit-filter-468697	Geschenkideen Schweiz	metricool:479597838	haustier-gadgets	bild=roh

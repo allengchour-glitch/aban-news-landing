@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "rc=0: mdtext und wirkt zu unruhig. Zudem sind drei verschiedene Produkte willkürlich nebeneinander platziert, was den Blick im s → jury-skip\nKein postbares Karussell.",
-   "letzter_versuch": "2026-12-22T00:33:33Z",
+   "grund": "Vorrat leer (00:47 UTC)",
+   "letzter_versuch": "2026-12-22T00:46:57Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:33:33Z",
+   "reserviert_um": "2026-12-22T00:46:57Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 1
@@ -1856,16 +1856,18 @@
   "pin-20261226T1840": {
    "basis_utc": "2026-12-26T18:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (herren-stiefeletten-mit-dicker-sohle-039936): Text ab 28.90 ≠ live 30.90–32.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "herren-stiefeletten-mit-dicker-sohle",
-    "pid:16819583156615"
+    "abdominalroller-fitness-equipment-fur-bauchmus",
+    "pid:16815256338823"
    ],
    "letzter_versuch": "2026-12-22T00:43:50Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479595895
+   ],
    "reserviert_um": "2026-12-22T00:43:50Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-26T18:40:00Z",
    "versuche": 1
   },
@@ -1890,18 +1892,20 @@
   "pin-20261227T1340": {
    "basis_utc": "2026-12-27T13:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (wild-schultertasche-crossbody-a850ee): Text 21.90 ≠ live 25.90–25.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "pid:16818472321415",
-    "wild-schultertasche-crossbody-a850ee"
+    "aufbewahrungskorb-mit-deckel",
+    "pid:16820454850951"
    ],
-   "letzter_versuch": "2026-12-20T14:55:51Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-20T14:55:51Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T00:44:43Z",
+   "mc_ids": [
+    479596295
+   ],
+   "reserviert_um": "2026-12-22T00:44:43Z",
+   "status": "geplant",
    "termin_utc": "2026-12-27T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261227T1610": {
    "basis_utc": "2026-12-27T16:10:00Z",
@@ -1924,18 +1928,20 @@
   "pin-20261227T1840": {
    "basis_utc": "2026-12-27T18:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (fleecegefuttertes-kariertes-langarmhemd-fur-he-602400): Text ab 24.90 ≠ live 27.90–28.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "fleecegefuttertes-kariertes-langarmhemd-fur-he",
-    "pid:16818855117191"
+    "pid:16821292827015",
+    "winter-schal-mit-personalisierung"
    ],
-   "letzter_versuch": "2026-12-20T18:44:03Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-20T18:44:03Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T00:45:19Z",
+   "mc_ids": [
+    479596935
+   ],
+   "reserviert_um": "2026-12-22T00:45:19Z",
+   "status": "geplant",
    "termin_utc": "2026-12-27T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261227T2050": {
    "basis_utc": "2026-12-27T20:50:00Z",
@@ -1958,34 +1964,38 @@
   "pin-20261228T1340": {
    "basis_utc": "2026-12-28T13:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (tragbarer-mixer-mit-akku-380-ml-619136): Text 28.90 ≠ live 31.90–33.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "pid:16820917272967",
-    "tragbarer-mixer-mit-akku-380-ml"
+    "damen-uhr-mit-strasssteinen",
+    "pid:16655539503495"
    ],
-   "letzter_versuch": "2026-12-21T13:45:57Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-21T13:45:57Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T00:45:57Z",
+   "mc_ids": [
+    479597246
+   ],
+   "reserviert_um": "2026-12-22T00:45:57Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261228T1610": {
    "basis_utc": "2026-12-28T16:10:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (manner-crazy-horse-leder-crossbody-tasche-613312): Text 31.90 ≠ live 33.90–33.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "manner-crazy-horse-leder-crossbody-tasche",
-    "pid:16821102281095"
+    "katzen-trinkbrunnen-mit-filter",
+    "pid:15523941745025"
    ],
-   "letzter_versuch": "2026-12-21T16:11:17Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-21T16:11:17Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T00:46:23Z",
+   "mc_ids": [
+    479597838
+   ],
+   "reserviert_um": "2026-12-22T00:46:23Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261228T1840": {
    "basis_utc": "2026-12-28T18:40:00Z",
@@ -6023,6 +6033,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:43:50Z",
+ "stand": "2026-12-22T00:47:07Z",
  "version": 1
 }
