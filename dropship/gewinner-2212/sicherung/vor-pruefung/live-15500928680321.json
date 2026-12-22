@@ -1,0 +1,248 @@
+{
+ "id": "gid://shopify/Product/15500928680321",
+ "handle": "smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+ "title": "Katzennapf mit Sensordeckel, öffnet automatisch",
+ "status": "ACTIVE",
+ "productType": "Haustierbedarf",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-katzen",
+  "katze",
+  "pet",
+  "sort-haustier",
+  "sort-tier-futterautomaten",
+  "sort-tier-futterautomaten-smart",
+  "sort-tier-technik",
+  "such-futterautomat",
+  "varianten-nachgezogen-1025"
+ ],
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Bei diesem Katzennapf öffnet ein Bewegungssensor den durchsichtigen Deckel, wenn deine Katze kommt, und schliesst ihn danach wieder. So liegt das Futter nicht offen da. Der Napf läuft mit Akku, du kannst ihn also ohne Kabel aufstellen.</p><p><strong>Gut zu wissen:</strong> Das ist kein Futterautomat mit Timer. Der Napf teilt keine Portionen ab und kühlt nicht, du füllst ihn von Hand.</p><h3>Welcher Napf?</h3><ul>\n<li>\n<strong>Kunststoff (PP):</strong> 360 ml</li>\n<li>\n<strong>Edelstahl:</strong> 380 ml</li>\n<li>\n<strong>Keramik:</strong> 280 ml</li>\n</ul><h3>Das zeichnet es aus</h3><ul>\n<li>Deckel öffnet und schliesst per Bewegungssensor</li>\n<li>Kabelloser Betrieb mit Akku, Ladekabel inklusive</li>\n<li>Gehäuse aus Kunststoff</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "updatedAt": "2026-12-22T07:50:00Z",
+ "seo": {
+  "title": "Katzennapf mit Deckel, öffnet automatisch per Sensor",
+  "description": "Der Deckel öffnet, wenn deine Katze kommt, und schliesst danach. Napf aus Kunststoff, Edelstahl oder Keramik, mit Akku und Ladekabel. Kein Timer."
+ },
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17946295796097",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800050078087",
+     "name": "Kunststoff (PP)"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800050110855",
+     "name": "Edelstahl"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800050143623",
+     "name": "Keramik"
+    }
+   ]
+  }
+ ],
+ "media": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MediaImage/70550835265921",
+    "alt": "Katzennapf mit offenem Sensordeckel und Edelstahlschale",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7ba5d2e2-fc43-4075-8f53-400d3b1252db.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835200385",
+    "alt": "Katzennapf mit Sensordeckel, Keramikschale",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/791d1f24-f892-4192-9c0f-75c6ac578dda_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835233153",
+    "alt": "Zwei Katzennäpfe mit Sensordeckel nebeneinander, Katze frisst",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c78deaf1-b138-4f96-95b1-03721a5d951e_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835298689",
+    "alt": "Katzennapf mit Sensordeckel, Edelstahlschale",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/210c9a55-2dd0-40ba-bd8b-287228dd30b6_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835331457",
+    "alt": "Katzennapf mit Sensordeckel, Kunststoffschale",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f0c554fe-04fa-4c6c-ab6e-42de8cade480_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   }
+  ]
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/67948270485895",
+    "title": "Kunststoff (PP)",
+    "sku": "CJYD234355601AZ",
+    "price": "49.90",
+    "position": 1,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "27.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70550835331457"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948270518663",
+    "title": "Edelstahl",
+    "sku": "CJYD234355602BY",
+    "price": "50.90",
+    "position": 2,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "27.69"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70550835298689"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948270551431",
+    "title": "Keramik",
+    "sku": "CJYD234355603CX",
+    "price": "50.90",
+    "position": 3,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "27.69"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70550835200385"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "metafields": {
+  "nodes": [
+   {
+    "namespace": "mm-google-shopping",
+    "key": "gender",
+    "type": "single_line_text_field",
+    "value": "unisex"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "age_group",
+    "type": "single_line_text_field",
+    "value": "adult"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "condition",
+    "type": "single_line_text_field",
+    "value": "new"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_product",
+    "type": "boolean",
+    "value": "true"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "google_product_category",
+    "type": "single_line_text_field",
+    "value": "Animals & Pet Supplies > Pet Supplies > Pet Bowls, Feeders & Waterers"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "material",
+    "type": "single_line_text_field",
+    "value": "Kunststoff"
+   },
+   {
+    "namespace": "global",
+    "key": "title_tag",
+    "type": "string",
+    "value": "Katzennapf mit Deckel, öffnet automatisch per Sensor"
+   },
+   {
+    "namespace": "global",
+    "key": "description_tag",
+    "type": "string",
+    "value": "Der Deckel öffnet, wenn deine Katze kommt, und schliesst danach. Napf aus Kunststoff, Edelstahl oder Keramik, mit Akku und Ladekabel. Kein Timer."
+   },
+   {
+    "namespace": "judgeme",
+    "key": "badge",
+    "type": "string",
+    "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> No reviews </span> </div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "widget",
+    "type": "string",
+    "value": "<div></div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "review_widget_data",
+    "type": "json",
+    "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Smarter Katzenfutterautomat mit Bewegungssensor\",\"product_external_id\":15500928680321,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f67ad6c9-5fb6-4c45-b7cb-8055465acd49_trans.jpg?v=1786855014\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-08-16T04:41:27Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+   }
+  ]
+ },
+ "translations": []
+}

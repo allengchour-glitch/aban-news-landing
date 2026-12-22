@@ -1,0 +1,966 @@
+{
+ "id": "gid://shopify/Product/16592643817863",
+ "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+ "title": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken",
+ "status": "ACTIVE",
+ "productType": "Hautpflege",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "ersatz-wickelset-0928",
+  "gb-google",
+  "google-behalten",
+  "hautpflege",
+  "mengenrabatt-a",
+  "nachfrage-liebling",
+  "neu",
+  "pflege",
+  "rizinusoel"
+ ],
+ "descriptionHtml": "<p>Wiederverwendbarer Stoffwickel für Anwendungen mit Rizinusöl, auf Englisch «Castor Oil Pack». Einlage mit Rizinusöl beträufeln, um Bauch oder Nacken legen und mit Knöpfen, Klett oder Gummiband schliessen.</p>\n<p><strong>Set mit Bauch- und Nackenwickel: CHF 22.90.</strong> Das sind CHF 6 mehr als der Bauchwickel mit Klett allein (CHF 16.90) und CHF 5 mehr als der mit Knöpfen (CHF 17.90).</p>\n<h3>Welcher Verschluss passt zu dir?</h3><ul>\n<li>\n<strong>Klett:</strong> zwei breite Bänder, durch Schnallen geführt. Wird bei uns am häufigsten bestellt.</li>\n<li>\n<strong>Knöpfe:</strong> zwei Bänder mit einer Reihe Knopflöcher.</li>\n<li>\n<strong>Gummiband:</strong> dünne elastische Kordeln auf beiden Seiten.</li>\n</ul>\n<h3>Das zeichnet es aus</h3><ul>\n<li>Wiederverwendbar statt Einweg-Tücher</li>\n<li>Bauchwickel 24 × 48 cm, Nackenwickel einzeln oder im Set</li>\n<li>Vier Farben: Khaki, Weiss, Rosa, Schwarz (in Schwarz gibt es den Bauchwickel einzeln nur mit Klett)</li>\n</ul>\n<p><strong>Rizinusöl ist nicht enthalten.</strong> Für den Wickel brauchst du reines, kaltgepresstes Rizinusöl.</p>\n<h3>Häufige Fragen</h3>\n<p><strong>Wie legst du den Rizinusöl-Wickel am Bauch an?</strong><br>Ein bis zwei Esslöffel Öl auf der Einlage verteilen, den Wickel auf den Bauch legen und locker schliessen. Üblich sind 20 bis 45 Minuten.</p>\n<p><strong>Geht das auch über Nacht?</strong><br>Manche machen das. Öl macht Flecken: Leg ein altes Tuch unter und trag alte Kleidung. Teste das Öl vorher an einer kleinen Hautstelle.</p>\n<p><strong>Wie gross ist der Wickel?</strong><br>Der Bauchwickel misst 24 × 48 cm. Einen passenden Bauchumfang gibt der Lieferant nicht an.</p>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Stoff</li>\n<li>\n<strong>Grösse Bauchwickel:</strong> 24 × 48 cm</li>\n<li>\n<strong>Lieferumfang:</strong> 1 Wickel (Set: Bauch- und Nackenwickel), ohne Öl</li>\n<li>\n<strong>Gewicht:</strong> ca. 27–150 g (je nach Ausführung)</li>\n</ul>\n</div>\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n<strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung\">Rizinusöl-Wickel richtig anwenden: Öl, Material und Ablauf</a>\n</div>\n\n<!-- ls-riz-link-v1 -->\n<div class=\"ls-riz-verwandt\" style=\"border-top:1px solid #e6e6e6;margin:14px 0 0;padding-top:11px;font-size:14px;line-height:1.6\">\n<strong>Weiteres Rizinusöl-Produkt bei uns:</strong> <a href=\"/products/rizinusol-roll-on-fur-haar-kopfhaut-10-ml-737089\">Rizinusöl Roll-On · 10 ml</a> <span style=\"opacity:.75\">— Roll-on-Kugel, handlich für unterwegs</span><br>\n<a href=\"/collections/rizinusoel\">Alle Rizinusöl-Produkte ansehen</a>\n</div>",
+ "updatedAt": "2026-12-22T07:49:45Z",
+ "seo": {
+  "title": "Rizinusöl-Wickel Schweiz: Bauch & Nacken | LuxeStyle",
+  "description": "Wiederverwendbarer Rizinusöl-Wickel aus Stoff: Bauch oder Nacken ab CHF 16.90, Set CHF 22.90. Knöpfe, Klett oder Gummiband, 4 Farben. Versand CH ab CHF 4.90."
+ },
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19537192976775",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509728647",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509663111",
+     "name": "Khaki"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509695879",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509761415",
+     "name": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19537193009543",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509826951",
+     "name": "Bauchwickel · Klett"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509925255",
+     "name": "Set Bauch + Nacken · Klett"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509794183",
+     "name": "Bauchwickel · Knöpfe"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509892487",
+     "name": "Set Bauch + Nacken · Knöpfe"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509859719",
+     "name": "Bauchwickel · Gummiband"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509958023",
+     "name": "Nackenwickel"
+    }
+   ]
+  }
+ ],
+ "media": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MediaImage/77349345984903",
+    "alt": "Frau trägt den wiederverwendbaren Rizinusöl-Bauchwickel um die Taille",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8d4b2416-8822-40fa-814b-547bee2822ec.jpg?v=1790550857",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345952135",
+    "alt": "Rizinusöl-Bauchwickel in Khaki, am Bauch getragen",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2c1679e0-da0e-4837-bbf5-2d3177dbd164.jpg?v=1790550857",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78733357744519",
+    "alt": "Rizinusöl-Wickel: Bauchwickel mit Knöpfen, Klett oder Gummiband, Nackenwickel und Set in vier Farben",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-ausfuehrungen-2212_12b707e6-d2bf-488f-9a3b-04771f5bb276.jpg?v=1797925711",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78733358858631",
+    "alt": "Rizinusöl-Wickel anwenden in 3 Schritten: Einlage beträufeln, umlegen, Verschluss schliessen",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-anwendung-2212_b2513596-9829-436e-ab6e-d64c8d97d4bb.jpg?v=1797925718",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346279815",
+    "alt": "Rizinusöl-Bauchwickel mit Knopfband in Rosa, Weiss und Khaki",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/49eecaa1-6ce0-41e5-8642-184692b9c59c.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346247047",
+    "alt": "Rizinusöl-Bauchwickel mit Gummiband in Weiss, Khaki und Rosa",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/68377f0a-b506-403e-b943-d45856f8710a.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346214279",
+    "alt": "Rizinusöl-Nackenwickel in Schwarz, Khaki, Weiss und Rosa",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e203c3ed-b82a-47bd-bcd4-1a7059b4377b.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345624455",
+    "alt": "Rizinusöl-Bauchwickel Khaki mit Knöpfen, Innenseite aufgeklappt",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7b9e5519-cf92-434a-b9b2-97a65eeb7c75.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345657223",
+    "alt": "Rizinusöl-Wickel Khaki, Bauchwickel mit Klett",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/517ed8ef-a917-4dec-b2c0-49f20cc17356.jpg?v=1790550857",
+      "width": 1706,
+      "height": 1706
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345722759",
+    "alt": "Rizinusöl-Wickel Khaki, Set Bauch + Nacken mit Knöpfe",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a83a61c4-9ccf-4671-9ea0-5cc6eb7bc693.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346410887",
+    "alt": "Rizinusöl-Wickel Khaki, Set Bauch + Nacken mit Klett",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03a14a10-bdb2-46c0-89ae-fa365c109b37.jpg?v=1790550857",
+      "width": 951,
+      "height": 705
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346345351",
+    "alt": "Rizinusöl-Wickel Khaki, Bauchwickel mit Gummiband",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1ca3fb91-4c0b-4f40-8c71-03f89c19b9e6.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345689991",
+    "alt": "Rizinusöl-Wickel Khaki, Nackenwickel",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bb1eae4a-f837-4dd9-ac0c-cff96fc269a3.jpg?v=1795638198",
+      "width": 600,
+      "height": 913
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345755527",
+    "alt": "Rizinusöl-Wickel Rosa, Bauchwickel mit Knöpfe",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/44290b37-d641-4580-b9a0-e4dddc590653.jpg?v=1790550858",
+      "width": 1601,
+      "height": 1601
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345886599",
+    "alt": "Rizinusöl-Wickel Rosa, Bauchwickel mit Klett",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/76fc15c6-85b1-4358-b94a-33b0fd67cad2.jpg?v=1795638198",
+      "width": 694,
+      "height": 600
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345919367",
+    "alt": "Rizinusöl-Wickel Rosa, Set Bauch + Nacken mit Knöpfe",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/42892006-b21c-4c22-96e2-514aae9e049d.jpg?v=1790550857",
+      "width": 925,
+      "height": 763
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346017671",
+    "alt": "Rizinusöl-Wickel Rosa, Set Bauch + Nacken mit Klett",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/57f1fb88-7343-43b0-bd66-41031f4896ef.jpg?v=1790550857",
+      "width": 897,
+      "height": 717
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346509191",
+    "alt": "Rizinusöl-Wickel Rosa, Bauchwickel mit Gummiband",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec1b6cf7-3530-4c91-93d9-71d39a3f3765.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78733361152391",
+    "alt": "Rizinusöl-Nackenwickel Rosa",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-rosa-nacken-2212_7acc496a-26e6-4c0f-9d2e-47a05eaa0900.jpg?v=1797925750",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78188035015047",
+    "alt": "Rizinusöl-Wickel Weiss, Bauchwickel mit Knöpfe",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-weiss_knoepfe_faca0b7d-94c3-41ee-a0c0-8c610f14756d.jpg?v=1795546737",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78733359546759",
+    "alt": "Rizinusöl-Bauchwickel Weiss mit Klett und zwei Schnallen",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-weiss-klett-2212_c683852d-d088-4847-bc20-557eec1581c2.jpg?v=1797925726",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346115975",
+    "alt": "Rizinusöl-Wickel Weiss, Set Bauch + Nacken mit Knöpfe",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/98c0dbe8-babb-4612-b358-616dbd15a92e.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346378119",
+    "alt": "Rizinusöl-Wickel Weiss, Set Bauch + Nacken mit Klett",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/77dd31dd-2839-4517-a756-7293a356ca5c.jpg?v=1790550856",
+      "width": 912,
+      "height": 699
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346083207",
+    "alt": "Rizinusöl-Wickel Weiss, Bauchwickel mit Gummiband",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3f15257-efab-4e5f-bef7-6eec7e1572d7.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78733360136583",
+    "alt": "Rizinusöl-Nackenwickel Weiss",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-weiss-nacken-2212_c988b80a-d24c-412a-9d2c-8022cd8a57de.jpg?v=1797925734",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78188035047815",
+    "alt": "Rizinusöl-Wickel Schwarz, Bauchwickel mit Klett",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-schwarz_klett_f567e62f-db24-45e0-bacd-da9d9d74413f.jpg?v=1795546737",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349345788295",
+    "alt": "Rizinusöl-Wickel Schwarz, Set Bauch + Nacken mit Knöpfe",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cd202ac7-3d24-4277-ae2c-9aa4bcb139e0.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346476423",
+    "alt": "Rizinusöl-Wickel Schwarz, Set Bauch + Nacken mit Klett",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d1e6f8a9-a7d5-408f-aae2-0a503ba9541b.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/78733360693639",
+    "alt": "Rizinusöl-Nackenwickel Schwarz mit Kordelzug",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/rizinus-wickel-schwarz-nacken-2212_be478fcb-c2d3-4d46-9e8a-ff01383a3740.jpg?v=1797925741",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346312583",
+    "alt": "Rizinusöl-Bauchwickel Khaki mit offenen Klettbändern",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0e6d174a-d820-4e4f-b0ae-1d87fe7d59c3.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77349346443655",
+    "alt": "Rizinusöl-Bauchwickel mit Klett in Weiss, Rosa, Schwarz und Khaki",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e46a72e4-4aab-40f2-a04c-1a09bd3d7f7d.jpg?v=1790550857",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   }
+  ]
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/66048961577351",
+    "title": "Rosa / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874510JQ",
+    "price": "16.90",
+    "position": 1,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345886599"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961642887",
+    "title": "Rosa / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874512LO",
+    "price": "22.90",
+    "position": 2,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.33"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346017671"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961315207",
+    "title": "Rosa / Bauchwickel · Knöpfe",
+    "sku": "CJ-CJYD169874501AZ",
+    "price": "17.90",
+    "position": 3,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.1"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345755527"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961610119",
+    "title": "Rosa / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874511KP",
+    "price": "22.90",
+    "position": 4,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.68"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345919367"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961675655",
+    "title": "Rosa / Bauchwickel · Gummiband",
+    "sku": "CJ-CJYD169874513MN",
+    "price": "16.90",
+    "position": 5,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "6.93"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346509191"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961708423",
+    "title": "Rosa / Nackenwickel",
+    "sku": "CJ-CJYD169874514NM",
+    "price": "16.90",
+    "position": 6,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "6.2"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/78733361152391"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961413511",
+    "title": "Khaki / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874515OL",
+    "price": "16.90",
+    "position": 7,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345657223"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961479047",
+    "title": "Khaki / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874505EV",
+    "price": "22.90",
+    "position": 8,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.33"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346410887"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961347975",
+    "title": "Khaki / Bauchwickel · Knöpfe",
+    "sku": "CJ-CJYD169874502BY",
+    "price": "17.90",
+    "position": 9,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.1"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345952135"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961446279",
+    "title": "Khaki / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874504DW",
+    "price": "22.90",
+    "position": 10,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.68"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345722759"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961511815",
+    "title": "Khaki / Bauchwickel · Gummiband",
+    "sku": "CJ-CJYD169874506FU",
+    "price": "16.90",
+    "position": 11,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "6.93"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346345351"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961544583",
+    "title": "Khaki / Nackenwickel",
+    "sku": "CJ-CJYD169874507GT",
+    "price": "16.90",
+    "position": 12,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "6.2"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345689991"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961741191",
+    "title": "Weiss / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874517QJ",
+    "price": "16.90",
+    "position": 13,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/78733359546759"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961806727",
+    "title": "Weiss / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874519SH",
+    "price": "22.90",
+    "position": 14,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.33"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346378119"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961380743",
+    "title": "Weiss / Bauchwickel · Knöpfe",
+    "sku": "CJ-CJYD169874503CX",
+    "price": "17.90",
+    "position": 15,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.1"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/78188035015047"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961773959",
+    "title": "Weiss / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874518RI",
+    "price": "22.90",
+    "position": 16,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.68"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346115975"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961839495",
+    "title": "Weiss / Bauchwickel · Gummiband",
+    "sku": "CJ-CJYD169874520TG",
+    "price": "16.90",
+    "position": 17,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "6.93"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346083207"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961872263",
+    "title": "Weiss / Nackenwickel",
+    "sku": "CJ-CJYD169874521UF",
+    "price": "16.90",
+    "position": 18,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "6.2"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/78733360136583"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961905031",
+    "title": "Schwarz / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874524XC",
+    "price": "16.90",
+    "position": 19,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/78188035047815"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961970567",
+    "title": "Schwarz / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874526ZA",
+    "price": "22.90",
+    "position": 20,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.33"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349346476423"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961937799",
+    "title": "Schwarz / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874525YB",
+    "price": "22.90",
+    "position": 21,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.68"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77349345788295"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048962003335",
+    "title": "Schwarz / Nackenwickel",
+    "sku": "CJ-CJYD169874528BY",
+    "price": "16.90",
+    "position": 22,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "6.2"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/78733360693639"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "metafields": {
+  "nodes": [
+   {
+    "namespace": "global",
+    "key": "title_tag",
+    "type": "string",
+    "value": "Rizinusöl-Wickel Schweiz: Bauch & Nacken | LuxeStyle"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "badge",
+    "type": "string",
+    "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> Keine Bewertungen </span> </div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "widget",
+    "type": "string",
+    "value": "<div></div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "review_widget_data",
+    "type": "json",
+    "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken\",\"product_external_id\":16592643817863,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8d4b2416-8822-40fa-814b-547bee2822ec.jpg?v=1790550857\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-09-27T23:23:07Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_product",
+    "type": "boolean",
+    "value": "true"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "excluded_destination",
+    "type": "list.single_line_text_field",
+    "value": "[\"Shopping_ads\"]"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "google_product_category",
+    "type": "single_line_text_field",
+    "value": "Health & Beauty > Personal Care > Cosmetics"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_label_0",
+    "type": "single_line_text_field",
+    "value": "ads-1712"
+   },
+   {
+    "namespace": "global",
+    "key": "description_tag",
+    "type": "string",
+    "value": "Wiederverwendbarer Rizinusöl-Wickel aus Stoff: Bauch oder Nacken ab CHF 16.90, Set CHF 22.90. Knöpfe, Klett oder Gummiband, 4 Farben. Versand CH ab CHF 4.90."
+   }
+  ]
+ },
+ "translations": [
+  {
+   "key": "title",
+   "value": "Enveloppement d'huile de ricin réutilisable · Ventre & Cou",
+   "outdated": false
+  },
+  {
+   "key": "body_html",
+   "value": "<p>Enveloppement en tissu réutilisable pour les applications d'huile de ricin, aussi appelé « castor oil pack » en anglais. Imbibez l'insert d'huile de ricin, posez-le sur le ventre ou autour du cou et fermez-le avec des boutons, un velcro ou un élastique.</p>\n<p><strong>Set ventre + cou : CHF 22.90.</strong> C'est CHF 6 de plus que l'enveloppement abdominal à velcro seul (CHF 16.90) et CHF 5 de plus que le modèle à boutons (CHF 17.90).</p>\n<h3>Quelle fermeture choisir ?</h3><ul>\n<li><strong>Velcro :</strong> deux larges bandes passées dans des boucles. Le modèle le plus commandé chez nous.</li>\n<li><strong>Boutons :</strong> deux bandes avec une rangée de boutonnières.</li>\n<li><strong>Élastique :</strong> de fins cordons élastiques des deux côtés.</li>\n</ul>\n<h3>Caractéristiques principales</h3><ul>\n<li>Réutilisable au lieu de lingettes jetables</li>\n<li>Enveloppement abdominal 24 × 48 cm, enveloppement pour le cou séparé ou en set</li>\n<li>Quatre couleurs : kaki, blanc, rose, noir (en noir, l'enveloppement abdominal seul existe uniquement avec velcro)</li>\n</ul>\n<p><strong>L'huile de ricin n'est pas comprise.</strong> Utilisez une huile de ricin pure, pressée à froid.</p>\n<h3>Questions fréquentes</h3>\n<p><strong>Comment utiliser l'enveloppement sur le ventre ?</strong><br>Répartissez une à deux cuillères à soupe d'huile sur l'insert, posez l'enveloppement sur le ventre et fermez-le sans serrer. En général, on le garde 20 à 45 minutes.</p>\n<p><strong>Peut-on le porter la nuit ?</strong><br>Certaines personnes le font. L'huile tache : placez un vieux linge dessous et portez de vieux vêtements. Testez d'abord l'huile sur une petite zone de peau.</p>\n<p><strong>Quelle est la taille ?</strong><br>L'enveloppement abdominal mesure 24 × 48 cm. Le fournisseur n'indique pas de tour de taille.</p>\n<div class=\"ls-produktdetails\">\n<h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Matière:</strong> Tissu</li>\n<li>\n<strong>Taille de l'enveloppement abdominal :</strong> 24 × 48 cm</li>\n<li>\n<strong>Contenu de la livraison :</strong> 1 enveloppement (set : enveloppement abdominal et pour le cou), sans huile</li>\n<li>\n<strong>Poids :</strong> env. 27–150 g (selon le modèle)</li>\n</ul>\n</div>\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n<strong>Articles assortis dans le guide :</strong> <a href=\"/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung\">Bien utiliser l'enveloppement d'huile de ricin : huile, matière et déroulement</a>\n</div>\n\n<!-- ls-riz-link-v1 -->\n<div class=\"ls-riz-verwandt\" style=\"border-top:1px solid #e6e6e6;margin:14px 0 0;padding-top:11px;font-size:14px;line-height:1.6\">\n<strong>Autre produit à l'huile de ricin:</strong> <a href=\"/fr/products/rizinusol-roll-on-fur-haar-kopfhaut-10-ml-737089\">Roll-on d'huile de ricin · 10 ml</a> <span style=\"opacity:.75\">— bille roll-on, pratique pour les déplacements</span><br>\n<a href=\"/fr/collections/rizinusoel\">Voir tous les produits à l'huile de ricin</a>\n</div>",
+   "outdated": false
+  },
+  {
+   "key": "product_type",
+   "value": "Soins de la peau",
+   "outdated": false
+  },
+  {
+   "key": "meta_title",
+   "value": "Enveloppement huile de ricin · ventre & cou dès CHF 16.90",
+   "outdated": false
+  },
+  {
+   "key": "meta_description",
+   "value": "Enveloppement réutilisable pour huile de ricin : ventre ou cou dès CHF 16.90, set CHF 22.90. Boutons, velcro ou élastique. Livraison en Suisse dès CHF 4.90.",
+   "outdated": false
+  }
+ ]
+}

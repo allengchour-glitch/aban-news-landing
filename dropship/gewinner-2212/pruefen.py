@@ -15,4 +15,4 @@ ziele=set(re.findall(r'/products/([a-z0-9-]+)',t)); print({x:gql('query($h:Strin
 c=gql('{collectionByHandle(handle:"rizinusoel"){descriptionHtml seo{title description} translations(locale:"fr"){key outdated}} articles(first:1,query:"handle:rizinusoel-wickel-anwendung-anleitung"){nodes{id title body translations(locale:"fr"){key value outdated} seo:metafields(first:5,namespace:"global"){nodes{key value}}}}}')
 print(c['collectionByHandle']['seo'],[(x['key'],x['outdated']) for x in c['collectionByHandle']['translations']]); A=c['articles']['nodes'][0]
 fr=[x['value'] for x in A['translations'] if x['key']=='body_html'][0]
-z(('Ratgeber DE','Unser Wickel:' in A['body'] and 'deutlich günstiger' not in A['body'] and A['body'].count('2212.jpg')==2)); z(('Ratgeber FR','Notre compresse' in fr and fr.count('2212.jpg')==2)); print(A['seo'],[(x['key'],x['outdated']) for x in A['translations']])
+z(('Ratgeber DE','Unser Wickel:' in A['body'] and 'deutlich günstiger' not in A['body'] and A['body'].count('-2212')==2)); z(('Ratgeber FR','Notre compresse' in fr and fr.count('-2212')==2)); print(A['seo'],[(x['key'],x['outdated']) for x in A['translations']])

@@ -1,0 +1,260 @@
+{
+ "id": "gid://shopify/Product/15447581327745",
+ "handle": "kupferarmband-mit-magnetverschluss-627800",
+ "title": "Kupferarmband mit Magneten, offene Spange",
+ "status": "ACTIVE",
+ "productType": "Schmuck",
+ "tags": [
+  "armband",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "damen",
+  "dropship",
+  "geschenk",
+  "kat-armbaender",
+  "kategorie-armband",
+  "mengenrabatt-a",
+  "rueckhol-0907",
+  "schmuck",
+  "sort-armbaender",
+  "sort-kupfer-magnetarmbaender",
+  "sort-schmuck",
+  "varianten-nachgezogen-1025"
+ ],
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Offene Armspange aus Rotkupfer im Retro-Stil. An den Enden sitzen innen je drei kleine Magnete. Das Armband hat keinen Verschluss, du schiebst es seitlich über das Handgelenk. Zur Auswahl stehen drei Muster.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Rotkupfer, laut Lieferant 99,99 % rein, mit galvanisierter Oberfläche</li>\n<li>Offene Spange ohne Verschluss</li>\n<li>Breite 8 mm, Länge 175 mm (Angaben des Lieferanten)</li>\n<li>Drei Muster: Linien und Gitter, Wellenranken oder Stufenmuster</li>\n</ul><p>Das Armband ist ein Schmuckstück. Es enthält Magnete: Wenn du einen Herzschrittmacher oder ein anderes elektronisches Implantat trägst, frag vorher ärztlich nach.</p>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "updatedAt": "2026-12-22T07:49:57Z",
+ "seo": {
+  "title": "Kupferarmband mit Magneten, offene Spange, 8 mm breit",
+  "description": "Offene Armspange aus Kupfer mit Magneten an den Enden, 8 mm breit, drei Muster im Retro-Stil. CHF 15.90, Versand CH ab CHF 4.90."
+ },
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17878917710209",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624711033223",
+     "name": "Linien und Gitter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624711065991",
+     "name": "Wellenranken"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624711098759",
+     "name": "Stufenmuster"
+    }
+   ]
+  }
+ ],
+ "media": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MediaImage/69851021377921",
+    "alt": "Kupferarmband mit Magneten, Muster Wellenranken",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34462144-781b-4f87-84e1-62220b91e203_water.jpg?v=1783103984",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/69851021246849",
+    "alt": "Kupferarmband mit Magneten, Muster Linien und Gitter",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2c5bd6ce-1da5-42e8-b688-87114b2cd5c8_water.jpg?v=1783103983",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/69851021279617",
+    "alt": "Kupferarmband: 175 mm lang, 8 mm breit, 23,3 g",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/127fddf9-844f-479d-abf1-7c04fec593ee_water_trans.jpg?v=1783103984",
+      "width": 504,
+      "height": 423
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/69851021312385",
+    "alt": "Kupferarmband mit Magneten, Stufenmuster",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6e30c1e5-a795-4968-b665-115dac554a69_water.jpg?v=1783103983",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/69851021345153",
+    "alt": "Kupferarmband mit Magneten, Stufenmuster",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5afcfe28-cb51-4ed2-b572-13f17fbbddd9_water.jpg?v=1783103983",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77842959237511",
+    "alt": "Kupferarmband mit Magneten, Stufenmuster",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5afcfe28-cb51-4ed2-b572-13f17fbbddd9_water_99b81252-dd32-40cb-8a6f-c70a2a43eb8a.jpg?v=1793128703",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   }
+  ]
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/67801490194823",
+    "title": "Linien und Gitter",
+    "sku": "CJSL296542001AZ",
+    "price": "15.90",
+    "position": 1,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "7.25"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/69851021246849"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67801490227591",
+    "title": "Wellenranken",
+    "sku": "CJSL296542002BY",
+    "price": "15.90",
+    "position": 2,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "7.25"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/69851021377921"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67801490260359",
+    "title": "Stufenmuster",
+    "sku": "CJSL296542003CX",
+    "price": "15.90",
+    "position": 3,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "7.25"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77842959237511"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "metafields": {
+  "nodes": [
+   {
+    "namespace": "global",
+    "key": "description_tag",
+    "type": "string",
+    "value": "Offene Armspange aus Kupfer mit Magneten an den Enden, 8 mm breit, drei Muster im Retro-Stil. CHF 15.90, Versand CH ab CHF 4.90."
+   },
+   {
+    "namespace": "judgeme",
+    "key": "badge",
+    "type": "string",
+    "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> Keine Bewertungen </span> </div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "widget",
+    "type": "string",
+    "value": "<div></div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "review_widget_data",
+    "type": "json",
+    "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Kupferarmband mit Magnetverschluss\",\"product_external_id\":15447581327745,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34462144-781b-4f87-84e1-62220b91e203_water.jpg?v=1783103984\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-09-06T12:56:11Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "gender",
+    "type": "single_line_text_field",
+    "value": "female"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "age_group",
+    "type": "single_line_text_field",
+    "value": "adult"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "condition",
+    "type": "single_line_text_field",
+    "value": "new"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "google_product_category",
+    "type": "single_line_text_field",
+    "value": "Apparel & Accessories > Jewelry > Bracelets"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_product",
+    "type": "boolean",
+    "value": "true"
+   },
+   {
+    "namespace": "mc-facebook",
+    "key": "google_product_category",
+    "type": "string",
+    "value": "191"
+   },
+   {
+    "namespace": "global",
+    "key": "title_tag",
+    "type": "string",
+    "value": "Kupferarmband mit Magneten, offene Spange, 8 mm breit"
+   }
+  ]
+ },
+ "translations": []
+}
