@@ -145,3 +145,23 @@ WORT = {
 FEHLALARM = {"9696135": "Titel vollständig", "6947719": "142 mm ist die Länge, Optionen sind Minen", "9781255": "Optionen sind Einlagen, keine Farben", "4916103": "Titel nennt die ganze Spanne", "2608647": "Bild 1 zeigt den Luftreiniger, Bild 2 das Zubehör"}
 OFFEN = {"9459079": "Heizung auf keinem Bild, im Text aber beschrieben: nur das CJ-Datenblatt klärt es"}
 BELEG = {"3206535": "Bild und Text: Apple Pencil 2"}
+# Kategorie-Kennung, Google-Kategoriefeld, Tags weg, Tags dazu — nur wo die alte Warenart falsch war
+_B = "buero homeoffice schreibwaren schule"
+KAT = {
+ "5303175": ("aa-1-4", "Apparel & Accessories > Clothing > Dresses", "kategorie-rock rock", "kategorie-kleid"),
+ "2780167": ("aa-1-4", "Apparel & Accessories > Clothing > Dresses", "kategorie-rock rock", "kategorie-kleid"),
+ "2977159": ("hg-3-57", "Home & Garden > Decor > Rugs", "kat-kissen", ""),
+ "6096647": ("", "", "kat-kissen", ""),
+ "0646407": ("hg-3-17-1", "Home & Garden > Decor > Clocks > Alarm Clocks", _B, "wohnen"),
+ "1694983": ("ha-14-4-4", "Hardware > Tool Accessories > Drill & Screwdriver Accessories", _B, "werkzeug heimwerken"),
+ "7000199": ("ha-15-36-5", "Hardware > Tools > Measuring Tools & Sensors", _B, "werkzeug heimwerken"),
+ "7464711": ("", "Vehicles & Parts > Vehicle Parts & Accessories", _B, ""),
+ "0279559": ("aa-4-1", "Apparel & Accessories > Handbag & Wallet Accessories > Keychains", _B + " anhaenger", ""),
+ "7214855": ("aa-6-10-1", "Apparel & Accessories > Jewelry > Watch Accessories > Watch Bands", _B + " armband", ""),
+ "0878727": ("tg-5-7-12", "Toys & Games > Toys > Building Toys > Interlocking Blocks", "", ""),
+ "0977031": ("ap-2-17-4", "Animals & Pet Supplies > Pet Supplies > Pet Collars & Harnesses", "", ""),
+ "2693255": ("os-11-11-7-3-3", "", "", ""),
+ "8877191": ("el-7-8-3-4", "Electronics > Electronics Accessories > Computer Accessories", "schreibwaren", ""),
+ "7415431": ("", "Home & Garden > Decor", "kueche", ""),
+ "0960135": ("", "", "kueche", ""),
+}
