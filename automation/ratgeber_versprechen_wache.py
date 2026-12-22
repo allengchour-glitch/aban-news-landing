@@ -552,7 +552,7 @@ MENGE_TEIL = re.compile(r"[,;]|\s[—–]\s(?!\d)")
 
 
 def mengen_regeln(nodes, jetzt=None):
-    """Rein. automaticDiscountNodes-Knoten (wie die API sie liefert) → Liste {n, p, alle, kollektionen:set(handles), titel} der JETZT
+    """Rein. automaticDiscountNodes-Knoten (wie die API sie liefert) → Liste {n, p, alle, kollektionen:set(handles), produkte:set(handles), titel} der JETZT
     gültigen Mengenrabatte (Status ACTIVE, endsAt in der Zukunft, Mindestmenge, Prozent)."""
     j = jetzt or _jetzt()
     out = []
@@ -573,7 +573,7 @@ def mengen_regeln(nodes, jetzt=None):
         items = (d.get("customerGets") or {}).get("items") or {}
         kolls = {c["handle"] for c in ((items.get("collections") or {}).get("nodes") or [])}
         out.append({"n": int(mq), "p": int(round(float(val["percentage"]) * 100)), "alle": bool(items.get("allItems")),
-                    "kollektionen": kolls, "titel": d.get("title") or ""})
+                    "kollektionen": kolls, "produkte": {x["handle"] for x in ((items.get("products") or {}).get("nodes") or [])}, "titel": d.get("title") or ""})
     return out
 
 
@@ -652,9 +652,17 @@ def mengen_finden(html):
 
 def mengen_urteil(f, regeln, mitglied):
     """Rein. → (ok, grund). mitglied = {produkt-handle: set(kollektions-handles)} (nur Rabatt-Kollektionen nötig)."""
-    kand = [r for r in regeln if r["n"] == f["n"] and r["p"] == f["p"]]
+    # 22.12.2026 Wickel-Kombi: ein automatischer Rabatt NUR auf ein Produkt (items.products). Er gilt für Aussagen, deren verlinkte Produkte alle dazugehören —
+    # und er macht dort die kleinere Kollektions-Stufe («ab 2 Stück 5 %») zur veralteten Aussage.
+    eigen = [r for r in regeln if f["handles"] and r.get("produkte") and set(f["handles"]) <= r["produkte"]]
+    if any(r["n"] == f["n"] and r["p"] == f["p"] for r in eigen):
+        return True, "Produktrabatt «%s»" % next(r["titel"] for r in eigen if r["n"] == f["n"] and r["p"] == f["p"])
+    besser = [r for r in eigen if r["n"] == f["n"] and r["p"] > f["p"]]
+    if besser:
+        return False, "veraltet: für dieses Produkt gilt «%s»" % besser[0]["titel"]
+    kand = [r for r in regeln if r["n"] == f["n"] and r["p"] == f["p"] and (r["alle"] or r["kollektionen"])]
     if not kand:
-        aktiv = ", ".join("ab %d → %d %%%s" % (r["n"], r["p"], "" if r["alle"] else " (nur " + "/".join(sorted(r["kollektionen"])) + ")") for r in regeln)
+        aktiv = ", ".join("ab %d → %d %%%s" % (r["n"], r["p"], "" if r["alle"] else " (nur " + "/".join(sorted(r["kollektionen"] | r.get("produkte", set()))) + ")") for r in regeln)
         return False, "kein aktiver automatischer Rabatt «ab %d Stück %d %%» (aktiv: %s)" % (f["n"], f["p"], aktiv or "keiner")
     if any(r["alle"] for r in kand):
         return True, "gilt für alle Artikel"
@@ -1048,7 +1056,7 @@ def produkte_laden(gql, handles):
 MENGEN_Q = ("query($c:String){automaticDiscountNodes(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{automaticDiscount{__typename "
             "... on DiscountAutomaticBasic{title status startsAt endsAt minimumRequirement{... on DiscountMinimumQuantity{greaterThanOrEqualToQuantity}} "
             "customerGets{value{... on DiscountPercentage{percentage}} items{... on AllDiscountItems{allItems} "
-            "... on DiscountCollections{collections(first:20){nodes{id handle}}}}}}}}}}")
+            "... on DiscountCollections{collections(first:20){nodes{id handle}}} ... on DiscountProducts{products(first:20){nodes{handle}}}}}}}}}}")
 
 
 def mengen_laden(gql):
@@ -1413,6 +1421,19 @@ def selbsttest():
     gleich("C kein Rabatt-Kontext / andere Einheit", mb("<p>Ab 3 Jahren geeignet, 100 % Baumwolle. Das 6er-Set ab 2 Stück im Karton.</p>")[0], [])
     gleich("C Prozent ohne Rabatt-Kontext", mb("<p>Ab 2 Stück 90 % Baumwolle, robust.</p>")[0], [])
     gleich("C «Stk.» trennt den Satz nicht", [(x[0]["n"], x[0]["p"]) for x in mb("<p>Ab 2 Stk. –10 % im Warenkorb.</p>")[0]], [(2, 10)])
+    # Wickel-Kombi (22.12.2026): zwei automatische Rabatte nur auf EIN Produkt (items.products)
+    KP = lambda n, pr: {"automaticDiscount": {"title": "Wickel-Kombi", "status": "ACTIVE", "endsAt": None, "minimumRequirement": {"greaterThanOrEqualToQuantity": str(n)},
+        "customerGets": {"value": {"percentage": pr}, "items": {"products": {"nodes": [{"handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken"}]}}}}}
+    MW = (mengen_regeln(knoten + [KP(2, 0.1), KP(3, 0.15)], J), mit)
+    L = '<a href="/products/rizinusol-wickel-wiederverwendbar-bauch-nacken">Wickel</a>'
+    h_neu = "<p>%s Wickel-Kombi: 2 Stück nach Wahl −10\xa0%%, ab 3 Stück −15\xa0%%, frei mischbar, im Warenkorb automatisch abgezogen.</p>" % L
+    gleich("C Wickel-Kombi: neue Zusage ok (alle Regeln)", bewerte(h_neu, {}, codes, "de", J, mengen=MW)[0], [])
+    gleich("C Wickel-Kombi FR ok", bewerte("<p>%s 2 pièces −10\xa0%%, dès 3 pièces −15\xa0%%, déduit automatiquement dans le panier.</p>" % L.replace('"/', '"/fr/'), {}, codes, "fr", J, mengen=MW)[0], [])
+    gleich("C Wickel-Kombi: «ab 3 Stück −15 %» ohne diesen Rabatt = Befund", len(mb(h_neu)[0]), 1)
+    gleich("C Wickel-Kombi: alte 5/10-Zeile am Wickel = veraltet", [("veraltet" in x[1]) for x in mengen_bewerten("<p>%s Ab 2 Stück 5 %% Rabatt, ab 3 Stück 10 %%.</p>" % L, *MW)[0]], [True, True])
+    gleich("C Wickel-Kombi: −15 % an einem ANDEREN Produkt = Befund", len(mengen_bewerten(h_neu.replace("rizinusol-wickel-wiederverwendbar-bauch-nacken", "rosenquarz-roller"), *MW)[0]), 1)
+    gleich("C Wickel-Kombi: −15 % ohne Produktlink = Befund", len(mengen_bewerten("<p>Bei ausgewählten Artikeln ab 3 Stück 15 % Rabatt.</p>", *MW)[0]), 1)
+    gleich("C Wickel-Kombi ändert andere Aussagen nicht", mengen_bewerten('<p>Der <a href="/products/rosenquarz-roller">Roller</a>: ab 3 Stück 5 % Rabatt im Warenkorb.</p>', *MW)[0], [])
     gleich("C alt-Bundle als allItems gültig", mengen_bewerten("<p>Ab 2 Artikeln gibt’s automatisch 10 % Rabatt.</p>",
                                                               mengen_regeln([KN("ACTIVE", 2, 0.1)], J), {})[0], [])
     de = "<p>Toll.</p><p>Ab 2 Artikeln im Warenkorb gibt’s automatisch 10 % Rabatt.</p>"
@@ -1521,7 +1542,10 @@ def selbsttest():
             ("C Status egal", 'if d.get("status") != "ACTIVE":\n            continue\n        if d.get("endsAt"):', 'if False:\n            continue\n        if d.get("endsAt"):'),
             ("C endsAt egal", 'if datetime.datetime.fromisoformat(d["endsAt"].replace("Z", "+00:00")) <= j:\n                    continue',
              'if False:\n                    continue'),
-            ("C Prozent egal", 'kand = [r for r in regeln if r["n"] == f["n"] and r["p"] == f["p"]]', 'kand = [r for r in regeln if r["n"] == f["n"]]'),
+            ("C Prozent egal", 'if r["n"] == f["n"] and r["p"] == f["p"] and (r["alle"]', 'if r["n"] == f["n"] and (r["alle"]'),
+            ("C Produktrabatt egal", 'if any(r["n"] == f["n"] and r["p"] == f["p"] for r in eigen):', 'if False:'),
+            ("C veraltete Stufe egal", 'if besser:', 'if False:'),
+            ("C Produktrabatt gilt überall", 'set(f["handles"]) <= r["produkte"]]', 'True]'),
             ("C Mitgliedschaft egal", 'fehlt = [h for h in f["handles"] if not (mitglied.get(h) or set()) & kolls]', 'fehlt = []'),
             ("C Eingrenzung immer", 'if f["scope"] or f["links_koll"] & kolls:', 'if True:'),
             ("C Eingrenzung nie", '"scope": bool(MENGE_SCOPE.search(satz) or MENGE_SCOPE.search(text)),', '"scope": False,'),

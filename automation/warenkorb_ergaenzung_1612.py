@@ -105,6 +105,7 @@ def schreiben(th, name, inhalt):
 
 def zeile():
     from main_theme import gid
+    from wickel_kombi_2212 import ohne_wickel
     th = gid()
     s, _ = lesen(th, S_DATEI)
     n, _ = lesen(th, SNIP_DATEI)
@@ -113,7 +114,7 @@ def zeile():
         teile.append("Render-Zeile fehlt in cart-summary")
     if not n:
         teile.append("Snippet fehlt")
-    elif n != snippet():
+    elif ohne_wickel(SNIP_DATEI, n) != snippet():   # 22.12.: Wickel-Kombi-Stücke prüft wickel_kombi_wache.py
         teile.append("Snippet ≠ Repo-Quelle")
     d = _gql()('{collectionByHandle(handle:"warenkorb-ergaenzung"){productsCount{count} products(first:50){nodes{status totalInventory tracksInventory variants(first:1){nodes{availableForSale}}}}}}')
     c = d.get("data", d)["collectionByHandle"]

@@ -350,6 +350,9 @@ PRUEFUNGEN = [
     # Fehler) muss rot werden, die unveränderte Kopie an anderem Pfad grün (gemessen 21.12.: 2 min 13 s bei Last 12–16, 4 min 34 s bis 4 min 55 s bei Last 13–27 auf 4 Kernen).
     ("CJ-RESERVE-TEST", ["python3", "automation/cj_punkte_reserve.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-RESERVE-MUTATION", ["python3", "automation/cj_punkte_reserve.py", "--mutation"], "exit", "--mutation"),
+    # 22.12.2026 Wickel-Kombi (dropship/WICKEL-KOMBI-2212.md): Rabatte 2 Stück −10 % / ab 3 Stück −15 %, Anzeige im Theme, Tag und Ratgeber passen zusammen. Liest nur.
+    ("WICKEL-KOMBI-TEST", ["python3", "automation/wickel_kombi_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("WICKEL-KOMBI", ["python3", "automation/wickel_kombi_wache.py"], "wache", "wickel_kombi_wache.py"),
     # 21.12.2026 Verschluckte Tabellen/Absätze (dropship/TABELLEN-SICHTBAR-2112.md, Codex R510): das Live-Theme schneidet Detailblöcke zur Laufzeit aus der Beschreibung
     # (custom-liquid lux_beschreibung) und zeigt daraus nur <li>-Zeilen mit </strong> (lux_spezifikationen). Wache = Nachbau beider Blöcke über einen frischen Bulk-Export ALLER
     # aktiven Produkte (auch Neuimporte; Cache 20 h, ~3–5 min) + md5 der beiden Blöcke in den drei Produkt-Vorlagen; Kandidaten live bestätigt; schreibt nie (SCHARF fliegt hier

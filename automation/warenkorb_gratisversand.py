@@ -293,6 +293,7 @@ def chlager_pruefen(theme, snippet=None):
 
 
 def pruefen():
+    from wickel_kombi_2212 import ohne_wickel
     try:
         theme = live_theme()
     except RuntimeError as e:   # fail-closed: nichts geprüft, nichts geschrieben (Wortlaut löst im Aufseher KEINE Reparatur aus)
@@ -312,7 +313,7 @@ def pruefen():
         if n_div != 1:
             befunde.append(f"Hinweis {n_div}× im Live-Snippet (erwartet 1)")
         pos = block_finden(inhalt)
-        abw = "Block nicht abgrenzbar" if pos is None else erste_abweichung(kern(inhalt[pos[0]:pos[1]]), kern(BLOCK))
+        abw = "Block nicht abgrenzbar" if pos is None else erste_abweichung(kern(ohne_wickel(DATEI, inhalt[pos[0]:pos[1]])), kern(BLOCK))   # 22.12.: Wickel-Kombi-Stücke prüft wickel_kombi_wache.py
         if abw:   # nur melden: der Aufseher repariert allein «Hinweis fehlt»
             befunde.append(f"Hinweis-Text im Live-Snippet ≠ Soll ({abw})")
     if std != VERSAND:

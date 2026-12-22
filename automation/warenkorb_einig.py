@@ -379,6 +379,7 @@ def live_test():
 
 def pruefen():
     from warenkorb_gratisversand import erste_abweichung, tarif
+    from wickel_kombi_2212 import ohne_wickel
     befunde = []
     if not kanarien(still=True):
         befunde.append("Kanarien rot")
@@ -403,7 +404,7 @@ def pruefen():
         befunde.append(f"theme.liquid: «VERSAND={VERSAND},» vor dem Balken nicht gefunden (Versandpreis im Balken ≠ Kasse?)")
     if MARKE in t:   # Texte stimmen? Live-Balken ohne Kommentare = JS_NEU ohne Kommentare (nur melden)
         pos = balken_bereich(t)
-        abw = "Anker nicht eindeutig" if pos is None else erste_abweichung(kern_js(t[pos[0]:pos[1]]), kern_js(JS_NEU))
+        abw = "Anker nicht eindeutig" if pos is None else erste_abweichung(kern_js(ohne_wickel("layout/theme.liquid", t[pos[0]:pos[1]])), kern_js(JS_NEU))   # 22.12.: Wickel-Zeile prüft wickel_kombi_wache.py
         if abw:
             befunde.append(f"theme.liquid: Balken-Code ≠ Soll ({abw})")
     s = f.get("snippets/cart-summary.liquid", "")
