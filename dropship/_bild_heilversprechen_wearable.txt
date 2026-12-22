@@ -1129,3 +1129,4 @@ smartwatch-mit-herzfrequenzmessung-und-schritt-678656	sauber	2026-12-20T20:37Z
 hundegeschirr-mit-halterung-fur-tracker-634400	sauber	2026-12-21T19:10Z
 smartwatch-mit-musikfunktion-schlafanalyse-614272	sauber	2026-12-21T19:10Z
 smartwatch-f67s-mit-touchscreen-519232	sauber	2026-12-21T19:10Z
+tierortungshalsband-626400	sauber	2026-12-22T15:47Z
