@@ -2942,34 +2942,72 @@
   "reel_igfb-20261229T1115": {
    "basis_utc": "2026-12-29T11:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "perlenkette-mit-herz-und-kreuzanhanger-668500",
+   "handles": [
+    "perlenkette-mit-herz-und-kreuzanhanger",
+    "perlenkette-mit-herz-und-kreuzanhanger-668500",
+    "pid:16811537727879"
+   ],
+   "letzter_versuch": "2026-12-22T00:21:07Z",
+   "mc_ids": [
+    479571924,
+    479571929
+   ],
+   "reserviert_um": "2026-12-22T00:21:07Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261229T1715": {
    "basis_utc": "2026-12-29T17:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "kosmetikaufbewahrungsbox-desktop-staubdicht-569216",
+   "handles": [
+    "kosmetikaufbewahrungsbox-desktop-staubdicht",
+    "kosmetikaufbewahrungsbox-desktop-staubdicht-569216",
+    "pid:16814788968839"
+   ],
+   "letzter_versuch": "2026-12-22T00:21:26Z",
+   "mc_ids": [
+    479572258
+   ],
+   "reserviert_um": "2026-12-22T00:21:26Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261230T1115": {
    "basis_utc": "2026-12-30T11:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "holographische-planner-sticker-14-stuck-615600",
+   "handles": [
+    "holographische-planner-sticker-14-stuck",
+    "holographische-planner-sticker-14-stuck-615600",
+    "pid:16816225190279"
+   ],
+   "letzter_versuch": "2026-12-22T00:22:12Z",
+   "mc_ids": [
+    479573079,
+    479573085
+   ],
+   "reserviert_um": "2026-12-22T00:22:12Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T11:15:00Z",
-   "versuche": 0
+   "versuche": 3
   },
   "reel_igfb-20261230T1715": {
    "basis_utc": "2026-12-30T17:15:00Z",
    "format": "reel_igfb",
+   "grund": "rc=3: leiben ready für andere Netze\n\n⛔ Kein Post — Preis veraltet (Caption ab 30.90 ≠ live 32.90–34.90): bildreel-herren-fleecejacke-mit-reissverschlusstaschen-611300",
+   "letzter_versuch": "2026-12-22T00:23:11Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:23:11Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-30T17:15:00Z",
-   "versuche": 0
+   "versuche": 4
   },
   "reel_igfb-20261231T1115": {
    "basis_utc": "2026-12-31T11:15:00Z",
@@ -5555,49 +5593,105 @@
   "youtube-20270101T0905": {
    "basis_utc": "2027-01-01T09:05:00Z",
    "format": "youtube",
+   "grund": "",
+   "handle": "shapewear-kleid-jumpsuit-mit-brustpolster-029440",
+   "handles": [
+    "pid:15450853704065",
+    "shapewear-kleid-jumpsuit-mit-brustpolster",
+    "shapewear-kleid-jumpsuit-mit-brustpolster-029440"
+   ],
    "letzter_versuch": "2026-12-22T00:19:16Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479570178
+   ],
    "reserviert_um": "2026-12-22T00:19:16Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-01T09:05:00Z",
    "versuche": 1
   },
   "youtube-20270101T1505": {
    "basis_utc": "2027-01-01T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "faltbare-mini-bluetooth-tastatur-mit-stander-531968",
+   "handles": [
+    "faltbare-mini-bluetooth-tastatur-mit-stander",
+    "faltbare-mini-bluetooth-tastatur-mit-stander-531968",
+    "pid:15450848821633"
+   ],
+   "letzter_versuch": "2026-12-22T00:19:38Z",
+   "mc_ids": [
+    479570477
+   ],
+   "reserviert_um": "2026-12-22T00:19:38Z",
+   "status": "geplant",
    "termin_utc": "2027-01-01T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270102T0905": {
    "basis_utc": "2027-01-02T09:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "2-in-1-damenrasierer-fur-korper-bikinizone-623600",
+   "handles": [
+    "2-in-1-damenrasierer-fur-korper-bikinizone",
+    "2-in-1-damenrasierer-fur-korper-bikinizone-623600",
+    "pid:15450848657793"
+   ],
+   "letzter_versuch": "2026-12-22T00:19:56Z",
+   "mc_ids": [
+    479570751
+   ],
+   "reserviert_um": "2026-12-22T00:19:56Z",
+   "status": "geplant",
    "termin_utc": "2027-01-02T09:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270102T1505": {
    "basis_utc": "2027-01-02T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "boho-halter-minikleid-mit-ruschen-und-a-linie-608512",
+   "handles": [
+    "boho-halter-minikleid-mit-ruschen-und-a-linie",
+    "boho-halter-minikleid-mit-ruschen-und-a-linie-608512",
+    "pid:15450851377537"
+   ],
+   "letzter_versuch": "2026-12-22T00:20:14Z",
+   "mc_ids": [
+    479571123
+   ],
+   "reserviert_um": "2026-12-22T00:20:14Z",
+   "status": "geplant",
    "termin_utc": "2027-01-02T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270103T0905": {
    "basis_utc": "2027-01-03T09:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "schleier-aus-perlmutt-beige-668864",
+   "handles": [
+    "pid:16814745059719",
+    "schleier-aus-perlmutt-beige",
+    "schleier-aus-perlmutt-beige-668864"
+   ],
+   "letzter_versuch": "2026-12-22T00:20:36Z",
+   "mc_ids": [
+    479571453
+   ],
+   "reserviert_um": "2026-12-22T00:20:36Z",
+   "status": "geplant",
    "termin_utc": "2027-01-03T09:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270103T1505": {
    "basis_utc": "2027-01-03T15:05:00Z",
    "format": "youtube",
+   "grund": "Vorrat leer (00:21 UTC)",
+   "letzter_versuch": "2026-12-22T00:20:58Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-22T00:20:58Z",
    "status": "offen",
    "termin_utc": "2027-01-03T15:05:00Z",
    "versuche": 0
@@ -5619,6 +5713,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:19:16Z",
+ "stand": "2026-12-22T00:23:11Z",
  "version": 1
 }

@@ -46,7 +46,7 @@ Zurückgelesen: Kampagne und Gruppe über den zweiten Konnektor (`TikTok_for_Bus
 | Anzeige B | 1885233008324721 | Katzenstreumatte, ab CHF 14.90 |
 | Anzeige C | 1885233157947394 | Katzen- und Hundebürste, ab CHF 15.90 |
 
-- **Warum Katzen:** Die grösste Bestellung seit Mitte September (#1034, CHF 158.44) und #1056 (CHF 79.80) waren Katzenbedarf. Eine klare Zielgruppe statt «alle».
+- **Warum Katzen:** Die grösste Bestellung seit Mitte September (#1034, CHF 158.44) und #1056 (CHF 79.80) enthielten vor allem Katzenbedarf (#1034 dazu zwei Hundepullover). Eine klare Zielgruppe statt «alle».
 - **Budget:** CHF 19 lehnt TikTok ab («Your budget must be ₣20.00 or more»). CHF 20 ist das Minimum. Das Guthaben begrenzt die Ausgabe auf CHF 19.53, solange niemand nachlädt.
 - **Geprüft je Produkt:** aktiv, im Google-Kanal, kein CH-Lager, keine Sperrklasse, Preis im Video = Preis im Shop, Seite DE und FR erreichbar.
 - **Zielseite:** direkt das gezeigte Produkt, mit `utm_source=tiktok&utm_medium=paid&utm_campaign=test-2612` und `utm_content` je Anzeige.
@@ -57,10 +57,11 @@ Schwächen, die bleiben:
 - TikTok hat «Musik auffrischen» von selbst eingeschaltet und lässt es per Schnittstelle nicht abschalten («Automate Creative cannot be customized»). TikTok darf damit die Musik tauschen. Abschalten ginge nur im Werbeanzeigenmanager.
 - In den Videos B und C steht «Link in Bio», obwohl die Anzeige einen eigenen Knopf hat. Bei A ist das Bild klein.
 - Alle drei Texte sind zweisprachig, die Videos nur deutsch.
+- In allen drei Videos steht «Gratis Versand ab CHF 50» ohne «nach Rabatt». Alle drei Produkte liegen darunter, dazu kommen also CHF 4.90 Versand.
 
 ## 4. Rechnung
-- TikTok bisher: 0 Warenkörbe aus 392 Sitzungen. Damit liegt die Quote mit 95 % Sicherheit unter 0,8 %.
-- Mit CHF 19.53 und angenommenen CHF 0.10–0.50 je Klick gibt es rund 40–195 Klicks. Bei höchstens 0,8 % sind das 0–1,5 Warenkörbe und praktisch kein Kauf. Ein besseres Ziel und die richtige Zielseite können die Quote heben; wie stark, ist nicht gemessen.
+- TikTok bisher: 0 Warenkörbe aus 315 Klicks. Damit liegt die Quote je Klick mit 95 % Sicherheit unter rund 1 %. (Die 392 Shopify-Sitzungen taugen dafür nicht: 301 davon gelten als «bot».)
+- Mit CHF 19.53 und angenommenen CHF 0.10–0.50 je Klick gibt es rund 40–195 Klicks. Bei höchstens 1 % sind das 0–2 Warenkörbe und praktisch kein Kauf. Ein besseres Ziel und die richtige Zielseite können die Quote heben; wie stark, ist nicht gemessen.
 - Ein Verkauf bringt CHF 7–20 Marge. Der Test deckt sich nur, wenn aus CHF 19.53 mindestens ein Verkauf von A oder zwei bis drei von B/C kommen.
 - CHF 20 an einem Tag liegen über dem Deckel von CHF 10/Tag. Darum nur mit ausdrücklichem «ja».
 
