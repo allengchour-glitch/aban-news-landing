@@ -132,8 +132,6 @@ fetch('/data/shop-products.json'); rechnerKauf(kasten, kurzname, liste); a.href 
 
     def test_paketanfrage_im_shop(self):
         root = Path(__file__).resolve().parents[2]
-        if not (root / 'js').is_dir():
-            self.skipTest('Der Teilcheckout des Entwicklerbüros enthält keine Shopkonfiguration.')
         projekt = next(p for p in verbund.katalog() if p['id'] == 'sichtbarkeit')
         self.assertTrue(verbund.einstieg(root, projekt))
         for datei in ('shop-products.json', 'shop-products-en.json'):
