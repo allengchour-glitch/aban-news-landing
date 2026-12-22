@@ -11,7 +11,7 @@
  *  die Branchen-Starter-Kits in js/shop-config.js / data/shop-products.json.)
  */
 window.ABAN_CHECKOUT = {
-  PAKET_BUY_URL:     "",   // KI-Sichtbarkeit Komplett-Paket (29 €, einmalig)
+  PAKET_BUY_URL:     "",   // Reserviert. Das Komplett-Paket bleibt bis zur eigenen Datei- und Monitorfreigabe eine Anfrage.
   DATENSATZ_ABO_URL: "",   // KI-Tools-Datensatz Abo (9 €/Monat)
   MONITOR_ABO_URL:   "https://buy.stripe.com/7sY3cx0PQ3IUdUP0wd5wI07",   // KI-Sichtbarkeits-Monitor (9 €/Monat, Subscription)
   VORLAGEN_BUY_URL:  "",   // Klartext-Vorlagen-Set (19 €)

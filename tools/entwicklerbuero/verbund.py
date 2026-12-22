@@ -226,16 +226,24 @@ def einstieg(root, p):
         return (s.hat('a', id='proBuyMonthly2') and s.hat('a', id='proBuyYearly')
                 and s.hat('script', src='/js/pay-config.js') and s.hat('script', src='/js/ki-studio.js')
                 and studio_links(root))
-    if ident in ('monitor', 'audit', 'sichtbarkeit', 'notfall'):
-        key = {'monitor':'MONITOR_ABO_URL', 'audit':'AUDIT_BUY_URL', 'sichtbarkeit':'PAKET_BUY_URL', 'notfall':'NOTFALL_BUY_URL'}[ident]
+    if ident == 'sichtbarkeit':
+        # Das Paket braucht Dateien und einen befristeten Monitorzugang.
+        # Ein einzelner Link darf die Anfrage nicht in einen Kauf umwandeln.
+        return (eintrag(root, 'checkout-config.js', 'PAKET_BUY_URL') == ''
+                and not s.hat('script', src='/js/checkout-config.js')
+                and 'PAKET_BUY_URL' not in s.code
+                and s.hat('textarea', id='pakettext', readonly='')
+                and unquote(s.ziel('buybtn')).startswith(
+                    'mailto:hallo@abannews.com?subject=KI-Sichtbarkeit Komplett-Paket&body='))
+    if ident in ('monitor', 'audit', 'notfall'):
+        key = {'monitor':'MONITOR_ABO_URL', 'audit':'AUDIT_BUY_URL', 'notfall':'NOTFALL_BUY_URL'}[ident]
         if not s.hat('script', src='/js/checkout-config.js') or 'ABAN_CHECKOUT.' + key not in s.code:
             return False
         wert = eintrag(root, 'checkout-config.js', key)
         if ident == 'monitor':
             return (s.ziel('buybtn') == '#' and 'b.href=MONITOR_ABO_URL' in s.code and stripe(wert)
                     and all(k['buy'] != wert for k in produkte(root)))
-        betreff = {'notfall':'Der Notfall-Ordner', 'audit':'KI-Sichtbarkeits-Audit',
-                   'sichtbarkeit':'KI-Sichtbarkeit Komplett-Paket'}[ident]
+        betreff = {'notfall':'Der Notfall-Ordner', 'audit':'KI-Sichtbarkeits-Audit'}[ident]
         if wert or not unquote(s.ziel('buybtn')).startswith('mailto:hallo@abannews.com?subject=' + betreff + '&body='):
             return False
         return ident != 'audit' or workbook_einstieg(root, s, html)
