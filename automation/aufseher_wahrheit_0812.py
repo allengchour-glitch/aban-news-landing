@@ -76,7 +76,7 @@ MUTANTEN = [
     ("V3 Marker «unter 60 %» fehlt", "vorrat", 'if zu_wenig else ""', 'if False else ""'),
     ("V4 Verbrauchs-Alarm ausgebaut", "vorrat", "warn = fehl > 0 or zu_wenig", "warn = fehl > 0"),
     ("V5 Vorrats-Alarm ausgebaut", "vorrat", "warn = fehl > 0 or zu_wenig", "warn = zu_wenig"),
-    ("V6 alter Haken hinter «Bedarf»", "vorrat", '(f" → Lücke {fehl}" if fehl else " gedeckt")', '(f" → Lücke {fehl}" if fehl else " ✓")'),
+    ("V6 alter Haken hinter «Bedarf»", "vorrat", 'else " gedeckt" + (" (Planer)" if planer else "")', 'else " ✓" + (" (Planer)" if planer else "")'),
     ("V7 60-%-Schwelle auf 0 (nie warnen)", "vorrat", "MIN_ANTEIL = 0.6", "MIN_ANTEIL = 0.0"),
     # --- ASSISTENT: Doppelangabe der Druck-Lieferzeit ---
     ("L1 Richtlinien-Wendung zurück auf die Einzelangabe", "assistent", '("SHIPPING_POLICY", "7–14 oder 10–20 Werktage", "7–14 oder 10–20 Werktage"),',

@@ -6,7 +6,7 @@
  * 03.12. gebaut, 04.12. 14:06 Z als YouTube-Short gepostet. Jetzt schliesst der Pin-Poster jede Ware aus, die in automation/reels_seed.csv mit Status
  * ready/pending/posting…/posted… steht; ist die Queue nicht lesbar, wird nicht gepinnt (Exit 1).
  *
- * Der Poster läuft hier ECHT (Kindprozess) in einem Wegwerf-Ordner (Attrappen-Repo: Kopien von Poster, post_guard, lib/publish_at, lib/queue_csv + eine
+ * Der Poster läuft hier ECHT (Kindprozess) in einem Wegwerf-Ordner (Attrappen-Repo: Kopien von Poster, post_guard, ganzer lib/ + data/saison_fenster.json + eine
  * Attrappen-Queue), Shopify wird per lib/fake_fetch_preload.mjs gefälscht (kein echtes Netz, env nur mit PATH), NUR_LISTE=50 → nur die Kandidatenliste,
  * nichts wird geplant. Die echten Ledger und Queues werden nie berührt. Dazu das Messgerät automation/pin_doppel_zaehlen.mjs (Eichprobe: Köder + echter Fall).
  *
@@ -118,8 +118,15 @@ function laufeRoh(poster, { csvText, nodes = knoten(), env = {}, ohnePatch = fal
       quelle = quelle.replace(`'${TOKEN_PFAD}'`, () => `'${path.join(d, 'metricool.env.nicht-vorhanden')}'`);
     }
     fs.writeFileSync(path.join(d, 'automation', 'metricool_pinterest_pin.mjs'), quelle);
-    fs.copyFileSync(path.join(HIER, 'post_guard.mjs'), path.join(d, 'automation', 'post_guard.mjs'));
-    for (const f of ['publish_at.mjs', 'queue_csv.mjs', 'kanal_sperren.mjs', 'pin_preis.mjs']) fs.copyFileSync(path.join(HIER, 'lib', f), path.join(d, 'automation', 'lib', f));
+    // Auch die Poster-Sperre in die Kopie biegen: der Volllauf nahm sonst das ECHTE /tmp/ig_post.lock — er blockierte damit kurz die laufenden Poster und fiel selbst durch, wenn einer die Sperre hielt.
+    const wache = fs.readFileSync(path.join(HIER, 'post_guard.mjs'), 'utf8');
+    if (wache.split("'/tmp/ig_post.lock'").length !== 2) throw new Error('KAPUTT: «/tmp/ig_post.lock» steht nicht genau 1× in post_guard.mjs');
+    fs.writeFileSync(path.join(d, 'automation', 'post_guard.mjs'), wache.replace("'/tmp/ig_post.lock'", () => `'${path.join(d, 'ig_post.lock')}'`));
+    // Die ganze lib/ (Module + Regel-JSON) und die Saison-Daten: eine feste Dateiliste veraltete bei jedem neuen Import des Posters (saison_sperre/sommerware, 16./18.12.) und
+    // liess jeden Lauf mit ERR_MODULE_NOT_FOUND scheitern.
+    for (const e of fs.readdirSync(path.join(HIER, 'lib'), { withFileTypes: true })) if (e.isFile() && /\.(mjs|json)$/.test(e.name)) fs.copyFileSync(path.join(HIER, 'lib', e.name), path.join(d, 'automation', 'lib', e.name));
+    fs.mkdirSync(path.join(d, 'automation', 'data'), { recursive: true });
+    fs.copyFileSync(path.join(HIER, 'data', 'saison_fenster.json'), path.join(d, 'automation', 'data', 'saison_fenster.json'));
     if (csvText !== null) fs.writeFileSync(path.join(d, 'automation', 'reels_seed.csv'), csvText);
     for (const [rel, inhalt] of Object.entries(dateien)) { fs.mkdirSync(path.dirname(path.join(d, rel)), { recursive: true }); fs.writeFileSync(path.join(d, rel), inhalt); }
     const koeder = {};

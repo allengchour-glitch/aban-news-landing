@@ -5480,44 +5480,87 @@
   "youtube-20261230T0905": {
    "basis_utc": "2026-12-30T09:05:00Z",
    "format": "youtube",
+   "grund": "",
+   "handle": "mini-mop-mit-selbstreinigung-burste-795136",
+   "handles": [
+    "mini-mop-mit-selbstreinigung-burste",
+    "mini-mop-mit-selbstreinigung-burste-795136",
+    "pid:15450853769601"
+   ],
    "letzter_versuch": "2026-12-22T00:17:45Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479568612
+   ],
    "reserviert_um": "2026-12-22T00:17:45Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-30T09:05:00Z",
    "versuche": 1
   },
   "youtube-20261230T1505": {
    "basis_utc": "2026-12-30T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "3d-eye-beauty-instrument-9a4df7",
+   "handles": [
+    "3d-eye-beauty-instrument-9a4df7",
+    "pid:15450853966209"
+   ],
+   "letzter_versuch": "2026-12-22T00:18:09Z",
+   "mc_ids": [
+    479568974
+   ],
+   "reserviert_um": "2026-12-22T00:18:09Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261231T0905": {
    "basis_utc": "2026-12-31T09:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "susse-katzen-slipper-fur-damen-und-herren-715712",
+   "handles": [
+    "pid:15450853441921",
+    "susse-katzen-slipper-fur-damen-und-herren",
+    "susse-katzen-slipper-fur-damen-und-herren-715712"
+   ],
+   "letzter_versuch": "2026-12-22T00:18:28Z",
+   "mc_ids": [
+    479569371
+   ],
+   "reserviert_um": "2026-12-22T00:18:28Z",
+   "status": "geplant",
    "termin_utc": "2026-12-31T09:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261231T1505": {
    "basis_utc": "2026-12-31T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "herren-langarmshirt-im-retro-look-003648",
+   "handles": [
+    "herren-langarmshirt-im-retro-look",
+    "herren-langarmshirt-im-retro-look-003648",
+    "pid:15450853638529"
+   ],
+   "letzter_versuch": "2026-12-22T00:18:52Z",
+   "mc_ids": [
+    479569845
+   ],
+   "reserviert_um": "2026-12-22T00:18:52Z",
+   "status": "geplant",
    "termin_utc": "2026-12-31T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270101T0905": {
    "basis_utc": "2027-01-01T09:05:00Z",
    "format": "youtube",
+   "letzter_versuch": "2026-12-22T00:19:16Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:19:16Z",
+   "status": "reserviert",
    "termin_utc": "2027-01-01T09:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270101T1505": {
    "basis_utc": "2027-01-01T15:05:00Z",
@@ -5576,6 +5619,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:17:45Z",
+ "stand": "2026-12-22T00:19:16Z",
  "version": 1
 }
