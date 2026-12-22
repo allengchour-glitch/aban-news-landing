@@ -50,7 +50,7 @@ window.FragDaniel=(()=>{
     Am:'Zeigefinger auf die H-Saite im ersten Bund, Mittel- und Ringfinger auf D und G im zweiten. Starte auf der A-Saite.',
     D:'Zeigefinger auf G und Mittelfinger aufs hohe e, beide im zweiten Bund. Der Ringfinger kommt auf H im dritten. Spiele ab der D-Saite.',
     C:'Zeigefinger auf H im ersten Bund, Mittelfinger auf D im zweiten und Ringfinger auf A im dritten. Spiele ab der A-Saite.',
-    G:'Mittelfinger auf die tiefe E-Saite im dritten Bund, Zeigefinger auf A im zweiten, Ringfinger aufs hohe e im dritten. Spiele alle sechs.',
+    G:'Mittelfinger auf die tiefe E-Saite im dritten Bund, Zeigefinger auf A im zweiten, kleiner Finger aufs hohe e im dritten. Spiele alle sechs.',
     E:'Greife E-Moll und setze den Zeigefinger auf die G-Saite im ersten Bund. Lass alle sechs Saiten klingen.',
     A:'Zeige-, Mittel- und Ringfinger teilen sich den zweiten Bund auf D, G und H. Spiele ab der A-Saite und prüfe das hohe e einzeln.'
   };
@@ -108,7 +108,10 @@ window.FragDaniel=(()=>{
       const paar=von&&nach?von+' → '+nach:'';
       const kniff=von&&nach&&[von,nach].sort().join()==='Am,Em'?'Verschiebe Mittel- und Ringfinger als Paar um eine Saite. Der Zeigefinger kommt bei Am dazu.':
         von&&nach&&[von,nach].sort().join()==='Am,C'?'Lass Zeige- und Mittelfinger liegen. Nur der Ringfinger wandert.':'Forme den Zielgriff knapp über den Saiten. Halte die Finger dicht am Griffbrett.';
-      return tipp('wechsel',(paar?paar+'. ':'')+kniff+' Spiele auf eins, löse auf drei, lande auf der nächsten eins.',[griffe[nach]?'griff':trainer,spiel],['Es schnarrt','Immer noch'],nach||ziel);
+      const ziele=griffe[von]&&griffe[nach]?von+'-'+nach:null;
+      const r=tipp('wechsel',(paar?paar+'. ':'')+kniff+' Spiele auf eins, löse auf drei, lande auf der nächsten eins.',[griffe[nach]?'griff':trainer,spiel],['Es schnarrt','Immer noch'],nach||ziel);
+      if(ziele)r.wechsel=ziele;
+      return r;
     }
     if(/saitenwechsel|zwei fingern|wechselschlag/.test(q))
       return tipp('saite','Spiele zweimal H, zweimal hohes e. Wechsle dabei Zeige- und Mittelfinger ab. Beginne die nächste Runde mit dem anderen Finger. Bleibt der erste Ton auf e gleich laut?',[spiel,'tune']);
@@ -267,7 +270,7 @@ window.FragDaniel=(()=>{
     teach:'Vorführung',stueckOeffnen:'Stücke öffnen',tabBtn:'Griffe & Tabs',notes:'Noten lesen'
   };
   function ausfuehren(k){
-    const ziel=zuletzt?.griff;
+    const ziel=zuletzt?.griff,wechsel=zuletzt?.wechsel;
     if(k.startsWith('ton')){
       stumm();
       const symbol=k.slice(3);
@@ -276,7 +279,7 @@ window.FragDaniel=(()=>{
     }
     const los=()=>{
       window.Studio?.stop();
-      if(k==='griff'){window.GriffTrainer.anzeigen(ziel);return}
+      if(k==='griff'){window.GriffTrainer.anzeigen(ziel,wechsel);return}
       if(k.startsWith('lupe')){
         document.querySelector('[data-mode="demo"]').click();
         document.querySelector('#score [data-note="'+k.slice(4)+'"]')?.click();
@@ -329,7 +332,7 @@ window.FragDaniel=(()=>{
       for(const k of new Set(zuletzt.aktionen)){
         if($(k)?.disabled||k==='griff'&&!window.GriffTrainer||k==='echo'&&document.querySelector('[data-mode="echo"]')?.hidden)continue;
         if(k.startsWith('lupe')&&($('magnify')?.disabled||!info.pattern?.includes(k.slice(4))))continue;
-        const label=k==='griff'?(griffe[zuletzt.griff]?zuletzt.griff+' üben':'Akkordtrainer'):
+        const label=k==='griff'&&zuletzt.wechsel?zuletzt.wechsel.replace('-',' → ')+' üben':k==='griff'?(griffe[zuletzt.griff]?zuletzt.griff+' üben':'Akkordtrainer'):
           k.startsWith('lupe')?'Zeitlupe':k.startsWith('ton')?zeichen[k.slice(3)]+' hören':knoepfe[k];
         knopf(label,()=>ausfuehren(k),'fdAktion');
       }

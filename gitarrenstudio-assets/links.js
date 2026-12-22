@@ -13,6 +13,37 @@ data.poses.M=[
   -10, 46, 9, -22,
   -0.52, -0.045
 ];
+// Die Winkel jeder Kuppe sind auf Saitenlage, Drahtstärke und den
+// Abstand zum Bundstäbchen abgestimmt. E und A bleiben Em und Am.
+// G-Dur 320003 mit dem kleinen Finger auf der hohen e-Saite.
+data.poses.G=[
+  8.64246070,31.38132580,-24.57805747,-67.99633031,
+  9.00718394,29.69110057,-24.51757042,-68.06361512,
+  -9.2,69,-17,-74,
+  -22.10000417,66.74031907,-16.98962283,-59.17065983,
+  -2.02323884,-.28999538
+];
+// C-Dur x32010 übernimmt Zeige- und Mittelfinger von Am. Der Ringfinger
+// greift die A-Saite, der kleine Finger folgt ihm ohne Saitenkontakt.
+data.poses.C=[
+  ...data.poses.A.slice(0,8),
+  8.87050935,36.99360013,-17.76127262,-57.77260143,
+  4,...data.poses.A.slice(13)
+];
+// E-Dur 022100 ergänzt bei Em den Zeigefinger auf der G-Saite.
+data.poses.EDur=[
+  4.18009686,44.59768698,-45.11875414,-87.95378792,
+  ...data.poses.E.slice(4)
+];
+// A-Dur x02220. Zeige-, Mittel- und Ringfinger stehen leicht versetzt
+// im selben Bund, damit sich die Knöchel beim Aufsetzen nicht kreuzen.
+data.poses.ADur=[
+  9.04400403,37.77089034,-33.22757081,-77.94863044,
+  -2.31704247,46.14128646,-48.85280074,-96.77287498,
+  -19.35866212,54.87158276,-35.65140208,-96.83931344,
+  -7,61,6,-51,
+  -.67977003,-.21627700
+];
 // Freie Finger locker einrollen. Beim Wechsel von H nach C oder
 // E nach F bewegt sich nur der Zeigefinger.
 for(const key of ['h0','h1','h3','p0','p1']){
@@ -187,10 +218,15 @@ function pose(from,to,phase,abstand=0,locker=0){
     // Alle Bahnen hängen direkt von der Audiouhr ab, auch in Zeitlupe.
     const nachlauf=tap?0:solo?.009:.014;
     const w=[0,1,2].map(k=>rad*angle(k+1,gleiten((t-beginn+(1-k)*nachlauf)/dauer)));
+    // Gemeinsame Grifffinger bleiben beim Wechsel auf der Saite.
+    // Das betrifft Am ↔ C und Em ↔ E-Dur, auch in der Zeitlupe.
+    const bleibt=a[16]===b[16]&&a[17]===b[17]&&auflage.get(a)[digit]<1.2&&
+      a[offset]===b[offset]&&a[offset+1]===b[offset+1]&&
+      a[offset+2]===b[offset+2]&&a[offset+3]===b[offset+3];
     if(digit===1&&from==='R'&&to==='R'){
       const hub=.38*smooth(abstand)*rad;
       w[0]+=12*hub;w[1]+=5.5*hub;w[2]+=4.5*hub;
-    }else if(!tap&&t>0&&t<1){
+    }else if(!bleibt&&!tap&&t>0&&t<1){
       const vorher=auflage.get(a)[digit],nachher=auflage.get(b)[digit];
       // Erst den Druck lösen, dann die Lage wechseln und senkrecht
       // aufsetzen. Beim Solo reichen gut zwei Millimeter Saitenabstand.
