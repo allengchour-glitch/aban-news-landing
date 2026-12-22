@@ -189,7 +189,11 @@ window.DanielCoach=(()=>{
     panel.scrollTop=0;
     const knoepfe=$('dcAuswahl');knoepfe.replaceChildren();
     const song=stueck();
-    const r=song?[song.pause?'Weiter':song.spielt?'Pause':'Stück lernen','Noch mal','Langsamer','Welche Saite?','Was kommt danach?','Ganzes Stück','Zurück zum Kurs']:
+    const r=auf('stuecke')&&!$('musikraum').hidden&&!$('mrSpiel')?.hidden?
+      ['Original','Gitarrenvorschlag','Halbes Tempo','Griffbrett','Du dran','Zurück zum Kurs']:
+      auf('stuecke')&&!$('musikraum').hidden&&$('slTitel')?.classList.contains('vbVideo')?
+      ['Ausschnitt wiederholen','Vorspielen','Welche Saite?','Griff üben','Zurück zum Kurs']:
+      song?[song.pause?'Weiter':song.spielt?'Pause':'Stück lernen','Noch mal','Langsamer','Welche Saite?','Was kommt danach?','Ganzes Stück','Zurück zum Kurs']:
       auf('griffStudio')?['Vorspielen','Ich-Sicht','Zupfhand','Langsamer','Zurück zum Kurs']:
       ['Übe mit mir','Lerne mit mir Feuerfalter','Zeig mir die Stücke','Drumming','Am zu C','Nächste Übung'];
     for(const s of r){
@@ -290,11 +294,17 @@ window.DanielCoach=(()=>{
       if(spricht&&!song?.lernen)ruhe();
     }
     const vorher=ziel;
-    ziel=griff?'griff':song?'lied-'+song.id:wahl?'wahl':dialog?dialog.id:kurs.kurs+kurs.nr;
+    const raum=wahl&&!$('musikraum').hidden;
+    const video=raum&&$('slTitel')?.classList.contains('vbVideo');
+    const datei=raum&&!$('mrSpiel')?.hidden;
+    ziel=griff?'griff':video?'vergleich':datei?'datei':raum?'eigen':song?'lied-'+song.id:wahl?'wahl':dialog?dialog.id:kurs.kurs+kurs.nr;
     if(ziel!==vorher){
       if(!spricht){
         const text=griff?'Tippe einen Finger an, um die Saite zu hören.':
           song?song.titel+' · Ich zeige dir die Stellen nacheinander.':
+          video?'Vergleiche den Klang mit meinem Griffvorschlag.':
+          datei?'Hör das Original langsam. Vergleiche danach meinen Vorschlag.':
+          raum?'Wähle eine Aufnahme oder einen Songlink.':
           wahl?'Welches Stück möchtest du lernen?':
           dialog?'Wie kann ich dir helfen?':
           vorher?kurs.titel+' · '+kurs.bpm+' BPM':'Ich zeige dir die Übung oder ein ganzes Stück.';
@@ -339,6 +349,7 @@ window.DanielCoach=(()=>{
   for(const id of ['stuecke','griffStudio','pop','library','downloads','lernprofil']){
     beobachten.observe($(id),{attributes:true,attributeFilter:['open']});
   }
+  beobachten.observe($('musikraum'),{subtree:true,attributes:true,attributeFilter:['hidden']});
   beobachten.observe($('photo'),{attributes:true,attributeFilter:['class']});
   beobachten.observe(document.body,{attributes:true,attributeFilter:['data-lehrer']});
   for(const id of ['title','stueckKopf','stueckStatus','gSpielen','pausePart','drTurn']){

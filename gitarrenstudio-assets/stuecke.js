@@ -1036,6 +1036,9 @@ window.Stuecke = (() => {
       merken(); stopp(); ausblenden(); freigeben(); stueck = null;
       const url = new URL(location.href);
       if (url.searchParams.has('stueck')) {
+        if(url.searchParams.get('stueck')==='eigen'){
+          url.searchParams.delete('vergleich');url.searchParams.delete('video');
+        }
         url.searchParams.delete('stueck'); url.searchParams.delete('takt'); url.searchParams.delete('kamera');
         history.replaceState(history.state,'',url);
       }

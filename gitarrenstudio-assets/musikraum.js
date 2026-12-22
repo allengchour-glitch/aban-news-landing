@@ -1,4 +1,4 @@
-/* Eigene Musik. Die Originaldatei läuft im Audioplayer mit Tonhöhenerhalt.
+/* Eigene Musik. Bild und Ton laufen im selben Player mit Tonhöhenerhalt.
    Für die Spielhilfe wird nur der gewählte Abschnitt lokal ausgewertet. */
 window.Musikraum = (() => {
   'use strict';
@@ -11,11 +11,11 @@ window.Musikraum = (() => {
   const modi = ['griff','melodie','bass'];
   const akkorde = () => [...Akkord.namen,...Akkord.namen.map(n=>n+'m')];
   const html = `
-    <input id="mrDatei" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm,audio/*" hidden>
+    <input id="mrDatei" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm,.mp4,.mov,audio/*,video/webm,video/mp4,video/quicktime" hidden>
     <div id="mrStart">
       <div id="mrLink"></div>
-      <button type="button" id="mrWaehlen">${icon('note')}<span>Musik vom Gerät wählen<small>MP3, WAV, M4A und weitere Audioformate</small></span>${icon('next')}</button>
-      <p>Bis 80 MB und 10 Minuten. Deine Aufnahme bleibt auf diesem Gerät. Für Melodie-Tabs eignet sich eine einzelne Stimme oder Gitarre.</p>
+      <button type="button" id="mrWaehlen">${icon('note')}<span>Musik oder Video wählen<small>MP3, WAV, M4A oder ein Clip mit Ton als MP4, MOV oder WebM</small></span>${icon('next')}</button>
+      <p>Bis 80 MB und 10 Minuten. Deine Aufnahme bleibt auf diesem Gerät. Bei Videos kannst du die Hand in Zeitlupe beobachten. Die Spielvorschläge kommen aus der Tonspur.</p>
       <button type="button" id="mrDemo">${icon('play')}Mit einem Gitarrenbeispiel testen</button>
     </div>
     <p id="mrLaden" role="status" hidden></p>
@@ -42,6 +42,9 @@ window.Musikraum = (() => {
         <button type="button" data-mr="melodie">Melodie</button>
         <button type="button" data-mr="bass">Bass</button>
       </div>
+      <button type="button" id="mrVorbild" hidden>
+        <span id="mrClipAktion">${icon('play')}<span>Original</span></span>
+      </button>
       <div id="mrPult">
         <div class="mrZeile"><strong id="mrTitel"></strong><span id="mrStand"></span></div>
         <div class="mrZeile" id="mrSicht" role="group" aria-label="Ansicht">
@@ -86,6 +89,8 @@ window.Musikraum = (() => {
   let link, box, file, buffer, player, analyse, eins=0, a=0, bpm=80, rate=1, takte=2, modus='griff', loop=true;
   let akkordDaten=[], noten=[], karten=[], korrektur={}, aktuell=-1, marke=0;
   let quelle=0, lauf=0, animation=0, art='', pos=0, warten, offen=false, demo=false;
+  let clipPause=null;
+  const mitBild = () => player?.videoWidth > 0;
   const dauer = () => buffer.duration;
   const takt = () => 240/bpm;
   const ende = () => Math.min(dauer(),a+takte*takt());
@@ -265,6 +270,8 @@ window.Musikraum = (() => {
     if(aktuell>=0)tabs.children[aktuell]?.removeAttribute('aria-current');
     aktuell=i;
     const k=karten[i], el=tabs.children[i];
+    // Zum Gitarrenbeispiel und beim Nachspielen das Standbild des Tons zeigen.
+    if(k && mitBild() && (art==='Gitarre'||art==='Echo')) player.currentTime=k.time;
     text('Anweisung',hilfe(k));
     if(ansicht==='hals')hals(k);
     text('Titel',k?(k.titel==='?'?'Unklar':k.titel)+'  ·  '+(modus==='melodie'?'Ton ':'Takt ')+(i+1)+' / '+karten.length:'Keine sicheren Töne');
@@ -277,6 +284,7 @@ window.Musikraum = (() => {
   }
   function spielzeit(t) {
     pos=t;
+    if(!art && mitBild()) player.currentTime=t;
     $('Pos').style.left=100*t/dauer()+'%';
     const sek=Math.floor(t*10);
     if(sek!==marke){text('Stand',uhr(t));marke=sek;}
@@ -330,18 +338,31 @@ window.Musikraum = (() => {
       b.querySelector('use').setAttribute('href',an?'#stop':'#play');
     }
     $('Eins').disabled=art!=='Original';
+    if(mitBild()){
+      const an=art==='Original';
+      const titel=an?'Pause':clipPause!=null?'Weiter':art?'Standbild · Original starten':'Original';
+      $('Vorbild').setAttribute('aria-label',an?'Video pausieren':clipPause!=null?'Video fortsetzen':'Video mit Originalton abspielen');
+      $('ClipAktion').querySelector('use').setAttribute('href',an?'#stop':'#play');
+      $('ClipAktion').querySelector('span').textContent=titel;
+    }
   }
   function stopp(){
     lauf++; cancelAnimationFrame(animation);clearTimeout(warten);
     if(player)player.pause();
     if(art)Sound.stop();
     if(hand)Handbild.stop(true);
-    beginn=null;
+    beginn=clipPause=null;
     art='';
     if(box){knoepfe();status('');}
   }
   function unterbrechen(){
     if(!file)return;
+    if(mitBild() && art==='Original' && player.currentTime>=a && player.currentTime<ende()){
+      const t=player.currentTime;
+      stopp();spielzeit(t);clipPause=t;knoepfe();
+      status('Video pausiert · Tippe ins Bild zum Weiterspielen.');
+      return;
+    }
     stopp();status('Gestoppt · Starte den Abschnitt erneut.');
   }
   async function solo(i) {
@@ -350,6 +371,7 @@ window.Musikraum = (() => {
     spielzeit(k.time);
     if(!k.griff.length){status('Kein sicherer Ton an dieser Stelle.');return;}
     art='Ton';
+    knoepfe();
     const nummer=lauf;
     try{
       await Sound.vorspiel([{griff:k.griff,zeit:0,bis:1.15}]);
@@ -359,18 +381,20 @@ window.Musikraum = (() => {
   async function starten(id) {
     if(!file)return;
     if(art===id)return unterbrechen();
+    const von=id==='Original' && clipPause!=null ? clipPause : a;
     stopp(); art=id;knoepfe();
     const nummer=lauf;
     const b=ende(), laenge=(b-a)/rate;
     let start;
-    spielzeit(a);
+    spielzeit(von);
     try {
       if(id==='Original'){
-        player.currentTime=a;
+        player.currentTime=von;
         player.preservesPitch=true;
         player.playbackRate=rate;
         await player.play();
       }else{
+        if(mitBild() && karten.length)player.currentTime=karten[0].time;
         const folge=karten.filter(k=>k.griff.length).map(k=>({
           zeit:(k.time-a)/rate, bis:(Math.min(b,k.end)-a)/rate, griff:k.griff
         }));
@@ -402,7 +426,7 @@ window.Musikraum = (() => {
       }
       bild();
     }catch(_){
-      if(nummer===lauf){stopp();status('Wiedergabe fehlgeschlagen. Probiere MP3 oder WAV.');}
+      if(nummer===lauf){stopp();status(mitBild()?'Der Browser kann den Clip nicht abspielen. Versuche ein anderes Video oder eine Audiodatei.':'Wiedergabe fehlgeschlagen. Probiere MP3 oder WAV.');}
     }
   }
   function folgeOriginal(nummer){
@@ -424,6 +448,9 @@ window.Musikraum = (() => {
   function frei(p) {
     if(!p)return;
     p.pause();
+    if(p.parentNode===$('Vorbild')){
+      p.remove();$('Vorbild').hidden=true;
+    }
     URL.revokeObjectURL(p.src);
     p.removeAttribute('src');p.load();
   }
@@ -454,15 +481,19 @@ window.Musikraum = (() => {
     if(!offen||!f)return;
     abbrechen();stopp();
     const id=quelle;
-    if(!f.size||f.size>80000000){meldung('Wähle eine Audiodatei zwischen 1 Byte und 80 MB.');return;}
+    if(!f.size||f.size>80000000){meldung('Wähle eine Aufnahme zwischen 1 Byte und 80 MB.');return;}
+    const clip=f.type.startsWith('video/') || !f.type.startsWith('audio/') && /\.(mp4|mov|webm)$/i.test(f.name);
     meldung('Ich suche den Puls und die ersten Töne …');
     let p;
     try{
-      p=new Audio();p.preload='metadata';p.src=URL.createObjectURL(f);
+      p=clip?document.createElement('video'):new Audio();
+      if(clip)p.playsInline=true;
+      p.preload='metadata';p.src=URL.createObjectURL(f);
       await pruefen(p);
       if(id!==quelle)return;
       kandidat=null;
-      if(p.duration>600.05||p.duration<.3)throw new RangeError();
+      // WebM-Aufnahmen haben teils erst nach dem Dekodieren eine Dauer.
+      if(Number.isFinite(p.duration)&&(p.duration>600.05||p.duration<.3))throw new RangeError();
       const AudioOffline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
       const ctx=new AudioOffline(1,1,16000);
       const bytes=await f.arrayBuffer();
@@ -474,6 +505,11 @@ window.Musikraum = (() => {
       if(id!==quelle)return;
       stopp();ablegen();ansicht='tab';frei(player);
       player=p;p=null; buffer=ton;file=f;analyse=puls;demo=beispiel;
+      if(mitBild()){
+        player.id='mrVideo';
+        player.preload='auto';
+        $('Vorbild').prepend(player);$('Vorbild').hidden=false;
+      }
       bpm=zahl(punkt?.bpm,40,200,puls?.bpm||80);
       eins=puls?Math.max(0,puls.offset%(240/bpm)):0;
       if(eins>takt()-.06)eins=0;
@@ -493,6 +529,8 @@ window.Musikraum = (() => {
       $('Spiel').querySelectorAll('details').forEach(d=>d.open=false);
       window.Songregal?.zeigen(demo?null:f,key);
       wellenform();abschnitt(a,!punkt);meldung('');
+      if(mitBild())status('Tippe ins Bild für das Original. Die Tonspur liefert die Spielvorschläge.');
+      else if(clip)status('Hier lässt sich nur der Ton abspielen.');
       if(demo)status('Takte 1–2 · Hör erst zu. Dann spiel die Melodie nach.');
       $('Name').closest('dialog').scrollTop=0;
     }catch(e){
@@ -500,6 +538,7 @@ window.Musikraum = (() => {
       kandidat=null;
       if(player?.src&&file===f&&!p)weg();
       meldung(e instanceof RangeError?'Wähle einen Ausschnitt zwischen 0,3 Sekunden und 10 Minuten.':
+        clip?'Bild oder Tonspur nicht lesbar. Wähle einen Clip mit Ton, den dein Browser unterstützt, oder eine MP3- oder WAV-Datei.':
         'Die Datei lässt sich hier nicht lesen. Probiere eine MP3- oder WAV-Datei.');
     }finally{frei(p);}
   }
@@ -529,6 +568,7 @@ window.Musikraum = (() => {
       }catch(_){if(id===quelle)meldung('Beispiel nicht verfügbar. Wähle eine Aufnahme von deinem Gerät.');}
     };
     $('Freigeben').onclick=weg;
+    $('Vorbild').onclick=()=>starten('Original');
     for(const b of $('Sicht').children)b.onclick=()=>umschalten(b.dataset.sicht);
     for(const id of ['Gitarre','Original','Echo'])$(id).onclick=()=>starten(id);
     $('Suche').oninput=()=>{
@@ -540,7 +580,9 @@ window.Musikraum = (() => {
     $('Takte').onchange=()=>{takte=Number($('Takte').value);abschnitt(a);};
     $('Tempo').onchange=()=>{
       const vor=art;
+      const von=mitBild() && vor==='Original'?player.currentTime:clipPause;
       stopp();rate=Number($('Tempo').value);merken();
+      if(von!=null&&von>=a&&von<ende()){clipPause=von;knoepfe()}
       if(['Gitarre','Original','Echo'].includes(vor))starten(vor);
     };
     $('Loop').onclick=()=>{

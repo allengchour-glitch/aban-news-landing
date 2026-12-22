@@ -189,6 +189,85 @@ window.DanielSteuerung=(()=>{
       else info(neu.titel);
     });
   }
+  // Nur die sichtbaren Übungsfunktionen des Musikraums bedienen. Dateiauswahl,
+  // Links, Mikrofon und Bildschirmfreigaben sind keine Sprachziele.
+  function sichtbar(el){
+    return !!el&&!el.closest('[hidden],[inert]')&&el.checkVisibility?.({visibilityProperty:true})!==false;
+  }
+  function musikTaste(el,meldung){
+    if(sichtbar(el)&&!el.disabled&&el.getAttribute('aria-disabled')!=='true')el.click();
+    else info(meldung||'Diese Auswahl ist für den aktuellen Ausschnitt nicht verfügbar.');
+    return true;
+  }
+  function vergleich(ziel,aktion,spielen,lernen){
+    if(sichtbar($('slVergleich'))){
+      if(aktion==='stopp'||aktion==='pause'){
+        $('slVergleich').dispatchEvent(new Event('vorbild:stopp'));return true;
+      }
+      if(aktion==='tipp'||/^(?:welche saite|welcher griff|welcher bund|wo muss ich greifen)$/.test(ziel)){
+        if(sichtbar($('vbErgebnis')))$('slVergleich').dispatchEvent(new Event('vorbild:erklaeren'));
+        else info('Vergleiche einen Griff oder starte die Tonerkennung.');
+        return true;
+      }
+    }
+    if(aktion==='wiederholen'||/^(?:ausschnitt|stelle|abschnitt) wiederholen$/.test(ziel))
+      return musikTaste($('slTeil'));
+    if(ziel==='original'||ziel==='player'){
+      const bild=$('slBild');
+      if(sichtbar(bild))bild.scrollIntoView({block:'center'});
+      return true;
+    }
+    if(ziel==='griff'&&lernen)return musikTaste($('vbUeben'));
+    if(aktion==='spielen'||ziel==='griff'&&spielen)return musikTaste($('vbSpielen'));
+    return false;
+  }
+  const tonquellen=['mrOriginal','mrGitarre','mrEcho'];
+  const gedrueckt=el=>el?.getAttribute('aria-pressed')==='true';
+  let unterbrochen=null;
+  function aufnahme(ziel,aktion){
+    const aktiv=tonquellen.find(id=>gedrueckt($(id)));
+    // Der Musikraum startet immer an der Abschnittsgrenze. Nach der Wahl
+    // eines anderen Abschnitts oder Songs wird die Tabelle neu aufgebaut.
+    const abschnitt=$('mrTabs').firstElementChild;
+    const zuletzt=abschnitt&&unterbrochen?.abschnitt===abschnitt?unterbrochen.id:null;
+    if(aktion==='pause'||aktion==='stopp'){
+      const id=aktiv||zuletzt;
+      unterbrochen=aktion==='pause'&&id?{id,abschnitt}:null;
+      window.Musikraum.stopp();
+      if(unterbrochen)info('Pausiert. Mit „Weiter“ beginnt dieser Abschnitt von vorn.');
+      return true;
+    }
+    let quelle;
+    if(/^(?:original|originalton|aufnahme)$/.test(ziel))quelle='mrOriginal';
+    else if(/^(?:gitarre|gitarrenvorschlag|gitarren vorschlag|vorschlag)$/.test(ziel)||aktion==='spielen')quelle='mrGitarre';
+    else if(/^(?:du dran|ich bin dran|nachspielen|vor und nach|echo)$/.test(ziel))quelle='mrEcho';
+    else if(aktion==='weiter'||aktion==='wiederholen')quelle=aktiv||zuletzt||'mrOriginal';
+    if(quelle){
+      if(aktion==='wiederholen'&&aktiv)window.Musikraum.stopp();
+      if(!gedrueckt($(quelle)))musikTaste($(quelle));
+      return true;
+    }
+    if(aktion==='naechster'||aktion==='zurueck')return musikTaste($(aktion==='naechster'?'mrWeiter':'mrZurueck'));
+    if(aktion==='langsamer'||aktion==='schneller'||/^(?:halbes|halbes spiel|normales|volles) tempo$/.test(ziel)){
+      const tempo=$('mrTempo');
+      const i=aktion?tempo.selectedIndex+(aktion==='langsamer'?-1:1):ziel.startsWith('halbes')?0:tempo.options.length-1;
+      if(tempo.options[i]&&tempo.selectedIndex!==i){
+        tempo.selectedIndex=i;
+        tempo.dispatchEvent(new Event('change'));
+      }
+      info('Wiedergabe mit '+tempo.selectedOptions[0].textContent+'.');
+      return true;
+    }
+    const modus=new Map([['akkorde','griff'],['melodie','melodie'],['bass','bass']]).get(ziel);
+    const sicht=/^(?:3d|3 d|drei d) hand$/.test(ziel)?'hand':
+      ziel==='griffbrett'?'hals':ziel==='tabs'||ziel==='tabulatur'?'tab':null;
+    if(modus||sicht){
+      const b=$('mrSpiel').querySelector(modus?'[data-mr="'+modus+'"]':'[data-sicht="'+sicht+'"]');
+      if(!gedrueckt(b))musikTaste(b,sicht==='hand'?'Die 3D-Hand braucht eine Melodie mit passenden Griffpositionen.':null);
+      return true;
+    }
+    return false;
+  }
   function ausfuehren(text){
     const studio=window.Studio;
     if(!studio?.stand||typeof text!=='string'||text.length>180)return false;
@@ -212,6 +291,10 @@ window.DanielSteuerung=(()=>{
     const bpm=tempo(s),bereich=takt(ziel);
     if(aktion==='schliessen')return kursAktion(()=>{});
     if(aktion==='stopp'||aktion==='pause'){wartend=null;coach()?.ruhe()}
+    if($('stuecke')?.open&&!$('musikraum').hidden){
+      if(sichtbar($('mrSpiel'))&&aufnahme(ziel,aktion))return true;
+      if(sichtbar($('slTitel'))&&vergleich(ziel,aktion,spielen,lernen))return true;
+    }
     // Explizit genannte Ziele haben vor den lokalen Tasten Vorrang.
     if(/^(?:stuecke|lieder|songs|alle stuecke|alle lieder|stueckauswahl|musikbibliothek|ganze stuecke)$/.test(ziel))
       return navigation('stuecke',()=>window.Stuecke.oeffnen('alle'));
