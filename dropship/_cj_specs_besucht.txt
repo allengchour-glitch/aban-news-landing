@@ -1,5 +1,6 @@
 # Produkt-Landeseiten ohne Faktenblock, ShopifyQL 30 T (Mensch, CH/LI), nach Sitzungen — Erzeuger automation/besucht_specs_vorn.py
-kurze-sporthose-aus-baumwolle-922048	besucht-7
-kinder-korallflanell-pyjama-set-warm-dick-632900	besucht-6
-mittelalterlicher-monch-kostum-253952	besucht-6
-katzengeschirr-im-westen-stil-983488	besucht-4
+turvorhang-aus-stoff-971328	besucht-9
+vorhang-mit-3d-druck-2-stuck-623500	besucht-7
+cartoon-print-hundekleidung-eltern-kind-set-669376	besucht-6
+turvorhang-mit-bergmotiv-227456	besucht-6
+weihnachtsgewebte-baumfussschale-601500	besucht-4

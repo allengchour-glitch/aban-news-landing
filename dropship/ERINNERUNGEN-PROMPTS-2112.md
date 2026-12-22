@@ -76,3 +76,6 @@ dropship/seite1-2212/*/BERICHT.md: Search Console 23.12.–05.01. gegen 22.11.�
 
 ## trig_01QniLWVq5gSiAomRDTtctYy · Index-Klick 16:26 Zürich, täglich
 Betreiber-Seite (ArtifactData index/heute und klick/index_<Datum>) lesen. Abgehakt oder keine Liste: nur «—». Sonst eine Zeile «Das Kontingent ist frei: 10 Seiten beantragen» mit Link, dazu dieselbe Zeile per automation/betreiber_push.py. Andere Uhrzeit auf sein Wort per update_trigger. Keine weiteren Aktionen.
+
+## trig_017WFyc8brbDakaBZWz1Poh2 (22.12. 16:46 UTC, Kette «Weiter verbessern bis Verkauf»)
+1) bestell_ampel.py, cj_zahlung_offen.py, Gmail (LUCID/IOSS → T1/T3), Shop-Kampagne messen (shop_campaign_insights nach Name, CAC 22.84, Budget 23); 2) Workflows wf_1dac7e93-0b0 und wf_55a0ce92-bbd auswerten/committen; 3) social_vorlauf.py --pruefen; 4) ein offener Punkt aus FOLGEAUFGABEN.md; 5) send_later neu + TSV; nur Betreiber-Schritte melden.
