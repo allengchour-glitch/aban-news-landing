@@ -1,0 +1,424 @@
+{
+ "id": "gid://shopify/Product/15506242601345",
+ "title": "Elektrischer Lockenstab mit Rotation",
+ "handle": "elektrischer-lockenstab-mit-rotation-3a9249",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "stecker-unklar",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der Lazy God Electric Rotating Perm ist ein vielseitiger Lockenstab, der für den Einsatz zu Hause, auf Reisen oder im Salon konzipiert wurde. Dank der internationalen Spannungsanpassung und der automatischen Abschaltfunktion ist er besonders sicher und praktisch. Er eignet sich für trockenes und nasses Haar und verfügt über eine konstante Temperaturregelung mit ätherischen Ölen für eine schonende Haarpflege. Die Anionen-Haarpflege reduziert Frizz und sorgt für glänzendes Haar, während der Verbrühungsschutz die Anwendung sicherer macht.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Konstante Temperaturregelung mit ätherischen Ölen</li>\n<li>Automatische Abschaltung und Anionen-Haarpflege</li>\n<li>Verbrühungsschutz</li>\n<li>Internationale Spannungsanpassung</li>\n<li>Für trockenes und nasses Haar geeignet</li>\n<li>Hitzleiter aus Turmalinkeramik</li>\n<li>Kabellänge von 1.5m-2m</li>\n<li>Erhältlich in Kornelkirschenrosa, Grün und Mattweiss</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17952923517313",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58709571993991",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709572026759",
+     "name": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709572059527",
+     "name": "Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19639893033351",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58709572092295",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709572125063",
+     "name": "CN"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67866155549063",
+   "title": "Weiss / EU",
+   "sku": "CJBJMRJF00115-White-EU",
+   "position": 1,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602701439361"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882745192839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866155581831",
+   "title": "Grün / EU",
+   "sku": "CJBJMRJF00115-Green-EU",
+   "position": 2,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602701275521"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882745225607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866155614599",
+   "title": "Rosa / EU",
+   "sku": "CJBJMRJF00115-Pink-EU",
+   "position": 3,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602701406593"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882745258375",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866155647367",
+   "title": "Rosa / CN",
+   "sku": "CJBJMRJF00115-Pink-CN",
+   "position": 4,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602701537665"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882745291143",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866155680135",
+   "title": "Weiss / CN",
+   "sku": "CJBJMRJF00115-White-CN",
+   "position": 5,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602701341057"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882745323911",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866155712903",
+   "title": "Grün / CN",
+   "sku": "CJBJMRJF00115-Green-CN",
+   "position": 6,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Modell",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602701308289"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882745356679",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

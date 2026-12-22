@@ -1,0 +1,612 @@
+{
+ "id": "gid://shopify/Product/16604904325511",
+ "title": "Funk-Türklingel",
+ "handle": "funk-turklingel-38e626",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "sort-tuerklingeln-tuerspione",
+  "sort-werkzeug-beschlaege",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Eine Funk-Türklingel ist nützlich für dein Zuhause oder Büro, um Besucher anzukündigen. Die Klingel wird mit 110–250 V betrieben und die Funkfrequenz beträgt 433 MHz. Die Fernbedienungsdistanz reicht bis zu 150 Meter. Du kannst zwischen vier Lautstärkestufen wählen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Einfache Installation</li>\n<li>Kabellose Verbindung</li>\n<li>Mehrere Konfigurationen erhältlich</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 300 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19550868308359",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465557895",
+     "name": "UK"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465590663",
+     "name": "CH"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465623431",
+     "name": "Herz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643613872519",
+   "name": "Modell 2",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465656199",
+     "name": "Modell 3"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465688967",
+     "name": "Modell 4"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465721735",
+     "name": "Modell 2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465754503",
+     "name": "Modell 1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756465787271",
+     "name": "Stil"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874431631751",
+   "title": "UK / Modell 3",
+   "sku": "CJXFZNZN00319-UK-3 style",
+   "position": 1,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 3"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154444679",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431664519",
+   "title": "CH / Modell 4",
+   "sku": "CJXFZNZN00319-CH-4 style",
+   "position": 2,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "CH"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 4"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154477447",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431697287",
+   "title": "UK / Modell 2",
+   "sku": "CJXFZNZN00319-UK-2 style",
+   "position": 3,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154510215",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431730055",
+   "title": "CH / Modell 2",
+   "sku": "CJXFZNZN00319-CH-2 style",
+   "position": 4,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "CH"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154542983",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431762823",
+   "title": "UK / Modell 4",
+   "sku": "CJXFZNZN00319-UK-4 style",
+   "position": 5,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 4"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154575751",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431795591",
+   "title": "CH / Modell 1",
+   "sku": "CJXFZNZN00319-CH-1 style",
+   "position": 6,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "CH"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154608519",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431828359",
+   "title": "Herz / Stil",
+   "sku": "CJXFZNZN00319-Heart-Style",
+   "position": 7,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Herz"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Stil"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925269438855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154641287",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431861127",
+   "title": "CH / Modell 3",
+   "sku": "CJXFZNZN00319-CH-3 style",
+   "position": 8,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "CH"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 3"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154674055",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874431893895",
+   "title": "UK / Modell 1",
+   "sku": "CJXFZNZN00319-UK-1 style",
+   "position": 9,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Modell 1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442036662663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891154706823",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

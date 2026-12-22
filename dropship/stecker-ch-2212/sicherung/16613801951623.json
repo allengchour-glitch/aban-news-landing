@@ -1,0 +1,791 @@
+{
+ "id": "gid://shopify/Product/16613801951623",
+ "title": "Elektrischer Nacken- und Schultermassage-Schal",
+ "handle": "elektrischer-nacken-und-schultermassage-schal-460544",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "sort-nacken-ruecken-massagegeraete",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für entspannte Momente zu Hause oder unterwegs sorgt der elektrische Nacken‑ und Schultermassage‑Schal für gezielte Muskelentspannung. Er verfügt über 16 Massageköpfe und bietet eine warme Kompression dank integrierter Heizung. Das Gerät arbeitet mit Wechselstrom, lässt sich über eine mechanische Steuerung mit drei Gängen bedienen und beinhaltet eine Infrarot‑Physiotherapie‑Funktion. Die Hautfreundlichkeit wird durch ein hydrolyse‑resistentes PU‑Leder gewährleistet.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Infrarot‑Therapie für tiefenwirksame Wärme</li>\n<li>3‑Gang‑Einstellung für individuelle Intensität</li>\n<li>Wärmekompression für zusätzliche Entspannung</li>\n<li>Hydrolyse‑resistentes PU‑Leder</li>\n<li>16 Massageköpfe für umfassende Behandlung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.6 kg</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19561575285127",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212443527",
+     "name": "Cremeweiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212476295",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212509063",
+     "name": "Grau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212541831",
+     "name": "Weiss / gold"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212574599",
+     "name": "Schwarz x Totebag"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212607367",
+     "name": "Weiss x Totebag"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649477902727",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212640135",
+     "name": "Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800212672903",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948418728327",
+   "title": "Cremeweiss / Chinesische Version",
+   "sku": "CJZN166554201AZ",
+   "position": 1,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Cremeweiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480335751"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767636871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418761095",
+   "title": "Cremeweiss / EU",
+   "sku": "CJZN166554203CX",
+   "position": 2,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Cremeweiss"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480335751"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767669639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418793863",
+   "title": "Schwarz / Chinesische Version",
+   "sku": "CJZN166554206FU",
+   "position": 3,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480204679"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767702407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418826631",
+   "title": "Schwarz / EU",
+   "sku": "CJZN166554208HS",
+   "position": 4,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480204679"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767735175",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418859399",
+   "title": "Grau / Chinesische Version",
+   "sku": "CJZN166554211KP",
+   "position": 5,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480270215"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767767943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418892167",
+   "title": "Grau / EU",
+   "sku": "CJZN166554213MN",
+   "position": 6,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480270215"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767800711",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418924935",
+   "title": "Weiss / gold / Chinesische Version",
+   "sku": "CJZN166554216PK",
+   "position": 7,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss / gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480401287"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767833479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418957703",
+   "title": "Weiss / gold / EU",
+   "sku": "CJZN166554218RI",
+   "position": 8,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss / gold"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480401287"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767866247",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948418990471",
+   "title": "Schwarz x Totebag / Chinesische Version",
+   "sku": "CJZN166554221UF",
+   "position": 9,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz x Totebag"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480434055"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767899015",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948419023239",
+   "title": "Schwarz x Totebag / EU",
+   "sku": "CJZN166554223WD",
+   "position": 10,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz x Totebag"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480434055"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767931783",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948419056007",
+   "title": "Weiss x Totebag / Chinesische Version",
+   "sku": "CJZN166554226ZA",
+   "position": 11,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss x Totebag"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480302983"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767964551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948419088775",
+   "title": "Weiss x Totebag / EU",
+   "sku": "CJZN166554228BY",
+   "position": 12,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss x Totebag"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77489480302983"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934767997319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,305 @@
+{
+ "id": "gid://shopify/Product/15522274705793",
+ "title": "Graffiti Farbsäule Wand-Touch-Lampe mit Sprachsteuerung",
+ "handle": "graffiti-farbsaule-wand-touch-lampe-mit-sprach-400000",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-lampen",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die intelligente Wand-Touch-Lampe im Graffiti-Farbsäulen-Design bringt modernen Komfort in dein Zuhause. Steuere deine Beleuchtung einfach per Berührung oder Sprachbefehl. Das Gerät ist mit einer Nennstromstärke von 10 A und einer Nennleistung von 800 W für den Betrieb bei 50-60 Hz ausgelegt. Die kompakten Masse von 120*72*43 mm ermöglichen eine unauffällige Integration in jeden Raum. Ein blaues und rotes Hintergrundlicht sorgt für eine angenehme Atmosphäre.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Intuitive Touch-Steuerung</li>\n<li>Komfortable Sprachsteuerung</li>\n<li>Hintergrundbeleuchtung in Blau und Rot</li>\n<li>Kompaktes Design (120x72x43 mm)</li>\n<li>Einfache Installation</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17971669401985",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848294306183",
+     "name": "Israel Gauge Schwarz 1 Kanal"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848294338951",
+     "name": "Israel Gauge Schwarz 2 Wege"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848294371719",
+     "name": "Israel Gauge Weiss 1 Weg"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848294404487",
+     "name": "Israel Gauge Weiss 2 Kanäle"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652611309959",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848294437255",
+     "name": "Ein Schalter für Zwei"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848294470023",
+     "name": "Zweiter Abschnitt Doppelsteuerung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122619773319",
+   "title": "Israel Gauge Schwarz 1 Kanal / Ein Schalter für Zwei",
+   "sku": "CJYD182855801AZ",
+   "position": 1,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Israel Gauge Schwarz 1 Kanal"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Ein Schalter für Zwei"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958694142343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058036167047",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 224.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122619806087",
+   "title": "Israel Gauge Schwarz 2 Wege / Zweiter Abschnitt Doppelsteuerung",
+   "sku": "CJYD182855802BY",
+   "position": 2,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Israel Gauge Schwarz 2 Wege"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Zweiter Abschnitt Doppelsteuerung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70747402371457"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058036199815",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 231.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122619838855",
+   "title": "Israel Gauge Weiss 1 Weg / Ein Schalter für Zwei",
+   "sku": "CJYD182855803CX",
+   "position": 3,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Israel Gauge Weiss 1 Weg"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Ein Schalter für Zwei"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958694175111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058036232583",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 224.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122619871623",
+   "title": "Israel Gauge Weiss 2 Kanäle / Zweiter Abschnitt Doppelsteuerung",
+   "sku": "CJYD182855804DW",
+   "position": 4,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Israel Gauge Weiss 2 Kanäle"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Zweiter Abschnitt Doppelsteuerung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958694207879"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058036265351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 231.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

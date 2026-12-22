@@ -1,0 +1,272 @@
+{
+ "id": "gid://shopify/Product/15522211561857",
+ "title": "3D Holographischer LED-Projektor",
+ "handle": "3d-holographischer-led-projektor-219840",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser innovative 3D-Holographie-Projektor ist ideal, um Produkte oder Botschaften aufmerksamkeitsstark und modern zu präsentieren. Das schwebende LED-Display erzeugt beeindruckende dreidimensionale Bilder, die aus jedem Winkel sichtbar sind und eine hohe Anziehungskraft besitzen. Die Steuerung erfolgt bequem via WLAN, was eine einfache Aktualisierung der Inhalte ermöglicht.</p><p>Mit einer Grösse von 41 cm ist das Gerät kompakt und flexibel einsetzbar, sei es in Geschäften, auf Messen oder bei Veranstaltungen. Es ist für den Dauerbetrieb konzipiert und bietet eine effektive Werbemöglichkeit, die sich von herkömmlichen Displays abhebt. Ein Netzteil ist im Lieferumfang enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erzeugt schwebende 3D-Hologramme</li>\n<li>WLAN-Steuerung für einfache Inhaltsverwaltung</li>\n<li>Kompakte Grösse von 41 cm</li>\n<li>Inklusive Netzteil (verschiedene Spezifikationen erhältlich)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17971598754177",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848415351175",
+     "name": "Nationale Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848415383943",
+     "name": "Europäische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848415416711",
+     "name": "Amerikanische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848415449479",
+     "name": "Britische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122752287111",
+   "title": "Nationale Norm",
+   "sku": "CJTY116022801AZ",
+   "position": 1,
+   "price": "86.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Nationale Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746556629377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058168680839",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122752319879",
+   "title": "Europäische Norm",
+   "sku": "CJTY116022802BY",
+   "position": 2,
+   "price": "86.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Europäische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746556629377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058168713607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122752352647",
+   "title": "Amerikanische Norm",
+   "sku": "CJTY116022803CX",
+   "position": 3,
+   "price": "86.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Amerikanische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746556629377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058168746375",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122752385415",
+   "title": "Britische Norm",
+   "sku": "CJTY116022804DW",
+   "position": 4,
+   "price": "86.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Britische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746556629377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058168779143",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

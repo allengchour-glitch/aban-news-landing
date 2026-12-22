@@ -1,0 +1,151 @@
+{
+ "id": "gid://shopify/Product/16604926181767",
+ "title": "Tragbares LED-Bühnenlicht aus Aluminium",
+ "handle": "tragbares-led-buhnenlicht-aus-aluminium-633200",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für eine besondere Atmosphäre zu Hause sorgt dieses tragbare LED-Bühnenlicht. Es ist aus einer Aluminiumlegierung gefertigt und misst 110 × 92 × 52 mm. Das Gerät wird mit AC 100–240 V betrieben und liefert DC 5 V, 1 A. Es projiziert rote und grüne Laserfarben und verfügt über autonome, sprachaktivierte sowie Stroboskop-Steuerungsmodi.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Schutzart IP20</li>\n<li>Für den Innenbereich geeignet</li>\n<li>Kompaktes Design</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 258 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19550894031239",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848412795271",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848412828039",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122749600135",
+   "title": "Europäischer Standard",
+   "sku": "CJYD297647702BY",
+   "position": 1,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442138669447"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058165993863",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 278.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122749632903",
+   "title": "Australische Norm",
+   "sku": "CJYD297647704DW",
+   "position": 2,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442138669447"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058166026631",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 278.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

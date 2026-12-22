@@ -1,0 +1,155 @@
+{
+ "id": "gid://shopify/Product/15503876292993",
+ "title": "Multifunktionaler 4-Fach Elektro-Kochtopf",
+ "handle": "multifunktionaler-4-fach-elektro-kochtopf-624500",
+ "status": "ACTIVE",
+ "tags": [
+  "aufbewahrung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "organizer",
+  "sort-kuechengeraete",
+  "sort-reiskocher-dampfgarer",
+  "topf",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser vielseitige Elektro-Kochtopf mit vier separaten Fächern ist ideal für Haushalte mit 4–5 Personen. Mit einer Kapazität von 4.1–6 Litern und einem Innenmaterial aus Edelstahl bietet er genügend Platz für verschiedene Gerichte gleichzeitig. Die mechanische Steuerung ermöglicht eine einfache Bedienung, während die praktische Warmhaltefunktion deine Speisen stets auf der richtigen Temperatur hält.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Induktionsheizmethode für effizientes Kochen.</li>\n<li>Vier separate Fächer für gleichzeitige Zubereitung mehrerer Gerichte.</li>\n<li>Grosszügige Kapazität von 4.1–6 Litern.</li>\n<li>Robuster Innenbehälter aus Edelstahl.</li>\n<li>Praktische Warmhaltefunktion.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17950121263489",
+   "name": "Leistung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799810085255",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799810118023",
+     "name": "Vier in Einem"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948173001095",
+   "title": "CN",
+   "sku": "CJYD278066002BY",
+   "position": 1,
+   "price": "102.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70580587463041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934521909639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "81.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 3140.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948173033863",
+   "title": "Vier in Einem",
+   "sku": "CJYD278066003CX",
+   "position": 2,
+   "price": "103.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Vier in Einem"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70580587364737"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934521942407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "83.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 3245.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -467,6 +467,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · ⏰ Index: Kontingent läuft ab dem letzten Klick des Betreibers (gestern 16:24)
+- Klick «Indexierung beantragen» bleibt bei ihm (keine Google-Schnittstelle für normale Seiten, sein PC «MSI» gibt keinen Ordner für Cloud-Sitzungen frei). Neu: tägliche Erinnerung 16:26 Zürich, schweigt bei gesetztem Haken. Die 10 Adressen von heute gingen per IndexNow an Bing (HTTP 200).
+- #1062: CJ hat versandt, seit 10:38 UTC erfüllt (EQKPT8613756083YQ).
+
 ## 2026-12-22 · 🖼️ 201 umbenannte Neuimporte: jeder fünfte Titel passte nicht zum Bild
 - Bauer prüfte 57 (verschwundenes Warenwort), hielt 144 für sauber; der Prüfer sah alle 201 mit Bildern an und widerlegte das: 42 Titel, 62 Texte, 18 Einzelwörter, 44 Kategorien/Tags falsch (Lipliner als Lippenstift, Minikleid als Midi …), behoben und zurückgelesen. Eigene Stichprobe der Korrekturen 16/16 richtig. **Lehre: Ein Titel ohne Grammatikfehler ist kein richtiger Titel; Neuimporte brauchen den Abgleich Titel ↔ Bild ↔ Optionen.** Rückweg: zuerst `beschreibungen/pruefer/nachtrag.py`, dann `lauf.py`.
 - Erotik-Set 16811577442695 («offenem Schritt» nur im Beschreibungstext) auf Entwurf: Das Erotik-Tor liest nur Titel/Typ/CJ-Name. Babyset 16603586855303: Satz «Der Pullover hat einen offenen Schritt» entfernt. Offen: Tor auch über den Text; Mantra-Armband 15493111906689 Bild S925 gegen Text Kupfer; «Kaschmir» beim gelben Schal unbelegt.

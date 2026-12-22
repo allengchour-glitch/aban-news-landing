@@ -1,0 +1,296 @@
+{
+ "id": "gid://shopify/Product/16610064138631",
+ "title": "Fleischwolf aus Edelstahl",
+ "handle": "fleischwolf-aus-edelstahl-607500",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "sort-kuechengeraete",
+  "sort-mixer-entsafter-fleischwolf",
+  "sort-mixer-entsafter-zerkleinerer",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die schnelle Zubereitung von Hackfleisch, Wurst oder Knoblauchpaste in deiner Küche. Das Gerät ist aus robustem Edelstahl gefertigt und hat eine Grösse von 250 x 222 x 217 mm. Es arbeitet mit einer Nennspannung von 111 V bis 240 V und hat eine Kapazität von weniger als 1 Liter. Die Geräuschentwicklung liegt zwischen 46 und 70 dB.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Funktion für Babynahrung</li>\n<li>Geräuschreduktion im Bassbereich</li>\n<li>Schnelles Schälen von Knoblauch</li>\n<li>Geeignet für 8–9 Personen</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gewicht:</strong> ca. 2.5 kg</li>\n<li>\n<strong>Masse:</strong> 250 × 222 × 217</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19561472033159",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799993422215",
+     "name": "Standardkonfiguration"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799993454983",
+     "name": "Edelstahl"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649439760775",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799993487751",
+     "name": "EU-Standard 220V"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799993520519",
+     "name": "Australische Norm 220V"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948189483399",
+   "title": "Standardkonfiguration / EU-Standard 220V",
+   "sku": "CJYD222146101AZ",
+   "position": 1,
+   "price": "77.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Standardkonfiguration"
+    },
+    {
+     "name": "Modell",
+     "value": "EU-Standard 220V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77468651553159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934538391943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "60.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948189516167",
+   "title": "Standardkonfiguration / Australische Norm 220V",
+   "sku": "CJYD222146102BY",
+   "position": 2,
+   "price": "78.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Standardkonfiguration"
+    },
+    {
+     "name": "Modell",
+     "value": "Australische Norm 220V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77468651553159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934538424711",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "61.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948189548935",
+   "title": "Edelstahl / EU-Standard 220V",
+   "sku": "CJYD222146105EV",
+   "position": 3,
+   "price": "79.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Edelstahl"
+    },
+    {
+     "name": "Modell",
+     "value": "EU-Standard 220V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77468651422087"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934538457479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "62.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948189581703",
+   "title": "Edelstahl / Australische Norm 220V",
+   "sku": "CJYD222146106FU",
+   "position": 4,
+   "price": "80.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Edelstahl"
+    },
+    {
+     "name": "Modell",
+     "value": "Australische Norm 220V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77468651422087"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934538490247",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "62.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

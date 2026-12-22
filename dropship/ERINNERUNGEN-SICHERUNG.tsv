@@ -184,3 +184,4 @@ trig_01TTxSUypMDxrpDYeejFBPXR	einmal	2027-01-22T09:17:00Z	Wickel-Kombi nachmesse
 # 22.12. 09:53 UTC: Routine trig_01XQdM2E2k9m2ctxoUZBCrQy (Werbe-Wache) Prompt: Deckel 10 → 30, drei erlaubte Kampagnen genannt (Betreiber 22.12.).
 trig_01BDWaZ1b8vSEcCbH9uz4MbD	einmal	2026-12-29T10:07:00Z	Wanderschuhe-Texte live + Kopftext-Versuch Ende	seite1-2212/wanderschuhe/text_ab_2912.py --scharf nach der 28.12.-Messung
 trig_01NxxV8PJhKDgsn7TkRFcuKW	einmal	2027-01-08T09:23:00Z	Google-Seite-1-Runde nachmessen	seite1-2212, GSC 23.12.–05.01. gegen Basis; zweite Messung 22.01. anlegen
+trig_01QniLWVq5gSiAomRDTtctYy	cron	CRON_TZ=Europe/Zurich 26 16 * * *	Index-Klick 16:26 (24-h-Kontingent)	Betreiber 22.12. «gestern war bei 16.24 uhr»; Prompt in ERINNERUNGEN-PROMPTS-2112.md

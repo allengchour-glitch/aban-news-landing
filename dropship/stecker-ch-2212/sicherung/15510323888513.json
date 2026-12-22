@@ -1,0 +1,332 @@
+{
+ "id": "gid://shopify/Product/15510323888513",
+ "title": "Uutone Mikrostrom Gesichtsstraffer",
+ "handle": "uutone-mikrostrom-gesichtsstraffer-d32dec",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "sort-mikrostrom-lifting-geraete",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Das Uutone Mikrostrom-Kosmetikinstrument nutzt innovative Mikrostrom-Technologie, die auch in führenden Spas und medizinischen Einrichtungen zum Einsatz kommt. Es wurde entwickelt, um die Haut zu straffen, zu festigen und zu stärken, wodurch Alterserscheinungen effektiv entgegengewirkt wird. Das Gerät hilft, feine Linien und Falten zu reduzieren und versorgt die Haut mit Feuchtigkeit, was sie spürbar weicher macht. Zudem trägt es zur Minderung von Schwellungen, Augenringen und Tränensäcken bei. Dank seiner kompakten Grösse ist es ideal für die Anwendung zu Hause oder unterwegs.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Strafft und festigt die Haut mit Mikrostrom-Technologie</li>\n<li>Reduziert Falten und feine Linien</li>\n<li>Spendet Feuchtigkeit für eine weichere Haut</li>\n<li>Mindert Schwellungen, Augenringe und Tränensäcke</li>\n<li>Kompaktes Design (10.6 cm × 6.5 cm)</li>\n<li>Material: ABS Zinklegierung</li>\n<li>Integrierter Akku (2.4 V / 800 mAh)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17957640274305",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800214901127",
+     "name": "EU 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800214933895",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800214966663",
+     "name": "US 3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800214999431",
+     "name": "EU 3 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800215032199",
+     "name": "US 2 Stück"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948421382535",
+   "title": "EU 2 Stück",
+   "sku": "CJBJMRDD00066-EU 2pcs",
+   "position": 1,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU 2 Stück"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633130525057"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934770291079",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 640.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948421415303",
+   "title": "EU",
+   "sku": "CJBJMRDD00066-EU",
+   "position": 2,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633130525057"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934770323847",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948421448071",
+   "title": "US 3 Stück",
+   "sku": "CJBJMRDD00066-US 3pcs",
+   "position": 3,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "US 3 Stück"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633130525057"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934770356615",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 960.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948421480839",
+   "title": "EU 3 Stück",
+   "sku": "CJBJMRDD00066-EU 3pcs",
+   "position": 4,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU 3 Stück"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633130525057"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934770389383",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 960.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948421513607",
+   "title": "US 2 Stück",
+   "sku": "CJBJMRDD00066-US 2pcs",
+   "position": 5,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "US 2 Stück"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633130525057"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934770422151",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 640.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

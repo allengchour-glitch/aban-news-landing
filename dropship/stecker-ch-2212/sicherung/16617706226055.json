@@ -1,0 +1,273 @@
+{
+ "id": "gid://shopify/Product/16617706226055",
+ "title": "LED-Tischlampe modern und schlicht",
+ "handle": "led-tischlampe-modern-und-schlicht-639700",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "sort-lampen",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für eine angenehme Beleuchtung auf deinem Schreibtisch oder Nachttisch sorgt diese moderne LED-Tischlampe. Sie besteht aus Glas und ist mit einem 5-Watt-LED-Siegel ausgestattet. Die Lampe wird über einen Knopfschalter bedient.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Zylinderförmiges Design</li>\n<li>Einfache Bedienung</li>\n<li>Modernes Aussehen</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Glas</li>\n<li>\n<strong>Gewicht:</strong> ca. 1 kg – 1.2 kg (je nach Variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19566192984455",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848288866695",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848288899463",
+     "name": "Mit Adapterstecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848288932231",
+     "name": "Cubical Sugar 5W LED Versiegelt"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848288964999",
+     "name": "Anzug"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122613514631",
+   "title": "CN",
+   "sku": "CJSN287129801AZ",
+   "position": 1,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958688571783"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058029908359",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.69"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122613547399",
+   "title": "Mit Adapterstecker",
+   "sku": "CJSN287129802BY",
+   "position": 2,
+   "price": "46.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Mit Adapterstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77507293151623"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058029941127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1160.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122613580167",
+   "title": "Cubical Sugar 5W LED Versiegelt",
+   "sku": "CJSN287129803CX",
+   "position": 3,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Cubical Sugar 5W LED Versiegelt"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77507293184391"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058029973895",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122613612935",
+   "title": "Anzug",
+   "sku": "CJSN287129804DW",
+   "position": 4,
+   "price": "46.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Anzug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77507293020551"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058030006663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1209.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,1158 @@
+{
+ "id": "gid://shopify/Product/16615806206343",
+ "title": "Pflanzen-Wachstumslampe für Setzlinge",
+ "handle": "pflanzen-wachstumslampe-fur-setzlinge-601600",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "kategorie-halskette",
+  "lampe",
+  "licht",
+  "neuheit",
+  "sort-halsketten",
+  "sort-schmuck",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die optimale Entwicklung deiner Pflanzen sorgt diese Wachstumslampe. Du kannst sie in verschiedenen Ausführungen erhalten, passend für deine Bedürfnisse. Die Lampe ist mit 450 LED-Lampenperlen ausgestattet und wird mit einer Gleichspannung von 12V betrieben. Sie ist in den Lichtfarben Warmweiss, Kaltweiss oder Rot-Blau-Licht erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Unterstützt das Pflanzenwachstum</li>\n<li>Erhältlich mit einem bis vier Köpfen</li>\n<li>Für verschiedene Steckertypen verfügbar</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 520 g</li>\n<li>\n<strong>Masse:</strong> 30  ×  30mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19563876876679",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896205191",
+     "name": "Sonnenwarmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896237959",
+     "name": "Solarkaltlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896270727",
+     "name": "Rot-Blau-Licht"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19621044945287",
+   "name": "Leistung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896303495",
+     "name": "US Vierkopf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896336263",
+     "name": "UK Zweikopf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896369031",
+     "name": "UK Dreikopf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896401799",
+     "name": "UK Vierkopf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896434567",
+     "name": "AU Einkopf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624896467335",
+     "name": "EU Zweikopf"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67801630704007",
+   "title": "Sonnenwarmlicht / US Vierkopf",
+   "sku": "CJYD242388601AZ",
+   "position": 1,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sonnenwarmlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "US Vierkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706597255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704126855",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630736775",
+   "title": "Sonnenwarmlicht / UK Zweikopf",
+   "sku": "CJYD242388602BY",
+   "position": 2,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sonnenwarmlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Zweikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706564487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704159623",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630769543",
+   "title": "Sonnenwarmlicht / UK Dreikopf",
+   "sku": "CJYD242388603CX",
+   "position": 3,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sonnenwarmlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Dreikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843026018695"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704192391",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630802311",
+   "title": "Sonnenwarmlicht / UK Vierkopf",
+   "sku": "CJYD242388604DW",
+   "position": 4,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sonnenwarmlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Vierkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706597255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704225159",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630835079",
+   "title": "Sonnenwarmlicht / AU Einkopf",
+   "sku": "CJYD242388605EV",
+   "position": 5,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sonnenwarmlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "AU Einkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706728327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704257927",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630867847",
+   "title": "Solarkaltlicht / US Vierkopf",
+   "sku": "CJYD242388606FU",
+   "position": 6,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Solarkaltlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "US Vierkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706597255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704290695",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630900615",
+   "title": "Solarkaltlicht / UK Zweikopf",
+   "sku": "CJYD242388607GT",
+   "position": 7,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Solarkaltlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Zweikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706564487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704323463",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630933383",
+   "title": "Solarkaltlicht / UK Dreikopf",
+   "sku": "CJYD242388608HS",
+   "position": 8,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Solarkaltlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Dreikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843026018695"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704356231",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630966151",
+   "title": "Solarkaltlicht / UK Vierkopf",
+   "sku": "CJYD242388609IR",
+   "position": 9,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Solarkaltlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Vierkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706597255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704388999",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801630998919",
+   "title": "Solarkaltlicht / AU Einkopf",
+   "sku": "CJYD242388610JQ",
+   "position": 10,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Solarkaltlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "AU Einkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706728327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704421767",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631031687",
+   "title": "Rot-Blau-Licht / US Vierkopf",
+   "sku": "CJYD242388611KP",
+   "position": 11,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-Blau-Licht"
+    },
+    {
+     "name": "Leistung",
+     "value": "US Vierkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706597255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704454535",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631064455",
+   "title": "Rot-Blau-Licht / UK Zweikopf",
+   "sku": "CJYD242388612LO",
+   "position": 12,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-Blau-Licht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Zweikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706564487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704487303",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631097223",
+   "title": "Rot-Blau-Licht / UK Dreikopf",
+   "sku": "CJYD242388613MN",
+   "position": 13,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-Blau-Licht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Dreikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843026018695"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704520071",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631129991",
+   "title": "Rot-Blau-Licht / UK Vierkopf",
+   "sku": "CJYD242388614NM",
+   "position": 14,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-Blau-Licht"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK Vierkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706597255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704552839",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631162759",
+   "title": "Rot-Blau-Licht / AU Einkopf",
+   "sku": "CJYD242388615OL",
+   "position": 15,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-Blau-Licht"
+    },
+    {
+     "name": "Leistung",
+     "value": "AU Einkopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706728327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704585607",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631195527",
+   "title": "Rot-Blau-Licht / EU Zweikopf",
+   "sku": "CJYD242388616PK",
+   "position": 16,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-Blau-Licht"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU Zweikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706564487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704618375",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631228295",
+   "title": "Solarkaltlicht / EU Zweikopf",
+   "sku": "CJYD242388617QJ",
+   "position": 17,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Solarkaltlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU Zweikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706564487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704651143",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801631261063",
+   "title": "Sonnenwarmlicht / EU Zweikopf",
+   "sku": "CJYD242388618RI",
+   "position": 18,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sonnenwarmlicht"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU Zweikopf"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77496706564487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789704683911",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

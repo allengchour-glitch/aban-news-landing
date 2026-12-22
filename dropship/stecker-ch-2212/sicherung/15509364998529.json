@@ -1,0 +1,276 @@
+{
+ "id": "gid://shopify/Product/15509364998529",
+ "title": "Kabelloser Lade-Bluetooth-Lautsprecher mit LED-Wecker",
+ "handle": "kabelloser-lade-bluetooth-lautsprecher-mit-led-55cd31",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-kopfhoerer-audio",
+  "sort-lautsprecher",
+  "sort-wecker-radiowecker",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Gadget kombiniert mehrere Funktionen in einem kompakten Gerät. Geniesse deine Lieblingsmusik über den integrierten Bluetooth 5.0 Lautsprecher mit 2.0 Stereo-Kanälen, der eine stabile Verbindung bis zu 10 Meter Reichweite bietet. Dank des integrierten FM-Digitalradios mit Senderspeicher bleibst du stets über Nachrichten und Musik auf dem Laufenden. Das Gerät verfügt zudem über eine kabellose Ladefunktion für kompatible Smartphones. Alternativ steht ein USB-Schnellladeanschluss an der Rückseite zur Verfügung, um dein Telefon rasch aufzuladen. Das 3.2 Zoll grosse LED-Display zeigt die Uhrzeit übersichtlich an.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Bluetooth 5.0 für kabelloses Musik-Streaming</li>\n<li>FM-Radio mit Senderspeicher</li>\n<li>Kabellose Ladefunktion und USB-Schnellladeanschluss</li>\n<li>3.2 Zoll LED-Display für Zeitanzeige</li>\n<li>2.0 Stereo-Klangkanäle</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17956581048705",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799698510215",
+     "name": "USA"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799698542983",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799698575751",
+     "name": "AU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799698608519",
+     "name": "UK"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948044616071",
+   "title": "USA",
+   "sku": "CJXFZNZN01939-Black-U.S",
+   "position": 1,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "USA"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949734683015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934393524615",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948044648839",
+   "title": "EU",
+   "sku": "CJXFZNZN01939-Black-E.U",
+   "position": 2,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949734683015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934393557383",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948044681607",
+   "title": "AU",
+   "sku": "CJXFZNZN01939-Black-A.U",
+   "position": 3,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "AU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949734683015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934393590151",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948044714375",
+   "title": "UK",
+   "sku": "CJXFZNZN01939-Black-U.K",
+   "position": 4,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949734683015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934393622919",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

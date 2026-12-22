@@ -1,0 +1,463 @@
+{
+ "id": "gid://shopify/Product/15510320218497",
+ "title": "Runder koreanischer BBQ-Grill für Zuhause",
+ "handle": "runder-koreanischer-bbq-grill-fur-zuhause-627300",
+ "status": "ACTIVE",
+ "tags": [
+  "aufbewahrung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "geschenkidee",
+  "geschenkideen",
+  "haushalt",
+  "organizer",
+  "sort-grills-geraete",
+  "sort-grills-grillzubehoer",
+  "sort-kuechengeraete",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser runde koreanische BBQ-Grill aus einer hochwertigen Legierung ist perfekt für gemütliche Grillabende zu Hause. Geniesse authentisches koreanisches Barbecue, ohne das Haus verlassen zu müssen. Die robuste Grillplatte sorgt für eine gleichmässige Hitzeverteilung, ideal zum Braten von Fleisch und Gemüse direkt am Tisch. Dank des durchdachten Designs kannst du rauchfreies Grillen erleben, was ihn zur idealen Ergänzung für jede Küche oder Essbereich macht. Einfach zu bedienen und zu reinigen, verspricht dieser Grill unvergessliche kulinarische Erlebnisse.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Material: Legierung</li>\n<li>Stil: Koreanisch</li>\n<li>Form: Rund</li>\n<li>Anwendungsbereich: Für den Heimgebrauch</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17957636112769",
+   "name": "Grösse",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58755048276359",
+     "name": "30 cm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58755048309127",
+     "name": "36 cm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58755048341895",
+     "name": "40 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643547615623",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58755048374663",
+     "name": "US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58755048407431",
+     "name": "EU"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643547648391",
+   "name": "Modell",
+   "position": 3,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58755048440199",
+     "name": "0.7m Kabel mit Bürstenzangen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58755048472967",
+     "name": "1 m Kabel, Nur Ablage"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874130755975",
+   "title": "30 cm / US / 0.7m Kabel mit Bürstenzangen",
+   "sku": "CJYD275246401AZ",
+   "position": 1,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Grösse",
+     "value": "30 cm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US"
+    },
+    {
+     "name": "Modell",
+     "value": "0.7m Kabel mit Bürstenzangen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633087238529"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890853306759",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874130788743",
+   "title": "36 cm / US / 0.7m Kabel mit Bürstenzangen",
+   "sku": "CJYD275246402BY",
+   "position": 2,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Grösse",
+     "value": "36 cm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US"
+    },
+    {
+     "name": "Modell",
+     "value": "0.7m Kabel mit Bürstenzangen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633087172993"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890853339527",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874130821511",
+   "title": "40 cm / US / 0.7m Kabel mit Bürstenzangen",
+   "sku": "CJYD275246403CX",
+   "position": 3,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Grösse",
+     "value": "40 cm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US"
+    },
+    {
+     "name": "Modell",
+     "value": "0.7m Kabel mit Bürstenzangen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633087271297"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890853372295",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "37.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1750.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874130854279",
+   "title": "30 cm / EU / 1 m Kabel, Nur Ablage",
+   "sku": "CJYD275246406FU",
+   "position": 4,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Grösse",
+     "value": "30 cm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Modell",
+     "value": "1 m Kabel, Nur Ablage"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633087238529"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890853405063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874130887047",
+   "title": "36 cm / EU / 1 m Kabel, Nur Ablage",
+   "sku": "CJYD275246409IR",
+   "position": 5,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Grösse",
+     "value": "36 cm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Modell",
+     "value": "1 m Kabel, Nur Ablage"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633087172993"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890853437831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874130919815",
+   "title": "40 cm / EU / 1 m Kabel, Nur Ablage",
+   "sku": "CJYD275246412LO",
+   "position": 6,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Grösse",
+     "value": "40 cm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Modell",
+     "value": "1 m Kabel, Nur Ablage"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70633087271297"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890853470599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

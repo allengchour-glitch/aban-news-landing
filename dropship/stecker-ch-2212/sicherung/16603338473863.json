@@ -1,0 +1,1619 @@
+{
+ "id": "gid://shopify/Product/16603338473863",
+ "title": "Moderne Nachttischlampe",
+ "handle": "moderne-nachttischlampe-606100",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "sort-nachttischlampen",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für eine stimmungsvolle Beleuchtung im Schlafzimmer oder Wohnbereich ist diese Nachttischlampe eine gute Wahl. Sie ist für den Einsatz in Wohnzimmer, Schlafzimmer und Arbeitszimmer vorgesehen. Die Lampe ist als beiges oder rotes Modell erhältlich. Sie wird mit einer LED-Warmbirne geliefert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Mit Knopf-, Touch- oder Fernbedienungsschalter</li>\n<li>Dreistufig dimmbar oder mit Tri-Color-LED</li>\n<li>Auch mit Reissverschluss-Schalter verfügbar</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.2 kg</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19549082517895",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848172835207",
+     "name": "Einstellbare LED"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848172867975",
+     "name": "Lichtwechsel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848172900743",
+     "name": "Warmes Licht"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652548723079",
+   "name": "Farbe 2",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848172933511",
+     "name": "Beige"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848172966279",
+     "name": "Rot"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652548755847",
+   "name": "Ausführung",
+   "position": 3,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848172999047",
+     "name": "EU-Schlüsselschalter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848173031815",
+     "name": "US-Schlüsselschalter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848173064583",
+     "name": "EU-Zugschalter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848173097351",
+     "name": "US-Zugschalter"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122497548679",
+   "title": "Einstellbare LED / Beige / EU-Schlüsselschalter",
+   "sku": "CJSN316202302BY",
+   "position": 1,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057913942407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497581447",
+   "title": "Einstellbare LED / Beige / US-Schlüsselschalter",
+   "sku": "CJSN316202303CX",
+   "position": 2,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057913975175",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497614215",
+   "title": "Einstellbare LED / Beige / EU-Zugschalter",
+   "sku": "CJSN316202304DW",
+   "position": 3,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914007943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497646983",
+   "title": "Einstellbare LED / Beige / US-Zugschalter",
+   "sku": "CJSN316202305EV",
+   "position": 4,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914040711",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497679751",
+   "title": "Einstellbare LED / Rot / EU-Schlüsselschalter",
+   "sku": "CJSN316202306FU",
+   "position": 5,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914073479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497712519",
+   "title": "Einstellbare LED / Rot / US-Schlüsselschalter",
+   "sku": "CJSN316202307GT",
+   "position": 6,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914106247",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497745287",
+   "title": "Einstellbare LED / Rot / EU-Zugschalter",
+   "sku": "CJSN316202308HS",
+   "position": 7,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914139015",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497778055",
+   "title": "Einstellbare LED / Rot / US-Zugschalter",
+   "sku": "CJSN316202309IR",
+   "position": 8,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Einstellbare LED"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914171783",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497810823",
+   "title": "Lichtwechsel / Beige / EU-Schlüsselschalter",
+   "sku": "CJSN316202310JQ",
+   "position": 9,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914204551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497843591",
+   "title": "Lichtwechsel / Beige / US-Schlüsselschalter",
+   "sku": "CJSN316202311KP",
+   "position": 10,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914237319",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497876359",
+   "title": "Lichtwechsel / Beige / EU-Zugschalter",
+   "sku": "CJSN316202312LO",
+   "position": 11,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914270087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497909127",
+   "title": "Lichtwechsel / Beige / US-Zugschalter",
+   "sku": "CJSN316202313MN",
+   "position": 12,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914302855",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497941895",
+   "title": "Lichtwechsel / Rot / EU-Schlüsselschalter",
+   "sku": "CJSN316202314NM",
+   "position": 13,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914335623",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122497974663",
+   "title": "Lichtwechsel / Rot / US-Schlüsselschalter",
+   "sku": "CJSN316202315OL",
+   "position": 14,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914368391",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498007431",
+   "title": "Lichtwechsel / Rot / EU-Zugschalter",
+   "sku": "CJSN316202316PK",
+   "position": 15,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914401159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498040199",
+   "title": "Lichtwechsel / Rot / US-Zugschalter",
+   "sku": "CJSN316202317QJ",
+   "position": 16,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lichtwechsel"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914433927",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498072967",
+   "title": "Warmes Licht / Beige / EU-Schlüsselschalter",
+   "sku": "CJSN316202318RI",
+   "position": 17,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914466695",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498105735",
+   "title": "Warmes Licht / Beige / US-Schlüsselschalter",
+   "sku": "CJSN316202319SH",
+   "position": 18,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914499463",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498138503",
+   "title": "Warmes Licht / Beige / EU-Zugschalter",
+   "sku": "CJSN316202320TG",
+   "position": 19,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914532231",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498171271",
+   "title": "Warmes Licht / Beige / US-Zugschalter",
+   "sku": "CJSN316202321UF",
+   "position": 20,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77434838319495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914564999",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498204039",
+   "title": "Warmes Licht / Rot / EU-Schlüsselschalter",
+   "sku": "CJSN316202322VE",
+   "position": 21,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914597767",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498236807",
+   "title": "Warmes Licht / Rot / US-Schlüsselschalter",
+   "sku": "CJSN316202323WD",
+   "position": 22,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Schlüsselschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914630535",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498269575",
+   "title": "Warmes Licht / Rot / EU-Zugschalter",
+   "sku": "CJSN316202324XC",
+   "position": 23,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914663303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122498302343",
+   "title": "Warmes Licht / Rot / US-Zugschalter",
+   "sku": "CJSN316202325YB",
+   "position": 24,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmes Licht"
+    },
+    {
+     "name": "Farbe 2",
+     "value": "Rot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Zugschalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958663242119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057914696071",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1250.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,605 @@
+{
+ "id": "gid://shopify/Product/15508396736897",
+ "title": "Bluetooth Beistelltisch mit Wireless Charging",
+ "handle": "bluetooth-beistelltisch-mit-wireless-charging-027072",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-moebel-hocker-tische",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser innovative Beistelltisch vereint elegantes Design mit moderner Technik. Er dient nicht nur als stilvolle Ablagefläche, sondern auch als leistungsstarker Bluetooth-Lautsprecher und kabellose Ladestation. Mit seiner runden Form und dem Holzgehäuse fügt er sich nahtlos in jedes Wohnambiente ein. Geniesse deine Lieblingsmusik über die 5.1-Kanal-Lautsprecher und lade gleichzeitig dein Smartphone bequem auf.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Bluetooth 5.0 Konnektivität für einfache Verbindung</li>\n<li>Integrierte Wireless-Charging-Funktion (kabelloses Laden)</li>\n<li>20W Ausgangsleistung für klaren Sound</li>\n<li>8 Stunden Wiedergabezeit</li>\n<li>Unterstützt SD-Karten und App-Steuerung</li>\n<li>Robustes Gehäuse aus Holz</li>\n<li>Kompakte Grösse: 39 x 39 x 60 cm</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17955321971073",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799734948231",
+     "name": "Walnuss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799734980999",
+     "name": "Weisswachs"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799735013767",
+     "name": "Sandelholz Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649422885255",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799735046535",
+     "name": "EU-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799735079303",
+     "name": "US-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799735112071",
+     "name": "UK-Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948091670919",
+   "title": "Walnuss / EU-Stecker",
+   "sku": "CJZN107628701AZ",
+   "position": 1,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Walnuss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865122689"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440579463",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "136.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091703687",
+   "title": "Walnuss / US-Stecker",
+   "sku": "CJZN107628702BY",
+   "position": 2,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Walnuss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865286529"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440612231",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "136.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091736455",
+   "title": "Walnuss / UK-Stecker",
+   "sku": "CJZN107628703CX",
+   "position": 3,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Walnuss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "UK-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865188225"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440644999",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "136.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091769223",
+   "title": "Weisswachs / EU-Stecker",
+   "sku": "CJZN107628704DW",
+   "position": 4,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weisswachs"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865352065"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440677767",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "130.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091801991",
+   "title": "Weisswachs / US-Stecker",
+   "sku": "CJZN107628705EV",
+   "position": 5,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weisswachs"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865352065"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440710535",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "130.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091834759",
+   "title": "Weisswachs / UK-Stecker",
+   "sku": "CJZN107628706FU",
+   "position": 6,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weisswachs"
+    },
+    {
+     "name": "Ausführung",
+     "value": "UK-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865352065"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440743303",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "130.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091867527",
+   "title": "Sandelholz Schwarz / UK-Stecker",
+   "sku": "CJZN107628707GT",
+   "position": 7,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sandelholz Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "UK-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865319297"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440776071",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "130.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091900295",
+   "title": "Sandelholz Schwarz / EU-Stecker",
+   "sku": "CJZN107628708HS",
+   "position": 8,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sandelholz Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865319297"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440808839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "130.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948091933063",
+   "title": "Sandelholz Schwarz / US-Stecker",
+   "sku": "CJZN107628709IR",
+   "position": 9,
+   "price": "168.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Sandelholz Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612865319297"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934440841607",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "130.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 5520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

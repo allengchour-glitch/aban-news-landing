@@ -73,3 +73,6 @@ Erst prüfen, dass die Messung des Kollektionstext-Versuchs vom 28.12. erledigt 
 
 ## trig_01NxxV8PJhKDgsn7TkRFcuKW — einmal 08.01.2027 09:23 UTC — Google-Seite-1-Runde nachmessen
 dropship/seite1-2212/*/BERICHT.md: Search Console 23.12.–05.01. gegen 22.11.–19.12. (Wanderschuhe ohne 16.–18.12.). Zweite Messung 22.01. anlegen.
+
+## trig_01QniLWVq5gSiAomRDTtctYy · Index-Klick 16:26 Zürich, täglich
+Betreiber-Seite (ArtifactData index/heute und klick/index_<Datum>) lesen. Abgehakt oder keine Liste: nur «—». Sonst eine Zeile «Das Kontingent ist frei: 10 Seiten beantragen» mit Link, dazu dieselbe Zeile per automation/betreiber_push.py. Andere Uhrzeit auf sein Wort per update_trigger. Keine weiteren Aktionen.

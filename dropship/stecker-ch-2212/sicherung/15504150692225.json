@@ -1,0 +1,216 @@
+{
+ "id": "gid://shopify/Product/15504150692225",
+ "title": "Multifunktionaler 3-in-1 Lockenstab",
+ "handle": "multifunktionaler-3-in-1-lockenstab-165504",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses multifunktionale 3-in-1 Haarstyling-Gerät ist ein wahrer Alleskönner für deine Frisur. Ob definierte Locken, sanfte Wellen oder glattes Haar – mit dem Twisted Splint gelingt dir jeder Look mühelos. Das Gerät ist in einem eleganten Goldton gehalten und passt perfekt in jedes Badezimmer. Dank seines geringen Gewichts und der kompakten Grösse ist es auch ideal für Reisen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Multifunktionales 3-in-1 Design (Twisted Splint)</li>\n<li>Elegante goldene Farbe</li>\n<li>Erhältlich mit verschiedenen Stecker-Spezifikationen (US, UK, AU)</li>\n<li>Kompakte Abmessungen der Farbverpackung: 35 x 4.5 x 7.5 cm</li>\n<li>Leichtgewicht mit 348 Gramm Nettogewicht (Gerät)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17950591549825",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58709616198023",
+     "name": "Britische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709616230791",
+     "name": "Europäische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709616263559",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67866207125895",
+   "title": "Britische Norm",
+   "sku": "CJJF125665701AZ",
+   "position": 1,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Britische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70586369114497"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882796769671",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 432.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866207158663",
+   "title": "Europäische Norm",
+   "sku": "CJJF125665703CX",
+   "position": 2,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Europäische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70586369114497"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882796802439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 432.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866207191431",
+   "title": "Australische Norm",
+   "sku": "CJJF125665704DW",
+   "position": 3,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70586369114497"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882796835207",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 432.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

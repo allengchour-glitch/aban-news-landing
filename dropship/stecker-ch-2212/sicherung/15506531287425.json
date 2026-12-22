@@ -1,0 +1,274 @@
+{
+ "id": "gid://shopify/Product/15506531287425",
+ "title": "Smart Aromatherapie-Diffusor mit App-Steuerung",
+ "handle": "smart-aromatherapie-diffusor-mit-app-steuerung-bc39eb",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "kat-aroma",
+  "pflege",
+  "sort-aroma-diffuser-duftlampen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Wellness & Aromatherapie",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser intelligente Aromatherapie-Diffusor schafft eine angenehme Atmosphäre in deinem Zuhause oder Büro. Mit seinem 350 ml Wassertank sorgt er für 10 bis 15 Stunden kontinuierlichen Betrieb und dient gleichzeitig als Luftbefeuchter. Dank Ultraschall-Technologie arbeitet das Gerät besonders leise. Über die intuitive Bluetooth-App steuerst du bequem alle Funktionen wie Timer, Nebelintensität, Licht und Musik direkt von deinem Smartphone aus. Füge einfach ein paar Tropfen ätherisches Öl hinzu, um einen wunderbaren Duft zu verbreiten und geniesse die entspannende Wirkung.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kabellose Bluetooth-App-Steuerung (bis zu 10 Meter Reichweite)</li>\n<li>Timer-Einstellung und Nebelregulierung über die App</li>\n<li>Integrierter Musik-Player und Stimmungslicht mit 7 Farben</li>\n<li>350 ml Wassertank für lange Betriebsdauer (10-15 Stunden)</li>\n<li>Flüsterleise dank Ultraschall-Technologie</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17953223344513",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688483207",
+     "name": "UK Eichenstecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688515975",
+     "name": "EU Eichenmaserung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688548743",
+     "name": "US Eichenmaserung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688581511",
+     "name": "AU Eichenstecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948033147271",
+   "title": "UK Eichenstecker",
+   "sku": "CJBJMRMB00036-UK Oak plug",
+   "position": 1,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK Eichenstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70604000330113"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934382055815",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948033180039",
+   "title": "EU Eichenmaserung",
+   "sku": "CJBJMRMB00036-EU Oak grain",
+   "position": 2,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU Eichenmaserung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949729374599"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934382088583",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948033212807",
+   "title": "US Eichenmaserung",
+   "sku": "CJBJMRMB00036-US Oak grain",
+   "position": 3,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "US Eichenmaserung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949729374599"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934382121351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948033245575",
+   "title": "AU Eichenstecker",
+   "sku": "CJBJMRMB00036-AU Oak plug",
+   "position": 4,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "AU Eichenstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70604000330113"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934382154119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

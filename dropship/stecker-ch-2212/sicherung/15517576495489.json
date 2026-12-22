@@ -1,0 +1,2135 @@
+{
+ "id": "gid://shopify/Product/15517576495489",
+ "title": "Elektrischer Essenswärmer und Reiskocher",
+ "handle": "elektrischer-essenswarmer-und-reiskocher-629600",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "sort-kuechengeraete",
+  "sort-reiskocher-dampfgarer",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser elektrische Essenswärmer und Reiskocher ist ideal für alle, die unterwegs nicht auf eine warme Mahlzeit verzichten möchten. Mit seiner kompakten Grösse und der einfachen Handhabung eignet er sich perfekt für Büro, Reisen oder Ausflüge. Das Gerät ist für 1–2 Personen ausgelegt und hält deine Speisen stets auf der richtigen Temperatur. Dank des herausnehmbaren Innentopfs aus Edelstahl ist die Reinigung kinderleicht. </p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistung: 200 W</li>\n<li>Spannung: 220 V</li>\n<li>Material Innentopf: Edelstahl</li>\n<li>Material Ventil: Kunststoff</li>\n<li>Geeignet für: 1–2 Personen</li>\n<li>Erhältlich in Grau und Pink</li>\n<li>Optionale Sets mit Besteck-Entkalker, Scheuerschwamm und Aufbewahrungstasche</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17965725122945",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991128455",
+     "name": "Grau Mit Waschmittel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991161223",
+     "name": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991193991",
+     "name": "Grau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991226759",
+     "name": "Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649439433095",
+   "name": "Leistung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991259527",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991292295",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991325063",
+     "name": "UK"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991357831",
+     "name": "US"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649439465863",
+   "name": "Ausführung",
+   "position": 3,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991390599",
+     "name": "Einzelschicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799991423367",
+     "name": "Doppelschicht"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948186534279",
+   "title": "Grau Mit Waschmittel / CN / Einzelschicht",
+   "sku": "CJYD275245802BY",
+   "position": 1,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108877185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535442823",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186567047",
+   "title": "Grau Mit Waschmittel / CN / Doppelschicht",
+   "sku": "CJYD275245803CX",
+   "position": 2,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109041025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535475591",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186599815",
+   "title": "Grau Mit Waschmittel / EU / Einzelschicht",
+   "sku": "CJYD275245804DW",
+   "position": 3,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108877185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535508359",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186632583",
+   "title": "Grau Mit Waschmittel / EU / Doppelschicht",
+   "sku": "CJYD275245805EV",
+   "position": 4,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109041025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535541127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186665351",
+   "title": "Grau Mit Waschmittel / UK / Einzelschicht",
+   "sku": "CJYD275245806FU",
+   "position": 5,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108877185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535573895",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186698119",
+   "title": "Grau Mit Waschmittel / UK / Doppelschicht",
+   "sku": "CJYD275245807GT",
+   "position": 6,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109041025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535606663",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186730887",
+   "title": "Grau Mit Waschmittel / US / Einzelschicht",
+   "sku": "CJYD275245808HS",
+   "position": 7,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108877185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535639431",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186763655",
+   "title": "Grau Mit Waschmittel / US / Doppelschicht",
+   "sku": "CJYD275245809IR",
+   "position": 8,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Waschmittel"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109041025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535672199",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186796423",
+   "title": "Grau Mit Aufbewahrungstasche / CN / Einzelschicht",
+   "sku": "CJYD275245810JQ",
+   "position": 9,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109008257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535704967",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186829191",
+   "title": "Grau Mit Aufbewahrungstasche / CN / Doppelschicht",
+   "sku": "CJYD275245811KP",
+   "position": 10,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109073793"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535737735",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186861959",
+   "title": "Grau Mit Aufbewahrungstasche / EU / Einzelschicht",
+   "sku": "CJYD275245812LO",
+   "position": 11,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109008257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535770503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186894727",
+   "title": "Grau Mit Aufbewahrungstasche / EU / Doppelschicht",
+   "sku": "CJYD275245813MN",
+   "position": 12,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109073793"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535803271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186927495",
+   "title": "Grau Mit Aufbewahrungstasche / UK / Einzelschicht",
+   "sku": "CJYD275245814NM",
+   "position": 13,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109008257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535836039",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186960263",
+   "title": "Grau Mit Aufbewahrungstasche / UK / Doppelschicht",
+   "sku": "CJYD275245815OL",
+   "position": 14,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109073793"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535868807",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948186993031",
+   "title": "Grau Mit Aufbewahrungstasche / US / Einzelschicht",
+   "sku": "CJYD275245816PK",
+   "position": 15,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109008257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535901575",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187025799",
+   "title": "Grau Mit Aufbewahrungstasche / US / Doppelschicht",
+   "sku": "CJYD275245817QJ",
+   "position": 16,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau Mit Aufbewahrungstasche"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109073793"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535934343",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187058567",
+   "title": "Grau / CN / Einzelschicht",
+   "sku": "CJYD275245818RI",
+   "position": 17,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109172097"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535967111",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.53"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187091335",
+   "title": "Grau / CN / Doppelschicht",
+   "sku": "CJYD275245819SH",
+   "position": 18,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109204865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934535999879",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187124103",
+   "title": "Grau / EU / Einzelschicht",
+   "sku": "CJYD275245820TG",
+   "position": 19,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109172097"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536032647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187156871",
+   "title": "Grau / EU / Doppelschicht",
+   "sku": "CJYD275245821UF",
+   "position": 20,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109204865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536065415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187189639",
+   "title": "Grau / UK / Einzelschicht",
+   "sku": "CJYD275245822VE",
+   "position": 21,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109172097"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536098183",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187222407",
+   "title": "Grau / UK / Doppelschicht",
+   "sku": "CJYD275245823WD",
+   "position": 22,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109204865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536130951",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187255175",
+   "title": "Grau / US / Einzelschicht",
+   "sku": "CJYD275245824XC",
+   "position": 23,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109172097"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536163719",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187287943",
+   "title": "Grau / US / Doppelschicht",
+   "sku": "CJYD275245825YB",
+   "position": 24,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Grau"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109204865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536196487",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187320711",
+   "title": "Rosa / CN / Einzelschicht",
+   "sku": "CJYD275245826ZA",
+   "position": 25,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108320129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536229255",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.53"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187353479",
+   "title": "Rosa / CN / Doppelschicht",
+   "sku": "CJYD275245827AZ",
+   "position": 26,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109139329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536262023",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187386247",
+   "title": "Rosa / EU / Einzelschicht",
+   "sku": "CJYD275245828BY",
+   "position": 27,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108320129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536294791",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187419015",
+   "title": "Rosa / EU / Doppelschicht",
+   "sku": "CJYD275245829CX",
+   "position": 28,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109139329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536327559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187451783",
+   "title": "Rosa / UK / Einzelschicht",
+   "sku": "CJYD275245830DW",
+   "position": 29,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108320129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536360327",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187484551",
+   "title": "Rosa / UK / Doppelschicht",
+   "sku": "CJYD275245831EV",
+   "position": 30,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "UK"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109139329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536393095",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187517319",
+   "title": "Rosa / US / Einzelschicht",
+   "sku": "CJYD275245832FU",
+   "position": 31,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Einzelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686108320129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536425863",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948187550087",
+   "title": "Rosa / US / Doppelschicht",
+   "sku": "CJYD275245833GT",
+   "position": 32,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Rosa"
+    },
+    {
+     "name": "Leistung",
+     "value": "US"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Doppelschicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70686109139329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934536458631",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

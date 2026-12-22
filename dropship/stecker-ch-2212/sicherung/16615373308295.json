@@ -1,0 +1,272 @@
+{
+ "id": "gid://shopify/Product/16615373308295",
+ "title": "Auto-Stromwandler 12V auf 220V",
+ "handle": "auto-stromwandler-12v-auf-220v-2f1b30",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "sort-starthilfe-batterie-wandler",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für den Einsatz unterwegs wandelt dieser Stromwandler 12V Gleichstrom in 110V Wechselstrom und 5V USB-Ausgang um. Die Nennleistung von 150W versorgt verschiedene elektrische Geräte wie Mobiltelefone, Fernseher und Digitalkameras mit Strom. Er ist eine gute Wahl für Reisen und Unterhaltung.</p><p>Das Gerät hat eine Eingangsspannung von 12V DC und eine Ausgangsspannung von 110V. Der USB-Ausgang liefert 5V bei 0.5A. Die maximale Leistung beträgt 200W. Es ist aus Kunststoff und Elektronik gefertigt und misst ca. 115 x 65 x 41 mm.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Schutz vor Unter- und Überspannung</li>\n<li>Überstrom- und Kurzschlussschutz</li>\n<li>Kompaktes Design in Schwarz-Rot</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 145 g</li>\n<li>\n<strong>Leistung:</strong> 150W</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19563390960007",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58678766698887",
+     "name": "110V2.1A"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678766731655",
+     "name": "220V2.1A"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678766764423",
+     "name": "220V0.5A"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678766797191",
+     "name": "110V0.5A"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67843862528391",
+   "title": "110V2.1A",
+   "sku": "CJXFLPJY00139-110V2.1A",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "110V2.1A"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77495082811783"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69839566373255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 165.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843862561159",
+   "title": "220V2.1A",
+   "sku": "CJXFLPJY00139-220V2.1A",
+   "position": 2,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "220V2.1A"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77495082811783"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69839566406023",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 165.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843862593927",
+   "title": "220V0.5A",
+   "sku": "CJXFLPJY00139-220V0.5A",
+   "position": 3,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "220V0.5A"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77495082811783"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69839566438791",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 165.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843862626695",
+   "title": "110V0.5A",
+   "sku": "CJXFLPJY00139-110V0.5A",
+   "position": 4,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "110V0.5A"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77495082811783"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69839566471559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 165.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

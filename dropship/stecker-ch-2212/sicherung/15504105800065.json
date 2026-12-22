@@ -1,0 +1,1406 @@
+{
+ "id": "gid://shopify/Product/15504105800065",
+ "title": "Smarter Futterautomat mit Timer und App",
+ "handle": "smarter-futterautomat-mit-timer-und-app-629500",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "katze",
+  "pet",
+  "sort-haustier",
+  "sort-tier-futterautomaten",
+  "sort-tier-futterautomaten-smart",
+  "sort-tier-technik",
+  "such-futterautomat",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser intelligente Futterautomat wurde entwickelt, um die Fütterungszeiten für deine Katze oder deinen Hund präzise zu steuern. Er sorgt dafür, dass dein Haustier auch bei deiner Abwesenheit regelmässig und pünktlich gefüttert wird. Die Steuerung erfolgt bequem über eine Wi-Fi-App, die dir volle Flexibilität bietet, die Fütterungspläne jederzeit und überall anzupassen. So kannst du sicherstellst, dass dein Liebling stets optimal versorgt ist.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatische Fütterung mit programmierbarem Timer</li>\n<li>Fernsteuerung via Wi-Fi und App</li>\n<li>Geeignet für Katzen und Hunde</li>\n<li>Erhältlich in verschiedenen Steckerstandards (ohne Adapter, US, CN, EU, UK, AU, KR, JP)</li>\n<li>Material: Komplettes Set für automatische Fütterung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17950528635265",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030056839",
+     "name": "Kein Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030089607",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030122375",
+     "name": "Eu"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030155143",
+     "name": "KR"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649447821703",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030187911",
+     "name": "Knopfstil Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030220679",
+     "name": "Knopf Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030253447",
+     "name": "WiFi Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030286215",
+     "name": "WiFi Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030318983",
+     "name": "Video Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800030351751",
+     "name": "Video Weiss"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948238209415",
+   "title": "Kein Adapter / Knopfstil Weiss",
+   "sku": "CJYD212524901AZ",
+   "position": 1,
+   "price": "61.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kein Adapter"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopfstil Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790366081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587117959",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "39.76"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238242183",
+   "title": "Kein Adapter / Knopf Schwarz",
+   "sku": "CJYD212524902BY",
+   "position": 2,
+   "price": "61.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kein Adapter"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopf Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790333313"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587150727",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "39.76"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238274951",
+   "title": "Kein Adapter / WiFi Weiss",
+   "sku": "CJYD212524903CX",
+   "position": 3,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kein Adapter"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790267777"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587183495",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238307719",
+   "title": "Kein Adapter / WiFi Schwarz",
+   "sku": "CJYD212524904DW",
+   "position": 4,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kein Adapter"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790398849"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587216263",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238340487",
+   "title": "CN / Knopfstil Weiss",
+   "sku": "CJYD212524909IR",
+   "position": 5,
+   "price": "62.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopfstil Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790366081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587249031",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238373255",
+   "title": "CN / Knopf Schwarz",
+   "sku": "CJYD212524910JQ",
+   "position": 6,
+   "price": "62.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopf Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790333313"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587281799",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238406023",
+   "title": "CN / WiFi Weiss",
+   "sku": "CJYD212524911KP",
+   "position": 7,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790267777"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587314567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238438791",
+   "title": "CN / WiFi Schwarz",
+   "sku": "CJYD212524912LO",
+   "position": 8,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790398849"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587347335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238471559",
+   "title": "Eu / Knopfstil Weiss",
+   "sku": "CJYD212524913MN",
+   "position": 9,
+   "price": "62.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eu"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopfstil Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790366081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587380103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238504327",
+   "title": "Eu / Knopf Schwarz",
+   "sku": "CJYD212524914NM",
+   "position": 10,
+   "price": "62.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eu"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopf Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790333313"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587412871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238537095",
+   "title": "Eu / WiFi Weiss",
+   "sku": "CJYD212524915OL",
+   "position": 11,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eu"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790267777"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587445639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238569863",
+   "title": "Eu / WiFi Schwarz",
+   "sku": "CJYD212524916PK",
+   "position": 12,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eu"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790398849"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587478407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238602631",
+   "title": "KR / Knopfstil Weiss",
+   "sku": "CJYD212524925YB",
+   "position": 13,
+   "price": "62.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "KR"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopfstil Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790366081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587511175",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238635399",
+   "title": "KR / Knopf Schwarz",
+   "sku": "CJYD212524926ZA",
+   "position": 14,
+   "price": "62.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "KR"
+    },
+    {
+     "name": "Modell",
+     "value": "Knopf Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790333313"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587543943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238668167",
+   "title": "KR / WiFi Weiss",
+   "sku": "CJYD212524927AZ",
+   "position": 15,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "KR"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790267777"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587576711",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238700935",
+   "title": "KR / WiFi Schwarz",
+   "sku": "CJYD212524928BY",
+   "position": 16,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "KR"
+    },
+    {
+     "name": "Modell",
+     "value": "WiFi Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790398849"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587609479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238733703",
+   "title": "CN / Video Schwarz",
+   "sku": "CJYD212524935IR",
+   "position": 17,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Modell",
+     "value": "Video Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790169473"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587642247",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1120.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238766471",
+   "title": "CN / Video Weiss",
+   "sku": "CJYD212524936JQ",
+   "position": 18,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Modell",
+     "value": "Video Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790300545"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587675015",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1120.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238799239",
+   "title": "Eu / Video Schwarz",
+   "sku": "CJYD212524937KP",
+   "position": 19,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eu"
+    },
+    {
+     "name": "Modell",
+     "value": "Video Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790169473"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587707783",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1120.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238832007",
+   "title": "Eu / Video Weiss",
+   "sku": "CJYD212524938LO",
+   "position": 20,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eu"
+    },
+    {
+     "name": "Modell",
+     "value": "Video Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790300545"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587740551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1120.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238864775",
+   "title": "KR / Video Schwarz",
+   "sku": "CJYD212524941OL",
+   "position": 21,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "KR"
+    },
+    {
+     "name": "Modell",
+     "value": "Video Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790169473"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587773319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1120.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948238897543",
+   "title": "KR / Video Weiss",
+   "sku": "CJYD212524942PK",
+   "position": 22,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "KR"
+    },
+    {
+     "name": "Modell",
+     "value": "Video Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70585790300545"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934587806087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1120.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,300 @@
+{
+ "id": "gid://shopify/Product/15522210644353",
+ "title": "YG530 Mini Beamer mit Smartphone-Synchronisation",
+ "handle": "yg530-mini-beamer-mit-smartphone-synchronisati-294400",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "menue-kern-0906",
+  "natel",
+  "sort-beamer-heimprojektoren",
+  "sort-beamer-mini-tragbar",
+  "sort-beamer-wlan-smart",
+  "such-projektor",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der YG530 Mini Beamer ist ein kompakter und leichter Projektor, der sich ideal für den mobilen Einsatz eignet. Mit einem Gewicht von nur 0.95 kg und einer Leistung von 50 Watt lässt er sich mühelos transportieren und schnell in Betrieb nehmen. Er projiziert Inhalte in einer Auflösung von 1024x600 Pixeln und bietet Projektionsgrössen von 30 bis 138 Zoll.</p><p>Besonders praktisch ist die drahtlose Synchronisationsfunktion, die es dir ermöglicht, den Bildschirminhalt deines Smartphones direkt auf die Leinwand zu übertragen. Erhältlich in Schwarz oder Weiss, passt dieser Beamer in jedes Setup. Im Lieferumfang ist der Projektor enthalten, Netzadapter sind für verschiedene Regionen (China, Amerika, Europa, Grossbritannien, Australien) verfügbar.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompaktes Design und geringes Gewicht (0.95 kg)</li>\n<li>Drahtlose Smartphone-Synchronisation für einfache Bildschirmübertragung</li>\n<li>Unterstützt Projektionsgrössen von 30 bis 138 Zoll</li>\n<li>Verfügbar in Schwarz und Weiss</li>\n<li>Auflösung von 1024x600 Pixeln für klare Bilder</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17971597640065",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756405494151",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756405526919",
+     "name": "Weiss"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643604140423",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756405559687",
+     "name": "Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756405592455",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874352759175",
+   "title": "Schwarz / Chinesisch",
+   "sku": "CJTY129223101AZ",
+   "position": 1,
+   "price": "101.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746499252609"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891075572103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874352791943",
+   "title": "Schwarz / EU",
+   "sku": "CJTY129223103CX",
+   "position": 2,
+   "price": "101.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746499252609"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891075604871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874352824711",
+   "title": "Weiss / Chinesisch",
+   "sku": "CJTY129223106FU",
+   "position": 3,
+   "price": "101.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746499285377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891075637639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874352857479",
+   "title": "Weiss / EU",
+   "sku": "CJTY129223108HS",
+   "position": 4,
+   "price": "101.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70746499285377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891075670407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

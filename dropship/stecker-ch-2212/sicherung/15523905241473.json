@@ -1,0 +1,1707 @@
+{
+ "id": "gid://shopify/Product/15523905241473",
+ "title": "6L Mini-Kühlschrank für Getränke",
+ "handle": "6l-mini-kuhlschrank-fur-getranke-629400",
+ "status": "ACTIVE",
+ "tags": [
+  "aufbewahrung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "organizer",
+  "sort-kuechengeraete",
+  "sort-kuechengeraete-weitere",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser kompakte Kühlschrank hält deine Getränke kühl, ob im Auto oder zu Hause. Er hat ein Fassungsvermögen von 6 Litern. Die Leistung beträgt 18-30W bei einer Nennspannung von 90-240V oder 12V DC. Das Gehäuse ist aus PP-Material gefertigt. Die Grösse des Geräts ist 180 x 240 x 250 mm. Im Lieferumfang sind der Kühlschrank, eine Anleitung, Kabel und ein Regal enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>6 Liter Fassungsvermögen</li>\n<li>Betrieb mit 90-240V oder 12V</li>\n<li>Gehäuse aus PP-Material</li>\n<li>Betriebsfeuchtigkeit 10–80 % RH</li>\n<li>Inklusive Regal und Kabel</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.8 kg</li>\n<li>\n<strong>Leistung:</strong> 18-30W</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17973804204417",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808446855",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808479623",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808512391",
+     "name": "Grau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808545159",
+     "name": "Innenlampe Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808577927",
+     "name": "Innenlicht Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808610695",
+     "name": "Innenlampe Grau"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649434780039",
+   "name": "Anschluss",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808643463",
+     "name": "USB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808676231",
+     "name": "National Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808708999",
+     "name": "Sundial"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808741767",
+     "name": "European Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799808774535",
+     "name": "Australian Regulations"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948170838407",
+   "title": "Weiss / USB",
+   "sku": "CJYD205920001AZ",
+   "position": 1,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519746951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "42.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948170871175",
+   "title": "Weiss / National Standard",
+   "sku": "CJYD205920002BY",
+   "position": 2,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "National Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519779719",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948170903943",
+   "title": "Weiss / Sundial",
+   "sku": "CJYD205920004DW",
+   "position": 3,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Sundial"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519812487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948170936711",
+   "title": "Weiss / European Standard",
+   "sku": "CJYD205920005EV",
+   "position": 4,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "European Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519845255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948170969479",
+   "title": "Weiss / Australian Regulations",
+   "sku": "CJYD205920007GT",
+   "position": 5,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Australian Regulations"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519878023",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171002247",
+   "title": "Rosa / USB",
+   "sku": "CJYD205920008HS",
+   "position": 6,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519910791",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "42.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171035015",
+   "title": "Rosa / National Standard",
+   "sku": "CJYD205920009IR",
+   "position": 7,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "National Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519943559",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171067783",
+   "title": "Rosa / Sundial",
+   "sku": "CJYD205920011KP",
+   "position": 8,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Sundial"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934519976327",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171100551",
+   "title": "Rosa / European Standard",
+   "sku": "CJYD205920012LO",
+   "position": 9,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "European Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520009095",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171133319",
+   "title": "Rosa / Australian Regulations",
+   "sku": "CJYD205920014NM",
+   "position": 10,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Australian Regulations"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520041863",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171166087",
+   "title": "Grau / USB",
+   "sku": "CJYD205920015OL",
+   "position": 11,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520074631",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "42.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171198855",
+   "title": "Grau / National Standard",
+   "sku": "CJYD205920016PK",
+   "position": 12,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "National Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520107399",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171231623",
+   "title": "Grau / Sundial",
+   "sku": "CJYD205920018RI",
+   "position": 13,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Sundial"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520140167",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171264391",
+   "title": "Grau / European Standard",
+   "sku": "CJYD205920019SH",
+   "position": 14,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "European Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520172935",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171297159",
+   "title": "Grau / Australian Regulations",
+   "sku": "CJYD205920021UF",
+   "position": 15,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Australian Regulations"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520205703",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171329927",
+   "title": "Innenlampe Weiss / National Standard",
+   "sku": "CJYD205920022VE",
+   "position": 16,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "National Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520238471",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171362695",
+   "title": "Innenlampe Weiss / Sundial",
+   "sku": "CJYD205920024XC",
+   "position": 17,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Sundial"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520271239",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171395463",
+   "title": "Innenlampe Weiss / European Standard",
+   "sku": "CJYD205920025YB",
+   "position": 18,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "European Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520304007",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171428231",
+   "title": "Innenlampe Weiss / Australian Regulations",
+   "sku": "CJYD205920027AZ",
+   "position": 19,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Weiss"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Australian Regulations"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787046279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520336775",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.01"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171460999",
+   "title": "Innenlicht Rosa / National Standard",
+   "sku": "CJYD205920028BY",
+   "position": 20,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlicht Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "National Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520369543",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171493767",
+   "title": "Innenlicht Rosa / Sundial",
+   "sku": "CJYD205920030DW",
+   "position": 21,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlicht Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Sundial"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520402311",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171526535",
+   "title": "Innenlicht Rosa / European Standard",
+   "sku": "CJYD205920031EV",
+   "position": 22,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlicht Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "European Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520435079",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171559303",
+   "title": "Innenlicht Rosa / Australian Regulations",
+   "sku": "CJYD205920033GT",
+   "position": 23,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlicht Rosa"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Australian Regulations"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787079047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520467847",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.01"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171592071",
+   "title": "Innenlampe Grau / National Standard",
+   "sku": "CJYD205920034HS",
+   "position": 24,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "National Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520500615",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171624839",
+   "title": "Innenlampe Grau / Sundial",
+   "sku": "CJYD205920036JQ",
+   "position": 25,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Sundial"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520533383",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171657607",
+   "title": "Innenlampe Grau / European Standard",
+   "sku": "CJYD205920037KP",
+   "position": 26,
+   "price": "57.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "European Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520566151",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948171690375",
+   "title": "Innenlampe Grau / Australian Regulations",
+   "sku": "CJYD205920039MN",
+   "position": 27,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Innenlampe Grau"
+    },
+    {
+     "name": "Anschluss",
+     "value": "Australian Regulations"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949787111815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934520598919",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.01"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1850.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {
+  "gid://shopify/ProductOption/19649434780039": "Type d’alimentation"
+ }
+}

@@ -1,0 +1,418 @@
+{
+ "id": "gid://shopify/Product/16617706553735",
+ "title": "Stossstangen-Reparaturmaschine",
+ "handle": "stossstangen-reparaturmaschine-14fb8a",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "heimwerken",
+  "neu",
+  "neuheit",
+  "sort-auto-reparatur-karosseriewerkzeug",
+  "sort-werkzeug-elektro",
+  "varianten-nachgezogen-1025",
+  "werkzeug"
+ ],
+ "productType": "Werkzeug & Heimwerken",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die Reparatur von Kunststoffteilen an Fahrzeugen verwendest du diese Stossstangen-Reparaturmaschine. Das Modell HPW ist eine multifunktionale Kunststoff-Reparaturmaschine. Sie wird mit einer Wechselstromversorgung von 115 V oder 230 V betrieben. Der maximale Eingangsstrom beträgt 2 A, während der Ausgangsstrom zwischen 7 und 45 A liegt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Umweltfreundliches Design</li>\n<li>Modellbezeichnung: HPW</li>\n<li>Einfache Handhabung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.5 kg</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19566193410439",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58746261111175",
+     "name": "Schwarz EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58746261143943",
+     "name": "Schwarz US"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19642885439879",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58746261176711",
+     "name": "K13523US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58746261209479",
+     "name": "K13523EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58746261242247",
+     "name": "K13820EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67871902957959",
+   "title": "Schwarz EU / K13523US",
+   "sku": "CJJZGJSD00521-Black EU-K13523US",
+   "position": 1,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz EU"
+    },
+    {
+     "name": "Modell",
+     "value": "K13523US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77921146208647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888597459335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67871902990727",
+   "title": "Schwarz US / K13523EU",
+   "sku": "CJJZGJSD00521-Black US-K13523EU",
+   "position": 2,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz US"
+    },
+    {
+     "name": "Modell",
+     "value": "K13523EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77921146208647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888597492103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67871903023495",
+   "title": "Schwarz US / K13523US",
+   "sku": "CJJZGJSD00521-Black US-K13523US",
+   "position": 3,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz US"
+    },
+    {
+     "name": "Modell",
+     "value": "K13523US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77921146208647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888597524871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67871903056263",
+   "title": "Schwarz EU / K13820EU",
+   "sku": "CJJZGJSD00521-Black EU-K13820EU",
+   "position": 4,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz EU"
+    },
+    {
+     "name": "Modell",
+     "value": "K13820EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77921146208647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888597557639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67871903089031",
+   "title": "Schwarz US / K13820EU",
+   "sku": "CJJZGJSD00521-Black US-K13820EU",
+   "position": 5,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz US"
+    },
+    {
+     "name": "Modell",
+     "value": "K13820EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77921146208647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888597590407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67871903121799",
+   "title": "Schwarz EU / K13523EU",
+   "sku": "CJJZGJSD00521-Black EU-K13523EU",
+   "position": 6,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz EU"
+    },
+    {
+     "name": "Modell",
+     "value": "K13523EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77921146208647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888597623175",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1550.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

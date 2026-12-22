@@ -1,0 +1,273 @@
+{
+ "id": "gid://shopify/Product/16612770709895",
+ "title": "Elektrische Lunchbox mit Warmhaltefunktion",
+ "handle": "elektrische-lunchbox-mit-warmhaltefunktion-376768",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kat-lunchboxen",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "sort-lunchboxen-bento",
+  "sort-lunchboxen-kuehltaschen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für den Transport und das Erwärmen deines Essens ist diese elektrische Lunchbox praktisch. Die doppelwandige Maschine misst 250 x 125 x 220 mm, die einwandige Version 250 x 125 x 150 mm. Die Nennleistung beträgt 300 W bei einer Nennspannung von 220 V und einer Frequenz von 50 Hz. Der Innenbehälter ist aus 304er-Edelstahl gefertigt und hat eine Kapazität von 0,2 Litern. Im Lieferumfang sind eine Lebensmittelbox, ein geteiltes Netzkabel, ein Messbecher und eine Bedienungsanleitung enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Doppel- oder einwandige Ausführung</li>\n<li>Innenbehälter aus 304er-Edelstahl</li>\n<li>Inklusive Messbecher und Anleitung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 1 kg – 1.3 kg (je nach Variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19562314465671",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799758115207",
+     "name": "Ein Topf und zwei Einsätze"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799758147975",
+     "name": "Ein Topf vier Einsätze"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799758180743",
+     "name": "Doppel ayer US-Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799758213511",
+     "name": "Doppel britische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948113428871",
+   "title": "Ein Topf und zwei Einsätze",
+   "sku": "CJCF109940201AZ",
+   "position": 1,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Ein Topf und zwei Einsätze"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77482335961479"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934462337415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1020.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948113461639",
+   "title": "Ein Topf vier Einsätze",
+   "sku": "CJCF109940202BY",
+   "position": 2,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Ein Topf vier Einsätze"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77482335928711"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934462370183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1130.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948113494407",
+   "title": "Doppel ayer US-Norm",
+   "sku": "CJCF109940203CX",
+   "position": 3,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Doppel ayer US-Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77482335961479"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934462402951",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1020.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948113527175",
+   "title": "Doppel britische Norm",
+   "sku": "CJCF109940204DW",
+   "position": 4,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Doppel britische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77482335961479"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934462435719",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1449.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}
