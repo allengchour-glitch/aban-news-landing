@@ -22172,3 +22172,10 @@ gid://shopify/Product/16822296641927	80->2	4K Dual-Lens Dash Cam mit GPS & 5G-Wi
 gid://shopify/Product/16822296805767	999->0	Schlüsselanhänger mit Katzen-Spielkarte
 gid://shopify/Product/16822296838535	10->2	Klumpende Tofu-Katzenstreu
 gid://shopify/Product/16822303195527	16->0	Wassermelonenball mit Leckerli-Dispenser
+gid://shopify/Product/16822314533255	17->0	Einfaches besticktes Kissenbezug aus Baumwolle
+gid://shopify/Product/16822314762631	41->0	Katzenkissen 60×28 cm – Kurzplüsch, schwarz/grau/gelb
+gid://shopify/Product/16822314795399	16->1	Katzenkissen fürs Sofa
+gid://shopify/Product/16822316204423	66->0	Autokissen mit Stickstoffflaschen-Muster
+gid://shopify/Product/16822317384071	10->1	Kompakter Tintenschreiber aus Holz
+gid://shopify/Product/16822323937671	23->3	Wandteppich aus Plüsch mit Digitaldruck
+gid://shopify/Product/16822324035975	41->1	Gefütterte Hundejacke mit integriertem Geschirr

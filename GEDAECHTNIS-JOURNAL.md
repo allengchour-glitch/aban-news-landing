@@ -20,6 +20,9 @@
 
 
 
+## 🧾 22.12.2026 · Wiedervorlage Ausgleichskasse: keine Antwort, nichts zu senden (2026-12-22)
+Gmail gemessen (info@ läuft dort ein; Zoho nicht zusätzlich abgefragt): von akbern.ch nur die zwei Eingangsbestätigungen (08.12., 10.12.) und die ePortal-Mails vom 15.12. Die BFS-Mail entfällt, die UID ist seit 16.12. da. Kein Nachfassen über die Feiertage: Unterlagen liegen seit 08.12. vor, Frist 31.01.2027. Nächste Prüfung 05.01. (trig_015afDrYBX3mCPNcYzAE2hsA, besteht schon), keine neue Erinnerung.
+
 ## 📢 22.12.2026 · Werbung eingeschaltet: «ads egsl was live gehen bis kein guthaben» (2026-12-22)
 Sein Wort kam als Antwort auf den heute mehrfach gezeigten Google-Vorschlag → HYPD-Entwürfe 1–5 mit seinem wörtlichen Satz freigegeben und angewendet, zurückgelesen (19 Varianten, Ende 04.01., CHF 5/Tag, Sa/So/Mo). TikTok-Test 2612 (Katzen) eingeschaltet, läuft 27.12. und endet am Guthaben (CHF 19.53). Deckel 10 → 30. **«Bis kein Guthaben» gilt nur, wo es Guthaben gibt:** Google hat kein Kontolimit (`account_budget` ohne Grenze), darum dort nur der gezeigte Rahmen. Meta bleibt gesperrt (Konto authentifizieren). Erwartung ehrlich: bezahlte Klicks brachten bisher 0 Käufe aus 561.
 
