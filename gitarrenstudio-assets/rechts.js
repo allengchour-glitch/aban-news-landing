@@ -115,7 +115,16 @@ function clear(v,hook){
 }
 // Zwischen Schlägen bleibt die Hand in Bereitschaft. Auf leise Tipps
 // folgt ein kürzerer Rückweg. Einzelgesten enden weiter in der Ruhepose.
-const ready={K:.12,T:.10,N:.12,g:.065,S:.13,B:.18,A:.18,p:.24,h:.24,X:.20};
+// V beginnt auf der tiefen E-Saite. Die sechste Kontaktpose ist im
+// Modell kalibriert. Nach der ersten Saite folgt der normale Abschlag.
+const breite=k=>k==='V'?6:k==='A'?5:k==='B'?4:0;
+const streichzeit=k=>Math.max(0,breite(k)-1)*.015;
+data.clips['V+']=data.clips['A+'];
+data.clips['V-']=data.clips['A-'].map(([t,q,v,w])=>{
+  const faktor=Math.max(0,1-t/.14);
+  return [t,q.map((x,i)=>x+faktor*faktor*(data.sweep[5][i]-data.sweep[4][i])),v,w];
+});
+const ready={V:.18,K:.12,T:.10,N:.12,g:.065,S:.13,B:.18,A:.18,p:.24,h:.24,X:.20};
 function arc(name,t,linked=false){
   const keys=data.clips[name];
   if(!keys)return data.idle;
@@ -168,7 +177,7 @@ function glide(a,b,u,prev,next,gap){
 }
 function angles(before,after,since,until,speed){
   const prev=kind(before), next=kind(after);
-  const strings=prev==='A'?5:prev==='B'?4:0;
+  const strings=breite(prev);
   const length=strings?(strings-1)*.015:0;
   const left=before?Math.max(0,since):10,right=after?Math.max(0,until):10;
   if(strings && left<length){
@@ -273,7 +282,7 @@ function zupfbogen(q,ton,dt,abstand,tempo){
 // Vom Zeigefinger bis zum kleinen Finger läuft die Entlastung zeitversetzt
 // über die Hand. Vor und nach dem Saitenfeld federt der Daumen mit.
 function abschlag(q,ton,dt,abstand,tempo){
-  const dauer=ton==='A'?.060:.045;
+  const dauer=streichzeit(ton);
   const davor=dt<0;
   const weg=davor?-dt:dt-dauer;
   const zeit=Math.min((davor?.074:.092)/tempo,.67*abstand);
@@ -305,7 +314,7 @@ function nachlauf(q,prev,next,t,rest,speed){
   const f=prev&&next&&s+r>0?weich(s/(s+r)):0;
   const von=!prev?0:next?1-f:ruhe(s);
   const zu=!next?0:prev?f:ruhe(r);
-  const passiv=k=>k==='K'||k==='S'||k==='A'||k==='B';
+  const passiv=k=>k==='K'||k==='S'||breite(k)>0;
   const lose=(passiv(prev)?von:0)+(passiv(next)?zu:0);
   const locker=(prev!=='X'?von:0)+(next!=='X'?zu:0);
   const out=q.slice();
@@ -334,9 +343,9 @@ function nachlauf(q,prev,next,t,rest,speed){
   if(t>=0&&rest>=0){
     zupfbogen(out,prev,t,gap,speed);
     zupfbogen(out,next,-rest,gap,speed);
-    if(next==='A'||next==='B')abschlag(out,next,-rest,gap,speed);
+    if(breite(next))abschlag(out,next,-rest,gap,speed);
   }
-  if(prev==='A'||prev==='B')abschlag(out,prev,t+(prev==='A'?.060:.045),gap,speed);
+  if(breite(prev))abschlag(out,prev,t+streichzeit(prev),gap,speed);
   return out;
 }
 // In der Gelenkpose arbeiten. Die Handwurzel führt den Ortswechsel,
@@ -388,7 +397,7 @@ function perkussion(q,von,zu,seit,bis){
 }
 function snapPhase(before,after,since,until,speed){
   const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
-  const sweep=before==='A'?.060:kind(before)==='B'?.045:0;
+  const sweep=streichzeit(kind(before));
   const u=before?Math.max(0,since-sweep):10, v=after?Math.max(0,until):10;
   const gap=u+v;
   // Auch in einer dichten Folge liegen am Ende des Anlaufs nur die
@@ -416,8 +425,8 @@ function snap(before,after,since,until,speed=1){
 }
 function pluck(before,after,since,until,speed,coach){
   const {pre,post,arrive,leave,blend,amount,tempo,u,v}=snapPhase(before,after,since,until,speed);
-  if((before==='A'&&since<.060)||(kind(before)==='B'&&since<.045)){
-    const rest=since-(before==='A'?.060:.045);
+  if(since<streichzeit(kind(before))){
+    const rest=since-streichzeit(kind(before));
     return render(nachlauf(angles(before,after,since,until,speed),kind(before),'X',rest,until,tempo),false,coach);
   }
   const prev=kind(before),next=kind(after),linked=!!(before&&after);
@@ -433,7 +442,7 @@ function pluck(before,after,since,until,speed,coach){
 function pose(before,after,since,until,speed=1,coach){
   if(before==='X'||after==='X')return pluck(before,after,since,until,speed,coach);
   const prev=kind(before),next=kind(after);
-  const sweep=prev==='A'?.060:prev==='B'?.045:0;
+  const sweep=streichzeit(prev);
   const tempo=Math.max(.72,Math.min(1.54,Math.sqrt(speed||1)));
   const q=angles(before,after,since,until,speed);
   return render(nachlauf(q,prev,next,since-sweep,until,tempo),false,coach);
@@ -498,7 +507,10 @@ function zupfen(z,phase,speed){
   q[16]+=2.5*zug;
   q[2]+=.06*zug;
   const ausklang=z.nextString?0:rampe((phase-.48)/.52);
-  return pose(null,null,10,10,speed,{from:q,blend:ausklang});
+  // Der nächste Ton kann ein Akkord oder ein Korpusschlag sein.
+  // Auf dem Weg dorthin die Gelenke überblenden, nicht die fertige Haut.
+  if(z.vorlauf!=null)return pose(z.von||null,null,z.seit,10,speed,{from:q,blend:rampe(z.vorlauf)});
+  return pose(null,z.zu||null,10,z.bis??10,speed,{from:q,blend:ausklang});
 }
 window.Rechts=Object.freeze({pose,snap,zupfen});
 })();

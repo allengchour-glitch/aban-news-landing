@@ -391,7 +391,9 @@ window.Handbild=(()=>{
     }
     return anzeige.zeige(code,line?hit.since:Infinity);
   }
+  let ausgeliehen=false;
   function paint(){
+    if(ausgeliehen)return;
     halt();
     if(view==='bild'||!scene||window.GriffTrainer?.offen)return;
     const p=detail||line||still;
@@ -644,7 +646,8 @@ window.Handbild=(()=>{
   // Den vorhandenen Renderer ausleihen. Im Trainer pausiert die Hauptansicht.
   function griffplatz(ziel){
     if(!scene&&window.Nah)show('lehrer',false,true);
-    if(!scene||!anzeige||!canvas.parentNode)return null;
+    if(ausgeliehen||!scene||!anzeige||!canvas.parentNode)return null;
+    ausgeliehen=true;
     halt();
     const home=canvas.parentNode,anker=canvas.nextSibling,unsichtbar=canvas.hidden;
     const rechts=Rechts.pose(null,null,10,10);
@@ -653,18 +656,19 @@ window.Handbild=(()=>{
     canvas.hidden=false;
     let offen=true;
     return {
-      zeichnen({blick,von,nach,mix,spur,tippen,fokus,nah,zupfer,klang}){
+      zeichnen({blick,von,nach,mix,spur,tippen,fokus,nah,zupfer,klang,spiel}){
         if(!offen)return;
         const links=Links.pose(von,nach,mix);
-        const hit={from:von,to:nach,mix};
-        const griffProjektion=anzeige.zeigePunkte(blick,hit,!!tippen,blick==='rechts',mix>0&&mix<1,tippen,fokus);
-        const hand=blick==='rechts'&&zupfer?Rechts.zupfen(zupfer,zupfer.phase,zupfer.speed):rechts;
+        const hit={from:von,to:nach,mix,...spiel?.anschlag};
+        const griffProjektion=anzeige.zeigePunkte(blick,hit,!!tippen,blick==='rechts'&&!spiel,mix>0&&mix<1,tippen,fokus);
+        const hand=spiel?.hand||(blick==='rechts'&&zupfer?Rechts.zupfen(zupfer,zupfer.phase,zupfer.speed):rechts);
         scene.draw(blick,hand,links,{time:zupfer?.phase||0,beat:0,speed:zupfer?.speed||1,reduce:reduce.matches,
-          continuous:!!klang,klang,tonspur:spur,makro:nah,griffProjektion});
+          continuous:!!klang,klang,tonspur:spur,makro:nah,griffProjektion,...spiel?.koerper,
+          bewegung:reduce.matches?null:spiel?.koerper.bewegung});
       },
       freigeben(){
         if(!offen)return;
-        offen=false;
+        offen=ausgeliehen=false;
         anzeige.verbergen();
         home.insertBefore(canvas,anker?.parentNode===home?anker:null);
         canvas.hidden=unsichtbar;

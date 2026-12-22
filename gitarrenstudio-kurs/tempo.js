@@ -160,5 +160,11 @@ window.SongPuls = (() => {
     const middle = detect(buffer, t, Math.min(duration-t, 28));
     return middle && (!result || middle.confidence > result.confidence+.05) ? middle : result;
   }
-  return {analyse};
+  // Auch ohne erkennbares Taktraster bleiben einzelne Einsätze messbar.
+  function anschlaege(buffer,von,bis){
+    if(!Number.isFinite(von)||!Number.isFinite(bis)||von<0||bis<=von||!buffer?.duration)return [];
+    const frames=Math.floor((Math.min(bis,buffer.duration)-von)*hz);
+    return frames>2?attacks(buffer,von,frames).map(h=>von+h.t/hz):[];
+  }
+  return {analyse,anschlaege};
 })();

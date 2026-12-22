@@ -310,7 +310,7 @@
     const id = generation;
     const bereit = unlock();
     const stimmen = await Promise.all(folge.map(e =>
-      Promise.all(e.griff.map(([nr,bund]) => saite(nr,bund)))));
+      e.schlag?laden(e.schlag):Promise.all(e.griff.map(([nr,bund]) => saite(nr,bund)))));
     const klick = klicks.length ? await sample('click') : null;
     await bereit;
     if (id !== generation) return null;
@@ -321,6 +321,7 @@
       if(id!==generation||ab<now()-.020)return false;
       for (const [i,e] of folge.entries()) {
         const griff = stimmen[i];
+        if(e.schlag){anschlag(e.schlag,griff,ab+e.zeit);continue}
         griff.forEach(({buffer,rate,nr},j) => {
           const at = ab+e.zeit+.014*j;
           const pegel = (e.pegel??(.91+.07*(i%4===0))) / Math.sqrt(griff.length);

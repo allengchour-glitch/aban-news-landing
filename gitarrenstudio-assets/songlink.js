@@ -93,12 +93,23 @@ window.Songlink=(()=>{
       if(start)u.searchParams.set('start',start);
       if(ausschnitt)u.searchParams.set('end',start+Number($('Dauer').value));
       u.searchParams.set('playsinline',1);
+      u.searchParams.set('enablejsapi',1);
+      u.searchParams.set('origin',location.origin);
       rahmen.src=u.href;
       rahmen.title='YouTube zum Mitspielen';
       rahmen.referrerPolicy='strict-origin-when-cross-origin';
-      rahmen.allow='encrypted-media; picture-in-picture; fullscreen';
+      rahmen.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
       $('Bild').replaceChildren(rahmen);
     }
+    // Nur dem eingebetteten Player das Start- oder Pausensignal schicken.
+    // Die Player-Tasten bleiben auch bei blockiertem Autostart nutzbar.
+    function player(befehl){
+      const fenster=$('Bild').querySelector('iframe')?.contentWindow;
+      fenster?.postMessage(JSON.stringify({event:'command',func:befehl,args:[]}),
+        'https://www.youtube-nocookie.com');
+    }
+    $('Vergleich').addEventListener('vorbild:start',()=>player('playVideo'));
+    $('Vergleich').addEventListener('vorbild:pause',()=>player('pauseVideo'));
     function zeigen(q){
       quelle=q;
       $('Titel').hidden=false;

@@ -8,7 +8,7 @@ window.Musikraum = (() => {
   const uhr = t => Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')+','+Math.floor(t*10)%10;
   const saiten = ['','hohe e','H','G','D','A','tiefe E'];
   const position = ([s,f]) => 'Saite '+s+' ('+saiten[s]+') · '+(f?'Bund '+f:'leer');
-  const modi = ['griff','melodie','bass'];
+  const modi = ['griff','melodie','bass','auto'];
   const akkorde = () => [...Akkord.namen,...Akkord.namen.map(n=>n+'m')];
   const html = `
     <input id="mrDatei" type="file" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm,.mp4,.mov,audio/*,video/webm,video/mp4,video/quicktime" hidden>
@@ -38,6 +38,7 @@ window.Musikraum = (() => {
         </select>
       </div>
       <div class="mrZeile mrForm" role="group" aria-label="Spielhilfe">
+        <button type="button" id="mrAuto" data-mr="auto">Auto</button>
         <button type="button" data-mr="griff">Akkorde</button>
         <button type="button" data-mr="melodie">Melodie</button>
         <button type="button" data-mr="bass">Bass</button>
@@ -48,10 +49,15 @@ window.Musikraum = (() => {
       <div id="mrPult">
         <div class="mrZeile"><strong id="mrTitel"></strong><span id="mrStand"></span></div>
         <div class="mrZeile" id="mrSicht" role="group" aria-label="Ansicht">
+          <button type="button" data-sicht="daniel" id="mrZeigDaniel" hidden>Daniel</button>
           <button type="button" data-sicht="tab">Tabs</button><button type="button" data-sicht="hals">Griffbrett</button>
           <button type="button" data-sicht="hand" id="mrZeigHand">3D-Hand</button>
         </div>
         <div id="mrHand" hidden></div>
+        <div class="mrZeile" id="mrKamera" role="group" aria-label="Daniels Kamera" hidden>
+          <button type="button" data-blick="lehrer">Lehrer</button><button type="button" data-blick="links">Greifhand</button>
+          <button type="button" data-blick="rechts">Schlaghand</button><button type="button" data-blick="ich">Ich-Sicht</button>
+        </div>
         <div id="mrHals" aria-hidden="true" hidden></div>
         <div id="mrTabZeile"><div class="mrBund mrKopf"><b>Tab</b>${[...'eHGDAE'].map(k=>'<i>'+k+'</i>').join('')}</div>
         <div id="mrTabs" role="group" aria-label="Vorgeschlagene Töne zum Anhören"></div></div>
@@ -81,7 +87,8 @@ window.Musikraum = (() => {
         <ol><li>Mit der Wellenform eine Stelle wählen. Hör zuerst das Original. Stelle für den Anfang einen Takt und 50 % ein.</li>
         <li>„Gitarre“ spielt die vorgeschlagenen Tabs vor. Oben ist die dünnste Saite. Die Zahl zeigt den Bund, 0 heisst leer. Tippe eine Spalte zum Anhören an.</li>
         <li>„Du dran“ spielt einmal vor. Danach spielst du dieselbe Stelle zum Klick. Schalte die Schleife aus, um im Original weiterzuhören.</li></ol>
-        <p>Die Tabs sind eine Spielidee. Bei Gesang mit Band kann die Schätzung danebenliegen. „?“ bedeutet unklar. Pro Takt gibt es höchstens einen Akkord oder Basston. Die Akkorde nutzen drei Saiten. B bezeichnet das deutsche B, H den Ton darüber.</p>
+        <p>„Auto“ verbindet erkannte Einzeltöne und offene Akkorde. Daniel folgt den Anschlägen in der Tonspur. Die Griffposition ist ein Vorschlag für Standardstimmung. Bei unklaren Tönen pausiert er. Unter „Tabs“ lassen sich einzelne Stellen vergleichen.</p>
+        <p>Bei Gesang mit Band kann die Schätzung danebenliegen. „?“ bedeutet unklar. „Akkorde“ und „Bass“ schlagen höchstens einen Griff pro Takt vor. B bezeichnet das deutsche B, H den Ton darüber.</p>
       </details>
       <button type="button" id="mrFreigeben">Aufnahme schliessen</button>
     </div>
@@ -123,6 +130,7 @@ window.Musikraum = (() => {
     return [[6-f.indexOf(bund),bund]];
   }
   function ermitteln() {
+    clipDaten=null;
     const b=ende();
     const anzahl=Math.min(takte,Math.ceil((b-a)/takt()-1e-6));
     akkordDaten=Akkord.analyse(buffer,a,bpm,anzahl).map(({chord,bass},i)=>({
@@ -148,13 +156,78 @@ window.Musikraum = (() => {
     }
     return noten;
   }
+  const alsTon=n=>({...n,griff:[[n.string,n.fret]],titel:n.name});
+  const alsGriff=k=>[...k.tab].flatMap((b,i)=>b==='x'?[]:[[6-i,+b]]);
+  // Ein Anschlag kann zwischen zwei Rasterpunkten liegen. Die kurze
+  // Hüllkurve verfeinert den Einsatz und trennt Ausklingen von Pausen.
+  let clipDaten=null;
+  function clipAnalyse(){
+    if(clipDaten)return clipDaten;
+    const hz=buffer.sampleRate,b=ende(),von=Math.round(a*hz),bis=Math.round(b*hz);
+    const l=buffer.getChannelData(0),r=buffer.numberOfChannels>1?buffer.getChannelData(1):null;
+    const mono=new Float32Array(bis-von), sprung=Math.round(hz*.005);
+    const pegel=new Float32Array(Math.ceil(mono.length/sprung));
+    for(let i=0;i<mono.length;i++){
+      const v=mono[i]=r?(l[von+i]+r[von+i])*.5:l[von+i];
+      pegel[Math.floor(i/sprung)]+=v*v;
+    }
+    const frame=t=>Math.max(0,Math.round((t-a)*hz/sprung));
+    const zeit=i=>a+i*sprung/hz;
+    const schlaege=SongPuls.anschlaege(buffer,a,b).map(t=>{
+      let i=frame(t);
+      const grenze=.012*Math.max(...pegel.subarray(i,i+5));
+      // Bei ganz ausklingender Saite erst nach einer echten Lücke vorziehen.
+      for(let j=i-1;j>=Math.max(0,i-8);j--)if(pegel[j]<grenze)return zeit(j+1);
+      return t;
+    });
+    function ausklang(time,end){
+      const i=frame(time), min=Math.max(sprung*1e-7,.00035*Math.max(...pegel.subarray(i,i+20)));
+      let leise=0;
+      for(let j=i;j<Math.min(pegel.length,frame(end));j++){
+        leise=pegel[j]<min?leise+1:0;
+        if(leise===14)return zeit(j+1-leise);
+      }
+      return end;
+    }
+    const solo=melodie().map(n=>{
+      const t=schlaege.find(s=>Math.abs(s-n.time)<.062 && s<n.end-.025)??n.time;
+      return alsTon({...n,time:t,end:ausklang(t,n.end)});
+    });
+    const griffe=[];
+    for(const [i,t] of schlaege.entries()){
+      const stop=schlaege[i+1]??b;
+      const fenster=mono.subarray(Math.round((t-a)*hz),Math.round((Math.min(stop,t+.375)-a)*hz));
+      if(fenster.length<hz*.25)continue;
+      const k=window.VorbildOhr?.erkennen(fenster,hz);
+      if(!k)continue;
+      const end=ausklang(t,stop);
+      if(k.art==='griff'){
+        griffe.push({time:t,end,titel:k.name,griff:alsGriff(k),offen:k});
+      }else if(k.art==='ton'&&!solo.some(n=>n.time<t+.16&&n.end>t+.02)){
+        solo.push(alsTon({time:t,end,name:k.name,midi:k.midi,string:k.saite,fret:k.bund}));
+      }
+    }
+    // Ein stabiler Griff hat Vorrang vor einem einzelnen, lauten Oberton.
+    const einzeln=solo.filter(n=>n.end>n.time+.025&&!griffe.some(g=>n.time>=g.time-.055&&n.time<g.end-.025));
+    const alle=[...einzeln,...griffe].sort((x,y)=>x.time-y.time);
+    for(let i=1;i<alle.length;i++)alle[i-1].end=Math.min(alle[i-1].end,alle[i].time);
+    return clipDaten={alle,griffe,schlaege,solo:solo.sort((x,y)=>x.time-y.time)};
+  }
   function muster() {
-    if(modus==='melodie') return melodie().map(n=>({...n,griff:[[n.string,n.fret]],titel:n.name}));
+    if(modus==='auto')return clipAnalyse().alle;
+    if(modus==='melodie') return mitBild()?clipAnalyse().solo:melodie().map(alsTon);
     return akkordDaten.map(n=>{
       const code=korrektur[schluessel(n.time)] ?? n.code;
       const grund=modus==='bass';
       const ton=grund?n.bass:code;
       if(ton==null || ton<0) return {...n,griff:[],titel:'?'};
+      if(mitBild()&&!grund){
+        const name=akkorde()[ton],tab=window.AkkordOhr?.griffe[name];
+        if(tab){
+          const offen={art:'griff',name,tab};
+          return {...n,titel:name,griff:alsGriff(offen),offen};
+        }
+      }
       return {...n,griff:grund?bass(ton):dreiklang(ton),titel:akkorde()[ton]};
     });
   }
@@ -196,7 +269,53 @@ window.Musikraum = (() => {
   // Dieselben Saiten und Bünde für die Tabelle, das Griffbrett und den Ton.
   // Die 3D-Hand darf nur exakt vorhandene Griffpositionen vormachen.
   let ansicht='tab', hand=null, spur='', beginn=null;
+  let daniel=null,blick='lehrer',bewegungen=null,ohne3D=false;
+  function einsaetze(){
+    const {griffe,schlaege}=clipAnalyse();
+    return karten.flatMap(n=>{
+      const [saite,bund]=n.griff[0]||[];
+      const k=n.offen||(n.griff.length===1?{art:'ton',saite,bund,name:n.titel}:null);
+      if(modus==='auto'||modus==='melodie'||(art&&art!=='Original'))return [{...n,k}];
+      const imTakt=t=>t>=n.time&&t<n.end;
+      if(modus==='griff'&&korrektur[schluessel(n.time)]==null){
+        // Bei einem Taktvorschlag nur vorgefundene, passende Griffe spielen.
+        return griffe.filter(g=>imTakt(g.time)&&g.titel===n.titel).map(g=>({...g,k:g.offen}));
+      }
+      const time=schlaege.find(imTakt);
+      return k&&time!=null?[{...n,time,k}]:[];
+    });
+  }
+  function zurTabelle(){
+    ohne3D=true;
+    $('ZeigDaniel').hidden=true;
+    umschalten('tab');
+    status('3D ist hier nicht verfügbar. Das Original und die Tabs bleiben spielbar.');
+  }
+  // Derselbe Zeitpunkt steuert das Video, den Griffwechsel und den Anschlag.
+  // Die Originalspur bleibt die einzige Tonquelle während des Vergleichs.
+  function mitspielen(t){
+    if(!daniel)return;
+    bewegungen??=einsaetze();
+    const neu=bewegungen.findIndex(n=>n.time>t);
+    const i=neu===-1?bewegungen.length-1:neu-1;
+    const n=bewegungen[i],danach=bewegungen[i+1],vorher=bewegungen[i-1];
+    // Bei kurzen Absetzpausen die Finger bis zum Umgreifen liegen lassen.
+    const k=n&&(n.end>t||danach?.time-n.end<=.18)?n.k:null;
+    try{
+      const spielt=daniel.zeige(k,n?.time??a,t,{
+        vorher:vorher?.k??null,danach:danach?.k??null,wechsel:danach?.time??Infinity,blick
+      });
+      if(k){
+        text('Titel',n.titel+' · '+(i+1)+' / '+bewegungen.length);
+        text('Anweisung',hilfe(n)+(spielt===false?' · Nur als Tab':''));
+      }else{
+        text('Titel',danach?'Als Nächstes · '+danach.titel:'Kein sicherer Einsatz');
+        text('Anweisung',danach?hilfe(danach):'Hier bleibt Daniel in Ruhe.');
+      }
+    }catch(_){zurTabelle()}
+  }
   function ablegen(){
+    if(daniel){daniel.schliessen();daniel=null}
     if(hand){
       document.getElementById('nah').removeEventListener('webglcontextlost',ersatz);
       hand.release();hand=null;
@@ -234,11 +353,21 @@ window.Musikraum = (() => {
   }
   function umschalten(was) {
     if(was==='hand'&&(!spur||!window.Nah||!window.Handbild))was='hals';
+    if(was==='daniel'&&$('ZeigDaniel').hidden)was='tab';
+    if((daniel&&was!=='daniel')||(hand&&was!=='hand'))ablegen();
     ansicht=was;
-    if(was!=='hand')ablegen();
-    $('Hand').hidden=was!=='hand';
+    $('Hand').hidden=was!=='hand'&&was!=='daniel';
+    $('Kamera').hidden=was!=='daniel';
     $('Hals').hidden=was!=='hals';
     $('TabZeile').hidden=was!=='tab'||!karten.length;
+    if(was==='daniel'){
+      try{daniel??=window.MitspielHand.oeffnen($('Hand'))}catch(_){}
+      if(!daniel)return zurTabelle();
+      for(const b of $('Kamera').children)b.setAttribute('aria-pressed',b.dataset.blick===blick);
+    }else{
+      text('Titel',kartentitel(aktuell));
+      text('Anweisung',hilfe(karten[aktuell]));
+    }
     if(was==='hand'){
       if(!hand){
         hand=Handbild.dock($('Hand'));
@@ -248,21 +377,31 @@ window.Musikraum = (() => {
       bewegung();
     }else if(was==='hals')hals(karten[aktuell]);
     for(const b of $('Sicht').children)b.setAttribute('aria-pressed',b.dataset.sicht===was);
+    mitspielen(art==='Original'?player.currentTime:pos);
   }
   function ansichten(){
     const folge=karten.map(k=>window.SAITE.findIndex(n=>n.string===k.string&&n.fret===k.fret));
     spur=modus==='melodie' && folge.every(n=>n>=0)?folge.join(''):'';
-    $('ZeigHand').hidden=!spur;
-    $('Sicht').hidden=!karten.length;
-    if(!karten.length)ansicht='tab';
+    const mitspieler=!!window.MitspielHand&&!ohne3D;
+    $('ZeigDaniel').hidden=!mitspieler;
+    $('ZeigHand').hidden=!spur||(mitspieler&&mitBild());
+    $('Sicht').hidden=!karten.length&&!mitspieler;
+    if(!karten.length&&ansicht!=='daniel')ansicht='tab';
     umschalten(ansicht);
   }
 
   function hilfe(k){
+    if(!k&&modus==='auto')return 'Keine sicheren Töne. Versuche eine andere Stelle.';
+    if(k?.offen)return AkkordOhr.name(k.titel)+' · Bünde '+[...k.offen.tab].join(' ');
     if(!k?.griff.length)return modus==='griff'?'Takt unklar. Probiere Melodie oder wähle unten einen Akkord.':
       modus==='bass'?'Kein sicherer Bass. Probiere Akkorde oder eine andere Stelle.':'Keine klare Einzelmelodie. Versuche Akkorde oder wähle ein Solo.';
     if(k.griff.length===1)return position(k.griff[0]);
     return 'Zusammen zupfen · '+k.griff.map(([s,f])=>saiten[s]+' '+(f||'leer')).join(' · ');
+  }
+  function kartentitel(i){
+    const k=karten[i];
+    const art=modus==='auto'?'Einsatz ':modus==='melodie'?'Ton ':'Takt ';
+    return k?(k.titel==='?'?'Unklar':k.titel)+'  ·  '+art+(i+1)+' / '+karten.length:'Keine sicheren Töne';
   }
   function waehle(i) {
     if(i===aktuell)return;
@@ -274,7 +413,7 @@ window.Musikraum = (() => {
     if(k && mitBild() && (art==='Gitarre'||art==='Echo')) player.currentTime=k.time;
     text('Anweisung',hilfe(k));
     if(ansicht==='hals')hals(k);
-    text('Titel',k?(k.titel==='?'?'Unklar':k.titel)+'  ·  '+(modus==='melodie'?'Ton ':'Takt ')+(i+1)+' / '+karten.length:'Keine sicheren Töne');
+    text('Titel',kartentitel(i));
     $('Korrektur').hidden=modus!=='griff'||!k;
     if(!k||!el)return;
     if(modus==='griff')$('Griff').value=korrektur[schluessel(k.time)]??'auto';
@@ -291,10 +430,12 @@ window.Musikraum = (() => {
     let i=karten.length-1;
     while(i>0&&karten[i].time>t+.006)i--;
     waehle(i);
+    mitspielen(t);
   }
   function tafel(index=0) {
     const tabs=$('Tabs');
     karten=muster();
+    bewegungen=null;
     tabs.replaceChildren();
     tabs.scrollLeft=0;
     for(const [i,k] of karten.entries()){
@@ -316,7 +457,7 @@ window.Musikraum = (() => {
     const unklar=karten.some(k=>!k.griff.length);
     status(!spielbar?'Hör das Original oder ändere die Spielhilfe.':unklar?'„?“ bleibt beim Vorspielen stumm.':'Vorschlag · Tippe eine Spalte zum Anhören an.');
     aktuell=-2; marke=-1;
-    spielzeit(index?karten[index].time:a);
+    spielzeit(art==='Original'?player.currentTime:index?karten[index].time:a);
     ansichten();
     bereich();merken();
   }
@@ -324,7 +465,7 @@ window.Musikraum = (() => {
     stopp();
     a=zahl(start,0,Math.max(0,dauer()-.1));
     ermitteln();
-    if(automatisch && !akkordDaten.some(k=>k.code!=null)){
+    if(automatisch && !mitBild() && !akkordDaten.some(k=>k.code!=null)){
       if(melodie().length)modus='melodie';
       else if(akkordDaten.some(k=>k.bass!=null))modus='bass';
     }
@@ -357,10 +498,10 @@ window.Musikraum = (() => {
   }
   function unterbrechen(){
     if(!file)return;
-    if(mitBild() && art==='Original' && player.currentTime>=a && player.currentTime<ende()){
+    if((mitBild()||daniel) && art==='Original' && player.currentTime>=a && player.currentTime<ende()){
       const t=player.currentTime;
       stopp();spielzeit(t);clipPause=t;knoepfe();
-      status('Video pausiert · Tippe ins Bild zum Weiterspielen.');
+      status(mitBild()?'Video pausiert · Tippe ins Bild zum Weiterspielen.':'Pausiert · Mit „Original“ geht es weiter.');
       return;
     }
     stopp();status('Gestoppt · Starte den Abschnitt erneut.');
@@ -368,6 +509,7 @@ window.Musikraum = (() => {
   async function solo(i) {
     stopp();
     const k=karten[i];
+    bewegungen=null;
     spielzeit(k.time);
     if(!k.griff.length){status('Kein sicherer Ton an dieser Stelle.');return;}
     art='Ton';
@@ -382,7 +524,7 @@ window.Musikraum = (() => {
     if(!file)return;
     if(art===id)return unterbrechen();
     const von=id==='Original' && clipPause!=null ? clipPause : a;
-    stopp(); art=id;knoepfe();
+    stopp(); art=id;bewegungen=null;knoepfe();
     const nummer=lauf;
     const b=ende(), laenge=(b-a)/rate;
     let start;
@@ -463,7 +605,7 @@ window.Musikraum = (() => {
   }
   function weg(){
     abbrechen();stopp();ablegen();ansicht='tab';frei(player);
-    file=player=buffer=null;noten=[];karten=[];akkordDaten=[];
+    file=player=buffer=clipDaten=bewegungen=null;noten=[];karten=[];akkordDaten=[];
     $('Spiel').hidden=true;$('Start').hidden=false;
     $('Tabs').replaceChildren();text('Name','');
     window.Songregal?.zeigen(null);
@@ -505,7 +647,9 @@ window.Musikraum = (() => {
       if(id!==quelle)return;
       stopp();ablegen();ansicht='tab';frei(player);
       player=p;p=null; buffer=ton;file=f;analyse=puls;demo=beispiel;
+      ohne3D=false;blick='lehrer';
       if(mitBild()){
+        ansicht='daniel';
         player.id='mrVideo';
         player.preload='auto';
         $('Vorbild').prepend(player);$('Vorbild').hidden=false;
@@ -515,8 +659,9 @@ window.Musikraum = (() => {
       if(eins>takt()-.06)eins=0;
       a=zahl(punkt?.a,0,Math.max(0,dauer()-.1),0);
       rate=[.5,.65,.8,.9,1].includes(punkt?.rate)?punkt.rate:1;
-      takte=[1,2,4,8].includes(punkt?.takte)?punkt.takte:2;
-      modus=modi.includes(punkt?.modus)?punkt.modus:'griff';
+      const kurz=mitBild()&&dauer()<=12.05;
+      takte=[1,2,4,8].includes(punkt?.takte)?punkt.takte:kurz?([2,4,8].find(z=>takt()*z>=dauer()-.01)||8):2;
+      modus=modi.includes(punkt?.modus)?punkt.modus:mitBild()?'auto':'griff';
       loop=punkt?.loop!==false;
       korrektur={};
       for(const [k,v] of Object.entries(punkt?.korrektur||{})){
@@ -529,8 +674,9 @@ window.Musikraum = (() => {
       $('Spiel').querySelectorAll('details').forEach(d=>d.open=false);
       window.Songregal?.zeigen(demo?null:f,key);
       wellenform();abschnitt(a,!punkt);meldung('');
-      if(mitBild())status('Tippe ins Bild für das Original. Die Tonspur liefert die Spielvorschläge.');
-      else if(clip)status('Hier lässt sich nur der Ton abspielen.');
+      if(daniel)status('Tippe ins Video. Daniel folgt dem Originalton.');
+      else if(mitBild()&&!ohne3D)status('Tippe ins Bild für das Original. Die Tonspur liefert die Spielvorschläge.');
+      else if(clip&&!mitBild())status('Hier lässt sich nur der Ton abspielen.');
       if(demo)status('Takte 1–2 · Hör erst zu. Dann spiel die Melodie nach.');
       $('Name').closest('dialog').scrollTop=0;
     }catch(e){
@@ -548,6 +694,9 @@ window.Musikraum = (() => {
   }
   function einrichten(){
     box.innerHTML=html;
+    if(window.ResizeObserver)new ResizeObserver(()=>{
+      if(daniel&&offen&&art!=='Original')mitspielen(pos);
+    }).observe($('Hand'));
     window.Songregal?.init($('Regal'),{oeffnen:laden});
     link=window.Songlink?.init($('Link'),{vorher:()=>{abbrechen();stopp()},laden});
     $('Waehlen').onclick=()=>{abbrechen();$('Datei').click()};
@@ -569,10 +718,15 @@ window.Musikraum = (() => {
     };
     $('Freigeben').onclick=weg;
     $('Vorbild').onclick=()=>starten('Original');
+    for(const b of $('Kamera').children)b.onclick=()=>{
+      blick=b.dataset.blick;
+      umschalten('daniel');
+    };
     for(const b of $('Sicht').children)b.onclick=()=>umschalten(b.dataset.sicht);
     for(const id of ['Gitarre','Original','Echo'])$(id).onclick=()=>starten(id);
     $('Suche').oninput=()=>{
       stopp();a=zahl($('Suche').valueAsNumber,0,dauer()-.1);bereich();
+      if(mitBild())player.currentTime=a;
       // Beim Ziehen nur die Grenzen malen. Erst danach die Tonanalyse starten.
       warten=setTimeout(()=>abschnitt(a),145);
     };
@@ -580,7 +734,7 @@ window.Musikraum = (() => {
     $('Takte').onchange=()=>{takte=Number($('Takte').value);abschnitt(a);};
     $('Tempo').onchange=()=>{
       const vor=art;
-      const von=mitBild() && vor==='Original'?player.currentTime:clipPause;
+      const von=(mitBild()||daniel) && vor==='Original'?player.currentTime:clipPause;
       stopp();rate=Number($('Tempo').value);merken();
       if(von!=null&&von>=a&&von<ende()){clipPause=von;knoepfe()}
       if(['Gitarre','Original','Echo'].includes(vor))starten(vor);
@@ -600,7 +754,10 @@ window.Musikraum = (() => {
     };
     for(const b of box.querySelectorAll('[data-ms]'))b.onclick=()=>genau(a+Number(b.dataset.ms)/1000);
     for(const b of box.querySelectorAll('[data-mr]'))b.onclick=()=>{
-      stopp();modus=b.dataset.mr;tafel();
+      const laeuft=art==='Original'&&(daniel||mitBild());
+      if(!laeuft)stopp();
+      modus=b.dataset.mr;tafel();
+      if(laeuft)status('Original · '+Math.round(rate*100)+' %');
     };
     $('Griff').replaceChildren(new Option('Automatisch','auto'),new Option('Pause','-1'),
       ...akkorde().map((n,i)=>new Option(n,i)));

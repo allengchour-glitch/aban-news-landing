@@ -192,6 +192,7 @@ window.DanielCoach=(()=>{
     const r=auf('stuecke')&&!$('musikraum').hidden&&!$('mrSpiel')?.hidden?
       ['Original','Gitarrenvorschlag','Halbes Tempo','Griffbrett','Du dran','Zurück zum Kurs']:
       auf('stuecke')&&!$('musikraum').hidden&&$('slTitel')?.classList.contains('vbVideo')?
+      !$('vbFolge')?.hidden?['Folge vorspielen','Halbes Tempo','Greifhand','Schlaghand','Welche Saite?']:
       ['Ausschnitt wiederholen','Vorspielen','Welche Saite?','Griff üben','Zurück zum Kurs']:
       song?[song.pause?'Weiter':song.spielt?'Pause':'Stück lernen','Noch mal','Langsamer','Welche Saite?','Was kommt danach?','Ganzes Stück','Zurück zum Kurs']:
       auf('griffStudio')?['Vorspielen','Ich-Sicht','Zupfhand','Langsamer','Zurück zum Kurs']:
@@ -302,7 +303,7 @@ window.DanielCoach=(()=>{
       if(!spricht){
         const text=griff?'Tippe einen Finger an, um die Saite zu hören.':
           song?song.titel+' · Ich zeige dir die Stellen nacheinander.':
-          video?'Vergleiche den Klang mit meinem Griffvorschlag.':
+          video?'Teile den Tab-Ton, dann spiele ich zum Video mit.':
           datei?'Hör das Original langsam. Vergleiche danach meinen Vorschlag.':
           raum?'Wähle eine Aufnahme oder einen Songlink.':
           wahl?'Welches Stück möchtest du lernen?':
