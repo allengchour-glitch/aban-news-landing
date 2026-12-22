@@ -21,6 +21,7 @@ probe() (
     leer) ps() { printf '%s\n' '1 1 20 init'; } ;;
     fehler) ps() { return 1; } ;;
   esac
+  EK_SPERRE=1   # die Lauf-Sperre prüft der Teil unten
   # Am ersten Vorbereitungsschritt abbrechen, wie bei einem Zeitlimit.
   cd() { echo "Abbruch"; exit 124; }
   source <(sed -n '1,/^cd \/home\/user\/aban-news-landing /p' "$skript")
@@ -39,3 +40,16 @@ pruefe aktiv 'STAND: 2 CJ-Runner, Aufseher=1'
 pruefe leer 'STAND: 0 CJ-Runner, Aufseher=0'
 pruefe fehler 'STAND: unklar (Prozessliste nicht lesbar)'
 echo 'SELBSTTEST Keepalive-Start 3/3 ok'
+
+# 22.12.2026: Lauf-Sperre — zweiter Start wartet kurz, startet dann nichts; hängender Halter und freie Sperre lassen durch; kein Kind erbt sie.
+export EK_WARTEN=1; EK_SPERRDATEI=$(mktemp); export EK_SPERRDATEI
+trap 'rm -f "$EK_SPERRDATEI"' EXIT
+soll() { if ! grep -q "$2" <<<"$3" || { [ -n "${4:-}" ] && grep -q "$4" <<<"$3"; }; then echo "FEHLER Sperre: $1: $3" >&2; exit 1; fi; }
+EK_TEST=6 bash "$skript" >/dev/null & halter=$!
+sleep 1
+soll 'zweiter Start' 'läuft schon' "$(EK_TEST=1 bash "$skript")" 'TEST: gestartet'
+soll 'Halter hängt' 'TEST: gestartet' "$(EK_HAENGT=1 EK_TEST=1 bash "$skript")"
+wait "$halter"
+soll 'Sperre frei' 'TEST: gestartet' "$(EK_TEST=1 bash "$skript")"
+flock -n "$EK_SPERRDATEI" true || { echo 'FEHLER Sperre bleibt nach dem Lauf' >&2; exit 1; }
+echo 'SELBSTTEST Lauf-Sperre 4/4 ok'

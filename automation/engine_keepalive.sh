@@ -17,6 +17,22 @@
 #
 # Nutzung: bash automation/engine_keepalive.sh   (idempotent, startet nur was fehlt)
 
+# 22.12.2026: NUR EIN LAUF GLEICHZEITIG. Nach einem Container-Neustart startet der Hook (autostart.sh) diesen Lauf, und Sekunden später
+# kommt die Stunden-Routine mit demselben Befehl. Beide zählten «0 Runner» und starteten je vier → acht CJ-Runner (gemessen 04:15 UTC).
+# autostart.sh und der Aufseher prüfen vorher per ps, die Routine nicht. `flock -o` schliesst den Deskriptor vor dem Start: kein Kind erbt
+# die Sperre (Falle vom 20.08.). Wer wartet vergeblich, startet NICHTS und druckt den Stand; Halter älter als 40 min = hängt → trotzdem laufen.
+EK_SPERRDATEI="${EK_SPERRDATEI:-/tmp/engine_keepalive_lauf.lock}"
+if [ -z "${EK_SPERRE:-}" ] && command -v flock >/dev/null 2>&1; then
+  flock -o -w "${EK_WARTEN:-45}" -E 75 "$EK_SPERRDATEI" env EK_SPERRE=1 bash "$0" "$@"; EK_RC=$?
+  [ "$EK_RC" -ne 75 ] && exit "$EK_RC"
+  EK_ALTER=$(ps -eo etimes,args --no-headers | awk '$2=="flock" && /engine_keepalive\.sh/ && $1>m {m=$1} END{print m+0}')
+  if [ "$EK_ALTER" -lt "${EK_HAENGT:-2400}" ]; then
+    echo "KEEPALIVE: läuft schon seit ${EK_ALTER}s (Hook oder Aufseher) — kein zweiter Start"
+    EK_NUR_STAND=1
+  fi
+fi
+unset EK_SPERRE
+
 # zaehle <muster> — argv-basiert. Die eigene bash -c-Hülle hat argv1="-c" und matcht nie.
 zaehle() { ps -eo args --no-headers | awk -v s="$1" '$1=="bash" && index($0,s)' | wc -l; }
 
@@ -57,6 +73,11 @@ stand_zeile() (
   fi
 )
 stand_zeile STAND
+if [ -n "${EK_NUR_STAND:-}" ]; then
+  [ -n "${EK_TEST:-}" ] || timeout 60 python3 "$(dirname "$0")/bestell_ampel.py" 2>/dev/null
+  exit 0
+fi
+[ -z "${EK_TEST:-}" ] || { echo "TEST: gestartet"; sleep "$EK_TEST"; exit 0; }
 
 cd /home/user/aban-news-landing || exit 1
 REPO_AUTO=/home/user/aban-news-landing/automation

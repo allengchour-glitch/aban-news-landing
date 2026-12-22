@@ -307,6 +307,7 @@ PRUEFUNGEN = [
     ("MUSIK-INVENTAR", ["python3", "tools/musik_inventar.py"], "wache", "musik_inventar.py"),
     ("MUSIK-INVENTAR-TEST", ["python3", "tools/musik_inventar.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MUSIK-AUFNEHMEN-TEST", ["python3", "tools/musik_aufnehmen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("KEEPALIVE-SPERRE-TEST", ["bash", "automation/engine_keepalive_test.sh"], "exit", "_test.sh"),
     ("MEDIEN-EINGANG-TEST", ["python3", "tools/medien_eingang.py", "--selbsttest"], "exit", "--selbsttest"),
     ("SEO-KOLLEKTION-TOR-TEST", ["python3", "automation/seo_kollektion_suchbegriff.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MUSIK-REICHT-TEST", ["python3", "automation/musik_reicht_test.py"], "exit", "_test.py"),

@@ -20,6 +20,9 @@
 
 
 
+## 🔒 22.12.2026 · Keepalive lief nach jedem Neustart doppelt: acht statt vier CJ-Runner (2026-12-22)
+Nach einem Container-Neustart starten der Hook (`autostart.sh`) und Sekunden später die Stunden-Routine dasselbe `engine_keepalive.sh`. Beide zählten «0 Runner» und starteten je vier (04:15 UTC gemessen; die vier überzähligen beendet). Hook und Aufseher prüfen vorher per ps, die Routine nicht. **Jetzt Sperre im Skript selbst:** `flock -o` (kein Kind erbt den Deskriptor); der zweite Lauf startet nichts und druckt STAND + BESTELLUNGEN; hängt der Halter > 40 min, läuft er trotzdem. Test in `engine_keepalive_test.sh`, täglich. Nebenbefund: ein laufendes Bash-Skript nie an Ort überschreiben (Bash liest nach Position weiter) → Datei daneben schreiben und umbenennen. CJ-Guthaben jetzt $2290.70 (Überweisung angekommen).
+
 ## 📨 22.12.2026 · LX1062: CJ antwortet (Mail 01:11 UTC)
 Ersatzware ist unterwegs ins CJ-Lager, Ankunft laut CJ heute (22.12.), danach Qualitätsprüfung und Versand «so schnell wie möglich» (kein Datum genannt). Keine Antwort nötig. **Nachprüfen 23.12. abends:** API-Status noch UNSHIPPED → 24.12. erneut fragen; bei Versand Tracking an Shopify prüfen (Versandwächter).
 
