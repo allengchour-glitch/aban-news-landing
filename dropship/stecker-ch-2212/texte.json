@@ -15,6 +15,10 @@
   [
    "<li>Verfügbar mit verschiedenen Steckerstandards</li>",
    "<li>Mit EU-Stecker</li>"
+  ],
+  [
+   "Das Gerät ist in verschiedenen Steckerstandards erhältlich, darunter der europäische und australische Standard.",
+   "Es wird mit EU-Stecker geliefert."
   ]
  ],
  "15448936743297": [
@@ -87,6 +91,10 @@
   [
    "<li>Kompatibel mit europäischen, US-amerikanischen, britischen, australischen und südkoreanischen Steckdosen</li>",
    "<li>Mit EU-Stecker</li>"
+  ],
+  [
+   "da es mit verschiedenen Steckerstandards kompatibel ist.",
+   "es kommt mit EU-Stecker."
   ]
  ],
  "15482001359233": [
@@ -200,7 +208,7 @@
  "15497432793473": [
   [
    "Für die Schweiz «EU-Stecker» (ist vorausgewählt).",
-   "Das Gerät kommt mit EU-Stecker und passt in Schweizer Steckdosen."
+   "Das Gerät kommt mit EU-Stecker."
   ],
   [
    "<strong>Welchen Stecker soll ich wählen?</strong>",
@@ -215,6 +223,52 @@
   [
    "<li>Verfügbar in verschiedenen Länderstandards (US, UK, EU)</li>",
    "<li>EU-Ladegerät</li>"
+  ]
+ ],
+ "15497464414593": [
+  [
+   "Es ist mit verschiedenen Netzsteckerstandards (chinesisch, amerikanisch, europäisch, britisch, australisch) erhältlich, um eine breite Kompatibilität zu gewährleisten.",
+   "Geliefert wird es mit EU-Netzstecker."
+  ]
+ ],
+ "15499594334593": [
+  [
+   "<li>Europäische und amerikanische Stecker enthalten</li>",
+   "<li>Ausführungen «Adapter» mit EU-Netzadapter</li>"
+  ]
+ ],
+ "15499595186561": [
+  [
+   "Die Ladestation ist in verschiedenen internationalen Standards erhältlich, darunter US, UK, EU und AU, und passt sich somit flexibel an deine Bedürfnisse an.",
+   "Die Ladestation wird in der europäischen Ausführung geliefert."
+  ]
+ ],
+ "16638319722887": [
+  [
+   "<li>Kompatibel mit mehreren Steckertypen</li>",
+   "<li>Mit Adapterstecker</li>"
+  ]
+ ],
+ "16740933403015": [
+  [
+   "und entspricht den EU‑, US‑, UK‑ und australischen Standards.",
+   "und wird in der europäischen Ausführung geliefert."
+  ]
+ ],
+ "16741606130055": [
+  [
+   "Es kann über USB oder mit US-Stecker betrieben werden und",
+   "Es kann über USB betrieben werden und"
+  ],
+  [
+   "<li>US-Stecker</li>",
+   ""
+  ]
+ ],
+ "15496530723201": [
+  [
+   "<li>Verfügbar für verschiedene Spannungsstandards: 110V (USA), 230V (UK), 220V (EU).</li>",
+   "<li>Ausführung für 220 V (EU)</li>"
   ]
  ]
 }

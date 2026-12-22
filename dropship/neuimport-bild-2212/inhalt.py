@@ -5,7 +5,7 @@ TITEL = {
  6: "One-Shoulder-Midikleid mit Volantsaum", 7: "Langärmliges Minikleid mit V-Ausschnitt und Volantsaum", 8: "Schwarzes Minikleid mit Schmetterling am Rücken",
  9: "Gestreiftes Jeanshemd für Herren, langärmlig", 10: "Kariertes Herrenhemd mit Brusttaschen, langärmlig", 11: "Kurzärmliges Weihnachtshemd für Herren mit 3D-Druck",
  12: "Kurzarmhemd für Herren aus Baumwolle, mit Brusttaschen", 22: "Spitze Pantoletten mit Riemen und Absatz", 25: "Gefüttertes Herrenhemd mit Karomuster",
- 26: "Kariertes Kurzarmhemd für Herren", 27: "Jeanshemd für Herren aus Baumwolle, langärmlig", 28: "Weites Karohemd in Blau, langärmlig", 29: "Kurzarmhemd für Herren mit 3D-Blumen, leicht transparent",
+ 26: "Weites Karo-Kurzarmhemd mit Brusttasche", 27: "Jeanshemd für Herren aus Baumwolle, langärmlig", 28: "Weites Karohemd in Blau, langärmlig", 29: "Kurzarmhemd für Herren mit 3D-Blumen, leicht transparent",
  30: "Herrenhemd mit Brusttasche, langärmlig", 31: "Langärmliges Herrenhemd in Wickeloptik", 32: "Ärmelloses Herrenhemd mit Kragen", 35: "Lockere Kapuzenjacke mit Reissverschluss",
  38: "Perlenarmband mit rundem Anhänger", 39: "Wikinger-Armband mit Rabenschädel", 44: "Offener Armreif mit Gittermuster", 48: "Damenbluse mit bunten Knöpfen und schrägem Saum",
  49: "College-Jacke für Herren mit Stickerei, Rot-Weiss", 56: "Gefütterte Herrenjacke oder Weste mit Stehkragen", 69: "Kurzes Kleid mit Lochspitze und weiten Ärmeln", 72: "Herrenhemd mit Stehkragen und doppelter Knopfreihe",
@@ -31,7 +31,7 @@ t(8, "Ein kurzes, enges Trägerkleid in Schwarz. Der Rücken ist offen, ein gros
   ["Aus Polyester", "Schmale Träger, runder Ausschnitt", "Schmetterling am offenen Rücken", "Grössen S bis XXL; asiatische Grössen fallen kleiner aus"], "Kurzes, enges Trägerkleid in Schwarz mit Schmetterling am offenen Rücken, Grössen S bis XXL.")
 t(9, "Ein Jeanshemd mit feinen Längsstreifen, Kragen und durchgehender Knopfleiste. Du kannst es geschlossen tragen oder offen über einem T-Shirt. Auf der Brust sitzt eine aufgesetzte Tasche.",
   ["Denim aus Polyesterfaser", "Lockerer Sitz, lange Ärmel", "Brusttasche und Knopfleiste", "Schwarz oder Blau, Grössen M bis 3XL"], "Langärmliges Jeanshemd für Herren mit feinen Streifen, Brusttasche und Knopfleiste, Schwarz oder Blau.")
-t(10, "Ein kräftig kariertes Hemd mit Kragen, durchgehender Knopfleiste und zwei Brusttaschen. Offen getragen passt es wie eine leichte Jacke über ein T-Shirt.",
+t(10, "Ein kräftig kariertes Hemd mit Kragen, durchgehender Knopfleiste und zwei Brusttaschen. Die langen Ärmel schliessen mit Bündchen. Offen getragen passt es wie eine leichte Jacke über ein T-Shirt.",
   ["Hauptfaser Baumwolle", "Zwei Brusttaschen", "Drei Karo-Farben", "Grössen S bis 4XL"], "Kariertes Langarmhemd für Herren mit Knopfleiste und zwei Brusttaschen in drei Farben, Grössen S bis 4XL.")
 t(11, "Ein kurzärmliges Hemd mit Kragen und Knopfleiste für die Weihnachtszeit. Je nach Modell zeigt es zum Beispiel Weihnachtsmann, Wichtel, Schneemann oder Rentiere. Das Motiv zu deiner Auswahl siehst du am Bild.",
   ["Aus Polyesterfaser, dehnbar", "Lockere Passform, kurze Ärmel", "Zwölf Motive", "Grössen S bis 5XL"], "Kurzärmliges Herrenhemd mit Weihnachtsmotiven in 3D-Druck, zwölf Modelle, Grössen S bis 5XL.")
@@ -83,17 +83,21 @@ t(116, "Ein langes, luftiges Kleid mit freien Schultern. Ein breiter Volant fäl
   ["Chiffon aus Polyester", "Schulterfrei mit Volant", "Hohe Taille, weiter Rock", "Grössen S bis 2XL"], "Langes, schulterfreies Chiffonkleid in Weiss mit buntem Blumenmuster und Volant, Grössen S bis 2XL.")
 t(121, "Ein bodenlanges, weit geschnittenes Kleid mit langen Ärmeln und rundem Ausschnitt. Mit dem Bindegürtel legst du die Taille fest, seitlich sitzen Taschen.",
   ["95 % Polyester", "Bindegürtel zum Abnehmen", "Seitliche Taschen", "Sechs Farben, Grössen XS bis 2XL"], "Bodenlanges Damenkleid mit langen Ärmeln, Bindegürtel und seitlichen Taschen in sechs Farben.")
-t(122, "Ein Set für Babys aus Langarmshirt und kurzem Höschen. Beide Teile haben eine feine Rippstruktur und kleine Knöpfe, das Höschen sitzt mit einem Gummibund.",
+t(122, "Ein Set für Babys aus Langarmshirt und kurzem Höschen. Beide Teile haben eine feine Rippstruktur und kleine Knöpfe, das Höschen hat einen elastischen Bund.",
   ["Zwei Teile: Shirt und Höschen", "Feine Rippstruktur, einfarbig", "Knöpfe am Ausschnitt", "Farbton Beige"], "Baby-Set aus Langarmshirt und Höschen in feiner Rippstruktur mit kleinen Knöpfen, Farbton Beige.")
 t(124, "Ein eng anliegendes Kleid in Schwarz mit breiten Trägern und herzförmigem Ausschnitt. Ein schmales Band betont die Taille, am Bein ist der Rock seitlich geschlitzt.",
   ["Fester Stoff in Bandage-Verarbeitung", "Vorgeformtes Oberteil", "Reissverschluss am Rücken", "Halblang, Grössen XS bis L"], "Schwarzes, enges Bandage-Kleid mit breiten Trägern, herzförmigem Ausschnitt und Beinschlitz, Grössen XS bis L.")
 t(132, "Ein Kelch auf hohem Fuss mit dem plastischen Bild eines Ritters. Aussen ist er aus Harz gearbeitet, innen sitzt ein Einsatz aus Edelstahl, den du von Hand spülst.",
   ["Aussen Harz, innen Edelstahl", "Reliefs rundum in gealterter Metalloptik", "Glatte Innenseite", "Nur Handwäsche"], "Kelch im Mittelalter-Stil mit Ritter-Relief, aussen aus Harz, innen mit Edelstahl, nur Handwäsche.")
 t(143, "Ein kräftiger Ring mit flacher, eckiger Oberseite im klassischen Siegelring-Stil. Die Oberfläche ist glatt und ohne Verzierung, die Bilder zeigen ihn silberfarben und goldfarben.",
-  ["Aus Titanstahl", "Flache, eckige Oberseite", "Glatte Oberfläche", "Der Ring kommt ohne Gravur"], "Schlichter Siegelring für Herren aus Titanstahl mit flacher, eckiger Oberseite und glatter Oberfläche.")
+  ["Aus Titanstahl", "Flache, eckige Oberseite", "Glatte Oberfläche", "Eine Gravur ist nicht wählbar"], "Schlichter Siegelring für Herren aus Titanstahl mit flacher, eckiger Oberseite und glatter Oberfläche.")
 t(146, "Kleine Creolen aus Messing mit goldfarbener Beschichtung, die eng am Ohrläppchen sitzen. Die Bilder zeigen drei Formen: fein gerippt, gedreht wie eine Kordel und in Bambusform.",
-  ["Aus vergoldetem Messing", "Gerippte Form und Bambusform etwa 1 cm", "Gedrehte Form etwa 1,5 cm", "Mit Klappverschluss"], "Kleine Creolen aus vergoldetem Messing, gerippt, gedreht oder in Bambusform, etwa 1 bis 1,5 cm.")
+  ["Aus vergoldetem Messing", "Gerippte Form und Bambusform etwa 1 cm", "Gedrehte Form etwa 1,5 cm", "Goldfarbene Oberfläche"], "Kleine Creolen aus vergoldetem Messing, gerippt, gedreht oder in Bambusform, etwa 1 bis 1,5 cm.")
 t(147, "Künstliche Nägel zum Aufkleben in Schwarz und durchscheinendem Grau. Einzelne Nägel sind mit Steinen und feinen, silbrigen Linien verziert. Nach dem Tragen kannst du sie wieder ablösen.",
   ["Aus ABS", "Lange, gerade zulaufende Form", "Steine und plastische Verzierung", "Kein Trocknen, kein Lack nötig"], "Künstliche Nägel zum Aufkleben in Schwarz und Grau, verziert mit Steinen und silbrigen Linien.")
 KAT = {0: ("aa-1-4", "kategorie-rock", "kategorie-kleid"), 7: ("aa-1-4", "", "kategorie-kleid"), 25: ("", "such-herren-jacken such-herren-pullover", ""), 26: ("", "such-herren-pullover", ""), 27: ("", "such-herren-jacken", ""),
-       69: ("", "such-strickjacke", ""), 87: ("hg-11-7-29", "heimwerken werkzeug", "haushalt kueche wohnen"), 94: ("hb-3-10-4", "heimwerken werkzeug", "beauty"), 140: ("hg-3-4-3", "", "")}
+       69: ("", "such-strickjacke", ""), 87: ("hg-11-7-29", "heimwerken werkzeug", "haushalt kueche wohnen"), 94: ("hb-3-10-4", "heimwerken werkzeug", "beauty"), 140: ("hg-3-4-3", "", ""), 122: ("", "haushalt kueche wohnen", "baby kinder")}
+# Einzelne Wörter in Text und Suchbeschreibung (alt, neu)
+K = {118: [("als Hüftkleid mit Spaghettiträgern ausgeführt", "als eng anliegendes Kleid mit breiten Trägern ausgeführt"), ("Ausführung mit feinen Spaghettiträgern", "Breite Träger")],
+     98: [("die Form einer Bowlingkugel", "die Form eines Bowlingkegels"), ("Form einer Bowlingkugel", "Form eines Bowlingkegels"), ("<li>Modellbezeichnung Bowling ball valve cover</li>", "")],
+     104: [("mit einem geometrischen Muster verziert", "mit einem Blättermuster verziert"), ("Gedrucktes geometrisches Muster", "Gedrucktes Blättermuster"), ("geometrischem Muster", "Blättermuster")]}
