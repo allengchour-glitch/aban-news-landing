@@ -25,6 +25,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISTE = os.path.join(REPO, "dropship", "_waffen_bild_pruefen.json")
 STEMPEL = os.path.join(REPO, "dropship", "_waffen_voll_stand.txt")
+REGEL = os.path.join(REPO, "automation", "data", "schusswaffen_zubehoer_regel.json")
 LISTE_ALT_TAGE = 2
 VOLL_ALT_TAGE = 8
 
@@ -38,7 +39,17 @@ def _tage(datum_text, jetzt):
     return (jetzt - d).total_seconds() / 86400.0
 
 
-def liste_zeile(pfad=LISTE, jetzt=None):
+def _entlastet(regel):
+    """IDs mit Urteil «keine Waffe» (bild_ok). 22.12.2026: die Liste räumt erst der nächste Voll-Lauf auf, fünf am 21.12. beurteilte
+    Produkte wurden darum weiter als offen gemeldet. bild_geprueft (= Waffe) bleibt offen, bis der Wächter getaggt und die Liste geräumt
+    hat. Regel unlesbar → niemand ist entlastet."""
+    try:
+        return {str(k) for k in (json.load(open(regel, encoding="utf-8")).get("bild_ok") or {})}
+    except Exception:
+        return set()
+
+
+def liste_zeile(pfad=LISTE, jetzt=None, regel=REGEL):
     jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
     if not os.path.exists(pfad):
         return None                       # noch nie etwas vorgemerkt = nichts offen
@@ -48,6 +59,8 @@ def liste_zeile(pfad=LISTE, jetzt=None):
             raise ValueError("keine Liste")
     except Exception as e:
         return f"WAFFEN-BILDPRÜFUNG: Liste unlesbar ({type(e).__name__}) — dropship/_waffen_bild_pruefen.json von Hand ansehen"
+    ok_ids = _entlastet(regel)
+    eintraege = [e for e in eintraege if not (isinstance(e, dict) and str(e.get("id")) in ok_ids)]
     if not eintraege:
         return None
     alter = []
@@ -119,6 +132,18 @@ def _selbsttest():
         liste([{"id": "1"}])
         os.utime(L, ((jetzt - dt.timedelta(days=6)).timestamp(),) * 2)
         faelle.append(("Eintrag ohne Datum: Dateizeit (6 Tage) meldet", liste_zeile(L, jetzt) is not None))
+
+        # Urteile aus der Regeldatei (22.12.2026)
+        R = os.path.join(d, "regel.json")
+        json.dump({"bild_ok": {"1": "Tasche"}, "bild_geprueft": {"2": "Holster"}}, open(R, "w"))
+        liste([{"id": 1, "datum": "2026-10-10"}])
+        faelle.append(("entlastet (bild_ok) schweigt", liste_zeile(L, jetzt, R) is None))
+        liste([{"id": "2", "datum": "2026-10-10"}])
+        faelle.append(("als Waffe beurteilt bleibt gemeldet", "1 Produkt" in (liste_zeile(L, jetzt, R) or "")))
+        liste([{"id": "1", "datum": "2026-10-01"}, {"id": "3", "datum": "2026-10-15"}])
+        z = liste_zeile(L, jetzt, R) or ""
+        faelle.append(("nur der Offene zählt, mit SEINEM Alter", "1 Produkt" in z and "5 Tagen" in z))
+        faelle.append(("Regel fehlt → alle bleiben offen", "2 Produkt" in (liste_zeile(L, jetzt, R + "x") or "")))
 
         # Stempel
         faelle.append(("fehlender Stempel meldet", "kein Stempel" in (voll_zeile(os.path.join(d, "x.txt"), jetzt) or "")))

@@ -935,8 +935,8 @@ export async function selbsttestKern({ ausgabe = console.log } = {}) {
     }
     // 3d) Rücklesen schlägt fehl → Abbruch, kein weiterer Schreibvorgang; Titel-Rücklesen; userErrors; Transportfehler
     for (const [name, opt] of [
-      ['Beschreibung', { antwortFaelschen: (a, gid) => (gid === PID(1000000002) ? { ...a, product: { ...a.product, seo: { ...a.product.seo, description: 'anders' } } } : a) }],
-      ['SEO-Titel', { antwortFaelschen: (a, gid) => (gid === PID(1000000002) ? { ...a, product: { ...a.product, seo: { ...a.product.seo, title: 'Fremd' } } } : a) }],
+      ['Beschreibung', { antwortFaelschen: (a, gid) => (gid === PID(1000000002) ? { ...a, product: { ...a.product, seo: { ...a.product.seo, description: 'anders' } } } : a) }], // zgh:seo-teil-absichtlich (Testattrappe)
+      ['SEO-Titel', { antwortFaelschen: (a, gid) => (gid === PID(1000000002) ? { ...a, product: { ...a.product, seo: { ...a.product.seo, title: 'Fremd' } } } : a) }], // zgh:seo-teil-absichtlich (Testattrappe)
       ['userErrors', { userErrorBei: PID(1000000002) }],
       ['userErrors trotz Produkt in der Antwort', { userErrorMitProdukt: PID(1000000002) }],
       ['Transport', { fehlerBei: PID(1000000002) }],

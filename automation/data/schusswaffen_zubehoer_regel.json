@@ -32,11 +32,11 @@
     "16813308346759": "Doppel-Magazintasche («FAST dual 9MM 5.56 function package», MOLLE, Bildtext in allen Bildern) — Titel «MOLLE-Tasche aus Nylon» (Runde 20.12.2026) → DRAFT, Tag waffe-pruefen"
   },
   "bild_ok": {
-    "16813988348295": "Rucksack 80 L (Seesack), keine Waffe — Bild geprüft 21.12.2026",
-    "16817411359111": "beheizbare Schreibtischunterlage (Pinguine), Fehltreffer «hunter+halter» — 21.12.2026",
-    "16817623302535": "Erste-Hilfe-/Notfalltasche MOLLE, keine Waffe — 21.12.2026",
-    "16817772986759": "Bein-/Umhängetasche, keine Waffe — 21.12.2026",
-    "16817789239687": "Erste-Hilfe-Zusatztasche, keine Waffe — 21.12.2026",
+    "16813988348295": "Seesack/Rucksack 80 L — alle Produktbilder angesehen 22.12.2026: kein Holster-, Magazin- oder Waffenbezug",
+    "16817411359111": "Heizmatte fürs Pult (Fehltreffer «hunter» in «Schreibtischunterlage») — alle Produktbilder angesehen 22.12.2026: kein Holster-, Magazin- oder Waffenbezug",
+    "16817623302535": "Notfalltasche mit rotem Kreuz — alle Produktbilder angesehen 22.12.2026: kein Holster-, Magazin- oder Waffenbezug",
+    "16817772986759": "Hüft-/Beintasche mit Flaschenfach — alle Produktbilder angesehen 22.12.2026: kein Holster-, Magazin- oder Waffenbezug",
+    "16817789239687": "Notfall-Zusatztasche mit rotem Kreuz — alle Produktbilder angesehen 22.12.2026: kein Holster-, Magazin- oder Waffenbezug",
     "16732289663367": "Wasserdichter Roll-Top-Rucksack (Dry-Bag, IPX6, 30 l) beim SUP-Paddeln — alle 10 Bilder ohne Holster, Magazin- oder Waffenbezug (Kontaktbogen 01.12.2026) — Titel «Wasserdichter taktischer Outdoor-Rucksack 30 l», nur «taktisch» im Titel",
     "16616502755719": "Funkgeräte-Brustgeschirr (Bild 2: Walkie-Talkie im Fach), kein Holster — CJ «Outdoor chest bag»",
     "15449070731649": "Umhängetasche mit Klett-Innenwand, kein Waffenbezug im Bild (Bild 2: Zipper-Griff) — CJ «… Crossbody Shoulder Bag»",
@@ -79,7 +79,7 @@
   "bild_pruefen": {
     "_": "Text sieht diese Ware nicht (gemessen 14.10.: auch der CJ-Name ist harmlos). Neue aktive Produkte NACH «ab» mit Wort UND Ding in Titel/CJ-Name (und ohne nicht_hart) kommen in dropship/_waffen_bild_pruefen.json zur Bildprüfung (python3 automation/bild_kontaktbogen_liste.py dropship/_waffen_bild_pruefen.json waffen). Entscheid danach: bild_geprueft (Waffe → Tag) oder bild_ok (keine Waffe). Der Bestand bis «ab» wurde am 14.10. am Bild geprüft (1'735 Bilder Richter + 428 Bauer + 47 Nachbesserung).",
     "ab": "2026-10-14T14:26:00Z",
-    "wort": "taktisch|tactical|milit[äa]r|military|(?<![a-z0-9äöüß])army(?![a-z0-9äöüß])|armee|molle|(?<![a-z0-9äöüß])jagd|hunting|hunter|airsoft|softair|schie(?:ss|ß)|shooting|sniper|scharfsch[üu]tz|(?<![a-z0-9äöüß])swat(?![a-z0-9äöüß])",
+    "wort": "taktisch|tactical|milit[äa]r|military|(?<![a-z0-9äöüß])army(?![a-z0-9äöüß])|armee|molle|(?<![a-z0-9äöüß])jagd|hunting|(?<![a-z0-9äöüß])hunter|airsoft|softair|schie(?:ss|ß)|shooting|sniper|scharfsch[üu]tz|(?<![a-z0-9äöüß])swat(?![a-z0-9äöüß])",
     "ding": "tasche|(?<![a-z0-9äöüß])bag|pouch|beutel|rucksack|backpack|werkzeug|(?<![a-z0-9äöüß])tool|schl[üu]ssel|wrench|lampe|(?<![a-z0-9äöüß])licht|(?<![a-z0-9äöüß])light|torch|halter|holder|mount|klemme|clamp|schelle|schiene|(?<![a-z0-9äöüß])rail|adapter|(?<![a-z0-9äöüß])gurt|riemen|sling|(?<![a-z0-9äöüß])rig(?![a-z0-9äöüß])|harness|stativ|tripod|zweibein|kalibr|calibrat|laser|visier|sight|optik|scope|montage|koffer|(?<![a-z0-9äöüß])case|futteral|matte|decke|holster|halfter|zubeh[öo]r|accessor",
     "kanarien": [
       [
@@ -135,6 +135,18 @@
         "Kostüme & Verkleidung",
         "",
         false
+      ],
+      [
+        "Beheizbare Schreibtischunterlage mit Touch-Schalter",
+        "Büro",
+        "",
+        false
+      ],
+      [
+        "Hunter Rucksack 40 L",
+        "Taschen",
+        "",
+        true
       ]
     ]
   },

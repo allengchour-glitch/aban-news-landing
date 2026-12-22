@@ -391,6 +391,11 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🔎 «hunter» in «Schreibtischunterlage»: Waffen-Bildprüfung meldete erledigte Fälle weiter (Verbesserungsrunde 00:25)
+**Gemessen:** Die Ampel mahnte 5 Produkte zur Bildprüfung an. Alle Bilder angesehen: kein Waffenbezug; die Urteile standen seit 21.12. schon in `bild_ok`. Zwei Ursachen: (1) `waffen_bild_wache.py` las nur die Warteliste, die erst der nächste Voll-Lauf räumt; (2) «hunter» ohne linke Wortgrenze traf «Schreibtisc-hunter-lage», «halter» traf «Sc-halter».
+**Behoben:** Wache lässt `bild_ok` weg (als Waffe beurteilte bleiben gemeldet, Regeldatei unlesbar = alle offen); Wortgrenze vor `hunter`; 2 Kanarien. Korpus 67'397 Titel: 37 Treffer weniger, davon 2 mit Taschen-/Halterwort, beide Tischunterlagen. Tests 202/202, js = py, 4 von 4 Mutanten rot.
+**Lehre:** Wer ein Urteil in Datei A schreibt und aus Datei B mahnt, mahnt Erledigtes. Dazu `zweites_gehirn`: 2 Testattrappen als Absicht markiert, 0 NEU. CJ: LX1062 nachgefragt (Ersatz-Uhr zugeteilt?).
+
 ## 2026-12-21 · 📊 Batch 10 Kollektionstexte gemessen (Basis 0, nichts messbar)
 Wache 9/9 heil. 9 Seiten: 0 menschliche Landesitzungen vorher (21 T) und nachher (13 T), auch ChatGPT; GSC 18→5 Impressionen, 0 Klicks. Positivkontrolle premium-schmuck 133 Menschen → Filter ok, Null echt. Kein Zufallsversuch. Volles Fenster 28.12. nachlesen. Nebenbei: CJ-Guthaben 21.12. 09:42 UTC $290.70 (vorher $121.75; Überweisung USD 2000 noch nicht voll gebucht, Prüfung 22.12.). `dropship/KOLLEKTIONSTEXTE-BATCH10-0812.md`.
 
