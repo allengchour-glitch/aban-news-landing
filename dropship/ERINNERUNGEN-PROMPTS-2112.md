@@ -82,3 +82,6 @@ Betreiber-Seite (ArtifactData index/heute und klick/index_<Datum>) lesen. Abgeha
 
 ## trig_01NxfK4d3gaJJmjiqzyuVDu3 (23.12. 10:20 UTC, Bildfrage nach erstem Importtag)
 Laufen die cj_category_fill-Prozesse mit neuem Code? Zeile BILD-FRAGE (Anfragen, Tagesgrenze, vertagt)? 50 Neuimporte seit 00:00 UTC als Kontaktbogen ansehen, Tags bild-pruefen/bild-ungeprueft abarbeiten, Falsches berichtigen, Journal. Not-Aus dropship/_bild_frage_aus.txt. Melden nur, wenn der Import steht.
+
+## trig_01MEitdD2gCPonzR6tGZUqnv (25.12. 06:55 UTC, Last-Minute-Texte zurückstellen)
+Seite weihnachtsgeschenke-last-minute und Kollektion weihnachten-2026 auf zeitlosen Text stellen (10–20 Werktage, Geschenkkarte als Alternative), nur die beiden Sätze vom 22.12. ersetzen, zurücklesen, Journal, committen. Sicherung dropship/_last_minute_2212_vorher.json. Keine Meldung.
