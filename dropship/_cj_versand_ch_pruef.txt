@@ -25268,3 +25268,4 @@ herren-mantel-wasserfest-wattiert-612000	2608101448101612700	16	13.45	ok	landese
 gepolstertes-kissen-mit-kontrastfarben-302400	1464865695127965696	16	11.76	ok	landeseite
 mech-warrior-roboter-mit-fernbedienung-33ca04	5F5E0448-DDDF-46E3-9C7A-49FC84AA853C	7	40.14	ok	landeseite
 herren-wildleder-look-ubergangsjacke-613700	2607221001011614400	16	11.50	ok	landeseite
+ferngesteuerter-dinosaurier-roboter-80c30e	C59F592F-39B4-4B42-9934-52897A7FF686	7	12.75	ok	landeseite
