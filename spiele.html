@@ -208,8 +208,9 @@ footer a{color:var(--purple);text-decoration:none}
 }
 </style>
 <link rel="stylesheet" href="/assets/arcade/library.css?v=2">
-<link rel="stylesheet" href="/assets/arcade/players.css?v=1">
-<script defer src="/js/arcade-presence.js?v=1"></script>
+<link rel="stylesheet" href="/assets/arcade/players.css?v=2">
+<script defer src="/js/arcade-presence.js?v=2"></script>
+<script defer src="/js/arcade-team.js?v=1"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="glowline"></div><div class="grid"></div></div>
@@ -237,13 +238,17 @@ footer a{color:var(--purple);text-decoration:none}
     <div class="players-row">
       <button id="pName" type="button" aria-haspopup="dialog">
         <span id="playerIcon" aria-hidden="true">✦</span>
-        <span><small id="playerHint">Mein Profil</small><strong id="playerName">Profil laden</strong></span>
+        <span><small id="playerHint">Mein Profil</small><strong id="playerName">Namen wählen</strong></span>
         <svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 16 12-12 4 4-12 12H4zM14 6l4 4"/></svg>
       </button>
-      <button id="rosterBtn" type="button" aria-expanded="false" aria-controls="roster">
-        <span id="playerCount" aria-live="polite">Lädt …</span>
+      <button id="rosterBtn" type="button" aria-expanded="false" aria-controls="roster" hidden>
+        <span id="playerCount" aria-live="polite"></span>
         <svg viewBox="0 0 16 16" width="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
       </button>
+    </div>
+    <div id="team" class="team" data-stand="allein">
+      <div class="team-text"><p>Schick einen Link. Danach seid ihr in jedem Spiel zusammen.</p></div>
+      <div class="team-knoepfe"><button type="button" class="haupt">Zu zweit spielen</button></div>
     </div>
     <div id="roster" hidden>
       <strong>Jetzt online</strong>
@@ -252,14 +257,13 @@ footer a{color:var(--purple);text-decoration:none}
     </div>
     <dialog id="profileDialog" aria-labelledby="profileTitle">
       <form id="profileForm">
-        <button type="button" id="closeProfile" aria-label="Schließen">×</button>
+        <button type="button" id="closeProfile" aria-label="Schliessen">×</button>
         <h2 id="profileTitle">Mein Profil</h2>
-        <label for="profileInput">Dein Spielname</label>
+        <label for="profileInput">Dein Spielname, für alle Spiele</label>
         <input id="profileInput" type="text" autocomplete="nickname" maxlength="20" placeholder="Name wählen" autofocus>
-        <p>Dein Profil bleibt auf diesem Gerät. Mit „Online gehen“ zeigst du allen deinen Spielnamen, solange du die Arcade nutzt. Das gilt auch bei späteren Besuchen.</p>
+        <label class="teilen"><input id="profileShare" type="checkbox"><span>In der Online-Liste zeigen<small>Dann sehen alle deinen Spielnamen, solange du hier bist.</small></span></label>
         <p id="profileError" role="alert"></p>
-        <button type="submit" id="joinArcade">Online gehen</button>
-        <button type="button" id="localProfile">Nur lokal speichern</button>
+        <button type="submit" id="profileSave">Speichern</button>
       </form>
     </dialog>
   </section>
@@ -455,12 +459,6 @@ footer a{color:var(--purple);text-decoration:none}
 
   <h2 class="sect">Ein Spiel für euren Spieleabend</h2>
   <div class="grid-games">
-    <a class="card" href="/minispiele/online.html" style="--c:#81e9df" data-game-name="Online zu zweit">
-      <img class="print" src="/assets/neon-flug/aether-cover-v1.webp" alt="" loading="lazy">
-      <span class="tag">Online · 2 Geräte · 26 Spiele</span>
-      <h2>Ein Raum für zwei</h2><p>Teilt einmal den Code. Wechselt mit „⇄ Spiel“ gemeinsam zwischen 20 Minispielen, Traumhaus, Lebenspfad und vier Neon-Abenteuern.</p>
-      <span class="play">Gemeinsam online spielen</span>
-    </a>
     <a class="card" href="/minispiele/" style="--c:#b5f36d" data-game-name="Mix Arena">
       <img class="print arenaPrint" src="/assets/minispiele-mix/arena.svg" alt="" loading="lazy"><span class="tag">2 Spieler · 1 Gerät · Minispiele-Meisterschaft</span>
       <h2>Mix Arena</h2><p>Eure Figuren, 20 Disziplinen und ein großes Finale. Spielt 3, 5 oder 7 Runden, sammelt Arena-XP und schaltet neue Figuren frei. Danach wartet die Revanche.</p><span class="play">Ab in die Arena</span>

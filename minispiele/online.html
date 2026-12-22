@@ -1,208 +1,24 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <title>Mix Arena · Gemeinsam online spielen</title>
-    <meta name="aban-nav" content="off" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #071127;
-        color: #f1fafc;
-        font: 16px/1.5 system-ui;
-      }
-      main {
-        max-width: 490px;
-        padding: clamp(18px, 6vw, 36px);
-        margin: auto;
-      }
-      a {
-        color: #a2ebef;
-        text-decoration: none;
-      }
-      small {
-        display: block;
-        color: #7ff4d7;
-        font-weight: 750;
-        letter-spacing: 2px;
-        margin-top: 36px;
-      }
-      h1 {
-        font-size: clamp(32px, 8vw, 46px);
-        line-height: 1.06;
-        margin: 12px 0;
-      }
-      p {
-        color: #bfd2ed;
-      }
-      section {
-        background: linear-gradient(145deg, #192f51, #0c1935);
-        border: 1px solid #355070;
-        border-radius: 24px;
-        padding: 20px;
-        margin-top: 22px;
-      }
-      button,
-      input {
-        font: bold 16px system-ui;
-        padding: 15px;
-        border: 0;
-        border-radius: 13px;
-        width: 100%;
-        min-width: 0;
-      }
-      button {
-        cursor: pointer;
-        color: #0c2335;
-        background: #81edda;
-      }
-      button:disabled {
-        opacity: 0.55;
-      }
-      input {
-        background: #0b142a;
-        color: white;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        text-align: center;
-        border: 1px solid #506586;
-      }
-      form {
-        display: flex;
-        gap: 10px;
-      }
-      form button {
-        background: #ffca86;
-      }
-      label {
-        display: block;
-        margin: 21px 0 7px;
-        color: #cfdef2;
-      }
-      output {
-        display: block;
-        text-align: center;
-        font: bold 34px monospace;
-        letter-spacing: 6px;
-        color: white;
-        margin: 12px;
-      }
-      #status {
-        margin-bottom: 0;
-      }
-      #cancel {
-        background: none;
-        color: #f8d2a2;
-      }
-      body:has(#koopWechsel) section {
-        border-color: #6ecfca;
-      }
-    </style>
-    <script defer src="/js/arcade-presence.js?v=1"></script>
-  </head>
-  <body>
-    <main>
-      <a href="/minispiele/">‹ Mix Arena</a
-      ><small>ABAN ARCADE　/　ONLINE</small>
-      <h1 id="title">Ein Raum für zwei</h1>
-      <p>
-        Spielt auf zwei Geräten. Mit „⇄ Spiel“ wechselt ihr gemeinsam zwischen
-        20 Minispielen und sechs Abenteuern.
-      </p>
-      <section>
-        <div id="setup">
-          <button id="host">Raum erstellen</button
-          ><label for="code">Oder mit vier Buchstaben beitreten</label>
-          <form id="join">
-            <input
-              id="code"
-              maxlength="4"
-              pattern="[a-zA-Z]{4}"
-              required
-              placeholder="Code"
-              autocomplete="off"
-            /><button>Beitreten</button>
-          </form>
-        </div>
-        <output id="room"></output
-        ><button id="invite" hidden>Link teilen</button>
-        <p id="status" role="status">Der Gastgeber ist P1, der Gast ist P2.</p>
-        <button hidden id="cancel">Raum verlassen</button>
-      </section>
-    </main>
-    <script src="/js/vendor/peerjs.min.js"></script>
-    <script src="/js/arcade-net.js?v=1"></script>
-    <script src="/js/mp.js?v=duo2"></script>
-    <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-    <script src="/js/koop-wechsel.js?v=3"></script>
-    <script>
-      const $ = (id) => document.getElementById(id),
-        params = new URLSearchParams(location.search);
-      const game = MixCatalog.find((g) => g.s === params.get("spiel"));
-      if (game) $("title").textContent = game.n;
-      let session;
-      function openRoom(host) {
-        if (session) return;
-        $("setup").hidden = true;
-        $("cancel").hidden = false;
-        $("status").textContent = "Verbindung wird aufgebaut …";
-        const s = (session = host
-          ? MP.host("mix-duo")
-          : MP.join("mix-duo", $("code").value));
-        s.onStatus((st) => {
-          if (session !== s) return;
-          $("room").textContent = s.code;
-          $("invite").hidden = !host || st !== "waiting";
-          $("status").textContent =
-            {
-              waiting: "Teile den Link oder den Code mit deinem Partner.",
-              connected: "Ihr seid verbunden. Tippt rechts auf „⇄ Spiel“.",
-              lost: "Verbindung wird wiederhergestellt …",
-              closed:
-                "Raum nicht erreichbar. Prüfe den Code und versuche es erneut.",
-            }[st] || "Verbinde …";
-          if (st === "closed") {
-            session = null;
-            $("setup").hidden = false;
-            $("cancel").hidden = true;
-          }
-        });
-      }
-      $("host").onclick = () => openRoom(true);
-      $("join").onsubmit = (e) => {
-        e.preventDefault();
-        openRoom(false);
-      };
-      $("cancel").onclick = () => {
-        session?.close();
-        location.replace("/minispiele/online.html");
-      };
-      $("invite").onclick = async () => {
-        const url = new URL(location.href);
-        url.search = "?raum=" + session.code;
-        try {
-          if (navigator.share)
-            await navigator.share({ title: "Mix Arena", url: url.href });
-          else {
-            await navigator.clipboard.writeText(url.href);
-            $("status").textContent = "Einladungslink kopiert.";
-          }
-        } catch {
-          $("status").textContent =
-            "Teile den Raumcode oder diesen Link " + url.href;
-        }
-      };
-      if (/^[a-z]{4}$/i.test(params.get("raum") || "")) {
-        $("code").value = params.get("raum");
-        openRoom(false);
-      }
-    </script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="aban-nav" content="off">
+<title>Zu zweit online spielen | aban Arcade</title>
+<link rel="canonical" href="https://abannews.com/spiele.html">
+<style>body{margin:0;background:#071127;color:#f1fafc;font:16px/1.5 system-ui;padding:12vh 24px;text-align:center}a{color:#81edda}</style>
+<script>
+/* Zu zweit geht seit dem 22.12.2026 über die Spieleseite: ein Link, danach verbinden sich beide Geräte
+   von selbst. Alte Adressen mit ?spiel=memory landen beim richtigen Spiel. */
+(function () {
+  var spiel = new URLSearchParams(location.search).get("spiel") || "";
+  location.replace("/spiele.html#zu=" + (/^[a-z-]{3,30}$/.test(spiel) ? spiel : "minis"));
+})();
+</script>
+</head>
+<body>
+<p>Zu zweit spielt ihr jetzt über die Spieleseite.</p>
+<p><a href="/spiele.html#zu=minis">Zur Spieleseite</a></p>
+</body>
 </html>

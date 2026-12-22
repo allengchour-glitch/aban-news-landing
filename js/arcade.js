@@ -9,7 +9,7 @@
   if (global === global.parent && lsGet("arcadeVisibleV1") &&
       !document.querySelector('script[src^="/js/arcade-presence.js"]')) {
     var presence = document.createElement("script");
-    presence.src = "/js/arcade-presence.js?v=1";
+    presence.src = "/js/arcade-presence.js?v=2";
     document.head.appendChild(presence);
   }
 
@@ -29,6 +29,7 @@
       p.t = Date.now();
       lsSet(KEY, JSON.stringify(p));
       lsSet("ns_name", shortName(p.name));
+      global.dispatchEvent(new CustomEvent("arcade-name", { detail: p.name }));
       return p;
     },
 

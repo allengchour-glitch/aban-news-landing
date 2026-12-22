@@ -1,0 +1,78 @@
+// Ein «Gerät» = eigener Browser-Kontext mit eigenem Speicher. Die Vermittlung läuft über server.cjs,
+// die Datenkanäle sind echtes WebRTC.
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const starteBrowser = () =>
+  chromium.launch({
+    executablePath: process.env.NEON_CHROME,
+    args: ["--no-sandbox", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--disable-features=WebRtcHideLocalIpsWithMdns", "--autoplay-policy=no-user-gesture-required"],
+  });
+async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielname = name } = {}) {
+  const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe }, hasTouch: true, isMobile: true, locale: "de-CH" });
+  await kontext.addInitScript((spielname) => {
+    if (spielname && !localStorage.getItem("abanArcade")) localStorage.setItem("abanArcade", JSON.stringify({ name: spielname }));
+    navigator.share = (d) => ((window.__geteilt = d), Promise.resolve());
+    let Echt;
+    Object.defineProperty(window, "Peer", {
+      configurable: true,
+      get: () => Echt,
+      set(v) {
+        Echt = class extends v {
+          constructor(id, o) {
+            super(id, { ...o, host: location.hostname, port: +location.port, secure: false, path: "/m" + (o?.host === "peerjs.92k.de" ? 1 : 0) + "/", config: { iceServers: [] } });
+          }
+        };
+      },
+    });
+  }, spielname);
+  const fehler = [];
+  const g = {
+    name,
+    kontext,
+    fehler,
+    async seite(pfad = "/spiele.html") {
+      const p = await kontext.newPage();
+      p.on("pageerror", (e) => {
+        // PeerJS meldet das selbst, wenn man genau beim Kanalaufbau trennt. Ohne Folge für die Seite.
+        if (!/_initializeDataChannel/.test(e.message)) fehler.push(name + ": " + e.message);
+      });
+      p.on("console", (m) => {
+        if (m.type() === "error" && !/api\/|favicon|ERR_CONNECTION|status of (40|503)|WebSocket connection/.test(m.text() + m.location().url)) fehler.push(name + " Konsole: " + m.text().slice(0, 200));
+      });
+      await p.goto(basis + pfad, { waitUntil: "domcontentloaded" });
+      g.p = p;
+      return p;
+    },
+    stand: () => g.p.evaluate(() => window.AbanTeam?.stand),
+    team: () => g.p.evaluate(() => window.AbanTeam?.team),
+    spiel: () => g.p.evaluate(() => window.KoopRaum?.spiel || ""),
+    text: () => g.p.locator("#team").innerText(),
+    // Wartet auf einen Stand und meldet, wie lange es gedauert hat.
+    async bis(stand, ms = 20000) {
+      const t = Date.now();
+      await g.p.waitForFunction((s) => window.AbanTeam?.stand === s, stand, { timeout: ms, polling: 50 });
+      return Date.now() - t;
+    },
+    // Verbunden und im endgültigen Raum.
+    verbunden: (ms = 20000) => g.p.waitForFunction(() => window.AbanTeam?.verbunden, null, { timeout: ms, polling: 50 }),
+    starte: (key) => g.p.evaluate((k) => AbanTeam.spiele(k), key),
+    async bisSpiel(key, ms = 30000) {
+      const t = Date.now();
+      await g.p.waitForFunction((k) => (window.KoopRaum?.spiel || "") === k, key, { timeout: ms, polling: 50 });
+      return Date.now() - t;
+    },
+    rahmen: () => g.p.frames().find((f) => /[?&]duo=1/.test(f.url())),
+  };
+  return g;
+}
+// Zwei Geräte, fertig verbunden.
+async function paar(browser, basis, opt = {}) {
+  const [a, b] = await Promise.all([geraet(browser, basis, "Mia", opt), geraet(browser, basis, "Tom", opt)]);
+  await a.seite();
+  await a.p.locator("#team .haupt").tap();
+  await a.bis("einladung");
+  const link = await a.p.evaluate(() => window.__geteilt.url);
+  await b.seite(link.slice(basis.length));
+  await Promise.all([a.verbunden(), b.verbunden()]);
+  return { a, b, link };
+}
+module.exports = { starteBrowser, geraet, paar };
