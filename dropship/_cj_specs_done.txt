@@ -7594,3 +7594,4 @@ smartwatch-mit-musiksteuerung-schrittzahler-571968	gesetzt-4
 smartwatch-gps-herzfrequenz-kompass-541184	gesetzt-6
 full-touch-smartwatch-mit-herzfrequenzmesser-024832	gesetzt-6
 wasserdichte-multifunktions-sportuhr-603072	gesetzt-8
+herrenuhr-mit-kalender-und-edelstahlarmband-938688	gesetzt-7
