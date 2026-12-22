@@ -22,8 +22,9 @@ def schreiben(i, html):
 def neu_html(h, r):
     a = "<strong>Material:</strong> %s</li>" % r["alt"]
     b = "<strong>Material:</strong> %s</li>" % r["neu"]
-    if h.count(a) != 1: return None
-    h = h.replace(a, b)
+    if r["alt"]:                                          # leer = keine Materialzeile im Block, nur die gelistete Stelle (Tabelle)
+        if h.count(a) != 1: return None
+        h = h.replace(a, b)
     if r["satz_alt"]:
         if h.count(r["satz_alt"]) != 1: return None
         h = h.replace(r["satz_alt"], r["satz_neu"])
@@ -49,7 +50,7 @@ def main():
     z = dict(ok=0, schon=0, nein=0)
     for r in R[arg("--von", 0):arg("--bis", len(R))]:
         n = lesen(r["id"]); h = n["descriptionHtml"]
-        if "<strong>Material:</strong> %s</li>" % r["neu"] in h: z["schon"] += 1; continue
+        if (r["neu"] and "<strong>Material:</strong> %s</li>" % r["neu"] in h) or (not r["alt"] and r["satz_neu"] in h and r["satz_alt"] not in h): z["schon"] += 1; continue
         neu = neu_html(h, r) if n["status"] == "ACTIVE" else None
         if neu is None: z["nein"] += 1; print("übersprungen", r["id"], n["status"], r["titel"]); continue
         if "Stein" in (n["seo"]["description"] or ""): print("SEO nennt Stein", r["id"], n["seo"]["description"])
