@@ -1,0 +1,1694 @@
+{
+ "id": "gid://shopify/Product/16604925821319",
+ "title": "Kerzenwärmer-Lampe mit Holzsockel",
+ "handle": "nachtlicht-aus-holz-fur-warme-atmosphare-602400",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "sort-nachtlichter",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für eine gemütliche Beleuchtung im Wohn- oder Schlafzimmer sorgt dieses Nachtlicht. Es ist auch für Arbeitszimmer und Hotels geeignet. Die Bedienung erfolgt über einen Dimmer-Schalter, der dir die Helligkeit anpassen lässt. Das Nachtlicht arbeitet mit einer Spannung von 5 Volt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Schafft eine warme Atmosphäre</li>\n<li>Einfache Bedienung per Dimmer</li>\n<li>einsetzbar in verschiedenen Räumen</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Holz, Glas</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.3 kg</li>\n<li>\n<strong>Spannung:</strong> 5V</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19550893670791",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848266912135",
+     "name": "UK Standard Dimmung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848266944903",
+     "name": "EU Standard Dimmung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848266977671",
+     "name": "AU Standard Dimmung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267010439",
+     "name": "US Standard Dimmung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267043207",
+     "name": "UK Standard Zeitschaltung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267075975",
+     "name": "EU Standard Zeitschaltung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267108743",
+     "name": "AU Standard Zeitschaltung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267141511",
+     "name": "US Standard Zeitschaltung"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652598366599",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267174279",
+     "name": "A2 Transparent Streifen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267207047",
+     "name": "A2 Bernstein Streifen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267239815",
+     "name": "A3 Transparent Streifen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267272583",
+     "name": "A3 Transparent Streifenmuster"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848267305351",
+     "name": "A6 Bernstein Kugelglas"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122591068551",
+   "title": "UK Standard Dimmung / A2 Transparent Streifen",
+   "sku": "CJSN298049301AZ",
+   "position": 1,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678839687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007462279",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591101319",
+   "title": "UK Standard Dimmung / A2 Bernstein Streifen",
+   "sku": "CJSN298049302BY",
+   "position": 2,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Bernstein Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136965511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007495047",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591134087",
+   "title": "UK Standard Dimmung / A3 Transparent Streifen",
+   "sku": "CJSN298049303CX",
+   "position": 3,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136801671"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007527815",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591166855",
+   "title": "UK Standard Dimmung / A3 Transparent Streifenmuster",
+   "sku": "CJSN298049304DW",
+   "position": 4,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifenmuster"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136932743"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007560583",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591199623",
+   "title": "EU Standard Dimmung / A2 Transparent Streifen",
+   "sku": "CJSN298049308HS",
+   "position": 5,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678839687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007593351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591232391",
+   "title": "EU Standard Dimmung / A2 Bernstein Streifen",
+   "sku": "CJSN298049309IR",
+   "position": 6,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Bernstein Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136965511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007626119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591265159",
+   "title": "EU Standard Dimmung / A3 Transparent Streifen",
+   "sku": "CJSN298049310JQ",
+   "position": 7,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136801671"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007658887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591297927",
+   "title": "EU Standard Dimmung / A6 Bernstein Kugelglas",
+   "sku": "CJSN298049315OL",
+   "position": 8,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A6 Bernstein Kugelglas"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136998279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007691655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591330695",
+   "title": "AU Standard Dimmung / A3 Transparent Streifen",
+   "sku": "CJSN298049317QJ",
+   "position": 9,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136801671"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007724423",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591363463",
+   "title": "AU Standard Dimmung / A6 Bernstein Kugelglas",
+   "sku": "CJSN298049322VE",
+   "position": 10,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A6 Bernstein Kugelglas"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136998279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007757191",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591396231",
+   "title": "US Standard Dimmung / A2 Bernstein Streifen",
+   "sku": "CJSN298049325YB",
+   "position": 11,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Bernstein Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136965511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007789959",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591428999",
+   "title": "US Standard Dimmung / A3 Transparent Streifenmuster",
+   "sku": "CJSN298049327AZ",
+   "position": 12,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifenmuster"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136932743"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007822727",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591461767",
+   "title": "US Standard Dimmung / A6 Bernstein Kugelglas",
+   "sku": "CJSN298049331EV",
+   "position": 13,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Standard Dimmung"
+    },
+    {
+     "name": "Modell",
+     "value": "A6 Bernstein Kugelglas"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136998279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007855495",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591494535",
+   "title": "UK Standard Zeitschaltung / A2 Transparent Streifen",
+   "sku": "CJSN298049332FU",
+   "position": 14,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678839687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007888263",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591527303",
+   "title": "UK Standard Zeitschaltung / A3 Transparent Streifen",
+   "sku": "CJSN298049334HS",
+   "position": 15,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136801671"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007921031",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.21"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591560071",
+   "title": "UK Standard Zeitschaltung / A3 Transparent Streifenmuster",
+   "sku": "CJSN298049335IR",
+   "position": 16,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifenmuster"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136932743"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007953799",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591592839",
+   "title": "EU Standard Zeitschaltung / A2 Bernstein Streifen",
+   "sku": "CJSN298049341OL",
+   "position": 17,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Bernstein Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136965511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058007986567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591625607",
+   "title": "EU Standard Zeitschaltung / A3 Transparent Streifenmuster",
+   "sku": "CJSN298049343QJ",
+   "position": 18,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifenmuster"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136932743"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008019335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591658375",
+   "title": "EU Standard Zeitschaltung / A6 Bernstein Kugelglas",
+   "sku": "CJSN298049346TG",
+   "position": 19,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A6 Bernstein Kugelglas"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136998279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008052103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591691143",
+   "title": "AU Standard Zeitschaltung / A2 Transparent Streifen",
+   "sku": "CJSN298049349WD",
+   "position": 20,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678839687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008084871",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591723911",
+   "title": "AU Standard Zeitschaltung / A2 Bernstein Streifen",
+   "sku": "CJSN298049350XC",
+   "position": 21,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Bernstein Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136965511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008117639",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591756679",
+   "title": "AU Standard Zeitschaltung / A3 Transparent Streifenmuster",
+   "sku": "CJSN298049351YB",
+   "position": 22,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifenmuster"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136932743"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008150407",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591789447",
+   "title": "US Standard Zeitschaltung / A2 Transparent Streifen",
+   "sku": "CJSN298049357EV",
+   "position": 23,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678839687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008183175",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591822215",
+   "title": "US Standard Zeitschaltung / A2 Bernstein Streifen",
+   "sku": "CJSN298049358FU",
+   "position": 24,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A2 Bernstein Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136965511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008215943",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591854983",
+   "title": "US Standard Zeitschaltung / A3 Transparent Streifen",
+   "sku": "CJSN298049359GT",
+   "position": 25,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A3 Transparent Streifen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136801671"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008248711",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.21"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122591887751",
+   "title": "US Standard Zeitschaltung / A6 Bernstein Kugelglas",
+   "sku": "CJSN298049363KP",
+   "position": 26,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Standard Zeitschaltung"
+    },
+    {
+     "name": "Modell",
+     "value": "A6 Bernstein Kugelglas"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442136998279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058008281479",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [
+  {
+   "key": "title",
+   "value": "Lampe chauffe-bougie avec socle en bois",
+   "outdated": false
+  },
+  {
+   "key": "body_html",
+   "value": "<!-- ls-var-v1 --><p>Cette veilleuse assure un éclairage chaleureux dans le salon ou la chambre à coucher. Elle convient également pour les bureaux et les hôtels. La commande s'effectue via un interrupteur à variateur qui vous permet d'ajuster la luminosité. La veilleuse fonctionne avec une tension de 5 volts.</p><h3>Caractéristiques principales</h3><ul>\n<li>Crée une atmosphère chaleureuse</li>\n<li>Utilisation simple par variateur</li>\n<li>utilisable dans différentes pièces</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Matière:</strong> Bois, verre</li>\n<li>\n<strong>Poids:</strong> env. 1.3 kg</li>\n<li>\n<strong>Tension:</strong> 5V</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Achats en toute sérénité :</strong> ✅ Informations vérifiées · 🚚 Livraison 10–20 jours ouvrés · 🔄 30 jours de retour · 🇨🇭 Boutique suisse · 💳 TWINT, carte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Ceci pourrait aussi vous plaire :</strong> <a href=\"/fr/collections/wohnen-dekoration\">Habitat &amp; Déco</a> · <a href=\"/fr/collections/bestseller-premium-heroes\">Best-sellers</a></p>",
+   "outdated": false
+  },
+  {
+   "key": "product_type",
+   "value": "Éclairage",
+   "outdated": false
+  },
+  {
+   "key": "meta_title",
+   "value": "Lampe chauffe-bougie avec socle en bois | LuxeStyle",
+   "outdated": false
+  },
+  {
+   "key": "meta_description",
+   "value": "Cette veilleuse assure un éclairage chaleureux dans le salon ou la chambre à coucher. Utilisation simple par variateur.",
+   "outdated": false
+  }
+ ],
+ "fr_optionen": {
+  "gid://shopify/ProductOption/19550893670791": "Version",
+  "gid://shopify/ProductOption/19652598366599": "Modèle",
+  "gid://shopify/ProductOptionValue/58848266912135": "Variation standard UK",
+  "gid://shopify/ProductOptionValue/58848266944903": "Variation standard EU",
+  "gid://shopify/ProductOptionValue/58848266977671": "Variation standard AU",
+  "gid://shopify/ProductOptionValue/58848267010439": "Variation standard US",
+  "gid://shopify/ProductOptionValue/58848267043207": "Minuterie standard UK",
+  "gid://shopify/ProductOptionValue/58848267075975": "Minuterie standard EU",
+  "gid://shopify/ProductOptionValue/58848267108743": "Minuterie standard AU",
+  "gid://shopify/ProductOptionValue/58848267141511": "Minuterie standard US",
+  "gid://shopify/ProductOptionValue/58848267174279": "A2 Rayures transparentes",
+  "gid://shopify/ProductOptionValue/58848267207047": "A2 Rayures ambre",
+  "gid://shopify/ProductOptionValue/58848267239815": "A3 Rayures transparentes",
+  "gid://shopify/ProductOptionValue/58848267272583": "A3 Motif à rayures transparentes",
+  "gid://shopify/ProductOptionValue/58848267305351": "A6 Verre sphérique ambre"
+ }
+}

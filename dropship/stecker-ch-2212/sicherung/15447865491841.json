@@ -1,0 +1,180 @@
+{
+ "id": "gid://shopify/Product/15447865491841",
+ "title": "Xingrui Digital-Schnellladegerät Schwarz",
+ "handle": "xingrui-digital-schnellladegerat-schwarz-608200",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-usbc",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-handy",
+  "kat-laden",
+  "ladegeraet",
+  "rueckhol-0907",
+  "schnellladegeraet",
+  "sort-elektronik-kleinteile",
+  "sort-ladegeraete-gan-schnell",
+  "sort-ladegeraete-netzteile",
+  "stecker-bereinigt-2510",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Das Xingrui Digital-Schnellladegerät in elegantem Schwarz ist die ideale Lösung für alle, die ihre Geräte schnell und effizient aufladen möchten. Mit seinem modernen Design und der kompakten Grösse passt es perfekt in jede Tasche und ist somit der ideale Begleiter für unterwegs oder zuhause. Die digitale Anzeige informiert dich jederzeit über den Ladestatus. Dieses Ladegerät wurde entwickelt, um eine zuverlässige und schnelle Energieversorgung für deine kompatiblen Geräte zu gewährleisten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Digitales Display</li>\n<li>Superschnelles Aufladen</li>\n<li>Typ-C Schnittstelle</li>\n<li>Elegantes schwarzes Design</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 130 g</li>\n<li>\n<strong>Anschluss:</strong> USB-C</li>\n<li>\n<strong>Lieferumfang:</strong> 1 × Ladegerät</li>\n<li>\n<strong>Netzstecker:</strong> EU-Version</li>\n</ul>\n</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17879259447681",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58596765663623",
+     "name": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19618778415495",
+   "name": "Stecker",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58596765729159",
+     "name": "EU Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58596765794695",
+     "name": "KR Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67788798099847",
+   "title": "Schwarz / EU Stecker",
+   "sku": "CJSJ276275901AZ",
+   "position": 1,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69852378530177"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69773941768583",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67788798165383",
+   "title": "Schwarz / KR Stecker",
+   "sku": "CJSJ276275903CX",
+   "position": 2,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "KR Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69852378628481"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69773941834119",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 150.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

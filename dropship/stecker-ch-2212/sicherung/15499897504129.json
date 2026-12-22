@@ -1,0 +1,755 @@
+{
+ "id": "gid://shopify/Product/15499897504129",
+ "title": "WLAN-Wiederholer",
+ "handle": "wlan-wiederholer-d3c8bb",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "sort-netzwerk",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der WLAN-Wiederholer ist ein Gerät, das das WLAN-Signal verstärkt und weiterleitet, um eine stabile Verbindung sicherzustellen. Es unterstützt die 802.11ac-Protokolle und bietet eine Übertragungsrate von über 1 Gbit/s.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Verstärkt das WLAN-Signal für eine bessere Reichweite</li>\n<li>Unterstützt die 802.11ac-Protokolle</li>\n<li>Übertragungsrate von über 1 Gbit/s</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Masse:</strong> 82mm × 72mm × 55mm</li>\n<li>\n<strong>Gewicht:</strong> 0.15 (KG)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17945077350785",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265535879",
+     "name": "US Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265568647",
+     "name": "EU SchwarzA"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265601415",
+     "name": "UK Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265634183",
+     "name": "US WeissA"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265666951",
+     "name": "US SchwarzA"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265699719",
+     "name": "EU Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265732487",
+     "name": "UK WeissA"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265765255",
+     "name": "EU Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265798023",
+     "name": "EU WeissA"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265830791",
+     "name": "UK Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265863559",
+     "name": "UK SchwarzA"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265896327",
+     "name": "US Weiss"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122589692295",
+   "title": "US Schwarz",
+   "sku": "CJXFZNZN01072-US Black",
+   "position": 1,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678479239"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006086023",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589725063",
+   "title": "EU SchwarzA",
+   "sku": "CJXFZNZN01072-EU BlackA",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "EU SchwarzA"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678512007"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006118791",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589757831",
+   "title": "UK Schwarz",
+   "sku": "CJXFZNZN01072-UK Black",
+   "position": 3,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70539158290817"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006151559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589790599",
+   "title": "US WeissA",
+   "sku": "CJXFZNZN01072-US WhiteA",
+   "position": 4,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US WeissA"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678544775"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006184327",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589823367",
+   "title": "US SchwarzA",
+   "sku": "CJXFZNZN01072-US BlackA",
+   "position": 5,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US SchwarzA"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678577543"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006217095",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589856135",
+   "title": "EU Weiss",
+   "sku": "CJXFZNZN01072-EU White",
+   "position": 6,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "EU Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70539158258049"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006249863",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589888903",
+   "title": "UK WeissA",
+   "sku": "CJXFZNZN01072-UK WhiteA",
+   "position": 7,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK WeissA"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678610311"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006282631",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589921671",
+   "title": "EU Schwarz",
+   "sku": "CJXFZNZN01072-EU Black",
+   "position": 8,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "EU Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678643079"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006315399",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589954439",
+   "title": "EU WeissA",
+   "sku": "CJXFZNZN01072-EU WhiteA",
+   "position": 9,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "EU WeissA"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70539158389121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006348167",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122589987207",
+   "title": "UK Weiss",
+   "sku": "CJXFZNZN01072-UK White",
+   "position": 10,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70539158421889"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006380935",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122590019975",
+   "title": "UK SchwarzA",
+   "sku": "CJXFZNZN01072-UK BlackA",
+   "position": 11,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK SchwarzA"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958678675847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006413703",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122590052743",
+   "title": "US Weiss",
+   "sku": "CJXFZNZN01072-US White",
+   "position": 12,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70539158356353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006446471",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

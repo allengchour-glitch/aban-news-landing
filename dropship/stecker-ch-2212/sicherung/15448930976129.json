@@ -1,0 +1,161 @@
+{
+ "id": "gid://shopify/Product/15448930976129",
+ "title": "2-in-1 Haartrockner & Glätteisen",
+ "handle": "2-in-1-haartrockner-glatteisen-615500",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "geschenkwelt-sie",
+  "geschenkwelt-unter100",
+  "glaetteisen",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-beauty-haar",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-haartrockner-warmluft",
+  "such-glaetteisen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses multifunktionale 2-in-1 Gerät vereint Haartrockner und Glätteisen in einem. Es ist sowohl für nasses als auch trockenes Haar geeignet und ermöglicht dir, deine Haare gleichzeitig zu trocknen und zu stylen. Mit einer Nennleistung von 300 Watt und einer Spannung von 110/220 Volt ist es ein praktischer Helfer für den Alltag. Das Gerät ist in verschiedenen Steckerstandards erhältlich, darunter der europäische und australische Standard.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kombiniertes Haartrockner- und Glätteisen-Gerät</li>\n<li>Für nasses und trockenes Haar geeignet</li>\n<li>Nennleistung von 300 Watt</li>\n<li>Spannung von 110/220 Volt</li>\n<li>Verfügbar mit verschiedenen Steckerstandards</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880454136193",
+   "name": "Leistung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800182231431",
+     "name": "Schwarz EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800182264199",
+     "name": "Schwarz US Auslaufschutz"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948383011207",
+   "title": "Schwarz EU",
+   "sku": "CJJF225187601AZ",
+   "position": 1,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Schwarz EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949876208007"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934731919751",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1070.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948383043975",
+   "title": "Schwarz US Auslaufschutz",
+   "sku": "CJJF225187605EV",
+   "position": 2,
+   "price": "58.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Schwarz US Auslaufschutz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949876208007"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934731952519",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1080.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

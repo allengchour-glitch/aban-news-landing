@@ -1,0 +1,383 @@
+{
+ "id": "gid://shopify/Product/15448848761217",
+ "title": "Retro 8-Bit Mini-Konsole mit 620 Spielen",
+ "handle": "retro-8-bit-mini-konsole-mit-620-spielen-613200",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "gadgets",
+  "gaming",
+  "konsole",
+  "ps4",
+  "ps5",
+  "rueckhol-0907",
+  "sort-konsolen",
+  "sort-konsolen-retro-arcade",
+  "sort-retro",
+  "sort-spielkonsolen-retro-handhelds",
+  "stecker-bereinigt-2510",
+  "xbox"
+ ],
+ "productType": "Gaming-Zubehör",
+ "descriptionHtml": "<p>Diese Retro-Konsole nutzt einen AV-Anschluss am Fernseher. Die Modellangabe nennt 620 klassische 8-Bit-Spiele; eine vollständige Liste der einzelnen Spieltitel liegt aktuell nicht vor.</p>\n<h3>Wichtig für die Auswahl</h3>\n<ul>\n<li>\n<strong>Europa-Standard · 1 Stk.:</strong> europäische Standardausführung des Konsolenangebots.</li>\n<li>\n<strong>Australien-Standard · 1 Stk.:</strong> australische Standardausführung des Konsolenangebots. Die passende Anschlussausführung vor dem Kauf prüfen.</li>\n<li>\n<strong>B4-Controller · 1 bis 4 Stk. · Umfang prüfen:</strong> separat bezeichnete Controller-Auswahlen. Für diese Auswahlen ist nicht bestätigt, dass das vollständige Konsolenset enthalten ist. Der günstigste angezeigte Preis kann zu einer solchen Auswahl gehören.</li>\n</ul>\n<h3>Lieferumfang der Standardkonfiguration</h3>\n<ul>\n<li>1 Konsole.</li>\n<li>2 Controller.</li>\n<li>1 Netzteil.</li>\n<li>1 AV-Kabel.</li>\n<li>1 Handbuch in Chinesisch/Englisch.</li>\n</ul>\n<p>Diese Packliste beschreibt die Standardkonfiguration. Sie ist keine bestätigte Packliste für die B4-Controller-Auswahlen.</p>\n<h3>Anschluss und Produktdetails</h3>\n<ul>\n<li>AV-Anschluss; die passende Eingangsbuchse am Fernseher prüfen.</li>\n<li>Gehäusematerial: ABS laut Produktdaten.</li>\n<li>Produktmass laut Datenblatt: 18,3 × 14,3 × 7 cm.</li>\n</ul>\n<h3>Welche Spiele sind enthalten?</h3>\n<p>Die Zahl 620 ist eine Modellangabe, keine geprüfte Aufstellung der gelieferten Spieltitel. Bestimmte Spiele und Sprachfassungen sind nicht bestätigt.</p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880367235457",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12296448082305",
+     "name": "Europa-Standard · 1 Stk."
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296448147841",
+     "name": "Australien-Standard · 1 Stk."
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296448180609",
+     "name": "B4-Controller · 1 Stk. · Umfang prüfen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296448213377",
+     "name": "B4-Controller · 2 Stk. · Umfang prüfen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296448246145",
+     "name": "B4-Controller · 3 Stk. · Umfang prüfen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296448278913",
+     "name": "B4-Controller · 4 Stk. · Umfang prüfen"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56053717074305",
+   "title": "Europa-Standard · 1 Stk.",
+   "sku": "CJ-CJYD212305602BY",
+   "position": 1,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europa-Standard · 1 Stk."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69861510283649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409481220481",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 450.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053717139841",
+   "title": "Australien-Standard · 1 Stk.",
+   "sku": "CJ-CJYD212305604DW",
+   "position": 2,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Australien-Standard · 1 Stk."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69861510349185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409481286017",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 450.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053717172609",
+   "title": "B4-Controller · 1 Stk. · Umfang prüfen",
+   "sku": "CJ-CJYD212305605EV",
+   "position": 3,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "B4-Controller · 1 Stk. · Umfang prüfen"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409481318785",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 220.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053717205377",
+   "title": "B4-Controller · 2 Stk. · Umfang prüfen",
+   "sku": "CJ-CJYD212305612LO",
+   "position": 4,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "B4-Controller · 2 Stk. · Umfang prüfen"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409481351553",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 428.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053717238145",
+   "title": "B4-Controller · 3 Stk. · Umfang prüfen",
+   "sku": "CJ-CJYD212305613MN",
+   "position": 5,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "B4-Controller · 3 Stk. · Umfang prüfen"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409481384321",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 642.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053717270913",
+   "title": "B4-Controller · 4 Stk. · Umfang prüfen",
+   "sku": "CJ-CJYD212305614NM",
+   "position": 6,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "B4-Controller · 4 Stk. · Umfang prüfen"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409481417089",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 856.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,159 @@
+{
+ "id": "gid://shopify/Product/15447878762881",
+ "title": "Babyphone mit HD-Kamera und App-Zugriff",
+ "handle": "babyphone-mit-hd-kamera-und-app-zugriff-616000",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-kinder-baby",
+  "rueckhol-0907",
+  "sort-baby",
+  "sort-baby-sicherheit-babyphone",
+  "sort-kinder-baby",
+  "sort-smart-home-gadgets",
+  "stecker-bereinigt-2510",
+  "such-kamera",
+  "tech",
+  "trend"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<p>Dieses moderne Babyphone bietet dir die Möglichkeit, dein Kind jederzeit und überall im Blick zu behalten. Mit einer gestochen scharfen 720P HD-Auflösung entgeht dir kein Detail. Die Kamera lässt sich flexibel schwenken und neigen, um den gesamten Raum zu überwachen. Dank der ECO/VOX-Funktion wird die Standby-Zeit verlängert, indem das Gerät nur bei Geräuschen aktiviert wird. Eine integrierte Temperaturüberwachung informiert dich über das Raumklima und schlägt bei Abweichungen Alarm.</p><h3>Das zeichnet es aus</h3><ul>\n<li>5-Zoll-Bildschirm und App-Zugriff via Smartphone</li>\n<li>Horizontale Drehung von 0° bis 350°, vertikale Neigung von -15° bis 40°</li>\n<li>3000mAh Akku für lange Betriebszeiten</li>\n<li>Intelligente ECO/VOX-Aufwachfunktion</li>\n<li>Temperaturüberwachung mit Alarmfunktion</li>\n<li>Zwei-Wege-Audio für Kommunikation mit deinem Baby</li>\n<li>Speicheroptionen: SD-Karte (bis 128GB), Cloud oder NVR</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Masse:</strong> 87 × 74 × 127mm</li>\n<li>\n<strong>Gewicht:</strong> ca. 800 g</li>\n<li>\n<strong>Akku:</strong> 3000 mAh</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17879273177473",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12309898199425",
+     "name": "European Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12309898297729",
+     "name": "Australian Regulations"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56063711674753",
+   "title": "European Standard",
+   "sku": "CJ-CJYD219271801AZ",
+   "position": 1,
+   "price": "133.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "European Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553511920001"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419629797761",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "81.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 830.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063711773057",
+   "title": "Australian Regulations",
+   "sku": "CJ-CJYD219271804DW",
+   "position": 2,
+   "price": "133.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Australian Regulations"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70553511920001"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419629896065",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "81.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 830.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

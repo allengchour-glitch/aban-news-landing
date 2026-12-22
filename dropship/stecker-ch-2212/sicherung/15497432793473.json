@@ -1,0 +1,278 @@
+{
+ "id": "gid://shopify/Product/15497432793473",
+ "title": "Glätteisen für trockenes und nasses Haar",
+ "handle": "glatteisen-fur-trockenes-und-nasses-haar-281472",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "glaetteisen",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "such-glaetteisen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><!-- lx-seite1-2212 --><p><strong>Glätteisen mit Glättkamm, laut Lieferant für trockenes und nasses Haar.</strong> An einem Arm sitzt ein goldfarbener Heizkamm, der schwarze Gegenarm klappt dagegen und hält die Strähne. Kein Akku: Das Gerät läuft mit Kabel an der Steckdose.</p><h3>Angaben des Herstellers</h3><ul><li>Aufheizen auf 160 °C in 3 Minuten, höchstens 190 °C</li><li>50 W, 110–220 V</li><li>Legierung und ABS-Kunststoff, Gold und Schwarz</li></ul><h3>Häufige Fragen</h3><p><strong>Welchen Stecker soll ich wählen?</strong> Für die Schweiz «EU-Stecker» (ist vorausgewählt).</p><p><strong>Gibt es das auch ohne Kabel?</strong> Dieses Modell nicht. Mit Akku gibt es zum Beispiel das <a href=\"/products/kabelloser-mini-glatteisen-267c26\">kabellose Mini-Glätteisen</a>; weitere Geräte findest du unter <a href=\"/collections/glaetteisen-glaettkaemme\">Glätteisen und Glättkämme</a>.</p><p><strong>Wirklich auf nassem Haar?</strong> So nennt es der Lieferant. Probiere es zuerst an einer einzelnen Strähne.</p>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17942435266945",
+   "name": "Stecker",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655157649799",
+     "name": "EU-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655157551495",
+     "name": "US-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655157584263",
+     "name": "UK-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655157617031",
+     "name": "AU-Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67821452919175",
+   "title": "EU-Stecker",
+   "sku": "CJJF102555004DW",
+   "position": 1,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Stecker",
+     "value": "EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523181433217"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810495422855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.55"
+    },
+    "measurement": {
+     "weight": {
+      "value": 240.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821452820871",
+   "title": "US-Stecker",
+   "sku": "CJJF102555001AZ",
+   "position": 2,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Stecker",
+     "value": "US-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523181433217"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810495324551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.55"
+    },
+    "measurement": {
+     "weight": {
+      "value": 240.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821452853639",
+   "title": "UK-Stecker",
+   "sku": "CJJF102555002BY",
+   "position": 3,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Stecker",
+     "value": "UK-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523181433217"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810495357319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.55"
+    },
+    "measurement": {
+     "weight": {
+      "value": 240.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821452886407",
+   "title": "AU-Stecker",
+   "sku": "CJJF102555003CX",
+   "position": 4,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Stecker",
+     "value": "AU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523181433217"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810495390087",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.55"
+    },
+    "measurement": {
+     "weight": {
+      "value": 240.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,204 @@
+{
+ "id": "gid://shopify/Product/15448881627521",
+ "title": "KM7 SE Android 11 TV Box",
+ "handle": "km7-se-android-11-tv-box-220544",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-hdmi",
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "sort-streaming-hdmi-adapter",
+  "stecker-bereinigt-2510",
+  "tech",
+  "trend"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<p>Die KM7 SE Android 11 TV Box verwandelt jeden Fernseher in ein smartes Entertainment-Center. Mit dem vorinstallierten Android 11 Betriebssystem geniesst du Zugriff auf eine Vielzahl von Apps, Streaming-Diensten und Spielen direkt auf deinem Bildschirm. Die Box ist in verschiedenen Ausführungen erhältlich, passend für europäische, amerikanische, britische und australische Steckdosenstandards.</p><p>Dank der einfachen HDMI-Verbindung ist die Einrichtung im Handumdrehen erledigt. Steuere alle Funktionen bequem mit der mitgelieferten Fernbedienung. Integriertes WLAN sorgt für eine stabile und schnelle Internetverbindung, damit du deine Lieblingsinhalte ohne Unterbrechungen streamen kannst. Erlebe grenzenloses Entertainment in deinem Wohnzimmer.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Android 11 Betriebssystem</li>\n<li>2GB RAM und 32GB Speicher</li>\n<li>WLAN-Konnektivität</li>\n<li>HDMI-Schnittstelle</li>\n<li>Inklusive Fernbedienung und HDMI-Kabel</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880401641857",
+   "name": "Speicher & Stecker",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12296583905665",
+     "name": "2GB/32GB EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296583971201",
+     "name": "2GB/32GBUK"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296584003969",
+     "name": "2GB/32GBAU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56053849555329",
+   "title": "2GB/32GB EU",
+   "sku": "CJ-CJYD204139301AZ",
+   "position": 1,
+   "price": "125.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Speicher & Stecker",
+     "value": "2GB/32GB EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409614651777",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "71.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 430.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053849620865",
+   "title": "2GB/32GBUK",
+   "sku": "CJ-CJYD204139303CX",
+   "position": 2,
+   "price": "125.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Speicher & Stecker",
+     "value": "2GB/32GBUK"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409614717313",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "71.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 430.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053849653633",
+   "title": "2GB/32GBAU",
+   "sku": "CJ-CJYD204139304DW",
+   "position": 3,
+   "price": "125.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Speicher & Stecker",
+     "value": "2GB/32GBAU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409614750081",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "71.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 430.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}
