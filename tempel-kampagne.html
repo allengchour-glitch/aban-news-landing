@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="aban-nav" content="off">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Tempel der Zwei: Die Kampagne, 25 Level für zwei | aban news</title>
+<meta name="description" content="Koop-Abenteuer im Browser: 25 Rätsel-Level in fünf Welten, 75 Sterne, fünf Wächter. Online zu zweit, zu zweit an einer Tastatur oder allein mit Figurenwechsel.">
+<link rel="canonical" href="https://abannews.com/tempel-kampagne.html">
+<meta property="og:title" content="Tempel der Zwei: Die Kampagne">
+<meta property="og:description" content="25 Rätsel-Level in fünf Welten für zwei. Online, an einer Tastatur oder allein.">
+<meta property="og:image" content="https://abannews.com/assets/tempel-zwei/cover-v1.webp">
+<meta property="og:url" content="https://abannews.com/tempel-kampagne.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abannews.com/assets/tempel-zwei/cover-v1.webp">
+<link rel="stylesheet" href="/js/tempel-zwei/kampagne/stil.css?v=1">
+<script src="/js/arcade.js?v=2112c"></script>
+</head>
+<body class="im-menue">
+<canvas id="c"></canvas>
+
+<div id="hud" hidden>
+  <div id="kopf">
+    <button id="bPause" type="button" aria-label="Pause">❚❚</button>
+    <div id="titel"><b id="lName"></b><span id="lZiel"></span></div>
+  </div>
+  <div id="stand"><span id="splitter"></span><span id="uhr">0:00</span><span id="dritte"></span></div>
+  <div id="netz" role="status" hidden></div>
+  <div id="blase0" class="blase feuer" hidden></div>
+  <div id="blase1" class="blase wasser" hidden></div>
+  <div id="pfeil" hidden aria-hidden="true">➤</div>
+  <div id="meldung" role="status" aria-live="polite"></div>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="tasten">
+    <button id="bHilfe" type="button">Tipp</button>
+    <button id="bZurueck" type="button">Zurück</button>
+    <button id="bRuf" type="button">Komm mit</button>
+    <button id="bWechsel" type="button" aria-label="Figur wechseln">Wechsel</button>
+    <button id="bTun" type="button"><b id="tunText">Aktion</b></button>
+  </div>
+</div>
+
+<main id="menue">
+  <section id="start" class="blatt">
+    <p class="reihe">Für zwei. Oder für dich allein.</p>
+    <h1>Tempel<br><em>der Zwei</em></h1>
+    <p id="spruch">25 Level, fünf Wächter und ein Herz, das wieder schlagen soll.</p>
+    <button id="bWeiter" class="gross" type="button"><span id="weiterText">Abenteuer beginnen</span><small id="weiterSub"></small></button>
+    <div class="paar">
+      <button id="bOnline" type="button">Online zu zweit<small>Code schicken, loslegen</small></button>
+      <button id="bLokal" type="button">An einem Gerät<small>WASD und Pfeiltasten</small></button>
+    </div>
+    <div class="paar">
+      <button id="bKarte" type="button">Karte<small id="karteSub"></small></button>
+      <button id="bTag" type="button">Tagesprüfung<small id="tagSub"></small></button>
+    </div>
+    <div class="paar">
+      <button id="bSchrank" type="button">Schatzkammer<small id="schrankSub"></small></button>
+      <button id="bTon" type="button">Ton<small id="tonSub"></small></button>
+    </div>
+    <p class="fuss"><a href="/neon-zusammen.html?station=1">Zum Klassiker mit vier Kammern</a> · <a href="/spiele.html">Alle Spiele</a></p>
+  </section>
+
+  <section id="karte" class="blatt breit" hidden aria-labelledby="hKarte">
+    <header><h2 id="hKarte">Karte</h2><span id="sternSumme"></span><button class="zu" type="button">Schliessen</button></header>
+    <div id="welten"></div>
+  </section>
+
+  <section id="online" class="blatt" hidden aria-labelledby="hOnline">
+    <header><h2 id="hOnline">Online zu zweit</h2><button class="zu" type="button">Schliessen</button></header>
+    <p>Du bist Ember, dein Gast ist Aqua. Dein Fortschritt zählt, dein Gast behält seine Sterne ebenfalls.</p>
+    <button id="bRaum" class="gross" type="button">Raum öffnen</button>
+    <div id="raum" hidden><span>Dein Code</span><strong id="code"></strong><button id="bLink" type="button">Link kopieren</button></div>
+    <form id="beitritt"><label for="codeFeld">Du hast einen Code?</label><div><input id="codeFeld" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button type="submit">Beitreten</button></div></form>
+    <p id="netzText" role="status"></p>
+  </section>
+
+  <section id="schrank" class="blatt" hidden aria-labelledby="hSchrank">
+    <header><h2 id="hSchrank">Schatzkammer</h2><button class="zu" type="button">Schliessen</button></header>
+    <p>Sterne schalten Spuren und Schmuck frei. Beide Figuren tragen, was du wählst.</p>
+    <h3>Spur</h3><div id="spuren" class="wahl"></div>
+    <h3>Schmuck</h3><div id="huete" class="wahl"></div>
+    <h3>Erfolge</h3><ul id="erfolge"></ul>
+  </section>
+
+  <section id="brief" class="blatt" hidden aria-labelledby="bName">
+    <p class="reihe" id="bWelt"></p>
+    <h2 id="bName">Level</h2>
+    <p id="bText"></p>
+    <p id="bZiel"></p>
+    <ul id="bMissionen"></ul>
+    <button id="bLos" class="gross" type="button">Los</button>
+    <button class="zu still" type="button">Zur Karte</button>
+  </section>
+
+  <section id="sieg" class="blatt" hidden aria-labelledby="sTitel">
+    <h2 id="sTitel">Geschafft</h2>
+    <div id="sSterne" aria-hidden="true"><i></i><i></i><i></i></div>
+    <ul id="sMissionen"></ul>
+    <p id="sText"></p>
+    <div id="sNeu"></div>
+    <button id="bNaechstes" class="gross" type="button">Weiter</button>
+    <div class="paar"><button id="bNochmal" type="button">Nochmal</button><button id="bSiegKarte" type="button">Karte</button></div>
+  </section>
+
+  <section id="pause" class="blatt" hidden aria-labelledby="hPause">
+    <h2 id="hPause">Pause</h2>
+    <ul id="pMissionen"></ul>
+    <button id="bFort" class="gross" type="button">Weiterspielen</button>
+    <div class="paar"><button id="bNeu" type="button">Level neu starten</button><button id="bEnde" type="button">Zum Menü</button></div>
+    <dl id="tastenHilfe"><dt>Bewegen</dt><dd>WASD oder Pfeiltasten</dd><dt>Aktion</dt><dd>E oder Leertaste</dd><dt>Wechsel</dt><dd>Q</dd><dt>Partner rufen</dt><dd>F</dd><dt>Zug zurück</dt><dd>Z</dd><dt>Tipp</dt><dd>H</dd></dl>
+  </section>
+</main>
+<noscript>Dieses Spiel braucht JavaScript.</noscript>
+<script src="/js/vendor/three.min.js"></script>
+<script src="/js/vendor/GLTFLoader.js"></script>
+<script src="/js/vendor/peerjs.min.js"></script>
+<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/tempel-zwei/heroes.js"></script>
+<script src="/js/tempel-zwei/kampagne/kern.js?v=1"></script>
+<script src="/js/tempel-zwei/kampagne/level.js?v=1"></script>
+<script src="/js/tempel-zwei/kampagne/wege.js?v=1"></script>
+<script src="/js/tempel-zwei/kampagne/effekte.js?v=1"></script>
+<script src="/js/tempel-zwei/kampagne/buehne.js?v=1"></script>
+<script src="/js/tempel-zwei/kampagne/klang.js?v=1"></script>
+<script src="/js/tempel-zwei/kampagne/spiel.js?v=1"></script>
+</body>
+</html>

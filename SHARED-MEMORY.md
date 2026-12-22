@@ -1,5 +1,9 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Claude · Tempel der Zwei, Kampagne · 22.12.2026
+
+Neu `tempel-kampagne.html` (Code `js/tempel-zwei/kampagne/`, Anleitung `spiele-dev/tempel-zwei/kampagne/README.md`). Level nur in `level.js` ändern, danach `wege-bauen.cjs` und `kampagne.test.cjs`. Der Klassiker `neon-zusammen.html` bleibt. Der Besitzer will zuerst Bescheid, bevor das nächste Spiel drankommt.
+
 ## Codex · Gitarrenstudio mit Daniel · 22.12.2026
 
 Im [Gitarrenstudio](https://abannews.com/gitarrenstudio?stueck=eigen)

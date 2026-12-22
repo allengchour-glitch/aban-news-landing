@@ -216,7 +216,7 @@ footer a{color:var(--purple);text-decoration:none}
 
 <div class="top">
   <a class="brand" href="/">◂ ABAN NEWS</a>
-  <nav><a href="/online-tools.html">Tools</a><a href="/ki-themen.html">KI-Ratgeber</a></nav>
+  <nav aria-label="Bereiche"><a href="/online-tools.html">Tools</a><a href="/ki-themen.html">KI-Ratgeber</a></nav>
 </div>
 
 <div class="wrap">
@@ -255,7 +255,7 @@ footer a{color:var(--purple);text-decoration:none}
         <button type="button" id="closeProfile" aria-label="Schließen">×</button>
         <h2 id="profileTitle">Mein Profil</h2>
         <label for="profileInput">Dein Spielname</label>
-        <input id="profileInput" autocomplete="nickname" maxlength="20" placeholder="Name wählen" autofocus>
+        <input id="profileInput" type="text" autocomplete="nickname" maxlength="20" placeholder="Name wählen" autofocus>
         <p>Dein Profil bleibt auf diesem Gerät. Mit „Online gehen“ zeigst du allen deinen Spielnamen, solange du die Arcade nutzt. Das gilt auch bei späteren Besuchen.</p>
         <p id="profileError" role="alert"></p>
         <button type="submit" id="joinArcade">Online gehen</button>
@@ -506,12 +506,12 @@ footer a{color:var(--purple);text-decoration:none}
       </div>
     </article>
 
-    <a class="card" href="/neon-zusammen.html?station=1" style="--c:#e3bf86">
+    <a class="card" href="/tempel-kampagne.html" style="--c:#e3bf86">
       <img src="/assets/tempel-zwei/cover-v1.webp" alt="Feuerwächter Ember und Wasserwächter Aqua öffnen gemeinsam eine Brücke" width="1672" height="941" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
-      <span class="tag">2 Spieler · Online-Koop · 4 Siegel</span>
+      <span class="tag">Solo oder zu zweit · 25 Level · 5 Wächter</span>
       <h2>Tempel der Zwei</h2>
-      <p>Ember verbrennt Ranken, Aqua erweckt Pflanzen. Besetzt Platten gemeinsam, stimmt eure Impulse ab und überlistet den Wächter. Klare Rollenaufgaben begleiten euch; solo könnt ihr zwischen beiden Figuren wechseln.</p>
-      <span class="rec" data-best="tempel2_best" data-icon="✧" data-prefix="Tempel: " data-suffix=" Punkte" data-chip="✧ Tempel · # P"></span>
+      <p>Die Kampagne ist da: Werft euch über Abgründe, bringt Kessel zum Kochen, lenkt altes Licht und überlistet fünf Wächter. Online zu zweit, an einer Tastatur oder allein mit Figurenwechsel. Drei Missionen je Level, dazu jeden Tag eine neue Prüfung.</p>
+      <span class="rec" data-best="tempel_kampagne_v1" data-json="sterne" data-icon="★" data-prefix="Tempel: " data-suffix=" von 75 Sternen" data-chip="★ Tempel · #/75"></span>
       <span class="play">Tempel öffnen</span>
     </a>
 
