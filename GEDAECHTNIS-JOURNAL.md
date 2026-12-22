@@ -467,6 +467,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🖼️ 201 umbenannte Neuimporte: jeder fünfte Titel passte nicht zum Bild
+- Bauer prüfte 57 (verschwundenes Warenwort), hielt 144 für sauber; der Prüfer sah alle 201 mit Bildern an und widerlegte das: 42 Titel, 62 Texte, 18 Einzelwörter, 44 Kategorien/Tags falsch (Lipliner als Lippenstift, Minikleid als Midi …), behoben und zurückgelesen. Eigene Stichprobe der Korrekturen 16/16 richtig. **Lehre: Ein Titel ohne Grammatikfehler ist kein richtiger Titel; Neuimporte brauchen den Abgleich Titel ↔ Bild ↔ Optionen.** Rückweg: zuerst `beschreibungen/pruefer/nachtrag.py`, dann `lauf.py`.
+- Erotik-Set 16811577442695 («offenem Schritt» nur im Beschreibungstext) auf Entwurf: Das Erotik-Tor liest nur Titel/Typ/CJ-Name. Babyset 16603586855303: Satz «Der Pullover hat einen offenen Schritt» entfernt. Offen: Tor auch über den Text; Mantra-Armband 15493111906689 Bild S925 gegen Text Kupfer; «Kaschmir» beim gelben Schal unbelegt.
+
 ## 2026-12-22 · 🔎 Google-Datenrunde 10:19 UTC: «Angebot verschwunden» war ein Lesefehler, 3 Overlay-Fälle behoben, Wimpernchemie raus
 - Gratis-Klicks 18 → 2 je Woche. Rizinusöl-Wickel (Hauptbringer): Merchant listet ihn gesund (FREE_LISTINGS CH+LI zugelassen), 19.12. noch 2 Klicks/29 Impr. Dem Betreiber zuerst falsch gemeldet («seit 15.12. weg»), im Chat berichtigt. **Lehre: Der Tagesbericht des Merchant Centers lässt Zeilen unter ~20 Impressionen weg (Klicks stehen dann mit 0 Impressionen da); fehlende Tage bei einem kleinen Angebot beweisen kein Verschwinden → erst `get_product_status`.** Titel wechselte 12.–22.12. fünfmal; seit 22.12. 07:49 UTC wieder der beste, eingefroren bis 18.01. Ursache des Rückgangs damit NICHT bewiesen.
 - Overlay-Stau 6 «liegen» → 0: Trinkbrunnen (4 Var.), Gesichtsgerät, Treppenmassstab (2 Var.) behoben (`dropship/merchant-overlay-2212/urteile.json`, Rückweg google_variantenbild_overlay.py --zurueck); 3 mit Grund notiert.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Nachtrag des Prüfers zu den 200 Neuimport-Titeln (22.12.2026). Ohne --scharf Trockenlauf.
-  python3 nachtrag.py titel|texte|klein|kat [--scharf]     Rückweg: python3 nachtrag.py zurueck [--scharf]  (Reihenfolge kat, klein, texte, titel)"""
+  python3 nachtrag.py titel|titel2|texte|klein|kat [--scharf]     Rückweg: python3 nachtrag.py zurueck [--scharf]  (Reihenfolge kat, klein, texte, titel)"""
 import collections, json, os, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../../.."); sys.path[:0] = [H, R + "/automation"]
 import beschreibung_ersetzen as b, neuimport_titel as nt
@@ -24,6 +24,8 @@ START = {json.loads(l)["id"]: json.loads(l) for l in open(H + "/stand_vorher.jso
 a = sys.argv[1]
 if a == "titel":
     print(nt.schreiben(gql, [{"id": g(k), "alt": START[g(k)]["title"], "neu": v} for k, v in I.TITEL.items()], {}, ordner=H + "/titel", scharf=S, laufzeit=85))
+elif a == "titel2":
+    print(nt.schreiben(gql, [{"id": g(k), "alt": I.TITEL[k], "neu": v} for k, v in I.TITEL2.items()], {}, ordner=H + "/titel2", scharf=S, laufzeit=85))
 elif a == "texte":
     z, d = [], {}
     for k, (neu, seo) in I.T.items():
@@ -71,4 +73,4 @@ elif a == "zurueck":
                 if b.norm_html(p["descriptionHtml"]) != b.norm_html(s["neu"]): z["übersprungen"] += 1; continue
                 if S: b.schreibe_shop(gql, s["id"], s["alt"], {k: s["seo_alt"].get(k) or "" for k in ("title", "description")} if s["seo_neu"] is not None else None)
             z[name] += 1
-    print(dict(z), b.zurueck(gql, H, S), nt.zurueck(gql, H + "/titel", S))
+    print(dict(z), b.zurueck(gql, H, S), nt.zurueck(gql, H + "/titel2", S), nt.zurueck(gql, H + "/titel", S))

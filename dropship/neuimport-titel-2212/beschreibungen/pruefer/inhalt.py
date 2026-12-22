@@ -205,8 +205,12 @@ t("138", "Ein locker fallendes Kleid mit langen Ärmeln, V-Ausschnitt und kleine
 t("143", "Ein weites Kleid mit V-Ausschnitt und halblangen, weiten Ärmeln. Ausschnitt, Ärmel und Saum sind mit hellen Bordüren und Blütenranken gemustert, unten läuft der Saum schräg zu.",
   ["Aus Polyester", "Lockerer Schnitt ohne betonte Taille", "Endet etwa am Knie", "Zehn Ausführungen, Grössen S bis 5XL"],
   "Locker geschnittenes Kleid mit V-Ausschnitt, halblangen Ärmeln und hellen Bordüren, Grössen S bis 5XL.")
+# Zweite Titelrunde: «Bambus» bzw. «bluse» im Titel zog die Ware in fremde Kollektionen (nachhaltig-eco, Damen-Blusen)
+TITEL2 = {"p19": "Herrenhemd mit Blüten- oder Blättermotiv, langärmlig", "118": "Langes Hemdkleid mit V-Ausschnitt und Taillenbund"}
 # Einzelne Wörter (Grammatik aus dem alten Titelgeschlecht, einzelne falsche Angaben); im ganzen HTML, jede Fundstelle
 K = {
+ "41": [("<strong>Material:</strong> Leinen", "<strong>Material:</strong> Baumwoll-Mischung")],
+ "105": [("<strong>Material:</strong> Metall", "<strong>Material:</strong> Leder, Metall")],
  "6": [("eine Lederarmband", "ein Lederarmband"), ("Verstellbare Stahl- oder Lederarmband", "Verstellbares Stahl- oder Lederarmband"), ("6,5 mm dicke Gehäuse", "6,5 mm dickes Gehäuse")],
  "24": [("hält das Overall", "hält der Overall"), ("Es hat lange Ärmel", "Er hat lange Ärmel")],
  "25": [("in den Grössen 66–90 Yards", "in den Grössen 66 bis 90")],
@@ -233,6 +237,7 @@ KAT = {
  "p24": ("", "", "sort-damen-kleider", {}), "p27": ("", "", "such-herren-jacken", {}), "p28": ("aa-1-13-6", "sort-herren-t-shirts", "", {}), "p45": ("", "shirt sort-herren-t-shirts", "sort-herren-hemden", {}),
  "p46": ("", "", "sort-herren-hemden", {}), "p47": ("", "", "sort-herren-pullover-strick such-herren-pullover", {}), "p48": ("", "shirt", "sort-herren-hemden", {}), "p49": ("", "", "sort-damen-kleider", {}),
  "p50": ("", "", "sort-damen-kleider sort-damen-umstandsmode", {}), "p53": ("hg-10-6-18", "werkzeug heimwerken", "haushalt", {"google_product_category": HG + "Household Supplies > Household Cleaning Supplies"}), "p56": ("", "", "sort-damen-kleider", {}),
+ "58": ("aa-1-25-10", "", "", {}),
  "1": ("aa-3-3", "", "", {"google_product_category": "Apparel & Accessories > Costumes & Accessories > Costumes"}),
  "14": ("hg-11-3-3", "fitness sport", "", {"google_product_category": HG + "Kitchen & Dining > Food & Beverage Carriers > Coolers"}),
  "18": ("hg-3-57", "kueche", "kat-teppiche", {"google_product_category": HG + "Decor > Rugs"}),

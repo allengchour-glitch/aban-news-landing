@@ -23,3 +23,11 @@ Ohne Textänderung (keine falsche Aussage): Kurzarm-Bluse, Damenbluse mit Revers
 - Ob beim Brustgeschirr eine Leine mitkommt, ist ohne Datenblatt nicht belegbar; der Shop verspricht jetzt keine mehr.
 - Uhr: ein Galeriebild zeigt eine Regenbogen-Ausführung, die nicht bestellbar ist (Bild nicht entfernt).
 - Leinen-Freizeithemd mit Karomuster: Faktenblock sagt «Ärmellänge: Halbarm», die Bilder zeigen eher Dreiviertel/lang (nicht geändert).
+
+## Nachtrag des Prüfers (22.12.2026, alle 201 Produkte live gelesen, Bilder angesehen)
+Die 144 «nur Beugung»-Produkte waren nicht sauber: viele Titel und Texte widersprachen den Bildern. Behoben (Ordner `beschreibungen/pruefer/`, Inhalt in `inhalt.py`):
+- 42 Titel (2 davon zweimal, weil «Bambus»/«bluse» im Titel in fremde Kollektionen zog), 62 Texte mit Suchbeschreibung, 18 Einzelwort-Korrekturen, 44 Produkte Kategorie/Tags/Google-Felder.
+- Auch in den 57: Hemden, Kleider, Jacke, Brustgeschirr fehlten in ihrer Kollektion; Hemd «bestickt» (Print), Uhr «goldfarben» (drei Farben), «Sommerrock» aus Samtoptik.
+- Rückweg (zuerst dieser, dann die drei oben): `python3 beschreibungen/pruefer/nachtrag.py zurueck --scharf`.
+- Offen: 16811577442695 (Erotik-Set «offener Schritt», aktiv; Status war gesperrt), 15493111906689 (Bilder zeigen Stempel S925, Text sagt Kupfer), 16652081463687 (Ring: «Silber» unbelegt, jetzt «silberfarben»),
+  16744852554119 (Galeriebild mit fremdem Armband und chinesischem Text), «Kaschmir» beim gelben Schal unbelegt.
