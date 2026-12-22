@@ -24928,3 +24928,18 @@ magnetisches-induktions-rucklicht-faf855	888E767C-44FC-428F-9F76-B5998682AB75	6	
 tragbarer-huftventilator-fur-sommerhitze-627000	2406270302091627700	7	11.32	ok	landeseite
 sitzsack-bezug-aus-samt-kein-fullmaterial-176512	1491243543203811328	16	9.63	ok	landeseite
 nagelverlangerungs-faser-set-94c835	C442B28E-6A57-4D77-A11B-8B3FCDF18B6E	3	7.47	ok	landeseite
+usb-led-kopflampe-fur-fischer-e745da	04133386-7960-4C9F-99AE-425820E3170A	7	6.01	ok	landeseite
+audio-adapter-mit-ladefunktion-und-ringhalteru-621100	2406260148291621400	7	5.44	ok	landeseite
+nordischer-kissenbezug-aus-baumwoll-leinen-647936	1490935757962088448	16	6.01	ok	landeseite
+machfally-usb-fahrradlicht-mit-stvzo-zulassung-c7e968	1CD4A613-DAA6-40F9-A3F7-BCDBFDE6BFEF	7	7.20	ok	landeseite
+teleskopisches-240w-usb-c-ladekabel-fur-iphone-618400	2406191435561618600	7	5.80	ok	landeseite
+retro-fleecedecke-doppelseitig-bedruckt-889920	1482186640809136128	16	8.17	ok	landeseite
+mandel-nagel-mit-kirschbluten-design-656600	2510210741361656800	16	5.47	ok	landeseite
+usb-velo-frontlicht-f2532b	6E9D2BCE-482B-47A9-96ED-9AFCD795AB5B	7	6.33	ok	landeseite
+weinroter-kunstnagel-zum-aufkleben-extra-lang-651600	2510130123151651800	0	-	KEINE CH-Option → DRAFT	landeseite
+264-teiliges-angelzubehor-set-fur-salzwasser-1ae50e	7978D8FE-09B3-459F-953F-9E96C9E54E7C	1	10.00	ok	landeseite
+leichter-nageltrimmer-fur-mutter-und-kind-640700	2510120839261640900	16	6.96	ok	landeseite
+machfally-usb-sensor-bremslicht-fur-velos-b246e3	10165DB3-2CBC-45B6-81C7-922F02ADC846	7	5.85	ok	landeseite
+elektrischer-nagelknipser-mit-schleiffunktion-614900	2509260228111615100	7	7.07	ok	landeseite
+kabelloser-bluetooth-gamepad-mit-dual-vibratio-564480	1470223168441552896	7	10.16	ok	landeseite
+katzen-kratzbaum-mit-sisal-und-plusch-930944	1429324553817034752	16	24.00	ok	landeseite

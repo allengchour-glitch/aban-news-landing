@@ -674,3 +674,5 @@ CJJT186512502BY	2026-12-22	cj-video2	540	ready	schwach<720
 CJNS1569674-Distant	2026-12-22	vorrat	720	ready	
 CJYDYDYD00340-Black	2026-12-22	vorrat	540	jury	schwach<720
 CJWJWJMR00974-Set	2026-12-22	vorrat	960	jury	
+CJJT192676801AZ	2026-12-22	vorrat	540	ready	schwach<720
+CJMJ223191302BY	2026-12-22	vorrat	960	ready	
