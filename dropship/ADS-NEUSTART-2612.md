@@ -82,7 +82,7 @@ Unverändert: CHF 5/Tag, nur Schweiz (2756, Präsenz), Klicks maximieren mit Dec
 - **Produkt:** **CHF 8 ohne Warenkorb** → aus der Auswahl (je Produkt-ID über alle Varianten summiert).
 - **Technischer Stopp:** Enddatum 04.01.2027.
 - **Lücke:** bis 04.01. braucht auch eine Pause sein Ja (HYPD) oder er pausiert selbst in Google Ads; Adspirer hat bis dahin keine Aufrufe. Die CHF 30 sind deshalb eine Meldegrenze, die harte Grenze sind die 6 Tage zu höchstens CHF 10. Bei CHF 10 am Tag ist sie schon am 28.12. erreicht: an diesem Abend messen und bei 0 Käufen die Pause vorlegen.
-- **Microsoft:** die Kopie 572639574 (CHF 5) ist pausiert; der Import vom 21.12. (15:29 Uhr laut Microsoft-Verlauf) hat die Google-Pause übernommen, zurückgelesen 22.12. Sie lieferte bisher nichts aus. Der Import übernimmt jede Google-Änderung, also auch das Einschalten, aber ohne UTM. Vor dem Einschalten den Import-Zeitplan löschen lassen, sonst kann der Deckel von CHF 10 überschritten werden.
+- **Microsoft:** die Kopie 572639574 (CHF 5) ist seit dem Import vom 22.12. 09:29 UTC eingeschaltet (Betreiber 22.12. «ads egsl was live gehen bis kein guthaben»); zurückgelesen: 19 Produktgruppen, Sa/So/Mo, Gruppenende 04.01., Kennung `utm_source=bing&utm_campaign=bessere-produkte`. Der Import übernimmt jede Google-Änderung binnen 24 h.
 
 ## 5. Ehrliche Erwartung
 Bei CHF 0.39–0.45 je Klick bringen CHF 30 rund 70 Klicks, die möglichen CHF 60 rund 140. Mit im Mittel CHF 18 je Verkauf müsste etwa jeder 43. Klick kaufen (2,3 %), damit sich die Werbung trägt. Bezahlte Google-Klicks brachten bisher 0 Käufe aus 211. Es ist ein Messversuch mit kleinem Einsatz: ein Verkauf ist möglich, Gewinn nicht zu erwarten.
