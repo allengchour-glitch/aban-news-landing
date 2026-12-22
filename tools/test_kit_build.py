@@ -554,6 +554,40 @@ class KitBauTest(unittest.TestCase):
 
 
 class DeploySperreTest(unittest.TestCase):
+    def test_sichtbarkeit_nur_leseproben_und_angebotsseiten_im_deploy(self):
+        source = (ROOT / 'build-pages.sh').read_text()
+        kopieren = source[source.index('tar -cf - '):source.index('# Pflicht-Checks')]
+        privat = ('generate_sichtbarkeit_buch.py', '__pycache__/generate_sichtbarkeit_buch.cpython-311.pyc',
+                  'downloads/ki-sichtbarkeit-buch.pdf', 'downloads/ki-sichtbarkeit-buch-en.pdf')
+        frei = ('downloads/ki-sichtbarkeit-buch-sample.pdf', 'downloads/ki-sichtbarkeit-buch-en-sample.pdf',
+                'ki-sichtbarkeit-buch.html', 'ki-sichtbarkeit-paket.html')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            site = root / '_site'
+            site.mkdir()
+            for name in privat + frei:
+                pfad = root / name
+                pfad.parent.mkdir(exist_ok=True, parents=True)
+                pfad.write_bytes(b'DEMO')
+            subprocess.run(['bash', '-eo', 'pipefail', '-c', kopieren], cwd=root,
+                           check=True, capture_output=True, timeout=10)
+            for name in frei:
+                self.assertEqual((site / name).read_bytes(), b'DEMO')
+            self.assertEqual([name for name in privat if (site / name).exists()], [])
+            # Auch nach dem Kopieren versehentlich ergänzte Dateien müssen den Bau stoppen.
+            sperre = source[source.index('# Der Generator und lokal'):source.index('# downloads/packs/ =')]
+            def pruefen():
+                return subprocess.run(['bash', '-eu', '-c', sperre], cwd=root,
+                                      capture_output=True, timeout=10).returncode
+            self.assertEqual(pruefen(), 0)
+            for name in privat:
+                ziel = site / name
+                ziel.parent.mkdir(exist_ok=True, parents=True)
+                ziel.write_bytes(b'DEMO')
+                self.assertNotEqual(pruefen(), 0)
+                ziel.unlink()
+            self.assertEqual(pruefen(), 0)
+
     def test_website_enthaelt_nur_die_oeffentliche_leseprobe(self):
         # Echter Kopierschritt, auch lokal ignorierte Dateien liegen im Arbeitsverzeichnis.
         source = (ROOT / 'build-pages.sh').read_text()

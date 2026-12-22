@@ -1,5 +1,24 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Paketanfrage und geschützte Buchausgaben
+
+GEMESSEN am 22.12.2026. Auf der öffentlichen Paket-Seite war das Kaufziel
+leer. Im lokalen Test verdrängten sowohl der Workbook-Link als auch der
+Abo-Link die Anfrage. Die Seite übernimmt jetzt keinen dieser Links.
+Sie zeigt den Entwurf auch für Webmail. QUELLE für einmalig 29 EUR
+ist die [Paket-Seite](../ki-sichtbarkeit-paket.html).
+
+Für die Gegenprobe im vollständigen Projekt
+`python3 -B -m unittest discover -s tools/entwicklerbuero -p 'test_verbund.py' -k paketanfrage`
+ausführen. Mit `python3 -B -m unittest discover -s tools -p 'test_kit_build.py' -k sichtbarkeit`
+den Seitenbau mit Testdateien prüfen. Der Buchgenerator und die Vollausgaben
+bleiben außerhalb der Website. Beide Leseproben bleiben zugänglich.
+
+Vor einem Verkauf die geschützte Auslieferung von Buch und Maßnahmen-Vorlage,
+Beginn und Ende der drei Monitor-Monate und die Zustellung der Berichte
+mit Testdaten nachweisen. Dann ein eigenes Kaufziel zuordnen und die
+Prüfung für diese Kombination anpassen. Bis dahin bleibt `PAKET_BUY_URL` leer.
+
 ## Kaufziele beider Shopsprachen prüfen
 
 QUELLE [Workbook-Lauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50699105770).

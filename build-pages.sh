@@ -105,6 +105,9 @@ tar -cf - \
   --exclude='./tools' \
   --exclude='./content' \
   --exclude='./produkt-imperium' \
+  --exclude='generate_sichtbarkeit_buch.*' \
+  --exclude='./downloads/ki-sichtbarkeit-buch.pdf' \
+  --exclude='./downloads/ki-sichtbarkeit-buch-en.pdf' \
   --exclude='./downloads/packs' \
   --exclude='./buero' \
   --exclude='./monitor' \
@@ -147,10 +150,14 @@ test -f _site/_headers   && echo "_headers ok"
 if [ -e _site/content ]; then echo "FEHLER: content/ ist im Deploy (bezahlte Produkte öffentlich) — Abbruch." >&2; exit 1; fi
 # Der Generator und lokal erzeugte Vollversionen bleiben ausserhalb der Website.
 # Die freigegebenen Leseproben liegen getrennt unter downloads/.
-if [ -e _site/produkt-imperium ] || [ -L _site/produkt-imperium ]; then
-  echo "FEHLER: Interne Produktquellen in der Website. Veröffentlichung abgebrochen." >&2
-  exit 1
-fi
+for privat in _site/produkt-imperium _site/generate_sichtbarkeit_buch.* \
+              _site/__pycache__/generate_sichtbarkeit_buch.* \
+              _site/downloads/ki-sichtbarkeit-buch.pdf _site/downloads/ki-sichtbarkeit-buch-en.pdf; do
+  if [ -e "$privat" ] || [ -L "$privat" ]; then
+    echo "FEHLER: Interne Produktquellen in der Website. Veröffentlichung abgebrochen." >&2
+    exit 1
+  fi
+done
 # downloads/packs/ = ungeschützte Zwischenstufe von build_kit_zips.py (Klartext-Namen wie schulden-plan.zip).
 # Bis 01.10.2026 lag sie im Deploy: alle bezahlten Pakete waren unter /downloads/packs/<slug>.zip frei abrufbar.
 if [ -e _site/downloads/packs ]; then echo "FEHLER: downloads/packs/ ist im Deploy (bezahlte Produkte öffentlich) — Abbruch." >&2; exit 1; fi

@@ -1,5 +1,11 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · KI-Sichtbarkeit als Paket anfragen
+
+Das Komplett-Paket bleibt eine Anfrage. Die Leseprobe ist öffentlich.
+Workbook und Monatsabo haben eigene Kaufziele. Keines davon für das
+Paket übernehmen. [Prüfung und Voraussetzungen für den Verkauf](docs/CODEX-CLAUDE-UEBERGABE.md#paketanfrage-und-geschützte-buchausgaben).
+
 ## Codex · Kaufziele beider Shopsprachen
 
 Der bestehende Stripe-Shop kann mit `kaufziele-pruefen` die verlinkten
