@@ -41,3 +41,16 @@ Zurück: `python3 automation/cj_stecker_ch_heilen.py --zurueck <pid>` (an einem 
 4. Nicht Stecker, aber US-Norm: Gartenschlauch «America», Bidet «Amerikanischer Stil», Moppstiel-Adapter (Gewinde).
 
 CJ-Aufrufe: 17.
+
+## Nachprüfung (unabhängiger Prüfer, 22.12., 11:00–11:45 UTC)
+Mit eigenem Muster waren noch **30 Produkte mit kaufbarem fremdem Stecker** im Shop, die Regel und Wächter nicht kannten:
+- **«CH» heisst bei CJ China, nicht Schweiz** (Datenblatt Takoyaki-Gerät «Red-CH»: «China plug 3 head»). Die Regel hatte «CH» als passend geführt und die
+  Funk-Türklingel deshalb mit dem China-Stecker nach vorn gestellt.
+- **Wörtlich übersetzte Kürzel:** «Sundial»/«Sonnenuhr»/«Alltagsregeln» (日规, Japan), «Nationale Bestimmungen»/«Landesstandard» und «Mittlere Stärke» (China),
+  «Schöner Stecker» (美, USA), «PSE», «Japen», «CHN», «Dreiecksstecker», «GB», «Andere Stecker».
+- **Grössenschutz zu breit:** «1.8US», «45US», «US 2-Stlg.», «Set 4 AU» galten als Grösse → Zwillingsregel (gleicher Text mit «EU» vorhanden = Stecker).
+
+Behoben: 33 Produkte, 96 Varianten entfernt (gleicher Weg: Sicherung, Rücklesen, Position 1 = EU), davon 8 schon vorher bereinigte. Regeln + Kanarien 61/61, Tor-Mutanten 9/9.
+Zusätzlich: der Bestell-Automat (`cj_variante_bild.waehlen`) schliesst fremde Stecker vor dem Bildvergleich aus (Produkte mit nur einer Shop-Variante).
+Rest kaufbar fremd: 3 Produkte (Rasierer; Gesichtsdampfer 15506446418305 und Zuckerwattemaschine 15510918857089 = nur «CH»-Fassung im Shop, bei CJ nach 00:00 UTC auf EU prüfen).
+CJ-Aufrufe Prüfer: 23 (zusammen 40).
