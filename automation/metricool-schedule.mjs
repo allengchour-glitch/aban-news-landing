@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import { runLimitOderEnde } from './lib/run_limit.mjs';
+import { socialTor } from './lib/social_tor.mjs';   // 22.12.2026 Social-Tor
 import { formatAus } from './lib/social_formate.mjs';   // 01.12.2026: Betreiber «keine Bild-Beiträge mehr, nur Videos» (dropship/_social_formate_aus.txt)
 
 // 19.10.2026: MAX_PER_RUN=0 = PAUSE (Exit 0), ungültiger Wert = Exit 1 — beides VOR Token, Queue und Netz (lib/run_limit.mjs).
@@ -90,7 +91,7 @@ const get = (r,k)=> (r[idx[k]]||'').trim();
 // nur noch Videos; Bilder bleiben auf «ready» liegen (Karussells laufen über ig_karussell_post.mjs, nicht über diese Queue).
 const BILD_AUS = formatAus('bild');
 const istVideo = u => /\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(u || '');
-const ready = data.filter(r => get(r,'status')==='ready' && get(r,'media_url') && get(r,'publish_date')
+const ready = data.filter(r => !socialTor({ id: get(r,'id'), caption: get(r,'text') }) && get(r,'status')==='ready' && get(r,'media_url') && get(r,'publish_date')
                           && !(BILD_AUS && !istVideo(get(r,'media_url'))));
 if (BILD_AUS && data.some(r => get(r,'status')==='ready' && get(r,'media_url') && !istVideo(get(r,'media_url')))) console.log('ℹ️ Format «bild» ist AUS (Betreiber 01.12.2026) — Einzelbilder dieser Queue werden nicht geplant.');
 if(ready.length===0){ console.log('Nichts mit status=ready.'); process.exit(0); }

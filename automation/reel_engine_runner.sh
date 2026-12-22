@@ -143,7 +143,7 @@ while true; do
     echo "$(date -u +%H:%M) Video-Index ${_alter} h alt → Nachfüllen (${INDEX_CALLS:-60} Aufrufe)."
     INDEX_CALLS=${INDEX_CALLS:-60} timeout 2400 flock -n /tmp/cj_video_index.lock /opt/node22/bin/node automation/cj_video_index.mjs 9>&- || true
   fi
-  LAUTHEIT_2PASS=${LAUTHEIT_2PASS:-1} BATCH=${BATCH:-3} /opt/node22/bin/node automation/cj_video_reel_engine.mjs
+  LAUTHEIT_2PASS=${LAUTHEIT_2PASS:-1} BATCH=${BATCH:-5} /opt/node22/bin/node automation/cj_video_reel_engine.mjs
   # 13.10.2026 (R2, A/B-Test Bild- gegen Video-Reels): danach Bild-Reels. Tagesdeckel, Gemini-Jury vor «ready» und die Abbruchregeln stehen im Skriptkopf;
   # es baut nur im Container (nicht auf dem Server). 03.12.2026: BILD_MAX = Bild-Reels je Durchlauf, Vorgabe 2 (vorher fest 1 → bei 4 Durchläufen am Tag höchstens
   # 4 Reels, der Deckel nach Bedarf [bis 6 ready/8 Renders] war damit gar nicht erreichbar; GEMESSEN: 4 Posts in 24 h statt 9 nach Takt, CJ-Video-Quelle 0 Kandidaten).

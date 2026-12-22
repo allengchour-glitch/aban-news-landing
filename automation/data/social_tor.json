@@ -1,0 +1,49 @@
+{
+ "_zweck": "EINE Quelle fuer das Social-Tor (22.12.2026): Ware, die KEIN Poster planen und kein Motor bauen darf. Leser: lib/social_tor.mjs (ueber lib/social_pause.mjs in allen Postern) und social_tor.py (Vorlauf-Pruefer, Bild-Reels, Pin-Bauer). Aenderungen NUR hier; Gleichlauf: node automation/lib/social_tor.mjs --selbsttest und python3 automation/social_tor.py --selbsttest. Muster ohne \\b neben Umlauten (JS-\\w ist ASCII).",
+ "_klingen": "Zusaetzlich zur Liste hier gilt klingenregel (istHandklinge) auf jeden Titel-Kandidaten (Caption-Titel in «», erste Zeilen, Handle, Titel). Scheren (Astschere) sind laut klingenregel Geraet = erlaubt.",
+ "tags": ["kostuem", "kostüm", "kostum", "kinderkostuem", "messer-nicht-bewerben", "nicht-bewerben", "waffe-pruefen", "erotik", "18plus"],
+ "text": [
+  {"grund": "heil-hallux", "muster": "hallux|ballenzeh|zehenkorrektor", "ausser": ""},
+  {"grund": "heil-fuss", "muster": "zehen[- ]?(spreizer|trenner|korrektor)", "ausser": "pedik[üu]re|nagellack|lackier|sandal|h[öo]henlift"},
+  {"grund": "mikrostrom", "muster": "mikro[- ]?strom|micro[- ]?current|3d[- ]?(augen|eye)[\\wäöüß -]{0,25}(beauty|instrument|ger[äa]t|massag)", "ausser": ""},
+  {"grund": "rasierklinge", "muster": "damen[\\wäöüß -]{0,20}rasierer|rasierer[\\wäöüß -]{0,25} (f[üu]r|fuer) (damen|frauen)|lady[- ]?shaver|bikini[- ]?rasierer|intim[- ]?rasierer|nass[- ]?rasierer|rasiermesser|rasierklinge|augenbrauen[- ]?(rasierer|messer)", "ausser": "fussel"}
+ ],
+ "titel": [
+  {"grund": "kostuem", "muster": "(kost[üu]m(e|en)?(?![a-zäöüß])|kost[üu]m[- ]?(kleid|set|zubeh|handschuh)|halbmaske|maskenball|cosplay|(?<![a-zäöüß])verkleidung(?![a-zäöüß])|(horror|halloween|grusel|zombie|fasnacht|karneval)[\\wäöüß -]{0,40}maske)", "ausser": "blazer|business|hosenanzug|damenanzug|kost[üu]mjacke|kost[üu]mrock"}
+ ],
+ "kanarien_ja": [
+  ["Hallux Valgus Korrektor mit Zehenspreizer", ""],
+  ["", "Zehenspreizer für entspannte Füsse bei Hallux valgus 👣\n«Silikon Zehenspreizer»"],
+  ["3D Eye Beauty Instrument", ""],
+  ["Augenmassagegerät mit Mikrostrom", ""],
+  ["2-in-1 Damenrasierer für Körper & Bikinizone", ""],
+  ["", "Glatte Haut 👀\n«2-in-1 Damenrasierer für sanfte Körperpflege» — ab CHF 14.90"],
+  ["Hochwertiges Küchenmesser-Set aus Edelstahl", ""],
+  ["Klappmesser mit Holzgriff", ""],
+  ["Halloween Kostüm Hexe für Kinder", ""],
+  ["halloween-kostum-fur-hunde", ""],
+  ["Vintage Rasiermesser aus Edelstahl", ""],
+  ["LED Horror Maske Halloween", ""],
+  ["Zehenspreizer bei Hallux Valgus, auch für Pediküre", ""],
+  ["Silikon Zehenspreizer", ""],
+  ["Elektrischer Rasierer für Damen", ""]
+ ],
+ "kanarien_nein": [
+  ["Videotürklingel mit Kamera", ""],
+  ["Retro Fahrradklingel aus Messing", ""],
+  ["Fusselrasierer für Kleidung", ""],
+  ["Zehentrenner-Sandalen mit mittlerem Absatz", ""],
+  ["Fusselrasierer für Damen Pullover", ""],
+  ["Elektrischer Herren Rasierer mit 3 Scherköpfen", ""],
+  ["Astschere für Obstbäume", ""],
+  ["Herzfrequenzmesser Sportarmband", ""],
+  ["Digitaler Windmesser", ""],
+  ["Messerblock aus Bambus", ""],
+  ["Damen Blazer Kostüm Business", ""],
+  ["Zehentrenner für Pediküre und Nagellack", ""],
+  ["Schwertlilie Wandbild", ""],
+  ["Vibrationsplatte Fitnessgerät", ""],
+  ["", "Kabelsalat auf dem Pult? 👀\n«Magnetischer Kabelhalter» — CHF 15.90\n#ordnung #messe"],
+  ["Diamond Painting Untersetzer Set mit Halterung", ""]
+ ]
+}

@@ -40,6 +40,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';   // ocrJetzt() — ohne diesen Import lief der OCR-Aufruf still in den catch (23.09. gemessen)
 import { lock as postLock, seen as postSeen, mark as postMark, juryPruefen, modelSperre, produktGepostet, produktMerkenReel, produktKey } from './post_guard.mjs';
 import { lesen as queueLesen } from './lib/queue_csv.mjs';
+import { socialTor } from './lib/social_tor.mjs';   // 22.12.2026 Social-Tor
 import { saisonGrund, bezugsDatum } from './lib/saison_sperre.mjs';   // 18.12.2026 T1: Valentin/Muttertag/Ostern nur im Saison-Fenster (automation/data/saison_fenster.json)
 import { istSommerware } from './lib/sommerware.mjs';   // 16.12.2026: Okt–Feb keine Sommerware (Hawaii-/Eisseide-/Kurzarmhemden im Dezember-Planer)   // 08.12.2026 (C2): Reel-Queue nur LESEN, mit der Vollständigkeitsprüfung der Poster (halb geschriebene Datei → Fehler statt Lücke)
 
@@ -330,6 +331,7 @@ for (const quelle of QUELLEN) {
     const bild = p.images.nodes[0];
     const grund = p.status !== 'ACTIVE' ? 'nicht aktiv' : !p.onlineStoreUrl ? 'nicht im Onlineshop' : !p.publishedOnPublication ? 'nicht im Pinterest-Kanal'
       : p.images.nodes.length < 2 ? '<2 Bilder' : !spanne ? 'CHF-Preis unklar' : spanne.von < 1900 ? 'unter CHF 19'
+      : socialTor({ titel: p.title, handle: p.handle, tags: p.tags }) ? `Social-Tor ${socialTor({ titel: p.title, handle: p.handle, tags: p.tags })}`
       : tagGrund ? tagGrund : istKostuemTitel(p.title) ? 'Kostüm im Titel'
       : pinGeldImText(p.title) ? 'Preisangabe im Titel' : HEIL.test(p.title) ? 'Heilwort im Titel'
       : LIZENZ_FIGUR.test(p.title) ? 'Lizenzfigur im Titel'

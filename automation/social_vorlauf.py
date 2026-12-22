@@ -35,6 +35,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 import metricool_planer_wache as W  # noqa: E402  (holen, termin, netze, handle, token — nur lesend)
+from social_tor import social_tor  # noqa: E402
 import social_formate as SF  # noqa: E402  (01.12.2026: Formate, die der Betreiber abgeschaltet hat — dropship/_social_formate_aus.txt)
 try:   # 21.12.2026: Uhrzeiten für NEUE Slots aus dem Metricool-Schnappschuss (automation/metricool_zeiten.py, dropship/METRICOOL-AUTOMATIK-2112.md)
     import metricool_zeiten as MZ  # noqa: E402
@@ -1223,6 +1224,9 @@ def befunde_fuer(plan, planer, jetzt_utc):
             if any(x in (pr.get("status") or "").upper() for pr in p.get("providers", []) for x in ("ERROR", "FAIL")):
                 gruende.append("Planer-Status Fehler")
             text = eintrag_text(p)
+            tg = social_tor({"text": text, "produkte": " ".join(hs[n])})   # 22.12.2026 Social-Tor (Zwilling von lib/social_tor.mjs)
+            if tg:
+                gruende.append(f"Social-Tor: {tg}")
             aus_text = {h.lower() for h in re.findall(r"luxestyle\.ch/products/([a-z0-9][a-z0-9\-]*)", text, re.I)}
             for h in aus_text | set(hs[n]):
                 if shop and h in shop:
@@ -1268,7 +1272,7 @@ def befunde_fuer(plan, planer, jetzt_utc):
 def massen_klasse(gruende):
     """Klasse eines beanstandeten Slots nach dem ersten Grund (reine Funktion, 17.12.2026)."""
     g = (gruende or [""])[0]
-    for muster, name in (("Preis veraltet", "Preis veraltet"), ("nicht kaufbar", "nicht kaufbar"), ("doppelt belegt", "doppelt belegt"),
+    for muster, name in (("Social-Tor", "Social-Tor"), ("Preis veraltet", "Preis veraltet"), ("nicht kaufbar", "nicht kaufbar"), ("doppelt belegt", "doppelt belegt"),
                          ("Social-Pause", "Pause"), ("Medium", "Medium"), ("Entwurf", "Entwurf"), ("Fehler", "Planer-Fehler"), ("fehlt", "Planer-Eintrag fehlt")):
         if muster in g:
             return name

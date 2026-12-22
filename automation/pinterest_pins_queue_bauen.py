@@ -25,6 +25,8 @@ KOLL = ['sub-kleider', 'hype-jetzt', 'bestseller', 'neu-eingetroffen', 'trends-g
         'weihnachten-2026', 'premium-schmuck', 'wasserfester-schmuck']
 BOARDS = {'herren': 'Herrenmode Schweiz', 'schmuck': 'Schmuck & Accessoires', 'damen': 'Sommerkleider & Damenmode 2026',
           'wellness': 'Wellness & Beauty', 'home': 'Home & Geschenkideen', 'schuhe': 'Schuhe & Sandalen'}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from social_tor import social_tor  # noqa: E402
 RISK = re.compile(r'kost|18plus|erotik|medizinprodukt|nicht-bewerben|klinge|waffen|raucher|kiffer|duplikat|heilversprechen|verdeckte|abhoer', re.I)
 SIE = re.compile(r"\b(Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer)\b")
 
@@ -82,6 +84,7 @@ def main():
             if (p['mediaCount']['count'] or 0) < 2 or float(p['priceRangeV2']['minVariantPrice']['amount']) < 19: continue
             if not p['variants']['nodes'] or not p['variants']['nodes'][0]['availableForSale']: continue
             if RISK.search(' '.join(p['tags']) + ' ' + p['title']): continue
+            if social_tor({'titel': p['title'], 'handle': p['handle'], 'tags': p['tags']}): continue   # 22.12.2026 Social-Tor
             # 13.10.2026 (Richter «mehr Käufer» S4): Halloween-Ware nur ab Schweizer Lager (Tag profil-ch-lager) — CJ-Halloween
             # (10–20 WT) käme nach dem 31.10. an; gleiche Regel wie metricool_pinterest_pin.mjs halloweenOhneChLager().
             tl = [t.lower() for t in p['tags']]

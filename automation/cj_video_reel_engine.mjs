@@ -20,6 +20,7 @@
  *     (Schweizer edge-Stimme, piper als Notnagel), make_reel.sh duckt die Musik darunter. Merkmal im Verlauf
  *     social/_musik_verlauf.txt, Spalten 6/7 = «stimme:ja|nein» + Stimme/Grund. Messung: automation/music/STIMME.md.
  */
+import { socialTor } from './lib/social_tor.mjs';   // 22.12.2026: kein Reel aus Ware, die kein Poster planen darf
 import { anhaengen as queueAnhaengen } from './lib/queue_csv.mjs';
 import fs from 'node:fs';
 import { musikWahlV3 } from './lib/musik_wahl.mjs';   // 18.10.2026: Stueck- und Fenster-Rotation
@@ -196,7 +197,7 @@ const HEIL = /schmerz|heil|migräne|krampfader|fettverbrenn|abnehmen|cellulite|a
 const VETO_REEL = /\burnen?\b|tierasche|prothes/i;
 // 16.12.2026: Okt–Feb keine Sommerware (lib/sommerware.mjs; «Kühlhalsband für den Sommer» stand am 16.12. im TikTok-Planer). Nur Titel — sperrGrund kennt keine Beschreibung.
 const sperrGrund = (tags, title) => (tags || []).map(t => String(t).toLowerCase()).some(t => SPERR.has(t) || /-nicht-bewerben$/.test(t)) ? 'sperr-tag'
-  : HEIL.test(title || '') ? 'heilwort-im-titel' : VETO_REEL.test(title || '') ? 'veto-titel' : istSommerware(title || '') ? 'sommerware-ausser-saison' : '';
+  : HEIL.test(title || '') ? 'heilwort-im-titel' : socialTor({ titel: title, tags }) ? 'social-tor' : VETO_REEL.test(title || '') ? 'veto-titel' : istSommerware(title || '') ? 'sommerware-ausser-saison' : '';
 
 
 const TOK = (process.env.SHOPIFY_ADMIN_TOKEN || (fs.existsSync('/tmp/cj_shop_token.txt') ? fs.readFileSync('/tmp/cj_shop_token.txt', 'utf8') : '')).trim();
@@ -546,6 +547,7 @@ function appendReel(id, url, cap, tags, platforms) {
   return true;
 }
 function gitPush(dateien, msg) {
+  if (process.env.OHNE_GIT === '1') return false;   // 22.12.2026: Hand-/Spur-Lauf ohne Commit (Ledger/Queue bleiben lokal; CDN-Weg braucht keinen Push)
   // 23.09.2026: ueber automation/git_sichern.sh (Merge statt Rebase, KEIN rebase.autoStash). Der Autostash stashte die
   // Quittungen laufender Poster und liess beim Zurueckspielen «unmerged» Dateien zurueck (19:25, drei dropship-Dateien).
   // Der Helfer nimmt /tmp/git_repo.lock selbst, loest Konflikte je Dateiart und pusht nie Konflikt-Marker.
@@ -1013,8 +1015,10 @@ const laden = (url, ziel, referer) => {
   if (fs.existsSync(ziel) && fs.statSync(ziel).size >= 200000) return true;
   fs.rmSync(ziel, { force: true }); return false;
 };
+// 22.12.2026: NUR_TITEL_RE=<Regex> (Themen-Nachschub, z. B. Winter/Fitness/Ordnung/Haustier) + OHNE_TITEL_RE (Abwechslung), MAX_BAU=Obergrenze Reels
+if (process.env.NUR_TITEL_RE) { const re = new RegExp(process.env.NUR_TITEL_RE, 'i'), oh = process.env.OHNE_TITEL_RE ? new RegExp(process.env.OHNE_TITEL_RE, 'i') : null; reihe = reihe.filter(x => re.test(x.title) && !(oh && oh.test(x.title))); console.log(`Themenfilter: ${reihe.length} Kandidaten`); }
 for (const k of reihe) {
-  if (made >= BATCH || gefragt >= FRAGEN) break;
+  if (made >= (parseInt(process.env.MAX_BAU || '0', 10) || BATCH) || gefragt >= FRAGEN) break;
   // 28.09.: ein Server-Auftrag trägt 3 Videos — weiter fragen kostet nur CJ-Punkte. Die Shopify-Quelle (R3) braucht den Server nie.
   if (zumServer.length >= 3 && k.quelle !== 'shopify') continue;
   // 13.10.2026 (R1): k.cjpid fehlt nur bei Altfällen → wie bisher die Kennung. Sperre über beide Schlüssel auch hier

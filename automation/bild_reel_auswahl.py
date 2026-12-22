@@ -568,6 +568,10 @@ def vorpruefen(p, sp, led, heute):
         return g
     if tags & SPERR:
         return f"Sperr-Tag {sorted(tags & SPERR)[0]}"
+    from social_tor import social_tor
+    tg = social_tor({"titel": p["title"], "handle": h, "tags": p.get("tags")})
+    if tg:
+        return f"Social-Tor {tg}"
     if HEIL.search(p["title"]):
         return "Heilwort im Titel"
     if LIZENZ_FIGUR.search(p["title"]):

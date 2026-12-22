@@ -127,6 +127,7 @@ function laufeRoh(poster, { csvText, nodes = knoten(), env = {}, ohnePatch = fal
     for (const e of fs.readdirSync(path.join(HIER, 'lib'), { withFileTypes: true })) if (e.isFile() && /\.(mjs|json)$/.test(e.name)) fs.copyFileSync(path.join(HIER, 'lib', e.name), path.join(d, 'automation', 'lib', e.name));
     fs.mkdirSync(path.join(d, 'automation', 'data'), { recursive: true });
     fs.copyFileSync(path.join(HIER, 'data', 'saison_fenster.json'), path.join(d, 'automation', 'data', 'saison_fenster.json'));
+    for (const n of ['klingenregel.mjs', 'klingenregel.json', 'data/social_tor.json']) fs.copyFileSync(path.join(HIER, n), path.join(d, 'automation', n));   // 22.12.2026 Social-Tor
     if (csvText !== null) fs.writeFileSync(path.join(d, 'automation', 'reels_seed.csv'), csvText);
     for (const [rel, inhalt] of Object.entries(dateien)) { fs.mkdirSync(path.dirname(path.join(d, rel)), { recursive: true }); fs.writeFileSync(path.join(d, rel), inhalt); }
     const koeder = {};

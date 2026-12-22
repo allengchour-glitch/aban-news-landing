@@ -29,6 +29,8 @@ import { gruppeAusVerlauf } from './lib/musik_ab.mjs';   // 15.12.2026: Musik-A/
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
 import { stand as bildNetzeStand, bildReelErlaubt, gesperrteZaehlen, istBildReel, zielNetze, ersatzEntscheid, ersatzMerken, ersatzHeute, ERSATZ_MAX_TAG, zuerichTag, NETZ_GRUPPE } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (A/B-Regel 2 je Kanal, fail-closed); 16.12.: Facebook getrennt + Ersatz-Regel
 const _socialPause = pauseSchluessel();
+import { socialTor } from './lib/social_tor.mjs';   // 22.12.2026 Social-Tor am Live-Produkt
+import { familieSperre, planBelegung } from './lib/familie_abstand.mjs';
 import { schreiben as queueSchreiben, schnappschuss as queueSchnappschuss, lesen as queueLesen } from './lib/queue_csv.mjs';
 import { lock as postLock, seen as postSeen, mark as postMark, preisVeraltet, produktMerkenReel, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, juryVorrang, modelSperre } from './post_guard.mjs';
 // 22.09.: Adresse vor dem Post pruefen — 14 von 22 «ready»-Reels waren 404 (CDN-Dateien weg). 4xx → archived-deadurl.
@@ -170,12 +172,18 @@ for (const n of NETZ_GRUPPE[NETZ] || [NETZ]) {
   const e = ersatzEntscheid({ netz: n, st: _bildNetze, videoVorrat: _videoVorrat, tag: _pubTag });
   if (e.ok) { _ersatzFrei.add(n); console.log(`   Ersatz frei — ${e.grund}`); }
 }
-const passt = r => _basis(r) && zielNetze(get(r, 'id'), NETZ, _bildNetze, _ersatzFrei).length > 0;
+// 22.12.2026 Abwechslung (lib/familie_abstand.mjs): höchstens 1 Video je Produktfamilie und Tag/Kanal, 2 in 3 Tagen — gegen den Vorlauf-Plan.
+const _termin = (() => { const t = Date.parse((process.env.PUBLISH_AT || '').trim()); return new Date(isFinite(t) ? t : Date.now() + VORLAUF * 60000).toISOString().replace('.000Z', 'Z'); })();
+const _belegt = planBelegung(NETZ, _termin);
+let _famAus = 0;
+const passt = r => { if (!_basis(r) || !zielNetze(get(r, 'id'), NETZ, _bildNetze, _ersatzFrei).length) return false;
+  if (familieSperre(get(r, 'caption'), NETZ, _termin, _belegt)) { _famAus++; return false; } return true; };
 for (const n of NETZ_GRUPPE[NETZ] || [NETZ]) {
   const _bn = gesperrteZaehlen(rows.slice(1).filter(r => get(r, 'status') === 'ready'), r => get(r, 'id'), n, _bildNetze);
   if (_bn) console.log(`   Bild-Reel-Filter: ${_bn} Bild-Reel(s) auf ${n} nicht erlaubt (${_bildNetze.ok ? 'A/B-Regel 2' : _bildNetze.grund})${_ersatzFrei.has(n) ? ' — Ersatz heute frei' : ''} — bleiben ready für andere Netze`);
 }
 const _alle = rows.slice(1).filter(passt);
+if (_famAus) console.log(`   Abwechslungs-Regel: ${_famAus} Reel(s) derselben Produktfamilie am ${_termin.slice(0, 10)} zurückgestellt (bleiben ready)`);
 const _reihe = montageErst(nachVorrang([..._alle.filter(r => /raw\.githubusercontent/.test(get(r, 'video_url'))), ..._alle.filter(r => !/raw\.githubusercontent/.test(get(r, 'video_url')) && /^cjreel-/.test(get(r, 'id'))), ..._alle.filter(r => !/raw\.githubusercontent/.test(get(r, 'video_url')) && !/^cjreel-/.test(get(r, 'id')))], r => get(r, 'caption')), r => get(r, 'id'));   // 25.09. Saison-Vorrang (Herbst) zuerst
 // 09.10.2026 (Betreiber «fb, zeige weniger asiaten»): Instagram+Facebook bekommen zuerst Reels, die das PRODUKT zeigen —
 // Reels mit Gesicht in ≥ max_anteil der Bilder (reel_gesicht.py, gleich wessen Gesicht) werden hinten angestellt, nicht gesperrt.
@@ -255,15 +263,15 @@ async function produktAktiv(postId) {
       const r = await fetch(`https://${shop}/admin/api/2026-01/graphql.json`, { method: 'POST',
         headers: { 'X-Shopify-Access-Token': tok, 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: bh
-          ? `{ products(first:1, query:"handle:${bh[1]}"){ nodes{ id handle status onlineStoreUrl priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } } } }`
+          ? `{ products(first:1, query:"handle:${bh[1]}"){ nodes{ id handle status onlineStoreUrl priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } title tags } } }`
           : istShopifyId
-          ? `{ product(id:"gid://shopify/Product/${m[1]}"){ id handle status onlineStoreUrl priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } } }`
-          : `{ products(first:1, query:"sku:CJ-${m[1]}"){ nodes{ id handle status onlineStoreUrl priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } } } }` }) });
+          ? `{ product(id:"gid://shopify/Product/${m[1]}"){ title tags id handle status onlineStoreUrl priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } } }`
+          : `{ products(first:1, query:"sku:CJ-${m[1]}"){ nodes{ title tags id handle status onlineStoreUrl priceRangeV2{ minVariantPrice{ amount } maxVariantPrice{ amount } } } } }` }) });
       const d = await r.json();
       const p = istShopifyId ? (d && d.data && d.data.product) : ((d && d.data && d.data.products && d.data.products.nodes && d.data.products.nodes[0]) || (d && d.data ? null : undefined));
       if (p === null) return { ok: false, grund: 'Produkt existiert nicht mehr' };
       if (bh && p && p.handle !== bh[1]) return { ok: false, grund: 'Produkt existiert nicht mehr (Handle anders)' };
-      if (p) return { ok: p.status === 'ACTIVE' && !!p.onlineStoreUrl, grund: `status ${p.status}, onlineStoreUrl ${p.onlineStoreUrl ? 'ja' : 'nein'}`, url: p.onlineStoreUrl || '', min: parseFloat(p.priceRangeV2?.minVariantPrice?.amount || 'NaN'), max: parseFloat(p.priceRangeV2?.maxVariantPrice?.amount || 'NaN'), gid: p.id || '', handle: p.handle || '' };
+      if (p) return { ok: p.status === 'ACTIVE' && !!p.onlineStoreUrl, grund: `status ${p.status}, onlineStoreUrl ${p.onlineStoreUrl ? 'ja' : 'nein'}`, url: p.onlineStoreUrl || '', min: parseFloat(p.priceRangeV2?.minVariantPrice?.amount || 'NaN'), max: parseFloat(p.priceRangeV2?.maxVariantPrice?.amount || 'NaN'), gid: p.id || '', handle: p.handle || '', title: p.title || '', tags: p.tags || [] };
     } catch {}
     await new Promise(r => setTimeout(r, 2000 * (a + 1)));
   }
@@ -278,6 +286,9 @@ if (!pa.ok) {
   // einen ganzen Termin still, obwohl 17 postbare Reels warteten.
   process.exit(3);
 }
+// 22.12.2026 Social-Tor am LIVE-Produkt (Titel + Tags aus dem Shop; die Queue-Zeile wurde oben schon am Caption-Text geprueft)
+{ const tg = pa.title ? socialTor({ titel: pa.title, handle: pa.handle, tags: pa.tags }) : '';
+  if (tg) { console.error(`⛔ Kein Post — Social-Tor (${tg}): ${get(cand, 'id')}`); if (!DRY) { cand[idx.status] = 'social-tor-skip'; writeLedger(); } process.exit(3); } }
 { const pv = preisVeraltet(get(cand, 'caption'), pa.min, pa.max);   // 24.09.2026: eingebrannter Preis ≠ Live-Preis
   if (pv) { console.error(`⛔ Kein Post — Preis veraltet (${pv}): ${get(cand, 'id')}`); if (!DRY) { cand[idx.status] = 'preis-veraltet-skip'; writeLedger(); } process.exit(3); } }   // 3 = uebersprungen (s. oben)
 // 27.09.2026 Betreiber «mache keine billige einfache post, jeder soll ein meisterwerk sein»: Meisterwerk-Tor an der

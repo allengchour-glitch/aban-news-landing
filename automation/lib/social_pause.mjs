@@ -10,6 +10,7 @@
 //   import { socialPause } from './lib/social_pause.mjs';
 //   const sp = socialPause({ id, caption, produkte }); if (sp) { status = 'social-pause-skip'; … weiter/Exit 3 }
 import fs from 'fs';
+import { socialTor } from './social_tor.mjs';   // 22.12.2026: Social-Tor (Heilversprechen, Mikrostrom, Klingen/Rasierer, Kostueme) — data/social_tor.json
 import { saisonGrund, bezugsDatum } from './saison_sperre.mjs';   // 18.12.2026 T1: Saison-Fenster Valentin/Muttertag/Ostern (automation/data/saison_fenster.json)
 
 const DATEI = new URL('../../dropship/_social_pause.txt', import.meta.url).pathname;
@@ -33,7 +34,8 @@ export function pauseSchluessel(datei = DATEI, jetzt = new Date()) {
 }
 
 // Gleiche Zuordnung wie anlass_social_sperre.zeile_treffer (Python) — dort mit Selbsttest abgesichert.
-export function socialPause(row, schluessel = pauseSchluessel()) {
+export function socialPause(row, schluessel = pauseSchluessel(), { tor = true } = {}) {
+  if (tor) { const tg = socialTor(row); if (tg) return 'social-tor:' + tg; }
   // 18.12.2026 T1: Anlass-Ware ausserhalb ihres Saison-Fensters (Osterkranz im Dezember) ist kein Kandidat; Zeile bleibt ready, nichts wird geschrieben.
   // Steht VOR dem Halloween-Schluesselvergleich, weil dessen Datei ausserhalb des Fensters leer ist. Bezugsdatum = PUBLISH_AT des Slots, sonst jetzt.
   const saison = saisonGrund(row, bezugsDatum()); if (saison) return saison;
@@ -74,10 +76,11 @@ export function selbsttest(datei = DATEI) {
     [{ id: 'story-halloween-kostum' }, false], [{ id: 'kimi-y-15452605448578', caption: 'Kürbis-Kissen\nCHF 9' }, false],
     [{ id: 'bildreel-halloween-kostum-fur-hunde-xl' }, false]];
   { const alt = process.env.PUBLISH_AT, z = { id: 'cjreel-osterkranz', caption: 'Osterkranz 👀' };   // T1: Saison-Gate, Datum per PUBLISH_AT festgenagelt
-    process.env.PUBLISH_AT = '2026-12-18T09:00:00Z'; pruef('Saison-Gate Dezember sperrt Ostern', !!socialPause(z, new Set()), true);
-    process.env.PUBLISH_AT = '2027-03-10T09:00:00Z'; pruef('Saison-Gate im Osterfenster frei', !!socialPause(z, new Set()), false);
+    process.env.PUBLISH_AT = '2026-12-18T09:00:00Z'; pruef('Saison-Gate Dezember sperrt Ostern', !!socialPause(z, new Set(), { tor: false }), true);
+    process.env.PUBLISH_AT = '2027-03-10T09:00:00Z'; pruef('Saison-Gate im Osterfenster frei', !!socialPause(z, new Set(), { tor: false }), false);
     if (alt === undefined) delete process.env.PUBLISH_AT; else process.env.PUBLISH_AT = alt; }
-  for (const [row, soll] of faelle) pruef('Zuordnung ' + JSON.stringify(row), !!socialPause(row, k), soll);
+  pruef('Social-Tor wirkt im Gate', socialPause({ id: 'x', caption: '«Zehenspreizer Hallux Valgus»' }, new Set()), 'social-tor:heil-hallux');
+  for (const [row, soll] of faelle) pruef('Zuordnung ' + JSON.stringify(row), !!socialPause(row, k, { tor: false }), soll);
   // 2) Fenster mit der echten Datei: vor «ab» nie, im Fenster für jeden Schlüssel, ab «bis» nie
   let kopf = null, roh = '';
   try { roh = fs.readFileSync(datei, 'utf8'); } catch { fehler.push('Pause-Datei fehlt'); }
@@ -99,9 +102,9 @@ export function selbsttest(datei = DATEI) {
       const [art, wert] = [z.slice(0, z.indexOf(':')), z.slice(z.indexOf(':') + 1)];
       const row = art === 'pid' ? { id: 'kimi-x-' + wert } : art === 'h' ? { id: 'bildreel-' + wert }
         : art === 'titel' ? { id: 'q', caption: wert } : { id: wert };
-      pruef('vor ' + z, socialPause(row, vor), '');
-      pruef('nach ' + z, socialPause(row, nach), '');
-      if (!socialPause(row, im)) fehler.push('im Fenster nicht getroffen: ' + z);
+      pruef('vor ' + z, socialPause(row, vor, { tor: false }), '');
+      pruef('nach ' + z, socialPause(row, nach, { tor: false }), '');
+      if (!socialPause(row, im, { tor: false })) fehler.push('im Fenster nicht getroffen: ' + z);
       n++;
     }
   } else if (schl.length) fehler.push('Pause-Datei ohne Kopf, aber mit Schlüsseln');

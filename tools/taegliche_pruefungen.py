@@ -127,6 +127,10 @@ PRUEFUNGEN = [
     ("SOCIAL-LERNEN-HALT-MUTATION", [NODE, "automation/social_lernen_halt_test.mjs", "--mutationen"], "exit", "_test.mjs"),
     ("SAISON-SPERRE", [NODE, "automation/lib/saison_sperre.mjs", "--selbsttest"], "exit", ".mjs"),   # 18.12.2026 T1: Valentin/Muttertag/Ostern-Fenster, Korpus + 16 Mutationen
     ("SAISON-VERDRAHTUNG", [NODE, "automation/saison_sperre_verdrahtung_test.mjs"], "exit", "_test.mjs"),
+    # 22.12.2026 Social-Tor (Heilversprechen/Mikrostrom/Klingen/Kostueme darf kein Poster planen; Kanarien + Mutanten, py=js) und Abwechslungs-Regel je Produktfamilie
+    ("SOCIAL-TOR", [NODE, "automation/lib/social_tor.mjs", "--selbsttest"], "exit", ".mjs"),
+    ("SOCIAL-TOR-GLEICHLAUF", ["python3", "automation/social_tor.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("FAMILIE-ABSTAND", [NODE, "automation/lib/familie_abstand.mjs", "--selbsttest"], "exit", ".mjs"),
     ("SOCIAL-LERNEN-HALT-WACHE-TEST", ["python3", "automation/social_lernen_halt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-PUNKTE-TEST", ["python3", "automation/test_cj_punkte_anteil.py"], "exit", "test_cj_punkte_anteil.py"),
     # 16.12.2026 HYPD: Preise in SEO-Titel/Meta (Liste dropship/_seo_preis_produkte.txt) = aktuelle Variantenpreise
