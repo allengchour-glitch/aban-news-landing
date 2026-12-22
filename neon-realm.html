@@ -147,8 +147,23 @@ html,body{height:100%;overflow:hidden;background:#05060f;color:#eaf0ff;font-fami
   #tInv{top:12px;right:176px}
   #tSkl{top:12px;right:228px}
 }
+/* Handy quer: vorher lagen Ton und Menü auf dem Blitz, die Aufgaben unter dem Angriff und der Blitz auf der Karte.
+   Jetzt: Menü und Ton neben der Karte, Aufgaben links unter den Balken, Kampfknöpfe als Raster unten rechts. */
+@media (max-height:460px) and (pointer:coarse){
+  #muteBtn{top:64px!important;right:228px!important}
+  #menuBtn{top:64px!important;right:176px!important}
+  #quests{top:102px;left:12px;right:auto;width:min(250px,34vw);padding:8px 12px;font-size:.9rem}
+  #quests h3{font-size:.8rem;margin-bottom:3px}
+  .tbtn{width:60px;height:60px;font-size:1.5rem}
+  #tAtk{right:18px;bottom:18px}
+  #tDodge{right:86px;bottom:18px}
+  #tSkA{right:154px;bottom:18px}
+  #tBolt{right:18px;bottom:86px}
+  #tAct{right:86px;bottom:86px}
+  #tSkB{right:154px;bottom:86px}
+}
 </style>
-<script src="/js/arcade.js?v=2112c"></script>
+<script src="/js/arcade.js?v=2212"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
 <body>

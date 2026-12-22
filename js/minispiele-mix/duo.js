@@ -4,15 +4,8 @@
     .split("/")
     .pop()
     .replace(/\.html$/, "");
-  if (parent === window) {
-    const a = document.createElement("a");
-    a.textContent = "⇄ Online";
-    a.href = "/minispiele/online.html?spiel=" + key;
-    a.style.cssText =
-      "position:fixed;right:0;top:34%;font:600 12px system-ui;z-index:100060;background:#08172de8;color:#96fff1;padding:10px;border-radius:12px 0 0 12px;text-decoration:none";
-    document.body.append(a);
-    return;
-  }
+  // Zu zweit online geht über «☰ Menü» oder die Spieleseite. Der feste Knopf lag auf Karten und Feldern.
+  if (parent === window) return;
   const params = new URLSearchParams(location.search);
   if (params.get("duo") !== "1") return;
   let seed = Number(params.get("seed")) >>> 0;

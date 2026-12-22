@@ -96,7 +96,8 @@ function serve() {
         schwer ? { waitUntil: "load", timeout: 60000 } : { waitUntil: "networkidle", timeout: 15000 });
       await page.waitForTimeout(schwer ? 8000 : 700);
       if (!/^(spiele|neon-(abyss|colossus|duo))\.html$/.test(game)) {
-        if (!await page.$("#arcProfile")) errors.push("Profilmenü fehlt");
+        // Rift Rush hat eine eigene Kopfzeile, alle anderen die gemeinsame Leiste.
+        if (!/rift-rush/.test(game) && !await page.$("#arcHome")) errors.push("Spielmenü fehlt");
         if (await page.evaluate(() => window.MP && !window.Peer)) errors.push("PeerJS fehlt");
       }
       await page.screenshot({ path: path.join(OUT, `${tag}_menu.png`), timeout: schwer ? 90000 : 30000 });

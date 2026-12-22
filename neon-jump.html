@@ -71,8 +71,8 @@ canvas{display:block}
 #pauseLayer{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(7,6,26,.88);text-align:center;padding:20px}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
-<link rel="stylesheet" href="/css/parcours.css?v=5f568c1d0dca">
-<script src="/js/arcade.js?v=2112c"></script>
+<link rel="stylesheet" href="/css/parcours.css?v=219747684be2">
+<script src="/js/arcade.js?v=2212"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
 <body>
@@ -81,7 +81,7 @@ canvas{display:block}
 <div id="hud" class="hide"><div>🪙 <span id="coins">0</span></div><div id="lvlTag" style="color:#ffb0d8">Level 1</div><div>💀 <span id="deaths">0</span> · ⏱ <span id="time">0s</span></div></div>
 <div id="waitP" class="hide" style="position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(20,10,40,.85);color:#ffd6ee;font-weight:800;font-size:1rem;padding:8px 18px;border-radius:14px;border:1px solid rgba(255,122,217,.45);box-shadow:0 6px 20px rgba(0,0,0,.4);animation:wpB 1s ease-in-out infinite">⏳ Warte auf deinen Partner!</div>
 <div id="railHud" class="hide" role="status" aria-live="polite" aria-atomic="true"><strong id="railProgress">Lichtschienen · 0 / 3 Impulse</strong><span id="railHint">Spring auf die erste Schiene.</span></div>
-<button id="retryBtn" class="hide" type="button" title="Zurück zum gesicherten Checkpoint (R)">↺ Checkpoint · R</button>
+<button id="retryBtn" class="hide" type="button" title="Zurück zum gesicherten Checkpoint (R)">↺ Checkpoint<span class="taste"> · R</span></button>
 <button id="muteBtn" title="Ton an/aus (M)">🔊</button>
 <button id="pauseBtn" class="hide" title="Pause (Esc/P)" aria-label="Pause">⏸</button>
 <div id="pauseLayer" class="hide"><strong>⏸ Pause</strong><button id="resumeBtn">Weiterspielen ▶</button><span>Esc / P</span></div>
