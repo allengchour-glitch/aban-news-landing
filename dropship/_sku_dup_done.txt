@@ -764,3 +764,4 @@ gid://shopify/Product/16815841476999	CJJJJFZT00658-PINK	Kissenbezug aus Plüsch 
 gid://shopify/Product/16817109959047	CJJJJFZT00785-PIG-80CM	Elefant-Plüschtierkissen – kurzplüsch, PP-Baumwolle
 gid://shopify/Product/16817622450567	CJJJJFZT00725-YELLOW-45CM	Kissen in Spiegelei-Optik
 gid://shopify/Product/16817769972103	CJJJJFZT00664-NAVY BLUE-90X50	Bett-Rückenkissen mit Spitze
+gid://shopify/Product/16822316269959	CJJJJFZT00713-48X48-CARRIAGE	Kissenbezug aus Baumwolle mit Füllung 48 x 48 cm
