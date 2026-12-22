@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T23:11:48Z",
+ "stand": "2026-12-21T23:59:28Z",
  "modus": "TROCKENLAUF",
  "urteil": "/home/user/aban-news-landing/dropship/erotik-tor-2112/urteil_erwachsen.json",
  "kandidaten": "Export /tmp/export.jsonl (21.12. 21:47 UTC) + Neuanlagen seit 2026-12-21T20:47:18Z",
@@ -68,6 +68,19 @@
    "status": "ACTIVE",
    "typ": "Accessoires",
    "grund": "latex_maske:latex",
+   "urteil": "ERWACHSENEN-WARE",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "Headless"
+   ]
+  },
+  {
+   "gid": "15448824807809",
+   "titel": "Intim-Pflegeserum für Frauen",
+   "status": "ACTIVE",
+   "typ": "Hautpflege",
+   "grund": "einzel:15448824807809",
    "urteil": "ERWACHSENEN-WARE",
    "kanaele": [
     "Onlineshop",
@@ -204,6 +217,7 @@
   "15447929979265",
   "15448811438465",
   "15448816320897",
+  "15448824807809",
   "15486323097985",
   "16603337425287",
   "16732211872135",
@@ -212,6 +226,33 @@
   "16767304139143",
   "16774535872903",
   "16801094205831"
+ ],
+ "tag_nachholen": [],
+ "entschaerfen": [
+  {
+   "gid": "15450850623873",
+   "titel": "Date Night Würfel Spiel für Paare",
+   "status": "ACTIVE",
+   "typ": "Spielzeug & Spiele",
+   "grund": "GRENZFALL mit Betreiber-Entscheid — bleibt aktiv",
+   "urteil": "GRENZFALL",
+   "kanaele": [
+    "Onlineshop",
+    "Shop",
+    "TikTok",
+    "Facebook & Instagram",
+    "Google & YouTube",
+    "Pinterest",
+    "Headless"
+   ],
+   "tags_weg": [
+    "kat-kinder-baby",
+    "sort-kinder-baby"
+   ],
+   "tags_dazu": [
+    "adult-nicht-bewerben"
+   ]
+  }
  ],
  "nicht_im_urteil": [],
  "regel_nein": [],
