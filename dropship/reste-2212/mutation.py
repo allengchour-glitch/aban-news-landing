@@ -5,8 +5,10 @@ H = os.path.dirname(os.path.abspath(__file__)); Q = open(os.path.join(H, "zaehle
 M = {"VOR (für/zum)": ("if VOR.search(vor) or", "if False or"), "NACH (Optik)": ("or NACH.search(nach)", ""), "TEIL (Griff/Armband)": ("or TEIL.search(nach)", ""),
      "mit-Angabe": ('if re.search(r"(\\bmit', 'if False and re.search(r"(\\bmit'), "PU vor Leder": ('if k == "leder" and re.search(r"(\\bpu[ -]?', 'if False and re.search(r"(\\bpu[ -]?'),
      "PU im Titel": ('if k == "leder" and re.search(r"\\bpu\\b|kunstleder|lederimitat', 'if False and re.search(r"\\bpu\\b|kunstleder|lederimitat'),
-     "passendes Material": ("passt = True", "pass"), "Wert nennt Material": ("and IRGEND.search(wert)", ""), "Stoff allgemein": ("or (auch and re.search(ALLG[auch], wert, re.I))", ""),
-     "Kunstwort vor Leder": ("(?<!kunst)(?<!kunst-)(?<!wild)(?<!f)leder(?!", "leder(?!")}
+     "passendes Material": ("passt = True\n            else", "pass\n            else"), "Wert nennt Material": ("and IRGEND.search(wert)", ""), "Stoff allgemein": ("or (auch and re.search(ALLG[auch], wert, re.I))", ""),
+     "Kunstwort vor Leder": ("(?<!kunst)(?<!kunst-)(?<!wild)(?<!f)leder(?!", "leder(?!"),
+     "Wildlederimitat": ('if k == "kunstleder" and', 'if False and'), "holzig": ("holz(?!ig)", "holz"), "Bambusgrün": ("(?!-?(?:grün|stil))", ""),
+     "Hundeleine": ("|streifen|halter|führ", ""), "Fliesen": ("|- und)|fliesen", "|- und)"), "Futter- und Trinkschüssel": ("dose|- und)", "dose)")}
 rest = 0
 for name, (a, b) in M.items():
     assert Q.count(a) == 1, (name, Q.count(a))

@@ -10,12 +10,12 @@ K = {
  "stein":   (r"(naturstein|marmor(?!iert))", r"stein|marmor|achat|quarz|jade|obsidian|kristall", ""),
  "leder":   (r"(?<!kunst)(?<!kunst-)(?<!wild)(?<!f)leder(?!imitat|optik|-optik|pflege|fett|stanz|nadel|werkzeug)", r"(?<![a-z-])(rinds?|echt|spalt|nappa|kalbs|schafs|ziegen|wild|vollnarben)?leder(?!imitat)|leather", ""),
  "kunstleder": (r"kunstleder|lederimitat|\bpu-?leder", r"kunstleder|\bpu\b|polyurethan|lederimitat|\bpvc\b|mikrofaser|synthet", "kunststoff"),
- "holz":    (r"(?<![a-z])(holz|massivholz|echtholz|buchenholz|akazienholz|eichenholz|nussholz|bambus)(?!-?optik|-?look|-?maserung|muster|design|farb|kohle|faser|bearbeit|schraube|bohrer|säge|schnitz|fäll|feuchte|spalt|leim|fräs)", r"holz|bambus|mdf|sperrholz|wood|buche|akazie|eiche|kiefer|paulownia|nussbaum", ""),
+ "holz":    (r"(?<![a-z])(holz(?!ig)|massivholz|echtholz|buchenholz|akazienholz|eichenholz|nussholz|bambus(?!-?(?:grün|stil)))(?!-?optik|-?look|-?maserung|muster|design|farb|kohle|faser|bearbeit|schraube|bohrer|säge|schnitz|fäll|feuchte|spalt|leim|fräs)", r"holz|bambus|mdf|sperrholz|wood|buche|akazie|eiche|kiefer|paulownia|nussbaum", ""),
  "metall":  (r"(edelstahl|carbonstahl|kohlenstoffstahl|aluminium|messing|kupfer(?!farb)|zinklegierung|gusseisen|schmiedeeisen|titanstahl|wolframstahl|(?<![a-z])metall(?!ic|farb|-?optik|detektor|such))", r"metall|stahl|eisen|alu|messing|kupfer|zink|legierung|titan|wolfram|metal|silber|gold|chrom", ""),
  "silikon": (r"silikon(?!fett|spray)", r"silikon|silicon|\btpe\b|\btpu\b|gummi|kunststoff|harz", ""),
  "glas":    (r"(borosilikatglas|(?<![a-z])glas(?![a-z])|kristallglas)", r"glas|glass|kristall", ""),
  "baumwolle": (r"baumwoll|(?<![a-z])cotton", r"baumwoll|cotton|denim|canvas|leinwand|frottee", "stoff_allg"),
- "leinen":  (r"(?<![a-z])leinen(?!-?optik)", r"leinen|flachs|linen", "stoff_allg"),
+ "leinen":  (r"(?<![a-z])leinen(?!-?optik|streifen|halter|führ)", r"leinen|flachs|linen", "stoff_allg"),
  "wolle":   (r"(schurwolle|merino|(?<![a-z])wolle(?![a-z])|woll-?mix|kaschmir)", r"wolle|merino|kaschmir|wool|cashmere", "stoff_allg"),
  "seide":   (r"(?<!kunst)(maulbeerseide|(?<![a-z])seide(?![a-z])|seiden(?!matt|glanz|weich|optik))", r"(?<!kunst)seide|silk", "stoff_allg"),
  "silber925": (r"\b925\b|sterlingsilber|sterling-silber", r"925|sterling", ""),
@@ -29,7 +29,7 @@ VOR = re.compile(r"(für|zum|zur|gegen|von)\s+(\w+[- ]){0,2}$", re.I)
 NACH = re.compile(r"^[a-zäöü]*[- ]?(optik|look|design|muster|maserung|effekt|gefühl|farben|farbig|reiniger|pflege|schneider|bohrer|polier)", re.I)
 # Titelstelle beschreibt nur ein TEIL der Ware («Holzgriff», «Lederarmband», «mit Metallschnalle») oder gar kein Material
 TEIL = re.compile(r"^[a-zäöü]{0,3}[- ]?(arm(?:band|uhrband)?band|armband|uhrarmband|uhrenarmband|band\b|griff|stiel|deckel|sockel|fuss\b|schnalle|verschluss|schloss|klammer|knopf|knöpfe|absatz|bre?mse|buckle|schliesse|"
-    r"detail|akzent|sohle|laufsohle|futter(?!napf|schüssel|behälter|dose)|polster|fassung|hülle|etui|gehäuse|zifferblatt|rahmen|mahlwerk|beschicht|kopf|düse|heizplatte|klinge|haken|draht|perlen|borsten|dichtung|rolle|ball|bänder|"
+    r"detail|akzent|sohle|laufsohle|futter(?!napf|schüssel|behälter|dose|- und)|fliesen|polster|fassung|hülle|etui|gehäuse|zifferblatt|rahmen|mahlwerk|beschicht|kopf|düse|heizplatte|klinge|haken|draht|perlen|borsten|dichtung|rolle|ball|bänder|"
     r"stempel|hammer|stich|arbeit|feucht|hand(?:kreis)?säge|kreissäge|verarbeitung|papier|pla\b| pla\b|folie)", re.I)
 
 
@@ -54,6 +54,7 @@ def widerspruch(titel, wert):
             if re.search(r"(\bmit\b|\bund\b)\s+([\wäöü-]+\s+){0,2}$", vor, re.I): continue   # «mit Metall-Details», «mit blauem Glas»
             if k == "leder" and re.search(r"(\bpu[ -]?|synthetik[- ]?|vegane[mnrs]? |carbon-|wild)$", vor, re.I): continue
             if k == "leder" and re.search(r"\bpu\b|kunstleder|lederimitat|vegan", titel, re.I) and re.search(r"\bpu\b|kunstleder|polyurethan", wert, re.I): continue
+            if k == "kunstleder" and re.search(r"wild$", vor, re.I) and re.search(r"polyester|samt", wert, re.I): passt = True; continue   # Wildlederimitat ist meist Polyester
             if re.search(rw, wert, re.I) or (auch and re.search(ALLG[auch], wert, re.I)): passt = True
             else: treffer.append((k, m.group(0)))
     # ein passendes Material im Titel reicht NICHT, wenn ein anderes fehlt UND echtes Leder/Keramik/925 behauptet wird
@@ -71,7 +72,12 @@ KANARIEN = [("Keramik-Futternapf für Katzen", "Stein", True), ("Keramikschüsse
     ("Holzfeuchtigkeitsprüfer mit LCD", "Kunststoff", False), ("Männer-Rucksack aus PU-Leder", "PU-Leder", False), ("Herren-Lederstiefel", "Kunststoff", True),
     ("Silikonform für Kuchen", "Kunststoff", False), ("Fledermaus-Lampe", "Kunststoff", False),
     ("Tasche im Leder-Look", "Polyester", False), ("Uhr mit blauem Glas", "Metall", False), ("Rock aus veganem Leder", "Baumwolle", False),
-    ("PU-Tasche, Leder, schwarz", "PU-Leder", False), ("Napf, Keramik, Holz", "Keramik", False)]
+    ("PU-Tasche, Leder, schwarz", "PU-Leder", False), ("Napf, Keramik, Holz", "Keramik", False),
+    # Abnahme 22.12.: am Bestand gelesene Fehlalarme und ein verpasster Fall
+    ("Retro Minirock aus Wildlederimitat mit Quasten", "Polyester", False), ("Jacke aus Lederimitat", "Polyester", True),
+    ("Knotenbrosche – Bambusgrün oder Traumrot", "Metall", False), ("Holziges Raumfeuchtigkeitsgerät", "Kunststoff", False),
+    ("Rückziehbarer Leinenstreifen für Haustiere", "Kunststoff", False), ("Leinenschuhe für Kleinkinder", "PU-Leder", True),
+    ("Ölbeständiger Keramikfliesen-Aufkleber", "Kunststoff", False), ("Sakura Keramik-Futter- und Trinkschüssel für Katze", "Stein", True)]
 
 
 def main():

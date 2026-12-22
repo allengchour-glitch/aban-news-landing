@@ -25288,3 +25288,6 @@ hunde-pluschtier-mit-beissring-569344	1702616383508455424	16	7.17	ok	landeseite
 interaktives-plusch-hundespielzeug-mit-sound-587648	1697792021529890816	16	6.56	ok	landeseite
 smartes-velo-frontlicht-set-mit-sensor-2c1e9c	2605260157541632900	7	11.26	ok	landeseite
 kleine-mowe-led-nachtlicht-445440	1391947632116633600	7	11.49	ok	landeseite
+usb-velo-rucklicht-mit-6-modi-98947d	1601392748672856064	7	8.10	ok	landeseite
+mini-handventilator-mit-led-nachtlicht-523968	1391711871496753152	7	9.80	ok	landeseite
+led-fahrradlicht-fur-vorne-350-lumen-eca8dc	372BD76A-6A61-4651-9BCC-2A46C1999159	7	7.71	ok	landeseite

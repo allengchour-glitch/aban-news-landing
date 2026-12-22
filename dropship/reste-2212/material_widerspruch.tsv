@@ -14,12 +14,10 @@ id	handle	titel	titel_material	faktenblock_material
 16822338945415	holzbausteine-set-115-teile-413312	Holzbausteine-Set · 115 Teile	holz	Kunststoff
 16767500321159	holzbuchstaben-pendellampe-mit-led-791616	Holzbuchstaben-Pendellampe mit LED	holz	Kunststoff
 16603350499719	holzgeschnitzte-barenfigur-mit-led-licht-606700	Holzgeschnitzte Bärenfigur mit LED-Licht	holz	Kunststoff
-15453772153217	holziges-raumfeuchtigkeitsgerat-303104	Holziges Raumfeuchtigkeitsgerät	holz	Kunststoff
 16816980230535	holzstift-mit-metallgriff-618944	Holzstift mit Metallgriff	holz	Metall
 16604378661255	zebra-wald-und-ebenholz-uhrenarmband-b562f7	Holzuhr aus Zebraholz und Ebenholz	holz	Metall
-16761836175751	knotenbrosche-bambusgrun-oder-traumrot-162752	Knotenbrosche – Bambusgrün oder Traumrot	holz	Metall
 16822508355975	tangram-holzpuzzle-fur-kinder-625300	Tangram-Holzpuzzle für Kinder	holz	Kunststoff, Metall
-15523862937985	bambus-stil-keramikschale-in-regenhut-form-603800	Bambus-Stil Keramikschale in Regenhut-Form	holz+keramik	Stein
+15523862937985	bambus-stil-keramikschale-in-regenhut-form-603800	Bambus-Stil Keramikschale in Regenhut-Form	keramik	Stein
 15523818668417	blumige-porzellan-dish-fur-dim-sum-624300	Blumige Porzellan-Dish für Dim Sum	keramik	Glas
 15523908682113	damen-quarzuhr-keramik-weiss-260dcc	Damen Quarzuhr Keramik Weiss	keramik	Metall, Stein
 16617679290759	doppelfussige-keramikfettglas-mit-holzdeckel-600700	Doppelfüssige Keramikfettglas mit Holzdeckel	keramik	Stein
@@ -72,7 +70,6 @@ id	handle	titel	titel_material	faktenblock_material
 15524881269121	keramikschale-mit-craquele-glasur-431360	Keramikschale mit Craquelé-Glasur	keramik	Stein
 16818544869767	keramikschale-1013d5	Keramikschale mit rustikaler Glasur in 8 Ausführungen	keramik	Stein
 16767325929863	keramikschussel-mit-blumenhenkel-400-ml-946560	Keramikschüssel mit Blumenhenkel, 400 ml	keramik	Stein
-15452676194689	keramiktopf-604600	Keramikschüssel mit Deckel, farbig glasiert, mikrowellengeeignet	keramik	Stein
 16819944128903	keramiktasse-300-ml-milchweiss-cremig-gelb-tin-824704	Keramiktasse 300 ml – milchweiss, cremig-gelb, tintenschwarz	keramik	Stein
 16654280917383	keramiktasse-300-ml-susses-tiermotiv-635500	Keramiktasse 300 ml – süsses Tiermotiv	keramik	Stein
 16654348583303	keramiktasse-400-ml-3d-zebra-624400	Keramiktasse 400 ml 3D Zebra	keramik	Glas
@@ -101,7 +98,6 @@ id	handle	titel	titel_material	faktenblock_material
 16801293566343	keramikvase-matt-20-4-cm-1c094e	Keramikvase matt, 20,4 cm	keramik	Stein
 16776573059463	keramikvase-8-8-22-7-cm-240768	Keramikvase · 8 × 8 × 22,7 cm	keramik	Stein
 16774015320455	keramikvasen-schrages-mund-design-5d4878	Keramikvasen – Schräges Mund-Design	keramik	Stein
-15452678783361	keramikfutternapf-604100	Kippsicherer Keramik-Futternapf für Katzen und kleine Hunde	keramik	Stein
 16611604988295	kleine-keramikschussel-fur-haustiere-129792	Kleine Keramikschüssel für Haustiere	keramik	Stein
 15523863724417	kleine-keramiksojasauce-flasche-200-ml-retro-621800	Kleine Keramiksojasauce-Flasche 200 ml Retro	keramik	Stein
 16815010742663	kreative-keramikbecher-mit-cartoon-design-435584	Kreative Keramikbecher mit Cartoon-Design	keramik	Glas
@@ -118,11 +114,11 @@ id	handle	titel	titel_material	faktenblock_material
 16609979138439	runder-keramikteller-fur-den-haushalt-617700	Runder Keramikteller für den Haushalt	keramik	Stein
 16818544116103	runder-keramikteller-im-japanischen-stil-045301	Runder Keramikteller im japanischen Stil	keramik	Stein
 16819954221447	runder-keramikteller-mit-blumenmuster-c59280	Runder Keramikteller mit Blumenmuster	keramik	Stein
+16612196811143	sakura-keramikmahl-und-trinkschussel-fur-katze-e1e2d9	Sakura Keramik-Futter- und Trinkschüssel für Katze	keramik	Stein
 16807233356167	steingut-kaffeetasse-81db15	Steingut-Kaffeetasse	keramik	Stein
 15523828498817	vintage-keramikblumen-cup-mit-vergoldetem-silb-618500	Vintage Keramikblumen-Cup mit vergoldetem Silber	keramik	Stein
 15523921199489	vivipet-keramik-wassernapf-3746d8	Vivipet Keramik-Wassernapf	keramik	Stein
 15497424896385	weihnachtliche-keramikplatte-rechteckig-980544	Weihnachtliche Keramikplatte, rechteckig	keramik	Stein
-16604914581895	olbestandiger-keramikfliesen-aufkleber-271680	Ölbeständiger Keramikfliesen-Aufkleber	keramik	Kunststoff
 15450559218049	cosplay-stiefel-aus-kunstleder-280832	Cosplay Stiefel aus Kunstleder	kunstleder	Leder
 16817532797319	dreifach-faltbares-ringbuch-aus-kunstleder-784128	Dreifach faltbares Ringbuch aus Kunstleder	kunstleder	Leder
 15450727678337	elegante-mary-jane-pumps-aus-lederimitat-630200	Elegante Mary Jane Pumps aus Lederimitat	kunstleder	Leder
@@ -139,7 +135,6 @@ id	handle	titel	titel_material	faktenblock_material
 15449112674689	kurze-kunstlederjacke-im-american-style-629900	Kurze Kunstlederjacke im American Style	kunstleder	Leder
 16741859983751	lauflernschuhe-aus-kunstleder-mit-klettverschl-960832	Lauflernschuhe aus Kunstleder mit Klettverschluss	kunstleder	Leder
 15448961319297	reise-kulturbeutel-aus-pu-leder-028865	Reise-Kulturbeutel aus PU-Leder	kunstleder	Leder
-15448711692673	retro-minirock-aus-wildlederimitat-mit-quasten-614700	Retro Minirock aus Wildlederimitat mit Quasten	kunstleder	Polyester
 15448959975809	schmuckkastchen-aus-pu-leder-mit-doppelfunktio-610600	Schmuckkästchen aus PU-Leder mit Doppelfunktion	kunstleder	Leder
 15412976681345	schultertasche-milano-pu-leder-grosse-kapazitat	Schultertasche «Milano» – PU-Leder, grosse Kapazität	kunstleder	Leder
 15449067127169	schwarze-armellose-biker-weste-aus-pu-leder-626000	Schwarze ärmellose Biker-Weste aus PU-Leder	kunstleder	Leder
@@ -148,7 +143,6 @@ id	handle	titel	titel_material	faktenblock_material
 15447907828097	stylisher-jeansgurtel-aus-pu-leder-623200	Stylisher Jeansgürtel aus PU-Leder	kunstleder	Denim, Leder
 16613788451207	vielseitiger-herren-sneaker-aus-kunstleder-622700	Vielseitiger Herren Sneaker aus Kunstleder	kunstleder	Leder
 15449163170177	vintage-bikerjacke-aus-pu-leder-623100	Vintage Bikerjacke aus PU-Leder	kunstleder	Leder
-15448102076801	western-hemd-mit-fransen-aus-wildlederimitat-608700	Western-Hemd mit Fransen aus Wildlederimitat	kunstleder	Polyester
 15448676958593	winterjacke-aus-lederimitat-mit-fleecefutter-625200	Winterjacke aus Lederimitat mit Fleecefutter	kunstleder	Polyester, Leder, Fleece, Samt
 15454162387329	warmende-kunstleder-sneaker-700992	Wärmende Kunstleder-Sneaker	kunstleder	Leder
 16612200350087	bar-design-geldklappe-clutch-aus-pvc-642100	Bär-Design Geldklappe Clutch aus PVC	kunststoff	Leder
@@ -176,7 +170,6 @@ id	handle	titel	titel_material	faktenblock_material
 16812890849671	schlusselanhanger-aus-rindsleder-und-metall-c8d58c	Schlüsselanhänger aus Rindsleder und Metall	leder	Metall
 16617704817031	set-aus-13-handgefertigten-lederwaren-454b59	Set aus 13 handgefertigten Lederwaren	leder	Metall
 16652063867271	leinenschuhe-fur-kleinkinder-609800	Leinenschuhe für Kleinkinder	leinen	PU-Leder
-16614569148807	ruckziehbarer-leinenstreifen-fur-haustiere-899767	Rückziehbarer Leinenstreifen für Haustiere	leinen	Kunststoff
 16609916846471	aluminiumprofil-abdeckleiste-ac9071	Aluminiumprofil-Abdeckleiste	metall	Kunststoff
 16822475784583	armband-aus-titanstahl-und-naturstein-8a74a8	Armband aus Titanstahl und Naturstein	metall	Leder, Stein
 16612711563655	stainless-automatic-trinkschussel-fur-hunde-457b0f	Edelstahl Automatische Trinkschüssel für Hunde	metall	Kunststoff
