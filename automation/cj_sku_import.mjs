@@ -24,6 +24,7 @@ import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_t
 import { produktdetails } from './cj_specs.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Produkt»
+import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
 import { seoTitel } from './seo_titel.mjs';   // 05.10.: SEO-Titel ≤ 70 ohne stille Kappung
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei } from './groq_text.mjs';
@@ -442,11 +443,16 @@ for (let ji = 0; ji < JOBS.length; ji++) {
       saeubern: (x) => { const m3 = produktSaeubern(x.title, x.html); return m3.verdacht || markeAlsWare(m3.title) || echoVomLieferanten(m3.title, quelle) ? null : { ...x, title: m3.title, html: m3.html }; } });
     if (!et.ok) { console.log('✗ skip(einwort-titel)', et.titel.slice(0, 40), '|', String(quelle).slice(0, 50)); if (einwortMelden(pid, et.titel, quelle)) fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
     if (et.nachgebessert) { console.log('  🏷️ einwort-titel nachgebessert:', String(g.title).slice(0, 30), '→', String(et.g.title).slice(0, 60)); g = et.g; } }
+  // 🔤 22.12.2026 Grammatik-Tor (automation/lib/titel_grammatik_tor.mjs): sichere Genus-/Kasusfehler + englischer Rest; verwirft nie.
+  { const quelle = d.productNameEn || val;
+    g = await grammatikTor({ g, nameEn: quelle, feats, kat: d.categoryName || '', erzeugen: groq, gut: (x) => !istEinwort(x),
+      saeubern: (x) => { const m4 = produktSaeubern(x.title, x.html); return m4.verdacht || markeAlsWare(m4.title) || echoVomLieferanten(m4.title, quelle) ? null : { ...x, title: m4.title, html: m4.html }; } }); }
   // ß→ss (15.08.2026): CH-Schreibung, Quelle-Fix wie in cj_category_fill
   // 📦 Stückzahl aus dem englischen Lieferantennamen mitnehmen — sonst sieht ein
   // Multipack aus wie ein Einzelstück (Regel vom 26.07.2026). Eine Quelle:
   // automation/stueckzahl.mjs.
   let title = titelMitMenge(g.title.replace(/ß/g,'ss').replace(/ẞ/g,'SS'), d.productNameEn, 70);
+  title = grammatikKorrigieren(title);   // 22.12.2026 nach der Stückzahl noch einmal (regelbasiert)
   // 🧩 Teil als Gerät (16.12.2026, automation/teil_als_geraet.mjs): behauptet der deutsche Titel ein Gerät
   // («Drohne»), der CJ-Name aber ein Teil («Flight Controller … Drone»), wird NICHT angelegt — sonst bekommt
   // die Kundin für CHF 113.90 eine Platine. Ledger-Eintrag, damit der Fall nicht täglich wiederkommt.

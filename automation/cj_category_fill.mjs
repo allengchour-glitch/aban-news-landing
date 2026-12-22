@@ -57,6 +57,7 @@ import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { produktdetails } from './cj_specs.mjs';
+import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei, textKiDa } from './groq_text.mjs';
 const SHOP='au3j0y-hq.myshopify.com',API='2026-01';
@@ -826,6 +827,9 @@ for(const [cat,label] of grp.cats){
        saeubern:(x)=>{const m3=produktSaeubern(x.title,x.html); return m3.verdacht||markeAlsWare(m3.title)||echoVomLieferanten(m3.title,nm)?null:{...x,title:m3.title,html:m3.html};}});
      if(!et.ok){ console.log('  skip(einwort-titel)',et.titel.slice(0,40),'|',nm.slice(0,50)); if(!DRY&&einwortMelden(p.pid,et.titel,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
      if(et.nachgebessert){ console.log('  🏷️ einwort-titel nachgebessert:',String(g.title).slice(0,30),'→',String(et.g.title).slice(0,60)); g=et.g; } }
+   // 🔤 22.12.2026 Grammatik-Tor (automation/lib/titel_grammatik_tor.mjs): sichere Genus-/Kasusfehler + englischer Rest; verwirft nie.
+   g=await grammatikTor({g, nameEn:nm, feats, kat:katVoll, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;}, gut:(x)=>!istEinwort(x),
+     saeubern:(x)=>{const m4=produktSaeubern(x.title,x.html); return m4.verdacht||markeAlsWare(m4.title)||echoVomLieferanten(m4.title,nm)?null:{...x,title:m4.title,html:m4.html};}});
    // ß→ss (15.08.2026): Übersetzer liefern bundesdeutsches ß, ein CH-Shop schreibt ss.
    // Quelle hier; Backfill für den Altbestand: automation/ss_statt_scharf_s.py
    // 📦 STÜCKZAHL AUS DEM LIEFERANTENNAMEN (22.08.2026). CJ schreibt die Menge in den
@@ -835,6 +839,7 @@ for(const [cat,label] of grp.cats){
    // («sonst fragen leute zu teuer für ballon»). Damals wurden 15 Ballon-Produkte von HAND
    // korrigiert; der Importer legte am nächsten Tag neue an. Jetzt an der Quelle.
    let title=titelMitMenge(g.title.replace(/ß/g,'ss').replace(/ẞ/g,'SS'), nm, 70);
+   title = grammatikKorrigieren(title);   // 22.12.2026 nach der Stückzahl noch einmal (regelbasiert)
    // Technik-Plausibilitaet (24.08.2026): 4K-Titel bei nativ 720p, 20'000-mAh-Titel bei
    // 10'000 im Text, 99-Mio-Lumen — Regeln und Belege in automation/technik_plausibel.mjs.
    // 🔪 16.09.2026, Bestellung #1017: CJ hat die Sendung aus Shanghai als VERBOTENEN

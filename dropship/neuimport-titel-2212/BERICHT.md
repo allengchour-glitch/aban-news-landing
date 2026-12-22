@@ -9,7 +9,7 @@ was die Tabelle sicher kennt. Unsinn-Titel («Doppelter Rundhalsausschnitt Perle
 |---|---|---|---|
 | Importe 14 Tage | 9'890 | 81 (0,82 %) → 8 (0,08 %) | 44 (0,44 %) → 31 (0,31 %) |
 | mit Besuchen 90 Tage | 21'128 | 131 (0,62 %) → 19 (0,09 %) | 119 (0,56 %) → 101 (0,48 %) |
-| alle aktiven | 67'879 | 479 (0,71 %) → 332 (0,49 %) | 279 (0,41 %) → 255 (0,38 %) |
+| alle aktiven | 67'879 | 478 (0,70 %) → 331 (0,49 %) | 279 (0,41 %) → 255 (0,38 %) |
 
 Nachher = Export mit den 200 live gelesenen neuen Titeln. Der Altbestand ohne Besuche blieb bewusst (Lehre `bindestrich-titel-2212`: Titelwellen bringen kaum Klicks).
 
@@ -17,7 +17,7 @@ Nachher = Export mit den 200 live gelesenen neuen Titeln. Der Altbestand ohne Be
 `automation/lib/titel_grammatik_tor.mjs` (Zwilling `automation/titel_grammatik.py`, 67'879 Titel ohne Abweichung verglichen):
 englischer Rest → ein zweiter Text-Versuch mit Hinweis, sonst eindeutige Ersatzwörter; sichere Genus-/Kasusfehler regelbasiert; «V-Ausschnitt Kleid» → «V-Ausschnitt-Kleid».
 Kein Import wird verworfen. Geändert wird nur, wenn das Kopf-Nomen in der Tabelle steht und kein zweites Nomen folgt.
-Prüfung: Tor-Test 60/60, Mutation 19/19; Python 61/61, Mutation 19/19; bestehende Importer-Tests grün.
+Prüfung: Tor-Test 73/73, Mutation 20/20; Python 74/74, Mutation 20/20; bestehende Importer-Tests grün.
 
 Fehlgriffe der Korpusprobe, behoben und als Kanarien festgehalten: «mit Kalender» (als Adjektiv gelesen), «Elefanten Weinset», «Jungen Sportschuhe»,
 «Gesichtshaltungspflaster», «Holzzeiger», «Wasserwellen», «mit Bärenmotiv, flache Sohle», «Linensäge» (kein Leinen).
@@ -25,7 +25,7 @@ Grenzen: «Weiten … Hoodie» oder «Hellige Halsband» werden nur gebeugt, nic
 
 ## Bestand
 200 Produkte mit Besuchen oder aus 14 Tagen (`plan.jsonl`): Titel, SEO, Alt-Texte, zurückgelesen 200/200, Handles und Status unverändert, keine neue Dublette.
-- 37 Titel von Hand nach Hauptbild/Datenblatt (`hand.tsv`), z. B. «Pullover», der ein Hemd ist; «Linen» bei Baumwollmischung gestrichen.
+- 57 Titel von Hand (37 im ersten Lauf, 23 vom Prüfer, 3 davon doppelt) nach Hauptbild/Datenblatt (`hand.tsv`), z. B. «Pullover», der ein Hemd ist; «Linen» bei Baumwollmischung gestrichen.
 - Bei 8 davon Meta-Beschreibung auf den neutralen Satz, weil sie das alte Warenwort nannte.
 - Französisch: die geprüften Produkte haben keine Titel-Übersetzung; das Werkzeug zieht sie mit, wo eine besteht.
 - Kontrollgruppe GOOGLE-TITEL (ganze sha1-Gruppe, darin die 55) ausgenommen: 33 Kandidaten. Darunter «Schlank geschnittenes Langkleid» (ohnehin richtig) und «Keramischer Gewürzbehälter-Set».
@@ -52,3 +52,10 @@ Stand 22.12.: 1 (Kontrollgruppen-Produkt), 8 mit englischem Rest von 1'729.
 - Beschreibungstexte nennen bei den von Hand berichtigten Produkten teils noch das alte Warenwort (nicht angefasst), z. B. «Perlenrock», «Pullover» beim Leinenhemd.
 - «Durchsichtiges Schlafanzug-Set mit BH und Slip» (16811577442695) ist Reizwäsche; gegen die Erotik-Regel prüfen.
 - Nicht committet: die Code-Dateien unter `automation/` und `tools/` (Auftrag «nie committen»). Die Importer im Arbeitsverzeichnis laden das Tor beim nächsten Start.
+
+## Prüfung durch zweite Instanz (22.12., ~10:20 UTC)
+Alle 201 Hauptbilder angesehen, alle Tor-Treffer am Korpus gelesen, Importer mit 7 nachgebauten CJ-Datensätzen gefahren (3 × 7/7), Rückweg offline mit der echten Sicherung (200 zurück, 0 Abweichung vom Original).
+- 23 Titel nachgebessert, weil sie nur gebeugt waren oder nicht zum Bild passten, z. B. «Weiter Damen-Hoodie» (Rollkragenpullover), «… Hoodie in Teddy-Optik» (glatter Stoff),
+  «Satin-Top» (Paillettenkleid), «Rüschenrock» und «A-Linien-Rock» (Kleider), «Nagellack» (Kunstnägel), «Weisses Stretch-Hemd» (keine weisse Variante), «Leinenhalsband» (Polyester). Rohstand davor: `sicherung_pruefer.jsonl`.
+- Tor-Fehler behoben: Nomen auf -er/-e vor einem zweiten Nomen galten als Adjektiv («Getränkehalter Set» → «Getränkehaltes Set», «Wildtiger Leinwandbild» → «Wildtiges …»), dazu «Laptop», «Bildband», «Crossbody». 13 neue Kanarien, je 1 Mutant.
+- Offen: Beschreibungen dieser Produkte nennen teils noch das alte Warenwort.

@@ -19,6 +19,7 @@ import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Fei
 import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
+import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei } from './groq_text.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
@@ -329,11 +330,15 @@ for(const p of cand){
      saeubern:(x)=>{const m3=produktSaeubern(x.title,x.html); return m3.verdacht||markeAlsWare(m3.title)||echoVomLieferanten(m3.title,nm)?null:{...x,title:m3.title,html:m3.html};}});
    if(!et.ok){ console.log('  skip(einwort-titel)',et.titel.slice(0,40),'|',nm.slice(0,50)); if(!DRY&&einwortMelden(p.pid,et.titel,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
    if(et.nachgebessert){ console.log('  🏷️ einwort-titel nachgebessert:',String(g.title).slice(0,30),'→',String(et.g.title).slice(0,60)); g=et.g; } }
+ // 🔤 22.12.2026 Grammatik-Tor (automation/lib/titel_grammatik_tor.mjs): sichere Genus-/Kasusfehler + englischer Rest; verwirft nie.
+ g=await grammatikTor({g, nameEn:nm, feats, kat:'Trend-Produkt (viral)', erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;}, gut:(x)=>!istEinwort(x),
+   saeubern:(x)=>{const m4=produktSaeubern(x.title,x.html); return m4.verdacht||markeAlsWare(m4.title)||echoVomLieferanten(m4.title,nm)?null:{...x,title:m4.title,html:m4.html};}});
  // ß→ss (15.08.2026): CH-Schreibung, Quelle-Fix wie in cj_category_fill
   // 📦 Stückzahl aus dem englischen Lieferantennamen mitnehmen — sonst sieht ein
   // Multipack aus wie ein Einzelstück (Regel vom 26.07.2026). Eine Quelle:
   // automation/stueckzahl.mjs.
  let title= titelMitMenge(g.title.replace(/ß/g,'ss').replace(/ẞ/g,'SS'), p.productNameEn, 70);
+ title = grammatikKorrigieren(title);   // 22.12.2026 nach der Stückzahl noch einmal (regelbasiert)
  // 🧩 16.12.2026 Teil als Gerät (automation/teil_als_geraet.mjs): Titel behauptet ein Gerät, CJ-Name/Packliste ein Teil → nicht anlegen.
  { const tg=teilAlsGeraet(title, p.productNameEn||d?.productNameEn||'', d?.categoryName||p.categoryName||'', Number(d?.productWeight||p.productWeight)||null, d?.description||'');
    if(tg.stufe==='stark'){ console.log('  ⛔ skip(teil-als-geraet)', tg.klasse, tg.grund, '|', title.slice(0,40)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }

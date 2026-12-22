@@ -160,6 +160,11 @@ PRUEFUNGEN = [
     ("EINWORT-TITEL-TEST", ["python3", "automation/einwort_titel.py", "--selbsttest"], "exit", "--selbsttest"),
     ("EINWORT-TITEL-MUTATION", ["python3", "automation/einwort_titel.py", "--mutation"], "exit", "--mutation"),
     ("EINWORT-TOR-TEST", [NODE, "automation/lib/einwort_tor_test.mjs"], "exit", "_test.mjs"),
+    # 22.12.2026 Neuimport-Titel (dropship/neuimport-titel-2212/): Genus/Kasus («Weisser … Strandkleid»), englischer Rest. Liest nur; ⚠️ = Neuimport der letzten 48 h mit regelbarem Fehler.
+    ("NEUIMPORT-TITEL", ["python3", "automation/neuimport_titel.py", "--wache"], "wache", "--wache"),
+    ("NEUIMPORT-TITEL-TEST", ["python3", "automation/neuimport_titel.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("NEUIMPORT-TITEL-MUTATION", ["python3", "automation/neuimport_titel.py", "--mutation"], "exit", "--mutation"),
+    ("TITEL-GRAMMATIK-TOR-TEST", [NODE, "automation/lib/titel_grammatik_tor_test.mjs"], "exit", "_test.mjs"),
     # 22.12.2026 Lieferumfang (dropship/lieferumfang-2212/): Netzteil/Akku/Fernbedienung «dabei» nur mit CJ-Beleg. Liest nur, 0 CJ-Punkte; ⚠️ = Neuimport am Tor vorbei, alte Aussage wieder da oder «unklar».
     ("LIEFERUMFANG", ["python3", "automation/lieferumfang_wache.py", "--wache"], "wache", "--wache"),
     ("LIEFERUMFANG-WACHE-TEST", ["python3", "automation/lieferumfang_wache.py", "--selbsttest"], "exit", "--selbsttest"),
