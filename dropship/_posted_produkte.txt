@@ -1682,3 +1682,6 @@ pid:16814493729159
 slug:sandbag-kettlebell-7-7-7-in-0-45-lb-3471ea
 pid:16817766498695
 slug:faltbare-schuhaufbewahrungsbox-mit-deckel
+name:selbstreinigendekatzenbürsteausstahl
+pid:15450829259137
+slug:selbstreinigende-katzenburste-aus-stahl

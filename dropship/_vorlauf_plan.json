@@ -3059,12 +3059,12 @@
     "durchsichtiges-glas-honigglas-450-ml-372992",
     "pid:16819940327815"
    ],
-   "letzter_versuch": "2026-12-22T01:02:28Z",
+   "letzter_versuch": "2026-12-22T01:24:59Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:02:28Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-22T01:24:59Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-23T19:15:00Z",
-   "versuche": 2
+   "versuche": 3
   },
   "reel_igfb-20261224T1115": {
    "basis_utc": "2026-12-24T11:15:00Z",
@@ -6025,6 +6025,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T01:09:51Z",
+ "stand": "2026-12-22T01:24:59Z",
  "version": 1
 }
