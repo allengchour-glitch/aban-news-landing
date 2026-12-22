@@ -85,8 +85,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in zwei Varianten…»
 - `15500983271809` · Halsband mit grosser Schleife für Katzen & Hunde
   - «…Erhältlich in mehreren einzigartigen Farbvarianten…»
-- `15501883408769` · Landschaftsbild
-  - «…Farben: Schön leben Stil: Modern und …»
 - `15503007875457` · Ventil-Einstellwerkzeug für Motorräder
   - «…Verfügbar in zwei Grössen…»
 - `15503026323841` · Armband Drache Pi Xiu Leopard-Muster
@@ -159,8 +157,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Farben: schwarz, rot, silber,…»
 - `16785056465287` · Tragbarer atmungsaktiver Tiertransporter für Katzen und Hunde
   - «…in drei Grössen…»
-- `16788905984391` · Uhrenarmband aus Leder · 41 mm · mit Schutzhülle
-  - «…Farben: Schwarz, Braun, Orange, Navy, Leinenblau, Graubraun,…»
 - `16791899701639` · Kerosene-Lichtschalter mit Messing-Pulverkuchen
   - «…Farben: Original Messing‑Pulverkuchen, Blau‑Eis‑Pulverkuchen,…»
 - `16801126384007` · Boxhandschuhe · Taekwondo-Handschutz
@@ -169,7 +165,5 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in zwei Grössen…»
 - `16811576983943` · Leoparden-Print Spitzen Push-Up BH ohne Bügel
   - «…Grössen: S = 32/70AB, M = 34/75AB, L = 36/80AB, XL = 38/…»
-- `16817757061511` · Polka-Dot-Velvet-Sitzkissenbezug
+- `16817757061511` · Gepunkteter Sofaüberzug aus Samt, rutschfest
   - «…Farben: unregelmässige Punkte in Schwarz, Grau, Braun,…»
-- `16822082568583` · Polyester-Multicolor-Rose-Bouquet-Decke
-  - «…Farben: Rot, Blau, Lila, Gelb, Rosarot,…»
