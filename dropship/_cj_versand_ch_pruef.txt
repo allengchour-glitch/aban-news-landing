@@ -25101,3 +25101,6 @@ m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not 
 alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
 bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+3d-silikonform-delfin-fur-mousse-und-mehr-610700	2408150151411611000	16	6.33	ok	landeseite
+kuhlbox-furs-auto-aus-oxford-stoff-616300	2604230538511616800	11	113.40	ok	landeseite
+leichte-sportschuhe-fur-kinder-638000	2608110804411638600	16	12.07	ok	landeseite

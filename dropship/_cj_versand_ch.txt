@@ -3620,3 +3620,7 @@ gid://shopify/Product/16822334259591	ok	Crazy Horse Leder Business-Tasche
 gid://shopify/Product/16822329540999	ok	Reisetasche aus Rindsleder 55 cm
 gid://shopify/Product/16822291792263	ok	Elektrischer Handtuchwärmer aus Edelstahl
 gid://shopify/Product/16822334226823	ok	Retro-Rindsleder-Duffelbag mit Schultergurt
+gid://shopify/Product/16822292218247	nicht-versendbar	Elektrischer Handtuchwaermer aus Edelstahl
+gid://shopify/Product/16822338945415	ok	Holzbausteine-Set · 115 Teile
+gid://shopify/Product/16815758213511	ok	Kuechen-Organizer mit Messerhalter
+gid://shopify/Product/16817750933895	ok	Notizbuch aus Wasserbüffelleder mit Füllfederhalter
