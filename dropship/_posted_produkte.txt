@@ -1748,3 +1748,6 @@ slug:grosse-tragetasche-mit-gittermuster
 name:aromadiffusermitflammeneffekt
 pid:15450838892929
 slug:aroma-diffuser-mit-flammeneffekt
+slug:bildreel-schwarzes-wickelkleid-mit-hohem-kragen
+pid:16822778691975
+slug:schwarzes-wickelkleid-mit-hohem-kragen
