@@ -387,3 +387,14 @@ gid://shopify/Product/16818670928263	2026-12-21	Spielzeug & Plüsch
 gid://shopify/Product/16815735964039	2026-12-21	Sport, Fitness & Outdoor
 gid://shopify/Product/16813014679943	2026-12-21	Taschen & Rucksäcke
 gid://shopify/Product/15518598857089	2026-12-21	Handy-Zubehör
+gid://shopify/Product/16820405109127	2026-12-22	Damen-Mode
+gid://shopify/Product/16821607530887	2026-12-22	Herren-Mode
+gid://shopify/Product/16822215278983	2026-12-22	Schuhe
+gid://shopify/Product/16820502987143	2026-12-22	Beauty & Pflege
+gid://shopify/Product/16817766072711	2026-12-22	Wohnen & Dekoration
+gid://shopify/Product/16820139065735	2026-12-22	Küche & Kochen
+gid://shopify/Product/16820567605639	2026-12-22	Elektronik & Technik
+gid://shopify/Product/16820105150855	2026-12-22	Haustierwelt
+gid://shopify/Product/16820554793351	2026-12-22	Spielzeug & Plüsch
+gid://shopify/Product/16820918518151	2026-12-22	Sport, Fitness & Outdoor
+gid://shopify/Product/16818528485767	2026-12-22	Taschen & Rucksäcke

@@ -1,0 +1,126 @@
+diff --git a/automation/cj_gaps_import.mjs b/automation/cj_gaps_import.mjs
+index a94ae8fe3c..5b823e4fbe 100644
+--- a/automation/cj_gaps_import.mjs
++++ b/automation/cj_gaps_import.mjs
+@@ -12,6 +12,7 @@
+ import fs from 'node:fs';
+ import { chf as preisBasis, kosten, gewicht } from './cj_preis.mjs';
+ import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
++import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): 4. CJ-Anlegepfad ohne Tor — keine Erwachsenen-Ware anlegen (dropship/EROTIK-TOR-2112.md)
+ import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026 (Prüfer Folgeaufgabe 34): 4. Importer fehlte — Grill-Suchen treffen BBQ-/Butan-Brenner
+ 
+ const CJ_EMAIL = (process.env.CJ_EMAIL || '').trim();
+@@ -227,6 +228,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
+       await sleep(1200);
+       const list = (r?.data?.list || []).filter(p => {
+         const n = (p.productNameEn || '').toLowerCase();
++        { const eg = istErotikCj(p.productNameEn || '', p.categoryName || ''); if (eg) { console.log(`  erotik-tor pid=${p.pid} ${eg} · ${(p.productNameEn || '').slice(0, 60)}`); return false; } }   // Listen-Tor: vor der Detailabfrage (keine CJ-Punkte)
+         return cfg.anchor.some(a => n.includes(a)) && !BAD.some(x => n.includes(x)) && !akkuEinzeln(p.productNameEn || '', p.categoryName || '') && !gefahrgutSperre('', p.productNameEn || '', '');
+       });
+       for (const p of list) if (!cand.has(p.pid)) cand.set(p.pid, p);
+@@ -241,6 +243,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
+       if (done.has('pid:' + p.pid)) continue;
+       const d = (await cjGet(ctok, '/product/query', { pid: p.pid }))?.data; await sleep(1200);
+       if (!d) continue;
++      { const eg = istErotikCj(d.productNameEn || '', d.categoryName || p.categoryName || ''); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + (d.productNameEn || '').slice(0, 60)); if (!DRY) { fs.appendFileSync(LEDGER, 'pid:' + p.pid + '\n'); } done.add('pid:' + p.pid); continue; } }   // abweichender Detail-Name
+       const vs = d.variants || [];
+       const costs = vs.map(v => Number(v.variantSellPrice)).filter(Boolean);
+       const cost = costs.length ? Math.min(...costs) : Number(d.sellPrice);
+@@ -268,6 +271,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
+       let colors = [...new Set(rows.map(r => r.color))].slice(0, 12);
+       if (!colors.length) colors = ['Standard'];
+       const tags = [cfg.coll.tag, ...cfg.extraTags, 'cj-real'];
++      { const eg = erotikTor({ titel: title, typ: cfg.type, tags, cjName: p.nameEn }); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + title.slice(0, 60)); fs.appendFileSync(LEDGER, 'pid:' + p.pid + '\n'); continue; } }   // Anlege-Tor: deutscher Titel + englischer CJ-Name, VOR productSet
+       const desc = `<p><strong>${title}</strong></p><ul>${cfg.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+         + `<p>📦 Lieferung Schweiz 10–20 Werktage · Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · 🇨🇭 LuxeStyle</p>`;
+       const input = { title, handle, productType: cfg.type, vendor: 'LuxeStyle', status: 'ACTIVE', tags,
+diff --git a/automation/kategorie_rein_2.py b/automation/kategorie_rein_2.py
+index 4455a79df6..65324fd6da 100644
+--- a/automation/kategorie_rein_2.py
++++ b/automation/kategorie_rein_2.py
+@@ -114,7 +114,9 @@ CFG = {
+                r"windel|stillkissen|wickel|buggy|laufgitter|krabbel|schulkind|teenager|kita\b|schulanfang|bausatz|bauklötze|bauklotz|"
+                r"holzpuzzle|puzzle|modellbau|flugball|plüsch|kuschel.{0,6}(kinder|baby)|brettspiel|kartenspiel|spielfigur|spielset|spielmatte|holzmodell|"
+                r"flugzeugmodell|automodell|modellauto|zusammenbau|bauset|steckbaustein|klemmbaustein|baukasten|bworld|\bbruder\b"),
+-        ban=R(ERWACHSENEN_PUPPE + "|" + r"babyliss|babydoll|baby.?(blau|blue|pink|rosa)|kinderwunsch|erotik|\bsex|vibrator|dessous|schaufensterpuppe|"
++        # 21.12.2026 (Erotik-Tor, Prüfer R2): «Date Night Würfel Spiel für Paare» (Feld «Sexy Time», Stellungs-Würfel; GRENZFALL mit Betreiber-Entscheid,
++        # dropship/erotik-tor-2112/urteil_korrekturen.json) trug kat-kinder-baby — Paar-Spiele «Date Night» gehören nicht zu «Kinder & Baby» (ban + kern_ban).
++        ban=R(ERWACHSENEN_PUPPE + "|" + r"date.?night|babyliss|babydoll|baby.?(blau|blue|pink|rosa)|kinderwunsch|erotik|\bsex|vibrator|dessous|schaufensterpuppe|"
+               r"puppenkopf|übungskopf|frisierkopf|hunde(spielzeug|leine|halsband|geschirr|bett|napf|futter|mantel|kleidung|pullover|"
+               r"jacke|regenmantel|box|kissen|decke|ball)|katzen(spielzeug|angel|minze|klo|toilette|brunnen|baum|kratz|futter|napf|"
+               r"höhle|bett|tunnel|streu|ball)|für (hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze|kleine hunde|"
+@@ -122,7 +124,7 @@ CFG = {
+               r"katzenspielzeuge|intelligente katzen|interaktives katzen|raucher|zigarette|\bvape|"
+               r"junge (männer|frauen|leute|erwachsene|damen|herren|haut|mütter|eltern)|mädchenhaft|für erwachsene\b(?!.*kinder)|"
+               r"puppenkragen|\bstoff\b|baumwollstoff|kleiderstoff|meterware|\bjunges\b|\bjunger\b|ihr junges|mädchenherz"),
+-        kern_ban=R(ERWACHSENEN_PUPPE + "|" + r"für (ruhige )?(hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze)|haustier|welpe|\bpets?\b|hunde-?spielzeug|"
++        kern_ban=R(ERWACHSENEN_PUPPE + "|" + r"date.?night|für (ruhige )?(hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze)|haustier|welpe|\bpets?\b|hunde-?spielzeug|"
+                    r"katzen-?spielzeug|kauspielzeug|katzenangel|schnüffel|quietsch|katzenhängematte|hunde-?plüschtier|hunde-?nächte|katzen-?plüschkissen"),
+         kern={"Kinderschuhe", "Spielzeug & Spiele", "Baby & Kinder", "Kinder", "Spielzeug"},
+         kern_tag=("spielzeug", {"Spass-Elektronik", "Gadget", "Elektronik", "Basteln & DIY"}),   # Bausteine, RC, Roboter: Tag + Typ = Spielzeug
+@@ -264,6 +266,9 @@ KANARIEN = {
+     # 06.12.2026 (E9): Erwachsenen-Puppen raus (Typ Spielzeug = KERN → kern_ban; anderer Typ → ban), normale Puppen/Spielwaren BLEIBEN drin (Gegenprobe)
+     "sub-baby-kids": [
+         ("Aufblasbare Frauenpuppe", "Spielzeug & Spiele", [], False),
++        ("Date Night Würfel Spiel für Paare", "Spielzeug & Spiele", ["kat-kinder-baby", "sort-kinder-baby"], False),   # 21.12. Erotik-Tor R2 (kern_ban)
++        ("Date Night Drinking Creative Brettspiel", "Gaming-Zubehör", [], False),                                      # 21.12. (ban: «brettspiel» steht in ECHT)
++        ("Würfelspiel für Kinder ab 6 Jahren", "Spielzeug & Spiele", [], True),                                         # Gegenprobe: Würfelspiele bleiben
+         ("Aufblasbare Männerpuppe", "Spielzeug & Spiele", ["kat-kinder-baby"], False),
+         ("Aufblasbare Männerpuppe", "Kostüme & Verkleidung", [], False),
+         ("Aufblasbare Frauenpuppe", "Baby & Kinder", [], False),
+diff --git a/automation/premium_import.mjs b/automation/premium_import.mjs
+index d8cdce4b8c..06a7568e14 100644
+--- a/automation/premium_import.mjs
++++ b/automation/premium_import.mjs
+@@ -9,6 +9,7 @@
+  *      [PAGES=400] · [DRY=1] · [GAP=1800]
+  */
+ import fs from 'node:fs';
++import { istErotik } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): BigBuy führt eine Kategorie «Erotik» (Tantus, OhMiBod, Showerplay …) — nie anlegen
+ const SHOP = 'au3j0y-hq.myshopify.com', API = '2026-01';
+ const CID = process.env.SHOPIFY_CLIENT_ID, CSEC = process.env.SHOPIFY_CLIENT_SECRET;
+ const BB = (process.env.BIGBUY_API_KEY || '').trim();
+@@ -123,6 +124,7 @@ for (const c of cands) {
+   let name = (info.name || '').replace(/\s*[–—-]?\s*Ref\.?:?\s*(BB[-_])?[A-Z0-9][\w-]*\s*$/i, '').replace(/ß/g, 'ss').replace(/["<>]/g, '').trim();
+   if (!name || name.length < 8) { console.log(`  skip(kein-name) id ${c.id}`); fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; }
+   const bbDesc = (info.description || '').replace(/ß/g, 'ss').slice(0, 4000);
++  { const eg = istErotik(name, 'Premium'); if (eg) { console.log(`  skip(erotik-tor) id ${c.id} ${eg} · ${name.slice(0, 50)}`); if (!DRY) fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; } }   // deutscher BigBuy-Name, VOR Lieferbarkeits-Abfrage und productSet
+   // Lieferbarkeit ZUERST (der ganze Sinn dieser Welle)
+   const v = await viable(c.sku); await sleep(GAP);
+   if (!v.ok) { console.log(`  skip(${v.why}) €${c.ek} ${name.slice(0, 50)}`); fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; }
+diff --git a/dropship/cj_autopilot.mjs b/dropship/cj_autopilot.mjs
+index 758ed84d22..5532d66990 100644
+--- a/dropship/cj_autopilot.mjs
++++ b/dropship/cj_autopilot.mjs
+@@ -24,6 +24,7 @@
+  * Fehlt ein Pflicht-Secret → sauberer No-Op (exit 0). Keine Secrets im Log.
+  */
+ import https from 'node:https';
++import { istErotikCj, erotikTor } from '../automation/erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): keine Erwachsenen-Ware anlegen (dropship/EROTIK-TOR-2112.md)
+ import { akkuEinzeln } from '../automation/lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
+ 
+ const { CJ_EMAIL, CJ_API_KEY, SHOPIFY_SHOP, SHOPIFY_ADMIN_TOKEN, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, GEMINI_API_KEY } = process.env;
+@@ -209,6 +210,7 @@ async function geminiEnrich(name, rawDesc) {
+     await sleep(1600);
+     const list = (r.data?.list || []).filter(p => {
+       const n = (p.productNameEn || '').toLowerCase();
++      { const eg = istErotikCj(p.productNameEn || '', p.categoryName || ''); if (eg) { console.log(`  erotik-tor pid=${p.pid} ${eg} · ${(p.productNameEn || '').slice(0, 60)}`); return false; } }   // Listen-Tor: vor Dedupe und Detailabfrage
+       return must.every(w => n.includes(w)) && !BAD.test(n);
+     }).sort((a, b) => (Number(b.listedNum) || 0) - (Number(a.listedNum) || 0));
+ 
+@@ -224,6 +226,7 @@ async function geminiEnrich(name, rawDesc) {
+       const name = (d.productNameEn || kw);
+       if (BAD.test(name.toLowerCase())) continue;
+       if (akkuEinzeln(name, d.categoryName || p.categoryName || '')) continue;   // 07.12.2026
++      { const eg = istErotikCj(name, d.categoryName || p.categoryName || ''); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + name.slice(0, 60)); continue; } }   // abweichender Detail-Name / CJ-Kategorie
+ 
+       // Varianten + Bilder
+       let vars = parseVariants(d);
+@@ -278,6 +281,7 @@ async function geminiEnrich(name, rawDesc) {
+         return o;
+       });
+ 
++      { const eg = erotikTor({ titel: title, typ: '', tags, cjName: name, cjKategorie: d.categoryName || '' }); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + title.slice(0, 60)); continue; } }   // Anlege-Tor: deutscher Titel (Text-KI) + CJ-Name, VOR productSet
+       const input = { title, descriptionHtml: html, vendor: 'LuxeStyle', productType: d.categoryName || 'Mode',
+         status, tags, productOptions, files, variants };
+       const cm = await shopify(

@@ -501,3 +501,4 @@
 2026-12-21T23:01:50Z	up59min	DAUERZUSTAND	min1823	med1979	max1999	von2000	frei	4Skripte	cj_fulfill_runner,druck_profil,mindest_stueckgewinn,website_hygiene_runner	aufseher
 2026-12-21T23:22:31Z	up79min	DAUERZUSTAND	min372	med530	max617	von2000	Etikette arbeitet (Boden)	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-21T23:43:53Z	up101min	DAUERZUSTAND	min1990	med1999	max1999	von2000	frei	3Skripte	auswahl_nachruesten,cj_fulfill_runner,website_hygiene_runner	aufseher
+2026-12-22T00:08:47Z	up125min	DAUERZUSTAND	min284	med490	max588	von2000	Etikette arbeitet (Boden)	4Skripte	auswahl_nachruesten,cj_fulfill_runner,cj_sku_import,website_hygiene_runner	aufseher
