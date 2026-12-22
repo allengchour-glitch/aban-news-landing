@@ -110,6 +110,12 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-22 Mitternacht («ja» auf meine Frage, ob Daniel bei den Schlagmustern zuhören soll; Zweig `claude/gitarre-muster-hoeren`; PR #3548 davor gemergt und live gemessen):**
+- **«Daniel hört zu»** im Akkordtrainer unter der Spielweise (nur bei Ein Schlag, Viertel, Achtel, Pop): zwei Takte mit Einzählen, Haken je Schlag, danach EIN Satz zum schwächsten Platz («Der Aufschlag auf «2 und» fehlt im zweiten Takt …»), Daniels vorhandene Aufnahmen 36 bis 40, Knopf mit langsamerem oder schnellerem Tempo.
+- **Bauweise:** Messung ist `Beatcheck` (neue Option `anzeige:{felder,takte}` für Pfeile und Akkordnamen), Urteil ist reine Rechnung in `Schlagmuster.urteil`. Liegt alles gleich weit daneben, sagt es «gleichmässig, aber rund x ms hinter dem Klick» (Bluetooth) statt zwölf Fehler. Schlag in der Lücke wird benannt.
+- **GEMESSEN:** `gitarre-schlagmuster.test.mjs` 15 Tests, 18 von 18 Handmutanten (4 überlebten zuerst); Browser mit künstlich angeschlagenen Akkorden am Mikrofon in fünf Fällen (alles richtig, fehlt, 130 ms spät, Schlag in der Lücke, still) bei 390 und 1280 px; Messfehler am 130-ms-Fall 15 bis 21 ms.
+- **Grenze / ungemessen:** Das Mikrofon hört nur, WANN ein Schlag kommt, nicht ob ab oder auf. Echte Gitarre, echtes Handy, Klick über Lautsprecher (Kopfhörer empfohlen) ungemessen. Die Akkorde werden dabei nicht geprüft (dafür «Live üben»).
+- **Lehre:** Beatcheck ruft `onGrade` bei Stille nicht auf; erst der Fall «still» im Browser zeigte den alten Text neben dem Ergebnis.
 **📌 2026-12-22 nachts («ja» auf meine Frage nach Plektrumklang und Schlagmustern; Zweig `claude/gitarre-schlagmuster`; PR #3539 davor gemergt und live gemessen):**
 - **Schlagmuster:** neues Modul `gitarrenstudio-assets/schlagmuster.js` (reine Rechnung, acht Achtel, D ab, U auf). Akkordtrainer bei «Wechsel», Spielweise: «Ein Schlag», «Viertel», «Achtel», «Pop» (D DU UDU). Unter dem Bild acht Felder mit Pfeilen, das aktuelle leuchtet; der Aufschlag streift nur die dünnen vier Saiten, Bässe klingen darüber weiter.
 - **Plektrumklang** (`audio.js`, Option `plektrum` je Note): mehr Höhen plus 14 ms Kantengeräusch, für «Zupfen · Plektrum» und alle Schlagmuster; Lektionen und Fingerzupfen unverändert.

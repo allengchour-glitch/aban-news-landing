@@ -1,7 +1,8 @@
 /* Lokaler Timingcheck. Klassisches Script, ebenfalls als AudioWorklet nutzbar.
  * Beatcheck.open(container, {pattern, bpm, steps, title, click, onGrade}) zeigt die Übung.
  * Bei Stücken nummeriert firstBar ab dem gewählten Takt. onStep erhält den
- * lokalen Rasterindex ab 0 und beim Beenden der Messung -1.
+ * lokalen Rasterindex ab 0 und beim Beenden der Messung -1. Mit anzeige
+ * {felder, takte} stehen eigene Zeichen in den Feldern und Namen am Takt.
  * Optional liefert onGrade({result, extra, exact, bpm}) nach der Messung
  * synchron null oder {message, nextBpm}. Die Zeitwerte sind in Sekunden.
  * Erst der Startknopf fragt nach dem Mikrofon. Beatcheck.close() beendet sie.
@@ -202,7 +203,7 @@
   const colors={N:'#ff97c7',X:'#80dafe',K:'#ffba68',T:'#61decd',g:'#8bbab1',S:'#ff9780',E:'#c2b0ff',A:'#c2b0ff',D:'#c2b0ff'};
   const nameOf = key => /[0-6]/.test(key) ? window.SAITE?.[key]?.name || 'HCDEFGA'[key] : ({E:'Em',A:'Am','.':'·'})[key] || key;
 
-  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach,training,firstBar,onStep}) {
+  function open(container,{pattern,bpm,steps,title='',click=true,onGrade,coach,training,firstBar,onStep,anzeige}) {
     close();
     if (typeof pattern!=='string'||!/^[KTgSNXEAD0-6.]+$/.test(pattern)||!/[KTgSNXEAD0-6]/.test(pattern)||
         ![8,12,16].includes(steps)||![steps,2*steps].includes(pattern.length)||!Number.isFinite(bpm)||bpm<30||bpm>140) {
@@ -216,6 +217,7 @@
       // Ein Fehler in der externen Anzeige darf die Aufnahme nicht blockieren.
       try{onStep?.(index);}catch(_){}
     }
+    const zeichen=i=>anzeige?.felder?.[i]??nameOf(pattern[i]);
     const ohr=coach&&/[EAD]/.test(pattern)?window.AkkordOhr:null;
     let beat, step, duration, gate, nextBpm=null;
     let run=null, enabled=Boolean(click);
@@ -464,7 +466,7 @@
     setTempo(bpm);
     for (let bar=0;bar<bars;bar++) {
       const row=add('div',panel,'','bc-bar');
-      if(nummeriert)add('div',row,'Takt '+(bar+firstBar),'bc-caption');
+      if(nummeriert)add('div',row,'Takt '+(bar+firstBar)+(anzeige?.takte?.[bar]?' · '+anzeige.takte[bar]:''),'bc-caption');
       const track=add('div',row,'','bc-track bc-'+steps);
       for(let quarter=1;quarter<=4;quarter++){
         const group=add('div',track,'','bc-group');
@@ -474,7 +476,7 @@
           if(/[0-6]/.test(key))cell.style.setProperty('--bc-key','#8adcf6');
           else if(colors[key])cell.style.setProperty('--bc-key',colors[key]);
           add('small',cell,sub||String(quarter));
-          add('strong',cell,nameOf(key));
+          add('strong',cell,zeichen(i));
           const mark=add('span',cell,'','bc-mark');
           mark.hidden=true;
           cells.push({cell,mark});
@@ -559,7 +561,7 @@
       state.textContent=stats.ok+' von '+result.length+' im Takt';
       feedback.replaceChildren();
       let pc=null;
-      if(ladder && r.hits.length){
+      if(ladder && (r.hits.length||anzeige)){
         // Das Mikrofon ist bereits aus. Fremde Änderungen dürfen die
         // Trefferliste und die Anzeige des aktuellen Tempos nicht verändern.
         try {
@@ -616,7 +618,7 @@
       else if(stats.early>stats.late)tip='Du bist oft etwas voraus. Zähl leise mit und warte auf den nächsten Puls.';
       else if(stats.late>stats.early)tip='Bereite die Hand vor dem Schlag vor. Ein Bluetooth-Kopfhörer kann den Klick verzögern.';
       else if(stats.early)tip='Lass den Fuss gleichmässig mitwippen und probiere es 5 BPM langsamer.';
-      if(!teacher&&!pc)add('p',feedback,tip);
+      if(!teacher&&!pc&&!anzeige)add('p',feedback,tip);
       const focus=teacher?.feedback({stats,extra:extra.length,hits:r.hits.length,result,klang,pc,
         faster:nextBpm!==null,locations,extraTimes:extra,step,exact,ohne:r.ohne});
       if(teacher){
@@ -649,7 +651,7 @@
           add('b',line,'Zusätzlich');
         }else{
           const ton=klang?.[e.index];
-          add('span',line,locations[e.index]+' · '+nameOf(pattern[e.index])+(ton?' · gehört '+ton.ist:''));
+          add('span',line,locations[e.index]+' · '+zeichen(e.index)+(ton?' · gehört '+ton.ist:''));
           const ms=Math.round(e.delta*1000);
           add('b',line,labels[e.kind]+(e.delta===null?'':' '+(ms>0?'+':'')+ms+' ms'));
         }
