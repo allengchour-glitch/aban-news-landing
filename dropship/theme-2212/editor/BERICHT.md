@@ -10,6 +10,7 @@ Die Tasse trägt eine eigene Fassung auf Shopify Files. Beide blieben unberührt
 ## Geändert (`bauen.py` erzeugt `neu/` aus `alt/`)
 1. **Foto unter Text:** Ein neues Foto wird unter dem untersten Text eingereiht, über vorhandenen Fotos. Auch beim Duplizieren eines Fotos. «Vorne/Hinten», ▲▼ unverändert.
 2. **Auch am Bildschirm:** Das Original hebt die gewählte Ebene über alle anderen. Das eben eingefügte Foto hätte den Text dort weiter verdeckt, obwohl die Druckdatei stimmt. Texte über dem Foto bleiben jetzt sichtbar.
+   **Vom Prüfer nachgebessert (22.12.):** Die Regel gilt nur, wenn ein Foto gewählt ist. In der ersten Fassung lag auch ein gewählter Text unter späteren Texten; bei zwei Texten an derselben Stelle zog der Finger den falschen.
 3. **Weiss auf dunklem Stoff:** Ein neuer Text startet weiss, wenn das auf der bekannten Farbe der gewählten Ausführung besser lesbar ist. Trifft heute zu: Shirt Schwarz und Marineblau, Jutebeutel Schwarz.
    Unbekannte Stofffarbe = wie bisher #111111. Gesetzte Texte und gewählte Farben werden nie umgefärbt. (Tasse: nicht nötig, weiss.)
 
@@ -31,7 +32,7 @@ Die Datei im Warenkorb ist byte-gross gleich der in «Druckvorschau prüfen». P
 - Weisser Text auf Schwarz, danach Wechsel auf Weiss: Der Text bleibt weiss (Auftrag: nicht umfärben) und ist dann kaum lesbar; umgekehrt wie bisher mit Schwarz. Der Kontrast-Hinweis erscheint nur in «Vorschau».
 - Weisse Schrift trägt im Druck wie bisher einen halbtransparenten schwarzen Schatten; sie kommt jetzt häufiger vor. Wie er gedruckt wirkt, ist nicht gemessen (6.4.1 hat ihn abgeschaltet).
 - Das Poster nutzt den alten Gestalter v5; dort nicht geprüft und nicht geändert.
-- Nicht prüfbar ohne Schreiben: ob Shopify die Assets unverändert annimmt (261'883 und 173'931 Bytes). `einspielen.py` liest sie zurück, bevor es den Kopf ändert.
+- Shopify nimmt die Assets unverändert an (261'905 und 173'953 Bytes, md5 gleich, vom Prüfer in einem unveröffentlichten Theme gemessen). `einspielen.py` liest sie zurück, bevor es den Kopf ändert.
 - Die Seite lädt das alte Skript zusätzlich noch mit (wirkungslos). Sauberer wäre später die neue Fassung direkt in den Beschreibungen.
 
 ## Einspielen

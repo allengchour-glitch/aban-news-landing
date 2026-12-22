@@ -52,7 +52,7 @@ Regeln (`snippets/price.liquid`, gilt für Kollektion, Suche, Suchvorschläge, E
 ## Geprüft
 - Shopify Theme Check: keine Meldung zu den 4 Dateien. 90 Prüfungen der Preisregeln an gestellten Fällen und 77 echten Produkten bestanden. Selbsttest des Einspiel-Skripts 13/13, Trockenlauf gegen Live ok.
 - Chromium 390 px, echte Seiten mit ersetzter Antwort: Kollektion DE/FR/IT, Suche DE/IT, 404 DE/FR/IT. Preise einzeilig, kein Querscrollen, keine JS-Fehler. Bild: `test/ansicht-390px.png`. Der Warenkorb wurde nie benutzt.
-- **Nicht im Browser geprüft:** die neue 404-Reihe in echtem Shopify-Liquid (im Test 4 vorhandene Karten mit Trend-Artikeln gefüllt, darum steht im Bild noch «Ausverkauft»), die Zusatzzeile der Listenansicht, Empfehlungen und Suchvorschläge.
+- **Nachtrag Prüfer (22.12.):** in einem unveröffentlichten Theme mit echtem Shopify-Liquid gemessen (danach zurückgestellt): 404-Reihe DE/FR/IT je 8 Karten, 0 «Ausverkauft»; 194 Produkte gegen die Varianten der API, 0 falsch (78 mit «Ab»), auch Listenansicht, Empfehlungen, Suchvorschläge und Preisfilter richtig.
 
 ## Nach dem Einspielen
 1. `/collections/bestseller` und `/search?q=teakholz`: «Ab CHF …», kein «Liquid error».
