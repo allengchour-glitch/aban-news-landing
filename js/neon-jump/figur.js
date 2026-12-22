@@ -1,0 +1,137 @@
+/* Neon Jump · Kampagne: Pico und Luma. Beide aus denselben Teilen, mit Gelenken an Schulter, Ellbogen, Hüfte und Knie.
+   Eine Haltung ist ein Satz Winkel; jede Haltung fliesst weich in die nächste. */
+(function (root) {
+  "use strict";
+  var FARBEN = {
+    funke: ["Funke", [{ jacke: "#ff6a3c", hell: "#ffb25e", hose: "#3b2358", schuh: "#ffd24a", schal: "#ffcf3f", auge: "#fff3b0" }, { jacke: "#16b9cc", hell: "#7ff0e4", hose: "#28306b", schuh: "#ff6fb0", schal: "#ff5fa6", auge: "#d6fff4" }]],
+    zucker: ["Zuckerwatte", [{ jacke: "#ff8fc0", hell: "#ffd3e6", hose: "#5a3f8c", schuh: "#8fe6ff", schal: "#8fe6ff", auge: "#fff" }, { jacke: "#a98bff", hell: "#dccfff", hose: "#3f4a8c", schuh: "#ffe58a", schal: "#ffe58a", auge: "#fff" }]],
+    wald: ["Waldlicht", [{ jacke: "#7fbf3f", hell: "#d3f08a", hose: "#4a3524", schuh: "#ff9a4a", schal: "#ff7a3c", auge: "#fff6b8" }, { jacke: "#1f9d7a", hell: "#8ff0c4", hose: "#2a3f3a", schuh: "#ffd24a", schal: "#ffd24a", auge: "#eaffd8" }]],
+    frost: ["Frost", [{ jacke: "#eaf4ff", hell: "#ffffff", hose: "#5a7fb8", schuh: "#3fb8ff", schal: "#3fa8ff", auge: "#8fe9ff" }, { jacke: "#9fc8ff", hell: "#e2f1ff", hose: "#3a5490", schuh: "#ffffff", schal: "#f4fbff", auge: "#8fe9ff" }]],
+    nacht: ["Mitternacht", [{ jacke: "#3a3560", hell: "#ff5f7a", hose: "#1d1a38", schuh: "#ff5f7a", schal: "#ff3f63", auge: "#ff9aa8" }, { jacke: "#2c4468", hell: "#5ff0ff", hose: "#17233f", schuh: "#5ff0ff", schal: "#2fe0ff", auge: "#a8f7ff" }]],
+    gold: ["Goldrausch", [{ jacke: "#ffc83c", hell: "#fff2b8", hose: "#7a4312", schuh: "#ffffff", schal: "#ff4a3c", auge: "#fff" }, { jacke: "#f2e6ce", hell: "#ffffff", hose: "#8a6420", schuh: "#ffc83c", schal: "#ffc83c", auge: "#fff2b0" }]]
+  };
+  root.JumpFigurFarben = FARBEN;
+  /* Reihenfolge der Winkel. a/s/e Arm (Schwung, Abspreizen, Ellbogen), b/x/k/f Bein (Schwung, Abspreizen, Knie, Fuss), 1 links, 2 rechts */
+  var NULL = { hy: 0, dreh: 0, rolle: 0, tilt: 0, twist: 0, neig: 0, kn: 0, kd: 0, kr: 0, a1: 0, s1: 0.16, e1: 0.3, a2: 0, s2: 0.16, e2: 0.3, b1: 0, x1: 0.04, k1: 0, f1: 0, b2: 0, x2: 0.04, k2: 0, f2: 0, sy: 1, z: 0 }, NAMEN = Object.keys(NULL);
+  function mit(o) { var r = {}; NAMEN.forEach(function (n) { r[n] = o[n] === undefined ? NULL[n] : o[n]; }); return r; }
+  var S = Math.sin, C = Math.cos;
+  var H = {
+    stand: function (z) { var a = S(z.t * 2.1); return mit({ hy: -0.012 + a * 0.012, tilt: 0.03, twist: S(z.t * 0.7) * 0.1, kn: a * 0.03, kd: S(z.t * 0.53) * 0.3, a1: 0.05 + a * 0.05, a2: -0.05 + a * 0.05, e1: 0.35, e2: 0.35, s1: 0.2 + a * 0.02, s2: 0.2 + a * 0.02, b1: 0.06, b2: -0.08, k1: 0.05, k2: 0.05, x1: 0.09, x2: 0.09 }); },
+    /* ph läuft mit dem Weg, m 0..1 vom Gehen zum Rennen */
+    lauf: function (z) {
+      var p = z.ph, m = z.m, s = S(p), c = C(p), A = 0.45 + 0.6 * m;
+      function bein(w) { var sw = S(w), vor = C(w); return [0.18 * m + A * sw, 0.18 + (0.55 + 1.1 * m) * Math.pow(Math.max(0, vor * 0.8 + 0.2), 1.3) + 0.25 * m * Math.max(0, -sw)]; }
+      var l = bein(p), r = bein(p + Math.PI);
+      return mit({ hy: -0.03 - 0.02 * m + Math.abs(c) * (0.03 + 0.07 * m), tilt: 0.08 + 0.3 * m, twist: -s * (0.12 + 0.24 * m), neig: c * 0.05, kn: -0.05 - 0.18 * m, kr: s * 0.05, a1: -s * (0.5 + 0.75 * m) + 0.1, a2: s * (0.5 + 0.75 * m) + 0.1, e1: 0.5 + 1.15 * m, e2: 0.5 + 1.15 * m, s1: 0.2, s2: 0.2, b1: l[0], k1: l[1], b2: r[0], k2: r[1], f1: 0.3 * Math.max(0, -s) * m, f2: 0.3 * Math.max(0, s) * m });
+    },
+    sprung: function () { return mit({ tilt: 0.12, kn: -0.2, a1: 2.35, s1: 0.75, e1: 0.2, a2: -0.8, s2: 0.5, e2: 0.6, b1: 1.25, k1: 1.5, b2: -0.45, k2: 0.35, f2: 0.6, hy: 0.02 }); },
+    fall: function (z) { var w = S(z.t * 16) * 0.12; return mit({ tilt: -0.06, kn: 0.16, a1: 2.5 + w, s1: 1.05, e1: 0.25, a2: 2.3 - w, s2: 1.05, e2: 0.25, b1: 0.65, k1: 0.85, b2: -0.25, k2: 0.75, x1: 0.18, x2: 0.18, f1: 0.3, f2: 0.4 }); },
+    gleiten: function (z) { var w = S(z.t * 5) * 0.07; return mit({ tilt: 0.22, neig: w, kn: -0.12, a1: 2.95, s1: 0.72 + w, e1: 0.05, a2: 2.95, s2: 0.72 - w, e2: 0.05, b1: 0.25 + w, k1: 0.55, b2: -0.35 - w, k2: 0.7, x1: 0.1, x2: 0.1, f1: 0.5, f2: 0.6 }); },
+    kugel: function () { return mit({ tilt: 0.75, kn: 0.5, a1: 1.15, s1: 0.1, e1: 1.5, a2: 1.15, s2: 0.1, e2: 1.5, b1: 2.05, k1: 2.25, b2: 2.05, k2: 2.25, hy: 0.06 }); },
+    dash: function () { return mit({ tilt: 1.12, kn: -0.85, a1: 2.05, s1: 0.05, e1: 0.05, a2: -0.55, s2: 0.25, e2: 0.2, b1: -0.35, k1: 0.15, b2: -0.62, k2: 0.5, f1: 0.7, f2: 0.7, hy: 0.16 }); },
+    wand: function (z) { return mit({ tilt: -0.12, kn: -0.12, kd: -0.35, a1: 2.3, s1: 0.6, e1: 0.15, a2: 1.45, s2: 0.5, e2: 0.5, b1: 1.35, k1: 1.65, b2: 0.35, k2: 1.05, f1: -0.2, f2: -0.35, z: 0.1, hy: -0.02 + S(z.t * 30) * 0.008 }); },
+    schiene: function (z) { var w = S(z.t * 7.3) * 0.16, q = S(z.t * 4.1) * 0.1; return mit({ hy: -0.16 + S(z.t * 11) * 0.012, tilt: 0.34, twist: 0.5, neig: w * 0.35, kd: 0.35, kn: -0.12, a1: 1.15 + w, s1: 0.75 + q, e1: 0.2, a2: -1.15 - w, s2: 0.7 - q, e2: 0.1, b1: 0.72, k1: 0.95, x1: 0.12, b2: -0.42, k2: 0.85, x2: 0.14, f1: 0.15, f2: 0.1 }); },
+    /* zu zweit auf der Schiene: der hintere Arm greift nach dem anderen */
+    paar: function (z) { var h = H.schiene(z); if (z.vorn) { h.a2 = -1.45; h.s2 = 0.35; h.e2 = 0.05; h.a1 = 2.5; h.s1 = 0.75; } else { h.a1 = 1.55; h.s1 = 0.25; h.e1 = 0.1; } return h; },
+    blase: function (z) { var h = H.kugel(); h.dreh = 0; h.neig = S(z.t * 1.6) * 0.3; h.kn = 0.2; return h; },
+    traeger: function () { return mit({ hy: -0.14, tilt: 0.1, kn: -0.55, a1: 2.95, s1: 0.72, e1: 0.1, a2: 2.95, s2: 0.72, e2: 0.1, b1: 0.5, k1: 0.95, b2: 0.35, k2: 0.95, x1: 0.2, x2: 0.2, sy: 0.9 }); },
+    winken: function (z) { return mit({ hy: S(z.t * 9) * 0.02, tilt: -0.04, kr: S(z.t * 4.5) * 0.12, a1: 2.95, s1: 0.95 + S(z.t * 11) * 0.3, e1: 0.15, a2: -0.1, s2: 0.3, e2: 0.6, b1: 0.1, x1: 0.1, x2: 0.12 }); },
+    klatsch: function (z) { var p = z.p, s = Math.min(1, p * 4) * (1 - Math.max(0, (p - 0.7) / 0.3)); return mit({ hy: S(Math.min(1, p * 1.4) * Math.PI) * 0.35, tilt: 0.05 * s, a1: 2.35 * s, s1: 0.45 * s + 0.1, e1: 0.1, a2: -0.5 * s, s2: 0.4, e2: 0.6, b1: 0.6 * s, k1: 0.9 * s, b2: -0.2 * s, k2: 0.3 * s, kn: -0.25 * s }); },
+    jubel: function (z) { var h = Math.abs(S(z.t * 6.2)); return mit({ hy: h * 0.42, tilt: -0.08, kn: -0.25, a1: 2.95, s1: 0.75 + 0.3 * h, e1: 0.15, a2: 2.95, s2: 0.75 + 0.3 * h, e2: 0.15, b1: 0.35 * h, k1: 0.8 * h, b2: 0.2 * h, k2: 0.6 * h, x1: 0.12 + 0.2 * h, x2: 0.12 + 0.2 * h, sy: 0.95 + 0.07 * h }); },
+    /* Siegestanz im Takt, vier Figuren zu je zwei Schlägen */
+    tanz: function (z) {
+      var b = z.b, n = Math.floor(b / 2) % 4, s = S(b * Math.PI), c = Math.abs(C(b * Math.PI / 1)), g = z.i ? -1 : 1;
+      if (n === 0) return mit({ hy: -0.1 * c, neig: 0.22 * s, tilt: 0.05, twist: 0.4 * s, a1: 1.6, s1: 0.4, e1: 1.6 + s * 0.6, a2: 1.6, s2: 0.4, e2: 1.6 - s * 0.6, k1: 0.5 * c, k2: 0.5 * c, b1: 0.25 * c, b2: 0.25 * c, x1: 0.2, x2: 0.2, kr: -0.2 * s });
+      if (n === 1) return mit({ hy: 0.16 * c, neig: -0.1 * s, a1: s > 0 ? 2.8 : 0.2, s1: 0.8, e1: 0.15, a2: s > 0 ? 0.2 : 2.8, s2: 0.8, e2: 0.15, b1: s > 0 ? 0.9 : 0, k1: s > 0 ? 1.3 : 0, b2: s > 0 ? 0 : 0.9, k2: s > 0 ? 0 : 1.3, x1: 0.1, x2: 0.1, kr: 0.2 * s });
+      if (n === 2) return mit({ hy: -0.18 + 0.06 * c, tilt: 0.25, twist: 0.7 * s * g, a1: 0.15, s1: 1.45, e1: 0.2, a2: 0.15, s2: 1.45, e2: 0.2, b1: 0.6, k1: 1.0, b2: -0.3, k2: 0.7, x1: 0.25, x2: 0.25, neig: 0.12 * s });
+      return mit({ hy: 0.3 * c, tilt: -0.1, a1: 2.95, s1: 0.95 + 0.3 * s, e1: 0.1, a2: 2.95, s2: 0.95 - 0.3 * s, e2: 0.1, b1: 0.4 * c, k1: 0.9 * c, b2: 0.2 * c, k2: 0.9 * c, x1: 0.22, x2: 0.22, kn: -0.2 });
+    },
+    tot: function (z) { return mit({ dreh: 0, tilt: -0.5, kn: -0.4, a1: 2.0, s1: 1.2, e1: 0.2, a2: 1.9, s2: 1.2, e2: 0.2, b1: 0.8, k1: 0.4, b2: 0.3, k2: 0.6, x1: 0.5, x2: 0.5, hy: 0.1 }); }
+  };
+
+  root.JumpFigur = function (T, W, scene, i, satz) {
+    var F = { g: new T.Group(), teile: [], i: i, P: mit({}), v: {}, t: i * 1.7 }, stoff = W.stoff({ rand: 0.75 }), kont = W.kontur(0.024), farbe;
+    F.stoff = stoff; scene.add(F.g); F.g.rotation.order = "YXZ";
+    var kugel = new T.SphereGeometry(1, 30, 22), sohle = W.drehform([[0, -1], [0.86, -1], [1, -0.4], [1, 0.4], [0.88, 1], [0, 1]], 24), klein = new T.SphereGeometry(1, 12, 9), torus = new T.TorusGeometry(1, 0.2, 10, 28), pivot, huefte, torso, kopf, arm, bein, zipf, augen, schal;
+    function gelenk(eltern, x, y, z) { var g = new T.Group(); g.position.set(x, y, z); eltern.add(g); return g; }
+    function teil(g, bau) { var m = new T.Mesh(bau.fertig(), stoff), k = new T.Mesh(m.geometry, kont); m.frustumCulled = k.frustumCulled = false; g.add(m, k); F.teile.push(m); return m; }
+    function baue(f) {
+      farbe = f; F.farbe = f; F.g.clear(); F.teile.forEach(function (m) { m.geometry.dispose(); }); F.teile = []; var b, s;
+      pivot = gelenk(F.g, 0, 0.74, 0); var unten = gelenk(pivot, 0, -0.74, 0); huefte = gelenk(unten, 0, 0.53, 0);
+      b = W.bau(); b.rein(kugel, f.hose, [0, 0.02, 0], 0, [0.17, 0.13, 0.15]); teil(huefte, b);
+      torso = gelenk(huefte, 0, 0.03, 0); b = W.bau();
+      b.rein(W.drehform([[0, -0.03], [0.13, -0.02], [0.186, 0.05], [0.2, 0.16], [0.186, 0.27], [0.14, 0.36], [0, 0.42]], 22), f.jacke, 0, 0, [1, 1, 0.86]);
+      b.rein(torus, f.hell, [0, 0.03, 0], [Math.PI / 2, 0, 0], [0.17, 0.148, 0.2]); /* Bund */
+      b.rein(W.kiste(0.028, 0.27, 0.03, 0.012), f.auge, [0, 0.185, 0.166], [0.0, 0, 0], 1, 0.9); /* leuchtender Reissverschluss */
+      b.rein(new T.OctahedronGeometry(0.042), f.auge, [0.092, 0.235, 0.152], [0, 0.45, 0], [0.8, 1.35, 0.5], 1); /* Funke auf der Brust */
+      b.rein(kugel, f.hose, [0, 0.2, -0.185], 0, [0.135, 0.15, 0.095]); b.rein(torus, f.hell, [0, 0.2, -0.262], 0, [0.075, 0.075, 0.08]); b.rein(klein, f.auge, [0, 0.2, -0.262], 0, [0.062, 0.062, 0.04], 1); /* Rucksack mit Lichtkern */
+      b.rein(torus, f.schal, [0, 0.4, 0], [Math.PI / 2 + 0.08, 0, 0], [0.135, 0.125, 0.42]); b.rein(torus, f.schal, [0, 0.355, 0.012], [Math.PI / 2 - 0.1, 0.12, 0], [0.155, 0.145, 0.38]); teil(torso, b);
+      kopf = gelenk(torso, 0, 0.42, 0); b = W.bau();
+      b.rein(kugel, f.jacke, [0, 0.305, -0.05], 0, [0.36, 0.352, 0.325]); b.rein(kugel, f.jacke, [0, 0.24, -0.09], 0, [0.3, 0.27, 0.29]);
+      b.rein(torus, f.hell, [0, 0.285, 0.15], [-0.05, 0, 0], [0.285, 0.258, 0.34]); /* Kapuzenrand */
+      b.rein(kugel, "#1a1233", [0, 0.283, 0.13], 0, [0.284, 0.257, 0.222]); /* Gesicht im Schatten */
+      if (i) { /* Luma: zwei spitze Ohren an der Kapuze */
+        [-1, 1].forEach(function (s) { b.rein(W.drehform([[0.13, -0.05], [0.118, 0.04], [0.08, 0.15], [0.036, 0.235], [0, 0.258]], 14), f.jacke, [s * 0.205, 0.545, -0.02], [-0.08, 0, -s * 0.38], [1, 1.05, 0.72]); b.rein(W.drehform([[0.085, 0], [0.05, 0.11], [0.02, 0.17], [0, 0.185]], 10), f.hell, [s * 0.206, 0.56, 0.046], [-0.12, 0, -s * 0.38], [0.92, 1, 0.5]); });
+      }
+      teil(kopf, b);
+      if (!i) { /* Pico: Zipfel mit Leuchtkugel, schwingt nach */
+        zipf = gelenk(kopf, 0, 0.56, -0.1); b = W.bau(); b.rein(W.schlauch([[0, -0.1, 0.06], [0, 0.07, -0.03], [0, 0.17, -0.16], [0, 0.15, -0.32], [0, 0.07, -0.42]], [0.23, 0.17, 0.11, 0.07, 0.04], 14, 12), f.jacke); b.rein(klein, f.auge, [0, 0.045, -0.445], 0, 0.068, 1); teil(zipf, b);
+      } else zipf = null;
+      augen = { offen: [], froh: [] };
+      [-1, 1].forEach(function (s) {
+        var a = new T.Mesh(kugelAuge(f.auge), stoff); a.position.set(s * 0.108, 0.29, 0.335); a.rotation.y = s * 0.3; kopf.add(a); augen.offen.push(a);
+        b = W.bau(); b.rein(new T.TorusGeometry(0.062, 0.021, 8, 14, Math.PI), f.auge, 0, 0, [1, 1.05, 0.6], 1); a = new T.Mesh(b.fertig(), stoff); a.position.set(s * 0.112, 0.262, 0.338); a.rotation.y = s * 0.3; a.visible = false; kopf.add(a); augen.froh.push(a);
+      });
+      arm = [1, -1].map(function (s) {
+        var o = gelenk(torso, s * 0.185, 0.315, 0), u; b = W.bau(); b.rein(W.kapsel(0.082, 0.07, 0.165), f.jacke); teil(o, b); u = gelenk(o, 0, -0.17, 0); b = W.bau();
+        b.rein(W.kapsel(0.07, 0.066, 0.1), f.jacke); b.rein(torus, f.hell, [0, -0.115, 0], [Math.PI / 2, 0, 0], [0.066, 0.066, 0.12]); b.rein(kugel, "#fff4e2", [0, -0.19, 0.005], 0, [0.078, 0.088, 0.082]); b.rein(klein, "#fff4e2", [-s * 0.045, -0.165, 0.052], 0, [0.034, 0.05, 0.034]); teil(u, b); return { o: o, u: u };
+      });
+      bein = [1, -1].map(function (s) {
+        var o = gelenk(huefte, s * 0.092, -0.01, 0), u, p; b = W.bau(); b.rein(W.kapsel(0.1, 0.082, 0.18), f.hose); teil(o, b); u = gelenk(o, 0, -0.19, 0); b = W.bau();
+        b.rein(W.kapsel(0.082, 0.07, 0.14), f.hose); b.rein(torus, f.hell, [0, -0.15, 0], [Math.PI / 2, 0, 0], [0.07, 0.07, 0.16]); teil(u, b); p = gelenk(u, 0, -0.205, 0); b = W.bau();
+        b.rein(kugel, f.schuh, [0, -0.045, 0.058], 0, [0.098, 0.078, 0.158]); b.rein(kugel, f.schuh, [0, -0.01, -0.01], 0, [0.085, 0.08, 0.09]); b.rein(sohle, "#ffffff", [0, -0.105, 0.052], 0, [0.096, 0.025, 0.163], 0.75); b.rein(sohle, "#ffffff", [0, 0.02, 0.108], [0.55, 0, 0], [0.052, 0.012, 0.032], 0.4); teil(p, b); return { o: o, u: u, p: p };
+      });
+      /* Schal: zwei Bänder, die im Wind nachlaufen */
+      if (schal) schal.forEach(function (x) { scene.remove(x.m); x.m.geometry.dispose(); }); schal = [0, 1].map(function (n) { return band(n, f.schal); });
+    }
+    function kugelAuge(c) { var b = W.bau(); b.rein(kugel, c, 0, 0, [0.046, 0.08, 0.024], 1); return b.fertig(); }
+    var N = 9;
+    function band(n, c) {
+      var g = new T.BufferGeometry(), k = [], j, uv = []; g.setAttribute("position", new T.BufferAttribute(new Float32Array(N * 6), 3)); for (j = 0; j < N - 1; j++) k.push(j * 2, j * 2 + 1, j * 2 + 2, j * 2 + 1, j * 2 + 3, j * 2 + 2); for (j = 0; j < N; j++) uv.push(0, j / (N - 1), 1, j / (N - 1)); g.setIndex(k); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+      var m = new T.Mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { c: { value: new T.Color(c) }, u: { value: new T.Color(c).multiplyScalar(0.62) }, k: { value: new T.Color("#170d2b") } }, vertexShader: "varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}", fragmentShader: "uniform vec3 c,u,k;varying vec2 v;void main(){float r=abs(v.x-.5)*2.;vec3 f=mix(c,u,smoothstep(.1,.9,v.x)*.55);float s=step(.74,v.y)*step(fract(v.y*15.),.5);f=mix(f,vec3(1.),s*.55);f=mix(f,k,max(smoothstep(.68,.8,r),smoothstep(.955,.97,v.y)));gl_FragColor=vec4(f,1.);}" })); m.frustumCulled = false; scene.add(m);
+      return { m: m, p: null, n: n, l: n ? 0.115 : 0.15 };
+    }
+    var anker = new T.Vector3(), q = new T.Vector3();
+    function schwinge(dt) {
+      torso.updateWorldMatrix(true, false);
+      schal.forEach(function (x) {
+        anker.set(x.n ? 0.07 : -0.05, 0.38, -0.15).applyMatrix4(torso.matrixWorld); var j, p;
+        if (!x.p || Math.hypot(x.p[0][0] - anker.x, x.p[0][1] - anker.y) > 4) { x.p = []; for (j = 0; j < N; j++) x.p.push([anker.x - 0.03 * j, anker.y - x.l * j, anker.z - 0.04, anker.x, anker.y - x.l * j, anker.z]); }
+        var h = Math.min(dt, 1 / 30), vx = (anker.x - x.p[0][0]) / Math.max(h, 1e-3), vy = (anker.y - x.p[0][1]) / Math.max(h, 1e-3), v = Math.min(1.4, Math.hypot(vx, vy) / 9); x.p[0][0] = anker.x; x.p[0][1] = anker.y; x.p[0][2] = anker.z;
+        for (j = 1; j < N; j++) { p = x.p[j]; var ox = p[0], oy = p[1], oz = p[2], f = S(F.t * 13 - j * 1.05 + x.n * 1.8) * (6 + 26 * v) * j / N, d = 0.93; p[0] += (p[0] - p[3]) * d - vx * 0.12 * h; p[1] += (p[1] - p[4]) * d + (-15 + 11 * v + f) * h * h * 1.3; p[2] += (p[2] - p[5]) * d + S(F.t * 7 + j + x.n * 2) * 6 * h * h; p[3] = ox; p[4] = oy; p[5] = oz; }
+        for (var r = 0; r < 5; r++) for (j = 1; j < N; j++) { var a = x.p[j - 1], b = x.p[j], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-4, z = (l - x.l) / l; if (j === 1) { b[0] -= dx * z; b[1] -= dy * z; b[2] -= dz * z; } else { b[0] -= dx * z * 0.6; b[1] -= dy * z * 0.6; b[2] -= dz * z * 0.6; a[0] += dx * z * 0.4; a[1] += dy * z * 0.4; a[2] += dz * z * 0.4; } }
+        var o = x.m.geometry.attributes.position; for (j = 0; j < N; j++) { p = x.p[j]; var c = x.p[Math.min(N - 1, j + 1)], e = x.p[Math.max(0, j - 1)], ux = c[0] - e[0], uy = c[1] - e[1], ul = Math.hypot(ux, uy) || 1e-4, w = (0.05 + 0.062 * Math.pow(j / (N - 1), 0.7)) * (1 - 0.18 * S(F.t * 5 + j * 0.8 + x.n)); o.setXYZ(j * 2, p[0] - uy / ul * w, p[1] + ux / ul * w, p[2] + 0.03 * x.n); o.setXYZ(j * 2 + 1, p[0] + uy / ul * w, p[1] - ux / ul * w, p[2] + 0.03 * x.n + 0.01); } o.needsUpdate = true;
+      });
+    }
+    F.schalWeg = function () { schal.forEach(function (x) { x.p = null; }); };
+    F.sicht = function (v) { F.g.visible = v; schal.forEach(function (x) { x.m.visible = v; }); };
+    F.umziehen = function (n) { baue((FARBEN[n] || FARBEN.funke)[1][i]); };
+    /* blick: normal | froh | weit | fest | zu */
+    F.blick = "normal"; var zwinkern = 2 + i, zv = 0;
+    /* eine Bildzeit: Haltung n mit Angaben z ansteuern, r = wie schnell sie übernimmt */
+    F.tick = function (dt, n, z, r) {
+      z = z || {}; F.t += dt; z.t = F.t; var h = (H[n] || H.stand)(z), f = 1 - Math.exp(-dt * (r || 18)), P = F.P; NAMEN.forEach(function (k) { P[k] += (h[k] - P[k]) * f; });
+      pivot.rotation.set(P.dreh + (z.salto || 0), 0, P.rolle); huefte.position.y = 0.53 + P.hy; huefte.position.z = P.z; huefte.rotation.set(0, 0, 0); torso.rotation.set(P.tilt, P.twist, P.neig, "YXZ"); kopf.rotation.set(P.kn - P.tilt * 0.55, P.kd - P.twist * 0.6, P.kr - P.neig * 0.5, "YXZ");
+      [0, 1].forEach(function (s) { var g = s ? -1 : 1, a = s + 1; arm[s].o.rotation.set(-P["a" + a], 0, g * P["s" + a], "XZY"); arm[s].u.rotation.x = -P["e" + a]; bein[s].o.rotation.set(-P["b" + a], 0, g * P["x" + a], "XZY"); bein[s].u.rotation.x = P["k" + a]; bein[s].p.rotation.x = P["f" + a] + P["b" + a] * 0.35 - P["k" + a] * 0.32; });
+      var y = P.sy, sq = z.druck || 0; y *= 1 - sq; pivot.scale.set(1 / Math.sqrt(y), y, 1 / Math.sqrt(y)); pivot.position.y = 0.74 * y;
+      if (zipf) { zv += (-(F.zieh || 0) * 0.05 - zipf.rotation.x) * 180 * dt - zv * 9 * dt; zipf.rotation.x += zv * dt; zipf.rotation.x = Math.max(-0.8, Math.min(0.8, zipf.rotation.x)); }
+      zwinkern -= dt; if (zwinkern < -0.12) zwinkern = 1.6 + Math.random() * 3; var zu = zwinkern < 0 && F.blick === "normal" || F.blick === "zu", froh = F.blick === "froh";
+      augen.offen.forEach(function (a, s) { a.visible = !froh; var k = F.blick === "weit" ? 1.28 : 1; a.scale.set(k, zu ? 0.12 : F.blick === "fest" ? 0.62 : k, 1); a.rotation.z = F.blick === "fest" ? (s ? 0.42 : -0.42) : 0; }); augen.froh.forEach(function (a) { a.visible = froh; });
+      F.g.updateMatrixWorld(true); schwinge(dt);
+    };
+    /* Ort eines Körperteils in der Welt */
+    F.ort = function (was, v) { var g = was === "handl" ? arm[0].u : was === "handr" ? arm[1].u : was === "kopf" ? kopf : was === "fussl" ? bein[0].p : was === "fussr" ? bein[1].p : torso; return (v || q).set(0, was.indexOf("hand") === 0 ? -0.19 : was === "kopf" ? 0.3 : 0, 0).applyMatrix4(g.matrixWorld); };
+    F.umziehen(satz || "funke"); return F;
+  };
+  root.JumpFigur.H = H;
+})(window);
