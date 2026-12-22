@@ -324,3 +324,4 @@ CJMJ223191302BY	2026-12-22	FREMDMATERIAL: Sichtpruefung Kontaktbogen (Fremdtext/
 CJNS1559955-Black	2026-12-22	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: CJ-Wasserzeichen bei [364, 517, 231, 106] (We, source); Fremdtext: CJ-Wasserzeichen bei [364, 517, 231, 106] (We, source); Textzeilen in 33% der Bilder ohne lesbares Latein (Verdacht chinesisch
 CJJT155549401AZ	2026-12-22	FREMDMATERIAL: Sichtpruefung Kontaktbogen (Fremdtext/Einblendung)
 CJJT176837001AZ	2026-12-22	DAUER 5.2 s
+CJYD191005801AZ	2026-12-22	FREMDMARKE: JOMO

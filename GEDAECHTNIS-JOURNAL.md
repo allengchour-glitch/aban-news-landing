@@ -20,6 +20,9 @@
 
 
 
+## 📢 22.12.2026 · Werbe-Wache 09:53 UTC (2026-12-22)
+ADS: eingeschaltet CHF 30.00/Tag (Deckel 30), gestern CHF 2.85/10 Klicks/0 Käufe. Der Microsoft-Import hat die Google-Kampagne sauber gespiegelt: 19 Produktgruppen (0.39), alte Gruppen weg, Sa/So/Mo, Ende 04.01., Ausschlussliste, eigene Klick-Kennung (`utm_source=bing`). Nichts geändert. 11 Sitzungen `test-2612` vor dem Start der TikTok-Kampagne (kein Spend) = Prüfaufrufe von TikTok, bei der Auswertung ab 27.12. abziehen. **#1069 kam über ChatGPT** (erster und letzter Besuch). Routine-Text auf Deckel 30 gebracht.
+
 ## 📦 22.12.2026 · Lieferumfang falsch versprochen + Wickel-Kombi halb live (2026-12-22)
 - **Lieferumfang:** 482 von 65'801 aktiven CJ-Produkten sagen «Netzteil/Ladegerät/Akku/Batterien/Fernbedienung dabei». Nur 63 davon haben ein CJ-Datenblatt im Zwischenspeicher: 2 berichtigt (Nudelpresse, Smartwatch), 0 Widerspruch übrig, 522 Zusagen ungeprüft (CJ-Punkte leer). Tor `automation/lib/lieferumfang_tor.mjs` in `fallenSicher()` für 3 Importer (58 Prüfungen, 25 Mutanten), Wächter `lieferumfang_wache.py`. Bericht `dropship/lieferumfang-2212/BERICHT.md`.
 - **Lehre (Prüfer):** Ein Streich-Tor braucht Gegenbeispiele wahrer Sätze («wird mit 2 AA-Batterien betrieben»), Abkürzungen («inkl.», «ca.») und Fettschrift, sonst streicht es Wahres oder hinterlässt halbe Sätze.
