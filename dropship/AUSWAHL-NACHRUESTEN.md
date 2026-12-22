@@ -1,88 +1,15 @@
-# Auswahl nachrüsten — scharf 2026-12-22 04:45 UTC
+# Auswahl nachrüsten — scharf 2026-12-22 06:24 UTC
 
-umgebaut: 5 · MANUELL: 82 · Fehler: 0
+umgebaut: 46 · MANUELL: 9 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Aluminium-Notebook-Ständer (`aluminium-notebook-stander-07fcd9`): hat inzwischen mehrere Varianten
-- A5 Notizbuch mit Punktmuster und Kunstledercover (`a5-notizbuch-mit-punktmuster-und-kunstledercov-6615be`): hat inzwischen mehrere Varianten
-- A6 Lederheft Lychee-Muster (`a6-lederheft-lychee-muster-da324a`): hat inzwischen mehrere Varianten
-- Schreibblock mit Fingerabdruckschloss – 100 Seiten (`schreibblock-mit-fingerabdruckschloss-100-seit-348800`): hat inzwischen mehrere Varianten
-- Rattan Aufbewahrungskorb – Nordischer Stil (`rattan-aufbewahrungskorb-nordischer-stil-605100`): hat inzwischen mehrere Varianten
-- Schlüsselanhänger aus Titanlegierung (`schlusselanhanger-aus-titanlegierung-620600`): hat inzwischen mehrere Varianten
-- Kissenbezug mit Panda-Stickerei 45 × 45 cm (`kissenbezug-mit-panda-stickerei-45-45-cm-092288`): hat inzwischen mehrere Varianten
-- Schlüsselanhänger mit LGBT-Flagge aus Edelstahl (`schlusselanhanger-mit-lgbt-flagge-aus-edelstah-937536`): hat inzwischen mehrere Varianten
-- Knochenschall-Kopfhörer mit Bluetooth 5.0 (`knochenschall-kopfhorer-mit-bluetooth-5-0-7b43fb`): hat inzwischen mehrere Varianten
-- Schlanke Herren-Umhängetasche aus Oxford-Stoff (`schlanke-herren-umhangetasche-aus-oxford-stoff-834624`): hat inzwischen mehrere Varianten
-- Quarzuhr mit Stahlarmband (`quarzuhr-mit-stahlarmband-602500`): KI-Übersetzung fehlt/abgelehnt: ['Silver Case White Noodles', 'Silver Case Black Noodles', 'Black Shell Black Surface', 'Black Shell Silver Steel']
-- Bikini-Haartrimmer für Achsel- und Gesässbereich (`bikini-haartrimmer-fur-achsel-und-gesassbereic-891027`): hat inzwischen mehrere Varianten
-- Quarzuhr mit Schmucksteinen (`quarzuhr-mit-schmucksteinen-608200`): hat inzwischen mehrere Varianten
-- Mini-Karaoke-Lautsprecher mit Funkmikrofon (`mini-karaoke-lautsprecher-mit-funkmikrofon-614900`): hat inzwischen mehrere Varianten
-- Wiederaufladbarer Tonverstärker fürs Ohr (`wiederaufladbarer-tonverstarker-furs-ohr-882496`): hat inzwischen mehrere Varianten
-- Tragbarer Bluetooth-Lautsprecher mit Licht (`tragbarer-bluetooth-lautsprecher-mit-licht-610500`): hat inzwischen mehrere Varianten
-- Zahnschmuck mit Zirkoniasteinen (`zahnschmuck-mit-zirkoniasteinen-fb55bd`): hat inzwischen mehrere Varianten
-- Herrenuhr mit Datumsanzeige (`herrenuhr-mit-datumsanzeige-620400`): hat inzwischen mehrere Varianten
-- Bluetooth-Lautsprecher mit Drehlicht & Fernbedienung (`bluetooth-lautsprecher-mit-drehlicht-fernbedie-629000`): KI-Übersetzung fehlt/abgelehnt: ['Crystal Bluetooth Audio', 'Crystal With Microphone', 'Starry Sky Bluetooth Stereo', 'Starry Sky With Microphone']
-- Klemmbausteine Blumen-Serie (`klemmbausteine-blumen-serie-332544`): hat inzwischen mehrere Varianten
-- Quarzuhr mit Armband und Box (`quarzuhr-mit-armband-und-box-489088`): hat inzwischen mehrere Varianten
-- Künstliche Wimpern · 10 Paar (`kunstliche-wimpern-10-paar-122880`): hat inzwischen mehrere Varianten
-- Mini-Lautsprecher fur Laptop (`mini-lautsprecher-fur-laptop-605200`): hat inzwischen mehrere Varianten
-- Bausteine-Set Weihnachtshaus (`bausteine-set-weihnachtshaus-117760`): hat inzwischen mehrere Varianten
-- Kabelloser Lautsprecher mit zwei Mikrofonen (`kabelloser-lautsprecher-mit-zwei-mikrofonen-612900`): hat inzwischen mehrere Varianten
-- Wimpern-Set für Einzelwimpern (`wimpern-set-fur-einzelwimpern-442880`): KI-Übersetzung fehlt/abgelehnt: ['LZ DIY 55 Big Five Rows Boxed', 'LZ DIY 120 Suit', 'S 03 Suit', '72 suit']
-- Klemmbaustein-Modell zum Zusammenbauen (`klemmbaustein-modell-zum-zusammenbauen-4a7049`): hat inzwischen mehrere Varianten
-- Kabelloser Lautsprecher im Tier-Design (`kabelloser-lautsprecher-im-tier-design-873152`): hat inzwischen mehrere Varianten
-- Magnetische künstliche Wimpern · 10 Paar (`magnetische-kunstliche-wimpern-10-paar-a9db89`): hat inzwischen mehrere Varianten
-- 3D-Holzpuzzle zum Zusammenbauen (`3d-holzpuzzle-zum-zusammenbauen-a88300`): hat inzwischen mehrere Varianten
-- Ankleidespiel aus Holz mit Hasen und Bären (`ankleidespiel-aus-holz-mit-hasen-und-baren-3102df`): hat inzwischen mehrere Varianten
-- Lippenstift-Set in Schachtel · 4 Farben (`lippenstift-set-in-schachtel-4-farben-6a1459`): Titel verspricht «4 Farben», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
-- Puppenhaus-Essgruppe aus Holz · 5-teilig (`puppenhaus-essgruppe-aus-holz-5-teilig-c04d01`): hat inzwischen mehrere Varianten
-- Kabelloser Lautsprecher (`kabelloser-lautsprecher-c377e4`): hat inzwischen mehrere Varianten
-- Mattes Lipgloss mit samtigem Finish (`mattes-lipgloss-mit-samtigem-finish-d57f56`): hat inzwischen mehrere Varianten
-- Tragbarer Plattenspieler mit Bluetooth (`tragbarer-plattenspieler-mit-bluetooth-366912`): hat inzwischen mehrere Varianten
-- Geländewagen-Bausatz aus Klemmbausteinen (`gelandewagen-bausatz-aus-klemmbausteinen-910528`): hat inzwischen mehrere Varianten
-- Armband mit Zirkonia im Pferdeaugen-Design (`armband-mit-zirkonia-im-pferdeaugen-design-fe6b7f`): hat inzwischen mehrere Varianten
-- Bluetooth-Lautsprecher Capybara (`bluetooth-lautsprecher-capybara-401024`): hat inzwischen mehrere Varianten
-- Modellauto Roadster aus Metall im Massstab 1:24 (`modellauto-roadster-aus-metall-im-massstab-1-2-151040`): hat inzwischen mehrere Varianten
-- Mousse-Lippenstift mit mattem Samt-Finish (`mousse-lippenstift-mit-mattem-samt-finish-248704`): hat inzwischen mehrere Varianten
-- Bluetooth-Lautsprecher aus Holz (`bluetooth-lautsprecher-aus-holz-bceec5`): hat inzwischen mehrere Varianten
-- Baustein-Spielfigur aus Kunststoff · 4,5 cm (`baustein-spielfigur-aus-kunststoff-4-5-cm-3c1162`): hat inzwischen mehrere Varianten
-- Fusskettchen mit Schildkröte und Opal (`fusskettchen-mit-schildkrote-und-opal-629700`): hat inzwischen mehrere Varianten
-- Segelschiff-Dekofigur aus Harz (`segelschiff-dekofigur-aus-harz-288128`): hat inzwischen mehrere Varianten
-- Kabelloser Bluetooth-Lautsprecher mit Radio (`kabelloser-bluetooth-lautsprecher-mit-radio-e59829`): hat inzwischen mehrere Varianten
-- Damen-Armband im Retro-Design (`damen-armband-im-retro-design-149632`): hat inzwischen mehrere Varianten
-- Karaoke-Lautsprecher K52 mit Mikrofon (`karaoke-lautsprecher-k52-mit-mikrofon-611200`): hat inzwischen mehrere Varianten
-- Armreif mit Ringelementen (`armreif-mit-ringelementen-625024`): hat inzwischen mehrere Varianten
-- Kabelloser Bluetooth Halslautsprecher (`kabelloser-bluetooth-halslautsprecher-653760`): hat inzwischen mehrere Varianten
-- Kabelloser Mini-Lautsprecher mit Bluetooth (`kabelloser-mini-lautsprecher-mit-bluetooth-602500`): hat inzwischen mehrere Varianten
-- Armband aus Messing mit Goldauflage (`armband-aus-messing-mit-goldauflage-862336`): hat inzwischen mehrere Varianten
-- Lenkradblende für 3er-Reihe E90–E93 (`lenkradblende-fur-3er-reihe-e90-e93-663700`): hat inzwischen mehrere Varianten
-- Fitnessgürtel mit Klettverschluss (`fitnessgurtel-mit-klettverschluss-f29896`): hat inzwischen mehrere Varianten
-- Aufbewahrungskorb aus Jute und Baumwolle (`aufbewahrungskorb-aus-jute-und-baumwolle-800064`): hat inzwischen mehrere Varianten
-- Mosaik-Wandbild aus Stoff (`mosaik-wandbild-aus-stoff-602100`): hat inzwischen mehrere Varianten
-- Hunde-Regenmantel für kleine Hunde (`hunde-regenmantel-fur-kleine-hunde-627600`): hat inzwischen mehrere Varianten
-- Rutschfeste Fitness- und Yogamatte 183 x 61 cm (`rutschfeste-fitness-und-yogamatte-183-x-61-cm-0d0892`): hat inzwischen mehrere Varianten
-- Yogamatte aus Kork und TPE (`yogamatte-aus-kork-und-tpe-bf6c04`): hat inzwischen mehrere Varianten
-- Faltbare Yogamatte aus PVC (`faltbare-yogamatte-aus-pvc-ee83d8`): hat inzwischen mehrere Varianten
-- Blindenführgeschirr für Hunde (`blindenfuhrgeschirr-fur-hunde-608500`): hat inzwischen mehrere Varianten
-- Rutschfeste Yogamatte aus TPE (`rutschfeste-yogamatte-aus-tpe-93a84e`): hat inzwischen mehrere Varianten
-- Hundegeschirr mit Griff und Hilfsleine (`hundegeschirr-mit-griff-und-hilfsleine-618100`): hat inzwischen mehrere Varianten
-- Gemüseschneider 4-in-1 (`gemuseschneider-4-in-1-7b13ad`): hat inzwischen mehrere Varianten
-- Hunde-Schultergeschirr aus Nylon (`hunde-schultergeschirr-aus-nylon-630000`): hat inzwischen mehrere Varianten
-- Gemüseschneider mit Abtropfkorb 9-in-1 (`gemuseschneider-mit-abtropfkorb-9-in-1-98f68d`): hat inzwischen mehrere Varianten
-- Widerstandsband-Set für Sprungkrafttraining (`widerstandsband-set-fur-sprungkrafttraining-575819`): hat inzwischen mehrere Varianten
-- Atmungsaktives Hundegeschirr in H-Form (`atmungsaktives-hundegeschirr-in-h-form-624500`): hat inzwischen mehrere Varianten
-- Portemonnaie aus Rindsleder mit Litschi-Muster (`portemonnaie-aus-rindsleder-mit-litschi-muster-798720`): hat inzwischen mehrere Varianten
-- Beinmassagegerät für Fitness und Yoga (`beinmassagegerat-fur-fitness-und-yoga-601100`): KI-Übersetzung fehlt/abgelehnt: ['Green', 'Red', 'Simple Type', 'Pink']
-- Kleine Umhängetasche aus Verbundleder (`kleine-umhangetasche-aus-verbundleder-693376`): hat inzwischen mehrere Varianten
-- Sport-Kniebandage mit Silikonpolster (`sport-kniebandage-mit-silikonpolster-c0a89d`): hat inzwischen mehrere Varianten
-- Apfelteiler aus Zinklegierung und Edelstahl (`apfelteiler-aus-zinklegierung-und-edelstahl-668096`): hat inzwischen mehrere Varianten
-- Tragetasche für Haustiere mit Steinprägung (`tragetasche-fur-haustiere-mit-steinpragung-2a07a6`): hat inzwischen mehrere Varianten
-- Bauchtrainer mit Zugband (`bauchtrainer-mit-zugband-5c7507`): hat inzwischen mehrere Varianten
-- Elektrische Kochplatte 1000 W (`elektrische-kochplatte-1000-w-fd82c4`): SKU ist nicht mehr CJ-<pid> ('CJJJJTCF05969-White-EU') — schon umgestellt?
-- Portemonnaie aus Leder mit Reissverschluss (`portemonnaie-aus-leder-mit-reissverschluss-754432`): hat inzwischen mehrere Varianten
-- Schlagpolster für Taekwondo und Boxen (`schlagpolster-fur-taekwondo-und-boxen-b12ec5`): hat inzwischen mehrere Varianten
-- Schultertasche aus PU mit Kettenriemen (`schultertasche-aus-pu-mit-kettenriemen-63837a`): hat inzwischen mehrere Varianten
-- Fluoreszierender Basketball Grösse 7 (`fluoreszierender-basketball-grosse-7-eef9c6`): hat inzwischen mehrere Varianten
-- Silikon-Teigmatte mit Teigschneider (`silikon-teigmatte-mit-teigschneider-959616`): hat inzwischen mehrere Varianten
-- Damen-Portemonnaie aus Rindsleder mit Reissverschluss (`damen-portemonnaie-aus-rindsleder-mit-reissver-801600`): hat inzwischen mehrere Varianten
+- Press-on-Nägel in Grün · 10 Stück (`press-on-nagel-in-grun-10-stuck-520512`): Titel verspricht «10 Stück», CJ führt 4 Einzelvarianten → Titel prüfen (Mensch)
+- Goldener Ring aus Wolframstahl (`goldener-ring-aus-wolframstahl-067264`): KI-Übersetzung fehlt/abgelehnt: ['4MM Meiwei No5', '4MM Meiwei No6', '4MM Meiwei No7', '4MM Meiwei No8']
+- Kantiger Herrenring aus Edelstahl (`kantiger-herrenring-aus-edelstahl-733632`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Ring aus Titanstahl mit Naturstein (`ring-aus-titanstahl-mit-naturstein-175488`): KI-Übersetzung fehlt/abgelehnt: ['Black Agate', 'Red Agate', 'Blue San', 'Lvdongling']
+- Doppellagiges Perlenarmband mit Herz (`doppellagiges-perlenarmband-mit-herz-705728`): KI-Übersetzung fehlt/abgelehnt: ['Pure Red', 'Turquoise Blue', 'Two Color Blue', 'Flower blue pearl']
+- Taktischer Camouflage Rucksack 25 l, wasserdicht (`taktischer-camouflage-rucksack-25-l-wasserdich-617800`): KI-Übersetzung fehlt/abgelehnt: ['Mud Color', 'Army Green', 'ACU', 'Camouflage']
+- Kupferarmband – D-förmige Reiterhufe (`kupferarmband-d-formige-reiterhufe-c098ba`): Titel nennt nur «Armband» (Ausführung: ['Armband', '9 Ringe', '7 Ringe', '8 Ringe']) → Titel prüfen (Mensch)
+- Amethyst-Pendantarmband mit natürlichem Kristall (`amethyst-pendantarmband-mit-naturlichem-krista-52f83a`): KI-Übersetzung fehlt/abgelehnt: ['Shining stone', 'Powder crystal', 'White crystal', 'Red stone']
+- Gefütterte Hundejacke mit integriertem Geschirr (`gefutterte-hundejacke-mit-integriertem-geschir-612700`): KI-Übersetzung fehlt/abgelehnt: ['Red', 'Black', 'Army Green', 'Blue']
