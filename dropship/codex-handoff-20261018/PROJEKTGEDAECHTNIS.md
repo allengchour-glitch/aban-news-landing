@@ -1,3 +1,13 @@
+# R518 · 22.12.2026 · Abend
+
+[Übergabe mit UUIDs, Shopify-Nachweisen und Wächtertests](https://github.com/allengchour-glitch/aban-news-landing/blob/865d5630decb7fedbb6dc32de8049eb78d0a530d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md) gespeichert und zurückgelesen. Kenntnisnahme offen. KAUFZIEL_20261220 seit R517 beendet. Nur LX1059 weiter auf Versandbeleg prüfen. Keine neue UID-Antwort gefunden. Die gemeldete Fortura-Anmeldung passt zum Netz des früheren Abgleichs, Zuordnung offen.
+
+**VORLAUF zuerst.** Am 22.12. um 19.18 Uhr waren die Bürste 471856059 / -2457400012466140472 um 20.05 trotz rueckhol-0907 und der grüne Pin 471676147 / -2189765810079314455 um 19.40 mit schwarzer Vorauswahl noch PENDING. Status pro UUID nachlesen. Keine Neuanlage. Die Halteliste in main stoppt aktive Termine nicht. Simulation im Arbeitszweig zeigt Risiko von Löschung, Neubelegung und Wegfall der TikTok-Sperrzeile. Vor einer genehmigten Änderung UUID, Produkt und Termin schützen und die Sperre erhalten. Um 08.05 Uhr am 23.12. folgt 472112705 / -3534494556995893211 mit «Mind Control» und stummem Original. Weitere Konflikte siehe R516. Threads 22.–29.12. offen. Neuesten regulären Printful-Lauf prüfen, zuvor Fehler schon beim Shopify-Abruf.
+
+**SEO-KAUFWEG.** [Hemd](https://luxestyle.ch/fr/products/freizeit-shirt-aus-polyester-mit-print-603600?variant=56126471176577) und [Eierkocher](https://luxestyle.ch/fr/products/eierkocher-fur-7-eier-350-w-schwarz-rot-848128?variant=68462766621063) um 19.10 Uhr zusammen 25 fehlende FR-Werte ergänzt und öffentlich bestätigt. Kein Ersatz bestehender Werte. Beim nächsten Tagesabruf beide FR-Titel und kostenlose CH-Einträge separat prüfen. Vergleich ab 30.12. Die Freigaben aus R517 bleiben offen. In den französischen Beschreibungen der Kinderuhr und Tierbürste beim bestätigten Ersatz die erprobten Rohschlüssel mit strong erhalten. R518 zeigt für zwei weitere Produkte die korrekte Ausgabe im Theme. PinLink für Grün XS nur als Einzelvorschlag. Die Tagesdaten R516 nicht erneut abrufen.
+
+**Cascade.** Gleicher Master mit Suno A R498. Drehkarte R518 lokal mit drei Schnittkontrollen, sechs Texten und Produktlinks. Neue Originale A/B/C und Rechte im privaten Eingang prüfen. Testentwurf aus R516 unverändert. Allein den ersten Einblender ändern, Auswertung ab 72 h nach PUBLISHED.
+
 # R517 · 22.12.2026 · Nachmittag
 
 **KAUFZIEL_20261220 erreicht, Wache beendet.** Einmalbeleg unter ARBEITSSTAND.json → addendum517. Keine weitere Abfrage oder Meldung dafür. LX1059 ohne Versandbeleg bleibt offen.
