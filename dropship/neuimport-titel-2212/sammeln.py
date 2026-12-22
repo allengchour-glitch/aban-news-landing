@@ -7,7 +7,7 @@ from bulk_laden import bulk_laden
 ROH = os.environ["ROH"]
 def landeseiten():
     r = gql('query($q:String!){shopifyqlQuery(query:$q){tableData{rows} parseErrors}}',
-            {"q": "FROM sessions SHOW sessions GROUP BY landing_page_path SINCE -90d UNTIL today ORDER BY sessions DESC LIMIT 20000"})["shopifyqlQuery"]
+            {"q": "FROM sessions SHOW sessions GROUP BY landing_page_path SINCE -90d UNTIL today ORDER BY sessions DESC LIMIT 100000"})["shopifyqlQuery"]
     assert not r["parseErrors"], r["parseErrors"]
     rows = r["tableData"]["rows"]; print("Landeseiten", len(rows), "letzte", rows[-1])
     aus = {}
