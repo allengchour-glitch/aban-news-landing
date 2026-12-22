@@ -1,0 +1,7 @@
+6 15497180152193 Beissschutz-Haube für Katzen aus transparentem Kunststoff DRAFT | geschlossene Kugelhaube fuer Katzen (Tierwohl)
+8 15501941735809 GPS-Tracker für Katzen und Hunde mit LED-Licht DRAFT | GPS-Tracker mit Mithoerfunktion laut Datenblatt
+20 15500897812865 Transparente Schutzhaube für Katzen mit Luftlöchern, M oder L DRAFT | geschlossene Kugelhaube fuer Katzen (Tierwohl)
+124 15501866762625 Grundplatte für Winkelschleifer 100 bis 125 mm, auch mit Schutzhaube DRAFT | Winkelschleifer-Grundplatte: Datenblatt nennt Saegeblaetter (Verletzungsgefahr)
+170 15500202377601 Dreifach-Lockenstab für Wellen mit LCD-Temperaturanzeige DRAFT | Lockenstab: Variante und Stecker unbekannt, Bild US-Stecker
+198 15500351897985 Elektrolyse-Sprühflasche mit Akku für Reinigungswasser, 500 ml DRAFT | Geraet zur Herstellung von Desinfektionsmittel (Biozidrecht)
+278 15450252214657 Autoschlüssel-Rohling mit 3 Tasten, 315, 433 oder 868 MHz DRAFT | Schluesselrohling: Fahrzeug nicht genannt, 315 MHz

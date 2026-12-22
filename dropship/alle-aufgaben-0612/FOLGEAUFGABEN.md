@@ -100,7 +100,9 @@ Gebaut und unabhängig geprüft (Workflow wf_1791d2f8-a2e, Stand siehe `BAU-ERGE
 
 ## 22.12.2026 04:30 UTC
 - ✅ **Ein-Wort-Titel**: 483 geschrieben und abgenommen, Importer-Tor + Wache; Bericht `dropship/einwort-titel-2212/BERICHT.md`.
-- ⏳ **Falsche Beschreibungen** dieser Produkte (~270): Workflow wf_26500f40-98c.
+- ✅ **Falsche Beschreibungen**: 280 berichtigt und abgenommen (`dropship/beschreibung-altname-2212/BERICHT.md`).
+- [ ] **Faktenblöcke/Optionen/Bilder** aus dem BERICHT «Offen» (Material falsch, Variante CN beim Gesichtsdampfer, Velorucksack 12 l statt 20–35 l, 2 französische Texte).
+- [ ] **Datenblatt-Tor** beim Import: Mithören, Sägeblatt, Desinfektionsgerät, Wasserstoffperoxid, Heilaussage im CJ-Text statt nur im Titel.
 - [ ] **Bindestrich-Titel** (~2'068, z. B. «Damen-Hemd»): zweite Welle mit demselben Werkzeug.
 - ✅ 22.12. (Index-Prüfer) Mini-«Laufband» war ein Stepper, Lichtwecker versprach ein Netzteil (CJ: nur Kabel), Heizjacke ohne Powerbank-Hinweis, Yoga-Kollektion mit «Elektronik-Bauteilen»: berichtigt, Sicherung `dropship/_index_texte_sicherung_2212.json`.
 - **Klasse «Lieferumfang falsch»** (Netzteil/Powerbank/Ladegerät versprochen, laut CJ-Packliste nicht dabei): Texte mit «Netzteil|Powerbank|Ladegerät» im Lieferumfang gegen die CJ-Packliste prüfen, danach Tor im Text-Erzeuger.

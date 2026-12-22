@@ -20,6 +20,12 @@
 
 
 
+## 📝 22.12.2026 · 280 Beschreibungen passen wieder zur Ware (2026-12-22)
+Nach der Titel-Runde nannten 280 Texte noch den alten Namen oder eine andere Ware. Alle nach Bild und Datenblatt neu geschrieben, live zurückgelesen, feste Bausteine unverändert; Abnahme: 40 Stichproben, 1 Fehler (Seifenspender), behoben. Werkzeug `automation/beschreibung_ersetzen.py` (Rückweg `--zurueck`), Selbsttest täglich. Bericht `dropship/beschreibung-altname-2212/BERICHT.md`.
+- Auf Entwurf (7, Tag `sicherheit-pruefen`, `entwurf_2212.txt`): GPS-Tracker mit Mithörfunktion, 2 Kugelhauben für Katzen, Schleifer-Grundplatte mit Sägeblatt-Angabe, Elektrolyse-Sprühflasche, Lockenstab ohne geklärten Stecker, Schlüsselrohling ohne Fahrzeugangabe.
+- **Lehre: Erst das Lesen des ganzen Datenblatts zeigt die Gefahr** (Mithören, Sägeblatt); Titel und Text verschwiegen sie. Solche Sätze gehören als Muster in ein Importer-Tor, das das CJ-Datenblatt liest.
+- Offen: falsche Faktenblöcke (Keramik als «Stein», PVC als «Leder»), Optionen, Fremdmarken auf Bildern, französische Texte von 15452919366017 und 15496271495553.
+
 ## 🏷️ 22.12.2026 · Ein-Wort-Titel: 483 Produkte haben wieder einen richtigen Namen (2026-12-22)
 «Schuhe», «Kleidungsstück», «Produkt 12»: 499 aktive Produkte hatten einen Titel aus einem Wort. 477 + 6 Titel nach Bild und CJ-Datenblatt geschrieben, von einer unabhängigen Abnahme alle live zurückgelesen, 0 Dubletten unter 67'891. Rückweg `automation/einwort_titel.py --zurueck`. Neu: Importer-Tor `automation/lib/einwort_tor.mjs` in 3 Importern, Wache EINWORT-TITEL täglich (0 von 1'818 Neuimporten in 48 h).
 - Auf Entwurf (14, alle mit Tag, nichts gelöscht): Mikrofon mit SHURE-, Ball mit adidas/FIFA- und Leine mit flexi-Aufdruck, CPAP-Maske, Fussheber-Orthese, Gipsschuh, Kontaktlinsen-Zubehör; dazu aus der Restliste Lungentropfen, Zahnstreifen (Datenblatt 6 % Wasserstoffperoxid), Kindersitzerhöhung ohne Zulassung, Zigarrenschneider, Haarwuchs-Spray, Ultraschallgerät fürs Gesicht, Teleskop mit Richtmikrofon (`entwurf_2212.txt`).

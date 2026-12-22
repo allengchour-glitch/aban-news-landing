@@ -25259,3 +25259,12 @@ elastischer-stuhlhusse-aus-seersucker-073280	1467058765470765056	16	10.09	ok	lan
 high-speed-laser-auto-26b564	9DF150B5-0B89-41D4-8E83-46FC24D4BFEB	7	6.42	ok	landeseite
 herren-fleece-weste-mit-futterung-625200	2608110028251625800	16	11.50	ok	landeseite
 gestrickte-decke-im-landhausstil-091840	1466767055872200704	16	9.29	ok	landeseite
+elektronische-bausteine-fur-kleine-forscher-fdf50a	0E12D25B-4B37-493B-9DC6-EB0AE5E2A9EB	7	8.38	ok	landeseite
+kinder-spielzeugauto-mit-sound-licht-abc7f1	0617BD43-81DD-4EDC-9D7B-C5D49FBCC136	7	14.29	ok	landeseite
+herren-kapuzenpullover-mit-reissverschluss-616100	2608110000381616700	16	11.76	ok	landeseite
+diy-diamant-bild-kissenbezug-571904	1465136015596457984	16	8.92	ok	landeseite
+herren-mantel-wasserfest-wattiert-612000	2608101448101612700	16	13.45	ok	landeseite
+3-teiliges-lenkrad-set-aus-wolle-998835	06AFE196-6230-4D77-BEE5-7FA9CA2072BC	16	8.74	ok	landeseite
+gepolstertes-kissen-mit-kontrastfarben-302400	1464865695127965696	16	11.76	ok	landeseite
+mech-warrior-roboter-mit-fernbedienung-33ca04	5F5E0448-DDDF-46E3-9C7A-49FC84AA853C	7	40.14	ok	landeseite
+herren-wildleder-look-ubergangsjacke-613700	2607221001011614400	16	11.50	ok	landeseite

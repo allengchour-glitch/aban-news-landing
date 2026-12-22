@@ -34,3 +34,8 @@ Angaben, die nicht zusammenpassen:
 - Lieferumfang/Stückzahl unklar: nr 29, 33, 66, 116, 238, 254.
 - Faktenblock/Optionen falsch: nr 25 («Stein» statt Keramik), 56 («Leder» ohne Beleg), 62, 76, 99 («0 × 50»), 110, 111, 119.
 - Ratgeber-Link im Baustein passt nicht: 15453745054081 (T-Shirt verlinkt Hemden-Ratgeber).
+
+## Unabhängige Abnahme (22.12.2026)
+- Alle 280 live mit eigener Zerlegung gegen `sicherung.jsonl` geprüft: Bausteine gleich, Titel, Handle, Status, SEO-Titel unverändert. Selbsttest 124/124, Mutationsprobe 64/64, Rückweg-Trockenlauf an 3 Produkten ok.
+- 40 zufällige gegen Bild und Datenblatt: 1 Fehler, behoben (`geprueft_4_abnahme.jsonl`): nr 178 (15452677767553) Seifenspender nannte die Lotionpumpe der Eulen-Modelle; das Eichhörnchen hat laut Bild und Lieferantenname eine Schaumpumpe.
+- Zusätzlich offen: nr 170 (15500202377601) Lockenstab: Artikelnummer ohne Variante, Bild zeigt US-Stecker, Stecker/Durchmesser/Farbe unklar. nr 178: Faktenblock «Kunststoff», Lieferantenname «Ceramic». nr 8: ob eine SIM-Karte nötig ist, steht nirgends.

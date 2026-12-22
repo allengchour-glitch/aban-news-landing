@@ -157,6 +157,9 @@ PRUEFUNGEN = [
     ("EINWORT-TITEL-TEST", ["python3", "automation/einwort_titel.py", "--selbsttest"], "exit", "--selbsttest"),
     ("EINWORT-TITEL-MUTATION", ["python3", "automation/einwort_titel.py", "--mutation"], "exit", "--mutation"),
     ("EINWORT-TOR-TEST", [NODE, "automation/lib/einwort_tor_test.mjs"], "exit", "_test.mjs"),
+    # 22.12.2026 Verkaufstext nach der Titel-Runde (dropship/beschreibung-altname-2212/BERICHT.md): hermetischer Test von beschreibung_ersetzen.py (Zerlegen frei/fest,
+    # Tore, Rückweg; kein Netz). Geschrieben wird nur von Hand (--schreiben mit geprüfter Datei).
+    ("BESCHREIBUNG-ERSETZEN-TEST", ["python3", "automation/beschreibung_ersetzen.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),
