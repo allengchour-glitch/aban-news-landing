@@ -119,24 +119,22 @@
   "pid": "15448936743297",
   "titel": "7-Farben LED Lichttherapie Maske",
   "handle": "7-farben-led-lichttherapie-maske-603300",
-  "n": 3,
+  "n": 2,
   "codes": {
-   "Europäischer Standard, Weiss": "EU",
-   "Nationaler Standard, Weiss": null,
-   "Australische Norm, Weiss": "AU"
+   "Weiss": null,
+   "Nationaler Standard, Weiss": "CN"
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/56065481277825"
-  ],
-  "weg_werte": [
-   "Australische Norm, Weiss"
-  ],
-  "reihenfolge": [
-   "gid://shopify/ProductVariant/56065481179521",
    "gid://shopify/ProductVariant/56065481245057"
   ],
-  "eu_bleibt": 1
+  "weg_werte": [
+   "Nationaler Standard, Weiss"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/56065481179521"
+  ],
+  "eu_bleibt": 0
  },
  {
   "pid": "15449425379713",
@@ -818,29 +816,25 @@
   "pid": "15480283627905",
   "titel": "Full HD Smart Home Beamer Tragbar",
   "handle": "full-hd-smart-home-beamer-tragbar-614900",
-  "n": 6,
+  "n": 4,
   "codes": {
-   "Mittlere Stärke / Android 4K Full‑HD-Version": null,
-   "Mittlere Stärke / Gleiche Bildschirm‑Version": null,
    "Europäischer Standard / Android 4K Full‑HD-Version": "EU",
    "Europäischer Standard / Gleiche Bildschirm‑Version": "EU",
-   "Australische Norm / Android 4K Full‑HD-Version": "AU",
-   "Australische Norm / Gleiche Bildschirm‑Version": "AU"
+   "Mittlere Stärke / Android 4K Full‑HD-Version": "CN",
+   "Mittlere Stärke / Gleiche Bildschirm‑Version": "CN"
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/68405782184327",
-   "gid://shopify/ProductVariant/68405782217095"
+   "gid://shopify/ProductVariant/68405782053255",
+   "gid://shopify/ProductVariant/68405782086023"
   ],
   "weg_werte": [
-   "Australische Norm / Android 4K Full‑HD-Version",
-   "Australische Norm / Gleiche Bildschirm‑Version"
+   "Mittlere Stärke / Android 4K Full‑HD-Version",
+   "Mittlere Stärke / Gleiche Bildschirm‑Version"
   ],
   "reihenfolge": [
    "gid://shopify/ProductVariant/68405782118791",
-   "gid://shopify/ProductVariant/68405782151559",
-   "gid://shopify/ProductVariant/68405782053255",
-   "gid://shopify/ProductVariant/68405782086023"
+   "gid://shopify/ProductVariant/68405782151559"
   ],
   "eu_bleibt": 2
  },
@@ -1758,24 +1752,23 @@
   "pid": "15497440231809",
   "titel": "Thermostatisches Schmelzgerät mit Alutopf",
   "handle": "thermostatisches-schmelzgerat-mit-alutopf-709312",
-  "n": 4,
+  "n": 3,
   "codes": {
-   "220V Landesstandard": null,
    "220V Eurostecker": "EU",
-   "220V England-Stecker": "UK",
-   "Andere Stecker Bemerkungen": null
+   "220V Landesstandard": "CN",
+   "Andere Stecker Bemerkungen": "ANDERE"
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/67948168839559"
-  ],
-  "weg_werte": [
-   "220V England-Stecker"
-  ],
-  "reihenfolge": [
-   "gid://shopify/ProductVariant/67948168806791",
    "gid://shopify/ProductVariant/67948168774023",
    "gid://shopify/ProductVariant/67948168872327"
+  ],
+  "weg_werte": [
+   "220V Landesstandard",
+   "Andere Stecker Bemerkungen"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948168806791"
   ],
   "eu_bleibt": 1
  },
@@ -2126,25 +2119,20 @@
   "pid": "15503845458305",
   "titel": "UV-Lampe für Wimpernkleber",
   "handle": "uv-lampe-fur-wimpernkleber-604100",
-  "n": 4,
+  "n": 2,
   "codes": {
    "Europäischer Standard": "EU",
-   "Australische Norm": "AU",
-   "Alltagsregeln": null,
-   "Koreanischer Standard": "KR"
+   "Alltagsregeln": "JP"
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/68122761200007",
-   "gid://shopify/ProductVariant/68122761265543"
+   "gid://shopify/ProductVariant/68122761232775"
   ],
   "weg_werte": [
-   "Australische Norm",
-   "Koreanischer Standard"
+   "Alltagsregeln"
   ],
   "reihenfolge": [
-   "gid://shopify/ProductVariant/68122761167239",
-   "gid://shopify/ProductVariant/68122761232775"
+   "gid://shopify/ProductVariant/68122761167239"
   ],
   "eu_bleibt": 1
  },
@@ -2638,25 +2626,20 @@
   "pid": "15522211561857",
   "titel": "3D Holographischer LED-Projektor",
   "handle": "3d-holographischer-led-projektor-219840",
-  "n": 4,
+  "n": 2,
   "codes": {
-   "Nationale Norm": null,
    "Europäische Norm": "EU",
-   "Amerikanische Norm": "US",
-   "Britische Norm": "UK"
+   "Nationale Norm": "CN"
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/68122752352647",
-   "gid://shopify/ProductVariant/68122752385415"
+   "gid://shopify/ProductVariant/68122752287111"
   ],
   "weg_werte": [
-   "Amerikanische Norm",
-   "Britische Norm"
+   "Nationale Norm"
   ],
   "reihenfolge": [
-   "gid://shopify/ProductVariant/68122752319879",
-   "gid://shopify/ProductVariant/68122752287111"
+   "gid://shopify/ProductVariant/68122752319879"
   ],
   "eu_bleibt": 1
  },
@@ -2678,52 +2661,58 @@
   "pid": "15523905241473",
   "titel": "6L Mini-Kühlschrank für Getränke",
   "handle": "6l-mini-kuhlschrank-fur-getranke-629400",
-  "n": 27,
+  "n": 21,
   "codes": {
-   "Weiss / USB": null,
-   "Weiss / National Standard": null,
-   "Weiss / Sundial": null,
    "Weiss / European Standard": "EU",
-   "Weiss / Australian Regulations": "AU",
-   "Rosa / USB": null,
-   "Rosa / National Standard": null,
-   "Rosa / Sundial": null,
    "Rosa / European Standard": "EU",
-   "Rosa / Australian Regulations": "AU",
-   "Grau / USB": null,
-   "Grau / National Standard": null,
-   "Grau / Sundial": null,
    "Grau / European Standard": "EU",
-   "Grau / Australian Regulations": "AU",
-   "Innenlampe Weiss / National Standard": null,
-   "Innenlampe Weiss / Sundial": null,
    "Innenlampe Weiss / European Standard": "EU",
-   "Innenlampe Weiss / Australian Regulations": "AU",
-   "Innenlicht Rosa / National Standard": null,
-   "Innenlicht Rosa / Sundial": null,
    "Innenlicht Rosa / European Standard": "EU",
-   "Innenlicht Rosa / Australian Regulations": "AU",
-   "Innenlampe Grau / National Standard": null,
-   "Innenlampe Grau / Sundial": null,
    "Innenlampe Grau / European Standard": "EU",
-   "Innenlampe Grau / Australian Regulations": "AU"
+   "Weiss / USB": null,
+   "Weiss / National Standard": "CN",
+   "Weiss / Sundial": "JP",
+   "Rosa / USB": null,
+   "Rosa / National Standard": "CN",
+   "Rosa / Sundial": "JP",
+   "Grau / USB": null,
+   "Grau / National Standard": "CN",
+   "Grau / Sundial": "JP",
+   "Innenlampe Weiss / National Standard": "CN",
+   "Innenlampe Weiss / Sundial": "JP",
+   "Innenlicht Rosa / National Standard": "CN",
+   "Innenlicht Rosa / Sundial": "JP",
+   "Innenlampe Grau / National Standard": "CN",
+   "Innenlampe Grau / Sundial": "JP"
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/67948170969479",
-   "gid://shopify/ProductVariant/67948171133319",
-   "gid://shopify/ProductVariant/67948171297159",
-   "gid://shopify/ProductVariant/67948171428231",
-   "gid://shopify/ProductVariant/67948171559303",
-   "gid://shopify/ProductVariant/67948171690375"
+   "gid://shopify/ProductVariant/67948170871175",
+   "gid://shopify/ProductVariant/67948170903943",
+   "gid://shopify/ProductVariant/67948171035015",
+   "gid://shopify/ProductVariant/67948171067783",
+   "gid://shopify/ProductVariant/67948171198855",
+   "gid://shopify/ProductVariant/67948171231623",
+   "gid://shopify/ProductVariant/67948171329927",
+   "gid://shopify/ProductVariant/67948171362695",
+   "gid://shopify/ProductVariant/67948171460999",
+   "gid://shopify/ProductVariant/67948171493767",
+   "gid://shopify/ProductVariant/67948171592071",
+   "gid://shopify/ProductVariant/67948171624839"
   ],
   "weg_werte": [
-   "Weiss / Australian Regulations",
-   "Rosa / Australian Regulations",
-   "Grau / Australian Regulations",
-   "Innenlampe Weiss / Australian Regulations",
-   "Innenlicht Rosa / Australian Regulations",
-   "Innenlampe Grau / Australian Regulations"
+   "Weiss / National Standard",
+   "Weiss / Sundial",
+   "Rosa / National Standard",
+   "Rosa / Sundial",
+   "Grau / National Standard",
+   "Grau / Sundial",
+   "Innenlampe Weiss / National Standard",
+   "Innenlampe Weiss / Sundial",
+   "Innenlicht Rosa / National Standard",
+   "Innenlicht Rosa / Sundial",
+   "Innenlampe Grau / National Standard",
+   "Innenlampe Grau / Sundial"
   ],
   "reihenfolge": [
    "gid://shopify/ProductVariant/67948170936711",
@@ -2733,20 +2722,8 @@
    "gid://shopify/ProductVariant/67948171526535",
    "gid://shopify/ProductVariant/67948171657607",
    "gid://shopify/ProductVariant/67948170838407",
-   "gid://shopify/ProductVariant/67948170871175",
-   "gid://shopify/ProductVariant/67948170903943",
    "gid://shopify/ProductVariant/67948171002247",
-   "gid://shopify/ProductVariant/67948171035015",
-   "gid://shopify/ProductVariant/67948171067783",
-   "gid://shopify/ProductVariant/67948171166087",
-   "gid://shopify/ProductVariant/67948171198855",
-   "gid://shopify/ProductVariant/67948171231623",
-   "gid://shopify/ProductVariant/67948171329927",
-   "gid://shopify/ProductVariant/67948171362695",
-   "gid://shopify/ProductVariant/67948171460999",
-   "gid://shopify/ProductVariant/67948171493767",
-   "gid://shopify/ProductVariant/67948171592071",
-   "gid://shopify/ProductVariant/67948171624839"
+   "gid://shopify/ProductVariant/67948171166087"
   ],
   "eu_bleibt": 6
  },
@@ -2830,39 +2807,31 @@
   "pid": "16604904325511",
   "titel": "Funk-Türklingel",
   "handle": "funk-turklingel-38e626",
-  "n": 9,
+  "n": 5,
   "codes": {
-   "UK / Modell 3": "UK",
-   "CH / Modell 4": "EU",
-   "UK / Modell 2": "UK",
-   "CH / Modell 2": "EU",
-   "UK / Modell 4": "UK",
-   "CH / Modell 1": "EU",
-   "Herz / Stil": null,
-   "CH / Modell 3": "EU",
-   "UK / Modell 1": "UK"
+   "CH / Modell 4": "CN",
+   "CH / Modell 2": "CN",
+   "CH / Modell 1": "CN",
+   "CH / Modell 3": "CN",
+   "Herz / Stil": null
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/67874431631751",
-   "gid://shopify/ProductVariant/67874431697287",
-   "gid://shopify/ProductVariant/67874431762823",
-   "gid://shopify/ProductVariant/67874431893895"
-  ],
-  "weg_werte": [
-   "UK / Modell 3",
-   "UK / Modell 2",
-   "UK / Modell 4",
-   "UK / Modell 1"
-  ],
-  "reihenfolge": [
    "gid://shopify/ProductVariant/67874431664519",
    "gid://shopify/ProductVariant/67874431730055",
    "gid://shopify/ProductVariant/67874431795591",
-   "gid://shopify/ProductVariant/67874431861127",
+   "gid://shopify/ProductVariant/67874431861127"
+  ],
+  "weg_werte": [
+   "CH / Modell 4",
+   "CH / Modell 2",
+   "CH / Modell 1",
+   "CH / Modell 3"
+  ],
+  "reihenfolge": [
    "gid://shopify/ProductVariant/67874431828359"
   ],
-  "eu_bleibt": 4
+  "eu_bleibt": 0
  },
  {
   "pid": "16604925821319",
@@ -4270,38 +4239,32 @@
   "pid": "16815843213703",
   "titel": "Kavitations- und Ultraschall-Körperpflegegerät",
   "handle": "kavitations-und-ultraschall-korperpflegegerat-0c0d72",
-  "n": 9,
+  "n": 6,
   "codes": {
-   "EU OPP-Beutel": "EU",
-   "US OPP-Beutel": "US",
-   "US 2-Stlg.": null,
-   "UK 2-Stlg.": null,
-   "EU 2-Stlg.": null,
-   "UK OPP-Beutel": "UK",
-   "AU OPP-Beutel": "AU",
+   "OPP-Beutel": "EU",
    "EU": "EU",
-   "AU 2-Stlg.": null
+   "US 2-Stlg.": "US",
+   "UK 2-Stlg.": "UK",
+   "2-Stlg.": "EU",
+   "AU 2-Stlg.": "AU"
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/68614489899399",
-   "gid://shopify/ProductVariant/68614490030471",
-   "gid://shopify/ProductVariant/68614490063239"
+   "gid://shopify/ProductVariant/68614489932167",
+   "gid://shopify/ProductVariant/68614489964935",
+   "gid://shopify/ProductVariant/68614490128775"
   ],
   "weg_werte": [
-   "US OPP-Beutel",
-   "UK OPP-Beutel",
-   "AU OPP-Beutel"
+   "US 2-Stlg.",
+   "UK 2-Stlg.",
+   "AU 2-Stlg."
   ],
   "reihenfolge": [
    "gid://shopify/ProductVariant/68614489866631",
    "gid://shopify/ProductVariant/68614490096007",
-   "gid://shopify/ProductVariant/68614489932167",
-   "gid://shopify/ProductVariant/68614489964935",
-   "gid://shopify/ProductVariant/68614489997703",
-   "gid://shopify/ProductVariant/68614490128775"
+   "gid://shopify/ProductVariant/68614489997703"
   ],
-  "eu_bleibt": 2
+  "eu_bleibt": 3
  },
  {
   "pid": "16817411359111",
@@ -4435,6 +4398,736 @@
   "reihenfolge": [
    "gid://shopify/ProductVariant/68633678446983",
    "gid://shopify/ProductVariant/68633678578055"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "15500203655553",
+  "titel": "Professioneller Glätteisen und Lockenstab",
+  "handle": "professioneller-glatteisen-und-lockenstab-341504",
+  "n": 2,
+  "codes": {
+   "Europa Stecker": "EU",
+   "Schöner Stecker": "US"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948420170119"
+  ],
+  "weg_werte": [
+   "Schöner Stecker"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948420137351"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "15448831426945",
+  "titel": "Sun X7Max Nagel-Phototherapiegerät 180W",
+  "handle": "sun-x7max-nagel-phototherapiegerat-180w-251136",
+  "n": 4,
+  "codes": {
+   "Weiss-EU": "EU",
+   "Weiss, Andere Spezifikationen Stecker": "ANDERE",
+   "Weiss x2pack-EU": "EU",
+   "Weiss x2pack-Andere Spezifikationen Stecker": "ANDERE"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/56063842320769",
+   "gid://shopify/ProductVariant/56063842484609"
+  ],
+  "weg_werte": [
+   "Weiss, Andere Spezifikationen Stecker",
+   "Weiss x2pack-Andere Spezifikationen Stecker"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/56063842288001",
+   "gid://shopify/ProductVariant/56063842451841"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "15506287624577",
+  "titel": "Beheizbarer Futternapf mit Temperaturkontrolle",
+  "handle": "beheizbarer-futternapf-mit-temperaturkontrolle-933376",
+  "n": 6,
+  "codes": {
+   "Weiss / EU": "EU",
+   "Weiss / PSE": "JP",
+   "Armeegrün / EU": "EU",
+   "Armeegrün / PSE": "JP",
+   "Blau / EU": "EU",
+   "Blau / PSE": "JP"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68122532086151",
+   "gid://shopify/ProductVariant/68122532151687",
+   "gid://shopify/ProductVariant/68122532217223"
+  ],
+  "weg_werte": [
+   "Weiss / PSE",
+   "Armeegrün / PSE",
+   "Blau / PSE"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68122532053383",
+   "gid://shopify/ProductVariant/68122532118919",
+   "gid://shopify/ProductVariant/68122532184455"
+  ],
+  "eu_bleibt": 3
+ },
+ {
+  "pid": "15508365836673",
+  "titel": "LED-Gesichtsmaske mit 7 Farben",
+  "handle": "led-gesichtsmaske-mit-7-farben-2b0bf3",
+  "n": 3,
+  "codes": {
+   "EU / 7 Farben": "EU",
+   "EU / Gold": "EU",
+   "GB / 7 Farben": "UK"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948430557575"
+  ],
+  "weg_werte": [
+   "GB / 7 Farben"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948430492039",
+   "gid://shopify/ProductVariant/67948430524807"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "15520388514177",
+  "titel": "Nano Ionic Gesichtsbedampfer",
+  "handle": "nano-ionic-gesichtsbedampfer-bd27fb",
+  "n": 2,
+  "codes": {
+   "EU": "EU",
+   "CH": "CN"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948366463367"
+  ],
+  "weg_werte": [
+   "CH"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948366430599"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "15520405913985",
+  "titel": "Intelligente UV/LED Nagellampe mit Heizfunktion",
+  "handle": "intelligente-uv-led-nagellampe-mit-heizfunktio-085440",
+  "n": 4,
+  "codes": {
+   "45US": "US",
+   "45EU": "EU",
+   "66US": "US",
+   "66EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948431147399",
+   "gid://shopify/ProductVariant/67948431212935"
+  ],
+  "weg_werte": [
+   "45US",
+   "66US"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948431180167",
+   "gid://shopify/ProductVariant/67948431245703"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "15522039628161",
+  "titel": "Smart WLAN Video-Türklingel mit Gegensprechanlage",
+  "handle": "smart-wlan-video-turklingel-mit-gegensprechanl-a9ac65",
+  "n": 8,
+  "codes": {
+   "Set 4 AU": "AU",
+   "Set 5 EU": null,
+   "Schwarz": null,
+   "Set 3 EU": "EU",
+   "Set 2 EU": "EU",
+   "Set 4 EU": "EU",
+   "Set 1": null,
+   "Set 4 US": "US"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68462276936071",
+   "gid://shopify/ProductVariant/68462277165447"
+  ],
+  "weg_werte": [
+   "Set 4 AU",
+   "Set 4 US"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68462277034375",
+   "gid://shopify/ProductVariant/68462277067143",
+   "gid://shopify/ProductVariant/68462277099911",
+   "gid://shopify/ProductVariant/68462276968839",
+   "gid://shopify/ProductVariant/68462277001607",
+   "gid://shopify/ProductVariant/68462277132679"
+  ],
+  "eu_bleibt": 3
+ },
+ {
+  "pid": "15522128888193",
+  "titel": "Instant-Heisswasserspender für Zuhause & Unterwegs",
+  "handle": "instant-heisswasserspender-fur-zuhause-unterwe-670720",
+  "n": 4,
+  "codes": {
+   "Schwarz / EU": "EU",
+   "Schwarz / CH": "CN",
+   "Grün / EU": "EU",
+   "Grün / CH": "CN"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67874101559687",
+   "gid://shopify/ProductVariant/67874101625223"
+  ],
+  "weg_werte": [
+   "Schwarz / CH",
+   "Grün / CH"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67874101526919",
+   "gid://shopify/ProductVariant/67874101592455"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "16603586691463",
+  "titel": "Dimmbare Kerzenlampe mit Timer",
+  "handle": "dimmbare-kerzenlampe-mit-timer-605200",
+  "n": 2,
+  "codes": {
+   "EU": "EU",
+   "Japen": "JP"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68122659160455"
+  ],
+  "weg_werte": [
+   "Japen"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68122659127687"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "16605037822343",
+  "titel": "Takoyaki-Gerät für Teigbällchen, elektrisch",
+  "handle": "octopus-kleine-kugelmaschine-1eb4f4",
+  "n": 2,
+  "codes": {
+   "EU": "EU",
+   "CH": "CN"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948181586311"
+  ],
+  "weg_werte": [
+   "CH"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948181553543"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "16614287540615",
+  "titel": "Vakuumversiegelungsmaschine für Lebensmittel",
+  "handle": "vakuumversiegelungsmaschine-fur-lebensmittel-ec7642",
+  "n": 4,
+  "codes": {
+   "Orange / EU": "EU",
+   "Grün / CHN": "CN",
+   "Orange / CHN": "CN",
+   "Grün / EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68122555613575",
+   "gid://shopify/ProductVariant/68122555646343"
+  ],
+  "weg_werte": [
+   "Grün / CHN",
+   "Orange / CHN"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68122555580807",
+   "gid://shopify/ProductVariant/68122555679111"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "16743536951687",
+  "titel": "Tischlampe mit Dimmfunktion",
+  "handle": "tischlampe-mit-dimmfunktion-847744",
+  "n": 2,
+  "codes": {
+   "EU": "EU",
+   "Sundial": "JP"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68346082263431"
+  ],
+  "weg_werte": [
+   "Sundial"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68346082230663"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "16775645954439",
+  "titel": "Mini tragbarer Silikon-Kessel 600 ml",
+  "handle": "mini-tragbarer-silikon-kessel-600-ml-276224",
+  "n": 2,
+  "codes": {
+   "EU": "EU",
+   "Dreiecksstecker": "CN"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68480385024391"
+  ],
+  "weg_werte": [
+   "Dreiecksstecker"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68480384991623"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "16805964415367",
+  "titel": "Gesichtspflegegerät mit Mikro-Strom, Vibration & LED",
+  "handle": "gesichtspflegegerat-mit-mikro-strom-vibration-a845e8",
+  "n": 2,
+  "codes": {
+   "EU": "EU",
+   "CH": "CN"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68565922283911"
+  ],
+  "weg_werte": [
+   "CH"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68565922251143"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "16808312275335",
+  "titel": "Laser-Haarentfernungsgerät für Ganzkörper",
+  "handle": "laser-haarentfernungsgerat-fur-ganzkorper-885632",
+  "n": 18,
+  "codes": {
+   "Perlweiß 500000 Haare / Nationale Bestimmungen": "CN",
+   "Dunkelgrün 500000 Haare / Nationale Bestimmungen": "CN",
+   "Perlweiß 1 Million Haare / Nationale Bestimmungen": "CN",
+   "Dunkelgrün 1 Million Runden / Nationale Bestimmungen": "CN",
+   "Weiß Zweite Generation 9 Spe / Nationale Bestimmungen": "CN",
+   "Blau Zweite Generation 9 Spee / Nationale Bestimmungen": "CN",
+   "Grün Zweite Generation 9 Spe / Nationale Bestimmungen": "CN",
+   "Platin Drei Generationen / Nationale Bestimmungen": "CN",
+   "Weiß Vierte Generation / Nationale Bestimmungen": "CN",
+   "Blau Zweite Generation 9 Spee / EU": "EU",
+   "Dunkelgrün 1 Million Runden / EU": "EU",
+   "Dunkelgrün 500000 Haare / EU": "EU",
+   "Grün Zweite Generation 9 Spe / EU": "EU",
+   "Perlweiß 500000 Haare / EU": "EU",
+   "Perlweiß 1 Million Haare / EU": "EU",
+   "Platin Drei Generationen / EU": "EU",
+   "Weiß Vierte Generation / EU": "EU",
+   "Weiß Zweite Generation 9 Spe / EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68575332761991",
+   "gid://shopify/ProductVariant/68575332794759",
+   "gid://shopify/ProductVariant/68575332827527",
+   "gid://shopify/ProductVariant/68575332860295",
+   "gid://shopify/ProductVariant/68575332893063",
+   "gid://shopify/ProductVariant/68575332925831",
+   "gid://shopify/ProductVariant/68575332958599",
+   "gid://shopify/ProductVariant/68575332991367",
+   "gid://shopify/ProductVariant/68575333024135"
+  ],
+  "weg_werte": [
+   "Perlweiß 500000 Haare / Nationale Bestimmungen",
+   "Dunkelgrün 500000 Haare / Nationale Bestimmungen",
+   "Perlweiß 1 Million Haare / Nationale Bestimmungen",
+   "Dunkelgrün 1 Million Runden / Nationale Bestimmungen",
+   "Weiß Zweite Generation 9 Spe / Nationale Bestimmungen",
+   "Blau Zweite Generation 9 Spee / Nationale Bestimmungen",
+   "Grün Zweite Generation 9 Spe / Nationale Bestimmungen",
+   "Platin Drei Generationen / Nationale Bestimmungen",
+   "Weiß Vierte Generation / Nationale Bestimmungen"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68575333056903",
+   "gid://shopify/ProductVariant/68575333089671",
+   "gid://shopify/ProductVariant/68575333122439",
+   "gid://shopify/ProductVariant/68575333155207",
+   "gid://shopify/ProductVariant/68575333187975",
+   "gid://shopify/ProductVariant/68575333220743",
+   "gid://shopify/ProductVariant/68575333253511",
+   "gid://shopify/ProductVariant/68575333286279",
+   "gid://shopify/ProductVariant/68575333319047"
+  ],
+  "eu_bleibt": 9
+ },
+ {
+  "pid": "16815759327623",
+  "titel": "Lichtbasiertes Haarentfernungsgerät",
+  "handle": "lichtbasiertes-haarentfernungsgerat-403478",
+  "n": 4,
+  "codes": {
+   "Gold / CH": "CN",
+   "Weiss / EU": "EU",
+   "Gold / EU": "EU",
+   "Weiss / CH": "CN"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68614488129927",
+   "gid://shopify/ProductVariant/68614488228231"
+  ],
+  "weg_werte": [
+   "Gold / CH",
+   "Weiss / CH"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68614488162695",
+   "gid://shopify/ProductVariant/68614488195463"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "15455532188033",
+  "titel": "Ultraschall-Aromadiffuser",
+  "handle": "ultraschall-aromadiffuser-801920",
+  "n": 4,
+  "codes": {
+   "Grün / EU": "EU",
+   "Grün / Sonnenuhr": "JP",
+   "Schwarz-Weiss / EU": "EU",
+   "Schwarz-Weiss / Sonnenuhr": "JP"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948033048967",
+   "gid://shopify/ProductVariant/67948033114503"
+  ],
+  "weg_werte": [
+   "Grün / Sonnenuhr",
+   "Schwarz-Weiss / Sonnenuhr"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948033016199",
+   "gid://shopify/ProductVariant/67948033081735"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "15455794266497",
+  "titel": "Wasserdichte Fahrradlampe für Nachtfahrten",
+  "handle": "wasserdichte-fahrradlampe-fur-nachtfahrten-a9004e",
+  "n": 24,
+  "codes": {
+   "Blau-AU-1": "AU",
+   "Blau-US-2": "US",
+   "Rot-UK-1": "UK",
+   "Blau-EU-1": "EU",
+   "Blau-UK-2": "UK",
+   "Blau-AU-2": "AU",
+   "Schwarz-AU-2": "AU",
+   "Rot-EU-1": "EU",
+   "Blau-UK-1": "UK",
+   "Schwarz-US-2": "US",
+   "Rot-US-1": "US",
+   "Blau-EU-2": "EU",
+   "Schwarz-US-1": "US",
+   "Schwarz-EU-1": "EU",
+   "Schwarz-EU-2": "EU",
+   "Blau-US-1": "US",
+   "Schwarz-UK-1": "UK",
+   "Schwarz-UK-2": "UK",
+   "Rot-EU-2": "EU",
+   "Schwarz-AU-1": "AU",
+   "Rot-AU-2": "AU",
+   "Rot-UK-2": "UK",
+   "Rot-US-2": "US",
+   "Rot-AU-1": "AU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/56069357928833",
+   "gid://shopify/ProductVariant/56069357961601",
+   "gid://shopify/ProductVariant/56069357994369",
+   "gid://shopify/ProductVariant/56069358059905",
+   "gid://shopify/ProductVariant/56069358092673",
+   "gid://shopify/ProductVariant/56069358125441",
+   "gid://shopify/ProductVariant/56069358190977",
+   "gid://shopify/ProductVariant/56069358223745",
+   "gid://shopify/ProductVariant/56069358256513",
+   "gid://shopify/ProductVariant/56069358322049",
+   "gid://shopify/ProductVariant/56069358420353",
+   "gid://shopify/ProductVariant/56069358453121",
+   "gid://shopify/ProductVariant/56069358485889",
+   "gid://shopify/ProductVariant/56069358551425",
+   "gid://shopify/ProductVariant/56069358584193",
+   "gid://shopify/ProductVariant/56069358616961",
+   "gid://shopify/ProductVariant/56069358649729",
+   "gid://shopify/ProductVariant/56069358682497"
+  ],
+  "weg_werte": [
+   "Blau-AU-1",
+   "Blau-US-2",
+   "Rot-UK-1",
+   "Blau-UK-2",
+   "Blau-AU-2",
+   "Schwarz-AU-2",
+   "Blau-UK-1",
+   "Schwarz-US-2",
+   "Rot-US-1",
+   "Schwarz-US-1",
+   "Blau-US-1",
+   "Schwarz-UK-1",
+   "Schwarz-UK-2",
+   "Schwarz-AU-1",
+   "Rot-AU-2",
+   "Rot-UK-2",
+   "Rot-US-2",
+   "Rot-AU-1"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/56069358027137",
+   "gid://shopify/ProductVariant/56069358158209",
+   "gid://shopify/ProductVariant/56069358289281",
+   "gid://shopify/ProductVariant/56069358354817",
+   "gid://shopify/ProductVariant/56069358387585",
+   "gid://shopify/ProductVariant/56069358518657"
+  ],
+  "eu_bleibt": 6
+ },
+ {
+  "pid": "15479419699585",
+  "titel": "CDC68D Dual-Ladegerät für Totalstation-Akkus",
+  "handle": "cdc68d-dual-ladegerat-fur-totalstation-akkus-622100",
+  "n": 2,
+  "codes": {
+   "CDC68D CH Ladegerät / CH": "CN",
+   "CDC68D EU Ladegerät / EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67874140062087"
+  ],
+  "weg_werte": [
+   "CDC68D CH Ladegerät / CH"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67874140094855"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "15493854691713",
+  "titel": "Elektrischer Fleischwolf für den Haushalt",
+  "handle": "elektrischer-fleischwolf-fur-den-haushalt-607000",
+  "n": 10,
+  "codes": {
+   "5 Liter Fleischwolf / Nationalstandard": "CN",
+   "5 Liter Fleischwolf / Europastandard": "EU",
+   "2 Liter Fleischwolf / Nationalstandard": "CN",
+   "2 Liter Fleischwolf / Europastandard": "EU",
+   "2 Liter Glas-Fleischwolf / Nationalstandard": "CN",
+   "2 Liter Glas-Fleischwolf / Europastandard": "EU",
+   "3 Liter Fleischwolf / Nationalstandard": "CN",
+   "3 Liter Fleischwolf / Europastandard": "EU",
+   "3 L Glas-Fleischwolf / Nationalstandard": "CN",
+   "3 L Glas-Fleischwolf / Europastandard": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948179915143",
+   "gid://shopify/ProductVariant/67948179980679",
+   "gid://shopify/ProductVariant/67948180046215",
+   "gid://shopify/ProductVariant/67948180111751",
+   "gid://shopify/ProductVariant/67948180177287"
+  ],
+  "weg_werte": [
+   "5 Liter Fleischwolf / Nationalstandard",
+   "2 Liter Fleischwolf / Nationalstandard",
+   "2 Liter Glas-Fleischwolf / Nationalstandard",
+   "3 Liter Fleischwolf / Nationalstandard",
+   "3 L Glas-Fleischwolf / Nationalstandard"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948179947911",
+   "gid://shopify/ProductVariant/67948180013447",
+   "gid://shopify/ProductVariant/67948180078983",
+   "gid://shopify/ProductVariant/67948180144519",
+   "gid://shopify/ProductVariant/67948180210055"
+  ],
+  "eu_bleibt": 5
+ },
+ {
+  "pid": "15494693486977",
+  "titel": "Elektrischer Mini-Kochtopf mit Dampfgarer",
+  "handle": "elektrischer-mini-kochtopf-mit-dampfgarer-604400",
+  "n": 9,
+  "codes": {
+   "Grün / 1.8EU": "EU",
+   "Grün / 1.8US": "US",
+   "Grün / 1.8UK": "UK",
+   "Pfauenblau / 1.8EU": "EU",
+   "Pfauenblau / 1.8US": "US",
+   "Pfauenblau / 1.8UK": "UK",
+   "Beige / 1.8EU": "EU",
+   "Beige / 1.8US": "US",
+   "Beige / 1.8UK": "UK"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67822078722439",
+   "gid://shopify/ProductVariant/67822078755207",
+   "gid://shopify/ProductVariant/67822078820743",
+   "gid://shopify/ProductVariant/67822078853511",
+   "gid://shopify/ProductVariant/67822078919047",
+   "gid://shopify/ProductVariant/67822078951815"
+  ],
+  "weg_werte": [
+   "Grün / 1.8US",
+   "Grün / 1.8UK",
+   "Pfauenblau / 1.8US",
+   "Pfauenblau / 1.8UK",
+   "Beige / 1.8US",
+   "Beige / 1.8UK"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67822078689671",
+   "gid://shopify/ProductVariant/67822078787975",
+   "gid://shopify/ProductVariant/67822078886279"
+  ],
+  "eu_bleibt": 3
+ },
+ {
+  "pid": "15493852889473",
+  "titel": "Lockenstab mit negativen Ionen",
+  "handle": "lockenstab-mit-negativen-ionen-617900",
+  "n": 4,
+  "codes": {
+   "Lila Lockenstab": null,
+   "110 Flachstecker Lila": null,
+   "220 Rundstecker Lila": null,
+   "230 Lila": null
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948405752199",
+   "gid://shopify/ProductVariant/67948405817735"
+  ],
+  "weg_werte": [
+   "110 Flachstecker Lila",
+   "230 Lila"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948405784967",
+   "gid://shopify/ProductVariant/67948405719431"
+  ],
+  "eu_bleibt": 0
+ },
+ {
+  "pid": "16617716679047",
+  "titel": "8-Kanal-Mischpult mit USB und Bluetooth",
+  "handle": "8-kanal-mischpult-mit-usb-und-bluetooth-603400",
+  "n": 4,
+  "codes": {
+   "CT8 / Cyan": null,
+   "CT8 / Europa": "EU",
+   "CT8 / Ukraine": null,
+   "Modell 1 / Europa": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68122733478279",
+   "gid://shopify/ProductVariant/68122733543815"
+  ],
+  "weg_werte": [
+   "CT8 / Cyan",
+   "CT8 / Ukraine"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68122733511047",
+   "gid://shopify/ProductVariant/68122733576583"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "16734413193607",
+  "titel": "Wachsschmelzlampa mit Timer und Dimmfunktion",
+  "handle": "wachsschmelzlampa-mit-timer-und-dimmfunktion-609200",
+  "n": 2,
+  "codes": {
+   "YS": null,
+   "EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68311581065607"
+  ],
+  "weg_werte": [
+   "YS"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68311581098375"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "15495025197441",
+  "titel": "Multi-Port USB-Ladestecker 55W",
+  "handle": "multi-port-usb-ladestecker-55w-604800",
+  "n": 2,
+  "codes": {
+   "AS": null,
+   "EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67822073151879"
+  ],
+  "weg_werte": [
+   "AS"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67822073184647"
   ],
   "eu_bleibt": 1
  }

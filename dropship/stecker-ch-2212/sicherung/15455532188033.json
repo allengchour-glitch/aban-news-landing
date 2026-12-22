@@ -1,0 +1,301 @@
+{
+ "id": "gid://shopify/Product/15455532188033",
+ "title": "Ultraschall-Aromadiffuser",
+ "handle": "ultraschall-aromadiffuser-801920",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "geschenkwelt-alle",
+  "geschenkwelt-hochzeit",
+  "geschenkwelt-sie",
+  "geschenkwelt-unter50",
+  "haarstyling",
+  "kat-aroma",
+  "pflege",
+  "rueckhol-0907",
+  "sort-aroma-diffuser-duftlampen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Wellness & Aromatherapie",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser Ultraschall-Aromadiffuser ist ein elegantes Gerät für den Hausgebrauch, ideal für Räume bis 20 m². Er verfügt über eine Vase-ähnliche Form und arbeitet mit einer leisen Geräuschkulisse von 36 dB oder weniger.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ultraschall-Technologie für feine Aromaverteilung</li>\n<li>Wassermangel- und Stromausfall-Schutz</li>\n<li>Mechanische Fernbedienung für einfache Bedienung</li>\n<li>Einstellbare Farbvarianten: grün, schwarz und weiss</li>\n</ul>\n\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/magazin/welcher-aroma-diffuser-passt-zu-dir-guide-2026\">Welcher Aroma-Diffuser passt zu dir? Der ultimative Guide 2026 🌿</a>\n</div>\n\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/beste-aroma-diffuser-2026-kaufratgeber-schweiz\">Die besten Aroma-Diffuser 2026 — Kaufratgeber für die Schweiz</a>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17889047806337",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688352135",
+     "name": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688384903",
+     "name": "Schwarz-Weiss"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649413087623",
+   "name": "Leistung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688417671",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799688450439",
+     "name": "Sonnenuhr"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948033016199",
+   "title": "Grün / EU",
+   "sku": "CJJT117636003CX",
+   "position": 1,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949729309063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934381924743",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 925.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948033048967",
+   "title": "Grün / Sonnenuhr",
+   "sku": "CJJT117636005EV",
+   "position": 2,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Leistung",
+     "value": "Sonnenuhr"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949729309063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934381957511",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 925.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948033081735",
+   "title": "Schwarz-Weiss / EU",
+   "sku": "CJJT117636008HS",
+   "position": 3,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-Weiss"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69947545846145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934381990279",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 925.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948033114503",
+   "title": "Schwarz-Weiss / Sonnenuhr",
+   "sku": "CJJT117636010JQ",
+   "position": 4,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-Weiss"
+    },
+    {
+     "name": "Leistung",
+     "value": "Sonnenuhr"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69947545846145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934382023047",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 925.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

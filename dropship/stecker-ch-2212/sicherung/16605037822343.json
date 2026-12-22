@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/16605037822343",
+ "title": "Takoyaki-Gerät für Teigbällchen, elektrisch",
+ "handle": "octopus-kleine-kugelmaschine-1eb4f4",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kueche",
+  "neuheit",
+  "sort-grillpfannen-elektrogrills",
+  "sort-kuechengeraete",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Haushalt & Wohnen",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für das Training von kleinen Tieren bietet diese Maschine eine kompakte Lösung. Sie misst 285 × 275 × 75 mm und arbeitet mit 650 W Leistung bei 220 V. Der Kugeldurchmesser beträgt 40 mm und die Frequenz ist auf 50/60 Hz ausgelegt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>China-Stecker</li>\n<li>3 Köpfe</li>\n<li>Kugeldurchmesser 40 mm</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 295 g – 300 g (je nach Variante)</li>\n<li>\n<strong>Leistung:</strong> 650W</li>\n<li>\n<strong>Spannung:</strong> 220V</li>\n<li>\n<strong>Masse:</strong> 285 × 275 × 75mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19551009046919",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799874998663",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799875031431",
+     "name": "CH"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948181553543",
+   "title": "EU",
+   "sku": "CJJJCFKP00055-Red-EU",
+   "position": 1,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442513273223"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934530462087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "37.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948181586311",
+   "title": "CH",
+   "sku": "CJJJCFKP00055-Red-CH",
+   "position": 2,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CH"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442513273223"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934530494855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.01"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

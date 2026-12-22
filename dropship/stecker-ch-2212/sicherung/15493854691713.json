@@ -1,0 +1,671 @@
+{
+ "id": "gid://shopify/Product/15493854691713",
+ "title": "Elektrischer Fleischwolf für den Haushalt",
+ "handle": "elektrischer-fleischwolf-fur-den-haushalt-607000",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-kuechengeraete",
+  "sort-mixer-entsafter-fleischwolf",
+  "sort-mixer-entsafter-zerkleinerer",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser elektrische Fleischwolf ist ein leistungsstarkes Küchengerät, das dir die Zubereitung von Fleisch und Wurst erleichtert. Mit einer Nennspannung von 111V~240V und der Energieeffizienzstufe 1 ist er sowohl effizient als auch vielseitig. Er ist für Haushalte von 4-5 Personen geeignet und in verschiedenen Kapazitäten (2L, 3L, 5L) sowie Ausführungen (Edelstahl oder Glas) erhältlich. Die Bedienung ist semi-automatisch und das Gerät zeichnet sich durch seine geringe Geräuschentwicklung (36-45dB) aus.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Verstellbare Geschwindigkeit für präzise Ergebnisse</li>\n<li>Funktionen für Fleisch, Wurst und schnelles Knoblauchschälen</li>\n<li>Erhältlich in 2L, 3L und 5L Kapazität</li>\n<li>Gehäusematerial aus robustem Edelstahl</li>\n<li>Energieeffizienzstufe 1</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17937974755713",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799816704391",
+     "name": "5 Liter Fleischwolf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799816737159",
+     "name": "2 Liter Fleischwolf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799816769927",
+     "name": "2 Liter Glas-Fleischwolf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799816802695",
+     "name": "3 Liter Fleischwolf"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799816835463",
+     "name": "3 L Glas-Fleischwolf"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649435599239",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799816868231",
+     "name": "Nationalstandard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799816900999",
+     "name": "Europastandard"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948179915143",
+   "title": "5 Liter Fleischwolf / Nationalstandard",
+   "sku": "CJYD237503301AZ",
+   "position": 1,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "5 Liter Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Nationalstandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933524865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934528823687",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948179947911",
+   "title": "5 Liter Fleischwolf / Europastandard",
+   "sku": "CJYD237503304DW",
+   "position": 2,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "5 Liter Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Europastandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933524865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934528856455",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948179980679",
+   "title": "2 Liter Fleischwolf / Nationalstandard",
+   "sku": "CJYD237503305EV",
+   "position": 3,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "2 Liter Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Nationalstandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933787009"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934528889223",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180013447",
+   "title": "2 Liter Fleischwolf / Europastandard",
+   "sku": "CJYD237503308HS",
+   "position": 4,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "2 Liter Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Europastandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933787009"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934528921991",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180046215",
+   "title": "2 Liter Glas-Fleischwolf / Nationalstandard",
+   "sku": "CJYD237503309IR",
+   "position": 5,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "2 Liter Glas-Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Nationalstandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933655937"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934528954759",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180078983",
+   "title": "2 Liter Glas-Fleischwolf / Europastandard",
+   "sku": "CJYD237503312LO",
+   "position": 6,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "2 Liter Glas-Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Europastandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933655937"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934528987527",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180111751",
+   "title": "3 Liter Fleischwolf / Nationalstandard",
+   "sku": "CJYD237503313MN",
+   "position": 7,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "3 Liter Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Nationalstandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933557633"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934529020295",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180144519",
+   "title": "3 Liter Fleischwolf / Europastandard",
+   "sku": "CJYD237503316PK",
+   "position": 8,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "3 Liter Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Europastandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933557633"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934529053063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180177287",
+   "title": "3 L Glas-Fleischwolf / Nationalstandard",
+   "sku": "CJYD237503317QJ",
+   "position": 9,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "3 L Glas-Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Nationalstandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933590401"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934529085831",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948180210055",
+   "title": "3 L Glas-Fleischwolf / Europastandard",
+   "sku": "CJYD237503320TG",
+   "position": 10,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "3 L Glas-Fleischwolf"
+    },
+    {
+     "name": "Modell",
+     "value": "Europastandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478933590401"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934529118599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "35.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

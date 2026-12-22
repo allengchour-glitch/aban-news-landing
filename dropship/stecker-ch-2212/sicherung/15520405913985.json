@@ -1,0 +1,276 @@
+{
+ "id": "gid://shopify/Product/15520405913985",
+ "title": "Intelligente UV/LED Nagellampe mit Heizfunktion",
+ "handle": "intelligente-uv-led-nagellampe-mit-heizfunktio-085440",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "lampe",
+  "maniküre",
+  "naegel",
+  "nagel",
+  "nageldesign",
+  "sort-nagellampen-fraeser",
+  "sort-nagellampen-uv-led",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Nageldesign",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese hochmoderne UV/LED Nagellampe bringt Salonqualität direkt zu dir nach Hause oder ins Studio. Mit ihrer intelligenten Induktionsfunktion startet sie automatisch, sobald du deine Hand hineinlegst. Die integrierte Heizfunktion sorgt für ein angenehmes Gefühl während des Aushärtens und kann die Trocknungszeit optimieren. Sie ist kompatibel mit allen gängigen UV- und LED-Gelen und Lacken und gewährleistet eine schnelle und gleichmässige Aushärtung.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistungsstarke 280W für schnelles Aushärten</li>\n<li>Intelligente Sensorik für automatische Aktivierung</li>\n<li>Angenehme Heizfunktion</li>\n<li>Erhältlich mit 45 oder 66 langlebigen Lampenperlen</li>\n<li>Verfügbar mit EU- oder US-Stecker</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17969127522689",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222765447",
+     "name": "45US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222798215",
+     "name": "45EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222830983",
+     "name": "66US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222863751",
+     "name": "66EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948431147399",
+   "title": "45US",
+   "sku": "CJYD188294505EV",
+   "position": 1,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "45US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949929521543"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934780055943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 720.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948431180167",
+   "title": "45EU",
+   "sku": "CJYD188294506FU",
+   "position": 2,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "45EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949929554311"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934780088711",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 720.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948431212935",
+   "title": "66US",
+   "sku": "CJYD188294507GT",
+   "position": 3,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "66US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949929587079"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934780121479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 720.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948431245703",
+   "title": "66EU",
+   "sku": "CJYD188294508HS",
+   "position": 4,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "66EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949929619847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934780154247",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 720.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

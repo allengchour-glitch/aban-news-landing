@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/16805964415367",
+ "title": "Gesichtspflegegerät mit Mikro-Strom, Vibration & LED",
+ "handle": "gesichtspflegegerat-mit-mikro-strom-vibration-a845e8",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "sort-led-masken-lichtgeraete",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die tägliche Hautpflege zu Hause unterstützt das Gerät die Aufnahme von Pflegeprodukten. Es misst 215 × 72 × 61 mm und vereint sechs Kernfunktionen. Micro‑Current regt die Haut leicht an und fördert die APT‑Produktion. Akustische Vibrationen massieren bis in die Dermisschicht und verstärken den Lifting‑Effekt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Warmmassage verdoppelt Aufnahme von Seren</li>\n<li>Iontophorese ermöglicht tiefe Penetration</li>\n<li>LED‑Rotlicht erhöht Elastin‑Protein</li>\n<li>Mehrzweck‑Anwendung für Gesicht und Körper</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 850 g</li>\n<li>\n<strong>Masse:</strong> 215 × 72 × 61mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19783914520967",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60201333883271",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60201333916039",
+     "name": "CH"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68565922251143",
+   "title": "EU",
+   "sku": "CJBJPFST00381-EU",
+   "position": 1,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78650877641095"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70519159095687",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "51.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68565922283911",
+   "title": "CH",
+   "sku": "CJBJPFST00381-CH",
+   "position": 2,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CH"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78650877641095"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70519159128455",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "51.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,261 @@
+{
+ "id": "gid://shopify/Product/15448831426945",
+ "title": "Sun X7Max Nagel-Phototherapiegerät 180W",
+ "handle": "sun-x7max-nagel-phototherapiegerat-180w-251136",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "maniküre",
+  "naegel",
+  "nagel",
+  "nageldesign",
+  "phototherapiegeraet",
+  "rueckhol-0907",
+  "sort-nagellampen-fraeser",
+  "sort-nagellampen-uv-led",
+  "stecker-bereinigt-2510"
+ ],
+ "productType": "Nageldesign",
+ "descriptionHtml": "<p>Das Sun X7Max Nagel-Phototherapiegerät ist ein leistungsstarker und tragbarer Nageltrockner, der für professionelles Nageldesign und Maniküre entwickelt wurde. Mit einer hohen Leistung von 180W und 57 Lampenperlen sorgt dieses Gerät für eine schnelle und effiziente Aushärtung aller Arten von Gelnägeln. Die duale Lichtquelle gewährleistet eine gleichmässige Trocknung und langanhaltende Ergebnisse. Dank seines tragbaren Designs lässt es sich bequem transportieren und ist ideal für den Einsatz zu Hause oder im Salon. Es ist in verschiedenen Steckerstandards erhältlich, darunter amerikanischer und europäischer Standard, und wird in elegantem Weiss geliefert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistungsstarkes 180W Nagel-Phototherapiegerät</li>\n<li>57 Lampenperlen für schnelle Aushärtung</li>\n<li>Duale Lichtquelle für effizientes Trocknen</li>\n<li>Tragbares Design</li>\n<li>Erhältlich in verschiedenen Steckerstandards (US, EU)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880348656001",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12310007447937",
+     "name": "Weiss-EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12310007480705",
+     "name": "Weiss, Andere Spezifikationen Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12310007611777",
+     "name": "Weiss x2pack-EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12310007644545",
+     "name": "Weiss x2pack-Andere Spezifikationen Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56063842288001",
+   "title": "Weiss-EU",
+   "sku": "CJ-CJZJ109087802BY",
+   "position": 1,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss-EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419761688961",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 490.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063842320769",
+   "title": "Weiss, Andere Spezifikationen Stecker",
+   "sku": "CJ-CJZJ109087803CX",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss, Andere Spezifikationen Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419761721729",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 490.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063842451841",
+   "title": "Weiss x2pack-EU",
+   "sku": "CJ-CJZJ109087807GT",
+   "position": 3,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss x2pack-EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419761852801",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 968.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56063842484609",
+   "title": "Weiss x2pack-Andere Spezifikationen Stecker",
+   "sku": "CJ-CJZJ109087808HS",
+   "position": 4,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss x2pack-Andere Spezifikationen Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55419761885569",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 968.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

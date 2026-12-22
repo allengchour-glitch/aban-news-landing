@@ -1,0 +1,1474 @@
+{
+ "id": "gid://shopify/Product/15455794266497",
+ "title": "Wasserdichte Fahrradlampe für Nachtfahrten",
+ "handle": "wasserdichte-fahrradlampe-fur-nachtfahrten-a9004e",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "fitness",
+  "lampe",
+  "outdoor",
+  "rueckhol-0907",
+  "sort-velo-radsport",
+  "sort-velolichter-reflektoren",
+  "sport"
+ ],
+ "productType": "Sport & Outdoor",
+ "descriptionHtml": "<p>Diese Fahrradlampe ist für den Einsatz im Freien konzipiert und bietet eine zuverlässige Beleuchtung für Nachtfahrten. Sie ist wasserdicht und eignet sich somit für Fahrten unter verschiedenen Wetterbedingungen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>wasserdichte Konstruktion</li>\n<li>geeignet für Nachtfahrten</li>\n<li>Front- und Heckbeleuchtung (je nach Modell)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17889398358401",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406251905",
+     "name": "Blau-AU-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406284673",
+     "name": "Blau-US-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406317441",
+     "name": "Rot-UK-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406350209",
+     "name": "Blau-EU-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406382977",
+     "name": "Blau-UK-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406415745",
+     "name": "Blau-AU-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406448513",
+     "name": "Schwarz-AU-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406481281",
+     "name": "Rot-EU-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406514049",
+     "name": "Blau-UK-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406546817",
+     "name": "Schwarz-US-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406579585",
+     "name": "Rot-US-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406612353",
+     "name": "Blau-EU-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406645121",
+     "name": "Schwarz-US-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406677889",
+     "name": "Schwarz-EU-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406710657",
+     "name": "Schwarz-EU-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406743425",
+     "name": "Blau-US-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406776193",
+     "name": "Schwarz-UK-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406808961",
+     "name": "Schwarz-UK-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406841729",
+     "name": "Rot-EU-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406874497",
+     "name": "Schwarz-AU-1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406907265",
+     "name": "Rot-AU-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406940033",
+     "name": "Rot-UK-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316406972801",
+     "name": "Rot-US-2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316407005569",
+     "name": "Rot-AU-1"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56069357928833",
+   "title": "Blau-AU-1",
+   "sku": "CJ-CJYDQCZX02072-Blue-AU-1",
+   "position": 1,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-AU-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425299874177",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069357961601",
+   "title": "Blau-US-2",
+   "sku": "CJ-CJYDQCZX02072-Blue-US-2",
+   "position": 2,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-US-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425299906945",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069357994369",
+   "title": "Rot-UK-1",
+   "sku": "CJ-CJYDQCZX02072-Red-UK-1",
+   "position": 3,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-UK-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425299939713",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358027137",
+   "title": "Blau-EU-1",
+   "sku": "CJ-CJYDQCZX02072-Blue-EU-1",
+   "position": 4,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-EU-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425299972481",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358059905",
+   "title": "Blau-UK-2",
+   "sku": "CJ-CJYDQCZX02072-Blue-UK-2",
+   "position": 5,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-UK-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300005249",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358092673",
+   "title": "Blau-AU-2",
+   "sku": "CJ-CJYDQCZX02072-Blue-AU-2",
+   "position": 6,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-AU-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300038017",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358125441",
+   "title": "Schwarz-AU-2",
+   "sku": "CJ-CJYDQCZX02072-Black-AU-2",
+   "position": 7,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-AU-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300070785",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358158209",
+   "title": "Rot-EU-1",
+   "sku": "CJ-CJYDQCZX02072-Red-EU-1",
+   "position": 8,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-EU-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300103553",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358190977",
+   "title": "Blau-UK-1",
+   "sku": "CJ-CJYDQCZX02072-Blue-UK-1",
+   "position": 9,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-UK-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300136321",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358223745",
+   "title": "Schwarz-US-2",
+   "sku": "CJ-CJYDQCZX02072-Black-US-2",
+   "position": 10,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-US-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300169089",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358256513",
+   "title": "Rot-US-1",
+   "sku": "CJ-CJYDQCZX02072-Red-US-1",
+   "position": 11,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-US-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300201857",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358289281",
+   "title": "Blau-EU-2",
+   "sku": "CJ-CJYDQCZX02072-Blue-EU-2",
+   "position": 12,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-EU-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300234625",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358322049",
+   "title": "Schwarz-US-1",
+   "sku": "CJ-CJYDQCZX02072-Black-US-1",
+   "position": 13,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-US-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300267393",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358354817",
+   "title": "Schwarz-EU-1",
+   "sku": "CJ-CJYDQCZX02072-Black-EU-1",
+   "position": 14,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-EU-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300300161",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358387585",
+   "title": "Schwarz-EU-2",
+   "sku": "CJ-CJYDQCZX02072-Black-EU-2",
+   "position": 15,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-EU-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300332929",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358420353",
+   "title": "Blau-US-1",
+   "sku": "CJ-CJYDQCZX02072-Blue-US-1",
+   "position": 16,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-US-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300365697",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358453121",
+   "title": "Schwarz-UK-1",
+   "sku": "CJ-CJYDQCZX02072-Black-UK-1",
+   "position": 17,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-UK-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300398465",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358485889",
+   "title": "Schwarz-UK-2",
+   "sku": "CJ-CJYDQCZX02072-Black-UK-2",
+   "position": 18,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-UK-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300431233",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358518657",
+   "title": "Rot-EU-2",
+   "sku": "CJ-CJYDQCZX02072-Red-EU-2",
+   "position": 19,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-EU-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300464001",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358551425",
+   "title": "Schwarz-AU-1",
+   "sku": "CJ-CJYDQCZX02072-Black-AU-1",
+   "position": 20,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-AU-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300496769",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358584193",
+   "title": "Rot-AU-2",
+   "sku": "CJ-CJYDQCZX02072-Red-AU-2",
+   "position": 21,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-AU-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300529537",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358616961",
+   "title": "Rot-UK-2",
+   "sku": "CJ-CJYDQCZX02072-Red-UK-2",
+   "position": 22,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-UK-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300562305",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358649729",
+   "title": "Rot-US-2",
+   "sku": "CJ-CJYDQCZX02072-Red-US-2",
+   "position": 23,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-US-2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300595073",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56069358682497",
+   "title": "Rot-AU-1",
+   "sku": "CJ-CJYDQCZX02072-Red-AU-1",
+   "position": 24,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot-AU-1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77479307018631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55425300627841",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

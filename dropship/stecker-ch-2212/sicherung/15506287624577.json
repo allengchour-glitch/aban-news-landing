@@ -1,0 +1,423 @@
+{
+ "id": "gid://shopify/Product/15506287624577",
+ "title": "Beheizbarer Futternapf mit Temperaturkontrolle",
+ "handle": "beheizbarer-futternapf-mit-temperaturkontrolle-933376",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "katze",
+  "pet",
+  "sort-haustier",
+  "sort-tier-naepfe",
+  "varianten-nachgezogen-1025",
+  "winter-kaelte"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser intelligente Futternapf hält das Futter oder Wasser deiner Liebsten stets auf einer angenehmen Temperatur. Dank der automatischen Temperaturregelung bleibt der Inhalt konstant warm, ideal für kalte Tage oder empfindliche Tiere. Hergestellt aus robustem ABS-Material, ist der Napf langlebig und einfach zu reinigen. Er ist in den Farben Armeegrün, Weiss und Blau erhältlich und fügt sich nahtlos in jedes Zuhause ein. Mit seinen kompakten Massen von 26 x 26 x 12 cm nimmt er nicht viel Platz weg und ist perfekt für Hunde und Katzen geeignet. Geniesse die Gewissheit, dass dein Haustier immer warmes Futter oder Wasser zur Verfügung hat.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatische Temperaturregelung für konstante Wärme</li>\n<li>Robustes ABS-Material für Langlebigkeit</li>\n<li>Erhältlich in Armeegrün, Weiss und Blau</li>\n<li>Kompakte Grösse (26 x 26 x 12 cm)</li>\n<li>Geeignet für Hunde und Katzen</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17952970867073",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848207864199",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848207896967",
+     "name": "Armeegrün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848207929735",
+     "name": "Blau"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652566024583",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848207962503",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848207995271",
+     "name": "PSE"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122532053383",
+   "title": "Weiss / EU",
+   "sku": "CJGY138637602BY",
+   "position": 1,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602905059713"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057948447111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 990.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122532086151",
+   "title": "Weiss / PSE",
+   "sku": "CJGY138637604DW",
+   "position": 2,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "PSE"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602905059713"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057948479879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 990.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122532118919",
+   "title": "Armeegrün / EU",
+   "sku": "CJGY138637606FU",
+   "position": 3,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Armeegrün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602905026945"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057948512647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 990.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122532151687",
+   "title": "Armeegrün / PSE",
+   "sku": "CJGY138637608HS",
+   "position": 4,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Armeegrün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "PSE"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602905026945"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057948545415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 990.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122532184455",
+   "title": "Blau / EU",
+   "sku": "CJGY138637610JQ",
+   "position": 5,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602904994177"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057948578183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 990.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122532217223",
+   "title": "Blau / PSE",
+   "sku": "CJGY138637612LO",
+   "position": 6,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "PSE"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70602904994177"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057948610951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 990.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

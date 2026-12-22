@@ -1,0 +1,236 @@
+{
+ "id": "gid://shopify/Product/15508365836673",
+ "title": "LED-Gesichtsmaske mit 7 Farben",
+ "handle": "led-gesichtsmaske-mit-7-farben-2b0bf3",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "maske",
+  "pflege",
+  "sort-led-masken-lichtgeraete",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese innovative LED-Gesichtsmaske bietet eine umfassende Hautpflege für zuhause. Mit sieben verschiedenen Lichtfarben zielt sie auf diverse Hautbedürfnisse ab, von der Verjüngung bis zur Pflege unreiner Haut. Die Maske ist so konzipiert, dass sie das Erscheinungsbild von Falten und feinen Linien mildert und die Haut straffer wirken lässt. Sie unterstützt zudem ein ebenmässigeres Erscheinungsbild des Teints.</p><p>Die Anwendung ist unkompliziert und kann in den Alltag integriert werden, um die Hautstruktur zu verfeinern und das allgemeine Hautbild zu revitalisieren. Eine Beauty-Anwendung, die du bequem zuhause in deine Routine einbaust.</p><h3>Das zeichnet es aus</h3><ul>\n<li>7 verschiedene LED-Lichtfarben für vielseitige Anwendungen</li>\n<li>Für ein frischeres Hautbild und ein glatteres Erscheinungsbild</li>\n<li>Für zu Unreinheiten neigende Haut</li>\n<li>Verbessert die Hautelastizität und den Glanz der Haut</li>\n<li>Reduziert Poren und hellt dunkle Flecken auf</li>\n<li>Beruhigt gerötete Hautpartien</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17955290022273",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222077319",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222110087",
+     "name": "GB"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649478492551",
+   "name": "Modell 2",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222142855",
+     "name": "7 Farben"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800222175623",
+     "name": "Gold"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948430492039",
+   "title": "EU / 7 Farben",
+   "sku": "CJBJMRMB00019-EU-7color",
+   "position": 1,
+   "price": "51.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU"
+    },
+    {
+     "name": "Modell 2",
+     "value": "7 Farben"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612771537281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934779400583",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1300.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948430524807",
+   "title": "EU / Gold",
+   "sku": "CJBJMRMB00019-EU-Golden",
+   "position": 2,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU"
+    },
+    {
+     "name": "Modell 2",
+     "value": "Gold"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612771504513"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934779433351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1020.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948430557575",
+   "title": "GB / 7 Farben",
+   "sku": "CJBJMRMB00019-GB-7color",
+   "position": 3,
+   "price": "51.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "GB"
+    },
+    {
+     "name": "Modell 2",
+     "value": "7 Farben"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70612771537281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934779466119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1300.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

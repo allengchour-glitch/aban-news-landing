@@ -11,9 +11,9 @@ def n(k, titel, absatz=None, punkte=(), seo=""):
 # --- aus den 103 als «passt» gesichteten
 n("8659207", "Langes Chiffon-Kleid in Orange mit Stickerei")
 n("6831367", "Ring mit rosa Zirkonia in Wickelform", "Ein auffälliger Ring mit einem grossen rosa Stein. Das silberfarbene Metall legt sich in mehreren Bögen um den Finger und fasst den Stein mit schmalen Krallen ein.",
-  ["Aus galvanisiertem Kupfer", "Rosa Zirkonia als Blickfang", "Mehrreihige, offene Wickelform", "Glänzende, silberfarbene Oberfläche"], "Silberfarbener Ring in Wickelform mit grossem rosa Zirkonia, aus galvanisiertem Kupfer.")
+  ["Aus galvanisiertem Kupfer", "Ein grosser Stein aus rosa Zirkonia", "Mehrreihige, offene Wickelform", "Glänzende, silberfarbene Oberfläche"], "Silberfarbener Ring in Wickelform mit grossem rosa Zirkonia, aus galvanisiertem Kupfer.")
 n("1812103", "Statement-Halskette mit Strasssteinen", "Eine breite, silberfarbene Halskette für festliche Anlässe. Strasssteine und fein gearbeitete Metallteile füllen den Ausschnitt. Die Bilder zeigen mehrere Ausführungen im gleichen Stil.",
-  ["Aus einer Metall-Legierung", "Mit Strasssteinen besetzt", "Kurze, breite Form", "Einzeln verpackt"], "Breite, silberfarbene Statement-Halskette aus Metall-Legierung mit Strasssteinen für festliche Anlässe.")
+  ["Aus einer Metall-Legierung", "Mit Strasssteinen besetzt", "Kurze, breite Form", "Einzeln verpackt"], "Breite, silberfarbene Halskette aus Metall-Legierung mit Strasssteinen für festliche Anlässe.")
 n("9441287", "Paddelsicherungsleine aus Nylon mit Karabiner")
 n("0960135", "Holzfigur Mensch mit Tier, Dekoration", "Eine schlichte Holzfigur für Regal, Schreibtisch oder Wohnzimmer. Sie zeigt einen Menschen und ein Tier, die einander zugewandt sind. Die Bilder zeigen mehrere Motive, zum Beispiel mit Hund oder Hase.",
   ["Aus natürlichem Massivholz", "Handgeschnitzt", "Helles und dunkles Holz", "Zum Aufstellen in Innenräumen"], "Holzfigur aus natürlichem Massivholz: ein Mensch und ein Tier, handgeschnitzt, zum Aufstellen in Innenräumen.")
@@ -21,18 +21,18 @@ n("0960135", "Holzfigur Mensch mit Tier, Dekoration", "Eine schlichte Holzfigur 
 # --- offene Meldungen aus dem Tageslauf
 n("9131399", "Weihnachtsbaum-Decke aus Polyester, rund", "Eine runde Decke, die du unter den Weihnachtsbaum legst. Sie verdeckt den Baumständer und fängt Nadeln auf. Der Druck zeigt weihnachtliche Motive, je nach Auswahl in anderen Farben.",
   ["Aus Polyestergewebe", "Runde Form", "Drei Grössen: 92, 122 und 183 cm", "Neun Ausführungen, geliefert wird ein Stück"], "Runde Decke für unter den Weihnachtsbaum aus Polyester mit weihnachtlichem Druck, drei Grössen von 92 bis 183 cm.")
-n("8877191", "Faltbarer Laptop-Ständer aus Aluminium", "Ein schmaler Ständer, der den Laptop schräg stellt und den Bildschirm höher bringt. Unter dem Gerät bleibt Platz, damit Luft zirkulieren kann. Zusammengefaltet passt er in jede Laptoptasche.",
+n("8877191", "Faltbarer Laptop-Ständer aus Aluminium", "Ein schmaler Ständer, der den Laptop schräg stellt und den Bildschirm höher bringt. Unter dem Gerät bleibt Platz, damit Luft zirkulieren kann. Zusammengefaltet nimmst du ihn leicht mit.",
   ["Aus Aluminiumlegierung", "Gefaltet 266 × 60 × 24 mm", "Faltbar und leicht zu transportieren", "Silber oder Grau, zwei Modelle"], "Faltbarer Laptop-Ständer aus Aluminiumlegierung, gefaltet 266 × 60 × 24 mm, in Silber oder Grau.")
 n("9008263", "Leuchtender Gelstift in Pilzform")
 n("2780551", "Schreibfeder-Set mit Siegelstempel in Geschenkbox", "Ein Set für Briefe und Karten im alten Stil. In der Box liegen eine Schreibfeder, Ersatzspitzen, Siegelwachs, ein Löffel zum Schmelzen und ein Siegelstempel, dazu ein kleines Fläschchen.",
   ["Feder 25 bis 26 cm lang, 30 g", "Box 28,5 × 20,5 × 4 cm", "Fläschchen für 15 ml, ohne Tinte geliefert", "Weiss, Schwarz, Rot, Grün oder Blau"], "Schreibfeder-Set mit Siegelwachs, Löffel und Siegelstempel in der Geschenkbox, Federn in fünf Farben, ohne Tinte.")
 n("2977159", "Schaffell für Sofa, Bett oder Sessel", "Ein weisses Fell in Naturform, das du über Sofa, Bett oder Sessel legst. Die langen, weichen Haare geben eine warme Unterlage und bringen Struktur in den Raum.",
   ["Aus 100 % Schafwolle", "Unregelmässige, natürliche Form", "Sechs Grössen von 90 × 40 bis 140 × 70 cm", "Als Auflage oder kleiner Teppich"], "Weisses Schaffell in Naturform als Auflage für Sofa, Bett oder Sessel, sechs Grössen von 90 × 40 bis 140 × 70 cm.")
-n("3206535", "Silikonhülle für Apple Pencil 2", "Eine weiche Hülle, die du über den Apple Pencil 2 ziehst. Sie schützt den Stift vor Kratzern und Stössen und liegt rutschfest in der Hand. Das magnetische Laden bleibt möglich.",
+n("3206535", "Silikonhülle für Apple Pencil 2", "Eine weiche Hülle, die du über den Apple Pencil 2 ziehst. Der Stift bekommt weniger Kratzer ab und liegt rutschfest in der Hand. Das magnetische Laden bleibt möglich.",
   ["Aus weichem Silikon", "Passend für Apple Pencil 2", "Mit Kappe für die Spitze", "Geliefert wird die Hülle, der Stift ist nicht dabei"], "Weiche Silikonhülle mit Kappe für Apple Pencil 2, rutschfest, in sieben Farben, ohne Stift.")
 n("3304839", "Gestreifte Strickdecke oder Kissen mit Quasten", "Eine gestrickte Wohndecke mit bunten Querstreifen und Fransen an den Rändern. Zur Auswahl steht auch das passende Kissen im gleichen Muster.",
   ["Aus einer Wollmischung", "Geflochtene Strickstruktur", "Decke 130 × 160 cm", "Kissen 45 × 45 cm", "Mit Quasten am Rand"], "Gestrickte Wohndecke 130 × 160 cm mit bunten Streifen und Quasten, passend dazu das Kissen 45 × 45 cm.")
-n("2769031", "Gemusterter Flanell-Überwurf fürs Sofa", "Ein Überwurf aus Flanell, der die Couch vor Staub, Tierhaaren und Kratzern schützt. Du legst ihn in einem Stück über Sitzfläche und Lehne und nimmst ihn zum Waschen einfach ab.",
+n("2769031", "Gemusterter Flanell-Überwurf fürs Sofa", "Ein Überwurf aus Flanell, der Staub und Tierhaare von der Couch fernhält. Du legst ihn in einem Stück über Sitzfläche und Lehne und nimmst ihn zum Waschen einfach ab.",
   ["Aus Polyesterfaser-Mischung", "Maschinenwaschbar", "Zwölf Grössen von 180 × 130 bis 180 × 420 cm", "Beige, Hellgrau, Metallicgrau oder Orange"], "Sofa-Überwurf aus Flanell mit Muster, maschinenwaschbar, zwölf Grössen von 180 × 130 bis 180 × 420 cm.")
 n("6311943", "Transparente Stiftetasche aus Mesh")
 n("9893383", "Schreibwaren-Set im Geschenkbeutel, 29- oder 31-teilig")
@@ -44,7 +44,7 @@ n("8193799", "Sitzkissen aus Cord mit Schaumstofffüllung", "Ein gepolstertes Ki
   ["Bezug aus Cord, einfarbig", "Füllung aus Schaumstoff", "39 × 40 cm oder 43 × 45 cm", "Als 1, 2 oder 4 Stück wählbar"], "Gepolstertes Sitzkissen aus Cord mit Schaumstofffüllung, 39 × 40 oder 43 × 45 cm, als 1, 2 oder 4 Stück.")
 n("6337927", "Chenille-Kissenbezug im nordischen Stil")
 n("4478087", "Schutzweste für Hunde mit Stacheln")
-n("4543623", "Hundeweste mit Hasenohren und Bommel", "Eine weiche Weste für Hunde mit zwei langen Hasenohren und einem weissen Bommel am Rücken. Sie wärmt auf Spaziergängen und ist schnell übergezogen.",
+n("4543623", "Hundeweste mit Hasenohren und Bommel", "Eine weiche Weste für Hunde mit zwei langen Hasenohren und einem weissen Bommel am Rücken. Sie wärmt auf Spaziergängen und ist schnell übergezogen. Am Hals schliesst sie mit einem Knopf.",
   ["Aus Baumwolle", "Ohne Ärmel", "Grau, Braun oder Blau", "Grössen XS bis 2XL"], "Weiche Hundeweste aus Baumwolle mit Hasenohren und weissem Bommel, Grau, Braun oder Blau, Grössen XS bis 2XL.")
 n("0646407", "Digitaler Wecker im Cartoon-Design mit Licht", "Ein kleiner Wecker in abgerundeter Dreiecksform. Das Display zeigt Uhrzeit und Temperatur, oben leuchtet ein gelbes Licht mit einer kleinen Figur. An der Schlaufe trägst du ihn von Raum zu Raum.",
   ["Gehäuse aus Kunststoff", "Digitale Anzeige", "Gelbes Licht oben", "Mit Trageschlaufe"], "Digitaler Wecker im Cartoon-Design mit Anzeige von Uhrzeit und Temperatur, gelbem Licht und Trageschlaufe.")
@@ -52,35 +52,35 @@ n("1694983", "Bohrfutter-Aufsatz für 100er-Winkelschleifer", "Mit diesem Bohrfu
   ["Aus Metall", "Nur für 100er-Winkelschleifer", "Festziehen mit Schlüssel", "Nach der Montage 1 Minute im Leerlauf prüfen, ob alles fest sitzt"], "Bohrfutter aus Metall zum Aufschrauben auf 100er-Winkelschleifer, wird mit dem Schlüssel festgezogen.")
 n("4152583", "Transparentes Stiftemäppchen mit viel Platz", "Ein grosses Mäppchen, bei dem du durch die durchsichtigen Seiten siehst, was drin ist. Mehrere Fächer trennen Stifte, Lineal und Kleinteile. Der Deckel klappt weit auf.",
   ["Masse 200 × 80 × 100 mm", "Für bis zu 80 Stifte", "Fünf Farben zur Auswahl", "Dazu 5 Stifte"], "Grosses, durchsichtiges Stiftemäppchen mit mehreren Fächern für bis zu 80 Stifte, 200 × 80 × 100 mm, fünf Farben.")
-n("4873479", "Bleistiftspitzer mit sechs Öffnungen", "Ein handbetriebener Spitzer mit sechs Öffnungen nebeneinander. Der durchsichtige Behälter fängt die Späne auf. Zur Auswahl stehen der Spitzer und die Klinge als Ersatzteil.",
-  ["Gehäuse aus ABS", "Sechs Öffnungen", "Modell LK06", "Für Bleistifte, von Hand"], "Handbetriebener Bleistiftspitzer aus ABS mit sechs Öffnungen und Behälter für die Späne.")
-n("0471431", "Eingabestift für Grafiktablett CTL-471", "Ein Eingabestift zum Zeichnen und Schreiben auf dem Grafiktablett. Laut Bild passt er zu den Modellen CTL-470, CTL-471, CTL-660, CTL-671, CTH-470 und CTH-670. Vergleiche vor dem Kauf die Nummer auf deinem Tablett.",
-  ["Aus Kunststoff", "Farbe Schwarz", "Mit Tasten am Schaft", "Ersatzstift ohne Tablett"], "Schwarzer Eingabestift als Ersatz für Grafiktabletts mit der Modellnummer CTL-471 und verwandte Modelle.")
+n("4873479", "Bleistiftspitzer mit sechs Öffnungen", "Ein handbetriebener Spitzer mit sechs Öffnungen nebeneinander. Der durchsichtige Behälter fängt die Späne beim Spitzen auf. Zur Auswahl stehen der Spitzer und die Klinge als Ersatzteil.",
+  ["Gehäuse aus ABS", "Sechs Öffnungen", "Für Bleistifte, von Hand"], "Handbetriebener Bleistiftspitzer aus ABS mit sechs Öffnungen und Behälter für die Späne.")
+n("0471431", "Eingabestift für Grafiktablett CTL-471", "Ein Eingabestift zum Zeichnen und Schreiben auf dem Grafiktablett. Die Liste der passenden Modelle findest du auf den Bildern. Vergleiche vor dem Kauf die Nummer auf deinem Tablett.",
+  ["Aus Kunststoff", "Farbe Schwarz", "Mit Tasten am Schaft", "Ersatzstift ohne Tablett"], "Schwarzer Eingabestift als Ersatz für Grafiktabletts zum Zeichnen und Schreiben, passende Modelle siehe Bilder.")
 n("0602503", "Haltungsstütze für den Schreibtisch, für Kinder", "Eine Stütze, die du an der Tischkante befestigst. Sie hält beim Schreiben und Lesen Abstand zum Heft und erinnert Kinder daran, aufrecht zu sitzen.",
   ["Aus Silikon und ABS", "Blau oder Rosa", "Zwei Modelle zur Auswahl", "Geliefert wird ein Stück"], "Stütze für die Tischkante, die Kinder beim Schreiben an aufrechtes Sitzen erinnert, Blau oder Rosa.")
-n("1323399", "Griffverdickungen für Besteck und Stifte, 6 oder 9 Stück", "Weiche Schläuche, die du über dünne Griffe schiebst. Löffel, Stifte oder Zahnbürsten werden dadurch dicker und liegen sicherer in der Hand. Die Länge kürzt du mit der Schere.",
+n("1323399", "Griffverdickungen für Besteck und Stifte, 6 oder 9 Stück", "Weiche Schläuche, die du über dünne Griffe schiebst. Löffel, Stifte oder Zahnbürsten werden dadurch dicker und liegen sicherer in der Hand.",
   ["Aus Gummi, rutschfest", "Innen 10 mm oder 18 mm", "6 oder 9 Stück pro Packung", "Rot, Gelb und Blau gemischt"], "Weiche Griffverdickungen aus Gummi für Besteck, Stifte und Zahnbürsten, 6 oder 9 Stück, innen 10 oder 18 mm.")
 n("8329991", "Abziehbare Whiteboard-Folie für die Wand", "Eine weisse Folie, die aus der Wand im Kinderzimmer eine Schreibfläche macht. Du klebst sie auf, malst mit abwischbaren Stiften darauf und ziehst sie bei Bedarf wieder ab.",
   ["Aus PP-Kunststoff", "Einfarbig weiss", "Mehrere Grössen ab 45 × 200 cm", "Geliefert wird ein Stück"], "Weisse Whiteboard-Folie für die Wand zum Beschreiben und Abwischen, wieder abziehbar, mehrere Grössen ab 45 × 200 cm.")
 n("0590983", "Gel-Kissen aus TPE mit Wabenstruktur", "Ein rechteckiges Kissen aus elastischem Gel. Die offene Wabenstruktur gibt unter dem Kopf nach und lässt Luft durch.",
   ["Aus TPE-Gel", "Rechteckig, für eine Person", "39 × 26 cm oder 43 × 29 cm", "Höhe 5,1 bis 10 cm", "Blau, Rosa oder Violett", "Geliefert wird ein Kissen"], "Rechteckiges Gel-Kissen aus TPE mit offener Wabenstruktur, zwei Grössen, in Blau, Rosa oder Violett.")
-n("7464711", "Externes USB-Laufwerk für Discs fürs Android-Autoradio", "Ein externes Laufwerk für Autoradios mit Android, die keinen eigenen Disc-Schacht haben. Du schliesst es per USB an, Bild und Ton gibt das Radio aus.",
-  ["Für Geräte mit Android-System", "Anschluss über USB", "Farbe Schwarz", "Gehäuse aus Kunststoff"], "Externes Disc-Laufwerk mit USB-Anschluss für Autoradios mit Android, Bild und Ton laufen über das Radio.")
+n("7464711", "Externes USB-Laufwerk für Discs fürs Android-Autoradio", "Ein externes Laufwerk für Autoradios mit Android, die keinen eigenen Disc-Schacht haben. Du schliesst es per USB an, die Wiedergabe läuft über das Radio.",
+  ["Für Geräte mit Android-System", "Anschluss über USB", "Farbe Schwarz", "Gehäuse aus Kunststoff"], "Externes Disc-Laufwerk mit USB-Anschluss für Autoradios mit Android, die Wiedergabe läuft über das Radio.")
 n("7000199", "Digitaler Messschieber, Auflösung 0,01 mm", "Mit diesem Messschieber misst du Werkstücke aussen und innen. Das Ergebnis liest du direkt auf der digitalen Anzeige ab. Zur Aufbewahrung gibt es laut Bild ein festes Etui.",
   ["Aus rostfreiem Edelstahl", "Auflösung 0,01 mm, Abweichung bis ±0,03 mm", "Messbereich bis 150, 200 oder 300 mm", "Einsatz bei 0 bis 40 °C"], "Digitaler Messschieber aus rostfreiem Edelstahl, Auflösung 0,01 mm, Messbereich bis 150, 200 oder 300 mm.")
-n("9172615", "Haftnotizen 12 × 8 cm, 150 Blatt", "Grosse, selbstklebende Notizzettel für Büro, Schule oder Küche. Sie haften an Papier, Monitor oder Kühlschrank und lassen sich wieder ablösen. Die Bilder zeigen sechs gedeckte Farben.",
+n("9172615", "Haftnotizen 12 × 8 cm, 150 Blatt", "Grosse, selbstklebende Notizzettel für Büro, Schule oder Küche. Sie haften an Papier, Monitor oder Whiteboard. Die Bilder zeigen sechs gedeckte Farben, von Rot bis Hellblau.",
   ["Masse 12 × 8 cm", "150 Blatt pro Packung", "Selbstklebend", "Sechs Farbvarianten"], "Grosse, selbstklebende Haftnotizen in gedeckten Farben, 12 × 8 cm, 150 Blatt pro Packung.")
-n("6815495", "Gelstifte im Set, 6 oder 12 Stück", "Schlanke Stifte mit feiner Spitze für Schule und Büro. Der Schaft ist hell und halb durchsichtig, die Kappe sitzt fest auf der Spitze.",
+n("6815495", "Gelstifte im Set, 6 oder 12 Stück", "Schlanke Stifte mit feiner Spitze für Schule und Büro. Der Schaft ist hell und halb durchsichtig, die durchsichtige Kappe sitzt fest auf der Spitze.",
   ["Schaft aus Kunststoff", "Blau, Rosa oder Schwarz", "6 oder 12 Stück", "Feine Spitze für kleine Schrift"], "Schlanke Gelstifte mit feiner Spitze für Schule und Büro, im Set mit 6 oder 12 Stück, drei Farben.")
 n("0878727", "Klemmbaustein-Set Geländewagen, 17 × 8 × 8 cm", "Aus vielen kleinen Klemmbausteinen baust du einen kantigen Geländewagen. Die Anleitung zeigt die einzelnen Schritte. Die Bilder zeigen das Modell in mehreren Farben.",
   ["Steine aus Kunststoff", "Fertiges Modell 17 × 8 × 8 cm", "Mit Bauanleitung", "Zum Spielen oder fürs Regal"], "Klemmbaustein-Set für einen Geländewagen, fertig 17 × 8 × 8 cm gross, mit Bauanleitung.")
 n("0977031", "Hundegeschirr im Denim-Design", "Ein weiches Geschirr in Jeans-Optik, das um Brust und Rücken liegt. Der Gurt schliesst mit einer Schnalle, an den Metallringen hängst du die Leine ein.",
   ["Aus Denim und Polyester", "Einfach zu reinigen", "Mit Sternen, Hellblau oder Dunkelblau", "Grössen S, M und L"], "Weiches Hundegeschirr in Jeans-Optik mit Schnalle und Metallringen, drei Farben, Grössen S bis L.")
 n("5003911", "Kugelschreiber aus Metall mit rutschfestem Griff")
-n("6642311", "Outline-Stifte mit Doppellinie, 12 oder 24 Farben", "Diese Stifte ziehen in einem Zug eine farbige Linie mit glänzendem Rand. Du verzierst damit Karten, Tagebuch oder Geschenkanhänger. Vor dem ersten Gebrauch schüttelst du den Stift und drückst die Spitze an.",
-  ["12 oder 24 Farben im Set", "Runde Spitze", "Stiftmass 12 × 10 × 120 mm", "In Plastik verpackt"], "Outline-Stifte mit farbiger Linie und glänzendem Rand für Karten und Tagebuch, Set mit 12 oder 24 Farben.")
+n("6642311", "Outline-Stifte mit Doppellinie, 12 oder 24 Farben", "Diese Stifte ziehen in einem Zug eine Linie mit andersfarbigem Rand. Du verzierst damit Karten, Tagebuch oder Geschenkanhänger. Vor dem ersten Gebrauch schüttelst du den Stift und drückst die Spitze an.",
+  ["12 oder 24 Farben im Set", "Runde Spitze", "Stiftmass 12 × 10 × 120 mm", "In Plastik verpackt"], "Outline-Stifte mit Linie und andersfarbigem Rand für Karten und Tagebuch, Set mit 12 oder 24 Farben.")
 n("8936071", "Thermo-Etiketten auf Rolle, mehrere Formate", "Weisse Etiketten auf der Rolle für Thermodrucker. Du druckst damit Preise, Barcodes oder Beschriftungen für Lager, Laden und Haushalt. Format und Stückzahl je Rolle siehst du am Bild zu deiner Auswahl.",
-  ["Für den Druck ohne Tinte", "Reissfest beschichtet", "Schutzfilm gegen Abrieb", "Zwölf Ausführungen zur Auswahl"], "Weisse Thermo-Etiketten auf der Rolle für Preise und Barcodes, reissfest, zwölf Ausführungen in mehreren Formaten.")
+  ["Für den Druck ohne Tinte", "Reissfest beschichtet", "Mit Schutzfilm, der Abrieb mindert", "Zwölf Ausführungen zur Auswahl"], "Weisse Thermo-Etiketten auf der Rolle für Preise und Barcodes, reissfest, zwölf Ausführungen in mehreren Formaten.")
 n("0279559", "Schlüsselanhänger aus Metall in Auto-Form", "Ein kleines Sportwagen-Modell als Anhänger für den Schlüsselbund. Es hängt an einem festen Ring, je nach Auswahl gibt es dazu eine farbige Schlaufe.",
   ["Aus Zinklegierung", "Form eines Sportwagens", "Acht Ausführungen, drei davon mit Schlaufe", "Geliefert wird ein Stück"], "Schlüsselanhänger aus Zinklegierung in Form eines Sportwagens, acht Ausführungen, teils mit farbiger Schlaufe.")
 n("5686279", "Retro-Rucksack aus Kunstleder in Braun", "Eine weiche Tasche in Braun, die du auf dem Rücken oder über der Schulter trägst. Das Kunstleder hat eine gewachste, leicht unregelmässige Oberfläche im Retro-Stil.",
@@ -104,20 +104,20 @@ n("0451719", "Langer Cardigan oder langes Kleid, langärmlig", "Ein bodenlanger,
   ["Aus Polyester, einfarbig", "Lockerer Schnitt", "Cardigan mit Bindegürtel", "Sechs Farben"], "Bodenlanger, offener Cardigan mit Bindegürtel oder passendes langes Kleid, einfarbig in sechs Farben.")
 n("1926279", "Trägerloses langes Kleid mit Plissee")
 n("6999559", "Langer Spitzen-Überwurf für Damen mit Stickerei")
-n("8932871", "Kurzes rückenfreies Kleid mit Schleife", "Ein kurzes Kleid mit breiten Trägern und eckigem Ausschnitt. Der Rücken ist offen, eine grosse Schleife sitzt in der Taille. Der Rock ist weit ausgestellt.",
+n("8932871", "Kurzes rückenfreies Kleid mit Schleife", "Ein kurzes Kleid mit breiten Trägern und eckigem Ausschnitt. Der Rücken ist offen, eine grosse Schleife sitzt in der Taille. Der Rock ist weit ausgestellt und schwingt beim Gehen mit.",
   ["Aus Polyester", "Ohne Ärmel", "Weiss oder Pink", "Grössen S bis L"], "Kurzes, rückenfreies Kleid mit eckigem Ausschnitt, Schleife in der Taille und weitem Rock, Weiss oder Pink.")
 n("9195015", "Wasserdichte Reisetasche mit 30, 60 oder 90 L")
 n("2832263", "Duschvorhang aus Polyester mit Motivdruck")
 n("9420807", "Kissen oder Bezug im Boho-Muster mit Quasten", "Ein Kissen fürs Sofa mit getuftetem Rautenmuster in Weinrot, Senfgelb und Dunkelblau. An den Ecken hängen Quasten. Du wählst nur den Bezug (Without Core) oder das Kissen mit Füllung (Cored).",
   ["45 × 45 cm oder 30 × 50 cm", "Füllung aus PP-Baumwolle", "Quasten an den Ecken", "Boho-Stil"], "Kissen im Boho-Stil mit Rautenmuster und Quasten, 45 × 45 oder 30 × 50 cm, als Bezug oder mit Füllung.")
-n("5712263", "Ausziehbares Kosmetikregal, 1 oder 2 Stück", "Ein durchsichtiges Regal mit zwei Etagen für Bad oder Schminktisch. Das untere Fach ziehst du heraus und kommst so auch an die hinteren Fläschchen.",
+n("5712263", "Ausziehbares Kosmetikregal, 1 oder 2 Stück", "Ein durchsichtiges Regal mit zwei Etagen für Bad oder Schminktisch. Das untere Fach ziehst du heraus und kommst so auch an die hinteren Fläschchen. Oben stehen kleine Dosen und Tiegel.",
   ["Aus PET", "Zwei Etagen", "Unteres Fach ausziehbar", "1 oder 2 Stück wählbar"], "Durchsichtiges Kosmetikregal mit zwei Etagen und ausziehbarem Fach für Bad oder Schminktisch, 1 oder 2 Stück.")
-n("9343751", "Laptoptasche aus Rindsleder, 13,3 bis 15 Zoll", "Eine flache Hülle im Stil eines Briefumschlags. Sie schützt den Laptop unterwegs vor Kratzern, vorne hat sie ein zusätzliches Fach. Die Klappe hält mit Knopf und Band.",
+n("9343751", "Laptoptasche aus Rindsleder, 13,3 bis 15 Zoll", "Eine flache Hülle im Stil eines Briefumschlags. Der Laptop liegt unterwegs weich eingepackt, vorne hat sie ein zusätzliches Fach. Die Klappe hält mit Knopf und Band.",
   ["Aus zweilagigem Rindsspaltleder", "Für 13,3, 14 oder 15 Zoll", "Grün, Blau oder Schwarz", "Mit Vorderfach"], "Flache Laptoptasche aus Rindsspaltleder im Umschlag-Stil mit Vorderfach, für 13,3, 14 oder 15 Zoll.")
 n("0833799", "Notfalltaschen-Set fürs Auto, 5-teilig", "Ein Taschen-Set, das Verbandsmaterial und Kleinteile im Auto ordnet. Die grosse Rückenplatte hängst du an den Vordersitz, die Taschen befestigst du daran.",
-  ["Aus Oxford-Gewebe", "Passt an die meisten Autositze", "Set mit 5 Teilen", "Taschen werden leer geliefert"], "Taschen-Set aus Oxford-Gewebe für den Autositz, ordnet Verbandsmaterial und Kleinteile, 5-teilig.")
+  ["Aus Oxford-Gewebe", "Passt an die meisten Autositze", "Set mit 5 Teilen", "Geliefert werden die Taschen"], "Taschen-Set aus Oxford-Gewebe für den Autositz, ordnet Verbandsmaterial und Kleinteile, 5-teilig.")
 n("8501511", "Tragbarer Mixer mit Edelstahlgehäuse")
-n("0683015", "Kurzes Kleid mit langen Ärmeln und Schlitz", "Ein kurzes, enges Kleid mit schmalen Trägern, langen Ärmeln und ausgestellten Bündchen. Der Rock ist gerafft und seitlich geschlitzt.",
+n("0683015", "Kurzes Kleid mit langen Ärmeln und Schlitz", "Ein kurzes, enges Kleid mit schmalen Trägern im Nacken und langen Ärmeln. Der Rock ist gerafft und seitlich geschlitzt, die Ärmel laufen weit aus.",
   ["95 % Polyamid, 5 % Elastan", "Leicht drapierter Ausschnitt", "Fünf Farben", "Grössen XS bis XL"], "Kurzes, enges Kleid mit langen Ärmeln, Raffung und seitlichem Schlitz, fünf Farben, Grössen XS bis XL.")
 n("2780167", "Schulterfreies Minikleid mit langen Ärmeln", "Ein kurzes, enges Kleid mit freien Schultern und langen Ärmeln. Am Saum sitzt seitlich ein kleiner Reissverschluss. Der Stoff ist stark dehnbar.",
   ["Schwarz oder Weiss", "Grössen S, M und L (USA)", "S 89 cm, M 90 cm, L 91 cm lang", "Ärmel 46 bis 48 cm"], "Kurzes, enges und schulterfreies Kleid mit langen Ärmeln, stark dehnbar, Schwarz oder Weiss, Grössen S bis L.")
@@ -144,4 +144,4 @@ WORT = {
 }
 FEHLALARM = {"9696135": "Titel vollständig", "6947719": "142 mm ist die Länge, Optionen sind Minen", "9781255": "Optionen sind Einlagen, keine Farben", "4916103": "Titel nennt die ganze Spanne", "2608647": "Bild 1 zeigt den Luftreiniger, Bild 2 das Zubehör"}
 OFFEN = {"9459079": "Heizung auf keinem Bild, im Text aber beschrieben: nur das CJ-Datenblatt klärt es"}
-BELEG = {}
+BELEG = {"3206535": "Bild und Text: Apple Pencil 2"}

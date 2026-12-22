@@ -1,0 +1,1161 @@
+{
+ "id": "gid://shopify/Product/16808312275335",
+ "title": "Laser-Haarentfernungsgerät für Ganzkörper",
+ "handle": "laser-haarentfernungsgerat-fur-ganzkorper-885632",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für den Alltag, wenn du dauerhaft glatte Haut wünschst, bietet dieses Gerät Laser-Haarentfernung für den gesamten Körper.</p><p>Der Wirkmechanismus ist Laser. Das Gehäuse besteht aus ABS, POM und PC. Der Stromanschluss erfolgt über Wechselstrom. Das Gerät benötigt keine Wasserreinigung. Es kann Haare von 500.000 bis 1 Millionen pro Behandlung entfernen. Im Lieferumfang enthalten sind ein Shaver, Schutzbrille und ein Bedienungs­handbuch.</p><h3>Das zeichnet es aus</h3><ul>\n<li>9‑Geschwindigkeits‑Einstellung</li>\n<li>Mehrere Generationen verfügbar</li>\n<li>Farbauswahl Pearl White, Dunkelgrün</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19786877862279",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280502663",
+     "name": "Perlweiß 500000 Haare"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280535431",
+     "name": "Dunkelgrün 500000 Haare"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280568199",
+     "name": "Perlweiß 1 Million Haare"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280600967",
+     "name": "Dunkelgrün 1 Million Runden"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280633735",
+     "name": "Weiß Zweite Generation 9 Spe"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280666503",
+     "name": "Blau Zweite Generation 9 Spee"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280699271",
+     "name": "Grün Zweite Generation 9 Spe"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280732039",
+     "name": "Platin Drei Generationen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280764807",
+     "name": "Weiß Vierte Generation"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19787103732103",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280797575",
+     "name": "Nationale Bestimmungen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208280830343",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68575332761991",
+   "title": "Perlweiß 500000 Haare / Nationale Bestimmungen",
+   "sku": "CJPF110139701AZ",
+   "position": 1,
+   "price": "61.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Perlweiß 500000 Haare"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102642055"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881557895",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "49.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575332794759",
+   "title": "Dunkelgrün 500000 Haare / Nationale Bestimmungen",
+   "sku": "CJPF110139704DW",
+   "position": 2,
+   "price": "61.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Dunkelgrün 500000 Haare"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102740359"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881590663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "49.63"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575332827527",
+   "title": "Perlweiß 1 Million Haare / Nationale Bestimmungen",
+   "sku": "CJPF110139707GT",
+   "position": 3,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Perlweiß 1 Million Haare"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665035514247"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881623431",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575332860295",
+   "title": "Dunkelgrün 1 Million Runden / Nationale Bestimmungen",
+   "sku": "CJPF110139710JQ",
+   "position": 4,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Dunkelgrün 1 Million Runden"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102936967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881656199",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575332893063",
+   "title": "Weiß Zweite Generation 9 Spe / Nationale Bestimmungen",
+   "sku": "CJPF110139713MN",
+   "position": 5,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiß Zweite Generation 9 Spe"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664103002503"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881688967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575332925831",
+   "title": "Blau Zweite Generation 9 Spee / Nationale Bestimmungen",
+   "sku": "CJPF110139716PK",
+   "position": 6,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau Zweite Generation 9 Spee"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102773127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881721735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575332958599",
+   "title": "Grün Zweite Generation 9 Spe / Nationale Bestimmungen",
+   "sku": "CJPF110139719SH",
+   "position": 7,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün Zweite Generation 9 Spe"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102969735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881754503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575332991367",
+   "title": "Platin Drei Generationen / Nationale Bestimmungen",
+   "sku": "CJPF110139722VE",
+   "position": 8,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Platin Drei Generationen"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664103035271"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881787271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "68.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333024135",
+   "title": "Weiß Vierte Generation / Nationale Bestimmungen",
+   "sku": "CJPF110139725YB",
+   "position": 9,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiß Vierte Generation"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Nationale Bestimmungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102805895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881820039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "68.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333056903",
+   "title": "Blau Zweite Generation 9 Spee / EU",
+   "sku": "CJPF110139729CX",
+   "position": 10,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau Zweite Generation 9 Spee"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102773127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881852807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333089671",
+   "title": "Dunkelgrün 1 Million Runden / EU",
+   "sku": "CJPF110139730DW",
+   "position": 11,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Dunkelgrün 1 Million Runden"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102871431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881885575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333122439",
+   "title": "Dunkelgrün 500000 Haare / EU",
+   "sku": "CJPF110139735IR",
+   "position": 12,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Dunkelgrün 500000 Haare"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102838663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881918343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "51.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333155207",
+   "title": "Grün Zweite Generation 9 Spe / EU",
+   "sku": "CJPF110139733GT",
+   "position": 13,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün Zweite Generation 9 Spe"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102969735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881951111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333187975",
+   "title": "Perlweiß 500000 Haare / EU",
+   "sku": "CJPF110139734HS",
+   "position": 14,
+   "price": "64.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Perlweiß 500000 Haare"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665035547015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528881983879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "51.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333220743",
+   "title": "Perlweiß 1 Million Haare / EU",
+   "sku": "CJPF110139731EV",
+   "position": 15,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Perlweiß 1 Million Haare"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664103068039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528882016647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333253511",
+   "title": "Platin Drei Generationen / EU",
+   "sku": "CJPF110139728BY",
+   "position": 16,
+   "price": "86.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Platin Drei Generationen"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664103035271"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528882049415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.39"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333286279",
+   "title": "Weiß Vierte Generation / EU",
+   "sku": "CJPF110139732FU",
+   "position": 17,
+   "price": "86.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiß Vierte Generation"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664102805895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528882082183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.39"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575333319047",
+   "title": "Weiß Zweite Generation 9 Spe / EU",
+   "sku": "CJPF110139736JQ",
+   "position": 18,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiß Zweite Generation 9 Spe"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664103002503"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528882114951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

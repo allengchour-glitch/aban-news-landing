@@ -1,0 +1,293 @@
+{
+ "id": "gid://shopify/Product/16614287540615",
+ "title": "Vakuumversiegelungsmaschine für Lebensmittel",
+ "handle": "vakuumversiegelungsmaschine-fur-lebensmittel-ec7642",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "heimwerken",
+  "neu",
+  "neuheit",
+  "sort-werkzeug-elektro",
+  "varianten-nachgezogen-1025",
+  "werkzeug"
+ ],
+ "productType": "Werkzeug & Heimwerken",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die sichere Aufbewahrung von Lebensmitteln im Haushalt. Sie arbeitet mit einer Spannung von 110 V bis 240 V und einer Frequenz von 50 Hz. Mit einer Leistung von 150 W schliesst sie in 6 bis 10 Sekunden und lässt das Luftentziehen in 15 bis 30 Sekunden zu. Die maximale Versiegelungsbreite beträgt 32 cm und erzeugt einen Unterdruck von –0,06 bis –0,07 MPa.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Einfache Bedienung</li>\n<li>Energieeffizient</li>\n<li>Kompatibel mit allen Behältern</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.9 kg</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19562198794631",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848229589383",
+     "name": "Orange"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848229622151",
+     "name": "Grün"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652577067399",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848229654919",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848229687687",
+     "name": "CHN"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122555580807",
+   "title": "Orange / EU",
+   "sku": "CJJZGJSD00633-Orange-EU",
+   "position": 1,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77491976077703"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057971974535",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1978.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122555613575",
+   "title": "Grün / CHN",
+   "sku": "CJJZGJSD00633-Green-CHN",
+   "position": 2,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Modell",
+     "value": "CHN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958674743687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057972007303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1978.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122555646343",
+   "title": "Orange / CHN",
+   "sku": "CJJZGJSD00633-Orange-CHN",
+   "position": 3,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange"
+    },
+    {
+     "name": "Modell",
+     "value": "CHN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77491976077703"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057972040071",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1978.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122555679111",
+   "title": "Grün / EU",
+   "sku": "CJJZGJSD00633-Green-EU",
+   "position": 4,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958674743687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057972072839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1978.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

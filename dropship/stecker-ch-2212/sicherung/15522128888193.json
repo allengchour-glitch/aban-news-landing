@@ -1,0 +1,297 @@
+{
+ "id": "gid://shopify/Product/15522128888193",
+ "title": "Instant-Heisswasserspender für Zuhause & Unterwegs",
+ "handle": "instant-heisswasserspender-fur-zuhause-unterwe-670720",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-wasserfilter-wasserspender",
+  "sort-werkzeug-beschlaege",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser kompakte Instant-Heisswasserspender ist der ideale Begleiter für zuhause und unterwegs. Mit seiner Nano-Heizfilm-Technologie liefert er schnell heisses Wasser in einem Temperaturbereich von 45 bis 100 °C. Dank der über 5 einstellbaren Temperaturstufen kannst du die präzise Wunschtemperatur wählen. Das Gerät ist für eine Nennspannung von 220 V und eine Frequenz von 50 Hz ausgelegt. Trotz des geringen Tankvolumens von weniger als 1 Liter ist der Spender mit einer Nennleistung von 1600 W sehr effizient. Im Lieferumfang sind der Wasserspender und ein Ladegerät enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Schnelle Erwärmung dank Nano-Heizfilm</li>\n<li>Temperaturbereich von 45-100 °C</li>\n<li>Über 5 einstellbare Temperaturstufen</li>\n<li>Kompaktes Design für Reise und Zuhause</li>\n<li>1600 W Nennleistung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17971500220801",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58754913927559",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58754913960327",
+     "name": "Grün"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643541488007",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58754913993095",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58754914025863",
+     "name": "CH"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874101526919",
+   "title": "Schwarz / EU",
+   "sku": "CJYD198023803CX",
+   "position": 1,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77924745314695"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890823356807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1245.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874101559687",
+   "title": "Schwarz / CH",
+   "sku": "CJYD198023805EV",
+   "position": 2,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "CH"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70743926538625"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890823389575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1245.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874101592455",
+   "title": "Grün / EU",
+   "sku": "CJYD198023808HS",
+   "position": 3,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77924745347463"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890823422343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1245.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874101625223",
+   "title": "Grün / CH",
+   "sku": "CJYD198023810JQ",
+   "position": 4,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "CH"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77924745380231"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890823455111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1245.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

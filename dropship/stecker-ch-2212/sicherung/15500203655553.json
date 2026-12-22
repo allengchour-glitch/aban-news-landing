@@ -1,0 +1,163 @@
+{
+ "id": "gid://shopify/Product/15500203655553",
+ "title": "Professioneller Glätteisen und Lockenstab",
+ "handle": "professioneller-glatteisen-und-lockenstab-341504",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "geschenkidee",
+  "geschenkideen",
+  "geschenkwelt-alle",
+  "geschenkwelt-sie",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "such-glaetteisen",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Beauty-Gerät ist ein Muss für jedes Styling-Repertoire. Ob glattes, seidiges Haar oder schwungvolle Locken – mit diesem Profi-Tool gelingt dir jeder Look im Handumdrehen. Es vereint Glätteisen und Lockenstab in einem Gerät und ist ideal für den täglichen Gebrauch zu Hause oder im Salon.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Vielseitiges 2-in-1 Gerät: Glätten und Locken mit einem Tool</li>\n<li>Leistungsstark mit 45-150W für schnelle Ergebnisse</li>\n<li>Breiter Spannungsbereich von 110-240V für weltweite Nutzung</li>\n<li>Erhältlich mit EU- oder US-Stecker</li>\n<li>Kabelgebundener (AC) Betrieb für konstante Leistung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17945418039681",
+   "name": "Leistung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800213655943",
+     "name": "Europa Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800213688711",
+     "name": "Schöner Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948420137351",
+   "title": "Europa Stecker",
+   "sku": "CJJF204450201AZ",
+   "position": 1,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Europa Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949926146439"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934769045895",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948420170119",
+   "title": "Schöner Stecker",
+   "sku": "CJJF204450202BY",
+   "position": 2,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Schöner Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949926179207"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934769078663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

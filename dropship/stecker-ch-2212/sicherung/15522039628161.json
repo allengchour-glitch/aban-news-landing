@@ -1,0 +1,515 @@
+{
+ "id": "gid://shopify/Product/15522039628161",
+ "title": "Smart WLAN Video-Türklingel mit Gegensprechanlage",
+ "handle": "smart-wlan-video-turklingel-mit-gegensprechanl-a9ac65",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-tuerklingeln-tuerspione",
+  "sort-werkzeug-beschlaege",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese kabellose WLAN-Video-Türklingel bietet dir Sicherheit und Komfort für dein Zuhause. Sie lässt sich einfach installieren, da keine Verkabelung nötig ist. Über die zugehörige App kannst du jederzeit und überall nachsehen, wer vor deiner Tür steht. Bei Bewegung erhältst du eine sofortige Benachrichtigung auf dein Mobiltelefon.</p><p>Die Türklingel ermöglicht eine Zwei-Wege-Sprachkommunikation, sodass du direkt mit Besuchern sprechen kannst, auch wenn du nicht zu Hause bist. Dank Infrarot-Nachtsicht behältst du auch im Dunkeln den Überblick. Bilder können aus der Ferne aufgenommen werden, und eine 8GB Speicherkarte (separat erhältlich) ermöglicht die Speicherung von 3-6 Monaten Videomaterial mit automatischer Schleifenüberschreibung.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Einfache Installation ohne Verkabelung</li>\n<li>Fernzugriff und -überwachung via App</li>\n<li>Mobile Alarmfunktion mit Echtzeit-Benachrichtigung</li>\n<li>Zwei-Wege-Audio-Gegensprechanlage</li>\n<li>Millionen-HD-Auflösung und Infrarot-Nachtsicht</li>\n<li>Unterstützt 8GB Speicherkarte (separat erhältlich)</li>\n<li>Betrieb mit 2x 18650 Batterien (separat erhältlich)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17971196395905",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118716776839",
+     "name": "Set 4 AU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118716809607",
+     "name": "Set 5 EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118716842375",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118716875143",
+     "name": "Set 3 EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118716907911",
+     "name": "Set 2 EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118716940679",
+     "name": "Set 4 EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118716973447",
+     "name": "Set 1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118717006215",
+     "name": "Set 4 US"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462276936071",
+   "title": "Set 4 AU",
+   "sku": "CJXFZNZN00245-Set4AU",
+   "position": 1,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 4 AU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740445856129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804622215",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "48.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462276968839",
+   "title": "Set 5 EU",
+   "sku": "CJXFZNZN00245-Set5EU",
+   "position": 2,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 5 EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740445987201"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804654983",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462277001607",
+   "title": "Schwarz",
+   "sku": "CJXFZNZN00245-Black",
+   "position": 3,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740446052737"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804687751",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462277034375",
+   "title": "Set 3 EU",
+   "sku": "CJXFZNZN00245-Set3 EU",
+   "position": 4,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 3 EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740445954433"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804720519",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "46.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462277067143",
+   "title": "Set 2 EU",
+   "sku": "CJXFZNZN00245-Set2 EU",
+   "position": 5,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 2 EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740445823361"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804753287",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "43.84"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462277099911",
+   "title": "Set 4 EU",
+   "sku": "CJXFZNZN00245-Set4 EU",
+   "position": 6,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 4 EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740445856129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804786055",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "48.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462277132679",
+   "title": "Set 1",
+   "sku": "CJXFZNZN00245-Set1",
+   "position": 7,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740445790593"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804818823",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "41.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462277165447",
+   "title": "Set 4 US",
+   "sku": "CJXFZNZN00245-Set4US",
+   "position": 8,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 4 US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70740445856129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405804851591",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "48.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

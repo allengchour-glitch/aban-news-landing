@@ -1,0 +1,151 @@
+{
+ "id": "gid://shopify/Product/16734413193607",
+ "title": "Wachsschmelzlampa mit Timer und Dimmfunktion",
+ "handle": "wachsschmelzlampa-mit-timer-und-dimmfunktion-609200",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für ein sanftes Licht beim Entspannen oder Lesen sorgt die Wachsschmelzlampa mit einstellbarem Timer. Sie ist im modernen, minimalistischen Design gehalten und arbeitet mit 220 V, passend für europäische Steckdosen. Das Gerät verfügt über eine Dimmfunktion, die die Helligkeit stufenweise reguliert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Timer lässt Licht nach Wunsch abschalten</li>\n<li>Dimmstufen für individuelle Atmosphäre</li>\n<li>Kompatibel mit europäischen 220 V‑Steckern</li>\n<li>Einfache Reinigung der Oberfläche</li>\n<li>Platzsparendes Design für den Schreibtisch</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.2 kg</li>\n<li>\n<strong>Spannung:</strong> 220V</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19701235188103",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721529917831",
+     "name": "YS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721529950599",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68311581065607",
+   "title": "YS",
+   "sku": "CJSN271106601AZ",
+   "position": 1,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "YS"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78185358950791"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251385979271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.21"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311581098375",
+   "title": "EU",
+   "sku": "CJSN271106604DW",
+   "position": 2,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78185358950791"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251386012039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.21"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

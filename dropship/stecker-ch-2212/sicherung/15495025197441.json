@@ -1,0 +1,156 @@
+{
+ "id": "gid://shopify/Product/15495025197441",
+ "title": "Multi-Port USB-Ladestecker 55W",
+ "handle": "multi-port-usb-ladestecker-55w-604800",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-usbc",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-ladegeraete-mehrfach-usb",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser 55W Multi-Port USB-Ladestecker ist ein unverzichtbares Accessoire für alle, die mehrere Geräte gleichzeitig laden möchten. Mit seiner kompakten Grösse und dem schlichten weissen Design fügt er sich nahtlos in jede Umgebung ein – ob zu Hause, im Büro oder auf Reisen. Er ist speziell für das schnelle und effiziente Laden von Mobiltelefonen und anderen USB-Geräten konzipiert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistungsstarke 55W Ausgangsleistung</li>\n<li>Mehrere Ladeanschlüsse für gleichzeitiges Laden</li>\n<li>Vielseitiger TYPE-C USB-Schnittstellentyp</li>\n<li>Elegantes weisses Design</li>\n<li>Ideal für Mobiltelefone und andere USB-Geräte</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939501711745",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655561286023",
+     "name": "AS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655561318791",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67822073151879",
+   "title": "AS",
+   "sku": "CJSJ232148401AZ",
+   "position": 1,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AS"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495537660289"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811115655559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822073184647",
+   "title": "EU",
+   "sku": "CJSJ232148402BY",
+   "position": 2,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495537725825"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811115688327",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

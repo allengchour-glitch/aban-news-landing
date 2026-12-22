@@ -1,0 +1,607 @@
+{
+ "id": "gid://shopify/Product/15494693486977",
+ "title": "Elektrischer Mini-Kochtopf mit Dampfgarer",
+ "handle": "elektrischer-mini-kochtopf-mit-dampfgarer-604400",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-kuechengeraete",
+  "sort-reiskocher-dampfgarer",
+  "topf",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser kompakte, elektrische Mini-Kochtopf ist ideal für 1-2 Personen und ein wahrer Alleskönner in der Küche. Ob Sie dämpfen, braten, kochen, schmoren oder ein Hot Pot zubereiten möchten – dieses Gerät meistert jede Aufgabe mit Bravour. Dank der einfachen Drehknopfsteuerung und der zweistufigen Temperaturregelung haben Sie die volle Kontrolle über Ihre Gerichte. Die Anti-Trockenlauf-Funktion sorgt dabei für zusätzliche Sicherheit.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistung: 600W</li>\n<li>Fassungsvermögen: Ideal für 1-2 Personen</li>\n<li>Funktionen: Dämpfen, Braten, Kochen, Schmoren, Hot Pot</li>\n<li>Sicherheit: Anti-Trockenlauf-Funktion</li>\n<li>Material: Keramikbeschichteter Topf, Kunststoffgehäuse</li>\n<li>Masse: 18cm Durchmesser</li>\n<li>Lieferumfang: Elektrischer Kochtopf, Netzkabel, Dampfgarer, Holzwender</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939010257281",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655566659975",
+     "name": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655566692743",
+     "name": "Pfauenblau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655566725511",
+     "name": "Beige"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19631393702279",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655566758279",
+     "name": "1.8EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655566791047",
+     "name": "1.8US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655566823815",
+     "name": "1.8UK"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67822078689671",
+   "title": "Grün / 1.8EU",
+   "sku": "CJYD212183101AZ",
+   "position": 1,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425879937"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121193351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078722439",
+   "title": "Grün / 1.8US",
+   "sku": "CJYD212183102BY",
+   "position": 2,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425879937"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121226119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078755207",
+   "title": "Grün / 1.8UK",
+   "sku": "CJYD212183103CX",
+   "position": 3,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8UK"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425879937"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121258887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078787975",
+   "title": "Pfauenblau / 1.8EU",
+   "sku": "CJYD212183104DW",
+   "position": 4,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pfauenblau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425912705"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121291655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078820743",
+   "title": "Pfauenblau / 1.8US",
+   "sku": "CJYD212183105EV",
+   "position": 5,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pfauenblau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425912705"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121324423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078853511",
+   "title": "Pfauenblau / 1.8UK",
+   "sku": "CJYD212183106FU",
+   "position": 6,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pfauenblau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8UK"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425912705"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121357191",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078886279",
+   "title": "Beige / 1.8EU",
+   "sku": "CJYD212183107GT",
+   "position": 7,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425683329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121389959",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078919047",
+   "title": "Beige / 1.8US",
+   "sku": "CJYD212183108HS",
+   "position": 8,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8US"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425683329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121422727",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822078951815",
+   "title": "Beige / 1.8UK",
+   "sku": "CJYD212183109IR",
+   "position": 9,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige"
+    },
+    {
+     "name": "Ausführung",
+     "value": "1.8UK"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70492425683329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811121455495",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 770.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}
