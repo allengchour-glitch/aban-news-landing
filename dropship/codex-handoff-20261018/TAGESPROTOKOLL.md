@@ -5807,3 +5807,16 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | ADS-KAUFWEG, FOTOTASSE-CH und CJ-EU | Werbekonten und Uhr bis zur Varianten-ID verglichen. Fototasse geprüft. Eine DE-Probe mit dem CJ-Helfer. DNS geprüft. | Google 21.12. CHF 2.85. «interdiscount» im auslaufenden Entwurf enthalten. Keine Aktivierung. Fototasse ohne vollständige Kosten, CJ ohne Lesezugang. DNS 4/4. Klaviyo zweimal UNAUTHORIZED, aktueller Flow-Bericht und Sync offen. Tagesabrufe heute nicht wiederholen. |
 
 [LUXESTYLE_R516_20261222_MORGEN]
+
+### 14.22 Uhr Zürich · R517 · Nachmittagslauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| KAUFZIEL_20261220 und LX1059 | Shopify 94368563585 und Metricool 6227837 samt sechs Konten geprüft. Enges Zeitfenster chronologisch ausgewertet und denselben Beleg gegengeprüft. Versand und Mails separat verglichen. | Kaufziel erreicht, nur diese Wache beendet. Einmalbeleg unter addendum517. Keine Attribution. #1059 weiter UNFULFILLED, Versand unbestätigt. Keine neue BFS-Antwort gefunden. |
+| SEO-KAUFWEG und MERCHANT-CH | Um 14.10 bei [Kinderuhr](https://luxestyle.ch/fr/products/4g-kinder-smartwatch-mit-gps-und-videoanruf-132544?variant=67801641746823) 15524887167361 / 67801641746823 und [Bürste](https://luxestyle.ch/fr/products/katzen-und-hundeburste-mit-massagefunktion-546624?variant=55889674535297) 15450828767617 / 55889674535297 fehlende FR-Texte ergänzt. Admin, Mobilansichten, Variantenwechsel und Angebotsdaten geprüft. | 20 + 46 Felder live. Google zeigt Uhr FR samt Bleu. 2 → 2 Ziele. 33 Varianten mit Flasche und 25 mobile Formularzustände geprüft. CH-Vergleich je URL 15.–21. gegen 23.–29.12. frühestens ab 30.12. |
+| Für die Betreiber-Seite | Eigene Abweichung in beiden FR-Tabellen erkannt und die Korrekturen mit den Liquid-Vorlagen getestet. Vorprüfung erkennt 18 Fehlerfälle. | FR zeigt 180 statt ca. 160 g und 120 statt 83 g. DE unverändert. Bestätigung für beide FR-Beschreibungen sowie separat für DE-Hinweis und Filterbezeichnung ausstehend. Kein Theme-Eingriff. |
+| VORLAUF und ADS-KAUFWEG | [Übergabe mit UUIDs und Nachweisen](https://github.com/allengchour-glitch/aban-news-landing/blob/1f2b1e97cf2ea5438e27bedcb17648ae2da798be/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md) für Claude ergänzt und zurückgelesen. 229 UUIDs geprüft. Geändertes Google-Journal gezielt gegengeprüft. | 22.–29.12. fünf PUBLISHED, 106 PENDING. Threads acht Tage offen. Flasche um 13.05 mit Filterpreis publiziert. Bürste 20.05 trotz Sperrtag geplant. Google «interdiscount» schon ausgeschlossen. Keine eigene Schaltung oder Publikation. |
+| Wächter | Silber, Fortura, Metricool-Freigabe und Printful-Tracking an Läufen und Logs geprüft. Fünf Ausgangstests und sechs lokale Gegenproben für Printful. | Silber wieder erfolgreich. Metricool ohne geprüften Entwurf. Fortura API-Code 400. Printful-Zahl unbekannt. Beim nächsten regulären Lauf Schrittzusammenfassung prüfen. Kein Deployment. |
+| Cascade und SOCIAL_WACHSTUM_1212 | Drive, Foto und Suno A geprüft. Anschluss 119/120 und vier Ansichtsbreiten in der 18-s-Drehkarte getestet. | 28 Ausschnittprüfungen bestanden. Filmoriginale und Rechte fehlen. Nur Entwurf, Teststart erst nach PUBLISHED. Tagesberichte R516 nicht wiederholt. |
+
+[LUXESTYLE_R517_20261222_NACHMITTAG]
