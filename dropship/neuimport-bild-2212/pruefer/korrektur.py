@@ -28,7 +28,10 @@ elif a == "texte":
         p = V[k]; frei = b.frei_von(p["descriptionHtml"])
         z.append({"id": p["id"], "frei_alt_sha": b.sha(frei), "frei_neu": neu, "seo_text": seo, "beleg": "Bilder angesehen, bisherige Angaben und Optionen"})
         d[p["id"]] = {"cj": {"text": b.sichtbar(frei) + " " + (p["seo"]["description"] or "") + " " + json.dumps(p["options"], ensure_ascii=False) + " " + I.BELEG.get(k, "")}}
-    print(b.schreiben(z, gql, d, {}, H + "/texte", S, laufzeit=80))
+    # texte/ wurde am 22.12. 11:46–11:48 UTC bei 48 Produkten versehentlich zurückgenommen; diese 48 stehen seither in texte2/
+    t2 = {l.split("\t")[1] for l in open(H + "/texte/ledger.tsv", encoding="utf-8") if "\tzurueck\t" in l}
+    for o, w in (("/texte", False), ("/texte2", True)):
+        os.makedirs(H + o, exist_ok=True); print(b.schreiben([x for x in z if (x["id"] in t2) == w], gql, d, {}, H + o, S, laufzeit=70))
 elif a == "wort":
     n = 0
     for k, regeln in I.WORT.items():
@@ -64,5 +67,5 @@ elif a == "zurueck":
         if b.norm_html(gql(b.LESEN, {"i": s["id"]})["product"]["descriptionHtml"]) != b.norm_html(s["neu"]): print("übersprungen", s["id"]); continue
         n += 1
         if S: b.schreibe_shop(gql, s["id"], s["alt"], None)
-    print("wort", n, b.zurueck(gql, H + "/texte", S), nt.zurueck(gql, H + "/titel", S))
+    print("wort", n, b.zurueck(gql, H + "/texte2", S), b.zurueck(gql, H + "/texte", S), nt.zurueck(gql, H + "/titel", S))
 else: print(__doc__)

@@ -77,7 +77,7 @@ Aus den Texten entfernt, weil unbelegt oder falsch: «Kaninchenfell» (College-J
 
 Nur Kategorie geändert: 16822554722695 Haarfärbepinsel, 16822540960135 Holzfigur Hund.
 
-## Rückweg
+## Rückweg (zuerst den Prüfer-Teil zurücknehmen, siehe unten)
 `python3 dropship/neuimport-bild-2212/korrektur.py zurueck` (Trockenlauf, geprüft: 10 Kategorien, 3 Wortkorrekturen, 39 Texte, 45 Titel), dann mit `--scharf`.
 
 ## Offen — Entscheid oder Beleg nötig (nichts davon geändert)
@@ -90,73 +90,38 @@ Nur Kategorie geändert: 16822554722695 Haarfärbepinsel, 16822540960135 Holzfig
 - `gemini_jury.py` fragt weiter `gemini-2.5-flash` (404 beim Gratis-Schlüssel) → Social-Prüfung nutzt den Gratisweg nicht; Abhilfe: `JURY_MODELL` auf ein antwortendes Modell.
 - Seit 14.12. sind rund 5'100 Neuimporte noch ohne Bildurteil; der Tageslauf nimmt nur die letzten 3 Tage. Wirksamer wäre die Bildfrage im Importer VOR dem Anlegen (Importer waren für diesen Lauf gesperrt).
 
-### Offene Meldungen aus dem Tageslauf (67, noch nicht berichtigt)
-| Produkt | Titel | Meldung |
+### Offene Meldungen aus dem Tageslauf
+Stand Prüfer: 1 offen (Sitzauflage), alle anderen berichtigt oder als Fehlalarm verbucht, siehe unten.
+
+## Unabhängige Prüfung 22.12.2026 (11:15 bis 12:00 UTC)
+**Bestätigt:** Selbsttest, Mutation, Einhängung, alle 47 Produkte live wie behauptet (Titel, Alt-Texte, Suchtexte, Tags, Status), Rückweg im Trockenlauf.
+
+**Widerlegt oder zu gut dargestellt**
+- Von den 103 als «passt» verbuchten Produkten waren mindestens 2 Titel falsch (Kleid mit «Diamantperlen», Ring mit «Blütenmotiv») und 2 irreführend (Halskette «Kristallblumen», Leine «1 cm»). Dazu die Holzfigur «Hund» mit Hasen-Hauptbild.
+- Der Tageslauf hielt nicht: die Produktliste kostete so viele Shopify-Punkte, dass er zweimal vor dem ersten Bild in der Drossel stand (0 geprüft) und nicht sagte, warum. Jetzt zwei Schritte
+  (Liste 13 Punkte je 250 Produkte, Einzelheiten nur für die Ausgewählten); ein Lauf ohne Prüfung meldet ⚠️ und Exit 3. Echter Lauf danach: 300 Produkte, 22 Meldungen, davon 3 unberechtigt.
+- «ok» im Ledger ist schwach: in 48 zufälligen «ok»-Produkten waren rund 10 Titel falsch oder unverständlich (rund 20 %).
+
+**Trefferquote, neu gemessen**
+| Probe | gefunden | gemeldet, obwohl als richtig geführt |
 |---|---|---|
-| 16815929131399 | Weihnachtsgewebte Baumfussschale | bild-a ware: Weihnachtsbaum-Teppich |
-| 16815929459079 | Elektrische Sitz- und Rückenauflage mit Heizung | bild-a merkmal: Sitz- und Rückenauflage ohne Heizung |
-| 16816028877191 | Kompakter faltbarer Desktop-Kühler | bild-a ware: Klappbarer Laptop-Ständer aus Metall |
-| 16816029008263 | Gelstift Luminous Mushroom | bild-a unverstaendlich: ohne Grund |
-| 16816082780551 | Feather Pen mit Retro Goldverzierung | bild-a unverstaendlich: ohne Grund |
-| 16816082977159 | Woll- und Schaffell-Kissenbezug 100×50 cm | mass: Titel 100×50, Optionen haben 6 Masse · bild-a ware: Ein Schaffell bzw. Teppich, kein Kissenbezug. |
-| 16816083206535 | Silicon Touch-Stift Set mit Aufbewahrungshülle | bild-a merkmal: Silikonhüllen für Stifte, keine Stifte. |
-| 16816083304839 | Strickdecke mit Quasten 130 x 160 cm | mass: Titel 130 x 160, Optionen haben 2 Masse |
-| 16816102769031 | Flanellsofa-Bezug mit Blattmuster – 180x130 cm | mass: Titel 180x130, Optionen haben 12 Masse |
-| 16816156311943 | Transparente Mesh-Stiftetasche – einfarbig | bild-a merkmal: Zweifarbige Mesh-Stiftetischen statt einfarbig |
-| 16816199893383 | Schreibwaren-Set 31-Teilig Geschenkbeutel | stueck: Titel 31, Optionen 29/31 |
-| 16816284565895 | Weihnachtskissenbezug mit Elch- und Schneeflockenmuster | bild-a merkmal: Kissenbezug mit Häusern und Tannenbäumen statt Elchen. |
-| 16816416096647 | Kissenbezug 60x90 cm aus Imitationswolle | mass: Titel 60x90, Optionen haben 5 Masse · bild-a ware: Fell-Stuhlbezug |
-| 16816418193799 | Sitzkissen aus Corduroy – feste Nadel, einfarbig | bild-b muster: Bild zeigt gestreift |
-| 16816566337927 | Nordisches Herringbone Chenille Kissenbezug | bild-a unverstaendlich: Zwei Kissenbezüge |
-| 16816664478087 | Hundemantel Anti-Biss-Armor aus Polyester | bild-a unverstaendlich: Hundemantel mit Nieten |
-| 16816664543623 | Kuscheliges Kaninchenohren-Top für Hunde | bild-b ware: Bild zeigt Jacke |
-| 16816769696135 | Magnetischer Stift für iPad 2018+ | abgeschnitten: Titel endet mitten im Satz |
-| 16816770646407 | Alarmschalter mit Cartoon-Design | bild-a ware: Digitaler Wecker mit Display und Nachtlicht |
-| 16816771694983 | Umwandlungshaken für 100° Winkelschleifer – Bohrschrauber | bild-a ware: Bohrfutter mit Spannschlüssel |
-| 16816774152583 | Transparentes Stiftetuch mit grosser Kapazität | bild-a ware: Kameratasche beziehungsweise Stifte-Organizer |
-| 16816774873479 | Handfeile für Bleistifte – ABS-Schärfer | bild-a ware: Mehrfach-Anspitzer für Bleistifte |
-| 16816960471431 | Standard-Stiftbeutel CTL471 | bild-a ware: Digitaler Eingabestift für Grafiktablets |
-| 16816960602503 | Sitzorthese für Aufrechte Haltung | bild-a ware: Haltungskorrektur-Stütze für Schulkinder am Tisch |
-| 16816961323399 | Griffschlauch 6er-Pack – 10 mm bis 20 mm | stueck: Titel 6, Optionen 6/9; mass: Titel 10 mm, Optionen haben 2 Werte in mm |
-| 16816978329991 | Entfernbbarer Schreibtafel-Wandaufkleber 45x200 cm | mass: Titel 45x200, Optionen haben 9 Masse |
-| 16816980590983 | Rechteckkissen aus Pektin | bild-a merkmal: Rechteckiges Kissen |
-| 16817057464711 | Auto-Dumb-Maschine für Android-System | bild-a unverstaendlich: Externes Laufwerk |
-| 16817067000199 | Digitales Messschieber – 78 mm, 0,01 mm Auflösung | mass: Titel 78 mm, Optionen haben 3 Werte in mm |
-| 16817109172615 | Post-it-Notizzettel gross rot 12 cm × 8 cm | bild-a merkmal: Mehrfarbige Notizzettel in verschiedenen Pastelltönen, keine roten. |
-| 16817216815495 | Neutrale Kugelschreiber – Schwarzer Signatur-Stift | farbe: Titel nennt schwarz, wählbar sind 3 Farben |
-| 16817220878727 | Mosaik-Puzzle-Set 17 × 8 × 8 cm | bild-a ware: Klemmbaustein-Modell eines Autos |
-| 16817220977031 | Hundeleine im Denim-Design, klein | bild-a ware: Hundegeschirr |
-| 16817345003911 | Schreibfeder mit Metallverpackung – Blau/Schwarz | bild-a ware: Kugelschreiber mit Etui |
-| 16817346642311 | 12-Farb-Set Outline Hand-Account-Highlighter | bild-a unverstaendlich: ohne Grund |
-| 16817348936071 | Thermisches Etikettpapier 50 mm × 40 mm | bild-a merkmal: Thermisches Etikettierpapier in verschiedenen Maßen |
-| 16817350279559 | Herzförmiger Schlüsselanhänger in Schwarz-Eis | farbe: Titel nennt schwarz, wählbar sind 8 Farben · bild-a merkmal: Auto-Schlüsselanhänger aus Metall |
-| 16817355686279 | Retro-Backpack aus PU mit Öl- und Wachsfinish | bild-a unverstaendlich: Brauner Rucksack aus PU-Leder |
-| 16817355882887 | Canvas Stiftetui Large Capacity A1 White Dots | bild-a unverstaendlich: Stiftetui aus Canvas mit Reißverschluss und Motiven |
-| 16817358045575 | Bluetooth-Mechanisches Zahlenpad – rot | farbe: Titel nennt rot, wählbar sind 3 Farben |
-| 16817377214855 | Uhrarmband für iWatch – Transparent Braun | farbe: Titel nennt braun, wählbar sind 6 Farben |
-| 16817379737991 | Buntes Perlenhalsband für kleine Hunde | bild-a merkmal: Hundehalsband mit Metallanhänger und Steinen, keine Perlen |
-| 16817386127751 | Nackenstützkissen 2. Generation – blau | farbe: Titel nennt blau, wählbar sind 2 Farben |
-| 16817412669831 | Malset mit Zeichenbrett für Kinder | bild-a ware: Malset mit Farben, Pinseln und Malvorlagen ohne Zeichenbrett. |
-| 16817542627719 | Deko-Rückenkissen mit Blumenmuster | bild-a merkmal: Dekokissen mit geometrischem oder Muschelmuster statt Blumenmuster |
-| 16817542693255 | Kugelschreiber aus Metall mit Relief | bild-a merkmal: Füllfederhalter mit Relief statt Kugelschreiber |
-| 16817542758791 | Ärmelloses langes Kleid aus Organza in Blau | farbe: Titel nennt blau, wählbar sind 3 Farben |
-| 16817565303175 | Beach Bluse Slub Baumwolle Strandrock | bild-a unverstaendlich: Ein weißes langes Strandkleid bzw. eine Strandbluse. · bild-b ware: Bild zeigt Kleid |
-| 16817566187911 | Spitze-Top-Ärmelkleid in Weiss/Schwarz | bild-b ware: Bild zeigt nur Kleid |
-| 16817620451719 | Muslimischer Cardigan in Royalblau | bild-a merkmal: Lange, beige und graue Cardigans, nicht in Royalblau |
-| 16817621926279 | Trägerloses langes Kleid in Blau | farbe: Titel nennt blau, wählbar sind 2 Farben |
-| 16817632608647 | Auto-Luftreiniger aus ABS | bild-a ware: Ein kleiner Duftbehälter mit Nachfülldose statt eines Luftreinigers. |
-| 16817636999559 | Spitzen-Cardigan für Damen mit Stickerei | bild-b ware: Bild zeigt Kleid |
-| 16817638932871 | Rückenfreies Abendkleid in Weiss | farbe: Titel nennt weiss, wählbar sind 2 Farben |
-| 16817639195015 | Wasserdichte Reisetasche 30 L | mass: Titel 30 L, Optionen haben 3 Werte in L |
-| 16817642832263 | Duschvorhang aus Polyester mit Mandala-Sternenhimmel | bild-a merkmal: Duschvorhang mit Dinosaurier-Motiv |
-| 16817724916103 | Sprachrekorder A1 – Metallgehäuse, 4 GB bis 32 GB | mass: Titel 4 GB, Optionen haben 4 Werte in GB |
-| 16817726947719 | Druckbleistift aus Metall · 142 mm | mass: Titel 142 mm, Optionen haben 2 Werte in mm |
-| 16817759420807 | Kissenbezug im Bohemian-Muster 45 x 45 cm | mass: Titel 45 x 45, Optionen haben 2 Masse |
-| 16817759781255 | Leder-Notizbuch im Vintage-Braun | farbe: Titel nennt braun, wählbar sind 2 Farben |
-| 16817765712263 | Drehbares Kosmetikregal zum Herausziehen · 2 Stück | stueck: Titel 2, Optionen 1/2 |
-| 16817779343751 | Laptoptasche aus Rindsleder 13 Zoll | mass: Titel 13 Zoll, Optionen haben 3 Werte in Zoll |
-| 16817810833799 | Wasserfeste Notfalltasche fürs Auto · 6 Stück | stueck: Titel 6, Optionen 5 |
-| 16817818501511 | Tragbarer Standmixer in Rosa | farbe: Titel nennt rosa, wählbar sind 2 Farben |
-| 16818470683015 | Halter-Kleid ohne Rücken in Schwarz, Rosa, Orange | farbe: Titel nennt orange/rosa/schwarz, wählbar sind 5 Farben |
-| 16818472780167 | Schwarzer-weisser Langarmrock in US-Grössen | farbe: Titel nennt schwarz/weiss, wählbar sind 6 Farben |
-| 16818538742151 | Kurzes schwarzes Bodycon-Kleid | farbe: Titel nennt schwarz, wählbar sind 2 Farben |
+| 42 Fälle vom Vormittag, zwei Durchläufe | 19 und 22 von 42 | 2 und 3 von 42 |
+| 45 alte und neue Titel dieser Runde | 25 von 45 | 2 von 45 |
+| 103 als «passt» verbuchte | – | 5, davon 2 zu Recht |
+
+**Am Werkzeug geändert:** billige Liste, Warnung bei leerem Lauf, Wortliste für Fehlübersetzungen (`UNSINN`, z. B. «Rindfleischleder», «Hauttasche», «Langarmrock»), keine Meldung mehr bei
+«6 oder 9 Stück», bei Einlagen statt Farben und bei Massen anderer Grössenordnung. Selbsttest 179/179, Mutation 59/59. Der Tagesdeckel (260) ist für heute durch Messungen und Probelauf verbraucht.
+
+**Im Shop geändert** (Sicherung und Rücklesen; Status, Handle, Preis, Kanäle unverändert): 107 Titel mit Alt-Texten, 63 Verkaufstexte mit Suchtext, 24 Texte in einzelnen Wörtern, 18 Produkte Kategorie/Tags.
+Neue Titel und Texte: `pruefer/inhalt.py`, alter Stand: `pruefer/vorher.json`.
+
+**Panne des Prüfers:** 11:46 bis 11:48 UTC lief durch einen Fehler in einem Shell-Befehl der scharfe Rückweg des Prüfer-Teils an (48 Texte, 24 Wortkorrekturen, 18 Kategorien zurückgenommen, Titel nicht). Gestoppt, neu geschrieben, zurückgelesen.
+Die Arbeit davor war nicht betroffen (nachgelesen). Nebenbefund: Der Rückweg für Texte, Wörter und Kategorien funktioniert auch scharf.
+
+**Rückweg, Reihenfolge zwingend:** zuerst `pruefer/korrektur.py zurueck --scharf`, danach das ältere `korrektur.py zurueck --scharf` (Etuikleid, Holzfigur und Pferd stehen in beiden).
+
+**Entscheid nötig (Status war gesperrt)**
+- 16816108667271 USB-Stift mit Kamera und verstecktem Mikrofon: weiter aktiv.
+- 16822553969031 Lippenstift-Set: Packung trägt die Marke «Too Faced» · 16816198058375 Stifterolle: laut altem Text BT21-Figuren · 16818557321607 Lautsprecher: Bild zeigt «BACARDI». Echtheit und Lizenz unbelegt.
+- Nur eine Variante, aber mehrere Ausführungen auf den Bildern: nicht 5, sondern deutlich mehr, zum Beispiel 16822626353543 Damenuhr (fünf Zifferblätter), 16822542303623 Kristallarmband, 16822579134855 Zirkonia-Armband, 16822550528391 Vorhang, 16822550036871 Lidschatten, 16822560162183 Tastaturhülle, 16822545809799 Schmuckkästchen.
+- 16815929459079 Sitzauflage: Text beschreibt Heizung und Display, kein Bild zeigt sie. Nur das CJ-Datenblatt klärt es.
