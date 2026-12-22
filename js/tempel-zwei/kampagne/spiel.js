@@ -44,7 +44,7 @@
   function zeige(b) { BLATT.forEach(function (n) { $(n).hidden = n !== b; }); if (b) { var f = $(b).querySelector(".gross") || $(b).querySelector("button"); $(b).scrollTop = 0; if (f && !grob) f.focus({ preventScroll: true }); } }
   function menue(b) {
     modus = "menue"; document.body.className = "im-menue"; $("hud").hidden = true; B.kamera.mode = "menue"; B.kamera.vers = innerWidth > 900 ? -4.4 : 0; blasenWeg();
-    L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; B.lade(L, st, Math.min(5, Math.max(1, naechstes() / 5 + 1 | 0)), true); B.aktiv = 0;
+    L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; S.musik("thema"); B.lade(L, st, Math.min(5, Math.max(1, naechstes() / 5 + 1 | 0)), true); B.aktiv = 0;
     start(); zeige(b || "start");
   }
   function naechstes() { for (var i = 0; i < 25; i++) if (!geschafft(D.level[i].id)) return i; return 24; }
@@ -81,7 +81,7 @@
   function los(d, zustand) {
     def = d; L = K.parse(def); st = K.create(L); if (zustand) K.unpack(L, st, zustand); undo = []; tippN = 0; zurueckBenutzt = 0; ruf = null; aktiv = 0; wege = [null, null]; modus = "spiel"; bereit = ruhig ? 0.2 : 2.1;
     document.body.className = "im-spiel" + (art === "solo" ? "" : " zwei") + (art === "lokal" ? " lokal" : ""); $("hud").hidden = false; zeige(null); if (document.activeElement) document.activeElement.blur();
-    B.kamera.mode = "spiel"; B.lade(L, st, +def.id[0]); B.aktiv = ich(); $("lName").textContent = (tagLauf ? "Tagesprüfung: " : def.id + " ") + def.name; $("lZiel").textContent = def.ziel; $("lZiel").style.opacity = 1; blasenWeg();
+    B.kamera.mode = "spiel"; B.lade(L, st, +def.id[0]); B.aktiv = ich(); $("lName").textContent = (tagLauf ? "Tagesprüfung: " : def.id + " ") + def.name; $("lZiel").textContent = def.ziel; $("lZiel").style.opacity = 1; blasenWeg(); S.musik(def.boss ? "waechter" : "welt" + def.id[0]); S.spiel("anfang");
     reden = (def.talk || []).map(function (t) { t = t.split("|"); return { i: t[0] === "Ember" ? 0 : 1, t: t[1] }; }); redeT = bereit + 0.3; anzeige(true);
     if (art === "online" && rolle === "host") senden({ k: "level", d: tagLauf ? { tag: heute() } : { n: nr }, p: K.pack(st) });
   }
@@ -98,7 +98,7 @@
   }
   function nein(i, a) { S.spiel("nein"); var wer = K.NURFEUER[a.t] || a.t === "altar" && a.o.who === 0 ? "Ember" : "Aqua"; sage(i, "Das kann nur " + wer + "."); }
   function schub(i, w) { if (gast()) senden({ k: "schub", w: w }); else if (K.canPush(L, st, w[0], w[1], w[2], w[3])) { merken(); K.push(L, st, i, w[0], w[1], w[2], w[3]); } }
-  function wechsel() { if (art !== "solo" || modus !== "spiel") return; aktiv = 1 - aktiv; B.aktiv = aktiv; ruf = null; S.spiel("wechsel"); var h = B.held[aktiv]; B.fx.ring(h.x, 0.1, h.z, aktiv ? "#59d0ff" : "#ff9a3c", 2.8, 0.45); anzeige(true); }
+  function wechsel() { if (art !== "solo" || modus !== "spiel") return; aktiv = 1 - aktiv; B.aktiv = aktiv; ruf = null; S.spiel("wechsel", { n: aktiv }); var h = B.held[aktiv]; B.fx.ring(h.x, 0.1, h.z, aktiv ? "#59d0ff" : "#ff9a3c", 2.8, 0.45); anzeige(true); }
   function rufen() { if (art !== "solo" || modus !== "spiel") return; ruf = ruf ? null : { t: 0, p: null }; if (ruf) { B.anim(aktiv, "winken", 0.9); S.spiel("klick"); } }
   function tipp() { if (modus !== "spiel") return; var l = WEGE[def.quelle || def.id].weg, t = l[Math.min(tippN, l.length - 1)]; if (def.quelle) t = t.replace(/links|rechts/g, function (m) { return m === "links" ? "rechts" : "links"; }); melde(Math.min(tippN + 1, l.length) + ". " + t, 6); tippN = Math.min(tippN + 1, l.length - 1); }
   var mT = 0; function melde(t, d) { $("meldung").textContent = t; $("meldung").classList.add("da"); mT = d || 3; }
@@ -109,7 +109,7 @@
   var KURZ = { gong: 1 };
   function ereignisse(l) {
     l.forEach(function (e) {
-      if (e.k === "undo") return; B.ereignis(e); S.spiel(e.k, e);
+      if (e.k === "undo") return; B.ereignis(e); S.spiel(e.k, e.k === "shard" ? { n: st.got.length } : e, seite(e));
       if (e.k === "wurf" || e.k === "five" || e.k === "dampf") { zaehl(e.k); erfolge(); }
       if (e.k === "hit") { if (!P.zahl.hit) melde(e.why === "eye" ? "Der Blick hat dich erwischt. Eine Schattenplatte lenkt ihn ab." : "Geister sind kalt. Warte, bis die Lücke gross genug ist.", 4); zaehl("hit"); sage(e.i, ["Autsch!", "Kalt!", "Das zählt nicht.", "Nochmal!"][Math.random() * 4 | 0], 1.4); }
       if (e.k === "timeout" && !st.on[e.ch]) melde("Die Zeit ist um.", 1.6);
@@ -117,6 +117,10 @@
       if (e.k === "win") gewonnen();
     });
   }
+  /* Klang kommt von der Seite, auf der etwas passiert */
+  function seite(e) { var x = e.x !== undefined ? e.x : typeof e.o === "number" && L.objs[e.o] ? L.objs[e.o].x : null; return x === null || !st ? 0 : (x - st.h[ich()].x) / 9; }
+  B.beiSchritt = function (i) { if (modus === "spiel") S.schritt(i, seite(st.h[i]), art !== "lokal" && i !== ich()); };
+  B.beiTon = function (n, o) { if (modus === "spiel") S.spiel(n, {}, seite(o)); };
   function gewonnen() {
     if (modus !== "spiel") return; modus = "sieg"; var da = erfuellt(st, def), alt = P.stern[def.id] || [0, 0, 0], vor = sterne(), neuT = [], id = def.id;
     if (tagLauf) { if (P.tag.am !== heute()) { P.tag.serie = P.tag.am === heute(1) ? P.tag.serie + 1 : 1; P.tag.am = heute(); P.tag.gesamt++; } }
@@ -186,7 +190,7 @@
   [].forEach.call(document.querySelectorAll(".zu"), function (b) { b.onclick = function () { S.spiel("klick"); schliesse(); }; });
   knopf("bNaechstes", function () { if (tagLauf || nr >= 24) { menue(); karte(); zeige("karte"); } else { menueHinter(); brief(nr + 1); } }); knopf("bNochmal", function () { los(def); }); knopf("bSiegKarte", function () { menue(); karte(); zeige("karte"); });
   if (grob && !matchMedia("(any-pointer:fine)").matches) { $("bLokal").hidden = true; $("bOnline").style.gridColumn = "1/-1"; }
-  function menueHinter() { modus = "menue"; document.body.className = "im-menue"; B.kamera.mode = "menue"; B.kamera.vers = innerWidth > 900 ? -4.4 : 0; L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; B.lade(L, st, Math.min(5, ((nr + 1) / 5 | 0) + 1), true); }
+  function menueHinter() { modus = "menue"; document.body.className = "im-menue"; B.kamera.mode = "menue"; B.kamera.vers = innerWidth > 900 ? -4.4 : 0; S.musik("thema"); L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; B.lade(L, st, Math.min(5, ((nr + 1) / 5 | 0) + 1), true); }
 
   /* ---------- Koop über das Netz: der Gastgeber rechnet, jeder bewegt seine Figur selbst ---------- */
   var sendT = 0, snapT = 0;
@@ -242,9 +246,10 @@
     else { K.tick(L, st, dt); if (st.ev.length) { var ev = st.ev; st.ev = []; schnapp(ev); ereignisse(ev); } }
     if (art === "online" && verbunden) { sendT -= dt; snapT -= dt; h = st.h[ich()]; if (sendT <= 0) { sendT = 0.055; if (!h.fly) senden({ k: "ort", x: h.x, y: h.y, fx: h.fx || 0, fy: h.fy || 0, p: h.push, tp: h.tp }, true); } if (rolle === "host" && snapT <= 0) { snapT = 0.4; senden({ k: "snap", p: K.pack(st) }); } }
   }
-  var vorher = 0;
+  var vorher = 0, dumpf = false;
   function bild(jetzt) {
     requestAnimationFrame(bild); var dt = Math.min(0.1, (jetzt - vorher) / 1000 || 0.016) * schnell; vorher = jetzt;
+    if (dumpf !== (modus === "pause")) S.dumpf(dumpf = modus === "pause");
     if (modus === "pause") { B.bild(0.0001); return; }
     if (modus === "menue") vorfuehrung(Math.min(dt, 0.05)); else if (modus === "spiel" || modus === "pause-netz") { for (var n = Math.ceil(dt / 0.034), i = 0; i < n && !st.won; i++) schritt(dt / n); if (modus === "spiel") { anzeige(); } }
     B.bild(dt, !Q.has("blind")); if (modus === "spiel") blasen(dt);
