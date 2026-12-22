@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (01:27 UTC)",
-   "letzter_versuch": "2026-12-22T01:27:24Z",
+   "grund": "Vorrat leer (01:44 UTC)",
+   "letzter_versuch": "2026-12-22T01:44:05Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:27:24Z",
+   "reserviert_um": "2026-12-22T01:44:05Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 1
@@ -3248,16 +3248,16 @@
   "reel_igfb-20261228T1715": {
    "basis_utc": "2026-12-28T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (01:27 UTC)",
+   "grund": "Vorrat leer (01:44 UTC)",
    "handle": "biss-hundespielzeug-tumbler-verstellbar-815488",
    "handles": [
     "biss-hundespielzeug-tumbler-verstellbar",
     "biss-hundespielzeug-tumbler-verstellbar-815488",
     "pid:16820008518023"
    ],
-   "letzter_versuch": "2026-12-22T01:27:13Z",
+   "letzter_versuch": "2026-12-22T01:43:54Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:27:13Z",
+   "reserviert_um": "2026-12-22T01:43:54Z",
    "status": "offen",
    "termin_utc": "2026-12-28T17:15:00Z",
    "versuche": 0
@@ -5997,48 +5997,77 @@
   "youtube-20270103T0905": {
    "basis_utc": "2027-01-03T09:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (01:27 UTC)",
-   "handle": "schleier-aus-perlmutt-beige-668864",
+   "grund": "",
+   "handle": "mutze-mit-pferdeschwanz-offnung-551ed8",
    "handles": [
-    "pid:16814745059719",
-    "schleier-aus-perlmutt-beige",
-    "schleier-aus-perlmutt-beige-668864"
+    "mutze-mit-pferdeschwanz-offnung-551ed8",
+    "pid:15450848199041"
    ],
-   "letzter_versuch": "2026-12-22T01:27:01Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:27:01Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T01:42:42Z",
+   "mc_ids": [
+    479646667
+   ],
+   "reserviert_um": "2026-12-22T01:42:42Z",
+   "status": "geplant",
    "termin_utc": "2027-01-03T09:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270103T1505": {
    "basis_utc": "2027-01-03T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (00:43 UTC)",
-   "letzter_versuch": "2026-12-22T00:43:13Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:43:13Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "taschenlampe-mit-xhp-70-led-und-teleskop-zoom-65c646",
+   "handles": [
+    "pid:16820156072327",
+    "taschenlampe-mit-xhp-70-led-und-teleskop-zoom-65c646"
+   ],
+   "letzter_versuch": "2026-12-22T01:43:02Z",
+   "mc_ids": [
+    479646887
+   ],
+   "reserviert_um": "2026-12-22T01:43:02Z",
+   "status": "geplant",
    "termin_utc": "2027-01-03T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270104T0905": {
    "basis_utc": "2027-01-04T09:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "teleskop-faszienrolle-fur-yoga-und-pilates-d56956",
+   "handles": [
+    "pid:16820398457223",
+    "teleskop-faszienrolle-fur-yoga-und-pilates-d56956"
+   ],
+   "letzter_versuch": "2026-12-22T01:43:18Z",
+   "mc_ids": [
+    479647066
+   ],
+   "reserviert_um": "2026-12-22T01:43:18Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T09:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20270104T1505": {
    "basis_utc": "2027-01-04T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "hunde-trinkflasche-mit-napf-800ml-703872",
+   "handles": [
+    "hunde-trinkflasche-mit-napf-800ml",
+    "hunde-trinkflasche-mit-napf-800ml-703872",
+    "pid:15450837352833"
+   ],
+   "letzter_versuch": "2026-12-22T01:43:34Z",
+   "mc_ids": [
+    479647295
+   ],
+   "reserviert_um": "2026-12-22T01:43:34Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   }
  },
- "stand": "2026-12-22T01:27:34Z",
+ "stand": "2026-12-22T01:44:15Z",
  "version": 1
 }

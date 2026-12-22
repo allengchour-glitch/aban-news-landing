@@ -319,3 +319,5 @@ CJBJMRAM00077-Regular	2026-12-21	schnitt 3: UNGEEIGNET: kein sauberes Material (
 CJSY1589450-Short	2026-12-22	schnitt 3: UNGEEIGNET: nur 4.6 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 CJYDYDYD00340-Black	2026-12-22	JURY 6.83: Produkt und Hook passen, aber das erste Bild wirkt eher wie ein einfacher Lieferanten-Demo-Clip: unscharf, grauer Hinter
 CJWJWJMR00974-Set	2026-12-22	JURY 5.5: In der Caption wird eine Quietsche-Ente beworben, aber auf den Bildern sind verschiedene andere Tiere wie ein Affe oder 
+CJJT192676801AZ	2026-12-22	FREMDMATERIAL: Sichtpruefung Kontaktbogen (Fremdtext/Einblendung)
+CJMJ223191302BY	2026-12-22	FREMDMATERIAL: Sichtpruefung Kontaktbogen (Fremdtext/Einblendung)
