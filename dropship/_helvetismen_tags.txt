@@ -447,3 +447,7 @@
 2026-12-22	gid://shopify/Product/15499996627329	natel	Kabelloses Auto-Ladegerät mit Magnethalterung fürs Handy
 2026-12-22	gid://shopify/Product/15500984058241	natel	Kabellose Auto-Ladehalterung fürs Handy mit Klemmarmen
 2026-12-22	gid://shopify/Product/16742373785991	natel	Kleine Handytasche zum Umhängen mit Kartenfächern
+2026-12-22	gid://shopify/Product/15481680494977	natel	Wärmebild-Modul USB-C für Android-Smartphones, 32 × 32 Pixel
+2026-12-22	gid://shopify/Product/15481763889537	natel	Richtmikrofon für Kamera und Handy mit Windschutz
+2026-12-22	gid://shopify/Product/15499948786049	natel	Ladeständer aus Holz für Uhr, Handy und Tablet
+2026-12-22	gid://shopify/Product/15499998396801	natel	Kabellose Ladestation für das Handy

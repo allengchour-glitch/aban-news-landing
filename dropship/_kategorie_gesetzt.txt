@@ -67647,3 +67647,9 @@ herren-jeanshemd-mit-durchgehender-knopfleiste-611400	aa-1	Herrenmode	2026-12-22
 rucksack-mit-netzfachern-und-kordelzug-644000	lb	Taschen	2026-12-22T14:30Z
 gestreiftes-herrenhemd-mit-kragensteg-609300	aa-1	Herrenmode	2026-12-22T14:30Z
 sportlicher-rucksack-fur-outdoor-aktivitaten-n-621100	lb	Taschen	2026-12-22T14:30Z
+kurzarmhemd-fur-herren-mit-lochmuster-und-knop-612200	aa-1	Herrenmode	2026-12-22T15:28Z
+herrenanzug-mit-kurzarmhemd-und-langer-hose-623500	aa-1	Herrenmode	2026-12-22T15:28Z
+rucksack-mit-rollverschluss-und-zwei-fronttasc-608900	lb	Taschen	2026-12-22T15:28Z
+langarmhemd-mit-strukturmuster-fur-herren-622400	aa-1	Herrenmode	2026-12-22T15:28Z
+kuhlrucksack-mit-reissverschluss-und-aussentas-630200	lb	Taschen	2026-12-22T15:28Z
+herren-poloshirt-mit-brusttasche-und-knopfleis-617800	aa-1	Herrenmode	2026-12-22T15:28Z
