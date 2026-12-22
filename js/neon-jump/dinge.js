@@ -4,7 +4,7 @@
   "use strict";
   root.JumpDinge = function (T, W) {
     var PI = Math.PI, S = Math.sin, C = Math.cos, lager = {}, kisten = {}, D = {}, R = Math.random, b;
-    var K = new T.SphereGeometry(1, 14, 10), k = new T.SphereGeometry(1, 9, 7), Z = new T.CylinderGeometry(1, 1, 1, 12), Z6 = new T.CylinderGeometry(1, 1, 1, 6), KE = new T.ConeGeometry(1, 1, 12), TO = new T.TorusGeometry(1, 0.18, 7, 20), OK = new T.OctahedronGeometry(1), IK = new T.IcosahedronGeometry(1, 1);
+    var K = new T.SphereGeometry(1, 14, 10), k = new T.SphereGeometry(1, 8, 5), Z = new T.CylinderGeometry(1, 1, 1, 12), Z6 = new T.CylinderGeometry(1, 1, 1, 6), KE = new T.ConeGeometry(1, 1, 12), TO = new T.TorusGeometry(1, 0.18, 7, 20), OK = new T.OctahedronGeometry(1), IK = new T.IcosahedronGeometry(1, 1);
     [Z, Z6, KE].forEach(function (g) { g.translate(0, 0.5, 0); });
     function r(a, c) { return a + R() * (c - a); }
     function wahl(l) { return l[Math.floor(R() * l.length)]; }
@@ -22,7 +22,7 @@
 
     /* ---------- Natur ---------- */
     D.gras = function (f1, f2) { windhoch(0.36); var n = 5 + Math.floor(R() * 4); for (var i = 0; i < n; i++) { var w = (i / (n - 1) - 0.5) * 1.5, h = r(0.32, 0.72) * (1 - Math.abs(w) * 0.35), g = rohr([[w * 0.34, -0.05, 0], [w * 0.42, h * 0.55, r(-0.05, 0.05)], [w * 0.8, h, r(-0.08, 0.1)]], [0.065, 0.055, 0.005], 5, 5); b.rein(g, f1, [0, 0, r(-0.1, 0.1)], 0, 1, 0, f2); } };
-    D.halme = function (f1, f2) { windhoch(0.3); for (var i = 0; i < 6; i++) { var w = r(-0.4, 0.4), h = r(0.9, 1.7); b.rein(rohr([[w, -0.05, 0], [w * 1.2, h * 0.6, 0], [w * 1.9, h, 0]], [0.045, 0.035, 0.02], 5, 5), f1, [0, 0, r(-0.2, 0.2)], 0, 1, 0, f2); b.rein(K, f2, [w * 1.9, h + 0.1, 0], [0, 0, -w * 0.6], [0.07, 0.2, 0.07]); } };
+    D.halme = function (f1, f2) { windhoch(0.3); for (var i = 0; i < 6; i++) { var w = r(-0.4, 0.4), h = r(0.9, 1.7); b.rein(rohr([[w, -0.05, 0], [w * 1.2, h * 0.6, 0], [w * 1.9, h, 0]], [0.045, 0.035, 0.02], 5, 5), f1, [0, 0, r(-0.2, 0.2)], 0, 1, 0, f2); b.rein(k, f2, [w * 1.9, h + 0.1, 0], [0, 0, -w * 0.6], [0.07, 0.2, 0.07]); } };
     D.farn = function (f1, f2) { windhoch(0.2); for (var i = 0; i < 9; i++) { var w = i / 9 * 6.28 + r(-0.2, 0.2); b.rein(blatt(r(0.9, 1.3), 0.17, 1.1, 0.03, 1), i % 2 ? f1 : f2, [0, 0.08, 0], [0, w, r(0.5, 0.9)]); } };
     D.blume = function (f, m, st) { windhoch(0.22); var n = 1 + Math.floor(R() * 3); for (var i = 0; i < n; i++) { var x = (i - (n - 1) / 2) * 0.36 + r(-0.06, 0.06), h = r(0.42, 0.95), z = r(-0.12, 0.12); b.rein(rohr([[x * 0.4, -0.05, z], [x * 0.7, h * 0.6, z], [x, h, z]], [0.035, 0.03, 0.03], 4, 5), st || "#2f9a6a"); for (var j = 0; j < 6; j++) { var w = j / 6 * 6.28; b.rein(k, f, [x + C(w) * 0.115, h + S(w) * 0.115, z + 0.02], [0, 0, w], [0.1, 0.066, 0.042], 0.12); } b.rein(k, m || "#ffe27a", [x, h, z + 0.05], 0, 0.068, 0.5); b.rein(blatt(0.32, 0.07, 0.8, 0.02), st || "#2f9a6a", [x * 0.6, h * 0.35, z], [0, r(0, 3), 0.5]); } };
     D.busch = function (f1, f2, bl) { windhoch(0.05); for (var i = 0; i < 7; i++) { var w = i / 7 * 6.28, q = i ? 0.55 : 0; b.rein(IK, f1, [C(w) * q, 0.34 + (i ? r(-0.1, 0.12) : 0.32), S(w) * q * 0.6], [r(0, 3), r(0, 3), 0], i ? r(0.36, 0.5) : 0.55, 0, f2); } if (bl) for (i = 0; i < 9; i++) { w = r(0, 6.28); b.rein(k, bl, [C(w) * r(0.3, 0.8), r(0.3, 1.05), 0.42 * Math.abs(S(w)) + 0.2], 0, r(0.05, 0.085), 0.35); } };

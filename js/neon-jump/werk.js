@@ -14,8 +14,8 @@
     /* Grundstoff. o: rand (Kantenlicht), wiege (Pflanzen im Wind), klar (durchsichtig), sowie alles von ShaderMaterial */
     W.stoff = function (o) {
       o = o || {}; var d = {}; if (o.pinsel) d.PINSEL = 1;
-      var m = new T.ShaderMaterial({ defines: d, uniforms: Object.assign({ rs: { value: o.rand === undefined ? 0.55 : o.rand }, klar: { value: o.klar === undefined ? 1 : o.klar }, blitz: { value: 0 }, ton: { value: new T.Color("#fff") } }, U), vertexShader: W.VERT,
-        fragmentShader: KOPF + "uniform float rs,klar,blitz;uniform vec3 ton;" + LICHT + "\n#ifdef PINSEL\n" + W.RAUSCH + "\n#endif\n" + "void main(){vec3 f=vF*ton;\n#ifdef PINSEL\nf*=.86+.28*fb(vP.xy*vec2(1.1,1.6)+vP.z*1.7);\n#endif\nvec3 c=licht(f,normalize(vN)*(gl_FrontFacing?1.:-1.),vL,rs);c=mix(dunst(c,vL),vec3(1.),blitz);gl_FragColor=vec4(c,klar);}", side: o.beide ? T.DoubleSide : T.FrontSide, transparent: o.klar !== undefined });
+      var m = new T.ShaderMaterial({ defines: d, uniforms: Object.assign({ rs: { value: o.rand === undefined ? 0.55 : o.rand }, klar: { value: o.klar === undefined ? 1 : o.klar }, blitz: { value: 0 }, fern: { value: o.fern || 0 }, ton: { value: new T.Color("#fff") } }, U), vertexShader: W.VERT,
+        fragmentShader: KOPF + "uniform float rs,klar,blitz,fern;uniform vec3 ton;" + LICHT + "\n#ifdef PINSEL\n" + W.RAUSCH + "\n#endif\n" + "void main(){vec3 f=vF*ton;\n#ifdef PINSEL\nf*=.86+.28*fb(vP.xy*vec2(1.1,1.6)+vP.z*1.7);\n#endif\nvec3 c=licht(f,normalize(vN)*(gl_FrontFacing?1.:-1.),vL,rs);c=mix(mix(dunst(c,vL),nebel,fern*(1.-.5*vL)),vec3(1.),blitz);gl_FragColor=vec4(c,klar);}", side: o.beide ? T.DoubleSide : T.FrontSide, transparent: o.klar !== undefined });
       if (o.klar !== undefined && !o.tiefe) m.depthWrite = false; return m;
     };
     /* Kontur: dieselbe Form, entlang der Normalen aufgeblasen, nur Rückseiten */
