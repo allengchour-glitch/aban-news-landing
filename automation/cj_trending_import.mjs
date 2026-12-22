@@ -16,6 +16,7 @@ import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = nicht anlegen (dropship/SILBER-STAU-2112.md)
+import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei } from './groq_text.mjs';
@@ -319,6 +320,11 @@ for(const p of cand){
   }
   if(echoVomLieferanten(g.title,nm)){console.log('  skip(titel-nicht-uebersetzt)',String(g.title).slice(0,50));continue;}
  }
+ // 🏷️ 22.12.2026 Einwort-Tor (automation/lib/einwort_tor.mjs), wie in cj_category_fill.
+ { const et=await einwortTor({g, nameEn:nm, d, feats, kat:'Trend-Produkt (viral)', erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
+     saeubern:(x)=>{const m3=produktSaeubern(x.title,x.html); return m3.verdacht||markeAlsWare(m3.title)||echoVomLieferanten(m3.title,nm)?null:{...x,title:m3.title,html:m3.html};}});
+   if(!et.ok){ console.log('  skip(einwort-titel)',et.titel.slice(0,40),'|',nm.slice(0,50)); if(!DRY&&einwortMelden(p.pid,et.titel,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+   if(et.nachgebessert){ console.log('  🏷️ einwort-titel nachgebessert:',String(g.title).slice(0,30),'→',String(et.g.title).slice(0,60)); g=et.g; } }
  // ß→ss (15.08.2026): CH-Schreibung, Quelle-Fix wie in cj_category_fill
   // 📦 Stückzahl aus dem englischen Lieferantennamen mitnehmen — sonst sieht ein
   // Multipack aus wie ein Einzelstück (Regel vom 26.07.2026). Eine Quelle:
@@ -339,6 +345,7 @@ for(const p of cand){
    if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
    if(tw.grund) console.log('  technik-korrigiert', tw.grund);
    title=tw.title; }
+ if(istEinwort(title)){ console.log('  skip(einwort-titel nach technik)',title.slice(0,40)); if(!DRY&&einwortMelden(p.pid,title,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
  if(DRY){console.log(`  [DRY] CHF${chf(p.sellPrice, versandGewicht(p.productWeight, p.packingWeight, p.variantWeight, d?.productWeight, d?.packingWeight, ...((d?.variants)||[]).map(x=>x.variantWeight)))} | ${title} | listed ${p.listedNum}`);total++;continue;}
  const slug=title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,46)+'-'+String(p.pid).slice(-6);
  const looksFashion=(d.variants||[]).some(v=>{const pv=parseVar(v);return pv.size||pv.color;});

@@ -151,6 +151,12 @@ PRUEFUNGEN = [
     ("GOOGLE-TITEL", ["python3", "automation/google_titel_2112.py", "--pruefen"], "zeile", "--pruefen"),
     ("GOOGLE-TITEL-TEST", ["python3", "automation/google_titel_2112.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GOOGLE-TITEL-MUTATION", ["python3", "automation/google_titel_2112.py", "--mutation"], "exit", "--mutation"),
+    # 22.12.2026 Ein-Wort-/Platzhalter-Titel (dropship/einwort-titel-2212/BERICHT.md): zählt aktive Ein-Wort-Titel, ⚠️ wenn Neuimporte der letzten 48 h das
+    # Importer-Tor (automation/lib/einwort_tor.mjs) umgangen haben. Liest nur; geschrieben wird nur von Hand (einwort_titel.py --schreiben, geprüfte Liste).
+    ("EINWORT-TITEL", ["python3", "automation/einwort_titel.py", "--wache"], "wache", "--wache"),
+    ("EINWORT-TITEL-TEST", ["python3", "automation/einwort_titel.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("EINWORT-TITEL-MUTATION", ["python3", "automation/einwort_titel.py", "--mutation"], "exit", "--mutation"),
+    ("EINWORT-TOR-TEST", [NODE, "automation/lib/einwort_tor_test.mjs"], "exit", "_test.mjs"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),

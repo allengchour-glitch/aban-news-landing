@@ -1,0 +1,7 @@
+{
+ "_zweck": "EINE Regel fuer Ein-Wort-/Platzhalter-Titel (22.12.2026): gelesen von automation/einwort_titel.py (Wache, Schreiber) und automation/lib/einwort_tor.mjs (Importer). Aendern nur hier; beide Selbsttests lesen die Faelle unten.",
+ "platzhalter": "^(?:produkt|artikel|kleidungsst(?:ü|ue)cke?|ware|warenprobe|gegenstand|item|product|goods|clothing|test|neu|unbenannt|untitled|ohne titel|kein titel)(?:\\s*(?:nr\\.?|no\\.?|#)?\\s*[\\d.-]+)?$",
+ "neutral_bindestrich": {"t-shirt": "tshirt", "t-shirts": "tshirts", "make-up": "makeup", "e-bike": "ebike", "e-scooter": "escooter", "e-reader": "ereader", "wi-fi": "wifi"},
+ "faelle_ja": ["Schuhe", "Kleidungsstück", "Regenachtstrasse", "Hautrejuvenation", "Produkt 12", "Produkt", "Artikel 7", "T-Shirt", "Make-up", "  Armband  ", "Armband.", "", "Schuhe ·", "Kissen · 2 Stück", "Rucksack (2 Stück)"],
+ "faelle_nein": ["Damen-Hemd", "Holz-Quarzuhr", "Schuhe für Damen", "3in1 Nachttischlampe", "Yogamatte 10 mm", "T-Shirt mit Rundhals", "Produktfotografie Lichtbox", "Artikel-Halter", "Lederarmband geflochten"]
+}

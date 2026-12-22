@@ -75,6 +75,7 @@ import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = bis zur Antwort der Edelmetallkontrolle nicht anlegen (dropship/SILBER-STAU-2112.md)
+import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { uhrenTags } from './lib/uhren_titel.mjs';
 import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -816,6 +817,11 @@ for(const [cat,label] of grp.cats){
     }
     if(echoVomLieferanten(g.title,nm)){ console.log('  skip(titel-nicht-uebersetzt)',String(g.title).slice(0,50)); continue; }
    }
+   // 🏷️ 22.12.2026 Einwort-Tor (automation/lib/einwort_tor.mjs): «Schuhe», «Kleidungsstück» → ein zweiter Versuch mit Datenblatt, sonst überspringen + melden.
+   { const et=await einwortTor({g, nameEn:nm, d, feats, kat:katVoll, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
+       saeubern:(x)=>{const m3=produktSaeubern(x.title,x.html); return m3.verdacht||markeAlsWare(m3.title)||echoVomLieferanten(m3.title,nm)?null:{...x,title:m3.title,html:m3.html};}});
+     if(!et.ok){ console.log('  skip(einwort-titel)',et.titel.slice(0,40),'|',nm.slice(0,50)); if(!DRY&&einwortMelden(p.pid,et.titel,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+     if(et.nachgebessert){ console.log('  🏷️ einwort-titel nachgebessert:',String(g.title).slice(0,30),'→',String(et.g.title).slice(0,60)); g=et.g; } }
    // ß→ss (15.08.2026): Übersetzer liefern bundesdeutsches ß, ein CH-Shop schreibt ss.
    // Quelle hier; Backfill für den Altbestand: automation/ss_statt_scharf_s.py
    // 📦 STÜCKZAHL AUS DEM LIEFERANTENNAMEN (22.08.2026). CJ schreibt die Menge in den
@@ -867,6 +873,7 @@ for(const [cat,label] of grp.cats){
      if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
      if(tw.grund) console.log('  technik-korrigiert', tw.grund);
      title=tw.title; }
+   if(istEinwort(title)){ console.log('  skip(einwort-titel nach technik)',title.slice(0,40)); if(!DRY&&einwortMelden(p.pid,title,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
    // ⚕️ MEDIZINISCHE ZWECKBESTIMMUNG (14.08.2026). Acht im August angelegte Geräte standen
    // aktiv im Google-Kanal, obwohl sie nach MepV eine Konformitätsbewertung brauchen — ein
    // Temperaturpflaster mit 38-°C-Alarm für kranke Kinder, zwei Elektrostimulations-

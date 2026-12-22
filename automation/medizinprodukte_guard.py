@@ -48,6 +48,7 @@ LEDGER = "dropship/_medizinprodukte.txt"
 # Hörgeräte, nur mit einem Wort davor, das nicht auf der Liste stand. Lehre: bei
 # Medizinprodukten nach der FUNKTION suchen, nicht nach der Produktbezeichnung des Verkäufers.
 GERAET = re.compile(r'H[öo]rger[äa]t|H[öo]rverst[äa]rker|H[öo]rtest|Fetusstethoskop|'
+                    r'Gipsschuh\w*|Fussheber\w*|'   # 22.12.2026: «Plaster Shoe Ankle-foot Orthosis», «Foot Drop Orthosis»
                     r'Atemtrainer|Atmungstrainer|Lungentrainer|Spirometer|Lungenfunktion\w*|Notfallmaske|Vernebler|Inhalator|Ventilator[- ]Nasen|CPAP|'
                     r'(?:Stirn|Fieber|Ohr)thermometer|Thermometer.{0,20}kontaktlos|'
                     r'kontaktlos.{0,20}Thermometer|Milchpumpe|Entlastungsschuh|'
@@ -207,7 +208,7 @@ def selbsttest():
     import types
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
     ECHT = ["Handgefertigter Doppler zur Fetalbeat-Messung", "Atmungsübungsgerät", "Hörgerät für Senioren", "Hörverstärker mit Akku", "Fetusstethoskop", "Ventilator Nasenpolster-Set", "Infrarot Stirnthermometer", "Ultraschall-Vernebler für Kinder",
-            "Atemtrainer für Lungen", "Elektrische Milchpumpe"]
+            "Atemtrainer für Lungen", "Elektrische Milchpumpe", "Gipsschuh mit Klettriemen", "Fussheberorthese mit Airbag"]
     KEIN = ["Herzschlag-Kissen für Hund & Katze", "Reinigungsset für digitale Hörgeräte", "Aroma-Diffusor Ultraschall-Vernebler", "Scheinwerfer-Vernebler-Becher", "Luftbefeuchter mit Vernebler",
             "Tisch-Ventilator mit Vernebler und Wasserspray", "Mini-Kühler mit Vernebler für den Sommer", "Vernebler-Lüfter für Terrasse", "Silberoxid-Knopfzellen 10er Pack",
             "Smartwatch mit Pulsmesser"]
@@ -222,7 +223,8 @@ def selbsttest():
                 f.append(f"B «{t}» darf kein Medizingerät sein")
         return f
     fehler = faelle(sys.modules[__name__])
-    mut = [("Ventilator mit Vernebler zählt als Gerät", "(?:Ventilator|K[üu]hler|L[üu]fter|Klimager[äa]t)\\b.{0,40}Vernebler|Vernebler.{0,40}(?:Ventilator|K[üu]hler|L[üu]fter)", "ZZZZ"),
+    mut = [("Gipsschuh/Fussheber fehlen", "Gipsschuh\\w*|Fussheber\\w*|", ""),
+           ("Ventilator mit Vernebler zählt als Gerät", "(?:Ventilator|K[üu]hler|L[üu]fter|Klimager[äa]t)\\b.{0,40}Vernebler|Vernebler.{0,40}(?:Ventilator|K[üu]hler|L[üu]fter)", "ZZZZ"),
            ("Zubehör egal", "and not ZUBEHOER.search(titel)", ""),
            ("Diffusor zählt als Gerät", "Diffusor|Diffuser|Aroma|Luftbefeuchter|", "")]
     erkannt = 0

@@ -19,6 +19,7 @@ import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet, kanarienFehler as tagKanarienFehler } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = nicht anlegen (dropship/SILBER-STAU-2112.md)
+import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Produkt»
@@ -431,6 +432,12 @@ for (let ji = 0; ji < JOBS.length; ji++) {
     if (echoVomLieferanten(g.title, quelle)) { console.log('✗ Titel nicht uebersetzt, uebersprungen:', String(g.title).slice(0,50)); continue; }
    }
   }
+  // 🏷️ 22.12.2026 Einwort-Tor (automation/lib/einwort_tor.mjs): Ein-Wort-/Platzhalter-Titel → ein zweiter Versuch mit Datenblatt, sonst überspringen + melden.
+  { const quelle = d.productNameEn || val;
+    const et = await einwortTor({ g, nameEn: quelle, d, feats, kat: d.categoryName || '', erzeugen: groq,
+      saeubern: (x) => { const m3 = produktSaeubern(x.title, x.html); return m3.verdacht || markeAlsWare(m3.title) || echoVomLieferanten(m3.title, quelle) ? null : { ...x, title: m3.title, html: m3.html }; } });
+    if (!et.ok) { console.log('✗ skip(einwort-titel)', et.titel.slice(0, 40), '|', String(quelle).slice(0, 50)); if (einwortMelden(pid, et.titel, quelle)) fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
+    if (et.nachgebessert) { console.log('  🏷️ einwort-titel nachgebessert:', String(g.title).slice(0, 30), '→', String(et.g.title).slice(0, 60)); g = et.g; } }
   // ß→ss (15.08.2026): CH-Schreibung, Quelle-Fix wie in cj_category_fill
   // 📦 Stückzahl aus dem englischen Lieferantennamen mitnehmen — sonst sieht ein
   // Multipack aus wie ein Einzelstück (Regel vom 26.07.2026). Eine Quelle:
@@ -454,6 +461,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
     if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
     if(tw.grund) console.log('  technik-korrigiert', tw.grund);
     title=tw.title; }
+  if (istEinwort(title)) { console.log('✗ skip(einwort-titel nach technik)', title.slice(0, 40)); if (einwortMelden(pid, title, d.productNameEn || val)) fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
   // Titel-Wache inkl. Umlaut-Normalisierung (Geraet==Gerät-Falle 2026-07-08) + Bild-Wache (GEHIRN 2)
   const norm = x => x.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
   const dq = await sgql(t, `query($q:String!){products(first:10,query:$q){edges{node{id title}}}}`, { q: `title:"${title.replace(/"/g, '').split(' ').slice(0,3).join(' ')}*" status:active` });
