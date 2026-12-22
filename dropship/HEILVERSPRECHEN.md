@@ -1,9 +1,16 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-21T06:49:43Z
+# Heilversprechen in Produkttexten — Stand 2026-12-22T04:17:07Z
 
-Geprüft: 3309 (Filter: `status:active updated_at:>2026-12-20T10:48:19Z`) · entschärft: 0 · offen: 4 · Schreibfehler: 0
+Geprüft: 11051 (Filter: `status:active updated_at:>2026-12-21T06:49:43Z`) · entschärft: 0 · offen: 7 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
+- **Elektrischer Kopfhaut-Massagekamm mit Rotlicht · Modell 2** (`elektrischer-kopfhaut-massagekamm-mit-rotlicht-601400`)
+  - …cht ist eine Zusatzfunktion. Versprechen zu Haarpflege oder Haarwachstum machen wir bewusst nicht. Wenn du zum ersten Mal ein Gerät…
+- **Massagepistole mit 4 Aufsätzen** (`massagepistole-mit-4-aufsatzen-e7b240`)
+  - …pulsierenden Vibrationen. Die 60-Hz-Hochfrequenzstimulation fördert die Durchblutung, verkürzt die Regenerationszeit und lockert Verspannungen.…
+- **Akne-Entferner mit Mikro-Kristall-Suction** (`akne-entferner-mit-mikro-kristall-suction-99ae14`)
+  - …An hektischen Tagen, wenn schnelle Ergebnisse bei Akne und Pickeln gefragt sind, sorgt dieser elektrische Mikro‑Kr…
+  - …TITEL: Akne-Entferner mit Mikro-Kristall-Suction…
 - **Knieorthese aus Stahl – Schwarz** (`knieorthese-aus-stahl-schwarz-145792`)
   - …Bei Kniebeschwerden unterstützt die Stahlkneebandage den Heilungsprozess im Alltag. Sie besteht aus speziellem Diving‑Material, ist…
 - **Korean Olive Young Akne-Patch 102 Stück** (`korean-olive-young-akne-patch-102-stuck-625792`)

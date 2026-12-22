@@ -701,3 +701,8 @@ gid://shopify/Product/16820914356615	Schwarz
 gid://shopify/Product/16821101101447	Schwarz
 gid://shopify/Product/16821881176455	Flieder
 gid://shopify/Product/16822083387783	Mehrfarbig
+gid://shopify/Product/16822283895175	Silber
+gid://shopify/Product/16822333702535	Khaki
+gid://shopify/Product/16822333931911	Schwarz
+gid://shopify/Product/16822341009799	Schwarz
+gid://shopify/Product/16822345400711	Rosa
