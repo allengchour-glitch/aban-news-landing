@@ -21,12 +21,12 @@ def eins(z):
         n=gql('query($h:String!){productByHandle(handle:$h){status}}',{'h':p.rsplit('/',1)[1]})['productByHandle']
         if n and n['status']=='ACTIVE': return p,'Quelle aktiv, nicht angelegt'
     if z2!='/collections/all':
-        c=gql('query($h:String!){collectionByHandle(handle:$h){publishedOnCurrentPublication productsCount{count}}}',{'h':z2.rsplit('/',1)[1]})['collectionByHandle']
-        if not c or c['productsCount']['count']<1: return p,'Ziel fehlt/leer'
+        c=gql('query($h:String!){collectionByHandle(handle:$h){resourcePublicationsCount{count} productsCount{count}}}',{'h':z2.rsplit('/',1)[1]})['collectionByHandle']
+        if not c or c['productsCount']['count']<1 or c['resourcePublicationsCount']['count']<1: return p,'Ziel fehlt/leer'
     if not S: return p,'würde anlegen → '+z2
     r=gql('mutation($r:UrlRedirectInput!){urlRedirectCreate(urlRedirect:$r){urlRedirect{id path target} userErrors{message}}}',{'r':{'path':p,'target':z2}})['urlRedirectCreate']
     if r['userErrors']: return p,'FEHLER '+str(r['userErrors'])
-    alt[p]=r['urlRedirect']['id'];return p,'angelegt → '+r['urlRedirect']['target']
+    alt[p]=r['urlRedirect']['id'];L.write_text(json.dumps(dict(alt),indent=1)+chr(10));return p,'angelegt → '+r['urlRedirect']['target']
 Z=[l.rstrip('\n') for l in open(W.parent/'weiterleitungen_vorschlag.tsv')][1:]
 with ThreadPoolExecutor(4) as ex:
     for p,t in ex.map(eins,Z): print(p,'|',t)

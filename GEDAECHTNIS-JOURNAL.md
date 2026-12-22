@@ -477,6 +477,7 @@ Eingespielt nach unabhängiger Prüfung (Ordner dropship/theme-2212/{editor,kart
 2) Kollektionskarten zeigen «Ab» + tiefsten kaufbaren Variantenpreis (26'897 Produkte, bei 4'894 sinkt der gezeigte Betrag); Produktseite unverändert. Preisspanne über 4× bleibt beim alten Preis.
 3) 404-Seite: 8 kaufbare Artikel + Suchvorschlag, DE/FR/IT; «Ausverkauft» kam nur bei Länderkennung USA.
 Prüfung live: Kurztest Shirt Druckdatei + Warenkorb OK, ein Browserfehler «Transition was aborted … Viewport size changed» (Seitenübergang im Testbrowser); pod_editor_qa 0 Befunde. Offen: 26 Weiterleitungen (weiterleitungen_vorschlag.tsv), voller Regressionslauf Farbwechsel/Rückgängig nach der letzten CSS-Korrektur, weisser Text bleibt beim Wechsel auf hellen Stoff weiss, Poster (v5) ungeprüft.
+Nachtrag 13:15 UTC: voller Regressionslauf Shirt live ALLES OK (25 Prüfungen, inkl. Farbwechsel/Rückgängig; der Browserfehler kam nicht wieder), Tasse Kurztest ALLES OK. 25 Weiterleitungen angelegt (weiterleitungen_anlegen.py, IDs in weiterleitungen_angelegt.json, --zurueck; 2 stichprobenweise 301). Falle: `publishedOnCurrentPublication` wirft im Token-Kontext Fehler und gql() wartet dann bis ~210 s je Aufruf. «Ziel höher?»: Ziel-Bestellwert 36 gelassen (Shopify: erwarteter Wert, bestimmt den Mindest-CAC).
 Shop-Kampagne: Betreiber nimmt CAC 22.84 bewusst in Kauf («macht nichts, solange bestellt wird»); Budget muss mindestens 22.84 sein.
 
 ## 2026-12-22 · 🛒 Eigene Shop-Kampagne: Mindestwerte CAC CHF 10 und Tagesbudget = höchster CAC (12:35 UTC)
