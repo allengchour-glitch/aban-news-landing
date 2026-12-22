@@ -20,7 +20,7 @@ Schweiz:
 - **LGV (SR 817.02) Art. 54 Abs. 2:** Stoffe aus Anhang III sind «nur unter den dort festgelegten Verwendungs- und Anwendungseinschränkungen und unter Angabe der dort festgelegten Warnhinweise erlaubt». Gelesen in der Fassung 01.02.2024; die Fassung 01.07.2025 liess sich nicht abrufen.
 - **VKos (SR 817.023.31, Stand 01.01.2026) Art. 7** weicht von Eintrag 12 nur bei Zahnaufhellern ab. Für Wimpern gilt der EU-Eintrag unverändert. Der Verweis auf Anhang III steht in der LGV, nicht in der VKos.
 
-**Augenbrauen:** Art. 2 Abs. 1 der Verordnung definiert «Haarmittel» als Mittel für «das Haupthaar oder die Gesichtsbehaarung mit Ausnahme der Wimpern». Reine Augenbrauenfarbe ist damit nicht nur gewerblich zulässig (bis 12 % H2O2) und **kein Treffer**. Enthält sie p-Phenylendiamin, verlangt das Etikett für die allgemeine Verwendung allerdings «Nicht zur Färbung von Wimpern und Augenbrauen verwenden».
+**Augenbrauen:** Die Einleitung zu den Anhängen II bis VI (Buchstabe c) definiert «Haarmittel» als Mittel für «das Haupthaar oder die Gesichtsbehaarung mit Ausnahme der Wimpern». Reine Augenbrauenfarbe ist damit nicht nur gewerblich zulässig (bis 12 % H2O2) und **kein Treffer**. Enthält sie p-Phenylendiamin, verlangt das Etikett für die allgemeine Verwendung allerdings «Nicht zur Färbung von Wimpern und Augenbrauen verwenden».
 
 **Was die Quelle nicht trägt:**
 1. Die Einschränkung gilt der *Verwendung* und dem *Etikett*, ein wörtliches Verkaufsverbot an Private steht nicht da. Die dänische Umweltbehörde sagt laut Forbrugerrådet Tænk, das Kosmetikrecht regle den Verkauf nicht; der Verbraucherrat hält solche Sets trotzdem für nicht verkäuflich an Private, zwei Händler nahmen sie heraus (taenk.dk). Unser Shop verkauft nur an Private und bewarb die Sets «für zu Hause», also genau die ausgeschlossene Selbstanwendung.
@@ -55,7 +55,7 @@ Auf Entwurf (15), Tag `wimpernchemie-nur-fachpersonal`:
 - 15453767303553 «Wimpern-Lift-Kit auf Pflanzenbasis»: gleiche Bauart wie 15455422054785, Chemie nicht genannt → Entwurf empfohlen.
 - 15517367501185 «Wimpern- & Augenbrauen-Set mit Keratin»: Packung sagt «Brow Lamination Kit», nur unser Text nennt Wimpern → Text auf Augenbrauen berichtigen oder Entwurf.
 
-**Fehlalarme im Bestand:** keine. Sechs Kandidaten ohne Wimpernchemie per Bild ausgeschlossen (u. a. Wimpernserum, Augenbrauenlaminierung, Mascara).
+**Fehlalarme im Bestand:** keine. 16 weitere Wimpern-/Brauen-Kandidaten per Bild ausgeschlossen (u. a. Wimpernserum, Augenbrauenlaminierung, Mascara).
 
 **Nebenbefunde, nicht geändert:** 16603319894407 «PVC-Korsett» trägt im Shop-Text «Ein Stück Sex Toy» (falsche CJ-Kategorie). 15450850820481 «Wimpern- & Augenbrauengel» zeigt UV-Nagellampen. 15490444558721 «Mascara und Augenbrauen-Tönung» zeigt ein Wachstumsserum.
 
