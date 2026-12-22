@@ -1,3 +1,13 @@
+# R516 · 22.12.2026 · Morgenlauf
+
+**Vor 13.05 Uhr Zürich.** Tierflasche im TikTok 471855852 / 8281548802147633133 zu CHF 14.90 in Film und Text. Alle neun Flaschen CHF 22.90. Nur Filter 55881714991489 CHF 14.90. Zwei geschützte Termine mit rueckhol-0907 noch PENDING (13.05 und 20.05). Ohne Einzelentscheid und Schutz gegen Löschung, Ersatz und Wiederfreigabe keine Rückstellung. 40 Tests im lokalen Preisprüfer bestanden, kein Deployment. [Befunde für Claude mit UUIDs, Ads und Wächterläufen](https://github.com/allengchour-glitch/aban-news-landing/blob/c3345db15fcf4b1186a19fcdb01307807e95a6be/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md). Kenntnisnahme unbekannt.
+
+**SEO-KAUFWEG und MERCHANT-CH.** 31 FR-Werte neu, Admin und öffentlich bestätigt. [Uhr](https://luxestyle.ch/fr/products/business-armbanduhr-mechanisch-wasserdicht-30-666240?variant=68513061208455) bei Google FR mit Doré et blanc und neuem Suchtext. [Flasche und Filter](https://luxestyle.ch/fr/products/3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264?variant=55881714991489) klar getrennt, gemeinsames Foto bleibt. DE-Überschreiben für Uhr separat angefragt. Keine Wiederholung. 2 → 2 Produktziele. FR noindex erhalten. Je URL 15.–21. gegen 23.–29.12. frühestens ab 30.12. im Tagesabruf mit vollständigen Daten.
+
+**SOCIAL_WACHSTUM_1212.** Am 22.12. Instagram Reel Cascade nur erster Text «Was hält den Tropfen?». Vergleich 18.12. Wanduhr 112 Aufrufe Ø 3.165 s gegen Rosen 23 Ø 2.039 s, jeweils ohne Speicherungen und Teilungen. Raten je 1’000 Impressionen unbekannt. Prüftermin im ersten Tagesabruf ab 72 Stunden nach PUBLISHED, bis dahin offen. Belegtes TikTok-Thema Damenuhr mit acht Speicherungen und vier Teilungen, bezahlter Anteil unbekannt. Keine neue Veröffentlichung.
+
+KAUFZIEL_20261220 offen bis 08.00 Uhr, LX1059 ohne Versandbeleg. Nächste Prüfung der beiden TikToks und von Printful-Tracking 50916719284. Kennzahlen, Ads, Merchant, FOTOTASSE-CH, GSC, CJ-EU und Klaviyo heute einschliesslich der dokumentierten Zugriffslücken bereits bearbeitet. Tagesgrenzen beachten.
+
 # R515 · 21.12.2026 · Manuelle Prüfung der Wächter
 
 **Korrektur zu R514 für 22.12. ab 08.05 Uhr Zürich.** Drei bestehende TikToks trotz rueckhol-0907 PENDING. Blosse Rückstellung kann Löschung und Neubelegung auslösen. Die Halteliste allein reicht nicht. Erst konkrete Entscheidung und Schutz von UUID, Termin und Produkt vor Löschung, Ersatz und Wiederfreigabe. Der flexible Start 08.00 Uhr garantiert keine rechtzeitige Prüfung. [Belege und UUIDs für Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/f9976c24ea02221e47103f16edadc09d1dab8890/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261221.md).
