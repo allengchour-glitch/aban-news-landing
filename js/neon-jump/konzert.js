@@ -28,7 +28,7 @@
     plan.push("l4");
     plan.forEach(function (w) {
       var art = w[0], n = +w.slice(1), f = FR(b + n) - FR(b), l, Lt, t0 = b, i; if (!seg) seg = { x: X(b * sb) - 1, y: y };
-      if (art === "l" || art === "c") { l = rechne(leer(y), f, laufen, 1); if (art === "c") { L.c.push([X(b * sb) + 1.2, y]); if (L.k.length < 3) L.k.push([X((b + 1.6) * sb), y + 5.6]); } }
+      if (art === "l" || art === "c") { l = rechne(leer(y), f, laufen, 1); if (art === "c") { L.c.push([X(b * sb) + 1.2, y]); } }
       else if (art === "x" || art === "k") { l = rechne(leer(y), f, tippen, 1); tanz.push([b, "s"]); if (art === "x") { L.x.push({ x: l[0][0] + 2.1, y: y, w: 1.3 }); } }
       else if (art === "s") { L.g.push({ x: X(b * sb) + 2.1, y: y, art: "igel" }); Lt = leer(y); Lt.g.push(L.g[L.g.length - 1]); l = rechne(Lt, f, function (i) { return { x: 1, d: i === 0 }; }, 1); tanz.push([b, "d"]); }
       else {
@@ -48,7 +48,9 @@
     /* Melodie als Funken: A A B A nach vier Schlägen Vorlauf. 0,083 s später gesetzt, weil man einen Funken schon am Rand einsammelt */
     var mel = noten(lied.a, 4).concat(noten(lied.a, 36), noten(lied.b, 68), noten(lied.a, 100)); L.lied = mel;
     mel.forEach(function (q) { var i = Math.round((q[0] * sb + 0.083) * 60), p = weg[Math.min(weg.length - 1, i)]; if (p) L.m.push([p[0], p[1] + 0.1, q[1]]); });
-    var tief = 1e9; L.p.forEach(function (p) { if (!p.mauer) tief = Math.min(tief, p.y); }); L.unten = tief - 11; L.oben = Math.max.apply(null, L.p.filter(function (p) { return !p.mauer; }).map(function (p) { return p.y; })) + 12; L.tanz = tanz.map(function (q) { return [q[0], q[1], FR(q[0]) / 60]; }); L.weg = weg; L.dauer = b * sb;
+    var tief = 1e9; L.p.forEach(function (p) { if (!p.mauer) tief = Math.min(tief, p.y); }); /* Glimmer genau auf dem Weg, kurz nach einem Schritt; nur wer den Takt trifft, nimmt sie mit */
+    [0.24, 0.55, 0.86].forEach(function (f) { var q = tanz[Math.round(f * (tanz.length - 1))], p = weg[FR(q[0]) + 9]; L.k.push([p[0], p[1] + 0.3]); });
+    L.unten = tief - 11; L.oben = Math.max.apply(null, L.p.filter(function (p) { return !p.mauer; }).map(function (p) { return p.y; })) + 12; L.tanz = tanz.map(function (q) { return [q[0], q[1], FR(q[0]) / 60]; }); L.weg = weg; L.dauer = b * sb;
     return K.fertig(L);
   }
   return { baue: baue, BPM: BPM, hoehe: hoehe, noten: noten, TAKTE: TAKTE };

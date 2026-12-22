@@ -32,13 +32,22 @@ if (dran("regeln")) {
   L = eben({ p: [{ x: -20, y: 0, w: 30, h: 14, boden: 1 }], r: [{ a: [10, 1], b: [60, 1], arch: 2 }] });
   const fahr = (zwei) => { const q = K.neu(L, zwei); q.h.forEach((h, i) => { h.x = 11 + i; h.y = 3; h.gr = 0; h.vy = -5; }); let n = 0; while (q.h[0].r < 0 && n++ < 60) K.schritt(L, q, [{ x: 0 }, { x: 0 }]); n = 0; while (q.h[0].r >= 0 && n++ < 600) K.schritt(L, q, [{ x: 0 }, { x: 0 }]); return n; };
   const ein = fahr(false), zwei = fahr(true); ok(zwei < ein * 0.9, `zu zweit auf der Schiene schneller: ${zwei} statt ${ein}`);
+  /* Lichtring: der Schal greift von selbst, ein Sprung löst mit Schwung */
+  L = eben({ p: [{ x: -20, y: 0, w: 30, h: 14, boden: 1 }, { x: 27, y: 0, w: 40, h: 14, boden: 1 }], h: [[15.5, 5.6]] }); s = K.neu(L); let hing = 0; ev = lauf(L, s, 260, () => { const h = s.h[0]; if (h.hk >= 0) hing++; return [{ x: 1, s: h.gr && h.x > 9 || h.hk < 0 && !h.gr, sn: h.gr && h.x > 9 || h.hk >= 0 && h.ha > 0.7 }]; }); ok(ev.some((e) => e.k === "seil") && ev.some((e) => e.k === "los") && hing > 10 && !s.tode && s.h[0].x > 27, "mit dem Schal über den Abgrund " + s.h[0].x.toFixed(1) + " " + s.tode);
+  s = K.neu(L); s.h[0].x = 14; s.h[0].y = 3; s.h[0].gr = 0; s.h[0].vy = 1; lauf(L, s, 600, { x: 0 }); ok(s.h[0].hk === 0 && Math.abs(s.h[0].ha) < 0.7 && !s.tode, "am Ring hängen bleiben ist sicher");
+  /* Stampfer */
+  L = G("igel"); s = K.neu(L); s.h[0].x = 12; s.h[0].y = 6; s.h[0].gr = 0; ev = lauf(L, s, 40, (i) => [{ x: 0, r: i === 3 }]); ok(ev.some((e) => e.k === "stampf") && ev.some((e) => e.k === "gegner") && !s.tode, "Stampfer besiegt den Igel");
+  L = D.baue({ welt: 1, teile: [["keller", 1]] }); const luke = L.p.findIndex((p) => p.luke); s = K.neu(L); s.h[0].x = L.p[luke].x + 2; s.h[0].y = 0.7; lauf(L, s, 60, { x: 0 }); ok(!s.weg[luke], "Luke trägt, solange niemand stampft"); lauf(L, s, 20, (i) => [{ x: 0, s: true, sn: i === 0 }]); let hoechst = -99, unten = 9; ev = lauf(L, s, 150, (i) => { unten = Math.min(unten, s.h[0].y); if (unten < -3) hoechst = Math.max(hoechst, s.h[0].y); return [{ x: 0, r: i === 0 }]; }); ok(ev.some((e) => e.k === "luke") && unten < -6, "Stampfer öffnet die Kammer " + unten.toFixed(1)); ok(hoechst > 1 && !s.tode, "die Feder bringt wieder hinauf " + hoechst.toFixed(1));
+  /* Funkenkönig und Truhe */
+  L = eben({ q: [[6, 1.3]], m: [[8, 1.2], [9.5, 1.2], [90, 1.2]] }); s = K.neu(L); lauf(L, s, 60, { x: 1 }); ok(s.p === 9 && s.n === 2, "König verdoppelt: " + s.p); L = eben({ frist: 1 }); s = K.neu(L); ev = lauf(L, s, 70, { x: 0 }); ok(s.zu === 1 && ev.filter((e) => e.k === "entwischt").length === 1, "Truhe entwischt nach der Frist");
+  D.LEVEL.filter((d) => d.truhe).forEach((d) => { const Q = D.baue(d), w = loese(Q); ok(w.ok && w.t * 1.55 < d.frist, `${d.id} Frist ${d.frist} gegen ${w.t}`); });
   /* Koop: Trampolin, Blase, Rettung */
   L = eben(); s = K.neu(L, true); s.h[0].x = s.h[1].x = 10; s.h[0].y = 4; ev = lauf(L, s, 40, [{ x: 0 }, { x: 0 }]); ok(ev.some((e) => e.k === "hopp" && e.i === 0), "Partner als Trampolin");
   L = eben({ x: [{ x: 14, y: 0, w: 3 }] }); s = K.neu(L, true); s.h[1].x = 2; ev = lauf(L, s, 400, (i) => [{ x: i < 80 ? 1 : 0 }, { x: 0 }]); ok(ev.some((e) => e.k === "blase") && ev.some((e) => e.k === "befreit") && !s.h[0].blase, "Blase treibt zum Partner und platzt");
   L = eben({ x: [{ x: 10, y: 0, w: 30 }] }); s = K.neu(L, true); ev = lauf(L, s, 300, () => [{ x: 1 }, { x: 1 }]); ok(ev.filter((e) => e.k === "zurueck").length >= 2, "beide gestürzt: beide zurück zur Laterne");
   /* Bau */
   D.LEVEL.forEach((d) => { const Q = D.baue(d); if (d.tanz) { ok(Q.k.length === 3 && Q.c.length === 3, d.id + " Kerne und Laternen"); ok(d.rede.length > 1, d.id + " Gespräch"); return; } ok(Q.k.length === 3, d.id + " drei Kerne, hat " + Q.k.length); ok(Q.m.length > 25, d.id + " Funken " + Q.m.length); ok(d.rede.length >= 1 && d.rede.every((x) => /^[PL]\|.{2,90}$/.test(x)), d.id + " Gespräch"); if (d.boss) ok(Q.r.filter((x) => x.imp).length === d.boss.hp, d.id + " Impulse"); else ok(Q.c.length >= 1, d.id + " Laterne"); });
-  ok(D.LEVEL.length === 36 && new Set(D.LEVEL.map((l) => l.name)).size === 36, "36 Level, 36 Namen");
+  ok(D.LEVEL.length === 42 && new Set(D.LEVEL.map((l) => l.name)).size === 42, "42 Level, 42 Namen");
   ok(D.gueltig("a1b2c3") && !D.gueltig("a1b2") && !D.gueltig("a4b2c3") && !D.gueltig("<b>") && !D.gueltig(null) && !D.gueltig("a1".repeat(19)), "Baupläne prüfen");
 }
 if (dran("level")) D.LEVEL.filter((d) => !d.tanz).forEach((d, i) => { if (!mein(i)) return; const L = D.baue(d), r = loese(L, { kerne: true }), s = r.ok && nach(L, r.ein); ok(r.ok && s.won && !s.tode && s.kern.length === 3, `${d.id} ${JSON.stringify(r.ok ? { t: r.t, tode: s.tode } : r)}`); });
