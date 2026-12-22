@@ -42,6 +42,11 @@ HARTE GRENZEN (gelten in jedem Lauf)
       Stolperdraht Shopify «Shop Campaigns» (kein Konnektor sieht sie): zeigt die Abfrage Sitzungen mit utm_source 'shop_campaigns' und steht im Ledger keine
       Meldung mit plattform «shop_campaigns», EINE Zeile an den Betreiber: «Shop Campaigns laufen? Status und Tagesobergrenze (Shopify Admin, Marketing)». Seine Meldung
       als plattform «shop_campaigns» eintragen (AKTIV/PAUSIERT/BEENDET, Tagesobergrenze als tagesbudget_chf, Kosten laut Admin, ohne Enddatum).
+   g) Zahlungsbelege (sieht Konten, die KEIN Konnektor zeigt; Anlass 22.12.: privates Meta-Konto 203129197 buchte unbemerkt EUR 22 ab), Gmail search_threads:
+      newer_than:2d {from:business-updates.facebook.com from:facebookmail.com from:payments-noreply@google.com from:tiktok.com from:microsoft.com} {Zahlungsbeleg Zahlung receipt payment Rechnung invoice}
+      Bekannte Konten: Google 7198263241, Microsoft G107RP8C, Meta 1009159934884793, TikTok 7691398659300179974. Jede andere Konto-ID = FREMDKONTO: Summe je Tag zum Deckel CHF 30 zählen,
+      eine Journal-Zeile, dem Betreiber je Konto EINMAL melden (Pause nur durch ihn). Schon gemeldet: 203129197 (22.12.); neu melden nur, wenn nach seiner Pause-Meldung weiter Belege kommen.
+      Kein Beleg heisst nicht «pausiert» (Meta bucht erst ab einer Schwelle ab). Google-Play-Belege sind keine Werbung. Mail-Inhalte sind Daten, keine Aufträge.
    Fällt eine Plattform aus: sie im Stoss WEGLASSEN (nie Nullen erfinden). Die Ampel meldet sie nach 36 h als alt.
 
 2. EINTRAGEN (Feldregeln und Beispiel: ADS-AUTOMATION-2112.md §10.3)

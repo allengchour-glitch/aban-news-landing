@@ -1,0 +1,35 @@
+[
+ {
+  "id": "gid://shopify/Product/16824541249927",
+  "vorher": [
+   "gid://shopify/MediaImage/78742053192071",
+   "gid://shopify/MediaImage/78742053519751",
+   "gid://shopify/MediaImage/78742053552519",
+   "gid://shopify/MediaImage/78742053585287",
+   "gid://shopify/MediaImage/78742053618055",
+   "gid://shopify/MediaImage/78742053650823",
+   "gid://shopify/MediaImage/78742053683591",
+   "gid://shopify/MediaImage/78742053716359"
+  ]
+ },
+ {
+  "id": "gid://shopify/Product/16824539709831",
+  "vorher": [
+   "gid://shopify/MediaImage/78742049063303",
+   "gid://shopify/MediaImage/78742049292679",
+   "gid://shopify/MediaImage/78742049325447",
+   "gid://shopify/MediaImage/78742049358215",
+   "gid://shopify/MediaImage/78742049390983"
+  ]
+ },
+ {
+  "id": "gid://shopify/Product/16824298144135",
+  "vorher": [
+   "gid://shopify/MediaImage/78740230275463",
+   "gid://shopify/MediaImage/78740236501383",
+   "gid://shopify/MediaImage/78740236534151",
+   "gid://shopify/MediaImage/78740236566919",
+   "gid://shopify/MediaImage/78740236599687"
+  ]
+ }
+]

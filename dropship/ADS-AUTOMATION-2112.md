@@ -10,6 +10,7 @@ Zugesagt wurde ihm: Kampagnen abstellen, neu aufbauen und umstellen ohne Rückfr
 3. **Nie beworben:** CH-Lager-Ware (Tags `profil-ch-lager`, `ch-lager`, `fortura`: Plüsch, Bruder-Spielzeug, Kostüme; Betreiber 21.12. «ch lager sind doofe produkten»), Sperrklassen (Klingen, Rauchzubehör, Erotik, Kostüme, Heil- und Messversprechen, Silber über der Obergrenze, Lizenzware) und alles, was nicht im Google-Kanal steht. Durchgesetzt in der Auswahl: `CH_LAGER_TAGS` in `tools/ads_kandidaten.py` (Grund `ch_lager_nicht_bewerben`), Selbsttest täglich als ADS-KANDIDATEN-TEST, am 21.12. gegen 4 Mutanten rot.
 4. Zielgebiet nur CH und LI. Deutschland erst, wenn `dropship/tore/de-start.md` erfüllt ist.
 5. Jede Änderung: vorher messen, danach über einen ZWEITEN Weg zurücklesen, eine Zeile in §7.
+6. **Fremdkonten zählen mit (22.12.):** Die Tageswache liest Zahlungsbelege im Postfach (Schritt 1g im Prompt); Ausgaben aus Konten ohne Konnektor zählen zum Deckel. Bekannt: privates Meta-Konto 203129197, EUR 22 vom 18. bis 22.12.
 
 ## 3. Schreibwege (gemessen 21.12.2026 ~15:35 UTC)
 | Weg | Stand | Folge |
