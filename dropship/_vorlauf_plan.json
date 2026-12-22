@@ -4757,18 +4757,17 @@
    "basis_utc": "2026-12-29T19:05:00Z",
    "format": "tiktok",
    "grund": "",
-   "handle": "diy-diamantmalerei-untersetzer-set-mit-halteru-116801",
+   "handle": "intelligenter-rollball-fur-katzen-776896",
    "handles": [
-    "diy-diamantmalerei-untersetzer-set-mit-halteru",
-    "diy-diamantmalerei-untersetzer-set-mit-halteru-116801",
-    "pid:15452706734465",
-    "pid:2007357799527116801"
+    "intelligenter-rollball-fur-katzen",
+    "intelligenter-rollball-fur-katzen-776896",
+    "pid:15450832961921"
    ],
-   "letzter_versuch": "2026-12-22T00:09:03Z",
+   "letzter_versuch": "2026-12-22T01:53:28Z",
    "mc_ids": [
-    479559329
+    479655531
    ],
-   "reserviert_um": "2026-12-22T00:09:03Z",
+   "reserviert_um": "2026-12-22T01:53:28Z",
    "status": "geplant",
    "termin_utc": "2026-12-29T19:05:00Z",
    "versuche": 1
@@ -4815,18 +4814,17 @@
    "basis_utc": "2026-12-30T19:05:00Z",
    "format": "tiktok",
    "grund": "",
-   "handle": "diy-diamant-mal-untertasse-mit-halterung-479425",
+   "handle": "smart-led-schranklicht-mit-uhr-und-sensor-254144",
    "handles": [
-    "diy-diamant-mal-untertasse-mit-halterung",
-    "diy-diamant-mal-untertasse-mit-halterung-479425",
-    "pid:15452706767233",
-    "pid:2007355370965479425"
+    "pid:15450836664705",
+    "smart-led-schranklicht-mit-uhr-und-sensor",
+    "smart-led-schranklicht-mit-uhr-und-sensor-254144"
    ],
-   "letzter_versuch": "2026-12-22T00:10:23Z",
+   "letzter_versuch": "2026-12-22T01:54:06Z",
    "mc_ids": [
-    479561014
+    479656155
    ],
-   "reserviert_um": "2026-12-22T00:10:23Z",
+   "reserviert_um": "2026-12-22T01:54:06Z",
    "status": "geplant",
    "termin_utc": "2026-12-30T19:05:00Z",
    "versuche": 1
@@ -6068,6 +6066,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-22T01:44:15Z",
+ "stand": "2026-12-22T01:54:34Z",
  "version": 1
 }

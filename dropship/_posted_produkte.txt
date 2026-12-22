@@ -1709,3 +1709,9 @@ slug:teleskop-faszienrolle-fur-yoga-und-pilates-d56956
 name:hundetrinkflaschemitnapf
 pid:15450837352833
 slug:hunde-trinkflasche-mit-napf-800ml
+name:intelligenterrollballfürkatzen
+pid:15450832961921
+slug:intelligenter-rollball-fur-katzen
+slug:cjreel-cjsn1676231-human
+pid:15450836664705
+slug:smart-led-schranklicht-mit-uhr-und-sensor
