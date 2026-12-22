@@ -1,0 +1,273 @@
+{
+ "id": "gid://shopify/Product/15503845458305",
+ "title": "UV-Lampe für Wimpernkleber",
+ "handle": "uv-lampe-fur-wimpernkleber-604100",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "maniküre",
+  "naegel",
+  "nagel",
+  "nageldesign",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Nageldesign",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese UV-Lampe wurde speziell für das schnelle Trocknen von Wimpernkleber entwickelt. Sie ist ein praktisches Werkzeug für professionelle Nageldesigner und alle, die zu Hause präzise arbeiten möchten. Die Lampe sorgt für eine effiziente Aushärtung des Klebers, was die Anwendungszeit verkürzt und für eine längere Haltbarkeit der Wimpernverlängerung sorgt. Das kompakte Design ermöglicht eine einfache Handhabung und Lagerung. Ein unverzichtbarer Helfer für perfekte Ergebnisse im Nageldesign und bei der Maniküre.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Effizientes Trocknen von Wimpernkleber</li>\n<li>Kompaktes Design</li>\n<li>Erhältlich in verschiedenen internationalen Standardausführungen (US, EU, AU, UK, JP, KR)</li>\n<li>Farbe: Schwarz</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17950078435713",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848427213191",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848427245959",
+     "name": "Australische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848427278727",
+     "name": "Alltagsregeln"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848427311495",
+     "name": "Koreanischer Standard"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122761167239",
+   "title": "Europäischer Standard",
+   "sku": "CJYD209455702BY",
+   "position": 1,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70580299366785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058177560967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122761200007",
+   "title": "Australische Norm",
+   "sku": "CJYD209455703CX",
+   "position": 2,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70580299366785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058177593735",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122761232775",
+   "title": "Alltagsregeln",
+   "sku": "CJYD209455705EV",
+   "position": 3,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Alltagsregeln"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70580299366785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058177626503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122761265543",
+   "title": "Koreanischer Standard",
+   "sku": "CJYD209455706FU",
+   "position": 4,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Koreanischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70580299366785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058177659271",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

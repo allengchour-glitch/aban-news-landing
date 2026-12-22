@@ -1,0 +1,1481 @@
+{
+ "id": "gid://shopify/Product/15493848203649",
+ "title": "4-in-1 Wireless Ladestation mit Schnellladefunktion",
+ "handle": "4-in-1-wireless-ladestation-mit-schnellladefun-0bc33e",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-usbc",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "geschenkidee",
+  "geschenkideen",
+  "hype-bild-schwach",
+  "kat-laden",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-elektronik-kleinteile",
+  "sort-kabellos-laden",
+  "sort-kabellos-laden-mehrfach",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese multifunktionale Ladestation mit kabelloser Schnellladefunktion ist die ideale Lösung, um mehrere Geräte gleichzeitig und effizient zu laden. Sie verfügt über iPhone-, Micro-USB- und Type-C-Schnittstellen und ist somit mit nahezu allen gängigen Mobilgeräten wie iPhones, iPads, Samsung, LG, HTC, Huawei und Sony kompatibel. Die Ladestation lässt sich um 360 Grad drehen, was eine flexible Nutzung ermöglicht. Die fortschrittliche Ladetechnologie sorgt für schnelles und sicheres Laden deiner Geräte.</p><h3>Das zeichnet es aus</h3><ul>\n<li>4-in-1 Wireless Ladestation</li>\n<li>Kompatibel mit iPhone, iPad, Samsung, LG, HTC, Huawei, Sony</li>\n<li>360 Grad drehbar</li>\n<li>Unterstützt iWatch Serie 5/4/3/2/1 und AirPods</li>\n<li>Kompatibel mit iPhone 11/Pro/Max, Xs/Max, Xr, X, 8/Plus</li>\n<li>Kompatibel mit Samsung Galaxy S10/Plus/E, S9/Plus, S8/Plus, S7/Edge, S6 Edge Plus, Note 10/9/8</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17937967415681",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672094599",
+     "name": "Weiss und EU‑Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672127367",
+     "name": "1Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672160135",
+     "name": "2Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672192903",
+     "name": "3Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672225671",
+     "name": "4Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672258439",
+     "name": "5Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672291207",
+     "name": "6Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672323975",
+     "name": "7Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672356743",
+     "name": "8Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672389511",
+     "name": "9Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672422279",
+     "name": "10Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672455047",
+     "name": "11Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672487815",
+     "name": "12Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672520583",
+     "name": "13Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672553351",
+     "name": "14Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672586119",
+     "name": "15Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672618887",
+     "name": "16Kombination"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672651655",
+     "name": "Schwarz und EU‑Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672684423",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672717191",
+     "name": "Weiss und US‑Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672749959",
+     "name": "Weiss und UK‑Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672782727",
+     "name": "Schwarz und US‑Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672815495",
+     "name": "Schwarz und UK‑Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756672848263",
+     "name": "Schwarz"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874473345415",
+   "title": "Weiss und EU‑Adapter",
+   "sku": "CJXFLPCD00125-White and EU adapter",
+   "position": 1,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss und EU‑Adapter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478861074817"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196191111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 325.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473378183",
+   "title": "1Kombination",
+   "sku": "CJXFLPCD00125-1combination",
+   "position": 2,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "1Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860910977"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196223879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.04"
+    },
+    "measurement": {
+     "weight": {
+      "value": 324.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473410951",
+   "title": "2Kombination",
+   "sku": "CJXFLPCD00125-2combination",
+   "position": 3,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "2Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478861173121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196256647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 323.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473443719",
+   "title": "3Kombination",
+   "sku": "CJXFLPCD00125-3combination",
+   "position": 4,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "3Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478861009281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196289415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 380.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473476487",
+   "title": "4Kombination",
+   "sku": "CJXFLPCD00125-4combination",
+   "position": 5,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "4Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860976513"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196322183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 379.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473509255",
+   "title": "5Kombination",
+   "sku": "CJXFLPCD00125-5combination",
+   "position": 6,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "5Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925356274055"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196354951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.87"
+    },
+    "measurement": {
+     "weight": {
+      "value": 378.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473542023",
+   "title": "6Kombination",
+   "sku": "CJXFLPCD00125-6combination",
+   "position": 7,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "6Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860812673"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196387719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 380.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473574791",
+   "title": "7Kombination",
+   "sku": "CJXFLPCD00125-7combination",
+   "position": 8,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "7Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860943745"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196420487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 379.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473607559",
+   "title": "8Kombination",
+   "sku": "CJXFLPCD00125-8combination",
+   "position": 9,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "8Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860616065"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196453255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 377.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473640327",
+   "title": "9Kombination",
+   "sku": "CJXFLPCD00125-9combination",
+   "position": 10,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "9Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860648833"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196486023",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 327.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473673095",
+   "title": "10Kombination",
+   "sku": "CJXFLPCD00125-10combination",
+   "position": 11,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "10Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860616065"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196518791",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 380.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473705863",
+   "title": "11Kombination",
+   "sku": "CJXFLPCD00125-11combination",
+   "position": 12,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "11Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478861009281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196551559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 383.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473738631",
+   "title": "12Kombination",
+   "sku": "CJXFLPCD00125-12combination",
+   "position": 13,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "12Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925356306823"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196584327",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 381.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473771399",
+   "title": "13Kombination",
+   "sku": "CJXFLPCD00125-13combination",
+   "position": 14,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "13Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860976513"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196617095",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 382.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473804167",
+   "title": "14Kombination",
+   "sku": "CJXFLPCD00125-14combination",
+   "position": 15,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "14Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860747137"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196649863",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 383.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473836935",
+   "title": "15Kombination",
+   "sku": "CJXFLPCD00125-15combination",
+   "position": 16,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "15Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860681601"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196682631",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 326.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473869703",
+   "title": "16Kombination",
+   "sku": "CJXFLPCD00125-16combination",
+   "position": 17,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "16Kombination"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860878209"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196715399",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 380.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473902471",
+   "title": "Schwarz und EU‑Adapter",
+   "sku": "CJXFLPCD00125-Black and EU adapter",
+   "position": 18,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz und EU‑Adapter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925356339591"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196748167",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 324.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473935239",
+   "title": "Weiss",
+   "sku": "CJXFLPCD00125-White",
+   "position": 19,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925356372359"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196780935",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.1"
+    },
+    "measurement": {
+     "weight": {
+      "value": 273.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874473968007",
+   "title": "Weiss und US‑Adapter",
+   "sku": "CJXFLPCD00125-White and US adapter",
+   "position": 20,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss und US‑Adapter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478861205889"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196813703",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 327.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874474000775",
+   "title": "Weiss und UK‑Adapter",
+   "sku": "CJXFLPCD00125-White and UK adapter",
+   "position": 21,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss und UK‑Adapter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925356405127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196846471",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 327.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874474033543",
+   "title": "Schwarz und US‑Adapter",
+   "sku": "CJXFLPCD00125-Black and US adapter",
+   "position": 22,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz und US‑Adapter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478861140353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196879239",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.9"
+    },
+    "measurement": {
+     "weight": {
+      "value": 326.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874474066311",
+   "title": "Schwarz und UK‑Adapter",
+   "sku": "CJXFLPCD00125-Black and UK adapter",
+   "position": 23,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz und UK‑Adapter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860714369"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196912007",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.9"
+    },
+    "measurement": {
+     "weight": {
+      "value": 326.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874474099079",
+   "title": "Schwarz",
+   "sku": "CJXFLPCD00125-Black",
+   "position": 24,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70478860779905"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891196944775",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.1"
+    },
+    "measurement": {
+     "weight": {
+      "value": 273.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

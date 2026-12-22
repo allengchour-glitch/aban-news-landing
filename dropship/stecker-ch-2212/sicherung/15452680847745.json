@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/15452680847745",
+ "title": "3D-Hologramm-Fan",
+ "handle": "3d-hologramm-fan-639800",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der 3D-Hologramm-Fan erzeugt atemberaubende Projektionen ohne Brille. Mit LED-Technologie und APP-Steuermöglichkeit bietet er interaktive Darstellungen. Der elektrische Ventilator hält die Projektion kühn und stabil.</p><h3>Das zeichnet es aus</h3><ul>\n<li>APP-gesteuert für einfache Bedienung</li>\n<li>LED-Display-Technologie für klare Bilder</li>\n<li>Stromversorgung für US, CN, UK, EU, AU, JP</li>\n<li>Enthält 1x Hologramm-Projektor</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 420 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17885089530241",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848409846151",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848409878919",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122745930119",
+   "title": "CN",
+   "sku": "CJYD262107202BY",
+   "position": 1,
+   "price": "46.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69904272523649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058162323847",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122745962887",
+   "title": "EU",
+   "sku": "CJYD262107204DW",
+   "position": 2,
+   "price": "46.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69904272523649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058162356615",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

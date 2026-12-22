@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/15500968952193",
+ "title": "Armmassagegurt mit Rotlicht und Wärmefunktion",
+ "handle": "armmassagegurt-mit-rotlicht-und-warmefunktion-629800",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "fitness",
+  "gfeed-anstupsen-261004",
+  "outdoor",
+  "sport",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Sport & Outdoor",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser Armmassagegurt wurde entwickelt, um die Arme mit Wärme und Massage zu entspannen. Er ist ideal für alle, die nach dem Sport oder im Alltag Entspannung suchen. Die Kombination aus Rotlicht-Infrarot-Physiotherapie und warmer Kompression sorgt für ein angenehmes und wohltuendes Erlebnis. Dank des verstellbaren Designs passt der Gurt für die meisten Armgrössen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Wärme und Massage für entspannte Arme</li>\n<li>Angenehme Heiztemperatur von ca. 42 Grad Celsius</li>\n<li>Fünf einstellbare Steuerungsstufen für individuelle Intensität</li>\n<li>Hergestellt aus strapazierfähigem Tauch- und OK-Gewebe</li>\n<li>Inklusive zwei Armgurten, Controller und Adapter</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17946342654337",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848420888967",
+     "name": "Schwarz Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848420921735",
+     "name": "Schwarz Australische Regularien"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122758119815",
+   "title": "Schwarz Europäischer Standard",
+   "sku": "CJYD219755302BY",
+   "position": 1,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551286907265"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058174513543",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "42.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 870.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122758152583",
+   "title": "Schwarz Australische Regularien",
+   "sku": "CJYD219755304DW",
+   "position": 2,
+   "price": "52.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz Australische Regularien"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551286907265"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058174546311",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "42.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 870.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

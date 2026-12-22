@@ -1,0 +1,279 @@
+{
+ "id": "gid://shopify/Product/15495214072193",
+ "title": "Dual-Port USB-C Schnellladeadapter 20W",
+ "handle": "dual-port-usb-c-schnellladeadapter-20w-482176",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-usbc",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "bildmass-ok-0907",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-elektronik-kleinteile",
+  "sort-ladegeraete-gan-schnell",
+  "sort-ladegeraete-mehrfach-usb",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der kompakte Dual-Port USB-C Schnellladeadapter liefert eine Gesamtleistung von 20W und ist ideal für schnelles Aufladen unterwegs oder zu Hause. Dank seiner Kompatibilität mit dem PD (Power Delivery) Ladeprotokoll und verschiedenen Ausgangsstärken (5V3A, 9V2.22A, 12V1.67A) lädt er deine Geräte effizient und sicher. Das Direktladeformat und die universelle Type-C USB-Schnittstelle machen ihn zu einem vielseitigen Begleiter für eine breite Palette von Elektronikgeräten. Mit seinem schlichten weissen Design fügt er sich unauffällig in jede Umgebung ein.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gesamtausgangsleistung von 20W (A+C).</li>\n<li>Unterstützt das PD (Power Delivery) Ladeprotokoll.</li>\n<li>Vielseitige Ausgangsstärken für effizientes Laden.</li>\n<li>Kompaktes Direktladeformat mit Type-C USB-Schnittstelle.</li>\n<li>CE-, ROHS- und FCC-zertifiziert für Sicherheit und Qualität.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939762184577",
+   "name": "Leistung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655456690567",
+     "name": "AU Doppelausgang 20W"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655456723335",
+     "name": "EU Doppelausgang 20W"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655456756103",
+     "name": "UK Doppelausgang 20W"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655456788871",
+     "name": "US Doppelausgang 20W"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67821887684999",
+   "title": "AU Doppelausgang 20W",
+   "sku": "CJCD165180801AZ",
+   "position": 1,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "AU Doppelausgang 20W"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501634605441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810930188679",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 63.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821887717767",
+   "title": "EU Doppelausgang 20W",
+   "sku": "CJCD165180802BY",
+   "position": 2,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "EU Doppelausgang 20W"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501634605441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810930221447",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 63.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821887750535",
+   "title": "UK Doppelausgang 20W",
+   "sku": "CJCD165180803CX",
+   "position": 3,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "UK Doppelausgang 20W"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501634605441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810930254215",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 63.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821887783303",
+   "title": "US Doppelausgang 20W",
+   "sku": "CJCD165180804DW",
+   "position": 4,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "US Doppelausgang 20W"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501634605441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810930286983",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 63.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

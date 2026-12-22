@@ -1,0 +1,298 @@
+{
+ "id": "gid://shopify/Product/15481680691585",
+ "title": "P330 Mini Beamer – Heimkino für unterwegs",
+ "handle": "p330-mini-beamer-heimkino-fur-unterwegs-614600",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "sort-beamer-heimprojektoren",
+  "sort-beamer-mini-tragbar",
+  "such-projektor",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der P330 Mini Beamer verwandelt dein Smartphone in ein mobiles Kino. Mit seiner kompakten Grösse ist er der ideale Begleiter für Filmabende bei Freunden, Präsentationen oder Gaming-Sessions, egal wo du bist. Erlebe deine Lieblingsinhalte auf einer grossen Leinwand, ganz unkompliziert und flexibel.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Native Auflösung von 1280x720 Pixeln für klare Bilder.</li>\n<li>Leistungsaufnahme von 50W.</li>\n<li>Erhältlich in Schwarz (mit 2x 16GB Speicher) oder Weiss (mit 1x 8GB Speicher).</li>\n<li>Helligkeit von 280 Lumen.</li>\n<li>Lieferumfang: Projektor, Fernbedienung, Netzkabel, Handbuch, Farbverpackung.</li>\n<li>Verfügbar mit verschiedenen Netzsteckern (US, EU, UK, AU Standard).</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 970 g</li>\n<li>\n<strong>Leistung:</strong> 50W</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17921897169281",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756397859207",
+     "name": "Schwarz 216g"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756397891975",
+     "name": "Weiss 18g"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643601092999",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756397924743",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756397957511",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874339160455",
+   "title": "Schwarz 216g / Europäischer Standard",
+   "sku": "CJYD208413202BY",
+   "position": 1,
+   "price": "96.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 216g"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358296101249"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891061973383",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "77.76"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1000.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874339193223",
+   "title": "Schwarz 216g / Australische Norm",
+   "sku": "CJYD208413204DW",
+   "position": 2,
+   "price": "96.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 216g"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358296101249"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891062006151",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "77.76"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1000.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874339225991",
+   "title": "Weiss 18g / Europäischer Standard",
+   "sku": "CJYD208413206FU",
+   "position": 3,
+   "price": "95.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss 18g"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358296134017"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891062038919",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "71.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1000.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874339258759",
+   "title": "Weiss 18g / Australische Norm",
+   "sku": "CJYD208413208HS",
+   "position": 4,
+   "price": "95.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss 18g"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358296134017"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891062071687",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "71.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1000.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

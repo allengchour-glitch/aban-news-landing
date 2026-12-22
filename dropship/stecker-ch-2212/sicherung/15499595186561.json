@@ -1,0 +1,154 @@
+{
+ "id": "gid://shopify/Product/15499595186561",
+ "title": "3-Port Ladestation mit LED-Lampe",
+ "handle": "3-port-ladestation-mit-led-lampe-622600",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-laden",
+  "neuheit",
+  "sort-elektronik-kleinteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese vielseitige Ladestation ist mit drei USB-Anschlüssen und einer integrierten LED-Tischlampe ausgestattet. Sie bietet eine schnelle und effiziente Ladelösung für deine Geräte und sorgt gleichzeitig für angenehmes Licht auf deinem Schreibtisch. Die Ladestation ist in verschiedenen internationalen Standards erhältlich, darunter US, UK, EU und AU, und passt sich somit flexibel an deine Bedürfnisse an. Mit ihrem kompakten Design in Weiss fügt sie sich nahtlos in jede Umgebung ein.</p><h3>Das zeichnet es aus</h3><ul>\n<li>3 USB-Smart-Charger und integrierte LED-Tischlampe (3.5W/0.7A)</li>\n<li>Kabellose Ladeleistung von 10W</li>\n<li>Ein QC 3.0 Port mit Ausgang von 5V-3A, 9V-2A, 12V-1.5A</li>\n<li>Zwei Smart-USB-Ports mit 5V 2A (max) für Android- und Apple-Produkte</li>\n<li>Unterstützt Fast Charging Charge 3.0 Technologie</li>\n<li>Gesamtausgangsleistung von 60W (DC5V12A)</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 535 g</li>\n<li>\n<strong>Anschluss:</strong> USB</li>\n<li>\n<strong>Eingang:</strong> 100–240 V 50/60 Hz, 1.5 A</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17944750129537",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848122896775",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848122929543",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122448527751",
+   "title": "Europäischer Standard",
+   "sku": "CJSJ225075303CX",
+   "position": 1,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70535543816577"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057864921479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 575.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122448560519",
+   "title": "Australische Norm",
+   "sku": "CJSJ225075304DW",
+   "position": 2,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70535543816577"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057864954247",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.02"
+    },
+    "measurement": {
+     "weight": {
+      "value": 575.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

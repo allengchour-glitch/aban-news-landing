@@ -1,0 +1,423 @@
+{
+ "id": "gid://shopify/Product/15480283627905",
+ "title": "Full HD Smart Home Beamer Tragbar",
+ "handle": "full-hd-smart-home-beamer-tragbar-614900",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "sort-beamer-heimprojektoren",
+  "sort-beamer-mini-tragbar",
+  "sort-beamer-wlan-smart",
+  "such-projektor",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Erlebe Heimkino in brillanter Qualität mit diesem tragbaren 4K Smart Home Beamer. Mit einer nativen Auflösung von 1080p (1920x1080) liefert er gestochen scharfe Bilder für deine Filme, Serien oder Präsentationen. Die kompakte Bauweise macht ihn zum idealen Begleiter für unterwegs oder für flexible Filmabende zu Hause. Erhältlich in verschiedenen internationalen Standardausführungen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Unterstützt 4K Full HD für beeindruckende Bildqualität.</li>\n<li>Direkte Bildschirmspiegelung vom Mobiltelefon möglich.</li>\n<li>Helligkeit von 200 Lumen für klare Projektionen.</li>\n<li>Betriebssystem: Android.</li>\n</ul>\n\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/beamer-furs-heimkino-auflosung-helligkeit-anschluss\">Beamer fürs Heimkino: Auflösung, Helligkeit &amp; Anschluss</a>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17920269123969",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60063307727239",
+     "name": "Mittlere Stärke"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60063307760007",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60063307792775",
+     "name": "Australische Norm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19733102133639",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60063307825543",
+     "name": "Android 4K Full‑HD-Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60063307858311",
+     "name": "Gleiche Bildschirm‑Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68405782053255",
+   "title": "Mittlere Stärke / Android 4K Full‑HD-Version",
+   "sku": "CJYD224721001AZ",
+   "position": 1,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mittlere Stärke"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Android 4K Full‑HD-Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348373754241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70349093536135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68405782086023",
+   "title": "Mittlere Stärke / Gleiche Bildschirm‑Version",
+   "sku": "CJYD224721002BY",
+   "position": 2,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mittlere Stärke"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Gleiche Bildschirm‑Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348373754241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70349093568903",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "64.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68405782118791",
+   "title": "Europäischer Standard / Android 4K Full‑HD-Version",
+   "sku": "CJYD224721005EV",
+   "position": 3,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Europäischer Standard"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Android 4K Full‑HD-Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348373754241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70349093601671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68405782151559",
+   "title": "Europäischer Standard / Gleiche Bildschirm‑Version",
+   "sku": "CJYD224721006FU",
+   "position": 4,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Europäischer Standard"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Gleiche Bildschirm‑Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348373754241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70349093634439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "64.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68405782184327",
+   "title": "Australische Norm / Android 4K Full‑HD-Version",
+   "sku": "CJYD224721009IR",
+   "position": 5,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Australische Norm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Android 4K Full‑HD-Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348373754241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70349093667207",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68405782217095",
+   "title": "Australische Norm / Gleiche Bildschirm‑Version",
+   "sku": "CJYD224721010JQ",
+   "position": 6,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Australische Norm"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Gleiche Bildschirm‑Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348373754241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70349093699975",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "64.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,276 @@
+{
+ "id": "gid://shopify/Product/15497440231809",
+ "title": "Thermostatisches Schmelzgerät mit Alutopf",
+ "handle": "thermostatisches-schmelzgerat-mit-alutopf-709312",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "schmelzgeraet",
+  "sort-kuechengeraete",
+  "sort-kuechengeraete-weitere",
+  "topf",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses thermostatische Schmelzgerät ist ideal für alle Backbegeisterten und Hobbyköche. Mit seinem Aluminiumtopf ermöglicht es präzises und gleichmässiges Schmelzen von Schokolade, Butter oder anderen Zutaten, die eine konstante Temperatur erfordern. Ob für feine Patisserie oder kreative Dekorationen, dieses Gerät ist ein zuverlässiger Helfer in jeder Küche. Die kompakte Grösse sorgt dafür, dass es nicht viel Platz auf der Arbeitsfläche einnimmt und leicht zu verstauen ist. Einfach zu bedienen und zu reinigen, macht es das Schmelzen zum Kinderspiel und garantiert perfekte Ergebnisse.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Nennspannung: 220V</li>\n<li>Nennleistung: 40W</li>\n<li>Nennfrequenz: 50HZ</li>\n<li>Produktspezifikation: 14 x 14 x 6.5 cm</li>\n<li>Inklusive Aluminiumtopf</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17942444245377",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799806480775",
+     "name": "220V Landesstandard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799806513543",
+     "name": "220V Eurostecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799806546311",
+     "name": "220V England-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799806579079",
+     "name": "Andere Stecker Bemerkungen"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948168774023",
+   "title": "220V Landesstandard",
+   "sku": "CJCJ164553801AZ",
+   "position": 1,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "220V Landesstandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523256242561"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934517682567",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.84"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948168806791",
+   "title": "220V Eurostecker",
+   "sku": "CJCJ164553802BY",
+   "position": 2,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "220V Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523256242561"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934517715335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.84"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948168839559",
+   "title": "220V England-Stecker",
+   "sku": "CJCJ164553803CX",
+   "position": 3,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "220V England-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523256242561"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934517748103",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.84"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948168872327",
+   "title": "Andere Stecker Bemerkungen",
+   "sku": "CJCJ164553805EV",
+   "position": 4,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Andere Stecker Bemerkungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523256242561"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934517780871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.84"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

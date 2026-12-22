@@ -1,0 +1,396 @@
+{
+ "id": "gid://shopify/Product/15503090254209",
+ "title": "Outdoor UV Mückenvernichter",
+ "handle": "outdoor-uv-muckenvernichter-264640",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "gmc-sync-1511",
+  "rueckhol-0907",
+  "sort-schaedlinge-fallen-lampen",
+  "sort-schaedlingsabwehr-insektenschutz",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser Mückenvernichter im amerikanischen Stil ist ideal für den Haushalt und den Outdoor-Bereich geeignet. Mit einer Abdeckungsfläche von 61 Quadratmetern und mehr schützt er effektiv vor Mücken. Er nutzt eine Kombination aus Lichtwellen-Induktion und Elektroschock, um Mücken anzulocken und zu eliminieren. Das Gerät ist in Schwarz gehalten und verwendet eine UV-Lampe als Lichtquelle. Hergestellt aus robustem ABS-Material, ist es auf Langlebigkeit ausgelegt und wiegt 700g.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Effektiver Mückenschutz für grosse Flächen (ab 61 m²)</li>\n<li>Kombinierte Anziehung durch Lichtwellen und Elektroschock</li>\n<li>Langlebiges Gehäuse aus ABS-Material</li>\n<li>Wasserdicht für den Einsatz im Freien</li>\n<li>Einfache Handhabung ohne Ladezeit</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17949067739521",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58754922217863",
+     "name": "EU220VStandard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58754922250631",
+     "name": "EU220VLichtsteuerung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58754922283399",
+     "name": "UK 220VStandard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58754922316167",
+     "name": "UK 220VLichtsteuerung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58754922348935",
+     "name": "Us 220V Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58754922381703",
+     "name": "Us 220VLichtsteuerung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874108670343",
+   "title": "EU220VStandard",
+   "sku": "CJZN163372601AZ",
+   "position": 1,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU220VStandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70569272148353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890830827911",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 790.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874108703111",
+   "title": "EU220VLichtsteuerung",
+   "sku": "CJZN163372602BY",
+   "position": 2,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU220VLichtsteuerung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70569272148353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890830860679",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.1"
+    },
+    "measurement": {
+     "weight": {
+      "value": 790.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874108735879",
+   "title": "UK 220VStandard",
+   "sku": "CJZN163372603CX",
+   "position": 3,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK 220VStandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70569272148353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890830893447",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 790.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874108768647",
+   "title": "UK 220VLichtsteuerung",
+   "sku": "CJZN163372604DW",
+   "position": 4,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK 220VLichtsteuerung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70569272148353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890830926215",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 790.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874108801415",
+   "title": "Us 220V Standard",
+   "sku": "CJZN163372605EV",
+   "position": 5,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Us 220V Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70569272148353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890830958983",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 790.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874108834183",
+   "title": "Us 220VLichtsteuerung",
+   "sku": "CJZN163372606FU",
+   "position": 6,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Us 220VLichtsteuerung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70569272148353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69890830991751",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.1"
+    },
+    "measurement": {
+     "weight": {
+      "value": 790.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

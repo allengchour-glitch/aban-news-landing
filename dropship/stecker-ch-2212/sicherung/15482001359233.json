@@ -1,0 +1,423 @@
+{
+ "id": "gid://shopify/Product/15482001359233",
+ "title": "Ladegerät für Elektro-Schubkarre & Balance Car",
+ "handle": "ladegerat-fur-elektro-schubkarre-balance-car-612300",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-handy",
+  "kat-laden",
+  "ladegeraet",
+  "Ladegerät",
+  "rueckhol-0907",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Ladegerät ist ideal für Lithiumbatterien, die in Elektro-Schubkarren, Balance Cars und ähnlichen Geräten zum Einsatz kommen. Es bietet eine zuverlässige Stromversorgung und ist in verschiedenen Ausführungen erhältlich, um den Anforderungen unterschiedlicher Regionen gerecht zu werden. Mit seinen kompakten Massen von 115 x 50 x 32 mm lässt es sich bequem transportieren und verstauen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompatibel mit Lithiumbatterien für Balance Cars und Bobby Cars.</li>\n<li>Verfügbar mit verschiedenen Steckeroptionen: Aviation Plug, DC 5.5*2.5mm und DC 5.5*2.1mm.</li>\n<li>Erhältlich als US-, EU-, UK- und AU-Standard-Netzadapter.</li>\n<li>Kompaktes Design mit Massen von 115x50x32mm.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17922267120001",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58676883423623",
+     "name": "Luftfahrtstecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676883456391",
+     "name": "DC-Stecker 5.5x2.5MM"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676883489159",
+     "name": "DC-Stecker 5.5X2.1MM"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19633915298183",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58676883521927",
+     "name": "EU-Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676883554695",
+     "name": "Australischer Standard"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67841459749255",
+   "title": "Luftfahrtstecker / EU-Standard",
+   "sku": "CJYD238550102BY",
+   "position": 1,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Luftfahrtstecker"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70363556872577"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835723178375",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841459782023",
+   "title": "Luftfahrtstecker / Australischer Standard",
+   "sku": "CJYD238550104DW",
+   "position": 2,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Luftfahrtstecker"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70363556872577"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835723211143",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841459814791",
+   "title": "DC-Stecker 5.5x2.5MM / EU-Standard",
+   "sku": "CJYD238550106FU",
+   "position": 3,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "DC-Stecker 5.5x2.5MM"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70363556905345"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835723243911",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841459847559",
+   "title": "DC-Stecker 5.5x2.5MM / Australischer Standard",
+   "sku": "CJYD238550108HS",
+   "position": 4,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "DC-Stecker 5.5x2.5MM"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70363556905345"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835723276679",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841459880327",
+   "title": "DC-Stecker 5.5X2.1MM / EU-Standard",
+   "sku": "CJYD238550110JQ",
+   "position": 5,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "DC-Stecker 5.5X2.1MM"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU-Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70363556905345"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835723309447",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841459913095",
+   "title": "DC-Stecker 5.5X2.1MM / Australischer Standard",
+   "sku": "CJYD238550112LO",
+   "position": 6,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "DC-Stecker 5.5X2.1MM"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70363556905345"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835723342215",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

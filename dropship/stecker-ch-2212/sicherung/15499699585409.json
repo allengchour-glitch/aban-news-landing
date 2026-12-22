@@ -1,0 +1,153 @@
+{
+ "id": "gid://shopify/Product/15499699585409",
+ "title": "Gesichtsdampfer mit Nano-Sprühnebel, weiss-pink",
+ "handle": "nanodampfer-757248",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "sort-gesichtsdampfer-nanospray",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Warmer Nebel weicht die Haut vor der Gesichtsreinigung ein.</p><h3>Auf einen Blick</h3><ul>\n<li>Nebel in 10 Sekunden oder weniger</li>\n<li>1 Stufe</li>\n<li>Weiss mit pinker Öffnung</li>\n<li>Varianten mit unterschiedlichem Stecker: EU oder CN</li>\n</ul><p>Wähle für die Schweiz die EU-Variante, je nach Steckdose brauchst du einen Adapter. Halte Abstand zum heissen Dampf.</p>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17944870519169",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800215294343",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800215327111",
+     "name": "CN"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948421808519",
+   "title": "EU",
+   "sku": "CJMB107244502BY",
+   "position": 1,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70536127218049"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934770717063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 656.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948421841287",
+   "title": "CN",
+   "sku": "CJMB107244503CX",
+   "position": 2,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70536127054209"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934770749831",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

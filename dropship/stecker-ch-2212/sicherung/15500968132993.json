@@ -1,0 +1,810 @@
+{
+ "id": "gid://shopify/Product/15500968132993",
+ "title": "Keramik-Trinkbrunnen für Katzen & Hunde",
+ "handle": "keramik-trinkbrunnen-fur-katzen-hunde-609600",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-haustier",
+  "kat-hunde",
+  "kat-katzen",
+  "sort-haustier",
+  "sort-tier-technik",
+  "sort-tier-trinkbrunnen",
+  "such-trinkbrunnen",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser automatische Keramik-Trinkbrunnen sorgt dafür, dass deine Haustiere stets frisches, zirkulierendes Wasser zur Verfügung haben. Das hochwertige Keramikmaterial ist nicht nur langlebig, sondern auch leicht zu reinigen und fügt sich mit seinem stilvollen Design nahtlos in dein Zuhause ein. Er ist speziell für Katzen und Hunde konzipiert und fördert durch die konstante Zirkulation die Trinkfreudigkeit deiner Vierbeiner.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in verschiedenen Hasen-Designs: Weiss-Gelb oder Gelb-Grün.</li>\n<li>Verfügbar in kleiner und grosser Grösse, passend für unterschiedliche Haustiere.</li>\n<li>Optionale Heizfunktion für warme Getränke, ideal für kältere Tage.</li>\n<li>Inklusive Ladekabel und Bedienungsanleitung für eine einfache Inbetriebnahme.</li>\n<li>Aus robustem und hygienischem Keramikmaterial gefertigt.</li>\n</ul>\n\n<div style=\"border-left:3px solid #d9e7d9;padding:8px 0 8px 12px;margin:14px 0;font-size:14px;line-height:1.5;\">\n📖 <strong>Passend dazu im Ratgeber:</strong> <a href=\"/blogs/ratgeber/trinkbrunnen-katzen-groesse-material-ratgeber\">Trinkbrunnen für Katzen: Grösse, Material und Lautstärke — worauf es ankommt</a>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17946341835137",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036348295",
+     "name": "Kaninchen Grün Gross"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036381063",
+     "name": "Kaninchen Grün Klein"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036413831",
+     "name": "Kaninchen Gross Beheizt Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036446599",
+     "name": "Kaninchen Gross Beheizt Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036479367",
+     "name": "Kaninchen Klein Beheizt Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036512135",
+     "name": "Kaninchen Klein Beheizt Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036544903",
+     "name": "Kaninchen Weiss Gross"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036577671",
+     "name": "Kaninchen Weiss Klein"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649448542599",
+   "name": "Leistung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036610439",
+     "name": "USB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036643207",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800036675975",
+     "name": "CN"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948248203655",
+   "title": "Kaninchen Grün Gross / USB",
+   "sku": "CJYD213639107GT",
+   "position": 1,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Grün Gross"
+    },
+    {
+     "name": "Leistung",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949825909127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597112199",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248236423",
+   "title": "Kaninchen Grün Klein / USB",
+   "sku": "CJYD213639113MN",
+   "position": 2,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Grün Klein"
+    },
+    {
+     "name": "Leistung",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949825941895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597144967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248269191",
+   "title": "Kaninchen Gross Beheizt Grün / EU",
+   "sku": "CJYD213639114NM",
+   "position": 3,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Gross Beheizt Grün"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551278387585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597177735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "39.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1665.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248301959",
+   "title": "Kaninchen Gross Beheizt Grün / CN",
+   "sku": "CJYD213639118RI",
+   "position": 4,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Gross Beheizt Grün"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551278027137"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597210503",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.76"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248334727",
+   "title": "Kaninchen Gross Beheizt Gelb / EU",
+   "sku": "CJYD213639120TG",
+   "position": 5,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Gross Beheizt Gelb"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949825974663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597243271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "39.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1665.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248367495",
+   "title": "Kaninchen Gross Beheizt Gelb / CN",
+   "sku": "CJYD213639124XC",
+   "position": 6,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Gross Beheizt Gelb"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551278420353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597276039",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.76"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248400263",
+   "title": "Kaninchen Klein Beheizt Grün / EU",
+   "sku": "CJYD213639126ZA",
+   "position": 7,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Klein Beheizt Grün"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551277928833"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597308807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1365.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248433031",
+   "title": "Kaninchen Klein Beheizt Grün / CN",
+   "sku": "CJYD213639130DW",
+   "position": 8,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Klein Beheizt Grün"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551278027137"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597341575",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248465799",
+   "title": "Kaninchen Klein Beheizt Gelb / EU",
+   "sku": "CJYD213639132FU",
+   "position": 9,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Klein Beheizt Gelb"
+    },
+    {
+     "name": "Leistung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949826007431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597374343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1365.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248498567",
+   "title": "Kaninchen Klein Beheizt Gelb / CN",
+   "sku": "CJYD213639136JQ",
+   "position": 10,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Klein Beheizt Gelb"
+    },
+    {
+     "name": "Leistung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551278256513"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597407111",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248531335",
+   "title": "Kaninchen Weiss Gross / USB",
+   "sku": "CJYD213639143QJ",
+   "position": 11,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Weiss Gross"
+    },
+    {
+     "name": "Leistung",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551278485889"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597439879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948248564103",
+   "title": "Kaninchen Weiss Klein / USB",
+   "sku": "CJYD213639149WD",
+   "position": 12,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Kaninchen Weiss Klein"
+    },
+    {
+     "name": "Leistung",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551278092673"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934597472647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

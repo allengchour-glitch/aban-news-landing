@@ -1,0 +1,215 @@
+{
+ "id": "gid://shopify/Product/15481680757121",
+ "title": "HD Heimkino-Projektor für Smart Home",
+ "handle": "hd-heimkino-projektor-fur-smart-home-612100",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "sort-beamer-heimprojektoren",
+  "sort-beamer-wlan-smart",
+  "such-projektor",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Verwandle dein Schlafzimmer in ein privates Kino mit diesem smarten HD-Projektor. Geniesse Filme und Serien in klarer 720p-Auflösung (1280 × 720 Pixel). Mit seiner kompakten Grösse und dem schlichten weissen Design fügt sich der Projektor nahtlos in jede Wohnumgebung ein. Die Bedienung ist dank der mitgelieferten Fernbedienung kinderleicht.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gestochen scharfe Bilder dank 720p HD-Auflösung</li>\n<li>Helligkeit von 200±20 Lumen für klare Projektionen</li>\n<li>Einfache Einrichtung und Bedienung</li>\n<li>Inklusive Fernbedienung, Netzkabel und Handbuch</li>\n<li>Verfügbar mit verschiedenen Netzsteckern (EU, US, UK, AU)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17921897234817",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756401070471",
+     "name": "US-Standard 720p"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756401103239",
+     "name": "Europäischer Standard 720p"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756401136007",
+     "name": "Australische Norm 720p"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874342699399",
+   "title": "US-Standard 720p",
+   "sku": "CJYD208379201AZ",
+   "position": 1,
+   "price": "84.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US-Standard 720p"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925193482631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891065512327",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874342732167",
+   "title": "Europäischer Standard 720p",
+   "sku": "CJYD208379202BY",
+   "position": 2,
+   "price": "84.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard 720p"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925193482631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891065545095",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874342764935",
+   "title": "Australische Norm 720p",
+   "sku": "CJYD208379204DW",
+   "position": 3,
+   "price": "84.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm 720p"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925193482631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891065577863",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

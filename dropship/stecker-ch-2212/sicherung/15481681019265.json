@@ -1,0 +1,424 @@
+{
+ "id": "gid://shopify/Product/15481681019265",
+ "title": "Tragbarer Mini-Projektor mit WiFi · 720p nativ",
+ "handle": "tragbarer-mini-projektor-mit-wifi-720p-nativ-366976",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "anschluss-wlan",
+  "bild-ok",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "menue-kern-0906",
+  "sort-beamer-heimprojektoren",
+  "sort-beamer-mini-tragbar",
+  "sort-beamer-wlan-smart",
+  "such-projektor",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser handliche Mini-Projektor bringt Kino-Feeling direkt zu dir nach Hause oder unterwegs. Mit seiner nativen 720p-Auflösung (1280 × 720) und einer Helligkeit von 120 ANSI Lumen liefert er klare und lebendige Bilder. Egal ob für Filmabende im Garten, Präsentationen im Büro oder Gaming-Sessions, dieser Projektor ist vielseitig einsetzbar.</p><p>Die Android-Version ermöglicht drahtloses Spiegeln via WiFi und Bluetooth, was das Streamen von Inhalten von Smartphones oder Tablets kinderleicht macht. Er ist kompakt, leicht und somit der ideale Begleiter für alle, die Flexibilität schätzen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Native Auflösung von 720p (1280 × 720)</li>\n<li>Helligkeit von 120 ANSI Lumen</li>\n<li>Leistungsaufnahme von 45W</li>\n<li>Erhältlich in einer Android-Version mit WiFi und Bluetooth</li>\n<li>Kompaktes und tragbares Design</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17921897496961",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478336903",
+     "name": "Basis Kabel Gleiches Display"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478369671",
+     "name": "Android WLAN Bluetooth"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478402439",
+     "name": "Android Auslandsnutzung"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19663174402439",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478435207",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478467975",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68164999315847",
+   "title": "Basis Kabel Gleiches Display / Europäischer Standard",
+   "sku": "CJYD204880302BY",
+   "position": 1,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Basis Kabel Gleiches Display"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358329590145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100572930439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164999348615",
+   "title": "Basis Kabel Gleiches Display / Australische Norm",
+   "sku": "CJYD204880304DW",
+   "position": 2,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Basis Kabel Gleiches Display"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358329590145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100572963207",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164999381383",
+   "title": "Android WLAN Bluetooth / Europäischer Standard",
+   "sku": "CJYD204880306FU",
+   "position": 3,
+   "price": "79.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Android WLAN Bluetooth"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358329590145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100572995975",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164999414151",
+   "title": "Android WLAN Bluetooth / Australische Norm",
+   "sku": "CJYD204880308HS",
+   "position": 4,
+   "price": "79.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Android WLAN Bluetooth"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358329590145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100573028743",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164999446919",
+   "title": "Android Auslandsnutzung / Europäischer Standard",
+   "sku": "CJYD204880310JQ",
+   "position": 5,
+   "price": "79.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Android Auslandsnutzung"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358329590145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100573061511",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164999479687",
+   "title": "Android Auslandsnutzung / Australische Norm",
+   "sku": "CJYD204880312LO",
+   "position": 6,
+   "price": "79.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Android Auslandsnutzung"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358329590145"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100573094279",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 820.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

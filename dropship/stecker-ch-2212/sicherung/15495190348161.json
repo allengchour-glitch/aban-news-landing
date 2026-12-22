@@ -1,0 +1,279 @@
+{
+ "id": "gid://shopify/Product/15495190348161",
+ "title": "Elektrischer Glättbürste mit LED-Display",
+ "handle": "elektrischer-glattburste-mit-led-display-ed8113",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "buerste",
+  "cj-real",
+  "dropship",
+  "glaettbuerste",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "rueckhol-0907",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "such-glaetteisen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die elektrische Glättbürste kombiniert einfaches Bürsten mit effektivem Glätten. Dank der hochwertigen PTC-Heizelemente erreicht sie schnell die gewünschte Temperatur und sorgt für geschmeidiges Haar. Das integrierte LED-Display ermöglicht eine präzise Temperaturkontrolle, während das Gehäuse aus importiertem ABS-Kunststoff Langlebigkeit garantiert. Mit ihrem geringen Gewicht von 450g (ohne Verpackung) liegt sie gut in der Hand und ist einfach zu bedienen. Sie ist ideal für den täglichen Gebrauch und liefert professionelle Ergebnisse.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Hochwertiges Gehäuse aus importiertem ABS</li>\n<li>Ausgestattet mit einem LED-Display</li>\n<li>PTC-Heizelement für schnelles Aufheizen</li>\n<li>Spannung: 110-240V, 50/60Hz, 50W</li>\n<li>Leichtgewicht mit 450g (ohne Verpackung)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939732857217",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800230728071",
+     "name": "US-Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800230760839",
+     "name": "Europäische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800230793607",
+     "name": "Britische Herrschaft"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800230826375",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948439699847",
+   "title": "US-Norm",
+   "sku": "CJBJMRTF00035-US regulations",
+   "position": 1,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US-Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501444551041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934788608391",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1020.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948439732615",
+   "title": "Europäische Norm",
+   "sku": "CJBJMRTF00035-European regulations",
+   "position": 2,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501444551041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934788641159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1020.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948439765383",
+   "title": "Britische Herrschaft",
+   "sku": "CJBJMRTF00035-British rule",
+   "position": 3,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Britische Herrschaft"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501444551041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934788673927",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1020.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948439798151",
+   "title": "Australische Norm",
+   "sku": "CJBJMRTF00035-Australian regulations",
+   "position": 4,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501444551041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934788706695",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1020.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

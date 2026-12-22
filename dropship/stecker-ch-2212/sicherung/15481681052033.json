@@ -1,0 +1,299 @@
+{
+ "id": "gid://shopify/Product/15481681052033",
+ "title": "M100 Mini Beamer für Zuhause – Tragbar",
+ "handle": "m100-mini-beamer-fur-zuhause-tragbar-174336",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "hype-bild-schwach",
+  "rueckhol-0907",
+  "sort-beamer-heimprojektoren",
+  "sort-beamer-mini-tragbar",
+  "such-projektor",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der M100 Mini Beamer ist ein kompaktes und tragbares Heimkino-Gerät, das in Schwarz oder Weiss erhältlich ist. Er verwandelt dein Wohnzimmer in einen Kinosaal und projiziert Bilder bis zu einer Grösse von 100 Zoll (ca. 254 cm). Dank seines handlichen Formats lässt er sich einfach transportieren und überallhin mitnehmen.</p><p>Im Lieferumfang ist alles enthalten, was du für den sofortigen Start benötigst: ein Netzkabel, eine Fernbedienung, ein AV-Kabel und eine Bedienungsanleitung. Der M100 ist mit verschiedenen Netzstandards kompatibel, darunter amerikanische, europäische, australische und britische Normen, was ihn zu einem vielseitigen Begleiter macht.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompakter und tragbarer Beamer</li>\n<li>Projektionsgrösse bis zu 100 Zoll</li>\n<li>Inklusive Netzkabel, Fernbedienung, AV-Kabel und Anleitung</li>\n<li>Verfügbar in Schwarz oder Weiss</li>\n<li>Kompatibel mit verschiedenen Netzstandards (US, EU, AU, UK)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17921897660801",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756410048903",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756410081671",
+     "name": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643605221767",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756410114439",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756410147207",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874364195207",
+   "title": "Weiss / Europäischer Standard",
+   "sku": "CJYD204672402BY",
+   "position": 1,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925204296071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891087008135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874364227975",
+   "title": "Weiss / Australische Norm",
+   "sku": "CJYD204672403CX",
+   "position": 2,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77925204296071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891087040903",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874364260743",
+   "title": "Schwarz / Europäischer Standard",
+   "sku": "CJYD204672406FU",
+   "position": 3,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358338175361"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891087073671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874364293511",
+   "title": "Schwarz / Australische Norm",
+   "sku": "CJYD204672407GT",
+   "position": 4,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70358338175361"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891087106439",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

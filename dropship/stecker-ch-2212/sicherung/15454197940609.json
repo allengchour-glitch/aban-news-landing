@@ -1,0 +1,516 @@
+{
+ "id": "gid://shopify/Product/15454197940609",
+ "title": "Ozon-Maschine zur Luftreinigung",
+ "handle": "ozon-maschine-zur-luftreinigung-625100",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "google-kanal-desinfektion",
+  "heilversprechen-risiko",
+  "rueckhol-0907",
+  "sort-klima",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese Ozon-Maschine dient zur Luftreinigung. Sie kann in verschiedenen Grössen eingesetzt werden, von 50-150m³ bis hin zu 600-1300m³.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leise: 36-45 dB</li>\n<li>Einstellbare Ozon-Ausgabe: 5-58 g/h</li>\n<li>Mit Funktionen wie Zeitsteuerung und Geruchsbeseitigung</li>\n</ul>\n<!-- ls-gefahr-v1 --><h3>Sicherheitshinweis</h3><p>Dieses Gerät erzeugt Ozon. Ozon reizt Atemwege und Augen. Betreibe es nur, wenn sich keine Menschen und keine Tiere in der Nähe aufhalten, lüfte danach gründlich, bevor du Räume wieder betrittst oder das Gerät öffnest, und halte es von Kindern fern.</p>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17887306776961",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954251655",
+     "name": "UK 5g pro H"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954284423",
+     "name": "UK 10g pro H"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954317191",
+     "name": "UK 15g pro H"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954349959",
+     "name": "UK 20g pro H"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954382727",
+     "name": "UK 28g pro H"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954415495",
+     "name": "UK 32g pro H"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954448263",
+     "name": "UK 38g pro H"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59028954481031",
+     "name": "UK 58g pro H"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68193824309639",
+   "title": "UK 5g pro H",
+   "sku": "CJYD238325901AZ",
+   "position": 1,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 5g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812406663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "51.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68193824342407",
+   "title": "UK 10g pro H",
+   "sku": "CJYD238325902BY",
+   "position": 2,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 10g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812439431",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "52.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68193824375175",
+   "title": "UK 15g pro H",
+   "sku": "CJYD238325903CX",
+   "position": 3,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 15g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812472199",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68193824407943",
+   "title": "UK 20g pro H",
+   "sku": "CJYD238325904DW",
+   "position": 4,
+   "price": "72.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 20g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812504967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68193824440711",
+   "title": "UK 28g pro H",
+   "sku": "CJYD238325905EV",
+   "position": 5,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 28g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812537735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68193824473479",
+   "title": "UK 32g pro H",
+   "sku": "CJYD238325906FU",
+   "position": 6,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 32g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812570503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "55.47"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68193824506247",
+   "title": "UK 38g pro H",
+   "sku": "CJYD238325907GT",
+   "position": 7,
+   "price": "75.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 38g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812603271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68193824539015",
+   "title": "UK 58g pro H",
+   "sku": "CJYD238325908HS",
+   "position": 8,
+   "price": "75.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK 58g pro H"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933278822785"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70129812636039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

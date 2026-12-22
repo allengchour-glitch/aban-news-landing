@@ -1,0 +1,297 @@
+{
+ "id": "gid://shopify/Product/15454915789185",
+ "title": "Automatischer Haarewickler 32mm für faule",
+ "handle": "automatischer-haarewickler-32mm-fur-faule-613800",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-glaetteisen-locken-foehn",
+  "sort-lockenstaebe-curler",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der automatische Haarewickler 32mm ist ideal für werktätige oder faule Nutzer, um schnell und mühelos perfekte Locken zu erzeugen. Mit seinem 32mm-Durchmesser eignet er sich für verschiedene Haarstylings. Der Geräte ist in verschiedenen Farbkombinationen erhältlich, darunter Weiss-Braun, Weiss-Lila, Weiss-Rosa, Weiss-Grün sowie Chigo-Braun, Chigo-Lila, Chigo-Rosa und Chigo-Grün. Er benötigt eine strombasierte Versorgung (220 V) und ist mit einer automatischen Volumenfunktion ausgestattet. Der Lieferumfang umfasst den Haarewickler sowie einen US/EU-Steckadapter.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatische Volumenregelung</li>\n<li>32 mm Durchmesser für vielseitige Stylingmöglichkeiten</li>\n<li>Verfügbar in acht Farbkombinationen</li>\n<li>Stromversorgung via AC (220 V)</li>\n<li>Enthält US/EU-Steckadapter</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17888280707457",
+   "name": "Leistung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59107841048967",
+     "name": "Weiss Brand Pink"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59107841081735",
+     "name": "Weiss Brand Lila"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19675966570887",
+   "name": "Stecker",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59107841114503",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59107841147271",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68220356460935",
+   "title": "Weiss Brand Pink / CN",
+   "sku": "CJJF237093120TG",
+   "position": 1,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Weiss Brand Pink"
+    },
+    {
+     "name": "Stecker",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69942152364417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70156593660295",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.46"
+    },
+    "measurement": {
+     "weight": {
+      "value": 410.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68220356493703",
+   "title": "Weiss Brand Pink / EU",
+   "sku": "CJJF237093122VE",
+   "position": 2,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Weiss Brand Pink"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69942152036737"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70156593693063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 435.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68220356526471",
+   "title": "Weiss Brand Lila / CN",
+   "sku": "CJJF237093123WD",
+   "position": 3,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Weiss Brand Lila"
+    },
+    {
+     "name": "Stecker",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69942152298881"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70156593725831",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.46"
+    },
+    "measurement": {
+     "weight": {
+      "value": 410.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68220356559239",
+   "title": "Weiss Brand Lila / EU",
+   "sku": "CJJF237093125YB",
+   "position": 4,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Weiss Brand Lila"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69942152233345"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70156593758599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 435.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

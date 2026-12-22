@@ -1,0 +1,269 @@
+{
+ "id": "gid://shopify/Product/15454234542465",
+ "title": "Zeitgesteuertes Regensystem Regensimulation",
+ "handle": "zeitgesteuertes-regensystem-regensimulation-616800",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "stecker-bereinigt-2510",
+  "tech",
+  "trend"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<p>Das zeitgesteuerte Regensystem erzeugt eine regenwaldähnliche Atmosphäre durch kontrollierte Sprüh- und Befeuchtungsfunktionen. Es simuliert natürlichen Regen und ist ideal für Räume, die eine erhöhte Luftfeuchtigkeit benötigen. Das Gerät wiegt 0.7 kg und ist in verschiedenen Steckertypen erhältlich: MIUS-Marke (nationaler Standard), MIUS-Marke (US-Standard), MIUS-Marke (europäischer Standard), sowie neutrale Versionen ohne Logo für die selben Steckertypen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Zeitgesteuerte Regensimulation für ein natürlicheres Ambiente</li>\n<li>Wahl aus drei Steckertypen für internationale Nutzung</li>\n<li>Leichte Handhabung mit einem Gewicht von 0.7 kg</li>\n<li>Enthält 1 intelligentes Sprühsystem</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17887357534593",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12315407188353",
+     "name": "Miao Si GB Plug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12315407253889",
+     "name": "Miao Si European Standard Plug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12315407286657",
+     "name": "Englisch GB Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12315407352193",
+     "name": "English European Standard Plug"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56066918089089",
+   "title": "Miao Si GB Plug",
+   "sku": "CJ-CJYD224110401AZ",
+   "position": 1,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Miao Si GB Plug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452145492359"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55422854824321",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 730.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56066918154625",
+   "title": "Miao Si European Standard Plug",
+   "sku": "CJ-CJYD224110403CX",
+   "position": 2,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Miao Si European Standard Plug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452145557895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55422854889857",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 730.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56066918187393",
+   "title": "Englisch GB Stecker",
+   "sku": "CJ-CJYD224110404DW",
+   "position": 3,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Englisch GB Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55422854922625",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 730.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56066918252929",
+   "title": "English European Standard Plug",
+   "sku": "CJ-CJYD224110406FU",
+   "position": 4,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "English European Standard Plug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452145623431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55422854988161",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 730.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

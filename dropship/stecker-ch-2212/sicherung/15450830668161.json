@@ -1,0 +1,376 @@
+{
+ "id": "gid://shopify/Product/15450830668161",
+ "title": "NEX 2-in-1 Fellpfleger: Föhn & Bürste für Haustiere",
+ "handle": "nex-2-in-1-fellpfleger-fohn-burste-fur-haustie-615424",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "buerste",
+  "cj-real",
+  "dropship",
+  "foehn",
+  "gmc-sync-1511",
+  "hype-bild-schwach",
+  "kat-haustier",
+  "neu",
+  "rueckhol-0907",
+  "sort-haustier",
+  "sort-tier-pflege",
+  "stecker-bereinigt-2510",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<p>Der NEX 2-in-1 Fellpfleger vereint Föhnen und Bürsten in einem Gerät und ist ideal für Hunde und Katzen. Mit seiner Leistung von 300W und 40000 U/min trocknet er das Fell effizient und schonend. Das Gerät ist in schlichtem Weiss oder elegantem Lila erhältlich und durch sein leichtes Design (ca. 400g) besonders handlich. Es wurde entwickelt, um die Fellpflege für dein Haustier stressfreier zu gestalten und sorgt für ein glänzendes, gepflegtes Ergebnis.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kombiniertes Föhnen und Bürsten</li>\n<li>Leistungsstarke 300W und 40000 U/min</li>\n<li>Leichtes Design (ca. 400g)</li>\n<li>Erhältlich in schlichtem Weiss oder elegantem Lila</li>\n<li>Material: ABS+PA+30% GF</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 576 g – 744 g (je nach Variante)</li>\n<li>\n<strong>Masse:</strong> 260  ×  95  ×  95mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17882830635393",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12046518747521",
+     "name": "Weiss, CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046518813057",
+     "name": "Violett, CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046518878593",
+     "name": "Lila-EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046518911361",
+     "name": "Weiss-EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046519075201",
+     "name": "Whiteset-EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046519107969",
+     "name": "Whiteset-German"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55889704944001",
+   "title": "Weiss, CN",
+   "sku": "CJ-CJMY175296001AZ",
+   "position": 1,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss, CN"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242131308929",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 690.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889705009537",
+   "title": "Violett, CN",
+   "sku": "CJ-CJMY175296003CX",
+   "position": 2,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett, CN"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242131374465",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 688.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889705075073",
+   "title": "Lila-EU",
+   "sku": "CJ-CJMY175296005EV",
+   "position": 3,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila-EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242131440001",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 709.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889705107841",
+   "title": "Weiss-EU",
+   "sku": "CJ-CJMY175296006FU",
+   "position": 4,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss-EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242131472769",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 711.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889705271681",
+   "title": "Whiteset-EU",
+   "sku": "CJ-CJMY175296013MN",
+   "position": 5,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Whiteset-EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242131636609",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 773.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889705304449",
+   "title": "Whiteset-German",
+   "sku": "CJ-CJMY175296018RI",
+   "position": 6,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Whiteset-German"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242131669377",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 774.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

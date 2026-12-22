@@ -1,0 +1,281 @@
+{
+ "id": "gid://shopify/Product/15495136215425",
+ "title": "WLAN-Überwachungskamera für Zuhause",
+ "handle": "wlan-uberwachungskamera-fur-zuhause-259584",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kamera",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-kameras-wlan",
+  "sort-smart-home-gadgets",
+  "sort-ueberwachungskameras",
+  "such-kamera",
+  "tech",
+  "trend",
+  "ueberwachungskamera",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Behalte dein Zuhause jederzeit im Blick mit dieser smarten WLAN-Kamera. Egal, wo du bist, dank Fernzugriff über dein Smartphone siehst du, was bei dir zuhause los ist. Die Kamera liefert hochauflösende Bilder und lässt sich nahtlos in dein Heimnetzwerk integrieren. Ideal für alle, die Wert auf Sicherheit und Komfort legen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kabellose Überwachungskamera</li>\n<li>Fernzugriff via Mobiltelefon</li>\n<li>Hochauflösende Bilder (1 oder 2 Megapixel)</li>\n<li>Dome-Kamera-Stil</li>\n<li>Minimale Beleuchtung von 0.001 Lux</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939651395969",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655563448711",
+     "name": "Millionen HD US-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655563481479",
+     "name": "Million HD Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655563514247",
+     "name": "32GTF"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655563547015",
+     "name": "64GTF"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67822075314567",
+   "title": "Millionen HD US-Stecker",
+   "sku": "CJZN110511701AZ",
+   "position": 1,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Millionen HD US-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70500703797633"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811117818247",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 312.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822075347335",
+   "title": "Million HD Europäischer Standard",
+   "sku": "CJZN110511702BY",
+   "position": 2,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Million HD Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70500703797633"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811117851015",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 312.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822075380103",
+   "title": "32GTF",
+   "sku": "CJZN110511705EV",
+   "position": 3,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "32GTF"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70500703797633"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811117883783",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 60.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822075412871",
+   "title": "64GTF",
+   "sku": "CJZN110511706FU",
+   "position": 4,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "64GTF"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70500703797633"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811117916551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.36"
+    },
+    "measurement": {
+     "weight": {
+      "value": 60.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

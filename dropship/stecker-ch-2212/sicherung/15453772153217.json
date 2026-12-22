@@ -1,0 +1,274 @@
+{
+ "id": "gid://shopify/Product/15453772153217",
+ "title": "Holziges Raumfeuchtigkeitsgerät",
+ "handle": "holziges-raumfeuchtigkeitsgerat-303104",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "raumfeuchtigkeitsgeraet",
+  "rueckhol-0907",
+  "sort-luftbefeuchter-raumbefeuchter",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser Luftbefeuchter im rustikalen Holzdesign sorgt für ein angenehmes Raumklima.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Design im Stil von gemustertem Holz</li>\n<li>Für eine gesunde und angenehme Raumluft</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 285 g</li>\n<li>\n<strong>Form:</strong> rund</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17886641062273",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799685206407",
+     "name": "Stil 1 Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799685239175",
+     "name": "Stil 3 Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799685271943",
+     "name": "Stil2 US Spezifikation"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799685304711",
+     "name": "Stil4 US Spezifikation"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948030001543",
+   "title": "Stil 1 Europäischer Standard",
+   "sku": "CJYD178331602BY",
+   "position": 1,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 1 Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949727342983"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934378910087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 310.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948030034311",
+   "title": "Stil 3 Europäischer Standard",
+   "sku": "CJYD178331603CX",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 3 Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949727375751"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934378942855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 310.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948030067079",
+   "title": "Stil2 US Spezifikation",
+   "sku": "CJYD178331604DW",
+   "position": 3,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil2 US Spezifikation"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70519927177601"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934378975623",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 310.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948030099847",
+   "title": "Stil4 US Spezifikation",
+   "sku": "CJYD178331605EV",
+   "position": 4,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil4 US Spezifikation"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949727375751"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934379008391",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 310.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

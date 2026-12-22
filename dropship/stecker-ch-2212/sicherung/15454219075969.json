@@ -1,0 +1,610 @@
+{
+ "id": "gid://shopify/Product/15454219075969",
+ "title": "Automatischer Doppelwirkungs-Haarglätter für grosse Wellen",
+ "handle": "automatischer-doppelwirkungs-haarglatter-fur-g-617900",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "grosse",
+  "haarglaetter",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "such-glaetteisen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der automatische Doppelwirkungs-Haarglätter erzeugt grosse Wellen und lässt sich als Glätter und Lockenstab nutzen. Er schont das Haar und ist in verschiedenen Farben erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatische Doppelwirkung: Glättet und formt Locken</li>\n<li>Haarschonend, verletzt die Struktur nicht</li>\n<li>Verfügt über mehrere Steckertypen (national, Europlug, US, UK)</li>\n<li>Nennspannung: 45 V, Leistung: 35 W</li>\n<li>Inklusive 1x Glätteisen in den Farben Pfirsichrosa, Traubenlila oder Mangogelb</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17887329452417",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58678102458759",
+     "name": "Eurostecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678102491527",
+     "name": "Britischer Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678102524295",
+     "name": "AU"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19634021302663",
+   "name": "Farbe",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58678102557063",
+     "name": "Pfirsichrosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678102589831",
+     "name": "Traubenlila"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678102622599",
+     "name": "Mangogelb"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67843008233863",
+   "title": "Eurostecker / Pfirsichrosa",
+   "sku": "CJJF253611104DW",
+   "position": 1,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    },
+    {
+     "name": "Farbe",
+     "value": "Pfirsichrosa"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533331841"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176518535",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008266631",
+   "title": "Eurostecker / Traubenlila",
+   "sku": "CJJF253611105EV",
+   "position": 2,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    },
+    {
+     "name": "Farbe",
+     "value": "Traubenlila"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533397377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176551303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008299399",
+   "title": "Eurostecker / Mangogelb",
+   "sku": "CJJF253611106FU",
+   "position": 3,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    },
+    {
+     "name": "Farbe",
+     "value": "Mangogelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533495681"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176584071",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008332167",
+   "title": "Britischer Stecker / Pfirsichrosa",
+   "sku": "CJJF253611110JQ",
+   "position": 4,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    },
+    {
+     "name": "Farbe",
+     "value": "Pfirsichrosa"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533331841"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176616839",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008364935",
+   "title": "Britischer Stecker / Traubenlila",
+   "sku": "CJJF253611111KP",
+   "position": 5,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    },
+    {
+     "name": "Farbe",
+     "value": "Traubenlila"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533397377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176649607",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008397703",
+   "title": "Britischer Stecker / Mangogelb",
+   "sku": "CJJF253611112LO",
+   "position": 6,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    },
+    {
+     "name": "Farbe",
+     "value": "Mangogelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533495681"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176682375",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008430471",
+   "title": "AU / Traubenlila",
+   "sku": "CJJF253611113MN",
+   "position": 7,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Traubenlila"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533397377"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176715143",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008463239",
+   "title": "AU / Mangogelb",
+   "sku": "CJJF253611114NM",
+   "position": 8,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Mangogelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533495681"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176747911",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843008496007",
+   "title": "AU / Pfirsichrosa",
+   "sku": "CJJF253611115OL",
+   "position": 9,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "AU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Pfirsichrosa"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69933533331841"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838176780679",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

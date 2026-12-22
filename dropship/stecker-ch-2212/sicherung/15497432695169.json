@@ -1,0 +1,160 @@
+{
+ "id": "gid://shopify/Product/15497432695169",
+ "title": "Glätteisen & Lockenstab 2-in-1 Turmalin-Keramik",
+ "handle": "glatteisen-lockenstab-2-in-1-turmalin-keramik-572736",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "glaetteisen",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "such-glaetteisen",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses 2-in-1 Gerät ist Glätteisen und Lockenstab in einem und eignet sich für nasses sowie trockenes Haar. Die Turmalin-Keramik-Heizplatten mit einem Durchmesser von über 31 mm sorgen für eine gleichmässige Wärmeverteilung. Mit 25 Temperatureinstellungen lässt sich die Hitze präzise regulieren, um optimale Styling-Ergebnisse zu erzielen. Die ideale Stylingzeit beträgt nur 1-2 Minuten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Vielseitiges 2-in-1 Gerät zum Glätten und Locken</li>\n<li>Für nasses und trockenes Haar geeignet</li>\n<li>Hochwertige Turmalin-Keramik-Heizplatten</li>\n<li>Präzise Temperaturkontrolle mit 25 Segmenten</li>\n<li>Schnelle Stylingbereitschaft in 1-2 Minuten</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17942435168641",
+   "name": "Abmessung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655135203719",
+     "name": "Chinese national"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655135236487",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67821424312711",
+   "title": "Chinese national",
+   "sku": "CJJF105089101AZ",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Abmessung",
+     "value": "Chinese national"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872250192263"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810466816391",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 280.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821424345479",
+   "title": "EU",
+   "sku": "CJJF105089102BY",
+   "position": 2,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Abmessung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872250225031"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810466849159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 280.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

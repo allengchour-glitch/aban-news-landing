@@ -1,0 +1,399 @@
+{
+ "id": "gid://shopify/Product/15499594334593",
+ "title": "Dreifach-Ladestation für Handy und Armband",
+ "handle": "dreifach-ladestation-fur-handy-und-armband-629400",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-handy",
+  "kat-laden",
+  "natel",
+  "neuheit",
+  "sort-elektronik-kleinteile",
+  "sort-ladegeraete-ladestationen",
+  "sort-ladegeraete-mehrfach-usb",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die Dreifach-Ladestation ist ein praktisches Gerät, das es ermöglicht, dein Handy, Armband und andere Geräte gleichzeitig zu laden.</p><h3>Das zeichnet es aus</h3><ul>\n\n<li>Verwendung von Magnet-Saugtechnik</li>\n<li>Europäische und amerikanische Stecker enthalten</li>\n<li>Hohe Effizienz bei 80-85%</li>\n<li>Ladestrecke von 3-6mm</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Masse:</strong> 190 × 120 × 157mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17944749244801",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655071437191",
+     "name": "Z8 Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655071469959",
+     "name": "Z8 Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655071502727",
+     "name": "Adapter EU Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655071535495",
+     "name": "Adapter EU Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655071568263",
+     "name": "Adapter US Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655071601031",
+     "name": "Adapter US Weiss"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67821342065031",
+   "title": "Z8 Weiss",
+   "sku": "CJYD225600501AZ",
+   "position": 1,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Z8 Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77265206280583"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810384142727",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 310.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821342097799",
+   "title": "Z8 Schwarz",
+   "sku": "CJYD225600502BY",
+   "position": 2,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Z8 Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872191078791"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810384175495",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 310.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821342130567",
+   "title": "Adapter EU Schwarz",
+   "sku": "CJYD225600503CX",
+   "position": 3,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Adapter EU Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77265206182279"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810384208263",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821342163335",
+   "title": "Adapter EU Weiss",
+   "sku": "CJYD225600504DW",
+   "position": 4,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Adapter EU Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77265206215047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810384241031",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821342196103",
+   "title": "Adapter US Schwarz",
+   "sku": "CJYD225600505EV",
+   "position": 5,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Adapter US Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872191111559"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810384273799",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821342228871",
+   "title": "Adapter US Weiss",
+   "sku": "CJYD225600506FU",
+   "position": 6,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Adapter US Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872191144327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810384306567",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

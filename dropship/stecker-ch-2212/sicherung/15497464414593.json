@@ -1,0 +1,156 @@
+{
+ "id": "gid://shopify/Product/15497464414593",
+ "title": "LED Photonengerät zur Hautverjüngung",
+ "handle": "led-photonengerat-zur-hautverjungung-602100",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "hautverjuengung",
+  "neuheit",
+  "pflege",
+  "photonengeraet",
+  "skincare",
+  "sort-led-masken-lichtgeraete",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses innovative LED Photonengerät wurde speziell für die Hautverjüngung entwickelt und ist ideal für den kommerziellen Einsatz. Es kombiniert verschiedene Lichttechnologien, um eine umfassende Hautpflege zu ermöglichen. Das Gerät arbeitet mit einer Gleichspannung von 12V 4A und ist aus robustem ABS-Material gefertigt, was Langlebigkeit und Zuverlässigkeit garantiert. Es ist mit verschiedenen Netzsteckerstandards (chinesisch, amerikanisch, europäisch, britisch, australisch) erhältlich, um eine breite Kompatibilität zu gewährleisten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Effektive Fleckenentfernung</li>\n<li>Fördert die Hautverjüngung</li>\n<li>Integriertes Infrarotlicht</li>\n<li>Nutzt Intense Pulsed Light (IPL) Technologie</li>\n<li>Inklusive Augenmaske und Bedienungsanleitung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17942472458625",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800221061511",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800221094279",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948428722567",
+   "title": "CN",
+   "sku": "CJPF263765101AZ",
+   "position": 1,
+   "price": "103.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70524928000385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934777631111",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "84.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2530.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948428755335",
+   "title": "EU",
+   "sku": "CJPF263765103CX",
+   "position": 2,
+   "price": "103.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70524928000385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934777663879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "84.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2530.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

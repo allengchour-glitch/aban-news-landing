@@ -1,0 +1,1495 @@
+{
+ "id": "gid://shopify/Product/15496405451137",
+ "title": "Automatischer Lockenstab mit Keramik-Rollaufsatz",
+ "handle": "automatischer-lockenstab-mit-keramik-rollaufsa-ccefe7",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser automatische Lockenstab zaubert im Handumdrehen wunderschöne Locken, ohne dein Haar zu strapazieren. Dank der 360-Grad-Rotation gelingt das Styling mühelos und schnell. Er ist sowohl für trockenes als auch für feuchtes Haar geeignet und sorgt für langanhaltende Resultate. Die hochwertige Turmalin-Keramikbeschichtung des Wärmeleiters schützt dein Haar vor Hitzeschäden und verleiht ihm gleichzeitig einen gesunden Glanz. Für die perfekte Welle wählst du zwischen verschiedenen Durchmessern und Farben.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Geeignet für trockenes und feuchtes Haar</li>\n<li>Wärmeleiter aus Turmalin-Keramik (Durchmesser 21mm-30mm)</li>\n<li>360-Grad-Automatikrotation für einfaches Styling</li>\n<li>Optimale Modellierungszeit unter 1 Minute</li>\n<li>Erhältlich in Schwarz und Violett</li>\n<li>Verfügbare Durchmesser: 25mm, 28mm, 32mm</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17941186609537",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226140551",
+     "name": "Violett"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226173319",
+     "name": "Schwarz 5 Clips"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226206087",
+     "name": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649478754695",
+   "name": "Stecker",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226238855",
+     "name": "US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226271623",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226304391",
+     "name": "UK"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649478787463",
+   "name": "Leistung",
+   "position": 3,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226337159",
+     "name": "32 mm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226369927",
+     "name": "28 mm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800226402695",
+     "name": "25 mm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948434686343",
+   "title": "Violett / US / 32 mm",
+   "sku": "CJBJMRTF00040-Purple-US-32MM",
+   "position": 1,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783594887",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434719111",
+   "title": "Schwarz 5 Clips / EU / 32 mm",
+   "sku": "CJBJMRTF00040-Black 5 clips-EU-32MM",
+   "position": 2,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 5 Clips"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955856257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783627655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434751879",
+   "title": "Violett / EU / 28 mm",
+   "sku": "CJBJMRTF00040-Purple-EU-28MM",
+   "position": 3,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783660423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 681.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434784647",
+   "title": "Schwarz / EU / 25 mm",
+   "sku": "CJBJMRTF00040-Black-EU-25MM",
+   "position": 4,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "25 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783693191",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434817415",
+   "title": "Schwarz / UK / 28 mm",
+   "sku": "CJBJMRTF00040-Black-UK-28MM",
+   "position": 5,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "UK"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783725959",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434850183",
+   "title": "Schwarz / UK / 32 mm",
+   "sku": "CJBJMRTF00040-Black-UK-32MM",
+   "position": 6,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "UK"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783758727",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434882951",
+   "title": "Violett / UK / 28 mm",
+   "sku": "CJBJMRTF00040-Purple-UK-28MM",
+   "position": 7,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "UK"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783791495",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434915719",
+   "title": "Violett / UK / 32 mm",
+   "sku": "CJBJMRTF00040-Purple-UK-32MM",
+   "position": 8,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "UK"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783824263",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434948487",
+   "title": "Schwarz 5 Clips / US / 32 mm",
+   "sku": "CJBJMRTF00040-Black 5 clips-US-32MM",
+   "position": 9,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 5 Clips"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955856257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783857031",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948434981255",
+   "title": "Schwarz 5 Clips / EU / 25 mm",
+   "sku": "CJBJMRTF00040-Black 5 clips-EU-25MM",
+   "position": 10,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 5 Clips"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "25 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955856257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783889799",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435014023",
+   "title": "Schwarz / EU / 28 mm",
+   "sku": "CJBJMRTF00040-Black-EU-28MM",
+   "position": 11,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783922567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 691.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435046791",
+   "title": "Violett / EU / 32 mm",
+   "sku": "CJBJMRTF00040-Purple-EU-32MM",
+   "position": 12,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783955335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435079559",
+   "title": "Violett / US / 25 mm",
+   "sku": "CJBJMRTF00040-Purple-US-25MM",
+   "position": 13,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "25 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934783988103",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435112327",
+   "title": "Schwarz 5 Clips / EU / 28 mm",
+   "sku": "CJBJMRTF00040-Black 5 clips-EU-28MM",
+   "position": 14,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 5 Clips"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955856257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784020871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 660.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435145095",
+   "title": "Schwarz / US / 28 mm",
+   "sku": "CJBJMRTF00040-Black-US-28MM",
+   "position": 15,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784053639",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435177863",
+   "title": "Violett / EU / 25 mm",
+   "sku": "CJBJMRTF00040-Purple-EU-25MM",
+   "position": 16,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "25 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784086407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435210631",
+   "title": "Schwarz / US / 32 mm",
+   "sku": "CJBJMRTF00040-Black-US-32MM",
+   "position": 17,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784119175",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435243399",
+   "title": "Schwarz / EU / 32 mm",
+   "sku": "CJBJMRTF00040-Black-EU-32MM",
+   "position": 18,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "EU"
+    },
+    {
+     "name": "Leistung",
+     "value": "32 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784151943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435276167",
+   "title": "Violett / US / 28 mm",
+   "sku": "CJBJMRTF00040-Purple-US-28MM",
+   "position": 19,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955659649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784184711",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435308935",
+   "title": "Schwarz 5 Clips / US / 25 mm",
+   "sku": "CJBJMRTF00040-Black 5 clips-US-25MM",
+   "position": 20,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 5 Clips"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "25 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955856257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784217479",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435341703",
+   "title": "Schwarz 5 Clips / US / 28 mm",
+   "sku": "CJBJMRTF00040-Black 5 clips-US-28MM",
+   "position": 21,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz 5 Clips"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "28 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955856257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784250247",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948435374471",
+   "title": "Schwarz / US / 25 mm",
+   "sku": "CJBJMRTF00040-Black-US-25MM",
+   "position": 22,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Stecker",
+     "value": "US"
+    },
+    {
+     "name": "Leistung",
+     "value": "25 mm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70510955692417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934784283015",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 557.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

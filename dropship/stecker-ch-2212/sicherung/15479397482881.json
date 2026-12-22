@@ -1,0 +1,159 @@
+{
+ "id": "gid://shopify/Product/15479397482881",
+ "title": "45W GaN Ladegerät für Tablets, Smartphones & Laptops",
+ "handle": "45w-gan-ladegerat-fur-tablets-smartphones-lapt-632600",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-laden",
+  "ladegeraet",
+  "Ladegerät",
+  "natel",
+  "rueckhol-0907",
+  "sort-elektronik-kleinteile",
+  "sort-ladegeraete-gan-schnell",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses kompakte 45W GaN Ladegerät ist dein idealer Begleiter für unterwegs und zu Hause. Es wurde speziell entwickelt, um eine Vielzahl von Geräten wie Tablets, Smartphones, Laptops und KI-Smart-Displays schnell und effizient aufzuladen. Dank der GaN-Technologie ist das Ladegerät trotz seiner hohen Leistung äusserst klein und handlich.</p><p>Verfügbar in den Farben Schwarz und Silbergrau, fügt es sich nahtlos in jede Umgebung ein. Wähle zwischen US-, EU- oder UK-Stecker, passend für deine Bedürfnisse.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistungsstarkes 45W GaN Ladegerät</li>\n<li>Kompatibel mit Tablets, Smartphones und Laptops</li>\n<li>Schnellladefunktion für KI-Smart-Displays</li>\n<li>Erhältlich in Schwarz und Silbergrau</li>\n<li>Verschiedene Steckeroptionen (US, EU, UK)</li>\n<li>Kompaktes Design</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17919189877121",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721582543239",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721582576007",
+     "name": "UK-Set"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68311594336647",
+   "title": "EU",
+   "sku": "CJSJ282920202BY",
+   "position": 1,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70341109940609"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251399250311",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 98.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311594369415",
+   "title": "UK-Set",
+   "sku": "CJSJ282920204DW",
+   "position": 2,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK-Set"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78192061743495"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251399283079",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 148.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,521 @@
+{
+ "id": "gid://shopify/Product/15495012548993",
+ "title": "Handy- & Tablet-Ladegerät",
+ "handle": "handy-tablet-ladegerat-616100",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-handy",
+  "kat-laden",
+  "ladegeraet",
+  "Ladegerät",
+  "menue-kern-0906",
+  "natel",
+  "neuheit",
+  "sort-elektronik-kleinteile",
+  "sort-ladegeraete-netzteile",
+  "sort-laptopzubehoer",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Ladegerät ist dein idealer Begleiter für unterwegs oder zu Hause. Es wurde entwickelt, um eine breite Palette von Mobiltelefonen und Tablets effizient aufzuladen. Dank der kompakten Bauweise aus robustem Kunststoff lässt es sich problemlos in jeder Tasche verstauen. Verfügbar in verschiedenen Farboptionen, passt es sich jedem Stil an. Ein unverzichtbares Accessoire für alle, die mehrere Geräte gleichzeitig mit Strom versorgen möchten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Vier Ladeanschlüsse: 2x USB-A und 2x USB-C (PD)</li>\n<li>Erhältlich in den Farben Weiss, Pink, Gelb und Schwarz</li>\n<li>Gehäusematerial: Kunststoff</li>\n<li>Lieferumfang: 1x Ladeadapter</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939483361665",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544279431",
+     "name": "Europäischer Standard Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544312199",
+     "name": "Europäischer Standard Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544344967",
+     "name": "Europäischer Standard Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544377735",
+     "name": "Europäischer Standard Pink"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544410503",
+     "name": "Koreanisch Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544443271",
+     "name": "Koreanisch Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544476039",
+     "name": "Koreanischer Standard Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655544508807",
+     "name": "Koreanischer Stil Pink"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67822062666119",
+   "title": "Europäischer Standard Schwarz",
+   "sku": "CJSJ234549101AZ",
+   "position": 1,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495206867329"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105169799",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822062698887",
+   "title": "Europäischer Standard Weiss",
+   "sku": "CJSJ234549102BY",
+   "position": 2,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495206900097"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105202567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822062731655",
+   "title": "Europäischer Standard Gelb",
+   "sku": "CJSJ234549103CX",
+   "position": 3,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard Gelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495206801793"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105235335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822062764423",
+   "title": "Europäischer Standard Pink",
+   "sku": "CJSJ234549104DW",
+   "position": 4,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard Pink"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495206998401"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105268103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822062797191",
+   "title": "Koreanisch Schwarz",
+   "sku": "CJSJ234549113MN",
+   "position": 5,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Koreanisch Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495206769025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105300871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822062829959",
+   "title": "Koreanisch Weiss",
+   "sku": "CJSJ234549114NM",
+   "position": 6,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Koreanisch Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495206736257"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105333639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822062862727",
+   "title": "Koreanischer Standard Gelb",
+   "sku": "CJSJ234549115OL",
+   "position": 7,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Koreanischer Standard Gelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872495395207"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105366407",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822062895495",
+   "title": "Koreanischer Stil Pink",
+   "sku": "CJSJ234549116PK",
+   "position": 8,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Koreanischer Stil Pink"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872495427975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811105399175",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

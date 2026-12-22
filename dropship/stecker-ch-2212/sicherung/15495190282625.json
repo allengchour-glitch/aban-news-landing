@@ -1,0 +1,426 @@
+{
+ "id": "gid://shopify/Product/15495190282625",
+ "title": "Volumen-Glätteisen mit LCD-Anzeige",
+ "handle": "volumen-glatteisen-mit-lcd-anzeige-518baa",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "glaetteisen",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "rueckhol-0907",
+  "sort-beauty-haar",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "such-glaetteisen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Styling-Tool ist perfekt für nasses und trockenes Haar geeignet und ermöglicht dir, im Handumdrehen beeindruckendes Volumen oder seidig glatte Looks zu kreieren. Dank der hochwertigen Turmalin-Keramikplatten mit einem Durchmesser von 31mm und mehr wird die Wärme gleichmässig verteilt, um dein Haar optimal zu schützen und gleichzeitig beste Styling-Ergebnisse zu erzielen. Die digitale Temperaturregelung mit 10 Segmenten erlaubt eine präzise Anpassung an deinen Haartyp, während das integrierte LCD-Display stets für klare Übersicht sorgt. Erziele professionelle Ergebnisse in nur 1-2 Minuten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Für nasses und trockenes Haar geeignet</li>\n<li>Turmalin-Keramik-Heizplatten (Durchmesser 31mm oder mehr)</li>\n<li>Digitale Temperaturregelung in 10 Stufen</li>\n<li>LCD-Anzeige für präzise Kontrolle</li>\n<li>Optimale Stylingzeit: 1-2 Minuten</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939732791681",
+   "name": "Leistung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800231514503",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800231547271",
+     "name": "China"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649478852999",
+   "name": "Farbe",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800231580039",
+     "name": "Schwarz / gold"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800231612807",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800231645575",
+     "name": "Platin"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948440486279",
+   "title": "EU / Schwarz / gold",
+   "sku": "CJBJMRTF00036-EU-Black gold",
+   "position": 1,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz / gold"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949933650311"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934789394823",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 819.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948440519047",
+   "title": "China / Schwarz",
+   "sku": "CJBJMRTF00036-China-Black",
+   "position": 2,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "China"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501439275393"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934789427591",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 819.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948440551815",
+   "title": "EU / Schwarz",
+   "sku": "CJBJMRTF00036-EU-Black",
+   "position": 3,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501439275393"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934789460359",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 819.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948440584583",
+   "title": "EU / Platin",
+   "sku": "CJBJMRTF00036-EU-Platinum",
+   "position": 4,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Platin"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949933683079"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934789493127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 819.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948440617351",
+   "title": "China / Schwarz / gold",
+   "sku": "CJBJMRTF00036-China-Black gold",
+   "position": 5,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "China"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz / gold"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949933650311"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934789525895",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 819.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948440650119",
+   "title": "China / Platin",
+   "sku": "CJBJMRTF00036-China-Platinum",
+   "position": 6,
+   "price": "55.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "China"
+    },
+    {
+     "name": "Farbe",
+     "value": "Platin"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949933683079"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934789558663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 819.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

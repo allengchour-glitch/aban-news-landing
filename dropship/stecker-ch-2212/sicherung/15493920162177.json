@@ -1,0 +1,797 @@
+{
+ "id": "gid://shopify/Product/15493920162177",
+ "title": "Mini Corn Lockenstab für mehr Volumen",
+ "handle": "mini-corn-lockenstab-fur-mehr-volumen-011264",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "rueckhol-0907",
+  "sort-beauty-haar",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der Mini Corn Lockenstab ist ein vielseitiges Styling-Gerät, das sich ideal für die schnelle Kreation von Volumen oder glatten Looks eignet. Es kombiniert die Funktionen eines Lockenstabs und eines Haarglätters, um dir maximale Flexibilität beim Styling zu bieten. Dank seiner geringen Grösse und des leichten Designs ist er perfekt für unterwegs oder für den schnellen Einsatz zu Hause. Einfach an die Steckdose anschliessen und loslegen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in Pink, Weiss und Blau</li>\n<li>Kompakte Grösse für einfache Handhabung</li>\n<li>Kann zum Glätten oder für Volumen verwendet werden</li>\n<li>Betrieb mit 220V Nennspannung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17938057068929",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613485447",
+     "name": "Mais Verlaufend Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613518215",
+     "name": "Mais Klammer Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613550983",
+     "name": "Mais Klammer Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613583751",
+     "name": "Glatt Verlaufend Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613616519",
+     "name": "Haarglätter Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613649287",
+     "name": "Haarglätter Blau"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19631402090887",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613682055",
+     "name": "Eurostecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655613714823",
+     "name": "Britischer Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67822131184007",
+   "title": "Mais Verlaufend Rosa / Eurostecker",
+   "sku": "CJYD189745701AZ",
+   "position": 1,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mais Verlaufend Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647572353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173687687",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131216775",
+   "title": "Mais Verlaufend Rosa / Britischer Stecker",
+   "sku": "CJYD189745703CX",
+   "position": 2,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mais Verlaufend Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647572353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173720455",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131249543",
+   "title": "Mais Klammer Weiss / Eurostecker",
+   "sku": "CJYD189745704DW",
+   "position": 3,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mais Klammer Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647670657"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173753223",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131282311",
+   "title": "Mais Klammer Weiss / Britischer Stecker",
+   "sku": "CJYD189745706FU",
+   "position": 4,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mais Klammer Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647670657"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173785991",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131315079",
+   "title": "Mais Klammer Blau / Eurostecker",
+   "sku": "CJYD189745707GT",
+   "position": 5,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mais Klammer Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647605121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173818759",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131347847",
+   "title": "Mais Klammer Blau / Britischer Stecker",
+   "sku": "CJYD189745709IR",
+   "position": 6,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Mais Klammer Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647605121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173851527",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131380615",
+   "title": "Glatt Verlaufend Rosa / Eurostecker",
+   "sku": "CJYD189745710JQ",
+   "position": 7,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Glatt Verlaufend Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647703425"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173884295",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131413383",
+   "title": "Glatt Verlaufend Rosa / Britischer Stecker",
+   "sku": "CJYD189745712LO",
+   "position": 8,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Glatt Verlaufend Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647703425"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173917063",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131446151",
+   "title": "Haarglätter Weiss / Eurostecker",
+   "sku": "CJYD189745713MN",
+   "position": 9,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Haarglätter Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647768961"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173949831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131478919",
+   "title": "Haarglätter Weiss / Britischer Stecker",
+   "sku": "CJYD189745715OL",
+   "position": 10,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Haarglätter Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647768961"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811173982599",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131511687",
+   "title": "Haarglätter Blau / Eurostecker",
+   "sku": "CJYD189745716PK",
+   "position": 11,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Haarglätter Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647736193"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811174015367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822131544455",
+   "title": "Haarglätter Blau / Britischer Stecker",
+   "sku": "CJYD189745718RI",
+   "position": 12,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Haarglätter Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Britischer Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70479647736193"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811174048135",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 350.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

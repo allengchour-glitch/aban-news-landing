@@ -1,0 +1,707 @@
+{
+ "id": "gid://shopify/Product/15449431048577",
+ "title": "Mini-Dampfbügel für unterwegs",
+ "handle": "mini-dampfbugel-fur-unterwegs-157824",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dampfbuegel",
+  "dropship",
+  "neu",
+  "rueckhol-0907",
+  "sort-waesche-buegeln-fusselentferner",
+  "stecker-bereinigt-2510",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Haushalt & Wohnen",
+ "descriptionHtml": "<p>Dieser portable Dampfbügel ist ideal für Reisen oder den täglichen Gebrauch zu Hause. Er verfügt über eine leistungsstarke 33W Heizung und ein Titanpanel, das hohe Temperaturen effektiv reduziert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompaktes, leichtes Design für einfache Handhabung und Aufbewahrung</li>\n<li>Titanpanel für sanftes Bügeln ohne Deformation</li>\n<li>50ml Wassertank mit Sichtanzeige für einfaches Nachfüllen</li>\n<li>Für flaches und hängendes Bügeln geeignet</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17881093833089",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428535169",
+     "name": "Beige-EU-1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428600705",
+     "name": "Beige-Cn-1PCS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428699009",
+     "name": "Grün-EU-1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428764545",
+     "name": "Grün-Cn-1PCS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428862849",
+     "name": "Helllila-EU-1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428928385",
+     "name": "Light Lila-Cn-1PCS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428961153",
+     "name": "Beige-EU-5 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034428993921",
+     "name": "Beige-EU-10 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034429059457",
+     "name": "Beige set-Cn-1PCS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034429092225",
+     "name": "Beige Set-EU-1 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034429223297",
+     "name": "Grün set-Cn-1PCS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034429256065",
+     "name": "Grün Set-EU-1 Stück"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55881786851713",
+   "title": "Beige-EU-1 Stück",
+   "sku": "CJ-CJYD194254024XC",
+   "position": 1,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige-EU-1 Stück"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060288385",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 425.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881786917249",
+   "title": "Beige-Cn-1PCS",
+   "sku": "CJ-CJYD194254025YB",
+   "position": 2,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige-Cn-1PCS"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060353921",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 425.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787015553",
+   "title": "Grün-EU-1 Stück",
+   "sku": "CJ-CJYD194254018RI",
+   "position": 3,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-EU-1 Stück"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060452225",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 425.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787081089",
+   "title": "Grün-Cn-1PCS",
+   "sku": "CJ-CJYD194254020TG",
+   "position": 4,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-Cn-1PCS"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060517761",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 425.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787179393",
+   "title": "Helllila-EU-1 Stück",
+   "sku": "CJ-CJYD194254028BY",
+   "position": 5,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Helllila-EU-1 Stück"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060616065",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 425.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787244929",
+   "title": "Light Lila-Cn-1PCS",
+   "sku": "CJ-CJYD194254030DW",
+   "position": 6,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Light Lila-Cn-1PCS"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060681601",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 425.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787277697",
+   "title": "Beige-EU-5 Stück",
+   "sku": "CJ-CJYD194254055CX",
+   "position": 7,
+   "price": "69.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige-EU-5 Stück"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060714369",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787310465",
+   "title": "Beige-EU-10 Stück",
+   "sku": "CJ-CJYD194254046TG",
+   "position": 8,
+   "price": "134.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige-EU-10 Stück"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060747137",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "109.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 4200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787376001",
+   "title": "Beige set-Cn-1PCS",
+   "sku": "CJ-CJYD1942540103YB",
+   "position": 9,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige set-Cn-1PCS"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060812673",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 529.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787408769",
+   "title": "Beige Set-EU-1 Stück",
+   "sku": "CJ-CJYD1942540106BY",
+   "position": 10,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Beige Set-EU-1 Stück"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060845441",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.3"
+    },
+    "measurement": {
+     "weight": {
+      "value": 533.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787539841",
+   "title": "Grün set-Cn-1PCS",
+   "sku": "CJ-CJYD1942540133CX",
+   "position": 11,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün set-Cn-1PCS"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234060976513",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 527.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881787572609",
+   "title": "Grün Set-EU-1 Stück",
+   "sku": "CJ-CJYD1942540136FU",
+   "position": 12,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün Set-EU-1 Stück"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234061009281",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 526.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

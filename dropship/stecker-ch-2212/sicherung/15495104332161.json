@@ -1,0 +1,422 @@
+{
+ "id": "gid://shopify/Product/15495104332161",
+ "title": "Elektrischer Hot Pot mit Antihaftbeschichtung",
+ "handle": "elektrischer-hot-pot-mit-antihaftbeschichtung-622700",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-fritteusen-kochfelder-oefen",
+  "sort-kuechengeraete",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser vielseitige elektrische Hot Pot ist ideal für die schnelle und einfache Zubereitung verschiedenster Gerichte. Mit seiner Leistung von über 1000W und einem Fassungsvermögen von 4-5 Litern eignet er sich perfekt für Familien oder kleine Gruppen. Die hochwertige Antihaftbeschichtung sorgt dafür, dass nichts anbrennt und die Reinigung zum Kinderspiel wird. Dank der integrierten Anti-Trockenkoch-Funktion ist zudem für zusätzliche Sicherheit gesorgt. Ob du Lust auf Gebratenes, Gekochtes, Geschmortes oder einen klassischen Hot Pot haben – dieses Gerät macht alles mit.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistungsstark mit über 1000W</li>\n<li>Vielseitige Funktionen: Braten, Kochen, Schmoren, Dünsten, Hot Pot</li>\n<li>Antihaftbeschichteter Topf für einfache Reinigung</li>\n<li>Sicher dank Anti-Trockenkoch-Funktion</li>\n<li>Grosszügiges Fassungsvermögen von 4-5 Litern</li>\n<li>Inklusive Bambusschaufel und Rezeptheft</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939611943297",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799815590279",
+     "name": "1350 W"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799815623047",
+     "name": "1500 W"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799815655815",
+     "name": "1750 W"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649435533703",
+   "name": "Ausführung 2",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799815688583",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799815721351",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948178768263",
+   "title": "1350 W / CN",
+   "sku": "CJYD210928801AZ",
+   "position": 1,
+   "price": "85.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "1350 W"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70499743629697"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934527676807",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "64.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2750.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948178801031",
+   "title": "1500 W / CN",
+   "sku": "CJYD210928802BY",
+   "position": 2,
+   "price": "89.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "1500 W"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949791011207"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934527709575",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "67.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2750.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948178833799",
+   "title": "1750 W / CN",
+   "sku": "CJYD210928803CX",
+   "position": 3,
+   "price": "91.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "1750 W"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70499743793537"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934527742343",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2750.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948178866567",
+   "title": "1350 W / EU",
+   "sku": "CJYD210928811KP",
+   "position": 4,
+   "price": "86.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "1350 W"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70499743826305"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934527775111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "65.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2795.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948178899335",
+   "title": "1500 W / EU",
+   "sku": "CJYD210928808HS",
+   "position": 5,
+   "price": "89.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "1500 W"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70499743760769"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934527807879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "68.3"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2795.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948178932103",
+   "title": "1750 W / EU",
+   "sku": "CJYD210928813MN",
+   "position": 6,
+   "price": "91.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "1750 W"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70499743859073"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934527840647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "69.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 2795.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

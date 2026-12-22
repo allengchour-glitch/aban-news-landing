@@ -1,0 +1,162 @@
+{
+ "id": "gid://shopify/Product/15493808357761",
+ "title": "USB-Schnellladegerät mit 12 Anschlüssen",
+ "handle": "usb-schnellladegerat-mit-12-anschlussen-fe9a99",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluessen",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-handy",
+  "kat-laden",
+  "ladegeraet",
+  "neuheit",
+  "rueckhol-0907",
+  "schnellladegeraet",
+  "sort-elektronik-kleinteile",
+  "sort-ladegeraete-gan-schnell",
+  "sort-ladegeraete-mehrfach-usb",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses USB-Schnellladegerät ist die ideale Lösung, um mehrere Geräte gleichzeitig effizient zu laden. Mit seinen 12 Anschlüssen und kompakter Grösse (13,5 x 8,5 x 3,5 cm) eignet es sich perfekt für den Einsatz zu Hause oder im Büro. Das Ladegerät ist aus robustem ABS- und PC-Brandschutzmaterial gefertigt, was für zusätzliche Sicherheit sorgt. Es ist kompatibel mit einer Eingangsspannung von 100-240V bei 60/50Hz und liefert eine Ausgangsleistung von 2.5V=2.4A und 2.5V=3.5A, um deine Geräte schnell und zuverlässig mit Strom zu versorgen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>12 USB-Anschlüsse für gleichzeitiges Laden</li>\n<li>Kompaktes Design (13,5 x 8,5 x 3,5 cm)</li>\n<li>Hergestellt aus feuerfestem ABS+PC-Material</li>\n<li>Unterstützt Eingangsspannungen von 100-240V</li>\n<li>Schnelles Laden mit 2.5V=2.4A und 2.5V=3.5A</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17937911972225",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655646318983",
+     "name": "US."
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655646351751",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67822169686407",
+   "title": "US.",
+   "sku": "CJXFLPCD00231-US.",
+   "position": 1,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "US."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872592519559"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811212190087",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.1"
+    },
+    "measurement": {
+     "weight": {
+      "value": 450.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822169719175",
+   "title": "EU",
+   "sku": "CJXFLPCD00231-EU",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77872592519559"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811212222855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.1"
+    },
+    "measurement": {
+     "weight": {
+      "value": 450.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

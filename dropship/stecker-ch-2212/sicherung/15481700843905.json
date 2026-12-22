@@ -1,0 +1,217 @@
+{
+ "id": "gid://shopify/Product/15481700843905",
+ "title": "330W Super-Schnelllade-Netzteil",
+ "handle": "330w-super-schnelllade-netzteil-628400",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "gmc-sync-1511",
+  "kat-laden",
+  "rueckhol-0907",
+  "sort-elektronik-kleinteile",
+  "sort-ladegeraete-gan-schnell",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses leistungsstarke 330W Super-Schnelllade-Netzteil ist die ideale Lösung für alle, die ihre Geräte schnell und effizient aufladen möchten. Mit einer beeindruckenden Ausgangsleistung von 120W sorgt es für zügiges Laden und ist dabei vielseitig einsetzbar. Es eignet sich hervorragend für den Einsatz zu Hause, im Büro oder auf Reisen, da es mit verschiedenen Steckerstandards kompatibel ist.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gesamtleistung von 330W</li>\n<li>Ausgangsleistung von 120W</li>\n<li>Kompatibel mit europäischen, US-amerikanischen, britischen, australischen und südkoreanischen Steckdosen</li>\n<li>Kompaktes Design für einfache Handhabung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17921924104577",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478631815",
+     "name": "Europanorm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478664583",
+     "name": "Australien-Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929478697351",
+     "name": "Koreastandard"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68164999643527",
+   "title": "Europanorm",
+   "sku": "CJYD249433001AZ",
+   "position": 1,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Europanorm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70359850353025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100573258119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 383.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164999676295",
+   "title": "Australien-Norm",
+   "sku": "CJYD249433004DW",
+   "position": 2,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Australien-Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70359850353025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100573290887",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 383.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164999709063",
+   "title": "Koreastandard",
+   "sku": "CJYD249433005EV",
+   "position": 3,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Koreastandard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70359850353025"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100573323655",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 383.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

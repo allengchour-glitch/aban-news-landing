@@ -1,0 +1,667 @@
+{
+ "id": "gid://shopify/Product/15502600765825",
+ "title": "Kompakter Durchlauferhitzer für Küche",
+ "handle": "kompakter-durchlauferhitzer-fur-kuche-630400",
+ "status": "ACTIVE",
+ "tags": [
+  "aufbewahrung",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "organizer",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser kompakte Durchlauferhitzer liefert schnell warmes Wasser genau dort, wo du es brauchst. Ideal für die Küche, sorgt er für sofortige Verfügbarkeit, ohne lange warten zu müssen. Sein kleines Format ermöglicht eine unauffällige Installation und spart wertvollen Platz. Verfügbar in verschiedenen Farben, fügt er sich nahtlos in jede Kücheneinrichtung ein. Eine praktische und effiziente Lösung für den täglichen Gebrauch.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistungsbereich von 2.1 kW bis unter 5 kW</li>\n<li>Erhältlich in Weiss, Ziegelrot, Schwarz, Blau und Orange</li>\n<li>Kompakte Abmessungen von 23.5 x 19 x 10 cm</li>\n<li>Schnelle Aufheizzeit für sofortige Nutzung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17948361228673",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848401621383",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848401654151",
+     "name": "Ziegelrot"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848401686919",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848401719687",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848401752455",
+     "name": "Orange"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652637229447",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848401785223",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848401817991",
+     "name": "AU/CN"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122737639815",
+   "title": "Weiss / EU",
+   "sku": "CJYD276846202BY",
+   "position": 1,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563875783041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154033543",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737672583",
+   "title": "Weiss / AU/CN",
+   "sku": "CJYD276846204DW",
+   "position": 2,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "AU/CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563875783041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154066311",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737705351",
+   "title": "Ziegelrot / EU",
+   "sku": "CJYD276846206FU",
+   "position": 3,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Ziegelrot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563876012417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154099079",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737738119",
+   "title": "Ziegelrot / AU/CN",
+   "sku": "CJYD276846208HS",
+   "position": 4,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Ziegelrot"
+    },
+    {
+     "name": "Ausführung",
+     "value": "AU/CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563876012417"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154131847",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737770887",
+   "title": "Schwarz / EU",
+   "sku": "CJYD276846210JQ",
+   "position": 5,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563876045185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154164615",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737803655",
+   "title": "Schwarz / AU/CN",
+   "sku": "CJYD276846212LO",
+   "position": 6,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "AU/CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563876045185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154197383",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737836423",
+   "title": "Blau / EU",
+   "sku": "CJYD276846214NM",
+   "position": 7,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563876077953"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154230151",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737869191",
+   "title": "Blau / AU/CN",
+   "sku": "CJYD276846216PK",
+   "position": 8,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "AU/CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563876077953"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154262919",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737901959",
+   "title": "Orange / EU",
+   "sku": "CJYD276846218RI",
+   "position": 9,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563875979649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154295687",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122737934727",
+   "title": "Orange / AU/CN",
+   "sku": "CJYD276846220TG",
+   "position": 10,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Orange"
+    },
+    {
+     "name": "Ausführung",
+     "value": "AU/CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70563875979649"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058154328455",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "44.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1200.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

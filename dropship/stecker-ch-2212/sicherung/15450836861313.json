@@ -1,0 +1,829 @@
+{
+ "id": "gid://shopify/Product/15450836861313",
+ "title": "3-in-1 Wireless Ladestation für iPhone & Android",
+ "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "geschenkidee",
+  "geschenkideen",
+  "geschenkwelt-alle",
+  "geschenkwelt-ihn",
+  "geschenkwelt-preishits",
+  "kat-handy",
+  "kat-laden",
+  "natel",
+  "neu",
+  "rueckhol-0907",
+  "sort-elektronik-kleinteile",
+  "sort-kabellos-laden",
+  "sort-kabellos-laden-mehrfach",
+  "stecker-bereinigt-2510",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<p>Diese kabellose Ladestation ist ein echtes Trend-Produkt und lädt gleichzeitig dein Smartphone, deine Apple Watch und deine AirPods. Sie ist kompatibel mit Apple AirPods 1/2/Pro, Xiaomi Airdots Youth Edition und anderen TWS Bluetooth Headsets. Auch für Apple Watch Series 1/2/3/4/5 geeignet. Die Ladestation unterstützt Hybrid-Laden zwischen Apple- und Android-Geräten. Ein 12V/2A oder 9V/2.7A Adapter für das gleichzeitige Laden aller Geräte ist im Lieferumfang enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gleichzeitiges Laden von Smartphone, Apple Watch und Kopfhörern</li>\n<li>Intelligente LED-Anzeige für den Ladestatus (blau beim Laden, grün im Standby, blau-grün bei Fremdkörpererkennung)</li>\n<li>Touch-Sensor-Schalter für die Beleuchtung</li>\n<li>Inklusive passendem Netzadapter für optimale Ladeleistung</li>\n<li>Kompatibel mit einer Vielzahl von Apple- und Android-Geräten</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17882838565249",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12046592835969",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046592868737",
+     "name": "Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046592901505",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046592934273",
+     "name": "Schwarz EU-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046592967041",
+     "name": "Weiss EU-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046592999809",
+     "name": "Schwarz · EU-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593032577",
+     "name": "Weiss · EU-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593196417",
+     "name": "BlackUSplug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593229185",
+     "name": "Packing box"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593261953",
+     "name": "BLACKPLUG"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593294721",
+     "name": "USplus"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593327489",
+     "name": "1WhiteUSplug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593360257",
+     "name": "WhiteUSplug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046593393025",
+     "name": "1BlackUSplug"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55889786175873",
+   "title": "Schwarz",
+   "sku": "CJ-CJXFZNKC00131-Black",
+   "position": 1,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242212934017",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 353.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786208641",
+   "title": "Stecker",
+   "sku": "CJ-CJXFZNKC00131-WHITE PLUG",
+   "position": 2,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242212966785",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 60.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786241409",
+   "title": "Weiss",
+   "sku": "CJ-CJXFZNKC00131-White",
+   "position": 3,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242212999553",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 353.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786274177",
+   "title": "Schwarz EU-Stecker",
+   "sku": "CJ-CJXFZNKC00131-Black EU plug",
+   "position": 4,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213032321",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 71.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786306945",
+   "title": "Weiss EU-Stecker",
+   "sku": "CJ-CJXFZNKC00131-White EU plug",
+   "position": 5,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213065089",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 60.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786339713",
+   "title": "Schwarz · EU-Stecker",
+   "sku": "CJ-CJXFZNKC00131-Black EU plug Set",
+   "position": 6,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz · EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213097857",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786372481",
+   "title": "Weiss · EU-Stecker",
+   "sku": "CJ-CJXFZNKC00131-White EU plug Set",
+   "position": 7,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss · EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213130625",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 413.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786536321",
+   "title": "BlackUSplug",
+   "sku": "CJ-CJXFZNKC00131-BlackUSplug",
+   "position": 8,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "BlackUSplug"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213294465",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 473.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786569089",
+   "title": "Packing box",
+   "sku": "CJ-CJXFZNKC00131-Packing box",
+   "position": 9,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Packing box"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213327233",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 353.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786601857",
+   "title": "BLACKPLUG",
+   "sku": "CJ-CJXFZNKC00131-BLACKPLUG",
+   "position": 10,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "BLACKPLUG"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213360001",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 71.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786634625",
+   "title": "USplus",
+   "sku": "CJ-CJXFZNKC00131-BLACK USplus",
+   "position": 11,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "USplus"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213392769",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 140.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786667393",
+   "title": "1WhiteUSplug",
+   "sku": "CJ-CJXFZNKC00131-1WhiteUSplug",
+   "position": 12,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "1WhiteUSplug"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213425537",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 473.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786700161",
+   "title": "WhiteUSplug",
+   "sku": "CJ-CJXFZNKC00131-WhiteUSplug",
+   "position": 13,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "WhiteUSplug"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213458305",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 473.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889786732929",
+   "title": "1BlackUSplug",
+   "sku": "CJ-CJXFZNKC00131-1BlackUSplug",
+   "position": 14,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "1BlackUSplug"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242213491073",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.08"
+    },
+    "measurement": {
+     "weight": {
+      "value": 473.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

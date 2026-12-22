@@ -1,0 +1,281 @@
+{
+ "id": "gid://shopify/Product/15450833617281",
+ "title": "2-in-1 Auto Becherwärmer & Kühler",
+ "handle": "2-in-1-auto-becherwarmer-kuhler-276928",
+ "status": "ACTIVE",
+ "tags": [
+  "becherwaermer",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "kuehler",
+  "neu",
+  "rueckhol-0907",
+  "sort-auto-komfort-reise",
+  "stecker-bereinigt-2510",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Auto-Zubehör",
+ "descriptionHtml": "<p>Dieses innovative 2-in-1 Gerät ist dein smarter Begleiter für unterwegs und im Büro. Ob heisse Getränke im Winter oder kühle Erfrischungen im Sommer – dieser Becherhalter sorgt stets für die ideale Temperatur deiner Getränke. Dank der intelligenten Temperaturanzeige hast du die Kontrolle und kannst präzise zwischen Heiz- und Kühlfunktion wählen. Das vielseitige Gerät ist universell passend für alle Automodelle und kann sogar als Babyflaschenwärmer genutzt werden. Geniesse jederzeit perfekt temperierte Getränke, egal ob im Auto oder am Schreibtisch.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Innovative Temperaturkontrolle mit smarter Digitalanzeige</li>\n<li>Vielseitige Nutzung als Getränkekühler oder -wärmer</li>\n<li>Auch als Babyflaschenwärmer geeignet</li>\n<li>Universell passend für alle Automodelle</li>\n<li>Ideal für den Einsatz im Auto und Büro</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 116 g – 584 g (je nach Variante)</li>\n<li>\n<strong>Leistung:</strong> 36</li>\n<li>\n<strong>Masse:</strong> 105 × 95 × 165mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17882834502017",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12046550794625",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046550827393",
+     "name": "Dunkellila"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046550860161",
+     "name": "Saphirblau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12046550892929",
+     "name": "US-Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55889746755969",
+   "title": "Schwarz",
+   "sku": "CJ-CJYD177130301AZ",
+   "position": 1,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "color",
+      "type": "single_line_text_field",
+      "value": "Schwarz"
+     }
+    ]
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242173120897",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 507.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889746788737",
+   "title": "Dunkellila",
+   "sku": "CJ-CJYD177130302BY",
+   "position": 2,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Dunkellila"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "color",
+      "type": "single_line_text_field",
+      "value": "Dunkellila"
+     }
+    ]
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242173153665",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 507.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889746821505",
+   "title": "Saphirblau",
+   "sku": "CJ-CJYD177130303CX",
+   "position": 3,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Saphirblau"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "color",
+      "type": "single_line_text_field",
+      "value": "Saphirblau"
+     }
+    ]
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242173186433",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 507.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55889746854273",
+   "title": "US-Stecker",
+   "sku": "CJ-CJYD177130304DW",
+   "position": 4,
+   "price": "17.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55242173219201",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 136.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

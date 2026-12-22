@@ -1,0 +1,394 @@
+{
+ "id": "gid://shopify/Product/15500897157505",
+ "title": "Wetterstation für den Schreibtisch",
+ "handle": "wetterstation-fur-den-schreibtisch-b06ef8",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-buero",
+  "sort-werkzeug-mess",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die Wetterstation ist ein praktischer Begleiter für den Alltag. Sie zeigt die aktuelle Zeit, das Wetter und die Luftfeuchtigkeit an. Zusätzlich kann sie auch den Mondphasen und die Temperatur anzeigen.</p><h3>Das zeichnet sie aus</h3><ul>\n<li>Zeigt die aktuelle Zeit, das Wetter und die Luftfeuchtigkeit an</li>\n<li>Zeigt die Mondphasen und die Temperatur an</li>\n<li>Kann mit einem externen Stromversorgung betrieben werden</li>\n<li>Verfügt über eine LCD-Anzeige</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17946259095937",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848242794887",
+     "name": "US FanJu Warenzeichen Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848242827655",
+     "name": "EU FanJu Warenzeichen Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848242860423",
+     "name": "UK FanJu Warenzeichen Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848242893191",
+     "name": "EUFanJu Warenzeichen Gelb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848242925959",
+     "name": "UK FanJu Warenzeichen Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848242958727",
+     "name": "US FanJu Warenzeichen Schwarz"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122569343367",
+   "title": "US FanJu Warenzeichen Gelb",
+   "sku": "CJXFZNZN00267-US FanJu Trademark yellow",
+   "position": 1,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US FanJu Warenzeichen Gelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70549143159169"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057985737095",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 500.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122569376135",
+   "title": "EU FanJu Warenzeichen Schwarz",
+   "sku": "CJXFZNZN00267-EU FanJu Trademark BLACK",
+   "position": 2,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "EU FanJu Warenzeichen Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70549143257473"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057985769863",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 500.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122569408903",
+   "title": "UK FanJu Warenzeichen Gelb",
+   "sku": "CJXFZNZN00267-UK FanJu Trademark yellow",
+   "position": 3,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK FanJu Warenzeichen Gelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70549143290241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057985802631",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 500.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122569441671",
+   "title": "EUFanJu Warenzeichen Gelb",
+   "sku": "CJXFZNZN00267-EUFanJu Trademark yellow",
+   "position": 4,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "EUFanJu Warenzeichen Gelb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70549143290241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057985835399",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 500.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122569474439",
+   "title": "UK FanJu Warenzeichen Schwarz",
+   "sku": "CJXFZNZN00267-UK FanJu Trademark BLACK",
+   "position": 5,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK FanJu Warenzeichen Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70549143257473"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057985868167",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 500.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122569507207",
+   "title": "US FanJu Warenzeichen Schwarz",
+   "sku": "CJXFZNZN00267-US FanJu Trademark BLACK",
+   "position": 6,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US FanJu Warenzeichen Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70549143257473"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057985900935",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 500.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

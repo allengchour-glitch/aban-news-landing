@@ -1,0 +1,393 @@
+{
+ "id": "gid://shopify/Product/15501680804225",
+ "title": "Rapid-Lader",
+ "handle": "rapid-lader-605900",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-ladegeraete-gan-schnell",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der schnelle Lader bietet fünf gleichzeitig nutzbare USB-C-Anschlüsse und unterstützt eine Leistung von bis zu 120W.</p><h3>Das zeichnet ihn aus</h3><ul>\n<li>US-, EU- und UK-Standards für verschiedene Regionen</li>\n<li>Material aus PC+ABS, das widerstandsfähig gegen Feuer und Flammen ist</li>\n<li>Leistung von bis zu 3,1A pro Anschluss</li>\n<li>Universal-Adapter für verschiedene Netzteile</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17947183448449",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58642539872647",
+     "name": "EU Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642539905415",
+     "name": "EU Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642539938183",
+     "name": "US Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642539970951",
+     "name": "US Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642540003719",
+     "name": "UK Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642540036487",
+     "name": "UK Weiss"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67814957318535",
+   "title": "EU Schwarz",
+   "sku": "CJSJ222503201AZ",
+   "position": 1,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70556959670657"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803989500295",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.36"
+    },
+    "measurement": {
+     "weight": {
+      "value": 102.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814957351303",
+   "title": "EU Weiss",
+   "sku": "CJSJ222503202BY",
+   "position": 2,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77862540542343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803989533063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.36"
+    },
+    "measurement": {
+     "weight": {
+      "value": 102.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814957384071",
+   "title": "US Schwarz",
+   "sku": "CJSJ222503203CX",
+   "position": 3,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70556959539585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803989565831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 99.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814957416839",
+   "title": "US Weiss",
+   "sku": "CJSJ222503204DW",
+   "position": 4,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70556959834497"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803989598599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 99.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814957449607",
+   "title": "UK Schwarz",
+   "sku": "CJSJ222503205EV",
+   "position": 5,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70556959605121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803989631367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.39"
+    },
+    "measurement": {
+     "weight": {
+      "value": 104.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814957482375",
+   "title": "UK Weiss",
+   "sku": "CJSJ222503206FU",
+   "position": 6,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70556959703425"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803989664135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.39"
+    },
+    "measurement": {
+     "weight": {
+      "value": 104.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

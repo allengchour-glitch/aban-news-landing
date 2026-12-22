@@ -1,0 +1,220 @@
+{
+ "id": "gid://shopify/Product/15496530723201",
+ "title": "TYME 3-in-1 Spray-Glätteisen & Lockenstab",
+ "handle": "tyme-3-in-1-spray-glatteisen-lockenstab-18e38e",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "glaetteisen",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-lockenstaebe-curler",
+  "such-glaetteisen",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Das TYME 3-in-1 Spray-Glätteisen ist ein vielseitiges Styling-Gerät, das Glätten, Locken und Wellen in einem Schritt ermöglicht. Dieses innovative Tool kombiniert die Funktionen eines Glätteisens mit einem integrierten Sprühsystem, um dein Haar während des Stylings zu schützen und ihm Glanz zu verleihen. Es ist für verschiedene Haartypen geeignet und hilft dir, professionelle Ergebnisse bequem von zu Hause aus zu erzielen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>3-in-1 Funktion: Glätten, Locken und Wellen mit einem Gerät.</li>\n<li>Integriertes Sprühsystem für schonendes Styling.</li>\n<li>Leistungsbereich von 40W-59W.</li>\n<li>Verfügbar für verschiedene Spannungsstandards: 110V (USA), 230V (UK), 220V (EU).</li>\n<li>Grosszügige Kabellänge von 2M-3M für flexible Handhabung.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17941328265601",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655186583943",
+     "name": "Britische Regulierung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655186616711",
+     "name": "Europäische Regulierungen"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655186649479",
+     "name": "US-Regulierungen"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67821482738055",
+   "title": "Britische Regulierung",
+   "sku": "CJBJMRTF00008-British regulatory",
+   "position": 1,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Britische Regulierung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77432517820807"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810525241735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 421.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821482770823",
+   "title": "Europäische Regulierungen",
+   "sku": "CJBJMRTF00008-European regulations",
+   "position": 2,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Europäische Regulierungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77432517820807"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810525274503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 421.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821482803591",
+   "title": "US-Regulierungen",
+   "sku": "CJBJMRTF00008-U.S. regulations",
+   "position": 3,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "US-Regulierungen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77432517820807"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810525307271",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 401.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

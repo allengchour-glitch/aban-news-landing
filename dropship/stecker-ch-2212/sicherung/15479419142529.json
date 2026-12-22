@@ -1,0 +1,156 @@
+{
+ "id": "gid://shopify/Product/15479419142529",
+ "title": "65-W-Schnellladekabel USB-C, ausziehbar",
+ "handle": "65w-fast-charge-telescopic-type-c-line-charger-614600",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-usbc",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kabel",
+  "rueckhol-0907",
+  "sort-ladegeraete-gan-schnell",
+  "sort-ladegeraete-netzteile",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Ladegerät ist ideal für alle, die eine schnelle und effiziente Ladelösung suchen. Mit einer maximalen Ausgangsleistung von 65W und Unterstützung für Schnellladung über das PD-Protokoll sind deine Geräte im Handumdrehen wieder einsatzbereit. Das Ladegerät verfügt über einen praktischen Type-C-Anschluss und ist in elegantem Schwarz gehalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Unterstützt schnelles Laden mit bis zu 65W</li>\n<li>Kompatibel mit dem PD-Ladeprotokoll</li>\n<li>Verfügt über einen vielseitigen Type-C-Anschluss</li>\n<li>Multi-U Port für verschiedene Geräte</li>\n<li>Erhältlich in stilvollem Schwarz</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17919219270017",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756725997959",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756726030727",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874476261767",
+   "title": "CN",
+   "sku": "CJSJ241941201AZ",
+   "position": 1,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70342647087489"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891199074695",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 294.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874476294535",
+   "title": "EU",
+   "sku": "CJSJ241941202BY",
+   "position": 2,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70342647185793"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891199107463",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 294.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

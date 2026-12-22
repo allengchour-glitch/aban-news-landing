@@ -1,0 +1,297 @@
+{
+ "id": "gid://shopify/Product/15495319388545",
+ "title": "Haar-Volumen-Heizclip",
+ "handle": "haar-volumen-heizclip-162304",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "rueckhol-0907",
+  "sort-glaetteisen-locken-foehn",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der Heizclip verleiht deinem Haar mehr Volumen und Fülle direkt am Ansatz. Mit einer Nennleistung von 20W und einer Keramikglasur als Heizmaterial sorgt er für eine schnelle und gleichmässige Erwärmung. Das kompakte Design mit einer Grösse von 21 cm macht ihn handlich und einfach in der Anwendung. Er ist ideal für alle, die ihrem Haar im Alltag oder für besondere Anlässe einen natürlichen Volumen-Boost verleihen möchten. Das Gerät arbeitet mit einer Frequenz von 50Hz und ist aus robustem PP-Material gefertigt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>20W Nennleistung für schnelles Aufheizen</li>\n<li>Keramikglasur als Heizmaterial für gleichmässige Wärme</li>\n<li>Kompakte Grösse von 21 cm für einfache Handhabung</li>\n<li>Robustes Gehäuse aus PP-Material</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939896992129",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655359238535",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655359271303",
+     "name": "Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19631362277767",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655359304071",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655359336839",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67821694452103",
+   "title": "Blau / CN",
+   "sku": "CJJF168494401AZ",
+   "position": 1,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70502338560385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810735776135",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821694484871",
+   "title": "Rosa / CN",
+   "sku": "CJJF168494402BY",
+   "position": 2,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70502338429313"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810735808903",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821694517639",
+   "title": "Blau / EU",
+   "sku": "CJJF168494403CX",
+   "position": 3,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70502338527617"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810735841671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 435.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67821694550407",
+   "title": "Rosa / EU",
+   "sku": "CJJF168494404DW",
+   "position": 4,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70502338462081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69810735874439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 435.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

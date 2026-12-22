@@ -1,0 +1,547 @@
+{
+ "id": "gid://shopify/Product/15478568550785",
+ "title": "Multifunktionaler 7-in-1 High-Speed Haartrockner",
+ "handle": "multifunktionaler-7-in-1-high-speed-haartrockn-629400",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-beauty-haar",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-haartrockner-warmluft",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige 7-in-1 Beauty-Gerät vereint Haartrockner und Glättbürste in einem. Ausgestattet mit einem bürstenlosen Motor und einer Nennleistung von 1400W, bietet es eine effiziente Haarpflege. Die Lautstärke liegt dabei zwischen 36-45dB, was für eine angenehme Anwendung sorgt. Mit drei Gebläsestufen und Temperaturregelung für Kalt- und Heissluft lässt sich das Styling individuell anpassen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>7-in-1 Funktion für vielseitiges Styling</li>\n<li>Bürstenloser Motor für hohe Leistung</li>\n<li>Negative Ionen und Thermostat-Haarpflege</li>\n<li>Heiss- und Kaltluft-Wechsel für schonendes Trocknen</li>\n<li>Drei Gebläsestufen zur individuellen Anpassung</li>\n<li>Geräuscharmer Betrieb (36-45dB)</li>\n<li>Robustes Gehäuse aus PA (Nylon)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17918154768769",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800205955463",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800205988231",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800206020999",
+     "name": "Schwarz ohne Diamanten"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800206053767",
+     "name": "Weiss ohne Diamanten"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649477116295",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800206086535",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800206119303",
+     "name": "Australische Norm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948410896775",
+   "title": "Schwarz / Europäischer Standard",
+   "sku": "CJYD230712902BY",
+   "position": 1,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129214849"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934759805319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948410929543",
+   "title": "Schwarz / Australische Norm",
+   "sku": "CJYD230712904DW",
+   "position": 2,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129214849"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934759838087",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948410962311",
+   "title": "Weiss / Europäischer Standard",
+   "sku": "CJYD230712906FU",
+   "position": 3,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129280385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934759870855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948410995079",
+   "title": "Weiss / Australische Norm",
+   "sku": "CJYD230712908HS",
+   "position": 4,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129280385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934759903623",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948411027847",
+   "title": "Schwarz ohne Diamanten / Australische Norm",
+   "sku": "CJYD230712910JQ",
+   "position": 5,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz ohne Diamanten"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129313153"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934759936391",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948411060615",
+   "title": "Schwarz ohne Diamanten / Europäischer Standard",
+   "sku": "CJYD230712912LO",
+   "position": 6,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz ohne Diamanten"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129313153"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934759969159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948411093383",
+   "title": "Weiss ohne Diamanten / Australische Norm",
+   "sku": "CJYD230712914NM",
+   "position": 7,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss ohne Diamanten"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Australische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129182081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934760001927",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948411126151",
+   "title": "Weiss ohne Diamanten / Europäischer Standard",
+   "sku": "CJYD230712916PK",
+   "position": 8,
+   "price": "68.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss ohne Diamanten"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70332129182081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934760034695",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1700.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}
