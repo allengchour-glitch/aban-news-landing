@@ -1,4 +1,7 @@
 # 🏙️ RUNBOOK TRAUMHAUS — Karte der Datei und alle teuer gelernten Regeln
+> ⚠️ **Dieses Runbook endet bei Runde 107 (1.10.2026).** Die Dezember-Arbeit steht nur in
+> `CLAUDE.md`. Traumhaus ist seit 22.12.2026 archiviert: [TRAUMHAUS-ARCHIV.md](TRAUMHAUS-ARCHIV.md).
+
 
 > Für jede Session, die `traumhaus.html` anfasst. **Zuerst lesen.** Die Datei ist
 > ~600 kB in einer einzigen IIFE; ohne diese Karte sucht man lange und tritt in

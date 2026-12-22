@@ -11,6 +11,10 @@
 
 Dieses Repo ist `aban-news-landing`, enthält aber mehrere Projekte.
 
+> 🏙️ **Traumhaus ist seit 22.12.2026 archiviert** (Besitzer: «traumhaus in archiv, simulation wird
+> besser aber noch ned fertig») — Stand, offene Punkte und Fallen: `spiele-dev/TRAUMHAUS-ARCHIV.md`.
+> Keine neue Runde ohne Rückfrage. Wertvorschläge je Spiel: `spiele-dev/WERT-VORSCHLAEGE-2212.md`.
+
 > 🎮 **Spiele-Sessions** (neon-*/lebenspfad/wort-*): ZUERST `spiele-dev/RUNBOOK-SPIELE.md` lesen —
 > fertige Skill-Bibliothek (Smoke/Screenshot/Vision-Loop, Meshy/HDRI/Musik-Rezepte, alle Fallen). Das aktive, autonome
 Arbeitsgebiet ist der **CJ-Dropship-Import für den Shopify-Shop LuxeStyle CH**.
