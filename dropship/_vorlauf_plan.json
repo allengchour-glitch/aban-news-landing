@@ -2522,16 +2522,18 @@
   "pin-20270104T2050": {
    "basis_utc": "2027-01-04T20:50:00Z",
    "format": "pin",
-   "grund": "zurückgezogen (Prüfer 22.12.): CH-Lager/Kostüm-Zubehör",
+   "grund": "",
    "handle": "",
    "handles": [
-    "partybrille-skibrille-fgack14552",
-    "pid:15469995426177"
+    "faltbare-schuhaufbewahrungsbox-mit-deckel",
+    "pid:16817766498695"
    ],
    "letzter_versuch": "2026-12-22T01:09:12Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479618506
+   ],
    "reserviert_um": "2026-12-22T01:09:12Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-04T20:50:00Z",
    "versuche": 1
   },
@@ -6023,6 +6025,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T01:09:12Z",
+ "stand": "2026-12-22T01:09:51Z",
  "version": 1
 }

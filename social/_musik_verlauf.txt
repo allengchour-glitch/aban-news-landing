@@ -940,3 +940,5 @@
 2026-12-21T22:05:55.120Z	luxe-epic-sport.wav	6.5	gadget	cjreel-CJJT109208803CX	stimme:nein	anteil		ab:B
 2026-12-21T22:10:44.949Z	luxe-epic-elegant.wav	24.57	beauty	cjreel-CJYD207070002BY	stimme:nein	anteil		ab:B
 2026-12-21T22:17:03.193Z	luxe-epic-winter.wav	5.25	mode	cjreel-CJLY198570901AZ	stimme:nein	anteil		ab:B
+2026-12-22T01:12:13.793Z	luxe-epic-fantasy.wav	24.83	haustier	cjreel-CJJT125567501AZ	stimme:nein	anteil		ab:B
+2026-12-22T01:14:11.583Z	luxe-epic-tech.wav	43.2	gadget	cjreel-2612180441231653900	stimme:nein	anteil		ab:A

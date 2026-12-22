@@ -1680,3 +1680,5 @@ pid:16816131441031
 slug:a5-notizbuch-aus-rindsleder-mit-ringbindung
 pid:16814493729159
 slug:sandbag-kettlebell-7-7-7-in-0-45-lb-3471ea
+pid:16817766498695
+slug:faltbare-schuhaufbewahrungsbox-mit-deckel
