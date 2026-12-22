@@ -20,6 +20,12 @@
 
 
 
+## 🏷️ 22.12.2026 · Ein-Wort-Titel: 483 Produkte haben wieder einen richtigen Namen (2026-12-22)
+«Schuhe», «Kleidungsstück», «Produkt 12»: 499 aktive Produkte hatten einen Titel aus einem Wort. 477 + 6 Titel nach Bild und CJ-Datenblatt geschrieben, von einer unabhängigen Abnahme alle live zurückgelesen, 0 Dubletten unter 67'891. Rückweg `automation/einwort_titel.py --zurueck`. Neu: Importer-Tor `automation/lib/einwort_tor.mjs` in 3 Importern, Wache EINWORT-TITEL täglich (0 von 1'818 Neuimporten in 48 h).
+- Auf Entwurf (14, alle mit Tag, nichts gelöscht): Mikrofon mit SHURE-, Ball mit adidas/FIFA- und Leine mit flexi-Aufdruck, CPAP-Maske, Fussheber-Orthese, Gipsschuh, Kontaktlinsen-Zubehör; dazu aus der Restliste Lungentropfen, Zahnstreifen (Datenblatt 6 % Wasserstoffperoxid), Kindersitzerhöhung ohne Zulassung, Zigarrenschneider, Haarwuchs-Spray, Ultraschallgerät fürs Gesicht, Teleskop mit Richtmikrofon (`entwurf_2212.txt`).
+- **Lehre: Ein nichtssagender Titel versteckt Sperrware.** Die Regeln für Klingen und Medizinprodukte lesen den Titel; «Haarspray» oder «Tropfen» lösen nichts aus. Nach jeder Titel-Berichtigung laufen die Sperr-Wachen neu.
+- Rund 270 Beschreibungen nennen noch den alten Namen, teils eine andere Ware → Workflow wf_26500f40-98c (Task whxd2et98), Ordner `dropship/beschreibung-altname-2212/`. Danach: rund 2'068 Titel aus einem einzigen Bindestrich-Wort («Damen-Hemd»).
+
 ## 🗂️ 22.12.2026 · Index-Runde steht, vier falsche Shoptexte berichtigt
 Index-Runde 22.12. auf der Seite (Version 19, quittiert 04:50 UTC, Push gesendet). Der Prüfer sah dabei Bild gegen Text: «Mini-Laufband» war ein Mini-Stepper (CJ nennt ihn selbst «Mini Treadmill», darum half kein Namensvergleich; nur das Bild zeigt es), Lichtwecker versprach ein USB-Netzteil (CJ-Packliste: Kabel), Heizjacke sagte nicht, dass die Powerbank fehlt. Berichtigt nach CJ-Packliste und Bild. Folgeklasse «Lieferumfang falsch» in FOLGEAUFGABEN.
 

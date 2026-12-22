@@ -1,2 +1,7 @@
 15523906584961 Lungenreinigungstropfen DRAFT True | Lungenreinigungstropfen: Heilaussage
 15508446740865 Zahnaufhellungsstreifen DRAFT True | Zahnaufhellung: Datenblatt 6 % Wasserstoffperoxid
+15480410243457 Kindersitzerhöhung DRAFT True | Kindersitzerhoehung: keine Zulassung belegt
+16615390740871 Zigarrenschneider DRAFT True | Zigarrenschneider: Edelstahlklinge
+15483877228929 Haarspray DRAFT True | Haarspray: Bilder und Lieferant versprechen Haarwuchs
+16808312537479 Hautverjüngungsgerät DRAFT True | Hautverjuengung: Ultraschallgeraet (Ultrasonic Knife)
+15499449336193 Vogelbeobachtungsteleskop DRAFT True | Teleskop mit Richtmikrofon zum Mithoeren

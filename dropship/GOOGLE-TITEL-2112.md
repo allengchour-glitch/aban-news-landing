@@ -175,3 +175,5 @@ Regeln der 20'715 offenen: «Zusatz weg» 20'567, «aus Produkttitel (Kern gekü
 <!-- MESSUNG-START -->
 **Letzte Messung 2026-12-21T16:41Z** (Werkzeug `--messen`, Bulk-Export der aktiven Google-Produkte): 25012 Google-Produkte · Zusatz im SEO-Titel 21589 · davon offen 19218 · ausgenommen gesperrt 1, impressionen 62, kontrolle 2301, pod 2, ruhefrist 5 · Rückfall 0 · bearbeitet (Ledger ok) 1497 · Varianten mit Code/EN 1078 von 69329 Mehrvarianten-Angeboten.
 <!-- MESSUNG-ENDE -->
+
+> **⚠️ Für die Messungen am 13.01. und 19.01. (Nachtrag 22.12.2026):** 55 Produkte der Kontrollgruppe und 11 behandelte haben am 22.12. zusätzlich einen neuen Produkttitel bekommen (`dropship/einwort-titel-2212/kontrollgruppe_google_titel.txt`). Beide aus dem Vergleich ausnehmen.

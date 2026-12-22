@@ -99,7 +99,9 @@ Gebaut und unabhängig geprüft (Workflow wf_1791d2f8-a2e, Stand siehe `BAU-ERGE
 41. **Uhren-Wasser Rest (17.12.):** `herren-sportuhr-fur-schwimmen-618500` sagt «keine Angabe», CJ nennt «50m swimproof» → Datenblatt-Satz «5 ATM (50 m) … nicht zum Schwimmen» setzen (Prüfer-Skript im Scratchpad wurde vom Auto-Modus abgelehnt; nicht umgehen, über den normalen Lauf/Hand). 8 «Wasserbeständig»-Fälle holt der Tageslauf (fixer_keepalive, CJ_KONTO=2) — am 18.12. `--wache` prüfen. Wache prüft eigenen `lx-wasser-1612`-Satz nicht gegen Datenblatt (Lücke); 5 Mutanten ohne Kanarie (Bericht UHREN-WASSER-1712.md).
 
 ## 22.12.2026 04:30 UTC
-- ⏳ **Ein-Wort-Titel** (495 aktive Produkte, z. B. «Schuhe», «Kleidungsstück», «Produkt 12»): Workflow einwort-titel-2212 läuft (Daten → Titel nach Bild+CJ → Prüfung → Schreiben → Wächter + Importer-Tor). Bericht `dropship/einwort-titel-2212/BERICHT.md`.
+- ✅ **Ein-Wort-Titel**: 483 geschrieben und abgenommen, Importer-Tor + Wache; Bericht `dropship/einwort-titel-2212/BERICHT.md`.
+- ⏳ **Falsche Beschreibungen** dieser Produkte (~270): Workflow wf_26500f40-98c.
+- [ ] **Bindestrich-Titel** (~2'068, z. B. «Damen-Hemd»): zweite Welle mit demselben Werkzeug.
 - ✅ 22.12. (Index-Prüfer) Mini-«Laufband» war ein Stepper, Lichtwecker versprach ein Netzteil (CJ: nur Kabel), Heizjacke ohne Powerbank-Hinweis, Yoga-Kollektion mit «Elektronik-Bauteilen»: berichtigt, Sicherung `dropship/_index_texte_sicherung_2212.json`.
 - **Klasse «Lieferumfang falsch»** (Netzteil/Powerbank/Ladegerät versprochen, laut CJ-Packliste nicht dabei): Texte mit «Netzteil|Powerbank|Ladegerät» im Lieferumfang gegen die CJ-Packliste prüfen, danach Tor im Text-Erzeuger.
 - Rest: Abendkleid 627300 («grössere Grösse», Rosarot/Rosenrot, blaue Farbe im Bild), Pailletten-Kleid 612800 (Schwarz durchsichtig, Hinweis fehlt), Damen-Smartwatch 645200 (Hauptbild schwarz, nur Rosa/Silber käuflich), 4G-Kinderuhr 132544 (rosa Bild auf schwarzem Grund?), Kollektion damen-jacken-maentel (Sonnenschutzjacke zuoberst, englische Titel), recovery (Text «Gift Boxes»).

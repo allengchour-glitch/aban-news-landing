@@ -54,3 +54,6 @@ Abschnitt «Routine-Text» in dropship/MEDIEN-EINGANG-2112.md lesen und genau so
 
 ## trig_01WeE8GhSzN8ieFQ43dfjaUA — einmal 22.12. 08:43 UTC — Weiter verbessern bis Verkauf
 Wie trig_011gwD4AL6aKauZcAdprLFmy; zusätzlich Workflows wf_62151e74-d3c (Ein-Wort-Titel) und wf_4da70e1c-da2 (Index-Runde) auswerten oder wiederaufnehmen; LX1062 erst 23.12. abends.
+
+## Ein-Wort-Titel nachmessen (trig_01JRkYVFMRAPSsPNhHCHt3NE, 05.01.2027 09:20 UTC)
+Wirkung der 483 neuen Produkttitel vom 22.12.2026 messen (dropship/einwort-titel-2212/BERICHT.md, ledger.tsv): Google-Impressionen und Klicks der Produkte 14 Tage davor und danach, 55 Produkte aus der Kontrollgruppe GOOGLE-TITEL ausnehmen. Nur lesen, Ergebnis ins Journal, zweite Messung für 19.01. anlegen.
