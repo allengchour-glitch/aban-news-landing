@@ -1,3 +1,13 @@
+# R517 · 22.12.2026 · Nachmittag
+
+**KAUFZIEL_20261220 erreicht, Wache beendet.** Einmalbeleg unter ARBEITSSTAND.json → addendum517. Keine weitere Abfrage oder Meldung dafür. LX1059 ohne Versandbeleg bleibt offen.
+
+**Zuerst die beiden FR-Tabellen berichtigen, sobald bestätigt.** Uhr 15524887167361 und Bürste 15450828767617 um 14.10 zusammen 66 fehlende FR-Werte ergänzt. Mein Listenformat führt zu 180/120 g statt ca. 160/83 g. Die Liquid-Gegenprobe in /workspace/luxestyle-review/r517/test-theme.cjs belegt den Ausweg mit den Rohschlüsseln Material und Gewicht in strong. Die beiden FR-Beschreibungen in edits.json und der separate DE-Hinweis für die Flasche samt Filterbezeichnung warten auf Bestätigung zum Überschreiben. Vor jedem Schreiben unveränderten Quell- und Zielstand, Bild, Preis, Digest und Diff prüfen. Beide sichtbaren Tabellen in DE und FR gegenlesen. Frühere offene Freigaben bleiben erhalten.
+
+**VORLAUF.** Tierflasche 471855852 um 13.05 PUBLISHED mit CHF 14.90 für den Filter statt CHF 22.90 für die Flasche. Kissen 473800695 um 16.05 ohne Farbzuordnung. Vor 20.05 Bürste 471856059 / -2457400012466140472 trotz rueckhol-0907. Ohne Einzelentscheid und wirksamen Schutz vor Löschung, Neubelegung und Wiederfreigabe keine Umstellung. [Vollständige Übergabe für Claude](https://github.com/allengchour-glitch/aban-news-landing/blob/1f2b1e97cf2ea5438e27bedcb17648ae2da798be/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md). Kenntnisnahme unbekannt.
+
+Google «interdiscount» bereits ausgeschlossen. Tagesabruf R516 inkl. Lücken erhalten. SEO-KAUFWEG ab 30.12. je URL 15.–21. gegen 23.–29.12. vergleichen. Printful-Tracking ohne belastbare Anzahl, Schrittzusammenfassung prüfen. Fortura-Anmeldung gescheitert. Silber wieder erfolgreich. Keine Änderung an Workflows. Cascade R517 mit Anschluss und Ausschnittprüfung, kein fertiger Film. SOCIAL_WACHSTUM_1212 unverändert nur der erste Einblender, frühestens 72 h nach PUBLISHED auswerten.
+
 # R516 · 22.12.2026 · Morgenlauf
 
 **Vor 13.05 Uhr Zürich.** Tierflasche im TikTok 471855852 / 8281548802147633133 zu CHF 14.90 in Film und Text. Alle neun Flaschen CHF 22.90. Nur Filter 55881714991489 CHF 14.90. Zwei geschützte Termine mit rueckhol-0907 noch PENDING (13.05 und 20.05). Ohne Einzelentscheid und Schutz gegen Löschung, Ersatz und Wiederfreigabe keine Rückstellung. 40 Tests im lokalen Preisprüfer bestanden, kein Deployment. [Befunde für Claude mit UUIDs, Ads und Wächterläufen](https://github.com/allengchour-glitch/aban-news-landing/blob/c3345db15fcf4b1186a19fcdb01307807e95a6be/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md). Kenntnisnahme unbekannt.
