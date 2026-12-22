@@ -58,7 +58,8 @@ window.Songlink=(()=>{
       </div>
       <div id="slStimme"></div>`;
     const $=id=>box.querySelector('#sl'+id);
-    const vergleich=window.Vorbild?.init($('Vergleich'));
+    let puls=null;
+    const vergleich=window.Vorbild?.init($('Vergleich'),()=>puls);
     let worker,timer,quelle,taps=[],bpm=0,spielt=false;
     const melde=text=>{$('Meldung').hidden=!text;$('Meldung').textContent=text};
     const stimme=window.Vorsingen?.init($('Stimme'),{
@@ -80,6 +81,7 @@ window.Songlink=(()=>{
       clearTimeout(timer);
       worker?.terminate();worker=null;
       $('Laden').textContent='Öffnen';
+      puls?.schliessen();puls=null;
       $('Bild').replaceChildren();
       $('Titel').hidden=true;
       $('Tempo').textContent='';
@@ -99,11 +101,14 @@ window.Songlink=(()=>{
       rahmen.title='YouTube zum Mitspielen';
       rahmen.referrerPolicy='strict-origin-when-cross-origin';
       rahmen.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      puls?.schliessen();
+      puls=window.Videopuls?.verbinden(rahmen);
       $('Bild').replaceChildren(rahmen);
     }
     // Nur dem eingebetteten Player das Start- oder Pausensignal schicken.
     // Die Player-Tasten bleiben auch bei blockiertem Autostart nutzbar.
     function player(befehl){
+      if(puls)return puls.befehl(befehl);
       const fenster=$('Bild').querySelector('iframe')?.contentWindow;
       fenster?.postMessage(JSON.stringify({event:'command',func:befehl,args:[]}),
         'https://www.youtube-nocookie.com');
@@ -172,7 +177,7 @@ window.Songlink=(()=>{
     $('Zu').onclick=()=>{abbrechen();eingabe.focus()};
     $('Teil').onclick=()=>{
       if(!$('Von').reportValidity())return;
-      ende();einbetten(Number($('Von').value),true);
+      vergleich?.loeschen();ende();einbetten(Number($('Von').value),true);
       $('Bild').scrollIntoView({block:'nearest'});
     };
     $('Tap').onclick=()=>{

@@ -117,7 +117,8 @@ function clear(v,hook){
 // folgt ein kürzerer Rückweg. Einzelgesten enden weiter in der Ruhepose.
 // V beginnt auf der tiefen E-Saite. Die sechste Kontaktpose ist im
 // Modell kalibriert. Nach der ersten Saite folgt der normale Abschlag.
-const breite=k=>k==='V'?6:k==='A'?5:k==='B'?4:0;
+const aufwaerts=k=>k==='v'||k==='a'||k==='d';
+const breite=k=>k==='V'||k==='v'?6:k==='A'||k==='a'?5:k==='B'||k==='d'?4:0;
 const streichzeit=k=>Math.max(0,breite(k)-1)*.015;
 data.clips['V+']=data.clips['A+'];
 data.clips['V-']=data.clips['A-'].map(([t,q,v,w])=>{
@@ -125,6 +126,13 @@ data.clips['V-']=data.clips['A-'].map(([t,q,v,w])=>{
   return [t,q.map((x,i)=>x+faktor*faktor*(data.sweep[5][i]-data.sweep[4][i])),v,w];
 });
 const ready={V:.18,K:.12,T:.10,N:.12,g:.065,S:.13,B:.18,A:.18,p:.24,h:.24,X:.20};
+// Auf dem Weg nach oben startet der Daumen auf der hohen e-Saite.
+// Anlauf und Nachschwingen tauschen die Seite, die Gelenke bleiben frei.
+for(const [auf,ab] of [['v','V'],['a','A'],['d','B']]){
+  data.clips[auf+'-']=data.clips[ab+'+'];
+  data.clips[auf+'+']=data.clips[ab+'-'];
+  ready[auf]=ready[ab];
+}
 function arc(name,t,linked=false){
   const keys=data.clips[name];
   if(!keys)return data.idle;
@@ -182,7 +190,8 @@ function angles(before,after,since,until,speed){
   const left=before?Math.max(0,since):10,right=after?Math.max(0,until):10;
   if(strings && left<length){
     const ix=left/.015,k=Math.min(strings-2,Math.floor(ix)),u=ix-k;
-    const q=mix(data.sweep[strings-k-1],data.sweep[strings-k-2],u);
+    const q=aufwaerts(prev)?mix(data.sweep[k],data.sweep[k+1],u):
+      mix(data.sweep[strings-k-1],data.sweep[strings-k-2],u);
     // An jedem Draht flach aufsetzen, ohne einen Knick im Höhenverlauf.
     q[2]+=.012*16*u*u*(1-u)*(1-u);
     return q;
@@ -283,6 +292,7 @@ function zupfbogen(q,ton,dt,abstand,tempo){
 // über die Hand. Vor und nach dem Saitenfeld federt der Daumen mit.
 function abschlag(q,ton,dt,abstand,tempo){
   const dauer=streichzeit(ton);
+  const auf=aufwaerts(ton);
   const davor=dt<0;
   const weg=davor?-dt:dt-dauer;
   const zeit=Math.min((davor?.074:.092)/tempo,.67*abstand);
@@ -291,12 +301,12 @@ function abschlag(q,ton,dt,abstand,tempo){
     if(weg>=zeit)return;
     const u=weg/zeit, f=16*u*u*(1-u)*(1-u);
     staerke=1-u*u*(3-2*u);
-    q[20]+=f*(davor?1.6:-2.8);
-    q[18]-=f*(davor?.85:2.1);
+    q[20]+=f*(davor!==auf?1.6:-2.8);
+    q[18]-=f*(davor!==auf?.85:2.1);
   }
   for(let i=0;i<4;i++){
     const j=6+i*3;
-    const u=(dt*tempo+.055-.009*i)/(dauer*tempo+.088);
+    const u=(dt*tempo+.055-.009*(auf?3-i:i))/(dauer*tempo+.088);
     if(u<=0||u>=1)continue;
     const f=16*u*u*(1-u)*(1-u)*staerke;
     q[j]-=f*2.7;
@@ -489,18 +499,26 @@ const kontakt=[null,[12,31.347,43.049,19.783],[9,31.040,64.234,28.427],
 const rampe=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 function zupfen(z,phase,speed){
   const q=bereit.slice();
-  function anlegen(saite,f){
+  // Für wiederholte Melodietöne kann die Nachbarkuppe übernehmen.
+  // Ihre Kontaktposition über die Handwurzel zur selben Saite verschieben.
+  const finger=(saite,wechsel)=>wechsel&&saite<=3?(saite===2?3:2):saite;
+  function anlegen(saite,wechsel,f){
     if(!saite||!f)return;
-    const ziel=kontakt[saite],j=ziel[0];
+    const lage=finger(saite,wechsel),ziel=kontakt[lage],j=ziel[0];
     for(let i=0;i<3;i++)q[j+i]+=f*(ziel[1+i]-bereit[j+i]);
     if(saite===4)q[1]-=.5*f;
+    if(lage!==saite){
+      const x=lage===2?10.689:13.324;
+      q[1]+=(saite-lage)*(1.1-.4*x/64.8)*f;
+      q[2]+=(radii[saite]-radii[lage])*f;
+    }
   }
   // Freier Anschlag. Schon beim Lösen bereitet der nächste Finger
   // seinen Ton vor. Der Daumen streicht in die Gegenrichtung.
-  anlegen(z.string,1-rampe(phase/.57));
-  anlegen(z.nextString,rampe((phase-.48)/.52));
+  anlegen(z.string,z.wechsel,1-rampe(phase/.57));
+  anlegen(z.nextString,z.nextWechsel,rampe((phase-.48)/.52));
   const u=Math.min(1,phase/.74),zug=16*u*u*(1-u)*(1-u);
-  const j=kontakt[z.string][0],bass=j===18;
+  const j=kontakt[finger(z.string,z.wechsel)][0],bass=j===18;
   q[j]-=(bass?2:3)*zug;
   q[j+1]+=(bass?-1:8)*zug;
   q[j+2]+=(bass?-3:4)*zug;

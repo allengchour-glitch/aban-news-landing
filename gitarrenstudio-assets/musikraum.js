@@ -68,6 +68,7 @@ window.Musikraum = (() => {
         <button type="button" id="mrGitarre">${icon('play')}Gitarre</button>
         <button type="button" id="mrEcho">${icon('play')}Du dran</button>
       </div>
+      <div id="mrTraining" hidden></div>
       <p id="mrStandText" role="status"></p>
       <details id="mrRaster">
         <summary id="mrBpmText"></summary>
@@ -87,7 +88,7 @@ window.Musikraum = (() => {
         <ol><li>Mit der Wellenform eine Stelle wählen. Hör zuerst das Original. Stelle für den Anfang einen Takt und 50 % ein.</li>
         <li>„Gitarre“ spielt die vorgeschlagenen Tabs vor. Oben ist die dünnste Saite. Die Zahl zeigt den Bund, 0 heisst leer. Tippe eine Spalte zum Anhören an.</li>
         <li>„Du dran“ spielt einmal vor. Danach spielst du dieselbe Stelle zum Klick. Schalte die Schleife aus, um im Original weiterzuhören.</li></ol>
-        <p>„Auto“ verbindet erkannte Einzeltöne und offene Akkorde. Daniel folgt den Anschlägen in der Tonspur. Die Griffposition ist ein Vorschlag für Standardstimmung. Bei unklaren Tönen pausiert er. Unter „Tabs“ lassen sich einzelne Stellen vergleichen.</p>
+        <p>„Auto“ verbindet erkannte Einzeltöne, offene Akkorde und Korpusschläge. Die Richtung des Anschlags ist eine Schätzung. Ohne eine klare Richtung übst du abwärts. Daniel folgt den Anschlägen in der Tonspur. Die Griffposition ist ein Vorschlag für Standardstimmung. Bei unklaren Tönen pausiert er. Unter „Tabs“ lassen sich einzelne Stellen vergleichen.</p>
         <p>Bei Gesang mit Band kann die Schätzung danebenliegen. „?“ bedeutet unklar. „Akkorde“ und „Bass“ schlagen höchstens einen Griff pro Takt vor. B bezeichnet das deutsche B, H den Ton darüber.</p>
       </details>
       <button type="button" id="mrFreigeben">Aufnahme schliessen</button>
@@ -96,7 +97,7 @@ window.Musikraum = (() => {
   let link, box, file, buffer, player, analyse, eins=0, a=0, bpm=80, rate=1, takte=2, modus='griff', loop=true;
   let akkordDaten=[], noten=[], karten=[], korrektur={}, aktuell=-1, marke=0;
   let quelle=0, lauf=0, animation=0, art='', pos=0, warten, offen=false, demo=false;
-  let clipPause=null;
+  let clipPause=null,training,trainingston=null;
   const mitBild = () => player?.videoWidth > 0;
   const dauer = () => buffer.duration;
   const takt = () => 240/bpm;
@@ -193,23 +194,33 @@ window.Musikraum = (() => {
       const t=schlaege.find(s=>Math.abs(s-n.time)<.062 && s<n.end-.025)??n.time;
       return alsTon({...n,time:t,end:ausklang(t,n.end)});
     });
-    const griffe=[];
+    const griffe=[],schlagfolge=[];
     for(const [i,t] of schlaege.entries()){
       const stop=schlaege[i+1]??b;
       const fenster=mono.subarray(Math.round((t-a)*hz),Math.round((Math.min(stop,t+.375)-a)*hz));
+      const vorschlag=MitspielOhr.schlag(fenster,hz);
+      if(vorschlag){
+        schlagfolge.push({time:t,end:Math.min(t+.4,stop),titel:vorschlag.name,griff:[],holz:vorschlag});
+        continue;
+      }
       if(fenster.length<hz*.25)continue;
       const k=window.VorbildOhr?.erkennen(fenster,hz);
       if(!k)continue;
       const end=ausklang(t,stop);
       if(k.art==='griff'){
-        griffe.push({time:t,end,titel:k.name,griff:alsGriff(k),offen:k});
+        griffe.push({time:t,end,titel:k.name,griff:alsGriff(k),offen:{...k,...Anschlag.analyse(fenster,hz,k)}});
       }else if(k.art==='ton'&&!solo.some(n=>n.time<t+.16&&n.end>t+.02)){
         solo.push(alsTon({time:t,end,name:k.name,midi:k.midi,string:k.saite,fret:k.bund}));
       }
     }
     // Ein stabiler Griff hat Vorrang vor einem einzelnen, lauten Oberton.
-    const einzeln=solo.filter(n=>n.end>n.time+.025&&!griffe.some(g=>n.time>=g.time-.055&&n.time<g.end-.025));
-    const alle=[...einzeln,...griffe].sort((x,y)=>x.time-y.time);
+    const gruppe=[...griffe,...schlagfolge];
+    const einzeln=solo.filter(n=>n.end>n.time+.025&&!gruppe.some(g=>n.time>=g.time-.055&&n.time<g.end-.025));
+    for(const n of einzeln){
+      const von=Math.round((n.time-a)*hz);
+      n.pegel=Anschlag.analyse(mono.subarray(von,von+Math.round(.2*hz)),hz,{art:'ton'}).pegel;
+    }
+    const alle=[...einzeln,...gruppe].sort((x,y)=>x.time-y.time);
     for(let i=1;i<alle.length;i++)alle[i-1].end=Math.min(alle[i-1].end,alle[i].time);
     return clipDaten={alle,griffe,schlaege,solo:solo.sort((x,y)=>x.time-y.time)};
   }
@@ -221,7 +232,7 @@ window.Musikraum = (() => {
       const grund=modus==='bass';
       const ton=grund?n.bass:code;
       if(ton==null || ton<0) return {...n,griff:[],titel:'?'};
-      if(mitBild()&&!grund){
+      if(!grund){
         const name=akkorde()[ton],tab=window.AkkordOhr?.griffe[name];
         if(tab){
           const offen={art:'griff',name,tab};
@@ -270,11 +281,18 @@ window.Musikraum = (() => {
   // Die 3D-Hand darf nur exakt vorhandene Griffpositionen vormachen.
   let ansicht='tab', hand=null, spur='', beginn=null;
   let daniel=null,blick='lehrer',bewegungen=null,ohne3D=false;
+  function spielton(n){
+    const [saite,bund]=n.griff[0]||[];
+    return n.offen||n.holz||(n.griff.length===1?{art:'ton',saite,bund,name:n.titel,pegel:n.pegel}:null);
+  }
+  function spielbar(k){return !!(k.griff.length||k.holz)}
+  function anschlag(k,zeit,bis,tempo=1){
+    return k.ton?Spieltechnik.klang(k.ton,zeit,bis,tempo):{griff:k.griff,zeit,bis,tempo};
+  }
   function einsaetze(){
     const {griffe,schlaege}=clipAnalyse();
     return karten.flatMap(n=>{
-      const [saite,bund]=n.griff[0]||[];
-      const k=n.offen||(n.griff.length===1?{art:'ton',saite,bund,name:n.titel}:null);
+      const k=n.ton;
       if(modus==='auto'||modus==='melodie'||(art&&art!=='Original'))return [{...n,k}];
       const imTakt=t=>t>=n.time&&t<n.end;
       if(modus==='griff'&&korrektur[schluessel(n.time)]==null){
@@ -295,6 +313,11 @@ window.Musikraum = (() => {
   // Die Originalspur bleibt die einzige Tonquelle während des Vergleichs.
   function mitspielen(t){
     if(!daniel)return;
+    if(trainingston){
+      const [k,zeit,jetzt,o]=trainingston;
+      try{daniel.zeige(k,zeit,jetzt,{...o,blick})}catch(_){zurTabelle()}
+      return;
+    }
     bewegungen??=einsaetze();
     const neu=bewegungen.findIndex(n=>n.time>t);
     const i=neu===-1?bewegungen.length-1:neu-1;
@@ -303,11 +326,11 @@ window.Musikraum = (() => {
     const k=n&&(n.end>t||danach?.time-n.end<=.18)?n.k:null;
     try{
       const spielt=daniel.zeige(k,n?.time??a,t,{
-        vorher:vorher?.k??null,danach:danach?.k??null,wechsel:danach?.time??Infinity,blick
+        halten:!k?n?.k:null,vorher:vorher?.k??null,danach:danach?.k??null,wechsel:danach?.time??Infinity,blick
       });
       if(k){
         text('Titel',n.titel+' · '+(i+1)+' / '+bewegungen.length);
-        text('Anweisung',hilfe(n)+(spielt===false?' · Nur als Tab':''));
+        text('Anweisung',Spieltechnik.anweisung(k)+(spielt===false?' · Nur als Tab':''));
       }else{
         text('Titel',danach?'Als Nächstes · '+danach.titel:'Kein sicherer Einsatz');
         text('Anweisung',danach?hilfe(danach):'Hier bleibt Daniel in Ruhe.');
@@ -392,6 +415,7 @@ window.Musikraum = (() => {
 
   function hilfe(k){
     if(!k&&modus==='auto')return 'Keine sicheren Töne. Versuche eine andere Stelle.';
+    if(k?.holz)return Spieltechnik.anweisung(k.holz);
     if(k?.offen)return AkkordOhr.name(k.titel)+' · Bünde '+[...k.offen.tab].join(' ');
     if(!k?.griff.length)return modus==='griff'?'Takt unklar. Probiere Melodie oder wähle unten einen Akkord.':
       modus==='bass'?'Kein sicherer Bass. Probiere Akkorde oder eine andere Stelle.':'Keine klare Einzelmelodie. Versuche Akkorde oder wähle ein Solo.';
@@ -434,7 +458,11 @@ window.Musikraum = (() => {
   }
   function tafel(index=0) {
     const tabs=$('Tabs');
-    karten=muster();
+    training?.zu();trainingston=null;
+    karten=muster().map(n=>({...n,ton:spielton(n)}));
+    const folge=karten.map(n=>({zeit:n.time,k:n.ton}));
+    Spieltechnik.planen(folge);
+    training?.setzen(folge.filter(n=>n.k));
     bewegungen=null;
     tabs.replaceChildren();
     tabs.scrollLeft=0;
@@ -442,7 +470,7 @@ window.Musikraum = (() => {
       const b=document.createElement('button');
       b.type='button';b.className='mrBund';b.dataset.note=i;
       const titel=document.createElement('b');
-      titel.textContent=k.titel;b.append(titel);
+      titel.textContent=k.holz?.code||(k.ton?.auf!=null&&k.offen?(k.ton.auf?'↑':'↓'):'')+k.titel;b.append(titel);
       b.setAttribute('aria-label',k.titel+', '+hilfe(k));
       for(let s=1;s<=6;s++) {
         const n=k.griff.find(t=>t[0]===s);
@@ -452,10 +480,10 @@ window.Musikraum = (() => {
       }
       tabs.append(b);
     }
-    const spielbar=karten.some(k=>k.griff.length);
-    $('Gitarre').disabled=$('Echo').disabled=!spielbar;
-    const unklar=karten.some(k=>!k.griff.length);
-    status(!spielbar?'Hör das Original oder ändere die Spielhilfe.':unklar?'„?“ bleibt beim Vorspielen stumm.':'Vorschlag · Tippe eine Spalte zum Anhören an.');
+    const vorhanden=karten.some(spielbar);
+    $('Gitarre').disabled=$('Echo').disabled=!vorhanden;
+    const unklar=karten.some(k=>!spielbar(k));
+    status(!vorhanden?'Hör das Original oder ändere die Spielhilfe.':unklar?'„?“ bleibt beim Vorspielen stumm.':'Vorschlag · Tippe eine Spalte zum Anhören an.');
     aktuell=-2; marke=-1;
     spielzeit(art==='Original'?player.currentTime:index?karten[index].time:a);
     ansichten();
@@ -465,7 +493,8 @@ window.Musikraum = (() => {
     stopp();
     a=zahl(start,0,Math.max(0,dauer()-.1));
     ermitteln();
-    if(automatisch && !mitBild() && !akkordDaten.some(k=>k.code!=null)){
+    if(automatisch&&!mitBild()&&modus==='auto'&&!clipAnalyse().alle.length)modus='griff';
+    if(automatisch && modus==='griff' && !mitBild() && !akkordDaten.some(k=>k.code!=null)){
       if(melodie().length)modus='melodie';
       else if(akkordDaten.some(k=>k.bass!=null))modus='bass';
     }
@@ -488,6 +517,7 @@ window.Musikraum = (() => {
     }
   }
   function stopp(){
+    training?.zu();trainingston=null;
     lauf++; cancelAnimationFrame(animation);clearTimeout(warten);
     if(player)player.pause();
     if(art)Sound.stop();
@@ -511,13 +541,25 @@ window.Musikraum = (() => {
     const k=karten[i];
     bewegungen=null;
     spielzeit(k.time);
-    if(!k.griff.length){status('Kein sicherer Ton an dieser Stelle.');return;}
+    if(k.ton){
+      const folge=karten.filter(n=>n.ton).map(n=>({zeit:n.time,k:n.ton}));
+      training?.setzen(folge,folge.findIndex(n=>n.k===k.ton));
+    }
+    if(!spielbar(k)){status('Kein sicherer Ton an dieser Stelle.');return;}
     art='Ton';
     knoepfe();
     const nummer=lauf;
     try{
-      await Sound.vorspiel([{griff:k.griff,zeit:0,bis:1.15}]);
-      if(nummer===lauf)status(hilfe(k));
+      const start=await Sound.vorspiel([anschlag(k,0,1.15)]);
+      if(start==null||nummer!==lauf)return;
+      status(hilfe(k));
+      function anschlagen(){
+        if(!daniel||!k.ton||nummer!==lauf||training?.offen)return;
+        const t=Sound.audible()-start;
+        daniel.zeige(k.ton,0,t,{blick,vorher:k.ton});
+        if(t<.85)animation=requestAnimationFrame(anschlagen);
+      }
+      anschlagen();
     }catch(_){if(nummer===lauf){stopp();status('Tippe noch einmal auf den Ton.');}}
   }
   async function starten(id) {
@@ -537,9 +579,7 @@ window.Musikraum = (() => {
         await player.play();
       }else{
         if(mitBild() && karten.length)player.currentTime=karten[0].time;
-        const folge=karten.filter(k=>k.griff.length).map(k=>({
-          zeit:(k.time-a)/rate, bis:(Math.min(b,k.end)-a)/rate, griff:k.griff
-        }));
+        const folge=karten.filter(spielbar).map(k=>anschlag(k,(k.time-a)/rate,(Math.min(b,k.end)-a)/rate,rate));
         const klicks=[];
         if(id==='Echo') for(let j=0;j*60/bpm<b-a-.015;j++)klicks.push(laenge+j*60/bpm/rate);
         start=await Sound.vorspiel(folge,klicks);
@@ -648,8 +688,8 @@ window.Musikraum = (() => {
       stopp();ablegen();ansicht='tab';frei(player);
       player=p;p=null; buffer=ton;file=f;analyse=puls;demo=beispiel;
       ohne3D=false;blick='lehrer';
+      if(!demo)ansicht='daniel';
       if(mitBild()){
-        ansicht='daniel';
         player.id='mrVideo';
         player.preload='auto';
         $('Vorbild').prepend(player);$('Vorbild').hidden=false;
@@ -659,9 +699,9 @@ window.Musikraum = (() => {
       if(eins>takt()-.06)eins=0;
       a=zahl(punkt?.a,0,Math.max(0,dauer()-.1),0);
       rate=[.5,.65,.8,.9,1].includes(punkt?.rate)?punkt.rate:1;
-      const kurz=mitBild()&&dauer()<=12.05;
+      const kurz=!demo&&dauer()<=12.05;
       takte=[1,2,4,8].includes(punkt?.takte)?punkt.takte:kurz?([2,4,8].find(z=>takt()*z>=dauer()-.01)||8):2;
-      modus=modi.includes(punkt?.modus)?punkt.modus:mitBild()?'auto':'griff';
+      modus=modi.includes(punkt?.modus)?punkt.modus:demo?'griff':'auto';
       loop=punkt?.loop!==false;
       korrektur={};
       for(const [k,v] of Object.entries(punkt?.korrektur||{})){
@@ -674,7 +714,8 @@ window.Musikraum = (() => {
       $('Spiel').querySelectorAll('details').forEach(d=>d.open=false);
       window.Songregal?.zeigen(demo?null:f,key);
       wellenform();abschnitt(a,!punkt);meldung('');
-      if(daniel)status('Tippe ins Video. Daniel folgt dem Originalton.');
+      if(daniel)status(mitBild()?'Tippe ins Video. Daniel folgt dem Originalton.':
+        karten.some(spielbar)?'Mit „Original“ spielt Daniel zum Ton deiner Datei.':'Keine sicheren Töne. Versuche eine andere Stelle.');
       else if(mitBild()&&!ohne3D)status('Tippe ins Bild für das Original. Die Tonspur liefert die Spielvorschläge.');
       else if(clip&&!mitBild())status('Hier lässt sich nur der Ton abspielen.');
       if(demo)status('Takte 1–2 · Hör erst zu. Dann spiel die Melodie nach.');
@@ -694,6 +735,23 @@ window.Musikraum = (() => {
   }
   function einrichten(){
     box.innerHTML=html;
+    training=Wechseltraining.neu($('Training'),{
+      vorher(){
+        stopp();bewegungen=null;
+        if(!$('ZeigDaniel').hidden&&ansicht!=='daniel')umschalten('daniel');
+      },
+      wechsel(n){
+        const i=karten.findIndex(k=>k.ton===n.k);
+        if(i!==-1)spielzeit(n.zeit);
+        text('Titel',n.k.name);
+        text('Anweisung',Spieltechnik.anweisung(n.k));
+      },
+      zeichnen(k,zeit,jetzt,o){
+        trainingston=[k,zeit,jetzt,o];
+        mitspielen(pos);
+      },
+      beendet(){trainingston=null;mitspielen(pos)}
+    });
     if(window.ResizeObserver)new ResizeObserver(()=>{
       if(daniel&&offen&&art!=='Original')mitspielen(pos);
     }).observe($('Hand'));
@@ -774,6 +832,7 @@ window.Musikraum = (() => {
       if(b)solo(Number(b.dataset.note));
     };
     document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&offen&&training.offen)stopp();
       if(document.hidden&&offen&&art)unterbrechen();
     });
   }

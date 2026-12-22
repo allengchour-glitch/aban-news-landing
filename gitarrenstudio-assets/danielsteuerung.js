@@ -199,8 +199,40 @@ window.DanielSteuerung=(()=>{
     else info(meldung||'Diese Auswahl ist für den aktuellen Ausschnitt nicht verfügbar.');
     return true;
   }
+  function wechseltraining(id,ziel,aktion){
+    const box=$(id);
+    if(!sichtbar(box))return false;
+    const b=key=>box.querySelector('[data-we="'+key+'"]');
+    const offen=sichtbar(b('zu'));
+    if(/^(?:wechsel|griffwechsel|wechseltraining|schweren wechsel|schwierigsten wechsel)$/.test(ziel)){
+      if(!offen)musikTaste(b('start'));
+      return true;
+    }
+    if(!offen)return false;
+    if(aktion==='stopp'||ziel==='wechsel beenden')return musikTaste(b('zu'));
+    if(aktion==='naechster'||ziel==='naechster wechsel')return musikTaste(b('nach'),'Das war der letzte Wechsel.');
+    if(aktion==='zurueck'||ziel==='voriger wechsel')return musikTaste(b('vor'),'Das ist der erste Wechsel.');
+    if(ziel==='kontakt'||ziel==='anschlag zeigen')return musikTaste(b('kontakt'));
+    if(ziel==='ansatz'||ziel==='vor dem anschlag')return musikTaste(b('bereit'));
+    if(ziel==='ausklang'||ziel==='nach dem anschlag')return musikTaste(b('danach'));
+    if(aktion==='tipp'||ziel==='wechsel erklaeren')return musikTaste(b('tipp'));
+    const laeuft=b('los').textContent==='Stopp';
+    if(aktion==='pause'||aktion==='weiter'||aktion==='wiederholen'){
+      if(laeuft&&aktion!=='weiter')musikTaste(b('los'));
+      if(aktion==='wiederholen'||!laeuft&&aktion==='weiter')musikTaste(b('los'));
+      return true;
+    }
+    return false;
+  }
   function vergleich(ziel,aktion,spielen,lernen){
     if(sichtbar($('slVergleich'))){
+      if(wechseltraining('vbTraining',ziel,aktion))return true;
+      if(sichtbar($('vbMitVideo'))&&/^(?:original mit daniel|zum video|original langsam|video langsam)$/.test(ziel)){
+        $('vbRate').value=ziel.endsWith('langsam')?'0.5':'1';
+        $('vbRate').dispatchEvent(new Event('change'));
+        if(!gedrueckt($('vbMitVideo')))musikTaste($('vbMitVideo'));
+        return true;
+      }
       if(aktion==='stopp'||aktion==='pause'){
         $('slVergleich').dispatchEvent(new Event('vorbild:stopp'));return true;
       }
@@ -231,6 +263,7 @@ window.DanielSteuerung=(()=>{
   const gedrueckt=el=>el?.getAttribute('aria-pressed')==='true';
   let unterbrochen=null;
   function aufnahme(ziel,aktion){
+    if(wechseltraining('mrTraining',ziel,aktion))return true;
     if(sichtbar($('mrZeigDaniel'))&&kamera.has(ziel)&&ziel!=='von vorn'){
       if(!gedrueckt($('mrZeigDaniel')))musikTaste($('mrZeigDaniel'));
       return musikTaste($('mrKamera').querySelector('[data-blick="'+kamera.get(ziel)+'"]'));
