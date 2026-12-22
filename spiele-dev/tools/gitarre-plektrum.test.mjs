@@ -79,7 +79,7 @@ test('Finger: Die Kuppe zieht nach dem Ton sichtbar durch, die Hand bleibt ruhig
 
 test('Akkordtrainer: beide Spielweisen stehen zur Wahl, Zupfhand nur nicht in der Zeitlupe',()=>{
   const html=readFileSync(new URL('../gitarrenstudio.html',ordner),'utf8');
-  for(const v of ['zupfen','plektrum','schlag','lupe'])assert.match(html,new RegExp(`<option value="${v}"`));
+  for(const v of ['zupfen','plektrum','schlag','pop','lupe'])assert.match(html,new RegExp(`<option value="${v}"`));
   const js=readFileSync(new URL('grifftrainer.js',ordner),'utf8');
   assert.match(js,/gRechte'\)\.hidden=!griffe\|\|art\.value==='lupe'/);
 });

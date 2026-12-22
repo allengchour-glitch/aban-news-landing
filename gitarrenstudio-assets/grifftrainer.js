@@ -108,6 +108,7 @@ window.GriffTrainer=(()=>{
   }
   function ansicht(view){
     $('gRechte').hidden=!griffe||art.value==='lupe';
+    musterzeile();
     if(view==='rechts'&&$('gRechte').hidden)view='ich';
     blick=view;
     $('gRechte').setAttribute('aria-pressed',String(view==='rechts'));
@@ -185,20 +186,38 @@ window.GriffTrainer=(()=>{
   function beenden(){
     stoppbild();
     if(!demo)return;
-    demo=null;version++;
+    demo=null;version++;musterzeile();
     Sound.stop();warte=performance.now()+360;
     knoepfe();fokusSaite(0);
     takt();aktualisiereBild();
   }
+  const Muster=window.Schlagmuster;
+  // Acht Felder: was die Hand auf jeder Achtel macht.
+  function musterzeile(jetzt=-1){
+    const form=griffe&&Muster.muster[art.value],feld=$('gMuster');
+    feld.hidden=!form;
+    if(!form)return;
+    if(feld.dataset.form!==art.value){
+      feld.dataset.form=art.value;
+      feld.replaceChildren(...Array.from(form,(z,i)=>{
+        const el=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small');
+        b.textContent=z==='D'?'↓':z==='U'?'↑':'·';s.textContent=i%2?'und':String(i/2+1);
+        el.append(b,s);return el;
+      }));
+      feld.setAttribute('aria-label','Schlagmuster: '+Array.from(form,(z,i)=>z==='.'?'':(z==='D'?'ab':'auf')+' auf '+Muster.zaehlzeit(i)).filter(Boolean).join(', '));
+    }
+    [...feld.children].forEach((el,i)=>el.classList.toggle('an',i===jetzt));
+  }
   const silben=['','hohes e','H','G','D','A','tiefes E'];
   const zupfen=['','Ringfinger','Mittelfinger','Zeigefinger','Daumen','Daumen','Daumen'];
   function ablauf(ids,zeit,art,reihe){
+    if(Muster.muster[art])return Muster.noten(ids.map(k=>ohr.griffe[k]),zeit,art);
     const noten=[],dauer=zeit*4;
     const weiter=['53214213','63214132','53214231','63125231'];
     for(const [i,k] of ids.entries()){
       const tab=ohr.griffe[k],t=i*dauer;
       const finger=Array.from(tab,(f,j)=>[6-j,+f]).filter(([,f])=>Number.isFinite(f));
-      if(art!=='zupfen'&&art!=='plektrum'){
+      if(art==='lupe'){
         noten.push({zeit:t,bis:t+zeit*2.7,griff:finger});
         continue;
       }
@@ -209,7 +228,7 @@ window.GriffTrainer=(()=>{
         const f=+tab[6-nr],ab=t+j*zeit/2;
         const bis=t+(wieder<0?(f?3.48:4):wieder/2)*zeit;
         const pegel=[.94,.65,.72,.82,.74,.62,.71,.56][j];
-        noten.push({zeit:ab,bis:Math.min(bis,ab+1.45),griff:[[nr,f]],pegel,anschlag:pegel,
+        noten.push({zeit:ab,bis:Math.min(bis,ab+1.45),griff:[[nr,f]],pegel,anschlag:pegel,plektrum:art==='plektrum',
           strich:{von:nr,bis:nr,auf:art==='plektrum'&&j%2===1}});
       }
     }
@@ -225,7 +244,7 @@ window.GriffTrainer=(()=>{
     warte=Infinity;knoepfe();
     $('griffStatus').textContent='Daniel spielt vor · Die Erkennung pausiert.';
     $('griffIst').textContent='–';box.dataset.treffer='bereit';
-    befund.textContent=form==='lupe'?'Beobachte den Wechsel':'Hör auf die Basssaite';
+    befund.textContent=form==='lupe'?'Beobachte den Wechsel':Muster.muster[form]?'Schwing gleichmässig mit':'Hör auf die Basssaite';
     try{
       const start=await Sound.vorspiel(noten,[],auftrag);
       if(auftrag!==demo||!box.open)return;
@@ -258,9 +277,13 @@ window.GriffTrainer=(()=>{
         if(letzteNote!==bar*8+note){
           letzteNote=bar*8+note;
           takt(Math.floor(imTakt));
+          musterzeile(note);
+          const zug=Muster.muster[form]?.[note];
           const nr=toene?noten[letzteNote].griff[0][0]:0;
           fokusSaite(nr);
           $('gHinweis').textContent=nr?(form==='plektrum'?note%2?'Aufschlag':'Abschlag':zupfen[nr])+' · Saite '+nr+' ('+silben[nr]+') · '+(ohr.griffe[k][6-nr]==='0'?'leer':ohr.griffe[k][6-nr]+'. Bund'):
+            zug&&zug!=='.'?(zug==='D'?'Abschlag':'Aufschlag')+' auf '+Muster.zaehlzeit(note)+' · '+ohr.name(k):
+            zug&&form!=='schlag'?'Hand schwingt mit · '+ohr.name(k):
             ohr.name(k)+' → '+ohr.name(nach);
         }
         if(toene){
@@ -272,16 +295,16 @@ window.GriffTrainer=(()=>{
             seit:verhalten.matches?0:alter,bis:verhalten.matches?9:Math.max(0,ab-t)}:{string:nr,nextString:naechster?.griff[0][0],speed:1/sek,
             phase:verhalten.matches?0:Math.min(1,alter*2/sek)};
           auftrag.klang=[{nr,bund,solo:true,alter,kraft:ton.pegel}];
-        }else if(form==='schlag'){
-          // Ein Schlag je Takt. Der Ton jeder Saite und der Durchgang der
-          // Plektrumspitze liegen auf derselben Uhr, 15 ms je Saite.
-          const ton=noten[bar],folgt=noten[bar+1]||(wieder?noten[0]:null);
-          const strich=n=>n&&{von:n.griff[0][0],bis:n.griff[n.griff.length-1][0]};
-          const alter=Math.max(0,t-ton.zeit);
-          auftrag.finger={plektrum:strich(ton),danach:strich(folgt),
-            seit:verhalten.matches?0:alter,bis:verhalten.matches?9:Math.max(0,(bar+1)*4*sek-t)};
-          if(alter<1.2)auftrag.klang=ton.griff.flatMap(([nr,bund],i)=>alter<i*.015?[]:[{nr,bund,alter:alter-i*.015,kraft:.95}]);
-          else auftrag.klang=[];
+        }else if(Muster.muster[form]){
+          // Ton und Durchgang der Plektrumspitze liegen auf derselben Uhr,
+          // 15 ms je Saite. Dazwischen schwingt die Hand zurück.
+          let n=0;
+          while(n+1<noten.length&&noten[n+1].zeit<=t)n++;
+          const ton=noten[n],folgt=noten[n+1]||(wieder?noten[0]:null);
+          const bis=(noten[n+1]?.zeit??dauer)-t;
+          auftrag.finger={plektrum:ton.strich,danach:folgt?.strich,
+            seit:verhalten.matches?0:Math.max(0,t-ton.zeit),bis:verhalten.matches?9:Math.max(0,bis)};
+          auftrag.klang=Muster.klang(noten,t);
         }
         const laenge=form==='lupe'?2:.45;
         const mix=verhalten.matches?0:Math.max(0,Math.min(1,1-(4-imTakt)/laenge));

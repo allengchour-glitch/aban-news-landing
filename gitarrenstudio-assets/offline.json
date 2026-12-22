@@ -1,12 +1,12 @@
 {
-  "version": "7d0a0795a0602824c8a9",
-  "bytes": 169341477,
-  "count": 310,
+  "version": "2049b5fd820acda3e88c",
+  "bytes": 169346425,
+  "count": 311,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 51570,
-      "sha256": "9a0c5d095183fe431e576c8df51baa781d801b250ba624df96343303f0cd2235"
+      "bytes": 51920,
+      "sha256": "097f480fa4fcd83863221558ceeac4d05993258e054a61c72f1f5348e2b438c8"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -85,8 +85,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/audio.js",
-      "bytes": 27166,
-      "sha256": "c1d564d38a09dbfe5b5af9a10b2aec753f527a0f3fdcd6b4144b714fa04e91f0"
+      "bytes": 28006,
+      "sha256": "40f8d7cf851169d479020165bf3fd1e2ae908e646180edb27bd57362e92b7bc0"
     },
     {
       "url": "/gitarrenstudio-assets/aufnahme.js",
@@ -295,13 +295,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.css",
-      "bytes": 11202,
-      "sha256": "426dc87c6a300624d2e6fadb375ce5ec81e073abde23b1ac477f4dd3149eba7e"
+      "bytes": 11619,
+      "sha256": "638b4fec9588529264978a7eeee26abe26287f684cfa452f7625f79e5936b8b2"
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.js",
-      "bytes": 30883,
-      "sha256": "74b84ccbfa1052759970f5519581af8a3816fcab3188182a82d71e8519b1e719"
+      "bytes": 32069,
+      "sha256": "6835dc0fc9639361e5d3a183f42e9346004730cfbf993a089f8b0e94d0ac74bf"
     },
     {
       "url": "/gitarrenstudio-assets/hoerstimme.js",
@@ -627,6 +627,11 @@
       "url": "/gitarrenstudio-assets/salzluft.mp3",
       "bytes": 1681823,
       "sha256": "3a49353f80294fe004efaace5cdb5a823a749350f2559a71f12bb41717eb1fca"
+    },
+    {
+      "url": "/gitarrenstudio-assets/schlagmuster.js",
+      "bytes": 2155,
+      "sha256": "29f17ae882ec635a73f465988c315742ea29f91e02e2392f7e2eb954fbd3d4b8"
     },
     {
       "url": "/gitarrenstudio-assets/schueler.js",
