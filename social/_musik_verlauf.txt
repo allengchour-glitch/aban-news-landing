@@ -969,3 +969,4 @@
 2026-12-22T09:01:33.000Z	luxe-epic-trailer.wav	31.05	mode	bildreel-schwarzes-wickelkleid-mit-hohem-kragen-428992	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-22T09:53:32.079Z	luxe-epic-spielerisch.wav	31.04	haustier	cjreel-1687351366311743488	stimme:nein	anteil		ab:B
 2026-12-22T09:55:36.940Z	luxe-adventure-uplift.wav	45.8	kinder	cjreel-CJYD149153201AZ	stimme:nein	anteil		ab:B
+2026-12-22T10:03:18.847Z	mixkit-new-york-427.mp3	34	mode	cjreel-CJNS207038501AZ	stimme:nein	anteil		ab:A
