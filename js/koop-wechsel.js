@@ -5,10 +5,8 @@
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
     traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
     flug: ["Neon-Flug", "hostBtn", "roomInput", "joinForm", "✈"],
-    wildnis: ["Neon Wildnis", "coopHost", "coopCode", "coopJoin", "♠"],
     dungeon: ["Neon Dungeon", "dHostBtn", "dCode", "dJoinBtn", "♜"],
     survivor: ["Neon Survivor", "mpMakeBtn", "mpCodeIn", "mpGoBtn", "⚔"],
-    park: ["Neon-Park", "bHost", "iCode", "bJoin", "◎"],
     zusammen: ["Tempel der Zwei", "tHostBtn", "tCode", "tJoinBtn", "◇"],
   };
   const initial = location.pathname

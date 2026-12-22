@@ -14,14 +14,11 @@
     });}
 }catch(e){}})();</script>
 
-<script>/* Fusion: Direktbesuch -> Wildnis-Welt; als Station (iframe/?station=1) laeuft das Spiel normal */
-if(window.parent===window&&!/[?&]station=1/.test(location.search)){location.replace("/neon-wildnis.html?von="+location.pathname.replace(/\W/g,""));}</script>
-<meta name="robots" content="noindex">
 <meta name="aban-nav" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Neon Jump — Koop-Jump-and-Run (2 Spieler) | aban news</title>
 <meta name="description" content="Neon Jump: Koop-Jump-and-Run im Synthwave-Look — 2 Spieler an einer Tastatur, Lichtschienen tragen dich über Abgründe: sichere 3 Impulse und öffne das Zielportal. 3 Level, solo oder zu zweit mit Schaltern und Checkpoints. Auch solo. Gratis.">
-<link rel="canonical" href="https://abannews.com/neon-wildnis.html">
+<link rel="canonical" href="https://abannews.com/neon-jump.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Neon Jump — Synthwave-Jump-and-Run">
 <meta property="og:description" content="Renne &amp; springe durch die Neon-Welt. Münzen sammeln, Ziel erreichen. Gratis im Browser.">
@@ -673,7 +670,7 @@ document.getElementById("soloBtn").onclick=function(){startGame(false);};
 if(IS_MOBILE){ // 📱 klare Beschriftung: auf dem Handy gibt es (noch) nur Solo mit Tipp-Zonen
   document.getElementById("startBtn").textContent="🏃 Solo starten ▶";
   document.getElementById("soloBtn").style.display="none";}
-document.getElementById("shareBtn").onclick=function(){var txt="Neon Jump ⚡ Lichtschienen · Level "+(curLvl+1)+" in "+Math.floor(elapsed)+"s · "+railState.count+"/3 Impulse · "+coins+" Münzen\nSpring auf die Lichtschienen, sichere 3 Impulse und öffne das Zielportal — solo oder zu zweit.\nGratis spielen: https://abannews.com/neon-jump.html?station=1";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
+document.getElementById("shareBtn").onclick=function(){var txt="Neon Jump ⚡ Lichtschienen · Level "+(curLvl+1)+" in "+Math.floor(elapsed)+"s · "+railState.count+"/3 Impulse · "+coins+" Münzen\nSpring auf die Lichtschienen, sichere 3 Impulse und öffne das Zielportal — solo oder zu zweit.\nGratis spielen: https://abannews.com/neon-jump.html";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
 function overlaps(ax,ay,bx,by,bw2,bh2){return Math.abs(ax-bx)<HW+bw2 && Math.abs(ay-by)<HH+bh2;}
 // ---- Hauptschleife ----
 function loop(now){

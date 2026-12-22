@@ -78,6 +78,7 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
   für Geburtstag, Klasse oder Verein, verschickt als Link.
 
 ### Neon Wildnis
+**Am 22.12.2026 archiviert:** [WILDNIS-PARK-ARCHIV.md](WILDNIS-PARK-ARCHIV.md).
 - **Da ist:** Sammeln, Bauen, Questbrett, Heldenwahl, täglicher Bonus von drei Kristallen.
 - **Stört heute:** Beim ersten Start lädt das Spiel über 60 MB in 306 Anfragen (Grenze bei
   CrazyGames: 50 MB). Quer liegt das Abzeichen «Solo» auf der Holzzahl, und die Anzeigen decken 40 %
@@ -128,6 +129,7 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
 - **Ausbau:** Schrift ab 12 Pixel und ein zweites Kapitel mit vier neuen Räumen.
 
 ### Neon Park
+**Am 22.12.2026 archiviert:** [WILDNIS-PARK-ARCHIV.md](WILDNIS-PARK-ARCHIV.md).
 - **Da ist:** vier Bahnen mit Regiepult, Lichtshow, Mitfahrt auf der Achterbahn.
 - **Stört heute:** Schon der Startbildschirm lädt über 20 MB. Am Handy nennen die Hinweise Tasten (E, Q,
   R). Punkte und Sterne erscheinen am Schluss, werden aber nicht gespeichert.
@@ -144,15 +146,14 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
 ### Traumhaus
 Archiviert, darum kein Vorschlag: [TRAUMHAUS-ARCHIV.md](TRAUMHAUS-ARCHIV.md).
 
-`neon-abyss`, `neon-colossus` und `neon-duo` sind nur Weiterleitungen auf die Wildnis.
+`neon-abyss`, `neon-colossus` und `neon-duo` sind nur Weiterleitungen (seit 22.12. auf `spiele.html`).
 
 ## Was mehrere Spiele betrifft
 
 - **Startknopf:** Quer liegt er bei acht von zwölf grossen Spielen unter dem Bildrand: Realm, Jump, Rallye,
   Flug, Dungeon, Survivor, Tempel (allein), Lebenspfad.
-- **Adresse:** Jump, Rallye, Survivor, Realm und Dungeon leiten beim direkten Öffnen in die Wildnis
-  weiter. So wurde die gemeinsame Welt gebaut. Wer ein Spiel einzeln verkaufen oder verlinken will,
-  braucht eine eigene Seite. Realm und Dungeon stehen trotz Weiterleitung in der `sitemap.xml`.
+- **Adresse:** Jump, Rallye, Survivor, Realm und Dungeon leiteten beim direkten Öffnen in die Wildnis
+  weiter. Mit dem Archiv der Wildnis am 22.12. behoben: jedes Spiel hat seine eigene Seite.
 - **Täglich neu:** Zehn Spiele haben nichts, was sich täglich ändert: Coast Rush, Rift Rush,
   Lebenspfad, Flug, Park, Realm, Tempel, Jump, Rallye, Dungeon. Vorlage ist die Tages-Challenge von
   Neon Survivor: gleicher Startwert für alle, Ergebnis zum Teilen.

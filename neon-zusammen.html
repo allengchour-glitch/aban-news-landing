@@ -175,15 +175,16 @@
 <script src="/js/arcade-net.js?v=1"></script>
 <script src="/js/mp.js?v=duo1"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=2"></script>
+<script src="/js/koop-wechsel.js?v=3"></script>
 <script>
 (function(){
 "use strict";
 var STATION=window.parent!==window&&/[?&]station=1/.test(location.search);
 var TEMPEL_GAME="tempel3"; // Neues Fortschrittsprotokoll: keine Mischung mit alten Tabs.
 function stationPost(m){try{window.parent.postMessage(typeof m==="string"?m:JSON.stringify(m),"*");}catch(e){}}
-function backToWildnis(){if(STATION)stationPost("mini-back");else location.href="/neon-wildnis.html";}
+function backToWildnis(){if(STATION)stationPost("mini-back");else location.href="/spiele.html";}
 document.getElementById("stationBack").onclick=backToWildnis;
+if(!STATION)document.getElementById("stationBack").textContent="‹ Spiele";
 var cover=document.getElementById("templeCover");function revealCover(){if(cover.naturalWidth){cover.hidden=false;cover.parentNode.classList.add("has-cover");}}cover.addEventListener("load",revealCover);revealCover();
 var reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var muted=false;

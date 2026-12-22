@@ -45,11 +45,11 @@ test('Teilen öffnet direkt die Reaktor-Arena; Clipboard und echtes iframe-Stati
   const g=createGame(),shares=[],copies=[];g.start();g.evaluate('S.t=91;S.lvl=4;S.kills=12');
   g.window.navigator.share=data=>{shares.push(data);return Promise.resolve();};
   g.elements.get('shareBtn').onclick();g.elements.get('winShareBtn').onclick();
-  for(const item of shares){assert.equal(item.url,'https://abannews.com/neon-survivor.html?station=1');assert.match(item.title,/Reaktor-Verteidigung/);assert.doesNotMatch(item.text,/neon-wildnis/);}
+  for(const item of shares){assert.equal(item.url,'https://abannews.com/neon-survivor.html');assert.match(item.title,/Reaktor-Verteidigung/);assert.doesNotMatch(item.text,/neon-wildnis/);}
   assert.match(shares[0].text,/91s gehalten/);assert.match(shares[1].text,/Reaktor gesichert! NEXUS besiegt/);
   delete g.window.navigator.share;g.window.navigator.clipboard={writeText:text=>{copies.push(text);return Promise.resolve();}};
   g.elements.get('shareBtn').onclick();g.elements.get('winShareBtn').onclick();await Promise.resolve();
-  assert.equal(copies.length,2);for(const text of copies)assert.ok(text.endsWith('\nhttps://abannews.com/neon-survivor.html?station=1'));
+  assert.equal(copies.length,2);for(const text of copies)assert.ok(text.endsWith('\nhttps://abannews.com/neon-survivor.html'));
   assert.equal(g.elements.get('shareBtn').textContent,'Kopiert 📋');assert.equal(g.elements.get('winShareBtn').textContent,'Kopiert 📋');
   assert.equal(g.evaluate('STATION'),false);assert.equal(g.messages.length,0);
   const station=createGame({station:true});assert.equal(station.evaluate('STATION'),true);station.evaluate('damageReactor(9999)');

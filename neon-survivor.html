@@ -14,14 +14,11 @@
     });}
 }catch(e){}})();</script>
 
-<script>/* Fusion: Direktbesuch -> Wildnis-Welt (Arena-Station); als Station (iframe/?station=1) laeuft das Spiel normal */
-if(window.parent===window&&!/[?&]station=1/.test(location.search)){location.replace("/neon-wildnis.html?von="+location.pathname.replace(/\W/g,""));}</script>
-<meta name="robots" content="noindex">
 <meta name="aban-nav" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Neon Survivor — Reaktor-Verteidigung | aban news</title>
 <meta name="description" content="Verteidige den zentralen Reaktor: Schrott für Reparaturen oder Bauten ausgeben, Waffen verbessern und nach 10 Minuten NEXUS besiegen. Solo oder im Koop, gratis im Browser.">
-<link rel="canonical" href="https://abannews.com/neon-wildnis.html">
+<link rel="canonical" href="https://abannews.com/neon-survivor.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Neon Survivor — 3D-Roguelite-Survival">
 <meta property="og:description" content="Bewegen, auto-feuern, XP sammeln, Upgrades wählen, überleben. Gratis im Browser.">
@@ -241,7 +238,7 @@ canvas{display:block}
 <script src="/js/arcade-net.js?v=1"></script>
 <script src="/js/mp.js?v=duo1"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=2"></script>
+<script src="/js/koop-wechsel.js?v=3"></script>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script>/* 🚑 Robust-Loader: r128-FileLoader (Stream-Reader) scheitert auf manchen Geraeten hinter dem
@@ -1709,7 +1706,7 @@ function backToMenu(){ /* zurück zum Startscreen — vorher war die Werkstatt n
   document.getElementById("start").classList.remove("hide");renderShop();renderChars();showBest();}
 document.getElementById("menuBtn").onclick=backToMenu;
 document.getElementById("winMenuBtn").onclick=backToMenu;
-function shareSurvivor(won,buttonId){var url="https://abannews.com/neon-survivor.html?station=1";
+function shareSurvivor(won,buttonId){var url="https://abannews.com/neon-survivor.html";
   var txt=won?("Neon Survivor 🏆 Reaktor gesichert! NEXUS besiegt in "+mmss(S.t)+" · Reaktor "+Math.ceil(S.reactor.hp)+"/"+S.reactor.maxhp+" HP"):
     ("Neon Survivor · Reaktor-Verteidigung — "+(dailyMode?"Tages-Challenge #"+dayNo+": ":"")+Math.floor(S.t)+"s gehalten");
   txt+=" · Lv "+S.lvl+" · "+S.kills+" Gegner";
