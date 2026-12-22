@@ -8,14 +8,15 @@ from seo_autopilot import gql
 import inhalt as I
 V = {int(k): v for k, v in json.load(open(H + "/nummern.json", encoding="utf-8")).items()}   # Nr → {id, titel, html, seo, options} vor der Änderung
 S, a, t0 = "--scharf" in sys.argv, (sys.argv[1:] or [""])[0], time.time()
-Q = 'query($i:ID!){product(id:$i){title tags category{id}}}'
+Q = 'query($i:ID!){product(id:$i){title tags category{id} metafields(first:80){nodes{namespace key type value}}}}'
 def ruf(q, v, k):
     e = gql(q, v)[k]["userErrors"]
     if e: raise RuntimeError(str(e))
-def setze(pid, kat, weg, dazu):
+def setze(pid, kat, weg, dazu, felder=()):
     if kat: ruf('mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}', {"p": {"id": pid, "category": kat}}, "productUpdate")
     if weg: ruf('mutation($i:ID!,$t:[String!]!){tagsRemove(id:$i,tags:$t){userErrors{message}}}', {"i": pid, "t": weg}, "tagsRemove")
     if dazu: ruf('mutation($i:ID!,$t:[String!]!){tagsAdd(id:$i,tags:$t){userErrors{message}}}', {"i": pid, "t": dazu}, "tagsAdd")
+    if felder: ruf('mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}', {"m": [dict(ownerId=pid, namespace="mm-google-shopping", key=k, type=t, value=v) for k, t, v in felder]}, "metafieldsSet")
 def sichere(name, z):
     with open(f"{H}/{name}", "a", encoding="utf-8") as f: f.write(json.dumps(z, ensure_ascii=False) + "\n"); f.flush(); os.fsync(f.fileno())
 def lies(name): return [json.loads(l) for l in open(f"{H}/{name}", encoding="utf-8")] if os.path.exists(f"{H}/{name}") else []
@@ -42,16 +43,18 @@ elif a == "kat":
     for k, (kat, weg, dazu) in I.KAT.items():
         pid = V[k]["id"]; p = gql(Q, {"i": pid})["product"]; altk = (p["category"] or {}).get("id"); kat = "gid://shopify/TaxonomyCategory/" + kat if kat else ""
         kat = kat if kat != altk else ""; w = [t for t in weg.split() if t in p["tags"]]; d = [t for t in dazu.split() if t not in p["tags"]]
-        if not (kat or w or d): continue
-        print(k, p["title"], "|", kat.split("/")[-1], "| -", *w, "| +", *d)
+        mf = {m["key"]: m for m in p["metafields"]["nodes"] if m["namespace"] == "mm-google-shopping"}
+        g = [(x, mf[x]["type"], v) for x, v in I.GF.get(k, {}).items() if x in mf and mf[x]["value"] != v]
+        if not (kat or w or d or g): continue
+        print(k, p["title"], "|", kat.split("/")[-1], "| -", *w, "| +", *d, "|", *[x[2] for x in g])
         if S:
-            sichere("sicherung_kat.jsonl", {"id": pid, "kat_alt": altk if kat else "", "weg": w, "dazu": d}); setze(pid, kat, w, d); q = gql(Q, {"i": pid})["product"]
-            assert (not kat or q["category"]["id"] == kat) and not set(w) & set(q["tags"]) and set(d) <= set(q["tags"]), k
+            sichere("sicherung_kat.jsonl", {"id": pid, "kat_alt": altk if kat else "", "weg": w, "dazu": d, "felder_alt": [(x, mf[x]["type"], mf[x]["value"]) for x, _, _ in g]}); setze(pid, kat, w, d, g); q = gql(Q, {"i": pid})["product"]
+            assert (not kat or q["category"]["id"] == kat) and not set(w) & set(q["tags"]) and set(d) <= set(q["tags"]) and all(any(m["key"] == x and m["value"] == v for m in q["metafields"]["nodes"]) for x, _, v in g), k
 elif a == "zurueck":
     z = collections.Counter()
     for s in reversed(lies("sicherung_kat.jsonl")):
         z["kat"] += 1
-        if S: setze(s["id"], s["kat_alt"], s["dazu"], s["weg"])
+        if S: setze(s["id"], s["kat_alt"], s["dazu"], s["weg"], s["felder_alt"])
     for s in reversed(lies("sicherung_klein.jsonl")):
         if b.norm_html(gql(b.LESEN, {"i": s["id"]})["product"]["descriptionHtml"]) != b.norm_html(s["neu"]): z["klein übersprungen"] += 1; continue
         z["klein"] += 1

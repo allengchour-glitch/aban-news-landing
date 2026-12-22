@@ -101,3 +101,9 @@ KAT = {0: ("aa-1-4", "kategorie-rock", "kategorie-kleid"), 7: ("aa-1-4", "", "ka
 K = {118: [("als Hüftkleid mit Spaghettiträgern ausgeführt", "als eng anliegendes Kleid mit breiten Trägern ausgeführt"), ("Ausführung mit feinen Spaghettiträgern", "Breite Träger")],
      98: [("die Form einer Bowlingkugel", "die Form eines Bowlingkegels"), ("Form einer Bowlingkugel", "Form eines Bowlingkegels"), ("<li>Modellbezeichnung Bowling ball valve cover</li>", "")],
      104: [("mit einem geometrischen Muster verziert", "mit einem Blättermuster verziert"), ("Gedrucktes geometrisches Muster", "Gedrucktes Blättermuster"), ("geometrischem Muster", "Blättermuster")]}
+GF = {  # mm-google-shopping: nur falsche Werte der Kategorie-Felder
+ 0: {"google_product_category": "Apparel & Accessories > Clothing > Dresses"}, 7: {"google_product_category": "Apparel & Accessories > Clothing > Dresses"},
+ 87: {"google_product_category": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Juicers"}, 94: {"google_product_category": "Health & Beauty > Personal Care > Hair Care > Hair Coloring Accessories"},
+ 122: {"google_product_category": "Apparel & Accessories > Clothing > Baby & Toddler Clothing > Baby & Toddler Outfits", "age_group": "infant"},
+ 140: {"google_product_category": "Home & Garden > Decor > Artwork > Sculptures & Statues"},
+}

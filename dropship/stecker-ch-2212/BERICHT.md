@@ -1,0 +1,43 @@
+# Netzstecker CH/LI (22.12.2026)
+
+Anlass: Glätteisen 281472 hatte den US-Stecker vorausgewählt. Der tägliche Wächter vom 13.10. kannte mehrere Schreibweisen nicht
+(«U.S. regulations», «BlackUSplug», «Britische Regulierung», «China / …», «Chinesische Version» neben «EU», «Koreanisch», «Israel Gauge»,
+«110 V» neben «220 V») und sperrte nur (DENY): die fremde Variante blieb in der Auswahl stehen.
+
+## Vorher / nachher (Bulk-Export aller aktiven Produkte, gleiche Regeln)
+
+| | vorher (10:10 UTC, 67'879 Produkte) | nachher (67'871) |
+|---|---:|---:|
+| Produkte mit fremder Steckervariante | 129 | 1 (Akku-Rasierer, Liste) |
+| fremde Varianten | 514 | 2 |
+| davon kaufbar | 191 (49 Produkte) | 2 |
+| fremder Stecker auf Position 1 | 58 | 1 |
+
+## Behoben
+- **A/B: 125 Produkte, 491 Varianten entfernt** (A: fremd stand vorn 55, B: zusätzlich wählbar 70), davon 168 kaufbar; 80 Produkte
+  waren vorher nur gesperrt. EU-Variante an Position 1. Reine Stecker-Optionen heissen «Stecker: EU-Stecker», «EU Schwarz» → «Schwarz».
+- **C: 3 auf Entwurf** (Tag `stecker-unpassend-ch`): Ozon-Maschine (nur UK), beheizbare Schreibtischunterlage (nur US), Wand-Touch-Steckdose (nur Israel).
+- **D (Einzelvariante mit fremdem Code in der SKU): 0.** Einzelvarianten ohne Code in der SKU prüft weiter der bestehende Lauf über CJ (150/Tag).
+- Texte: Sätze mit «verschiedene Steckertypen» u. ä. auf EU berichtigt (`texte.json`); Stromwandler-Text nannte 110 V → 220 V; FR-Optionswerte nachgezogen.
+
+## Warum entfernt statt nur DENY
+DENY lässt «US-Stecker» ausgegraut in der Auswahl und im Google-Feed, und jeder andere Automat sieht die Variante weiter. Entfernt ist sie weg;
+Sicherung je Produkt (`sicherung/<pid>.json`: SKU, Preis, EK, Gewicht, Bild, Position, Metafelder, Text). Vorher geprüft: keine offene
+Bestellung trägt eine entfernte Variante oder SKU. `cj_lager_abgleich` sieht entfernte Varianten nicht mehr und kann sie nicht öffnen.
+Zurück: `python3 automation/cj_stecker_ch_heilen.py --zurueck <pid>` (an einem Produkt durchgespielt: 26/26 Varianten samt FR gleich; neue Varianten-IDs).
+
+## Tor und Wächter
+- Regeln: `data/stecker_ch_regel.json`, gleiche Kanarien für `automation/lib/stecker_ch.py` und `.mjs`; Mutationsprobe 7/7.
+- Importer `cj_category_fill`, `cj_sku_import`, `cj_trending_import` und `auswahl_nachruesten`: fremde Varianten werden nicht angelegt, EU zuerst,
+  nur fremd → nicht importiert. Mit echten CJ-Daten von 17 Produkten durchgespielt; ein scharfer Neuimport lief noch nicht.
+- Der tägliche Wächter `cj_stecker_pruefen.py --varianten` erkennt die neuen Formen mit; die zwei Ausnahmen stehen in der Regeldatei.
+- `tools/taegliche_pruefungen.py`: STECKER-CH (Neuimporte 72 h + bereinigte; nachher: ok, 2'585 Produkte) und vier Tests.
+
+## Offen
+1. **Akku-Rasierer 16811576557959:** CJ führt nur «USA 220V»; Ladeart unbelegt. Nicht auf Entwurf.
+2. **Unbelegte Stecker** (`unklar.tsv`): «Chinesische Version/China» ohne EU-Geschwister (kann Sprache sein), «Mit Adapterstecker»,
+   «Universal», «Vier in Einem». Nach dem Punkte-Reset (00:00 UTC) bei CJ nachsehen.
+3. **«EU-Stecker» bei CJ kann Schuko (Typ F) sein**, vor allem bei Heizgeräten; in der Schweiz braucht der einen Adapter. Aus den Daten nicht erkennbar.
+4. Nicht Stecker, aber US-Norm: Gartenschlauch «America», Bidet «Amerikanischer Stil», Moppstiel-Adapter (Gewinde).
+
+CJ-Aufrufe: 17.
