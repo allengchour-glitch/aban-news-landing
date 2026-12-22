@@ -1,0 +1,421 @@
+{
+ "id": "gid://shopify/Product/16744291762567",
+ "title": "Pixel-LED Nachtlicht mit Bluetooth",
+ "handle": "pixel-led-nachtlicht-mit-bluetooth-183104",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "kat-nachtlicht-projektor",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für das heimische Arbeitszimmer oder Schlafzimmer liefert das Pixel‑LED Nachtlicht dezente Beleuchtung und lässt sich per Bluetooth steuern. Das Display misst 200 × 200 mm und zeigt ein 16 × 16‑Pixel‑Muster mit 256 Leuchtpunkten bei voller Helligkeit. Es arbeitet mit 10 W Leistung über einen USB‑Stromanschluss (5 V/2 A) und wird mit Type‑C Ladekabel, Adapter und Ständer geliefert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Einfache Steuerung via Smartphone‑App</li>\n<li>Energieeffizient dank USB‑Versorgung</li>\n<li>Flaches Design für Schreibtisch</li>\n<li>Kompatibel mit US‑ und EU‑Spannungen</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 620 g – 699 g (je nach Variante)</li>\n<li>\n<strong>Bildschirmgrösse:</strong> 200 × 200MM</li>\n<li>\n<strong>Masse:</strong> 200 × 200 × 24mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19712973209991",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59973820219783",
+     "name": "US Netzteil"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973820252551",
+     "name": "EU Netzteil"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973820285319",
+     "name": "UK Netzteil"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19713449755015",
+   "name": "Abmessung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59973820318087",
+     "name": "16 × 16 cm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973820350855",
+     "name": "32 × 32 cm"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68346083246471",
+   "title": "US Netzteil / 16 × 16 cm",
+   "sku": "CJYD189813501AZ",
+   "position": 1,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Netzteil"
+    },
+    {
+     "name": "Abmessung",
+     "value": "16 × 16 cm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78239816515975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288885023111",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346083279239",
+   "title": "EU Netzteil / 16 × 16 cm",
+   "sku": "CJYD189813502BY",
+   "position": 2,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Netzteil"
+    },
+    {
+     "name": "Abmessung",
+     "value": "16 × 16 cm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78239816515975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288885055879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346083312007",
+   "title": "UK Netzteil / 16 × 16 cm",
+   "sku": "CJYD189813503CX",
+   "position": 3,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Netzteil"
+    },
+    {
+     "name": "Abmessung",
+     "value": "16 × 16 cm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78239816515975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288885088647",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346083344775",
+   "title": "EU Netzteil / 32 × 32 cm",
+   "sku": "CJYD189813504DW",
+   "position": 4,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU Netzteil"
+    },
+    {
+     "name": "Abmessung",
+     "value": "32 × 32 cm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78239816581511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288885121415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346083377543",
+   "title": "UK Netzteil / 32 × 32 cm",
+   "sku": "CJYD189813505EV",
+   "position": 5,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "UK Netzteil"
+    },
+    {
+     "name": "Abmessung",
+     "value": "32 × 32 cm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78239816581511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288885154183",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346083410311",
+   "title": "US Netzteil / 32 × 32 cm",
+   "sku": "CJYD189813506FU",
+   "position": 6,
+   "price": "56.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "US Netzteil"
+    },
+    {
+     "name": "Abmessung",
+     "value": "32 × 32 cm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78239816581511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288885186951",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "45.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

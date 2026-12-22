@@ -1,0 +1,331 @@
+{
+ "id": "gid://shopify/Product/16822087614855",
+ "title": "Handkaffeemühle aus Edelstahl",
+ "handle": "handkaffeemuhle-aus-edelstahl-622211",
+ "status": "ACTIVE",
+ "tags": [
+  "aufbewahrung",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "neuheit",
+  "organizer",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Aufbewahrung & Organizer",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die gemütliche Kaffeepause zu Hause ermöglicht die Handkaffeemühle das frische Mahlen einer Tasse Kaffee nach eigenem Geschmack. Sie lässt sich leicht bedienen und reinigen. Das Gehäuse besteht aus rostfreiem Edelstahl, ist korrosionsbeständig und ungiftig. Das Design ist klassisch und unverwechselbar. Das Gerät ist zu 100 % neu und von hoher Qualität.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompatibel mit allen Kaffeebohnen</li>\n<li>Kompakte Grösse für die Arbeitsplatte</li>\n<li>Leiser Mahlvorgang</li>\n<li>Kein Stromverbrauch</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Spannung:</strong> 220V</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n<p>Gratis-Versand in der Schweiz ab CHF 50 · <strong>–10 % mit Code WELCOME10</strong></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19803895890311",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60256497369479",
+     "name": "Edelstahl EU-Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60256497402247",
+     "name": "AU-Adapterstecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60256497435015",
+     "name": "US-Adapterstecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60256497467783",
+     "name": "UK-Adapterstecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60256497500551",
+     "name": "Edelstahl"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68633678446983",
+   "title": "Edelstahl EU-Stecker",
+   "sku": "CJJJJTCF00407-Stainless steel EU Plug",
+   "position": 1,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Edelstahl EU-Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78730904142215"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588069282183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68633678479751",
+   "title": "AU-Adapterstecker",
+   "sku": "CJJJJTCF00407-AU adaptor plug",
+   "position": 2,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "AU-Adapterstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78728696103303"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588069314951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68633678512519",
+   "title": "US-Adapterstecker",
+   "sku": "CJJJJTCF00407-US adaptor plug",
+   "position": 3,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "US-Adapterstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78728696103303"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588069347719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68633678545287",
+   "title": "UK-Adapterstecker",
+   "sku": "CJJJJTCF00407-UK adaptor plug",
+   "position": 4,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "UK-Adapterstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78728696103303"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588069380487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68633678578055",
+   "title": "Edelstahl",
+   "sku": "CJJJJTCF00407-Stainless steel",
+   "position": 5,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Edelstahl"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78728696103303"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588069413255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

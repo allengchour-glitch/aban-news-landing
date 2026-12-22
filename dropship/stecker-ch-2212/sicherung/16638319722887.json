@@ -1,0 +1,151 @@
+{
+ "id": "gid://shopify/Product/16638319722887",
+ "title": "Terrarium-Licht mit Metall-Clip",
+ "handle": "terrarium-licht-mit-metall-clip-622700",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für das Terrarium deiner Schildkröte sorgt das Licht für gleichmässige Beleuchtung. Der Clip ist aus Metall, doppelseitig und lässt sich sicher an Glas oder Kunststoff befestigen. Das Set enthält das Terrarium‑Licht und einen passenden Umwandlungs‑Stecker.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Einfache Befestigung ohne Bohren</li>\n<li>Doppelseitiger Clip für stabile Haltung</li>\n<li>Kompatibel mit mehreren Steckertypen</li>\n<li>Robustes Metall für lange Haltbarkeit</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 500 g – 606 g (je nach Variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19587807052167",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848395231623",
+     "name": "Mit Adapterstecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848395264391",
+     "name": "CN"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122731676039",
+   "title": "Mit Adapterstecker",
+   "sku": "CJYD285586101AZ",
+   "position": 1,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Mit Adapterstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77666567455111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058148069767",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 645.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122731708807",
+   "title": "CN",
+   "sku": "CJYD285586108HS",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77666567487879"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058148102535",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 520.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

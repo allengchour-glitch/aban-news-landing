@@ -1,0 +1,294 @@
+{
+ "id": "gid://shopify/Product/16766350164359",
+ "title": "Lockenstab mit Glättfunktion · 35 W",
+ "handle": "lockenstab-mit-glattfunktion-35-w-630800",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "such-lockenstab",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für welliges oder glattes Haar im Alltag. Das Gerät hat eine Leistung von 35 W und wird über ein Netzkabel betrieben. Das Gehäuse besteht aus ABS und hitzebeständigem Nylon. Lieferbar mit EU-, US-, AU-, UK- oder China-Stecker.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatische Lockenfunktion</li>\n<li>Integrierte Glättfunktion</li>\n<li>Netzbetrieb ohne Akku</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 496 g</li>\n<li>\n<strong>Leistung:</strong> 35W</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19738227868039",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118610968967",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118611001735",
+     "name": "Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19749248270727",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118611034503",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118611067271",
+     "name": "AUS"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462157201799",
+   "title": "Schwarz / EU",
+   "sku": "CJYD377224401AZ",
+   "position": 1,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78384715530631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405684887943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.25"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462157234567",
+   "title": "Schwarz / AUS",
+   "sku": "CJYD377224403CX",
+   "position": 2,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "AUS"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78384715530631"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405684920711",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462157267335",
+   "title": "Rosa / EU",
+   "sku": "CJYD377224405EV",
+   "position": 3,
+   "price": "28.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78384715563399"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405684953479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.25"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462157300103",
+   "title": "Rosa / AUS",
+   "sku": "CJYD377224407GT",
+   "position": 4,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "AUS"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78384715563399"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405684986247",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

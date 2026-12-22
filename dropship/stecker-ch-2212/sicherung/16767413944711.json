@@ -1,0 +1,549 @@
+{
+ "id": "gid://shopify/Product/16767413944711",
+ "title": "Katzen-Trinkbrunnen mit Umwälzung",
+ "handle": "katzen-trinkbrunnen-mit-umwalzung-551680",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-katzen",
+  "katze",
+  "neuheit",
+  "pet",
+  "such-trinkbrunnen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für Hunde und Katzen, die frisches, bewegtes Wasser bevorzugen, sorgt dieser Trinkbrunnen für kontinuierliche Zirkulation. Der automatische Wasserspender ist in den Farben Schwarz und Weiss erhältlich und wird mit einem zertifizierten Adapter geliefert. Das Gerät ist für verschiedene Steckertypen verfügbar: chinesischer, amerikanischer, europäischer, australischer, südkoreanischer, japanischer und britischer Standard.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatische Wasserzirkulation</li>\n<li>Mit zertifiziertem Adapter</li>\n<li>Sieben Steckertypen verfügbar</li>\n<li>Für Hunde und Katzen geeignet</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Material:</strong> Kunststoff</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19739451130247",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118607921543",
+     "name": "Schwarzer Stecker Strom"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118607954311",
+     "name": "Weisser Stecker Strom"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118607987079",
+     "name": "Filterkartusche 8er-Pack"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118608019847",
+     "name": "24Stk"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19749247320455",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118608052615",
+     "name": "Europäische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118608085383",
+     "name": "Koreanische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118608118151",
+     "name": "Filterelement"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462153728391",
+   "title": "Schwarzer Stecker Strom / Europäische Norm",
+   "sku": "CJYD197710502BY",
+   "position": 1,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarzer Stecker Strom"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390954951047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681447303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153761159",
+   "title": "Schwarzer Stecker Strom / Koreanische Norm",
+   "sku": "CJYD197710504DW",
+   "position": 2,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarzer Stecker Strom"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Koreanische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390954951047"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681480071",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153793927",
+   "title": "Weisser Stecker Strom / Europäische Norm",
+   "sku": "CJYD197710508HS",
+   "position": 3,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weisser Stecker Strom"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390955114887"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681512839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153826695",
+   "title": "Weisser Stecker Strom / Koreanische Norm",
+   "sku": "CJYD197710510JQ",
+   "position": 4,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weisser Stecker Strom"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Koreanische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390955114887"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681545607",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.44"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153859463",
+   "title": "Filterkartusche 8er-Pack / Filterelement",
+   "sku": "CJYD197710521UF",
+   "position": 5,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Filterkartusche 8er-Pack"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Filterelement"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390955082119"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681578375",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153892231",
+   "title": "24Stk / Europäische Norm",
+   "sku": "CJYD197710525YB",
+   "position": 6,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "24Stk"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Europäische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390955049351"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681611143",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153924999",
+   "title": "24Stk / Koreanische Norm",
+   "sku": "CJYD197710527AZ",
+   "position": 7,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "24Stk"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Koreanische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390955049351"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681643911",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153957767",
+   "title": "24Stk / Filterelement",
+   "sku": "CJYD197710528BY",
+   "position": 8,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "24Stk"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Filterelement"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390955049351"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681676679",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

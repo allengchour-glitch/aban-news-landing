@@ -1,0 +1,272 @@
+{
+ "id": "gid://shopify/Product/16815759753607",
+ "title": "Elektrisches Heftgerät",
+ "handle": "elektrisches-heftgerat-182464",
+ "status": "ACTIVE",
+ "tags": [
+  "buero",
+  "cj-real",
+  "dropship",
+  "homeoffice",
+  "neuheit",
+  "schreibwaren",
+  "schule",
+  "sort-buero",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Büro & Home Office",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Beim Zusammenheften von Unterlagen am Schreibtisch spart dieses elektrische Heftgerät Kraft und Zeit. Das Gerät fasst Dokumente mit einem Umfang von bis zu 20 Blatt. Mit den Abmessungen von 184 x 45 x 84 mm nimmt es wenig Platz auf der Arbeitsfläche ein. Die automatische Auslösung bindet deine Blätter präzise zusammen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gehäusefarbe Weiss</li>\n<li>Automatische Bindefunktion</li>\n<li>Flache Heftung für Papierstapel</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Masse:</strong> 184 × 45 × 84mm</li>\n<li>\n<strong>Gewicht:</strong> ca. 350 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19796848869767",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714025863",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714058631",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714091399",
+     "name": "Weißes Haushaltsstromkabel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714124167",
+     "name": "Weißes Britisches Stromkabel"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68614489637255",
+   "title": "Weiss",
+   "sku": "CJBG111751301AZ",
+   "position": 1,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706560860551"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568772829575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489670023",
+   "title": "Schwarz",
+   "sku": "CJBG111751302BY",
+   "position": 2,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706560893319"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568772862343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489702791",
+   "title": "Weißes Haushaltsstromkabel",
+   "sku": "CJBG111751303CX",
+   "position": 3,
+   "price": "61.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weißes Haushaltsstromkabel"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706560958855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568772895111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "48.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489735559",
+   "title": "Weißes Britisches Stromkabel",
+   "sku": "CJBG111751304DW",
+   "position": 4,
+   "price": "61.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weißes Britisches Stromkabel"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706560958855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568772927879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "48.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

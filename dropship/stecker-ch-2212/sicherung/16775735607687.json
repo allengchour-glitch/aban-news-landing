@@ -1,0 +1,543 @@
+{
+ "id": "gid://shopify/Product/16775735607687",
+ "title": "Aromadiffuser mit Bergmotiv",
+ "handle": "aromadiffuser-mit-bergmotiv-378176",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-aroma",
+  "neuheit",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Wellness & Aromatherapie",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für ein feuchtes Raumklima in Wohnbereichen bis 20 Quadratmeter. Das Gerät dient der Luftbefeuchtung und hat einen Wassertank mit einer Kapazität von unter 1 Liter. Es ist für den Hausgebrauch ausgelegt und unterstützt die Aromatherapie. Der Lieferumfang umfasst eine Aromatherapie-Maschine.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Wassertank kleiner als 1 Liter</li>\n<li>Geeignet für 10 bis 20 Quadratmeter</li>\n<li>Für den Hausgebrauch bestimmt</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Glas</li>\n<li>\n<strong>Gewicht:</strong> ca. 240 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19749519851911",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60132221714823",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60132221747591",
+     "name": "Gelb"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19753028452743",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60132221780359",
+     "name": "Australische Vorschriften"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60132221813127",
+     "name": "Britische Regeln"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60132221845895",
+     "name": "Eurocode"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60132221878663",
+     "name": "US-Vorschriften Inland"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68480371425671",
+   "title": "Blau / Australische Vorschriften",
+   "sku": "CJJY117654001AZ",
+   "position": 1,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Australische Vorschriften"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78445453705607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973724551",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480371458439",
+   "title": "Blau / Britische Regeln",
+   "sku": "CJJY117654002BY",
+   "position": 2,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Britische Regeln"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78445453705607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973757319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480371491207",
+   "title": "Blau / Eurocode",
+   "sku": "CJJY117654003CX",
+   "position": 3,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Eurocode"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78445453705607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973790087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480371523975",
+   "title": "Blau / US-Vorschriften Inland",
+   "sku": "CJJY117654004DW",
+   "position": 4,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "US-Vorschriften Inland"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78445453705607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973822855",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480371556743",
+   "title": "Gelb / Australische Vorschriften",
+   "sku": "CJJY117654005EV",
+   "position": 5,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Modell",
+     "value": "Australische Vorschriften"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78429733224839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973855623",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480371589511",
+   "title": "Gelb / Britische Regeln",
+   "sku": "CJJY117654006FU",
+   "position": 6,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Modell",
+     "value": "Britische Regeln"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78429733224839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973888391",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480371622279",
+   "title": "Gelb / Eurocode",
+   "sku": "CJJY117654007GT",
+   "position": 7,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Modell",
+     "value": "Eurocode"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78429733224839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973921159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480371655047",
+   "title": "Gelb / US-Vorschriften Inland",
+   "sku": "CJJY117654008HS",
+   "position": 8,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Modell",
+     "value": "US-Vorschriften Inland"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78429733224839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70423973953927",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

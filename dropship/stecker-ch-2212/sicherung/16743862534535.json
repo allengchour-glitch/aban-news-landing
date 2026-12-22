@@ -1,0 +1,2007 @@
+{
+ "id": "gid://shopify/Product/16743862534535",
+ "title": "Aromatherapie-Wachs-Lampe mit Dimmer",
+ "handle": "aromatherapie-wachs-lampe-mit-dimmer-637184",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "kat-aroma",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für entspannte Abende in deinem Schlafzimmer sorgt die Aromatherapie-Wachs-Lampe, die du bequem dimmen kannst. Der Schalter ist polelos und ermöglicht sanftes Dimmen. Die Lampe arbeitet mit 220 V und bietet für jede Region passende Steckertypen – europäischer, amerikanischer, britischer und australischer Standard. Die Basis ist in beiden Materialvarianten erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Sprühlackierte Oberfläche</li>\n<li>Elektroplattierte Details</li>\n<li>Upgrade-Zeit-Dimmer-Option</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall, Holz</li>\n<li>\n<strong>Gewicht:</strong> ca. 1 kg – 1.1 kg (je nach Variante)</li>\n<li>\n<strong>Spannung:</strong> 220V</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19712488538503",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816320391",
+     "name": "Knopf-Dimmung EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816353159",
+     "name": "Knopf-Dimmung US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816385927",
+     "name": "Knopf-Dimmung UK"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816418695",
+     "name": "Knopf-Dimmung AU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816451463",
+     "name": "Upgrade-Timer-Dimmung EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816484231",
+     "name": "Upgrade-Timer-Dimmung US"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816516999",
+     "name": "Upgrade-Timer-Dimmung UK"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816549767",
+     "name": "Upgrade-Timer-Dimmung AU"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19713449361799",
+   "name": "Grösse",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816582535",
+     "name": "Schwarz Walnuss Wooden Base"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816615303",
+     "name": "Weiss Wood Base"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816648071",
+     "name": "Classic Schwarz Metall Base"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973816680839",
+     "name": "Moon Weiss Metall Base"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68346078527879",
+   "title": "Knopf-Dimmung EU / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405301AZ",
+   "position": 1,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880304519",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078560647",
+   "title": "Knopf-Dimmung US / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405302BY",
+   "position": 2,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880337287",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078593415",
+   "title": "Knopf-Dimmung UK / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405303CX",
+   "position": 3,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880370055",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078626183",
+   "title": "Knopf-Dimmung AU / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405304DW",
+   "position": 4,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880402823",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078658951",
+   "title": "Upgrade-Timer-Dimmung EU / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405305EV",
+   "position": 5,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880435591",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078691719",
+   "title": "Upgrade-Timer-Dimmung US / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405306FU",
+   "position": 6,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880468359",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078724487",
+   "title": "Upgrade-Timer-Dimmung UK / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405307GT",
+   "position": 7,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880501127",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078757255",
+   "title": "Upgrade-Timer-Dimmung AU / Schwarz Walnuss Wooden Base",
+   "sku": "CJSN190405308HS",
+   "position": 8,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Schwarz Walnuss Wooden Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078108039"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880533895",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078790023",
+   "title": "Knopf-Dimmung EU / Weiss Wood Base",
+   "sku": "CJSN190405309IR",
+   "position": 9,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880566663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078822791",
+   "title": "Knopf-Dimmung US / Weiss Wood Base",
+   "sku": "CJSN190405310JQ",
+   "position": 10,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880599431",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078855559",
+   "title": "Knopf-Dimmung UK / Weiss Wood Base",
+   "sku": "CJSN190405311KP",
+   "position": 11,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880632199",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078888327",
+   "title": "Knopf-Dimmung AU / Weiss Wood Base",
+   "sku": "CJSN190405312LO",
+   "position": 12,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880664967",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078921095",
+   "title": "Upgrade-Timer-Dimmung EU / Weiss Wood Base",
+   "sku": "CJSN190405313MN",
+   "position": 13,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880697735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078953863",
+   "title": "Upgrade-Timer-Dimmung US / Weiss Wood Base",
+   "sku": "CJSN190405314NM",
+   "position": 14,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880730503",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346078986631",
+   "title": "Upgrade-Timer-Dimmung UK / Weiss Wood Base",
+   "sku": "CJSN190405315OL",
+   "position": 15,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880763271",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079019399",
+   "title": "Upgrade-Timer-Dimmung AU / Weiss Wood Base",
+   "sku": "CJSN190405316PK",
+   "position": 16,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Weiss Wood Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151123847"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880796039",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.86"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079052167",
+   "title": "Knopf-Dimmung EU / Classic Schwarz Metall Base",
+   "sku": "CJSN190405317QJ",
+   "position": 17,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880828807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079084935",
+   "title": "Knopf-Dimmung US / Classic Schwarz Metall Base",
+   "sku": "CJSN190405318RI",
+   "position": 18,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880861575",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079117703",
+   "title": "Knopf-Dimmung UK / Classic Schwarz Metall Base",
+   "sku": "CJSN190405319SH",
+   "position": 19,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880894343",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079150471",
+   "title": "Knopf-Dimmung AU / Classic Schwarz Metall Base",
+   "sku": "CJSN190405320TG",
+   "position": 20,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880927111",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079183239",
+   "title": "Upgrade-Timer-Dimmung EU / Classic Schwarz Metall Base",
+   "sku": "CJSN190405321UF",
+   "position": 21,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880959879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079216007",
+   "title": "Upgrade-Timer-Dimmung US / Classic Schwarz Metall Base",
+   "sku": "CJSN190405322VE",
+   "position": 22,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288880992647",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079248775",
+   "title": "Upgrade-Timer-Dimmung UK / Classic Schwarz Metall Base",
+   "sku": "CJSN190405323WD",
+   "position": 23,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881025415",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079281543",
+   "title": "Upgrade-Timer-Dimmung AU / Classic Schwarz Metall Base",
+   "sku": "CJSN190405324XC",
+   "position": 24,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Classic Schwarz Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238077878663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881058183",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079314311",
+   "title": "Knopf-Dimmung EU / Moon Weiss Metall Base",
+   "sku": "CJSN190405325YB",
+   "position": 25,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881090951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079347079",
+   "title": "Knopf-Dimmung US / Moon Weiss Metall Base",
+   "sku": "CJSN190405326ZA",
+   "position": 26,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881123719",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079379847",
+   "title": "Knopf-Dimmung UK / Moon Weiss Metall Base",
+   "sku": "CJSN190405327AZ",
+   "position": 27,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881156487",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.34"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079412615",
+   "title": "Knopf-Dimmung AU / Moon Weiss Metall Base",
+   "sku": "CJSN190405328BY",
+   "position": 28,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Knopf-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881189255",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079445383",
+   "title": "Upgrade-Timer-Dimmung EU / Moon Weiss Metall Base",
+   "sku": "CJSN190405329CX",
+   "position": 29,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881222023",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079478151",
+   "title": "Upgrade-Timer-Dimmung US / Moon Weiss Metall Base",
+   "sku": "CJSN190405330DW",
+   "position": 30,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung US"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881254791",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079510919",
+   "title": "Upgrade-Timer-Dimmung UK / Moon Weiss Metall Base",
+   "sku": "CJSN190405331EV",
+   "position": 31,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung UK"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881287559",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346079543687",
+   "title": "Upgrade-Timer-Dimmung AU / Moon Weiss Metall Base",
+   "sku": "CJSN190405332FU",
+   "position": 32,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Upgrade-Timer-Dimmung AU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Moon Weiss Metall Base"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238078206343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288881320327",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.22"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,669 @@
+{
+ "id": "gid://shopify/Product/16807790870919",
+ "title": "Weihnachtslichtvorhang mit gemalten Motiven",
+ "handle": "weihnachtslichtvorhang-mit-gemalten-motiven-602600",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "geschenk",
+  "neuheit",
+  "party",
+  "partydeko",
+  "varianten-nachgezogen-1025",
+  "vorhang",
+  "weihnachten",
+  "wohnen"
+ ],
+ "productType": "Partydeko & Ballone",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für festliche Abende in der heimischen Umgebung. Der Lichtvorhang bietet 3 m Länge und 70 cm Breite, aus PVC gefertigt und mit warmweissen LEDs ausgestattet. Er hat eine Lebensdauer von 500 000 Lampenzyklen, eine Farbtemperatur von 2700 K und ist IP43 geschützt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>3 m Länge, 70 cm Breite</li>\n<li>IP43 Schutzklasse</li>\n<li>USB Fernbedienung</li>\n<li>Lebensdauer 500 000 Zyklen</li>\n<li>Warmweiss 2700 K</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 332 g</li>\n<li>\n<strong>Masse:</strong> 3m × 70cm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19786256875911",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60208275095943",
+     "name": "Warmweiß"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208275128711",
+     "name": "Wie abgebildet"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19787102552455",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60208275161479",
+     "name": "EU Mit Haken"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208275194247",
+     "name": "US Mit Haken"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208275227015",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208275259783",
+     "name": "USB Mit Haken"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208275292551",
+     "name": "USB"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68575319196039",
+   "title": "Warmweiß / EU Mit Haken",
+   "sku": "CJHD217612001AZ",
+   "position": 1,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmweiß"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU Mit Haken"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665030173063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869302663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319228807",
+   "title": "Warmweiß / US Mit Haken",
+   "sku": "CJHD217612002BY",
+   "position": 2,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmweiß"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US Mit Haken"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665030173063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869335431",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319261575",
+   "title": "Warmweiß / EU",
+   "sku": "CJHD217612003CX",
+   "position": 3,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmweiß"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665030173063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869368199",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319294343",
+   "title": "Warmweiß / USB Mit Haken",
+   "sku": "CJHD217612005EV",
+   "position": 4,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmweiß"
+    },
+    {
+     "name": "Ausführung",
+     "value": "USB Mit Haken"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665030173063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869400967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319327111",
+   "title": "Warmweiß / USB",
+   "sku": "CJHD217612006FU",
+   "position": 5,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Warmweiß"
+    },
+    {
+     "name": "Ausführung",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665030173063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869433735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319359879",
+   "title": "Wie abgebildet / EU Mit Haken",
+   "sku": "CJHD217612007GT",
+   "position": 6,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Wie abgebildet"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU Mit Haken"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78660188504455"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869466503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319392647",
+   "title": "Wie abgebildet / US Mit Haken",
+   "sku": "CJHD217612008HS",
+   "position": 7,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Wie abgebildet"
+    },
+    {
+     "name": "Ausführung",
+     "value": "US Mit Haken"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78660188504455"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869499271",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319425415",
+   "title": "Wie abgebildet / EU",
+   "sku": "CJHD217612009IR",
+   "position": 8,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Wie abgebildet"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78660188504455"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869532039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319458183",
+   "title": "Wie abgebildet / USB Mit Haken",
+   "sku": "CJHD217612011KP",
+   "position": 9,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Wie abgebildet"
+    },
+    {
+     "name": "Ausführung",
+     "value": "USB Mit Haken"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78660188504455"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869564807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575319490951",
+   "title": "Wie abgebildet / USB",
+   "sku": "CJHD217612012LO",
+   "position": 10,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Wie abgebildet"
+    },
+    {
+     "name": "Ausführung",
+     "value": "USB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78660188504455"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528869597575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

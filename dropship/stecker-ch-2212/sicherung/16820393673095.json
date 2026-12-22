@@ -1,0 +1,217 @@
+{
+ "id": "gid://shopify/Product/16820393673095",
+ "title": "Trinkbrunnen für Hunde und Katzen 2,5 l",
+ "handle": "trinkbrunnen-fur-hunde-und-katzen-2-5-l-629200",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-hunde",
+  "kat-katzen",
+  "katze",
+  "neuheit",
+  "pet",
+  "sort-haustier",
+  "sort-hunde",
+  "such-trinkbrunnen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Haustierbedarf",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die Wasserversorgung von Hunden und Katzen fasst dieser Trinkbrunnen 2,5 Liter Flüssigkeit. Das Gehäuse besteht aus PP-Kunststoff und ist im Kapselstil geformt. Ein USB-Anschluss dient der Stromversorgung. Das Wasser zirkuliert automatisch im Inneren des Behälters.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Fassungsvermögen von 2,5 Litern</li>\n<li>Prismenförmiges Kapseldesign</li>\n<li>Betrieb über USB-Anschluss</li>\n<li>Aus PP-Kunststoff gefertigt</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 540 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n<p>Gratis-Versand in der Schweiz ab CHF 50 · <strong>–10 % mit Code WELCOME10</strong></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19801921814919",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60256510509447",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60256510542215",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60256510574983",
+     "name": "KR"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68633690440071",
+   "title": "CN",
+   "sku": "CJYD327450402BY",
+   "position": 1,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78730909614471"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588081275271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68633690472839",
+   "title": "EU",
+   "sku": "CJYD327450404DW",
+   "position": 2,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78730909614471"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588081308039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68633690505607",
+   "title": "KR",
+   "sku": "CJYD327450408HS",
+   "position": 3,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "KR"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78730909614471"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70588081340807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

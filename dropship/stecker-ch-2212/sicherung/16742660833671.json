@@ -1,0 +1,1892 @@
+{
+ "id": "gid://shopify/Product/16742660833671",
+ "title": "Ecklampe mit Farbwechsel",
+ "handle": "ecklampe-mit-farbwechsel-608623",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für ein gemütliches Ambiente im Schlafzimmer sorgt diese Ecklampe mit Farbwechsel. Die Lampe hat einen Durchmesser von 40 mm und eine Höhe von 1400 mm. Sie arbeitet mit 100‑240 V und verfügt über einen Touch‑Schalter. Das Lampenschirm‑Material ist Aluminiumlegierung. Die Lebensdauer beträgt ca. 30 000 h.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Touch‑Schalter für einfache Bedienung</li>\n<li>Aluminiumlegierung für Langlebigkeit</li>\n<li>30 000 h Lebensdauer</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 100 g – 110 g (je nach Variante)</li>\n<li>\n<strong>Spannung:</strong> 100-240V (V)</li>\n<li>\n<strong>Masse:</strong> D40 × 1400 (mm) (mm)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19711041405319",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59963706933639",
+     "name": "Schwarz · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963706966407",
+     "name": "Weiss US · Weisslicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963706999175",
+     "name": "Schwarz US · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707031943",
+     "name": "Schwarz UK · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707064711",
+     "name": "Weisslicht · RGBAPP"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707097479",
+     "name": "Weiss US · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707130247",
+     "name": "Schwarz · Fuss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707163015",
+     "name": "Warmlicht · EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707195783",
+     "name": "Weiss EU · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707228551",
+     "name": "Weiss UK · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707261319",
+     "name": "Schwarz · Doppelfarbe"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707294087",
+     "name": "Weiss · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707326855",
+     "name": "Weiss US · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707359623",
+     "name": "Weiss · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707392391",
+     "name": "Weiss EU · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707425159",
+     "name": "Schwarzlicht · RGBColorful"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707457927",
+     "name": "Weisslicht · RGBColorful"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707490695",
+     "name": "Weiss · Weisslicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707523463",
+     "name": "Schwarzlicht · RGBAPP"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707556231",
+     "name": "Schwarz AU · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707588999",
+     "name": "Schwarz EU · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707621767",
+     "name": "Weiss UK · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707654535",
+     "name": "Weiss AU · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707687303",
+     "name": "Schwarz AU · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707720071",
+     "name": "Schwarz · Weisslicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707752839",
+     "name": "Schwarz EU · Warmlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707785607",
+     "name": "Weiss AU · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707818375",
+     "name": "Schwarz · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707851143",
+     "name": "Schwarz UK · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707883911",
+     "name": "Schwarz US · RGB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59963707916679",
+     "name": "Weiss · Doppelfarbe"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68342178775431",
+   "title": "Schwarz · Warmlicht",
+   "sku": "CJJZSNSN01003-Black-Warm light",
+   "position": 1,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836599175"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907381127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342178808199",
+   "title": "Weiss US · Weisslicht",
+   "sku": "CJJZSNSN01003-White US-White light",
+   "position": 2,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss US · Weisslicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836631943"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907413895",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "80.3"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342178840967",
+   "title": "Schwarz US · Warmlicht",
+   "sku": "CJJZSNSN01003-Black US-Warm light",
+   "position": 3,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz US · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836664711"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907446663",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342178873735",
+   "title": "Schwarz UK · Warmlicht",
+   "sku": "CJJZSNSN01003-Black UK-Warm light",
+   "position": 4,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz UK · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836697479"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907479431",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342178906503",
+   "title": "Weisslicht · RGBAPP",
+   "sku": "CJJZSNSN01003-White light-RGBAPP",
+   "position": 5,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weisslicht · RGBAPP"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78230917054855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907512199",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342178939271",
+   "title": "Weiss US · Warmlicht",
+   "sku": "CJJZSNSN01003-White US-Warm light",
+   "position": 6,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss US · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836730247"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907544967",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342178972039",
+   "title": "Schwarz · Fuss",
+   "sku": "CJJZSNSN01003-Black-Foot",
+   "position": 7,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz · Fuss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836599175"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907577735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "73.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179004807",
+   "title": "Warmlicht · EU",
+   "sku": "CJJZSNSN01003-A Warm light-EU",
+   "position": 8,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Warmlicht · EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836763015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907610503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "77.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179037575",
+   "title": "Weiss EU · RGB",
+   "sku": "CJJZSNSN01003-White EU-RGB",
+   "position": 9,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss EU · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836795783"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907643271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179070343",
+   "title": "Weiss UK · RGB",
+   "sku": "CJJZSNSN01003-White UK-RGB",
+   "position": 10,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss UK · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836828551"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907676039",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179103111",
+   "title": "Schwarz · Doppelfarbe",
+   "sku": "CJJZSNSN01003-Black-Double color",
+   "position": 11,
+   "price": "110.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz · Doppelfarbe"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836599175"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907708807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "85.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179135879",
+   "title": "Weiss · Warmlicht",
+   "sku": "CJJZSNSN01003-White-Warm light",
+   "position": 12,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836861319"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907741575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179168647",
+   "title": "Weiss US · RGB",
+   "sku": "CJJZSNSN01003-White US-RGB",
+   "position": 13,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss US · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836894087"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907774343",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179201415",
+   "title": "Weiss · RGB",
+   "sku": "CJJZSNSN01003-White-RGB",
+   "position": 14,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836926855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907807111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179234183",
+   "title": "Weiss EU · Warmlicht",
+   "sku": "CJJZSNSN01003-White EU-Warm light",
+   "position": 15,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss EU · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836959623"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907839879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179266951",
+   "title": "Schwarzlicht · RGBColorful",
+   "sku": "CJJZSNSN01003-Black light-RGBColorful",
+   "position": 16,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarzlicht · RGBColorful"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78230917153159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907872647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179299719",
+   "title": "Weisslicht · RGBColorful",
+   "sku": "CJJZSNSN01003-White light-RGBColorful",
+   "position": 17,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weisslicht · RGBColorful"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78230917054855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907905415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179332487",
+   "title": "Weiss · Weisslicht",
+   "sku": "CJJZSNSN01003-White-White light",
+   "position": 18,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss · Weisslicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836861319"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907938183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "80.3"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179365255",
+   "title": "Schwarzlicht · RGBAPP",
+   "sku": "CJJZSNSN01003-Black light-RGBAPP",
+   "position": 19,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarzlicht · RGBAPP"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78230917153159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284907970951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179398023",
+   "title": "Schwarz AU · Warmlicht",
+   "sku": "CJJZSNSN01003-Black AU-Warm light",
+   "position": 20,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz AU · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836992391"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908003719",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179430791",
+   "title": "Schwarz EU · RGB",
+   "sku": "CJJZSNSN01003-Black EU-RGB",
+   "position": 21,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz EU · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837025159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908036487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179463559",
+   "title": "Weiss UK · Warmlicht",
+   "sku": "CJJZSNSN01003-White UK-Warm light",
+   "position": 22,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss UK · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837057927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908069255",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179496327",
+   "title": "Weiss AU · Warmlicht",
+   "sku": "CJJZSNSN01003-White AU-Warm light",
+   "position": 23,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss AU · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837090695"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908102023",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179529095",
+   "title": "Schwarz AU · RGB",
+   "sku": "CJJZSNSN01003-Black AU-RGB",
+   "position": 24,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz AU · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837123463"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908134791",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179561863",
+   "title": "Schwarz · Weisslicht",
+   "sku": "CJJZSNSN01003-Black-White light",
+   "position": 25,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz · Weisslicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836599175"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908167559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "80.3"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179594631",
+   "title": "Schwarz EU · Warmlicht",
+   "sku": "CJJZSNSN01003-Black EU-Warm light",
+   "position": 26,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz EU · Warmlicht"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837156231"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908200327",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.77"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179627399",
+   "title": "Weiss AU · RGB",
+   "sku": "CJJZSNSN01003-White AU-RGB",
+   "position": 27,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss AU · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837188999"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908233095",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179660167",
+   "title": "Schwarz · RGB",
+   "sku": "CJJZSNSN01003-Black-RGB",
+   "position": 28,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78230916563335"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908265863",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179692935",
+   "title": "Schwarz UK · RGB",
+   "sku": "CJJZSNSN01003-Black UK-RGB",
+   "position": 29,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz UK · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837221767"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908298631",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179725703",
+   "title": "Schwarz US · RGB",
+   "sku": "CJJZSNSN01003-Black US-RGB",
+   "position": 30,
+   "price": "121.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Schwarz US · RGB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234837254535"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908331399",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "94.31"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68342179758471",
+   "title": "Weiss · Doppelfarbe",
+   "sku": "CJJZSNSN01003-White-Double color",
+   "position": 31,
+   "price": "110.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Weiss · Doppelfarbe"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78234836861319"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70284908364167",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "85.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

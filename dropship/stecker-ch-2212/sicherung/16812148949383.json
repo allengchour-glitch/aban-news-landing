@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/16812148949383",
+ "title": "Elektrischer Damenrasierer fuer den Koerper",
+ "handle": "elektrischer-damenrasierer-fuer-den-koerper-611500",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "rasierer",
+  "stecker-eu-sku",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die Haarentfernung am ganzen Koerper kuemmert sich dieser elektrische Rasierer um unerwuenschte Haare im Alltag. Das Gehaeuse besteht aus robustem PC-Material. Das Gerät arbeitet im elektrischen Netzbetrieb mit Wechselstrom und wird direkt an die Steckdose angeschlossen. Es eignet sich für die Rasur verschiedener Koerperbereiche.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gehaeuse aus weissem PC-Kunststoff</li>\n<li>Elektrischer Betrieb über Wechselstrom</li>\n<li>Für den gesamten Koerper geeignet</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 1 kg</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19792368828807",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60232841855367",
+     "name": "Eurostecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60232841888135",
+     "name": "Britischer Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68606631117191",
+   "title": "Eurostecker",
+   "sku": "CJYD216967202BY",
+   "position": 1,
+   "price": "78.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Eurostecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78690060534151"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70560521027975",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "62.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68606631149959",
+   "title": "Britischer Stecker",
+   "sku": "CJYD216967203CX",
+   "position": 2,
+   "price": "78.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Britischer Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78690060534151"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70560521060743",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "62.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

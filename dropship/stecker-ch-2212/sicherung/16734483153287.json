@@ -1,0 +1,1103 @@
+{
+ "id": "gid://shopify/Product/16734483153287",
+ "title": "Dimmbares höhenverstellbares Nachtlicht mit Timer",
+ "handle": "dimmbares-hohenverstellbares-nachtlicht-mit-ti-616100",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "kat-nachtlicht-projektor",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für ruhige Beleuchtung im Schlafzimmer oder Flur, wenn du nachts leicht sehen willst. Das Gerät verfügt über einen Dimmer‑Schalter und lässt die Höhe nach Bedarf anpassen. Es arbeitet mit einer Spannung von maximal 36 V und passt sich dank europäischem und amerikanischem Stil in verschiedene Wohnbereiche ein. Lieferumfang: 1 x Schreibtischlampe.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompatibel mit gängigen 12‑V‑Netzteilen</li>\n<li>Energieverbrauch gering</li>\n<li>Kompakte Bauform</li>\n<li>Einfache Montage</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Holz</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.3 kg</li>\n<li>\n<strong>Spannung:</strong> ≤ 36V</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19701316747655",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534669191",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534701959",
+     "name": "CN"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19702041149831",
+   "name": "Grösse",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534734727",
+     "name": "Amber Diamond Pattern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534767495",
+     "name": "Bernstein gestreift"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534800263",
+     "name": "Clear Light Diamond Pattern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534833031",
+     "name": "Dark Grau Diamond Pattern"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19702041182599",
+   "name": "Modell",
+   "position": 3,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534865799",
+     "name": "Dimmzeit"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721534898567",
+     "name": "Dimmung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68311586800007",
+   "title": "EU / Amber Diamond Pattern / Dimmzeit",
+   "sku": "CJSN268736726ZA",
+   "position": 1,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Amber Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186362241415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391713671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311586832775",
+   "title": "EU / Amber Diamond Pattern / Dimmung",
+   "sku": "CJSN268736727AZ",
+   "position": 2,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Amber Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186362241415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391746439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311586865543",
+   "title": "EU / Bernstein gestreift / Dimmzeit",
+   "sku": "CJSN268736728BY",
+   "position": 3,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Bernstein gestreift"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365288839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391779207",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311586898311",
+   "title": "EU / Bernstein gestreift / Dimmung",
+   "sku": "CJSN268736729CX",
+   "position": 4,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Bernstein gestreift"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365288839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391811975",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311586931079",
+   "title": "EU / Clear Light Diamond Pattern / Dimmzeit",
+   "sku": "CJSN268736730DW",
+   "position": 5,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Clear Light Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365419911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391844743",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311586963847",
+   "title": "EU / Clear Light Diamond Pattern / Dimmung",
+   "sku": "CJSN268736731EV",
+   "position": 6,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Clear Light Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365419911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391877511",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311586996615",
+   "title": "EU / Dark Grau Diamond Pattern / Dimmzeit",
+   "sku": "CJSN268736732FU",
+   "position": 7,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Dark Grau Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365354375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391910279",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587029383",
+   "title": "EU / Dark Grau Diamond Pattern / Dimmung",
+   "sku": "CJSN268736733GT",
+   "position": 8,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Grösse",
+     "value": "Dark Grau Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365354375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391943047",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587062151",
+   "title": "CN / Amber Diamond Pattern / Dimmzeit",
+   "sku": "CJSN268736742PK",
+   "position": 9,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Amber Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186362241415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251391975815",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587094919",
+   "title": "CN / Amber Diamond Pattern / Dimmung",
+   "sku": "CJSN268736743QJ",
+   "position": 10,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Amber Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186362241415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251392008583",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587127687",
+   "title": "CN / Bernstein gestreift / Dimmzeit",
+   "sku": "CJSN268736744RI",
+   "position": 11,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Bernstein gestreift"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365288839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251392041351",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587160455",
+   "title": "CN / Bernstein gestreift / Dimmung",
+   "sku": "CJSN268736745SH",
+   "position": 12,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Bernstein gestreift"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365288839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251392074119",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587193223",
+   "title": "CN / Clear Light Diamond Pattern / Dimmzeit",
+   "sku": "CJSN268736746TG",
+   "position": 13,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Clear Light Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365419911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251392106887",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587225991",
+   "title": "CN / Clear Light Diamond Pattern / Dimmung",
+   "sku": "CJSN268736747UF",
+   "position": 14,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Clear Light Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365419911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251392139655",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587258759",
+   "title": "CN / Dark Grau Diamond Pattern / Dimmzeit",
+   "sku": "CJSN268736748VE",
+   "position": 15,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Dark Grau Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmzeit"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365354375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251392172423",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311587291527",
+   "title": "CN / Dark Grau Diamond Pattern / Dimmung",
+   "sku": "CJSN268736749WD",
+   "position": 16,
+   "price": "42.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Grösse",
+     "value": "Dark Grau Diamond Pattern"
+    },
+    {
+     "name": "Modell",
+     "value": "Dimmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78186365354375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251392205191",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "33.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

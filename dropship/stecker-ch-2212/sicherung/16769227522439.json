@@ -1,0 +1,153 @@
+{
+ "id": "gid://shopify/Product/16769227522439",
+ "title": "Elektrischer Eierkocher mit Abschaltautomatik",
+ "handle": "elektrischer-eierkocher-mit-abschaltautomatik-637800",
+ "status": "ACTIVE",
+ "tags": [
+  "auto",
+  "cj-real",
+  "dropship",
+  "neu",
+  "neuheit",
+  "stecker-eu-sku",
+  "trend",
+  "varianten-nachgezogen-1025",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Auto-Zubehör",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für ein schnelles Frühstück zu Hause bereitest du damit Eier per Dampf oder Wasserbad zu. Der Kocher arbeitet mit 300 W Leistung und schaltet sich nach dem Garen automatisch ab. Der Trockengehschutz verhindert Schäden, wenn kein Wasser mehr vorhanden ist. Das Gehäuse besteht aus Kunststoff in Weiss.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Betriebsspannung 110 V / 220 V</li>\n<li>Frequenz 50 Hz</li>\n<li>Automatische Abschaltung nach Garvorgang</li>\n<li>Trockengehschutz für sicheren Betrieb</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 830 g</li>\n</ul>\n</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19741523575175",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118607659399",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118607692167",
+     "name": "CN"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462153466247",
+   "title": "EU",
+   "sku": "CJYD378385903CX",
+   "position": 1,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78405364908423"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681152391",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462153499015",
+   "title": "CN",
+   "sku": "CJYD378385904DW",
+   "position": 2,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78405364908423"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405681185159",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.75"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

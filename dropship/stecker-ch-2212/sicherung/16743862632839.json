@@ -1,0 +1,1291 @@
+{
+ "id": "gid://shopify/Product/16743862632839",
+ "title": "Plasma-Lichtkugel 4″, 5″, 6″",
+ "handle": "plasma-lichtkugel-4-5-6-f2de56",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für nächtliche Stimmung im Wohnzimmer sorgt die Plasma-Lichtkugel. Sie besteht aus gewöhnlichem Glas und wird als Hängelampe verwendet. Das Design ist schlicht und modern. Die Kugel kommt in einer Kartonverpackung.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Einfach aufzuhängen</li>\n<li>Modernes Design</li>\n<li>Kartonverpackung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 221 g – 700 g (je nach Variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19712488669575",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818089863",
+     "name": "Rote Sprachsteuerung · 8in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818122631",
+     "name": "Blaue Sprachsteuerung · 4in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818155399",
+     "name": "Liebe · 4in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818188167",
+     "name": "Liebe · 5in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818220935",
+     "name": "Liebe · 6in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818253703",
+     "name": "Rote Sprachsteuerung · 5in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818286471",
+     "name": "Rotes Licht UK · 5in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818319239",
+     "name": "Rotes Licht AU · 5in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818352007",
+     "name": "Rote Sprachsteuerung UK · 6in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818384775",
+     "name": "Rote Sprachsteuerung AU · 6in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818417543",
+     "name": "Blaues Licht · 4in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818450311",
+     "name": "Rotes Licht · 5in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818483079",
+     "name": "Rotes Licht 6i · USB 3in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818515847",
+     "name": "Blaues Licht · 6in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818548615",
+     "name": "Rote Sprachsteuerung · 4in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818581383",
+     "name": "Blaues Licht · 5in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818614151",
+     "name": "Rote Sprachsteuerung · 6in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818646919",
+     "name": "Quadrat EU · Small"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818679687",
+     "name": "Rotes Licht 6i · 8in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818712455",
+     "name": "Rotes Licht · 4in"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59973818745223",
+     "name": "Quadrat US · Small"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68346081018247",
+   "title": "Rote Sprachsteuerung · 8in",
+   "sku": "CJJZSNSN00282-Red Voice control-8in",
+   "position": 1,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rote Sprachsteuerung · 8in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151385991"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288882794887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081051015",
+   "title": "Blaue Sprachsteuerung · 4in",
+   "sku": "CJJZSNSN00282-Blue Voice control-4in",
+   "position": 2,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blaue Sprachsteuerung · 4in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079877511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288882827655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081083783",
+   "title": "Liebe · 4in",
+   "sku": "CJJZSNSN00282-Love-4in",
+   "position": 3,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Liebe · 4in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079811975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288882860423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.46"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081116551",
+   "title": "Liebe · 5in",
+   "sku": "CJJZSNSN00282-Love-5in",
+   "position": 4,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Liebe · 5in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079713671"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288882893191",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081149319",
+   "title": "Liebe · 6in",
+   "sku": "CJJZSNSN00282-Love-6in",
+   "position": 5,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Liebe · 6in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151418759"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288882925959",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081182087",
+   "title": "Rote Sprachsteuerung · 5in",
+   "sku": "CJJZSNSN00282-Red Voice control-5in",
+   "position": 6,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rote Sprachsteuerung · 5in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151385991"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288882958727",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.45"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081214855",
+   "title": "Rotes Licht UK · 5in",
+   "sku": "CJJZSNSN00282-Red light UK-5in",
+   "position": 7,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rotes Licht UK · 5in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151451527"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288882991495",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081247623",
+   "title": "Rotes Licht AU · 5in",
+   "sku": "CJJZSNSN00282-Red light AU-5in",
+   "position": 8,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rotes Licht AU · 5in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151484295"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883024263",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081280391",
+   "title": "Rote Sprachsteuerung UK · 6in",
+   "sku": "CJJZSNSN00282-Red Voice control UK-6in",
+   "position": 9,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rote Sprachsteuerung UK · 6in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151517063"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883057031",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081313159",
+   "title": "Rote Sprachsteuerung AU · 6in",
+   "sku": "CJJZSNSN00282-Red Voice control AU-6in",
+   "position": 10,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rote Sprachsteuerung AU · 6in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151549831"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883089799",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081345927",
+   "title": "Blaues Licht · 4in",
+   "sku": "CJJZSNSN00282-Blue light-4in",
+   "position": 11,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blaues Licht · 4in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079418759"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883122567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081378695",
+   "title": "Rotes Licht · 5in",
+   "sku": "CJJZSNSN00282-Red light-5in",
+   "position": 12,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rotes Licht · 5in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151582599"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883155335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.33"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081411463",
+   "title": "Rotes Licht 6i · USB 3in",
+   "sku": "CJJZSNSN00282-Red light 6i-USB 3in",
+   "position": 13,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rotes Licht 6i · USB 3in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079975815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883188103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.26"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081444231",
+   "title": "Blaues Licht · 6in",
+   "sku": "CJJZSNSN00282-Blue light-6in",
+   "position": 14,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blaues Licht · 6in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079418759"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883220871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.32"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081476999",
+   "title": "Rote Sprachsteuerung · 4in",
+   "sku": "CJJZSNSN00282-Red Voice control-4in",
+   "position": 15,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rote Sprachsteuerung · 4in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151385991"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883253639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.92"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081509767",
+   "title": "Blaues Licht · 5in",
+   "sku": "CJJZSNSN00282-Blue light-5in",
+   "position": 16,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blaues Licht · 5in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079418759"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883286407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.39"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081542535",
+   "title": "Rote Sprachsteuerung · 6in",
+   "sku": "CJJZSNSN00282-Red Voice control-6in",
+   "position": 17,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rote Sprachsteuerung · 6in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151385991"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883319175",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.79"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081575303",
+   "title": "Quadrat EU · Small",
+   "sku": "CJJZSNSN00282-Square EU-Small",
+   "position": 18,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Quadrat EU · Small"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151615367"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883351943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.25"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081608071",
+   "title": "Rotes Licht 6i · 8in",
+   "sku": "CJJZSNSN00282-Red light 6i-8in",
+   "position": 19,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rotes Licht 6i · 8in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78238079975815"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883384711",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081640839",
+   "title": "Rotes Licht · 4in",
+   "sku": "CJJZSNSN00282-Red light-4in",
+   "position": 20,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rotes Licht · 4in"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151582599"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883417479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68346081673607",
+   "title": "Quadrat US · Small",
+   "sku": "CJJZSNSN00282-Square US-Small",
+   "position": 21,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Quadrat US · Small"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78241151648135"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70288883450247",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.25"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

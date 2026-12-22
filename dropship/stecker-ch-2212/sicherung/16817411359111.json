@@ -1,0 +1,693 @@
+{
+ "id": "gid://shopify/Product/16817411359111",
+ "title": "Beheizbare Schreibtischunterlage mit Touch-Schalter",
+ "handle": "beheizbare-schreibtischunterlage-mit-touch-sch-344e60",
+ "status": "ACTIVE",
+ "tags": [
+  "buero",
+  "cj-real",
+  "dropship",
+  "homeoffice",
+  "kat-buero",
+  "neuheit",
+  "schreibwaren",
+  "schule",
+  "varianten-nachgezogen-1025",
+  "winter-kaelte"
+ ],
+ "productType": "Büro & Home Office",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>An kalten Arbeitstagen am Schreibtisch wärmt diese Unterlage deine Hände direkt beim Arbeiten am Computer. Die Heizfläche deckt 96 Prozent der Matte ab und erwärmt sich innerhalb von 15 Sekunden. Über den Touch-Schalter wählst du drei Temperaturstufen aus. Nach drei Stunden schaltet sich das System automatisch ab. Die Unterseite ist rutschfest sowie hitzebeständig verarbeitet.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erwärmung innerhalb von 15 Sekunden</li>\n<li>Drei wählbare Temperaturstufen per Berührung</li>\n<li>Automatische Abschaltung nach 3 Stunden</li>\n<li>Dreifarbige Anzeigeleuchte zur Bedienung</li>\n<li>Integrierte Erinnerungsfunktion bei langem Sitzen</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 500 g</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n<p>Gratis-Versand in der Schweiz ab CHF 50 · <strong>–10 % mit Code WELCOME10</strong></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19798784082311",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60247285858695",
+     "name": "Stil 9"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247285891463",
+     "name": "Stil 3"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247285924231",
+     "name": "Stil 8"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247285956999",
+     "name": "Stil 11"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247285989767",
+     "name": "Stil 2"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247286022535",
+     "name": "Stil 5"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247286055303",
+     "name": "Stil 4"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247286088071",
+     "name": "Stil 1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247286120839",
+     "name": "Stil 7"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247286153607",
+     "name": "Stil 10"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247286186375",
+     "name": "Stil 6"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68622923497863",
+   "title": "Stil 9",
+   "sku": "CJJSBGBG02437-9style-220VUS",
+   "position": 1,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 9"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546178951"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263247751",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923530631",
+   "title": "Stil 3",
+   "sku": "CJJSBGBG02437-3style-220VUS",
+   "position": 2,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 3"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546277255"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263280519",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923563399",
+   "title": "Stil 8",
+   "sku": "CJJSBGBG02437-8style-220VUS",
+   "position": 3,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 8"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546244487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263313287",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923596167",
+   "title": "Stil 11",
+   "sku": "CJJSBGBG02437-11style-220VUS",
+   "position": 4,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 11"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546113415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263346055",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.68"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923628935",
+   "title": "Stil 2",
+   "sku": "CJJSBGBG02437-2style-220VUS",
+   "position": 5,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 2"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546146183"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263378823",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923661703",
+   "title": "Stil 5",
+   "sku": "CJJSBGBG02437-5style-220VUS",
+   "position": 6,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 5"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78720250511751"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263411591",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.68"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923694471",
+   "title": "Stil 4",
+   "sku": "CJJSBGBG02437-4style-220VUS",
+   "position": 7,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 4"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546047879"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263444359",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.68"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923727239",
+   "title": "Stil 1",
+   "sku": "CJJSBGBG02437-1style-220VUS",
+   "position": 8,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 1"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713545982343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263477127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923760007",
+   "title": "Stil 7",
+   "sku": "CJJSBGBG02437-7style-220VUS",
+   "position": 9,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 7"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546310023"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263509895",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923792775",
+   "title": "Stil 10",
+   "sku": "CJJSBGBG02437-10style-220VUS",
+   "position": 10,
+   "price": "30.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 10"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546015111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263542663",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "22.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622923825543",
+   "title": "Stil 6",
+   "sku": "CJJSBGBG02437-6style-220VUS",
+   "position": 11,
+   "price": "31.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Stil 6"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78713546211719"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577263575431",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "23.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

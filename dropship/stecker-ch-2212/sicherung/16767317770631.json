@@ -1,0 +1,390 @@
+{
+ "id": "gid://shopify/Product/16767317770631",
+ "title": "Elektrische Nähmaschine für den Tisch · 12 Sticharten",
+ "handle": "elektrische-nahmaschine-fur-den-tisch-12-stich-955648",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "heimwerken",
+  "neu",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "werkzeug"
+ ],
+ "productType": "Werkzeug & Heimwerken",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für kleine Näharbeiten zu Hause oder zum Ausbessern von Stoffen ist diese kompakte Nähmaschine gedacht. Sie arbeitet halbautomatisch mit elektrischem Antrieb und zwei Fäden. Der einfädige Kopf beherrscht zwölf verschiedene Sticharten und verarbeitet auch dickere Materialien. Die Abmessungen betragen 321 × 130 × 271 mm.</p><h3>Das zeichnet es aus</h3><ul>\n<li>12 verschiedene Sticharten</li>\n<li>Doppelfaden-Technik</li>\n<li>Für dicke Stoffe geeignet</li>\n<li>Kompakte Tischgrösse</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 2.5 kg</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19739292500359",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118698623367",
+     "name": "Blaues Englisches Europäische Norm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118698656135",
+     "name": "Blaues Englisches US-Vorschriften"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118698688903",
+     "name": "Blaues Englisches Britische Verordnung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118698721671",
+     "name": "Blaues Englisches Australischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118698754439",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118698787207",
+     "name": "Violett"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462255636871",
+   "title": "Blaues Englisches Europäische Norm",
+   "sku": "CJSD111755601AZ",
+   "position": 1,
+   "price": "94.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blaues Englisches Europäische Norm"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390369091975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405783323015",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "74.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462255669639",
+   "title": "Blaues Englisches US-Vorschriften",
+   "sku": "CJSD111755602BY",
+   "position": 2,
+   "price": "94.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blaues Englisches US-Vorschriften"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390369091975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405783355783",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "74.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462255702407",
+   "title": "Blaues Englisches Britische Verordnung",
+   "sku": "CJSD111755603CX",
+   "position": 3,
+   "price": "94.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blaues Englisches Britische Verordnung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390369091975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405783388551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "74.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462255735175",
+   "title": "Blaues Englisches Australischer Standard",
+   "sku": "CJSD111755604DW",
+   "position": 4,
+   "price": "94.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blaues Englisches Australischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390369091975"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405783421319",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "74.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462255767943",
+   "title": "Schwarz",
+   "sku": "CJSD111755605EV",
+   "position": 5,
+   "price": "94.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390369124743"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405783454087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "74.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462255800711",
+   "title": "Violett",
+   "sku": "CJSD111755606FU",
+   "position": 6,
+   "price": "94.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78390368829831"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405783486855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "74.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

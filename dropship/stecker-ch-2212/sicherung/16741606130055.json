@@ -1,0 +1,274 @@
+{
+ "id": "gid://shopify/Product/16741606130055",
+ "title": "Aquatisches LED-Nachtlicht – Jellyfish",
+ "handle": "aquatisches-led-nachtlicht-jellyfish-9e333d",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "geschenkwelt-kinder",
+  "kat-nachtlicht-projektor",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für ein beruhigendes, sanftes Licht in der Nacht. Das Licht misst 14 × 14 × 35 cm, wiegt 0,85 kg und arbeitet mit einer Spannung von ≤36 V. Die Lebensdauer beträgt 5000 h und der Schirm ist aus Acryl gefertigt. Es kann über USB oder mit US-Stecker betrieben werden und ist optional mit Fernbedienung erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>USB-Anschluss</li>\n<li>US-Stecker</li>\n<li>Acryl-Schirm</li>\n<li>5000 h Lebensdauer</li>\n<li>14 × 14 × 35 cm</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 492 g – 744 g (je nach Variante)</li>\n<li>\n<strong>Spannung:</strong> ≤36V (V)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19709755359623",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59989804941703",
+     "name": "Schwarz mit Fernbedienung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59989804974471",
+     "name": "Schwarz mit US-Adapter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59989805007239",
+     "name": "BlackUSB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59989805040007",
+     "name": "Schwarz"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68359168491911",
+   "title": "Schwarz mit Fernbedienung",
+   "sku": "CJJZSNSN00537-Black with remote control",
+   "position": 1,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Fernbedienung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78226063720839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70301980459399",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359168524679",
+   "title": "Schwarz mit US-Adapter",
+   "sku": "CJJZSNSN00537-Black with US adapter",
+   "position": 2,
+   "price": "40.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit US-Adapter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78226063819143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70301980492167",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.53"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359168557447",
+   "title": "BlackUSB",
+   "sku": "CJJZSNSN00537-BlackUSB",
+   "position": 3,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "BlackUSB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78226063688071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70301980524935",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359168590215",
+   "title": "Schwarz",
+   "sku": "CJJZSNSN00537-Black",
+   "position": 4,
+   "price": "38.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78226063622535"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70301980557703",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.7"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

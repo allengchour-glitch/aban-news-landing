@@ -1,0 +1,632 @@
+{
+ "id": "gid://shopify/Product/16817644536199",
+ "title": "3D-Druckstift aus Kunststoff",
+ "handle": "3d-druckstift-aus-kunststoff-609600",
+ "status": "ACTIVE",
+ "tags": [
+  "buero",
+  "cj-real",
+  "dropship",
+  "homeoffice",
+  "neuheit",
+  "schreibwaren",
+  "schule",
+  "sort-buero",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "3D-Druck",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Beim Zeichnen und Gestalten dreidimensionaler Objekte ermöglicht dieser Stift kreative Arbeiten zu Hause oder im Unterricht. Das Gehaeuse besteht aus Kunststoff und misst 184 × 31 × 46 mm. Das Gerät unterstuetzt Filamente aus PLA sowie ABS. Es eignet sich für Kinder ab 6 Jahren, Jugendliche und Erwachsene.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Masse: 184 × 31 × 46 mm</li>\n<li>Gehaeuse aus Kunststoff gefertigt</li>\n<li>Kompatibel mit PLA- und ABS-Filamenten</li>\n<li>Für Kinder ab 6 Jahren geeignet</li>\n<li>Lieferung in einer farbigen Box</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Masse:</strong> 184 × 31 × 46 mm</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n<p>Gratis-Versand in der Schweiz ab CHF 50 · <strong>–10 % mit Code WELCOME10</strong></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19799031120263",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277535623",
+     "name": "Gelb · US · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277568391",
+     "name": "Gelb · EU · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277601159",
+     "name": "Blau · US · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277633927",
+     "name": "Blau · EU · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277666695",
+     "name": "Violett · US · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277699463",
+     "name": "Violett · EU · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277732231",
+     "name": "Rosa · US · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277764999",
+     "name": "Rosa · EU · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277797767",
+     "name": "Blaues Set · EU · Taschenstile"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60247277830535",
+     "name": "Blau · USB · 36 Meter Verbrauchsmaterialien"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68622913831303",
+   "title": "Gelb · US · Taschenstile",
+   "sku": "CJYD328534806FU",
+   "position": 1,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Gelb · US · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714126401927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253253511",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622913864071",
+   "title": "Gelb · EU · Taschenstile",
+   "sku": "CJYD328534809IR",
+   "position": 2,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Gelb · EU · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714126401927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253286279",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622913896839",
+   "title": "Blau · US · Taschenstile",
+   "sku": "CJYD328534821UF",
+   "position": 3,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blau · US · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714126238087"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253319047",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622913929607",
+   "title": "Blau · EU · Taschenstile",
+   "sku": "CJYD328534824XC",
+   "position": 4,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blau · EU · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714126238087"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253351815",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622913962375",
+   "title": "Violett · US · Taschenstile",
+   "sku": "CJYD328534836JQ",
+   "position": 5,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Violett · US · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714125877639"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253384583",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622913995143",
+   "title": "Violett · EU · Taschenstile",
+   "sku": "CJYD328534839MN",
+   "position": 6,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Violett · EU · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714125877639"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253417351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622914027911",
+   "title": "Rosa · US · Taschenstile",
+   "sku": "CJYD328534866NM",
+   "position": 7,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rosa · US · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714126107015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253450119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622914060679",
+   "title": "Rosa · EU · Taschenstile",
+   "sku": "CJYD328534869QJ",
+   "position": 8,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Rosa · EU · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714126107015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253482887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622914093447",
+   "title": "Blaues Set · EU · Taschenstile",
+   "sku": "CJYD328534894PK",
+   "position": 9,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blaues Set · EU · Taschenstile"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714126303623"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253515655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68622914126215",
+   "title": "Blau · USB · 36 Meter Verbrauchsmaterialien",
+   "sku": "CJYD3285348101WD",
+   "position": 10,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Blau · USB · 36 Meter Verbrauchsmaterialien"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78714125910407"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577253548423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.43"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

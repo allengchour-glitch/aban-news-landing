@@ -1,0 +1,570 @@
+{
+ "id": "gid://shopify/Product/16815843213703",
+ "title": "Kavitations- und Ultraschall-Körperpflegegerät",
+ "handle": "kavitations-und-ultraschall-korperpflegegerat-0c0d72",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die Hautpflege und Körpermassage zu Hause nutzt du dieses elektronische Pflegegerät. Das Gerät arbeitet mit Ultraschallwellen sowie einer EMS-Funktion mit weichen Elektroden-Pads. Zudem verfügt es über LED-Licht in zwei Farben zur Anwendung auf der Haut.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Rotes LED-Licht mit 620–630 nm</li>\n<li>Blaues LED-Licht integriert</li>\n<li>EMS-Funktion mit weichen Pads</li>\n<li>Ultraschall-Massagefunktion</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19796945666439",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714255239",
+     "name": "EU OPP-Beutel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714288007",
+     "name": "US OPP-Beutel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714320775",
+     "name": "US 2-Stlg."
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714353543",
+     "name": "UK 2-Stlg."
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714386311",
+     "name": "EU 2-Stlg."
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714419079",
+     "name": "UK OPP-Beutel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714451847",
+     "name": "AU OPP-Beutel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714484615",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239714517383",
+     "name": "AU 2-Stlg."
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68614489866631",
+   "title": "EU OPP-Beutel",
+   "sku": "CJBJMRPF00060-EU OPP bag",
+   "position": 1,
+   "price": "89.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU OPP-Beutel"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706763104647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773058951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "70.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489899399",
+   "title": "US OPP-Beutel",
+   "sku": "CJBJMRPF00060-US OPP bag",
+   "position": 2,
+   "price": "89.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "US OPP-Beutel"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706763104647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773091719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "70.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489932167",
+   "title": "US 2-Stlg.",
+   "sku": "CJBJMRPF00060-US 2PC",
+   "position": 3,
+   "price": "114.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "US 2-Stlg."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706762973575"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773124487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "90.46"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489964935",
+   "title": "UK 2-Stlg.",
+   "sku": "CJBJMRPF00060-UK 2PC",
+   "position": 4,
+   "price": "114.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK 2-Stlg."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706762973575"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773157255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "90.46"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489997703",
+   "title": "EU 2-Stlg.",
+   "sku": "CJBJMRPF00060-EU 2PC",
+   "position": 5,
+   "price": "114.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU 2-Stlg."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706762973575"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773190023",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "90.46"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614490030471",
+   "title": "UK OPP-Beutel",
+   "sku": "CJBJMRPF00060-UK OPP bag",
+   "position": 6,
+   "price": "89.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "UK OPP-Beutel"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706763104647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773222791",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "70.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614490063239",
+   "title": "AU OPP-Beutel",
+   "sku": "CJBJMRPF00060-AU OPP bag",
+   "position": 7,
+   "price": "89.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "AU OPP-Beutel"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706763104647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773255559",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "70.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614490096007",
+   "title": "EU",
+   "sku": "CJBJMRPF00060-EU",
+   "position": 8,
+   "price": "89.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706763104647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773288327",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "70.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614490128775",
+   "title": "AU 2-Stlg.",
+   "sku": "CJBJMRPF00060-AU 2PC",
+   "position": 9,
+   "price": "114.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "AU 2-Stlg."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706762973575"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568773321095",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "90.46"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

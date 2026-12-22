@@ -1,0 +1,1621 @@
+{
+ "id": "gid://shopify/Product/16733173973383",
+ "title": "Aromatherapie-Lampe mit Duftkerzenmelter",
+ "handle": "aromatherapie-lampe-mit-duftkerzenmelter-610700",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für entspannte Abende im Wohnzimmer sorgt diese Lampe mit integriertem Duftkerzenmelter. Sie verfügt über zwei Glühbirnen, die gleichzeitig betrieben werden können.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Zwei Glühbirnen</li>\n<li>Mehrere Steckertypen</li>\n<li>Verschiedene Farbvarianten</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 1 kg</li>\n<li>\n<strong>Spannung:</strong> ≤36V</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19699817906567",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721541878151",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721541910919",
+     "name": "EU"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19702045409671",
+   "name": "Farbe",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721541943687",
+     "name": "Schwarz mit Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721541976455",
+     "name": "Schwarz mit Gold"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721542009223",
+     "name": "Bronze mit Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721542041991",
+     "name": "Bronze mit Gold"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721542074759",
+     "name": "Weiss mit Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721542107527",
+     "name": "Weiss mit Gold"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19702045442439",
+   "name": "Modell",
+   "position": 3,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59721542140295",
+     "name": "Standard-Schalter"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59721542173063",
+     "name": "Timer-Schalter"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68311592108423",
+   "title": "CN / Schwarz mit Schwarz / Standard-Schalter",
+   "sku": "CJSN279864314NM",
+   "position": 1,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847140231"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397022087",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592141191",
+   "title": "CN / Schwarz mit Schwarz / Timer-Schalter",
+   "sku": "CJSN279864315OL",
+   "position": 2,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847336839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397054855",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592173959",
+   "title": "CN / Schwarz mit Gold / Standard-Schalter",
+   "sku": "CJSN279864316PK",
+   "position": 3,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847205767"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397087623",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592206727",
+   "title": "CN / Schwarz mit Gold / Timer-Schalter",
+   "sku": "CJSN279864317QJ",
+   "position": 4,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847271303"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397120391",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592239495",
+   "title": "CN / Bronze mit Schwarz / Standard-Schalter",
+   "sku": "CJSN279864318RI",
+   "position": 5,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847238535"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397153159",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592272263",
+   "title": "CN / Bronze mit Schwarz / Timer-Schalter",
+   "sku": "CJSN279864319SH",
+   "position": 6,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847467911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397185927",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592305031",
+   "title": "CN / Bronze mit Gold / Standard-Schalter",
+   "sku": "CJSN279864320TG",
+   "position": 7,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847402375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397218695",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592337799",
+   "title": "CN / Bronze mit Gold / Timer-Schalter",
+   "sku": "CJSN279864321UF",
+   "position": 8,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847369607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397251463",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592370567",
+   "title": "CN / Weiss mit Schwarz / Standard-Schalter",
+   "sku": "CJSN279864322VE",
+   "position": 9,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847304071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397284231",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592403335",
+   "title": "CN / Weiss mit Schwarz / Timer-Schalter",
+   "sku": "CJSN279864323WD",
+   "position": 10,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847435143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397316999",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592436103",
+   "title": "CN / Weiss mit Gold / Standard-Schalter",
+   "sku": "CJSN279864324XC",
+   "position": 11,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847533447"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397349767",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592468871",
+   "title": "CN / Weiss mit Gold / Timer-Schalter",
+   "sku": "CJSN279864325YB",
+   "position": 12,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847107463"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397382535",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592501639",
+   "title": "EU / Schwarz mit Schwarz / Standard-Schalter",
+   "sku": "CJSN279864326ZA",
+   "position": 13,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847140231"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397415303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592534407",
+   "title": "EU / Schwarz mit Schwarz / Timer-Schalter",
+   "sku": "CJSN279864327AZ",
+   "position": 14,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847336839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397448071",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592567175",
+   "title": "EU / Schwarz mit Gold / Standard-Schalter",
+   "sku": "CJSN279864328BY",
+   "position": 15,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847205767"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397480839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592599943",
+   "title": "EU / Schwarz mit Gold / Timer-Schalter",
+   "sku": "CJSN279864329CX",
+   "position": 16,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847271303"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397513607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592632711",
+   "title": "EU / Bronze mit Schwarz / Standard-Schalter",
+   "sku": "CJSN279864330DW",
+   "position": 17,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847238535"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397546375",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592665479",
+   "title": "EU / Bronze mit Schwarz / Timer-Schalter",
+   "sku": "CJSN279864331EV",
+   "position": 18,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847467911"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397579143",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592698247",
+   "title": "EU / Bronze mit Gold / Standard-Schalter",
+   "sku": "CJSN279864332FU",
+   "position": 19,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847402375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397611911",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592731015",
+   "title": "EU / Bronze mit Gold / Timer-Schalter",
+   "sku": "CJSN279864333GT",
+   "position": 20,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Bronze mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847369607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397644679",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592763783",
+   "title": "EU / Weiss mit Schwarz / Standard-Schalter",
+   "sku": "CJSN279864334HS",
+   "position": 21,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847304071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397677447",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592796551",
+   "title": "EU / Weiss mit Schwarz / Timer-Schalter",
+   "sku": "CJSN279864335IR",
+   "position": 22,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847435143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397710215",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592829319",
+   "title": "EU / Weiss mit Gold / Standard-Schalter",
+   "sku": "CJSN279864336JQ",
+   "position": 23,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Standard-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847533447"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397742983",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.23"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68311592862087",
+   "title": "EU / Weiss mit Gold / Timer-Schalter",
+   "sku": "CJSN279864337KP",
+   "position": 24,
+   "price": "37.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Timer-Schalter"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78174847107463"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70251397775751",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.91"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,790 @@
+{
+ "id": "gid://shopify/Product/16808312930695",
+ "title": "Dimmbarer Make-up-Spiegel mit 3-Farben-LED",
+ "handle": "dimmbarer-make-up-spiegel-mit-3-farben-led-629600",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "such-schminkspiegel",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für das tägliche Make‑up sorgt dieser Spiegel mit einstellbarer Beleuchtung. Er verfügt über ein hochauflösendes Glas und ein ABS‑Rahmen. Die LED‑Leuchten bieten drei Farbtemperaturen. Der Spiegel lässt sich an der Wand montieren oder auf einem Tisch platzieren. Er ist in den Grössen 43 × 50 cm, 53 × 60 cm, 43 × 43 cm und 53 × 53 cm erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>ABS‑Rahmen für Langlebigkeit</li>\n<li>Glasspiegel mit hoher Auflösung</li>\n<li>LED‑Licht in drei Farboptionen</li>\n<li>Wand‑ oder Tischmontage möglich</li>\n<li>Vier verfügbare Grössen</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Material:</strong> Glas</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19786878681479",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251470215",
+     "name": "43x50cm Weißer Sockel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251502983",
+     "name": "53x60cm Weißer Sockel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251535751",
+     "name": "43x50cm Schwarzer Sockel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251568519",
+     "name": "53x60cm Schwarzer Sockel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251601287",
+     "name": "43x43cm Ohne Sockel Hängend"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251634055",
+     "name": "53x53cm Ohne Sockel Hängend"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19787097244039",
+   "name": "Ausführung 2",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251666823",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60208251699591",
+     "name": "Mit Konversionsstecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68575256871303",
+   "title": "43x50cm Weißer Sockel / CN",
+   "sku": "CJYD376444801AZ",
+   "position": 1,
+   "price": "98.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "43x50cm Weißer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121713031"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528806977927",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "76.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575256904071",
+   "title": "53x60cm Weißer Sockel / CN",
+   "sku": "CJYD376444802BY",
+   "position": 2,
+   "price": "100.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "53x60cm Weißer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121713031"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807010695",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "78.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575256936839",
+   "title": "43x50cm Schwarzer Sockel / CN",
+   "sku": "CJYD376444803CX",
+   "position": 3,
+   "price": "98.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "43x50cm Schwarzer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665008742791"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807043463",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "76.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575256969607",
+   "title": "53x60cm Schwarzer Sockel / CN",
+   "sku": "CJYD376444804DW",
+   "position": 4,
+   "price": "100.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "53x60cm Schwarzer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78665008742791"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807076231",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "78.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257002375",
+   "title": "43x43cm Ohne Sockel Hängend / CN",
+   "sku": "CJYD376444805EV",
+   "position": 5,
+   "price": "98.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "43x43cm Ohne Sockel Hängend"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121876871"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807108999",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "73.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257035143",
+   "title": "53x53cm Ohne Sockel Hängend / CN",
+   "sku": "CJYD376444806FU",
+   "position": 6,
+   "price": "98.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "53x53cm Ohne Sockel Hängend"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121876871"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807141767",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "76.6"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257067911",
+   "title": "43x43cm Ohne Sockel Hängend / Mit Konversionsstecker",
+   "sku": "CJYD376444807GT",
+   "position": 7,
+   "price": "98.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "43x43cm Ohne Sockel Hängend"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Mit Konversionsstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121745799"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807174535",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "74.39"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257100679",
+   "title": "43x50cm Schwarzer Sockel / Mit Konversionsstecker",
+   "sku": "CJYD376444808HS",
+   "position": 8,
+   "price": "99.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "43x50cm Schwarzer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Mit Konversionsstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121581959"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807207303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "77.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257133447",
+   "title": "43x50cm Weißer Sockel / Mit Konversionsstecker",
+   "sku": "CJYD376444809IR",
+   "position": 9,
+   "price": "99.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "43x50cm Weißer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Mit Konversionsstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121680263"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807240071",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "77.58"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257166215",
+   "title": "53x53cm Ohne Sockel Hängend / Mit Konversionsstecker",
+   "sku": "CJYD376444810JQ",
+   "position": 10,
+   "price": "99.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "53x53cm Ohne Sockel Hängend"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Mit Konversionsstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121745799"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807272839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "77.21"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257198983",
+   "title": "53x60cm Schwarzer Sockel / Mit Konversionsstecker",
+   "sku": "CJYD376444811KP",
+   "position": 11,
+   "price": "101.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "53x60cm Schwarzer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Mit Konversionsstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121581959"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807305607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "78.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68575257231751",
+   "title": "53x60cm Weißer Sockel / Mit Konversionsstecker",
+   "sku": "CJYD376444812LO",
+   "position": 12,
+   "price": "101.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "53x60cm Weißer Sockel"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Mit Konversionsstecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78664121680263"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70528807338375",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "78.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,932 @@
+{
+ "id": "gid://shopify/Product/16767473713543",
+ "title": "Dampf-Gellack-Entfernungsgerät · 16 cm",
+ "handle": "dampf-gellack-entfernungsgerat-16-cm-2fddd8",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "maniküre",
+  "naegel",
+  "nagel",
+  "nageldesign",
+  "neuheit",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Nageldesign",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die schnelle Entfernung von ausgehärtetem Nagel-Gellack zu Hause oder im Salon. Das Gerät arbeitet mit Dampf und entfernt den Lack in 5 bis 10 Sekunden von 5 Fingern gleichzeitig. Die Abmessungen betragen 16 × 12 × 10 cm. Das Gehäuse besteht aus PP. Die Bedienung erfolgt per Knopfdruck. Die Finger haben dabei keinen direkten Kontakt mit Entfernerflüssigkeit.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Funktioniert mit weltweiter Spannung</li>\n<li>Für alle Hauttypen ohne Allergien geeignet</li>\n<li>Schont die Hände beim Abtragen</li>\n<li>Umweltfreundliches Prinzip ohne Chemie am Finger</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Material:</strong> Kunststoff</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19739516535175",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613164423",
+     "name": "Schwarz EU und Silber"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613197191",
+     "name": "Weiss Set EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613229959",
+     "name": "Weiss US 2Stk."
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613262727",
+     "name": "Weiss EU Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613295495",
+     "name": "Weiss EU und Silber"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613328263",
+     "name": "Weiss EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613361031",
+     "name": "Schwarz US und Silber"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613393799",
+     "name": "Schwarz UK und Silber"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613426567",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613459335",
+     "name": "Schwarz EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613492103",
+     "name": "Weiss AU und Silber"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613524871",
+     "name": "Weiss UK und Silber"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613557639",
+     "name": "Schwarz Set EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613590407",
+     "name": "Weiss US und Silber"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118613623175",
+     "name": "Schwarz AU und Silber"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462159888775",
+   "title": "Schwarz EU und Silber",
+   "sku": "CJBJZJMJ00001-Black EU And Silver",
+   "position": 1,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz EU und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545790855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687574919",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462159921543",
+   "title": "Weiss Set EU",
+   "sku": "CJBJZJMJ00001-White set EU",
+   "position": 2,
+   "price": "72.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss Set EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428156559751"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687607687",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "58.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462159954311",
+   "title": "Weiss US 2Stk.",
+   "sku": "CJBJZJMJ00001-White US 2pcs",
+   "position": 3,
+   "price": "83.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss US 2Stk."
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428156592519"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687640455",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "66.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462159987079",
+   "title": "Weiss EU Set",
+   "sku": "CJBJZJMJ00001-White EU Set",
+   "position": 4,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss EU Set"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428156625287"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687673223",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.09"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160019847",
+   "title": "Weiss EU und Silber",
+   "sku": "CJBJZJMJ00001-White EU And Silver",
+   "position": 5,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss EU und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545561479"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687705991",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160052615",
+   "title": "Weiss EU",
+   "sku": "CJBJZJMJ00001-White EU",
+   "position": 6,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545528711"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687738759",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160085383",
+   "title": "Schwarz US und Silber",
+   "sku": "CJBJZJMJ00001-Black US And Silver",
+   "position": 7,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz US und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545790855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687771527",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160118151",
+   "title": "Schwarz UK und Silber",
+   "sku": "CJBJZJMJ00001-Black UK And Silver",
+   "position": 8,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz UK und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545495943"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687804295",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160150919",
+   "title": "Schwarz",
+   "sku": "CJBJZJMJ00001-Black",
+   "position": 9,
+   "price": "79.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545528711"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687837063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "63.78"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160183687",
+   "title": "Schwarz EU",
+   "sku": "CJBJZJMJ00001-Black EU",
+   "position": 10,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545725319"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687869831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.16"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160216455",
+   "title": "Weiss AU und Silber",
+   "sku": "CJBJZJMJ00001-White AU And Silver",
+   "position": 11,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss AU und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545823623"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687902599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160249223",
+   "title": "Weiss UK und Silber",
+   "sku": "CJBJZJMJ00001-White UK And Silver",
+   "position": 12,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss UK und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545889159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687935367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160281991",
+   "title": "Schwarz Set EU",
+   "sku": "CJBJZJMJ00001-Black set EU",
+   "position": 13,
+   "price": "72.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz Set EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428156658055"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405687968135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "58.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160314759",
+   "title": "Weiss US und Silber",
+   "sku": "CJBJZJMJ00001-White US And Silver",
+   "position": 14,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss US und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545889159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405688000903",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462160347527",
+   "title": "Schwarz AU und Silber",
+   "sku": "CJBJZJMJ00001-Black AU And Silver",
+   "position": 15,
+   "price": "67.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz AU und Silber"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78391545659783"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405688033671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "54.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

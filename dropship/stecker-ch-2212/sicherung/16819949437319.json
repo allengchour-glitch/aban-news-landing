@@ -1,0 +1,150 @@
+{
+ "id": "gid://shopify/Product/16819949437319",
+ "title": "Elektrische Nagelfräse mit 35'000 U/min",
+ "handle": "elektrische-nagelfrase-mit-35-000-u-min-614976",
+ "status": "ACTIVE",
+ "tags": [
+  "auswahl-nachgeruestet",
+  "cj-real",
+  "dropship",
+  "heimwerken",
+  "neu",
+  "neuheit",
+  "werkzeug"
+ ],
+ "productType": "Werkzeug & Heimwerken",
+ "descriptionHtml": "<p>Für die Maniküre, das Entfernen von Nagellack und das Peelen setzt du dieses Gerät bei der Nagelpflege ein. Der bürstenlose Motor arbeitet mit einer Drehzahl von 0 bis 35'000 Umdrehungen pro Minute. Das Gerät leistet 80 Watt bei einer Eingangsspannung von DC 24 V und 2 A. Die Verpackung misst 22,5 x 20 x 8,5 cm.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Stufenlose Drehzahlregelung bis 35'000 U/min</li>\n<li>Leistung von 80 Watt</li>\n<li>Betriebsspannung 100 bis 240 V</li>\n<li>Geräuscharmes Handstück</li>\n<li>Gehäusefarbe Weiss</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 1.1 kg</li>\n<li>\n<strong>Leistung:</strong> 80W</li>\n<li>\n<strong>Eingang:</strong> DC 24 V/2 A</li>\n<li>\n<strong>Spannung:</strong> 100 V-240 V, 50 / 60 Hz</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n<p>Gratis-Versand in der Schweiz ab CHF 50 · <strong>–10 % mit Code WELCOME10</strong></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19802120061319",
+   "name": "Typ",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60249553404295",
+     "name": "Euro-Stecker · 220 V"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60249553437063",
+     "name": "Flachstecker · 110 V"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68622840430983",
+   "title": "Euro-Stecker · 220 V",
+   "sku": "CJGJ107682401AZ",
+   "position": 1,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Typ",
+     "value": "Euro-Stecker · 220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78720211288455"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70577172676999",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1300.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68625616929159",
+   "title": "Flachstecker · 110 V",
+   "sku": "CJGJ107682402BY",
+   "position": 2,
+   "price": "106.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Typ",
+     "value": "Flachstecker · 110 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78720211255687"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70579962937735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "82.8"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1300.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

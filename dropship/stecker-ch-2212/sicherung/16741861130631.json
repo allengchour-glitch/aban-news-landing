@@ -1,0 +1,390 @@
+{
+ "id": "gid://shopify/Product/16741861130631",
+ "title": "Gesichtsmaschinen-Herstellgerät für DIY-Masken",
+ "handle": "gesichtsmaschinen-herstellgerat-fur-diy-masken-092e0f",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die individuelle Gesichtspflege zu Hause. Dieses Gerät formt aus Flüssigkeiten wie Obstsaft, Milch oder Tee automatisch eine gleichmässige Maske auf der ABS-Platte. Es entfällt das manuelle Auftragen mit einem Löffel oder die Verwendung von Papiermasken. Die Anwendung erfolgt geräuscharm über einen einzigen Ein-Tasten-Betrieb. Das System ist frei von Konservierungsstoffen, Blei und Quecksilber.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatische, gleichmässige Maskenbildung</li>\n<li>Einfache Bedienung mit einem Knopf</li>\n<li>Geräuscharmer Betrieb</li>\n<li>Frei von Blei und Quecksilber</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> 1010g</li>\n<li>\n<strong>Masse:</strong> 25 × 30 × 15cm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19710066557319",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118756884871",
+     "name": "Milchpumpe UK Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118756917639",
+     "name": "Milchpumpe AU Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118756950407",
+     "name": "Milchpumpe EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118756983175",
+     "name": "Milchpumpe US Set"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118757015943",
+     "name": "Proteinkapseln"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118757048711",
+     "name": "Milchpumpe EU Set"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462325498247",
+   "title": "Milchpumpe UK Set",
+   "sku": "CJBJMRPF00037-Nursing machine UK set",
+   "position": 1,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Milchpumpe UK Set"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428343992711"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405854527879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462325531015",
+   "title": "Milchpumpe AU Set",
+   "sku": "CJBJMRPF00037-Nursing machine AU set",
+   "position": 2,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Milchpumpe AU Set"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428344025479"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405854560647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462325563783",
+   "title": "Milchpumpe EU",
+   "sku": "CJBJMRPF00037-Nursing machine EU",
+   "position": 3,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Milchpumpe EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78227551158663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405854593415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "49.67"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462325596551",
+   "title": "Milchpumpe US Set",
+   "sku": "CJBJMRPF00037-Nursing machine US set",
+   "position": 4,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Milchpumpe US Set"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428344058247"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405854626183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462325629319",
+   "title": "Proteinkapseln",
+   "sku": "CJBJMRPF00037-Protein capsules",
+   "position": 5,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Proteinkapseln"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78227551027591"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405854658951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.66"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462325662087",
+   "title": "Milchpumpe EU Set",
+   "sku": "CJBJMRPF00037-Nursing machine EU set",
+   "position": 6,
+   "price": "66.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Milchpumpe EU Set"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428344091015"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405854691719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

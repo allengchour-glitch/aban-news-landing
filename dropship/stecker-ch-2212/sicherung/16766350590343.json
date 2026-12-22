@@ -1,0 +1,151 @@
+{
+ "id": "gid://shopify/Product/16766350590343",
+ "title": "Haarstyler zum Glätten & Locken, 25 W",
+ "handle": "haarstyler-zum-glatten-locken-25-w-664800",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "stecker-eu-sku",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für schnelles Styling am Morgen oder vor dem Ausgehen bringst du mit diesem Gerät Volumen, Glätte oder Locken ins Haar. Der Styler arbeitet mit einem Turmalin-Keramik-Heizelement und einer Leistung von 25 W. Die Betriebsspannung liegt bei 110–240 V. Eine mehrstufige Temperaturregelung erlaubt die Anpassung an verschiedene Haartypen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Turmalin-Keramik für gleichmässige Wärmeverteilung</li>\n<li>Glätten, Locken und Volumen in einem Gerät</li>\n<li>Universell einsetzbar bei 110–240 V</li>\n<li>Schnelle Aufheizzeit für zeitsparendes Styling</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 289 g</li>\n<li>\n<strong>Leistung:</strong> 25W</li>\n<li>\n<strong>Spannung:</strong> 110-240V</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19738228425095",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118620537223",
+     "name": "CN"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118620569991",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462170112391",
+   "title": "CN",
+   "sku": "CJJF377056501AZ",
+   "position": 1,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "DENY",
+   "availableForSale": false,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "CN"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78384723296647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405697798535",
+    "tracked": true,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462170145159",
+   "title": "EU",
+   "sku": "CJJF377056502BY",
+   "position": 2,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78384723296647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405697831303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}
