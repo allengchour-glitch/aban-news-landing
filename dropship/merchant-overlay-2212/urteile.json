@@ -1,0 +1,66 @@
+[
+ {
+  "handle": "automatischer-trinkbrunnen-mit-sensor-2-8-l-cb8631",
+  "media": "56934279",
+  "methode": "fill",
+  "region": [
+   0,
+   0.01,
+   0.51,
+   0.12
+  ],
+  "pad": 6
+ },
+ {
+  "handle": "automatischer-trinkbrunnen-mit-sensor-2-8-l-cb8631",
+  "media": "56901511",
+  "methode": "fill",
+  "region": [
+   0,
+   0.01,
+   0.51,
+   0.1
+  ],
+  "pad": 6
+ },
+ {
+  "handle": "elektrisches-gesichtspflegegerat-mit-radiofreq-665920",
+  "media": "23668871",
+  "methode": "fill",
+  "region": [
+   0.1,
+   0.01,
+   0.95,
+   0.09
+  ],
+  "pad": 6,
+  "kor": [
+   {
+    "box": [
+     60,
+     690,
+     780,
+     775
+    ],
+    "farbe_aus": [
+     5,
+     700,
+     50,
+     760
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "treppenmassstab-aus-edelstahl-608400",
+  "media": "22125959",
+  "methode": "tausch",
+  "ersatz": "19307911"
+ },
+ {
+  "handle": "treppenmassstab-aus-edelstahl-608400",
+  "media": "22158727",
+  "methode": "tausch",
+  "ersatz": "19307911"
+ }
+]
