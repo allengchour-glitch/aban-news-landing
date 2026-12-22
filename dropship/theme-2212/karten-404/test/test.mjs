@@ -1,0 +1,26 @@
+import {motor,PR} from './rend.mjs'; import fs from 'fs';
+const [,,D]=process.argv; const T=JSON.parse(fs.readFileSync(D+'/daten.json'));
+const txt=h=>h.replace(/<span class="visually-hidden">.*?<\/span>/gs,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const alt=motor(D+'/live'),neu=motor(D+'/check'),fr=motor(D+'/check','fr'),it=motor(D+'/check','it');
+let ok=0,f=[];const p=(n,i,s)=>{i===s?ok++:f.push(`${n}: «${i}» ≠ «${s}»`)};
+for(const h of ['kuchenhelfer-set-teakholz-600600','keramik-kaffeeset-mit-kanne-4-tassen-tablett-962112','intelligente-led-lampe-567488'])console.log(h,'| alt',txt(alt(PR,{p:T[h]})),'| neu',txt(neu(PR,{p:T[h]})),'|',txt(fr(PR,{p:T[h]})),'|',txt(it(PR,{p:T[h]})));
+const V=(price,c=null,a=true)=>({price,compare_at_price:c,available:a,quantity_price_breaks:[]});
+const P=(vs,x={})=>{const av=vs.filter(v=>v.available),ps=vs.map(v=>v.price);return{handle:'x',url:'/products/x',variants:vs,price_min:Math.min(...ps),price_max:Math.max(...ps),price_varies:new Set(ps).size>1,selected_or_first_available_variant:av[0]||vs[0],...x}};
+const n=(pr,g)=>txt(neu(PR,{p:pr},g));
+p('ein Preis',n(P([V(1000),V(1000)])),'CHF 10.00');
+p('ab',n(P([V(2000),V(1000)])),'Ab CHF 10.00');
+p('tiefste nicht kaufbar',n(P([V(2000),V(1000,null,false),V(1500)])),'Ab CHF 15.00');
+p('nur ein kaufbarer Preis',n(P([V(2000),V(1000,null,false)])),'CHF 20.00');
+p('nichts kaufbar = alt',n(P([V(2000,null,false),V(1000,null,false)])),'CHF 20.00');
+p('Rabatt der tiefsten',n(P([V(2000,3000),V(1000,1400)])),'Ab CHF 10.00 Ab CHF 10.00 CHF 14.00');
+p('kein Streichpreis der ersten',n(P([V(2000,3000),V(1000)])),'Ab CHF 10.00');
+p('über 4x = alt',n(P([V(4001),V(1000)])),'CHF 40.01');
+p('genau 4x',n(P([V(4000),V(1000)])),'Ab CHF 10.00');
+const pr=P([V(2000),V(1000)]);
+p('Produktseite Hauptpreis',n(pr,{template:{name:'product'},product:pr}),'CHF 20.00');
+p('Empfehlung auf Produktseite',n(pr,{template:{name:'product'},product:{handle:'y'}}),'Ab CHF 10.00');
+p('Variante per Filter gewählt',n({...pr,selected_variant:{url:'/products/x?variant=1'}}),'CHF 20.00');
+p('Suche ohne Filter',n({...pr,selected_variant:{url:'/products/x?variant=1'}},{template:{name:'search'},search:{filters:[]}}),'Ab CHF 10.00');
+let ch=0,N=0;for(const h in T)if(T[h].variants){N++;const a=txt(alt(PR,{p:T[h]})),b=n(T[h]);if(a!==b)ch++;const av=T[h].variants.filter(v=>v.available);if(av.length){const lo=Math.min(...av.map(v=>v.price));if(b.includes('Ab '))p(h,b.startsWith('Ab CHF '+(lo/100).toFixed(2)),true);else p(h,a,b)}}
+console.log('echte Produkte',N,'geändert',ch,'ok',ok,'FEHLER',f);
+const big=P(Array.from({length:100},(_,i)=>V(1000+i)));let t=performance.now();for(let i=0;i<500;i++)alt(PR,{p:big});const a=performance.now()-t;t=performance.now();for(let i=0;i<500;i++)neu(PR,{p:big});console.log('ms/Karte bei 100 Varianten (liquidjs, nur Verhältnis) alt',(a/500).toFixed(2),'neu',((performance.now()-t)/500).toFixed(2));

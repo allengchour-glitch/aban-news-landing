@@ -17,14 +17,14 @@ Quelle EU: Verordnung (EG) Nr. 1223/2009, konsolidierte Fassung 01.09.2025 (CELE
 Begründung in Verordnung (EU) Nr. 1197/2013, Erwägungsgrund 10: «Um jedoch jegliches Risiko im Zusammenhang mit der Selbstanwendung von Wimpernfärbemitteln durch Verbraucher zu vermeiden, sollten sie nur für die gewerbliche Verwendung zulässig sein.» Für Wimpernwellmittel sagt Verordnung (EU) 2015/1190, Erwägungsgrund 10, dasselbe.
 
 Schweiz:
-- **LGV (SR 817.02) Art. 54 Abs. 2:** Stoffe aus Anhang III sind «nur unter den dort festgelegten Verwendungs- und Anwendungseinschränkungen und unter Angabe der dort festgelegten Warnhinweise erlaubt». Gelesen in der Fassung 01.02.2024; die Fassung 01.07.2025 liess sich nicht abrufen.
+- **LGV (SR 817.02) Art. 54 Abs. 2:** Stoffe aus Anhang III sind «nur unter den dort festgelegten Verwendungs- und Anwendungseinschränkungen und unter Angabe der dort festgelegten Warnhinweise erlaubt». Geprüft in der geltenden Fassung 01.07.2025 und in der ab 01.01.2027 (Fedlex, wortgleich).
 - **VKos (SR 817.023.31, Stand 01.01.2026) Art. 7** weicht von Eintrag 12 nur bei Zahnaufhellern ab. Für Wimpern gilt der EU-Eintrag unverändert. Der Verweis auf Anhang III steht in der LGV, nicht in der VKos.
 
 **Augenbrauen:** Die Einleitung zu den Anhängen II bis VI (Buchstabe c) definiert «Haarmittel» als Mittel für «das Haupthaar oder die Gesichtsbehaarung mit Ausnahme der Wimpern». Reine Augenbrauenfarbe ist damit nicht nur gewerblich zulässig (bis 12 % H2O2) und **kein Treffer**. Enthält sie p-Phenylendiamin, verlangt das Etikett für die allgemeine Verwendung allerdings «Nicht zur Färbung von Wimpern und Augenbrauen verwenden».
 
 **Was die Quelle nicht trägt:**
 1. Die Einschränkung gilt der *Verwendung* und dem *Etikett*, ein wörtliches Verkaufsverbot an Private steht nicht da. Die dänische Umweltbehörde sagt laut Forbrugerrådet Tænk, das Kosmetikrecht regle den Verkauf nicht; der Verbraucherrat hält solche Sets trotzdem für nicht verkäuflich an Private, zwei Händler nahmen sie heraus (taenk.dk). Unser Shop verkauft nur an Private und bewarb die Sets «für zu Hause», also genau die ausgeschlossene Selbstanwendung.
-2. Die Einschränkung hängt am *Stoff*. CJ nennt bei keinem Set die Inhaltsstoffe. Bei Farbe mit Entwickler und bei «Perm + Fixation/Neutralizer» sind die Stoffe zu erwarten (die geprüften dänischen Sets enthielten alle Wasserstoffperoxid), belegt sind sie je Produkt nicht.
+2. Die Einschränkung hängt am *Stoff*. Bei unseren Sets nennt CJ keine Inhaltsstoffe. **Beleg aus der gleichen Produktgruppe (Prüfer, 22.12.):** CJ A7099708-… («Eyelash & Brow Lift Kit») nennt für «Perm» Mercaptoacetic acid (= Thioglycolsäure) und für «Fixation» Natriumbromat; auf der Packung von CJ 1694227805116452864 («Eyelash & Eyebrow Tint») steht «For professional only». Bei Farbe mit Entwickler und bei «Perm + Fixation/Neutralizer» sind die Stoffe zu erwarten (die geprüften dänischen Sets enthielten alle Wasserstoffperoxid), belegt sind sie je Produkt nicht.
 
 **Empfehlung:** Sperre behalten, **auch die vier Entwürfe vom Morgen nicht zurücknehmen**. Rücknahme eines Produkts nur mit Inhaltsstoffliste ohne Thioglycolsäure, Wasserstoffperoxid und Oxidationsfarben. «3D Augenbrauen Gel Set» kann zurück, wenn es als reine Augenbrauenfarbe beschrieben wird und die Packung das hergibt.
 
@@ -34,8 +34,8 @@ Schweiz:
 |---|---|---|
 | Regel | `data/erotik_regel.json` → `text_regel` | `data/wimpernchemie_regel.json` |
 | Code | `erotik_regel.py:ist_erotik_text`, `erotik_regel.mjs:istErotikText` (in `erotikTor`) | `automation/lib/wimpernchemie_tor.mjs` (eine Fassung, Wache über `--stdin`) |
-| Kanarien | `data/erotik_text_kanarien.json`, 21/21 | `data/wimpernchemie_kanarien.json`, 66/66 |
-| Mutationsprobe | 12/12, Wache 19/19 | Tor 33/33, Wache 10/10, Importer 6/6 |
+| Kanarien | `data/erotik_text_kanarien.json`, 21/21 | `data/wimpernchemie_kanarien.json`, 89/89 |
+| Mutationsprobe | 12/12, Wache 19/19 | Tor 47/47, Wache 10/10, Importer 6/6 |
 | Importer | Anlege-Tor bekommt Shop-Text und CJ-Text | Listen-Tor (CJ-Name, ohne CJ-Punkte) und Anlege-Tor |
 | Verhalten der 3 Importer (Attrappe) | ok, neuer Fall `T-ANLEGE-TEXT` | ok, Gegenprobe Augenbrauenfarbe, Mascara, falsche Wimpern werden angelegt |
 
@@ -63,7 +63,7 @@ Auf Entwurf (15), Tag `wimpernchemie-nur-fachpersonal`:
 - `EROTIK` (bestehend) sucht «offener Schritt» u. ä. live per Shopify-Volltext und prüft die Beschreibung. Findet die Suche eine bekannte Sonde nicht, meldet sie «unklar» statt «ok».
 - Neu `WIMPERNCHEMIE` (alle aktiven Wimpern-Produkte live) und vier Testzeilen.
 
-**Grenzen:** Neutrale Titel und Texte, bei denen nur das Bild die Chemie zeigt, erkennt die Regel nicht; fünf solche Fälle stehen als Einzelurteil (gid) in der Regel, ein neuer gleichartiger käme durch. Belegter CJ-Name, der nicht trifft: «Doll Perm Styling Suit Electric Perm Eyelashes Suit». `cj_gaps_import.mjs`, `dropship/cj_autopilot.mjs` und `premium_import.mjs` haben weder das Wimpern-Tor noch die Textprüfung.
+**Grenzen:** Neutrale Titel und Texte, bei denen nur das Bild die Chemie zeigt, erkennt die Regel nicht; fünf solche Fälle stehen als Einzelurteil (gid) in der Regel, ein neuer gleichartiger käme durch. `cj_gaps_import.mjs`, `dropship/cj_autopilot.mjs` und `premium_import.mjs` haben weder das Wimpern-Tor noch die Textprüfung.
 
 ## 5. Rückweg
 ```
@@ -71,3 +71,8 @@ NUR=<gid,gid|alle> python3 automation/wimpernchemie_wache.py --zurueck          
 SCHARF=1 NUR=<gid,gid|alle> python3 automation/wimpernchemie_wache.py --zurueck   # Status + Tag wie vorher, zurückgelesen
 ```
 Sicherung: `dropship/importtore-2212/wimpernchemie_sicherung.jsonl`. Die vier Entwürfe vom Morgen: `dropship/merchant-overlay-2212/wimpernchemie_vorher.json`, `wimpernfarbe_vorher.json`. Erotik-Textregel abschalten: Block `text_regel` in `data/erotik_regel.json` entfernen (der Test wird dann rot). Wimpern-Tor abschalten: die zwei Zeilen `wimpernTor(` je Importer entfernen.
+
+## 6. Prüfung durch einen zweiten Lauf (22.12.2026)
+- 682 CJ-Artikel aus acht Suchbegriffen gegen das Tor gehalten, 8 Datenblätter und 5 Bildreihen gelesen (16 CJ-Aufrufe). **Lücke gefunden und geschlossen:** vier echte Farb-/Dauerwell-Sets wären angelegt worden, weil ihr schlecht übersetzter Name «Mascara» oder «Electric» trägt oder die Chemie gar nicht nennt (1694227805116452864, 1788743127885426688, 8AEF8B1B-…, 10DC483A-…; keines ist im Shop). Neue Klassen `cj_farbset` und `cj_wellset`, dazu «LashLift» und drei Chemiewörter. Mit der alten Regel legen cj_category_fill und cj_trending_import alle vier an, mit der neuen keiner der drei Importer.
+- Drei Fehlalarme an der CJ-Liste behoben (zwei Geräte, ein Pad-Kleber).
+- Bestand mit eigenem Muster über 67'878 Produkte: dieselben 17 Treffer, kein weiterer. Alle 15 Entwürfe live zurückgelesen und im Bild bestätigt; 15502064714113 zeigt nur Augenbrauenfarbe, gesperrt ist es wegen Titel und CJ-Name («Eyelash Eyebrow»).

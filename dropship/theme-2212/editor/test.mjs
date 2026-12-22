@@ -20,7 +20,7 @@ for (const ziel of ziele) {
     return f0.apply(this, arguments); }; });
   await c.route('https://res.cloudinary.com/dwyi6kkrl/image/upload/**', r => { const m = /lxtest\/(\d+)/.exec(r.request().url()); return m ? r.fulfill({ body: hoch[+m[1]], contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }) : r.continue(); });
   await c.route('**/__lx/*.js', r => r.fulfill({ path: H + '/neu/' + r.request().url().split('/').pop(), contentType: 'application/javascript' }));
-  if (modus === 'neu') await c.route(u => u.pathname.includes('/products/'), async r => {
+  if (modus === 'neu') await c.route(u => /^\/(fr\/|it\/)?products\//.test(u.pathname), async r => {
     if (r.request().resourceType() !== 'document') return r.continue();
     const a = await r.fetch(); let t = await a.text(); const d = /\/lspod-designer-v6-6\.4\.0-tasse1-/.test(t) ? 'lspod-designer-v6-6.4.0-tasse1-lx1.js' : 'lspod-designer-v6-6.4.0-lx1.js';
     const n = t.replace(/(<script src="[^"]*lspod-designer-v5-safe\.js[^>]*><\/script>)/, '$1<script src="/__lx/' + d + '" defer></script>'); if (n === t) throw new Error('Anker fehlt: HTTP ' + a.status() + ' ' + r.request().url() + ' ' + t.length + ' ' + t.slice(0, 200));
@@ -48,7 +48,9 @@ for (const ziel of ziele) {
     await text('Für Oma'); let st = await stand(); L('Vorgabe', st); P('Vorgabefarbe', st[0].endsWith(neu && dunkel ? '#ffffff' : '#111111'));
     L('nur Text', await druck());
     await foto(); st = await stand(); const dr = await druck(); L('Text dann Foto', [st, dr]); P(neu ? 'Text sichtbar' : 'Fehler 1 nachgestellt (Text weg)', neu ? dr.textPixel > 500 : dr.textPixel === 0); P('Foto gewählt', st.includes('image*'));
-    await d.locator('.lsp6-stage').first().scrollIntoViewIfNeeded(); await s.screenshot({ path: `${BILDER}/${modus}-${kurz}-editor.png` });
+    await d.locator('.lsp6-stage').first().scrollIntoViewIfNeeded(); await s.waitForTimeout(300);
+    const oben = await api(() => { const k = [...document.querySelectorAll('.lsp6-layer')].map(x => ({ x, z: +getComputedStyle(x).zIndex || 0, t: !x.querySelector('img') })).sort((a, b) => a.z - b.z); return k[k.length - 1].t; });
+    P(neu ? 'Bühne: Text liegt am Bildschirm über dem gewählten Foto' : 'Bühne: Foto deckt Text zu', oben === neu); await s.screenshot({ path: `${BILDER}/${modus}-${kurz}-editor.png` });
     // Kaufweg bis zum Warenkorb; die hochgeladene Datei ist die verbindliche Druckdatei
     const vor = hoch.length; await d.locator('.lsp6-cta').first().tap(); await s.locator('.lsp6-review-accept').waitFor({ timeout: 40000 }); await s.waitForTimeout(1200); await s.screenshot({ path: `${BILDER}/${modus}-${kurz}-pruefen.png` });
     const pruef = await api(async () => { const i = document.querySelector('[data-review-print]'); return (await (await fetch(i.src)).blob()).size; });
@@ -64,11 +66,11 @@ for (const ziel of ziele) {
         await oeffnen(ziel); await text('Für Oma'); await foto(); await tap(knopf('↑ Vorne')); let x = await druck(); P('↑ Vorne deckt Text zu (wie bisher)', x.textPixel === 0 && (await stand())[1] === 'image*'); await tap(knopf('↓ Hinten')); x = await druck(); P('↓ Hinten zeigt Text', x.textPixel > 500);
         await tap(d.locator('.lsp6-layers button[aria-label="Nach oben"]')); P('▲', (await stand())[1] === 'image*'); await tap(d.locator('.lsp6-layers button[aria-label="Nach unten"]')); P('▼', (await stand())[0] === 'image*');
         await tap(knopf('Rückgängig')); P('Rückgängig', (await stand())[1].startsWith('image')); await tap(knopf('Wiederholen')); P('Wiederholen', (await stand())[0].startsWith('image'));
-        await chip('Bild'); const vorher = (await druck()).sha; await tap(knopf('S/W')); await s.waitForTimeout(2500); const sw = (await druck()).sha; await tap(knopf('Zurücksetzen')); await s.waitForTimeout(2500); const zu = await druck(); P('S/W + ↺ Zurücksetzen', sw !== vorher && zu.textPixel > 500 && (await stand())[0].startsWith('image'), [vorher, sw, zu.sha].join(' '));
+        await chip('Bild'); const vorher = (await druck()).sha; if (!(await knopf('S/W').isVisible())) await tap(d.locator('button[aria-expanded="false"]', { hasText: /Filter/ }).first()); await tap(knopf('S/W')); await s.waitForTimeout(2500); const sw = (await druck()).sha; await tap(knopf('Zurücksetzen')); await s.waitForTimeout(2500); const zu = await druck(); P('S/W + ↺ Zurücksetzen', sw !== vorher && zu.textPixel > 500 && (await stand())[0].startsWith('image'), [vorher, sw, zu.sha].join(' '));
         await s.waitForTimeout(1200); const a = await stand(); await oeffnen(ziel, false); await s.waitForTimeout(1500); const e = await stand(); P('Entwurf nach Neuladen: gleiche Reihenfolge', a.map(q => q.replace('*', '')).join() === e.map(q => q.replace('*', '')).join(), JSON.stringify(e));
       }
       // Variantenwechsel über die Farbknöpfe der Seite
-      const farbe = async f => { await s.locator(`variant-picker label:has-text("${f}"), label:has(input[value="${f}"])`).first().tap(); await s.waitForTimeout(2500); };
+      const farbe = async f => { await s.locator(`.lx-bildwahl__knopf[data-wert="${f}"]`).tap(); await s.waitForTimeout(2500); };
       if (await s.locator('input[value="Schwarz"]').count()) {
         await oeffnen(ziel); await text('Weiss-T'); await farbe('Schwarz'); P('gesetzter Text bleibt beim Wechsel', (await stand())[0] === 'T:Weiss-T:#111111');
         await text('Dunkel-T'); st = await stand(); L('neuer Text auf Schwarz', st); P('neuer Text auf Schwarz', st[1].endsWith(neu ? '#ffffff' : '#111111')); await s.screenshot({ path: `${BILDER}/${modus}-${kurz}-schwarz.png` });

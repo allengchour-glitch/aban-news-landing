@@ -19,6 +19,9 @@ def baue(quelle, ziel, paare):
 
 
 V640 = [
+    # Am Bildschirm hebt das Original die gewählte Ebene über alle anderen; das eben eingefügte Foto deckte den Text dort weiter zu, obwohl die Druckdatei stimmt.
+    ("    '.lsp6-layer.sel{z-index:600!important}',\n", "    '.lsp6-layer.sel{z-index:600!important}.lsp6-layer.sel~.lsp6-text-layer{z-index:601!important}',\n"),
+    ("el('div', { class: 'lsp6-layer', 'data-lid': e.id })", "el('div', { class: 'lsp6-layer' + (e.type === 'text' ? ' lsp6-text-layer' : ''), 'data-lid': e.id })"),
     ("  var VERSION = '6.4.0';", "  var VERSION = '6.4.0-lx1';   // 22.12.2026: 6.4.0 + Foto unter Text (ebeneHinzufuegen) + Weiss auf dunklem Stoff (standardTextFarbe)"),
     ("      ebenenAktiv().push(e);\n",
      "      // lx1: Ein neues Foto liegt unter den vorhandenen Texten (vorher deckte es sie auch in der Druckdatei zu); alles andere kommt wie bisher nach oben.\n"
@@ -38,6 +41,8 @@ V640 = [
 ]
 # Die Tasse trägt eine eigene, verkleinerte Fassung. Ihre Karten kennen keine Stofffarbe (immer weiss), darum nur Punkt 1.
 TASSE = [
+    (".lsp6-layer.sel{z-index:600!important}", ".lsp6-layer.sel{z-index:600!important}.lsp6-layer.sel~.lsp6-text-layer{z-index:601!important}"),
+    ('class:"lsp6-layer","data-lid":e.id', 'class:"lsp6-layer"+(e.type==="text"?" lsp6-text-layer":""),"data-lid":e.id'),
     ('VERSION="6.4.0-tasse.1"', 'VERSION="6.4.0-tasse.1-lx1"'),
     ("reviewAenderung(),ebenenAktiv().push(e),knotenBauen(e)",
      'reviewAenderung();var liste=ebenenAktiv(),platz=liste.length;if(e.type==="image"){for(var n=0;n<liste.length;n++)if(liste[n].type==="text"){platz=n;break}}liste.splice(platz,0,e),knotenBauen(e)'),
