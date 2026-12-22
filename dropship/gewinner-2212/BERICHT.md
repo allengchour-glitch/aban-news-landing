@@ -17,7 +17,7 @@ Rückweg für alles: `python3 zurueck.py <name>` zeigt den Plan, mit `SCHARF=1` 
 | 8 | Kupferarmband 15447581327745 | «Magnetverschluss» (falsch, es ist eine offene Spange), Varianten CBG030/026/425 | «Kupferarmband mit Magneten, offene Spange», Masse, Muster benannt, Implantat-Hinweis, keine Wirkaussage | 0 / 0 / 0; 1 Bestellung in 90 T | `arm` |
 | 9 | Katzennapf 15500928680321 | «Smarter Katzenfutterautomat», Varianten «Lithium …», Bilder mit «Protect the cervical spine» und «bacteria-proof» | «Katzennapf mit Sensordeckel, öffnet automatisch», klar «kein Timer», Volumen je Napf, 2 Bilder abgehängt | 0 / 0 / 0 | `napf` |
 
-**Erfolg nach dem Zeitplan beurteilen:** Bei 1–3 zählt der Anteil Sets in den nächsten 10 Bestellungen und die Warenkorbquote. Die Zahlen sind klein, ein Unterschied unter rund 100 Sitzungen beweist nichts.
+**Erfolg nach dem Zeitplan beurteilen:** Bei 1–3 zählt der Anteil Sets in den nächsten 10 Bestellungen und die Warenkorbquote. Bei rund 2 Bestellungen im Monat dauern 10 Bestellungen etwa 5 Monate; am 05.01. und 19.01. sind ungefähr 1 bzw. 2 Bestellungen zu erwarten, also nur Fehler suchen, keine Wirkung ablesen. Für eine Verdopplung der Warenkorbquote (rund 5 % auf 10 %) braucht es etwa 430 Sitzungen vorher und nachher.
 
 ## Zu beachten
 - **SEO-Titel des Wickels nicht angefasst.** Er ist live vollständig («Rizinusöl-Wickel Schweiz: Bauch & Nacken | LuxeStyle»), der Fehler vom 18.12. ist behoben. Er bleibt bis 18.01.2027 eingefroren.
@@ -38,3 +38,12 @@ Rückweg für alles: `python3 zurueck.py <name>` zeigt den Plan, mit `SCHARF=1` 
 3. Napf: das vorgewählte Bild trägt noch «Yellow PP bowl» (Bildbearbeitung).
 4. Täglicher Wächter für Links in Produktbeschreibungen auf Entwürfe; ob `tote_links.py` sie schon abdeckt, ist nicht abschliessend geprüft (laut Kopftext nur Seiten und Artikel).
 5. Betreiber: reines Rizinusöl ins Sortiment? Anzeigen für den Wickel im Neustart vom 26.12.? Echte Bewertungen von bisherigen Käuferinnen anfragen (Mail).
+
+## Unabhängige Prüfung 22.12.2026
+Nachgebessert mit `pruefung_nachbesserung.py` und zurückgelesen (Sicherung `sicherung/vor-pruefung/`, `zurueck.py` geht weiter auf den Stand vor allem):
+- Wickel: 6 Alt-Texte «mit Knöpfe» → «mit Knöpfen».
+- Lampe DE+FR: Krone laut Lieferantenbild 120 × 120 mm, im Text stand für beide Formen 110 × 110 mm.
+- Napf: Bild mit «60 days of use on a single charge» und Hängematte: Bild mit «Strong suction cup firmly adsorbs» durch textfreie Ausschnitte ersetzt (beides unbelegt).
+- Napf: Lieferumfang «1 Napf mit Sensordeckel, 1 Ladekabel» ergänzt, weil ein Bild zwei Näpfe zeigt.
+
+**Erwartung in Franken:** Set statt Einzelwickel bringt CHF 5–6 Umsatz, nach rund CHF 0.80 mehr Einkauf (USD 3.51 statt 2.48) etwa CHF 4–5, vor Mehrfracht. Bei 2 Bestellungen im Monat und einem Fünftel Sets sind das rund CHF 2 im Monat. Grösser wird es nur mit mehr Besuchen.

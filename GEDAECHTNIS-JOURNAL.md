@@ -20,6 +20,12 @@
 
 
 
+## 🏆 22.12.2026 · Dauerverkäufer Rizinusöl-Wickel ausgebaut (2026-12-22)
+9 Massnahmen live und abgenommen (`dropship/gewinner-2212/BERICHT.md`, Rückweg `zurueck.py`): Wickel-Text mit Set-Preis, 3 Verschlüssen und Fragen, tote Links weg, bessere Variantenbilder; Ratgeber ohne falschen Material-Eindruck; dazu Wasserwellen-Lampe, Katzenhängematte, Kupferarmband (war «Magnetverschluss», ist offene Spange), Katzennapf.
+- **Messung:** 9 von 10 Wickeln gingen mit Klett weg, 0 Sets in 90 Tagen, 4 von 6 Käufen kamen über Google, 2 über ChatGPT. Lieferant hat über 10'000 je Variante.
+- **Ehrlich gerechnet:** Der Set-Hebel bringt rund CHF 2 im Monat. **Es fehlen Besuche, nicht Überzeugung** (99 Einstiege aus CH/LI in 12 Wochen, 10 Warenkörbe). Wirkung erst nach 10 weiteren Bestellungen beurteilbar.
+- **Kombi-Angebot** (Betreiber «kombi-angebot», «ja mach live»): 2 Wickel −10 %, 3 −15 %, Workflow wf_ff8a8047-84f.
+
 ## 🛡️ 22.12.2026 · Datenblatt-Tor beim Import, 23 Reste berichtigt, zweite Titelwelle gestoppt (2026-12-22)
 - **Datenblatt-Tor** (`automation/lib/datenblatt_tor.mjs`, Regeln `automation/data/datenblatt_regel.json`): 3 CJ-Importer lesen Name und CJ-Beschreibung VOR dem Anlegen (Mithören, Sägescheibe am Winkelschleifer, Peroxid, Lungen-/Haarwuchsmittel, Blutzucker, Kindersitz, HIFU …). Tests 239/239, Mutation 168/168. 11 weitere Produkte auf Entwurf (`dropship/datenblatt-2212/entwurf.txt`). Offen: 7 unklare Fälle und Alt-Importer `cj_gaps_import.mjs`.
 - **Reste** (`dropship/reste-2212/`): 23 Produkte mit falschem Material, wirren Optionen, falschem Volumen berichtigt. 190 Widersprüche Titel/Material nur gezählt (102 Keramik als «Stein»).
