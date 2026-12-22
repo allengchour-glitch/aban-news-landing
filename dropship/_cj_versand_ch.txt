@@ -3642,3 +3642,9 @@ gid://shopify/Product/16750776385927	ok	Multifunktionaler Business-Ordner mit ka
 gid://shopify/Product/16786678874503	ok	Rucksack für digitale Kamera
 gid://shopify/Product/15447915168129	ok	Sport- & Fahrradkamera mit WLAN
 gid://shopify/Product/15480164254081	ok	Outdoor Kompass 5ATM Wasserdichte Smartwatch
+gid://shopify/Product/15504089776513	ok	Fotorucksack für digitale Spiegelreflexkameras
+gid://shopify/Product/15520398803329	ok	Holz-Armbanduhr mit Quarz- & LED-Anzeige
+gid://shopify/Product/16769094451591	ok	Mini-LED-Beamer mit USB und HDMI
+gid://shopify/Product/16776553529735	ok	LED-Partymaske mit Bluetooth-Steuerung
+gid://shopify/Product/16805527191943	ok	LED-Phototherapiegerät für Aknebehandlung
+gid://shopify/Product/16815011266951	ok	IP-Kamera 1080p mit automatischer Verfolgung

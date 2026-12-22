@@ -25115,3 +25115,4 @@ kofferraum-organizer-faltbar-619300	2604230253501610300	11	37.10	ok	landeseite
 elektrische-grillplatte-und-hot-pot-624300	2408120640001624600	3	34.54	ok	landeseite
 kuhlbox-faltbar-mit-rollen-608200	2604220852571608800	11	46.97	ok	landeseite
 eva-strandsandalen-fur-madchen-612500	2608110737221613300	16	9.78	ok	landeseite
+mini-sojamilchmaschine-fur-1-person-614000	2408120256271614200	7	14.14	ok	landeseite
