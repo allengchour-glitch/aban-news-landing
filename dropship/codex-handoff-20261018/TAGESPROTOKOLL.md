@@ -5792,3 +5792,18 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kauf und Versand | Shopify und Metricool identifiziert, Shopify bis 21.26 Uhr geprüft. Versand und Mails mit den Warnregeln verglichen. | Kaufwache offen. #1059 ohne Versandbeleg. «Bestellt» nach 13 Tagen ohne Warnzusatz. Nächster Schritt ist die Prüfung auf Versandnachweis unabhängig von der Sendungsnummer. Keine Nachricht versandt. |
 
 [LUXESTYLE_R515_20261221_WAECHTER]
+
+## 22.12.2026
+
+### 08.34 Uhr Zürich · R516 · Morgenlauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| VORLAUF und Wächter | [Alle Konflikte und UUIDs für Claude belegt](https://github.com/allengchour-glitch/aban-news-landing/blob/c3345db15fcf4b1186a19fcdb01307807e95a6be/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md). Film und Text mit zehn Shopvarianten verglichen. 40 lokale Tests bestanden. | Für die Betreiber-Seite vor 13.05 Uhr. 471855852 / 8281548802147633133 nennt CHF 14.90 für Flaschen zu CHF 22.90. Nur der Filter kostet CHF 14.90. Sperrtag auch bei der Bürste um 20.05 Uhr. Beide PENDING. Erst Entscheid und Schutz vor Löschung, Ersatz und Freigabe. Prüfer nur lokal. Printful-Sync wieder erfolgreich, Tracking 50916719284 fehlgeschlagen. |
+| SEO-KAUFWEG und MERCHANT-CH | [Uhr](https://luxestyle.ch/fr/products/business-armbanduhr-mechanisch-wasserdicht-30-666240?variant=68513061208455) 16789755593095 / 68513061208455 und [Flasche](https://luxestyle.ch/fr/products/3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264?variant=55881714696577) 15449425445249 / 55881714696577 und Filter 55881714991489 mobil geprüft. | 16 + 15 zuvor fehlende FR-Werte live ergänzt und nachgelesen. Zwei Ziele vorher und nachher. Merchant bestätigt FR-Text der Uhr, CHF 26.90 und kostenlose Einträge CH. DE-Uhr wartet auf Einzelbestätigung. Gemeinsames Flaschenbild beim Filter. GSC ohne Property. Vergleich ab 30.12. |
+| KAUFZIEL_20261220 und LX1059 | Identitäten geprüft. Shopify bis 08.00 Uhr und relevante Mails gelesen. | Kein neuer Kauf im vollständigen Fenster. #1059 ohne Versandnachweis. Ersatz #1062 auf dem Weg zum CJ-Lager. Keine neue BFS-Antwort gefunden. Keine Kontakte oder Bestelländerungen. |
+| Social | Kalender 15.–31.12., Fälligkeit und 22.–29.12. abgeglichen. Kennzahlen 15.–21.12. einmal je verfügbarer Teilmessung geprüft. | Ein fremdgeplanter TikTok PUBLISHED und 110 PENDING. Threads alle acht Tage offen. Zwölf weitere TikToks mit stummem Original. Alte Uhren-UUID jetzt Kaffeemühle. Keine eigene Veröffentlichung. |
+| Cascade und SOCIAL_WACHSTUM_1212 | Referenz, Drive und Suno A geprüft. Drehkarte mit Tonprobe und sechs Kanaltexten auf vier Breiten getestet. | Nur erster Einstieg «Was hält den Tropfen?» als Testentwurf. Auswertung erst ab 72 Stunden nach PUBLISHED. Originale A/B/C, Bildrechte und Abnahme fehlen. Kein fertiger Film. |
+| ADS-KAUFWEG, FOTOTASSE-CH und CJ-EU | Werbekonten und Uhr bis zur Varianten-ID verglichen. Fototasse geprüft. Eine DE-Probe mit dem CJ-Helfer. DNS geprüft. | Google 21.12. CHF 2.85. «interdiscount» im auslaufenden Entwurf enthalten. Keine Aktivierung. Fototasse ohne vollständige Kosten, CJ ohne Lesezugang. DNS 4/4. Klaviyo zweimal UNAUTHORIZED, aktueller Flow-Bericht und Sync offen. Tagesabrufe heute nicht wiederholen. |
+
+[LUXESTYLE_R516_20261222_MORGEN]
