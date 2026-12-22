@@ -1736,3 +1736,15 @@ slug:stahlarmband-mit-perlen
 name:futterwasserspenderkatze4farben
 pid:15448949457281
 slug:futter-wasserspender-katze-4-farben
+name:multifunktionale6in1grillgabel
+pid:16822087451015
+slug:multifunktionale-6-in-1-grillgabel
+slug:cjreel-cjjf206204301az
+pid:15448931729793
+slug:glatteisen-mit-lockenfunktion-und-kaltluft
+name:grossetragetaschemitgittermuster
+pid:15448916197761
+slug:grosse-tragetasche-mit-gittermuster
+name:aromadiffusermitflammeneffekt
+pid:15450838892929
+slug:aroma-diffuser-mit-flammeneffekt

@@ -100,3 +100,6 @@ Gebaut und unabhängig geprüft (Workflow wf_1791d2f8-a2e, Stand siehe `BAU-ERGE
 
 ## 22.12.2026 04:30 UTC
 - ⏳ **Ein-Wort-Titel** (495 aktive Produkte, z. B. «Schuhe», «Kleidungsstück», «Produkt 12»): Workflow einwort-titel-2212 läuft (Daten → Titel nach Bild+CJ → Prüfung → Schreiben → Wächter + Importer-Tor). Bericht `dropship/einwort-titel-2212/BERICHT.md`.
+- ✅ 22.12. (Index-Prüfer) Mini-«Laufband» war ein Stepper, Lichtwecker versprach ein Netzteil (CJ: nur Kabel), Heizjacke ohne Powerbank-Hinweis, Yoga-Kollektion mit «Elektronik-Bauteilen»: berichtigt, Sicherung `dropship/_index_texte_sicherung_2212.json`.
+- **Klasse «Lieferumfang falsch»** (Netzteil/Powerbank/Ladegerät versprochen, laut CJ-Packliste nicht dabei): Texte mit «Netzteil|Powerbank|Ladegerät» im Lieferumfang gegen die CJ-Packliste prüfen, danach Tor im Text-Erzeuger.
+- Rest: Abendkleid 627300 («grössere Grösse», Rosarot/Rosenrot, blaue Farbe im Bild), Pailletten-Kleid 612800 (Schwarz durchsichtig, Hinweis fehlt), Damen-Smartwatch 645200 (Hauptbild schwarz, nur Rosa/Silber käuflich), 4G-Kinderuhr 132544 (rosa Bild auf schwarzem Grund?), Kollektion damen-jacken-maentel (Sonnenschutzjacke zuoberst, englische Titel), recovery (Text «Gift Boxes»).

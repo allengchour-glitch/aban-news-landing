@@ -3618,3 +3618,5 @@ gid://shopify/Product/16822292054407	ok	Duschbank aus Holz mit Handtuchhalter
 gid://shopify/Product/16822341796231	ok	LKW-Freigänger Bauklötze Modellspielzeug
 gid://shopify/Product/16822334259591	ok	Crazy Horse Leder Business-Tasche
 gid://shopify/Product/16822329540999	ok	Reisetasche aus Rindsleder 55 cm
+gid://shopify/Product/16822291792263	ok	Elektrischer Handtuchwärmer aus Edelstahl
+gid://shopify/Product/16822334226823	ok	Retro-Rindsleder-Duffelbag mit Schultergurt

@@ -3423,42 +3423,90 @@
   "reel_igfb-20270102T1115": {
    "basis_utc": "2027-01-02T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (04:34 UTC)",
-   "letzter_versuch": "2026-12-22T04:34:35Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T04:34:35Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "multifunktionale-6-in-1-grillgabel-473984",
+   "handles": [
+    "multifunktionale-6-in-1-grillgabel",
+    "multifunktionale-6-in-1-grillgabel-473984",
+    "pid:16822087451015"
+   ],
+   "letzter_versuch": "2026-12-22T04:51:50Z",
+   "mc_ids": [
+    479804733,
+    479804737
+   ],
+   "reserviert_um": "2026-12-22T04:51:50Z",
+   "status": "geplant",
    "termin_utc": "2027-01-02T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270102T1715": {
    "basis_utc": "2027-01-02T17:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "glatteisen-mit-lockenfunktion-und-kaltluft-626100",
+   "handles": [
+    "glatteisen-mit-lockenfunktion-und-kaltluft",
+    "glatteisen-mit-lockenfunktion-und-kaltluft-626100",
+    "pid:15448931729793"
+   ],
+   "letzter_versuch": "2026-12-22T04:52:08Z",
+   "mc_ids": [
+    479804972,
+    479804974
+   ],
+   "reserviert_um": "2026-12-22T04:52:08Z",
+   "status": "geplant",
    "termin_utc": "2027-01-02T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270103T1115": {
    "basis_utc": "2027-01-03T11:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "grosse-tragetasche-mit-gittermuster-328066",
+   "handles": [
+    "grosse-tragetasche-mit-gittermuster",
+    "grosse-tragetasche-mit-gittermuster-328066",
+    "pid:15448916197761"
+   ],
+   "letzter_versuch": "2026-12-22T04:52:25Z",
+   "mc_ids": [
+    479805240,
+    479805245
+   ],
+   "reserviert_um": "2026-12-22T04:52:25Z",
+   "status": "geplant",
    "termin_utc": "2027-01-03T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270103T1715": {
    "basis_utc": "2027-01-03T17:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "aroma-diffuser-mit-flammeneffekt-448192",
+   "handles": [
+    "aroma-diffuser-mit-flammeneffekt",
+    "aroma-diffuser-mit-flammeneffekt-448192",
+    "pid:15450838892929"
+   ],
+   "letzter_versuch": "2026-12-22T04:52:45Z",
+   "mc_ids": [
+    479805463,
+    479805468
+   ],
+   "reserviert_um": "2026-12-22T04:52:45Z",
+   "status": "geplant",
    "termin_utc": "2027-01-03T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270104T1115": {
    "basis_utc": "2027-01-04T11:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (04:53 UTC)",
+   "letzter_versuch": "2026-12-22T04:53:02Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-22T04:53:02Z",
    "status": "offen",
    "termin_utc": "2027-01-04T11:15:00Z",
    "versuche": 0
@@ -6125,6 +6173,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-22T04:34:59Z",
+ "stand": "2026-12-22T04:53:13Z",
  "version": 1
 }

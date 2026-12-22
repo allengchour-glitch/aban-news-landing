@@ -20,6 +20,9 @@
 
 
 
+## 🗂️ 22.12.2026 · Index-Runde steht, vier falsche Shoptexte berichtigt
+Index-Runde 22.12. auf der Seite (Version 19, quittiert 04:50 UTC, Push gesendet). Der Prüfer sah dabei Bild gegen Text: «Mini-Laufband» war ein Mini-Stepper (CJ nennt ihn selbst «Mini Treadmill», darum half kein Namensvergleich; nur das Bild zeigt es), Lichtwecker versprach ein USB-Netzteil (CJ-Packliste: Kabel), Heizjacke sagte nicht, dass die Powerbank fehlt. Berichtigt nach CJ-Packliste und Bild. Folgeklasse «Lieferumfang falsch» in FOLGEAUFGABEN.
+
 ## 🔁 22.12.2026 · Laufende Workflows (für die Wiederaufnahme nach einem Neustart)
 - Index-Runde 22.12.: Run-ID `wf_4da70e1c-da2` (04:41 UTC, `.claude/workflows/index-runde.js`). Haken 21.12.: keiner gesetzt; Nachmessung: nichts fällig.
 - Ein-Wort-Titel: Run-ID `wf_62151e74-d3c` (04:31 UTC, Sitzungsordner `workflows/scripts/einwort-titel-2212-wf_62151e74-d3c.js`).
