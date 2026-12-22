@@ -169,14 +169,14 @@ KAT = {
 # --- Runde 2: Meldungen des Probelaufs 11:50 UTC und Fehler aus 48 zufälligen «ok»-Produkten
 n("4306823", "Kurzes Tunikakleid in Weiss mit weiten Ärmeln", "Ein kurzes, luftiges Tunikakleid in Weiss für Strand und Sommertage. Es hat weite, halblange Ärmel, einen V-Ausschnitt und durchbrochene Zierbänder. Vorne schliesst es mit Knöpfen.",
   ["Aus Rayon-Jacquard", "Knopfleiste vorne", "Weite Ärmel", "Einheitsgrösse, etwa 200 g leicht"], "Kurzes, luftiges Tunikakleid in Weiss mit Knopfleiste, weiten Ärmeln und Zierbändern, Einheitsgrösse.")
-n("3801991", "Mauspad XL aus Stoff, 70 × 30 oder 90 × 30 cm", "Eine grosse Unterlage, auf der Tastatur und Maus nebeneinander Platz haben. Die Oberseite ist aus weichem Stoff mit gedruckten Tastenzeichen, der Rand ist umnäht.",
+n("3801991", "Mauspad XL aus Stoff, 70 × 30 oder 90 × 30 cm", "Eine grosse Unterlage, auf der Tastatur und Maus nebeneinander Platz haben. Die Oberseite ist aus weichem Stoff mit feinem Muster, der Rand ist umnäht.",
   ["700 × 300 mm oder 900 × 300 mm", "3 mm dick", "Rutschfest, zusammenrollbar", "Einseitig bedruckt"], "Grosses Mauspad aus weichem Stoff für Tastatur und Maus, 3 mm dick, 700 × 300 oder 900 × 300 mm.")
 n("3998599", "Schreiblernhefte für Kinder mit Rillen und Stift", "Übungshefte, in denen Kinder Buchstaben, Zahlen und Formen nachfahren. Vertiefte Rillen führen den Stift über die Linie. Die Hefte sind auf Englisch und mit Spirale gebunden.",
-  ["Vertiefte Rillen zum Nachfahren", "Dazu ein Stift", "10 Ersatzminen und eine Griffhilfe", "Motive für das Vorschulalter"], "Englische Übungshefte für Kinder mit vertieften Rillen zum Nachfahren von Buchstaben und Zahlen, mit Stift und 10 Minen.")
+  ["Vertiefte Rillen zum Nachfahren", "Dazu ein Stift", "10 Ersatzminen", "Motive für das Vorschulalter"], "Englische Übungshefte für Kinder mit vertieften Rillen zum Nachfahren von Buchstaben und Zahlen, mit Stift und 10 Minen.")
 n("5330567", "Magnetische Messerleiste aus Bambus", "Eine Leiste aus Bambus für die Küchenwand, an der Messer und Schere griffbereit hängen. Der Magnet sitzt verdeckt im Holz, die Klingen berühren nur Bambus. Die gezeigten Messer sind nicht dabei.",
   ["Aus Bambus mit sichtbarer Maserung", "Oberfläche lackiert", "Abriebfest", "Für die Wand"], "Magnetische Messerleiste aus Bambus für die Küchenwand, lackiert, ohne Messer geliefert.")
 n("7028743", "3D-Mauspad mit Hunde-Motiv und Handauflage")
-n("7290887", "Umhängetasche aus Rindsleder für Herren", "Eine schmale Ledertasche, die du quer über Brust oder Rücken trägst. Der Reissverschluss läuft über die ganze Breite, innen ist Platz für Handy, Portemonnaie und ein kleines Tablet.",
+n("7290887", "Schmale Umhängetasche aus Rindsleder für Herren", "Eine schmale Ledertasche, die du quer über Brust oder Rücken trägst. Der Reissverschluss läuft über die ganze Breite, innen ist Platz für Handy, Portemonnaie und ein kleines Tablet.",
   ["Aus Rindsleder", "Futter aus Polyester und Baumwolle", "36 × 17 × 10 cm", "Fach für Geräte bis 8 Zoll"], "Schmale Umhängetasche für Herren aus Rindsleder mit Reissverschluss, 36 × 17 × 10 cm, Fach für Geräte bis 8 Zoll.")
 n("7684103", "Rundes Dekokissen in Ballform, 25 cm")
 n("9906567", "Brusttasche aus Polyester mit Schultergurt")
@@ -190,11 +190,11 @@ n("6685319", "Grosse Schultertasche für Damen aus Kunstleder", "Eine geräumige
 n("0945159", "Besteck-Set aus Edelstahl, goldfarben")
 n("2485255", "Langes Neckholder-Kleid mit Palmenprint", "Ein langes Sommerkleid mit grossem Blätterdruck. Es wird im Nacken gebunden, der Ausschnitt ist tief und in der Mitte offen. Der weite Rock ist vorne geschlitzt.",
   ["Ohne Ärmel, Neckholder", "Weiter, schwingender Rock", "Länge 119 bis 122 cm", "Taille 64 bis 78 cm", "Grössen S bis XL"], "Langes Sommerkleid mit Palmenprint, im Nacken gebunden, weiter Rock mit Schlitz, Grössen S bis XL.")
-n("6022407", "Kurzes Tweed-Kleid mit langärmliger Schleifenbluse")
+n("6022407", "Kurzes Tweed-Trägerkleid oder weisse Schleifenbluse")
 n("7791879", "Kurzes Sommerkleid mit gebundenen Trägern")
 n("9129607", "Isolierflasche aus Edelstahl, 600 bis 1500 ml", "Eine Trinkflasche mit doppelter, vakuumisolierter Wand für unterwegs. Der Schraubdeckel hat eine Schlaufe zum Tragen, die breite Öffnung lässt sich gut reinigen.",
   ["Aus 304-Edelstahl, lackiert", "Dichtung aus Silikon", "600, 800, 1100 oder 1500 ml", "1100 ml: 8,7 × 27,8 cm"], "Vakuumisolierte Trinkflasche aus Edelstahl mit Trageschlaufe, 600, 800, 1100 oder 1500 ml, vier Farben.")
-n("0669703", "Gestrickter Poncho mit Kunstfellrand und Bommeln")
+n("0669703", "Gestrickter Poncho mit flauschigem Rand und Bommeln")
 n("1423367", "Poncho-Umhang mit Fransen und Ethno-Muster", "Ein weiter, vorne offener Umhang für kühle Tage. Das eingewebte geometrische Muster läuft über den ganzen Rücken, unten schliessen Fransen ab. Du legst ihn locker über Pullover oder Mantel.",
   ["Aus Kaschmir-Imitat", "Offene Form ohne Knöpfe", "Fransen am Saum", "Etwa 300 g schwer"], "Weiter, offener Poncho-Umhang aus Kaschmir-Imitat mit geometrischem Muster und Fransen.")
 n("8485767", "Portemonnaie aus Rindsleder mit Prägung", "Ein langes Portemonnaie mit umlaufendem Reissverschluss und geprägtem Muster. Mit der Schlaufe trägst du es am Handgelenk. Innen haben Karten, Münzen und Noten ihren eigenen Platz.",
@@ -212,10 +212,9 @@ n("6216967", "Stiftetui mit 3D-Motiv und grossem Fach")
 n("8897543", "Brusttasche für Herren mit verstellbarem Gurt")
 WORT.update({
  "7028743": [("das ergonomische Mauspad mit Corgi-Design", "das ergonomische Mauspad mit Hunde-Motiv")],
- "7684103": [("Das Kissen misst 25 × 25 cm", "Das ballförmige Kissen misst 25 × 25 cm")],
- "6022407": [("Mit schmalen Trägern gefertigt", "Kleid in Tweed-Optik mit Bluse und Schleife")],
+ "6022407": [("Mit schmalen Trägern gefertigt", "Kleid in Tweed-Optik, Schleifenbluse einzeln wählbar")],
  "7791879": [("und reicht bis zur mittleren Beinlänge", "und endet über dem Knie"), ("Mittlere Rocklänge", "Kurzer, weiter Rock")],
- "0669703": [("dieses gestrickte Accessoire deinen Halsbereich", "dieser gestrickte Poncho Schultern und Rücken"), ("integrierten Pelzkragen", "Rand aus Kunstfell"), ("Mit Pelzkragen gefertigt", "Mit flauschigem Rand")],
+ "0669703": [("dieses gestrickte Accessoire deinen Halsbereich", "dieser gestrickte Poncho Schultern und Rücken"), ("integrierten Pelzkragen", "flauschigen Rand"), ("Mit Pelzkragen gefertigt", "Mit flauschigem Rand")],
  "9256967": [("Das Modell ist in einer grossen Ausführung gehalten.", "Damit passt sie als Kulturtasche oder für Kleinteile in den Koffer.")],
  "7061511": [("Polka-Dot-Velvet-Sitzkissenbezug aus weichem Baumwollvelvet.", "Gepunkteter Sofaüberzug aus weichem Baumwollsamt.")],
  "0877703": [("Halter‑Ausschnitt betont die Schultern", "Im Nacken gekreuzte Träger")],
@@ -227,3 +226,21 @@ KAT.update({
  "2485255": ("aa-1-4", "Apparel & Accessories > Clothing > Dresses", "kategorie-rock rock", "kategorie-kleid"),
  "4306823": ("aa-1-4", "Apparel & Accessories > Clothing > Dresses", "", "kategorie-kleid"),
 })
+
+# --- Runde 3: Fehlübersetzungen im Bestand seit 14.12. (Wortliste UNSINN, alle Bilder angesehen)
+n("4182407", "Cordhemd-Jacke für Herren mit Brusttaschen")
+n("9880455", "Hemdjacke aus Cord für Herren, langärmlig")
+n("0567815", "Flauschiger Sofaüberwurf mit Wellenmuster", "Ein weicher Überwurf für Sofa oder Sofaecke mit plastischem Wellenmuster. Du legst ihn über Sitz und Lehne, die Unterseite ist rutschfest.",
+  ["Aus Baumwoll-Fleece", "Grösse 180 × 90 cm", "Unterseite rutschfest", "Von Hand waschbar", "Die Bilder zeigen Beige, Kaffeebraun und Dunkelgrau"], "Weicher Sofaüberwurf aus Baumwoll-Fleece mit Wellenmuster und rutschfester Unterseite, 180 × 90 cm.")
+n("1976839", "Samtiger Kissenbezug mit Golddruck, 45 × 45 cm")
+n("3269255", "Hundehalsband aus Samt mit Leine und Schleife")
+n("5520519", "Mädchen-Set: Langarmshirt und Cordrock")
+n("6143111", "Silberne Bauchtasche, 46 × 17,5 × 6,5 cm", "Eine silberfarbene Bauchtasche, die du um die Hüfte oder quer über der Brust trägst. Vorne sitzt ein zweites Fach mit Reissverschluss, der Gurt lässt sich verstellen.",
+  ["Aus 100 % Polyesterfaser", "46 × 17,5 × 6,5 cm", "Verstellbarer Gurt mit Schnalle", "Zusätzliches Vorderfach", "Geliefert wird ein Stück"], "Silberfarbene Bauchtasche aus Polyester mit Vorderfach und verstellbarem Gurt, 46 × 17,5 × 6,5 cm.")
+n("1950343", "Gepunkteter Strickpullover für Hunde und Katzen")
+n("2423175", "Kopfkissen mit Polyesterfüllung, gesteppt")
+n("5709447", "Langes rückenfreies Trägerkleid für Damen", "Ein langes, schmales Trägerkleid mit weich fallendem Ausschnitt. Der Rücken ist tief ausgeschnitten, dünne Bänder werden dort gebunden.",
+  ["Aus Polyester", "Schmale Träger zum Binden", "Offener Rücken", "Zwölf Farben", "Grössen S bis XL, asiatische Grössen fallen kleiner aus"], "Langes, schmales Trägerkleid mit offenem Rücken und Bindebändern, zwölf Farben, Grössen S bis XL.")
+n("2404103", "Bauchtasche für Herren aus Rindsleder")
+n("2104711", "Gepunkteter Baby-Overall mit langen Ärmeln", "Ein weicher Einteiler für Babys mit schwarzen Punkten auf hellem Stoff. Vorne schliesst er mit Knöpfen, im Schritt mit Druckknöpfen. Bündchen halten Ärmel und Beine an ihrem Platz.",
+  ["95 % Baumwolle", "Lange Ärmel", "Druckknöpfe im Schritt", "Grössen 66, 73, 80 und 90 cm"], "Weicher Baby-Overall mit Punkten aus 95 % Baumwolle, lange Ärmel, Druckknöpfe im Schritt, Grössen 66 bis 90 cm.")

@@ -1,0 +1,491 @@
+{
+ "front": {
+  "pc-gaming": [
+   "15450834370945",
+   "15479401873793",
+   "16638858297735",
+   "16638858232199",
+   "15481385124225",
+   "15496302985601",
+   "15503164801409",
+   "16615235387783",
+   "15496863154561",
+   "15516219769217",
+   "16741846483335",
+   "15503149891969",
+   "16615227228551",
+   "16732213379463",
+   "15481981927809",
+   "15450853867905",
+   "16613848056199",
+   "15481380012417"
+  ],
+  "kochutensilien-sets": [
+   "15509904982401",
+   "15517577019777",
+   "16609995391367",
+   "15508464894337",
+   "15518194303361",
+   "16609933459847",
+   "16617714909575",
+   "16610177352071",
+   "16604874932615",
+   "16604876341639",
+   "15497435906433",
+   "15493871894913",
+   "15496077279617",
+   "15495130087809",
+   "15504097706369",
+   "15520396673409",
+   "15508350075265",
+   "15500911968641",
+   "15516112126337",
+   "15503126299009",
+   "15523139355009",
+   "15509345599873",
+   "15508464533889",
+   "15508411351425"
+  ],
+  "make-up-sets": [
+   "15450831880577",
+   "15493620367745",
+   "16655380054407",
+   "15493618893185",
+   "16655378284935",
+   "15493913051521",
+   "16654126547335",
+   "16654281474439",
+   "15504138174849",
+   "16655496970631",
+   "15493620171137",
+   "16655377924487",
+   "15504993321345",
+   "15509394227585",
+   "15497444098433",
+   "15448803312001",
+   "15508421509505",
+   "15520410206593"
+  ],
+  "nachtwaesche-pyjamas": [
+   "15458624307585",
+   "15490613477761",
+   "15470369079681",
+   "15453527703937",
+   "15484592521601",
+   "15484598452609",
+   "15447966056833",
+   "15447967433089",
+   "15447970546049",
+   "15460665229697",
+   "15447970349441",
+   "15450855866753",
+   "15448596054401",
+   "15449426887041",
+   "15448111022465",
+   "15447965663617",
+   "15448595923329",
+   "15453792305537",
+   "15453896147329",
+   "15485395894657",
+   "15454048878977"
+  ],
+  "sets-bundles": [
+   "16778308157831",
+   "15510963683713",
+   "16769689387399",
+   "15447923622273",
+   "15508353057153",
+   "16654277575047",
+   "15445799993729",
+   "16747654775175",
+   "15448899944833",
+   "15495048692097",
+   "15429994185089",
+   "15497430696321",
+   "15510331392385",
+   "16775625998727",
+   "15447927226753",
+   "15508310425985",
+   "15450855014785",
+   "15491071869313",
+   "15493897552257",
+   "15496390607233",
+   "15509389115777",
+   "15429994217857",
+   "15509315060097",
+   "15497451831681"
+  ],
+  "geschenke-unter-50-franken": [
+   "16744892563847",
+   "15454196859265",
+   "15510858858881",
+   "16615797555591",
+   "15449588400513",
+   "15478586245505",
+   "16776240824711",
+   "15447887970689",
+   "15525266227585",
+   "16615804830087",
+   "16647945781639",
+   "16778347577735",
+   "15491071869313",
+   "15518808080769",
+   "15506259247489",
+   "16739512222087",
+   "15525462901121",
+   "15448943427969",
+   "16799737840007",
+   "16641106018695",
+   "15448844927361",
+   "15454602985857",
+   "15497451831681",
+   "15493809734017"
+  ],
+  "wandbilder-wanddeko": [
+   "15525460672897",
+   "15427230368129",
+   "15499050385793",
+   "15493829525889",
+   "15523906060673",
+   "15496581644673",
+   "15427230433665",
+   "15525461229953",
+   "16617713303943",
+   "16652078940551",
+   "15525461459329",
+   "15427230466433",
+   "16615662354823",
+   "15504137814401",
+   "15453791060353",
+   "15485454844289",
+   "15525461590401",
+   "16615698203015",
+   "15466070999425",
+   "15450114752897",
+   "15453745152385",
+   "15427230663041",
+   "16615662027143",
+   "15506876957057"
+  ],
+  "halloween": [
+   "15469963313537",
+   "15469945454977",
+   "15469942866305",
+   "15469946667393",
+   "15469942636929",
+   "15469949059457",
+   "15469973504385",
+   "15469959283073",
+   "15469941719425",
+   "15469955645825",
+   "15469946896769",
+   "15469977534849",
+   "15469979042177",
+   "15469969179009",
+   "15469939261825",
+   "15469956399489",
+   "15469977633153",
+   "15469943456129",
+   "15469949616513",
+   "15469960561025",
+   "15469964263809",
+   "15469974487425",
+   "15469973209473",
+   "15469950271873",
+   "15469944603009",
+   "15469965214081",
+   "15469979369857",
+   "15469942276481",
+   "15469949583745",
+   "15469985661313",
+   "15469995786625",
+   "15469991723393",
+   "15469994475905",
+   "15469982777729",
+   "15469979206017",
+   "15469987955073",
+   "15469986218369",
+   "16798991319431",
+   "16760417223047",
+   "16732648931719",
+   "16652456165767",
+   "16808790688135",
+   "16614832112007",
+   "16614567346567",
+   "15448821694849",
+   "15448821170561",
+   "15448820384129",
+   "15448819892609"
+  ],
+  "kostueme-ch-lager": [
+   "15469966688641",
+   "15469959086465",
+   "15469969113473",
+   "15469972685185",
+   "15469954892161",
+   "15469959577985",
+   "15469957480833",
+   "15469959807361",
+   "15469950599553",
+   "15469959709057",
+   "15469960757633",
+   "15469947027841",
+   "15469966098817",
+   "15469953909121",
+   "15469950370177",
+   "15469973111169",
+   "15469959184769",
+   "15469960135041",
+   "15469955154305",
+   "15469963936129",
+   "15469960692097",
+   "15469943751041",
+   "15469956137345",
+   "15469939720577",
+   "15469967507841",
+   "15469942047105",
+   "15469964329345",
+   "15469956366721",
+   "15469959446913",
+   "15469954367873",
+   "15469963805057",
+   "15469966590337",
+   "15469968785793",
+   "15469963215233",
+   "15469966819713",
+   "15469951746433"
+  ]
+ },
+ "hinten": {
+  "pc-gaming": [
+   "16613842747783",
+   "16603765080455"
+  ],
+  "wandbilder-wanddeko": [
+   "15485454942593",
+   "16651929944455",
+   "16639098519943",
+   "16639094194567",
+   "16617714254215",
+   "16615609958791",
+   "15453790798209",
+   "15501883408769",
+   "15496251048321"
+  ],
+  "nachtwaesche-pyjamas": [
+   "15448549261697",
+   "15455656149377",
+   "15448757338497",
+   "15448757272961"
+  ],
+  "halloween": [
+   "16606106714503",
+   "16751742714247",
+   "16638829789575",
+   "16617724576135",
+   "15449435472257",
+   "15453767598465",
+   "15449372459393",
+   "15522140324225",
+   "15500930482561",
+   "15500930220417",
+   "15495405470081",
+   "15493934547329",
+   "15477429961089"
+  ]
+ },
+ "texte": {
+  "halloween": {
+   "de": [
+    [
+     "Gruselig gut: Kostüme, Masken, Deko, Kürbis-Lichter und Party-Zubehör für Halloween, vieles ab Schweizer Lager. Das genaue Lieferdatum steht auf jeder Produktseite.",
+     "Kostüme, Masken und Deko für Halloween am 31. Oktober. Viele Kostüme passen auch zur Fasnacht oder zur Motto-Party, vieles kommt ab Schweizer Lager. Das voraussichtliche Lieferdatum steht auf jeder Produktseite."
+    ]
+   ],
+   "fr": [
+    [
+     "Délicieusement effrayant : costumes, masques, déco, lumières citrouille et accessoires de fête pour Halloween, beaucoup depuis l’entrepôt suisse. La date de livraison exacte figure sur chaque page produit.",
+     "Costumes, masques et déco pour Halloween, le 31 octobre. Beaucoup de costumes conviennent aussi au carnaval ou à une soirée à thème, et une grande partie est expédiée depuis l’entrepôt suisse. La date de livraison prévue figure sur chaque page produit."
+    ]
+   ],
+   "it": [
+    [
+     "Paurosamente belli: costumi, maschere, decorazioni, luci a forma di zucca e accessori per feste di Halloween, molti dal magazzino in Svizzera. La data di consegna esatta è indicata su ogni pagina prodotto.",
+     "Costumi, maschere e decorazioni per Halloween, il 31 ottobre. Molti costumi vanno bene anche per il carnevale o per una festa a tema e molti articoli partono dal magazzino in Svizzera. La data di consegna prevista è indicata su ogni pagina prodotto."
+    ]
+   ]
+  },
+  "kostueme-ch-lager": {
+   "de": [
+    [
+     "Perfekt, wenn die Fasnacht (ab 11.11.), ein Maskenball oder die Motto-Party vor der Tür steht.",
+     "Passend für Fasnacht, Maskenball und Motto-Party."
+    ]
+   ],
+   "fr": [
+    [
+     "Idéal quand le carnaval (dès le 11.11.), un bal masqué ou une soirée à thème approche.",
+     "Pour le carnaval, un bal masqué ou une soirée à thème."
+    ]
+   ],
+   "it": [
+    [
+     "Perfetti quando il carnevale (dall'11.11.), un ballo in maschera o una festa a tema sono alle porte.",
+     "Per il carnevale, un ballo in maschera o una festa a tema."
+    ]
+   ]
+  },
+  "geschenke-unter-50-franken": {
+   "de": [
+    [
+     "<!--lx-vor-weihnachten--><p><strong>🎁 Muss es vor Weihnachten da sein?</strong> <a href=\"/collections/spielzeug-vor-weihnachten\">Spielzeug ab Schweizer Lager</a> kommt meist in 2–3 Werktagen. Viele andere Artikel kommen im Direktversand (10–20 Werktage).</p>",
+     "<p><strong>🎁 Geschenk in letzter Minute?</strong> Die <a href=\"/products/luxestyle-gutschein\">digitale Geschenkkarte</a> (CHF 25, 50 oder 100) kommt sofort per E-Mail. Die meisten anderen Artikel kommen im Direktversand (10–20 Werktage).</p>"
+    ]
+   ],
+   "fr": [
+    [
+     "<!--lx-vor-weihnachten--><p><strong>🎁 Ça doit arriver avant Noël ?</strong> Les <a href=\"/fr/collections/spielzeug-vor-weihnachten\">jouets depuis l’entrepôt suisse</a> arrivent généralement en 2–3 jours ouvrables. Beaucoup d’autres articles sont livrés en expédition directe (10–20 jours ouvrables).</p>",
+     "<p><strong>🎁 Un cadeau de dernière minute ?</strong> La <a href=\"/fr/products/luxestyle-gutschein\">carte cadeau numérique</a> (CHF 25, 50 ou 100) arrive tout de suite par e-mail. La plupart des autres articles sont livrés en expédition directe (10–20 jours ouvrables).</p>"
+    ]
+   ],
+   "it": [
+    [
+     "<!--lx-vor-weihnachten--><p><strong>🎁 Deve arrivare prima di Natale?</strong> <a href=\"/collections/spielzeug-vor-weihnachten\">I giocattoli dal magazzino in Svizzera</a> arrivano di solito in 2–3 giorni lavorativi. Molti altri articoli arrivano con spedizione diretta (10–20 giorni lavorativi).</p>",
+     "<p><strong>🎁 Un regalo dell'ultimo minuto?</strong> La <a href=\"/products/luxestyle-gutschein\">carta regalo digitale</a> (CHF 25, 50 o 100) arriva subito via e-mail. La maggior parte degli altri articoli arriva con spedizione diretta (10–20 giorni lavorativi).</p>"
+    ]
+   ]
+  }
+ },
+ "produkte": {
+  "15454048878977": [
+   [
+    "title",
+    "Weiches Seidengewebtes Nachthemd",
+    "Langes Nachthemd mit V-Ausschnitt und Glockenärmeln"
+   ],
+   [
+    "seo.title",
+    "Weiches Seidengewebtes Nachthemd | LuxeStyle CH",
+    "Langes Nachthemd mit V-Ausschnitt und Glockenärmeln"
+   ],
+   [
+    "seo.description",
+    "Weiches Seidengewebtes Nachthemd",
+    "Langes Nachthemd mit V-Ausschnitt und Glockenärmeln"
+   ],
+   [
+    "descriptionHtml",
+    "<strong>Material:</strong> Seide</li>",
+    "<strong>Material:</strong> Milchfaser, Mesh</li>"
+   ]
+  ],
+  "15453896147329": [
+   [
+    "title",
+    "Einheitsweisse Bademantel",
+    "Einfarbiger Bademantel aus Baumwolle"
+   ],
+   [
+    "seo.title",
+    "Einheitsweisse Bademantel | LuxeStyle CH",
+    "Einfarbiger Bademantel aus Baumwolle"
+   ],
+   [
+    "seo.description",
+    "Einheitsweisse Bademantel",
+    "Einfarbiger Bademantel aus Baumwolle"
+   ]
+  ],
+  "16788377338247": [
+   [
+    "title",
+    "Mini-Beamer mit -Unterstützung, 20–80 Zoll",
+    "Mini-Beamer mit HDMI und USB, 20–80 Zoll"
+   ],
+   [
+    "seo.title",
+    "Mini-Beamer mit -Unterstützung, 20–80 Zoll | LuxeStyle CH",
+    "Mini-Beamer mit HDMI und USB, 20–80 Zoll"
+   ]
+  ],
+  "16778308157831": [
+   [
+    "descriptionHtml",
+    "Zum Muttertag schenkst du mit dieser ewigen Rose eine haltbare Deko fürs Zuhause.",
+    "Mit dieser ewigen Rose verschenkst du eine haltbare Deko fürs Zuhause."
+   ],
+   [
+    "seo.description",
+    "Zum Muttertag schenkst du mit dieser ewigen Rose eine haltbare Deko fürs Zuhause.",
+    "Mit dieser ewigen Rose verschenkst du eine haltbare Deko fürs Zuhause."
+   ]
+  ],
+  "16805108416903": [
+   [
+    "descriptionHtml",
+    "eine Nennspannung von 45 V",
+    "eine Leistung von 45 W"
+   ]
+  ]
+ },
+ "tags_weg": {
+  "15453728932225": [
+   "kat-nachtwaesche"
+  ],
+  "15518473388417": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "15449487409537": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "16654365720967": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "15500904759681": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "15493800001921": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "15504088269185": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "15522438578561": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "16642955149703": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "16815721283975": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "15508421411201": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ],
+  "15503259632001": [
+   "geschenkwelt-unter50",
+   "geschenkwelt-sets",
+   "geschenkwelt-alle"
+  ]
+ }
+}
