@@ -765,3 +765,8 @@ gid://shopify/Product/16820098793863	silikonsaugnapf-hundeschussel-348288	Siliko
 gid://shopify/Product/16820297990535	tischvase-aus-glas-mit-kugelform-507392	Tischvase aus Glas mit Kugelform
 gid://shopify/Product/16820426998151	damen-portemonnaie-aus-kunstleder-518592	Damen-Portemonnaie aus Kunstleder
 gid://shopify/Product/16820926415239	basketball-grosse-7-fur-das-training-482c1e	Basketball Grösse 7 für das Training
+gid://shopify/Product/16822347170183	regenbogen-holzpuzzle-58cdc8	Regenbogen-Holzpuzzle
+gid://shopify/Product/16822441410951	medium-messenger-handtasche-mit-gurteldeko-176256	Medium Messenger Handtasche mit Gürteldeko
+gid://shopify/Product/16822441443719	stahlarmband-mit-uhr-zweiteiliges-set-708544	Stahlarmband mit Uhr – zweiteiliges Set
+gid://shopify/Product/16822441509255	3d-stereo-buchstander-hand-zusammengebaut-316160	3D Stereo Buchständer – Hand zusammengebaut
+gid://shopify/Product/16822480208263	geraumiger-herrenrucksack-aus-nylon-616700	Geräumiger Herrenrucksack aus Nylon

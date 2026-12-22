@@ -1629,3 +1629,4 @@ gid://shopify/Product/15449469026689	draft-ausverkauft	Somatosensorische Spielpi
 gid://shopify/Product/16606158422407	draft-ausverkauft	Kleiner Sport-Rucksack 1,5 l mit Magnethalterung
 gid://shopify/Product/16743016956295	draft-ausverkauft	Interaktiver Fussball für Hunde
 gid://shopify/Product/15455657951617	reaktiviert	Metal Letter Weste
+gid://shopify/Product/15448944804225	draft-ausverkauft	Plüschtier mit Quietscher für Hunde

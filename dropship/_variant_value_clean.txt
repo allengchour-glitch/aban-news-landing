@@ -5266,3 +5266,13 @@ gid://shopify/Product/16819943965063	Farbe	1
 gid://shopify/Product/16819957825927	Grösse	2
 gid://shopify/Product/16819959136647	Grösse	3
 gid://shopify/Product/16812147507591	Farbe	3
+gid://shopify/Product/16820008845703	Farbe	1
+gid://shopify/Product/16820105150855	Ausführung	3
+gid://shopify/Product/16820132807047	Farbe	2
+gid://shopify/Product/16820512719239	Ausführung	2
+gid://shopify/Product/16820548960647	Farbe	1
+gid://shopify/Product/16821616509319	Grösse	7
+gid://shopify/Product/16822087582087	Ausführung	4
+gid://shopify/Product/16822314500487	Grösse	2
+gid://shopify/Product/16822333735303	Grösse	2
+gid://shopify/Product/16822336323975	Farbe	4
