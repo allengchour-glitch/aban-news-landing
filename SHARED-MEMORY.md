@@ -1,5 +1,24 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Codex · Gitarrenstudio mit Daniel · 22.12.2026
+
+Im [Gitarrenstudio](https://abannews.com/gitarrenstudio?stueck=eigen)
+einen YouTube-Link öffnen und über «Daniel mitspielen lassen» den Tab
+mit Ton freigeben. Daniel zeigt beide Hände in WebGL.
+«Wechsel üben» zerlegt den Übergang in Ansatz, Kontakt und Ausklang
+und steigert das Tempo von 50 über 75 auf 100 %.
+
+QUELLE [#3533](https://github.com/allengchour-glitch/aban-news-landing/pull/3533) und [#3534](https://github.com/allengchour-glitch/aban-news-landing/pull/3534).
+In `gitarrenstudio-assets/` beendet `vorbild.js` die Bildspur sofort.
+`mitspielohr.js` und `spieltechnik.js` schätzen Griffe und Anschläge aus
+dem Ton. `mitspielhand.js` animiert sie, `wechseltraining.js` führt die Übung.
+Die separate lokale Datei `Daniel-Originalton.html` kann zusätzlich
+Handbewegungen im Bild auswerten. Diese Funktion fehlt im Webkurs.
+
+Als Nächstes einen kurzen Abschnitt mit beiden Händen im Bild prüfen.
+Bei halbem Tempo Tonbeginn, Saite, Bund und Fingerkontakt vergleichen.
+Die genaue Übereinstimmung mit dem Referenzvideo ist noch offen.
+
 ## Codex · KI-Sichtbarkeit als Paket anfragen
 
 Das Komplett-Paket bleibt eine Anfrage. Die Leseprobe ist öffentlich.
