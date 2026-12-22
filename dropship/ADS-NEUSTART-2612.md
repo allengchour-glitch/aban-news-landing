@@ -6,9 +6,9 @@ Stand 22.12.2026, 01:10 UTC (Entwurf 1 neu: beide Herrenuhren gestrichen, Shopte
 Text für ihn (fünf Entwürfe zusammen zeigen, eine Antwort genügt):
 
 > **Google-Werbung ab Samstag, 26.12.:** Kampagne «Bessere Produkte 1712», CHF 5 pro Tag, nur Schweiz.
-> - 4 neue Produkte statt der bisherigen 9 (Plüschtier und Smartwatches raus): 4G-Kinderuhr, 2 Trainingsbänder, Hundepullover.
+> - 4 neue Produkte statt der bisherigen 7 (Plüschtier, Smartwatches, Cargohose und Katzengeschirr raus): 4G-Kinderuhr, 2 Trainingsbänder, Hundepullover.
 > - Läuft Samstag bis Montag: 26.–28.12. und 2.–4.1., danach stoppt sie von selbst. Rechne mit bis zu CHF 60 insgesamt: Google darf an einem Tag bis CHF 10 ausgeben und nutzt das bei wenigen Anzeigentagen meist aus.
-> - Klicks werden neu als Werbung gezählt, 52 fremde Marken- und Händlernamen sind ausgeschlossen.
+> - Klicks werden neu als Werbung gezählt, 52 Suchbegriffe sind ausgeschlossen, vor allem fremde Marken und Händler.
 > - Hinweis: Mit dem Einschalten laufen auch die eine Anzeigengruppe und die eine Anzeige darin.
 >
 > Bitte antworte: **«Ja, umbauen und einschalten.»**
@@ -52,7 +52,7 @@ Alle `validated` durch Google, nichts freigegeben.
 
 | # | Entwurf | Inhalt | Warnung | verfällt (UTC) |
 |---|---|---|---|---|
-| 1 | `ns7259y5b9ks29j7p3vehdc5k18mjgxf` | Produktbaum der Gruppe 203238801735: 40 alte Einheiten raus, 19 neue rein, «Alles andere» bleibt ausgeschlossen | – | 23.12. 01:02 |
+| 1 | `ns7259y5b9ks29j7p3vehdc5k18mjgxf` | Produktbaum der Gruppe 203238801735: 40 alte Einheiten raus, 19 neue rein, «Alles andere» bleibt ausgeschlossen (im Konto sind heute 7 Produkte eingeschlossen, 2 der ursprünglich 9 waren schon gesperrt) | – | 23.12. 01:02 |
 | 2 | `ns72kjqtjrk6351y22051xpvwn8mj25q` | Tracking-Vorlage `{lpurl}&utm_source=google&utm_medium=cpc&utm_campaign=bessere-produkte`, Enddatum 04.01.2027 | – | 23.12. 00:44 |
 | 3 | `ns70a7cb7epxfq9cf2nmf587md8mkd3x` | neue Ausschlussliste «Neustart Ausschluesse 2612» mit 52 Begriffen (Wortgruppe), nur an dieser Kampagne | – | 23.12. 00:45 |
 | 4 | `ns7fhdsmdpr84jvwv43ntp07c18mkpsa` | Anzeigentage Samstag, Sonntag, Montag, ganztags | SCHEDULE_RESTRICTS | 23.12. 00:44 |
@@ -88,7 +88,7 @@ Bei CHF 0.39–0.45 je Klick bringen CHF 30 rund 70 Klicks, die möglichen CHF 6
 ## 6. Shoptexte (22.12. ~01:05 UTC geändert, zurückgelesen)
 Sicherung: `dropship/_ads_texte_sicherung_2212.json`. SEO-Titel und -Beschreibung, Preise, Artikelnummern und Varianten-IDs sind gleich geblieben.
 - **Kinderuhr 15524887167361:** Material jetzt überall ABS-Kunststoff (CJ-Beschreibung «Material: ABS»; das Sammelfeld «Metal» widerspricht dem Text und dem Bild). Nano-SIM-Hinweis ergänzt (CJ: «SIM card: Nano SIM card», im Lieferumfang nur Uhr, Anleitung, Ladekabel). «pi × el» → «1,4 Zoll (IPS-Touchscreen, 240 × 240 Pixel)».
-- **Exquisite Herren Quarzuhr:** «Vollgold» → «Goldfarben» in beiden Farbwerten (französisch «Doré» unverändert), «2519 …»-Namen raus, Satz «nicht aus Gold» ergänzt. Edelstahl steht nur noch beim Uhrenboden, mehr belegt CJ nicht.
+- **Exquisite Herren Quarzuhr:** «Vollgold» → «Goldfarben» in beiden Farbwerten (französisch «Doré» unverändert), «2519 …»-Namen raus, Satz «nicht aus Gold» ergänzt. Edelstahl steht im Text nur noch beim Uhrenboden, mehr belegt CJ nicht; das Google-Feld `material` stand noch auf «Edelstahl» und heisst seit der Prüfung ebenfalls «Metall». Der Farbwert «Edelstahl, Blaue Oberfläche» folgt dem CJ-Namen und blieb.
 - **Kinder GPS Smartwatch 4G mit WiFi 15519834341761:** «30W-Kamera» → «eingebaute Kamera».
 
 Noch offen:

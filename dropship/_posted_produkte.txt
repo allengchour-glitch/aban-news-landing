@@ -1668,3 +1668,15 @@ pid:16815050621319
 slug:kugelhantel-aus-gusseisen-10-kg
 pid:16819959136647
 slug:aufbewahrungsbox-mit-holzdeckel
+pid:16819581649287
+slug:plus-fleece-boots-fur-herren-winter
+pid:15525502517633
+slug:damenuhr-aus-wolframstahl-2fbd42
+pid:15508415447425
+slug:automatischer-trinkbrunnen-fur-katzen
+pid:16816157819271
+slug:notizbuch-a5-mit-schloss
+pid:16816131441031
+slug:a5-notizbuch-aus-rindsleder-mit-ringbindung
+pid:16814493729159
+slug:sandbag-kettlebell-7-7-7-in-0-45-lb-3471ea

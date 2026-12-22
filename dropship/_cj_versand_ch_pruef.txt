@@ -24857,3 +24857,10 @@ uv-nagellack-gel-helles-platin-157632	1395185268792889344	3	6.74	ok	landeseite
 automatische-wasserdichte-sportuhr-fur-herren-624200	2502070150011625600	7	6.59	ok	landeseite
 ladeadapter-fur-ps5-controller-halterung-623500	2412200725321623700	7	6.64	ok	landeseite
 ultraflache-quarzuhr-rechteckig-619000	2502051834011619200	7	6.20	ok	landeseite
+magnetisches-wireless-ladegerat-15w-623400	2412170722431623800	6	5.41	ok	landeseite
+herrenuhr-mit-lederarmband-und-datumsanzeige-607500	2502041354381607700	7	8.73	ok	landeseite
+olevs-quarzuhr-fur-damen-629500	2501270647111629700	7	5.78	ok	landeseite
+elegante-keramik-damenuhr-mit-quarzwerk-622800	2501270626501622900	7	5.90	ok	landeseite
+herrenuhr-wasserdicht-leuchtend-kalender-614200	2501261033131614500	7	8.88	ok	landeseite
+sportliche-multifunktionsuhr-aus-leder-625100	2501252053131625300	7	8.38	ok	landeseite
+herrenuhr-stahl-leder-620000	2501250834121620200	7	7.23	ok	landeseite

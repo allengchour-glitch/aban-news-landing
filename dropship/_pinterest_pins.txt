@@ -184,3 +184,9 @@
 2026-12-22T00:46:47.768Z	katzen-trinkbrunnen-mit-filter-468697	Geschenkideen Schweiz	metricool:479597838	haustier-gadgets	bild=roh
 2026-12-22T01:03:38.144Z	kugelhantel-aus-gusseisen-10-kg-150848	Geschenkideen Schweiz	metricool:479612733	fitness-geraete	bild=roh
 2026-12-22T01:04:09.581Z	aufbewahrungsbox-mit-holzdeckel-618100	Wohnen & Deko	metricool:479613239	ordnung-aufbewahrung	bild=roh
+2026-12-22T01:04:52.306Z	plus-fleece-boots-fur-herren-winter-052224	Herrenmode Schweiz	metricool:479614093	winter-kaelte	bild=roh
+2026-12-22T01:05:22.471Z	damenuhr-aus-wolframstahl-2fbd42	Schmuck & Accessoires	metricool:479614654	damen-uhren	bild=roh
+2026-12-22T01:06:44.053Z	automatischer-trinkbrunnen-fur-katzen-764416	Geschenkideen Schweiz	metricool:479615975	haustier-gadgets	bild=roh
+2026-12-22T01:07:42.450Z	notizbuch-a5-mit-schloss-404992	Geschenkideen Schweiz	metricool:479616802	kalender-planer	bild=roh
+2026-12-22T01:08:27.728Z	a5-notizbuch-aus-rindsleder-mit-ringbindung-377920	Leder & Accessoires	metricool:479617336	kalender-planer	bild=roh
+2026-12-22T01:09:02.975Z	sandbag-kettlebell-7-7-7-in-0-45-lb-3471ea	Geschenkideen Schweiz	metricool:479617846	fitness-geraete	bild=roh
