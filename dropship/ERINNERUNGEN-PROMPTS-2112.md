@@ -50,3 +50,4 @@ Abschnitt «Routine-Text» in dropship/MEDIEN-EINGANG-2112.md lesen und genau so
 
 ## trig_011gwD4AL6aKauZcAdprLFmy — einmal 22.12. 04:42 UTC — Weiter verbessern bis Verkauf
 1) bestell_ampel.py, cj_dispute_wache.py, Zoho (CJ zu LX1062, LUCID/IOSS → T1/T3); 2) nur nach wörtlichem Ja zum Google-Text ADS-NEUSTART-2612.md §3 ausführen; Entwürfe verfallen 23.12. 00:44 UTC; 3) Merchant nachmessen (5'888 geheilte Suchtexte); 4) social_vorlauf.py --pruefen; 5) ein offener Punkt; 6) send_later neu + TSV; nur Betreiber-Schritte melden.
+- 22.12. 01:11 UTC, CJ zu LX1062: Ersatz trifft heute im CJ-Lager ein, dann Prüfung und Versand. Am 23.12. abends Status prüfen; noch UNSHIPPED → 24.12. nachfragen.

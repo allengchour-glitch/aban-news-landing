@@ -20,6 +20,9 @@
 
 
 
+## 📨 22.12.2026 · LX1062: CJ antwortet (Mail 01:11 UTC)
+Ersatzware ist unterwegs ins CJ-Lager, Ankunft laut CJ heute (22.12.), danach Qualitätsprüfung und Versand «so schnell wie möglich» (kein Datum genannt). Keine Antwort nötig. **Nachprüfen 23.12. abends:** API-Status noch UNSHIPPED → 24.12. erneut fragen; bei Versand Tracking an Shopify prüfen (Versandwächter).
+
 ## 📢 22.12.2026 früh: Google-Neustart ohne Herrenuhren, Social-Tor, Medien-Eingang als Routine (2026-12-22)
 - **Google-Entwurf** (`dropship/ADS-NEUSTART-2612.md`): 4 Produkte/19 Varianten; beide Herrenuhren gestrichen (Verdacht Design-Nähe). Entwürfe gültig bis 23.12. 00:44 UTC, nichts freigegeben. Drei Shoptexte nach CJ-Datenblatt berichtigt.
 - **Social-Tor** (`automation/data/social_tor.json`, `lib/social_tor.mjs`, `social_tor.py`): Heilversprechen, Mikrostrom, Klingen, Kostüme sperren in den Postern. `lib/familie_abstand.mjs`: höchstens 1 Video je Produktfamilie pro Tag und Kanal, 2 in 3 Tagen; prüft nur NEUE Slots. Lehre: «reel ready = 0» ist kein Mangel an Bau, sondern der Vorlauf belegt jedes fertige Reel sofort.
