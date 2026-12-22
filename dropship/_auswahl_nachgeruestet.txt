@@ -5780,3 +5780,6 @@
 16822437347719	Ausführung:4:4+ki	2026-12-22	leopardkopf-armband-set-aus-edelstahl-011392
 16822436364679	Ausführung:4:4+ki	2026-12-22	farbenfrohes-kristallarmband-halskette-348800
 16822436004231	Farbe:2:2	2026-12-22	perlenarmband-mit-frischen-susswasserperlen-111488
+16822346252679	Variante:13:13+ki	2026-12-22	kinderarmband-mit-kristallperlen-und-rehkitz-518080
+16822339076487	Modell:4:4	2026-12-22	klemmbausteine-parkplatz-modell-114048
+16822323020167	Farbe:5+Grösse:4:20+ki	2026-12-22	hundegeschirr-in-v-form-607500
