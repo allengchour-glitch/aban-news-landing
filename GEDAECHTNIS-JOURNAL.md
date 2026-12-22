@@ -20,6 +20,11 @@
 
 
 
+## 💳 22.12.2026 · Betreiber: «auto paid machen habe jetzt geld drauf +kk» — erste CJ-Zahlung über die Schnittstelle (2026-12-22)
+Neue Bestellung #1069 (CHF 37.97, neuer Kunde, 2 Rizinusöl-Wickel, 07:03 UTC). Auf seine Freigabe hin LX1069 / SD2612220717590669800 mit $15.03 per `payBalanceV2` bezahlt (07:20 UTC), Status UNSHIPPED zurückgelesen. **Ersetzt das «nein» vom 16.12. und die Regel «Zahl-Aufrufe sind gesperrt» vom 26.11.** Ablauf laut CJ-Doku: addCart → addCartConfirm (shipmentsId) → saveGenerateParentOrder (payId, orderMoney) → payBalanceV2 → Status lesen. Grenzen der Automatik (von der Sitzung gesetzt): nur LX-Aufträge zu bezahlten Shopify-Bestellungen, höchstens $100 je Auftrag und $250 je Tag, Not-Aus-Datei. Keine Aufladung, keine Karteneingabe. Bau: Workflow cj-autozahlung-2212 (wf_79c2a788-591).
+- Guthaben zeigte kurz nach der Zahlung noch $2290.70 → Zahlquelle (Guthaben oder hinterlegte Karte) nachlesen.
+- **CJ-Punkte-Reserve scharf seit 22.12. ~07:25 UTC** (geplant 23.12.): Der Topf war ab 05:03 UTC leer (Rest 59), eine Zahlung oder Bestellung hätte gewartet. Kriterien §7 erfüllt: 301 Sonden, 0 Fehler, Bestellungen nie gebremst. Erinnerung 23.12. 08:10 UTC misst nach. Zurück: `cj_punkte_reserve.py --schatten-schalten`.
+
 ## 📝 22.12.2026 · 280 Beschreibungen passen wieder zur Ware (2026-12-22)
 Nach der Titel-Runde nannten 280 Texte noch den alten Namen oder eine andere Ware. Alle nach Bild und Datenblatt neu geschrieben, live zurückgelesen, feste Bausteine unverändert; Abnahme: 40 Stichproben, 1 Fehler (Seifenspender), behoben. Werkzeug `automation/beschreibung_ersetzen.py` (Rückweg `--zurueck`), Selbsttest täglich. Bericht `dropship/beschreibung-altname-2212/BERICHT.md`.
 - Auf Entwurf (7, Tag `sicherheit-pruefen`, `entwurf_2212.txt`): GPS-Tracker mit Mithörfunktion, 2 Kugelhauben für Katzen, Schleifer-Grundplatte mit Sägeblatt-Angabe, Elektrolyse-Sprühflasche, Lockenstab ohne geklärten Stecker, Schlüsselrohling ohne Fahrzeugangabe.

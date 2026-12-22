@@ -1,8 +1,8 @@
 {
   "_zweck": "CJ-Punkte-Reserve im gemeinsamen Takt (21.12.2026, Betreiber «cj produkten lager sync?»). Gemessen 14.–21.12.: der Import (4 Grind-Runner + Nachträge) leert den CJ-Topf des Hauptkontos jeden Tag zwischen 05:35 und 17:04 UTC, danach steht der Eimer im Mittel 12,9 h auf null; die #1019-Nachprüfung (cj_ausgelistet_sichtbar, Stufe A = 1'152 sichtbare Produkte × 10 Punkte) wurde seit 17.12. 05:02 UTC nicht mehr fertig. Regel: Bestellungen ziehen immer, Pflichtprüfungen bis zum Boden, alles Übrige (Import, Nachträge, Sweeps) nur über der Reserve. Gelesen von automation/cj_punkte_reserve.py UND automation/cj_punkte_reserve.mjs (beide über cj_takt.py / cj_takt.mjs) — EINE Datei, damit Python und Node nicht auseinanderlaufen. Bericht: dropship/CJ-LAGER-RESERVE-2112.md.",
   "stand": "2026-12-21",
-  "aktiv": false,
-  "aktiv_seit": null,
+  "aktiv": true,
+  "aktiv_seit": "2026-12-22T07:23:23Z",
   "aus": false,
   "_schalter": "aktiv=false: SCHATTENLAUF — die Sonde misst, die Ampel zählt, was die Regel getan HÄTTE; gebremst wird nichts (nur die Gratis-Sonde selbst, höchstens 1/min, belegt einen eigenen Takt-Platz und hält den Prozess, der sie auslöst, um diesen Platz plus die Antwortzeit auf; Bestellungen lösen nie eine aus). aktiv=true: Import/Pflicht warten unter ihrer Schwelle (wartende Prozesse lesen die Datei alle warte_takt_s neu, ein Zurückschalten gibt sie sofort frei). VOR dem Scharfschalten: python3 automation/cj_punkte_reserve.py --scharf-pruefen muss BEREIT sagen (kein Langläufer mit altem Takt im Speicher, /tmp-Spiegel aktuell, Sonde nicht blind, 0 Haken-Fehler heute). aktiv_seit (ISO, UTC) setzt die Sitzung beim Scharfschalten — erst ab dem ersten vollen Tag danach prüft die Ampel «Stufe A fertig» und «Import ≥ 20 %». aus=true: Reserve ganz aus (keine Sonde, kein Zählen, Takt wie vor dem 21.12.) — Rückbau ohne Code.",
   "reserve_import": 12000,
