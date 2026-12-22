@@ -47,12 +47,14 @@ for nr, e in L.items():
     rest = [a for a, _ in e["ersatz"] if a in (p["seo"]["description"] or "") or any(a in (t["value"] or "") for t in p["translations"])]
     print(nr, e["titel"], "|", "; ".join(f"«{a}» -> «{b}»" for a, b in e["ersatz"]), "| SEO/FR betroffen:", rest or "nein")
     if SCHARF:
-        if not os.path.exists(datei):
-            json.dump({"vorher": p["descriptionHtml"], "nachher": neu}, open(datei, "w", encoding="utf-8"), ensure_ascii=False)
+        # Zweiter Lauf auf dem eigenen Ergebnis: das Original in «vorher» behalten, sonst ginge der Rückweg verloren
+        alt_s = json.load(open(datei, encoding="utf-8")) if os.path.exists(datei) else None
+        vorher = alt_s["vorher"] if alt_s and p["descriptionHtml"] == alt_s["nachher"] else p["descriptionHtml"]
+        json.dump({"vorher": vorher, "nachher": neu}, open(datei, "w", encoding="utf-8"), ensure_ascii=False)
         schreib(i, neu)
         nach = lies(i)["descriptionHtml"]
         gut = all(a not in nach and b in nach for a, b in e["ersatz"])
         # Shopify kann HTML umschreiben: die zurückgelesene Fassung ist der Vergleich für --zurueck
-        json.dump({"vorher": p["descriptionHtml"], "nachher": nach}, open(datei, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"vorher": vorher, "nachher": nach}, open(datei, "w", encoding="utf-8"), ensure_ascii=False)
         print(nr, "geschrieben, zurückgelesen:", "ok" if gut else "ABWEICHUNG"); fehler += 0 if gut else 1
 sys.exit(1 if fehler else 0)

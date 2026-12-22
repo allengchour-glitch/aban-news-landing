@@ -4,9 +4,8 @@ id	handle	teil	urteil	satz
 15412408615297	monitor-lichtleiste-mit-bewegungssensor-blendfreies-schreibtischlicht-usb	fernbedienung	ungeprueft	1 Fernbedienung
 15446065021313	photon-gesichts-und-augenmassagegerat-639400	ladegeraet	ungeprueft	Inklusive Ladestation und Ladekabel
 15446273196417	kabelloses-fernbedienbares-velo-rucklicht-633400	fernbedienung	ungeprueft	Lieferumfang: Datenkabel, Befestigungssitz, Gurt, Fernbedienung, Rücklicht
-15447569170817	anti-verlust-locator-fur-karten-626900	batterie	ungeprueft	Der Locator wird mit einer langlebigen CR2032 Batterie betrieben, die eine zuverlässige Funktion über lange Zeit gewährleistet.
-15447571104129	wiederaufladbares-batterie-set-nr-5-nr-7-626900	ladegeraet	unklar	7 (700mAh) Batterien inklusive Ladegerät verfügbar.
-15447571104129	wiederaufladbares-batterie-set-nr-5-nr-7-626900	batterie	belegt	7 (700mAh) Batterien inklusive Ladegerät verfügbar.
+15447571104129	wiederaufladbares-batterie-set-nr-5-nr-7-626900	ladegeraet	unklar	Kombinationssets mit 4x Nr. 5 (1500mAh) und 4x Nr. 7 (700mAh) Batterien inklusive Ladegerät verfügbar.
+15447571104129	wiederaufladbares-batterie-set-nr-5-nr-7-626900	batterie	belegt	Kombinationssets mit 4x Nr. 5 (1500mAh) und 4x Nr. 7 (700mAh) Batterien inklusive Ladegerät verfügbar.
 15447571104129	wiederaufladbares-batterie-set-nr-5-nr-7-626900	ladegeraet	unklar	Jedes Set enthält ein passendes Ladegerät.
 15447631528321	automatischer-spliss-entferner-913281	ladegeraet	ungeprueft	Lieferumfang: Trimmgerät, Bürste, 2 Haarclips, Ladegerät
 15447875355009	dimmbarer-kosmetikspiegel-mit-akku-347712	ladegeraet	belegt	Inklusive Ladegerät und Anleitung
@@ -86,6 +85,7 @@ id	handle	teil	urteil	satz
 15506446778753	aroma-diffuser-mit-ultraschall-vernebler-034ae8	netzteil	ungeprueft	Das mittelgrosse Gerät (178 x 97 mm) ist aus robustem PP/ABS-Material gefertigt und wird mit einem Netzteil und Handbuch geliefert.
 15506446778753	aroma-diffuser-mit-ultraschall-vernebler-034ae8	netzteil	ungeprueft	Inklusive Netzteil und Handbuch
 15506571919745	tiger-panzer-rc-modellbausatz-910464	fernbedienung	belegt	Inklusive Bausteine und Fernbedienung
+15508418265473	ufo-rollleine-fur-kleine-bis-mittelgrosse-hund-697984	batterie	ungeprueft	Abnehmbare Taschenlampe (inkl. Batterie) für bessere Sichtbarkeit bei Nacht.
 15508423737729	warmegurtel-mit-rotlichtfunktion-620300	fernbedienung	ungeprueft	Lieferumfang: Gürtel, Kabel, Fernbedienung, Anleitung, Farbkarton, Gurt
 15509354447233	ak38-smartwatch-fur-damen-452032	ladegeraet	ungeprueft	Im Lieferumfang sind die Uhr, ein Ladegerät und eine Anleitung enthalten.
 15509354447233	ak38-smartwatch-fur-damen-452032	ladegeraet	ungeprueft	Inklusive Ladegerät und Anleitung
@@ -158,7 +158,6 @@ id	handle	teil	urteil	satz
 15448882643329	rf433-universal-funkfernbedienung-500288	batterie	ungeprueft	Lieferumfang: 1 Fernbedienung, 1 Bedienungsanleitung, 2 Batterien
 15448883790209	wireless-flying-squirrel-bluetooth-tastatur-615168	fernbedienung	ungeprueft	Diese drahtlose Tastatur im einzigartigen «Flying Squirrel»-Design kombiniert eine vollständige Tastatur mit einer Fernbedienung.
 15448884543873	solar-jalousien-mit-15-kanal-fernbedienung-324481	fernbedienung	ungeprueft	Die Installation ist unkompliziert und die Bedienung erfolgt intuitiv über die mitgelieferte Fernbedienung.
-15448945918337	elektrisches-katzenspielzeug-mit-ein-knopf-sta-627600	batterie	ungeprueft	Jede Version wird mit zwei Batterien, zwei Ersatzköpfen und einem Schraubenzieher geliefert, sodass du sofort loslegen kannst.
 15448945918337	elektrisches-katzenspielzeug-mit-ein-knopf-sta-627600	batterie	ungeprueft	Inklusive 2 Batterien, 2 Ersatzköpfen und Schraubenzieher
 15448957419905	velo-rucklicht-mit-fernbedienung-blinker-173568	fernbedienung	ungeprueft	Ausgestattet mit einer kabellosen Fernbedienung, kannst du einfach und intuitiv zwischen verschiedenen Lichtmodi wechseln.
 15448959025537	rucklicht-mit-fernbedienung-hupe-usb-794944	fernbedienung	ungeprueft	Inklusive Fernbedienung für einfache Steuerung
@@ -176,20 +175,16 @@ id	handle	teil	urteil	satz
 15523128803713	smartwatch-d11-mit-runddisplay-609100	ladegeraet	ungeprueft	Im Lieferumfang enthalten sind die Smartwatch, ein Armband, ein kabelloses Ladegerät sowie eine Bedienungsanleitung.
 15523129328001	smart-watch-sport-armband-mit-herzfrequenz-609800	ladegeraet	ungeprueft	Lieferumfang: Armband, magnetische USB-Ladestation, Geschenkbox, Bedienungsanleitung
 15523186475393	smarter-rolladenmotor-mit-zigbee-091712	fernbedienung	ungeprueft	Inklusive Fernbedienung für einfache Steuerung
-15523210232193	stossfeste-digitaluhr-aus-kunststoff-253888	batterie	ungeprueft	Die Uhr wird mit einer langlebigen Knopfzelle betrieben.
 15523221897601	f2-smart-call-sportarmband-769152	ladegeraet	ungeprueft	Im Lieferumfang sind das Armband, Ohrkappen, ein Ladegerät und eine Bedienungsanleitung enthalten.
 15523221897601	f2-smart-call-sportarmband-769152	ladegeraet	ungeprueft	Lieferumfang: Host, Ohrkappen, Ladegerät, Bedienungsanleitung
 15523908354433	smartwatch-set-mit-gesundheits-und-anruffunkti-075520	fernbedienung	ungeprueft	Mit Fernbedienung für Selfies
 15523924115841	smartwatch-mit-herzfrequenz-und-temperaturmess-515264	ladegeraet	ungeprueft	Im Lieferumfang sind die Verpackung, eine Anleitung und ein Ladegerät enthalten.
 15523938664833	bunte-sternenhimmel-projektionslampe-bc7297	fernbedienung	ungeprueft	Ein 1 m langes Stromkabel und eine kabellose Fernbedienung mit 20-30 Metern Reichweite sind im Lieferumfang enthalten.
-15523985260929	babywaage-mit-digitalanzeige-270848	batterie	ungeprueft	Sie ist für Kinder geeignet und wird mit 2 AAA-Batterien betrieben.
 15523987227009	bluetooth-empfanger-fur-desktop-pc-892672	netzteil	ungeprueft	Im Lieferumfang ist ein Adapter enthalten.
 15524004069761	personalisierbare-smartwatch-986432	ladegeraet	ungeprueft	Im Lieferumfang enthalten sind die Smartwatch, ein Ladegerät und eine Bedienungsanleitung.
 15524004069761	personalisierbare-smartwatch-986432	ladegeraet	ungeprueft	Inklusive Ladegerät und Anleitung
 15524257169793	smartwatch-mit-herzfrequenz-schlaftracking-102528	ladegeraet	ungeprueft	Die Lieferung umfasst das Gerät, ein Handbuch und ein Ladegerät.
 15524257595777	smartwatch-kt58-mit-herzfrequenz-420416	ladegeraet	ungeprueft	Im Lieferumfang sind das Armband, ein USB-3.0-Ladegerät, ein Handbuch und die Verpackungsbox enthalten.
-15524357112193	smart-touch-uhr-mit-herzfrequenz-483264	akku	ungeprueft	Sie wird mit einem 200 mAh Akku betrieben, der weniger als sieben Tage hält.
-15524359537025	smartwatch-x5-pro-bluetooth-nfc-190528	ladegeraet	ungeprueft	Das Modell kommt in Schwarz oder Silber und wird mit einem kabellosen Ladegerät, Bedienungsanleitung und Adapter geliefert.
 15524359700865	fashion-personality-smartwatch-1-28-bildschirm-560960	ladegeraet	ungeprueft	Inklusive Ladegerät und Manual
 15524360028545	smartwatch-mit-touchscreen-bluetooth-herzfrequ-377728	ladegeraet	ungeprueft	Im Lieferumfang enthalten sind die Uhr, ein Ladegerät, ein Handbuch und ein Ersatzkabel.
 15524360028545	smartwatch-mit-touchscreen-bluetooth-herzfrequ-377728	ladegeraet	ungeprueft	Inklusive Ladegerät und Handbuch
@@ -208,7 +203,6 @@ id	handle	teil	urteil	satz
 15525142790529	smart-silicone-uhr-mit-bluetooth-anruf-306112	ladegeraet	ungeprueft	Im Lieferumfang enthalten sind die Uhr, ein Handbuch und ein Ladegerät.
 15525512348033	smartwatch-herzfrequenz-schrittzahler-532096	ladegeraet	ungeprueft	Im Lieferumfang sind eine Box, eine Bedienungsanleitung, ein Ladegerät und die Uhr enthalten.
 16603337064839	4k-hd-wasserdichte-action-kamera-mit-fernbedie-625700	fernbedienung	ungeprueft	Die Kamera ist wasserdicht und wird mit einer Fernbedienung geliefert.
-16603337064839	4k-hd-wasserdichte-action-kamera-mit-fernbedie-625700	batterie	ungeprueft	Sie ist aus robustem Kunststoff gefertigt und wird mit Batterien betrieben.
 16603343978887	tyrannosaurus-rex-spruhspielzeug-mit-fernsteue-622900	fernbedienung	ungeprueft	Das Modell ist ein motorisiertes Tyrannosaurus-Rex-Spielzeug, das mit einer Fernbedienung gesteuert wird.
 16603352760711	wandmontierte-vanity-lampe-mit-fernbedienung-627000	fernbedienung	ungeprueft	Im Lieferumfang enthalten sind Lampenkörper, Halterung, Handbuch, Fernbedienung und Schrauben.
 16603444806023	kopflicht-mit-langer-batterielebensdauer-627300	batterie	belegt	Im Lieferumfang ist ein Licht, ein Lichtstreifen, ein Rückklammer und eine Batterie enthalten.
@@ -239,7 +233,6 @@ id	handle	teil	urteil	satz
 16613847368071	wlan-router-91ee9e	netzteil	ungeprueft	Inklusive Netzwerkkabel und Adapter
 16613851693447	heizendes-taillen-massagegerat-mit-3-gangen-608200	netzteil	belegt	Es verfügt über sechs Bedientasten, einen Adapter und eine Anleitung im Lieferumfang.
 16614566560135	faszien-massagegerat-mini-256960	ladegeraet	ungeprueft	Inklusive Ladegerät (5 V)
-16615392149895	kuchenwaage-mit-loffel-603200	batterie	ungeprueft	Die Waage wird mit einer Knopfzelle betrieben.
 16615750861191	solarclip-lampe-fur-aussenbeleuchtung-626100	fernbedienung	ungeprueft	Fernbedienung inklusive
 16615804305799	led-dekoleuchte-fur-hof-und-garten-602900	fernbedienung	ungeprueft	Erhältlich mit Fernbedienung
 16617705406855	fotografie-fulllicht-fur-video-und-studio-607100	fernbedienung	ungeprueft	Eine Fernbedienung ist im Lieferumfang enthalten.
@@ -247,11 +240,8 @@ id	handle	teil	urteil	satz
 16617969615239	bilingual-lernmaschine-fur-kinder-604200	batterie	ungeprueft	3 AAA-Batterien enthalten
 16639278481799	fahrradrucksack-mit-led-warnlicht-44218f	fernbedienung	ungeprueft	Mit Fernbedienung für LED-Licht
 16640396689799	rucksack-mit-ladefunktion-20-35-l-cd99e9	ladegeraet	ungeprueft	Er verfügt über einen integrierten Ladeanschluss und einen mitgelieferten Ladegerät.
-16652106858887	multifunktionale-elektronische-armbanduhr-625900	batterie	ungeprueft	Sie wird mit einer Knopfzelle betrieben.
 16655501328775	full-hd-weihnachtsmann-projektor-621400	fernbedienung	ungeprueft	Im Lieferumfang sind Projektor, Datenkabel, Bedienungsanleitung und Fernbedienung enthalten.
-16655504048519	lichtleiste-fur-motorradhelm-2-aa-batterien-427072	batterie	unklar	Die Leiste ist in einer Sonderform gestaltet und wird mit 2 AA-Batterien betrieben.
 16655512338823	elektrischer-fusselrasierer-fur-wolle-ec9a60	batterie	ungeprueft	Im Lieferumfang enthalten sind das Gerät, ein USB-Ladekabel, 2 AA-Batterien, eine Reinigungsbürste und ein Ersatzklinge.
-16655517876615	motor-modellbausatz-dynamische-version-618600	batterie	ungeprueft	Das Modell ist eine dynamische Version des Ferrari 488 Motors und wird mit Batterien betrieben.
 16731868955015	ladekabel-fur-kukirin-g4-elektroroller-67-2-v-607900	netzteil	ungeprueft	Im Lieferumfang ist ein Power Adapter enthalten.
 16732141814151	m88-smart-ai-brille-mit-bluetooth-kamera-604700	ladegeraet	ungeprueft	Inklusive Ladegerät, Reinigungstuch und Schutzcase
 16732253389191	6-kanal-fernbedienungsbagger-spielzeug-615500	batterie	ungeprueft	Lieferumfang: Bagger, Fernbedienung, wiederaufladbare Batterie, USB-Ladekabel, Batterien.
@@ -259,7 +249,7 @@ id	handle	teil	urteil	satz
 16732272984455	vier-achsen-fernsteuerungs-flugzeug-spielzeug-631400	batterie	unklar	Drei Batterien sind im Lieferumfang enthalten.
 16733411967367	reispapier-tischlampe-fur-wohnzimmer-630100	fernbedienung	ungeprueft	Mit Fernbedienung steuerbar, 220 V, modern-minimalistisches Design.
 16733434610055	pudding-nachtlicht-fur-dessertdekoration-616200	batterie	ungeprueft	Es wird mit einer Batterie geliefert, die das Licht für mehrere Stunden versorgt.
-16734416404871	led-schneeflocken-vorhanglampe-4-m-637800	fernbedienung	ungeprueft	Fernbedienung inkl.
+16734416404871	led-schneeflocken-vorhanglampe-4-m-637800	fernbedienung	ungeprueft	Fernbedienung inkl. 8-Modi
 16740577706375	blumenlampen-set-mit-led-621700	batterie	ungeprueft	Der Stromanschluss ist 3 V, die Batterie CR2032 ist im Lieferumfang enthalten.
 16740577706375	blumenlampen-set-mit-led-621700	batterie	ungeprueft	CR2032 Batterie inklusive
 16740883399047	rose-atmosphere-nachtlicht-mit-sternenhimmelpr-630900	fernbedienung	ungeprueft	Mit einer Fernbedienung lässt sich die Lichtfarbe und die Lautstärke steuern.
@@ -278,7 +268,6 @@ id	handle	teil	urteil	satz
 16741854642567	3d-led-kurbis-nachtlicht-mit-fernbedienung-c27370	fernbedienung	ungeprueft	Im Lieferumfang enthalten sind Acrylplatte, ABS-Basis, USB-Kabel und Fernbedienung.
 16741854806407	ananas-nachtlicht-mit-fernbedienung-9f8e68	fernbedienung	ungeprueft	Die Lieferung enthält das Acryl-Panel, die ABS-Basis, ein USB-Kabel und die Fernbedienung.
 16742088507783	feuerwerk-gluhbirnen-a7bdfc	netzteil	ungeprueft	Sie werden mit einem Netzteil geliefert, das 110-240 V unterstützt.
-16742219874695	nachtlicht-rosenbouquet-fur-muttertag-129600	batterie	ungeprueft	Das Licht verfügt über 20 LEDs, die dauerhaft leuchten und wird mit 3 AAA-Batterien betrieben.
 16742220923271	3d-rotierendes-nachtlicht-in-herzform-921472	fernbedienung	belegt	Das Set enthält das Nachtlicht, eine Fernbedienung und ein USB-Kabel.
 16743140360583	led-aquarienlicht-set-mit-fernbedienung-866432	fernbedienung	ungeprueft	Das Set enthält zehn 3 × 2,2 mm grosse Leuchten aus Kunststoff, die per Fernbedienung in RGB-Farben gesteuert werden können.
 16743140360583	led-aquarienlicht-set-mit-fernbedienung-866432	fernbedienung	ungeprueft	Im Lieferumfang sind zehn Lichter und zwei Fernbedienungen.
@@ -291,7 +280,6 @@ id	handle	teil	urteil	satz
 16744500363655	nachtlicht-mit-fernbedienung-cartoon-led-328b64	fernbedienung	ungeprueft	Für die heimische Nacht sorgt das kompakte Nachtlicht mit Fernbedienung für sanftes Licht.
 16744503902599	3d-led-herzballon-nachtlicht-mit-usb-795456	fernbedienung	ungeprueft	Lieferumfang: Acryl-Brett, ABS-Basis, USB-Datenkabel und Multifunktions-Fernbedienung.
 16744962720135	bunte-led-tischlampe-als-nachtlicht-f60b4a	fernbedienung	ungeprueft	Im Lieferumfang enthalten sind ein Yake-Board, eine ABS-Basis, ein USB-Datenkabel, ein englisches Handbuch und eine Fernbedienung.
-16745114337671	digitaler-messloffel-mit-waage-7ec4c2	batterie	ungeprueft	Das Gerät wird mit zwei AAA-Batterien betrieben.
 16745117188487	rgb-stehlampe-mit-fernbedienung-und-musikmodus-616192	netzteil	ungeprueft	Im Lieferumfang sind Lampe, Adapter und Fernbedienung enthalten.
 16745117188487	rgb-stehlampe-mit-fernbedienung-und-musikmodus-616192	fernbedienung	ungeprueft	Im Lieferumfang sind Lampe, Adapter und Fernbedienung enthalten.
 16750085276039	kompakter-dokumentenscanner-mit-900-dpi-8d25da	akku	ungeprueft	Im Lieferumfang enthalten sind ein 16 GB Speicherkarte, ein Antifall-Paket, ein Akku und die Sendesoftware.
@@ -304,25 +292,20 @@ id	handle	teil	urteil	satz
 16767191548295	holzoptik-rahmen-hd-fotoalbum-10-zoll-603500	netzteil	ungeprueft	Lieferumfang: Gerät, Netzadapter, Handbuch und Desktop-Stand.
 16767308562823	akne-lichttherapiegerat-kabellos-mit-ladestati-f9752b	ladegeraet	ungeprueft	Der eingebaute Akku lädt kabellos auf der mitgelieferten Ladestation mit 100 mA Ladestrom.
 16767319474567	elektrisches-microneedling-gerat-fur-die-hautp-649536	netzteil	ungeprueft	Im Lieferumfang enthalten sind: Verpackungsbox, Gerät, zwei 12-Pin-Aufsätze, Netzkabel, Netzadapter und englische Bedienungsanleitung.
-16767327142279	digitale-kuchenwaage-10-kg-b024a1	batterie	ungeprueft	Die Waage misst bis 10 kg und wird mit Batterien betrieben.
 16767352668551	lichterkette-weihnachten-3-5-m-mit-fernbedienu-045696	fernbedienung	ungeprueft	Mit Fernbedienung zur Steuerung
 16767377604999	ipl-haarentfernungsgerat-fur-den-ganzen-korper-413120	netzteil	ungeprueft	Lieferumfang: Haarentfernungsgerät, Rasierer, Adapter, Bedienungsanleitung.
 16767413944711	katzen-trinkbrunnen-mit-umwalzung-551680	netzteil	ungeprueft	Der automatische Wasserspender ist in den Farben Schwarz und Weiss erhältlich und wird mit einem zertifizierten Adapter geliefert.
+16767413944711	katzen-trinkbrunnen-mit-umwalzung-551680	netzteil	ungeprueft	Mit zertifiziertem Adapter
 16767418564999	led-laserprojektor-mit-12-motivscheiben-ip44-733963	fernbedienung	ungeprueft	Er wird mit einer Fernbedienung geliefert, mit der sich verschiedene Modi wählen lassen.
 16767468405127	elektrischer-mini-entsafter-usb-magnetisch-350-800256	ladegeraet	belegt	Zum Lieferumfang gehören der Entsafter, eine Ladestation und eine Bedienungsanleitung.
-16767468634503	digitale-personenwaage-mit-lcd-display-5c2be6	batterie	ungeprueft	Das Modell HS-C1 wird mit Batterien betrieben.
-16767482134919	lcd-zeichenpad-8-5-zoll-14-5-x-22-7-cm-2aa840	batterie	ungeprueft	Das Pad wird mit einer Knopfzelle betrieben.
 16769098187143	led-projektor-fur-zuhause-hd-1080p-tragbar-4a132b	netzteil	ungeprueft	Im Lieferumfang enthalten sind neben dem Gerät eine Fernbedienung, ein Netzteil, ein 3-in-1-AV-Kabel und eine Bedienungsanleitung.
 16769098187143	led-projektor-fur-zuhause-hd-1080p-tragbar-4a132b	fernbedienung	ungeprueft	Im Lieferumfang enthalten sind neben dem Gerät eine Fernbedienung, ein Netzteil, ein 3-in-1-AV-Kabel und eine Bedienungsanleitung.
 16769293123975	smartwatch-mit-zeiger-design-und-bluetooth-anr-603392	ladegeraet	ungeprueft	Lieferumfang: Uhr, Armband, Ladegerät, Bedienungsanleitung.
 16769340014983	nagelfrase-mit-led-schleifstift-wiederaufladba-076416	netzteil	ungeprueft	Der Lieferumfang umfasst neben dem Hauptgerät einen LED-Schleifstift, ein Netzteil und ein Set mit verschiedenen Schleifköpfen.
-16769483342215	hundehalsband-mit-leucht-flugel-projektion-617400	batterie	unklar	Es wird mit Batterie betrieben.
 16770145321351	3d-touch-led-tischlampe-mit-farbwechsel-03a19b	netzteil	ungeprueft	Das Gerät wird mit einem USB-Netzadapter geliefert und lässt sich an einer Steckdose oder einem Computer-USB-Port betreiben.
 16770792980871	sirenen-vorhangeschloss-mit-alarm-a575d4	batterie	ungeprueft	Die Stromversorgung erfolgt über sechs Knopfzellen, und im Lieferumfang sind drei Schlüssel enthalten.
-16771521085831	elektrischer-gitarrensaitenwickler-mit-stimmer-655400	akku	ungeprueft	Das Modell heisst VW-1 und wird mit einem wiederaufladbaren Akku betrieben.
 16775379779975	laser-haarentfernungsgerat-t-009-998360	netzteil	belegt	Lieferumfang: Netzadapter, Augenschutz, zwei Laser-Köpfe, Bedienungsanleitung in Chinesisch und Englisch.
 16775588086151	ferngesteuertes-gelandeauto-1-18-fur-kinder-700480	akku	ungeprueft	Akku 4,8 V / 400 mAh im Lieferumfang
-16775625736583	haarentfernungsgerat-1-5-v-0-5-w-7f6154	batterie	ungeprueft	Es wird mit einer AA-Batterie betrieben.
 16775752089991	led-signalweste-mit-fernbedienung-606400	fernbedienung	ungeprueft	Lieferumfang: Weste mit Fernbedienung.
 16775791968647	fahrrad-rucklicht-mit-blinker-bremse-alarm-624600	fernbedienung	ungeprueft	Der Lieferumfang umfasst das Rücklicht und eine Fernbedienung.
 16776585249159	mini-led-projektor-hd-tragbar-pd-schnellladung-600400	netzteil	ungeprueft	Im Lieferumfang sind der Projektor, ein Netzteil, eine Fernbedienung und eine Bedienungsanleitung enthalten.
@@ -343,7 +326,6 @@ id	handle	teil	urteil	satz
 15449428525441	bluetooth-verlustobjektfinder-14e1e3	batterie	ungeprueft	Einbaulieferung mit CR2032-Münz-Batterie
 15449454903681	handheld-gimbal-mit-4k-kamera-621400	ladegeraet	ungeprueft	USB-Ladegerät inklusive
 16779135222151	smartwatch-mit-1-65-zoll-bildschirm-und-18-spo-718976	ladegeraet	ungeprueft	Inklusive Ladegerät
-16779206689159	automatischer-haustierfa-tterer-mit-doppelscha-635700	netzteil	ungeprueft	Das Gerät wird mit einem Ladekabel sowie einem Ladeadapter betrieben.
 16779206689159	automatischer-haustierfa-tterer-mit-doppelscha-635700	netzteil	ungeprueft	Inklusive Ladekabel und Adapter
 16780392300935	smartwatch-three-in-one-sportarmband-619200	ladegeraet	belegt	Ladegerät im Lieferumfang
 16781665567111	smartwatch-h9-mit-bluetooth-anruf-und-herzfreq-603400	ladegeraet	belegt	Ladegerät im Lieferumfang
@@ -353,7 +335,6 @@ id	handle	teil	urteil	satz
 16788377338247	mini-beamer-mit-hd-unterstutzung-20-80-zoll-bff1d9	fernbedienung	ungeprueft	Fernbedienung im Lieferumfang enthalten
 16788387922311	led-projektor-mit-bluetooth-lautsprecher-909a9a	fernbedienung	ungeprueft	Fernbedienung im Lieferumfang
 16788388479367	hd-projektor-mit-1280-720-50-w-15771a	fernbedienung	ungeprueft	Lieferumfang: Fernbedienung, Kabel, Bedienungsanleitung
-16789675704711	elektrischer-tragbarer-wimpernroller-mit-heizu-b4b1c8	batterie	ungeprueft	Er misst 12,5 × 3,3 × 1,3 cm, besteht aus ABS-Harz und sicherem Silikon und wird mit zwei AAA-Batterien betrieben.
 16795706655111	tischleuchte-mit-metallsockel-und-fernbedienun-637824	fernbedienung	belegt	Eine Fernbedienung ist im Lieferumfang enthalten.
 16797645078919	smart-network-tv-set-top-box-mini-wlan-stick-818752	netzteil	ungeprueft	Lieferumfang: Set-Top-Box, Netzteil, HDMI-Kabel, Bedienungsanleitung.
 16797803446663	led-nachtlicht-mit-fernbedienung-und-usb-ladun-888320	fernbedienung	ungeprueft	Mit einer Fernbedienung und einem USB-Kabel lässt sich zwischen weissem, warmem und neutralem Licht wählen;
@@ -368,7 +349,6 @@ id	handle	teil	urteil	satz
 16801122222471	arduino-lernkit-mit-rfid-und-schrittmotor-638943	netzteil	ungeprueft	Das Set enthält ein UNO-Board, ein 5 V-Netzteil, ein USB-Kabel, ein Breadboard, diverse Sensoren, LEDs, Widerstände, ein 1602-LCD, ein 8×8-Punktmatrix-Modul, einen Schrittmotor mit Treiber, ein 9 g-Servo-Modul und ein RFID-Modul samt Schlüsselanhänger und Weisskarte.
 16801122615687	7-zoll-tablet-fur-kinder-full-hd-bildschirm-844864	ladegeraet	ungeprueft	Im Lieferumfang enthalten sind Tablet, Ladegerät, Datenkabel, OTG-Kabel und eine Aufbewahrungsbox.
 16801256604039	elektrische-vibrations-faszienrolle-usb-4d4843	ladegeraet	ungeprueft	Lieferumfang: Ladegerät.
-16801398882695	taschenlampe-mit-notfallhammer-fur-camping-467264	batterie	ungeprueft	Die Taschenlampe leuchtet bis zu 200 Meter weit und wird mit drei AA-Batterien betrieben.
 16801407795591	hy320-4k-beamer-aus-kunststoff-620300	fernbedienung	belegt	Im Lieferumfang enthalten sind ein Projektor, eine Fernbedienung, ein Netzkabel und eine Bedienungsanleitung.
 16801424703879	ipl-gesichtsmaske-mit-lichttherapie-3-stufen-647616	netzteil	ungeprueft	Lieferumfang mit Adapter und Kabel
 16802864365959	mole-spot-entferner-pen-73f54a	ladegeraet	ungeprueft	USB-Ladegerät enthalten
@@ -380,9 +360,9 @@ id	handle	teil	urteil	satz
 16803743531399	projektor-hy300-pro-plus-624700	fernbedienung	belegt	Fernbedienung inklusive
 16803802349959	mole-entfernungs-beauty-pen-298112	ladegeraet	ungeprueft	Lieferumfang: Beauty-Pen, ein Pen-Kopf, ein Ladegerät (oder Stecker-Applikation) und eine Aufbewahrungstasche.
 16804090380679	gesichts-massagegerat-fur-zu-hause-133376	ladegeraet	ungeprueft	Zum Lieferumfang gehören ein Feuchtigkeits- und Straffungsgel, ein Datenkabel, eine Bedienungsanleitung, das Massagegerät selbst sowie eine Ladestation.
+16804090380679	gesichts-massagegerat-fur-zu-hause-133376	ladegeraet	ungeprueft	Mit praktischer Ladestation
 16804602151303	haarschneider-mit-lade-und-netzbetrieb-894848	netzteil	belegt	Im Lieferumfang sind Adapter, Reinigungsbürste, Ölspray und Anleitung enthalten.
 16804602151303	haarschneider-mit-lade-und-netzbetrieb-894848	netzteil	belegt	Adapter und Ölspray im Set
-16804604215687	elektrischer-gesichtsreiniger-mit-massagefunkt-129344	ladegeraet	ungeprueft	Das Gehäuse besteht aus ABS und Silikon, ist nach IPX4 spritzwassergeschützt und wird mit Ladestation, Kabel und Bedienungsanleitung geliefert.
 16804664279431	kabelloses-fahrrad-rucklicht-mit-fernbedienung-641700	fernbedienung	ungeprueft	Für die sichere Fahrt im Strassenverkehr dient dieses Fahrrad-Rücklicht mit kabelloser Fernbedienung.
 16805544558983	elektrischer-shaker-becher-175-x-68-mm-917312	batterie	ungeprueft	Die Lieferung erfolgt im Farbkarton inklusive Batterie.
 16805544558983	elektrischer-shaker-becher-175-x-68-mm-917312	batterie	ungeprueft	Inklusive Batterie
@@ -392,6 +372,7 @@ id	handle	teil	urteil	satz
 16807783170439	quadcopter-mit-optischem-flow-und-hinderniserk-635200	akku	belegt	Im Lieferumfang laut Hersteller: Drohne, 3 Akkus, Fernbedienung mit eingebautem Bildschirm, Hindernissensor-Aufsatz, Ersatzpropeller, Ladekabel, Kartenleser mit Speicherkarte, Tasche.
 16807783170439	quadcopter-mit-optischem-flow-und-hinderniserk-635200	fernbedienung	unklar	Im Lieferumfang laut Hersteller: Drohne, 3 Akkus, Fernbedienung mit eingebautem Bildschirm, Hindernissensor-Aufsatz, Ersatzpropeller, Ladekabel, Kartenleser mit Speicherkarte, Tasche.
 16807783170439	quadcopter-mit-optischem-flow-und-hinderniserk-635200	akku	belegt	Diese Ausführung ist schwarz und wird mit drei Akkus geliefert.
+16808312603015	elektrisches-v-formiges-gesichtsaufwartsgerat-b8d9a0	batterie	ungeprueft	Nur eine CR2450-Zelle (inkl. Batterie) versorgt das Gerät, was die Energieeffizienz erhöht.
 16809242034567	smartwatch-mit-amoled-display-und-herzfrequenz-602400	ladegeraet	ungeprueft	Zum Lieferumfang gehören neben der Uhr eine Box, eine Anleitung und ein Ladegerät.
 16809492939143	led-lampe-mit-bluetooth-lautsprecher-9570f6	fernbedienung	ungeprueft	Mit Fernbedienung steuerbar
 16809494577543	led-nachtlicht-mit-wasserwellen-effekt-456640	fernbedienung	ungeprueft	Inklusive Fernbedienung
@@ -403,14 +384,12 @@ id	handle	teil	urteil	satz
 16810392486279	led-nachtlicht-aus-acryl-mit-fernbedienung-993280	fernbedienung	ungeprueft	Inklusive Fernbedienung geliefert
 16811481497991	stundenglas-nachtlicht-mit-fernbedienung-2d6381	fernbedienung	ungeprueft	Für die Nacht mit Fernbedienung.
 16811481497991	stundenglas-nachtlicht-mit-fernbedienung-2d6381	fernbedienung	ungeprueft	Fernbedienung im Lieferumfang
-16811848958343	kinderbauklotze-aus-plastik-musik-stimme-285056	batterie	ungeprueft	Die Klötze messen 49 × 7 × 32 cm und werden mit einer selbstgepackten Batterie betrieben.
 16812215271815	nacken-und-schultermassagegerat-mit-fernbedien-2e76fe	fernbedienung	ungeprueft	Kabellose Fernbedienung inklusive
 16815022276999	smarte-sport-trinkflasche-mit-ladestation-638784	ladegeraet	ungeprueft	Kabellose Ladestation im Lieferumfang
 16815733506439	babyphone-mit-4-3-zoll-monitor-726976	netzteil	ungeprueft	Lieferumfang enthält zwei Netzteile und zwei USB-Kabel
 16816960635271	headphone-verstarker-mit-multi-effekte-36ac55	netzteil	ungeprueft	Inklusive Adapter und Stecker
 16817621696903	drahtloser-bluetooth-empfanger-909376	netzteil	ungeprueft	Lieferung umfasst einen Adapter
 16817770758535	digitale-kuchenwaage-aus-kunststoff-992620	batterie	ungeprueft	Die Waage misst 20 x 14,5 x 3 cm und wiegt inklusive der drei AAA-Batterien 370 g.
-16819302465927	mischbecher-mit-edelstahl-innenwand-b0a7d2	batterie	ungeprueft	Der Becher verfügt über eine Edelstahl-Innenwand und wird mit 2-3 AAA-Batterien betrieben.
 16819945472391	kopflupe-mit-led-licht-und-5-linsen-728512	batterie	ungeprueft	Der Betrieb erfolgt über drei mitgelieferte AAA-Batterien.
 16819945472391	kopflupe-mit-led-licht-und-5-linsen-728512	batterie	ungeprueft	Drei passende AAA-Batterien enthalten
 16820161741191	laser-haarentfernungsgeraet-fuer-den-koerper-980928	ladegeraet	ungeprueft	Im Lieferumfang sind neben dem Haarentfernungsgerät auch ein passendes Ladegerät, eine Anleitung und eine Box enthalten.
@@ -575,10 +554,9 @@ id	handle	teil	urteil	satz
 15493720113537	ultraschall-reinigungsgerat-fur-brillen-schmuc-014208	netzteil	ungeprueft	Inklusive Adapter und Reinigungstuch
 15493807571329	wii-vierfach-ladestation-mit-akkus-8b41c2	akku	belegt	Im Lieferumfang sind vier wiederaufladbare Akkus enthalten, sodass du sofort loslegen und stundenlangen Spielspass geniessen kannst, selbst wenn du mit mehreren Freunden spielst.
 15493807571329	wii-vierfach-ladestation-mit-akkus-8b41c2	akku	belegt	Inklusive vier wiederaufladbarer Akkus für WII-Controller.
-15493810618753	smarter-kehrroboter-little-guardian-306816	batterie	unklar	Er ist elektrisch betrieben und wird mit Batterien versorgt, was eine flexible und kabellose Nutzung ermöglicht.
 15493857935745	8k-android-tv-box-mit-dual-band-wifi-621248	netzteil	ungeprueft	Umfangreiches Zubehör im Lieferumfang enthalten (HDMI-Kabel, Netzteil, Anleitung)
 15493871239553	2-in-1-bluetooth-smartwatch-mit-herzfrequenz-882048	akku	ungeprueft	Geladen wird der 280-mAh-Akku über ein magnetisches Ladekabel, das zusammen mit der Bedienungsanleitung im Lieferumfang liegt.
-15493872484737	rc-kletterauto-1-16-offroad-modell-676224	akku	belegt	Inklusive 7.4V 500mAh NI-MH Akku für ca.
+15493872484737	rc-kletterauto-1-16-offroad-modell-676224	akku	belegt	Inklusive 7.4V 500mAh NI-MH Akku für ca. 20-30 Minuten Spielzeit
 15493909479809	kabellose-tattoo-maschine-4-gang-einstellbar-627008	netzteil	ungeprueft	Im Lieferumfang enthalten sind die Maschine, ein passender Adapter und zwei Nadeln, sodass du direkt starten kannst.
 15493909479809	kabellose-tattoo-maschine-4-gang-einstellbar-627008	netzteil	ungeprueft	Inklusive Adapter und 2 Nadeln
 15493927174529	duale-usb-katzen-speichersticks-fur-handy-pc-648704	netzteil	ungeprueft	Inklusive Adapter für Android, USB-C oder Apple (je nach Ausführung)
@@ -597,7 +575,6 @@ id	handle	teil	urteil	satz
 15495135166849	mini-rc-helikopter-600600	fernbedienung	ungeprueft	Im Lieferumfang enthalten sind der Helikopter, eine Fernbedienung und eine Bedienungsanleitung, damit du sofort loslegen kannst.
 15495190118785	gesichtsmaske-mit-photonenlicht-980cef	netzteil	ungeprueft	Die Stromversorgung erfolgt über einen DC 5.0V Adapter, der im Lieferumfang enthalten ist.
 15495190118785	gesichtsmaske-mit-photonenlicht-980cef	netzteil	ungeprueft	Lieferumfang: 1 Host, 1 USB-Kabel, 1 Adapter, 1 Bedienungsanleitung
-15495190151553	ferngesteuertes-rennauto-fur-kinder-a4852a	batterie	ungeprueft	Es ist aus robustem Kunststoff gefertigt und wird mit Batterien betrieben.
 15495191167361	profi-uav-mit-hd-kamera-bb5c4a	fernbedienung	ungeprueft	Lieferumfang: Fluggerät, Fernbedienung, 4 Ersatzpropeller, 4 Blattschutzhüllen, 2 Landegestelle, USB-Ladekopf, Schraubendreher, Anleitung, Handyhalterung
 15495191986561	faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4	akku	ungeprueft	Lieferumfang: Drohne, Fernsteuerung, Akku (bei «2 Akkus»/«3 Akkus» entsprechend mehr), Ersatzpropeller, USB-Kabel, Schraubendreher, Anleitung
 15495214268801	interaktiver-spielball-fur-haustiere-mit-fernb-268032	fernbedienung	belegt	Inklusive Fernbedienung für steuerbares Spiel
