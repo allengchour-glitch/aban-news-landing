@@ -586,20 +586,29 @@
   "karussell-20261229T2015": {
    "basis_utc": "2026-12-29T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "webcam-mit-full-hd-led-ringlicht"
+   ],
    "letzter_versuch": "2026-12-22T00:24:54Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479576058
+   ],
    "reserviert_um": "2026-12-22T00:24:54Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-29T20:15:00Z",
    "versuche": 1
   },
   "karussell-20261230T2015": {
    "basis_utc": "2026-12-30T20:15:00Z",
    "format": "karussell",
+   "letzter_versuch": "2026-12-22T00:27:20Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:27:20Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-30T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "karussell-20261231T2015": {
    "basis_utc": "2026-12-31T20:15:00Z",
@@ -2052,34 +2061,74 @@
   "pin-20261229T2050": {
    "basis_utc": "2026-12-29T20:50:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "hangende-girlande-papier-fga20403",
+    "pid:15470031110529"
+   ],
+   "letzter_versuch": "2026-12-22T00:25:29Z",
+   "mc_ids": [
+    479576547
+   ],
+   "reserviert_um": "2026-12-22T00:25:29Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261230T1340": {
    "basis_utc": "2026-12-30T13:40:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "notizbuch-mit-astronauten-kugelschreiber",
+    "pid:16817765417351"
+   ],
+   "letzter_versuch": "2026-12-22T00:25:57Z",
+   "mc_ids": [
+    479577050
+   ],
+   "reserviert_um": "2026-12-22T00:25:57Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261230T1610": {
    "basis_utc": "2026-12-30T16:10:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16820915274119",
+    "widerstandsband-trainer-fur-beine-und-sprungkr-6a714e"
+   ],
+   "letzter_versuch": "2026-12-22T00:26:26Z",
+   "mc_ids": [
+    479577459
+   ],
+   "reserviert_um": "2026-12-22T00:26:26Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261230T1840": {
    "basis_utc": "2026-12-30T18:40:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16822087483783",
+    "rattan-aufbewahrungskorb-nordischer-stil"
+   ],
+   "letzter_versuch": "2026-12-22T00:26:52Z",
+   "mc_ids": [
+    479577896
+   ],
+   "reserviert_um": "2026-12-22T00:26:52Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261230T2050": {
    "basis_utc": "2026-12-30T20:50:00Z",
@@ -5745,6 +5794,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:24:54Z",
+ "stand": "2026-12-22T00:27:20Z",
  "version": 1
 }

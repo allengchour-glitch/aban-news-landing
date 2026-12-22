@@ -151,3 +151,7 @@
 2026-12-22T00:23:44.823Z	schlichte-damenuhr-mit-mesh-armband-46f20c	Schmuck & Accessoires	metricool:479574352	damen-uhren	bild=roh
 2026-12-22T00:24:07.124Z	trinkbrunnen-fur-hunde-und-katzen-2-5-l-629200	Geschenkideen Schweiz	metricool:479574709	haustier-gadgets	bild=roh
 2026-12-22T00:24:48.025Z	knicklichter-mega-party-pack-fga33101	Wohnen & Deko	metricool:479575506	silvester-neujahr	bild=roh
+2026-12-22T00:25:51.116Z	hangende-girlande-papier-fga20403	Wohnen & Deko	metricool:479576547	silvester-neujahr	bild=roh
+2026-12-22T00:26:19.948Z	notizbuch-mit-astronauten-kugelschreiber-635904	Geschenkideen Schweiz	metricool:479577050	kalender-planer	bild=roh
+2026-12-22T00:26:46.617Z	widerstandsband-trainer-fur-beine-und-sprungkr-6a714e	Geschenkideen Schweiz	metricool:479577459	fitness-geraete	bild=roh
+2026-12-22T00:27:13.315Z	rattan-aufbewahrungskorb-nordischer-stil-605100	Wohnen & Deko	metricool:479577896	ordnung-aufbewahrung	bild=roh

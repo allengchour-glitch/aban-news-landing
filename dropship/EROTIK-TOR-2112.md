@@ -32,7 +32,7 @@ Der Prüfer R2 hat die Klasse nicht bestanden: ein blockierender und sieben klei
 | Verhalten der Importer | 3/3 ok: fill und trending je 4 angelegt, 6 am Listen-Tor, 2 am Anlege-Tor gestoppt; sku 1 angelegt, 1 Listen-Tor, 6 Anlege-Tor |
 | Wache | 22 Fälle grün, **14/14** Schutzbedingungen erkannt. Live 22.12. 00:00 UTC: «⚠️ EROTIK: 14 aktiv», alle 14 namentlich, «Betreiber-Entscheid offen: 3 aktiv» |
 | Durchsetzer | Selbsttest grün, **39/39** Schutzbedingungen erkannt (vorher 26) |
-| Gegenprobe des Tests (`gegenprobe_test.py`) | GEGENPROBE_ZEILE |
+| Gegenprobe des Tests (`gegenprobe_test.py`) | **69/69** absichtlich kaputte Kopien vom Tageslauf-Test erkannt (48 aus Runde 1 mit einem nachgezogenen Anker, 21 neue S1–S21 je Behebung dieser Runde), jede aus dem richtigen Grund rot; die Kopie ohne Mutation ist grün. Die Kopie enthält seit Runde 2 auch `dropship/erotik-tor-2112/` und `dropship/cj_autopilot.mjs`. Lauf 36 min bei 6 gleichzeitig, Ausgabe im Scratchpad `gegenprobe_r2.txt` |
 
 ### Trockenlauf Runde 2 (`erotik-tor-2112/trockenlauf.json`, 21.12. 23:59 UTC)
 

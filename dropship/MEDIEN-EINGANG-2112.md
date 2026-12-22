@@ -22,7 +22,7 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
 | Aufruf | Ergebnis |
 |---|---|
 | `--schluessel [--json]` | je Dienst eine Zeile (ELEVENLABS, HEYGEN, AZURE), davor «NEU BEREIT: elevenlabs\|heygen» genau einmal bei jedem Schritt nach oben (Stufen unten). Zustand `dropship/_medien_eingang.json` (nie ein Schlüssel). Exit 0, auch bei «fehlt». |
-| `--probe-clip "<Produkt, Länge>" --preis <USD>` | vermerkt den EINEN HeyGen-Probe-Clip VOR dem Auftrag in `dropship/_medien_eingang_probeclip.json` (Datei wird exklusiv angelegt; mit Preis und Guthaben). Exit 0 = vermerkt, jetzt genau einen Clip · 3 = schon einer vermerkt · 4 = kein Clip: die letzte `--schluessel`-Prüfung (höchstens 3 h alt) sagt nicht «ein Probe-Clip möglich», **Preis unbekannt** (`--preis` fehlt, ist `nan`, 0 oder negativ), Preis über dem Guthaben (HeyGen würde mit 402 ablehnen) oder Preis über der Obergrenze `PROBE_MAX_PREIS` = 5. Bei Exit 4 entsteht kein Vermerk. |
+| `--probe-clip "<Produkt, Länge>" --preis <USD> --look <avatar_id> --engine <engine>` | vermerkt den EINEN HeyGen-Probe-Clip VOR dem Auftrag in `dropship/_medien_eingang_probeclip.json` (Datei wird exklusiv angelegt; mit Preis und Guthaben). Exit 0 = vermerkt, jetzt genau einen Clip · 3 = schon einer vermerkt · 4 = kein Clip: die letzte `--schluessel`-Prüfung (höchstens 3 h alt) sagt nicht «ein Probe-Clip möglich», **Preis unbekannt** (`--preis` fehlt, ist `nan`, 0 oder negativ), Preis über dem Guthaben (HeyGen würde mit 402 ablehnen) oder Preis über der Obergrenze `PROBE_MAX_PREIS` = 5. **Engine-Tor:** ohne `--look`/`--engine`, wenn `GET /v3/avatars/looks/<avatar_id>` nicht brauchbar antwortet, der Look die Engine nicht in `supported_api_engines` führt (HeyGen: 400) oder eine günstigere kann, ebenfalls Exit 4 (ungültige avatar_id: Exit 2). Bei Exit 4 entsteht kein Vermerk. Bei Exit 0 druckt «AUFTRAG:» den fertigen Körper. |
 | `--drive-neu <suche.json> [--json]` | Zeilen `NEU` (drive_id, Titel, Bytes, createdTime, Namensvorschlag, Endung), `BEKANNT`, `IGNORIERT` (nur «weder im Musikordner …» und «gehört einem anderen Konto …»), Summe `DRIVE: …` mit Zahl der Unterordner, bei fehlenden Seiten `UNVOLLSTÄNDIG`, bei fehlendem Musikordner-Eintrag `ABFRAGE PRÜFEN`. Legt das Ledger `dropship/_medien_eingang.tsv` beim ersten Mal mit Kopfzeile und Seed an, schreibt sonst keine Zeile. Der NEU-Eintrag (mit Fundort) bleibt im Zustand für `--pruefen --drive-id`. |
 | `--pruefen <datei> [--drive-id <id>] [--json]` | Exit 3 «schon da: …» (gleiche Bytes oder gleiche Suno-ID in `automation/music/`) · Exit 4 «vor Pro-Abo erstellt (kein Werberecht)» · Exit 5 «von Hand prüfen: …» · Exit 0 «neu · erstellt …». Mit `--drive-id` (NEU-Eintrag des letzten `--drive-neu`; Grösse muss passen, sonst Exit 2) zählt auch die Drive-Anlage, und bei Exit 0 kommen die Zeilen `LIZENZ: …` und `BESCHREIBUNG: …` für `musik_aufnehmen.py`. Liest nur. |
 | `--erledigt <drive_id> --status aufgenommen\|verweigert\|schon-da\|von-hand\|fehler [--titel] [--bytes] [--notiz]` | hängt eine Ledger-Zeile an (Titel und Bytes aus dem letzten `--drive-neu`, wenn nicht angegeben). Gleiche ID + gleicher Status ein zweites Mal: ändert nichts — ausser bei `fehler`: dort zählt jeder Aufruf als ein Versuch («Versuch 1 von 2 — die Datei bleibt NEU», «Versuch 2 von 2 — GESPERRT»). Exit 2 bei ungültiger ID und bei `AUFRUFFEHLER` (siehe unten). |
@@ -47,7 +47,8 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   ist kein Guthaben). · `da, Recht fehlt` (403 mit HeyGen-Fehlerobjekt: `/v3/users/me` braucht den Scope `account:read`;
   Gegenprobe `GET /v3/api_keys/self`, die keinen Scope braucht: 200 = bestätigt, 401 = widersprüchlich → `unklar`, keine Antwort
   = «Bestätigung offen» bei `insufficient_api_key_scope`/`forbidden`; ein anderer 403-Code zählt nur mit bestätigender Gegenprobe)
-  · `fehlt` (401 mit HeyGen-Fehlerobjekt) · `unklar` (Netz, 404, 5xx, Antwort ohne `data`, 401/403 ohne Dienst-Antwort).
+  · `fehlt` (401 mit `error.code` = `unauthorized`, sonst nichts) · `unklar` (Netz, 404, 5xx, Antwort ohne `data`, 401/403 ohne
+  Dienst-Antwort, **401 mit anderem Code** wie `api_key_owner_workspace_access_revoked`; die Zeile nennt ihn, die Stufe bleibt).
 - **Azure:** `da` (Stimmen gezählt) · `abgelehnt` (401) · `fehlt` (`AZURE_SPEECH_KEY` nicht gesetzt) · `unklar`.
 - **«NEU BEREIT»:** nur ElevenLabs und HeyGen, genau einmal bei jedem Schritt nach oben. Stufen: 0 nicht da · 1 `da, Recht
   fehlt` · 2 `da` · 3 `da` und mehr erlaubt (ElevenLabs: bezahlter Plan = «Werbung erlaubt»; HeyGen: «ein Probe-Clip möglich»).
@@ -56,12 +57,20 @@ Suno-Lieder in den Drive-Ordner «LuxeStyle Musik (für Reels)», optional neuer
   später bezahlten Plan und später geladenes Guthaben. Erst wird der Zustand gespeichert, dann gemeldet — scheitert das Speichern
   (Exit 1), kommt die Meldung beim nächsten Lauf, nie zweimal. Ein Zustand ohne Feld `stufe` (Fassung vor Runde 1) wird aus dem
   letzten bekannten Status gelesen.
-- **Preis des Probe-Clips:** HeyGen nennt ihn nicht vorab. `POST /v3/pricing/estimate` kennt `POST /v3/videos` nicht (400
-  `invalid_parameter`, «can't be estimated yet») und antwortet für dieses Konto auch bei bepreisbaren Aufrufen mit 422
-  `not_estimable` («unsupported_wallet … Create it to see its charge»; gemessen 21.12. ca. 23:25 UTC). Die Preisliste steht nur nach
-  Anmeldung unter https://platform.heygen.com/pricing. Darum gilt: **der Preis kommt vom Betreiber, nie geschätzt.** Stand:
-  noch kein Preis genannt. (Nennt er einen, hier mit Datum und Wortlaut eintragen; die Routine liest diese Zeile.) Die Grenzen
-  5 USD Mindestguthaben und 5 USD Obergrenze sind eine vorsichtige Annahme, kein gemessener Preis.
+- **Preis des Probe-Clips:** `POST /v3/pricing/estimate` kennt `POST /v3/videos` nicht (400 `invalid_parameter`, «can't be
+  estimated yet»; 422 `not_estimable` für dieses Konto, gemessen 21.12.). Die **Listenpreise** stehen öffentlich auf
+  https://help.heygen.com/en/articles/10060327 (Seitenstand 15.12.2026, gelesen 22.12.2026; die frühere Angabe «nur nach Anmeldung»
+  ist überholt), USD je Minute, nach Sekunden abgerechnet: Avatar III Digital Twin **0.60**, Avatar III Studio/Foto 0.99, Avatar IV
+  Foto 2.31, Avatar IV Studio/Digital Twin 4.83, Avatar 6 Turbo 1080p 3.00, Avatar 6 1080p 6.00, Avatar V Digital Twin 7.20
+  (Konstante `HG_PREIS_MIN`). Sie ordnen nur, welche Engine die günstigste ist. Für das Geld-Tor gilt weiter: **der Preis kommt
+  vom Betreiber, nie geschätzt.** Stand: noch kein Preis genannt. (Nennt er einen, hier mit Datum, Wortlaut und Engine eintragen;
+  die Routine liest diese Zeile.) Die Grenzen 5 USD Mindestguthaben und 5 USD Obergrenze sind eine vorsichtige Annahme.
+- **Engine des Probe-Clips:** HeyGen lehnt eine Engine ab, die der Look nicht in `supported_api_engines` führt. Gemessen 22.12.
+  (nur GET): die Liste ohne Filter brachte 50 öffentliche Foto-Avatare, die alle nur `heygen-avatar-6` und `-turbo` können — der
+  alte feste Auftrag mit `avatar_iv` wäre dort an 400 gescheitert. Öffentliche Studio-Avatare: nur `avatar_iii`; öffentliche
+  Digital Twins: `avatar_iii` und vier weitere. Darum filtert die Routine auf `ownership=public&avatar_type=digital_twin` (26 von
+  50 im Hochformat, alle mit `avatar_iii` = günstigste, 720p). `ownership=public` hält auch die eigenen Avatare des Kontos heraus
+  (Betreiber 06.10.: keine eigenen Gesichtsvideos). Avatar 6 bekäme 1080p (`HG_AUFLOESUNG`).
 - **Probe-Clip-Vermerk:** `dropship/_medien_eingang_probeclip.json` (Zeit, Notiz, Preis, Guthaben). Solange er besteht, sagt die
   HEYGEN-Zeile «Probe-Clip schon vermerkt (…) → nur auflisten», auch wenn der Schlüssel weg war und wiederkommt. Ein unlesbarer
   Vermerk gilt als vorhanden. Die Routine pusht den Vermerk, bevor sie den Clip beauftragt (ein Neustart des Rechners stellt
@@ -268,12 +277,22 @@ Selbsttest 218/218 grün · Mutation 116 von 116 Mutanten rot (voller Lauf 23:44
 Lauf (23:31 UTC) liess einen alten Mutanten überleben: «Guthaben 0 erlaubt einen Clip» war durch das neue Mindestguthaben
 wirkungsgleich geworden. A6 prüft jetzt auch den Grund («kein API-Guthaben»); danach der volle Lauf noch einmal.
 
+## Nachbesserung Runde 3 (22.12.2026)
+
+| Befund | Behebung | Selbsttest (rot ohne Behebung) |
+|---|---|---|
+| 1 (blockierend) Fester Auftrag mit `avatar_iv`, die gelistete Look-Sorte kann nur Avatar 6 → 400, Vermerk verbraucht | Engine kommt aus `supported_api_engines` des Looks; `--probe-clip` verlangt `--look` und `--engine`, liest den Look (GET) und vermerkt nur, wenn die Engine geht und die günstigste ist; «AUFTRAG:»-Zeile fertig; Routine filtert die Liste und fragt den Preis passend zur Engine | P16–P24, R14 (4) |
+| 2 Jede HeyGen-401 = «fehlt» | «fehlt» nur bei `error.code` = `unauthorized`, sonst «unklar»; gleich in der Gegenprobe | A11 (3) |
+
+Grenze: Ob HeyGen den Auftrag mit dieser Engine wirklich annimmt, zeigt erst der bezahlte Aufruf (nicht ausgeführt). Belegt sind
+`supported_api_engines` der echten Looks und die Doku (nicht gelistete Engine = 400).
+
 ## Offen
 
 - `automation/heygen_clone.mjs` ruft `/v2/avatars` (410), `/v2/voices` (404), `/v2/video/generate` und `/v1/video_status.get` —
   abgeschaltet. Die Routine braucht die Datei seit Runde 2 nicht mehr (v3 direkt, fester Auftrag). Die Datei selbst umstellen
   oder stilllegen: gehört einem anderen Lauf, heute nicht geändert.
-- Preis des Probe-Clips: der Betreiber muss ihn nennen (Preisliste nach Anmeldung, https://platform.heygen.com/pricing). Das
+- Preis des Probe-Clips: der Betreiber muss ihn nennen (Listenpreise oben, «Preis des Probe-Clips»). Das
   echte Konto hat 0.06 USD, Nachladen aus: heute «nur auflisten». Ab 5 USD kommt «NEU BEREIT: heygen».
 - Ein 402 nach dem Vermerk bleibt möglich, wenn der genannte Preis nicht stimmt. HeyGen belastet dann nichts; der Vermerk bleibt
   trotzdem (Löschen nur auf Wort des Betreibers).
@@ -313,9 +332,11 @@ Bei «NEU BEREIT: heygen» die HEYGEN-Zeile lesen. Sagt die HEYGEN-Zeile «da, R
 ein Recht (die Zeile nennt es, meist account:read): dem Betreiber in einem Satz sagen, er soll dem Schlüssel unter
 https://platform.heygen.com/api-keys dieses Recht geben; sonst nichts tun. In jedem anderen Fall Avatare und deutsche Stimmen
 auflisten, je ein Aufruf (beide lesen nur und kosten nichts; der Platzhalter wird vom Proxy durch den echten Schlüssel ersetzt):
-curl -sS --max-time 30 -H "X-Api-Key: platzhalter-proxy" "https://api.heygen.com/v3/avatars/looks?limit=50"
+curl -sS --max-time 30 -H "X-Api-Key: platzhalter-proxy" "https://api.heygen.com/v3/avatars/looks?ownership=public&avatar_type=digital_twin&limit=50"
 curl -sS --max-time 30 -H "X-Api-Key: platzhalter-proxy" "https://api.heygen.com/v3/models/audio/voices?type=public&language=de&limit=50"
-Im Journal festhalten: Zahl der Avatare, zwei bis drei passende im Hochformat (Feld id, preferred_orientation portrait) und zwei
+Die Liste ist absichtlich gefiltert: nur öffentliche HeyGen-Figuren vom Typ Digital Twin, denn sie können die günstigste Engine
+Avatar III; den Filter nicht weglassen. Im Journal festhalten: Zahl der Avatare, zwei bis drei passende im Hochformat (Feld id,
+preferred_orientation portrait, in supported_api_engines avatar_iii) und zwei
 deutsche Stimmen (Feld voice_id). Sagt die Zeile «unter 5 für einen Probe-Clip», reicht das Guthaben nicht sicher für einen Clip:
 keinen Clip; dem Betreiber in einem Satz sagen, dass ein Probe-Clip ab 5 USD API-Guthaben geht (nur die Auskunft, nichts
 aufladen). Sagt die Zeile «automatisches Nachladen an oder unklar», ist Guthaben da, aber ein Clip könnte eine Abbuchung
@@ -327,21 +348,25 @@ dem Shop, ein Avatar und eine deutsche Stimme aus den Listen oben). Zuerst der P
 vorab (die Preisabfrage pricing/estimate kennt ihn nicht). Er gilt nur, wenn er in dropship/MEDIEN-EINGANG-2112.md unter «Preis
 des Probe-Clips» mit Datum und Wortlaut des Betreibers steht. Steht dort keiner, ist der Preis unbekannt: keinen Clip; nur beim
 «NEU BEREIT: heygen» dieses Laufs dem Betreiber in einem Satz sagen, dass das Guthaben reicht und er den Preis eines
-20-Sekunden-Clips (Avatar IV, 720p) aus https://platform.heygen.com/pricing nennen soll. Den Preis nie schätzen. Mit Preis:
-python3 tools/medien_eingang.py --probe-clip "<Produkt, Länge>" --preis <Preis in USD>
+20-Sekunden-Clips (Avatar III, Digital Twin, 720p) bestätigen soll: laut HeyGen-Preisseite
+https://help.heygen.com/en/articles/10060327 sind es 0.60 USD je Minute, also etwa 0.20 USD (Stand 15.12.2026). Den Preis nie
+selbst schätzen oder aus dieser Zeile übernehmen. Mit Preis des Betreibers:
+python3 tools/medien_eingang.py --probe-clip "<Produkt, Länge>" --preis <Preis in USD> --look <avatar_id> --engine avatar_iii
+Der Aufruf liest zuerst den Look bei HeyGen (kostet nichts) und prüft, dass er die Engine kann und keine günstigere hat.
 Nur bei Exit 0 weiter; der Aufruf vermerkt den Clip, bevor er bezahlt wird. Den Vermerk sofort sichern (git add
 dropship/_medien_eingang*, git commit, git push) und erst danach den Clip beauftragen; ohne den Push kann ein Neustart des
 Rechners den Vermerk verlieren. Der Auftrag ist genau EIN Aufruf: POST https://api.heygen.com/v3/videos. Der Körper kommt in eine
-Datei im Scratchpad und lautet genau so, nur die drei Platzhalter in spitzen Klammern ersetzt (keine weiteren Felder, keine
-andere Engine, keine andere Auflösung, kein service_tier):
-{"type": "avatar", "avatar_id": "<avatar_id>", "script": "<Text>", "voice_id": "<voice_id>", "engine": {"type": "avatar_iv"}, "resolution": "720p", "aspect_ratio": "9:16"}
+Datei im Scratchpad. Er hat diese Form:
+{"type": "avatar", "avatar_id": "<avatar_id>", "script": "<Text>", "voice_id": "<voice_id>", "engine": {"type": "<engine>"}, "resolution": "<resolution>", "aspect_ratio": "9:16"}
+Nimm ihn wörtlich aus der Ausgabezeile AUFTRAG: von --probe-clip (avatar_id, Engine und Auflösung sind dort schon eingesetzt) und
+ersetze nur <Text> und <voice_id> (keine weiteren Felder, keine andere Engine, keine andere Auflösung, kein service_tier).
 Senden mit
 curl -sS --max-time 60 -X POST -H "X-Api-Key: platzhalter-proxy" -H "Content-Type: application/json" --data-binary @<Datei> https://api.heygen.com/v3/videos
 Die Antwort trägt data.video_id; den Stand mit GET https://api.heygen.com/v3/videos/<video_id> abfragen (gleiche Kopfzeile,
 höchstens 20 Mal im Abstand von 30 Sekunden). Antwortet der Auftrag mit 402 (insufficient_credit), reicht das Guthaben nicht für
 den wahren Preis; HeyGen hat dann nichts begonnen und nichts belastet: nicht wiederholen, den Vermerk nicht löschen, dem
 Betreiber in einem Satz melden. Exit 3 (schon einer vermerkt) oder Exit 4 (Preis unbekannt, Preis über dem Guthaben oder über
-5 USD, kein Guthaben laut letzter Prüfung, Prüfung älter als 3 Stunden): keinen Clip. Sagt die Zeile «nur auflisten»: keinen
+5 USD, kein Guthaben laut letzter Prüfung, Prüfung älter als 3 Stunden, Look nicht prüfbar oder Engine passt nicht): keinen Clip. Sagt die Zeile «nur auflisten»: keinen
 Clip. Scheitert der Auftrag auf andere Weise, den Auftrag nicht wiederholen, den Vermerk nicht löschen und es dem Betreiber
 melden (ob HeyGen etwas belastet hat, ist dann offen). Den Clip nur dem Betreiber zeigen. Nichts veröffentlichen
 und nirgends einplanen (keine Queue, kein Metricool), bis er ausdrücklich Ja sagt.
