@@ -1685,3 +1685,15 @@ slug:faltbare-schuhaufbewahrungsbox-mit-deckel
 name:selbstreinigendekatzenbürsteausstahl
 pid:15450829259137
 slug:selbstreinigende-katzenburste-aus-stahl
+slug:cjreel-2da05c3d-b955-49fc-b5fa-1090937b43fb
+pid:16820573208967
+slug:knochenschall-kopfhorer-mit-bluetooth-5-0-7b43fb
+slug:cjreel-cjjt163260401az
+pid:15450836697473
+slug:beheizbare-wimpernzange-mit-temperaturkontroll
+name:thermobekermithenkelunddeckel30oz
+pid:15450854818177
+slug:thermobeker-mit-henkel-und-deckel-30oz
+name:winterhaislippers
+pid:15450835943809
+slug:winter-hai-slippers-flauschige-hausschuhe

@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (01:07 UTC)",
-   "letzter_versuch": "2026-12-22T01:06:52Z",
+   "grund": "Vorrat leer (01:27 UTC)",
+   "letzter_versuch": "2026-12-22T01:27:24Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:06:52Z",
+   "reserviert_um": "2026-12-22T01:27:24Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 1
@@ -3052,17 +3052,20 @@
   "reel_igfb-20261223T1915": {
    "basis_utc": "2026-12-23T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (01:02 UTC)",
-   "handle": "durchsichtiges-glas-honigglas-450-ml-372992",
+   "grund": "",
+   "handle": "selbstreinigende-katzenburste-aus-stahl-200576",
    "handles": [
-    "durchsichtiges-glas-honigglas-450-ml",
-    "durchsichtiges-glas-honigglas-450-ml-372992",
-    "pid:16819940327815"
+    "pid:15450829259137",
+    "selbstreinigende-katzenburste-aus-stahl",
+    "selbstreinigende-katzenburste-aus-stahl-200576"
    ],
    "letzter_versuch": "2026-12-22T01:24:59Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479631888,
+    479631891
+   ],
    "reserviert_um": "2026-12-22T01:24:59Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-23T19:15:00Z",
    "versuche": 3
   },
@@ -3245,16 +3248,16 @@
   "reel_igfb-20261228T1715": {
    "basis_utc": "2026-12-28T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Preis veraltet (biss-hundespielzeug-tumbler-verstellbar-815488): Text 16.90 ≠ live 18.90–18.90",
+   "grund": "Vorrat leer (01:27 UTC)",
    "handle": "biss-hundespielzeug-tumbler-verstellbar-815488",
    "handles": [
     "biss-hundespielzeug-tumbler-verstellbar",
     "biss-hundespielzeug-tumbler-verstellbar-815488",
     "pid:16820008518023"
    ],
-   "letzter_versuch": "2026-12-21T18:01:52Z",
+   "letzter_versuch": "2026-12-22T01:27:13Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-21T18:01:52Z",
+   "reserviert_um": "2026-12-22T01:27:13Z",
    "status": "offen",
    "termin_utc": "2026-12-28T17:15:00Z",
    "versuche": 0
@@ -4697,19 +4700,20 @@
   "tiktok-20261228T1905": {
    "basis_utc": "2026-12-28T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (01:02 UTC)",
-   "handle": "stapelbare-eierbox-in-u-form-916928",
+   "grund": "",
+   "handle": "knochenschall-kopfhorer-mit-bluetooth-5-0-7b43fb",
    "handles": [
-    "pid:16819962970503",
-    "stapelbare-eierbox-in-u-form",
-    "stapelbare-eierbox-in-u-form-916928"
+    "knochenschall-kopfhorer-mit-bluetooth-5-0-7b43fb",
+    "pid:16820573208967"
    ],
-   "letzter_versuch": "2026-12-22T01:02:46Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:02:46Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T01:25:33Z",
+   "mc_ids": [
+    479632361
+   ],
+   "reserviert_um": "2026-12-22T01:25:33Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T19:05:00Z",
-   "versuche": 0
+   "versuche": 2
   },
   "tiktok-20261229T0705": {
    "basis_utc": "2026-12-29T07:05:00Z",
@@ -4830,11 +4834,13 @@
   "tiktok-20261231T0705": {
    "basis_utc": "2026-12-31T07:05:00Z",
    "format": "tiktok",
-   "grund": "reserviert ohne Planer-Eintrag freigegeben",
+   "grund": "adoptiert vor erneutem Versuch",
    "letzter_versuch": "2026-12-22T00:11:07Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479561810
+   ],
    "reserviert_um": "2026-12-22T00:11:07Z",
-   "status": "offen",
+   "status": "geplant",
    "termin_utc": "2026-12-31T07:05:00Z",
    "versuche": 2
   },
@@ -5820,18 +5826,21 @@
   "youtube-20261229T1505": {
    "basis_utc": "2026-12-29T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (01:03 UTC)",
-   "handle": "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
+   "grund": "",
+   "handle": "beheizbare-wimpernzange-mit-temperaturkontroll-659840",
    "handles": [
-    "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
-    "pid:15450856096129"
+    "beheizbare-wimpernzange-mit-temperaturkontroll",
+    "beheizbare-wimpernzange-mit-temperaturkontroll-659840",
+    "pid:15450836697473"
    ],
-   "letzter_versuch": "2026-12-22T01:02:59Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:02:59Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T01:25:57Z",
+   "mc_ids": [
+    479632692
+   ],
+   "reserviert_um": "2026-12-22T01:25:57Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T15:05:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "youtube-20261230T0905": {
    "basis_utc": "2026-12-30T09:05:00Z",
@@ -5855,18 +5864,21 @@
   "youtube-20261230T1505": {
    "basis_utc": "2026-12-30T15:05:00Z",
    "format": "youtube",
-   "grund": "verschwunden [479568974]",
-   "handle": "3d-eye-beauty-instrument-9a4df7",
+   "grund": "",
+   "handle": "thermobeker-mit-henkel-und-deckel-30oz-948352",
    "handles": [
-    "3d-eye-beauty-instrument-9a4df7",
-    "pid:15450853966209"
+    "pid:15450854818177",
+    "thermobeker-mit-henkel-und-deckel-30oz",
+    "thermobeker-mit-henkel-und-deckel-30oz-948352"
    ],
-   "letzter_versuch": "2026-12-22T00:18:09Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:18:09Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T01:26:16Z",
+   "mc_ids": [
+    479633029
+   ],
+   "reserviert_um": "2026-12-22T01:26:16Z",
+   "status": "geplant",
    "termin_utc": "2026-12-30T15:05:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "youtube-20261231T0905": {
    "basis_utc": "2026-12-31T09:05:00Z",
@@ -5947,19 +5959,21 @@
   "youtube-20270102T0905": {
    "basis_utc": "2027-01-02T09:05:00Z",
    "format": "youtube",
-   "grund": "verschwunden [479570751]",
-   "handle": "2-in-1-damenrasierer-fur-korper-bikinizone-623600",
+   "grund": "",
+   "handle": "winter-hai-slippers-flauschige-hausschuhe-478720",
    "handles": [
-    "2-in-1-damenrasierer-fur-korper-bikinizone",
-    "2-in-1-damenrasierer-fur-korper-bikinizone-623600",
-    "pid:15450848657793"
+    "pid:15450835943809",
+    "winter-hai-slippers-flauschige-hausschuhe",
+    "winter-hai-slippers-flauschige-hausschuhe-478720"
    ],
-   "letzter_versuch": "2026-12-22T00:19:56Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:19:56Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T01:26:39Z",
+   "mc_ids": [
+    479633318
+   ],
+   "reserviert_um": "2026-12-22T01:26:39Z",
+   "status": "geplant",
    "termin_utc": "2027-01-02T09:05:00Z",
-   "versuche": 1
+   "versuche": 2
   },
   "youtube-20270102T1505": {
    "basis_utc": "2027-01-02T15:05:00Z",
@@ -5983,16 +5997,16 @@
   "youtube-20270103T0905": {
    "basis_utc": "2027-01-03T09:05:00Z",
    "format": "youtube",
-   "grund": "zurückgezogen (Prüfer 22.12.): Bild-Reel auf YouTube",
+   "grund": "Vorrat leer (01:27 UTC)",
    "handle": "schleier-aus-perlmutt-beige-668864",
    "handles": [
     "pid:16814745059719",
     "schleier-aus-perlmutt-beige",
     "schleier-aus-perlmutt-beige-668864"
    ],
-   "letzter_versuch": "2026-12-22T00:20:36Z",
+   "letzter_versuch": "2026-12-22T01:27:01Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:20:36Z",
+   "reserviert_um": "2026-12-22T01:27:01Z",
    "status": "offen",
    "termin_utc": "2027-01-03T09:05:00Z",
    "versuche": 0
@@ -6025,6 +6039,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T01:24:59Z",
+ "stand": "2026-12-22T01:27:34Z",
  "version": 1
 }
