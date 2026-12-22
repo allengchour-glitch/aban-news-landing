@@ -16,6 +16,7 @@ import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = nicht anlegen (dropship/SILBER-STAU-2112.md)
+import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
@@ -303,6 +304,9 @@ for(const p of cand){
  if(imgs.length<2){continue;}
  if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage
  const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+ // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs), wie in cj_category_fill.
+ { const db=datenblattTor({name:[nm,d.productNameEn].filter(Boolean).join(' | '), text:d.description||''});
+   if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_trending_import',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  if(VIDEO_ONLY&&!(d.productVideo&&/^https/.test(d.productVideo))){continue;} // ohne Video überspringen
  let g=await gemini(nm,feats,'Trend-Produkt (viral)'); await sleep(GSLEEP);
  if(!g){console.log('  skip(copy)',nm.slice(0,30));continue;}

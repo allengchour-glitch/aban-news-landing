@@ -101,9 +101,9 @@ Gebaut und unabhängig geprüft (Workflow wf_1791d2f8-a2e, Stand siehe `BAU-ERGE
 ## 22.12.2026 04:30 UTC
 - ✅ **Ein-Wort-Titel**: 483 geschrieben und abgenommen, Importer-Tor + Wache; Bericht `dropship/einwort-titel-2212/BERICHT.md`.
 - ✅ **Falsche Beschreibungen**: 280 berichtigt und abgenommen (`dropship/beschreibung-altname-2212/BERICHT.md`).
-- [ ] **Faktenblöcke/Optionen/Bilder** aus dem BERICHT «Offen» (Material falsch, Variante CN beim Gesichtsdampfer, Velorucksack 12 l statt 20–35 l, 2 französische Texte).
-- [ ] **Datenblatt-Tor** beim Import: Mithören, Sägeblatt, Desinfektionsgerät, Wasserstoffperoxid, Heilaussage im CJ-Text statt nur im Titel.
-- [ ] **Bindestrich-Titel** (~2'068, z. B. «Damen-Hemd»): zweite Welle mit demselben Werkzeug.
+- ✅ **Faktenblöcke/Optionen** 23 Produkte; offen: 190 Widersprüche in `dropship/reste-2212/material_widerspruch.tsv` (zuerst 102× Keramik als «Stein»).
+- ✅ **Datenblatt-Tor** eingebaut; offen: 7 unklare Fälle (Kindersitz R44.4, Velo-Kindersitz, Holzfrässcheibe, Bart-Sets, Kinderuhr), `cj_gaps_import.mjs` ohne Tor.
+- ⛔ **Bindestrich-Titel**: gestoppt, möglicher Gewinn zu klein (2 Klicks in 28 Tagen). Stattdessen: 70 schon sichtbare von Hand, Importer an der Quelle.
 - ✅ 22.12. (Index-Prüfer) Mini-«Laufband» war ein Stepper, Lichtwecker versprach ein Netzteil (CJ: nur Kabel), Heizjacke ohne Powerbank-Hinweis, Yoga-Kollektion mit «Elektronik-Bauteilen»: berichtigt, Sicherung `dropship/_index_texte_sicherung_2212.json`.
 - **Klasse «Lieferumfang falsch»** (Netzteil/Powerbank/Ladegerät versprochen, laut CJ-Packliste nicht dabei): Texte mit «Netzteil|Powerbank|Ladegerät» im Lieferumfang gegen die CJ-Packliste prüfen, danach Tor im Text-Erzeuger.
 - Rest: Abendkleid 627300 («grössere Grösse», Rosarot/Rosenrot, blaue Farbe im Bild), Pailletten-Kleid 612800 (Schwarz durchsichtig, Hinweis fehlt), Damen-Smartwatch 645200 (Hauptbild schwarz, nur Rosa/Silber käuflich), 4G-Kinderuhr 132544 (rosa Bild auf schwarzem Grund?), Kollektion damen-jacken-maentel (Sonnenschutzjacke zuoberst, englische Titel), recovery (Text «Gift Boxes»).

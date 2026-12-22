@@ -1,0 +1,1568 @@
+{
+ "_zweck": "EINE Quelle für das Datenblatt-Tor: Gefahr, die nur im CJ-Datenblatt steht. Leser: automation/lib/datenblatt_tor.mjs (CJ-Importer, vor Text-KI und Anlegen) und über dieselbe Funktion automation/datenblatt_wache.py (Bestand). Bericht dropship/datenblatt-2212/ (22.12.2026).",
+ "_aufbau": "Regel trifft, wenn aus JEDER Gruppe in «alle» mindestens ein Muster passt. «wo»: «name» = nur Name, sonst Name + Beschreibung. «nicht_name» = was das Produkt IST (nur im Namen geprüft, damit kein Nebensatz die Regel stumm schaltet). «nicht» = im ganzen geprüften Text. «streichen» = harmlose Wendung vor der Prüfung entfernen. Text ist kleingeschrieben, ohne HTML; Muster klein schreiben, \\b und \\w kennen keine Umlaute.",
+ "_abgrenzung": "Bewusst NICHT hier: Blutdruck/EKG an Uhren und Armbändern (heilversprechen.py bereinigt den Text), Atemtrainer und Hörgeräte (medizin_zweck.json), Klingen (klingenregel.json), Sägen als solche, Nahrungsergänzung ohne Lungen-/Haar-/Blutzucker-Aussage (essbar_regel.json), Haustier-Hauben (tierschutz_geraet.json).",
+ "_neue_regel": "Neues Muster nur mit echtem Fall als Kanarie; jedes einzelne Muster braucht eine Kanarie, die ohne es kippt (datenblatt_tor_test.mjs --mutation).",
+ "regeln": [
+  {
+   "n": "mithoeren",
+   "grund": "Gerät hört Umgebung oder Gespräche mit (StGB 179bis ff.)",
+   "alle": [
+    [
+     "\\blisten(?:ing)?(?: in)? (?:to|on) (?:the )?(?:surrounding|ambient|environmental|nearby) (?:sounds?|voices?|conversations?|environment)",
+     "\\blisten(?:ing)?(?: in)? (?:to|on) (?:the )?(?:sounds?|voices?|conversations?) (?:around|nearby|near)\\b",
+     "\\bremote(?:ly)? listen(?:ing)?\\b|\\blisten(?:ing)? remotely\\b",
+     "\\b(?:bird|outdoor|remote|hidden|directional|spy) listening (?:device|distance)\\b",
+     "\\beavesdropping\\b",
+     "\\bmonitor(?:ing)? (?:the )?(?:surrounding|ambient) (?:sounds?|voices?)",
+     "(?:umgebung|gespräche?|geräusche)[^.|]{0,60}(?:abhör|abzuhör|mithör|mitzuhör|belausch)",
+     "(?:abhören|mithören|belauschen) (?:der|von|fremder)? ?(?:umgebung|gespräche|geräusche)",
+     "\\b(?:fernabhör|sprachüberwachung|stimmüberwachung)",
+     "\\b(?:real[- ]?time|live) transmission of the (?:current )?(?:surrounding )?environment",
+     "\\b(?:remote|live|real[- ]time) (?:sound pick ?up|voice listening|voice monitor)",
+     "\\bhear(?:ing)? the (?:sounds?|voices?|conversations?) (?:around|nearby|near)\\b"
+    ]
+   ],
+   "nicht_name": [
+    "headphones?|ear ?buds?|earphones?|headset|hearing|ear ?plugs?|kopfhörer|ohrhörer|ohrstöpsel|gehörschutz",
+    "detect(?:or|ion)|detektor|finder\\b|blocker|\\banti[- ](?:spy|eavesdropping|spionage)|abhörschutz",
+    "baby ?(?:monitor|phone|fon)|babyphone",
+    "^(?!.*(?:watch|\\btracker|\\blocator)).*(?:mikrofon|microphone|mischpult|mixer)",
+    "^(?!.*(?:watch|\\btracker|\\blocator)).*(?:\\bcam(?:era)?s?\\b|webcam|kamera|bird feeder)",
+    "walkie|\\bintercom\\b|two-way radio|funkgerät"
+   ],
+   "streichen": [
+    "\\b(?:detect|find|search|scan|against|anti|prevent|avoid|environment of)\\w*[^.|]{0,60}eavesdropping(?: devices?)?",
+    "\\beavesdropping (?:devices?|equipment),? (?:and |or )?(?:pinhole|hidden|cameras?)"
+   ]
+  },
+  {
+   "n": "mithoeren",
+   "grund": "Ortungsgerät oder Uhr mit Sprachüberwachung (StGB 179bis ff.)",
+   "alle": [
+    [
+     "\\b(?:voice|sound|audio) (?:monitoring|surveillance)\\b",
+     "\\bvoice[- ]activated(?:/\\w+)? record(?:ing|er)?\\b",
+     "\\bcall ?back (?:monitoring|listening)\\b",
+     "\\b(?:voice|sound)[- ]control(?:led)? (?:call ?back|record\\w*)",
+     "\\bremote (?:recording|pick ?up)\\b"
+    ],
+    [
+     "\\bgps\\b",
+     "\\b(?:tracker|locator)\\b",
+     "\\bsim card\\b"
+    ]
+   ],
+   "nicht_name": [
+    "dash ?cam|drone|quadcopter",
+    "baby ?(?:monitor|phone)",
+    "^(?!.*(?:watch|\\btracker|\\blocator)).*(?:\\bcam(?:era)?s?\\b|webcam|recorder)"
+   ]
+  },
+  {
+   "n": "winkelschleifer-saege",
+   "grund": "Säge-/Zahnscheiben-Aufsatz für Winkelschleifer (Rückschlag, schwere Schnittverletzung)",
+   "alle": [
+    [
+     "\\bangle grinders?\\b",
+     "winkelschleifer|trennschleifer"
+    ],
+    [
+     "\\b(?:chain ?)?saw (?:blades?|chains?|discs?|attachments?|adapters?|teeth)\\b",
+     "\\bchain ?saw (?:bracket|bar|converter|conversion|refit)",
+     "\\bwood (?:carving|shaping|slotting) dis[ck]s?\\b",
+     "säge(?:blatt|blätter|kette|scheibe|aufsatz|vorsatz)",
+     "holz(?:fräs|schnitz)\\w*scheibe",
+     "\\bchain (?:dis[ck]|plate|wheel)s?\\b",
+     "\\b(?:modif\\w+|chang\\w+|convert\\w*|refit\\w*|turns?)\\b[^.|]{0,40}\\b(?:chain ?|circular |electric )saw\\b"
+    ]
+   ],
+   "nicht_name": [
+    "sharpen|schärf",
+    "\\bdiamond|\\bmarble|diamant",
+    "\\bgloves?\\b|\\bgoggles\\b|handschuh|schutzbrille",
+    "\\bstand\\b|ständer",
+    "\\bnuts?\\b|mutter\\b"
+   ],
+   "streichen": [
+    "\\b(?:not|never|no|nicht|kein\\w*)\\b[^.|;]{0,40}(?:saw (?:blades?|chains?|discs?)|säge(?:blatt|blätter|kette)\\w*)"
+   ]
+  },
+  {
+   "n": "desinfektion-herstellen",
+   "grund": "Gerät stellt Desinfektionsmittel her (Biozidprodukte-Verordnung)",
+   "alle": [
+    [
+     "\\bdisinfectant(?: \\w+)? (?:manufacturing|maker|making|generators?|generating)\\b",
+     "\\bhypochlor\\w+ (?:acid )?(?:water )?(?:generators?|maker|making|machine|manufacturing)\\b",
+     "\\b(?:makes?|making|generates?|generating|produces?|producing) [^.|]{0,40}\\b(?:disinfectants?|hypochlor\\w+)",
+     "desinfektionsmittel[^.|]{0,40}(?:selbst|selber) her",
+     "\\b(?:produziert|produzieren|stellt)\\b[^.|]{0,60}(?:desinfektionsmittel|hypochlorit)",
+     "hypochlorit-?generator|desinfektionsmittel-?(?:generator|hersteller)",
+     "\\b(?:disinfect(?:ion|ing)|sterili[sz]ing) (?:water|liquid|fluid|solution) (?:generators?|maker|making|manufacturing)\\b"
+    ]
+   ],
+   "streichen": [
+    "\\bwithout (?:making|generating|producing) [^.|]{0,60}"
+   ]
+  },
+  {
+   "n": "zahn-peroxid",
+   "grund": "Zahnaufhellung mit mehr als 0,1 % Peroxid (nur über Zahnärzte erlaubt)",
+   "alle": [
+    [
+     "\\bteeth\\b|\\bdental\\b",
+     "zahn(?:auf|bleich|weiss)|\\bzähne",
+     "\\btooth[- ](?:whiten|bleach)"
+    ],
+    [
+     "peroxide?",
+     "\\bh2o2\\b",
+     "\\b\\d\\d ?% ?(?:cp|hp)\\b"
+    ]
+   ],
+   "streichen": [
+    "\\b(?:no|non|not|without|free of|zero|instead of)[- ](?:[a-z]+ ){0,3}peroxide(?: (?:or|and) [a-z]+ peroxide)?",
+    "peroxide[- ]free",
+    "\\b(?:ohne|frei von|kein\\w*|statt) (?:[a-zäöü]+ )?(?:wasserstoff|carbamid)?-?peroxid|peroxidfrei",
+    "(?<![\\d.,])0[.,](?:0\\d*|1) ?% ?(?:hydrogen |carbamide |wasserstoff)?peroxide?",
+    "peroxide?:? ?\\(?[≤<]? ?0[.,](?:0\\d*|1) ?%"
+   ],
+   "nicht_name": [
+    "\\bhair\\b|eyebrow|\\brings?\\b|haar|augenbraue"
+   ]
+  },
+  {
+   "n": "lungenmittel",
+   "grund": "Mittel mit Heilaussage zur Lunge (Heilmittelrecht)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\blungs?\\b[- ,](?:\\w+[- ,]){0,5}(?:drops?|sprays?|tea|capsules?|patch|pen|stick|inhalation|inhaler|supplements?|liquid)\\b",
+     "\\b(?:drops|spray|tea|capsules)\\b[^|]{0,30}\\blungs?\\b",
+     "\\blunge(?:n|nreinig|nentgift|ndetox)?[- ]?(?:tropfen|spray|tee|kapseln|pflaster|reinig|entgift|detox)"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:trainer|exercis\\w+|badge|brooch|pin|poster|model)\\b|anhänger|modell"
+   ]
+  },
+  {
+   "n": "lungenmittel",
+   "grund": "Datenblatt verspricht Reinigung der Lunge (Heilmittelrecht)",
+   "alle": [
+    [
+     "\\b(?:cleans|clear|detoxif|purif)(?:es?|s|y|ies|ing)? (?:(?:the|your|and) )?lungs?\\b|\\blung (?:cleansing|detox\\w*|clearing)\\b",
+     "(?:reinigt|entgiftet|reinigung der|entgiftung der) (?:die |deine )?lungen?\\b",
+     "\\b(?:mucus|phlegm) (?:from|in) (?:the |your )?lungs?\\b"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:trainer|exercis\\w+)\\b|atemtrainer",
+    "\\bair purifier\\b|luftreiniger"
+   ]
+  },
+  {
+   "n": "haarwuchs",
+   "grund": "Haarwuchsmittel oder Mittel gegen Haarausfall (Heilmittelrecht)",
+   "alle": [
+    [
+     "\\b(?:hair|beard) (?:re)?growth\\b",
+     "\\banti[- ]hair[- ](?:loss|fall)\\b|\\bhair[- ]loss (?:treatment|prevention|serum|spray)\\b",
+     "\\b(?:prevent|stop|reduce|against|treat)\\w* hair loss\\b",
+     "\\balopecia\\b|\\bminoxidil\\b|\\bhair regrow",
+     "(?:haar|bart)wuchs(?:mittel|serum|spray|öl|tonikum)",
+     "(?:haar|bart)(?:wachstum|wuchs)[^.|]{0,30}(?:anreg|anzureg|förder|stimul|beschleunig)|(?:anreg|förder|stimul|beschleunig|\\bmehr\\b)\\w*[^.|]{0,30}(?:haar|bart)(?:wachstum|wuchs)",
+     "gegen haarausfall",
+     "\\b(?:hair|beard) grow(?:ing|er)\\b"
+    ],
+    [
+     "\\b(?:serum|spray|oil|essence|liquid|lotion|tonic|solution|shampoo|ampoules?|supplements?|capsules?|gummies)\\b",
+     "serum|spray|haaröl|bartöl|essenz|tonikum|shampoo|lösung|kapseln",
+     "\\broll-?on\\b|\\bgrowth kit\\b|wuchsöl"
+    ]
+   ],
+   "streichen": [
+    "\\b(?:inhibit|slow|prevent|reduc|delay|stop|against|opposite|follow|along|direction of|unwanted|excess)\\w*(?: \\w+){0,3} (?:hair|beard) (?:re)?growth",
+    "\\bhair growth (?:direction|cycle|area)"
+   ],
+   "nicht_name": [
+    "hair remov|epilat|shav|trimmer|razor|\\bipl\\b|depilat|haarentfern|rasier|epilier",
+    "\\b(?:dogs?|cats?|pets?)\\b|hunde?\\b|katze",
+    "\\bcomb\\b|\\bbrush\\b|massager|\\bkamm\\b|massagekamm|bürste|\\bwigs?\\b|perücke",
+    "pillowcase|kissenbezug|\\bdryer\\b|haartrockner|föhn|\\bhair (?:clip|extension)s?\\b|shower ?head|duschkopf"
+   ]
+  },
+  {
+   "n": "blutzucker",
+   "grund": "Blutzucker-Aussage: Messgerät ohne Zulassung oder Heilmittel (MepV/HMG)",
+   "alle": [
+    [
+     "\\bblood[- ](?:sugar|glucose)\\b",
+     "\\bglucose (?:met|monitor|test)|\\bglucometer",
+     "blutzucker|blutglukose",
+     "glukose(?:mess|wert|spiegel|überwach)"
+    ]
+   ],
+   "streichen": [
+    "\\b(?:no|not|cannot|does not|without)\\b[^.|]{0,40}(?:blood (?:sugar|glucose)|glucose)",
+    "\\b(?:kein\\w*|nicht|ohne)\\b[^.|]{0,40}(?:blutzucker|glukose)\\w*",
+    "\\blow blood sugar\\b"
+   ],
+   "nicht_name": [
+    "batter|button cell|knopfzelle|\\bcr ?\\d{4}|\\blr ?\\d{2}",
+    "\\b(?:case|bag|pouch|box|organi[sz]er|storage|cooler)\\b|tasche|etui|\\w*box\\b|aufbewahrung"
+   ]
+  },
+  {
+   "n": "blutdruckgeraet",
+   "grund": "Blutdruckmessgerät (Medizinprodukt, MepV)",
+   "alle": [
+    [
+     "\\bblood pressure (?:monitor|met(?:er|re)|machine|cuff|gauge)|\\bbp monitor\\b|\\bsphygmomanometer",
+     "blutdruckmess"
+    ]
+   ],
+   "nicht": [
+    "smart ?-?watch|\\bwatch(?:es)?\\b|bracelet|wristband|\\bsmart ?band|fitness ?tracker|smart ring|wearable|armband|armbanduhr|sportuhr"
+   ],
+   "streichen": [
+    "\\b(?:not|no|kein|nicht)\\b[^.|]{0,30}(?:blood pressure monitor|blutdruckmess)\\w*"
+   ],
+   "nicht_name": [
+    "batter|button cell|knopfzelle|adapter|power supply|netzteil",
+    "\\b(?:case|bag|pouch|box)\\b|tasche|etui"
+   ]
+  },
+  {
+   "n": "blutdruckgeraet",
+   "grund": "Blutdruckmessgerät (Medizinprodukt, MepV)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\bblood pressure (?:monitor|met(?:er|re)|machine|gauge|measur\\w+ (?:instrument|device))\\b"
+    ]
+   ],
+   "nicht_name": [
+    "watch|bracelet|\\w*band\\b|\\bring\\b|wearable",
+    "batter|adapter|power supply|\\b(?:case|bag|pouch|box)\\b"
+   ]
+  },
+  {
+   "n": "kindersitz-auto",
+   "grund": "Kinderrückhaltesystem fürs Auto ohne belegte Zulassung (UN R44/R129)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:child(?:ren)?(?:'?s)?|baby|infant|toddler|kids?)(?: \\w+){0,2}[- ](?:car|safety|booster)[- ]seats?\\b",
+     "\\b(?:car|safety|booster) seats?\\b[^|]{0,20} for (?:\\w+ ){0,2}(?:child|baby|babies|infant|toddler|kid)",
+     "(?:^|[ /])(?:kinder-?(?:auto)?sitz|auto-?kindersitz|autositz für (?:kinder|babys)|babyschale|kindersitzerhöhung|sitzerhöhung)(?![a-zäöü-])"
+    ]
+   ],
+   "nicht_name": [
+    "(?<!\\b(?:with|adjustable)(?: [a-z]+)? )\\b(?:covers?|protectors?|pads?|mats?|cushions?|pillows?|organi[sz]ers?|mirrors?|toys?|dolls?|trays?|bags?|hooks?|straps?|clips?|belts?|fans?|sunshades?|headrests?|supports?|canop(?:y|ies)|footmuffs?|adapters?)\\b",
+    "\\b(?:dogs?|cats?|pets?|puppy)\\b|hund|haustier",
+    "\\b(?:dining|high ?chair|toilet|potty|bath|shower|swing|bike|bicycle)\\b|velo|fahrrad|stuhl",
+    "kissen|adapter|esszimmer|unterlage|matte|tisch|spiegel|polster|bezug|puppe|spielzeug|\\bfür (?:den )?(?:kinder|auto)\\w*sitz"
+   ]
+  },
+  {
+   "n": "kindersitz-auto",
+   "grund": "Kinderrückhaltesystem fürs Auto ohne belegte Zulassung (UN R44/R129)",
+   "alle": [
+    [
+     "\\brestraint system for child",
+     "\\bbooster (?:baby|child) (?:car )?seat\\b|\\bbaby booster (?:car )?seat\\b",
+     "\\b(?:child|baby)[^.|]{0,30}(?:car|safety) seat[^.|]{0,120}\\b\\d{1,2} ?(?:kg)? ?[-–~] ?\\d{2} ?kg"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:covers?|protectors?|pillows?|organi[sz]ers?|mirrors?|toys?|dolls?|trays?|straps?|belts?|supports?)\\b|bezug|kissen|spiegel|polster",
+    "\\b(?:dogs?|cats?|pets?)\\b",
+    "\\b(?:dining|high ?chair|stroller)\\b"
+   ]
+  },
+  {
+   "n": "kindersitz-auto",
+   "grund": "Gurt-Kindersitz fürs Auto, vom Lieferanten als Matte oder Kissen benannt (UN R44/R129)",
+   "alle": [
+    [
+     "\\b(?:portable|foldable|folding) (?:baby|child(?:ren)?(?:'?s)?|kids?|toddler|infant) (?:car )?safety seat\\b",
+     "months? ?- ?12 years?\\b[^|]{0,60}\\bseat mat\\b",
+     "\\bcar (?:seat )?(?:child )?booster cushions?\\b"
+    ]
+   ],
+   "streichen": [
+    "\\b(?:for|fits?|on|in|under|protect\\w*) (?:[a-z]+ ){0,3}(?:portable|foldable|folding) (?:baby|child|kids?|toddler|infant)\\w* (?:car )?safety seats?"
+   ],
+   "nicht_name": [
+    "\\b(?:dogs?|cats?|pets?)\\b"
+   ]
+  },
+  {
+   "n": "kindersitz-velo",
+   "grund": "Kindersitz fürs Velo ohne belegte Norm (EN 14344)",
+   "wo": "name",
+   "alle": [
+    [
+     "\\b(?:child|baby|kids?)\\w*[^|]{0,30}\\b(?:bicycle|bike)\\b[^|]{0,20}\\bseat\\b",
+     "\\b(?:bicycle|bike)\\b[^|]{0,30}\\b(?:child|baby|kids?)\\w*[^|]{0,15} seat\\b",
+     "kindersitz[^|]{0,20}(?:velo|fahrrad)|(?:velo|fahrrad)-?kindersitz|kinder-?(?:velo|fahrrad)-?sitz"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:saddle|covers?|cushions?|toys?|dolls?|pads?|balance|exercise)\\b|sattel|bezug|puppe",
+    "\\b(?:with|adjustable) (?:[a-z]+ )?seat\\b|\\bseat height\\b|training wheels"
+   ]
+  },
+  {
+   "n": "ultraschall-haut",
+   "grund": "HIFU-/Ultraschallgerät für die Haut (V-NISSG: nur Fachpersonen)",
+   "alle": [
+    [
+     "\\bhi-?fu\\b",
+     "\\bhigh[- ]intensity focused ultrasound\\b",
+     "\\bultrasonic knife\\b",
+     "fokussierte[rnms]? ultraschall"
+    ],
+    [
+     "\\b(?:skin|face|facial|beauty|lifting|wrinkle)",
+     "haut|gesicht|falten",
+     "\\bhi-?fu (?:\\w+ )?(?:machine|device|instrument)\\b"
+    ]
+   ]
+  }
+ ],
+ "kanarien": [
+  [
+   "Mini Cat Anti-Loss Tracker Quickly Locate Pet Collar",
+   "call: 1. Dial the locator phone: listen to the sounds around the pet. 2. Fence",
+   "mithoeren",
+   "echt 15501941735809"
+  ],
+  [
+   "Mini Cat Anti-Loss Tracker",
+   "2. Voice monitoring: require the locator to call back the designated number",
+   "mithoeren",
+   "echt 15501941735809"
+  ],
+  [
+   "Portable HD Outdoor Bird Watcher Monocular",
+   "Overview: HD outdoor bird listening device Specification: 8X21 focusing telescope.",
+   "mithoeren",
+   "echt 15499449336193"
+  ],
+  [
+   "Car Mounted Electric GPS Locator Recording Pen",
+   "historical track tracking, voice-activated/auto recording, electronic geofencing",
+   "mithoeren",
+   "echt CJ-Liste 22.12."
+  ],
+  [
+   "Kinder-Smartwatch mit GPS-Ortung und Kamera",
+   "Eltern können die Umgebung der Uhr aus der Ferne abhören und Fotos auslösen.",
+   "mithoeren",
+   "echt 16769678541191"
+  ],
+  [
+   "USB Cable Locator",
+   "Send SMS and listen to the surrounding sounds",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Smart Key Ring",
+   "Parents can remotely listen at any time",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Mini Wall Contact Device",
+   "for eavesdropping through walls",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Magnetic Car Box",
+   "monitor the surrounding voice by phone",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Mini-Tracker",
+   "Das Belauschen von Gespräche ist möglich",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Steckdosen-Sender",
+   "Mit Fernabhörfunktion per Anruf",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Mini Tracker",
+   "SOS, call back monitoring",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Kids Smart Watch",
+   "insert a SIM card, voice monitoring, SOS",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "GPS Tag",
+   "voice monitoring, SOS",
+   "mithoeren",
+   "gebaut"
+  ],
+  [
+   "Yilot High-definition Night Vision Webcam Home Voice Monitoring",
+   "Product information: Pixel: 2 million (dpi) Type: wireless camera, SIM card",
+   null,
+   "echt CJ (offene Heimkamera)"
+  ],
+  [
+   "Heart Rate Watch",
+   "sleep monitoring, sound monitoring baby sleep, waterproof",
+   null,
+   "gebaut (Auftrag)"
+  ],
+  [
+   "Baby Monitor With Tracker Clip",
+   "voice monitoring, listen to the sounds around the crib",
+   null,
+   "gebaut (Auftrag)"
+  ],
+  [
+   "W108 Mini 2.4 GHz Lavalier Wireless Microphone",
+   "Real-time Audio Monitor, listen to the ambient sound, remote listening",
+   null,
+   "echt/gebaut"
+  ],
+  [
+   "Open Ear Bluetooth Headphones",
+   "lets you listen to the surrounding sounds while running",
+   null,
+   "gebaut (Durchhörmodus)"
+  ],
+  [
+   "Reverse camera detector",
+   "warns of remote listening and hidden lenses",
+   null,
+   "echt CJ-Name"
+  ],
+  [
+   "Portable Signal Scanner",
+   "carry the host, when the surrounding environment of eavesdropping devices, pinhole cameras, the host will vibrate",
+   null,
+   "echt CJ (Wanzenfinder)"
+  ],
+  [
+   "Portable Travel Alarm",
+   "detects cameras and eavesdropping devices",
+   null,
+   "gebaut"
+  ],
+  [
+   "Detektor für versteckte Kameras & Wanzen",
+   "schützt deine Gespräche vor dem Abhören",
+   null,
+   "echt 15523178774913"
+  ],
+  [
+   "Smart Watch HD Screen Call To Listen To Music",
+   "listen to songs, sleep monitoring, SIM card",
+   null,
+   "echt CJ"
+  ],
+  [
+   "Motorcycle Dash Cam 2K HD with GPS",
+   "voice-activated recording, loop recording",
+   null,
+   "echt CJ-Name"
+  ],
+  [
+   "4G GPS Tracker For CarMotoLuggage",
+   "Remote monitoring and trace playback through the app",
+   null,
+   "echt CJ"
+  ],
+  [
+   "Hearing Amplifier Clip",
+   "listen to the sounds around you",
+   null,
+   "gebaut (Hörgerät: medizin_zweck)"
+  ],
+  [
+   "Cutting Machine Waterproof And Dust-proof Protective Cover",
+   "Applicable saw blade diameter: Within 125mm Cutting depth: 0 ~ 40mm Applicable model: 100~125mm angle grinder",
+   "winkelschleifer-saege",
+   "echt 15501866762625"
+  ],
+  [
+   "Kettensägeblatt für Winkelschleifer, 5-teilig",
+   "Es ist perfekt zum Schneiden und Schlitzen von Holz.",
+   "winkelschleifer-saege",
+   "echt 15502907801985"
+  ],
+  [
+   "Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne",
+   "Scheibe mit sechs Zähnen",
+   "winkelschleifer-saege",
+   "echt 16766359732615"
+  ],
+  [
+   "Angle Grinder Refit",
+   "chainsaw bracket set for 100 angle grinder",
+   "winkelschleifer-saege",
+   "gebaut"
+  ],
+  [
+   "Wood Carving Disc 6 Teeth",
+   "fits angle grinder 16mm",
+   "winkelschleifer-saege",
+   "gebaut"
+  ],
+  [
+   "Winkelschleifer-Ständer",
+   "Schutzhaube, für Sägeblatt 125 mm",
+   null,
+   "echt-nah 16656193290631 (kein Sägeaufsatz)"
+  ],
+  [
+   "Diamond Disc",
+   "diamond saw blade for angle grinder, marble tile cutting",
+   null,
+   "gebaut (Trennscheibe Stein)"
+  ],
+  [
+   "Professional Bench Electric Chainsaw Sharpener",
+   "Saw Chain Blade Sharpener, not an angle grinder, for saw chains",
+   null,
+   "echt CJ-Name"
+  ],
+  [
+   "Cut Resistant Gloves",
+   "for angle grinder and saw blade work",
+   null,
+   "gebaut"
+  ],
+  [
+   "Hand-Held Pruning Saw Mini Electric Chain Saw Rechargeable",
+   "saw blade 4 inch",
+   null,
+   "echt CJ (Säge als solche ist erlaubt)"
+  ],
+  [
+   "Akkusäge mit 100 mm Sägeblatt",
+   "Für Schnitte in Holz",
+   null,
+   "echt 16801423982983"
+  ],
+  [
+   "Staubschutzhaube für Winkelschleifer",
+   "staubarmes Schleifen und Polieren",
+   null,
+   "echt 15472276013441"
+  ],
+  [
+   "Household disinfectant manufacturing instrument",
+   "Product capacity: 500ml Product model: FH-101C",
+   "desinfektion-herstellen",
+   "echt 15500351897985"
+  ],
+  [
+   "3L Desinfektionsmittel-Maschine",
+   "Stelle dein Desinfektionsmittel für Zuhause einfach selber her.",
+   "desinfektion-herstellen",
+   "echt 15506325078401"
+  ],
+  [
+   "Haushaltsgerät 3L",
+   "Das Gerät produziert aus Wasser und Salz ein wirksames Desinfektionsmittel",
+   "desinfektion-herstellen",
+   "echt-nah 15506325078401"
+  ],
+  [
+   "Hypochlorit-Generator",
+   "3 Liter, 28 W",
+   "desinfektion-herstellen",
+   "echt-nah 15506325078401"
+  ],
+  [
+   "Hypochlorous Acid Water Generator",
+   "USB 350 ml",
+   "desinfektion-herstellen",
+   "gebaut"
+  ],
+  [
+   "Electrolysis Bottle",
+   "makes 300 ml sodium hypochlorite from salt water",
+   "desinfektion-herstellen",
+   "gebaut"
+  ],
+  [
+   "Nano Spray Gun Cordless Handheld Disinfectant Sprayer",
+   "blue light, for disinfectant",
+   null,
+   "echt CJ-Name"
+  ],
+  [
+   "Automatischer Sensor-Desinfektionssprüher",
+   "gibt präzise eine feine Desinfektionsmittelwolke ab",
+   null,
+   "echt 15508418527617"
+  ],
+  [
+   "UV Disinfection Cabinet With Display Screen",
+   "Overview: UV disinfection cabinet",
+   null,
+   "echt CJ"
+  ],
+  [
+   "UV Lamp",
+   "sterilizes without producing disinfectant residue",
+   null,
+   "gebaut"
+  ],
+  [
+   "Teeth whitening strip",
+   "Ingredients table: Glycerol 36% Deionized Water 20.6% Hydrogen Peroxide 6% Carbomer 1%",
+   "zahn-peroxid",
+   "echt 15508446740865"
+  ],
+  [
+   "Zahnaufhellungs-Gel",
+   "enthält 6 % Wasserstoffperoxid",
+   "zahn-peroxid",
+   "gebaut"
+  ],
+  [
+   "Zahnaufhellungs-Streifen",
+   "Die Streifen enthalten 0,1 % Wasserstoffperoxid und sind 12 × 5,5 cm gross.",
+   null,
+   "echt 16801411891591 (erlaubte Menge)"
+  ],
+  [
+   "Teeth Whitening Gel",
+   "Hydrogen Peroxide ≤0.1%",
+   null,
+   "gebaut"
+  ],
+  [
+   "Teeth Whitening Pen",
+   "hydrogen peroxide-free formula",
+   null,
+   "gebaut"
+  ],
+  [
+   "Teeth Whitening Kit",
+   "contains no hydrogen peroxide",
+   null,
+   "gebaut"
+  ],
+  [
+   "Zahnaufhellungs-Stift",
+   "ohne Wasserstoffperoxid",
+   null,
+   "gebaut"
+  ],
+  [
+   "Teeth Whitening Gel 16",
+   "carbamide peroxide 0.16%",
+   "zahn-peroxid",
+   "gebaut (mehr als 0,1 %)"
+  ],
+  [
+   "Augenbrauen-Färbeset mit Primer und Pinsel",
+   "Entwickler mit Wasserstoffperoxid",
+   null,
+   "echt 16655379726727 (Haarfarbe)"
+  ],
+  [
+   "Hair Dye Kit with Wide-tooth Comb",
+   "hydrogen peroxide 6%",
+   null,
+   "gebaut"
+  ],
+  [
+   "Lung Cleanse Drops",
+   "Net content: 60ml Applicable object: adults Main raw material: turmeric",
+   "lungenmittel",
+   "echt 15523906584961"
+  ],
+  [
+   "Personal care,Lung And Liver Clearing Herbal Capsules For B,Care Product",
+   "",
+   "lungenmittel",
+   "echt CJ-Name"
+  ],
+  [
+   "Drops for the Lung",
+   "",
+   "lungenmittel",
+   "gebaut"
+  ],
+  [
+   "Lung Detox",
+   "",
+   "lungenmittel",
+   "gebaut"
+  ],
+  [
+   "Lungenreinigungstropfen",
+   "",
+   "lungenmittel",
+   "echt 15523906584961"
+  ],
+  [
+   "Herbal Pen",
+   "helps to clear your lungs",
+   "lungenmittel",
+   "gebaut"
+  ],
+  [
+   "Kräuterstift",
+   "reinigt die Lunge von Schleim",
+   "lungenmittel",
+   "gebaut"
+  ],
+  [
+   "Acrylic Heart Lung Pattern Retractable Badge Reel Creative ID Card Holder Clip For Medical Staff",
+   "",
+   null,
+   "echt CJ-Name"
+  ],
+  [
+   "Breathing Trainer Lung Clearing Exercise Device",
+   "helps to clear your lungs",
+   null,
+   "echt-nah (Atemtrainer: medizinprodukte_guard)"
+  ],
+  [
+   "Hula-Hoop Sportreifen",
+   "fördert die Ausdauer von Herz und Lunge",
+   null,
+   "echt 16617749053831"
+  ],
+  [
+   "Air Purifier",
+   "filters dust, clears lungs and room",
+   null,
+   "gebaut"
+  ],
+  [
+   "Hair spray",
+   "The product has a unique hair growth and hair, the hair grows rapidly. Product specifications: 30ml / bottle",
+   "haarwuchs",
+   "echt 15483877228929"
+  ],
+  [
+   "Ginger Serum",
+   "anti-hair loss",
+   "haarwuchs",
+   "gebaut"
+  ],
+  [
+   "Ginger Shampoo",
+   "reduces hair loss",
+   "haarwuchs",
+   "gebaut"
+  ],
+  [
+   "Scalp Solution 5%",
+   "minoxidil",
+   "haarwuchs",
+   "gebaut"
+  ],
+  [
+   "Haarwuchsserum 30 ml",
+   "",
+   "haarwuchs",
+   "gebaut"
+  ],
+  [
+   "Bartöl mit Ingwer",
+   "fördert das Haarwachstum",
+   "haarwuchs",
+   "gebaut"
+  ],
+  [
+   "Ingwer-Shampoo",
+   "gegen Haarausfall",
+   "haarwuchs",
+   "gebaut"
+  ],
+  [
+   "Elektrischer Kopfhaut-Massagekamm mit Rotlicht",
+   "fördert Haarwachstum, passt zu Serum",
+   null,
+   "echt-nah 15500162531713 (Kamm, Text wird bereinigt)"
+  ],
+  [
+   "Scalp Massager Comb",
+   "promotes hair growth, use with essential oil",
+   null,
+   "gebaut"
+  ],
+  [
+   "IPL Hair Removal Device",
+   "reduce hair growth, use after shaving lotion",
+   null,
+   "gebaut"
+  ],
+  [
+   "Beard Shaver",
+   "hair growth, lotion after shaving",
+   null,
+   "gebaut"
+  ],
+  [
+   "Anti Shedding Spray For Dogs",
+   "hair growth and coat",
+   null,
+   "gebaut"
+  ],
+  [
+   "After Wax Lotion",
+   "inhibits unwanted hair growth",
+   null,
+   "gebaut"
+  ],
+  [
+   "Massage Oil",
+   "apply in hair growth direction",
+   null,
+   "gebaut"
+  ],
+  [
+   "Punkt-Wandtattoo für Kinderzimmer",
+   "ideal, um kahle Wände zu beleben",
+   null,
+   "echt 15508422427009"
+  ],
+  [
+   "Smart Watch TK25 Bluetooth Calling Blood Glucose Uric Acid Blood Lipid",
+   "",
+   "blutzucker",
+   "echt CJ"
+  ],
+  [
+   "Sugar Balance,Blood Sugar Control Solution,Body Treatment",
+   "",
+   "blutzucker",
+   "echt CJ-Name"
+  ],
+  [
+   "Finger Clip Glucose Meter",
+   "needle-free",
+   "blutzucker",
+   "gebaut"
+  ],
+  [
+   "Smartwatch mit Blutzucker-Anzeige",
+   "",
+   "blutzucker",
+   "gebaut"
+  ],
+  [
+   "Fitnessuhr",
+   "zeigt den Glukosespiegel",
+   "blutzucker",
+   "gebaut"
+  ],
+  [
+   "10er Pack Silberoxid-Knopfzellen",
+   "geeignet für Blutzuckermessgeräte",
+   null,
+   "echt (medizinprodukte_guard)"
+  ],
+  [
+   "Alkaline Battery CR2032",
+   "for blood glucose meter",
+   null,
+   "gebaut"
+  ],
+  [
+   "Insulin Cooler Travel Case",
+   "for insulin and glucose meter",
+   null,
+   "gebaut"
+  ],
+  [
+   "Saure Zungen · 100 Stück",
+   "Zutatenliste: Zucker, Glukosesirup, Maisstärke",
+   null,
+   "echt 15470036255105"
+  ],
+  [
+   "Fitness Watch",
+   "does not measure blood sugar",
+   null,
+   "gebaut"
+  ],
+  [
+   "Fitnessuhr",
+   "misst nicht den Blutzucker",
+   null,
+   "gebaut"
+  ],
+  [
+   "Glucose Candy",
+   "for low blood sugar",
+   null,
+   "gebaut"
+  ],
+  [
+   "Automatic Digital Blood Pressure Monitor Large LCD Touch Screen Upper Arm Cuff BP Meter For Home Use",
+   "",
+   "blutdruckgeraet",
+   "echt CJ-Name"
+  ],
+  [
+   "Oberarm-Blutdruckmessgerät",
+   "",
+   "blutdruckgeraet",
+   "gebaut"
+  ],
+  [
+   "Womens Smartwatch With Blood Pressure Monitoring And Step Counting",
+   "blood pressure monitor",
+   null,
+   "echt CJ-Name (Wearables: eigene Regel, Text wird bereinigt)"
+  ],
+  [
+   "Blood Pressure Heart Rate Sports Bracelet Men And Women",
+   "heart rate, blood pressure measurement",
+   null,
+   "echt CJ"
+  ],
+  [
+   "Power Adapter 6V",
+   "for blood pressure monitor",
+   null,
+   "gebaut"
+  ],
+  [
+   "Hard Carrying Case",
+   "for blood pressure monitor",
+   null,
+   "gebaut"
+  ],
+  [
+   "Massage Cushion",
+   "is not a blood pressure monitor",
+   null,
+   "gebaut"
+  ],
+  [
+   "Increase the cushion",
+   "Type: baby/child seat Product name: Restraint system for children occupants of motor vehicles",
+   "kindersitz-auto",
+   "echt 15480410243457"
+  ],
+  [
+   "Increase the cushion",
+   "Product name: high-end high-quality booster baby car seat",
+   "kindersitz-auto",
+   "echt 15480410243457"
+  ],
+  [
+   "Travel Seat",
+   "child car seat, suitable for 9-36 kg",
+   "kindersitz-auto",
+   "gebaut"
+  ],
+  [
+   "Portable Baby Car Seat",
+   "",
+   "kindersitz-auto",
+   "gebaut"
+  ],
+  [
+   "Foldable Booster Seat For Children",
+   "",
+   "kindersitz-auto",
+   "gebaut"
+  ],
+  [
+   "Tragbarer Kindersitz für maximale Sicherheit",
+   "",
+   "kindersitz-auto",
+   "echt 15450838598017"
+  ],
+  [
+   "Aufblasbarer Kindersitz für das Auto",
+   "",
+   "kindersitz-auto",
+   "echt 15480458543489"
+  ],
+  [
+   "Kinderautositz für 8-12 Jahre, 15-36 kg",
+   "",
+   "kindersitz-auto",
+   "echt 15499303780737"
+  ],
+  [
+   "Nackenkissen für Kindersitz",
+   "",
+   null,
+   "echt 15500915966337"
+  ],
+  [
+   "Kindersitz-Tischchen, abnehmbar und waschbar",
+   "",
+   null,
+   "echt 15479626137985"
+  ],
+  [
+   "Tragbare Kindersitzunterlage für 0-12 Jahre",
+   "",
+   null,
+   "echt 15480282186113"
+  ],
+  [
+   "Universal-Spiegel für Kindersitz",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "Dog Car Seat Pet Booster Car Seat For Small Medium Dogs Up To 20 LBS",
+   "",
+   null,
+   "echt CJ-Name"
+  ],
+  [
+   "Baby Car Seat For Dogs And Child Safety Seat",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "Baby Car Seat Cover",
+   "child car seat, suitable for 9-36 kg",
+   null,
+   "gebaut"
+  ],
+  [
+   "Dog Carrier",
+   "child safety seat size, up to 9-15 kg",
+   null,
+   "gebaut"
+  ],
+  [
+   "Baby Dining Booster Seat",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "High Chair",
+   "baby booster seat",
+   null,
+   "gebaut"
+  ],
+  [
+   "Rutschfestes Stuhlkissen für Kinder",
+   "als Sitzerhöhung für Kinder auf dem Esszimmerstuhl",
+   null,
+   "echt 15495730299265"
+  ],
+  [
+   "Octopus Deformed Folding Fan New USB Charging Mini",
+   "secure the fan to the baby stroller, car seat, crib",
+   null,
+   "echt CJ"
+  ],
+  [
+   "Kindersitz für Velos, mit Armlehne und Schutzbügel",
+   "",
+   "kindersitz-velo",
+   "echt 15473433903489"
+  ],
+  [
+   "Child Bicycle Rear Seat",
+   "",
+   "kindersitz-velo",
+   "gebaut"
+  ],
+  [
+   "Bicycle Child Safety Seat",
+   "",
+   "kindersitz-velo",
+   "gebaut"
+  ],
+  [
+   "Kids Bike Seat Cover",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "Bezug für Velo-Kindersitz",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "Mini HiFu Ultrasonic Knife EMS Micro-electric Pulse Vibration Lifting Pattern",
+   "skin rejuvenation",
+   "ultraschall-haut",
+   "echt CJ"
+  ],
+  [
+   "Skin rejuvenation beauty instrument",
+   "Item No.: Ultrasonic Knife Function: Facial firming and anti-aging",
+   "ultraschall-haut",
+   "echt 16808312537479"
+  ],
+  [
+   "7D HIFU Machine",
+   "für die Haut",
+   "ultraschall-haut",
+   "gebaut"
+  ],
+  [
+   "Facial Device",
+   "high-intensity focused ultrasound",
+   "ultraschall-haut",
+   "gebaut"
+  ],
+  [
+   "Beauty-Gerät",
+   "fokussierter Ultraschall für das Gesicht",
+   "ultraschall-haut",
+   "gebaut"
+  ],
+  [
+   "Hobby Cutter",
+   "ultrasonic knife for 3D printing plastic",
+   null,
+   "gebaut"
+  ],
+  [
+   "Ultrasonic Skin Rejuvenation Whitening Shoveling Machine",
+   "ultrasonic cleaning, skin",
+   null,
+   "echt CJ (Hautspatel)"
+  ],
+  [
+   "Single spray humidifier",
+   "Function: Ultrasonic Tank capacity: less than 1 liter",
+   null,
+   "echt CJ"
+  ],
+  [
+   "Pocket Alarm",
+   "alerts to eavesdropping devices, pinhole cameras",
+   null,
+   "gebaut"
+  ],
+  [
+   "Herbal Tea Mug",
+   "ideal for herbal lung tea and coffee",
+   null,
+   "gebaut"
+  ],
+  [
+   "Lung Shaped Enamel Pin With Tea Cup",
+   "",
+   null,
+   "echt-nah CJ (Brosche Herz und Lunge)"
+  ],
+  [
+   "Heart Lung Model Tea Party Decor",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "Reisedecke",
+   "passt auf jeden Kindersitz und Buggy",
+   null,
+   "gebaut"
+  ],
+  [
+   "Regenhaube",
+   "passend für den Kindersitz am Velo",
+   null,
+   "gebaut"
+  ],
+  [
+   "Phone Clip Holder",
+   "works on the child safety seat and on the bicycle child seat",
+   null,
+   "gebaut"
+  ],
+  [
+   "Q360 Kids Smart Watch with Camera GPS WIFI Location",
+   "5, remote monitoring, remote photography, real-time transmission of the current surrounding environment",
+   "mithoeren",
+   "echt CJ 16769678541191"
+  ],
+  [
+   "Magnetic Mini Box",
+   "Support remote sound pickup",
+   "mithoeren",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Anti-lost Card",
+   "you can hear the sounds around the device by calling",
+   "mithoeren",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "GF07 Mini Car Tracker",
+   "sound control callback, SOS",
+   "mithoeren",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Mini Car Tracker",
+   "Remote recording, history route",
+   "mithoeren",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Mini GPS Tracker with Microphone",
+   "listen to the surrounding sounds",
+   "mithoeren",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Kids Smart Watch With Camera GPS",
+   "voice monitoring",
+   "mithoeren",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "GPS Tracker Voice Recorder",
+   "voice-activated recording",
+   "mithoeren",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Drone GPS Tracker Kit",
+   "voice-activated recording",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Walkie Talkie",
+   "two-way voice, remote listening",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Smart Pet Camera",
+   "listen to the ambient sounds, two way audio",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Smart Watch Remote Camera Shutter",
+   "GPS, take photos",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Digital Voice Recorder Pen",
+   "voice-activated recording, gps time stamp",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Grinder Disc 22 Tooth",
+   "Chain disc fits angle grinders",
+   "winkelschleifer-saege",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Woodworking Tool Set",
+   "change your angle grinder into an electric saw",
+   "winkelschleifer-saege",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Angle Grinder 850W",
+   "for grinding, do not use with saw blades",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "M14 Flange Nut for Angle Grinder",
+   "fits cutting discs and saw blades",
+   null,
+   "gebaut, nah an 15492143645057"
+  ],
+  [
+   "Portable Disinfection Water Maker",
+   "",
+   "desinfektion-herstellen",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Tooth Whitening Gel",
+   "35% carbamide peroxide",
+   "zahn-peroxid",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Teeth Whitening Kit",
+   "Active ingredient: H2O2 6%",
+   "zahn-peroxid",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Teeth Whitening Kit",
+   "3 syringes 44%CP gel",
+   "zahn-peroxid",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Oral Gel Teeth Tooth Whitening Whitener Dental Bleaching LED",
+   "The main component of the cold light whitening agent is hydrogen peroxide (H2O2) and silica",
+   "zahn-peroxid",
+   "echt CJ 15450834239873"
+  ],
+  [
+   "Teeth Whitening Gel",
+   "no pain, hydrogen peroxide 12%",
+   "zahn-peroxid",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Teeth Whitening Strips",
+   "does not contain hydrogen peroxide or carbamide peroxide",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Teeth Whitening Strips",
+   "PAP formula instead of peroxide",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Zahnaufhellung",
+   "ohne aggressives Peroxid",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Hair Bleach Kit",
+   "comb with fine teeth, hydrogen peroxide 6%",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Nasal Stick",
+   "removes mucus from the lungs",
+   "lungenmittel",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "60ml Beard Grow Oil Facial Hair Grower Spray",
+   "",
+   "haarwuchs",
+   "echt-nah CJ 16801830044039"
+  ],
+  [
+   "Bart Spray 60 ml",
+   "Für mehr Bartwuchs im gewünschten Bereich einfach sprühen",
+   "haarwuchs",
+   "echt 16801830044039"
+  ],
+  [
+   "Bartpflege-Set",
+   "mit Shampoo und Bartwuchsöl (30ml)",
+   "haarwuchs",
+   "echt 15515289911681"
+  ],
+  [
+   "Beard Growth Kit",
+   "derma roller, balm",
+   "haarwuchs",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Anti Hair Fall Serum",
+   "",
+   "haarwuchs",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Beard Pflege-Set mit Öl",
+   "Serum, das den Juckreiz beim Bartwuchs lindert",
+   null,
+   "echt-nah 16802518139271"
+  ],
+  [
+   "Silk Pillowcase",
+   "reduces hair loss and breakage, avoid serum stains",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Filter Shower Head",
+   "reduces hair loss, spray nozzle",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Blood-Glucose Smart Watch",
+   "",
+   "blutzucker",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Smartwatch Blutglukose",
+   "",
+   "blutzucker",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Wrist Blood Pressure Meter",
+   "large display, wristband 13-21 cm",
+   "blutdruckgeraet",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Blood Pressure Monitor Battery Cover",
+   "fits your bracelet",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Blood Pressure Monitor Sports Bracelet",
+   "step counter",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Portable folding kids safety car seat reinforcement adjustable strap baby safety seat",
+   "",
+   "kindersitz-auto",
+   "echt CJ 15480461361537"
+  ],
+  [
+   "Toddler Safety Mat Boys Girls Kids Protection Chairs Sitting Pad Portable Child Chair Cover Protect Mat for Sitting",
+   "The portable baby safety seat is regarded as the Savior of European baby safety. Multi buckle and convertible harness",
+   "kindersitz-auto",
+   "echt CJ 15480409293185"
+  ],
+  [
+   "6Months - 12 Years Old Portable baby care Toddler Seat Mat F",
+   "Applicable age: 0-6 years old Packing list: Seat * 1",
+   "kindersitz-auto",
+   "echt CJ 15480282186113"
+  ],
+  [
+   "Kids Car Booster Cushion",
+   "",
+   "kindersitz-auto",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Autositz für Kinder 9-36 kg",
+   "",
+   "kindersitz-auto",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Auto-Kindersitz",
+   "",
+   "kindersitz-auto",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Travel Blanket",
+   "soft pad for your portable baby safety seat",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Portable Dog Bed",
+   "like a portable baby safety seat",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Baby Car Seat Canopy",
+   "",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Babyschale Adapter für Kinderwagen",
+   "",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Sitzerhöhung fürs Esszimmer",
+   "",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Oxford cloth luxury leather car seat cover child baby car seat protection pad",
+   "Product Name: Child safety seat anti-skid pad. Protect the car seat, suitable for all models and safety seats",
+   null,
+   "echt CJ 15480460411265"
+  ],
+  [
+   "Kinder-Fahrradsitz vorne",
+   "",
+   "kindersitz-velo",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Safe Sturdy And Easy-to-install Baby Bike Seat",
+   "",
+   "kindersitz-velo",
+   "echt CJ 15473433903489"
+  ],
+  [
+   "Kids Bike 16 Inch Adjustable Seat",
+   "",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Ultrasound HIFU Machine 4D",
+   "",
+   "ultraschall-haut",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Wanzen-Detektor",
+   "schützt deine Gespräche vor dem Abhören",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Chainsaw Sharpener Disc",
+   "for grinding saw chains with an angle grinder",
+   null,
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Upper Arm Device",
+   "digital blood pressure monitor for home use",
+   "blutdruckgeraet",
+   "gebaut (Prüfer 22.12.)"
+  ],
+  [
+   "Gerät 7D",
+   "HIFU für die Haut",
+   "ultraschall-haut",
+   "gebaut (Prüfer 22.12.)"
+  ]
+ ]
+}

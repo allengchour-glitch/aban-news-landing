@@ -75,6 +75,7 @@ import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = bis zur Antwort der Edelmetallkontrolle nicht anlegen (dropship/SILBER-STAU-2112.md)
+import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { uhrenTags } from './lib/uhren_titel.mjs';
 import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
@@ -793,6 +794,9 @@ for(const [cat,label] of grp.cats){
      if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage (die Liste kann kürzer sein)
    }
    const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+   // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs): englischer Name UND Beschreibung, vor der Text-KI (spart sie) und vor dem DRY-Ausstieg; Ledger und Meldung nur scharf.
+   { const db=datenblattTor({name:[nm,d.productNameEn].filter(Boolean).join(' | '), text:d.description||''});
+     if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_category_fill',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
    // 04.10.2026: CJ-Kategorie mitgeben — der Texter sieht kein Bild; «Down Jackets» verhindert «Kissenmantel» (Sichtprüfung 1'645 Neuimporte: 221 falsche Warenwörter).
    const katVoll=[grp.kat, d.categoryName||p.categoryName||''].filter(Boolean).join(' · CJ-Kategorie: ');
    let g=await gemini(nm,feats,katVoll); await sleep(GSLEEP);

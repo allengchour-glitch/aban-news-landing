@@ -20,6 +20,12 @@
 
 
 
+## 🛡️ 22.12.2026 · Datenblatt-Tor beim Import, 23 Reste berichtigt, zweite Titelwelle gestoppt (2026-12-22)
+- **Datenblatt-Tor** (`automation/lib/datenblatt_tor.mjs`, Regeln `automation/data/datenblatt_regel.json`): 3 CJ-Importer lesen Name und CJ-Beschreibung VOR dem Anlegen (Mithören, Sägescheibe am Winkelschleifer, Peroxid, Lungen-/Haarwuchsmittel, Blutzucker, Kindersitz, HIFU …). Tests 239/239, Mutation 168/168. 11 weitere Produkte auf Entwurf (`dropship/datenblatt-2212/entwurf.txt`). Offen: 7 unklare Fälle und Alt-Importer `cj_gaps_import.mjs`.
+- **Reste** (`dropship/reste-2212/`): 23 Produkte mit falschem Material, wirren Optionen, falschem Volumen berichtigt. 190 Widersprüche Titel/Material nur gezählt (102 Keramik als «Stein»).
+- **⛔ Bindestrich-Titel NICHT umschreiben:** Alle 2'213 Titel dieser Art brachten in 28 Tagen 646 Impressionen und 2 Klicks; ein Versuch mit 240 je Gruppe hätte eine Verdoppelung nur zu 16 % erkannt (`dropship/bindestrich-titel-2212/VERSUCHSPLAN.md`). **Lehre: Erst den möglichen Gewinn ausrechnen, dann arbeiten.**
+- **Wo wirklich gekauft wird (90 Tage):** Rizinusöl-Wickel 6 Bestellungen/10 Stück, LED-Projektionsleuchte 3, Katzenhängematte 2, alles andere je 1. → Nächste Arbeit gehört dem Wickel.
+
 ## 💳 22.12.2026 · Betreiber: «auto paid machen habe jetzt geld drauf +kk» — erste CJ-Zahlung über die Schnittstelle (2026-12-22)
 Neue Bestellung #1069 (CHF 37.97, neuer Kunde, 2 Rizinusöl-Wickel, 07:03 UTC). Auf seine Freigabe hin LX1069 / SD2612220717590669800 mit $15.03 per `payBalanceV2` bezahlt (07:20 UTC), Status UNSHIPPED zurückgelesen. **Ersetzt das «nein» vom 16.12. und die Regel «Zahl-Aufrufe sind gesperrt» vom 26.11.** Ablauf laut CJ-Doku: addCart → addCartConfirm (shipmentsId) → saveGenerateParentOrder (payId, orderMoney) → payBalanceV2 → Status lesen. Grenzen der Automatik (von der Sitzung gesetzt): nur LX-Aufträge zu bezahlten Shopify-Bestellungen, höchstens $100 je Auftrag und $250 je Tag, Not-Aus-Datei. Keine Aufladung, keine Karteneingabe. Bau: Workflow cj-autozahlung-2212 (wf_79c2a788-591).
 - Zahlquelle nachgelesen (`wallet/billingHistory`): Guthaben, −$15.03 um 07:20:05 UTC. `getBalance.amount` hinkt bzw. führt den $40-Bonus nicht: massgeblich ist `currentBalance` der Buchung ($2'315.67).

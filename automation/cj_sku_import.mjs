@@ -19,6 +19,7 @@ import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet, kanarienFehler as tagKanarienFehler } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = nicht anlegen (dropship/SILBER-STAU-2112.md)
+import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
@@ -406,6 +407,9 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   const imgs = (d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20);
   if (imgs.length < 2) { console.log('✗ zu wenig Bilder:', item); continue; }
   const feats = (d.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs): englischer CJ-Name UND Beschreibung, vor der Text-KI; Treffer = nicht anlegen, quittieren, melden.
+  { const db = datenblattTor({ name: d.productNameEn || '', text: d.description || '' });
+    if (db) { console.log('  ⛔ skip(datenblatt)', db.regel, '|', String(d.productNameEn || '').slice(0, 60), '|', db.stelle.slice(0, 90)); datenblattMelden('cj_sku_import', pid, db, d.productNameEn || ''); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   let g;
   if (hatVorgabe(pid)) {
     const vg = vorgaben()[String(pid).trim()];

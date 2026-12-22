@@ -1,0 +1,11 @@
+15506325078401 3L Desinfektionsmittel-Maschine DRAFT Tags ok | desinfektion-herstellen: Shop-Text: stellt Hypochlorit-Desinfektionsmittel selbst her; gleiche Klasse wie 15500351897985 (Entwurf 22.12.)
+15450838598017 Tragbarer Kindersitz für maximale Sicherheit DRAFT Tags ok | kindersitz-auto: Kindersitz 9-36 kg fürs Auto, keine Zulassung genannt; Bild: Stoffsitz ohne Schale
+15480458543489 Aufblasbarer Kindersitz für das Auto DRAFT Tags ok | kindersitz-auto: aufblasbarer Kindersitz «als Sicherheitssitz und Airbag», keine Zulassung genannt; Bild mit Kind im Auto
+15499303780737 Kinderautositz für 8-12 Jahre, 15-36 kg DRAFT Tags ok | kindersitz-auto: Sitzerhöhung 15-36 kg, nennt nur chinesisches 3C-Zertifikat, keine UN R44/R129
+16736594526599 Auto-Montierbarer 5G GPS-Tracker mit Aufnahmefunktion DRAFT Tags ok | mithoeren: CJ-Datenblatt: voice-activated/auto recording mit Magnet und GPS; Produktbild: clear audio recording; Shop-Text sagt nur «Aufnahmefunktion»
+16769678541191 Kinder-Smartwatch mit GPS-Ortung und Kamera DRAFT Tags ok | mithoeren: Shop-Text wirbt offen: Eltern können die Umgebung der Uhr aus der Ferne abhören
+15502907801985 Kettensägeblatt für Winkelschleifer, 5-teilig DRAFT Tags ok | winkelschleifer-saege: Kettensägeblatt auf Winkelschleifer; Produktbild zeigt Kettenscheibe mit Gefahrenhinweis
+15480409293185 Kindersitz-Schutzmatte DRAFT Tags ok | kindersitz-auto: CJ: «portable baby safety seat … multi buckle and convertible harness»; Bilder: Stoffsitz mit Gurten, Kind im Auto angeschnallt; Shop nennt ihn «Schutzmatte», keine Zulassung (UN R44/R129)
+15480282186113 Tragbare Kindersitzunterlage für 0-12 Jahre DRAFT Tags ok | kindersitz-auto: CJ: «6 Months - 12 Years Old … Toddler Seat Mat, Seat * 1»; Bilder: Gurt-Kindersitz aus Stoff mit Kopfteil und Schultergurten; Shop nennt ihn «Kindersitzunterlage», keine Zulassung
+15450834239873 LED Zahnaufhellungs-Gel-Set DRAFT Tags ok | zahn-peroxid: CJ: Hauptbestandteil des Gels ist Wasserstoffperoxid (H2O2), Menge nicht genannt; Shop-Text verschweigt es; gleiche Klasse wie 15508446740865 (Entwurf 22.12.)
+16801830044039 Bart Spray 60 ml DRAFT Tags ok | haarwuchs: CJ «Beard Growth Spray», Shop: «Für mehr Bartwuchs … Aktivität der Bartwachstumszellen»; einziger Zweck ist Haarwuchs; gleiche Klasse wie 15483877228929 (Entwurf 22.12.)
