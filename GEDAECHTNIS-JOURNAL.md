@@ -467,6 +467,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🛒 Shop-Kampagne «Autopilot (Shopify Managed)» ist PAUSIERT (Betreiber-Screenshot 12:05 UTC, «fortswtzen»)
+- Zuschreibung bis 25.12. bei 7 Tagen Nachlauf → pausiert seit ~18.12.; wer pausiert hat, ist unbekannt. 30 T (ShopifyQL `shop_campaign_insights`): 6 Neukunden, Umsatz CHF 217.19, Kosten 57.49, ROAS 3.78, CAC 9.58. Break-even ~3.6x (Bruttomarge ~27 %, Stand 26.11.) → knapp über null. 4 der 6 Kunden kamen bei CHF 8–9.50, 2 bei CHF 12.
+- Keine Schnittstelle zum Fortsetzen (marketingActivities leer) → Klick des Betreibers. Empfehlung: fortsetzen, Akquisekosten von 12 auf 8. Nachmessen, sobald sie läuft. Der Ads-Tagesstand kennt diese Kampagne nicht (zahlt pro Neukunde).
+
 ## 2026-12-22 · 🛍️ Die meistbesuchten ChatGPT- und Bing-Seiten am Handy geprüft (~40 Adressen)
 - ChatGPT ~160 Sitzungen/Woche, ~5 % Körbe. Preis und Karten standen überall im ersten Bildschirm; Hindernisse waren Reihenfolge, falsche Bilder/Titel, veraltete Saisontexte und Texte, die nicht kaufbare Ware versprachen. Behoben auf rund 25 Seiten, Bericht je Paket `dropship/chatgpt-seiten-2212/`, Rückwege dort. Wirkung offen → Vergleich 60 T bis 22.12. gegen ab 23.12.
 - **Lehre: Ein Kollektionstext, der ein einzelnes Produkt nennt, wird falsch, sobald es Entwurf wird** (Magnet, Bügeltransfer, Kissen, 6er-Set).
