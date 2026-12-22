@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-22T20:20Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-22T21:47Z
 
-Aktive gescannt: 80 · ohne Kategorie: 80 · heute gesetzt: 31 (SCHARF, CAP 1500) · danach offen: 49 · Fehler: 0
+Aktive gescannt: 56 · ohne Kategorie: 56 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 49 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kariertes-herrenhemd-mit-brusttaschen-638500 · Herrenmode → Apparel & Accessories > Clothing
-- rucksack-mit-laptopfach-aussentaschen-und-nylo-672600 · Taschen → Luggage & Bags
-- kurzarmhemd-mit-grafikdruck-fur-herren-627900 · Herrenmode → Apparel & Accessories > Clothing
-- langarmhemd-fur-herren-mit-schrager-knopfleist-605900 · Herrenmode → Apparel & Accessories > Clothing
-- langarmhemd-mit-reverskragen-fur-herren-600100 · Herrenmode → Apparel & Accessories > Clothing
+- diamanttester-zur-prufung-von-edelsteinen-mit-535808 · Elektronik → Electronics
+- umhangetasche-mit-reissverschluss-fur-herren-s-107264 · Taschen → Luggage & Bags
+- hundegeschirr-mit-reflektorstreifen-027904 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- herren-poloshirt-mit-strukturmuster-und-knopfl-633400 · Herrenmode → Apparel & Accessories > Clothing
+- langarmhemd-fur-herren-mit-knopfleiste-polyest-634500 · Herrenmode → Apparel & Accessories > Clothing
 
