@@ -62,6 +62,9 @@
     while (i >= 0 && muster[i] === '.') i--;
     let j = Math.max(0,i+1);
     while (j < ausblick.length && ausblick[j] === '.') j++;
+    // Die Rückfrage an Daniel bezieht sich genau auf die sichtbare Karte.
+    jetzt.dataset.key = muster[i] || '';
+    dann.dataset.key = ausblick[j] || '';
     zeigen(jetzt, index < 0 ? 'Start' : 'Jetzt', griff(muster[i]));
     zeigen(dann,'Danach', ausblick[j] ? griff(ausblick[j]) : ['–','Schluss']);
     const spalten = feld?.querySelectorAll('.stSpalte');

@@ -991,6 +991,18 @@
   });
   window.Studio=Object.freeze({
     stop,
+    stand:()=>({kurs:kursName(),nr,action,mode,bar,bpm,maxBpm:maxTempo(),titel:l.title,slug:l.slug}),
+    waehlen(k,i=null){
+      const kurse={gitarre:[false,window.KURS],perc:[true,window.PERCUSSION],pro:['pro',window.MEISTER],reise:['reise',window.REISE]};
+      if(!Object.hasOwn(kurse,k))return false;
+      const [ziel,liste]=kurse[k];
+      if(i!==null&&(!Number.isInteger(i)||!liste?.[i]))return false;
+      switchTo(ziel,i);return true;
+    },
+    starten:()=>start(),
+    tempo:t=>{if(Number.isFinite(t)&&t!==bpm)speed(Math.round(t)-bpm)},
+    mikroAus:()=>reiseUI.stopMic(),
+    drumming:id=>drill.command(id),
     coachInfo(){
       const last=pro?ProfiCoach.zuletzt(data,nr,bar):null;
       return {pro:pro||l.level>=2||!!l.solo||document.body.classList.contains('fortgeschritten'),

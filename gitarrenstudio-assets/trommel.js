@@ -340,6 +340,12 @@ window.Trommel=(()=>{
       btn.onclick=e=>{if(!e.detail)pad(btn)};
     }
     function command(id){
+      if(typeof id==='number'){
+        if(!Number.isInteger(id)||id<36||id>100)return false;
+        if(!current())openDrums();
+        if(id!==speed())tempo(id-speed());
+        return true;
+      }
       if(!current())openDrums();
       if(id==='kick'||id==='snare'||id==='full')select({kick:0,snare:1,full:3}[id],true);
       else if(id==='forward'||id==='next'||id==='back'||id==='prev')select(index+(['forward','next'].includes(id)?1:-1),true);

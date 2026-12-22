@@ -215,3 +215,20 @@
  #stStudio:not([hidden])~#stTab .stSaite strong{height:20px}
  #stuecke :is(.stNavigation select,#stSpur,#stueckModus button,.stueckOptionen,#stueckStatus){font-size:14px}
 }
+
+/* Daniel führt durch die Takte. Im Unterricht bleiben nur die dafür
+   nötigen Tasten, das Tempo, die Kameras und die Tabulatur sichtbar. */
+#stLernen{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;padding:6px;background:#1e322e;border:1px solid #345048;border-radius:14px}
+#stLernInfo{flex:1;min-width:85px;padding:0 4px;font-size:13px;font-weight:650;color:#ade5d9;line-height:1.3}
+#stLernen button{padding:0 10px;min-height:38px;white-space:normal;font-size:13px;background:#304b43;border-radius:9px}
+#stLernen #stLernStart{background:var(--green);color:var(--ink)}
+.stGefuehrt #stLernInfo{flex-basis:100%;padding-block:3px}
+.stGefuehrt #stLernen button{flex:1 0 auto;padding:0 7px}
+#stuecke .stGefuehrt :is(#stueckModus,.stNavigation,#stueckPlay,#stLoop,#stPads,#stLehrer,.phLeiste,.stueckOptionen,#stueckTipps){display:none}
+@media(max-width:430px){
+ #stLernen{gap:4px;padding:5px;margin-block:5px}
+ #stLernen button,#stLernInfo{font-size:12px}
+ .stGefuehrt #stLernen button{padding:0 5px;min-height:36px}
+ #stuecke .stGefuehrt #stBild{height:clamp(140px,calc(100dvh - 582px),330px)}
+}
+@media(max-width:360px){.stGefuehrt #stLernen button{flex:1 0 44%}}

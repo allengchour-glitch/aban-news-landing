@@ -1,12 +1,12 @@
 {
-  "version": "b379af63dae391fb9ff0",
-  "bytes": 168134744,
-  "count": 294,
+  "version": "b1522753f142ba8a5f81",
+  "bytes": 169214967,
+  "count": 299,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 50335,
-      "sha256": "3579c8bd1c9f4868066bd237f7237963ebbece4e08c68a7331c10f1fba61e73f"
+      "bytes": 50663,
+      "sha256": "beb58363c4a1a743d3206b819c07427e1852eff9e28b02792bc9f371268c72c2"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -174,6 +174,11 @@
       "sha256": "7ffee6d833968371bc55b9f1d52879272789f29a12c86f7f9d383d79f4ee6e75"
     },
     {
+      "url": "/gitarrenstudio-assets/daniel-gesicht.webp",
+      "bytes": 48334,
+      "sha256": "86cab144a249e2aedba97b9874e2a80445bf84a31a9326313661c848cb1f89a1"
+    },
+    {
       "url": "/gitarrenstudio-assets/daniel-p1.js",
       "bytes": 951148,
       "sha256": "59ed4f3e9774867d5c6e1a7a0dffc8d0f51744340bb89e10a441a621fe92899a"
@@ -204,9 +209,29 @@
       "sha256": "ad5b0d8d56706900fd6c1925f1c6f27244bcd27c43a650f0375479c2031550a6"
     },
     {
+      "url": "/gitarrenstudio-assets/danielansagen.js",
+      "bytes": 974875,
+      "sha256": "a3f4dba740ce0f23c124cd503d9ebafc053a76b40e0053385565e83e945ca8be"
+    },
+    {
+      "url": "/gitarrenstudio-assets/danielcoach.css",
+      "bytes": 5063,
+      "sha256": "66d493816f428697d1c396a858228994ddf177f142407b26178031bf00f075c2"
+    },
+    {
+      "url": "/gitarrenstudio-assets/danielcoach.js",
+      "bytes": 18174,
+      "sha256": "e84ea184d6654e599205f8be461fd3cab6a2af44e9cba8ff4ae55af03a27e48d"
+    },
+    {
       "url": "/gitarrenstudio-assets/daniellader.js",
       "bytes": 1204,
       "sha256": "ee24a09c3accd00c0b07867c71d47205ae8268c2c1ddcafb2a8c9f75db517af9"
+    },
+    {
+      "url": "/gitarrenstudio-assets/danielsteuerung.js",
+      "bytes": 20096,
+      "sha256": "96eb6516f3830e4a3f0cb9b4c6aa2cde5669590f7dc7abb87f405b3cd75d385e"
     },
     {
       "url": "/gitarrenstudio-assets/drummingbeat.js",
@@ -245,8 +270,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/fragdaniel.js",
-      "bytes": 32680,
-      "sha256": "59044f31fb5fd8747691c53f0321f41ea84dc374b0597b655252a87401374268"
+      "bytes": 32920,
+      "sha256": "096c43517234493b8235e2db88276cf98121d7c8386ba61d207edaaf7cfc3867"
     },
     {
       "url": "/gitarrenstudio-assets/funkenflug.mp3",
@@ -630,8 +655,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/spielhilfe.js",
-      "bytes": 3608,
-      "sha256": "7019933e9ef55f107c2ea8124bf1488d50c95638e9b5c3504b93902b5047b574"
+      "bytes": 3767,
+      "sha256": "d1766e4cb9447aa59afbeaa1b01f9ac121e41b7e1311c87a04bb465a11541a95"
     },
     {
       "url": "/gitarrenstudio-assets/stimme.js",
@@ -665,8 +690,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/studio.js",
-      "bytes": 57400,
-      "sha256": "bc5195c91c1068529ca08de58a8dccbad85b8595cbdd8bd0d915ef2c36705f9e"
+      "bytes": 58023,
+      "sha256": "9e5cf74c3ff686ab40d12ccac97f8be0e7b3dadf0d92c2ae5fd4d78e774e2c41"
     },
     {
       "url": "/gitarrenstudio-assets/studio.png",
@@ -690,13 +715,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/stuecke.js",
-      "bytes": 39158,
-      "sha256": "5e44af31d25deac49ae19af7eda6a21806cde60296614a84dfda79e3483b7645"
+      "bytes": 50103,
+      "sha256": "b8569e5da9600f99cecd75158e06862d8bcb34677b7b40bd6ef9b3c6b6aaf9bb"
     },
     {
       "url": "/gitarrenstudio-assets/stueckspiel.css",
-      "bytes": 13184,
-      "sha256": "2c640c3ed8c8fa1cc91ff70130e61cb70a6df6bc8e06664dfc0d66fe1bda7e3d"
+      "bytes": 14369,
+      "sha256": "622dc6a259408b42c9f0a677a730553c0ef54d70c1e0ddb3c84cfeca47d5231a"
     },
     {
       "url": "/gitarrenstudio-assets/stueckstimme.js",
@@ -1355,8 +1380,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/trommel.js",
-      "bytes": 17507,
-      "sha256": "826ed70751f397659721fd556feb21408cfb12ccc2cfab5a937f4f16c3156a1e"
+      "bytes": 17708,
+      "sha256": "799231db74cbd4e204c5e5f861045e980c65233f01de38e75c77cab15656ce5f"
     },
     {
       "url": "/gitarrenstudio-assets/trommelstimme.js",

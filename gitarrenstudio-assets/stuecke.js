@@ -398,6 +398,7 @@ window.Stuecke = (() => {
     $('stPads').hidden = !schlaege || modus === 'hoer';
   }
   function anzeigen() {
+    lernleiste();
     const hoer = modus === 'hoer';
     $('stueckModus').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.modus === modus));
     $('stueckSpielen').hidden = hoer;
@@ -407,6 +408,7 @@ window.Stuecke = (() => {
     if(phrase) $('stueckTeile').append(new Option('↻ '+bereich(),-2));
     $('stueckTeile').value = phrase ? -2 : teil;
     $('stueckTempo').textContent = bpm;
+    $('stueckArt').textContent = stueck.art + ' · ' + bpm + ' BPM · ' + zeit(dauer(stueck,bpm));
     $('stLangsam').setAttribute('aria-pressed', bpm === stueck.bpm / 2);
     $('stLoop').setAttribute('aria-pressed', einzeln);
     $('stueckKlick').disabled = $('stSpur').value === 'klick';
@@ -430,6 +432,11 @@ window.Stuecke = (() => {
   }
   function stopp() {
     ++lauf;
+    if (runde) {
+      runde=null;
+      window.DanielCoach?.ruhe();
+      lernleiste();
+    }
     nachspiel?.aus();
     bandAus();
     plan = null;
@@ -441,7 +448,7 @@ window.Stuecke = (() => {
     $('stTipp').setAttribute('aria-pressed',false);
     knopf();
   }
-  function aendern(fn, weiter = spielt && !nachspiel?.aktiv()) {
+  function aendern(fn, weiter = spielt && !runde && !nachspiel?.aktiv()) {
     stopp();
     fn();
     if (phrase) nr = phrase.von;
@@ -457,18 +464,21 @@ window.Stuecke = (() => {
       if (teil !== aktuell().teil) teil = -1;
     });
   }
-  async function spielen() {
+  async function spielen(aufgabe) {
+    const gefuehrt = !!runde && runde===aufgabe;
     if (spielt) return aendern(() => {},false);
-    stopp();
+    if (!gefuehrt) stopp();
+    const antwort=gefuehrt&&aufgabe.phase==='du';
     const token = lauf, vor = modus === 'vor', steps = schritte(stueck);
     const loop = !!phrase || einzeln || teil >= 0;
     const quelle = auswahl();
-    const karte = einzeln ? [aktuell()] : quelle.filter(k => k.nr >= nr);
+    const karte = gefuehrt ? takte.slice(aufgabe.von-1,aufgabe.bis)
+      : einzeln ? [aktuell()] : quelle.filter(k => k.nr >= nr);
     if (loop && !einzeln) karte.push(...quelle.filter(k => k.nr < nr));
     const noten = vor ? vormachen(karte) : karte.map(k => k.muster).join('');
-    const art = $('stSpur').value;
+    const art = antwort ? 'klick' : $('stSpur').value;
     const duett = art==='duett';
-    const mitBand = !vor && (duett || art==='alles' && !!stueck.begleitung && $('stueckBand').checked);
+    const mitBand = (!gefuehrt||aufgabe.phase==='ganz') && !vor && (duett || art==='alles' && !!stueck.begleitung && $('stueckBand').checked);
     const arrangement = mitBand ? window.Konzertspuren?.plan(stueck,karte) : null;
     const pattern = duett ? '.'.repeat(noten.length) : spur(noten,art);
     if (!duett && art !== 'klick' && !/[^.]/.test(pattern)) {
@@ -482,7 +492,7 @@ window.Stuecke = (() => {
     status.textContent = 'Ton wird vorbereitet …';
     let takt = -1, durchgang = -1, anfang;
     try {
-      await Sound.start({pattern, bpm, steps, treppe, rounds:loop ? Infinity : 1, countIn:true,
+      const gestartet = await Sound.start({pattern, bpm, steps, treppe, rounds:loop ? Infinity : 1, countIn:true,
         metronome:art === 'klick' || $('stueckKlick').checked,
         backing:mitBand && !arrangement, arrangement,
         onReady:uhr => {
@@ -518,7 +528,8 @@ window.Stuecke = (() => {
             blatt(vor && pos%2===0 ? karte[index] : danach, vor && pos%2 ? karte[index] : vorher, i%steps);
             status.textContent = phrase ? 'Runde '+(runde+1)+' · Takt '+nr+
               (treppe ? (plan?.tempo===phrase.ziel ? ' · Zieltempo' : ' · Ziel '+phrase.ziel+' BPM') : '') :
-              (vor ? (pos % 2 ? 'Jetzt du' : 'Hör zu') : abschnitt().name) +
+              (gefuehrt ? (antwort?'Jetzt du':aufgabe.phase==='ganz'?'Zusammen':'Hör zu') :
+                vor ? (pos % 2 ? 'Jetzt du' : 'Hör zu') : abschnitt().name) +
               ' · Takt ' + nr + ' / ' + takte.length + (loop ? ' · Schleife' : '');
           }
           lichtAn(i % steps);
@@ -532,10 +543,12 @@ window.Stuecke = (() => {
           if(!loop && !vor && art!=='klick' && karte[0].nr===1 && karte.length===takte.length){
             document.dispatchEvent(new CustomEvent('atelier:stueck',{detail:stueck.id}));
           }
+          if (gefuehrt) { lernschritt(); return; }
           spielt = false; nr = 1;
           merken(); anzeigen();
           status.textContent = 'Bis zum Schluss gespielt · Noch einmal ab Takt 1';
         }});
+      if (gestartet===false && token===lauf) stopp();
     } catch (_) {
       if (token !== lauf) return;
       stopp();
@@ -631,10 +644,11 @@ window.Stuecke = (() => {
     teil = -1; einzeln = false; modus = 'mit'; test = 2;
     fortschritt = lesen(s);
     takte = ablauf(s);
+    lernplan=einteilen();
+    try { localStorage.setItem(letzterKey(),s.id); } catch (_) {}
     const start = ab || fortschritt.nr;
     nr = Number.isInteger(start) && start > 0 && start <= takte.length ? start : 1;
     bpm = Number.isInteger(fortschritt.bpm) && fortschritt.bpm >= 30 && fortschritt.bpm <= 160 ? fortschritt.bpm : s.bpm;
-    $('stueckArt').textContent = s.art + ' · ' + s.bpm + ' BPM · ' + zeit(dauer(s,s.bpm));
     $('stueckHinweis').textContent = s.hinweis;
     $('stHilfe').open = $('stueckTipps').open = false;
     const download = s.profi || s.konzert || s.id==='feuerfalter';
@@ -682,8 +696,255 @@ window.Stuecke = (() => {
     if (token !== lauf || bereit && ui.spielen(basis+i)) return;
     window.FragDaniel?.vorlesen(t.text,true);
   }
+  // Ein Lernschritt endet nach spätestens zwei Takten, auch vor einem
+  // neuen Formteil. Nur die Schlussrunde spielt die gesamte Partitur.
+  let lernplan = [], runde = null;
+  function einteilen() {
+    const teile = [];
+    for (const k of takte) {
+      const t = teile.at(-1);
+      if (t && t.teil===k.teil && t.von===t.bis) t.bis=k.nr;
+      else teile.push({von:k.nr,bis:k.nr,teil:k.teil});
+    }
+    return teile;
+  }
+  const letzterKey=()=>window.Schueler?.key('aban.stueck.zuletzt') || 'aban.stueck.zuletzt';
+  function zuletzt() {
+    try {
+      const id=localStorage.getItem(letzterKey());
+      if (STUECKE.some(s=>s.id===id)) return id;
+    } catch (_) {}
+    return 'stomp';
+  }
+  function fortsetzen() {
+    const alt=fortschritt.unterricht;
+    if (alt?.phase==='ganz') return {index:lernplan.length,phase:'ganz'};
+    const index=lernplan.findIndex(t=>t.von===alt?.von);
+    if (index>=0 && ['vor','du'].includes(alt.phase)) return {index,phase:alt.phase};
+    return null;
+  }
+  function lernleiste() {
+    const leiste=$('stLernen');
+    if (!leiste || !stueck) return;
+    const alt=fortsetzen();
+    $('stueckSpieler').classList.toggle('stGefuehrt',!!runde);
+    for (const id of ['stLernWieder','stLernWeiter','stLernFrei']) $(id).hidden=!runde;
+    $('stLernStart').textContent=runde ? (runde.pause?'Weiter':'Pause')
+      : alt ? 'Mit Daniel weiterlernen' : 'Mit Daniel lernen';
+    if (!runde) {
+      $('stLernInfo').textContent=alt ? (alt.phase==='ganz'?'Ganzes Stück':'Ab Takt '+lernplan[alt.index].von)
+        : 'Abschnitt für Abschnitt';
+      return;
+    }
+    const {phase,index,von,bis}=runde;
+    const ort=von===bis?'Takt '+von:'Takte '+von+'–'+bis;
+    const art=phase==='ganz'?'Ganzes Stück':(phase==='vor'?'Hör zu':'Spiel nach')+' · '+ort;
+    $('stLernInfo').textContent=(runde.pause?'Pause · ':'')+art+' · '+(index+1)+' / '+(lernplan.length+1);
+    $('stLernWeiter').hidden=phase==='ganz';
+    $('stLernWeiter').textContent=index===lernplan.length-1?'Ganz spielen':'Nächste Stelle';
+  }
+  function lernknopf() {
+    const bar=document.createElement('div');
+    bar.id='stLernen';
+    bar.setAttribute('role','group');
+    bar.setAttribute('aria-label','Unterricht im Stück');
+    bar.innerHTML='<span id="stLernInfo" role="status"></span>'+
+      '<button id="stLernStart" type="button">Mit Daniel lernen</button>'+
+      '<button id="stLernWieder" type="button" hidden>Nochmal</button>'+
+      '<button id="stLernWeiter" type="button" hidden>Nächste Stelle</button>'+
+      '<button id="stLernFrei" type="button" hidden>Frei spielen</button>';
+    $('stueckModus').before(bar);
+    $('stLernStart').onclick=()=>steuern(!runde?'lernen':runde.pause?'weiter':'pause');
+    $('stLernWieder').onclick=()=>steuern('wiederholen');
+    $('stLernWeiter').onclick=()=>steuern('naechster');
+    $('stLernFrei').onclick=()=>steuern('frei');
+  }
+  function ansage(key) {
+    return window.DanielCoach?.sage(window.DanielAnsagen?.[key]?.text || key,key);
+  }
+  function impuls({index,phase,von,bis}) {
+    if (phase==='ganz') return 'ganz';
+    if (phase==='du') return ['nachspiel','nachspiel2','nachspiel3'][index%3];
+    if (!index) return 'startStueck';
+    if (takte[von-2].teil!==takte[von-1].teil) return 'weiter';
+    const muster=takte.slice(von-1,bis).map(t=>t.muster).join('');
+    if (/[EAD]/.test(muster)) return 'vorspielGriff';
+    if (/[0-6]/.test(muster)) return 'vorspielMelodie';
+    return /[NTgXSF]/.test(muster)&&muster.includes('K')?'vorspielBeat':'vorspiel';
+  }
+  async function unterrichten(index,phase='vor',ansageKey,pause=false) {
+    stopp();
+    const token=lauf;
+    freigeben();
+    modus='mit';teil=-1;einzeln=false;
+    $('stSpur').value='alles';
+    if (index>=lernplan.length) phase='ganz';
+    const ort=phase==='ganz'?{von:1,bis:takte.length}:lernplan[index];
+    const aufgabe=runde={index,phase,pause,...ort};
+    nr=ort.von;
+    fortschritt.unterricht={von:nr,phase};
+    merken();anzeigen();
+    $('stueckStatus').textContent=pause?'Zum Fortsetzen auf „Weiter“ tippen.':
+      phase==='du'?'Nach vier Schlägen bist du dran.':phase==='ganz'?'Wir spielen von Anfang bis Ende.':'Hör zu und schau auf die Hände.';
+    if (pause) return;
+    // Audio beim Tastendruck freigeben, bevor die gesprochene Erklärung endet.
+    window.Sound?.unlock?.()?.catch(()=>{});
+    try { await ansage(ansageKey||impuls(aufgabe)); } catch (_) {}
+    if (token!==lauf || runde!==aufgabe || !$('stuecke').open) return;
+    spielen(aufgabe);
+  }
+  function lernschritt() {
+    const {index,phase}=runde;
+    if (phase==='ganz') {
+      delete fortschritt.unterricht;
+      nr=1;
+      stopp();merken();anzeigen();
+      $('stueckStatus').textContent='Bis zum Schluss gespielt · Wähle einen Takt zum Vertiefen.';
+      ansage('ende')?.catch?.(()=>{});
+    } else if (phase==='vor') unterrichten(index,'du');
+    else unterrichten(index+1);
+  }
+  function stand() {
+    if (!$('stuecke')?.open || !stueck) return null;
+    return {id:stueck.id,titel:stueck.titel,takt:nr,takte:takte.length,bpm,name:abschnitt().name,
+      spielt:spielt||!!runde&&!runde.pause,lernen:!!runde,pause:!!runde?.pause,
+      ansage:!!runde&&!spielt&&!runde.pause,kamera:buehne?blick:null,
+      phase:runde?.phase||modus,von:runde?.von||auswahl()[0].nr,bis:runde?.bis||auswahl().at(-1).nr};
+  }
+  function einsatz(danach=false) {
+    if (!stand() || modus==='hoer') return '';
+    const karte=$('stEinsatz')?.children[danach?1:0];
+    if (!karte) return '';
+    const k=karte.dataset.key, ton=window.SAITE[k];
+    if (!k) return danach?'Das war der letzte Anschlag. Lass ihn ausklingen.':'Hier ist eine Pause. Zähle weiter.';
+    if (ton) {
+      const saite=ton.string===1?'die hohe E-Saite':'die H-Saite';
+      const finger={1:'Zeigefinger',3:'Ringfinger',5:'kleinen Finger'}[ton.fret];
+      return ton.name+'. '+(ton.fret
+        ? 'Greif '+saite+' mit dem '+finger+' im '+ton.fret+'. Bund, dicht hinter dem Bundstäbchen.'
+        : 'Zupf '+saite+' leer. Lass sie frei schwingen.');
+    }
+    if (technik[k]) return namen[k]+'. '+technik[k];
+    const griff={E:'E-Moll',A:'A-Moll',D:'D-Dur'}[k];
+    return griff?griff+'. Schlag ab Saite '+Sound.tab[k].trimEnd().length+' nach unten.':'';
+  }
+  function steuern(aktion,wert) {
+    if (aktion==='lernen'||aktion==='ganz') {
+      const id=wert||stand()?.id||zuletzt();
+      if (!STUECKE.some(s=>s.id===id)) return false;
+      if (stand()?.id!==id) oeffnen(id);
+    }
+    if (!stand()) return false;
+    const index=runde?.index??lernplan.findIndex(t=>t.von<=nr&&t.bis>=nr);
+    switch(aktion) {
+      case 'lernen': {
+        const alt=fortsetzen();
+        unterrichten(alt?.index??0,alt?.phase);
+        break;
+      }
+      case 'ganz':
+        aendern(()=>{freigeben();teil=-1;einzeln=false;modus='mit';nr=1;$('stSpur').value='alles'},true);
+        break;
+      case 'pause':
+        if (runde) {
+          if (!runde.pause) unterrichten(index,runde.phase,null,true);
+        } else if (spielt) aendern(()=>{},false);
+        break;
+      case 'stopp':
+      case 'frei':
+        aendern(()=>{},false);
+        break;
+      case 'spielen':
+      case 'weiter':
+        if (runde) {
+          if (runde.pause) unterrichten(index,runde.phase);
+          else if (aktion==='weiter'&&runde.phase!=='ganz') lernschritt();
+        } else if (!spielt) {
+          if (modus==='hoer') aendern(()=>{modus='mit'},false);
+          spielen();
+        }
+        break;
+      case 'wiederholen':
+        if (runde) unterrichten(index,'vor','nochmal');
+        else aendern(()=>{freigeben();modus='mit';einzeln=true},true);
+        break;
+      case 'bereich': {
+        const von=Number(wert?.von), bis=Number(wert?.bis);
+        if (!Number.isInteger(von)||!Number.isInteger(bis)||von<1||von>bis||bis>takte.length) return false;
+        const start=Math.max(30,Math.round(bpm));
+        if (modus!=='mit') aendern(()=>{modus='mit'},false);
+        phrasen?.laden({von,bis,start,ziel:start,plus:0},von,takte.length,start,stueck.bpm);
+        schleife({von,bis,start,ziel:start,plus:0});
+        break;
+      }
+      case 'zurueck':
+      case 'naechster':
+      case 'takt': {
+        const delta=aktion==='naechster'?1:-1;
+        const ziel=aktion==='takt'?Number(wert):nr+delta;
+        if (runde&&aktion!=='takt') {
+          const i=index+delta;
+          if (i<0||i>lernplan.length) return false;
+          unterrichten(i);
+        } else {
+          if (!Number.isInteger(ziel)||ziel<1||ziel>takte.length) return false;
+          if (runde) unterrichten(lernplan.findIndex(t=>t.von<=ziel&&t.bis>=ziel));
+          else springen(ziel);
+        }
+        break;
+      }
+      case 'langsamer':
+      case 'schneller':
+      case 'tempo': {
+        const neu=aktion==='tempo'?Number(wert):Math.max(30,Math.min(160,bpm+(aktion==='schneller'?4:-4)));
+        if (!Number.isFinite(neu)||neu<30||neu>160) return false;
+        tempoAuf(neu);
+        break;
+      }
+      case 'klick':
+        if (typeof wert!=='boolean'||modus==='hoer'||$('stSpur').value==='klick') return false;
+        $('stueckKlick').checked=wert;
+        if (spielt&&runde?.phase!=='du') Sound.clicks(wert);
+        break;
+      case 'begleitung':
+        if (typeof wert!=='boolean'||modus!=='mit'||!stueck.begleitung||$('stSpur').value!=='alles') return false;
+        $('stueckBand').checked=wert;
+        if (!runde) aendern(()=>{});
+        else if (runde.phase==='ganz') unterrichten(index,'ganz',null,runde.pause);
+        break;
+      case 'timing':
+      case 'vor':
+      case 'mit':
+        // Nur die Bedienung wechseln. Den Mikrofontest startet der Schüler selbst.
+        aendern(()=>{freigeben(); modus=aktion==='timing'?'hoer':aktion},false);
+        break;
+      case 'kamera':
+        if (!['ich','links','rechts','lehrer'].includes(wert)||modus==='hoer') return false;
+        blick=wert;kamera(blick);
+        return !!buehne;
+      default:return false;
+    }
+    return true;
+  }
+
+  function tempoAuf(neu) {
+    if (runde) {
+      bpm=neu;
+      unterrichten(runde.index,runde.phase,null,runde.pause);
+      return;
+    }
+    aendern(() => {
+      bpm = neu;
+      if (phrase) {
+        phrase.start = bpm;
+        phrase.ziel = Math.max(phrase.ziel,bpm);
+        phrasen.laden(phrase,nr,takte.length,bpm,stueck.bpm);
+      }
+    });
+  }
   function init() {
     const dlg = $('stuecke'); if (!dlg) return;
+    lernknopf();
     phrasen = window.Phrasen?.einrichten(schleife,() => aendern(freigeben,false));
     nachspiel = window.Nachspielen?.erstellen(begleiten);
     const pads = document.createElement('div');
@@ -722,19 +983,9 @@ window.Stuecke = (() => {
     $('stVor').onclick = () => springen(nr-1);
     $('stNach').onclick = () => springen(nr+1);
     $('stTakt').onchange = e => springen(Number(e.target.value));
-    function tempoAuf(neu) {
-      aendern(() => {
-        bpm = neu;
-        if (phrase) {
-          phrase.start = bpm;
-          phrase.ziel = Math.max(phrase.ziel,bpm);
-          phrasen.laden(phrase,nr,takte.length,bpm,stueck.bpm);
-        }
-      });
-    }
     $('stLangsam').onclick = () => tempoAuf((phrase && plan?.tempo||bpm) === stueck.bpm/2 ? stueck.bpm : stueck.bpm/2);
     $('stLoop').onclick = () => aendern(() => { freigeben(); einzeln = !einzeln; });
-    $('stueckPlay').onclick = spielen;
+    $('stueckPlay').onclick = () => spielen();
     $('st3D').onclick = () => kamera(blick);
     for (const b of $('stWinkel').children) b.onclick = () => { blick=b.dataset.blick; kamera(blick); };
     $('stueckModus').onclick = e => {
@@ -789,6 +1040,9 @@ window.Stuecke = (() => {
         history.replaceState(history.state,'',url);
       }
     });
+    document.addEventListener('visibilitychange',()=>{
+      if (document.hidden&&dlg.open&&runde&&!runde.pause) steuern('pause');
+    });
     window.addEventListener('pagehide', () => { if (dlg.open) { merken(); stopp(); window.Musikraum?.stopp(); } });
     window.addEventListener('pageshow', e => { if (dlg.open && stueck && e.persisted) anzeigen(); });
     const params = new URL(location.href).searchParams;
@@ -796,5 +1050,5 @@ window.Stuecke = (() => {
     if (id === 'profi' || id === 'eigen' || id === 'probe' || id === 'alle' || STUECKE.some(s => s.id === id)) oeffnen(id,Number(params.get('takt')));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init); else init();
-  return Object.freeze({ablauf, dauer, vormachen, urteil, spalte, spur, zaehlzeit, oeffnen});
+  return Object.freeze({ablauf, dauer, vormachen, urteil, spalte, spur, zaehlzeit, oeffnen, steuern, stand, zuletzt, einsatz});
 })();
