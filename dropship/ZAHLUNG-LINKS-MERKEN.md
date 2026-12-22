@@ -2,6 +2,8 @@
 
 **Wortlaut Betreiber:** «link für später merken, dass du direkt link für mich erstellst zum zahlen».
 
+> **Seit 22.12.2026** (Betreiber «auto paid machen»): `automation/cj_autozahlung.py` bezahlt innerhalb fester Grenzen selbst, siehe `dropship/CJ-AUTOZAHLUNG-2212.md`. Die Regel unten gilt nur noch für Aufträge, die `cj_zahlung_offen.py` unter «Zu bezahlen» zeigt.
+
 ## Regel
 - Wenn eine CJ-Bestellung auf Zahlung wartet, erstellt die Sitzung den **Zahllink direkt** und legt ihn dem Betreiber vor.
   Der Betreiber sucht nichts in der CJ-Konsole.
