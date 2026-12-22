@@ -19,6 +19,12 @@ Als Nächstes einen kurzen Abschnitt mit beiden Händen im Bild prüfen.
 Bei halbem Tempo Tonbeginn, Saite, Bund und Fingerkontakt vergleichen.
 Die genaue Übereinstimmung mit dem Referenzvideo ist noch offen.
 
+## Codex · Einzelbuch zur KI-Sichtbarkeit
+
+Das Buch bleibt eine Anfrage. Der [private Lieferlauf](docs/CODEX-CLAUDE-UEBERGABE.md#einzelbuch-zur-ki-sichtbarkeit)
+baut beide Sprachfassungen als PDF und EPUB. Er prüft die Downloadfunktion
+mit simulierten Zahlungen. Das Buch hat keinen eigenen bestätigten Checkout.
+
 ## Codex · KI-Sichtbarkeit als Paket anfragen
 
 Das Komplett-Paket bleibt eine Anfrage. Die Leseprobe ist öffentlich.
