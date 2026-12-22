@@ -159,3 +159,7 @@
 2026-12-22T00:28:44.774Z	rundes-damen-uhr-mit-rotem-sandelholz-ebony-zi-472192	Schmuck & Accessoires	metricool:479579634	damen-uhren	bild=roh
 2026-12-22T00:29:24.343Z	trinkbrunnen-fuer-katzen-998848	Geschenkideen Schweiz	metricool:479580318	haustier-gadgets	bild=roh
 2026-12-22T00:29:54.797Z	ballongirlande-in-rose-gold-fga17725	Wohnen & Deko	metricool:479580852	silvester-neujahr	bild=roh
+2026-12-22T00:31:33.223Z	partybrille-rosa-herzform-fgabo02721	Geschenkideen Schweiz	metricool:479582658	silvester-neujahr	bild=roh
+2026-12-22T00:32:17.577Z	notizbuch-mit-schloss-a5-imitationsleder-505792	Leder & Accessoires	metricool:479583564	kalender-planer	bild=roh
+2026-12-22T00:32:59.419Z	bauchmuskeltrainer-aus-abs-600400	Geschenkideen Schweiz	metricool:479584266	fitness-geraete	bild=roh
+2026-12-22T00:33:26.842Z	outdoor-tactics-aufbewahrungsbeutel-622500	Wohnen & Deko	metricool:479584770	ordnung-aufbewahrung	bild=roh

@@ -620,10 +620,15 @@
   "karussell-20261231T2015": {
    "basis_utc": "2026-12-31T20:15:00Z",
    "format": "karussell",
+   "grund": "",
+   "handle": "",
+   "handles": [],
    "letzter_versuch": "2026-12-22T00:30:01Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479581717
+   ],
    "reserviert_um": "2026-12-22T00:30:01Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2026-12-31T20:15:00Z",
    "versuche": 1
   },
@@ -2214,34 +2219,66 @@
   "pin-20261231T2050": {
    "basis_utc": "2026-12-31T20:50:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "partybrille-rosa-herzform-fgabo02721",
+    "pid:15470012006785"
+   ],
+   "letzter_versuch": "2026-12-22T00:30:57Z",
+   "mc_ids": [
+    479582658
+   ],
+   "reserviert_um": "2026-12-22T00:30:57Z",
+   "status": "geplant",
    "termin_utc": "2026-12-31T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270101T1340": {
    "basis_utc": "2027-01-01T13:40:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "notizbuch-mit-schloss-a5-imitationsleder",
+    "pid:16817723834759"
+   ],
+   "letzter_versuch": "2026-12-22T00:31:40Z",
+   "mc_ids": [
+    479583564
+   ],
+   "reserviert_um": "2026-12-22T00:31:40Z",
+   "status": "geplant",
    "termin_utc": "2027-01-01T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270101T1610": {
    "basis_utc": "2027-01-01T16:10:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "bauchmuskeltrainer-aus-abs",
+    "pid:16820455145863"
+   ],
+   "letzter_versuch": "2026-12-22T00:32:24Z",
+   "mc_ids": [
+    479584266
+   ],
+   "reserviert_um": "2026-12-22T00:32:24Z",
+   "status": "geplant",
    "termin_utc": "2027-01-01T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270101T1840": {
    "basis_utc": "2027-01-01T18:40:00Z",
    "format": "pin",
+   "letzter_versuch": "2026-12-22T00:33:05Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:33:05Z",
+   "status": "reserviert",
    "termin_utc": "2027-01-01T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270101T2050": {
    "basis_utc": "2027-01-01T20:50:00Z",
@@ -5843,6 +5880,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:30:01Z",
+ "stand": "2026-12-22T00:33:05Z",
  "version": 1
 }
