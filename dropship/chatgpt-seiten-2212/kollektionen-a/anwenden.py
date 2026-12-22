@@ -2,6 +2,7 @@
 """ChatGPT-Landeseiten Gruppe A (22.12.2026): Reihenfolge, Texte, Tags. Trocken ohne SCHARF=1.
   SCHARF=1 python3 dropship/chatgpt-seiten-2212/kollektionen-a/anwenden.py [NUR=handle|produkte|texte|tags]
   SCHARF=1 python3 …/anwenden.py --zurueck      alles auf den Stand der Sicherung (nur Felder, die noch unseren Stand tragen)
+  python3 …/anwenden.py --zurueck               Rückweg im Trockenlauf
   python3 …/anwenden.py --pruefen               Rücklesen: Reihenfolge, Texte, Tags, Titel
 Sicherung sicherung.json (vor dem ersten Schreiben je Objekt, nie überschrieben). plan.json = Soll.
 """
@@ -93,6 +94,8 @@ def main():
         soll = [G + x for x in front if G + x in ids]; hinten = [G + x for x in P["hinten"].get(h, []) if G + x in ids]
         aktiv = [x["id"] for x in ist if x["status"] == "ACTIVE"]
         if zu:
+            if h in S["koll"] and not SCHARF:
+                a = S["koll"][h]; print("würde zurück", h, a["sortOrder"], "· noch Mitglied", len(set(a["ids"]) & set(ids)), "/", len(a["ids"]))
             if h in S["koll"] and SCHARF:
                 a = S["koll"][h]; sort(cid, "MANUAL"); ordnen(cid, [x for x in a["ids"] if x in set(ids)][:600]); sort(cid, a["sortOrder"]); print("zurück", h, a["sortOrder"])
             continue
@@ -111,6 +114,7 @@ def main():
         for h, ers in P["texte"].items():
             cid, de, fr, it, _ = lies_text(h)
             if zu:
+                if h in S["text"] and not SCHARF: print("Text würde zurück" if de == S["text"][h]["neu_de"] else "Text inzwischen anders:", h)
                 if h in S["text"] and SCHARF:
                     if de == S["text"][h]["neu_de"]:
                         schreib_text(cid, h, *[S["text"][h][k] for k in ("de", "fr", "it")]); print("zurück Text", h)
@@ -134,12 +138,23 @@ def main():
         for i, e in P["produkte"].items():
             p = lies_prod(i)
             if zu:
-                if i in S["prod"] and SCHARF: schreib_prod(i, S["prod"][i]); print("zurück", i)
+                if i not in S["prod"]: continue
+                alt, n, tun = S["prod"][i], json.loads(json.dumps(p)), []
+                for f in dict.fromkeys(x[0] for x in e):   # nur Felder, die noch genau unseren Stand tragen
+                    k = f.split(".")[-1]; q, z = (alt["seo"], n["seo"]) if f.startswith("seo.") else (alt, n); soll = q[k] or ""
+                    for g, a, b in e:
+                        if g == f: soll = soll.replace(a, b)
+                    if (z[k] or "") == soll: z[k] = q[k]; tun.append(f)
+                    else: print("  seither geändert, bleibt:", i, f)
+                print("zurück" if SCHARF else "würde zurück", i, tun)
+                if SCHARF and tun: schreib_prod(i, n)
                 continue
             n = json.loads(json.dumps(p))
             for f, a, b in e:
                 o = n["seo"] if f.startswith("seo.") else n; k = f.split(".")[-1]
+                if o[k] and b in o[k]: continue
                 if o[k] and a in o[k]: o[k] = o[k].replace(a, b)
+                elif f == "seo.title" and o[k] is None: o[k] = b
                 elif not (o[k] and b in o[k]) and not (f == "seo.title" and o[k] is None): print("  ⚠️ Stelle fehlt", i, f, a[:40])
             if n == p: print("Produkt", i, "schon Soll"); continue
             print("Produkt", i, p["title"], "→", n["title"], n["seo"])
@@ -151,6 +166,7 @@ def main():
             ist = lies_prod(i)["tags"]
             for t in ts:
                 if zu:
+                    if t in S["tag"].get(i, []) and not SCHARF: print("Tag würde zurück", i, t)
                     if t in S["tag"].get(i, []) and SCHARF: tag(i, t, True); print("zurück Tag", i, t)
                     continue
                 if t not in ist: print("Tag", i, t, "schon weg"); continue

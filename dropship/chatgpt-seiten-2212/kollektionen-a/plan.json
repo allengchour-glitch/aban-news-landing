@@ -11,7 +11,6 @@
    "16615235387783",
    "15496863154561",
    "15516219769217",
-   "16741846483335",
    "15503149891969",
    "16615227228551",
    "16732213379463",
@@ -136,7 +135,6 @@
    "15448943427969",
    "16799737840007",
    "16641106018695",
-   "15448844927361",
    "15454602985857",
    "15497451831681",
    "15493809734017"
@@ -259,7 +257,8 @@
  "hinten": {
   "pc-gaming": [
    "16613842747783",
-   "16603765080455"
+   "16603765080455",
+   "16741846483335"
   ],
   "wandbilder-wanddeko": [
    "15485454942593",
@@ -292,6 +291,9 @@
    "15495405470081",
    "15493934547329",
    "15477429961089"
+  ],
+  "geschenke-unter-50-franken": [
+   "15448844927361"
   ]
  },
  "texte": {
@@ -366,7 +368,7 @@
    [
     "seo.title",
     "Weiches Seidengewebtes Nachthemd | LuxeStyle CH",
-    "Langes Nachthemd mit V-Ausschnitt und Glockenärmeln"
+    "Langes Nachthemd mit V-Ausschnitt und Glockenärmeln | LuxeStyle CH"
    ],
    [
     "seo.description",
@@ -388,7 +390,7 @@
    [
     "seo.title",
     "Einheitsweisse Bademantel | LuxeStyle CH",
-    "Einfarbiger Bademantel aus Baumwolle"
+    "Einfarbiger Bademantel aus Baumwolle | LuxeStyle CH"
    ],
    [
     "seo.description",
@@ -405,7 +407,7 @@
    [
     "seo.title",
     "Mini-Beamer mit -Unterstützung, 20–80 Zoll | LuxeStyle CH",
-    "Mini-Beamer mit HDMI und USB, 20–80 Zoll"
+    "Mini-Beamer mit HDMI und USB, 20–80 Zoll | LuxeStyle CH"
    ]
   ],
   "16778308157831": [
@@ -425,6 +427,28 @@
     "descriptionHtml",
     "eine Nennspannung von 45 V",
     "eine Leistung von 45 W"
+   ]
+  ],
+  "15469972685185": [
+   [
+    "title",
+    "Mittelalteriche",
+    "Mittelalterliche"
+   ],
+   [
+    "seo.title",
+    "Mittelalteriche",
+    "Mittelalterliche"
+   ],
+   [
+    "seo.description",
+    "Mittelalteriche",
+    "Mittelalterliche"
+   ],
+   [
+    "descriptionHtml",
+    "Mittelalteriche",
+    "Mittelalterliche"
    ]
   ]
  },

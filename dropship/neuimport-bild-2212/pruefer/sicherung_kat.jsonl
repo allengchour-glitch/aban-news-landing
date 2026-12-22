@@ -14,3 +14,5 @@
 {"id": "gid://shopify/Product/16816028877191", "kat_alt": "gid://shopify/TaxonomyCategory/el", "weg": ["schreibwaren"], "dazu": [], "feld_alt": {"key": "google_product_category", "type": "single_line_text_field", "value": "Office Supplies"}}
 {"id": "gid://shopify/Product/16822547415431", "kat_alt": "", "weg": ["kueche"], "dazu": [], "feld_alt": {"key": "google_product_category", "type": "single_line_text_field", "value": "Home & Garden > Kitchen & Dining"}}
 {"id": "gid://shopify/Product/16822540960135", "kat_alt": "", "weg": ["kueche"], "dazu": [], "feld_alt": null}
+{"id": "gid://shopify/Product/16818472485255", "kat_alt": "gid://shopify/TaxonomyCategory/aa-1-15", "weg": ["kategorie-rock"], "dazu": ["kategorie-kleid"], "feld_alt": {"key": "google_product_category", "type": "single_line_text_field", "value": "Apparel & Accessories > Clothing > Skirts"}}
+{"id": "gid://shopify/Product/16817644306823", "kat_alt": "gid://shopify/TaxonomyCategory/aa-1-13-1", "weg": [], "dazu": ["kategorie-kleid"], "feld_alt": {"key": "google_product_category", "type": "single_line_text_field", "value": "Apparel & Accessories > Clothing > Shirts & Tops"}}
