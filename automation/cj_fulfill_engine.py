@@ -1,4 +1,4 @@
-"""CJ-Nachlauf-Automatik: bezahlen (sobald Guthaben da ist) und Tracking nach Shopify zurueckschreiben.
+"""CJ-Nachlauf-Automatik: Tracking nach Shopify zurueckschreiben. BEZAHLT NICHTS (seit 22.12.2026 einzig cj_autozahlung.py).
 
 Ergaenzt cj_order_engine.py (das die Bestellung bei CJ anlegt). Zusammen decken die beiden alles
 ab ausser dem Aufladen der CJ-Geldboerse — das kann nur der Kontoinhaber.
@@ -7,10 +7,8 @@ Je Bestellung aus dropship/_cj_orders_done.txt — und seit 27.11.2026 auch jede
 der im Ledger fehlt (#1029–#1041, #1043 standen nie darin; Sync-Verzug dort 10,7–18,4 h statt 0–2,4 h). Bearbeitet wird nur,
 was in Shopify noch offen ist (EINE Abfrage der unerfüllten/teilerfüllten Bestellungen der letzten 60 T); alles andere ohne
 CJ-Aufruf übersprungen. Nicht-Ledger-Aufträge werden NIE bezahlt (nur gemeldet).
-  IN_CART  + Guthaben reicht  -> bezahlen (mehrere ID-Varianten, CJ ist hier inkonsistent)
-           ⚠️ Guthaben reicht bei diesem Shop NIE: CJ nimmt Einzahlungen erst ab USD 2000
-           an (Betreiber 07.09.2026). Der Zweig bleibt fuer den Fall, dass sich das aendert;
-           im Alltag meldet `cj_zahlung_offen.py`, was auf einen Betreiber-Klick wartet.
+  IN_CART  -> nur melden. ⚠️ Bis 22.12.2026 rief dieser Zweig payBalance mit mehreren ID-Varianten auf, sobald das Guthaben reichte —
+           ohne Grenzen, ohne Shopify-Pruefung, ohne Ledger. Seit der Einzahlung vom 19.12. waere das ein zweiter Zahler gewesen.
   SHIPPED  + Shopify offen    -> Fulfillment mit echter Tracking-Nummer anlegen
 
 ⚠️ Tracking wird NUR uebernommen, wenn CJ es selbst liefert. Bei #1011 stand eine Nummer in
@@ -119,10 +117,6 @@ def gql(q, v=None):
                        + " Versuche). Letzter Grund: " + grund)
 
 
-def guthaben():
-    return float(((cj("/api2.0/v1/shopping/pay/getBalance").get("data")) or {}).get("amount") or 0)
-
-
 def cj_bestellungen():
     """orderNum -> Detaildatensatz, ueber alle Seiten."""
     out, seite = {}, 1
@@ -140,21 +134,6 @@ def cj_bestellungen():
         seite += 1
         time.sleep(0.5)
     return out
-
-
-def bezahlen(det):
-    """CJ ist bei der Order-ID inkonsistent: payBalance lehnte sowohl cjOrderCode als auch die
-    interne orderId mit 'Order not found' ab. Darum alle bekannten Varianten durchprobieren und
-    das Ergebnis protokollieren, statt eine zu raten."""
-    kandidaten = [det.get("orderId"), det.get("cjOrderId"), det.get("cjOrderCode")]
-    fehler = []
-    for k in [x for x in kandidaten if x]:
-        r = cj("/api2.0/v1/shopping/pay/payBalance", {"orderId": str(k)})
-        if r.get("code") == 200 and r.get("result"):
-            return True, f"bezahlt über orderId={k}"
-        fehler.append(f"{k}: {r.get('message')}")
-        time.sleep(1)
-    return False, " | ".join(fehler)
 
 
 def offene_bestellungen(tage=60):
@@ -317,9 +296,7 @@ def main():
         if re.fullmatch(r"LX\d{4}", num) and f"#{num[2:]}" not in kand:
             kand[f"#{num[2:]}"] = num
     arbeit = {n: lx for n, lx in kand.items() if n in offen}
-    braucht_geld = any(n in ledger and (cjo.get(lx.lstrip("#")) or {}).get("orderStatus") == "IN_CART" for n, lx in arbeit.items())
-    bal = guthaben() if braucht_geld else 0.0
-    print(f"CJ-Guthaben {bal:.2f} USD | {len(cjo)} CJ-Bestellungen | Shopify offen {len(offen)} | Arbeit {len(arbeit)} "
+    print(f"{len(cjo)} CJ-Bestellungen | Shopify offen {len(offen)} | Arbeit {len(arbeit)} "
           f"(davon ohne Ledger {sum(1 for n in arbeit if n not in ledger)}) | DRY={DRY}", flush=True)
     schatten_warnen(cjo)
 
@@ -357,19 +334,7 @@ def main():
         betrag = float(voll.get("orderAmount") or 0)
 
         if status == "IN_CART":
-            if not im_ledger:
-                print(f"  {name} ({lx}): IN_CART, nicht im Ledger — nur Meldung", flush=True); continue
-            if bal < betrag:
-                print(f"  {name} ({lx}): unbezahlt, {betrag:.2f} USD nötig, Guthaben {bal:.2f} "
-                      f"→ ⚠️ Betreiber muss in der CJ-Konsole bezahlen "
-                      f"(Guthaben ist erst ab USD 2000 aufladbar, Betreiber 07.09.)", flush=True)
-                continue
-            if DRY:
-                print(f"  {name} ({lx}): würde {betrag:.2f} USD bezahlen", flush=True); continue
-            ok, msg = bezahlen(voll)
-            print(f"  {name} ({lx}): {'✅ ' if ok else '❌ '}{msg}", flush=True)
-            if ok:
-                bal -= betrag
+            print(f"  {name} ({lx}): im CJ-Warenkorb, {betrag:.2f} USD unbezahlt — Zahlung macht cj_autozahlung.py", flush=True)
             continue
 
         track = voll.get("trackNumber")
@@ -398,7 +363,7 @@ def selbsttest():
     Je Fall: CJ-Listenstatus, Zustand der Shopify-Positionen, Text im Log, Anzahl Pushes, Anzahl Erfüllungen."""
     import io, contextlib, tempfile
     g = globals()
-    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "cj_bestellungen", "positionen_holen", "fulfillen", "guthaben", "_ist_cj_sku", "_push", "LEDGER", "DRY")}
+    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "cj_bestellungen", "positionen_holen", "fulfillen", "_ist_cj_sku", "_push", "LEDGER", "DRY")}
 
     def pos(sku="CJYD225829901AZ", rest=1, fo_status="OPEN"):
         return {"displayFulfillmentStatus": "UNFULFILLED", "fulfillmentOrders": {"nodes": [{"id": "gid://shopify/FulfillmentOrder/1", "status": fo_status,
@@ -410,6 +375,7 @@ def selbsttest():
         ("CLOSED, Position schon erfüllt → still", "CLOSED", "TRK1", pos(rest=0), "keine offene CJ-Position", 0, 0, 1),
         ("CLOSED, nur Fortura-Position offen → still (anderer Automat)", "CLOSED", "TRK1", pos(sku="fortura-1234"), "keine offene CJ-Position", 0, 0, 1),
         ("TRASH, Shopify nicht lesbar → laut (kein Schweigen aus Unwissen)", "TRASH", "", {}, "nicht lesbar", 1, 0, 1),
+        ("IN_CART → nur Meldung, kein Zahl-Aufruf (cj() mit Body/pay wirft)", "IN_CART", "", pos(), "Zahlung macht cj_autozahlung.py", 0, 0, 0),
         ("UNSHIPPED → «wartet auf Versand», kein Shopify-Aufruf", "UNSHIPPED", "TRK1", pos(), "wartet auf Versand", 0, 0, 0),
         ("SHIPPED mit Tracking → wird erfüllt (bisheriges Verhalten)", "SHIPPED", "TRK1", pos(), "fulfilled TRK1", 0, 1, 1),
     ]
@@ -423,8 +389,7 @@ def selbsttest():
                      cj_bestellungen=lambda _s=cj_status: {"LX9001": {"orderStatus": _s, "orderId": "OID9001"}},
                      offene_bestellungen=lambda: {"#9001": {"id": "gid://shopify/Order/9001", "name": "#9001", "displayFulfillmentStatus": "UNFULFILLED"}},
                      positionen_holen=lambda oid, _o=order: geholt.append(oid) or _o,
-                     guthaben=lambda: 0.0,
-                     cj=lambda path, body=None, _s=cj_status, _t=track: {"data": {"orderStatus": _s, "trackNumber": _t, "orderAmount": 10, "trackingProvider": "Yun", "logisticName": "CJPacket"}},
+                     cj=lambda path, body=None, _s=cj_status, _t=track: 1 / 0 if body is not None or "pay" in path else {"data": {"orderStatus": _s, "trackNumber": _t, "orderAmount": 10, "trackingProvider": "Yun", "logisticName": "CJPacket"}},
                      fulfillen=lambda fo_id, track, provider, logistic, positionen=None: erfuellt.append(track) or {},
                      _push=lambda schl, titel, text, klick=None, **kw: pushes.append((schl, titel, text)))
             log = io.StringIO()

@@ -3,3 +3,5 @@
 # NICHT für Zeiger-/Stand-Dateien (_*_cursor.txt, *.json): dort würde «union» zwei Werte stehen lassen.
 dropship/_cj_reel_kein_video.txt merge=union
 dropship/cj_niche_done.txt merge=union
+# 22.12.2026: Zahl-Ledger — nie eine Zeile verlieren (der Leser sortiert nach Zeit)
+dropship/_cj_autozahlung.tsv merge=union

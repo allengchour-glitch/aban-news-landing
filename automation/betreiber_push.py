@@ -4,7 +4,7 @@
 ANLASS (Betreiber 07.10. 16:15): «kannst du cj verbinden und bei bestellung sofort alles erledigen und mir den paylink
 schicken». CJ ist verbunden, `cj_order_engine.py` legt jede bezahlte Shopify-Bestellung selbst bei CJ an — aber die
 Meldung «liegt im CJ-Warenkorb, zu zahlen $X» stand nur im Log und in der stündlichen Ampel. Bezahlen kann nur der
-Betreiber (CJ nimmt Guthaben erst ab USD 2'000 an, payBalance ist für diesen Shop tot — cj_zahlung_offen.py).
+Betreiber — seit 22.12.2026 zahlt cj_autozahlung.py innerhalb fester Grenzen selbst aus dem CJ-Guthaben, der Betreiber nur den Rest.
 
 KANAL: ntfy.sh — gratis, ohne Konto; der Betreiber abonniert in der ntfy-App (iOS/Android) ein GEHEIMES Thema.
 Das Thema steht NIE im Repo (öffentlich): Quelle der Reihe nach Env NTFY_TOPIC, /etc/luxe/secrets.env (NTFY_TOPIC=…),

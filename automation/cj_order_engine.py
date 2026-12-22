@@ -14,8 +14,8 @@ Ablauf je bezahlter, unfulfillter Shopify-Bestellung:
   2. Fracht rechnen (logistic/freightCalculate), guenstigste Option waehlen, die das
      Lieferversprechen haelt; Vollkosten gegen den Verkaufspreis pruefen
   3. createOrderV2 mit orderNumber LX<Nr>  -> Bestellung liegt bezahlbereit im CJ-Warenkorb
-  4. Betrag + CJ-ID melden (Bezahlen bleibt der eine manuelle Schritt — CJs payBalance
-     akzeptiert die Order-IDs nicht, und Guthaben laedt ohnehin nur der User auf)
+  4. Betrag + CJ-ID melden. Bezahlt wird seit 22.12.2026 von automation/cj_autozahlung.py aus dem CJ-Guthaben (Grenzen dort);
+     nur was darueber liegt oder gesperrt ist, bezahlt der Betreiber von Hand.
 
 Idempotent ueber dropship/_cj_orders_done.txt (Shopify-Bestellnummer -> CJ-Order-ID).
 DRY=1 rechnet nur durch, ohne bei CJ anzulegen.
@@ -58,6 +58,16 @@ def melde(schluessel, titel, text, mit_link=True, **kw):
             _push(schluessel, titel, text, klick=CJ_BESTELLUNGEN if mit_link else None, **kw)
         except Exception as e:
             print(f"    (Push gescheitert: {type(e).__name__})", flush=True)
+
+
+def auto_zahlt(betrag_usd, marge_chf):
+    """22.12.2026: True = cj_autozahlung.py bezahlt diesen Auftrag voraussichtlich selbst (an, innerhalb der Grenze, Marge nicht negativ). Im Zweifel False = Zahl-Push."""
+    try:
+        import cj_autozahlung
+        return marge_chf >= 0 and cj_autozahlung.automatik_fuer(betrag_usd)
+    except Exception:
+        return False
+
 
 # 13.10.2026: Selbsttest ohne Token-Dateien und ohne Kurs-Abruf (kein Netz, kein CJ).
 SELBSTTEST = __name__ == "__main__" and "--selbsttest" in sys.argv
@@ -995,6 +1005,11 @@ def main(host=None):
                   f"Für {o['name']} liegen {len(staemme)} Aufträge bei CJ ({', '.join(sorted(staemme))}). Nichts bezahlen, "
                   f"bis cj_zahlung_offen genau EINEN zum Bezahlen vorlegt; die anderen erst prüfen (Betrag/Artikel), dann "
                   f"in der CJ-Konsole löschen.", mit_link=False, tags="warning")
+        elif cjid and auto_zahlt(gesamt, marge):
+            melde(f"LX{nr}-angelegt", f"🕒 Bestellung {o['name']}: ${gesamt:.2f} wird automatisch bezahlt",
+                  f"CJ-Auftrag LX{nr} ({cjid}) ist angelegt und wird aus dem CJ-Guthaben bezahlt — nichts tun. Kunde zahlte "
+                  f"CHF {vk:.2f}, Marge ≈ CHF {marge:.2f}, Versand {wahl['logisticName']} ({wahl['logisticAging']} Tage).",
+                  mit_link=False, prio="default")
         else:
             sd = cjid or "(SD-Nummer fehlt — erst cj_zahlung_offen prüfen)"
             melde(f"LX{nr}-angelegt", f"💳 Bestellung {o['name']} bezahlen: nur {sd} · ${gesamt:.2f}",
@@ -1083,7 +1098,7 @@ def selbsttest():
     Antwort von createOrderV2 → angelegt ja/nein, Ledger-Zeile, Text im Log, Push (Titel-Teil, mit Zahllink ja/nein)."""
     import tempfile, io, contextlib
     g = globals()
-    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen", "server_lebt", "DROHNE_VORAB", "DE_SCHALTER", "DE_IOSS", "AT_SCHALTER", "FR_SCHALTER", "EU_IOSS")}
+    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen", "auto_zahlt", "server_lebt", "DROHNE_VORAB", "DE_SCHALTER", "DE_IOSS", "AT_SCHALTER", "FR_SCHALTER", "EU_IOSS")}
     jetzt = dt.datetime.now(dt.timezone.utc)
     SV, CL = "ubuntu-4gb-nbg1-1", "vm"
     EIGEN = {"orderNum": "LX9001", "cjOrderId": "SDTESTLX9001", "orderId": "SDTESTLX9001", "orderStatus": "UNPAID"}
@@ -1103,6 +1118,9 @@ def selbsttest():
         ("frisch, Cloud wartet",            CL, 5,   [],         None,                None,              OK200, False, None, "Cloud wartet 45 min", None),
         ("30 min alt, Cloud wartet noch",   CL, 30,  [],         None,                None,              OK200, False, None, "Cloud wartet 45 min", None),
         ("alt, Cloud legt an",              CL, 50,  [],         ["LX1000"],          ["LX1000", EIGEN], OK200, True,  "SD",  "angelegt LX9001", ZAHL),
+        ("AUTO: Automatik an → «wird automatisch bezahlt» ohne Zahllink", SV, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD", "angelegt LX9001",
+         ("wird automatisch bezahlt", False)),
+        ("AUTO: Doppel schlägt Automatik", SV, 1, [], ["LX1000"], [EIGEN, ANDERER], OK200, True, "SD", "DOPPELT", ("DOPPELT", False)),
         ("frisch, Server legt sofort an",   SV, 1,   [],         ["LX1000"],          ["LX1000", EIGEN], OK200, True,  "SD",  "angelegt LX9001", ZAHL),
         ("LX schon bei CJ (Laufbeginn)",    CL, 50,  ["LX9001"], None,                None,              OK200, False, None, "Ledger-Zeile kommt", None),
         ("LX schon bei CJ, Server",         SV, 1,   ["LX9001"], None,                None,              OK200, False, "(bereits-bei-cj)", "kein Doppel", None),
@@ -1428,6 +1446,7 @@ def selbsttest():
                      fracht=lambda p, land="CH", _f=fall_fracht: _f,
                      vorrang_und_wiederholen=lambda: vorrang_aufrufe.append(1) or True,
                      server_lebt=lambda _l=fall_server_lebt: _l,
+                     auto_zahlt=lambda b, marge, _a=name.startswith("AUTO"): _a and b == 11.0 and marge > 0,
                      LEDGER=ledger.name, DRY=False, DROHNE_VORAB=vorab_pfad, DE_SCHALTER=de_schalter, DE_IOSS=de_ioss,
                      AT_SCHALTER=schalter_pfade["AT"], FR_SCHALTER=schalter_pfade["FR"], EU_IOSS=eu_ioss,
                      _push=lambda schl, titel, text, klick=None, **kw: pushes.append((titel, text, klick)))

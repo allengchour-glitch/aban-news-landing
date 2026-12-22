@@ -776,8 +776,10 @@ done
 # Bestellungen, diese hier sind in Shopify FULFILLED. Eine Sendungsnummer ist ein Label, keine
 # Uebergabe. MELDET NUR, und nur bei Befund.
 [ -f "$REPO_AUTO/versand_stillstand.py" ] && timeout 90 python3 "$REPO_AUTO/versand_stillstand.py" 2>/dev/null
-# CJ nimmt Guthaben erst ab USD 2000 an -> der Automat kann nie selbst bezahlen.
-# Deshalb MELDEN, was auf einen Betreiber-Klick wartet, statt es zu versuchen.
+# CJ-AUTOZAHLUNG (22.12.2026, Betreiber «auto paid machen»): Haupttakt ist cj_fulfill_runner.sh (alle 5 min); hier das zweite Netz (alle ~20 min), falls der Runner
+# steht. Eigene flock-Sperre, Zeitlimit unschaedlich (Ledger «zahle» vor dem Zahlen). VOR cj_zahlung_offen. Not-Aus: dropship/_cj_autozahlung_aus.txt
+[ -f "$REPO_AUTO/cj_autozahlung.py" ] && { SCHARF=1 timeout 120 python3 "$REPO_AUTO/cj_autozahlung.py" 2>/dev/null || echo "CJ-AUTOZAHLUNG: unklar (abgebrochen oder CJ antwortet nicht)"; }
+# Danach MELDEN, was noch offen ist (automatisch oder auf einen Betreiber-Klick wartend).
 python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar (Waechter fehlt oder CJ antwortet nicht)"
 # BETREIBER-AMPEL (04.09.2026, «mach das alles geht ohne mich»): EINE Zeile mit dem, was
 # gerade wirklich einen Menschen braucht — messbare Blocker werden LIVE nachgemessen und

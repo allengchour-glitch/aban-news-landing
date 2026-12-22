@@ -73,7 +73,7 @@ HANDLE_PUNKTE = SONDE + ABFRAGE + FRACHT          # 20 Punkte je geprüftem Hand
 
 PREISE = (("cj_category_fill", 29), ("cj_sku_import", 29), ("cj_perpetual", 50), ("cj_video_index", 50),
           (SWEEP, SWEEP_GEWICHT),  # MUT gewicht
-          ("cj_order", 0), ("cj_fulfill", 0), ("cj_zahlung", 0), ("versand_stillstand", 0), ("paket_waechter", 0),
+          ("cj_order", 0), ("cj_fulfill", 0), ("cj_zahlung", 0), ("cj_autozahlung", 0), ("versand_stillstand", 0), ("paket_waechter", 0),
           ("cj_dispute", 0), ("bestell", 0), ("cj_takt", 0))
 STANDARD = 10                      # alles andere ist ein product/query-artiger Aufruf
 OHNE_ERGEBNIS = ("cj_perpetual", "cj_trending_import")   # Klasse «verbrennt Punkte, liefert 0 Produkte» (Stand 02.12.)

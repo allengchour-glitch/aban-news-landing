@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Meldet CJ-Auftraege, die bezahlbereit im Warenkorb liegen. BEZAHLT NICHTS.
+"""Meldet CJ-Auftraege, die auf Zahlung warten. BEZAHLT SELBST NICHTS.
 
-Warum es diesen Waechter gibt (Betreiber 07.09.2026): **CJ nimmt Guthaben erst ab USD 2000
-an.** Damit ist `shopping/pay/payBalance` fuer diesen Shop strukturell tot — das Guthaben
-steht dauerhaft auf 0, und jede Kundenbestellung muss der Betreiber in der CJ-Konsole
-einzeln bezahlen. Ein Automat, der trotzdem zu zahlen versucht, erzeugt nur Fehlerzeilen
-und verdeckt die eigentliche Botschaft: «hier wartet Geld auf einen Klick».
+Seit 22.12.2026 (Betreiber «auto paid machen habe jetzt geld drauf +kk») bezahlt `cj_autozahlung.py` aus dem CJ-Guthaben,
+innerhalb fester Grenzen (dropship/CJ-AUTOZAHLUNG-2212.md). Dieser Waechter sagt, was automatisch bezahlt wird, und schickt
+eine Zahl-Erinnerung NUR fuer den Rest (ueber den Grenzen, gesperrt, Automatik aus oder nach 60 min nicht bezahlt).
+CJ nimmt Einzahlungen ab USD 2000 an (Betreiber 07.09.); bis zur Einzahlung vom 19.12.2026 war das Guthaben leer.
 
 Er braucht NUR den CJ-Token. Das Shopify-Admin-Token ist seit dem 05.09. tot (401), deshalb
 haengt dieser Waechter bewusst an keiner Shopify-Abfrage — sonst waere er blind wie die
@@ -29,7 +28,6 @@ from cj_takt import takt   # EIN Takt fuer alle CJ-Verbraucher (21.09.)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BERICHT = os.path.join(REPO, "dropship", "CJ-ZAHLUNG-OFFEN.md")
 SPERRE = os.path.join(REPO, "dropship", "_cj_nicht_bezahlen.txt")
-MINDEST_EINZAHLUNG = 2000.0     # gemessen/Betreiber 07.09.2026
 # Welche CJ-Status gelten als zahlbar. Konfigurierbar, damit der Waechter in BEIDE
 # Richtungen pruefbar ist und eine CJ-Umbenennung nicht stillschweigend alles verschluckt.
 # 12.10.2026 (#1025): CJ führt einen API-angelegten, unbezahlten Auftrag als «UNPAID» (LX1025, $73.29) — mit nur
@@ -123,7 +121,31 @@ def einteilen(alle, gesperrt):
     return offen, blockiert, doppelt, zaehl
 
 
+def auto_auskunft(e):
+    """(True, '') = cj_autozahlung bezahlt diesen Auftrag; sonst (False, Grund). Fehler hier → Betreiber (lieber eine Erinnerung zu viel)."""
+    try:
+        from cj_autozahlung import auskunft, zeit
+        import datetime
+        t = zeit(e["datum"] + ":00")
+        alter = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60 if t else None
+        return auskunft(e["id"], e["betrag"], alter, lx=e["nr"].strip().upper())
+    except Exception as ex:  # noqa: BLE001
+        return False, f"Automatik nicht lesbar ({type(ex).__name__})"
+
+
+def auto_markieren(offen):
+    """Setzt auto/auto_grund und «nie»: True = auch der Betreiber soll nicht einfach zahlen (erstattet, storniert, evtl. schon gebucht) → kein Zahllink."""
+    try:
+        from cj_autozahlung import NICHT_ZAHLEN
+    except Exception:  # noqa: BLE001
+        NICHT_ZAHLEN = None
+    for e in offen:
+        e["auto"], e["auto_grund"] = auto_auskunft(e)
+        e["nie"] = bool(not e["auto"] and NICHT_ZAHLEN and NICHT_ZAHLEN.search(e["auto_grund"]))
+
+
 def ampel_zeile(offen, blockiert, zaehl, bal):
+    auto, offen = [e for e in offen if e.get("auto")], [e for e in offen if not e.get("auto")]
     teile = []
     if zaehl:
         teile.append("⚠️ DOPPELT bei CJ: " + " ".join(f"{nr} ×{n}" for nr, n in sorted(zaehl.items()))
@@ -131,6 +153,8 @@ def ampel_zeile(offen, blockiert, zaehl, bal):
     if offen:
         teile.append(f"{len(offen)} zu bezahlen (${sum(e['betrag'] for e in offen):.2f}): " +
                      " ".join(f"{e['nr']}" for e in offen[:5]))
+    if auto:
+        teile.append(f"{len(auto)} wird automatisch bezahlt (${sum(e['betrag'] for e in auto):.2f}): " + " ".join(e["nr"] for e in auto[:5]))
     if blockiert:
         teile.append(f"{len(blockiert)} gesperrt")
     if not teile:
@@ -203,18 +227,26 @@ def main():
         if len(lst) < 100:
             break
     offen, blockiert, doppelt, zaehl = einteilen(alle, gesperrt)
+    auto_markieren(offen)
+    nie = [e for e in offen if e["nie"]]
+    alle_offen, auto = [e for e in offen if not e["nie"]], [e for e in offen if e["auto"]]
+    offen = [e for e in alle_offen if not e["auto"]]
+    gesperrt = dict(gesperrt, **{e["id"]: e["auto_grund"] for e in nie})
+    blockiert = blockiert + nie
 
     summe = sum(e["betrag"] for e in offen)
-    if not offen and not blockiert and not zaehl:
+    if not alle_offen and not blockiert and not zaehl:
         if os.path.exists(BERICHT):
             os.remove(BERICHT)
         print(ampel_zeile(offen, blockiert, zaehl, bal))
         return
 
     z = [f"# CJ — bezahlbereite Auftraege (Stand {time.strftime('%Y-%m-%d %H:%M')} UTC)", "",
-         f"CJ-Guthaben: **${bal:.2f}**. ⚠️ **CJ nimmt Guthaben erst ab USD "
-         f"{MINDEST_EINZAHLUNG:.0f} an** — der Bestell-Automat kann deshalb NICHT selbst "
-         "bezahlen. Jeder Auftrag hier braucht einen Klick in der CJ-Konsole.", ""]
+         f"CJ-Guthaben: **${bal:.2f}** (ohne CJ-Bonus). Aufträge innerhalb der Grenzen bezahlt `automation/cj_autozahlung.py` "
+         "selbst (dropship/CJ-AUTOZAHLUNG-2212.md); nur «Zu bezahlen» braucht den Betreiber.", ""]
+    if auto:
+        z += [f"## Wird automatisch bezahlt: {len(auto)} · zusammen ${sum(e['betrag'] for e in auto):.2f}", ""]
+        z += [f"- {e['nr']} · ${e['betrag']:.2f} · {e['datum']} · `{e['id']}`" for e in auto] + [""]
     if zaehl:
         # 13.10.2026: Doppel zuerst — wer den Zahllink vorlegt, liest das vor der Tabelle «Zu bezahlen».
         z += ["## ⛔ DOPPELT bei CJ — weitere Aufträge NIE bezahlen", "",
@@ -228,8 +260,8 @@ def main():
         z += [""]
     if offen:
         z += [f"## Zu bezahlen: {len(offen)} · zusammen ${summe:.2f}", "",
-              "| Bestellung | Betrag | angelegt | CJ-orderId |", "|---|---:|---|---|"]
-        z += [f"| {e['nr']}{' ' + e['hinweis'] if e.get('hinweis') else ''} | ${e['betrag']:.2f} | {e['datum']} | `{e['id']}` |"
+              "| Bestellung | Betrag | angelegt | CJ-orderId | warum nicht automatisch |", "|---|---:|---|---|---|"]
+        z += [f"| {e['nr']}{' ' + e['hinweis'] if e.get('hinweis') else ''} | ${e['betrag']:.2f} | {e['datum']} | `{e['id']}` | {e['auto_grund']} |"
               for e in offen]
         z += [""]
     if blockiert:
@@ -245,9 +277,12 @@ def main():
         tag = time.strftime("%Y-%m-%d")
         for e in offen:
             senden(f"{e['nr']}-erinnerung-{tag}", f"💳 Noch unbezahlt: {e['nr']} · ${e['betrag']:.2f}",
-                   f"Liegt seit {e['datum']} im CJ-Warenkorb. Tippen → CJ → Bestellungen → {e['nr']} → Pay."
+                   f"Liegt seit {e['datum']} bei CJ. Nicht automatisch bezahlt: {e['auto_grund']}. Bitte prüfen, dann tippen → CJ → Bestellungen → {e['nr']} → Pay."
                    + (f" {e['hinweis']}." if e.get("hinweis") else ""),
                    klick=CJ_BESTELLUNGEN, prio="default")
+        for e in nie:                              # 22.12.2026: evtl. schon gebucht oder erstattet — nie mit Zahllink
+            senden(f"{e['nr']}-nicht-zahlen-{tag}", f"⛔ {e['nr']} NICHT bezahlen · zuerst prüfen", f"${e['betrag']:.2f} bei CJ offen. {e['auto_grund']}.",
+                   prio="high", tags="warning")
         # 13.10.2026: Warnung je Doppel-Auftrag, OHNE Zahllink (kein klick auf die Zahlliste).
         for e in doppelt:
             senden(f"{e['nr']}-doppelt-{e['id']}", f"⛔ DOPPELT bei CJ: {e['nr']} — NICHT bezahlen",
@@ -256,7 +291,7 @@ def main():
     except Exception as ex:
         print(f"   (Push-Erinnerung gescheitert: {type(ex).__name__})")
 
-    print(ampel_zeile(offen, blockiert, zaehl, bal))
+    print(ampel_zeile(alle_offen, blockiert, zaehl, bal))
 
 
 def selbsttest():
@@ -272,7 +307,14 @@ def selbsttest():
         ok = ist_zahlbar(o) == soll
         f += not ok
         print(f"  {'OK  ' if ok else 'FEHL'} {o['orderNum']} {o['orderStatus']} → {ist_zahlbar(o)}")
-    f += selbsttest_doppelt()
+    global auto_auskunft
+    alt = auto_auskunft
+    try:
+        auto_auskunft = lambda e: (False, "Testgrund")      # Automatik aus: alles wie vor dem 22.12.
+        f += selbsttest_doppelt()
+        f += selbsttest_auto()
+    finally:
+        auto_auskunft = alt
     print("SELBSTTEST", "OK" if not f else f"FEHLER ({f})")
     return 0 if not f else 1
 
@@ -363,6 +405,42 @@ def selbsttest_doppelt():
         for n in os.listdir(tmp):
             os.unlink(os.path.join(tmp, n))
         os.rmdir(tmp)
+    return f
+
+
+def selbsttest_auto():
+    """22.12.2026: LX1070 bezahlt die Automatik (kein Zahl-Push), LX1071 nicht (Zahl-Push mit Grund)."""
+    import tempfile, io, contextlib, types, shutil
+    global cj, token, BERICHT, SPERRE, auto_auskunft
+    alt = (cj, token, BERICHT, SPERRE, auto_auskunft, sys.modules.get("betreiber_push"))
+    pushes, tmp, f = [], tempfile.mkdtemp(), 0
+    a = lambda oid, nr, b: {"orderId": oid, "orderNum": nr, "orderStatus": "CREATED", "orderAmount": b, "createDate": "2026-12-22 10:00:00", "cjOrderId": "SD" + oid}  # noqa: E731
+    try:
+        for liste, soll_push, drin, fehlt in (([a("1", "LX1070", 15.03), a("2", "LX1071", 120)], ["LX1071"], ["1 zu bezahlen ($120.00): LX1071", "1 wird automatisch bezahlt ($15.03): LX1070"], []),
+                                              ([a("1", "LX1070", 15.03)], [], ["1 wird automatisch bezahlt"], ["zu bezahlen", "nichts offen"]),
+                                              # Zahlversuch ohne Bestätigung / erstattet: gesperrt, Push OHNE Zahllink
+                                              ([a("3", "LX1072", 15.03)], ["LX1072!"], ["1 gesperrt"], ["zu bezahlen", "nichts offen"])):
+            pushes.clear()
+            cj = lambda pfad, tok, versuche=6, _l=liste: {"code": 200, "data": {"amount": 500} if "getBalance" in pfad else {"list": _l}}
+            token = lambda: "test"
+            BERICHT, SPERRE = os.path.join(tmp, "b.md"), os.path.join(tmp, "fehlt")
+            auto_auskunft = lambda e: (True, "") if e["id"] == "1" else (False, "über der Grenze" if e["id"] == "2" else "Shopify-Bestellung storniert")
+            fake = types.ModuleType("betreiber_push")
+            fake.CJ_BESTELLUNGEN, fake.senden = "L", lambda k, t, x, **kw: pushes.append(k.split("-")[0] + (
+                "" if "über der Grenze" in x and kw.get("klick") == "L" else "!" if "NICHT bezahlen" in t and "storniert" in x and not kw.get("klick") else "?"))
+            sys.modules["betreiber_push"] = fake
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                main()
+            ok = pushes == soll_push and all(d in out.getvalue() for d in drin) and not any(d in out.getvalue() for d in fehlt) and os.path.exists(BERICHT)
+            f += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} Automatik: Push nur für {soll_push or 'niemanden'} → {out.getvalue().strip()}")
+    finally:
+        cj, token, BERICHT, SPERRE, auto_auskunft = alt[:5]
+        sys.modules.pop("betreiber_push", None)
+        if alt[5] is not None:
+            sys.modules["betreiber_push"] = alt[5]
+        shutil.rmtree(tmp, ignore_errors=True)
     return f
 
 

@@ -1,7 +1,7 @@
 {
  "aktiv": true,
- "max_auftrag_usd": 100,
- "max_tag_usd": 250,
+ "max_auftrag_usd": 5000,
+ "max_tag_usd": 5000,
  "seit": "2026-12-22",
- "grund": "Betreiber 22.12.2026"
+ "grund": "Betreiber 22.12.2026: «auto paid machen», danach «du kannst alles abbuchen» (Grenzen 100/250 aufgehoben)"
 }

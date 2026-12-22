@@ -167,7 +167,7 @@ def pruefe(thema_fn=None, http_fn=None, ledger=None, jetzt=None, warte=None):
 
 
 # ───────────────────────── Inventar der Push-Aufrufstellen (statisch, nur lesen) ─────────────────────────
-AUFRUFER = ("cj_order_engine.py", "cj_fulfill_engine.py", "cj_zahlung_offen.py", "paket_waechter.py", "handy_bot.py")
+AUFRUFER = ("cj_order_engine.py", "cj_fulfill_engine.py", "cj_zahlung_offen.py", "cj_autozahlung.py", "paket_waechter.py", "handy_bot.py")
 SENDE_NAMEN = ("melde", "_push", "senden")
 # Bezeichner und Schlüssel, die in einem Push-Text nach Kundendaten aussehen (Kleinschreibung). `name` allein gehört NICHT dazu:
 # in Shopify ist `o['name']` die Bestellnummer; Kundenname wäre `sa.get('name')`/`shippingAddress` — das fängt `sa`/`shippingaddress`.

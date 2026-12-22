@@ -281,6 +281,24 @@ def fortura_stand(nr, h, pfad=FORTURA_LEDGER, jetzt=None):
     return f"Fortura: {fst}", "" if ok else " ⚠️"
 
 
+def automatik_an():
+    """True, wenn die CJ-Autozahlung eingeschaltet ist (nur lokale Dateien); im Zweifel False = Zahl-Link zeigen."""
+    try:
+        import cj_autozahlung
+        return bool(cj_autozahlung.schalter()[0])
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def zahlversuch_grund(lx):
+    """Nicht leer = laut Zahl-Ledger gab es schon einen Zahlversuch → keinen Zahl-Link zeigen."""
+    try:
+        import cj_autozahlung
+        return cj_autozahlung.offener_versuch(lx)
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 UNBEZAHLT_STATI = ("CREATED", "IN_CART", "UNPAID")
 
 
@@ -667,7 +685,9 @@ def _bestellungen(holen=None, watch=None, jetzt=None):
                            + (f" ({watch[k]['tracking']})" if watch[k].get("tracking") else "") for k in lx) \
                 if lx else "KEIN CJ-Auftrag"
             if any(watch[k].get("status") in ("CREATED", "IN_CART", "UNPAID") for k in lx):
-                st += f" → 💳 zahlen: {ZAHLLISTE}"          # 12.10.: die Zeile führt direkt zum Bezahlen (Dauerauftrag 11.10.)
+                # 22.12.2026: innert 90 min bezahlt cj_autozahlung.py selbst (wenn an); danach oder ohne Automatik führt die Zeile zum Bezahlen (Dauerauftrag 11.10.)
+                vg = next((g for g in (zahlversuch_grund(str(k).strip().lstrip("#").upper()) for k in lx) if g), "")
+                st += f" → ⛔ NICHT bezahlen: {vg}" if vg else " → wird automatisch bezahlt" if h < 1.5 and automatik_an() else f" → 💳 zahlen: {ZAHLLISTE}"
             # 04.12.2026 (#1053): CJ-Ware ohne CJ-Auftrag warnt nach 45 Minuten statt 2 Stunden (der Automat legt sonst nach ~15 Minuten an,
             # auch der Bestell-Vorrang bei leeren CJ-Punkten braucht nur ~5); andere Ware (Printful, Fortura, von Hand) bleibt bei 2 Stunden.
             # 06.12.2026 (Rang 5): auch Ware OHNE Bestellweg warnt nach 45 min (vorher 2 h), und CJ-Endstatus (verworfen/storniert/CLOSED bei offener Shopify-Bestellung) sagt, was zu tun ist — siehe warnung().

@@ -22,7 +22,7 @@
   "import_kern_basis_aufrufe_tag": 3288,
   "import_kern_basis": "Median der Takt-Aufrufe je UTC-Tag 14.–20.12.2026 (3'288 / 2'380 / 2'108 / 3'271 / 4'320 / 3'349 / 3'911 → Median 3'288, Mittel 3'232; /tmp/cj_takt_<Tag>.log). ⚠️ in der Ampel, wenn der Import-Kern bei scharfer Regel an zwei vollen Tagen in Folge unter warn_import_anteil × Basis bleibt (dann ist die Reserve zu gross).",
   "klassen": {
-    "bestellung": ["cj_order", "cj_fulfill", "cj_zahlung", "versand_stillstand", "paket_waechter", "cj_dispute", "bestell", "cj_takt"],
+    "bestellung": ["cj_order", "cj_fulfill", "cj_zahlung", "cj_autozahlung", "versand_stillstand", "paket_waechter", "cj_dispute", "bestell", "cj_takt"],
     "pflicht": ["cj_ausgelistet", "besuchte_seiten", "cj_ersatz", "mobilfunk_netz", "eu_lager_de", "cj_lager_abgleich", "cj_verfuegbarkeit", "cj_varianten_wache", "cj_stock_guard"],
     "import": ["cj_category_fill", "cj_sku_import", "cj_perpetual", "cj_trending_import", "cj_gaps_import", "cj_variant_backfill", "cj_variantenbild", "schulstart_import", "cj_kosten_backfill", "cj_video_backfill", "cj_video_index", "cj_video_reel_engine", "cj_video_vorrat", "cj_specs_backfill", "cj_bild_backfill", "cj_reviews_import", "auswahl_fehlt_messen", "auswahl_nachruesten", "masstabelle_probe", "uhren_wasser_beleg", "cj_stecker_pruefen", "bild_gross_nachladen", "tor_quellen_anfragen", "drohnen_preise_marge", "cj_versand_ch_sichtbar", "cj_versand_ch_guard", "cj_versand_ch_revive", "cj_stichprobe", "produkttext_duenn", "bewertungen_quote_probe"]
   },

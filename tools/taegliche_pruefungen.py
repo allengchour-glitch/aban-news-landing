@@ -111,6 +111,9 @@ PRUEFUNGEN = [
     # 08.12.2026: Bestell-Automat (Cloud legt bei totem Server sofort an, zweiter Blick/Doppel-Schutz bleiben) und Fortura-Zugang (nur ein angenommenes Passwort wird geschrieben) —
     # beide Selbsttests ohne Netz zu Fremdsystemen (Attrappen, lokaler Server auf 127.0.0.1), schreiben nur Wegwerf-Dateien.
     ("BESTELL-AUTOMAT-TEST", ["python3", "automation/cj_order_engine.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 22.12.2026 CJ-Autozahlung (automation/cj_autozahlung.py): hermetisch (Netz gesperrt, Attrappen), je Bedingung ein Fall + Mutationsprobe; zahlt nie.
+    ("CJ-AUTOZAHLUNG-TEST", ["python3", "automation/cj_autozahlung.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("CJ-AUTOZAHLUNG-MUTATION", ["python3", "automation/cj_autozahlung.py", "--mutation"], "exit", "--mutation"),
     ("FORTURA-ZUGANG-TEST", ["python3", "automation/fortura_zugang.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 Push-Schutz (Betreiber-Screenshots 14:32: 8× «Fortura: Problem zu LX1060» aus dem Prozess-Test eines Bauers, die Bestellung gibt es nicht): Kopien unter /tmp und LUXE_KEIN_PUSH erreichen den echten ntfy-Kanal nie.
     # Selbsttest offline (Kopie als Kindprozess mit gesperrtem urlopen, Ledger-Doppel, Schalter), 12 Prüfungen; Mutationsprobe von Hand 08.12.: 9 von 9 Mutanten rot. Schreibt nur Wegwerf-Ordner.
@@ -157,6 +160,14 @@ PRUEFUNGEN = [
     ("EINWORT-TITEL-TEST", ["python3", "automation/einwort_titel.py", "--selbsttest"], "exit", "--selbsttest"),
     ("EINWORT-TITEL-MUTATION", ["python3", "automation/einwort_titel.py", "--mutation"], "exit", "--mutation"),
     ("EINWORT-TOR-TEST", [NODE, "automation/lib/einwort_tor_test.mjs"], "exit", "_test.mjs"),
+    # 22.12.2026 Datenblatt-Tor (dropship/datenblatt-2212/): Gefahr, die nur im CJ-Datenblatt steht (Mithören, Kindersitz, Peroxid …). Eine Regeldatei, eine Funktion
+    # (automation/lib/datenblatt_tor.mjs) für Importer und Wache. Zeile: Tor-Treffer 48 h; ⚠️ = Neuimport am Tor vorbei oder «unklar». Liest nur, setzt nichts auf Entwurf.
+    ("DATENBLATT-TOR", ["python3", "automation/datenblatt_wache.py", "--wache"], "wache", "--wache"),
+    ("DATENBLATT-WACHE-TEST", ["python3", "automation/datenblatt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("DATENBLATT-WACHE-MUTATION", ["python3", "automation/datenblatt_wache.py", "--mutation"], "exit", "--mutation"),
+    ("DATENBLATT-TOR-TEST", [NODE, "automation/lib/datenblatt_tor_test.mjs"], "exit", "_test.mjs"),
+    ("DATENBLATT-TOR-MUTATION", [NODE, "automation/lib/datenblatt_tor_test.mjs", "--mutation"], "exit", "--mutation"),
+    ("DATENBLATT-VERHALTEN", [NODE, "automation/datenblatt_importer_verhalten_test.mjs"], "exit", "_test.mjs"),
     # 22.12.2026 Verkaufstext nach der Titel-Runde (dropship/beschreibung-altname-2212/BERICHT.md): hermetischer Test von beschreibung_ersetzen.py (Zerlegen frei/fest,
     # Tore, Rückweg; kein Netz). Geschrieben wird nur von Hand (--schreiben mit geprüfter Datei).
     ("BESCHREIBUNG-ERSETZEN-TEST", ["python3", "automation/beschreibung_ersetzen.py", "--selbsttest"], "exit", "--selbsttest"),
