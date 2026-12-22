@@ -1724,3 +1724,15 @@ slug:faltbare-geldborse-mit-blumenmuster
 slug:bildreel-platinierter-edelstahl-spacer-perlenarmband
 pid:16822437183879
 slug:platinierter-edelstahl-spacer-perlenarmband
+slug:bildreel-wickelarmband-aus-naturstein-mit-herz
+pid:16822467035527
+slug:wickelarmband-aus-naturstein-mit-herz
+slug:bildreel-armband-aus-edelstahl-mit-flying-tigers-abzeic
+pid:16822466773383
+slug:armband-aus-edelstahl-mit-flying-tigers-abzeic
+slug:bildreel-stahlarmband-mit-perlen
+pid:16822466707847
+slug:stahlarmband-mit-perlen
+name:futterwasserspenderkatze4farben
+pid:15448949457281
+slug:futter-wasserspender-katze-4-farben

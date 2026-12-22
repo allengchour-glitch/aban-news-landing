@@ -7583,3 +7583,4 @@ smart-lautsprecher-2286f2	gesetzt-5
 digital-zeichenbrett-88e623	gesetzt-2
 schlaftherapie-soundmaschine-5ee0a8	gesetzt-4
 sportliche-herrenuhr-wasserdicht-086272	gesetzt-8
+outdoor-smartwatch-mit-hohenmesser-kompass-960768	gesetzt-3

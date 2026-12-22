@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (04:16 UTC)",
-   "letzter_versuch": "2026-12-22T04:16:49Z",
+   "grund": "Vorrat leer (04:34 UTC)",
+   "letzter_versuch": "2026-12-22T04:34:49Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T04:16:49Z",
+   "reserviert_um": "2026-12-22T04:34:49Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 1
@@ -3346,42 +3346,87 @@
   "reel_igfb-20261231T1115": {
    "basis_utc": "2026-12-31T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (04:16 UTC)",
-   "letzter_versuch": "2026-12-22T04:16:36Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T04:16:36Z",
-   "status": "offen",
+   "grund": "",
+   "handle": "wickelarmband-aus-naturstein-mit-herz-349760",
+   "handles": [
+    "pid:16822467035527",
+    "wickelarmband-aus-naturstein-mit-herz",
+    "wickelarmband-aus-naturstein-mit-herz-349760"
+   ],
+   "letzter_versuch": "2026-12-22T04:33:24Z",
+   "mc_ids": [
+    479791282
+   ],
+   "reserviert_um": "2026-12-22T04:33:24Z",
+   "status": "geplant",
    "termin_utc": "2026-12-31T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261231T1715": {
    "basis_utc": "2026-12-31T17:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "armband-aus-edelstahl-mit-flying-tigers-abzeic-380160",
+   "handles": [
+    "armband-aus-edelstahl-mit-flying-tigers-abzeic",
+    "armband-aus-edelstahl-mit-flying-tigers-abzeic-380160",
+    "pid:16822466773383"
+   ],
+   "letzter_versuch": "2026-12-22T04:33:41Z",
+   "mc_ids": [
+    479791528
+   ],
+   "reserviert_um": "2026-12-22T04:33:41Z",
+   "status": "geplant",
    "termin_utc": "2026-12-31T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270101T1115": {
    "basis_utc": "2027-01-01T11:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "stahlarmband-mit-perlen-915648",
+   "handles": [
+    "pid:16822466707847",
+    "stahlarmband-mit-perlen",
+    "stahlarmband-mit-perlen-915648"
+   ],
+   "letzter_versuch": "2026-12-22T04:33:59Z",
+   "mc_ids": [
+    479791728
+   ],
+   "reserviert_um": "2026-12-22T04:33:59Z",
+   "status": "geplant",
    "termin_utc": "2027-01-01T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270101T1715": {
    "basis_utc": "2027-01-01T17:15:00Z",
    "format": "reel_igfb",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "futter-wasserspender-katze-4-farben-957121",
+   "handles": [
+    "futter-wasserspender-katze-4-farben",
+    "futter-wasserspender-katze-4-farben-957121",
+    "pid:15448949457281"
+   ],
+   "letzter_versuch": "2026-12-22T04:34:17Z",
+   "mc_ids": [
+    479791931,
+    479791933
+   ],
+   "reserviert_um": "2026-12-22T04:34:17Z",
+   "status": "geplant",
    "termin_utc": "2027-01-01T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20270102T1115": {
    "basis_utc": "2027-01-02T11:15:00Z",
    "format": "reel_igfb",
+   "grund": "Vorrat leer (04:34 UTC)",
+   "letzter_versuch": "2026-12-22T04:34:35Z",
    "mc_ids": [],
+   "reserviert_um": "2026-12-22T04:34:35Z",
    "status": "offen",
    "termin_utc": "2027-01-02T11:15:00Z",
    "versuche": 0
@@ -6080,6 +6125,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-22T04:18:16Z",
+ "stand": "2026-12-22T04:34:59Z",
  "version": 1
 }
