@@ -16,19 +16,19 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-21T09:02:12Z — SCHARF
+## Letzter Lauf 2026-12-22T05:09:53Z — SCHARF
 
-Gescannt 67358 aktive von 67358 (EXACT); Wächter-Stand 2 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 40x gewartet, 177 s gesamt.
+Gescannt 67872 aktive von 67856 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 36x gewartet, 180 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
 | resin-figur-trump-635584 | — | ⚠️ PERSON: Name steht nicht vor einem Wort — von Hand prüfen | nur Notiz |
-| wasserpfeife-in-kesselform-1000-ml-277376 | RAUCH | Typ Küche & Bar → Raucherzubehör; Kategorie → hg-19; −kochen,kueche | ok |
-| kaffeetasse-trump-mit-3d-motiv-188032 | PERSON | Titel «Kaffeetasse Trump mit 3D-Motiv» → «Kaffeetasse mit 3D-Motiv»; SEO; 5 Bild-Alt-Texte | ok |
+| elektrische-krautermuhle-aus-aluminiumlegierun-870528 | RAUCH | Typ Elektronik → Raucherzubehör; Kategorie → hg-19 | ok |
+| zigarren-humidor-mit-hygrometer-und-befeuchter-589671 | RAUCH | Typ Haushalt & Wohnen → Raucherzubehör; Kategorie → hg-19; −kueche | ok |
 
 ## Ledger gesamt
 
-72 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
+74 Produkte mit rückgelesenen Änderungen; 0 Beschreibungen noch offen (Text-Sperre belegt — der nächste Lauf holt sie nach).
 
 Geschriebene Titel (rückgelesen):
 
@@ -78,6 +78,7 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - biden-herren-quarzuhr-hohl-leger-052544: typ Uhren; tags_dazu uhren
 - binokulares-infrarot-nachtsichtgerat-mit-foto-623600: tags_dazu google-policy-flag,google-policy-waffen
 - bluetooth-pedometer-uhr-a6a3f1: tags_dazu google-policy-flag,google-policy-waffen
+- elektrische-krautermuhle-aus-aluminiumlegierun-870528: typ Raucherzubehör
 - elektrischer-grinder-zubehor-set-150-stuck-386656: typ Raucherzubehör
 - elektrisches-shisha-kohlegestell-555456: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - elektronischer-auto-aschenbecher-mit-ladefunkt-629500: typ Raucherzubehör; tags_dazu smoke-zubehoer
@@ -109,14 +110,12 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - tiger-aschenbecher-e2d400: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - vierteilige-krautermuhle-aus-aluminium-b71571: typ Raucherzubehör
 - wasserpfeife-in-kesselform-1000-ml-277376: typ Raucherzubehör
+- zigarren-humidor-mit-hygrometer-und-befeuchter-589671: typ Raucherzubehör
 - zigarrenschneider-011392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zigarrenschneider-gezackt-und-doppelklingig-769728: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zisha-keramik-gongfu-teetasse-tenmoku-glasur-638100: typ Küche & Bar
 
 ## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
 
-- aluminium-tabakmuhle-4-teilig-50-mm-820672: keine Google-Meldung
-- vierteilige-krautermuhle-aus-aluminium-b71571: keine Google-Meldung
-- aschenbecher-mit-deckel-aus-zinklegierung-667648: keine Google-Meldung
-- stoneware-gilt-keramik-aschenbecher-mit-deckel-007424: keine Google-Meldung
-- elektrischer-grinder-zubehor-set-150-stuck-386656: keine Google-Meldung
+- wasserpfeife-in-kesselform-1000-ml-277376: keine Google-Meldung
+- kaffeetasse-trump-mit-3d-motiv-188032: keine Google-Meldung

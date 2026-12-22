@@ -527,3 +527,10 @@
 2026-12-21T09:02:11Z	NACHMESSUNG	gid://shopify/Product/16815841411463	aschenbecher-mit-deckel-aus-zinklegierung-667648	-	google		keine Google-Meldung	ok
 2026-12-21T09:02:12Z	NACHMESSUNG	gid://shopify/Product/16815928803719	stoneware-gilt-keramik-aschenbecher-mit-deckel-007424	-	google		keine Google-Meldung	ok
 2026-12-21T09:02:12Z	NACHMESSUNG	gid://shopify/Product/16816775004551	elektrischer-grinder-zubehor-set-150-stuck-386656	-	google		keine Google-Meldung	ok
+2026-12-22T05:09:51Z	SCHREIB	gid://shopify/Product/16820913635719	elektrische-krautermuhle-aus-aluminiumlegierun-870528	RAUCH	typ	Elektronik	Raucherzubehör	ok
+2026-12-22T05:09:51Z	SCHREIB	gid://shopify/Product/16820913635719	elektrische-krautermuhle-aus-aluminiumlegierun-870528	RAUCH	kategorie	gid://shopify/TaxonomyCategory/el	gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-22T05:09:52Z	SCHREIB	gid://shopify/Product/16822542958983	zigarren-humidor-mit-hygrometer-und-befeuchter-589671	RAUCH	typ	Haushalt & Wohnen	Raucherzubehör	ok
+2026-12-22T05:09:52Z	SCHREIB	gid://shopify/Product/16822542958983	zigarren-humidor-mit-hygrometer-und-befeuchter-589671	RAUCH	kategorie	gid://shopify/TaxonomyCategory/hg-9	gid://shopify/TaxonomyCategory/hg-19	ok
+2026-12-22T05:09:52Z	SCHREIB	gid://shopify/Product/16822542958983	zigarren-humidor-mit-hygrometer-und-befeuchter-589671	RAUCH	tags_weg	kueche		ok
+2026-12-22T05:09:53Z	NACHMESSUNG	gid://shopify/Product/16818543526279	wasserpfeife-in-kesselform-1000-ml-277376	-	google		keine Google-Meldung	ok
+2026-12-22T05:09:53Z	NACHMESSUNG	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	-	google		keine Google-Meldung	ok

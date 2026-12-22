@@ -3637,3 +3637,8 @@ gid://shopify/Product/15518616912257	ok	Smartwatch mit Bluetooth-Kopfhörer 2-in
 gid://shopify/Product/15523938468225	ok	WLAN Handy Beamer
 gid://shopify/Product/16741630706055	ok	Ionen-Haartrockner mit Glätteisen und Lockenstab
 gid://shopify/Product/16741652070791	ok	Mechanische Metall-Tastatur mit LED-Beleuchtung
+gid://shopify/Product/15449125421441	nicht-versendbar	Elektrischer Folienrasierer für Herren
+gid://shopify/Product/16750776385927	ok	Multifunktionaler Business-Ordner mit kabellosem Ladegerät
+gid://shopify/Product/16786678874503	ok	Rucksack für digitale Kamera
+gid://shopify/Product/15447915168129	ok	Sport- & Fahrradkamera mit WLAN
+gid://shopify/Product/15480164254081	ok	Outdoor Kompass 5ATM Wasserdichte Smartwatch
