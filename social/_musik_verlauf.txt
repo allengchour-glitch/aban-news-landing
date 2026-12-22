@@ -966,3 +966,4 @@
 2026-12-22T04:38:09.492Z	mixkit-serene-view-443.mp3	16	beauty	cjreel-CJJF206204301AZ	stimme:nein	anteil		ab:B
 2026-12-22T04:42:26.820Z	luxe-epic-anime.wav	17.33	mode	cjreel-CJNS287621401AZ	stimme:nein	anteil		ab:B
 2026-12-22T04:44:21.268Z	luxe-epic-warm.wav	7.93	home	cjreel-CJJT138669301AZ	stimme:nein	anteil		ab:A
+2026-12-22T09:01:33.000Z	luxe-epic-trailer.wav	31.05	mode	bildreel-schwarzes-wickelkleid-mit-hohem-kragen-428992	stimme:nein	anteil	quelle:bild	ab:A
