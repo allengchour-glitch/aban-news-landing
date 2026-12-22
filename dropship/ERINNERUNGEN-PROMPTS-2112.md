@@ -47,3 +47,6 @@ Google-Daten-Runde: dropship/google_daten_runde_prompt.txt lesen und vollständi
 
 ## trig_01SBbkRb4RHofW3hu9PyHgVH — täglich 11:38 und 18:38 Uhr Zürich — Medien-Eingang 2× täglich
 Abschnitt «Routine-Text» in dropship/MEDIEN-EINGANG-2112.md lesen und genau so ausführen (Schlüsselprobe ElevenLabs/HeyGen, neue Suno-Lieder aus Drive). Bezahlter HeyGen-Clip nur mit vom Betreiber bestätigtem Preis, nichts veröffentlichen ohne sein Ja, kein Guthaben laden. Nichts Neues = keine Meldung.
+
+## trig_011gwD4AL6aKauZcAdprLFmy — einmal 22.12. 04:42 UTC — Weiter verbessern bis Verkauf
+1) bestell_ampel.py, cj_dispute_wache.py, Zoho (CJ zu LX1062, LUCID/IOSS → T1/T3); 2) nur nach wörtlichem Ja zum Google-Text ADS-NEUSTART-2612.md §3 ausführen; Entwürfe verfallen 23.12. 00:44 UTC; 3) Merchant nachmessen (5'888 geheilte Suchtexte); 4) social_vorlauf.py --pruefen; 5) ein offener Punkt; 6) send_later neu + TSV; nur Betreiber-Schritte melden.
