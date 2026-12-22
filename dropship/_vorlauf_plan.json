@@ -1748,18 +1748,20 @@
   "pin-20261225T1340": {
    "basis_utc": "2026-12-25T13:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen: Preis veraltet (herren-halbschuhe-mit-plateausohle-617900): Text ab 24.90 ≠ live 27.90–29.90",
+   "grund": "",
    "handle": "",
    "handles": [
-    "herren-halbschuhe-mit-plateausohle",
-    "pid:16819588006279"
+    "notizbuch-mit-stoffeinband-und-stickerei",
+    "pid:16816201236871"
    ],
-   "letzter_versuch": "2026-12-20T22:27:50Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-20T22:27:50Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T00:43:25Z",
+   "mc_ids": [
+    479595106
+   ],
+   "reserviert_um": "2026-12-22T00:43:25Z",
+   "status": "geplant",
    "termin_utc": "2026-12-25T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261225T1610": {
    "basis_utc": "2026-12-25T16:10:00Z",
@@ -1860,12 +1862,12 @@
     "herren-stiefeletten-mit-dicker-sohle",
     "pid:16819583156615"
    ],
-   "letzter_versuch": "2026-12-20T22:30:21Z",
+   "letzter_versuch": "2026-12-22T00:43:50Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-20T22:30:21Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:43:50Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-26T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261226T2050": {
    "basis_utc": "2026-12-26T20:50:00Z",
@@ -2420,52 +2422,110 @@
   "pin-20270103T1840": {
    "basis_utc": "2027-01-03T18:40:00Z",
    "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "aufbewahrungskorb-aus-jute-und-baumwolle",
+    "pid:16820488765831"
+   ],
    "letzter_versuch": "2026-12-22T00:38:40Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479590336
+   ],
    "reserviert_um": "2026-12-22T00:38:40Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-03T18:40:00Z",
    "versuche": 1
   },
   "pin-20270103T2050": {
    "basis_utc": "2027-01-03T20:50:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16821293220231",
+    "winterwarme-schal-mit-doppelrand"
+   ],
+   "letzter_versuch": "2026-12-22T00:39:02Z",
+   "mc_ids": [
+    479591101
+   ],
+   "reserviert_um": "2026-12-22T00:39:02Z",
+   "status": "geplant",
    "termin_utc": "2027-01-03T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270104T1340": {
    "basis_utc": "2027-01-04T13:40:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16656665772423",
+    "quadratische-damenuhr-mit-stahlarmband"
+   ],
+   "letzter_versuch": "2026-12-22T00:39:46Z",
+   "mc_ids": [
+    479591524
+   ],
+   "reserviert_um": "2026-12-22T00:39:46Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270104T1610": {
    "basis_utc": "2027-01-04T16:10:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "doppelnapf-mit-trinkbrunnen-fur-haustiere-bc0481",
+    "pid:15524892737921"
+   ],
+   "letzter_versuch": "2026-12-22T00:40:14Z",
+   "mc_ids": [
+    479592157
+   ],
+   "reserviert_um": "2026-12-22T00:40:14Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270104T1840": {
    "basis_utc": "2027-01-04T18:40:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:15469998506369",
+    "riesen-partybrille-mit-strass-fga928624"
+   ],
+   "letzter_versuch": "2026-12-22T00:40:49Z",
+   "mc_ids": [
+    479592881
+   ],
+   "reserviert_um": "2026-12-22T00:40:49Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20270104T2050": {
    "basis_utc": "2027-01-04T20:50:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "partybrille-skibrille-fgack14552",
+    "pid:15469995426177"
+   ],
+   "letzter_versuch": "2026-12-22T00:41:31Z",
+   "mc_ids": [
+    479593440
+   ],
+   "reserviert_um": "2026-12-22T00:41:31Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261019T1015": {
    "basis_utc": "2026-10-19T10:15:00Z",
@@ -2982,19 +3042,19 @@
   "reel_igfb-20261223T1915": {
    "basis_utc": "2026-12-23T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Preis veraltet (durchsichtiges-glas-honigglas-450-ml-372992): Text 21.90 ≠ live 25.90–25.90",
+   "grund": "Vorrat leer (00:42 UTC)",
    "handle": "durchsichtiges-glas-honigglas-450-ml-372992",
    "handles": [
     "durchsichtiges-glas-honigglas-450-ml",
     "durchsichtiges-glas-honigglas-450-ml-372992",
     "pid:16819940327815"
    ],
-   "letzter_versuch": "2026-12-21T15:01:52Z",
+   "letzter_versuch": "2026-12-22T00:42:48Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-21T15:01:52Z",
+   "reserviert_um": "2026-12-22T00:42:48Z",
    "status": "offen",
    "termin_utc": "2026-12-23T19:15:00Z",
-   "versuche": 0
+   "versuche": 2
   },
   "reel_igfb-20261224T1115": {
    "basis_utc": "2026-12-24T11:15:00Z",
@@ -4627,16 +4687,16 @@
   "tiktok-20261228T1905": {
    "basis_utc": "2026-12-28T19:05:00Z",
    "format": "tiktok",
-   "grund": "zurückgezogen: Preis veraltet (stapelbare-eierbox-in-u-form-916928): Text 22.90 ≠ live 26.90–26.90",
+   "grund": "Vorrat leer (00:43 UTC)",
    "handle": "stapelbare-eierbox-in-u-form-916928",
    "handles": [
     "pid:16819962970503",
     "stapelbare-eierbox-in-u-form",
     "stapelbare-eierbox-in-u-form-916928"
    ],
-   "letzter_versuch": "2026-12-21T19:05:01Z",
+   "letzter_versuch": "2026-12-22T00:43:01Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-21T19:05:01Z",
+   "reserviert_um": "2026-12-22T00:43:01Z",
    "status": "offen",
    "termin_utc": "2026-12-28T19:05:00Z",
    "versuche": 0
@@ -5938,10 +5998,10 @@
   "youtube-20270103T1505": {
    "basis_utc": "2027-01-03T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (00:21 UTC)",
-   "letzter_versuch": "2026-12-22T00:20:58Z",
+   "grund": "Vorrat leer (00:43 UTC)",
+   "letzter_versuch": "2026-12-22T00:43:13Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:20:58Z",
+   "reserviert_um": "2026-12-22T00:43:13Z",
    "status": "offen",
    "termin_utc": "2027-01-03T15:05:00Z",
    "versuche": 0
@@ -5963,6 +6023,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:38:40Z",
+ "stand": "2026-12-22T00:43:50Z",
  "version": 1
 }
