@@ -88,3 +88,9 @@ Seite weihnachtsgeschenke-last-minute und Kollektion weihnachten-2026 auf zeitlo
 
 ## trig_01TGyjXA9Kdwa6UZfUSjqz8t (23.12. 06:40 UTC, Kette «Weiter verbessern bis Verkauf»)
 Ampeln, Gmail (LUCID/IOSS, Meta-Belege 203129197), Shop-Kampagne messen, Sitzungswelle nach Pause der privaten Meta-Werbung prüfen, ein kleiner Punkt aus FOLGEAUFGABEN.md, send_later neu + TSV; nur Betreiber-Schritte melden.
+
+### trig_015s24kgfMSGQ7mv1sG18hoB · 2026-12-30T09:18Z · LUCID-Nummer von Eldris prüfen
+EPR-EYBG7U9Y am 22.12.2026 eingereicht. Zoho und Gmail nach eldris/LUCID/verpackungsregister seit 22.12. lesen; Nummer als «LUCID-Nummer: DE…» in DE-TEST-1712.md, tore.py laufen lassen, melden; Rückfrage sofort an den Betreiber; nichts da: 06.01. nochmals, dann Entwurf an compliance@eldris.ai. DE bleibt Entwurf, Abdeckung ab 01.01.2027.
+
+### trig_012upan5FPWvypv9q3B2QBHD · 2027-09-06T08:23Z · Eldris Verpackung: Kündigung bis 30.09.2027
+Verlängert sich am 01.01.2028 für EUR 235 plus Systemgebühren. DE-Bestellungen 2027 messen, Betreiber fragen: behalten oder kündigen; Kündigungsentwurf, gesendet erst auf sein Wort; ohne Antwort am 20.09. nochmals.

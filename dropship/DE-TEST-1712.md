@@ -143,7 +143,7 @@ Der Test lohnt sich nur ohne Batterie-Ware und erst ab rund 20 Bestellungen im M
 - **EU-Verantwortliche Person (GPSR):** aktiv seit 17.12.2026, Zertifikat **EURP-DE-20261217-PNP53X**, Land Deutschland, Tarif bis 50 SKUs. Angabe für Produktseiten und Etiketten:
   EldrisAi OÜ, Reg. No 17298529, Ruunaoja tn 3, Lasnamäe linnaosa, 11415 Tallinn, Harju Maakond, Estland, compliance@eldris.ai.
   Pflicht: Produktliste (SKU, Kurzbeschreibung, Verkaufsort) im Portal portal.eldris.ai bis 24.12.2026.
-- **Verpackung (LUCID):** bezahlt (EPR-EYBG7U9Y), Nummer ausstehend.
+- **Verpackung (LUCID):** bezahlt und am 22.12.2026 vollständig eingereicht (EPR-EYBG7U9Y, 50 Produkte), Abdeckung ab 01.01.2027, Nummer ausstehend.
 - **IOSS:** EAS-Anmeldung eingereicht 17.12. (Starter, kostenloses Onboarding ~7 Arbeitstage), Vor-Onboarding-Formular offen.
 
 ## Ausbaustufen (Betreiber 17.12.2026: «wenn es gut läuft mehr Länder freischalten oder Elektronik»)
