@@ -635,10 +635,12 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
+   "letzter_versuch": "2026-12-22T00:33:33Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:33:33Z",
+   "status": "reserviert",
    "termin_utc": "2027-01-01T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "karussell-20270102T2015": {
    "basis_utc": "2027-01-02T20:15:00Z",
@@ -2273,10 +2275,18 @@
   "pin-20270101T1840": {
    "basis_utc": "2027-01-01T18:40:00Z",
    "format": "pin",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "outdoor-tactics-aufbewahrungsbeutel",
+    "pid:16820718272903"
+   ],
    "letzter_versuch": "2026-12-22T00:33:05Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479584770
+   ],
    "reserviert_um": "2026-12-22T00:33:05Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-01T18:40:00Z",
    "versuche": 1
   },
@@ -5880,6 +5890,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:33:05Z",
+ "stand": "2026-12-22T00:33:33Z",
  "version": 1
 }
