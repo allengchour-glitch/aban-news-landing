@@ -69,7 +69,7 @@ class NotfallLieferung(unittest.TestCase):
             # Die echte Download-Funktion muss genau dieses Paket finden.
             node = shutil.which("node")
             self.assertIsNotNone(node, "Node fehlt für die Prüfung der Freigabe")
-            subprocess.run([node, Path(__file__).with_suffix(".mjs")], cwd=root,
+            subprocess.run([node, ROOT / "tools/pruefe_kit_freigabe.mjs", SLUG], cwd=root,
                            env={"PATH": os.defpath}, check=True, timeout=15)
             print(f"Privater Paketbau geprüft. {len(voll.pages)} A4-Seiten, {len(voll.get_fields())} Formularfelder.")
 

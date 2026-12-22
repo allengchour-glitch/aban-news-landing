@@ -108,6 +108,8 @@ tar -cf - \
   --exclude='generate_sichtbarkeit_buch.*' \
   --exclude='./downloads/ki-sichtbarkeit-buch.pdf' \
   --exclude='./downloads/ki-sichtbarkeit-buch-en.pdf' \
+  --exclude='ki-sichtbarkeit-buch*.epub' \
+  --exclude='ki-sichtbarkeit-buch.zip' \
   --exclude='./downloads/packs' \
   --exclude='./buero' \
   --exclude='./monitor' \
@@ -152,7 +154,8 @@ if [ -e _site/content ]; then echo "FEHLER: content/ ist im Deploy (bezahlte Pro
 # Die freigegebenen Leseproben liegen getrennt unter downloads/.
 for privat in _site/produkt-imperium _site/generate_sichtbarkeit_buch.* \
               _site/__pycache__/generate_sichtbarkeit_buch.* \
-              _site/downloads/ki-sichtbarkeit-buch.pdf _site/downloads/ki-sichtbarkeit-buch-en.pdf; do
+              _site/downloads/ki-sichtbarkeit-buch.pdf _site/downloads/ki-sichtbarkeit-buch-en.pdf \
+              _site/downloads/ki-sichtbarkeit-buch*.epub _site/downloads/ki-sichtbarkeit-buch.zip; do
   if [ -e "$privat" ] || [ -L "$privat" ]; then
     echo "FEHLER: Interne Produktquellen in der Website. Veröffentlichung abgebrochen." >&2
     exit 1

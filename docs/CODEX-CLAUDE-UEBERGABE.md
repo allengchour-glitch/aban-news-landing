@@ -1,5 +1,32 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Einzelbuch zur KI-Sichtbarkeit
+
+GEMESSEN am 22.12.2026. Ohne JavaScript blieb der Kaufknopf auf der Seite
+stehen. Mit JavaScript ersetzte im Test auch der Link zum Anti-Hype-Buch die
+Anfrage. Der PDF-Bau lieferte keine EPUBs. QUELLE für die beiden Sprachen,
+Formate und den Einmalpreis von 9,99 EUR ist die [Buchseite](../ki-sichtbarkeit-buch.html).
+
+Im vollständigen Projekt mit Node, Python, ReportLab, Pillow und pypdf prüfen.
+
+```sh
+python3 -B -m unittest discover -s tools -p 'test_shop_buch.py'
+python3 -I -B tools/sichtbarkeit_buch.py
+```
+
+Der zweite Aufruf baut die Vollausgaben in einem privaten Arbeitsordner.
+Er prüft beide Buchkennungen, die Kapitel und die Dateien im Einzelpaket.
+Die Downloadfunktion erhält nur simulierte Zahlungsantworten. Bei fehlender
+Datei bleibt die Freigabe gesperrt. Nach der Korrektur denselben Test
+erneut ausführen. Mit `--ausgabe` und einem privaten Zielordner außerhalb
+von Git bleibt das geprüfte Archiv erhalten. Eine vorhandene Datei bleibt
+unverändert.
+
+Vor Verkauf die Buchquelle privat absichern, das Einzelpaket der geschützten
+Lieferung zuordnen und einen eigenen Kaufweg samt Rückkehr prüfen. Den
+Kaufweg des Anti-Hype-Buchs, des Workbooks oder des Monitors nicht verwenden.
+Die Leseproben bleiben frei.
+
 ## Paketanfrage und geschützte Buchausgaben
 
 GEMESSEN am 22.12.2026. Auf der öffentlichen Paket-Seite war das Kaufziel
