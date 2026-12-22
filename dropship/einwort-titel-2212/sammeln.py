@@ -59,13 +59,14 @@ def text(h):
 
 
 def daten():
+    from einwort_titel import ohne_bausteine
     C = {r["sku"]: r for r in lies("cj.jsonl") if r.get("name")}
     with open(P("daten.jsonl"), "w", encoding="utf-8") as f:
         for i, r in enumerate(sorted(lies("roh.jsonl"), key=lambda x: (x["title"].lower(), x["id"])), 1):
             t = r["tags"]; sku = ((r["variants"]["nodes"] or [{}])[0].get("sku") or "")
             c = C.get(sku.strip())
             tl = " ".join(t).lower()
-            z = {"nr": i, "bogen": (i - 1) // 20 + 1, "id": r["id"], "handle": r["handle"], "titel": r["title"], "text": text(r["descriptionHtml"])[:900],
+            z = {"nr": i, "bogen": (i - 1) // 20 + 1, "id": r["id"], "handle": r["handle"], "titel": r["title"], "text": ohne_bausteine(text(r["descriptionHtml"]))[:900],
                  "optionen": [{"name": o["name"], "werte": o["values"][:12], "n": len(o["values"])} for o in r["options"] if o["values"] != ["Default Title"]],
                  "productType": r["productType"], "kategorie": (r.get("category") or {}).get("fullName"), "tags": t,
                  "ch_lager": "ch-lager" in tl or "blitzversand" in tl, "fortura": "fortura" in tl, "kostuem": "kostüm" in tl or "kostuem" in tl or "fasnacht" in tl,
