@@ -220,7 +220,7 @@ K = {
  "75": [("Der handgeflochtene Mantra-Armband ist ein stilvoller und bedeutsamer Schmuck. Er besteht", "Das handgeflochtene Mantra-Armband ist ein Schmuckstück mit Bedeutung. Es besteht")],
  "83": [("Der formumspielende Damen-Midi-Kleid", "Das formumspielende Damen-Midi-Kleid"), ("mit seiner schlankmachenden", "mit seiner schlanken"), ("<strong>Muster:</strong> Unifarben", "<strong>Muster:</strong> gemustert")],
  "97": [("<strong>Material:</strong> Stein", "<strong>Material:</strong> Keramik")],
- "103": [(" und 1\u00a0cm dick im Boden", ""), (", 23 cm hoch.", " und 23 cm hoch.")],
+ "103": [("23\u202fcm hoch und 1\u202fcm dick im Boden", "23\u202fcm hoch")],
  "114": [("Das Geldbörse besteht", "Die Geldbörse besteht"), ("Es ist in den Farben", "Sie ist in den Farben")],
  "133": [("In 13 Farben erhältlich", "In 12 Farben erhältlich"), ("Camel, Weiss", "Camel")],
 }

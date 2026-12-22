@@ -467,6 +467,12 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🔎 Google-Datenrunde 10:19 UTC: «Angebot verschwunden» war ein Lesefehler, 3 Overlay-Fälle behoben, Wimpernchemie raus
+- Gratis-Klicks 18 → 2 je Woche. Rizinusöl-Wickel (Hauptbringer): Merchant listet ihn gesund (FREE_LISTINGS CH+LI zugelassen), 19.12. noch 2 Klicks/29 Impr. Dem Betreiber zuerst falsch gemeldet («seit 15.12. weg»), im Chat berichtigt. **Lehre: Der Tagesbericht des Merchant Centers lässt Zeilen unter ~20 Impressionen weg (Klicks stehen dann mit 0 Impressionen da); fehlende Tage bei einem kleinen Angebot beweisen kein Verschwinden → erst `get_product_status`.** Titel wechselte 12.–22.12. fünfmal; seit 22.12. 07:49 UTC wieder der beste, eingefroren bis 18.01. Ursache des Rückgangs damit NICHT bewiesen.
+- Overlay-Stau 6 «liegen» → 0: Trinkbrunnen (4 Var.), Gesichtsgerät, Treppenmassstab (2 Var.) behoben (`dropship/merchant-overlay-2212/urteile.json`, Rückweg google_variantenbild_overlay.py --zurueck); 3 mit Grund notiert.
+- «3D Augenbrauen Gel Set» ist laut Packung Wimpern-/Brauenfarbe → Entwurf; dazu 3 Wimpernfärbe-/Lifting-Sets → Entwurf (Tag wimpernchemie-nur-fachpersonal; Annahme EU-Kosmetikrecht: Peroxid an Wimpern nur für Fachpersonal, nicht am Gesetzestext nachgeprüft). Offen: Tor im Importer für diese Klasse.
+- Index-Liste 22.12.: alle 10 um 10:25 UTC nachgeprüft, keine indexiert, Liste gültig.
+
 ## 2026-12-22 · 🔞 Erotik-Tor scharf: 14 Produkte auf Entwurf, Importer gesperrt, Wache täglich
 Katalog 101'813 Produkte geprüft (939 Kandidaten, rund 110 am Bild): 14 aktive mit verschleiertem Titel («Enger Lederhandschuh», «Intim-Pflegeserum», «PU-Haube») → DRAFT + `erotik-auto-draft`, zurückgelesen, Wache danach 0 aktiv. Sicherungen `dropship/erotik-tor-2112/sicherung_20261222-0046*.jsonl`, Rückweg `SCHARF=1 NUR=<gid> python3 automation/erotik_durchsetzen.py --zurueck`. «Date Night Würfel Spiel»: Kinder-Tags weg, `adult-nicht-bewerben` (raus aus Google). Tor in sechs CJ-Importern. **Betreiber-Entscheid offen:** 2 aufblasbare Partygag-Puppen, Würfelspiel, 7 Fasnachtskostüme.
 **Lehre:** Nur 3 der 14 hatten ein eindeutiges Titelwort; Wort-Tore brauchen die Bildprüfung daneben. Attrappen müssen wie Shopify filtern, sonst bleibt eine falsche Suchabfrage im Test grün (letzter Prüfer-Befund, behoben: Wache 16/16, Durchsetzer 41/41 Mutanten rot).

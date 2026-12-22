@@ -26,29 +26,12 @@
  {
   "handle": "elektrisches-gesichtspflegegerat-mit-radiofreq-665920",
   "media": "23668871",
-  "methode": "fill",
-  "region": [
-   0.1,
-   0.01,
-   0.95,
-   0.09
-  ],
-  "pad": 6,
-  "kor": [
-   {
-    "box": [
-     60,
-     690,
-     780,
-     775
-    ],
-    "farbe_aus": [
-     5,
-     700,
-     50,
-     760
-    ]
-   }
+  "methode": "crop",
+  "box": [
+   0,
+   0.09,
+   1,
+   0.86
   ]
  },
  {
