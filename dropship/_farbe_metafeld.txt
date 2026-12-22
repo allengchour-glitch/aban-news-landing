@@ -706,3 +706,4 @@ gid://shopify/Product/16822333702535	Khaki
 gid://shopify/Product/16822333931911	Schwarz
 gid://shopify/Product/16822341009799	Schwarz
 gid://shopify/Product/16822345400711	Rosa
+gid://shopify/Product/16822471491975	Schwarz
