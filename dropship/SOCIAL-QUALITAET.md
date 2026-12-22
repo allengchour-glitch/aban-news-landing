@@ -1,42 +1,42 @@
-# Social-Qualität — Stand 2026-12-21 00:00 UTC
+# Social-Qualität — Stand 2026-12-22 00:01 UTC
 
 Erzeugt von `automation/social_qualitaet_wache.mjs` — **nur lesend**: kein Post, keine Caption, kein Profil und keine Planung wurde geändert. Jede Aktion unten ist ein **Vorschlag**.
 
 ## Gelesen
 
 - Instagram: 100 Beiträge (letzte 100, mit Aufrufen/Reichweite aus Insights)
-- Facebook: 100 Seitenbeiträge + 0 Reels ohne Seitenbeitrag (letzte 60 Tage; Profil-/Titelbildwechsel ausgenommen)
-- Metricool-Planer: 469 Einträge (−30/+7 Tage) · Pinterest-Analyse: 85 Pins
-- Geprüft: 754 Beiträge, 1110 Medien (ffprobe/ebur128/Tesseract)
+- Facebook: 99 Seitenbeiträge + 0 Reels ohne Seitenbeitrag (letzte 60 Tage; Profil-/Titelbildwechsel ausgenommen)
+- Metricool-Planer: 474 Einträge (−30/+7 Tage) · Pinterest-Analyse: 87 Pins
+- Geprüft: 760 Beiträge, 1110 Medien (ffprobe/ebur128/Tesseract)
 - Shopify live: Gratisversand CH ab CHF 50 Warenkorb nach Rabatt (öffentliche Aussage «ab CHF 50» ist damit gedeckt) · Standard CHF 4.9 · Kanarienvogel Suche: ok (sku: und title: liefern 0 für Unsinn)
 
 ## Zusammenfassung
 
-**201 Fehler · 177 Warnungen · 260 Hinweise** — Fehler/Warnungen in 330 von 754 Beiträgen.
+**199 Fehler · 179 Warnungen · 256 Hinweise** — Fehler/Warnungen in 331 von 760 Beiträgen.
 
 Vorgeschlagene Aktionen (nichts davon ausgeführt):
 
-- Facebook: 54 × Caption korrigieren · 55 × löschen/neu posten — beides per API möglich, sobald freigegeben [Q1]
-- Instagram: 52 × Caption in der App korrigieren (API kann es nicht [Q2]) · 79 × löschen/neu posten (nur App/PC oder Facebook-User-Token [Q2])
-- TikTok/YouTube/Pinterest: 90 × in der jeweiligen App (Metricool löscht nur Geplantes [Q3])
+- Facebook: 54 × Caption korrigieren · 56 × löschen/neu posten — beides per API möglich, sobald freigegeben [Q1]
+- Instagram: 53 × Caption in der App korrigieren (API kann es nicht [Q2]) · 79 × löschen/neu posten (nur App/PC oder Facebook-User-Token [Q2])
+- TikTok/YouTube/Pinterest: 89 × in der jeweiligen App (Metricool löscht nur Geplantes [Q3])
 - Schutzregel: 0 Beiträge über 500 Aufrufe → nie löschen, nur Caption
 
 | Klasse | Instagram | Facebook | Pinterest | TikTok | YouTube | Summe |
 |---|---:|---:|---:|---:|---:|---:|
 | CODE | 8 | 8 | 3 | 4 | · | 23 |
-| DIREKTLINK | · | · | 85 | · | · | 85 |
-| DOPPEL | 63 | 42 | · | · | · | 105 |
+| DIREKTLINK | · | · | 87 | · | · | 87 |
+| DOPPEL | 64 | 43 | · | · | · | 107 |
 | ENGLISCH | 1 | · | · | · | · | 1 |
-| FORMAT | 44 | 28 | 63 | 27 | · | 162 |
-| PREIS | 47 | 40 | 19 | 26 | 19 | 151 |
+| FORMAT | 42 | 28 | 66 | 23 | · | 159 |
+| PREIS | 48 | 40 | 19 | 27 | 19 | 153 |
 | PRODUKT | 8 | 4 | 6 | 3 | · | 21 |
 | TEXT | 17 | 17 | · | · | · | 34 |
-| TON | 11 | 14 | · | 4 | 4 | 33 |
-| VERSAND | 3 | 18 | 2 | · | · | 23 |
+| TON | 9 | 13 | · | 3 | 3 | 28 |
+| VERSAND | 1 | 18 | 2 | · | · | 21 |
 
-Produkt zugeordnet: 502 von 754 Beiträgen (Titel 112, Link 366, Ledger 24).
+Produkt zugeordnet: 512 von 760 Beiträgen (Titel 113, Link 375, Ledger 24).
 
-Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Preis, aber ohne sichere Produktzuordnung · 0 Beiträge mit nicht messbaren Medien.
+Dazu: 85 Facebook-Beiträge ohne Direktlink (Liste unten) · 77 Beiträge mit Preis, aber ohne sichere Produktzuordnung · 0 Beiträge mit nicht messbaren Medien.
 
 ## Befunde (Fehler zuerst, dann nach Aufrufen; Hinweise stehen gesammelt weiter unten)
 
@@ -61,11 +61,25 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 18.90–21.90 («Dreifach-Ladegerät», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
+### FEHLER · Facebook reel · 2026-10-25 11:15 UTC · 293 Aufrufe
+- Post: https://www.facebook.com/reel/1631976381761052/
+- Text: «Charger Nachtlicht 👀 «3-in-1 Faltbares Wireless Charger Nachtlicht» — Dieses multifunktionale Gadget ist Ladestation, Handyhalter und Lese…»
+- Produkt: 3-in-1 Faltbares Wireless Charger Nachtlicht (ACTIVE, https://luxestyle.ch/products/3-in-1-faltbares-wireless-charger-nachtlicht-265408, SKU CJ-CJCD154096301AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 17.90 (ab), Shop CHF 22.90–23.90 («3-in-1 Faltbares Wireless Charger Nachtlicht», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### FEHLER · TikTok video · 2026-11-23 13:00 UTC · 262 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7711336362770697505
 - Text: «Eine Rose, die leuchtet. 🌹 Eine Rose im Glascover mit warmem LED-Licht, in sechs Farben wählbar. Betrieb mit AAA-Batterie (nicht enthalten…»
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
+### FEHLER · Facebook reel · 2026-11-24 17:40 UTC · 261 Aufrufe
+- Post: https://www.facebook.com/reel/2423587991713335/ · Zwilling: https://www.instagram.com/reel/DgIg5ebCokG/
+- Text: «Lenkrad-Tisch 👀 «Lenkrad-Tisch für unterwegs» — Dieser multifunktionale Lenkrad-Tisch ist dein idealer Begleiter für unterwegs. CHF 19.90 …»
+- Produkt: Lenkrad-Tisch für unterwegs (ACTIVE, https://luxestyle.ch/products/lenkrad-tisch-fur-unterwegs-8f43ff, SKU CJ-CJQCNBFX00015-black) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 24.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · TikTok video · 2026-12-02 08:05 UTC · 256 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7714599354279021857
@@ -137,11 +151,12 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90 («Gesichtsmassagegerät mit Negativ- und Positiv-Ionen», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · TikTok video · 2026-11-21 13:00 UTC · 231 Aufrufe
-- Post: https://www.tiktok.com/@luxestyle.ch/video/7710593991275859232
-- Text: «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-Duftbefeuchter scheinen die Tropfen langsam nach oben zu fliessen, dazu befeucht…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+### FEHLER · Facebook reel · 2026-12-11 16:10 UTC · 234 Aufrufe
+- Post: https://www.facebook.com/reel/1153409953978738/ · Zwilling: https://www.instagram.com/reel/Dg0IC2iwKrx/
+- Text: «Adapter mit USB-Ladung 👀 «Infrarot-Wasserhahn-Adapter mit USB-Ladung» — Für hygienisches Händewaschen ohne direktes Berühren des Wasserhah…»
+- Produkt: Infrarot-Wasserhahn-Adapter mit USB-Ladung (ACTIVE, https://luxestyle.ch/products/infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad, SKU CJ-42597F24-5420-41C8-A53A-5) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («Infrarot-Wasserhahn-Adapter mit USB-Ladung», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · TikTok video · 2026-11-22 13:00 UTC · 229 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7710964953187994912
@@ -198,6 +213,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90 (ab), Shop CHF 20.90–22.90 («Flanell-Bodysuit mit Kapuze für Babys», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
+### FEHLER · Facebook reel · 2026-12-17 19:15 UTC · 214 Aufrufe
+- Post: https://www.facebook.com/reel/1867438931148261/
+- Text: «Siliconeform für Duftkerzen DIY CHF 16.90 · Gratis Versand ab CHF 50 nach Rabatt · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/siliconefor…»
+- Produkt: Siliconeform für Duftkerzen DIY (ACTIVE, https://luxestyle.ch/products/siliconeform-fur-duftkerzen-diy-317952, SKU CJSD162934501AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 17.90 («Siliconeform für Duftkerzen DIY», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### FEHLER · TikTok video · 2026-11-24 21:05 UTC · 209 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7711832059358072097
 - Text: «Lava-Lampe mit 17 Farben 👀 «Quallen-Lava-Lampe mit 17 Farben» — Die Quallen-Lava-Lampe ist ein faszinierendes Trend-Produkt, das mit seine…»
@@ -226,6 +248,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 23.90, Shop CHF 26.90 («Plüsch-Tiertragetasche für kleine Haustiere», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
+### FEHLER · Facebook reel · 2026-11-26 18:20 UTC · 200 Aufrufe
+- Post: https://www.facebook.com/reel/1108590102215564/
+- Text: «Latex Maske Schweinekopf CHF 31.90 · Gratis Versand ab CHF 50 · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/latex-maske-schweinekopf-fgabo…»
+- Produkt: Latex Maske Schweinekopf (ACTIVE, https://luxestyle.ch/products/latex-maske-schweinekopf-fgabo97519, SKU fortura-BO97519) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 31.90, Shop CHF 32.90 («Latex Maske Schweinekopf», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### FEHLER · TikTok video · 2026-12-10 07:05 UTC · 194 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7717552459257810215
 - Text: «Eier-Aufbewahrungsbox 👀 «Eier-Aufbewahrungsbox mit Schublade» — Für die Küche brauchst du eine praktische Lösung, um Eier sicher und platz…»
@@ -246,6 +275,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - Produkt: Personalisierter Nagelring mit Ziersteinen (DRAFT, nicht im Onlineshop, SKU CJ-CD626882-DE39-487A-8BDA-4) — Zuordnung: Link im Text
 - **FEHLER PRODUKT:** Beworbenes Produkt «Personalisierter Nagelring mit Ziersteinen» ist DRAFT, nicht im Onlineshop (Zuordnung: Link im Text)  
   → Vorschlag: Produkt nicht kaufbar: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
+### FEHLER · Facebook reel · 2026-12-01 17:36 UTC · 167 Aufrufe
+- Post: https://www.facebook.com/reel/1868604404277345/ · Zwilling: https://www.instagram.com/reel/Dgah9yYp20j/
+- Text: «Dumpling-Maschine 👀 «Elektrische Dumpling-Maschine» — Für die schnelle Zubereitung von Teigtaschen in der eigenen Küche. CHF 33.90 · Grati…»
+- Produkt: Elektrische Dumpling-Maschine (ACTIVE, https://luxestyle.ch/products/elektrische-dumpling-maschine-542976, SKU CJCF170057401AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 33.90, Shop CHF 34.90–39.90 («Elektrische Dumpling-Maschine», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Instagram reel · 2026-11-24 17:41 UTC · 151 Aufrufe
 - Post: https://www.instagram.com/reel/DgIg5ebCokG/
@@ -280,6 +316,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
+### FEHLER · Facebook reel · 2026-11-25 09:08 UTC · 133 Aufrufe
+- Post: https://www.facebook.com/reel/1046219018530122/ · Zwilling: https://www.instagram.com/reel/DgKLDwFhH2H/
+- Text: «Dreifach-Ladegerät 👀 «Dreifach-Ladegerät» — Das Dreifach-Ladegerät ist ein vielseitiges Zubehör für dein Smartphone. ab CHF 14.90 · Gratis…»
+- Produkt: Dreifach-Ladegerät (ACTIVE, https://luxestyle.ch/products/dreifach-ladegerat-366912, SKU CJ-CJJT160595101AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 18.90–21.90 («Dreifach-Ladegerät», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### FEHLER · Instagram reel · 2026-12-01 17:36 UTC · 132 Aufrufe
 - Post: https://www.instagram.com/reel/Dgah9yYp20j/
 - Text: «Dumpling-Maschine 👀 «Elektrische Dumpling-Maschine» — Für die schnelle Zubereitung von Teigtaschen in der eigenen Küche. CHF 33.90 · Grati…»
@@ -300,6 +343,27 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - Produkt: Schulterstützkissen für schwangere Frauen (ACTIVE, https://luxestyle.ch/products/schulterstutzkissen-fur-schwangere-frauen-487232, SKU CJZT110039201AZ) — Zuordnung: Link im Text
 - **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («Schulterstützkissen für schwangere Frauen», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
+
+### FEHLER · Facebook reel · 2026-12-15 20:37 UTC · 97 Aufrufe
+- Post: https://www.facebook.com/reel/2057066611648015/ · Zwilling: https://www.instagram.com/reel/Dg-5389wKIM/
+- Text: «Vielseitiger Wärmeschal 👀 «Vielseitiger Wärmeschal 190 × 70 cm» — Für kühle Abende hält der Schal dich warm. CHF 16.90 · Gratis Versand ab…»
+- Produkt: Vielseitiger Wärmeschal 190 × 70 cm (ACTIVE, https://luxestyle.ch/products/vielseitiger-warmeschal-190-70-cm-610880, SKU CJ-1723221132863610880) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90 («Vielseitiger Wärmeschal 190 × 70 cm», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### FEHLER · Facebook reel · 2026-12-12 09:18 UTC · 62 Aufrufe
+- Post: https://www.facebook.com/reel/1946600169839446/ · Zwilling: https://www.instagram.com/reel/Dg19vwhzElZ/
+- Text: «Projektor-Nachtlampe 👀 «Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Folien» — Für ruhige Schlafenszeiten im Kinderzimmer sorg…»
+- Produkt: Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Folien (ACTIVE, https://luxestyle.ch/products/projektor-nachtlampe-fur-kinderzimmer-usb-aufl-804480, SKU CJ-1512084357622804480) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 37.90, Shop CHF 38.90 («Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Fo…», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### FEHLER · Facebook reel · 2026-11-16 18:07 UTC · 58 Aufrufe
+- Post: https://www.facebook.com/reel/1130119220008240/
+- Text: «Licht im Detail. Entdecke den Sternenlicht-Projektor und prüfe die gewünschte Ausführung auf der Produktseite: https://luxestyle.ch/product…»
+- Produkt: Sternenlicht-Projektor für Schlafzimmer (ACTIVE, https://luxestyle.ch/products/sternenlicht-projektor-fur-schlafzimmer-732544, SKU CJSN139239101AZ) — Zuordnung: Link im Text
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
 ### FEHLER · TikTok video · 2026-12-18 06:05 UTC · 57 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7720505519647051041
@@ -330,7 +394,14 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 35.90, Shop CHF 36.90 («Rotierendes Puls-Behandlungsinstrument mit Farblicht», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
-### FEHLER · Pinterest pin · 2026-12-05 04:55 UTC · 43 Aufrufe
+### FEHLER · Facebook reel · 2026-11-25 17:46 UTC · 49 Aufrufe
+- Post: https://www.facebook.com/reel/3315392165333852/ · Zwilling: https://www.instagram.com/reel/DgLGVw1MQhp/
+- Text: «Kleiner Cartoon-Dampfer 👀 «Kleiner Cartoon-Dampfer» — Dieser kleine, tragbare Dampfer ist ideal für den Einsatz zu Hause. CHF 15.90 · Grat…»
+- Produkt: Kleiner Cartoon-Dampfer (ACTIVE, https://luxestyle.ch/products/kleiner-cartoon-dampfer-953088, SKU CJ-CJJT130154801AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 15.90, Shop CHF 17.90 («Kleiner Cartoon-Dampfer», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### FEHLER · Pinterest pin · 2026-12-05 04:55 UTC · 44 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645587341238/
 - Text: «Leopard Jumpsuit 👀 «Nahtloser Leopard Jumpsuit für Yoga & Fitness» — Dieser nahtlose Einteiler im Leoparden-Look ist ideal für dein Traini…»
 - Produkt: Nahtloser Leopard Jumpsuit für Yoga & Fitness (DRAFT, nicht im Onlineshop, SKU CJ-CJLT296705101AZ) — Zuordnung: Link im Text
@@ -379,6 +450,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 27.90, Shop CHF 29.90 («Wandleuchte mit Farbwechsel», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
 
+### FEHLER · Facebook reel · 2026-12-05 09:37 UTC · 22 Aufrufe
+- Post: https://www.facebook.com/reel/1173111368601599/ · Zwilling: https://www.instagram.com/reel/Dgj-bYLh2DH/
+- Text: «Brieftasche mit Schloss 👀 «Matte PU-Leder Brieftasche mit Schloss» — Für den geordneten Transport von Dokumenten und Wertsachen. CHF 16.90…»
+- Produkt: Matte PU-Leder Brieftasche mit Schloss (ACTIVE, https://luxestyle.ch/products/matte-pu-leder-brieftasche-mit-schloss-c4e1a8, SKU CJBHNSNS08802-Pink) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 17.90 («Matte PU-Leder Brieftasche mit Schloss», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### FEHLER · Instagram bild · 2026-11-28 20:28 UTC · 22 Aufrufe
 - Post: https://www.instagram.com/p/DgTHJ9yCCRT/
 - Text: «Kinder-Winterschneeschuhe mit weicher Sohle · CHF 35.90 Kleiner Schweizer Shop aus Belp, kein Konzern. Lieferung 10–20 Werktage, dafür ehrl…»
@@ -416,13 +494,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG FORMAT:** Bild 408×467 — Breite unter 1080 (Medium 2/2)  
   → Vorschlag: unscharf: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### FEHLER · Instagram reel · 2026-11-11 08:03 UTC · 20 Aufrufe
-- Post: https://www.instagram.com/reel/DfmAeS9Afbe/ · Zwilling: https://www.facebook.com/reel/1020905711027186/
-- Text: «11.11. und noch keine Geschenkidee? 🎁 Fünf Geschenke bis CHF 30, jedes mit Preis und Lieferzeit: LED Tulpen-Planet (CHF 28.90), Retro-Voge…»
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-
 ### FEHLER · Instagram bild · 2026-12-01 16:33 UTC · 16 Aufrufe
 - Post: https://www.instagram.com/p/DgaarpGiAVj/
 - Text: «Transparente Acryl-Tischlampe mit Touch-Steuerung · CHF 37.90 Kleiner Schweizer Shop aus Belp, kein Konzern. Lieferung 10–20 Werktage, dafü…»
@@ -444,6 +515,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
+### FEHLER · Facebook reel · 2026-12-18 05:05 UTC · 15 Aufrufe
+- Post: https://www.facebook.com/reel/29573170618992186/ · Zwilling: https://www.instagram.com/reel/DhE9naaBG6z/
+- Text: «Wandleuchte 👀 «Wandleuchte mit Farbwechsel» — Für stimmungsvolles Licht an Wänden und Fassaden setzt du diese Leuchte gezielt in Innenräum…»
+- Produkt: Wandleuchte mit Farbwechsel (ACTIVE, https://luxestyle.ch/products/wandleuchte-mit-farbwechsel-644544, SKU CJ-1713016648929644544) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 27.90, Shop CHF 29.90 («Wandleuchte mit Farbwechsel», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### FEHLER · Instagram reel · 2026-11-23 19:31 UTC · 15 Aufrufe
 - Post: https://www.instagram.com/reel/DgGIxIMEVYf/
 - Text: «Eine Rose, die leuchtet. 🌹 Eine Rose im Glascover mit warmem LED-Licht, in sechs Farben wählbar. Betrieb mit AAA-Batterie (nicht enthalten…»
@@ -458,6 +536,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 - **FEHLER PRODUKT:** Beworbenes Produkt «LED Sensor-Lichtleiste» ist DRAFT, nicht im Onlineshop (Zuordnung: Link im Text)  
   → Vorschlag: Produkt nicht kaufbar: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
+
+### FEHLER · Facebook reel · 2026-12-13 19:09 UTC · 13 Aufrufe
+- Post: https://www.facebook.com/reel/1241660731758020/ · Zwilling: https://www.instagram.com/reel/Dg5mJSETff8/
+- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
+- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJPF128837202BY) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 19.90–20.90 («Wimpern mit Magnet-Technologie, wiederverwendbar», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Instagram reel · 2026-12-03 17:14 UTC · 13 Aufrufe
 - Post: https://www.instagram.com/reel/DgfpCrchlJQ/
@@ -478,13 +563,46 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### FEHLER · Pinterest pin · 2026-12-02 05:06 UTC · 7 Aufrufe
+### FEHLER · Facebook reel · 2026-11-14 14:03 UTC · 13 Aufrufe
+- Post: https://www.facebook.com/reel/2152756682106461/ · Zwilling: https://www.instagram.com/reel/DfuYIc7gPGV/
+- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### FEHLER · Facebook reel · 2026-12-15 09:08 UTC · 10 Aufrufe
+- Post: https://www.facebook.com/reel/2698838210534111/ · Zwilling: https://www.instagram.com/reel/Dg9q6FfOTSB/
+- Text: «Behandlungsinstrument 👀 «Rotierendes Puls-Behandlungsinstrument mit Farblicht» — Für gezielte Gesichtspflege mit Massage und Farblicht. CH…»
+- Produkt: Rotierendes Puls-Behandlungsinstrument mit Farblicht (ACTIVE, https://luxestyle.ch/products/rotierendes-puls-behandlungsinstrument-mit-far-707264, SKU CJMB199691601AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 35.90, Shop CHF 36.90 («Rotierendes Puls-Behandlungsinstrument mit Farblicht», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### FEHLER · Facebook reel · 2026-11-17 19:04 UTC · 10 Aufrufe
+- Post: https://www.facebook.com/reel/1810576186820157/ · Zwilling: https://www.instagram.com/reel/Df2pCebjIRK/
+- Text: «Zucchini wird zu Spiralen. 🥒 Der 3-in-1 Gemüsehobel hobelt, schneidet und zerkleinert, mit Saugfuss für mehr Stabilität und drei Edelstahl…»
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### FEHLER · Pinterest pin · 2026-12-02 05:06 UTC · 8 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645587117193/
 - Text: «Dumpling-Maschine 👀 «Elektrische Dumpling-Maschine» — Für die schnelle Zubereitung von Teigtaschen in der eigenen Küche. CHF 33.90 · Grati…»
 - Produkt: Elektrische Dumpling-Maschine (ACTIVE, https://luxestyle.ch/products/elektrische-dumpling-maschine-542976, SKU CJCF170057401AZ) — Zuordnung: Link im Text
 - (+ 1 Hinweis, siehe Hinweis-Liste)
 - **FEHLER PREIS:** Lockpreis: Caption CHF 33.90, Shop CHF 34.90–39.90 («Elektrische Dumpling-Maschine», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
+
+### FEHLER · Facebook album · 2026-11-13 11:15 UTC · 8 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122152968393350792 · Zwilling: https://www.instagram.com/p/DfrgKNZiF-m/
+- Text: «Ein Plüschtier für Kinder ab 3 Jahren? 🐧 Der Plüsch Kaiserpinguin ist 26 cm gross und ab 3 Jahren empfohlen – nicht geeignet für Kinder un…»
+- Produkt: Plüsch Kaiserpinguin 26 cm (ACTIVE, https://luxestyle.ch/products/plusch-kaiserpinguin-26-cm-fga17842, SKU fortura-17842) — Zuordnung: erste Zeile
+- (+ 2 Hinweise, siehe Hinweis-Liste)
+- **FEHLER PREIS:** Lockpreis: Caption CHF 30.90, Shop CHF 32.90 («Plüsch Kaiserpinguin 26 cm», Zuordnung: erste Zeile)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### FEHLER · Facebook reel · 2026-11-18 09:06 UTC · 6 Aufrufe
+- Post: https://www.facebook.com/reel/1170411215638982/ · Zwilling: https://www.instagram.com/reel/Df4JbXMFFpv/
+- Text: «Knoblauch und Zwiebeln per Druck hacken: der Knoblauch- und Zwiebelhacker arbeitet mit einem einfachen Druckmechanismus. Er zerkleinert Zwi…»
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
 ### FEHLER · Pinterest pin · 2026-12-06 05:00 UTC · 5 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645587428910/
@@ -493,6 +611,40 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - (+ 1 Hinweis, siehe Hinweis-Liste)
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 17.90 («Matte PU-Leder Brieftasche mit Schloss», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
+
+### FEHLER · Facebook album · 2026-11-14 10:02 UTC · 5 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122153165379350792 · Zwilling: https://www.instagram.com/p/Dft8g1YjeOX/
+- Text: «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfahrer mit Rennrad und Helm, Gliedmassen und Kopf sind beweglich, die Hände greifen…»
+- Produkt: bworld Rennrad mit Radfahrer (ACTIVE, https://luxestyle.ch/products/bworld-rennrad-mit-radfahrer-fga063110, SKU fortura-063110) — Zuordnung: erste Zeile
+- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («bworld Rennrad mit Radfahrer», Zuordnung: erste Zeile)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+- **WARNUNG FORMAT:** Bild 424×484 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2)  
+  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+- **WARNUNG FORMAT:** Bild 408×467 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2)  
+  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### FEHLER · Facebook reel · 2026-11-21 19:31 UTC · 4 Aufrufe
+- Post: https://www.facebook.com/reel/1127606873213670/
+- Text: «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-Duftbefeuchter scheinen die Tropfen langsam nach oben zu fliessen, dazu befeucht…»
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-05 17:11 UTC gepostet: https://www.facebook.com/reel/1651496333243305/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### FEHLER · Facebook album · 2026-11-08 10:02 UTC · 4 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122151902703350792
+- Text: «Wichteln in Sicht und noch kein Geschenk für sie? 🎁 Ein Hochlandrind als Plüschtier, 25 cm gross – ein spezielles Kuscheltier, wer hat das…»
+- Produkt: Plüsch Hochlandrind (ACTIVE, https://luxestyle.ch/products/plusch-hochlandrind-fga59641, SKU fortura-59641) — Zuordnung: erste Zeile
+- (+ 1 Hinweis, siehe Hinweis-Liste)
+- **FEHLER PREIS:** Lockpreis: Caption CHF 35.90, Shop CHF 36.90 («Plüsch Hochlandrind», Zuordnung: erste Zeile)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### FEHLER · Facebook album · 2026-11-06 17:09 UTC · 4 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122151516747350792
+- Text: «Noch ein Wichtelgeschenk für ein Kind ab 3 gesucht? 🏗️ Der Baggerarm ist voll funktionsfähig, der Aufsatz schwenkt um 360° und das Räumsch…»
+- Produkt: JCB Mikrobagger 8010 CTS (ACTIVE, https://luxestyle.ch/products/jcb-mikrobagger-8010-cts-fga062003, SKU fortura-062003) — Zuordnung: erste Zeile
+- **FEHLER PREIS:** Lockpreis: Caption CHF 26.90, Shop CHF 29.90 («JCB Mikrobagger 8010 CTS», Zuordnung: erste Zeile)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Pinterest pin · 2026-12-12 04:58 UTC · 3 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645587899750/
@@ -542,6 +694,21 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 18.90–21.90 («Dreifach-Ladegerät», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
 
+### FEHLER · Facebook reel · 2026-11-22 19:31 UTC · 2 Aufrufe
+- Post: https://www.facebook.com/reel/1159321203228440/ · Zwilling: https://www.instagram.com/reel/DgDj-JsDr5m/
+- Text: «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt farbige Fontänen sprudeln, mit zwei Lautsprechern und 3.5-mm-Anschluss. Im Vide…»
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+- **WARNUNG DOPPEL:** dieselbe Caption schon am 2026-11-07 17:09 UTC gepostet: https://www.facebook.com/reel/908936765536062/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### FEHLER · Facebook reel · 2026-11-11 08:03 UTC · 2 Aufrufe
+- Post: https://www.facebook.com/reel/1020905711027186/
+- Text: «11.11. und noch keine Geschenkidee? 🎁 Fünf Geschenke bis CHF 30, jedes mit Preis und Lieferzeit: LED Tulpen-Planet (CHF 28.90), Retro-Voge…»
+- (+ 1 Hinweis, siehe Hinweis-Liste)
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
 ### FEHLER · Pinterest pin · 2026-12-07 05:03 UTC · 1 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645587513208/
 - Text: «Schulterstützkissen 👀 «Schulterstützkissen für schwangere Frauen» — Es hat eine einheitliche Grösse und ist abnehmbar sowie waschbar. CHF …»
@@ -558,6 +725,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90–23.90 («Verstellbares Armband mit hellen Perlen», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
 
+### FEHLER · Facebook reel · 2026-12-03 17:15 UTC · 1 Aufrufe
+- Post: https://www.facebook.com/reel/2972546943099374/ · Zwilling: https://www.instagram.com/reel/DgfpCrchlJQ/
+- Text: «Verstellbares Armband 👀 «Verstellbares Armband mit Süsswasserperlen» — Für den Alltag, wenn du dein Outfit dezent akzentuieren möchtest, i…»
+- Produkt: Verstellbares Armband mit hellen Perlen (ACTIVE, https://luxestyle.ch/products/verstellbares-armband-mit-susswasserperlen-375488, SKU CJSL119079801AZ) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90–23.90 («Verstellbares Armband mit hellen Perlen», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### FEHLER · Pinterest pin · 2026-11-26 04:47 UTC · 1 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645586638122/
 - Text: «Nahtloser Body Shaper mit Rundhals und Bauchkontrolle · CHF 28.90 Kleiner Schweizer Shop aus Belp, kein Konzern. Lieferung 10–20 Werktage, …»
@@ -565,6 +739,47 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - (+ 1 Hinweis, siehe Hinweis-Liste)
 - **FEHLER PRODUKT:** Beworbenes Produkt «Nahtloser Body Shaper mit Rundhals und Bauchkontrolle» ist DRAFT, nicht im Onlineshop (Zuordnung: erste Zeile)  
   → Vorschlag: Produkt nicht kaufbar: löschen und sauber neu posten. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
+
+### FEHLER · Facebook reel · 2026-11-23 19:31 UTC · 1 Aufrufe
+- Post: https://www.facebook.com/reel/1119757074237666/ · Zwilling: https://www.instagram.com/reel/DgGIxIMEVYf/
+- Text: «Eine Rose, die leuchtet. 🌹 Eine Rose im Glascover mit warmem LED-Licht, in sechs Farben wählbar. Betrieb mit AAA-Batterie (nicht enthalten…»
+- **FEHLER TON:** stumm: -70 LUFS  
+  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### FEHLER · TikTok video · 2026-12-28 20:05 UTC · n/a Aufrufe · GEPLANT (PENDING (Pending))
+- Post: (geplant, Metricool 479131134)
+- Text: «Stapelbare Eierbox 👀 «Stapelbare Eierbox in U-Form» — Für die geordnete Aufbewahrung von Eiern in der Küche nutzt du diese Box. CHF 22.90 …»
+- Produkt: Stapelbare Eierbox in U-Form (ACTIVE, https://luxestyle.ch/products/stapelbare-eierbox-in-u-form-916928, SKU CJ-1654411518273916928) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 22.90, Shop CHF 26.90 («Stapelbare Eierbox in U-Form», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Metricool-API PATCH /v2/scheduler/posts/{id} [Q3]
+
+### FEHLER · Instagram video · 2026-12-28 18:15 UTC · n/a Aufrufe · GEPLANT (PENDING (Pending))
+- Post: (geplant, Metricool 479028326) · Zwilling: (geplant, Metricool 479028334)
+- Text: «Tumbler 👀 «Biss-Hundespielzeug Tumbler verstellbar» — Für aktive Hunde, die beim Fressen spielerisch gefordert werden, bietet das Tumbler-…»
+- Produkt: Biss-Hundespielzeug Tumbler verstellbar (ACTIVE, https://luxestyle.ch/products/biss-hundespielzeug-tumbler-verstellbar-815488, SKU CJ-1720059339114815488) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90 («Biss-Hundespielzeug Tumbler verstellbar», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
+
+### FEHLER · Facebook video · 2026-12-28 18:15 UTC · n/a Aufrufe · GEPLANT (PENDING (Pending))
+- Post: (geplant, Metricool 479028334) · Zwilling: (geplant, Metricool 479028326)
+- Text: «Tumbler 👀 «Biss-Hundespielzeug Tumbler verstellbar» — Für aktive Hunde, die beim Fressen spielerisch gefordert werden, bietet das Tumbler-…»
+- Produkt: Biss-Hundespielzeug Tumbler verstellbar (ACTIVE, https://luxestyle.ch/products/biss-hundespielzeug-tumbler-verstellbar-815488, SKU CJ-1720059339114815488) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90 («Biss-Hundespielzeug Tumbler verstellbar», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
+
+### FEHLER · Instagram video · 2026-12-23 20:15 UTC · n/a Aufrufe · GEPLANT (PENDING (Pending))
+- Post: (geplant, Metricool 478704245) · Zwilling: (geplant, Metricool 478704257)
+- Text: «Honigglas 👀 «Durchsichtiges Glas Honigglas 450 ml» — Für die Aufbewahrung von Honig oder Sirup.Das Glas fasst 450 ml. CHF 21.90 · Gratis V…»
+- Produkt: Durchsichtiges Glas Honigglas 450 ml (ACTIVE, https://luxestyle.ch/products/durchsichtiges-glas-honigglas-450-ml-372992, SKU CJ-1670697281244372992) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 21.90, Shop CHF 25.90 («Durchsichtiges Glas Honigglas 450 ml», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
+
+### FEHLER · Facebook video · 2026-12-23 20:15 UTC · n/a Aufrufe · GEPLANT (PENDING (Pending))
+- Post: (geplant, Metricool 478704257) · Zwilling: (geplant, Metricool 478704245)
+- Text: «Honigglas 👀 «Durchsichtiges Glas Honigglas 450 ml» — Für die Aufbewahrung von Honig oder Sirup.Das Glas fasst 450 ml. CHF 21.90 · Gratis V…»
+- Produkt: Durchsichtiges Glas Honigglas 450 ml (ACTIVE, https://luxestyle.ch/products/durchsichtiges-glas-honigglas-450-ml-372992, SKU CJ-1670697281244372992) — Zuordnung: Link im Text
+- **FEHLER PREIS:** Lockpreis: Caption CHF 21.90, Shop CHF 25.90 («Durchsichtiges Glas Honigglas 450 ml», Zuordnung: Link im Text)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 
 ### FEHLER · Pinterest bild · 2026-12-20 19:40 UTC · n/a Aufrufe
 - Post: https://www.pinterest.es/pin/1111333645588578448
@@ -605,13 +820,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-18 05:05 UTC gepostet: https://www.facebook.com/reel/29573170618992186/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
-### FEHLER · Facebook reel · 2026-12-18 05:05 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/29573170618992186/ · Zwilling: https://www.instagram.com/reel/DhE9naaBG6z/
-- Text: «Wandleuchte 👀 «Wandleuchte mit Farbwechsel» — Für stimmungsvolles Licht an Wänden und Fassaden setzt du diese Leuchte gezielt in Innenräum…»
-- Produkt: Wandleuchte mit Farbwechsel (ACTIVE, https://luxestyle.ch/products/wandleuchte-mit-farbwechsel-644544, SKU CJ-1713016648929644544) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 27.90, Shop CHF 29.90 («Wandleuchte mit Farbwechsel», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
 ### FEHLER · Facebook video · 2026-12-17 20:15 UTC · n/a Aufrufe
 - Post: https://facebook.com/reel/1867438931148261
 - Text: «Siliconeform für Duftkerzen DIY CHF 16.90 · Gratis Versand ab CHF 50 nach Rabatt · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/siliconefor…»
@@ -620,13 +828,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-17 19:15 UTC gepostet: https://www.facebook.com/reel/1867438931148261/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-12-17 19:15 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1867438931148261/
-- Text: «Siliconeform für Duftkerzen DIY CHF 16.90 · Gratis Versand ab CHF 50 nach Rabatt · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/siliconefor…»
-- Produkt: Siliconeform für Duftkerzen DIY (ACTIVE, https://luxestyle.ch/products/siliconeform-fur-duftkerzen-diy-317952, SKU CJSD162934501AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 17.90 («Siliconeform für Duftkerzen DIY», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · YouTube video · 2026-12-16 16:05 UTC · n/a Aufrufe
 - Post: https://www.youtube.com/shorts/ZecBrgjNpjA
@@ -676,13 +877,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 35.90, Shop CHF 36.90 («Glasteekanne mit Bambusgriff im japanischen Stil», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
 
-### FEHLER · Facebook reel · 2026-12-15 20:37 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/2057066611648015/ · Zwilling: https://www.instagram.com/reel/Dg-5389wKIM/
-- Text: «Vielseitiger Wärmeschal 👀 «Vielseitiger Wärmeschal 190 × 70 cm» — Für kühle Abende hält der Schal dich warm. CHF 16.90 · Gratis Versand ab…»
-- Produkt: Vielseitiger Wärmeschal 190 × 70 cm (ACTIVE, https://luxestyle.ch/products/vielseitiger-warmeschal-190-70-cm-610880, SKU CJ-1723221132863610880) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90 («Vielseitiger Wärmeschal 190 × 70 cm», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
 ### FEHLER · Instagram video · 2026-12-15 10:05 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/reel/Dg9q6FfOTSB/ · Zwilling: https://facebook.com/reel/2698838210534111
 - Text: «Behandlungsinstrument 👀 «Rotierendes Puls-Behandlungsinstrument mit Farblicht» — Für gezielte Gesichtspflege mit Massage und Farblicht. CH…»
@@ -700,13 +894,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-15 09:08 UTC gepostet: https://www.facebook.com/reel/2698838210534111/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-12-15 09:08 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/2698838210534111/ · Zwilling: https://www.instagram.com/reel/Dg9q6FfOTSB/
-- Text: «Behandlungsinstrument 👀 «Rotierendes Puls-Behandlungsinstrument mit Farblicht» — Für gezielte Gesichtspflege mit Massage und Farblicht. CH…»
-- Produkt: Rotierendes Puls-Behandlungsinstrument mit Farblicht (ACTIVE, https://luxestyle.ch/products/rotierendes-puls-behandlungsinstrument-mit-far-707264, SKU CJMB199691601AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 35.90, Shop CHF 36.90 («Rotierendes Puls-Behandlungsinstrument mit Farblicht», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Pinterest pin · 2026-12-15 04:50 UTC · 0 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645588142222/
@@ -770,13 +957,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-13 19:09 UTC gepostet: https://www.facebook.com/reel/1241660731758020/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
-### FEHLER · Facebook reel · 2026-12-13 19:09 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1241660731758020/ · Zwilling: https://www.instagram.com/reel/Dg5mJSETff8/
-- Text: «Wimpern 👀 «Wimpern mit Magnet-Technologie, wiederverwendbar» — Für einen natürlichen Look am Morgen ohne Extra-Produkte im Badezimmer. CHF…»
-- Produkt: Wimpern mit Magnet-Technologie, wiederverwendbar (ACTIVE, https://luxestyle.ch/products/wimpern-mit-magnet-technologie-wiederverwendba-646208, SKU CJPF128837202BY) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 19.90–20.90 («Wimpern mit Magnet-Technologie, wiederverwendbar», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
 ### FEHLER · Instagram video · 2026-12-12 10:18 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/reel/Dg19vwhzElZ/ · Zwilling: https://facebook.com/reel/1946600169839446
 - Text: «Projektor-Nachtlampe 👀 «Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Folien» — Für ruhige Schlafenszeiten im Kinderzimmer sorg…»
@@ -795,13 +975,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-12 09:18 UTC gepostet: https://www.facebook.com/reel/1946600169839446/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
-### FEHLER · Facebook reel · 2026-12-12 09:18 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1946600169839446/ · Zwilling: https://www.instagram.com/reel/Dg19vwhzElZ/
-- Text: «Projektor-Nachtlampe 👀 «Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Folien» — Für ruhige Schlafenszeiten im Kinderzimmer sorg…»
-- Produkt: Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Folien (ACTIVE, https://luxestyle.ch/products/projektor-nachtlampe-fur-kinderzimmer-usb-aufl-804480, SKU CJ-1512084357622804480) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 37.90, Shop CHF 38.90 («Projektor-Nachtlampe für Kinderzimmer, USB-aufladbar, 12 Fo…», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
 ### FEHLER · Instagram video · 2026-12-11 17:05 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/reel/Dg0IC2iwKrx/ · Zwilling: https://facebook.com/reel/1153409953978738
 - Text: «Adapter mit USB-Ladung 👀 «Infrarot-Wasserhahn-Adapter mit USB-Ladung» — Für hygienisches Händewaschen ohne direktes Berühren des Wasserhah…»
@@ -819,13 +992,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-11 16:10 UTC gepostet: https://www.facebook.com/reel/1153409953978738/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-12-11 16:10 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1153409953978738/ · Zwilling: https://www.instagram.com/reel/Dg0IC2iwKrx/
-- Text: «Adapter mit USB-Ladung 👀 «Infrarot-Wasserhahn-Adapter mit USB-Ladung» — Für hygienisches Händewaschen ohne direktes Berühren des Wasserhah…»
-- Produkt: Infrarot-Wasserhahn-Adapter mit USB-Ladung (ACTIVE, https://luxestyle.ch/products/infrarot-wasserhahn-adapter-mit-usb-ladung-c03dad, SKU CJ-42597F24-5420-41C8-A53A-5) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («Infrarot-Wasserhahn-Adapter mit USB-Ladung», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · YouTube video · 2026-12-10 16:05 UTC · n/a Aufrufe
 - Post: https://www.youtube.com/shorts/va9UIWx3-tE
@@ -887,7 +1053,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-06 07:05 UTC gepostet: https://www.facebook.com/reel/1476374477213735/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
-### FEHLER · Facebook reel · 2026-12-06 07:05 UTC · n/a Aufrufe
+### FEHLER · Facebook reel · 2026-12-06 07:05 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/reel/1476374477213735/ · Zwilling: https://www.instagram.com/reel/DgmRydShU_S/
 - Text: «Schulterstützkissen 👀 «Schulterstützkissen für schwangere Frauen» — Es hat eine einheitliche Grösse und ist abnehmbar sowie waschbar. CHF …»
 - Produkt: Schulterstützkissen für schwangere Frauen (ACTIVE, https://luxestyle.ch/products/schulterstutzkissen-fur-schwangere-frauen-487232, SKU CJZT110039201AZ) — Zuordnung: Link im Text
@@ -911,13 +1077,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-05 09:37 UTC gepostet: https://www.facebook.com/reel/1173111368601599/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-12-05 09:37 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1173111368601599/ · Zwilling: https://www.instagram.com/reel/Dgj-bYLh2DH/
-- Text: «Brieftasche mit Schloss 👀 «Matte PU-Leder Brieftasche mit Schloss» — Für den geordneten Transport von Dokumenten und Wertsachen. CHF 16.90…»
-- Produkt: Matte PU-Leder Brieftasche mit Schloss (ACTIVE, https://luxestyle.ch/products/matte-pu-leder-brieftasche-mit-schloss-c4e1a8, SKU CJBHNSNS08802-Pink) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 17.90 («Matte PU-Leder Brieftasche mit Schloss», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Instagram video · 2026-12-04 10:05 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/reel/DghWazPShfM/ · Zwilling: https://facebook.com/reel/3481083135384771
@@ -950,13 +1109,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-03 17:15 UTC gepostet: https://www.facebook.com/reel/2972546943099374/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-12-03 17:15 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/2972546943099374/ · Zwilling: https://www.instagram.com/reel/DgfpCrchlJQ/
-- Text: «Verstellbares Armband 👀 «Verstellbares Armband mit Süsswasserperlen» — Für den Alltag, wenn du dein Outfit dezent akzentuieren möchtest, i…»
-- Produkt: Verstellbares Armband mit hellen Perlen (ACTIVE, https://luxestyle.ch/products/verstellbares-armband-mit-susswasserperlen-375488, SKU CJSL119079801AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 16.90, Shop CHF 18.90–23.90 («Verstellbares Armband mit hellen Perlen», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · YouTube video · 2026-12-03 16:05 UTC · n/a Aufrufe
 - Post: https://www.youtube.com/shorts/I8kqOnLZ0rY
@@ -1012,13 +1164,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-01 17:36 UTC gepostet: https://www.facebook.com/reel/1868604404277345/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-12-01 17:36 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1868604404277345/ · Zwilling: https://www.instagram.com/reel/Dgah9yYp20j/
-- Text: «Dumpling-Maschine 👀 «Elektrische Dumpling-Maschine» — Für die schnelle Zubereitung von Teigtaschen in der eigenen Küche. CHF 33.90 · Grati…»
-- Produkt: Elektrische Dumpling-Maschine (ACTIVE, https://luxestyle.ch/products/elektrische-dumpling-maschine-542976, SKU CJCF170057401AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 33.90, Shop CHF 34.90–39.90 («Elektrische Dumpling-Maschine», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Instagram bild · 2026-12-01 17:31 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/p/DgaarpGiAVj/
@@ -1114,13 +1259,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-26 18:20 UTC gepostet: https://www.facebook.com/reel/1108590102215564/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
-### FEHLER · Facebook reel · 2026-11-26 18:20 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1108590102215564/
-- Text: «Latex Maske Schweinekopf CHF 31.90 · Gratis Versand ab CHF 50 · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/latex-maske-schweinekopf-fgabo…»
-- Produkt: Latex Maske Schweinekopf (ACTIVE, https://luxestyle.ch/products/latex-maske-schweinekopf-fgabo97519, SKU fortura-BO97519) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 31.90, Shop CHF 32.90 («Latex Maske Schweinekopf», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
 ### FEHLER · Pinterest pin · 2026-11-26 05:27 UTC · 0 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645586639829/
 - Text: «Kleiner Cartoon-Dampfer 👀 «Kleiner Cartoon-Dampfer» — Dieser kleine, tragbare Dampfer ist ideal für den Einsatz zu Hause. CHF 15.90 · Grat…»
@@ -1146,13 +1284,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-25 17:46 UTC gepostet: https://www.facebook.com/reel/3315392165333852/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-11-25 17:46 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/3315392165333852/ · Zwilling: https://www.instagram.com/reel/DgLGVw1MQhp/
-- Text: «Kleiner Cartoon-Dampfer 👀 «Kleiner Cartoon-Dampfer» — Dieser kleine, tragbare Dampfer ist ideal für den Einsatz zu Hause. CHF 15.90 · Grat…»
-- Produkt: Kleiner Cartoon-Dampfer (ACTIVE, https://luxestyle.ch/products/kleiner-cartoon-dampfer-953088, SKU CJ-CJJT130154801AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 15.90, Shop CHF 17.90 («Kleiner Cartoon-Dampfer», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · YouTube video · 2026-11-25 16:55 UTC · n/a Aufrufe
 - Post: https://www.youtube.com/shorts/aQyMKFGcSiI
@@ -1192,13 +1323,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - Produkt: Magnetische biegbare Auto-Halterung mit 15W Wireless Charger (ACTIVE, https://luxestyle.ch/products/magnetische-biegbare-auto-halterung-mit-15w-wi-305664, SKU CJ-CJSJ179397501AZ) — Zuordnung: Link im Text
 - **FEHLER PREIS:** Lockpreis: Caption CHF 20.90 (ab), Shop CHF 23.90–46.90 («Magnetische biegbare Auto-Halterung mit 15W Wireless Charger», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
-
-### FEHLER · Facebook reel · 2026-11-25 09:08 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1046219018530122/ · Zwilling: https://www.instagram.com/reel/DgKLDwFhH2H/
-- Text: «Dreifach-Ladegerät 👀 «Dreifach-Ladegerät» — Das Dreifach-Ladegerät ist ein vielseitiges Zubehör für dein Smartphone. ab CHF 14.90 · Gratis…»
-- Produkt: Dreifach-Ladegerät (ACTIVE, https://luxestyle.ch/products/dreifach-ladegerat-366912, SKU CJ-CJJT160595101AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 18.90–21.90 («Dreifach-Ladegerät», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · Pinterest pin · 2026-11-25 05:04 UTC · 0 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645586563840/
@@ -1250,7 +1374,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dieselbe Caption schon am 2026-11-24 19:31 UTC gepostet: https://www.instagram.com/reel/DgItj4-EyCB/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### FEHLER · Facebook reel · 2026-11-24 19:31 UTC · n/a Aufrufe
+### FEHLER · Facebook reel · 2026-11-24 19:31 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/reel/1167074269356113/ · Zwilling: https://www.instagram.com/reel/DgItj4-EyCB/
 - Text: «Funkelnd, leicht und zeitlos. ✨ Das Tennisarmband mit dekorativem Besatz gibt es in Weiss oder Gold und in vier Grössen. Shop: luxestyle.ch…»
 - **FEHLER TON:** stumm: -70 LUFS  
@@ -1273,13 +1397,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: FB-API POST /{post-id} message=… [Q1]
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-24 17:40 UTC gepostet: https://www.facebook.com/reel/2423587991713335/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-11-24 17:40 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/2423587991713335/ · Zwilling: https://www.instagram.com/reel/DgIg5ebCokG/
-- Text: «Lenkrad-Tisch 👀 «Lenkrad-Tisch für unterwegs» — Dieser multifunktionale Lenkrad-Tisch ist dein idealer Begleiter für unterwegs. CHF 19.90 …»
-- Produkt: Lenkrad-Tisch für unterwegs (ACTIVE, https://luxestyle.ch/products/lenkrad-tisch-fur-unterwegs-8f43ff, SKU CJ-CJQCNBFX00015-black) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 19.90, Shop CHF 24.90 («Lenkrad-Tisch für unterwegs», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### FEHLER · YouTube video · 2026-11-24 16:05 UTC · n/a Aufrufe
 - Post: https://www.youtube.com/shorts/E_6pVFgs8pg
@@ -1347,12 +1464,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 35.90, Shop CHF 36.90 («Zylinder rot Deluxe», Zuordnung: Link im Text)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
 
-### FEHLER · Facebook reel · 2026-11-23 19:31 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1119757074237666/ · Zwilling: https://www.instagram.com/reel/DgGIxIMEVYf/
-- Text: «Eine Rose, die leuchtet. 🌹 Eine Rose im Glascover mit warmem LED-Licht, in sechs Farben wählbar. Betrieb mit AAA-Batterie (nicht enthalten…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
 ### FEHLER · Instagram video · 2026-11-23 18:05 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/reel/DgF4_78ADJJ/
 - Text: «Augenmaske Teufel CHF 35.90 · Gratis Versand ab CHF 50 · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/augenmaske-teufel-fga908485 (Link in …»
@@ -1394,14 +1505,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### FEHLER · Facebook reel · 2026-11-22 19:31 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1159321203228440/ · Zwilling: https://www.instagram.com/reel/DgDj-JsDr5m/
-- Text: «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt farbige Fontänen sprudeln, mit zwei Lautsprechern und 3.5-mm-Anschluss. Im Vide…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-- **WARNUNG DOPPEL:** dieselbe Caption schon am 2026-11-07 17:09 UTC gepostet: https://www.facebook.com/reel/908936765536062/  
-  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
 ### FEHLER · YouTube video · 2026-11-22 13:00 UTC · n/a Aufrufe
 - Post: https://www.youtube.com/shorts/Gt0FkdqJfRo
 - Text: «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt farbige Fontänen sprudeln, mit zwei Lautsprechern und 3.5-mm-Anschluss. Im Vide…»
@@ -1409,109 +1512,14 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
 
-### FEHLER · Facebook video · 2026-11-21 20:30 UTC · n/a Aufrufe
-- Post: https://facebook.com/reel/1127606873213670 · Zwilling: https://www.instagram.com/reel/DgA_KbCHL02/
-- Text: «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-Duftbefeuchter scheinen die Tropfen langsam nach oben zu fliessen, dazu befeucht…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-05 17:11 UTC gepostet: https://www.facebook.com/reel/1651496333243305/  
-  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Instagram video · 2026-11-21 20:30 UTC · n/a Aufrufe
-- Post: https://www.instagram.com/reel/DgA_KbCHL02/ · Zwilling: https://facebook.com/reel/1127606873213670
-- Text: «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-Duftbefeuchter scheinen die Tropfen langsam nach oben zu fliessen, dazu befeucht…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
-
-### FEHLER · Facebook reel · 2026-11-21 19:31 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1127606873213670/ · Zwilling: https://www.instagram.com/reel/DgA_KbCHL02/
-- Text: «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-Duftbefeuchter scheinen die Tropfen langsam nach oben zu fliessen, dazu befeucht…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-05 17:11 UTC gepostet: https://www.facebook.com/reel/1651496333243305/  
-  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · YouTube video · 2026-11-21 13:00 UTC · n/a Aufrufe
-- Post: https://www.youtube.com/shorts/b6dRizv39RE
-- Text: «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-Duftbefeuchter scheinen die Tropfen langsam nach oben zu fliessen, dazu befeucht…»
-- Produkt: Anti-Gravitations-Duftbefeuchter mit schwebenden Tropfen (ACTIVE, https://luxestyle.ch/products/anti-gravitations-duftbefeuchter-mit-schwebend-903040, SKU CJ-CJJT170517301AZ) — Zuordnung: Link im Text
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: YouTube Studio (kein YouTube-Token hier) [Q3]
-
-### FEHLER · Facebook reel · 2026-11-18 09:06 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1170411215638982/ · Zwilling: https://www.instagram.com/reel/Df4JbXMFFpv/
-- Text: «Knoblauch und Zwiebeln per Druck hacken: der Knoblauch- und Zwiebelhacker arbeitet mit einem einfachen Druckmechanismus. Er zerkleinert Zwi…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-11-17 19:04 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1810576186820157/ · Zwilling: https://www.instagram.com/reel/Df2pCebjIRK/
-- Text: «Zucchini wird zu Spiralen. 🥒 Der 3-in-1 Gemüsehobel hobelt, schneidet und zerkleinert, mit Saugfuss für mehr Stabilität und drei Edelstahl…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-11-16 18:07 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1130119220008240/
-- Text: «Licht im Detail. Entdecke den Sternenlicht-Projektor und prüfe die gewünschte Ausführung auf der Produktseite: https://luxestyle.ch/product…»
-- Produkt: Sternenlicht-Projektor für Schlafzimmer (ACTIVE, https://luxestyle.ch/products/sternenlicht-projektor-fur-schlafzimmer-732544, SKU CJSN139239101AZ) — Zuordnung: Link im Text
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-11-14 14:03 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/2152756682106461/ · Zwilling: https://www.instagram.com/reel/DfuYIc7gPGV/
-- Text: «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in Schwarz, Blau oder Braun mit Hufeisen-Schnalle aus Edelstahl, Länge 20 oder 22 cm…»
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook album · 2026-11-14 10:02 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122153165379350792 · Zwilling: https://www.instagram.com/p/Dft8g1YjeOX/
-- Text: «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfahrer mit Rennrad und Helm, Gliedmassen und Kopf sind beweglich, die Hände greifen…»
-- Produkt: bworld Rennrad mit Radfahrer (ACTIVE, https://luxestyle.ch/products/bworld-rennrad-mit-radfahrer-fga063110, SKU fortura-063110) — Zuordnung: erste Zeile
-- **FEHLER PREIS:** Lockpreis: Caption CHF 25.90, Shop CHF 28.90 («bworld Rennrad mit Radfahrer», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-- **WARNUNG FORMAT:** Bild 424×484 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2)  
-  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-- **WARNUNG FORMAT:** Bild 408×467 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2)  
-  → Vorschlag: unscharf: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook album · 2026-11-13 11:15 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122152968393350792 · Zwilling: https://www.instagram.com/p/DfrgKNZiF-m/
-- Text: «Ein Plüschtier für Kinder ab 3 Jahren? 🐧 Der Plüsch Kaiserpinguin ist 26 cm gross und ab 3 Jahren empfohlen – nicht geeignet für Kinder un…»
-- Produkt: Plüsch Kaiserpinguin 26 cm (ACTIVE, https://luxestyle.ch/products/plusch-kaiserpinguin-26-cm-fga17842, SKU fortura-17842) — Zuordnung: erste Zeile
-- (+ 2 Hinweise, siehe Hinweis-Liste)
-- **FEHLER PREIS:** Lockpreis: Caption CHF 30.90, Shop CHF 32.90 («Plüsch Kaiserpinguin 26 cm», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### FEHLER · Facebook reel · 2026-11-11 08:03 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1020905711027186/ · Zwilling: https://www.instagram.com/reel/DfmAeS9Afbe/
-- Text: «11.11. und noch keine Geschenkidee? 🎁 Fünf Geschenke bis CHF 30, jedes mit Preis und Lieferzeit: LED Tulpen-Planet (CHF 28.90), Retro-Voge…»
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **FEHLER TON:** stumm: -70 LUFS  
-  → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
-
-### FEHLER · Facebook reel · 2026-11-10 11:05 UTC · n/a Aufrufe
+### FEHLER · Facebook reel · 2026-11-10 11:05 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/reel/1704177608010716/
 - Text: «Ein Bagger, dessen Aufsatz um 360° schwenkt 🏗️ JCB Mikrobagger 8010 CTS, Massstab 1:16, ab 3 Jahren · CHF 26.90 Ab Schweizer Lager · Liefe…»
 - (+ 1 Hinweis, siehe Hinweis-Liste)
 - **FEHLER TON:** stumm: -70 LUFS  
   → Vorschlag: stumm: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
-### FEHLER · Facebook album · 2026-11-08 10:02 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122151902703350792
-- Text: «Wichteln in Sicht und noch kein Geschenk für sie? 🎁 Ein Hochlandrind als Plüschtier, 25 cm gross – ein spezielles Kuscheltier, wer hat das…»
-- Produkt: Plüsch Hochlandrind (ACTIVE, https://luxestyle.ch/products/plusch-hochlandrind-fga59641, SKU fortura-59641) — Zuordnung: erste Zeile
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **FEHLER PREIS:** Lockpreis: Caption CHF 35.90, Shop CHF 36.90 («Plüsch Hochlandrind», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### FEHLER · Facebook album · 2026-11-06 17:09 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122151516747350792
-- Text: «Noch ein Wichtelgeschenk für ein Kind ab 3 gesucht? 🏗️ Der Baggerarm ist voll funktionsfähig, der Aufsatz schwenkt um 360° und das Räumsch…»
-- Produkt: JCB Mikrobagger 8010 CTS (ACTIVE, https://luxestyle.ch/products/jcb-mikrobagger-8010-cts-fga062003, SKU fortura-062003) — Zuordnung: erste Zeile
-- **FEHLER PREIS:** Lockpreis: Caption CHF 26.90, Shop CHF 29.90 («JCB Mikrobagger 8010 CTS», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### FEHLER · Facebook album · 2026-11-05 11:15 UTC · n/a Aufrufe
+### FEHLER · Facebook album · 2026-11-05 11:15 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/122102579637350792/posts/122151208125350792
 - Text: «Fürs Wichteln oder als kleines Mitbringsel noch etwas Weiches gesucht? 🧸 Der graue Plüsch Waschbär (14 cm) wird zu einem speziellen Freund…»
 - Produkt: Plüsch Waschbär (ACTIVE, https://luxestyle.ch/products/plusch-waschbar-fga41332, SKU fortura-41332) — Zuordnung: erste Zeile
@@ -1519,7 +1527,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 20.90, Shop CHF 24.90 («Plüsch Waschbär», Zuordnung: erste Zeile)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
-### FEHLER · Facebook album · 2026-11-02 17:03 UTC · n/a Aufrufe
+### FEHLER · Facebook album · 2026-11-02 17:03 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/122102579637350792/posts/122150523675350792
 - Text: «Wichteln mit Kindern ab 3 Jahren und Budget unter CHF 20? 🐼 Der Plüsch Panda ist 15 cm gross und für Kinder ab 3 Jahren empfohlen, ein Wic…»
 - Produkt: Plüsch Panda 15 cm (ACTIVE, https://luxestyle.ch/products/plusch-panda-15-cm-fga25867, SKU fortura-25867) — Zuordnung: erste Zeile
@@ -1527,28 +1535,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **FEHLER PREIS:** Lockpreis: Caption CHF 20.00, Shop CHF 23.90 («Plüsch Panda 15 cm», Zuordnung: erste Zeile)  
   → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
-### FEHLER · Facebook reel · 2026-10-25 11:15 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1631976381761052/
-- Text: «Charger Nachtlicht 👀 «3-in-1 Faltbares Wireless Charger Nachtlicht» — Dieses multifunktionale Gadget ist Ladestation, Handyhalter und Lese…»
-- Produkt: 3-in-1 Faltbares Wireless Charger Nachtlicht (ACTIVE, https://luxestyle.ch/products/3-in-1-faltbares-wireless-charger-nachtlicht-265408, SKU CJ-CJCD154096301AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 17.90 (ab), Shop CHF 22.90–23.90 («3-in-1 Faltbares Wireless Charger Nachtlicht», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### FEHLER · Facebook reel · 2026-10-22 18:16 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1122139923907304/
-- Text: «Herren Sneaker mit 8 cm Plateausohle CHF 45.90 · Gratis Versand ab CHF 50 · Klarna & TWINT 🇨🇭 🔗 luxestyle.ch/products/herren-sneaker-mit…»
-- Produkt: Herren Sneaker mit versteckter Erhöhung (6–8 cm) (ACTIVE, https://luxestyle.ch/products/herren-sneaker-mit-8-cm-plateausohle-610100, SKU CJ-CJYD215582301AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 45.90, Shop CHF 47.90–50.90 («Herren Sneaker mit versteckter Erhöhung (6–8 cm)», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### FEHLER · Facebook reel · 2026-10-22 10:16 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/reel/1151627860790507/
-- Text: «Winter Warme Haussocken 👀 «Winter Warme Haussocken mit Anti-Rutsch-Sohle» — Diese kuscheligen Haussocken sind ideal für kalte Tage und hal…»
-- Produkt: Winter Warme Haussocken mit Anti-Rutsch-Sohle (ACTIVE, https://luxestyle.ch/products/winter-warme-haussocken-mit-anti-rutsch-sohle-927808, SKU CJ-CJWZ133696301AZ) — Zuordnung: Link im Text
-- **FEHLER PREIS:** Lockpreis: Caption CHF 14.90 (ab), Shop CHF 15.90–50.90 («Winter Warme Haussocken mit Anti-Rutsch-Sohle», Zuordnung: Link im Text)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-<details><summary>130 Beiträge nur mit Warnungen (aufklappen)</summary>
+<details><summary>133 Beiträge nur mit Warnungen (aufklappen)</summary>
 
 ### WARNUNG · TikTok video · 2026-12-04 18:05 UTC · 221 Aufrufe
 - Post: https://www.tiktok.com/@luxestyle.ch/video/7715498719277370663
@@ -1585,14 +1572,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «ck Week bis 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
   → Vorschlag: belegen oder streichen. Weg: TikTok-App / Hetzner-Agent (veröffentlicht, nicht per API) [Q3]
 
-### WARNUNG · Instagram karussell · 2026-11-11 11:16 UTC · 42 Aufrufe
-- Post: https://www.instagram.com/p/DfmWjVnDWbs/ · Zwilling: https://www.facebook.com/122102579637350792/posts/122152554969350792
-- Text: «Wichtelgeschenk für sie gesucht, das unter CHF 20 bleibt? 🍪 Ein nachgebildeter Keks auf brauner Spange (4 g, Kunstharz), wahlweise als Her…»
-- Produkt: Haarspange Keks (ACTIVE, https://luxestyle.ch/products/schokoladen-ohrring-haarstecker-609700, SKU CJJT298338704DW) — Zuordnung: erste Zeile
-- (+ 2 Hinweise, siehe Hinweis-Liste)
-- **WARNUNG PREIS:** veraltet: Caption CHF 20.00, Shop CHF 15.90 («Haarspange Keks», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: IG-App (API ändert keine Caption) [Q2]
-
 ### WARNUNG · Instagram karussell · 2026-11-26 16:09 UTC · 28 Aufrufe
 - Post: https://www.instagram.com/p/DgNf7UVCNjN/
 - Text: «Kaffeebecher in Gelb oder Dunkelblau? ☕ Der Kaffeebecher ist aus Edelstahl und fasst 300 ml. Er kommt ohne Henkel aus, das Design ist schli…»
@@ -1618,7 +1597,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «ck Week bis 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
   → Vorschlag: belegen oder streichen. Weg: IG-App (API ändert keine Caption) [Q2]
 
-### WARNUNG · Pinterest pin · 2026-11-27 04:47 UTC · 24 Aufrufe
+### WARNUNG · Pinterest pin · 2026-11-27 04:47 UTC · 25 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645586716288/
 - Text: «Kaffeebecher in Gelb oder Dunkelblau? ☕ Der Kaffeebecher ist aus Edelstahl und fasst 300 ml. Er kommt ohne Henkel aus, das Design ist schli…»
 - (+ 1 Hinweis, siehe Hinweis-Liste)
@@ -1646,12 +1625,66 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «bis morgen, 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
   → Vorschlag: belegen oder streichen. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
 
+### WARNUNG · Facebook album · 2026-11-11 11:15 UTC · 3 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122152554969350792
+- Text: «Wichtelgeschenk für sie gesucht, das unter CHF 20 bleibt? 🍪 Ein nachgebildeter Keks auf brauner Spange (4 g, Kunstharz), wahlweise als Her…»
+- Produkt: Haarspange Keks (ACTIVE, https://luxestyle.ch/products/schokoladen-ohrring-haarstecker-609700, SKU CJJT298338704DW) — Zuordnung: erste Zeile
+- (+ 2 Hinweise, siehe Hinweis-Liste)
+- **WARNUNG PREIS:** veraltet: Caption CHF 20.00, Shop CHF 15.90 («Haarspange Keks», Zuordnung: erste Zeile)  
+  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### WARNUNG · Facebook bild · 2026-10-27 16:50 UTC · 3 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122149221183350792
+- Text: «Schwarz-rot, lang, mit Pony: die Perücke für die Vampirin 🧛‍♀️ Von Widmann – macht aus jedem schwarzen Outfit einen Halloween-Look. CHF 24…»
+- (+ 1 Hinweis, siehe Hinweis-Liste)
+- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
+  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### WARNUNG · Facebook album · 2026-11-26 16:07 UTC · 2 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122155926693350792 · Zwilling: https://www.instagram.com/p/DgNf7UVCNjN/
+- Text: «Kaffeebecher in Gelb oder Dunkelblau? ☕ Der Kaffeebecher ist aus Edelstahl und fasst 300 ml. Er kommt ohne Henkel aus, das Design ist schli…»
+- **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «ck Week bis 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
+  → Vorschlag: belegen oder streichen. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### WARNUNG · Facebook bild · 2026-10-27 07:20 UTC · 2 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122149125927350792
+- Text: «Untot und blutverschmiert 🧟 Kostüm «Priester Zombie» von Widmann – für alle, die an Halloween auffallen wollen. CHF 35.90 Noch rechtzeitig…»
+- (+ 1 Hinweis, siehe Hinweis-Liste)
+- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
+  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### WARNUNG · Facebook album · 2026-11-29 16:06 UTC · 1 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122156664609350792 · Zwilling: https://www.instagram.com/p/DgVOH0LiMFj/
+- Text: «Rot, Blau, Schwarz, Dunkelgrau oder Silber? 💳 Das Kartenetui ist aus einer Aluminiumlegierung, schlicht und minimalistisch. Darin haben de…»
+- **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «bis morgen, 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
+  → Vorschlag: belegen oder streichen. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
 ### WARNUNG · Pinterest pin · 2026-11-28 04:46 UTC · 1 Aufrufe
 - Post: https://www.pinterest.com/pin/1111333645586796815/
 - Text: «Fünf Wichtel für deine Weihnachtsdeko 🎄 Die Weihnachts-Plüschfiguren im 5er-Set sind aus Stoff. Jede Figur trägt eine andere Mütze und hat…»
 - (+ 1 Hinweis, siehe Hinweis-Liste)
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «. 🖤 Black Friday: 15 % Rabatt ab CHF 80 Bestellwe»  
   → Vorschlag: belegen oder streichen. Weg: Pinterest-App / Hetzner-Agent (kein Pinterest-Token hier)
+
+### WARNUNG · Facebook album · 2026-11-27 16:07 UTC · 1 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122156186031350792 · Zwilling: https://www.instagram.com/p/DgQEsKDCokn/
+- Text: «Fünf Wichtel für deine Weihnachtsdeko 🎄 Die Weihnachts-Plüschfiguren im 5er-Set sind aus Stoff. Jede Figur trägt eine andere Mütze und hat…»
+- **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «. 🖤 Black Friday: 15 % Rabatt ab CHF 80 Bestellwe»  
+  → Vorschlag: belegen oder streichen. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### WARNUNG · Facebook bild · 2026-10-28 07:30 UTC · 1 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122149359501350792
+- Text: «Der Auftritt für den Grafen 🦇 Kostüm «Vampir» von Widmann in Erwachsenengrösse. Das Bild zeigt es mit Zubehör – was genau im Lieferumfang …»
+- (+ 1 Hinweis, siehe Hinweis-Liste)
+- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
+  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
+
+### WARNUNG · Facebook bild · 2026-10-26 16:41 UTC · 1 Aufrufe
+- Post: https://www.facebook.com/122102579637350792/posts/122149007373350792
+- Text: «Für kleine Hexen 🧙‍♀️ Kleid und Hut von Widmann – fertig für die Halloween-Runde. Grössen stehen auf der Produktseite. CHF 38.90 Bestell j…»
+- (+ 1 Hinweis, siehe Hinweis-Liste)
+- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
+  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### WARNUNG · Instagram video · 2026-12-22 20:15 UTC · n/a Aufrufe · GEPLANT (PENDING (Pending))
 - Post: (geplant, Metricool 473369911) · Zwilling: (geplant, Metricool 473369921)
@@ -1665,6 +1698,34 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - Text: «Die schwarze Jeansjacke im Hip-Hop-Stil ist ein Must-have für den Herbst. Sie ist aus Polyester gefertigt und bietet eine lockere Passform …»
 - **WARNUNG FORMAT:** Bild 703×721 — Breite unter 1080  
   → Vorschlag: unscharf: löschen und sauber neu posten. Weg: Metricool-API DELETE /v2/scheduler/posts/{id} [Q3]
+
+### WARNUNG · Instagram video · 2026-12-21 20:15 UTC · n/a Aufrufe
+- Post: https://www.instagram.com/reel/DhONP8nOXXZ/ · Zwilling: https://facebook.com/reel/1724114906056194
+- Text: «Gemüseschneider 👀 «Gemüseschneider mit Drehfunktion» — Für schnelles Zerkleinern von Gemüse und Käse in der heimischen Küche. CHF 26.90 · …»
+- Produkt: Gemüseschneider mit Drehfunktion (ACTIVE, https://luxestyle.ch/products/gemuseschneider-mit-drehfunktion-242048, SKU CJ-1377547109930242048) — Zuordnung: Link im Text
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-21 19:17 UTC gepostet: https://www.instagram.com/reel/DhONP8nOXXZ/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
+
+### WARNUNG · Facebook video · 2026-12-21 20:15 UTC · n/a Aufrufe
+- Post: https://facebook.com/reel/1724114906056194 · Zwilling: https://www.instagram.com/reel/DhONP8nOXXZ/
+- Text: «Gemüseschneider 👀 «Gemüseschneider mit Drehfunktion» — Für schnelles Zerkleinern von Gemüse und Käse in der heimischen Küche. CHF 26.90 · …»
+- Produkt: Gemüseschneider mit Drehfunktion (ACTIVE, https://luxestyle.ch/products/gemuseschneider-mit-drehfunktion-242048, SKU CJ-1377547109930242048) — Zuordnung: Link im Text
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-21 19:15 UTC gepostet: https://www.facebook.com/reel/1724114906056194/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
+
+### WARNUNG · Instagram video · 2026-12-21 12:15 UTC · n/a Aufrufe
+- Post: https://www.instagram.com/reel/DhNWSbOIUBJ/ · Zwilling: https://facebook.com/reel/1949765833134722
+- Text: «Gesichtsmassagegerät 👀 «Gesichtsmassagegerät mit Mikrostrom» — Für die tägliche Gesichtspflege zu Hause bringt dieses Massagegerät Mikrost…»
+- Produkt: Gesichtsmassagegerät mit Mikrostrom (ACTIVE, https://luxestyle.ch/products/gesichtsmassagegerat-mit-mikrostrom-732224, SKU CJ-1756526393367732224) — Zuordnung: Link im Text
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-21 11:16 UTC gepostet: https://www.instagram.com/reel/DhNWSbOIUBJ/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
+
+### WARNUNG · Facebook video · 2026-12-21 12:15 UTC · n/a Aufrufe
+- Post: https://facebook.com/reel/1949765833134722 · Zwilling: https://www.instagram.com/reel/DhNWSbOIUBJ/
+- Text: «Gesichtsmassagegerät 👀 «Gesichtsmassagegerät mit Mikrostrom» — Für die tägliche Gesichtspflege zu Hause bringt dieses Massagegerät Mikrost…»
+- Produkt: Gesichtsmassagegerät mit Mikrostrom (ACTIVE, https://luxestyle.ch/products/gesichtsmassagegerat-mit-mikrostrom-732224, SKU CJ-1756526393367732224) — Zuordnung: Link im Text
+- **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-12-21 11:15 UTC gepostet: https://www.facebook.com/reel/1949765833134722/  
+  → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: FB-API DELETE /{post-id} [Q1]
 
 ### WARNUNG · Instagram video · 2026-12-20 20:15 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/reel/DhLoahkgY-n/ · Zwilling: https://facebook.com/reel/2279963335893480
@@ -2018,12 +2079,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-29 14:25 UTC gepostet: (geplant, Metricool 446397470)  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### WARNUNG · Facebook album · 2026-11-29 16:06 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122156664609350792 · Zwilling: https://www.instagram.com/p/DgVOH0LiMFj/
-- Text: «Rot, Blau, Schwarz, Dunkelgrau oder Silber? 💳 Das Kartenetui ist aus einer Aluminiumlegierung, schlicht und minimalistisch. Darin haben de…»
-- **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «bis morgen, 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
-  → Vorschlag: belegen oder streichen. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
 ### WARNUNG · Instagram bild · 2026-11-29 16:04 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/stories/luxestyle.ch/4041169496156474428
 - Text: «»
@@ -2080,7 +2135,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «ck Week bis 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
   → Vorschlag: belegen oder streichen. Weg: IG-App (API ändert keine Caption) [Q2]
 
-### WARNUNG · Facebook album · 2026-11-28 16:04 UTC · n/a Aufrufe
+### WARNUNG · Facebook album · 2026-11-28 16:04 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/122102579637350792/posts/122156414337350792 · Zwilling: https://www.instagram.com/p/DgSpF06DTWY/
 - Text: «Warmlicht, Farblicht oder ganz ohne Licht: welche nimmst du? 🎄 Die Weihnachtsgirlande ist aus PVC und mit Kiefernzapfen, roten Beeren und …»
 - **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «ck Week bis 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
@@ -2152,12 +2207,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dasselbe Produkt schon am 2026-11-27 15:49 UTC gepostet: https://www.instagram.com/p/DgQCc6Nip3r/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### WARNUNG · Facebook album · 2026-11-27 16:07 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122156186031350792 · Zwilling: https://www.instagram.com/p/DgQEsKDCokn/
-- Text: «Fünf Wichtel für deine Weihnachtsdeko 🎄 Die Weihnachts-Plüschfiguren im 5er-Set sind aus Stoff. Jede Figur trägt eine andere Mütze und hat…»
-- **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «. 🖤 Black Friday: 15 % Rabatt ab CHF 80 Bestellwe»  
-  → Vorschlag: belegen oder streichen. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
 ### WARNUNG · Instagram bild · 2026-11-27 15:10 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/stories/luxestyle.ch/4039690406937023234
 - Text: «»
@@ -2228,12 +2277,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - Text: «»
 - **WARNUNG TEXT:** Beitrag ohne Text  
   → Vorschlag: Caption ergänzen. Weg: FB-API POST /{post-id} message=… [Q1]
-
-### WARNUNG · Facebook album · 2026-11-26 16:07 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122155926693350792 · Zwilling: https://www.instagram.com/p/DgNf7UVCNjN/
-- Text: «Kaffeebecher in Gelb oder Dunkelblau? ☕ Der Kaffeebecher ist aus Edelstahl und fasst 300 ml. Er kommt ohne Henkel aus, das Design ist schli…»
-- **WARNUNG CODE:** Rabattaussage ohne aktiven Code/Streichpreis: «ck Week bis 30.11.: 15 % Rabatt ab CHF 80 Bestellwe»  
-  → Vorschlag: belegen oder streichen. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
 
 ### WARNUNG · Instagram bild · 2026-11-26 13:49 UTC · n/a Aufrufe
 - Post: https://www.instagram.com/p/DgNJQ9pCJI8/
@@ -2376,43 +2419,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 - **WARNUNG DOPPEL:** dieselbe Caption schon am 2026-11-22 16:05 UTC gepostet: https://www.instagram.com/p/DgDMUNDCrB5/  
   → Vorschlag: Doppelpost: löschen und sauber neu posten. Weg: IG-App/PC (API-Löschen nur mit Facebook-User-Token) [Q2]
 
-### WARNUNG · Facebook album · 2026-11-11 11:15 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122152554969350792 · Zwilling: https://www.instagram.com/p/DfmWjVnDWbs/
-- Text: «Wichtelgeschenk für sie gesucht, das unter CHF 20 bleibt? 🍪 Ein nachgebildeter Keks auf brauner Spange (4 g, Kunstharz), wahlweise als Her…»
-- Produkt: Haarspange Keks (ACTIVE, https://luxestyle.ch/products/schokoladen-ohrring-haarstecker-609700, SKU CJJT298338704DW) — Zuordnung: erste Zeile
-- (+ 2 Hinweise, siehe Hinweis-Liste)
-- **WARNUNG PREIS:** veraltet: Caption CHF 20.00, Shop CHF 15.90 («Haarspange Keks», Zuordnung: erste Zeile)  
-  → Vorschlag: Caption auf den Shop-Preis korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### WARNUNG · Facebook bild · 2026-10-28 07:30 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122149359501350792
-- Text: «Der Auftritt für den Grafen 🦇 Kostüm «Vampir» von Widmann in Erwachsenengrösse. Das Bild zeigt es mit Zubehör – was genau im Lieferumfang …»
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
-  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### WARNUNG · Facebook bild · 2026-10-27 16:50 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122149221183350792
-- Text: «Schwarz-rot, lang, mit Pony: die Perücke für die Vampirin 🧛‍♀️ Von Widmann – macht aus jedem schwarzen Outfit einen Halloween-Look. CHF 24…»
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
-  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### WARNUNG · Facebook bild · 2026-10-27 07:20 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122149125927350792
-- Text: «Untot und blutverschmiert 🧟 Kostüm «Priester Zombie» von Widmann – für alle, die an Halloween auffallen wollen. CHF 35.90 Noch rechtzeitig…»
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
-  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### WARNUNG · Facebook bild · 2026-10-26 16:41 UTC · n/a Aufrufe
-- Post: https://www.facebook.com/122102579637350792/posts/122149007373350792
-- Text: «Für kleine Hexen 🧙‍♀️ Kleid und Hut von Widmann – fertig für die Halloween-Runde. Grössen stehen auf der Produktseite. CHF 38.90 Bestell j…»
-- (+ 1 Hinweis, siehe Hinweis-Liste)
-- **WARNUNG VERSAND:** Lieferzeit-Zusage kürzer als die ehrliche Angabe 10–20 Werktage: «weizer Lager, meist in 2–3 Werktagen bei dir Gratis Vers»  
-  → Vorschlag: nur stehen lassen, wenn das Produkt ab CH-Lager kommt; sonst Caption korrigieren. Weg: Meta Business Suite (Post stammt von Metricool, API ändert nur eigene Posts) [Q1]
-
-### WARNUNG · Facebook bild · 2026-10-26 07:10 UTC · n/a Aufrufe
+### WARNUNG · Facebook bild · 2026-10-26 07:10 UTC · 0 Aufrufe
 - Post: https://www.facebook.com/122102579637350792/posts/122148913683350792
 - Text: «Das Gebiss, das aus jedem Outfit einen Vampir macht 🧛 Graf-Dracula-Gebiss in Weiss, verkauft im Bündel zu 10 Stück – genug für die ganze G…»
 - (+ 2 Hinweise, siehe Hinweis-Liste)
@@ -2423,7 +2430,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 
 ## Hinweise (gesammelt)
 
-260 Hinweise in 226 Beiträgen — kein Handlungsdruck, aber Muster für die Motoren. Dazu 0 Beiträge mit generischen Reichweiten-Hashtags () — die Bild-Queue ersetzt sie seit 23.09. durch Sach-Tags; bestehende Posts deswegen nicht anfassen.
+256 Hinweise in 226 Beiträgen — kein Handlungsdruck, aber Muster für die Motoren. Dazu 0 Beiträge mit generischen Reichweiten-Hashtags () — die Bild-Queue ersetzt sie seit 23.09. durch Sach-Tags; bestehende Posts deswegen nicht anfassen.
 
 <details><summary>Liste</summary>
 
@@ -2454,23 +2461,19 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | TikTok | 2026-11-26 | 184 | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/2) | https://www.tiktok.com/@luxestyle.ch/video/7712528044447042849 |
 | Instagram | 2026-11-13 | 54 | FORMAT | Bild 720×831 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfrgKNZiF-m/ |
 | Instagram | 2026-11-13 | 54 | FORMAT | Bild 720×892 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfrgKNZiF-m/ |
-| Pinterest | 2026-12-05 | 43 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DghWazPShfM/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587341238/ |
-| Instagram | 2026-11-11 | 42 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfmWjVnDWbs/ |
-| Instagram | 2026-11-11 | 42 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfmWjVnDWbs/ |
+| Pinterest | 2026-12-05 | 44 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DghWazPShfM/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587341238/ |
 | Instagram | 2026-11-12 | 39 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/Dfpjy_liBHC/ |
 | Instagram | 2026-11-15 | 37 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «ktseite. Artikel ab Schweizer Lager: das Lieferdatum st» | https://www.instagram.com/p/DfxD0rljRxX/ |
-| Instagram | 2026-11-11 | 37 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «Werktage. Nr. 4 ab Schweizer Lager, das Lieferdatum st» | https://www.instagram.com/p/Dfm3hybik4g/ |
 | Instagram | 2026-11-15 | 33 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 1/2) | https://www.instagram.com/p/DfwhWf3DeS1/ |
 | Instagram | 2026-11-15 | 33 | FORMAT | Bild 720×720 — Breite unter 1080 (Medium 2/2) | https://www.instagram.com/p/DfwhWf3DeS1/ |
 | Pinterest | 2026-11-28 | 29 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgQ-vCLis3n/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586796814/ |
+| Pinterest | 2026-11-27 | 25 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgNf7UVCNjN/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586716288/ |
 | Instagram | 2026-11-26 | 24 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgNyr0oiFM9/ |
-| Pinterest | 2026-11-27 | 24 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgNf7UVCNjN/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586716288/ |
 | Instagram | 2026-11-28 | 22 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgTHJ9yCCRT/ |
 | Instagram | 2026-11-24 | 22 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgI_hZMiihx/ |
 | Pinterest | 2026-11-29 | 22 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgRphq3jUIx/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586881918/ |
 | Pinterest | 2026-11-22 | 22 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgA_KbCHL02/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586321122/ |
 | Instagram | 2026-11-30 | 21 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgYFqb5lZPx/ |
-| Instagram | 2026-11-11 | 20 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «ktage, der Panda ab Schweizer Lager. Versand CHF 7, ab» | https://www.instagram.com/reel/DfmAeS9Afbe/ |
 | Instagram | 2026-11-29 | 19 | DOPPEL | gleiche Warengruppe «ohrringe» 72 h nach https://www.instagram.com/p/DgNyr0oiFM9/ (Raster wirkt doppelt) | https://www.instagram.com/p/DgVmcfAioRl/ |
 | Instagram | 2026-11-25 | 19 | FORMAT | Bild 1024×1024 — Breite unter 1080 | https://www.instagram.com/p/DgLkcbbih2p/ |
 | Instagram | 2026-11-26 | 18 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgNJQ9pCJI8/ |
@@ -2485,20 +2488,33 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Instagram | 2026-11-27 | 13 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgQCc6Nip3r/ |
 | Instagram | 2026-11-27 | 13 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgOuiH0Cub1/ |
 | Pinterest | 2026-12-03 | 11 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgcM0PEBgTx/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587190288/ |
+| Facebook | 2026-11-07 | 9 | FORMAT | Bild 899×900 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122151676791350792 |
+| Facebook | 2026-11-07 | 9 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122151676791350792 |
 | Instagram | 2026-11-25 | 8 | FORMAT | Bild 720×720 — Breite unter 1080 | https://www.instagram.com/p/DgJlSVjij_s/ |
+| Facebook | 2026-11-13 | 8 | FORMAT | Bild 810×935 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122152968393350792 |
+| Facebook | 2026-11-13 | 8 | FORMAT | Bild 749×928 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122152968393350792 |
+| Pinterest | 2026-12-05 | 8 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgijwvlPIDE/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587341151/ |
+| Pinterest | 2026-12-02 | 8 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dgah9yYp20j/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587117193/ |
 | Pinterest | 2026-11-28 | 8 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgQCc6Nip3r/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586796813/ |
 | Pinterest | 2026-11-23 | 8 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgDj-JsDr5m/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586407000/ |
-| Pinterest | 2026-12-05 | 7 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgijwvlPIDE/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587341151/ |
-| Pinterest | 2026-12-02 | 7 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dgah9yYp20j/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587117193/ |
+| Pinterest | 2026-11-23 | 7 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgDMUNDCrB5/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586406453/ |
 | Pinterest | 2026-12-04 | 6 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgejbNOAILN/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587267281/ |
 | Pinterest | 2026-11-30 | 6 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgVHx26iKJ3/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586968344/ |
-| Pinterest | 2026-11-23 | 6 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgDMUNDCrB5/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586406453/ |
+| Pinterest | 2026-11-25 | 6 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgIWW9DiPuy/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563151/ |
+| Facebook | 2026-11-12 | 5 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122152805613350792 |
 | Pinterest | 2026-12-09 | 5 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgttbrdCHER/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587666968/ |
 | Pinterest | 2026-12-06 | 5 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dgj-bYLh2DH/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587428910/ |
 | Pinterest | 2026-11-30 | 5 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgVOH0LiMFj/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586968346/ |
-| Pinterest | 2026-11-25 | 5 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgIWW9DiPuy/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563151/ |
+| Pinterest | 2026-11-25 | 5 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgH2wQqCM9D/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563145/ |
+| Facebook | 2026-11-08 | 4 | FORMAT | Bild 910×903 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122151902703350792 |
+| Pinterest | 2026-12-17 | 4 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DhBcKBRkSrL/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588291240/ |
 | Pinterest | 2026-11-30 | 4 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgVmcfAioRl/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586968345/ |
-| Pinterest | 2026-11-25 | 4 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgH2wQqCM9D/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563145/ |
+| Facebook | 2026-11-11 | 3 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122152554969350792 |
+| Facebook | 2026-11-11 | 3 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122152554969350792 |
+| Facebook | 2026-11-10 | 3 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «3451 · CHF 45.90 Ab Schweizer Lager · Lieferdatum beim» | https://www.facebook.com/122102579637350792/posts/122152413699350792 |
+| Facebook | 2026-11-10 | 3 | FORMAT | Bild 896×896 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122152413699350792 |
+| Facebook | 2026-11-10 | 3 | FORMAT | Bild 896×489 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122152413699350792 |
+| Facebook | 2026-10-27 | 3 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «t für Samstag: 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149221183350792 |
 | Pinterest | 2026-12-12 | 3 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dg0IC2iwKrx/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587899750/ |
 | Pinterest | 2026-12-11 | 3 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/Dgy4Ij_l86t/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587822499/ |
 | Pinterest | 2026-12-05 | 3 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgitV62lZs4/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587340828/ |
@@ -2506,6 +2522,12 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Pinterest | 2026-11-25 | 3 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgH4AiPCMye/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563148/ |
 | Pinterest | 2026-11-25 | 3 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgJlSVjij_s/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563143/ |
 | Pinterest | 2026-11-25 | 3 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgI_hZMiihx/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563142/ |
+| Facebook | 2026-11-15 | 2 | FORMAT | Bild 750×750 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122153363619350792 |
+| Facebook | 2026-11-15 | 2 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122153363619350792 |
+| Facebook | 2026-11-11 | 2 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «ktage, der Panda ab Schweizer Lager. Versand CHF 7, ab» | https://www.facebook.com/reel/1020905711027186/ |
+| Facebook | 2026-11-03 | 2 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150671701350792 |
+| Facebook | 2026-11-03 | 2 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122150671701350792 |
+| Facebook | 2026-10-27 | 2 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «g vor Samstag: 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149125927350792 |
 | Pinterest | 2026-12-13 | 2 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dg19vwhzElZ/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587985438/ |
 | Pinterest | 2026-12-12 | 2 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgzC33Nvzhf/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587899482/ |
 | Pinterest | 2026-12-11 | 2 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dgwy7j_go7Q/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587822708/ |
@@ -2520,6 +2542,13 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Pinterest | 2026-11-26 | 2 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgK5-yeiEgG/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586638117/ |
 | Pinterest | 2026-11-25 | 2 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgItj4-EyCB/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586563362/ |
 | Pinterest | 2026-11-24 | 2 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgFQ3QejYQi/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586487285/ |
+| Facebook | 2026-11-15 | 1 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «ktseite. Artikel ab Schweizer Lager: das Lieferdatum st» | https://www.facebook.com/122102579637350792/posts/122153422575350792 |
+| Facebook | 2026-11-11 | 1 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «Werktage. Nr. 4 ab Schweizer Lager, das Lieferdatum st» | https://www.facebook.com/122102579637350792/posts/122152600473350792 |
+| Facebook | 2026-11-04 | 1 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122151029181350792 |
+| Facebook | 2026-10-30 | 1 | FORMAT | Bild 1000×1000 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122149890765350792 |
+| Facebook | 2026-10-28 | 1 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «CHF 26.90 🇨🇭 Ab Schweizer Lager: kommt nach Hallowe» | https://www.facebook.com/122102579637350792/posts/122149460091350792 |
+| Facebook | 2026-10-28 | 1 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «te. CHF 55.90 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149359501350792 |
+| Facebook | 2026-10-26 | 1 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «amstag klappt: 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149007373350792 |
 | Pinterest | 2026-12-15 | 1 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/Dg6_fI9DXmz/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588141992/ |
 | Pinterest | 2026-12-15 | 1 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/Dg4YwZSjYD2/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588141989/ |
 | Pinterest | 2026-12-10 | 1 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DgvFyI_g0Pz/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645587745813/ |
@@ -2534,53 +2563,23 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Pinterest | 2026-11-27 | 1 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgMY9TnCEZ0/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586716282/ |
 | Pinterest | 2026-11-26 | 1 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgKkbdmjSN9/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586638122/ |
 | Pinterest | 2026-11-26 | 1 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DgLkcbbih2p/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645586638121/ |
-| Facebook | 2026-11-15 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «ktseite. Artikel ab Schweizer Lager: das Lieferdatum st» | https://www.facebook.com/122102579637350792/posts/122153422575350792 |
-| Facebook | 2026-11-15 | n/a | FORMAT | Bild 750×750 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122153363619350792 |
-| Facebook | 2026-11-15 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122153363619350792 |
-| Facebook | 2026-11-13 | n/a | FORMAT | Bild 810×935 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122152968393350792 |
-| Facebook | 2026-11-13 | n/a | FORMAT | Bild 749×928 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122152968393350792 |
-| Facebook | 2026-11-12 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122152805613350792 |
-| Facebook | 2026-11-11 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «Werktage. Nr. 4 ab Schweizer Lager, das Lieferdatum st» | https://www.facebook.com/122102579637350792/posts/122152600473350792 |
-| Facebook | 2026-11-11 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122152554969350792 |
-| Facebook | 2026-11-11 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122152554969350792 |
-| Facebook | 2026-11-11 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «ktage, der Panda ab Schweizer Lager. Versand CHF 7, ab» | https://www.facebook.com/reel/1020905711027186/ |
-| Facebook | 2026-11-10 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «3451 · CHF 45.90 Ab Schweizer Lager · Lieferdatum beim» | https://www.facebook.com/122102579637350792/posts/122152413699350792 |
-| Facebook | 2026-11-10 | n/a | FORMAT | Bild 896×896 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122152413699350792 |
-| Facebook | 2026-11-10 | n/a | FORMAT | Bild 896×489 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122152413699350792 |
-| Facebook | 2026-11-10 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «hren · CHF 26.90 Ab Schweizer Lager · Lieferdatum beim» | https://www.facebook.com/reel/1704177608010716/ |
-| Facebook | 2026-11-08 | n/a | FORMAT | Bild 910×903 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122151902703350792 |
-| Facebook | 2026-11-07 | n/a | FORMAT | Bild 899×900 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122151676791350792 |
-| Facebook | 2026-11-07 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122151676791350792 |
-| Facebook | 2026-11-05 | n/a | FORMAT | Bild 958×926 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122151208125350792 |
-| Facebook | 2026-11-05 | n/a | FORMAT | Bild 932×915 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122151208125350792 |
-| Facebook | 2026-11-04 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122151029181350792 |
-| Facebook | 2026-11-03 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150671701350792 |
-| Facebook | 2026-11-03 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122150671701350792 |
-| Facebook | 2026-11-02 | n/a | FORMAT | Bild 974×1067 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150523675350792 |
-| Facebook | 2026-11-01 | n/a | FORMAT | Bild 1000×1000 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150225715350792 |
-| Facebook | 2026-11-01 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122150225715350792 |
-| Facebook | 2026-10-31 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150077461350792 |
-| Facebook | 2026-10-31 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122150077461350792 |
-| Facebook | 2026-10-30 | n/a | FORMAT | Bild 1000×1000 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122149890765350792 |
-| Facebook | 2026-10-30 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122149835727350792 |
-| Facebook | 2026-10-30 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122149835727350792 |
-| Facebook | 2026-10-29 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «CHF 47.90 🇨🇭 Ab Schweizer Lager: kommt nach Hallowe» | https://www.facebook.com/122102579637350792/posts/122149659741350792 |
-| Facebook | 2026-10-29 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «CHF 19.90 🇨🇭 Ab Schweizer Lager: kommt nach Hallowe» | https://www.facebook.com/122102579637350792/posts/122149574103350792 |
-| Facebook | 2026-10-28 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «CHF 26.90 🇨🇭 Ab Schweizer Lager: kommt nach Hallowe» | https://www.facebook.com/122102579637350792/posts/122149460091350792 |
-| Facebook | 2026-10-28 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «te. CHF 55.90 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149359501350792 |
-| Facebook | 2026-10-27 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «t für Samstag: 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149221183350792 |
-| Facebook | 2026-10-27 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «g vor Samstag: 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149125927350792 |
-| Facebook | 2026-10-26 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «amstag klappt: 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122149007373350792 |
-| Facebook | 2026-10-26 | n/a | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «.90 · 10 Stück 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122148913683350792 |
-| Facebook | 2026-10-26 | n/a | FORMAT | Bild 908×903 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122148913683350792 |
+| Facebook | 2026-11-10 | 0 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «hren · CHF 26.90 Ab Schweizer Lager · Lieferdatum beim» | https://www.facebook.com/reel/1704177608010716/ |
+| Facebook | 2026-11-05 | 0 | FORMAT | Bild 958×926 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122151208125350792 |
+| Facebook | 2026-11-05 | 0 | FORMAT | Bild 932×915 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122151208125350792 |
+| Facebook | 2026-11-02 | 0 | FORMAT | Bild 974×1067 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150523675350792 |
+| Facebook | 2026-11-01 | 0 | FORMAT | Bild 1000×1000 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150225715350792 |
+| Facebook | 2026-11-01 | 0 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122150225715350792 |
+| Facebook | 2026-10-31 | 0 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122150077461350792 |
+| Facebook | 2026-10-31 | 0 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122150077461350792 |
+| Facebook | 2026-10-30 | 0 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 1/2) | https://www.facebook.com/122102579637350792/posts/122149835727350792 |
+| Facebook | 2026-10-30 | 0 | FORMAT | Bild 800×800 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) (Medium 2/2) | https://www.facebook.com/122102579637350792/posts/122149835727350792 |
+| Facebook | 2026-10-29 | 0 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «CHF 47.90 🇨🇭 Ab Schweizer Lager: kommt nach Hallowe» | https://www.facebook.com/122102579637350792/posts/122149659741350792 |
+| Facebook | 2026-10-29 | 0 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «CHF 19.90 🇨🇭 Ab Schweizer Lager: kommt nach Hallowe» | https://www.facebook.com/122102579637350792/posts/122149574103350792 |
+| Facebook | 2026-10-26 | 0 | VERSAND | Versand «aus der Schweiz» zugesagt, Lieferant nicht zuordenbar: «.90 · 10 Stück 🇨🇭 Versand ab Schweizer Lager, meist in 2» | https://www.facebook.com/122102579637350792/posts/122148913683350792 |
+| Facebook | 2026-10-26 | 0 | FORMAT | Bild 908×903 — Breite unter 1080 (grösste Fassung, die Facebook gespeichert hat) | https://www.facebook.com/122102579637350792/posts/122148913683350792 |
 | Pinterest | 2026-11-22 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645586374437 |
 | Pinterest | 2026-11-23 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645586455105 |
 | Pinterest | 2026-11-24 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645586533213 |
-| TikTok | 2026-11-21 | n/a | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 1/4) | (geplant, Metricool 436692567) |
-| TikTok | 2026-11-21 | n/a | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 2/4) | (geplant, Metricool 436692567) |
-| TikTok | 2026-11-21 | n/a | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 3/4) | (geplant, Metricool 436692567) |
-| TikTok | 2026-11-21 | n/a | FORMAT | Bild 864×1080 — Breite unter 1080 (Medium 4/4) | (geplant, Metricool 436692567) |
-| Pinterest | 2026-11-21 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | (geplant, Metricool 436692585) |
 | Pinterest | 2026-11-25 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645586606714 |
 | Pinterest | 2026-11-26 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645586681630 |
 | Pinterest | 2026-11-27 | n/a | FORMAT | Bild 1000×1500 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645586761839 |
@@ -2628,7 +2627,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Pinterest | 2026-12-19 | n/a | FORMAT | Bild 1000×1000 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588502914 |
 | Pinterest | 2026-12-20 | n/a | FORMAT | Bild 1067×1067 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588566933 |
 | Pinterest | 2026-12-20 | n/a | FORMAT | Bild 720×959 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588586420 |
-| Pinterest | 2026-12-21 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 470283099) |
+| Pinterest | 2026-12-21 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588659367 |
 | Pinterest | 2026-12-16 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588240499 |
 | Pinterest | 2026-12-16 | n/a | FORMAT | Bild 1000×1000 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588250207 |
 | Pinterest | 2026-12-22 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 470390313) |
@@ -2641,8 +2640,7 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Pinterest | 2026-12-22 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 471676854) |
 | Pinterest | 2026-12-23 | n/a | FORMAT | Bild 800×802 — Breite unter 1080 | (geplant, Metricool 471678080) |
 | Pinterest | 2026-12-23 | n/a | FORMAT | Bild 1066×1066 — Breite unter 1080 | (geplant, Metricool 472428927) |
-| Instagram | 2026-12-24 | n/a | DOPPEL | gleiche Warengruppe «schmuck-ring» 24 h nach (geplant, Metricool 473370194) (Raster wirkt doppelt) | (geplant, Metricool 473450955) |
-| Pinterest | 2026-12-21 | n/a | FORMAT | Bild 900×1200 — Breite unter 1080 | (geplant, Metricool 473579067) |
+| Pinterest | 2026-12-21 | n/a | FORMAT | Bild 900×1200 — Breite unter 1080 | https://www.pinterest.es/pin/1111333645588638445 |
 | Pinterest | 2026-12-23 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 473580428) |
 | Pinterest | 2026-12-24 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 473581822) |
 | Pinterest | 2026-12-24 | n/a | FORMAT | Bild 734×734 — Breite unter 1080 | (geplant, Metricool 473582623) |
@@ -2659,6 +2657,12 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Pinterest | 2026-12-25 | n/a | FORMAT | Bild 1000×1000 — Breite unter 1080 | (geplant, Metricool 477601010) |
 | Pinterest | 2026-12-25 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 477601569) |
 | Pinterest | 2026-12-26 | n/a | FORMAT | Bild 1000×1000 — Breite unter 1080 | (geplant, Metricool 477602365) |
+| Pinterest | 2026-12-28 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 478565341) |
+| Pinterest | 2026-12-28 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 478835406) |
+| Pinterest | 2026-12-28 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 479103702) |
+| Pinterest | 2026-12-28 | n/a | FORMAT | Bild 800×800 — Breite unter 1080 | (geplant, Metricool 479404800) |
+| Pinterest | 2026-12-20 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DhIMs0VhuOr/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588527637/ |
+| Pinterest | 2026-12-20 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DhJKjQ5lvzI/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588527166/ |
 | Pinterest | 2026-12-19 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DhGe1FtPEF7/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588446361/ |
 | Pinterest | 2026-12-19 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DhE9naaBG6z/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588446223/ |
 | Pinterest | 2026-12-19 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DhFn51CT8wX/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588446068/ |
@@ -2666,7 +2670,6 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 | Pinterest | 2026-12-18 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DhDDHKsThS3/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588367249/ |
 | Pinterest | 2026-12-18 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DhEA_KqkS_R/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588366516/ |
 | Pinterest | 2026-12-17 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/DhBHZTOhpuu/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588291659/ |
-| Pinterest | 2026-12-17 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/DhBcKBRkSrL/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588291240/ |
 | Pinterest | 2026-12-16 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dg9q6FfOTSB/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588217880/ |
 | Pinterest | 2026-12-16 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/reel/Dg-5389wKIM/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588217623/ |
 | Pinterest | 2026-12-16 | 0 | DIREKTLINK | Pin verlinkt https://www.instagram.com/p/Dg9lSWdjc1l/ statt einer Produktseite | https://www.pinterest.com/pin/1111333645588217390/ |
@@ -2694,74 +2697,72 @@ Dazu: 87 Facebook-Beiträge ohne Direktlink (Liste unten) · 81 Beiträge mit Pr
 
 ## Facebook ohne Direktlink
 
-Auf Facebook ist ein Link in der Beschreibung klickbar; «Link in Bio» verschenkt dort den Klick. 87 Beiträge ohne `luxestyle.ch/products/…`. Vorschlag: künftige FB-Beiträge mit Produktlink (Poster), bestehende nur bei Beiträgen mit Reichweite nachtragen — Weg: FB-API POST /{post-id} message=… [Q1]
+Auf Facebook ist ein Link in der Beschreibung klickbar; «Link in Bio» verschenkt dort den Klick. 85 Beiträge ohne `luxestyle.ch/products/…`. Vorschlag: künftige FB-Beiträge mit Produktlink (Poster), bestehende nur bei Beiträgen mit Reichweite nachtragen — Weg: FB-API POST /{post-id} message=… [Q1]
 
 <details><summary>Liste</summary>
 
-- 2026-11-29 16:06 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122156664609350792 · «Rot, Blau, Schwarz, Dunkelgrau oder Silber? 💳 Das Kartenet…» · App: Metricool
-- 2026-11-28 16:04 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122156414337350792 · «Warmlicht, Farblicht oder ganz ohne Licht: welche nimmst du…» · App: Metricool
-- 2026-11-27 16:07 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122156186031350792 · «Fünf Wichtel für deine Weihnachtsdeko 🎄 Die Weihnachts-Plü…» · App: Metricool
-- 2026-11-26 16:07 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122155926693350792 · «Kaffeebecher in Gelb oder Dunkelblau? ☕ Der Kaffeebecher is…» · App: Metricool
-- 2026-11-25 17:10 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122155692591350792 · «Black Week bei LuxeStyle 🖤 15 % auf alles ab CHF 80 – auto…» · App: Metricool
-- 2026-11-24 19:31 UTC · n/a Aufrufe · https://www.facebook.com/reel/1167074269356113/ · «Funkelnd, leicht und zeitlos. ✨ Das Tennisarmband mit dekor…» · App: Metricool
-- 2026-11-24 16:07 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122155461849350792 · «Vier Alpakas für deinen Weihnachtsbaum. 🦙 Im Set sind 4 An…» · App: Metricool
-- 2026-11-23 19:31 UTC · n/a Aufrufe · https://www.facebook.com/reel/1119757074237666/ · «Eine Rose, die leuchtet. 🌹 Eine Rose im Glascover mit warm…» · App: Metricool
-- 2026-11-23 16:04 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122155212573350792 · «Schneemann, Elch oder Weihnachtsmann: wer sitzt bei dir mit…» · App: Metricool
-- 2026-11-22 19:31 UTC · n/a Aufrufe · https://www.facebook.com/reel/1159321203228440/ · «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt…» · App: Metricool
-- 2026-11-22 16:04 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122154980043350792 · «Was liegt bei dir unter dem Baum, bevor die Geschenke komme…» · App: Metricool
-- 2026-11-21 19:31 UTC · n/a Aufrufe · https://www.facebook.com/reel/1127606873213670/ · «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-…» · App: Metricool
-- 2026-11-20 16:04 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122154525537350792 · «Ein Tannenbaum, der leuchtet und zugleich eine Musikbox ist…» · App: Metricool
-- 2026-11-19 16:05 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122154278445350792 · «Schminklicht zum Mitnehmen ✨ Der LED-Schminkspiegel ist tra…» · App: Metricool
-- 2026-11-18 16:05 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122154064431350792 · «Rot oder Grün: welche Farbe hängst du auf? 🎄 Der Weihnacht…» · App: Metricool
-- 2026-11-18 09:06 UTC · n/a Aufrufe · https://www.facebook.com/reel/1170411215638982/ · «Knoblauch und Zwiebeln per Druck hacken: der Knoblauch- und…» · App: Metricool
-- 2026-11-17 19:04 UTC · n/a Aufrufe · https://www.facebook.com/reel/1810576186820157/ · «Zucchini wird zu Spiralen. 🥒 Der 3-in-1 Gemüsehobel hobelt…» · App: Metricool
-- 2026-11-17 16:04 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122153862027350792 · «Schwalbe oder Schmetterling? ☕ Die Retro-Keramiktasse mit T…» · App: Metricool
-- 2026-11-16 15:04 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122153622417350792 · «Weinrot, Dunkelgrün oder Kaffeefarbe: Welche Farbe passt an…» · App: Metricool
-- 2026-11-15 15:03 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122153422575350792 · «Wann kommt meine Bestellung? Ehrlich erklärt: so liefern wi…» · App: Metricool
-- 2026-11-15 10:02 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122153363619350792 · «Die Wichtelrunde steht an und dir fehlt noch eine Idee? 🎁 …» · App: Metricool
-- 2026-11-14 14:03 UTC · n/a Aufrufe · https://www.facebook.com/reel/2152756682106461/ · «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in S…» · App: Metricool
-- 2026-11-14 10:02 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122153165379350792 · «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfah…» · App: Metricool
-- 2026-11-13 11:15 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122152968393350792 · «Ein Plüschtier für Kinder ab 3 Jahren? 🐧 Der Plüsch Kaiser…» · App: Metricool
-- 2026-11-12 17:09 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122152805613350792 · «Fürs Wichteln oder den Adventstisch noch eine Idee gesucht?…» · App: Metricool
-- 2026-11-12 09:06 UTC · n/a Aufrufe · https://www.facebook.com/reel/1436435851997086/ · «Wellen aus Licht an der Wand. 🌊 Die Projektionsleuchte wir…» · App: Metricool
-- 2026-11-11 19:06 UTC · n/a Aufrufe · https://www.facebook.com/reel/1441367000897943/ · «Eine Rose im Glascover mit warmem LED-Licht. 🌹 In sechs Fa…» · App: Metricool
-- 2026-11-11 16:03 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122152600473350792 · «5 Geschenke bis CHF 30, jedes mit Preis und Lieferzeit. 1. …» · App: Metricool
-- 2026-11-11 11:15 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122152554969350792 · «Wichtelgeschenk für sie gesucht, das unter CHF 20 bleibt? �…» · App: Metricool
-- 2026-11-11 08:03 UTC · n/a Aufrufe · https://www.facebook.com/reel/1020905711027186/ · «11.11. und noch keine Geschenkidee? 🎁 Fünf Geschenke bis C…» · App: Metricool
-- 2026-11-10 17:07 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122152413699350792 · «Wichteln in der Familie und ein Kind ab 2 Jahren auf der Li…» · App: Metricool
-- 2026-11-10 11:05 UTC · n/a Aufrufe · https://www.facebook.com/reel/1704177608010716/ · «Ein Bagger, dessen Aufsatz um 360° schwenkt 🏗️ JCB Mikroba…» · App: Metricool
-- 2026-11-09 11:15 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122152122969350792 · «Wichteln steht an und das Geschenk für sie fehlt noch? 🎁 M…» · App: Metricool
-- 2026-11-08 10:02 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122151902703350792 · «Wichteln in Sicht und noch kein Geschenk für sie? 🎁 Ein Ho…» · App: Metricool
-- 2026-11-07 17:09 UTC · n/a Aufrufe · https://www.facebook.com/reel/908936765536062/ · «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt…» · App: Metricool
-- 2026-11-07 10:02 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122151676791350792 · «Wichteln steht an und du suchst etwas für einen gemütlichen…» · App: Metricool
-- 2026-11-06 17:09 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122151516747350792 · «Noch ein Wichtelgeschenk für ein Kind ab 3 gesucht? 🏗️ Der…» · App: Metricool
-- 2026-11-06 09:04 UTC · n/a Aufrufe · https://www.facebook.com/reel/4144146969049814/ · «Funkelnd, leicht und zeitlos: das Tennisarmband mit Zirkon.…» · App: Metricool
-- 2026-11-05 17:11 UTC · n/a Aufrufe · https://www.facebook.com/reel/1651496333243305/ · «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-…» · App: Metricool
-- 2026-11-05 11:15 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122151208125350792 · «Fürs Wichteln oder als kleines Mitbringsel noch etwas Weich…» · App: Metricool
-- 2026-11-04 17:07 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122151029181350792 · «Wichteln im Büro und noch eine Idee für ihn, der pendelt? �…» · App: Metricool
-- 2026-11-04 09:04 UTC · n/a Aufrufe · https://www.facebook.com/reel/2924566081262394/ · «Die Wasserwellen-Lampe taucht den Raum in warmes, bewegtes …» · App: Metricool
-- 2026-11-03 11:15 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122150671701350792 · «Fürs Wichteln noch ein Geschenk für Sie gesucht? 🎁 Edelsta…» · App: Metricool
-- 2026-11-02 17:03 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122150523675350792 · «Wichteln mit Kindern ab 3 Jahren und Budget unter CHF 20? �…» · App: Metricool
-- 2026-11-01 10:30 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122150225715350792 · «LED-Fahrradrucksack mit Blinker – Funk-Fernbedienung und wa…» · App: Metricool
-- 2026-10-31 16:31 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122150077461350792 · «LED Solar-Lichterkette XL – 8 Leuchtmodi, wetterfest für Ga…» · App: Metricool
-- 2026-10-30 17:31 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149890765350792 · «24 Türchen für Erwachsene 🎄 Charm-Armband-Adventskalender:…» · App: Metricool
-- 2026-10-30 11:31 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149835727350792 · «Rugged Smartwatch X5 – 5 ATM wasserdicht, GPS und Bluetooth…» · App: Metricool
-- 2026-10-29 17:31 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149668453350792 · «Relaxed Fit Hoodie «Cosy» – mit Fell-Panel und Kordelzug. F…» · App: Metricool
-- 2026-10-29 16:20 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149659741350792 · «Kapuzenrobe mit Gruselfaktor 💀 Kostüm «Screaming Souls» vo…» · App: Metricool
-- 2026-10-29 07:40 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149574103350792 · «Gänsehaut garantiert 👻 Gruselpuppe, 50 cm, weiss, von Widm…» · App: Metricool
-- 2026-10-28 16:31 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149460091350792 · «Verhülle dich wie Dracula 🧛 Schwarzer Umhang von Widmann. …» · App: Metricool
-- 2026-10-28 07:30 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149359501350792 · «Der Auftritt für den Grafen 🦇 Kostüm «Vampir» von Widmann …» · App: Metricool
-- 2026-10-27 16:50 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149221183350792 · «Schwarz-rot, lang, mit Pony: die Perücke für die Vampirin �…» · App: Metricool
-- 2026-10-27 07:20 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149125927350792 · «Untot und blutverschmiert 🧟 Kostüm «Priester Zombie» von W…» · App: Metricool
-- 2026-10-26 16:41 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122149007373350792 · «Für kleine Hexen 🧙‍♀️ Kleid und Hut von Widmann – fertig f…» · App: Metricool
-- 2026-10-26 07:10 UTC · n/a Aufrufe · https://www.facebook.com/122102579637350792/posts/122148913683350792 · «Das Gebiss, das aus jedem Outfit einen Vampir macht 🧛 Graf…» · App: Metricool
+- 2026-11-04 09:04 UTC · 211 Aufrufe · https://www.facebook.com/reel/2924566081262394/ · «Die Wasserwellen-Lampe taucht den Raum in warmes, bewegtes …» · App: Metricool
+- 2026-11-05 17:11 UTC · 97 Aufrufe · https://www.facebook.com/reel/1651496333243305/ · «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-…» · App: Metricool
+- 2026-11-07 17:09 UTC · 87 Aufrufe · https://www.facebook.com/reel/908936765536062/ · «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt…» · App: Metricool
+- 2026-11-11 19:06 UTC · 53 Aufrufe · https://www.facebook.com/reel/1441367000897943/ · «Eine Rose im Glascover mit warmem LED-Licht. 🌹 In sechs Fa…» · App: Metricool
+- 2026-11-12 09:06 UTC · 23 Aufrufe · https://www.facebook.com/reel/1436435851997086/ · «Wellen aus Licht an der Wand. 🌊 Die Projektionsleuchte wir…» · App: Metricool
+- 2026-11-14 14:03 UTC · 13 Aufrufe · https://www.facebook.com/reel/2152756682106461/ · «Wichtelgeschenk für sie gesucht? 🎁 Geflochtenes Leder in S…» · App: Metricool
+- 2026-11-17 19:04 UTC · 10 Aufrufe · https://www.facebook.com/reel/1810576186820157/ · «Zucchini wird zu Spiralen. 🥒 Der 3-in-1 Gemüsehobel hobelt…» · App: Metricool
+- 2026-11-07 10:02 UTC · 9 Aufrufe · https://www.facebook.com/122102579637350792/posts/122151676791350792 · «Wichteln steht an und du suchst etwas für einen gemütlichen…» · App: Metricool
+- 2026-11-06 09:04 UTC · 9 Aufrufe · https://www.facebook.com/reel/4144146969049814/ · «Funkelnd, leicht und zeitlos: das Tennisarmband mit Zirkon.…» · App: Metricool
+- 2026-11-13 11:15 UTC · 8 Aufrufe · https://www.facebook.com/122102579637350792/posts/122152968393350792 · «Ein Plüschtier für Kinder ab 3 Jahren? 🐧 Der Plüsch Kaiser…» · App: Metricool
+- 2026-11-18 09:06 UTC · 6 Aufrufe · https://www.facebook.com/reel/1170411215638982/ · «Knoblauch und Zwiebeln per Druck hacken: der Knoblauch- und…» · App: Metricool
+- 2026-11-14 10:02 UTC · 5 Aufrufe · https://www.facebook.com/122102579637350792/posts/122153165379350792 · «Wichtelgeschenk für ein Kind ab 4 Jahren gesucht? 🎁 Radfah…» · App: Metricool
+- 2026-11-12 17:09 UTC · 5 Aufrufe · https://www.facebook.com/122102579637350792/posts/122152805613350792 · «Fürs Wichteln oder den Adventstisch noch eine Idee gesucht?…» · App: Metricool
+- 2026-11-21 19:31 UTC · 4 Aufrufe · https://www.facebook.com/reel/1127606873213670/ · «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-…» · App: Metricool
+- 2026-11-08 10:02 UTC · 4 Aufrufe · https://www.facebook.com/122102579637350792/posts/122151902703350792 · «Wichteln in Sicht und noch kein Geschenk für sie? 🎁 Ein Ho…» · App: Metricool
+- 2026-11-06 17:09 UTC · 4 Aufrufe · https://www.facebook.com/122102579637350792/posts/122151516747350792 · «Noch ein Wichtelgeschenk für ein Kind ab 3 gesucht? 🏗️ Der…» · App: Metricool
+- 2026-11-11 11:15 UTC · 3 Aufrufe · https://www.facebook.com/122102579637350792/posts/122152554969350792 · «Wichtelgeschenk für sie gesucht, das unter CHF 20 bleibt? �…» · App: Metricool
+- 2026-11-10 17:07 UTC · 3 Aufrufe · https://www.facebook.com/122102579637350792/posts/122152413699350792 · «Wichteln in der Familie und ein Kind ab 2 Jahren auf der Li…» · App: Metricool
+- 2026-11-09 11:15 UTC · 3 Aufrufe · https://www.facebook.com/122102579637350792/posts/122152122969350792 · «Wichteln steht an und das Geschenk für sie fehlt noch? 🎁 M…» · App: Metricool
+- 2026-10-27 16:50 UTC · 3 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149221183350792 · «Schwarz-rot, lang, mit Pony: die Perücke für die Vampirin �…» · App: Metricool
+- 2026-11-26 16:07 UTC · 2 Aufrufe · https://www.facebook.com/122102579637350792/posts/122155926693350792 · «Kaffeebecher in Gelb oder Dunkelblau? ☕ Der Kaffeebecher is…» · App: Metricool
+- 2026-11-22 19:31 UTC · 2 Aufrufe · https://www.facebook.com/reel/1159321203228440/ · «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt…» · App: Metricool
+- 2026-11-15 10:02 UTC · 2 Aufrufe · https://www.facebook.com/122102579637350792/posts/122153363619350792 · «Die Wichtelrunde steht an und dir fehlt noch eine Idee? 🎁 …» · App: Metricool
+- 2026-11-11 08:03 UTC · 2 Aufrufe · https://www.facebook.com/reel/1020905711027186/ · «11.11. und noch keine Geschenkidee? 🎁 Fünf Geschenke bis C…» · App: Metricool
+- 2026-11-03 11:15 UTC · 2 Aufrufe · https://www.facebook.com/122102579637350792/posts/122150671701350792 · «Fürs Wichteln noch ein Geschenk für Sie gesucht? 🎁 Edelsta…» · App: Metricool
+- 2026-10-27 07:20 UTC · 2 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149125927350792 · «Untot und blutverschmiert 🧟 Kostüm «Priester Zombie» von W…» · App: Metricool
+- 2026-11-29 16:06 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122156664609350792 · «Rot, Blau, Schwarz, Dunkelgrau oder Silber? 💳 Das Kartenet…» · App: Metricool
+- 2026-11-27 16:07 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122156186031350792 · «Fünf Wichtel für deine Weihnachtsdeko 🎄 Die Weihnachts-Plü…» · App: Metricool
+- 2026-11-23 19:31 UTC · 1 Aufrufe · https://www.facebook.com/reel/1119757074237666/ · «Eine Rose, die leuchtet. 🌹 Eine Rose im Glascover mit warm…» · App: Metricool
+- 2026-11-17 16:04 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122153862027350792 · «Schwalbe oder Schmetterling? ☕ Die Retro-Keramiktasse mit T…» · App: Metricool
+- 2026-11-16 15:04 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122153622417350792 · «Weinrot, Dunkelgrün oder Kaffeefarbe: Welche Farbe passt an…» · App: Metricool
+- 2026-11-15 15:03 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122153422575350792 · «Wann kommt meine Bestellung? Ehrlich erklärt: so liefern wi…» · App: Metricool
+- 2026-11-11 16:03 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122152600473350792 · «5 Geschenke bis CHF 30, jedes mit Preis und Lieferzeit. 1. …» · App: Metricool
+- 2026-11-04 17:07 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122151029181350792 · «Wichteln im Büro und noch eine Idee für ihn, der pendelt? �…» · App: Metricool
+- 2026-10-30 17:31 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149890765350792 · «24 Türchen für Erwachsene 🎄 Charm-Armband-Adventskalender:…» · App: Metricool
+- 2026-10-28 16:31 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149460091350792 · «Verhülle dich wie Dracula 🧛 Schwarzer Umhang von Widmann. …» · App: Metricool
+- 2026-10-28 07:30 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149359501350792 · «Der Auftritt für den Grafen 🦇 Kostüm «Vampir» von Widmann …» · App: Metricool
+- 2026-10-26 16:41 UTC · 1 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149007373350792 · «Für kleine Hexen 🧙‍♀️ Kleid und Hut von Widmann – fertig f…» · App: Metricool
+- 2026-11-28 16:04 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122156414337350792 · «Warmlicht, Farblicht oder ganz ohne Licht: welche nimmst du…» · App: Metricool
+- 2026-11-25 17:10 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122155692591350792 · «Black Week bei LuxeStyle 🖤 15 % auf alles ab CHF 80 – auto…» · App: Metricool
+- 2026-11-24 19:31 UTC · 0 Aufrufe · https://www.facebook.com/reel/1167074269356113/ · «Funkelnd, leicht und zeitlos. ✨ Das Tennisarmband mit dekor…» · App: Metricool
+- 2026-11-24 16:07 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122155461849350792 · «Vier Alpakas für deinen Weihnachtsbaum. 🦙 Im Set sind 4 An…» · App: Metricool
+- 2026-11-23 16:04 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122155212573350792 · «Schneemann, Elch oder Weihnachtsmann: wer sitzt bei dir mit…» · App: Metricool
+- 2026-11-22 16:04 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122154980043350792 · «Was liegt bei dir unter dem Baum, bevor die Geschenke komme…» · App: Metricool
+- 2026-11-20 16:04 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122154525537350792 · «Ein Tannenbaum, der leuchtet und zugleich eine Musikbox ist…» · App: Metricool
+- 2026-11-19 16:05 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122154278445350792 · «Schminklicht zum Mitnehmen ✨ Der LED-Schminkspiegel ist tra…» · App: Metricool
+- 2026-11-18 16:05 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122154064431350792 · «Rot oder Grün: welche Farbe hängst du auf? 🎄 Der Weihnacht…» · App: Metricool
+- 2026-11-10 11:05 UTC · 0 Aufrufe · https://www.facebook.com/reel/1704177608010716/ · «Ein Bagger, dessen Aufsatz um 360° schwenkt 🏗️ JCB Mikroba…» · App: Metricool
+- 2026-11-05 11:15 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122151208125350792 · «Fürs Wichteln oder als kleines Mitbringsel noch etwas Weich…» · App: Metricool
+- 2026-11-02 17:03 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122150523675350792 · «Wichteln mit Kindern ab 3 Jahren und Budget unter CHF 20? �…» · App: Metricool
+- 2026-11-01 10:30 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122150225715350792 · «LED-Fahrradrucksack mit Blinker – Funk-Fernbedienung und wa…» · App: Metricool
+- 2026-10-31 16:31 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122150077461350792 · «LED Solar-Lichterkette XL – 8 Leuchtmodi, wetterfest für Ga…» · App: Metricool
+- 2026-10-30 11:31 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149835727350792 · «Rugged Smartwatch X5 – 5 ATM wasserdicht, GPS und Bluetooth…» · App: Metricool
+- 2026-10-29 17:31 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149668453350792 · «Relaxed Fit Hoodie «Cosy» – mit Fell-Panel und Kordelzug. F…» · App: Metricool
+- 2026-10-29 16:20 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149659741350792 · «Kapuzenrobe mit Gruselfaktor 💀 Kostüm «Screaming Souls» vo…» · App: Metricool
+- 2026-10-29 07:40 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122149574103350792 · «Gänsehaut garantiert 👻 Gruselpuppe, 50 cm, weiss, von Widm…» · App: Metricool
+- 2026-10-26 07:10 UTC · 0 Aufrufe · https://www.facebook.com/122102579637350792/posts/122148913683350792 · «Das Gebiss, das aus jedem Outfit einen Vampir macht 🧛 Graf…» · App: Metricool
 - 2026-11-22 17:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122154980013350792 · «Was liegt bei dir unter dem Baum, bevor die Geschenke komme…»
 - 2026-11-23 17:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122155212573350792 · «Schneemann, Elch oder Weihnachtsmann: wer sitzt bei dir mit…»
-- 2026-11-21 20:30 UTC · n/a Aufrufe · https://facebook.com/reel/1127606873213670 · «Wasser, das zu schweben scheint. 💧 Beim Anti-Gravitations-…»
 - 2026-11-22 20:30 UTC · n/a Aufrufe · https://facebook.com/reel/1159321203228440 · «Wassersäulen, die leuchten. 🎶 Der LED-Wasser-Speaker lässt…»
 - 2026-11-23 20:30 UTC · n/a Aufrufe · https://facebook.com/reel/1119757074237666 · «Eine Rose, die leuchtet. 🌹 Eine Rose im Glascover mit warm…»
 - 2026-11-24 20:30 UTC · n/a Aufrufe · https://facebook.com/reel/1167074269356113 · «Funkelnd, leicht und zeitlos. ✨ Das Tennisarmband mit dekor…»
-- 2026-11-21 17:00 UTC · n/a Aufrufe · (geplant, Metricool 436691726) · «Erst puzzeln, dann Schmuck verstauen 🧩 Dieses Schmuckkästc…»
 - 2026-11-24 17:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122155461849350792 · «Vier Alpakas für deinen Weihnachtsbaum. 🦙 Im Set sind 4 An…»
 - 2026-11-24 21:32 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/1711660407183180 · «»
 - 2026-11-25 18:00 UTC · n/a Aufrufe · https://facebook.com/122108214291350792/posts/122155692567350792 · «Black Week bei LuxeStyle 🖤 15 % auf alles ab CHF 80 – auto…»
@@ -2790,7 +2791,7 @@ Auf Facebook ist ein Link in der Beschreibung klickbar; «Link in Bio» verschen
 
 ## Nicht prüfbar
 
-- Preis ohne sichere Produktzuordnung (81): https://www.instagram.com/p/DgWoP7biIzA/ · https://www.instagram.com/p/DgVOH0LiMFj/ · https://www.instagram.com/p/DgSpF06DTWY/ · https://www.instagram.com/p/DgSdfKfiJra/ · https://www.instagram.com/p/DgQEsKDCokn/ · https://www.instagram.com/p/DgNf7UVCNjN/ · https://www.instagram.com/p/DgLCN9uCEQ2/ · https://www.instagram.com/p/DgIWW9DiPuy/ · https://www.instagram.com/p/DgH2wQqCM9D/ · https://www.instagram.com/p/DgFQ3QejYQi/ · https://www.instagram.com/p/DgDMUNDCrB5/ · https://www.instagram.com/p/DfzospyCESH/ · https://www.instagram.com/reel/DfuYIc7gPGV/ · https://www.instagram.com/p/Dfpjy_liBHC/ · https://www.instagram.com/p/Dfm3hybik4g/ · https://www.instagram.com/reel/DfmAeS9Afbe/ · https://www.facebook.com/122102579637350792/posts/122156664609350792 · https://www.facebook.com/122102579637350792/posts/122156414337350792 · https://www.facebook.com/122102579637350792/posts/122156186031350792 · https://www.facebook.com/122102579637350792/posts/122155926693350792 · https://www.facebook.com/122102579637350792/posts/122155692591350792 · https://www.facebook.com/122102579637350792/posts/122155461849350792 · https://www.facebook.com/122102579637350792/posts/122155212573350792 · https://www.facebook.com/122102579637350792/posts/122154980043350792 · https://www.facebook.com/122102579637350792/posts/122154525537350792 …
+- Preis ohne sichere Produktzuordnung (77): https://www.instagram.com/p/DgWoP7biIzA/ · https://www.instagram.com/p/DgVOH0LiMFj/ · https://www.instagram.com/p/DgSpF06DTWY/ · https://www.instagram.com/p/DgSdfKfiJra/ · https://www.instagram.com/p/DgQEsKDCokn/ · https://www.instagram.com/p/DgNf7UVCNjN/ · https://www.instagram.com/p/DgLCN9uCEQ2/ · https://www.instagram.com/p/DgIWW9DiPuy/ · https://www.instagram.com/p/DgH2wQqCM9D/ · https://www.instagram.com/p/DgFQ3QejYQi/ · https://www.instagram.com/p/DgDMUNDCrB5/ · https://www.instagram.com/p/DfzospyCESH/ · https://www.instagram.com/reel/DfuYIc7gPGV/ · https://www.instagram.com/p/Dfpjy_liBHC/ · https://www.facebook.com/122102579637350792/posts/122156664609350792 · https://www.facebook.com/122102579637350792/posts/122156414337350792 · https://www.facebook.com/122102579637350792/posts/122156186031350792 · https://www.facebook.com/122102579637350792/posts/122155926693350792 · https://www.facebook.com/122102579637350792/posts/122155692591350792 · https://www.facebook.com/122102579637350792/posts/122155461849350792 · https://www.facebook.com/122102579637350792/posts/122155212573350792 · https://www.facebook.com/122102579637350792/posts/122154980043350792 · https://www.facebook.com/122102579637350792/posts/122154525537350792 · https://www.facebook.com/122102579637350792/posts/122154278445350792 · https://www.facebook.com/122102579637350792/posts/122154064431350792 …
 - Medien nicht messbar (0): —
 - TikTok/YouTube: Format und Ton werden an der hochgeladenen Datei gemessen (Repo `social/reels/` bzw. Metricool-Medium), nicht an der Plattform-Fassung.
 

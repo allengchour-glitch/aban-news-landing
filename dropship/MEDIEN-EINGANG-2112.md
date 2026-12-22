@@ -264,7 +264,7 @@ angefasst (Prüfsummen vorher/nachher gleich): das Signal «NEU BEREIT: heygen»
   (unsupported_wallet). Kein bezahlter Aufruf.
 - Kein Platzhalter und kein Azure-Wert im Zustand der Kopie (0 Treffer).
 
-Selbsttest 218/218 grün · Mutation 116 von 116 Mutanten rot (voller Lauf auf dem Endstand, 23:44–23:50 UTC). Der erste volle
+Selbsttest 218/218 grün · Mutation 116 von 116 Mutanten rot (voller Lauf 23:44–23:50 UTC und nach der letzten Test-Änderung noch einmal 23:51–00:02 UTC). Der erste volle
 Lauf (23:31 UTC) liess einen alten Mutanten überleben: «Guthaben 0 erlaubt einen Clip» war durch das neue Mindestguthaben
 wirkungsgleich geworden. A6 prüft jetzt auch den Grund («kein API-Guthaben»); danach der volle Lauf noch einmal.
 

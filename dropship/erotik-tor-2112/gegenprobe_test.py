@@ -26,7 +26,9 @@ PY, JS, DS = "automation/erotik_regel.py", "automation/erotik_regel.mjs", "autom
 GL, VT = "automation/erotik_gleichlauf_test.mjs", "automation/erotik_importer_verhalten_test.mjs"
 SKU, FILL, TREND = "automation/cj_sku_import.mjs", "automation/cj_category_fill.mjs", "automation/cj_trending_import.mjs"
 REGEL, KAN = "data/erotik_regel.json", "data/erotik_kanarien.json"
-DATEIEN = [PY, JS, DS, GL, VT, SKU, FILL, TREND, REGEL, KAN]
+GAPS, AUTOP, PREM = "automation/cj_gaps_import.mjs", "dropship/cj_autopilot.mjs", "automation/premium_import.mjs"
+KORR, URT = "dropship/erotik-tor-2112/urteil_korrekturen.json", "dropship/erotik-tor-2112/urteil_erwachsen.json"
+DATEIEN = [PY, JS, DS, GL, VT, SKU, FILL, TREND, REGEL, KAN, GAPS, AUTOP, PREM, KORR, URT]
 MUT = [
     # ── Prüfer R1 (die überlebenden Mutanten der ersten Fassung) ──
     ("A  Regel: Einzelurteil – IRGENDEIN Tag genügt, py+js",
@@ -55,7 +57,7 @@ MUT = [
     # ── Nachbesserung Runde 1: je Behebung eine Kopie ohne sie ──
     ("P1 JS: breite CJ-Liste im Tor weg (zerlegte Wörter gehen wieder durch)",
      [(JS, "  const m = k.cj.exec(norm(name) + ' | ' + norm(kategorie));\n  return m ? 'cj_name:' + m[0] : '';", "  return '';")]),
-    ("P2 JS: Spreizung weg (py bleibt)", [(JS, "teile.push(w.split('').join('[ -]?'));", "teile.push(w);")]),
+    ("P2 JS: Spreizung weg (py bleibt)", [(JS, "teile.push('(?<![a-z0-9])' + w.split('').join('[ -]?'));", "teile.push('(?<![a-z0-9])' + w);")]),
     ("P3 PY: CJ-Liste ohne Kategorie", [(PY, 'm = k["cj"].search(k["norm"](name) + " | " + k["norm"](kategorie))', 'm = k["cj"].search(k["norm"](name))')]),
     ("P4 cj_category_fill: Listen-Tor wieder mit der engen Regel", [(FILL, "{ const eg=istErotikCj(nm,p.categoryName||''); if(eg)", "{ const eg=erotikTor({titel:nm,typ:p.categoryName||''}); if(eg)")]),
     ("P5 cj_trending_import: Anlege-Tor ohne Detail-Namen", [(TREND, "cjName:[p.productNameEn,d?.productNameEn].filter(Boolean).join(' | '),", "cjName:p.productNameEn||'',")]),
@@ -77,6 +79,30 @@ MUT = [
     ("P16 Regel: Ausnahme «badehaube» weg", [(REGEL, '"nicht": "kostuem|partydeko|badehaube|schwimm"', '"nicht": "kostuem|partydeko|schwimm"')]),
     ("P17 Regel: cj_name ohne «cock ring»", [(REGEL, "|cock ?(?:ring|cage|sleeve)s?", "")]),
     ("P18 Kanarie umgedreht: Partygag-Puppe soll Treffer sein", [(KAN, '"t": "Aufblasbare Frauenpuppe", "typ": "Spielzeug & Spiele", "tags": [], "soll": false', '"t": "Aufblasbare Frauenpuppe", "typ": "Spielzeug & Spiele", "tags": [], "soll": true')]),
+    # ── Nachbesserung Runde 2 (Prüfer R2): je Behebung eine Kopie ohne sie ──
+    ("S1 Regel: Einzelurteil «Intim-Pflegeserum für Frauen» weg", [(REGEL, '{"titel": "Intim-Pflegeserum für Frauen", "tags_any": ["intimpflege"], "gid": "15448824807809"', '{"titel": "Kein Produkt dieses Namens", "tags_any": ["intimpflege"], "gid": "1"')]),
+    ("S2 Urteil: Korrektur stuft das Intim-Pflegeserum wieder als GRENZFALL ein", [(KORR, '"alt": "GRENZFALL",\n   "neu": "ERWACHSENEN-WARE"', '"alt": "GRENZFALL",\n   "neu": "GRENZFALL"')]),
+    ("S3 Korrektur: «Date Night Würfel Spiel» ohne Massnahme", [(KORR, '"tags_dazu": [\n     "adult-nicht-bewerben"\n    ]', '"tags_dazu": []')]),
+    ("S4 Regel py+js: gespreizte Wörter ohne linke Wortgrenze («c lit or»)",
+     [(PY, 'links = "" if "ohne_links_gespreizt" in opt else "(?<![a-z0-9])"', 'links = ""'), (JS, "teile.push('(?<![a-z0-9])' + w.split('').join('[ -]?'));", "teile.push(w.split('').join('[ -]?'));")]),
+    ("S5 Regel: cj_name ohne «men's energy … oil» (Potenzöl hinter neutralem Namen)", [(REGEL, "|(?:men['’]?s?|male) ?(?:energy|vitality|enlarge?ment|enhance(?:ment|r)?|potency|delay|erection) ?(?:care )?(?:oil|spray|cream|gel|serum)s?", "")]),
+    ("S6 Regel: cj_name ohne Fesseln (restraints)", [(REGEL, "|(?:bed|bondage|door|wrist|ankle|thigh) ?restraints?", "")]),
+    ("S7 Regel: Schutz «(?<!bottle )» weg", [(REGEL, "(?<!bottle )nipple", "nipple")]),
+    ("S8 Regel: Handschellen ohne Paar-/Fessel-Bedingung (Polizei-Spielzeug gestoppt)", [(REGEL, "cuffs?(?=.*(?:couples?|lovers?|restraints?|bondage))", "cuffs?")]),
+    ("S9 Regel: Ausnahme «beton|concrete» weg", [(REGEL, '"nicht": "beton|concrete",', '')]),
+    ("S10 Durchsetzer: Entwurf auch ohne Sperr-Tags (alte Reihenfolge)", [(DS, '        if ue or not all(t in (n.get("tags") or []) for t in TAGS):   # ohne Sperr-Tag kein Entwurf', '        if False:   # ohne Sperr-Tag kein Entwurf')]),
+    ("S11 Durchsetzer: Tags werden nie nachgeholt", [(DS, '            return "tag_nachholen", ', '            return "schon_entwurf", ')]),
+    ("S12 Durchsetzer: GRENZFALL-Entschärfung trifft auch Entwürfe", [(DS, '    if p.get("status") != "ACTIVE":\n        return [], []\n', '')]),
+    ("S13 Durchsetzer: Entschärfen ohne Rücklesen", [(DS, '        if ue or any(t in tg for t in weg) or not all(t in tg for t in dazu) or n.get("status") != p.get("status"):', '        if ue:')]),
+    ("S14 Wache: nur 12 Treffer namentlich", [(PY, "        for g, t, w in rest[:60]:", "        for g, t, w in rest[:9]:")]),
+    ("S15 Wache: GRENZFÄLLE der Korrektur-Liste nicht mehr genannt", [(PY, '                elif p["id"] in betreiber:\n                    offen[p["id"]] = p.get("title") or ""', '                elif p["id"] in betreiber:\n                    pass')]),
+    ("S16 cj_gaps_import: Anlege-Tor entschärft", [(GAPS, "cjName: p.nameEn }); if (eg) {", "cjName: p.nameEn }); if (eg && 0) {")]),
+    ("S17 cj_gaps_import: Listen-Tor weg", [(GAPS, "        { const eg = istErotikCj(p.productNameEn || '', p.categoryName || ''); if (eg) {", "        { const eg = ''; if (eg) {")]),
+    ("S18 cj_autopilot: Anlege-Tor entschärft", [(AUTOP, "cjKategorie: d.categoryName || '' }); if (eg) {", "cjKategorie: d.categoryName || '' }); if (eg && 0) {")]),
+    ("S19 premium_import: Tor entschärft", [(PREM, "{ const eg = istErotik(name, 'Premium'); if (eg) {", "{ const eg = istErotik(name, 'Premium'); if (eg && 0) {")]),
+    ("S20 Kanarie umgedreht: «Date Night Würfel Spiel für Paare» soll Treffer sein", [(KAN, '"t": "Date Night Würfel Spiel für Paare", "typ": "Spielzeug & Spiele", "tags": [], "soll": false', '"t": "Date Night Würfel Spiel für Paare", "typ": "Spielzeug & Spiele", "tags": [], "soll": true')]),
+    ("S21 Urteil: «Intim-Pflegeserum» fehlt in der Repo-Kopie UND in den Korrekturen",
+     [(URT, '"gid": "gid://shopify/Product/15448824807809"', '"gid": "gid://shopify/Product/1"'), (KORR, '"alt": "GRENZFALL",\n   "neu": "ERWACHSENEN-WARE"', '"alt": "GRENZFALL",\n   "neu": "GRENZFALL"')]),
     # ── aus der ersten Fassung (16) ──
     ("Q1 JS ohne Kleinschreibung", [(JS, ".toLowerCase()\n", "\n")]),
     ("Q2 JS ohne ä→ae", [(JS, ".replace(/ä/g, 'ae')", "")]),
@@ -103,6 +129,13 @@ def kopie():
         os.makedirs(os.path.join(d, ordner))
         for e in os.scandir(os.path.join(R, ordner)):
             os.symlink(e.path, os.path.join(d, ordner, e.name))
+    # Runde 2: dropship/erotik-tor-2112/ (Urteil + Korrekturen) und dropship/cj_autopilot.mjs gehören zum Bau — ohne sie überspringt der Test
+    # den Datenabgleich und die Verdrahtung von cj_autopilot (sichtbar), die Mutanten S2/S3/S18/S21 blieben dann grün.
+    os.makedirs(os.path.join(d, "dropship", "erotik-tor-2112"))
+    for e in os.scandir(os.path.join(R, "dropship", "erotik-tor-2112")):
+        if e.is_file():
+            os.symlink(e.path, os.path.join(d, "dropship", "erotik-tor-2112", e.name))
+    os.symlink(os.path.join(R, AUTOP), os.path.join(d, AUTOP))
     for x in DATEIEN:
         z = os.path.join(d, x)
         os.unlink(z)
