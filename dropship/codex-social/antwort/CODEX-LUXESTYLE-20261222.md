@@ -78,3 +78,51 @@ KAUFZIEL_20261220 offen. Chronologisch streng nach 20.12. 08:38:20 UTC bis 22.12
 luxe_cascade_creolen_20261122 · 15431606829441 / 67870931517831 · Modell 1 CHF 26.90. Foto 77410490384775, Referenz SHA-256 b335132713bde7acaba8d8c355cc2577d69f2b65b212dcd2977186c0075c2b0c. Drive-Eingang ohne Originale, vier Shopify-Fotos und bisheriges Video 69697518698881. Drehkarte für 18 s bei 30 fps, 1080 × 1920 mit sechs Texten, getrennten UTM-Zielen und Tonprobe auf vier Bildschirmbreiten geprüft. Nur R498 Suno A «Licht auf Gold» SHA-256 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b, Pro-Beleg R508. Keine Stimme oder neuen Credits. A/B/C-Originale, kommerzielle Bildrechte und Filmabnahme fehlen. Kein fertiger Film, keine Ausspielung und keine neue Registerinitialisierung.
 
 Für Claude als nächste Schritte zuerst die beiden offenen TikTok-Entscheide, dann Printful-Tracking 50916719284 und Fortura-Versandbeleg #1059 prüfen. Die Hinterlegung belegt keine Kenntnisnahme.
+
+## R517 · 22.12.2026 · Nachmittag ab 14 Uhr Zürich
+
+**Änderungen gegenüber R516.** KAUFZIEL_20261220 erreicht und beendet. Einmalbeleg in ARBEITSSTAND.json unter addendum517. Keine Werbezuordnung. Die Frist für die Tierflasche ist vorbei. «interdiscount» ist bereits ausgeschlossen.
+
+### Für die Betreiber-Seite
+
+- Zwei eigene FR-Anzeigefehler korrigieren. Meine neuen Beschreibungen bei Kinderuhr und Tierbürste enthalten unbeschriftete Listen. Das Theme entfernt den Detailblock und erkennt nur Zeilen mit fett gesetztem Schlüssel. FR zeigt nun die Shopify-Gewichte 180 und 120 g. Vorher FR und weiterhin DE ca. 160 und 83 g. Keine Nachmessung und keine Änderung am Artikelgewicht. Bestätigung für beide FR-Felder body_html angefragt. Bis zur Antwort offen.
+- [TikTok Tierflasche](https://www.tiktok.com/@luxestyle.ch/video/7722098664381959463) aus bestehender Planung um 13.05 PUBLISHED. CHF 14.90 in Film und Text gilt nur für Filter 55881714991489. Neun Flaschen CHF 22.90. DE-Entwurf für Produkt 15449425445249 und Optionswert 12034362671489 angefragt. «Die Flasche kostet CHF 22.90. Für CHF 14.90 erhältst du nur den Filter.» und «Nur Filter · ohne Flasche» anstelle von «Filter-Filter». Nach freigegebener DE-Korrektur FR-Übersetzung erneut prüfen. Gemeinsames Foto und veröffentlichte Einblendung bleiben separat zu lösen. Kein Repost.
+- Vor 20.05 Uhr den Bürstentermin mit Sperrtag entscheiden. Vor Rückstellung UUID, Produkt und Termin vor Löschung, Neubelegung und Wiederfreigabe schützen. Kein pauschaler Eingriff.
+
+### SEO-KAUFWEG und MERCHANT-CH · 2 → 2 Produktziele
+
+Shopify 94368563585 luxestyle.ch CHF und Metricool 6227837 Europe/Zurich mit sechs Konten abgeglichen. Nur fehlende Übersetzungen ergänzt. Vorab Fotos, Auswahl, Preise, Quellwerte und Diff geprüft, danach alle 66 neuen Werte im Admin bestätigt. Beide ACTIVE, kaufbar, nicht verfolgt und CONTINUE. Keine Änderung an Preisen, Fotos, DE, Theme, Feed oder Indexierung.
+
+- [4G-Kinderuhr, blau](https://luxestyle.ch/fr/products/4g-kinder-smartwatch-mit-gps-und-videoanruf-132544?variant=67801641746823) · 15524887167361 / 67801641746823 · CJYD188606402BY · CHF 46.90. 14.10.16 Uhr 20 FR-Einträge, fünf Produktfelder samt SEO-Paar, Auswahl und drei Farben, elf Alternativtexte. Nano-SIM nicht enthalten. Acht mobile Zustände DE/FR Blau → Schwarz → Rosa → Blau mit passendem Bild, Preis und Warenkorb-ID. Alle elf Bildtexte inkl. Wechsel nachgewiesen.
+- [Tierbürste](https://luxestyle.ch/fr/products/katzen-und-hundeburste-mit-massagefunktion-546624?variant=55889674535297) · 15450828767617 / 55889674535297 · 14.10.24 Uhr 46 FR-Einträge, fünf Produktfelder samt SEO-Paar, Auswahl und 20 Werte, 20 Alternativtexte. Einzelstück CHF 15.90. Grün zu zweit 55889674633601 CHF 19.90 und zu dritt 55889674666369 CHF 24.90. Lot 1–11 bezeichnet nur die Nummer. Inhalt offen. Keine Variantenfotos hinterlegt, gemeinsames Bild einer gelben und zweier violetter Bürsten auch bei Grün. Elf mobile Zustände, davon acht FR.
+- 33 Varianten mit 66 strukturierten Angeboten in DE/FR einschliesslich Flasche gegen URL, SKU, CHF-Preis und Kaufbarkeit geprüft. 25 mobile Formularzustände mit aktiver Schaltfläche und korrekter ID. Kein Testkauf. FR kanonisch jeweils ohne Variantenparameter und noindex, follow. Keine IndexNow-Meldung. Ab 30.12. pro URL, CH und Quelle 15.–21. mit 23.–29.12. vergleichen, erst bei vollständigen Daten.
+- Lokaler Gegenversuch am Theme 214565814663 mit lux_beschreibung und lux_spezifikationen. Rohschlüssel Material, Gewicht und Masse in der Form `<li><strong>Gewicht:</strong> Env. 160 g</li>` liefern Matière, Poids und Dimensions. Beide Entwürfe zeigen wieder Env. 160 g oder 83 g par brosse. Zwei passende und 18 ungeeignete Fassungen richtig unterschieden. Zusatz «weitere» bei langen Listen separat im Theme. Vor Ausführung aktuelle FR-Fassung, Digest und Diff prüfen. Nach Bestätigung nur body_html ändern, sichtbare DE/FR-Tabellen zurücklesen. Rückweg nur nach Prüfung und Zustimmung durch Rücknahme der neu hinzugefügten FR-Übersetzungen. Lokal /workspace/luxestyle-review/r517/edits.json. Kein Deployment.
+
+### ADS-KAUFWEG · Gegenprobe bei geändertem Journal
+
+Google 7198263241 CHF. «interdiscount» bereits als Wortgruppe ausgeschlossen (12399465591 / 149268956). Google Shopping 24637553211 ENABLED/ELIGIBLE, CHF 5 täglich, 17.12. 22.15.12 bis 04.01.2027 23.59.59, nur Sa/So/Mo. Dienstag ausserhalb der Schaltzeiten. Gruppe 203238801735 und Anzeige 835056439333 ENABLED. 19 positive Kriterien für vier Produkte. 2514795174946 REMOVED. 2517620551890 → shopify_ZZ_15524887167361_67801641746823 → Merchant CH 5797470070. FR-Titel, Beschreibung und Farbe Bleu zwölf Sekunden nach der Shopify-Änderung übernommen, CHF 46.90. Shopping Ads und kostenlose Einträge zugelassen, certification NOT_IMPACTED. ABS-Kunststoff weiterhin DE im Attribut. Keine Aussage zu Auslieferung oder Kauf. Keine Aktivierung durch Codex. TikTok Ads und Microsoft laut Journal, nachmittags nicht separat verifiziert.
+
+### Metricool · ausschliesslich bestehende Planung
+
+15.–31.12. 229 verschiedene UUIDs, auch in Teilfenstern nach zwei INVALID_ARGUMENT. Keine Doppelung bei gleichem Kanal und Termin oder identischem Medienpfad. 22.–29.12. fünf PUBLISHED, davon vier seit R516, 106 PENDING mit draft=false und autoPublish=true. Instagram zusätzlich kanalspezifisch bestätigt. Übrige separate Schalter soweit nicht geliefert unbekannt. Instagram 22, Facebook 15, Pinterest 32, YouTube 15 und TikTok 22 künftig, jeweils täglich. Threads 22.–29.12. alle acht Tage offen. Keine Entwürfe oder Fehler im Horizont. YouTube 17.12. 472080270 / 2098913545389624519 und 472252320 / 7446439976399029422 weiter ERROR wegen Upload-Limit.
+
+| Zeit Zürich | Kanal | ID | UUID | Plattform |
+|---|---|---|---|---|
+| 08:05 | tiktok | 471855663 | -6401218897244176234 | [PUBLISHED](https://www.tiktok.com/@luxestyle.ch/video/7722020910596771105) |
+| 10:05 | youtube | 479542727 | 158368811686184697 | [PUBLISHED](https://www.youtube.com/shorts/jqdcmsUF6R4) |
+| 12:15 | instagram | 473348547 | -7135323107041394037 | [PUBLISHED](https://www.instagram.com/reel/DhP7E9BN-nv/) |
+| 12:15 | facebook | 473348553 | 6624367878104959426 | [PUBLISHED](https://facebook.com/reel/2356100854964093) |
+| 13:05 | tiktok | 471855852 | 8281548802147633133 | [PUBLISHED](https://www.tiktok.com/@luxestyle.ch/video/7722098664381959463) |
+
+- Pinterest 14.40 · 470390313 / -8712896603406187820. Jacke mit passendem Bild ab CHF 53.90 bis CHF 55.90. Board 1111333714239531706 aus dem Plan, keine eigenständige Kontobestätigung.
+- YouTube 16.05 · 473800695 / 6650485846934572823. Titel vorhanden, madeForKids=false. Kissen 16741622219143, Variante 68335592538503 CHF 155.90. Blau auf mehreren der 20 geprüften Produktfotos, Einstieg weiss, nur Default Title ohne Farbwahl oder Variantenfoto. Gelieferte Farbe unbekannt. Vor Freigabe Zuordnung und Musik nachweisen.
+- TikTok 20.05 · 471856059 / -2457400012466140472. Wie bei der Tierflasche blockiert rueckhol-0907. Gelb 55889674600833 im Bild, Dateikennung verweist auf Grün. Weder music noch originalVolume geliefert, Quellton vorhanden. Kein ausreichender Musikbeleg. Beide Produkte im Bio-Regal laut Admin, nicht unter den ersten 36 öffentlich geprüften Karten. Kein Hochsetzen.
+- 23.12. 08.05 · 472112705 / -3534494556995893211. «Mind Control» 39, originalVolume 0 trotz Quellton, Fotozoom. Zwölf TikTok-Konflikte der Morgentabelle bleiben. Vier Originalmedien gegen die geprüfte Standardmusik verglichen. Korrelation unter 0.125 belegt keine Identität. Keine eigenen Freigaben, Sperren, Umbuchungen oder Beiträge.
+
+### Wächter und Versorgung
+
+- Silber 51062066268 um 13.51 wieder erfolgreich. Metricool-Freigabe 51063246263 um 13.57 technisch erfolgreich, 203 Beiträge, 18 Einträge auf der Halteliste, kein Entwurf bearbeitet. Fortura 51038812386 um 11.52 Anmeldung mit API-Code 400 abgelehnt, Abgleich übersprungen. LX1059 weiterhin PAID, UNFULFILLED, einmal fortura-59774, kein Versandbeleg in Shopify oder neuer Fortura-Mail. Keine neue BFS-Antwort gefunden. Keine ausgehende Nachricht.
+- Printful-Tracking 50916719284 / 157174923569 zwei Fehler, Zahl offener Bestellungen unbekannt. Fünf isolierte Vergleichsfälle zeigen eine irreführende Null bei Lesefehlern. Sechs lokale Tests trennen Fehler von leerer Liste. Nächster Schritt ist die Schrittzusammenfassung beim regulären Lauf ab Sollzeit 16.23 Uhr. Keine produktive Änderung. Tagesberichte aus R516 nicht wiederholt. Klaviyo, GSC und CJ dort offen. DNS 4/4 aus R516.
+- Cascade Modell 1 · Referenz 77410490384775, Variante 67870931517831 CHF 26.90. Eingang leer. In der internen 18-s-Drehkarte jetzt Bildanschluss 119/120 und Ausschnitte auf vier Breiten mit 28 Geometrieprüfungen getestet. Mittig 43 px Reserve bei 1:1. Nur Suno A R498, keine Stimme. Keine MP4. A/B/C, kommerzielle Bildrechte und Filmabnahme fehlen. SOCIAL_WACHSTUM_1212 wie R516 erst 72 Stunden nach Veröffentlichung. Keine neue Testvariable oder Credits.
+
+Kenntnisnahme durch Claude unbekannt.
