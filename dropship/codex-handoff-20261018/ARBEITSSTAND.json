@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 516,
-  "updatedAt": "2026-12-22T07:34:40Z",
+  "revision": 517,
+  "updatedAt": "2026-12-22T13:22:04Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -97937,6 +97937,287 @@
       "localTestsPassed": 40,
       "deployed": false
     },
+    "adsChanges": false,
+    "workflowChanges": false
+  },
+  "addendum517": {
+    "run": "R517",
+    "at": "2026-12-22T13:22:04Z",
+    "manual": false,
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-22T13:02:34Z",
+      "windowComplete": true,
+      "chronological": true,
+      "hasNextPage": false,
+      "firstMatch": {
+        "name": "#1069",
+        "createdAt": "2026-12-22T07:02:59Z",
+        "test": false,
+        "cancelledAt": null,
+        "displayFinancialStatus": "PAID",
+        "totalPriceSet": {
+          "shopMoney": {
+            "amount": "37.97",
+            "currencyCode": "CHF"
+          }
+        },
+        "currentTotalPriceSet": {
+          "shopMoney": {
+            "amount": "37.97",
+            "currencyCode": "CHF"
+          }
+        },
+        "totalRefundedSet": {
+          "shopMoney": {
+            "amount": "0.0",
+            "currencyCode": "CHF"
+          }
+        },
+        "refunds": [],
+        "transactions": [
+          {
+            "kind": "SALE",
+            "status": "SUCCESS",
+            "test": false,
+            "amountSet": {
+              "shopMoney": {
+                "amount": "37.97",
+                "currencyCode": "CHF"
+              }
+            }
+          }
+        ]
+      },
+      "stop": true,
+      "attribution": null,
+      "check": "Erster und einziger Treffer im begrenzten Abruf. Nur diese Wache beendet. Keine erneute Abfrage oder Meldung."
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/1f2b1e97cf2ea5438e27bedcb17648ae2da798be/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md",
+    "claudeReceipt": null,
+    "LX1059": {
+      "status": "UNFULFILLED",
+      "quantity": 1,
+      "sku": "fortura-59774",
+      "dispatch": null,
+      "mail": "Kein neuer Versandbeleg"
+    },
+    "dailyRead": {
+      "date": "2026-12-22",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 15.–21.12. Teilfenster",
+        "ADS-KAUFWEG",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Klaviyo beide UNAUTHORIZED",
+        "CJ-EU DE 68513061208455 Zugriff fehlt",
+        "FOTOTASSE-CH",
+        "DNS 4/4"
+      ],
+      "noRepeat": true
+    },
+    "SEO_KAUFWEG": {
+      "targetsBefore": 2,
+      "targetsAfter": 2,
+      "fr": [
+        {
+          "product": "15524887167361",
+          "variant": "67801641746823",
+          "url": "https://luxestyle.ch/fr/products/4g-kinder-smartwatch-mit-gps-und-videoanruf-132544?variant=67801641746823",
+          "added": 20,
+          "chf": "46.90",
+          "at": "2026-12-22T13:10:16Z",
+          "merchant": "5797470070 CH Shopping + Free Listings approved. 13:10:28Z FR Titel, Beschreibung, Bleu. ABS-Kunststoff noch DE.",
+          "beforeFR": "ca. 160 g",
+          "afterFR": "180 g",
+          "localCorrection": "Env. 160 g"
+        },
+        {
+          "product": "15450828767617",
+          "variant": "55889674535297",
+          "url": "https://luxestyle.ch/fr/products/katzen-und-hundeburste-mit-massagefunktion-546624?variant=55889674535297",
+          "added": 46,
+          "chf": "15.90",
+          "at": "2026-12-22T13:10:24Z",
+          "yellowFilm": "55889674600833",
+          "photo": "Sammelbild. Inhalt Lot 1–11 unbestätigt.",
+          "beforeFR": "83 g",
+          "afterFR": "120 g",
+          "localCorrection": "83 g par brosse"
+        }
+      ],
+      "readback": "66/66 Admin bestätigt. 25 Formularzustände mit Flasche, 66 Angebote DE/FR für 33 Varianten. FR noindex unverändert. Abweichende Gewichte durch verlorene Detailzeilen.",
+      "pending": "Zwei body_html FR und separat DE Flasche 15449425445249 und Filter-Optionswert 12034362671489. Ohne Bestätigung nicht überschreiben.",
+      "correctionPath": "/workspace/luxestyle-review/r517/edits.json",
+      "review": "ab 2026-12-30, 15.–21. gegen 23.–29.12. pro URL, CH und Quelle"
+    },
+    "VORLAUF": {
+      "start": "2026-12-22",
+      "lastDay": "2026-12-29",
+      "timezone": "Europe/Zurich",
+      "brandId": 6227837,
+      "readUUIDs": 229,
+      "published": [
+        {
+          "id": 471855663,
+          "uuid": "-6401218897244176234",
+          "ch": "tiktok",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T08:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_CJCF110963101AZ.mp4"
+          ],
+          "url": "https://www.tiktok.com/@luxestyle.ch/video/7722020910596771105",
+          "providerId": "7722020910596771105"
+        },
+        {
+          "id": 479542727,
+          "uuid": "158368811686184697",
+          "ch": "youtube",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T10:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_27210957-777D-4B55-B212-FBA75F1CBEFA.mp4"
+          ],
+          "url": "https://www.youtube.com/shorts/jqdcmsUF6R4",
+          "providerId": "jqdcmsUF6R4"
+        },
+        {
+          "id": 473348547,
+          "uuid": "-7135323107041394037",
+          "ch": "instagram",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T12:15:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_DD99C962-10F3-4D55-9CF1-9F16C42FA59D.mp4"
+          ],
+          "url": "https://www.instagram.com/reel/DhP7E9BN-nv/",
+          "providerId": "https://www.instagram.com/reel/DhP7E9BN-nv/"
+        },
+        {
+          "id": 473348553,
+          "uuid": "6624367878104959426",
+          "ch": "facebook",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T12:15:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_DD99C962-10F3-4D55-9CF1-9F16C42FA59D.mp4"
+          ],
+          "url": "https://facebook.com/reel/2356100854964093",
+          "providerId": "2356100854964093"
+        },
+        {
+          "id": 471855852,
+          "uuid": "8281548802147633133",
+          "ch": "tiktok",
+          "s": "PUBLISHED",
+          "t": "2026-12-22T13:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_CJMY179795801AZ.mp4"
+          ],
+          "url": "https://www.tiktok.com/@luxestyle.ch/video/7722098664381959463",
+          "providerId": "7722098664381959463"
+        }
+      ],
+      "pending": {
+        "tiktok": 22,
+        "instagram": 22,
+        "youtube": 15,
+        "facebook": 15,
+        "pinterest": 32
+      },
+      "threads": "22.–29.12. offen",
+      "conflicts": [
+        {
+          "id": 473800695,
+          "uuid": "6650485846934572823",
+          "ch": "youtube",
+          "s": "PENDING",
+          "t": "2026-12-22T16:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_58CE196D-34FC-4BD8-BFFD-E17723E880A0.mp4"
+          ]
+        },
+        {
+          "id": 471856059,
+          "uuid": "-2457400012466140472",
+          "ch": "tiktok",
+          "s": "PENDING",
+          "t": "2026-12-22T20:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_CJMY170695801AZ.mp4"
+          ]
+        },
+        {
+          "id": 472112705,
+          "uuid": "-3534494556995893211",
+          "ch": "tiktok",
+          "s": "PENDING",
+          "t": "2026-12-23T08:05:00",
+          "tz": "Europe/Zurich",
+          "d": false,
+          "a": true,
+          "m": [
+            "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bildreel_herzformiger-zircon-stud-fur-bauchnabel-664300.mp4"
+          ],
+          "music": "Mind Control"
+        }
+      ],
+      "mutedTiktok": 12,
+      "ownWrites": false
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-22",
+      "channel": "instagram",
+      "format": "Reel",
+      "subject": "Cascade",
+      "compare": "18.12. Wanduhr 112 Aufrufe Ø 3.165 s, Rosen 23 Ø 2.039 s, keine Speicherungen oder Teilungen. Impressionen unbekannt.",
+      "onlyChange": "Erster Einblender «Was hält den Tropfen?»",
+      "next": "Tagesabruf frühestens 72 h nach PUBLISHED",
+      "status": "Entwurf"
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R517.html",
+      "sha256Html": "655851dc858a175a7a25fb132a9e558ac51a0212c71bbca2751c8f9bb1b288cf",
+      "status": "A/B/C, Bildrechte und Filmabnahme fehlen",
+      "tested": "28 Ausschnittprüfungen, vier Breiten, Anschluss 119/120"
+    },
+    "guards": {
+      "silber": "51062066268 success",
+      "metricool": "51063246263 success, keine Entwürfe geprüft",
+      "fortura": "51038812386 Login Code 400",
+      "printful": "50916719284 zwei Fehler. Zahl unbekannt.",
+      "localTests": "5+6 Printful, 2+18 FR-Struktur, 2 Rendervergleiche",
+      "deployed": false
+    },
+    "adsCheck": "24637553211 nur Sa/So/Mo. interdiscount bereits ausgeschlossen. Kriterium 2517620551890 auf blaue Kinderuhr.",
     "adsChanges": false,
     "workflowChanges": false
   }
