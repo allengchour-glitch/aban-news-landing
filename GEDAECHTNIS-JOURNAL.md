@@ -20,6 +20,11 @@
 
 
 
+## 🔤 22.12.2026 · Neuimport-Titel: falsches Geschlecht und Halbenglisch (2026-12-22)
+81 von 9'890 Importen (14 Tage) mit regelbar erkennbarem Fehler → 8; mit Besuchen 131 → 19. 200 Titel berichtigt, alle Hauptbilder gesichtet, Tor `lib/titel_grammatik_tor.mjs` in 3 Importern, Wächter NEUIMPORT-TITEL. Bericht `dropship/neuimport-titel-2212/BERICHT.md`.
+- **Lehre:** Ein nur gebeugter Titel kann weiter die falsche Ware nennen (20 von 200: «Satin-Top» war ein Paillettenkleid) → bei Titelläufen immer das Hauptbild ansehen. Ein Nomen vor einem Nomen («Getränkehalter Set») darf nie als Adjektiv gelten.
+- Reizwäsche 16811577442695 bleibt aktiv (Hausregel: Dessous = Grenzfall), trägt `google-gesperrt-adult`.
+
 ## 📢 22.12.2026 · Werbe-Wache 09:53 UTC (2026-12-22)
 ADS: eingeschaltet CHF 30.00/Tag (Deckel 30), gestern CHF 2.85/10 Klicks/0 Käufe. Der Microsoft-Import hat die Google-Kampagne sauber gespiegelt: 19 Produktgruppen (0.39), alte Gruppen weg, Sa/So/Mo, Ende 04.01., Ausschlussliste, eigene Klick-Kennung (`utm_source=bing`). Nichts geändert. 11 Sitzungen `test-2612` vor dem Start der TikTok-Kampagne (kein Spend) = Prüfaufrufe von TikTok, bei der Auswertung ab 27.12. abziehen. **#1069 kam über ChatGPT** (erster und letzter Besuch). Routine-Text auf Deckel 30 gebracht.
 
