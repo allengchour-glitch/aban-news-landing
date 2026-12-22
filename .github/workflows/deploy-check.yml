@@ -72,6 +72,8 @@ jobs:
         run: node spiele-dev/tools/gitarre-livebegleiter.test.mjs
       - name: Gitarrenstudio, Griffplan pruefen (verteiltes und gemischtes Ueben)
         run: node spiele-dev/tools/gitarre-griffplan.test.mjs
+      - name: Gitarrenstudio, Plektrum und Zupfhand pruefen (Spitze trifft die Saite zum Ton)
+        run: node spiele-dev/tools/gitarre-plektrum.test.mjs
       - name: Gitarrenstudio, Daniel-Sprachpakete pruefen
         run: node automation/gitarre_daniel_bauen_test.mjs
       - name: Gitarrenstudio, ganze Stücke pruefen

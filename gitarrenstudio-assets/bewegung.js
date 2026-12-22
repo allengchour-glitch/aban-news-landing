@@ -644,6 +644,13 @@ window.Handbild=(()=>{
     else paint();
   }
   // Den vorhandenen Renderer ausleihen. Im Trainer pausiert die Hauptansicht.
+  // Schräg von der Halsseite: Fingerkuppen bzw. Plektrum und Saiten sind
+  // zugleich zu sehen. Von vorn zeigen die Finger auf die Kamera.
+  function handblick(plektrum,nah){
+    const mitte=plektrum?[11.6,.1,2]:[11,.5,2.2];
+    return plektrum?{yaw:-.75,pitch:.13,mitte:nah?[12.9,.8,1.8]:mitte,breite:nah?13.5:19,hoehe:nah?10.5:14.5}:
+      {yaw:-.62,pitch:-.31,mitte:nah?[11.8,-.6,1.8]:mitte,breite:nah?13:20,hoehe:nah?9.5:15.5};
+  }
   function griffplatz(ziel){
     if(!scene&&window.Nah)show('lehrer',false,true);
     if(ausgeliehen||!scene||!anzeige||!canvas.parentNode)return null;
@@ -661,9 +668,11 @@ window.Handbild=(()=>{
         const links=Links.pose(von,nach,mix);
         const hit={from:von,to:nach,mix,...spiel?.anschlag};
         const griffProjektion=anzeige.zeigePunkte(blick,hit,!!tippen,blick==='rechts'&&!spiel,mix>0&&mix<1,tippen,fokus);
-        const hand=spiel?.hand||(blick==='rechts'&&zupfer?Rechts.zupfen(zupfer,zupfer.phase,zupfer.speed):rechts);
+        const hand=spiel?.hand||(blick==='rechts'&&zupfer?zupfer.plektrum?Rechts.plektrum(zupfer.plektrum,zupfer.danach,zupfer.seit,zupfer.bis):
+          Rechts.zupfen(zupfer,zupfer.phase,zupfer.speed):rechts);
         scene.draw(blick,hand,links,{time:zupfer?.phase||0,beat:0,speed:zupfer?.speed||1,reduce:reduce.matches,
-          continuous:!!klang,klang,tonspur:spur,makro:nah,griffProjektion,...spiel?.koerper,
+          continuous:!!klang,klang,tonspur:spur,makro:nah,griffProjektion,
+          handblick:blick==='rechts'&&!spiel?handblick(hand.plektrum,nah):null,...spiel?.koerper,
           bewegung:reduce.matches?null:spiel?.koerper.bewegung});
       },
       freigeben(){
