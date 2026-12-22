@@ -50,3 +50,20 @@ Zurückgezogen (Planer gelöscht, Slots offen, nachgelesen 0 übrig): 8 Pins mit
 479588441, 479592881, 479593440), 1 Pin Brosche mit unbelegter Silber-Angabe (479579076), 1 Bild-Reel auf YouTube (479571453).
 Bestätigt: Preise und ACTIVE aller Produkte 29.12.–04.01. gegen die Admin-API, TikTok-Kampagnen beide ausgeschaltet, Spark-Video-ID gleich dem Ausreisser.
 Einschränkung: 201 Warenkörbe der 30 Tage haben keine Herkunft (referrer leer); «kein Warenkorb» gilt für die zugeordneten Sitzungen.
+
+## Umsetzung 22.12. ~00:00–02:00 UTC (Spur social)
+**1. Social-Tor.** Eine Regel `automation/data/social_tor.json` (Zwillinge `lib/social_tor.mjs` / `social_tor.py`): Hallux/Zehenspreizer, Mikrostrom/3D-Augengerät, Damenrasierer/Rasierklingen, Kostüme, dazu `klingenregel` (Handklingen) und Sperr-Tags. Eingehängt in `lib/social_pause.mjs` (alle Zeilen-Poster), TikTok/YouTube/IG-Poster am Live-Produkt, Pin-Poster, Pin-Queue-Bauer, Metricool-Queue, Reel-Motor, Bild-Reels und Vorlauf-Prüfer. Kanarien 12 gesperrt / 14 frei (u. a. Türklingel, Fusselrasierer, Herzfrequenzmesser), Mutanten 11/11 rot, py = js auf 1142 Zeilen; `--pruefen`: 329 Slots, keine Befunde. Tests in `tools/taegliche_pruefungen.py`.
+- «Astschere» (YouTube 25.12., 474627523): kein Treffer (`klingenregel`: Schere = Gerät, keine Handklinge) → nicht ersetzt.
+
+**2. Abwechslung.** `lib/familie_abstand.mjs`: höchstens 1 Video je Produktfamilie und Tag/Kanal, 2 in 3 Tagen, gegen den Vorlauf-Plan; im Poster, den der Vorlauf mit PUBLISH_AT startet. Ersetzt: TikTok 29.12. 20:05 und 30.12. 20:05 (Diamond Painting) durch «Rollball für Katzen» (479655531) und «LED-Schranklicht» (479656155). Offen (kein Ersatzvideo mehr): TikTok 04.01. 13:05 (389185) und der zweite YouTube-DP am 28.12.
+
+**3. Video-Nachschub.** Ursache: Der Motor lief; der 7-Tage-Vorlauf belegt jedes fertige Reel sofort (00:00 UTC: 0 ready, 22 offene Video-Slots), dazu 3 Reels je Lauf und Ausschuss (Fremdtext, zu kurze Quelle, Jury). Handlauf mit Themenfilter (`NUR_TITEL_RE`, `MAX_BAU`, `OHNE_GIT`): 15 gebaut, **11 geprüft gut** (Kontaktbogen), 3 nach Sichtprüfung zurückgezogen (Thermosflasche und Aurora-Projektor mit Fremdtext, Pinsel-Reiniger mit Fremdgrafik), 1 Produkt inzwischen nicht aktiv. Der Vorlauf hat sie sofort verplant: TikTok und YouTube ohne offene Slots, IG/FB noch 12. Runner `BATCH` 3 → 5 (wirkt ab nächstem Neustart).
+
+**4. Brosche «Kollege».** CJ-Datenblatt: Material «Metal» (im Beschreibungstext daneben «Silver», kein Feingehalt). Shop: Beschreibung und Suchtext auf «silberfarben, Metall», Google-Feld Material «Silber» → «Metall»; Sicherung `dropship/_brosche_material_2212/sicherung.json`, zurückgelesen.
+
+**Nebenbefunde:** Produkttitel «Thermobeker …» (Tippfehler, YouTube 30.12. geplant). Manche Hooks «Geschenk unter CHF 100» bei Ware unter CHF 30 (Anlass-Hook nimmt die teuerste Variante).
+
+### Nachprüfung 22.12. ~02:15 UTC (unabhängiger Prüfer)
+- Tor nachgeschärft (`data/social_tor.json`): «Zehenspreizer … Hallux Valgus» rutschte durch, sobald «Pediküre» danebenstand; «Rasierer für Damen/Frauen», «Lady Shaver» fehlten; «Zehentrenner-Sandalen» (Schuhe) waren zu Unrecht gesperrt. Jetzt Kanarien 15 gesperrt / 16 frei, Mutanten 14/14 rot, py = js.
+- Diamond Painting liegt an **drei** Stellen über der Abwechslungsregel, nicht an zwei: TikTok 29./30./31.12. (3 in 3 Tagen, Eintrag 479561810 am 31.12. wurde aus dem Planer übernommen), TikTok 04.01. (08:05 und 13:05), YouTube 28.12. (10:05 und 16:05). Kein fertiges Ersatzvideo da, darum stehen gelassen.
+- Neue Slots werden geprüft; bestehende Einträge und übernommene («adoptierte») nicht rückwirkend.

@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (01:44 UTC)",
-   "letzter_versuch": "2026-12-22T01:44:05Z",
+   "grund": "Vorrat leer (01:59 UTC)",
+   "letzter_versuch": "2026-12-22T01:59:36Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:44:05Z",
+   "reserviert_um": "2026-12-22T01:59:36Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 1
@@ -3248,16 +3248,16 @@
   "reel_igfb-20261228T1715": {
    "basis_utc": "2026-12-28T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (01:44 UTC)",
+   "grund": "Vorrat leer (01:59 UTC)",
    "handle": "biss-hundespielzeug-tumbler-verstellbar-815488",
    "handles": [
     "biss-hundespielzeug-tumbler-verstellbar",
     "biss-hundespielzeug-tumbler-verstellbar-815488",
     "pid:16820008518023"
    ],
-   "letzter_versuch": "2026-12-22T01:43:54Z",
+   "letzter_versuch": "2026-12-22T01:59:25Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T01:43:54Z",
+   "reserviert_um": "2026-12-22T01:59:25Z",
    "status": "offen",
    "termin_utc": "2026-12-28T17:15:00Z",
    "versuche": 0
@@ -6066,6 +6066,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-22T01:54:34Z",
+ "stand": "2026-12-22T01:59:44Z",
  "version": 1
 }
