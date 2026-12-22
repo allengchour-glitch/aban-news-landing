@@ -24870,3 +24870,23 @@ magnetisches-multifunktions-handy-ladegerat-628800	2411070802431629000	7	7.53	ok
 farbgel-frosted-sealing-layer-15-ml-499072	1392369093662871552	3	5.48	ok	landeseite
 usb-2-0-hub-605700	2411060740141605900	7	5.51	ok	landeseite
 auto-zigarettenanzunder-mit-usb-type-c-629100	2411040925061629400	16	7.43	ok	landeseite
+niedliches-pluschtier-kissen-686464	1526116880661098496	16	11.31	ok	landeseite
+digital-bedruckte-flanelldecke-415424	1523572992763244544	16	13.06	ok	landeseite
+nagelverlangerungs-set-mit-kristallgel-918272	1384704709859872768	3	12.60	ok	landeseite
+vollautomatisches-auto-und-fahrzeugladegerat-602500	2410260607051602600	0	-	KEINE CH-Option → DRAFT	landeseite
+glasklares-epoxyharz-fur-nagel-und-schmuckdesi-445696	1374172895634395136	3	10.73	ok	landeseite
+tatami-bay-window-sofa-bezug-115584	1514490964776333312	16	16.68	ok	landeseite
+batterieladegerat-und-reparaturgerat-furs-auto-606800	2410260350281607000	7	11.68	ok	landeseite
+cartoon-nagelgel-3er-set-fur-nagelverlangerung-838144	1367076802597621760	3	8.91	ok	landeseite
+sanda-brustschutz-fur-boxtraining-600200	2511141121371600400	16	14.67	ok	landeseite
+sitzkissen-burger-pommes-269120	1514183489304932352	16	14.08	ok	landeseite
+metall-nagelkleber-fur-spiegelglanz-effekte-975424	1357595077605724160	3	5.03	ok	landeseite
+ps5-wireless-controller-ladestation-mit-rgb-li-612400	2410210901231612600	7	10.34	ok	landeseite
+fashion-multicolor-nagelverlangerungs-gel-set-010432	1356451950345981952	3	5.67	ok	landeseite
+fitness-gurtel-fur-klimmzug-training-600500	2511060645541600700	16	12.07	ok	landeseite
+elastischer-sofabezug-four-seasons-374272	1511975755130089472	16	12.15	ok	landeseite
+mini-vortex-mischer-fur-nagellack-gele-ea08d8	58BB6CAF-4734-4E2C-81F1-48D4DA181193	16	13.45	ok	landeseite
+bauchmuskelrad-mit-automatischem-rebound-611200	2511030332481611400	11	35.41	ok	landeseite
+kissenbezug-aus-baumwolle-mit-stickerei-200896	1511884460713848832	16	8.10	ok	landeseite
+nail-art-anhanger-set-mit-perlen-quasten-601500	2510270757131601800	16	5.00	ok	landeseite
+3-in-1-kabelloses-ladegerat-mit-geheimfach-605300	2410150911221605600	7	11.94	ok	landeseite

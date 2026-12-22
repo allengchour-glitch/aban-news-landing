@@ -5710,3 +5710,6 @@
 16822292218247	Farbe:3+Ausführung:2:6	2026-12-22	elektrischer-handtuchwaermer-aus-edelstahl-654700
 16822292185479	Farbe:2:2	2026-12-22	armband-aus-edelstahl-640800
 16822291923335	Modell:4:4	2026-12-22	mehrlagige-halskette-aus-titanstahl-657800
+16822291792263	Ausführung:6:6+ki	2026-12-22	elektrischer-handtuchwarmer-aus-edelstahl-601700
+16822291071367	Farbe:2+Grösse:3:6+ki	2026-12-22	bademantel-aus-reiner-baumwolle-637100
+16822290841991	Grösse:3:3	2026-12-22	waffel-textur-badrobe-orange-ultra-dick-631600
