@@ -38,25 +38,30 @@ def cj():
     def ruf(pfad, params):
         takt(); d = cj_konto2("https://developers.cjdropshipping.com/api2.0/v1" + pfad + "?" + urllib.parse.urlencode(params)) or {}
         return d.get("code"), d.get("data"), str(d.get("message") or "")
-    fertig = {r["sku"] for r in lies("cj.jsonl") if r["code"] in (200, 1602002) or "removed" in r.get("msg", "")}
-    n = sum(r.get("rufe", 1) for r in lies("cj.jsonl"))
-    with open(P("cj.jsonl"), "a", encoding="utf-8") as f:
-        for r in lies("roh.jsonl"):
-            sku = ((r["variants"]["nodes"] or [{}])[0].get("sku") or "").strip()
-            m = re.match(r"^CJ-(\d{10,}|[0-9A-F]{8}-[0-9A-F-]{20,})", sku, re.I); v = re.match(r"^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{4,}?)(?:-.*)?$", sku, re.I)
-            if sku in fertig or not (m or v):
-                continue
-            if n >= MAXCJ:
-                print("Deckel erreicht"); break
-            c, d, msg = ruf("/product/query", {"pid": m.group(1)} if m else {"variantSku": v.group(1)}); n += 1; rufe = 1
-            d = d if isinstance(d, dict) else {}
-            if int(c or 0) == 16900500:
-                print("PAUSE: CJ-Punkte leer"); break
-            f.write(json.dumps({"sku": sku, "code": int(c or 0), "msg": msg[:80], "rufe": rufe, "name": d.get("productNameEn"), "kat": d.get("categoryName"),
-                "material": d.get("materialNameEnSet") or d.get("materialNameEn"), "gewicht": d.get("productWeight"), "text": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", d.get("description") or ""))).strip()[:700],
-                "varianten": [x.get("variantKey") for x in (d.get("variants") or [])][:12]}, ensure_ascii=False) + "\n"); f.flush()
-            fertig.add(sku)
-    print("CJ-Aufrufe gesamt", n, "· SKUs", len(fertig))
+    import cj_sku, threading
+    led = lies("cj.jsonl"); fertig = {r["sku"] for r in led if r["code"] == 200 or r.get("rufe", 1) > 1}
+    zaehler = [sum(r.get("rufe", 1) for r in led)]; schloss = threading.Lock(); ende = threading.Event()
+    offen = [s for s in dict.fromkeys(((r["variants"]["nodes"] or [{}])[0].get("sku") or "").strip() for r in lies("roh.jsonl")) if s not in fertig and cj_sku.abfrage(s)]
+    print(len(offen), "SKUs offen,", zaehler[0], "Aufrufe bisher", flush=True)
+
+    def eins(sku):
+        fragen = [cj_sku.abfrage(sku)] + ([("productSku", cj_sku.stamm(sku))] if cj_sku.stamm(sku) else [])
+        rufe = 0
+        for feld, wert in dict.fromkeys(fragen):
+            with schloss:
+                if ende.is_set() or zaehler[0] >= MAXCJ: return
+                zaehler[0] += 1
+            try: c, d, msg = ruf("/product/query", {feld: wert})
+            except SystemExit: ende.set(); return
+            rufe += 1
+            if int(c or 0) == 200: break
+        d = d if isinstance(d, dict) else {}
+        z = json.dumps({"sku": sku, "code": int(c or 0), "msg": msg[:80], "rufe": max(rufe, 1) if int(c or 0) == 200 else 2, "name": d.get("productNameEn"), "kat": d.get("categoryName"),
+            "material": d.get("materialNameEnSet") or d.get("materialNameEn"), "gewicht": d.get("productWeight"), "text": text(d.get("description"))[:700],
+            "varianten": [x.get("variantKey") for x in (d.get("variants") or [])][:12]}, ensure_ascii=False)
+        with schloss, open(P("cj.jsonl"), "a", encoding="utf-8") as f: f.write(z + "\n")
+    with cf.ThreadPoolExecutor(4) as ex: list(ex.map(eins, offen))
+    print("FERTIG CJ: Aufrufe gesamt", zaehler[0], "· Konto leer" if ende.is_set() else "", flush=True)
 
 
 def text(h):

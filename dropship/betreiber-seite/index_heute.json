@@ -1,48 +1,49 @@
 {
- "datum": "2026-12-21",
- "runde": "Index-Runde 21.12. (Teil 2)",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 21.12. (Teil 2))",
+ "datum": "2026-12-22",
+ "runde": "Index-Runde 22.12.",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 22.12.)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Abendkleider & Cocktailkleider",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ZmpIN-dN2N2cAgTo1ooSyg&utm_medium=link&utm_source=api"
+   "label": "1. Pailletten-Kleid für Silvester",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=KaWgOkPsEwtI6vEzxq1OZQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Fitness-Tracker ActiveBand",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=WDhNjhCKnsvelZooBAX18Q&utm_medium=link&utm_source=api"
+   "label": "2. Langes Abendkleid mit V-Ausschnitt",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=4UfZiP-hDNnVL8ddQkorZw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Wecker & Lichtwecker",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=TG0vkxdXlvo4rSWmwvDNaQ&utm_medium=link&utm_source=api"
+   "label": "3. Aufbewahrungs- & Vakuumbeutel",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=NoiDbvTIyzsGGKQhH2ziQw&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Satin- & Chiffonkleider",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=xDeiDUVfTpIpSkwaY29QDQ&utm_medium=link&utm_source=api"
+   "label": "4. Yoga & Fitness",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=MRd3NZANluMooXNkCZ_l0A&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Sport-Chronograph Herrenuhr",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=aJVnIa3qzJ_g48vTC4fYIg&utm_medium=link&utm_source=api"
+   "label": "5. Ratgeber Home-Gym-Starter-Set",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=6MQSgGfzjP-6jnN_-3zQWA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Massagekissen für Gesichtsliege",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=GoQ10y4aIiuGkxMreb2a8w&utm_medium=link&utm_source=api"
+   "label": "6. Damen-Smartwatch mit Telefonie",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=wik-WfwJxu36x-AKYO130Q&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Haltungsgurte & Rückenstützen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=vTaxpHB1-V0fabEQTStDRA&utm_medium=link&utm_source=api"
+   "label": "7. 4G-Kinderuhr mit GPS",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=0s59f3TCQ6DK6WBXVd3-bA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Hausschuhe & Slipper",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=oravkCiJV7XqAXel-qyGkQ&utm_medium=link&utm_source=api"
+   "label": "8. Damen-Jacken & Mäntel",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=a8B9vCzlpX69RuHZpMiNgA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Springseil mit Doppellager",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=mD3OnoCi-lVXFoCMcKCcEw&utm_medium=link&utm_source=api"
+   "label": "9. Beheizbare Winterjacke",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=t-Hqi6iH0sDvwhJzq5y7Cg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "10. Fleece-Bademantel mit Kapuze",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=_wVTdcNzQdPJRQdERqDE1Q&utm_medium=link&utm_source=api"
+   "label": "10. Sonnenaufgangs-Wecker",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=AX6CbnSzHWGhd8LbxbCXRQ&utm_medium=link&utm_source=api"
   }
- ]
+ ],
+ "haken": "index_2026-12-22"
 }
