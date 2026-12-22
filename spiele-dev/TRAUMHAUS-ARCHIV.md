@@ -8,13 +8,13 @@ Bis dahin gilt: **keine neue Runde beginnen.** Wer hier etwas ändern will, frag
 
 ## Was es ist
 
-`traumhaus.html` (1,67 MB, eine einzige IIFE) plus `js/traumhaus-stadt.js`, `-sicht.js`,
+`traumhaus.html` (1,7 MB, eine einzige IIFE) plus `js/traumhaus-stadt.js`, `-sicht.js`,
 `-stadtbild.js`, `-missionen.js`, `-profil.js` und die zugehörigen CSS-Dateien. Eine Stadt- und
 Lebenssimulation: Grundstück bebauen, Stadt erkunden, Auto fahren, Aufträge erledigen, ÖV benutzen,
 Rennen fahren, Koop bis vier Spieler.
 
-Grösstes Spiel des Hauses und das einzige mit eigenem Werkzeugkasten: **113 Messprogramme** unter
-`spiele-dev/tools/` (`th-*.mjs`) und **40 Sonden** unter `spiele-dev/tools/sonden/`.
+Grösstes Spiel des Hauses und das einzige mit eigenem Werkzeugkasten: **108 Messprogramme** unter
+`spiele-dev/tools/` (`th-*.mjs`) und **51 Sonden** unter `spiele-dev/tools/sonden/` (gezählt 22.12.).
 
 ## Letzter Stand
 
@@ -43,8 +43,8 @@ Davor, alle gemessen und live (Einzelheiten in `CLAUDE.md`, Dezember-Blöcke):
    Prioritätenliste und immer noch unbeantwortet.
 2. **Drei benannte Reststellen auf Viertelwegen**: Parklaternen im Freizeitpark, Gewächshäuser aus
    `hofausbau`, `th19_eishalle` auf dem Nachbar-Anschluss. Danach war `th25` Flughafen vorgesehen.
-3. **Neun Quartiere ohne Parzellen** — Zoo, Flughafen, Technikpark und Chilbiplatz haben leere
-   Plattenteile; dort stehen teils von Hand gesetzte Dinge, darum je Quartier prüfen.
+3. **Sechs Quartiere ohne Parzellen**: Zoo, Flughafen, Technikpark, Bauernhof, Camping und
+   Freizeitpark. Dort stehen teils von Hand gesetzte Dinge, darum je Quartier prüfen.
 4. **Überschneidungen in der Höhe** (Dächer, Vordächer) misst `th-ueber` nicht.
 5. **Riesenbäume** haben keinen Kollisionskasten, ihre Krone ist grossteils braun eingefärbt.
 6. **Sonnmatt** hat keine Quartiermitte und keine Bewohner mit Alltag; die Strasse endet im Osten
@@ -53,6 +53,15 @@ Davor, alle gemessen und live (Einzelheiten in `CLAUDE.md`, Dezember-Blöcke):
 8. **Prüftor `th-alle --schnell`** meldet dauerhaft zehn von elf: rot ist nur «Linien», und das ist
    auf `main` genauso. Kein Befund, aber auch kein blinder Fleck weniger — das Werkzeug findet
    schlicht keine Markierung.
+
+## Offene Entwürfe
+
+Drei Pull Requests anderer Claude-Sitzungen liegen seit Mitte Dezember als Entwurf. Beim Wiederaufnehmen
+zuerst entscheiden, ob sie hineinkommen:
+
+- **#3404** Missionen sichtbar im Einstieg, Rennknopf je nach Entfernung
+- **#3419** Wiese und Umland grün statt blassgrau
+- **#3420** Auto hält an Baum und Mast über die ganze Wagenbreite
 
 ## Fallen, die Geld gekostet haben
 
