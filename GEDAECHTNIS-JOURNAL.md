@@ -20,6 +20,10 @@
 
 
 
+## 🔁 22.12.2026 · Laufende Workflows (für die Wiederaufnahme nach einem Neustart)
+- Index-Runde 22.12.: Run-ID `wf_4da70e1c-da2` (04:41 UTC, `.claude/workflows/index-runde.js`). Haken 21.12.: keiner gesetzt; Nachmessung: nichts fällig.
+- Ein-Wort-Titel: Run-ID `wf_62151e74-d3c` (04:31 UTC, Sitzungsordner `workflows/scripts/einwort-titel-2212-wf_62151e74-d3c.js`).
+
 ## 🔒 22.12.2026 · Keepalive lief nach jedem Neustart doppelt: acht statt vier CJ-Runner (2026-12-22)
 Nach einem Container-Neustart starten der Hook (`autostart.sh`) und Sekunden später die Stunden-Routine dasselbe `engine_keepalive.sh`. Beide zählten «0 Runner» und starteten je vier (04:15 UTC gemessen; die vier überzähligen beendet). Hook und Aufseher prüfen vorher per ps, die Routine nicht. **Jetzt Sperre im Skript selbst:** `flock -o` (kein Kind erbt den Deskriptor); der zweite Lauf startet nichts und druckt STAND + BESTELLUNGEN; hängt der Halter > 40 min, läuft er trotzdem. Test in `engine_keepalive_test.sh`, täglich. Nebenbefund: ein laufendes Bash-Skript nie an Ort überschreiben (Bash liest nach Position weiter) → Datei daneben schreiben und umbenennen. CJ-Guthaben jetzt $2290.70 (Überweisung angekommen).
 
