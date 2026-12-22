@@ -977,3 +977,4 @@
 2026-12-22T23:48:50.841Z	luxe-epic-winter.wav	19.32	haustier	cjreel-CJJT170504001AZ	stimme:nein	anteil		ab:A
 2026-12-22T23:51:02.901Z	luxe-epic-warm.wav	49.67	allgemein	cjreel-CJJT168983901AZ	stimme:nein	anteil		ab:A
 2026-12-22T23:53:25.900Z	luxe-epic-fantasy.wav	39.18	kinder	cjreel-CJYZ122681901AZ	stimme:nein	anteil		ab:B
+2026-12-22T23:55:26.937Z	mixkit-majestic-475.mp3	49.75	kueche	cjreel-CJJT171409601AZ	stimme:nein	anteil		ab:B
