@@ -69,7 +69,9 @@ KANARIEN = [("Keramik-Futternapf für Katzen", "Stein", True), ("Keramikschüsse
     ("T-Shirt aus Baumwolle", "Stoff", False), ("Vase aus Glas", "Sonstiges", False), ("Uhr mit Lederarmband", "Metall", False),
     ("Gemüseschneider mit Edelstahlklingen", "Kunststoff", False), ("Lederstempel-Set", "Metall", False), ("Keramikschale mit Glasur", "Stein", True),
     ("Holzfeuchtigkeitsprüfer mit LCD", "Kunststoff", False), ("Männer-Rucksack aus PU-Leder", "PU-Leder", False), ("Herren-Lederstiefel", "Kunststoff", True),
-    ("Silikonform für Kuchen", "Kunststoff", False), ("Fledermaus-Lampe", "Kunststoff", False)]
+    ("Silikonform für Kuchen", "Kunststoff", False), ("Fledermaus-Lampe", "Kunststoff", False),
+    ("Tasche im Leder-Look", "Polyester", False), ("Uhr mit blauem Glas", "Metall", False), ("Rock aus veganem Leder", "Baumwolle", False),
+    ("PU-Tasche, Leder, schwarz", "PU-Leder", False), ("Napf, Keramik, Holz", "Keramik", False)]
 
 
 def main():

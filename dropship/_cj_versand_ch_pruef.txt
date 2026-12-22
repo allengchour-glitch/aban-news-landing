@@ -25280,3 +25280,11 @@ nagel-fototherapie-gel-7db321	8D2A63FD-273A-4196-813F-1D5E5257A881	3	12.43	ok	la
 oktopus-plusch-hundespielzeug-816064	1716304623348228096	16	8.35	ok	landeseite
 mehrfarbiges-nagelmodellage-gel-32f7ab	1E41258C-8DE6-4B96-83E7-EE778027C76A	3	7.98	ok	landeseite
 plusch-katzenspielzeug-mit-katzenminze-513792	1707959838036205568	1	6.72	ok	landeseite
+nail-basic-gel-set-df9dbc	1766039176572579840	3	8.36	ok	landeseite
+plusch-elefant-handyhullen-hundespielzeug-171776	1706905791367749632	16	5.39	ok	landeseite
+gel-nagellack-fur-feine-linien-3er-set-5bb7e8	284C08D0-DE08-4F43-93D7-7767F3902E10	16	4.66	ok	landeseite
+usb-fahrradlicht-mit-3-leds-9be591	7AC65CD0-8344-467F-9FAC-D44BFBFA280A	7	10.87	ok	landeseite
+hunde-pluschtier-mit-beissring-569344	1702616383508455424	16	7.17	ok	landeseite
+interaktives-plusch-hundespielzeug-mit-sound-587648	1697792021529890816	16	6.56	ok	landeseite
+smartes-velo-frontlicht-set-mit-sensor-2c1e9c	2605260157541632900	7	11.26	ok	landeseite
+kleine-mowe-led-nachtlicht-445440	1391947632116633600	7	11.49	ok	landeseite
