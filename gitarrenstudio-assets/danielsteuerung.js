@@ -237,13 +237,19 @@ window.DanielSteuerung=(()=>{
     }
     if(ziel==='auto'&&sichtbar($('mrAuto')))return musikTaste($('mrAuto'));
     const aktiv=tonquellen.find(id=>gedrueckt($(id)));
-    // Der Musikraum startet immer an der Abschnittsgrenze. Nach der Wahl
-    // eines anderen Abschnitts oder Songs wird die Tabelle neu aufgebaut.
+    // Nur im selben Abschnitt und Stück die letzte Tonquelle fortsetzen.
     const abschnitt=$('mrTabs').firstElementChild;
     const zuletzt=abschnitt&&unterbrochen?.abschnitt===abschnitt?unterbrochen.id:null;
     if(aktion==='pause'||aktion==='stopp'){
       const id=aktiv||zuletzt;
       unterbrochen=aktion==='pause'&&id?{id,abschnitt}:null;
+      if(unterbrochen&&id==='mrOriginal'&&(sichtbar($('mrVorbild'))||sichtbar($('mrKamera')))){
+        // Dieselbe Pause wie beim Antippen. Auch zwischen zwei
+        // Animationsbildern exakt bis zur Position im Player nachziehen.
+        if(aktiv)musikTaste($(aktiv));
+        info('Pausiert. Mit „Weiter“ spielst du an dieser Stelle weiter.');
+        return true;
+      }
       window.Musikraum.stopp();
       if(unterbrochen)info('Pausiert. Mit „Weiter“ beginnt dieser Abschnitt von vorn.');
       return true;
@@ -254,7 +260,7 @@ window.DanielSteuerung=(()=>{
     else if(/^(?:du dran|ich bin dran|nachspielen|vor und nach|echo)$/.test(ziel))quelle='mrEcho';
     else if(aktion==='weiter'||aktion==='wiederholen')quelle=aktiv||zuletzt||'mrOriginal';
     if(quelle){
-      if(aktion==='wiederholen'&&aktiv)window.Musikraum.stopp();
+      if(aktion==='wiederholen'&&(aktiv||zuletzt))window.Musikraum.stopp();
       if(!gedrueckt($(quelle)))musikTaste($(quelle));
       return true;
     }

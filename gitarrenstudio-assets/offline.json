@@ -1,12 +1,12 @@
 {
-  "version": "c0412307bcb2b45ed450",
-  "bytes": 169280895,
+  "version": "54c5b06b1b133491aa17",
+  "bytes": 169281214,
   "count": 304,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 51042,
-      "sha256": "d48c2df179804d13956481db6e60192a0f4b9058ab991d21997450634e777398"
+      "sha256": "513ddfc573807f2d71ad928581c02138874312d3d4f7baa6036b86c7b65d4fa3"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -230,8 +230,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/danielsteuerung.js",
-      "bytes": 25075,
-      "sha256": "3b189cb269f4e8432a2e073d8a59068d1ede9b70f277bff2da3400a8ca8d6b4c"
+      "bytes": 25394,
+      "sha256": "84d2350ae2baac0c6bbada2535a90e462cb2f1ee9b144896be2fd6767d4c4a44"
     },
     {
       "url": "/gitarrenstudio-assets/drummingbeat.js",
