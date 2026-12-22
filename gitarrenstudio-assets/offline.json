@@ -1,17 +1,17 @@
 {
-  "version": "99f9b658845f1b9e70c6",
-  "bytes": 169333556,
+  "version": "7d0a0795a0602824c8a9",
+  "bytes": 169341477,
   "count": 310,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 51496,
-      "sha256": "6c2e5bd3cdbbe1a778ba581066c4900299a6a08763ad7621e67bcc20b03a4fe8"
+      "bytes": 51570,
+      "sha256": "9a0c5d095183fe431e576c8df51baa781d801b250ba624df96343303f0cd2235"
     },
     {
       "url": "/gitarrenstudio-song",
       "bytes": 80115,
-      "sha256": "7db8420f6bdaa0664e31153c785cbb1788024c338c208b49a609f4c7a62576f3"
+      "sha256": "38b25f017970f3555db536d2b5564fa51181142da08cc63e7bddca6f8c713d9d"
     },
     {
       "url": "/gitarrenstudio-assets/Drumming.pdf",
@@ -125,8 +125,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/bewegung.js",
-      "bytes": 34985,
-      "sha256": "21e8a710d15407a87271a8a2afd0739c40a51190fb0b22286ed7458716a05e86"
+      "bytes": 35601,
+      "sha256": "e5de304f31cc98d07b45578aaccc4a19e2f8711ca520dfb10c8f65360ab0a7db"
     },
     {
       "url": "/gitarrenstudio-assets/blauestunde.mp3",
@@ -300,8 +300,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.js",
-      "bytes": 29654,
-      "sha256": "7b05c339758fd54b0b5d69dad3cbf4be10b6228f592fcbbabb80b1eb8fb202e9"
+      "bytes": 30883,
+      "sha256": "74b84ccbfa1052759970f5519581af8a3816fcab3188182a82d71e8519b1e719"
     },
     {
       "url": "/gitarrenstudio-assets/hoerstimme.js",
@@ -490,8 +490,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/nah.js",
-      "bytes": 2083416,
-      "sha256": "6f82aec92d8caf04fcb571b687e594b883d6e70092172b9d84f87b77f475f40c"
+      "bytes": 2085471,
+      "sha256": "0f51181369f4da57ed9d9274240bfd75031419b4afa91a088152c4d23739e60e"
     },
     {
       "url": "/gitarrenstudio-assets/noten.js",
@@ -560,8 +560,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/rechts.js",
-      "bytes": 117831,
-      "sha256": "d13733062e652e714a573c4b71bdf859a94297f74dd1f458a370a59ab38c9109"
+      "bytes": 121778,
+      "sha256": "786deaf7ad5c3ec7cf4150db7f19a5f22d41442c4ccf83bf245925d0fe2f510b"
     },
     {
       "url": "/gitarrenstudio-assets/reise.css",

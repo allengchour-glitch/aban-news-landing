@@ -2048,6 +2048,33 @@ function create(canvas){
      return [model(f,a,null,null,low,hautDaten),model(new Uint16Array(arms),new Float32Array(tint)),
        ()=>makroHand||(makroHand=detailhand(f,a))];
    });
+   // Plektrum: abgerundetes Dreieck, 24 × 29 mm, gut 1 mm stark, mit
+   // gebrochener Kante. Lage und Richtung kommen mit der Handpose.
+   const plek=(()=>{
+     const teile=40,umriss=[],f=[],attr=[];
+     for(let i=0;i<teile;i++){
+       const a=i*2*Math.PI/teile,c=Math.cos(a),s=Math.sin(a);
+       // s = -1 ist die Spitze. Unten schmal, oben breit und flach.
+       const oben=s>0?1:0;
+       umriss.push([1.22*c*(oben?1:(1+s)**.34*.62+.38*(1-s*s)),oben?1.12*Math.abs(s)**.86:-1.75*Math.abs(s)]);
+     }
+     const ringe=[[0,-.055],[.9,-.055],[1,-.018],[1,.018],[.9,.055],[0,.055]];
+     for(const [r,h] of ringe)for(let i=0;i<teile;i++){
+       attr.push(...(r===1?[.66,.93,.36]:[.79,1.,.45]),0);
+     }
+     for(let r=1;r<ringe.length;r++)for(let i=0;i<teile;i++){
+       const a=(r-1)*teile+i,b=(r-1)*teile+(i+1)%teile;
+       f.push(a,a+teile,b,b,a+teile,b+teile);
+     }
+     const netz=model(new Uint16Array(f),new Float32Array(attr)),p=new Float32Array(3*teile*ringe.length);
+     return {draw:netz.draw,setzen({mitte,n,ab}){
+       const quer=[ab[1]*n[2]-ab[2]*n[1],ab[2]*n[0]-ab[0]*n[2],ab[0]*n[1]-ab[1]*n[0]];
+       let j=0;
+       for(const [r,h] of ringe)for(const [a,b] of umriss)
+         for(let k=0;k<3;k++)p[j++]=mitte[k]+r*a*quer[k]-r*b*ab[k]+h*n[k];
+       netz.update(p);
+     }};
+   })();
    const lernspur=new Float32Array(24),schwingung=new Float32Array(24),ober=new Float32Array(24),anregung=new Float32Array(24),breiten=new Float32Array(24);
    const maxDepth=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE));
    let size=hd?maxDepth:1024;
@@ -2120,6 +2147,7 @@ function create(canvas){
      if(!full&&xyz){
        if(xyz.length!==cfg.n*3)throw Error('Das Handmodell braucht '+cfg.n+' Punkte.');
        skin.update(xyz);wrist(xyz,left,sleeve);arm.update(sleeve);
+       if(!left&&xyz.plektrum)plek.setzen(xyz.plektrum);
      }
      const rect=canvas.getBoundingClientRect();
      // Zusätzliche Abtastung glättet Saiten, Augenlider und Nägel auf
@@ -2136,7 +2164,15 @@ function create(canvas){
      const aspect=width/height;
      let span=left?Math.max(20.8,11.3*aspect):Math.max(37.,22.*aspect);
      let centre=left?[options.solo?57.5:59.1,-1.55,1.3]:[8.4,.15,1.4];
-     let yaw=left?-.12:-.065,pitch=left?.40:.12;
+     // Schlaghand leicht von der Halsseite und von unten. Genau von vorn
+     // zeigen die Finger auf die Kamera und wirken wie Stummel.
+     let yaw=left?-.12:options.snapLesson?-.065:-.42,pitch=left?.40:-.26;
+     // Eigener Blick auf die Zupfhand (Finger oder Plektrum), schräg von der
+     // Halsseite: Von vorn stehen die Finger auf die Kamera zu und wirken kurz.
+     if(!full&&!left&&options.handblick){
+       const h=options.handblick;
+       yaw=h.yaw;pitch=h.pitch;centre=h.mitte.slice();span=Math.max(h.breite,h.hoehe*aspect);
+     }
      // Beim Solo quer über die Saiten sehen, damit Krümmung und Abstand
      // der in Bereitschaft gehaltenen Finger sichtbar bleiben.
      if(!full&&options.solo){
@@ -2192,7 +2228,7 @@ function create(canvas){
      }
      // In der Lupe die echte Projektion ändern, damit Fingermarken,
      // Saiten und Schatten auch vergrössert deckungsgleich bleiben.
-     if(options.makro&&!full&&!options.detail){
+     if(options.makro&&!full&&!options.detail&&!(options.handblick&&!left)){
        if(left){
          // Beim schnellen Lauf den fünften Bund und den Sattel im Bild
          // halten. Kein Kamerasprung beim Wechsel zwischen den Fingern.
@@ -2319,6 +2355,7 @@ function create(canvas){
          show(3,actor.cranium,actor.face);
          show(1,actor.instrument,hands[0][0]);
          show(1,actor.instrument,hands[1][0]);
+         if(rightXYZ.plektrum){plek.setzen(rightXYZ.plektrum);show(2,actor.instrument,plek)}
          show(5,identity,actor.arms[0].mesh);
          show(5,identity,actor.arms[1].mesh);
          show(0,actor.instrument,body);
@@ -2329,6 +2366,7 @@ function create(canvas){
          if(xyz){
            show(1,identity,skin);
            show(2,identity,arm);
+           if(!left&&xyz.plektrum)show(2,identity,plek);
          }
        }
        if(zeigtSpur&&!shadow){

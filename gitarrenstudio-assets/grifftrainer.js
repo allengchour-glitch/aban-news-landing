@@ -87,8 +87,10 @@ window.GriffTrainer=(()=>{
   function aktualisiereBild(){
     if(!box.open||!kamera)return;
     const von=bewegung?.von||ziel.value,nach=bewegung?.nach||von,mix=bewegung?.mix??1;
-    const zupfer=demo?.finger||(blick==='rechts'?{string:fokus||6-ohr.griffe[ziel.value].search(/[0-9]/),phase:0,speed:1}:null);
-    const key=[blick,von,nach,mix,fokus,nah,!!demo,zupfer?.phase].join(':');
+    const bassSaite=6-ohr.griffe[ziel.value].search(/[0-9]/);
+    const zupfer=demo?.finger||(blick!=='rechts'?null:art.value==='zupfen'?{string:fokus||bassSaite,phase:0,speed:1}:
+      {plektrum:{von:fokus||bassSaite,bis:fokus||bassSaite},seit:0,bis:9});
+    const key=[blick,von,nach,mix,fokus,nah,!!demo,art.value,zupfer?.phase,zupfer?.seit].join(':');
     if(letzteSzene===key)return;
     letzteSzene=key;
     const tab=ohr.griffe[ziel.value];
@@ -105,7 +107,7 @@ window.GriffTrainer=(()=>{
     letzteSzene='';
   }
   function ansicht(view){
-    $('gRechte').hidden=!griffe||art.value!=='zupfen';
+    $('gRechte').hidden=!griffe||art.value==='lupe';
     if(view==='rechts'&&$('gRechte').hidden)view='ich';
     blick=view;
     $('gRechte').setAttribute('aria-pressed',String(view==='rechts'));
@@ -196,7 +198,7 @@ window.GriffTrainer=(()=>{
     for(const [i,k] of ids.entries()){
       const tab=ohr.griffe[k],t=i*dauer;
       const finger=Array.from(tab,(f,j)=>[6-j,+f]).filter(([,f])=>Number.isFinite(f));
-      if(art!=='zupfen'){
+      if(art!=='zupfen'&&art!=='plektrum'){
         noten.push({zeit:t,bis:t+zeit*2.7,griff:finger});
         continue;
       }
@@ -207,14 +209,15 @@ window.GriffTrainer=(()=>{
         const f=+tab[6-nr],ab=t+j*zeit/2;
         const bis=t+(wieder<0?(f?3.48:4):wieder/2)*zeit;
         const pegel=[.94,.65,.72,.82,.74,.62,.71,.56][j];
-        noten.push({zeit:ab,bis:Math.min(bis,ab+1.45),griff:[[nr,f]],pegel,anschlag:pegel});
+        noten.push({zeit:ab,bis:Math.min(bis,ab+1.45),griff:[[nr,f]],pegel,anschlag:pegel,
+          strich:{von:nr,bis:nr,auf:art==='plektrum'&&j%2===1}});
       }
     }
     return noten;
   }
   async function vorspiel(){
     beenden();ruhe();version++;
-    const sek=60/+tempo.value,form=art.value;
+    const sek=60/+tempo.value,form=art.value,toene=form==='zupfen'||form==='plektrum';
     const noten=ablauf(griffe,sek,form,modus.value);
     const auftrag=demo={};
     $('griffWeiter').hidden=true;
@@ -255,18 +258,30 @@ window.GriffTrainer=(()=>{
         if(letzteNote!==bar*8+note){
           letzteNote=bar*8+note;
           takt(Math.floor(imTakt));
-          const nr=form==='zupfen'?noten[letzteNote].griff[0][0]:0;
+          const nr=toene?noten[letzteNote].griff[0][0]:0;
           fokusSaite(nr);
-          $('gHinweis').textContent=nr?zupfen[nr]+' · Saite '+nr+' ('+silben[nr]+') · '+(ohr.griffe[k][6-nr]==='0'?'leer':ohr.griffe[k][6-nr]+'. Bund'):
+          $('gHinweis').textContent=nr?(form==='plektrum'?note%2?'Aufschlag':'Abschlag':zupfen[nr])+' · Saite '+nr+' ('+silben[nr]+') · '+(ohr.griffe[k][6-nr]==='0'?'leer':ohr.griffe[k][6-nr]+'. Bund'):
             ohr.name(k)+' → '+ohr.name(nach);
         }
-        if(form==='zupfen'){
+        if(toene){
           const ton=noten[letzteNote],alter=Math.max(0,t-ton.zeit);
           const [nr,bund]=ton.griff[0];
           const naechster=noten[letzteNote+1]||(wieder?noten[0]:null);
-          auftrag.finger={string:nr,nextString:naechster?.griff[0][0],speed:1/sek,
+          const ab=naechster?.zeit>ton.zeit?naechster.zeit:dauer;
+          auftrag.finger=form==='plektrum'?{plektrum:ton.strich,danach:naechster?.strich,
+            seit:verhalten.matches?0:alter,bis:verhalten.matches?9:Math.max(0,ab-t)}:{string:nr,nextString:naechster?.griff[0][0],speed:1/sek,
             phase:verhalten.matches?0:Math.min(1,alter*2/sek)};
           auftrag.klang=[{nr,bund,solo:true,alter,kraft:ton.pegel}];
+        }else if(form==='schlag'){
+          // Ein Schlag je Takt. Der Ton jeder Saite und der Durchgang der
+          // Plektrumspitze liegen auf derselben Uhr, 15 ms je Saite.
+          const ton=noten[bar],folgt=noten[bar+1]||(wieder?noten[0]:null);
+          const strich=n=>n&&{von:n.griff[0][0],bis:n.griff[n.griff.length-1][0]};
+          const alter=Math.max(0,t-ton.zeit);
+          auftrag.finger={plektrum:strich(ton),danach:strich(folgt),
+            seit:verhalten.matches?0:alter,bis:verhalten.matches?9:Math.max(0,(bar+1)*4*sek-t)};
+          if(alter<1.2)auftrag.klang=ton.griff.flatMap(([nr,bund],i)=>alter<i*.015?[]:[{nr,bund,alter:alter-i*.015,kraft:.95}]);
+          else auftrag.klang=[];
         }
         const laenge=form==='lupe'?2:.45;
         const mix=verhalten.matches?0:Math.max(0,Math.min(1,1-(4-imTakt)/laenge));

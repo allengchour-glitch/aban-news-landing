@@ -519,9 +519,11 @@ function zupfen(z,phase,speed){
   anlegen(z.nextString,z.nextWechsel,rampe((phase-.48)/.52));
   const u=Math.min(1,phase/.74),zug=16*u*u*(1-u)*(1-u);
   const j=kontakt[finger(z.string,z.wechsel)][0],bass=j===18;
-  q[j]-=(bass?2:3)*zug;
-  q[j+1]+=(bass?-1:8)*zug;
-  q[j+2]+=(bass?-3:4)*zug;
+  // Die Kuppe zieht nach dem Lösen sichtbar Richtung Handfläche und
+  // schwingt über den Nachbarsaiten zurück. Der Daumen zieht zur dünneren Saite.
+  q[j]+=(bass?-.5:5)*zug;
+  q[j+1]+=(bass?-4:14)*zug;
+  q[j+2]+=(bass?-13:9)*zug;
   q[16]+=2.5*zug;
   q[2]+=.06*zug;
   const ausklang=z.nextString?0:rampe((phase-.48)/.52);
@@ -530,7 +532,91 @@ function zupfen(z,phase,speed){
   if(z.vorlauf!=null)return pose(z.von||null,null,z.seit,10,speed,{from:q,blend:rampe(z.vorlauf)});
   return pose(null,z.zu||null,10,z.bis??10,speed,{from:q,blend:ausklang});
 }
-window.Rechts=Object.freeze({pose,snap,zupfen});
+// ---- Spiel mit dem Plektrum ----
+// Der Daumenballen liegt auf der Seite des eingerollten Zeigefingers, das
+// Blatt steht quer zur Schlagrichtung. Winkel gegen die Gelenkkette bestimmt
+// (Abstand Daumen–Zeigefinger 16 mm, Blattnormale 18 Grad gegen die Saite).
+const halten=[0,0,0,-14.4,-.9,51.2, 37.7,80.8,36.6, 24,64,30, 22,56,28, 19,49,24, 3.6,12.2,-28.3,6];
+const SPITZE=1.75;
+function gelenk(q,finger){
+  const base=rot(q[3],q[4],q[5]),thumb=mul(base,rot(q[18],q[19],q[20]));
+  let m=base,curl=0;
+  const p=[0,0,0],weg=[];
+  for(let j=0;j<5;j++){
+    const i=finger*5+j,v=B[i].map((x,k)=>x-(j?B[i-1][k]:0));
+    for(let k=0;k<3;k++)p[k]+=m[3*k]*v[0]+m[3*k+1]*v[1]+m[3*k+2]*v[2];
+    weg.push(p.slice());
+    if(j===1&&!finger)m=thumb;
+    if(finger&&j>0&&j<4){
+      curl+=q[6+3*(finger-1)+j-1];
+      m=mul(base,rot(curl,0,(2.45-finger)*q[21]));
+    }
+  }
+  return weg;
+}
+// Lage des Blattes im Griff, bezogen auf die Handwurzel.
+function blatt(q){
+  const d=gelenk(q,0),z=gelenk(q,1);
+  const a=[0,1,2].map(k=>d[3][k]+.86*(d[4][k]-d[3][k])),b=[0,1,2].map(k=>.5*(z[3][k]+z[4][k]));
+  const n=a.map((x,k)=>x-b[k]),l=Math.hypot(...n);
+  for(let k=0;k<3;k++)n[k]/=l;
+  // Die Spitze zeigt zu den Saiten und etwas in Richtung Daumenkuppe.
+  const vor=d[4].map((x,k)=>x-d[3][k]),lv=Math.hypot(...vor);
+  const roh=[.62*vor[0]/lv,.62*vor[1]/lv,.62*vor[2]/lv-1],an=roh[0]*n[0]+roh[1]*n[1]+roh[2]*n[2];
+  const ab=roh.map((x,k)=>x-an*n[k]),m=Math.hypot(...ab);
+  for(let k=0;k<3;k++)ab[k]/=m;
+  const mitte=a.map((x,k)=>.5*(x+b[k]));
+  return {mitte,n,ab,spitze:mitte.map((x,k)=>x+SPITZE*ab[k])};
+}
+const saitenort=(nr,x)=>(nr-3.5)*(1.10-.40*x/64.8);
+const PX=13.6;
+// k: {von,bis,auf} von der ersten zur letzten Saite, bei einem Einzelton beide
+// gleich. Der Ton jeder Saite fällt auf den Durchgang der Spitze (15 ms je
+// Saite wie in der Tonspur). Dazwischen hebt die Hand ab und kehrt zurück.
+function plektrum(k,n,seit,rest){
+  const richtung=s=>s.auf?1:-1;
+  const lauf=s=>.015*Math.abs(s.von-s.bis);
+  const start=s=>saitenort(s.von,PX)-.46*richtung(s),ende=s=>saitenort(s.bis,PX)+.52*richtung(s);
+  let y,z=.97,tief=0;
+  const weich=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+  const dauer=k?lauf(k):0,nach=k?seit-dauer:1e9;
+  // Bei schnellen Folgen teilen sich Auslauf und Anlauf die Pause.
+  const pause=k&&n?Math.max(.001,seit+rest-dauer):1;
+  const an=Math.min(.045,pause/3),AB=Math.min(.05,pause/3);
+  if(k&&nach<=0){
+    // Durch die Saiten, gleichmässig und dicht am Draht.
+    y=saitenort(k.von,PX)+(dauer?(saitenort(k.bis,PX)-saitenort(k.von,PX))*seit/dauer:0);tief=1;
+  }else if(k&&nach<AB){
+    const u=nach/AB,v=1-(1-u)**2;
+    y=saitenort(k.bis,PX)+(ende(k)-saitenort(k.bis,PX))*v;tief=1-u;
+    z+=.10*u*u;
+  }else if(n&&rest<=an){
+    const u=1-rest/an;
+    y=start(n)+(saitenort(n.von,PX)-start(n))*u*u;tief=u;
+    z+=.10*(1-u)**2;
+  }else{
+    const a=k?ende(k):n?start(n):saitenort(6,PX)+.7,b=n?start(n):a;
+    const lang=n?Math.max(.001,seit+rest-dauer-AB-an):.4;
+    const u=weich(k?(nach-AB)/lang:1),bogen=k&&n?1-(1-2*u)**4:k?weich((nach-AB)/.4):0;
+    y=a+(b-a)*u;
+    // Über die Saiten zurück braucht Luft, ein kurzer Weg fast keine.
+    z+=.10+bogen*Math.min(.95,.16+.27*Math.abs(b-a));
+  }
+  const q=halten.slice();
+  // Rund die Hälfte des Wegs kommt aus dem Handgelenk, der Rest aus dem Arm.
+  q[5]+=2.7*y;
+  q[3]+=1.1*y-2.2*tief;
+  q[4]+=.9*y;
+  for(let i=0;i<3;i++){q[9+3*i]+=1.5*y*(1-.2*i);q[10+3*i]-=2.1*y*(1-.2*i);}
+  const lage=blatt(q),ziel=[PX+.05*y,y,z];
+  for(let i=0;i<3;i++)q[i]=ziel[i]-lage.spitze[i];
+  const haut=skin(q),vorher=haut[2];
+  const v=clear(haut,false),hub=v[2]-vorher;
+  v.plektrum={n:lage.n,ab:lage.ab,mitte:lage.mitte.map((x,i)=>x+q[i]+(i===2?hub:0)),
+    spitze:[ziel[0],ziel[1],ziel[2]+hub],hub};
+  return v;
+}
+window.Rechts=Object.freeze({pose,snap,zupfen,plektrum});
 })();
 
 /* MIT License
