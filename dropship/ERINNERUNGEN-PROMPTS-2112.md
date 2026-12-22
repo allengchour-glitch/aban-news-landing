@@ -61,3 +61,6 @@ Wirkung der 483 neuen Produkttitel vom 22.12.2026 messen (dropship/einwort-titel
 ## trig_0174RpCDphRg1LsYAz6dUYFe — einmal 22.12. 12:46 UTC — Weiter verbessern bis Verkauf
 Wie trig_01WeE8GhSzN8ieFQ43dfjaUA; Wickel-Kombi nur nach Ja des Betreibers einspielen (WICKEL-KOMBI-2212.md, vom Auto-Modus gesperrt); Workflow wf_1fadab14-7c3 (Lieferumfang) auswerten; offener Punkt: Neuimport-Titel.
 - 22.12. 08:45 UTC erledigt: AUFSEHER-WAHRHEIT-TEST und PIN-RESERVIERT-TEST grün, merchant_sperren_klassen kennt den Wartezustand, Vorlauf 339 Slots ohne Befund (auch die 9 alten Preise).
+
+## trig_01Puov6NJjsnnCnfBMUexpSS — einmal 23.12. 01:40 UTC — Lieferumfang: Bestand gegen CJ prüfen
+Lieferumfang-Prüfung fortsetzen (dropship/lieferumfang-2212/BERICHT.md): `messen.py --cj 400`, Widersprüche von Hand prüfen, in berichtigungen.json eintragen, Trockenlauf, dann `berichtigen.py --scharf` mit Rücklesen. Prüfen, ob dropship/_lieferumfang_tor.tsv entstanden ist. Rest am 24.12. Journal + Commit, keine Meldung ausser bei Problem.

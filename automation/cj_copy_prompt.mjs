@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { nagelTitel, hart as nagelHart } from './nagel_titel.mjs';
 import { titelFix as haendlerTitel, textFix as haendlerText } from './haendlerwort.mjs';
 import { ohrschmuckObjekt } from './ohrschmuck_verschluss.mjs';   // 17.12.2026: CJ «Ear Clip/Ear Cuffs» ≠ Klemme (dropship/OHRSCHMUCK-QUELLE-1712.md)
+import { lieferumfangSicher, packliste } from './lib/lieferumfang_tor.mjs';   // 22.12.2026: Netzteil/Akku/Fernbedienung «dabei» nur mit CJ-Beleg (dropship/lieferumfang-2212/)
 import { titelAusCj } from './lib/uhren_titel.mjs';   // 17.12.2026: Uhr ≠ «Armband», Uhrenarmband ≠ «Armband» (dropship/UHREN-ARMBAND-1712.md)
 // cj_copy_prompt.mjs — EINE Quelle fuer den Beschreibungs-Prompt aller drei CJ-Importer
 // (cj_category_fill, cj_sku_import, cj_trending_import). Bis 02.09.2026 trug jeder Importer
@@ -32,6 +33,7 @@ Aus dem englischen Produktnamen und den Features machst du:
    - Dann <h3>Das zeichnet es aus</h3> mit 3–5 kurzen Stichpunkten (je max 8 Wörter, jeder mit einem Fakt, der im Fliesstext NICHT schon steht).
 Regeln: Kurze Sätze. Keine Superlative. NICHTS erfinden — was nicht in den Features steht, steht nicht im Text.
 Zahlen und Angaben: nur Zahlen, Einheiten und technische Angaben, die in Name oder Features stehen — oder ihre exakte Umrechnung (0,6 kg = 600 g; 22,5 cm = 225 mm). Erfinde NIE Batterie- oder Akkutypen («CR2032», «AAA»), Anschlussarten («USB-C»), Schutzarten («IP67»), Prüfzeichen oder Normen («CE», «TÜV», «RoHS»), Garantie- oder Haltbarkeitszeiten, Marken oder Herkunftsangaben — auch nicht als «übliche» Ausstattung. Steht der Batterietyp nicht in den Features, schreibst du nur, was dort steht (z. B. «Betriebsspannung DC 3 V»).
+Lieferumfang: Netzteil, Adapter, Ladegerät, Powerbank, Batterien, Akku und Fernbedienung nennst du nur dann als enthalten, wenn Features oder Packing list sie ausdrücklich als enthalten führen — ein Ladekabel ist KEIN Netzteil und kein Ladegerät.
 Keine Auswahl behaupten: schreibe NICHT «erhältlich in verschiedenen Farben/Grössen», «reicht von … bis …», «wähle zwischen …» — auch dann nicht, wenn die Features mehrere Grössen nennen. Welche Ausführung verkauft wird, zeigt der Shop selbst; nenne höchstens EINE Grössenangabe, wenn sie in den Features steht.
 Keine Wirkversprechen: nichts «fördert Wachstum», «heilt», «gegen Falten/Pigmentflecken» — nur, was das Produkt IST und TUT (pflegt, reinigt, schützt).
 Keine Aussagen zu Körperstruktur, Haltung, Schlaf oder Beschwerden: NIE «korrigiert die Wirbelsäule/Haltung», «richtet die Wirbelsäule aus», «wirkt Fehlhaltungen/Fehlstellungen/Kyphose entgegen», «lindert/mindert Beschwerden oder Verspannungen», «fördert gesunden Schlaf oder gesunde Entwicklung», «Physiotherapie», «Hilfsmittel», «Traktion» — erlaubt sind «stützt den Nacken bequem», «unterstützt eine aufrechte Haltung im Alltag», «angenehmes Liegegefühl».
@@ -47,7 +49,7 @@ Gib NUR gültiges JSON zurück: {"title":"...","html":"<p>…</p><h3>Das zeichne
 PRODUKTDATEN (nur daraus schreibst du):
 Kategorie: ${kat || '-'}
 Name (EN): ${nameEn}
-Features (EN): ${(feats || '').slice(0, 700)}
+Features (EN): ${(feats || '').slice(0, 700)}${packliste(feats) ? `\nPacking list (EN): ${packliste(feats).slice(0, 200)}` : ''}
 Antworte jetzt mit dem JSON für dieses Produkt.`;
 }
 
@@ -228,6 +230,9 @@ export function fallenSicher(o, nameEn, quelle = '') {
     if (hg.length) o.title = ht;
     if (o.html) o.html = haendlerText(o.html, o.title);
   }
+  // 📦 22.12.2026: unbelegte Lieferumfang-Zusage streichen (fail-closed: die Aussage fällt, nicht der Import)
+  o = lieferumfangSicher(o, nameEn || '', quelle || '');
+  if (o && o.lieferumfang) console.log(`  ✂️ lieferumfang: ${o.lieferumfang.map(x => x.teil).join(', ')} ohne CJ-Beleg gestrichen · ${String(o.title).slice(0, 60)}`);
   if (!o || !o.title || !MNZ_EN.test(nameEn || '') || /nach\s+zahlen/i.test(o.title)) return o;
   let t = o.title.replace(/\s*[–-]\s*handgemalt[^–·|]*/i, '').replace(/\bhandgemalt\w*\s*/gi, '')
     .replace(/\b(?:digital(?:es|e)?\s+|linen-|leinen-)/gi, '').trim().replace(/^(?:Öl)?gemälde\b\s*/i, '').trim();

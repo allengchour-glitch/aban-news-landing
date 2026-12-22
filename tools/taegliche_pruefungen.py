@@ -160,6 +160,11 @@ PRUEFUNGEN = [
     ("EINWORT-TITEL-TEST", ["python3", "automation/einwort_titel.py", "--selbsttest"], "exit", "--selbsttest"),
     ("EINWORT-TITEL-MUTATION", ["python3", "automation/einwort_titel.py", "--mutation"], "exit", "--mutation"),
     ("EINWORT-TOR-TEST", [NODE, "automation/lib/einwort_tor_test.mjs"], "exit", "_test.mjs"),
+    # 22.12.2026 Lieferumfang (dropship/lieferumfang-2212/): Netzteil/Akku/Fernbedienung «dabei» nur mit CJ-Beleg. Liest nur, 0 CJ-Punkte; ⚠️ = Neuimport am Tor vorbei, alte Aussage wieder da oder «unklar».
+    ("LIEFERUMFANG", ["python3", "automation/lieferumfang_wache.py", "--wache"], "wache", "--wache"),
+    ("LIEFERUMFANG-WACHE-TEST", ["python3", "automation/lieferumfang_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("LIEFERUMFANG-TOR-TEST", [NODE, "automation/lib/lieferumfang_tor_test.mjs"], "exit", "_test.mjs"),
+    ("LIEFERUMFANG-TOR-MUTATION", [NODE, "automation/lib/lieferumfang_tor_test.mjs", "--mutation"], "exit", "--mutation"),
     # 22.12.2026 Datenblatt-Tor (dropship/datenblatt-2212/): Gefahr, die nur im CJ-Datenblatt steht (Mithören, Kindersitz, Peroxid …). Eine Regeldatei, eine Funktion
     # (automation/lib/datenblatt_tor.mjs) für Importer und Wache. Zeile: Tor-Treffer 48 h; ⚠️ = Neuimport am Tor vorbei oder «unklar». Liest nur, setzt nichts auf Entwurf.
     ("DATENBLATT-TOR", ["python3", "automation/datenblatt_wache.py", "--wache"], "wache", "--wache"),

@@ -20,6 +20,12 @@
 
 
 
+## 📦 22.12.2026 · Lieferumfang falsch versprochen + Wickel-Kombi halb live (2026-12-22)
+- **Lieferumfang:** 482 von 65'801 aktiven CJ-Produkten sagen «Netzteil/Ladegerät/Akku/Batterien/Fernbedienung dabei». Nur 63 davon haben ein CJ-Datenblatt im Zwischenspeicher: 2 berichtigt (Nudelpresse, Smartwatch), 0 Widerspruch übrig, 522 Zusagen ungeprüft (CJ-Punkte leer). Tor `automation/lib/lieferumfang_tor.mjs` in `fallenSicher()` für 3 Importer (58 Prüfungen, 25 Mutanten), Wächter `lieferumfang_wache.py`. Bericht `dropship/lieferumfang-2212/BERICHT.md`.
+- **Lehre (Prüfer):** Ein Streich-Tor braucht Gegenbeispiele wahrer Sätze («wird mit 2 AA-Batterien betrieben»), Abkürzungen («inkl.», «ca.») und Fettschrift, sonst streicht es Wahres oder hinterlässt halbe Sätze.
+- **Wickel-Kombi:** zwei Rabatte live und an 12 echten Körben geprüft. Theme, Tag und Ratgeber sind gebaut, der Auto-Modus hat das Einspielen gesperrt; wartet auf das Ja des Betreibers. **Lehre:** Offline-Test muss echte Korbfelder nutzen (`items_subtotal_price` ist schon rabattiert, `original_total_price` nicht). Reihenfolge künftig: erst Seite, dann Rabatt.
+- Gemessen 08:25 UTC, 7 Tage: Google 93 Sitzungen/0 Körbe, ChatGPT 24/2 Körbe/1 Kauf, Facebook 1'656/0 Körbe (auffällig, Herkunft nicht geklärt).
+
 ## 🧾 22.12.2026 · Wiedervorlage Ausgleichskasse: keine Antwort, nichts zu senden (2026-12-22)
 Gmail gemessen (info@ läuft dort ein; Zoho nicht zusätzlich abgefragt): von akbern.ch nur die zwei Eingangsbestätigungen (08.12., 10.12.) und die ePortal-Mails vom 15.12. Die BFS-Mail entfällt, die UID ist seit 16.12. da. Kein Nachfassen über die Feiertage: Unterlagen liegen seit 08.12. vor, Frist 31.01.2027. Nächste Prüfung 05.01. (trig_015afDrYBX3mCPNcYzAE2hsA, besteht schon), keine neue Erinnerung.
 

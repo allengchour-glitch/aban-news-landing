@@ -45,3 +45,11 @@ Berichtsende noch nicht: **im Betrieb ist das Tor also noch nicht beobachtet.**
 ## Wächter
 `automation/lieferumfang_wache.py --wache` (0 CJ-Punkte), täglich über `tools/taegliche_pruefungen.py` samt Selbsttest, Tor-Test und Mutationsprobe.
 ⚠️ bei Neuimport (ab 22.12. 11:00 UTC) mit nicht protokollierter Zusage, bei zurückgekehrter alter Aussage oder wenn die Messung misslingt.
+
+## Prüfung (22.12.2026, unabhängiger Prüfer)
+Alle 63 Produkte mit CJ-Text von Hand gegen das Datenblatt gelesen: kein verpasster Widerspruch. Die 2 Berichtigungen live = Sicherung + nur der Ersatz, HTML unverändert. Behoben:
+- «wird mit 2 AA-Batterien betrieben» galt als Zusage; das Tor hätte diese Angabe gestrichen. Bestand dadurch jetzt **482** Produkte mit Zusage, **522** ungeprüfte Zusagen (die Tabelle oben ist der Stand davor).
+- Satztrennung nach «ca.»/«Nr.»/«inkl.» und nach «&amp;» hinterliess halbe Sätze; ein fett gesetztes Wort liess den ganzen Absatz fallen; «sind eine Anleitung enthalten».
+- Das Protokoll kannte den gekürzten Satz nicht, die Wache hätte ihn als «am Tor vorbei» gemeldet. Stichpunkt «Mit Netzteil» wird jetzt erkannt.
+- `berichtigen.py`: ein zweiter Lauf überschrieb das Original in der Sicherung. Smartwatch-Satz: nicht das Armband, die Uhr wird geladen.
+- Drei echte Importer gegen einen nachgebauten CJ-Datensatz: Netzteil gestrichen, belegte Fernbedienung bleibt. `cj_gaps_import.mjs` (nur von Hand gestartet) hat feste Texte ohne KI und ohne solche Zusagen.
