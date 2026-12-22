@@ -67710,3 +67710,10 @@ herren-poloshirt-mit-strukturmuster-und-knopfl-633400	aa-1	Herrenmode	2026-12-22
 langarmhemd-fur-herren-mit-knopfleiste-polyest-634500	aa-1	Herrenmode	2026-12-22T21:47Z
 langarmshirt-mit-knopfleiste-und-brusttasche-604200	aa-1	Herrenmode	2026-12-22T21:47Z
 kapuzenhemd-mit-knopfleiste-fur-herren-604000	aa-1	Herrenmode	2026-12-22T21:47Z
+herrenhemd-mit-abstraktem-muster-und-kent-krag-628000	aa-1	Herrenmode	2026-12-22T22:49Z
+wasserdichte-satteltasche-fur-fahrrader-3d6fd6	lb	Taschen	2026-12-22T22:49Z
+langarmhemd-fur-herren-mit-knopfleiste-aus-pol-602000	aa-1	Herrenmode	2026-12-22T22:49Z
+herren-strickjacke-mit-v-ausschnitt-und-knopfl-614600	aa-1	Herrenmode	2026-12-22T22:49Z
+herren-pullover-mit-kragen-und-rippstrick-624400	aa-1	Herrenmode	2026-12-22T22:49Z
+kurzarmhemd-aus-cord-fur-herren-624800	aa-1	Herrenmode	2026-12-22T22:49Z
+herrenhemd-mit-strukturmuster-und-brusttasche-603500	aa-1	Herrenmode	2026-12-22T22:49Z

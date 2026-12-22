@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-22T21:47Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-22T22:49Z
 
 Aktive gescannt: 56 · ohne Kategorie: 56 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 49 · Fehler: 0
 
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- diamanttester-zur-prufung-von-edelsteinen-mit-535808 · Elektronik → Electronics
-- umhangetasche-mit-reissverschluss-fur-herren-s-107264 · Taschen → Luggage & Bags
-- hundegeschirr-mit-reflektorstreifen-027904 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- herren-poloshirt-mit-strukturmuster-und-knopfl-633400 · Herrenmode → Apparel & Accessories > Clothing
-- langarmhemd-fur-herren-mit-knopfleiste-polyest-634500 · Herrenmode → Apparel & Accessories > Clothing
+- herrenhemd-mit-abstraktem-muster-und-kent-krag-628000 · Herrenmode → Apparel & Accessories > Clothing
+- wasserdichte-satteltasche-fur-fahrrader-3d6fd6 · Taschen → Luggage & Bags
+- langarmhemd-fur-herren-mit-knopfleiste-aus-pol-602000 · Herrenmode → Apparel & Accessories > Clothing
+- herren-strickjacke-mit-v-ausschnitt-und-knopfl-614600 · Herrenmode → Apparel & Accessories > Clothing
+- herren-pullover-mit-kragen-und-rippstrick-624400 · Herrenmode → Apparel & Accessories > Clothing
 
