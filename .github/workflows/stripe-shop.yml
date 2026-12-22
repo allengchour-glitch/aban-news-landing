@@ -1,18 +1,19 @@
 name: Stripe-Shop (autonom)
 
-# Der Einzelcheck liest nur den vorhandenen Workbook-Link auf main.
+# Auf main das Workbook oder alle angebotenen Kaufziele nur lesen.
 # Nur der ausdrücklich gewählte Abgleich kann Angebote und Shopdateien ändern.
 
 on:
   workflow_dispatch:
     inputs:
       modus:
-        description: 'Workbook nur lesen oder den gesamten Shop schreibend abgleichen'
+        description: 'Workbook oder Kaufziele nur lesen. shop-abgleichen ändert den Shop.'
         type: choice
         required: true
         default: workbook-pruefen
         options:
           - workbook-pruefen
+          - kaufziele-pruefen
           - shop-abgleichen
 
 permissions:
@@ -24,7 +25,7 @@ concurrency:
 
 jobs:
   pruefen:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.modus == 'workbook-pruefen'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.modus == 'workbook-pruefen' || inputs.modus == 'kaufziele-pruefen')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -45,9 +46,15 @@ jobs:
             /data/stripe-state.json
             /data/stripe-state-en.json
       - name: Kaufziel und Rückkehr des Workbooks bei Stripe prüfen
+        if: inputs.modus == 'workbook-pruefen'
         env:
           STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
         run: python3 -I -B tools/shop_selfcheck.py --stripe-link ki-sichtbarkeit-audit
+      - name: Kaufziele und Rückkehr beider Shopsprachen bei Stripe prüfen
+        if: inputs.modus == 'kaufziele-pruefen'
+        env:
+          STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+        run: python3 -I -B tools/shop_selfcheck.py --stripe-kaufziele
 
   shop:
     if: github.event_name == 'workflow_dispatch' && inputs.modus == 'shop-abgleichen'

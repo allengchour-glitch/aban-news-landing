@@ -11,6 +11,7 @@ Gate (functions/api/kit-download.js) erwarteten Namen `sha256(slug:salt)[:24].zi
 
     python3 tools/shop_selfcheck.py
     python3 tools/shop_selfcheck.py --stripe-link ki-sichtbarkeit-audit  # zusätzlich nur Stripe-GET
+    python3 tools/shop_selfcheck.py --stripe-kaufziele  # beide Shopsprachen bei Stripe lesen
     DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py   # zusätzlich Hash-Namen prüfen
     python3 tools/shop_selfcheck.py --vorschau  # Kaufkarten in _site auch ohne Salt
     DOWNLOAD_SALT=… python3 tools/shop_selfcheck.py --deploy  # zusätzlich Pakete in _site prüfen
@@ -132,18 +133,51 @@ def paketkennungen(katalog, produkte):
             | {p['slug'] for p in produkte if p.get('buy')})
 
 
-def stripe_link_pruefen(slug, deutsch, englisch):
-    """Genau einen angebotenen Checkout lesen. Keine Kunden, Sitzungen oder Schreibaufrufe."""
+def stripe_liste(ziele, key):
+    """Nur die gesuchten Zahlungslinks behalten. Auch nach Treffern auf Duplikate prüfen."""
     from automation import stripe_sync as sync
 
-    treffer = [(suffix, p) for suffix, liste in (('', deutsch), ('-en', englisch))
-               for p in liste if p['slug'] == slug]
-    if len(treffer) != 1 or not treffer[0][1].get('buy'):
+    pfad = '/payment_links?limit=100&expand[]=data.line_items'
+    nach = ''
+    gesehen = set()
+    treffer = {ziel: [] for ziel in ziele}
+    for _ in range(20):
+        seite = sync.stripe_get(pfad + nach, key)
+        if (not isinstance(seite, dict) or seite.get('object') != 'list'
+                or type(seite.get('has_more')) is not bool or not isinstance(seite.get('data'), list)
+                or len(seite['data']) > 100 or ((nach or seite['has_more']) and not seite['data'])):
+            raise ValueError('Unvollständige Antwort')
+        for link in seite['data']:
+            if (not isinstance(link, dict) or link.get('object') != 'payment_link'
+                    or not isinstance(link.get('url'), str) or not link['url'].strip()
+                    or not isinstance(link.get('id'), str)
+                    or not re.fullmatch(r'plink_[A-Za-z0-9]+', link['id']) or link['id'] in gesehen):
+                raise ValueError('Unklare oder wiederholte Stripe-Antwort')
+            gesehen.add(link['id'])
+            if link['url'] in treffer:
+                if not isinstance(link.get('line_items'), dict):
+                    raise ValueError('Kaufpositionen nicht mitgeliefert')
+                treffer[link['url']].append(link)
+        if not seite['has_more']:
+            return treffer
+        nach = '&starting_after=' + seite['data'][-1]['id']
+    raise ValueError('Seitengrenze erreicht')
+
+
+def stripe_pruefen(deutsch, englisch, slug=None):
+    """Einen Link oder alle angebotenen Kaufziele prüfen. Keine Kunden, Sitzungen oder Schreibaufrufe."""
+    from automation import stripe_sync as sync
+
+    produkte = [(suffix, p) for suffix, liste in (('', deutsch), ('-en', englisch))
+                for p in liste if (p.get('buy') if slug is None else p['slug'] == slug)]
+    if slug is not None and (len(produkte) != 1 or not produkte[0][1].get('buy')):
         fail.append("Kein eindeutiger angebotener Checkout für diese Kennung")
         return 1
-    suffix, produkt = treffer[0]
-    status = json.loads((REPO / f'data/stripe-state{suffix}.json').read_text(encoding='utf-8'))[slug]
-    danke = '/en/danke-kit.html' if suffix else '/danke-kit.html'
+    sprachen = {suffix for suffix, _ in produkte}
+    if slug is None and (len(sprachen) != 2 or len({p['slug'] for _, p in produkte}) != len(produkte)):
+        fail.append("Kaufziele einer Sprache fehlen oder Produktkennungen sind mehrdeutig")
+        return 1
+    status = {s: json.loads((REPO / f'data/stripe-state{s}.json').read_text(encoding='utf-8')) for s in sprachen}
     key = os.environ.get("STRIPE_API_KEY", "").strip()
     if not key:
         fail.append("Stripe nicht geprüft. STRIPE_API_KEY fehlt")
@@ -152,11 +186,19 @@ def stripe_link_pruefen(slug, deutsch, englisch):
         fail.append("Stripe nicht geprüft. Abweichendes Produktionsziel")
         return 2
     try:
-        link_id = status.get('link_id') or sync.link_id_finden(produkt['buy'], key)
-        if not isinstance(link_id, str) or not re.fullmatch(r'plink_[A-Za-z0-9]+', link_id):
-            fail.append("Stripe nicht geprüft. Link-ID nicht eindeutig ermittelt")
-            return 2
-        link = sync.stripe_get(f"/payment_links/{link_id}?expand[]=line_items", key)
+        if slug is None:
+            treffer = stripe_liste((p['buy'] for s, p in produkte), key)
+        else:
+            suffix, produkt = produkte[0]
+            link_id = status[suffix][slug].get('link_id') or sync.link_id_finden(produkt['buy'], key)
+            if not isinstance(link_id, str) or not re.fullmatch(r'plink_[A-Za-z0-9]+', link_id):
+                fail.append("Stripe nicht geprüft. Link-ID nicht eindeutig ermittelt")
+                return 2
+            link = sync.stripe_get(f"/payment_links/{link_id}?expand[]=line_items", key)
+            if not isinstance(link, dict) or link.get('id') != link_id or link.get('url') != produkt['buy']:
+                fail.append("Stripe bestätigt das angebotene Kaufziel nicht")
+                return 1
+            treffer = {produkt['buy']: [link]}
     except urllib.error.HTTPError as exc:
         fail.append(f"Stripe nicht geprüft. HTTP {exc.code}")
         return 2
@@ -164,19 +206,32 @@ def stripe_link_pruefen(slug, deutsch, englisch):
         fail.append("Stripe nicht geprüft. Abruf oder Antwort unvollständig")
         return 2
 
-    if not isinstance(link, dict) or link.get('id') != link_id or link.get('url') != produkt['buy']:
-        fail.append("Stripe bestätigt das angebotene Kaufziel nicht")
+    bestaetigt = {'': 0, '-en': 0}
+    for suffix, produkt in produkte:
+        name = produkt['slug']
+        eintrag = status[suffix][name]
+        links = treffer[produkt['buy']]
+        if len(links) != 1 or (eintrag.get('link_id') and eintrag['link_id'] != links[0]['id']):
+            fail.append(f"{name}: Stripe bestätigt das Kaufziel nicht eindeutig")
+            continue
+        danke = '/en/danke-kit.html' if suffix else '/danke-kit.html'
+        try:
+            sync.pruefe_kaufweg(links[0], name, danke, eintrag, bestand=True)
+        except ValueError as exc:
+            fail.append(f"{name}: Stripe-Abgleich fehlgeschlagen. {exc}")
+            continue
+        bestaetigt[suffix] += 1
+    if fail:
         return 1
-    try:
-        sync.pruefe_kaufweg(link, slug, danke, status, bestand=True)
-    except ValueError as exc:
-        fail.append(f"Stripe-Abgleich fehlgeschlagen. {exc}")
-        return 1
-    ok.append(f"Stripe bestätigt aktives Kaufziel, Paket, Einmalpreis und Rückkehrseite für {slug}")
+    if slug is None:
+        ok.append(f"Stripe bestätigt alle angebotenen Kaufziele (DE {bestaetigt['']}, EN {bestaetigt['-en']}) "
+                  "mit Paket, Einmalpreis und Rückkehrseite")
+    else:
+        ok.append(f"Stripe bestätigt aktives Kaufziel, Paket, Einmalpreis und Rückkehrseite für {slug}")
     return 0
 
 
-def main(deploy=False, vorschau=False, stripe_link=None) -> int:
+def main(deploy=False, vorschau=False, stripe_link=None, stripe_kaufziele=False) -> int:
     ok.clear()
     warn.clear()
     fail.clear()
@@ -267,8 +322,8 @@ def main(deploy=False, vorschau=False, stripe_link=None) -> int:
                     "(lokal optional; im CI/Cloudflare ist das Secret entscheidend)")
 
     ergebnis = 1 if fail else 0
-    if stripe_link is not None and not fail:
-        ergebnis = stripe_link_pruefen(stripe_link, live, englisch)
+    if (stripe_link is not None or stripe_kaufziele) and not fail:
+        ergebnis = stripe_pruefen(live, englisch, stripe_link)
     _report()
     return ergebnis
 
@@ -290,7 +345,8 @@ if __name__ == "__main__":
     modus.add_argument("--deploy", action="store_true", help="Kaufkarten und Pakete in _site prüfen")
     modus.add_argument("--vorschau", action="store_true", help="Kaufkarten in _site auch ohne Salt prüfen")
     modus.add_argument("--stripe-link", metavar="SLUG", help="Einen angebotenen Link bei Stripe nur lesen")
+    modus.add_argument("--stripe-kaufziele", action="store_true", help="Alle angebotenen Links bei Stripe nur lesen")
     args = parser.parse_args()
-    if args.stripe_link is not None:
+    if args.stripe_link is not None or args.stripe_kaufziele:
         sys.path.insert(0, str(REPO))
-    sys.exit(main(deploy=args.deploy, vorschau=args.vorschau, stripe_link=args.stripe_link))
+    sys.exit(main(**vars(args)))

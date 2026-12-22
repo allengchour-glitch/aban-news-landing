@@ -1,5 +1,21 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Kaufziele beider Shopsprachen prüfen
+
+QUELLE [Workbook-Lauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/50699105770).
+Am 21.12.2026 bestätigte Stripe das Workbook. Der schreibende Job blieb aus.
+Die übrigen Kaufziele waren in diesem Lauf nur lokal abgeglichen.
+
+GEMESSEN am 22.12.2026. Die öffentlichen Shopseiten stimmen mit den
+Exporten überein. 32 deutsche und 20 englische Kaufziele, davon 38 ohne
+gespeicherte Link-ID. Mit simulierten Antworten erkannte der Lesetest alle
+52 vertauschten Rückkehrseiten und bestand jeweils nach der Korrektur.
+
+Für den Kontonachweis auf `main` den [Lesemodus](STRIPE-SHOP.md#vorhandenen-kaufweg-nur-lesen)
+`kaufziele-pruefen` wählen. Die Ausgabe im Job `pruefen` und den
+übersprungenen Job `shop` prüfen. Bei einem Abbruch erst die Ursache
+klären. Der Lauf löst weder Zahlungen noch Downloads aus.
+
 ## Anfrage zum Notfall-Ordner
 
 GEMESSEN am 21.12.2026. Ein fremder Testlink ersetzte bisher in der

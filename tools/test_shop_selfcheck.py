@@ -48,7 +48,7 @@ class StripeLesetest(unittest.TestCase):
                     'id': 'price_Demo', 'product': 'prod_Demo', 'active': True, 'type': 'one_time',
                     'unit_amount': 900, 'currency': 'eur'}}]}}
 
-    def lauf(self, slug, antworten, erwartet, key='nur-lesetest'):
+    def lauf(self, slug, antworten, erwartet, key='nur-lesetest', *, alle=False):
         from automation import stripe_sync as sync
         def dateien():
             return {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
@@ -58,13 +58,73 @@ class StripeLesetest(unittest.TestCase):
              patch.object(sync, 'stripe_get', side_effect=antworten) as lesen, \
              patch.object(sync, 'stripe', side_effect=AssertionError('Schreiben verboten')) as schreiben, \
              redirect_stdout(ausgabe):
-            self.assertEqual(check.main(stripe_link=slug), erwartet)
+            ergebnis = check.main(stripe_link=slug, stripe_kaufziele=alle)
+            self.assertEqual(ergebnis, erwartet, ausgabe.getvalue())
             schreiben.assert_not_called()
         self.assertEqual(dateien(), vorher)
         for intern in ('nur-lesetest', 'plink_', 'https://', 'vertraulich'):
             self.assertNotIn(intern, ausgabe.getvalue())
         self.assertEqual('Stripe bestätigt aktives' in ausgabe.getvalue(), slug is not None and erwartet == 0)
+        self.assertEqual('Stripe bestätigt alle' in ausgabe.getvalue(), alle and erwartet == 0)
+        self.bericht = ausgabe.getvalue()
         return [aufruf.args[0] for aufruf in lesen.call_args_list]
+
+    def seite(self, *links, mehr=False):
+        return {'object':'list', 'data':list(links), 'has_more':mehr}
+
+    def test_alle_kaufziele_ueber_sprachgrenzen_und_seiten_hinweg(self):
+        de, en = self.link(), self.link(en=True)
+        fremd = dict(de, id='plink_Extra', url='https://buy.stripe.com/Extra', metadata={'slug':'vertraulich'})
+        seiten = [self.seite(fremd, en, mehr=True), self.seite(de)]
+        pfad = '/payment_links?limit=100&expand[]=data.line_items'
+        self.assertEqual(self.lauf(None, seiten, 0, alle=True), [pfad, pfad + '&starting_after=plink_EN'])
+        self.assertIn('DE 1, EN 1', self.bericht)
+        # Der Einzelcheck bleibt einzeln. Ein falscher EN-Rückweg fällt erst im Gesamtcheck auf.
+        en['after_completion']['redirect']['url'] = de['after_completion']['redirect']['url']
+        self.lauf('demo', [de], 0)
+        self.lauf(None, seiten, 1, alle=True)
+        self.assertIn('en-demo', self.bericht)
+        self.assertIn('Rückkehrseite', self.bericht)
+
+    def test_unvollstaendige_und_uneindeutige_zuordnung(self):
+        de, en = self.link(), self.link(en=True)
+        for inhalt in [[de], [en, dict(de, id='plink_Anders')], [de, en, dict(en, id='plink_Zwei')],
+                       [de, dict(en, active=False)], [de, dict(en, livemode=False)],
+                       [de, dict(en, metadata={'slug':'demo'})]]:
+            with self.subTest(zeilen=len(inhalt)):
+                self.lauf(None, [self.seite(*inhalt)], 1, alle=True)
+        en['line_items']['data'][0]['price']['currency'] = 'chf'
+        self.lauf(None, [self.seite(de, en)], 1, alle=True)
+        self.lauf(None, [self.seite(de, self.link(en=True))], 0, alle=True)
+
+    def test_keine_freigabe_bei_abbruch_auch_nach_beiden_treffern(self):
+        de, en = self.link(), self.link(en=True)
+        voll = self.seite(de, en, mehr=True)
+        for defekt in [voll, {}, {'object':'list','data':[]}, self.seite(mehr=True), self.seite(),
+                       self.seite(None), self.seite(dict(en, id='vertraulich')),
+                       self.seite(dict(en, id='plink_Extra', url='')),
+                       TimeoutError('vertraulich'), urllib.error.HTTPError('https://demo.invalid', 429, 'vertraulich', {}, None)]:
+            with self.subTest(antwort=type(defekt).__name__):
+                self.assertEqual(len(self.lauf(None, [voll, defekt], 2, alle=True)), 2)
+        self.lauf(None, [self.seite(de, dict(en, line_items=None))], 2, alle=True)
+        seiten = [self.seite(dict(en, id=f'plink_{i}', url=f'https://buy.stripe.com/Test{i}'), mehr=True)
+                  for i in range(20)]
+        self.assertEqual(len(self.lauf(None, seiten, 2, alle=True)), 20)
+        self.assertEqual(self.lauf(None, [], 2, key='', alle=True), [])
+        self.lauf(None, [self.seite(de, en)], 0, alle=True)
+
+    def test_fehlende_sprache_und_absichtlich_gesperrte_karte(self):
+        p = self.root / 'data/shop-products-en.json'
+        artikel = json.loads(p.read_text())
+        p.write_text(json.dumps(artikel + [{'slug':'gesperrt','buy':''}]))
+        katalog = self.root / 'data/kit-catalog-en.json'
+        katalog.write_text(json.dumps(json.loads(katalog.read_text()) + [{'slug':'gesperrt'}]))
+        self.lauf(None, [self.seite(self.link(), self.link(en=True))], 0, alle=True)
+        for daten in ([], [{'slug':'gesperrt','buy':''}]):
+            p.write_text(json.dumps(daten))
+            self.assertEqual(self.lauf(None, [], 1, alle=True), [])
+        p.unlink()
+        self.assertEqual(self.lauf(None, [], 1, alle=True), [])
 
     def test_nur_auf_ausdrueckliche_anforderung(self):
         self.assertEqual(self.lauf(None, [], 0), [])
