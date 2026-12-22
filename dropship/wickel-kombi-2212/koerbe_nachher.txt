@@ -1,0 +1,15 @@
+1 Klett                  brutto  16.90 Rabatt  0.00 =  0.00 %  netto  16.90 |  | Versand Standard 4.9
+2 gleich                 brutto  33.80 Rabatt  3.38 = 10.00 %  netto  30.42 | Wickel-Kombi: 2 Stück −10 % 3.38 | Versand Standard 4.9
+2 gemischt               brutto  39.80 Rabatt  3.98 = 10.00 %  netto  35.82 | Wickel-Kombi: 2 Stück −10 % 3.98 | Versand Standard 4.9
+3 gemischt               brutto  51.70 Rabatt  7.74 = 14.97 %  netto  43.96 | Wickel-Kombi: ab 3 Stück −15 % 7.74 | Versand Standard 4.9
+4 gemischt               brutto  73.60 Rabatt 11.02 = 14.97 %  netto  62.58 | Wickel-Kombi: ab 3 Stück −15 % 11.02 | Versand Kostenloser Versand 0.0
+3 Set (Gratisversand?)   brutto  68.70 Rabatt 10.29 = 14.98 %  netto  58.41 | Wickel-Kombi: ab 3 Stück −15 % 10.29 | Versand Kostenloser Versand 0.0
+1W+1A                    brutto  33.80 Rabatt  1.68 =  4.97 %  netto  32.12 | Mengenrabatt: ab 2 Stück 5 % Rabatt 1.68 | Versand Standard 4.9
+2W+1A                    brutto  50.70 Rabatt  5.07 = 10.00 %  netto  45.63 | Mengenrabatt: ab 3 Stück 10 % Rabatt 5.07 | Versand Standard 4.9
+3W+1A                    brutto  73.60 Rabatt  7.59 = 10.31 %  netto  66.01 | Wickel-Kombi: ab 3 Stück −15 % 7.59 | Versand Kostenloser Versand 0.0
+2A ohne W                brutto  39.80 Rabatt  1.98 =  4.97 %  netto  37.82 | Mengenrabatt: ab 2 Stück 5 % Rabatt 1.98 | Versand Standard 4.9
+WELCOME10 1W             brutto  16.90 Rabatt  1.69 = 10.00 %  netto  15.21 | WELCOME10(WELCOME10) 1.69 | Versand Standard 4.9
+WELCOME10 2W             brutto  33.80 Rabatt  3.38 = 10.00 %  netto  30.42 | Wickel-Kombi: 2 Stück −10 % 3.38 | Versand Standard 4.9
+WELCOME10 3W             brutto  50.70 Rabatt  7.59 = 14.97 %  netto  43.11 | Wickel-Kombi: ab 3 Stück −15 % 7.59 | Versand Standard 4.9
+WELCOME10 4W             brutto  67.60 Rabatt 10.12 = 14.97 %  netto  57.48 | Wickel-Kombi: ab 3 Stück −15 % 10.12 | Versand Kostenloser Versand 0.0
+WELCOME10 2A             brutto  39.80 Rabatt  3.98 = 10.00 %  netto  35.82 | WELCOME10(WELCOME10) 3.98 | Versand Standard 4.9

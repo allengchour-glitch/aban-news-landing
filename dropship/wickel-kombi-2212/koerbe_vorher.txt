@@ -1,0 +1,15 @@
+1 Klett                  brutto  16.90 Rabatt  0.00 =  0.00 %  netto  16.90 |  | Versand Standard 4.9
+2 gleich                 brutto  33.80 Rabatt  1.68 =  4.97 %  netto  32.12 | Mengenrabatt: ab 2 Stück 5 % Rabatt 1.68 | Versand Standard 4.9
+2 gemischt               brutto  39.80 Rabatt  1.98 =  4.97 %  netto  37.82 | Mengenrabatt: ab 2 Stück 5 % Rabatt 1.98 | Versand Standard 4.9
+3 gemischt               brutto  51.70 Rabatt  5.17 = 10.00 %  netto  46.53 | Mengenrabatt: ab 3 Stück 10 % Rabatt 5.17 | Versand Standard 4.9
+4 gemischt               brutto  73.60 Rabatt  7.36 = 10.00 %  netto  66.24 | Mengenrabatt: ab 3 Stück 10 % Rabatt 7.36 | Versand Kostenloser Versand 0.0
+3 Set (Gratisversand?)   brutto  68.70 Rabatt  6.87 = 10.00 %  netto  61.83 | Mengenrabatt: ab 3 Stück 10 % Rabatt 6.87 | Versand Kostenloser Versand 0.0
+1W+1A                    brutto  33.80 Rabatt  1.68 =  4.97 %  netto  32.12 | Mengenrabatt: ab 2 Stück 5 % Rabatt 1.68 | Versand Standard 4.9
+2W+1A                    brutto  50.70 Rabatt  5.07 = 10.00 %  netto  45.63 | Mengenrabatt: ab 3 Stück 10 % Rabatt 5.07 | Versand Standard 4.9
+3W+1A                    brutto  73.60 Rabatt  7.36 = 10.00 %  netto  66.24 | Mengenrabatt: ab 3 Stück 10 % Rabatt 7.36 | Versand Kostenloser Versand 0.0
+2A ohne W                brutto  39.80 Rabatt  1.98 =  4.97 %  netto  37.82 | Mengenrabatt: ab 2 Stück 5 % Rabatt 1.98 | Versand Standard 4.9
+WELCOME10 1W             brutto  16.90 Rabatt  1.69 = 10.00 %  netto  15.21 | WELCOME10(WELCOME10) 1.69 | Versand Standard 4.9
+WELCOME10 2W             brutto  33.80 Rabatt  3.38 = 10.00 %  netto  30.42 | WELCOME10(WELCOME10) 3.38 | Versand Standard 4.9
+WELCOME10 3W             brutto  50.70 Rabatt  5.07 = 10.00 %  netto  45.63 | Mengenrabatt: ab 3 Stück 10 % Rabatt 5.07 | Versand Standard 4.9
+WELCOME10 4W             brutto  67.60 Rabatt  6.76 = 10.00 %  netto  60.84 | Mengenrabatt: ab 3 Stück 10 % Rabatt 6.76 | Versand Kostenloser Versand 0.0
+WELCOME10 2A             brutto  39.80 Rabatt  3.98 = 10.00 %  netto  35.82 | WELCOME10(WELCOME10) 3.98 | Versand Standard 4.9
