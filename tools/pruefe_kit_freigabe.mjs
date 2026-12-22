@@ -1,4 +1,4 @@
-// Nur aus pruefe_notfall_lieferung.py im privaten Testordner starten.
+// Nur aus den privaten Lieferprüfungen mit einem lokalen Testpaket starten.
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, statSync} from 'node:fs';
 
@@ -18,10 +18,12 @@ const [datei] = readdirSync('downloads/kits');
 assert.match(datei, /^[a-f0-9]{24}\.zip$/);
 const pfad = '/downloads/kits/' + datei;
 const id = 'cs_test_demo';
-const slug = 'notfall-ordner';
+const slug = process.argv[2];
+assert.ok(['notfall-ordner', 'ki-sichtbarkeit-buch'].includes(slug));
 const host = 'https://demo.invalid';
-for (const [zahlung, produkt, erwartet] of [
-  ['unpaid', slug, 402], ['paid', 'fremdes-paket', 409], ['paid', slug, 200],
+for (const [zahlung, produkt, erwartet, fehlt] of [
+  ['unpaid', slug, 402], ['paid', 'ki-sichtbarkeit-audit', 409],
+  ['paid', slug, 503, true], ['paid', slug, 200],
 ]) {
   globalThis.fetch = async url => {
     assert.equal(url, 'https://api.stripe.com/v1/checkout/sessions/' + id);
@@ -32,6 +34,7 @@ for (const [zahlung, produkt, erwartet] of [
     aufrufe++;
     assert.equal(req.method, 'HEAD');
     assert.equal(req.url, host + pfad);
+    if (fehlt) return new Response(null, {status: 404});
     return new Response(null, {headers: {
       'Content-Type': 'application/zip', 'Content-Length': String(statSync('.' + pfad).size),
     }});
@@ -40,7 +43,7 @@ for (const [zahlung, produkt, erwartet] of [
   const env = {ASSETS, STRIPE_API_KEY: 'test', DOWNLOAD_SALT: 'nur-lokaler-test'};
   const antwort = await onRequestGet({request, env});
   assert.equal(antwort.status, erwartet);
-  assert.equal(aufrufe, erwartet === 200 ? 1 : 0);
+  assert.equal(aufrufe, fehlt || erwartet === 200 ? 1 : 0);
   assert.equal((await antwort.json()).url, erwartet === 200 ? pfad : undefined);
 }
 console.log('Freigabe mit simulierten Zahlungsantworten und lokaler Datei geprüft.');

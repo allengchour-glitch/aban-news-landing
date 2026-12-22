@@ -558,7 +558,9 @@ class DeploySperreTest(unittest.TestCase):
         source = (ROOT / 'build-pages.sh').read_text()
         kopieren = source[source.index('tar -cf - '):source.index('# Pflicht-Checks')]
         privat = ('generate_sichtbarkeit_buch.py', '__pycache__/generate_sichtbarkeit_buch.cpython-311.pyc',
-                  'downloads/ki-sichtbarkeit-buch.pdf', 'downloads/ki-sichtbarkeit-buch-en.pdf')
+                  'downloads/ki-sichtbarkeit-buch.pdf', 'downloads/ki-sichtbarkeit-buch-en.pdf',
+                  'downloads/ki-sichtbarkeit-buch.epub', 'downloads/ki-sichtbarkeit-buch-en.epub',
+                  'downloads/ki-sichtbarkeit-buch.zip')
         frei = ('downloads/ki-sichtbarkeit-buch-sample.pdf', 'downloads/ki-sichtbarkeit-buch-en-sample.pdf',
                 'ki-sichtbarkeit-buch.html', 'ki-sichtbarkeit-paket.html')
         with tempfile.TemporaryDirectory() as tmp:

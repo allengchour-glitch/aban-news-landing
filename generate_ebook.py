@@ -231,6 +231,12 @@ def build_epub(lang, data):
     filename = "anti-hype-ebook%s.epub" % suffix
     path = os.path.join(OUT_DIR, filename)
     bookid = "urn:abannews:anti-hype:%s" % lang
+    write_epub(lang, data, path, bookid, "2026-01-01T00:00:00Z")
+    print("✓ downloads/%s erstellt" % filename)
+
+
+def write_epub(lang, data, path, bookid, modified):
+    """Schreibt eine Ausgabe mit eigener Buchkennung und eigenem Ziel."""
 
     # XHTML-Dateien
     files = {}
@@ -291,10 +297,10 @@ def build_epub(lang, data):
         '<dc:creator>Aban (Allen Chour)</dc:creator>'
         '<dc:publisher>aban news</dc:publisher>'
         '<dc:description>%s</dc:description>'
-        '<meta property="dcterms:modified">2026-01-01T00:00:00Z</meta>'
+        '<meta property="dcterms:modified">%s</meta>'
         '</metadata><manifest>%s</manifest><spine>%s</spine></package>'
         % (bookid, _esc(data["title"]), _esc(data["subtitle"]), lang,
-           _esc(data["subject"]), "".join(manifest), "".join(spine))
+           _esc(data["subject"]), modified, "".join(manifest), "".join(spine))
     )
 
     container = ('<?xml version="1.0" encoding="utf-8"?>\n'
@@ -316,7 +322,6 @@ def build_epub(lang, data):
             if os.path.exists(src_path):
                 with open(src_path, "rb") as fh:
                     z.writestr("OEBPS/%s" % imgname, fh.read())
-    print("✓ downloads/%s erstellt" % filename)
 
 
 # ============================================================
