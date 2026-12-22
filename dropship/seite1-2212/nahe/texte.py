@@ -13,8 +13,8 @@ PRODUKTE = {
         schnitt=TRUST,
         kopf=(
             "<!-- ls-var-v1 -->" + MARKE +
-            "<p><strong>Glätteisen mit Glättkamm, laut Lieferant für trockenes und nasses Haar.</strong> An den beheizten Armen sitzen Zinken "
-            "wie bei einem Kamm, so führst du die Strähne beim Glätten. Kein Akku: Das Gerät läuft mit Kabel an der Steckdose.</p>"
+            "<p><strong>Glätteisen mit Glättkamm, laut Lieferant für trockenes und nasses Haar.</strong> An einem Arm sitzt ein goldfarbener Heizkamm, "
+            "der schwarze Gegenarm klappt dagegen und hält die Strähne. Kein Akku: Das Gerät läuft mit Kabel an der Steckdose.</p>"
             "<h3>Angaben des Herstellers</h3><ul>"
             "<li>Aufheizen auf 160 °C in 3 Minuten, höchstens 190 °C</li>"
             "<li>50 W, 110–220 V</li>"
@@ -30,6 +30,7 @@ PRODUKTE = {
              "Verpackung des Glätteisens auf einer Waage"],
         option=[("European regulations", "EU-Stecker"), ("U.S. regulations", "US-Stecker"),
                 ("British regulatory", "UK-Stecker"), ("Australian regulations", "AU-Stecker")],
+        optname="Stecker",
     ),
     "ambiente-luftbefeuchter-005440": dict(
         titel="Luftbefeuchter kaufen: Ambiente Raumbefeuchter | LuxeStyle",
@@ -67,14 +68,14 @@ PRODUKTE = {
             "<li>Deckel: Halter mit Druckknopf für Halsketten, darunter eine Stofftasche</li>"
             "<li>Oberer Einsatz: Rillen für Ringe und Ohrstecker, kleine Fächer</li>"
             "<li>Unten: grössere Fächer mit versetzbaren Trennwänden</li>"
-            "<li>Schliesse vorne, Farben Milchkaffee-Aprikose, Smaragdgrün und Dunkelrot</li></ul>"
+            "<li>Schliesse vorne, Farben Milchkaffee-Aprikose, Jadegrün (auf den Fotos ein Olivton) und Dunkelrot</li></ul>"
             "<p>Der Schmuck auf den Fotos ist nicht dabei. Suchst du eine schlichte Schatulle ohne Fächer, passt die "
             "<a href=\"/products/samt-schmuckbox-fur-armbander-halsketten-613700\">Samt-Schmuckbox in sechs Farben</a>.</p>\n"),
-        alt=["Schmuckbox aus Samt in Smaragdgrün mit zwei Ebenen", "Ringrillen und kleine Fächer im oberen Einsatz",
-             "Schmuckbox aus Samt in Milchkaffee-Aprikose, geöffnet", "Schmuckbox in Smaragdgrün, Einsatz wird herausgehoben",
+        alt=["Schmuckbox aus Samt in Jadegrün mit zwei Ebenen", "Ringrillen und kleine Fächer im oberen Einsatz",
+             "Schmuckbox aus Samt in Milchkaffee-Aprikose, geöffnet", "Schmuckbox in Jadegrün, Einsatz wird herausgehoben",
              "Halter für Halsketten im Deckel", "Masse der Schmuckbox: 25 × 17 × 8.5 cm",
              "Aufteilung der Schmuckbox mit Deckeltasche und unteren Fächern", "Schmuckbox aus Samt in Dunkelrot, geöffnet"],
-        option=[("Milchkaffee-Aprikose", "Milchkaffee-Aprikose"), ("Smaragdgrün", "Smaragdgrün"), ("Dunkelnachtrot", "Dunkelrot")],
+        option=[("Milchkaffee-Aprikose", "Milchkaffee-Aprikose"), ("Smaragdgrün", "Jadegrün"), ("Dunkelnachtrot", "Dunkelrot")],
     ),
     "samt-schmuckbox-fur-armbander-halsketten-613700": dict(
         titel="Schmuckbox aus Samt mit Schliesse, 6 Farben",
@@ -111,7 +112,7 @@ PRODUKTE = {
             "<h3>Häufige Fragen</h3>"
             "<p><strong>Empfängt es DAB+?</strong> Nein. Sender, die nur über DAB+ senden, hörst du damit nicht. Prüfe vor dem Kauf, ob dein "
             "Sender auf UKW läuft.</p>"
-            "<p><strong>Was bedeutet «WB» auf der Skala?</strong> Das ist der Wetterfunk in Nordamerika, in der Schweiz empfängst du dort nichts.</p>"
+            "<p><strong>Was bedeutet «WB» auf der Skala?</strong> Auf den meisten Fotos steht dort «WB». Das ist der Wetterfunk in Nordamerika, in der Schweiz empfängst du dort nichts.</p>"
             "<p><strong>Welche Version soll ich wählen?</strong> Für die Schweiz die «Europäische Version» (ist vorausgewählt). Worin sie sich "
             "von der amerikanischen unterscheidet, gibt der Lieferant nicht an.</p>"
             "<p><strong>Reichen Kurbel und Solar?</strong> Sie sind zum Überbrücken gedacht. Lade das Radio vorher per USB voll.</p>\n"),
@@ -173,7 +174,7 @@ AROMA = dict(
         "<a href=\"/products/flammen-aroma-diffusor-fur-zuhause-910208\">Flammen-Aroma-Diffusor</a> mit 300 ml und Timer.</li>"
         "<li><strong>Kleiner Diffuser:</strong> der <a href=\"/products/kerzenlicht-aromadiffuser-412288\">Kerzenlicht-Aromadiffuser</a> mit 120 ml, "
         "schaltet ab, wenn das Wasser leer ist.</li>"
-        "<li><strong>Räuchergefässe:</strong> aus Keramik, für Räucherwerk statt Öl.</li></ul>"),
+        "<li><strong>Räuchergefässe:</strong> zum Beispiel aus Keramik, für Räucherwerk statt Öl.</li></ul>"),
     kopf_fr=(
         "<p><strong>Lampes à parfum, diffuseurs d'arômes et humidificateurs.</strong> Diffuseur à ultrasons avec lumière, effet flamme ou lampe "
         "qui chauffe une bougie parfumée: choisissez comment le parfum se diffuse. Livraison en Suisse CHF 4.90, offerte dès CHF 50 après rabais.</p>"
@@ -184,10 +185,10 @@ AROMA = dict(
         "<a href=\"/fr/products/flammen-aroma-diffusor-fur-zuhause-910208\">diffuseur à flamme</a> de 300 ml avec minuterie.</li>"
         "<li><strong>Petit diffuseur:</strong> le <a href=\"/fr/products/kerzenlicht-aromadiffuser-412288\">diffuseur façon bougie</a> de 120 ml, "
         "il s'arrête quand le réservoir est vide.</li>"
-        "<li><strong>Brûle-encens:</strong> en céramique, pour l'encens au lieu de l'huile.</li></ul>"),
+        "<li><strong>Brûle-encens:</strong> par exemple en céramique, pour l'encens au lieu de l'huile.</li></ul>"),
     vorne=["duftlampe-mit-dimmbarer-kerzenlicht-base-827584", "flammen-aroma-diffusor-fur-zuhause-910208",
            "kerzenlicht-aromadiffuser-412288", "ultraschall-luftbefeuchter-mit-aromatherapie-327744",
-           "aromatherapie-diffusor-aus-keramik-633100", "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
+           "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
            "wolken-luftbefeuchter-mit-aromatherapie-nachtl-974784", "holzoptik-ultraschall-luftbefeuchter-34fb55"],
 )
 

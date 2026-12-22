@@ -22,6 +22,8 @@ for h, a in s["produkte"].items():
         if soll:
             o = a["options"][0]
             option_setzen(a["id"], o["id"], [(v["id"], v["name"]) for v in o["optionValues"]])
+        if "optname" in T.PRODUKTE[h]:
+            option_name(a["id"], a["options"][0]["id"], a["options"][0]["name"])
 for h, a in s["kollektionen"].items():
     if wahl not in ("alles", h):
         continue
@@ -32,10 +34,9 @@ for h, a in s["kollektionen"].items():
         fr_weg(a["id"], [k for k in ("body_html", "meta_title", "meta_description") if k not in alt])
         fr_setzen(a["id"], {k: v for k, v in alt.items() if k in ("body_html", "meta_title", "meta_description")} or {"title": alt["title"]})
         if h == T.AROMA["handle"]:
-            vorne = [produkt(x)["id"] for x in T.AROMA["vorne"]]
-            moves = sorted((s["aroma_reihenfolge"].index(i), i) for i in vorne)
-            m("mutation($i:ID!,$m:[MoveInput!]!){collectionReorderProducts(id:$i,moves:$m){userErrors{field message}}}",
-              {"i": a["id"], "m": [{"id": i, "newPosition": str(n)} for n, i in moves]})
+            jetzt, ziel = reihenfolge(a["id"]), s["aroma_reihenfolge"]
+            ziel = [x for x in ziel if x in jetzt] + [x for x in jetzt if x not in ziel]  # seither neu/entfernt
+            umordnen(a["id"], ziel)
 for h, a in s["artikel"].items():
     if wahl not in ("alles", h):
         continue

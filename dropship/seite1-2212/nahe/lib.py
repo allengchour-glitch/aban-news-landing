@@ -1,5 +1,5 @@
 """Gemeinsame Helfer fuer die Spur «nahe» (seite1-2212, 22.12.2026)."""
-import os, sys, json
+import os, sys, json, time
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HIER, "..", "..", "..", "automation"))
 from seo_autopilot import gql  # noqa: E402
@@ -80,6 +80,15 @@ def option_setzen(pid, oid, werte):
       {"p": pid, "o": [{"id": oid, "values": [{"id": i} for i, _ in werte]}]})
 
 
+def option_name(pid, oid, name):
+    m("mutation($p:ID!,$o:OptionUpdateInput!){productOptionUpdate(productId:$p,option:$o){userErrors{field message}}}", {"p": pid, "o": {"id": oid, "name": name}})
+
+
+def ziel_aroma(orig, vorne):
+    """Zielreihenfolge: vorne, danach alle übrigen in der gesicherten Reihenfolge."""
+    return vorne + [i for i in orig if i not in vorne]
+
+
 def koll_setzen(cid, html, titel, meta):
     m("mutation($i:CollectionInput!){collectionUpdate(input:$i){userErrors{field message}}}",
       {"i": {"id": cid, "descriptionHtml": html, "seo": {"title": titel, "description": meta}}})
@@ -99,9 +108,16 @@ def fr_weg(rid, keys):
           {"i": rid, "k": keys})
 
 
-def umordnen(cid, vorne):
-    moves = [{"id": p, "newPosition": str(i)} for i, p in enumerate(vorne)]
-    m("mutation($i:ID!,$m:[MoveInput!]!){collectionReorderProducts(id:$i,moves:$m){userErrors{field message} job{id}}}", {"i": cid, "m": moves})
+def umordnen(cid, ziel):
+    """Ganze Zielreihenfolge in Paketen zu 250 (Grenze der API); wartet auf jeden Auftrag, bevor der nächste kommt."""
+    moves = [{"id": p, "newPosition": str(i)} for i, p in enumerate(ziel)]
+    for k in range(0, len(moves), 250):
+        d = m("mutation($i:ID!,$m:[MoveInput!]!){collectionReorderProducts(id:$i,moves:$m){userErrors{field message} job{id}}}", {"i": cid, "m": moves[k:k + 250]})
+        job = ((d.get("collectionReorderProducts") or {}).get("job") or {}).get("id")
+        for _ in range(60):
+            if not job or q("query($i:ID!){job(id:$i){done}}", {"i": job})["job"]["done"]:
+                break
+            time.sleep(1)
 
 
 def artikel_setzen(aid, body):

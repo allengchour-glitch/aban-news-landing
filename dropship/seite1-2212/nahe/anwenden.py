@@ -66,6 +66,8 @@ def main():
                 alt_setzen([(x["id"], a) for x, a in zip(medien, p["alt"])])
             if opt:
                 option_setzen(alt["id"], *opt)
+            if "optname" in p:
+                option_name(alt["id"], alt["options"][0]["id"], p["optname"])
     g, a = s["kollektionen"][T.GLAETT["handle"]], s["kollektionen"][T.AROMA["handle"]]
     print("KOLL", g["handle"], len(T.GLAETT["titel"]), len(T.GLAETT["meta"]))
     if SCHARF:
@@ -81,7 +83,7 @@ def main():
     assert all(x and x["id"] in s["aroma_reihenfolge"] for x in ids)
     print("REIHENFOLGE", len(ids))
     if SCHARF:
-        umordnen(a["id"], [x["id"] for x in ids])
+        umordnen(a["id"], ziel_aroma(s["aroma_reihenfolge"], [x["id"] for x in ids]))
     for h, (marke, absatz) in T.RATGEBER.items():
         alt = s["artikel"][h]
         neu = neu_artikel(alt["body"], marke, absatz)
