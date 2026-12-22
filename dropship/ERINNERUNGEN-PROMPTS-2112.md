@@ -85,3 +85,6 @@ Laufen die cj_category_fill-Prozesse mit neuem Code? Zeile BILD-FRAGE (Anfragen,
 
 ## trig_01MEitdD2gCPonzR6tGZUqnv (25.12. 06:55 UTC, Last-Minute-Texte zurückstellen)
 Seite weihnachtsgeschenke-last-minute und Kollektion weihnachten-2026 auf zeitlosen Text stellen (10–20 Werktage, Geschenkkarte als Alternative), nur die beiden Sätze vom 22.12. ersetzen, zurücklesen, Journal, committen. Sicherung dropship/_last_minute_2212_vorher.json. Keine Meldung.
+
+## trig_01TGyjXA9Kdwa6UZfUSjqz8t (23.12. 06:40 UTC, Kette «Weiter verbessern bis Verkauf»)
+Ampeln, Gmail (LUCID/IOSS, Meta-Belege 203129197), Shop-Kampagne messen, Sitzungswelle nach Pause der privaten Meta-Werbung prüfen, ein kleiner Punkt aus FOLGEAUFGABEN.md, send_later neu + TSV; nur Betreiber-Schritte melden.
