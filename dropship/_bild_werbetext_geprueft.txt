@@ -5040,3 +5040,4 @@ gid://shopify/Product/16820297990535	gid://shopify/MediaImage/78723604119943	0	h
 gid://shopify/Product/16820297990535	gid://shopify/MediaImage/78723604152711	0	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4370d820-944e-44e5-acf0-56b73b758e8e.jpg?v=1797842748	2026-12-21T16:40:02Z	
 gid://shopify/Product/16820297990535	gid://shopify/MediaImage/78723604185479	0	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9bb8a223-3ba7-4c81-805a-1a05386c104c.jpg?v=1797842748	2026-12-21T16:40:04Z	
 gid://shopify/Product/16820297990535	gid://shopify/MediaImage/78723604218247	0	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/93f4def2-346a-4c44-b0f7-c4c3d7e84071.jpg?v=1797842748	2026-12-21T16:40:05Z	
+gid://shopify/Product/15448959910273	gid://shopify/MediaImage/77485690421639	10	https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ed80ed51-39b5-47ba-8846-64b676761daa.png?v=1791547131	2026-12-22T12:41:41Z	Suitable for most machines with width Please ensure

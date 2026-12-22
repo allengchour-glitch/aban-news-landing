@@ -1,9 +1,9 @@
-# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-21T16:40:10Z
+# Bild-Werbetext in Nicht-Hauptbildern — Stand 2026-12-22T12:44:07Z
 
-Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1333 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
+Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., QUELLE_ART=textbild) die August-Umsortierung `dropship/_textbild_hits.txt` — aktuell gewählt: nachfueller, 1334 Produkte. Geprüft werden nur Bilder ab Position 2, nie das Hauptbild. Messgerät `bildtext_pruefen.woerter()`, Schwelle ≥ 4 sichere Wörter (Tesseract, Konfidenz ≥ 60, mind. 3 Buchstaben).
 
-- Medien geprüft: **5040** in 1338 Produkten
-- Treffer (≥ 4 Wörter): **194** in 165 Produkten
+- Medien geprüft: **5041** in 1338 Produkten
+- Treffer (≥ 4 Wörter): **195** in 165 Produkten
 - nicht lesbar (−1, wird beim nächsten Lauf erneut versucht): 0
 - entfernt (`_bild_werbetext_entfernt.txt`): **82**
 
@@ -87,6 +87,7 @@ Quelle: «+N»-Produkte aus `dropship/_cj_bild_backfill.txt` und (seit 24.09., Q
 | Kratzbrett für Katzen · schont Möbel und Krallen `15453763731841` | [69926634914177](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05847a99-5b79-432c-af45-69f17ee95c61_trans.jpg) | 10 | ZiHaiWan INCREASE AND DEEPEN Durablejute sway left and | offen |
 | Mrwish Klebstofffreie Wimpern New Lazy Trilogy `15500157813121` | [70541742047617](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f98d12d0-b9a7-4517-9133-529303db99a0_trans.jpg) | 10 | Japanese magazi vitality makeup Animal Mouse Series Smart | offen |
 | Fahrradtasche für Mountainbikes `15453778018689` | [69926715261313](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/558ea824-0c7d-4549-a8df-4fe21f514035_fine.jpg) | 10 | Split front cover Waterproof fabric Hem buckle Taped | ENTFERNT |
+| Grillabdeckung aus Oxford-Gewebe `15448959910273` | [77485690421639](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ed80ed51-39b5-47ba-8846-64b676761daa.png) | 10 | Suitable for most machines with width Please ensure | offen |
 | Aerial Photography Drone 8K HD `15453744431489` | [69926294815105](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fd59f6e3-77ce-4e6d-876f-c97bfb20df80.jpg) | 9 | Long battery life Bidirectional electric optical flow obstacle | ENTFERNT |
 | 8K-Luftbild-Drohne `15453744300417` | [69926294487425](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c22c3423-4f47-4372-8567-aef18a6d44c5_trans.jpg) | 9 | player the aerial photography industry Easy fly and | ENTFERNT |
 | Interaktiver Ball mit 3 Modi & USB-Ladekugel für `15453763699073` | [69926634881409](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/82ba7971-236d-432c-88d8-73283cb00286.jpg) | 9 | AUTOMATIC PET JUMPING BALL Thickened and Extended battery | ENTFERNT |
