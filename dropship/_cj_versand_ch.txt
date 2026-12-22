@@ -3631,3 +3631,9 @@ gid://shopify/Product/16821101396359	ok	Männer-Shoulder-Crossbody-Tasche aus Ri
 gid://shopify/Product/16820408320391	ok	Fitnessreifen mit Massagekontakten und Gewicht
 gid://shopify/Product/16822296445319	ok	Kabellose Rückfahrkamera mit Bildschirm 7 Zoll
 gid://shopify/Product/16820560855431	ok	Kabelloser Lautsprecher mit zwei Mikrofonen
+gid://shopify/Product/16819945079175	ok	Radarwarner mit LED-Anzeige
+gid://shopify/Product/15509371453825	ok	Roll-Leine für Hunde mit LED-Licht
+gid://shopify/Product/15518616912257	ok	Smartwatch mit Bluetooth-Kopfhörer 2-in-1
+gid://shopify/Product/15523938468225	ok	WLAN Handy Beamer
+gid://shopify/Product/16741630706055	ok	Ionen-Haartrockner mit Glätteisen und Lockenstab
+gid://shopify/Product/16741652070791	ok	Mechanische Metall-Tastatur mit LED-Beleuchtung
