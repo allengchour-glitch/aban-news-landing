@@ -1,0 +1,537 @@
+{
+ "id": "gid://shopify/Product/16610153759111",
+ "handle": "faltbare-katzenhangematte-mit-saugnapfen-639500",
+ "title": "Faltbare Katzenhängematte mit Saugnäpfen",
+ "status": "ACTIVE",
+ "productType": "Haustierbedarf",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-katzen",
+  "katze",
+  "katzenbett",
+  "nachfrage-liebling",
+  "neuheit",
+  "pet",
+  "sort-haustier",
+  "sort-tier-betten-katzen",
+  "sort-tier-betten-koerbe",
+  "varianten-nachgezogen-1025"
+ ],
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für eine gemütliche Ruhezone für deine Katze befestigst du diese Hängematte einfach an einem Fenster. Die Liegefläche misst in Grösse S 43 × 30 cm, in Grösse M 52 × 30 cm. Sie ist aus Stoff gefertigt und für den ganzjährigen Gebrauch geeignet. Die Hängematte ist atmungsaktiv und wärmespeichernd.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Befestigung ohne Bohren</li>\n<li>Einfach faltbar</li>\n<li>Mit starken Saugnäpfen</li>\n<li>Für alle Jahreszeiten</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Stoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 1 kg – 1.1 kg (je nach Variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "updatedAt": "2026-12-17T03:40:27Z",
+ "seo": {
+  "title": "Faltbare Katzenhängematte mit Saugnäpfen | LuxeStyle CH",
+  "description": "Für eine gemütliche Ruhezone für deine Katze befestigst du diese Hängematte einfach an einem Fenster. Einfach faltbar."
+ },
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19561476850055",
+   "name": "Grösse",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800022880647",
+     "name": "S"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800022913415",
+     "name": "M"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649446904199",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800022946183",
+     "name": "Hellblau schlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800022978951",
+     "name": "Hellblau mit Pfoten"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800023011719",
+     "name": "Hellblau mit Bommeln"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800023044487",
+     "name": "Milchgelb schlicht"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800023077255",
+     "name": "Milchgelb mit Pfoten"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800023110023",
+     "name": "Milchgelb mit Bommeln"
+    }
+   ]
+  }
+ ],
+ "media": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MediaImage/77468684386695",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5162d7cf-d013-4673-b6c9-f08500160bbc.jpg?v=1791349415",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684419463",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 2 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4e867795-0b1e-4c9b-87ad-0ff0e7a9a664_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684452231",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 3 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a2a5a8da-b17c-4ac9-b69a-9f35c27a3eea_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684484999",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 4 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cea67b2d-16ff-4e5f-b5ca-1de58aa276a1_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684517767",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 5 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0a4ebee3-3f1f-46cd-a100-c2e5f77acb1d_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684550535",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 6 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/912e619e-9457-4f6c-ac60-f041a1f277bb_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684583303",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 7 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/56102695-724f-4ddb-ad5f-23a88882ff4f_trans.jpg?v=1791349417",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684616071",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 8 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f3dd673a-7d0e-4c64-8630-4a5d0cfa7c99_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684648839",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 9 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/59a71d80-b8bf-4cfe-98a6-3db6af57cebd_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684681607",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 10 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b6daa734-48fc-41f9-bc20-b1c83fafefe9_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/77468684714375",
+    "alt": "Faltbare Katzenhängematte mit Saugnäpfen – Bild 11 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/963d63ab-495b-4df6-8227-9fcb640840c1_trans.jpg?v=1791349416",
+      "width": 750,
+      "height": 750
+     }
+    }
+   }
+  ]
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/67948229788039",
+    "title": "S / Hellblau schlicht",
+    "sku": "CJYD321170701AZ",
+    "price": "34.90",
+    "position": 1,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "25.15"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684616071"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948229820807",
+    "title": "S / Hellblau mit Pfoten",
+    "sku": "CJYD321170702BY",
+    "price": "35.90",
+    "position": 2,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "25.52"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684419463"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948229853575",
+    "title": "S / Hellblau mit Bommeln",
+    "sku": "CJYD321170703CX",
+    "price": "35.90",
+    "position": 3,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "25.47"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684714375"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948229886343",
+    "title": "S / Milchgelb schlicht",
+    "sku": "CJYD321170704DW",
+    "price": "34.90",
+    "position": 4,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "25.15"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684517767"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948229919111",
+    "title": "S / Milchgelb mit Pfoten",
+    "sku": "CJYD321170705EV",
+    "price": "35.90",
+    "position": 5,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "25.52"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684648839"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948229951879",
+    "title": "S / Milchgelb mit Bommeln",
+    "sku": "CJYD321170706FU",
+    "price": "35.90",
+    "position": 6,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "25.47"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684452231"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948229984647",
+    "title": "M / Hellblau schlicht",
+    "sku": "CJYD321170707GT",
+    "price": "36.90",
+    "position": 7,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "28.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684616071"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948230017415",
+    "title": "M / Hellblau mit Pfoten",
+    "sku": "CJYD321170708HS",
+    "price": "37.90",
+    "position": 8,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "28.71"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684419463"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948230050183",
+    "title": "M / Hellblau mit Bommeln",
+    "sku": "CJYD321170709IR",
+    "price": "36.90",
+    "position": 9,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "28.39"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684714375"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948230082951",
+    "title": "M / Milchgelb schlicht",
+    "sku": "CJYD321170710JQ",
+    "price": "42.90",
+    "position": 10,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "28.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684517767"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948230115719",
+    "title": "M / Milchgelb mit Pfoten",
+    "sku": "CJYD321170711KP",
+    "price": "37.90",
+    "position": 11,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "28.71"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684648839"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948230148487",
+    "title": "M / Milchgelb mit Bommeln",
+    "sku": "CJYD321170712LO",
+    "price": "41.90",
+    "position": 12,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "28.39"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/77468684452231"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "metafields": {
+  "nodes": [
+   {
+    "namespace": "mm-google-shopping",
+    "key": "gender",
+    "type": "single_line_text_field",
+    "value": "unisex"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "age_group",
+    "type": "single_line_text_field",
+    "value": "adult"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "condition",
+    "type": "single_line_text_field",
+    "value": "new"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_product",
+    "type": "boolean",
+    "value": "true"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "google_product_category",
+    "type": "single_line_text_field",
+    "value": "Animals & Pet Supplies > Pet Supplies > Pet Bowls, Feeders & Waterers"
+   },
+   {
+    "namespace": "global",
+    "key": "title_tag",
+    "type": "string",
+    "value": "Faltbare Katzenhängematte mit Saugnäpfen | LuxeStyle CH"
+   },
+   {
+    "namespace": "global",
+    "key": "description_tag",
+    "type": "string",
+    "value": "Für eine gemütliche Ruhezone für deine Katze befestigst du diese Hängematte einfach an einem Fenster. Einfach faltbar."
+   },
+   {
+    "namespace": "judgeme",
+    "key": "badge",
+    "type": "string",
+    "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> Keine Bewertungen </span> </div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "widget",
+    "type": "string",
+    "value": "<div></div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "review_widget_data",
+    "type": "json",
+    "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Faltbare Katzenhängematte mit Saugnäpfen\",\"product_external_id\":16610153759111,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5162d7cf-d013-4673-b6c9-f08500160bbc.jpg?v=1791349415\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-10-07T05:04:56Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+   }
+  ]
+ },
+ "translations": [
+  {
+   "key": "title",
+   "value": "Hamac pour chat pliable avec ventouses",
+   "outdated": false
+  },
+  {
+   "key": "body_html",
+   "value": "<!-- ls-var-v1 --><p>Pour offrir un espace de repos confortable à votre chat, fixez simplement ce hamac à une fenêtre. La surface de couchage mesure 43 × 30 cm en taille S et 52 × 30 cm en taille M. Il est fabriqué en tissu et convient à une utilisation toute l'année. Le hamac est respirant et retient la chaleur.</p><h3>Caractéristiques principales</h3><ul>\n<li>Fixation sans perçage</li>\n<li>Facilement pliable</li>\n<li>Avec des ventouses puissantes</li>\n<li>Pour toutes les saisons</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Matière:</strong> Tissu</li>\n<li>\n<strong>Poids:</strong> env. 1 kg – 1.1 kg (selon la variante)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Achats en toute sérénité :</strong> ✅ Informations vérifiées · 🚚 Livraison 10–20 jours ouvrés · 🔄 30 jours de retour · 🇨🇭 Boutique suisse · 💳 TWINT, carte &amp; Klarna.</div>",
+   "outdated": false
+  },
+  {
+   "key": "product_type",
+   "value": "Accessoires pour animaux de compagnie",
+   "outdated": false
+  },
+  {
+   "key": "meta_title",
+   "value": "Hamac pour chat pliable avec ventouses | LuxeStyle CH",
+   "outdated": false
+  },
+  {
+   "key": "meta_description",
+   "value": "Pour offrir un coin de repos confortable à votre chat, fixez simplement ce hamac à une fenêtre. Facilement pliable.",
+   "outdated": false
+  }
+ ]
+}

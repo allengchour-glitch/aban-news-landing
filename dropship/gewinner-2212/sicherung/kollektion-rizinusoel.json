@@ -1,0 +1,66 @@
+{
+ "id": "gid://shopify/Collection/754628952455",
+ "title": "Rizinusöl",
+ "descriptionHtml": "<p>Rizinusöl kommt aus den Samen des Wunderbaums und wird seit Langem für Haare, Wimpern und die Haut verwendet. Hier stehen alle Artikel aus unserem Sortiment, die damit arbeiten — vom Wimpernserum über Haaröl und Roll-on bis zum wiederverwendbaren Wickel.</p>\n<p><strong>Was wir nicht behaupten:</strong> Rizinusöl ist ein Pflegeöl, kein Heilmittel. Zu medizinischen Wirkungen machen die Hersteller keine Angaben, und wir treffen keine.</p>",
+ "sortOrder": "BEST_SELLING",
+ "seo": {
+  "title": "Rizinusöl – Serum, Haaröl, Roll-on & Wickel | LuxeStyle Schweiz",
+  "description": "Rizinusöl-Produkte für Haare, Wimpern und Haut: Wimpernserum, Haaröl, Roll-on und wiederverwendbarer Wickel. Versand in der Schweiz, TWINT und Klarna."
+ },
+ "translations": [
+  {
+   "key": "title",
+   "value": "Huile de ricin",
+   "outdated": false
+  },
+  {
+   "key": "meta_title",
+   "value": "Huile de ricin : sérum, roll-on et compresses | LuxeStyle",
+   "outdated": false
+  },
+  {
+   "key": "meta_description",
+   "value": "Sérum pour les cils, huile capillaire, roll-on et compresses réutilisables. Comparez les formats et choisissez une compresse pour le ventre ou un lot.",
+   "outdated": false
+  },
+  {
+   "key": "body_html",
+   "value": "<p>Cette collection réunit des soins à l’huile de ricin pour les cheveux, les cils et la peau, ainsi que des compresses réutilisables. Les compresses sont vendues sans huile.</p><p>Pour le ventre, choisissez la <a href=\"/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961347975\">compresse abdominale à boutons, coloris kaki</a>. Pour le ventre et la nuque, choisissez le <a href=\"/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961446279\">lot de deux compresses, coloris kaki</a>.</p>",
+   "outdated": false
+  }
+ ],
+ "products": {
+  "nodes": [
+   {
+    "title": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken",
+    "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+    "status": "ACTIVE"
+   },
+   {
+    "title": "Rizinusöl ätherisches Öl",
+    "handle": "rizinusol-atherisches-ol-622500",
+    "status": "DRAFT"
+   },
+   {
+    "title": "Rizinusöl Roll-On für Haar & Kopfhaut · 10 ml",
+    "handle": "rizinusol-roll-on-fur-haar-kopfhaut-10-ml-737089",
+    "status": "ACTIVE"
+   },
+   {
+    "title": "Tunmate Rizinus-Haaröl (Ölmischung) · 60 ml",
+    "handle": "tunmate-rizinusol-382081",
+    "status": "DRAFT"
+   },
+   {
+    "title": "Rizinusöl-Wickel-Set mit Bio-Öl",
+    "handle": "rizinusol-wickel-set-mit-bio-ol-323457",
+    "status": "DRAFT"
+   },
+   {
+    "title": "Rizinusöl Wimpernserum",
+    "handle": "rizinusol-wimpernserum-313025",
+    "status": "DRAFT"
+   }
+  ]
+ }
+}

@@ -1,0 +1,994 @@
+{
+ "id": "gid://shopify/Collection/756160168327",
+ "title": "Katzengeschirre",
+ "descriptionHtml": "<p>Katzengeschirre aus unserer Auswahl «Geschirre &amp; Brustgurte».</p>",
+ "sortOrder": "BEST_SELLING",
+ "ruleSet": {
+  "rules": [
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-tier-geschirre-katzen"
+   }
+  ]
+ },
+ "seo": {
+  "title": "Katzengeschirre online kaufen | LuxeStyle CH",
+  "description": "Katzengeschirre online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "templateSuffix": null,
+ "translations": [
+  {
+   "key": "title",
+   "value": "Harnais pour chats",
+   "outdated": false
+  }
+ ],
+ "products": {
+  "nodes": [
+   {
+    "title": "Katzengeschirr im Westen-Stil",
+    "handle": "katzengeschirr-im-westen-stil-983488",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Das Katzengeschirr im Westen-Stil bietet eine komfortable und sichere Möglichkeit, deine Katze zu führen. Es ist für den allgemeinen Gebrauch konzipiert und in verschiedenen Farbkombinationen erhältlich, um dem Stil deines Haustieres gerecht zu werden. Das Geschirr ist nicht dehnbar und in den Grössen 3XS, 2XS und XS verfügbar, um eine gute Passform für kleinere Katzen zu gewährleisten. Im Lieferumfang ist eine passende Leine enthalten, sodass du direkt mit deinem Stubentiger auf Entdeckungstour gehen kannst.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in den Farbkombinationen Orange-Puder, Gelb-Violett, Violett-Puder, Grün-Puder und Blau-Orange.</li>\n<li>Nicht dehnbares Material für sicheren Halt.</li>\n<li>Verfügbare Grössen: 3XS, 2XS, XS.</li>\n<li>Inklusive passender Leine.</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 200 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Violett / XXXS"
+      },
+      {
+       "title": "Violett / XXS"
+      },
+      {
+       "title": "Violett / XS"
+      },
+      {
+       "title": "Grün / XXXS"
+      },
+      {
+       "title": "Grün / XXS"
+      },
+      {
+       "title": "Grün / XS"
+      },
+      {
+       "title": "Blau / XXXS"
+      },
+      {
+       "title": "Blau / XXS"
+      },
+      {
+       "title": "Blau / XS"
+      },
+      {
+       "title": "Rosa / XXXS"
+      },
+      {
+       "title": "Rosa / XXS"
+      },
+      {
+       "title": "Rosa / XS"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Trittbann mit Brustgurt für Katzen",
+    "handle": "trittbann-mit-brustgurt-fur-katzen-c8cf6f",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<p>An Spaziergängen mit deiner Katze sorgt dieser Trittbann mit Brustgurt für mehr Sicherheit. Er besteht aus Stoff und gehört zur Produktkategorie Trittbann + Brustgurt. Der Bann ist in Grau oder Blau erhältlich und lässt sich nicht ausdehnen oder zusammenziehen. Für die Grösse S ist ein Brustumfang von 23–28 cm bei 3–6 kg empfohlen, für M 28–33 cm bei 6–9 kg und für L 33–38 cm bei 9–12 kg.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Grau oder Blau</li>\n<li>Stoff</li>\n<li>Brustgurt</li>\n<li>Trittbann</li>\n<li>Grössen S/M/L</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 150 g – 170 g (je nach Variante)</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Blau / S"
+      },
+      {
+       "title": "Blau / M"
+      },
+      {
+       "title": "Blau / L"
+      },
+      {
+       "title": "Schwarz / S"
+      },
+      {
+       "title": "Schwarz / M"
+      },
+      {
+       "title": "Schwarz / L"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Anti-Rutsch Katzengeschirr",
+    "handle": "anti-rutsch-katzengeschirr-0f0224",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<p>Für Spaziergänge, bei denen dein Kätzchen nicht aus dem Geschirr rutschen soll, bietet dieses Anti‑Rutsch Katzengeschirr Sicherheit. Es misst 28–38 cm für den Hals und den Brustbereich und hat einen 20 cm langen Geschirrriemen. Das Geschirr besteht aus Mesh‑Material, das leicht und atmungsaktiv ist.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leichtes Mesh‑Material</li>\n<li>Hals- und Brustbereich 28–38 cm</li>\n<li>Leinenlänge 20 cm</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 50 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Rosa"
+      },
+      {
+       "title": "Schwarz"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Sandwich-Katzenharnisch für Spaziergänge",
+    "handle": "sandwich-katzenharnisch-fur-spaziergange-2227fc",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<p>Für Spaziergänge mit deiner Katze sorgt der Sandwich-Katzenharnisch für sicheren Halt. Er besteht aus Sandwich-Mesh und Webbing. Er ist in Blau/Türkisgrün, Silber, Grau und Fruchtgrün erhältlich. Der Harnisch ist für alle Katzenarten geeignet und ermöglicht Spaziergänge im Freien.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leichtes Gewicht</li>\n<li>Atmungsaktiv</li>\n<li>Einfache An- und Abnahme</li>\n<li>Verschluss mit Reissverschluss</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 58 g – 150 g (je nach Variante)</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Blau / XS"
+      },
+      {
+       "title": "Blau / S"
+      },
+      {
+       "title": "Blau / M"
+      },
+      {
+       "title": "Blau / L"
+      },
+      {
+       "title": "Hellgrün / XS"
+      },
+      {
+       "title": "Hellgrün / S"
+      },
+      {
+       "title": "Hellgrün / M"
+      },
+      {
+       "title": "Hellgrün / L"
+      },
+      {
+       "title": "Türkisgrün / XS"
+      },
+      {
+       "title": "Türkisgrün / S"
+      },
+      {
+       "title": "Türkisgrün / M"
+      },
+      {
+       "title": "Türkisgrün / L"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Reflektierendes Geschirr für Hunde und Katzen",
+    "handle": "reflektierendes-geschirr-fur-hunde-und-katzen-595008",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "18.9"
+     }
+    },
+    "descriptionHtml": "<p>Für den Spaziergang mit deinem Haustier sorgt dieses Brustgeschirr für Sicherheit. Das Geschirr ist dehnbar und wird mit einer passenden Zugleine geliefert. Die Zugleine misst je nach Grösse 150 x 1.0 cm oder 150 x 1.5 cm.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in Rot, Grün, Gelb, Pink und Blau</li>\n<li>Für Halsumfang 30–58 cm</li>\n<li>Für Brustumfang 34–66 cm</li>\n<li>Reflektierendes Material</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 180 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Blau / XS"
+      },
+      {
+       "title": "Blau / S"
+      },
+      {
+       "title": "Blau / M"
+      },
+      {
+       "title": "Blau / L"
+      },
+      {
+       "title": "Blau / XL"
+      },
+      {
+       "title": "Gelb / XS"
+      },
+      {
+       "title": "Gelb / S"
+      },
+      {
+       "title": "Gelb / M"
+      },
+      {
+       "title": "Gelb / L"
+      },
+      {
+       "title": "Gelb / XL"
+      },
+      {
+       "title": "Grün / XS"
+      },
+      {
+       "title": "Grün / S"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Verstellbares Brustgeschirr für Katzen und Kaninchen",
+    "handle": "verstellbares-brustgeschirr-fur-katzen-und-kan-769344",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses verstellbare Brustgeschirr ist für Katzen und Kaninchen gedacht. Es hilft dir, dein Haustier sicher an der Leine zu führen. Das Geschirr besteht aus Nylonseil mit Legierungs- und ABS-Verschlüssen. Es wiegt 0,1 kg inklusive Verpackung. Die Grösse S hat einen Brustumfang von 22–33 cm und einen Halsumfang von 21–33 cm. Die Zugleine ist 1,0 x 120 cm lang. Es wird für ein Gewicht von 1,5–4 kg empfohlen. Im Lieferumfang ist ein Brustgeschirr enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Für Katzen und Kaninchen geeignet</li>\n<li>Aus Nylonseil und Metallverschlüssen</li>\n<li>Grösse S für 1,5–4 kg Tiere</li>\n<li>Zugleine 120 cm lang</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> 0.1kg (with packing weight)</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Hellblau / Bruchschutz / S"
+      },
+      {
+       "title": "Hellblau / Bruchschutz / M"
+      },
+      {
+       "title": "Hellblau / Bruchschutz und 3M Zugseil / S"
+      },
+      {
+       "title": "Hellblau / Bruchschutz und 3M Zugseil / M"
+      },
+      {
+       "title": "Hellrosa / Bruchschutz / S"
+      },
+      {
+       "title": "Hellrosa / Bruchschutz / M"
+      },
+      {
+       "title": "Hellrosa / Bruchschutz und 3M Zugseil / S"
+      },
+      {
+       "title": "Hellrosa / Bruchschutz und 3M Zugseil / M"
+      },
+      {
+       "title": "Grasgrün / Bruchschutz / S"
+      },
+      {
+       "title": "Grasgrün / Bruchschutz / M"
+      },
+      {
+       "title": "Grasgrün / Bruchschutz und 3M Zugseil / S"
+      },
+      {
+       "title": "Grasgrün / Bruchschutz und 3M Zugseil / M"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Katzengeschirr mit Reflektor",
+    "handle": "katzengeschirr-mit-reflektor-510272",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses Katzengeschirr mit reflektierendem Muster hilft dir, deine Katze bei Spaziergängen im Dunkeln besser zu sehen. Das Geschirr hat eine Grösse von 10 mm * 20–36 cm. Im Lieferumfang ist ein Brustgeschirr enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Reflektierendes Muster für bessere Sichtbarkeit</li>\n<li>Hergestellt aus strapazierfähigem Stoff</li>\n<li>Grösse von 10 mm * 20–36 cm</li>\n\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gewicht:</strong> ca. 90 g</li>\n<li>\n<strong>Masse:</strong> 10mm × 20-36cm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Orange"
+      },
+      {
+       "title": "Violett"
+      },
+      {
+       "title": "Rot"
+      },
+      {
+       "title": "Blau"
+      },
+      {
+       "title": "Grün"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Brustgeschirr für Hunde und Katzen",
+    "handle": "brustgeschirr-fur-hunde-und-katzen-103db8",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><!-- ls-text-v2 --><h4>Brustgeschirr für Hund und Katze</h4><p>Dieses Brustgeschirr ist für Hunde und Katzen gedacht und besteht aus Stoff. Anders als ein Halsband liegt es um die Brust deines Tieres. Weitere Details wie Verschluss oder Polsterung sind nicht beschrieben, du bekommst ein schlichtes Stoffgeschirr.</p><h4>Muster und Grössen</h4><p>Es gibt neun Muster: Hellgrüne Blumen, Grünes Gitter, Gentleman Blau, Blau Weiss Grau Gitter, Gentleman Rot, Rosa Blumen, Rosa Wellenpunkte, Rosa Gitter und Grau Wellenpunkte. Jedes Muster ist in S, M und L erhältlich. Welche Grösse zu deinem Tier passt, lässt sich nicht ablesen, weil keine Masse für S, M und L hinterlegt sind. Miss deshalb vor der Bestellung den Brustumfang deines Tieres und frag im Zweifel bei uns nach.</p><!-- /ls-text-v2 -->\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Hellgrüne Blumen / S"
+      },
+      {
+       "title": "Grünes Gitter / S"
+      },
+      {
+       "title": "Gentleman Blau / S"
+      },
+      {
+       "title": "Blau Weiss Grau Gitter / M"
+      },
+      {
+       "title": "Gentleman Blau / L"
+      },
+      {
+       "title": "Gentleman Rot / S"
+      },
+      {
+       "title": "Rosa Blumen / S"
+      },
+      {
+       "title": "Rosa Wellenpunkte / S"
+      },
+      {
+       "title": "Rosa Blumen / L"
+      },
+      {
+       "title": "Blau Weiss Grau Gitter / L"
+      },
+      {
+       "title": "Rosa Wellenpunkte / M"
+      },
+      {
+       "title": "Rosa Gitter / L"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Niedliches Hasen-Geschirrset für Katzen",
+    "handle": "niedliches-hasen-geschirrset-fur-katzen-c4438d",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "34.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Verwandle deine Katze in einen entzückenden Hasen mit diesem praktischen Geschirrset. Das Set beinhaltet ein Brustgeschirr in Form eines süssen Häschens und eine passende Leine. Ideal für Spaziergänge oder Tierarztbesuche, bietet es Komfort und Sicherheit für dein Haustier.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Niedliches Hasen-Design</li>\n\n<li>Hergestellt aus atmungsaktivem Sandwich-Grid-Gewebe</li>\n<li>Robuster Haken aus Legierung</li>\n<li>Inklusive Zugseil</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "L"
+      },
+      {
+       "title": "XL"
+      },
+      {
+       "title": "S"
+      },
+      {
+       "title": "M"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Katzengeschirr «Going Out For A Cat Walk»",
+    "handle": "katzengeschirr-going-out-for-a-cat-walk-261248",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "34.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Mit dem Katzengeschirr «Going Out For A Cat Walk» ist deine Katze bereit für den nächsten Spaziergang. Das Geschirr wurde speziell für Katzen entwickelt und bietet Komfort und Sicherheit. Es ist in verschiedenen Grössen erhältlich, um eine optimale Passform für jede Katze zu gewährleisten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Strapazierfähiges Nylonmaterial</li>\n\n<li>Umfangreiche Grössenanpassung für Hals und Taille</li>\n<li>Lieferumfang: 1x Zugweste</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Schwarz / XS"
+      },
+      {
+       "title": "Schwarz / S"
+      },
+      {
+       "title": "Schwarz / M"
+      },
+      {
+       "title": "Schwarz / L"
+      },
+      {
+       "title": "Grau / XS"
+      },
+      {
+       "title": "Grau / S"
+      },
+      {
+       "title": "Grau / M"
+      },
+      {
+       "title": "Grau / L"
+      },
+      {
+       "title": "Blau / XS"
+      },
+      {
+       "title": "Blau / S"
+      },
+      {
+       "title": "Blau / M"
+      },
+      {
+       "title": "Blau / L"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Komfort Geschirr für Katzen und Hunde",
+    "handle": "komfort-geschirr-fur-katzen-und-hunde-704768",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses vielseitige Geschirr ist ideal für Spaziergänge mit deiner Katze oder deinem Hund. Es ist in verschiedenen Grössen und Farben erhältlich, sodass du die perfekte Passform und den passenden Stil für dein Haustier finden kannst. Das Geschirr ist ausziehbar, was für zusätzlichen Komfort und Sicherheit sorgt. Die Auswahl an Farben ermöglicht es dir, den Look deines Vierbeiners individuell zu gestalten. Ein praktisches Accessoire für den täglichen Gebrauch.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in Rot, Orange, Pink, Rosenrot, Grau und Himmelblau</li>\n<li>In den Grössen XS, S, M, L, XL, XXL verfügbar</li>\n<li>Ausziehbares Design für optimalen Komfort</li>\n<li>Geeignet für Katzen und Hunde</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Rot / XS"
+      },
+      {
+       "title": "Rot / S"
+      },
+      {
+       "title": "Rot / M"
+      },
+      {
+       "title": "Rot / L"
+      },
+      {
+       "title": "Rot / XL"
+      },
+      {
+       "title": "Rot / 2XL"
+      },
+      {
+       "title": "Orange / XS"
+      },
+      {
+       "title": "Orange / S"
+      },
+      {
+       "title": "Orange / M"
+      },
+      {
+       "title": "Orange / L"
+      },
+      {
+       "title": "Orange / XL"
+      },
+      {
+       "title": "Orange / 2XL"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Handgefertigtes Geschirrset für Katzen und Hunde",
+    "handle": "handgefertigtes-geschirrset-fur-katzen-und-hun-288256",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "39.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses charmante, handgefertigte Geschirrset wurde speziell für Ausflüge mit deinem Haustier entwickelt. Es ist ideal für Katzen und Hunde und bietet eine Kombination aus Stil und Funktionalität. Das Set besteht aus einem bequemen Brustgeschirr und einer passenden Leine, die für gemeinsame Abenteuer im Freien unerlässlich sind. Gefertigt aus einer robusten Legierung und strapazierfähigem Polyester, verspricht es Langlebigkeit und Sicherheit bei jedem Spaziergang.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Modisches und schlichtes Design</li>\n<li>Niedliche Optik</li>\n\n<li>Inklusive Leine und Brustgeschirr</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Hellgrau / S Dog"
+      },
+      {
+       "title": "Hellgrau / M Dog"
+      },
+      {
+       "title": "Hellgrau / S Cat"
+      },
+      {
+       "title": "Hellgrau / M Cat"
+      },
+      {
+       "title": "Rosa / S Dog"
+      },
+      {
+       "title": "Rosa / M Dog"
+      },
+      {
+       "title": "Rosa / S Cat"
+      },
+      {
+       "title": "Rosa / M Cat"
+      },
+      {
+       "title": "Hellblau / S Dog"
+      },
+      {
+       "title": "Hellblau / M Dog"
+      },
+      {
+       "title": "Hellblau / S Cat"
+      },
+      {
+       "title": "Hellblau / M Cat"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Gstältli-Set für Katzen und Hunde",
+    "handle": "gstaltli-set-fur-katzen-und-hunde-379008",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses Gstältli-Set im Westen-Stil ist perfekt für Spaziergänge mit deinem Haustier. Es ist für Katzen und Hunde geeignet und sorgt für Komfort und Sicherheit. Das Set beinhaltet ein Gstältli und eine passende Leine.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Aus strapazierfähigem Polyester gefertigt</li>\n\n<li>Ideal für den täglichen Gebrauch und Spaziergänge</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Violett / S"
+      },
+      {
+       "title": "Violett / M"
+      },
+      {
+       "title": "Violett / L"
+      },
+      {
+       "title": "Rosa / S"
+      },
+      {
+       "title": "Rosa / M"
+      },
+      {
+       "title": "Rosa / L"
+      },
+      {
+       "title": "Beige / S"
+      },
+      {
+       "title": "Beige / M"
+      },
+      {
+       "title": "Beige / L"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Ausbruchsicheres Geschirr für Katzen",
+    "handle": "ausbruchsicheres-geschirr-fur-katzen-999552",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "17.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses stilvolle Geschirr aus Polyester-Baumwolle bietet Sicherheit und Komfort für deine Katze bei Spaziergängen. Es ist speziell dafür konzipiert, ein Entweichen zu verhindern, damit du und dein Haustier unbeschwerte Momente im Freien geniesen kannst. Das Set beinhaltet ein Brustgeschirr und eine passende Leine. Erhältlich in verschiedenen ansprechenden Farben und Mustern, von klassischem Rot bis hin zu verspielten Designs wie Erdbeer-Drillrot oder Kirschblütenpuder. Das Geschirr ist in zwei Grössen erhältlich, um eine optimale Passform für Katzen unterschiedlicher Gewichte zu gewährleisten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gefertigt aus strapazierfähigem Polyester-Baumwoll-Material</li>\n<li>Verhindert zuverlässig das Entweichen der Katze</li>\n<li>Erhältlich in Grösse S (für 2-5 kg) und M (für 6-16 kg)</li>\n<li>Umfasst Brustgeschirr und passende Zugleine</li>\n<li>Grosse Auswahl an Farben und Mustern</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Modell 1 / M"
+      },
+      {
+       "title": "Modell 2 / M"
+      },
+      {
+       "title": "Modell 3 / M"
+      },
+      {
+       "title": "Modell 4 / M"
+      },
+      {
+       "title": "Modell 5 / M"
+      },
+      {
+       "title": "Modell 6 / M"
+      },
+      {
+       "title": "Modell 7 / M"
+      },
+      {
+       "title": "Zitronenduo / M"
+      },
+      {
+       "title": "Waldgrün / M"
+      },
+      {
+       "title": "Baumwoll-Leinen-Rosa / M"
+      },
+      {
+       "title": "Kirschblütenrosa / M"
+      },
+      {
+       "title": "Himmelblau / M"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Hunde- und Katzen-Geschirr im Prinzessinnen-Stil",
+    "handle": "hunde-und-katzen-geschirr-im-prinzessinnen-sti-605100",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<p>Dieses charmante Geschirr im klassischen Prinzessinnen-Stil ist perfekt für Spaziergänge mit deinem Vierbeiner. Gefertigt aus strapazierfähigem Polyester, bietet es sowohl Komfort als auch einen stilvollen Auftritt für Hunde und Katzen. Das Design ermöglicht ein einfaches An- und Ausziehen und sorgt dafür, dass dein Haustier bei jedem Abenteuer sicher und bequem unterwegs ist. Erhältlich in verschiedenen Grössen, passt es sich optimal an die Körperform deines Lieblings an.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Klassisches Design im Prinzessinnen-Stil</li>\n<li>Aus strapazierfähigem Polyester gefertigt</li>\n<li>Für Hunde und Katzen geeignet</li>\n\n<li>Komfortabel und sicher für Spaziergänge</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "XS"
+      },
+      {
+       "title": "S"
+      },
+      {
+       "title": "M"
+      },
+      {
+       "title": "L"
+      },
+      {
+       "title": "XL"
+      },
+      {
+       "title": "2XL"
+      }
+     ]
+    }
+   },
+   {
+    "title": "PU-Leder Brustgeschirr-Set mit Strass für Hunde & Katzen",
+    "handle": "pu-leder-brustgeschirr-set-mit-strass-fur-hund-873536",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "44.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses elegante Brustgeschirr-Set aus PU-Leder ist perfekt für kleine Hunde und Katzen. Es verleiht Ihrem Haustier einen stilvollen Look bei Spaziergängen oder Ausflügen. Das Set ist in zwei attraktiven Farben erhältlich: Pink und Grün, jeweils verziert mit funkelnden Strasssteinen, die an Diamanten erinnern.</p><p>Das Geschirr wurde speziell für Komfort und Sicherheit entwickelt und ist in den Grössen XS und S verfügbar. Es besteht aus strapazierfähigem PU-Leder, das sich angenehm anfühlt und gleichzeitig robust genug für den täglichen Gebrauch ist. Im Lieferumfang enthalten sind ein Brustgurt und eine passende Zugleine, sodass Sie sofort startklar sind für gemeinsame Abenteuer.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Elegantes Design mit Strassbesatz</li>\n<li>Erhältlich in Pink und Grün</li>\n<li>Aus strapazierfähigem PU-Leder</li>\n<li>Inklusive Brustgurt und Zugleine</li>\n\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Rosa Anzug / XS"
+      },
+      {
+       "title": "Rosa Anzug / S"
+      },
+      {
+       "title": "Grüner Anzug / XS"
+      },
+      {
+       "title": "Grüner Anzug / S"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Buntes Leder-Geschirr für Katzen",
+    "handle": "buntes-leder-geschirr-fur-katzen-526848",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "17.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Das bunte Leder-Geschirr für Katzen bietet Komfort und Sicherheit bei Spaziergängen. Erhältlich in den Farben Colorful Pink, Colorful Purple und Cloud Blue, passt es sich dem individuellen Stil Ihrer Katze an. Das hochwertige Leder sorgt für Langlebigkeit und angenehmen Tragekomfort.</p><p>Wählen Sie zwischen den Grössen S, M und L, um die perfekte Passform für Ihre Katze zu gewährleisten. Das Geschirr ist auch im Set mit passender Zugleine erhältlich, damit Sie direkt startklar sind für gemeinsame Abenteuer im Freien. Ein praktisches und stilvolles Accessoire für jede Katze.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in drei attraktiven Farben: Colorful Pink, Colorful Purple und Cloud Blue.</li>\n<li>Verfügbar in den Grössen S, M und L für optimale Passform.</li>\n<li>Hergestellt aus hochwertigem Leder für Komfort und Langlebigkeit.</li>\n<li>Optional auch als Set mit passender Zugleine erhältlich.</li>\n<li>Speziell für Katzen entwickelt.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Bunt / Pink / S"
+      },
+      {
+       "title": "Bunt / Pink / M"
+      },
+      {
+       "title": "Bunt / Pink / L"
+      },
+      {
+       "title": "Bunt / Violett / S"
+      },
+      {
+       "title": "Bunt / Violett / M"
+      },
+      {
+       "title": "Bunt / Violett / L"
+      },
+      {
+       "title": "Wolkenblau / S"
+      },
+      {
+       "title": "Wolkenblau / M"
+      },
+      {
+       "title": "Wolkenblau / L"
+      },
+      {
+       "title": "Bunter rosa Anzug / S"
+      },
+      {
+       "title": "Bunter rosa Anzug / M"
+      },
+      {
+       "title": "Bunter rosa Anzug / L"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Atmungsaktives Anti-Verlust Geschirr für Hunde & Katzen",
+    "handle": "atmungsaktives-anti-verlust-geschirr-fur-hunde-620400",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses atmungsaktive Geschirr wurde speziell für Haustiere entwickelt, um Komfort und Sicherheit bei Spaziergängen zu gewährleisten. Das leichte Mesh-Material aus Polyester sorgt dafür, dass dein Vierbeiner auch an wärmeren Tagen nicht überhitzt. Dank des praktischen Designs lässt sich das Geschirr einfach anlegen und bietet eine sichere Passform, die ein Entweichen erschwert. Ideal für tägliche Spaziergänge oder Ausflüge, bei denen du deinen Liebling nah bei sich haben möchtest.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in den Farben Blau, Braun, Rot, Grau, Rosarot und Seeblau.</li>\n<li>Verfügbar in den Grössen S, M, L und XL für eine optimale Passform.</li>\n<li>Hergestellt aus atmungsaktivem Polyester-Material.</li>\n<li>Geeignet für Katzen und Hunde.</li>\n<li>Inklusive passender Leine für sofortigen Einsatz.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Blau / L"
+      },
+      {
+       "title": "Blau / M"
+      },
+      {
+       "title": "Blau / S"
+      },
+      {
+       "title": "Blau / XL"
+      },
+      {
+       "title": "Braun / L"
+      },
+      {
+       "title": "Braun / M"
+      },
+      {
+       "title": "Braun / S"
+      },
+      {
+       "title": "Braun / XL"
+      },
+      {
+       "title": "Grau / L"
+      },
+      {
+       "title": "Grau / M"
+      },
+      {
+       "title": "Grau / S"
+      },
+      {
+       "title": "Grau / XL"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Hunde- und Katzen-Brustgurt mit Rucksack",
+    "handle": "hunde-und-katzen-brustgurt-mit-rucksack-840192",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "34.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser Brustgurt mit integriertem Rucksack ist ideal für modebewusste Hunde und Katzen. Er ermöglicht es deinem Haustier, seine eigenen kleinen Gegenstände stilvoll zu transportieren, sei es auf Reisen oder beim täglichen Spaziergang. Das Design in Unifarben ist zeitlos und passt zu jedem Anlass. Der Gurt ist in verschiedenen Grössen erhältlich und bietet eine mittlere Härte, die Komfort und Stabilität gewährleistet. Erhältlich in den Farben Gelb, Blau und Grün, lässt er sich perfekt an den individuellen Stil deines Vierbeiners anpassen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Aus wasserdichtem TPE-Gewebe gefertigt</li>\n\n<li>In Grössen S und M verfügbar</li>\n<li>Mittlere Härte für Komfort und Stabilität</li>\n<li>Einfarbiges, zeitloses Design</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Blau / S"
+      },
+      {
+       "title": "Blau / M"
+      },
+      {
+       "title": "Grün / S"
+      },
+      {
+       "title": "Grün / M"
+      },
+      {
+       "title": "Gelb / S"
+      },
+      {
+       "title": "Gelb / M"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Komfortables, reflektierendes Geschirrset für Katzen",
+    "handle": "komfortables-reflektierendes-geschirrset-fur-k-604544",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "16.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses farbenfrohe Brustgeschirr-Set bietet Komfort und Sicherheit für deine Katze bei jedem Abenteuer im Freien. Gefertigt aus weichem Flanell und ausgestattet mit Klettverschluss und robusten ABS- sowie Metall-Schnallen, gewährleistet es einen sicheren und angenehmen Sitz. Das Set ist in den Farben Orange, Blau und Pink erhältlich und verfügt über reflektierende Elemente, die die Sichtbarkeit bei Dunkelheit erhöhen. Ideal für Spaziergänge und Ausflüge, bei denen Sicherheit und Komfort an erster Stelle stehen.</p><h3>Das zeichnet es aus</h3><ul>\n\n<li>Komfortables Material aus Flanell</li>\n<li>Sicherer Halt dank Klettverschluss und Schnallen</li>\n<li>Inklusive passender 150 cm langer Leine</li>\n<li>Reflektierende Elemente für bessere Sichtbarkeit bei Nacht</li>\n\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Orange / 3XS"
+      },
+      {
+       "title": "Orange / XS"
+      },
+      {
+       "title": "Orange / S"
+      },
+      {
+       "title": "Orange / M"
+      },
+      {
+       "title": "Blau / 3XS"
+      },
+      {
+       "title": "Blau / XS"
+      },
+      {
+       "title": "Blau / S"
+      },
+      {
+       "title": "Blau / M"
+      },
+      {
+       "title": "Rosa / 3XS"
+      },
+      {
+       "title": "Rosa / XS"
+      },
+      {
+       "title": "Rosa / S"
+      },
+      {
+       "title": "Rosa / M"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Macaron H-Geschirrset für Katzen & Hunde",
+    "handle": "macaron-h-geschirrset-fur-katzen-hunde-071552",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "29.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses H-förmige Geschirrset im Macaron-Stil ist ideal für Spaziergänge mit deinem Haustier. Es ist aus robustem Nylon gefertigt und in vier ansprechenden Farben erhältlich: Lila, Khaki, Blau und Gelb. Das Set beinhaltet ein Brustgeschirr und eine passende Zugleine. Das Geschirr ist in zwei Grössen (S und M) erhältlich, um eine optimale Passform für Brustumfänge von 25-38 cm (S) oder 36-50 cm (M) zu gewährleisten. Die Zugleine ist verstellbar und bietet eine Länge von 85 bis 144 cm, was dir Flexibilität beim Führen deines Vierbeiners bietet. Ein praktisches und farbenfrohes Accessoire für den täglichen Gebrauch.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Aus strapazierfähigem Nylon gefertigt</li>\n<li>In vier attraktiven Macaron-Farben erhältlich</li>\n<li>Verstellbares H-Geschirr für optimalen Sitz</li>\n<li>Inklusive passender, ausziehbarer Zugleine</li>\n<li>Geeignet für Katzen und Hunde</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Violett / Brust und Rücken S Zugseil"
+      },
+      {
+       "title": "Violett / Brust M Zugseil"
+      },
+      {
+       "title": "Violett / Einzel Brust Rücken S"
+      },
+      {
+       "title": "Violett / Einzel Brust Rücken M"
+      },
+      {
+       "title": "Violett / Separat Zugseil"
+      },
+      {
+       "title": "Khaki / Brust und Rücken S Zugseil"
+      },
+      {
+       "title": "Khaki / Brust M Zugseil"
+      },
+      {
+       "title": "Khaki / Einzel Brust Rücken S"
+      },
+      {
+       "title": "Khaki / Einzel Brust Rücken M"
+      },
+      {
+       "title": "Khaki / Separat Zugseil"
+      },
+      {
+       "title": "Blau / Brust und Rücken S Zugseil"
+      },
+      {
+       "title": "Blau / Brust M Zugseil"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Katzengeschirr-Set · ausbruchsicher",
+    "handle": "katzengeschirr-set-striding-and-leaping-601100",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "29.9"
+     }
+    },
+    "descriptionHtml": "<p>Das \"Striding And Leaping\" Katzengeschirr-Set ist ideal für Spaziergänge und Abenteuer mit deinem Stubentiger. Es wurde speziell für Katzen entwickelt und bietet Komfort und Sicherheit. Das Set ist in zwei attraktiven Farben erhältlich: Benyue Katze (Latte Braun) und Benyue Katze (Smaragdgrün), beide in Grösse F. Es besteht aus einer hochwertigen Kombination von Polyester und doppelseitigem Napa PVC-Leder, was für Langlebigkeit und angenehmen Tragekomfort sorgt. Mit diesem Geschirr kannst du und deine Katze die gemeinsame Zeit im Freien unbeschwert geniessen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in Latte Braun und Smaragdgrün</li>\n<li>Hergestellt aus Polyester und doppelseitigem Napa PVC-Leder</li>\n<li>Speziell für Katzen konzipiert</li>\n<li>Bietet Komfort und Sicherheit</li>\n<li>In Grösse F erhältlich</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/damen-mode\">Damenmode</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Milchbraun"
+      },
+      {
+       "title": "Spearmint"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Hundekatzen Brustgeschirr für Ausflüge",
+    "handle": "hundekatzen-brustgeschirr-fur-ausfluge-611100",
+    "status": "ACTIVE",
+    "priceRangeV2": {
+     "minVariantPrice": {
+      "amount": "15.9"
+     }
+    },
+    "descriptionHtml": "<!-- ls-var-v1 --><p>Das universelle Brustgeschirr für Katzen und Hunde ist ideal für Ausflüge. Es eignet sich für Grossgrössen bis 12 Jin und ist in mehreren Farben erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Universeller Fit für Katzen und Hunde</li>\n<li>Farbvarianten: Lila, Rot, Blau, Grün, Rosa, Orange</li>\n<li>Enthält 1 Brustgeschirr</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/damen-mode\">Damenmode</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+    "variants": {
+     "nodes": [
+      {
+       "title": "Blau"
+      },
+      {
+       "title": "Violett"
+      },
+      {
+       "title": "Orange"
+      },
+      {
+       "title": "Grün"
+      },
+      {
+       "title": "Rosa"
+      },
+      {
+       "title": "Rot"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

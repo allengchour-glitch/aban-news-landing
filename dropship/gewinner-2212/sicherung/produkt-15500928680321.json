@@ -1,0 +1,272 @@
+{
+ "id": "gid://shopify/Product/15500928680321",
+ "handle": "smarter-katzenfutterautomat-mit-bewegungssenso-620700",
+ "title": "Smarter Katzenfutterautomat mit Bewegungssensor",
+ "status": "ACTIVE",
+ "productType": "Haustierbedarf",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-katzen",
+  "katze",
+  "pet",
+  "sort-haustier",
+  "sort-tier-futterautomaten",
+  "sort-tier-futterautomaten-smart",
+  "sort-tier-technik",
+  "such-futterautomat",
+  "varianten-nachgezogen-1025"
+ ],
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser intelligente Futterautomat ist speziell für Katzen konzipiert und bietet eine hygienische sowie praktische Futterlösung. Der Deckel öffnet und schliesst sich automatisch mittels Bewegungserkennung, wodurch das Futter frisch bleibt und vor äusseren Einflüssen geschützt wird. Das kabellose Design ermöglicht eine flexible Platzierung in deinem Zuhause.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Automatischer Deckel mit Bewegungserkennung</li>\n<li>Erhältlich mit Futterschale aus PP, Edelstahl oder Keramik</li>\n<li>Kabelloser Betrieb für flexible Platzierung</li>\n<li>Inklusive Ladekabel</li>\n<li>Material: Kunststoff</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "updatedAt": "2026-11-29T06:47:27Z",
+ "seo": {
+  "title": "Smarter Katzenfutterautomat mit Bewegungssensor | LuxeStyle CH",
+  "description": "Smarter Katzenfutterautomat mit Bewegungssensor – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+ },
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17946295796097",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800050078087",
+     "name": "Lithium Batterie PP"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800050110855",
+     "name": "Lithium Edelstahl"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800050143623",
+     "name": "Lithium Elektrokeramik"
+    }
+   ]
+  }
+ ],
+ "media": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MediaImage/70550835265921",
+    "alt": "Smarter Katzenfutterautomat mit Bewegungssensor – Bild 4 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7ba5d2e2-fc43-4075-8f53-400d3b1252db.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835167617",
+    "alt": "Smarter Katzenfutterautomat mit Bewegungssensor – Bild 1 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f67ad6c9-5fb6-4c45-b7cb-8055465acd49_trans.jpg?v=1786855014",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835200385",
+    "alt": "Smarter Katzenfutterautomat mit Bewegungssensor – Bild 2 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/791d1f24-f892-4192-9c0f-75c6ac578dda_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835233153",
+    "alt": "Smarter Katzenfutterautomat mit Bewegungssensor – Bild 3 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c78deaf1-b138-4f96-95b1-03721a5d951e_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835298689",
+    "alt": "Smarter Katzenfutterautomat mit Bewegungssensor – Bild 5 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/210c9a55-2dd0-40ba-bd8b-287228dd30b6_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835331457",
+    "alt": "Smarter Katzenfutterautomat mit Bewegungssensor – Bild 6 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f0c554fe-04fa-4c6c-ab6e-42de8cade480_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70550835364225",
+    "alt": "Smarter Katzenfutterautomat mit Bewegungssensor – Bild 7 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/34364efd-5005-4984-a5be-5e1e84e1366a_trans.jpg?v=1786855015",
+      "width": 800,
+      "height": 800
+     }
+    }
+   }
+  ]
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/67948270485895",
+    "title": "Lithium Batterie PP",
+    "sku": "CJYD234355601AZ",
+    "price": "49.90",
+    "position": 1,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "27.09"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70550835331457"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948270518663",
+    "title": "Lithium Edelstahl",
+    "sku": "CJYD234355602BY",
+    "price": "50.90",
+    "position": 2,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "27.69"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70550835298689"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67948270551431",
+    "title": "Lithium Elektrokeramik",
+    "sku": "CJYD234355603CX",
+    "price": "50.90",
+    "position": 3,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "27.69"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70550835200385"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "metafields": {
+  "nodes": [
+   {
+    "namespace": "mm-google-shopping",
+    "key": "gender",
+    "type": "single_line_text_field",
+    "value": "unisex"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "age_group",
+    "type": "single_line_text_field",
+    "value": "adult"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "condition",
+    "type": "single_line_text_field",
+    "value": "new"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_product",
+    "type": "boolean",
+    "value": "true"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "google_product_category",
+    "type": "single_line_text_field",
+    "value": "Animals & Pet Supplies > Pet Supplies > Pet Bowls, Feeders & Waterers"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "material",
+    "type": "single_line_text_field",
+    "value": "Kunststoff"
+   },
+   {
+    "namespace": "global",
+    "key": "title_tag",
+    "type": "string",
+    "value": "Smarter Katzenfutterautomat mit Bewegungssensor | LuxeStyle CH"
+   },
+   {
+    "namespace": "global",
+    "key": "description_tag",
+    "type": "string",
+    "value": "Smarter Katzenfutterautomat mit Bewegungssensor – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+   },
+   {
+    "namespace": "judgeme",
+    "key": "badge",
+    "type": "string",
+    "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> No reviews </span> </div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "widget",
+    "type": "string",
+    "value": "<div></div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "review_widget_data",
+    "type": "json",
+    "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Smarter Katzenfutterautomat mit Bewegungssensor\",\"product_external_id\":15500928680321,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f67ad6c9-5fb6-4c45-b7cb-8055465acd49_trans.jpg?v=1786855014\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-08-16T04:41:27Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+   }
+  ]
+ },
+ "translations": []
+}

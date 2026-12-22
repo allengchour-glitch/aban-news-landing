@@ -1,0 +1,542 @@
+{
+ "id": "gid://shopify/Product/15519837815169",
+ "handle": "katzengeschirr-im-westen-stil-983488",
+ "title": "Katzengeschirr im Westen-Stil",
+ "status": "ACTIVE",
+ "productType": "Haustierbedarf",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "gb-google",
+  "google-behalten",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-katzen",
+  "katze",
+  "mengenrabatt-a",
+  "pet",
+  "sort-haustier",
+  "sort-tier-geschirre",
+  "sort-tier-geschirre-katzen",
+  "varianten-nachgezogen-1025"
+ ],
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Das Katzengeschirr im Westen-Stil bietet eine komfortable und sichere Möglichkeit, deine Katze zu führen. Es ist für den allgemeinen Gebrauch konzipiert und in verschiedenen Farbkombinationen erhältlich, um dem Stil deines Haustieres gerecht zu werden. Das Geschirr ist nicht dehnbar und in den Grössen 3XS, 2XS und XS verfügbar, um eine gute Passform für kleinere Katzen zu gewährleisten. Im Lieferumfang ist eine passende Leine enthalten, sodass du direkt mit deinem Stubentiger auf Entdeckungstour gehen kannst.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Erhältlich in den Farbkombinationen Orange-Puder, Gelb-Violett, Violett-Puder, Grün-Puder und Blau-Orange.</li>\n<li>Nicht dehnbares Material für sicheren Halt.</li>\n<li>Verfügbare Grössen: 3XS, 2XS, XS.</li>\n<li>Inklusive passender Leine.</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 200 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "updatedAt": "2026-12-21T22:47:50Z",
+ "seo": {
+  "title": "Katzengeschirr mit Leine, Westen-Stil für kleine Katzen, nicht dehnbar",
+  "description": "Katzengeschirr im Westen-Stil – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+ },
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17968432906625",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349024135",
+     "name": "Violett"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349056903",
+     "name": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349089671",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349122439",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349155207",
+     "name": "Gelb"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19642240369031",
+   "name": "Grösse",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349187975",
+     "name": "XXXS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349220743",
+     "name": "XXS"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58741349253511",
+     "name": "XS"
+    }
+   ]
+  }
+ ],
+ "media": {
+  "nodes": [
+   {
+    "id": "gid://shopify/MediaImage/70709932589441",
+    "alt": "Katzengeschirr im Westen-Stil mit passender Leine, gelb-rosa kariert",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1623663347358.jpg?v=1787969785",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70709932425601",
+    "alt": "Katzengeschirr im Westen-Stil | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1623663347355.jpg?v=1787969784",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70709932491137",
+    "alt": "Katzengeschirr im Westen-Stil – Bild 2 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1623663347360.jpg?v=1787969785",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70709932523905",
+    "alt": "Katzengeschirr im Westen-Stil – Bild 3 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1623663347363.jpg?v=1787969784",
+      "width": 800,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "gid://shopify/MediaImage/70709932556673",
+    "alt": "Katzengeschirr im Westen-Stil – Bild 4 | LuxeStyle",
+    "mediaContentType": "IMAGE",
+    "preview": {
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1623663347364.jpg?v=1787969784",
+      "width": 800,
+      "height": 800
+     }
+    }
+   }
+  ]
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/67870984110471",
+    "title": "Violett / XXXS",
+    "sku": "CJGX117372101AZ",
+    "price": "16.90",
+    "position": 1,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.41"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932425601"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984143239",
+    "title": "Violett / XXS",
+    "sku": "CJGX117372102BY",
+    "price": "16.90",
+    "position": 2,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.86"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932425601"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984176007",
+    "title": "Violett / XS",
+    "sku": "CJGX117372103CX",
+    "price": "18.90",
+    "position": 3,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.45"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932425601"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984208775",
+    "title": "Grün / XXXS",
+    "sku": "CJGX117372104DW",
+    "price": "16.90",
+    "position": 4,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.41"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932556673"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984241543",
+    "title": "Grün / XXS",
+    "sku": "CJGX117372105EV",
+    "price": "16.90",
+    "position": 5,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.86"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932556673"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984274311",
+    "title": "Grün / XS",
+    "sku": "CJGX117372106FU",
+    "price": "17.90",
+    "position": 6,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.45"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932556673"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984307079",
+    "title": "Blau / XXXS",
+    "sku": "CJGX117372107GT",
+    "price": "16.90",
+    "position": 7,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.41"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932491137"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984339847",
+    "title": "Blau / XXS",
+    "sku": "CJGX117372108HS",
+    "price": "16.90",
+    "position": 8,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.86"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932491137"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984372615",
+    "title": "Blau / XS",
+    "sku": "CJGX117372109IR",
+    "price": "17.90",
+    "position": 9,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.45"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932491137"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984405383",
+    "title": "Rosa / XXXS",
+    "sku": "CJGX117372110JQ",
+    "price": "16.90",
+    "position": 10,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.41"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932589441"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984438151",
+    "title": "Rosa / XXS",
+    "sku": "CJGX117372111KP",
+    "price": "16.90",
+    "position": 11,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.86"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932589441"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984470919",
+    "title": "Rosa / XS",
+    "sku": "CJGX117372112LO",
+    "price": "17.90",
+    "position": 12,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.45"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932589441"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984503687",
+    "title": "Gelb / XXXS",
+    "sku": "CJGX117372113MN",
+    "price": "16.90",
+    "position": 13,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.41"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932523905"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984536455",
+    "title": "Gelb / XXS",
+    "sku": "CJGX117372114NM",
+    "price": "16.90",
+    "position": 14,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "8.86"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932523905"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/67870984569223",
+    "title": "Gelb / XS",
+    "sku": "CJGX117372115OL",
+    "price": "17.90",
+    "position": 15,
+    "inventoryItem": {
+     "unitCost": {
+      "amount": "9.45"
+     }
+    },
+    "media": {
+     "nodes": [
+      {
+       "id": "gid://shopify/MediaImage/70709932523905"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "metafields": {
+  "nodes": [
+   {
+    "namespace": "mm-google-shopping",
+    "key": "gender",
+    "type": "single_line_text_field",
+    "value": "unisex"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "age_group",
+    "type": "single_line_text_field",
+    "value": "adult"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "condition",
+    "type": "single_line_text_field",
+    "value": "new"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_product",
+    "type": "boolean",
+    "value": "true"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "google_product_category",
+    "type": "single_line_text_field",
+    "value": "Animals & Pet Supplies > Pet Supplies > Pet Collars & Harnesses"
+   },
+   {
+    "namespace": "global",
+    "key": "title_tag",
+    "type": "string",
+    "value": "Katzengeschirr mit Leine, Westen-Stil für kleine Katzen, nicht dehnbar"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "badge",
+    "type": "string",
+    "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> Keine Bewertungen </span> </div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "widget",
+    "type": "string",
+    "value": "<div></div>"
+   },
+   {
+    "namespace": "judgeme",
+    "key": "review_widget_data",
+    "type": "json",
+    "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Katzengeschirr im Westen-Stil\",\"product_external_id\":15519837815169,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1623663347355.jpg?v=1787969784\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-08-29T02:20:54Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+   },
+   {
+    "namespace": "shopify",
+    "key": "color-pattern",
+    "type": "list.metaobject_reference",
+    "value": "[\"gid://shopify/Metaobject/1940736737671\",\"gid://shopify/Metaobject/1940736803207\",\"gid://shopify/Metaobject/1940736475527\",\"gid://shopify/Metaobject/1940736672135\",\"gid://shopify/Metaobject/1940736868743\"]"
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "custom_label_0",
+    "type": "single_line_text_field",
+    "value": "ads-1712"
+   },
+   {
+    "namespace": "global",
+    "key": "description_tag",
+    "type": "string",
+    "value": "Katzengeschirr im Westen-Stil – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+   },
+   {
+    "namespace": "mm-google-shopping",
+    "key": "excluded_destination",
+    "type": "list.single_line_text_field",
+    "value": "[\"Shopping_ads\"]"
+   }
+  ]
+ },
+ "translations": [
+  {
+   "key": "title",
+   "value": "Harnais pour chat style gilet",
+   "outdated": false
+  },
+  {
+   "key": "body_html",
+   "value": "<!-- ls-var-v1 --><p>Le harnais pour chat style gilet offre une solution confortable et sûre pour promener votre chat. Conçu pour un usage général, il est disponible en différentes combinaisons de couleurs pour s'adapter au style de votre animal. Le harnais n'est pas extensible et est disponible dans les tailles 3XS, 2XS et XS pour garantir un bon ajustement aux chats de petite taille. Une laisse assortie est incluse dans la livraison, vous permettant de partir directement à la découverte avec votre félin.</p><h3>Caractéristiques principales</h3><ul>\n<li>Disponible dans les combinaisons de couleurs orange-poudre, jaune-violet, violet-poudre, vert-poudre et bleu-orange.</li>\n<li>Matière non extensible pour un maintien sûr.</li>\n<li>Tailles disponibles : 3XS, 2XS, XS.</li>\n<li>Laisse assortie incluse.</li>\n</ul>\n<div class=\"ls-produktdetails\"><!--ls-feed-details--><h4>Détails du produit</h4><ul><li><strong>Poids :</strong> env. 200 g</li></ul></div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Achats en toute sérénité :</strong> ✅ Informations vérifiées · 🚚 Livraison 10–20 jours ouvrés · 🔄 30 jours de retour · 🇨🇭 Boutique suisse · 💳 TWINT, carte &amp; Klarna.</div>",
+   "outdated": false
+  },
+  {
+   "key": "product_type",
+   "value": "Accessoires pour animaux de compagnie",
+   "outdated": false
+  },
+  {
+   "key": "meta_title",
+   "value": "Harnais pour chat style gilet | LuxeStyle CH",
+   "outdated": true
+  },
+  {
+   "key": "meta_description",
+   "value": "Harnais pour chat style gilet – chez LuxeStyle Suisse. Expédition gratuite dès CHF 50, 30 jours de retour.",
+   "outdated": true
+  }
+ ]
+}
