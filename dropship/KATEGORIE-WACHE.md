@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-22T13:33Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-22T14:30Z
 
-Aktive gescannt: 51 · ohne Kategorie: 51 · heute gesetzt: 2 (SCHARF, CAP 1500) · danach offen: 49 · Fehler: 0
+Aktive gescannt: 53 · ohne Kategorie: 53 · heute gesetzt: 4 (SCHARF, CAP 1500) · danach offen: 49 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,6 +12,8 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- wollhalter-in-bienenstockform-aus-plastik-mit-659600 · Trend-Produkt → Home & Garden > Household Supplies > Storage & Organization
-- dekofigur-maus-als-matrose-in-tasse-mit-segel-667500 · Trend-Produkt → Electronics
+- herren-jeanshemd-mit-durchgehender-knopfleiste-611400 · Herrenmode → Apparel & Accessories > Clothing
+- rucksack-mit-netzfachern-und-kordelzug-644000 · Taschen → Luggage & Bags
+- gestreiftes-herrenhemd-mit-kragensteg-609300 · Herrenmode → Apparel & Accessories > Clothing
+- sportlicher-rucksack-fur-outdoor-aktivitaten-n-621100 · Taschen → Luggage & Bags
 
