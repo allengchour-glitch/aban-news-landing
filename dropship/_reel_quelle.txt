@@ -695,3 +695,5 @@ CJYD191005801AZ	2026-12-22	vorrat	720	fremdmarke
 CJYD149153201AZ	2026-12-22	vorrat	540	ready	schwach<720
 CJJT156668401AZ	2026-12-22	vorrat	720	fremdmarke	
 CJJT172201201AZ	2026-12-22	cj-video2	540	fremdmarke	schwach<720
+CJLX192185001AZ	2026-12-22	vorrat	540	schnitt-4	schwach<720
+CJYH133431201AZ	2026-12-22	vorrat	720	schnitt-3	
