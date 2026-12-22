@@ -1,4 +1,4 @@
-# Klassen-Kontrolle (VOLLSCAN, 67452 aktive Produkte)
+# Klassen-Kontrolle (VOLLSCAN, 67947 aktive Produkte)
 
 > Gemessen AM OBJEKT mit tag-toleranten Mustern, nicht ueber die Shopify-Suche.
 > Eine Klassenzahl gilt nur fuer die Form, mit der man gesucht hat — deshalb dieser Lauf.
@@ -29,7 +29,7 @@ Vollstaendige Liste: `dropship/_klassen/mess-versprechen-an-wearables.txt`
 
 - `15479417766273` KT80 Smartwatch mit HD-Display & Bluetooth-Anrufen
 
-## Auswahl-Versprechen bei EINER Variante — 161
+## Auswahl-Versprechen bei EINER Variante — 157
 
 Der Text beschreibt das CJ-Listing, nicht was wir verkaufen (Lehre 27.08.).
 
@@ -62,5 +62,5 @@ Vollstaendige Liste: `dropship/_klassen/auswahl-versprechen-bei-einer-variante.t
 - `15453623910785` Eleganter Valentinstag-Ring im Quadrat-Design
 - `15453810065793` Elektrischer Porenreiniger & Fettstiftentferner
 - `15458625520001` Winter Haustierjacke in Kaschmir-Optik
-- … und 136 weitere
+- … und 132 weitere
 
