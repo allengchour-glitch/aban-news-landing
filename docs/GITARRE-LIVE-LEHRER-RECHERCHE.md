@@ -44,7 +44,7 @@ bei Unsicherheit «?» statt Raten (GuitarScope). Stimmung von 440 Hz abweichend
 | Gemischte Abfrage mehrerer sicherer Griffe | ungeprueft |
 | Haltung per Kamera | **fehlt**; `_headers` setzt fuer das Studio `camera=()`, waere also erst freizugeben (Entscheid des Besitzers: Kamera, Datenschutz, Bibliothek von einem CDN) |
 
-## Vorschlaege (nicht gebaut, um die laufende Gitarrenstudio-Sitzung nicht zu stoeren)
+## Vorschlaege (1 bis 3 gebaut am 22.12.2026, 4 offen)
 
 1. Kopfhoerer-Hinweis in der Live-Leiste, solange Begleitung, Metronom oder Daniel ueber den Lautsprecher laufen.
 2. Griff-Lernstand mit Datum je Versuch; unsichere Griffe nach 1, 3 und 7 Tagen wieder vorlegen.

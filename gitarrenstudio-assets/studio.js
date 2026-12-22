@@ -425,6 +425,8 @@
     if(!pro&&warm>=0)schritte.push({key:'warm',was:'Aufwärmen',text:name(warm),lesson:warm});
     if(!f&&!pro&&wackelt>=0)schritte.push({key:'wieder',was:'Wiederholen',text:name(wackelt)+' ('+best(wackelt)+' %)',lesson:wackelt});
     if(!pro&&naechste>=0&&naechste!==f?.nr)schritte.push({key:'neu',was:'Neu',text:name(naechste),lesson:naechste});
+    const griffe=perc||reise?[]:window.GriffTrainer?.dran()||[],frisch=stundeLesen().erledigt.includes('griffe');
+    if(griffe.length||frisch&&!perc&&!reise)schritte.push({key:'griffe',was:'Griffe auffrischen',text:frisch?'Runde geschafft':griffe.join(' · ')});
     const st=window.STUECKE?.find(x=>x.id===stueck);
     if(st)schritte.push({key:'stueck',was:'Zum Schluss',text:st.titel,stueck});
     const v=stundeLesen();
@@ -432,8 +434,8 @@
     $('stundeSchritte').replaceChildren(...schritte.map(x=>{
       const li=document.createElement('li'),b=document.createElement('button');
       b.dataset.schritt=x.key;
-      if(x.stueck)b.dataset.stueckAuf=x.stueck;else b.dataset.lesson=x.lesson;
-      b.dataset.ziel=x.bereich&&x.bereich!=='ab'?'stelle-'+x.lesson+'-'+x.bereich:x.key==='check'?'check-'+x.lesson:x.stueck?'lied-'+x.stueck:'lektion-'+x.lesson;
+      if(x.stueck)b.dataset.stueckAuf=x.stueck;else if(x.key!=='griffe')b.dataset.lesson=x.lesson;
+      b.dataset.ziel=x.bereich&&x.bereich!=='ab'?'stelle-'+x.lesson+'-'+x.bereich:x.key==='griffe'?'griffe':x.key==='check'?'check-'+x.lesson:x.stueck?'lied-'+x.stueck:'lektion-'+x.lesson;
       b.setAttribute('aria-pressed',String(v.erledigt.includes(b.dataset.ziel)));
       const was=document.createElement('span'),text=document.createElement('strong');
       was.textContent=x.was;text.textContent=x.text;b.append(was,text);li.append(b);return li;
@@ -442,6 +444,7 @@
   $('stundeSchritte').onclick=e=>{
     const b=e.target.closest('[data-schritt]');if(!b)return;
     if(b.dataset.stueckAuf){window.Stuecke?.oeffnen(b.dataset.stueckAuf);return}
+    if(b.dataset.schritt==='griffe'){if(lib.open)lib.close();window.GriffTrainer?.anzeigen(null,'mix');return}
     const f=b.dataset.schritt==='fokus'&&aufgabe();
     select(Number(b.dataset.lesson));
     if(b.dataset.schritt==='check'){ $('langprobe').click();return }
@@ -450,6 +453,7 @@
       $('einzel').click();
     }
   };
+  document.addEventListener('griffe:runde',()=>{tagesziel('griffe');chapters()});
   document.addEventListener('atelier:treffer',()=>queueMicrotask(()=>chapters()));
   document.addEventListener('atelier:geschafft',e=>{
     const d=e.detail;

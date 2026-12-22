@@ -70,6 +70,8 @@ jobs:
         run: node spiele-dev/tools/gitarre-begleitung.test.mjs
       - name: Gitarrenstudio, Live-Lehrer pruefen (Timing und Einschaetzung)
         run: node spiele-dev/tools/gitarre-livebegleiter.test.mjs
+      - name: Gitarrenstudio, Griffplan pruefen (verteiltes und gemischtes Ueben)
+        run: node spiele-dev/tools/gitarre-griffplan.test.mjs
       - name: Gitarrenstudio, Daniel-Sprachpakete pruefen
         run: node automation/gitarre_daniel_bauen_test.mjs
       - name: Gitarrenstudio, ganze Stücke pruefen
