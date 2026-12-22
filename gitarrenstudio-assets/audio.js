@@ -22,6 +22,7 @@
   const tab=Object.freeze({E:'0002  ',A:'01220 ',D:'2320  '});
   const offen=[0,64,59,55,50,45,40];
   const farben=new Map();
+  let anriss=null;
   let ctx, bus, transport, generation = 0, lastDamp = 0, serial = 0;
   let hold = null, pausendauer = 0;
   // Auch Atmung, Blick und Gesten beim Fortsetzen am selben Bild halten.
@@ -55,6 +56,7 @@
       if (!Audio) throw new Error('Dieser Browser unterstützt keine Web-Audio-Wiedergabe.');
       ctx = new Audio({latencyHint: 'interactive'});
       farben.clear();
+      anriss=null;
       holz.clear();
       bus = ctx.createGain();
       // Linear bis 0,76. Gleichzeitige Treffer oberhalb davon weich begrenzen,
@@ -125,14 +127,15 @@
 
   // Leiser gezupfte Saiten haben einen weicheren Anschlag. Die drei
   // Klangfarben teilen sich ihre Filter, auch bei langen Wiederholungen.
-  function klangfarbe(staerke,nr){
+  // Das Plektrum reisst härter an als die Kuppe: mehr Höhen, weniger Wärme.
+  function klangfarbe(staerke,nr,plektrum){
     if(!staerke||!ctx.createBiquadFilter)return bus;
-    const db=staerke<.91?-3.2:staerke<1?-.9:.6;
+    const db=plektrum?(staerke<.75?4.6:6.4):staerke<.91?-3.2:staerke<1?-.9:.6;
     const pos=db+'/'+nr;
     if(!farben.has(pos)){
       const filter=ctx.createBiquadFilter();
       filter.type='highshelf';
-      filter.frequency.value=3200;
+      filter.frequency.value=plektrum?2300:3200;
       filter.gain.value=db;
       // Schmale Stereobreite wie vor dem Schallloch. Die Saiten bleiben
       // auch beim Zusammenlegen beider Kanäle auf dem Handy hörbar.
@@ -147,6 +150,21 @@
       farben.set(pos,filter);
     }
     return farben.get(pos);
+  }
+
+  // Kurzes Klicken der Plektrumkante auf dem Draht, 14 ms gefiltertes
+  // Rauschen. Fester Startwert, damit jeder Schlag gleich beginnt.
+  function kante(){
+    if(anriss)return anriss;
+    const sr=ctx.sampleRate,n=Math.round(.014*sr),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);
+    let z=71,alt=0;
+    for(let i=0;i<n;i++){
+      z=z*16807%2147483647;
+      const r=z/1073741823.5-1;
+      d[i]=.5*(r-alt)*Math.exp(-i/(.0032*sr))*Math.min(1,i/(.0004*sr));
+      alt=r;
+    }
+    return anriss=b;
   }
 
   // Eine eigene akustische Aufnahme pro Tonhöhe. Bei fehlendem Zusatzpaket
@@ -209,7 +227,7 @@
     });
   }
 
-  function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true, loop = false, nr, staerke} = {}) {
+  function play(key, buffer, at, volume = 1, {done = null, rate = 1, damp = true, loop = false, nr, staerke, plektrum = false} = {}) {
     const src = ctx.createBufferSource(), level = ctx.createGain();
     const node = {src, level, at, volume, done, nr, end: at + buffer.duration / rate, fade: Infinity,
                   vorgabe: key==='voice'||!!nr||chords.has(key), chord: chords.has(key), damp: damp && (chords.has(key) || key === 'K' || key === 'S' || key === 'X')};
@@ -217,7 +235,7 @@
     src.loop = loop;
     src.playbackRate.value = rate;
     src.connect(level);
-    level.connect(nr?klangfarbe(staerke,nr):bus);
+    level.connect(nr?klangfarbe(staerke,nr,plektrum):bus);
     level.gain.setValueAtTime(0, at);
     level.gain.linearRampToValueAtTime(volume, at + 0.0005);
     src.onended = () => {
@@ -333,8 +351,9 @@
         griff.forEach(({buffer,rate,nr},j) => {
           const at=ab+e.zeit+.015*j/tempo;
           const pegel=kraft/Math.sqrt(griff.length);
-          const ton=play('vorlage',buffer,at,pegel,{rate,nr,staerke:farbe,damp:false});
-          release(ton,Math.max(at+.026,ab+e.bis-.02),griff.length>1?.044:.03);
+          const ton=play('vorlage',buffer,at,pegel,{rate,nr,staerke:farbe,damp:false,plektrum:!!e.plektrum});
+          if(e.plektrum&&ctx.createBuffer)play('kante',kante(),at,.16*pegel,{damp:false});
+          release(ton,Math.max(at+.026,ab+(e.enden?.[nr]??e.bis)-.02),griff.length>1?.044:.03);
         });
       }
       for (const zeit of klicks) play('click',klick,ab+zeit,.42,{damp:false});

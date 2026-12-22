@@ -21,7 +21,7 @@
 <meta name="percussion-audio" id="percSource" data-file="gitarrenstudio-assets/percussionstimme.js?v=1">
 <link rel="stylesheet" href="gitarrenstudio-assets/app.css?v=5afeb81877">
 <link rel="stylesheet" href="gitarrenstudio-assets/zeitlupe.css?v=4">
-<link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=426dc87c6a">
+<link rel="stylesheet" href="gitarrenstudio-assets/grifftrainer.css?v=638b4fec95">
 <link rel="stylesheet" href="gitarrenstudio-assets/stueckspiel.css?v=622dc6a259">
 <link rel="stylesheet" href="gitarrenstudio-assets/songtab.css?v=da7ab908ce">
 <link rel="stylesheet" href="gitarrenstudio-assets/musikauswahl.css?v=2">
@@ -524,6 +524,7 @@
         <button id="gZoom" aria-label="Hand vergrössern" aria-pressed="false"><svg><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button>
       </div>
       <div id="gHinweis"></div>
+      <div id="gMuster" role="img" hidden></div>
       <div id="gAblauf" hidden>
         <div class="gZeile"><button id="gVor" aria-label="Vorheriger Griff">‹</button>
           <div><div id="gPuls" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong id="gTakt"></strong></div>
@@ -531,7 +532,7 @@
         </div>
         <div class="gDemo">
           <button id="gSpielen"><svg><use href="#play"/></svg>Vorspielen</button>
-          <select id="gArt" aria-label="Spielweise"><option value="zupfen">Zupfen · Finger</option><option value="plektrum">Zupfen · Plektrum</option><option value="schlag">Abschlag · Plektrum</option><option value="lupe">Zeitlupe</option></select>
+          <select id="gArt" aria-label="Spielweise"><optgroup label="Einzelne Saiten zupfen"><option value="zupfen">Finger</option><option value="plektrum">Plektrum</option></optgroup><optgroup label="Akkorde schlagen (Plektrum)"><option value="schlag">Ein Schlag</option><option value="viertel">Viertel</option><option value="achtel">Achtel</option><option value="pop">Pop</option></optgroup><optgroup label="Langsam"><option value="lupe">Zeitlupe</option></optgroup></select>
           <button id="gLoop" aria-label="Wiederholen" title="Wiederholen" aria-pressed="false"><svg><use href="#loop"/></svg></button>
         </div>
       </div>
@@ -588,7 +589,7 @@
 <script src="gitarrenstudio-assets/begleitung.js?v=13b26596f9"></script>
 <script src="gitarrenstudio-assets/korpus.js?v=c3b178450e"></script>
 <script src="gitarrenstudio-assets/studioklang.js?v=a70e76015f"></script>
-<script src="gitarrenstudio-assets/audio.js?v=c1d564d38a"></script>
+<script src="gitarrenstudio-assets/audio.js?v=40f8d7cf85"></script>
 <script src="gitarrenstudio-assets/stimmen.js?v=3"></script>
 <script src="gitarrenstudio-assets/aufnahme.js?v=3"></script>
 <script src="gitarrenstudio-assets/toncheck.js?v=2c0143680a"></script>
@@ -635,8 +636,9 @@
 <script src="gitarrenstudio-assets/fragdaniel.js?v=096c435172"></script>
 <script src="gitarrenstudio-assets/akkordohr.js?v=1"></script>
 <script src="gitarrenstudio-assets/griffstimme.js?v=1" defer></script>
+<script src="gitarrenstudio-assets/schlagmuster.js?v=29f17ae882"></script>
 <script src="gitarrenstudio-assets/griffplan.js?v=c474f64db4"></script>
-<script src="gitarrenstudio-assets/grifftrainer.js?v=74b84ccbfa"></script>
+<script src="gitarrenstudio-assets/grifftrainer.js?v=6835dc0fc9"></script>
 <script src="gitarrenstudio-assets/livebegleiter.js?v=99a55ccbcc"></script>
 <script src="gitarrenstudio-assets/einzelstunde.js?v=aaa26e8112"></script>
 <script src="gitarrenstudio-assets/buehnencheck.js?v=656759a85e"></script>
