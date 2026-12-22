@@ -180,3 +180,4 @@ trig_01JRkYVFMRAPSsPNhHCHt3NE	einmal	2027-01-05T09:20:00Z	Ein-Wort-Titel nachmes
 trig_0174RpCDphRg1LsYAz6dUYFe	einmal	2026-12-22T12:46:00Z	Weiter verbessern bis Verkauf	Kette: Ampeln, Wickel-Kombi nur nach Ja, Workflow lieferumfang wf_1fadab14-7c3, Vorlauf-Prüfung, Neuimport-Titel
 trig_01Puov6NJjsnnCnfBMUexpSS	einmal	2026-12-23T01:40:00Z	Lieferumfang: Bestand gegen CJ prüfen	messen.py --cj 400, Widersprüche von Hand, berichtigen.py --scharf
 trig_01TTxSUypMDxrpDYeejFBPXR	einmal	2027-01-22T09:17:00Z	Wickel-Kombi nachmessen	Bestellungen, Stück je Bestellung, Anteil ab 2 Wickeln; WICKEL-KOMBI-2212.md
+# 22.12. 09:31 UTC: trig_01CDEbJAre564ENUypCL4GXG abgearbeitet: CJ-Überweisung gutgeschrieben (Guthaben $2290.70), LX1064 SHIPPED, LX1062 Prüfung 23.12. abends.
