@@ -3,7 +3,7 @@ herbst-favoriten	2026-11-30
 # 04.12.2026 Betreiber «printerest top sachen in shop»: Streetwear-/Grafik-Regal (nur einzeln gesichtete Stuecke, Tag start-geprueft-0412) vor den Standard-Quellen pinnen
 streetwear-grafik	2026-12-31	start-geprueft-0412
 # 22.12.2026 Social-Plan 29.12.–04.01.: Themen-Regale zuerst (Silvester ohne Lieferversprechen, Vorsätze, Winter, Uhren)
-silvester-neujahr	2026-12-30
+# silvester-neujahr entfernt (Prüfer 22.12.): das Regal ist zu 100 % CH-Lager-Ware (fortura), teils Kostüm-Zubehör; nicht bewerben
 kalender-planer	2027-01-04
 fitness-geraete	2027-01-04
 ordnung-aufbewahrung	2027-01-04
