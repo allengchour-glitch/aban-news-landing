@@ -538,3 +538,9 @@
 | Urteil | Beleg | Produkt |
 |---|---|---|
 | unklar |  | [Analoge Kinderuhr mit Leuchtzeigern](https://luxestyle.ch/products/analoge-kinderuhr-mit-leuchtzeigern-658800) |
+
+## Lauf 2026-12-22 02:02 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| unklar |  | [4K Dual-Lens Dash Cam mit GPS & 5G-WiFi](https://luxestyle.ch/products/4k-dual-lens-dash-cam-mit-gps-5g-wifi-623400) |
