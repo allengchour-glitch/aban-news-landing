@@ -927,7 +927,7 @@
     '.lsp6-readout{position:absolute;left:8px;top:8px;z-index:800;padding:4px 8px;border-radius:8px;background:rgba(22,21,26,.85);color:#fff;font-size:12px;font-weight:700;pointer-events:none}',
     '.lsp6-guide{position:absolute;display:none;pointer-events:none;z-index:700}',
     '.lsp6-layer{position:absolute;left:0;top:0;transform-origin:center center;cursor:grab;will-change:transform;touch-action:none;pointer-events:auto}',
-    '.lsp6-layer.sel{z-index:600!important}.lsp6-layer.sel~.lsp6-text-layer{z-index:601!important}',
+    '.lsp6-layer.sel{z-index:600!important}.lsp6-layer.sel:not(.lsp6-text-layer)~.lsp6-text-layer{z-index:601!important}',
     '.lsp6-handle{position:absolute;right:-21px;bottom:-21px;width:30px;height:30px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:nwse-resize;touch-action:none;color:#fff;font-size:13px;line-height:26px;text-align:center}',
     '.lsp6-del{position:absolute;left:-21px;top:-21px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;font-size:14px;line-height:26px;text-align:center;font-weight:900;touch-action:none}',
     '.lsp6-handle::before,.lsp6-del::before{content:"";position:absolute;inset:-9px}',   // Tippfläche 44 px (Innenmass 26 px + 2 × 9) bei sichtbaren 30 px

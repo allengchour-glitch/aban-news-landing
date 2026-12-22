@@ -1,15 +1,15 @@
 {
  "trackingStatus": "Dispatched",
- "logisticName": "YunExpress Sensitive",
+ "logisticName": "CJPacket Sensitive",
  "routes": [
   {
-   "acceptAddress": "",
-   "acceptTime": "2026-12-18 02:49:24",
-   "remark": "Shipment information received"
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-12-11 18:55:18",
+   "remark": "Shipping Label Created"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-12-17 18:49:25",
+   "acceptTime": "2026-12-11 10:55:18",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]
