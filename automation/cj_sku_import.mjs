@@ -53,6 +53,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 // Regel: data/schusswaffen_zubehoer_regel.json (= google_sperrliste.ist_schusswaffen_zubehoer, Bestand-Wächter).
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
+import { wimpernTor } from './lib/wimpernchemie_tor.mjs';   // 22.12.2026: Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung → nicht anlegen (data/wimpernchemie_regel.json)
 import { istErotikCj, erotikTor, kanarienFehler as eroKanarienFehler } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 // 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
@@ -389,6 +390,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
         { const ag = akkuGrund(cand.productNameEn || '', cand.categoryName || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
         // 🔞 21.12.2026 Erotik-Tor schon an der Liste (englischer CJ-Name + Kategorie, vor der Detailabfrage = keine CJ-Punkte); zählt nicht als Abdeckung des Begriffs.
         { const eg = istErotikCj(cand.productNameEn || '', cand.categoryName || ''); if (eg) { console.log(`  ⛔ erotik-tor pid=${cand.pid} (${eg}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
+        { const wg = wimpernTor({ cjName: cand.productNameEn || '' }); if (wg) { console.log(`  ⛔ wimpernchemie pid=${cand.pid} (${wg}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }   // 👁️ 22.12.2026
         st.n++;   // relevant UND einzeln lieferbar — schon importiert zählt mit (der Begriff ist dann abgedeckt)
         if (!done.has(String(cand.pid)) && !versucht.has(String(cand.pid))) st.kand.push(String(cand.pid));
       }
@@ -533,8 +535,11 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   const typImport = typAusKategorie(gkatImport, title) || 'Trend-Produkt';
   // 🔞 21.12.2026 Erotik-Tor (automation/erotik_regel.mjs, Regel data/erotik_regel.json): deutscher Titel (+ Typ, Tags) ODER englischer
   // CJ-Name/-Kategorie trifft → NICHT anlegen (Hausregel: keine Erotik-Ware). Steht VOR productSet; Ledger, damit der Fall nicht wiederkommt.
-  { const eg = erotikTor({ titel: title, typ: typImport, tags: tagsFinal, cjName: d.productNameEn || '', cjKategorie: d.categoryName || '' });
+  { const eg = erotikTor({ titel: title, typ: typImport, tags: tagsFinal, cjName: d.productNameEn || '', cjKategorie: d.categoryName || '', text: g.html || '', cjText: d.description || '' });
     if (eg) { console.log('  ⛔ skip(erotik-tor) pid=' + pid, eg, '|', title.slice(0, 50), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
+  // 👁️ 22.12.2026 Wimpernchemie (automation/lib/wimpernchemie_tor.mjs, VO (EG) 1223/2009 Anhang III): Wimpernfarbe/-Dauerwelle nur gewerblich → nicht anlegen.
+  { const wg = wimpernTor({ titel: title, text: g.html || '', cjName: d.productNameEn || '', cjText: d.description || '' });
+    if (wg) { console.log('  ⛔ skip(wimpernchemie) pid=' + pid, wg, '|', title.slice(0, 50), '|', String(d.productNameEn || '').slice(0, 50)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
   const input = { title, handle: slug, productType: typImport, vendor: 'LuxeStyle',
     status: (med || tsch || ess) ? 'DRAFT' : 'ACTIVE',
     tags: tagsFinal,

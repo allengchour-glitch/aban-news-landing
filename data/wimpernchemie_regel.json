@@ -1,0 +1,51 @@
+{
+ "_": "Wimpernchemie: Wimpernfarbe (Färben) und Wimpern-Dauerwelle/-Lifting mit Chemie → im Shop kein Verkauf an Privatpersonen. EINE Regel für automation/lib/wimpernchemie_tor.mjs (Importer, Wache über --stdin).",
+ "quelle": "Verordnung (EG) Nr. 1223/2009, konsolidiert 01.09.2025, Anhang III Nr. 12 f) «Wimpernmittel … 2 % H2O2 … Nur für gewerbliche Verwendung», Nr. 2a d) «Wimpernwellmittel … 11 % … für gewerbliche Verwendung», Nr. 8b u. a. «Wimpernfärbemittel … Nur für gewerbliche Verwendung». Schweiz: LGV (SR 817.02) Art. 54 Abs. 2 verweist auf Anhang III; VKos (SR 817.023.31) Art. 7 weicht nur bei Zahnaufhellern ab. Augenbrauen sind «Haarmittel» (Einleitung zu den Anhängen II–VI, Bst. c: Ausnahme nur für Wimpern) → reine Augenbrauenfarbe ist KEIN Treffer. Details dropship/importtore-2212/BERICHT.md.",
+ "subjekt": "wimper|(?<![a-z])(?:eye ?)?lash",
+ "klassen": {
+  "farbe": {
+   "muster": "wimpern?[a-z]*(?:-? ?(?:&|und|\\+|/) ?(?:augen)?brauen)?[- ]?(?:faerb|farbe|toen)|(?:faerb|toen)[a-z]*[^|.]{0,40}wimper|wimper[^|.]{0,30}(?:mit|und|&) (?:faerb|toenung|farbmittel)|(?<![a-z])(?:eye ?)?lash(?:es)?[^|.]{0,30}(?<![a-z])(?:dye|dying|tint)|(?<![a-z])(?:dye|dying|tint)[^|.]{0,30}(?<![a-z])(?:eye ?)?lash",
+   "nicht": "mascara|tusche|serum|falsch|fake|false|kuenstlich|kunstwimper|einzelwimper|magnet|extension|verlaenger|cluster|colou?rful"
+  },
+  "welle": {
+   "muster": "wimper[^|.]{0,40}(?:dauerwell|laminier|lift)|wimpernwelle|(?:dauerwell|laminier|lift)[^|.]{0,40}wimper|(?<![a-z])(?:eye ?)?lash(?:es)?[^|.]{0,25}(?<![a-z])(?:perm(?!anent)|lift)|(?<![a-z])perm(?:ing|ed)?(?![a-z])[^|.]{0,25}(?<![a-z])(?:eye ?)?lash|(?<![a-z])lash-?lift",
+   "nicht": "mascara|tusche|serum|falsch|fake|false|kuenstlich|kunstwimper|einzelwimper|magnet|extension|verlaenger|cluster|elektr|electr|heiz|heat(?:ed|ing)|usb|solid glue|curler|zange|former|(?:lift|perm)(?:ing|s)?[- ]?(?:pad|rod|tool|shield|comb|brush)|werkzeug|silikon-?pad"
+  },
+  "cj_farbset": {
+   "muster": "(?<![a-z])(?:eye ?)?lash(?:es)?[^|.]{0,30}(?<![a-z])(?:dye|dyeing|tint|tinting) (?:(?:dye|tint) )?(?:kit|set|suit)(?![a-z])",
+   "nicht": "false|fake|magnet|extension|peel"
+  },
+  "cj_wellset": {
+   "muster": "cold wave[^|.]{0,40}(?<![a-z])(?:eye ?)?lash|(?<![a-z])perm (?:eye ?)?lash(?:es)? (?:kit|set|suit)|(?<![a-z])(?:eye ?)?lash(?:es)? perm(?:ing)? (?:(?:eye ?)?lash(?:es)? )?(?:kit|set|suit)|scalding[^|.]{0,30}(?<![a-z])(?:eye ?)?lash|(?<![a-z])(?:eye ?)?lash(?:es)? (?:curling set(?![a-z])|set hot curling)",
+   "nicht": "curler|clip|device|machine|heat(?:ed|ing)|rechargeable|usb|zange|(?:lift|perm)(?:ing|s)?[- ]?(?:pad|rod|tool|shield|comb|brush)|mascara|serum|false|fake|magnet|extension"
+  }
+ },
+ "chemie": {
+  "muster": "dauerwell(?:en)?(?:fluessigkeit|lotion|mittel)|dauerweller|fixier(?:lotion|mittel|loesung)|fixativ|buegelmittel|(?<![a-z])perm(?:ing)? (?:lotion|solution|cream)|fixation|neutrali[sz]er|entwickler|(?<![a-z])developer|activator|peroxid|thiogly[ck]ol|eye ?lash dye|wimpernfarbe|mercaptoacetic|fixator|ironing agent",
+  "nicht": "mascara|tusche|serum|falsch|fake|false|kuenstlich|kunstwimper|einzelwimper|magnet|extension|verlaenger|cluster",
+  "verneint": "(?:ohne|frei von|kein|free of|without|not contain(?:ing)?|(?<![a-z])no) (?:[a-z]+ ){0,2}$"
+ },
+ "einzel": [
+  {
+   "gid": "15523179954561",
+   "grund": "Bild 22.12.: «99 Korea Eyelash Perm», Perm*3, Fixation*3 — Titel «Wimpern-Styling-Set» neutral"
+  },
+  {
+   "gid": "15496321008001",
+   "grund": "Bild 22.12.: ICONSIGN «Lash Lift Eyelash Perming Kit» mit Perm/Fixation — Titel «Wimpern-Set für Hot Curling»"
+  },
+  {
+   "gid": "15497461105025",
+   "grund": "Bild 22.12.: «Lash Lift & Tint … perm+fixation+developer … tint» — Titel «2-in-1 Wimpern- & Augenbrauen-Set»"
+  },
+  {
+   "gid": "16800237879687",
+   "grund": "Bild 22.12.: «Eyelash & Brow Tint Dye, Professional Series», CJ «dye + activator» — Titel «…Wimperncreme-Set»"
+  },
+  {
+   "gid": "15520407683457",
+   "grund": "Entwurf vom 22.12. (falsch-beschrieben-wimpernfarbe): Wimpern-/Brauenfarbe, als «3D Augenbrauen Gel Set» verkauft"
+  }
+ ],
+ "klassen_cj": "22.12.2026 (Prüfer): cj_farbset/cj_wellset sind schlecht übersetzte CJ-Namen echter Sets, die farbe/welle wegen «mascara»/«electric» verwarfen — je mit CJ-Bild (Perm/Fixation bzw. Tint/Developer) belegt."
+}

@@ -76,7 +76,9 @@ RISIKO = {"medizinprodukt-pruefen", "waffengesetz-verboten", "duplikat-auto-draf
           "fremdmarke-bild", "bild-passt-nicht",
           # 03.12. (Landeseiten-QA b6b-11): Text verlangt einen Foto-Upload, das Bestellformular hat kein Upload-/Textfeld —
           # Urteil, kein Lieferproblem; erst freigeben, wenn ein Weg fuer das Foto steht.
-          "personalisierung-ohne-upload-0312"}
+          "personalisierung-ohne-upload-0312",
+          # 22.12.2026: Wimpernfarbe/-Dauerwelle nur fuer gewerbliche Verwendung (data/wimpernchemie_regel.json) — Urteil, kein Lieferproblem.
+          "wimpernchemie-nur-fachpersonal", "falsch-beschrieben-wimpernfarbe"}
 
 ONLINE = "gid://shopify/Publication/301970915713"
 SHOP = "gid://shopify/Publication/301971014017"

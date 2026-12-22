@@ -288,6 +288,12 @@ PRUEFUNGEN = [
     # Verdrahtung der 3 CJ-Importer; Wache = aktive Produkte (Export + Neuanlagen live, jeder Treffer live gegengeprüft), schreibt nie, Exit 2 = ⚠️.
     ("EROTIK-TEST", [NODE, "automation/erotik_gleichlauf_test.mjs"], "exit", "_test.mjs"),
     ("EROTIK", ["python3", "automation/erotik_regel.py", "--wache"], "wache", "--wache"),
+    # 22.12.2026 Wimpernchemie (dropship/importtore-2212/): Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung (VO 1223/2009 Anhang III Nr. 12 f, 2a d). Wache liest live, setzt nie; ⚠️ = aktive Treffer.
+    ("WIMPERNCHEMIE", ["python3", "automation/wimpernchemie_wache.py", "--wache"], "wache", "--wache"),
+    ("WIMPERNCHEMIE-WACHE-TEST", ["python3", "automation/wimpernchemie_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("WIMPERNCHEMIE-TOR-TEST", [NODE, "automation/lib/wimpernchemie_tor.mjs", "--selbsttest"], "exit", ".mjs"),
+    ("WIMPERNCHEMIE-TOR-MUTATION", [NODE, "automation/lib/wimpernchemie_tor.mjs", "--mutation"], "exit", "--mutation"),
+    ("WIMPERNCHEMIE-IMPORTER-TEST", [NODE, "automation/lib/wimpernchemie_tor_test.mjs"], "exit", "_test.mjs"),
     # 17.12.2026 Folgeaufgabe 33 (dropship/POWERBANK-BESTAND-1712.md): aktive Powerbanks/Starthilfegeräte (UN3480) brauchen ein CH-Linien-Urteil
     # (dropship/_cj_versand_ch_pruef.txt) und bei «ok» den Google-Tag google-kanal-powerbank-ungetestet. Test = 35 Kanarien + Mutationsprobe 15/15 (kein Netz, Stand 17.12. AKKU-LUECKEN-1712);
     # Wache = Shopify-Suche mit Komposita, liest nur (FIX fliegt hier raus), Exit 2 = ⚠️ Befund, 3 = unklar.

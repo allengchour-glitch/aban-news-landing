@@ -23,6 +23,7 @@ Ein eigenes Modul hält beide Regeln entkoppelt: eine kaputte Erotik-Datei brich
                                                        Kompositum «nur_mit», Tag-Bedingung eines Einzelurteils) eine Kopie ohne sie —
                                                        mindestens ein Kanarienvogel MUSS kippen; dazu jede Klasse, jede Treffer-
                                                        Alternative (ausser «mitbewacht»), jedes Einzelurteil, die Normierung
+  python3 automation/erotik_regel.py --text            Textregel (22.12.2026): Kanarien data/erotik_text_kanarien.json + Mutationsprobe
   python3 automation/erotik_regel.py --selbsttest      beides + Wache-Selbsttest (Attrappe, kein Netz)
   python3 automation/erotik_regel.py --wache-selbsttest   nur die Wache gegen gefälschten Export + gefälschtes gql (22 Fälle)
   python3 automation/erotik_regel.py --wache-mutation  je Schutzbedingung der Wache eine Kopie ohne sie → ihr Selbsttest MUSS rot werden
@@ -147,6 +148,66 @@ def ist_erotik_cj(name, kategorie="", komp=None):
         return ""
     m = k["cj"].search(k["norm"](name) + " | " + k["norm"](kategorie))
     return "cj_name:" + m.group(0) if m else ""
+
+
+# 📝 22.12.2026 Textregel (JSON «text_regel», Zwilling: erotik_regel.mjs istErotikText()): Beschreibung bzw. CJ-Beschreibung, bewusst ENG.
+TEXT_KANARIEN_PFAD = os.path.join(REPO, "data", "erotik_text_kanarien.json")
+ENTI = (("&nbsp;", " "), ("&amp;", "&"), ("&auml;", "ä"), ("&ouml;", "ö"), ("&uuml;", "ü"), ("&Auml;", "Ä"), ("&Ouml;", "Ö"), ("&Uuml;", "Ü"), ("&szlig;", "ß"))
+
+
+def klartext(h):
+    s = re.sub(r"<[^>]*>", " ", "" if h is None else str(h))
+    for a, b in ENTI:
+        s = s.replace(a, b)
+    return norm(re.sub("[ \t\r\n\u00a0\u202f]+", " ", re.sub("[\u2010-\u2015\u2212]", "-", s)))
+
+
+def ist_erotik_text(titel="", text="", typ="", name="", regel=None):
+    """«text:wort» oder "": «offener Schritt» u. ä. höchstens «fenster» Zeichen neben einem Wäschewort; nie bei Formwäsche, Baby-/Kinder-
+    oder Tanzware. Dessous, Strumpfhosen und das blosse Wort «Sex Toy» (CJ-Kategorie eines Korsetts) sind KEIN Treffer."""
+    r = (REGEL if regel is None else regel).get("text_regel")
+    if not r or not text:
+        return ""
+    ware, t = klartext(" | ".join(x or "" for x in (titel, typ, name))), klartext(text)
+    if r.get("nicht_ware") and re.search(r["nicht_ware"], ware):
+        return ""
+    if r.get("nicht_text") and re.search(r["nicht_text"], t):
+        return ""
+    for m in re.finditer(r["muster"], t):
+        if not r.get("nur_mit") or re.search(r["nur_mit"], t[max(0, m.start() - r["fenster"]):m.end() + r["fenster"]]):
+            return "text:" + m.group(0)
+    return ""
+
+
+def text_kanarien_fehler(regel=None):
+    return [k for k in json.load(open(TEXT_KANARIEN_PFAD, encoding="utf-8"))["kanarien"]
+            if bool(ist_erotik_text(k.get("t"), k.get("x"), k.get("typ"), k.get("n"), regel)) != k["soll"]]
+
+
+def text_probe():
+    """Kanarien + Mutationsprobe der Textregel: ohne jede Alternative/Bedingung MUSS ein Kanarienvogel kippen."""
+    n = len(json.load(open(TEXT_KANARIEN_PFAD, encoding="utf-8"))["kanarien"])
+    f = text_kanarien_fehler()
+    for k in f:
+        print(f"  FEHLER Text «{k.get('t') or k.get('n')}» erwartet {k['soll']} ({k['q']})")
+    mut, r0 = [], REGEL["text_regel"]
+    for feld in ("muster", "nur_mit", "nicht_ware", "nicht_text"):
+        r = copy.deepcopy(REGEL); r["text_regel"][feld] = "(?!)" if feld == "muster" else ""
+        mut.append((f"{feld} aus", r))
+    for a in top_alternativen(r0["muster"]):
+        r = copy.deepcopy(REGEL); r["text_regel"]["muster"] = "|".join(x for x in top_alternativen(r0["muster"]) if x != a)
+        mut.append((f"muster «{a}» aus", r))
+    r = copy.deepcopy(REGEL); r["text_regel"]["fenster"] = 5000
+    mut.append(("fenster unbegrenzt", r))
+    r = copy.deepcopy(REGEL); r["text_regel"]["nur_mit"] = r0["nur_mit"].replace("(?!per)", "")
+    mut.append(("slip ohne Ausnahme «per»", r))
+    r = copy.deepcopy(REGEL); r["text_regel"]["nicht_ware"] = r0["nicht_ware"].replace("(?!doll)", "")
+    mut.append(("baby ohne Ausnahme «doll»", r))
+    ueber = [x for x, r in mut if not text_kanarien_fehler(r)]
+    for x in ueber:
+        print(f"  NICHT ERKANNT (Textregel): {x}")
+    print(f"TEXTREGEL: Kanarien {n - len(f)}/{n}, Mutationen {len(mut) - len(ueber)}/{len(mut)} erkannt")
+    return 1 if f or ueber else 0
 
 
 def gid_zahl(g):
@@ -412,6 +473,12 @@ EXPORT_MAX_H = 50
 PUPPEN_REGEX = os.path.join(HIER, "erwachsenen_puppe.regex")   # bestehende Regel vom 06.12. (kinder_erwachsenenpuppen_0612.py)
 Q_NEU = ("query($c:String,$q:String){products(first:250,after:$c,query:$q){pageInfo{hasNextPage endCursor} "
          "nodes{id title productType tags status}}}")
+# 22.12.2026: Beschreibungen stehen nicht im Tages-Export → Shopify-Volltextsuche (deckt die Beschreibung ab, gemessen), dann entscheidet ist_erotik_text.
+TEXT_SUCHE = ('status:active AND ("offener schritt" OR "offenem schritt" OR "offenen schritt" OR "offene schritt" OR schrittoffen OR schrittoffene '
+              'OR schrittoffener OR ouvert OR crotchless OR "open crotch" OR "im schritt offen" OR "öffnung im schritt" OR schrittfrei OR schrittfreier)')
+TEXT_SONDE = "gid://shopify/Product/15448108695937"   # Body Shaper «Offener Schritt …» (kein Treffer): fehlt er in der Suche, obwohl aktiv → unklar
+Q_TEXT = ("query textsuche($c:String,$q:String){products(first:100,after:$c,query:$q){pageInfo{hasNextPage endCursor} "
+          "nodes{id title productType status descriptionHtml}}}")
 Q_NODES = "query($ids:[ID!]!){nodes(ids:$ids){... on Product{id title productType tags status}}}"
 
 
@@ -484,6 +551,21 @@ def wache(gql=None, export=None, korrektur=None):
             if not d["pageInfo"]["hasNextPage"]:
                 break
             cur = d["pageInfo"]["endCursor"]
+        texttreffer, gesehen, cur = [], set(), None
+        while True:
+            d = gql(Q_TEXT, {"c": cur, "q": TEXT_SUCHE})["products"]
+            for p in d["nodes"]:
+                gesehen.add(p["id"])
+                g = ist_erotik_text(p["title"], p.get("descriptionHtml"), p.get("productType")) if p.get("status") == "ACTIVE" else ""
+                if g:
+                    texttreffer.append((gid_zahl(p["id"]), p["title"], g))
+            if not d["pageInfo"]["hasNextPage"]:
+                break
+            cur = d["pageInfo"]["endCursor"]
+        if TEXT_SONDE not in gesehen:
+            s = (gql(Q_NODES, {"ids": [TEXT_SONDE]})["nodes"] or [None])[0]
+            if s and s.get("status") == "ACTIVE":
+                raise RuntimeError("Textsuche findet die Sonde 15448108695937 nicht")
         # Einzelurteile immer live gegenprüfen (gid): ein nach dem Export wieder aktiviertes beurteiltes Produkt zählt auch
         pruef = list(dict.fromkeys(list(kand) + sorted(einzel_gids) + list(puppen) + sorted(betreiber)))
         treffer, offen = [], {}
@@ -498,6 +580,7 @@ def wache(gql=None, export=None, korrektur=None):
                     offen[p["id"]] = p.get("title") or ""
                 elif p["id"] in betreiber:
                     offen[p["id"]] = p.get("title") or ""
+        treffer += [x for x in texttreffer if x[0] not in {t[0] for t in treffer}]
     except Exception as e:
         print(f"{WARN} EROTIK: unklar — Shopify {type(e).__name__}: {e}"[:200])
         return 3
@@ -513,7 +596,7 @@ def wache(gql=None, export=None, korrektur=None):
         if len(rest) > 60:
             print(f"   … und {len(rest) - 60} weitere (ganze Liste: python3 automation/erotik_durchsetzen.py)")
         return 2
-    print(f"EROTIK: ok — 0 aktiv ({n} aktive im Export {stand} UTC + {neu} Neuanlagen live, {len(pruef)} gegengeprüft){zusatz}")
+    print(f"EROTIK: ok — 0 aktiv ({n} aktive im Export {stand} UTC + {neu} Neuanlagen live, {len(gesehen)} Beschreibungen, {len(pruef)} gegengeprüft){zusatz}")
     return 0
 
 
@@ -538,13 +621,19 @@ def wache_selbsttest(laut=True):
             t = time.time() - alter_h * 3600
             os.utime(pfad, (t, t))
 
-    def lauf(export, live, neu=(), kaputt=False):
+    SONDE = {"id": TEXT_SONDE, "title": "Nahtloser Body Shaper für Damen", "productType": "Damenmode", "status": "ACTIVE",
+             "descriptionHtml": "<li>Offener Schritt für einfache Handhabung</li>"}
+
+    def lauf(export, live, neu=(), kaputt=False, texte=(SONDE,)):
         aufrufe = []
 
         def gql(q, v=None):
             aufrufe.append(q[:30])
             if kaputt:
                 raise RuntimeError("HTTP 503 (Attrappe)")
+            if "textsuche" in q:   # 22.12.2026: die Sonde ist da, ausser der Fall prüft ihr Fehlen
+                ok = str((v or {}).get("q")).startswith("status:active AND (") and '"offenem schritt"' in str((v or {}).get("q"))
+                return {"products": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": list(texte) if ok else []}}
             if "products(first" in q:
                 # 22.12.2026 (Prüfer R3): die Attrappe filtert wie Shopify — eine falsche Suchabfrage liefert KEINE Neuanlage
                 passt = re.fullmatch(r"status:active AND created_at:>'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ'", str((v or {}).get("q")))
@@ -601,6 +690,13 @@ def wache_selbsttest(laut=True):
             live13.update(L(x))
         r13 = lauf(e, live13)
         fehlend13 = [x["id"].rsplit("/", 1)[-1] for x in dreizehn if x["id"].rsplit("/", 1)[-1] not in r13[3]]
+        tx = {"id": "gid://shopify/Product/16811577442695", "title": "Durchsichtiges Schlafanzug-Set mit BH und Slip", "productType": "Damenmode",
+              "status": "ACTIVE", "descriptionHtml": "Der Slip ist als String‑Bikini mit offenem Schritt gestaltet"}
+        export_bauen(e); faelle.append(("Textregel: nur die Beschreibung sagt «offener Schritt» am Slip → Treffer", lauf(e, {}, texte=(SONDE, tx)), 2, "16811577442695"))
+        faelle.append(("Textregel: derselbe Text als Entwurf → kein Treffer", lauf(e, {}, texte=(SONDE, {**tx, "status": "DRAFT"})), 0, "ok"))
+        faelle.append(("Textsuche leer, Sonde live aktiv → unklar", lauf(e, {TEXT_SONDE: {"title": SONDE["title"], "productType": "Damenmode", "tags": [], "status": "ACTIVE"}}, texte=()), 3, "unklar"))
+        faelle.append(("Textsuche leer, Sonde nicht mehr aktiv → ok", lauf(e, {}, texte=()), 0, "ok"))
+        export_bauen(e, dreizehn)
         faelle.append(("13 Treffer → 13 gezählt", r13, 2, "13 aktiv"))
         viele = [P(str(5000 + i), f"Silikon-Dildo Modell {i}") for i in range(120)]
         export_bauen(e, viele)
@@ -639,6 +735,9 @@ WACHE_SCHUTZ = [
     ("Neuanlagen seit dem Export", '                if ist_erotik(p["title"], p.get("productType"), p.get("tags"), None, p["id"]):\n                    kand[p["id"]] = p["title"]\n', '                pass\n'),
     ("Suchabfrage der Neuanlagen: nur aktive", "status:active AND created_at:>", "status:draft AND created_at:>"),
     ("Suchabfrage der Neuanlagen: NACH dem Export", "status:active AND created_at:>", "status:active AND created_at:<"),
+    ("Textregel in der Wache", "                if g:\n                    texttreffer.append(", "                if False:\n                    texttreffer.append("),
+    ("Texttreffer nur aktive", ' if p.get("status") == "ACTIVE" else ""', ""),
+    ("Sonde der Textsuche", "        if TEXT_SONDE not in gesehen:", "        if False:"),
     ("Export-Alter", "    if alter_h > EXPORT_MAX_H:", "    if False:"),
     ("Export-Mindestgrösse", "    if n < 1000:", "    if False:"),
     ("Einzelurteil über die gid (live)", '                g = ist_erotik(p["title"], p.get("productType"), p.get("tags"), None, p["id"])\n                if g:',
@@ -687,13 +786,16 @@ if __name__ == "__main__":
         sys.exit(mutationsprobe())
     if "--wache-selbsttest" in a:
         sys.exit(wache_selbsttest())
+    if "--text" in a:
+        sys.exit(text_probe())
     if "--wache-mutation" in a:
         sys.exit(wache_mutation())
     if "--selbsttest" in a:
         r1 = kanarien_cli()
         r2 = mutationsprobe()
         r3 = wache_selbsttest()
-        sys.exit(1 if r1 or r2 or r3 else 0)
+        r4 = text_probe()
+        sys.exit(1 if r1 or r2 or r3 or r4 else 0)
     if "--korpus" in a:
         sys.exit(korpus(a[a.index("--korpus") + 1]))
     if "--wache" in a:

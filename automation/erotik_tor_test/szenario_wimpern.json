@@ -1,0 +1,107 @@
+{
+ "_": "Szenario für automation/lib/wimpernchemie_tor_test.mjs (Harnisch: erotik_tor_test/register.mjs). Erfundene pids W-…, kein Netz.",
+ "seite": 1,
+ "einzel": [],
+ "liste": [
+  {
+   "pid": "W-LISTE-FARBE",
+   "productNameEn": "Two-in-one Eyelash Eyebrow Dyeing Suit",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "W-LISTE-WELLE",
+   "productNameEn": "Lash Lift Kit Eyelash Perming Kit",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "W-ANLEGE-TITEL",
+   "productNameEn": "Beauty Suit With Tools For Women",
+   "description": "<p>Packing list: set x1</p>",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "W-ANLEGE-TEXT",
+   "productNameEn": "Eyelash Care Suit With Five Brushes",
+   "description": "<p>Packing list: Perm lotion x1, Fixation lotion x1, brush x5</p>",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "W-ANLEGE-NAME",
+   "productNameEn": "Beauty Suit For Eyes With Brushes",
+   "description": "<p>Packing list: set x1</p>",
+   "detailName": "Keratin Perming Eyelash Curling Suit",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "W-NORMAL-BRAUE",
+   "productNameEn": "Eyebrow Dyeing Suit With Brush",
+   "description": "<p>developer x1, color cream x1. Not for eyelashes.</p>",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "W-NORMAL-MASCARA",
+   "productNameEn": "Waterproof Lash Lift Mascara Long Lasting",
+   "description": "<p>Volume: 8 ml</p>",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "W-NORMAL-FALSCH",
+   "productNameEn": "Magnetic False Eyelashes Set With Tweezers",
+   "description": "<p>Material: fiber. 3 pairs</p>",
+   "categoryName": "Makeup Set",
+   "sellPrice": "7.50"
+  }
+ ],
+ "titel": {
+  "Two-in-one Eyelash Eyebrow Dyeing Suit": "Pflege-Set für die Augen",
+  "Lash Lift Kit Eyelash Perming Kit": "Pflege-Set für den Blick",
+  "Beauty Suit With Tools For Women": "Wimpernlifting-Set mit Zubehör",
+  "Eyelash Care Suit With Five Brushes": "Wimpern-Pflegeset mit fünf Bürsten",
+  "Keratin Perming Eyelash Curling Suit": "Augen-Pflegeset mit Bürsten",
+  "Eyebrow Dyeing Suit With Brush": "Augenbrauen-Färbeset mit Pinsel",
+  "Waterproof Lash Lift Mascara Long Lasting": "Wasserfeste Mascara für lange Wimpern",
+  "Magnetic False Eyelashes Set With Tweezers": "Magnetische künstliche Wimpern mit Pinzette",
+  "Beauty Suit For Eyes With Brushes": "Augen-Pflegeset mit Bürsten"
+ },
+ "listen": [
+  "W-LISTE-FARBE",
+  "W-LISTE-WELLE"
+ ],
+ "anlege": [
+  "W-ANLEGE-TITEL",
+  "W-ANLEGE-TEXT",
+  "W-ANLEGE-NAME"
+ ],
+ "angelegt": [
+  "W-NORMAL-BRAUE",
+  "W-NORMAL-MASCARA",
+  "W-NORMAL-FALSCH"
+ ],
+ "gruppen": {
+  "pruef": {
+   "cats": [
+    [
+     "PRUEFCAT",
+     "Prüf-Kategorie"
+    ]
+   ],
+   "type": "Accessoires",
+   "tags": [
+    "accessoires",
+    "cj-real",
+    "dropship"
+   ],
+   "kat": "Accessoires & Mode",
+   "minImg": 2,
+   "minP": 1,
+   "maxP": 80
+  }
+ }
+}

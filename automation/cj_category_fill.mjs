@@ -74,6 +74,7 @@ const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
+import { wimpernTor } from './lib/wimpernchemie_tor.mjs';   // 22.12.2026: Wimpernfarbe/-Dauerwelle nur für gewerbliche Verwendung → nicht anlegen (data/wimpernchemie_regel.json)
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 import { steckerTor } from './lib/stecker_ch.mjs';   // 22.12.2026: US/UK/AU/CN…-Stecker gar nicht anlegen, EU zuerst (data/stecker_ch_regel.json)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = bis zur Antwort der Edelmetallkontrolle nicht anlegen (dropship/SILBER-STAU-2112.md)
@@ -769,6 +770,7 @@ for(const [cat,label] of grp.cats){
    if(akkuEinzeln(nm,p.categoryName||'')){console.log(`  ⛔ Einzel-Akku (kein CH-Versand) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: mit CJ-Kategorie («Batteries») — der Namens-Anker allein liess 15 von 15 durch
    if(waffenNachbildung(nm)){console.log(`  ⛔ Schusswaffen-Nachbildung übersprungen: ${nm.slice(0,60)}`);continue;}
    { const eg=istErotikCj(nm,p.categoryName||''); if(eg){console.log(`  ⛔ erotik-tor pid=${p.pid} (${eg}) übersprungen: ${nm.slice(0,60)}`);continue;} }   // 🔞 21.12.2026: Erotik-Tor schon an der Liste (keine CJ-Punkte)
+   { const wg=wimpernTor({cjName:nm}); if(wg){console.log(`  ⛔ wimpernchemie pid=${p.pid} (${wg}) übersprungen: ${nm.slice(0,60)}`);continue;} }   // 👁️ 22.12.2026: schon an der Liste (keine CJ-Punkte)
    const pr=parseFloat((''+p.sellPrice).split('--')[0])||0; if(pr<grp.minP||pr>grp.maxP)continue;
    // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): das Fenster oben liest nur die UNTERE Zahl, chf() preist mit der OBEREN
    // («3.2 -- 390» → Standardvariante CHF 500). Ab Faktor SPANNE_MAX (Standard 5; SPANNE_MAX=0 = aus) gar nicht erst anlegen — vor product/query,
@@ -881,8 +883,11 @@ for(const [cat,label] of grp.cats){
    // 🔞 21.12.2026 Erotik-Tor (automation/erotik_regel.mjs, Regel data/erotik_regel.json): deutscher Titel (+ Gruppentyp/-Tags) ODER englischer
    // CJ-Name/-Kategorie trifft → NICHT anlegen (Hausregel: keine Erotik-Ware; die Gruppen «cjaccessoires»/«cjgadgets» lieferten Bondage-Gürtel und -Timer).
    // Steht VOR dem DRY-Ausstieg (ein Trockenlauf zeigt das Tor); Ledger nur scharf.
-   { const eg=erotikTor({titel:title, typ:grp.type||'', tags:grp.tags||[], cjName:[p.productNameEn,d.productNameEn].filter(Boolean).join(' | '), cjKategorie:d.categoryName||p.categoryName||''});
+   { const eg=erotikTor({titel:title, typ:grp.type||'', tags:grp.tags||[], cjName:[p.productNameEn,d.productNameEn].filter(Boolean).join(' | '), cjKategorie:d.categoryName||p.categoryName||'', text:g.html||'', cjText:d.description||''});
      if(eg){ console.log('  ⛔ skip(erotik-tor) pid='+p.pid, eg, '|', title.slice(0,50), '|', nm.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
+   // 👁️ 22.12.2026 Wimpernchemie (automation/lib/wimpernchemie_tor.mjs, VO (EG) 1223/2009 Anhang III): Wimpernfarbe/-Dauerwelle nur gewerblich → nicht anlegen.
+   { const wg=wimpernTor({titel:title, text:g.html||'', cjName:[p.productNameEn,d.productNameEn].filter(Boolean).join(' | '), cjText:d.description||''});
+     if(wg){ console.log('  ⛔ skip(wimpernchemie) pid='+p.pid, wg, '|', title.slice(0,50), '|', nm.slice(0,50)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
    { const tw=technikWache(title, g.html||'');
      if(tw.verwerfen){ console.log('  skip(technik)', tw.grund, title.slice(0,40)); continue; }
      if(tw.grund) console.log('  technik-korrigiert', tw.grund);

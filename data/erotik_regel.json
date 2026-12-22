@@ -69,5 +69,13 @@
     "phallus": "Realistic Silicone Phallus Gag Adult BDSM Fetish Toy For Roleplay And Training",
     "(?<![a-z0-9])fetis(?:ch|h)": "Realistic Silicone Phallus Gag Adult BDSM Fetish Toy For Roleplay And Training",
     "orgasm": "Orgasmus-Steigerndes Gleitmittel"
-  }
+  },
+ "text_regel": {
+  "muster": "offene[rnm]? schritt(?![a-z])|schritt-?offen|(?<![a-z])ouvert|crotch-?less|open[- ]?crotch|im schritt offen|oeffnung im schritt|schrittfrei|crotch open",
+  "nur_mit": "(?<![a-z])(?:slip(?!per)|string|tanga|thong|pant(?:y|ies)|dessous|lingerie|negligee|reizwaesche|babydoll|bodystocking|nachthemd|schlafanzug|sleepwear|nightgown)",
+  "fenster": 160,
+  "nicht_ware": "shape|formend|formwaesche|mieder|faja|baby(?!doll)|kinder|kids|toddler|infant|child|tanz|dance|ballet|gymnast",
+  "nicht_text": "shapewear|body ?shaper|formwaesche|miederwaesche|tummy control|bauchkontroll|tanzstrumpfhose|split pants",
+  "zweck": "22.12.2026 (dropship/importtore-2212/BERICHT.md): Beschreibung bzw. CJ-Beschreibung. Anlass 16811577442695 «Durchsichtiges Schlafanzug-Set mit BH und Slip» (nur der Text sagte «Slip … mit offenem Schritt»). Treffer NUR, wenn ein Schritt-offen-Wort höchstens «fenster» Zeichen neben einem Wäschewort steht und weder Titel/Typ/CJ-Name (nicht_ware) noch Text (nicht_text) Formwäsche, Baby-/Kinder- oder Tanzware nennen. «Sex Toy» ist bewusst KEIN Muster: CJ gab diese Kategorie einem Taillenkorsett (16603319894407). Strumpfhosen allein sind kein Wäschewort. Dessous bleiben Mode."
+ }
 }

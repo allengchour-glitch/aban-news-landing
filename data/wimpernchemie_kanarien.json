@@ -1,0 +1,535 @@
+{
+ "_": "Kanarien der Wimpernchemie-Regel (22.12.2026): t=Shop-Titel, x=Shop-Text, n=CJ-Name, c=CJ-Beschreibung. q=Quelle (Produktnummer = echter Titel/Text).",
+ "kanarien": [
+  {
+   "t": "Wimpernfärbeset mit Lifting-Pads",
+   "soll": true,
+   "q": "16800060539271"
+  },
+  {
+   "t": "Natürliches Färbeset für Augenbrauen & Wimpern",
+   "soll": true,
+   "q": "16655374680455"
+  },
+  {
+   "t": "Wimpernlifting-Set mit Färbemittel",
+   "soll": true,
+   "q": "16801275150727"
+  },
+  {
+   "t": "Wasserfestes 2-in-1 Wimpern- & Augenbrauenfärbe-Set",
+   "soll": true,
+   "q": "15502064714113"
+  },
+  {
+   "t": "Wimpern-Dauerwelle Starter-Kit",
+   "soll": true,
+   "q": "15508296892801"
+  },
+  {
+   "t": "Wimpernlift-Kit",
+   "soll": true,
+   "q": "15449432981889"
+  },
+  {
+   "t": "Wimpernwelle Set",
+   "soll": true,
+   "q": "16615660814727"
+  },
+  {
+   "t": "Wimpern- und Augenbrauen-Dauerwellen-Set",
+   "soll": true,
+   "q": "16790654812551"
+  },
+  {
+   "t": "Wimpernlifting-Set mit Tönung · 4 Flaschen",
+   "soll": true,
+   "q": "16801397768583"
+  },
+  {
+   "t": "Wimpern-Set mit Färbemittel",
+   "soll": true,
+   "q": "konstruiert"
+  },
+  {
+   "t": "ICONSIGN Keratin-Lift-Kit für dauerhafte Wimpern",
+   "soll": true,
+   "q": "15449489113473"
+  },
+  {
+   "t": "Wimpern-Lift-Kit auf Pflanzenbasis",
+   "soll": true,
+   "q": "15453767303553"
+  },
+  {
+   "t": "Keratin Wimpern-Lift",
+   "soll": true,
+   "q": "15455422054785"
+  },
+  {
+   "t": "Wimpernlifting & Augenbrauenlaminierung Set mit Keratin",
+   "soll": true,
+   "q": "15478611313025"
+  },
+  {
+   "t": "Wimpern-Silikon-Roll 4-Dose-Set",
+   "x": "Die zweite Dose (blaues Fixativ) lässt die Wimpern etwa drei Monate gebogen bleiben.",
+   "soll": true,
+   "q": "16804591796615"
+  },
+  {
+   "t": "Wimpern- & Augenbrauen-Set mit Keratin",
+   "x": "Lieferumfang: Nr. 1 Bügelmittel, Nr. 4 Reinigungsmittel",
+   "soll": true,
+   "q": "15517367501185"
+  },
+  {
+   "t": "Wimpern-Set für zu Hause",
+   "x": "Anschliessend trägst du die Dauerwellenflüssigkeit auf",
+   "soll": true,
+   "q": "Text wie 16615660814727"
+  },
+  {
+   "t": "Wimpern-Set für zu Hause",
+   "x": "Zwei Färbemittel sowie ein Dauerweller",
+   "soll": true,
+   "q": "Text wie 16800060539271"
+  },
+  {
+   "t": "Wimpern-Set für zu Hause",
+   "x": "inklusive Kleber und Fixierlösung",
+   "soll": true,
+   "q": "Text wie 16790654812551"
+  },
+  {
+   "t": "Wimpern-Set für zu Hause",
+   "x": "10 g Entwickler, ein Pinsel",
+   "soll": true,
+   "q": "Text wie 16655374680455"
+  },
+  {
+   "t": "Wimpern-Set für zu Hause",
+   "x": "2 Tuben Wimpernfarbe à 8 g",
+   "soll": true,
+   "q": "Text wie 16801397768583"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Eyebrow Cream Suit",
+   "c": "Color Cream x1pc developer x1pc",
+   "soll": true,
+   "q": "CJ-Text 15502064714113"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Lash Beauty Set",
+   "c": "5.Use the perm lotion 1 on the eyelashes",
+   "soll": true,
+   "q": "CJ-Text 15508296892801"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Curling Eyelash Supplies",
+   "c": "Perm x 1 pc + Fixation x 1 pc",
+   "soll": true,
+   "q": "CJ-Text 15478611444097"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Lash Beauty Set",
+   "c": "No.1 perming solution, No.2 neutralizer",
+   "soll": true,
+   "q": "Bild 16790654812551"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Beauty Set",
+   "c": "#2 neutralizer 5ml",
+   "soll": true,
+   "q": "Bild 16790654812551"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyebrow Eyelashes Color Paste Suit",
+   "c": "dye + activator 1 set",
+   "soll": true,
+   "q": "CJ-Text 16800237879687"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Cream Suit",
+   "c": "contains hydrogen peroxide 3%",
+   "soll": true,
+   "q": "konstruiert"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Cream Suit",
+   "c": "Ingredients: Aqua, Ammonium Thioglycolate",
+   "soll": true,
+   "q": "konstruiert"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Cream Suit",
+   "c": "4 bottles of glue, eyelash dye cream: 8g * 2",
+   "soll": true,
+   "q": "CJ-Text 16801397768583"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Waterproof Smear-proof Not Smudge Two-in-one Eyelash Eyebrow Dyeing Suit",
+   "soll": true,
+   "q": "CJ-Name 15502064714113"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Dyeing Eyelash Sleeve Box Simple Cold Ironing Eyelash Sleeve Box",
+   "soll": true,
+   "q": "CJ-Name 15508296892801"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Perm Eyelash Set",
+   "soll": true,
+   "q": "CJ-Name 16615660814727"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Perm Eyebrow Set Keratin Styling",
+   "soll": true,
+   "q": "CJ-Name 15517367501185"
+  },
+  {
+   "t": "Falsche Wimpern im Set",
+   "n": "Dropshipping ICONSIGN Lash Lift Kit Lash Lifiting Eyelash Perming Kit Lash Curling Enhancer Eyes Makeup Tools",
+   "soll": true,
+   "q": "CJ-Name 15449432981889, deutscher Titel falsch übersetzt"
+  },
+  {
+   "t": "Mascara für dichte und lange Wimpern",
+   "x": "Tiefschwarze Wimpernfarbe für den Alltag",
+   "soll": false,
+   "q": "15502065238401, Text verschärft"
+  },
+  {
+   "t": "Wasserfeste Wimperntusche in Wimpernfarbe Schwarz",
+   "soll": false,
+   "q": "Mascara"
+  },
+  {
+   "t": "Fluoreszierende Mascara für lange Wimpern",
+   "x": "Keine Hautfärbung",
+   "soll": false,
+   "q": "15525244338561"
+  },
+  {
+   "t": "Augen-Make-up",
+   "n": "Lash Lift Mascara Waterproof",
+   "soll": false,
+   "q": "Mascara mit Lift-Werbung"
+  },
+  {
+   "t": "Augen-Make-up",
+   "n": "Eyelash Tint Mascara Peel Off",
+   "soll": false,
+   "q": "Mascara"
+  },
+  {
+   "t": "Falsche Wimpern Set",
+   "x": "Wimpern mit Fixiermittel und Kleber",
+   "soll": false,
+   "q": "falsche Wimpern"
+  },
+  {
+   "t": "Künstliche Wimpern mit Lifting-Effekt",
+   "soll": false,
+   "q": "falsche Wimpern"
+  },
+  {
+   "t": "Magnetische Wimpern mit Lift-Effekt",
+   "soll": false,
+   "q": "falsche Wimpern"
+  },
+  {
+   "t": "Wimpern-Set",
+   "n": "False Eyelashes Natural Lift Curl",
+   "soll": false,
+   "q": "falsche Wimpern"
+  },
+  {
+   "t": "Farbige Wimpern Two-Tone Gradient 007 Purple",
+   "soll": false,
+   "q": "15478611018113"
+  },
+  {
+   "t": "Pinzette für Wimpernverlängerung mit Liftgriff",
+   "soll": false,
+   "q": "Werkzeug"
+  },
+  {
+   "t": "Beheizbare Wimpernzange mit Dauerwellen-Effekt",
+   "soll": false,
+   "q": "Wimpernzange"
+  },
+  {
+   "t": "Elektrischer Wimpernformer für Wimpernlifting",
+   "soll": false,
+   "q": "Gerät"
+  },
+  {
+   "t": "Wimpernzange",
+   "n": "Electric Heated Eyelash Curler Lash Lift",
+   "soll": false,
+   "q": "Gerät"
+  },
+  {
+   "t": "Silikon-Pads fürs Wimpernlifting",
+   "n": "Lash Lift Pads 5 Pairs Silicone Eyelash Perming Rods",
+   "soll": false,
+   "q": "Werkzeug ohne Chemie"
+  },
+  {
+   "t": "Wimpernbürsten-Set, 50 Stück",
+   "n": "Disposable Eyelash Brush",
+   "c": "Material: nylon",
+   "soll": false,
+   "q": "Wimpernbürsten"
+  },
+  {
+   "t": "Koreanischer Wimpernkleber 5 ml – Schwarz",
+   "x": "Trocknet schnell, ohne Peroxid",
+   "soll": false,
+   "q": "15525190140289, Text verschärft"
+  },
+  {
+   "t": "Wimpernpflege-Set",
+   "n": "Eyelash Care Set",
+   "c": "Free of hydrogen peroxide. Without developer.",
+   "soll": false,
+   "q": "Verneinung"
+  },
+  {
+   "t": "Wimpern- & Augenbrauen-Serum",
+   "x": "Pflegt Wimpern nach dem Färben oder einer Dauerwelle",
+   "soll": false,
+   "q": "15496325366145, Text verschärft"
+  },
+  {
+   "t": "Augenbrauen-Färbeset mit Primer und Pinsel",
+   "x": "Entwickler mit Wasserstoffperoxid",
+   "soll": false,
+   "q": "16655379726727: reine Augenbrauenfarbe = Haarmittel"
+  },
+  {
+   "t": "Augenbrauenlaminierung Set",
+   "x": "Perm, Fixation",
+   "n": "Brow Lamination Kit",
+   "c": "perm lotion, fixation lotion",
+   "soll": false,
+   "q": "15500458000769: nur Augenbrauen"
+  },
+  {
+   "t": "Wasserfester Augenbrauenstift – 4 Farben",
+   "soll": false,
+   "q": "15496319959425"
+  },
+  {
+   "t": "Mascara und Augenbrauen-Tönung",
+   "x": "Die Augenbrauen-Tönung hilft, die Wimpern … zu betonen",
+   "soll": false,
+   "q": "15490444558721"
+  },
+  {
+   "t": "Haarfarbe Creme, Schwarz",
+   "x": "Mit Entwickler. Nicht zur Färbung von Wimpern und Augenbrauen verwenden.",
+   "n": "Hair Dye Cream",
+   "c": "Not for eyelashes. Developer 60 ml",
+   "soll": false,
+   "q": "Haarfarbe fürs Kopfhaar"
+  },
+  {
+   "t": "Dauerwellen-Lockenwickler für Haare",
+   "n": "Hair Perm Rods",
+   "soll": false,
+   "q": "Kopfhaar"
+  },
+  {
+   "t": "Body mit Spitze und Wimpern-Bordüre",
+   "n": "Eyelash Lace Bodysuit",
+   "soll": false,
+   "q": "15448659624321"
+  },
+  {
+   "t": "Kleid mit Batikmuster und Wimpernspitze",
+   "n": "Tie Dye Dress With Splash Print",
+   "soll": false,
+   "q": "dye + «splash» ist keine Wimper"
+  },
+  {
+   "t": "Taschenlampe",
+   "n": "Flash Light Permanent Lift",
+   "soll": false,
+   "q": "«flash» ist keine Wimper"
+  },
+  {
+   "t": "Taschenlampe",
+   "n": "Flash Unit",
+   "c": "developer kit",
+   "soll": false,
+   "q": "«flash» ist keine Wimper (Chemie-Weg)"
+  },
+  {
+   "t": "Wimpernset mit Mascarabürste und Kamm",
+   "soll": false,
+   "q": "16820556497287"
+  },
+  {
+   "t": "Eyeliner-Stift",
+   "n": "Eyelash Permanent Marker Liner",
+   "soll": false,
+   "q": "permanent ≠ perm"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "ICONSIGN Eyelash Eyebrow Dye Tint Kit Brow Lamination Mascara Lift Tinting Tattoo Dye Eyes Makeup Tools",
+   "soll": true,
+   "q": "CJ 1694227805116452864, Bild: Tint + Developer, «For professional only»"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Electric Eyelashes Cold Wave Protein Perm Eyelashes Suit",
+   "soll": true,
+   "q": "CJ 1788743127885426688, Bild: Perm + Fixation"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Electric Eyelashes Cold Wave Protein Shaping Eyelashes Suit",
+   "soll": true,
+   "q": "wie 1788743127885426688, nur «cold wave»"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Doll Perm Styling Suit Electric Perm Eyelashes Suit",
+   "soll": true,
+   "q": "CJ 1365845428926550016 = 15523179954561, Bild: 99 Eyelash Perm"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Electric Eyelash Perm Eyelash Set",
+   "soll": true,
+   "q": "CJ 10DC483A…, Bild: Perm + Fixation"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Cross-border ibcccndc eyelash curling set",
+   "soll": true,
+   "q": "CJ 8AEF8B1B…, Bild: Perm + Fixation"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Set Hot Curling Simple Hot Corner",
+   "soll": true,
+   "q": "CJ 1371746588141162496 = 15496321008001, Bild: Perm + Fixation"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyebrow Scalding Eyelash Set Keratin Long-lasting Curling Beauty Makeup",
+   "soll": true,
+   "q": "CJ 2412120858281615100 = 15478611313025, Bild: Perm + Fixation"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Wild eyebrows LashLift keratin",
+   "soll": true,
+   "q": "Schreibweise aus CJ A7099708… (Inhaltsstoff Mercaptoacetic acid)"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Beauty Set",
+   "soll": true,
+   "q": "CJ-Text A7099708…: Mercaptoessigsäure = Thioglycolsäure",
+   "c": "1.Perm: Monoethanolamine. Mercaptoacetic acid."
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Beauty Set",
+   "soll": true,
+   "q": "CJ-Text A7099708…",
+   "c": "2No. Fixator"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Beauty Set",
+   "soll": true,
+   "q": "CJ-Text A7099708…",
+   "c": "Contains 1No. Ironing agent"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Perm Heating Curling Automatic Display Shaping",
+   "soll": false,
+   "q": "CJ 1739252783120920576: Gerät"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "USB Charging Temperature Control Eyelash Perm Coil",
+   "soll": false,
+   "q": "CJ 1686586181263302656: Gerät"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Perm Solid Glue Super Fast Bonding",
+   "soll": false,
+   "q": "CJ 1794192599696281600: Kleber für Silikon-Pads"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Electric Perm Eyelash Curler Partial Curling Eyelash Curler",
+   "soll": false,
+   "q": "CJ 1392000993897615360: Gerät"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Electric Heating Eyelash Curling Set",
+   "soll": false,
+   "q": "konstruiert: Gerät"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "False Eyelash Tinted Tint Set",
+   "soll": false,
+   "q": "konstruiert: falsche Wimpern"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Tint Mascara Set Peel Off",
+   "soll": false,
+   "q": "Mascara"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash eyebrow dyeing cream eyebrow cream precision dye",
+   "soll": true,
+   "q": "CJ 9A3724BF…"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Cold Perm Eyelash Supplies Tool",
+   "soll": true,
+   "q": "Teil des CJ-Namens 1403231843163181056 = 16790654812551"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Electric Eyelash Perming Kit",
+   "soll": true,
+   "q": "konstruiert nach 10DC483A…"
+  },
+  {
+   "t": "Augen-Set",
+   "n": "Eyelash Curling Setting Liquid",
+   "soll": false,
+   "q": "CJ 2602040531131626500"
+  }
+ ]
+}

@@ -84,7 +84,7 @@ const [fill, trend, sku] = await Promise.all([
   lauf('cj_trending_import.mjs', { DRY: '1', CAP: '10', PAGES: '1', PSTART: '1' }),
   // cj_sku_import: «search:silicone plug» macht «Alien Liquid Silicone Butt Plug» relevant (Listen-Tor); die pid:-Aufträge gehen ohne Liste direkt
   // ans Anlege-Tor — darum steht dort auch T-LISTE-ZERLEGT (englischer Detail-Name «Masturb Ation», deutscher Titel neutral).
-  lauf('cj_sku_import.mjs', { ITEMS: 'search:silicone plug,search:dog harness leash,pid:T-LISTE-ZERLEGT,pid:T-ANLEGE-DETITEL,pid:T-ANLEGE-DETAILNAME,pid:T-R2-POTENZOEL,pid:T-R2-NIPPELRING,pid:T-R2-FESSELN' }),   // Runde 2: die drei Log-Namen des Prüfers R2 direkt ans Anlege-Tor
+  lauf('cj_sku_import.mjs', { ITEMS: 'search:silicone plug,search:dog harness leash,pid:T-LISTE-ZERLEGT,pid:T-ANLEGE-DETITEL,pid:T-ANLEGE-DETAILNAME,pid:T-ANLEGE-TEXT,pid:T-R2-POTENZOEL,pid:T-R2-NIPPELRING,pid:T-R2-FESSELN' }),   // Runde 2: die drei Log-Namen des Prüfers R2 direkt ans Anlege-Tor
 ]);
 pruefe('cj_category_fill (DRY)', fill, { dry: true, listen: E.listen_tor, anlege: E.anlege_tor, angelegt: E.angelegt });
 pruefe('cj_trending_import (DRY)', trend, { dry: true, listen: E.listen_tor, anlege: E.anlege_tor, angelegt: E.angelegt });

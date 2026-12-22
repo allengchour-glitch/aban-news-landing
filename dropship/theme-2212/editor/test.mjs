@@ -1,5 +1,5 @@
-// test.mjs: Gestalter auf der echten Seite, 390 px. node test.mjs <alt|neu> <voll|kurz> <handle[?variant=id]> ...
-// neu = Skript-Tag wie im neuen Theme-Kopf wird in die HTML-Antwort eingesetzt; nichts wird im Shop geschrieben. Uploads zu Cloudinary werden abgefangen
+// test.mjs: Gestalter auf der echten Seite, 390 px. node test.mjs <alt|neu|live> <voll|kurz> <handle[?variant=id]> ...
+// live = nach dem Einspielen, ohne Eingriff in die Antwort. neu = Skript-Tag wie im neuen Theme-Kopf wird in die HTML-Antwort eingesetzt; nichts wird im Shop geschrieben. Uploads zu Cloudinary werden abgefangen
 // (keine Testdateien im Speicher) und die abgefangene Datei ist die Druckdatei. Der Warenkorb der Test-Sitzung wird am Ende geleert, nichts wird bestellt.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { starte } from '../../../tools/browser.mjs';
@@ -41,7 +41,7 @@ for (const ziel of ziele) {
     const h = await crypto.subtle.digest('SHA-256', voll); return { textPixel: anders, tinte, sha: [...new Uint8Array(h)].slice(0, 6).map(x => x.toString(16).padStart(2, '0')).join('') }; });
   const knopf = t => d.locator('button', { hasText: t }).first(); const tap = async l => { await l.scrollIntoViewIfNeeded(); await l.tap(); await s.waitForTimeout(500); };
   const chip = async t => tap(d.locator('.lsp6-layers .lsp6-chip', { hasText: t }).first());
-  const neu = modus === 'neu';
+  const neu = modus !== 'alt';
   try {
     await oeffnen(ziel); const v = await api(() => window.LSPOD6.version); L('Fassung', v); P('Fassung', neu === /lx1$/.test(v)); P('ein Editor', await d.locator('.lsp6-cta').count() === 1);
     const dunkel = process.env.DUNKEL === '1';

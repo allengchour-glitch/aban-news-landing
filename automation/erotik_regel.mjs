@@ -78,11 +78,38 @@ export function istErotikCj(name, kategorie = '', k = STD) {
   return m ? 'cj_name:' + m[0] : '';
 }
 
-// Importer-Tor: deutscher Titel (+ Typ, Tags) ODER englischer CJ-Name (+ CJ-Kategorie). '' = darf angelegt werden.
-export function erotikTor({ titel = '', typ = '', tags = [], cjName = '', cjKategorie = '' } = {}) {
+// 📝 22.12.2026 Textregel (JSON «text_regel», Zwilling: erotik_regel.py ist_erotik_text()): Beschreibung bzw. CJ-Beschreibung. ENG — «offener Schritt»
+// höchstens «fenster» Zeichen neben einem Wäschewort, nie bei Formwäsche/Baby/Kinder/Tanz (dropship/importtore-2212/BERICHT.md).
+const ENTI = [['&nbsp;', ' '], ['&amp;', '&'], ['&auml;', 'ä'], ['&ouml;', 'ö'], ['&uuml;', 'ü'], ['&Auml;', 'Ä'], ['&Ouml;', 'Ö'], ['&Uuml;', 'Ü'], ['&szlig;', 'ß']];
+export function klartext(h) {
+  let s = (h === null || h === undefined ? '' : String(h)).replace(/<[^>]*>/g, ' ');
+  for (const [a, b] of ENTI) s = s.split(a).join(b);
+  return norm(s.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[ \t\r\n\u00a0\u202f]+/g, ' '));
+}
+export function istErotikText({ titel = '', typ = '', name = '', text = '' } = {}, regel = REGEL) {
+  const r = regel.text_regel;
+  if (!r || !text) return '';
+  const ware = klartext([titel, typ, name].map((x) => x || '').join(' | ')), t = klartext(text);
+  if (r.nicht_ware && new RegExp(r.nicht_ware).test(ware)) return '';
+  if (r.nicht_text && new RegExp(r.nicht_text).test(t)) return '';
+  const nurMit = r.nur_mit ? new RegExp(r.nur_mit) : null;
+  for (const m of t.matchAll(new RegExp(r.muster, 'g'))) {
+    if (!nurMit || nurMit.test(t.slice(Math.max(0, m.index - r.fenster), m.index + m[0].length + r.fenster))) return 'text:' + m[0];
+  }
+  return '';
+}
+export function textKanarien() { return JSON.parse(readFileSync(new URL('../data/erotik_text_kanarien.json', import.meta.url), 'utf8')).kanarien; }
+export function textKanarienFehler(regel = REGEL) {
+  return textKanarien().filter((k) => Boolean(istErotikText({ titel: k.t, typ: k.typ, name: k.n, text: k.x }, regel)) !== k.soll);
+}
+
+// Importer-Tor: deutscher Titel (+ Typ, Tags) ODER englischer CJ-Name (+ CJ-Kategorie) ODER Textregel (text = Shop-Text, cjText = CJ-Beschreibung). '' = darf angelegt werden.
+export function erotikTor({ titel = '', typ = '', tags = [], cjName = '', cjKategorie = '', text = '', cjText = '' } = {}) {
   const de = titel ? istErotik(titel, typ, tags) : '';
   if (de) return de;
-  return (cjName || cjKategorie) ? istErotikCj(cjName, cjKategorie) : '';
+  const en = (cjName || cjKategorie) ? istErotikCj(cjName, cjKategorie) : '';
+  if (en) return en;
+  return istErotikText({ titel, typ, name: cjName, text }) || istErotikText({ titel, typ, name: cjName, text: cjText });
 }
 
 let _kan = null;

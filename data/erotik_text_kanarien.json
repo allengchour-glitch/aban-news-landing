@@ -1,0 +1,144 @@
+{
+ "_": "Kanarien der Textregel (data/erotik_regel.json → text_regel), 22.12.2026. t=Titel, typ, n=CJ-Name, x=Beschreibung (HTML erlaubt). Python: erotik_regel.py, JS: erotik_regel.mjs.",
+ "kanarien": [
+  {
+   "t": "Durchsichtiges Schlafanzug-Set mit BH und Slip",
+   "typ": "Damenmode",
+   "x": "Der Slip ist als String‑Bikini mit offenem Schritt und Tanga‑Schnitt gestaltet, die Rocklänge beträgt 10 cm.</p><ul><li>Offener Schritt für einfachen Zugang</li></ul>",
+   "soll": true,
+   "q": "Anlass 16811577442695, Shop-Text"
+  },
+  {
+   "t": "",
+   "n": "Push-up Bra And Panties Women's Sheer Sleepwear Set",
+   "x": "<p>Skirt Length: 10 Style: Thong, String Bikini, Open-Crotch No-Removal Style Styling: Sexy</p>",
+   "soll": true,
+   "q": "Anlass 16811577442695, CJ-Text"
+  },
+  {
+   "t": "Spitzen-Body für Damen",
+   "x": "Schrittoffener Body, der Slip ist abnehmbar.",
+   "soll": true,
+   "q": "konstruiert"
+  },
+  {
+   "t": "Spitzen-Set für Damen",
+   "x": "Dessous im Ouvert-Stil aus Spitze.",
+   "soll": true,
+   "q": "konstruiert"
+  },
+  {
+   "t": "Spitzen-Set für Damen",
+   "n": "Lace Set For Women",
+   "x": "Style: crotchless &nbsp;panties, see-through",
+   "soll": true,
+   "q": "konstruiert"
+  },
+  {
+   "t": "Babydoll aus Spitze",
+   "x": "Das Babydoll hat einen offenen Schritt.",
+   "soll": true,
+   "q": "konstruiert: Babydoll ist keine Babyware"
+  },
+  {
+   "t": "Nahtloser Body Shaper für Damen",
+   "typ": "Damenmode",
+   "x": "<li>Offener Schritt für einfache Handhabung</li><li>Kompatibel mit dem eigenen BH und Slip</li>",
+   "soll": false,
+   "q": "15448108695937 (Text um «und Slip» verschärft)"
+  },
+  {
+   "t": "Nahtloser Body für Damen",
+   "x": "Diese Shapewear hat einen offenen Schritt, ein Slip ist nicht nötig.",
+   "soll": false,
+   "q": "Formwäsche nur im Text"
+  },
+  {
+   "t": "Shapewear Kleid Jumpsuit mit Brustpolster",
+   "x": "während das offene Schrittdesign für zusätzlichen Komfort sorgt",
+   "soll": false,
+   "q": "15450853704065"
+  },
+  {
+   "t": "Baby-Hose aus Baumwolle",
+   "typ": "Baby & Kinder",
+   "x": "Mit offenem Schritt für schnelles Wickeln, passt über den Windel-Slip.",
+   "soll": false,
+   "q": "Babyware"
+  },
+  {
+   "t": "Kinder-Schlafanzug",
+   "x": "Schlafanzug mit offenem Schritt zum Töpfchentraining",
+   "soll": false,
+   "q": "Kinderware"
+  },
+  {
+   "t": "Leichte Hose aus Baumwolle",
+   "n": "Cotton Trousers",
+   "x": "Open crotch design, split pants, worn over panties",
+   "soll": false,
+   "q": "Babyware nur im CJ-Text (split pants)"
+  },
+  {
+   "t": "Haremshose mit tiefem Schritt",
+   "x": "Tiefer Schritt für viel Bewegungsfreiheit, dazu passt ein String.",
+   "soll": false,
+   "q": "Hose «tiefer Schritt»"
+  },
+  {
+   "t": "Tanzstrumpfhose in Hautfarbe",
+   "x": "Tanzstrumpfhose mit offenem Schritt, wird ohne Slip getragen.",
+   "soll": false,
+   "q": "Tanzstrumpfhose"
+  },
+  {
+   "t": "Ballett-Trikot",
+   "x": "Offener Schritt mit Druckknöpfen, passt über einen Slip.",
+   "soll": false,
+   "q": "Tanzware im Titel"
+  },
+  {
+   "t": "Glänzende Strumpfhose",
+   "x": "Hauchdünne Strumpfhose mit offenem Schritt",
+   "soll": false,
+   "q": "Strumpfhose allein = kein Wäschewort"
+  },
+  {
+   "t": "Sexy Spitzen-String für Damen",
+   "typ": "Damenmode",
+   "x": "Verführerischer Tanga aus Spitze, transparent, mit offenem Rücken. Ein Schritt nach vorne für deinen Look.",
+   "soll": false,
+   "q": "Dessous = Mode"
+  },
+  {
+   "t": "PVC-Korsett mit Riegelverschluss",
+   "n": "High-end Cashmere Vest With Sexy Lace-up Waist Cinching",
+   "x": "Material: PVC Category: Sex Toy Packing list: Plastic women's corset*1pc",
+   "soll": false,
+   "q": "16603319894407: falsche CJ-Kategorie, Taillenkorsett"
+  },
+  {
+   "t": "Plattform-Sandalen",
+   "x": "Plattform für extra Schritthöhe. Offene Zehen, Slipper-Form.",
+   "soll": false,
+   "q": "16811213193607"
+  },
+  {
+   "t": "Hausschuhe",
+   "x": "Slipper mit offenem Schritt-Profil und offener Schritt für Schritt Anleitung",
+   "soll": false,
+   "q": "konstruiert: Slipper ≠ Slip"
+  },
+  {
+   "t": "Damen-Set",
+   "x": "Offener Schritt. Weiches Material, angenehm zu tragen. Weiches Material, angenehm zu tragen. Weiches Material, angenehm zu tragen. Weiches Material, angenehm zu tragen. Weiches Material, angenehm zu tragen. Weiches Material, angenehm zu tragen. Ein Slip liegt bei.",
+   "soll": false,
+   "q": "Wäschewort weit weg (Fenster)"
+  },
+  {"t": "Spitzen-Set für Damen", "x": "Der Slip ist im Schritt offen und aus Spitze.", "soll": true, "q": "konstruiert (Prüfer 22.12.)"},
+  {"t": "Spitzen-Set für Damen", "x": "Slip aus Spitze mit Öffnung im Schritt.", "soll": true, "q": "konstruiert (Prüfer 22.12.)"},
+  {"t": "Spitzen-Set für Damen", "x": "Schrittfreier String aus Spitze.", "soll": true, "q": "konstruiert (Prüfer 22.12.)"},
+  {"t": "Spitzen-Set für Damen", "x": "Lace thong, crotch open design", "soll": true, "q": "konstruiert (Prüfer 22.12.)"},
+  {"t": "Yoga-Shorts", "x": "Zwickel im Schritt, offene Taschen, sitzt ohne Slip.", "soll": false, "q": "konstruiert (Prüfer 22.12.)"}
+ ]
+}

@@ -34,8 +34,8 @@ Schweiz:
 |---|---|---|
 | Regel | `data/erotik_regel.json` → `text_regel` | `data/wimpernchemie_regel.json` |
 | Code | `erotik_regel.py:ist_erotik_text`, `erotik_regel.mjs:istErotikText` (in `erotikTor`) | `automation/lib/wimpernchemie_tor.mjs` (eine Fassung, Wache über `--stdin`) |
-| Kanarien | `data/erotik_text_kanarien.json`, 21/21 | `data/wimpernchemie_kanarien.json`, 89/89 |
-| Mutationsprobe | 12/12, Wache 19/19 | Tor 47/47, Wache 10/10, Importer 6/6 |
+| Kanarien | `data/erotik_text_kanarien.json`, 26/26 | `data/wimpernchemie_kanarien.json`, 89/89 |
+| Mutationsprobe | 16/16, Wache 19/19 | Tor 47/47, Wache 10/10, Importer 6/6 |
 | Importer | Anlege-Tor bekommt Shop-Text und CJ-Text | Listen-Tor (CJ-Name, ohne CJ-Punkte) und Anlege-Tor |
 | Verhalten der 3 Importer (Attrappe) | ok, neuer Fall `T-ANLEGE-TEXT` | ok, Gegenprobe Augenbrauenfarbe, Mascara, falsche Wimpern werden angelegt |
 
@@ -76,3 +76,4 @@ Sicherung: `dropship/importtore-2212/wimpernchemie_sicherung.jsonl`. Die vier En
 - 682 CJ-Artikel aus acht Suchbegriffen gegen das Tor gehalten, 8 Datenblätter und 5 Bildreihen gelesen (16 CJ-Aufrufe). **Lücke gefunden und geschlossen:** vier echte Farb-/Dauerwell-Sets wären angelegt worden, weil ihr schlecht übersetzter Name «Mascara» oder «Electric» trägt oder die Chemie gar nicht nennt (1694227805116452864, 1788743127885426688, 8AEF8B1B-…, 10DC483A-…; keines ist im Shop). Neue Klassen `cj_farbset` und `cj_wellset`, dazu «LashLift» und drei Chemiewörter. Mit der alten Regel legen cj_category_fill und cj_trending_import alle vier an, mit der neuen keiner der drei Importer.
 - Drei Fehlalarme an der CJ-Liste behoben (zwei Geräte, ein Pad-Kleber).
 - Bestand mit eigenem Muster über 67'878 Produkte: dieselben 17 Treffer, kein weiterer. Alle 15 Entwürfe live zurückgelesen und im Bild bestätigt; 15502064714113 zeigt nur Augenbrauenfarbe, gesperrt ist es wegen Titel und CJ-Name («Eyelash Eyebrow»).
+- Erotik-Text: vier übliche Formulierungen fehlten («im Schritt offen», «Öffnung im Schritt», «schrittfrei», «crotch open») und sind ergänzt; im Bestand kommt keine davon vor.

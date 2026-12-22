@@ -467,6 +467,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 👁️ Tor «Wimpernchemie» in drei Importern, Erotik-Tor liest jetzt auch Texte
+- Rechtslage an der Quelle gelesen: VO (EG) 1223/2009 Anhang III Nr. 12 f (Wasserstoffperoxid an Wimpern, «nur für gewerbliche Verwendung»), Nr. 2a d (Wimpernwellmittel mit Thioglycolsäure), CH-Verweis LGV Art. 54 Abs. 2. Kein wörtliches Verkaufsverbot an Private, geregelt sind Verwendung und Etikett; Sperre trotzdem behalten. Insgesamt 21 Produkte auf Entwurf (Tag wimpernchemie-nur-fachpersonal bzw. falsch-beschrieben-wimpernfarbe). Bericht `dropship/importtore-2212/BERICHT.md`, Rückweg `wimpernchemie_wache.py --zurueck`.
+- Prüfer fand 4 CJ-Sets, deren Name die Chemie verschweigt («Mascara», «Electric») → Regel ergänzt. **Lehre: Ein Tor gegen echte CJ-Suchlisten testen (682 Artikel), nicht nur gegen den eigenen Bestand.** Offen: cj_gaps_import, cj_autopilot, premium_import ohne diese Tore.
+
 ## 2026-12-22 · 🛒 Shop-Kampagne «Autopilot (Shopify Managed)» ist PAUSIERT (Betreiber-Screenshot 12:05 UTC, «fortswtzen»)
 - Zuschreibung bis 25.12. bei 7 Tagen Nachlauf → pausiert seit ~18.12.; wer pausiert hat, ist unbekannt. 30 T (ShopifyQL `shop_campaign_insights`): 6 Neukunden, Umsatz CHF 217.19, Kosten 57.49, ROAS 3.78, CAC 9.58. Break-even ~3.6x (Bruttomarge ~27 %, Stand 26.11.) → knapp über null. 4 der 6 Kunden kamen bei CHF 8–9.50, 2 bei CHF 12.
 - Screenshots 12:10 UTC: Autopilot-Kampagnen haben KEINEN Fortsetzen-Knopf, sie werden nur unter Growth → Autopilot gesteuert (Shopify-Hilfe): Kanal ⋮ «Aktivitäten fortsetzen» bzw. Konfiguration ⋮ «Alle Kanäle fortsetzen». Stand dort: CHF 24 ausgegeben/398 übrig, CH+LI, ROAS 3x, CAC 12, Berechtigung «Genehmigte verwalten» (07.12. noch «Volle Autonomie»), Kanäle Shop Campaigns + Messaging grün, Microsoft und Meta nicht mehr verbunden. Laut Hilfe pausiert das Trennen eines Kanals nur dessen Kampagnen; Ursache der Pause offen.

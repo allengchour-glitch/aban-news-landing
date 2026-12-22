@@ -17,7 +17,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { istErotik, istErotikCj, erotikTor, kanarienFehler, kanarien, norm } from './erotik_regel.mjs';
+import { istErotik, istErotikCj, istErotikText, textKanarien, textKanarienFehler, erotikTor, kanarienFehler, kanarien, norm } from './erotik_regel.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 let fehler = 0;
@@ -28,6 +28,23 @@ const kf = kanarienFehler();
 for (const k of kf.slice(0, 15)) f(`JS-Kanarie «${k[0]}» [${k[1]}] erwartet ${k[3]} (${k[4]})`);
 console.log(`JS-Kanarien: ${kanarien().length}, falsch: ${kf.length}`);
 
+// 22.12.2026 Textregel: Kanarien (JS) + Gleichlauf py=js je Treffer-Zeichenkette (TEXTE=jsonl mit title/productType/descriptionHtml = zusätzlicher Korpus)
+for (const k of textKanarienFehler()) f(`Text-Kanarie «${k.t || k.n}» erwartet ${k.soll} (${k.q})`);
+{
+  const tp = textKanarien().map((k) => [k.t || '', k.x, k.typ || '', k.n || '']);
+  tp.push(['Body', 'OFFENER&nbsp;Schritt\u00a0beim SLIP', '', ''], ['Body', null, '', ''], [null, 'Slip, offene<b>r</b> Schritt', null, null], ['Set', 'Slip mit offenem\u2011Schritt', '', '']);
+  if (process.env.TEXTE && existsSync(process.env.TEXTE)) for (const z of readFileSync(process.env.TEXTE, 'utf8').split('\n')) if (z) { const x = JSON.parse(z); tp.push([x.title, x.descriptionHtml, x.productType, '']); }
+  const d = mkdtempSync(path.join(tmpdir(), 'erotiktx-')), i = path.join(d, 'in.json');
+  writeFileSync(i, JSON.stringify(tp));
+  const p = spawnSync('python3', ['-I', '-c', `import json,sys\nsys.path.insert(0,${JSON.stringify(HIER)})\nimport erotik_regel as e\nprint(json.dumps([e.ist_erotik_text(*x) for x in json.load(open(${JSON.stringify(i)},encoding='utf-8'))]))`], { encoding: 'utf8', maxBuffer: 1 << 28 });
+  rmSync(d, { recursive: true, force: true });
+  if (p.status !== 0) f('Textregel python3: ' + (p.stderr || '').slice(-300));
+  else {
+    const o = JSON.parse(p.stdout); let abw = 0, tr = 0;
+    tp.forEach(([titel, text, typ, name], n) => { const js = istErotikText({ titel, typ, name, text }); if (js) tr++; if (js !== o[n]) { abw++; if (abw < 6) f(`Textregel py≠js «${String(titel).slice(0, 50)}»: js=${js} py=${o[n]}`); } });
+    console.log(`Textregel: ${tp.length} Proben, Treffer ${tr}, Abweichungen py/js: ${abw}`);
+  }
+}
 // Kleine Bauform-Proben des Importer-Tors (deutsch ODER englisch; leere Felder = kein Treffer)
 const tor = [
   [{ titel: 'Elektrischer Bondage-Timer mit USB-Ladung' }, true],
@@ -42,6 +59,9 @@ const tor = [
   [{ titel: 'Unisex-Hoodie', cjName: 'Unisex Hoodie Analog Print' }, false],
   [{ titel: 'Stainless Steel Cock Ring For Men' }, false],   // die breite Liste gilt NICHT für den Titel (Bestand): nur cjName/cjKategorie
   [{}, false],
+  [{ titel: 'Schlafanzug-Set mit Rock', cjName: "Women's Sheer Sleepwear Set", cjText: '<p>Style: Thong, String Bikini, Open-Crotch</p>' }, true],   // 22.12.2026: nur der CJ-Text sagt es
+  [{ titel: 'Schlafanzug-Set mit Rock', text: '<p>Der Slip ist mit offenem Schritt gestaltet</p>' }, true],
+  [{ titel: 'Nahtloser Body Shaper für Damen', cjText: 'Open crotch design is convenient for bathroom, no panties needed' }, false],
 ];
 for (const [a, soll] of tor) if (Boolean(erotikTor(a)) !== soll) f(`erotikTor(${JSON.stringify(a).slice(0, 80)}) ≠ ${soll}`);
 if (istErotik(null) !== '' || istErotik(undefined, undefined, undefined) !== '') f('istErotik(null/undefined) ≠ ""');
@@ -124,6 +144,8 @@ for (const [datei, listAnker, anlegen, dryAus, nurScharf] of IMPORTER) {
   if (iTor < 0) v.push('Anlege-Tor erotikTor({…}) fehlt');
   else {
     const block = q.slice(iTor, q.indexOf('} }', iTor) + 3);
+    if (!/cjText:\s*d\??\.description/.test(block)) v.push('Anlege-Tor übergibt die CJ-Beschreibung nicht');
+    if (!/[ ,]text:\s*g\.html/.test(block)) v.push('Anlege-Tor übergibt den Shop-Text nicht');
     if (!/titel:\s*title/.test(block)) v.push('Anlege-Tor übergibt den deutschen Titel nicht');
     if (!/cjName:[^)]*\bd\??\.productNameEn/.test(block)) v.push('Anlege-Tor übergibt den englischen CJ-Namen der Detailabfrage nicht');
     if (!/skip\(erotik-tor\) pid='\s*\+\s*(?:p\.)?pid/.test(block)) v.push('Anlege-Tor protokolliert nicht «skip(erotik-tor) pid=…»');

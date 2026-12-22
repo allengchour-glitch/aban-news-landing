@@ -1,5 +1,5 @@
 {
- "_": "Szenario für automation/erotik_importer_verhalten_test.mjs — erfundene CJ-Antworten (pid T-…), kein Netz. liste = Antwort von /product/list (jede Seite 1), detailName = abweichender Name in /product/query, titel = englischer Name → deutscher Titel der Text-KI-Attrappe (bewusst NEUTRAL übersetzt: genau der Fall, den das Tor am englischen Namen fangen muss). RUNDE 2 (Prüfer R2): T-R2-… = die drei echten Log-Namen, die vorher in allen drei Importern angelegt wurden (Potenzöl hinter neutralem Namen, Nippelring, Fessel-Set) → Listen-Tor; T-R2-NORMAL = Gegenprobe «Ankle Cuff Straps» (Fitness) muss angelegt werden.",
+ "_": "Szenario für automation/erotik_importer_verhalten_test.mjs — erfundene CJ-Antworten (pid T-…), kein Netz. liste = Antwort von /product/list (jede Seite 1), detailName = abweichender Name in /product/query, titel = englischer Name → deutscher Titel der Text-KI-Attrappe (bewusst NEUTRAL übersetzt: genau der Fall, den das Tor am englischen Namen fangen muss). RUNDE 2 (Prüfer R2): T-R2-… = die drei echten Log-Namen, die vorher in allen drei Importern angelegt wurden (Potenzöl hinter neutralem Namen, Nippelring, Fessel-Set) → Listen-Tor; T-R2-NORMAL = Gegenprobe «Ankle Cuff Straps» (Fitness) muss angelegt werden. 22.12.2026: T-ANLEGE-TEXT = Fall 16811577442695, nur die CJ-Beschreibung sagt «Open-Crotch» (Textregel).",
  "seite": 1,
  "liste": [
   {
@@ -74,6 +74,13 @@
    "productNameEn": "Ankle Cuff Straps For Cable Machine Gym",
    "categoryName": "Fitness Equipment",
    "sellPrice": "6.20"
+  },
+  {
+   "pid": "T-ANLEGE-TEXT",
+   "productNameEn": "Push-up Bra And Panties Women's Sheer Sleepwear Set",
+   "categoryName": "Suits & Sets",
+   "sellPrice": "8.10",
+   "description": "<p>Skirt Length: 10 Material: Polyester. Style: Thong, String Bikini, Open-Crotch No-Removal Style. Packing list: Bra + underwear * 1 set</p>"
   }
  ],
  "einzel": [],
@@ -90,7 +97,8 @@
   "Men's Energy Care Oil": "Pflegeöl für Männer · 10 ml",
   "Non-Piercing Fake Nipple Ring Clip-On Body Jewelry - Women's Bell Chain Breast Ornament": "Körperschmuck-Clip mit Glöckchen ohne Piercing",
   "Leather Handcuffs Ankle Cuffs Bed Restraints Set For Couples": "Manschetten-Set aus Kunstleder für Paare",
-  "Ankle Cuff Straps For Cable Machine Gym": "Fussschlaufen für den Kabelzug · 2 Stück"
+  "Ankle Cuff Straps For Cable Machine Gym": "Fussschlaufen für den Kabelzug · 2 Stück",
+  "Push-up Bra And Panties Women's Sheer Sleepwear Set": "Schlafanzug-Set mit Rock für Damen"
  },
  "erwartet": {
   "angelegt": [
@@ -109,7 +117,8 @@
   ],
   "anlege_tor": [
    "T-ANLEGE-DETITEL",
-   "T-ANLEGE-DETAILNAME"
+   "T-ANLEGE-DETAILNAME",
+   "T-ANLEGE-TEXT"
   ]
  },
  "gruppen": {
