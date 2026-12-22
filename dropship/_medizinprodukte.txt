@@ -46,3 +46,4 @@ gid://shopify/Product/15500162105729	draft-medizinprodukt	Nasenpolster-Maske mit
 gid://shopify/Product/15450116882817	draft-medizinprodukt	Knöchelstütze (Foot Drop Orthosis laut CJ, Abnahme 22.12.)
 gid://shopify/Product/15455657394561	draft-medizinprodukt	Gipsschuh (Plaster Shoe Ankle-foot Orthosis laut CJ, Abnahme 22.12.)
 gid://shopify/Product/15525256954241	draft-medizinprodukt	Kontaktlinsen-Zubehör (Regel sehhilfe-kontaktlinsen, Abnahme 22.12.)
+gid://shopify/Product/15500955419009	draft-medizinprodukt	Fussheberorthese mit Airbag

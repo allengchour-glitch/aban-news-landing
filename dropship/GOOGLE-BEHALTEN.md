@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-21 16:42 UTC
+# Google behalten — Stand 2026-12-22 12:44 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**219 Produkte sollen das Tag tragen** (Google-Besuch 219, Anlass 0) · neu 0 · weg 2 · nicht getaggt wegen Hausregel/Status 32 · Rückkehr offen (nicht auf Google, im Manifest): 8 · geschrieben
+**219 Produkte sollen das Tag tragen** (Google-Besuch 219, Anlass 0) · neu 0 · weg 0 · nicht getaggt wegen Hausregel/Status 32 · Rückkehr offen (nicht auf Google, im Manifest): 8 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
