@@ -5737,3 +5737,4 @@
 16820570292615	Ausführung:2:2+ki	2026-12-22	kabelloser-lautsprecher-im-astronauten-design-606800
 16820565737863	stecker-eu	2026-12-22	elektrisches-mikrodermabrasionsgerat-793600
 16820561248647	Farbe:5:5+ki	2026-12-22	herren-quarzuhr-mit-kalenderanzeige-673280
+16820486734215	Farbe:3+Grösse:1:3+ki	2026-12-22	fitnesskissen-fur-taille-und-bauch-23ccdd
