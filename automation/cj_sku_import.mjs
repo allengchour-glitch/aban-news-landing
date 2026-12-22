@@ -18,6 +18,7 @@ import { echoVomLieferanten } from './titel_sprache.mjs';
 import { technikWache } from './technik_plausibel.mjs';
 import { teilAlsGeraet, kanarienFehler as tagKanarienFehler } from './teil_als_geraet.mjs';   // 16.12.2026: Teil als Gerät (Tiger-Power-Flugsteuerung als «Drohne»)
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brennstoff-Feuerzeuge/Gas/Verbrenner (kein CH-Versand) + Lasergravierer
+import { steckerTor } from './lib/stecker_ch.mjs';   // 22.12.2026: US/UK/AU/CN…-Stecker gar nicht anlegen, EU zuerst (data/stecker_ch_regel.json)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = nicht anlegen (dropship/SILBER-STAU-2112.md)
 import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
@@ -404,6 +405,10 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (!hatVorgabe(pid) && !kontingentFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI leer — keine CJ-Detailabfrage'); break; }
   const dj = await cj(`/product/query?pid=${pid}`); await sleep(1300);
   const d = dj.data || {};
+  // 🔌 22.12.2026 Stecker-Tor (automation/lib/stecker_ch.mjs): Varianten mit US/UK/AU/CN-Stecker raus, EU zuerst; nur falsche Stecker → nicht anlegen.
+  { const st = steckerTor(d.productNameEn || '', d.variants, d.categoryName || '');
+    if (st.sperre) { console.log('  ⛔ skip(stecker)', st.sperre, '|', String(d.productNameEn || '').slice(0, 60)); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
+    if (st.weg) { console.log('  🔌 stecker:', st.weg, 'fremde Variante(n) verworfen'); d.variants = st.varianten; d._steckerSku = st.einzelSku; } }
   { const ag = akkuGrund(d.productNameEn || '', d.categoryName || '', d.description || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(d.productNameEn || '').slice(0, 70)}`); continue; } }   // 07.12.2026: Gegenprüfung mit der Detail-Kategorie (Einzelaufträge «pid:» kommen ohne Listeneintrag)
   const imgs = (d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20);
   if (imgs.length < 2) { console.log('✗ zu wenig Bilder:', item); continue; }
@@ -538,7 +543,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
            description: snippet(g.html, title).slice(0, 320) },
     // 09.10.2026: «Title / Default Title» statt «Variante / Standard» (Wahlfeld mit einem Knopf, Nachrüster gesperrt)
     productOptions: [{ name: 'Title', values: [{ name: 'Default Title' }] }],
-    variants: [{ optionValues: [{ optionName: 'Title', name: 'Default Title' }], price: chf(d.sellPrice, versandGewicht(d.productWeight, d.packingWeight, ...(d.variants||[]).map(x=>x.variantWeight))), inventoryItem: { sku: ('CJ-' + pid).slice(0, 70), tracked: false, cost: kosten(d.sellPrice, versandGewicht(d.productWeight, d.packingWeight, ...(d.variants||[]).map(x=>x.variantWeight))), ...gewicht(versandGewicht(d.productWeight, d.packingWeight, ...(d.variants||[]).map(x=>x.variantWeight))) }, inventoryPolicy: 'CONTINUE' }],
+    variants: [{ optionValues: [{ optionName: 'Title', name: 'Default Title' }], price: chf(d.sellPrice, versandGewicht(d.productWeight, d.packingWeight, ...(d.variants||[]).map(x=>x.variantWeight))), inventoryItem: { sku: ('CJ-' + (d._steckerSku || pid)).slice(0, 70), tracked: false, cost: kosten(d.sellPrice, versandGewicht(d.productWeight, d.packingWeight, ...(d.variants||[]).map(x=>x.variantWeight))), ...gewicht(versandGewicht(d.productWeight, d.packingWeight, ...(d.variants||[]).map(x=>x.variantWeight))) }, inventoryPolicy: 'CONTINUE' }],
     // ⚠️ GOOGLE-FELDER GEHÖREN IN DEN IMPORTER, nicht in einen Backfill (15.08.2026: die 30
     // neuesten Produkte hatten genau 3 ohne condition/custom_product — alle drei aus DIESEM
     // Skript. cj_category_fill schreibt sie seit dem 11.08., hier fehlten sie: die Abdeckung

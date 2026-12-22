@@ -1,0 +1,983 @@
+[
+ {
+  "titel": "Glätteisen für nasses Haar",
+  "werte": [
+   [
+    "EU-Stecker"
+   ],
+   [
+    "US-Stecker"
+   ],
+   [
+    "UK-Stecker"
+   ],
+   [
+    "AU-Stecker"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US",
+   "UK",
+   "AU"
+  ]
+ },
+ {
+  "titel": "3-in-1 Warmluftbürste",
+  "werte": [
+   [
+    "European regulations"
+   ],
+   [
+    "U.S. regulations"
+   ],
+   [
+    "UK regulations"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US",
+   "UK"
+  ]
+ },
+ {
+  "titel": "Wireless Ladestation",
+  "werte": [
+   [
+    "Weiss EU-Stecker"
+   ],
+   [
+    "BlackUSplug"
+   ],
+   [
+    "USplus"
+   ],
+   [
+    "Schwarz"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US",
+   "US",
+   null
+  ]
+ },
+ {
+  "titel": "TYME Glätteisen",
+  "werte": [
+   [
+    "Britische Regulierung"
+   ],
+   [
+    "Europäische Regulierungen"
+   ],
+   [
+    "US-Regulierungen"
+   ]
+  ],
+  "soll": [
+   "UK",
+   "EU",
+   "US"
+  ]
+ },
+ {
+  "titel": "Glätteisen 2-in-1",
+  "werte": [
+   [
+    "Chinese national"
+   ],
+   [
+    "EU"
+   ]
+  ],
+  "soll": [
+   "CN",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Armmassagegurt mit Wärmefunktion",
+  "werte": [
+   [
+    "Schwarz Europäischer Standard"
+   ],
+   [
+    "Schwarz Australische Regularien"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "AU"
+  ]
+ },
+ {
+  "titel": "Luftentfeuchter 800 ml",
+  "werte": [
+   [
+    "EU"
+   ],
+   [
+    "Taiwan-Stecker"
+   ],
+   [
+    "Festland-Stecker"
+   ],
+   [
+    "Japan-Stecker"
+   ],
+   [
+    "Südkorea-Stecker"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "TW",
+   "CN",
+   "JP",
+   "KR"
+  ]
+ },
+ {
+  "titel": "Wand-Touch-Lampe",
+  "werte": [
+   [
+    "Israel Gauge Schwarz 1 Kanal"
+   ]
+  ],
+  "soll": [
+   "IL"
+  ]
+ },
+ {
+  "titel": "Handy- & Tablet-Ladegerät",
+  "werte": [
+   [
+    "Europäischer Standard Schwarz"
+   ],
+   [
+    "Koreanisch Schwarz"
+   ],
+   [
+    "Koreanischer Stil Pink"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "KR",
+   "KR"
+  ]
+ },
+ {
+  "titel": "Luftbefeuchter mit Fernbedienung",
+  "werte": [
+   [
+    "Europe"
+   ],
+   [
+    "U.S."
+   ],
+   [
+    "Australia"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US",
+   "AU"
+  ]
+ },
+ {
+  "titel": "Volumen-Glätteisen",
+  "werte": [
+   [
+    "EU",
+    "Platin"
+   ],
+   [
+    "China",
+    "Platin"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "CN"
+  ]
+ },
+ {
+  "titel": "Mini Beamer",
+  "werte": [
+   [
+    "Schwarz",
+    "Chinesisch"
+   ],
+   [
+    "Schwarz",
+    "EU"
+   ]
+  ],
+  "soll": [
+   "CN",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Nacken-Massage-Schal elektrisch",
+  "werte": [
+   [
+    "Grau",
+    "Chinesische Version"
+   ],
+   [
+    "Grau",
+    "EU"
+   ]
+  ],
+  "soll": [
+   "CN",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Elektrische Nagelfräse",
+  "werte": [
+   [
+    "Euro-Stecker · 220 V"
+   ],
+   [
+    "Flachstecker · 110 V"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "110V"
+  ]
+ },
+ {
+  "titel": "Auto-Stromwandler 12V auf 220V",
+  "werte": [
+   [
+    "110V2.1A"
+   ],
+   [
+    "220V2.1A"
+   ]
+  ],
+  "soll": [
+   "110V",
+   null
+  ]
+ },
+ {
+  "titel": "Dampf-Haarglätter",
+  "werte": [
+   [
+    "Australia"
+   ],
+   [
+    "Euro"
+   ]
+  ],
+  "soll": [
+   "AU",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Ozon-Maschine zur Luftreinigung",
+  "werte": [
+   [
+    "UK 5g pro H"
+   ],
+   [
+    "UK 58g pro H"
+   ]
+  ],
+  "soll": [
+   "UK",
+   "UK"
+  ]
+ },
+ {
+  "titel": "Uutone Mikrostrom Gesichtsstraffer",
+  "werte": [
+   [
+    "EU 2 Stück"
+   ],
+   [
+    "US 2 Stück"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US"
+  ]
+ },
+ {
+  "titel": "Haartrockner",
+  "werte": [
+   [
+    "Schwarz"
+   ],
+   [
+    "US 220V Standard"
+   ]
+  ],
+  "soll": [
+   null,
+   "US"
+  ]
+ },
+ {
+  "titel": "65W GaN Ladegerät",
+  "werte": [
+   [
+    "Weiss-US+EU"
+   ]
+  ],
+  "soll": [
+   "MEHRFACH"
+  ]
+ },
+ {
+  "titel": "Funk-Türklingel",
+  "werte": [
+   [
+    "UK"
+   ],
+   [
+    "CH"
+   ]
+  ],
+  "soll": [
+   "UK",
+   "CN"
+  ]
+ },
+ {
+  "titel": "Elektrische Nähmaschine",
+  "werte": [
+   [
+    "Blaues Englisches Europäische Norm"
+   ],
+   [
+    "Blaues Englisches Britische Verordnung"
+   ],
+   [
+    "Violett"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "UK",
+   null
+  ]
+ },
+ {
+  "titel": "Schlichte Sandalen",
+  "werte": [
+   [
+    "Silber US Grösse",
+    "36"
+   ],
+   [
+    "US 8"
+   ],
+   [
+    "UK 10"
+   ]
+  ],
+  "soll": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Vintage-Ring aus Titanstahl",
+  "werte": [
+   [
+    "US No 10"
+   ],
+   [
+    "US 7"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Elegantes Maxikleid",
+  "werte": [
+   [
+    "Apfelgrün-US 14W"
+   ],
+   [
+    "USA L"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Kaleidoskop-Bettwäsche",
+  "werte": [
+   [
+    "1 Style-US Twin"
+   ]
+  ],
+  "soll": [
+   null
+  ]
+ },
+ {
+  "titel": "Herren-Langarmhemd",
+  "werte": [
+   [
+    "Schwarz-US Gr. L"
+   ],
+   [
+    "China Red"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Elektrische Zahnbürste",
+  "werte": [
+   [
+    "USB · 36 Meter"
+   ],
+   [
+    "USB-C Weiss"
+   ],
+   [
+    "Plus"
+   ],
+   [
+    "2 in 1"
+   ]
+  ],
+  "soll": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Retro Konsole",
+  "werte": [
+   [
+    "128g Chinesische Version"
+   ],
+   [
+    "128g Englische Version"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Festplatten-Dockingstation",
+  "werte": [
+   [
+    "K3082, Englisch, Doppel-Disk"
+   ],
+   [
+    "K3082 Euro"
+   ]
+  ],
+  "soll": [
+   null,
+   "EU"
+  ]
+ },
+ {
+  "titel": "Reiseadapter weltweit",
+  "werte": [
+   [
+    "US-Stecker"
+   ],
+   [
+    "UK-Stecker"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Notfallradio mit Kurbel",
+  "werte": [
+   [
+    "Grün, Amerikanische Version, 4000 mAh"
+   ],
+   [
+    "Grün, Europäische Version, 4000 mAh"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Gummischlauch mit Düse",
+  "werte": [
+   [
+    "75FT",
+    "America"
+   ],
+   [
+    "75FT",
+    "Europe"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Auto-Kompressor 12V",
+  "werte": [
+   [
+    "Chinesisch Version Upgrade"
+   ]
+  ],
+  "soll": [
+   null
+  ]
+ },
+ {
+  "titel": "3D Metallpuzzle Motorrad",
+  "werte": [
+   [
+    "US-Militär Motorrad"
+   ]
+  ],
+  "soll": [
+   null
+  ]
+ },
+ {
+  "titel": "Elektro-Werkzeug",
+  "werte": [
+   [
+    "100-240 V"
+   ]
+  ],
+  "soll": [
+   null
+  ]
+ },
+ {
+  "titel": "Aromadiffuser mit Bergmotiv",
+  "werte": [
+   [
+    "Blau",
+    "Britische Regeln"
+   ],
+   [
+    "Gelb"
+   ]
+  ],
+  "soll": [
+   "UK",
+   null
+  ]
+ },
+ {
+  "titel": "Elektrisches Heftgerät",
+  "werte": [
+   [
+    "Weißes Britisches Stromkabel"
+   ]
+  ],
+  "soll": [
+   "UK"
+  ]
+ },
+ {
+  "titel": "Elektrischer Massagekamm",
+  "werte": [
+   [
+    "Weiss / Handbuch Chinesisch"
+   ],
+   [
+    "Chinesischrot"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Kinder Smartwatch mit GPS",
+  "werte": [
+   [
+    "China-Version Blau"
+   ],
+   [
+    "China-Version Rot"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Elektrischer Kochtopf",
+  "werte": [
+   [
+    "CN"
+   ],
+   [
+    "Vier in Einem"
+   ]
+  ],
+  "soll": [
+   "CN",
+   null
+  ]
+ },
+ {
+  "titel": "Aromadiffuser Eurocode",
+  "werte": [
+   [
+    "Blue-220VUS-British rules"
+   ],
+   [
+    "Blue-220VUS-Eurocode"
+   ]
+  ],
+  "soll": [
+   "UK",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Beheizbare Unterlage",
+  "werte": [
+   [
+    "9style-220VUS"
+   ]
+  ],
+  "soll": [
+   "US"
+  ]
+ },
+ {
+  "titel": "Geschenkartikel ohne Gerätewort",
+  "werte": [
+   [
+    "US-Stecker"
+   ],
+   [
+    "Britischer Stecker"
+   ]
+  ],
+  "soll": [
+   "US",
+   "UK"
+  ]
+ },
+ {
+  "titel": "Massagegerät in Grössen",
+  "werte": [
+   [
+    "38 US"
+   ],
+   [
+    "US 8"
+   ],
+   [
+    "EU"
+   ]
+  ],
+  "soll": [
+   null,
+   null,
+   "EU"
+  ]
+ },
+ {
+  "titel": "6L Mini-Kühlschrank Gerät",
+  "werte": [
+   [
+    "European Standard"
+   ],
+   [
+    "National Standard"
+   ],
+   [
+    "Sundial"
+   ],
+   [
+    "USB"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "CN",
+   "JP",
+   null
+  ]
+ },
+ {
+  "titel": "UV-Lampe für Wimpernkleber",
+  "werte": [
+   [
+    "Europäischer Standard"
+   ],
+   [
+    "Alltagsregeln"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "JP"
+  ]
+ },
+ {
+  "titel": "Full HD Beamer",
+  "werte": [
+   [
+    "Europäischer Standard"
+   ],
+   [
+    "Mittlere Stärke"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "CN"
+  ]
+ },
+ {
+  "titel": "Laser-Haarentfernungsgerät",
+  "werte": [
+   [
+    "EU"
+   ],
+   [
+    "Nationale Bestimmungen"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "CN"
+  ]
+ },
+ {
+  "titel": "Professioneller Glätteisen",
+  "werte": [
+   [
+    "Europa Stecker"
+   ],
+   [
+    "Schöner Stecker"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US"
+  ]
+ },
+ {
+  "titel": "Elektrischer Mini-Kochtopf",
+  "werte": [
+   [
+    "1.8EU"
+   ],
+   [
+    "1.8US"
+   ],
+   [
+    "1.8UK"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US",
+   "UK"
+  ]
+ },
+ {
+  "titel": "Kavitationsgerät",
+  "werte": [
+   [
+    "OPP-Beutel",
+    "EU OPP bag"
+   ],
+   [
+    "US 2-Stlg.",
+    "US 2PC"
+   ],
+   [
+    "2-Stlg.",
+    "EU 2PC"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "US",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Beheizbarer Futternapf elektrisch",
+  "werte": [
+   [
+    "Weiss / EU"
+   ],
+   [
+    "Weiss / PSE"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "JP"
+  ]
+ },
+ {
+  "titel": "LED-Gesichtsmaske Lichttherapie",
+  "werte": [
+   [
+    "EU"
+   ],
+   [
+    "GB",
+    "GB-7color"
+   ],
+   [
+    "32 GB"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "UK",
+   null
+  ]
+ },
+ {
+  "titel": "Nagellampe Phototherapiegerät",
+  "werte": [
+   [
+    "Weiss-EU"
+   ],
+   [
+    "Weiss, Andere Spezifikationen Stecker"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "ANDERE"
+  ]
+ },
+ {
+  "titel": "Glätteisen mit Swiss Plug",
+  "werte": [
+   [
+    "Swiss plug"
+   ],
+   [
+    "Schweizer Stecker"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Tischlampe Garten",
+  "werte": [
+   [
+    "Sundial"
+   ],
+   [
+    "Moon"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Hundehalsband aus PVC",
+  "werte": [
+   [
+    "Sundial Gelb"
+   ],
+   [
+    "National Rot"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Elektrische Zahnbürste weich",
+  "werte": [
+   [
+    "Mittlere Stärke"
+   ],
+   [
+    "Weich"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Elektrische Heizjacke",
+  "werte": [
+   [
+    "US 8"
+   ],
+   [
+    "EU 8"
+   ]
+  ],
+  "soll": [
+   null,
+   null
+  ]
+ },
+ {
+  "titel": "Smartphone Halter",
+  "werte": [
+   [
+    "iPhone 12 Mini"
+   ],
+   [
+    "Eu de Parfum"
+   ]
+  ],
+  "soll": [
+   null,
+   "EU"
+  ]
+ }
+]

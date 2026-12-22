@@ -1,0 +1,76 @@
+{
+  "zweck": "Netzstecker fuer CH/LI: EINE Regelquelle fuer Python (automation/lib/stecker_ch.py) und JS (automation/lib/stecker_ch.mjs). Passt: EU/CH-Stecker (Typ C, J). Passt nicht: US, UK, AU, CN, JP, KR, TW, IL, BR, IN, 110 V. Muster ohne Inline-Flags (JS), Flags je Muster.",
+  "woerter_stecker": "(?:plugs?(?![\\s_-]*(?:and|&|n)[\\s_-]*play)|stecker|standard(?![\\s_-]*(?:size|edition|gr[öo]))|regulations?|regulatory|specifications?|specs?(?![a-z])|gauge|norm(?:en)?(?![a-z])|vorschriften?|verordnung|regulierung(?:en)?|regularien|rules?(?![a-z])|herrschaft|regeln(?![a-z])|stromkabel|domestic[\\s_-]*power|netzkabel|power[\\s_-]*cord|national|adapter(?:stecker|[\\s_-]*plug)|oak[\\s_-]*plug)",
+  "laender": {
+    "US": "U\\.\\s?S\\.(?:\\s?A\\.?)?|USA?|american?|america|amerikanisch[a-zäöü]*",
+    "UK": "U\\.\\s?K\\.|UK|british|britain|britisch[a-zäöü]*|england|english|englisch[a-zäöü]*|GB",
+    "AU": "AUS?|australian?|australia|australien|australisch[a-zäöü]*",
+    "CN": "CH|CHN|CN|chinese|china|chinesisch[a-zäöü]*|festland|mainland|domestic",
+    "JP": "JP|japan[a-zäöü]*",
+    "KR": "KR|(?:s[üu]d)?korea[a-zäöü]*",
+    "TW": "taiwan[a-zäöü]*",
+    "IL": "israel[a-zäöü]*",
+    "BR": "brazil[a-zäöü]*|brasil[a-zäöü]*",
+    "IN": "indian?(?![a-z])|indisch[a-zäöü]*",
+    "EU": "EU|europ[a-zäöü]*|euro[\\s_-]*code|eurocode|euro|swiss|schweiz[a-zäöü]*|german|deutsch[a-zäöü]*"
+  },
+  "kurzcodes_gross": "US|USA|UK|AU|AUS|CN|JP|KR|EU|CH|Cn|Eu",
+  "sprache_nie_allein": [
+    "english",
+    "englisch",
+    "deutsch",
+    "german"
+  ],
+  "ch_heisst_china": "CJ-Kürzel «CH» = China, NICHT Schweiz (CJ-Datenblatt Takoyaki-Gerät «Red-CH»: «China plug 3 head»; sonst Geschwister AU/EU/US/UK). Schweizer Stecker nur über swiss/schweiz*.",
+  "uebersetzt": [
+    [
+      "CN",
+      "(?<![a-zäöü])(?:national(?:e[rns]?)?[\\s_-]*(?:standard|norm|regulations?|regeln?|bestimmung(?:en)?|gauge|vorschrift(?:en)?|rules?|spezifikation(?:en)?|plug|stecker)|landes(?:standard|norm|stecker))(?![a-zäöü])",
+      false
+    ],
+    [
+      "JP",
+      "(?<![a-zäöü])(?:PSE|japen)(?![a-zäöü])",
+      false
+    ],
+    [
+      "US",
+      "(?<![a-zäöü])(?:beautiful[\\s_-]*(?:plug|standard|gauge|regulations?)|sch[öo]ner[\\s_-]*(?:stecker|standard))(?![a-zäöü])",
+      false
+    ],
+    [
+      "JP",
+      "(?<![a-zäöü])(?:sundial|sonnenuhr|daily[\\s_-]*(?:rules?|regulations?|standard|gauge)|(?:alltags|tages)(?:regeln?|norm|standard))(?![a-zäöü])",
+      true
+    ],
+    [
+      "CN",
+      "(?<![a-zäöü])(?:CHN|medium[\\s_-]*gauge|mittlere[\\s_-]*(?:st[äa]rke|norm|spezifikation(?:en)?)|triangle[\\s_-]*plug|dreiecks?[\\s_-]*stecker)(?![a-zäöü])",
+      true
+    ],
+    [
+      "UK",
+      "(?<![a-zäöü0-9])(?<!\\d\\s)GB(?![a-zäöü0-9])",
+      true
+    ],
+    [
+      "ANDERE",
+      "(?<![a-zäöü])(?:other|andere[rn]?)[\\s_-]*(?:(?:specifications?|spezifikation(?:en)?)[\\s_-]*)?(?:plugs?|stecker)(?![a-zäöü])",
+      true
+    ]
+  ],
+  "uebersetzt_hinweis": "Wörtliche Übersetzungen chinesischer Steckerkürzel (日规 = «Sundial/Daily Rules», 国规 = «National», 中规 = «Medium Gauge», 美插 = «Beautiful Plug»); true = nur neben einer EU-Geschwistervariante. Belege CJ 22.12.2026.",
+  "groesse_davor": "(?:(?<![A-Za-z0-9.,])\\d+(?:[.,]\\d+)?|gr[öo](?:ss|ß)e|gr\\.|size|no\\.?|nr\\.?)[\\s_./|,-]*$",
+  "groesse_danach": "^[\\s_./|,-]*(?:\\d(?!\\d*(?:[.,]\\d+)?\\s*(?:V|W|g|kg|cm|mm|ml|L|Ah|mAh|A|pcs|PCS|Stück|Stk|stk|in[\\s_-]*1)(?![a-z]))|[Ss][Ii][Zz][Ee]|[Gg][Rr](?:[öo](?:ss|ß)e|\\.)|[Nn][Oo]\\.?[\\s_-]*\\d|[Dd]ollar|[Mm]ilit[äa]r|[Aa]rmy)",
+  "spannung_110": "(?<![0-9])(?:100\\s*-\\s*12[07]|1[0-2]0|127)\\s*-?\\s*V(?![a-z])",
+  "spannung_220": "(?<![0-9])2[2-4]0\\s*-?\\s*V(?![a-z])",
+  "netzgeraet": "(?:elektr|electric|lade(?:station|ger[äa]t|pad|dock|adapter|kabel)?|charger|netzteil|netzger|steckdose|adapter|lampe|leuchte|(?<![Ss]ch)licht|projektor|beamer|befeuchter|diffus[eo]r|luftreiniger|ozon|entfeuchter|ventilator|l[üu]fter|heiz|kocher|kochtopf|grill|pfanne|fritteuse|mixer|m[üu]hle|maschine|erhitzer|trockner|f[öo]hn|gl[äa]tteisen|gl[äa]tt|locken|b[üu]rste|styling|rasier|trimmer|epil|haarentfern|massage|nagelfr|klingel|repeater|wiederholer|router|wlan|futterautomat|trinkbrunnen|m[üu]cken|stromwandler|n[äa]hmaschine|milchpumpe|kavitation|ultraschall|d[üu]se|spiegel|b[üu]gel|station|druckstift|3D[\\s_-]*stift|kamera|ger[äa]t|smart|charging|power|\\b(?:lamps?|heater|dryer|massager|blender|grinder|cooker|humidifier|purifier|fan|projector|camera|doorbell|vacuum|curler|straightener|shaver|trimmer|kettle|pan|brush|mirror|iron|steamer|styler)\\b)",
+  "keine_netzware": "(?:\\bring(?:e|s)?\\b(?![\\s-]*(?:light|lamp|licht))|(?:ohr|finger|ehe|trau|verlobungs|siegel|nasen|zehen|gold|silber|titan|stahl|zirkonia|moissanit|diamant|wolfram|edelstahl|herren|damen|schmuck)ring(?:e|s)?(?![a-zäöü])|kleid|hemd|hose|(?<![a-z])rock(?![a-z])|bluse|pullover|jacke|shirt|schuh|sandal|stiefel|boots|loafer|sneaker|bett|laken|armband(?!.*(?:ladeger|lader))|kette|ohrring|schlauch|bidet|brause|maske aus|shoes?|(?<![a-z])dress(?!ing)|(?<![a-z])pants|bedding|sandals)",
+  "reise": "Reise-?(?:adapter|stecker)|Travel[\\s_-]*Adapter|Weltreise|Steckdosen-?adapter|Stecker-?adapter|Adapter-?stecker|Reisenetzteil|L[äa]nderadapter",
+  "ausnahmen_pid": {
+    "15447567729025": "Notfallradio: «American/European Version» = Funkband, kein Stecker",
+    "16811576557959": "Akku-Rasierer: CJ «USA 220V», Ladeart unbelegt — Liste, kein Entwurf",
+    "15506446418305": "Gesichtsdampfer: Shop führt nur «CH Plug» (= China); erst bei CJ nach EU-Fassung sehen (nach 00:00 UTC), dann umstellen oder Entwurf",
+    "15510918857089": "Zuckerwattemaschine: Shop führt nur «-CH» (= China); erst bei CJ nach EU-Fassung sehen (nach 00:00 UTC), dann umstellen oder Entwurf"
+  }
+}

@@ -41,6 +41,8 @@ HEUTE = time.strftime("%Y-%m-%d")
 
 # ⚠️ Nur Geraete, die ans NETZ gehen. USB-Lampen, Diffuser und Powerbanks haben keinen Stecker,
 # den man falsch liefern koennte — sie hier mitzunehmen kostet 10 Punkte je Produkt fuer nichts.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import stecker_ch   # noqa: E402 — 22.12.2026: gemeinsame Regeln mit den Importern (data/stecker_ch_regel.json)
 MAINS = re.compile(r"Gl[äa]tt(eisen|b[üu]rste)|Lockenstab|Haartrockner|F[öo]hn|Wasserkocher|Kaffeemaschine|"
                    r"Toaster|B[üu]geleisen|Dampfglätt|Dampfreiniger|Heizl[üu]fter|Heizdecke|Heizkissen|"
                    r"Fritteuse|Standmixer|Entsafter|Staubsauger|Netzteil|Ladeger[äa]t|Waffeleisen|"
@@ -414,7 +416,8 @@ def stecker_text(s):
     s = s or ""
     if UNIVERSAL.search(s):
         return {"UNIVERSAL"}
-    codes = {m.group(1).upper() for m in PLUG_FEST.finditer(s)} | {LOSE_NORM.get(m.group(1), m.group(1)) for m in PLUG_LOSE.finditer(s)}
+    # 22.12.2026: Kürzel «CH» ist bei CJ China («China plug 3 head»), Schweizer Stecker kommen nur über swiss/schweiz* (lang_code)
+    codes = {{"CH": "CN"}.get(m.group(1).upper(), m.group(1).upper()) for m in PLUG_FEST.finditer(s)} | {LOSE_NORM.get(m.group(1), m.group(1)) for m in PLUG_LOSE.finditer(s)}
     codes |= {m.group(1) for m in LOSE_GEKLEBT.finditer(s)}
     # 13.10.: Langformen («American Standard», «Chinese plug», «GB Plug») + lose Langform am Ende («Cat Style China»)
     codes |= {lang_code(m.group(1)) for m in PLUG_LANG.finditer(s)} | {lang_code(m.group(1)) for m in LOSE_LANG.finditer(s)}
@@ -458,8 +461,14 @@ def produkt_urteil(titel, ptyp, varianten, cj_codes=None):
     hat_fest = False
     text = f"{titel} {ptyp or ''}"
     netz_titel = bool(NETZ_TITEL.search(text))
-    for v in varianten:
+    # 22.12.2026 (Anlass «U.S. regulations» am Glätteisen): lib/stecker_ch ergänzt, was die Muster oben nicht kennen — nur wo
+    # sie selbst nichts erkennen. Die lib prüft Netzgerät/EU-Geschwister/Grössen selbst.
+    neu = stecker_ch.codes_je_variante(titel, [[v.get("title") or "", sku_rest(v.get("sku"))] for v in varianten], ptyp or "")
+    extra = False
+    for i, v in enumerate(varianten):
         st = variante_stecker(v.get("title"), v.get("sku"), netz=netz_titel)
+        if (st is None or st == "EU") and stecker_ch.fremd(neu[i]):   # auch «CH plug»: bei CJ China, nicht Schweiz
+            st, extra = neu[i], True
         if st is None and v["id"] in cj_codes and cj_codes[v["id"]]:
             st = cj_codes[v["id"]]
             st = "EU" if st in EU_GLEICH else st
@@ -473,7 +482,7 @@ def produkt_urteil(titel, ptyp, varianten, cj_codes=None):
     if REISE.search(text):
         r["art"] = "reiseadapter-ausgenommen"
         return r
-    if not hat_fest and not netz_titel and not stecker_achse(varianten):
+    if not hat_fest and not netz_titel and not extra and not stecker_achse(varianten):
         r["art"] = "kein-netzgeraet"           # freistehendes «UK» in einem Nicht-Geraet (z. B. Groesse) → nicht Klasse
         return r
     if NICHT.search(titel or "") and not hat_fest:
@@ -666,7 +675,7 @@ def varianten_lauf(nur_messen=False, tsv=None):
     kein_draft = os.environ.get("KEIN_DRAFT") == "1"
     liste, ohne_kaufbar = [], []
     for p in alle:
-        if len(p["variants"]) < 2:
+        if len(p["variants"]) < 2 or p["id"].split("/")[-1] in stecker_ch.REGEL.get("ausnahmen_pid", {}):
             continue
         vor = produkt_urteil(p["title"], p.get("productType"), p["variants"])
         if vor["art"] in ("keine-klasse", "kein-netzgeraet"):
@@ -787,7 +796,8 @@ def selbsttest():
     t("plus ist kein US", variante_stecker("Plus Schwarz", "CJ-CJXX1234567-plus"), None)
     t("2 in 1 ist kein IN", variante_stecker("2 in 1 plug", "CJ-CJXX1234567"), None)
     t("Doppelkennung", variante_stecker("EU+US Stecker", ""), "MEHRFACH")
-    t("CH-Stecker = EU", variante_stecker("Weiss CH-Stecker", ""), "EU")
+    t("CH plug = China (CJ-Kürzel, 22.12.)", variante_stecker("Weiss", "CJBJMRMB00043-Purple 220V-CH Plug"), "CN")
+    t("Schweizer Stecker = EU", variante_stecker("Weiss Schweizer Stecker", ""), "EU")
     t("Euro-Stecker = EU", variante_stecker("Schwarz Euro-Stecker", ""), "EU")
     t("Universalstecker", variante_stecker("Universal-Stecker", ""), "MEHRFACH")
     t("CJ-Produktcode ohne Treffer", variante_stecker("Default Title", "CJ-CJUS1234567"), None)

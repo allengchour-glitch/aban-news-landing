@@ -43,7 +43,9 @@ DRY ist Standard: SCHARF=1 schreibt. NUR_HANDLE=… für einen Fall, CAP=… Ver
 import json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.environ.get("REPO", "/home/user/aban-news-landing"))
-from cj_stecker_pruefen import cj, cj_url                    # noqa: E402
+from cj_stecker_pruefen import cj, cj_url, sku_rest          # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import stecker_ch                                             # noqa: E402
 from cj_stecker_eu_varianten import farbe_deutsch            # noqa: E402
 from kollektionstexte_nachbessern import gql                 # noqa: E402
 from auswahl_fehlt_messen import stamm                       # noqa: E402
@@ -246,6 +248,18 @@ def plane(zeile):
             return None, f"EU-Stecker teurer ({preis(eu[0])} vs. {cmin_alle}) — Preis/EK müssten mit → Mensch"
         return {"p": p, "var": var, "optionen": [], "plan": [{"werte": (), "sku": eu[0]["variantSku"]}]}, None
     # 08.10.2026: Mehrdimensional (Farbe × Grösse …), Stecker-Teil gefiltert, Reste per KI mit harter Prüfung.
+    # 22.12.2026 Stecker-Tor (automation/lib/stecker_ch.py, wie die Importer): US/UK/AU/CN…-Varianten auch in Formen, die STECKER_TEIL
+    # nicht kennt («British rules», «220VUS», «China / …»), gar nicht erst anbieten.
+    codes = stecker_ch.codes_je_variante(p["title"], [[v.get("variantKey") or "", sku_rest(v.get("variantSku"))] for v in vs])
+    if any(stecker_ch.fremd(c) for c in codes):
+        rest = [(v, c) for v, c in zip(vs, codes) if not stecker_ch.fremd(c)]
+        if not rest:
+            return None, "nur Stecker, die in CH/LI nicht passen"
+        vs = [v for v, _ in sorted(rest, key=lambda x: x[1] != "EU")]
+        if len(vs) == 1:
+            if rest[0][1] != "EU" or preis(vs[0]) > cmin_alle * 1.15:
+                return None, "nach Stecker-Filter eine Variante ohne sicheren EU-Stecker / teurer → Mensch"
+            return {"p": p, "var": var, "optionen": [], "plan": [{"werte": (), "sku": vs[0]["variantSku"]}]}, None
     op, grund = plane_optionen(vs, p["title"], ki=uebersetze_ki if KI else None)
     if not op:
         return None, grund

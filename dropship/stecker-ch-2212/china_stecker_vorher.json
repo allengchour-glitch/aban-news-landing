@@ -1,0 +1,60 @@
+[
+ {
+  "id": "gid://shopify/Product/15506446418305",
+  "title": "Anion Gesichts-Dampfer",
+  "status": "ACTIVE",
+  "tags": [
+   "beauty",
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "haarstyling",
+   "pflege",
+   "sort-gesichtsdampfer-nanospray",
+   "varianten-nachgezogen-1025"
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "title": "Lila 220V",
+     "availableForSale": true
+    },
+    {
+     "title": "Rosa 220V",
+     "availableForSale": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "gid://shopify/Product/15510918857089",
+  "title": "Zuckerwattemaschine 500 W für Zuhause, Rosa oder Grün",
+  "status": "ACTIVE",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dropship",
+   "haushalt",
+   "kochen",
+   "kueche",
+   "rueckhol-0907",
+   "sort-kuechengeraete",
+   "sort-nudel-eis-snackmaschinen",
+   "varianten-nachgezogen-1025"
+  ],
+  "variants": {
+   "nodes": [
+    {
+     "title": "Rosa",
+     "availableForSale": true
+    },
+    {
+     "title": "Grün",
+     "availableForSale": true
+    }
+   ]
+  }
+ }
+]

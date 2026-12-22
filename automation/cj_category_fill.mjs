@@ -75,6 +75,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
 import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
+import { steckerTor } from './lib/stecker_ch.mjs';   // 22.12.2026: US/UK/AU/CN…-Stecker gar nicht anlegen, EU zuerst (data/stecker_ch_regel.json)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = bis zur Antwort der Edelmetallkontrolle nicht anlegen (dropship/SILBER-STAU-2112.md)
 import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
@@ -792,6 +793,10 @@ for(const [cat,label] of grp.cats){
      const dj=await cj(`/product/query?pid=${p.pid}`); await sleep(CJSLEEP);
      d=dj.data||{}; imgs=((d.productImageSet)||[]).filter(u=>/^https/.test(u)).slice(0,20);
      if(imgs.length<grp.minImg)continue;
+     // 🔌 22.12.2026 Stecker-Tor (automation/lib/stecker_ch.mjs): Varianten mit US/UK/AU/CN-Stecker raus, EU zuerst; nur falsche Stecker → nicht anlegen.
+     { const st=steckerTor([nm,d.productNameEn].filter(Boolean).join(' | '), d.variants, d.categoryName||p.categoryName||'');
+       if(st.sperre){ console.log('  ⛔ skip(stecker)', st.sperre, '|', nm.slice(0,60)); if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+       if(st.weg){ console.log('  🔌 stecker:', st.weg, 'fremde Variante(n) nicht angelegt |', nm.slice(0,50)); d.variants=st.varianten; d._steckerSku=st.einzelSku; } }
      if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'',d.description||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage (die Liste kann kürzer sein)
    }
    const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
@@ -930,7 +935,7 @@ for(const [cat,label] of grp.cats){
    // 09.10.2026: Platzhalter = Shopifys «Title / Default Title» (hasOnlyDefaultVariant) — «Variante / Standard» zeigte
    // der Kundin ein Wahlfeld mit einem Knopf (1'063 Produkte) und sperrte den Auswahl-Nachrüster aus.
    const productOptions=fash?fash.productOptions:[{name:'Title',values:[{name:'Default Title'}]}];
-   const variants=fash?fash.variants:[{optionValues:[{optionName:'Title',name:'Default Title'}],price:chf(p.sellPrice, versandGewicht(p.productWeight, p.packingWeight, p.variantWeight, d?.productWeight, d?.packingWeight, ...((d?.variants)||[]).map(x=>x.variantWeight))),inventoryItem:{sku:('CJ-'+p.pid).slice(0,70),tracked:false,cost:kosten(p.sellPrice, versandGewicht(p.productWeight, p.packingWeight, p.variantWeight, d?.productWeight, d?.packingWeight, ...((d?.variants)||[]).map(x=>x.variantWeight))),...gewicht(versandGewicht(p.productWeight, p.packingWeight, p.variantWeight, d?.productWeight, d?.packingWeight, ...((d?.variants)||[]).map(x=>x.variantWeight)))},inventoryPolicy:'CONTINUE'}];
+   const variants=fash?fash.variants:[{optionValues:[{optionName:'Title',name:'Default Title'}],price:chf(p.sellPrice, versandGewicht(p.productWeight, p.packingWeight, p.variantWeight, d?.productWeight, d?.packingWeight, ...((d?.variants)||[]).map(x=>x.variantWeight))),inventoryItem:{sku:('CJ-'+(d?._steckerSku||p.pid)).slice(0,70),tracked:false,cost:kosten(p.sellPrice, versandGewicht(p.productWeight, p.packingWeight, p.variantWeight, d?.productWeight, d?.packingWeight, ...((d?.variants)||[]).map(x=>x.variantWeight))),...gewicht(versandGewicht(p.productWeight, p.packingWeight, p.variantWeight, d?.productWeight, d?.packingWeight, ...((d?.variants)||[]).map(x=>x.variantWeight)))},inventoryPolicy:'CONTINUE'}];
    // ⛔ 08.09.2026 KORREKTUR: Das Tor hing an `!fash` — aber `buildFashion` liefert auch dann
    // ein Objekt, wenn CJ nur EINE Variante hat. Ein Rucksack und ein Smartwatch-Armband gelten
    // als Mode, bekamen genau eine Variante und versprachen im Text trotzdem «erhältlich in

@@ -69,8 +69,32 @@ def _gpt(bilder, text):
     return zweitmodell.chat_json(text, bilder, nummer_ab=0)   # Prompt zählt ab «Bild 0»
 
 
+def ohne_fremde_stecker(varianten):
+    """22.12.2026: Netzgeräte — Varianten mit US/UK/AU/CN…-Stecker kommen für CH/LI nie in die Auswahl (das Shop-Bild zeigt den Stecker nicht).
+    → (Varianten, einzige EU-Variante|None). Regeln: automation/lib/stecker_ch.py + data/stecker_ch_regel.json."""
+    import re
+    import sys
+    lib = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
+    if lib not in sys.path:
+        sys.path.insert(0, lib)
+    import stecker_ch
+    titel = next((v.get("variantNameEn") for v in varianten if v.get("variantNameEn")), "")
+    # der Variantenname beginnt mit dem Produktnamen; der Schlüssel am Ende gehört nicht in den Titel
+    rest = [re.sub(r"^CJ[A-Z]{2,10}\d{3,}(?:\d{2}[A-Z]{2})?", "", v.get("variantSku") or "").strip(" -_") for v in varianten]
+    codes = stecker_ch.codes_je_variante(titel, [[v.get("variantKey") or "", r] for v, r in zip(varianten, rest)])
+    if not any(stecker_ch.fremd(c) for c in codes):
+        return varianten, None
+    ok = [(v, c) for v, c in zip(varianten, codes) if not stecker_ch.fremd(c)]
+    return [v for v, _ in ok], (ok[0][0] if len(ok) == 1 and ok[0][1] == "EU" else None)
+
+
 def waehlen(shop_bild_url, varianten):
     """-> (variante, beleg) oder (None, grund). varianten = CJ variant/query-Liste."""
+    varianten, einzige = ohne_fremde_stecker(varianten)
+    if not varianten:
+        return None, "nur CJ-Varianten mit fremdem Stecker (passt nicht in CH/LI) — manuell prüfen"
+    if einzige:
+        return einzige, f"einzige CJ-Variante mit EU-Stecker ({einzige.get('variantKey')})"
     kand = [v for v in varianten if v.get("variantImage")][:MAX_KANDIDATEN]
     if len(kand) < 2:
         return None, f"Bildvergleich unmöglich: nur {len(kand)} CJ-Varianten mit Bild"

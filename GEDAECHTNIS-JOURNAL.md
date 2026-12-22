@@ -467,6 +467,11 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🔌 Netzstecker: 587 US/UK/AU/China-Varianten aus 150 Produkten entfernt, Tor in allen Importern
+- Kaufbar waren fremde Stecker in 49 Produkten; EU steht jetzt vorn. 5 Produkte ohne EU-Stecker auf Entwurf (Ozon-Gerät UK, Heizunterlage US, Wand-Touch Israel, Gesichtsdampfer und Zuckerwattemaschine China). Bericht `dropship/stecker-ch-2212/BERICHT.md`, Rückweg `automation/cj_stecker_ch_heilen.py --zurueck`, 153 Sicherungen.
+- **Lehre: «CH» heisst bei CJ China, nicht Schweiz.** Der Bauer hatte es als passend gewertet, der Prüfer fand so 30 weitere Produkte. CJ-Kürzel wie «Sundial/Daily Rules» (Japan), «Medium Gauge» (China), «Beautiful Plug» (US) sind Steckerangaben.
+- Der Bestell-Automat schliesst fremde Stecker vor dem Bildvergleich aus. Wächter «STECKER-CH» täglich. Offen: Akku-Rasierer 16811576557959 und 68 Fälle in `unklar.tsv` nach 00:00 UTC bei CJ prüfen; «EU» kann Schuko sein (passt nicht in jede CH-Dose), aus den Daten nicht erkennbar; laufende category_fill-Prozesse haben das Tor erst nach dem Neustart.
+
 ## 2026-12-22 · ⏰ Index: Kontingent läuft ab dem letzten Klick des Betreibers (gestern 16:24)
 - Klick «Indexierung beantragen» bleibt bei ihm (keine Google-Schnittstelle für normale Seiten, sein PC «MSI» gibt keinen Ordner für Cloud-Sitzungen frei). Neu: tägliche Erinnerung 16:26 Zürich, schweigt bei gesetztem Haken. Die 10 Adressen von heute gingen per IndexNow an Bing (HTTP 200).
 - #1062: CJ hat versandt, seit 10:38 UTC erfüllt (EQKPT8613756083YQ).

@@ -165,3 +165,65 @@ KAT = {
  "7415431": ("", "Home & Garden > Decor", "kueche", ""),
  "0960135": ("", "", "kueche", ""),
 }
+
+# --- Runde 2: Meldungen des Probelaufs 11:50 UTC und Fehler aus 48 zufälligen «ok»-Produkten
+n("4306823", "Kurzes Tunikakleid in Weiss mit weiten Ärmeln", "Ein kurzes, luftiges Tunikakleid in Weiss für Strand und Sommertage. Es hat weite, halblange Ärmel, einen V-Ausschnitt und durchbrochene Zierbänder. Vorne schliesst es mit Knöpfen.",
+  ["Aus Rayon-Jacquard", "Knopfleiste vorne", "Weite Ärmel", "Einheitsgrösse, etwa 200 g leicht"], "Kurzes, luftiges Tunikakleid in Weiss mit Knopfleiste, weiten Ärmeln und Zierbändern, Einheitsgrösse.")
+n("3801991", "Mauspad XL aus Stoff, 70 × 30 oder 90 × 30 cm", "Eine grosse Unterlage, auf der Tastatur und Maus nebeneinander Platz haben. Die Oberseite ist aus weichem Stoff mit gedruckten Tastenzeichen, der Rand ist umnäht.",
+  ["700 × 300 mm oder 900 × 300 mm", "3 mm dick", "Rutschfest, zusammenrollbar", "Einseitig bedruckt"], "Grosses Mauspad aus weichem Stoff für Tastatur und Maus, 3 mm dick, 700 × 300 oder 900 × 300 mm.")
+n("3998599", "Schreiblernhefte für Kinder mit Rillen und Stift", "Übungshefte, in denen Kinder Buchstaben, Zahlen und Formen nachfahren. Vertiefte Rillen führen den Stift über die Linie. Die Hefte sind auf Englisch und mit Spirale gebunden.",
+  ["Vertiefte Rillen zum Nachfahren", "Dazu ein Stift", "10 Ersatzminen und eine Griffhilfe", "Motive für das Vorschulalter"], "Englische Übungshefte für Kinder mit vertieften Rillen zum Nachfahren von Buchstaben und Zahlen, mit Stift und 10 Minen.")
+n("5330567", "Magnetische Messerleiste aus Bambus", "Eine Leiste aus Bambus für die Küchenwand, an der Messer und Schere griffbereit hängen. Der Magnet sitzt verdeckt im Holz, die Klingen berühren nur Bambus. Die gezeigten Messer sind nicht dabei.",
+  ["Aus Bambus mit sichtbarer Maserung", "Oberfläche lackiert", "Abriebfest", "Für die Wand"], "Magnetische Messerleiste aus Bambus für die Küchenwand, lackiert, ohne Messer geliefert.")
+n("7028743", "3D-Mauspad mit Hunde-Motiv und Handauflage")
+n("7290887", "Umhängetasche aus Rindsleder für Herren", "Eine schmale Ledertasche, die du quer über Brust oder Rücken trägst. Der Reissverschluss läuft über die ganze Breite, innen ist Platz für Handy, Portemonnaie und ein kleines Tablet.",
+  ["Aus Rindsleder", "Futter aus Polyester und Baumwolle", "36 × 17 × 10 cm", "Fach für Geräte bis 8 Zoll"], "Schmale Umhängetasche für Herren aus Rindsleder mit Reissverschluss, 36 × 17 × 10 cm, Fach für Geräte bis 8 Zoll.")
+n("7684103", "Rundes Dekokissen in Ballform, 25 cm")
+n("9906567", "Brusttasche aus Polyester mit Schultergurt")
+n("0791303", "Kleine gesteppte Tasche mit Reissverschluss", "Eine kleine, quadratische Tasche aus gestepptem Stoff. Sie ordnet Kosmetik, Hygieneartikel, Kabel oder Kleingeld in der Handtasche und schliesst mit einem Reissverschluss.",
+  ["Aussen Textilgewebe, innen Polyester", "Gesteppte Oberfläche", "Weiss, Rosa, Mint oder mit Hasenmotiv", "Nur etwa 50 g schwer"], "Kleine, gesteppte Tasche mit Reissverschluss für Kosmetik und Kleinteile, Weiss, Rosa, Mint oder mit Hasenmotiv.")
+n("7562759", "Vase aus Naturmarmor, 27 cm hoch")
+n("6095495", "Clutch mit Strasssteinen und Kette", "Eine kleine Abendtasche mit gesteppter Oberfläche. Auf der Klappe sitzen dicht an dicht glitzernde Strasssteine, getragen wird sie an der Kette oder in der Hand.",
+  ["Aus PU-Kunstleder", "Mit Strasssteinen besetzt", "Schwarz, Silber oder Gold", "Drei Grössen"], "Kleine Abendtasche aus Kunstleder mit Strasssteinen auf der Klappe und Kette, Schwarz, Silber oder Gold.")
+n("6685319", "Grosse Schultertasche für Damen aus Kunstleder", "Eine geräumige Shopper-Tasche für Büro und Einkauf. Die zwei Henkel sind lang genug für die Schulter, oben schliesst ein Reissverschluss. Innen gibt es Fächer für Handy und Ausweise.",
+  ["Aussen PU mit feiner Prägung", "Futter aus Polyester", "Zwei Henkel mit Schnallen", "Reissverschlussfach innen"], "Geräumige Schultertasche für Damen aus Kunstleder mit zwei Henkeln, Reissverschluss und Innenfächern.")
+n("0945159", "Besteck-Set aus Edelstahl, goldfarben")
+n("2485255", "Langes Neckholder-Kleid mit Palmenprint", "Ein langes Sommerkleid mit grossem Blätterdruck. Es wird im Nacken gebunden, der Ausschnitt ist tief und in der Mitte offen. Der weite Rock ist vorne geschlitzt.",
+  ["Ohne Ärmel, Neckholder", "Weiter, schwingender Rock", "Länge 119 bis 122 cm", "Taille 64 bis 78 cm", "Grössen S bis XL"], "Langes Sommerkleid mit Palmenprint, im Nacken gebunden, weiter Rock mit Schlitz, Grössen S bis XL.")
+n("6022407", "Kurzes Tweed-Kleid mit langärmliger Schleifenbluse")
+n("7791879", "Kurzes Sommerkleid mit gebundenen Trägern")
+n("9129607", "Isolierflasche aus Edelstahl, 600 bis 1500 ml", "Eine Trinkflasche mit doppelter, vakuumisolierter Wand für unterwegs. Der Schraubdeckel hat eine Schlaufe zum Tragen, die breite Öffnung lässt sich gut reinigen.",
+  ["Aus 304-Edelstahl, lackiert", "Dichtung aus Silikon", "600, 800, 1100 oder 1500 ml", "1100 ml: 8,7 × 27,8 cm"], "Vakuumisolierte Trinkflasche aus Edelstahl mit Trageschlaufe, 600, 800, 1100 oder 1500 ml, vier Farben.")
+n("0669703", "Gestrickter Poncho mit Kunstfellrand und Bommeln")
+n("1423367", "Poncho-Umhang mit Fransen und Ethno-Muster", "Ein weiter, vorne offener Umhang für kühle Tage. Das eingewebte geometrische Muster läuft über den ganzen Rücken, unten schliessen Fransen ab. Du legst ihn locker über Pullover oder Mantel.",
+  ["Aus Kaschmir-Imitat", "Offene Form ohne Knöpfe", "Fransen am Saum", "Etwa 300 g schwer"], "Weiter, offener Poncho-Umhang aus Kaschmir-Imitat mit geometrischem Muster und Fransen.")
+n("8485767", "Portemonnaie aus Rindsleder mit Prägung", "Ein langes Portemonnaie mit umlaufendem Reissverschluss und geprägtem Muster. Mit der Schlaufe trägst du es am Handgelenk. Innen haben Karten, Münzen und Noten ihren eigenen Platz.",
+  ["Aus echtem Rindsleder", "19,5 × 10 × 2,5 cm", "Münzfach und Kartenfächer", "Sechs Farben"], "Langes Portemonnaie aus Rindsleder mit Prägung, Reissverschluss und Handschlaufe, 19,5 × 10 × 2,5 cm.")
+n("7628551", "Handfächer aus Bambus mit Stickerei, 7 Zoll", "Ein klappbarer Handfächer für heisse Tage. Auf dem zarten Stoff sitzt ein gesticktes Motiv, die Stäbe sind aus Bambus und durchbrochen gearbeitet. Unten hängt eine Quaste.",
+  ["Gestell aus Bambus", "7 Zoll, rund 18 cm", "Von Hand gefertigt", "Sechs Motive zur Auswahl"], "Klappbarer Handfächer aus Bambus mit gesticktem Motiv und Quaste, 7 Zoll, sechs Motive.")
+n("9256967", "Kleine Reisetasche, 24 × 14,5 × 11 cm")
+n("7061511", "Gepunkteter Sofaüberzug aus Samt, rutschfest")
+n("8058375", "Stifterolle aus Canvas, 29 × 19,5 cm", "Ein weiches Etui zum Aufrollen. Stifte und Pinsel steckst du nebeneinander hinein, rollst alles zusammen und bindest es mit dem Band zu. In der Schultasche braucht es wenig Platz.",
+  ["Aus Canvas", "Ausgerollt 19,5 × 29 cm", "Mit Band zum Zubinden", "Etwa 50 g leicht"], "Stifterolle aus Canvas zum Aufrollen und Zubinden, ausgerollt 19,5 × 29 cm, für Stifte und Pinsel.")
+n("8831879", "Flanelldecke mit Druckmotiv, bis 150 × 200 cm")
+n("0877703", "Kurzes graues Neckholder-Kleid mit Cut-out")
+n("1290631", "Hundegeschirr aus Oxford-Gewebe mit Griff")
+n("6216967", "Stiftetui mit 3D-Motiv und grossem Fach")
+n("8897543", "Brusttasche für Herren mit verstellbarem Gurt")
+WORT.update({
+ "7028743": [("das ergonomische Mauspad mit Corgi-Design", "das ergonomische Mauspad mit Hunde-Motiv")],
+ "7684103": [("Das Kissen misst 25 × 25 cm", "Das ballförmige Kissen misst 25 × 25 cm")],
+ "6022407": [("Mit schmalen Trägern gefertigt", "Kleid in Tweed-Optik mit Bluse und Schleife")],
+ "7791879": [("und reicht bis zur mittleren Beinlänge", "und endet über dem Knie"), ("Mittlere Rocklänge", "Kurzer, weiter Rock")],
+ "0669703": [("dieses gestrickte Accessoire deinen Halsbereich", "dieser gestrickte Poncho Schultern und Rücken"), ("integrierten Pelzkragen", "Rand aus Kunstfell"), ("Mit Pelzkragen gefertigt", "Mit flauschigem Rand")],
+ "9256967": [("Das Modell ist in einer grossen Ausführung gehalten.", "Damit passt sie als Kulturtasche oder für Kleinteile in den Koffer.")],
+ "7061511": [("Polka-Dot-Velvet-Sitzkissenbezug aus weichem Baumwollvelvet.", "Gepunkteter Sofaüberzug aus weichem Baumwollsamt.")],
+ "0877703": [("Halter‑Ausschnitt betont die Schultern", "Im Nacken gekreuzte Träger")],
+ "1290631": [("Das Gurtband besteht", "Das Geschirr besteht"), ("Das Produkt wird als einzelnes Gurtband geliefert.", "Geliefert wird ein Geschirr.")],
+ "8897543": [("Das Aussenmaterial ist Derm.", "")],
+})
+FEHLALARM2 = {"9372295": "ausgestanzte Blumen sind zu sehen", "7321607": "Lautsprecher in Baseball-Form", "1986183": "endet am Knie, «kurz» vertretbar"}
+KAT.update({
+ "2485255": ("aa-1-4", "Apparel & Accessories > Clothing > Dresses", "kategorie-rock rock", "kategorie-kleid"),
+ "4306823": ("aa-1-4", "Apparel & Accessories > Clothing > Dresses", "", "kategorie-kleid"),
+})
