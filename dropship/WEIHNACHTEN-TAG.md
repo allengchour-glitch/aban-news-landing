@@ -1,6 +1,6 @@
-# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-12-21 22:13 UTC
+# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-12-22 23:44 UTC
 
-Aktiv mit Tag: 530 · verdient (Weihnachtswort im Titel): 457 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 73
+Aktiv mit Tag: 529 · verdient (Weihnachtswort im Titel): 455 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 74
 
 Regel: `data/weihnachten_tag_regel.json`.
 
@@ -78,6 +78,7 @@ Regel: `data/weihnachten_tag_regel.json`.
 - Plüsch Kuh mit Stimme 25 cm — Spielzeug & Spiele (`plusch-kuh-mit-stimme-25-cm-fga41678`)
 - Plüsch Tiger weiss 23 cm — Spielzeug & Spiele (`plusch-tiger-weiss-23-cm-fga49280`)
 - Plüsch Bär — Spielzeug & Spiele (`plusch-bar-fga81023`)
+- Plüsch-Kissenbezug mit Blumen- und Vogelmotiv, 43 × 43 cm — Wohnen & Deko (`weihnachtskissenbezug-712320`)
 - Damen-Rundhalspullover mit Tiermotiv, locker geschnitten — Damenmode (`kapuzenpullover-mit-weihnachtsmuster-fur-damen-612600`)
 - Geschenkbox mit 16 Anhängern, 6 PVC-Figuren und 2 Plüschpuppen — Spielzeug & Spiele (`geschenkbox-mit-16-anhangern-6-pvc-figuren-und-630500`)
 - Digitale LuxeStyle Geschenkkarte per E-Mail — Geschenkkarte (`luxestyle-gutschein`)

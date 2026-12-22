@@ -48,3 +48,4 @@ gid://shopify/Product/16815721283975	Geschenkbox mit Salzbeutel und Aufkleber
 gid://shopify/Product/16816960766343	Wasserbasierter Aquarellmarker
 gid://shopify/Product/16817345495431	Display-Halterung für VR
 gid://shopify/Product/16818561155463	Futterbehälter für Tiernahrung
+gid://shopify/Product/16822339305863	3D-Holzpuzzle Segelhotel Dubai

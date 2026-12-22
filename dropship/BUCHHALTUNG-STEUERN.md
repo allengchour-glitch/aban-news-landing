@@ -72,3 +72,10 @@ Regel (Skill `fertiger-entwurf`): Die Sitzung bereitet ALLES vor; der Betreiber 
 
 Nichts bezahlen, nichts bei Behörden einreichen oder dort schreiben, keine Kundenmails, keine Zahlen erfinden («nicht gemessen» ist erlaubt). Jede Zeile hat einen Beleg oder trägt «Beleg fehlt».
 Änderungen an dieser Regel gehören hierher; die Routine liest dieses Dokument frisch bei jedem Lauf.
+
+## Belege Eldris, Dezember 2026 (vom Betreiber 22.12. geschickt; Original auch im Postfach, payments@eldris.ai 17. und 20.12.)
+Monatslauf 04.01.2027: beide als Ausgabe 17.12.2026 in `extern_2026.json` prüfen (keine Umsatzsteuer ausgewiesen, Aussteller EldrisAi OÜ, Estland → zählt zur Bezugsteuer-Schwelle).
+| Rechnung | Betrag | Wofür |
+|---|---|---|
+| EPR-INV-EYBG7U9Y-20261217 | EUR 235.00 | Verpackung DE, jährlich; Portal: Abdeckung bis 31.12.2027 (Rechnung nennt 17.12.2027) |
+| YPNJRVER-0200 | GBP 234.95 | GPSR DE: einmalig 195.00 + erster Monat 39.95; danach 39.95/Monat ab 17.01.2027, jederzeit auf Periodenende kündbar |
