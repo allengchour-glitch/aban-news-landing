@@ -1,5 +1,5 @@
 {
- "zeit_utc": "2026-12-21T23:01:38Z",
+ "zeit_utc": "2026-12-22T02:04:12Z",
  "dienste": {
   "elevenlabs": {
    "status": "fehlt",
@@ -13,15 +13,22 @@
    "zeile": "ELEVENLABS: fehlt"
   },
   "heygen": {
-   "status": "fehlt",
-   "http": 401,
-   "grund": "unauthorized",
-   "meldung": "Unauthorized",
-   "stufe": 0,
-   "letzter_bekannter": "fehlt",
-   "seit_utc": "2026-12-21T18:13:11Z",
-   "bereit_gemeldet_utc": null,
-   "zeile": "HEYGEN: fehlt"
+   "status": "da",
+   "http": 200,
+   "kennzahlen": {
+    "billing_type": "wallet",
+    "guthaben": 0.06,
+    "einheit": "USD",
+    "nachladen": false,
+    "unter_mindest": true,
+    "probe_clip": false,
+    "warum": "API-Guthaben unter 5 (Mindestguthaben für einen Probe-Clip)"
+   },
+   "stufe": 2,
+   "letzter_bekannter": "da",
+   "seit_utc": "2026-12-22T02:04:12Z",
+   "bereit_gemeldet_utc": "2026-12-22T02:04:12Z",
+   "zeile": "HEYGEN: da · API-Guthaben 0.06 USD (unter 5 für einen Probe-Clip) → nur auflisten"
   },
   "azure": {
    "status": "abgelehnt",

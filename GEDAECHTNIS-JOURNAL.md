@@ -20,6 +20,13 @@
 
 
 
+## 📢 22.12.2026 früh: Google-Neustart ohne Herrenuhren, Social-Tor, Medien-Eingang als Routine (2026-12-22)
+- **Google-Entwurf** (`dropship/ADS-NEUSTART-2612.md`): 4 Produkte/19 Varianten; beide Herrenuhren gestrichen (Verdacht Design-Nähe). Entwürfe gültig bis 23.12. 00:44 UTC, nichts freigegeben. Drei Shoptexte nach CJ-Datenblatt berichtigt.
+- **Social-Tor** (`automation/data/social_tor.json`, `lib/social_tor.mjs`, `social_tor.py`): Heilversprechen, Mikrostrom, Klingen, Kostüme sperren in den Postern. `lib/familie_abstand.mjs`: höchstens 1 Video je Produktfamilie pro Tag und Kanal, 2 in 3 Tagen; prüft nur NEUE Slots. Lehre: «reel ready = 0» ist kein Mangel an Bau, sondern der Vorlauf belegt jedes fertige Reel sofort.
+- **«Thermobeker»** (Groq-Titel, niederländisch) in 3 Produkten berichtigt (Sicherung `dropship/_thermobecher_sicherung_2212.json`); YouTube-Slot 30.12. 15:05 UTC zurückgezogen, weil der Fehler im Video eingebrannt war und das Material ein Fremdlogo trägt.
+- **Medien-Eingang** läuft 11:38/18:38 Zürich (trig_01SBbkRb4RHofW3hu9PyHgVH). ElevenLabs fehlt noch; HeyGen da, USD 0.06, kein Clip. Erste Listenseite: 50 Digital Twins (es gibt mehr), davon 26 Hochformat mit Avatar III; 9 deutsche Stimmen. Vormerkung Look Melina e33bb5643adb4ad7a6e154d803e9543b, Silvia 15141bd577c043cea1d58609abf55a74 (noch nicht angesehen); Stimme Nele 194c5c7896e849139df58b34b05b6a7c, Katrin e32ccd1dc38247e8b0106c2d927f45e2.
+- `seo_kollektion_suchbegriff.py`: «chf» traf «rutschfest» → Grenze danach; beide neuen Selbsttests täglich.
+
 ## 🌙 21.12.2026 spät: Limit-Stopp und Wiederaufnahme, Mail-/Social-Runde, Suchtexte Welle 1, Musik, CJ-Reserve, Merchant, Teppich (2026-12-21)
 - **Limit und Übergabe** (`docs/UEBERGABE-CODEX-2112.md`): Bei 99 % Wochenlimit alle 9 Workflows gestoppt (~19:15 UTC), um ~22:10 UTC wieder aufgenommen (8). Lehre: Ein Stopp lässt Halbfertiges uncommittet im Arbeitsbaum, Codex sieht es nicht; die Übergabe nennt darum Objekte zum Nachprüfen, Rückbau-Termine und was nur Claude kann (Routinen feuern nur in die Claude-Sitzung).
 - **Mail-Runde** (`dropship/MAIL-RUNDE-2112.md`): LUCID- und IOSS-Nummer noch nicht da; Eldris-Produktliste bis 24.12. im Portal (keine Bestätigung). Die Fortura-NAS-Meldung «neue Anmeldung» war sehr wahrscheinlich der eigene Lagerabgleich (IP im selben Netz wie der Cloud-Ausgang 160.79.106.x, Standort USA): erst IP mit unserem Ausgang vergleichen, dann alarmieren.
