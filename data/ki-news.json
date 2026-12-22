@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T11:44:56Z",
+ "stand": "2026-12-22T11:28:12Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,75 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "BKA greift durch: Minderjähriger baut mit KI Darknet-Marktplatz für Drogenhandel",
-   "u": "https://www.golem.de/news/bka-greift-durch-minderjaehriger-baut-mit-ki-darknet-marktplatz-fuer-drogenhandel-2612-216601.html",
-   "q": "Golem",
-   "d": "2026-12-21T11:27:01Z",
-   "s": "Der Prime Market genannte Marktplatz hatte zuletzt 11.000 Kundenkonten. Doch im September ist der Betreiber mit den eingezahlten Kryptowerten abgetaucht. (Darknet, Server)",
-   "sprache": "de"
-  },
-  {
-   "t": "Mit Unterstützung Bayerns: Telekom will in Bayern KI-Gigafactory bauen",
-   "u": "https://www.golem.de/news/mit-unterstuetzung-bayerns-telekom-will-in-bayern-ki-gigafactory-bauen-2612-216602.html",
-   "q": "Golem",
-   "d": "2026-12-21T11:13:01Z",
-   "s": "Auf einem alten Kasernengelände in Schweinfurt soll ein KI-Rechenzentrum entstehen. Finale Planungen zur Kapazität fehlen noch. (KI, Telekom)",
-   "sprache": "de"
-  },
-  {
-   "t": "Meine Psychotherapeutin, die KI und ich: Warum ich mein Seelenleben keinem Algorithmus anvertrauen will",
-   "u": "https://t3n.de/news/meine-psychotherapeutin-die-ki-und-ich-warum-ich-mein-seelenleben-keinem-algorithmus-anvertrauen-will-1778572/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Opus 5.6 und Sonnet 5.6 sind da: Für wen sich die neuen Claude-Modelle lohnen",
+   "u": "https://t3n.de/news/opus-5-6-und-sonnet-5-6-sind-da-fuer-wen-sich-die-neuen-claude-modelle-lohnen-1779694/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-21T10:45:26Z",
-   "s": "Die Psychotherapeutin, die Patientin und die KI in einer Sitzung: Was soll da schon schiefgehen, fragt sich unsere Kolumnistin. weiterlesen auf t3n.de",
+   "d": "2026-12-22T11:00:36Z",
+   "s": "Nach der Veröffentlichung der Vorgängermodelle im September hat Anthropic jetzt zwei neue Versionen auf den Markt gebracht. Laut unabhängigen Tests sind sie sehr leistungsfähig – aber auch langsam und…",
    "sprache": "de"
   },
   {
-   "t": "Shopping mit KI: Warum der Wettbewerb schon vor dem Warenkorb beginnt",
-   "u": "https://t3n.de/news/shopping-mit-ki-warum-der-wettbewerb-schon-vor-dem-warenkorb-beginnt-1779201/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-21T10:30:08Z",
-   "s": "Gut die Hälfte der Onlinekäufer:innen in Deutschland hat schon mit KI nach Produkten gesucht. Den Einkauf an einen Assistenten abzugeben, können sich deutlich wweiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "Telekom will erste KI-Gigafactory in Bayern bauen",
-   "u": "https://www.heise.de/news/Telekom-will-erste-KI-Gigafactory-in-Bayern-bauen-11567894.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "heise+ | Was KI-Agentenschwärme gefährlich macht",
+   "u": "https://www.heise.de/hintergrund/Was-KI-Agentenschwaerme-gefaehrlich-macht-11537930.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
    "q": "heise",
-   "d": "2026-12-21T10:23:00Z",
-   "s": "Andeutungen gab es lange, nun steht fest: Die erste KI-Gigafactory der Telekom wird im bayerischen Schweinfurt gebaut.",
+   "d": "2026-12-22T11:00:00Z",
+   "s": "KI-Agenten tun im Schwarm Dinge, auf die alleine keiner käme – auch gefährliche. IT-Systeme sollten daher für Schwarmüberfälle gewappnet sein.",
    "sprache": "de"
   },
   {
-   "t": "heise-Angebot: c’t-Webinar: Copilot kann mehr als chatten – Microsofts KI ausreizen",
-   "u": "https://www.heise.de/news/c-t-Webinar-Copilot-kann-mehr-als-chatten-Microsofts-KI-ausreizen-11560919.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "heise-Angebot: IT-Psychologie im Change-Management – wie Technologie Verhalten prägt",
+   "u": "https://www.heise.de/news/IT-Psychologie-im-Change-Management-wie-Technologie-Verhalten-praegt-11548309.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-21T07:00:00Z",
-   "s": "Wer Copilot nur für schnelle Antworten nutzt, verschenkt nützliche Funktionen. Das Webinar zeigt Vorlagen, Teamarbeit und Arbeitsbereiche.",
+   "d": "2026-12-22T11:00:00Z",
+   "s": "KI-Einführung, Security und Technostress bringen klassisches Change-Management an Grenzen. Ab dem 11.02.27 lernen Teilnehmende im Classroom, damit umzugehen.",
    "sprache": "de"
   },
   {
-   "t": "In India, astrology apps have overtaken dating apps, with a boost from AI",
-   "u": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-21T01:00:00Z",
-   "s": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
+   "t": "KI Unternehmensplanung: SAP will in Milliardenübernahme Pigment kaufen",
+   "u": "https://www.golem.de/news/ki-unternehmensplanung-sap-will-in-milliardenuebernahme-pigment-kaufen-2612-216647.html",
+   "q": "Golem",
+   "d": "2026-12-22T10:47:01Z",
+   "s": "Mit der Übernahme von Pigment holt sich SAP eine KI-native Plattform ins Haus, die per Agenten und MCP-Server besser Daten außerhalb der SAP-Welt zusammenführt. (SAP, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "AI in science: 5 existential questions, answered",
+   "u": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-22T10:00:00Z",
+   "s": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with …",
    "sprache": "en"
   },
   {
-   "t": "‘Dune’ director says ‘there’s no AI in the film’",
-   "u": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+   "t": "Exportkontrollen für KI-Chips: Europa soll bei neuen US-Chipkontrollen mitmachen",
+   "u": "https://www.golem.de/news/exportkontrollen-fuer-ki-chips-europa-soll-bei-neuen-us-chipkontrollen-mitmachen-2612-216638.html",
+   "q": "Golem",
+   "d": "2026-12-22T08:40:01Z",
+   "s": "Ein neues Gesetzespaket soll China in der KI-Entwicklung beschränken. China und die EU kündigen Widerstand gegen die Auflagen an. (KI, Nvidia)",
+   "sprache": "de"
+  },
+  {
+   "t": "Muse Network: Meta lässt KI-Agenten miteinander kommunizieren – welche Vorteile das hat",
+   "u": "https://t3n.de/news/muse-network-ki-agenten-kommunizieren-miteinander-1779673/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-22T08:00:27Z",
+   "s": "Meta will, dass KI-Agenten miteinander kommunizieren, um dir und deinen engen Kontakten Aufgaben abzugeben. Dafür startet das Unternehmen jetzt das Muse Network. Welche Funktionen die KI-Agenten dadur…",
+   "sprache": "de"
+  },
+  {
+   "t": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+   "u": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
    "q": "TechCrunch AI",
-   "d": "2026-12-20T21:48:42Z",
-   "s": "\"If it replaces human creativity, then there's a problem.\"",
+   "d": "2026-12-21T21:55:48Z",
+   "s": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
    "sprache": "en"
   },
   {
-   "t": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-   "u": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-   "q": "Google AI",
-   "d": "2026-12-18T16:00:00Z",
-   "s": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
+   "t": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+   "u": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-21T21:35:40Z",
+   "s": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+   "sprache": "en"
+  },
+  {
+   "t": "Why biologists sense an AI reckoning ahead",
+   "u": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-21T19:26:41Z",
+   "s": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific con…",
    "sprache": "en"
   }
  ]
