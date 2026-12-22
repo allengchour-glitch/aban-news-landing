@@ -301,7 +301,7 @@ Kopie des Zustands): Digital Twin + avatar_iii geht, avatar_iv dort «nicht die 
 - Ein 402 nach dem Vermerk bleibt möglich, wenn der genannte Preis nicht stimmt. HeyGen belastet dann nichts; der Vermerk bleibt
   trotzdem (Löschen nur auf Wort des Betreibers).
 - Azure-Schlüssel in der Umgebung antwortet 401 (Karte 4 auf der Betreiber-Seite).
-- Routine noch nicht angelegt (macht die Sitzung); Vorschlag zweimal täglich, z. B. 07:17 und 19:17 Uhr Zürich.
+- Routine angelegt am 22.12. 01:03 UTC: `trig_01SBbkRb4RHofW3hu9PyHgVH`, täglich 11:38 und 18:38 Uhr Zürich.
 - Suno-Abo: verlängert es sich am 20.01.2027, `PRO_BIS` und `ABO_BELEG` in `tools/medien_eingang.py` nach Sicht der Quittung
   nachtragen; bis dahin landen später erstellte Lieder bei «von Hand prüfen».
 - HeyGen-Wallet: Die echte Antwort (21.12.) trägt `auto_reload: {"enabled": false}` = aus. Die Form «fehlt/null = nicht

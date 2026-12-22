@@ -303,6 +303,8 @@ PRUEFUNGEN = [
     ("MUSIK-INVENTAR", ["python3", "tools/musik_inventar.py"], "wache", "musik_inventar.py"),
     ("MUSIK-INVENTAR-TEST", ["python3", "tools/musik_inventar.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MUSIK-AUFNEHMEN-TEST", ["python3", "tools/musik_aufnehmen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("MEDIEN-EINGANG-TEST", ["python3", "tools/medien_eingang.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("SEO-KOLLEKTION-TOR-TEST", ["python3", "automation/seo_kollektion_suchbegriff.py", "--selbsttest"], "exit", "--selbsttest"),
     ("MUSIK-REICHT-TEST", ["python3", "automation/musik_reicht_test.py"], "exit", "_test.py"),
     ("MUSIK-WAHL-TEST", [NODE, "automation/lib/musik_wahl.mjs", "--selbsttest"], "exit", "--selbsttest"),
     # 21.12.2026 Metricool-Postzeiten (dropship/METRICOOL-AUTOMATIK-2112.md): social_vorlauf.py nimmt die Uhrzeiten neuer Slots aus dropship/metricool_schnappschuss.json (≤ 10 T alt,

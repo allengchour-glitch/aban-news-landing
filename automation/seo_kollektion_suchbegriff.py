@@ -40,7 +40,7 @@ SCHARF = os.environ.get("SCHARF") == "1"
 SIE = re.compile(r"\b(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres|Ihnen)\b")
 FLOSKEL = re.compile(r"leistungsstark|\bbeste[nrs]?\b|hochwertig|perfekt|beeindruck|träume|\btraum|\bideal|optimal|premium|"
                      r"luxus|luxuriös|\bdein|\bdeine", re.I)
-VERBOTEN = re.compile(r"chf|\d+[.,]\d0\b|schnell|express|bestseller|\btop\b|garantiert|gratis|kostenlos|\bsale\b|rabatt|"
+VERBOTEN = re.compile(r"chf(?![a-zäöü])|\d+[.,]\d0\b|schnell|express|bestseller|\btop\b|garantiert|gratis|kostenlos|\bsale\b|rabatt|"
                       r"heilt|wirkt|ß|!", re.I)
 MEDIZIN = re.compile(r"therapie|heil|schmerz|orthes|bandage|massage|hörgerät|cellulite", re.I)
 Q = "query($h:String!){c:collectionByHandle(handle:$h){id title seo{title description}}}"
@@ -205,7 +205,7 @@ def gql(q, v):
 """
 
 
-def _lauf(quelle, handles, liste, ledger=(), args=(), scharf=True, listentag=0, kopftag=None, schluss=""):
+def _lauf(quelle, handles, liste, ledger=(), args=(), scharf=True, listentag=0, kopftag=None, schluss="", wort="griffig"):
     """Kopie der Quelle in einem Wegwerf-Baum ausführen → (Exit, Schreibzugriffe, Ledger unverändert, Ausgabe).
     liste = [(handle oder ganzer Pfad, status)] | None; schluss = Zeile nach der Tabelle; ledger = [Alter in Tagen | Rohzeile]; listentag = Alter der Arbeitsliste in Tagen."""
     import subprocess, tempfile
@@ -219,7 +219,7 @@ def _lauf(quelle, handles, liste, ledger=(), args=(), scharf=True, listentag=0, 
         tsv = ["handle\tkeyword\tvolumen\tseo_titel\tseo_text"]
         for h in handles:
             tsv.append(f"{h}\tyogamatte\t100\tYogamatte für zuhause | LuxeStyle\t"
-                       "Yogamatte für Yoga und Pilates: in vielen Farben und Stärken, angenehm griffig, leicht zu rollen und gut verstaut. Für zuhause und Studio.")
+                       "Yogamatte für Yoga und Pilates: in vielen Farben und Stärken, angenehm " + wort + ", leicht zu rollen und gut verstaut. Für zuhause und Studio.")
         open(os.path.join(sem, "kollektion_seo_final_2026-01-01.tsv"), "w", encoding="utf-8").write("\n".join(tsv) + "\n")
         led = os.path.join(sem, "_seo_kollektion_ledger.tsv")
         zeilen = [z if isinstance(z, str) else f"{heute() - dt.timedelta(days=z)}\talt-{i}\tkw\tT\tX\tN\tok" for i, z in enumerate(ledger)]
@@ -270,6 +270,10 @@ def faelle(quelle):
     pruefe("FEHLER-Zeilen zählen mit", _lauf(quelle, ["a"], frei, ledger=[f"{heute()}\talt-{i}\tkw\tT\tX\tN\tFEHLER x" for i in range(5)]), 3, 0, "Wochendeckel")
     pruefe("Ledger unlesbar", _lauf(quelle, ["a"], frei, ledger=["kaputt\tz\tk\tT\tX\tN\tok"]), 3, 0, "Ledger unlesbar")
     pruefe("Trockenlauf: Tor nur gemeldet", _lauf(quelle, ["a"], None, scharf=False), 0, 0, "TOR:")
+    # «rutschfest» enthält «chf», ist aber kein Preis (22.12.); echte Preise bleiben verboten
+    pruefe("rutschfest ist kein Preis", _lauf(quelle, ["a"], frei, wort="rutschfest"), 0, 1)
+    pruefe("Preis «ab CHF 20»", _lauf(quelle, ["a"], frei, wort="ab CHF 20"), 0, 0, "verboten «CHF»")
+    pruefe("Preis «20chf»", _lauf(quelle, ["a"], frei, wort="20chf"), 0, 0, "verboten «chf»")
     # --zurueck muss auch ohne Liste und bei vollem Deckel gehen (Rückweg nie sperren); es hängt nichts ans Ledger
     rc, n, unv, aus = _lauf(quelle, ["a"], None, ledger=[0, 1, 2, 3, 4, 5], args=("--zurueck",))
     if (rc, n, unv) != (0, 6, True):
@@ -278,6 +282,8 @@ def faelle(quelle):
 
 
 MUTANTEN = [
+    ("chf ohne Wortgrenze danach", "chf(?![a-zäöü])", "chf"),
+    ("chf-Regel fehlt", "chf(?![a-zäöü])|", ""),
     ("Tor wird nicht beachtet", "    if SCHARF and sperre:\n", "    if False:\n"),
     ("fehlende Liste gilt als frei", "    if status is None:\n        gruende.append(", "    if status is None:\n        status = {}\n        (lambda x: x)("),
     ("Liste eines anderen Tages", 'if not text.startswith(f"# Google-Daten: Arbeitsliste {datum}\\n"):', "if False:"),
