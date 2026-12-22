@@ -9,7 +9,9 @@ from seo_autopilot import gql
 
 CID = 'gid://shopify/Collection/755393364359'
 SEITE = 'wanderziele-schweiz-2026'
-VERWANDT_FR = ''
+# FR-Gegenstück zum DE-Block «ls-verwandt», sonst verliert die FR-Seite den Link zur Übersicht
+VERWANDT_FR = '<!-- ls-verwandt --><p class="ls-verwandt-eltern">Vers la vue d\'ensemble : <a href="/fr/collections/sneaker-sportschuhe">Sneakers &amp; chaussures de sport</a></p><!-- /ls-verwandt -->'
+FUSS = '<hr><p><em>📅'  # Fusszeile der Ratgeberseite, der Link gehört davor
 
 ALT_BLOCK_AB = '<!-- ls-verwandt -->'
 
@@ -78,7 +80,7 @@ if __name__ == '__main__':
     rest = alt[alt.index(ALT_BLOCK_AB):] if ALT_BLOCK_AB in alt else ''
     neu = DE['body_html'] + rest
     fr = dict(FR)
-    fr['body_html'] = FR['body_html']
+    fr['body_html'] = FR['body_html'] + (VERWANDT_FR if rest else '')
     print(DE['meta_title'], '|', DE['meta_description'], '\n', neu)
     if '--scharf' not in sys.argv:
         raise SystemExit('Trockenlauf.')
@@ -88,8 +90,9 @@ if __name__ == '__main__':
     if os.path.exists(sich):
         raise SystemExit('Sicherung existiert schon.')
     assert 'wanderschuhe-trekking' not in seite['body'], 'Seite verlinkt schon'
+    assert seite['body'].count(FUSS) == 1, 'Fusszeile der Seite nicht gefunden'
     json.dump({'collection': col, 'fr': c['translatableResource']['translations'], 'seite': seite}, open(sich, 'w'), ensure_ascii=False, indent=1)
-    schreibe(neu, DE['meta_title'], DE['meta_description'], seite['id'], seite['body'] + '\n' + LINK_DE)
+    schreibe(neu, DE['meta_title'], DE['meta_description'], seite['id'], seite['body'].replace(FUSS, LINK_DE + FUSS))
     fr_schreiben(fr)
     c2, s2 = stand()
     k = c2['collection']

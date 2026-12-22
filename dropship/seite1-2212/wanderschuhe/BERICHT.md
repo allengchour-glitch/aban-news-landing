@@ -2,7 +2,8 @@
 
 ## Was die 1'381 Impressionen sind (GEMESSEN, Search Console 22.11.–19.12.)
 - Web-Suche, Handy, Schweiz, /collections/wanderschuhe-trekking; Darstellung PRODUCT_SNIPPETS (1'385 über alle Seiten der Anfrage).
-- Fast alles an drei Tagen: 16.12. 319 (Pos. 11,2), 17.12. 875 (10,1), 18.12. 188 (11,5); davor 2, danach 3 (19.–20.12., Pos. 22–48). 0 Klicks.
+- Fast alles an drei Tagen: 16.12. 319 (Pos. 11,2), 17.12. 875 (10,1), 18.12. 188 (11,5); 0 Klicks.
+- Prüfer 22.12.: auf wanderschuhe-trekking liegen ALLE 1'381 an diesen drei Tagen (316+870+186 = 1'372 aus der Schweiz, 9 aus acht anderen Ländern: ES, LT, BY, GB, IT, PT, BG, SI), an den übrigen 25 Tagen 0; dazu 4 Desktop-Impressionen auf herren-wanderschuhe (09., 13., 16., 19.12.).
 - Suchvolumen Google CH «wanderschuhe herren» (Keyword Planner über HYPD): 1'900/Mt im Mittel, Dez. 2025 880, Nov. 2026 1'300 = rund 30–60 Suchen/Tag.
   875 Impressionen an einem Tag können also keine gleichmässige echte Nachfrage sein. ANNAHME: automatisierte Abfragen oder ein kurzer Google-Test; Ursache nicht belegbar.
 - Live-SERP 22.12. (mobil, CH): wir sind nicht unter den ersten 10 (intersport, baechli, ochsnersport, tschümperlin, bergzeit, columbia, dosenbach, outdoor-guide, gq, salewa).
@@ -41,7 +42,12 @@ Die heutige Meta behauptet pauschal «rutschfeste Sohle für Damen und Herren» 
 
 ## Nachmessen
 05.01.2027 (14 T) und 19.01.2027 (28 T), gleiche Filter. Nicht gegen die 1'381 vergleichen, sondern gegen die Grundlinie ohne 16.–18.12.
-(«wanderschuhe herren»: 6 Impressionen in 25 Tagen); Warenkörbe der Seite mitzählen.
+(«wanderschuhe herren», wanderschuhe-trekking: 0 Impressionen in den übrigen 25 Tagen; herren-wanderschuhe 4 in 28 Tagen); Warenkörbe der Seite mitzählen.
+
+## Prüfer (22.12.)
+- Live-Reihenfolge = Ziel (Admin-API und Storefront über Firecrawl, erste 24 gleich), 24/24 vorn aktiv und kaufbar, kein Produkt in den Titel-Kontrollgruppen, Rückweg im Trockenlauf und mit nachgebautem Shop geprüft.
+- text_ab_2912.py nachgebessert: FR behält den Link zur Übersicht; Ratgeber-Link steht vor der Fusszeile statt dahinter. Schreibweg und Rückweg gegen einen nachgebauten Shop durchgespielt, live noch nie.
+- Datenblätter nur über den Shop-Text gelesen, nicht frisch bei CJ.
 
 ## Offen für den Titel-Lauf (nicht angefasst)
 - 645312 heisst «Bergwanderschuhe», ist laut Bild Gamaschen (Einheitsgrösse).

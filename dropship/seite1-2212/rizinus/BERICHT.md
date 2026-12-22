@@ -45,3 +45,10 @@ Summen je Seite enthalten anonymisierte Suchbegriffe, die in der Tabelle unten f
 - **05.01.2027** (Fenster 23.12.–05.01., abrufen ab 08.01.) und **19.01.2027** (23.12.–19.01., ab 22.01.): GSC, Dimension query+page, Filter page enthält «rizin».
 - Lesen: Ratgeber Position und Klicks bei «über nacht», «anleitung», «anwendung»; taucht das Produkt dort weiterhin kaum und der Ratgeber bei «kaufen/set» nicht auf?
 - Bei 9 Klicks in 28 Tagen ist eine Wirkung erst ab einer deutlichen Änderung erkennbar; Positionen sind das bessere Zeichen. Der Vergleich ist nicht rein, weil gewinner-2212 am selben Tag Texte geändert hat.
+
+## Unabhängige Prüfung 22.12.2026
+Nachgebessert mit `pruefung_nachbesserung.py`, zurückgelesen (DE+FR, Text = FAQ-Markup, 7 Fragen; `geschrieben.json` nachgeführt, `zurueck.py` geht weiter auf den Stand vor allem):
+- Sprungziel `#ueber-nacht`: die Überschrift lag am Handy halb unter dem festen Kopf → Abstand nach oben ergänzt.
+- Widerspruch auf derselben Seite: FAQ «gut schliessen, damit er nicht verrutscht» gegen neuen Abschnitt «locker» → überall «locker».
+- Rückweg offline gegen einen nachgebildeten Shop durchgespielt: alle Texte, Titel, FR-Meta und Weiterleitung wie in `sicherung.json`.
+- Offen (älter, nicht aus dieser Spur): die italienische Fassung des Wickels ist veraltet und nennt «in cotone», «lavabile», «non ti servono … asciugamani» ohne Beleg, dazu Links auf Entwürfe.
