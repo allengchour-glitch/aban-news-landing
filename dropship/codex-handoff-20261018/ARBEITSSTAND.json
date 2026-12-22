@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 515,
-  "updatedAt": "2026-12-21T20:39:16Z",
+  "revision": 516,
+  "updatedAt": "2026-12-22T07:34:40Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -97668,5 +97668,276 @@
     ],
     "correction": "R514. Rückstellung allein kann Löschung und Ersatz auslösen. 3/3 lokal reproduziert. Termine unverändert.",
     "operationalChanges": false
+  },
+  "addendum516": {
+    "run": "R516",
+    "at": "2026-12-22T07:34:40Z",
+    "manual": false,
+    "KAUFZIEL_20261220": {
+      "status": "OFFEN",
+      "createdAfter": "2026-12-20T08:38:20Z",
+      "checkedThrough": "2026-12-22T07:00:00Z",
+      "windowComplete": true,
+      "firstMatch": null,
+      "check": "Keine Bestellung im streng begrenzten Fenster, Shopify CREATED_AT aufsteigend, hasNextPage=false."
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/c3345db15fcf4b1186a19fcdb01307807e95a6be/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261222.md",
+    "claudeReceipt": "unbekannt",
+    "LX1059": "PAID UNFULFILLED, 1 × fortura-59774. Kein Versandbeleg. Nur lesend weiterprüfen.",
+    "dailyRead": {
+      "date": "2026-12-22",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 15.–21.12. Teilfenster",
+        "ADS-KAUFWEG",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Klaviyo beide UNAUTHORIZED",
+        "CJ-EU DE 68513061208455 Zugriff fehlt",
+        "FOTOTASSE-CH",
+        "DNS 4/4"
+      ],
+      "noRepeat": true
+    },
+    "SEO_KAUFWEG": {
+      "targetsBefore": 2,
+      "targetsAfter": 2,
+      "fr": [
+        {
+          "product": "16789755593095",
+          "variant": "68513061208455",
+          "url": "https://luxestyle.ch/fr/products/business-armbanduhr-mechanisch-wasserdicht-30-666240?variant=68513061208455",
+          "added": 16,
+          "chf": "26.90",
+          "merchant": "FREE_LISTINGS CH approved, FR Suchtext und Farbe übernommen",
+          "de": "Bestätigung für vier Felder erfragt, keine Änderung"
+        },
+        {
+          "product": "15449425445249",
+          "variant": "55881714696577",
+          "url": "https://luxestyle.ch/fr/products/3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264?variant=55881714696577",
+          "added": 15,
+          "chf": "22.90",
+          "filterOnly": {
+            "variant": "55881714991489",
+            "chf": "14.90",
+            "photo": "gemeinsames Galeriefoto"
+          }
+        }
+      ],
+      "readback": "Shopify + mobil ok. Preise, Bilder, FR noindex unverändert.",
+      "review": "ab 2026-12-30, 15.–21. gegen 23.–29.12. pro URL, CH und Quelle"
+    },
+    "VORLAUF": {
+      "brandId": 6227837,
+      "window": [
+        "2026-12-22",
+        "2026-12-29"
+      ],
+      "pending": {
+        "instagram": 23,
+        "facebook": 16,
+        "pinterest": 32,
+        "youtube": 16,
+        "tiktok": 23
+      },
+      "gaps": [
+        "threads 22.–29.12."
+      ],
+      "riskToday": [
+        {
+          "id": 471855663,
+          "uuid": "-6401218897244176234",
+          "t": "2026-12-22T08:05:00",
+          "s": "PUBLISHED",
+          "d": false,
+          "a": true,
+          "url": "https://www.tiktok.com/@luxestyle.ch/video/7722020910596771105",
+          "tag": "rueckhol-0907"
+        },
+        {
+          "id": 471855852,
+          "uuid": "8281548802147633133",
+          "t": "2026-12-22T13:05:00",
+          "s": "PENDING",
+          "d": false,
+          "a": true,
+          "tag": "rueckhol-0907"
+        },
+        {
+          "id": 471856059,
+          "uuid": "-2457400012466140472",
+          "t": "2026-12-22T20:05:00",
+          "s": "PENDING",
+          "d": false,
+          "a": true,
+          "tag": "rueckhol-0907"
+        }
+      ],
+      "filmPriceConflict": {
+        "uuid": "8281548802147633133",
+        "sha256": "5e1a44584037859865db1b988201e0314c78ecd107c9fe226eeb0674eb0b445d",
+        "issue": "Film und Text mit Filterpreis, kein Eingriff ohne Schutz und Einzelentscheid"
+      },
+      "muted": [
+        {
+          "t": "2026-12-23T08:05:00",
+          "id": 472112705,
+          "uuid": "-3534494556995893211",
+          "musicVolume": 39,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-23T13:05:00",
+          "id": 472178374,
+          "uuid": "-7732598163677822571",
+          "musicVolume": 60,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-24T13:05:00",
+          "id": 475099762,
+          "uuid": "-8179941818477559460",
+          "musicVolume": 100,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-24T20:05:00",
+          "id": 473369587,
+          "uuid": "-4525716560186355714",
+          "musicVolume": 73,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-25T08:05:00",
+          "id": 477348777,
+          "uuid": "2999842475070605355",
+          "musicVolume": 72,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-25T20:05:00",
+          "id": 474982375,
+          "uuid": "5275623989521107702",
+          "musicVolume": 99,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-26T08:05:00",
+          "id": 477597316,
+          "uuid": "4347104776607384047",
+          "musicVolume": 100,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-26T20:05:00",
+          "id": 476276312,
+          "uuid": "5726829391608368126",
+          "musicVolume": 54,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-27T20:05:00",
+          "id": 477441071,
+          "uuid": "-1764860382523341925",
+          "musicVolume": 74,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-29T08:05:00",
+          "id": 479558127,
+          "uuid": "4902884855346842644",
+          "musicVolume": 100,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-29T13:05:00",
+          "id": 479558881,
+          "uuid": "-50218621133698752",
+          "musicVolume": 46,
+          "originalVolume": 0
+        },
+        {
+          "t": "2026-12-29T20:05:00",
+          "id": 479655531,
+          "uuid": "6677557505237600945",
+          "musicVolume": 100,
+          "originalVolume": 0
+        }
+      ],
+      "youtubeNewIds": [
+        [
+          473150113,
+          "158368811686184697",
+          "2026-12-22T07:20:00",
+          479542727,
+          "2026-12-22T10:05:00"
+        ],
+        [
+          473150876,
+          "8500154127967863379",
+          "2026-12-23T07:20:00",
+          479542811,
+          "2026-12-23T10:05:00"
+        ],
+        [
+          473231166,
+          "-6830224771083779558",
+          "2026-12-24T07:20:00",
+          479542940,
+          "2026-12-24T10:05:00"
+        ],
+        [
+          473995942,
+          "4095088158512401109",
+          "2026-12-25T07:20:00",
+          479543041,
+          "2026-12-25T10:05:00"
+        ],
+        [
+          477617931,
+          "4378634270116823065",
+          "2026-12-26T07:20:00",
+          479543121,
+          "2026-12-26T10:05:00"
+        ],
+        [
+          477598463,
+          "8646577314441676938",
+          "2026-12-27T07:20:00",
+          479543244,
+          "2026-12-27T10:05:00"
+        ]
+      ],
+      "youtubeReused": "7125821336540038478 472341186 Uhr ERROR → 479544857 Kaffeemühle PENDING. Auslieferung der Uhr nicht belegt.",
+      "writes": 0
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-22",
+      "channel": "instagram",
+      "format": "Reel",
+      "subject": "Cascade",
+      "compare": "18.12. Wanduhr 112 Aufrufe Ø 3.165 s, Rosen 23 Ø 2.039 s, keine Speicherungen oder Teilungen. Impressionen unbekannt.",
+      "onlyChange": "Erster Einblender «Was hält den Tropfen?»",
+      "next": "Tagesabruf frühestens 72 h nach PUBLISHED",
+      "status": "Entwurf"
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R516.html",
+      "sha256Html": "6ac20bd09804bb0bf489e9e8e4806392e34f089dcd77f891f05e5a28086e023b",
+      "status": "A/B/C, Bildrechte und Filmabnahme fehlen"
+    },
+    "guards": {
+      "printfulTrackingFailed": "50916719284",
+      "printfulSyncSuccess": "50907417336",
+      "localTestsPassed": 40,
+      "deployed": false
+    },
+    "adsChanges": false,
+    "workflowChanges": false
   }
 }
