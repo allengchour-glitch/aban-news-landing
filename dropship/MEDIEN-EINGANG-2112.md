@@ -281,13 +281,13 @@ wirkungsgleich geworden. A6 prüft jetzt auch den Grund («kein API-Guthaben»);
 
 | Befund | Behebung | Selbsttest (rot ohne Behebung) |
 |---|---|---|
-| 1 (blockierend) Fester Auftrag mit `avatar_iv`, die gelistete Look-Sorte kann nur Avatar 6 → 400, Vermerk verbraucht | Engine kommt aus `supported_api_engines` des Looks; `--probe-clip` verlangt `--look` und `--engine`, liest den Look (GET) und vermerkt nur, wenn die Engine geht und die günstigste ist; «AUFTRAG:»-Zeile fertig; Routine filtert die Liste und fragt den Preis passend zur Engine | P16–P24, R14 (4) |
-| 2 Jede HeyGen-401 = «fehlt» | «fehlt» nur bei `error.code` = `unauthorized`, sonst «unklar»; gleich in der Gegenprobe | A11 (3) |
+| 1 (blockierend) Fester Auftrag mit `avatar_iv`, die gelistete Look-Sorte kann nur Avatar 6 → 400, Vermerk verbraucht | Engine kommt aus `supported_api_engines` des Looks; `--probe-clip` verlangt `--look` und `--engine`, liest den Look (GET) und vermerkt nur, wenn die Engine geht und die günstigste ist; «AUFTRAG:»-Zeile fertig; Routine filtert die Liste und fragt den Preis passend zur Engine | P16–P25, R14 (4) |
+| 2 Jede HeyGen-401 = «fehlt» | «fehlt» nur bei `error.code` = `unauthorized`, sonst «unklar»; gleich in der Gegenprobe | A11 (4) |
 
 Grenze: Ob HeyGen den Auftrag mit dieser Engine wirklich annimmt, zeigt erst der bezahlte Aufruf (nicht ausgeführt). Belegt sind
 `supported_api_engines` der echten Looks und die Doku (nicht gelistete Engine = 400).
 
-Selbsttest 234/234 grün · Mutation 135 von 135 Mutanten rot (voller Lauf 22.12.). Lese-Probe mit den echten Looks (GET, gegen eine
+Selbsttest 236/236 grün · Mutation 138 von 138 Mutanten rot (voller Lauf 22.12. nach der Gegenprüfung; sie ergänzte P24, P25, A11). Lese-Probe mit den echten Looks (GET, gegen eine
 Kopie des Zustands): Digital Twin + avatar_iii geht, avatar_iv dort «nicht die günstigste»; Foto-Avatar + avatar_iv «unterstützt
 … nicht». Guthaben 0.06 USD: `--probe-clip` Exit 4, kein Vermerk.
 
