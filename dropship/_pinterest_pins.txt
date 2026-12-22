@@ -148,3 +148,6 @@
 2026-12-21T16:12:14.384Z	manner-crazy-horse-leder-crossbody-tasche-613312	Herrenmode Schweiz	metricool:478835406	neu-eingetroffen	bild=roh
 2026-12-21T18:49:06.734Z	langarm-t-shirt-mit-farbblock-print-615800	Herrenmode Schweiz	metricool:479103702	neu-eingetroffen	bild=roh
 2026-12-21T22:05:28.271Z	pu-leder-kuchenmatte-45x75-cm-dd4013	Leder & Accessoires	metricool:479404800	neu-eingetroffen	bild=roh
+2026-12-22T00:23:44.823Z	schlichte-damenuhr-mit-mesh-armband-46f20c	Schmuck & Accessoires	metricool:479574352	damen-uhren	bild=roh
+2026-12-22T00:24:07.124Z	trinkbrunnen-fur-hunde-und-katzen-2-5-l-629200	Geschenkideen Schweiz	metricool:479574709	haustier-gadgets	bild=roh
+2026-12-22T00:24:48.025Z	knicklichter-mega-party-pack-fga33101	Wohnen & Deko	metricool:479575506	silvester-neujahr	bild=roh

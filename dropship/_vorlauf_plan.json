@@ -586,10 +586,12 @@
   "karussell-20261229T2015": {
    "basis_utc": "2026-12-29T20:15:00Z",
    "format": "karussell",
+   "letzter_versuch": "2026-12-22T00:24:54Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:24:54Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-29T20:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "karussell-20261230T2015": {
    "basis_utc": "2026-12-30T20:15:00Z",
@@ -1996,26 +1998,56 @@
   "pin-20261229T1340": {
    "basis_utc": "2026-12-29T13:40:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16800407683463",
+    "schlichte-damenuhr-mit-mesh-armband-46f20c"
+   ],
+   "letzter_versuch": "2026-12-22T00:23:19Z",
+   "mc_ids": [
+    479574352
+   ],
+   "reserviert_um": "2026-12-22T00:23:19Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T13:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261229T1610": {
    "basis_utc": "2026-12-29T16:10:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "pid:16820393673095",
+    "trinkbrunnen-fur-hunde-und-katzen-2-5-l"
+   ],
+   "letzter_versuch": "2026-12-22T00:23:51Z",
+   "mc_ids": [
+    479574709
+   ],
+   "reserviert_um": "2026-12-22T00:23:51Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T16:10:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261229T1840": {
    "basis_utc": "2026-12-29T18:40:00Z",
    "format": "pin",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "",
+   "handles": [
+    "knicklichter-mega-party-pack-fga33101",
+    "pid:15470072758657"
+   ],
+   "letzter_versuch": "2026-12-22T00:24:13Z",
+   "mc_ids": [
+    479575506
+   ],
+   "reserviert_um": "2026-12-22T00:24:13Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261229T2050": {
    "basis_utc": "2026-12-29T20:50:00Z",
@@ -3001,13 +3033,13 @@
   "reel_igfb-20261230T1715": {
    "basis_utc": "2026-12-30T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "rc=3: leiben ready für andere Netze\n\n⛔ Kein Post — Preis veraltet (Caption ab 30.90 ≠ live 32.90–34.90): bildreel-herren-fleecejacke-mit-reissverschlusstaschen-611300",
+   "grund": "Vorrat leer (00:23 UTC)",
    "letzter_versuch": "2026-12-22T00:23:11Z",
    "mc_ids": [],
    "reserviert_um": "2026-12-22T00:23:11Z",
-   "status": "reserviert",
+   "status": "offen",
    "termin_utc": "2026-12-30T17:15:00Z",
-   "versuche": 4
+   "versuche": 3
   },
   "reel_igfb-20261231T1115": {
    "basis_utc": "2026-12-31T11:15:00Z",
@@ -5713,6 +5745,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:23:11Z",
+ "stand": "2026-12-22T00:24:54Z",
  "version": 1
 }
