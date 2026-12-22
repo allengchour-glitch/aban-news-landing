@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-22T00:12:07Z",
+ "pruefer_stand": "2026-12-22T00:53:46Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (00:47 UTC)",
-   "letzter_versuch": "2026-12-22T00:46:57Z",
+   "grund": "Vorrat leer (00:52 UTC)",
+   "letzter_versuch": "2026-12-22T00:52:03Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:46:57Z",
+   "reserviert_um": "2026-12-22T00:52:03Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 1
@@ -3052,16 +3052,16 @@
   "reel_igfb-20261223T1915": {
    "basis_utc": "2026-12-23T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (00:42 UTC)",
+   "grund": "Vorrat leer (00:51 UTC)",
    "handle": "durchsichtiges-glas-honigglas-450-ml-372992",
    "handles": [
     "durchsichtiges-glas-honigglas-450-ml",
     "durchsichtiges-glas-honigglas-450-ml-372992",
     "pid:16819940327815"
    ],
-   "letzter_versuch": "2026-12-22T00:42:48Z",
+   "letzter_versuch": "2026-12-22T00:51:23Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:42:48Z",
+   "reserviert_um": "2026-12-22T00:51:23Z",
    "status": "offen",
    "termin_utc": "2026-12-23T19:15:00Z",
    "versuche": 2
@@ -4697,16 +4697,16 @@
   "tiktok-20261228T1905": {
    "basis_utc": "2026-12-28T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (00:43 UTC)",
+   "grund": "Vorrat leer (00:51 UTC)",
    "handle": "stapelbare-eierbox-in-u-form-916928",
    "handles": [
     "pid:16819962970503",
     "stapelbare-eierbox-in-u-form",
     "stapelbare-eierbox-in-u-form-916928"
    ],
-   "letzter_versuch": "2026-12-22T00:43:01Z",
+   "letzter_versuch": "2026-12-22T00:51:36Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:43:01Z",
+   "reserviert_um": "2026-12-22T00:51:36Z",
    "status": "offen",
    "termin_utc": "2026-12-28T19:05:00Z",
    "versuche": 0
@@ -5820,18 +5820,16 @@
   "youtube-20261229T1505": {
    "basis_utc": "2026-12-29T15:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "Vorrat leer (00:52 UTC)",
    "handle": "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
    "handles": [
     "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
     "pid:15450856096129"
    ],
-   "letzter_versuch": "2026-12-22T00:17:24Z",
-   "mc_ids": [
-    479568210
-   ],
-   "reserviert_um": "2026-12-22T00:17:24Z",
-   "status": "geplant",
+   "letzter_versuch": "2026-12-22T00:51:50Z",
+   "mc_ids": [],
+   "reserviert_um": "2026-12-22T00:51:50Z",
+   "status": "offen",
    "termin_utc": "2026-12-29T15:05:00Z",
    "versuche": 1
   },
@@ -5857,18 +5855,16 @@
   "youtube-20261230T1505": {
    "basis_utc": "2026-12-30T15:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "verschwunden [479568974]",
    "handle": "3d-eye-beauty-instrument-9a4df7",
    "handles": [
     "3d-eye-beauty-instrument-9a4df7",
     "pid:15450853966209"
    ],
    "letzter_versuch": "2026-12-22T00:18:09Z",
-   "mc_ids": [
-    479568974
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T00:18:09Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-30T15:05:00Z",
    "versuche": 1
   },
@@ -5951,7 +5947,7 @@
   "youtube-20270102T0905": {
    "basis_utc": "2027-01-02T09:05:00Z",
    "format": "youtube",
-   "grund": "",
+   "grund": "verschwunden [479570751]",
    "handle": "2-in-1-damenrasierer-fur-korper-bikinizone-623600",
    "handles": [
     "2-in-1-damenrasierer-fur-korper-bikinizone",
@@ -5959,11 +5955,9 @@
     "pid:15450848657793"
    ],
    "letzter_versuch": "2026-12-22T00:19:56Z",
-   "mc_ids": [
-    479570751
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T00:19:56Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-02T09:05:00Z",
    "versuche": 1
   },
@@ -6033,6 +6027,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:47:07Z",
+ "stand": "2026-12-22T00:53:46Z",
  "version": 1
 }
