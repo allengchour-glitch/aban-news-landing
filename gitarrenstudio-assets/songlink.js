@@ -37,24 +37,28 @@ window.Songlink=(()=>{
       </form>
       <p role="status" id="slMeldung" hidden></p>
       <div id="slTitel" hidden>
-        <div id="slBild"></div>
+        <div class="vbOriginal"><div id="slBild"></div>
         <div class="slZeile">
-          <a id="slOriginal" target="_blank" rel="noopener noreferrer">Zum Original ↗</a>
+          <a id="slOriginal" target="_blank" rel="noopener noreferrer">Auf YouTube</a>
           <button type="button" id="slZu">Schliessen</button>
         </div>
         <div id="slWieder" class="slZeile">
           <label>Ab Sekunde <input type="number" id="slVon" min="0" max="86400" step="1" value="0"></label>
-          <button type="button" id="slTeil">15 Sekunden üben</button>
+          <select id="slDauer" aria-label="Länge der Übestelle"><option value="5">5 s</option><option value="10">10 s</option><option value="15" selected>15 s</option><option value="30">30 s</option></select>
+          <button type="button" id="slTeil">Wiederholen</button>
         </div>
-        <p id="slTipp"></p>
+        </div>
+        <div id="slVergleich" hidden></div>
+        <div class="vbPuls"><p id="slTipp"></p>
         <div class="slZeile">
           <button type="button" id="slTap">Puls mittippen</button>
           <output id="slTempo" aria-live="polite"></output>
           <button type="button" id="slBeat" hidden>Beat üben</button>
-        </div>
+        </div></div>
       </div>
       <div id="slStimme"></div>`;
     const $=id=>box.querySelector('#sl'+id);
+    const vergleich=window.Vorbild?.init($('Vergleich'));
     let worker,timer,quelle,taps=[],bpm=0,spielt=false;
     const melde=text=>{$('Meldung').hidden=!text;$('Meldung').textContent=text};
     const stimme=window.Vorsingen?.init($('Stimme'),{
@@ -68,6 +72,10 @@ window.Songlink=(()=>{
       $('Beat').textContent='Beat üben';
     }
     function abbrechen(){
+      vergleich?.loeschen();
+      box.querySelector('form').hidden=false;
+      $('Vergleich').hidden=true;
+      $('Titel').classList.remove('vbVideo');
       stimme?.abbrechen();
       clearTimeout(timer);
       worker?.terminate();worker=null;
@@ -83,7 +91,7 @@ window.Songlink=(()=>{
       const rahmen=document.createElement('iframe');
       const u=new URL('https://www.youtube-nocookie.com/embed/'+quelle.video);
       if(start)u.searchParams.set('start',start);
-      if(ausschnitt)u.searchParams.set('end',start+15);
+      if(ausschnitt)u.searchParams.set('end',start+Number($('Dauer').value));
       u.searchParams.set('playsinline',1);
       rahmen.src=u.href;
       rahmen.title='YouTube zum Mitspielen';
@@ -95,12 +103,18 @@ window.Songlink=(()=>{
       quelle=q;
       $('Titel').hidden=false;
       $('Original').href=q.url;
+      $('Original').textContent=q.video?'Auf YouTube':'Zum Original';
       $('Wieder').hidden=!q.video;
+      $('Zu').textContent='Schliessen';
       if(q.video){
+        box.querySelector('form').hidden=true;
+        $('Titel').classList.add('vbVideo');
+        $('Vergleich').hidden=!vergleich;
+        $('Zu').textContent='Link wechseln';
         $('Von').value=q.start;
         einbetten(q.start);
       }
-      $('Tipp').textContent='Hör eine kurze Stelle und tippe viermal mit. Für Tabs singst oder spielst du die Melodie selbst vor oder wählst eine Audiodatei. Der Link allein gibt die Tonspur nicht zur Analyse frei.';
+      $('Tipp').textContent=q.video?'Viermal im Puls tippen, dann drei Kicks und eine Snare dazu üben.':'Hör eine kurze Stelle und tippe viermal mit. Für Tabs singst oder spielst du die Melodie selbst vor oder wählst eine Audiodatei. Der Link allein gibt die Tonspur nicht zur Analyse frei.';
     }
     function ladenLink(url){
       const fehler={
@@ -127,8 +141,9 @@ window.Songlink=(()=>{
     }
     const eingabe=$('Adresse');
     eingabe.addEventListener('input',abbrechen);
-    const video=new URL(location.href).searchParams.get('video');
-    if(video && /^[a-zA-Z0-9_-]{11}$/.test(video))eingabe.value='https://youtu.be/'+video;
+    const params=new URL(location.href).searchParams, video=params.get('video');
+    const youtube=video && /^[a-zA-Z0-9_-]{11}$/.test(video);
+    if(youtube)eingabe.value='https://youtu.be/'+video;
     box.querySelector('form').onsubmit=e=>{
       e.preventDefault();
       if(worker){abbrechen();return}
@@ -138,7 +153,12 @@ window.Songlink=(()=>{
       if(q.datei)ladenLink(q.datei);
       else zeigen(q);
     };
-    $('Zu').onclick=abbrechen;
+    // Nur eine gültige YouTube-ID im ausdrücklich verlinkten Vergleich.
+    // Für beliebige Adressen und die normale Link-Eingabe bleibt „Öffnen“ nötig.
+    if(params.get('stueck')==='eigen'&&params.get('vergleich')==='1'&&youtube){
+      zeigen(lesen('https://youtu.be/'+video));
+    }
+    $('Zu').onclick=()=>{abbrechen();eingabe.focus()};
     $('Teil').onclick=()=>{
       if(!$('Von').reportValidity())return;
       ende();einbetten(Number($('Von').value),true);
@@ -160,6 +180,7 @@ window.Songlink=(()=>{
       $('Beat').hidden=!bpm;
     };
     $('Beat').onclick=async()=>{
+      vergleich?.stoppen();
       if(spielt){ende();return}
       spielt=true;
       $('Beat').textContent='Stopp';

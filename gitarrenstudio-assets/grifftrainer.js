@@ -602,6 +602,6 @@ window.GriffTrainer=(()=>{
   if(akkorde.includes(link)||erlaubt(reihe))window.addEventListener('load',()=>{
     if(!document.querySelector('dialog[open]'))anzeigen(link,reihe);
   },{once:true});
-  return Object.freeze({binden:f=>{studio=f},lektion,mikro,anzeigen,eingang,kurz,sicherheit,
+  return Object.freeze({form:k=>Object.hasOwn(form,k)?form[k]:null,binden:f=>{studio=f},lektion,mikro,anzeigen,eingang,kurz,sicherheit,
     get offen(){return box.open},get ausgabe(){return !!laut||performance.now()<warte}});
 })();

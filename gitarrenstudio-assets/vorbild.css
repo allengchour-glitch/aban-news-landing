@@ -1,0 +1,51 @@
+/* Vergleich von Original, Griff und Anschlag im Musikraum. */
+#stuecke:has(#musikraum:not([hidden]) #slTitel.vbVideo) #stLiveTabs{display:none}
+#slVergleich:has(#vbStart[aria-pressed=true]) #vbInfo{display:none}
+#slTitel.vbVideo{display:grid;gap:14px;align-items:start}
+#slTitel.vbVideo>*{min-width:0}
+#slVergleich{display:grid;gap:10px}
+#slVergleich .vbKopf,#slVergleich .vbTasten,#slVergleich .vbWahl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#slVergleich .vbKopf strong{font-size:19px;letter-spacing:-.035em}
+#vbLive,#vbArt{color:var(--mrMint);font-size:12px;font-weight:700}
+#slVergleich .vbTasten button{flex:1;font-weight:720;white-space:normal;padding:6px 9px;line-height:1.3}
+#mrLink :is(#vbStart,#vbSpielen){background:var(--green);color:#14200e}
+#mrLink #vbStart[aria-pressed=true]{background:#ffbda7}
+#slVergleich .vbWahl{border-top:1px solid var(--mrRand);padding-top:12px;font-size:13px}
+#mrLink #vbWahl{flex:1;min-width:145px;max-width:100%}
+#mrLink #slVergleich p{margin:0}
+#mrLink #vbStatus{color:#ffe1b4}
+#slVergleich details{font-size:13px}
+#slVergleich summary{cursor:pointer;color:#95b2ab}
+#mrLink #vbErgebnis{border:1px solid #35584d;background:#162720;display:grid;gap:9px;border-radius:15px;padding:12px;min-width:0}
+#vbSaiten{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#mrLink #vbSaiten button{display:grid;justify-items:center;gap:3px;background:#0e1916;border-radius:9px;font-weight:650;padding:7px 0;color:#c5d8cc}
+#mrLink #vbSaiten button span{font-size:11px}
+#mrLink #vbSaiten button b{font-size:18px;color:#bcfa92}
+#mrLink #vbSaiten button:disabled{opacity:.45}
+#vbSpur{display:flex;flex-wrap:wrap;gap:5px}
+#mrLink #vbSpur button{font-weight:700;color:var(--mrMint);min-height:38px}
+#mrLink #vbSpur button:last-child{border:1px solid var(--mrMint)}
+#vbHand{position:relative;isolation:isolate;aspect-ratio:1.75;overflow:hidden;border-radius:11px;min-height:155px}
+#mrLink #vbHand #griffOrte button{background:transparent;min-height:0;padding:0;gap:0}
+#mrLink #vbUeben[aria-pressed=true]{color:var(--mrMint);background:#244c47}
+#mrLink #slWieder label{flex:1;display:flex;align-items:center;gap:5px;white-space:nowrap}
+#slWieder #slVon{width:68px}
+#mrLink #slWieder{gap:6px}
+#mrLink .vbPuls{border-top:1px solid var(--mrRand);grid-column:1/-1}
+@media(min-width:900px){
+ #stuecke:has(#musikraum:not([hidden]) #slTitel.vbVideo:not([hidden])){width:min(1100px,calc(100vw - 36px))}
+ #stuecke #musikraum:has(#slTitel.vbVideo){max-width:none}
+ #slTitel.vbVideo{grid-template-columns:1.35fr 1fr;gap:16px}
+ #slTitel.vbVideo .vbOriginal{position:sticky;top:80px}
+}
+@media(max-width:490px){
+ #slTitel.vbVideo{gap:12px}
+ #mrLink #slWieder button{flex:1;padding-inline:6px}
+ #mrLink #slWieder input{height:41px}
+ #slVergleich .vbKopf strong{font-size:16px}
+ #slVergleich .vbTasten button{font-size:13px}
+ #mrLink #vbErgebnis{padding:9px}
+}
+@media(max-width:374px){
+ #mrLink #slWieder button{min-width:100%}
+}
