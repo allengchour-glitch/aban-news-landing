@@ -1,74 +1,147 @@
-/* Neon Jump · Kampagne: Regeln. Läuft ohne Browser, feste Schritte von 1/60 s, alles hängt nur an Zustand und Eingabe. y zeigt nach oben. */
+/* Neon Jump · Kampagne: Regeln. Läuft ohne Browser in festen Schritten von 1/60 s; alles hängt nur an Zustand und Eingabe.
+   y zeigt nach oben, ein Held ist von der Mitte aus HW breit und HH hoch. */
 (function (root, f) { if (typeof module === "object" && module.exports) module.exports = f(); else root.JumpKern = f(); })(typeof window === "object" ? window : globalThis, function () {
   "use strict";
-  var DT = 1 / 60, HW = 0.4, HH = 0.7, LAUF = 11.5, ACC = 95, LUFT = 62, REIB = 90, GRAV = 54, SPRUNG = 19.4, SPRUNG2 = 17.6, FALL = -27, WAND = -5.5, DASH = 26, DASHT = 0.17, SCHIENE = 17, FANG = 1.05, BPM = 112, TAKT = 60 / BPM * 4;
-  function lage(p, t) { /* Ort bewegter Dinge */ if (!p.mv) return [p.x, p.y]; var m = p.mv, w = (t / m.per + (m.off || 0)) * 6.28318; return m.kreis ? [p.x + Math.cos(w) * m.kreis, p.y + Math.sin(w) * m.kreis] : [p.x + Math.sin(w) * (m.dx || 0), p.y + Math.sin(w) * (m.dy || 0)]; }
-  function an(p, t) { /* Taktplatten: Gruppe 0 und 1 wechseln sich ab, 0,35 s überlappend */ if (p.takt === undefined) return true; var f = (t % (2 * TAKT)) / TAKT; f = p.takt ? (f + 1) % 2 : f; return f < 1.16; }
+  var DT = 1 / 60, HW = 0.4, HH = 0.7, LAUF = 11.5, ACC = 95, LUFT = 62, REIB = 90, GRAV = 54, SPRUNG = 19.4, SPRUNG2 = 17.6, FALL = -27, GLEIT = -4.6, WAND = -5.5, DASH = 26, DASHT = 0.17, SCHIENE = 17, FANG = 1.05, BPM = 112, TAKT = 60 / BPM * 4;
+
+  /* ---------- Orte, die nur von der Zeit abhängen ---------- */
+  function lage(p, t) { if (!p.mv) return [p.x, p.y]; var m = p.mv, w = (t / m.per + (m.off || 0)) * 6.28318; return m.kreis ? [p.x + Math.cos(w) * m.kreis, p.y + Math.sin(w) * m.kreis] : [p.x + Math.sin(w) * (m.dx || 0), p.y + Math.sin(w) * (m.dy || 0)]; }
+  /* Taktplatten: Gruppe 0 und 1 wechseln sich ab, etwa 0,35 s überlappend */
+  function an(p, t) { if (p.takt === undefined) return true; var f = (t % (2 * TAKT)) / TAKT; f = p.takt ? (f + 1) % 2 : f; return f < 1.16; }
   function laserAn(l, t) { var f = ((t / l.per + (l.off || 0)) % 1 + 1) % 1; return f < l.teil; }
-  function punkt(r, k) { return [r.a[0] + (r.b[0] - r.a[0]) * k, r.a[1] + (r.b[1] - r.a[1]) * k + Math.sin(k * Math.PI) * r.arch]; }
-  function held(L, i) { return { x: L.start[0] + i * 1.4, y: L.start[1] + HH, vx: 0, vy: 0, gr: 0, coy: 0, buf: 0, jumps: 0, dash: 0, dashOk: 1, dashD: 1, cd: 0, r: -1, rt: 0, rl: 0, wand: 0, wl: 0, dir: 1, tot: 0, blase: 0, ziel: 0, frei: 0, auf: -1, halt: 0, tode: 0 }; }
-  function neu(L, zwei) { return { t: 0, h: zwei ? [held(L, 0), held(L, 1)] : [held(L, 0)], kern: [], muenz: {}, n: 0, weg: {}, br: {}, orb: {}, tor: {}, met: {}, ck: [L.start[0], L.start[1]], ckn: -1, impuls: {}, boss: L.boss ? { x: L.boss.x, hp: L.boss.hp, max: L.boss.hp, st: 0, an: 0, tot: 0 } : null, ev: [], tode: 0, aus: 0, won: false, geh: 0 }; }
+  /* Gegner: krabbler und igel laufen hin und her, flatter schweben. Ergebnis [x, y der Mitte, Richtung] */
+  function gegner(o, t) { if (o.mv) { var q = lage(o, t); return [q[0], q[1], -1]; } if (!o.w) return [o.x, o.y + 0.5, -1]; var f = ((t * o.v / (2 * o.w) + (o.off || 0)) % 1 + 1) % 1; return [o.x + o.w * (f < 0.5 ? f * 2 : 2 - f * 2), o.y + 0.5, f < 0.5 ? 1 : -1]; }
+
+  /* ---------- Lichtschienen: gleichmässig abgetastete Kurven ---------- */
+  function punkt(r, k) { var s = r.s, n = s.length / 2 - 1, u = Math.max(0, Math.min(1, k)) * n, i = Math.min(n - 1, Math.floor(u)), f = u - i; return [s[i * 2] + (s[i * 2 + 2] - s[i * 2]) * f, s[i * 2 + 1] + (s[i * 2 + 3] - s[i * 2 + 1]) * f]; }
+  function richtung(r, k) { var a = punkt(r, k - 0.6 / r.l), b = punkt(r, k + 0.6 / r.l), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }
+  function taste(r) { if (r.s) return; /* aus a, b, arch oder einer Punktliste eine Kurve mit gleichen Abständen */
+    var p = r.pkt, i, l = [0]; if (!p) { p = []; for (i = 0; i <= 80; i++) { var k = i / 80; p.push([r.a[0] + (r.b[0] - r.a[0]) * k, r.a[1] + (r.b[1] - r.a[1]) * k + Math.sin(k * Math.PI) * r.arch]); } }
+    for (i = 1; i < p.length; i++) l.push(l[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); r.l = l[l.length - 1]; var n = Math.ceil(r.l / 0.5), s = [], j = 1; for (i = 0; i <= n; i++) { var z = r.l * i / n; while (j < p.length - 1 && l[j] < z) j++; var f = (z - l[j - 1]) / (l[j] - l[j - 1] || 1); s.push(p[j - 1][0] + (p[j][0] - p[j - 1][0]) * f, p[j - 1][1] + (p[j][1] - p[j - 1][1]) * f); }
+    r.s = s; r.a = [s[0], s[1]]; r.b = [s[s.length - 2], s[s.length - 1]];
+  }
+
+  /* ---------- Zustand ---------- */
+  function held(L, i) { return { x: L.start[0] + (L.auto ? 0 : i * 1.4), y: L.start[1] + HH, vx: 0, vy: 0, gr: 0, coy: 0, buf: 0, jumps: 0, dash: 0, dashOk: 1, dashD: 1, cd: 0, r: -1, rt: 0, rl: 0, wand: 0, wl: 0, dir: 1, tot: 0, blase: 0, ziel: 0, frei: 0, auf: -1, halt: 0, tode: 0, gl: 0, sp: [], sk: 0, tz: 0, vor: 0, hl: 0, dop: 0 }; }
+  function neu(L, zwei) { return { t: 0, h: zwei ? [held(L, 0), held(L, 1)] : [held(L, 0)], kern: [], muenz: {}, n: 0, weg: {}, br: {}, orb: {}, tor: {}, met: {}, geg: {}, ck: [L.start[0], L.start[1]], ckn: -1, impuls: {}, boss: L.boss ? { x: L.boss.x, hp: L.boss.hp, max: L.boss.hp, st: 0, an: 0, tot: 0 } : null, ev: [], tode: 0, aus: 0, won: false, geh: 0 }; }
   function fest(L, st, k) { var p = L.p[k]; if (p.br && st.br[k] < 0) return false; if (p.glas && st.weg[k]) return false; if (p.tor !== undefined && st.tor[p.tor]) return false; return an(p, st.t); }
   function trifft(x, y, p, q) { return x + HW > q[0] && x - HW < q[0] + p.w && y + HH > q[1] - p.h && y - HH < q[1]; }
-  function nahe(L, x) { var b = L.eimer[Math.max(0, Math.min(L.eimer.length - 1, Math.floor((x + 20) / 10)))]; return b || []; }
-  function tod(L, st, i, w) { var h = st.h[i]; if (h.frei > 0 || h.tot > 0 || h.blase || st.won) return; st.ev.push({ k: "tod", i: i, x: h.x, y: h.y, w: w }); st.tode++; h.tode++; h.r = -1; h.vx = h.vy = 0; h.dash = 0; h.tot = 0.55; }
-  function zurueck(L, st, i) { var h = st.h[i]; h.x = st.ck[0] + (st.h.length > 1 ? i * 1.2 - 0.6 : 0); h.y = st.ck[1] + HH + 0.02; h.vx = h.vy = 0; h.tot = 0; h.blase = 0; h.frei = 1; h.dashOk = 1; h.jumps = 0; h.r = -1; h.dash = 0; h.auf = -1; st.ev.push({ k: "zurueck", i: i, x: h.x, y: h.y }); }
-  function allesZurueck(L, st) { st.br = {}; st.orb = {}; st.met = {}; if (st.boss && !st.boss.tot) { st.boss.x = Math.min(st.boss.x, st.ck[0] - 17); st.boss.st = 1.2; } }
-  /* ein Schritt. e[i] = {x:-1..1, s: Sprung gehalten, sn: Sprung neu, d: Dash neu} */
+  function nahe(L, x) { return L.eimer[Math.max(0, Math.min(L.eimer.length - 1, Math.floor((x + 20) / 10)))] || []; }
+  function tod(L, st, i, w) { var h = st.h[i]; if (h.frei > 0 || h.tot > 0 || h.blase || h.ziel || st.won) return; st.ev.push({ k: "tod", i: i, x: h.x, y: h.y, w: w }); st.tode++; h.tode++; h.r = -1; h.vx = h.vy = 0; h.dash = 0; h.gl = 0; h.tot = 0.55; }
+  function zurueck(L, st, i) { var h = st.h[i]; if (L.auto) { if (st.h.length < 2 || nurEiner(st, i)) { st.t = Math.max(0, (st.ck[0] - L.start[0]) / LAUF); st.ev.push({ k: "zeit", t: st.t }); } h.tz = naechster(L, st.t); h.vor = h.hl = h.dop = 0; } h.x = st.ck[0] + (st.h.length > 1 && !L.auto ? i * 1.2 - 0.6 : 0); h.y = st.ck[1] + HH + 0.02; h.vx = h.vy = 0; h.tot = 0; h.blase = 0; h.frei = 1; h.dashOk = 1; h.jumps = 0; h.r = -1; h.dash = 0; h.auf = -1; h.sp = []; h.sk = 0; st.ev.push({ k: "zurueck", i: i, x: h.x, y: h.y }); }
+  function nurEiner(st, i) { var o = st.h[1 - i]; return !o || o.ziel || i === 0; }
+  function naechster(L, t) { var n = 0, T = L.tanz || []; while (n < T.length && T[n][2] < t + 0.05) n++; return n; }
+  /* Musiklevel: jeder Tipp gehört zum nächsten Schritt. Zu früh wartet auf den Schlag, zu spät geht sofort los, bis 0,13 s danach. */
+  function takt(L, st, i, e) {
+    var h = st.h[i], T = L.tanz, aus = { x: 1, s: false, sn: false, d: false }, n = T[h.tz]; if (h.hl > 0 && h.hl < 9) h.hl--;
+    if (n && st.t > n[2] + 0.13 && !h.vor) { st.ev.push({ k: "daneben", i: i, x: h.x, y: h.y }); h.tz++; n = T[h.tz]; }
+    if ((e.sn || e.d) && !h.vor) { if (n && n[2] - st.t < 0.21) { h.vor = 1; var f = Math.abs(st.t - n[2]); st.ev.push({ k: "takt", i: i, g: f < 0.05 ? 2 : f < 0.1 ? 1 : 0, x: h.x, y: h.y, f: st.t - n[2] }); } else st.ev.push({ k: "leer", i: i, x: h.x, y: h.y }); }
+    if (h.vor && n && st.t >= n[2] - DT / 2) { h.vor = 0; h.tz++; if (n[1] === "d") aus.d = true; else { aus.sn = true; h.hl = n[1] === "s" ? 4 : 9; h.dop = n[1] === "D" ? 1 : 0; } }
+    aus.s = h.hl > 0; return aus;
+  }
+  function allesZurueck(L, st) { st.br = {}; st.orb = {}; st.met = {}; st.geg = {}; if (st.boss && !st.boss.tot) { st.boss.x = Math.min(st.boss.x, st.ck[0] - 17); st.boss.st = 1.2; } }
+
+  /* ein Schritt. e[i] = {x: -1..1, s: Sprung gehalten, sn: Sprung neu, d: Dash neu}; nur = i rechnet bloss diesen Helden (Netzspiel) */
   function schritt(L, st, e, nur) {
     var i, k, t0 = st.t, n = st.h.length; st.t += DT; if (!st.won) st.geh += DT;
-    for (k in st.br) if (st.br[k] > 0) { st.br[k] -= DT; if (st.br[k] <= 0) { st.br[k] = -2.6; st.ev.push({ k: "bricht", o: +k }); } } else if (st.br[k] < 0) { st.br[k] += DT; if (st.br[k] >= 0) { delete st.br[k]; } }
+    for (k in st.br) if (st.br[k] > 0) { st.br[k] -= DT; if (st.br[k] <= 0) { st.br[k] = -2.6; st.ev.push({ k: "bricht", o: +k }); } } else if (st.br[k] < 0) { st.br[k] += DT; if (st.br[k] >= 0) delete st.br[k]; }
     for (k in st.orb) { st.orb[k] -= DT; if (st.orb[k] <= 0) delete st.orb[k]; }
+    for (k in st.geg) if (st.geg[k] < 90) { st.geg[k] -= DT; if (st.geg[k] <= 0) { delete st.geg[k]; st.ev.push({ k: "gegnerda", o: +k }); } }
     for (i = 0; i < n; i++) if (nur === undefined || nur === i) lauf(L, st, i, e[i] || { x: 0 }, t0);
     if (nur === undefined || nur === 0) welt(L, st);
   }
+
   function lauf(L, st, i, e, t0) {
     var h = st.h[i], k, p, q, j, l = nahe(L, h.x), t = st.t, vor = [h.x, h.y - HH]; h.frei = Math.max(0, h.frei - DT); h.wl = Math.max(0, h.wl - DT); h.rl = Math.max(0, h.rl - DT); h.cd = Math.max(0, h.cd - DT);
-    if (h.tot > 0) { h.tot -= DT; if (h.tot <= 0) { var o = st.h[1 - i]; if (st.h.length > 1 && !(o.tot > 0) && !o.blase) { h.blase = 1; h.y = Math.max(h.y, o.y + 3); st.ev.push({ k: "blase", i: i, x: h.x, y: h.y }); } else { if (st.h.length > 1) zurueck(L, st, 1 - i); allesZurueck(L, st); zurueck(L, st, i); } } return; }
-    if (h.blase) { /* Lichtblase treibt zum Partner, Berührung befreit */ var a = st.h[1 - i], dx = a.x - h.x + (e.x || 0) * 3, dy = a.y + 1.6 - h.y; h.x += dx * DT * 1.5; h.y += dy * DT * 1.5; if (!a.blase && !(a.tot > 0) && Math.hypot(a.x - h.x, a.y - h.y) < 1.75) { h.blase = 0; h.vy = 12; h.vx = 0; h.frei = 1.2; h.jumps = 1; h.dashOk = 1; st.ev.push({ k: "befreit", i: i, x: h.x, y: h.y }); } return; }
+    if (h.tot > 0) { h.tot -= DT; if (h.tot <= 0) { var o = st.h[1 - i]; if (st.h.length > 1 && !(o.tot > 0) && !o.blase && !o.ziel) { h.blase = 1; h.y = Math.max(h.y, o.y + 3); st.ev.push({ k: "blase", i: i, x: h.x, y: h.y }); } else { if (st.h.length > 1 && !o.ziel) zurueck(L, st, 1 - i); allesZurueck(L, st); zurueck(L, st, i); } } return; }
+    if (h.blase) { /* Lichtblase treibt zum Partner, Berührung befreit */ var a = st.h[1 - i]; if (a.ziel) { zurueck(L, st, i); return; } var dx = a.x - h.x + (e.x || 0) * 3, dy = a.y + 1.6 - h.y; h.x += dx * DT * (L.auto ? 7 : 1.5); h.y += dy * DT * (L.auto ? 7 : 1.5); if (!a.blase && !(a.tot > 0) && (!L.auto || a.gr) && Math.hypot(a.x - h.x, a.y - h.y) < 1.75) { h.blase = 0; h.vy = 12; h.vx = 0; h.frei = 1.2; h.jumps = 1; h.dashOk = 1; h.sp = []; if (L.auto) { h.y = a.y; h.vy = 0; h.gr = 1; h.tz = naechster(L, st.t); h.vor = h.hl = 0; } st.ev.push({ k: "befreit", i: i, x: h.x, y: h.y }); } return; }
     if (st.won || h.ziel) { h.vx = 0; return; }
-    if (e.sn) h.buf = 0.12; else h.buf = Math.max(0, h.buf - DT);
-    /* Lichtschiene */
-    if (h.r >= 0) { var r = L.r[h.r];
-      if (h.buf > 0) { h.r = -1; h.rl = 0.35; h.vx = 13 * (r.b[0] > r.a[0] ? 1 : -1); h.vy = SPRUNG; h.jumps = 1; h.buf = 0; h.halt = 1; st.ev.push({ k: "ab", i: i, x: h.x, y: h.y }); }
-      else { var zw = st.h.length > 1 && st.h[1 - i].r === h.r ? 1.25 : 1; h.rt = Math.min(1, h.rt + SCHIENE * zw * DT / r.l); q = punkt(r, h.rt); h.vx = (q[0] - h.x) / DT; h.vy = (q[1] + HH - h.y) / DT; h.x = q[0]; h.y = q[1] + HH; h.gr = 0;
-        if (h.rt >= 1) { var ri = h.r; h.r = -1; h.rl = 0.35; h.vx = 12 * (r.b[0] > r.a[0] ? 1 : -1); h.vy = 4; h.jumps = 0; h.dashOk = 1; if (r.imp && !st.impuls[ri]) { st.impuls[ri] = 1; st.ev.push({ k: "impuls", i: i, o: ri, x: h.x, y: h.y }); if (st.boss && !st.boss.tot) { st.boss.hp--; st.boss.st = 1.8; st.boss.x -= 13; if (st.boss.hp <= 0) { st.boss.tot = 1; st.ev.push({ k: "bosstot", x: st.boss.x, y: h.y }); } else st.ev.push({ k: "bosstreffer", x: st.boss.x, y: h.y }); } } else st.ev.push({ k: "ende", i: i, x: h.x, y: h.y }); } }
-      sammeln(L, st, i, l); gefahr(L, st, i, l); return; }
-    /* mitfahren */
+    if (L.tanz) e = takt(L, st, i, e); if (e.sn) h.buf = L.tanz ? 0.2 : 0.12; else h.buf = Math.max(0, h.buf - DT);
+
+    /* Lichtschiene: gleitet von selbst, Sprung löst */
+    if (h.r >= 0) {
+      var r = L.r[h.r], tg = richtung(r, h.rt), nx = -tg[1], ny = tg[0]; if (r.b[0] < r.a[0]) { nx = -nx; ny = -ny; }
+      if (h.buf > 0) { var ri0 = r.b[0] > r.a[0] ? 1 : -1; h.r = -1; h.rl = 0.35; h.jumps = 1; h.buf = 0; h.halt = 1; if (ny > 0.55) { h.vx = 13 * ri0; h.vy = SPRUNG; } else { h.vx = nx * 13 + tg[0] * 7; h.vy = ny * 13 + tg[1] * 7; } st.ev.push({ k: "ab", i: i, x: h.x, y: h.y }); }
+      else {
+        var zw = st.h.length > 1 && st.h[1 - i].r === h.r ? 1.22 : 1; h.rt = Math.min(1, h.rt + (L.auto ? Math.max(6, LAUF + (L.start[0] + LAUF * st.t - h.x) * 4) / Math.max(0.35, tg[0]) : SCHIENE * (1 - 0.2 * tg[1]) * zw) * DT / r.l); q = punkt(r, h.rt); tg = richtung(r, h.rt); nx = -tg[1]; ny = tg[0]; if (r.b[0] < r.a[0]) { nx = -nx; ny = -ny; }
+        var X = q[0] + nx * HH, Y = q[1] + ny * HH; h.vx = (X - h.x) / DT; h.vy = (Y - h.y) / DT; h.x = X; h.y = Y; h.gr = 0;
+        if (h.rt >= 1) { var ri = h.r; h.r = -1; h.rl = 0.35; h.vx = 12 * (r.b[0] > r.a[0] ? 1 : -1); h.vy = 4; h.jumps = 0; h.dashOk = 1; if (r.imp && !st.impuls[ri]) impuls(L, st, i, ri); else st.ev.push({ k: "ende", i: i, x: h.x, y: h.y }); }
+      }
+      sammeln(L, st, i, l); feinde(L, st, i, l, e); gefahr(L, st, i, l); folge(L, st, i); return;
+    }
+
+    /* auf bewegten Platten mitfahren */
     if (h.auf >= 0 && h.gr) { p = L.p[h.auf]; if (p.mv) { var a0 = lage(p, t0), a1 = lage(p, t); h.x += a1[0] - a0[0]; h.y += a1[1] - a0[1]; } }
-    var ex = Math.max(-1, Math.min(1, e.x || 0)); if (Math.abs(ex) < 0.2) ex = 0; if (ex) h.dir = ex > 0 ? 1 : -1;
-    if (e.d && h.dashOk && h.cd <= 0) { h.dash = DASHT; h.dashD = h.dir; h.dashOk = 0; h.cd = 0.3; h.vy = 0; st.ev.push({ k: "dash", i: i, x: h.x, y: h.y, d: h.dir }); }
+    var ex = Math.max(-1, Math.min(1, e.x || 0)); if (Math.abs(ex) < 0.2) ex = 0; if (L.auto) { /* Musiklevel: läuft von selbst im Takt */ ex = 1; h.wand = 0; } if (ex && h.wl <= 0) h.dir = ex > 0 ? 1 : -1;
+    if (e.d && h.dashOk && h.cd <= 0) { if (h.wand) { h.dir = -h.wand; h.wand = 0; } h.dash = DASHT; h.dashD = h.dir; h.dashOk = 0; h.cd = 0.3; h.vy = 0; h.gl = 0; st.ev.push({ k: "dash", i: i, x: h.x, y: h.y, d: h.dir }); }
     if (h.dash > 0) { h.dash -= DT; h.vx = DASH * h.dashD; h.vy = 0; if (h.dash <= 0) h.vx = LAUF * 1.1 * h.dashD; }
     else {
-      var z = ex * LAUF, a2 = h.gr ? (ex ? ACC : REIB) : ex ? LUFT : 26; if (h.wl > 0) a2 *= 0.25; if (Math.abs(h.vx) > LAUF && ex * h.vx > 0) a2 = 12; if (h.vx < z) h.vx = Math.min(z, h.vx + a2 * DT); else h.vx = Math.max(z, h.vx - a2 * DT);
+      var z = ex * LAUF + (L.auto ? Math.max(-5, Math.min(7, (L.start[0] + LAUF * st.t - h.x) * 4)) : 0), a2 = h.gr ? (ex ? ACC : REIB) : ex ? LUFT : 26; if (h.wl > 0) a2 *= 0.25; if (Math.abs(h.vx) > LAUF && ex * h.vx > 0 && !L.auto) a2 = 12; if (h.vx < z) h.vx = Math.min(z, h.vx + a2 * DT); else h.vx = Math.max(z, h.vx - a2 * DT);
       var g = GRAV * (h.vy > 0 && !e.s && h.halt ? 2.1 : Math.abs(h.vy) < 3 && e.s ? 0.6 : 1); h.vy = Math.max(h.wand && h.vy < 0 && ex === h.wand ? WAND : FALL, h.vy - g * DT);
+      /* Gleiten: Sprung im Fallen halten, der Schal wird zum Segel */
+      var gl = L.gleiten && !h.gr && e.s && h.vy < GLEIT && !h.wand ? 1 : 0; if (gl) h.vy = Math.min(GLEIT, h.vy + 150 * DT); if (gl && !h.gl) st.ev.push({ k: "segel", i: i, x: h.x, y: h.y }); h.gl = gl || (h.gl && L.gleiten && e.s && !h.gr && h.vy < 6 ? 1 : 0);
     }
-    for (k = 0; k < l.length; k++) if (l[k].k === "w") { p = L.w[l[k].i]; if (h.x > p.x && h.x < p.x + p.w && h.y > p.y && h.y < p.y + p.h) { h.vx += p.ax * DT; if (p.ay && h.dash <= 0) { h.vy = Math.min(p.max || 13, h.vy + p.ay * DT); h.jumps = Math.min(h.jumps, 1); h.dashOk = 1; } } }
+    for (k = 0; k < l.length; k++) if (l[k].k === "w") { p = L.w[l[k].i]; if (h.x > p.x && h.x < p.x + p.w && h.y > p.y && h.y < p.y + p.h) { h.vx += p.ax * DT; if (p.ay && h.dash <= 0) { h.vy = Math.min((p.max || 13) + (h.gl ? 4 : 0), h.vy + p.ay * (h.gl ? 1.25 : 1) * DT); h.jumps = Math.min(h.jumps, 1); h.dashOk = 1; } } }
+
     h.coy = h.gr ? 0.1 : Math.max(0, h.coy - DT);
     if (h.buf > 0) {
       if (h.coy > 0) { h.vy = SPRUNG; h.jumps = 1; h.buf = h.coy = 0; h.halt = 1; h.dash = 0; st.ev.push({ k: "sprung", i: i, x: h.x, y: h.y }); }
       else if (h.wand) { h.vy = SPRUNG * 0.95; h.vx = -h.wand * 12.5; h.wl = 0.16; h.jumps = 1; h.buf = 0; h.halt = 1; h.dir = -h.wand; st.ev.push({ k: "wand", i: i, x: h.x, y: h.y, d: h.wand }); h.wand = 0; }
-      else if (h.jumps < 2) { h.vy = SPRUNG2; h.jumps = 2; h.buf = 0; h.halt = 1; h.dash = 0; if (ex && ex * h.vx < 0) h.vx = ex * 6; st.ev.push({ k: "doppel", i: i, x: h.x, y: h.y }); }
+      else if (h.jumps < 2 && (L.tanz ? h.dop : !gleichDa(L, st, h, l))) { h.dop = 0; h.vy = SPRUNG2; h.jumps = 2; h.buf = 0; h.halt = 1; h.dash = 0; if (ex && ex * h.vx < 0) h.vx = ex * 6; st.ev.push({ k: "doppel", i: i, x: h.x, y: h.y }); }
     }
+
     /* waagrecht */
     h.x += h.vx * DT; h.wand = 0;
-    for (k = 0; k < l.length; k++) if (l[k].k === "p") { j = l[k].i; p = L.p[j]; if (p.durch || !fest(L, st, j)) continue; q = lage(p, t); if (!trifft(h.x, h.y - 0.06, { w: p.w, h: p.h }, q) || h.y - HH > q[1] - 0.16) continue;
+    for (k = 0; k < l.length; k++) if (l[k].k === "p") {
+      j = l[k].i; p = L.p[j]; if (p.durch || !fest(L, st, j)) continue; q = lage(p, t); if (!trifft(h.x, h.y - 0.06, p, q) || h.y - HH > q[1] - 0.16) continue;
       if (p.glas && h.dash > 0) { st.weg[j] = 1; st.ev.push({ k: "glas", i: i, o: j, x: q[0] + p.w / 2, y: q[1] - p.h / 2 }); continue; }
-      var s = h.x < q[0] + p.w / 2 ? 1 : -1; if (h.y - HH > q[1] - 0.45 && h.vy <= 2 && !p.tor && p.tor !== 0) { h.y = q[1] + HH; continue; } h.x = s > 0 ? q[0] - HW : q[0] + p.w + HW; if (h.vx * s > 0) { h.vx = 0; h.dash = 0; } if (!h.gr && ex * s > 0 && p.h > 1.5 && p.tor === undefined) h.wand = s; }
+      var s = h.x < q[0] + p.w / 2 ? 1 : -1; if (h.y - HH > q[1] - 0.45 && h.vy <= 2 && p.tor === undefined) { h.y = q[1] + HH; continue; }
+      h.x = s > 0 ? q[0] - HW : q[0] + p.w + HW; if (h.vx * s > 0) { h.vx = 0; h.dash = 0; } if (!h.gr && ex * s > 0 && p.h > 1.5 && p.tor === undefined && !L.auto) h.wand = s;
+    }
     /* senkrecht */
     var war = h.gr, vv = h.vy; h.y += h.vy * DT; h.gr = 0; h.auf = -1;
-    for (k = 0; k < l.length; k++) if (l[k].k === "p") { j = l[k].i; p = L.p[j]; if (!fest(L, st, j)) continue; q = lage(p, t); if (h.x + HW - 0.05 <= q[0] || h.x - HW + 0.05 >= q[0] + p.w) continue; var fuss = h.y - HH;
-      if (vv <= 0.01 && fuss <= q[1] + (war ? 0.06 : 0.001) && fuss >= q[1] - 0.62 && (!p.durch || vor[1] >= q[1] - 0.12)) { h.y = q[1] + HH; h.vy = 0;
+    for (k = 0; k < l.length; k++) if (l[k].k === "p") {
+      j = l[k].i; p = L.p[j]; if (!fest(L, st, j)) continue; q = lage(p, t); if (h.x + HW - 0.05 <= q[0] || h.x - HW + 0.05 >= q[0] + p.w) continue; var fuss = h.y - HH;
+      if (vv <= 0.01 && fuss <= q[1] + (war ? 0.06 : 0.001) && fuss >= q[1] - 0.62 && (!p.durch || vor[1] >= q[1] - 0.12)) {
+        h.y = q[1] + HH; h.vy = 0;
         if (p.feder) { h.vy = p.feder; h.jumps = 1; h.halt = 0; h.dashOk = 1; st.ev.push({ k: "feder", i: i, o: j, x: h.x, y: q[1] }); }
-        else { if (!war && vv < -8) st.ev.push({ k: "land", i: i, x: h.x, y: q[1], v: vv }); h.gr = 1; h.jumps = 0; h.dashOk = 1; h.auf = j; if (p.br && !st.br[j]) { st.br[j] = 0.55; st.ev.push({ k: "wackelt", o: j, x: h.x, y: q[1] }); } } }
-      else if (!p.durch && vv > 0 && h.y + HH > q[1] - p.h && h.y + HH < q[1] - p.h + 0.7) { h.y = q[1] - p.h - HH; h.vy = 0; } }
+        else { if (!war && vv < -8) st.ev.push({ k: "land", i: i, x: h.x, y: q[1], v: vv }); h.gr = 1; h.gl = 0; h.jumps = 0; h.dashOk = 1; h.auf = j; if (p.br && !st.br[j]) { st.br[j] = 0.55; st.ev.push({ k: "wackelt", o: j, x: h.x, y: q[1] }); } }
+      } else if (!p.durch && vv > 0 && h.y + HH > q[1] - p.h && h.y + HH < q[1] - p.h + 0.7) { h.y = q[1] - p.h - HH; h.vy = 0; }
+    }
     /* Partner als Trampolin */
-    if (st.h.length > 1 && vv < -2) { var b = st.h[1 - i]; if (!b.blase && !(b.tot > 0) && b.r < 0 && Math.abs(b.x - h.x) < 0.8 && h.y - HH < b.y + HH && h.y - HH > b.y + 0.1) { h.vy = 25; h.jumps = 1; h.halt = 0; h.dashOk = 1; st.ev.push({ k: "hopp", i: i, x: h.x, y: h.y - HH }); } }
-    /* Schiene fangen: Weg gegen Kurve */
-    if (h.rl <= 0 && !h.gr && h.vy < 9) { var best = null, bd = FANG, ax = vor[0], ay = vor[1], bx = h.x - ax, by = h.y - HH - ay, l2 = bx * bx + by * by;
-      for (k = 0; k < l.length; k++) if (l[k].k === "r") { r = L.r[l[k].i]; for (j = 0; j <= 40; j++) { var f = j / 48, c = punkt(r, f), u = l2 ? Math.max(0, Math.min(1, ((c[0] - ax) * bx + (c[1] - ay) * by) / l2)) : 0, d = Math.hypot(c[0] - ax - u * bx, c[1] - ay - u * by); if (d < bd) { bd = d; best = [l[k].i, f]; } } }
-      if (best) { h.r = best[0]; h.rt = best[1]; h.dash = 0; h.dashOk = 1; h.jumps = 0; c = punkt(L.r[h.r], h.rt); h.x = c[0]; h.y = c[1] + HH; st.ev.push({ k: "schiene", i: i, x: h.x, y: h.y, o: h.r }); } }
-    sammeln(L, st, i, l); gefahr(L, st, i, l);
+    if (st.h.length > 1 && vv < -2 && !L.auto) { var b = st.h[1 - i]; if (!b.blase && !(b.tot > 0) && b.r < 0 && Math.abs(b.x - h.x) < 0.8 && h.y - HH < b.y + HH && h.y - HH > b.y + 0.1) { h.vy = 25; h.jumps = 1; h.halt = 0; h.dashOk = 1; st.ev.push({ k: "hopp", i: i, x: h.x, y: h.y - HH }); } }
+    /* Schiene fangen: Weg dieses Schritts gegen die Kurve */
+    if (h.rl <= 0 && !h.gr && h.vy < 9) {
+      var best = null, bd = FANG, ax = vor[0], ay = vor[1], bx = h.x - ax, by = h.y - HH - ay, l2 = bx * bx + by * by;
+      for (k = 0; k < l.length; k++) if (l[k].k === "r") { r = L.r[l[k].i]; var ns = r.s.length / 2 - 1, je = Math.floor(ns * 0.84); for (j = 0; j <= je; j++) { var cx = r.s[j * 2], cy = r.s[j * 2 + 1]; if (Math.abs(cx - h.x) > 2.2 || Math.abs(cy - h.y) > 3) continue; var u = l2 ? Math.max(0, Math.min(1, ((cx - ax) * bx + (cy - ay) * by) / l2)) : 0, d = Math.hypot(cx - ax - u * bx, cy - ay - u * by); if (d < bd) { bd = d; best = [l[k].i, j / ns]; } } }
+      if (best) { h.r = best[0]; h.rt = best[1]; h.dash = 0; h.dashOk = 1; h.jumps = 0; h.gl = 0; r = L.r[h.r]; var c = punkt(r, h.rt), ct = richtung(r, h.rt), v = r.b[0] < r.a[0] ? -1 : 1; h.x = c[0] - ct[1] * v * HH; h.y = c[1] + ct[0] * v * HH; st.ev.push({ k: "schiene", i: i, x: h.x, y: h.y, o: h.r }); }
+    }
+    sammeln(L, st, i, l); feinde(L, st, i, l, e); gefahr(L, st, i, l); folge(L, st, i);
+  }
+  /* gleich am Boden? Dann wartet ein zu früher Tipp auf die Landung, statt den Doppelsprung zu verschwenden */
+  function gleichDa(L, st, h, l) {
+    if (h.vy > -2) return false; for (var k = 0, f = h.y - HH; k < l.length; k++) if (l[k].k === "p") { var p = L.p[l[k].i]; if (p.glas || !fest(L, st, l[k].i)) continue; var q = lage(p, st.t); if (h.x + HW > q[0] && h.x - HW < q[0] + p.w && q[1] <= f + 0.02 && q[1] > f + h.vy * 0.1) return true; }
+    return false;
+  }
+  function impuls(L, st, i, ri) {
+    var h = st.h[i], b = st.boss; st.impuls[ri] = 1; st.ev.push({ k: "impuls", i: i, o: ri, x: h.x, y: h.y });
+    if (b && !b.tot) { b.hp--; b.st = 1.8; b.x -= 13; if (b.hp <= 0) { b.tot = 1; st.ev.push({ k: "bosstot", x: b.x, y: h.y }); } else st.ev.push({ k: "bosstreffer", x: b.x, y: h.y }); }
+  }
+  /* Gegner: draufspringen, durchdashen oder auf der Schiene umfahren. Igel sind oben stachlig. */
+  function feinde(L, st, i, l, e) {
+    var h = st.h[i]; if (h.frei > 0 || h.tot > 0) return;
+    for (var k = 0; k < l.length; k++) if (l[k].k === "g") {
+      var n = l[k].i, o = L.g[n]; if (st.geg[n]) continue; if (o.zeit !== undefined) { /* Musiklevel: der Flatterer ist genau im Takt unter den Füssen */ if (st.t >= o.zeit && st.t - DT < o.zeit && Math.hypot(o.x - h.x, o.y + 1.1 - h.y) < 3.4) { st.geg[n] = 2.5; h.vy = 21; h.halt = 0; h.jumps = 1; h.hl = 9; h.r = -1; st.ev.push({ k: "gegner", i: i, o: n, x: h.x, y: h.y - 1.1, w: "hopp" }); } continue; }
+      var q = gegner(o, st.t), dx = Math.abs(q[0] - h.x), dy = h.y - q[1]; if (dx > 0.86 || Math.abs(dy) > 1.12) continue;
+      if (h.dash > 0 || h.r >= 0) { st.geg[n] = o.mv ? 2.5 : 99; h.dashOk = 1; st.ev.push({ k: "gegner", i: i, o: n, x: q[0], y: q[1], w: "dash" }); }
+      else if (o.art !== "igel" && h.vy < 1 && dy > 0.42) { st.geg[n] = o.mv ? 2.5 : 99; h.y = Math.max(h.y, q[1] + 1.1); h.vy = e.s ? 21 : 16.5; h.halt = 0; h.jumps = 1; h.dashOk = 1; h.gl = 0; st.ev.push({ k: "gegner", i: i, o: n, x: q[0], y: q[1], w: "hopp" }); }
+      else if (dx < 0.72 && Math.abs(dy) < 1) { tod(L, st, i, "gegner"); return; }
+    }
+  }
+  /* Schatten: läuft genau den eigenen Weg nach, L.schatten Zwanzigstelsekunden später */
+  function folge(L, st, i) {
+    if (!L.schatten) return; var h = st.h[i]; if (h.tot > 0 || h.ziel) return; if (!h.sp.length && Math.abs(h.x - st.ck[0]) < 1.5) return; if (h.sk++ % 3) return; h.sp.push([h.x, h.y, h.dir]); if (h.sp.length > L.schatten + 1) h.sp.shift();
+    if (h.sp.length > L.schatten && Math.hypot(h.sp[0][0] - h.x, h.sp[0][1] - h.y) < 0.85) tod(L, st, i, "schatten");
   }
   function sammeln(L, st, i, l) {
     var h = st.h[i], k, o, n;
@@ -80,6 +153,7 @@
       case "c": o = L.c[n]; if (n > st.ckn && Math.abs(o[0] - h.x) < 1.3 && h.y > o[1] && h.y < o[1] + 6) { st.ckn = n; st.ck = [o[0], o[1]]; st.ev.push({ k: "check", i: i, o: n, x: o[0], y: o[1] }); } break;
       case "z": if (Math.abs(L.ziel[0] - h.x) < 1.6 && h.y > L.ziel[1] && h.y < L.ziel[1] + 5 && !h.ziel && (!st.boss || st.boss.tot)) { h.ziel = 1; h.vx = 0; st.ev.push({ k: "ziel", i: i, x: h.x, y: h.y }); } break; } }
   }
+  /* Absturzgrenze: elf unter dem tiefsten Boden der Umgebung */
   function tiefe(L, x) { var t = L.tief[Math.max(0, Math.min(L.tief.length - 1, Math.floor((x + 20) / 10)))]; return t === undefined ? L.unten : t; }
   function gefahr(L, st, i, l) {
     var h = st.h[i], k, o, q, n; if (h.y < tiefe(L, h.x)) { tod(L, st, i, "tief"); return; }
@@ -92,18 +166,24 @@
   }
   function welt(L, st) {
     for (var k in st.met) { var v = st.met[k]; if (v < 3) { st.met[k] = v + DT; if (v < 0.85 && v + DT >= 0.85) st.ev.push({ k: "einschlag", o: +k, x: L.f[k].x, y: L.f[k].y }); } }
-    var b = st.boss, vorn = Math.max.apply(null, st.h.map(function (h) { return h.tot > 0 || h.blase ? -99 : h.x; }));
-    if (b && !b.tot) { if (!b.an) { if (vorn > L.start[0] + 5) { b.an = 1; st.ev.push({ k: "boss", x: b.x, y: 0 }); } } else if (b.st > 0) b.st -= DT; else if (vorn > -99) { b.x += (L.boss.v + Math.max(0, vorn - b.x - 17) * 1.2) * DT; } }
+    var b = st.boss, vorn = -99; st.h.forEach(function (h) { if (!(h.tot > 0 || h.blase)) vorn = Math.max(vorn, h.x); });
+    if (b && !b.tot) {
+      if (!b.an) { if (vorn > L.start[0] + 5) { b.an = 1; st.ev.push({ k: "boss", x: b.x, y: 0 }); } }
+      else if (b.st > 0) b.st -= DT;
+      else if (vorn > -99) b.x += (L.boss.v + (L.boss.plus || 0) * Math.max(0, vorn) + Math.max(0, vorn - b.x - 17) * 1.2) * DT;
+    }
     if (!st.won) { var a = st.h.every(function (h) { return h.ziel; }); st.aus = a ? st.aus + DT : 0; if (a && st.aus > 0.05) { st.won = true; st.ev.push({ k: "sieg", x: L.ziel[0], y: L.ziel[1] }); } }
   }
+
   /* Suchraster in x, damit jeder Schritt nur Nahes prüft */
-  function fertig(L) {
-    var art = { p: 1, r: 1, w: 1, x: 1, n: 1, l: 1, m: 1, k: 1, o: 1, s: 1, c: 1, f: 1 }, weit = 0; L.eimer = [];
-    function rein(k, i, a, b) { weit = Math.max(weit, b); for (var n = Math.floor((a + 17) / 10); n <= Math.floor((b + 23) / 10); n++) if (n >= 0) (L.eimer[n] = L.eimer[n] || []).push({ k: k, i: i }); }
-    Object.keys(art).forEach(function (k) { L[k].forEach(function (o, i) { var x = o.a ? Math.min(o.a[0], o.b[0]) : o.x !== undefined ? o.x : o[0], w = o.a ? Math.abs(o.b[0] - o.a[0]) : k === "s" || k === "f" ? 0 : o.w || 0, d = o.mv ? Math.max(Math.abs(o.mv.dx || 0), o.mv.kreis || 0) + (o.r || 0) : o.r || 0; if (k === "f") d = 9; rein(k, i, x - d, x + w + d); }); });
-    /* Absturzgrenze: elf unter dem tiefsten Boden der Umgebung */ L.tief = L.eimer.map(function (_, n) { var m = 1e9; for (var j = Math.max(0, n - 2); j < Math.min(L.eimer.length, n + 3); j++) (L.eimer[j] || []).forEach(function (q) { var p = L.p[q.i]; if (q.k === "p" && !p.mauer && p.tor === undefined && !p.glas) m = Math.min(m, p.y - (p.mv ? p.mv.dy || 0 : 0)); }); return m > 1e8 ? undefined : m - 11; });
-    rein("z", 0, L.ziel[0], L.ziel[0]); L.weit = weit; L.r.forEach(function (r) { r.l = 0; for (var i = 1, a = punkt(r, 0); i <= 40; i++) { var b = punkt(r, i / 40); r.l += Math.hypot(b[0] - a[0], b[1] - a[1]); a = b; } });
-    return L;
+  var ARTEN = "prwxnlmkoscfg".split("");
+  function fertig(L, von, bis) { /* von, bis: nur dieser Ausschnitt (beim Bauen der Musiklevel) */
+    var weit = 0; L.eimer = []; L.r.forEach(taste);
+    function rein(k, i, a, b) { weit = Math.max(weit, b); if (von !== undefined) { a = Math.max(a, von); b = Math.min(b, bis); } for (var n = Math.floor((a + 17) / 10); n <= Math.floor((b + 23) / 10); n++) if (n >= 0) (L.eimer[n] = L.eimer[n] || []).push({ k: k, i: i }); }
+    ARTEN.forEach(function (k) { L[k].forEach(function (o, i) {
+      var x, w, d = 0; if (k === "r") { x = 1e9; w = -1e9; for (var j = 0; j < o.s.length; j += 2) { x = Math.min(x, o.s[j]); w = Math.max(w, o.s[j]); } w -= x; } else { x = o.x !== undefined ? o.x : o[0]; w = k === "s" || k === "f" ? 0 : o.w || 0; d = o.mv ? Math.max(Math.abs(o.mv.dx || 0), o.mv.kreis || 0) + (o.r || 0) : o.r || 0; if (k === "f") d = 9; } rein(k, i, x - d, x + w + d); }); });
+    L.tief = L.eimer.map(function (_, n) { var m = 1e9; for (var j = Math.max(0, n - 2); j < Math.min(L.eimer.length, n + 3); j++) (L.eimer[j] || []).forEach(function (q) { var p = L.p[q.i]; if (q.k === "p" && !p.mauer && p.tor === undefined && !p.glas) m = Math.min(m, p.y - (p.mv ? p.mv.dy || 0 : 0)); }); return m > 1e8 ? undefined : m - 11; });
+    rein("z", 0, L.ziel[0], L.ziel[0]); L.weit = weit; return L;
   }
-  return { DT: DT, HW: HW, HH: HH, TAKT: TAKT, BPM: BPM, lage: lage, an: an, laserAn: laserAn, punkt: punkt, neu: neu, schritt: schritt, tiefe: tiefe, fertig: fertig, fest: fest, zurueck: zurueck, allesZurueck: allesZurueck, nahe: nahe };
+  return { DT: DT, HW: HW, HH: HH, LAUF: LAUF, TAKT: TAKT, BPM: BPM, lage: lage, an: an, laserAn: laserAn, gegner: gegner, punkt: punkt, richtung: richtung, neu: neu, schritt: schritt, tiefe: tiefe, fertig: fertig, fest: fest, zurueck: zurueck, allesZurueck: allesZurueck, impuls: impuls, nahe: nahe, taste: taste };
 });
