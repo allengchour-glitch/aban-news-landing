@@ -3,7 +3,7 @@
   "use strict";
   root.JumpWerk = function (T) {
     var W = {}, F = function (c) { return { value: new T.Color(c) }; };
-    var U = W.U = { t: { value: 0 }, sonne: F("#ffd9b0"), oben: F("#8a7ac8"), unten: F("#3a2a5a"), nebel: F("#7a3a7a"), rand: F("#ffd0f0"), nebelz: { value: new T.Vector2(26, 110) }, richtung: { value: new T.Vector3(-0.42, 0.72, 0.55).normalize() }, puls: { value: 0 }, wind: { value: 1 }, held: { value: [new T.Vector3(0, -99, 0), new T.Vector3(0, -99, 0)] } };
+    var U = W.U = { t: { value: 0 }, sonne: F("#ffd9b0"), oben: F("#8a7ac8"), unten: F("#3a2a5a"), nebel: F("#7a3a7a"), rand: F("#ffd0f0"), nebelz: { value: new T.Vector2(26, 110) }, richtung: { value: new T.Vector3(-0.42, 0.72, 0.55).normalize() }, puls: { value: 0 }, wind: { value: 1 }, linie: { value: 900 }, held: { value: [new T.Vector3(0, -99, 0), new T.Vector3(0, -99, 0)] } };
     W.RAUSCH = "float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n2(p)*.55+n2(p*2.1+3.1)*.3+n2(p*4.3+7.7)*.15;}";
     var KOPF = "uniform float t,puls;uniform vec3 sonne,oben,unten,nebel,rand,richtung;uniform vec2 nebelz;varying vec3 vF,vN,vP;varying float vL;";
     var LICHT = "vec3 licht(vec3 f,vec3 n,float l,float rs){vec3 v=normalize(cameraPosition-vP);float d=dot(n,richtung),k=smoothstep(-.12,.22,d)*.5+smoothstep(.25,.8,d)*.5;vec3 c=f*(mix(unten,oben,n.y*.5+.5)+sonne*k);float r=pow(1.-max(0.,dot(n,v)),3.);c+=rand*r*rs*(.35+.65*max(0.,n.y*.5+.5));return mix(c,f*(1.15+.25*puls),clamp(l,0.,1.));}vec3 dunst(vec3 c,float l){float f=min(.84,smoothstep(nebelz.x,nebelz.y,cameraPosition.z-vP.z));return mix(c,nebel,f*(1.-.45*l));}";
@@ -13,14 +13,15 @@
     W.KOPF = KOPF; W.LICHT = LICHT;
     /* Grundstoff. o: rand (Kantenlicht), wiege (Pflanzen im Wind), klar (durchsichtig), sowie alles von ShaderMaterial */
     W.stoff = function (o) {
-      o = o || {}; var d = {}; if (o.pinsel) d.PINSEL = 1;
-      var m = new T.ShaderMaterial({ defines: d, uniforms: Object.assign({ rs: { value: o.rand === undefined ? 0.55 : o.rand }, klar: { value: o.klar === undefined ? 1 : o.klar }, blitz: { value: 0 }, fern: { value: o.fern || 0 }, ton: { value: new T.Color("#fff") } }, U), vertexShader: W.VERT,
-        fragmentShader: KOPF + "uniform float rs,klar,blitz,fern;uniform vec3 ton;" + LICHT + "\n#ifdef PINSEL\n" + W.RAUSCH + "\n#endif\n" + "void main(){vec3 f=vF*ton;\n#ifdef PINSEL\nf*=.86+.28*fb(vP.xy*vec2(1.1,1.6)+vP.z*1.7);\n#endif\nvec3 c=licht(f,normalize(vN)*(gl_FrontFacing?1.:-1.),vL,rs);c=mix(mix(dunst(c,vL),nebel,fern*(1.-.5*vL)),vec3(1.),blitz);gl_FragColor=vec4(c,klar);}", side: o.beide ? T.DoubleSide : T.FrontSide, transparent: o.klar !== undefined });
+      o = o || {}; var d = {}; if (o.pinsel) d.PINSEL = 1; if (o.tusche !== 0) d.TUSCHE = 1; /* tusche: Stärke der Innenlinie, 0 = keine */
+      var m = new T.ShaderMaterial({ defines: d, uniforms: Object.assign({ rs: { value: o.rand === undefined ? 0.55 : o.rand }, klar: { value: o.klar === undefined ? 1 : o.klar }, blitz: { value: 0 }, fern: { value: o.fern || 0 }, ton: { value: new T.Color("#fff") }, tusche: { value: o.tusche === undefined ? 1 : o.tusche } }, U), vertexShader: W.VERT,
+        fragmentShader: KOPF + "uniform float rs,klar,blitz,fern,linie,tusche;uniform vec3 ton;" + LICHT + "\n#ifdef PINSEL\n" + W.RAUSCH + "\n#endif\n" + "void main(){vec3 f=vF*ton;\n#ifdef PINSEL\nf*=.86+.28*fb(vP.xy*vec2(1.1,1.6)+vP.z*1.7);\n#endif\nvec3 nn=normalize(vN)*(gl_FrontFacing?1.:-1.),c=licht(f,nn,vL,rs);\n#ifdef TUSCHE\nfloat e=dot(nn,normalize(cameraPosition-vP)),px=linie*tusche/max(4.,cameraPosition.z-vP.z),ab=e/max(1e-4,fwidth(e))*.5;c=mix(c,vec3(.09,.05,.17)+f*.10,(1.-smoothstep(px-.5,px+.7,ab))*step(e,.62)*(1.-smoothstep(.35,.7,vL))*(1.-smoothstep(nebelz.x*.8,nebelz.x*1.5,cameraPosition.z-vP.z)));\n#endif\nc=mix(mix(dunst(c,vL),nebel,fern*(1.-.5*vL)),vec3(1.),blitz);gl_FragColor=vec4(c,klar);}", side: o.beide ? T.DoubleSide : T.FrontSide, transparent: o.klar !== undefined, extensions: { derivatives: true } });
       if (o.klar !== undefined && !o.tiefe) m.depthWrite = false; return m;
     };
-    /* Kontur: dieselbe Form, entlang der Normalen aufgeblasen, nur Rückseiten */
-    W.kontur = function (dicke, farbe) {
-      return new T.ShaderMaterial({ uniforms: { d: { value: dicke }, c: F(farbe || "#170d2b"), nebel: U.nebel, nebelz: U.nebelz, t: U.t, wind: U.wind, held: U.held }, side: T.BackSide, vertexShader: "uniform float d,t;varying float z;" + WIND + "void main(){vec4 w=modelMatrix*vec4(position,1.);wehe(w);w.xyz+=normalize(mat3(modelMatrix)*normal)*d;z=cameraPosition.z-w.z;gl_Position=projectionMatrix*viewMatrix*w;}", fragmentShader: "uniform vec3 c,nebel;uniform vec2 nebelz;varying float z;void main(){gl_FragColor=vec4(mix(c,nebel,smoothstep(nebelz.x,nebelz.y,z)),1.);}" });
+    /* Kontur: dieselbe Form, entlang der Normalen aufgeblasen, nur Rückseiten. Die Linie bleibt am Bildschirm fast gleich stark, egal wie nah die Kamera ist.
+       tief schiebt sie im Bild nach hinten, damit sie nur aussen erscheint und nirgends durch die Oberfläche sticht. */
+    W.kontur = function (dicke, farbe, tief) {
+      return new T.ShaderMaterial({ uniforms: { d: { value: dicke }, tief: { value: tief === undefined ? 0.16 : tief }, c: F(farbe || "#170d2b"), nebel: U.nebel, nebelz: U.nebelz, t: U.t, wind: U.wind, held: U.held }, side: T.BackSide, vertexShader: "uniform float d,t,tief;varying float z;" + WIND + "void main(){vec4 w=modelMatrix*vec4(position,1.);wehe(w);z=cameraPosition.z-w.z;w.xyz+=normalize(mat3(modelMatrix)*normal)*d*clamp(z/22.,.28,2.2);vec4 v=viewMatrix*w;gl_Position=projectionMatrix*v;v.z-=tief;vec4 h=projectionMatrix*v;gl_Position.z=h.z/h.w*gl_Position.w;}", fragmentShader: "uniform vec3 c,nebel;uniform vec2 nebelz;varying float z;void main(){gl_FragColor=vec4(mix(c,nebel,smoothstep(nebelz.x,nebelz.y,z)),1.);}" });
     };
     /* sammelt Formen mit Farbe und Leuchtkraft in einer einzigen Geometrie */
     W.bau = function () {

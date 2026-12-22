@@ -45,6 +45,15 @@ if (dran("regeln")) {
   L = eben(); s = K.neu(L, true); s.h[0].x = s.h[1].x = 10; s.h[0].y = 4; ev = lauf(L, s, 40, [{ x: 0 }, { x: 0 }]); ok(ev.some((e) => e.k === "hopp" && e.i === 0), "Partner als Trampolin");
   L = eben({ x: [{ x: 14, y: 0, w: 3 }] }); s = K.neu(L, true); s.h[1].x = 2; ev = lauf(L, s, 400, (i) => [{ x: i < 80 ? 1 : 0 }, { x: 0 }]); ok(ev.some((e) => e.k === "blase") && ev.some((e) => e.k === "befreit") && !s.h[0].blase, "Blase treibt zum Partner und platzt");
   L = eben({ x: [{ x: 10, y: 0, w: 30 }] }); s = K.neu(L, true); ev = lauf(L, s, 300, () => [{ x: 1 }, { x: 1 }]); ok(ev.filter((e) => e.k === "zurueck").length >= 2, "beide gestürzt: beide zurück zur Laterne");
+  /* Bis zu vier Helden */
+  L = eben(); s = K.neu(L, 4); ok(s.h.length === 4 && s.h.every((h, i) => !i || h.x > s.h[i - 1].x) && K.neu(L, 9).h.length === 4 && K.neu(L).h.length === 1 && K.neu(L, true).h.length === 2, "ein bis vier Helden");
+  L = eben({ x: [{ x: 14, y: 0, w: 3 }] }); s = K.neu(L, 4); s.h.forEach((h, i) => { h.x = i < 3 ? 10 + i * 0.6 : -5; }); ev = lauf(L, s, 700, (i) => s.h.map((h, n) => ({ x: n < 3 && i < 60 ? 1 : 0 }))); ok(ev.filter((e) => e.k === "blase").length === 3 && ev.filter((e) => e.k === "befreit").length === 3 && !ev.some((e) => e.k === "zurueck"), "drei Blasen finden den Vierten " + ev.filter((e) => e.k === "befreit").length);
+  L = eben({ x: [{ x: 10, y: 0, w: 60 }] }); s = K.neu(L, 4); ev = lauf(L, s, 200, () => s.h.map(() => ({ x: 1 }))); ok(s.runde >= 1 && ev.filter((e) => e.k === "zurueck").length >= 4 && s.h.every((h) => !h.blase), "alle vier gestürzt: gemeinsam zurück");
+  L = eben({ ziel: [12, 0], p: [{ x: -20, y: 0, w: 80, h: 14, boden: 1 }] }); s = K.neu(L, 3); s.h[2].fort = 1; ev = lauf(L, s, 120, () => s.h.map(() => ({ x: 1 }))); ok(s.won, "wer das Spiel verlassen hat, hält niemanden auf");
+  s = K.neu(L, 3); s.h[1].blase = s.h[2].blase = 1; s.h[1].x = s.h[2].x = -4; s.h[0].ziel = 1; ev = lauf(L, s, 90, () => s.h.map(() => ({ x: 0 }))); ok(ev.some((e) => e.k === "zurueck") && !s.h[1].blase && !s.h[2].blase, "sind alle anderen am Tor, beginnen die Blasen bei der Laterne");
+  /* Doppelwucht: zwei Stampfer fast gleichzeitig räumen den ganzen Umkreis */
+  const DW = (warte) => { const Q = eben({ g: [{ x: 18, y: 0, art: "igel" }, { x: 2, y: 0, art: "krabbler" }] }), q = K.neu(Q, 2); q.h[0].x = 9; q.h[1].x = 11; q.h.forEach((h) => { h.y = 6; h.gr = 0; }); return [q, lauf(Q, q, 90, (i) => [{ x: 0, r: i === 4 }, { x: 0, r: i === 4 + warte }])]; };
+  s = DW(8); ok(s[1].some((e) => e.k === "zusammen") && s[0].geg[0] && s[0].geg[1], "Doppelwucht trifft weit"); s = DW(30); ok(!s[1].some((e) => e.k === "zusammen") && !s[0].geg[0], "nacheinander gestampft bleibt es beim normalen Stampfer");
   /* Bau */
   D.LEVEL.forEach((d) => { const Q = D.baue(d); if (d.tanz) { ok(Q.k.length === 3 && Q.c.length === 3, d.id + " Kerne und Laternen"); ok(d.rede.length > 1, d.id + " Gespräch"); return; } ok(Q.k.length === 3, d.id + " drei Kerne, hat " + Q.k.length); ok(Q.m.length > 25, d.id + " Funken " + Q.m.length); ok(d.rede.length >= 1 && d.rede.every((x) => /^[PL]\|.{2,90}$/.test(x)), d.id + " Gespräch"); if (d.boss) ok(Q.r.filter((x) => x.imp).length === d.boss.hp, d.id + " Impulse"); else ok(Q.c.length >= 1, d.id + " Laterne"); });
   ok(D.LEVEL.length === 42 && new Set(D.LEVEL.map((l) => l.name)).size === 42, "42 Level, 42 Namen");
@@ -61,9 +70,9 @@ if (dran("jagd")) for (const n of [1, 2, 3]) { const d = D.jagd(n), L = D.baue(d
 /* Musiklevel: im Takt getippt kommt man ohne Sturz durch, bis 90 ms daneben auch; wer nicht tippt, stürzt */
 if (dran("musik")) D.LEVEL.filter((d) => d.tanz).forEach((d) => {
   const L = D.baue(d), zufall = (n) => () => (n = (n * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
-  const spiel = (r, zwei) => { const s = K.neu(L, zwei), z = [0, 1].map(() => L.tanz.map((q) => Math.round((q[2] + r()) * 60))), g = [0, 0, 0]; for (let i = 0; i < 60 * 90 && !s.won && s.tode < 9; i++) { const f = Math.round(s.t * 60); s.ev = []; K.schritt(L, s, z.map((t) => ({ x: 0, sn: t.includes(f) }))); s.ev.forEach((e) => { if (e.k === "takt") g[e.g]++; }); } s.g = g; return s; };
+  const spiel = (r, zwei) => { const s = K.neu(L, zwei), z = s.h.map(() => L.tanz.map((q) => Math.round((q[2] + r()) * 60))), g = [0, 0, 0]; for (let i = 0; i < 60 * 90 && !s.won && s.tode < 9; i++) { const f = Math.round(s.t * 60); s.ev = []; K.schritt(L, s, z.map((t) => ({ x: 0, sn: t.includes(f) }))); s.ev.forEach((e) => { if (e.k === "takt") g[e.g]++; }); } s.g = g; return s; };
   let s = spiel(() => 0); ok(s.won && !s.tode && s.n === L.m.length && s.kern.length === 3 && s.g[2] === L.tanz.length, `${d.id} genau im Takt: ${s.won} ${s.tode} ${s.n}/${L.m.length} Kerne ${s.kern.length} ${s.g}`);
   for (let n = 1; n < 6; n++) { const q = zufall(n * 99); s = spiel(() => q() * 0.18 - 0.09); ok(s.won && !s.tode, `${d.id} mit 90 ms Ungenauigkeit ${s.tode}`); }
-  s = spiel(() => 0, true); ok(s.won && !s.tode, d.id + " zu zweit"); s = spiel(() => 1e3); ok(s.tode > 2, d.id + " ohne Tippen gibt es kein Durchkommen");
+  s = spiel(() => 0, true); ok(s.won && !s.tode, d.id + " zu zweit"); s = spiel(() => 0, 4); ok(s.won && !s.tode, d.id + " zu viert"); s = spiel(() => 1e3); ok(s.tode > 2, d.id + " ohne Tippen gibt es kein Durchkommen");
 });
 console.log(`${gut} grün, ${schlecht} rot`); process.exit(schlecht ? 1 : 0);

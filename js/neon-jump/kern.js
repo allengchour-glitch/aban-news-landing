@@ -22,14 +22,25 @@
   }
 
   /* ---------- Zustand ---------- */
-  function held(L, i) { return { x: L.start[0] + (L.auto ? 0 : i * 1.4), y: L.start[1] + HH, vx: 0, vy: 0, gr: 0, coy: 0, buf: 0, jumps: 0, dash: 0, dashOk: 1, dashD: 1, cd: 0, r: -1, rt: 0, rl: 0, wand: 0, wl: 0, dir: 1, tot: 0, blase: 0, ziel: 0, frei: 0, auf: -1, halt: 0, tode: 0, gl: 0, sp: [], sk: 0, tz: 0, vor: 0, hl: 0, dop: 0, note: 0, hk: -1, ha: 0, hw: 0, hs: 0, hc: 0, stp: 0 }; }
-  function neu(L, zwei) { return { t: 0, h: zwei ? [held(L, 0), held(L, 1)] : [held(L, 0)], kern: [], muenz: {}, n: 0, weg: {}, br: {}, orb: {}, tor: {}, met: {}, geg: {}, ck: [L.start[0], L.start[1]], ckn: -1, impuls: {}, koen: {}, kg: 0, p: 0, zu: 0, boss: L.boss ? { x: L.boss.x, hp: L.boss.hp, max: L.boss.hp, st: 0, an: 0, tot: 0 } : null, ev: [], tode: 0, aus: 0, won: false, geh: 0 }; }
+  function held(L, i, n) { return { x: L.start[0] + (L.auto ? 0 : i * (n > 2 ? 1.15 : 1.4)), y: L.start[1] + HH, vx: 0, vy: 0, gr: 0, coy: 0, buf: 0, jumps: 0, dash: 0, dashOk: 1, dashD: 1, cd: 0, r: -1, rt: 0, rl: 0, wand: 0, wl: 0, dir: 1, tot: 0, blase: 0, ziel: 0, frei: 0, auf: -1, halt: 0, tode: 0, gl: 0, sp: [], sk: 0, tz: 0, vor: 0, hl: 0, dop: 0, note: 0, hk: -1, ha: 0, hw: 0, hs: 0, hc: 0, stp: 0, fort: 0 }; }
+  /* zahl: ein bis vier Helden (true zählt als zwei) */
+  function neu(L, zahl) { var hs = [], n = zahl === true ? 2 : Math.max(1, Math.min(4, zahl || 1)); for (var i = 0; i < n; i++) hs.push(held(L, i, n)); return { t: 0, h: hs, kern: [], muenz: {}, n: 0, weg: {}, br: {}, orb: {}, tor: {}, met: {}, geg: {}, ck: [L.start[0], L.start[1]], ckn: -1, impuls: {}, koen: {}, kg: 0, p: 0, zu: 0, boss: L.boss ? { x: L.boss.x, hp: L.boss.hp, max: L.boss.hp, st: 0, an: 0, tot: 0 } : null, ev: [], tode: 0, aus: 0, won: false, geh: 0, runde: 0, wt: null }; }
+  function lebt(h) { return !(h.tot > 0) && !h.blase && !h.ziel && !h.fort; }
+  /* der nächste Mitspieler, der noch läuft */
+  function naechst(st, i) { var h = st.h[i], b = null, bd = 1e9; for (var j = 0; j < st.h.length; j++) { var o = st.h[j]; if (j === i || !lebt(o)) continue; var d = Math.abs(o.x - h.x) + Math.abs(o.y - h.y); if (d < bd) { bd = d; b = o; } } return b; }
   function fest(L, st, k) { var p = L.p[k]; if (p.br && st.br[k] < 0) return false; if ((p.glas || p.luke) && st.weg[k]) return false; if (p.tor !== undefined && st.tor[p.tor]) return false; return an(p, st.t); }
   function trifft(x, y, p, q) { return x + HW > q[0] && x - HW < q[0] + p.w && y + HH > q[1] - p.h && y - HH < q[1]; }
   function nahe(L, x) { return L.eimer[Math.max(0, Math.min(L.eimer.length - 1, Math.floor((x + 20) / 10)))] || []; }
-  function tod(L, st, i, w) { var h = st.h[i]; if (h.frei > 0 || h.tot > 0 || h.blase || h.ziel || st.won) return; st.ev.push({ k: "tod", i: i, x: h.x, y: h.y, w: w }); st.tode++; h.tode++; h.r = -1; h.hk = -1; h.stp = 0; h.vx = h.vy = 0; h.dash = 0; h.gl = 0; h.tot = 0.55; }
-  function zurueck(L, st, i) { var h = st.h[i]; if (L.auto) { if (st.h.length < 2 || nurEiner(st, i)) { st.t = Math.max(0, (st.ck[0] - L.start[0]) / LAUF); st.ev.push({ k: "zeit", t: st.t }); } h.tz = naechster(L, st.t); h.vor = h.hl = h.dop = 0; } h.x = st.ck[0] + (st.h.length > 1 && !L.auto ? i * 1.2 - 0.6 : 0); h.y = st.ck[1] + HH + 0.02; h.vx = h.vy = 0; h.tot = 0; h.blase = 0; h.frei = 1; h.dashOk = 1; h.jumps = 0; h.r = -1; h.dash = 0; h.hk = -1; h.stp = 0; h.auf = -1; h.sp = []; h.sk = 0; st.ev.push({ k: "zurueck", i: i, x: h.x, y: h.y }); }
-  function nurEiner(st, i) { var o = st.h[1 - i]; return !o || o.ziel || i === 0; }
+  function tod(L, st, i, w) { var h = st.h[i]; if (h.frei > 0 || h.tot > 0 || h.blase || h.ziel || h.fort || st.won) return; st.ev.push({ k: "tod", i: i, x: h.x, y: h.y, w: w }); st.tode++; h.tode++; h.r = -1; h.hk = -1; h.stp = 0; h.vx = h.vy = 0; h.dash = 0; h.gl = 0; h.tot = 0.55; }
+  function zurueck(L, st, i) {
+    var h = st.h[i], n = st.h.length; if (L.auto) { h.tz = naechster(L, st.t); h.vor = h.hl = h.dop = 0; }
+    h.x = st.ck[0] + (n > 1 && !L.auto ? (i - (n - 1) / 2) * (n > 2 ? 0.95 : 1.2) : 0); h.y = st.ck[1] + HH + 0.02; h.vx = h.vy = 0; h.tot = 0; h.blase = 0; h.frei = 1; h.dashOk = 1; h.jumps = 0; h.r = -1; h.dash = 0; h.hk = -1; h.stp = 0; h.auf = -1; h.sp = []; h.sk = 0; st.ev.push({ k: "zurueck", i: i, x: h.x, y: h.y });
+  }
+  /* niemand läuft mehr: Welt zurückstellen, alle beginnen bei der letzten Laterne. nur: im Netz stellt jedes Gerät bloss seinen Helden zurück */
+  function alleZurueck(L, st, nur) {
+    allesZurueck(L, st); st.runde++; if (L.auto) { st.t = Math.max(0, (st.ck[0] - L.start[0]) / LAUF); st.ev.push({ k: "zeit", t: st.t }); }
+    for (var i = 0; i < st.h.length; i++) if (!st.h[i].ziel && !st.h[i].fort && (nur === undefined || nur === i)) zurueck(L, st, i);
+  }
   function naechster(L, t) { var n = 0, T = L.tanz || []; while (n < T.length && T[n][2] < t + 0.05) n++; return n; }
   /* Musiklevel: jeder Tipp gehört zum nächsten Schritt. Zu früh wartet auf den Schlag, zu spät geht sofort los, bis 0,13 s danach. */
   function takt(L, st, i, e) {
@@ -47,14 +58,18 @@
     for (k in st.br) if (st.br[k] > 0) { st.br[k] -= DT; if (st.br[k] <= 0) { st.br[k] = -2.6; st.ev.push({ k: "bricht", o: +k }); } } else if (st.br[k] < 0) { st.br[k] += DT; if (st.br[k] >= 0) delete st.br[k]; }
     for (k in st.orb) { st.orb[k] -= DT; if (st.orb[k] <= 0) delete st.orb[k]; }
     for (k in st.geg) if (st.geg[k] < 90) { st.geg[k] -= DT; if (st.geg[k] <= 0) { delete st.geg[k]; st.ev.push({ k: "gegnerda", o: +k }); } }
-    for (i = 0; i < n; i++) if (nur === undefined || nur === i) lauf(L, st, i, e[i] || { x: 0 }, t0);
+    for (i = 0; i < n; i++) if (nur === undefined || nur === i) lauf(L, st, i, e[i] || { x: 0 }, t0, nur);
     if (nur === undefined || nur === 0) welt(L, st);
   }
 
-  function lauf(L, st, i, e, t0) {
-    var h = st.h[i], k, p, q, j, l = nahe(L, h.x), t = st.t, vor = [h.x, h.y - HH]; h.frei = Math.max(0, h.frei - DT); h.wl = Math.max(0, h.wl - DT); h.rl = Math.max(0, h.rl - DT); h.cd = Math.max(0, h.cd - DT); h.hc = Math.max(0, h.hc - DT);
-    if (h.tot > 0) { h.tot -= DT; if (h.tot <= 0) { var o = st.h[1 - i]; if (st.h.length > 1 && !(o.tot > 0) && !o.blase && !o.ziel) { h.blase = 1; h.y = Math.max(h.y, o.y + 3); st.ev.push({ k: "blase", i: i, x: h.x, y: h.y }); } else { if (st.h.length > 1 && !o.ziel) zurueck(L, st, 1 - i); allesZurueck(L, st); zurueck(L, st, i); } } return; }
-    if (h.blase) { /* Lichtblase treibt zum Partner, Berührung befreit */ var a = st.h[1 - i]; if (a.ziel) { zurueck(L, st, i); return; } var dx = a.x - h.x + (e.x || 0) * 3, dy = a.y + 1.6 - h.y; h.x += dx * DT * (L.auto ? 7 : 1.5); h.y += dy * DT * (L.auto ? 7 : 1.5); if (!a.blase && !(a.tot > 0) && (!L.auto || a.gr) && Math.hypot(a.x - h.x, a.y - h.y) < 1.75) { h.blase = 0; h.vy = 12; h.vx = 0; h.frei = 1.2; h.jumps = 1; h.dashOk = 1; h.sp = []; if (L.auto) { h.y = a.y; h.vy = 0; h.gr = 1; h.tz = naechster(L, st.t); h.vor = h.hl = 0; } st.ev.push({ k: "befreit", i: i, x: h.x, y: h.y }); } return; }
+  function lauf(L, st, i, e, t0, nur) {
+    var h = st.h[i], k, p, q, j, l = nahe(L, h.x), t = st.t, vor = [h.x, h.y - HH], mehr = st.h.length > 1; if (h.fort) return; h.frei = Math.max(0, h.frei - DT); h.wl = Math.max(0, h.wl - DT); h.rl = Math.max(0, h.rl - DT); h.cd = Math.max(0, h.cd - DT); h.hc = Math.max(0, h.hc - DT);
+    if (h.tot > 0) { h.tot -= DT; if (h.tot <= 0) { h.tot = 0; var o = mehr ? naechst(st, i) : null; if (o) { h.blase = 1; h.y = Math.max(h.y, o.y + 3); st.ev.push({ k: "blase", i: i, x: h.x, y: h.y }); } else alleZurueck(L, st, nur); } return; }
+    if (h.blase) { /* Lichtblase treibt zum nächsten Mitspieler, Berührung befreit */
+      var a = naechst(st, i); if (!a) { if (!st.h.some(function (o, n) { return n !== i && o.tot > 0; })) zurueck(L, st, i); return; }
+      var dx = a.x - h.x + (e.x || 0) * 3, dy = a.y + 1.6 - h.y; h.x += dx * DT * (L.auto ? 7 : 1.5); h.y += dy * DT * (L.auto ? 7 : 1.5);
+      if ((!L.auto || a.gr) && Math.hypot(a.x - h.x, a.y - h.y) < 1.75) { h.blase = 0; h.vy = 12; h.vx = 0; h.frei = 1.2; h.jumps = 1; h.dashOk = 1; h.sp = []; if (L.auto) { h.y = a.y; h.vy = 0; h.gr = 1; h.tz = naechster(L, st.t); h.vor = h.hl = 0; } st.ev.push({ k: "befreit", i: i, x: h.x, y: h.y }); } return;
+    }
     if (st.won || h.ziel) { h.vx = 0; return; }
     if (L.tanz) e = takt(L, st, i, e); if (e.sn) h.buf = L.tanz ? 0.2 : 0.12; else h.buf = Math.max(0, h.buf - DT);
 
@@ -63,7 +78,7 @@
       var r = L.r[h.r], tg = richtung(r, h.rt), nx = -tg[1], ny = tg[0]; if (r.b[0] < r.a[0]) { nx = -nx; ny = -ny; }
       if (h.buf > 0) { var ri0 = r.b[0] > r.a[0] ? 1 : -1; h.r = -1; h.rl = 0.35; h.jumps = 1; h.buf = 0; h.halt = 1; if (ny > 0.55) { h.vx = 13 * ri0; h.vy = SPRUNG; } else { h.vx = nx * 13 + tg[0] * 7; h.vy = ny * 13 + tg[1] * 7; } st.ev.push({ k: "ab", i: i, x: h.x, y: h.y }); }
       else {
-        var zw = st.h.length > 1 && st.h[1 - i].r === h.r ? 1.22 : 1; h.rt = Math.min(1, h.rt + (L.auto ? Math.max(6, LAUF + (L.start[0] + LAUF * st.t - h.x) * 4) / Math.max(0.35, tg[0]) : SCHIENE * (1 - 0.2 * tg[1]) * zw) * DT / r.l); q = punkt(r, h.rt); tg = richtung(r, h.rt); nx = -tg[1]; ny = tg[0]; if (r.b[0] < r.a[0]) { nx = -nx; ny = -ny; }
+        var zw = mehr && st.h.some(function (o, n) { return n !== i && o.r === h.r && lebt(o); }) ? 1.22 : 1; h.rt = Math.min(1, h.rt + (L.auto ? Math.max(6, LAUF + (L.start[0] + LAUF * st.t - h.x) * 4) / Math.max(0.35, tg[0]) : SCHIENE * (1 - 0.2 * tg[1]) * zw) * DT / r.l); q = punkt(r, h.rt); tg = richtung(r, h.rt); nx = -tg[1]; ny = tg[0]; if (r.b[0] < r.a[0]) { nx = -nx; ny = -ny; }
         var X = q[0] + nx * HH, Y = q[1] + ny * HH; h.vx = (X - h.x) / DT; h.vy = (Y - h.y) / DT; h.x = X; h.y = Y; h.gr = 0;
         if (h.rt >= 1) { var ri = h.r; h.r = -1; h.rl = 0.35; h.vx = 12 * (r.b[0] > r.a[0] ? 1 : -1); h.vy = 4; h.jumps = 0; h.dashOk = 1; if (r.imp && !st.impuls[ri]) impuls(L, st, i, ri); else st.ev.push({ k: "ende", i: i, x: h.x, y: h.y }); }
       }
@@ -119,11 +134,11 @@
         h.y = q[1] + HH; h.vy = 0;
         if (p.feder) { h.vy = p.feder; h.jumps = 1; h.halt = 0; h.dashOk = 1; st.ev.push({ k: "feder", i: i, o: j, x: h.x, y: q[1] }); }
         else if (h.stp && p.luke) { st.weg[j] = 1; st.ev.push({ k: "luke", i: i, o: j, x: q[0] + p.w / 2, y: q[1] }); h.vy = -14; h.stp = 0; }
-        else { if (h.stp) { h.stp = 0; h.stf = 0.12; st.ev.push({ k: "stampf", i: i, x: h.x, y: q[1] }); wucht(L, st, i, l); } else if (!war && vv < -8) st.ev.push({ k: "land", i: i, x: h.x, y: q[1], v: vv }); h.gr = 1; h.gl = 0; h.jumps = 0; h.dashOk = 1; h.auf = j; if (p.br && !st.br[j]) { st.br[j] = 0.55; st.ev.push({ k: "wackelt", o: j, x: h.x, y: q[1] }); } }
+        else { if (h.stp) { h.stp = 0; h.stf = 0.12; st.ev.push({ k: "stampf", i: i, x: h.x, y: q[1] }); wucht(L, st, i, l, 3); gemeinsam(L, st, i, h.x, q[1]); } else if (!war && vv < -8) st.ev.push({ k: "land", i: i, x: h.x, y: q[1], v: vv }); h.gr = 1; h.gl = 0; h.jumps = 0; h.dashOk = 1; h.auf = j; if (p.br && !st.br[j]) { st.br[j] = 0.55; st.ev.push({ k: "wackelt", o: j, x: h.x, y: q[1] }); } }
       } else if (!p.durch && vv > 0 && h.y + HH > q[1] - p.h && h.y + HH < q[1] - p.h + 0.7) { h.y = q[1] - p.h - HH; h.vy = 0; }
     }
-    /* Partner als Trampolin */
-    if (st.h.length > 1 && vv < -2 && !L.auto) { var b = st.h[1 - i]; if (!b.blase && !(b.tot > 0) && b.r < 0 && Math.abs(b.x - h.x) < 0.8 && h.y - HH < b.y + HH && h.y - HH > b.y + 0.1) { h.vy = 25; h.jumps = 1; h.halt = 0; h.dashOk = 1; st.ev.push({ k: "hopp", i: i, x: h.x, y: h.y - HH }); } }
+    /* Mitspieler als Trampolin */
+    if (mehr && vv < -2 && !L.auto) for (k = 0; k < st.h.length; k++) { var b = st.h[k]; if (k !== i && lebt(b) && b.r < 0 && Math.abs(b.x - h.x) < 0.8 && h.y - HH < b.y + HH && h.y - HH > b.y + 0.1) { h.vy = 25; h.jumps = 1; h.halt = 0; h.stp = 0; h.dashOk = 1; st.ev.push({ k: "hopp", i: i, o: k, x: h.x, y: h.y - HH }); break; } }
     /* Lichtring in Reichweite: der Schal greift von selbst zu */
     if (!h.gr && h.hc <= 0 && !h.stp && h.r < 0 && h.vy < 9) for (k = 0; k < l.length; k++) if (l[k].k === "h") { var rg = L.h[l[k].i], rx = h.x - rg[0], ry = rg[1] - h.y, rl = Math.hypot(rx, ry); if (ry > 0.9 && rl < SEIL + 0.5) { h.hk = l[k].i; h.hs = Math.max(2.3, rl); h.ha = Math.atan2(rx, ry); h.hw = (h.vx * Math.cos(h.ha) + h.vy * Math.sin(h.ha)) / h.hs; if (Math.abs(h.hw) < 1.6 && ex) h.hw = 1.6 * ex; h.dash = 0; h.gl = 0; h.jumps = 0; h.dashOk = 1; h.wand = 0; st.ev.push({ k: "seil", i: i, o: h.hk, x: rg[0], y: rg[1] }); break; } }
     /* Schiene fangen: Weg dieses Schritts gegen die Kurve */
@@ -140,7 +155,9 @@
     return false;
   }
   /* Stampfer: Wucht nach beiden Seiten, auch gegen Igel */
-  function wucht(L, st, i, l) { var h = st.h[i]; for (var k = 0; k < l.length; k++) if (l[k].k === "g") { var n = l[k].i, o = L.g[n]; if (st.geg[n]) continue; var q = gegner(o, st.t); if (Math.abs(q[0] - h.x) < 3 && Math.abs(q[1] - h.y) < 1.8) { st.geg[n] = o.mv ? 2.5 : 99; st.ev.push({ k: "gegner", i: i, o: n, x: q[0], y: q[1], w: "wucht" }); } } }
+  function wucht(L, st, i, l, weit) { var h = st.h[i]; for (var k = 0; k < l.length; k++) if (l[k].k === "g") { var n = l[k].i, o = L.g[n]; if (st.geg[n]) continue; var q = gegner(o, st.t); if (Math.abs(q[0] - h.x) < weit && Math.abs(q[1] - h.y) < (weit > 4 ? 5 : 1.8)) { st.geg[n] = o.mv ? 2.5 : 99; st.ev.push({ k: "gegner", i: i, o: n, x: q[0], y: q[1], w: "wucht" }); } } }
+  /* Doppelwucht: stampfen zwei fast gleichzeitig nah beieinander auf, fegt es alles im Umkreis weg */
+  function gemeinsam(L, st, i, x, y) { var w = st.wt; if (w && w.i !== i && st.geh - w.t < 0.4 && Math.abs(w.x - x) < 9 && Math.abs(w.y - y) < 4) { st.wt = null; st.ev.push({ k: "zusammen", i: i, x: (w.x + x) / 2, y: Math.max(w.y, y) }); wucht(L, st, i, nahe(L, x).concat(nahe(L, x + 10), nahe(L, x - 10)), 11); } else st.wt = { t: st.geh, i: i, x: x, y: y }; }
   function impuls(L, st, i, ri) {
     var h = st.h[i], b = st.boss; st.impuls[ri] = 1; st.ev.push({ k: "impuls", i: i, o: ri, x: h.x, y: h.y });
     if (b && !b.tot) { b.hp--; b.st = 1.8; b.x -= 13; if (b.hp <= 0) { b.tot = 1; st.ev.push({ k: "bosstot", x: b.x, y: h.y }); } else st.ev.push({ k: "bosstreffer", x: b.x, y: h.y }); }
@@ -187,13 +204,13 @@
   function welt(L, st) {
     if (st.kg > 0) st.kg -= DT; if (L.frist && !st.won && !st.zu && st.geh > L.frist) { st.zu = 1; st.ev.push({ k: "entwischt" }); }
     for (var k in st.met) { var v = st.met[k]; if (v < 3) { st.met[k] = v + DT; if (v < 0.85 && v + DT >= 0.85) st.ev.push({ k: "einschlag", o: +k, x: L.f[k].x, y: L.f[k].y }); } }
-    var b = st.boss, vorn = -99; st.h.forEach(function (h) { if (!(h.tot > 0 || h.blase)) vorn = Math.max(vorn, h.x); });
+    var b = st.boss, vorn = -99; st.h.forEach(function (h) { if (!(h.tot > 0 || h.blase || h.fort)) vorn = Math.max(vorn, h.x); });
     if (b && !b.tot) {
       if (!b.an) { if (vorn > L.start[0] + 5) { b.an = 1; st.ev.push({ k: "boss", x: b.x, y: 0 }); } }
       else if (b.st > 0) b.st -= DT;
       else if (vorn > -99) b.x += (L.boss.v + (L.boss.plus || 0) * Math.max(0, vorn) + Math.max(0, vorn - b.x - 17) * 1.2) * DT;
     }
-    if (!st.won) { var a = st.h.every(function (h) { return h.ziel; }); st.aus = a ? st.aus + DT : 0; if (a && st.aus > 0.05) { st.won = true; st.ev.push({ k: "sieg", x: L.ziel[0], y: L.ziel[1] }); } }
+    if (!st.won) { var a = st.h.every(function (h) { return h.ziel || h.fort; }) && st.h.some(function (h) { return h.ziel; }); st.aus = a ? st.aus + DT : 0; if (a && st.aus > 0.05) { st.won = true; st.ev.push({ k: "sieg", x: L.ziel[0], y: L.ziel[1] }); } }
   }
 
   /* Suchraster in x, damit jeder Schritt nur Nahes prüft */
@@ -206,5 +223,5 @@
     L.tief = L.eimer.map(function (_, n) { var m = 1e9; for (var j = Math.max(0, n - 2); j < Math.min(L.eimer.length, n + 3); j++) (L.eimer[j] || []).forEach(function (q) { var p = L.p[q.i]; if (q.k === "p" && !p.mauer && p.tor === undefined && !p.glas) m = Math.min(m, p.y - (p.mv ? p.mv.dy || 0 : 0)); }); return m > 1e8 ? undefined : m - 11; });
     rein("z", 0, L.ziel[0], L.ziel[0]); L.weit = weit; return L;
   }
-  return { DT: DT, HW: HW, HH: HH, LAUF: LAUF, TAKT: TAKT, BPM: BPM, lage: lage, an: an, laserAn: laserAn, gegner: gegner, punkt: punkt, richtung: richtung, neu: neu, schritt: schritt, tiefe: tiefe, fertig: fertig, fest: fest, zurueck: zurueck, allesZurueck: allesZurueck, impuls: impuls, nahe: nahe, taste: taste };
+  return { DT: DT, HW: HW, HH: HH, LAUF: LAUF, TAKT: TAKT, BPM: BPM, lage: lage, an: an, laserAn: laserAn, gegner: gegner, punkt: punkt, richtung: richtung, neu: neu, schritt: schritt, tiefe: tiefe, fertig: fertig, fest: fest, zurueck: zurueck, allesZurueck: allesZurueck, alleZurueck: alleZurueck, gemeinsam: gemeinsam, lebt: lebt, naechst: naechst, impuls: impuls, nahe: nahe, taste: taste };
 });

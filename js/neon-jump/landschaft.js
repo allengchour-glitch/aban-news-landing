@@ -50,7 +50,7 @@
       var i, x, n = Math.max(1, Math.round((q.x1 - q.x0) / BR)), f = block(teil((q.x0 + q.x1) / 2).e, q), dicht = klein ? 1.9 : 1, w = q.x1 - q.x0;
       for (x = q.x0 + r(0.3, 1); x < q.x1 - 0.4; x += r(0.65, 1.7) * dicht) { var l = wahl(P.hinten), k = r(l[3], l[4]); ding(teil(x).b, l, x, q.y, -r(1.15, 2.7), k, r(-0.35, 0.35)); }
       if (!q.unten) for (x = q.x0 + r(1.2, 3.5); x < q.x1 - 1.2; x += r(4.4, 8.2) * (klein ? 1.3 : 1)) { l = wahl(P.gross); ding(teil(x).b, l, x, q.y - 0.05, -r(2.3, 3.4), r(l[3], l[4]), r(-0.25, 0.25)); }
-      for (x = q.x0 + r(0.5, 1.4); x < q.x1 - 0.5; x += r(1, 2.6) * dicht) if (frei(x, q.y, 0.1)) { l = wahl(P.vorn); ding(teil(x).b, l, x, q.y - 0.02, r(1.12, 1.42), r(l[3], l[4]) * 0.8, r(-0.4, 0.4)); }
+      for (x = q.x0 + r(0.5, 1.4); x < q.x1 - 0.5; x += r(1, 2.6) * dicht) if (frei(x, q.y, 0.1) && !(L.film && x > -13 && x < 9.6)) { l = wahl(P.vorn); ding(teil(x).b, l, x, q.y - 0.02, r(1.12, 1.42), r(l[3], l[4]) * 0.8, r(-0.4, 0.4)); }
       if (q.h > 4) for (x = q.x0 + r(0.6, 2); x < q.x1 - 0.6; x += r(1.6, 4.2) * dicht) { l = wahl(P.haengt); ding(teil(x).b, l, x, q.y - 0.3, 1.72, r(l[3], l[4]), 0); }
       if (q.h > 8) for (x = q.x0 + r(1.2, 3); x < q.x1 - 1.2; x += r(2.2, 5) * dicht) { l = wahl(P.wand); var t = Math.min(f.dm(x) * 0.6, 7); if (t > 1.6) ding(teil(x).b, l, x, q.y - r(1.5, t), 1.62, r(l[3], l[4]), 0); }
       if (P.form === "insel" && q.h > 8) for (x = q.x0 + 1; x < q.x1; x += r(3.5, 7)) ding(teil(x).m, ["wolke", nr === 4 ? ["#cdd8fa", "#ffffff"] : ["#ffc8dc", "#fff4ea"]], x, q.y - Math.min(9, f.dm(x) + r(-0.5, 1)), r(-3, 0.5), r(0.7, 1.3), r(-0.3, 0.3));

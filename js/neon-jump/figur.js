@@ -2,14 +2,18 @@
    Eine Haltung ist ein Satz Winkel; jede Haltung fliesst weich in die nächste. */
 (function (root) {
   "use strict";
+  /* je Anzug vier Farbsätze: Pico, Luma, Bo, Ria */
+  function f(jacke, hell, hose, schuh, schal, auge) { return { jacke: jacke, hell: hell, hose: hose, schuh: schuh, schal: schal, auge: auge }; }
   var FARBEN = {
-    funke: ["Funke", [{ jacke: "#ff6a3c", hell: "#ffb25e", hose: "#3b2358", schuh: "#ffd24a", schal: "#ffcf3f", auge: "#fff3b0" }, { jacke: "#16b9cc", hell: "#7ff0e4", hose: "#28306b", schuh: "#ff6fb0", schal: "#ff5fa6", auge: "#d6fff4" }]],
-    zucker: ["Zuckerwatte", [{ jacke: "#ff8fc0", hell: "#ffd3e6", hose: "#5a3f8c", schuh: "#8fe6ff", schal: "#8fe6ff", auge: "#fff" }, { jacke: "#a98bff", hell: "#dccfff", hose: "#3f4a8c", schuh: "#ffe58a", schal: "#ffe58a", auge: "#fff" }]],
-    wald: ["Waldlicht", [{ jacke: "#7fbf3f", hell: "#d3f08a", hose: "#4a3524", schuh: "#ff9a4a", schal: "#ff7a3c", auge: "#fff6b8" }, { jacke: "#1f9d7a", hell: "#8ff0c4", hose: "#2a3f3a", schuh: "#ffd24a", schal: "#ffd24a", auge: "#eaffd8" }]],
-    frost: ["Frost", [{ jacke: "#eaf4ff", hell: "#ffffff", hose: "#5a7fb8", schuh: "#3fb8ff", schal: "#3fa8ff", auge: "#8fe9ff" }, { jacke: "#9fc8ff", hell: "#e2f1ff", hose: "#3a5490", schuh: "#ffffff", schal: "#f4fbff", auge: "#8fe9ff" }]],
-    nacht: ["Mitternacht", [{ jacke: "#3a3560", hell: "#ff5f7a", hose: "#1d1a38", schuh: "#ff5f7a", schal: "#ff3f63", auge: "#ff9aa8" }, { jacke: "#2c4468", hell: "#5ff0ff", hose: "#17233f", schuh: "#5ff0ff", schal: "#2fe0ff", auge: "#a8f7ff" }]],
-    gold: ["Goldrausch", [{ jacke: "#ffc83c", hell: "#fff2b8", hose: "#7a4312", schuh: "#ffffff", schal: "#ff4a3c", auge: "#fff" }, { jacke: "#f2e6ce", hell: "#ffffff", hose: "#8a6420", schuh: "#ffc83c", schal: "#ffc83c", auge: "#fff2b0" }]]
+    funke: ["Funke", [f("#ff6a3c", "#ffb25e", "#3b2358", "#ffd24a", "#ffcf3f", "#fff3b0"), f("#16b9cc", "#7ff0e4", "#28306b", "#ff6fb0", "#ff5fa6", "#d6fff4"), f("#7a52e8", "#cdb8ff", "#2b2152", "#b6f25a", "#a2ee4a", "#f0ffd0"), f("#f4f1ff", "#ffffff", "#4a4488", "#ff4f5f", "#ff4457", "#ffd8dc")]],
+    zucker: ["Zuckerwatte", [f("#ff8fc0", "#ffd3e6", "#5a3f8c", "#8fe6ff", "#8fe6ff", "#ffffff"), f("#a98bff", "#dccfff", "#3f4a8c", "#ffe58a", "#ffe58a", "#ffffff"), f("#8fe3c0", "#e0fff0", "#4a5a8c", "#ff9fc8", "#ff8fc0", "#ffffff"), f("#ffd9a0", "#fff6dc", "#8a5a8c", "#b79bff", "#b79bff", "#ffffff")]],
+    wald: ["Waldlicht", [f("#7fbf3f", "#d3f08a", "#4a3524", "#ff9a4a", "#ff7a3c", "#fff6b8"), f("#1f9d7a", "#8ff0c4", "#2a3f3a", "#ffd24a", "#ffd24a", "#eaffd8"), f("#b06a3a", "#f2c890", "#3f4a26", "#9fe05a", "#9fe05a", "#fff0c8"), f("#e8dcb4", "#fffbe6", "#5a4a30", "#e0503c", "#e0503c", "#ffe0c0")]],
+    frost: ["Frost", [f("#eaf4ff", "#ffffff", "#5a7fb8", "#3fb8ff", "#3fa8ff", "#8fe9ff"), f("#9fc8ff", "#e2f1ff", "#3a5490", "#ffffff", "#f4fbff", "#8fe9ff"), f("#5f7fe0", "#c4d4ff", "#26356e", "#8ff0ff", "#7fe8ff", "#d0f8ff"), f("#c8b8ff", "#f2ecff", "#4f4a96", "#ff8fc8", "#ff8fc8", "#ffe4f4")]],
+    nacht: ["Mitternacht", [f("#3a3560", "#ff5f7a", "#1d1a38", "#ff5f7a", "#ff3f63", "#ff9aa8"), f("#2c4468", "#5ff0ff", "#17233f", "#5ff0ff", "#2fe0ff", "#a8f7ff"), f("#33404a", "#c6ff5a", "#182228", "#c6ff5a", "#b4f23c", "#e8ffb0"), f("#54325c", "#ffc84a", "#2a1834", "#ffc84a", "#ffb82a", "#ffe9a8")]],
+    gold: ["Goldrausch", [f("#ffc83c", "#fff2b8", "#7a4312", "#ffffff", "#ff4a3c", "#ffffff"), f("#f2e6ce", "#ffffff", "#8a6420", "#ffc83c", "#ffc83c", "#fff2b0"), f("#c8742c", "#ffd9a0", "#4a2a14", "#fff0b0", "#3fd0c0", "#fff2c8"), f("#fff0a8", "#ffffff", "#9a5a2c", "#d04a8c", "#d04a8c", "#ffe0f0")]]
   };
+  FARBEN.schwarz = ["Schatten", [0, 1, 2, 3].map(function () { return f("#160c28", "#4a2f8a", "#0e0820", "#22143f", "#6a3fff", "#ff5f8a"); })]; /* nur für den Schatten, nicht zur Wahl */
+  root.JumpFigurNamen = ["Pico", "Luma", "Bo", "Ria"];
   root.JumpFigurFarben = FARBEN;
   /* Reihenfolge der Winkel. a/s/e Arm (Schwung, Abspreizen, Ellbogen), b/x/k/f Bein (Schwung, Abspreizen, Knie, Fuss), 1 links, 2 rechts */
   var NULL = { hy: 0, dreh: 0, rolle: 0, tilt: 0, twist: 0, neig: 0, kn: 0, kd: 0, kr: 0, a1: 0, s1: 0.16, e1: 0.3, a2: 0, s2: 0.16, e2: 0.3, b1: 0, x1: 0.04, k1: 0, f1: 0, b2: 0, x2: 0.04, k2: 0, f2: 0, sy: 1, z: 0 }, NAMEN = Object.keys(NULL);
@@ -68,6 +72,11 @@
     winken: function (z) { return mit({ hy: S(z.t * 9) * 0.02, tilt: -0.04, kr: S(z.t * 4.5) * 0.12, a1: 2.95, s1: 0.95 + S(z.t * 11) * 0.3, e1: 0.15, a2: -0.1, s2: 0.3, e2: 0.6, b1: 0.1, x1: 0.1, x2: 0.12 }); },
     klatsch: function (z) { var p = z.p, s = Math.min(1, p * 4) * (1 - Math.max(0, (p - 0.7) / 0.3)); return mit({ hy: S(Math.min(1, p * 1.4) * Math.PI) * 0.35, tilt: 0.05 * s, a1: 2.35 * s, s1: 0.45 * s + 0.1, e1: 0.1, a2: -0.5 * s, s2: 0.4, e2: 0.6, b1: 0.6 * s, k1: 0.9 * s, b2: -0.2 * s, k2: 0.3 * s, kn: -0.25 * s }); },
     jubel: function (z) { var h = Math.abs(S(z.t * 6.2)); return mit({ hy: h * 0.42, tilt: -0.08, kn: -0.25, a1: 2.95, s1: 0.75 + 0.3 * h, e1: 0.15, a2: 2.95, s2: 0.75 + 0.3 * h, e2: 0.15, b1: 0.35 * h, k1: 0.8 * h, b2: 0.2 * h, k2: 0.6 * h, x1: 0.12 + 0.2 * h, x2: 0.12 + 0.2 * h, sy: 0.95 + 0.07 * h }); },
+    /* ---------- Gesten zu dritt und zu viert ---------- */
+    reigen: function (z) { var k = S(z.t * 13); return mit({ hy: -0.03 + Math.abs(k) * 0.05, tilt: -0.16, kn: -0.05, a1: 0.35, s1: 1.32, e1: 0.1, a2: 0.35, s2: 1.32, e2: 0.1, b1: 0.35 + k * 0.4, k1: 0.45, b2: 0.35 - k * 0.4, k2: 0.45, x1: 0.1, x2: 0.1 }); },
+    balance: function (z) { var w = S(z.t * 6 + (z.i || 0) * 1.4); return mit({ hy: -0.05, tilt: 0.08, neig: w * 0.14, kr: -w * 0.18, kn: -0.1, a1: 0.35, s1: 1.45 + w * 0.3, e1: 0.15, a2: 0.35, s2: 1.45 - w * 0.3, e2: 0.15, b1: 0.3, k1: 0.55, b2: 0.2, k2: 0.5, x1: 0.16, x2: 0.16 }); },
+    rein: function (z) { return mit({ tilt: 0.38, kn: -0.42, a1: 1.75, s1: 0.02, e1: 0.05, a2: -0.35, s2: 0.35, e2: 0.7, b1: 0.35, k1: 0.35, b2: -0.3, k2: 0.25, x1: 0.1, x2: 0.12, hy: -0.03 + (z.h || 0) }); },
+    ducken: function () { return mit({ hy: -0.27, tilt: 0.62, kn: -0.3, a1: -0.4, s1: 0.4, e1: 0.4, a2: -0.4, s2: 0.4, e2: 0.4, b1: 1.15, k1: 1.65, b2: 1.0, k2: 1.6, x1: 0.18, x2: 0.18 }); },
     /* Siegestanz im Takt, vier Figuren zu je zwei Schlägen */
     tanz: function (z) {
       var b = z.b, n = Math.floor(b / 2) % 4, s = S(b * Math.PI), c = Math.abs(C(b * Math.PI / 1)), g = z.i ? -1 : 1;
@@ -80,9 +89,9 @@
   };
 
   root.JumpFigur = function (T, W, scene, i, satz) {
-    var F = { g: new T.Group(), teile: [], i: i, P: mit({}), v: {}, t: i * 1.7 }, stoff = W.stoff({ rand: 0.75 }), kont = W.kontur(0.024), farbe;
+    var F = { g: new T.Group(), teile: [], i: i, P: mit({}), v: {}, t: i * 1.7 + 0.01 }, stoff = W.stoff({ rand: 0.75 }), kont = W.kontur(0.024), farbe;
     F.stoff = stoff; scene.add(F.g); F.g.rotation.order = "YXZ";
-    var kugel = new T.SphereGeometry(1, 30, 22), sohle = W.drehform([[0, -1], [0.86, -1], [1, -0.4], [1, 0.4], [0.88, 1], [0, 1]], 24), klein = new T.SphereGeometry(1, 12, 9), torus = new T.TorusGeometry(1, 0.2, 10, 28), pivot, huefte, torso, kopf, arm, bein, zipf, augen, schal;
+    var kugel = new T.SphereGeometry(1, 40, 28), sohle = W.drehform([[0, -1], [0.86, -1], [1, -0.4], [1, 0.4], [0.88, 1], [0, 1]], 28), klein = new T.SphereGeometry(1, 16, 12), torus = new T.TorusGeometry(1, 0.2, 14, 44), pivot, huefte, torso, kopf, arm, bein, zipf, zipf2, augen, schal;
     function gelenk(eltern, x, y, z) { var g = new T.Group(); g.position.set(x, y, z); eltern.add(g); return g; }
     function teil(g, bau) { var m = new T.Mesh(bau.fertig(), stoff), k = new T.Mesh(m.geometry, kont); m.frustumCulled = k.frustumCulled = false; g.add(m, k); F.teile.push(m); return m; }
     function baue(f) {
@@ -100,11 +109,14 @@
       b.rein(kugel, f.jacke, [0, 0.305, -0.05], 0, [0.36, 0.352, 0.325]); b.rein(kugel, f.jacke, [0, 0.24, -0.09], 0, [0.3, 0.27, 0.29]);
       b.rein(torus, f.hell, [0, 0.285, 0.15], [-0.05, 0, 0], [0.285, 0.258, 0.34]); /* Kapuzenrand */
       b.rein(kugel, "#1a1233", [0, 0.283, 0.13], 0, [0.284, 0.257, 0.222]); /* Gesicht im Schatten */
-      if (i) { /* Luma: zwei spitze Ohren an der Kapuze */
+      if (i === 1) { /* Luma: zwei spitze Ohren an der Kapuze */
         [-1, 1].forEach(function (s) { b.rein(W.drehform([[0.13, -0.05], [0.118, 0.04], [0.08, 0.15], [0.036, 0.235], [0, 0.258]], 14), f.jacke, [s * 0.205, 0.545, -0.02], [-0.08, 0, -s * 0.38], [1, 1.05, 0.72]); b.rein(W.drehform([[0.085, 0], [0.05, 0.11], [0.02, 0.17], [0, 0.185]], 10), f.hell, [s * 0.206, 0.56, 0.046], [-0.12, 0, -s * 0.38], [0.92, 1, 0.5]); });
       }
-      teil(kopf, b);
-      if (!i) { /* Pico: Zipfel mit Leuchtkugel, schwingt nach */
+      if (i === 2) [-1, 1].forEach(function (s) { /* Bo: zwei runde Bärenohren */ b.rein(kugel, f.jacke, [s * 0.262, 0.565, -0.05], [0, 0, -s * 0.5], [0.138, 0.132, 0.092]); b.rein(kugel, f.hell, [s * 0.268, 0.572, 0.012], [0, 0, -s * 0.5], [0.086, 0.082, 0.05]); });
+      teil(kopf, b); zipf2 = null;
+      if (i === 3) { /* Ria: zwei lange Hasenohren, schwingen nach */
+        [-1, 1].forEach(function (s) { var o = gelenk(kopf, s * 0.135, 0.56, -0.06); b = W.bau(); b.rein(W.schlauch([[0, -0.08, 0], [s * 0.02, 0.1, -0.02], [s * 0.05, 0.27, -0.06], [s * 0.1, 0.42, -0.16], [s * 0.15, 0.5, -0.28]], [0.075, 0.095, 0.1, 0.076, 0.004], 18, 14), f.jacke, 0, 0, [1, 1, 1]); b.rein(W.schlauch([[s * 0.01, 0.04, 0.066], [s * 0.035, 0.2, 0.056], [s * 0.07, 0.33, -0.008], [s * 0.105, 0.41, -0.085]], [0.028, 0.048, 0.042, 0.006], 12, 10), f.schal); teil(o, b); if (s < 0) zipf = o; else zipf2 = o; });
+      } else if (!i) { /* Pico: Zipfel mit Leuchtkugel, schwingt nach */
         zipf = gelenk(kopf, 0, 0.56, -0.1); b = W.bau(); b.rein(W.schlauch([[0, -0.1, 0.06], [0, 0.07, -0.03], [0, 0.17, -0.16], [0, 0.15, -0.32], [0, 0.07, -0.42]], [0.23, 0.17, 0.11, 0.07, 0.04], 14, 12), f.jacke); b.rein(klein, f.auge, [0, 0.045, -0.445], 0, 0.068, 1); teil(zipf, b);
       } else zipf = null;
       augen = { offen: [], froh: [] };
@@ -149,7 +161,7 @@
     F.boden = null;
     F.schalWeg = function () { schal.forEach(function (x) { x.p = null; }); };
     F.sicht = function (v) { F.g.visible = v; schal.forEach(function (x) { x.m.visible = v; }); };
-    F.umziehen = function (n) { baue((FARBEN[n] || FARBEN.funke)[1][i]); };
+    F.umziehen = function (n) { baue((FARBEN[n] || FARBEN.funke)[1][i % 4]); };
     /* blick: normal | froh | weit | fest | zu */
     F.blick = "normal"; var zwinkern = 2 + i, zv = 0;
     /* eine Bildzeit: Haltung n mit Angaben z ansteuern, r = wie schnell sie übernimmt */
@@ -158,7 +170,7 @@
       pivot.rotation.set(P.dreh + (z.salto || 0), 0, P.rolle); huefte.position.y = 0.53 + P.hy; huefte.position.z = P.z; huefte.rotation.set(0, 0, 0); torso.rotation.set(P.tilt, P.twist, P.neig, "YXZ"); kopf.rotation.set(P.kn - P.tilt * 0.55, P.kd - P.twist * 0.6, P.kr - P.neig * 0.5, "YXZ");
       [0, 1].forEach(function (s) { var g = s ? -1 : 1, a = s + 1; arm[s].o.rotation.set(-P["a" + a], 0, g * P["s" + a], "XZY"); arm[s].u.rotation.x = -P["e" + a]; bein[s].o.rotation.set(-P["b" + a], 0, g * P["x" + a], "XZY"); bein[s].u.rotation.x = P["k" + a]; bein[s].p.rotation.x = P["f" + a] + P["b" + a] * 0.35 - P["k" + a] * 0.32; });
       var y = P.sy, sq = z.druck || 0; y *= 1 - sq; pivot.scale.set(1 / Math.sqrt(y), y, 1 / Math.sqrt(y)); pivot.position.y = 0.74 * y;
-      if (zipf) { zv += (-(F.zieh || 0) * 0.05 - zipf.rotation.x) * 180 * dt - zv * 9 * dt; zipf.rotation.x += zv * dt; zipf.rotation.x = Math.max(-0.8, Math.min(0.8, zipf.rotation.x)); }
+      if (zipf) { zv += (-(F.zieh || 0) * 0.05 - zipf.rotation.x) * 180 * dt - zv * 9 * dt; zipf.rotation.x += zv * dt; zipf.rotation.x = Math.max(-0.8, Math.min(0.8, zipf.rotation.x)); if (zipf2) { zipf2.rotation.x += (zipf.rotation.x * 1.15 - zipf2.rotation.x) * Math.min(1, dt * 16); zipf.rotation.z = 0.1 + zv * 0.012; zipf2.rotation.z = -0.1 - zv * 0.012; } }
       zwinkern -= dt; if (zwinkern < -0.12) zwinkern = 1.6 + Math.random() * 3; var zu = zwinkern < 0 && F.blick === "normal" || F.blick === "zu", froh = F.blick === "froh";
       augen.offen.forEach(function (a, s) { a.visible = !froh; var k = F.blick === "weit" ? 1.28 : 1; a.scale.set(k, zu ? 0.12 : F.blick === "fest" ? 0.62 : k, 1); a.rotation.z = F.blick === "fest" ? (s ? 0.42 : -0.42) : 0; }); augen.froh.forEach(function (a) { a.visible = froh; });
       F.g.updateMatrixWorld(true); if (F.seil) spanne(); else schwinge(dt);
