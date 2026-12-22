@@ -66,6 +66,8 @@ jobs:
         run: node automation/ki_helfer_stichprobe_test.mjs
       - name: Traumhaus-Profile pruefen (Speicherstand je Profil)
         run: node spiele-dev/tools/th-profil.test.mjs
+      - name: Tempel der Zwei, Kampagne pruefen (alle 25 Level loesbar, auch gespiegelt)
+        run: node spiele-dev/tempel-zwei/kampagne/kampagne.test.cjs
       - name: Gitarrenstudio, Begleitung pruefen (Rechnung und Verdrahtung)
         run: node spiele-dev/tools/gitarre-begleitung.test.mjs
       - name: Gitarrenstudio, Live-Lehrer pruefen (Timing und Einschaetzung)
