@@ -24,8 +24,8 @@ function saetze(L, steps) {
 function teil(id) {
   const L = K.parse(level.find((l) => l.id === id)), s = solve(L); if (s.fail) throw Error(id + " " + s.fail);
   const b = bot(L, s.steps); if (!b.won || b.hits || b.got !== L.shards.length) throw Error(id + " Bot: " + JSON.stringify(b));
-  const k = ART[id] || "zeit", m = { k }; if (k === "zeit") m.v = Math.ceil(b.t * 2 / 5) * 5; if (k === "schub") m.v = b.pushes + Math.max(1, Math.round(b.pushes * 0.25)); if (k === "aktion") m.v = b.acts + 1;
-  return { bot: Math.round(b.t), par: Math.ceil(b.t * 2 / 5) * 5, m, weg: saetze(L, s.steps) };
+  const k = ART[id] || "zeit", m = { k }; if (k === "zeit") m.v = Math.ceil(b.t * 2.5 / 5) * 5; if (k === "schub") m.v = b.pushes + Math.max(1, Math.round(b.pushes * 0.25)); if (k === "aktion") m.v = b.acts + 1;
+  return { bot: Math.round(b.t), par: Math.ceil(b.t * 2.5 / 5) * 5, m, weg: saetze(L, s.steps) };
 }
 if (process.argv[2] === "teil") console.log(JSON.stringify(teil(process.argv[3])));
 else if (require.main === module) Promise.all(level.map((l) => new Promise((ok, no) => cp.execFile("node", [__filename, "teil", l.id], (e, o) => e ? no(e) : ok([l.id, JSON.parse(o)]))))).then((r) => {

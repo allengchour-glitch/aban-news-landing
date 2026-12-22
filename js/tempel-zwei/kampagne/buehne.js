@@ -108,9 +108,10 @@
     function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
     function pose(i, dt) {
       var h = held[i], s = st && st.h[i], g = h.g, q = g.userData.templeHero, o = held[1 - i], fly = s && s.fly, a = h.an, mov = h.sp > 0.4 && !fly;
-      root.TempleHeroes.animate(g, zeit + i * 0.7, dt, mov, ruhig);
-      if (mov) { h.tritt = (h.tritt || 0) + h.sp * dt; if (h.tritt > 1.15) { h.tritt = 0; if (B.beiSchritt) B.beiSchritt(i); } } else h.tritt = 0.7;
+      root.TempleHeroes.animate(g, zeit + i * 0.7, mov ? dt * Math.max(0.7, Math.min(1.75, h.sp / 4.7)) : dt * 1.6, mov, ruhig);
+      if (mov) { h.tritt = (h.tritt || 0) + h.sp * dt; if (h.tritt > 1.5) { h.tritt = 0; if (B.beiSchritt) B.beiSchritt(i); } } else h.tritt = 0.7;
       var A = q.arms, R = q.rig, Le = q.legs; R.position.set(0, R.position.y || 0, 0); R.rotation.set(0, 0, 0); R.scale.set(1, 1, 1); A[0].rotation.z = A[1].rotation.z = 0; h.y = 0;
+      if (!ruhig && q.stride > 0.01 && !fly) { /* richtiges Laufen: grosse Schritte, Vorlage, Federn */ var lauf = q.stride * Math.min(1, h.sp / 6), sw = Math.sin(q.phase); R.rotation.x = 0.15 * lauf; R.position.y = Math.abs(Math.cos(q.phase)) * 0.09 * lauf; for (var lb = 0; lb < 2; lb++) { var se = lb ? 1 : -1; Le[lb].rotation.x = -se * sw * 0.72 * lauf; Le[lb].position.y += Math.max(0, se * Math.cos(q.phase)) * 0.1 * lauf; A[lb].rotation.x = se * sw * 0.8 * lauf; } }
       g.scale.setScalar(0.98); g.rotation.x = 0;
       if (mov) R.rotation.x = 0.1;
       if (s && s.push) { A[0].rotation.x = A[1].rotation.x = -1.45; R.rotation.x = 0.3; if (Math.random() < 0.3) fx.staub(h.x, 0, h.z, 2, 0.4); }
@@ -281,7 +282,7 @@
       }
       if (K.mode === "menue") { x = hx + Math.sin(zeit * 0.1) * 0.8 + (hoch ? 0 : K.vers || 0); z = hz + (hoch ? 2.6 : 0.4); d = hoch ? 17 : 14.5; }
       if (K.mode === "sieg") { K.t += dt; x = (a.x + b.x) / 2; z = (a.z + b.z) / 2; d = (hoch ? 16 : 11) + Math.min(4, dist * 0.5); K.dreh += dt * 0.35; } else K.dreh *= Math.exp(-3 * dt);
-      var f = hart ? 1 : 1 - Math.exp(-dt * (K.mode === "sieg" ? 2.2 : 4.5)); K.x += (x - K.x) * f; K.z += (z - K.z) * f; K.d += (d * K.zoom - K.d) * f;
+      var f = hart ? 1 : 1 - Math.exp(-dt * (K.mode === "sieg" ? 2.2 : 6.5)); K.x += (x - K.x) * f; K.z += (z - K.z) * f; K.d += (d * K.zoom - K.d) * f;
       var w = K.mode === "sieg" ? 0.62 : K.mode === "menue" ? 0.6 : hoch ? 1.02 : 0.96; K.w = hart ? w : K.w + (w - K.w) * f; var sx = 0, sy = 0; if (fx.shake > 0) { sx = (Math.random() - 0.5) * fx.shake; sy = (Math.random() - 0.5) * fx.shake; }
       cam.position.set(K.x + Math.sin(K.dreh) * Math.cos(K.w) * K.d + sx, Math.sin(K.w) * K.d + sy, K.z + Math.cos(K.dreh) * Math.cos(K.w) * K.d); cam.lookAt(K.x + sx * 0.6, 0.6 + (K.mode === "sieg" ? 1.8 * sm(K.t - 0.4) : 0), K.z + (K.mode === "spiel" && hoch ? 1.2 : 0));
       var vs = K.mode === "sieg" ? sm((K.t - 1.6) / 0.9) : 0; K.vs = (K.vs || 0) + (vs - (K.vs || 0)) * f; if (K.vs > 0.002) cam.setViewOffset(W, H, W > 700 ? W * 0.17 * K.vs : 0, W > 700 ? 0 : H * 0.17 * K.vs, W, H); else if (cam.view && cam.view.enabled) cam.clearViewOffset();
@@ -360,10 +361,10 @@
     }
     B.bild = function (dt, voll) {
       zeit += dt; uni.t.value = zeit; if (!welt) return;
-      if (auf < 1) { B.auftritt = (B.auftritt || 0) + dt; hebe(B.auftritt); var fertig = B.auftritt > 2.1; B.deko.visible = B.auftritt > 1; objs.forEach(function (v) { if (v) v.g.visible = B.auftritt > 0.9 + 0.02 * v.o.x; }); if (fertig) { auf = 1; B.auftritt = 0; } } else B.auftritt = 0;
+      if (auf < 1) { B.auftritt = (B.auftritt || 0) + dt * 2; hebe(B.auftritt); var fertig = B.auftritt > 2.1; B.deko.visible = B.auftritt > 1; objs.forEach(function (v) { if (v) v.g.visible = B.auftritt > 0.9 + 0.02 * v.o.x; }); if (fertig) { auf = 1; B.auftritt = 0; } } else B.auftritt = 0;
       held.forEach(function (h, i) {
-        var s = st.h[i], f = s.fly ? 1 : 1 - Math.exp(-dt * 22), ox = h.x, oz = h.z, gx = s.x * U, gz = s.y * U; if (Math.hypot(gx - h.x, gz - h.z) > 2.4 && !s.fly) f = 1; h.x += (gx - h.x) * f; h.z += (gz - h.z) * f; var v = Math.hypot(h.x - ox, h.z - oz) / Math.max(dt, 0.001); if (v > 14) v = 0; h.sp += (v - h.sp) * Math.min(1, dt * 14);
-        if (h.sp > 0.7 && !h.an && !s.fly) { var z = Math.atan2(h.x - ox, h.z - oz), d = z - h.ry; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; h.ry += d * Math.min(1, dt * 14); }
+        var s = st.h[i], f = s.fly ? 1 : 1 - Math.exp(-dt * 55), ox = h.x, oz = h.z, gx = s.x * U, gz = s.y * U; if (Math.hypot(gx - h.x, gz - h.z) > 2.4 && !s.fly) f = 1; h.x += (gx - h.x) * f; h.z += (gz - h.z) * f; var v = Math.hypot(h.x - ox, h.z - oz) / Math.max(dt, 0.001); if (v > 14) v = 0; h.sp += (v - h.sp) * Math.min(1, dt * 26);
+        if (h.sp > 0.7 && !h.an && !s.fly) { var z = Math.atan2(h.x - ox, h.z - oz), d = z - h.ry; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; h.ry += d * Math.min(1, dt * 24); }
         if (K.mode === "sieg") { /* Himmelsspirale: beide steigen auf und tanzen umeinander */
           if (!K.mitte) { K.mitte = { x: (held[0].x + held[1].x) / 2, z: (held[0].z + held[1].z) / 2 }; K.r0 = Math.hypot(held[0].x - held[1].x, held[0].z - held[1].z) / 2; K.w0 = Math.atan2(held[0].z - held[1].z, held[0].x - held[1].x); }
           var u = sm((K.t - 0.35) / 1.3), wi = K.w0 + i * Math.PI + (ruhig ? 0 : u * u * K.t * 2.1), ra = K.r0 + (1.25 - K.r0) * u; h.x = K.mitte.x + Math.cos(wi) * ra; h.z = K.mitte.z + Math.sin(wi) * ra; h.hoch = u * (2.5 + Math.sin(zeit * 1.7) * 0.25); h.sp = 0;

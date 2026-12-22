@@ -6,7 +6,7 @@
   else root.TempelKern = make();
 })(typeof window === "undefined" ? this : window, function () {
   "use strict";
-  var SPEED = 3.7, HALF = 0.29, GONG = 1.8, KESSEL = 5, FLUG = 0.95;
+  var SPEED = 4.8, HALF = 0.27, GONG = 1.8, KESSEL = 5, FLUG = 0.95;
   var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   /* Zeichen, die in jeder Karte dasselbe bedeuten */
   var FEST = {
@@ -190,22 +190,22 @@
     var h = st.h[i], l = Math.hypot(dx, dy); h.push = 0;
     if (h.fly || st.won || l < 0.05) { h.pt = 0; return null; }
     if (l > 1) { dx /= l; dy /= l; }
-    var s = SPEED * dt, nx = h.x + dx * s, ny = h.y + dy * s, want = null;
-    if (fits(L, st, i, nx, h.y)) h.x = nx; else if (Math.abs(dx) > 0.5) {
-      var fx = tile(h.x) + (dx > 0 ? 1 : -1), ty = tile(h.y);
-      if (Math.abs(dy) < 0.55) {
-        if (blockAt(st, fx, ty) >= 0 && Math.abs(h.y - ty) < 0.42) want = [fx, ty, dx > 0 ? 1 : -1, 0];
-        else if (free(L, st, i, fx, ty)) { var cy = Math.max(-s, Math.min(s, ty - h.y)); if (fits(L, st, i, h.x, h.y + cy)) h.y += cy; }
-      }
-    }
-    if (fits(L, st, i, h.x, ny)) h.y = ny; else if (Math.abs(dy) > 0.5) {
-      var fy = tile(h.y) + (dy > 0 ? 1 : -1), tx = tile(h.x);
-      if (Math.abs(dx) < 0.55) {
-        if (blockAt(st, tx, fy) >= 0 && Math.abs(h.x - tx) < 0.42) want = [tx, fy, 0, dy > 0 ? 1 : -1];
-        else if (free(L, st, i, tx, fy)) { var cx = Math.max(-s, Math.min(s, tx - h.x)); if (fits(L, st, i, h.x + cx, h.y)) h.x += cx; }
-      }
-    }
-    if (want) { h.push = 1; h.pt = (h.pt || 0) + dt; if (h.pt > 0.24) { h.pt = 0; return want; } } else h.pt = 0;
+    /* Rutscht die Figur an einer Wand entlang, behält sie ihr Tempo */
+    var s = SPEED * dt, ax = Math.abs(dx), ay = Math.abs(dy), v = Math.min(1, l), want = null, zuX = ax > 0.01 && !fits(L, st, i, h.x + dx * s, h.y), zuY = ay > 0.01 && !fits(L, st, i, h.x, h.y + dy * s);
+    if (zuX && !zuY && ay > 0.3) dy = dy > 0 ? v : -v; if (zuY && !zuX && ax > 0.3) dx = dx > 0 ? v : -v;
+    if (!zuX) { if (fits(L, st, i, h.x + dx * s, h.y)) h.x += dx * s; } else if (ax > 0.35) want = ecke(L, st, i, h, "x", "y", dx > 0 ? 1 : -1, dy, s * v);
+    if (!zuY) { if (fits(L, st, i, h.x, h.y + dy * s)) h.y += dy * s; } else if (ay > 0.35) want = ecke(L, st, i, h, "y", "x", dy > 0 ? 1 : -1, dx, s * v) || want;
+    if (want) { h.push = 1; h.pt = (h.pt || 0) + dt; if (h.pt > 0.14) { h.pt = 0; return want; } } else h.pt = 0;
+    return null;
+  }
+  /* Vorn blockiert: Stein schieben oder um die Ecke in die nächste Öffnung gleiten. a = Laufachse, q = Querachse */
+  function ecke(L, st, i, h, a, q, r, quer, s) {
+    var va = tile(h[a]) + r, tq = tile(h[q]), ab = h[q] - tq, x = a === "x", frei = function (u, w) { return free(L, st, i, x ? u : w, x ? w : u); }, stein = blockAt(st, x ? va : tq, x ? tq : va) >= 0;
+    if (stein && Math.abs(quer) < 0.55 && Math.abs(ab) < 0.42) return x ? [va, tq, r, 0] : [tq, va, 0, r];
+    var ziel = null, n = tq + (ab > 0 ? 1 : -1);
+    if (frei(va, tq)) ziel = tq; else if (!stein && Math.abs(ab) > (L.at[x ? idx(L, va, tq) : idx(L, tq, va)] ? 0.34 : 0.16) && frei(va, n) && frei(tile(h[a]), n)) ziel = n;
+    if (ziel === null || Math.abs(quer) > 0.3 && (ziel - h[q]) * quer < 0) return null;
+    var c = Math.max(-s, Math.min(s, ziel - h[q])); if (x ? fits(L, st, i, h.x, h.y + c) : fits(L, st, i, h.x + c, h.y)) h[q] += c;
     return null;
   }
   function canPush(L, st, x, y, dx, dy) {

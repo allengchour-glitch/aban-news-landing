@@ -22,3 +22,7 @@ Speicherstand: `localStorage` `tempel_kampagne_v1`.
 ## Klang
 
 `ton-bauen.py` baut `audio/tempel/` (Musik je Welt, Wächter, Thema und `effekte.mp3`). Quellen und Lizenzen: `audio/tempel/QUELLEN.md`. Nach `effekte` die gedruckte Tabelle als `PLAN` in `klang.js` einsetzen und dort `V` erhöhen. `ton-bauen.py … pruefe` prüft Melodie gegen Akkorde, `klang-test.cjs` (Server auf 8120) den Klang im Browser.
+
+## Steuerung
+
+`move` und `ecke` in `kern.js`: 4,8 Felder je Sekunde, volles Tempo entlang von Wänden, um Ecken gleiten. Der Stick erscheint unter dem Daumen, zu früh gedrückte Aktionen warten 0,22 s. Prüfen mit `steuerung-test.cjs` (Server auf 8120). Nach Änderungen an Tempo oder `move` immer `wege-bauen.cjs`.
