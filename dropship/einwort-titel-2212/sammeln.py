@@ -5,7 +5,7 @@
   python3 sammeln.py daten     # → daten.jsonl
   python3 sammeln.py bilder    # Hauptbilder laden + Kontaktbögen bogen/bogen_NN.jpg
 """
-import concurrent.futures as cf, html, io, json, os, re, sys, urllib.request
+import concurrent.futures as cf, html, io, json, os, re, sys, urllib.parse, urllib.request
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.join(H, "..", "..")
 os.chdir(REPO); sys.path.insert(0, os.path.join(REPO, "automation"))
 P = lambda n: os.path.join(H, n)
@@ -32,7 +32,12 @@ def shopify():
 
 
 def cj():
-    from cj_versand_ch_guard import cj as ruf
+    # Zusatzkonto 2 (50'000 Punkte/Tag, frei) statt Hauptkonto: dessen Topf stand am 22.12. 04:40 UTC bei 7'000 und gehört Bestellungen und #1019-Prüfung.
+    from cj_takt import takt
+    from uhren_wasser_beleg import cj_konto2
+    def ruf(pfad, params):
+        takt(); d = cj_konto2("https://developers.cjdropshipping.com/api2.0/v1" + pfad + "?" + urllib.parse.urlencode(params)) or {}
+        return d.get("code"), d.get("data"), str(d.get("message") or "")
     fertig = {r["sku"] for r in lies("cj.jsonl") if r["code"] in (200, 1602002) or "removed" in r.get("msg", "")}
     n = sum(r.get("rufe", 1) for r in lies("cj.jsonl"))
     with open(P("cj.jsonl"), "a", encoding="utf-8") as f:
@@ -43,7 +48,7 @@ def cj():
                 continue
             if n >= MAXCJ:
                 print("Deckel erreicht"); break
-            c, d, msg = ruf("/product/query", params={"pid": m.group(1)} if m else {"variantSku": v.group(1)}); n += 1; rufe = 1
+            c, d, msg = ruf("/product/query", {"pid": m.group(1)} if m else {"variantSku": v.group(1)}); n += 1; rufe = 1
             d = d if isinstance(d, dict) else {}
             if int(c or 0) == 16900500:
                 print("PAUSE: CJ-Punkte leer"); break
