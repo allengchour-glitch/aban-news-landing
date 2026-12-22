@@ -10,7 +10,7 @@
     { boden: ["#6b6283", "#5d5575", "#776e90"], wand: "#3b3452", kante: "#7f6ba6", tief: "#120a26", nebel: "#6a3fa8", himmel: "#d6c8f5", sonne: "#cbb8ff", glut: "#c79bff", deko: ["gy_lantern", "gy_urn", "gy_obelisk", "hd_lantern"], saeule: "gy_obelisk", staub: "#c4a0ff" },
     { boden: ["#cbb98f", "#bba97f", "#d8c79d"], wand: "#8d7750", kante: "#e8cf90", tief: "#2a1c08", nebel: "#d6963a", himmel: "#fff0d0", sonne: "#fff0c8", glut: "#ffe08a", deko: ["th_vase3", "gy_urn", "dk2_banner", "th_farn"], saeule: "cc0_pillar", staub: "#ffe6a0" }
   ];
-  var BOSS = { katze: ["th_katzenstatue", 3.4], koloss: ["boss_nexus", 3.8], kugel: ["boss_warden", 3.4], geist: ["mn_ghost", 3.2], seraph: ["boss_seraph", 4.4] };
+  var BOSS = { katze: ["th_katzenstatue", 3.4], geist: ["mn_ghost", 3.2] }; /* Koloss, Wachkugel und Seraph baut waechter() im Stil der Figuren */
   /* Farbe je Schaltkanal: Schalter und Tor tragen dieselbe Farbe und dasselbe Zeichen */
   var KANAL = ["#ffd166", "#7dd8ff", "#ff9ec4", "#a6f0a0", "#c9a2ff", "#ff9d5c"];
   var FEUER = "#ff9a3c", WASSER = "#59d0ff";
@@ -149,6 +149,29 @@
       if (k % 6 === 0) g.arc(32, 32, 19, 0, 7); else if (k % 6 === 1) { g.moveTo(32, 10); g.lineTo(54, 50); g.lineTo(10, 50); g.closePath(); } else if (k % 6 === 2) g.rect(14, 14, 36, 36); else if (k % 6 === 3) { g.moveTo(32, 8); g.lineTo(56, 32); g.lineTo(32, 56); g.lineTo(8, 32); g.closePath(); } else if (k % 6 === 4) { g.moveTo(12, 12); g.lineTo(52, 52); g.moveTo(52, 12); g.lineTo(12, 52); } else { g.moveTo(8, 24); g.lineTo(32, 46); g.lineTo(56, 24); }
       g.stroke(); return new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), color: col, transparent: true, depthWrite: false, blending: T.AdditiveBlending });
     }
+    /* Wächter aus demselben Stein wie Ember und Aqua */
+    function waechter(art, v) {
+      var g = new T.Group(), k, i, m, gold = new T.MeshStandardMaterial({ color: "#e2b65c", roughness: 0.4, metalness: 0.3, emissive: "#5a3a08", emissiveIntensity: 0.5 });
+      if (art === "kugel") {
+        var stein = lam("#6f83ad"); mesh(new T.SphereGeometry(0.82, 18, 12), stein, 0, 1.5, 0, g); mesh(new T.SphereGeometry(0.6, 18, 12), lam("#101a34"), 0, 1.66, 0.3, g);
+        v.iris = mesh(new T.SphereGeometry(0.3, 14, 10), new T.MeshBasicMaterial({ color: "#ff5a3c" }), 0, 1.85, 0.66, g); v.ringe = [];
+        for (k = 0; k < 2; k++) { m = new T.Group(); m.position.y = 1.5; g.add(m); mesh(new T.TorusGeometry(1.12 + k * 0.22, 0.06, 8, 40), gold, 0, 0, 0, m); for (i = 0; i < 4; i++) mesh(new Box(0.2, 0.2, 0.2), stein, Math.cos(i * 1.571) * (1.12 + k * 0.22), Math.sin(i * 1.571) * (1.12 + k * 0.22), 0, m); m.rotation.x = 1.2 - k * 0.7; v.ringe.push(m); }
+        return g;
+      }
+      var gross = art === "seraph", f = root.TempleHeroes.create(T, { water: gross, color: gross ? 0xffd76a : 0xff5a1f }); v.riese = f; f.scale.setScalar(gross ? 1.55 : 1.75); g.add(f);
+      f.traverse(function (o) { if (o.isMesh && o.material.vertexColors && o.material.isMeshLambertMaterial) { o.material.color.set(gross ? "#ffdf9e" : "#8f6f6c"); o.castShadow = true; } });
+      var R = f.userData.templeHero.rig;
+      [-1, 1].forEach(function (s) { /* strenger Blick statt Lächeln */ mesh(new Box(0.25, 0.17, 0.05), new T.MeshBasicMaterial({ color: "#0a1014" }), s * 0.162, 1.447, 0.44, R); m = mesh(new Box(0.21, 0.065, 0.03), new T.MeshBasicMaterial({ color: gross ? "#fff0a0" : "#ff8a2c" }), s * 0.162, 1.447, 0.475, R); m.rotation.z = s * 0.38; });
+      if (gross) {
+        v.fluegel = [-1, 1].map(function (s) { var w = new T.Group(); w.position.set(s * 0.26, 1.2, -0.3); R.add(w); for (k = 0; k < 5; k++) { var fe = new T.Group(); fe.rotation.z = -s * (0.5 + k * 0.3); w.add(fe); mesh(new Box(0.24, 1.35 - k * 0.15, 0.09), k % 2 ? gold : lam("#f6ead0"), 0, 0.72 - k * 0.07, -k * 0.035, fe); m = mesh(new T.ConeGeometry(0.15, 0.24, 4), gold, 0, 1.5 - k * 0.145, -k * 0.035, fe); m.rotation.y = 0.785; m.scale.z = 0.4; } return w; });
+        m = mesh(new T.TorusGeometry(0.44, 0.045, 8, 36), new T.MeshBasicMaterial({ color: "#ffe9a0" }), 0, 2.25, -0.05, R); m.rotation.x = 1.35; m = schein("#ffd97a", 1.7, 0.4); m.position.set(0, 2.25, -0.05); R.add(m);
+      } else {
+        var fels = lam("#4a3836"), lava = lam("#ff7a2a", "#ff4a10", 1);
+        [-1, 1].forEach(function (s) { m = mesh(new T.ConeGeometry(0.13, 0.55, 5), fels, s * 0.36, 1.95, 0, R); m.rotation.z = -s * 0.5; m = mesh(new T.IcosahedronGeometry(0.34, 0), fels, s * 0.55, 1.28, 0, R); mesh(new T.OctahedronGeometry(0.13), lava, s * 0.6, 1.52, 0.12, R); });
+        for (k = 0; k < 4; k++) { m = mesh(new T.OctahedronGeometry(0.12), lava, (k - 1.5) * 0.17, 1.22 + (k % 2) * 0.16, -0.33, R); m.scale.y = 1.7; }
+      }
+      return g;
+    }
     function farbe(ch) { return KANAL[(L.kanal[ch] || 0) % KANAL.length]; }
     function objekt(o) {
       var g = new T.Group(), v = { o: o, g: g, a: 0, z: 0 }, x, k, m, col = o.ch ? farbe(o.ch) : "#fff", t = o.t; g.position.copy(P(o.x, o.y)); welt.add(g); objs[o.k] = v;
@@ -189,8 +212,8 @@
       else if (t === "exit") { col = o.who ? WASSER : FEUER; mesh(new Cyl(0.8, 0.84, 0.08, 32), gold, 0, 0.03, 0, g); v.tor = new T.Mesh(new T.CircleGeometry(0.76, 40), mTor.clone()); v.tor.material.uniforms = { t: uni.t, c1: { value: new T.Color(col) }, c2: { value: new T.Color("#fff") } }; v.tor.rotation.x = -Math.PI / 2; v.tor.position.y = 0.09; g.add(v.tor); v.saeule = new T.Mesh(new Cyl(0.7, 0.76, 2.6, 28, 1, true), glow(col, 0.1)); v.saeule.position.y = 1.3; g.add(v.saeule); }
       else if (t === "shard") { v.k = mesh(new T.OctahedronGeometry(0.27), new T.MeshStandardMaterial({ color: "#fff1b8", emissive: "#ffc14a", emissiveIntensity: 0.9, roughness: 0.2 }), 0, 0.8, 0, g); v.k.scale.y = 1.5; v.licht = schein("#ffd978", 1.9, 0.55); v.licht.position.y = 0.8; g.add(v.licht); }
       else if (t === "eye") {
-        v.boss = new T.Group(); g.add(v.boss); mesh(new Cyl(0.8, 0.95, 0.35, 10), stein, 0, 0.17, 0, g); var bo = BOSS[L.def.boss || "kugel"], w = welt; if (o.r < 5 && L.def.boss === "geist") bo = ["boss_warden", 2.3]; if (!L.def.boss) bo = ["boss_warden", 2.2];
-        lade(bo[0], bo[0] === "mn_ghost").then(function (gl) { if (welt !== w) return; var c = stelle(bo[0] === "mn_ghost" ? gl.scene : gl.scene.clone(true), bo[1], 2.9); v.boss.add(c); v.basis = c; }, function () { v.basis = mesh(new T.IcosahedronGeometry(0.9, 1), lam("#6a4a8a", "#ff3030", 0.3), 0, 1.4, 0, v.boss); });
+        v.boss = new T.Group(); g.add(v.boss); mesh(new Cyl(0.8, 0.95, 0.35, 10), stein, 0, 0.17, 0, g); var art = L.def.boss || "kugel", bo = BOSS[art], w = welt;
+        if (!bo) v.boss.add(v.basis = waechter(art, v)); else lade(bo[0], bo[0] === "mn_ghost").then(function (gl) { if (welt !== w) return; var c = stelle(bo[0] === "mn_ghost" ? gl.scene : gl.scene.clone(true), bo[1], 2.9); v.boss.add(c); v.basis = c; }, function () { v.basis = mesh(new T.IcosahedronGeometry(0.9, 1), lam("#6a4a8a", "#ff3030", 0.3), 0, 1.4, 0, v.boss); });
         v.auge = schein("#ff4a3c", 1.5, 0.9); v.auge.position.y = 1.5; g.add(v.auge);
         var pg = new T.PlaneGeometry(1, 0.78 * U); pg.rotateX(-Math.PI / 2); pg.translate(0.5, 0, 0); v.blick = new T.Mesh(pg, mBlick.clone()); v.blick.material.uniforms = { t: uni.t, c1: { value: new T.Color("#ff4a3c") }, c2: { value: new T.Color(1, 1, 1) } }; v.blick.position.y = 0.09; v.blick.renderOrder = 2; g.add(v.blick); v.n = L.eyes.indexOf(o); v.f = new T.Color();
         x = new T.Mesh(new T.RingGeometry(o.r * U - 0.05, o.r * U + 0.02, 64), glow("#ff6a5c", 0.18)); x.rotation.x = -Math.PI / 2; x.position.y = 0.05; g.add(x); v.kreis = x;
@@ -327,6 +350,9 @@
       else if (t === "eye") {
         var s = st.eyes[v.n], off = root.TempelKern.eyeOff(L, st, o), lock = !off && s.cold === 1; v.a += ((off ? 1 : 0) - v.a) * (1 - Math.exp(-dt * 2.2)); if (off && !v.aus) { v.aus = 1; var gp = g.position; [0, 260, 520, 780].forEach(function (q) { setTimeout(function () { fx.funken(gp.x, 1.8, gp.z, 26, ["#ffe0a0", "#ff8a5a", "#fff"]); fx.ring(gp.x, 0.2, gp.z, "#ffd9a0", 6, 0.8); fx.staub(gp.x, 0.3, gp.z, 14, 1.5); fx.wackeln(0.7); }, q); }); } if (!off) v.aus = 0;
         var wut = (o.fury || []).filter(function (c) { return st.on[c]; }).length, ry = Math.PI / 2 - s.a, d = ry - v.boss.rotation.y; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; if (!off) v.boss.rotation.y += d * f; v.boss.position.y = 0.45 + Math.sin(zeit * 1.8 + v.n) * 0.13 * (1 - v.a) - v.a * 0.4 + (wut && !off ? Math.abs(Math.sin(zeit * 9)) * 0.05 * wut : 0); v.boss.rotation.z = v.a * 0.35 * Math.cos(v.a * 9); v.boss.rotation.x = v.a * 0.25;
+        if (v.riese) { root.TempleHeroes.animate(v.riese, zeit * 0.8, dt, false, ruhig); var ar = v.riese.userData.templeHero.arms, heb = off ? 0 : lock ? 0.35 : 0.75 + wut * 0.12 + Math.sin(zeit * 2.2) * 0.12; ar[0].rotation.x = ar[1].rotation.x = -heb; ar[0].rotation.z = -0.3; ar[1].rotation.z = 0.3; }
+        if (v.fluegel) v.fluegel.forEach(function (w, i) { w.rotation.y = (i ? 1 : -1) * (0.25 + (1 - v.a) * Math.sin(zeit * (2.4 + wut)) * 0.28); w.rotation.z = (i ? -1 : 1) * v.a * 0.7; });
+        if (v.ringe) { v.ringe[0].rotation.z += dt * (1 - v.a) * 1.3; v.ringe[1].rotation.z -= dt * (1 - v.a) * 0.9; v.ringe[1].rotation.y += dt * (1 - v.a) * 0.6; v.iris.material.color.copy(v.f); }
         v.f.set(off ? "#5a6a7a" : lock ? "#7a35ff" : wut > 1 ? "#ff1408" : "#ff3524"); v.auge.material.color.lerp(v.f, f); v.auge.material.opacity = off ? 0.15 : 0.75 + Math.sin(zeit * 7) * 0.15; v.auge.position.set(Math.cos(s.a) * 0.6, 1.75 - v.a * 0.9, Math.sin(s.a) * 0.6); v.blick.visible = !off; v.kreis.visible = !off; v.blick.material.uniforms.c1.value.copy(v.f);
         if (!off) { var l = 0.6, cs = Math.cos(s.a), sn = Math.sin(s.a); while (l < o.r) { l += 0.14; if (!root.TempelKern.sight(L, st, o.x, o.y, o.x + cs * l, o.y + sn * l) || root.TempelKern.blockAt(st, Math.round(o.x + cs * l), Math.round(o.y + sn * l)) >= 0) break; var bb = L.base[Math.round(o.y + sn * l) * L.w + Math.round(o.x + cs * l)]; if (bb === "#" || bb === "O" || bb === undefined) break; } v.blick.scale.x = l * U; v.blick.material.uniforms.c2.value.r = l; v.blick.rotation.y = -s.a; }
       }
