@@ -1,13 +1,16 @@
-# Titelprobe-Fein — Stand 2026-12-21 22:58 UTC
+# Titelprobe-Fein — Stand 2026-12-22 23:26 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 3 · gesetzt 3 · fehler 0.
 
+- 1 → Earrings
+- 1 → Anklets
+- 1 → Bracelets
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
 - Velours-Kolbenrock mit V-Ausschnitt
 
-## Ohne Treffer — bleibt grob (60)
+## Ohne Treffer — bleibt grob (62)
 
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
 - Capri-Schwimmanzug mit Farbverlauf  [G: Swimwear]
@@ -31,9 +34,11 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Leichte Golf-Bekleidung für Herren  [G: Activewear]
 - Damen-V-Ausschnitt-Maxi in A-Linie  [G: Dresses]
 - Farbenfrohes Handgeflecht  [G: Bracelets]
+- Damen-Maxikleid mit Blumenmuster, langarm mit Hemdkragen  [G: Pants]
 - Kristall-Handschmeichler  [G: Bracelets]
 - Langärmelige Bead- und Diamanten-Verzierter Rock  [G: Dresses]
 - Blauer Striped-Langarm-Shirtrock  [G: Dresses]
+- Maxikleid ärmellos mit Print und Spaghettiträgern, S–XXL  [G: Skirts]
 - Akryl-Blechlinge  [G: Bracelets]
 - Farbenfrohes Körperkreuz  [G: Dresses]
 - Türkisfarbener Boho-Handgelenk-Band  [G: Bracelets]
