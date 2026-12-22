@@ -4692,28 +4692,59 @@
   "tiktok-20270104T0705": {
    "basis_utc": "2027-01-04T07:05:00Z",
    "format": "tiktok",
+   "grund": "",
+   "handle": "diy-diamantpuzzle-karte-mit-oma-motiv-256450",
+   "handles": [
+    "diy-diamantpuzzle-karte-mit-oma-motiv",
+    "diy-diamantpuzzle-karte-mit-oma-motiv-256450",
+    "pid:15452706374017"
+   ],
    "letzter_versuch": "2026-12-22T00:16:19Z",
-   "mc_ids": [],
+   "mc_ids": [
+    479567127
+   ],
    "reserviert_um": "2026-12-22T00:16:19Z",
-   "status": "reserviert",
+   "status": "geplant",
    "termin_utc": "2027-01-04T07:05:00Z",
    "versuche": 1
   },
   "tiktok-20270104T1205": {
    "basis_utc": "2027-01-04T12:05:00Z",
    "format": "tiktok",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "diy-diamant-malerei-karte-geburtstag-fest-hand-389185",
+   "handles": [
+    "diy-diamant-malerei-karte-geburtstag-fest-hand",
+    "diy-diamant-malerei-karte-geburtstag-fest-hand-389185",
+    "pid:15452706406785"
+   ],
+   "letzter_versuch": "2026-12-22T00:16:40Z",
+   "mc_ids": [
+    479567491
+   ],
+   "reserviert_um": "2026-12-22T00:16:40Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T12:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "tiktok-20270104T1905": {
    "basis_utc": "2027-01-04T19:05:00Z",
    "format": "tiktok",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "baby-geh-und-lauflernhilfe-509440",
+   "handles": [
+    "baby-geh-und-lauflernhilfe",
+    "baby-geh-und-lauflernhilfe-509440",
+    "pid:15450855997825"
+   ],
+   "letzter_versuch": "2026-12-22T00:17:02Z",
+   "mc_ids": [
+    479567910
+   ],
+   "reserviert_um": "2026-12-22T00:17:02Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T19:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261019T0520": {
    "basis_utc": "2026-10-19T05:20:00Z",
@@ -5431,18 +5462,30 @@
   "youtube-20261229T1505": {
    "basis_utc": "2026-12-29T15:05:00Z",
    "format": "youtube",
-   "mc_ids": [],
-   "status": "offen",
+   "grund": "",
+   "handle": "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
+   "handles": [
+    "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
+    "pid:15450856096129"
+   ],
+   "letzter_versuch": "2026-12-22T00:17:24Z",
+   "mc_ids": [
+    479568210
+   ],
+   "reserviert_um": "2026-12-22T00:17:24Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T15:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261230T0905": {
    "basis_utc": "2026-12-30T09:05:00Z",
    "format": "youtube",
+   "letzter_versuch": "2026-12-22T00:17:45Z",
    "mc_ids": [],
-   "status": "offen",
+   "reserviert_um": "2026-12-22T00:17:45Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-30T09:05:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "youtube-20261230T1505": {
    "basis_utc": "2026-12-30T15:05:00Z",
@@ -5533,6 +5576,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:16:19Z",
+ "stand": "2026-12-22T00:17:45Z",
  "version": 1
 }
