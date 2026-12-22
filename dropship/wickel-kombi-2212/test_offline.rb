@@ -41,7 +41,8 @@ ROU = { 'cart_add_url' => '/cart/add', 'cart_url' => '/cart' }
   puts h if ENV['ZEIG']
 end
 KOLL = (1..6).map { |i| { 'id' => 100 + i, 'title' => "K#{i}", 'url' => "/p#{i}", 'price' => 1490 + i * 80, 'available' => true, 'gift_card?' => false, 'media' => [1, 2], 'featured_image' => 'b', 'tags' => [], 'selected_or_first_available_variant' => { 'id' => i, 'price' => 1500, 'requires_shipping' => true } } }
-def korb(pos, sub, tot) = { 'item_count' => pos.size, 'requires_shipping' => true, 'total_price' => tot, 'items_subtotal_price' => sub, 'items' => pos.map { |t| { 'product_id' => 9, 'final_line_price' => tot / pos.size, 'requires_shipping' => true, 'product' => { 'tags' => t } } } }
+# wie der echte Korb (gemessen 22.12.): items_subtotal_price ist NACH Zeilenrabatt = total_price, der volle Warenwert steht nur in original_total_price
+def korb(pos, sub, tot) = { 'item_count' => pos.size, 'requires_shipping' => true, 'total_price' => tot, 'items_subtotal_price' => tot, 'original_total_price' => sub, 'items' => pos.map { |t| { 'product_id' => 9, 'final_line_price' => tot / pos.size, 'requires_shipping' => true, 'product' => { 'tags' => t } } } }
 W = %w[mengenrabatt-a wickel-kombi]
 %w[de fr].each do |l|
   env = ->(k) { { 'cart' => k, 'request' => { 'locale' => { 'iso_code' => l } }, 'routes' => ROU, 'localization' => { 'country' => { 'iso_code' => 'CH' } }, 'collections' => { 'warenkorb-ergaenzung' => { 'products_count' => 6, 'products' => KOLL } } } }
@@ -54,9 +55,9 @@ W = %w[mengenrabatt-a wickel-kombi]
   k = env.(korb([W], 1690, 1690)); h = r(block(NEU), k)
   ok("1 Wickel #{l}: noch 41.93 (alt 38.66)", h.include?('CHF 41.93') && r(block(ALT), k).include?('CHF 38.66') && h.include?('data-lux-wickel="1"'))
   ok("Reihe #{l} gleich wie Hinweis", r(erg(NEU), k).include?('CHF 41.93'))
-  ok("JSON gültig + wickel", JSON.parse(r(chl(NEU), k))['wickel'] == true && !JSON.parse(r(chl(NEU), env.(korb([[]], 100, 100)))).key?('wickel'))
+  ok("JSON gültig + wickel", JSON.parse(r(chl(NEU), k))['wickel'] == true && JSON.parse(r(chl(NEU), k))['original_total_price'] == 1690 && !JSON.parse(r(chl(NEU), env.(korb([[]], 100, 100)))).key?('wickel'))
   k = env.(korb([W, W], 3380, 3042)); ok("2 Wickel #{l}: noch 25.03", r(block(NEU), k).include?('CHF 25.03'))
-  k = env.(korb([W] * 3, 5770, 4905)); ok("3 Wickel 57.70 → 49.05 #{l}: noch 1.13 (max 58.83−57.70, 0.95/0.85)", r(block(NEU), k).include?('CHF 1.13'))
+  k = env.(korb([W] * 3, 5770, 4906)); ok("3 Wickel 57.70 → 49.06 #{l}: noch 1.13 (max 58.83−57.70, 0.94/0.85)", r(block(NEU), k).include?('CHF 1.13'))
   k = env.(korb([W] * 4, 7360, 6256)); ok("4 Wickel #{l}: gratis", r(block(NEU), k) =~ /Gratisversand inklusive|gratuite incluse/)
 end
 puts F.empty? ? "OK #{$n}/#{$n}" : "FEHLER #{F.size}/#{$n}: #{F.join(' | ')}"

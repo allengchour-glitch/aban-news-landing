@@ -37,18 +37,20 @@ python3 automation/wickel_kombi_wache.py
 
 WELCOME10 stapelt nicht, es gilt der höhere Abzug. Shopify rundet den Abzug je Stück auf Rappen ab (14.97 % statt 15 %), wie bei den alten Mengenrabatten.
 In Körben mit Wickel und anderer A-Ware gilt EIN Rabatt, der grössere: 2 Wickel + 1 A = 10 % auf alles; 3 Wickel + 1 A = 15 % nur auf die Wickel.
-Nicht geprüft: der eigene Browser (tools/browser.mjs) kam wegen HTTP 429 nicht in den Warenkorb.
+**Abnahme 22.12. ~08:40 UTC (unabhängig):** zwölf echte Körbe über die Cart-API (1/2/3/4 gleich und gemischt, mit A-Ware, mit WELCOME10) ergeben dieselben Beträge. 2W + 1 A 56.70 → 51.03 (10 % auf alles), Set + Klett + Knöpfe 57.70 → 49.06.
 
 ## Anzeige: warum Tag UND Produkt-ID
 
 Vorlage: templateSuffix leer → `templates/product.json`, Block `lux_mengenrabatt`. Der Tag `wickel-kombi` ist der Schalter (an/aus ohne Theme-Änderung), die Produkt-ID verhindert, dass ein kopiertes Produkt
 (Shopify kopiert Tags mit) einen Rabatt verspricht, den es nicht bekommt. `mengenrabatt-a` bleibt. Das Beispiel rechnet mit dem Live-Preis der Variante Rosa/Bauchwickel Klett. Knopf «2× gewählte Ausführung in den
-Warenkorb» (FR übersetzt), normales Formular, kein Fenster, keine App. Der Knopf ist noch nicht im echten Browser geklickt worden.
+Warenkorb» (FR übersetzt), normales Formular, keine App.
+Abnahme: neuer Block im echten Browser in die Live-Seite eingesetzt (nur im Browser, nichts geschrieben), 390 und 1366 px, DE + FR: lesbar, kein Querscrollen; der Knopf legt 2 Stück der GEWÄHLTEN Ausführung in den Korb (Set · Knöpfe: 45.80 → 41.22), danach öffnet sich der normale Warenkorb.
 
 ## Gratisversand
 
 Die alte Rechnung (55.56 Warenwert) hält bei −15 % nicht: 1 Wickel zeigt «noch CHF 38.66», wer mit Wickeln auf 57.70 kommt, landet bei 49.05 und zahlt Versand. Neu gilt nur mit Wickel im Korb 58.83 (= 50 ÷ 0,85)
-→ «noch CHF 41.93», gleich in Hinweis, Balken und Ergänzungsreihe. **Bis zum Einschalten steht die alte Zahl live.**
+→ «noch CHF 41.93», gleich in Hinweis, Balken und Ergänzungsreihe.
+**Bei der Abnahme berichtigt:** `items_subtotal_price` ist im echten Korb schon rabattiert (2 Wickel: original 33.80, items_subtotal 30.42). Die erste Fassung hätte darum bei 2 Wickeln «noch 28.41» statt 25.03 und bei 3 Wickeln (57.70) «noch 9.77» statt 1.13 gezeigt. Jetzt zählt mit Wickel `original_total_price`, der Offline-Test nutzt die echten Feldwerte. Andere A-/B-Ware zeigt aus demselben Grund schon länger etwas zu viel an (heute live: 2 Wickel 25.14); das ist nicht angefasst. **Bis zum Einschalten steht die alte Zahl live.**
 Offline-Beleg mit den echten Vorlagen (`wickel-kombi-2212/test_offline.rb`, 64/64): andere Produkte und Körbe zeichengleich in DE + FR.
 
 **Nebenwirkung, zum Entscheiden:** 3 Wickel mit Warenwert CHF 55.56 bis 58.82 waren mit −10 % versandfrei und sind es mit −15 % nicht mehr. Beispiel Set + Klett + Knöpfe 57.70: vorher 51.93 total, jetzt 49.05 + 4.90 = 53.95.
