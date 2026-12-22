@@ -2,9 +2,14 @@
 
 ## Kurz
 - 480 Produkte, 240 Behandlung (B, neuer Titel), 240 Kontrolle (K, unverändert). Liste `gruppen.tsv`.
-- Ehrlich vorab: die Produkte haben heute fast keine Sichtbarkeit (28 Tage: B 60, K 42 Impressionen auf Deutsch, 13 bzw. 9 Produkte mit
-  mindestens einer, 0 Klicks). **Der Versuch kann mit guter Aussicht nur etwa eine Verdreifachung nachweisen; eine Verdoppelung nur etwa jedes
-  zweite Mal, +50 % praktisch nie.** «Kein Unterschied» heisst dann nicht «wirkt nicht».
+- **Empfehlung nach unabhängiger Prüfung (22.12.): so NICHT durchführen.** Nichts einfrieren, bei K nichts ändern.
+  - Die ursprüngliche Entscheidungsregel hätte bei 240 je Gruppe selbst eine Verdoppelung der sichtbaren Produkte nur in ~16 % der Fälle erkannt,
+    eine Verdreifachung in ~53 % (Simulation `aussagekraft.py`). Die früher genannten 57 % / 97 % galten für einen anderen Test als den vorgesehenen.
+  - Der mögliche Gewinn ist klein: alle 2'213 Titel dieser Art zusammen hatten in 28 Tagen 646 deutsche Impressionen und 2 Klicks (Shop: 142 Klicks).
+- **Stattdessen:** nur Produkte mit messbarer Sichtbarkeit von Hand gut betiteln (70 frei: 33 Kandidaten + 37 ausserhalb des Google-Kanals), ohne Versuch,
+  und an der Quelle verhindern, dass der Import weiter solche Titel anlegt.
+- **Wenn doch gemessen werden soll:** gestaffelt über alle freien Produkte dieser Art, auch ohne Google-Kanal (Search Console misst die Seite, nicht den Kanal):
+  1'931 Produkte, ~965 je Gruppe, Verdoppelung zu ~93 % erkennbar, +50 % zu ~44 %. Vorher Titel für ~965 Produkte schreiben.
 
 ## Gruppen
 Bestand: Export aller aktiven Produkte 22.12. ~07:00 UTC (67'879; Google-Kanal 25'525).
@@ -27,12 +32,17 @@ Bestand: Export aller aktiven Produkte 22.12. ~07:00 UTC (67'879; Google-Kanal 2
    einen Titel aus K ändert, muss das Produkt aus der Auswertung streichen.
 4. 2 Produkte aus B sind laut CJ ausgelistet (15449492554113 «Kleidungsrack 15kg», 15455515509121 «Betttücher-Set»): getrennt prüfen.
    Wird ein Produkt entworfen, fällt es aus der Auswertung (ebenso in K).
-5. Keine französischen Titel ändern (Messung auf Deutsch), keine Handles, keine Preise, keine Kanäle.
+5. 20 Produkte in B und 28 in K sind erst seit 24.11. im Shop und haben keine volle Vorperiode: vor einem Start durch Produkte vor dem 24.11. ersetzen.
+   «Quarz-Uhr» kommt in B und K mit gleichem Titel vor.
+6. Das GMC-Schaufenster nimmt täglich Produkte vom Google-Kanal (Produkte dieser Art: 49 von ~780 in 4 Wochen). Solche Produkte bleiben in der Auswertung nach Zuteilung.
+7. 32 Produkte je Gruppe tragen heute die Google-Meldung «Title under review» (CH); neue Titel können sie erneut auslösen.
+8. Keine französischen Titel ändern (Messung auf Deutsch), keine Handles, keine Preise, keine Kanäle.
 
 ## Messgrösse
-- **Haupt:** Impressionen je Produktadresse in der Google Search Console, deutsche Seiten (`/products/<handle>`, alle Parameter summiert),
-  Veränderung nachher minus vorher je Produkt, pro Produkt bei 30 gekappt (ein Ausreisser soll nicht entscheiden).
-- **Daneben:** Anteil Produkte mit mindestens einer Impression; Klicks; `/fr/` getrennt (Gegenprobe, dort ändert sich nichts).
+- **Haupt (bei der Prüfung geändert):** Anteil Produkte mit mindestens einer Impression in der Google Search Console, deutsche Seiten
+  (`/products/<handle>`, alle Parameter summiert). Die Veränderung der Impressionenzahl war als Hauptgrösse 2- bis 3-mal schwächer:
+  wenige Produkte tragen fast alles, und die Sichtbarkeit wechselt stark (34 und 32 sichtbare in zwei Fenstern, nur 8 in beiden).
+- **Daneben:** Impressionen je Produkt (nachher minus vorher, bei 30 gekappt); Klicks; `/fr/` getrennt (Gegenprobe, dort ändert sich nichts).
 - **Merchant Center** nur zur Kenntnis: keines der 666 Kandidaten-Produkte steht in der Liste mit Merchant-Impressionen der letzten 90 Tage.
 - Basis: `basis_gsc.tsv` (21.11.–18.12., 28 Tage).
 
@@ -44,29 +54,28 @@ Tag 0 = Schreibtag (B und K). Die ersten 3 Tage zählen nicht (Google liest neu)
 | 28 Tage | 26.12.–22.01. | 25.01.2027 |
 Verschiebt sich der Start, verschiebt sich alles gleich. Feiertage und Januar senken das Niveau in beiden Gruppen; verglichen wird B gegen K.
 
-## Nötige Impressionen und Aussagekraft
-Gerechnet auf den Anteil sichtbarer Produkte (zweiseitig 5 %, 80 % Trefferchance), Basis 5,3 % in 28 Tagen (35 von 666):
-| Wirkung in B | nötig je Gruppe | Trefferchance bei 240 |
-|---|---|---|
-| +50 % | ~1'400 | ~20 % |
-| ×2 | ~410 | ~57 % (14 Tage ~35 %) |
-| ×3 | ~130 | ~97 % (14 Tage ~80 %) |
+## Nötige Impressionen und Aussagekraft (nachgerechnet)
+Trefferchance (zweiseitig 5 %, Fisher; Basis 5,0 % sichtbar in 28 Tagen = 33 von 666, bei B/K 5,4 %, in der grossen Fassung 3,6 %):
+| Anteil sichtbarer Produkte in B | 240 je Gruppe | 333 (alle Kandidaten) | ~965 (auch ohne Google-Kanal) |
+|---|---|---|---|
+| +50 % | ~18 % | ~21 % | ~44 % |
+| ×2 | ~52 % | ~65 % | ~93 % |
+| ×3 | ~97 % | ~99 % | ~100 % |
 
-**Gültig ist eine Auswertung erst ab 150 Impressionen und 30 Produkten mit Impression (B und K zusammen) im Fenster.** Heute wären es in
-28 Tagen rund 100 und 22. Wird die Schwelle nicht erreicht: «nicht entscheidbar», auf 56 Tage verlängern (19.02.2027).
-
-Mehr Aussagekraft ohne neue Regeln: alle 666 Kandidaten nehmen (333 je Gruppe, ×2 dann ~72 %). Der Auftrag deckelt auf 240, darum so gebaut;
-Änderung = `JE_GRUPPE` in `auswahl.py` (die bisherigen 480 bleiben in ihrer Gruppe, solange vor dem Schreiben neu gezogen wird).
+Das gilt nur, wenn der Titel NEUE Produkte sichtbar macht. Bekommen nur die schon sichtbaren Produkte mehr Impressionen, findet dieser Test
+bei keiner Grösse etwas (≤ 3 %), und die Impressionenzahl als Messgrösse findet ×2 bei 240 nur zu ~10 %, bei 1'000 zu ~38 %.
+Gültig ist eine Auswertung ab 30 sichtbaren Produkten (B und K zusammen). Heute sind es 22. Die frühere Zusatzschwelle von 150 Impressionen
+entfällt: ein einzelnes Produkt kann sie allein erreichen (eines der Kandidaten hatte 283).
 
 ## Entscheidungsregel (vorher festgelegt)
-Test: Permutation der Gruppenzugehörigkeit innerhalb der Warengruppe (10'000 Ziehungen) auf der Hauptgrösse.
+Test: Permutation der Gruppenzugehörigkeit innerhalb der Warengruppe (10'000 Ziehungen) auf der Hauptgrösse (Anteil sichtbar).
 - **Tag 14:** nur Schadensbremse. Liegt B mindestens 30 % unter K und p < 0,05: Titel aus der Sicherung zurück. Kein vorzeitiger Erfolg.
-- **Tag 28, gültig und B > K mit p < 0,05 und mindestens ×1,5 beim Anteil sichtbarer Produkte:** restliche Titel schreiben, in Wellen mit Rückweg.
+- **Tag 28, gültig und B > K mit p < 0,05:** restliche Titel schreiben, in Wellen mit Rückweg.
   Nach dem Ende bekommt auch K den neuen Titel.
 - **Tag 28, gültig ohne Nachweis:** «kein Nachweis», nicht «wirkungslos». Über den Rest dann nach Aufwand und Nutzen für Kundinnen entscheiden.
 - **Nicht gültig:** auf 56 Tage verlängern, danach ohne Ergebnis schliessen.
 
 ## Dateien
 `live_export.py` → `live_titel.jsonl` · `auswahl.py` (`--selbsttest` 43/43, `--mutation` 15/15) → `kandidaten.tsv`, `ausschluss.tsv`, `gruppen.tsv`,
-`einfrieren_zeilen.tsv` · `sammeln.py` → `roh.jsonl`, `cj.jsonl`, `daten.jsonl`, `bogen/` · `basis_gsc.py` → `basis_gsc.tsv`.
+`einfrieren_zeilen.tsv` · `sammeln.py` → `roh.jsonl`, `cj.jsonl`, `daten.jsonl`, `bogen/` · `basis_gsc.py` → `basis_gsc.tsv` · `aussagekraft.py` (Simulation der Prüfung).
 CJ: 240 Abfragen über Zusatzkonto 2 plus 1 Gratis-Sonde, 238 mit englischem Namen, Rest dort 33'040 Punkte; Hauptkonto nicht benutzt.

@@ -25291,3 +25291,11 @@ kleine-mowe-led-nachtlicht-445440	1391947632116633600	7	11.49	ok	landeseite
 usb-velo-rucklicht-mit-6-modi-98947d	1601392748672856064	7	8.10	ok	landeseite
 mini-handventilator-mit-led-nachtlicht-523968	1391711871496753152	7	9.80	ok	landeseite
 led-fahrradlicht-fur-vorne-350-lumen-eca8dc	372BD76A-6A61-4651-9BCC-2A46C1999159	7	7.71	ok	landeseite
+automatische-einziehbare-hundeleine-627000	2604030959391627300	16	7.22	ok	landeseite
+nail-graffiti-pen-set-5-uv-marker-603900	2509120713071604200	3	5.74	ok	landeseite
+leine-string-clip-silber-schwarz-karbonstahl-h-619300	2509130405561619500	7	10.16	ok	landeseite
+nagelfeile-aus-glas-fur-glanz-623100	2509060718201623300	16	4.92	ok	landeseite
+velo-scheinwerfer-mit-drahtlosem-tacho-ea2716	738EB9F5-B21F-4712-8D91-8F6E5E6E5F0D	7	7.86	ok	landeseite
+add-water-luftbefeuchter-3l-mit-aroma-funktion-845056	1391695585505054720	7	25.05	ok	landeseite
+verstellbares-katzen-geschirr-mit-leine-602300	2508030644011602500	16	6.20	ok	landeseite
+dunkle-prinzessin-gipsrose-zum-aufkleben-628400	2508310842201628600	0	-	KEINE CH-Option → DRAFT	landeseite
