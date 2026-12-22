@@ -61,6 +61,8 @@
       for (f = 0; f < 6; f++) { var a = f >> 1, u = (a + 1) % 3, v = (a + 2) % 3, s = f & 1 ? -1 : 1, z = P.length / 3; for (i = 0; i < n; i++) for (j = 0; j < n; j++) { var d = [0, 0, 0], o = [0, 0, 0], l = Math.hypot(w[i], w[j], 1); d[a] = s / l; d[u] = w[i] / l; d[v] = w[j] / l; o[a] = s * m[a]; o[u] = i < n / 2 ? -m[u] : m[u]; o[v] = j < n / 2 ? -m[v] : m[v]; for (k = 0; k < 3; k++) { P.push(o[k] + d[k] * r); N.push(d[k]); } if (i < n - 1 && j < n - 1) { var q = z + i * n + j; if (s > 0) I.push(q, q + n, q + 1, q + 1, q + n, q + n + 1); else I.push(q, q + 1, q + n, q + 1, q + n + 1, q + n); } } }
       var g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(N, 3)); g.setIndex(I); return g;
     };
+    /* dieselbe Form mit gemittelten Normalen: für Konturen um harte Kanten */
+    W.glatt = function (geo) { var p = geo.attributes.position, n = geo.attributes.normal, h = {}, i, k, q, g = geo.clone(), o = g.attributes.normal; for (i = 0; i < p.count; i++) { k = Math.round(p.getX(i) * 50) + "," + Math.round(p.getY(i) * 50) + "," + Math.round(p.getZ(i) * 50); q = h[k] = h[k] || [0, 0, 0]; q[0] += n.getX(i); q[1] += n.getY(i); q[2] += n.getZ(i); } for (i = 0; i < p.count; i++) { k = Math.round(p.getX(i) * 50) + "," + Math.round(p.getY(i) * 50) + "," + Math.round(p.getZ(i) * 50); q = h[k]; var l = Math.hypot(q[0], q[1], q[2]) || 1; o.setXYZ(i, q[0] / l, q[1] / l, q[2] / l); } return g; };
     W.mesh = function (geo, stoff) { var m = new T.Mesh(geo, stoff); return m; };
     return W;
   };

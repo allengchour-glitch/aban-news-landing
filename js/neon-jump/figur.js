@@ -34,6 +34,36 @@
     /* zu zweit auf der Schiene: der hintere Arm greift nach dem anderen */
     paar: function (z) { var h = H.schiene(z); if (z.vorn) { h.a2 = -1.45; h.s2 = 0.35; h.e2 = 0.05; h.a1 = 2.5; h.s1 = 0.75; } else { h.a1 = 1.55; h.s1 = 0.25; h.e1 = 0.1; } return h; },
     blase: function (z) { var h = H.kugel(); h.dreh = 0; h.neig = S(z.t * 1.6) * 0.3; h.kn = 0.2; return h; },
+    /* am Lichtring: beide Hände halten den Schal über dem Kopf, die Beine schwingen nach (z.w = Schwung) */
+    seil: function (z) { var w = z.w || 0, q = S(z.t * 9) * 0.05; return mit({ hy: 0.03, tilt: -0.05 - w * 0.12, kn: -0.32, a1: 2.98, s1: -0.02, e1: 0.12, a2: 2.98, s2: -0.02, e2: 0.3, b1: 0.35 + w * 0.75 + q, k1: 0.55 - w * 0.25, b2: -0.1 + w * 0.65 - q, k2: 0.85 - w * 0.3, x1: 0.06, x2: 0.06, f1: 0.5, f2: 0.6, sy: 1.04 }); },
+    /* Stampfer: Knie angezogen, Fäuste nach unten */
+    stampf: function (z) { return mit({ hy: 0.05, tilt: 0.32, kn: 0.1, a1: 0.55, s1: 0.55, e1: 0.15, a2: 0.55, s2: 0.55, e2: 0.15, b1: 1.5, k1: 2.0, x1: 0.16, b2: 1.5, k2: 2.0, x2: 0.16, f1: 0.5, f2: 0.5, sy: 0.94 }); },
+    /* am Tor warten: Arme verschränkt, Fuss tippt */
+    warten: function (z) { var k = Math.max(0, S(z.t * 7)); return mit({ hy: -0.01, tilt: -0.04, kd: S(z.t * 0.8) * 0.5, kn: 0.05, a1: 0.95, s1: -0.22, e1: 1.75, a2: 0.85, s2: -0.22, e2: 1.85, b1: 0.12, k1: 0.05, b2: -0.05, k2: 0.05, x1: 0.1, x2: 0.12, f1: -0.4 * k }); },
+    /* Glimmer hochhalten */
+    hoch: function (z) { var h = S(z.t * 5) * 0.03; return mit({ hy: 0.02 + h, tilt: -0.12, kn: -0.42, a1: 2.85, s1: 0.18, e1: 0.15, a2: 2.85, s2: 0.18, e2: 0.15, b1: 0.05, x1: 0.12, x2: 0.12, sy: 1.03 }); },
+    /* ---------- Gesten allein: z.p läuft 0..1, z.t frei ---------- */
+    zeigen: function (z) { var w = S(z.t * 6) * 0.04; return mit({ tilt: 0.06, twist: 0.25, kd: 0.1, kn: -0.1, a1: 1.55 + w, s1: 0.1, e1: 0.05, a2: -0.25, s2: 0.35, e2: 1.2, b1: 0.25, k1: 0.15, b2: -0.2, x1: 0.1, x2: 0.12 }); },
+    hinauf: function (z) { return mit({ tilt: -0.14, kn: -0.55, kd: S(z.t * 0.9) * 0.2, a1: 0.1, s1: 0.25, e1: 0.4, a2: 0.1, s2: 0.25, e2: 0.4, b1: 0.05, b2: -0.08, x1: 0.1, x2: 0.1 }); },
+    schreck: function (z) { var w = S(z.t * 34) * 0.05; return mit({ hy: -0.1 + w * 0.4, tilt: -0.22, kn: -0.15, a1: 1.5 + w, s1: 0.55, e1: 1.85, a2: 1.5 - w, s2: 0.55, e2: 1.85, b1: 0.35, k1: 0.7, b2: -0.25, k2: 0.55, x1: 0.16, x2: 0.16 }); },
+    zittern: function (z) { var w = S(z.t * 41) * 0.045; return mit({ hy: -0.2, tilt: 0.42, kn: 0.25, kd: w * 3, a1: 1.05 + w, s1: -0.18, e1: 2.1, a2: 1.05 - w, s2: -0.18, e2: 2.1, b1: 0.75, k1: 1.35, b2: 0.6, k2: 1.3, x1: 0.02, x2: 0.02, neig: w }); },
+    sitzen: function (z) { var a = S(z.t * 2) * 0.03; return mit({ hy: -0.4, tilt: -0.12, kn: a, kd: S(z.t * 0.5) * 0.3, a1: -0.55, s1: 0.4, e1: 0.05, a2: -0.55, s2: 0.4, e2: 0.05, b1: 1.45 + a * 2, k1: 0.25, b2: 1.38 - a * 2, k2: 0.2, x1: 0.16, x2: 0.16, f1: -0.4, f2: -0.4 }); },
+    schlafen: function (z) { var a = S(z.t * 1.5) * 0.04; return mit({ hy: -0.4 + a * 0.3, tilt: 0.12 + a, kn: 0.5 + a, kr: 0.3, a1: 0.5, s1: 0.1, e1: 1.1, a2: 0.5, s2: 0.1, e2: 1.1, b1: 1.5, k1: 0.35, b2: 1.42, k2: 0.3, x1: 0.16, x2: 0.16, f1: -0.3, f2: -0.3 }); },
+    gitarre: function (z) { var s = S(z.t * 15), c = Math.abs(S(z.t * 5.8)); return mit({ hy: -0.12 + 0.08 * c, tilt: -0.22, kn: 0.35 * s * 0.5 + 0.1, kr: 0.2 * S(z.t * 5.8), a1: 1.15, s1: 0.85, e1: 0.9, a2: 0.75 + s * 0.35, s2: 0.1, e2: 1.5, b1: 0.75, k1: 0.9, b2: -0.35, k2: 0.75, x1: 0.25, x2: 0.25, twist: -0.3 }); },
+    salut: function () { return mit({ tilt: -0.05, kn: -0.05, a1: 2.25, s1: 0.55, e1: 1.9, a2: -0.05, s2: 0.08, e2: 0.05 }); },
+    denken: function (z) { return mit({ tilt: 0.05, kr: 0.22, kn: 0.05, kd: S(z.t * 0.8) * 0.2, a1: 1.15, s1: -0.1, e1: 2.05, a2: 0.75, s2: -0.3, e2: 1.7, b1: 0.05, b2: -0.05, x1: 0.09, x2: 0.12, f1: -0.35 * Math.max(0, S(z.t * 5)) }); },
+    lachen: function (z) { var h = Math.abs(S(z.t * 11)); return mit({ hy: -0.06 + h * 0.035, tilt: 0.28 - h * 0.12, kn: -0.35 + h * 0.15, a1: 0.85, s1: -0.2, e1: 1.9, a2: 0.85, s2: -0.2, e2: 1.9, b1: 0.25, k1: 0.4, b2: 0.05, k2: 0.35, x1: 0.12, x2: 0.12 }); },
+    pirouette: function (z) { return mit({ hy: 0.08, tilt: 0, kn: -0.2, a1: 2.95, s1: 0.1, e1: 0.35, a2: 2.95, s2: 0.1, e2: 0.35, b1: 0.9, k1: 1.9, x1: 0.35, b2: 0, k2: 0, f2: 0.8, sy: 1.05 }); },
+    landen: function (z) { var p = Math.min(1, z.p || 0), q = 1 - p; return mit({ hy: -0.34 * q, tilt: 0.75 * q, kn: -0.35 * q, a1: 0.9 * q, s1: 0.3 + 0.35 * q, e1: 0.15, a2: -1.5 * q, s2: 0.35, e2: 0.15, b1: 1.35 * q, k1: 1.75 * q, b2: -0.35 * q, k2: 1.45 * q, x1: 0.2, x2: 0.15 }); },
+    flug: function (z) { var w = S(z.t * 7) * 0.08; return mit({ tilt: 1.25, kn: -0.95, a1: 2.6 + w, s1: 0.5, e1: 0.05, a2: 2.6 - w, s2: 0.5, e2: 0.05, b1: -0.25 + w, k1: 0.25, b2: -0.35 - w, k2: 0.45, x1: 0.22, x2: 0.22, f1: 0.7, f2: 0.7, hy: 0.1 }); },
+    /* ---------- Gesten zu zweit: z.i = 0 oder 1 sagt, wer welche Rolle hat ---------- */
+    faust: function (z) { var p = z.p || 0, v = Math.min(1, p * 5) * (p < 0.42 ? 1 : Math.max(0, 1 - (p - 0.42) * 7)), n = p > 0.45 ? S((p - 0.45) * 40) * 0.35 : 0; return mit({ tilt: 0.1 * v - 0.06, twist: -0.35 * v, a1: 1.55 * v + (1 - v) * (p > 0.45 ? 1.2 : 0), s1: 0.06 + Math.abs(n) * 0.6, e1: 0.05 + (1 - v) * 0.9, a2: p > 0.45 ? 1.2 : -0.3, s2: 0.2 + Math.abs(n) * 0.6, e2: 0.9, b1: 0.3 * v, k1: 0.35, b2: -0.25 * v, k2: 0.2, x1: 0.1, x2: 0.12, kr: n * 0.3 }); },
+    umarmen: function (z) { var w = S(z.t * 3.4) * 0.09, i = z.i ? -1 : 1; return mit({ hy: 0.01 + Math.abs(w) * 0.2, tilt: 0.16, neig: w * i, kn: 0.05, kr: 0.28 * i, a1: 1.35, s1: 0.28, e1: 0.85, a2: 1.6, s2: 0.28, e2: 0.85, b1: 0.12, k1: 0.15, b2: z.i ? -0.6 : -0.05, k2: z.i ? 1.2 : 0.1, x1: 0.08, x2: 0.08 }); },
+    haende: function (z) { return mit({ tilt: -0.34, kn: 0.1, a1: 1.62, s1: 0.12, e1: 0.02, a2: 1.62, s2: 0.12, e2: 0.02, b1: 0.45 + S(z.t * 14) * 0.25, k1: 0.35, b2: 0.35 - S(z.t * 14) * 0.25, k2: 0.35, x1: 0.1, x2: 0.1 }); },
+    huckepack: function (z) { return z.i ? mit({ hy: 0, tilt: 0.3, kn: -0.35, kr: S(z.t * 5) * 0.08, a1: 1.55, s1: 0.1, e1: 0.75, a2: z.t % 3 < 1.5 ? 2.9 : 1.55, s2: 0.25, e2: 0.4, b1: 1.05, k1: 1.15, x1: 0.5, b2: 1.05, k2: 1.15, x2: 0.5 }) : mit({ hy: -0.1, tilt: 0.42, kn: -0.4, a1: -0.5, s1: 0.28, e1: 1.1, a2: -0.5, s2: 0.28, e2: 1.1, b1: 0.35, k1: 0.5, b2: -0.1, k2: 0.4, x1: 0.12, x2: 0.12 }); },
+    ruecken: function (z) { var n = S(z.t * 3) * 0.04; return mit({ hy: -0.02, tilt: -0.1, kn: -0.02 + n, kr: 0.1, a1: 0.95, s1: -0.25, e1: 1.85, a2: 0.88, s2: -0.25, e2: 1.9, b1: 0.35, k1: 0.45, b2: -0.02, k2: 0.02, x1: 0.05, x2: 0.05 }); },
+    schnick: function (z) { var p = z.p || 0, n = Math.min(3, p * 4.6), k = n < 3 ? Math.abs(S(n * Math.PI)) : 0, aus = p > 0.68, froh = aus && !z.i, h = aus ? Math.abs(S(z.t * 8)) : 0; return aus ? (froh ? mit({ hy: h * 0.25, a1: 2.95, s1: 0.8, a2: 2.95, s2: 0.8, e1: 0.15, e2: 0.15, k1: 0.4 * h, b1: 0.2 * h, x1: 0.15, x2: 0.15, kn: -0.2 }) : mit({ tilt: 0.45, kn: 0.55, a1: 0.35, s1: 0.05, e1: 0.05, a2: 0.35, s2: 0.05, e2: 0.05, b1: 0.05, x1: 0.06, x2: 0.06, hy: -0.03 })) : mit({ tilt: 0.12, twist: -0.2, a1: 0.95 + 0.55 * k, s1: 0.05, e1: 1.05 - 0.35 * k, a2: -0.15, s2: 0.25, e2: 1.5, b1: 0.2, k1: 0.15, b2: -0.15, x1: 0.1, x2: 0.1, hy: 0.03 * k }); },
+    leiter: function (z) { return mit({ hy: -0.2, tilt: 0.5, kn: -0.7, a1: 0.95, s1: -0.05, e1: 0.75, a2: 0.95, s2: -0.05, e2: 0.75, b1: 0.75, k1: 1.25, b2: 0.55, k2: 1.2, x1: 0.24, x2: 0.24 }); },
     traeger: function () { return mit({ hy: -0.14, tilt: 0.1, kn: -0.55, a1: 2.95, s1: 0.72, e1: 0.1, a2: 2.95, s2: 0.72, e2: 0.1, b1: 0.5, k1: 0.95, b2: 0.35, k2: 0.95, x1: 0.2, x2: 0.2, sy: 0.9 }); },
     winken: function (z) { return mit({ hy: S(z.t * 9) * 0.02, tilt: -0.04, kr: S(z.t * 4.5) * 0.12, a1: 2.95, s1: 0.95 + S(z.t * 11) * 0.3, e1: 0.15, a2: -0.1, s2: 0.3, e2: 0.6, b1: 0.1, x1: 0.1, x2: 0.12 }); },
     klatsch: function (z) { var p = z.p, s = Math.min(1, p * 4) * (1 - Math.max(0, (p - 0.7) / 0.3)); return mit({ hy: S(Math.min(1, p * 1.4) * Math.PI) * 0.35, tilt: 0.05 * s, a1: 2.35 * s, s1: 0.45 * s + 0.1, e1: 0.1, a2: -0.5 * s, s2: 0.4, e2: 0.6, b1: 0.6 * s, k1: 0.9 * s, b2: -0.2 * s, k2: 0.3 * s, kn: -0.25 * s }); },
@@ -108,11 +138,15 @@
         anker.set(x.n ? 0.07 : -0.05, 0.38, -0.15).applyMatrix4(torso.matrixWorld); var j, p;
         if (!x.p || Math.hypot(x.p[0][0] - anker.x, x.p[0][1] - anker.y) > 4) { x.p = []; for (j = 0; j < N; j++) x.p.push([anker.x - 0.03 * j, anker.y - x.l * j, anker.z - 0.04, anker.x, anker.y - x.l * j, anker.z]); }
         var h = Math.min(dt, 1 / 30), vx = (anker.x - x.p[0][0]) / Math.max(h, 1e-3), vy = (anker.y - x.p[0][1]) / Math.max(h, 1e-3), v = Math.min(1.4, Math.hypot(vx, vy) / 9); x.p[0][0] = anker.x; x.p[0][1] = anker.y; x.p[0][2] = anker.z;
-        for (j = 1; j < N; j++) { p = x.p[j]; var ox = p[0], oy = p[1], oz = p[2], f = S(F.t * 13 - j * 1.05 + x.n * 1.8) * (6 + 26 * v) * j / N, d = 0.93; p[0] += (p[0] - p[3]) * d - vx * 0.12 * h; p[1] += (p[1] - p[4]) * d + (-15 + 11 * v + f) * h * h * 1.3; p[2] += (p[2] - p[5]) * d + S(F.t * 7 + j + x.n * 2) * 6 * h * h; p[3] = ox; p[4] = oy; p[5] = oz; }
+        for (j = 1; j < N; j++) { p = x.p[j]; var ox = p[0], oy = p[1], oz = p[2], f = S(F.t * 13 - j * 1.05 + x.n * 1.8) * (6 + 26 * v) * j / N, d = 0.93; p[0] += (p[0] - p[3]) * d - vx * 0.12 * h; p[1] += (p[1] - p[4]) * d + (-15 + 11 * v + f) * h * h * 1.3; p[2] += (p[2] - p[5]) * d + S(F.t * 7 + j + x.n * 2) * 6 * h * h; p[3] = ox; p[4] = oy; p[5] = oz; if (F.boden !== null && p[1] < F.boden + 0.045) { p[1] = F.boden + 0.045; p[2] -= 0.4 * h; } }
         for (var r = 0; r < 5; r++) for (j = 1; j < N; j++) { var a = x.p[j - 1], b = x.p[j], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-4, z = (l - x.l) / l; if (j === 1) { b[0] -= dx * z; b[1] -= dy * z; b[2] -= dz * z; } else { b[0] -= dx * z * 0.6; b[1] -= dy * z * 0.6; b[2] -= dz * z * 0.6; a[0] += dx * z * 0.4; a[1] += dy * z * 0.4; a[2] += dz * z * 0.4; } }
         var o = x.m.geometry.attributes.position; for (j = 0; j < N; j++) { p = x.p[j]; var c = x.p[Math.min(N - 1, j + 1)], e = x.p[Math.max(0, j - 1)], ux = c[0] - e[0], uy = c[1] - e[1], ul = Math.hypot(ux, uy) || 1e-4, w = (0.05 + 0.062 * Math.pow(j / (N - 1), 0.7)) * (1 - 0.18 * S(F.t * 5 + j * 0.8 + x.n)); o.setXYZ(j * 2, p[0] - uy / ul * w, p[1] + ux / ul * w, p[2] + 0.03 * x.n); o.setXYZ(j * 2 + 1, p[0] + uy / ul * w, p[1] - ux / ul * w, p[2] + 0.03 * x.n + 0.01); } o.needsUpdate = true;
       });
     }
+    /* am Ring: beide Bänder laufen von den Händen hinauf zum Haken */
+    F.seil = null;
+    function spanne() { var a = F.ort("handl", anker), hx = F.seil[0], hy = F.seil[1], j; schal.forEach(function (x) { var o = x.m.geometry.attributes.position; x.p = null; for (j = 0; j < N; j++) { var u = j / (N - 1), px = a.x + (hx - a.x) * u, py = a.y + (hy - a.y) * u, ux = hx - a.x, uy = hy - a.y, l = Math.hypot(ux, uy) || 1, w = 0.085 - 0.03 * S(u * Math.PI), d = (x.n ? 1 : -1) * 0.1 * S(u * 9.5 + F.t * 4) ; o.setXYZ(j * 2, px - uy / l * (w + d), py + ux / l * (w + d), a.z + 0.05 * x.n); o.setXYZ(j * 2 + 1, px + uy / l * (w - d), py - ux / l * (w - d), a.z + 0.05 * x.n + 0.02); } o.needsUpdate = true; }); }
+    F.boden = null;
     F.schalWeg = function () { schal.forEach(function (x) { x.p = null; }); };
     F.sicht = function (v) { F.g.visible = v; schal.forEach(function (x) { x.m.visible = v; }); };
     F.umziehen = function (n) { baue((FARBEN[n] || FARBEN.funke)[1][i]); };
@@ -127,10 +161,11 @@
       if (zipf) { zv += (-(F.zieh || 0) * 0.05 - zipf.rotation.x) * 180 * dt - zv * 9 * dt; zipf.rotation.x += zv * dt; zipf.rotation.x = Math.max(-0.8, Math.min(0.8, zipf.rotation.x)); }
       zwinkern -= dt; if (zwinkern < -0.12) zwinkern = 1.6 + Math.random() * 3; var zu = zwinkern < 0 && F.blick === "normal" || F.blick === "zu", froh = F.blick === "froh";
       augen.offen.forEach(function (a, s) { a.visible = !froh; var k = F.blick === "weit" ? 1.28 : 1; a.scale.set(k, zu ? 0.12 : F.blick === "fest" ? 0.62 : k, 1); a.rotation.z = F.blick === "fest" ? (s ? 0.42 : -0.42) : 0; }); augen.froh.forEach(function (a) { a.visible = froh; });
-      F.g.updateMatrixWorld(true); schwinge(dt);
+      F.g.updateMatrixWorld(true); if (F.seil) spanne(); else schwinge(dt);
     };
     /* Ort eines Körperteils in der Welt */
     F.ort = function (was, v) { var g = was === "handl" ? arm[0].u : was === "handr" ? arm[1].u : was === "kopf" ? kopf : was === "fussl" ? bein[0].p : was === "fussr" ? bein[1].p : torso; return (v || q).set(0, was.indexOf("hand") === 0 ? -0.19 : was === "kopf" ? 0.3 : 0, 0).applyMatrix4(g.matrixWorld); };
+    F.weg = function () { schal.forEach(function (x) { scene.remove(x.m); x.m.geometry.dispose(); x.m.material.dispose(); }); scene.remove(F.g); F.teile.forEach(function (m) { m.geometry.dispose(); }); stoff.dispose(); kont.dispose(); };
     F.umziehen(satz || "funke"); return F;
   };
   root.JumpFigur.H = H;

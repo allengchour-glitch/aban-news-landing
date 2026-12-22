@@ -20,7 +20,7 @@
     var ST = [0, 0.15, 0.45, 0.95, 1.7, 2.8, 4.3, 6.4, 9, 12.5, 17, 23];
     function block(E, q) {
       var w = q.x1 - q.x0, nx = Math.max(3, Math.ceil(w / 0.8)), insel = q.form === "insel" && q.h > 8, platt = q.h < 8, haus = q.form === "haus", i, j, x, d, sa = q.saat, tab = [];
-      function dm(x) { if (platt) return q.h + (wert(x * 0.6, sa * 90) - 0.5) * 0.5; if (!insel) return 23; var e = Math.min(x - q.x0, q.x1 - x); return Math.max(1.4, (2.6 + Math.min(7, w * 0.36) * (0.3 + 0.7 * wert(x * 0.3, sa * 90))) * Math.sqrt(Math.min(1, (e + 0.3) / 3.4))); }
+      function dm(x) { if (q.form === "schwebe") return 0.62 + (0.75 + 0.55 * wert(x * 0.9, sa * 90)) * Math.sqrt(Math.max(0, Math.min(x - q.x0, q.x1 - x) / (w / 2))); if (platt) return q.h + (wert(x * 0.6, sa * 90) - 0.5) * 0.5; if (!insel) return 23; var e = Math.min(x - q.x0, q.x1 - x); return Math.max(1.4, (2.6 + Math.min(7, w * 0.36) * (0.3 + 0.7 * wert(x * 0.3, sa * 90))) * Math.sqrt(Math.min(1, (e + 0.3) / 3.4))); }
       var zeilen = platt ? [0, 0.15, 0.45, 0.95, 1.7, 23] : ST;
       for (i = 0; i <= nx; i++) { tab[i] = []; x = q.x0 + w * i / nx; var t = dm(x); for (j = 0; j < zeilen.length; j++) { d = insel || platt ? (zeilen[j] < 1 ? zeilen[j] : Math.min(t, 1 + (t - 1) * (zeilen[j] - 1) / 22)) : zeilen[j]; var u = insel ? d / t : 0, b = haus ? 0 : (wert(x * 0.5 + sa * 40, d * 0.55) - 0.5) * 0.62 * Math.min(1, d / 1.1), rx = i === 0 || i === nx ? (haus ? 0 : (i ? -1 : 1) * (0.05 + 0.5 * wert(d * 0.7, sa * 70 + i) * Math.min(1, d))) : 0; tab[i][j] = [x + rx, q.y - d, q.zv - (j ? 0 : 0.17) + b - u * u * (q.zv - q.zh) * 0.45, d]; } }
       /* Front mit weichen Normalen */
@@ -28,6 +28,8 @@
       for (i = 0; i < nx; i++) for (j = 0; j < zeilen.length - 1; j++) E.I.push(idx[i][j], idx[i][j + 1], idx[i + 1][j], idx[i + 1][j], idx[i][j + 1], idx[i + 1][j + 1]);
       /* Seiten */
       [0, nx].forEach(function (i) { var s = i ? 1 : -1, v = [], h = []; for (j = 0; j < zeilen.length; j++) { var a = tab[i][j]; v[j] = platz(E, a[0], a[1], a[2], s, 0, 0, a[3], 0, sa); h[j] = platz(E, a[0], a[1], q.zh, s, 0, 0, a[3], 0, sa); } for (j = 0; j < zeilen.length - 1; j++) if (s > 0) E.I.push(v[j], v[j + 1], h[j], h[j], v[j + 1], h[j + 1]); else E.I.push(v[j], h[j], v[j + 1], h[j], h[j + 1], v[j + 1]); });
+      /* Unterseite, wenn man von unten darunter schaut */
+      if (insel || platt) { var uu = []; for (i = 0; i <= nx; i++) { var le = tab[i][zeilen.length - 1]; uu[i] = [platz(E, le[0], le[1], le[2], 0, -1, 0.2, le[3], 0, sa), platz(E, le[0], le[1] + 0.2, q.zh, 0, -1, 0, le[3], 0, sa)]; } for (i = 0; i < nx; i++) E.I.push(uu[i][0], uu[i][1], uu[i + 1][0], uu[i + 1][0], uu[i][1], uu[i + 1][1]); }
       /* Oberseite, hinten leicht hügelig */
       var tz = [q.zv - 0.17, q.zv - 0.9, -0.7, -1.7, -2.8, q.zh], tt = []; if (q.zv < 0) tz = [q.zv - 0.17, q.zv - 1, q.zv - 2, q.zv - 3, q.zv - 4, q.zh]; for (i = 0; i <= nx; i++) { tt[i] = []; for (j = 0; j < tz.length; j++) { var hy = haus || j < 3 ? 0 : (wert(tab[i][0][0] * 0.4, j + sa * 30) - 0.35) * 0.2 * (j - 2); tt[i][j] = platz(E, tab[i][0][0], q.y + hy, tz[j], 0, 1, 0, 0, 1, sa); } }
       for (i = 0; i < nx; i++) for (j = 0; j < tz.length - 1; j++) E.I.push(tt[i][j], tt[i + 1][j], tt[i][j + 1], tt[i + 1][j], tt[i + 1][j + 1], tt[i][j + 1]);
@@ -51,6 +53,11 @@
       if (q.h > 4) for (x = q.x0 + r(0.6, 2); x < q.x1 - 0.6; x += r(1.6, 4.2) * dicht) { l = wahl(P.haengt); ding(teil(x).b, l, x, q.y - 0.3, 1.72, r(l[3], l[4]), 0); }
       if (q.h > 8) for (x = q.x0 + r(1.2, 3); x < q.x1 - 1.2; x += r(2.2, 5) * dicht) { l = wahl(P.wand); var t = Math.min(f.dm(x) * 0.6, 7); if (t > 1.6) ding(teil(x).b, l, x, q.y - r(1.5, t), 1.62, r(l[3], l[4]), 0); }
       if (P.form === "insel" && q.h > 8) for (x = q.x0 + 1; x < q.x1; x += r(3.5, 7)) ding(teil(x).m, ["wolke", nr === 4 ? ["#cdd8fa", "#ffffff"] : ["#ffc8dc", "#fff4ea"]], x, q.y - Math.min(9, f.dm(x) + r(-0.5, 1)), r(-3, 0.5), r(0.7, 1.3), r(-0.3, 0.3));
+    });
+    /* schwebende Tritte aus demselben Stoff wie der Boden */
+    L.p.forEach(function (p) {
+      if (p.boden || p.mauer || p.rand || p.mv || p.br || p.takt !== undefined || p.feder || p.glas || p.luke || p.tor !== undefined || p.durch) return; var t = teil(p.x + p.w / 2), x, l; block(t.e, { x0: p.x, x1: p.x + p.w, y: p.y, h: 2, form: P.form === "haus" ? "haus" : "schwebe", zv: 1.3, zh: -1.7, saat: R() });
+      for (x = p.x + r(0.3, 0.7); x < p.x + p.w - 0.3; x += r(0.8, 1.5)) { l = wahl(P.hinten); ding(t.b, l, x, p.y, -r(0.9, 1.3), r(l[3], l[4]) * 0.75, r(-0.3, 0.3)); } if (frei(p.x + p.w / 2, p.y, 0)) for (x = p.x + r(0.3, 0.9); x < p.x + p.w - 0.3; x += r(1.2, 2)) { l = wahl(P.vorn); ding(t.b, l, x, p.y - 0.02, 1.02, r(l[3], l[4]) * 0.62, r(-0.4, 0.4)); } if (P.haengt.length && P.form !== "haus") { l = wahl(P.haengt); ding(t.b, l, p.x + r(0.6, p.w - 0.6), p.y - 0.55, 1.2, r(l[3], l[4]) * 0.7, 0); }
     });
     /* Kammern: dunkle Rückwand, davor eine Fassade, die beim Betreten verschwindet */
     A.kammern = L.v.map(function (o) { var E = erdbau(); block(E, { x0: o.x - 0.6, x1: o.x + o.w + 0.4, y: o.y + 0.3, h: 7.6, form: "klippe", zv: -2.9, zh: -4, saat: R() }); var m = mesh(erdgeo(E), erde); m.position.z = 0; var F = erdbau(); block(F, { x0: o.x - 0.5, x1: o.x + o.w + 0.5, y: o.y + 0.4, h: 7.2, form: "klippe", zv: 1.95, zh: 1.6, saat: R() }); var s = erde.clone(); s.uniforms = Object.assign({}, erde.uniforms, { neon: { value: new T.Color("#000") }, klar: { value: 1 } }); s.transparent = true; s.fragmentShader = s.fragmentShader.replace("uniform vec3 neon;", "uniform vec3 neon;uniform float klar;").replace("float k=(1.-step(.5,vO))*", "float k=0.*").replace("(1.-.5*l)),1.)", "(1.-.5*l)),klar)").replace("grund(p,vT,", "grund(p,vT+2.6,"); var fa = mesh(erdgeo(F), s, 3); return { o: o, m: fa, s: s, k: 1 }; });
