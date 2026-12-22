@@ -1,0 +1,2 @@
+# CJ-Autozahlung (automation/cj_autozahlung.py). Zeit UTC	LX	SD	shipmentsId	payId	Betrag USD	Schritt (zahle|bezahlt|unklar)	Notiz — nur anhängen, nie löschen
+2026-12-22T07:20:05Z	LX1069	SD2612220717590669800	CJ26122254529958772940	-	15.03	bezahlt	Nachtrag: von der Hauptsitzung über die API bezahlt
