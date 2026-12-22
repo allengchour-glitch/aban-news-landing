@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import { chf as preisBasis, kosten, gewicht } from './cj_preis.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
+import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): 4. CJ-Anlegepfad ohne Tor — keine Erwachsenen-Ware anlegen (dropship/EROTIK-TOR-2112.md)
 import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026 (Prüfer Folgeaufgabe 34): 4. Importer fehlte — Grill-Suchen treffen BBQ-/Butan-Brenner
 
 const CJ_EMAIL = (process.env.CJ_EMAIL || '').trim();
@@ -227,6 +228,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
       await sleep(1200);
       const list = (r?.data?.list || []).filter(p => {
         const n = (p.productNameEn || '').toLowerCase();
+        { const eg = istErotikCj(p.productNameEn || '', p.categoryName || ''); if (eg) { console.log(`  erotik-tor pid=${p.pid} ${eg} · ${(p.productNameEn || '').slice(0, 60)}`); return false; } }   // Listen-Tor: vor der Detailabfrage (keine CJ-Punkte)
         return cfg.anchor.some(a => n.includes(a)) && !BAD.some(x => n.includes(x)) && !akkuEinzeln(p.productNameEn || '', p.categoryName || '') && !gefahrgutSperre('', p.productNameEn || '', '');
       });
       for (const p of list) if (!cand.has(p.pid)) cand.set(p.pid, p);
@@ -241,6 +243,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
       if (done.has('pid:' + p.pid)) continue;
       const d = (await cjGet(ctok, '/product/query', { pid: p.pid }))?.data; await sleep(1200);
       if (!d) continue;
+      { const eg = istErotikCj(d.productNameEn || '', d.categoryName || p.categoryName || ''); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + (d.productNameEn || '').slice(0, 60)); if (!DRY) { fs.appendFileSync(LEDGER, 'pid:' + p.pid + '\n'); } done.add('pid:' + p.pid); continue; } }   // abweichender Detail-Name
       const vs = d.variants || [];
       const costs = vs.map(v => Number(v.variantSellPrice)).filter(Boolean);
       const cost = costs.length ? Math.min(...costs) : Number(d.sellPrice);
@@ -268,6 +271,7 @@ const COLL_CREATE = `mutation($input:CollectionInput!){ collectionCreate(input:$
       let colors = [...new Set(rows.map(r => r.color))].slice(0, 12);
       if (!colors.length) colors = ['Standard'];
       const tags = [cfg.coll.tag, ...cfg.extraTags, 'cj-real'];
+      { const eg = erotikTor({ titel: title, typ: cfg.type, tags, cjName: p.nameEn }); if (eg) { console.log('  skip(erotik-tor) pid=' + p.pid + ' ' + eg + ' · ' + title.slice(0, 60)); fs.appendFileSync(LEDGER, 'pid:' + p.pid + '\n'); continue; } }   // Anlege-Tor: deutscher Titel + englischer CJ-Name, VOR productSet
       const desc = `<p><strong>${title}</strong></p><ul>${cfg.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
         + `<p>📦 Lieferung Schweiz 10–20 Werktage · Gratis-Versand ab CHF 50 · 30 Tage Rückgabe · 🇨🇭 LuxeStyle</p>`;
       const input = { title, handle, productType: cfg.type, vendor: 'LuxeStyle', status: 'ACTIVE', tags,

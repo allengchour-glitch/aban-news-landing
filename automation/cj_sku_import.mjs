@@ -49,7 +49,7 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } f
 // Regel: data/schusswaffen_zubehoer_regel.json (= google_sperrliste.ist_schusswaffen_zubehoer, Bestand-Wächter).
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
 import { istRauchzubehoer, RAUCH_TAGS } from './rauchzubehoer.mjs';   // 19.12.2026: Rauchzubehör (Kräutermühle, Grinder, Pfeife, Aschenbecher …) = nur Onlineshop + Shop, data/rauchzubehoer_regel.json
-import { istErotik, erotikTor, kanarienFehler as eroKanarienFehler } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
+import { istErotikCj, erotikTor, kanarienFehler as eroKanarienFehler } from './erotik_regel.mjs';   // 21.12.2026: Erotik-Ware wird NICHT angelegt (data/erotik_regel.json, dropship/EROTIK-TOR-2112.md)
 // 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
   sgql, tok, pid,
@@ -384,7 +384,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
         // 07.12.2026: Einzel-Akku (Kategorie «Batteries» oder Name) schon an der Liste, vor der Detailabfrage (spart 10 CJ-Punkte); gemessen: der GoPro-Akku mit «Charger Kit» ging am selben Tag aktiv ins Sortiment.
         { const ag = akkuGrund(cand.productNameEn || '', cand.categoryName || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
         // 🔞 21.12.2026 Erotik-Tor schon an der Liste (englischer CJ-Name + Kategorie, vor der Detailabfrage = keine CJ-Punkte); zählt nicht als Abdeckung des Begriffs.
-        { const eg = istErotik(cand.productNameEn || '', cand.categoryName || ''); if (eg) { console.log(`  ⛔ erotik-tor pid=${cand.pid} (${eg}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
+        { const eg = istErotikCj(cand.productNameEn || '', cand.categoryName || ''); if (eg) { console.log(`  ⛔ erotik-tor pid=${cand.pid} (${eg}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
         st.n++;   // relevant UND einzeln lieferbar — schon importiert zählt mit (der Begriff ist dann abgedeckt)
         if (!done.has(String(cand.pid)) && !versucht.has(String(cand.pid))) st.kand.push(String(cand.pid));
       }

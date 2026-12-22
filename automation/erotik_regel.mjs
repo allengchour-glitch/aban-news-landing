@@ -22,19 +22,33 @@ function tagSet(tags) {
   return new Set(a.filter((t) => t !== null && t !== undefined).map((t) => norm(t).trim()));
 }
 
+// Regex-Quelltext der CJ-Namens-Liste (Zwilling: erotik_regel.py cj_muster()). «gespreizt»: zwischen je zwei Buchstaben darf EIN Leerzeichen/
+// Bindestrich stehen («Masturb Ation»), LINKE Wortgrenze seit Prüfer R2 («Acrylic Lit Organizer» traf «c lit or»), rechts offen; «wort»: Alternativen mit beiden Wortgrenzen, « ?» = Leerzeichen/Bindestrich wahlweise.
+export function cjMuster(cj = {}) {
+  const teile = [];
+  for (const w of cj.gespreizt || []) {
+    if (!/^[a-z]+$/.test(w)) throw new Error('cj_name.gespreizt: nur Kleinbuchstaben erlaubt: ' + w);
+    teile.push('(?<![a-z0-9])' + w.split('').join('[ -]?'));
+  }
+  if (cj.wort) teile.push('(?<![a-z0-9])(?:' + cj.wort.split(' ?').join('[ -]?') + ')(?![a-z0-9])');
+  return teile.join('|');
+}
+
 export function baue(regel = REGEL) {
   const klassen = Object.entries(regel.klassen || {}).map(([name, k]) => ({
     name, muster: new RegExp(k.muster),
     nurMit: k.nur_mit ? new RegExp(k.nur_mit) : null, nicht: k.nicht ? new RegExp(k.nicht) : null,
   }));
   const einzel = (regel.einzel || []).map((e) => ({ titelN: norm(e.titel), tagsAny: new Set((e.tags_any || []).map(norm)), gid: String(e.gid) }));
-  return { klassen, einzel };
+  const cjm = cjMuster(regel.cj_name || {});
+  return { klassen, einzel, cj: cjm ? new RegExp(cjm) : null };
 }
 
 const STD = baue();
 
 // Treffer «klasse:wort» bzw. «einzel:<gid>» oder '' — wie Python: Titel + ' | ' + Typ; Tags zählen nur für Einzelurteile.
-export function istErotik(titel, typ = '', tags = null, k = STD) {
+// gid (nur Bestandsprüfung): ein Einzelurteil trifft auch über die gid des beurteilten Produkts (Tag entfernt/Titel ergänzt).
+export function istErotik(titel, typ = '', tags = null, k = STD, gid = null) {
   const tn = norm(titel), yn = norm(typ), text = tn + ' | ' + yn;
   for (const c of k.klassen) {
     const m = c.muster.exec(text);
@@ -45,28 +59,45 @@ export function istErotik(titel, typ = '', tags = null, k = STD) {
   }
   if (k.einzel.length) {
     const tg = tagSet(tags);
+    const gz = gid ? String(gid).split('/').pop() : '';
     for (const e of k.einzel) {
+      if (gz && gz === e.gid) return 'einzel:' + e.gid;
       if (tn === e.titelN && (!e.tagsAny.size || [...e.tagsAny].some((t) => tg.has(t)))) return 'einzel:' + e.gid;
     }
   }
   return '';
 }
 
+// Importer-Tor am ENGLISCHEN CJ-Namen (+ CJ-Kategorie): istErotik ODER die breitere Liste «cj_name» (Treffer «cj_name:wort»). Nur für
+// Neuanlagen (Listen-Tor und Anlege-Tor der Importer) — ein verlorener Import kostet nichts; Bestandsprodukte prüft allein istErotik.
+export function istErotikCj(name, kategorie = '', k = STD) {
+  const g = istErotik(name, kategorie, null, k);
+  if (g) return g;
+  if (!k.cj) return '';
+  const m = k.cj.exec(norm(name) + ' | ' + norm(kategorie));
+  return m ? 'cj_name:' + m[0] : '';
+}
+
 // Importer-Tor: deutscher Titel (+ Typ, Tags) ODER englischer CJ-Name (+ CJ-Kategorie). '' = darf angelegt werden.
 export function erotikTor({ titel = '', typ = '', tags = [], cjName = '', cjKategorie = '' } = {}) {
   const de = titel ? istErotik(titel, typ, tags) : '';
   if (de) return de;
-  return (cjName || cjKategorie) ? istErotik(cjName, cjKategorie) : '';
+  return (cjName || cjKategorie) ? istErotikCj(cjName, cjKategorie) : '';
 }
 
 let _kan = null;
 export function kanarien() {
-  if (!_kan) _kan = JSON.parse(readFileSync(KANARIEN_URL, 'utf8')).kanarien.map((x) => [x.t, x.typ || '', x.tags || [], !!x.soll, x.q || '']);
+  if (!_kan) _kan = JSON.parse(readFileSync(KANARIEN_URL, 'utf8')).kanarien.map((x) => [x.t, x.typ || '', x.tags || [], !!x.soll, x.q || '', x.f || '', x.mit_gid || null]);
   return _kan;
 }
 
+// Treffer-Zeichenkette eines Kanarienvogels mit der Funktion, die er bewacht (f «cj» = istErotikCj, sonst istErotik, gid nur bei mit_gid).
+export function kanarieWert([t, ty, tg, , , f, gid], k = STD) {
+  return f === 'cj' ? istErotikCj(t, ty, k) : istErotik(t, ty, tg, k, gid);
+}
+
 export function kanarienFehler(k = STD) {
-  return kanarien().filter(([t, ty, tg, soll]) => Boolean(istErotik(t, ty, tg, k)) !== soll);
+  return kanarien().filter((x) => Boolean(kanarieWert(x, k)) !== x[3]);
 }
 
 export default istErotik;

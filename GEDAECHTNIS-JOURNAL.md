@@ -391,6 +391,10 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🔞 Erotik-Tor scharf: 14 Produkte auf Entwurf, Importer gesperrt, Wache täglich
+Katalog 101'813 Produkte geprüft (939 Kandidaten, rund 110 am Bild): 14 aktive mit verschleiertem Titel («Enger Lederhandschuh», «Intim-Pflegeserum», «PU-Haube») → DRAFT + `erotik-auto-draft`, zurückgelesen, Wache danach 0 aktiv. Sicherungen `dropship/erotik-tor-2112/sicherung_20261222-0046*.jsonl`, Rückweg `SCHARF=1 NUR=<gid> python3 automation/erotik_durchsetzen.py --zurueck`. «Date Night Würfel Spiel»: Kinder-Tags weg, `adult-nicht-bewerben` (raus aus Google). Tor in sechs CJ-Importern. **Betreiber-Entscheid offen:** 2 aufblasbare Partygag-Puppen, Würfelspiel, 7 Fasnachtskostüme.
+**Lehre:** Nur 3 der 14 hatten ein eindeutiges Titelwort; Wort-Tore brauchen die Bildprüfung daneben. Attrappen müssen wie Shopify filtern, sonst bleibt eine falsche Suchabfrage im Test grün (letzter Prüfer-Befund, behoben: Wache 16/16, Durchsetzer 41/41 Mutanten rot).
+
 ## 2026-12-22 · 🔎 «hunter» in «Schreibtischunterlage»: Waffen-Bildprüfung meldete erledigte Fälle weiter (Verbesserungsrunde 00:25)
 **Gemessen:** Die Ampel mahnte 5 Produkte zur Bildprüfung an. Alle Bilder angesehen: kein Waffenbezug; die Urteile standen seit 21.12. schon in `bild_ok`. Zwei Ursachen: (1) `waffen_bild_wache.py` las nur die Warteliste, die erst der nächste Voll-Lauf räumt; (2) «hunter» ohne linke Wortgrenze traf «Schreibtisc-hunter-lage», «halter» traf «Sc-halter».
 **Behoben:** Wache lässt `bild_ok` weg (als Waffe beurteilte bleiben gemeldet, Regeldatei unlesbar = alle offen); Wortgrenze vor `hunter`; 2 Kanarien. Korpus 67'397 Titel: 37 Treffer weniger, davon 2 mit Taschen-/Halterwort, beide Tischunterlagen. Tests 202/202, js = py, 4 von 4 Mutanten rot.

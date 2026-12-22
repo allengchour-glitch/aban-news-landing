@@ -7,13 +7,17 @@
 //  4. Verdrahtung (Modultest ≠ Verdrahtungstest): jeder der drei CJ-Importer importiert die Regel, fragt sie an der LISTE (englischer Name,
 //     vor der Detailabfrage) und vor dem Anlegen (deutscher Titel + CJ-Name), überspringt mit Protokoll «erotik-tor» + CJ-pid, Ledger,
 //     `continue`; cj_category_fill/cj_trending_import: Tor VOR dem DRY-Ausstieg, Ledger nur scharf; cj_sku_import: Kanarien im --selbsttest.
+//  5. NACHBESSERUNG RUNDE 1 (Prüfer R1): VERHALTEN der drei Importer mit Attrappen (erotik_importer_verhalten_test.mjs: die echten Importer laufen
+//     ohne Netz; Listen-Tor ohne Detailabfrage, Anlege-Tor ohne Anlage, Gegenprobe normale Ware + Mode), Selbsttest und Mutationsprobe des
+//     Durchsetzers (inkl. lauf()/zurueck() ganz) und Mutationsprobe der Wache. Gleichlauf jetzt für BEIDE Funktionen: ist_erotik (mit gid) und
+//     ist_erotik_cj (Importer-Tor am englischen Namen).
 // Exit 0 nur bei 0 Fehlern.   node automation/erotik_gleichlauf_test.mjs
 import { readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { istErotik, erotikTor, kanarienFehler, kanarien, norm } from './erotik_regel.mjs';
+import { istErotik, istErotikCj, erotikTor, kanarienFehler, kanarien, norm } from './erotik_regel.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 let fehler = 0;
@@ -30,39 +34,56 @@ const tor = [
   [{ titel: 'Leder-Gürtel mit Schnalle', cjName: 'Faux Leather Pet Collar With Metal Chain - Adult Role Play Choker For BDSM Training' }, true],
   [{ titel: 'Sinnliches Abendkleid', cjName: 'Sexy Lingerie Ultra-thin Lace Bra Set' }, false],
   [{ titel: '', cjName: '', cjKategorie: '' }, false],
+  // Nachbesserung Runde 1: zerlegte Wörter und die breitere Liste NUR am englischen Namen / an der CJ-Kategorie
+  [{ titel: 'Alien-Figur aus Flüssigsilikon', cjName: 'Alien-shaped Masturb Ation Device Liquid Silicone Toy' }, true],
+  [{ titel: 'Massagestab aus Silikon', cjName: 'Soft Silicone Massage Wand', cjKategorie: 'Sex Toys' }, true],
+  [{ titel: 'Ring aus Edelstahl', cjName: 'Stainless Steel Cock Ring For Men' }, true],
+  [{ titel: 'Pfauen-Ring verstellbar', cjName: 'Vintage Peacock Ring Adjustable Enamel' }, false],
+  [{ titel: 'Unisex-Hoodie', cjName: 'Unisex Hoodie Analog Print' }, false],
+  [{ titel: 'Stainless Steel Cock Ring For Men' }, false],   // die breite Liste gilt NICHT für den Titel (Bestand): nur cjName/cjKategorie
   [{}, false],
 ];
 for (const [a, soll] of tor) if (Boolean(erotikTor(a)) !== soll) f(`erotikTor(${JSON.stringify(a).slice(0, 80)}) ≠ ${soll}`);
 if (istErotik(null) !== '' || istErotik(undefined, undefined, undefined) !== '') f('istErotik(null/undefined) ≠ ""');
 
 // 2. Gleichlauf py=js
-const proben = kanarien().map(([t, ty, tg]) => [t, ty, tg]);
-proben.push(['PENISPUMPE', '', []], ['Massageöl für Intimpflege', '', []], ['MASSAGEÖL FÜR INTIMPFLEGE', '', []], ['Strasse Gleitmittel ß', '', null],
-  ['İstanbul Vibrator', '', []], ['Fuss- und Handschellen Set', 'EROTIK', []], ['x', '', 'erotik,18plus'], [12345, 67, null]);
+// Probe = [titel, typ, tags, fkt ('' = ist_erotik, 'cj' = ist_erotik_cj), gid]
+const proben = kanarien().map(([t, ty, tg, , , fk, gid]) => [t, ty, tg, fk, gid]);
+proben.push(['PENISPUMPE', '', [], '', null], ['Massageöl für Intimpflege', '', [], '', null], ['MASSAGEÖL FÜR INTIMPFLEGE', '', [], '', null], ['Strasse Gleitmittel ß', '', null, '', null],
+  ['İstanbul Vibrator', '', [], '', null], ['Fuss- und Handschellen Set', 'EROTIK', [], '', null], ['x', '', 'erotik,18plus', '', null], [12345, 67, null, '', null],
+  ['x', '', [], '', 'gid://shopify/Product/15447929979265'], ['x', '', [], '', '15447929979265'], ['x', '', [], '', 15447929979265], ['x', '', [], '', 'gid://shopify/Product/1'],
+  ['MASTURB-ATION Cup', '', null, 'cj', null], ['Peacock-Ring', 'Sex-Toys', null, 'cj', null], ['A  Nal', '', null, 'cj', null], ['G - Spot', '', null, 'cj', null], [null, null, null, 'cj', null],
+  // Runde 2: Schutz-Ausnahmen und Sonderzeichen der erweiterten CJ-Liste (py=js)
+  ['Men’s Energy Care Oil', '', null, 'cj', null], ['MENS VITALITY-SPRAY', '', null, 'cj', null], ['Baby Bottle Nipple Sucker', '', null, 'cj', null], ['Bottle-Nipple Clamps', '', null, 'cj', null],
+  ['Love Eggs For Easter', '', null, 'cj', null], ['Hand Cuffs', 'Bondage', null, 'cj', null], ['Acrylic Lit Or', '', null, 'cj', null], ['C-Lit-Or', '', null, 'cj', null], ['Betonvibrator', '', [], '', null]);
 let korpus = 0;
 for (const exp of (process.env.EXPORT || '/tmp/export.jsonl').split(',').filter(Boolean)) {
   if (!existsSync(exp)) { console.log(`⚠️ kein Korpus ${exp} — nur Kanarien`); continue; }
   for (const z of readFileSync(exp, 'utf8').split('\n')) {
     if (!z) continue;
-    try { const x = JSON.parse(z); proben.push([x.title ?? '', x.productType ?? '', x.tags ?? []]); korpus++; } catch { /* Zeile überspringen */ }
+    try {
+      const x = JSON.parse(z);
+      proben.push([x.title ?? '', x.productType ?? '', x.tags ?? [], '', x.id ?? null], [x.title ?? '', x.productType ?? '', null, 'cj', null]); korpus++;
+    } catch { /* Zeile überspringen */ }
   }
 }
 if (process.env.NAMEN && existsSync(process.env.NAMEN)) {
-  for (const z of readFileSync(process.env.NAMEN, 'utf8').split('\n')) if (z.trim()) { proben.push([z, '', []]); korpus++; }
+  for (const z of readFileSync(process.env.NAMEN, 'utf8').split('\n')) if (z.trim()) { proben.push([z, '', [], '', null], [z, '', null, 'cj', null]); korpus++; }
 }
 const dir = mkdtempSync(path.join(tmpdir(), 'erotikgl-'));
 const inp = path.join(dir, 'in.json');
 writeFileSync(inp, JSON.stringify(proben));
 const py = `import json,sys\nsys.path.insert(0,${JSON.stringify(HIER)})\nimport erotik_regel as e\n` +
-  `p=json.load(open(${JSON.stringify(inp)},encoding='utf-8'))\nprint(json.dumps([e.ist_erotik(t,ty,tg) for t,ty,tg in p]))`;
+  `p=json.load(open(${JSON.stringify(inp)},encoding='utf-8'))\n` +
+  `print(json.dumps([(e.ist_erotik_cj(t,ty) if fk=='cj' else e.ist_erotik(t,ty,tg,None,g)) for t,ty,tg,fk,g in p]))`;
 const r = spawnSync('python3', ['-I', '-c', py], { encoding: 'utf8', maxBuffer: 1 << 28 });
 rmSync(dir, { recursive: true, force: true });
 if (r.status !== 0) { f('python3 fehlgeschlagen: ' + (r.stderr || '').slice(0, 300)); }
 else {
   const pyOut = JSON.parse(r.stdout);
   let abw = 0, treffer = 0;
-  proben.forEach(([t, ty, tg], i) => {
-    const js = istErotik(t, ty, tg);
+  proben.forEach(([t, ty, tg, fk, g], i) => {
+    const js = fk === 'cj' ? istErotikCj(t, ty) : istErotik(t, ty, tg, undefined, g);
     if (js) treffer++;
     if (js !== pyOut[i]) { abw++; if (abw <= 10) console.log(`  ABWEICHUNG «${String(t).slice(0, 60)}»: js=${JSON.stringify(js)} py=${JSON.stringify(pyOut[i])}`); }
   });
@@ -74,7 +95,7 @@ if (norm('ÄÖÜß') !== 'aeoeuess') f(`norm('ÄÖÜß') = ${norm('ÄÖÜß')}`)
 // 3. Python-Selbsttest (Kanarien + Mutationsprobe)
 const st = spawnSync('python3', [path.join(HIER, 'erotik_regel.py'), '--selbsttest'], { encoding: 'utf8', maxBuffer: 1 << 26 });
 const stZeilen = (st.stdout || '').trim().split('\n');
-console.log('PY-Selbsttest: ' + stZeilen.filter((z) => /^(KANARIEN|Mutationen|FERTIG)/.test(z)).join(' · '));
+console.log('PY-Selbsttest: ' + stZeilen.filter((z) => /^(KANARIEN|Mutationen|FERTIG|WACHE-SELBSTTEST)/.test(z)).join(' · '));
 if (st.status !== 0) f('erotik_regel.py --selbsttest rot: ' + stZeilen.slice(-3).join(' | '));
 
 // 4. Verdrahtung der drei Importer
@@ -87,8 +108,8 @@ const IMPORTER = [
 for (const [datei, listAnker, anlegen, dryAus, nurScharf] of IMPORTER) {
   const q = readFileSync(path.join(HIER, datei), 'utf8');
   const v = [];
-  if (!/import \{[^}]*\bistErotik\b[^}]*\berotikTor\b[^}]*\} from '\.\/erotik_regel\.mjs'/.test(q)) v.push('Import istErotik/erotikTor aus ./erotik_regel.mjs fehlt');
-  const iListe = q.search(/istErotik\((?:cand\.productNameEn|nm)\b/);
+  if (!/import \{[^}]*\bistErotikCj\b[^}]*\berotikTor\b[^}]*\} from '\.\/erotik_regel\.mjs'/.test(q)) v.push('Import istErotikCj/erotikTor aus ./erotik_regel.mjs fehlt');
+  const iListe = q.search(/istErotikCj\((?:cand\.productNameEn|nm)\b/);   // Listen-Tor mit der breiteren CJ-Namens-Liste (zerlegte Wörter)
   const iAnker = q.search(listAnker), iDetail = q.search(/\/product\/query\?pid=/);
   if (iListe < 0) v.push('Listen-Tor (englischer Name) fehlt');
   else {
@@ -104,7 +125,7 @@ for (const [datei, listAnker, anlegen, dryAus, nurScharf] of IMPORTER) {
   else {
     const block = q.slice(iTor, q.indexOf('} }', iTor) + 3);
     if (!/titel:\s*title/.test(block)) v.push('Anlege-Tor übergibt den deutschen Titel nicht');
-    if (!/cjName:[^,]*productNameEn/.test(block)) v.push('Anlege-Tor übergibt den englischen CJ-Namen nicht');
+    if (!/cjName:[^)]*\bd\??\.productNameEn/.test(block)) v.push('Anlege-Tor übergibt den englischen CJ-Namen der Detailabfrage nicht');
     if (!/skip\(erotik-tor\) pid='\s*\+\s*(?:p\.)?pid/.test(block)) v.push('Anlege-Tor protokolliert nicht «skip(erotik-tor) pid=…»');
     if (!/appendFileSync\(\s*LEDGER/.test(block)) v.push('Anlege-Tor ohne Ledger');
     if (!/continue;/.test(block)) v.push('Anlege-Tor ohne continue');
@@ -116,5 +137,66 @@ for (const [datei, listAnker, anlegen, dryAus, nurScharf] of IMPORTER) {
   for (const x of v) f(`VERDRAHTUNG ${datei}: ${x}`);
   console.log(`Verdrahtung ${datei}: ${v.length ? v.length + ' Lücke(n)' : 'ok'}`);
 }
+
+// 4b. NACHBESSERUNG RUNDE 2 (Prüfer R2): die übrigen Anlegepfade (cj_gaps_import und cj_autopilot = CJ, in .github/workflows verdrahtet; premium_import = BigBuy).
+// Nur Verdrahtung (Muster + Reihenfolge) — kein Verhaltenslauf: cj_gaps_import liest/schreibt die echte Token-Datei /tmp/cj_token.json, cj_autopilot
+// spricht über node:https (die fetch-Attrappe greift nicht). cj_real_luecke.py legt nichts an (setzt nur den Tag cj-real an Bestandsware).
+const WEITERE = [
+  // [Pfad ab Repo, Import-Muster, Listen-Tor-Muster (oder null), Tor vor dem Anlegen, Anlege-Muster]
+  ['automation/cj_gaps_import.mjs', /import \{ istErotikCj, erotikTor \} from '\.\/erotik_regel\.mjs'/, /istErotikCj\(p\.productNameEn[^)]*\); if \(eg\) \{ console\.log\(`  erotik-tor pid=\$\{p\.pid\}[^\n]*return false/,
+    /erotikTor\(\{ titel: title, typ: cfg\.type, tags, cjName: p\.nameEn \}\); if \(eg\) \{ console\.log\('  skip\(erotik-tor\) pid='[^\n]*appendFileSync\(LEDGER[^\n]*continue;/, /sgql\(stok, SET, \{ input \}\)/],
+  ['dropship/cj_autopilot.mjs', /import \{ istErotikCj, erotikTor \} from '\.\.\/automation\/erotik_regel\.mjs'/, /istErotikCj\(p\.productNameEn[^)]*\); if \(eg\) \{ console\.log\(`  erotik-tor pid=\$\{p\.pid\}[^\n]*return false/,
+    /erotikTor\(\{ titel: title, typ: '', tags, cjName: name, cjKategorie: d\.categoryName \|\| '' \}\); if \(eg\) \{ console\.log\('  skip\(erotik-tor\) pid='[^\n]*continue;/, /productSet\(synchronous:true,input:\$in\)/],
+  ['automation/premium_import.mjs', /import \{ istErotik \} from '\.\/erotik_regel\.mjs'/, null,
+    /istErotik\(name, 'Premium'\); if \(eg\) \{ console\.log\(`  skip\(erotik-tor\) id \$\{c\.id\}[^\n]*continue;/, /gql\(t, SET, \{ input \}\)/],
+];
+for (const [datei, imp, liste, tor, anlegen] of WEITERE) {
+  if (!existsSync(path.join(HIER, '..', datei))) { console.log(`Verdrahtung ${datei}: übersprungen (Datei fehlt in dieser Kopie)`); continue; }
+  const q = readFileSync(path.join(HIER, '..', datei), 'utf8');
+  const v = [];
+  if (!imp.test(q)) v.push('Import aus erotik_regel.mjs fehlt');
+  if (liste) {
+    const iL = q.search(liste), iD = q.search(/'\/product\/query'/);
+    if (iL < 0) v.push('Listen-Tor (englischer Name, Protokoll «erotik-tor pid=…», return false) fehlt');
+    else if (iD < 0 || iL > iD) v.push('Listen-Tor steht nicht VOR der Detailabfrage');
+    const iDetail = q.search(/istErotikCj\((?:d\.productNameEn|name)\b[^;\n]*\); if \(eg\) \{ console\.log\('  skip\(erotik-tor\) pid='[^\n]*continue;/);
+    if (iDetail < 0 || iDetail < iD) v.push('Tor am Detail-Namen (nach der Detailabfrage) fehlt');
+  }
+  const iT = q.search(tor), iS = q.search(anlegen);
+  if (iT < 0) v.push('Tor vor dem Anlegen fehlt (Protokoll «skip(erotik-tor)», continue)');
+  else if (iS < 0 || iT > iS) v.push('Tor steht nicht VOR dem Anlegen (productSet)');
+  const nk = spawnSync(process.execPath, ['--check', path.join(HIER, '..', datei)], { encoding: 'utf8' });
+  if (nk.status !== 0) v.push('node --check rot');
+  for (const x of v) f(`VERDRAHTUNG ${datei}: ${x}`);
+  console.log(`Verdrahtung ${datei}: ${v.length ? v.length + ' Lücke(n)' : 'ok'}`);
+}
+// Bauform-Proben Runde 2: die drei echten Log-Namen, die vorher angelegt wurden, und ihre Gegenproben
+for (const [a, soll] of [
+  [{ titel: 'Pflegeöl für Männer · 10 ml', cjName: "Men's Energy Care Oil", cjKategorie: 'Health Care' }, true],
+  [{ titel: 'Pflegeöl für Männer · 10 ml', cjName: 'Men’s Energy Care Oil' }, true],   // typografischer Apostroph
+  [{ titel: 'Körperschmuck-Clip', cjName: "Non-Piercing Fake Nipple Ring Clip-On Body Jewelry - Women's Bell Chain Breast Ornament" }, true],
+  [{ titel: 'Manschetten-Set für Paare', cjName: 'Leather Handcuffs Ankle Cuffs Bed Restraints Set For Couples' }, true],
+  [{ titel: 'Fussschlaufen für den Kabelzug', cjName: 'Ankle Cuff Straps For Cable Machine Gym' }, false],
+  [{ titel: 'Polizei-Handschellen für Kinder', cjName: 'Kids Police Handcuffs Toy With Keys' }, false],
+  [{ titel: 'Acryl-Organizer mit Licht', cjName: 'Acrylic Lit Organizer' }, false],
+  [{ titel: 'Leuchtkugel', cjName: 'Magic Lit Orb' }, false],
+  [{ titel: 'Flaschensauger-Reiniger', cjName: 'Baby Bottle Nipple Sucker Cleaner' }, false],
+  [{ titel: 'Intim-Pflegeserum für Frauen', typ: 'Hautpflege', tags: ['intimpflege', 'nicht-bewerben'] }, true],   // Einzelurteil (Prüfer R2, blockierend)
+  [{ titel: 'Intim-Pflegeserum für Frauen', typ: 'Hautpflege', tags: ['cj-real'] }, false],                          // fremdes Produkt, gleicher Titel, normale Tags
+  [{ titel: 'Betonvibrator mit Rüttelflasche 1500 W', typ: 'Werkzeug & Heimwerken' }, false],
+]) if (Boolean(erotikTor(a)) !== soll) f(`R2 erotikTor(${JSON.stringify(a).slice(0, 90)}) ≠ ${soll}`);
+if (!istErotik('x', '', [], undefined, 'gid://shopify/Product/15448824807809')) f('R2 Einzelurteil 15448824807809 trifft nicht über die gid');
+
+// 5. Verhalten der Importer + Durchsetzer + Wache (Nachbesserung Runde 1)
+function unter(name, cmd, args, zeilen) {
+  const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 240000 });
+  const z = ((r.stdout || '') + (r.stderr || '')).trim().split('\n');
+  console.log(name + ': ' + (z.filter((x) => zeilen.test(x)).join(' · ') || z.slice(-1)[0]));
+  if (r.status !== 0) f(`${name} rot: ` + z.filter((x) => /FEHLER|NICHT ERKANNT|ANKER|Error/.test(x)).slice(0, 3).concat(z.slice(-1)).join(' | ').slice(0, 400));
+}
+unter('Importer-Verhalten', process.execPath, [path.join(HIER, 'erotik_importer_verhalten_test.mjs')], /^(Verhalten|FERTIG)/);
+unter('Durchsetzer-Selbsttest', 'python3', [path.join(HIER, 'erotik_durchsetzen.py'), '--selbsttest'], /^SELBSTTEST/);
+unter('Durchsetzer-Mutation', 'python3', [path.join(HIER, 'erotik_durchsetzen.py'), '--mutation'], /^MUTATION/);
+unter('Wache-Mutation', 'python3', [path.join(HIER, 'erotik_regel.py'), '--wache-mutation'], /^WACHE-MUTATION/);
 console.log(fehler ? `FERTIG: ${fehler} Fehler` : 'FERTIG: OK');
 process.exit(fehler ? 1 : 0);

@@ -1,0 +1,20 @@
+{
+ "pruef": {
+  "cats": [
+   [
+    "PRUEFCAT",
+    "Prüf-Kategorie"
+   ]
+  ],
+  "type": "Accessoires",
+  "tags": [
+   "accessoires",
+   "cj-real",
+   "dropship"
+  ],
+  "kat": "Accessoires & Mode",
+  "minImg": 2,
+  "minP": 1,
+  "maxP": 80
+ }
+}

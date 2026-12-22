@@ -114,7 +114,9 @@ CFG = {
                r"windel|stillkissen|wickel|buggy|laufgitter|krabbel|schulkind|teenager|kita\b|schulanfang|bausatz|bauklötze|bauklotz|"
                r"holzpuzzle|puzzle|modellbau|flugball|plüsch|kuschel.{0,6}(kinder|baby)|brettspiel|kartenspiel|spielfigur|spielset|spielmatte|holzmodell|"
                r"flugzeugmodell|automodell|modellauto|zusammenbau|bauset|steckbaustein|klemmbaustein|baukasten|bworld|\bbruder\b"),
-        ban=R(ERWACHSENEN_PUPPE + "|" + r"babyliss|babydoll|baby.?(blau|blue|pink|rosa)|kinderwunsch|erotik|\bsex|vibrator|dessous|schaufensterpuppe|"
+        # 21.12.2026 (Erotik-Tor, Prüfer R2): «Date Night Würfel Spiel für Paare» (Feld «Sexy Time», Stellungs-Würfel; GRENZFALL mit Betreiber-Entscheid,
+        # dropship/erotik-tor-2112/urteil_korrekturen.json) trug kat-kinder-baby — Paar-Spiele «Date Night» gehören nicht zu «Kinder & Baby» (ban + kern_ban).
+        ban=R(ERWACHSENEN_PUPPE + "|" + r"date.?night|babyliss|babydoll|baby.?(blau|blue|pink|rosa)|kinderwunsch|erotik|\bsex|vibrator|dessous|schaufensterpuppe|"
               r"puppenkopf|übungskopf|frisierkopf|hunde(spielzeug|leine|halsband|geschirr|bett|napf|futter|mantel|kleidung|pullover|"
               r"jacke|regenmantel|box|kissen|decke|ball)|katzen(spielzeug|angel|minze|klo|toilette|brunnen|baum|kratz|futter|napf|"
               r"höhle|bett|tunnel|streu|ball)|für (hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze|kleine hunde|"
@@ -122,7 +124,7 @@ CFG = {
               r"katzenspielzeuge|intelligente katzen|interaktives katzen|raucher|zigarette|\bvape|"
               r"junge (männer|frauen|leute|erwachsene|damen|herren|haut|mütter|eltern)|mädchenhaft|für erwachsene\b(?!.*kinder)|"
               r"puppenkragen|\bstoff\b|baumwollstoff|kleiderstoff|meterware|\bjunges\b|\bjunger\b|ihr junges|mädchenherz"),
-        kern_ban=R(ERWACHSENEN_PUPPE + "|" + r"für (ruhige )?(hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze)|haustier|welpe|\bpets?\b|hunde-?spielzeug|"
+        kern_ban=R(ERWACHSENEN_PUPPE + "|" + r"date.?night|für (ruhige )?(hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze)|haustier|welpe|\bpets?\b|hunde-?spielzeug|"
                    r"katzen-?spielzeug|kauspielzeug|katzenangel|schnüffel|quietsch|katzenhängematte|hunde-?plüschtier|hunde-?nächte|katzen-?plüschkissen"),
         kern={"Kinderschuhe", "Spielzeug & Spiele", "Baby & Kinder", "Kinder", "Spielzeug"},
         kern_tag=("spielzeug", {"Spass-Elektronik", "Gadget", "Elektronik", "Basteln & DIY"}),   # Bausteine, RC, Roboter: Tag + Typ = Spielzeug
@@ -264,6 +266,9 @@ KANARIEN = {
     # 06.12.2026 (E9): Erwachsenen-Puppen raus (Typ Spielzeug = KERN → kern_ban; anderer Typ → ban), normale Puppen/Spielwaren BLEIBEN drin (Gegenprobe)
     "sub-baby-kids": [
         ("Aufblasbare Frauenpuppe", "Spielzeug & Spiele", [], False),
+        ("Date Night Würfel Spiel für Paare", "Spielzeug & Spiele", ["kat-kinder-baby", "sort-kinder-baby"], False),   # 21.12. Erotik-Tor R2 (kern_ban)
+        ("Date Night Drinking Creative Brettspiel", "Gaming-Zubehör", [], False),                                      # 21.12. (ban: «brettspiel» steht in ECHT)
+        ("Würfelspiel für Kinder ab 6 Jahren", "Spielzeug & Spiele", [], True),                                         # Gegenprobe: Würfelspiele bleiben
         ("Aufblasbare Männerpuppe", "Spielzeug & Spiele", ["kat-kinder-baby"], False),
         ("Aufblasbare Männerpuppe", "Kostüme & Verkleidung", [], False),
         ("Aufblasbare Frauenpuppe", "Baby & Kinder", [], False),

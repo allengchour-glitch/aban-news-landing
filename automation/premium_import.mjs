@@ -9,6 +9,7 @@
  *      [PAGES=400] · [DRY=1] · [GAP=1800]
  */
 import fs from 'node:fs';
+import { istErotik } from './erotik_regel.mjs';   // 21.12.2026 (Erotik-Tor, Prüfer R2): BigBuy führt eine Kategorie «Erotik» (Tantus, OhMiBod, Showerplay …) — nie anlegen
 const SHOP = 'au3j0y-hq.myshopify.com', API = '2026-01';
 const CID = process.env.SHOPIFY_CLIENT_ID, CSEC = process.env.SHOPIFY_CLIENT_SECRET;
 const BB = (process.env.BIGBUY_API_KEY || '').trim();
@@ -123,6 +124,7 @@ for (const c of cands) {
   let name = (info.name || '').replace(/\s*[–—-]?\s*Ref\.?:?\s*(BB[-_])?[A-Z0-9][\w-]*\s*$/i, '').replace(/ß/g, 'ss').replace(/["<>]/g, '').trim();
   if (!name || name.length < 8) { console.log(`  skip(kein-name) id ${c.id}`); fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; }
   const bbDesc = (info.description || '').replace(/ß/g, 'ss').slice(0, 4000);
+  { const eg = istErotik(name, 'Premium'); if (eg) { console.log(`  skip(erotik-tor) id ${c.id} ${eg} · ${name.slice(0, 50)}`); if (!DRY) fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; } }   // deutscher BigBuy-Name, VOR Lieferbarkeits-Abfrage und productSet
   // Lieferbarkeit ZUERST (der ganze Sinn dieser Welle)
   const v = await viable(c.sku); await sleep(GAP);
   if (!v.ok) { console.log(`  skip(${v.why}) €${c.ek} ${name.slice(0, 50)}`); fs.appendFileSync(LEDGER, 'pm:' + c.id + '\n'); done.add('pm:' + c.id); continue; }

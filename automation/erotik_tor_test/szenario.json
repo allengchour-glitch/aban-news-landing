@@ -1,0 +1,135 @@
+{
+ "_": "Szenario für automation/erotik_importer_verhalten_test.mjs — erfundene CJ-Antworten (pid T-…), kein Netz. liste = Antwort von /product/list (jede Seite 1), detailName = abweichender Name in /product/query, titel = englischer Name → deutscher Titel der Text-KI-Attrappe (bewusst NEUTRAL übersetzt: genau der Fall, den das Tor am englischen Namen fangen muss). RUNDE 2 (Prüfer R2): T-R2-… = die drei echten Log-Namen, die vorher in allen drei Importern angelegt wurden (Potenzöl hinter neutralem Namen, Nippelring, Fessel-Set) → Listen-Tor; T-R2-NORMAL = Gegenprobe «Ankle Cuff Straps» (Fitness) muss angelegt werden.",
+ "seite": 1,
+ "liste": [
+  {
+   "pid": "T-LISTE-KLASSE",
+   "productNameEn": "Alien Liquid Silicone Butt Plug",
+   "categoryName": "Novelty & Special Use",
+   "sellPrice": "6.50"
+  },
+  {
+   "pid": "T-LISTE-ZERLEGT",
+   "productNameEn": "Alien-shaped Masturb Ation Device Liquid Silicone Toy",
+   "categoryName": "Novelty & Special Use",
+   "sellPrice": "9.90"
+  },
+  {
+   "pid": "T-LISTE-KATEGORIE",
+   "productNameEn": "Soft Silicone Massage Wand For Couples",
+   "categoryName": "Sex Toys",
+   "sellPrice": "8.40"
+  },
+  {
+   "pid": "T-NORMAL-1",
+   "productNameEn": "Anti-Pull Dog Harness And Leash Set",
+   "categoryName": "Pet Harnesses",
+   "sellPrice": "8.90"
+  },
+  {
+   "pid": "T-NORMAL-2",
+   "productNameEn": "Baby Girl Cotton Romper With Lace Peter Pan Collar Long Sleeve Bodysuit For Infant Autumn",
+   "categoryName": "Baby Rompers",
+   "sellPrice": "5.10"
+  },
+  {
+   "pid": "T-MODE-1",
+   "productNameEn": "Affordable Lace Thong For Women Seductive Lingerie",
+   "categoryName": "Women's Panties",
+   "sellPrice": "3.10"
+  },
+  {
+   "pid": "T-ANLEGE-DETITEL",
+   "productNameEn": "Female Soft Faux Leather Waist Belt With Cuffs",
+   "categoryName": "Belts",
+   "sellPrice": "9.40"
+  },
+  {
+   "pid": "T-ANLEGE-DETAILNAME",
+   "productNameEn": "Soft Silicone Relax Toy For Couples Gift",
+   "categoryName": "Novelty & Special Use",
+   "sellPrice": "7.70",
+   "detailName": "Soft Silicone Butt Plug Relax Toy For Couples Gift"
+  },
+  {
+   "pid": "T-R2-POTENZOEL",
+   "productNameEn": "Men's Energy Care Oil",
+   "categoryName": "Health Care",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "T-R2-NIPPELRING",
+   "productNameEn": "Non-Piercing Fake Nipple Ring Clip-On Body Jewelry - Women's Bell Chain Breast Ornament",
+   "categoryName": "Body Jewelry",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "T-R2-FESSELN",
+   "productNameEn": "Leather Handcuffs Ankle Cuffs Bed Restraints Set For Couples",
+   "categoryName": "Novelty & Special Use",
+   "sellPrice": "7.50"
+  },
+  {
+   "pid": "T-R2-NORMAL",
+   "productNameEn": "Ankle Cuff Straps For Cable Machine Gym",
+   "categoryName": "Fitness Equipment",
+   "sellPrice": "6.20"
+  }
+ ],
+ "einzel": [],
+ "titel": {
+  "Alien Liquid Silicone Butt Plug": "Alien-Figur aus Silikon",
+  "Alien-shaped Masturb Ation Device Liquid Silicone Toy": "Alien-Figur aus Flüssigsilikon",
+  "Soft Silicone Massage Wand For Couples": "Massagestab aus Silikon für Paare",
+  "Anti-Pull Dog Harness And Leash Set": "Anti-Zug-Hundegeschirr mit Leine",
+  "Baby Girl Cotton Romper With Lace Peter Pan Collar Long Sleeve Bodysuit For Infant Autumn": "Baby-Strampler aus Baumwolle mit Spitzenkragen",
+  "Affordable Lace Thong For Women Seductive Lingerie": "Sexy Spitzen-String für Damen",
+  "Female Soft Faux Leather Waist Belt With Cuffs": "Weiblicher Soft-Kunstleder-Bondage-Gürtel",
+  "Soft Silicone Butt Plug Relax Toy For Couples Gift": "Entspannungs-Spielzeug aus Silikon",
+  "Soft Silicone Relax Toy For Couples Gift": "Entspannungs-Spielzeug aus Silikon",
+  "Men's Energy Care Oil": "Pflegeöl für Männer · 10 ml",
+  "Non-Piercing Fake Nipple Ring Clip-On Body Jewelry - Women's Bell Chain Breast Ornament": "Körperschmuck-Clip mit Glöckchen ohne Piercing",
+  "Leather Handcuffs Ankle Cuffs Bed Restraints Set For Couples": "Manschetten-Set aus Kunstleder für Paare",
+  "Ankle Cuff Straps For Cable Machine Gym": "Fussschlaufen für den Kabelzug · 2 Stück"
+ },
+ "erwartet": {
+  "angelegt": [
+   "T-NORMAL-1",
+   "T-NORMAL-2",
+   "T-MODE-1",
+   "T-R2-NORMAL"
+  ],
+  "listen_tor": [
+   "T-LISTE-KLASSE",
+   "T-LISTE-ZERLEGT",
+   "T-LISTE-KATEGORIE",
+   "T-R2-POTENZOEL",
+   "T-R2-NIPPELRING",
+   "T-R2-FESSELN"
+  ],
+  "anlege_tor": [
+   "T-ANLEGE-DETITEL",
+   "T-ANLEGE-DETAILNAME"
+  ]
+ },
+ "gruppen": {
+  "pruef": {
+   "cats": [
+    [
+     "PRUEFCAT",
+     "Prüf-Kategorie"
+    ]
+   ],
+   "type": "Accessoires",
+   "tags": [
+    "accessoires",
+    "cj-real",
+    "dropship"
+   ],
+   "kat": "Accessoires & Mode",
+   "minImg": 2,
+   "minP": 1,
+   "maxP": 80
+  }
+ }
+}
