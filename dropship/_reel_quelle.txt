@@ -684,3 +684,4 @@ CJJT155549401AZ	2026-12-22	vorrat	540	ready	schwach<720
 CJJT149562601AZ	2026-12-22	cj-video2	640	ready	schwach<720
 CJSN1676231-Human	2026-12-22	vorrat	720	ready	
 CJNS1559955-Black	2026-12-22	cj-video3	960	schnitt-3	
+2058795311789957121	2026-12-22	cj-gross	720	ready	

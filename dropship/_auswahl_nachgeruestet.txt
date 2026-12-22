@@ -5735,3 +5735,4 @@
 16822228320647	Variante:15:15+ki	2026-12-22	kabeltastatur-im-milk-tea-hasen-design-049856
 16822083387783	Motiv:26:26+ki	2026-12-22	bunter-26-buchstaben-anhanger-halskette-647700
 16820570292615	Ausführung:2:2+ki	2026-12-22	kabelloser-lautsprecher-im-astronauten-design-606800
+16820565737863	stecker-eu	2026-12-22	elektrisches-mikrodermabrasionsgerat-793600

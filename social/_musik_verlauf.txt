@@ -961,3 +961,4 @@
 2026-12-22T04:17:35.000Z	luxe-epic-glamour.wav	47.54	schmuck	bildreel-wickelarmband-aus-naturstein-mit-herz-349760	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-22T04:18:49.000Z	luxe-epic-hero.wav	42.64	schmuck	bildreel-armband-aus-edelstahl-mit-flying-tigers-abzeic-380160	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-22T04:21:31.000Z	luxe-epic-elegant.wav	3.09	schmuck	bildreel-stahlarmband-mit-perlen-915648	stimme:nein	anteil	quelle:bild	ab:A
+2026-12-22T04:33:10.226Z	luxe-epic-fantasy.wav	15.18	haustier	cjreel-2058795311789957121	stimme:nein	anteil		ab:B
