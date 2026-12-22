@@ -948,3 +948,5 @@
 2026-12-22T01:23:54.687Z	luxe-epic-anime.wav	2.02	mode	cjreel-CJNS1569674-Distant	stimme:nein	anteil		ab:B
 2026-12-22T01:31:46.419Z	luxe-epic-trailer.wav	17.5	gadget	cjreel-CJJT192676801AZ	stimme:nein	anteil		ab:A
 2026-12-22T01:35:04.860Z	luxe-epic-hero.wav	23.09	beauty	cjreel-CJMJ223191302BY	stimme:nein	anteil		ab:B
+2026-12-22T01:36:51.688Z	mixkit-new-york-427.mp3	73	mode	cjreel-CJNSFSMZ00164-gules-56x58cm	stimme:nein	anteil		ab:A
+2026-12-22T01:38:40.182Z	mixkit-serene-view-443.mp3	70	home	cjreel-1D763DA0-5EA0-44BE-8131-7F5F3C65C646	stimme:nein	anteil		ab:A
