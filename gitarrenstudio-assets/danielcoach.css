@@ -1,0 +1,63 @@
+/* Daniel bleibt ansprechbar, auch wenn der 3D-Bildschirm die Finger zeigt. */
+#danielPlatz{position:sticky;top:0;z-index:24;background:#151713f7;border-bottom:1px solid #ffffff17}
+#danielPlatz:empty{display:none}
+#danielPlatz #danielCoach{width:94%;max-width:1440px;margin-inline:auto}
+#danielCoach{position:relative;container-type:inline-size;color:#fbfaf4;isolation:isolate;line-height:1.35;box-sizing:border-box}
+#danielCoach [hidden]{display:none!important}
+#danielCoach .dcZeile{display:flex;align-items:center;gap:8px;padding:8px 0}
+#danielCoach button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 13px;gap:7px;border:1px solid #53594c;background:#282b24;border-radius:11px;color:#f4f7ec;font:700 13px/1.26 Manrope,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#danielCoach button:hover{border-color:#c7e88c;color:#def9a9}
+#danielCoach :is(input,button):focus-visible{outline:3px solid #6de5cf;outline-offset:1px}
+#danielCoach svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+#danielCoach #dcKontakt{flex:1;min-width:0;justify-content:start;text-align:left;border:0;background:none;padding:0;gap:11px}
+#danielCoach #dcKopf{width:48px;height:48px;flex:none;border:1px solid #a9bda0;border-radius:50%;background:#1d4647 url(daniel-gesicht.webp) 0 0/400% 300% no-repeat}
+#danielCoach.dcRedet #dcKopf{outline:2px solid #6adbc1;outline-offset:2px}
+#danielCoach .dcWorte{display:grid;gap:2px;min-width:0}
+#danielCoach .dcName{display:flex;align-items:center;gap:9px;color:#faf9f2;font-size:15px;letter-spacing:-.02em}
+#danielCoach #dcModus{color:#85e5cb;font-size:11px;font-weight:650;letter-spacing:0}
+#danielCoach #dcText{font-weight:550;color:#d2d4c9;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#danielCoach .dcPfeil{color:#bfc5b6}
+#dcKontakt[aria-expanded=true] .dcPfeil{transform:rotate(180deg)}
+#danielCoach #dcAktion,#danielCoach #dcStart,#danielCoach [type=submit]{color:#192110;background:#c8ea8b;border-color:transparent}
+#danielCoach #dcTon[aria-pressed=true]{color:#dcf7b4;background:#293223;border-color:#415236}
+#danielCoach #dcTon[aria-pressed=false]{color:#c0c1b8}
+#danielCoach #dcTon[aria-pressed=false] svg{opacity:.7}
+#danielCoach #dcTon[aria-pressed=false]{position:relative}
+#danielCoach #dcTon[aria-pressed=false]::after{content:"";position:absolute;left:10px;height:2px;width:22px;background:currentColor;transform:rotate(-48deg)}
+#danielCoach #dcMic[aria-pressed=true]{background:#215048;color:#a7ffeb;border-color:#71d9c8}
+#danielCoach #dcWunsch{max-height:min(420px,61dvh);max-width:776px;overflow-y:auto;border-top:1px solid #ffffff18;padding:10px 0 12px}
+#danielCoach #dcWunsch p{font:550 14px/1.45 Manrope,system-ui,sans-serif;margin:0 0 10px;color:#e5ece2}
+#danielCoach #dcForm,#danielCoach #dcAuswahl{display:flex;gap:7px;margin-bottom:9px}
+#danielCoach #dcAuswahl{flex-wrap:wrap}
+#danielCoach #dcFrage{display:block;flex:1;min-width:0;width:100%;background:#101611;border:1px solid #687669;border-radius:11px;padding:9px 12px;font:500 16px Manrope,system-ui,sans-serif;color:white}
+#danielCoach #dcAuswahl button{min-height:36px;font-size:12px;padding:0 11px}
+#danielCoach #dcFreigabe{padding:8px 0}
+#danielCoach #dcSchliessen{min-height:32px;background:none;border:0;color:#b3cdc3;padding-left:1px}
+dialog #danielCoach{position:sticky;top:0;background:#151e1a;z-index:14;border-block:1px solid #ffffff15;margin:8px auto;width:100%;padding-inline:8px;border-radius:11px;flex:none}
+#griffStudio #danielCoach{margin:0 auto;border-radius:0}
+#griffStudio:has(#danielCoach) .gKopf,#downloads:has(#danielCoach)>.row{position:relative}
+#photo.grossBild #danielCoach{position:absolute;z-index:12;top:var(--randO);left:50%;transform:translateX(-50%);padding:0 6px;background:#101511e6;width:min(590px,calc(100% - 126px));border-radius:22px}
+#photo.grossBild.ohnePult #danielCoach{visibility:hidden}
+@container (width < 655px){
+ #danielCoach :is(#dcMic,#dcTon) span{display:none}
+ #danielCoach :is(#dcMic,#dcTon){width:39px;padding:0;min-width:39px}
+ #danielCoach .dcZeile{gap:6px;padding-block:6px}
+ #danielCoach #dcKopf{width:40px;height:40px}
+ #danielCoach #dcKontakt{gap:7px}
+ #danielCoach #dcAktion{padding:0 9px;font-size:12px}
+ #danielCoach .dcName{font-size:14px;gap:5px}
+ #danielCoach #dcText{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+}
+@container (width < 448px){
+ #danielCoach #dcAktion{display:none}
+ #danielCoach .dcPfeil{width:14px}
+ #danielCoach #dcModus{font-size:10px}
+}
+@container (width < 290px){
+ #danielCoach #dcKontakt .dcPfeil,#danielCoach #dcModus{display:none}
+ #danielCoach #dcKopf{width:34px;height:34px}
+ #danielCoach .dcZeile{gap:4px}
+ #danielCoach #dcWunsch button{white-space:normal}
+}
+@media(min-width:951px){body:has(#danielPlatz:not(:empty)) #sidebar{top:78px;max-height:calc(100dvh - 90px)}}
+@media(max-width:660px){#danielPlatz #danielCoach{width:calc(100% - 22px)}}

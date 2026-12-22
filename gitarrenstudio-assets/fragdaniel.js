@@ -426,6 +426,10 @@ window.FragDaniel=(()=>{
     text=String(text||'').trim();
     if(laeuft||!fenster?.open||!text||text.length>400)return;
     stumm();diktat?.abort();
+    if(!extern&&window.DanielCoach?.ausfuehren(text)){
+      entwurf('');
+      return;
+    }
     laeuft=true;
     const knopf=$('fdSenden');knopf.disabled=true;knopf.textContent='Daniel denkt…';
     entwurf('');
@@ -477,5 +481,10 @@ window.FragDaniel=(()=>{
     liste.prepend(b);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',einhaengen);else einhaengen();
-  return Object.freeze({oeffnen,fragen,lippen,dauer,vorlesen});
+  function lokal(text){
+    const antwort=rat(text,info());
+    zuletzt={...antwort,text,lokal:true};
+    return antwort.antwort;
+  }
+  return Object.freeze({oeffnen,fragen,lippen,dauer,vorlesen,lokal,stumm});
 })();
