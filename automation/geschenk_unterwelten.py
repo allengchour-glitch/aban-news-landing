@@ -287,6 +287,18 @@ def schaufenster(reihe, plaetze=48):
     return oben + hinten
 
 
+def fest_zuerst(w, reihe):
+    """22.12.2026: von Hand am Kontaktbogen gewählte erste Plätze (data/geschenk_fest.json) vor die automatische Reihe; nur Produkte, die die Regel noch wählt."""
+    try:
+        fest = json.load(open(os.path.join(REPO, "data", "geschenk_fest.json"), encoding="utf-8")).get(w, [])
+    except (OSError, ValueError):
+        return reihe
+    je = {k["id"]: k for k in reihe}
+    vorn = [je[i] for i in fest if i in je]
+    da = {k["id"] for k in vorn}
+    return vorn + [k for k in reihe if k["id"] not in da]
+
+
 def auswahl():
     kand = {w: [] for w in WELTEN}
     veto = veto_ids()
@@ -386,7 +398,7 @@ def main():
             time.sleep(15)
         else:
             print(f"   ⚠️ Kollektion nach 20 min noch nicht neu berechnet ({n} statt {len(soll)}) — Reihenfolge im nächsten Lauf erneut setzen", flush=True)
-        reihe = schaufenster(reihe)
+        reihe = schaufenster(fest_zuerst(w, reihe))
         moves = [{"id": k["id"], "newPosition": str(i)} for i, k in enumerate(reihe[:48])]
         r = gql('mutation($id:ID!,$m:[MoveInput!]!){collectionReorderProducts(id:$id,moves:$m){job{id} userErrors{message}}}',
                 {"id": col["id"], "m": moves})["collectionReorderProducts"]

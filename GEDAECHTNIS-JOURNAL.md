@@ -467,6 +467,11 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🛍️ Die meistbesuchten ChatGPT- und Bing-Seiten am Handy geprüft (~40 Adressen)
+- ChatGPT ~160 Sitzungen/Woche, ~5 % Körbe. Preis und Karten standen überall im ersten Bildschirm; Hindernisse waren Reihenfolge, falsche Bilder/Titel, veraltete Saisontexte und Texte, die nicht kaufbare Ware versprachen. Behoben auf rund 25 Seiten, Bericht je Paket `dropship/chatgpt-seiten-2212/`, Rückwege dort. Wirkung offen → Vergleich 60 T bis 22.12. gegen ab 23.12.
+- **Lehre: Ein Kollektionstext, der ein einzelnes Produkt nennt, wird falsch, sobald es Entwurf wird** (Magnet, Bügeltransfer, Kissen, 6er-Set).
+- Offen (Theme): Editor legt ein neues Foto über den schon gesetzten Text, auch in der Druckdatei; schwarze Schrift auf schwarzem Shirt vorgewählt; Seite «Nicht gefunden» zeigt 4 ausverkaufte Artikel; Karten zeigen den Preis der ersten statt der günstigsten Variante.
+
 ## 2026-12-22 · 🖼️ Neuimporte: jeder vierte Titel passt nicht zum Bild, tägliche Bildprüfung läuft
 - 150 jüngste ungeprüfte Importe: 39 Titel falsch (26 %), 6 ungenau. Bauer + Prüfer berichtigten zusammen rund 150 Titel und 100 Texte (Rückweg zuerst `dropship/neuimport-bild-2212/pruefer/korrektur.py zurueck`, dann `korrektur.py`). Bericht dort.
 - `automation/neuimport_bildabgleich.py` (täglich, meldet nur; Gemini gratis, 260 Anfragen/Tag) findet nur etwa die HÄLFTE der falschen Titel; ein «ok» beweist nichts (rund 10 von 48 «ok» waren falsch). Seit 14.12. kommen 550–750 Produkte pro Tag, ~5'100 ungeprüft. **Lehre: Die Bildfrage gehört in den Importer, bevor der Titel entsteht — nachträglich ist es ein Fass ohne Boden.** Nächster Schritt nach dem Tor-Lauf wf_2cb273a9.

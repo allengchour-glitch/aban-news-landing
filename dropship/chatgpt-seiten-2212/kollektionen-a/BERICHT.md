@@ -32,3 +32,10 @@ Die Hindernisse lagen bei Auswahl und Reihenfolge. Ob die Änderungen Warenkörb
 4. Tastaturen in pc-gaming nennen das Layout meist nicht; für Schweizer Käufer wichtig, Angabe fehlt.
 5. Zurück-Link auf wandbilder-wanddeko zeigt «Vorhänge, Gardinen & Rollos» (Theme/Menü, nicht angefasst).
 6. geschenke-unter-50-franken wählt nach dem tiefsten Variantenpreis: Einzelne Karten zeigen über CHF 50 (Kerzenständer 55.90, nach hinten gestellt; Dampf-Glätteisen 56.90).
+
+## Nachtrag des unabhängigen Prüfers (22.12.2026)
+- `pc-gaming`: Tastatur mit russischem Bild «Light-RU» (16741846483335) stand auf Platz 11, jetzt ganz hinten.
+- Bademantel und Mini-Beamer gehören zur Kontrollgruppe der Google-Titelrunde: SEO-Zusatz «| LuxeStyle CH» wieder drin (auch beim Nachthemd), nur der falsche Wortlaut bleibt ersetzt.
+- «Kostüm Mittelalterliche Magd» (Tippfehler im Titel) berichtigt.
+- `anwenden.py --zurueck` hat jetzt einen Trockenlauf und setzt Produkte feldweise zurück; vorher überschrieb er spätere Änderungen anderer Läufe.
+- Weitere Texte: `../pruefer/aendern.py` (selbst-gestalten IT, bestseller-premium-heroes DE/IT) und `last-minute` («Kissen» → «Stofftasche»).
