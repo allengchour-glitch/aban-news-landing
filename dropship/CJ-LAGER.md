@@ -1,13 +1,16 @@
-# CJ-Lagerabgleich (2026-12-22 08:20 UTC, SCHARF)
+# CJ-Lagerabgleich (2026-12-22 09:29 UTC, SCHARF)
 
 Werkzeug `automation/cj_lager_abgleich.py` — Regel im Kopf. Bestand 0 → Variante «ausverkauft» (DENY), Bestand zurück → wieder kaufbar. Nichts gelöscht, nichts gedraftet. pid-Ware (CJ-<pid>) seit 14.10. über die Zusatzkonten, Entwürfe mit eigener Sperre werden mitgeprüft (nur Freigabe).
 
-CJ-Ware aktiv: 66150 · pid-Ware: 13186 · in diesem Lauf: 350 SKU + 0 pid
+CJ-Ware aktiv: 66208 · pid-Ware: 13161 · in diesem Lauf: 277 SKU + 0 pid
 
 | Zustand | Anzahl |
 |---|---:|
-| geprüft | 350 |
+| geprüft | 276 |
+| produkte-cj-entfernt | 1 |
+| varianten-ausverkauft | 2 |
 | varianten-unklar | 0 |
 
 ## Beispiele
 
+- Mini Quadrocopter mit vier Achsen — bei CJ aus dem Sortiment: 2 gesperrt
