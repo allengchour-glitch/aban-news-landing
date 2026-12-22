@@ -163,3 +163,10 @@
 2026-12-22T00:32:17.577Z	notizbuch-mit-schloss-a5-imitationsleder-505792	Leder & Accessoires	metricool:479583564	kalender-planer	bild=roh
 2026-12-22T00:32:59.419Z	bauchmuskeltrainer-aus-abs-600400	Geschenkideen Schweiz	metricool:479584266	fitness-geraete	bild=roh
 2026-12-22T00:33:26.842Z	outdoor-tactics-aufbewahrungsbeutel-622500	Wohnen & Deko	metricool:479584770	ordnung-aufbewahrung	bild=roh
+2026-12-22T00:34:33.580Z	gewichtige-herbstwinter-fleece-hoodie-620800	Herrenmode Schweiz	metricool:479586004	winter-kaelte	bild=roh
+2026-12-22T00:35:03.165Z	retro-quarz-damenuhr-mit-mineralglas-615000	Schmuck & Accessoires	metricool:479586404	damen-uhren	bild=roh
+2026-12-22T00:35:41.649Z	automatischer-trinkbrunnen-fur-katzen-und-hund-244928	Geschenkideen Schweiz	metricool:479586963	haustier-gadgets	bild=roh
+2026-12-22T00:36:43.290Z	party-skibrille-weiss-fgabo02707	Geschenkideen Schweiz	metricool:479587953	silvester-neujahr	bild=roh
+2026-12-22T00:37:12.151Z	party-skibrille-neonblau-fgabo02704	Geschenkideen Schweiz	metricool:479588441	silvester-neujahr	bild=roh
+2026-12-22T00:37:45.622Z	notizbuch-mit-drachen-motiv-aus-kunstharz-633000	Geschenkideen Schweiz	metricool:479589169	kalender-planer	bild=roh
+2026-12-22T00:38:33.289Z	mini-heimtrainer-0b45db	Geschenkideen Schweiz	metricool:479589890	fitness-geraete	bild=roh

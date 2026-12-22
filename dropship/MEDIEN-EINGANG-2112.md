@@ -287,6 +287,10 @@ wirkungsgleich geworden. A6 prüft jetzt auch den Grund («kein API-Guthaben»);
 Grenze: Ob HeyGen den Auftrag mit dieser Engine wirklich annimmt, zeigt erst der bezahlte Aufruf (nicht ausgeführt). Belegt sind
 `supported_api_engines` der echten Looks und die Doku (nicht gelistete Engine = 400).
 
+Selbsttest 234/234 grün · Mutation 135 von 135 Mutanten rot (voller Lauf 22.12.). Lese-Probe mit den echten Looks (GET, gegen eine
+Kopie des Zustands): Digital Twin + avatar_iii geht, avatar_iv dort «nicht die günstigste»; Foto-Avatar + avatar_iv «unterstützt
+… nicht». Guthaben 0.06 USD: `--probe-clip` Exit 4, kein Vermerk.
+
 ## Offen
 
 - `automation/heygen_clone.mjs` ruft `/v2/avatars` (410), `/v2/voices` (404), `/v2/video/generate` und `/v1/video_status.get` —
