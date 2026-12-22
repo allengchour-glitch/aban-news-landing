@@ -2072,34 +2072,38 @@
   "pin-20261229T1840": {
    "basis_utc": "2026-12-29T18:40:00Z",
    "format": "pin",
-   "grund": "zurückgezogen (Prüfer 22.12.): CH-Lager",
+   "grund": "",
    "handle": "",
    "handles": [
-    "knicklichter-mega-party-pack-fga33101",
-    "pid:15470072758657"
+    "kugelhantel-aus-gusseisen-10-kg",
+    "pid:16815050621319"
    ],
-   "letzter_versuch": "2026-12-22T00:24:13Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:24:13Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T01:03:10Z",
+   "mc_ids": [
+    479612733
+   ],
+   "reserviert_um": "2026-12-22T01:03:10Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T18:40:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261229T2050": {
    "basis_utc": "2026-12-29T20:50:00Z",
    "format": "pin",
-   "grund": "zurückgezogen (Prüfer 22.12.): CH-Lager",
+   "grund": "",
    "handle": "",
    "handles": [
-    "hangende-girlande-papier-fga20403",
-    "pid:15470031110529"
+    "aufbewahrungsbox-mit-holzdeckel",
+    "pid:16819959136647"
    ],
-   "letzter_versuch": "2026-12-22T00:25:29Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:25:29Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-22T01:03:47Z",
+   "mc_ids": [
+    479613239
+   ],
+   "reserviert_um": "2026-12-22T01:03:47Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261230T1340": {
    "basis_utc": "2026-12-30T13:40:00Z",
@@ -2164,12 +2168,12 @@
     "brosche-herbst-winter-kollege-167c5c",
     "pid:16822082896263"
    ],
-   "letzter_versuch": "2026-12-22T00:27:53Z",
+   "letzter_versuch": "2026-12-22T01:04:19Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:27:53Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-22T01:04:19Z",
+   "status": "reserviert",
    "termin_utc": "2026-12-30T20:50:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "pin-20261231T1340": {
    "basis_utc": "2026-12-31T13:40:00Z",
@@ -3034,16 +3038,16 @@
   "reel_igfb-20261223T1915": {
    "basis_utc": "2026-12-23T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Vorrat leer (00:51 UTC)",
+   "grund": "Vorrat leer (01:02 UTC)",
    "handle": "durchsichtiges-glas-honigglas-450-ml-372992",
    "handles": [
     "durchsichtiges-glas-honigglas-450-ml",
     "durchsichtiges-glas-honigglas-450-ml-372992",
     "pid:16819940327815"
    ],
-   "letzter_versuch": "2026-12-22T00:51:23Z",
+   "letzter_versuch": "2026-12-22T01:02:28Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:51:23Z",
+   "reserviert_um": "2026-12-22T01:02:28Z",
    "status": "offen",
    "termin_utc": "2026-12-23T19:15:00Z",
    "versuche": 2
@@ -4679,16 +4683,16 @@
   "tiktok-20261228T1905": {
    "basis_utc": "2026-12-28T19:05:00Z",
    "format": "tiktok",
-   "grund": "Vorrat leer (00:51 UTC)",
+   "grund": "Vorrat leer (01:02 UTC)",
    "handle": "stapelbare-eierbox-in-u-form-916928",
    "handles": [
     "pid:16819962970503",
     "stapelbare-eierbox-in-u-form",
     "stapelbare-eierbox-in-u-form-916928"
    ],
-   "letzter_versuch": "2026-12-22T00:51:36Z",
+   "letzter_versuch": "2026-12-22T01:02:46Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:51:36Z",
+   "reserviert_um": "2026-12-22T01:02:46Z",
    "status": "offen",
    "termin_utc": "2026-12-28T19:05:00Z",
    "versuche": 0
@@ -5802,15 +5806,15 @@
   "youtube-20261229T1505": {
    "basis_utc": "2026-12-29T15:05:00Z",
    "format": "youtube",
-   "grund": "Vorrat leer (00:52 UTC)",
+   "grund": "Vorrat leer (01:03 UTC)",
    "handle": "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
    "handles": [
     "hallux-valgus-korrektor-mit-zehenspreizer-031cf2",
     "pid:15450856096129"
    ],
-   "letzter_versuch": "2026-12-22T00:51:50Z",
+   "letzter_versuch": "2026-12-22T01:02:59Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:51:50Z",
+   "reserviert_um": "2026-12-22T01:02:59Z",
    "status": "offen",
    "termin_utc": "2026-12-29T15:05:00Z",
    "versuche": 1
@@ -6007,6 +6011,6 @@
    "versuche": 0
   }
  },
- "stand": "2026-12-22T00:57:51Z",
+ "stand": "2026-12-22T01:04:19Z",
  "version": 1
 }

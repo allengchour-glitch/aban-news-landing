@@ -1664,3 +1664,7 @@ pid:16655539503495
 slug:damen-uhr-mit-strasssteinen
 pid:15523941745025
 slug:katzen-trinkbrunnen-mit-filter
+pid:16815050621319
+slug:kugelhantel-aus-gusseisen-10-kg
+pid:16819959136647
+slug:aufbewahrungsbox-mit-holzdeckel

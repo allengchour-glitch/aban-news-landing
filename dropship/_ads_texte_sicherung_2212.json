@@ -1,0 +1,1395 @@
+{
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15495239926145",
+   "title": "Exquisite Herren Quarzuhr",
+   "handle": "exquisite-herren-quarzuhr-604500",
+   "status": "ACTIVE",
+   "vendor": "LuxeStyle",
+   "productType": "Uhren",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "gb-google",
+    "geschenk",
+    "geschenkwelt-alle",
+    "geschenkwelt-ihn",
+    "geschenkwelt-preishits",
+    "geschenkwelt-unter50",
+    "google-behalten",
+    "herren",
+    "kategorie-uhr",
+    "nachfrage-liebling",
+    "neuheit",
+    "rueckhol-0907",
+    "such-boost",
+    "such-quarzuhren",
+    "uhr",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "descriptionHtml": "<!-- ls-var-v1 --><p>Diese exquisite Herren Quarzuhr vereint Stil und Funktionalität in einem zeitlosen Design. Mit einem Gehäusedurchmesser von 43 mm und einer Dicke von 11 mm ist sie ein markantes Accessoire am Handgelenk. Das 22 mm breite Armband und die Gesamtlänge von 220 mm sorgen für einen angenehmen Tragekomfort. Die Uhr ist in verschiedenen ansprechenden Farbvarianten erhältlich, darunter „2519 All Black Silver Nails“, „2519 All Gold Black Surface“, „2519 All Gold Blue Surface“ und „2519 Stainless Steel Blue Surface“, um jedem individuellen Stil gerecht zu werden. Das Gehäuse und der Uhrenboden aus hochwertigem Edelstahl garantieren Langlebigkeit und Robustheit. Ob im Alltag oder zu besonderen Anlässen, diese Quarzuhr ist der perfekte Begleiter für den modebewussten Mann.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Gehäusedurchmesser: 43 mm</li>\n<li>Gehäusedicke: 11 mm</li>\n<li>Armbandbreite: 22 mm</li>\n<li>Gesamtlänge: 220 mm</li>\n<li>Material Uhrenboden: Edelstahl</li>\n\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Dicke:</strong> 11 mm</li>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 127 g</li>\n<li>\n<strong>Durchmesser:</strong> 43MM</li>\n<li>\n<strong>Stil:</strong> Casual</li>\n<li>\n<strong>Für:</strong> Herren</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+   "seo": {
+    "title": "Exquisite Herren Quarzuhr | LuxeStyle CH",
+    "description": "Diese exquisite Herren Quarzuhr vereint Stil und Funktionalität in einem zeitlosen Design. Gehäusedurchmesser: 43 mm."
+   },
+   "options": [
+    {
+     "id": "gid://shopify/ProductOption/17939797508481",
+     "name": "Farbe",
+     "optionValues": [
+      {
+       "id": "gid://shopify/ProductOptionValue/58642405654919",
+       "name": "Ganz Schwarz, Silberner Nagel"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58642405687687",
+       "name": "Vollgold, Schwarze Oberfläche"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58642405720455",
+       "name": "Vollgold und Blaue Oberfläche"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58642405753223",
+       "name": "Edelstahl, Blaue Oberfläche"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/67814817530247",
+      "sku": "CJNS220155701AZ",
+      "title": "Ganz Schwarz, Silberner Nagel",
+      "price": "23.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Ganz Schwarz, Silberner Nagel"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0dda3dd5-26e9-4d80-8188-0cd0c92ed572.jpg?v=1786523513"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70501843370369"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67814817563015",
+      "sku": "CJNS220155702BY",
+      "title": "Vollgold, Schwarze Oberfläche",
+      "price": "23.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Vollgold, Schwarze Oberfläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/49cbcef0-1fd0-48e1-8771-ed15199eb7ab.jpg?v=1786523513"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70501843435905"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67814817595783",
+      "sku": "CJNS220155703CX",
+      "title": "Vollgold und Blaue Oberfläche",
+      "price": "25.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Vollgold und Blaue Oberfläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f9198fda-4c24-4b88-b1b6-75bac56e2bfc.jpg?v=1786523513"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70501843468673"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67814817628551",
+      "sku": "CJNS220155704DW",
+      "title": "Edelstahl, Blaue Oberfläche",
+      "price": "23.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Edelstahl, Blaue Oberfläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/036067a9-7329-4d90-9ed4-5467d20f4f9d.jpg?v=1786523513"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70501843337601"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70501843304833",
+      "alt": "Exquisite Herren Quarzuhr – Bild 2 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03e0eeea-c040-433b-a4dd-4c9787c90bed.jpg?v=1786523514"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70501843272065",
+      "alt": "Exquisite Herren Quarzuhr – Bild 1 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4ca47aef-55a3-4db1-8f8f-6c8120bc69e0.jpg?v=1786523513"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70501843337601",
+      "alt": "Exquisite Herren Quarzuhr – Bild 3 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/036067a9-7329-4d90-9ed4-5467d20f4f9d.jpg?v=1786523513"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70501843370369",
+      "alt": "Exquisite Herren Quarzuhr – Bild 4 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0dda3dd5-26e9-4d80-8188-0cd0c92ed572.jpg?v=1786523513"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70501843403137",
+      "alt": "Exquisite Herren Quarzuhr – Bild 5 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c1e62563-c6fc-4f24-b996-a43ff0769c0b.jpg?v=1786523514"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70501843435905",
+      "alt": "Exquisite Herren Quarzuhr – Bild 6 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/49cbcef0-1fd0-48e1-8771-ed15199eb7ab.jpg?v=1786523513"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70501843468673",
+      "alt": "Exquisite Herren Quarzuhr – Bild 7 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f9198fda-4c24-4b88-b1b6-75bac56e2bfc.jpg?v=1786523513"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70501843501441",
+      "alt": "Exquisite Herren Quarzuhr – Bild 8 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/41af4aa8-46e5-4355-b8e1-ce5109e28eea.jpg?v=1786523514"
+       }
+      }
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "gender",
+      "type": "single_line_text_field",
+      "value": "male"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "age_group",
+      "type": "single_line_text_field",
+      "value": "adult"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "condition",
+      "type": "single_line_text_field",
+      "value": "new"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "material",
+      "type": "single_line_text_field",
+      "value": "Edelstahl"
+     },
+     {
+      "namespace": "global",
+      "key": "title_tag",
+      "type": "string",
+      "value": "Exquisite Herren Quarzuhr | LuxeStyle CH"
+     },
+     {
+      "namespace": "global",
+      "key": "description_tag",
+      "type": "string",
+      "value": "Diese exquisite Herren Quarzuhr vereint Stil und Funktionalität in einem zeitlosen Design. Gehäusedurchmesser: 43 mm."
+     },
+     {
+      "namespace": "judgeme",
+      "key": "badge",
+      "type": "string",
+      "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> No reviews </span> </div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "widget",
+      "type": "string",
+      "value": "<div></div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "review_widget_data",
+      "type": "json",
+      "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Exquisite Herren Quarzuhr\",\"product_external_id\":15495239926145,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4ca47aef-55a3-4db1-8f8f-6c8120bc69e0.jpg?v=1786523513\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-08-12T08:42:13Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "google_product_category",
+      "type": "single_line_text_field",
+      "value": "Apparel & Accessories > Jewelry > Watches"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "custom_product",
+      "type": "boolean",
+      "value": "true"
+     },
+     {
+      "namespace": "shopify--discovery--product_search_boost",
+      "key": "queries",
+      "type": "list.single_line_text_field",
+      "value": "[\"geschenk für mann\",\"geschenk für ihn\",\"geschenke für männer\",\"geschenk für freund\",\"geschenk für papa\"]"
+     },
+     {
+      "namespace": "shopify",
+      "key": "color-pattern",
+      "type": "list.metaobject_reference",
+      "value": "[\"gid://shopify/Metaobject/1940737130887\",\"gid://shopify/Metaobject/1940736278919\",\"gid://shopify/Metaobject/1940737098119\",\"gid://shopify/Metaobject/1940736475527\"]"
+     }
+    ]
+   },
+   "fr": [
+    {
+     "key": "title",
+     "value": "Montre à quartz pour homme à index romains",
+     "outdated": false
+    },
+    {
+     "key": "body_html",
+     "value": "<p>Les chiffres romains en haut et en bas du cadran servent de repères. Le boîtier mesure 43 mm de diamètre et 11 mm d’épaisseur. La largeur du bracelet est de 22 mm.</p><h3>Choisir la finition</h3><p>Pour un cadran bleu, comparez le bracelet argenté et le bracelet doré. Pour un cadran noir, choisissez entre le bracelet noir et le bracelet doré. Le prix correspond à une seule montre.</p><p><a href=\"/fr/collections/premium-schmuck\">Bijoux premium</a></p>",
+     "outdated": false
+    },
+    {
+     "key": "product_type",
+     "value": "Montres",
+     "outdated": false
+    },
+    {
+     "key": "meta_title",
+     "value": "Montre à quartz pour homme de 43 mm | LuxeStyle",
+     "outdated": false
+    },
+    {
+     "key": "meta_description",
+     "value": "Un cadran bleu ou noir et quatre combinaisons de couleurs. Comparez le bracelet et le cadran du modèle choisi sur la photo avant de commander.",
+     "outdated": false
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15524887167361",
+   "title": "4G Kinder Smartwatch mit GPS und Videoanruf",
+   "handle": "4g-kinder-smartwatch-mit-gps-und-videoanruf-132544",
+   "status": "ACTIVE",
+   "vendor": "LuxeStyle",
+   "productType": "Uhren",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kat-kinder-baby",
+    "kategorie-uhr",
+    "netz-geprueft",
+    "neuheit",
+    "sort-kinder-baby",
+    "sort-smartwatches",
+    "sort-smartwatches-anruf",
+    "sort-smartwatches-gps",
+    "sort-smartwatches-kinder",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "descriptionHtml": "<!-- ls-var-v1 --><p>Diese Smartwatch für Kinder hilft dir, mit deinem Kind in Verbindung zu bleiben. Sie verfügt über einen 1,4-Zoll-IPS-Touchscreen mit einer Auflösung von 240x240 Pixeln. Die Uhr ist aus ABS gefertigt und hat eine Akkukapazität von 680 mAh. Sie unterstützt 2G-, 3G- und 4G-Netzwerke für Videoanrufe über die App oder VoLTE. Im Lieferumfang sind die Smartwatch, ein Handbuch und ein Ladekabel enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>GPS-Ortung mit 5–15 m Genauigkeit</li>\n<li>Videoanruffunktion</li>\n<li>Elektronischer Zaun einstellbar</li>\n<li>SOS-Taste für Notfälle</li>\n<li>192 MB RAM + 128 MB ROM Speicher</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 160 g</li>\n<li>\n<strong>Bildschirmgrösse:</strong> 1.4-Zoll IPS screen, pi × el 240 × 240</li>\n<li>\n<strong>Akku-Kapazität:</strong> 680mAh</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+   "seo": {
+    "title": "4G Kinder Smartwatch mit GPS und Videoanruf | LuxeStyle CH",
+    "description": "Diese Smartwatch für Kinder hilft dir, mit deinem Kind in Verbindung zu bleiben. GPS-Ortung mit 5–15 m Genauigkeit."
+   },
+   "options": [
+    {
+     "id": "gid://shopify/ProductOption/17975153820033",
+     "name": "Farbe",
+     "optionValues": [
+      {
+       "id": "gid://shopify/ProductOptionValue/58624904495495",
+       "name": "Schwarz"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58624904528263",
+       "name": "Blau"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58624904561031",
+       "name": "Rosa"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/67801641714055",
+      "sku": "CJYD188606401AZ",
+      "title": "Schwarz",
+      "price": "46.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Schwarz"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7760e8b5-d311-4a08-896b-10098cd87808_750f781c-3380-491b-9c8b-3f3c8cf632e1.jpg?v=1793129841"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/77843043352967"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801641746823",
+      "sku": "CJYD188606402BY",
+      "title": "Blau",
+      "price": "46.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Blau"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bde382ec-ce12-484c-b7b3-24edb04e4320_2bb5d063-ee61-4dad-b2b7-2e60ed8b09a0.jpg?v=1793129841"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/77843043385735"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801641779591",
+      "sku": "CJYD188606403CX",
+      "title": "Rosa",
+      "price": "46.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Rosa"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c256e779-216b-497b-9300-f9862c5ee16d.jpg?v=1788517647"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70800825876865"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70800825680257",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1719981151118036992.jpg?v=1788517646"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825713025",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 2 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1719981151000596480.jpg?v=1788517647"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825745793",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 3 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7760e8b5-d311-4a08-896b-10098cd87808.jpg?v=1788517646"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825778561",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 4 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bde382ec-ce12-484c-b7b3-24edb04e4320.jpg?v=1788517647"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825811329",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 5 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1719981151294197760.jpg?v=1788517646"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825844097",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 6 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/04a1287e-0a4c-47f4-bbc6-56584cf4836a.jpg?v=1788517647"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825876865",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 7 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c256e779-216b-497b-9300-f9862c5ee16d.jpg?v=1788517647"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825909633",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 8 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/75854813-c6ab-4c23-a9b5-c01635b6e98a.jpg?v=1788517647"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70800825942401",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 9 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1719981151478747136.jpg?v=1788517646"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/77843043352967",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 1 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7760e8b5-d311-4a08-896b-10098cd87808_750f781c-3380-491b-9c8b-3f3c8cf632e1.jpg?v=1793129841"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/77843043385735",
+      "alt": "4G Kinder Smartwatch mit GPS und Videoanruf – Bild 2 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bde382ec-ce12-484c-b7b3-24edb04e4320_2bb5d063-ee61-4dad-b2b7-2e60ed8b09a0.jpg?v=1793129841"
+       }
+      }
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "gender",
+      "type": "single_line_text_field",
+      "value": "unisex"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "age_group",
+      "type": "single_line_text_field",
+      "value": "kids"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "condition",
+      "type": "single_line_text_field",
+      "value": "new"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "custom_product",
+      "type": "boolean",
+      "value": "true"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "google_product_category",
+      "type": "single_line_text_field",
+      "value": "Apparel & Accessories > Jewelry > Watches"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "material",
+      "type": "single_line_text_field",
+      "value": "ABS-Kunststoff"
+     },
+     {
+      "namespace": "global",
+      "key": "title_tag",
+      "type": "string",
+      "value": "4G Kinder Smartwatch mit GPS und Videoanruf | LuxeStyle CH"
+     },
+     {
+      "namespace": "global",
+      "key": "description_tag",
+      "type": "string",
+      "value": "Diese Smartwatch für Kinder hilft dir, mit deinem Kind in Verbindung zu bleiben. GPS-Ortung mit 5–15 m Genauigkeit."
+     },
+     {
+      "namespace": "judgeme",
+      "key": "badge",
+      "type": "string",
+      "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> Keine Bewertungen </span> </div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "widget",
+      "type": "string",
+      "value": "<div></div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "review_widget_data",
+      "type": "json",
+      "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"4G Kinder Smartwatch mit GPS und Videoanruf\",\"product_external_id\":15524887167361,\"product_coupons_enabled\":true,\"image_url\":null,\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-09-04T10:36:14Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+     },
+     {
+      "namespace": "shopify",
+      "key": "color-pattern",
+      "type": "list.metaobject_reference",
+      "value": "[\"gid://shopify/Metaobject/1940736278919\",\"gid://shopify/Metaobject/1940736475527\",\"gid://shopify/Metaobject/1940736672135\"]"
+     }
+    ]
+   },
+   "fr": []
+  },
+  {
+   "id": "gid://shopify/Product/15510858662273",
+   "title": "Herren-Quarzuhr mit Metallarmband",
+   "handle": "herren-quarzuhr-mit-stahlband-678080",
+   "status": "ACTIVE",
+   "vendor": "LuxeStyle",
+   "productType": "Uhren",
+   "tags": [
+    "accessoire",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "herren",
+    "kategorie-uhr",
+    "rueckhol-0907",
+    "such-quarzuhren",
+    "uhr",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "descriptionHtml": "<!-- ls-var-v1 --><p>Diese stilvolle Herrenuhr kombiniert klassisches Design mit zuverlässiger Quarztechnologie. Das robuste Gehäuse und das Armband aus hochwertiger Legierung sorgen für Langlebigkeit und Tragekomfort. Mit einem Zifferblattdurchmesser von 40.5mm und einer Gehäusedicke von 18mm ist sie ein markantes Accessoire für jeden Anlass.</p><p>Erhältlich in verschiedenen Farbvarianten wie Silbergehäuse mit schwarzem, weissem oder blauem Zifferblatt sowie als komplett schwarze Ausführung.</p><!-- lx-wasser-1612 --><p>Wasserschutz: 3 ATM (30 m) laut Herstellerangabe. Das heisst: spritzwassergeschützt im Alltag, nicht zum Schwimmen, Duschen oder Tauchen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Quarzwerk für präzise Zeitanzeige</li>\n<li>Leuchtfunktion und kleine Sekunde</li>\n<li>Robustes Gehäuse und Armband aus Legierung</li>\n<li>Plexiglas-Spiegel und Dornschliesse aus Edelstahl</li>\n<li>Erhältlich in verschiedenen Zifferblattfarben</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gehäusedurchmesser:</strong> 40.5 mm</li>\n<li>\n<strong>Dicke:</strong> 18 mm</li>\n<li>\n<strong>Armbandmaterial:</strong> Metall-Legierung</li>\n<li>\n<strong>Schliessenmaterial:</strong> Edelstahl</li>\n<li>\n<strong>Uhrglas:</strong> Acrylglas</li>\n<li>\n<strong>Uhrwerk:</strong> Quarz</li>\n<li>\n<strong>Zifferblattform:</strong> rund</li>\n<li>\n<strong>Wasserdichtigkeit:</strong> 30 m (nur spritzwassergeschützt, nicht zum Schwimmen)</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+   "seo": {
+    "title": "Herren-Quarzuhr mit Metallarmband | LuxeStyle",
+    "description": "Herren-Quarzuhr mit Metallarmband bei LuxeStyle – Schweizer Online-Shop, Lieferung in die ganze Schweiz."
+   },
+   "options": [
+    {
+     "id": "gid://shopify/ProductOption/17958333841793",
+     "name": "Farbe",
+     "optionValues": [
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715765639",
+       "name": "Silbergehäuse Schwarze Oberfläche"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715798407",
+       "name": "Silbergehäuse Nudelweiss"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715831175",
+       "name": "Silbergehäuse Blaue Oberfläche"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715863943",
+       "name": "Schwarzgehäuse Schwarze Fläche"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715896711",
+       "name": "Silbergehäuse Panda-Zifferblatt"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715929479",
+       "name": "Goldgehäuse Weisse Fläche"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715962247",
+       "name": "Goldgehäuse Schwarze Oberfläche"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58625715995015",
+       "name": "Goldgehäuse Goldene Oberfläche"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/67801982370183",
+      "sku": "CJSY122500701AZ",
+      "title": "Silbergehäuse Schwarze Oberfläche",
+      "price": "28.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Silbergehäuse Schwarze Oberfläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/29badd99-7fb2-420a-bb28-e8996fcfb08e.jpg?v=1787527259"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638163001729"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801982402951",
+      "sku": "CJSY122500702BY",
+      "title": "Silbergehäuse Nudelweiss",
+      "price": "28.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Silbergehäuse Nudelweiss"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e12d760d-6e2f-402b-a377-5d8acca9631e.jpg?v=1787527259"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638163067265"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801982435719",
+      "sku": "CJSY122500703CX",
+      "title": "Silbergehäuse Blaue Oberfläche",
+      "price": "28.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Silbergehäuse Blaue Oberfläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6e5c8686-a33d-4cdf-bc40-d17e5f16e260.jpg?v=1787527259"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638162903425"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801982468487",
+      "sku": "CJSY122500704DW",
+      "title": "Schwarzgehäuse Schwarze Fläche",
+      "price": "30.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Schwarzgehäuse Schwarze Fläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3a184d4c-2a6c-4191-a212-517a36eaf751.jpg?v=1787527259"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638163034497"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801982501255",
+      "sku": "CJSY122500705EV",
+      "title": "Silbergehäuse Panda-Zifferblatt",
+      "price": "28.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Silbergehäuse Panda-Zifferblatt"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f51214b1-809e-41d6-8e1b-742240d10728.jpg?v=1787527259"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638162870657"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801982534023",
+      "sku": "CJSY122500706FU",
+      "title": "Goldgehäuse Weisse Fläche",
+      "price": "28.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Goldgehäuse Weisse Fläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de8df835-bf5a-4b99-a66b-c5af1798a81a.jpg?v=1787527259"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638162837889"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801982566791",
+      "sku": "CJSY122500707GT",
+      "title": "Goldgehäuse Schwarze Oberfläche",
+      "price": "28.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Goldgehäuse Schwarze Oberfläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de224c88-959e-4e7f-a167-59776f7efb65.jpg?v=1787527258"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638162772353"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801982599559",
+      "sku": "CJSY122500708HS",
+      "title": "Goldgehäuse Goldene Oberfläche",
+      "price": "28.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Goldgehäuse Goldene Oberfläche"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/13089355-5919-4a75-9a18-f0b8b53b1ae5.jpg?v=1787527259"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/70638162805121"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70638162772353",
+      "alt": "Herren-Quarzuhr mit Metallarmband | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de224c88-959e-4e7f-a167-59776f7efb65.jpg?v=1787527258"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638162805121",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 2 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/13089355-5919-4a75-9a18-f0b8b53b1ae5.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638162837889",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 3 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de8df835-bf5a-4b99-a66b-c5af1798a81a.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638162870657",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 4 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f51214b1-809e-41d6-8e1b-742240d10728.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638162903425",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 5 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6e5c8686-a33d-4cdf-bc40-d17e5f16e260.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638162936193",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 6 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/685cc355-31ec-489c-b6e3-d915e14ad041.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638162968961",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 7 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/77a28429-7001-486d-97d8-97f8e3d17295.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638163001729",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 8 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/29badd99-7fb2-420a-bb28-e8996fcfb08e.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638163034497",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 9 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3a184d4c-2a6c-4191-a212-517a36eaf751.jpg?v=1787527259"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70638163067265",
+      "alt": "Herren-Quarzuhr mit Metallarmband – Bild 10 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e12d760d-6e2f-402b-a377-5d8acca9631e.jpg?v=1787527259"
+       }
+      }
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "gender",
+      "type": "single_line_text_field",
+      "value": "male"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "age_group",
+      "type": "single_line_text_field",
+      "value": "adult"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "condition",
+      "type": "single_line_text_field",
+      "value": "new"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "custom_product",
+      "type": "boolean",
+      "value": "true"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "google_product_category",
+      "type": "single_line_text_field",
+      "value": "Apparel & Accessories > Jewelry > Watches"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "badge",
+      "type": "string",
+      "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='1.00' data-number-of-reviews='1' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='1.00' tabindex='0' aria-label='1.00 stars' role='button'> <span class='jdgm-star jdgm--on'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> 1 Bewertung </span> </div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "widget",
+      "type": "string",
+      "value": "<div></div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "review_widget_data",
+      "type": "json",
+      "value": "{\"number_of_reviews\":1,\"average_rating\":\"1.00\",\"number_of_questions\":0,\"product_name\":\"Herren-Quarzuhr mit Metallarmband\",\"product_external_id\":15510858662273,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de224c88-959e-4e7f-a167-59776f7efb65.jpg?v=1787527258\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":1,\"percentage\":100,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Based on 1 review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-12-17T23:25:50Z\",\"reviews\":[{\"uuid\":\"3a27e31b-88bd-506a-8d67-4a8e47ce8ed0\",\"title\":\"\",\"rating\":1,\"body_html\":\"<p>Schrott</p>\",\"body\":\"Schrott\",\"verified_buyer\":true,\"created_at\":\"2026-12-17T23:23:39.000Z\",\"reviewer_name\":\"Marco\",\"reviewer_initial\":\"M\",\"is_anonymous_reviewer\":false,\"cf_answers\":[],\"reply_content\":null,\"pictures_urls\":[],\"video_external_ids\":[],\"video_thumbnail_urls\":[],\"thumb_up\":0,\"thumb_down\":0,\"location_country\":\"\",\"location_country_code\":\"\",\"location\":\"\",\"source\":\"shop-app\",\"product_title\":\"Herren-Quarzuhr mit Metallarmband\",\"encoded_product_id\":\"y9d77AXe\",\"encoded_shop_id\":\"rDGl38ly\",\"is_shopify_lite\":false,\"product_url\":\"/products/herren-quarzuhr-mit-stahlband-678080\",\"product_url_with_utm\":\"https://luxestyle.ch/products/herren-quarzuhr-mit-stahlband-678080?jdgm_referral_location=widget&ref=judge.me&utm_campaign=judgeme-review-site&utm_medium=referral&utm_source=judgeme\",\"product_in_store\":true,\"product_variant_title\":\"\",\"profile_img_idx\":7,\"avatar_image_url\":null,\"gravatar_hash\":null,\"media_platform_hosted_video_infos\":[],\"country_code_show_flag\":null,\"pinned\":null,\"in_a_group\":false,\"can_pin\":true,\"shop_reply_name\":\"LuxeStyle\",\"transparency_badges\":[\"review_written_in_shop_app\"],\"language\":\"en\",\"is_for_product_from_group\":false,\"product_variant_image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/de224c88-959e-4e7f-a167-59776f7efb65.jpg?v=1787527258\",\"is_for_product_from_bundle\":false,\"product_title_localized\":null}],\"pagination\":{\"total_pages\":1,\"current_page\":1,\"per_page\":5}}"
+     },
+     {
+      "namespace": "global",
+      "key": "description_tag",
+      "type": "string",
+      "value": "Herren-Quarzuhr mit Metallarmband bei LuxeStyle – Schweizer Online-Shop, Lieferung in die ganze Schweiz."
+     },
+     {
+      "namespace": "global",
+      "key": "title_tag",
+      "type": "string",
+      "value": "Herren-Quarzuhr mit Metallarmband | LuxeStyle"
+     },
+     {
+      "namespace": "shopify",
+      "key": "color-pattern",
+      "type": "list.metaobject_reference",
+      "value": "[\"gid://shopify/Metaobject/1940737130887\",\"gid://shopify/Metaobject/1940736278919\",\"gid://shopify/Metaobject/1940736344455\",\"gid://shopify/Metaobject/1940736475527\",\"gid://shopify/Metaobject/1940737098119\"]"
+     },
+     {
+      "namespace": "reviews",
+      "key": "rating",
+      "type": "rating",
+      "value": "{\"scale_min\":\"1.0\",\"scale_max\":\"5.0\",\"value\":\"1.0\"}"
+     },
+     {
+      "namespace": "reviews",
+      "key": "rating_count",
+      "type": "number_integer",
+      "value": "1"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "review_widget_ssr_html",
+      "type": "multi_line_text_field",
+      "value": "<div class=\"jdgm-ssr-reviews\"><div class=\"jdgm-ssr-ai-content\"><div class=\"jdgm-ssr-rating-distribution\"><ul><li>5 stars: 0 (0%)</li><li>4 stars: 0 (0%)</li><li>3 stars: 0 (0%)</li><li>2 stars: 0 (0%)</li><li>1 star: 1 (100%)</li></ul></div></div><div class=\"jdgm-ssr-reviews__list\"><div class='jdgm-rev jdgm-divider-top' data-verified-buyer='true' data-review-id='3a27e31b-88bd-506a-8d67-4a8e47ce8ed0' data-review-language='en' data-product-title='Herren-Quarzuhr mit Metallarmband' data-product-url='/products/herren-quarzuhr-mit-stahlband-678080' data-thumb-up-count='0' data-thumb-down-count='0'> <div class='jdgm-rev__header'>  <div class='jdgm-rev__icon' > M </div>  <span class='jdgm-rev__rating' data-score='1' tabindex='0' aria-label='1 star review' role='img'> <span class='jdgm-star jdgm--on'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <time class='jdgm-rev__timestamp jdgm-spinner' datetime='2026-12-17T23:23:39Z' data-content='2026-12-17 23:23:39 UTC'></time>    <div class='jdgm-rev__br'></div> <span class='jdgm-rev__buyer-badge-wrapper'> <span class='jdgm-rev__buyer-badge'></span> </span> <span class='jdgm-rev__author-wrapper'> <span class='jdgm-rev__author'>Marco</span> <span class='jdgm-rev__location' >  </span> <span class='jdgm-rev__source' data-source=\"shop-app\"></span> </span> </div> <div class='jdgm-rev__content'>  <div class='jdgm-rev__custom-form'>  </div> <strong class='jdgm-rev__title'></strong> <div class='jdgm-rev__body'><p>Schrott</p></div> <div class='jdgm-rev__pics'>  </div> <div class='jdgm-rev__vids'>   </div> <div class='jdgm-rev__transparency-badge-wrapper'>  <div class='jdgm-rev__transparency-badge' data-badge-type=review_written_in_shop_app></div>  </div> </div> <div class='jdgm-rev__actions'> <div class='jdgm-rev__social'></div> <div class='jdgm-rev__votes'></div> </div> <div class='jdgm-rev__reply'>  </div> </div></div></div>"
+     }
+    ]
+   },
+   "fr": [
+    {
+     "key": "title",
+     "value": "Montre à quartz pour homme avec bracelet en métal",
+     "outdated": false
+    },
+    {
+     "key": "body_html",
+     "value": "<p>Cette montre associe un bracelet en métal à un cadran rond dans un boîtier à huit côtés. Le premier coloris désigne le boîtier, le second le cadran.</p><h3>Comparer les cadrans</h3><p>Sur la version « panda », les petits compteurs foncés contrastent avec le fond blanc. Sur la version blanche classique, les compteurs restent clairs. Choisissez la combinaison pour afficher sa photo et son prix.</p><p>Le diamètre du cadran est de 40,5 mm.</p><p><a href=\"/fr/collections/premium-schmuck\">Bijoux premium</a></p><!-- lx-wasser-1612 --><p>Protection contre l'eau : 3 ATM (30 m) selon le fabricant. Elle résiste aux éclaboussures au quotidien, mais pas à la natation, à la douche ni à la plongée.</p>",
+     "outdated": false
+    },
+    {
+     "key": "product_type",
+     "value": "Montres",
+     "outdated": false
+    },
+    {
+     "key": "meta_title",
+     "value": "Montre à quartz pour homme à bracelet métal | LuxeStyle",
+     "outdated": false
+    },
+    {
+     "key": "meta_description",
+     "value": "Huit combinaisons de boîtier et de cadran. Comparez les versions argentées, noires et dorées et repérez la différence entre blanc et « panda ».",
+     "outdated": true
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15519834341761",
+   "title": "Kinder GPS Smartwatch 4G mit WiFi",
+   "handle": "kinder-gps-smartwatch-4g-mit-wifi-797bbe",
+   "status": "ACTIVE",
+   "vendor": "LuxeStyle",
+   "productType": "Uhren",
+   "tags": [
+    "anschluss-wlan",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kat-kinder-baby",
+    "kategorie-uhr",
+    "netz-geprueft",
+    "neuheit",
+    "sort-kinder-baby",
+    "sort-smartwatches",
+    "sort-smartwatches-anruf",
+    "sort-smartwatches-gps",
+    "sort-smartwatches-kinder",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "descriptionHtml": "<!-- ls-var-v1 --><p>Die DF33Z Kinder Smartwatch ist eine zuverlässige und farbenfrohe Begleiterin für dein Kind. Mit einem 1,4 Zoll grossen OLED-Bildschirm (240x240 Pixel) bietet sie eine klare Anzeige. Das Gehäuse aus Kunststoff und das Silikonarmband sorgen für Robustheit und Tragekomfort. Erhältlich in den Farben Violett, Blau und Pink, passt sie zu jedem Geschmack.</p><p>Dank 4G- und WiFi-Konnektivität bleibt dein Kind immer in Verbindung. Die 30W-Kamera ermöglicht einfache Schnappschüsse. Mit einer IP67-Zertifizierung ist die Uhr wasserdicht und hält den Abenteuern des Alltags stand. Eine 680 mAh Batterie sorgt für ausreichend Laufzeit. Die Smartwatch unterstützt Nano-SIM-Karten (nicht im Lieferumfang enthalten) und ist mit Android- sowie iOS-Apps kompatibel.</p><h3>Das zeichnet es aus</h3><ul>\n<li>1,4 Zoll OLED-Bildschirm (240x240 Pixel)</li>\n<li>4G- und WiFi-Konnektivität</li>\n<li>Wasserdicht nach IP67-Standard</li>\n<li>Integrierte 30W-Kamera</li>\n<li>Kompatibel mit Android- und iOS-Apps</li>\n<li>Erhältlich in Violett, Blau und Pink</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 54 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+   "seo": {
+    "title": "Kinder GPS Smartwatch 4G mit WiFi | LuxeStyle CH",
+    "description": "Kinder GPS Smartwatch 4G mit WiFi – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+   },
+   "options": [
+    {
+     "id": "gid://shopify/ProductOption/17968428941697",
+     "name": "Farbe",
+     "optionValues": [
+      {
+       "id": "gid://shopify/ProductOptionValue/58624906166663",
+       "name": "Violett"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58624906199431",
+       "name": "Blau"
+      },
+      {
+       "id": "gid://shopify/ProductOptionValue/58624906232199",
+       "name": "Rosa"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/67801643385223",
+      "sku": "CJXFZNZN00496-Purple",
+      "title": "Violett",
+      "price": "63.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Violett"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1260824940006.png?v=1793129871"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/77843045286279"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801643417991",
+      "sku": "CJXFZNZN00496-Blue",
+      "title": "Blau",
+      "price": "63.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Blau"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/11056521729344.png?v=1793129871"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/77843045319047"
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/67801643450759",
+      "sku": "CJXFZNZN00496-Pink",
+      "title": "Rosa",
+      "price": "63.90",
+      "selectedOptions": [
+       {
+        "name": "Farbe",
+        "value": "Rosa"
+       }
+      ],
+      "image": {
+       "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/426417526567.png?v=1793129871"
+      },
+      "media": {
+       "nodes": [
+        {
+         "id": "gid://shopify/MediaImage/77843045351815"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70709755380097",
+      "alt": "Kinder GPS Smartwatch 4G mit WiFi | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1436720827416.png?v=1787966428"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70709755445633",
+      "alt": "Kinder GPS Smartwatch 4G mit WiFi – Bild 2 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/157487394687.png?v=1787966429"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/70709755478401",
+      "alt": "Kinder GPS Smartwatch 4G mit WiFi – Bild 3 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/236675746042.png?v=1787966429"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/77843045286279",
+      "alt": "Kinder GPS Smartwatch 4G mit WiFi – Bild 1 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1260824940006.png?v=1793129871"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/77843045319047",
+      "alt": "Kinder GPS Smartwatch 4G mit WiFi – Bild 2 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/11056521729344.png?v=1793129871"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/MediaImage/77843045351815",
+      "alt": "Kinder GPS Smartwatch 4G mit WiFi – Bild 3 | LuxeStyle",
+      "preview": {
+       "image": {
+        "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/426417526567.png?v=1793129871"
+       }
+      }
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "gender",
+      "type": "single_line_text_field",
+      "value": "unisex"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "age_group",
+      "type": "single_line_text_field",
+      "value": "kids"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "condition",
+      "type": "single_line_text_field",
+      "value": "new"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "custom_product",
+      "type": "boolean",
+      "value": "true"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "google_product_category",
+      "type": "single_line_text_field",
+      "value": "Apparel & Accessories > Jewelry > Watches"
+     },
+     {
+      "namespace": "mm-google-shopping",
+      "key": "material",
+      "type": "single_line_text_field",
+      "value": "Kunststoff"
+     },
+     {
+      "namespace": "global",
+      "key": "title_tag",
+      "type": "string",
+      "value": "Kinder GPS Smartwatch 4G mit WiFi | LuxeStyle CH"
+     },
+     {
+      "namespace": "global",
+      "key": "description_tag",
+      "type": "string",
+      "value": "Kinder GPS Smartwatch 4G mit WiFi – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+     },
+     {
+      "namespace": "judgeme",
+      "key": "badge",
+      "type": "string",
+      "value": "<div style='display:none' class='jdgm-prev-badge' data-average-rating='0.00' data-number-of-reviews='0' data-number-of-questions='0'> <span class='jdgm-prev-badge__stars' data-score='0.00' tabindex='0' aria-label='0.00 stars' role='button'> <span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span><span class='jdgm-star jdgm--off'></span> </span> <span class='jdgm-prev-badge__text'> Keine Bewertungen </span> </div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "widget",
+      "type": "string",
+      "value": "<div></div>"
+     },
+     {
+      "namespace": "judgeme",
+      "key": "review_widget_data",
+      "type": "json",
+      "value": "{\"number_of_reviews\":0,\"average_rating\":\"0.00\",\"number_of_questions\":0,\"product_name\":\"Kinder GPS Smartwatch 4G mit WiFi\",\"product_external_id\":15519834341761,\"product_coupons_enabled\":true,\"image_url\":\"https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1436720827416.png?v=1787966428\",\"histogram\":[{\"rating\":5,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":4,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":3,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":2,\"frequency\":0,\"percentage\":0,\"extra_class\":null},{\"rating\":1,\"frequency\":0,\"percentage\":0,\"extra_class\":null}],\"review_keywords\":null,\"product_medals\":[],\"custom_form_filters_and_averages\":null,\"photo_gallery\":null,\"review_summary_text\":\"Be the first to write a review\",\"ai_summary_text\":\"\",\"sort_key\":\"created_at\",\"multi_language_sorting_enabled\":false,\"metafield_updated_at\":\"2026-08-29T01:20:33Z\",\"reviews\":[],\"pagination\":{\"total_pages\":0,\"current_page\":1,\"per_page\":5}}"
+     },
+     {
+      "namespace": "shopify",
+      "key": "color-pattern",
+      "type": "list.metaobject_reference",
+      "value": "[\"gid://shopify/Metaobject/1940736737671\",\"gid://shopify/Metaobject/1940736475527\",\"gid://shopify/Metaobject/1940736672135\"]"
+     }
+    ]
+   },
+   "fr": []
+  }
+ ],
+ "optionswerte": {
+  "o58642405687687": {
+   "translatableContent": [
+    {
+     "key": "name",
+     "value": "Vollgold, Schwarze Oberfläche",
+     "digest": "b9bb7a7c57b6702d7b3b7a4848f9c6f086740df8d208100d3ee4401c3ac597da"
+    }
+   ],
+   "translations": [
+    {
+     "key": "name",
+     "value": "Doré / noir",
+     "outdated": false
+    }
+   ]
+  },
+  "o58642405720455": {
+   "translatableContent": [
+    {
+     "key": "name",
+     "value": "Vollgold und Blaue Oberfläche",
+     "digest": "653b193f16886c7c52ba70437d04b364f4665f7f4eb7f6f84e4e250af2a19fa8"
+    }
+   ],
+   "translations": [
+    {
+     "key": "name",
+     "value": "Doré / bleu",
+     "outdated": false
+    }
+   ]
+  }
+ }
+}
