@@ -20,6 +20,12 @@
 
 
 
+## 🔎 22.12.2026 · Seiten knapp vor Google-Seite 1 (2026-12-22)
+Berichte `dropship/seite1-2212/{wanderschuhe,rizinus,nahe}/BERICHT.md`, alle drei abgenommen, Nachmessung 08.01. und 22.01.
+- **Wanderschuhe:** 1'381 Impressionen waren KEINE Nachfrage: alle an drei Tagen (16.–18.12.), 0 Klicks. **Lehre: Impressionen immer nach Tag aufteilen, bevor man einen Begriff für gross hält.** Nur Reihenfolge geändert, Texte ab 29.12.
+- **Rizinus:** Ratgeber-Abschnitt «über Nacht», Titel, Links. **Nahe Treffer:** 5 Produkte, 2 Kollektionen, 5 Ratgeber. Glätteisen 281472 hatte den US-Stecker vorausgewählt → Shop-weite Messung läuft (wf stecker-ch-2212).
+- Offen: IT-Seite des Wickels veraltet (noindex); Bergwanderschuhe 645312 zeigt Gamaschen, 788224 ist ein Veloschuh, 626200 Grössentext falsch, Platz 53/60 in wanderschuhe-trekking.
+
 ## 🔤 22.12.2026 · Neuimport-Titel: falsches Geschlecht und Halbenglisch (2026-12-22)
 81 von 9'890 Importen (14 Tage) mit regelbar erkennbarem Fehler → 8; mit Besuchen 131 → 19. 200 Titel berichtigt, alle Hauptbilder gesichtet, Tor `lib/titel_grammatik_tor.mjs` in 3 Importern, Wächter NEUIMPORT-TITEL. Bericht `dropship/neuimport-titel-2212/BERICHT.md`.
 - **Lehre:** Ein nur gebeugter Titel kann weiter die falsche Ware nennen (20 von 200: «Satin-Top» war ein Paillettenkleid) → bei Titelläufen immer das Hauptbild ansehen. Ein Nomen vor einem Nomen («Getränkehalter Set») darf nie als Adjektiv gelten.

@@ -2,7 +2,7 @@
 
 Geschrieben 22.12. gegen 09:50 UTC, live zurückgelesen (`pruefen.py`: 0 Abweichungen; Produkttitel, SKU, Preise, Handles, Status unverändert).
 Sicherung `sicherung/vorher.json` (auch Reihenfolge der Aroma-Kollektion). Rückweg `python3 zurueck.py alles|<handle>` zeigt den Plan,
-mit `SCHARF=1` schreibt er (nur als Plan gelaufen). IndexNow: 7 Adressen gemeldet (HTTP 200).
+mit `SCHARF=1` schreibt er (offline gegen die Sicherung geprüft, live nie scharf gelaufen). IndexNow: 7 Adressen gemeldet (HTTP 200).
 
 **Nachmessen: 05.01.2027 (14 T) und 19.01.2027 (28 T).** Search Console über OpenSEO, Basis **22.11.–19.12.2026**.
 
@@ -37,9 +37,9 @@ mit `SCHARF=1` schreibt er (nur als Plan gelaufen). IndexNow: 7 Adressen gemelde
 |---|---|---|
 | Glätteisen 281472 | SEO-Titel/Meta, Text mit Fragen (Kabel, Stecker, nasses Haar), Alt-Texte; Auswahl «U.S. regulations» usw. jetzt «EU-/US-/UK-/AU-Stecker», **EU vorausgewählt** (vorher US) | bisherige Beschreibung, Bilder, Variantennamen |
 | Kollektion Glätteisen | Kopftext (vorher 1 Satz), SEO-Titel/Meta, FR (Text und Meta neu) | Titel der 257 aktiven Mitglieder |
-| Kollektion Aroma | erster Absatz ersetzt (Kerzenwärmer, Flammeneffekt, klein, Räuchern), FR mitgezogen, 8 Lampen/Diffuser nach vorn (vorher stand ein Öl-Set vorn); SEO unverändert | Beschreibungen der verlinkten Produkte |
+| Kollektion Aroma | erster Absatz ersetzt (Kerzenwärmer, Flammeneffekt, klein, Räuchern), FR mitgezogen, 7 Lampen/Diffuser nach vorn (vorher stand ein Öl-Set vorn); SEO unverändert | Beschreibungen der verlinkten Produkte |
 | Luftbefeuchter | Text: klein, nicht für ganze Räume; Farbe nicht wählbar; Meta ohne «gegen trockene Heizungsluft, für Schlaf- und Wohnzimmer»; Alt-Texte; SEO-Titel unverändert | bisherige Herstellerwerte, Bilder |
-| Schmuckbox 632300 | Aufteilung beschrieben, SEO-Titel/Meta, Alt-Texte, «Dunkelnachtrot» → «Dunkelrot», Querlink | Produktbilder |
+| Schmuckbox 632300 | Aufteilung beschrieben, SEO-Titel/Meta, Alt-Texte, «Dunkelnachtrot» → «Dunkelrot», «Smaragdgrün» → «Jadegrün», Querlink | Produktbilder |
 | Schmuckbox 613700 | **«Übersichtliche Fächer» war falsch** (Bilder: ein offenes Fach); Farben «G80…G119» → Farbnamen laut Variantenbild; SEO, Alt-Texte, Querlink | Variantenbilder |
 | Notfallradio | Text mit Antworten (kein DAB+, «WB» nutzlos in CH, Ladearten, SOS), SEO-Titel/Meta (WELCOME10 raus), **Europäische Version vorausgewählt** | Bilder, Variantennamen, bisherige Beschreibung |
 | 5 Ratgeber | je ein Absatz mit internem Link (Haarstyling, Luftbefeuchter-Grösse, Schmuck verschenken, Powerstation, Rucksack); keine FR-Fassungen vorhanden | – |
@@ -58,3 +58,17 @@ Kontrollgruppen: keines der Produkte liegt in der sha1-Gruppe der Google-Titel, 
 1. Glätteisen: US- und UK-Stecker sind weiter kaufbar (AU ist gesperrt). Ob sie gesperrt werden sollen, ist nicht entschieden.
 2. Luftbefeuchter: welche Farbe die eine Variante `CJ-1581955269331005440` liefert, ist offen (CJ-Abfrage nach Punkte-Reset).
 3. CJ-Datenblätter wurden nicht neu abgefragt (Punkte leer). «Nasses Haar», Heizwerte, 4000 mAh und Sprühmenge sind Lieferantenangaben.
+
+## Abnahme durch unabhängigen Prüfer (22.12., ~10:20 UTC): Fehler gefunden und behoben
+
+1. **Glätteisen 281472:** «An den beheizten Armen sitzen Zinken» war falsch (Bilder: ein goldfarbener Heizkamm, ein schwarzer Gegenarm). Satz ersetzt.
+   Die Auswahl hiess «Abmessung», jetzt **«Stecker»**.
+2. **Schmuckbox 632300:** «Smaragdgrün» passte nicht zum Bild (Olivton, Lieferant «Jade Green») → «Jadegrün», im Text mit Hinweis auf den Olivton.
+3. **Notfallradio:** Die grüne Ausführung hat auf dem Foto keine WB-Skala → «Auf den meisten Fotos steht dort «WB»».
+4. **Aroma-Kollektion:** Platz 5 war eine Räucherschale ohne Technik («Aromatherapie-Diffusor aus Keramik») → zurück an ihren alten Platz, vorn stehen
+   jetzt 7 Lampen/Diffuser. «Räuchergefässe aus Keramik» → «zum Beispiel aus Keramik» (es gibt auch Holz und Marmor), FR ebenso.
+5. **zurueck.py stellte die Reihenfolge der Aroma-Kollektion nicht richtig her** (fand die Trockenprobe) → schreibt jetzt die ganze gesicherte
+   Reihenfolge. Offline gegen einen nachgebauten Shop: Texte, SEO, Alt-Texte, Auswahl, FR, Reihenfolge und Ratgeber gleich der Sicherung.
+
+Hinweis für die Suchtext-Messung: 613700 liegt in der eigenen Rückhaltgruppe der Suchtext-Welle 2 (sha1 «pid:suchtext»), ein Einzelfall.
+Offen bleibt: Die Beschreibung der Räucherschale 633100 nennt «Öle verdampfen» (nicht Teil dieser Spur).

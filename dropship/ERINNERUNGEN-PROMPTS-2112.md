@@ -67,3 +67,9 @@ Lieferumfang-Prüfung fortsetzen (dropship/lieferumfang-2212/BERICHT.md): `messe
 
 ## trig_01TTxSUypMDxrpDYeejFBPXR — einmal 22.01.2027 09:17 UTC — Wickel-Kombi nachmessen
 Bestellungen des Produkts 16592643817863, Stück je Bestellung, Anteil mit ab 2 Wickeln, Rohmarge nach Rabatt; Basis 90 Tage davor selbst nachzählen. Körbe CHF 55.56–58.82 zählen. Journal, höchstens 2 Zeilen an den Betreiber.
+
+## trig_01BDWaZ1b8vSEcCbH9uz4MbD — einmal 29.12. 10:07 UTC — Wanderschuhe-Texte live
+Erst prüfen, dass die Messung des Kollektionstext-Versuchs vom 28.12. erledigt ist, dann `python3 dropship/seite1-2212/wanderschuhe/text_ab_2912.py` Trockenlauf und `--scharf` (erster Live-Lauf: gut zurücklesen, Ratgeberseite und FR ansehen). Bericht, Journal, Commit.
+
+## trig_01NxxV8PJhKDgsn7TkRFcuKW — einmal 08.01.2027 09:23 UTC — Google-Seite-1-Runde nachmessen
+dropship/seite1-2212/*/BERICHT.md: Search Console 23.12.–05.01. gegen 22.11.–19.12. (Wanderschuhe ohne 16.–18.12.). Zweite Messung 22.01. anlegen.
