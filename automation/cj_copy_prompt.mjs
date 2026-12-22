@@ -86,7 +86,7 @@ export function wirkSicher(o) {
     .replace(GEGEN_RE, '')
     .replace(KUR_RE, '')
     .replace(/\s*[,&]\s*(?=[,&])/g, '')
-    .replace(/\s*(?:und|&)\s*(?=[,.]|$)/gi, '')
+    .replace(/(?:\s+und|\s*&)\s*(?=[,.]|$)/gi, '')
     .replace(/^\s*[,&·–-]+\s*|\s*[,&·–-]+\s*$/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\b(?:mit|für|fuer|zur|zum|und|inkl\.?)\s*$/i, '')
@@ -104,7 +104,7 @@ export function messSicher(o) {
     .replace(new RegExp(`\\b(?:${MESSWORT})\\b[- ]?`, 'gi'), '')
     .replace(/\s*[,&]\s*(?=[,&])/g, '')
     .replace(/\b(mit|für|fuer|zur|zum|inkl\.?|inklusive)\s*(?:und|&|,|-)+\s*/gi, (m, w) => w + ' ')
-    .replace(/\s*(?:und|&)\s*(?=[,.]|$)/gi, '')
+    .replace(/(?:\s+und|\s*&)\s*(?=[,.]|$)/gi, '')   // 22.12.2026: «und» nur als ganzes Wort — sonst wurde «Bund» zu «B» und «Hund» zu «H»
     .replace(/^\s*[,&·–-]+\s*|\s*[,&·–-]+\s*$/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\b(?:mit|für|fuer|zur|zum|und|inkl\.?)\s*$/i, '')

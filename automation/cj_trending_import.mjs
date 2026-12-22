@@ -18,6 +18,7 @@ import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brenns
 import { steckerTor } from './lib/stecker_ch.mjs';   // 22.12.2026: US/UK/AU/CN…-Stecker gar nicht anlegen, EU zuerst (data/stecker_ch_regel.json)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = nicht anlegen (dropship/SILBER-STAU-2112.md)
 import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
+import { bildFrage, bildFrei, bildTitelTor } from './lib/bild_frage.mjs';   // 22.12.2026: Bildfrage vor der Texterzeugung (Ware, fremde Marke, Tarnkamera), Titel gegen das Foto; aus mit BILD_FRAGE=0 oder dropship/_bild_frage_aus.txt
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
 import { grammatikTor, korrigieren as grammatikKorrigieren } from './lib/titel_grammatik_tor.mjs';   // 22.12.2026: Genus/Kasus + englischer Rest im Titel
@@ -269,6 +270,7 @@ const done=new Set(fs.existsSync(LEDGER)?fs.readFileSync(LEDGER,'utf8').split('\
 const st=DRY?null:await shTok();
 
 // 03.12.2026 (Groq-Vorsorge): Text-KI leer → die Welle gar nicht erst starten (die Listenabfragen kosten Punkte UND schieben den Seiten-Cursor weiter).
+if(!bildFrei()){console.log('PAUSE: Text-KI wartet — kein Gratis-Bildmodell frei, Welle nicht gestartet');process.exit(0);}   // 👁️ 22.12.2026
 if(!kontingentFrei()){console.log('PAUSE: Text-KI leer — Welle nicht gestartet, keine CJ-Abfrage');process.exit(0);}
 // 1) Top-N nach listedNum einsammeln (ab Cursor-Seite PSTART)
 const cand=[];
@@ -301,6 +303,7 @@ console.log(`Seiten ${PSTART}–${lastPage}: ${cand.length} Kandidaten nach Filt
 let total=0;
 for(const p of cand){
  if(total>=CAPT)break;
+ if(!bildFrei()){console.log('PAUSE: Text-KI wartet — kein Gratis-Bildmodell frei, Welle endet');break;}   // 👁️ 22.12.2026
  if(!kontingentFrei()){console.log('PAUSE: Text-KI leer — Welle endet, keine weitere CJ-Abfrage');break;}   // 03.12.2026: die Detailabfrage unten kostet Punkte
  const nm=p.productNameEn||'';
  const dj=await cj(`/product/query?pid=${p.pid}`); await sleep(CJSLEEP);
@@ -316,7 +319,12 @@ for(const p of cand){
  { const db=datenblattTor({name:[nm,d.productNameEn].filter(Boolean).join(' | '), text:d.description||''});
    if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_trending_import',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
  if(VIDEO_ONLY&&!(d.productVideo&&/^https/.test(d.productVideo))){continue;} // ohne Video überspringen
- let g=await gemini(nm,feats,'Trend-Produkt (viral)'); await sleep(GSLEEP);
+ // 👁️ 22.12.2026 Bildfrage (automation/lib/bild_frage.mjs), wie in cj_category_fill.
+ const bf=await bildFrage({imgs, nameEn:nm, d, kat:d.categoryName||p.categoryName||'', feats, importer:'cj_trending_import', pid:p.pid, dry:DRY});
+ if(bf.status==='sperre'){ if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+ if(bf.status==='vertagt') continue;
+ const katBild='Trend-Produkt (viral)'+bf.fakten;
+ let g=await gemini(nm,feats,katBild); await sleep(GSLEEP);
  if(!g){console.log('  skip(copy)',nm.slice(0,30));continue;}
  // Marken-Filter (14.08.2026), siehe automation/marken_filter.mjs
  const ms=produktSaeubern(g.title, g.html);
@@ -325,7 +333,7 @@ for(const p of cand){
  if(markeAlsWare(g.title)){console.log('  skip(marke-als-ware)',String(g.title).slice(0,40));continue;}
  // 🇩🇪 Titel-Sprachwache (20.08.2026), Begründung + Testfälle: automation/titel_sprache.mjs.
  if(echoVomLieferanten(g.title,nm)){
-  const g2=await gemini(nm,feats,'Trend-Produkt (viral)'); await sleep(GSLEEP);
+  const g2=await gemini(nm,feats,katBild); await sleep(GSLEEP);
   if(g2&&g2.title&&g2.html&&!echoVomLieferanten(g2.title,nm)){
    const m2=produktSaeubern(g2.title,g2.html);
    if(!m2.verdacht){ g.title=m2.title; g.html=m2.html; }
@@ -333,13 +341,18 @@ for(const p of cand){
   if(echoVomLieferanten(g.title,nm)){console.log('  skip(titel-nicht-uebersetzt)',String(g.title).slice(0,50));continue;}
  }
  // 🏷️ 22.12.2026 Einwort-Tor (automation/lib/einwort_tor.mjs), wie in cj_category_fill.
- { const et=await einwortTor({g, nameEn:nm, d, feats, kat:'Trend-Produkt (viral)', erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
+ { const et=await einwortTor({g, nameEn:nm, d, feats, kat:katBild, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
      saeubern:(x)=>{const m3=produktSaeubern(x.title,x.html); return m3.verdacht||markeAlsWare(m3.title)||echoVomLieferanten(m3.title,nm)?null:{...x,title:m3.title,html:m3.html};}});
    if(!et.ok){ console.log('  skip(einwort-titel)',et.titel.slice(0,40),'|',nm.slice(0,50)); if(!DRY&&einwortMelden(p.pid,et.titel,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
    if(et.nachgebessert){ console.log('  🏷️ einwort-titel nachgebessert:',String(g.title).slice(0,30),'→',String(et.g.title).slice(0,60)); g=et.g; } }
  // 🔤 22.12.2026 Grammatik-Tor (automation/lib/titel_grammatik_tor.mjs): sichere Genus-/Kasusfehler + englischer Rest; verwirft nie.
- g=await grammatikTor({g, nameEn:nm, feats, kat:'Trend-Produkt (viral)', erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;}, gut:(x)=>!istEinwort(x),
+ g=await grammatikTor({g, nameEn:nm, feats, kat:katBild, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;}, gut:(x)=>!istEinwort(x),
    saeubern:(x)=>{const m4=produktSaeubern(x.title,x.html); return m4.verdacht||markeAlsWare(m4.title)||echoVomLieferanten(m4.title,nm)?null:{...x,title:m4.title,html:m4.html};}});
+ // 👁️ 22.12.2026 Titel gegen das Foto, wie in cj_category_fill.
+ { const bt=await bildTitelTor({bf, g, nameEn:nm, feats, kat:katBild, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
+     saeubern:(x)=>{const m5=produktSaeubern(x.title,x.html); return m5.verdacht||markeAlsWare(m5.title)||echoVomLieferanten(m5.title,nm)||istEinwort(m5.title)?null:{...x,title:m5.title,html:m5.html};}});
+   if(!bt.ok){ if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+   g=bt.g; }
  // ß→ss (15.08.2026): CH-Schreibung, Quelle-Fix wie in cj_category_fill
   // 📦 Stückzahl aus dem englischen Lieferantennamen mitnehmen — sonst sieht ein
   // Multipack aus wie ein Einzelstück (Regel vom 26.07.2026). Eine Quelle:
@@ -415,7 +428,7 @@ for(const p of cand){
  const rauchTags=istRauchzubehoer(title)?RAUCH_TAGS:[];   // 🚬 19.12.2026: Tags raucher + smoke-zubehoer, nur Onlineshop + Shop
  if(rauchTags.length)console.log(`  🚬 Rauchzubehör → Tags ${rauchTags.join(', ')}, nur Onlineshop + Shop: ${title.slice(0,50)}`);
  const input={title,handle:slug,productType:typTrend,vendor:'LuxeStyle',status:'ACTIVE',
-  tags:[...(VIDEO_ONLY?['trend','viral','video-hit','cj-video','cj-real','dropship','neuheit','neu']:['trend','viral','video-hit','cj-real','dropship','neuheit','neu']),...desinfTags,...rauchTags],descriptionHtml:html,
+  tags:[...(VIDEO_ONLY?['trend','viral','video-hit','cj-video','cj-real','dropship','neuheit','neu']:['trend','viral','video-hit','cj-real','dropship','neuheit','neu']),...desinfTags,...bf.tags,...rauchTags],descriptionHtml:html,
   seo:{title:seoTitel(title),   // 05.10.: 70er-Grenze (seo_titel.mjs)
   description:snippet(html,title).slice(0,320)},
   // Google-Felder gehören in den Importer (15.08.2026, Muster «condition» vom 11.08.):

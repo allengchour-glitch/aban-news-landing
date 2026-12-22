@@ -17,6 +17,14 @@ const detail = (pid) => {
 };
 globalThis.fetch = async (url, opts = {}) => {
   const u = String(url);
+  // 22.12.2026 Bildfrage (nur wenn das Szenario «bild» trägt): Fotos und Gratis-Bildmodell. bild[Lieferantenname] = Modellantwort, bildStatus = HTTP-Fehler statt Antwort.
+  if (SZ.bild && u.includes('cf.cjdropshipping.com')) return new Response(new Uint8Array(2000).fill(7).map((x, i) => (i === 0 ? 0xff : i === 1 ? 0xd8 : x)), { status: 200 });
+  if (SZ.bild && u.includes('generativelanguage.googleapis.com')) {
+    const text = String(JSON.parse(opts.body).contents[0].parts[1].text), name = Object.keys(SZ.bild).find((n) => text.includes(n));
+    log({ art: 'bildfrage', name });
+    if (SZ.bildStatus) return antwort({ error: { code: SZ.bildStatus, message: 'Quota exceeded: requests per day' } }, SZ.bildStatus);
+    return antwort({ candidates: [{ content: { parts: [{ text: JSON.stringify(SZ.bild[name] || {}) }] } }] });
+  }
   if (u.includes('developers.cjdropshipping.com')) {
     const pfad = u.split('/api2.0/v1')[1] || '';
     if (pfad.startsWith('/product/list')) {
@@ -41,7 +49,7 @@ globalThis.fetch = async (url, opts = {}) => {
     const q = String(body.query || '');
     if (/^\s*mutation/.test(q)) {
       const name = (/\{\s*([A-Za-z]+)\s*\(/.exec(q) || [])[1] || '?';
-      log({ art: 'shopify-mutation', name, titel: body.variables?.i?.title || null, status: body.variables?.i?.status || null, typ: body.variables?.i?.productType || null });
+      log({ art: 'shopify-mutation', name, titel: body.variables?.i?.title || null, status: body.variables?.i?.status || null, typ: body.variables?.i?.productType || null, tags: body.variables?.i?.tags || null });
       if (name === 'productSet') return antwort({ data: { productSet: { product: null, userErrors: [{ field: ['attrappe'], message: 'ATTRAPPE: keine echte Anlage' }] } }, extensions: { cost: { requestedQueryCost: 1, throttleStatus: { currentlyAvailable: 2000, restoreRate: 100, maximumAvailable: 2000 } } } });
       return antwort({ data: { [name]: { userErrors: [{ message: 'ATTRAPPE' }] } } });
     }

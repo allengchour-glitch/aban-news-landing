@@ -5,9 +5,11 @@ export function kontingentFrei() { return true; }
 export function textKiDa() { return true; }
 export async function textErzeugen(prompt) {
   const p = String(prompt);
-  for (const [en, de] of Object.entries(SZ.titel)) {
+  const neu = p.includes('widerspricht dem Foto');   // 22.12.2026: zweiter Versuch nach der Bildfrage (Szenario «titel2»)
+  for (const [en, de1] of Object.entries(SZ.titel)) {
     if (p.includes(en)) {
-      fs.appendFileSync(process.env.PRUEF_LOG, JSON.stringify({ art: 'text', en, de }) + '\n');
+      const de = (neu && SZ.titel2?.[en]) || de1;
+      fs.appendFileSync(process.env.PRUEF_LOG, JSON.stringify({ art: 'text', en, de, foto: p.includes('AM FOTO GEPRÜFT'), neu }) + '\n');
       return { title: de, html: `<p>Für den Alltag, wenn du etwas Praktisches suchst. ${de} in guter Verarbeitung.</p><ul><li>Robust verarbeitet</li><li>Einfach in der Handhabung</li><li>Leicht zu reinigen</li></ul>`, _modell: 'groq' };
     }
   }

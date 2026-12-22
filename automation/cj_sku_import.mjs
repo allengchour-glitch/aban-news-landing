@@ -21,6 +21,7 @@ import { gefahrgutSperre } from './gefahrgut_regel.mjs';   // 17.12.2026: Brenns
 import { steckerTor } from './lib/stecker_ch.mjs';   // 22.12.2026: US/UK/AU/CN…-Stecker gar nicht anlegen, EU zuerst (data/stecker_ch_regel.json)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = nicht anlegen (dropship/SILBER-STAU-2112.md)
 import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
+import { bildFrage, bildFrei, bildTitelTor } from './lib/bild_frage.mjs';   // 22.12.2026: Bildfrage vor der Texterzeugung (Ware, fremde Marke, Tarnkamera), Titel gegen das Foto; aus mit BILD_FRAGE=0 oder dropship/_bild_frage_aus.txt
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { produktdetails } from './cj_specs.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
@@ -351,6 +352,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // Exit 3 am Ende hält die Suchaufträge offen, der Queue-Runner pausiert 30 Min (Merker: groq_text.mjs, /tmp/groq_tpd_leer.json).
   const item = JOBS[ji];
   const mitVorgabe = /^pid:/.test(String(item)) && hatVorgabe(String(item).slice(4));   // 04.12.2026: Sitzungs-Text vorhanden → Text-KI nicht nötig
+  if (!bildFrei()) { kiLeer = true; console.log('PAUSE: Text-KI wartet — kein Gratis-Bildmodell frei, keine CJ-Abfrage'); break; }   // 👁️ 22.12.2026
   if (!mitVorgabe && !kontingentFrei()) { kiLeer = true; console.log('PAUSE: Text-KI leer — keine CJ-Abfrage'); break; }
   const [kind, ...rest] = item.split(':'); const val = rest.join(':');
   let pid = null;
@@ -404,6 +406,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (!pid) { console.log('✗ nicht gefunden/alles schon da:', item); continue; }
   if (done.has(String(pid))) { console.log('= schon importiert:', item); continue; }
   // 03.12.2026: zweite Prüfung direkt vor der Detailabfrage (10 Punkte) — bis hierher liegen bis zu 5 Listenabrufe mit je 1,3 s Pause, in der Zeit kann die Text-KI leer gelaufen sein
+  if (!bildFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI wartet — kein Gratis-Bildmodell frei, keine CJ-Detailabfrage'); break; }   // 👁️ 22.12.2026
   if (!hatVorgabe(pid) && !kontingentFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI leer — keine CJ-Detailabfrage'); break; }
   const dj = await cj(`/product/query?pid=${pid}`); await sleep(1300);
   const d = dj.data || {};
@@ -418,12 +421,17 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // 📄 22.12.2026 Datenblatt-Tor (automation/lib/datenblatt_tor.mjs): englischer CJ-Name UND Beschreibung, vor der Text-KI; Treffer = nicht anlegen, quittieren, melden.
   { const db = datenblattTor({ name: d.productNameEn || '', text: d.description || '' });
     if (db) { console.log('  ⛔ skip(datenblatt)', db.regel, '|', String(d.productNameEn || '').slice(0, 60), '|', db.stelle.slice(0, 90)); datenblattMelden('cj_sku_import', pid, db, d.productNameEn || ''); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; } }
+  // 👁️ 22.12.2026 Bildfrage (automation/lib/bild_frage.mjs) VOR dem Text, wie in cj_category_fill. Vertagt = Auftrag bleibt offen (wie «keine Texte»).
+  const bf = await bildFrage({ imgs, nameEn: d.productNameEn || val, d, kat: d.categoryName || '', feats, importer: 'cj_sku_import', pid });
+  if (bf.status === 'sperre') { fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
+  if (bf.status === 'vertagt') { ohneText++; if (st) st.textFehlt = true; continue; }
+  const katBild = (d.categoryName || '') + bf.fakten;
   let g;
   if (hatVorgabe(pid)) {
     const vg = vorgaben()[String(pid).trim()];
     console.log('  ✍️ Text via Sitzung (Vorgabe)');
     g = fallenSicher(wahlSicher(textPolieren(wirkSicher(messSicher({ title: String(vg.title), html: String(vg.html) })))), d.productNameEn || val, feats);
-  } else g = await groq(d.productNameEn || val, feats, d.categoryName || '');
+  } else g = await groq(d.productNameEn || val, feats, katBild);
   if (!g) { console.log('✗ keine Texte:', item); ohneText++; if (st) st.textFehlt = true; continue; }
   // Marken-Filter (14.08.2026), siehe automation/marken_filter.mjs
   const ms = produktSaeubern(g.title, g.html);
@@ -436,7 +444,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   {
    const quelle = d.productNameEn || val;
    if (echoVomLieferanten(g.title, quelle)) {
-    const g2 = await groq(quelle, feats, d.categoryName || '');
+    const g2 = await groq(quelle, feats, katBild);
     if (g2 && g2.title && g2.html && !echoVomLieferanten(g2.title, quelle)) {
      const m2 = produktSaeubern(g2.title, g2.html);
      if (!m2.verdacht) { g.title = m2.title; g.html = m2.html; }
@@ -446,14 +454,21 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   }
   // 🏷️ 22.12.2026 Einwort-Tor (automation/lib/einwort_tor.mjs): Ein-Wort-/Platzhalter-Titel → ein zweiter Versuch mit Datenblatt, sonst überspringen + melden.
   { const quelle = d.productNameEn || val;
-    const et = await einwortTor({ g, nameEn: quelle, d, feats, kat: d.categoryName || '', erzeugen: groq,
+    const et = await einwortTor({ g, nameEn: quelle, d, feats, kat: katBild, erzeugen: groq,
       saeubern: (x) => { const m3 = produktSaeubern(x.title, x.html); return m3.verdacht || markeAlsWare(m3.title) || echoVomLieferanten(m3.title, quelle) ? null : { ...x, title: m3.title, html: m3.html }; } });
     if (!et.ok) { console.log('✗ skip(einwort-titel)', et.titel.slice(0, 40), '|', String(quelle).slice(0, 50)); if (einwortMelden(pid, et.titel, quelle)) fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
     if (et.nachgebessert) { console.log('  🏷️ einwort-titel nachgebessert:', String(g.title).slice(0, 30), '→', String(et.g.title).slice(0, 60)); g = et.g; } }
   // 🔤 22.12.2026 Grammatik-Tor (automation/lib/titel_grammatik_tor.mjs): sichere Genus-/Kasusfehler + englischer Rest; verwirft nie.
   { const quelle = d.productNameEn || val;
-    g = await grammatikTor({ g, nameEn: quelle, feats, kat: d.categoryName || '', erzeugen: groq, gut: (x) => !istEinwort(x),
+    g = await grammatikTor({ g, nameEn: quelle, feats, kat: katBild, erzeugen: groq, gut: (x) => !istEinwort(x),
       saeubern: (x) => { const m4 = produktSaeubern(x.title, x.html); return m4.verdacht || markeAlsWare(m4.title) || echoVomLieferanten(m4.title, quelle) ? null : { ...x, title: m4.title, html: m4.html }; } }); }
+  // 👁️ 22.12.2026 Titel gegen das Foto, wie in cj_category_fill (Sitzungs-Texte sind von Hand geschrieben → keine Titelprüfung, nur Marke/Tarnung oben).
+  if (!hatVorgabe(pid)) {
+    const quelle = d.productNameEn || val;
+    const bt = await bildTitelTor({ bf, g, nameEn: quelle, feats, kat: katBild, erzeugen: groq,
+      saeubern: (x) => { const m5 = produktSaeubern(x.title, x.html); return m5.verdacht || markeAlsWare(m5.title) || echoVomLieferanten(m5.title, quelle) || istEinwort(m5.title) ? null : { ...x, title: m5.title, html: m5.html }; } });
+    if (!bt.ok) { fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
+    g = bt.g; }
   // ß→ss (15.08.2026): CH-Schreibung, Quelle-Fix wie in cj_category_fill
   // 📦 Stückzahl aus dem englischen Lieferantennamen mitnehmen — sonst sieht ein
   // Multipack aus wie ein Einzelstück (Regel vom 26.07.2026). Eine Quelle:
@@ -528,6 +543,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
       ...((process.env.WH || '').trim() ? ['schnell-versand', 'eu-lager'] : []),
       ...auswahlOffenTags(d.variants),   // 13.10.: ≥ 2 CJ-Varianten, Shop nur «Default Title» → Nachrüster/Ampel finden es
       ...catTags(`${title} ${d.productNameEn || ''} ${val || ''}`),
+      ...bf.tags,   // 👁️ bild-geprueft / bild-pruefen / bild-ungeprueft
       ...saisonTags(title, d.productNameEn || '')])];   // Halloween-Reihe (02.10.), nur Titel/EN-Name
   // 05.10.2026 (Plan Punkt 16): Typ aus der Google-Kategorie statt Sammeltyp «Trend-Produkt» — der Sammeltyp bleibt
   // nur, wenn keine Kategorie passt (nie raten; produkttyp_vereinheitlichen.py räumt den Rest täglich).

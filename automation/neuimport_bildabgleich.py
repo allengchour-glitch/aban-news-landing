@@ -21,6 +21,7 @@ Grammatik und englische Reste prüft neuimport_titel.py, Fremdtext im Bild haupt
   python3 automation/neuimport_bildabgleich.py --selbsttest | --mutation    # hermetisch, ohne Netz
 
 Schreibt nie in den Shop; einzige Datei: dropship/neuimport-bild-2212/ledger.tsv (id, Zeit, Titel-Prüfsumme, Stand, Befunde, Titel; die letzte Zeile je id gilt).
+Seit 22.12.2026 fragt der Importer selbst vor dem Anlegen (automation/lib/bild_frage.mjs): Ware mit Tag bild-geprueft wird hier übersprungen, bild-pruefen und bild-ungeprueft kommen zuerst dran.
 Berichtigen: neuimport_titel.py-Funktionen (Titel, SEO, Alt-Texte) und beschreibung_ersetzen.py, Muster dropship/neuimport-bild-2212/korrektur.py.
 Exit: 0 keine offenen Befunde · 1 offene Befunde · 2 unklar (Shop nicht erreichbar) · 3 Bildteil ausgefallen (Produkte warten auf Sichtung)
 """
@@ -354,20 +355,25 @@ Q_DETAIL = "query NBD($i:[ID!]!){nodes(ids:$i){... on Product{id title status ta
 Q_STAND = "query NBS($i:[ID!]!){nodes(ids:$i){... on Product{id title status}}}"
 
 
+ZUERST = {"bild-pruefen", "bild-ungeprueft"}    # vom Importer (lib/bild_frage.mjs) als unsicher markiert; «bild-geprueft» = dort schon am Bild geprüft, hier übersprungen
+
+
 def ist_cj(n):
     return (((n.get("variants") or {}).get("nodes") or [{}])[0].get("sku") or "").upper().startswith("CJ") or "cj-real" in n["tags"]
 
 
 def kandidaten(gql, tage, fertig, maxn):
-    """→ (Liste, Zahl der weiteren wartenden). Älteste zuerst: sonst fiele ein Produkt aus dem Fenster, bevor es an der Reihe ist."""
+    """→ (Liste, Zahl der weiteren wartenden). Erst die im Import unsicheren, dann älteste zuerst: sonst fiele ein Produkt aus dem Fenster, bevor es an der Reihe ist."""
     ab = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=tage)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    ids, c = [], None
+    ids, zuerst, c = [], set(), None
     while True:
         r = gql(Q_NEU, {"q": f"status:active created_at:>='{ab}'", "c": c})["products"]
-        ids += [n["id"] for n in r["nodes"] if n["id"].split("/")[-1] not in fertig and not any(POD.match(t) for t in n["tags"])]
+        ids += [n["id"] for n in r["nodes"] if n["id"].split("/")[-1] not in fertig and not any(POD.match(t) for t in n["tags"]) and "bild-geprueft" not in n["tags"]]
+        zuerst |= {n["id"] for n in r["nodes"] if ZUERST & set(n["tags"])}
         if not r["pageInfo"]["hasNextPage"]:
             break
         c = r["pageInfo"]["endCursor"]
+    ids.sort(key=lambda i: i not in zuerst)      # stabil: innerhalb der Gruppe bleibt älteste zuerst
     aus, a = [], 0
     while a < len(ids) and len(aus) < maxn:
         teil = ids[a:a + min(50, maxn - len(aus))]
@@ -619,6 +625,8 @@ def pruefe_ablauf(mod):
         ok("verlorene Anfrage: kein Ledgereintrag, wartet", "9" not in mod.ledger_lesen(pf) and "1 warten" in a)
         rc, a = los(S, gut, laufzeit=-1)
         ok("Laufzeit um: nichts geprüft", rc == 3 and a.startswith("⚠️") and "0 geprüft" in a and "nichts geprüft" in a and "9" not in mod.ledger_lesen(pf))
+    S = Shop([prod(1, "Hose"), prod(2, "Tasse", tags=["bild-geprueft"]), prod(3, "Rock", tags=["bild-pruefen"]), prod(4, "Schal", tags=["bild-ungeprueft"])])
+    ok("im Import geprüfte Ware übersprungen, unsichere zuerst", [x["id"] for x in mod.kandidaten(S, 3, set(), 99)[0]] == ["3", "4", "1"])
     ok("Zeile ruhig", mod.zeile(5, 0, 0, 0, 0, "", []).startswith("NEUIMPORT-BILD: 5 geprüft"))
     return bad
 
@@ -628,7 +636,7 @@ def selbsttest():
     a, b = pruefe_mechanik(mod), pruefe_ablauf(mod)
     for x in a + b:
         print("✗", x)
-    n = 2 * len(json.load(open(FAELLE, encoding="utf-8"))) + 48 + 47
+    n = 2 * len(json.load(open(FAELLE, encoding="utf-8"))) + 48 + 48
     print(f"SELBSTTEST {n - len(a) - len(b)}/{n}")
     return 1 if a or b else 0
 
@@ -677,7 +685,9 @@ MUTATIONEN = [
     ("Zähler läuft über Tage", 'if d.get("tag") == tag else 0', "if d else 0"),
     ("Ausfall verschwiegen", "ausfall[0] = ausfall[0] or str(e)[:120]", "pass"),
     ("Zeitende egal", "if ausfall[0] or uhr() > bis:", "if ausfall[0]:"),
-    ("Druckware mitgeprüft", " and not any(POD.match(t) for t in n[\"tags\"])]", "]"),
+    ("Druckware mitgeprüft", " and not any(POD.match(t) for t in n[\"tags\"]) and \"bild", " and \"bild"),
+    ("im Import geprüfte Ware nochmals", " and \"bild-geprueft\" not in n[\"tags\"]]", "]"),
+    ("unsichere nicht zuerst", "    ids.sort(key=lambda i: i not in zuerst)", "    pass"),
     ("fremder Lieferant mitgeprüft", " and ist_cj(n):", ":"),
     ("Deckel weg", "teil = ids[a:a + min(50, maxn - len(aus))]", "teil = ids[a:]"),
     ("Rest verschwiegen", "return aus, len(ids) - a", "return aus, 0"),

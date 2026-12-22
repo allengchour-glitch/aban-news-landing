@@ -79,6 +79,7 @@ import { istErotikCj, erotikTor } from './erotik_regel.mjs';   // 21.12.2026: Er
 import { steckerTor } from './lib/stecker_ch.mjs';   // 22.12.2026: US/UK/AU/CN…-Stecker gar nicht anlegen, EU zuerst (data/stecker_ch_regel.json)
 import { silberSperre } from './lib/silber_tor.mjs';   // 21.12.2026: Silber-Feingehalt («925», «S925», «Sterling») = bis zur Antwort der Edelmetallkontrolle nicht anlegen (dropship/SILBER-STAU-2112.md)
 import { datenblattTor, melden as datenblattMelden } from './lib/datenblatt_tor.mjs';   // 22.12.2026: Gefahr, die nur im CJ-Datenblatt steht (Mithören, Sägeblatt am Winkelschleifer, Peroxid > 0,1 %, Kindersitz …) = nicht anlegen (data/datenblatt_regel.json, dropship/datenblatt-2212/)
+import { bildFrage, bildFrei, bildTitelTor } from './lib/bild_frage.mjs';   // 22.12.2026: Bildfrage vor der Texterzeugung (Ware, fremde Marke, Tarnkamera), Titel gegen das Foto; aus mit BILD_FRAGE=0 oder dropship/_bild_frage_aus.txt
 import { einwortTor, istEinwort, melden as einwortMelden } from './lib/einwort_tor.mjs';   // 22.12.2026: Ein-Wort-/Platzhalter-Titel («Schuhe», «Produkt 12») → ein zweiter Text-Versuch mit Datenblatt, sonst überspringen
 import { uhrenTags } from './lib/uhren_titel.mjs';
 import { genderAusTitel } from './lib/gender_titel.mjs';   // 16.12.2026: Google-Geschlecht aus dem Titel (Python-Zwilling gender_aus_titel.geschlecht_mode)   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
@@ -739,6 +740,7 @@ for(const [cat,label] of grp.cats){
  let letzteSeite=startSeite, zeigerBehalten=false;
  for(let page=startSeite;page<startSeite+MAXPAGE && total<CAP && got<perCat && !kiLeer;page++){
   // 27.11.2026: Text-KI leer → keine CJ-Abfragen (jede verworfene Detailabfrage kostet 10 Punkte und kommt später doppelt)
+  if(!bildFrei()){ kiLeer=true; if(page===startSeite) zeigerBehalten=true; console.log('PAUSE: Text-KI wartet — kein Gratis-Bildmodell frei, keine CJ-Abfrage'); break; }   // 👁️ 22.12.2026
   if(!kontingentFrei()){ kiLeer=true; if(page===startSeite) zeigerBehalten=true; console.log('PAUSE: Text-KI leer — keine CJ-Abfrage'); break; }
   letzteSeite=page;
   const WH=(process.env.WAREHOUSE||'').trim(); // EU-Lager-Filter (z.B. DE) — User 2026-07-07 «cj sachen aus eu lager»
@@ -786,6 +788,7 @@ for(const [cat,label] of grp.cats){
    // 03.12.2026 (Landeseiten-QA B04): DIY_PRODUCT bewusst NICHT mehr — CJ-Personalisierungsware (Foto/Name/Gravur), der Shop hat keinen Eingabeweg und cj_order_engine gibt keinen Wunsch an CJ weiter.
    const pt=p.productType||''; if(pt&&pt!=='ORDINARY_PRODUCT')continue;
    const FAST=process.env.FAST==='1';
+   if(!bildFrei()){ kiLeer=true; zeigerBehalten=true; console.log('PAUSE: Text-KI wartet — kein Gratis-Bildmodell frei, keine CJ-Abfrage'); break; }   // 👁️ 22.12.2026
    if(!FAST && !kontingentFrei()){ kiLeer=true; zeigerBehalten=true; console.log('PAUSE: Text-KI leer — keine CJ-Abfrage'); break; }
    let d, imgs;
    if(FAST){ // GRENZE-ÜBERWINDEN: kein product/query → ~30× weniger CJ-Calls. Einzelbild aus Liste.
@@ -807,7 +810,12 @@ for(const [cat,label] of grp.cats){
      if(db){ console.log('  ⛔ skip(datenblatt)', db.regel, '|', nm.slice(0,60), '|', db.stelle.slice(0,90)); if(!DRY){ datenblattMelden('cj_category_fill',p.pid,db,nm); fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; } }
    // 04.10.2026: CJ-Kategorie mitgeben — der Texter sieht kein Bild; «Down Jackets» verhindert «Kissenmantel» (Sichtprüfung 1'645 Neuimporte: 221 falsche Warenwörter).
    const katVoll=[grp.kat, d.categoryName||p.categoryName||''].filter(Boolean).join(' · CJ-Kategorie: ');
-   let g=await gemini(nm,feats,katVoll); await sleep(GSLEEP);
+   // 👁️ 22.12.2026 Bildfrage (automation/lib/bild_frage.mjs) VOR dem Text: fremde Marke/Tarnkamera auf dem Bild → nicht anlegen; kein Bildurteil → wenige mit Tag, sonst vertagt (ohne Ledger).
+   const bf=await bildFrage({imgs, nameEn:nm, d, kat:d.categoryName||p.categoryName||'', feats, importer:'cj_category_fill', pid:p.pid, dry:DRY});
+   if(bf.status==='sperre'){ if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+   if(bf.status==='vertagt'){ if(!bildFrei()) zeigerBehalten=true; continue; }   // Seite bleibt stehen, sonst wäre die vertagte Ware bis zum nächsten Durchgang weg
+   const katBild=katVoll+bf.fakten;   // Fakten vom Foto reisen mit der Kategorie durch alle Text-Versuche (auch Einwort- und Grammatik-Tor)
+   let g=await gemini(nm,feats,katBild); await sleep(GSLEEP);
    if(!g){console.log('  skip(gemini)',nm.slice(0,30));continue;}
    // Marken-Filter (14.08.2026): CJ-Listings schreiben «Chanel style» in Name/Features, die
    // Übersetzung übernimmt es wörtlich. Ohne diesen Schnitt entstehen mit jedem Lauf neue
@@ -822,7 +830,7 @@ for(const [cat,label] of grp.cats){
    // Erst ein zweiter Übersetzungsversuch, dann übersprungen — KEIN Ledger-Eintrag, das Produkt
    // kommt in einer späteren Runde erneut dran (gleiches Verhalten wie skip(gemini)).
    if(echoVomLieferanten(g.title,nm)){
-    const g2=await gemini(nm,feats,katVoll); await sleep(GSLEEP);
+    const g2=await gemini(nm,feats,katBild); await sleep(GSLEEP);
     if(g2&&g2.title&&g2.html&&!echoVomLieferanten(g2.title,nm)){
      const m2=produktSaeubern(g2.title,g2.html);
      if(!m2.verdacht){ g.title=m2.title; g.html=m2.html; }
@@ -830,13 +838,18 @@ for(const [cat,label] of grp.cats){
     if(echoVomLieferanten(g.title,nm)){ console.log('  skip(titel-nicht-uebersetzt)',String(g.title).slice(0,50)); continue; }
    }
    // 🏷️ 22.12.2026 Einwort-Tor (automation/lib/einwort_tor.mjs): «Schuhe», «Kleidungsstück» → ein zweiter Versuch mit Datenblatt, sonst überspringen + melden.
-   { const et=await einwortTor({g, nameEn:nm, d, feats, kat:katVoll, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
+   { const et=await einwortTor({g, nameEn:nm, d, feats, kat:katBild, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
        saeubern:(x)=>{const m3=produktSaeubern(x.title,x.html); return m3.verdacht||markeAlsWare(m3.title)||echoVomLieferanten(m3.title,nm)?null:{...x,title:m3.title,html:m3.html};}});
      if(!et.ok){ console.log('  skip(einwort-titel)',et.titel.slice(0,40),'|',nm.slice(0,50)); if(!DRY&&einwortMelden(p.pid,et.titel,nm)){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
      if(et.nachgebessert){ console.log('  🏷️ einwort-titel nachgebessert:',String(g.title).slice(0,30),'→',String(et.g.title).slice(0,60)); g=et.g; } }
    // 🔤 22.12.2026 Grammatik-Tor (automation/lib/titel_grammatik_tor.mjs): sichere Genus-/Kasusfehler + englischer Rest; verwirft nie.
-   g=await grammatikTor({g, nameEn:nm, feats, kat:katVoll, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;}, gut:(x)=>!istEinwort(x),
+   g=await grammatikTor({g, nameEn:nm, feats, kat:katBild, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;}, gut:(x)=>!istEinwort(x),
      saeubern:(x)=>{const m4=produktSaeubern(x.title,x.html); return m4.verdacht||markeAlsWare(m4.title)||echoVomLieferanten(m4.title,nm)?null:{...x,title:m4.title,html:m4.html};}});
+   // 👁️ 22.12.2026 Titel gegen das Foto: Widerspruch → ein neuer Text, bleibt die Warenart falsch → nicht anlegen (Zeile in dropship/_bild_frage.tsv).
+   { const bt=await bildTitelTor({bf, g, nameEn:nm, feats, kat:katBild, erzeugen:async(...a)=>{const x=await gemini(...a); await sleep(GSLEEP); return x;},
+       saeubern:(x)=>{const m5=produktSaeubern(x.title,x.html); return m5.verdacht||markeAlsWare(m5.title)||echoVomLieferanten(m5.title,nm)||istEinwort(m5.title)?null:{...x,title:m5.title,html:m5.html};}});
+     if(!bt.ok){ if(!DRY){ fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); } continue; }
+     g=bt.g; }
    // ß→ss (15.08.2026): Übersetzer liefern bundesdeutsches ß, ein CH-Shop schreibt ss.
    // Quelle hier; Backfill für den Altbestand: automation/ss_statt_scharf_s.py
    // 📦 STÜCKZAHL AUS DEM LIEFERANTENNAMEN (22.08.2026). CJ schreibt die Menge in den
@@ -1050,6 +1063,7 @@ for(const [cat,label] of grp.cats){
    // hier, NACH allen Tag-Filtern, und in tagsFinal selbst (die Nachschreibe-Pfade unten bauen auf tagsFinal auf).
    // Bestand-Wächter: automation/cj_real_luecke.py (prüft auch per Selbsttest, dass diese Zeile hier steht).
    if(variants.some(v=>/^CJ/i.test(v?.inventoryItem?.sku||'')) && !tagsFinal.includes('cj-real')) tagsFinal=[...tagsFinal,'cj-real'];
+   if(bf.tags.length) tagsFinal=[...tagsFinal,...bf.tags];   // 👁️ bild-geprueft / bild-pruefen / bild-ungeprueft (liest neuimport_bildabgleich.py)
    // 🧴 05.12.2026: Desinfektions-/Sterilisationsgeräte (UV-C, Ozon, Keimtötung) = Biozid-Aussage → beide Tags schon beim Anlegen und nur Onlineshop + Shop (unten am publishVerified).
    // Regel EINMAL: data/desinfektion_regel.json über cat_tags.istDesinfektion; Bestand-Wächter google_sperrtags_durchsetzen.py; Klasse dropship/DESINFEKTION-KLASSE-0512.md.
    // Urteil aus Titel + englischem CJ-Namen wie in cj_sku_import.
