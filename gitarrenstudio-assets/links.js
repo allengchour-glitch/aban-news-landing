@@ -225,14 +225,98 @@ for(const [saite,bund,drehung,grund,mitte,spitze,x,y] of [
   q.push(x,y);
   data.poses['s'+saite+'b'+bund]=q;
 }
+// Zwei weitere Handlagen mit festem Daumen. Pro Saite sind Startbund,
+// Handversatz X/Y sowie je Finger zwei Sätze absoluter Winkel hinterlegt.
+// Die ersten vier Winkel treffen die Saite. Die nächsten vier stellen
+// dieselbe Kuppe knapp 3 mm über ihren Bund, bereit für den nächsten Ton.
+// Alle Winkel sind auf die schmaler werdenden Bundabstände kalibriert.
+const maxBund=12;
+for(const [saite,erster,x,y,...finger] of [
+  [1,6,-15.61,-0.8,
+    [1.79465,48.97649,-55.71346,-95.91666, 1.79465,52.84688,-51.31113,-94.22622],
+    [-0.73692,49.42758,-59.60047,-108.13974, -0.73693,53.4083,-55.39677,-106.82289],
+    [-2.64518,57.21628,-38.98754,-94.25565, -2.64518,60.54408,-34.01741,-93.26245]],
+  [2,6,-15.61,-0.56,
+    [1.5863,46.24988,-48.75161,-91.34759, 1.5863,49.76639,-44.8833,-89.65517],
+    [-0.64352,48.21203,-54.26446,-100.93573, -0.64352,51.82937,-50.35584,-99.77082],
+    [-2.31849,53.58445,-33.48364,-88.13788, -2.31849,56.73254,-29.14332,-86.81167]],
+  [3,6,-15.61,-0.46,
+    [1.38591,42.16562,-40.36342,-85.20527, 1.38591,45.33663,-37.04237,-83.52247],
+    [-0.55626,45.09914,-46.60196,-94.68196, -0.55626,48.38295,-43.22595,-93.43384],
+    [-2.01276,48.44296,-26.80436,-80.36083, -2.01276,51.37665,-23.13633,-78.79234]],
+  [4,6,-15.61,-0.26,
+    [1.25013,37.95962,-33.06236,-79.55395, 1.25013,40.89947,-30.14935,-77.88513],
+    [-0.49802,41.79395,-40.25184,-89.0052, -0.49802,44.84914,-37.27625,-87.71113],
+    [-1.80685,43.41316,-21.16482,-72.97572, -1.80685,46.18689,-18.00465,-71.29297]],
+  [5,6,-15.61,-0.04,
+    [1.1419,33.23016,-25.7791,-73.4171, 1.1419,35.99658,-23.22572,-71.7715],
+    [-0.45219,38.03654,-34.09791,-83.2059, -0.45219,40.90939,-31.46443,-81.89825],
+    [-1.64403,37.86117,-15.61595,-65.05256, -1.64403,40.50298,-12.89218,-63.32713]],
+  [6,6,-15.61,0.28,
+    [1.06525,28.60585,-19.33802,-67.63878, 1.06525,31.26716,-17.07517,-66.02875],
+    [-0.41991,34.37954,-28.80131,-78.0832, -0.41991,37.12843,-26.43027,-76.78726],
+    [-1.52848,29.3955,-3.76102,-62.65831, -1.52848,31.93704,-1.40998,-60.93084]],
+  [1,9,-22.42,-0.6,
+    [10.11931,49.68907,-57.7942,-97.40522, 10.1193,53.68925,-53.22663,-95.68706],
+    [2.42683,48.71104,-60.55192,-114.19177, 2.42683,52.83706,-56.36995,-112.708],
+    [-5.49334,59.62292,-42.86276,-97.05494, -5.49334,63.12273,-37.46826,-96.25017],
+    [-2.78803,63.47883,-14.83552,-56.38847, -2.78803,66.61302,-9.82484,-53.14839]],
+  [2,9,-22.42,-0.46,
+    [8.63927,46.49814,-49.29737,-91.81254, 8.63927,50.04257,-45.39042,-90.11491],
+    [2.0354,48.64952,-55.49176,-101.77987, 2.0354,52.33184,-51.50187,-100.61114],
+    [-4.61556,55.12339,-35.63853,-90.02753, -4.61556,58.35254,-31.08118,-88.78135],
+    [-2.38672,53.99331,-8.27762,-47.47581, -2.38672,56.80776,-4.28907,-44.17184]],
+  [3,9,-22.42,-0.46,
+    [7.3482,41.67541,-39.50763,-84.43985, 7.3482,44.81554,-36.24316,-82.75651],
+    [1.70681,44.97432,-46.34623,-94.47625, 1.70681,48.24787,-42.98655,-93.22698],
+    [-3.88197,48.97868,-27.44408,-81.07396, -3.88197,51.93188,-23.717,-79.5213]],
+  [4,9,-22.42,-0.26,
+    [6.59064,37.14602,-31.85843,-78.27373, 6.59064,40.0519,-29.01932,-76.60564],
+    [1.51785,41.42338,-39.62432,-88.42661, 1.51785,44.45806,-36.68609,-87.13061],
+    [-3.45796,43.61098,-21.36967,-73.25431, -3.45796,46.3901,-18.19203,-71.57415]],
+  [5,9,-22.42,-0.04,
+    [5.99068,31.99393,-24.2347,-71.38487, 5.99067,34.72778,-21.77326,-69.74558],
+    [1.37056,37.34921,-33.10929,-82.14407, 1.37056,40.19621,-30.53108,-80.83652],
+    [-3.12695,37.65477,-15.43269,-64.7511, -3.12695,40.29285,-12.72374,-63.02512]],
+  [6,9,-22.42,0.28,
+    [5.56315,26.45876,-16.35403,-65.43595, 5.56315,29.08994,-14.20567,-63.85037],
+    [1.2665,33.30699,-27.45679,-76.39709, 1.2665,36.02848,-25.15868,-75.1063],
+    [-2.89208,28.40075,-2.59647,-61.84462, -2.89209,30.9401,-0.29703,-60.12018]]
+]){
+  const bereit=diskant.map((a,i)=>a+(bass[i]-a)*(saite-1)/5);
+  finger.forEach((werte,d)=>bereit.splice(4*d,4,...werte.slice(4)));
+  finger.forEach((werte,d)=>{
+    const q=bereit.slice();
+    q.splice(4*d,4,...werte.slice(0,4));
+    q.push(x,y);
+    data.poses['s'+saite+'b'+(erster+d)]=q;
+  });
+}
+// Auf den tieferen Saiten setzt der Ringfinger zum zwölften Bund um.
+// Der kleine Finger weicht zur Seite, die Hand folgt dem kürzeren Weg.
+for(const [saite,drehung,grund,mitte,spitze,x,y] of [
+  [3,5.21488,46.86826,-25.11574,-77.62272,-23.48,-0.46],
+  [4,4.66115,41.43394,-19.39517,-69.53329,-23.48,-0.26],
+  [5,4.22424,32.29934,-6.84201,-66.19039,-23.48,-0.04],
+  [6,3.05651,25.10188,2.10892,-61.05059,-23.6,0.36]
+]){
+  const q=data.poses['s'+saite+'b11'].slice();
+  q.splice(8,5,drehung,grund,mitte,spitze,6);
+  q[16]=x;q[17]=y;
+  data.poses['s'+saite+'b12']=q;
+}
 function einzel(saite,bund){
-  if(!Number.isInteger(saite)||saite<1||saite>6||!Number.isInteger(bund)||bund<0||bund>5)return null;
+  if(!Number.isInteger(saite)||saite<1||saite>6||!Number.isInteger(bund)||bund<0||bund>maxBund)return null;
   const code='s'+saite+'b'+bund;
   if(data.poses[code])return code;
   const alt=(saite===1?'p':'h')+bund;
   return saite<=2&&data.poses[alt]?alt:null;
 }
-const einzelcode=/^(?:[ph][0135]|s[1-6]b[0-5])$/;
+const einzelcode=/^(?:[ph][0135]|s[1-6]b(?:[0-9]|1[0-2]))$/;
+// Das Netz trägt seine Kameraeinstellung über eine schwache Referenz.
+// Dieselbe Phase ergibt bei Vorlauf, Rücklauf und Zeitlupe dasselbe Bild.
+const ausschnitte=new WeakMap();
+const ausschnitt=netz=>ausschnitte.get(netz);
 const auflage=new Map(Object.values(data.poses).map(q=>[
   q,kuppen.map((_,d)=>abheben(d,q.slice(d*4+1,d*4+4).map(v=>v*rad)))
 ]));
@@ -240,10 +324,13 @@ function pose(from,to,phase,abstand=0,locker=0){
   const a=data.poses[from]||data.poses.R,b=data.poses[to]||data.poses.R;
   const t=a===b?1:Math.max(0,Math.min(1,Number.isFinite(phase)?phase:1));
   const solo=einzelcode.test(from)&&einzelcode.test(to);
-  const travel=solo?gleiten((t-.08)/.84):gleiten((t-.135)/.73);
+  const weit=Math.abs(a[16]-b[16])>8;
+  const travel=solo&&!weit?gleiten((t-.08)/.84):gleiten((t-.135)/.73);
+  const anker=solo&&a[16]<-10&&a[16]===b[16]&&a[17]===b[17]&&from[1]===to[1];
   // Nur Loslassen bzw. Aufsetzen am ersten Bund. Der restliche Griff
   // bleibt hier in Ruhe. Beim Lagenwechsel löst sich die Hand zuerst.
-  const tap=solo&&from.slice(0,-1)===to.slice(0,-1)&&Number(from.at(-1))+Number(to.at(-1))===1;
+  const tap=solo&&from.length===to.length&&from.length<5&&from.slice(0,-1)===to.slice(0,-1)&&
+    Number(from.at(-1))+Number(to.at(-1))===1;
   const daempfen=from==='M'||to==='M';
   const frei=from==='M'&&to==='M'?Math.max(-1,Math.min(1,locker)):0;
   const move=i=>a[i]+(b[i]-a[i])*travel;
@@ -261,8 +348,10 @@ function pose(from,to,phase,abstand=0,locker=0){
     const versatz=(digit-1)*(daempfen?.042:solo?.012:.024);
     const loesen=from==='M'?-versatz:versatz,anlegen=to==='M'?versatz:-versatz;
     const rand=solo?.085:.135;
-    const beginn=tap?(from.endsWith('0')?.27:.03):rand+loesen;
-    const dauer=tap?.69:1-2*rand+anlegen-loesen;
+    // In derselben Lage hebt nur der bisherige Finger ab. Die anderen
+    // verharren am Platz, während die Zielkuppe zeitversetzt aufsetzt.
+    const beginn=anker?(auflage.get(a)[digit]<1.2?.08:.26):tap?(from.endsWith('0')?.27:.03):rand+loesen;
+    const dauer=anker?.66:tap?.69:1-2*rand+anlegen-loesen;
     const s=gleiten((t-beginn)/dauer);
     // Der vierte Finger federt frei mit. Die drei Kontaktfinger halten
     // ihre genaue Höhe, damit bei einem Kick kein Bundton entsteht.
@@ -271,7 +360,7 @@ function pose(from,to,phase,abstand=0,locker=0){
     let yaw=rad*angle(0,s);
     // Das Endglied folgt dem Grundgelenk um wenige Millisekunden.
     // Alle Bahnen hängen direkt von der Audiouhr ab, auch in Zeitlupe.
-    const nachlauf=tap?0:solo?.009:.014;
+    const nachlauf=tap||anker?0:solo?.009:.014;
     const w=[0,1,2].map(k=>rad*angle(k+1,gleiten((t-beginn+(1-k)*nachlauf)/dauer)));
     // Gemeinsame Grifffinger bleiben beim Wechsel auf der Saite.
     // Das betrifft Am ↔ C und Em ↔ E-Dur, auch in der Zeitlupe.
@@ -281,13 +370,14 @@ function pose(from,to,phase,abstand=0,locker=0){
     if(digit===1&&from==='R'&&to==='R'){
       const hub=.38*smooth(abstand)*rad;
       w[0]+=12*hub;w[1]+=5.5*hub;w[2]+=4.5*hub;
-    }else if(!bleibt&&!tap&&t>0&&t<1){
+    }else if(!bleibt&&!tap&&!anker&&t>0&&t<1){
       const vorher=auflage.get(a)[digit],nachher=auflage.get(b)[digit];
       // Erst den Druck lösen, dann die Lage wechseln und senkrecht
       // aufsetzen. Beim Solo reichen gut zwei Millimeter Saitenabstand.
       const freiheit=Math.min(vorher,nachher)>1.25?1.24:solo?1.34:daempfen?1.49:1.42;
-      const hoch=gleiten((t-Math.max(0,loesen))/.36);
-      const runter=gleiten((1-t+Math.min(0,anlegen))/.36);
+      const hubzeit=weit?.27:.36;
+      const hoch=gleiten((t-Math.max(0,loesen))/hubzeit);
+      const runter=gleiten((1-t+Math.min(0,anlegen))/hubzeit);
       const minimum=freiheit-(1-hoch)*Math.max(0,freiheit-vorher)
         -(1-runter)*Math.max(0,freiheit-nachher)+.14*s*(1-s);
       abheben(digit,w,minimum,Math.min(1.2,Math.abs(vorher-nachher))*s*(1-s));
@@ -325,9 +415,16 @@ function pose(from,to,phase,abstand=0,locker=0){
       }
     }
   }
+  // Der Blick bewegt sich schon kurz vor der Hand und läuft nach dem
+  // Ankommen weich aus. Der kleine Zoom gibt weiten Sprüngen mehr Raum.
+  if(a[16]<-10||b[16]<-10){
+    const u=gleiten(t);
+    const lage=q=>q[16]<-10?59.25+q[16]:null;
+    ausschnitte.set(v,{von:lage(a),nach:lage(b),u,breite:4*u*(1-u)*Math.abs(b[16]-a[16])});
+  }
   return modellieren(v,true);
 }
-window.Links={pose,anatomie,modellieren,einzel};
+window.Links={pose,anatomie,modellieren,einzel,maxBund,ausschnitt};
 })(window);
 
 /* MIT License

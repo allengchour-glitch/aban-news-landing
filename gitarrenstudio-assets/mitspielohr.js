@@ -133,6 +133,129 @@ window.MitspielOhr=(()=>{
     return {art:'griff',name:k.name,tab:k.tab};
   }
 
+  // Relative Pegel in dB. Zuerst 14 Frequenzbänder, dann 7 Zeitabschnitte.
+  // Mittelwerte aus den je vier CC0-Aufnahmen in korpus.js und studioklang.js.
+  // Dunkle und helle Varianten haben teils eigene Mittelwerte. Der leise
+  // Tap (g) bleibt als Vergleich im Satz, damit er keinen Kick auslöst.
+  const schlagNamen={K:'Kick',T:'Tap',N:'Snare',S:'Slap',X:'Snap'};
+  const muster={
+    K:[
+      [-13,-8,-4,-4,-6,-8,-10,-11,-16,-20,-24,-27,-29,-33,-11,-4,-5,-7,-16,-19,-26],
+      [-15,-11,-6,-5,-6,-6,-6,-8,-13,-17,-21,-24,-26,-29,-7,-4,-6,-9,-17,-19,-25],
+      [-7,-3,-5,-7,-9,-9,-10,-13,-17,-20,-23,-25,-27,-31,-12,-8,-5,-6,-10,-14,-17],
+      [-7,-3,-3,-6,-8,-11,-13,-16,-19,-22,-24,-25,-27,-31,-15,-8,-4,-6,-9,-15,-19]
+    ],
+    T:[
+      [-20,-17,-12,-10,-8,-4,-2,-6,-11,-14,-17,-20,-23,-26,-6,-3,-7,-9,-15,-18,-25],
+      [-16,-13,-7,-6,-5,-4,-5,-9,-13,-16,-18,-21,-24,-28,-5,-6,-6,-10,-13,-17,-23],
+      [-24,-21,-18,-14,-10,-5,-2,-4,-9,-12,-14,-17,-19,-22,-5,-4,-7,-11,-17,-24,-34],
+      [-22,-18,-15,-11,-7,-3,-3,-6,-11,-12,-14,-16,-20,-24,-5,-5,-6,-11,-16,-24,-33]
+    ],
+    g:[
+      [-19,-16,-12,-7,-6,-6,-3,-7,-11,-15,-19,-22,-25,-29,-6,-6,-5,-10,-13,-21,-24],
+      [-16,-12,-7,-5,-4,-7,-8,-9,-11,-15,-19,-22,-26,-30,-4,-5,-6,-12,-17,-21,-25],
+      [-18,-14,-9,-5,-4,-6,-6,-8,-10,-14,-18,-21,-25,-29,-6,-4,-6,-12,-19,-28,-35]
+    ],
+    N:[
+      [-19,-14,-9,-9,-8,-5,-3,-7,-10,-13,-14,-15,-17,-20,-9,-7,-5,-6,-10,-16,-19],
+      [-20,-15,-10,-9,-7,-5,-5,-8,-10,-11,-10,-10,-12,-16,-7,-6,-6,-7,-12,-20,-25]
+    ],
+    S:[
+      [-21,-17,-12,-8,-6,-5,-5,-5,-8,-11,-13,-16,-17,-19,-13,-12,-8,-5,-6,-15,-21],
+      [-19,-15,-10,-5,-6,-7,-7,-8,-10,-9,-10,-12,-12,-14,-7,-8,-6,-5,-10,-21,-29]
+    ],
+    X:[
+      [-18,-14,-10,-4,-4,-7,-8,-7,-9,-10,-13,-16,-18,-20,-5,-8,-4,-10,-15,-19,-25],
+      [-20,-17,-12,-6,-6,-8,-9,-7,-9,-8,-11,-11,-11,-13,-5,-6,-5,-10,-16,-21,-28]
+    ]
+  };
+
+  // Ein isolierter Anschlag in Mono, mit mindestens 96 ms ab dem Kontakt.
+  // Der Gesamtpegel entscheidet nicht über die Spielart.
+  function schlag(x,rate){
+    return impuls(x,rate)?.k||null;
+  }
+
+  // Ein tiefer Vokal kann ein ähnliches Spektrum haben wie der Kick.
+  // Sein Anfang schwingt jedoch schon regelmässig, bevor er abklingt.
+  function stimmhaft(y,rate){
+    const bis=Math.floor(rate*.036),schritt=Math.max(1,Math.round(rate/12000));
+    for(let lag=Math.floor(rate/260);lag<rate/65;lag+=schritt){
+      let produkt=0,summe=0;
+      for(let i=0;i+lag<bis;i+=schritt){
+        const a=y[i],b=y[i+lag];
+        produkt+=2*a*b;
+        summe+=a*a+b*b;
+      }
+      if(produkt>.67*summe)return true;
+    }
+    return false;
+  }
+
+  function impuls(x,rate){
+    if(!(x instanceof Float32Array)||!Number.isFinite(rate)||rate<16000||rate>192000)return null;
+    const n=Math.round(rate*.096);
+    if(x.length<n)return null;
+    let spitze=0,maximum=0;
+    for(let i=0;i<x.length;i++){
+      const a=Math.abs(x[i]);
+      if(!Number.isFinite(a))return null;
+      if(a>spitze){spitze=a;maximum=i;}
+    }
+    if(spitze<.012)return null;
+    let start=Math.max(0,maximum-Math.round(rate*.055));
+    while(Math.abs(x[start])<spitze*.08)start++;
+    if(start+n>x.length)return null;
+    const y=x.subarray(start,start+n),gesamt=energie(y)*n;
+    if(gesamt<n*.000004)return null;
+    const log=e=>Math.round(10*Math.log10(e/gesamt+1e-12));
+    const verlauf=[];
+    let von=0;
+    for(const ms of [4,9,17,29,48,70,96]){
+      const bis=Math.round(ms*rate/1000);
+      let e=0;
+      for(let j=von;j<bis;j++)e+=y[j]*y[j];
+      verlauf.push(log(e));
+      von=bis;
+    }
+    // Stehende Töne, Klicks und kontinuierliche Begleitung ausblenden.
+    if(verlauf[6]>-13||verlauf[2]<-16||verlauf[0]<-22)return null;
+    const profil=[];
+    let fehlend=0;
+    for(const hz of [80,110,155,220,310,440,620,880,1240,1760,2480,3520,4960,7040]){
+      // Bei 16 kHz würde die oberste Messung zu nahe an der Nyquist-Grenze liegen.
+      if(hz>rate/3){profil.push(null);fehlend++;continue;}
+      // Bandpass mit konstanter relativer Breite.
+      const w=2*Math.PI*hz/rate,alpha=Math.sin(w)/4.6;
+      const b=alpha/(1+alpha),d=2*Math.cos(w)/(1+alpha),e=(alpha-1)/(1+alpha);
+      let p=0,q=0,summe=0;
+      for(let j=0;j<n;j++){
+        const z=b*(y[j]-(j<2?0:y[j-2]))+d*p+e*q;
+        q=p;p=z;summe+=z*z;
+      }
+      profil.push(log(summe));
+    }
+    profil.push(...verlauf);
+    const abstand=[];
+    for(const [code,varianten] of Object.entries(muster)){
+      let beste=Infinity;
+      for(const m of varianten){
+        let summe=0;
+        // Die ersten 4 ms hängen besonders vom Einblenden im Browser ab.
+        for(let j=0;j<m.length;j++){
+          if(profil[j]!==null)summe+=(m[j]-profil[j])**2*(j===14 ? .38 : 1);
+        }
+        beste=Math.min(beste,summe/(m.length-fehlend));
+      }
+      abstand.push({code,d:beste});
+    }
+    abstand.sort((a,b)=>a.d-b.d);
+    const [{code,d},zweite]=abstand;
+    if(!schlagNamen[code]||d>3.3||zweite.d<d*1.5||zweite.d-d<.85)return null;
+    if(code==='K'&&stimmhaft(y,rate))return null;
+    return {start,k:{art:'schlag',code,name:schlagNamen[code]}};
+  }
+
   function neu(rate){
     const block=Math.max(1,Math.round(rate*.003));
     const offen=[];
@@ -203,6 +326,16 @@ window.MitspielOhr=(()=>{
         const vor=energie(x.subarray(Math.max(0,start-n),start));
         const gewachsen=energie(y.subarray(0,n))>vor*1.05;
         const ueberlappt=zuletzt?.k.art==='ton'&&zeit-zuletzt.zeit<1.7&&start>=n&&klingtWeiter(x,start,rate,n);
+        // Die erste Flanke kann einige Millisekunden hinter dem Kontakt liegen.
+        const von=Math.max(0,start-Math.round(rate*.008));
+        const treffer=impuls(x.subarray(von,ende),rate);
+        if(treffer){
+          offen.shift();
+          const kontakt=Math.max(0,t-(x.length-von-treffer.start)/rate);
+          if(zuletzt&&kontakt-zuletzt.zeit<.085)continue;
+          zuletzt={k:treffer.k,zeit:kontakt};
+          return zuletzt;
+        }
         let k;
         if(ueberlappt){
           k=zunahme(x,start,rate,n);
@@ -224,5 +357,5 @@ window.MitspielOhr=(()=>{
     }
     return {schritt,reset};
   }
-  return Object.freeze({neu});
+  return Object.freeze({neu,schlag});
 })();

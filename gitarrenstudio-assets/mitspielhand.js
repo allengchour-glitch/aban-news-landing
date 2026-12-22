@@ -4,6 +4,7 @@ window.MitspielHand=(()=>{
   'use strict';
   const grad=x=>Math.max(0,Math.min(1,x));
   function lage(k){
+    if(k?.haltung)return lage(k.haltung);
     if(k?.art==='griff')return window.GriffTrainer?.form(k.name);
     if(k?.art==='schlag'&&/^[KTNSX]$/.test(k.code))return 'M';
     if(k?.art!=='ton'||!Number.isInteger(k.saite)||k.saite<1||k.saite>6)return null;
@@ -11,20 +12,20 @@ window.MitspielHand=(()=>{
   }
   function schlag(k){
     if(k?.art==='schlag')return k.code;
-    if(k?.art==='griff')return ['V','A','D'][[...k.tab].findIndex(b=>b!=='x')];
+    if(k?.art==='griff')return (k.auf?['v','a','d']:['V','A','D'])[[...k.tab].findIndex(b=>b!=='x')];
     return null;
   }
   function bewegung(k,n,seit,bis){
     const jetzt=schlag(k),dann=schlag(n),intervall=seit+bis;
     if(k?.art==='ton'){
       const verbunden=n?.art==='ton'&&intervall<=.52;
-      if(verbunden)return Rechts.zupfen({string:k.saite,nextString:n.saite},grad(seit/intervall),1);
+      if(verbunden)return Rechts.zupfen({string:k.saite,wechsel:k.wechsel,nextString:n.saite,nextWechsel:n.wechsel},grad(seit/intervall),1);
       const dauer=Math.min(.33,intervall*(dann?.67:.50));
-      if(seit<dauer)return Rechts.zupfen({string:k.saite,zu:dann,bis},grad(seit/dauer),1);
+      if(seit<dauer)return Rechts.zupfen({string:k.saite,wechsel:k.wechsel,zu:dann,bis},grad(seit/dauer),1);
     }
     if(n?.art==='ton'){
       const anlauf=Math.min(.17,intervall*(jetzt?.40:.5));
-      if(bis<anlauf)return Rechts.zupfen({string:n.saite,von:jetzt,seit,vorlauf:bis/anlauf},0,1);
+      if(bis<anlauf)return Rechts.zupfen({string:n.saite,wechsel:n.wechsel,von:jetzt,seit,vorlauf:bis/anlauf},0,1);
     }
     return Rechts.pose(jetzt,dann,seit,bis);
   }
@@ -34,14 +35,15 @@ window.MitspielHand=(()=>{
       if(alter<0)return;
       spur.bund[nr-1]=bund;
       spur.saiten[nr-1]=Math.max(.28,Math.exp(-3*alter));
-      if(alter<.66)klang.push({nr,bund,alter,solo});
+      if(alter<.66)klang.push({nr,bund,alter,solo,kraft:k.pegel??1});
     }
     if(k?.art==='ton')ton(k.saite,k.bund,seit,true);
     if(k?.art==='griff'){
       let versatz=0;
-      for(const [i,b] of [...k.tab].entries()){
-        if(b==='x')continue;
-        ton(6-i,+b,seit-versatz,false);
+      const reihe=Spieltechnik.griff(k);
+      if(k.auf)reihe.reverse();
+      for(const [nr,bund] of reihe){
+        ton(nr,bund,seit-versatz,false);
         versatz+=.015;
       }
     }
@@ -73,19 +75,20 @@ window.MitspielHand=(()=>{
       const seit=ab?jetzt-zeit:10,bis=ziel?Math.max(.0001,(vor?zeit:o.wechsel)-jetzt):10;
       // Bei bekannten Noten vor dem Anschlag umgreifen. Ein Live-Treffer
       // erhält denselben kurzen Anlauf ab dem Zeitpunkt der Erkennung.
-      const dauer=Math.min(o.anlauf||.18,(seit+bis)*.62);
+      const weg=Math.abs(((vor?o.vorher:ab)?.bund??2)-(ziel?.bund??2));
+      const dauer=Math.min(o.anlauf||(weg>=5?.26:.18),(seit+bis)*.62);
       const neu=ziel&&bis<dauer;
       const von=vor?lage(o.vorher)||'R':form||'R',nach=neu?(vor?form:lage(ziel)):von;
       const mix=neu?grad(1-bis/dauer):1;
       const anschlag={before:schlag(ab),after:schlag(ziel),since:seit,until:bis};
       const hand=bewegung(ab,ziel,seit,bis);
-      const u=seit/.078,accent=u*Math.exp(1-u);
+      const u=seit/.078,accent=u*Math.exp(1-u)*Math.min(1,ab?.pegel??1);
       const koerper={bewegung:ausdruck(ab,ziel,seit,bis,accent),time:jetzt,motionTime:jetzt,beat:jetzt,accent,stress:accent*.55,
-        solo:!o.halten&&aktiv?.art==='ton'&&(blick==='links'||blick==='ich'),
+        solo:!(o.halten||aktiv)?.haltung&&(o.halten||aktiv)?.art==='ton'&&(blick==='links'||blick==='ich'),
         playing:!!aktiv,idle:!aktiv,ziel:aktiv?.art==='schlag'?-.52:.79,continuous:true,
         snap:Rechts.snap(anschlag.before,anschlag.after,seit,bis)};
       platz.zeichnen({blick,von,nach,mix,...saiten(ab,seit),spiel:{hand,anschlag,koerper},
-        tippen:blick==='rechts'?null:o.tippen,fokus:o.fokus});
+        tippen:blick==='rechts'?null:o.tippen,fokus:o.fokus||(ab?.haltung?ab.saite:0)});
       return !!aktiv;
     }
     function schliessen(){if(offen)platz.freigeben();offen=false}

@@ -16,12 +16,13 @@ window.Griffziele=(()=>{
   const kuppe=[null,779,468,1627,1206];
   const solo=ton=>{
     if(!ton?.fret)return [];
-    const finger=Math.min(ton.fret,ton.string<=2?4:3);
+    const start=ton.fret>=9?9:ton.fret>=6?6:1;
+    const finger=Math.min(ton.fret-start+1,ton.string<=2?4:3);
     return [[finger,ton.string,ton.fret,kuppe[finger]]];
   };
   // Die Anzeige wird vor dem 3D-Modul geladen. Alle Einzelpositionen
   // sind dadurch schon beim ersten Bild und in der Zeitlupe verfügbar.
-  for(let saite=1;saite<=6;saite++)for(let bund=0;bund<=5;bund++){
+  for(let saite=1;saite<=6;saite++)for(let bund=0;bund<=12;bund++){
     const code=saite===1&&[0,1,3,5].includes(bund)?'p'+bund:
       saite===2&&[0,1,3].includes(bund)?'h'+bund:'s'+saite+'b'+bund;
     griffe[code]=bund?solo({string:saite,fret:bund}):[[0,saite,0]];
@@ -67,7 +68,7 @@ window.Saitenanzeige = canvas => {
     const start=griff?.length||0;
     if(code!==vorher||wahl!==einzeln){
       let note=window.SAITE.find(n=>n.pose===code);
-      if(!note&&/^s[1-6]b[0-5]$/.test(code)){
+      if(!note&&/^s[1-6]b/.test(code)&&Griffziele.griffe[code]){
         const [,string,fret]=Griffziele.griffe[code][0];
         const tonklasse=([0,4,11,7,2,9,4][string]+fret)%12;
         note={string,fret,name:['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'][tonklasse]};

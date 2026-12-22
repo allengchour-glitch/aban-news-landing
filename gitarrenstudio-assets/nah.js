@@ -2196,8 +2196,8 @@ function create(canvas){
        if(left){
          // Beim schnellen Lauf den fünften Bund und den Sattel im Bild
          // halten. Kein Kamerasprung beim Wechsel zwischen den Fingern.
-         span=options.solo?Math.max(16.6,8.2*aspect):Math.max(12.5,9.4*aspect);
-         centre=options.solo?[57.1,-2.25,1.3]:[59.5,-.8,1.3];
+         span=options.solo?Math.max(17.4,8.75*aspect):Math.max(12.5,9.4*aspect);
+         centre=options.solo?[57.1,-.82,1.3]:[59.5,-.8,1.3];
        }else if(options.solo){
          centre=[13.,-1.38,1.3];span=Math.max(11.4,8.5*aspect);
        }else if(options.tapLoop){
@@ -2214,12 +2214,23 @@ function create(canvas){
        yaw=-Math.PI+.39;pitch=Math.PI-.83;
        // Am fünften Bund die Kuppe unterhalb der Bedienelemente zeigen.
        if(options.solo){
-         centre=[56.7,makro?-1.8:-1.25,1.1];
-         span=makro?Math.max(17.2,8.3*aspect):Math.max(22.4,11.8*aspect);
+         centre=[56.85,makro?-.44:-.85,1.1];
+         span=makro?Math.max(18.6,9.8*aspect):Math.max(22.4,11.8*aspect);
        }else{
          centre=[59.,makro?-.25:-1.25,1.1];
          span=makro?Math.max(13.3,8.3*aspect):Math.max(20.6,11.8*aspect);
        }
+     }
+     // Bei hohen Lagen den Hals entlangfahren. Die Handbewegung liefert
+     // die Kameraphase auch beim Springen und bei halber Geschwindigkeit.
+     // Die Markierungen unten verwenden genau diese Blickachse.
+     const fahrt=left&&w.Links?.ausschnitt?.(leftXYZ);
+     if(fahrt){
+       const {von,nach,u,breite}=fahrt;
+       const anteil=(von===null?0:1-u)+(nach===null?0:u);
+       centre[0]=(von??centre[0])*(1-u)+(nach??centre[0])*u;
+       centre[1]+=(-.82-centre[1])*anteil;
+       span+=.32*breite;
      }
      const ziel=options.detail?.zoomziel?.(view);
      if(ziel){

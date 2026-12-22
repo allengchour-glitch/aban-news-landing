@@ -189,10 +189,13 @@ window.DanielCoach=(()=>{
     panel.scrollTop=0;
     const knoepfe=$('dcAuswahl');knoepfe.replaceChildren();
     const song=stueck();
-    const r=auf('stuecke')&&!$('musikraum').hidden&&!$('mrSpiel')?.hidden?
-      ['Original','Gitarrenvorschlag','Halbes Tempo','Griffbrett','Du dran','Zurück zum Kurs']:
+    const ueben=document.querySelector('#musikraum .weLek:not([hidden])');
+    const r=auf('stuecke')&&!$('musikraum').hidden&&ueben?
+      ['Ansatz','Kontakt','Ausklang','Wechsel erklären','Nächster Wechsel','Wiederholen']:
+      auf('stuecke')&&!$('musikraum').hidden&&!$('mrSpiel')?.hidden?
+      ['Original','Gitarrenvorschlag',...(!$('mrTraining')?.hidden?['Wechsel üben']:[]),'Halbes Tempo','Griffbrett','Du dran','Zurück zum Kurs']:
       auf('stuecke')&&!$('musikraum').hidden&&$('slTitel')?.classList.contains('vbVideo')?
-      !$('vbFolge')?.hidden?['Folge vorspielen','Halbes Tempo','Greifhand','Schlaghand','Welche Saite?']:
+      !$('vbFolge')?.hidden?['Wechsel üben','Folge vorspielen',!$('vbZumOriginal')?.hidden?'Original langsam':'Halbes Tempo','Greifhand','Schlaghand','Welche Saite?']:
       ['Ausschnitt wiederholen','Vorspielen','Welche Saite?','Griff üben','Zurück zum Kurs']:
       song?[song.pause?'Weiter':song.spielt?'Pause':'Stück lernen','Noch mal','Langsamer','Welche Saite?','Was kommt danach?','Ganzes Stück','Zurück zum Kurs']:
       auf('griffStudio')?['Vorspielen','Ich-Sicht','Zupfhand','Langsamer','Zurück zum Kurs']:

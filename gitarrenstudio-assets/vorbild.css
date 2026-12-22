@@ -68,3 +68,12 @@
  #vbKamera{display:grid;grid-template-columns:1fr 1fr}
 }
 #vbHinweis{position:absolute;z-index:3;pointer-events:none;left:10px;bottom:9px;padding:6px 10px;border:1px solid #9bd9c950;background:#071610ed;border-radius:9px;color:#e0fff9;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;white-space:pre}
+#vbTechnik{font-size:14px;font-weight:650;color:var(--mrMint);line-height:1.4}
+#vbZumOriginal{display:flex;gap:6px}
+#mrLink #vbMitVideo{flex:1;background:var(--green);color:#101c10;font-weight:750}
+#mrLink #vbMitVideo[aria-pressed=true]{background:#ffbda7}
+#mrLink #vbRate{min-width:77px}
+#mrLink #vbTraining .weReihe button{padding:3px;font-weight:680}
+#slVergleich:has(.weLek:not([hidden])) :is(#vbStatus,#vbErgebnis,.vbWahl,#vbSpur,#vbFolge){display:none}
+#mrLink #vbTraining .weRat{color:#ebf9ee}
+#mrLink #vbTraining .weStart{color:#f4fff5;background:#203a32}

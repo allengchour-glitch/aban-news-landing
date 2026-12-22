@@ -204,7 +204,7 @@
     const schritt=zeitlupe?.060:.015;
     noten.forEach(({buffer,rate,nr,bank},i)=>{
       if(bank)buffer=bank.takes[bank.pos++%bank.takes.length];
-      const pegel=noten.length>1?[0,.34,.37,.40,.42,.44][nr]:nr?.82:1;
+      const pegel=noten.length>1?[0,.34,.37,.40,.42,.44,.45][nr]:nr?.82:1;
       play(key,buffer,at+i*schritt,pegel*staerke,{rate,damp:damp&&i===0,nr,staerke});
     });
   }
@@ -309,8 +309,13 @@
     stop();
     const id = generation;
     const bereit = unlock();
-    const stimmen = await Promise.all(folge.map(e =>
-      e.schlag?laden(e.schlag):Promise.all(e.griff.map(([nr,bund]) => saite(nr,bund)))));
+    const stimmen = await Promise.all(folge.map(e => {
+      if(e.schlag)return laden(e.schlag);
+      // Aufwärts von der hohen e-Saite aus. Das gespeicherte Griffbild
+      // und die Reihenfolge einzelner, frei gewählter Töne nicht ändern.
+      const reihe=typeof e.auf==='boolean'?[...e.griff].sort(([a],[b])=>e.auf?a-b:b-a):e.griff;
+      return Promise.all(reihe.map(([nr,bund])=>saite(nr,bund)));
+    }));
     const klick = klicks.length ? await sample('click') : null;
     await bereit;
     if (id !== generation) return null;
@@ -322,11 +327,14 @@
       for (const [i,e] of folge.entries()) {
         const griff = stimmen[i];
         if(e.schlag){anschlag(e.schlag,griff,ab+e.zeit);continue}
+        const tempo=Number.isFinite(e.tempo)?Math.max(.25,Math.min(2,e.tempo)):1;
+        const kraft=Number.isFinite(e.pegel)?Math.max(0,Math.min(1.3,e.pegel)):(.91+.07*(i%4===0));
+        const farbe=e.anschlag??(Number.isFinite(e.pegel)?kraft:.97);
         griff.forEach(({buffer,rate,nr},j) => {
-          const at = ab+e.zeit+.014*j;
-          const pegel = (e.pegel??(.91+.07*(i%4===0))) / Math.sqrt(griff.length);
-          const ton = play('vorlage',buffer,at,pegel,{rate,nr,staerke:e.anschlag??.97,damp:false});
-          release(ton,Math.max(at+.026,ab+e.bis-.02),.03);
+          const at=ab+e.zeit+.015*j/tempo;
+          const pegel=kraft/Math.sqrt(griff.length);
+          const ton=play('vorlage',buffer,at,pegel,{rate,nr,staerke:farbe,damp:false});
+          release(ton,Math.max(at+.026,ab+e.bis-.02),griff.length>1?.044:.03);
         });
       }
       for (const zeit of klicks) play('click',klick,ab+zeit,.42,{damp:false});
