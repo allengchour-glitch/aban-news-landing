@@ -62,10 +62,31 @@ Die wahre Grenze zeigt der erste volle Import-Tag; sie steht dann in der Zeile B
 `cj_copy_prompt.mjs` schnitt «und» auch mitten im Wort am Titelende ab: «Bund» → «B», «Hund» → «H». Behoben. Noch aktiv mit abgeschnittenem Titel (nicht geändert): 16776584987015, 16777635299719, 16777643721095, 16785074160007, 16815745204615, 16815756018055.
 
 ## Prüfungen
-Selbsttest 276/276, Mutation 64/64, Verhaltenstest der drei Importer 9/9 (normal, Kontingent leer, ausgeschaltet), alle 28 Node-Tests rund um die Importer grün, `neuimport_bildabgleich.py` 180/180 und 61/61.
+Selbsttest 286/286, Mutation 73/73, Verhaltenstest der drei Importer 9/9 (normal, Kontingent leer, ausgeschaltet), alle 28 Node-Tests rund um die Importer grün, `neuimport_bildabgleich.py` 180/180 und 61/61.
 Täglich in `tools/taegliche_pruefungen.py`: BILD-FRAGE (Zahlen, warnt bei Ausfall), -TEST, -MUTATION, -IMPORTER-TEST.
 
 ## Offen
 - Fünf laufende `cj_category_fill`-Prozesse haben noch den alten Code im Speicher und warten auf CJ-Punkte: bis zu 60 Produkte kommen noch ohne Bildfrage. Danach oder nach einem Neustart gilt der neue Code.
 - `cj_gaps_import.mjs`, `cj_perpetual.mjs`, `schulstart_import.mjs` und die Importer auf `main` haben die Bildfrage nicht.
 - «Eine Variante, aber mehrere Ausführungen auf den Bildern» wird weiter nicht erkannt.
+
+## Gegenprüfung (22.12.2026, anderer Prüfer, 154 andere Produkte aus gespeicherten CJ-Datensätzen, zufällig gezogen)
+**Empfehlung: scharf lassen.** Alle Zahlen am Bild selbst beurteilt.
+
+| Probe | Ergebnis |
+|---|---|
+| 110 Produkte, vor den Korrekturen | 1 falsche Ware (Kopfband verkauft als «VR-Brille»), 3 Antworten verworfen, 3 zu Unrecht gesperrt, 1 Kamerabrille nicht erkannt |
+| dieselben 110, danach | 0 falsche Ware, 2 ungenau, 0 Antworten verworfen, 1 zu Unrecht gesperrt (Übersetzer-Kopfhörer) |
+| 44 frische Produkte (nicht zum Einstellen benutzt) | 0 falsche Ware, 1 ungenau (Halstuch statt Schal), 0 zu Unrecht gesperrt, 1 Kamerabrille nicht erkannt (danach fest geregelt) |
+| Text-KI, dieselben 50 Produkte ohne/mit Bildfrage | 50/50 Aufrufe, Eingabe 7 % länger |
+
+Gefundene und behobene Fehler:
+- **Ein einziges kaputtes Bild hielt den ganzen Import an:** Google antwortet mit HTTP 400, das Modul sperrte darauf alle drei Modelle zwei Stunden. Jetzt neuer Versuch mit einzelnen Bildern, kein Modell wird gesperrt.
+- «Wimpernlifting-Set mit Silikonpads» wurde verworfen, obwohl das Foto genau das zeigt (jeder Titel «…-Set mit …»).
+- «ferngesteuertes Auto» (klein geschrieben) und «3D-Drucker-Filament» galten als unbrauchbare Antwort.
+- Zubehör wurde als Gerät benannt; Kamerabrillen kamen durch; «Lichttherapie» stand im Titelvorschlag (jetzt «LED-Licht»).
+- Unbrauchbare Antworten kosten höchstens 2 statt 6 Anfragen; Bilder zusammen unter 14 MB; Wartezeit beim Hauptmodell 30 s statt 60 s.
+
+Durchgespielt: Kontingent leer, Zeitüberschreitung, kaputtes JSON, Bild 404, Inhaltsfilter, kaputtes Bild; fünf Prozesse mit 300 Produkten: Deckel und 20 ungeprüfte Plätze exakt eingehalten.
+Alle Verbots-Tore laufen in den drei Importern weiter nach dem endgültigen Titel.
+Hauptmodell heute zusammen rund 770 Anfragen (340 Bauer + 430 Gegenprüfung) ohne Grenze; 650 Importe brauchen rund 780.
