@@ -955,3 +955,5 @@
 2026-12-22T01:45:04.500Z	mixkit-majestic-475.mp3	40.75	home	cjreel-CJJT155549401AZ	stimme:nein	anteil		ab:A
 2026-12-22T01:47:35.768Z	luxe-adventure-uplift.wav	33.28	haustier	cjreel-CJJT149562601AZ	stimme:nein	anteil		ab:B
 2026-12-22T01:49:36.959Z	luxe-epic-elegant.wav	35.08	home	cjreel-CJSN1676231-Human	stimme:nein	anteil		ab:B
+2026-12-22T02:15:06.000Z	mixkit-violin-uplift-675.mp3	92.5	allgemein	bildreel-kompaktes-portemonnaie-mit-blumenmuster-105472	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-22T02:16:46.000Z	luxe-epic-winter.wav	28.84	allgemein	bildreel-faltbare-geldborse-mit-blumenmuster-288064	stimme:nein	anteil	quelle:bild	ab:A
