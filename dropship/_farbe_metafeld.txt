@@ -707,3 +707,11 @@ gid://shopify/Product/16822333931911	Schwarz
 gid://shopify/Product/16822341009799	Schwarz
 gid://shopify/Product/16822345400711	Rosa
 gid://shopify/Product/16822471491975	Schwarz
+gid://shopify/Product/15453119480193	Gold
+gid://shopify/Product/15455957188993	Schwarz
+gid://shopify/Product/15468316590465	Braun
+gid://shopify/Product/16615235879303	Braun
+gid://shopify/Product/16822498492807	Schwarz
+gid://shopify/Product/16822502588807	Schwarz
+gid://shopify/Product/16822520349063	Braun
+gid://shopify/Product/16822523330951	Gold
