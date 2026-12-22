@@ -169,6 +169,16 @@ PRUEFUNGEN = [
     ("NEUIMPORT-BILD", ["python3", "automation/neuimport_bildabgleich.py", "--wache"], "wache", "--wache"),
     ("NEUIMPORT-BILD-TEST", ["python3", "automation/neuimport_bildabgleich.py", "--selbsttest"], "exit", "--selbsttest"),
     ("NEUIMPORT-BILD-MUTATION", ["python3", "automation/neuimport_bildabgleich.py", "--mutation"], "exit", "--mutation"),
+    # 22.12.2026 Bildfrage im Importer (dropship/import-bildfrage-2212/): 1 Gratis-Bildanfrage je Neuimport VOR dem Text. Liest nur den Zustand /tmp/bild_frage_zustand.json; ⚠️ = ausgeschaltet,
+    # kein Schlüssel, viele ohne Bildurteil angelegt/vertagt oder auffällig viele verworfene Titel. IMPORTER-TEST lässt die drei Importer gegen Attrappen laufen (kein Netz).
+    ("BILD-FRAGE", [NODE, "automation/lib/bild_frage.mjs", "--stand"], "wache", "--stand"),
+    ("BILD-FRAGE-TEST", [NODE, "automation/lib/bild_frage_test.mjs"], "exit", "_test.mjs"),
+    ("BILD-FRAGE-MUTATION", [NODE, "automation/lib/bild_frage_test.mjs", "--mutation"], "exit", "--mutation"),
+    ("BILD-FRAGE-IMPORTER-TEST", [NODE, "automation/bild_frage_importer_test.mjs"], "exit", "_test.mjs"),
+    # 22.12.2026 Keramik-Stein (dropship/keramik-stein-2212/): CJ «Stone» ≠ Stein bei Keramik-Ware. Liest nur (Bulk ≤ 6 h); ⚠️ = Keramik-Titel mit «Material: Stein».
+    ("KERAMIK-STEIN", ["python3", "automation/keramik_stein_wache.py", "--wache"], "wache", "--wache"),
+    ("KERAMIK-STEIN-TEST", ["python3", "automation/keramik_stein_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("KERAMIK-STEIN-MUTATION", ["python3", "automation/keramik_stein_wache.py", "--mutation"], "exit", "--mutation"),
     ("TITEL-GRAMMATIK-TOR-TEST", [NODE, "automation/lib/titel_grammatik_tor_test.mjs"], "exit", "_test.mjs"),
     # 22.12.2026 Lieferumfang (dropship/lieferumfang-2212/): Netzteil/Akku/Fernbedienung «dabei» nur mit CJ-Beleg. Liest nur, 0 CJ-Punkte; ⚠️ = Neuimport am Tor vorbei, alte Aussage wieder da oder «unklar».
     ("LIEFERUMFANG", ["python3", "automation/lieferumfang_wache.py", "--wache"], "wache", "--wache"),

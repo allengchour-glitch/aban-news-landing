@@ -29,6 +29,31 @@ export const MAT_DE = { plastic:'Kunststoff', metal:'Metall', glass:'Glas', 'sta
   'polyurethane':'PU', 'tempered glass':'Gehaertetes Glas', 'stone':'Stein', 'marble':'Marmor', 'cork':'Kork',
   'rattan':'Rattan', 'jute':'Jute', 'felt':'Filz', 'mesh':'Mesh-Gewebe', 'knitted':'Strick', 'viscose':'Viskose' };
 
+// 22.12.2026: CJ führt Keramik, Porzellan und Steingut unter dem Material «Stone» — 102 aktive Produkte zeigten «Material: Stein»
+// (dropship/keramik-stein-2212). «Keramik» nur, wenn CJ-Name ODER Titel Keramik sagt UND keiner von beiden echten Stein nennt; reine Optik
+// («marble pattern», «Steinoptik») zählt nicht als Stein. Gleiche Regel in Python und Wächter: keramik_stein_wache.py.
+const KERAMIK_NAME=/\b(?:ceramics?|porcelain|stoneware|bone china|pottery)\b/i;
+const KERAMIK_TITEL=/keramik|keramisch|porzellan|steingut|steinzeug|bone china/i;
+const NUR_OPTIK=/\b(?:marbled?|stone|granite)[ -]?(?:pattern|texture|grain|look|style|effect)\b|(?:marmor|stein|granit)-?(?:optik|look|muster|design|struktur)/gi;
+const ECHTER_STEIN=/\b(?:stones?|gemstones?|marble|granite|slate|agate|jade|onyx|terrazzo|cement|concrete|soapstone|limestone|sandstone|lava|rose quartz)\b|(?<!liechten)stein(?!gut|zeug|grau)|marmor|granit(?!grau)|achat|schiefer|zement|beton|rosenquarz/i;
+export function steinIstKeramik(nameEn, titel){
+  const n=String(nameEn||''), t=String(titel||'');
+  if(!KERAMIK_NAME.test(n) && !KERAMIK_TITEL.test(t)) return false;
+  return !ECHTER_STEIN.test(`${n} | ${t}`.replace(NUR_OPTIK,' '));
+}
+// CJs eigene Angabe im Text («Material: Ceramic», «Material: Purple Sand») schlägt das Sammelwort «Stone» (22.12., 44 weitere Produkte:
+// Tassen, Näpfe, Yixing-Töpfe ohne Keramik-Wort im Namen). Nur der ANFANG des Werts zählt; nennt der Wert echten Stein → kein Ersatz.
+const MATERIAL_WERT=/\bmaterial(?: type)?\s*[:：]\s*([^\n]{2,60})/i;
+const WERT_TON=/^(?:purple (?:sand|clay)|yixing|zisha|clay\b)/i;
+const WERT_KERAMIK=/^(?:(?:high|low|temperature|quality|strengthened|reinforced|white|fine|glazed)[ -]){0,4}(?:ceramics?|porcelain|stoneware|bone china|pottery)\b/i;
+export function steinErsatz(nameEn, titel, beschreibung){
+  if(steinIstKeramik(nameEn, titel)) return 'Keramik';
+  const x=String(beschreibung||'').replace(/<[^>]+>/g,'\n').replace(/&nbsp;/gi,' ').replace(/[ \t\u00a0]+/g,' ').replace(/([:：])\s+/g,'$1 ');
+  const w=((MATERIAL_WERT.exec(x)||[])[1]||'').split(/ [A-Z][A-Za-z ]*[:：]/)[0].trim();
+  if(!w || ECHTER_STEIN.test(w.replace(NUR_OPTIK,' '))) return null;
+  return WERT_TON.test(w) ? 'Ton' : WERT_KERAMIK.test(w) ? 'Keramik' : null;
+}
+
 // Uebersetzt ein CJ-Materialwort; unbekannt → null (nichts Englisches in die Tabelle).
 export function deMat(m){ const k=String(m||'').toLowerCase().trim(); if(!k) return null; return MAT_DE[k] || null; }
 
@@ -194,7 +219,7 @@ export function liste(x){
 // «Material: Kunststoff», 03.09.2026). Dann faellt die Material-Zeile weg — die Tabelle darf dem
 // Titel nicht widersprechen, und welcher von beiden recht hat, weiss von hier niemand.
 const TITEL_MATERIAL=/\b(Bambus|Keramik|Edelstahl|Glas|Holz|Leder|Baumwolle|Leinen|Silikon|Kunststoff|Metall|Aluminium|Kupfer|Messing|Titan|Marmor|Rattan|Jute|Kork|Wolle|Seide|Samt|Leinen|Porzellan|Stein|Gummi|Filz|Acryl|Harz|Papier|Karton|Nylon|Polyester|Kaschmir|Denim|Canvas|Latex)\b/gi;
-const MAT_ALIAS={'edelstahl':['edelstahl','titanstahl','stahl'],'kunststoff':['kunststoff','abs-kunststoff','pvc','pet','polypropylen','tpu','pu','pu-leder','eva-schaum','acryl','silikon'],'metall':['metall','metall-legierung','zinklegierung','eisen','aluminium','aluminium-legierung','edelstahl','kupfer','messing','titan','titanstahl'],'holz':['holz','bambus','kork'],'leder':['leder','pu-leder'],'stein':['stein','marmor','kristall'],'polyester':['polyester','oxford-gewebe','mesh-gewebe','fleece','mikrofaser']};
+const MAT_ALIAS={'edelstahl':['edelstahl','titanstahl','stahl'],'kunststoff':['kunststoff','abs-kunststoff','pvc','pet','polypropylen','tpu','pu','pu-leder','eva-schaum','acryl','silikon'],'metall':['metall','metall-legierung','zinklegierung','eisen','aluminium','aluminium-legierung','edelstahl','kupfer','messing','titan','titanstahl'],'holz':['holz','bambus','kork'],'leder':['leder','pu-leder'],'stein':['stein','marmor','kristall'],'porzellan':['porzellan','keramik'],'polyester':['polyester','oxford-gewebe','mesh-gewebe','fleece','mikrofaser']};
 export function materialWiderspruch(titel, mats){
   const im=[...String(titel||'').matchAll(TITEL_MATERIAL)].map(m=>m[1].toLowerCase());
   if(!im.length||!mats.length) return false;
@@ -586,7 +611,8 @@ const UHR_REIHE=['Gehäusedurchmesser','Gehäusebreite','Dicke','Armbandbreite',
 
 export function specZeilen(d, titel, shopVarianten){
   const rows=[];
-  let mats=[...new Set(liste(d?.materialNameEn).map(deMat).filter(Boolean))];
+  const ersatz=steinErsatz(d?.productNameEn, titel, d?.description);
+  let mats=[...new Set(liste(d?.materialNameEn).map(m=>ersatz && String(m).toLowerCase().trim()==='stone' ? ersatz : deMat(m)).filter(Boolean))];
   // «Leather» bei CJ ist fast immer PU: steht «PU» im Namen oder Text, heisst die Zeile PU-Leder (keine Echtleder-Behauptung).
   const txt=String(d?.productNameEn||'')+' '+String(d?.description||'');
   if(mats.includes('Leder') && /\bPU\b|\bfaux\b|synthetic leather|vegan leather/i.test(txt)) mats=[...new Set(mats.map(m=>m==='Leder'?'PU-Leder':m))];

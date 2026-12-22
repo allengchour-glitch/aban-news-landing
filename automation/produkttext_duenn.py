@@ -260,6 +260,9 @@ MAT_DE = {"plastic": "Kunststoff", "metal": "Metall", "glass": "Glas", "stainles
           "marble": "Marmor", "cork": "Kork", "rattan": "Rattan", "jute": "Jute", "felt": "Filz", "mesh": "Mesh-Gewebe", "knitted": "Strick",
           "viscose": "Viskose", "pp cotton": "PP-Baumwolle (Füllung)", "short plush": "Kurzplüsch"}
 
+# 22.12.2026: CJ führt Keramik unter «Stone» → eine Regel (keramik_stein_wache.py, JS-Zwilling cj_specs.mjs).
+from keramik_stein_wache import stein_ersatz  # noqa: E402
+
 Q = """query($h:String!){ productByIdentifier(identifier:{handle:$h}){ id handle title status tags descriptionHtml seo{title description}
   options{name values} variants(first:30){nodes{sku title price selectedOptions{name value} inventoryItem{measurement{weight{value unit}}}}}
   media(first:6){nodes{ ... on MediaImage{ image{url} } } } } }"""
@@ -366,8 +369,8 @@ def mat_familien(text):
                   ("metall|metal|stahl|steel|alloy|legierung|kupfer|copper|messing|brass|zink|zinc|eisen|iron|aluminium|aluminum|titan|titanium", "metall"),
                   # 05.10.: «kleinen» traf «leinen», «wollen» träfe «wolle», «gesamt» «samt» → Wortanfang-Grenze für diese drei (Hausregel 9b)
                   ("stoff|cloth|fabric|polyester|baumwolle|cotton|nylon|canvas|(?<![a-z])leinen|(?<![a-z])linen|(?<![a-z])samt\\b|velvet|velours|plüsch|plush|(?<![a-z])wolle(?!n)|wool|seide|silk|chiffon|strick|knitted|filz|felt|mesh|spandex|elasthan|oxford|flanell|fleece|mikrofaser|microfiber|lycra|dacron|vinylon|viskose", "stoff"),
-                  (r"(?<![a-z])glas\\b|(?<![a-z])glass\\b", "glas"), ("holz|wood|bambus|bamboo", "holz"), ("keramik|ceramic|porzellan", "keramik"), ("silikon|silicone|silica gel", "silikon"),
-                  ("gummi|rubber|latex", "gummi"), ("papier|paper", "papier"), ("stein|stone|marmor|marble|granit", "stein")):
+                  (r"(?<![a-z])glas\\b|(?<![a-z])glass\\b", "glas"), ("holz|wood|bambus|bamboo", "holz"), ("keramik|ceramic|porzellan|porcelain|stoneware|steinzeug|steingut", "keramik"), ("silikon|silicone|silica gel", "silikon"),
+                  ("gummi|rubber|latex", "gummi"), ("papier|paper", "papier"), ("stein(?!gut|zeug)|stone(?!ware)|marmor|marble|granit", "stein")):
         if re.search(k, t):
             fam.add(fs)
     return fam
@@ -381,7 +384,7 @@ def material_konflikt(name_en, mats):
     return ""
 
 
-def cj_fakten(d):
+def cj_fakten(d, titel=""):
     """Belegte Werte aus CJ: Material (nur übersetzt), Gewicht, «key: value»-Zeilen mit Ziffer, Varianten-Schlüssel, Packung."""
     f, rows = [], []
     if not isinstance(d, dict):
@@ -389,7 +392,9 @@ def cj_fakten(d):
     name_en = str(d.get("productNameEn") or "").strip()
     if name_en and not muellname(name_en):
         f.append("CJ-Produktname (englisch): " + name_en[:120])
-    mats = [MAT_DE.get(str(m).lower().strip()) for m in (d.get("materialNameEnSet") or d.get("materialNameEn") or [])]
+    ersatz = stein_ersatz(name_en, titel, d.get("description"))
+    mats = [ersatz if ersatz and str(m).lower().strip() == "stone" else MAT_DE.get(str(m).lower().strip())
+            for m in (d.get("materialNameEnSet") or d.get("materialNameEn") or [])]
     mats = [m for m in mats if m]
     konflikt = material_konflikt(name_en, mats)
     if mats and konflikt:
@@ -560,7 +565,7 @@ def produkt_quellen(p, cjd, urteil):
         if g:                                             # nur Faktenblock — in der Prosa wurde «70 g» zur «70-g-Flasche» (Körperöl, 04.10.)
             rows.append(("Gewicht", f"{g} g" if g < 1000 else f"{g/1000:.1f} kg"))
     af, ar = alt_quellen(p); f += af; rows += ar
-    cf, cr = cj_fakten(cjd); f += cf
+    cf, cr = cj_fakten(cjd, p["title"]); f += cf
     for r in cr:
         if r[0] not in {x[0] for x in rows}:
             rows.append(r)
