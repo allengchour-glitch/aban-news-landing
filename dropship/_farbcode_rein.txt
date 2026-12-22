@@ -92,3 +92,4 @@ gid://shopify/Product/16815010644359	B01 · B02 · B03 · B04 · B05 · B06 · B
 gid://shopify/Product/16815011332487	L08 · L07 · L02 · L04 · L06 · L03	Lippenstift-Set mit 8 Farben
 gid://shopify/Product/16815535128967	EM01 · EM02 · EM03 · EM04 · EM05 · EM06 · EM07 · EM08 · EM09 · EM10 · EM11 · EM12 · EM13 · EM14 · EM15 · EM16 · EM17 · EM23	Mattes Lippen-Glanz-Flüssig 2 g
 gid://shopify/Product/16815733604743	Penros672001 · Penros672003 · Penros672004 · Penros672005 · Penros672006 · Penros672007 · Penros672008 · Penros672009	Motorrad-Klemmbausteine Modell
+gid://shopify/Product/16822338453895	B135 · B136 · B137 · B152	Armreif mit Blatt- und Glockenanhänger

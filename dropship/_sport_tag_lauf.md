@@ -1,6 +1,6 @@
-## Wache-Lauf 2026-12-21 22:13 UTC
+## Wache-Lauf 2026-12-22 23:45 UTC
 
-Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1881 · verdient: 1707 · klar falsch: 0 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 174
+Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1877 · verdient: 1700 · klar falsch: 0 (TROCKEN) · unverdient, nicht eindeutig fremd (nur gemeldet): 177
 
 ### Klar falsch (erste 100)
 
@@ -24,6 +24,7 @@ Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1881 · verdient: 1707 
 - Rückenstrecker mit Taillenspanner
 - Solar Horn Light
 - Silikon Massage-Gurt für Bauchformung
+- Trense mit Zügeln aus Rindsleder für Pferde, S–XL
 - Leatherreep mit Holzgriff
 - Bambus-Schnürsenkelschleuder
 - Stehhilfe für Senioren
@@ -65,4 +66,3 @@ Typ «Sport & Outdoor» aktiv mit sport/outdoor/fitness: 1881 · verdient: 1707 
 - Fleecejacke für Damen
 - Bedruckte Weste aus Denim
 - Herren Jacke für Frühling und Herbst
-- Wasserdichte Herren-Jacke mit Reissverschluss
