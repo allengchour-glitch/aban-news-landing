@@ -329,3 +329,4 @@ CJJT156668401AZ	2026-12-22	FREMDMARKE: MONTOOTH
 CJJT172201201AZ	2026-12-22	FREMDMARKE: SHE ME
 CJLX192185001AZ	2026-12-22	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 1.2 < 2.5) — Hook-Regel <= 1,3 s verletzt
 CJYH133431201AZ	2026-12-22	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+CJNS194397401AZ	2026-12-22	JURY 6.67: Produkt ist sofort gross sichtbar und Preis/Text passen, aber die Aufnahme wirkt wie ein schneller Lager-/Supplier-Clip 
