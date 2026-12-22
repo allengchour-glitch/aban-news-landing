@@ -1,12 +1,12 @@
 {
-  "version": "96ec00fa9381975d070e",
-  "bytes": 169329069,
-  "count": 309,
+  "version": "99f9b658845f1b9e70c6",
+  "bytes": 169333556,
+  "count": 310,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 51424,
-      "sha256": "fa1b90b2271020dcc8b4f86e4c3239818d6056c073db511f0abadb360dfb629e"
+      "bytes": 51496,
+      "sha256": "6c2e5bd3cdbbe1a778ba581066c4900299a6a08763ad7621e67bcc20b03a4fe8"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -284,6 +284,11 @@
       "sha256": "5570d099f2530f52cb46035e380b12b5153cd87683c13e643d8b410d07e31324"
     },
     {
+      "url": "/gitarrenstudio-assets/griffplan.js",
+      "bytes": 2456,
+      "sha256": "c474f64db400a70aa62abebec962ce1b3aa6d49607f71b001e2a5e48b9ad4efb"
+    },
+    {
       "url": "/gitarrenstudio-assets/griffstimme.js",
       "bytes": 597014,
       "sha256": "f9478e1cf216f6307003c333bbf38cb6f9b84b88cc0d1c2b91d05ae71af1f7a8"
@@ -295,8 +300,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.js",
-      "bytes": 28536,
-      "sha256": "f24dae6da57d2803341e4728aaa0aa1b3d1fd97d266be085f2d476b58cb3205a"
+      "bytes": 29654,
+      "sha256": "7b05c339758fd54b0b5d69dad3cbf4be10b6228f592fcbbabb80b1eb8fb202e9"
     },
     {
       "url": "/gitarrenstudio-assets/hoerstimme.js",
@@ -365,8 +370,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/livebegleiter.js",
-      "bytes": 12561,
-      "sha256": "a056ca7dc1544f72eafc0bc121cf567cb0fb965a1833d0ef594553bc3cf33d07"
+      "bytes": 12899,
+      "sha256": "99a55ccbcc6475ab06c27e96d0cc51727dbb2e9de250c98cfccd58eec63f3c44"
     },
     {
       "url": "/gitarrenstudio-assets/livebild.css",
@@ -710,8 +715,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/studio.js",
-      "bytes": 58023,
-      "sha256": "9e5cf74c3ff686ab40d12ccac97f8be0e7b3dadf0d92c2ae5fd4d78e774e2c41"
+      "bytes": 58526,
+      "sha256": "4faca1fb83f392ac9c22fd7f8e08c74e255b01bcfa93618b8c860448666a56ae"
     },
     {
       "url": "/gitarrenstudio-assets/studio.png",

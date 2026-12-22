@@ -13,6 +13,14 @@ window.GriffTrainer=(()=>{
     const alt=JSON.parse(localStorage.getItem(speicher));
     for(const k of akkorde)if(Array.isArray(alt?.[k]))profil[k]=alt[k].filter(x=>x===1||x===0).slice(-12);
   }catch(_){}
+  const Plan=window.GriffPlan,merkKey=window.Schueler?.key('aban.griffplan.v1')||'aban.griffplan.v1',plan={};
+  try{
+    const alt=JSON.parse(localStorage.getItem(merkKey));
+    for(const k of akkorde){const e=Plan.lesen(alt?.[k]);if(e)plan[k]=e}
+  }catch(_){}
+  const geuebt=()=>akkorde.filter(k=>plan[k]||profil[k]?.length);
+  const dran=()=>{const heute=Plan.tag();return geuebt().filter(k=>Plan.faellig(plan[k],heute))};
+  const mischen=zuvor=>Plan.runde(dran(),geuebt(),['Em','Am','D'],zuvor);
   const form={Em:'E',Am:'A',D:'D',G:'G',C:'C',E:'EDur',A:'ADur'};
   const wahl=['Em','Am','D','G','C','E','A'];
   const reihen=[
@@ -24,7 +32,7 @@ window.GriffTrainer=(()=>{
   // Sieben Griffe ergeben 42 Wechsel mit eigener Richtung. Im Menü
   // bleiben nur die vorbereiteten Übungen und die aktuelle Auswahl.
   const paar=wahl.flatMap(a=>wahl.filter(b=>a!==b).map(b=>a+'-'+b));
-  const erlaubt=id=>paar.includes(id)||reihen.some(([k])=>k===id);
+  const erlaubt=id=>id==='mix'||paar.includes(id)||reihen.some(([k])=>k===id);
   const modus=$('gSequenz'),tempo=$('gTempo'),art=$('gArt'),zeigen=$('gSpielen');
   const verhalten=matchMedia('(prefers-reduced-motion:reduce)');
   const tastennamen=['','Zeigefinger','Mittelfinger','Ringfinger','Kleiner Finger'];
@@ -33,7 +41,7 @@ window.GriffTrainer=(()=>{
   let demo=null,frame=0,bewegung=null,fokus=0,letzteSzene='',verlauf={};
   try{
     const alt=JSON.parse(localStorage.getItem(planKey));
-    for(const id of new Set([...paar,...reihen.map(([k])=>k)])){
+    for(const id of new Set(['mix',...paar,...reihen.map(([k])=>k)])){
       const x=alt?.[id];
       if(Number.isSafeInteger(x?.runden)&&x.runden>=0&&Number.isSafeInteger(x?.best)&&x.best>=0&&x.best<=100)
         verlauf[id]={runden:x.runden,best:x.best};
@@ -52,7 +60,8 @@ window.GriffTrainer=(()=>{
   }
   function reihenliste(id){
     const passend=vorschlag();
-    modus.replaceChildren(...reihen.map(([key,t])=>{
+    const offen=dran();
+    modus.replaceChildren(new Option('Gemischt — '+(offen.length?'heute dran: '+offen.join(' · '):'Griffe zufällig'),'mix'),...reihen.map(([key,t])=>{
       const name=key.split('-').join(' · ');
       return new Option((key===passend?'★ ':'')+name+' — '+t+(verlauf[key]?' ✓':''),key);
     }));
@@ -155,7 +164,7 @@ window.GriffTrainer=(()=>{
   }
   function modusWahl(folge,start){
     beenden();
-    griffe=folge?modus.value.split('-'):null;
+    griffe=folge?modus.value==='mix'?mischen():modus.value.split('-'):null;
     idx=treffer=versuche=0;
     $('gEinzeln').setAttribute('aria-pressed',String(!folge));
     $('gFolge').setAttribute('aria-pressed',String(folge));
@@ -272,7 +281,11 @@ window.GriffTrainer=(()=>{
   }
   function merken(k,trifft){
     profil[k]=[...(profil[k]||[]),+trifft].slice(-12);
-    try{localStorage.setItem(speicher,JSON.stringify(profil))}catch(_){}
+    plan[k]=Plan.notieren(plan[k],trifft,Plan.tag());
+    try{
+      localStorage.setItem(speicher,JSON.stringify(profil));
+      localStorage.setItem(merkKey,JSON.stringify(plan));
+    }catch(_){}
   }
   function sicherheit(){
     const griffe=Object.values(profil).filter(a=>a.length>=2);
@@ -282,14 +295,15 @@ window.GriffTrainer=(()=>{
   }
   function bilanz(k){
     const werte=profil[k]||[];
-    return werte.length?werte.reduce((a,b)=>a+b,0)+' / '+werte.length+' richtig':'Noch offen';
+    return werte.length?werte.reduce((a,b)=>a+b,0)+' / '+werte.length+' richtig'+(plan[k]?' · '+Plan.wann(plan[k],Plan.tag()):''):'Noch offen';
   }
   // Erst das Lektionsziel, sonst einen noch unsicheren Griff wiederholen.
   function naechster(k){
     if(ziele.includes(k)&&ziele.length>1)return ziele[(ziele.indexOf(k)+1)%ziele.length];
     const schwach=akkorde.filter(x=>x!==k&&profil[x]?.length>=2&&profil[x].slice(-3).includes(0));
     const sicherheit=x=>profil[x].reduce((a,b)=>a+b,0)/profil[x].length;
-    return schwach.sort((a,b)=>sicherheit(a)-sicherheit(b))[0]||akkorde[(akkorde.indexOf(k)+1)%akkorde.length];
+    return schwach.sort((a,b)=>sicherheit(a)-sicherheit(b))[0]||
+      dran().find(x=>x!==k)||akkorde[(akkorde.indexOf(k)+1)%akkorde.length];
   }
   function stand(){
     $('griffSerie').textContent=bilanz(ziel.value);
@@ -400,7 +414,7 @@ window.GriffTrainer=(()=>{
     $('gPaar').hidden=true;
     reihenliste(reihe||modus.dataset.letzte);
     const start=akkorde.includes(k)?k:ziele[position]||'Em';
-    ziel.value=reihe?modus.value.split('-')[0]:start;
+    ziel.value=reihe&&modus.value!=='mix'?modus.value.split('-')[0]:start;
     modusWahl(!!reihe,start);
     ansicht(blick);mikro();
   }
@@ -421,7 +435,7 @@ window.GriffTrainer=(()=>{
     const fertig=++treffer===griffe.length;
     const zahl=treffer;
     idx=(idx+1)%griffe.length;
-    const nach=griffe[idx];
+    let nach=griffe[idx];
     let info=zahl+' / '+griffe.length+' · '+ohr.name(k)+' stimmt';
     if(fertig){
       const quote=Math.round(100*treffer/versuche),alt=verlauf[modus.value];
@@ -429,6 +443,11 @@ window.GriffTrainer=(()=>{
       speichern();reihenliste(modus.value);
       info='Runde geschafft · '+quote+' % richtig';
       treffer=versuche=0;
+      // Jede gemischte Runde bekommt eine neue Folge.
+      if(modus.value==='mix'){
+        griffe=mischen(k);idx=0;nach=griffe[0];reiter();
+        document.dispatchEvent(new CustomEvent('griffe:runde'));
+      }
     }
     auswahl(nach);
     ist.textContent=ohr.name(k);box.dataset.treffer='ja';
@@ -602,6 +621,6 @@ window.GriffTrainer=(()=>{
   if(akkorde.includes(link)||erlaubt(reihe))window.addEventListener('load',()=>{
     if(!document.querySelector('dialog[open]'))anzeigen(link,reihe);
   },{once:true});
-  return Object.freeze({form:k=>Object.hasOwn(form,k)?form[k]:null,binden:f=>{studio=f},lektion,mikro,anzeigen,eingang,kurz,sicherheit,
+  return Object.freeze({form:k=>Object.hasOwn(form,k)?form[k]:null,binden:f=>{studio=f},lektion,mikro,anzeigen,eingang,kurz,sicherheit,dran,
     get offen(){return box.open},get ausgabe(){return !!laut||performance.now()<warte}});
 })();

@@ -69,12 +69,13 @@ window.Livebegleiter=(()=>{
   let leiste,text,knopf,mic,anfordern,anfrage,ruhe,ablauf;
   let zeiten=[],bezug=null,letzte=-1,pausen=0,fehler='';
   const trainer=window.GriffTrainer;
+  let lautsprecher=false,tonlief=false;
   function aufgabe(){
     const {bpm=tempo(),steps=8,titel,bar,pattern,pro}=window.Studio?.coachInfo?.()||{};
     return {bpm,steps,pro,id:JSON.stringify([titel,bar,pattern,bpm,steps,pro])};
   }
   function verwerfen(){
-    clearTimeout(ruhe);zeiten=[];bezug=null;
+    clearTimeout(ruhe);zeiten=[];bezug=null;tonlief=false;
   }
   function rat(r,{steps,pro}){
     if(r.tendenz<0)return 'Abstände oft kurz. Lass mehr Platz.';
@@ -104,12 +105,14 @@ window.Livebegleiter=(()=>{
     clearTimeout(ablauf);ablauf=setTimeout(()=>zeigen(),9600);
   }
   function phraseFertig(){
-    const a=aufgabe();
+    const a=aufgabe(),mitTon=tonlief&&!lautsprecher;
     const r=bezug?.id===a.id?bewerten(zeiten,a.bpm,a.steps):null;
     verwerfen();
     if(!r)return;
     zustand.werte=zustand.werte.slice(-39).concat(r.prozent);merken();
-    zeigen(RASTER[a.steps]+' · '+r.gut+'/'+r.n+' Abstände im Raster. '+rat(r,a));
+    // Aus dem Lautsprecher hört das Mikrofon Klick und Begleitung mit. Einmal pro Besuch darauf hinweisen.
+    if(mitTon)lautsprecher=true;
+    zeigen((mitTon?'Nimm Kopfhörer, sonst zählt der Klick mit. ':'')+RASTER[a.steps]+' · '+r.gut+'/'+r.n+' Abstände im Raster. '+rat(r,a));
   }
   function freigeben(m){
     if(!m)return;
@@ -158,7 +161,7 @@ window.Livebegleiter=(()=>{
           if(t<lauf.ab||t-letzte<.072)continue;
           const a=aufgabe();
           if(bezug&&bezug.id!==a.id)verwerfen();
-          bezug=a;letzte=t;zeiten.push(t);clearTimeout(ruhe);
+          bezug=a;letzte=t;tonlief=tonlief||!!window.Studio?.stand?.()?.action;zeiten.push(t);clearTimeout(ruhe);
           if(zeiten.length>=12)phraseFertig();
           // Auch bei langsamem Üben ein ganzes Viertel abwarten.
           else ruhe=setTimeout(phraseFertig,Math.max(1500,1.15*60000/(a.bpm||60)));
