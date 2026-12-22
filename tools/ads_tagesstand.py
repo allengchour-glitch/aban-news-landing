@@ -28,7 +28,7 @@ DELETE eintragen; Plattform ganz ohne Kampagne: kampagne_id «-», status KEINE_
 Zeile noch einmal ersetzt die alte, nichts wird doppelt.
 
 AMPEL (immer UTC):
-  ADS: eingeschaltet CHF x/Tag (Deckel 10) · gestern (TT.MM.) CHF y, k Klicks, c Käufe · Stand JJJJ-MM-TT
+  ADS: eingeschaltet CHF x/Tag (Deckel 30) · gestern (TT.MM.) CHF y, k Klicks, c Käufe · Stand JJJJ-MM-TT
   ⚠️ ADS: <Gründe> · …     Summe eingeschalteter Tagesbudgets > 10 · eingeschaltete Kampagne ohne Tagesbudget (null oder 0) · Fremdwährung ·
                             eingeschaltete Kampagne mit ≥ CHF 15 Kosten seit dem letzten Warenkorb/Kauf (gezählt ab dem letzten Einschalten) ·
                             Stand einer Plattform älter als 36 h · Plattform fehlt · gestern nicht für jede Kampagne gemessen · gestern nur als Teiltag
@@ -61,7 +61,7 @@ LEDGER_REL = os.path.join("dropship", "_ads_tagesstand.tsv")
 NAME = "ADS"
 WARN = "\u26a0\ufe0f"            # «⚠️» mit Variationsselektor, so beginnen die Warnzeilen des Aufsehers
 
-DECKEL_CHF = 10.0                # Betreiber 21.12.2026: Summe der eingeschalteten Tagesbudgets über alle Plattformen (ADS-AUTOMATION-2112.md §2.1) — ändern nur auf sein Wort
+DECKEL_CHF = 30.0                # Betreiber 22.12.2026 «ads egal was live gehen bis kein guthaben» (vorher 10, 21.12.): Summe der eingeschalteten Tagesbudgets über alle Plattformen (ADS-AUTOMATION-2112.md §2.1) — ändern nur auf sein Wort
 SCHWELLE_CHF = 15.0              # eingeschaltete Kampagne: so viel Kosten seit dem letzten Warenkorb/Kauf → ⚠️
 ALT_STUNDEN = 36                 # Stand einer Plattform älter → ⚠️ (die Routine liest täglich)
 ENDE_KULANZ_H = 12               # Enddatum ohne Zeitzone (Kontozeit unbekannt): erst so viele Stunden später gilt die Kampagne als beendet
@@ -740,6 +740,7 @@ def _z(datum, plattform, kid, status, budget, kosten=0, klicks=0, impr=0, conv=0
 
 
 def selbsttest():
+    global DECKEL_CHF
     fehler, zaehler = [], [0]
 
     def gleich(name, ist, soll):
@@ -780,7 +781,8 @@ def selbsttest():
         return auswerten(ledger((gelesen, zeilen)), jetzt)
 
     OK_RUHIG = "ADS: eingeschaltet CHF 0.00/Tag (Deckel 10) · gestern (21.12.) CHF 0.00, 0 Klicks, 0 Käufe · Stand 2026-12-22"
-    gleich("Festwert Deckel CHF 10 (Betreiber 21.12.2026; ändern nur auf sein Wort, dann auch ADS-AUTOMATION-2112.md §2)", DECKEL_CHF, 10.0)
+    gleich("Festwert Deckel CHF 30 (Betreiber 22.12.2026; ändern nur auf sein Wort, dann auch ADS-AUTOMATION-2112.md §2)", DECKEL_CHF, 30.0)
+    DECKEL_CHF = 10.0            # ab hier rechnen die Fälle mit 10 (nur im Selbsttest); der echte Wert ist oben als Festwert geprüft
     gleich("Festwert Schwelle CHF 15 ohne Warenkorb/Kauf", SCHWELLE_CHF, 15.0)
     gleich("Festwert Stand höchstens 36 h alt", ALT_STUNDEN, 36)
     gleich("WARN trägt den Variationsselektor U+FE0F", WARN.encode("utf-8"), b"\xe2\x9a\xa0\xef\xb8\x8f")
@@ -1152,7 +1154,7 @@ def selbsttest():
             gleich("Kopie: derselbe Stoss noch einmal → dieselbe Datei, Byte für Byte", (rc, abdruck(ziel)), (0, erster))
             enthaelt("Kopie: zweiter Lauf meldet «unverändert»", aus, "(0 neu, 0 ersetzt, 5 unverändert)")
             rc, aus = lauf("--zeile")
-            gleich("Kopie: --zeile liest das Ledger neben der Kopie", (rc, aus), (0, "ADS: eingeschaltet CHF 5.00/Tag (Deckel 10) · gestern (21.12.) CHF 0.00, 0 Klicks, 0 Käufe · Stand 2026-12-22"))
+            gleich("Kopie: --zeile liest das Ledger neben der Kopie", (rc, aus), (0, "ADS: eingeschaltet CHF 5.00/Tag (Deckel 30) · gestern (21.12.) CHF 0.00, 0 Klicks, 0 Käufe · Stand 2026-12-22"))
             rc, aus = lauf("--bericht")
             gleich("Kopie: --bericht Exit 0 bei ok", rc, 0)
             enthaelt("Kopie: --bericht zeigt die eingeschaltete Kampagne", aus, "EIN  microsoft     m2")
@@ -1215,7 +1217,7 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     # --- Deckel ---
     ("Deckel wird nicht geprüft", "    if summe > DECKEL_CHF:", "    if False:"),
     ("Deckel schlägt schon bei genau 10 an", "    if summe > DECKEL_CHF:", "    if summe >= DECKEL_CHF:"),
-    ("Deckel steht auf 100", "DECKEL_CHF = 10.0 ", "DECKEL_CHF = 100.0 "),
+    ("Deckel steht auf 100", "DECKEL_CHF = 30.0 ", "DECKEL_CHF = 100.0 "),
     ("pausierte Kampagnen zählen zum Deckel", '    if status_art(z["plattform"], z["status"]) != "ein":\n        return False\n    grenze', '    if status_art(z["plattform"], z["status"]) not in ("ein", "aus"):\n        return False\n    grenze'),
     ("Microsoft «BudgetPaused» gilt als aus", '{"ein": {"ACTIVE", "BUDGETPAUSED", "SUSPENDED"}, "aus": {"PAUSED", "BUDGETANDMANUALPAUSED"}', '{"ein": {"ACTIVE", "SUSPENDED"}, "aus": {"PAUSED", "BUDGETPAUSED", "BUDGETANDMANUALPAUSED"}'),
     # --- Enddatum ---

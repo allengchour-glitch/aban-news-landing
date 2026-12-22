@@ -5,7 +5,7 @@ Betreiber 21.12.2026 (nach 15:21 UTC), wörtlich: «ads gebe ich dir frei für g
 Zugesagt wurde ihm: Kampagnen abstellen, neu aufbauen und umstellen ohne Rückfrage, **im Tagesbudget vom 21.12.**, ohne Guthaben nachzuladen; mehr Budget nur auf sein Wort. Meldung danach in 1–3 Zeilen.
 
 ## 2. Feste Grenzen
-1. **Budget-Deckel:** Summe der Tagesbudgets aller EINGESCHALTETEN Kampagnen über alle Plattformen höchstens **CHF 10** (Stand 21.12. vor der Pause: Google «Bessere Produkte 1712» CHF 5 + Microsoft-Kopie CHF 5). Neustarts beginnen mit CHF 5/Tag auf Google.
+1. **Budget-Deckel: seit 22.12.2026 CHF 30** (Betreiber, wörtlich: «ads egsl was live gehen bis kein guthaben»; gilt für vorhandenes Guthaben, nicht fürs Nachladen; Google hat kein Kontolimit, darum bleibt dort CHF 5/Tag und das Enddatum). Vorher: höchstens **CHF 10** (Stand 21.12. vor der Pause: Google «Bessere Produkte 1712» CHF 5 + Microsoft-Kopie CHF 5). Neustarts beginnen mit CHF 5/Tag auf Google.
 2. Kein Guthaben nachladen, keine Zahlungsdaten, kein Abo für ein Werkzeug (Betreiber-Entscheid).
 3. **Nie beworben:** CH-Lager-Ware (Tags `profil-ch-lager`, `ch-lager`, `fortura`: Plüsch, Bruder-Spielzeug, Kostüme; Betreiber 21.12. «ch lager sind doofe produkten»), Sperrklassen (Klingen, Rauchzubehör, Erotik, Kostüme, Heil- und Messversprechen, Silber über der Obergrenze, Lizenzware) und alles, was nicht im Google-Kanal steht. Durchgesetzt in der Auswahl: `CH_LAGER_TAGS` in `tools/ads_kandidaten.py` (Grund `ch_lager_nicht_bewerben`), Selbsttest täglich als ADS-KANDIDATEN-TEST, am 21.12. gegen 4 Mutanten rot.
 4. Zielgebiet nur CH und LI. Deutschland erst, wenn `dropship/tore/de-start.md` erfüllt ist.
@@ -61,6 +61,8 @@ Nicht geändert: Microsoft-Kopie (liefert nichts aus, Pause ginge nur mit «ja»
 | 21.12. ~15:35 | Google | «Bessere Produkte 1712» 24637553211 ENABLED → PAUSED | Adspirer `pause_campaign` | HYPD-GAQL: 5 von 5 Kampagnen PAUSED |
 | 22.12. ~00:15 | TikTok | «Test 2612 Katzen CH Warenkorb» 1885232872190977 AUSGESCHALTET angelegt (Gruppe 1885232981420242, 3 Anzeigen, UTM tiktok/paid/test-2612), Empfehlung: nicht einschalten (`TIKTOK-ADS-2212.md`) | TikTok direkt | Kampagne, Gruppe, Anzeigen DISABLE |
 | 22.12. ~00:46 | Google | Neustart 26.12. als Entwurf (`ADS-NEUSTART-2612.md`), nichts angewendet | HYPD-Entwurf | 5 von 5 Kampagnen PAUSED |
+| 22.12. 08:00 | Google | Neustart angewendet: 19 Varianten, Vorlage + Ende 04.01., 52 Ausschlüsse, Sa/So/Mo; danach PAUSED → ENABLED | HYPD, Ja des Betreibers «ads egsl was live gehen bis kein guthaben» | GAQL: ELIGIBLE, 19 Artikel, «Alles andere» ausgeschlossen, übrige 4 Kampagnen pausiert |
+| 22.12. 08:02 | TikTok | «Test 2612 Katzen CH Warenkorb» 1885232872190977 samt Gruppe und 3 Anzeigen ENABLE; läuft 27.12., höchstens CHF 19.53 | TikTok direkt | Kampagne ENABLE, Gruppe NOT_START |
 
 ## 8. Tägliche Werbe-Wache bis zum Neustart
 Einmal täglich lesen (nur HYPD und TikTok direkt, kein Schreibaufruf): Google alle Kampagnen pausiert? Microsoft 572639574 weiter ohne Einblendungen? TikTok und Meta ohne Ausgaben? Bei Abweichung: Entwurf zur Pause und EINE Zeile an den Betreiber.

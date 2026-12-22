@@ -1,4 +1,6 @@
-# Google-Shopping-Neustart ab 26.12.2026: fertig vorbereitet, wartet auf ein «ja»
+# Google-Shopping-Neustart ab 26.12.2026
+
+> **✅ ANGEWENDET UND EINGESCHALTET 22.12.2026 ~08:01 UTC** (Ja des Betreibers: «ads egsl was live gehen bis kein guthaben»). Läuft ab Sa 26.12., Ende 04.01. Unten steht der Stand davor.
 
 Stand 22.12.2026, 01:10 UTC (Entwurf 1 neu: beide Herrenuhren gestrichen, Shoptexte korrigiert). **Es läuft nichts und es wurde nichts angewendet:** alle fünf Google-Kampagnen stehen auf PAUSED (zurückgelesen über HYPD-GAQL). Regeln: `dropship/ADS-AUTOMATION-2112.md` §2, §6, §11.
 

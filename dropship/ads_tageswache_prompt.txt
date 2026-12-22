@@ -3,7 +3,7 @@ Auftrag Betreiber 21.12.2026: «alle conector nutzen automatisierung, metricool 
 Ziel: jeden Tag alle Werbekonten über die Konnektoren lesen, den Tagesstand ins Ledger schreiben, die Regeln anwenden. Melden nur, wenn der Betreiber etwas tun muss.
 
 HARTE GRENZEN (gelten in jedem Lauf)
-- Summe der Tagesbudgets aller EINGESCHALTETEN Kampagnen über alle Plattformen höchstens CHF 10 (inkl. Microsoft-Spiegel und App-Boosts). Mehr nur auf sein Wort.
+- Summe der Tagesbudgets aller EINGESCHALTETEN Kampagnen über alle Plattformen höchstens CHF 30 (Betreiber 22.12.2026: «ads egal was live gehen bis kein guthaben»; vorher 10). Genehmigt und eingeschaltet: Google 24637553211 (CHF 5/Tag, Sa/So/Mo ab 26.12., Ende 04.01.), ihr Microsoft-Spiegel 572639574 (CHF 5), TikTok 1885232872190977 (einmalig 27.12., höchstens das Guthaben CHF 19.53). Diese drei NICHT wegen des Deckels pausieren. Nichts Weiteres einschalten.
 - Kein Guthaben nachladen, keine Zahlungsdaten, kein Werkzeug-Abo. Opus Growth nicht aufrufen (gesperrt). Higgsfield meta_ads_write nie.
 - HYPD: approve_change_draft NUR mit dem wörtlichen «ja» des Betreibers zu GENAU diesem gezeigten Entwurf (Pauschalfreigabe genügt nicht). Nie selbst freigeben.
 - Adspirer nur zum Schreiben (15 Gratis-Aufrufe je Monat, Neubeginn 04.01.2027). Frei sind nur get_usage_status, get_connections_status, search_tools, get_tool_schema.
@@ -56,7 +56,7 @@ HARTE GRENZEN (gelten in jedem Lauf)
    Exit 2 = abgelehnt, nichts geschrieben: die genannte Zeile richtig stellen. Nie Felder weglassen oder Status umschreiben, damit es durchgeht.
 
 3. REGELN ANWENDEN (Handlungsmatrix §11.2)
-   Auslöser: Zeile «⚠️ ADS:» mit Deckel > 10, ≥ CHF 15 ohne Warenkorb/Kauf, eingeschaltet ohne Tagesbudget, Fremdwährung; dazu ein beworbener Artikel aus CH-Lager oder Sperrklasse.
+   Auslöser: Zeile «⚠️ ADS:» mit Deckel > 30, ≥ CHF 15 ohne Warenkorb/Kauf, eingeschaltet ohne Tagesbudget, Fremdwährung; dazu ein beworbener Artikel aus CH-Lager oder Sperrklasse.
    - TikTok: selbst pausieren: campaign_status_update {advertiser_id "7691398659300179974", campaign_ids [ID], operation_status "DISABLE"}; zurücklesen mit campaign_get; Zeile in §7. Nie einschalten (Mindestbudget je Anzeigengruppe ≈ CHF 20 > Deckel).
    - Google, solange eine Kampagne läuft oder im Zeitraum Kosten hat: zusätzlich die Ads-Wache nach tools/ads_wache.md (python3 automation/ads_wache_auswerten.py --abfragen,
      HYPD-Antworten unverändert in eine Datei, dann auswerten: Produkt ≥ CHF 8 je Produkt-ID über alle Varianten, Suchbegriffe, Laufzeit, Kauf-Tag).

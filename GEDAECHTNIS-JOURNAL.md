@@ -20,6 +20,9 @@
 
 
 
+## 📢 22.12.2026 · Werbung eingeschaltet: «ads egsl was live gehen bis kein guthaben» (2026-12-22)
+Sein Wort kam als Antwort auf den heute mehrfach gezeigten Google-Vorschlag → HYPD-Entwürfe 1–5 mit seinem wörtlichen Satz freigegeben und angewendet, zurückgelesen (19 Varianten, Ende 04.01., CHF 5/Tag, Sa/So/Mo). TikTok-Test 2612 (Katzen) eingeschaltet, läuft 27.12. und endet am Guthaben (CHF 19.53). Deckel 10 → 30. **«Bis kein Guthaben» gilt nur, wo es Guthaben gibt:** Google hat kein Kontolimit (`account_budget` ohne Grenze), darum dort nur der gezeigte Rahmen. Meta bleibt gesperrt (Konto authentifizieren). Erwartung ehrlich: bezahlte Klicks brachten bisher 0 Käufe aus 561.
+
 ## 🏆 22.12.2026 · Dauerverkäufer Rizinusöl-Wickel ausgebaut (2026-12-22)
 9 Massnahmen live und abgenommen (`dropship/gewinner-2212/BERICHT.md`, Rückweg `zurueck.py`): Wickel-Text mit Set-Preis, 3 Verschlüssen und Fragen, tote Links weg, bessere Variantenbilder; Ratgeber ohne falschen Material-Eindruck; dazu Wasserwellen-Lampe, Katzenhängematte, Kupferarmband (war «Magnetverschluss», ist offene Spange), Katzennapf.
 - **Messung:** 9 von 10 Wickeln gingen mit Klett weg, 0 Sets in 90 Tagen, 4 von 6 Käufen kamen über Google, 2 über ChatGPT. Lieferant hat über 10'000 je Variante.

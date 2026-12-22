@@ -1,6 +1,6 @@
 # TikTok-Werbung: Auswertung Test 1812 und Entwurf Test 2612 (22.12.2026, gemessen 00:06–00:16 UTC)
 
-**Empfehlung: lohnt sich nicht. Nicht einschalten.** Ein besserer Test liegt fertig und ausgeschaltet im Konto. Er kostet höchstens das Restguthaben (CHF 19.53). Ein Kauf daraus ist unwahrscheinlich.
+**✅ Eingeschaltet 22.12.2026 ~08:02 UTC auf Wort des Betreibers, läuft am 27.12., höchstens CHF 19.53.** Frühere Empfehlung: lohnt sich nicht. Ein besserer Test liegt fertig und ausgeschaltet im Konto. Er kostet höchstens das Restguthaben (CHF 19.53). Ein Kauf daraus ist unwahrscheinlich.
 
 **Frage an den Betreiber (genau eine):** Soll das Restguthaben von CHF 19.53 am 27.12. einmalig für den Test 2612 laufen? Ohne sein «ja» bleibt alles aus.
 

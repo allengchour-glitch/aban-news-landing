@@ -2,7 +2,7 @@
   "_doc": "Fertige GAQL-Abfragen und Schwellen der Google-Ads-Wache (17.12.2026; HYPD-Format seit 21.12.2026). Nur LESEN. Aufruf nur in Sitzungen ueber HYPD google_ads_run_gaql (Konto 7198263241), nie aus Skripten. `python3 automation/ads_wache_auswerten.py --abfragen` druckt die Abfragen mit eingesetztem Zeitraum {START} bis {HEUTE}; die HYPD-Antworten UNVERAENDERT unter den Schluesseln von eingabe_schema in EIN JSON legen (genau diese Schluessel — die Abfrage heisst «produkt», der Schluessel «produkte»; --abfragen druckt ihn mit; alle vier Antworten, auch leere) und mit automation/ads_wache_auswerten.py DATEI auswerten. Lies tools/ads_wache.md.",
   "konto": "7198263241",
   "zeitzone": "Europe/Zurich",
-  "start": "2026-12-17",
+  "start": "2026-12-22",
   "start_hinweis": "Tag des letzten Einschaltens (JJJJ-MM-TT, Kontozeit): untere Grenze aller Abfragen ({START}) und Beginn der 14-Tage-Laufzeit. Nach jedem Neustart auf den Tag des Einschaltens setzen; bleibt er stehen, zaehlen alte Kosten mit (strenger, nie milder).",
   "kampagnen_hinweis": "Nur Merkzettel (Namen → IDs vom 17.12.2026). Die Abfragen filtern seit 21.12.2026 NICHT mehr nach diesen IDs: sie lesen alle Kampagnen des Kontos, damit eine neu angelegte Kampagne (Neustart 26.12.) nicht unsichtbar bleibt. Nicht wieder «campaign.id IN (…)» einbauen (die Konfig-Prüfung im Selbsttest schlägt sonst an).",
   "kampagnen": {
