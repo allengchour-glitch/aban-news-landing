@@ -7,7 +7,7 @@ WARUM: Jede behobene Klasse braucht einen Wächter, der auch NEUE Daten erfasst 
 («wer startet DICH?», Lehre 19.08.). Dieser Lauf startet sie, wertet nur Exit-Code und Schlusszeile aus und druckt EINE Zeile je Prüfung.
 Er schreibt nichts in den Shop (jede Prüfung ist ein Lesemodus; der Selbsttest prüft, dass der Befehl den Lesemodus nennt und das Werkzeug existiert).
 Einzige Schreibstellen (Repo-Dateien, nie der Shop; dazu überschreibt ACTIONS-ZEITPLAN den Bericht dropship/ACTIONS-ZEITPLAN.md): WEARABLE-BILDER legt neue Handles als Zeilen in dropship/_bild_heilversprechen_wearable.txt ab
-(DRY-Modus des Werkzeugs); UHREN-DATENBLATT schreibt EINE Tageszeile in dropship/_uhren_datenblatt_verlauf.tsv — nur weil dieser Lauf der Prüfung
+(DRY-Modus des Werkzeugs); NEUIMPORT-BILD schreibt sein Ledger dropship/neuimport-bild-2212/ledger.tsv; UHREN-DATENBLATT schreibt EINE Tageszeile in dropship/_uhren_datenblatt_verlauf.tsv — nur weil dieser Lauf der Prüfung
 VERLAUF_SCHREIBEN=1 mitgibt (`UMGEBUNG`), ein Handaufruf von uhren_specs_vorn.py schreibt nichts.
 Jede Prüfung bekommt eine bereinigte Umgebung (`umgebung()`: SCHARF/LIVE/HEIL_* aus dem Aufseher fliegen raus, sonst schriebe ein vergessener Schalter).
 Dazu (07.12.2026, Folgeaufgabe 4): POD-KAUFLEISTE — Browser-Messung der klebenden Handy-Leiste auf den vier Selbstgestalten-Seiten (tools/pod_kaufleiste_wache.mjs, Bericht
@@ -164,6 +164,11 @@ PRUEFUNGEN = [
     ("NEUIMPORT-TITEL", ["python3", "automation/neuimport_titel.py", "--wache"], "wache", "--wache"),
     ("NEUIMPORT-TITEL-TEST", ["python3", "automation/neuimport_titel.py", "--selbsttest"], "exit", "--selbsttest"),
     ("NEUIMPORT-TITEL-MUTATION", ["python3", "automation/neuimport_titel.py", "--mutation"], "exit", "--mutation"),
+    # 22.12.2026 Neuimport-Bildabgleich (dropship/neuimport-bild-2212/): Titel gegen Optionen (ohne Modell) und gegen 2 Bilder (Gemini gratis, eigener Tagesdeckel
+    # 260 Anfragen). Meldet nur, schreibt nie in den Shop; ⚠️ = offene Befunde (--liste, --boegen) oder kein Bildmodell frei. Laufzeit 400 s, Deckel 700 Produkte.
+    ("NEUIMPORT-BILD", ["python3", "automation/neuimport_bildabgleich.py", "--wache"], "wache", "--wache"),
+    ("NEUIMPORT-BILD-TEST", ["python3", "automation/neuimport_bildabgleich.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("NEUIMPORT-BILD-MUTATION", ["python3", "automation/neuimport_bildabgleich.py", "--mutation"], "exit", "--mutation"),
     ("TITEL-GRAMMATIK-TOR-TEST", [NODE, "automation/lib/titel_grammatik_tor_test.mjs"], "exit", "_test.mjs"),
     # 22.12.2026 Lieferumfang (dropship/lieferumfang-2212/): Netzteil/Akku/Fernbedienung «dabei» nur mit CJ-Beleg. Liest nur, 0 CJ-Punkte; ⚠️ = Neuimport am Tor vorbei, alte Aussage wieder da oder «unklar».
     ("LIEFERUMFANG", ["python3", "automation/lieferumfang_wache.py", "--wache"], "wache", "--wache"),
@@ -267,6 +272,13 @@ PRUEFUNGEN = [
     # 17.12.2026 Quelle zu: Importer-Regel data/ohrschmuck_verschluss_regel.json (CJ «Ear Clip/Ear Cuffs» → nie «Ohrklemme»/«ohne Ohrloch» ohne clip-on/non-pierced/magnetic-Beleg),
     # hermetisch: 16 Kanarien JS+PY, Mutationsprobe 15/15 je Seite, Gleichlauf JS=PY, Verdrahtung fallenSicher + 3 Importer (dropship/OHRSCHMUCK-QUELLE-1712.md).
     ("OHRSCHMUCK-VERSCHLUSS-TEST", [NODE, "automation/ohrschmuck_verschluss_test.mjs"], "exit", "_test.mjs"),
+    # 22.12.2026 Netzstecker CH/LI (dropship/stecker-ch-2212/): US/UK/AU/CN-Varianten dürfen nicht kaufbar sein, auch nicht aus Neuimporten/Nachrüstern. Regeln
+    # data/stecker_ch_regel.json (Python + Importer-Tor lib/stecker_ch.mjs, gleiche Kanarien). Wache liest nur (Neuimporte 72 h + bereinigte Produkte), Exit 2 = ⚠️, 3 = unklar.
+    ("STECKER-CH", ["python3", "automation/cj_stecker_ch_heilen.py", "--wache"], "wache", "--wache"),
+    ("STECKER-CH-TEST", ["python3", "automation/cj_stecker_ch_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("STECKER-TOR-TEST", [NODE, "automation/lib/stecker_ch.mjs", "--selbsttest"], "exit", ".mjs"),
+    ("STECKER-TOR-MUTATION", [NODE, "automation/lib/stecker_ch.mjs", "--mutation"], "exit", "--mutation"),
+    ("STECKER-EINZEL-TEST", ["python3", "automation/cj_stecker_pruefen.py", "--selbsttest"], "exit", "--selbsttest"),
     # 17.12.2026 Folgeaufgabe 34 (dropship/GEFAHRGUT-WERKZEUG-1712.md): Brennstoff-Feuerzeuge/Gas/Verbrenner = kein CN→CH (CJ 4/4 ohne Linie), Hand-Lasergravierer = Laserpointer (BAG),
     # stationärer Lasergravierer nur ohne Google (Tag google-kanal-laser-klasse4). Test = Kanarien+Mutation JS/PY+Gleichlauf+Verdrahtung der 3 Importer; Wache liest Shopify, schreibt nie, Exit 2 = ⚠️.
     ("GEFAHRGUT-TEST", [NODE, "automation/gefahrgut_regel_test.mjs"], "exit", "_test.mjs"),
@@ -383,7 +395,9 @@ PRUEFUNGEN = [
 UMGEBUNG = {"WEARABLE-BILDER": {"HEIL_KANDIDATEN": "wearable"},
             "UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}   # nur dieser Lauf schreibt die Tageszeile des Uhren-Verlaufs; ein Handaufruf von --fortschritt schreibt nichts
 ZEIT = 300  # Sekunden je Prüfung
-ZEIT_JE = {"WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu mehrere Bilder
+ZEIT_JE = {"STECKER-CH": 900,   # 22.12.2026: ~2'600 Produkte mit Varianten, gemessen 6 min bei vollem Shopify-Eimer
+           "NEUIMPORT-BILD": 480,  # 22.12.2026: rund 640 Neuimporte am Tag, je 2 Bilder und 2 Durchgänge (eigene Laufzeitgrenze 400 s)
+           "WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu mehrere Bilder
            "GOOGLE-TITEL": 900,     # ohne frischen Cache ein Bulk-Export der ~25'000 Google-Produkte (gemessen 21.12.: ~70 s, bei Stau länger)
            "TABELLEN-SICHTBAR": 900,  # Bulk-Export aller aktiven Produkte mit descriptionHtml (Cache 20 h) + Nachbau über ~35'000 Texte mit Detailblock
            "METRICOOL-ZEITEN-MUTATION": 900,  # 78 Mutanten NACHEINANDER (davon 20 mit dem Vorlauf-Selbsttest): gemessen 21.12. 209 s für 59 bei Last 21 auf 4 Kernen

@@ -467,6 +467,12 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-22 · 🖼️ Neuimporte: jeder vierte Titel passt nicht zum Bild, tägliche Bildprüfung läuft
+- 150 jüngste ungeprüfte Importe: 39 Titel falsch (26 %), 6 ungenau. Bauer + Prüfer berichtigten zusammen rund 150 Titel und 100 Texte (Rückweg zuerst `dropship/neuimport-bild-2212/pruefer/korrektur.py zurueck`, dann `korrektur.py`). Bericht dort.
+- `automation/neuimport_bildabgleich.py` (täglich, meldet nur; Gemini gratis, 260 Anfragen/Tag) findet nur etwa die HÄLFTE der falschen Titel; ein «ok» beweist nichts (rund 10 von 48 «ok» waren falsch). Seit 14.12. kommen 550–750 Produkte pro Tag, ~5'100 ungeprüft. **Lehre: Die Bildfrage gehört in den Importer, bevor der Titel entsteht — nachträglich ist es ein Fass ohne Boden.** Nächster Schritt nach dem Tor-Lauf wf_2cb273a9.
+- Auf Entwurf: 3 als Stift/USB-Stick getarnte Kameras (Art. 179bis ff. StGB, nicht am Text geprüft), 3 Artikel mit fremder Marke ohne Lizenznachweis (Too Faced, BT21, Bacardi). Marken standen nur AUF DEM BILD, kein Titel-Filter sieht das.
+- Prüfer-Panne: ein Shell-Fehler startete den eigenen Rückweg scharf; sofort neu geschrieben, 152 Produkte zurückgelesen, 0 Abweichungen. Rückwege nie im selben Befehl wie den Trockenlauf aufrufen.
+
 ## 2026-12-22 · 🔌 Netzstecker: 587 US/UK/AU/China-Varianten aus 150 Produkten entfernt, Tor in allen Importern
 - Kaufbar waren fremde Stecker in 49 Produkten; EU steht jetzt vorn. 5 Produkte ohne EU-Stecker auf Entwurf (Ozon-Gerät UK, Heizunterlage US, Wand-Touch Israel, Gesichtsdampfer und Zuckerwattemaschine China). Bericht `dropship/stecker-ch-2212/BERICHT.md`, Rückweg `automation/cj_stecker_ch_heilen.py --zurueck`, 153 Sicherungen.
 - **Lehre: «CH» heisst bei CJ China, nicht Schweiz.** Der Bauer hatte es als passend gewertet, der Prüfer fand so 30 weitere Produkte. CJ-Kürzel wie «Sundial/Daily Rules» (Japan), «Medium Gauge» (China), «Beautiful Plug» (US) sind Steckerangaben.

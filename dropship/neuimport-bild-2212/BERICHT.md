@@ -91,7 +91,8 @@ Nur Kategorie geändert: 16822554722695 Haarfärbepinsel, 16822540960135 Holzfig
 - Seit 14.12. sind rund 5'100 Neuimporte noch ohne Bildurteil; der Tageslauf nimmt nur die letzten 3 Tage. Wirksamer wäre die Bildfrage im Importer VOR dem Anlegen (Importer waren für diesen Lauf gesperrt).
 
 ### Offene Meldungen aus dem Tageslauf
-Stand Prüfer: 1 offen (Sitzauflage), alle anderen berichtigt oder als Fehlalarm verbucht, siehe unten.
+Stand Prüfer: die 67 sind berichtigt oder als Fehlalarm verbucht, offen bleibt nur die Sitzauflage (unten). Ein weiterer Lauf um ~11:55 UTC hat 12 neue mechanische Meldungen gebracht (`--liste`, nicht berichtigt)
+und 688 Produkte ohne Bildurteil, weil der Tagesdeckel schon verbraucht war; der nächste Tageslauf holt sie nach.
 
 ## Unabhängige Prüfung 22.12.2026 (11:15 bis 12:00 UTC)
 **Bestätigt:** Selbsttest, Mutation, Einhängung, alle 47 Produkte live wie behauptet (Titel, Alt-Texte, Suchtexte, Tags, Status), Rückweg im Trockenlauf.
