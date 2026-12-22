@@ -474,6 +474,7 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 ## 2026-12-22 · 🇮🇹 Private Meta-Werbung pausiert, Rizinus-Wickel Italienisch (20:55 UTC)
 - Betreiber: «ist pausiert». Facebook-Sitzungen fielen schon ab ~15 UTC (37 → 16 → 8 je Stunde), Landeseiten zufällig verteilt über DE/FR/IT-Produkte, 0 Körbe: spricht eher für einen Abrufdienst als für Anzeigenklicks. Urteil morgen in der Kette 06:40 UTC.
 - Bestseller (GSC 28 T: «rizinusöl wickel» 368 Impressionen, Position 8.7): Ratgeber und Produktseite DE/FR in Ordnung. Italienisch war veraltet: «in cotone» (nicht belegt) und Links auf zwei Entwürfe. Neu geschrieben, zurückgelesen; Rückweg `python3 dropship/reste-2212/rizinus_it.py --zurueck`.
+- FR: 11 verkaufte Produkte nachgezogen (10 ganz, Nackenkissen ohne Suchtext, deutsches Feld leer). Stichprobe lesen lohnt: «Westen-Stil» wurde «style western», berichtigt zu «style gilet».
 - Lehre: Entfernt man im deutschen Text einen Link oder eine Aussage, bleibt sie in FR/IT stehen. Verkaufte Produkte mit veraltetem FR laufen über `fr_veraltet_0312.py`.
 
 ## 2026-12-22 · 🧾 Werbe-Wache liest jetzt Zahlungsbelege (20:50 UTC)
