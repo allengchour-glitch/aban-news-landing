@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-21T16:19Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-22T16:27Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -71,16 +71,15 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 - kueche-kochen
 - hautpflege-skincare
 
-## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 47 Kandidaten
+## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 46 Kandidaten
 
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 564 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
-| 483 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 320 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
-| 272 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
-| 200 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
+| 565 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
+| 487 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 274 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
+| 201 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |

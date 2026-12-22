@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-21T16:19Z",
+ "zeit": "2026-12-22T16:27Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -78,31 +78,25 @@
   {
    "handle": "pc-komponenten",
    "woerter": 36,
-   "produkte": 564,
+   "produkte": 565,
    "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 483,
+   "produkte": 487,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
-  },
-  {
-   "handle": "sub-aroma-diffuser",
-   "woerter": 52,
-   "produkte": 320,
-   "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 272,
+   "produkte": 274,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 200,
+   "produkte": 201,
    "pfad": "Elektronik > PC & Computer"
   },
   {
