@@ -25222,3 +25222,11 @@ hanfseil-spielball-fur-katzen-4b51b7	6DAB574C-161F-40BA-B2F9-4FE69CBF5263	16	17.
 off-shoulder-longsleeve-kleid-610800	2607170632191611400	16	11.56	ok	landeseite
 kabellose-ai-smart-voice-maus-005568	1400715874658291712	16	6.48	ok	landeseite
 multifunktions-sportuhr-fur-herren-612000	2501230251511612500	7	8.20	ok	landeseite
+sisal-kratzbaum-mit-plattform-c36ed6	-	-	-	unklar pid 0 	landeseite
+elegantes-a-linien-midikleid-fur-damen-633900	2607170622241634600	16	9.86	ok	landeseite
+dobe-xbox-one-dual-akku-ladestation-643968	1397098204494958592	7	7.81	ok	landeseite
+kletterbaum-mit-sisal-und-liegeflachen-6042d0	2C0E3874-0F15-4275-A469-34F601527D4A	9	79.21	ok	landeseite
+elegantes-zweiteiler-kleid-im-a-linien-schnitt-612400	2607170621411613200	16	11.76	ok	landeseite
+universal-usb-gamepad-fur-diverse-plattformen-030528	1394970260754534400	7	7.49	ok	landeseite
+herren-quarzuhr-mit-leuchtkalender-628200	2501210649331628400	7	6.69	ok	landeseite
+elegantes-etuikleid-mit-reverskragen-und-gurte-635100	2607170615141635700	16	14.08	ok	landeseite
