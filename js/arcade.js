@@ -5,6 +5,14 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+  // In Einzelspielen nur nach Freigabe laden. Im Koop meldet sich das Hauptfenster.
+  if (global === global.parent && lsGet("arcadeVisibleV1") &&
+      !document.querySelector('script[src^="/js/arcade-presence.js"]')) {
+    var presence = document.createElement("script");
+    presence.src = "/js/arcade-presence.js?v=1";
+    document.head.appendChild(presence);
+  }
+
   var A = {
     /* --- Touch-Erkennung --- */
     isTouch: !!((global.matchMedia && global.matchMedia("(pointer:coarse)").matches) ||
@@ -81,7 +89,7 @@
     var btn = document.getElementById("arcProfile");
     if (btn) btn.textContent = n || "Profil";
     var label = document.getElementById("pName");
-    if (label) label.textContent = n ? "👤 " + n + " · ✎" : "👤 Namen wählen";
+    if (label && !label.querySelector("#playerName")) label.textContent = n ? "👤 " + n + " · ✎" : "👤 Namen wählen";
   }
 
   // Pro Spiel ein eigener Titel. Nach blockiertem Autoplay erst beim nächsten Tipp erneut versuchen.

@@ -1,0 +1,31 @@
+.players{color:#fff2dd;background:linear-gradient(105deg,#25253c,#161f33 75%);border:1px solid #384055;border-radius:18px;margin:0 0 18px;text-align:left;font:500 15px/1.4 system-ui,sans-serif}
+.players-row,#pName,#rosterBtn,#playerCount{display:flex;align-items:center;gap:10px}
+.players-row{justify-content:space-between;padding:8px 14px 8px 9px}
+.players button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;min-height:44px}
+.players button:focus-visible,.players input:focus-visible{outline:2px solid #86f2e1;outline-offset:3px}
+.players button:hover{color:#92f4df}
+#pName{text-align:left;min-width:0;max-width:100%;padding:2px 4px}
+#pName span:nth-child(2),#playerName,#playerHint{min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pName svg{flex:none;color:#abaabf}
+#playerIcon{flex:none;display:grid;place-items:center;border-radius:50%;width:42px;height:42px;background:radial-gradient(circle at 28% 22%,#ffdead,#fa9369 56%,#a74864);box-shadow:inset 0 0 0 2px #ffffff40,0 0 0 3px #ffc99618;color:#341b31;font:bold 23px Georgia}
+.players small{color:#c5c7db}
+#playerHint{font-size:11px;letter-spacing:.05em}
+#rosterBtn{flex:none;color:#90eddd;gap:6px;font-size:14px;font-weight:650}
+#rosterBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#playerCount:before,#onlineNames li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#888fa1}
+#playerCount.live:before,#onlineNames li:before{background:#73f4cd;box-shadow:0 0 10px #66ffcc99}
+#roster{padding:16px;border-top:1px solid #ffffff20}
+#onlineNames{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0;color:#ebefff;max-height:13rem;overflow:auto}
+#onlineNames li{border-radius:14px;padding:5px 10px;background:#30394f;overflow-wrap:anywhere}
+#onlineNames li:before{margin-right:8px}
+#profileDialog{margin:auto;color:#fff2dd;background:#1c2236;border:1px solid #495069;border-radius:22px;width:min(410px,92vw);padding:24px;box-shadow:0 24px 100px #0008}
+#profileDialog::backdrop{background:#050819cc;backdrop-filter:blur(5px)}
+#profileTitle{font:bold 28px Georgia;margin:4px 0 20px}
+#closeProfile{float:right;width:44px;font-size:26px;margin:-10px}
+#profileInput,#joinArcade,#localProfile{display:block;width:100%;border-radius:12px;margin-top:10px;font:inherit;padding:12px}
+#profileInput{border:1px solid #656d88;background:#101629;color:white}
+#profileForm p{font-size:14px;color:#c8cce0;line-height:1.55}
+#profileForm #profileError{color:#ffc295}
+#profileForm #joinArcade{background:#86eadc;color:#101629;font-weight:750}
+#profileForm button:disabled{opacity:.55;cursor:wait}
+@media(max-width:400px){#pName{gap:7px}#pName svg{display:none}#playerIcon{width:36px;height:36px}#rosterBtn{font-size:13px}}

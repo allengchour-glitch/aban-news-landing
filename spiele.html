@@ -208,6 +208,8 @@ footer a{color:var(--purple);text-decoration:none}
 }
 </style>
 <link rel="stylesheet" href="/assets/arcade/library.css">
+<link rel="stylesheet" href="/assets/arcade/players.css?v=1">
+<script defer src="/js/arcade-presence.js?v=1"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="glowline"></div><div class="grid"></div></div>
@@ -231,6 +233,36 @@ footer a{color:var(--purple);text-decoration:none}
       4 Spieler
     </a>
   </nav></div>
+  <section class="players" aria-label="Spielerprofil und Online-Spieler">
+    <div class="players-row">
+      <button id="pName" type="button" aria-haspopup="dialog">
+        <span id="playerIcon" aria-hidden="true">✦</span>
+        <span><small id="playerHint">Mein Profil</small><strong id="playerName">Profil laden</strong></span>
+        <svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 16 12-12 4 4-12 12H4zM14 6l4 4"/></svg>
+      </button>
+      <button id="rosterBtn" type="button" aria-expanded="false" aria-controls="roster">
+        <span id="playerCount" aria-live="polite">Lädt …</span>
+        <svg viewBox="0 0 16 16" width="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
+    </div>
+    <div id="roster" hidden>
+      <strong>Jetzt online</strong>
+      <ul id="onlineNames"></ul>
+      <small>Hier siehst du alle, die ihren Spielnamen teilen. Die Liste aktualisiert sich automatisch.</small>
+    </div>
+    <dialog id="profileDialog" aria-labelledby="profileTitle">
+      <form id="profileForm">
+        <button type="button" id="closeProfile" aria-label="Schließen">×</button>
+        <h2 id="profileTitle">Mein Profil</h2>
+        <label for="profileInput">Dein Spielname</label>
+        <input id="profileInput" autocomplete="nickname" maxlength="20" placeholder="Name wählen" autofocus>
+        <p>Dein Profil bleibt auf diesem Gerät. Mit „Online gehen“ zeigst du allen deinen Spielnamen, solange du die Arcade nutzt. Das gilt auch bei späteren Besuchen.</p>
+        <p id="profileError" role="alert"></p>
+        <button type="submit" id="joinArcade">Online gehen</button>
+        <button type="button" id="localProfile">Nur lokal speichern</button>
+      </form>
+    </dialog>
+  </section>
   <script>
     (function () {
       const filters = document.querySelectorAll(".game-filter a");
@@ -328,7 +360,6 @@ footer a{color:var(--purple);text-decoration:none}
 
   <div class="library">
   <div class="pbar">
-    <button class="pname" id="pName" type="button">👤 Namen wählen</button>
     <button class="pname" id="installBtn" type="button" style="display:none;border-color:#6affc0;color:#eafff5">📲 Als App installieren</button>
     <div class="chips" id="chips" role="group" aria-label="Deine Rekorde"></div>
   </div>
@@ -553,7 +584,7 @@ footer a{color:var(--purple);text-decoration:none}
 
 <footer>© 2026 aban news · <a href="/online-tools.html">Alle Tools</a> · <a href="/ki-themen.html">KI-Ratgeber</a> · <a href="/suchmaschine.html">Suche</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
 
-<script src="/js/arcade.js?v=2112"></script>
+<script src="/js/arcade.js?v=2114"></script>
 <script>
 (function(){
   try{var stadtStand=JSON.parse(localStorage.getItem("th_save1")||"null");
@@ -596,20 +627,6 @@ footer a{color:var(--purple);text-decoration:none}
         if(_xp>0){var w=document.createElement('span');w.className='chip';w.textContent='💠 '+_xp+' XP';bar.appendChild(w);}
         if(_co>0){var w2=document.createElement('span');w2.className='chip';w2.textContent='⬢ '+_co+' Kerne';bar.appendChild(w2);}}catch(e){}
     }
-  }catch(e){}
-  // Spieler-Profil (gemeinsam für alle Spiele, localStorage "abanArcade")
-  try{
-    var btn=document.getElementById("pName");
-    function paint(){var n=window.AbanArcade?(AbanArcade.profile().name||""):"";
-      btn.textContent=n?("👤 "+n+" · ✎"):"👤 Namen wählen";}
-    if(btn&&window.AbanArcade){
-      paint();
-      btn.addEventListener("click",function(){
-        var cur=AbanArcade.profile().name||"";
-        var n=prompt("Wie sollen wir dich in der Arcade nennen?",cur);
-        if(n!==null){AbanArcade.setName(n);paint();}
-      });
-    }else if(btn){btn.style.display="none";}
   }catch(e){}
 })();
 // ===== PWA: Service-Worker + Installieren =====
