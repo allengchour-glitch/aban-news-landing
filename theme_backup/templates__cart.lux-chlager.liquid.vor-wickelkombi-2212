@@ -1,0 +1,9 @@
+{%- layout none -%}
+{%- comment -%} LUX-CHLAGER-KORB (13.10.2026, Betreiber-Entscheid C, automation/warenkorb_gratisversand.py): JSON für den Versandbalken in
+layout/theme.liquid. alle_chlager = JEDE Position trägt das Zeichen profil-ch-lager (Profil «CH-Lager», Kasse CH 0.00).
+Abruf: /cart?view=lux-chlager. Nur lesen, keine Kundendaten ausser Beträgen. {%- endcomment -%}
+{%- assign lux_alle = true -%}
+{%- for lux_ci in cart.items -%}{%- unless lux_ci.product.tags contains 'profil-ch-lager' -%}{%- assign lux_alle = false -%}{%- break -%}{%- endunless -%}{%- endfor -%}
+{%- if cart.item_count == 0 -%}{%- assign lux_alle = false -%}{%- endif -%}
+{%- assign lux_kein = true -%}{%- for lux_mi in cart.items -%}{%- if lux_mi.product.tags contains 'mengenrabatt-a' or lux_mi.product.tags contains 'mengenrabatt-b' -%}{%- assign lux_kein = false -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{"item_count":{{ cart.item_count | json }},"items_subtotal_price":{{ cart.items_subtotal_price | json }},"total_price":{{ cart.total_price | json }},"alle_chlager":{{ lux_alle | json }},"kein_mr":{{ lux_kein | json }}}

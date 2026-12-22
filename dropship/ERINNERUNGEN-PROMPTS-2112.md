@@ -64,3 +64,6 @@ Wie trig_01WeE8GhSzN8ieFQ43dfjaUA; Wickel-Kombi nur nach Ja des Betreibers einsp
 
 ## trig_01Puov6NJjsnnCnfBMUexpSS — einmal 23.12. 01:40 UTC — Lieferumfang: Bestand gegen CJ prüfen
 Lieferumfang-Prüfung fortsetzen (dropship/lieferumfang-2212/BERICHT.md): `messen.py --cj 400`, Widersprüche von Hand prüfen, in berichtigungen.json eintragen, Trockenlauf, dann `berichtigen.py --scharf` mit Rücklesen. Prüfen, ob dropship/_lieferumfang_tor.tsv entstanden ist. Rest am 24.12. Journal + Commit, keine Meldung ausser bei Problem.
+
+## trig_01TTxSUypMDxrpDYeejFBPXR — einmal 22.01.2027 09:17 UTC — Wickel-Kombi nachmessen
+Bestellungen des Produkts 16592643817863, Stück je Bestellung, Anteil mit ab 2 Wickeln, Rohmarge nach Rabatt; Basis 90 Tage davor selbst nachzählen. Körbe CHF 55.56–58.82 zählen. Journal, höchstens 2 Zeilen an den Betreiber.
