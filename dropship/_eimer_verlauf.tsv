@@ -538,3 +538,4 @@
 2026-12-22T13:46:30Z	up5min	NEUSTART-STOSS	min34	med127	max395	von2000	TIEF	3Skripte	cj_category_fill,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-22T15:47:19Z	up4min	NEUSTART-STOSS	min1992	med1999	max1999	von2000	frei	4Skripte	auswahl_nachruesten,cj_category_fill,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-22T16:50:53Z	up4min	NEUSTART-STOSS	min1578	med1995	max1999	von2000	frei	4Skripte	auswahl_nachruesten,cj_category_fill,cj_fulfill_runner,website_hygiene_runner	aufseher
+2026-12-22T23:48:34Z	up11min	NEUSTART-STOSS	min43	med45	max59	von2000	TIEF	7Skripte	cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,kassen_sentinel,mindest_stueckgewinn,such_boost,website_hygiene_runner	aufseher
