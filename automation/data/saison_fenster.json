@@ -1,8 +1,17 @@
 {
  "_zweck": "Saison-Fenster fuer Anlass-Ware in Social-Postern (T1 TikTok-A-Z 18.12.2026: im Dezember liefen Oster- und Muttertags-Reels). Ware mit Bezug zu einem Anlass wird NUR im Fenster [Anlass - vorlauf_tage, Anlass + nach_tage] als Reel/Post/Karussell/Story/Pin gewaehlt. Ausserhalb bleibt die Zeile 'ready' (nie loeschen, nie Status aendern) und kommt im naechsten Fenster wieder dran. Gelesen von automation/lib/saison_sperre.mjs, eingehaengt in lib/social_pause.mjs (socialPause: ein Gate fuer tiktok/youtube/reel_igfb/bild/story/karussell) und metricool_pinterest_pin.mjs. Daten hier aendern, nicht im Code.",
  "_datum_arten": "fest = monat/tag jedes Jahr · nter_wochentag = n-ter Wochentag (0=Sonntag) im Monat · ostern = Ostersonntag (Gauss/Gregorianisch)",
- "_erlaubt": "Weihnachten, Advent, Silvester und Neujahr haben KEIN Fenster: im Dezember immer erlaubt (eigene Weihnachts-Sperre: lib/hashtags.mjs Kipptag).",
+ "_erlaubt": "Silvester und Neujahr haben KEIN Fenster: im Dezember/Januar immer erlaubt. Weihnachten/Advent seit 22.12.2026: nur bis 26.12. (Hashtags zählen nicht, dafür lib/hashtags.mjs Kipptag).",
  "anlaesse": [
+  {
+   "anlass": "weihnachten",
+   "datum": {"art": "fest", "monat": 12, "tag": 26},
+   "vorlauf_tage": 75,
+   "nach_tage": 0,
+   "_fenster": "ab ca. 12.10. bis 26.12. (Lieferzeit CN→CH 10–20 Tage; nach dem 26.12. keine Weihnachtsware mehr). Silvester/Neujahr/Winter sind KEINE Weihnachtsware.",
+   "muster": "weihnacht|(?<![a-zäöüß])(?:advent|x-?mas|christmas|christbaum|wichtel|nikolaus|santa(?![a-zäöüß]))",
+   "ausschluss": "#[a-zäöüß0-9_]+"
+  },
   {
    "anlass": "valentin",
    "datum": {"art": "fest", "monat": 2, "tag": 14},

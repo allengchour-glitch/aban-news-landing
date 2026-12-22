@@ -112,6 +112,10 @@ const FAELLE = [   // [Text, Datum, gesperrt?]
   ['Valentinstag Geschenk', '2027-01-09', true], ['Valentinstag Geschenk', '2027-01-10', false], ['Valentinstag Geschenk', '2027-02-14', false], ['Valentinstag Geschenk', '2027-02-15', true],
   ['Osterkranz', '2026-03-10', false],   // Ostern 2026 = 05.04. → Fenster 08.03.–06.04.
   ['Valentinstag Geschenk', '2026-12-31', true],   // Dezember: auch Jahreswechsel-Naehe bleibt gesperrt, naechster Start 10.01.
+  // 22.12.2026: Weihnachtsware nur bis 26.12.
+  ['Weihnachtsdeko Heissluftballon', '2026-12-26', false], ['Weihnachtsdeko Heissluftballon', '2026-12-27', true], ['Christbaumdecke Pailletten', '2027-01-02', true],
+  ['Wichtel Plüschfiguren', '2026-12-29', true], ['Adventskalender', '2026-12-30', true], ['Weihnachtsdeko Set', '2026-11-20', false],
+  ['Lichtwecker #weihnachtsgeschenk', '2026-12-29', false], ['Santana Sonnenbrille', '2026-12-29', false], ['Schneemann Glühlicht', '2026-12-29', false],
 ];
 
 export function pruefe(k) {
@@ -129,6 +133,10 @@ export function mutationen() {   // je Schutzbedingung eine Mutante; jede MUSS m
   const bau = fn => { const c = JSON.parse(JSON.stringify(basis)); fn(c.anlaesse); return c.anlaesse.map(a => ({ ...a, re: new RegExp(a.muster, 'iu'), ausRe: a.ausschluss ? new RegExp(a.ausschluss, 'iu') : null })); };
   const ost = a => a.find(x => x.anlass === 'ostern'), mut = a => a.find(x => x.anlass === 'muttertag'), val = a => a.find(x => x.anlass === 'valentin');
   return {
+    'Erkennung Weihnachten': bau(a => { a.find(x => x.anlass === 'weihnachten').muster = 'zzzz'; }),
+    'Hashtag zaehlt nicht': bau(a => { a.find(x => x.anlass === 'weihnachten').ausschluss = ''; }),
+    'Stichtag 26.12.': bau(a => { a.find(x => x.anlass === 'weihnachten').datum.tag = 31; }),
+    'Santa nur als Wort': bau(a => { a.find(x => x.anlass === 'weihnachten').muster = 'weihnacht|advent|wichtel|christbaum|santa'; }),
     'Erkennung Muttertag': bau(a => { mut(a).muster = 'zzzz'; }),
     'Erkennung Ostern': bau(a => { ost(a).muster = 'zzzz'; }),
     'Erkennung Valentin': bau(a => { val(a).muster = 'zzzz'; }),
@@ -144,7 +152,7 @@ export function mutationen() {   // je Schutzbedingung eine Mutante; jede MUSS m
     'Datum Muttertag (2. Sonntag)': bau(a => { mut(a).datum.n = 1; }),
     'Datum Ostern (fest statt Gauss)': bau(a => { ost(a).datum = { art: 'fest', monat: 4, tag: 1 }; }),
     'Datum Valentin': bau(a => { val(a).datum.tag = 15; }),
-    'Weihnachten ohne Fenster (Silvester frei)': bau(a => { a.push({ anlass: 'x', datum: { art: 'fest', monat: 12, tag: 25 }, vorlauf_tage: 0, nach_tage: 0, muster: 'weihnacht|silvester', ausschluss: '', re: null }); a[a.length - 1].muster = 'weihnacht|silvester'; }),
+    'Silvester ohne Fenster': bau(a => { a.push({ anlass: 'x', datum: { art: 'fest', monat: 12, tag: 25 }, vorlauf_tage: 0, nach_tage: 0, muster: 'weihnacht|silvester', ausschluss: '', re: null }); a[a.length - 1].muster = 'weihnacht|silvester'; }),
   };
 }
 

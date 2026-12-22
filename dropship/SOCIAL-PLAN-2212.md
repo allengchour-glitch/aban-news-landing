@@ -20,25 +20,33 @@ Shopify utm test-1812: ~391 Sitzungen, 0 Warenkörbe. Der organische Rest liegt 
 die Differenz 98'866 − 86'145 ist nicht eindeutig zuzuordnen (verschiedene Zählweisen). Die Kampagne ist aus.
 Kein Hinweis, dass das Video organisch gut lief.
 
-## Plan 29.12.–04.01. (nachgelesen: 65 Einträge, alle PENDING, je Slot genau einmal)
-TikTok 21 · Pins 28 · YouTube 8 · Instagram-Reel 2 · Facebook-Reel 3 · IG-Karussell 3 (65 Einträge).
-`social_vorlauf.py --pruefen`: 320 geplante Slots, keine Befunde (ACTIVE/Preis/Doppelbelegung). METRICOOL-ZEITEN: 0 Slots ausserhalb.
-Offen (kein Vorrat): 11 Instagram/Facebook-Reels, 6 YouTube, 4 Karussells, 1 TikTok — die laufenden Vorlauf-Runden füllen nach,
-sobald die Reel-Maschine neue Videos liefert. YouTube bekommt nur echte Produktvideos (Bild-Reels gesperrt).
+## Plan 29.12.–04.01. (Stand nach der Prüfung 22.12. 01:00 UTC: 55 Einträge, alle PENDING)
+TikTok 21 · Pins 19 · YouTube 7 · Instagram-Reel 2 · Facebook-Reel 3 · IG-Karussell 3 (vorher 65; 10 vom Prüfer zurückgezogen, siehe unten).
+`social_vorlauf.py --pruefen`: 310 geplante Slots, keine Befunde (ACTIVE/Preis/Doppelbelegung). METRICOOL-ZEITEN: 0 Slots ausserhalb.
+Offen: 35 Slots im ganzen Vorlauf (25 ohne Vorrat + 10 zurückgezogene) — die laufenden Vorlauf-Runden füllen nach,
+sobald die Reel-Maschine neue Videos liefert. YouTube: die Ersatz-Regel (`_bild_reel_netze_aus.json`, höchstens 1 je Tag) lässt bei leerem Vorrat trotzdem Bild-Reels zu; eines davon (03.01.) wurde zurückgezogen, ein älteres vom 28.12. 10:05 steht noch.
 
 - Entfernt (Planer-Eintrag gelöscht): Zehenspreizer «Hallux Valgus» (Medizinthema), 2-in-1-Damenrasierer (Klinge), «3D Eye Beauty Instrument» (Mikrostrom-Wirkversprechen).
   Die drei Produkte sind aktiv im Shop und sollten geprüft werden (Regel-Lücke in den Social-Postern für diese Klassen).
 - Weihnachtsposts nach dem 25.12.: keine gefunden. Neue Sperre (saison_fenster.json «weihnachten»): Weihnachtsware nur bis 26.12.,
   Hashtags zählen nicht; Selbsttest 48 Fälle, 20/20 Mutanten rot. 2 ready-Reels sind damit ab 27.12. zurückgestellt.
-- Themen: `dropship/_pinterest_vorrang.txt` stellt Silvester & Neujahr (bis 30.12.), Planer, Fitness-Geräte, Ordnung, Winter, Damenuhren, Haustier-Gadgets voran.
-  Silvester-Pins ohne Lieferversprechen (Textbaustein nennt keines). Reels wählt die Reel-Maschine, Themen dort nicht steuerbar.
+- Themen: `dropship/_pinterest_vorrang.txt` stellt Planer, Fitness-Geräte, Ordnung, Winter, Damenuhren, Haustier-Gadgets voran.
+  «Silvester & Neujahr» wieder entfernt: das Regal ist zu 100 % CH-Lager-Ware (fortura), teils Kostüm-Zubehör. Reels wählt die Reel-Maschine, Themen dort nicht steuerbar.
 - Threads: keine eigenen Slots (Bild-Format aus; Produktdoppel als Zusatz-Zwilling hätte ohne Preisprüfung stehen müssen) — bewusst nichts angelegt.
 
 ## Pinterest-Takt: unverändert
 Der Auftrag nannte 48 h; in Wahrheit plant der 7-Tage-Vorlauf schon 4 Pins pro Tag (Raster 14:40/17:10/19:40/21:50), der 48-h-Wert im
 Autopiloten greift nur, wenn der Vorlauf nichts abdeckt. 24 h wäre also keine Erhöhung. Impressionen wachsen, Besuche nicht (8 Sitzungen in 30 T);
-mehr Takt ist nicht belegt. Die 28 neuen Pins 29.12.–04.01. sind die zusätzlichen Pins (mit Produktlink, Suchbegriff im Titel). Autopilot nicht neu zu starten.
+mehr Takt ist nicht belegt. Die 19 verbliebenen Pins 29.12.–04.01. sind die zusätzlichen Pins (mit Produktlink, Suchbegriff im Titel). Autopilot nicht neu zu starten.
 
 ## Offen
-- Pins/Reels nach 26.12. zeigen teils Partybrillen/Ballons aus «Silvester & Neujahr» auch im Januar (Fasnacht); bei Bedarf Zeile streichen.
+- 8 von 21 TikTok-Slots 29.12.–04.01. sind Diamond Painting (Vorrat der Reel-Maschine einseitig, keine Abwechslungsregel). Themenvorgabe bei TikTok nicht erfüllt.
+- Viele der beworbenen Produkte stehen nicht im Google-Kanal (Schaufenster-Abwahl); für bezahlte Werbung nicht verwendbar.
+- Astschere (YouTube 25.12. 16:05, älterer Eintrag 474627523) und Brosche «Kollege» (Text sagt Silber, Material Metall) prüfen.
 - Einige Produkttitel sind holprig («Brosche Herbst/Winter Kollege»).
+
+## Nachtrag Prüfer 22.12. ~01:00 UTC
+Zurückgezogen (Planer gelöscht, Slots offen, nachgelesen 0 übrig): 8 Pins mit CH-Lager-Ware (479575506, 479576547, 479580852, 479582658, 479587953,
+479588441, 479592881, 479593440), 1 Pin Brosche mit unbelegter Silber-Angabe (479579076), 1 Bild-Reel auf YouTube (479571453).
+Bestätigt: Preise und ACTIVE aller Produkte 29.12.–04.01. gegen die Admin-API, TikTok-Kampagnen beide ausgeschaltet, Spark-Video-ID gleich dem Ausreisser.
+Einschränkung: 201 Warenkörbe der 30 Tage haben keine Herkunft (referrer leer); «kein Warenkorb» gilt für die zugeordneten Sitzungen.
