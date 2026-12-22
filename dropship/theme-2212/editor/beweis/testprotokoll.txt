@@ -1,0 +1,210 @@
+[alt shirt-z] Fassung: 6.4.0
+[alt shirt-z] OK   Fassung 
+[alt shirt-z] OK   ein Editor 
+[alt shirt-z] Vorgabe: ["T:Für Oma:#111111"]
+[alt shirt-z] OK   Vorgabefarbe 
+[alt shirt-z] nur Text: {"textPixel":2917,"tinte":2923,"sha":"27000925f47a"}
+[alt shirt-z] Text dann Foto: [["T:Für Oma:#111111","image*"],{"textPixel":0,"tinte":129600,"sha":"309ab378f6e9"}]
+[alt shirt-z] OK   Fehler 1 nachgestellt (Text weg) 
+[alt shirt-z] OK   Foto gewählt 
+[alt shirt-z] OK   Bühne: Foto deckt Text zu 
+[alt shirt-z] OK   Warenkorb mit Druckdatei = geprüfte Datei ["Weiss / S",147591,147591]
+[alt shirt-z] OK   Warenkorb geleert 
+[alt shirt-z] nur Foto: {"textPixel":0,"tinte":129600,"sha":"309ab378f6e9"}
+[alt shirt-z] Foto dann Text: [["image","T:Für Oma:#111111"],{"textPixel":2888,"tinte":129600,"sha":"db00b7937a4f"}]
+[alt shirt-z] OK   Text über Foto 
+[alt shirt-z] zwei Fotos: [["image","image*"],"309ab378f6e9"]
+[alt shirt-z] OK   zweites Foto oben 
+[alt shirt-z] Foto, Text, Foto: ["image","T:A:#111111","image*"]
+[alt shirt-z] OK   Reihenfolge 
+[alt shirt-z] OK   gesetzter Text bleibt beim Wechsel 
+[alt shirt-z] neuer Text auf Schwarz: ["T:Weiss-T:#111111","T:Dunkel-T:#111111"]
+[alt shirt-z] OK   neuer Text auf Schwarz 
+[alt shirt-z] OK   gewählte Farbe bleibt 
+[alt shirt-z] OK   neuer Text auf Marineblau 
+[alt shirt-z] zurück auf Weiss: ["T:Weiss-T:#111111","T:Dunkel-T:#c1922f","T:Blau-T:#111111","T:Hell-T:#111111"]
+[alt shirt-z] OK   neuer Text auf Weiss dunkel, Rest unverändert 
+[alt shirt-z] OK   keine Browserfehler 
+ALLES OK
+[neu shirt-z] Fassung: 6.4.0-lx1
+[neu shirt-z] OK   Fassung 
+[neu shirt-z] OK   ein Editor 
+[neu shirt-z] Vorgabe: ["T:Für Oma:#111111"]
+[neu shirt-z] OK   Vorgabefarbe 
+[neu shirt-z] nur Text: {"textPixel":2917,"tinte":2923,"sha":"27000925f47a"}
+[neu shirt-z] Text dann Foto: [["image*","T:Für Oma:#111111"],{"textPixel":2888,"tinte":129600,"sha":"db00b7937a4f"}]
+[neu shirt-z] OK   Text sichtbar 
+[neu shirt-z] OK   Foto gewählt 
+[neu shirt-z] OK   Bühne: Text liegt am Bildschirm über dem gewählten Foto 
+[neu shirt-z] OK   Warenkorb mit Druckdatei = geprüfte Datei ["Weiss / S",155092,155092]
+[neu shirt-z] OK   Warenkorb geleert 
+[neu shirt-z] nur Foto: {"textPixel":0,"tinte":129600,"sha":"309ab378f6e9"}
+[neu shirt-z] Foto dann Text: [["image","T:Für Oma:#111111"],{"textPixel":2888,"tinte":129600,"sha":"db00b7937a4f"}]
+[neu shirt-z] OK   Text über Foto 
+[neu shirt-z] zwei Fotos: [["image","image*"],"309ab378f6e9"]
+[neu shirt-z] OK   zweites Foto oben 
+[neu shirt-z] Foto, Text, Foto: ["image","image*","T:A:#111111"]
+[neu shirt-z] OK   Reihenfolge 
+[neu shirt-z] OK   ↑ Vorne deckt Text zu (wie bisher) 
+[neu shirt-z] OK   ↓ Hinten zeigt Text 
+[neu shirt-z] OK   ▲ 
+[neu shirt-z] OK   ▼ 
+[neu shirt-z] OK   Rückgängig 
+[neu shirt-z] OK   Wiederholen 
+[neu shirt-z] OK   S/W + ↺ Zurücksetzen db00b7937a4f 6013a35bf886 99b6614489b6
+[neu shirt-z] OK   Entwurf nach Neuladen: gleiche Reihenfolge ["image","T:Für Oma:#111111"]
+[neu shirt-z] OK   gesetzter Text bleibt beim Wechsel 
+[neu shirt-z] neuer Text auf Schwarz: ["T:Weiss-T:#111111","T:Dunkel-T:#ffffff"]
+[neu shirt-z] OK   neuer Text auf Schwarz 
+[neu shirt-z] OK   gewählte Farbe bleibt 
+[neu shirt-z] OK   neuer Text auf Marineblau 
+[neu shirt-z] zurück auf Weiss: ["T:Weiss-T:#111111","T:Dunkel-T:#c1922f","T:Blau-T:#ffffff","T:Hell-T:#111111"]
+[neu shirt-z] OK   neuer Text auf Weiss dunkel, Rest unverändert 
+[neu shirt-z] OK   keine Browserfehler 
+ALLES OK
+[alt unisex-] Fassung: 6.4.0
+[alt unisex-] OK   Fassung 
+[alt unisex-] OK   ein Editor 
+[alt unisex-] Vorgabe: ["T:Für Oma:#111111"]
+[alt unisex-] OK   Vorgabefarbe 
+[alt unisex-] nur Text: {"textPixel":2917,"tinte":2923,"sha":"27000925f47a"}
+[alt unisex-] Text dann Foto: [["T:Für Oma:#111111","image*"],{"textPixel":0,"tinte":129600,"sha":"309ab378f6e9"}]
+[alt unisex-] OK   Fehler 1 nachgestellt (Text weg) 
+[alt unisex-] OK   Foto gewählt 
+[alt unisex-] OK   Bühne: Foto deckt Text zu 
+[alt unisex-] OK   Warenkorb mit Druckdatei = geprüfte Datei ["Sweatshirt (Rundhals) / S",147591,147591]
+[alt unisex-] OK   Warenkorb geleert 
+[alt unisex-] OK   keine Browserfehler 
+[alt spiral-] Fassung: 6.4.0
+[alt spiral-] OK   Fassung 
+[alt spiral-] OK   ein Editor 
+[alt spiral-] Vorgabe: ["T:Für Oma:#111111"]
+[alt spiral-] OK   Vorgabefarbe 
+[alt spiral-] nur Text: {"textPixel":2674,"tinte":2681,"sha":"3e429d9ef04b"}
+[alt spiral-] Text dann Foto: [["T:Für Oma:#111111","image*"],{"textPixel":0,"tinte":119025,"sha":"b6b5bbb2dc7a"}]
+[alt spiral-] OK   Fehler 1 nachgestellt (Text weg) 
+[alt spiral-] OK   Foto gewählt 
+[alt spiral-] OK   Bühne: Foto deckt Text zu 
+[alt spiral-] OK   Warenkorb mit Druckdatei = geprüfte Datei [null,150139,150139]
+[alt spiral-] OK   Warenkorb geleert 
+[alt spiral-] OK   keine Browserfehler 
+[alt tasse-z] Fassung: 6.4.0-tasse.1
+[alt tasse-z] OK   Fassung 
+[alt tasse-z] OK   ein Editor 
+[alt tasse-z] Vorgabe: ["T:Für Oma:#111111"]
+[alt tasse-z] OK   Vorgabefarbe 
+[alt tasse-z] nur Text: {"textPixel":2578,"tinte":2594,"sha":"1bd7b3eff884"}
+[alt tasse-z] Text dann Foto: [["T:Für Oma:#111111","image*"],{"textPixel":0,"tinte":142884,"sha":"68db39f41f41"}]
+[alt tasse-z] OK   Fehler 1 nachgestellt (Text weg) 
+[alt tasse-z] OK   Foto gewählt 
+[alt tasse-z] OK   Bühne: Foto deckt Text zu 
+[alt tasse-z] OK   Warenkorb mit Druckdatei = geprüfte Datei ["325 ml (Standard)",117370,117370]
+[alt tasse-z] OK   Warenkorb geleert 
+[alt tasse-z] OK   keine Browserfehler 
+[alt samsung] Fassung: 6.4.0
+[alt samsung] OK   Fassung 
+[alt samsung] OK   ein Editor 
+[alt samsung] Vorgabe: ["T:Für Oma:#111111"]
+[alt samsung] OK   Vorgabefarbe 
+[alt samsung] nur Text: {"textPixel":1781,"tinte":1815,"sha":"95e9fe3667dc"}
+[alt samsung] Text dann Foto: [["T:Für Oma:#111111","image*"],{"textPixel":0,"tinte":77841,"sha":"fda6b9add679"}]
+[alt samsung] OK   Fehler 1 nachgestellt (Text weg) 
+[alt samsung] OK   Foto gewählt 
+[alt samsung] OK   Bühne: Foto deckt Text zu 
+[alt samsung] OK   Warenkorb mit Druckdatei = geprüfte Datei ["Hartschale matt / Samsung Galaxy S20",106984,106984]
+[alt samsung] OK   Warenkorb geleert 
+[alt samsung] OK   keine Browserfehler 
+[alt mauspad] Fassung: 6.4.0
+[alt mauspad] OK   Fassung 
+[alt mauspad] OK   ein Editor 
+[alt mauspad] Vorgabe: ["T:Für Oma:#111111"]
+[alt mauspad] OK   Vorgabefarbe 
+[alt mauspad] nur Text: {"textPixel":6062,"tinte":6104,"sha":"172b06dd781c"}
+[alt mauspad] Text dann Foto: [["T:Für Oma:#111111","image*"],{"textPixel":0,"tinte":291600,"sha":"4e7bcefd74d4"}]
+[alt mauspad] OK   Fehler 1 nachgestellt (Text weg) 
+[alt mauspad] OK   Foto gewählt 
+[alt mauspad] OK   Bühne: Foto deckt Text zu 
+[alt mauspad] OK   Warenkorb mit Druckdatei = geprüfte Datei [null,235694,235694]
+[alt mauspad] OK   Warenkorb geleert 
+[alt mauspad] OK   keine Browserfehler 
+ALLES OK
+[neu unisex-] Fassung: 6.4.0-lx1
+[neu unisex-] OK   Fassung 
+[neu unisex-] OK   ein Editor 
+[neu unisex-] Vorgabe: ["T:Für Oma:#111111"]
+[neu unisex-] OK   Vorgabefarbe 
+[neu unisex-] nur Text: {"textPixel":2917,"tinte":2923,"sha":"27000925f47a"}
+[neu unisex-] Text dann Foto: [["image*","T:Für Oma:#111111"],{"textPixel":2888,"tinte":129600,"sha":"db00b7937a4f"}]
+[neu unisex-] OK   Text sichtbar 
+[neu unisex-] OK   Foto gewählt 
+[neu unisex-] OK   Bühne: Text liegt am Bildschirm über dem gewählten Foto 
+[neu unisex-] OK   Warenkorb mit Druckdatei = geprüfte Datei ["Sweatshirt (Rundhals) / S",155092,155092]
+[neu unisex-] OK   Warenkorb geleert 
+[neu unisex-] OK   keine Browserfehler 
+[neu spiral-] Fassung: 6.4.0-lx1
+[neu spiral-] OK   Fassung 
+[neu spiral-] OK   ein Editor 
+[neu spiral-] Vorgabe: ["T:Für Oma:#111111"]
+[neu spiral-] OK   Vorgabefarbe 
+[neu spiral-] nur Text: {"textPixel":2674,"tinte":2681,"sha":"3e429d9ef04b"}
+[neu spiral-] Text dann Foto: [["image*","T:Für Oma:#111111"],{"textPixel":2616,"tinte":119025,"sha":"f95e7b98fb30"}]
+[neu spiral-] OK   Text sichtbar 
+[neu spiral-] OK   Foto gewählt 
+[neu spiral-] OK   Bühne: Text liegt am Bildschirm über dem gewählten Foto 
+[neu spiral-] OK   Warenkorb mit Druckdatei = geprüfte Datei [null,155614,155614]
+[neu spiral-] OK   Warenkorb geleert 
+[neu spiral-] OK   keine Browserfehler 
+[neu tasse-z] Fassung: 6.4.0-tasse.1-lx1
+[neu tasse-z] OK   Fassung 
+[neu tasse-z] OK   ein Editor 
+[neu tasse-z] Vorgabe: ["T:Für Oma:#111111"]
+[neu tasse-z] OK   Vorgabefarbe 
+[neu tasse-z] nur Text: {"textPixel":2578,"tinte":2594,"sha":"1bd7b3eff884"}
+[neu tasse-z] Text dann Foto: [["image*","T:Für Oma:#111111"],{"textPixel":2560,"tinte":142884,"sha":"dc2872e98012"}]
+[neu tasse-z] OK   Text sichtbar 
+[neu tasse-z] OK   Foto gewählt 
+[neu tasse-z] OK   Bühne: Text liegt am Bildschirm über dem gewählten Foto 
+[neu tasse-z] OK   Warenkorb mit Druckdatei = geprüfte Datei ["325 ml (Standard)",127687,127687]
+[neu tasse-z] OK   Warenkorb geleert 
+[neu tasse-z] OK   keine Browserfehler 
+ALLES OK
+[neu samsung] Fassung: 6.4.0-lx1
+[neu samsung] OK   Fassung 
+[neu samsung] OK   ein Editor 
+[neu samsung] Vorgabe: ["T:Für Oma:#111111"]
+[neu samsung] OK   Vorgabefarbe 
+[neu samsung] nur Text: {"textPixel":1781,"tinte":1815,"sha":"95e9fe3667dc"}
+[neu samsung] Text dann Foto: [["image*","T:Für Oma:#111111"],{"textPixel":1730,"tinte":77841,"sha":"120331d1d174"}]
+[neu samsung] OK   Text sichtbar 
+[neu samsung] OK   Foto gewählt 
+[neu samsung] OK   Bühne: Text liegt am Bildschirm über dem gewählten Foto 
+[neu samsung] OK   Warenkorb mit Druckdatei = geprüfte Datei ["Hartschale matt / Samsung Galaxy S20",111574,111574]
+[neu samsung] OK   Warenkorb geleert 
+[neu samsung] OK   keine Browserfehler 
+[neu mauspad] Fassung: 6.4.0-lx1
+[neu mauspad] OK   Fassung 
+[neu mauspad] OK   ein Editor 
+[neu mauspad] Vorgabe: ["T:Für Oma:#111111"]
+[neu mauspad] OK   Vorgabefarbe 
+[neu mauspad] nur Text: {"textPixel":6062,"tinte":6104,"sha":"172b06dd781c"}
+[neu mauspad] Text dann Foto: [["image*","T:Für Oma:#111111"],{"textPixel":6025,"tinte":291600,"sha":"b99ece07e7a6"}]
+[neu mauspad] OK   Text sichtbar 
+[neu mauspad] OK   Foto gewählt 
+[neu mauspad] OK   Bühne: Text liegt am Bildschirm über dem gewählten Foto 
+[neu mauspad] OK   Warenkorb mit Druckdatei = geprüfte Datei [null,247371,247371]
+[neu mauspad] OK   Warenkorb geleert 
+[neu mauspad] OK   keine Browserfehler 
+[neu keramik] Fassung: 6.4.0-lx1
+[neu keramik] OK   Fassung 
+[neu keramik] OK   ein Editor 
+[neu keramik] Vorgabe: ["T:Für Oma:#111111"]
+[neu keramik] OK   Vorgabefarbe 
+[neu keramik] nur Text: {"textPixel":2578,"tinte":2594,"sha":"1bd7b3eff884"}
+[neu keramik] Text dann Foto: [["image*","T:Für Oma:#111111"],{"textPixel":2560,"tinte":142884,"sha":"dc2872e98012"}]
+[neu keramik] OK   Text sichtbar 
+[neu keramik] OK   Foto gewählt 
+[neu keramik] OK   Bühne: Text liegt am Bildschirm über dem gewählten Foto 
+[neu keramik] OK   Warenkorb mit Druckdatei = geprüfte Datei ["325 ml",127687,127687]
+[neu keramik] OK   Warenkorb geleert 
+[neu keramik] OK   keine Browserfehler 
+ALLES OK
