@@ -1,16 +1,16 @@
 {
- "stand": "2026-12-22T06:25Z",
+ "stand": "2026-12-22T08:20Z",
  "scharf": true,
- "messung_offen": 6342,
- "soll": 938,
+ "messung_offen": 6352,
+ "soll": 946,
  "soll_besucht": 1,
  "gesperrt": 0,
- "zeichen_vorher": 1071,
- "setzen": 9,
+ "zeichen_vorher": 1080,
+ "setzen": 10,
  "entfernen": 0,
- "gesetzt": 9,
+ "gesetzt": 10,
  "entfernt": 0,
- "kanarie_neuimport_ohne_vorher": 9,
+ "kanarie_neuimport_ohne_vorher": 10,
  "neuimport_ohne_zeichen": [],
  "neuimport_ohne_zahl": 0
 }
