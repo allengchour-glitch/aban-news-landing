@@ -62,6 +62,13 @@
     vorschlag: (key) => current?.vorschlag(key),
     auswahl: (nurMinis) => current?.auswahl(nurMinis),
   };
+  // «‹ Andere Spiele» im Menü eines Spiels (data-koop-menue) ist ein gewöhnlicher Link zur Spieleseite.
+  // Seid ihr hier über einen Raum-Code verbunden, öffnet er die gemeinsame Auswahl und ihr bleibt zusammen.
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest?.("[data-koop-menue]") || !current?.verbunden()) return;
+    e.preventDefault();
+    current.auswahl();
+  });
   window.KoopAnbinden = (wire) => {
     current?.dispose();
     current = room(wire, () => wire.retire?.());
@@ -122,21 +129,21 @@
       :host(.mini) #open{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:0 0 0 14px;font-size:13px}
       :host(.mini) #open b{font-size:16px}
       :host(.mini) #open[hidden]{display:none}
+      #dreh{display:none;position:fixed;left:20px;top:0;bottom:0;width:calc(50vw - 27dvh - 40px);max-width:190px;align-items:center;margin:0;color:#9fb6d6;pointer-events:none}
+      @media(orientation:landscape) and (max-height:500px){:host(.mini) #dreh{display:flex}}
       #heim{background:#22364f;justify-content:center}#allein{background:transparent;color:#c2ccdf}
       dialog{margin:auto;width:min(355px,94vw);max-height:90dvh;overflow:auto;background:linear-gradient(145deg,#172944,#080f21 80%);color:#f6f8ff;border:1px solid #92dcff50;border-radius:24px;padding:20px;box-shadow:0 20px 90px #0009}
       dialog::backdrop{background:#02091eb3}
       small{font:bold 11px system-ui;letter-spacing:2px;color:#80f7de}h2{font:bold 22px system-ui;margin:8px 0}p{color:#c2ccdf;margin:0 0 14px}
       section{display:grid;gap:7px;overflow-y:auto;max-height:49dvh;overscroll-behavior:contain}section h3{font-size:12px;letter-spacing:1px;color:#9bdedd;margin:8px 0 2px}section button{text-align:left;display:flex;align-items:center;gap:13px}i{font:21px system-ui;color:#8ff8e2;width:24px;text-align:center}
       #yes{background:#7af6df;color:#092938;justify-content:center}#back{width:100%;margin-top:9px;background:transparent}
-    </style><button id="open" aria-label="Spiel wechseln"><b>⇄</b>Spiel</button>
+    </style><button id="open" aria-label="Spiel wechseln"><b>⇄</b>Spiel</button><div id="dreh">Hochkant ist das Spielfeld grösser.</div>
     <dialog aria-labelledby="heading"><small></small><h2 id="heading"></h2><p></p><section></section><button id="back">Zurück</button></dialog>`;
     document.documentElement.append(root);
     const fit = () => active?.fit?.();
     addEventListener("resize", fit);
-    if (zentrale) {
-      addEventListener("popstate", zurueck);
-      addEventListener("message", ausDemSpiel);
-    }
+    addEventListener("message", ausDemSpiel);
+    if (zentrale) addEventListener("popstate", zurueck);
     const el = (s) => ui.querySelector(s),
       dialog = el("dialog"),
       tab = el("#open");
@@ -236,6 +243,14 @@
       }
     }
     tab.onclick = () => auswahl();
+    // Führt das Menü des Spiels selbst zur Auswahl (data-koop-menue), liegt kein zweiter Knopf über dem Bild.
+    function tabZeigen() {
+      let eigenes = false;
+      try {
+        eigenes = !!(active ? active.frame.contentDocument : document).querySelector("[data-koop-menue]");
+      } catch {}
+      tab.hidden = (zentrale && !active) || eigenes;
+    }
     function arm(frist = 45000) {
       clearTimeout(timer);
       timer = setTimeout(() => cancel("Zeit abgelaufen"), frist);
@@ -309,11 +324,17 @@
                 const a = e.target.closest?.("a[href]");
                 if (!a || a.target === "_blank" || /^(#|javascript:)/.test(a.getAttribute("href"))) return;
                 e.preventDefault();
-                if (/^\/(mini)?spiele(\/|\.html|$)/.test(new URL(a.href).pathname)) s.close();
-                else window.open(a.href, "_blank", "noopener");
+                if (!/^\/(mini)?spiele(\/|\.html|$)/.test(new URL(a.href).pathname))
+                  window.open(a.href, "_blank", "noopener");
+                else if (zentrale) s.close();
+                else auswahl();
               },
               true,
             );
+            // Die feste Fusszeile lag im Spielfeld. Sie steht auch unten auf der Spieleseite.
+            const css = d.createElement("style");
+            css.textContent = "#aban-recht{display:none!important}";
+            d.head.append(css);
             if (minis.has(o.key) || o.key === "lebenspfad") {
               w.KoopStart(s, o.id);
             } else {
@@ -323,10 +344,8 @@
               const [, make, input, join] = games[o.key];
               if (o.key === "tempel") {
                 // Der Raum steht schon: hier bleibt nur der Hinweis, wer das Level wählt.
-                const css = d.createElement("style");
-                css.textContent =
+                css.textContent +=
                   "#bOnline,#bLokal,#online .zu,#online>:not(header):not(#netzText){display:none!important}";
-                d.head.append(css);
                 d.getElementById("bOnline").click();
               }
               if (s.role === "host") d.getElementById(make).click();
@@ -355,9 +374,10 @@
       );
       if (minis.has(o.key)) {
         // Identische Spielfeldabmessungen auch bei zwei verschiedenen Geräten.
-        // Oben bleibt ein Streifen für «Spiel»: der Knopf lag sonst auf Karten und Feldern.
-        const leiste = 40;
         o.fit = () => {
+          // Hochkant bleibt oben ein Streifen für «Spiel»: der Knopf lag sonst auf Karten und Feldern.
+          // Quer ist neben dem Spielfeld Platz, dort zählt jede Zeile in der Höhe.
+          const leiste = innerWidth > innerHeight * 1.05 ? 0 : 40;
           const scale = Math.min(innerWidth / 390, (innerHeight - leiste) / 720);
           f.style.width = "390px";
           f.style.height = "720px";
@@ -455,7 +475,7 @@
       o.frame.style.pointerEvents = "auto";
       document.title = (games[game]?.[0] || "der Spielauswahl") + " · Koop";
       root.classList.toggle("mini", minis.has(game));
-      tab.hidden = false;
+      tabZeigen();
       dialog.close();
       o.frame.focus();
       o.session.update("connected");
@@ -498,10 +518,11 @@
       if (zentrale) vorschlag(key);
     }
     // Spiele im Rahmen melden «mini-back» für die Auswahl und «nochmal» für eine neue Runde.
+    // Ohne Spieleseite (Raum mit Code) bleibt ihr dabei verbunden: Auswahl als Fenster, neue Runde als Vorschlag.
     function ausDemSpiel(e) {
       if (!active || e.source !== active.frame.contentWindow) return;
-      if (e.data === "mini-back") active.session.close();
-      if (e.data === "nochmal") nochmal();
+      if (e.data === "mini-back") zentrale ? active.session.close() : auswahl();
+      if (e.data === "nochmal") zentrale ? nochmal() : propose(game);
     }
     function leave() {
       if (disposed) return;
@@ -538,7 +559,7 @@
         if (m.op === "hi") send("ok");
         compatible = true;
         clearInterval(hello);
-        tab.hidden = zentrale && !active;
+        tabZeigen();
         if (host && active && m.id !== id) send("go");
         if (!host && offer?.session) send("loaded", offer.id, offer.key);
         // Eine offene Einladung überlebt den Verbindungswechsel. Doppelte fallen beim Partner weg.
@@ -566,7 +587,7 @@
         typeof m.id !== "string" ||
         !/^[gh]\d{1,10}-\d{1,10}$/.test(m.id) ||
         !Object.hasOwn(games, m.key) ||
-        game === m.key
+        (game === m.key && !active) // dasselbe Spiel nur als neue Runde im Rahmen
       )
         return;
       if (m.op === "loaded" && host && !offer) {
@@ -678,6 +699,7 @@
       dispose,
       vorschlag,
       auswahl,
+      verbunden: () => compatible && !active && wire.status === "connected",
       spiel: () => (active ? game : ""),
       roster() {
         if (wire.gaeste().length !== 1) {

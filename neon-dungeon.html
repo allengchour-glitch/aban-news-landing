@@ -60,8 +60,11 @@
   @media(max-width:430px){#stageTag{top:calc(44px + env(safe-area-inset-top));font-size:.74rem;max-width:88vw;overflow:hidden;text-overflow:ellipsis}#bossBar{top:calc(76px + env(safe-area-inset-top))}} /* P2+#4 (Beauty-Sweep): Block MUSS nach den Basis-Regeln stehen (gleiche Spezifität, Quellreihenfolge) — Pill verdeckte 💎-Zähler+Herzen auf 360px → unter die topBar */
 @media(max-width:560px) and (min-height:480px){#hint{bottom:calc(286px + env(safe-area-inset-bottom));width:94vw}}
 #pauseBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:21;width:44px;height:44px;border:1px solid #7d6a99;border-radius:50%;background:#1b1530;color:#fff;font-size:1.1rem;cursor:pointer;display:none}
-#pauseLayer{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;background:rgba(10,8,18,.9)}
-#pauseLayer[hidden]{display:none}#resumeBtn{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
+#pauseLayer{position:fixed;inset:0;z-index:22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:rgba(10,8,18,.9)}
+#ov[style*="none"]~#aban-recht{display:none} /* im Spiel liegt dort der Joystick */
+#pauseLayer[hidden]{display:none}#pauseLayer strong{font-size:1.7rem;color:#c98bff}#pauseLayer span{color:#cfc0ff}
+#pauseLayer :is(button,a){box-sizing:border-box;width:min(280px,100%);min-height:48px;padding:13px 20px;border-radius:14px;font:700 1rem/1.3 system-ui;cursor:pointer;text-decoration:none}
+#resumeBtn{border:0;background:#ffce8a;color:#140a20}#pauseLayer a{border:2px solid #6a4a9a;color:#e6d8ff}
 </style>
 <link rel="stylesheet" href="/css/dungeon-trials.css?v=71aca788e383">
 <script src="/js/arcade.js?v=2212"></script>
@@ -76,8 +79,8 @@
   <div id="announce"></div><div id="hint"></div>
   <div class="btn" id="bJump">⤴</div>
   <div class="btn" id="bHit" style="display:none">⚔️</div>
-  <div class="btn" id="bWpn" style="right:calc(112px + env(safe-area-inset-right));bottom:calc(196px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:1.3rem">🔄</div>
-  <div id="wpTag" style="position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(258px + env(safe-area-inset-bottom));background:rgba(20,14,40,.7);border:1px solid rgba(160,140,220,.4);border-radius:8px;padding:3px 9px;font-size:.8rem;font-weight:800;color:#c8b8ff;pointer-events:none">⚔️ Schwert</div>
+  <div class="btn" id="bWpn" style="display:none;right:calc(112px + env(safe-area-inset-right));bottom:calc(196px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:1.3rem">🔄</div>
+  <div id="wpTag" style="display:none;position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(258px + env(safe-area-inset-bottom));background:rgba(20,14,40,.7);border:1px solid rgba(160,140,220,.4);border-radius:8px;padding:3px 9px;font-size:.8rem;font-weight:800;color:#c8b8ff;pointer-events:none">⚔️ Schwert</div>
   <div id="stick"><div id="knob"></div></div>
 </div>
 <div id="ov" class="edition" data-game="neon-dungeon" style="--scene:url('/assets/arcade/neon-dungeon.svg')">
@@ -94,11 +97,12 @@
       <input id="dCode" maxlength="4" placeholder="CODE" autocomplete="off" style="width:80px;text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:800;border-radius:8px;border:1px solid #4a3a70;background:rgba(255,255,255,.92);color:#212;padding:6px">
       <button class="big sec" id="dJoinBtn" style="margin:0;font-size:.9rem;padding:9px 13px">🚪 Beitreten</button>
     </div></details>
+  <a class="big sec" id="ovSpiele" data-koop-menue href="/spiele.html" style="display:none;text-decoration:none">‹ Andere Spiele</a>
   <div id="dCoopStatus" style="color:#9fd0ff;font-weight:800;font-size:.9rem;min-height:1.2em;margin-top:4px"></div>
 </div>
 <button id="stationBack" style="display:none">← Wildnis</button>
 <button id="pauseBtn" title="Pause (Esc/P)" aria-label="Pause">⏸</button>
-<div id="pauseLayer" hidden><strong>⏸ Pause</strong><button id="resumeBtn">Weiterspielen ▶</button><span>Esc / P</span></div>
+<div id="pauseLayer" role="dialog" aria-modal="true" aria-labelledby="pauseT" hidden><strong id="pauseT">Pause</strong><span id="pauseInfo"></span><button id="resumeBtn">Weiterspielen ▶</button><a data-koop-menue href="/spiele.html">‹ Andere Spiele</a></div>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
@@ -596,19 +600,22 @@ function updHud(){document.getElementById("hearts").textContent="❤️".repeat(
   document.getElementById("stageTag").textContent=(bossOn?"🗿 KOLOSS-KAMMER":TH.name+" · Abschnitt "+stage+"/3")+(NG?" · MEISTER":""); /* #71 · 🏰 Theme-Name */
   document.getElementById("bossBar").style.display=bossOn?"block":"none";
   document.getElementById("bossFill").style.width=Math.max(0,bossHp/bossMax*100)+"%"; /* 🏰 Max-HP je Ebene (Koop: Host-Max) */
-  document.getElementById("bHit").style.display=bossOn?"flex":"none";}
+  ["bHit","bWpn","wpTag"].forEach(function(id){document.getElementById(id).style.display=bossOn?"":"none";});}
 
 var clearDungeonInput=function(){};
+/* Menü: allein steht die Zeit still, zu zweit läuft sie weiter. */
+var menueOffen=false;
 function setPaused(value){if(!running||dead||won)return;
-  if(NETON){if(value)hint("Online läuft die Welt weiter · keine gemeinsame Pause",2500);return;}
-  paused=value;clearDungeonInput();lastT=performance.now();document.getElementById("pauseLayer").hidden=!paused;
-  document.getElementById("pauseBtn").textContent=paused?"▶":"⏸";
+  menueOffen=value;clearDungeonInput();document.getElementById("pauseLayer").hidden=!value;
+  if(value){document.getElementById("pauseT").textContent=NETON?"Menü":"Pause";document.getElementById("pauseInfo").textContent=NETON?"Zu zweit läuft die Zeit weiter.":"Die Zeit steht still.";document.getElementById("resumeBtn").focus();}
+  if(NETON)return;
+  paused=value;lastT=performance.now();
   if(paused){stopAmbience();try{if(AC)AC.suspend();}catch(e){}}else{try{if(AC)AC.resume();}catch(e){}startAmbience();}}
-document.getElementById("pauseBtn").onclick=function(){setPaused(!paused);};
+document.getElementById("pauseBtn").onclick=function(){setPaused(true);};
 document.getElementById("resumeBtn").onclick=function(){setPaused(false);};
 /* ---------- Eingabe: Joystick + Sprung + Schlag + Tastatur ---------- */
 (function(){var st=document.getElementById("stick"),knob=document.getElementById("knob"),id=null,cx0=0,cy0=0;
-  function begin(e){if(id!=null||paused||!running)return; /* #30 Floating-Joystick: springt zum Daumen (linke Bildhälfte) */
+  function begin(e){if(id!=null||paused||menueOffen||!running)return; /* #30 Floating-Joystick: springt zum Daumen (linke Bildhälfte) */
     for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];
       if(t.clientX>innerWidth*0.55)continue; /* rechte Hälfte = Sprung/Schlag */
       if(t.target&&t.target.closest&&t.target.closest("button,#bJump,#bHit,#bWpn,#stationBack,#ov"))continue;
@@ -648,7 +655,7 @@ document.getElementById("bHit").addEventListener("click",doHit);
 var keys={};
 addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("input,textarea,select,[contenteditable=true]"))return;
   if(e.repeat)return;var k=e.key.toLowerCase();
-  if(k==="escape"||k==="p"){if(running){e.preventDefault();setPaused(!paused);}return;}
+  if(k==="escape"||k==="p"){if(running){e.preventDefault();setPaused(!menueOffen);}return;}
   if(paused)return;keys[k]=1; /* 🩹 Schwarm-P3: Key-Auto-Repeat verheizte den Doppelsprung */
   if(e.key>="1"&&e.key<="4"){equipWeapon(+e.key-1);} /* ⚔️ Waffe 1-4 */
   if(e.key.toLowerCase()==="q")cycleWeapon(1);
@@ -686,7 +693,7 @@ function winGame(){if(won||dead)return;won=true;trialView.hide();bossOn=false;sh
     scene.add(vg);fallGems.push({m:vg,vy:0});
     gemN++;updHud();sfx(700+k*60,0.1,"triangle",0.04,1000+k*80);},k*160);})(vi);})();
   setTimeout(function(){finish(true);},2600);}
-function finish(win){if(finish._done)return;finish._done=true;running=false;trialView.hide();document.getElementById("pauseBtn").style.display="none";
+function finish(win){if(finish._done)return;finish._done=true;running=false;trialView.hide();menueOffen=false;document.getElementById("pauseLayer").hidden=true;document.getElementById("pauseBtn").style.display="none";
   stopAmbience(); /* #21 Ambiente ausblenden */
   var score=Math.round((gemN*8+Math.max(0,hearts)*12+(win?120:0))*(NG?1.5:1)); /* #63 Sieg-Min 212, Tod-Max 56 · #71 NG+ ×1.5 */
   if(STATION)stationPost({t:"stationDone",score:score,win:win?1:0}); /* #65 win-Flag für die Koloss-Quest */
@@ -699,7 +706,7 @@ function finish(win){if(finish._done)return;finish._done=true;running=false;tria
   var timeLine=" · "+TR.definitions[_dlv].name+" · "+(trialOnline?"Koop":"Solo")+(NG?" · Meister":"")+" · ⏱️ "+fmt(runT)+(isBest?' · 🏆 NEUE BESTZEIT!':(best?' · Best '+fmt(best):""));
   ov.querySelector("p").textContent="💎 "+gemN+" Kristalle · ❤️ "+Math.max(0,hearts)+" übrig · Score "+score+timeLine;
   var sb=document.getElementById("startBtn");sb.textContent=NETON?"Nochmal zusammen ▶":"Nochmal auf dieser Ebene ▶";sb.onclick=trialRetryRequest;
-  document.getElementById("ovChips").textContent="";
+  document.getElementById("ovChips").textContent="";document.getElementById("ovSpiele").style.display=STATION?"none":"";var leiste=ov.querySelector("nav");if(leiste)leiste.style.display="none";
   document.querySelectorAll("[data-zweit]").forEach(function(e){e.style.display="none";});
   trialBrief();
   var box=sb.parentNode;

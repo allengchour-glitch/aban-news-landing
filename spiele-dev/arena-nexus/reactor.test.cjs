@@ -94,7 +94,7 @@ test('VM: raiders marschieren zum Reaktor statt zur nächsten beliebigen Struktu
   assert.ok(g.evaluate('Math.hypot(raider.m.position.x,raider.m.position.z)')<before-2);
   assert.equal(g.evaluate('raider._tstruct.reactor'),true);
   g.evaluate('raider.m.position.set(0,0.7,3.5);player.position.set(40,0.9,40)');g.step(1);
-  assert.ok(g.evaluate('S.reactor.hp')<300);assert.ok(g.elements.get('reactorStatus').textContent.includes('UNTER ANGRIFF'));
+  assert.ok(g.evaluate('S.reactor.hp')<300);assert.match(g.elements.get('hudHinweis').textContent,/Reaktor unter Angriff/);
 });
 
 test('VM: Mauer blockiert Angreifer tatsächlich',()=>{

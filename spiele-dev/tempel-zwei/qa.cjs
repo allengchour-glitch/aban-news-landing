@@ -208,7 +208,7 @@ async function move(p, key, fn) {
   await d.click("#bSwap");
   check(
     "Keine erfundene Onlinepräsenz nach Trennung",
-    !(await d.locator("#coopTag").innerText()).includes("🌐"),
+    (await d.locator("#coopTag").textContent()).startsWith("Du steuerst"),
   );
   await d.close();
   // Mobile: echte Touch-Events über CDP, zwei gleichzeitige Finger, Cancel und Pause.
@@ -262,32 +262,20 @@ async function move(p, key, fn) {
     "Pause sperrt Wechsel und hat erreichbaren Fortsetzen-Knopf",
     (await state(m)).paused && (await m.locator("#pauseResume").isVisible()),
   );
-  await m.click("#pauseResume");
-  await m.click("#bSwap");
-  check(
-    "Mobiler Figurenwechsel reagiert",
-    await m
-      .locator("#aquaTask")
-      .innerText()
-      .then((t) => t.includes("DU")),
-  );
   await m.click("#soundBtn");
   check(
     "Ton-Schalter meldet Status zugänglich",
     (await m.locator("#soundBtn").getAttribute("aria-pressed")) === "true",
   );
+  await m.click("#pauseResume");
+  await m.click("#bSwap");
+  await m.waitForFunction(() =>
+    document.getElementById("ziel").textContent.startsWith("💧"),
+  );
   check(
-    "Mobile Ziele und Bedienung überlappen nicht",
-    await m.evaluate(() => {
-      const o = document.getElementById("objective").getBoundingClientRect(),
-        a = document.getElementById("bAct").getBoundingClientRect(),
-        s = document.getElementById("stick").getBoundingClientRect();
-      return (
-        o.bottom < a.top &&
-        o.bottom < s.top &&
-        document.documentElement.scrollWidth <= innerWidth
-      );
-    }),
+    "Mobiler Figurenwechsel reagiert, die Aufgabe oben wechselt mit",
+    (await m.locator("#playerAqua small").textContent()) === "du" &&
+      (await m.locator("#aquaTask").textContent()).includes("du"),
   );
   // Navigation bei Direktstart (vor dem Laden der Spieleseite abgefangen).
   await m.route("**/spiele.html", (r) =>
@@ -296,9 +284,10 @@ async function move(p, key, fn) {
       body: "<title>Ziel</title>",
     }),
   );
+  await m.click("#pauseBtn");
   await m.click("#stationBack");
   await m.waitForURL("**/spiele.html");
-  check("«‹ Spiele» führt beim Standalone-Einstieg zur Spieleseite", true);
+  check("«‹ Andere Spiele» im Menü führt zur Spieleseite", true);
   await mc.close();
   // Echte iframe-Einbettung und bestehendes Stationsprotokoll.
   const station = await c.newPage();

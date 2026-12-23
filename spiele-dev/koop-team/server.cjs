@@ -5,6 +5,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const WebSocket = require("ws"); // kommt mit den Entwicklungspaketen, Fassung 7 oder 8
 const ROOT = path.resolve(__dirname, "../..");
+// FASSUNG=origin/main liefert geänderte Dateien in der alten Fassung aus: für Vergleiche vorher und nachher.
+const { execFileSync } = require("node:child_process");
+const git = (...a) => execFileSync("git", ["-C", ROOT, ...a], { maxBuffer: 1 << 28 });
+const FASSUNG = process.env.FASSUNG;
+const geaendert = new Set(FASSUNG ? String(git("diff", "--name-only", FASSUNG)).split("\n") : []);
 const FRIST = 5000; // so lange hebt der echte Dienst Nachrichten für Abwesende auf
 
 const regeln = [];
@@ -46,6 +51,8 @@ function starten(port = 0) {
     if (!datei.startsWith(ROOT + path.sep) || !fs.existsSync(datei) || !fs.statSync(datei).isFile())
       return res.writeHead(404).end("Nicht gefunden");
     res.writeHead(200, { ...kopf(u.pathname), "Content-Type": ART[path.extname(datei)] || "application/octet-stream", "Cache-Control": "no-store" });
+    const rel = path.relative(ROOT, datei);
+    if (geaendert.has(rel)) return res.end(git("show", FASSUNG + ":" + rel));
     fs.createReadStream(datei).pipe(res);
   });
   const wss = new WebSocket.Server({ noServer: true });

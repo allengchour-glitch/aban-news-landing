@@ -15,7 +15,7 @@
     />
     <link rel="canonical" href="https://abannews.com/neon-flug" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=ecc564cb6e21" />
+    <link rel="stylesheet" href="/js/neon-flug/flight.css?v=b36d121d10d4" />
     <style>
       @media(max-width:600px){
         .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
@@ -318,7 +318,8 @@
         </p>
         <button type="button" id="resumeBtn" class="primary">
           Gemeinsam weiter →</button
-        ><button type="button" class="text-btn exitBtn">Flug verlassen</button>
+        ><a class="secondary" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
+        <button type="button" class="text-btn exitBtn" data-zweit>Flug verlassen</button>
       </div>
     </section>
     <section id="resultScreen" class="screen panel-screen" hidden>
@@ -350,9 +351,10 @@
           Pilot verbessern →
         </button>
         <p id="resultReady" class="small muted" role="status"></p>
-        <button type="button" class="text-btn exitBtn">
+        <button type="button" class="text-btn exitBtn" data-zweit>
           Zurück zum Hangar
         </button>
+        <a class="secondary" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
       </div>
     </section>
     <dialog id="hangar" class="hangar-dialog">

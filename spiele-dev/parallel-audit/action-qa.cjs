@@ -405,14 +405,12 @@ async function main() {
           }
           await page.screenshot({ path: path.join(out, `${game}-mobile.png`) });
           await page.locator("#pauseBtn").click();
+          const weiter = page.locator(game === "survivor" ? "#weiterBtn" : "#resumeBtn");
           check(
-            game === "survivor"
-              ? (await page.locator("#pauseBtn").textContent()) === "▶"
-              : await page.locator("#resumeBtn").isVisible(),
+            await weiter.isVisible(),
             `${game}: mobiler Pause-Knopf erreichbar`,
           );
-          if (game !== "survivor") await page.locator("#resumeBtn").click();
-          else await page.locator("#pauseBtn").click();
+          await weiter.click();
           check(
             errors.length === 0 &&
               consoleErrors.length === 0 &&

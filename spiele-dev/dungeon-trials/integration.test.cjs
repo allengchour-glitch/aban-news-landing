@@ -45,6 +45,9 @@ test('Versionsräume und Host-Auswahl vereinheitlichen unterschiedliche Ebenen u
   assert.equal(host.state().trial.time, guest.state().trial.time); assert.equal(host.state().phase.cycle, guest.state().phase.cycle); assert.equal(host.state().phase.phase, guest.state().phase.phase);
   const time = host.state().trial.time; host.run('window.__nd.boss()'); net.step(); assert.ok(host.state().trial.time >= time); assert.ok(host.state().trial.time > 9);
   host.run('setPaused(true)'); assert.equal(host.run('paused'), false);
+  // Zu zweit öffnet Pause nur das Menü: die Welt läuft weiter, der Ausgang ist erreichbar.
+  assert.equal(host.ids.pauseLayer.hidden, false); assert.equal(host.ids.pauseT.textContent, 'Menü');
+  host.ids.resumeBtn.onclick(); assert.equal(host.ids.pauseLayer.hidden, true);
 });
 test('Gast extrapoliert begrenzt; veraltete und fremde Pakete ändern weder Uhr noch HP', () => {
   const host = game(), guest = game({ clock: 800000 }); const net = pair(host, guest); enter(host); net.flush();

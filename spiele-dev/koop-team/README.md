@@ -39,6 +39,30 @@ Wer allein spielen will, tippt im Fenster «Lieber allein spielen» an.
   Auswahl). `"mini-back"` führt beide in die Auswahl.
 - Danach `SPIELE=<name> node spiele-dev/koop-team/alle-spiele.cjs`.
 
+- Ausgang: im Menü und auf der Endkarte `<a data-koop-menue href="/spiele.html">‹ Andere Spiele</a>`. Allein ist das
+  ein gewöhnlicher Link, zu zweit führt `koop-wechsel.js` beide in die Auswahl. Findet es keinen solchen Link
+  (Minispiele, Traumhaus, Kampagne), zeigt es «⇄ Spiel» am Rand.
+
+## Aufbau im Spiel, hochkant und quer
+
+Auftrag des Besitzers (23.12.2026): «zubfest ki bessere layout», «man kann es auch quer halten handy».
+
+- Oben eine schmale Zeile: Ort, Aufgabe, Pause. Unten nur, was man zum Spielen drückt. Die Mitte bleibt frei.
+- Ein Knopf oben rechts öffnet das Menü, für beide Spieler. Ton, Einstellungen und Ausgang liegen dort.
+- Hinweise erscheinen, wenn sie gebraucht werden. Knöpfe erscheinen, wenn sie etwas bewirken.
+
+`layout.cjs` misst das in vier Handygrössen. Verdeckte Fläche vorher und nachher (GEMESSEN 23.12.2026, Mia, ganzes
+Bild / Bildmitte):
+
+| Spiel | 390×844 vorher | nachher | 844×390 vorher | nachher |
+|---|---|---|---|---|
+| Tempel-Klassiker | 30 % / 22 % | 20 % / 5 % | 27 % / 13 % | 31 % / 9 % |
+| Survivor | 37 % / 28 % | 11 % / 0 % | 45 % / 50 % | 14 % / 0 % |
+| Lebenspfad | 34 % / 15 % | 27 % / 5 % | 37 % / 27 % | 28 % / 16 % |
+
+Dungeon und Flug waren schon ruhig (unter 25 % und unter 11 %). Minispiele sind für Hochformat gebaut, quer steht das
+kleinere Feld in der Mitte mit dem Hinweis «Hochkant ist das Spielfeld grösser».
+
 **Sprechen geht im gemeinsamen Spiel nicht.** Lebenspfad und Traumhaus haben einen Sprachkanal, aber nur in ihrem
 eigenen Raum mit Code: er braucht den Peer des Spiels, und den hat hier die Spieleseite. Die Mikrofonknöpfe sind darum
 im Rahmen ausgeblendet (`data-zweit`). Ausbau wäre ein Sprachkanal auf der Spieleseite selbst, er gälte dann in allen
@@ -82,6 +106,8 @@ Geprüfte Wege zu einem neuen Server:
 export PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright   # nur in der Cloud-Sitzung nötig
 node spiele-dev/koop-team/team-test.cjs       # 18 Fälle, rund 70 s
 node spiele-dev/koop-team/alle-spiele.cjs     # 27 Spiele auf zwei Geräten, rund 90 s
+node spiele-dev/koop-team/layout.cjs          # fünf Spiele hochkant und quer: nichts überdeckt sich, der Ausgang geht
+FASSUNG=<commit> node spiele-dev/koop-team/layout.cjs   # dieselbe Messung an einer alten Fassung
 ECHT=1 BASIS=https://abannews.com FALL=link,neuladen,mittenNeuladen,wiederkommen node spiele-dev/koop-team/team-test.cjs   # live
 ```
 
