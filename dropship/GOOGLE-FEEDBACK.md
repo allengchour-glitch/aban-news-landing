@@ -1,25 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-22T04:51Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-23T02:19Z
 
-Gescannt: 67788 aktive Produkte in 272 Seiten (vollständig), 315 s. Meldungen nur für Shopping Ads (ignoriert): 23568.
+Gescannt: 68041 aktive Produkte in 273 Seiten (vollständig), 507 s. Meldungen nur für Shopping Ads (ignoriert): 23297.
 
-Rückmeldungs-Abdeckung (21.10.2026): 44215 von 67788 aktiven Produkten (65.2 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 4008 / 4781, jüngste Rückmeldung 2026-12-22T04:35:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 44739 von 68041 aktiven Produkten (65.8 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 860 / 4512, jüngste Rückmeldung 2026-12-23T02:18:18Z.
 
-## Free-Listings-Blocker: 22
+## Free-Listings-Blocker: 19
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 8 | 0 | – |
+| Promotional overlay on image | 9 | 0 | – |
 | Tobacco products & related equipment | 4 | 0 | – |
-| Unable to show image | 4 | 0 | – |
-| Sale of live animals | 2 | 0 | – |
-| Adult-oriented content | 1 | 0 | 1 |
-| Item pending processing | 1 | 0 | – |
+| Item pending processing | 2 | 0 | – |
+| Image processing or experiencing delays | 2 | 0 | – |
+| Sale of live animals | 1 | 0 | – |
 | Inappropriate title | 1 | 0 | 1 |
-| Image too small | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 2926
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 2836
 
-- Title under review: 2898
+- Title under review: 2808
 - Image under review: 28
 
 Verweildauer (dropship/_google_pruefung_seit.json): 2 länger als 14 Tage, ältestes seit 2026-11-23.
@@ -37,28 +35,28 @@ Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 317
+- Inappropriate image: 314
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 87
-- Personalized advertising: legal restrictions: 14
+- Personalized advertising: personal hardships: 86
+- Personalized advertising: legal restrictions: 15
 - Personalized advertising: Identity and belief: 3
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 66
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 62
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 44
 - [Facebook & Instagram] Füge Details zur Verfügbarkeit des Artikels hinzu: 4
 - [Facebook & Instagram] Gib den Zustand des Artikels an: 4
 - [Facebook & Instagram] Füge einen Produktnamen hinzu: 4
 - [Facebook & Instagram] Gib einen gültigen Preis an: 4
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 3
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (8)
+### Promotional overlay on image (9)
 
 - wiederaufladbare-led-gesichtsmaske-309696
 - jagd-und-spielversteck-fur-katzen-628500
@@ -67,11 +65,8 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - teekanne-mit-magnetfilter-und-holzgriff-612900
 - kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232
 - wandregal-fur-bad-mit-handtuchstange-und-haken-266048
-- automatischer-trinkbrunnen-mit-sensor-2-8-l-cb8631
-
-### Adult-oriented content (1)
-
-- elektroburste-mit-wei-heitsfunktion-mehrere-po-220224
+- hunde-und-katzenfutterspender-45-l-mit-timer-605300
+- reparaturpaste-fur-wandrisse-149234
 
 ### Tobacco products & related equipment (4)
 
@@ -80,31 +75,25 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - kabelloser-glattkamm-fur-unterwegs-677120
 - intelligente-tragbare-kaffeetasse-081792
 
-### Sale of live animals (2)
+### Sale of live animals (1)
 
 - hundeweste-in-jeansoptik-626560
-- katzenhalsband-9aa851
 
-### Item pending processing (1)
+### Item pending processing (2)
 
 - faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4
+- kurzarmhemd-fur-herren-mit-brusttaschen-aus-ba-613100
 
 ### Inappropriate title (1)
 
 - resin-figur-trump-635584
 
-### Unable to show image (4)
+### Image processing or experiencing delays (2)
 
-- tragbarer-bluetooth-lautsprecher-mit-radio-089728
-- smartwatch-mit-musikfunktion-schlafanalyse-614272
-- nagelsticker-fur-fussnagel-mit-3d-effekt-743872
-- kosmetik-organizer-box-mit-fachern-829632
+- kurzarmhemd-mit-muster-fur-herren-608300
+- kurzarmhemd-fur-herren-mit-brusttaschen-aus-ba-613100
 
-### Image too small (1)
-
-- bademantel-aus-reiner-baumwolle-637100
-
-### wartet: Title under review (2898) — die ältesten zuerst
+### wartet: Title under review (2808) — die ältesten zuerst
 
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
 - japanische-porzellan-schale-fur-nudeln-reis-418688 (seit 2026-12-10)
@@ -171,11 +160,11 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - wireloser-ladestation-794944 (seit 2026-12-18)
 - samtkissen-in-kurbisform-38-x-38-cm-d49f48 (seit 2026-12-19)
 - langer-kunstfellmantel-mit-leopardenmuster-660500 (seit 2026-12-20)
-- elektrische-nagelfrase-mit-fussschalter-898112 (seit 2026-12-21)
 - grosses-bildschirm-multimeter-digital-vollauto-795776 (seit 2026-12-21)
 - massage-lendenkissen-mit-timer-638200 (seit 2026-12-21)
 - teeset-aus-keramik-mit-golddekor-912640 (seit 2026-12-21)
 - umhangetasche-aus-pu-in-hellbraun-617300 (seit 2026-12-21)
 - massage-kamm-mit-lichttherapie-vibration-85107e (seit 2026-12-22)
-- schnallen-high-heel-sandalen-607400 (seit 2026-12-22)
+- herrn-messenger-tasche-aus-leder-68a820 (seit 2026-12-23)
+- kurzarmhemd-fur-herren-mit-brusttaschen-aus-ba-613100 (seit 2026-12-23)
 

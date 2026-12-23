@@ -1,4 +1,4 @@
-# Essbares aus China im Verkauf — Stand 2026-12-21 20:21 UTC
+# Essbares aus China im Verkauf — Stand 2026-12-23 02:17 UTC
 
-Regel: `automation/data/essbar_regel.json` (Wächter `essbar_wache.py`, Importer `essbar.mjs`). Geprüft: 67422 aktive · Treffer: 0 · gedraftet: 0 · Fehler: 0
+Regel: `automation/data/essbar_regel.json` (Wächter `essbar_wache.py`, Importer `essbar.mjs`). Geprüft: 68035 aktive · Treffer: 0 · gedraftet: 0 · Fehler: 0
 

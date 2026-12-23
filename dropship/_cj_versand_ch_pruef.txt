@@ -25316,3 +25316,11 @@ trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	
 mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+m-2-ngff-type-c-usb-3-0-ssd-gehause-667264	-	-	-	unklar sku 1602001 Product not found	landeseite
+alpaka-rucksack-617700	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+abstrakte-tiermalerei-fur-ihr-wohnzimmer-471616	-	-	-	unklar sku 1602001 Product not found	landeseite
+bart-und-haarstyling-kamm-mit-lockenfunktion-992896	-	-	-	unklar sku 1602001 Product not found	landeseite
+sisal-kratzbaum-mit-plattform-c36ed6	9EDBEEF5-547C-41F8-8AD6-18472413682F	16	12.93	ok	landeseite
+luftbefeuchter-mit-reinigungsfunktion-5-5l-706624	1391645818955632640	16	30.14	ok	landeseite

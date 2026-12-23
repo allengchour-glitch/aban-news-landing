@@ -3663,3 +3663,11 @@ gid://shopify/Product/15449465749889	ok	Fleckenentferner-Spray für Textilien, 6
 gid://shopify/Product/15493706252673	ok	Haar-Reparatur-Öl
 gid://shopify/Product/16822561505671	ok	Magnetische künstliche Wimpern · 1 Paar
 gid://shopify/Product/16822562718087	nicht-versendbar	Magnetischer Gel-Eyeliner
+gid://shopify/Product/15449428033921	ok	Flüssiger Lipgloss mit Glanzeffekt in 6 Farbtönen, 5 ml
+gid://shopify/Product/15501949796737	ok	Spielkartenbox aus PU-Leder mit Magnetverschluss
+gid://shopify/Product/15474511282561	ok	LED-Leuchtstäbe mit Handschlaufe, 29 cm · 2 Stück
+gid://shopify/Product/16767284412807	ok	Beinmassagegerät mit Heizfunktion und Luftdruck
+gid://shopify/Product/16775427260807	ok	Gesichtsmassagegerät mit IPL & EMS
+gid://shopify/Product/16784665018759	ok	Bluetooth-Lautsprecher mit Mikrofon – 20 W, 3,7 V
+gid://shopify/Product/15448951619969	ok	Velohelm mit App-gesteuertem LED-Display
+gid://shopify/Product/15516100788609	ok	Smartwatch für Senioren mit GPS und 4G

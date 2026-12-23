@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:21 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **13'204**
-- Optionen mit englischen Werten (Kandidaten): 578
+- Produkte gesehen: **26'452**
+- Optionen mit englischen Werten (Kandidaten): 967
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'407
+- Werte mit unbekanntem Wort (unverändert): 2'864
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 19
-- übersprungen «kleidungsstueck-im-wert»: 13
+- übersprungen «kollision-nach-uebersetzung»: 23
+- übersprungen «kleidungsstueck-im-wert»: 19
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -24,6 +24,8 @@
 - `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
+- `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Jogginghose | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Jogginghose
+- `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -48,6 +50,10 @@
 - `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 - `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
+- `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
+- `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
+- `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -139,5 +145,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 42, `fabric` 30, `decoration` 24, `high` 24, `end` 23, `eyelashes` 23, `one` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `tea` 17, `carbon` 17, `⟨satzbau:praeposition⟩` 17, `elegant` 16, `water` 16, `four` 15, `powder` 15, `cherry` 15, `tc` 15, `straight` 14, `rain` 14, `size` 13, `color` 13, `sunflower` 13, `of` 13, `pin` 13, `cup` 13, `blossom` 12, `the` 12, `european` 11, `core` 11, `⟨satzbau:nomen-vor-farbe⟩` 11, `hat` 11, `two` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `ding` 10, `dark` 9, `button` 9, `gery` 9, `milk` 9, `hot` 9, `insert` 9, `lotus` 9, `ball` 9, `code` 8, `01schwarz` 8, `01braun` 8, `⟨satzbau:nomen-nomen⟩` 8, `full` 8, `waist` 8, `deep` 8, `degrees` 8, `rope` 8, `cocoa` 8, `stone` 8
+`⟨satzbau:adjektiv-vor-nomen⟩` 89, `french` 84, `size` 65, `light` 54, `high` 50, `one` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `elegant` 43, `cherry` 43, `shell` 43, `carbon` 40, `chain` 37, `⟨satzbau:nomen-nomen⟩` 37, `space` 33, `core` 32, `tc` 31, `powder` 30, `fabric` 30, `four` 29, `⟨satzbau:nomen-vor-farbe⟩` 29, `bicolor` 28, `end` 27, `basic` 26, `gel` 26, `stickers` 26, `of` 25, `happy` 25, `decoration` 24, `tea` 24, `opp` 24, `you` 24, `eyelashes` 23, `two` 22, `color` 20, `inner` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `dark` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `diamond` 19, `avocado` 18, `sunflower` 18, `water` 18, `full` 18, `blossom` 18, `line` 18, `waist` 18, `lotus` 18, `sky` 18, `⟨satzbau:praeposition⟩` 17, `love` 16, `the` 16, `rain` 16, `starlight` 15, `no` 15, `lamb` 15
 

@@ -1,6 +1,6 @@
-# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-21T00:17:15Z
+# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-23T02:19:53Z
 
-Aktiv gemessen: **66930** · Treffer nach Regel: **40** (davon neu in 24 h: 1, Tag auswahl-offen: 0).
+Aktiv gemessen: **68041** · Treffer nach Regel: **42** (davon neu in 24 h: 0, Tag auswahl-offen: 0).
 
 Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 30 Produkten); ohne Median ab CHF 250. Ursache und Herleitung im Kopf von `automation/preis_ausreisser_wache.py`. **Messwerte, kein Urteil** — echt teure Nischenware steht hier mit.
 
@@ -15,6 +15,7 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 530.90 | 531–531 | 430.78 | 20.5 | Haushalt & Wohnen | nein | [Lostrommel/Plexiglas](https://luxestyle.ch/products/lostrommel-plexiglas-fga60552) |
 | 585.90 | 586–593 | 429.83 | 19.6 | Sport & Outdoor | nein | [Gewichtssack für Krafttraining · 10 kg](https://luxestyle.ch/products/gewichtssack-fur-krafttraining-10-kg-841344) |
 | 491.90 | 492–521 | 358.08 | 16.5 | Sport & Outdoor | nein | [Gusseiserne Kettlebell 4-24 kg](https://luxestyle.ch/products/gusseiserne-kettlebell-4-24-kg-866816) |
+| 442.90 | 443–497 | 361.79 | 14.8 | Sport & Outdoor | nein | [Faltbarer Bollerwagen mit Geländerädern](https://luxestyle.ch/products/faltbarer-bollerwagen-mit-gelanderadern-082624) |
 | 433.90 | 434–434 | 316.22 | 14.5 | Sport & Outdoor | nein | [Regenfestes Campingzelt, automatisch aufstellbar](https://luxestyle.ch/products/regenfestes-campingzelt-automatisch-aufstellba-331904) |
 | 332.90 | 333–347 | 245.38 | 13.9 | Haustierbedarf | nein | [Katzenhaus mit integrierter Katzentoilette](https://luxestyle.ch/products/katzenhaus-mit-integrierter-katzentoilette-601200) |
 | 374.90 | 375–375 | 274.48 | 12.5 | Sport & Outdoor | nein | [Fitness-Trampolin mit Haltegriff](https://luxestyle.ch/products/fitness-trampolin-mit-haltegriff-523840) |
@@ -43,13 +44,14 @@ Regel: billigster Preis ≥ CHF 100 UND ≥ 8× Median der Produktart (Arten ab 
 | 200.90 | 201–201 | 162.52 | 8.8 | Werkzeug & Heimwerken | nein | [Spezialwerkzeug-Set für Motor-Timing (22-teilig)](https://luxestyle.ch/products/spezialwerkzeug-set-fur-motor-timing-22-teilig-621800) |
 | 259.90 | 260–296 | 218.5 | 8.7 | Beleuchtung | nein | [Kinderzimmer Deckenleuchte mit LED-Rücklicht](https://luxestyle.ch/products/kinderzimmer-deckenleuchte-mit-led-rucklicht-619776) |
 | 233.90 | 234–234 | 189.0 | 8.7 | Elektronik | nein | [EV Ladebox mit Fahrzeug- und Haushaltsanschluss](https://luxestyle.ch/products/ev-ladebox-mit-fahrzeug-und-haushaltsanschluss-616700) |
+| 232.90 | 233–233 | 173.29 | 8.7 | Aufbewahrung & Organizer | nein | [Portabler 3,5-Zoll-Holzkohlegrill](https://luxestyle.ch/products/portabler-3-5-zoll-holzkohlegrill-369600) |
 | 218.90 | 219–219 | 163.97 | 8.1 | Aufbewahrung & Organizer | nein | [Heissluftfritteuse mit zwei Sichtfenster-Fächern](https://luxestyle.ch/products/heissluftfritteuse-mit-zwei-sichtfenster-fache-613400) |
 | 217.90 | 218–218 | 115.22 | 8.1 | Elektronik | nein | [Kabelloses Omnidirektionales Konferenzmikrofon](https://luxestyle.ch/products/kabelloses-omnidirektionales-konferenzmikrofon-622500) |
 | 207.90 | 208–311 | 231.75 | 8.0 | Hautpflege | nein | [Multifunktionaler Laser zur Haarentfernung](https://luxestyle.ch/products/multifunktionaler-laser-zur-haarentfernung-4e292d) |
 
 ## Varianten über 3× Einkaufspreis
 
-**1331** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 5674 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
+**1310** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt (zusammen 5605 Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: `SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten nimmt das Heilwerkzeug bewusst aus.
 
 | höchstes Verhältnis | Varianten über 3× / alle | Preis | EK | Titel |
 |---|---|---|---|---|

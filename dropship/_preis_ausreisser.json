@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-21T00:17:15Z",
- "aktiv": 66930,
- "ausreisser": 40,
- "neu_24h": 1,
+ "stand": "2026-12-23T02:19:53Z",
+ "aktiv": 68041,
+ "ausreisser": 42,
+ "neu_24h": 0,
  "auswahl_offen": 0,
  "regel": {
   "min_preis": 100.0,
@@ -20,6 +20,7 @@
   "lostrommel-plexiglas-fga60552",
   "gewichtssack-fur-krafttraining-10-kg-841344",
   "gusseiserne-kettlebell-4-24-kg-866816",
+  "faltbarer-bollerwagen-mit-gelanderadern-082624",
   "regenfestes-campingzelt-automatisch-aufstellba-331904",
   "katzenhaus-mit-integrierter-katzentoilette-601200",
   "fitness-trampolin-mit-haltegriff-523840",
@@ -48,13 +49,14 @@
   "spezialwerkzeug-set-fur-motor-timing-22-teilig-621800",
   "kinderzimmer-deckenleuchte-mit-led-rucklicht-619776",
   "ev-ladebox-mit-fahrzeug-und-haushaltsanschluss-616700",
+  "portabler-3-5-zoll-holzkohlegrill-369600",
   "heissluftfritteuse-mit-zwei-sichtfenster-fache-613400",
   "kabelloses-omnidirektionales-konferenzmikrofon-622500",
   "multifunktionaler-laser-zur-haarentfernung-4e292d"
  ],
  "variantenverhaeltnis": {
-  "produkte": 1331,
-  "varianten": 5674,
+  "produkte": 1310,
+  "varianten": 5605,
   "max": 135.5,
   "handles": [
    "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
@@ -109,7 +111,6 @@
    "kiss-cut-aufkleber-selbst-gestalten",
    "edelstahl-armreif-couleur-verstellbar-gold",
    "schmetterling-ohrhanger-papillon-kristall-grun",
-   "seiden-satin-haube-fur-locken-wellen-565634",
    "smart-wasserautomat-fur-hund-katze-8-l-605500",
    "torx-schraubendreher-mit-kolonnenschnitt-und-l-030e96",
    "emery-jade-sageblatt-mit-loch-a96d00",
@@ -124,9 +125,6 @@
    "wave-shield-sandstrahlduse-keramik-694464",
    "wolf-zigarren-clip-aus-nylon-237824",
    "mini-handkettensage-aus-304-edelstahl-758784",
-   "3d-premium-faux-mink-kunstwimpern-mk-36-749313",
-   "3d-premium-faux-mink-wimpern-mk-01-382722",
-   "3d-premium-faux-mink-wimpern-mk-62-521986",
    "wago-wancan-klemmen-221-413-drahtverbinder-926912",
    "trainings-sitzhalterung-mit-12-sitzen-571008",
    "klassisches-unisex-t-shirt-selbst-gestalten",
@@ -135,7 +133,6 @@
    "beruhrungsloser-turoffner-knopfdrucker-076352",
    "messschieber-fur-positionierung-4c5535",
    "farbenprachtiges-blutenanhanger-schal-kettchen-628000",
-   "schwarze-satin-schlafhaube-fur-locken-glanz-307713",
    "5-teiliger-bluten-mund-set-aus-edelstahl-124160",
    "transparente-schutzabdeckung-fur-werkzeuge-e595e2",
    "elektrischer-augenbrauenentferner-0e6332",
@@ -156,7 +153,12 @@
    "bicycle-shaft-tool-set-crank-remover-puller-606600",
    "vintage-baseball-cap-liberty-washed-schwarz",
    "stahlkabel-schlangeneinholer-mit-telescopische-c20faa",
-   "verstellbare-zement-hantel-mit-gummibeschichtu-285440"
+   "verstellbare-zement-hantel-mit-gummibeschichtu-285440",
+   "keramik-geschirr-set-handbemalt-605400",
+   "baseball-cap-classic-rot-baumwolle",
+   "mikro-schaufelgriff-fur-goldschmiedearbeiten-106112",
+   "uhrenarmband-werkzeug-zum-wechseln-e90040",
+   "silicone-roschen-form-fur-fondant-und-kuchen-cd170f"
   ]
  }
 }
