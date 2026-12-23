@@ -34,10 +34,7 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Parfum finden: Dufttypen & Tipps zum Auftragen](/blogs/ratgeber/parfum-finden-dufttypen-tipps-zum-auftragen) | 0 |
 | [Küchenmaschine & Standmixer: welches Küchengerät brauchst du](/blogs/ratgeber/kuchenmaschine-standmixer-welches-kuchengerat-brauchst-du-wirklich) | 0 |
 | [Gartenbewässerung: Schlauch, Sprinkler & smarte Systeme im V](/blogs/ratgeber/gartenbewasserung-schlauch-sprinkler-smarte-systeme-im-vergleich) | 0 |
-| [Powerstation & Solargenerator: Strom für Camping & Notfall](/blogs/ratgeber/powerstation-solargenerator-strom-fur-camping-notfall) | 0 |
 | [Wein- & Barzubehör: das richtige Equipment für Genuss zuhaus](/blogs/ratgeber/wein-barzubehor-das-richtige-equipment-fur-genuss-zuhause) | 0 |
-| [Zimmerbeleuchtung planen: die richtige Lampe für jeden Raum](/blogs/ratgeber/zimmerbeleuchtung-planen-die-richtige-lampe-fur-jeden-raum) | 0 |
-| [Baby-Erstausstattung: die Checkliste für die ersten Monate](/blogs/ratgeber/baby-erstausstattung-die-checkliste-fur-die-ersten-monate) | 0 |
 | [Trainingsanzug & Sport-Sets: bequem, sportlich & alltagstaug](/blogs/ratgeber/trainingsanzug-sport-sets-bequem-sportlich-alltagstauglich) | 0 |
 | [Regenjacke & Funktionskleidung: trocken bleiben bei jedem We](/blogs/ratgeber/regenjacke-funktionskleidung-trocken-bleiben-bei-jedem-wetter) | 0 |
 | [Loungewear & Homewear: gemütlich zuhause & im Homeoffice](/blogs/ratgeber/loungewear-homewear-gemutlich-zuhause-im-homeoffice) | 0 |
