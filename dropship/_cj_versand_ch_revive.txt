@@ -1258,3 +1258,8 @@
 15493923111297	keine-linie	rc-panzer-gelandefahrzeug-mit-schussfunktion-808e43
 15493928157569	keine-linie	usb-sturmfeuerzeug-aus-metall-519680
 15494223102337	keine-linie	ferngesteuertes-spielzeug-fur-haustiere-616400
+15494344343937	keine-linie	polygonum-multiflorum-beissspielzeug-fur-katze-711744
+15494346539393	keine-linie	smart-touch-tier-spielzeug-mit-usb-ladefunktio-034688
+15495066878337	keine-linie	vollautomatisches-auto-und-fahrzeugladegerat-602500
+15495082475905	keine-linie	weinroter-kunstnagel-zum-aufkleben-extra-lang-651600
+15495115833729	keine-linie	dunkle-prinzessin-gipsrose-zum-aufkleben-628400
