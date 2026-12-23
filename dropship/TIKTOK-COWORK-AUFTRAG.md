@@ -5,7 +5,7 @@
 > Im Bio steht die Adresse als **Text** (`luxestyle.ch`), aber **kein klickbarer
 > Link**. Der Abschluss-Slide sagt «Link in Bio»: ungenau, aber niemand läuft
 > mehr ins Leere — die Zuschauerin findet den Shop im Bio.
-> Gemessen: 569 Follower · 283 Videos · 525 Likes.
+> Gemessen: 568 Follower · 285 Videos · 525 Likes.
 >
 > **Was den klickbaren Link bringt** (lohnt sich, ist aber kein Blocker):
 > Das Website-Feld gibt es im Privatkonto nicht — live geprüft, «Profil
@@ -20,7 +20,7 @@
 **Automatisch fortgeschrieben.** Alle Dateien liegen öffentlich auf dem Shopify-CDN;
 Cowork kann sie direkt herunterladen, es braucht keinen Repo-Zugriff.
 
-**Profil am 2026-12-22 gemessen:** 569 Follower · 283 Videos · 525 Likes · Bio-Link: **keiner**
+**Profil am 2026-12-23 gemessen:** 568 Follower · 285 Videos · 525 Likes · Bio-Link: **keiner**
 
 ## So vorgehen (gilt für jeden Beitrag)
 1. **Zuerst das Profil ansehen:** tiktok.com/@luxestyle.ch — steht das Produkt dort schon,
@@ -2517,6 +2517,9 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 #luxestyle #zürich #training #fitnessschweiz #fitness
 ```
+
+**Video (stumm, für Trend-Sound):**
+https://cdn.shopify.com/s/files/1/0943/6856/3585/files/yoga-massagerolle-390720-clean.mp4?v=1798056614
 
 **Slides in dieser Reihenfolge:**
 
