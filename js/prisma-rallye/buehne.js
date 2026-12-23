@@ -11,18 +11,36 @@
     var W = root.RallyeWerk(T), U = W.U, D = root.JumpDinge(T, W), G = root.JumpGlanz(T, ren), kam = new T.PerspectiveCamera(66, 1.78, 0.35, 1400), scene, A, E, St, karts = [], BW = 1280, BH = 720, o = [], o2 = [], ziel = new T.Vector3(), ort = new T.Vector3(), v3 = new T.Vector3();
     var stufe = opt.stufe !== undefined ? opt.stufe : soft ? 0 : handy ? 1 : 2, PR = M.min(root.devicePixelRatio || 1, handy ? 1.6 : 2), klein = handy || soft || stufe < 1; if (soft) PR = M.min(PR, 1);
     B.ren = ren; B.W = W; B.D = D; B.G = G; B.kam = kam; B.T = T; B.soft = soft; B.karts = karts; B.klein = klein;
-    B.groesse = function (w, h) { BW = w || BW; BH = h || BH; ren.setPixelRatio(PR); ren.setSize(BW, BH, false); kam.aspect = BW / BH; kam.updateProjectionMatrix(); G.groesse(M.round(BW * PR), M.round(BH * PR), stufe); if (E) { E.px.value = BH * PR * 0.9; E.linien.material.uniforms.asp.value = BW / BH; } if (A) A.luft.material.uniforms.px.value = BH * PR; };
+    B.groesse = function (w, h) { BW = w || BW; BH = h || BH; ren.setPixelRatio(PR); ren.setSize(BW, BH, false); kam.aspect = BW / BH; if (B.vx || B.vy) kam.setViewOffset(BW, BH, B.vx * BW, B.vy * BH, BW, BH); kam.updateProjectionMatrix(); G.groesse(M.round(BW * PR), M.round(BH * PR), stufe); if (E) { E.px.value = BH * PR * 0.9; E.linien.material.uniforms.asp.value = BW / BH; } if (A) A.luft.material.uniforms.px.value = BH * PR; };
     B.setzeStufe = function (n) { stufe = n; PR = M.min(root.devicePixelRatio || 1, n < 1 ? 1 : n < 2 ? 1.5 : 2); G.stufe = -1; B.groesse(); };
     /* läuft es zu langsam, wird das Bild gröber */
     var lang = 0, gut = 0; B.guete = function (ms) { if (soft || opt.fest) return; lang = lang * 0.95 + (ms > 24 && ms < 200 ? 1 : 0) * 0.05; if (lang > 0.6 && gut-- < 0) { lang = 0; gut = 240; if (PR > 1) { PR = M.max(1, PR - 0.35); B.groesse(); } else if (stufe > 0) B.setzeStufe(stufe - 1); } };
 
-    B.weg = function () { karts.forEach(function (k) { k.K.weg(); k.spur.weg(); k.licht.weg(); }); karts.length = 0; if (A) A.weg(); if (E) E.weg(); A = E = scene = null; };
+    B.weg = function () { karts.forEach(function (k) { k.K.weg(); k.spur.weg(); k.licht.weg(); }); karts.length = 0; if (B.geist) { B.geist.K.weg(); B.geist = null; } if (A) A.weg(); if (E) E.weg(); A = E = scene = null; };
     /* def: Strecke, liste: [{kart, lack, fahrer, anzug}], ich: eigener Platz oder -1 */
-    B.lade = function (strecke, liste, ich) {
+    B.lade = function (strecke, liste, ich, gd) {
       B.weg(); scene = B.scene = new T.Scene(); St = B.St = strecke; A = B.A = root.RallyeWelt(T, W, D, scene, strecke, { klein: klein }); E = B.E = root.RallyeEffekte(T, W, scene, { klein: klein }); G.u.kraft.value = A.F.kraft; G.u.ecke.value = 0.6; B.ich = ich === undefined ? 0 : ich;
-      liste.forEach(function (l, i) { var K = root.RallyeKart(T, W, scene, { kart: l.kart, lack: l.lack, fahrer: l.fahrer, anzug: l.anzug, nr: i, fern: i !== B.ich && klein }); karts.push({ K: K, spur: E.spur(46, 0.92, false), licht: E.spur(20, 0.75, true), s: 0, q: 0, h: 0, y: 0, hebe: 0, roll: 0, x: 0, z: 0, an: 0 }); });
-      kopf = null; geschosse.forEach(function (m) { m.visible = false; }); geschosse = []; fallen = {}; B.groesse(); return A;
+      liste.forEach(function (l, i) { var K = root.RallyeKart(T, W, scene, { kart: l.kart, lack: l.lack, fahrer: l.fahrer, anzug: l.anzug, nr: i, fern: i !== B.ich && klein }); if (l.chef) chefschmuck(K, l.chef); karts.push({ gr: l.chef ? 1.34 : 1, chef: l.chef, K: K, spur: E.spur(46, 0.92, false), licht: E.spur(20, 0.75, true), s: 0, q: 0, h: 0, y: 0, hebe: 0, roll: 0, x: 0, z: 0, an: 0 }); });
+      B.geist = gd ? geist(gd) : null; kopf = null; geschosse.forEach(function (m) { m.visible = false; }); geschosse = []; fallen = {}; B.groesse(); return A;
     };
+
+    /* Geist der Bestzeit: dasselbe Kart, nur aus Licht */
+    function geist(gd) {
+      var K = root.RallyeKart(T, W, scene, { kart: gd.kart, lack: gd.lack, fahrer: gd.fahrer, anzug: gd.anzug, nr: 0, fern: klein }), m = W.licht("#9fe8ff", "float f=pow(1.-abs(dot(normalize(vN),normalize(cameraPosition-vP))),1.5);c.a=.10+f*.55;", {}), p = [], v = 0, vs = 0; K.g.traverse(function (x) { if (x.isMesh) { if (x.material && x.material.uniforms && x.material.uniforms.a) { x.visible = false; x.userData.nie = 1; } else x.material = m; } });
+      return { K: K, sicht: function (x) { K.sicht(x); }, setze: function (s, q, h, psi) { St.ort(s, q, p); K.g.position.set(p[0], p[1] + h, p[2]); K.g.rotation.set(-M.atan(St.bei(St.g, s)), PI - p[3] - psi, 0, "YXZ"); if (B.dt) { v = klemm((s - vs) / B.dt, 0, 60); K.tick(B.dt, { l: 0, v: v, pol: 0, luft: h > 0.3 }, B.zeit); K.g.traverse(function (x) { if (x.userData.nie) x.visible = false; }); } vs = s; } };
+    }
+    /* Endgegner: grösser, mit eigenem Kopfschmuck und drei kreisenden Panzerplatten */
+    function chefschmuck(K, nr) {
+      var b = W.bau(), KU = new T.SphereGeometry(1, 16, 12), KE = new T.ConeGeometry(1, 1, 14), ZY = new T.CylinderGeometry(1, 1, 1, 20), i, w, st = W.stoff({ rand: 0.7 }), g = new T.Group();
+      if (nr === 1) { b.rein(ZY, "#1f3a6a", [0, 0.1, 0], 0, [0.52, 0.14, 0.52]); b.rein(KU, "#f4f8ff", [0, 0.24, 0], 0, [0.56, 0.24, 0.56]); b.rein(W.kiste(0.6, 0.05, 0.34, 0.02, true), "#1a1030", [0, 0.04, 0.46], [0.2, 0, 0]); b.rein(KU, "#ffd24a", [0, 0.17, 0.52], 0, [0.12, 0.12, 0.05], 0.4); }
+      if (nr === 2) { b.rein(new T.TorusGeometry(0.56, 0.06, 8, 26, PI), "#2a2148", [0, 0, 0]); [-1, 1].forEach(function (s) { b.rein(ZY, "#ff4fa8", [s * 0.58, 0, 0], [0, 0, PI / 2], [0.2, 0.16, 0.2], 0.5); }); for (i = 0; i < 5; i++) b.rein(KE, i % 2 ? "#5ff0ff" : "#ff4fa8", [0, 0.5 - M.abs(i - 1.5) * 0.08, 0.34 - i * 0.18], [-0.5 + i * 0.25, 0, 0], [0.1, 0.42, 0.1], 0.6); }
+      if (nr === 3 || nr === 6) { var fa = nr === 3 ? ["#8affea", "#ff8af0"] : ["#c8d0e8", "#6a3fff"]; b.rein(ZY, nr === 3 ? "#ffd24a" : "#4a4468", [0, 0.08, 0], 0, [0.46, 0.16, 0.46], 0.15); for (i = 0; i < 7; i++) { w = i / 7 * 2 * PI; b.rein(new T.OctahedronGeometry(1, 0), fa[i % 2], [S(w) * 0.42, 0.34, C(w) * 0.42], [C(w) * 0.25, 0, -S(w) * 0.25], [0.1, i % 2 ? 0.24 : 0.34, 0.1], 0.7); } }
+      if (nr === 4) { b.rein(ZY, "#6a3416", [0, 0.06, 0], 0, [0.74, 0.07, 0.74]); b.rein(ZY, "#8a4a20", [0, 0.4, 0], 0, [0.42, 0.62, 0.42]); b.rein(ZY, "#ff8fc0", [0, 0.2, 0], 0, [0.44, 0.13, 0.44], 0.2); b.rein(KU, "#fff4e4", [0, 0.72, 0], 0, [0.44, 0.13, 0.44]); b.rein(KU, "#ff3f5c", [0, 0.92, 0], 0, 0.14, 0.3); }
+      if (nr === 5) { [-1, 1].forEach(function (s) { b.rein(W.schlauch([[s * 0.3, 0, 0], [s * 0.66, 0.16, 0], [s * 0.78, 0.56, 0.08]], [0.15, 0.12, 0.03], 12, 9), "#f4f9ff"); }); b.rein(KU, "#5a7fd8", [0, 0.06, 0], 0, [0.52, 0.26, 0.52]); b.rein(new T.TorusGeometry(0.5, 0.09, 8, 24), "#ffffff", [0, -0.02, 0], [PI / 2, 0, 0]); }
+      var geo = b.fertig(), m = new T.Mesh(geo, st); m.add(new T.Mesh(geo, W.kontur(0.03, "#1a0d2e"))); g.add(m); (K.F.kopf || K.F.g).add(g); g.position.y = K.F.kopf ? 0.56 : 1.6; g.scale.setScalar(0.62); K.hut = g;
+      b = W.bau(); b.rein(new T.CylinderGeometry(0.5, 0.32, 0.12, 6), "#ffd24a", [0, 0, 0], [PI / 2, 0, 0], [1, 1, 1.2], 0.35); b.rein(new T.CylinderGeometry(0.34, 0.2, 0.18, 6), L_[nr], [0, 0, 0.02], [PI / 2, 0, 0], [1, 1, 1.2], 0.7); geo = b.fertig(); K.panzer = [0, 1, 2].map(function () { var p = new T.Mesh(geo, st); p.add(new T.Mesh(geo, W.kontur(0.035, "#1a0d2e"))); K.g.add(p); return p; });
+    }
+    var L_ = { 1: "#ff7a3a", 2: "#ff4fa8", 3: "#2fe0d0", 4: "#ff7ab8", 5: "#5ab4ff", 6: "#8a5fff" };
 
     /* ---------- Karts setzen ---------- */
     var kopf = null, geschosse = [], fallen = {}, gkugel = new T.SphereGeometry(0.75, 16, 12), gstoff = null;
@@ -31,7 +49,7 @@
       var s = k.s, q = k.q, zh = k.z, psi = k.psi; if (a.vs !== undefined && M.abs(s - a.vs) < 5) { s = a.vs + (s - a.vs) * alpha; q = a.vq + (q - a.vq) * alpha; zh = a.vz + (zh - a.vz) * alpha; psi = a.vp + (psi - a.vp) * alpha; }
       St.ort(s, q, o); var re = k.luft && !k.hopp ? 0 : rampe(k); if (re > 0 || !k.luft) a.hebe = re > a.hebe || re === 0 && a.hebe < 0.05 ? re : M.max(re, a.hebe - dt * 9); else a.hebe = M.max(0, a.hebe - dt * (k.vz < 0 ? 2.4 : 0.4));
       var g = St.bei(St.g, s), h = o[3] + psi; a.x = o[0]; a.y = o[1] + zh + a.hebe; a.z = o[2]; a.h = h; a.o = o[1]; a.sicht = !(k.fall > 0 && k.fall < 0.35);
-      var r = a.K.g.rotation, st = M.atan(g) * C(psi) + (re > 0 ? 0.18 : 0); a.st = (a.st || 0) + (st - (a.st || 0)) * M.min(1, dt * 12); a.K.g.position.set(a.x, a.y, a.z); r.set(-a.st, PI - h, 0, "YXZ"); a.K.g.scale.setScalar(1);
+      var r = a.K.g.rotation, st = M.atan(g) * C(psi) + (re > 0 ? 0.18 : 0); a.st = (a.st || 0) + (st - (a.st || 0)) * M.min(1, dt * 12); a.K.g.position.set(a.x, a.y, a.z); r.set(-a.st, PI - h, 0, "YXZ"); a.K.g.scale.setScalar(a.gr);
       a.K.tick(dt, { l: k.lenk, v: k.v, drift: k.drift, turbo: k.turbo, plus: k.plus, luft: k.luft, pol: k.pol, schild: k.schild, dreh: k.dreh, trick: k.trick, wiese: k.wiese, unver: k.unver, z: zh + a.hebe, jubel: k.fertig || a.jubel > 0, kd: a.kd || 0 }, B.zeit); if (a.jubel > 0) a.jubel -= dt;
       /* Funken beim Driften, Staub, Turbolicht, Spuren */
       var fx = S(h), fz = -C(h), rx = C(h), rz = S(h), hx = a.x - fx * 0.95, hz = a.z - fz * 0.95, da = v3.set(a.x, a.y, a.z).distanceTo(kam.position) < 90, R = M.random;
@@ -42,6 +60,7 @@
         if (k.eis > 0 && R() < dt * 30) E.hell.rein(hx, a.y + 0.2, hz, R() * 4 - 2, 3, R() * 4 - 2, "#dff8ff", 0.5, 0.3, 9, 2, 1);
       }
       a.spur.tick(dt, hx, a.o + 0.05, hz, h, k.drift && !k.luft && da ? 0.42 : 0, "#140a24"); a.licht.tick(dt, hx - fx * 0.7, a.y + 0.55, hz - fz * 0.7, h, k.turbo > 0 && da ? 0.55 : k.wind > 0.3 ? 0.18 : 0, k.turbo > 0 ? (k.plus > 1.4 ? "#ff5fd8" : "#ffa83a") : "#bfefff");
+      if (a.K.panzer) { var le = k.chef ? k.chef.leben : 0; a.K.panzer.forEach(function (p, i) { p.visible = i < le; var w = B.zeit * 2.1 + i * 2 * PI / 3, l = k.chef && k.chef.lade > 0 ? 1 + 0.35 * S(B.zeit * 30) : 1; p.position.set(S(w) * 1.75, 1.05 + 0.12 * S(B.zeit * 3 + i), C(w) * 1.75); p.rotation.y = w; p.scale.setScalar(l); }); }
       a.vs = k.s; a.vq = k.q; a.vz = k.z; a.vp = k.psi; a.K.sicht(a.sicht);
     }
     B.merke = function (z) { z.karts.forEach(function (k, i) { var a = karts[i]; if (a) { a.vs = k.s; a.vq = k.q; a.vz = k.z; a.vp = k.psi; } }); };
@@ -49,6 +68,8 @@
     /* ---------- Kamera ---------- */
     B.kamera = { art: "fahrt" }; var fov = 66, kh = 0, ky = 0, kq = 0, seit = 0, erste = true, blick = new T.Vector3();
     B.schnitt = function () { erste = true; };
+    /* schiebt das Bild zur Seite, damit neben einem Menü Platz bleibt (Anteil der Breite und Höhe) */
+    B.versatz = function (x, y) { if (B.vx === x && B.vy === y) return; B.vx = x; B.vy = y; if (x || y) kam.setViewOffset(BW, BH, x * BW, y * BH, BW, BH); else kam.clearViewOffset(); };
     function kamera(dt, z) {
       var K = B.kamera, k, a, f = function (r) { return erste ? 1 : 1 - M.exp(-dt * r); };
       if (K.f) { K.t = (K.t || 0) + dt; K.f(kam, K.t, blick, B); kam.up.set(S(K.roll || 0), 1, 0); kam.lookAt(blick); if (K.fov && kam.fov !== K.fov) { kam.fov = K.fov; kam.updateProjectionMatrix(); } erste = true; B.E.linien.material.uniforms.k.value = K.linien || 0; }
@@ -77,6 +98,9 @@
         case "dreher": case "schildweg": E.burst(x, y + 0.8, zz, 26, e.a === "dreher" ? ["#ffd24a", "#ffffff", "#ff7a4a"] : ["#8fe9ff", "#ffffff"], { v: 9, art: 1, gross: 0.7, vx: fx * 0.5, vz: fz * 0.5 }); E.ring(x, y + 0.9, zz, e.a === "dreher" ? "#ff7a4a" : "#8fe9ff", 5, 0.4, 1); if (ich) { B.wackel = 0.45; if (!opt.ruhig) G.u.riss.value = 1; } break;
         case "wand": E.burst(x + C(a.h) * e.x, y + 0.5, zz + S(a.h) * e.x, 14, ["#ffd24a", "#ffffff"], { v: 7, vx: fx * 0.7, vz: fz * 0.7, gross: 0.35 }); a.K.stoss(1.6); if (ich) B.wackel = 0.2; break; case "rempler": E.burst(x, y + 0.6, zz, 6, ["#ffffff", "#ffe14d"], { v: 5, vx: fx, vz: fz, gross: 0.35 }); break;
         case "welle": E.ring(x, y + 0.4, zz, "#ff6fe0", 24, 0.7); E.ring(x, y + 0.9, zz, "#ffffff", 18, 0.6); E.burst(x, y + 0.8, zz, 34, ["#ff6fe0", "#a98bff", "#ffffff"], { v: 18, flach: 1, gross: 0.7 }); if (ich) B.wackel = 0.3; break; case "zurueck": E.ring(x, y + 1, zz, "#8fe9ff", 4, 0.5, 1); E.burst(x, y + 1, zz, 18, ["#8fe9ff", "#ffffff"], { v: 5 }); break;
+        case "cheflade": E.ring(x, y + 0.3, zz, L_[e.x], 5, 0.9); E.burst(x, y + 2.4, zz, 16, [L_[e.x], "#ffffff"], { v: 4, gross: 0.5, vx: fx * 1.5, vz: fz * 1.5 }); a.K.stoss(3); break; case "chefschlag": E.ring(x, y + 0.8, zz, "#ffffff", 7, 0.4, 1); E.burst(x, y + 0.8, zz, 30, [L_[a.chef] || "#ff6fe0", "#ffffff"], { v: 11, gross: 0.7, vx: fx, vz: fz }); a.K.stoss(-3); B.wackel = M.max(B.wackel, 0.14); break;
+        case "panzer": case "panzeraus": E.ring(x, y + 1, zz, "#ffd24a", e.a === "panzer" ? 9 : 18, 0.6, 1); E.ring(x, y + 0.3, zz, "#ffffff", 12, 0.5); E.burst(x, y + 1.2, zz, e.a === "panzer" ? 40 : 90, ["#ffd24a", "#ffffff", L_[a.chef] || "#ff6fe0"], { v: 16, art: 2, gross: 0.8, dauer: 1, fall: 9, vx: fx, vz: fz }); B.wackel = 0.35; if (!opt.ruhig) G.u.riss.value = 0.8; break;
+        case "umpol": E.ring(x, y + 1, zz, root.RallyePol[k.pol], 6, 0.5, 1); E.burst(x, y + 1.2, zz, 26, [root.RallyePol[k.pol], "#6a3fff"], { v: 9, vx: fx, vz: fz, gross: 0.6 }); if (ich) B.wackel = 0.3; break;
         case "ziel": a.jubel = 9; E.burst(x, y + 2, zz, 60, ["#ff6f8f", "#6fd8ff", "#ffe14d", "#9aff8a", "#ffffff"], { v: 15, art: 2, gross: 0.7, dauer: 1.6, fall: 8, vx: fx, vz: fz, hoch: 5 }); break;
       }
     };
@@ -88,7 +112,7 @@
 
     /* eine Bildzeit. z: Rennzustand, alpha: Anteil zum nächsten Rechenschritt */
     B.tick = function (dt, z, alpha) {
-      B.zeit += dt; U.t.value = B.zeit; U.puls.value *= M.exp(-dt * 6); U.linie.value = BH * PR * 1.1; if (B.takt) { B.takt(dt); }
+      B.zeit += dt; B.dt = dt; U.t.value = B.zeit; U.puls.value *= M.exp(-dt * 6); U.linie.value = BH * PR * 1.1; if (B.takt) { B.takt(dt); }
       z.karts.forEach(function (k, i) { if (karts[i]) setze(dt, k, karts[i], alpha === undefined ? 1 : alpha, z); }); var e = karts[B.ich] || karts[0]; if (e) U.held.value[0].set(e.x, e.y + 0.5, e.z);
       kamera(dt, z); A.tick(dt, B.zeit, z, kam.position); flug(z); E.tick(dt);
     };

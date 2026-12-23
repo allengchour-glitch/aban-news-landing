@@ -176,7 +176,7 @@
       F.g.updateMatrixWorld(true); if (F.seil) spanne(); else schwinge(dt);
     };
     /* Ort eines Körperteils in der Welt */
-    F.ort = function (was, v) { var g = was === "handl" ? arm[0].u : was === "handr" ? arm[1].u : was === "kopf" ? kopf : was === "fussl" ? bein[0].p : was === "fussr" ? bein[1].p : torso; return (v || q).set(0, was.indexOf("hand") === 0 ? -0.19 : was === "kopf" ? 0.3 : 0, 0).applyMatrix4(g.matrixWorld); };
+    F.kopf = kopf; F.ort = function (was, v) { var g = was === "handl" ? arm[0].u : was === "handr" ? arm[1].u : was === "kopf" ? kopf : was === "fussl" ? bein[0].p : was === "fussr" ? bein[1].p : torso; return (v || q).set(0, was.indexOf("hand") === 0 ? -0.19 : was === "kopf" ? 0.3 : 0, 0).applyMatrix4(g.matrixWorld); };
     F.weg = function () { schal.forEach(function (x) { scene.remove(x.m); x.m.geometry.dispose(); x.m.material.dispose(); }); scene.remove(F.g); F.teile.forEach(function (m) { m.geometry.dispose(); }); stoff.dispose(); kont.dispose(); };
     F.umziehen(satz || "funke"); return F;
   };
