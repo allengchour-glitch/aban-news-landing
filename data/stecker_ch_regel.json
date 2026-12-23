@@ -57,9 +57,19 @@
       "ANDERE",
       "(?<![a-zäöü])(?:other|andere[rn]?)[\\s_-]*(?:(?:specifications?|spezifikation(?:en)?)[\\s_-]*)?(?:plugs?|stecker)(?![a-zäöü])",
       true
+    ],
+    [
+      "CN",
+      "(?<![0-9])(?<!EU)(?<!EU[\\s_-])(?<!110[/~-])(?<!110V[/~-])(?:220|230)\\s*V(?:[\\s_-]*(?:plug|stecker))?\\s*$",
+      true
+    ],
+    [
+      "ANDERE",
+      "(?:custom(?:i[sz]ed)?[\\s_-]*specifications?|kundenspezifi(?:kation(?:en)?|sche[\\s_-]*spezifikation(?:en)?))",
+      true
     ]
   ],
-  "uebersetzt_hinweis": "Wörtliche Übersetzungen chinesischer Steckerkürzel (日规 = «Sundial/Daily Rules», 国规 = «National», 中规 = «Medium Gauge», 美插 = «Beautiful Plug»); true = nur neben einer EU-Geschwistervariante. Belege CJ 22.12.2026.",
+  "uebersetzt_hinweis": "Wörtliche Übersetzungen chinesischer Steckerkürzel (日规 = «Sundial/Daily Rules», 国规 = «National», 中规 = «Medium Gauge», 美插 = «Beautiful Plug»); true = nur neben einer EU-Geschwistervariante. Belege CJ 22.12.2026. 23.12.2026: nacktes «220 V» neben «EU» derselben Ware = China-Stecker (CJ Toaster «White-220V» neben US/EU/UK/AU, Dampfglätter, Glacemaschine: je 5 Ausführungen).",
   "groesse_davor": "(?:(?<![A-Za-z0-9.,])\\d+(?:[.,]\\d+)?|gr[öo](?:ss|ß)e|gr\\.|size|no\\.?|nr\\.?)[\\s_./|,-]*$",
   "groesse_danach": "^[\\s_./|,-]*(?:\\d(?!\\d*(?:[.,]\\d+)?\\s*(?:V|W|g|kg|cm|mm|ml|L|Ah|mAh|A|pcs|PCS|Stück|Stk|stk|in[\\s_-]*1)(?![a-z]))|[Ss][Ii][Zz][Ee]|[Gg][Rr](?:[öo](?:ss|ß)e|\\.)|[Nn][Oo]\\.?[\\s_-]*\\d|[Dd]ollar|[Mm]ilit[äa]r|[Aa]rmy)",
   "spannung_110": "(?<![0-9])(?:100\\s*-\\s*12[07]|1[0-2]0|127)\\s*-?\\s*V(?![a-z])",
@@ -68,9 +78,6 @@
   "keine_netzware": "(?:\\bring(?:e|s)?\\b(?![\\s-]*(?:light|lamp|licht))|(?:ohr|finger|ehe|trau|verlobungs|siegel|nasen|zehen|gold|silber|titan|stahl|zirkonia|moissanit|diamant|wolfram|edelstahl|herren|damen|schmuck)ring(?:e|s)?(?![a-zäöü])|kleid|hemd|hose|(?<![a-z])rock(?![a-z])|bluse|pullover|jacke|shirt|schuh|sandal|stiefel|boots|loafer|sneaker|bett|laken|armband(?!.*(?:ladeger|lader))|kette|ohrring|schlauch|bidet|brause|maske aus|shoes?|(?<![a-z])dress(?!ing)|(?<![a-z])pants|bedding|sandals)",
   "reise": "Reise-?(?:adapter|stecker)|Travel[\\s_-]*Adapter|Weltreise|Steckdosen-?adapter|Stecker-?adapter|Adapter-?stecker|Reisenetzteil|L[äa]nderadapter",
   "ausnahmen_pid": {
-    "15447567729025": "Notfallradio: «American/European Version» = Funkband, kein Stecker",
-    "16811576557959": "Akku-Rasierer: CJ «USA 220V», Ladeart unbelegt — Liste, kein Entwurf",
-    "15506446418305": "Gesichtsdampfer: Shop führt nur «CH Plug» (= China); erst bei CJ nach EU-Fassung sehen (nach 00:00 UTC), dann umstellen oder Entwurf",
-    "15510918857089": "Zuckerwattemaschine: Shop führt nur «-CH» (= China); erst bei CJ nach EU-Fassung sehen (nach 00:00 UTC), dann umstellen oder Entwurf"
+    "15447567729025": "Notfallradio: «American/European Version» = Funkband, kein Stecker"
   }
 }

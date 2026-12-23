@@ -1,0 +1,430 @@
+{
+ "id": "gid://shopify/Product/15449428754817",
+ "title": "Kaffeetasse Warmhalteplatte",
+ "handle": "kaffeetasse-warmhalteplatte-621568",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "geschenkidee",
+  "geschenkideen",
+  "neu",
+  "rueckhol-0907",
+  "sort-kuechengeraete",
+  "sort-wasserkocher-kaffee-wasserkocher",
+  "sort-wasserkocher-kaffeemaschinen",
+  "tassen-becher",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<p>Diese elegante Warmhalteplatte hält deinen Kaffee, Tee, Kakao oder eine heisse Suppe den ganzen Morgen über warm. Sie ist leichtgewichtig und ideal für Schreibtische, Nachttische, Kücheninseln oder Wohnzimmertische.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Konstante Temperatur für lange Zeit</li>\n<li>Leichtgewichtig und rutschfest auf deinem Schreibtisch</li>\n<li>Einfache USB-Stromversorgung</li>\n<li>Robuste ABS- und Metallkonstruktion</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17881091047809",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12034402288001",
+     "name": "Weiss-220 V"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034402320769",
+     "name": "Grün-220 V"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034402353537",
+     "name": "Pink-USB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034402386305",
+     "name": "Grün-USB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034402419073",
+     "name": "Weiss-USB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034402451841",
+     "name": "Grün-EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034402484609",
+     "name": "Weiss-EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55881757032833",
+   "title": "Weiss-220 V",
+   "sku": "CJ-CJJT172338201AZ",
+   "position": 1,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss-220 V"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234030469505",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 275.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881757065601",
+   "title": "Grün-220 V",
+   "sku": "CJ-CJJT172338203CX",
+   "position": 2,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-220 V"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234030502273",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 275.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881757098369",
+   "title": "Pink-USB",
+   "sku": "CJ-CJJT172338208HS",
+   "position": 3,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink-USB"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234030535041",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 275.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881757131137",
+   "title": "Grün-USB",
+   "sku": "CJ-CJJT172338210JQ",
+   "position": 4,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-USB"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234030567809",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 275.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881757163905",
+   "title": "Weiss-USB",
+   "sku": "CJ-CJJT172338212LO",
+   "position": 5,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss-USB"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234030600577",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 275.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881757196673",
+   "title": "Grün-EU",
+   "sku": "CJ-CJJT172338215OL",
+   "position": 6,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234030633345",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.35"
+    },
+    "measurement": {
+     "weight": {
+      "value": 275.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881757229441",
+   "title": "Weiss-EU",
+   "sku": "CJ-CJJT172338218RI",
+   "position": 7,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss-EU"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234030666113",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.35"
+    },
+    "measurement": {
+     "weight": {
+      "value": 275.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

@@ -1,0 +1,157 @@
+{
+ "id": "gid://shopify/Product/15500203196801",
+ "title": "Haarroller und Glätteisen",
+ "handle": "haarroller-und-glatteisen-600400",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "sort-beauty-haar",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "such-glaetteisen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Das Haarroller und Glätteisen ist ein multifunktionales Gerät, das sowohl zum Locken als auch zum Glätten von Haaren geeignet ist.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Es entspricht den europäischen, amerikanischen und britischen Standards für die elektrische Leistung.</li>\n<li>Der Stromversorgungsmodus ist kabelgebunden (AC).</li>\n<li>Das Gerät ist in schwarz und gold lackiert.</li>\n<li>Die Nennleistung beträgt 55W.</li>\n<li>Die Nennspannung liegt bei 110/220V.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17945417548161",
+   "name": "Leistung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58847653560711",
+     "name": "Europäischer Standard"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58847653593479",
+     "name": "Kundenspezifikationen"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122229145991",
+   "title": "Europäischer Standard",
+   "sku": "CJJF210825601AZ",
+   "position": 1,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Europäischer Standard"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70541958054273"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057645539719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.97"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122229178759",
+   "title": "Kundenspezifikationen",
+   "sku": "CJJF210825604DW",
+   "position": 2,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Leistung",
+     "value": "Kundenspezifikationen"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70541958054273"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057645572487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.03"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

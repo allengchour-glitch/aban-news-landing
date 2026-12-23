@@ -31,12 +31,17 @@ MANUELL = {
     "16617706553735": {"weg_wenn": r"US /|/ K13523US", "bleibt_wenn": r"EU / K13(?:523|820)EU"},
     # Heftgerät: «Haushaltsstromkabel» = CJ «White domestic power cord» (China-Netz), «Britisches Stromkabel» = UK
     # Prüfer 22.12. (CJ-Datenblätter gelesen): «110 Flat Plug» = US, «230» = «British standard 230V Three plug», «220 Round» = EU
-    "15493852889473": {"weg_wenn": r"^110 Flachstecker|^230 Lila", "zuerst": r"220 Rundstecker"},
+    "15493852889473": {"weg_wenn": r"^110 Flachstecker|^230 Lila|^Lila Lockenstab$", "zuerst": r"220 Rundstecker"},
     # Mischpult: «Cyan» = CJ «CT8-CN», «Ukraine» = «CT8-UA» (unbelegt, EU-Fassung desselben Modells bleibt)
     "16617716679047": {"weg_wenn": r"Cyan|Ukraine"},
     # Wachslampe: CJ «YS» neben UK/AU/EU, Datenblatt nennt 110 V US — nicht EU. USB-Lader: «AS» = American Standard neben EU/AU/UK
     "16734413193607": {"weg_wenn": r"^YS$"},
     "15495025197441": {"weg_wenn": r"^AS$"},
+    # 23.12. (CJ-Datenblätter): «Uni» = CJ «UC-…» = «American standard»; Ladestation: «Stecker»/«BLACKPLUG» ohne Land neben EU, «Packing box» ist keine Ware;
+    # Dampfkamm «American»
+    "15495027491201": {"weg_wenn": r"^Uni /"},
+    "15450836861313": {"weg_wenn": r"^(?:Stecker|BLACKPLUG|Packing box)$"},
+    "15493796692353": {"weg_wenn": r"^American"},
     "16815759753607": {"weg_wenn": r"Haushaltsstromkabel|Britisches Stromkabel"},
 }
 NIE = L.REGEL["ausnahmen_pid"]   # eine Quelle für diesen Schreiber und cj_stecker_pruefen --varianten
@@ -44,6 +49,9 @@ NIE = L.REGEL["ausnahmen_pid"]   # eine Quelle für diesen Schreiber und cj_stec
 NUR_FALSCH = {
     "15454197940609": "Ozon-Maschine: CJ führt nur UK-Stecker (8/8 Varianten)",
     "16817411359111": "Beheizbare Unterlage: CJ-SKU nur «220VUS» (11/11)",
+    "16811576557959": "Akku-Rasierer: CJ führt nur «USA 220V» (2/2, 23.12.)",
+    "16604904325511": "Funk-Türklingel: CJ führt nur UK- und CH(=China)-Stecker, Rest «Heart-Style» ohne Angabe (23.12.)",
+    "15493895127425": "Durchlauferhitzer 3000 W mit China-Stecker + Adapter: über der Last einer Schweizer 10-A-Steckdose (2300 W), kein EU-Stecker (23.12.)",
     "15522274705793": "Wand-Touch-Steckdose: nur «Israel Gauge» (4/4)",
 }
 

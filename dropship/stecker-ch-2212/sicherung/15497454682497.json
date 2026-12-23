@@ -1,0 +1,155 @@
+{
+ "id": "gid://shopify/Product/15497454682497",
+ "title": "Pinlo Toaster",
+ "handle": "pinlo-toaster-718336",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "neuheit",
+  "sort-haushaltsgeraete",
+  "sort-kuechengeraete",
+  "sort-waffeleisen-sandwichmaker-toaster",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der Pinlo Toaster PL-T075W1H ist ein praktisches Küchengerät für den täglichen Gebrauch. Mit seinem schlichten weissen Design fügt er sich nahtlos in jede Küche ein. Er ist speziell für die Zubereitung von Brot und Frühstücksspeisen konzipiert, um dir einen schnellen und einfachen Start in den Tag zu ermöglichen. Dank seiner kompakten Grösse und des geringen Gewichts von etwa 1.0 kg lässt er sich zudem leicht verstauen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Modell: PL-T075W1H</li>\n<li>Farbe: Weiss</li>\n<li>Nennleistung: 750W</li>\n<li>Nennspannung: 220V</li>\n<li>Nennfrequenz: 50Hz</li>\n<li>Nettogewicht: ca. 1.0 kg</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul><li>\n<strong>Netzstecker:</strong> EU-Version</li></ul>\n</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17942461088129",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799934964103",
+     "name": "220 V"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799934996871",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948185780615",
+   "title": "220 V",
+   "sku": "CJCJ158146101AZ",
+   "position": 1,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523426636161"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934534689159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "37.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948185813383",
+   "title": "EU",
+   "sku": "CJCJ158146103CX",
+   "position": 2,
+   "price": "47.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70523426636161"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934534721927",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1050.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

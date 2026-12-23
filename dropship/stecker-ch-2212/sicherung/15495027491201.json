@@ -1,0 +1,302 @@
+{
+ "id": "gid://shopify/Product/15495027491201",
+ "title": "Nagellackentferner mit Dampf",
+ "handle": "nagellackentferner-mit-dampf-656100",
+ "status": "ACTIVE",
+ "tags": [
+  "auswahl-nach-0928",
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "maniküre",
+  "naegel",
+  "nagel",
+  "nageldesign",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-make-up",
+  "sort-nagellack-gel-lack",
+  "stecker-unklar",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Nageldesign",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der innovative Nagellackentferner nutzt Dampf, um Nagellack sanft und effizient zu entfernen, ohne die Nägel zu beschädigen. Dieses Beauty-Tool ist für die allgemeine Bevölkerung konzipiert und bietet eine schonende Alternative zu herkömmlichen Methoden. Die Anwendung ist unkompliziert und macht die Maniküre zu einem angenehmen Erlebnis. Erhältlich in verschiedenen Ausführungen, passend für unterschiedliche Steckdosenstandards.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Schonende Entfernung durch Dampf</li>\n<li>Vermeidet Nagelschäden</li>\n<li>Einfache Handhabung</li>\n<li>Für alle geeignet</li>\n<li>Verfügbar in Weiss und Schwarz</li>\n<li>Kompatibel mit verschiedenen Steckdosenstandards (Amerikanisch, Europäisch, Australisch, Britisch)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17939504071041",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655543329159",
+     "name": "Uni"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655543361927",
+     "name": "EU"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19631387902343",
+   "name": "Farbe",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58655543394695",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58655543427463",
+     "name": "Weiss"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67822061584775",
+   "title": "Uni / Schwarz",
+   "sku": "CJMJ257785002BY",
+   "position": 1,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Uni"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495552995713"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811104088455",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 709.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822061617543",
+   "title": "Uni / Weiss",
+   "sku": "CJMJ257785003CX",
+   "position": 2,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Uni"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495552897409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811104121223",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 709.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822061650311",
+   "title": "EU / Schwarz",
+   "sku": "CJMJ257785008HS",
+   "position": 3,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495552995713"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811104153991",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 709.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67822061683079",
+   "title": "EU / Weiss",
+   "sku": "CJMJ257785009IR",
+   "position": 4,
+   "price": "33.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    },
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70495552897409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69811104186759",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "25.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 709.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

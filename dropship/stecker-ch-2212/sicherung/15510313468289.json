@@ -1,0 +1,424 @@
+{
+ "id": "gid://shopify/Product/15510313468289",
+ "title": "Automatische Glacemaschine",
+ "handle": "automatische-glacemaschine-1eba2d",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haushalt",
+  "kochen",
+  "kueche",
+  "sort-kuechengeraete",
+  "sort-nudel-eis-snackmaschinen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Küche & Bar",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die automatische Glacemaschine ist dein idealer Helfer für hausgemachtes Glace. Mit ihrem kompakten Design in Kirschblütenrosa oder Waldgrün fügt sie sich stilvoll in jede Küche ein. Geniesse frisches Glace, wann immer du möchtest, einfach und unkompliziert zubereitet. Perfekt für spontane Desserts oder als süsse Überraschung für Familie und Freunde.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompakte Grösse: 14 x 14 x 16.5 cm</li>\n<li>Erhältlich in Kirschblütenrosa und Waldgrün</li>\n<li>Glacebecher-Kapazität: 500 ml</li>\n<li>Leistung: 7.5W</li>\n<li>Betriebsspannung: 220-240V</li>\n<li>Gewicht: 1.2 kg</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/sub-kueche\">Küche &amp; Kochen</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17957628084609",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799799632263",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799799665031",
+     "name": "Pfirsichfarben"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799799697799",
+     "name": "Hellblau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799799730567",
+     "name": "Grün"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649433567623",
+   "name": "Grösse",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58799799763335",
+     "name": "EU"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58799799796103",
+     "name": "220 V"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948161401223",
+   "title": "Rosa / EU",
+   "sku": "CJJJCFCJ01785-Pink-EU",
+   "position": 1,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Grösse",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70632975040897"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934510309767",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "51.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948161433991",
+   "title": "Pfirsichfarben / 220 V",
+   "sku": "CJJJCFCJ01785-Peach Colored-220 V",
+   "position": 2,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pfirsichfarben"
+    },
+    {
+     "name": "Grösse",
+     "value": "220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70632974156161"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934510342535",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948161466759",
+   "title": "Pfirsichfarben / EU",
+   "sku": "CJJJCFCJ01785-Peach Colored-EU",
+   "position": 3,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pfirsichfarben"
+    },
+    {
+     "name": "Grösse",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70632974156161"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934510375303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948161499527",
+   "title": "Hellblau / 220 V",
+   "sku": "CJJJCFCJ01785-Light Blue-220 V",
+   "position": 4,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Hellblau"
+    },
+    {
+     "name": "Grösse",
+     "value": "220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70632974975361"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934510408071",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948161532295",
+   "title": "Hellblau / EU",
+   "sku": "CJJJCFCJ01785-Light Blue-EU",
+   "position": 5,
+   "price": "45.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Hellblau"
+    },
+    {
+     "name": "Grösse",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70632974975361"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934510440839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "36.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948161565063",
+   "title": "Grün / EU",
+   "sku": "CJJJCFCJ01785-Green-EU",
+   "position": 6,
+   "price": "63.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Grösse",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70632975008129"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934510473607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "51.28"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

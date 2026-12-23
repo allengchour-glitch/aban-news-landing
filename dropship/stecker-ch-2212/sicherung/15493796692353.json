@@ -1,0 +1,219 @@
+{
+ "id": "gid://shopify/Product/15493796692353",
+ "title": "Glättbürste mit Dampf für Volumen & Glanz",
+ "handle": "glattburste-mit-dampf-fur-volumen-glanz-607000",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "buerste",
+  "cj-real",
+  "dropship",
+  "glaettbuerste",
+  "haarstyling",
+  "neuheit",
+  "pflege",
+  "rueckhol-0907",
+  "sort-glaetteisen-glaettkaemme",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "such-glaetteisen",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><!-- ls-text-v2 --><p>Die Glättbürste ist ein 3-in-1-Gerät: Sie glättet, formt Locken und eignet sich fürs Trockenstyling. Dazu arbeitet sie mit Dampf, der das Haar beim Stylen mit Feuchtigkeit versorgen und ihm mehr Volumen und Glanz geben soll. Das Ergebnis soll natürlich und federnd wirken.</p><h4>Technische Eckdaten</h4><ul>\n<li>Nennleistung: 64 W</li>\n<li>Nennspannung: 220 V</li>\n<li>Netzbetrieb mit Kabel</li>\n<li>Gewicht: 525 g</li>\n<li>Material: Kunststoff</li>\n</ul><h4>Die richtige Ausführung wählen</h4><p>Das Gerät gibt es in einer China-, einer EU- und einer US-Ausführung, alle in Weiss. In der Auswahl steht «Eve» für die EU-Ausführung und «American» für die US-Ausführung. Für den Betrieb in der Schweiz kommt die EU-Ausführung in Frage. Prüfe vor dem Kauf trotzdem, dass der Stecker zu deiner Steckdose passt. Geliefert wird eine Glättbürste.</p><!-- /ls-text-v2 -->\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17937897849217",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58597790155143",
+     "name": "Dampfhaarkamm Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58597790187911",
+     "name": "Eve Dampfhaarkamm Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58597790220679",
+     "name": "American Dampfhaarkamm Weiss"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67790422475143",
+   "title": "Dampfhaarkamm Weiss",
+   "sku": "CJJF301165501AZ",
+   "position": 1,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Dampfhaarkamm Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70475762991489"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775566143879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 555.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67790422507911",
+   "title": "Eve Dampfhaarkamm Weiss",
+   "sku": "CJJF301165502BY",
+   "position": 2,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Eve Dampfhaarkamm Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70475762991489"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775566176647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 555.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67790422540679",
+   "title": "American Dampfhaarkamm Weiss",
+   "sku": "CJJF301165503CX",
+   "position": 3,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "American Dampfhaarkamm Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70475762991489"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775566209415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "47.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 555.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

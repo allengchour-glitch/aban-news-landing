@@ -1,0 +1,546 @@
+{
+ "id": "gid://shopify/Product/15503282209153",
+ "title": "Handdampfglätter für Zuhause & Reisen",
+ "handle": "handdampfglatter-fur-zuhause-reisen-809472",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "sort-sub-reise",
+  "sort-waesche-buegeln-fusselentferner",
+  "stecker-unklar",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Gadget",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieser kompakte Handdampfglätter ist dein idealer Begleiter für knitterfreie Kleidung – ob zu Hause oder unterwegs. Mit seiner schnellen Aufheizzeit von nur 45 Sekunden ist er im Nu einsatzbereit. Er bietet zwei Dampfstufen für unterschiedliche Stoffe oder kann für empfindliche Textilien auch als Trockenbügeleisen verwendet werden. Trotz seiner geringen Grösse überzeugt er mit einer Leistung von 1000W und einer Betriebszeit von 5-7 Minuten pro Füllung. Erhältlich in verschiedenen ansprechenden Farben wie Grau-Lila, Grün, Toffee-Weiss und Gelb, passt er perfekt zu deinem Stil. Ein praktisches Gadget für jeden Haushalt.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leistungsstarke 1000W</li>\n<li>Schnelle Aufheizzeit: 45 Sekunden</li>\n<li>Zwei Dampfstufen oder unabhängiges Trockenbügeln</li>\n<li>Kompaktes Design, ideal für Zuhause und Reisen</li>\n\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17949340533121",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58709677179271",
+     "name": "Grün"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709677212039",
+     "name": "Violett"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709677244807",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709677277575",
+     "name": "Gelb"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19639926620551",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58709677310343",
+     "name": "220 V"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709677343111",
+     "name": "EU"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67866272399751",
+   "title": "Grün / 220 V",
+   "sku": "CJZN137000801AZ",
+   "position": 1,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70575168520577"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862043527",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "55.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1207.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866272432519",
+   "title": "Violett / 220 V",
+   "sku": "CJZN137000802BY",
+   "position": 2,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Ausführung",
+     "value": "220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70575168487809"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862076295",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "55.5"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1213.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866272465287",
+   "title": "Weiss / 220 V",
+   "sku": "CJZN137000803CX",
+   "position": 3,
+   "price": "71.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70575168717185"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862109063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "55.39"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1206.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866272498055",
+   "title": "Gelb / 220 V",
+   "sku": "CJZN137000804DW",
+   "position": 4,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Ausführung",
+     "value": "220 V"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70575168455041"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862141831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "57.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1195.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866272530823",
+   "title": "Grün / EU",
+   "sku": "CJZN137000811KP",
+   "position": 5,
+   "price": "72.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70575168291201"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862174599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "55.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1234.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866272563591",
+   "title": "Violett / EU",
+   "sku": "CJZN137000808HS",
+   "position": 6,
+   "price": "72.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906304336263"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862207367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.0"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1238.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866272596359",
+   "title": "Weiss / EU",
+   "sku": "CJZN137000813MN",
+   "position": 7,
+   "price": "72.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70575168192897"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862240135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.05"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1241.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866272629127",
+   "title": "Gelb / EU",
+   "sku": "CJZN137000818RI",
+   "position": 8,
+   "price": "74.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gelb"
+    },
+    {
+     "name": "Ausführung",
+     "value": "EU"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70575168225665"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882862272903",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "58.25"
+    },
+    "measurement": {
+     "weight": {
+      "value": 1228.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

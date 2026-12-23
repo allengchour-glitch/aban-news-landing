@@ -467,6 +467,12 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-23 🔌 Stecker-Reste: nacktes «220 V» neben «EU» ist der China-Stecker
+69 unklare Produkte am CJ-Datenblatt gelesen. CJ führt oft fünf Ausführungen («White-220V», US, EU, UK, AU): die ohne Land ist die chinesische. Regel + 6 Kanarien in
+`data/stecker_ch_regel.json` (gilt für Tor der Importer UND Wächter), 10 Produkte bereinigt, 3 auf Entwurf (Rasierer nur USA, Türklingel nur UK/China,
+Durchlauferhitzer 3000 W über der Last einer 10-A-Steckdose). «Chinesisch/Englisch» war fast immer Sprache, nicht Stecker → eigene Folgeaufgabe
+(chinesische Sprachfassung kaufbar, z. B. Kinder-Smartwatches). Bericht `dropship/stecker-ch-2212/BERICHT.md`.
+
 ## 2026-12-23 🔤 Produkttitel mit «ae/oe/ue» statt Umlauten
 76 aktive Titel trugen «Umhaengetasche», «fuer», «Kopfhoerer» (Text-KI des Imports, täglich neue). Wer «Umhängetasche» tippt, sucht daran vorbei.
 Fix an der bestehenden Stelle: `automation/titel_sonderzeichen.py` kennt jetzt feste deutsche Wortstämme (19 Kanarienvögel; manuell, Statue, Fondue, Suede, Aloe,

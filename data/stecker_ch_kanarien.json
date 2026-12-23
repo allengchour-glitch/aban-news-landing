@@ -979,5 +979,101 @@
    null,
    "EU"
   ]
+ },
+ {
+  "titel": "Pinlo Toaster",
+  "werte": [
+   [
+    "White-220V"
+   ],
+   [
+    "White-EU"
+   ],
+   [
+    "White-US"
+   ]
+  ],
+  "soll": [
+   "CN",
+   "EU",
+   "US"
+  ]
+ },
+ {
+  "titel": "3-in-1 Warmluftbürste",
+  "werte": [
+   [
+    "Grün-220 V Stecker"
+   ],
+   [
+    "Grün-EU 220 V Stecker"
+   ]
+  ],
+  "soll": [
+   "CN",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Haarglätter",
+  "werte": [
+   [
+    "220V"
+   ],
+   [
+    "110V"
+   ]
+  ],
+  "soll": [
+   null,
+   "110V"
+  ]
+ },
+ {
+  "titel": "Haarglätter",
+  "werte": [
+   [
+    "110-220V"
+   ],
+   [
+    "EU"
+   ]
+  ],
+  "soll": [
+   null,
+   "EU"
+  ]
+ },
+ {
+  "titel": "Haarglätter",
+  "werte": [
+   [
+    "Schwarz",
+    "EU / 220V"
+   ],
+   [
+    "Schwarz",
+    "EU"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "EU"
+  ]
+ },
+ {
+  "titel": "Haarroller und Glätteisen",
+  "werte": [
+   [
+    "Europäischer Standard"
+   ],
+   [
+    "Kundenspezifikationen"
+   ]
+  ],
+  "soll": [
+   "EU",
+   "ANDERE"
+  ]
  }
 ]

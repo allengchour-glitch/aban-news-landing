@@ -1,0 +1,1109 @@
+{
+ "id": "gid://shopify/Product/15448931598721",
+ "title": "3-in-1 Warmluftbürste für vielseitiges Styling",
+ "handle": "3-in-1-warmluftburste-fur-vielseitiges-styling-608300",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "buerste",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-glaetteisen-locken-foehn",
+  "sort-haarstyling-geraete",
+  "sort-haartrockner-warmluft",
+  "stecker-bereinigt-2510",
+  "warmluftbuerste"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<p>Diese multifunktionale Warmluftbürste vereint Föhnen, Stylen und Pflegen in einem Gerät. Mit ihrem bürstenlosen Motor und einer Nennleistung von 800 W sorgt sie für effizientes Trocknen und Styling. Das Gerät arbeitet mit einer Lautstärke von unter 36 dB, was eine angenehme Anwendung ermöglicht. Es bietet drei Gebläsestufen und Temperaturregelung mit Kalt- und Warmluft. Im Lieferumfang sind drei verschiedene Aufsätze enthalten, die vielseitige Styling-Möglichkeiten eröffnen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leiser Betrieb (unter 36 dB)</li>\n<li>Bürstenloser Motor für Effizienz</li>\n<li>Zusatzfunktionen: Blaulicht, Kaltluft, Wasserionen, Thermostat-Haarpflege, Heiss-/Kaltluftwechsel</li>\n<li>Drei Gebläsestufen und Temperaturregelung</li>\n<li>Inklusive drei Aufsätze für vielseitiges Styling</li>\n<li>Verfügbar in verschiedenen Farben wie Grün, Blau, Violett, Grau, Gold, Weiss und verschiedenen Farbverläufen</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880454758785",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12296807842177",
+     "name": "Farbverlauf-220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296807874945",
+     "name": "Farbverlauf-EU 220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296807940481",
+     "name": "Grün-220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296807973249",
+     "name": "Grün-EU 220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808038785",
+     "name": "Blau-220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808071553",
+     "name": "Blau-EU 220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808137089",
+     "name": "Lila-220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808169857",
+     "name": "Lila-EU 220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808235393",
+     "name": "Grau-220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808268161",
+     "name": "Grau-EU 220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808333697",
+     "name": "Galvanisierung Farbverlauf, 220V Plug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808366465",
+     "name": "Galvanisierung Farbverlauf, EU 220V Plug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808432001",
+     "name": "Gold-220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808464769",
+     "name": "Gold-EU 220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808530305",
+     "name": "Galvanisierung Silber, 220V Plug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808563073",
+     "name": "Galvanisierung Silber, EU 220V Plug"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808628609",
+     "name": "Weiss-220 V Stecker"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12296808661377",
+     "name": "Weiss-EU 220 V Stecker"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56053910733185",
+   "title": "Farbverlauf-220 V Stecker",
+   "sku": "CJ-CJYD207936201AZ",
+   "position": 1,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Farbverlauf-220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682514305",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053910765953",
+   "title": "Farbverlauf-EU 220 V Stecker",
+   "sku": "CJ-CJYD207936202BY",
+   "position": 2,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Farbverlauf-EU 220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682547073",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053910831489",
+   "title": "Grün-220 V Stecker",
+   "sku": "CJ-CJYD207936204DW",
+   "position": 3,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315393409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682612609",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053910864257",
+   "title": "Grün-EU 220 V Stecker",
+   "sku": "CJ-CJYD207936205EV",
+   "position": 4,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün-EU 220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315393409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682645377",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053910929793",
+   "title": "Blau-220 V Stecker",
+   "sku": "CJ-CJYD207936207GT",
+   "position": 5,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315393409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682710913",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053910962561",
+   "title": "Blau-EU 220 V Stecker",
+   "sku": "CJ-CJYD207936208HS",
+   "position": 6,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-EU 220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315393409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682743681",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911028097",
+   "title": "Lila-220 V Stecker",
+   "sku": "CJ-CJYD207936210JQ",
+   "position": 7,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila-220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315262337"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682809217",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911060865",
+   "title": "Lila-EU 220 V Stecker",
+   "sku": "CJ-CJYD207936211KP",
+   "position": 8,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila-EU 220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315262337"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682841985",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911126401",
+   "title": "Grau-220 V Stecker",
+   "sku": "CJ-CJYD207936213MN",
+   "position": 9,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau-220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315393409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682907521",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911159169",
+   "title": "Grau-EU 220 V Stecker",
+   "sku": "CJ-CJYD207936214NM",
+   "position": 10,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grau-EU 220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315393409"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409682940289",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911224705",
+   "title": "Galvanisierung Farbverlauf, 220V Plug",
+   "sku": "CJ-CJYD207936216PK",
+   "position": 11,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Galvanisierung Farbverlauf, 220V Plug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315262337"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683005825",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911257473",
+   "title": "Galvanisierung Farbverlauf, EU 220V Plug",
+   "sku": "CJ-CJYD207936217QJ",
+   "position": 12,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Galvanisierung Farbverlauf, EU 220V Plug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315262337"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683038593",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911323009",
+   "title": "Gold-220 V Stecker",
+   "sku": "CJ-CJYD207936219SH",
+   "position": 13,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gold-220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315295105"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683104129",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911355777",
+   "title": "Gold-EU 220 V Stecker",
+   "sku": "CJ-CJYD207936220TG",
+   "position": 14,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gold-EU 220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315295105"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683136897",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911421313",
+   "title": "Galvanisierung Silber, 220V Plug",
+   "sku": "CJ-CJYD207936222VE",
+   "position": 15,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Galvanisierung Silber, 220V Plug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315295105"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683202433",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911454081",
+   "title": "Galvanisierung Silber, EU 220V Plug",
+   "sku": "CJ-CJYD207936223WD",
+   "position": 16,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Galvanisierung Silber, EU 220V Plug"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315295105"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683235201",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.95"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911519617",
+   "title": "Weiss-220 V Stecker",
+   "sku": "CJ-CJYD207936225YB",
+   "position": 17,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss-220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315327873"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683300737",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56053911552385",
+   "title": "Weiss-EU 220 V Stecker",
+   "sku": "CJ-CJYD207936226ZA",
+   "position": 18,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss-EU 220 V Stecker"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69862315327873"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55409683333505",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 453.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}

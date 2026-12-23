@@ -1,0 +1,165 @@
+{
+ "id": "gid://shopify/Product/16811576557959",
+ "title": "Aufladbarer 4D-Rasierapparat",
+ "handle": "aufladbarer-4d-rasierapparat-04a6e8",
+ "status": "ACTIVE",
+ "tags": [
+  "auswahl-nachgeruestet",
+  "beauty",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<p>Für die schnelle Rasur zu Hause nutzt du den 4D‑Rasierapparat mit wiederaufladbarem Akku. Er verfügt über einen rotierenden 3‑Klingen‑Kopf, eine Ladezeit von 5 Stunden und eine Betriebsdauer von 65 Minuten. Das Gerät lässt sich durch Waschen des Messer­kopfes reinigen. Der Stromversorgung erfolgt ausschliesslich über den integrierten Akku.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Rotierender 3‑Klingen‑Kopf</li>\n<li>Ladezeit 5 Stunden</li>\n<li>Betriebszeit 65 Minuten</li>\n<li>Reinigung durch Waschen des Messer­kopfes</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Ladezeit:</strong> 5 h</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19792578544007",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60225697644935",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60225697677703",
+     "name": "Schwarz"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68596822344071",
+   "title": "Blau",
+   "sku": "CJBJPFMB01271-Blue-USA 220V",
+   "position": 1,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78686309384583"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "color",
+      "type": "single_line_text_field",
+      "value": "Blau"
+     }
+    ]
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70550453223815",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 290.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68599030350215",
+   "title": "Schwarz",
+   "sku": "CJBJPFMB01271-Black-USA 220V",
+   "position": 2,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78691049079175"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": [
+     {
+      "namespace": "mm-google-shopping",
+      "key": "color",
+      "type": "single_line_text_field",
+      "value": "Schwarz"
+     }
+    ]
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70552746754439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.96"
+    },
+    "measurement": {
+     "weight": {
+      "value": 290.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [],
+ "fr_optionen": {}
+}
