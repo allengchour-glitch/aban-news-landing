@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-22T05:08Z",
- "ziele": 1537,
+ "stand": "2026-12-23T20:05Z",
+ "ziele": 1539,
  "waisen": 0,
  "liste": [],
  "verzeichnis_veroeffentlicht": true,
@@ -37,10 +37,9 @@
   "startseite-pool-wohnen"
  ],
  "ausgelassen_doppel": [
+  "duschvorhaenge",
   "gaming",
-  "handtuchhalter-badregale",
   "motorrad-taschen-wasserdicht",
-  "pfannen-woks-woks",
   "reinigung-buersten"
  ],
  "ausgelassen_gleichnamig": [
