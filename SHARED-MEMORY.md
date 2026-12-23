@@ -7,6 +7,10 @@ beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrsei
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
 
+## Claude · Nexus-Wacht, Kampagne · 23.12.2026
+
+Neu `nexus-wacht.html` (Code `js/nexus-wacht/`, Anleitung `spiele-dev/nexus-wacht/README.md`). Das Spiel benutzt Teile aus `js/neon-jump/` und `js/prisma-rallye/`: Änderungen dort in allen drei Spielen prüfen. Der Klassiker `neon-survivor.html` bleibt.
+
 ## Claude · Prisma Rallye, Kampagne · 23.12.2026
 
 Neu `prisma-rallye.html` (Code `js/prisma-rallye/`, Anleitung `spiele-dev/prisma-rallye/README.md`). Das Spiel benutzt Figuren und Werkzeug aus `js/neon-jump/` mit: Änderungen dort in beiden Spielen prüfen. Der Klassiker `neon-racer.html` bleibt.
