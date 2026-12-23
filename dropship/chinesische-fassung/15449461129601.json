@@ -1,0 +1,2529 @@
+{
+ "id": "gid://shopify/Product/15449461129601",
+ "title": "Magnetische Wimpern",
+ "handle": "magnetische-wimpern-629500",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "kosmetik",
+  "makeup",
+  "mengenrabatt-a",
+  "rueckhol-0907",
+  "sort-kuenstliche-wimpern",
+  "sort-magnetische-wimpern",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Make-up",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese magnetischen Wimpern bieten eine einfache und schmerzlose Möglichkeit, das Aussehen der eigenen Wimpern zu verbessern. Sie sind in verschiedenen Stilen erhältlich, darunter Camellia, Cartoon, Sunflower, Little Devil, Pure &amp; Alluring, Sun, Barbie, Swallowtail, Pure Wild Little Devil und Fox-Tone.</p><h3>Das zeichnet es aus</h3><ul>\n<li>In verschiedenen Stilen erhältlich (Camellia, Cartoon, Sunflower u.a.)</li>\n<li>Magnetic für einfache Anwendung</li>\n<li>In Weiss und Rosa erhältlich</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17881135939969",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458643335",
+     "name": "URS01 Sonnenblume Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458676103",
+     "name": "URS01 Wimper Puder"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458708871",
+     "name": "URS02 Cartoon Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458741639",
+     "name": "URS02 Comic Wimper Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458774407",
+     "name": "URS03 Kamelie Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458807175",
+     "name": "URS03 Kamelie Wimper Puder"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458839943",
+     "name": "URS04 Teufel Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458872711",
+     "name": "URS04 Kleiner Teufel Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458905479",
+     "name": "URS05 Reine Begierde Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458938247",
+     "name": "URS05 Reine Begierde Wimper Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929458971015",
+     "name": "URS06 Sonne Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459003783",
+     "name": "URS06 Sonne Wimper Puder"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459036551",
+     "name": "URS07 Barbie Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459069319",
+     "name": "URS07 Barbie Wimper Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459102087",
+     "name": "URS08 Schwalbenschwanz Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459134855",
+     "name": "URS08 Schwalbenschwanz Wimper Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459167623",
+     "name": "URS09 Reiner Wilder Teufel Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459200391",
+     "name": "URS09 Reiner Feld Teufel Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459233159",
+     "name": "URS10 Fuchs Wimper Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459265927",
+     "name": "URS10 Fuchs Wimper Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19663169225095",
+   "name": "Farbe",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459298695",
+     "name": "Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58929459331463",
+     "name": "Englische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68164987257223",
+   "title": "URS01 Sonnenblume Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115201AZ",
+   "position": 1,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS01 Sonnenblume Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931275137"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100560871815",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987289991",
+   "title": "URS01 Sonnenblume Wimper Weiss / Englische Version",
+   "sku": "CJYD265115202BY",
+   "position": 2,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS01 Sonnenblume Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931275137"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100560904583",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987322759",
+   "title": "URS01 Wimper Puder / Chinesische Version",
+   "sku": "CJYD265115203CX",
+   "position": 3,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS01 Wimper Puder"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931504513"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100560937351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987355527",
+   "title": "URS01 Wimper Puder / Englische Version",
+   "sku": "CJYD265115204DW",
+   "position": 4,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS01 Wimper Puder"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931504513"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100560970119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987388295",
+   "title": "URS02 Cartoon Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115205EV",
+   "position": 5,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS02 Cartoon Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931340673"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561002887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987421063",
+   "title": "URS02 Cartoon Wimper Weiss / Englische Version",
+   "sku": "CJYD265115206FU",
+   "position": 6,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS02 Cartoon Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931340673"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561035655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987453831",
+   "title": "URS02 Comic Wimper Rosa / Chinesische Version",
+   "sku": "CJYD265115207GT",
+   "position": 7,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS02 Comic Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931733889"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561068423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987486599",
+   "title": "URS02 Comic Wimper Rosa / Englische Version",
+   "sku": "CJYD265115208HS",
+   "position": 8,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS02 Comic Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931733889"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561101191",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987519367",
+   "title": "URS03 Kamelie Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115209IR",
+   "position": 9,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS03 Kamelie Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931373441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561133959",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987552135",
+   "title": "URS03 Kamelie Wimper Weiss / Englische Version",
+   "sku": "CJYD265115210JQ",
+   "position": 10,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS03 Kamelie Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931373441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561166727",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987584903",
+   "title": "URS03 Kamelie Wimper Puder / Chinesische Version",
+   "sku": "CJYD265115211KP",
+   "position": 11,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS03 Kamelie Wimper Puder"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931537281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561199495",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987617671",
+   "title": "URS03 Kamelie Wimper Puder / Englische Version",
+   "sku": "CJYD265115212LO",
+   "position": 12,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS03 Kamelie Wimper Puder"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931537281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561232263",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987650439",
+   "title": "URS04 Teufel Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115213MN",
+   "position": 13,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS04 Teufel Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931471745"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561265031",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987683207",
+   "title": "URS04 Teufel Wimper Weiss / Englische Version",
+   "sku": "CJYD265115214NM",
+   "position": 14,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS04 Teufel Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931471745"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561297799",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987715975",
+   "title": "URS04 Kleiner Teufel Rosa / Chinesische Version",
+   "sku": "CJYD265115215OL",
+   "position": 15,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS04 Kleiner Teufel Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931668353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561330567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987748743",
+   "title": "URS04 Kleiner Teufel Rosa / Englische Version",
+   "sku": "CJYD265115216PK",
+   "position": 16,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS04 Kleiner Teufel Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931668353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561363335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987781511",
+   "title": "URS05 Reine Begierde Weiss / Chinesische Version",
+   "sku": "CJYD265115217QJ",
+   "position": 17,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS05 Reine Begierde Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931307905"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561396103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987814279",
+   "title": "URS05 Reine Begierde Weiss / Englische Version",
+   "sku": "CJYD265115218RI",
+   "position": 18,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS05 Reine Begierde Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931307905"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561428871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987847047",
+   "title": "URS05 Reine Begierde Wimper Rosa / Chinesische Version",
+   "sku": "CJYD265115219SH",
+   "position": 19,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS05 Reine Begierde Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931766657"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561461639",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987879815",
+   "title": "URS05 Reine Begierde Wimper Rosa / Englische Version",
+   "sku": "CJYD265115220TG",
+   "position": 20,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS05 Reine Begierde Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931766657"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561494407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987912583",
+   "title": "URS06 Sonne Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115221UF",
+   "position": 21,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS06 Sonne Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931635585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561527175",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987945351",
+   "title": "URS06 Sonne Wimper Weiss / Englische Version",
+   "sku": "CJYD265115222VE",
+   "position": 22,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS06 Sonne Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931635585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561559943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164987978119",
+   "title": "URS06 Sonne Wimper Puder / Chinesische Version",
+   "sku": "CJYD265115223WD",
+   "position": 23,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS06 Sonne Wimper Puder"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77998895726983"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561592711",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988010887",
+   "title": "URS06 Sonne Wimper Puder / Englische Version",
+   "sku": "CJYD265115224XC",
+   "position": 24,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS06 Sonne Wimper Puder"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77998895726983"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561625479",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988043655",
+   "title": "URS07 Barbie Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115225YB",
+   "position": 25,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS07 Barbie Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931570049"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561658247",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988076423",
+   "title": "URS07 Barbie Wimper Weiss / Englische Version",
+   "sku": "CJYD265115226ZA",
+   "position": 26,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS07 Barbie Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931570049"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561691015",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988109191",
+   "title": "URS07 Barbie Wimper Rosa / Chinesische Version",
+   "sku": "CJYD265115227AZ",
+   "position": 27,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS07 Barbie Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931799425"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561723783",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988141959",
+   "title": "URS07 Barbie Wimper Rosa / Englische Version",
+   "sku": "CJYD265115228BY",
+   "position": 28,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS07 Barbie Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931799425"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561756551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988174727",
+   "title": "URS08 Schwalbenschwanz Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115229CX",
+   "position": 29,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS08 Schwalbenschwanz Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931406209"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561789319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988207495",
+   "title": "URS08 Schwalbenschwanz Wimper Weiss / Englische Version",
+   "sku": "CJYD265115230DW",
+   "position": 30,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS08 Schwalbenschwanz Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931406209"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561822087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988240263",
+   "title": "URS08 Schwalbenschwanz Wimper Rosa / Chinesische Version",
+   "sku": "CJYD265115231EV",
+   "position": 31,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS08 Schwalbenschwanz Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931832193"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561854855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988273031",
+   "title": "URS08 Schwalbenschwanz Wimper Rosa / Englische Version",
+   "sku": "CJYD265115232FU",
+   "position": 32,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS08 Schwalbenschwanz Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931832193"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561887623",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988305799",
+   "title": "URS09 Reiner Wilder Teufel Weiss / Chinesische Version",
+   "sku": "CJYD265115233GT",
+   "position": 33,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS09 Reiner Wilder Teufel Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931701121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561920391",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988338567",
+   "title": "URS09 Reiner Wilder Teufel Weiss / Englische Version",
+   "sku": "CJYD265115234HS",
+   "position": 34,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS09 Reiner Wilder Teufel Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931701121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561953159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988371335",
+   "title": "URS09 Reiner Feld Teufel Rosa / Chinesische Version",
+   "sku": "CJYD265115235IR",
+   "position": 35,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS09 Reiner Feld Teufel Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931766657"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100561985927",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988404103",
+   "title": "URS09 Reiner Feld Teufel Rosa / Englische Version",
+   "sku": "CJYD265115236JQ",
+   "position": 36,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS09 Reiner Feld Teufel Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931766657"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100562018695",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988436871",
+   "title": "URS10 Fuchs Wimper Weiss / Chinesische Version",
+   "sku": "CJYD265115237KP",
+   "position": 37,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS10 Fuchs Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931242369"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100562051463",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988469639",
+   "title": "URS10 Fuchs Wimper Weiss / Englische Version",
+   "sku": "CJYD265115238LO",
+   "position": 38,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS10 Fuchs Wimper Weiss"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931242369"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100562084231",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988502407",
+   "title": "URS10 Fuchs Wimper Rosa / Chinesische Version",
+   "sku": "CJYD265115239MN",
+   "position": 39,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS10 Fuchs Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931602817"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100562116999",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68164988535175",
+   "title": "URS10 Fuchs Wimper Rosa / Englische Version",
+   "sku": "CJYD265115240NM",
+   "position": 40,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "URS10 Fuchs Wimper Rosa"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872931602817"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70100562149767",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.64"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

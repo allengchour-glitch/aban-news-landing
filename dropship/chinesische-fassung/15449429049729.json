@@ -1,0 +1,3617 @@
+{
+ "id": "gid://shopify/Product/15449429049729",
+ "title": "Rückenmassagegerät 10 Magnetpunkte 96 Nadeln",
+ "handle": "ruckenmassagegerat-10-magnetpunkte-96-nadeln-779520",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "neu",
+  "rueckenmassagegeraet",
+  "rueckhol-0907",
+  "sort-nacken-ruecken-massagegeraete",
+  "trend",
+  "video-hit",
+  "viral"
+ ],
+ "productType": "Beauty & Pflege",
+ "descriptionHtml": "<p>Der Back Massager ist ein multifunktionales Massagegerät für Nacken, Rücken, Beine, Füsse und Hände. Es besteht aus umweltfreundlichem ABS-Material, das robust, auslaufsicher und korrosionsbeständig ist. Die Kombination aus 10 Magnetpunkten und 96 Kunststoffnadeln ermöglicht eine tiefenwirksame Akupunkturmassage, die Verspannungen lindert und die Durchblutung fördert. Ideal für Fitness, Sport und Alltag.</p><h3>Das zeichnet es aus</h3><ul>\n<li>10 Magnetpunkte und 96 Nadeln für tiefenwirksame Massage</li>\n<li>Robustes ABS-Material, umweltfreundlich und korrosionsbeständig</li>\n<li>Einsatz für Nacken, Rücken, Beine, Füsse und Hände</li>\n<li>Ideal für Fitness, Sport und alltägliche Entspannung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17881091408257",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405237121",
+     "name": "Schwarz, Standard, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405269889",
+     "name": "Schwarz, Standard, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405302657",
+     "name": "Schwarz, Standard, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405335425",
+     "name": "Schwarz, Standard, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405368193",
+     "name": "Blau / Schwarz, Akupunktur, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405400961",
+     "name": "Blau / Schwarz, Akupunktur, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405433729",
+     "name": "Blau / Schwarz, Akupunktur, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405466497",
+     "name": "Blau / Schwarz, Akupunktur, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405499265",
+     "name": "Blau black-Acupuncture magnetic therapy-3English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405532033",
+     "name": "Blau black-Acupuncture magnetic therapy-3Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405564801",
+     "name": "Blau black-Acupuncture magnetic therapy-4Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405597569",
+     "name": "Blau black-Acupuncture magnetic therapy-4English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405630337",
+     "name": "Blau / Schwarz, Nackenstrecker, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405663105",
+     "name": "Blau / Schwarz, Nackenstrecker, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405695873",
+     "name": "Blau / Schwarz, Nackenstrecker, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405728641",
+     "name": "Blau / Schwarz, Nackenstrecker, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405761409",
+     "name": "Grün / Schwarz, Akupunktur, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405794177",
+     "name": "Grün / Schwarz, Akupunktur, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405826945",
+     "name": "Grün / Schwarz, Akupunktur, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405859713",
+     "name": "Grün / Schwarz, Akupunktur, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405892481",
+     "name": "Grün and black-Acupuncture magnetic therapy-3English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405925249",
+     "name": "Grün and black-Acupuncture magnetic therapy-3Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405958017",
+     "name": "Grün and black-Acupuncture magnetic therapy-4Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034405990785",
+     "name": "Grün and black-Acupuncture magnetic therapy-4English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406023553",
+     "name": "Grün / Schwarz, Nackenstrecker, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406056321",
+     "name": "Grün / Schwarz, Nackenstrecker, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406089089",
+     "name": "Grün / Schwarz, Nackenstrecker, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406121857",
+     "name": "Grün / Schwarz, Nackenstrecker, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406154625",
+     "name": "Violett / Schwarz, Akupunktur, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406187393",
+     "name": "Violett / Schwarz, Akupunktur, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406220161",
+     "name": "Violett / Schwarz, Akupunktur, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406252929",
+     "name": "Violett / Schwarz, Akupunktur, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406285697",
+     "name": "Lila black-Acupuncture magnetic therapy-3English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406318465",
+     "name": "Lila black-Acupuncture magnetic therapy-3Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406351233",
+     "name": "Lila black-Acupuncture magnetic therapy-4Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406384001",
+     "name": "Lila black-Acupuncture magnetic therapy-4English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406416769",
+     "name": "Violett / Schwarz, Nackenstrecker, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406449537",
+     "name": "Violett / Schwarz, Nackenstrecker, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406482305",
+     "name": "Violett / Schwarz, Nackenstrecker, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406515073",
+     "name": "Violett / Schwarz, Nackenstrecker, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406547841",
+     "name": "Pink / Schwarz, Akupunktur, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406580609",
+     "name": "Pink / Schwarz, Akupunktur, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406613377",
+     "name": "Pink / Schwarz, Akupunktur, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406646145",
+     "name": "Pink / Schwarz, Akupunktur, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406678913",
+     "name": "Pink black-Acupuncture magnetic therapy-3English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406711681",
+     "name": "Pink black-Acupuncture magnetic therapy-3Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406744449",
+     "name": "Pink black-Acupuncture magnetic therapy-4Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406777217",
+     "name": "Pink black-Acupuncture magnetic therapy-4English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406809985",
+     "name": "Pink / Schwarz, Nackenstrecker, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406842753",
+     "name": "Pink / Schwarz, Nackenstrecker, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406875521",
+     "name": "Pink / Schwarz, Nackenstrecker, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406908289",
+     "name": "Pink / Schwarz, Nackenstrecker, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406941057",
+     "name": "Rot / Schwarz, Akupunktur, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034406973825",
+     "name": "Rot / Schwarz, Akupunktur, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407006593",
+     "name": "Rot / Schwarz, Akupunktur, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407039361",
+     "name": "Rot / Schwarz, Akupunktur, 4 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407072129",
+     "name": "Rot black-Acupuncture magnetic therapy-3English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407104897",
+     "name": "Rot black-Acupuncture magnetic therapy-3Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407137665",
+     "name": "Rot black-Acupuncture magnetic therapy-4Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407170433",
+     "name": "Rot black-Acupuncture magnetic therapy-4English"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407203201",
+     "name": "Rot / Schwarz, Nackenstrecker, 3 Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407235969",
+     "name": "Rot / Schwarz, Nackenstrecker, 3 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407268737",
+     "name": "Rot / Schwarz, Nackenstrecker, 4 Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12034407301505",
+     "name": "Rot / Schwarz, Nackenstrecker, 4 Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/55881761751425",
+   "title": "Schwarz, Standard, 3 Englisch",
+   "sku": "CJ-CJAM122895301AZ",
+   "position": 1,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz, Standard, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035188097",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 664.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881761784193",
+   "title": "Schwarz, Standard, 3 Chinesisch",
+   "sku": "CJ-CJAM122895302BY",
+   "position": 2,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz, Standard, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035220865",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.29"
+    },
+    "measurement": {
+     "weight": {
+      "value": 590.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881761816961",
+   "title": "Schwarz, Standard, 4 Chinesisch",
+   "sku": "CJ-CJAM122895303CX",
+   "position": 3,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz, Standard, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035253633",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 590.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881761849729",
+   "title": "Schwarz, Standard, 4 Englisch",
+   "sku": "CJ-CJAM122895304DW",
+   "position": 4,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz, Standard, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035286401",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 590.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881761882497",
+   "title": "Blau / Schwarz, Akupunktur, 3 Englisch",
+   "sku": "CJ-CJAM122895321UF",
+   "position": 5,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Akupunktur, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035319169",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.25"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881761915265",
+   "title": "Blau / Schwarz, Akupunktur, 3 Chinesisch",
+   "sku": "CJ-CJAM122895322VE",
+   "position": 6,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Akupunktur, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035351937",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881761948033",
+   "title": "Blau / Schwarz, Akupunktur, 4 Chinesisch",
+   "sku": "CJ-CJAM122895323WD",
+   "position": 7,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Akupunktur, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035384705",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881761980801",
+   "title": "Blau / Schwarz, Akupunktur, 4 Englisch",
+   "sku": "CJ-CJAM122895324XC",
+   "position": 8,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Akupunktur, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035417473",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762013569",
+   "title": "Blau black-Acupuncture magnetic therapy-3English",
+   "sku": "CJ-CJAM122895325YB",
+   "position": 9,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau black-Acupuncture magnetic therapy-3English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035450241",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.37"
+    },
+    "measurement": {
+     "weight": {
+      "value": 689.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762046337",
+   "title": "Blau black-Acupuncture magnetic therapy-3Chinese",
+   "sku": "CJ-CJAM122895326ZA",
+   "position": 10,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau black-Acupuncture magnetic therapy-3Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035483009",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762079105",
+   "title": "Blau black-Acupuncture magnetic therapy-4Chinese",
+   "sku": "CJ-CJAM122895327AZ",
+   "position": 11,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau black-Acupuncture magnetic therapy-4Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035515777",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.68"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762111873",
+   "title": "Blau black-Acupuncture magnetic therapy-4English",
+   "sku": "CJ-CJAM122895328BY",
+   "position": 12,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau black-Acupuncture magnetic therapy-4English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035548545",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762144641",
+   "title": "Blau / Schwarz, Nackenstrecker, 3 Englisch",
+   "sku": "CJ-CJAM122895329CX",
+   "position": 13,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Nackenstrecker, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035581313",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762177409",
+   "title": "Blau / Schwarz, Nackenstrecker, 3 Chinesisch",
+   "sku": "CJ-CJAM122895330DW",
+   "position": 14,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Nackenstrecker, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035614081",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762210177",
+   "title": "Blau / Schwarz, Nackenstrecker, 4 Chinesisch",
+   "sku": "CJ-CJAM122895331EV",
+   "position": 15,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Nackenstrecker, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035646849",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762242945",
+   "title": "Blau / Schwarz, Nackenstrecker, 4 Englisch",
+   "sku": "CJ-CJAM122895332FU",
+   "position": 16,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau / Schwarz, Nackenstrecker, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035679617",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762275713",
+   "title": "Grün / Schwarz, Akupunktur, 3 Englisch",
+   "sku": "CJ-CJAM122895337KP",
+   "position": 17,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Akupunktur, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035712385",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762308481",
+   "title": "Grün / Schwarz, Akupunktur, 3 Chinesisch",
+   "sku": "CJ-CJAM122895338LO",
+   "position": 18,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Akupunktur, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035745153",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762341249",
+   "title": "Grün / Schwarz, Akupunktur, 4 Chinesisch",
+   "sku": "CJ-CJAM122895339MN",
+   "position": 19,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Akupunktur, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035777921",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762374017",
+   "title": "Grün / Schwarz, Akupunktur, 4 Englisch",
+   "sku": "CJ-CJAM122895340NM",
+   "position": 20,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Akupunktur, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035810689",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762406785",
+   "title": "Grün and black-Acupuncture magnetic therapy-3English",
+   "sku": "CJ-CJAM122895341OL",
+   "position": 21,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün and black-Acupuncture magnetic therapy-3English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035843457",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762439553",
+   "title": "Grün and black-Acupuncture magnetic therapy-3Chinese",
+   "sku": "CJ-CJAM122895342PK",
+   "position": 22,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün and black-Acupuncture magnetic therapy-3Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035876225",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762472321",
+   "title": "Grün and black-Acupuncture magnetic therapy-4Chinese",
+   "sku": "CJ-CJAM122895343QJ",
+   "position": 23,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün and black-Acupuncture magnetic therapy-4Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035908993",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762505089",
+   "title": "Grün and black-Acupuncture magnetic therapy-4English",
+   "sku": "CJ-CJAM122895344RI",
+   "position": 24,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün and black-Acupuncture magnetic therapy-4English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035941761",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762537857",
+   "title": "Grün / Schwarz, Nackenstrecker, 3 Englisch",
+   "sku": "CJ-CJAM122895345SH",
+   "position": 25,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Nackenstrecker, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234035974529",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762570625",
+   "title": "Grün / Schwarz, Nackenstrecker, 3 Chinesisch",
+   "sku": "CJ-CJAM122895346TG",
+   "position": 26,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Nackenstrecker, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036007297",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762603393",
+   "title": "Grün / Schwarz, Nackenstrecker, 4 Chinesisch",
+   "sku": "CJ-CJAM122895347UF",
+   "position": 27,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Nackenstrecker, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036040065",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762636161",
+   "title": "Grün / Schwarz, Nackenstrecker, 4 Englisch",
+   "sku": "CJ-CJAM122895348VE",
+   "position": 28,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün / Schwarz, Nackenstrecker, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036072833",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762668929",
+   "title": "Violett / Schwarz, Akupunktur, 3 Englisch",
+   "sku": "CJ-CJAM122895353AZ",
+   "position": 29,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Akupunktur, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036105601",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762701697",
+   "title": "Violett / Schwarz, Akupunktur, 3 Chinesisch",
+   "sku": "CJ-CJAM122895354BY",
+   "position": 30,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Akupunktur, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036138369",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762734465",
+   "title": "Violett / Schwarz, Akupunktur, 4 Chinesisch",
+   "sku": "CJ-CJAM122895355CX",
+   "position": 31,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Akupunktur, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036171137",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762767233",
+   "title": "Violett / Schwarz, Akupunktur, 4 Englisch",
+   "sku": "CJ-CJAM122895356DW",
+   "position": 32,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Akupunktur, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036203905",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762800001",
+   "title": "Lila black-Acupuncture magnetic therapy-3English",
+   "sku": "CJ-CJAM122895357EV",
+   "position": 33,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila black-Acupuncture magnetic therapy-3English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036236673",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762832769",
+   "title": "Lila black-Acupuncture magnetic therapy-3Chinese",
+   "sku": "CJ-CJAM122895358FU",
+   "position": 34,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila black-Acupuncture magnetic therapy-3Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036269441",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762865537",
+   "title": "Lila black-Acupuncture magnetic therapy-4Chinese",
+   "sku": "CJ-CJAM122895359GT",
+   "position": 35,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila black-Acupuncture magnetic therapy-4Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036302209",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.68"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762898305",
+   "title": "Lila black-Acupuncture magnetic therapy-4English",
+   "sku": "CJ-CJAM122895360HS",
+   "position": 36,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Lila black-Acupuncture magnetic therapy-4English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036334977",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762931073",
+   "title": "Violett / Schwarz, Nackenstrecker, 3 Englisch",
+   "sku": "CJ-CJAM122895361IR",
+   "position": 37,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Nackenstrecker, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036367745",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762963841",
+   "title": "Violett / Schwarz, Nackenstrecker, 3 Chinesisch",
+   "sku": "CJ-CJAM122895362JQ",
+   "position": 38,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Nackenstrecker, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036400513",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881762996609",
+   "title": "Violett / Schwarz, Nackenstrecker, 4 Chinesisch",
+   "sku": "CJ-CJAM122895363KP",
+   "position": 39,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Nackenstrecker, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036433281",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763029377",
+   "title": "Violett / Schwarz, Nackenstrecker, 4 Englisch",
+   "sku": "CJ-CJAM122895364LO",
+   "position": 40,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett / Schwarz, Nackenstrecker, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036466049",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763062145",
+   "title": "Pink / Schwarz, Akupunktur, 3 Englisch",
+   "sku": "CJ-CJAM122895369QJ",
+   "position": 41,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Akupunktur, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036498817",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763094913",
+   "title": "Pink / Schwarz, Akupunktur, 3 Chinesisch",
+   "sku": "CJ-CJAM122895370RI",
+   "position": 42,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Akupunktur, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036531585",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763127681",
+   "title": "Pink / Schwarz, Akupunktur, 4 Chinesisch",
+   "sku": "CJ-CJAM122895371SH",
+   "position": 43,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Akupunktur, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036564353",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.19"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763160449",
+   "title": "Pink / Schwarz, Akupunktur, 4 Englisch",
+   "sku": "CJ-CJAM122895372TG",
+   "position": 44,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Akupunktur, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036597121",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763193217",
+   "title": "Pink black-Acupuncture magnetic therapy-3English",
+   "sku": "CJ-CJAM122895373UF",
+   "position": 45,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink black-Acupuncture magnetic therapy-3English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036629889",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763225985",
+   "title": "Pink black-Acupuncture magnetic therapy-3Chinese",
+   "sku": "CJ-CJAM122895374VE",
+   "position": 46,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink black-Acupuncture magnetic therapy-3Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036662657",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763258753",
+   "title": "Pink black-Acupuncture magnetic therapy-4Chinese",
+   "sku": "CJ-CJAM122895375WD",
+   "position": 47,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink black-Acupuncture magnetic therapy-4Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036695425",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.68"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763291521",
+   "title": "Pink black-Acupuncture magnetic therapy-4English",
+   "sku": "CJ-CJAM122895376XC",
+   "position": 48,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink black-Acupuncture magnetic therapy-4English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036728193",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763324289",
+   "title": "Pink / Schwarz, Nackenstrecker, 3 Englisch",
+   "sku": "CJ-CJAM122895377YB",
+   "position": 49,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Nackenstrecker, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036760961",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763357057",
+   "title": "Pink / Schwarz, Nackenstrecker, 3 Chinesisch",
+   "sku": "CJ-CJAM122895378ZA",
+   "position": 50,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Nackenstrecker, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036793729",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763389825",
+   "title": "Pink / Schwarz, Nackenstrecker, 4 Chinesisch",
+   "sku": "CJ-CJAM122895379AZ",
+   "position": 51,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Nackenstrecker, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036826497",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763422593",
+   "title": "Pink / Schwarz, Nackenstrecker, 4 Englisch",
+   "sku": "CJ-CJAM122895380BY",
+   "position": 52,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink / Schwarz, Nackenstrecker, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036859265",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763455361",
+   "title": "Rot / Schwarz, Akupunktur, 3 Englisch",
+   "sku": "CJ-CJAM122895385GT",
+   "position": 53,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Akupunktur, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036892033",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763488129",
+   "title": "Rot / Schwarz, Akupunktur, 3 Chinesisch",
+   "sku": "CJ-CJAM122895386HS",
+   "position": 54,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Akupunktur, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036924801",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.2"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763520897",
+   "title": "Rot / Schwarz, Akupunktur, 4 Chinesisch",
+   "sku": "CJ-CJAM122895387IR",
+   "position": 55,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Akupunktur, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036957569",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763553665",
+   "title": "Rot / Schwarz, Akupunktur, 4 Englisch",
+   "sku": "CJ-CJAM122895388JQ",
+   "position": 56,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Akupunktur, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234036990337",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 620.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763586433",
+   "title": "Rot black-Acupuncture magnetic therapy-3English",
+   "sku": "CJ-CJAM122895389KP",
+   "position": 57,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot black-Acupuncture magnetic therapy-3English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037023105",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763619201",
+   "title": "Rot black-Acupuncture magnetic therapy-3Chinese",
+   "sku": "CJ-CJAM122895390LO",
+   "position": 58,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot black-Acupuncture magnetic therapy-3Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037055873",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763651969",
+   "title": "Rot black-Acupuncture magnetic therapy-4Chinese",
+   "sku": "CJ-CJAM122895391MN",
+   "position": 59,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot black-Acupuncture magnetic therapy-4Chinese"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037088641",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763684737",
+   "title": "Rot black-Acupuncture magnetic therapy-4English",
+   "sku": "CJ-CJAM122895392NM",
+   "position": 60,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot black-Acupuncture magnetic therapy-4English"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037121409",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.81"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763717505",
+   "title": "Rot / Schwarz, Nackenstrecker, 3 Englisch",
+   "sku": "CJ-CJAM122895393OL",
+   "position": 61,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Nackenstrecker, 3 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037154177",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763750273",
+   "title": "Rot / Schwarz, Nackenstrecker, 3 Chinesisch",
+   "sku": "CJ-CJAM122895394PK",
+   "position": 62,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Nackenstrecker, 3 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037186945",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.99"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763783041",
+   "title": "Rot / Schwarz, Nackenstrecker, 4 Chinesisch",
+   "sku": "CJ-CJAM122895395QJ",
+   "position": 63,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Nackenstrecker, 4 Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037219713",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/55881763815809",
+   "title": "Rot / Schwarz, Nackenstrecker, 4 Englisch",
+   "sku": "CJ-CJAM122895396RI",
+   "position": 64,
+   "price": "24.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot / Schwarz, Nackenstrecker, 4 Englisch"
+    }
+   ],
+   "media": {
+    "nodes": []
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55234037252481",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "16.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 650.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

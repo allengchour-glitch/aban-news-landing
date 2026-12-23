@@ -1,0 +1,155 @@
+{
+ "id": "gid://shopify/Product/15480339825025",
+ "title": "Elektrische Blasen-Ente für Badespass",
+ "handle": "elektrische-blasen-ente-fur-badespass-760512",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "gadgets",
+  "kat-kinder-baby",
+  "kinder",
+  "rc",
+  "rueckhol-0907",
+  "sort-draussen-wasser-seifenblasen",
+  "sort-kinder-baby",
+  "spielzeug",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Spass-Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><!-- ls-text-v2 --><h4>Badespass mit Blasen und Musik</h4><p>Diese elektrische Blasen-Ente ist ein Wasserspielzeug für die Badewanne. Du startest sie mit einem Klick, danach erzeugt sie fortlaufend Blasen und spielt dazu Musik. Das Spielzeug ist als Cartoon-Ente gestaltet und aus Kunststoff gefertigt. Gedacht ist es zum gemeinsamen Spielen von Eltern und Kind.</p><h4>Masse, Batterien und Auswahl</h4><p>Die Ente misst 15.5 x 9 x 18 cm und wiegt 293 g. Sie läuft mit 2 Batterien vom Typ AA, die du selbst besorgen musst, denn sie gehören nicht zum Lieferumfang. Im Paket liegt eine Ente (1 Stück) in einer Farbverpackung. Zur Auswahl stehen eine englische und eine chinesische Ausführung; was genau sich unterscheidet, ist nicht beschrieben, naheliegend ist die Sprache. Frag im Zweifel vor der Bestellung kurz bei uns nach. Zur Altersempfehlung liegt uns keine Angabe vor, kleine Kinder lässt du beim Baden deshalb nie unbeaufsichtigt.</p><!-- /ls-text-v2 -->\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17920330367361",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58597822136711",
+     "name": "englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58597822169479",
+     "name": "chinesisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67790452457863",
+   "title": "englisch",
+   "sku": "CJYD189256001AZ",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348673024385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775596126599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67790452490631",
+   "title": "chinesisch",
+   "sku": "CJYD189256002BY",
+   "position": 2,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70348672926081"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775596159367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.14"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

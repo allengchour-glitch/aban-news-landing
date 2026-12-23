@@ -1,0 +1,419 @@
+{
+ "id": "gid://shopify/Product/15480172151169",
+ "title": "Smart Micro-Strom Schlafhilfe-Uhr",
+ "handle": "smart-micro-strom-schlafhilfe-uhr-624001",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kategorie-uhr",
+  "rueckhol-0907",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese innovative Smartwatch unterstützt dich dabei, deine Schlafqualität zu verbessern. Durch den Einsatz von Mikrostrom-Technologie, die sanft über das Handgelenk abgegeben wird, fördert sie Entspannung und kann das Einschlafen erleichtern. Das Gerät ist als praktisches Handgelenk-Wearable konzipiert und bietet eine diskrete Unterstützung für einen erholsameren Schlaf. Es ist in verschiedenen Farben erhältlich und verfügt über eine Timing-Funktion, die eine individuelle Anpassung ermöglicht.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Unterstützt die Schlafqualität durch Mikrostrom-Technologie</li>\n<li>Komfortables Handgelenk-Wearable</li>\n<li>Verfügt über eine Timing-Funktion</li>\n<li>Erhältlich in Schwarz, Weiss und Pink</li>\n<li>Batteriebetrieben für flexible Nutzung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17920128582017",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58642186109319",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642186142087",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642186174855",
+     "name": "Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19628239290759",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58642186207623",
+     "name": "Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642186240391",
+     "name": "Englische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67814589464967",
+   "title": "Schwarz / Chinesische Version",
+   "sku": "CJYD229527101AZ",
+   "position": 1,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70347769053569"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803621646727",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 135.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814589497735",
+   "title": "Schwarz / Englische Version",
+   "sku": "CJYD229527102BY",
+   "position": 2,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70347769053569"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803621679495",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 135.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814589530503",
+   "title": "Weiss / Chinesische Version",
+   "sku": "CJYD229527103CX",
+   "position": 3,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70347769086337"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803621712263",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 135.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814589563271",
+   "title": "Weiss / Englische Version",
+   "sku": "CJYD229527104DW",
+   "position": 4,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70347769086337"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803621745031",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 135.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814589596039",
+   "title": "Rosa / Chinesische Version",
+   "sku": "CJYD229527105EV",
+   "position": 5,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70347769119105"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803621777799",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 135.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814589628807",
+   "title": "Rosa / Englische Version",
+   "sku": "CJYD229527106FU",
+   "position": 6,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70347769119105"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69803621810567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 135.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

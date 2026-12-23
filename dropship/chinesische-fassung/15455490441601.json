@@ -1,0 +1,392 @@
+{
+ "id": "gid://shopify/Product/15455490441601",
+ "title": "Wasserdichter Silikon-Facial-Cleaner mit Ultraschall",
+ "handle": "wasserdichter-silikon-facial-cleaner-mit-ultra-911e42",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-gesichtsreinigungsgeraete",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der wasserdichte Silikon-Facial-Cleaner mit Ultraschall ist ein effizientes Reinigungsgerät für das Gesicht. Mit drei Vibrationseinstellungen (3-Gang-Vibration) und ultraschallaktivierter Reinigungstechnologie entfernt er sanft Schmutz und Make-up. Modell 703, neue 3-Gang-Vibration, wasserdicht, in verschiedenen Farben erhältlich (grün, rosa, rot) mit chinesischer oder englischer Verpackung.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ultraschall-Vibration für tiefe Reinigung</li>\n<li>3-Gang-Vibrationseinstellungen</li>\n<li>Wasserdicht für sicheres Handling</li>\n\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17888987775361",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58678008578439",
+     "name": "Grün Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678008611207",
+     "name": "Pink Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678008643975",
+     "name": "Pink Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678008676743",
+     "name": "Rot Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678008709511",
+     "name": "Grün Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678008742279",
+     "name": "Rot Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67842888401287",
+   "title": "Grün Englisch",
+   "sku": "CJBJMRDD00148-Green English",
+   "position": 1,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883455111559"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69837978239367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 220.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842888434055",
+   "title": "Pink Englisch",
+   "sku": "CJBJMRDD00148-Pink english",
+   "position": 2,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883455144327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69837978272135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 220.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842888466823",
+   "title": "Pink Chinesisch",
+   "sku": "CJBJMRDD00148-Pink Chinese",
+   "position": 3,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69947011301761"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69837978304903",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 220.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842888499591",
+   "title": "Rot Chinesisch",
+   "sku": "CJBJMRDD00148-Red Chinese",
+   "position": 4,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883455177095"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69837978337671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 220.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842888532359",
+   "title": "Grün Chinesisch",
+   "sku": "CJBJMRDD00148-Green Chinese",
+   "position": 5,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69947011957121"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69837978370439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 87.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842888565127",
+   "title": "Rot Englisch",
+   "sku": "CJBJMRDD00148-Red English",
+   "position": 6,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rot Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883455209863"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69837978403207",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.4"
+    },
+    "measurement": {
+     "weight": {
+      "value": 220.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

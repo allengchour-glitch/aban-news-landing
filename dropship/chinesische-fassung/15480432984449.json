@@ -1,0 +1,153 @@
+{
+ "id": "gid://shopify/Product/15480432984449",
+ "title": "GPS-Armband für Senioren mit Notruffunktion",
+ "handle": "gps-armband-fur-senioren-mit-notruffunktion-610944",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "geschenkwelt-unter100",
+  "rueckhol-0907",
+  "sort-gesundheit-alltagshilfen",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses GPS-Armband wurde speziell für Erwachsene und Senioren entwickelt, um deren Sicherheit zu gewährleisten. Mit seiner vollen Kompatibilität lässt es sich nahtlos in den Alltag integrieren. Das Armband verfügt über eine integrierte Kommunikationsfunktion, die im Notfall schnelle Hilfe ermöglicht. Es ist in zwei Farbvarianten erhältlich: Schwarz mit chinesischer oder englischer Benutzeroberfläche.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Akkukapazität von 500 mAh für zuverlässige Leistung.</li>\n<li>Kompaktes Design mit den Massen 57 x 38 x 17 mm.</li>\n<li>0.96 Zoll Bildschirm für klare Anzeige.</li>\n<li>Kabellose Reichweite von 10 Metern und mehr.</li>\n<li>Intuitive Touch-Bedienung.</li>\n<li>32 MB Speicher.</li>\n<li>Keine Kamera integriert.</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17920433324417",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800174268807",
+     "name": "Schwarz chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800174301575",
+     "name": "Schwarz englische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948371607943",
+   "title": "Schwarz chinesische Version",
+   "sku": "CJZN117345501AZ",
+   "position": 1,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70349467386241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934720516487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948371640711",
+   "title": "Schwarz englische Version",
+   "sku": "CJZN117345502BY",
+   "position": 2,
+   "price": "54.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70349467386241"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934720549255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 170.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

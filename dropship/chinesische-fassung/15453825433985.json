@@ -1,0 +1,393 @@
+{
+ "id": "gid://shopify/Product/15453825433985",
+ "title": "Elektro-Heizwimpernwickler",
+ "handle": "elektro-heizwimpernwickler-611300",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "gmc-sync-1511",
+  "kosmetik",
+  "makeup",
+  "rueckhol-0907",
+  "sort-makeuptools",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Make-up",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der Elektro-Heizwimpernwickler sorgt mit seiner elektrischen Heizfunktion für perfekt geformte Wimpern. Er ist für alle Nutzer geeignet und besteht aus strapazierfähigem Kunststoff. Verfügbare Farboptionen: Cremeweiss, Maca-Rosa, Vanille-Apfelrosen in chinesischer oder englischer Verpackung.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Elektrische Heizung für präzise Wimpernform</li>\n<li>Geeignet für alle Menschen</li>\n<li>Verfügt über mehrere Farb- und Verpackungsoptionen</li>\n<li>Kommt mit Datenkabel und Anleitung</li>\n<li>Kunststoffmaterial für Langlebigkeit</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 80 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17886713086337",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848041959815",
+     "name": "Chinesische Verpackung Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848041992583",
+     "name": "Chinesische Verpackung Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848042025351",
+     "name": "Chinesische Verpackung Aprikose"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848042058119",
+     "name": "Englische Verpackung Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848042090887",
+     "name": "Englische Verpackung Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848042123655",
+     "name": "Englische Verpackung Aprikose"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122363429255",
+   "title": "Chinesische Verpackung Weiss",
+   "sku": "CJYD237590101AZ",
+   "position": 1,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Chinesische Verpackung Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69927008960897"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057779822983",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122363462023",
+   "title": "Chinesische Verpackung Rosa",
+   "sku": "CJYD237590102BY",
+   "position": 2,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Chinesische Verpackung Rosa"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69927008764289"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057779855751",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122363494791",
+   "title": "Chinesische Verpackung Aprikose",
+   "sku": "CJYD237590103CX",
+   "position": 3,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Chinesische Verpackung Aprikose"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77958634078599"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057779888519",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122363527559",
+   "title": "Englische Verpackung Weiss",
+   "sku": "CJYD237590104DW",
+   "position": 4,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Englische Verpackung Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69927008731521"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057779921287",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122363560327",
+   "title": "Englische Verpackung Rosa",
+   "sku": "CJYD237590105EV",
+   "position": 5,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Englische Verpackung Rosa"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69927008797057"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057779954055",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122363593095",
+   "title": "Englische Verpackung Aprikose",
+   "sku": "CJYD237590106FU",
+   "position": 6,
+   "price": "21.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Englische Verpackung Aprikose"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69927008862593"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70057779986823",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "13.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 100.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

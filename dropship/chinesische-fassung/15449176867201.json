@@ -1,0 +1,295 @@
+{
+ "id": "gid://shopify/Product/15449176867201",
+ "title": "Porenreiniger mit Wasserkreislauf",
+ "handle": "porenreiniger-mit-wasserkreislauf-669184",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-porenreiniger-mitesser",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses Beauty-Instrument reinigt deine Haut porentief. Es entfernt effektiv Mitesser, Whiteheads, Make-up-Rückstände und überschüssiges Hautfett. Gleichzeitig versorgt es die Haut mit Feuchtigkeit und Nährstoffen, indem es verschiedene Flüssigkeiten wie Reinigungs- oder Essenzwasser einarbeitet. Für eine umfassende Gesichtsreinigung und Pflege.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Tiefenreinigung der Haut</li>\n<li>Entfernt Mitesser und Whiteheads</li>\n<li>Entfernt Make-up und überschüssiges Öl</li>\n<li>Spendet Feuchtigkeit und pflegt die Haut</li>\n<li>Kompatibel mit warmem Wasser, Reinigungslösung, Toner und mehr</li>\n<li>Inklusive 6 Saugköpfe für verschiedene Anwendungen</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880759107969",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756949016967",
+     "name": "X13A"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756949049735",
+     "name": "X19"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19643679768967",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756949082503",
+     "name": "Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756949115271",
+     "name": "Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874544877959",
+   "title": "X13A / Chinesisch",
+   "sku": "CJJT190566401AZ",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "X13A"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69867619811713"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891267690887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 175.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874544910727",
+   "title": "X13A / Englisch",
+   "sku": "CJJT190566402BY",
+   "position": 2,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "X13A"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69867619811713"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891267723655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.06"
+    },
+    "measurement": {
+     "weight": {
+      "value": 175.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874544943495",
+   "title": "X19 / Chinesisch",
+   "sku": "CJJT190566403CX",
+   "position": 3,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "X19"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69867619877249"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891267756423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 175.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874544976263",
+   "title": "X19 / Englisch",
+   "sku": "CJJT190566404DW",
+   "position": 4,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "X19"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69867619877249"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891267789191",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 175.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

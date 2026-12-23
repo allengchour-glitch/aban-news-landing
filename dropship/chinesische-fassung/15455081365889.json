@@ -1,0 +1,511 @@
+{
+ "id": "gid://shopify/Product/15455081365889",
+ "title": "Silikon-Schalldusche fürs Gesicht",
+ "handle": "silikon-schalldusche-furs-gesicht-f9faea",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-gesichtsreinigungsgeraete"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<p>Die Silikon-Schalldusche fürs Gesicht vereint Ultraschalltechnologie und wasserdichte Funktion. Mit 5 Stufen und USB-/Induktions-Ladung reinigt sie sanft und effizient. Das Gerät ist für Erwachsene aller Altersgruppen geeignet.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ultraschall-Vibration für tiefere Reinigung</li>\n<li>Wasserdicht (Schutzklasse 7)</li>\n<li>5 Stufen für individuelle Anpassung</li>\n<li>Material: ABS-Kunststoff und Silikon</li>\n<li>Ladung via USB oder Induktion</li>\n<li>Batterie: Lithium-Polymer 200 mAh</li>\n<li>Ladezeit: 3 Stunden, bis zu 130x nutzbar</li>\n<li>1-jährige Garantie</li>\n<li>Verfügbare Farben: Rot, Blau, Pink, Schwarz</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17888485015937",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107112833",
+     "name": "Blau-Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107145601",
+     "name": "Blau, Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107178369",
+     "name": "Schwarz-Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107211137",
+     "name": "Schwarz, Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107243905",
+     "name": "Pink-Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107276673",
+     "name": "Rosarot-Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107309441",
+     "name": "Rosenrot, Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12316107342209",
+     "name": "Pink-Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56068456579457",
+   "title": "Blau-Englisch",
+   "sku": "CJ-CJBJMRDD00195-Blue-English",
+   "position": 1,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau-Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338037127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397541761",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56068456612225",
+   "title": "Blau, Chinesisch",
+   "sku": "CJ-CJBJMRDD00195-Blue-Chinese",
+   "position": 2,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau, Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338037127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397574529",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56068456644993",
+   "title": "Schwarz-Englisch",
+   "sku": "CJ-CJBJMRDD00195-Black-English",
+   "position": 3,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz-Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338069895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397607297",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56068456677761",
+   "title": "Schwarz, Chinesisch",
+   "sku": "CJ-CJBJMRDD00195-Black-Chinese",
+   "position": 4,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz, Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338069895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397640065",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56068456710529",
+   "title": "Pink-Chinese",
+   "sku": "CJ-CJBJMRDD00195-Pink-Chinese",
+   "position": 5,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink-Chinese"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338102663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397672833",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56068456743297",
+   "title": "Rosarot-Englisch",
+   "sku": "CJ-CJBJMRDD00195-Rose Red-English",
+   "position": 6,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosarot-Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338135431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397705601",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56068456776065",
+   "title": "Rosenrot, Chinesisch",
+   "sku": "CJ-CJBJMRDD00195-Rose Red-Chinese",
+   "position": 7,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosenrot, Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338135431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397738369",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56068456808833",
+   "title": "Pink-Englisch",
+   "sku": "CJ-CJBJMRDD00195-Pink-English",
+   "position": 8,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Pink-Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77452338102663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55424397771137",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.65"
+    },
+    "measurement": {
+     "weight": {
+      "value": 320.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,153 @@
+{
+ "id": "gid://shopify/Product/15449453298049",
+ "title": "Elektrischer Augenmassagegerät",
+ "handle": "elektrischer-augenmassagegerat-852672",
+ "status": "ACTIVE",
+ "tags": [
+  "augenmassagegeraet",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "rueckhol-0907",
+  "sort-augenmassagegeraete",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Das elektrische Augenmassagegerät ist ein innovatives Produkt, das für die allgemeine Anwendung geeignet ist. Es verfügt über eine vibrations- und magnetbasierte Massagefunktion.</p>\n<h3>Das zeichnet es aus</h3>\n<ul>\n<li>Aufladbar mit einer Ladezeit von 3 Stunden</li>\n<li>200 mAh Batterie</li>\n<li>Material: ABS</li>\n<li>Abmessungen: 170 x 65 x 105 mm</li>\n<li>Mehrsprachige Anleitung (Chinesisch, Englisch)</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17881125028225",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58745871729031",
+     "name": "Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58745871761799",
+     "name": "Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67871813403015",
+   "title": "Chinesisch",
+   "sku": "CJJT204367001AZ",
+   "position": 1,
+   "price": "17.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872693248385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888507740551",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 230.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67871813435783",
+   "title": "Englisch",
+   "sku": "CJJT204367002BY",
+   "position": 2,
+   "price": "17.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69872693248385"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69888507773319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.48"
+    },
+    "measurement": {
+     "weight": {
+      "value": 230.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

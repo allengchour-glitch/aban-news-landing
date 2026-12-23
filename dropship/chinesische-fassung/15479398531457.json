@@ -1,0 +1,397 @@
+{
+ "id": "gid://shopify/Product/15479398531457",
+ "title": "Mini In-Ear Bluetooth-Kopfhörer",
+ "handle": "mini-in-ear-bluetooth-kopfhorer-638800",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kopfhoerer",
+  "rueckhol-0907",
+  "sort-kopfhoerer-audio",
+  "sort-kopfhoerer-in-ear",
+  "sort-kopfhoerer-kabellos-bluetooth",
+  "sort-kopfhoerer-ohrhoerer",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese kabellosen In-Ear-Kopfhörer bieten dir Bewegungsfreiheit und klaren Klang. Mit einer Übertragungsdistanz von bis zu 10 Metern geniesst du deine Musik oder Anrufe ohne Unterbrechung. Das leichte Kunststoffdesign sorgt für einen angenehmen Tragekomfort, während die digitale Anzeige stets über den aktuellen Status informiert. Wähle aus verschiedenen Farben, um deinen persönlichen Stil zu unterstreichen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kabellose Verbindung via Bluetooth (10 Meter Reichweite)</li>\n<li>Akkulaufzeit von 4 bis 8 Stunden</li>\n<li>Unterstützt Musikwiedergabe und Anruffunktion</li>\n<li>Digitales Display und geringe Latenz für Gaming</li>\n\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17919191253377",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58677382775175",
+     "name": "SK19 Schwarz Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677382807943",
+     "name": "SK19 Weiss Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677382840711",
+     "name": "SK19 Hautfarbe Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677382873479",
+     "name": "SK19 Schwarz Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677382906247",
+     "name": "SK19 Weiss Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58677382939015",
+     "name": "SK19 Hautfarbe Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67842097250695",
+   "title": "SK19 Schwarz Chinesisch",
+   "sku": "CJYP301519901AZ",
+   "position": 1,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SK19 Schwarz Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883214954887"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836745769351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 84.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842097283463",
+   "title": "SK19 Weiss Chinesisch",
+   "sku": "CJYP301519902BY",
+   "position": 2,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SK19 Weiss Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883214987655"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836745802119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 84.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842097316231",
+   "title": "SK19 Hautfarbe Chinesisch",
+   "sku": "CJYP301519903CX",
+   "position": 3,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SK19 Hautfarbe Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883215020423"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836745834887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 84.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842097348999",
+   "title": "SK19 Schwarz Englisch",
+   "sku": "CJYP301519904DW",
+   "position": 4,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SK19 Schwarz Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883215053191"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836745867655",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 84.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842097381767",
+   "title": "SK19 Weiss Englisch",
+   "sku": "CJYP301519905EV",
+   "position": 5,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SK19 Weiss Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883215085959"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836745900423",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 84.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67842097414535",
+   "title": "SK19 Hautfarbe Englisch",
+   "sku": "CJYP301519906FU",
+   "position": 6,
+   "price": "16.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SK19 Hautfarbe Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77883215118727"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69836745933191",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "8.27"
+    },
+    "measurement": {
+     "weight": {
+      "value": 84.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

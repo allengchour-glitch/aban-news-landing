@@ -1,0 +1,211 @@
+{
+ "id": "gid://shopify/Product/15449124995457",
+ "title": "Ultraschall-Hautreiniger gegen Mitesser",
+ "handle": "ultraschall-hautreiniger-gegen-mitesser-645000",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haarstyling",
+  "pflege",
+  "rueckhol-0907",
+  "sort-porenreiniger-mitesser"
+ ],
+ "productType": "Beauty-Tools",
+ "descriptionHtml": "<p>Dieser Ultraschall-Hautreiniger ist ein vielseitiges Beauty-Gerät für die Tiefenreinigung und Hautpflege. Er ist für alle Hauttypen geeignet – ob ölig, trocken, sensibel, Mischhaut oder zu Unreinheiten neigend. Das Gerät hilft, Mitesser zu entfernen und die Poren gründlich zu reinigen. Es bietet feuchtigkeitsspendende Eigenschaften und unterstützt die Hautverjüngung für ein glatteres Hautbild. Die Vibrationsmassage wirkt dabei angenehm belebend.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Vibrationsmassage für eine effektive Reinigung</li>\n<li>Fördert die Tiefenreinigung und spendet Feuchtigkeit</li>\n<li>Unterstützt die Reinigung bei Hautunreinheiten</li>\n<li>Belebende Vibrationsmassage</li>\n<li>Geeignet für alle Hauttypen</li>\n<li>Hergestellt aus rostfreiem Stahl</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17880692621697",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12312858067329",
+     "name": "C10, Vollversion Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12312858100097",
+     "name": "C10, Vollversion Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12312858132865",
+     "name": "EMS peeling machine"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/56065669792129",
+   "title": "C10, Vollversion Chinesisch",
+   "sku": "CJ-CJYD254751501AZ",
+   "position": 1,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "C10, Vollversion Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69866768204161"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55421602759041",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 180.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56065669824897",
+   "title": "C10, Vollversion Englisch",
+   "sku": "CJ-CJYD254751502BY",
+   "position": 2,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "C10, Vollversion Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69866768171393"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55421602791809",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.11"
+    },
+    "measurement": {
+     "weight": {
+      "value": 180.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/56065669857665",
+   "title": "EMS peeling machine",
+   "sku": "CJ-CJYD254751503CX",
+   "position": 3,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "EMS peeling machine"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69866768236929"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/55421602824577",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.56"
+    },
+    "measurement": {
+     "weight": {
+      "value": 180.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

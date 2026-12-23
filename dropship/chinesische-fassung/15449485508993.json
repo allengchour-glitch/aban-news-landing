@@ -1,0 +1,276 @@
+{
+ "id": "gid://shopify/Product/15449485508993",
+ "title": "Überwachungskamera mit Lampenkopf",
+ "handle": "uberwachungskamera-mit-lampenkopf-600800",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kamera",
+  "rueckhol-0907",
+  "sort-smart-home-gadgets",
+  "sort-ueberwachungskameras",
+  "such-kamera",
+  "tech",
+  "ueberwachungskamera",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese Überwachungskamera ist ideal für die Innenüberwachung. Sie verfügt über eine hohe Auflösung von bis zu 6 Millionen Pixeln und eine horizontale Auflösung von 480 TVL.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Hohe Auflösung von bis zu 6 Millionen Pixeln (Chinesisch/Englisch)</li>\n<li>IP65-Schutz gegen Wasser und Staub</li>\n<li>Spannung: 110-220V</li>\n<li>Objektiv: 3.6mm, Apertur: F1.0</li>\n<li>Material: ABS-Kunststoff</li>\n<li>Sprachinterkom</li>\n</ul>\n\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17881163628929",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58756444586375",
+     "name": "Dualkamera Chinese 4 million"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756444619143",
+     "name": "Dualkamera English 4 million"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756444651911",
+     "name": "Dualkamera Chinese 6 million"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58756444684679",
+     "name": "Dualkamera English 6 million"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67874410496391",
+   "title": "Dualkamera Chinese 4 million",
+   "sku": "CJYD209697202BY",
+   "position": 1,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Dualkamera Chinese 4 million"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69873450516865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891133309319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 330.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874410529159",
+   "title": "Dualkamera English 4 million",
+   "sku": "CJYD209697203CX",
+   "position": 2,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Dualkamera English 4 million"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69873450516865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891133342087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 330.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874410561927",
+   "title": "Dualkamera Chinese 6 million",
+   "sku": "CJYD209697204DW",
+   "position": 3,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Dualkamera Chinese 6 million"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69873450516865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891133374855",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 330.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67874410594695",
+   "title": "Dualkamera English 6 million",
+   "sku": "CJYD209697205EV",
+   "position": 4,
+   "price": "29.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Dualkamera English 6 million"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/69873450516865"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69891133407623",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.82"
+    },
+    "measurement": {
+     "weight": {
+      "value": 330.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,328 @@
+{
+ "id": "gid://shopify/Product/15412306215297",
+ "title": "Augenmassagegerät mit Wärme & Musik – Bluetooth, faltbar",
+ "handle": "augenmassagegerat-mit-warme-musik-bluetooth-faltbar-gegen-mude-augen",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "augenmassagegeraet",
+  "beauty",
+  "bild-ok",
+  "cj-real",
+  "dropship",
+  "gadget",
+  "muede",
+  "neu",
+  "sort-augenmassagegeraete",
+  "varianten-nachgezogen-1025",
+  "waerme",
+  "wellness"
+ ],
+ "productType": "Wellness & Spa",
+ "descriptionHtml": "<p class=\"ls-liefer\" data-tier=\"direkt\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Lieferzeit</strong> Schweiz: <strong>10–20 Werktage</strong> <span style=\"opacity:.7;\">· Direktversand ab Lieferantenlager · Versand nur in die Schweiz und nach Liechtenstein</span></p>\n<!-- ls-var-v1 --><!-- ls-text-v2 --><p>Das Augenmassagegerät kombiniert Wärme und Luftdruck mit Vibration und einer Musikfunktion mit Bluetooth. Es ist faltbar und gönnt deinen Augen eine kleine Auszeit.</p><h4>Ausstattung</h4><p>Das Gehäuse besteht aus ABS, auf der Innenseite sitzt Proteinleder. Der eingebaute Lithium-Akku hält 1 bis 3 Stunden. Eine KI-Sprachsteuerung unterstützt das Gerät nicht. Die Farbe ist Weiss.</p><h4>Sprache und Lieferumfang</h4><p>Bei der Auswahl entscheidest du dich für Englisch oder Chinesisch. Im Lieferumfang sind das Augenmassagegerät, eine Farbbox, eine Bedienungsanleitung und ein Datenkabel enthalten.</p><!-- /ls-text-v2 -->\n<div class=\"ls-produktdetails\">\n<h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 200 g – 600 g (je nach Variante)</li>\n<li>\n<strong>Stromversorgung:</strong> Lithium-Akku</li>\n</ul>\n</div>\n<p>👉 Passt dazu: <a href=\"/collections/wellness-selfcare\">🧘 Wellness &amp; Selfcare</a> · <a href=\"/collections/beauty-geraete\">💆 Beauty-Geräte &amp; Haarentfernung</a></p><!-- ls-fakten-v1 --><div class=\"ls-fakten\" style=\"margin:16px 0;\">\n<h4>Technische Daten</h4>\n<table style=\"border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;\">\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Farbe</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Weiss</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Zielgruppe</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Allgemeinheit</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Futter</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Proteinleder</td>\n</tr>\n<tr>\n<th style=\"text-align:left;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #ece7de;width:38%;vertical-align:top;\">Akku</th>\n<td style=\"padding:6px 0;border-bottom:1px solid #ece7de;\">Lithium Batterie</td>\n</tr>\n</table>\n<h4>Lieferumfang</h4>\n<ul>\n<li>1 Augenmassagegerät</li>\n<li>1 Farbbox</li>\n<li>1 Bedienungsanleitung</li>\n<li>1 Datenkabel</li>\n</ul>\n<p style=\"font-size:12px;opacity:.7;margin-top:10px;\">Angaben aus dem Datenblatt des Lieferanten. Kleine Abweichungen bei Mass und Farbe sind möglich.</p>\n</div><!-- /ls-fakten-v1 -->",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17837369328001",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800211329415",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800211362183",
+     "name": "Set 1"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800211394951",
+     "name": "Set 2"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649477771655",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800211427719",
+     "name": "Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800211460487",
+     "name": "Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948417712519",
+   "title": "Weiss / Chinesisch",
+   "sku": "CJJT290442101AZ",
+   "position": 1,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949924409735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934766621063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 230.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948417745287",
+   "title": "Weiss / Englisch",
+   "sku": "CJJT290442102BY",
+   "position": 2,
+   "price": "44.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949924409735"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934766653831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "20.62"
+    },
+    "measurement": {
+     "weight": {
+      "value": 230.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948417778055",
+   "title": "Set 1 / Englisch",
+   "sku": "CJJT290442104DW",
+   "position": 3,
+   "price": "46.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 1"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949924442503"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934766686599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.69"
+    },
+    "measurement": {
+     "weight": {
+      "value": 262.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948417810823",
+   "title": "Set 2 / Englisch",
+   "sku": "CJJT290442106FU",
+   "position": 4,
+   "price": "46.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Set 2"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949924475271"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934766719367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.71"
+    },
+    "measurement": {
+     "weight": {
+      "value": 263.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": [
+  {
+   "key": "title",
+   "value": "Appareil de massage oculaire avec chaleur & musique – Bluetooth, pliable, contre les yeux fatigués",
+   "outdated": true
+  },
+  {
+   "key": "body_html",
+   "value": "<p class=\"ls-liefer\" data-tier=\"china\" style=\"background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;\">📦 <strong>Délai de livraison</strong> Suisse: <strong>10–20 jours ouvrables</strong> <span style=\"opacity:.7;\">· Expédition directe depuis l'entrepôt du fournisseur · Expédition uniquement en Suisse</span></p>\n<p><strong>Détente pour les yeux fatigués.</strong> L'appareil de massage oculaire combine une pression d'air douce, de la chaleur et des vibrations avec une musique apaisante – idéal après de longues journées devant l'écran, contre les tensions et pour un meilleur sommeil.</p>\n<ul>\n<li>💆 <strong>Massage par pression d'air + chaleur</strong> – soulage les tensions</li>\n<li>🎵 <strong>Musique intégrée via Bluetooth</strong> – pour se détendre</li>\n<li>🔋 <strong>Sans fil</strong> – Batterie pour 1 à 3 heures</li>\n<li>🧳 <strong>Pliable</strong> – peu encombrant pour les voyages &amp; le bureau</li>\n<li>😌 Parfait contre les yeux fatigués &amp; pour un meilleur sommeil</li>\n</ul>\n<p><em></em></p>\n\n<!--xsell--><div class=\"ls-produktdetails\">\n<h4>Détails du produit</h4>\n<ul>\n<li>\n<strong>Matériau:</strong> Plastique</li>\n<li>\n<strong>Poids:</strong> env. 200 g – 600 g (selon la variante)</li>\n<li>\n<strong>Alimentation:</strong> Batterie au lithium</li>\n</ul>\n</div>\n<p>👉 S'accorde avec : <a href=\"/collections/wellness-selfcare\">🧘 Bien-être &amp; Soins personnels</a> · <a href=\"/collections/beauty-geraete\">💆 Appareils de beauté &amp; Épilation</a></p>",
+   "outdated": true
+  },
+  {
+   "key": "product_type",
+   "value": "Bien-être & Spa",
+   "outdated": false
+  },
+  {
+   "key": "meta_title",
+   "value": "Appareil de massage oculaire avec chaleur & musique | LuxeStyle CH",
+   "outdated": true
+  },
+  {
+   "key": "meta_description",
+   "value": "Appareil de massage oculaire pliable avec chaleur, acupression & musique Bluetooth – détend les yeux fatigués. Boutique suisse · -10% avec WELCOME10.",
+   "outdated": true
+  }
+ ]
+}

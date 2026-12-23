@@ -1,0 +1,1289 @@
+{
+ "id": "gid://shopify/Product/15453769761153",
+ "title": "Magnetische Camellien-Wimpern",
+ "handle": "magnetische-camellien-wimpern-600500",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "kosmetik",
+  "makeup",
+  "mengenrabatt-a",
+  "rueckhol-0907",
+  "sort-kuenstliche-wimpern",
+  "sort-magnetische-wimpern",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Make-up",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese magnetischen Wimpern bieten eine einfache und schonende Möglichkeit, das eigene Wimpernbild zu verbessern. Sie sind ideal für den täglichen Gebrauch oder besondere Anlässe.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Magnetische Befestigung für einfachen und sicheren Halt</li>\n<li>Integrierte Wimpern für ein natürliches Aussehen</li>\n<li>Camellien-Design für eine feminine Note</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 65 g</li>\n<li>\n<strong>Masse:</strong> 26mm</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17886638637441",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781381511",
+     "name": "SW01 SUNFLOWER Wimpern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781414279",
+     "name": "SW02 Comic Wimpern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781447047",
+     "name": "SW03 Kamelie"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781479815",
+     "name": "SW04 Kleiner Teufel Wimpern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781512583",
+     "name": "SW05 Reines Verlangen Wimpern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781545351",
+     "name": "SW06 Solar Wimpern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781578119",
+     "name": "SW07 Barbie Wimpern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781610887",
+     "name": "SW08 Schwalbenschwanz Wimpern"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781643655",
+     "name": "SW09 Rein Wild Kleiner Teufel"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781676423",
+     "name": "SW10 Fuchs Wimpern"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19639956767111",
+   "name": "Farbe",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781709191",
+     "name": "Englisches Handbuch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58709781741959",
+     "name": "Chinesisches Handbuch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67866382696839",
+   "title": "SW01 SUNFLOWER Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099801AZ",
+   "position": 1,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW01 SUNFLOWER Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457330055"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972340615",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382729607",
+   "title": "SW01 SUNFLOWER Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099802BY",
+   "position": 2,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW01 SUNFLOWER Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457330055"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972373383",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382762375",
+   "title": "SW02 Comic Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099803CX",
+   "position": 3,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW02 Comic Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457362823"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972406151",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382795143",
+   "title": "SW02 Comic Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099804DW",
+   "position": 4,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW02 Comic Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457362823"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972438919",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382827911",
+   "title": "SW03 Kamelie / Englisches Handbuch",
+   "sku": "CJYD243099805EV",
+   "position": 5,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW03 Kamelie"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457395591"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972471687",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382860679",
+   "title": "SW03 Kamelie / Chinesisches Handbuch",
+   "sku": "CJYD243099806FU",
+   "position": 6,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW03 Kamelie"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457395591"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972504455",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382893447",
+   "title": "SW04 Kleiner Teufel Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099807GT",
+   "position": 7,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW04 Kleiner Teufel Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457428359"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972537223",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382926215",
+   "title": "SW04 Kleiner Teufel Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099808HS",
+   "position": 8,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW04 Kleiner Teufel Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457428359"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972569991",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382958983",
+   "title": "SW05 Reines Verlangen Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099809IR",
+   "position": 9,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW05 Reines Verlangen Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457461127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972602759",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866382991751",
+   "title": "SW05 Reines Verlangen Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099810JQ",
+   "position": 10,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW05 Reines Verlangen Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457461127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972635527",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383024519",
+   "title": "SW06 Solar Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099811KP",
+   "position": 11,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW06 Solar Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457493895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972668295",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383057287",
+   "title": "SW06 Solar Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099812LO",
+   "position": 12,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW06 Solar Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457493895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972701063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383090055",
+   "title": "SW07 Barbie Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099813MN",
+   "position": 13,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW07 Barbie Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457526663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972733831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383122823",
+   "title": "SW07 Barbie Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099814NM",
+   "position": 14,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW07 Barbie Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457526663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972766599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383155591",
+   "title": "SW08 Schwalbenschwanz Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099815OL",
+   "position": 15,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW08 Schwalbenschwanz Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457559431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972799367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383188359",
+   "title": "SW08 Schwalbenschwanz Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099816PK",
+   "position": 16,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW08 Schwalbenschwanz Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457559431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972832135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383221127",
+   "title": "SW09 Rein Wild Kleiner Teufel / Englisches Handbuch",
+   "sku": "CJYD243099817QJ",
+   "position": 17,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW09 Rein Wild Kleiner Teufel"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457592199"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972864903",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383253895",
+   "title": "SW09 Rein Wild Kleiner Teufel / Chinesisches Handbuch",
+   "sku": "CJYD243099818RI",
+   "position": 18,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW09 Rein Wild Kleiner Teufel"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457592199"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972897671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383286663",
+   "title": "SW10 Fuchs Wimpern / Englisches Handbuch",
+   "sku": "CJYD243099819SH",
+   "position": 19,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW10 Fuchs Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457624967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972930439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67866383319431",
+   "title": "SW10 Fuchs Wimpern / Chinesisches Handbuch",
+   "sku": "CJYD243099820TG",
+   "position": 20,
+   "price": "15.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "SW10 Fuchs Wimpern"
+    },
+    {
+     "name": "Farbe",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77906457624967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69882972963207",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "7.12"
+    },
+    "measurement": {
+     "weight": {
+      "value": 85.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}
