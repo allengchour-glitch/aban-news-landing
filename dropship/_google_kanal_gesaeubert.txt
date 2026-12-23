@@ -163,3 +163,4 @@ gid://shopify/Product/16775649755527	rauchzubehoer	Keramik-Zigarrenascher · tra
 gid://shopify/Product/16806275154311	rauchzubehoer	Metall-Tabakspitze mit Griff
 gid://shopify/Product/16812017451399	rauchzubehoer	Wiederaufladbares Sturmfeuerzeug mit Uhr
 gid://shopify/Product/16812174442887	rauchzubehoer	Elektronisches Lichtbogen-Feuerzeug aus Metall
+gid://shopify/Product/16825199886727	rauchzubehoer	Elektrisches USB-Feuerzeug mit Ringhalter

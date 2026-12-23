@@ -7615,3 +7615,8 @@ luftblaser-mit-temperaturregelung-0928a1	gesetzt-2
 mini-nahschneider-1dd590	gesetzt-4
 hals-und-rucken-massager-ddc0ef	gesetzt-3
 mechanische-gaming-maus-3b96c5	gesetzt-3
+farbige-luftentfeuchter-4f3aa6	gesetzt-2
+quarz-wanduhr-mit-gegenlaufigen-zeigern-f40a1b	gesetzt-2
+elektrische-muckenklatsche-058a7f	gesetzt-8
+ergonomische-vertikalmaus-c9027e	gesetzt-2
+smart-turschloss-0e78cb	gesetzt-3
