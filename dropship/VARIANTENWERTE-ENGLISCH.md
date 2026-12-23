@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **27'043**
-- Optionen mit englischen Werten (Kandidaten): 975
+- Produkte gesehen: **27'643**
+- Optionen mit englischen Werten (Kandidaten): 986
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'928
+- Werte mit unbekanntem Wort (unverändert): 2'949
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 23
 - übersprungen «kleidungsstueck-im-wert»: 19
@@ -147,5 +147,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 89, `french` 84, `size` 65, `light` 54, `high` 48, `one` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `cherry` 43, `shell` 43, `elegant` 42, `carbon` 40, `⟨satzbau:nomen-nomen⟩` 38, `chain` 37, `space` 33, `core` 32, `tc` 31, `powder` 30, `fabric` 30, `li` 30, `four` 29, `⟨satzbau:nomen-vor-farbe⟩` 29, `color` 28, `bicolor` 28, `basic` 26, `gel` 26, `stickers` 26, `of` 25, `happy` 25, `end` 25, `decoration` 24, `tea` 24, `opp` 24, `you` 24, `eyelashes` 23, `two` 22, `avocado` 20, `inner` 20, `oxford` 20, `dark` 19, `lotus` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `diamond` 19, `sunflower` 18, `full` 18, `blossom` 18, `line` 18, `waist` 18, `sky` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `love` 16, `the` 16, `rain` 16, `starlight` 15, `no` 15, `lamb` 15, `rabbit` 15
+`⟨satzbau:adjektiv-vor-nomen⟩` 90, `french` 84, `size` 65, `light` 54, `high` 48, `one` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `elegant` 43, `cherry` 43, `shell` 43, `carbon` 40, `⟨satzbau:nomen-nomen⟩` 38, `chain` 37, `space` 33, `core` 32, `four` 31, `powder` 31, `tc` 31, `fabric` 30, `li` 30, `⟨satzbau:nomen-vor-farbe⟩` 29, `inner` 29, `color` 28, `bicolor` 28, `of` 27, `basic` 26, `gel` 26, `stickers` 26, `opp` 25, `happy` 25, `end` 25, `decoration` 24, `tea` 24, `you` 24, `eyelashes` 23, `two` 22, `lotus` 20, `avocado` 20, `oxford` 20, `dark` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `diamond` 19, `sunflower` 18, `full` 18, `blossom` 18, `line` 18, `waist` 18, `sky` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `love` 16, `the` 16, `rain` 16, `starlight` 15, `no` 15, `lamb` 15, `rabbit` 15
 
