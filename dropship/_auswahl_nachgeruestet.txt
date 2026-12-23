@@ -5789,3 +5789,5 @@
 16822523101575	Farbe:7:7	2026-12-23	plusch-umhangetasche-608500
 16822520349063	Ausführung:2:2+ki	2026-12-23	motorrad-satteltasche-braun-988992
 16822519005575	Grösse:10:10	2026-12-23	ring-aus-wolframstahl-160384
+16822518579591	Farbe:7:7	2026-12-23	umhangetasche-im-querformat-aus-pu-637600
+16822516875655	stecker-eu	2026-12-23	nagelfrase-mit-staubabsaugung-2-in-1-5f03e8
