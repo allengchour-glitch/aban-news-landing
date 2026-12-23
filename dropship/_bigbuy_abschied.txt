@@ -357,3 +357,5 @@ gid://shopify/Product/16825726337415	Wandmontierbarer Abfalleimer mit Schwingdec
 gid://shopify/Product/16825853968775	Magnetische Gesichtsmaske mit Spatel und Applikator
 gid://shopify/Product/16825938477447	Gesichtsmaske im eiförmigen Tiegel
 gid://shopify/Product/16826253181319	Gesichtsmassagegerät mit LED-Licht und Display
+gid://shopify/Product/16828778774919	Maniküreset aus Edelstahl mit Etui · 12-teilig
+gid://shopify/Product/16828924330375	Wandhalterung für Überwachungskamera

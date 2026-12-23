@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-23 · 🔁 Neuer Container 12:12 UTC: /tmp leer, alles wieder da
+Motoren starteten über den Hook selbst (4 CJ-Runner, Aufseher). Von Hand nötig: tesseract nachinstalliert, Fortura-Zugang aus der Zugangsmail (`dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md`), Feed 21'005 Zeilen; der erste Abruf gleich nach dem Schreiben lieferte 0 Zeilen, der zweite nach 20 s ging. Weg sind Suchkopien und Kontaktbögen in /tmp (`/tmp/gd/bau.py` für die Google-Daten-Runde ist neu zu schreiben).
+
 ## 2026-12-23 · 📊 Google-Daten-Runde: GA4-Grenze in der Bot-Welle, 5 Sperrbilder, leeres Hauptbild
 - **GA4 «unklar» trotz richtiger Zahlen:** die Zeilen werden maschinell übernommen (Sekunden und Warenkörbe stimmen exakt), aber die geschätzte Sitzungssumme wich bei 99'391 Sitzungen um 3,1 % ab. `google_daten_stand.py` lässt ab 20'000 Sitzungen in 14 Tagen jetzt 5 % zu, darunter weiter 2 % (Selbsttest 337/337; `--mutation` nach dem Umbau nicht gelaufen).
 - **Kaufmessung stimmt:** 2 von 2 messbaren Bestellungen, auch #1069 steht in GA4.
