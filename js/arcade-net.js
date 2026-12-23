@@ -5,7 +5,7 @@
 
   // Wenn UDP nicht durchkommt, darf ICE auch den TCP-Zugang derselben Relays
   // versuchen. Niemals PeerJS-Vorgaben oder bestehende Listen verändern.
-  function options(input) {
+  function mitTcp(input) {
     const config = input.config || window.peerjs?.util?.defaultConfig;
     if (!Array.isArray(config?.iceServers)) return input;
     let extended = false;
@@ -31,6 +31,44 @@
     }
   }
 
+  // Umleitungsserver für strenge Netze. Der Zugang wird erst geholt, wenn jemand online
+  // spielt. PeerJS liest die Liste bei jeder neuen Verbindung, darum genügt es, sie zu ergänzen.
+  const listen = new Set();
+  let relay = [], geholt = 0, laedt = false;
+  function eintragen(liste) {
+    for (let i = liste.length - 1; i >= 0; --i) {
+      if (/^turns?:turn\.cloudflare\.com:/.test([].concat(liste[i].urls)[0])) liste.splice(i, 1);
+    }
+    liste.push(...relay);
+  }
+  async function umleitung() {
+    if (laedt || Date.now() - geholt < 1800e3) return;
+    laedt = true;
+    try {
+      const r = await fetch('/api/umleitung', { cache: 'no-store' });
+      const neu = r.ok ? (await r.json()).iceServers : null;
+      if (Array.isArray(neu)) {
+        relay = neu;
+        geholt = Date.now();
+        listen.forEach(eintragen);
+      }
+    } catch { /* ohne Umleitung geht es direkt weiter */ }
+    laedt = false;
+  }
+  function options(input) {
+    const alt = input.config || window.peerjs?.util?.defaultConfig;
+    if (listen.has(alt?.iceServers)) { umleitung(); return input; }
+    const output = mitTcp(input);
+    const config = output.config || alt;
+    // Leere Liste = Test auf dem eigenen Rechner, der nur lokal verbinden soll.
+    if (!config?.iceServers?.length) return output;
+    const iceServers = config.iceServers.slice();
+    listen.add(iceServers);
+    eintragen(iceServers);
+    umleitung();
+    return { ...output, config: { ...config, iceServers } };
+  }
+
   // Ein Verlust der Vermittlung lässt offene Datenkanäle intakt. Ein einziger
   // Zeitgeber je Peer, auch wenn Online- und Sichtbarkeitswechsel zusammenfallen.
   function watch(peer, { active = () => true, status } = {}) {
@@ -52,6 +90,7 @@
     function wake() {
       clearTimeout(timer);
       if (!current()) return dispose();
+      umleitung();
       if (!opened || !peer.disconnected || document.hidden || navigator.onLine === false) return;
       try {
         peer.reconnect();

@@ -66,6 +66,7 @@ self.addEventListener("fetch", function (e) {
   if (istKitLieferung(url)) return;
   if (url.pathname.startsWith("/gitarrenstudio")) return; // eigener Offline-Speicher
   if (url.pathname === "/api/spielserver") return; // Netzwerkdiagnose braucht aktuelle Daten
+  if (url.pathname === "/api/umleitung") return; // kurzlebige Zugänge nie zwischenspeichern
   // Grosse Binaerdateien NICHT anfassen: clone/put von MB-GLBs brach auf manchen Geraeten
   // den Stream des Spiels ('Failed to fetch', User-Diagnose) und frisst Cache-Quota.
   if (url.pathname.indexOf("/models/") === 0 || url.pathname.indexOf("/audio/") === 0) return;
