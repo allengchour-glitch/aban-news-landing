@@ -20,6 +20,9 @@
 
 
 
+## 🏷️ 23.12.2026 · Google-Titel: Prüfung bestanden, Welle 2 frei (2026-12-23)
+29 von 29 gefundenen Stichproben ohne Shop-Zusatz und mit freigegebenem Gratis-Eintrag, Rückfall 0; offen ~18'700, 3'000 pro Tag bis 31.01. (`dropship/GOOGLE-TITEL-2112.md` §7a). Nächste Messung 29.12.
+
 ## 🔎 23.12.2026 · Die meistbesuchten Google-Seiten gegen das Datenblatt gelesen (2026-12-23)
 Runde 08:25 UTC. Google 7 T: 87 Sitzungen, 0 Körbe; ChatGPT 20/2, Bing 16/1. Sechs oberste Google-Landeseiten gelesen, vier Produkte geändert (`dropship/reste-2212/google_seiten_2312.py`, `--zurueck`; FR `_fr.py`).
 - **ActiveBand (Platz 1, 13 Sitzungen):** «Benachrichtigungen» und «Kalorien» standen nirgends beim Lieferanten → raus; Armbänder nach den Fotos erklärt. **Katzengeschirr:** Farbliste passte nicht zur Auswahl. **Damen-Smartwatch:** Paketgewicht stand auch als Uhrgewicht.

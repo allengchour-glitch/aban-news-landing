@@ -144,6 +144,9 @@ Regeln der 20'715 offenen: «Zusatz weg» 20'567, «aus Produkttitel (Kern gekü
 - **19.01.2027 (28 T):** Schlussmessung, danach Kontrollgruppe behandeln (Werkzeug lässt sie ab 20.01. zu).
 - Ehrlich: bei ~1'000 organischen Impressionen/Woche ist eine Wirkung kaum nachweisbar; die Messung prüft vor allem «schadet nicht, kommt an».
 
+### 7a. Prüfung 23.12.2026 08:50 UTC — bestanden, Welle 2 frei
+30 zufällige Ledger-Angebote (Seed 2312), 29 in Merchant gefunden (1 fehlt: 15448646451585): Titel ohne «LuxeStyle» 29/29, Gratis-Eintrag CH freigegeben 29/29, Preis 29/29, Versand 4.90 mit Gratis-Schwelle 50 bei 28, CH-Lager-Ware 0. Zeitstempel alle 21.12. Probleme (Stichprobe 5'000): Richtlinien-Fälle 14 (Basis 8, +6 = Varianten zweier Strumpfhosen, die seit 29.11. nicht mehr im Google-Kanal sind), Bild-Overlay 1, «Title under review» 0; Anzeigen-Kapazität 710 (Basis 491, betrifft nur Shopping-Anzeigen). `--pruefen` Rückfall 0. Seitentitel «… – LuxeStyle» (2 Seiten, aus dem gerenderten Text gelesen). PR #3507 gemergt 21.12. 17:55 UTC. `frei.txt`: bis 31.01.2027, 3'000 je Tag, ohne Impressionen-Produkte.
+
 ## 8. Offen (Hauptsitzung)
 1. Committen/pushen (dieser Bauer hat nichts committet). Zwischenstände sind über die Sammel-Commits e408c7606e/7ff3b98711 der Hauptsitzung
    und den Auto-Committer schon auf dem Zweig; **offen im Arbeitsbaum: `automation/google_titel_2112.py` (Schreib-Sperre!),

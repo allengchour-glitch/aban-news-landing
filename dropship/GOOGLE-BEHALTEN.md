@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-22 12:44 UTC
+# Google behalten — Stand 2026-12-23 08:50 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**219 Produkte sollen das Tag tragen** (Google-Besuch 219, Anlass 0) · neu 0 · weg 0 · nicht getaggt wegen Hausregel/Status 32 · Rückkehr offen (nicht auf Google, im Manifest): 8 · geschrieben
+**218 Produkte sollen das Tag tragen** (Google-Besuch 218, Anlass 0) · neu 0 · weg 1 · nicht getaggt wegen Hausregel/Status 31 · Rückkehr offen (nicht auf Google, im Manifest): 8 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -31,7 +31,6 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `pilzsammel-taschen-set-421313`: nicht aktiv
 - `rizinusol-wickel-set-mit-bio-ol-323457`: nicht aktiv
 - `rotes-schaumstoff-flugzeug-mit-elektromotor-860418`: nicht aktiv
-- `rotlicht-therapie-gurt-fur-katzen-hunde-612900`: nicht aktiv
 - `schwingerhose-fgahb2887ml`: nicht aktiv
 - `seiden-satin-haarhaube-fur-die-nacht-205378`: nicht aktiv
 - `taiyaki-eisen-fur-waffeln-und-kuchen-7878a9`: Hausregel: Tag «sort-waffeleisen-sandwichmaker-toaster»
