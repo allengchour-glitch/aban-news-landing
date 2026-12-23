@@ -1,24 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-23T02:19Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-23T15:40Z
 
-Gescannt: 68041 aktive Produkte in 273 Seiten (vollständig), 507 s. Meldungen nur für Shopping Ads (ignoriert): 23297.
+Gescannt: 68581 aktive Produkte in 275 Seiten (vollständig), 513 s. Meldungen nur für Shopping Ads (ignoriert): 23137.
 
-Rückmeldungs-Abdeckung (21.10.2026): 44739 von 68041 aktiven Produkten (65.8 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 860 / 4512, jüngste Rückmeldung 2026-12-23T02:18:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 45432 von 68581 aktiven Produkten (66.2 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 706 / 4598, jüngste Rückmeldung 2026-12-23T13:43:18Z.
 
-## Free-Listings-Blocker: 19
+## Free-Listings-Blocker: 14
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 9 | 0 | – |
+| Promotional overlay on image | 7 | 0 | – |
 | Tobacco products & related equipment | 4 | 0 | – |
-| Item pending processing | 2 | 0 | – |
-| Image processing or experiencing delays | 2 | 0 | – |
 | Sale of live animals | 1 | 0 | – |
+| Item pending processing | 1 | 0 | – |
 | Inappropriate title | 1 | 0 | 1 |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 2836
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 2798
 
-- Title under review: 2808
-- Image under review: 28
+- Title under review: 2771
+- Image under review: 27
 
 Verweildauer (dropship/_google_pruefung_seit.json): 2 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -35,28 +34,28 @@ Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 314
+- Inappropriate image: 315
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 86
-- Personalized advertising: legal restrictions: 15
-- Personalized advertising: Identity and belief: 3
+- Personalized advertising: personal hardships: 83
+- Personalized advertising: legal restrictions: 14
+- Personalized advertising: Identity and belief: 2
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 62
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 44
-- [Facebook & Instagram] Füge Details zur Verfügbarkeit des Artikels hinzu: 4
-- [Facebook & Instagram] Gib den Zustand des Artikels an: 4
-- [Facebook & Instagram] Füge einen Produktnamen hinzu: 4
-- [Facebook & Instagram] Gib einen gültigen Preis an: 4
+- [Facebook & Instagram] Inserate müssen unseren handelsrichtlinien entsprechen: 61
+- [Facebook & Instagram] Füge Details zur Verfügbarkeit des Artikels hinzu: 5
+- [Facebook & Instagram] Gib den Zustand des Artikels an: 5
+- [Facebook & Instagram] Füge einen Produktnamen hinzu: 5
+- [Facebook & Instagram] Gib einen gültigen Preis an: 5
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 1
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (9)
+### Promotional overlay on image (7)
 
 - wiederaufladbare-led-gesichtsmaske-309696
 - jagd-und-spielversteck-fur-katzen-628500
@@ -65,8 +64,6 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - teekanne-mit-magnetfilter-und-holzgriff-612900
 - kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232
 - wandregal-fur-bad-mit-handtuchstange-und-haken-266048
-- hunde-und-katzenfutterspender-45-l-mit-timer-605300
-- reparaturpaste-fur-wandrisse-149234
 
 ### Tobacco products & related equipment (4)
 
@@ -79,21 +76,15 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 - hundeweste-in-jeansoptik-626560
 
-### Item pending processing (2)
+### Item pending processing (1)
 
 - faltbarer-hd-quadrocopter-mit-dual-kamera-b9dfb4
-- kurzarmhemd-fur-herren-mit-brusttaschen-aus-ba-613100
 
 ### Inappropriate title (1)
 
 - resin-figur-trump-635584
 
-### Image processing or experiencing delays (2)
-
-- kurzarmhemd-mit-muster-fur-herren-608300
-- kurzarmhemd-fur-herren-mit-brusttaschen-aus-ba-613100
-
-### wartet: Title under review (2808) — die ältesten zuerst
+### wartet: Title under review (2771) — die ältesten zuerst
 
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
 - japanische-porzellan-schale-fur-nudeln-reis-418688 (seit 2026-12-10)
@@ -137,7 +128,7 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - 4k-action-kamera-fur-outdoor-sport-967488 (seit 2026-12-18)
 - …
 
-### wartet: Image under review (28) — die ältesten zuerst
+### wartet: Image under review (27) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - hd-digital-camcorder-mit-flip-screen-610600 (seit 2026-12-10)
@@ -161,10 +152,9 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - samtkissen-in-kurbisform-38-x-38-cm-d49f48 (seit 2026-12-19)
 - langer-kunstfellmantel-mit-leopardenmuster-660500 (seit 2026-12-20)
 - grosses-bildschirm-multimeter-digital-vollauto-795776 (seit 2026-12-21)
-- massage-lendenkissen-mit-timer-638200 (seit 2026-12-21)
 - teeset-aus-keramik-mit-golddekor-912640 (seit 2026-12-21)
 - umhangetasche-aus-pu-in-hellbraun-617300 (seit 2026-12-21)
 - massage-kamm-mit-lichttherapie-vibration-85107e (seit 2026-12-22)
 - herrn-messenger-tasche-aus-leder-68a820 (seit 2026-12-23)
-- kurzarmhemd-fur-herren-mit-brusttaschen-aus-ba-613100 (seit 2026-12-23)
+- hundepullover-mit-stehkragen-und-brusttasche-314176 (seit 2026-12-23)
 
