@@ -6,6 +6,7 @@ Zugesagt wurde ihm: Kampagnen abstellen, neu aufbauen und umstellen ohne Rückfr
 
 ## 2. Feste Grenzen
 1. **Budget-Deckel: seit 22.12.2026 CHF 30** (Betreiber, wörtlich: «ads egsl was live gehen bis kein guthaben»; gilt für vorhandenes Guthaben, nicht fürs Nachladen; Google hat kein Kontolimit, darum bleibt dort CHF 5/Tag und das Enddatum). Vorher: höchstens **CHF 10** (Stand 21.12. vor der Pause: Google «Bessere Produkte 1712» CHF 5 + Microsoft-Kopie CHF 5). Neustarts beginnen mit CHF 5/Tag auf Google.
+   **Einzelfreigabe 23.12.2026** (Betreiber auf «pausieren oder weiterlaufen?»: «qeiterlaufen»): Meta «LuxeStyle - Autopilot Advantage+ Sales (Shopify Managed)» 120255182798900202 läuft mit CHF 28.12/Tag ZUSÄTZLICH zum Deckel von 30. Nur diese Kampagne, nur bis 28.12; Tabelle `EINZELFREIGABE` in `tools/ads_tagesstand.py`. Kontolimit bei Meta CHF 100.
 2. Kein Guthaben nachladen, keine Zahlungsdaten, kein Abo für ein Werkzeug (Betreiber-Entscheid).
 3. **Nie beworben:** CH-Lager-Ware (Tags `profil-ch-lager`, `ch-lager`, `fortura`: Plüsch, Bruder-Spielzeug, Kostüme; Betreiber 21.12. «ch lager sind doofe produkten»), Sperrklassen (Klingen, Rauchzubehör, Erotik, Kostüme, Heil- und Messversprechen, Silber über der Obergrenze, Lizenzware) und alles, was nicht im Google-Kanal steht. Durchgesetzt in der Auswahl: `CH_LAGER_TAGS` in `tools/ads_kandidaten.py` (Grund `ch_lager_nicht_bewerben`), Selbsttest täglich als ADS-KANDIDATEN-TEST, am 21.12. gegen 4 Mutanten rot.
 4. Zielgebiet nur CH und LI. Deutschland erst, wenn `dropship/tore/de-start.md` erfüllt ist.
