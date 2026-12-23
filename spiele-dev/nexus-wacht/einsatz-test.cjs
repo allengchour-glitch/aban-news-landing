@@ -1,0 +1,9 @@
+/* Testspieler spielt Einsätze durch. node einsatz-test.cjs [Gebiet] [klug] [Spieler] [laut] */
+"use strict"; const R = require("../../js/nexus-wacht/kern.js"), L = require("../../js/nexus-wacht/einsaetze.js"), H = require("../../js/nexus-wacht/helfer.js");
+const w = +process.argv[2] || 0, klug = +(process.argv[3] || 0.7), leute = +(process.argv[4] || 1), laut = process.argv[5] === "laut"; let rot = 0, zeilen = [];
+for (const l of L.liste) { if (w && l.welt !== w) continue; let siege = 0, best = null, saaten = [1, 2, 3], s, erf = [0, 0, 0], aus = []; const ws = Object.keys(R.WAFFEN), plus = { schaden: l.n / 4 | 0, leben: l.n / 4 | 0, tempo: l.n / 6 | 0 };
+  for (s of saaten) { const z = R.neu(l, { helden: Array.from({ length: leute }, (_, i) => ({ art: i, waffe: ws[(i + s - 1) % 3], plus })), stufe: 1, saat: l.saat * 100 + s }), hs = z.helden.map((h, i) => H(i, { klug })); let n = 0, treff = 0, tw = 0;
+    while (!z.ende && n++ < 60 * 420) { R.schritt(z, hs.map(h => h.tick(z))); for (const e of z.ev) { if (e.a === "bauweg" && e.was === "turm") z.turmweg = (z.turmweg || 0) + 1; } if (!(z.helden[0].x > -1) || !isFinite(z.helden[0].hp)) throw new Error(l.id + " kaputte Zahl"); }
+    if (n >= 60 * 420) aus.push("zu lang"); const e = L.ergebnis(z, 0); l.mission.forEach((m, i) => { if (L.erfuellt(m, e)) erf[i]++; }); if (e.sieg) siege++; aus.push((e.sieg ? "✓" : "✗") + Math.round(e.t) + "s R" + Math.round(e.rest * 100) + " tot" + e.tot + " se" + e.serie + " um" + e.um + " tr" + e.treffer + " st" + e.rang + " T" + e.gebaut + "/" + e.hoch + "/" + e.turmtot); if (siege && !laut) break; }
+  if (!siege) { rot++; } console.log((siege ? "" : "rot: ") + l.id + " " + l.art + " [" + erf + "] " + aus.join(" | ")); }
+console.log(rot ? rot + " nicht geschafft" : "alle geschafft"); process.exit(rot ? 1 : 0);
