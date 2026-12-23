@@ -63,7 +63,7 @@
     A.then(function (a) {
       if (will !== marke) return; var bl = o.blende === undefined ? 1 : o.blende, t = ac.currentTime + 0.06; if (jetzt) weg(jetzt, bl); var ab = Math.max(0, (typeof o.ab === "function" ? o.ab() : o.ab || 0)) + (o.ab !== undefined ? K.latenz() + 0.06 : 0);
       var m = jetzt = { n: n, g: regler(0, mu), q: [], r: [], dauer: DAUER[n] || a.duration, einmal: EINMAL.test(n), tempo: 1, pos: ab, zuletzt: t, buf: [a, null] }; m.g.gain.setValueAtTime(o.blende === 0 ? 1 : 0, t); if (o.blende !== 0) m.g.gain.linearRampToValueAtTime(1, t + Math.max(0.03, bl)); quelle(m, a, 0, t, ab); K.laeuft = n;
-      if (Z) Z.then(function (b) { if (!b || jetzt !== m || m.aus) return; m.buf[1] = b; var w = ac.currentTime + 0.05; quelle(m, b, 1, w, ort(m) + (w - m.zuletzt) * m.tempo); });
+      if (Z) Z.then(function (b) { if (!b || jetzt !== m || m.aus) return; m.buf[1] = b; var w = Math.max(ac.currentTime + 0.05, m.zuletzt); quelle(m, b, 1, w, ort(m) + (w - m.zuletzt) * m.tempo); });
     }).catch(function () { if (will === marke) K.laeuft = null; });
   }
   /* n = Stück oder "" für Stille. o.ab: Startstelle in Sekunden (Zahl oder Funktion), o.blende: Überblendung */

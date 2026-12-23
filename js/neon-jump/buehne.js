@@ -171,9 +171,12 @@
         td += Math.max(0, (x1 - x0) - 15 * Math.min(1, asp / 1.6)) * 0.95 / Math.min(1.6, asp) * 1.55 + Math.max(0, (y1 - y0) - 6) * 1.2 + (a.some(function (o) { return o.schiene >= 0; }) ? 2.2 : 0) + klemm(Math.abs(vx) - 12, 0, 12) * 0.12; if (chef && st && st.boss && st.boss.an && !st.boss.tot) { td += 6.5; tx -= 4.2 * Math.min(1, asp / 1.6); } if (L.v.some(function (o) { return x0 > o.x && x0 < o.x + o.w && hy < o.y + 1 && hy > o.y - 8; })) td *= 0.86; td = Math.min(td, 44);
         var hb = td * Math.tan(18 * PI / 180) * asp; tx = Math.max(tx, L.start[0] - 7.4 + Math.min(hb, 16)); tx = Math.min(tx, L.ziel[0] + 8 - Math.min(hb, 14) * 0.6); K0.x += (tx - K0.x) * e(L.auto ? 14 : 7.5); K0.y += (ty - K0.y) * e(9); K0.d += (td - K0.d) * e(2.2); K0.roll *= 0.9;
       }
+      var vs = B.versatz, ve = K0.schnitt ? 1 : 1 - Math.exp(-dt * 5); vs.x += (vs.zx - vs.x) * ve; vs.y += (vs.zy - vs.y) * ve; if (Math.abs(vs.x) + Math.abs(vs.y) > 0.002) { kam.setViewOffset(BW, BH, -vs.x * BW, -vs.y * BH, BW, BH); vs.an = 1; } else if (vs.an) { vs.an = 0; kam.clearViewOffset(); }
       K0.schnitt = false; B.wackel = Math.max(0, B.wackel - dt * 1.9); var w = B.wackel * B.wackel, sx = (S(zeit * 71) + S(zeit * 113 + 2)) * 0.33 * w, sy = (S(zeit * 83 + 1) + S(zeit * 127)) * 0.33 * w; kam.position.set(K0.x + sx, K0.y + sy, K0.d); kam.rotation.set(filmK && filmK.nick || 0, filmK && filmK.gier || 0, K0.roll + S(zeit * 61) * 0.012 * w); if (Math.abs(kam.aspect - asp) > 1e-4) { kam.aspect = asp; kam.updateProjectionMatrix(); } kam.updateMatrixWorld();
     }
     B.schnitt = function () { K0.schnitt = true; };
+    /* rückt das Bild zur Seite, wenn ein Blatt einen Teil verdeckt: Anteil der Breite und Höhe, rechts und unten positiv */
+    B.versatz = { x: 0, y: 0, zx: 0, zy: 0, an: 0 }; B.rueck = function (x, y) { B.versatz.zx = x || 0; B.versatz.zy = y || 0; };
     B.bild = function (x, y, z) { v3.set(x, y, z || 0).project(kam); return [(v3.x * 0.5 + 0.5) * BW, (0.5 - v3.y * 0.5) * BH]; };
     B.blickfeld = function () { var h = K0.d * Math.tan(18 * PI / 180); return { x: K0.x, y: K0.y, b: h * BW / BH, h: h }; };
 

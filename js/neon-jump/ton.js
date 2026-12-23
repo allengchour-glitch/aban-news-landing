@@ -7,7 +7,7 @@
   /* Geräusche, die mit der Tonart mitgehen */
   var STIMMT = /^(check|orb|schalter|ziel|befreit|zurueck|koenig|koenigaus|kern\d|sieg|ende|impuls|takt[12]|oeffnen|stern\d|herz|erfolg)$/;
   root.JumpTon = function (B) {
-    var T = { eigen: null }, L = null, st = null, lied = "", halb = 0, leiter = [], reihe = 0, reiheT = 0, seit = {}, schrittN = [], kgAlt = 0, pulsT = 0, brummT = 0, tickN = 0, versatz = 0, ruhe = 0, druck = 0, dumpf = 0, uhr = 0;
+    var T = { eigen: null }, L = null, st = null, lied = "", halb = 0, leiter = [], reihe = 0, reiheT = 0, seit = {}, schrittN = [], kgAlt = 0, pulsT = 0, brummT = 0, tickN = 0, versatz = 0, ruhe = 0, druck = 0, dumpf = 0, uhr = 0, takte = false;
     function pan(x) { var f = B.blickfeld(); return x === undefined ? 0 : klemm((x - f.x) / Math.max(4, f.b), -1, 1) * 0.6; }
     /* ausserhalb des Bildes leiser */
     function nah(x, y) { if (x === undefined) return 1; var f = B.blickfeld(), a = Math.max(0, Math.abs(x - f.x) - f.b) / f.b, b = y === undefined ? 0 : Math.max(0, Math.abs(y - f.y) - f.h) / f.h; return klemm(1 - Math.max(a, b) * 1.4, 0, 1); }
@@ -20,7 +20,7 @@
     function stueck(lv) { var w = lv.def ? lv.def.welt : 1; return lv.tanz ? "konzert" + w : lv.boss ? "boss" : lv.frist ? "truhe" : "welt" + w; }
     /* neues Level: Lied, Tonart, Zustand. Musik beginnt mit der Levelzeit 0 */
     T.level = function (lv, zustand) {
-      L = lv; st = zustand; lied = stueck(lv); var welt = L.def ? L.def.welt : 1, q = /^konzert/.test(lied) ? "welt" + welt : lied; halb = TON[q] || 0; if (halb > 6) halb -= 12; leiter = LIED && LIED[q] && LIED[q].leiter || [0, 2, 4, 7, 9]; T.lied = lied; T.welt = welt; T.boden = BODEN[welt]; reihe = 0; reiheT = 0; schrittN = []; kgAlt = 0; pulsT = 0; brummT = 4; tickN = 0; ruhe = 0; druck = 0; dumpf = 0; seit = {}; T.stumm = false;
+      L = lv; st = zustand; lied = stueck(lv); var welt = L.def ? L.def.welt : 1, q = /^konzert/.test(lied) ? "welt" + welt : lied; halb = TON[q] || 0; if (halb > 6) halb -= 12; leiter = LIED && LIED[q] && LIED[q].leiter || [0, 2, 4, 7, 9]; T.lied = lied; T.welt = welt; T.boden = BODEN[welt]; reihe = 0; reiheT = 0; schrittN = []; kgAlt = 0; pulsT = 0; brummT = 4; tickN = 0; ruhe = 0; druck = 0; dumpf = 0; seit = {}; T.stumm = false; takte = !!L.tanz || L.p.some(function (p) { return p.takt !== undefined; });
     };
     /* vor dem Lauf: Musik holen, damit sie sofort da ist */
     T.vorladen = function (lv) { S.vorladen(stueck(lv)); };
@@ -30,7 +30,12 @@
       if (p !== null) versatz = Math.round((p - st.t) / T8) * T8; else { S.antrieb(L.boss || L.frist || L.tanz ? 1 : 0.12, 0.02); S.musik(lied, { ab: function () { return st.t; }, blende: 0.12, neu: 1 }); }
       if (L.boss) S.antrieb(1, 0.1); S.umwelt(L.boss ? 0 : T.welt); S.dumpf(0);
     };
-    T.pause = function (an) { S.dumpf(an ? true : 0); if (an) S.stillSchleifen(); };
+    /* in der Pause läuft die Musik gedämpft weiter; danach wird die Levelzeit neu darauf gelegt (mit Taktplatten auf den nächsten Doppeltakt) */
+    T.pause = function (an) { S.dumpf(an ? true : 0); if (an) S.stillSchleifen(); else if (L && st && !L.tanz && S.laeuft === lied) { var p = S.musikzeit(); if (p !== null) versatz = takte ? Math.round((p - st.t) / T8) * T8 : p - st.t; } };
+    /* bleibt die Levelzeit stehen (Trefferpause, Zeitlupe), spielt die Musik weiter */
+    T.schub = function (d) { if (!takte) versatz += d; };
+    /* Einzähler nach der Pause: die Musik beginnt schon vor der Stelle */
+    T.vor = function (t) { S.dumpf(0); if (t > 0.05 && S.laeuft === lied) S.gleich(t); };
     T.aus = function () { S.stillSchleifen(); S.dumpf(0); T.stumm = true; };
 
     /* ---------- Ereignisse der Regeln ---------- */

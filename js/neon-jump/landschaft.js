@@ -44,7 +44,7 @@
     /* grosse Läufe an Teilgrenzen schneiden, damit nur Sichtbares gezeichnet wird */
     var BR = 34, teile = {}; function teil(x) { var n = Math.floor(x / BR); return teile[n] || (teile[n] = { e: erdbau(), b: W.bau(), m: W.bau(), me: erdbau() }); }
     function ding(b, l, x, y, zz, k, dreh, kipp) { var gl = D.hol(l[0], l[1], 3), o = gl[Math.floor(R() * gl.length)]; b.mit(o, mat4.compose(v3.set(x, y, zz), q4.setFromEuler(e3.set(kipp || 0, dreh || 0, 0)), s3.set(k, k, k))); }
-    var gefahr = L.x.map(function (o) { return [o.x - 0.7, o.x + o.w + 0.7, o.y]; }).concat(L.c.map(function (c) { return [c[0] - 1.4, c[0] + 1.4, c[1]]; }), L.s.map(function (c) { return [c.x - 1, c.x + 1, c.y]; }), [[L.ziel[0] - 2.4, L.ziel[0] + 2.4, L.ziel[1]]]);
+    var gefahr = L.x.map(function (o) { return [o.x - 0.7, o.x + o.w + 0.7, o.y]; }).concat(L.c.map(function (c) { return [c[0] - 1.4, c[0] + 1.4, c[1]]; }), L.s.map(function (c) { return [c.x - 1, c.x + 1, c.y]; }), [[L.ziel[0] - 2.4, L.ziel[0] + 2.4, L.ziel[1]]], L.leer || []);
     function frei(x, y, a) { return !gefahr.some(function (q) { return x > q[0] - a && x < q[1] + a && Math.abs(q[2] - y) < 1; }); }
     laeufe.forEach(function (q) {
       var i, x, n = Math.max(1, Math.round((q.x1 - q.x0) / BR)), f = block(teil((q.x0 + q.x1) / 2).e, q), dicht = klein ? 1.9 : 1, w = q.x1 - q.x0;
