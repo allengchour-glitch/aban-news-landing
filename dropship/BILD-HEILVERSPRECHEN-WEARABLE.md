@@ -1,8 +1,8 @@
-# Mess-/Gesundheitsversprechen auf Wearable-Hauptbildern — Stand 2026-12-22 15:47 UTC
+# Mess-/Gesundheitsversprechen auf Wearable-Hauptbildern — Stand 2026-12-23 20:41 UTC
 
-Geprüft (Ledger): 1132 · getauscht: 12 · ohne sauberes Ersatzbild: 0 · belassen (von Hand gesichtet): 3 · unlesbar: 0
+Geprüft (Ledger): 1136 · getauscht: 12 · ohne sauberes Ersatzbild: 0 · belassen (von Hand gesichtet): 3 · unlesbar: 0
 
-Dieser Lauf: 2 geprüft · 1 Befunde · DRY (nichts geschrieben) · Treffer je Wort: {"blood oxygen": 1, "blood pressure": 1}
+Dieser Lauf: 5 geprüft · 1 Befunde · DRY (nichts geschrieben) · Treffer je Wort: {"blood oxygen": 1, "blood pressure": 1}
 
 ## Befunde dieses Laufs
 

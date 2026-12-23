@@ -1130,3 +1130,7 @@ hundegeschirr-mit-halterung-fur-tracker-634400	sauber	2026-12-21T19:10Z
 smartwatch-mit-musikfunktion-schlafanalyse-614272	sauber	2026-12-21T19:10Z
 smartwatch-f67s-mit-touchscreen-519232	sauber	2026-12-21T19:10Z
 tierortungshalsband-626400	sauber	2026-12-22T15:47Z
+smartwatch-mit-herzfrequenzmesser-und-schlafan-458688	sauber	2026-12-23T20:41Z
+smartwatch-mit-rundem-display-und-silikonarmba-070400	sauber	2026-12-23T20:41Z
+smartwatch-mit-rundem-display-und-fitnessfunkt-961024	sauber	2026-12-23T20:41Z
+smartwatch-mit-fitnessfunktionen-und-silikonar-612544	sauber	2026-12-23T20:41Z

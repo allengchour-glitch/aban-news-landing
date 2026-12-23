@@ -1,4 +1,4 @@
-# Klassen-Kontrolle (VOLLSCAN, 67947 aktive Produkte)
+# Klassen-Kontrolle (VOLLSCAN, 68579 aktive Produkte)
 
 > Gemessen AM OBJEKT mit tag-toleranten Mustern, nicht ueber die Shopify-Suche.
 > Eine Klassenzahl gilt nur fuer die Form, mit der man gesucht hat — deshalb dieser Lauf.
