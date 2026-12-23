@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-22T22:49:36Z",
+ "pruefer_stand": "2026-12-23T01:43:12Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -2000,20 +2000,18 @@
   "pin-20261228T1840": {
    "basis_utc": "2026-12-28T18:40:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (langarm-t-shirt-mit-farbblock-print-615800): Text ab 37.90 ≠ live 38.90–38.90",
    "handle": "",
    "handles": [
     "langarm-t-shirt-mit-farbblock-print",
     "pid:16821612315015"
    ],
    "letzter_versuch": "2026-12-21T18:47:51Z",
-   "mc_ids": [
-    479103702
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-21T18:47:51Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-28T18:40:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20261228T2050": {
    "basis_utc": "2026-12-28T20:50:00Z",
@@ -2306,20 +2304,18 @@
   "pin-20270101T2050": {
    "basis_utc": "2027-01-01T20:50:00Z",
    "format": "pin",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (gewichtige-herbstwinter-fleece-hoodie-620800): Text ab 22.90 ≠ live 26.90–30.90",
    "handle": "",
    "handles": [
     "gewichtige-herbstwinter-fleece-hoodie",
     "pid:16821607530887"
    ],
    "letzter_versuch": "2026-12-22T00:34:20Z",
-   "mc_ids": [
-    479586004
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T00:34:20Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-01T20:50:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "pin-20270102T1340": {
    "basis_utc": "2027-01-02T13:40:00Z",
@@ -3346,7 +3342,7 @@
   "reel_igfb-20261231T1115": {
    "basis_utc": "2026-12-31T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (wickelarmband-aus-naturstein-mit-herz-349760): Text 16.90 ≠ live 18.90–18.90",
    "handle": "wickelarmband-aus-naturstein-mit-herz-349760",
    "handles": [
     "pid:16822467035527",
@@ -3354,18 +3350,16 @@
     "wickelarmband-aus-naturstein-mit-herz-349760"
    ],
    "letzter_versuch": "2026-12-22T04:33:24Z",
-   "mc_ids": [
-    479791282
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T04:33:24Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-31T11:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20261231T1715": {
    "basis_utc": "2026-12-31T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (armband-aus-edelstahl-mit-flying-tigers-abzeic-380160): Text 16.90 ≠ live 17.90–17.90",
    "handle": "armband-aus-edelstahl-mit-flying-tigers-abzeic-380160",
    "handles": [
     "armband-aus-edelstahl-mit-flying-tigers-abzeic",
@@ -3373,13 +3367,11 @@
     "pid:16822466773383"
    ],
    "letzter_versuch": "2026-12-22T04:33:41Z",
-   "mc_ids": [
-    479791528
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T04:33:41Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-31T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20270101T1115": {
    "basis_utc": "2027-01-01T11:15:00Z",
@@ -3503,7 +3495,7 @@
   "reel_igfb-20270104T1115": {
    "basis_utc": "2027-01-04T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (schwarzes-wickelkleid-mit-hohem-kragen-428992): Text 16.90 ≠ live 20.90–20.90",
    "handle": "schwarzes-wickelkleid-mit-hohem-kragen-428992",
    "handles": [
     "pid:16822778691975",
@@ -3511,19 +3503,16 @@
     "schwarzes-wickelkleid-mit-hohem-kragen-428992"
    ],
    "letzter_versuch": "2026-12-22T09:14:43Z",
-   "mc_ids": [
-    480067399,
-    480067405
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T09:14:43Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-04T11:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20270104T1715": {
    "basis_utc": "2027-01-04T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (holzfigur-hund-skulptur-dekoration-743488): Text 16.90 ≠ live 17.90–17.90",
    "handle": "holzfigur-hund-skulptur-dekoration-743488",
    "handles": [
     "holzfigur-hund-skulptur-dekoration",
@@ -3531,14 +3520,11 @@
     "pid:16822540960135"
    ],
    "letzter_versuch": "2026-12-22T10:02:12Z",
-   "mc_ids": [
-    480133305,
-    480133320
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T10:02:12Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-04T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
@@ -6194,6 +6180,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-23T01:41:57Z",
+ "stand": "2026-12-23T01:43:18Z",
  "version": 1
 }

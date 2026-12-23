@@ -398,3 +398,12 @@ gid://shopify/Product/16820105150855	2026-12-22	Haustierwelt
 gid://shopify/Product/16820554793351	2026-12-22	Spielzeug & Plüsch
 gid://shopify/Product/16820918518151	2026-12-22	Sport, Fitness & Outdoor
 gid://shopify/Product/16818528485767	2026-12-22	Taschen & Rucksäcke
+gid://shopify/Product/16822538043783	2026-12-23	Damen-Mode
+gid://shopify/Product/16825298813319	2026-12-23	Herren-Mode
+gid://shopify/Product/16816548807047	2026-12-23	Schuhe
+gid://shopify/Product/16808320958855	2026-12-23	Uhren
+gid://shopify/Product/16822546727303	2026-12-23	Wohnen & Dekoration
+gid://shopify/Product/16820005011847	2026-12-23	Haustierwelt
+gid://shopify/Product/16817542889863	2026-12-23	Kinder & Baby
+gid://shopify/Product/16822508355975	2026-12-23	Spielzeug & Plüsch
+gid://shopify/Product/16820408320391	2026-12-23	Sport, Fitness & Outdoor
