@@ -9,9 +9,9 @@ const starteBrowser = () =>
     ...(ECHT && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: "127.0.0.1,localhost" } } : {}),
     args: ["--no-sandbox", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--disable-features=WebRtcHideLocalIpsWithMdns", "--autoplay-policy=no-user-gesture-required"],
   });
-async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielname = name, dicht = false } = {}) {
+async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielname = name, dicht = false, nurUmleitung = false } = {}) {
   const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe }, hasTouch: true, isMobile: true, locale: "de-CH" });
-  await kontext.addInitScript(({ spielname, echt, dicht }) => {
+  await kontext.addInitScript(({ spielname, echt, dicht, nurUmleitung }) => {
     window.__dicht = dicht; // ein Netz, das keinen direkten Weg zulässt
     if (spielname && !localStorage.getItem("abanArcade")) localStorage.setItem("abanArcade", JSON.stringify({ name: spielname }));
     navigator.share = (d) => ((window.__geteilt = d), Promise.resolve());
@@ -25,7 +25,7 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
       set(v) {
         Echt = class extends v {
           constructor(id, o) {
-            super(id, echt ? o : { ...o, host: location.hostname, port: +location.port, secure: false, path: "/m" + (o?.host === "peerjs.92k.de" ? 1 : 0) + "/", config: { iceServers: [], iceTransportPolicy: window.__dicht ? "relay" : "all" } });
+            super(id, echt ? o : { ...o, host: location.hostname, port: +location.port, secure: false, path: "/m" + (o?.host === "peerjs.92k.de" ? 1 : 0) + "/", config: nurUmleitung ? { iceServers: o.config.iceServers, iceTransportPolicy: "relay" } : { iceServers: [], iceTransportPolicy: window.__dicht ? "relay" : "all" } });
             this.on("connection", zaehlen);
           }
           connect(...a) {
@@ -36,7 +36,7 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
         };
       },
     });
-  }, { spielname, echt: ECHT, dicht });
+  }, { spielname, echt: ECHT, dicht, nurUmleitung });
   const fehler = [];
   const g = {
     name,
