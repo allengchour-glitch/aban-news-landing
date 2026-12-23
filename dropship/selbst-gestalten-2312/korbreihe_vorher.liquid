@@ -1,0 +1,103 @@
+{%- comment -%} LX-WK-ERGAENZUNG-1612 (16.12.2026, automation/warenkorb_ergaenzung_1612.py): Reihe «Für CHF X mehr gratis liefern» unter dem Versandhinweis
+    (Schublade UND Warenkorbseite, beide rendern cart-summary). Anlass: 4 von 7 echten Kassenabbrüchen lagen knapp unter CHF 50 (einer CHF 1.20 darunter).
+    Zeigt 2–3 kleine Artikel aus der MANUAL-Kollektion «warenkorb-ergaenzung» (nur Online Store, CHF 14.90–19.90, je 1 Variante, ≥2 Bilder), nur wenn
+    der Korb Ware enthält und unter der Gratis-Schwelle liegt. Rechnet «noch X» genau wie der bewachte Hinweis darüber (LUX-GRATISVERSAND-HINWEIS, nicht
+    angefasst): Geschenkkarten zählen nicht, CH-Lager-Korb = schon gratis, mit Mengenrabatt-Ware ⌈…·10/9⌉. Liechtenstein: kein Gratisversand → keine Reihe.
+    Zuerst Artikel, die die Lücke allein schliessen (günstigste zuerst), sonst die teuersten darunter. Schnell-Hinzufügen per /cart/add.js + CartAddEvent
+    (Horizon rendert Schublade/Seite neu); ohne JS oder bei Fehler normales Formular → /cart. Rückweg: Render-Zeile in cart-summary löschen. {%- endcomment -%}
+{%- assign lx_wke_rest = 0 -%}
+{%- if cart.item_count > 0 and cart.requires_shipping and localization.country.iso_code != 'LI' -%}
+  {%- assign lx_wke_dig = 0 -%}{%- assign lx_wke_mr = false -%}{%- assign lx_wke_wk = false -%}{%- assign lx_wke_chl = true -%}
+  {%- for lx_wke_i in cart.items -%}
+    {%- unless lx_wke_i.requires_shipping -%}{%- assign lx_wke_dig = lx_wke_dig | plus: lx_wke_i.final_line_price -%}{%- endunless -%}
+    {%- if lx_wke_i.product.tags contains 'mengenrabatt-a' or lx_wke_i.product.tags contains 'mengenrabatt-b' -%}{%- assign lx_wke_mr = true -%}{%- endif -%}
+    {%- if lx_wke_i.product.tags contains 'wickel-kombi' -%}{%- assign lx_wke_wk = true -%}{%- endif -%}{%- comment -%} LX-WICKEL-KOMBI-2212 {%- endcomment -%}
+    {%- unless lx_wke_i.product.tags contains 'profil-ch-lager' -%}{%- assign lx_wke_chl = false -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- if lx_wke_dig > 0 -%}
+    {%- assign lx_wke_rest = cart.total_price | minus: lx_wke_dig -%}{%- assign lx_wke_rest = 5000 | minus: lx_wke_rest -%}
+  {%- elsif lx_wke_chl -%}
+    {%- assign lx_wke_rest = 0 -%}
+  {%- elsif cart.total_price >= 5000 -%}
+    {%- comment -%} Prüfer 16.12.: wie der Hinweis darüber — ab 50 nach Rabatt gratis, auch im gemischten Mengenrabatt-Korb (sonst «Für CHF 0.56 mehr» neben «Gratisversand inklusive»). {%- endcomment -%}
+    {%- assign lx_wke_rest = 0 -%}
+  {%- elsif lx_wke_mr -%}
+    {%- assign lx_wke_rest = 5556 | minus: cart.items_subtotal_price -%}
+    {%- assign lx_wke_rest2 = 5000 | minus: cart.total_price | times: 10 | plus: 8 | divided_by: 9 -%}
+    {%- if lx_wke_rest2 > lx_wke_rest -%}{%- assign lx_wke_rest = lx_wke_rest2 -%}{%- endif -%}
+    {%- if lx_wke_wk -%}{%- assign lx_wke_rest = 5883 | minus: cart.original_total_price -%}{%- assign lx_wke_rest4 = 5000 | minus: cart.total_price | times: 20 | plus: 16 | divided_by: 17 -%}{%- if lx_wke_rest4 > lx_wke_rest -%}{%- assign lx_wke_rest = lx_wke_rest4 -%}{%- endif -%}{%- endif -%}
+  {%- else -%}
+    {%- assign lx_wke_rest = 5000 | minus: cart.total_price -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign lx_wke_c = collections['warenkorb-ergaenzung'] -%}
+{%- if lx_wke_rest > 0 and lx_wke_c.products_count > 0 -%}
+  {%- assign lx_wke_korb = cart.items | map: 'product_id' | join: ',' | prepend: ',' | append: ',' -%}
+  {%- assign lx_wke_wahl = ',' -%}{%- assign lx_wke_n = 0 -%}
+  {%- for p in lx_wke_c.products limit: 40 -%}
+    {%- if lx_wke_n >= 3 -%}{%- break -%}{%- endif -%}
+    {%- assign lx_wke_k = ',' | append: p.id | append: ',' -%}
+    {%- if p.available and p.gift_card? == false and p.price >= lx_wke_rest and p.price >= 500 and p.price <= 1990 and p.media.size >= 2 and p.selected_or_first_available_variant.requires_shipping -%}
+      {%- unless lx_wke_korb contains lx_wke_k -%}{%- assign lx_wke_wahl = lx_wke_wahl | append: p.id | append: ',' -%}{%- assign lx_wke_n = lx_wke_n | plus: 1 -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if lx_wke_n < 3 -%}
+    {%- for p in lx_wke_c.products reversed limit: 40 -%}
+      {%- if lx_wke_n >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign lx_wke_k = ',' | append: p.id | append: ',' -%}
+      {%- if p.available and p.gift_card? == false and p.price < lx_wke_rest and p.price >= 500 and p.media.size >= 2 and p.selected_or_first_available_variant.requires_shipping -%}
+        {%- unless lx_wke_korb contains lx_wke_k or lx_wke_wahl contains lx_wke_k -%}{%- assign lx_wke_wahl = lx_wke_wahl | append: p.id | append: ',' -%}{%- assign lx_wke_n = lx_wke_n | plus: 1 -%}{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if lx_wke_n >= 1 -%}
+    <div class="cart-totals__item lx-wke" data-lx-wke="1" data-lx-wke-rest="{{ lx_wke_rest }}">
+      <p class="lx-wke__kopf">
+        {%- if request.locale.iso_code == 'fr' -%}
+          🎁 Livraison gratuite pour <strong>{{ lx_wke_rest | money }}</strong> de plus
+        {%- else -%}
+          🎁 Für <strong>{{ lx_wke_rest | money }}</strong> mehr gratis liefern
+        {%- endif -%}
+      </p>
+      <ul class="lx-wke__liste" role="list">
+        {%- for p in lx_wke_c.products limit: 40 -%}
+          {%- assign lx_wke_k = ',' | append: p.id | append: ',' -%}
+          {%- unless lx_wke_wahl contains lx_wke_k -%}{%- continue -%}{%- endunless -%}
+          {%- assign v = p.selected_or_first_available_variant -%}
+          <li class="lx-wke__item">
+            <a href="{{ p.url }}" class="lx-wke__bild" tabindex="-1" aria-hidden="true">
+              {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 120, height: 120, crop: 'center' | image_tag: width: 56, height: 56, loading: 'lazy', alt: '' }}{%- endif -%}
+            </a>
+            <div class="lx-wke__txt">
+              <a href="{{ p.url }}" class="lx-wke__titel">{{ p.title | escape }}</a>
+              <span class="lx-wke__preis">{{ v.price | money }}</span>
+            </div>
+            <form method="post" action="{{ routes.cart_add_url }}" class="lx-wke__form" accept-charset="UTF-8"
+              onsubmit="if(!window.fetch||!window.JSON)return true;var f=this,b=f.querySelector('button'),ok=0;b.disabled=true;fetch(f.getAttribute('action')+'.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:[{id:+f.elements.namedItem('id').value,quantity:1}]})}).then(function(r){if(!r.ok)throw r;ok=1;return fetch('{{ routes.cart_url }}.js',{headers:{Accept:'application/json'}});}).then(function(r){return r.json();}).then(function(c){return import('@theme/events').then(function(m){document.dispatchEvent(new m.CartAddEvent(c,'lx-wke',{source:'lx-wke',itemCount:c.item_count,variantId:String(f.elements.namedItem('id').value)}));});}).catch(function(){if(ok)location.reload();else f.submit();});return false;">
+              <input type="hidden" name="form_type" value="product">
+              <input type="hidden" name="utf8" value="✓">
+              <input type="hidden" name="id" value="{{ v.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="lx-wke__knopf" aria-label="{{ p.title | escape }} {% if request.locale.iso_code == 'fr' %}ajouter au panier{% else %}in den Warenkorb{% endif %}">+&nbsp;{% if request.locale.iso_code == 'fr' %}Ajouter{% else %}Hinzufügen{% endif %}</button>
+            </form>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <style>
+      .lx-wke{display:block;width:100%;margin-top:6px;text-align:left}
+      .lx-wke__kopf{margin:0 0 6px;font-size:.88em;line-height:1.3}
+      .lx-wke__liste{display:flex;gap:8px;overflow-x:auto;margin:0;padding:0 0 4px;list-style:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+      .lx-wke__item{flex:0 0 min(78%,250px);display:flex;align-items:center;gap:8px;padding:6px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#fff;scroll-snap-align:start;min-width:0}
+      .lx-wke__bild{flex:0 0 48px;width:48px;height:48px;border-radius:6px;overflow:hidden;background:#f4f1ec}
+      .lx-wke__bild img{width:48px;height:48px;object-fit:cover;display:block}
+      .lx-wke__txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+      .lx-wke__titel{font-size:.78em;line-height:1.25;color:inherit;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .lx-wke__preis{font-size:.8em;font-weight:600}
+      .lx-wke__form{flex:0 0 auto;margin:0}
+      .lx-wke__knopf{font:inherit;font-size:.74em;font-weight:600;line-height:1;padding:8px 9px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+      .lx-wke__knopf[disabled]{opacity:.5;cursor:wait}
+      @media (min-width:750px){.lx-wke__item{flex-basis:min(48%,260px)}}
+    </style>
+  {%- endif -%}
+{%- endif -%}

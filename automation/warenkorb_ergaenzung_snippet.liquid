@@ -70,13 +70,13 @@
               <a href="{{ p.url }}" class="lx-wke__titel">{{ p.title | escape }}</a>
               <span class="lx-wke__preis">{{ v.price | money }}</span>
             </div>
-            <form method="post" action="{{ routes.cart_add_url }}" class="lx-wke__form" accept-charset="UTF-8"
-              onsubmit="if(!window.fetch||!window.JSON)return true;var f=this,b=f.querySelector('button'),ok=0;b.disabled=true;fetch(f.getAttribute('action')+'.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:[{id:+f.elements.namedItem('id').value,quantity:1}]})}).then(function(r){if(!r.ok)throw r;ok=1;return fetch('{{ routes.cart_url }}.js',{headers:{Accept:'application/json'}});}).then(function(r){return r.json();}).then(function(c){return import('@theme/events').then(function(m){document.dispatchEvent(new m.CartAddEvent(c,'lx-wke',{source:'lx-wke',itemCount:c.item_count,variantId:String(f.elements.namedItem('id').value)}));});}).catch(function(){if(ok)location.reload();else f.submit();});return false;">
+            <form method="post" action="{{ routes.cart_url }}" class="lx-wke__form" accept-charset="UTF-8"
+              onsubmit="if(!window.fetch||!window.JSON)return true;var f=this,b=f.querySelector('button'),ok=0;b.disabled=true;fetch('{{ routes.cart_add_url }}.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:[{id:+f.elements.namedItem('id').value,quantity:1}]})}).then(function(r){if(!r.ok)throw r;ok=1;return fetch('{{ routes.cart_url }}.js',{headers:{Accept:'application/json'}});}).then(function(r){return r.json();}).then(function(c){return import('@theme/events').then(function(m){document.dispatchEvent(new m.CartAddEvent(c,'lx-wke',{source:'lx-wke',itemCount:c.item_count,variantId:String(f.elements.namedItem('id').value)}));});}).catch(function(){if(ok)location.reload();else f.submit();});return false;">
               <input type="hidden" name="form_type" value="product">
               <input type="hidden" name="utf8" value="✓">
               <input type="hidden" name="id" value="{{ v.id }}">
               <input type="hidden" name="quantity" value="1">
-              <button type="submit" class="lx-wke__knopf" aria-label="{{ p.title | escape }} {% if request.locale.iso_code == 'fr' %}ajouter au panier{% else %}in den Warenkorb{% endif %}">+&nbsp;{% if request.locale.iso_code == 'fr' %}Ajouter{% else %}Hinzufügen{% endif %}</button>
+              <button type="submit" formaction="{{ routes.cart_add_url }}" class="lx-wke__knopf" aria-label="{{ p.title | escape }} {% if request.locale.iso_code == 'fr' %}ajouter au panier{% else %}in den Warenkorb{% endif %}">+&nbsp;{% if request.locale.iso_code == 'fr' %}Ajouter{% else %}Hinzufügen{% endif %}</button>
             </form>
           </li>
         {%- endfor -%}

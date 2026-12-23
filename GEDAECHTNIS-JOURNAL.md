@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-23 🛒 Gestalter «noch nicht eingerichtet»: Warenkorb-Reihe war das erste Kaufformular
+Betreiber-Screenshot Umhängetasche. Seit 16.12. bringt die Reihe «Für CHF X mehr gratis liefern» eigene Formulare auf /cart/add mit, die im HTML VOR dem Produktformular stehen; der Gestalter nimmt das erste. Fehler nur mit Versandware unter CHF 50 im Korb, darum in allen Prüfungen mit leerem Korb unsichtbar. Nachgestellt an der Tasche, Fix `dropship/selbst-gestalten-2312/korbreihe_fix.py` (action=/cart, formaction am Knopf), Hinzufügen getestet, Marke in theme_marken_wache. **Regel:** Produktseiten auch mit gefülltem Warenkorb prüfen; neue Kaufformulare im Kopf/Korb nie mit action=/cart/add.
+
 ## 2026-12-23 🔕 CJ-Dispute-Wache: zurückgezogene Disputes (Status 700 + finallyDeal 4) sind kein ALT-Fall
 Fehlalarm LX1062: Dispute am 18.12. selbst zurückgezogen, Ware seit 22.12. unterwegs (EQKPT8613756083YQ). Wächter schweigt jetzt dazu; Selbsttest 10 Prüfungen.
 

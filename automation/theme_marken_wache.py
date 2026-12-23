@@ -117,6 +117,7 @@ MARKEN = [
     ("snippets/lx-edit-karte.liquid", "alt: p.title }}", "Karte der Pool-Reihen (Technik, Saison, Bereiche, Streetwear, Glamour): alt = Produkttitel"),
     ("sections/luxe-home-reviews.liquid", "alt: review_product.title }}", "Produktbild unter den Startseiten-Bewertungen: alt = Produkttitel"),
     ("snippets/lx-warenkorb-ergaenzung.liquid", "new m.CartAddEvent(", "Schnell-Hinzufügen der Warenkorb-Ergänzung meldet sich beim Theme (Schublade/Seite rendern neu) — ohne fällt es aufs Formular zurück"),
+    ("snippets/lx-warenkorb-ergaenzung.liquid", 'formaction="{{ routes.cart_add_url }}"', "Warenkorb-Reihe ohne form[action*=/cart/add]: sonst hält der Gestalter sie für sein Produkt («noch nicht eingerichtet», 23.12.2026, dropship/selbst-gestalten-2312/korbreihe_fix.py)"),
 ]
 
 
