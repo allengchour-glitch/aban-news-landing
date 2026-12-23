@@ -230,3 +230,10 @@
 16741635752327	uebersprungen-status	2026-12-23
 16741636833671	uebersprungen-status	2026-12-23
 16745117188487	eu-sku-gesetzt:CJSN132328002BY	2026-12-23	RGB-Stehlampe mit Fernbedienung und Musikmodus
+16766003970439	uebersprungen-status	2026-12-23
+16766345609607	uebersprungen-status	2026-12-23
+16766350164359	uebersprungen-status	2026-12-23
+16769489994119	uebersprungen-status	2026-12-23
+16769626177927	unklar:farbe-unbekannt	2026-12-23	Mini-Waffeleisen für Bubble Waffles
+16775770538375	eu-sku-gesetzt:CJYD254788901AZ	2026-12-23	Elektrischer Mixer, Entsafter & Grinder
+16776567292295	eu-sku-gesetzt:CJZS164230203CX	2026-12-23	LED-Teelichter Set mit Ladestation
