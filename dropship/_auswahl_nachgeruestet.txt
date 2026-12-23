@@ -5795,3 +5795,4 @@
 16822512681351	Farbe:6:6	2026-12-23	dekofigur-gorilla-aus-kunstharz-381760
 16822512320903	Farbe:3+Grösse:5:15	2026-12-23	ring-set-mit-zirkonia-2c4afb
 16820456259975	Variante:7:7+ki	2026-12-23	aufbewahrungstasche-mit-rollen-zum-umziehen-612200
+16820417233287	Farbe:13:13+ki	2026-12-23	munzborse-aus-echtem-leder-mit-reissverschluss-821824

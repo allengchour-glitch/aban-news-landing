@@ -5,7 +5,7 @@ Subject: Parcel not progressing — order LX1067 / tracking YT2635200700694032
 
 Hello CJ support,
 
-order LX1067 (tracking YT2635200700694032, carrier YunExpress) was placed on 2026-12-17 and shipped on 2026-12-20. The tracking shows no new tracking event since 2026-12-22 (last event: Warehouse out and return). The customer was promised delivery within 10–20 business days.
+order LX1067 (tracking YT2635200700694032, carrier YunExpress) was placed on 2026-12-17 and shipped on 2026-12-20. The tracking shows no new tracking event since 2026-12-23 (last event: Returned). The customer was promised delivery within 10–20 business days.
 
 Please (1) ask the carrier for the current location and ETA and send us the inquiry reference, and (2) if the parcel is lost or cannot be located within 5 business days, reship it or refund the order amount to our CJ wallet.
 
