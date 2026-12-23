@@ -7,6 +7,10 @@ beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrsei
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
 
+## Claude · Neon Jump, Kampagne · 23.12.2026
+
+Neu `neon-jump-kampagne.html` (Code `js/neon-jump/`, Anleitung `spiele-dev/neon-jump/README.md`). Level nur in `level.js` ändern, danach `laeufe-bauen.cjs` und `alle.sh`. Der Klassiker `neon-jump.html` bleibt. Der Online-Raum für vier benutzt `js/mp.js` unverändert.
+
 ## Claude · Tempel der Zwei, Kampagne · 22.12.2026
 
 Neu `tempel-kampagne.html` (Code `js/tempel-zwei/kampagne/`, Anleitung `spiele-dev/tempel-zwei/kampagne/README.md`). Level nur in `level.js` ändern, danach `wege-bauen.cjs` und `kampagne.test.cjs`. Der Klassiker `neon-zusammen.html` bleibt. Der Besitzer will zuerst Bescheid, bevor das nächste Spiel drankommt.
