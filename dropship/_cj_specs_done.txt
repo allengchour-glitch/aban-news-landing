@@ -7718,3 +7718,5 @@ schwarze-tastatur-9a90e4	gesetzt-3
 langstrecken-bell-c0932a	gesetzt-2
 auto-ladegerat-fur-schnelle-drahtlose-aufladun-425600	gesetzt-4
 herren-quarzuhr-mit-kalender-und-chronograph-606208	gesetzt-7
+auto-ladestation-328768	gesetzt-4
+auto-wireless-lader-680704	gesetzt-3
