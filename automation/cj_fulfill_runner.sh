@@ -28,6 +28,8 @@ while true; do
   # 22.12.2026 (Betreiber «auto paid machen»): frisch angelegte Auftraege sind juenger als 5 min und kommen im naechsten Lauf dran (≈ 10–15 min nach der Bestellung).
   echo "=== $(date -u +%H:%M) bezahlen"
   SCHARF=1 timeout 400 python3 automation/cj_autozahlung.py 2>&1 | tail -5
+  # 23.12.2026 (#1070): Printful-Entwuerfe tragen das Muster statt des Kundenbilds → Datei tauschen (nie freigeben, nie bezahlen)
+  SCHARF=1 timeout 120 python3 automation/printful_entwurf_wache.py 2>&1 | tail -5
   echo "=== $(date -u +%H:%M) fulfillen"
   timeout 900 python3 automation/cj_fulfill_engine.py 2>&1 | tail -20
 

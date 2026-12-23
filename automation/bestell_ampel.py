@@ -281,6 +281,20 @@ def fortura_stand(nr, h, pfad=FORTURA_LEDGER, jetzt=None):
     return f"Fortura: {fst}", "" if ok else " ⚠️"
 
 
+def printful_stand(nr, skus, pfad=None):
+    """Zeile des Printful-Wächters zu einer reinen Printful-Bestellung (SKU «<sync>_<variante>»); '' = kein Eintrag oder andere Ware dabei. Wirft nie."""
+    import re
+    try:
+        if not skus or not all(re.fullmatch(r"\d+_\d+", x) for x in skus):
+            return ""
+        s = json.load(open(pfad or os.path.join(REPO, "dropship/_printful_stand.json"))).get(str(nr))
+        sys.path.insert(0, os.path.join(REPO, "automation"))
+        from printful_entwurf_wache import zeile
+        return zeile(s) if s else ""
+    except Exception:
+        return ""
+
+
 def automatik_an():
     """True, wenn die CJ-Autozahlung eingeschaltet ist (nur lokale Dateien); im Zweifel False = Zahl-Link zeigen."""
     try:
@@ -543,6 +557,11 @@ def selbsttest():
     finally:
         time.sleep = alt_sleep
     faelle += [(nd2, None), (gr2.startswith("kein Shop-Token"), True), (nd3, None), (gr3, "Shopify: Testausfall")]
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".json") as tfp:
+        json.dump({"5": {"urteil": "gut", "status": "pending", "text": "", "betrag": "", "fehler": ""}, "6": {"urteil": "tauschen", "status": "draft", "text": "", "betrag": "", "fehler": ""}}, tfp)
+    faelle += [("bezahlt" in printful_stand("5", ["1_2"], tfp.name), True), ("⚠️" in printful_stand("6", ["1_2"], tfp.name), True),
+               (printful_stand("5", ["1_2", "CJYD1"], tfp.name), ""), (printful_stand("7", ["1_2"], tfp.name), ""), (printful_stand("5", ["1_2"], "/gibt/es/nicht"), "")]
+    os.unlink(tfp.name)
     # belegte Zuordnung wirkt in der Zeile: eine Fremd-SKU MIT Zuordnung ist CJ-Ware (kein «kein Bestellweg»), nach 45 min ⚠️ als «KEIN CJ-Auftrag»
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".tsv") as tf3:
         tf3.write("LX-TEST-MAPPED\tCJVID9\tTest\n")
@@ -675,6 +694,11 @@ def _bestellungen(holen=None, watch=None, jetzt=None):
             if skus and all(x.startswith("fortura-") for x in skus):
                 st, warn = fortura_stand(nr, h)
                 teile.append(f"#{nr} {alt} CHF {float(o['totalPriceSet']['shopMoney']['amount']):.2f} → {st}{warn}")
+                continue
+            # 23.12.2026 (#1070): reine Printful-Bestellung hat nie einen CJ-Auftrag — Stand aus printful_entwurf_wache.py
+            pst = printful_stand(nr, skus)
+            if pst:
+                teile.append(f"#{nr} {alt} CHF {float(o['totalPriceSet']['shopMoney']['amount']):.2f} → {pst}")
                 continue
             # 13.10.2026 Nachtrag: Mischkorb (CJ + Fortura) zeigte nur den CJ-Stand; der Fortura-Teil (z. B. «abweichend») fehlte.
             f_zusatz = ""

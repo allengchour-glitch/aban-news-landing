@@ -705,6 +705,7 @@ if [ -n "$FIRECRAWL_API_KEY" ] && [ -f "$REPO_AUTO/firecrawl_preisvergleich.py" 
   ( cd "$K_REPO" && starte preisvergleich env LIMIT=40 RESERVE=1500 PARALLEL=2 python3 automation/firecrawl_preisvergleich.py --pools )
 fi
 
+[ -f "$REPO_AUTO/printful_entwurf_wache.py" ] && { ( cd "$REPO_AUTO/.." && SCHARF=1 timeout 90 python3 "$REPO_AUTO/printful_entwurf_wache.py" 2>/dev/null | grep "⚠️" ) || true; }   # 23.12. (#1070): Kundenbild statt Muster
 timeout 180 python3 "$REPO_AUTO/bestell_ampel.py" 2>/dev/null || echo "BESTELLUNGEN: unklar (Ampel-Skript fehlt oder > 180 s)"   # 19.10. (AMP-6): timeout
 # 19.10.2026: Pflichten, die nur eine Claude-Sitzung erledigen kann (Search Console über den OpenSEO-Konnektor): als Zeile, die die 4-h-Routine liest
 python3 "$REPO/tools/gsc_schnappschuss.py" --faellig 2>/dev/null || true

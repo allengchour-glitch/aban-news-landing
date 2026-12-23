@@ -1,8 +1,4 @@
 {
- "LX1044": {
-  "status": "DELIVERED",
-  "tracking": "EQKPT8613442800YQ"
- },
  "LX1045": {
   "status": "DELIVERED",
   "tracking": "YT2632800708577403"
@@ -88,7 +84,7 @@
   "tracking": "ZHPHD261217538165ML"
  },
  "LX1067": {
-  "status": "UNSHIPPED",
+  "status": "SHIPPED",
   "tracking": "ZHPHD261223195424ML"
  },
  "LX1068": {

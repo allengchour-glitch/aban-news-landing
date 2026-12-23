@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-23 · 🤖 Printful-Wächter: Kundenbild statt Muster, automatisch
+Betreiber «printful selbstgestalten verbessern». Neu `automation/printful_entwurf_wache.py` (24/24, Mutation 16/16): vergleicht je offener Bestellung die Druckdatei mit dem Printful-Entwurf, tauscht das Muster gegen das Kundenbild, liest zurück und meldet aufs Handy «freigeben und bezahlen». Bestätigt und bezahlt NIE. Läuft im Bestell-Runner (alle ~5 min) und im Keepalive; die Bestell-Ampel zeigt den Printful-Stand statt «KEIN CJ-Auftrag». Stickerei, Strick, fremde Datei-Adressen: nur Warnung. Am echten Auftrag #1070 nur der Lesefall geprüft, der Tausch dort von Hand mit demselben Aufruf.
+
 ## 2026-12-23 · 🖨️ #1070 (iPhone-Hülle «Selbst gestalten»): Printful-Entwurf trägt den Platzhalter
 CHF 35.41 bezahlt (15:15 UTC). Die Printful-App legte sofort einen Entwurf an, aber mit der Musterdatei «Dein Design» statt der Druckdatei des Kunden (die steht in den Bestelleigenschaften, 1392×2220, gleiche Grösse). Ohne Tausch würde das Muster gedruckt. Kosten USD 26.20, Status Entwurf, nichts bestätigt.
 **Lehre:** Bei jeder Selbst-gestalten-Bestellung vor der Freigabe das Vorschaubild im Printful-Entwurf ansehen. Der eigene Sync auf main liest nur (keine Freigabedatei) und ersetzt den App-Entwurf nicht. Druckdatei-Adressen und Kundenbilder nie ins Repo (öffentlich).

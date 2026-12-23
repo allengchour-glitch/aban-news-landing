@@ -113,6 +113,7 @@ PRUEFUNGEN = [
     ("BESTELL-AUTOMAT-TEST", ["python3", "automation/cj_order_engine.py", "--selbsttest"], "exit", "--selbsttest"),
     # 22.12.2026 CJ-Autozahlung (automation/cj_autozahlung.py): hermetisch (Netz gesperrt, Attrappen), je Bedingung ein Fall + Mutationsprobe; zahlt nie.
     ("CJ-AUTOZAHLUNG-TEST", ["python3", "automation/cj_autozahlung.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("PRINTFUL-ENTWURF-TEST", ["python3", "automation/printful_entwurf_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("CJ-AUTOZAHLUNG-MUTATION", ["python3", "automation/cj_autozahlung.py", "--mutation"], "exit", "--mutation"),
     ("FORTURA-ZUGANG-TEST", ["python3", "automation/fortura_zugang.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 Push-Schutz (Betreiber-Screenshots 14:32: 8× «Fortura: Problem zu LX1060» aus dem Prozess-Test eines Bauers, die Bestellung gibt es nicht): Kopien unter /tmp und LUXE_KEIN_PUSH erreichen den echten ntfy-Kanal nie.
