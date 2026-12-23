@@ -2260,3 +2260,27 @@ gid://shopify/Product/16654366343559	a	kids
 gid://shopify/Product/16816960602503	a	kids
 gid://shopify/Product/16822257975687	a	kids
 gid://shopify/Product/16822317810055	a	kids
+gid://shopify/Product/16826243678599	w	Kleinteile	Klemmbaustein-Set Architektur-Gebäudemodell, mehr als 800 Stück
+gid://shopify/Product/16826244006279	w	Kleinteile	Klemmbaustein-Auto als Sportwagen-Modell
+gid://shopify/Product/16826247315847	w	Kleinteile	Puppenhaus aus Holz als 3D-Steckbausatz
+gid://shopify/Product/16826247479687	w	Kleinteile	Buntes Bauklotz-Set aus Holz für Kinder
+gid://shopify/Product/16826247676295	w	Kleinteile	Klemmbaustein-Set Telefonzelle mit Spielfigur
+gid://shopify/Product/16826247774599	w	Kleinteile	Spielzeugauto aus Klemmbausteinen für Kinder · 236 Teile
+gid://shopify/Product/16826763706759	w	Kleinteile	Klemmbaustein-Auto Sportwagen-Modellbausatz
+gid://shopify/Product/16826764067207	w	Kleinteile	Spielzeugauto aus Klemmbausteinen für Kinder
+gid://shopify/Product/16826766623111	w	Kleinteile	Lernuhr aus Holz mit bunten Steckbausteinen für Kinder
+gid://shopify/Product/16826770194823	w	Kleinteile	Klemmbaustein-Set Sportwagen, 292 Teile
+gid://shopify/Product/16826770751879	w	Kleinteile	Klemmbausteine Formel-1-Rennwagen mit Figur
+gid://shopify/Product/16826771865991	w	Kleinteile	Klemmbaustein-Auto Sportwagen-Bausatz
+gid://shopify/Product/16826774389127	w	Kleinteile	Klemmbaustein-Set japanisches Laden-Modell für Kinder
+gid://shopify/Product/16826790740359	w	Kleinteile	Klemmbaustein-Set Landungsboot mit Figuren
+gid://shopify/Product/16826843169159	w	Kleinteile	Klemmbaustein-Set Segelschiff mit Totenkopf-Motiv
+gid://shopify/Product/16826886291847	w	Kleinteile	Klemmbaustein-Set Militärfahrzeuge für Kinder
+gid://shopify/Product/16826994688391	w	Kleinteile	Klemmbaustein-Auto zum Zusammenbauen
+gid://shopify/Product/16827042136455	w	Kleinteile	Klemmbaustein-Auto Sportwagen mit Rennstreifen
+gid://shopify/Product/16827070218631	w	Kleinteile	Konstruktionsspielzeug mit Zahnrädern · 81 Teile
+gid://shopify/Product/16825944572295	a	kids
+gid://shopify/Product/16826252886407	a	toddler
+gid://shopify/Product/16826253050247	a	toddler
+gid://shopify/Product/16826256818567	a	toddler
+gid://shopify/Product/16827463401863	a	kids
