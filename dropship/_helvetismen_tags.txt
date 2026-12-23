@@ -451,3 +451,8 @@
 2026-12-22	gid://shopify/Product/15481763889537	natel	Richtmikrofon für Kamera und Handy mit Windschutz
 2026-12-22	gid://shopify/Product/15499948786049	natel	Ladeständer aus Holz für Uhr, Handy und Tablet
 2026-12-22	gid://shopify/Product/15499998396801	natel	Kabellose Ladestation für das Handy
+2026-12-23	gid://shopify/Product/16825202278791	natel	Smartphone-Kühler mit Digitalanzeige und Clip
+2026-12-23	gid://shopify/Product/16825836241287	natel	Trinkflasche mit integriertem Handyfach für Sport
+2026-12-23	gid://shopify/Product/16825931399559	natel	Bauchtrainer mit vier Rollen und Smartphone-Halterung
+2026-12-23	gid://shopify/Product/16825937494407	natel	Ladestation mit integrierter Leuchte für Smartphones
+2026-12-23	gid://shopify/Product/16826252689799	natel	Bluetooth-Lautsprecher mit Wecker und Handyhalterung
