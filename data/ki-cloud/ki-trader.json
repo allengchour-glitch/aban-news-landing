@@ -1032,6 +1032,30 @@
     "btc": 44984.3203125,
     "eth": 1485.6739501953125
    }
+  },
+  {
+   "stand": "2026-12-22",
+   "zeit": "2026-12-23T11:36:23+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 772,
+   "kosten_usd": 0.022132,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Klarer Abwärtstrend: -17,8 % unter dem 50-Tage- und rund -30 % unter dem 200-Tage-Schnitt, 90 Tage -43 %. Seit dem Crash um 43'000 bildet sich aber eine Bodenzone bei 44'000–47'000. Der Tagessprung von +6,7 % auf 47'984 liegt am oberen Rand dieser Spanne, 50'420 ist der nächste Widerstand. Angst&Gier 12, MVRV 0,97 und niedriges Funding sprechen für Erschöpfung der Verkäufer. Der Trend bleibt negativ und die Schwankung liegt bei 86 %, daher nur kleine Long-Position. Erhöhung von +0,05 auf +0,10, die Gebühr dafür ist vernachlässigbar.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.1,
+    "begruendung": "Relativ stärker als BTC: 7 T. +12 %, nur -9,5 % unter dem 50-Tage-Schnitt. Seit dem Tief bei 1'359 steigen die Hochs und Tiefs. MVRV 0,82 zeigt eine deutliche Unterbewertung, das Funding ist neutral. Der übergeordnete Abwärtstrend bleibt intakt, der Widerstand liegt bei 1'563 bzw. 1'600. Position unverändert bei +0,10.",
+    "sicherheit": 0.35
+   },
+   "kommentar": "Extreme Angst, MVRV unter 1 und eine Stabilisierung nach dem Crash rechtfertigen kleine Long-Positionen. Gegen mehr sprechen der intakte Abwärtstrend und die hohe Volatilität. Ein Schluss unter 44'000 (BTC) bzw. 1'380 (ETH) wäre ein Grund, flach zu gehen.",
+   "kurse": {
+    "btc": 47983.51953125,
+    "eth": 1545.01025390625
+   }
   }
  ]
 }
