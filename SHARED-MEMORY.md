@@ -7,6 +7,10 @@ beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrsei
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
 
+## Claude · Prisma Rallye, Kampagne · 23.12.2026
+
+Neu `prisma-rallye.html` (Code `js/prisma-rallye/`, Anleitung `spiele-dev/prisma-rallye/README.md`). Das Spiel benutzt Figuren und Werkzeug aus `js/neon-jump/` mit: Änderungen dort in beiden Spielen prüfen. Der Klassiker `neon-racer.html` bleibt.
+
 ## Claude · Neon Jump, Kampagne · 23.12.2026
 
 Neu `neon-jump-kampagne.html` (Code `js/neon-jump/`, Anleitung `spiele-dev/neon-jump/README.md`). Level nur in `level.js` ändern, danach `laeufe-bauen.cjs` und `alle.sh`. Der Klassiker `neon-jump.html` bleibt. Der Online-Raum für vier benutzt `js/mp.js` unverändert.

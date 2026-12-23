@@ -105,7 +105,7 @@
       b.rein(new T.OctahedronGeometry(0.042), f.auge, [0.092, 0.235, 0.152], [0, 0.45, 0], [0.8, 1.35, 0.5], 1); /* Funke auf der Brust */
       b.rein(kugel, f.hose, [0, 0.2, -0.185], 0, [0.135, 0.15, 0.095]); b.rein(torus, f.hell, [0, 0.2, -0.262], 0, [0.075, 0.075, 0.08]); b.rein(klein, f.auge, [0, 0.2, -0.262], 0, [0.062, 0.062, 0.04], 1); /* Rucksack mit Lichtkern */
       b.rein(torus, f.schal, [0, 0.4, 0], [Math.PI / 2 + 0.08, 0, 0], [0.135, 0.125, 0.42]); b.rein(torus, f.schal, [0, 0.355, 0.012], [Math.PI / 2 - 0.1, 0.12, 0], [0.155, 0.145, 0.38]); teil(torso, b);
-      kopf = gelenk(torso, 0, 0.42, 0); b = W.bau();
+      F.kopf = kopf = gelenk(torso, 0, 0.42, 0); b = W.bau();
       b.rein(kugel, f.jacke, [0, 0.305, -0.05], 0, [0.36, 0.352, 0.325]); b.rein(kugel, f.jacke, [0, 0.24, -0.09], 0, [0.3, 0.27, 0.29]);
       b.rein(torus, f.hell, [0, 0.285, 0.15], [-0.05, 0, 0], [0.285, 0.258, 0.34]); /* Kapuzenrand */
       b.rein(kugel, "#1a1233", [0, 0.283, 0.13], 0, [0.284, 0.257, 0.222]); /* Gesicht im Schatten */

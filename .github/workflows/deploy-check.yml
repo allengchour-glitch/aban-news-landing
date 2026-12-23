@@ -70,6 +70,8 @@ jobs:
         run: node spiele-dev/tempel-zwei/kampagne/kampagne.test.cjs
       - name: Neon Jump, Kampagne pruefen (Regeln, alle 42 Level loesbar, Bausteine, Profile)
         run: sh spiele-dev/neon-jump/alle.sh
+      - name: Prisma Rallye, Kampagne pruefen (Strecken, alle 36 Laeufe schaffbar, Profile, Toene)
+        run: sh spiele-dev/prisma-rallye/alle.sh
       - name: Tempel-Klassiker, Bildschärfe folgt der Bildrate
         run: node spiele-dev/tempel-zwei/schaerfe.test.cjs
       - name: Online-Spiele, Vermittlung und Umleitungsserver pruefen (Rechnung)
