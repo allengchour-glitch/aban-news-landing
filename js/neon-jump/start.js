@@ -45,6 +45,7 @@
     N.vor = function (s, f) { for (var i = 0; i < s * 60; i++) { takt(1 / 60); if (f && f()) break; } neu = true; return i / 60; };
     var vor = 0, erst = 0; function bild(t) {
       root.requestAnimationFrame(bild); var ms = t - vor; vor = t; if (d.hidden || N.steht && !neu) return; var dt = Math.min(0.12, Math.max(0.001, ms / 1000)), an = N.steht ? false : takt(dt);
+      if (N.menue.deckt && erst >= 3) return; /* eine ganze Seite liegt davor: nichts zeichnen */
       if (an || neu) { B.male(); neu = false; if (an && G.lage !== "laden") B.guete(ms); if (erst < 3 && ++erst === 3) { warte.classList.add("fertig"); setTimeout(function () { warte.remove(); }, 600); } }
     }
     N.wende(); d.body.dataset.geraet = I.geraet; N.warteWeg = function () { erst = 3; warte.remove(); };

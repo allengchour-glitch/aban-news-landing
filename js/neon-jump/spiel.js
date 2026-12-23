@@ -32,7 +32,7 @@
       L.k.forEach(function (o, j) { o.nr = L.glimmer + j; o.schon = !!(alt0.g >> j & 1); }); var h = w.halt, filme = w.kino ? [[w.kino[0], { welt: w.kino[3], rede: def.rede }, ""]] : w.film === false || h ? [] : filmliste(def, s, modus, q); if (filme.length || L.boss) L.film = 1;
       R = G.lauf = { def: def, L: L, modus: modus, zahl: q.zahl, namen: q.namen, art: q.art, eigen: q.eigen, netz: q.netz, s: s, w: w, frei: !L.tanz && !L.p.some(function (p) { return p.takt !== undefined; }), fluss: 0, flussMax: 0, flussT: 0, takt: 0, taktCk: 0, reihe: 0, reiheMax: 0, kette: [0, 0, 0, 0], kammer: {}, pfad: [], pfadOk: !h, hinter: [0, 0, 0, 0], stuerze: 0, tipp: 0, hilfe: false, schlaf: 0, ende: 0 };
       B.lade(L, { zahl: q.zahl, art: q.art, satz: q.satz, spur: q.spur, eigen: q.netz ? q.eigen : undefined }); st = R.st = K.neu(L, q.zahl); T.eigen = q.netz ? q.eigen : null; T.level(L, st); T.vorladen(L); I.tanz = !!L.tanz; stern = null;
-      A.level(L, { boss: def.boss ? D.WELT[def.welt - 1].boss : "", jagd: modus === "jagd" }); A.namen(q.zahl > 1 ? q.namen.map(function (n, j) { return { name: n, farbe: FARBE[q.art[j]] }; }) : []);
+      A.level(L, { boss: def.boss ? D.WELT[def.welt - 1].boss : "", jagd: modus === "jagd" }); A.koepfe(q.art.slice(0, q.zahl).map(function (a, j) { return { html: N.menue.gesicht(a, q.satz && q.satz[j] || "funke"), farbe: FARBE[a] }; })); A.namen(q.zahl > 1 ? q.namen.map(function (n, j) { return { name: n, farbe: FARBE[q.art[j]] }; }) : []);
       if (h) hole(h); else if (R.netz && N.netz) N.netz.level(R);
       if (N.nachBau) N.nachBau(R); if (w.kino) spieleFilme(filme, function () { G.raus(); }); else if (filme.length) spieleFilme(filme, function () { los(true); }); else los(false);
     }
@@ -55,7 +55,7 @@
       if (!nachFilm) { B.schnitt(); st.h.forEach(function (h, i) { B.ereignis({ k: "zurueck", i: i, x: h.x, y: h.y }, st); }); if (A.zu) A.vorhang(false); }
       var w = D.WELT[d.welt - 1], k = NEU[d.id] || (L.tanz ? [["s"], "im Takt"] : null); A.ansage({ nr: R.modus === "kampagne" ? w.name + " · " + d.id : { tag: "Heute", jagd: "Endlos", bau: "Baukasten", probe: "Probelauf" }[R.modus] || "", name: d.name, text: d.ziel, farbe: w.farbe, tasten: k && !R.w.halt ? tasten(k) : "", dauer: k && !R.w.halt ? 6 : 3.4 }); if (N.nachStart) N.nachStart(R);
     }
-    function tasten(k) { return k.map(function (q) { return typeof q === "string" ? "<span>" + q + "</span>" : q.map(function (t) { return "<kbd>" + root.JumpEsc(I.taste(t)) + "</kbd>"; }).join(""); }).join(" "); } G.tasten = tasten;
+    function tasten(k) { var h = "", i; for (i = 0; i < k.length; i += 2) h += "<span>" + k[i].map(function (t) { return "<kbd>" + root.JumpEsc(I.taste(t)) + "</kbd>"; }).join("") + (k[i + 1] || "") + "</span>"; return h; } G.tasten = tasten;
     function ortet(neu) { st.h.forEach(function (h, i) { alt[i] = { x: h.x, y: h.y }; if (neu || !vis[i]) vis[i] = { x: h.x, y: h.y }; }); vis.length = st.h.length; }
 
     /* ---------- Speicherpunkt ---------- */

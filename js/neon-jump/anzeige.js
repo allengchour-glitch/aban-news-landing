@@ -33,6 +33,8 @@
       /* Fortschritt: Laternen als Punkte auf der Strecke */
       dom.weg.hidden = !!z.jagd; dom.wegp.forEach(function (e) { e.remove(); }); dom.wegp = L.c.map(function (c) { var e = neu("", dom.weg, "", "b"); e.style.left = anteil(c[0]) * 100 + "%"; return e; }); hinweis("");
     };
+    /* kleine Gesichter zeigen auf der Strecke, wer wo ist: l = [{html, farbe}] */
+    A.koepfe = function (l) { (dom.kp || []).forEach(function (e) { e.remove(); }); dom.kp = l.map(function (q) { var e = neu("", dom.weg, q.html, "u"); if (l.length > 1) e.style.setProperty("--k", q.farbe); return e; }); };
     function anteil(x) { return Math.max(0, Math.min(1, (x - L.start[0]) / (L.ziel[0] - L.start[0]))); }
     A.zeige = function (an) { A.an = an; hud.hidden = !an; if (!an) { dom.an.hidden = true; ansageT = 0; } };
 
@@ -45,7 +47,7 @@
       if (st.boss && !dom.bo.hidden) setz("hp", st.boss.hp, function (v) { var l = dom.bop.children; for (var j = 0; j < l.length; j++) l[j].className = j < v ? "" : "leer"; dom.bo.classList.toggle("tot", v <= 0); if (w.hpAlt !== undefined && v < w.hpAlt) stoss(dom.bo, "pop"); w.hpAlt = v; });
       if (L.frist) { var r = Math.max(0, L.frist - st.geh); setz("fr", st.zu ? "weg" : r < 10 ? r.toFixed(1) : String(Math.ceil(r)), text(dom.frz)); setz("eng", r < 10 && !st.won && !st.zu, klasse(dom.fr, "eng")); setz("frw", st.zu, klasse(dom.fr, "weg")); }
       if (L.tanz) setz("ta", z.reihe || 0, function (v) { dom.taz.textContent = v; if (v) stoss(dom.ta, "pop"); }); if (!dom.we.hidden) setz("we", z.weite || 0, text(dom.wez));
-      if (!dom.weg.hidden) { var x = 0; h.forEach(function (q) { if (!q.fort && !(q.tot > 0)) x = Math.max(x, q.x); }); if (x) dom.wegf.style.transform = "scaleX(" + anteil(x).toFixed(3) + ")"; setz("ck", st.ckn, function (v) { dom.wegp.forEach(function (e, j) { e.classList.toggle("an", j <= v); }); }); }
+      if (!dom.weg.hidden) { var x = 0; h.forEach(function (q) { if (!q.fort && !(q.tot > 0)) x = Math.max(x, q.x); }); if (x) dom.wegf.style.transform = "scaleX(" + anteil(x).toFixed(3) + ")"; (dom.kp || []).forEach(function (e, i) { var q = h[i]; if (q) setz("kp" + i, q.fort ? -1 : (anteil(q.x) * 100).toFixed(1), function (v) { e.style.display = v < 0 ? "none" : ""; e.style.left = v + "%"; }); }); setz("ck", st.ckn, function (v) { dom.wegp.forEach(function (e, j) { e.classList.toggle("an", j <= v); }); }); }
       setz("fl", z.fluss || 0, function (v) { dom.fl.hidden = v < 5; dom.flz.textContent = v; var s = v >= 60 ? 3 : v >= 40 ? 2 : v >= 20 ? 1 : 0; setz("fls", s, function (q) { dom.fl.className = "h-fluss s" + q; stoss(dom.fl, "pop"); }); }); if (z.fluss >= 5) dom.flb.style.transform = "scaleX(" + Math.max(0, z.flussRest).toFixed(2) + ")";
       namen(dt, st, z); for (i = sprueche.length - 1; i >= 0; i--) { var s = sprueche[i]; s.t -= dt; if (s.t <= 0) { s.e.remove(); sprueche.splice(i, 1); } else { var q = B.bild(s.x, s.y); s.e.style.transform = "translate(" + Math.round(q[0]) + "px," + Math.round(q[1]) + "px)"; } }
     };
