@@ -103,3 +103,6 @@ Weiter verbessern bis nächste Bestellung (sparsam bis So 27.12.): 1) bestell_am
 
 ### trig_01Qe1kkhrpYZmj8YQ92Lm9f6 · 2026-12-28T08:10:00Z · CJ-Reserve Nachmessung
 CJ-Punkte-Reserve nachmessen (scharf seit 22.12. 07:23 UTC): cj_punkte_reserve.py --tage 8 und --zeile, Kriterien §7 «28.12.» in CJ-LAGER-RESERVE-2112.md. Import-Kern unter 2'630: zuerst Container-Ausfallzeit abziehen (Verlauf-Lücken), dann Reserve senken (z. B. 8'000). Journal, Bericht, pushen; höchstens ein Satz.
+
+### trig_01Pd7M8Bxifu38S6Hfu4FAST · 2026-12-30T09:47:00Z · #1070 Printful-Versand prüfen
+#1070 (Printful 198589016): Status und Sendung per API lesen; versandt → Sendungsnummer und Versandmeldung in Shopify? (sync_variant_id nach Bildtausch leer). failed/onhold/canceled oder Nummer fehlt: dem Betreiber melden; sonst nur Journal. Keine Kundendaten ins Repo.

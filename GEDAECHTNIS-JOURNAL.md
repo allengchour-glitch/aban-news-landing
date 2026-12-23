@@ -25,6 +25,7 @@ CHF 35.41 bezahlt (15:15 UTC). Die Printful-App legte sofort einen Entwurf an, a
 **Lehre:** Bei jeder Selbst-gestalten-Bestellung vor der Freigabe das Vorschaubild im Printful-Entwurf ansehen. Der eigene Sync auf main liest nur (keine Freigabedatei) und ersetzt den App-Entwurf nicht. Druckdatei-Adressen und Kundenbilder nie ins Repo (öffentlich).
 **Nachtrag ~15:50 UTC, Betreiber «mach du alles»:** Druckdatei aus der Bestellung per `PUT /orders/<id>` in den Entwurf gesetzt (Skript nur im Scratchpad), Mockup geprüft: Motiv sitzt, Kamera verdeckt nur einen Teil der Hand. Preis unverändert USD 26.20, Status weiter Entwurf; offen ist nur die Freigabe. Beobachten: `sync_variant_id` ist nach dem PUT leer → prüfen, ob die Sendungsnummer in Shopify ankommt.
 **Freigabe (Betreiber hat den Aufruf erlaubt):** Printful → `failed`, «Invalid Card Number»: Die hinterlegte Karte geht nicht, nichts abgebucht. Betreiber muss in Printful unter Billing eine gültige Zahlungsart hinterlegen, danach Auftrag erneut absenden.
+**15:34 UTC:** Betreiber hat bei Printful bezahlt; Auftrag `pending` ohne Fehler, Kundenbild und Vorschau stimmen, Druck in der EU. Versandprüfung am 30.12. per Erinnerung.
 Motiv zeigt eine bekannte Anime-Figur (Rechte Dritter): Printful kann es ablehnen; Entscheid beim Betreiber.
 
 ## 2026-12-23 · ⌚ 24 Uhren waren bei CJ Blutzucker-/Harnsäure-Geräte

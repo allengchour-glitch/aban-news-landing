@@ -195,3 +195,4 @@ trig_012upan5FPWvypv9q3B2QBHD	einmal	2027-09-06T08:23:00Z	Eldris Verpackung: Kü
 trig_016ST8MH1dwbXAw8ESuzWknc	einmal	2026-12-24T01:40:00Z	Lieferumfang: Rest gegen CJ prüfen	messen.py --cj 400 (rund 123 offen), berichtigen.py --scharf
 trig_01NAtZZoqMfDGiczobHi9pcP	einmal	2026-12-24T06:40:00Z	Weiter verbessern bis Bestellung (24.12.)	Kette: Ampeln, Gmail, Shop-Kampagne, 1 Folgeaufgabe, neu anlegen
 trig_01Qe1kkhrpYZmj8YQ92Lm9f6	einmal	2026-12-28T08:10:00Z	CJ-Reserve Nachmessung	cj_punkte_reserve.py --tage 8, Kriterien CJ-LAGER-RESERVE-2112.md §7
+trig_01Pd7M8Bxifu38S6Hfu4FAST	einmal	2026-12-30T09:47:00Z	#1070 Printful-Versand prüfen	Status 198589016, Sendungsnummer in Shopify?
