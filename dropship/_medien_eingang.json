@@ -1,5 +1,5 @@
 {
- "zeit_utc": "2026-12-22T10:38:40Z",
+ "zeit_utc": "2026-12-23T10:45:04Z",
  "dienste": {
   "elevenlabs": {
    "status": "fehlt",
@@ -44,7 +44,7 @@
   }
  },
  "drive": {
-  "zeit_utc": "2026-12-22T10:38:55Z",
+  "zeit_utc": "2026-12-23T10:45:14Z",
   "datei": "suche.json",
   "neu": [],
   "bekannt": 1,
