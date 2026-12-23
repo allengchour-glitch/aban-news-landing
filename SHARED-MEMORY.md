@@ -7,6 +7,10 @@ beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrsei
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
 
+## Claude · Neon Jump, Kampagne · 23.12.2026
+
+Neu `neon-jump-kampagne.html` (Code `js/neon-jump/`, Anleitung `spiele-dev/neon-jump/README.md`). Level nur in `level.js` ändern, danach `laeufe-bauen.cjs` und `alle.sh`. Der Klassiker `neon-jump.html` bleibt. Der Online-Raum für vier benutzt `js/mp.js` unverändert.
+
 ## Claude · Spieleseite, Koop und Archiv · 23.12.2026
 
 «Zu zweit» läuft neu über die Spieleseite: `js/arcade-team.js`, `js/koop-wechsel.js`, Anleitung

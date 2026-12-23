@@ -79,7 +79,7 @@
     nr = n; briefDef = tag || D.level[n]; tagLauf = tag || null; var w = D.welten[+briefDef.id[0] - 1]; $("bWelt").textContent = tag ? "Tagesprüfung" : w.name + ", Level " + briefDef.id[2]; $("bName").textContent = briefDef.name; $("bText").hidden = !(n % 5 === 0 || briefDef.boss) || !!tag; $("bText").textContent = briefDef.boss ? "Diese Prüfung bewacht: " + w.boss + "." : w.text; $("bZiel").textContent = briefDef.ziel; liste($("bMissionen"), missionText(briefDef), P.stern[briefDef.id] && !tag ? P.stern[briefDef.id] : null); zeige("brief");
   }
   function los(d, zustand) {
-    def = d; L = K.parse(def); st = K.create(L); if (zustand) K.unpack(L, st, zustand); undo = []; tippN = 0; zurueckBenutzt = 0; ruf = null; aktiv = 0; wege = [null, null]; modus = "spiel"; bereit = ruhig ? 0.2 : 2.1;
+    def = d; L = K.parse(def); st = K.create(L); if (zustand) K.unpack(L, st, zustand); undo = []; tippN = 0; zurueckBenutzt = 0; ruf = null; aktiv = 0; wege = [null, null]; modus = "spiel"; bereit = ruhig ? 0.15 : 0.9; puffer = [0, 0];
     document.body.className = "im-spiel" + (art === "solo" ? "" : " zwei") + (art === "lokal" ? " lokal" : ""); $("hud").hidden = false; zeige(null); if (document.activeElement) document.activeElement.blur();
     B.kamera.mode = "spiel"; B.lade(L, st, +def.id[0]); B.aktiv = ich(); $("lName").textContent = (tagLauf ? "Tagesprüfung: " : def.id + " ") + def.name; $("lZiel").textContent = def.ziel; $("lZiel").style.opacity = 1; blasenWeg(); S.musik(def.boss ? "waechter" : "welt" + def.id[0]); S.spiel("anfang");
     reden = (def.talk || []).map(function (t) { t = t.split("|"); return { i: t[0] === "Ember" ? 0 : 1, t: t[1] }; }); redeT = bereit + 0.3; anzeige(true);
@@ -91,9 +91,11 @@
     var p = undo.pop(); if (!p) { melde("Es gibt noch nichts zurückzunehmen."); return; } zurueckBenutzt++; var t = st.t, hi = st.hits, tp = st.h.map(function (h) { return h.tp + 1; }); K.unpack(L, st, p); st.t = t; st.hits = hi; st.won = false; st.h.forEach(function (h, i) { h.tp = tp[i]; h.cd = 1; h.fly = null; B.fx.ring(h.x * B.U, 0.1, h.y * B.U, "#cbb8ff", 2.6, 0.5); }); S.spiel("zurueck"); ruf = null; schnapp([{ k: "undo" }]);
   }
   function merken() { undo.push(K.pack(st)); if (undo.length > 40) undo.shift(); }
-  function tun(i) {
-    if (modus !== "spiel" || bereit > 0 || st.won) return; if (gast()) { var a0 = K.target(L, st, 1); if (a0 && a0.no) nein(1, a0); else if (a0) senden({ k: "tun", x: st.h[1].x, y: st.h[1].y, fx: st.h[1].fx, fy: st.h[1].fy }); return; }
-    var a = K.target(L, st, i); if (!a) { if (i === ich() || art === "lokal") S.spiel("tick"); return; }
+  /* Zu früh gedrückt? Die Aktion wartet kurz, bis die Figur da ist. */
+  var puffer = [0, 0];
+  function tun(i, nach) {
+    if (modus !== "spiel" || st.won) return; if (bereit > 0) { puffer[i] = 0.22; return; } if (gast()) { var a0 = K.target(L, st, 1); if (!a0 && !nach) puffer[1] = 0.22; else if (a0) puffer[1] = 0; if (a0 && a0.no) nein(1, a0); else if (a0) senden({ k: "tun", x: st.h[1].x, y: st.h[1].y, fx: st.h[1].fx, fy: st.h[1].fy }); return; }
+    var a = K.target(L, st, i); if (!a) { if (!nach) puffer[i] = 0.22; return; } puffer[i] = 0;
     if (a.no) { nein(i, a); return; } if (a.t !== "five") merken(); K.act(L, st, i);
   }
   function nein(i, a) { S.spiel("nein"); var wer = K.NURFEUER[a.t] || a.t === "altar" && a.o.who === 0 ? "Ember" : "Aqua"; sage(i, "Das kann nur " + wer + "."); }
@@ -173,9 +175,22 @@
   addEventListener("keyup", function (e) { T[e.key.toLowerCase()] = 0; }); addEventListener("blur", function () { T = {}; });
   function zurueckTaste() { if (!$("pause").hidden) fort(); else if (!$("sieg").hidden || !$("start").hidden) return; else schliesse(); }
   var sk = $("stick"), kn = sk.firstElementChild;
-  function zieh(e) { var r = sk.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2), l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } kn.style.transform = "translate(" + x * 40 + "px," + y * 40 + "px)"; if (l < 0.2) x = y = 0; stick.x = x; stick.y = y; }
-  sk.addEventListener("pointerdown", function (e) { S.wecken(); stick.id = e.pointerId; sk.setPointerCapture(e.pointerId); zieh(e); }); sk.addEventListener("pointermove", function (e) { if (e.pointerId === stick.id) zieh(e); });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { sk.addEventListener(n, function () { stick.id = null; stick.x = stick.y = 0; kn.style.transform = ""; }); });
+  /* Der Stick kommt zum Daumen: irgendwo auf der linken Seite tippen und ziehen. Volles Tempo schon ab halbem Weg. */
+  function zieh(e) {
+    var R = sk.offsetWidth / 2, x = e.clientX - stick.mx, y = e.clientY - stick.my, l = Math.hypot(x, y), w, n;
+    if (l > R) { stick.mx += x * (1 - R / l); stick.my += y * (1 - R / l); x *= R / l; y *= R / l; l = R; setze(); }
+    kn.style.transform = "translate(" + x * 0.62 + "px," + y * 0.62 + "px)"; if (l < R * 0.14) { stick.x = stick.y = 0; return; }
+    w = Math.atan2(y, x); n = Math.round(w / (Math.PI / 2)) * Math.PI / 2; if (Math.abs(w - n) < 0.24) w = n; /* fast gerade heisst gerade */
+    var v = Math.min(1, 0.35 + (l / R - 0.14) * 1.6); stick.x = Math.cos(w) * v; stick.y = Math.sin(w) * v;
+  }
+  function setze() { sk.style.transform = "translate(" + (stick.mx - stick.rx) + "px," + (stick.my - stick.ry) + "px)"; }
+  function lass(e) { if (e && e.pointerId !== stick.id) return; stick.id = null; stick.x = stick.y = 0; kn.style.transform = sk.style.transform = ""; sk.classList.remove("an"); }
+  document.addEventListener("pointerdown", function (e) {
+    if (modus !== "spiel" || stick.id !== null || e.pointerType === "mouse" || e.target.closest("button") || e.clientX > innerWidth * 0.6 || e.clientY < innerHeight * 0.18) return;
+    var r = sk.getBoundingClientRect(); stick.rx = r.left + r.width / 2; stick.ry = r.top + r.height / 2; stick.id = e.pointerId;
+    var nah = Math.hypot(e.clientX - stick.rx, e.clientY - stick.ry) < r.width / 2; stick.mx = nah ? stick.rx : e.clientX; stick.my = nah ? stick.ry : e.clientY; sk.classList.add("an"); setze(); zieh(e); e.preventDefault();
+  });
+  addEventListener("pointermove", function (e) { if (e.pointerId === stick.id) zieh(e); }); addEventListener("pointerup", lass); addEventListener("pointercancel", lass); addEventListener("blur", function () { lass(); });
   function knopf(id, f) { $(id).addEventListener("click", function (e) { S.wecken(); f(e); if (modus === "spiel") $(id).blur(); }); }
   $("bTun").addEventListener("pointerdown", function (e) { e.preventDefault(); S.wecken(); tun(ich()); }); $("bTun").addEventListener("click", function (e) { if (e.detail === 0) tun(ich()); });
   knopf("bWechsel", wechsel); knopf("bRuf", rufen); knopf("bZurueck", rueck); knopf("bHilfe", tipp); knopf("bPause", pausieren);
@@ -242,6 +257,7 @@
     var r = eingabe(), i, h, w;
     if (ruf && art === "solo") { var p = 1 - aktiv; ruf.t += dt; if (!ruf.p || ruf.t > 0.5) { ruf.t = 0; ruf.p = K.weg(L, st, p, Math.round(st.h[aktiv].x), Math.round(st.h[aktiv].y), 1); if (!ruf.p) { ruf = null; sage(p, "Da komme ich nicht hin."); } else wege[p] = ruf.p.length > 1 && Math.hypot(ruf.p[0][0] - st.h[p].x, ruf.p[0][1] - st.h[p].y) < 0.3 ? ruf.p.slice(1) : ruf.p; } if (ruf && laufe(p, dt)) { ruf = null; wege[p] = null; } }
     for (i = 0; i < 2; i++) { if (art === "online" && i !== ich()) continue; h = st.h[i]; var d = r[i]; if (Math.hypot(d[0], d[1]) > 0.05) { h.fx = d[0]; h.fy = d[1]; } else if (!(ruf && i !== aktiv)) { h.push = 0; continue; } else continue; w = K.move(L, st, i, d[0], d[1], dt); if (w) schub(i, w); }
+    for (i = 0; i < 2; i++) if (puffer[i] > 0) { puffer[i] -= dt; if (K.target(L, st, i)) tun(i, true); else if (puffer[i] <= 0) S.spiel("tick"); }
     if (gast()) { var o = st.h[0]; if (o.zx !== undefined && !o.fly) { var f = 1 - Math.exp(-dt * 16); o.x += (o.zx - o.x) * f; o.y += (o.zy - o.y) * f; } if (o.fly) o.zx = undefined; K.tick(L, st, dt, true); st.ev = []; }
     else { K.tick(L, st, dt); if (st.ev.length) { var ev = st.ev; st.ev = []; schnapp(ev); ereignisse(ev); } }
     if (art === "online" && verbunden) { sendT -= dt; snapT -= dt; h = st.h[ich()]; if (sendT <= 0) { sendT = 0.055; if (!h.fly) senden({ k: "ort", x: h.x, y: h.y, fx: h.fx || 0, fy: h.fy || 0, p: h.push, tp: h.tp }, true); } if (rolle === "host" && snapT <= 0) { snapT = 0.4; senden({ k: "snap", p: K.pack(st) }); } }
