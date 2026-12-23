@@ -20,6 +20,10 @@
 
 
 
+## 🪙 23.12.2026 · CJ-Punkte-Reserve: erster scharfer Tag gut (2026-12-23)
+Zwischenstand 23.12. 08:13 UTC (scharf schon seit 22.12. 07:23 UTC, einen Tag früher als geplant): 22.12.: 810 Sonden, 0 Haken-Fehler, Bestellungen 0-mal gebremst, Stufe A fertig 09:18 UTC (erstmals seit 17.12.). Der Topf war beim Scharfschalten leer (Rest 121) und bis ~09:35 niedrig, danach stetig auf ~13'800; Rampe 23–24 UTC tiefster Rest 1'019. Import-Kern 2'737 (83 %, Ziel ≥ 2'630), Selbsttest grün. 23.12. 08:12: Rest 37'946, aber Stufe A noch 348 offen — der Container stand ~06:47–08:11 still.
+Nachmessung 28.12. 08:10 UTC (`trig_01Qe1kkhrpYZmj8YQ92Lm9f6`).
+
 ## 🔎 22.12.2026 · Seiten knapp vor Google-Seite 1 (2026-12-22)
 Berichte `dropship/seite1-2212/{wanderschuhe,rizinus,nahe}/BERICHT.md`, alle drei abgenommen, Nachmessung 08.01. und 22.01.
 - **Wanderschuhe:** 1'381 Impressionen waren KEINE Nachfrage: alle an drei Tagen (16.–18.12.), 0 Klicks. **Lehre: Impressionen immer nach Tag aufteilen, bevor man einen Begriff für gross hält.** Nur Reihenfolge geändert, Texte ab 29.12.

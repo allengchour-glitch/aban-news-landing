@@ -100,3 +100,6 @@ Lieferumfang-Prüfung abschliessen (dropship/lieferumfang-2212/BERICHT.md, Forts
 
 ### trig_01NAtZZoqMfDGiczobHi9pcP · 2026-12-24T06:40:00Z
 Weiter verbessern bis nächste Bestellung (sparsam bis So 27.12.): 1) bestell_ampel.py, cj_zahlung_offen.py (#1069 versendet?), Gmail (LUCID/IOSS); 2) Shop-Kampagne messen; 3) ein kleiner Punkt aus FOLGEAUFGABEN.md; 4) send_later neu + TSV + PROMPTS; nur Betreiber-Schritte melden, sonst «—». Welle seit 18.12. = Abgraser, nicht erneut untersuchen.
+
+### trig_01Qe1kkhrpYZmj8YQ92Lm9f6 · 2026-12-28T08:10:00Z · CJ-Reserve Nachmessung
+CJ-Punkte-Reserve nachmessen (scharf seit 22.12. 07:23 UTC): cj_punkte_reserve.py --tage 8 und --zeile, Kriterien §7 «28.12.» in CJ-LAGER-RESERVE-2112.md. Import-Kern unter 2'630: zuerst Container-Ausfallzeit abziehen (Verlauf-Lücken), dann Reserve senken (z. B. 8'000). Journal, Bericht, pushen; höchstens ein Satz.

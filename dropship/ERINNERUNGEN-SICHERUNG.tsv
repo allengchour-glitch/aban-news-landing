@@ -169,7 +169,6 @@ trig_01XQdM2E2k9m2ctxoUZBCrQy	cron	CRON_TZ=Europe/Zurich 52 10 * * *	Werbe-Wache
 trig_017VNz7G4KPkWaZZifykhrSc	cron	40 4 * * *	Index-Runde täglich	Skill betreiber-seite A0 Schritte 1–7 (Workflow .claude/workflows/index-runde.js, Quittung, Haken von gestern, Nachmessung); angelegt 21.12. 18:58 UTC, Betreiber «index in 24 h automatisieren»
 trig_01Rza81zshjwMFyoXk5gpHE7	einmal	2026-12-21T20:59:00Z	Weiter verbessern bis Verkauf	Kette +120 min (Bestell-Ampel, Dispute, Zoho LUCID/IOSS, Index-Haken, offene Aufträge 21.12., Nachfolger + TSV)
 trig_01WJYh15F7p3N2dXDJJh6nov	einmal	2026-12-22T00:10:00Z	Weiter verbessern bis Verkauf	Kette +120 min, neu nach «fable 5.2 aktiv für alles» (21.12. ~22:10 UTC); Routinen wieder an, 8 Workflows wieder aufgenommen
-trig_01H84jk4DoTWavqGbB4zaLJv	einmal	2026-12-23T08:10:00Z	CJ-Punkte-Reserve scharf schalten?	Schattentag 22.12. auswerten (cj_punkte_reserve.py --tage 8, CJ-LAGER-RESERVE-2112.md §6/§7), bei Erfolg scharf, Nachmessung 28.12.
 trig_01Lxa3vYJ8UxwBQEG9KY6i4S	cron	17 10 * * *	Google-Daten täglich	dropship/google_daten_runde_prompt.txt vollständig ausführen (Merchant, Search Console, Analytics; montags W-Schritte), nie --scharf bei Preisen
 trig_01UgZo7C9Yc2vS75BGjSmyue	einmal	2026-12-22T02:11:00Z	Weiter verbessern bis Verkauf	Kette +120 min (ads-social-2212, Nachtrunde, Erotik-Tor, Medien-Eingang, Suchtexte Welle 2 auswerten)
 trig_01SBbkRb4RHofW3hu9PyHgVH	cron	CRON_TZ=Europe/Zurich 38 11,18 * * *	Medien-Eingang 2× täglich	MEDIEN-EINGANG-2112.md «Routine-Text» ausführen (ElevenLabs/HeyGen-Schlüsselprobe, Suno-Lieder aus Drive)
@@ -195,3 +194,4 @@ trig_015s24kgfMSGQ7mv1sG18hoB	einmal	2026-12-30T09:18:00Z	LUCID-Nummer von Eldri
 trig_012upan5FPWvypv9q3B2QBHD	einmal	2027-09-06T08:23:00Z	Eldris Verpackung: Kündigung bis 30.09.2027	ERINNERUNGEN-PROMPTS-2112.md
 trig_016ST8MH1dwbXAw8ESuzWknc	einmal	2026-12-24T01:40:00Z	Lieferumfang: Rest gegen CJ prüfen	messen.py --cj 400 (rund 123 offen), berichtigen.py --scharf
 trig_01NAtZZoqMfDGiczobHi9pcP	einmal	2026-12-24T06:40:00Z	Weiter verbessern bis Bestellung (24.12.)	Kette: Ampeln, Gmail, Shop-Kampagne, 1 Folgeaufgabe, neu anlegen
+trig_01Qe1kkhrpYZmj8YQ92Lm9f6	einmal	2026-12-28T08:10:00Z	CJ-Reserve Nachmessung	cj_punkte_reserve.py --tage 8, Kriterien CJ-LAGER-RESERVE-2112.md §7
