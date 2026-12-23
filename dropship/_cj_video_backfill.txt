@@ -4736,3 +4736,5 @@ gid://shopify/Product/15448956404097	kein-video-beim-lieferanten
 gid://shopify/Product/15448956666241	kein-video-beim-lieferanten
 gid://shopify/Product/15448956764545	kein-video-beim-lieferanten
 gid://shopify/Product/15450139984257	ok-lokal
+gid://shopify/Product/15450139492737	ok-lokal
+gid://shopify/Product/15450141065601	ok-lokal

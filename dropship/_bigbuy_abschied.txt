@@ -353,3 +353,7 @@ gid://shopify/Product/16815267512711	Weltkarte Holzpuzzle 80 Teile
 gid://shopify/Product/16815807463815	Malachit-Stud-Ohrstecker – silberner geometrischer Stil
 gid://shopify/Product/16816980459911	Handbemalter Comic-Stift – 9 Nadelgrössen
 gid://shopify/Product/16820400030087	Klapphocker für Camping und Ausflüge
+gid://shopify/Product/16825726337415	Wandmontierbarer Abfalleimer mit Schwingdeckel
+gid://shopify/Product/16825853968775	Magnetische Gesichtsmaske mit Spatel und Applikator
+gid://shopify/Product/16825938477447	Gesichtsmaske im eiförmigen Tiegel
+gid://shopify/Product/16826253181319	Gesichtsmassagegerät mit LED-Licht und Display
