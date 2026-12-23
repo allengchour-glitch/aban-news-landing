@@ -1,15 +1,92 @@
-# Auswahl nachrüsten — scharf 2026-12-22 06:24 UTC
+# Auswahl nachrüsten — scharf 2026-12-23 02:10 UTC
 
-umgebaut: 46 · MANUELL: 9 · Fehler: 0
+umgebaut: 3 · MANUELL: 86 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Press-on-Nägel in Grün · 10 Stück (`press-on-nagel-in-grun-10-stuck-520512`): Titel verspricht «10 Stück», CJ führt 4 Einzelvarianten → Titel prüfen (Mensch)
-- Goldener Ring aus Wolframstahl (`goldener-ring-aus-wolframstahl-067264`): KI-Übersetzung fehlt/abgelehnt: ['4MM Meiwei No5', '4MM Meiwei No6', '4MM Meiwei No7', '4MM Meiwei No8']
-- Kantiger Herrenring aus Edelstahl (`kantiger-herrenring-aus-edelstahl-733632`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
-- Ring aus Titanstahl mit Naturstein (`ring-aus-titanstahl-mit-naturstein-175488`): KI-Übersetzung fehlt/abgelehnt: ['Black Agate', 'Red Agate', 'Blue San', 'Lvdongling']
-- Doppellagiges Perlenarmband mit Herz (`doppellagiges-perlenarmband-mit-herz-705728`): KI-Übersetzung fehlt/abgelehnt: ['Pure Red', 'Turquoise Blue', 'Two Color Blue', 'Flower blue pearl']
-- Taktischer Camouflage Rucksack 25 l, wasserdicht (`taktischer-camouflage-rucksack-25-l-wasserdich-617800`): KI-Übersetzung fehlt/abgelehnt: ['Mud Color', 'Army Green', 'ACU', 'Camouflage']
-- Kupferarmband – D-förmige Reiterhufe (`kupferarmband-d-formige-reiterhufe-c098ba`): Titel nennt nur «Armband» (Ausführung: ['Armband', '9 Ringe', '7 Ringe', '8 Ringe']) → Titel prüfen (Mensch)
-- Amethyst-Pendantarmband mit natürlichem Kristall (`amethyst-pendantarmband-mit-naturlichem-krista-52f83a`): KI-Übersetzung fehlt/abgelehnt: ['Shining stone', 'Powder crystal', 'White crystal', 'Red stone']
-- Gefütterte Hundejacke mit integriertem Geschirr (`gefutterte-hundejacke-mit-integriertem-geschir-612700`): KI-Übersetzung fehlt/abgelehnt: ['Red', 'Black', 'Army Green', 'Blue']
+- Langes Damen-Portemonnaie mit Lochmuster (`langes-damen-portemonnaie-mit-lochmuster-4cab60`): hat inzwischen mehrere Varianten
+- Aufbewahrungsbox mit Cartoon-Design (`aufbewahrungsbox-mit-cartoon-design-633800`): hat inzwischen mehrere Varianten
+- Damen-Portemonnaie aus Kunstleder (`damen-portemonnaie-aus-kunstleder-518592`): hat inzwischen mehrere Varianten
+- Tragbarer Camping-Gaskocher winddicht (`tragbarer-camping-gaskocher-winddicht-397952`): hat inzwischen mehrere Varianten
+- Schmuckständer aus Bambus (`schmuckstander-aus-bambus-620500`): hat inzwischen mehrere Varianten
+- Verstellbares LED-Hundegeschirr (`verstellbares-led-hundegeschirr-605900`): hat inzwischen mehrere Varianten
+- Sonnensegel für Camping und Garten, 300 x 300 cm (`sonnensegel-fur-camping-und-garten-300-x-300-c-b428e1`): hat inzwischen mehrere Varianten
+- Kartenetui aus Aluminium mit RFID-Schutz (`kartenetui-aus-aluminium-mit-rfid-schutz-873152`): hat inzwischen mehrere Varianten
+- Dreieckshängematte für mehrere Personen (`dreieckshangematte-fur-mehrere-personen-251520`): hat inzwischen mehrere Varianten
+- Hundegeschirr Weste für mittlere bis grosse Hunde (`hundegeschirr-weste-fur-mittlere-bis-grosse-hu-603400`): hat inzwischen mehrere Varianten
+- Damen-Portemonnaie aus Rindsleder (`damen-portemonnaie-aus-rindsleder-596160`): hat inzwischen mehrere Varianten
+- Faltbarer Bollerwagen mit Geländerädern (`faltbarer-bollerwagen-mit-gelanderadern-082624`): hat inzwischen mehrere Varianten
+- Schmuckständer mit zwei Ebenen (`schmuckstander-mit-zwei-ebenen-628600`): hat inzwischen mehrere Varianten
+- Hundegeschirr mit Halterung für Tracker (`hundegeschirr-mit-halterung-fur-tracker-634400`): hat inzwischen mehrere Varianten
+- Grosse Canvas-Schultertasche mit Reissverschluss (`grosse-canvas-schultertasche-mit-reissverschlu-5483d9`): hat inzwischen mehrere Varianten
+- Camping-Hängematte mit Moskitonetz (`camping-hangematte-mit-moskitonetz-f1ee88`): hat inzwischen mehrere Varianten
+- Schmuckschatulle aus Samt für Ringe (`schmuckschatulle-aus-samt-fur-ringe-610100`): hat inzwischen mehrere Varianten
+- Hunde-Hebe- und Trainingsgeschirr (`hunde-hebe-und-trainingsgeschirr-609900`): hat inzwischen mehrere Varianten
+- Liegestuetzbrett mit Farbcodierung und Griffen (`liegestuetzbrett-mit-farbcodierung-und-griffen-770eb5`): hat inzwischen mehrere Varianten
+- Kulturtasche aus Kunstleder (`kulturtasche-aus-kunstleder-660900`): hat inzwischen mehrere Varianten
+- Kompaktes Portemonnaie mit Reissverschluss (`kompaktes-portemonnaie-mit-reissverschluss-fda7b7`): hat inzwischen mehrere Varianten
+- Gesteppter Wäschekorb mit Lebensbaum-Muster (`gesteppter-waschekorb-mit-lebensbaum-muster-602400`): hat inzwischen mehrere Varianten
+- Clutch mit Marmormuster und Kettengriff (`clutch-mit-marmormuster-und-kettengriff-e2c2da`): hat inzwischen mehrere Varianten
+- Fitnessreifen mit Massagekontakten und Gewicht (`fitnessreifen-mit-massagekontakten-und-gewicht-65a425`): KI-Übersetzung fehlt/abgelehnt: ['45 knots', '20 knots', '42 knots', '27 knots']
+- Isolierte Picknicktasche mit 18 l Volumen (`isolierte-picknicktasche-mit-18-l-volumen-642500`): hat inzwischen mehrere Varianten
+- Lederportemonnaie mit Doppel-Reissverschluss (`lederportemonnaie-mit-doppel-reissverschluss-86ee94`): hat inzwischen mehrere Varianten
+- Elektronisches Boxziel fuer die Wand (`elektronisches-boxziel-fuer-die-wand-622000`): hat inzwischen mehrere Varianten
+- Portemonnaie aus Spaltleder mit Blumenmuster (`portemonnaie-aus-spaltleder-mit-blumenmuster-305088`): hat inzwischen mehrere Varianten
+- Verstellbares Schrägbrett aus ABS für Dehnübungen (`verstellbares-schragbrett-aus-abs-fur-dehnubun-40bd21`): hat inzwischen mehrere Varianten
+- Elektrische Mini-Massagepistole (`elektrische-mini-massagepistole-538304`): hat inzwischen mehrere Varianten
+- Boxhandschuhe fürs Training (`boxhandschuhe-furs-training-3625c6`): hat inzwischen mehrere Varianten
+- Elektronische Digitaluhr mit Thermometer (`elektronische-digitaluhr-mit-thermometer-494336`): hat inzwischen mehrere Varianten
+- Füllfederhalter mit Magnet (`fullfederhalter-mit-magnet-9b25b2`): hat inzwischen mehrere Varianten
+- Teleskop-Faszienrolle für Yoga und Pilates (`teleskop-faszienrolle-fur-yoga-und-pilates-d56956`): hat inzwischen mehrere Varianten
+- Bauchroller mit Handschuhen (`bauchroller-mit-handschuhen-fb9ccd`): hat inzwischen mehrere Varianten
+- Füllfederhalter mit Tinte im Geschenkset (`fullfederhalter-mit-tinte-im-geschenkset-453760`): KI-Übersetzung fehlt/abgelehnt: ['Miss Peach', 'Avocado', 'Lemon extract', 'Coir']
+- Aktiver Eingabestift für Touchscreens, 165 mm (`aktiver-eingabestift-fur-touchscreens-165-mm-420672`): hat inzwischen mehrere Varianten
+- Brust-Expander für das Armtraining (`brust-expander-fur-das-armtraining-f93c42`): hat inzwischen mehrere Varianten
+- Trinkbrunnen für Hunde und Katzen 2,5 l (`trinkbrunnen-fur-hunde-und-katzen-2-5-l-629200`): Produkt trägt schon eine echte Option: ['Stecker']
+- Gehörschutzstöpsel Dackel aus Silikon (`gehorschutzstopsel-dackel-aus-silikon-45057c`): hat inzwischen mehrere Varianten
+- Befüllbare Kurzhanteln mit Wasser (20–25 kg) (`befullbare-kurzhanteln-mit-wasser-20-25-kg-54f85a`): hat inzwischen mehrere Varianten
+- Tennistrainer mit Schläger aus Karbonfaser (`tennistrainer-mit-schlager-aus-karbonfaser-ea1b92`): hat inzwischen mehrere Varianten
+- Tastatur-Handballenauflage Katzenpfote 46 cm (`tastatur-handballenauflage-katzenpfote-46-cm-033856`): hat inzwischen mehrere Varianten
+- Monitorhalterung aus Aluminium zur Wandmontage (`monitorhalterung-aus-aluminium-zur-wandmontage-051328`): hat inzwischen mehrere Varianten
+- Yogamatte rutschfest 183 x 80 cm (`yogamatte-rutschfest-183-x-80-cm-9f27b0`): hat inzwischen mehrere Varianten
+- Tastenkappen-Set XDA aus PBT · 139 Stück (`tastenkappen-set-xda-aus-pbt-139-stuck-226112`): hat inzwischen mehrere Varianten
+- Laptop-Schutzhülle aus PC (`laptop-schutzhulle-aus-pc-337344`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Pinsel mit Fehhaarmischung und Holzgriff (`pinsel-mit-fehhaarmischung-und-holzgriff-006389`): hat inzwischen mehrere Varianten
+- USB-3.0-Hub mit 4 Anschlüssen (`usb-3-0-hub-mit-4-anschlussen-467264`): hat inzwischen mehrere Varianten
+- Akupressurmatte mit Kissen (`akupressurmatte-mit-kissen-ed7de3`): hat inzwischen mehrere Varianten
+- Digitaler Schnellladetester mit Doppelanschluss (`digitaler-schnellladetester-mit-doppelanschlus-574208`): KI-Übersetzung fehlt/abgelehnt: ['Dual interface fast charge det', 'Builtin Bluetooth online dual']
+- Grosse Schreibtischunterlage aus Gummi (`grosse-schreibtischunterlage-aus-gummi-066048`): Ausführung-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Hantelset mit verstellbarem Gewicht (`hantelset-mit-verstellbarem-gewicht-0550a0`): nicht mehr aktiv
+- Teleskop-Faszienrolle für Yoga und Fitness (`teleskop-faszienrolle-fur-yoga-und-fitness-cc160f`): hat inzwischen mehrere Varianten
+- Mausmatte mit rauer Oberfläche 400 x 900 mm (`mausmatte-mit-rauer-oberflache-400-x-900-mm-376832`): hat inzwischen mehrere Varianten
+- Kompaktes Heim-Fahrrad mit Display (`kompaktes-heim-fahrrad-mit-display-354f64`): hat inzwischen mehrere Varianten
+- Tischvase aus Glas mit Kugelform (`tischvase-aus-glas-mit-kugelform-507392`): hat inzwischen mehrere Varianten
+- Fächerpinsel-Set für Acryl, Gouache & Aquarell (`facherpinsel-set-fur-acryl-gouache-aquarell-764160`): hat inzwischen mehrere Varianten
+- Automatischer Schreibstift mit Schutzkappe (`automatischer-schreibstift-mit-schutzkappe-f9948f`): hat inzwischen mehrere Varianten
+- Verstellbarer elektronischer Stundenglas-Timer (`verstellbarer-elektronischer-stundenglas-timer-602400`): hat inzwischen mehrere Varianten
+- Ionen-Haartrockner 1600 W – Schnell trocknen (`ionen-haartrockner-1600-w-schnell-trocknen-602300`): hat inzwischen mehrere Varianten
+- Musik-Cat Metall-Desktop-Buchständer (`musik-cat-metall-desktop-buchstander-851f28`): hat inzwischen mehrere Varianten
+- A6 Loses Blatt Notizbuch in Elfenbeinblau (`a6-loses-blatt-notizbuch-in-elfenbeinblau-069632`): hat inzwischen mehrere Varianten
+- B5 Notizblock mit Lochbindung, 60 Blatt (`b5-notizblock-mit-lochbindung-60-blatt-402048`): hat inzwischen mehrere Varianten
+- Einladungskarten aus Schwefelsäurepapier – Gold & Roségold (`einladungskarten-aus-schwefelsaurepapier-gold-998464`): hat inzwischen mehrere Varianten
+- Washi-Tape mit Sternen und Wolken · 5 m (`washi-tape-mit-sternen-und-wolken-5-m-097024`): hat inzwischen mehrere Varianten
+- Sit-up Hilfsmittel – PVC, 26,5 cm × 17 cm (`sit-up-hilfsmittel-pvc-26-5-cm-17-cm-d85772`): hat inzwischen mehrere Varianten
+- Automatischer Futterautomat für Katzen (`automatischer-futterautomat-fur-katzen-617100`): hat inzwischen mehrere Varianten
+- Sit-up-Stange mit Saugnapf verstellbar (`sit-up-stange-mit-saugnapf-verstellbar-9d257f`): hat inzwischen mehrere Varianten
+- Verstellbare Kurzhantel fürs Fitnesstraining · 20 cm (`verstellbare-kurzhantel-furs-fitnesstraining-2-470912`): hat inzwischen mehrere Varianten
+- Regenbogen-Bausteine aus Holz (`regenbogen-bausteine-aus-holz-f0d884`): hat inzwischen mehrere Varianten
+- Wasserfarben-Malbuch mit Pinsel (`wasserfarben-malbuch-mit-pinsel-809856`): hat inzwischen mehrere Varianten
+- Vibrierende Faszienrolle mit 4 Stufen (`vibrierende-faszienrolle-mit-4-stufen-04ea7a`): hat inzwischen mehrere Varianten
+- Wiederbefüllbare Druckerpatrone 100 ml (`wiederbefullbare-druckerpatrone-100-ml-237952`): hat inzwischen mehrere Varianten
+- Beinstrecker für Dehnübungen (`beinstrecker-fur-dehnubungen-bb0de1`): hat inzwischen mehrere Varianten
+- Grossformatige Spielkarten – 1 Satz (`grossformatige-spielkarten-1-satz-447040`): hat inzwischen mehrere Varianten
+- Solar-Gartenleuchte Schmetterling mit RGB-Licht (`solar-gartenleuchte-schmetterling-mit-rgb-lich-987776`): hat inzwischen mehrere Varianten
+- Fitnessband aus Polyester-Baumwolle · 3er-Set (`fitnessband-aus-polyester-baumwolle-3er-set-ffbb4e`): hat inzwischen mehrere Varianten
+- Keramiktasse mit Farbwechsel (`keramiktasse-mit-farbwechsel-d55dca`): hat inzwischen mehrere Varianten
+- Sportshorts mit feuchtigkeitsableitendem Stoff (`sportshorts-mit-feuchtigkeitsableitendem-stoff-210304`): hat inzwischen mehrere Varianten
+- Reise-Teeset aus Ton mit Kanne und Tassen (`reise-teeset-aus-ton-mit-kanne-und-tassen-a22f1e`): hat inzwischen mehrere Varianten
+- Trinkflasche aus Kunststoff, 1000 ml (`trinkflasche-aus-kunststoff-1000-ml-213248`): hat inzwischen mehrere Varianten
+- Thermosflasche aus Edelstahl (`thermosflasche-aus-edelstahl-229248`): hat inzwischen mehrere Varianten
+- Taschenlampe mit XHP 70 LED und Teleskop-Zoom (`taschenlampe-mit-xhp-70-led-und-teleskop-zoom-65c646`): Preissprung 3.1× zwischen zwei Varianten — Datenfehler oder Zubehör? → Mensch
+- Dekofigur Skelett mit Banjo (`dekofigur-skelett-mit-banjo-590976`): hat inzwischen mehrere Varianten
+- 6L Futterspender für Hund und Katze (`6l-futterspender-fur-hund-und-katze-609900`): Set-Auswahl, aber Variantenbilder nicht unterscheidbar

@@ -54,3 +54,12 @@ Behoben: 33 Produkte, 96 Varianten entfernt (gleicher Weg: Sicherung, Rücklesen
 Zusätzlich: der Bestell-Automat (`cj_variante_bild.waehlen`) schliesst fremde Stecker vor dem Bildvergleich aus (Produkte mit nur einer Shop-Variante).
 Rest kaufbar fremd: 3 Produkte (Rasierer; Gesichtsdampfer 15506446418305 und Zuckerwattemaschine 15510918857089 = nur «CH»-Fassung im Shop, bei CJ nach 00:00 UTC auf EU prüfen).
 CJ-Aufrufe Prüfer: 23 (zusammen 40).
+
+## Stecker-Reste (23.12.2026, 69 CJ-Datenblätter gelesen, `cj_2312.jsonl`)
+- **Neue Regel:** nacktes «220 V» neben «EU» derselben Ware = China-Stecker (Toaster «White-220V» neben US/EU/UK/AU). Dazu «Kundenspezifikationen» neben EU. Kanarien 67/67, Korpus-Probe 25'125 Produkte: nur echte Treffer.
+- **10 Produkte bereinigt**, darunter Toaster, Dampfglätter, Glacemaschine, Warmluftbürste, Kaffeewärmer, Nagellackentferner («Uni» = CJ «UC» = American standard).
+- **Gesichtsdampfer und Zuckerwattemaschine:** CJ führt nur «CH» (= China) → bleiben Entwurf, Ausnahme gestrichen. **Akku-Rasierer** (nur «USA 220V») und **Funk-Türklingel** (nur UK/China) → Entwurf.
+- **Durchlauferhitzer 3000 W** (China-Stecker + Adapter) → Entwurf: über der Last einer Schweizer 10-A-Steckdose (2300 W).
+- **Nur Sprache, kein Stecker** («Chinesisch/Englisch», «… Version», «… Verpackung», «… Handbuch»): der Rest von `unklar.tsv`, bei USB-Geräten belegt. «Universal»/«Vier in Einem» bei Pfannen, Aufsätzen und Mikrofon = Bauform.
+- **Weiter unbelegt:** «Mit Adapterstecker/Konverterkopf» (China-Stecker + Adapter, CJ nennt den Adaptertyp nicht): 15448933958017, 15478336455041, 16617706226055, 16638319722887, 16808312930695, 15454915002753, 15468632801665, 15503876292993, 15517554737537.
+- **Neue Klasse (Folgeaufgabe):** chinesische Sprachfassungen sind kaufbar, obwohl eine englische/fremdsprachige daneben steht (Kinder-Smartwatches 15516155707777, 15517550772609, 15523223404929, 16779134370183, Kamera 15449485508993, Türklingel 15493258936705).

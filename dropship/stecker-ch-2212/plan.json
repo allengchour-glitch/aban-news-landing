@@ -273,37 +273,28 @@
   "pid": "15450836861313",
   "titel": "3-in-1 Wireless Ladestation für iPhone & Android",
   "handle": "3-in-1-wireless-ladestation-fur-apple-android-710200",
-  "n": 14,
+  "n": 9,
   "codes": {
-   "Schwarz": null,
-   "Stecker": null,
-   "Weiss": null,
    "Schwarz EU-Stecker": "EU",
    "Weiss EU-Stecker": "EU",
    "Schwarz · EU-Stecker": "EU",
    "Weiss · EU-Stecker": "EU",
-   "BlackUSplug": "US",
+   "Schwarz": null,
+   "Stecker": null,
+   "Weiss": null,
    "Packing box": null,
-   "BLACKPLUG": null,
-   "USplus": "US",
-   "1WhiteUSplug": "US",
-   "WhiteUSplug": "US",
-   "1BlackUSplug": "US"
+   "BLACKPLUG": null
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/55889786536321",
-   "gid://shopify/ProductVariant/55889786634625",
-   "gid://shopify/ProductVariant/55889786667393",
-   "gid://shopify/ProductVariant/55889786700161",
-   "gid://shopify/ProductVariant/55889786732929"
+   "gid://shopify/ProductVariant/55889786208641",
+   "gid://shopify/ProductVariant/55889786569089",
+   "gid://shopify/ProductVariant/55889786601857"
   ],
   "weg_werte": [
-   "BlackUSplug",
-   "USplus",
-   "1WhiteUSplug",
-   "WhiteUSplug",
-   "1BlackUSplug"
+   "Stecker",
+   "Packing box",
+   "BLACKPLUG"
   ],
   "reihenfolge": [
    "gid://shopify/ProductVariant/55889786274177",
@@ -311,10 +302,7 @@
    "gid://shopify/ProductVariant/55889786339713",
    "gid://shopify/ProductVariant/55889786372481",
    "gid://shopify/ProductVariant/55889786175873",
-   "gid://shopify/ProductVariant/55889786208641",
-   "gid://shopify/ProductVariant/55889786241409",
-   "gid://shopify/ProductVariant/55889786569089",
-   "gid://shopify/ProductVariant/55889786601857"
+   "gid://shopify/ProductVariant/55889786241409"
   ],
   "eu_bleibt": 4
  },
@@ -1176,22 +1164,12 @@
   "pid": "15493895127425",
   "titel": "Durchlauferhitzer für Armaturen mit Seitenanschluss",
   "handle": "durchlauferhitzer-fur-armaturen-mit-seitenansc-605200",
-  "n": 2,
+  "n": 1,
   "codes": {
-   "CN": "CN",
    "Mit Adapterstecker": null
   },
-  "art": "entfernen",
-  "weg": [
-   "gid://shopify/ProductVariant/68122708803975"
-  ],
-  "weg_werte": [
-   "CN"
-  ],
-  "reihenfolge": [
-   "gid://shopify/ProductVariant/68122708836743"
-  ],
-  "eu_bleibt": 0
+  "art": "entwurf",
+  "grund": "Durchlauferhitzer 3000 W mit China-Stecker + Adapter: über der Last einer Schweizer 10-A-Steckdose (2300 W), kein EU-Stecker (23.12.)"
  },
  {
   "pid": "15493920162177",
@@ -2807,31 +2785,12 @@
   "pid": "16604904325511",
   "titel": "Funk-Türklingel",
   "handle": "funk-turklingel-38e626",
-  "n": 5,
+  "n": 1,
   "codes": {
-   "CH / Modell 4": "CN",
-   "CH / Modell 2": "CN",
-   "CH / Modell 1": "CN",
-   "CH / Modell 3": "CN",
    "Herz / Stil": null
   },
-  "art": "entfernen",
-  "weg": [
-   "gid://shopify/ProductVariant/67874431664519",
-   "gid://shopify/ProductVariant/67874431730055",
-   "gid://shopify/ProductVariant/67874431795591",
-   "gid://shopify/ProductVariant/67874431861127"
-  ],
-  "weg_werte": [
-   "CH / Modell 4",
-   "CH / Modell 2",
-   "CH / Modell 1",
-   "CH / Modell 3"
-  ],
-  "reihenfolge": [
-   "gid://shopify/ProductVariant/67874431828359"
-  ],
-  "eu_bleibt": 0
+  "art": "entwurf",
+  "grund": "Funk-Türklingel: CJ führt nur UK- und CH(=China)-Stecker, Rest «Heart-Style» ohne Angabe (23.12.)"
  },
  {
   "pid": "16604925821319",
@@ -4185,8 +4144,15 @@
  },
  {
   "pid": "16811576557959",
-  "art": "nie",
-  "grund": "Akku-Rasierer: CJ «USA 220V», Ladeart unbelegt → Liste, kein Entwurf"
+  "titel": "Aufladbarer 4D-Rasierapparat",
+  "handle": "aufladbarer-4d-rasierapparat-04a6e8",
+  "n": 2,
+  "codes": {
+   "Blau": "US",
+   "Schwarz": "US"
+  },
+  "art": "entwurf",
+  "grund": "Akku-Rasierer: CJ führt nur «USA 220V» (2/2, 23.12.)"
  },
  {
   "pid": "16812148949383",
@@ -5041,25 +5007,20 @@
   "pid": "15493852889473",
   "titel": "Lockenstab mit negativen Ionen",
   "handle": "lockenstab-mit-negativen-ionen-617900",
-  "n": 4,
+  "n": 2,
   "codes": {
-   "Lila Lockenstab": null,
-   "110 Flachstecker Lila": null,
    "220 Rundstecker Lila": null,
-   "230 Lila": null
+   "Lila Lockenstab": null
   },
   "art": "entfernen",
   "weg": [
-   "gid://shopify/ProductVariant/67948405752199",
-   "gid://shopify/ProductVariant/67948405817735"
+   "gid://shopify/ProductVariant/67948405719431"
   ],
   "weg_werte": [
-   "110 Flachstecker Lila",
-   "230 Lila"
+   "Lila Lockenstab"
   ],
   "reihenfolge": [
-   "gid://shopify/ProductVariant/67948405784967",
-   "gid://shopify/ProductVariant/67948405719431"
+   "gid://shopify/ProductVariant/67948405784967"
   ],
   "eu_bleibt": 0
  },
@@ -5130,5 +5091,255 @@
    "gid://shopify/ProductVariant/67822073184647"
   ],
   "eu_bleibt": 1
+ },
+ {
+  "pid": "15497454682497",
+  "titel": "Pinlo Toaster",
+  "handle": "pinlo-toaster-718336",
+  "n": 2,
+  "codes": {
+   "220 V": "CN",
+   "EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948185780615"
+  ],
+  "weg_werte": [
+   "220 V"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948185813383"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "15500203196801",
+  "titel": "Haarroller und Glätteisen",
+  "handle": "haarroller-und-glatteisen-600400",
+  "n": 2,
+  "codes": {
+   "Europäischer Standard": "EU",
+   "Kundenspezifikationen": "ANDERE"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/68122229178759"
+  ],
+  "weg_werte": [
+   "Kundenspezifikationen"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/68122229145991"
+  ],
+  "eu_bleibt": 1
+ },
+ {
+  "pid": "15510313468289",
+  "titel": "Automatische Glacemaschine",
+  "handle": "automatische-glacemaschine-1eba2d",
+  "n": 6,
+  "codes": {
+   "Rosa / EU": "EU",
+   "Pfirsichfarben / 220 V": "CN",
+   "Pfirsichfarben / EU": "EU",
+   "Hellblau / 220 V": "CN",
+   "Hellblau / EU": "EU",
+   "Grün / EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67948161433991",
+   "gid://shopify/ProductVariant/67948161499527"
+  ],
+  "weg_werte": [
+   "Pfirsichfarben / 220 V",
+   "Hellblau / 220 V"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67948161401223",
+   "gid://shopify/ProductVariant/67948161466759",
+   "gid://shopify/ProductVariant/67948161532295",
+   "gid://shopify/ProductVariant/67948161565063"
+  ],
+  "eu_bleibt": 4
+ },
+ {
+  "pid": "15448931598721",
+  "titel": "3-in-1 Warmluftbürste für vielseitiges Styling",
+  "handle": "3-in-1-warmluftburste-fur-vielseitiges-styling-608300",
+  "n": 18,
+  "codes": {
+   "Farbverlauf-220 V Stecker": "CN",
+   "Farbverlauf-EU 220 V Stecker": "EU",
+   "Grün-220 V Stecker": "CN",
+   "Grün-EU 220 V Stecker": "EU",
+   "Blau-220 V Stecker": "CN",
+   "Blau-EU 220 V Stecker": "EU",
+   "Lila-220 V Stecker": "CN",
+   "Lila-EU 220 V Stecker": "EU",
+   "Grau-220 V Stecker": "CN",
+   "Grau-EU 220 V Stecker": "EU",
+   "Galvanisierung Farbverlauf, 220V Plug": "CN",
+   "Galvanisierung Farbverlauf, EU 220V Plug": "EU",
+   "Gold-220 V Stecker": "CN",
+   "Gold-EU 220 V Stecker": "EU",
+   "Galvanisierung Silber, 220V Plug": "CN",
+   "Galvanisierung Silber, EU 220V Plug": "EU",
+   "Weiss-220 V Stecker": "CN",
+   "Weiss-EU 220 V Stecker": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/56053910733185",
+   "gid://shopify/ProductVariant/56053910831489",
+   "gid://shopify/ProductVariant/56053910929793",
+   "gid://shopify/ProductVariant/56053911028097",
+   "gid://shopify/ProductVariant/56053911126401",
+   "gid://shopify/ProductVariant/56053911224705",
+   "gid://shopify/ProductVariant/56053911323009",
+   "gid://shopify/ProductVariant/56053911421313",
+   "gid://shopify/ProductVariant/56053911519617"
+  ],
+  "weg_werte": [
+   "Farbverlauf-220 V Stecker",
+   "Grün-220 V Stecker",
+   "Blau-220 V Stecker",
+   "Lila-220 V Stecker",
+   "Grau-220 V Stecker",
+   "Galvanisierung Farbverlauf, 220V Plug",
+   "Gold-220 V Stecker",
+   "Galvanisierung Silber, 220V Plug",
+   "Weiss-220 V Stecker"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/56053910765953",
+   "gid://shopify/ProductVariant/56053910864257",
+   "gid://shopify/ProductVariant/56053910962561",
+   "gid://shopify/ProductVariant/56053911060865",
+   "gid://shopify/ProductVariant/56053911159169",
+   "gid://shopify/ProductVariant/56053911257473",
+   "gid://shopify/ProductVariant/56053911355777",
+   "gid://shopify/ProductVariant/56053911454081",
+   "gid://shopify/ProductVariant/56053911552385"
+  ],
+  "eu_bleibt": 9
+ },
+ {
+  "pid": "15449428754817",
+  "titel": "Kaffeetasse Warmhalteplatte",
+  "handle": "kaffeetasse-warmhalteplatte-621568",
+  "n": 7,
+  "codes": {
+   "Weiss-220 V": "CN",
+   "Grün-220 V": "CN",
+   "Pink-USB": null,
+   "Grün-USB": null,
+   "Weiss-USB": null,
+   "Grün-EU": "EU",
+   "Weiss-EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/55881757032833",
+   "gid://shopify/ProductVariant/55881757065601"
+  ],
+  "weg_werte": [
+   "Weiss-220 V",
+   "Grün-220 V"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/55881757196673",
+   "gid://shopify/ProductVariant/55881757229441",
+   "gid://shopify/ProductVariant/55881757098369",
+   "gid://shopify/ProductVariant/55881757131137",
+   "gid://shopify/ProductVariant/55881757163905"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "15503282209153",
+  "titel": "Handdampfglätter für Zuhause & Reisen",
+  "handle": "handdampfglatter-fur-zuhause-reisen-809472",
+  "n": 8,
+  "codes": {
+   "Grün / 220 V": "CN",
+   "Violett / 220 V": "CN",
+   "Weiss / 220 V": "CN",
+   "Gelb / 220 V": "CN",
+   "Grün / EU": "EU",
+   "Violett / EU": "EU",
+   "Weiss / EU": "EU",
+   "Gelb / EU": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67866272399751",
+   "gid://shopify/ProductVariant/67866272432519",
+   "gid://shopify/ProductVariant/67866272465287",
+   "gid://shopify/ProductVariant/67866272498055"
+  ],
+  "weg_werte": [
+   "Grün / 220 V",
+   "Violett / 220 V",
+   "Weiss / 220 V",
+   "Gelb / 220 V"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67866272530823",
+   "gid://shopify/ProductVariant/67866272563591",
+   "gid://shopify/ProductVariant/67866272596359",
+   "gid://shopify/ProductVariant/67866272629127"
+  ],
+  "eu_bleibt": 4
+ },
+ {
+  "pid": "15495027491201",
+  "titel": "Nagellackentferner mit Dampf",
+  "handle": "nagellackentferner-mit-dampf-656100",
+  "n": 4,
+  "codes": {
+   "Uni / Schwarz": null,
+   "Uni / Weiss": null,
+   "EU / Schwarz": "EU",
+   "EU / Weiss": "EU"
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67822061584775",
+   "gid://shopify/ProductVariant/67822061617543"
+  ],
+  "weg_werte": [
+   "Uni / Schwarz",
+   "Uni / Weiss"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67822061650311",
+   "gid://shopify/ProductVariant/67822061683079"
+  ],
+  "eu_bleibt": 2
+ },
+ {
+  "pid": "15493796692353",
+  "titel": "Glättbürste mit Dampf für Volumen & Glanz",
+  "handle": "glattburste-mit-dampf-fur-volumen-glanz-607000",
+  "n": 3,
+  "codes": {
+   "Dampfhaarkamm Weiss": null,
+   "Eve Dampfhaarkamm Weiss": null,
+   "American Dampfhaarkamm Weiss": null
+  },
+  "art": "entfernen",
+  "weg": [
+   "gid://shopify/ProductVariant/67790422540679"
+  ],
+  "weg_werte": [
+   "American Dampfhaarkamm Weiss"
+  ],
+  "reihenfolge": [
+   "gid://shopify/ProductVariant/67790422475143",
+   "gid://shopify/ProductVariant/67790422507911"
+  ],
+  "eu_bleibt": 0
  }
 ]
