@@ -26,3 +26,7 @@ Adresszusätze: `?raum=CODE`, `?bau=a1b2c3&w=2&n=Name`, `?tag=1`, `?stufe=0..2` 
 ## Online
 
 Jedes Gerät rechnet nur den eigenen Helden und schickt ihn zwanzigmal je Sekunde. Die anderen laufen mit 70 bis 400 ms Verzug aus einem Puffer. Funken, Schalter, Glimmer und Laternen gehen als Ereignis und dürfen doppelt ankommen. Der Gastgeber führt Uhr und Endgegner, wählt das Level und meldet den Sieg. Vor dem Start warten alle aufeinander. Wer neu lädt, bekommt seinen Platz wieder.
+
+## Unreal Engine 5: Trailer und Titelbilder
+
+`ue5/paket.cjs <ordner>` nimmt zwölf Filmszenen auf (`aufnehmen.js`: Netze als GLB, je Bild die Bewegungen und die Kamera), `ue5/vorschau.cjs` zeigt das Paket ohne Unreal, `ue5/test_trailer.py` prüft die Umrechnung der Achsen. Für den PC kommen `trailer.bat`, `schneiden.bat`, `neonjump_trailer.py`, `projekt/`, `LIESMICH.txt`, der Ordner `paket`, `musik.mp3` (`welt1-b.mp3`) und `schluss.png` in eine ZIP-Datei (51 MB, nicht im Repo). Das Skript läuft in einem eigenen Projekt unter `C:\NeonJump`. Ungemessen: der Lauf in Unreal selbst.
