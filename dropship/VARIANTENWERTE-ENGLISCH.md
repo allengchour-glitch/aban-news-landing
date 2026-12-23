@@ -6,13 +6,13 @@
 
 ## Zahlen
 
-- Produkte gesehen: **49'804**
-- Optionen mit englischen Werten (Kandidaten): 1'380
+- Produkte gesehen: **50'401**
+- Optionen mit englischen Werten (Kandidaten): 1'388
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'811
+- Werte mit unbekanntem Wort (unverändert): 3'821
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 31
+- übersprungen «kleidungsstueck-im-wert»: 32
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -29,6 +29,7 @@
 - `15503157526913` [Farbe] **Retro-Chic Midikleid mit Tüll-Oberteil** — pullover, rock: Schwarz Cardigan, Übergrösse L | Schwarz Cardigan, Übergrösse XL | Schwarz Cardigan, Übergrösse 2XL | Schwarz Cardigan, Übergrösse 3XL | Schwarz Cardigan, Übergrösse 4XL | Schwarz Cardigan | Ärmelloser Blumenrock, Übergrösse L | Ärmelloser Blumenrock, Übergrösse XL
 - `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Jacke | Braun Cotton Jacke Vest Jacke
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
+- `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -153,5 +154,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 105, `french` 84, `core` 77, `size` 71, `elegant` 69, `one` 64, `high` 63, `light` 58, `cherry` 55, `color` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `inner` 44, `carbon` 44, `four` 43, `shell` 43, `powder` 39, `chain` 38, `⟨satzbau:nomen-vor-farbe⟩` 38, `avocado` 34, `lotus` 33, `×` 33, `space` 33, `basic` 32, `tc` 31, `fabric` 30, `of` 30, `li` 30, `end` 29, `two` 28, `bicolor` 28, `tea` 27, `blossom` 27, `gel` 26, `stickers` 26, `opp` 25, `happy` 25, `decoration` 24, `water` 24, `you` 24, `inside` 23, `star` 23, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `diamond` 23, `cool` 22, `love` 21, `sky` 21, `⟨satzbau:menge-vor-nomen⟩` 20, `2er` 20, `oxford` 20, `dark` 19, `sunflower` 19, `the` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `moonlight` 18, `full` 18, `line` 18
+`⟨satzbau:adjektiv-vor-nomen⟩` 105, `french` 84, `core` 77, `size` 71, `elegant` 70, `one` 64, `high` 63, `light` 58, `cherry` 55, `color` 45, `carbon` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `inner` 44, `four` 43, `shell` 43, `powder` 39, `chain` 38, `⟨satzbau:nomen-vor-farbe⟩` 38, `avocado` 35, `lotus` 33, `×` 33, `space` 33, `basic` 32, `tc` 31, `fabric` 30, `of` 30, `li` 30, `end` 29, `two` 28, `bicolor` 28, `tea` 27, `blossom` 27, `opp` 26, `gel` 26, `stickers` 26, `happy` 25, `decoration` 24, `water` 24, `you` 24, `inside` 23, `star` 23, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `diamond` 23, `cool` 22, `love` 21, `sky` 21, `⟨satzbau:menge-vor-nomen⟩` 20, `2er` 20, `oxford` 20, `dark` 19, `sunflower` 19, `the` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `moonlight` 18, `full` 18, `line` 18
 
