@@ -1,0 +1,123 @@
+{
+ "sg-accessoires": {
+  "id": "gid://shopify/Collection/688590127489",
+  "title": "Accessoires selbst gestalten",
+  "descriptionHtml": "<p>Gestalte deine Accessoires ganz nach Wunsch! Hier findest du alles, um einzigartige Produkte zu kreieren: Ob eine persönliche iPhone®-Hülle, eine Samsung-Hülle oder individuelle Aufkleber – deiner Fantasie sind keine Grenzen gesetzt. Verleihe deinen Lieblingsstücken einen ganz persönlichen Touch und mach sie zu echten Unikaten!</p><p>🚚 Lieferzeit auf jeder Produktseite · Gratis-Versand in der Schweiz ab CHF 50 · ↩️ Ersatz bei Druckfehlern · –10 % mit Code WELCOME10</p><!--gd2-->",
+  "seo": {
+   "title": "Accessoires selbst gestalten LuxeStyle",
+   "description": "Gestalte deine Accessoires selbst bei LuxeStyle. Gratis-Versand in der Schweiz ab CHF 50."
+  },
+  "translations": [
+   {
+    "key": "title",
+    "value": "Personnaliser des accessoires",
+    "outdated": false
+   }
+  ]
+ },
+ "sg-trinken": {
+  "id": "gid://shopify/Collection/688590094721",
+  "title": "Tassen & Flaschen selbst gestalten",
+  "descriptionHtml": "<p>Gestalte deine Tassen und Flaschen ganz nach deinem Geschmack! Hier findest du alles, um einzigartige Trinkgefässe zu kreieren, wie zum Beispiel robuste Edelstahl-Trinkflaschen mit Strohhalm oder klassische Keramik-Tassen. Deiner Kreativität sind keine Grenzen gesetzt – so wird jedes Getränk zum persönlichen Erlebnis.</p><p>🚚 Lieferzeit auf jeder Produktseite · Gratis-Versand in der Schweiz ab CHF 50 · ↩️ Ersatz bei Druckfehlern · –10 % mit Code WELCOME10</p><!--gd2-->",
+  "seo": {
+   "title": "Tassen & Flaschen LuxeStyle",
+   "description": "Gestalte deine eigene Tasse oder Flasche bei LuxeStyle. Gratis-Versand in der Schweiz ab CHF 50."
+  },
+  "translations": [
+   {
+    "key": "title",
+    "value": "Personnaliser des tasses & bouteilles",
+    "outdated": false
+   }
+  ]
+ },
+ "sg-bekleidung": {
+  "id": "gid://shopify/Collection/688589996417",
+  "title": "Bekleidung selbst gestalten",
+  "descriptionHtml": "<p>Entdecke bei LuxeStyle die einzigartige Welt der \"Bekleidung selbst gestalten\" und bring deine individuellen Designs auf hochwertige Stoffe. Ob stylische CUT-SEW-Artikel wie Bomberjacken und Jogginghosen oder personalisierte T-SHIRTs und Hoodies – kreiere Mode, die deine Persönlichkeit widerspiegelt. Profitiere dabei von unserem kostenlosen Versand in der Schweiz ab CHF 50. Gestaltete Artikel sind von der Rückgabe ausgenommen, bei Druckfehlern gibt es Ersatz.</p>",
+  "seo": {
+   "title": "Bekleidung selbst gestalten kaufen | LuxeStyle Schweiz",
+   "description": "Bekleidung selbst gestalten online kaufen bei LuxeStyle: Gratis-Versand in der Schweiz ab CHF 50, Ersatz bei Druckfehlern."
+  },
+  "translations": [
+   {
+    "key": "title",
+    "value": "Personnaliser des vêtements",
+    "outdated": false
+   }
+  ]
+ },
+ "sg-wohnen": {
+  "id": "gid://shopify/Collection/688590061953",
+  "title": "Wohnen & Deko selbst gestalten",
+  "descriptionHtml": "<p>Verleih deinem Zuhause eine persönliche Note! Hier findest du alles, um Kissen, Poster und Magnete ganz nach deinem Geschmack selbst zu gestalten. Entdecke die Vielfalt und kreiere einzigartige Deko-Elemente, die deine Persönlichkeit widerspiegeln und dein Heim noch gemütlicher machen.</p><p>🚚 Lieferzeit auf jeder Produktseite · Gratis-Versand in der Schweiz ab CHF 50 · ↩️ Ersatz bei Druckfehlern · –10 % mit Code WELCOME10</p><!--gd2-->",
+  "seo": {
+   "title": "Wohnen & Deko LuxeStyle",
+   "description": "Entdecke Wohn- & Deko-Produkte zum Selbstgestalten. Gratis-Versand in der Schweiz ab CHF 50."
+  },
+  "translations": [
+   {
+    "key": "title",
+    "value": "Personnaliser la maison & la déco",
+    "outdated": false
+   }
+  ]
+ },
+ "sg-taschen": {
+  "id": "gid://shopify/Collection/688590029185",
+  "title": "Taschen selbst gestalten",
+  "descriptionHtml": "<p>Drei Taschen für dein eigenes Motiv: <a href=\"/products/bio-jutebeutel-selbst-gestalten\">Beutel aus Bio-Baumwolle</a>, <a href=\"/products/allover-stoffbeutel-selbst-gestalten\">Allover-Stoffbeutel</a> und <a href=\"/products/alltags-umhangetasche-selbst-gestalten\">Alltags-Umhängetasche</a>. Modell wählen, Bild oder Text im Editor platzieren, Druckvorschau prüfen, bestellen. Gedruckt wird erst auf Bestellung, die Lieferung dauert 10–20 Werktage. In der Schweiz ist der Versand ab CHF 50 nach Rabatt gratis. Gestaltete Artikel sind von der Rückgabe ausgenommen, bei Druckfehlern gibt es Ersatz.</p>",
+  "seo": {
+   "title": "Taschen selbst gestalten kaufen | LuxeStyle Schweiz",
+   "description": "Gestalte einen Stoffbeutel, Baumwollbeutel oder eine Umhängetasche mit deinem Motiv. Wähle ein Modell und prüfe die Druckvorschau."
+  },
+  "translations": [
+   {
+    "key": "title",
+    "value": "Personnaliser des sacs",
+    "outdated": false
+   },
+   {
+    "key": "meta_title",
+    "value": "Sacs à personnaliser | LuxeStyle",
+    "outdated": false
+   },
+   {
+    "key": "meta_description",
+    "value": "Personnalise un sac en coton, un sac imprimé ou un sac à bandoulière avec ton motif. Vérifie l’aperçu avant impression.",
+    "outdated": false
+   }
+  ]
+ },
+ "selbst-gestalten-1": {
+  "id": "gid://shopify/Collection/688427434369",
+  "title": "Selbst gestalten",
+  "descriptionHtml": "<p>Was möchtest du gestalten? Für eine <a href=\"/products/samsung-huelle-selbst-gestalten\">Samsung-Hülle mit eigenem Foto</a> wählst du zuerst dein Handymodell. Beim <a href=\"/products/spiral-notizbuch-selbst-gestalten?variant=55893188411777\">Spiralnotizbuch</a> gestaltest du den Umschlag mit einem Foto, einem Namen oder einer kurzen Nachricht. Auf der Produktseite kannst du dein Motiv im Editor platzieren und vor dem Bestellen die Druckvorschau prüfen.</p><p>Gratisversand in der Schweiz ab CHF 50 nach Rabatt. Selbst gestaltete Artikel sind von der Rückgabe ausgenommen, bei Druckfehlern, Beschädigung, falscher Lieferung oder Verlust gibt es Ersatz oder Erstattung.</p>",
+  "seo": {
+   "title": "Geschenke selbst gestalten mit Foto oder Text | LuxeStyle",
+   "description": "Gestalte eine Samsung-Hülle mit deinem Foto oder ein Spiralnotizbuch mit Namen. Wähle dein Produkt, platziere dein Motiv und prüfe die Druckvorschau."
+  },
+  "translations": [
+   {
+    "key": "title",
+    "value": "Personnalisation",
+    "outdated": false
+   },
+   {
+    "key": "body_html",
+    "value": "<p>Que souhaitez-vous personnaliser&nbsp;? Pour créer une <a href=\"/fr/products/samsung-huelle-selbst-gestalten\">coque Samsung avec votre photo</a>, choisissez d’abord votre modèle de téléphone. Vous pouvez aussi personnaliser la couverture d’un <a href=\"/fr/products/spiral-notizbuch-selbst-gestalten?variant=55893188411777\">carnet à spirale</a> avec une photo, un prénom ou un petit mot. Sur la fiche de la coque, «&nbsp;Jetzt selbst gestalten&nbsp;» ouvre l’éditeur. Vérifiez l’aperçu avant de commander.</p><p>La livraison en Suisse est offerte dès CHF 50 après réduction. Les articles personnalisés sont exclus du droit de retour. En cas de défaut d’impression, de dommage, d’erreur de livraison ou de perte, un remplacement ou un remboursement est prévu.</p>",
+    "outdated": false
+   },
+   {
+    "key": "meta_title",
+    "value": "Cadeaux à personnaliser avec une photo ou un texte | LuxeStyle",
+    "outdated": false
+   },
+   {
+    "key": "meta_description",
+    "value": "Créez une coque Samsung avec votre photo ou un carnet à spirale avec un prénom. Choisissez votre article et vérifiez l’aperçu avant de commander.",
+    "outdated": false
+   }
+  ]
+ }
+}
