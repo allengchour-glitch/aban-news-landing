@@ -3723,3 +3723,7 @@ gid://shopify/Product/15519833817473	ok	Z01 Smartwatch
 gid://shopify/Product/15519838241153	ok	K88H Smartwatch mit Herzfrequenz-Monitoring
 gid://shopify/Product/15524078551425	ok	Multifunktionale Sport-Smartwatch für Damen
 gid://shopify/Product/15524886872449	ok	Kamerarucksack aus Leinen
+gid://shopify/Product/16615220642183	ok	Wasserdichter Rucksack für Spiegelreflexkameras
+gid://shopify/Product/16649318203783	ok	Wasserdichte Anti-Diebstahl Kamera-Rucksack
+gid://shopify/Product/16775620034951	ok	Gesichtsmassagegerät aus Bianstein · Gesichtsyoga
+gid://shopify/Product/16804090380679	ok	Gesichts-Massagegerät für zu Hause
