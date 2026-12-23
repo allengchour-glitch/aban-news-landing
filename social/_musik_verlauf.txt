@@ -997,3 +997,4 @@
 2026-12-23T04:17:03.000Z	luxe-epic-winter.wav	5.25	allgemein	bildreel-gesichtsreinigungsgerat-mit-display-und-aufsat-823168	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-23T04:18:26.000Z	luxe-epic-hero.wav	7.83	beauty	bildreel-elektrisches-gesichtsmassagegerat-mit-display-010560	stimme:nein	anteil	quelle:bild	ab:B
 2026-12-23T04:33:16.082Z	mixkit-new-york-427.mp3	58.25	gadget	cjreel-1435141979615924224	stimme:nein	anteil		ab:B
+2026-12-23T04:36:15.209Z	luxe-epic-anime.wav	17.33	haustier	cjreel-2410200318111610100	stimme:nein	anteil		ab:B
