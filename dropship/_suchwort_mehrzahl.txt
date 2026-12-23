@@ -5653,3 +5653,15 @@ gid://shopify/Product/16825792037255	kleider	Damen-Maxikleid mit Beinschlitz und
 gid://shopify/Product/16825795117447	kleider	Langes Jeanskleid mit Seitenschlitz für Damen
 gid://shopify/Product/16825798623623	kleider	Hemdblusenkleid für Damen mit Gürtel und Knopfleiste
 gid://shopify/Product/16825800950151	kleider	Pailletten-Minikleid mit Cut-out für Damen
+gid://shopify/Product/16825803047303	kleider	Gestreiftes Maxikleid für Damen aus Baumwolle
+gid://shopify/Product/16825805406599	kleider	Maxi-Hemdblusenkleid mit Kettenmuster für Damen
+gid://shopify/Product/16825807962503	kleider	Kurzes Damenkleid mit Blumenmuster
+gid://shopify/Product/16825810747783	kleider	Langes Abendkleid mit Tüll und Spitzenapplikationen
+gid://shopify/Product/16825813401991	kleider	Maxikleid mit transparenten Ärmeln und Stehkragen für Damen
+gid://shopify/Product/16825883558279	kleider	Strickkleid mit Rollkragen und Zopfmuster für Damen
+gid://shopify/Product/16825930187143	brillen	IPL-Haarentfernungsgerät mit Netzteil und Schutzbrille
+gid://shopify/Product/16826244268423	taschen	Langarmshirt mit Stehkragen und Ärmeltaschen für Herren
+gid://shopify/Product/16826259571079	ketten	Schmuckset mit Halskette, Armband und Ohrsteckern
+gid://shopify/Product/16826259603847	taschen	Kleine Umhängetasche aus Leder für Herren
+gid://shopify/Product/16826259734919	taschen	Aktentasche aus Rindsleder mit Schulterriemen
+gid://shopify/Product/16826259833223	taschen	Umhängetasche aus Baumwolle mit Druckmotiv
