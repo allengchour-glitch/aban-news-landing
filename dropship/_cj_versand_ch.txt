@@ -3698,3 +3698,11 @@ gid://shopify/Product/15500904137089	ok	Auto-Ladegerät für schnelle drahtlose 
 gid://shopify/Product/15518595056001	ok	Smartwatch mit Herzfrequenz- & Schlafüberwachung
 gid://shopify/Product/15525511659905	ok	Senioren Smartwatch 4G mit Ortungsfunktion
 gid://shopify/Product/16612791714183	ok	Wasserdichte Smartwatch mit Bluetooth und Sportfunktionen
+gid://shopify/Product/16655501590919	ok	Acryl-Lautsprecher, Metall, modern minimalistisch
+gid://shopify/Product/16778008592775	ok	Mini-Beamer mit elektronischer Fokussierung · 220 ANSI
+gid://shopify/Product/16780441485703	ok	Smartwatch mit HD-Touch
+gid://shopify/Product/16801407795591	ok	HY320 Beamer aus Kunststoff
+gid://shopify/Product/16809307341191	ok	Tragbarer Lautsprecher mit RGB-Licht
+gid://shopify/Product/15443497976193	ok	LED-Projektor «Aurora» · Stimmungslicht
+gid://shopify/Product/15500904202625	ok	Auto-Ladestation
+gid://shopify/Product/15509377843585	ok	Smartwatch für Schüler mit Lern-Monitoring
