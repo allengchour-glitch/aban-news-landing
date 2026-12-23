@@ -3650,3 +3650,4 @@ gid://shopify/Product/16805527191943	ok	LED-Phototherapiegerät für Aknebehandl
 gid://shopify/Product/16815011266951	ok	IP-Kamera 1080p mit automatischer Verfolgung
 gid://shopify/Product/15500487426433	ok	Kabellose Glättbürste mit Akku und Turmalin-Keramik
 gid://shopify/Product/16822549512583	ok	Batteriegriff für Kameras
+gid://shopify/Product/15499594924417	ok	Kabelloser Akku-Lockenstab mit automatischer Drehfunktion
