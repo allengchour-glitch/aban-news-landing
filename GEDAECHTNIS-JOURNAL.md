@@ -23,6 +23,7 @@
 ## 2026-12-23 · 🖨️ #1070 (iPhone-Hülle «Selbst gestalten»): Printful-Entwurf trägt den Platzhalter
 CHF 35.41 bezahlt (15:15 UTC). Die Printful-App legte sofort einen Entwurf an, aber mit der Musterdatei «Dein Design» statt der Druckdatei des Kunden (die steht in den Bestelleigenschaften, 1392×2220, gleiche Grösse). Ohne Tausch würde das Muster gedruckt. Kosten USD 26.20, Status Entwurf, nichts bestätigt.
 **Lehre:** Bei jeder Selbst-gestalten-Bestellung vor der Freigabe das Vorschaubild im Printful-Entwurf ansehen. Der eigene Sync auf main liest nur (keine Freigabedatei) und ersetzt den App-Entwurf nicht. Druckdatei-Adressen und Kundenbilder nie ins Repo (öffentlich).
+**Nachtrag ~15:50 UTC, Betreiber «mach du alles»:** Druckdatei aus der Bestellung per `PUT /orders/<id>` in den Entwurf gesetzt (Skript nur im Scratchpad), Mockup geprüft: Motiv sitzt, Kamera verdeckt nur einen Teil der Hand. Preis unverändert USD 26.20, Status weiter Entwurf; offen ist nur die Freigabe. Beobachten: `sync_variant_id` ist nach dem PUT leer → prüfen, ob die Sendungsnummer in Shopify ankommt.
 Motiv zeigt eine bekannte Anime-Figur (Rechte Dritter): Printful kann es ablehnen; Entscheid beim Betreiber.
 
 ## 2026-12-23 · ⌚ 24 Uhren waren bei CJ Blutzucker-/Harnsäure-Geräte
