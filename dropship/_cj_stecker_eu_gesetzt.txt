@@ -239,3 +239,15 @@
 16776567292295	eu-sku-gesetzt:CJZS164230203CX	2026-12-23	LED-Teelichter Set mit Ladestation
 16778493231495	unklar:farbe-unbekannt	2026-12-23	GaN Schnellladegerät Universal-Adapter Multi-Port USB
 16798070079879	eu-sku-gesetzt:CJYD178127802BY	2026-12-23	Handdampfglätter für Haushalt, 800 W
+16798298669447	eu-sku-gesetzt:CJCF182793002BY	2026-12-23	Heissluftfritteuse 6 L mit Sichtfenster
+16800029147527	uebersprungen-status	2026-12-23
+16800045465991	uebersprungen-status	2026-12-23
+16800083116423	uebersprungen-status	2026-12-23
+16801177207175	eu-sku-gesetzt:CJJY155389502BY	2026-12-23	Haartrockner mit Styling-Aufsätzen · 1000 W
+16801265615239	uebersprungen-status	2026-12-23
+16804679778695	eu-sku-gesetzt:CJJF381134406FU	2026-12-23	Multifunktionaler Lockenstab mit Ionen-Technologie
+16805970084231	unklar:farbe-unbekannt	2026-12-23	IPL-1 PRO Haarentfernungsgerät
+16807211565447	unklar:farbe-unbekannt	2026-12-23	Lithium-Akkuladegerät mit 2 Steckplätzen
+16817748574599	uebersprungen-status	2026-12-23
+16820282098055	uebersprungen-status	2026-12-23
+16822083322247	eu-sku-gesetzt:CJCF104692601AZ	2026-12-23	Elektrischer Fritteuse 3,5 L
