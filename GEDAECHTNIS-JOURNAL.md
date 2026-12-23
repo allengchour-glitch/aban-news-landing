@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-23 📵 2G-Handy im Import: Titelregel kannte «Mobiltelefon» nicht
+`mobilfunk.mjs` prüft erst den Titel, dann das Netz. «Mini-Mobiltelefon» war kein Kandidat, darum wurde «GSM» nie gelesen. Regel in `automation/data/mobilfunk_netz_regel.json` ergänzt (Handy-Formen, Zubehör «für Mobiltelefon» ausgenommen); im Bestand 0 weitere Fälle.
+
 ## 2026-12-23 🛒 Gestalter «noch nicht eingerichtet»: Warenkorb-Reihe war das erste Kaufformular
 Betreiber-Screenshot Umhängetasche. Seit 16.12. bringt die Reihe «Für CHF X mehr gratis liefern» eigene Formulare auf /cart/add mit, die im HTML VOR dem Produktformular stehen; der Gestalter nimmt das erste. Fehler nur mit Versandware unter CHF 50 im Korb, darum in allen Prüfungen mit leerem Korb unsichtbar. Nachgestellt an der Tasche, Fix `dropship/selbst-gestalten-2312/korbreihe_fix.py` (action=/cart, formaction am Knopf), Hinzufügen getestet, Marke in theme_marken_wache. **Regel:** Produktseiten auch mit gefülltem Warenkorb prüfen; neue Kaufformulare im Kopf/Korb nie mit action=/cart/add.
 

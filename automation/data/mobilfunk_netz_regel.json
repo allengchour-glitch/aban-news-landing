@@ -1,6 +1,6 @@
 {
   "zweck": "Geräte mit SIM-Karte, die nur 2G (GSM/GPRS) oder 3G (WCDMA/UMTS) können, funktionieren in der Schweiz nicht: 2G ist seit Januar 2023 bei allen drei Anbietern abgeschaltet (Swisscom 2022, Salt Anfang 2022, Sunrise 03.01.2023), 3G folgt 2025/2026. Betroffen sind GPS-Tracker, Kinder- und Senioren-Uhren mit SOS-Knopf und GSM-Alarmanlagen — bei Kinderuhren wäre ein Notruf stumm. Prüfer: automation/mobilfunk_netz_pruefen.py (CJ-Angaben + eigener Text), Bericht dropship/MOBILFUNK-2G-2026-10-10.md.",
-  "kandidat_titel": "gps|ortung|locator|lokator|tracker|telefonuhr|telefon-uhr|kinder[- ]?(smart)?watch|smartwatch (f(ü|ue)r )?kinder|kinder[- ]?uhr|senioren[- ]?(smart)?(watch|uhr|handy|telefon|tracker)|smartwatch.*(sim|4g|videoanruf|video-ortung|sos|ortung|alle netze)|\\bgsm\\b|alarm(anlage|system)|(?<![\\d.,])\\b4g\\b|\\bsim\\b|wildkamera|notruf",
+  "kandidat_titel": "gps|ortung|locator|lokator|tracker|telefonuhr|telefon-uhr|kinder[- ]?(smart)?watch|smartwatch (f(ü|ue)r )?kinder|kinder[- ]?uhr|senioren[- ]?(smart)?(watch|uhr|handy|telefon|tracker)|smartwatch.*(sim|4g|videoanruf|video-ortung|sos|ortung|alle netze)|\\bgsm\\b|alarm(anlage|system)|(?<![\\d.,])\\b4g\\b|\\bsim\\b|wildkamera|notruf|(?<!für )(?<!fuer )(?<!fürs )(?<!am )\\bmobiltelefon\\b|\\b(tasten|klapp|senioren|mini|outdoor)[- ]?(handy|mobiltelefon|telefon)\\b|\\bfeature ?phone\\b",
   "nicht_titel": "drohne|quadrocopter|fitness-tracker|fitness tracker|blutsauerstoff|herzfrequenz-tracker|lese(zähler|zaehler)|h(ü|ue)lle|halter\\b|halterung|st(ä|ae)nder|ladekabel|kabel\\b|ladeger(ä|ae)t|ladestation|charger|powerbank|tasche|\\bbag\\b|\\bcase\\b|schutzfolie|panzerglas|kost(ü|ue)m|k(ü|ue)hler|clicker|klicker|drucker|beamer|projektor|mikrofon|stativ|gimbal|werkzeug|organizer|portemonnaie|lanyard|weste|kartenleser|festplatte|speicherkarte|tf card|reiniger|sterilisator|netzteil|signalverst(ä|ae)rker|detektor|isolation|sperrbox|kontrollbox|spielzeug|uhrenarmband|armband f(ü|ue)r|fahrradcomputer|velo-alarmanlage|anzeigeger(ä|ae)t|geschwindigkeitsmesser|kopf-display|motorrad-kamera|halsband f(ü|ue)r gps|brustgeschirr|lippenbalsam|lip ?balm|arbeitsspeicher|ram-?riegel|\\bddr\\d\\b",
   "neu": "(?<![\\d.,])\\b4G\\b|\\b5G[- ]?(NR|network|netz|mobilfunk)\\b|\\b(LTE|Cat[- ]?M1?|NB[- ]?IoT|VoLTE)\\b|all[- ]?net(com)?\\b|full[- ]?net(com)?\\b|alle netze|全网通|\\b(FDD|TDD)(-?LTE)?\\b|LTE-?(FDD|TDD)",
   "alt": "(?<![\\d.,])\\b(2G|3G)\\b|\\b(GSM|GPRS|WCDMA|UMTS|CDMA)\\b",
@@ -72,6 +72,11 @@
       "titel": "Smartwatch für Kinder mit Video & Anruf",
       "text": "Kids smart watch with video call, bluetooth music",
       "soll": "unklar-sim"
+    },
+    {
+      "titel": "Mini-Mobiltelefon mit Bluetooth-Ohrbügel",
+      "text": "Mini mobile phone, Bluetooth earhook, GSM network, standby 72 hours",
+      "soll": "nur-2g-3g"
     }
   ],
   "wlan": "\\b(wi-?fi|wlan)\\b",
@@ -96,6 +101,31 @@
       "titel": "GPS Tracker für Auto mit SIM-Karte",
       "soll": true,
       "warum": "Tracker bleibt Kandidat"
+    },
+    {
+      "titel": "Mini-Mobiltelefon mit Bluetooth-Ohrbügel",
+      "soll": true,
+      "warum": "23.12.2026: 2G-Handy 16825202475399 kam durch, «Mobiltelefon» fehlte in der Titelregel"
+    },
+    {
+      "titel": "Klapphandy mit grossen Tasten",
+      "soll": true,
+      "warum": "Handy ist SIM-Gerät"
+    },
+    {
+      "titel": "Antennenaufkleber für Mobiltelefone",
+      "soll": false,
+      "warum": "Zubehör"
+    },
+    {
+      "titel": "Vergrösserungsglas für Mobiltelefon",
+      "soll": false,
+      "warum": "Zubehör"
+    },
+    {
+      "titel": "Mini-Telefonhalterung",
+      "soll": false,
+      "warum": "Zubehör"
     }
   ]
 }
