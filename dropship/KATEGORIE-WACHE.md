@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-22T22:49Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-23T02:37Z
 
-Aktive gescannt: 56 · ohne Kategorie: 56 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 49 · Fehler: 0
+Aktive gescannt: 233 · ohne Kategorie: 233 · heute gesetzt: 184 (SCHARF, CAP 3000) · danach offen: 49 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- herrenhemd-mit-abstraktem-muster-und-kent-krag-628000 · Herrenmode → Apparel & Accessories > Clothing
-- wasserdichte-satteltasche-fur-fahrrader-3d6fd6 · Taschen → Luggage & Bags
-- langarmhemd-fur-herren-mit-knopfleiste-aus-pol-602000 · Herrenmode → Apparel & Accessories > Clothing
-- herren-strickjacke-mit-v-ausschnitt-und-knopfl-614600 · Herrenmode → Apparel & Accessories > Clothing
-- herren-pullover-mit-kragen-und-rippstrick-624400 · Herrenmode → Apparel & Accessories > Clothing
+- gestreifte-jacke-mit-reissverschluss-600700 · Herrenmode → Apparel & Accessories > Clothing
+- umhangetasche-aus-rindsleder-mit-reissverschlu-234560 · Taschen → Luggage & Bags
+- herrenhemd-mit-brusttaschen-und-knopfleiste-634700 · Herrenmode → Apparel & Accessories > Clothing
+- kameratasche-mit-verstellbarem-gurt-und-polste-a88c33 · Taschen → Luggage & Bags
+- umhangetasche-mit-zahlenschloss-und-usb-anschl-909952 · Taschen → Luggage & Bags
 

@@ -3690,3 +3690,4 @@ gid://shopify/Product/15521252409729	ok	Kinder Smartwatch mit GPS & Bluetooth-An
 gid://shopify/Product/16799704154503	ok	Bluetooth-Lautsprecher mit Ambient-Light · 0,79 kg
 gid://shopify/Product/16804044177799	ok	LED-Gesichtsmaske mit Infrarotlicht
 gid://shopify/Product/16815727051143	ok	LED-Basketballkorbleuchte mit Treffererkennung
+gid://shopify/Product/15448912494977	ok	F600 Fitness-Smartwatch mit Aktivitäts-Tracking
