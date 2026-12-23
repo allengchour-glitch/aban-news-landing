@@ -80,25 +80,24 @@ Spielen (dafür `microphone=(self)` für `/spiele` in `_headers`).
 - Lädt sich ein Spiel im Rahmen selbst neu, endet die Runde für beide.
 - Nach jeder Änderung an `koop-wechsel.js` die Nummer `?v=` in allen Seiten und in `arcade-team.js` erhöhen.
 
-## Offen: Umleitungsserver für strenge Netze
+## Umleitungsserver für strenge Netze
 
-GEMESSEN 23.12.2026: Der Gratis-Umleitungsserver `openrelay.metered.ca` (TURN), auf den alle Koop-Spiele setzten, ist
-abgeschaltet. Zwei DNS-Dienste nennen dafür `192.0.2.1`, eine Adresse, hinter der nichts ist. Die Ersatzserver, die
-PeerJS mitbringt (`eu-0.turn.peerjs.com`, `us-0…`), haben gar keine Adresse mehr. Die toten Einträge sind entfernt.
+Hinter strengen Netzen, oft im Mobilfunk, finden zwei Geräte keinen direkten Weg. Dann reicht ein Umleitungsserver
+(TURN) die Daten weiter. Der frühere Gratisserver `openrelay.metered.ca` ist abgeschaltet (GEMESSEN 23.12.2026: zwei
+DNS-Dienste nennen `192.0.2.1`). Ersatz ist **Cloudflare Realtime TURN**, Ja des Besitzers vom 23.12.2026.
 
-Folge: Im gleichen WLAN und zwischen vielen Heimnetzen klappt es weiter direkt. Zwei Geräte hinter strengen Netzen,
-oft im Mobilfunk, finden sich nicht. Wie oft das vorkommt, ist nicht gemessen. Die Spieleseite sagt es dann:
-«… ist da, aber eure Netze passen nicht zusammen. Geht beide ins gleiche WLAN» (Testfall `netzwand`).
-
-Geprüfte Wege zu einem neuen Server:
-
-- **Cloudflare Realtime TURN** (Empfehlung): die ersten 1 000 GB im Monat gratis, danach 0,05 Dollar je GB
-  ([Preise](https://developers.cloudflare.com/realtime/pricing/), gelesen 23.12.2026). Braucht einen Schlüssel aus
-  dem Cloudflare-Konto des Besitzers und eine kleine Funktion, die daraus kurzlebige Zugänge macht. Nicht gebaut,
-  Entscheid beim Besitzer.
-- **Metered Open Relay** neu nur mit eigenem Konto, 20 GB im Monat gratis. Die
-  [Bedingungen](https://www.metered.ca/tools/openrelay/terms-and-conditions) verlangen eine Haftungszusage.
-  Darum nicht ohne den Besitzer umgestellt.
+- `functions/api/umleitung.js` holt mit dem Schlüssel einen Zugang, der 6 Stunden gilt. Besucher am gleichen
+  Cloudflare-Standort teilen ihn 30 Minuten lang. Der Schlüssel selbst verlässt den Server nie.
+- `js/arcade-net.js` fragt erst, wenn jemand online spielt, und ergänzt die Liste aller Spiele. Ohne Schlüssel oder
+  bei einem Ausfall verbinden sich die Geräte wie bisher nur direkt.
+- **Einschalten (Besitzer):** Cloudflare → Realtime → TURN Server → Schlüssel erstellen. Dann Workers & Pages →
+  Projekt der Hauptseite → Einstellungen → Variablen und Secrets: `TURN_KEY_ID` und `TURN_KEY_API_TOKEN` als Secret eintragen.
+  Wirkt ab dem nächsten Deploy. **Ausschalten:** Schlüssel bei Cloudflare löschen.
+- **Kosten:** die ersten 1 000 GB im Monat gratis, danach 0,05 Dollar je GB (gelesen 23.12.2026). Eine feste
+  Obergrenze gibt es bei uns nicht: Der Zugang geht nur an unsere eigenen Seiten, ein Skript kann das aber vortäuschen.
+  Darum den Verbrauch bei Cloudflare ab und zu ansehen.
+- **GEMESSEN 23.12.2026** (`umleitung.cjs`, eigener TURN-Server auf dem Rechner, direkter Weg gesperrt): mit Zugang nach
+  0,7 s verbunden und ein Spiel gestartet, ohne Zugang keine Verbindung. **Ungemessen:** Cloudflare selbst und zwei echte Handys.
 
 ## Prüfen
 
@@ -106,6 +105,7 @@ Geprüfte Wege zu einem neuen Server:
 export PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright   # nur in der Cloud-Sitzung nötig
 node spiele-dev/koop-team/team-test.cjs       # 18 Fälle, rund 70 s
 node spiele-dev/koop-team/alle-spiele.cjs     # 26 Spiele auf zwei Geräten, rund 90 s
+TURN_MODULE=…/node_modules/node-turn node spiele-dev/koop-team/umleitung.cjs   # nur über TURN, Paket node-turn
 node spiele-dev/koop-team/layout.cjs          # vier Spiele hochkant und quer: nichts überdeckt sich, der Ausgang geht
 FASSUNG=<commit> node spiele-dev/koop-team/layout.cjs   # dieselbe Messung an einer alten Fassung
 ECHT=1 BASIS=https://abannews.com FALL=link,neuladen,mittenNeuladen,wiederkommen node spiele-dev/koop-team/team-test.cjs   # live
