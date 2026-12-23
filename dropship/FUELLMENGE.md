@@ -1,15 +1,17 @@
-# Füllmenge fehlt — Stand 2026-12-22 13:09 UTC
+# Füllmenge fehlt — Stand 2026-12-23 20:08 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 184 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 186 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
 | Produkt | Menge | Status | Beleg (OCR) |
 |---|---|---|---|
-| [Kühlendes Gel mit Pflanzenextrakten](https://luxestyle.ch/products/kuhlendes-gel-mit-pflanzenextrakten-604500) | 50 ml | Vorschlag — sichten | 50 @ d1c8ff1d-6c86-49b1-b4ee-60e040e0f0d3.jpg; 50 @ 29e06320-c409-4a47-8431-e1d00c98dc60.jpg; 50 @ eace5441-3694-41ab-a12f-96842a3de8ca.jpg; 50 @ 9f33a78a-9764- |
+| [Haar-Reparatur-Öl](https://luxestyle.ch/products/haar-reparatur-oel-accb94) | 100 ml | Vorschlag — sichten | 3.3 @ 4193017171154.jpg; 100 @ 1498177410276.jpg |
+| [Kühlendes Gel mit Pflanzenextrakten](https://luxestyle.ch/products/kuhlendes-gel-mit-pflanzenextrakten-604500) | 50 ml | Vorschlag — sichten | 50 @ dea961ec-7ead-497b-b8d8-4ed8a4e21c82.jpg; 50 @ d1c8ff1d-6c86-49b1-b4ee-60e040e0f0d3.jpg; 50 @ 29e06320-c409-4a47-8431-e1d00c98dc60.jpg; 50 @ eace5441-3694- |
+| [Wimpern- & Augenbrauenserum](https://luxestyle.ch/products/wimpern-augenbrauenserum-691136) | 3 ml | Vorschlag — sichten | 3 @ 4b69f851-a2fb-4f04-991f-45f2f5db4f2f.jpg |
 | [WNP 3 Hyaluronsäure Serum Ultra-Hydrating Vials](https://luxestyle.ch/products/wnp-3-hyaluronsaure-serum-ultra-hydrating-vial-606800) | 5 ml | Vorschlag — sichten | 5 @ 46e26515-4ba9-48b0-b1b2-2c6424632e9e_trans.jpg |
 | [Retinol-Creme für feuchtigkeitsspendende Pflege](https://luxestyle.ch/products/retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27) | 50 ml | Vorschlag — sichten | 50 @ 859901046406.jpg |
-| [Mitesser-Set mit Nasenliquid und Serum](https://luxestyle.ch/products/mitesser-set-mit-nasenliquid-und-serum-4e553a) | 17 ml | Vorschlag — sichten | 17 0.6 @ 3717136623255.jpg |
+| [Mitesser-Set mit Nasenliquid und Serum](https://luxestyle.ch/products/mitesser-set-mit-nasenliquid-und-serum-4e553a) | 17 ml | Vorschlag — sichten | 17 17 0.6 0.6 @ 3717136623255.jpg |
 | [Rotierbare EMS-Wärme-Augencreme-Therapie-Instrument](https://luxestyle.ch/products/rotierbare-ems-warme-augencreme-therapie-instr-863680) | 42 g | Vorschlag — sichten | nur Nettogewicht auf der Verpackung |
 | [Liquid Foundation – Volldeckende Creme](https://luxestyle.ch/products/liquid-foundation-volldeckende-creme-616900) | 30 ml | Vorschlag — sichten | 30 @ d2c36d24-4f54-40a4-89af-032e6fd51de2.jpg |
 | [Trüffel-Seesalz-Perfume-Milch Set](https://luxestyle.ch/products/truffel-seesalz-perfume-milch-set-667264) | 100 ml | Vorschlag — sichten | 100 @ c0145720-7dd8-4b52-8288-8ea014441e4d.jpg |
@@ -18,7 +20,6 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [2-in-1 Lipgloss & Lippenöl](https://luxestyle.ch/products/2-in-1-lipgloss-lippenol-610300) | — | nichts lesbar |  |
 | [Farbwechselnder feuchtigkeitsspendender Lippenbalsam](https://luxestyle.ch/products/farbwechselnder-feuchtigkeitsspendender-lippen-617500) | — | nichts lesbar |  |
 | [Jaysuing Kurkuma Hautcreme](https://luxestyle.ch/products/jaysuing-kurkuma-hautcreme-083010) | — | nichts lesbar |  |
-| [OUHOE Serum für verbesserte Hauttextur](https://luxestyle.ch/products/ouhoe-serum-fur-verbesserte-hauttextur-484993) | — | nichts lesbar |  |
 | [SOUTH MOON Perianalpflege-Creme](https://luxestyle.ch/products/south-moon-perianalpflege-creme-056513) | — | nichts lesbar |  |
 | [OUHOE Feuchtigkeitsspendender Lippenbalsam](https://luxestyle.ch/products/ouhoe-feuchtigkeitsspendender-lippenbalsam-218241) | — | nichts lesbar |  |
 | [Kameliensqualan Gesichtsöl](https://luxestyle.ch/products/kameliensqualan-gesichtsol-206978) | — | nichts lesbar |  |
@@ -56,14 +57,13 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Seidig-zarte Hals- und Dekolletécreme](https://luxestyle.ch/products/seidig-zarte-hals-und-dekolletecreme-627300) | — | nichts lesbar |  |
 | [Kompakter, tragbarer Luftreiniger](https://luxestyle.ch/products/kompakter-tragbarer-luftreiniger-614912) | — | nichts lesbar |  |
 | [Farbwechselnder Lippenbalsam mit Feuchtigkeit](https://luxestyle.ch/products/farbwechselnder-lippenbalsam-mit-feuchtigkeit-617900) | — | nichts lesbar |  |
-| [Haar-Reparatur-Oel](https://luxestyle.ch/products/haar-reparatur-oel-accb94) | — | nichts lesbar | 3.3 @ 4193017171154.jpg |
 | [Tattoo Model Sauerstoff-Injektions-Spray](https://luxestyle.ch/products/tattoo-model-sauerstoff-injektions-spray-617600) | — | nichts lesbar |  |
 | [Concealer Foundation Creme – Feuchtigkeitsspendend & Leicht](https://luxestyle.ch/products/concealer-foundation-creme-feuchtigkeitsspende-608000) | — | nichts lesbar |  |
 | [Elektrischer Pinselreiniger](https://luxestyle.ch/products/elektrischer-pinselreiniger-7db031) | — | nichts lesbar |  |
 | [Automatischer Make-up Pinselreiniger mit USB](https://luxestyle.ch/products/automatischer-make-up-pinselreiniger-mit-usb-809b7c) | — | nichts lesbar |  |
 | [Feuchtigkeitsspendendes Toner- und Lotion-Set](https://luxestyle.ch/products/feuchtigkeitsspendendes-toner-und-lotion-set-610200) | — | nichts lesbar |  |
 | [Übernacht-Creme](https://luxestyle.ch/products/ubernacht-creme-632200) | — | nichts lesbar |  |
-| [Feuchtigkeitscreme mit Pflanzenextrakten](https://luxestyle.ch/products/feuchtigkeitscreme-mit-pflanzenextrakten-636000) | — | nichts lesbar | 3.36 @ 31c13971-7d3c-42ff-b762-8354e5336c96.jpg |
+| [Feuchtigkeitscreme mit Pflanzenextrakten](https://luxestyle.ch/products/feuchtigkeitscreme-mit-pflanzenextrakten-636000) | — | nichts lesbar |  |
 | [Feuchtigkeitspflege Gesichtsöl](https://luxestyle.ch/products/feuchtigkeitspflege-gesichtsol-664640) | — | nichts lesbar |  |
 | [Hals- und Dekolleté-Pflegeöl mit Pflanzenextrakten](https://luxestyle.ch/products/hals-und-dekollete-pflegeol-mit-pflanzenextrak-223488) | — | nichts lesbar |  |
 | [Feuchtigkeitsspendende & straffende Gesichtscreme](https://luxestyle.ch/products/feuchtigkeitsspendende-straffende-gesichtscrem-614800) | — | nichts lesbar |  |
@@ -86,8 +86,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Feuchtigkeitsspendendes und straffendes Vitamin-Fluid](https://luxestyle.ch/products/feuchtigkeitsspendendes-und-straffendes-vitami-609800) | — | nichts lesbar |  |
 | [Centella Asiatica Gesichtsreiniger](https://luxestyle.ch/products/centella-asiatica-gesichtsreiniger-617900) | — | nichts lesbar |  |
 | [Butter Balm Feuchtigkeitscreme](https://luxestyle.ch/products/butter-balm-feuchtigkeitscreme-617600) | — | nichts lesbar |  |
-| [Feuchtigkeitserhaltendes Gesichtsserum](https://luxestyle.ch/products/feuchtigkeitserhaltendes-gesichtsserum-623800) | — | nichts lesbar | 05 @ b24a6c14-4cbf-4200-b8f1-4c7414a182fe.jpg; 1.05 @ 61765682-3aba-4d11-9670-2604b5a631c6.jpg |
-| [Wimpern- & Augenbrauenserum](https://luxestyle.ch/products/wimpern-augenbrauenserum-691136) | — | nichts lesbar |  |
+| [Feuchtigkeitserhaltendes Gesichtsserum](https://luxestyle.ch/products/feuchtigkeitserhaltendes-gesichtsserum-623800) | — | nichts lesbar | 1,05 @ 61765682-3aba-4d11-9670-2604b5a631c6.jpg |
 | [Air Cushion Crystal Record Öl-Kontroll Make-up](https://luxestyle.ch/products/air-cushion-crystal-record-ol-kontroll-make-up-269440) | — | nichts lesbar |  |
 | [Lasting Fragrance Parfüm-Set für Damen](https://luxestyle.ch/products/lasting-fragrance-parfum-set-fur-damen-031040) | — | nichts lesbar |  |
 | [Farbiger Lippenbalsam – Pflegend & Feuchtigkeitsspendend](https://luxestyle.ch/products/farbiger-lippenbalsam-pflegend-feuchtigkeitssp-606900) | — | nichts lesbar |  |
@@ -189,4 +188,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Elektrischer Zahnreiniger und Zahnpolierer](https://luxestyle.ch/products/elektrischer-zahnreiniger-und-zahnpolierer-213184) | — | nichts lesbar |  |
 | [Gesichtscreme mit Vitamin E und Avocado](https://luxestyle.ch/products/gesichtscreme-mit-vitamin-e-und-avocado-dae47f) | — | nichts lesbar |  |
 | [Haargel für das Haarstyling](https://luxestyle.ch/products/haargel-fur-das-haarstyling-7fe339) | — | nichts lesbar |  |
-| [Magnetischer Gel-Eyeliner](https://luxestyle.ch/products/magnetischer-gel-eyeliner-7ea944) | — | nichts lesbar |  |
+| [Enthaarungscreme in der Tube](https://luxestyle.ch/products/enthaarungscreme-in-der-tube-b07a6a) | — | nichts lesbar |  |
+| [Gesichtsreinigung zum Abschminken im Tiegel mit Spatel](https://luxestyle.ch/products/gesichtsreinigung-zum-abschminken-im-tiegel-mi-042688) | — | nichts lesbar |  |
+| [Ultraschall-Gesichtsreiniger mit Digitalanzeige](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-digitalanzeig-012416) | — | nichts lesbar |  |
+| [Haarwachs mit Arganöl für Herren](https://luxestyle.ch/products/haarwachs-mit-arganol-fur-herren-a3d221) | — | nichts lesbar |  |
