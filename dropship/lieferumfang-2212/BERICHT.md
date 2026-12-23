@@ -53,3 +53,8 @@ Alle 63 Produkte mit CJ-Text von Hand gegen das Datenblatt gelesen: kein verpass
 - Das Protokoll kannte den gekürzten Satz nicht, die Wache hätte ihn als «am Tor vorbei» gemeldet. Stichpunkt «Mit Netzteil» wird jetzt erkannt.
 - `berichtigen.py`: ein zweiter Lauf überschrieb das Original in der Sicherung. Smartwatch-Satz: nicht das Armband, die Uhr wird geladen.
 - Drei echte Importer gegen einen nachgebauten CJ-Datensatz: Netzteil gestrichen, belegte Fernbedienung bleibt. `cj_gaps_import.mjs` (nur von Hand gestartet) hat feste Texte ohne KI und ohne solche Zusagen.
+
+## Fortsetzung 23.12.2026
+CJ-Texte 358 von 481 (Rest 123: 24.12. `messen.py --cj 400`). 24 Widersprüche von Hand gelesen: 12 Produkte berichtigt (`berichtigungen.json`), 9 belegt trotz Alarm
+(«Base», «Power», «charger1», «wireless charging», «Adaptor connector», «Adapter»), Mini-Beamer YG530 und Bleistiftspitzer unverändert (CJ-Text bestätigt Stecker bzw. Batterien).
+Tor im Betrieb beobachtet: `dropship/_lieferumfang_tor.tsv`. ⚠️ Der Lauf braucht ~1 h, weil er sich den CJ-Takt mit den Importen teilt; er setzt nach einem Neustart fort.

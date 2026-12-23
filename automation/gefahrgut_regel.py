@@ -13,6 +13,7 @@ REGEL (EINE Quelle automation/data/gefahrgut_regel.json, JS-Zwilling gefahrgut_r
                         USB-/Lichtbogen-/Plasma-Feuerzeuge = Gerät mit eingebautem Akku (Akku-Regel erlaubt sie).
   laser_hand            handgeführter/akkubetriebener Gravierer   → sperre (BAG: = Laserpointer, V-NISSG-Verbot)
   laser_geraet          stationärer offener Gravierer/Schneider   → google (Tag google-kanal-laser-klasse4, nicht bewerben)
+  haut_entferner        Muttermal-/Warzen-Entferner, Plasma-Stift → sperre (23.12.2026: 10 aktive, «schmerzfrei»; Gesundheitsrisiko)
   NICHT in der Regel: Kettensägen (Säge ≠ Klinge, ist_handklinge bleibt False; Akku-Kettensäge = Gerät mit Akku).
 
 AUFRUF
@@ -27,7 +28,8 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(HIER, 'data', 'gefahrgut_regel.json'), encoding='utf-8'))
 KANARIEN = R['kanarien']
 SCHUTZ = ['feuerzeug', 'feuerzeug_nicht', 'elektrisch', 'brennstoff_beleg', 'brennstoff_stark', 'nachfuell', 'nachfuell_nicht',
-          'verbrenner', 'laser_geraet', 'laser_nicht', 'laser_frei', 'laser_hand']
+          'verbrenner', 'laser_geraet', 'laser_nicht', 'laser_frei', 'laser_hand',
+          'haut_entferner', 'haut_entferner_nicht']
 NIE = re.compile(r'(?!x)x')
 SPERR_TAGS = sorted({k['tag'] for k in R['klassen'].values() if k['stufe'] == 'sperre'})
 GOOGLE_TAG = R['klassen']['laser_geraet']['tag']
@@ -49,6 +51,8 @@ def gefahrgut(titel, en='', text='', rx=None):
     rx = rx or RX
     kopf = ((titel or '') + ' \n ' + (en or '')).lower()
     alles = kopf + ' \n ' + re.sub(r'<[^>]+>', ' ', text or '').lower()
+    if rx['haut_entferner'].search(kopf) and not rx['haut_entferner_nicht'].search(kopf):
+        return _urteil('haut_entferner', 'stark')
     if rx['verbrenner'].search(kopf):
         return _urteil('verbrenner', 'stark')
     if rx['nachfuell'].search(kopf) and not rx['nachfuell_nicht'].search(kopf):
@@ -87,7 +91,8 @@ SUCHE = ('status:active AND (title:*feuerzeug* OR title:*sturmfeuerzeug* OR titl
          'OR title:*jetfeuerzeug* OR title:*flamm* OR title:*jet* OR title:*anzünder* OR title:*anzuender* OR title:*torch* '
          'OR title:*lighter* OR title:*zigarrenanz* OR title:*zippo* OR title:*brenner* '
          'OR title:*butan* OR title:*kartusche* OR title:*benzin* OR title:*takt* OR title:*laser* OR title:*graviermaschine* '
-         'OR title:*gravierer* OR title:*engraver*)')
+         'OR title:*gravierer* OR title:*engraver* OR title:*muttermal* OR title:*leberfleck* OR title:*hautanh* OR title:*warze* '
+         'OR title:*plasma* OR title:*mole* OR title:*entfernungsstift* OR title:*hautentfern*)')
 
 
 def wache():

@@ -13,6 +13,8 @@
  "laser_nicht": "haarentfern|epilier|\\bipl\\b|tattoo|kamm|comb|massage|therapie|nivellier|entfernungsmess|distanz|\\blevel|rangefinder|projektor|projector|scheinwerfer|spielzeug|\\btoy|katze|\\bcat\\b|ersatz|replacement|schutzbrille|goggles|\\bfilm\\b|folie|sticker|zubeh[öo]r|accessor|fr[äa]ser|bit set",
  "laser_frei": "klasse 1\\b|class 1\\b|geschlossen|enclosed|fully closed",
  "laser_hand": "hand-?(?:held|gef[üu]hrt)|handheld|tragbar|portable|\\bakku|battery|batterie|kabellos|cordless|stift|\\bpen\\b|pocket|taschen",
+ "haut_entferner": "\\bmoles?[\\s-]*(?:spots?|remov|pen|entfern)|\\b(?:warts?|freckles?|skin[\\s-]*tags?)[\\s-]*(?:remov|pen)|muttermal|leberfleck|hautanh[äa]ngsel|\\bwarzen?(?![a-zäöü])|\\bplasma[\\s-]*(?:pen|stift)|flecken-?entfernungs?-?stift|\\bhautentfernungs",
+ "haut_entferner_nicht": "abdeck|kaschier|conceal|\\bcover|feuerzeug|lighter",
  "klassen": {
   "brennstoff_feuerzeug": {
    "stufe": "sperre",
@@ -38,6 +40,11 @@
    "stufe": "google",
    "tag": "google-kanal-laser-klasse4",
    "grund": "stationaerer offener Lasergravierer/-schneider (Klasse 3B/4): erlaubt (Maschine, kein Pointer), aber nicht bewerben; Neuware wird nicht mehr angelegt"
+  },
+  "haut_entferner": {
+   "stufe": "sperre",
+   "tag": "haut-entferner-gesundheit",
+   "grund": "Muttermal-/Warzen-/Hautanhaengsel-Entferner und Plasma-Stifte fuer zu Hause: Verletzungs- und Krebsrisiko (Muttermal gehoert zur Aerztin), Heilversprechen"
   }
  },
  "kanarien": [
@@ -310,6 +317,62 @@
   [
    "Laser-Entfernungsmesser mit digitalem Display",
    "Laser Distance Meter",
+   "",
+   "",
+   ""
+  ],
+  ["Elektrischer Hornhautentferner für Füsse","","","",""],["Elektrischer Nagelfräser mit Hautentferner","","","",""],[
+   "Mole Spot Entferner Pen",
+   "Miniature Mole Remover Pen Beauty Equipment",
+   "",
+   "haut_entferner",
+   "stark"
+  ],
+  [
+   "Lasergerät zur Entfernung von Muttermalen und Hautflecken",
+   "",
+   "",
+   "haut_entferner",
+   "stark"
+  ],
+  [
+   "Plasma-Stift mit LCD-Anzeige",
+   "",
+   "",
+   "haut_entferner",
+   "stark"
+  ],
+  [
+   "Hautanhängsel-Entferner",
+   "",
+   "",
+   "haut_entferner",
+   "stark"
+  ],
+  [
+   "Hautflecken-Entfernungsstift mit 3 Leistungsstufen",
+   "",
+   "",
+   "haut_entferner",
+   "stark"
+  ],
+  [
+   "Wasserdichter Abdeckstift für Muttermale & Narben",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Schwarzer Fleckenentferner für Teppiche",
+   "Carpet Spot Remover",
+   "",
+   "",
+   ""
+  ],
+  [
+   "Lichtbogen-Feuerzeug USB",
+   "Plasma Pen Lighter USB",
    "",
    "",
    ""

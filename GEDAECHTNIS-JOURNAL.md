@@ -467,6 +467,13 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-23 🩹 Lieferumfang-Prüfung Teil 2 und die Muttermal-Stifte
+358 von 481 Produkten mit Zusage sind jetzt gegen die CJ-Packliste gelesen (24 Widersprüche, davon 12 Produkte berichtigt: «Ladegerät» → «Ladekabel», unbelegte Netzteile raus;
+der Rest war Übersetzung, z. B. «Base» = Ladestation). Das Tor im Importer arbeitet (Protokoll seit 22.12. 12 Uhr). Rest 123 Produkte am 24.12.
+**Beifund:** 10 aktive Geräte/Cremes zum Selbst-Entfernen von Muttermalen, Warzen und Hautanhängseln («schnell und schmerzfrei»). Gesundheitsrisiko und Heilversprechen →
+Entwurf (Tag haut-entferner-gesundheit), neue Klasse `haut_entferner` in `gefahrgut_regel` (Tor in 4 Importern + täglicher Wächter). Rückweg `dropship/reste-2212/haut_entferner_2312.py --zurueck`.
+Lehre: Korpus-Probe zuerst; «hautentfern» traf 4 Hornhautentferner und einen Nagelfräser.
+
 ## 2026-12-23 🔌 Stecker-Reste: nacktes «220 V» neben «EU» ist der China-Stecker
 69 unklare Produkte am CJ-Datenblatt gelesen. CJ führt oft fünf Ausführungen («White-220V», US, EU, UK, AU): die ohne Land ist die chinesische. Regel + 6 Kanarien in
 `data/stecker_ch_regel.json` (gilt für Tor der Importer UND Wächter), 10 Produkte bereinigt, 3 auf Entwurf (Rasierer nur USA, Türklingel nur UK/China,

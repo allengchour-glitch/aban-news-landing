@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 const R = JSON.parse(readFileSync(new URL('./data/gefahrgut_regel.json', import.meta.url), 'utf8'));
 export const KANARIEN = R.kanarien;
 export const SCHUTZ = ['feuerzeug', 'feuerzeug_nicht', 'elektrisch', 'brennstoff_beleg', 'brennstoff_stark', 'nachfuell', 'nachfuell_nicht',
-  'verbrenner', 'laser_geraet', 'laser_nicht', 'laser_frei', 'laser_hand'];
+  'verbrenner', 'laser_geraet', 'laser_nicht', 'laser_frei', 'laser_hand', 'haut_entferner', 'haut_entferner_nicht'];
 const NIE = /(?!x)x/;
 const bau = (aus = new Set()) => Object.fromEntries(SCHUTZ.map(k => [k, aus.has(k) ? NIE : new RegExp(R[k], 'i')]));
 const RX = bau();
@@ -27,6 +27,7 @@ const LEER = { klasse: '', stufe: '', aktion: '', tag: '', grund: '' };
 export function gefahrgut(titel, en = '', text = '', rx = RX) {
   const kopf = (String(titel || '') + ' \n ' + String(en || '')).toLowerCase();
   const alles = kopf + ' \n ' + String(text || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+  if (rx.haut_entferner.test(kopf) && !rx.haut_entferner_nicht.test(kopf)) return urteil('haut_entferner', 'stark');   // 23.12.2026
   if (rx.verbrenner.test(kopf)) return urteil('verbrenner', 'stark');
   if (rx.nachfuell.test(kopf) && !rx.nachfuell_nicht.test(kopf)) return urteil('brennstoff_nachfuell', 'stark');
   if (rx.feuerzeug.test(kopf) && !rx.feuerzeug_nicht.test(kopf)) {

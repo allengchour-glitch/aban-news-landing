@@ -1,7 +1,154 @@
 {
- "15496077246849": {"titel": "Elektrische Nudelpresse (nudelpresse-407104)", "beleg": "CJ Packing list: Pasta maker x1pc + Mold head x6pc + Scraping knife x1pc + Power line x1pc",
-  "ersatz": [["Lieferumfang: Nudelpresse, 6 Formen, Schaber, Netzteil", "Lieferumfang: Nudelpresse, 6 Formen, Schaber, Stromkabel – ein Netzteil ist nicht dabei"]]},
- "16603336049031": {"titel": "Smartwatch mit Herzfrequenz, SpO2 und Bluetooth", "beleg": "CJ Packing list: Watch *1, charging cable *1, instruction manual *1",
-  "ersatz": [["lässt sich über ein magnetisches Aufladekabel an die mitgelieferte Ladestation anschliessen.", "wird über das mitgelieferte magnetische Ladekabel aufgeladen. Eine Ladestation ist nicht dabei."],
-   ["Das Silikonarmband ist schwarz, wasserdicht und wird über das", "Das Silikonarmband ist schwarz und wasserdicht. Die Uhr wird über das"]]}
+ "15496077246849": {
+  "titel": "Elektrische Nudelpresse (nudelpresse-407104)",
+  "beleg": "CJ Packing list: Pasta maker x1pc + Mold head x6pc + Scraping knife x1pc + Power line x1pc",
+  "ersatz": [
+   [
+    "Lieferumfang: Nudelpresse, 6 Formen, Schaber, Netzteil",
+    "Lieferumfang: Nudelpresse, 6 Formen, Schaber, Stromkabel – ein Netzteil ist nicht dabei"
+   ]
+  ]
+ },
+ "16603336049031": {
+  "titel": "Smartwatch mit Herzfrequenz, SpO2 und Bluetooth",
+  "beleg": "CJ Packing list: Watch *1, charging cable *1, instruction manual *1",
+  "ersatz": [
+   [
+    "lässt sich über ein magnetisches Aufladekabel an die mitgelieferte Ladestation anschliessen.",
+    "wird über das mitgelieferte magnetische Ladekabel aufgeladen. Eine Ladestation ist nicht dabei."
+   ],
+   [
+    "Das Silikonarmband ist schwarz, wasserdicht und wird über das",
+    "Das Silikonarmband ist schwarz und wasserdicht. Die Uhr wird über das"
+   ]
+  ]
+ },
+ "15502392426881": {
+  "titel": "Nagelfräse",
+  "beleg": "CJ: Packing list nur «Nail Polishing Machine», Specification European/American Standard",
+  "ersatz": [
+   [
+    "Die Nagelfräse wird mit einem Netzteil geliefert, das wahlweise als europäischer oder amerikanischer Standard verfügbar ist.",
+    "Die Nagelfräse läuft mit Netzstrom."
+   ],
+   [
+    "Inklusive Netzteil (EU- oder US-Standard)",
+    "Netzbetrieb"
+   ]
+  ]
+ },
+ "15522109424001": {
+  "titel": "Workstation 16-in-1",
+  "beleg": "CJ: «16 in one (no power supply)» und Fassungen mit Stecker; Packing list Splitter x1",
+  "ersatz": [
+   [
+    "Inklusive Netzteil (verschiedene Standards verfügbar)",
+    "Externe Stromversorgung je nach Ausführung"
+   ]
+  ]
+ },
+ "15449129255297": {
+  "titel": "Smart Pet Kamera",
+  "beleg": "CJ: Packing list Camera*1, Voltage 5.5",
+  "ersatz": [
+   [
+    "Inklusive Kamera und Netzteil (5.5 V)",
+    "Betriebsspannung 5,5 V"
+   ]
+  ]
+ },
+ "15524359700865": {
+  "titel": "Smartwatch 1,28\"",
+  "beleg": "CJ: Smart watch + charging cable + manual",
+  "ersatz": [
+   [
+    "Inklusive Ladegerät und Manual",
+    "Inklusive Ladekabel und Anleitung"
+   ]
+  ]
+ },
+ "16614566560135": {
+  "titel": "Faszien-Massagegerät Mini",
+  "beleg": "CJ: Massage gun x1, Charging voltage 5v",
+  "ersatz": [
+   [
+    "Inklusive Ladegerät (5 V)",
+    "Wird mit 5 V geladen (Ladegerät nicht dabei)"
+   ]
+  ]
+ },
+ "16732141814151": {
+  "titel": "M88 Brille",
+  "beleg": "CJ: Glasses, Case, Charging Cable, Cleaning Cloth",
+  "ersatz": [
+   [
+    "Inklusive Ladegerät, Reinigungstuch und Schutzcase",
+    "Inklusive Ladekabel, Reinigungstuch und Schutzcase"
+   ]
+  ]
+ },
+ "16766344987015": {
+  "titel": "LED-Gesichtsmaske",
+  "beleg": "CJ: Plastic Spectrometer*1, Specifications je Land",
+  "ersatz": [
+   [
+    "Sie besteht aus Kunststoff und wird mit einem Netzteil in verschiedenen Standards geliefert.",
+    "Sie besteht aus Kunststoff und läuft mit Netzstrom."
+   ],
+   [
+    "Netzteil für verschiedene Länderstandards",
+    "Netzbetrieb"
+   ]
+  ]
+ },
+ "15449454903681": {
+  "titel": "Gimbal 4K",
+  "beleg": "CJ: Camera*1, Power supply USB charging",
+  "ersatz": [
+   [
+    "USB-Ladegerät inklusive",
+    "Aufladbar über USB (Ladegerät nicht dabei)"
+   ]
+  ]
+ },
+ "16802864365959": {
+  "titel": "Mole Spot Pen",
+  "beleg": "CJ: USB charging cable*1",
+  "ersatz": [
+   [
+    "USB‑Ladegerät enthalten",
+    "USB-Ladekabel enthalten"
+   ]
+  ]
+ },
+ "16802870952327": {
+  "titel": "Gesichtsreinigungsbürste",
+  "beleg": "CJ: Face Cleansing Brush *1, Titel «Magnetic Charging»",
+  "ersatz": [
+   [
+    "Magnetische Ladestation inklusive",
+    "Wird magnetisch aufgeladen"
+   ]
+  ]
+ },
+ "15454193484161": {
+  "titel": "Kabelloser Lockenstab",
+  "beleg": "CJ: Hair curler x1, «wireless base charging»",
+  "ersatz": [
+   [
+    "Kabellose Ladestation inklusive",
+    "Kabellos aufladbar über eine Ladestation"
+   ]
+  ]
+ },
+ "15481692258689": {
+  "titel": "HD Mini-Projektor",
+  "beleg": "CJ: Projector, Remote, Instructions, Data cable, HDMI",
+  "ersatz": [
+   [
+    "Lieferung mit passendem Netzteil (US, EU, UK oder AU Standard)",
+    "Netzbetrieb (60 W)"
+   ]
+  ]
+ }
 }
