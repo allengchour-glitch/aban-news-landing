@@ -65,3 +65,4 @@
 2026-12-19	gid://shopify/Product/16814870528391	title+description	knieorthese-aus-stahl-schwarz-145792
 2026-12-19	gid://shopify/Product/16815756116359	title+description	korean-olive-young-akne-patch-102-stuck-625792
 2026-12-20	gid://shopify/Product/16817386127751	title+description	nackenstutzkissen-2-generation-blau-567616
+2026-12-23	gid://shopify/Product/16826207437191	title+description	gesichtsreinigungsgerat-mit-display-und-aufsat-823168
