@@ -1005,3 +1005,4 @@
 2026-12-23T08:21:12.141Z	suno-licht-auf-gold.wav	3.25	schmuck	cjreel-2009161355369873410	stimme:nein	anteil		ab:A
 2026-12-23T08:34:54.574Z	mixkit-violin-uplift-675.mp3	20.5	allgemein	cjreel-1636921937337266176	stimme:nein	anteil		ab:A
 2026-12-23T08:41:06.764Z	luxe-epic-glamour.wav	0.07	schmuck	cjreel-2009190951503241218	stimme:nein	anteil		ab:B
+2026-12-23T09:56:01.025Z	luxe-epic-warm.wav	28.8	allgemein	cjreel-702F8DC7-2630-468D-83AB-1FDB98C16137	stimme:nein	anteil		ab:A

@@ -1,6 +1,5 @@
 # Produkt-Landeseiten ohne Faktenblock, ShopifyQL 30 T (Mensch, CH/LI), nach Sitzungen — Erzeuger automation/besucht_specs_vorn.py
-turvorhang-aus-stoff-971328	besucht-9
-vorhang-mit-3d-druck-2-stuck-623500	besucht-7
-cartoon-print-hundekleidung-eltern-kind-set-669376	besucht-6
-turvorhang-mit-bergmotiv-227456	besucht-6
-weihnachtsgewebte-baumfussschale-601500	besucht-4
+arrival-strand-cover-up-mit-kapuze-604300	besucht-6
+lapel-t-shirt-fur-babys-616500	besucht-6
+chiffon-cardigan-strand-cover-up-mit-sonnensch-605800	besucht-4
+gestreiftes-kurzarm-hemd-cardigan-fur-herren-629600	besucht-4
