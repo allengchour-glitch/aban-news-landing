@@ -8,7 +8,7 @@
     function neu(k, e) { var n = d.createElement("div"); n.className = k; (e || dom.g).appendChild(n); return n; }
     dom.g = neu("nj-film", el); dom.g.hidden = true; dom.ob = neu("f-balken f-ob"); dom.un = neu("f-balken f-un"); dom.bl = neu("f-blende"); dom.ruf = neu("f-ruf"); dom.kar = neu("f-karte"); dom.ti = neu("f-titel"); dom.wo = neu("f-wort"); dom.sp = neu("f-blase"); dom.wer = neu("f-wer", dom.sp); dom.tx = neu("f-text", dom.sp); dom.zi = neu("f-zipfel", dom.sp);
     dom.w = d.createElement("button"); dom.w.type = "button"; dom.w.className = "f-weiter"; dom.w.textContent = "Überspringen"; dom.g.appendChild(dom.w); dom.w.addEventListener("click", function (e) { e.stopPropagation(); M.ende(); }); dom.g.addEventListener("pointerdown", function (e) { if (e.target !== dom.w) M.weiter(); });
-    function ton(n, v, a) { if (o.ton) o.ton(n, v, a); } function musik(n, s) { if (o.musik) o.musik(n, s); }
+    function ton(n, v, a) { if (o.ton) o.ton(n, v, a); } function musik(n, s, v, ab) { if (o.musik) o.musik(n, s, v, ab); }
     /* P und L sind die Figuren auf Platz 1 und 2, M und Z die auf Platz 3 und 4; in den Texten stehen die Namen der wirklich gewählten Figuren */
     var PLATZ = { P: 0, L: 1, M: 2, Z: 3 }; function name(w) { var a = B.akt[PLATZ[w]]; return a ? a.name : ""; } function sag(x) { return x.replace(/Pico/g, "\u0001").replace(/Luma/g, "\u0002").replace(/PICOOO/g, name("P").toUpperCase() + "OO").replace(/\u0001/g, name("P")).replace(/\u0002/g, name("L")); }
 
@@ -32,7 +32,7 @@
       R.schnitt = function (t, x, y, dd, w) { return R.kamera(t, x, y, dd, Object.assign({ s: 1 }, w || {})); };
       R.licht = function (t, k) { R.dunkel.push([t, k]); return R; }; R.blende = function (t, a, f) { R.blend.push([t, a, f || "#000"]); return R; };
       R.beben = function (t, k, dauer) { R.beb.push([t, t + (dauer || 0.1), k]); return R; };
-      R.ton = function (t, n, v, a) { return an(t, function () { ton(n, v, a); }); }; R.musik = function (t, n, s) { return an(t, function () { musik(n, s); }, 1); };
+      R.ton = function (t, n, v, a) { return an(t, function () { ton(n, v, a); }); }; R.musik = function (t, n, s, v, ab) { return an(t, function () { musik(n, s, v, ab); }, 1); }; R.antrieb = function (t, v) { return an(t, function () { if (o.antrieb) o.antrieb(v); }, 1); };
       R.dauer = function (x) { return 1 + x.length * 0.05; };
       R.spricht = function (t, wer, x, w) { var z = R.dauer(x) * (w && w.k || 1); x = sag(x); R.sag.push(Object.assign({ a: t, b: t + z, wer: wer, x: x }, w || {})); R.bis = Math.max(R.bis, t + z); return t + z; };
       /* mehrere Zeilen "P|Text" nacheinander, mit passender Geste */

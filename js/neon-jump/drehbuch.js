@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
   var S = Math.sin, C = Math.cos, PI = Math.PI, R = Math.random; function mix(a, b, u) { return a + (b - a) * u; } function sanft(u) { u = u < 0 ? 0 : u > 1 ? 1 : u; return u * u * (3 - 2 * u); }
-  var F = {}, W = root.JumpLevel.WELT, GF = [0, 1, 2, 3, 4, 5];
+  var F = {}, W = root.JumpLevel.WELT, GF = [0, 1, 2, 3, 4, 5], T8 = 480 / 112; /* zwei Takte der Musik: Filme enden darauf, damit Platten und Musik zusammenpassen */
   function kreisen(q, mx, my, rx, ry, v, p) { return function (t) { q.x = mx + C(t * v + p) * rx; q.y = my + S(t * v * 1.3 + p) * ry; q.z = S(t * v + p) * 0.8 - 0.2; }; }
 
   /* Vorspann: Wie das Licht verschwand */
@@ -14,7 +14,7 @@
     r.kamera(0, 58, 13, 42); r.kamera(5.2, 2, 2.6, 11, { art: "raus" }); r.wort(1.2, 3.6, "Früher war es an der Küste nie ganz dunkel.");
     r.L.tu(5, "zeigen", { dreh: -0.4, blick: "froh" }); r.spricht(5.2, "L", "Schau, Pico! Heute leuchten sogar die Muscheln."); r.P.tu(8.6, "sitzen", { dreh: 0.7, blick: "froh" }); r.spricht(8.6, "P", "Das sind die Glimmer. Wo die tanzen, wird es hell."); r.L.tu(8.4, "sitzen", { dreh: -0.7, blick: "froh" });
     /* Das Licht geht aus */
-    r.musik(11.2, "", 1); r.beben(11.4, 0.45, 1.2); r.ton(11.4, "grollen", 1); r.licht(11.4, 0); r.licht(13.4, 0.8); r.P.tu(11.8, "schreck", { dreh: -0.7, blick: "weit" }); r.L.tu(11.9, "schreck", { dreh: -0.9, blick: "weit" }); r.spricht(12.1, "L", "Pico? Wer hat die Sonne ausgemacht?", { k: 0.8 });
+    r.musik(11.2, "", 1); r.musik(12.6, "dunkel"); r.beben(11.4, 0.45, 1.2); r.ton(11.4, "grollen", 1); r.licht(11.4, 0); r.licht(13.4, 0.8); r.P.tu(11.8, "schreck", { dreh: -0.7, blick: "weit" }); r.L.tu(11.9, "schreck", { dreh: -0.9, blick: "weit" }); r.spricht(12.1, "L", "Pico? Wer hat die Sonne ausgemacht?", { k: 0.8 });
     r.kamera(12.2, 2, 2.6, 11); r.kamera(14.2, -7, 5.2, 27); n.x = -10.5; r.an(13, function () { n.sicht(true); }); r.jeden(function (t) { n.k = sanft((t - 13) / 1.7) * (1 - sanft((t - 22.6) / 1.2)); n.hx = 10; n.hy = 2; if (t > 24.2 && n.g.visible) n.sicht(false); });
     r.an(14.6, function () { n.schreien(1.5); B.G.u.riss.value = 1; }); r.ton(14.5, "bruell5", 1); r.beben(14.6, 0.8, 1.2); r.ruf(14.6, 1.4, "HAAAAH!", function () { return [n.x - 1, 9]; }, "#ff5a3c");
     /* Sie saugt die Glimmer ein */
@@ -28,7 +28,7 @@
     r.P.geh(23.4, 24.4, 0.6, { weich: 1 }); r.P.tu(24.4, "zittern", { dreh: 0.3 }); r.L.tu(23, "stand", { dreh: -0.6, blick: "weit" }); r.kamera(24.4, 1.7, 1.7, 8.6); r.spricht(24.5, "P", "Sie sind weg. Alle.");
     r.an(26.5, function () { var m = B.liste().m; if (m) m.g.visible = true; }); for (i = 0; i < 8; i++) (function (i) { r.an(26.5 + i * 0.14, function () { E.muenze(4.5 + i * 1.6, 1.4 + S(i) * 0.4, "#ffd84a", 1); E.stuecke("funkel", 4.5 + i * 1.6, 1.6, ["#ffe07a", "#ffffff"], 5, { v: 4, g: 0, l: 0.7, s: 0.6, add: 1 }); }); r.ton(26.5 + i * 0.14, "funke", 0.7, i); })(i);
     r.kamera(26.3, 1.7, 1.7, 8.6); r.kamera(27.6, 4.6, 2.2, 12); r.L.tu(26.5, "schreck", { dreh: 0.8, blick: "froh" }); r.L.tu(27.2, "zeigen", { dreh: 1.05, blick: "froh" }); r.P.tu(27, "hinauf", { dreh: 0.9, blick: "weit" }); r.spricht(27.1, "L", "Pico, schau! Sie haben Funken verloren. Eine Spur!");
-    r.musik(30, "welt1"); r.P.tu(30.4, "hoch", { dreh: 0.7, blick: "fest" }); r.spricht(30.5, "P", "Dann holen wir sie zurück. Jeden einzelnen."); r.kamera(30.4, 4.6, 2.2, 12); r.kamera(31.4, 1.7, 1.55, 7.6); r.licht(31, 0.72); r.L.tu(33.6, "stand", { dreh: -0.7, blick: "fest" });
+    r.musik(24.2, "", 1.4); r.musik(39.25 - 2 * T8, "welt1", 0.4); r.musik(39.25 - 3 * T8, "hoffnung", 0.1); r.P.tu(30.4, "hoch", { dreh: 0.7, blick: "fest" }); r.spricht(30.5, "P", "Dann holen wir sie zurück. Jeden einzelnen."); r.kamera(30.4, 4.6, 2.2, 12); r.kamera(31.4, 1.7, 1.55, 7.6); r.licht(31, 0.72); r.L.tu(33.6, "stand", { dreh: -0.7, blick: "fest" });
     r.paar(33.7, "faust"); r.licht(34.2, 0.35); r.kamera(34.6, 1.7, 1.55, 7.6); r.P.geh(35, 37.6, 26); r.L.geh(35.1, 37.7, 27); r.kamera(36.4, 9, 4.6, 26, { art: "raus" }); r.kamera(39, 12, 5, 27, { art: "linear" }); r.titel(35.8, 3, "NEON JUMP", "Bringt das Licht zurück", "#5ff0ff"); r.licht(37, 0); r.blende(38.6, 0); r.blende(39.1, 1); r.an(39.2, function () {});
   };
 
@@ -39,7 +39,7 @@
     /* Tunnel */
     r.tunnel(0, 3.1, v.farbe, w.farbe); r.ton(0, "tunnel", 1); r.schnitt(0, 0, 60, 13); r.kamera(2.4, 0.6, 60, 12); r.kamera(3.1, 3.4, 60, 6, { art: "rein" }); [[P, 0], [L, PI]].forEach(function (z) { var h = z[0]; h.bei(-9 + (z[1] ? -1.5 : 0), 59.3); h.zieh(0, 0.8, -0.2, 59.3, 0, { pose: "flug", band: 1 }); h.zieh(0.8, 2.5, 0.4, 59.3, 0, { pose: "flug", band: 1 }); h.zieh(2.5, 3.1, 12, 59.8, 0, { pose: "flug", band: 1 }); h.seg.forEach(function (s) { s.f = function (o, t) { var g = (s.a + t) * 3.1 + z[1]; o.y += S(g) * 1.35; o.z += C(g) * 1.1; o.x += C(g * 0.5) * 0.7; o.dir = 1; o.flach = 1.25; o.roll = C(g) * 0.35; o.blick = "froh"; o.boden = undefined; o.breit = 0.6; }; }); });
     r.jeden(function (t) { if (t < 3 && R() < 0.7) E.abfall((B.akt[0].x || 0) - 0.6, B.akt[0].y || 60, "regenbogen"); }); r.spricht(0.7, "P", "Festhaaaalten!", { k: 0.9, ort: function () { return [-0.5, 62.4]; } });
-    r.blende(2.75, 0, "#ffffff"); r.blende(3.08, 1, "#ffffff"); r.blende(3.75, 0, "#ffffff"); r.ton(2.7, "blitz", 0.9); r.musik(3.1, "welt" + n);
+    r.blende(2.75, 0, "#ffffff"); r.blende(3.08, 1, "#ffffff"); r.blende(3.75, 0, "#ffffff"); r.ton(2.7, "blitz", 0.9); 
     /* Rundblick mit Titel */
     r.schnitt(3.1, 92, 13, 38); r.kamera(7.4, 3, 4.6, 24, { art: "raus" }); r.titel(3.9, 3.1, w.name.toUpperCase(), "Gebiet " + n + " · " + w.sub, w.farbe);
     if (n === 2) { /* mit dem Taxi */
@@ -59,12 +59,13 @@
     }
     if (n !== 5) { P.tu(land - 0.35, "landen", { d: 0.5, dreh: 0.6 }); L.tu(land - 0.15, "landen", { d: 0.5, dreh: 0.4 }); P.tu(land + 0.25, "hinauf", { dreh: 0.5, blick: "weit" }); L.tu(land + 0.4, "hinauf", { dreh: 0.8, blick: "froh" }); }
     r.kamera(land - 0.6, 3, 3.6, 21); r.kamera(land + 0.8, 3, 2.3, 12.5); a = r.redet(land + 0.9, REDE[n]); if (n !== 5) { r.paar(a, "klatsch"); a += 0.8; } r.P.tu(a, "stand", { dir: 1 }); r.L.tu(a, "stand", { dir: 1 }); r.kamera(a, 3, 2.3, 12.5); r.kamera(a + 0.7, 5, 2.9, 22); r.an(a + 0.7, function () {});
+    var k = Math.ceil((r.bis + 0.05 - 3.1) / (T8 / 2)); r.an(3.1 + k * T8 / 2 - 0.05, function () {}); r.musik(3.1, "welt" + n, 0.05, 1, k % 2 ? T8 / 2 : 0);
   };
 
   /* Auftritt des Endgegners */
   F.boss = function (r, B, q) {
     var n = q.welt, c = B.chef, E = B.E, P = r.P, L = r.L, w = W[n - 1], t0 = 2.1, x0 = -9.5, i, a; if (!c) return; c.sicht(false); c.k = 0; c.starr = 0; c.x = x0; c.y = 0; c.vorhang = 1; r.behalt = 1;
-    r.musik(0, "", 1); P.bei(4.4, 0, 1); L.bei(2.6, 0, 1); P.tu(0, "stand", { dreh: 0.6 }); L.tu(0, "warten", { dreh: 0.4 }); r.blende(0, 1); r.blende(0.6, 0); r.schnitt(0, 3.6, 2.2, 12); r.kamera(1.6, 3.6, 2.2, 13.5);
+    r.musik(0, "", 1); r.musik(0.5, "dunkel"); P.bei(4.4, 0, 1); L.bei(2.6, 0, 1); P.tu(0, "stand", { dreh: 0.6 }); L.tu(0, "warten", { dreh: 0.4 }); r.blende(0, 1); r.blende(0.6, 0); r.schnitt(0, 3.6, 2.2, 12); r.kamera(1.6, 3.6, 2.2, 13.5);
     /* Vorzeichen */
     r.beben(0.9, 0.35, 1.3); r.ton(0.8, "grollen", 0.9); P.tu(1.1, "schreck", { dreh: 0.2, blick: "weit" }); L.tu(1.25, "schreck", { dreh: -0.5, blick: "weit" }); r.jeden(function (t) { if (t > 0.9 && t < 5 && R() < 0.25) E.staub(-8 + R() * 18, 0, 1, { v: 3, h: 3 }); });
     if (n === 1) r.jeden(function (t) { if (t > 1.1 && t < 4 && R() < 0.8) E.stuecke("tropfen", -4 + R() * 16 - t, 7 + R() * 3, ["#bff0ff", "#ffffff"], 1, { v: 2, vx: 7, g: 20, l: 1.1, s: 0.34 }); });
@@ -76,12 +77,12 @@
     if (n === 6) { var sch = r.rolle("schwarz", 0.7, 0, 1); sch.weg(0).da(1); sch.tu(1, "stand", { dreh: 0.6 }); P.tu(1.1, "winken", { dreh: 0.4 }); sch.tu(1.35, "winken", { dreh: 0.4 }); P.tu(2.1, "hoch", { dreh: 0.4 }); sch.tu(2.4, "hoch", { dreh: 0.4 }); L.tu(1.4, "zeigen", { dreh: -0.9, blick: "weit" }); P.tu(3, "schreck", { dreh: -0.9, blick: "weit" }); L.tu(3.1, "schreck", { dreh: -0.9, blick: "weit" }); sch.zieh(3, 3.8, -7, 0, 0, { pose: "stand" }); sch.jetzt = 0; sch.tat.forEach(function (x) { x.skala = 1; }); sch.seg[0].f = function (o, t) { o.skala = 1 + t * 3.6; o.y += t * 2.4; }; sch.weg(3.8); t0 = 3.6; r.spricht(1.3, "L", "Da steht einer hinter dir.", { k: 0.6 }); }
     /* Auftritt */
     r.kamera(t0 - 0.4, 3.6, 2.2, 13.5); r.kamera(t0 + 1.1, x0 + 2.5, 5.4, 27); r.an(t0, function () { c.sicht(true); }); r.jeden(function (t) { c.k = sanft((t - t0) / 1.5); c.x = x0; c.hx = 13; c.hy = 1; if (t > t0 && t < t0 + 1.5) { if (R() < 0.6) E.staub(x0 + R() * 4 - 3, 0, 1, { f: c.farbe, v: 6, h: 5 }); B.beben(0.5); } });
-    a = t0 + 1.8; r.ton(t0, "auftritt", 1); r.an(a, function () { c.schreien(1.7); B.G.u.riss.value = 1.2; E.ring(x0, 5, "#ffffff", 26, 0.7, { dick: 0.12, a: 0.6 }); E.ring(x0, 5, c.farbe, 20, 0.8, { dick: 0.2, a: 0.7, warte: 0.1 }); }); r.ton(a, "bruell" + n, 1); r.beben(a, 0.95, 1.2); r.ruf(a, 1.5, ["", "RAUUUSCH!", "KRRRAAAK!", "GROOOAR!", "KRACHBUMM!", "HAAAAH!", "PICOOO!"][n], function () { return [x0 + 1, 8.6]; }, c.farbe); r.musik(a + 0.1, "boss");
+    a = t0 + 1.8; r.ton(t0, "auftritt", 1); r.an(a, function () { c.schreien(1.7); B.G.u.riss.value = 1.2; E.ring(x0, 5, "#ffffff", 26, 0.7, { dick: 0.12, a: 0.6 }); E.ring(x0, 5, c.farbe, 20, 0.8, { dick: 0.2, a: 0.7, warte: 0.1 }); }); r.ton(a, "bruell" + n, 1); r.beben(a, 0.95, 1.2); r.ruf(a, 1.5, ["", "RAUUUSCH!", "KRRRAAAK!", "GROOOAR!", "KRACHBUMM!", "HAAAAH!", "PICOOO!"][n], function () { return [x0 + 1, 8.6]; }, c.farbe); 
     r.karte(a + 0.7, 2.3, w.boss.toUpperCase(), "Endgegner · " + w.name, c.farbe); r.kamera(a + 0.2, x0 + 2.5, 5.4, 27); r.kamera(a + 2.6, x0 - (n === 3 ? 0.8 : 1.6), n === 3 ? 2.3 : 4.5, n === 3 ? 14 : 15.5); a += 3.1;
     /* Die beiden */
     r.schnitt(a, 3.5, 1.9, 9); r.kamera(a + 8, 3.7, 2, 10); P.tu(a - 0.2, "zittern", { dreh: -0.8, blick: "weit" }); L.tu(a - 0.2, "zittern", { dreh: -0.8, blick: "weit" }); r.jeden(function (t) { if (t > a && t < a + 9) B.beben(0.16); }); if (n % 2) { r.paar(a, "umarmen"); }
     var z = q.rede || [], e = a + (n % 2 ? 0.9 : 0.2); z.forEach(function (x) { var k = x.indexOf("|"), wer = x.slice(0, k); r[wer].tu(e, /LAUF|kannst|weiter|Null/.test(x) ? "hoch" : "zeigen", { dreh: /LAUF|kannst/.test(x) ? 1 : -0.7, blick: "weit" }); r[wer === "P" ? "L" : "P"].tu(e, "zittern", { dreh: wer === "P" ? 0.7 : -0.7, blick: "weit" }); e = r.spricht(e, wer, x.slice(k + 1), { k: 0.86 }) + 0.08; });
-    P.tu(e, "stand", { dir: 1, blick: "fest" }); L.tu(e, "stand", { dir: 1, blick: "fest" }); r.schnitt(e, 0.5, 4.3, 27); r.jeden(function (t) { if (t > e - 0.02) { c.x = x0 - 0.6; } }); r.an(e, function () { c.schreien(1); }); r.ruf(e, 0.8, "LAUF!", function () { return [5, 4.2]; }, "#ffe14d"); r.ton(e, "los", 1); r.kamera(e + 0.85, 1.6, 3.9, 28.5); r.an(e + 0.85, function () {});
+    P.tu(e, "stand", { dir: 1, blick: "fest" }); L.tu(e, "stand", { dir: 1, blick: "fest" }); r.schnitt(e, 0.5, 4.3, 27); r.jeden(function (t) { if (t > e - 0.02) { c.x = x0 - 0.6; } }); r.an(e, function () { c.schreien(1); }); r.ruf(e, 0.8, "LAUF!", function () { return [5, 4.2]; }, "#ffe14d"); r.ton(e, "los", 1); r.kamera(e + 0.85, 1.6, 3.9, 28.5); r.an(e + 0.85, function () {}); var los = r.bis + 0.05, an = t0 + 1.9; r.musik(los - Math.floor((los - an) / T8) * T8, "boss", 0.5, 0.18); r.antrieb(e, 1);
   };
 
   /* Nach dem Endgegner: das Gebiet leuchtet wieder, dann der Sprung durchs Tor */
@@ -102,7 +103,7 @@
     L.tu(6, "sitzen", { dreh: -0.5, blick: "weit" }); r.spricht(6.1, "L", "Pico? Wach auf. Es ist Morgen."); r.spricht(9, "P", "Noch fünf Minuten …"); L.tu(10.9, "hoch", { dreh: -0.6, blick: "froh" }); r.spricht(11, "L", "Pico. Es ist MORGEN!", { k: 0.9 }); P.spring(12.6, 13.1, 1, 0, 1.6, 0); P.tu(13.1, "schreck", { dreh: 0.4, blick: "weit" }); P.tu(13.9, "jubel", { dreh: 0.2, blick: "froh" }); L.tu(13.4, "jubel", { dreh: -0.2, blick: "froh" }); r.spricht(13.8, "P", "Wir haben es geschafft. Wir haben es wirklich geschafft!");
     r.kamera(13, 2, 2.3, 12.5); r.paar(17.4, "kreis"); r.paar(19.5, "umarmen"); r.kamera(17, 2, 2.3, 10.5); r.kamera(22, 2, 6.5, 32); r.wort(18, 4, "Das Licht ist zurück. Auf jeder Welle, in jedem Fenster, in jedem Stein."); r.jeden(function (t) { if (t > 13 && t < 25 && R() < 0.05) E.rakete(-10 + R() * 26, 7 + R() * 6, ["#ff5f8a", "#ffd24a", "#5ff0ff", "#a8ff7a", "#c79aff"][Math.floor(R() * 5)]); }); r.titel(22, 3, "DAS LICHT IST ZURÜCK", "Ende", "#ffd24a");
     /* ... aber wessen Schatten ist das? */
-    P.tu(21.6, "tanz", { dreh: 0.2, blick: "froh" }); L.tu(21.6, "tanz", { dreh: -0.2, blick: "froh" }); r.kamera(25.2, 2, 6.5, 32); r.kamera(26.4, -1.2, 2.2, 12.5); r.musik(25.4, "", 1); r.ton(25.3, "kratz", 0.9); sch.weg(0).da(25.2); sch.tu(25, "stand", { dreh: 0.7 }); sch.tu(26.9, "winken", { dreh: 0.5 }); L.tu(25.6, "stand", { dreh: -0.9, blick: "weit" }); P.tu(25.6, "stand", { dreh: 0.4 }); L.tu(26.6, "zeigen", { dreh: -0.9, blick: "weit" }); r.spricht(26.7, "L", "Pico … warum hast du zwei Schatten?"); P.tu(29.4, "schreck", { dreh: -0.9, blick: "weit" }); sch.geh(29.8, 31, -16); r.titel(30, 2.6, "MORGENROT", "Gebiet 6 · Nur für die, die nicht aufhören wollen", "#b48cff"); r.kamera(30, -1.2, 2.2, 12.5); r.kamera(32.8, 3, 4, 24); r.musik(30, "welt6"); r.an(33, function () {});
+    P.tu(21.6, "tanz", { dreh: 0.2, blick: "froh" }); L.tu(21.6, "tanz", { dreh: -0.2, blick: "froh" }); r.kamera(25.2, 2, 6.5, 32); r.kamera(26.4, -1.2, 2.2, 12.5); r.musik(25.4, "", 1); r.ton(25.3, "kratz", 0.9); sch.weg(0).da(25.2); sch.tu(25, "stand", { dreh: 0.7 }); sch.tu(26.9, "winken", { dreh: 0.5 }); L.tu(25.6, "stand", { dreh: -0.9, blick: "weit" }); P.tu(25.6, "stand", { dreh: 0.4 }); L.tu(26.6, "zeigen", { dreh: -0.9, blick: "weit" }); r.spricht(26.7, "L", "Pico … warum hast du zwei Schatten?"); P.tu(29.4, "schreck", { dreh: -0.9, blick: "weit" }); sch.geh(29.8, 31, -16); r.titel(30, 2.6, "MORGENROT", "Gebiet 6 · Nur für die, die nicht aufhören wollen", "#b48cff"); r.kamera(30, -1.2, 2.2, 12.5); r.kamera(32.8, 3, 4, 24); r.musik(33.05 - T8 / 2, "welt6", 0.6, 1, T8 / 2); r.an(33, function () {});
   };
 
   /* Schluss nach dem Schatten */

@@ -320,7 +320,21 @@ def ende():
     P.spur("Streicher", P.gm(48, s.flaeche((0,), 55, 74, 3, 60) + s.flaeche((1,), 53, 77, 4, 86) + s.melodie((1,), 12, 84, 1.0)), -20, "a", 0.42, breit=1.3); P.spur("Glimmer", chor(s.melodie((0,), 0, 74) + s.melodie((1,), 0, 96), s.sek, P.n, lambda a, d: ("l", "a") if d >= 0.9 else ("n", "a"), 8, 1.3), -19, "a", 0.42, 0.08); P.spur("Hörner", P.gm(60, s.zweite((1,), -12, 88)), -23, "a", 0.4); P.spur("Bass", P.gm(43, s.bass((0, 1), [(0, 3.9, "r", 8)], 90, 29)), -17, "a", 0.15, w=False)
     P.spur("Harfe", P.gm(46, s.antwort((0, 1), 77, 76, 1.0, 6, 0.25)), -26, "a", 0.45, 0.2, lage=0.3); P.spur("Trommel", P.schlag(s.r("8.......6.......", (1,)), hall(kick(0.6, 46, 0.4), 1.6, 0.4)), -19, "a", 0.3, w=False); P.spur("Becken", P.schlag([(30, 1)], anstieg(2 * s.sek, 1500, 11000), 0, 0), -28, "a", 0.3); return allein("ende", s, -18)
 FILM = {"karte": karte, "vorspann": vorspann, "dunkel": dunkel, "hoffnung": hoffnung, "tunnel": tunnel, "sieg": sieg, "ende": ende}
+# ---------- Geräusche: eine Datei, viele Ausschnitte ----------
+def geraeusche():
+    import geraeusche as G
+    E, schleife = G.alles(); ruhe = int(0.06 * SR); t = ruhe; teile = [np.zeros(ruhe)]; plan = {}
+    for n, x in E.items(): plan[n] = [round(t / SR, 4), round(len(x) / SR, 4)]; teile += [x, np.zeros(ruhe)]; t += len(x) + ruhe
+    for n, a, d in schleife: plan[n] = [round(plan[n][0] + a, 4), round(d, 5)]
+    y = np.concatenate(teile); K.schreib(np.stack([y, y], 1), os.path.join(ZIEL, "effekte.mp3"), "72k", 1, 0.97)
+    for nr in range(1, 7): u = G.umwelt(nr); K.schreib(np.vstack([u, u[: int(0.6 * SR)]]), os.path.join(ZIEL, "umwelt%d.mp3" % nr), "64k")
+    dauer = {"umwelt": G.UM}
+    for n in sorted(KAPELLE): dauer[n] = round(128 * 60 / 112, 5)
+    dauer.update(karte=round(64 * 60 / 92, 5), vorspann=round(32 * 60 / 84, 5), dunkel=16, sieg=round(64 * 60 / 126, 5), ende=round(64 * 60 / 80, 5))
+    json.dump({"plan": plan, "schleife": [n for n, _, _ in schleife], "dauer": dauer}, open(os.path.join(HIER, "../../js/neon-jump/klangplan.json"), "w"), separators=(",", ":")); f = os.path.join(HIER, "../../js/neon-jump/klangplan"); d = open(f + ".json").read(); os.unlink(f + ".json")
+    open(f + ".js", "w").write("/* erzeugt von spiele-dev/neon-jump/ton-bauen.py: Beginn und Dauer jedes Geräuschs in effekte.mp3, Schleifenlängen der Musik */\n(function (r) { \"use strict\"; r.JumpKlangplan = " + d + "; })(window);\n"); print(len(plan), "Geräusche", round(t / SR, 1), "s")
 if __name__ == "__main__":
+    if WAS[0] == "geraeusche": geraeusche()
     if WAS[0] == "musik":
         for n in WAS[1:]:
             if n in KAPELLE: print(json.dumps({n: schleife(n)}))
