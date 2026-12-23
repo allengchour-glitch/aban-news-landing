@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-23T19:38:39Z",
+ "pruefer_stand": "2026-12-23T21:44:31Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -3526,7 +3526,7 @@
   "reel_igfb-20270104T1715": {
    "basis_utc": "2027-01-04T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "zurückgezogen: Preis veraltet (langarmhemd-mit-brusttaschen-fur-herren-629100): Text ab 24.90 ≠ live 27.90–28.90",
    "handle": "langarmhemd-mit-brusttaschen-fur-herren-629100",
    "handles": [
     "langarmhemd-mit-brusttaschen-fur-herren",
@@ -3534,13 +3534,11 @@
     "pid:16825307922823"
    ],
    "letzter_versuch": "2026-12-23T01:59:30Z",
-   "mc_ids": [
-    481608606
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-23T01:59:30Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2027-01-04T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
@@ -6196,6 +6194,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-23T21:43:27Z",
+ "stand": "2026-12-23T21:44:31Z",
  "version": 1
 }
