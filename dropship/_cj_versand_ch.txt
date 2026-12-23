@@ -3714,3 +3714,12 @@ gid://shopify/Product/16775429390727	ok	Faszienmassagegerät mit 4 Aufsätzen
 gid://shopify/Product/16778314318215	ok	Mini-Beamer B10Mini H723 · 170 ANSI Lumen
 gid://shopify/Product/16803833741703	ok	LED-Phototherapie-Maske 7-Farb-LED
 gid://shopify/Product/16818544542087	ok	Action-Kamera mit Fernbedienung
+gid://shopify/Product/16822316466567	ok	AR-Bewegungsspielkonsole mit Kamera
+gid://shopify/Product/15454498488705	ok	Smartwatch mit Vollbildschirm
+gid://shopify/Product/15493871108481	ok	Smartwatch mit Bluetooth-Anruf und Sportmodi
+gid://shopify/Product/15496392868225	ok	TP7 Smart Network WLAN-Kamera mit Sprach-Intercom
+gid://shopify/Product/15518617010561	ok	Smartwatch M6 mit TWS Headset-Kombination
+gid://shopify/Product/15519833817473	ok	Z01 Smartwatch
+gid://shopify/Product/15519838241153	ok	K88H Smartwatch mit Herzfrequenz-Monitoring
+gid://shopify/Product/15524078551425	ok	Multifunktionale Sport-Smartwatch für Damen
+gid://shopify/Product/15524886872449	ok	Kamerarucksack aus Leinen
