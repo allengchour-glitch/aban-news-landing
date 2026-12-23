@@ -534,3 +534,5 @@
 2026-12-22T05:09:52Z	SCHREIB	gid://shopify/Product/16822542958983	zigarren-humidor-mit-hygrometer-und-befeuchter-589671	RAUCH	tags_weg	kueche		ok
 2026-12-22T05:09:53Z	NACHMESSUNG	gid://shopify/Product/16818543526279	wasserpfeife-in-kesselform-1000-ml-277376	-	google		keine Google-Meldung	ok
 2026-12-22T05:09:53Z	NACHMESSUNG	gid://shopify/Product/16819954123143	kaffeetasse-trump-mit-3d-motiv-188032	-	google		keine Google-Meldung	ok
+2026-12-23T02:36:22Z	NACHMESSUNG	gid://shopify/Product/16820913635719	elektrische-krautermuhle-aus-aluminiumlegierun-870528	-	google		keine Google-Meldung	ok
+2026-12-23T02:36:23Z	NACHMESSUNG	gid://shopify/Product/16822542958983	zigarren-humidor-mit-hygrometer-und-befeuchter-589671	-	google		keine Google-Meldung	ok

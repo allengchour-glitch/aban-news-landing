@@ -1,8 +1,8 @@
-# Preisfehler-Varianten — Gesamtbestand (2026-12-21 00:33 UTC)
+# Preisfehler-Varianten — Gesamtbestand (2026-12-23 02:37 UTC)
 
 Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Preis > 3× EK UND > 2× Sollpreis (Formel cj_preis.mjs, nie unter EK + 8); nur senken. Kandidaten aus dem Bulk-Export, entschieden live.
 
-**43 Kandidaten · 43 live gelesen · 12 Produkte / 83 Varianten zu senken — davon ≥ 5× EK: 0 Produkte / 0 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
+**31 Kandidaten · 31 live gelesen · 0 Produkte / 0 Varianten zu senken — davon ≥ 5× EK: 0 Produkte / 0 Varianten · heute schon gesenkt: 0 Produkte (Tagesdeckel 40).**
 
 ## Fehlklassen aus der Sichtung (13.12.2026, im Code als Ausnahmen festgehalten)
 
@@ -31,89 +31,6 @@ Werkzeug `automation/preisfehler_varianten.py` (ALLE=1, Trockenlauf). Regel: Pre
 
 | Handle | Titel | Variante | alt | neu | EK | × EK |
 |---|---|---|---|---|---|---|
-| pizza-und-teigradchen-aus-kunststoff-464513 | Pizza- und Teigrädchen aus Kunststoff | CJ-2057362185718464513 | 49.90 | 23.90 | 15.38 | 3.24 |
-| kugelzelt-bausatz-fur-kinder-762112 | Kugelzelt-Bausatz für Kinder | CJJM137588601AZ | 67.90 | 29.90 | 21.31 | 3.19 |
-| led-gesichtsmaske-mit-roten-lichtwellen-625800 | LED-Gesichtsmaske mit roten Lichtwellen | CJYD270944205EV | 214.90 | 87.90 | 67.31 | 3.19 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152402BY | 27.90 | 23.90 | 8.84 | 3.16 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152407GT | 28.90 | 24.90 | 9.14 | 3.16 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152412LO | 28.90 | 24.90 | 9.14 | 3.16 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152417QJ | 28.90 | 24.90 | 9.14 | 3.16 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Green 3pcs | 137.90 | 54.90 | 43.78 | 3.15 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Pink 3pcs | 137.90 | 54.90 | 43.78 | 3.15 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | JXFSPYX00366-Yellow 3pcs | 137.90 | 54.90 | 43.78 | 3.15 |
-| led-gesichtsmaske-mit-roten-lichtwellen-625800 | LED-Gesichtsmaske mit roten Lichtwellen | CJYD270944206FU | 214.90 | 89.90 | 68.90 | 3.12 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152403CX | 28.90 | 24.90 | 9.25 | 3.12 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152408HS | 29.90 | 24.90 | 9.59 | 3.12 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152413MN | 29.90 | 24.90 | 9.59 | 3.12 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152418RI | 29.90 | 24.90 | 9.59 | 3.12 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152404DW | 35.90 | 25.90 | 11.57 | 3.1 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152406FU | 26.90 | 23.90 | 8.69 | 3.1 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152411KP | 26.90 | 23.90 | 8.69 | 3.1 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152416PK | 26.90 | 23.90 | 8.69 | 3.1 |
-| smartwatch-4g-mit-videoanruf-und-720-mah-akku-512000 | Smartwatch 4G mit Videoanruf und 720-mAh-Akku | CJZN107475502BY | 86.90 | 36.90 | 28.12 | 3.09 |
-| smartwatch-4g-mit-videoanruf-und-720-mah-akku-512000 | Smartwatch 4G mit Videoanruf und 720-mAh-Akku | CJZN107475504DW | 86.90 | 36.90 | 28.12 | 3.09 |
-| smartwatch-mit-bluetooth-anruf-602700 | Smartwatch mit Bluetooth-Anruf | CJJX316294913MN | 67.90 | 30.90 | 21.95 | 3.09 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152401AZ | 25.90 | 23.90 | 8.42 | 3.08 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399413MN | 47.90 | 23.90 | 15.59 | 3.07 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399426ZA | 47.90 | 23.90 | 15.59 | 3.07 |
-| modernes-wandbild-fur-wohnzimmer-613700 | Modernes Wandbild für Wohnzimmer | CJJT226281402BY | 64.90 | 29.90 | 21.22 | 3.06 |
-| modernes-wandbild-fur-wohnzimmer-613700 | Modernes Wandbild für Wohnzimmer | CJJT226281403CX | 64.90 | 29.90 | 21.22 | 3.06 |
-| modernes-wandbild-fur-wohnzimmer-613700 | Modernes Wandbild für Wohnzimmer | CJJT226281404DW | 64.90 | 29.90 | 21.22 | 3.06 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152405EV | 55.90 | 26.90 | 18.25 | 3.06 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152410JQ | 55.90 | 26.90 | 18.25 | 3.06 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152415OL | 55.90 | 26.90 | 18.25 | 3.06 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152420TG | 55.90 | 26.90 | 18.25 | 3.06 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152409IR | 36.90 | 25.90 | 12.11 | 3.05 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152414NM | 36.90 | 25.90 | 12.11 | 3.05 |
-| usb-stick-schildkrote-204608 | USB-Stick Schildkröte | CJUS113152419SH | 36.90 | 25.90 | 12.11 | 3.05 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Green 2pcs | 91.90 | 38.90 | 30.32 | 3.03 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Pink 2pcs | 91.90 | 38.90 | 30.32 | 3.03 |
-| tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | S14993-Desert camouflage | 117.90 | 48.90 | 38.99 | 3.02 |
-| tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | CJBHNSNS14993-Black | 117.90 | 48.90 | 38.99 | 3.02 |
-| tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | 14993-Desert camouflage2 | 117.90 | 48.90 | 38.99 | 3.02 |
-| tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | 93-Rainforest camouflage | 117.90 | 48.90 | 38.99 | 3.02 |
-| tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | NS14993-Variegated tiger | 117.90 | 48.90 | 38.99 | 3.02 |
-| tarn-rucksack-fur-herren-b98711 | Tarn-Rucksack für Herren | S14993-Jungle camouflage | 117.90 | 48.90 | 38.99 | 3.02 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | JXFSPYX00366-Yellow 2pcs | 91.90 | 38.90 | 30.51 | 3.01 |
-| robuste-umhangetasche-aus-canvas-610100 | Robuste Umhängetasche aus Canvas | CJYD300819601AZ | 94.90 | 39.90 | 31.51 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967103CX | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967106FU | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967109IR | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967112LO | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967115OL | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967118RI | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967121UF | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967124XC | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967127AZ | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967130DW | 85.90 | 36.90 | 28.58 | 3.01 |
-| verdrehter-ring-mit-steinbesatz-611300 | Verdrehter Ring mit Steinbesatz | CJYD287967133GT | 85.90 | 36.90 | 28.58 | 3.01 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399412LO | 43.90 | 23.90 | 15.06 | 2.92 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399425YB | 43.90 | 23.90 | 15.06 | 2.92 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399411KP | 40.90 | 22.90 | 14.37 | 2.85 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399424XC | 40.90 | 22.90 | 14.37 | 2.85 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399410JQ | 39.90 | 22.90 | 14.26 | 2.8 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399423WD | 39.90 | 22.90 | 14.26 | 2.8 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399409IR | 37.90 | 22.90 | 13.86 | 2.73 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399422VE | 37.90 | 22.90 | 13.86 | 2.73 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Pink | 45.90 | 37.90 | 16.96 | 2.71 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Green | 45.90 | 37.90 | 16.96 | 2.71 |
-| mobiler-gamecontroller-fur-diverse-plattformen-19bf9c | Mobiler Gamecontroller für diverse Plattformen | CJXFSPYX00366-Yellow | 45.90 | 37.90 | 16.96 | 2.71 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399408HS | 34.90 | 21.90 | 13.46 | 2.59 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399421UF | 34.90 | 21.90 | 13.46 | 2.59 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399407GT | 33.90 | 21.90 | 13.22 | 2.56 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399420TG | 33.90 | 21.90 | 13.22 | 2.56 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399406FU | 31.90 | 21.90 | 12.82 | 2.49 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399419SH | 31.90 | 21.90 | 12.82 | 2.49 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399405EV | 29.90 | 20.90 | 12.43 | 2.41 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399418RI | 29.90 | 20.90 | 12.43 | 2.41 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399404DW | 27.90 | 20.90 | 12.03 | 2.32 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399417QJ | 27.90 | 20.90 | 12.03 | 2.32 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399403CX | 26.90 | 19.90 | 11.79 | 2.28 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399416PK | 26.90 | 19.90 | 11.79 | 2.28 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399402BY | 24.90 | 19.90 | 11.39 | 2.19 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399415OL | 24.90 | 19.90 | 11.39 | 2.19 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399401AZ | 23.90 | 19.90 | 11.15 | 2.14 |
-| tie-dye-hoodie-fur-hunde-600100 | Tie-Dye Hoodie für Hunde | CJYD270399414NM | 23.90 | 19.90 | 11.15 | 2.14 |
 
 <!-- HANDABSCHNITTE: alles ab hier überlebt den Trockenlauf -->
 ## Vorher/Nachher Folgeaufgabe 20 (16.12.2026, Handlauf nach der Tageskette)

@@ -16,15 +16,13 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-22T05:09:53Z — SCHARF
+## Letzter Lauf 2026-12-23T02:36:23Z — SCHARF
 
-Gescannt 67872 aktive von 67856 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 36x gewartet, 180 s gesamt.
+Gescannt 68104 aktive von 68086 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 23x gewartet, 97 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
 | resin-figur-trump-635584 | — | ⚠️ PERSON: Name steht nicht vor einem Wort — von Hand prüfen | nur Notiz |
-| elektrische-krautermuhle-aus-aluminiumlegierun-870528 | RAUCH | Typ Elektronik → Raucherzubehör; Kategorie → hg-19 | ok |
-| zigarren-humidor-mit-hygrometer-und-befeuchter-589671 | RAUCH | Typ Haushalt & Wohnen → Raucherzubehör; Kategorie → hg-19; −kueche | ok |
 
 ## Ledger gesamt
 
@@ -117,5 +115,5 @@ Typ-/Tag-Korrekturen (rückgelesen):
 
 ## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
 
-- wasserpfeife-in-kesselform-1000-ml-277376: keine Google-Meldung
-- kaffeetasse-trump-mit-3d-motiv-188032: keine Google-Meldung
+- elektrische-krautermuhle-aus-aluminiumlegierun-870528: keine Google-Meldung
+- zigarren-humidor-mit-hygrometer-und-befeuchter-589671: keine Google-Meldung

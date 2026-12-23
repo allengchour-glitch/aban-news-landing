@@ -3684,3 +3684,9 @@ gid://shopify/Product/15509390950785	ok	Smartwatch mit integrierten Bluetooth Ko
 gid://shopify/Product/15453792502145	ok	Kamera-Halsband für Haustiere
 gid://shopify/Product/15479340564865	ok	Full HD Heimprojektor mit Screen Casting
 gid://shopify/Product/15481253527937	ok	T91 Smartwatch mit integrierten Bluetooth-Kopfhörern
+gid://shopify/Product/15502388593025	ok	360° Panorama Überwachungskamera mit Nachtsicht
+gid://shopify/Product/15519834341761	ok	Kinder GPS Smartwatch 4G mit WiFi
+gid://shopify/Product/15521252409729	ok	Kinder Smartwatch mit GPS & Bluetooth-Anrufen
+gid://shopify/Product/16799704154503	ok	Bluetooth-Lautsprecher mit Ambient-Light · 0,79 kg
+gid://shopify/Product/16804044177799	ok	LED-Gesichtsmaske mit Infrarotlicht
+gid://shopify/Product/16815727051143	ok	LED-Basketballkorbleuchte mit Treffererkennung
