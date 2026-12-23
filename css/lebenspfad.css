@@ -519,3 +519,45 @@ body:has(#netHud:not(.hide)) #journeyPanel { bottom: 248px; }
   /* Die Begegnungs-Auswahl braucht die Breite: die Lebensreise macht so lange Platz. */
   body:has(#meetPick:not(.hide)) #journeyPanel { display: none; }
 }
+
+.nur-handy { display: none !important; }
+#menuO a.btn { display: inline-block; text-decoration: none; }
+#chatBox.mini #chatMsgs { max-height: 34px; overflow: hidden; }
+#chatBox.mini #chatMsgs div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#chatBox.mini #chatMsgs div:not(:last-child) { display: none; }
+
+/* Am Handy, hochkant und quer: oben rechts nur Lebensbuch und Menü, der Ton steht im Menü,
+   der Chat liegt unten links in der Ecke. Nichts liegt übereinander. */
+@media (max-width: 640px), (max-height: 480px) {
+  .nur-handy { display: flex !important; justify-content: space-between; }
+  #muteBtn, #keysHelp { display: none; }
+  #menuBtn { right: 14px !important; }
+  #journeyPanel, body:has(#netHud:not(.hide)) #journeyPanel {
+    left: auto; right: 68px; top: 10px; bottom: auto; width: 46px; padding: 0; border: 0;
+    background: none; box-shadow: none; overflow: visible;
+  }
+  #journeyPanel > :not(.journey-open) { display: none; }
+  #journeyPanel .journey-open {
+    width: 46px; height: 46px; min-width: 0; margin: 0; padding: 0; font-size: 0; border-radius: 13px;
+    background: rgb(255 250 240 / 97%); box-shadow: 0 3px 10px rgb(36 52 31 / 14%);
+  }
+  .journey-open::before { content: "📖"; font-size: 1.15rem; }
+  #chatToggle { left: 10px; bottom: max(14px, env(safe-area-inset-bottom)); }
+  #chatBox { left: 10px; bottom: 68px; width: min(236px, 60vw); }
+  #netHud { bottom: 154px !important; }
+  #netHud .da { display: none !important; }
+}
+@media (max-width: 640px) {
+  #chatBox { bottom: 96px; }
+  #progMap { bottom: 184px !important; left: 10px !important; right: 68px; width: auto !important; transform: none !important; }
+  #netHud { bottom: 216px !important; }
+  body:has(#chatBox[style*="flex"]) #hint { bottom: 246px; }
+}
+@media (max-height: 480px) and (min-width: 641px) {
+  /* Kapitel und «wer ist dran» nebeneinander statt übereinander. */
+  #chapterTag { left: calc(50% - 4px); transform: translateX(-100%); }
+  #turnTag { top: 10px !important; left: calc(50% + 4px); transform: none; }
+  #goalTag { top: 66px !important; }
+  #progMap { left: max(256px, 50% - 21vw) !important; transform: none !important; } /* rechts neben dem Chat */
+}
+#start.hide ~ #aban-recht { display: none; } /* im Spiel liegt dort der Chat */

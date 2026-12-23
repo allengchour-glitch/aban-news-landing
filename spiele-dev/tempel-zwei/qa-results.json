@@ -106,19 +106,15 @@
       "ok": true
     },
     {
-      "name": "Mobiler Figurenwechsel reagiert",
-      "ok": true
-    },
-    {
       "name": "Ton-Schalter meldet Status zugänglich",
       "ok": true
     },
     {
-      "name": "Mobile Ziele und Bedienung überlappen nicht",
+      "name": "Mobiler Figurenwechsel reagiert, die Aufgabe oben wechselt mit",
       "ok": true
     },
     {
-      "name": "Wildnis-Taste navigiert beim Standalone-Einstieg",
+      "name": "«‹ Andere Spiele» im Menü führt zur Spieleseite",
       "ok": true
     },
     {

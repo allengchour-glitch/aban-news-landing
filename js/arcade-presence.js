@@ -16,10 +16,9 @@
     if (!hub) return;
     const name = nickname();
     const shared = visible();
-    el("playerName").textContent = name || "Profil laden";
+    el("playerName").textContent = name || "Namen wählen";
     el("playerIcon").textContent = Array.from(name)[0]?.toUpperCase() || "✦";
-    el("playerHint").textContent = shared ? (shared.name === name ? "Öffentliches Profil" : "Sichtbar als " + shared.name) : "Mein Profil";
-    el("localProfile").textContent = shared ? "Offline gehen" : "Nur lokal speichern";
+    el("playerHint").textContent = shared ? (shared.name === name ? "Mein Profil · online sichtbar" : "Sichtbar als " + shared.name) : "Mein Profil";
   }
   async function api(action, token, name) {
     const controller = new AbortController();
@@ -34,6 +33,12 @@
     } finally { clearTimeout(timer); }
   }
   function show(players) {
+    // Solange niemand da ist, braucht es die Liste nicht.
+    if (!players?.length && !visible()) {
+      el("rosterBtn").hidden = el("roster").hidden = true;
+      return;
+    }
+    el("rosterBtn").hidden = false;
     const count = el("playerCount");
     count.textContent = players ? players.length + " online" : "Keine Daten";
     count.classList.toggle("live", !!players?.length);
@@ -81,6 +86,7 @@
     const error = el("profileError");
     el("pName").onclick = () => {
       input.value = nickname();
+      el("profileShare").checked = !!visible();
       error.textContent = "";
       hub.showModal();
       input.select();
@@ -102,7 +108,7 @@
       }
       saving = true;
       ++generation;
-      el("joinArcade").disabled = el("localProfile").disabled = true;
+      el("profileSave").disabled = true;
       error.textContent = "";
       const old = visible();
       try {
@@ -124,16 +130,16 @@
           "Deine Freigabe ist aus. Der Eintrag läuft nach zwei Minuten ab.";
       } finally {
         saving = false;
-        el("joinArcade").disabled = el("localProfile").disabled = false;
+        el("profileSave").disabled = false;
         refresh();
       }
     }
-    el("profileForm").onsubmit = e => { e.preventDefault(); save(true); };
-    el("localProfile").onclick = () => save(false);
+    el("profileForm").onsubmit = e => { e.preventDefault(); save(el("profileShare").checked); };
   }
   window.addEventListener("storage", e => {
     if (!e.key || e.key === key || e.key === "abanArcade") refresh();
   });
+  window.addEventListener("arcade-name",paint);
   document.addEventListener("visibilitychange",refresh);
   window.addEventListener("online",refresh);
   window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
