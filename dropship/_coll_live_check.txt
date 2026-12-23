@@ -1773,3 +1773,4 @@ startseite-pool-silvester	ok	26	Startseite Pool Silvester
 warenkorb-ergaenzung	ok	26	Warenkorb-Ergänzung
 geschenke-ab-schweizer-lager	ok	42	🎄 Schnell da: Geschenke ab Schweizer Lager 🇨🇭
 de-auswahl	ok	42	Neu in Deutschland: unsere Auswahl
+um-50-franken	ok	41	Lieblinge um CHF 50
