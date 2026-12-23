@@ -1,11 +1,13 @@
 {
- "datum": "2026-12-17",
+ "datum": "2026-12-23",
  "fertig": true,
  "status": "schluss",
- "zeit": "2026-12-17T02:46:59Z",
- "ohne_block_vorher": 3346,
- "aktiv": 5720,
+ "zeit": "2026-12-23T02:26:47Z",
+ "ohne_block_vorher": 2896,
+ "aktiv": 6002,
  "zaehler": {
-  "neu": 250
+  "abgelehnt": 3,
+  "keine-fakten": 4,
+  "neu": 243
  }
 }

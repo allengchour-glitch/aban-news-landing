@@ -3671,3 +3671,9 @@ gid://shopify/Product/16775427260807	ok	Gesichtsmassagegerät mit IPL & EMS
 gid://shopify/Product/16784665018759	ok	Bluetooth-Lautsprecher mit Mikrofon – 20 W, 3,7 V
 gid://shopify/Product/15448951619969	ok	Velohelm mit App-gesteuertem LED-Display
 gid://shopify/Product/15516100788609	ok	Smartwatch für Senioren mit GPS und 4G
+gid://shopify/Product/15520411222401	ok	Mini LED Beamer für Handy & Heimkino
+gid://shopify/Product/16603758985607	ok	Tiefen-Vibrationsmassagegerät
+gid://shopify/Product/16778007380359	ok	Mini-Beamer mit elektronischem Fokus · 220 ANSI
+gid://shopify/Product/15448878514561	ok	Multifunktionale Outdoor Smartwatch mit Taschenlampe
+gid://shopify/Product/15472687776129	ok	Outdoor-Smartwatch
+gid://shopify/Product/15479487758721	ok	4G All-Netcom Kinder-Smartwatch
