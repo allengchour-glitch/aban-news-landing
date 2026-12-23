@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 13:08 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 13:13 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **10'814**
-- Optionen mit englischen Werten (Kandidaten): 506
+- Produkte gesehen: **15'602**
+- Optionen mit englischen Werten (Kandidaten): 676
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'242
+- Werte mit unbekanntem Wort (unverändert): 1'824
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 18
-- übersprungen «kleidungsstueck-im-wert»: 12
+- übersprungen «kollision-nach-uebersetzung»: 21
+- übersprungen «kleidungsstueck-im-wert»: 15
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -47,6 +47,9 @@
 - `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
 - `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
+- `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -140,5 +143,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 40, `fabric` 30, `decoration` 24, `eyelashes` 23, `high` 22, `color` 21, `end` 21, `one` 20, `lamp` 19, `holder` 19, `line` 18, `tea` 17, `⟨satzbau:praeposition⟩` 17, `cherry` 15, `tc` 15, `straight` 14, `carbon` 14, `size` 13, `powder` 12, `sunflower` 12, `blossom` 12, `⟨satzbau:nomen-vor-farbe⟩` 11, `hat` 11, `water` 11, `elegant` 10, `two` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `acupuncture` 10, `magnetic` 10, `therapy` 10, `ding` 10, `european` 9, `core` 9, `button` 9, `insert` 9, `ball` 9, `dark` 8, `code` 8, `01schwarz` 8, `01braun` 8, `milk` 8, `full` 8, `waist` 8, `degrees` 8, `rope` 8, `cocoa` 8, `stone` 8, `sport` 8, `mokka` 7, `skin` 7, `soft` 7, `lotus` 7, `suit` 7, `fur` 7, `hot` 7, `back` 7, `fiber` 7, `filter` 7
+`⟨satzbau:adjektiv-vor-nomen⟩` 67, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 36, `light` 34, `cherry` 31, `tc` 31, `fabric` 30, `color` 26, `decoration` 24, `powder` 23, `eyelashes` 23, `high` 22, `end` 21, `one` 20, `of` 20, `oxford` 20, `lamp` 19, `holder` 19, `lotus` 18, `line` 18, `four` 17, `tea` 17, `blossom` 17, `carbon` 17, `sky` 17, `⟨satzbau:praeposition⟩` 17, `rain` 16, `elegant` 15, `water` 15, `dark` 14, `straight` 14, `the` 14, `free` 13, `size` 13, `sunflower` 13, `⟨satzbau:nomen-vor-farbe⟩` 13, `pin` 13, `cup` 13, `avocado` 12, `dragon` 12, `waist` 12, `snake` 12, `rabbit` 12, `elastic` 12, `mouth` 12, `european` 11, `root` 11, `core` 11, `hat` 11, `⟨satzbau:adjektivfolge⟩` 11, `two` 10, `deep` 10, `no` 10, `perforated` 10, `shell` 10, `acupuncture` 10, `magnetic` 10, `therapy` 10, `ding` 10, `ball` 10
 
