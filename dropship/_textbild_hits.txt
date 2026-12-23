@@ -22267,3 +22267,4 @@ gid://shopify/Product/16823921049991	73->0	Herren Jeanshemd mit durchgehender Kn
 gid://shopify/Product/16824049238407	60->1	Einfarbiger Rucksack mit Aussentasche
 gid://shopify/Product/16824108155271	8->2	Kurzarmhemd für Herren mit Schlangenmuster-Details
 gid://shopify/Product/16824207081863	146->0	Kurzarmhemd mit Muster für Herren – Polyester
+gid://shopify/Product/16824396022151	15->0	Einfarbiger Rucksack mit Reissverschluss
