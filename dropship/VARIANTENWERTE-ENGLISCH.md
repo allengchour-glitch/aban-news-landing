@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **5'413**
-- Optionen mit englischen Werten (Kandidaten): 251
+- Produkte gesehen: **6'013**
+- Optionen mit englischen Werten (Kandidaten): 264
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 556
+- Werte mit unbekanntem Wort (unverändert): 576
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 11
 - übersprungen «kleidungsstueck-im-wert»: 8
@@ -130,5 +130,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`fabric` 30, `decoration` 24, `one` 16, `tea` 14, `⟨satzbau:adjektiv-vor-nomen⟩` 11, `hat` 11, `straight` 10, `color` 9, `core` 9, `gery` 9, `insert` 9, `european` 8, `01schwarz` 8, `01braun` 8, `degrees` 8, `rope` 8, `dark` 7, `two` 7, `fur` 7, `braunes` 7, `hot` 7, `blossom` 7, `soft` 6, `code` 6, `cherry` 6, `handle` 6, `waist` 6, `stone` 6, `washed` 6, `free` 5, `tie` 5, `elegant` 5, `zipper` 5, `milk` 5, `meter` 5, `skin` 4, `cap` 4, `word` 4, `cover` 4, `powder` 4, `decor` 4, `grid` 4, `oat` 4, `feather` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `otg` 4, `mokka` 3, `⟨satzbau:material-vor-farbe⟩` 3
+`fabric` 30, `decoration` 24, `one` 16, `tea` 14, `⟨satzbau:adjektiv-vor-nomen⟩` 11, `hat` 11, `straight` 10, `color` 9, `core` 9, `gery` 9, `insert` 9, `european` 8, `01schwarz` 8, `01braun` 8, `waist` 8, `degrees` 8, `rope` 8, `dark` 7, `two` 7, `fur` 7, `braunes` 7, `cherry` 7, `hot` 7, `blossom` 7, `elegant` 6, `soft` 6, `code` 6, `handle` 6, `stone` 6, `washed` 6, `skin` 5, `free` 5, `tie` 5, `zipper` 5, `milk` 5, `machine` 5, `meter` 5, `cap` 4, `word` 4, `cover` 4, `powder` 4, `decor` 4, `grid` 4, `oat` 4, `feather` 4, `light` 4, `gallium` 4, `nitride` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `otg` 4, `for` 4
 

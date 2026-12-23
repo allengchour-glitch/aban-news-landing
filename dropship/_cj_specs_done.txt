@@ -7701,3 +7701,5 @@ warmes-mauspad-fur-die-hand-34a93c	gesetzt-2
 automobilpoliermaschine-5bb6d7	gesetzt-3
 infrarot-fernbedienung-96062a	gesetzt-2
 signalverstarker-f5f68e	gesetzt-4
+rf-welle-visage-straffung-instrument-d2fcaa	gesetzt-3
+dampf-desinfektor-21cc40	gesetzt-2
