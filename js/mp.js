@@ -32,10 +32,8 @@
     null,
     { host: "peerjs.92k.de", port: 443, secure: true }
   ];
-  /* 🌐 ICE: STUN findet den direkten Weg zwischen zwei Geraeten. Der Gratis-Umleitungsserver (TURN)
-     openrelay.metered.ca, der hier stand, ist abgeschaltet: seine Adresse ist 192.0.2.1 (gemessen
-     23.12.2026 bei zwei DNS-Diensten). Ohne Umleitung finden sich zwei Geraete hinter strengen Netzen,
-     oft im Mobilfunk, nicht. Dann sagt es der Text NETZ. Ersatz: spiele-dev/koop-team/README.md */
+  /* 🌐 ICE: STUN findet den direkten Weg zwischen zwei Geraeten. Den Umleitungsserver (TURN) fuer strenge
+     Netze, oft im Mobilfunk, ergaenzt js/arcade-net.js. Fehlt er, sagt es der Text NETZ. */
   var MP_ICE = [
     { urls: "stun:stun.l.google.com:19302" },
     { urls: "stun:global.stun.twilio.com:3478" }
@@ -50,6 +48,12 @@
     if (b) { o.host = b.host; o.port = b.port; o.secure = b.secure; if (b.path) o.path = b.path; }
     return window.AbanNet ? window.AbanNet.options(o) : o;
   }
+
+  /* Seiten ohne arcade-net.js (Tempel-Kampagne) bekommen die Umleitung auch. */
+  window.addEventListener("load", function () {
+    if (window.AbanNet) return;
+    var el = document.createElement("script"); el.src = "/js/arcade-net.js?v=2"; document.head.appendChild(el);
+  });
 
   "use strict";
   var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // A–Z ohne I/O (Verwechslungsgefahr)
