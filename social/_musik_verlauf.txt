@@ -999,3 +999,4 @@
 2026-12-23T04:33:16.082Z	mixkit-new-york-427.mp3	58.25	gadget	cjreel-1435141979615924224	stimme:nein	anteil		ab:B
 2026-12-23T04:36:15.209Z	luxe-epic-anime.wav	17.33	haustier	cjreel-2410200318111610100	stimme:nein	anteil		ab:B
 2026-12-23T04:46:44.775Z	luxe-epic-elegant.wav	24.57	beauty	cjreel-1534423631835705344	stimme:nein	anteil		ab:B
+2026-12-23T04:49:44.888Z	mixkit-majestic-475.mp3	26.5	kueche	cjreel-D91A56C1-2B17-4BC6-ADE9-E082C09D149E	stimme:nein	anteil		ab:A
