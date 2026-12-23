@@ -3677,3 +3677,9 @@ gid://shopify/Product/16778007380359	ok	Mini-Beamer mit elektronischem Fokus · 
 gid://shopify/Product/15448878514561	ok	Multifunktionale Outdoor Smartwatch mit Taschenlampe
 gid://shopify/Product/15472687776129	ok	Outdoor-Smartwatch
 gid://shopify/Product/15479487758721	ok	4G All-Netcom Kinder-Smartwatch
+gid://shopify/Product/15480825807233	ok	Smartwatch mit MP3-Player
+gid://shopify/Product/15503289024897	ok	Torntisc Smartwatch für Kinder mit GPS & SOS
+gid://shopify/Product/15506273862017	ok	Bodenstativ mit LED-Ringlicht für Livestreams
+gid://shopify/Product/15509390950785	ok	Smartwatch mit integrierten Bluetooth Kopfhörern
+gid://shopify/Product/15453792502145	ok	Kamera-Halsband für Haustiere
+gid://shopify/Product/15479340564865	ok	Full HD Heimprojektor mit Screen Casting

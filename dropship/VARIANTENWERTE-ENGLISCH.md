@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:27 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:32 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **38'447**
-- Optionen mit englischen Werten (Kandidaten): 1'165
+- Produkte gesehen: **53'419**
+- Optionen mit englischen Werten (Kandidaten): 1'422
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'328
+- Werte mit unbekanntem Wort (unverändert): 3'919
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 25
-- übersprungen «kleidungsstueck-im-wert»: 24
+- übersprungen «kleidungsstueck-im-wert»: 34
+- übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -27,6 +27,10 @@
 - `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Jogginghose | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Jogginghose
 - `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
 - `15503157526913` [Farbe] **Retro-Chic Midikleid mit Tüll-Oberteil** — pullover, rock: Schwarz Cardigan, Übergrösse L | Schwarz Cardigan, Übergrösse XL | Schwarz Cardigan, Übergrösse 2XL | Schwarz Cardigan, Übergrösse 3XL | Schwarz Cardigan, Übergrösse 4XL | Schwarz Cardigan | Ärmelloser Blumenrock, Übergrösse L | Ärmelloser Blumenrock, Übergrösse XL
+- `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Jacke | Braun Cotton Jacke Vest Jacke
+- `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
+- `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
+- `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -57,6 +61,7 @@
 - `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 - `15498676502913` [Farbe] kapuzen-shirt-mit-stickerei-und-hakel-details-620500: 3 Apricot → 3 Aprikose; 3 Apricot color → 3 Aprikose
 - `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Schwarz Color → Schwarz
+- `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -148,5 +153,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 94, `french` 84, `core` 71, `size` 65, `elegant` 59, `light` 57, `high` 55, `one` 54, `cherry` 51, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `carbon` 42, `inner` 41, `⟨satzbau:nomen-nomen⟩` 40, `chain` 38, `four` 36, `powder` 36, `⟨satzbau:nomen-vor-farbe⟩` 36, `space` 33, `tc` 31, `fabric` 30, `li` 30, `avocado` 28, `end` 28, `bicolor` 28, `of` 27, `blossom` 26, `basic` 26, `gel` 26, `stickers` 26, `two` 25, `opp` 25, `happy` 25, `decoration` 24, `tea` 24, `you` 24, `×` 23, `eyelashes` 23, `diamond` 23, `color` 21, `love` 21, `sky` 21, `lotus` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `dark` 19, `water` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `sunflower` 18, `full` 18, `line` 18, `waist` 18, `the` 18, `2er` 18, `ring` 17, `⟨satzbau:praeposition⟩` 17
+`⟨satzbau:adjektiv-vor-nomen⟩` 108, `french` 84, `core` 80, `elegant` 74, `size` 71, `high` 68, `one` 64, `light` 58, `cherry` 55, `carbon` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `inner` 44, `⟨satzbau:nomen-nomen⟩` 44, `four` 43, `shell` 43, `powder` 39, `chain` 38, `⟨satzbau:nomen-vor-farbe⟩` 38, `lotus` 38, `color` 37, `avocado` 35, `×` 33, `basic` 33, `space` 33, `tc` 31, `end` 31, `fabric` 30, `of` 30, `li` 30, `two` 28, `bicolor` 28, `tea` 27, `blossom` 27, `opp` 26, `gel` 26, `stickers` 26, `water` 25, `happy` 25, `decoration` 24, `you` 24, `inside` 23, `star` 23, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `diamond` 23, `cool` 22, `love` 21, `sky` 21, `⟨satzbau:menge-vor-nomen⟩` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `2er` 20, `oxford` 20, `dark` 19, `sunflower` 19, `three` 19, `the` 19, `lamp` 19, `holder` 19
 
