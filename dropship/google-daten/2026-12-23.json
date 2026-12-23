@@ -1,10 +1,203 @@
 {
  "datum": "2026-12-23",
  "ga4": {
-  "fehlt": "Sitzungssumme der Tageszeilen 102443 weicht 3.1 % von totals 99391 ab (GA4 schätzt höchstens ~1 %) — Tageszeilen neu abschreiben",
-  "zustand": "unklar"
+  "bot": {
+   "ohne_urteil_7t": 0,
+   "referenz_vorlauf": 1
+  },
+  "fenster": [
+   "2026-12-09",
+   "2026-12-22"
+  ],
+  "fremd": [],
+  "kaeufe": [
+   [
+    "19274233938311",
+    "2026-12-14",
+    1,
+    26.9
+   ],
+   [
+    "19280024732039",
+    "2026-12-16",
+    1,
+    19.71
+   ],
+   [
+    "19282348114311",
+    "2026-12-16",
+    1,
+    65.87
+   ],
+   [
+    "19300631347591",
+    "2026-12-22",
+    1,
+    33.07
+   ]
+  ],
+  "kaufabgleich": [
+   [
+    "#1064",
+    "19279776055687",
+    "2026-12-16",
+    "nicht messbar",
+    104.9,
+    null
+   ],
+   [
+    "#1065",
+    "19280024732039",
+    "2026-12-16",
+    "gefunden",
+    19.71,
+    19.71
+   ],
+   [
+    "#1066",
+    "19282348114311",
+    "2026-12-16",
+    "gefunden",
+    65.87,
+    65.87
+   ],
+   [
+    "#1067",
+    "19286590914951",
+    "2026-12-17",
+    "nicht messbar",
+    25.9,
+    null
+   ],
+   [
+    "#1068",
+    "19287139352967",
+    "2026-12-17",
+    "nicht messbar",
+    15.9,
+    null
+   ],
+   [
+    "#1069",
+    "19300631347591",
+    "2026-12-22",
+    "offen (< 48 h)",
+    33.07,
+    33.07
+   ]
+  ],
+  "kennzahlen": {
+   "bestellungen_erwartet": 2,
+   "bot_tage_7t": 5,
+   "kaeufe_doppelt": 0,
+   "kaeufe_fremd": 0,
+   "kaeufe_gefunden": 2,
+   "nicht_messbar": 3,
+   "sekunden_je_sitzung_7t": 15.6,
+   "warenkoerbe_7t": 21
+  },
+  "tage": [
+   [
+    "2026-12-09",
+    50,
+    1027.0,
+    0,
+    false
+   ],
+   [
+    "2026-12-10",
+    38,
+    1390.0,
+    0,
+    false
+   ],
+   [
+    "2026-12-11",
+    82,
+    2118.0,
+    0,
+    false
+   ],
+   [
+    "2026-12-12",
+    116,
+    1883.0,
+    4,
+    false
+   ],
+   [
+    "2026-12-13",
+    214,
+    3702.0,
+    7,
+    false
+   ],
+   [
+    "2026-12-14",
+    120,
+    1965.0,
+    4,
+    false
+   ],
+   [
+    "2026-12-15",
+    83,
+    1424.0,
+    0,
+    false
+   ],
+   [
+    "2026-12-16",
+    97,
+    1132.0,
+    1,
+    false
+   ],
+   [
+    "2026-12-17",
+    69,
+    1465.0,
+    0,
+    false
+   ],
+   [
+    "2026-12-18",
+    4838,
+    1535.0,
+    6,
+    true
+   ],
+   [
+    "2026-12-19",
+    22328,
+    2606.0,
+    0,
+    true
+   ],
+   [
+    "2026-12-20",
+    21626,
+    2119.0,
+    2,
+    true
+   ],
+   [
+    "2026-12-21",
+    29956,
+    1221.0,
+    2,
+    true
+   ],
+   [
+    "2026-12-22",
+    22826,
+    3893.0,
+    10,
+    true
+   ]
+  ]
  },
- "gelesen_utc": "2026-12-23T10:29:21Z",
+ "gelesen_utc": "2026-12-23T10:38:44Z",
  "gsc": {
   "anfrage_seiten": {
    "aufbewahrungstasche xxl": [
@@ -1513,6 +1706,7 @@
   }
  },
  "quelle": {
+  "ga4": "HYPD google_analytics_run_report properties/561291627",
   "gsc": "OpenSEO get_search_console_performance A–E",
   "merchant": "HYPD merchant_center_* Konto 5797470070",
   "shopify": "tools/google_daten_stand.py --shopify"
