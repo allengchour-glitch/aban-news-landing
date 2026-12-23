@@ -373,3 +373,4 @@ CJLX123783801AZ	2026-12-23	JURY 5: Der Hook 'Dein Look fürs Apéro' ergibt bei 
 7CEB1B86-0F28-48BC-B301-B2B05CEE93E6	2026-12-23	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, -3, 0, 0, -2, 0] (Soll -1..1)
 2008868447894863873	2026-12-23	JURY 6.33: Die Caption bewirbt einen Diamant-Mosaik-Schlüsselanhänger im Adler-Design, im Video ist aber ein Katzen-/Tiger-Motiv zu
 00194BDD-68B7-4AC5-9ADB-050B20004BF9	2026-12-23	schnitt 3: UNGEEIGNET: nur 2.8 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
+1472083474927194112	2026-12-23	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Handle/URL (Dropshipping.com); Fremdmarke (Dropshipping.com); halbtransparentes Wasserzeichen bei [522, 494, 284, 92] (source, ship); Fremdtext: halbtransparentes Wasserzeichen bei [522, 494, 2
