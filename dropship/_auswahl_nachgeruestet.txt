@@ -5785,3 +5785,4 @@
 16822323020167	Farbe:5+Grösse:4:20+ki	2026-12-22	hundegeschirr-in-v-form-607500
 16822317482375	Motiv:6+Grösse:14:84+ki	2026-12-22	turvorhang-mit-bergmotiv-227456
 16824543674759	Farbe:5:5	2026-12-23	bauchtasche-mit-reissverschluss-nylon-fur-herr-825664
+16822524215687	Farbe:3:3	2026-12-23	herren-umhangetasche-aus-pu-607800
