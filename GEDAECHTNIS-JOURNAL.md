@@ -20,6 +20,11 @@
 
 
 
+## 📢 23.12.2026 · Werbe-Wache 09:53 UTC: Shopify hat auf Meta selbst eine Kampagne eingeschaltet (2026-12-23)
+ADS: ⚠️ eingeschaltet CHF 58.12/Tag (Deckel 30), gestern CHF 0/0 Klicks/0 Käufe. Neu im Konto act_1009159934884793: «Autopilot Advantage+ Sales (Shopify Managed)» 120255182798900202, CHF 28.12/Tag, CH+LI, ohne Enddatum, angelegt 22.12. 16:22 UTC vom Shopify-Akteur, 16:53 und 17:13 UTC je ein Statuswechsel, jetzt ACTIVE. Der Betreiber hatte genau diesen Vorschlag am 22.12. ~14 UTC abgelehnt; wer ihn danach eingeschaltet hat, ist nicht belegt.
+- In 16 Stunden 0 Einblendungen, Konto-Ausgaben insgesamt CHF 0 (Kontolimit CHF 100). Grund unbekannt: der Anzeigenstatus ist über HYPD nicht lesbar (2× 503).
+- Nichts selbst geändert (Meta-Schreibsperre §11.2 bis «meta ok»); Betreiber mit Menüpfad gemeldet. Privates Konto 203129197: kein neuer Beleg nach dem 22.12. Google/Microsoft/TikTok wie genehmigt, TikTok-Anzeigen warten auf den 27.12.
+
 ## 🏷️ 23.12.2026 · Google-Titel: Prüfung bestanden, Welle 2 frei (2026-12-23)
 29 von 29 gefundenen Stichproben ohne Shop-Zusatz und mit freigegebenem Gratis-Eintrag, Rückfall 0; offen ~18'700, 3'000 pro Tag bis 31.01. (`dropship/GOOGLE-TITEL-2112.md` §7a). Nächste Messung 29.12.
 
