@@ -347,3 +347,5 @@ CJLX137207201AZ	2026-12-23	JURY 6.5: Die gelben Handschuhe im Video wirken unäs
 CJWY105347801AZ	2026-12-23	JURY 6.67: Das Video wirkt extrem statisch, billig und wenig einladend, da der Hoodie nur lieblos in die Kamera gehalten wird statt
 1851094735361298432	2026-12-23	JURY 6.67: Das Video wirkt durch das unruhige Hantieren mit Kabeln und Kleinteilen billig und wenig vertrauenserweckend. Das Produk
 CJJT176834101AZ	2026-12-23	FREMDMARKE: KOS
+CJLX182357601AZ	2026-12-23	FREMDMARKE: Ineffable
+CJNS1559948-Black	2026-12-23	FREMDMARKE: Hong Fu
