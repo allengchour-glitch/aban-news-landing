@@ -97,3 +97,6 @@ Verlängert sich am 01.01.2028 für EUR 235 plus Systemgebühren. DE-Bestellunge
 
 ### trig_016ST8MH1dwbXAw8ESuzWknc · 2026-12-24T01:40:00Z
 Lieferumfang-Prüfung abschliessen (dropship/lieferumfang-2212/BERICHT.md, Fortsetzung 23.12.): messen.py --cj 400 im Hintergrund (setzt über cj_texte.jsonl fort), Widersprüche von Hand lesen, berichtigungen.json, Trockenlauf, berichtigen.py --scharf mit Rücklesen. Journal + Commit, keine Meldung ausser bei Problem.
+
+### trig_01NAtZZoqMfDGiczobHi9pcP · 2026-12-24T06:40:00Z
+Weiter verbessern bis nächste Bestellung (sparsam bis So 27.12.): 1) bestell_ampel.py, cj_zahlung_offen.py (#1069 versendet?), Gmail (LUCID/IOSS); 2) Shop-Kampagne messen; 3) ein kleiner Punkt aus FOLGEAUFGABEN.md; 4) send_later neu + TSV + PROMPTS; nur Betreiber-Schritte melden, sonst «—». Welle seit 18.12. = Abgraser, nicht erneut untersuchen.

@@ -467,6 +467,11 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-23 🤖 Besucherwelle seit 18.12. ist ein Abgraser, keine Werbung
+Der Betreiber pausierte die private Meta-Werbung am 22.12. ~20:30 UTC; danach liefen die Facebook-Sitzungen weiter (nachts 8 bis 22 je Stunde, am 23.12. schon 765 Sitzungen bis 06:40 UTC, 0 Warenkörbe).
+Urteil: Abgraser. Sitzungszahlen seit 18.12. taugen nicht als Basis; Warenkörbe, Bestellungen und Google/Bing/ChatGPT einzeln lesen. Shop-Kampagne 7 Tage: CHF 12 Ausgaben, CHF 20.80 Umsatz.
+Kollektion `um-50-franken` hat jetzt einen richtigen Text (949 Zeichen) → Kandidat für die Index-Runde am 24.12. Eldris bestätigt die 6 Dokumente («auf dem Weg»), LUCID-Nummer fehlt noch.
+
 ## 2026-12-23 🗂️ Index-Runde 23.12.
 - Run-ID `wf_ccb4d668-0e2` (04:41 UTC, `.claude/workflows/index-runde.js`). Haken 22.12.: keiner gesetzt; Nachmessung: nichts fällig.
 - 04:49 UTC auf der Seite (Version 20, quittiert).
