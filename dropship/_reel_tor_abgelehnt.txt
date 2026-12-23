@@ -363,3 +363,4 @@ CJYD175420101AZ	2026-12-23	JURY 5.67: Das Video wirkt extrem billig und unprofes
 1710526165250748416	2026-12-23	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 1.9 < 2.5) — Hook-Regel <= 1,3 s verletzt
 EBAA2B6D-F2AB-4439-917D-774C9BE920D2	2026-12-23	FREMDMARKE: Enough, AQUAGEN, SKIN
 1378262516651659264	2026-12-23	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 4 lateinische Woerter (exhib, exhibiti, exhibitio, exhibition); eingebranntes Logo/Einschub bei [70, 414, 320, 60]; Fremdtext: 4 lateinische Woerter (exhibit, exhibiti, exhibition, marlboro); e
+CJJJJTJT16949-Black	2026-12-23	JURY 6: Das erste Bild zeigt den Türschliesser viel zu klein und unklar, wodurch der Daumen im Feed nicht gestoppt wird. Zudem s
