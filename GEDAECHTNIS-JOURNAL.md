@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-23 🔕 CJ-Dispute-Wache: zurückgezogene Disputes (Status 700 + finallyDeal 4) sind kein ALT-Fall
+Fehlalarm LX1062: Dispute am 18.12. selbst zurückgezogen, Ware seit 22.12. unterwegs (EQKPT8613756083YQ). Wächter schweigt jetzt dazu; Selbsttest 10 Prüfungen.
+
 ## 2026-12-23 🎨 «Selbst gestalten»: kein Bild zeigte einen Druck
 16 Artikel, alle Bilder leer. Printfuls Mockup-Generator (gratis, `/mockup-generator/create-task/<Printful-Produkt-ID>`, Variantennummer = SKU nach dem `_`) liefert echte Produktfotos mit eigenem Motiv; 29 Beispiele bei 15 Artikeln vorne. Falle: Variantennummern nie raten (20806 = schwarzer Hoodie, der Shop verkauft 20811 weiss). 6 Übersichtsseiten DE+FR auf Suchbegriffe, nicht verkaufte Ware (Kissen, Magnete, Bomberjacken) aus dem Text. Nachmessen 13.01.2027. Details `dropship/selbst-gestalten-2312/BERICHT.md`.
 

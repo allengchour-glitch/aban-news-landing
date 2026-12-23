@@ -118,6 +118,9 @@ def auswerten(liste, stand, heute, shop):
             elif alt is None and not grund and (heute - angelegt).days < 3:
                 meld.append(f"{nr} ABGESCHLOSSEN von CJ (USD {x.get('refundMoney')}, {x.get('disputeReason')}) — Zahlart-Eingang prüfen (CJ-Wallet bleibt 0.00)")
             continue
+        if status == "700" and str(x.get("finallyDeal")) == "4":  # von uns zurückgezogen (disputes/cancel; LX1021 02.12., LX1062 18.12.) → nichts nachzufassen
+            stand[did]["zurueckgezogen"] = True
+            continue
         if alt is None and not grund:
             meld.append(f"{nr} NEU: {x.get('disputeReason')} (Status {status}) — Bestellung prüfen")
         if (heute - geaendert).days >= ALT_TAGE:
@@ -168,6 +171,10 @@ def selbsttest():
     gl("erstattet → kein 'noch'", any("noch" in x for x in m4), False)
     m5, _ = auswerten([fertig_neu], st, h, {"LX1046": ("PAID", "2026-11-29T15:14:12Z")})
     gl("storniert → keine Erstattungsmeldung", any("noch PAID" in x for x in m5), False)
+    m7, _ = auswerten([dict(offen_alt, status="700", finallyDeal=4)], st, h, {})
+    gl("zurückgezogen (700/4) → schweigt", m7, [])
+    m8, _ = auswerten([dict(offen_alt, status="700"), dict(offen_alt, finallyDeal=4)], st, h, {})
+    gl("nur 700 oder nur 4 → meldet weiter", len(m8), 2)
     # Mutationsprobe: ALT_TAGE hoch → ALT-Fall verschwindet
     global ALT_TAGE
     alt = ALT_TAGE
@@ -179,7 +186,7 @@ def selbsttest():
         ALT_TAGE = alt
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f)); return 1
-    print("SELBSTTEST OK (8 Prüfungen)"); return 0
+    print("SELBSTTEST OK (10 Prüfungen)"); return 0
 
 
 if __name__ == "__main__":

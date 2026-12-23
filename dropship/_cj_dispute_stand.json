@@ -60,6 +60,7 @@
   "grund": "Unfulfilled Order Cancellation",
   "nr": "LX1062",
   "refund": null,
-  "status": "700"
+  "status": "700",
+  "zurueckgezogen": true
  }
 }
