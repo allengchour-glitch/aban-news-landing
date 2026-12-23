@@ -59623,3 +59623,5 @@ gid://shopify/Product/16742227804551	ok
 gid://shopify/Product/16742229246343	ok
 gid://shopify/Product/16742229705095	ok
 gid://shopify/Product/16742230000007	ok
+gid://shopify/Product/16742230065543	ok
+gid://shopify/Product/16742230196615	ok

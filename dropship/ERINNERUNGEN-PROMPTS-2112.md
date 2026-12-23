@@ -94,3 +94,6 @@ EPR-EYBG7U9Y am 22.12.2026 eingereicht. Zoho und Gmail nach eldris/LUCID/verpack
 
 ### trig_012upan5FPWvypv9q3B2QBHD · 2027-09-06T08:23Z · Eldris Verpackung: Kündigung bis 30.09.2027
 Verlängert sich am 01.01.2028 für EUR 235 plus Systemgebühren. DE-Bestellungen 2027 messen, Betreiber fragen: behalten oder kündigen; Kündigungsentwurf, gesendet erst auf sein Wort; ohne Antwort am 20.09. nochmals.
+
+### trig_016ST8MH1dwbXAw8ESuzWknc · 2026-12-24T01:40:00Z
+Lieferumfang-Prüfung abschliessen (dropship/lieferumfang-2212/BERICHT.md, Fortsetzung 23.12.): messen.py --cj 400 im Hintergrund (setzt über cj_texte.jsonl fort), Widersprüche von Hand lesen, berichtigungen.json, Trockenlauf, berichtigen.py --scharf mit Rücklesen. Journal + Commit, keine Meldung ausser bei Problem.
