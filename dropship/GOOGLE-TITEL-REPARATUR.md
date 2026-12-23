@@ -16,9 +16,9 @@
 Gegenproben: «Sexy» im Titel (45) trägt 0 «Inappropriate title»; RAUCH-Regex über 50'016 Titel = 45 Treffer, alle
 echtes Rauchzubehör; Such-Kanarienvogel `title:*zzzkanari*` = 0.
 
-## Letzter Lauf 2026-12-23T02:36:23Z — SCHARF
+## Letzter Lauf 2026-12-23T15:51:30Z — SCHARF
 
-Gescannt 68104 aktive von 68086 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 23x gewartet, 97 s gesamt.
+Gescannt 68581 aktive von 68581 (EXACT); Wächter-Stand 0 h alt; Kanarienvögel und Taxonomie-IDs geprüft. Eimer-Etikette: 5x gewartet, 24 s gesamt.
 
 | Produkt | Regel | Änderung | Status |
 |---|---|---|---|
@@ -112,8 +112,3 @@ Typ-/Tag-Korrekturen (rückgelesen):
 - zigarrenschneider-011392: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zigarrenschneider-gezackt-und-doppelklingig-769728: typ Raucherzubehör; tags_dazu raucher,smoke-zubehoer
 - zisha-keramik-gongfu-teetasse-tenmoku-glasur-638100: typ Küche & Bar
-
-## Nachmessung (≥ 20 h nach dem Schreiben, Google live)
-
-- elektrische-krautermuhle-aus-aluminiumlegierun-870528: keine Google-Meldung
-- zigarren-humidor-mit-hygrometer-und-befeuchter-589671: keine Google-Meldung

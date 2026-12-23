@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-22T16:27Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-23T15:50Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -76,10 +76,10 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 565 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
-| 487 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 274 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
-| 201 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
+| 566 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
+| 491 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 275 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
+| 206 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
@@ -91,7 +91,7 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 62 | 18 | `laptop-taschen-huellen` | Elektronik > PC & Computer > Laptop-Taschen & Hüllen |
 | 60 | 26 | `kabel-adapter` | Elektronik > Kabel & Adapter |
 | 60 | 18 | `handyhalter-staender` | Elektronik > Handy & Laden > Handyhalter & Ständer |
-| 50 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
+| 51 | 10 | `kalender-planer` | Elektronik > Büro & Drucker > Kalender & Planer |
 | 49 | 13 | `bueroelektronik` | Elektronik > Büro & Drucker > Büroelektronik |
 | 49 | 11 | `schreibwaren-stifte` | Elektronik > Büro & Drucker > Schreibwaren & Stifte |
 | 48 | 11 | `schaedlingsabwehr-insektenschutz` | Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen |

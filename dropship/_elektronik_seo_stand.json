@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-22T16:27Z",
+ "zeit": "2026-12-23T15:50Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -78,25 +78,25 @@
   {
    "handle": "pc-komponenten",
    "woerter": 36,
-   "produkte": 565,
+   "produkte": 566,
    "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 487,
+   "produkte": 491,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 274,
+   "produkte": 275,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
   },
   {
    "handle": "pc-homeoffice",
    "woerter": 25,
-   "produkte": 201,
+   "produkte": 206,
    "pfad": "Elektronik > PC & Computer"
   },
   {
@@ -168,7 +168,7 @@
   {
    "handle": "kalender-planer",
    "woerter": 10,
-   "produkte": 50,
+   "produkte": 51,
    "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
   },
   {

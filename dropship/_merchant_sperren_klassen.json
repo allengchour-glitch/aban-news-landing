@@ -1,11 +1,10 @@
 {
- "stand": "2026-12-22T10:19Z",
- "gezaehlt": "2026-12-22T12:30Z",
+ "stand": "2026-12-23T10:29Z",
+ "gezaehlt": "2026-12-23T15:50Z",
  "klassen": {
   "image_unwanted_overlays": {
-   "lebend": 21,
+   "lebend": 16,
    "ohneG": 1,
-   "draft": 1,
    "tot": 10,
    "produkte_lebend": 13
   },
@@ -21,12 +20,12 @@
    "produkte_lebend": 1
   },
   "landing_page_error": {
-   "draft": 27,
-   "tot": 46,
+   "draft": 28,
+   "tot": 47,
    "produkte_lebend": 0
   },
   "local_requirements_policy_violation": {
-   "tot": 2,
+   "tot": 1,
    "produkte_lebend": 0
   },
   "item_missing_required_attribute": {
@@ -40,8 +39,16 @@
   "image_too_small": {
    "tot": 2,
    "produkte_lebend": 0
+  },
+  "image_link_internal_error": {
+   "ohneG": 17,
+   "produkte_lebend": 0
+  },
+  "image_single_color": {
+   "lebend": 1,
+   "produkte_lebend": 1
   }
  },
- "import_wartezustand": 5,
- "zeile": "MERCHANT-SPERREN: 33 lebende Angebote (Overlay 21 (13 P.) · Tabak 8 (4 P.) · lebende Tiere 4 (1 P.)) · 98 laufen aus (tot/Draft/ohne Kanal) · Import-Wartezustand 5 · Stand 2026-12-22T10:19Z (0.1 T)"
+ "import_wartezustand": 3,
+ "zeile": "MERCHANT-SPERREN: 29 lebende Angebote (Overlay 16 (13 P.) · Tabak 8 (4 P.) · lebende Tiere 4 (1 P.) · image_single_color 1 (1 P.)) · 115 laufen aus (tot/Draft/ohne Kanal) · Import-Wartezustand 3 · Stand 2026-12-23T10:29Z (0.2 T)"
 }

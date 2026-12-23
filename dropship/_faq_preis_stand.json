@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-22T11:39:07Z",
+ "zeit": "2026-12-23T15:50:22Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -107,9 +107,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 640,
-    "aktiv": 529,
-    "aktiv_onlineshop": 529,
+    "produkte": 644,
+    "aktiv": 533,
+    "aktiv_onlineshop": 533,
     "ab": "CHF 14.90",
     "bis": "CHF 121.90",
     "bis_einstieg": "CHF 74.90",
@@ -221,9 +221,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 64,
-    "aktiv": 64,
-    "aktiv_onlineshop": 64,
+    "produkte": 65,
+    "aktiv": 65,
+    "aktiv_onlineshop": 65,
     "ab": "CHF 25.90",
     "bis": "CHF 157.90",
     "bis_einstieg": "CHF 157.90",
@@ -390,9 +390,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 362,
-    "aktiv": 351,
-    "aktiv_onlineshop": 351,
+    "produkte": 365,
+    "aktiv": 353,
+    "aktiv_onlineshop": 353,
     "ab": "CHF 15.90",
     "bis": "CHF 150.90",
     "bis_einstieg": "CHF 150.90",
@@ -420,9 +420,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 46,
-    "aktiv": 46,
-    "aktiv_onlineshop": 46,
+    "produkte": 47,
+    "aktiv": 47,
+    "aktiv_onlineshop": 47,
     "ab": "CHF 18.90",
     "bis": "CHF 32.90",
     "bis_einstieg": "CHF 30.90",
@@ -454,9 +454,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 303,
-    "aktiv": 153,
-    "aktiv_onlineshop": 153,
+    "produkte": 304,
+    "aktiv": 154,
+    "aktiv_onlineshop": 154,
     "ab": "CHF 15.90",
     "bis": "CHF 128.90",
     "bis_einstieg": "CHF 128.90",
@@ -1145,8 +1145,8 @@
    },
    "ist": {
     "produkte": 158,
-    "aktiv": 158,
-    "aktiv_onlineshop": 158,
+    "aktiv": 157,
+    "aktiv_onlineshop": 157,
     "ab": "CHF 17.90",
     "bis": "CHF 125.90",
     "bis_einstieg": "CHF 125.90",
@@ -1578,7 +1578,7 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 16.90",
+    "ab": "CHF 18.90",
     "bis": "CHF 240.90",
     "median": "CHF 66.90",
     "teilpreise_ungeprueft": [],
@@ -1602,9 +1602,7 @@
     "bis_einstieg": "CHF 240.90",
     "median": "CHF 66.90"
    },
-   "befunde": [
-    "beamer-heimkino: ab-Preis (CHF 16.90 → CHF 18.90)"
-   ]
+   "befunde": []
   },
   "gamepads-controller": {
    "block": true,
@@ -1903,9 +1901,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 400,
-    "aktiv": 393,
-    "aktiv_onlineshop": 393,
+    "produkte": 393,
+    "aktiv": 386,
+    "aktiv_onlineshop": 386,
     "ab": "CHF 20.90",
     "bis": "CHF 95.90",
     "bis_einstieg": "CHF 49.90",
@@ -2023,9 +2021,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 99,
-    "aktiv": 63,
-    "aktiv_onlineshop": 63,
+    "produkte": 101,
+    "aktiv": 65,
+    "aktiv_onlineshop": 65,
     "ab": "CHF 15.90",
     "bis": "CHF 199.90",
     "bis_einstieg": "CHF 199.90",
@@ -2203,13 +2201,13 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 98,
-    "aktiv": 93,
-    "aktiv_onlineshop": 93,
+    "produkte": 99,
+    "aktiv": 94,
+    "aktiv_onlineshop": 94,
     "ab": "CHF 15.90",
     "bis": "CHF 304.90",
     "bis_einstieg": "CHF 129.90",
-    "median": "CHF 25.90"
+    "median": "CHF 25.40"
    },
    "befunde": []
   },
@@ -2293,9 +2291,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 69,
-    "aktiv": 43,
-    "aktiv_onlineshop": 43,
+    "produkte": 68,
+    "aktiv": 42,
+    "aktiv_onlineshop": 42,
     "ab": "CHF 14.90",
     "bis": "CHF 155.90",
     "bis_einstieg": "CHF 50.90",
@@ -2338,7 +2336,7 @@
   "futterautomat-fur-katze-527488"
  ],
  "bloecke": 78,
- "abweichungen": 5,
+ "abweichungen": 4,
  "geprueft": 79,
- "dauer_s": 51.8
+ "dauer_s": 72.8
 }
