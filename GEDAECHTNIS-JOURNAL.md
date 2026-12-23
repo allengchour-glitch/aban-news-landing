@@ -469,6 +469,9 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 ## 2026-12-23 🗂️ Index-Runde 23.12.
 - Run-ID `wf_ccb4d668-0e2` (04:41 UTC, `.claude/workflows/index-runde.js`). Haken 22.12.: keiner gesetzt; Nachmessung: nichts fällig.
+- 04:49 UTC auf der Seite (Version 20, quittiert).
+- **Beifund:** Zwei Artikel trugen ein erfundenes Kundenzitat («Lea S. aus Zürich», fünf Sterne) und Wirkversprechen → entfernt, Sicherung `dropship/reste-2212/zitate/`. 365 Artikel, alle Seiten, Kollektionen und Produkte abgesucht: sonst keines.
+- Nacharbeit: `um-50-franken` braucht mindestens 400 Zeichen Text, dann anbieten; `hautpflege-skincare` enthält eine Tonertrommel (Entwurf).
 
 ## 2026-12-23 🀄 Chinesische Sprachfassung war kaufbar (45 Produkte)
 Kinder-Smartwatches, Kameras, Massagegeräte, Spielkonsole: neben «Englisch/Ausland» stand «Chinesisch» zur Wahl (Menü, Ansage, Anleitung, Verpackung). Wer sie nimmt, reklamiert.
