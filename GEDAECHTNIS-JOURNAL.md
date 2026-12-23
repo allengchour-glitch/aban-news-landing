@@ -20,6 +20,11 @@
 
 
 
+## 2026-12-23 · 🖨️ #1070 (iPhone-Hülle «Selbst gestalten»): Printful-Entwurf trägt den Platzhalter
+CHF 35.41 bezahlt (15:15 UTC). Die Printful-App legte sofort einen Entwurf an, aber mit der Musterdatei «Dein Design» statt der Druckdatei des Kunden (die steht in den Bestelleigenschaften, 1392×2220, gleiche Grösse). Ohne Tausch würde das Muster gedruckt. Kosten USD 26.20, Status Entwurf, nichts bestätigt.
+**Lehre:** Bei jeder Selbst-gestalten-Bestellung vor der Freigabe das Vorschaubild im Printful-Entwurf ansehen. Der eigene Sync auf main liest nur (keine Freigabedatei) und ersetzt den App-Entwurf nicht. Druckdatei-Adressen und Kundenbilder nie ins Repo (öffentlich).
+Motiv zeigt eine bekannte Anime-Figur (Rechte Dritter): Printful kann es ablehnen; Entscheid beim Betreiber.
+
 ## 2026-12-23 · ⌚ 24 Uhren waren bei CJ Blutzucker-/Harnsäure-Geräte
 Der deutsche Text war sauber, erst der CJ-Name verriet es: 24 von 1'555 aktiven Uhren/Armbändern auf Entwurf (zurückgelesen), Tor-Regel `stoffwechselwerte` für Neuware. 155 mit Blutdruck/EKG im Namen bleiben aktiv, Bilder ungeprüft (Folgeaufgabe 53). Bericht `dropship/uhren-medizin-2312/BERICHT.md`.
 Ausserdem: vier Fortura-Mails «Neue Anmeldung» 13:24–13:25 = eigene Anmeldungen nach dem Containerwechsel. EAS verlangt Kollaborateur-Zugang zum Shop für IOSS → Entscheidkarte `eas_shopzugang` auf der Betreiber-Seite. **Betreiber 23.12.: «EAS Zugang geben»** = ja; Code und Antwortmail sind sein Schritt (Code nur in Shopify → Einstellungen → Benutzer → Sicherheit, Shopify-Hilfe geprüft). Danach: EAS-Antwort im Zoho lesen, nach der Annahme prüfen, ob EAS Produkte, Preise, Steuern oder Versand geändert hat. Betreiber 23.12. «weiterlaufen»: Meta-Autopilot-Kampagne CHF 28.12/Tag läuft weiter.

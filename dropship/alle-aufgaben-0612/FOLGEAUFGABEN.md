@@ -120,3 +120,5 @@ Gebaut und unabhängig geprüft (Workflow wf_1791d2f8-a2e, Stand siehe `BAU-ERGE
 35. **Hauptbild im Bestand:** Neuimporte vor dem 23.12. 10:40 UTC haben die Hauptbild-Regel nicht (~6 % mit Tabelle/Detail als erstem Bild). Mit freiem Gemini-Kontingent über besuchte Seiten laufen lassen, `hauptbildVor` benutzen, Reihenfolge sichern.
 
 53. **Blutdruck/EKG im CJ-Namen (23.12.):** 155 aktive Uhren/Armbänder heissen bei CJ «Blood Pressure» oder «ECG» (Liste `dropship/uhren-medizin-2312/treffer.json`, ohne die 24 Entwürfe). Titel und Text sind bereinigt; ungeprüft sind die Zusatzbilder. Bilder mit Blutdruck-/EKG-Versprechen entfernen, kein Sammel-Entwurf.
+
+54. **Selbst-gestalten-Bestellung in der Ampel (23.12., Fall #1070):** `bestell_ampel.py` meldet «KEIN CJ-Auftrag», obwohl Printful zuständig ist. Stattdessen den Printful-Stand zeigen und warnen, solange der Entwurf nicht die Druckdatei der Bestellung trägt (nur lesen, keine Dateiadresse ausgeben). Danach klären, wie der App-Entwurf und `printful_sync.mjs` (main) ohne Doppelauftrag zusammenarbeiten.
