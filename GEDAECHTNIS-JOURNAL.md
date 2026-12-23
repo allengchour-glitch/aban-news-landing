@@ -467,6 +467,9 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-23 🗂️ Index-Runde 23.12.
+- Run-ID `wf_ccb4d668-0e2` (04:41 UTC, `.claude/workflows/index-runde.js`). Haken 22.12.: keiner gesetzt; Nachmessung: nichts fällig.
+
 ## 2026-12-23 🀄 Chinesische Sprachfassung war kaufbar (45 Produkte)
 Kinder-Smartwatches, Kameras, Massagegeräte, Spielkonsole: neben «Englisch/Ausland» stand «Chinesisch» zur Wahl (Menü, Ansage, Anleitung, Verpackung). Wer sie nimmt, reklamiert.
 Zwillingsregel `automation/chinesische_fassung.py`: fällt nur weg, wenn dieselbe Ausführung fremdsprachig dasteht; zweisprachig, Farben («Chinesischrot») und Fassungen ohne
