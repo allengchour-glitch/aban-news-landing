@@ -22263,3 +22263,4 @@ gid://shopify/Product/16822749725063	117->0	Langarmshirt Dunkelblau aus Baumwoll
 gid://shopify/Product/16822778495367	36->0	Rückenfreies Wickelkleid mit langer Bleistiftrock
 gid://shopify/Product/16822778691975	164->0	Schwarzes Wickelkleid mit hohem Kragen
 gid://shopify/Product/15500948177281	60->0	Wasserdichte Outdoor-Wanderschuhe für Herren und Damen
+gid://shopify/Product/16823921049991	73->0	Herren Jeanshemd mit durchgehender Knopfleiste
