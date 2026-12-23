@@ -49,6 +49,8 @@
   #ov p{color:#b8a8d8;max-width:460px;margin:12px 0;line-height:1.5;font-size:.95rem}
   #ov .big{border:0;cursor:pointer;font-weight:900;font-size:1.1rem;padding:14px 38px;border-radius:14px;color:#140a20;margin:5px;
     background:#ffce8a;box-shadow:0 10px 34px rgba(201,139,255,.35);pointer-events:auto}
+  @media(max-width:600px){#ovChips .chip{display:none}} /* steht schon im Text, dafür passen die Knöpfe aufs erste Bild */
+  #ov{padding-bottom:58px!important} /* Platz für die feste Fusszeile */
   #ov .big.sec{background:rgba(20,14,32,.7);color:#e6d8ff;border:2px solid #6a4a9a;box-shadow:none;font-size:1rem;padding:11px 26px}
   #ov .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 16px}
   #ov .chip{background:rgba(255,255,255,.07);border:1px solid rgba(201,139,255,.3);border-radius:14px;padding:5px 12px;font-size:.78rem;font-weight:700;color:#cfc0ff}
@@ -84,9 +86,10 @@
   <div id="trialBrief"></div>
   <div class="chips" id="ovChips"><span class="chip">⤴ Doppelsprung</span><span class="chip">💎 Kristalle sammeln</span><span class="chip">🗿 Schockwellen überspringen</span><span class="chip">⚔️ Glühende Fäuste treffen</span></div>
   <button class="big" id="startBtn">Allein hinabsteigen ▶</button>
-  <button class="big" id="dCoopBtn" style="background:#ffb066;margin-top:8px">Zu zweit hinabsteigen</button>
-  <details style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85">Privaten Raum öffnen oder beitreten</summary>
+  <button class="big" data-zweit style="background:#ffb066;margin-top:8px" onclick="location.href='/spiele.html#zu=dungeon'">Zu zweit hinabsteigen</button>
+  <details data-zweit style="margin:6px auto;max-width:340px;text-align:center;color:#c8b8ff;font-size:.9rem"><summary style="cursor:pointer;opacity:.85;padding:8px">Mit Fremden oder Raum-Code</summary>
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <button class="big sec" id="dCoopBtn" style="margin:0;font-size:.9rem;padding:9px 13px">⚡ Mitspieler suchen</button>
       <button class="big sec" id="dHostBtn" style="margin:0;font-size:.9rem;padding:9px 13px">🏠 Raum erstellen</button>
       <input id="dCode" maxlength="4" placeholder="CODE" autocomplete="off" style="width:80px;text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:800;border-radius:8px;border:1px solid #4a3a70;background:rgba(255,255,255,.92);color:#212;padding:6px">
       <button class="big sec" id="dJoinBtn" style="margin:0;font-size:.9rem;padding:9px 13px">🚪 Beitreten</button>
@@ -100,9 +103,9 @@
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/mp.js?v=duo2"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=3"></script>
+<script src="/js/koop-wechsel.js?v=4"></script>
 <script src="/js/dungeon-trials/state.js?v=1c52bbf044bc"></script>
 <script src="/js/dungeon-trials/view.js?v=13b2c678b33b"></script>
 <script>
@@ -694,6 +697,7 @@ function finish(win){if(finish._done)return;finish._done=true;running=false;tria
   ov.querySelector("p").textContent="💎 "+gemN+" Kristalle · ❤️ "+Math.max(0,hearts)+" übrig · Score "+score+timeLine;
   var sb=document.getElementById("startBtn");sb.textContent=NETON?"Nochmal zusammen ▶":"Nochmal auf dieser Ebene ▶";sb.onclick=trialRetryRequest;
   document.getElementById("ovChips").textContent=TR.definitions[_dlv].rule;
+  document.querySelectorAll("[data-zweit]").forEach(function(e){e.style.display="none";});
   trialBrief();
   var box=sb.parentNode;
   if(STATION&&!document.getElementById("againBtn")){var ab=document.createElement("button");ab.id="againBtn";ab.className="big sec";ab.textContent="← Wildnis";ab.onclick=function(){stationPost("mini-back");};box.appendChild(ab);}

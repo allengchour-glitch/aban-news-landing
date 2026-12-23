@@ -69,8 +69,8 @@
   .entry-art{text-align:center;position:relative}.entry-art #templeCover{width:100%;height:245px;object-fit:cover;object-position:right center;border-radius:10px;margin:14px 0;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}.entry-art.has-cover svg{display:none}.edition,.eyebrow{font-size:9px;font-weight:800;letter-spacing:2.3px;color:var(--gold)}.entry-art svg{width:100%;max-height:307px;display:block}.art-caption{display:flex;gap:36px;justify-content:center;align-items:center;font-size:10px;font-weight:800;letter-spacing:3px;color:#f7b58b}.art-caption span:last-child{color:#9bd7e7}.art-caption i{color:var(--gold);font-style:normal;font-size:20px}#ov .art-motto{font:italic 15px Georgia,serif;margin:9px 0 0;color:#b3c1b5}
   #ov h1{font:normal clamp(39px,5.1vw,58px)/.98 Georgia,serif;color:var(--ink);text-shadow:none;letter-spacing:-1.5px;margin:11px 0 13px}#ov h1 em{font-weight:normal;color:var(--gold)}#ov p{font-size:12px;line-height:1.55;color:#b5c4ba;margin:7px 0 12px;max-width:380px}
   .element-pair{display:flex;gap:20px;font-size:10px;color:#b6c7be;margin:13px 0 18px}.element-pair span{flex:1}.element-pair b{display:block;font-size:12px;color:#ffc294;margin-bottom:3px}.element-pair span+span b{color:#a7dded}
-  #ov #tHostBtn{width:100%;margin:0;padding:12px 17px;min-height:44px;border-radius:7px;background:#c2e8d4;color:#142b23;font-size:13px;box-shadow:0 5px 22px #0003;text-align:left}#tHostBtn span{float:right;font-size:17px}
-  .join-row{display:flex;gap:8px;margin-top:9px}.join-row input{width:0;flex:1;min-height:43px;letter-spacing:2px;font-size:11px;font-weight:700;background:#0a1513;border:1px solid #3c5147;border-radius:6px;padding:10px 12px;color:#ecf2dc;text-transform:uppercase}#ov #tJoinBtn{margin:0;font-size:12px;padding:9px 17px;border:1px solid #526658;border-radius:6px;color:#d7e5d8}
+  #ov .haupt{width:100%;margin:0;padding:12px 17px;min-height:44px;border-radius:7px;background:#c2e8d4;color:#142b23;font-size:13px;box-shadow:0 5px 22px #0003;text-align:left}#ov .haupt span{float:right;font-size:17px}#andereWege summary{cursor:pointer;padding:9px 0;font-size:12px;color:#bbcfc1}
+  .join-row{display:flex;gap:8px;margin-top:9px}.join-row input{width:0;flex:1;min-height:43px;letter-spacing:2px;font-size:11px;font-weight:700;background:#0a1513;border:1px solid #3c5147;border-radius:6px;padding:10px 12px;color:#ecf2dc;text-transform:uppercase}#ov .join-row .ghost{margin:0;font-size:12px;padding:9px 17px;border:1px solid #526658;border-radius:6px;color:#d7e5d8}
   #coopStatus{font-size:11px;line-height:1.4;min-height:0;margin:8px 0;color:#d8bd8b}#ov #cancelCoop{font-size:12px;margin:0;padding:9px 15px}#invitePanel{margin-top:11px;border:1px solid #59725d;background:#1c322a;padding:10px 12px;border-radius:6px}#invitePanel>span{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}#inviteCode{font-size:24px;letter-spacing:7px;color:#fff0c6}#copyInvite{float:right;border:1px solid #638570;background:transparent;color:#d6f1df;padding:9px;border-radius:5px;font-size:11px;cursor:pointer}#ov #invitePanel p{font-size:10px;margin:4px 0 0}
   .entry-alternatives{display:flex;align-items:center;justify-content:center;gap:9px;color:#4e6257;margin-top:12px}.entry-alternatives button{font-size:11px;background:none;border:0;color:#bbcfc1;cursor:pointer;min-height:36px;text-decoration:underline;text-underline-offset:4px}.entry-foot{border-top:1px solid #30433a;margin-top:9px;padding-top:12px;font-size:10px;line-height:1.7;color:#839e8f}
   #hud{display:none}body.playing #hud{display:block}#topBar{top:14px;left:16px;gap:6px;font-size:11px}#roomTag{top:14px;background:#101e1bef;border:1px solid #69735a;color:#e5d5af;font-size:12px;padding:7px 15px;border-radius:7px}#coopTag{top:53px;font-size:10px;padding:4px 10px;background:#0d201ce8;color:#d8e8db}#stationBack{top:12px;right:12px;border:1px solid #53665d;border-radius:6px;background:#14231ff2;color:#d3e4d9;font-size:11px;min-height:36px}#soundBtn{position:fixed;z-index:30;right:100px;top:12px;width:36px;height:36px;border-radius:6px;border:1px solid #53665d;background:#14231ff2;color:#d3e4d9;cursor:pointer}
@@ -87,6 +87,8 @@
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
 
+  .frei:not(.playing) #stationBack,.frei:not(.playing) #soundBtn{display:none}
+  @media(pointer:coarse){#pauseBtn,#soundBtn,#stationBack{min-width:44px;min-height:44px}}
   #ov{display:block}.entry-shell{margin:0 auto;min-height:calc(100dvh - 62px)}
   #ov.result{display:block!important}#ov.result .entry-alternatives{display:block;margin-top:20px}#ov.result .entry-alternatives>span,#ov.result .entry-foot{display:none}#ov.result #startBtn{width:100%;min-height:46px;border-radius:7px;background:#c2e8d4;color:#142b23;font-size:13px;font-weight:800;text-decoration:none}
   @media(max-width:650px){.entry-shell{min-height:0}}
@@ -150,12 +152,15 @@
       <h1 id="entryTitle">Tempel<br><em>der Zwei</em></h1>
       <p id="entryDescription">Entfacht ein uraltes Herz. Öffnet Tore zusammen, verbindet eure Kräfte und überlistet den Wächter.</p>
       <div class="element-pair"><span><b>🔥 Ember</b> verbrennt Ranken</span><span><b>💧 Aqua</b> erweckt Pflanzen</span></div>
-      <button class="big" id="tHostBtn">Gemeinsam starten <span>→</span></button>
-      <div class="join-row"><label class="sr-only" for="tCode">Raumcode mit vier Buchstaben</label><input id="tCode" type="text" maxlength="4" placeholder="RAUMCODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="ghost" id="tJoinBtn">Beitreten</button></div>
+      <button class="big haupt" data-zweit type="button" onclick="location.href='/spiele.html#zu=zusammen'">Zu zweit spielen <span>→</span></button>
+      <div class="entry-alternatives"><button id="startBtn">Solo mit Figurenwechsel</button></div>
       <div id="invitePanel" hidden><span>DEIN RAUMCODE</span><strong id="inviteCode"></strong><button id="copyInvite" type="button">Link kopieren</button><p>Teile den Code oder Link. Du spielst Ember, dein Gast Aqua.</p></div>
       <div id="coopStatus" role="status" aria-live="polite"></div>
       <button class="ghost" id="cancelCoop" style="display:none">Suche abbrechen</button>
-      <div class="entry-alternatives"><button id="coopBtn">Mitspieler suchen</button><span>·</span><button id="startBtn">Solo mit Figurenwechsel</button></div>
+      <details id="andereWege" data-zweit><summary>Mit Fremden oder Raumcode</summary>
+        <div class="join-row"><button class="ghost" id="tHostBtn">Raum öffnen</button><button class="ghost" id="coopBtn">Mitspieler suchen</button></div>
+        <div class="join-row"><label class="sr-only" for="tCode">Raumcode mit vier Buchstaben</label><input id="tCode" type="text" maxlength="4" placeholder="RAUMCODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="ghost" id="tJoinBtn">Beitreten</button></div>
+      </details>
       <p><a href="/tempel-kampagne.html" style="color:#f2d49c;font-weight:700">Neu: Die Kampagne mit 25 Leveln und fünf Wächtern</a></p>
       <div class="entry-foot">WASD / Pfeile · E Aktion · Q Wechsel<br>Am Handy: bewegen mit dem linken Daumen</div>
     </section>
@@ -173,9 +178,9 @@
 <script src="/js/tempel-zwei/props.js?v=a963faa848f8"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/mp.js?v=duo2"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=3"></script>
+<script src="/js/koop-wechsel.js?v=4"></script>
 <script>
 (function(){
 "use strict";
@@ -184,7 +189,7 @@ var TEMPEL_GAME="tempel3"; // Neues Fortschrittsprotokoll: keine Mischung mit al
 function stationPost(m){try{window.parent.postMessage(typeof m==="string"?m:JSON.stringify(m),"*");}catch(e){}}
 function backToWildnis(){if(STATION)stationPost("mini-back");else location.href="/spiele.html";}
 document.getElementById("stationBack").onclick=backToWildnis;
-if(!STATION)document.getElementById("stationBack").textContent="‹ Spiele";
+if(!STATION){document.getElementById("stationBack").textContent="‹ Spiele";document.body.classList.add("frei");} /* auf der Startkarte stehen «‹ Spiele» und der Ton schon */
 var cover=document.getElementById("templeCover");function revealCover(){if(cover.naturalWidth){cover.hidden=false;cover.parentNode.classList.add("has-cover");}}cover.addEventListener("load",revealCover);revealCover();
 var reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var muted=false;
@@ -619,9 +624,9 @@ function winGame(fromNet,teamSecs){if(won)return;if(paused)togglePause();documen
     ov.classList.add("result");ov.querySelector("h1").textContent="Tempel gemeistert!";
     document.querySelector(".eyebrow").textContent="VIER SIEGEL · EIN TEAM";
     document.querySelector(".element-pair").textContent="Ember & Aqua — das Herz des Tempels erwacht.";
-    ["tHostBtn","tJoinBtn","tCode","invitePanel","cancelCoop"].forEach(function(id){document.getElementById(id).hidden=true;});
+    ["invitePanel","cancelCoop"].forEach(function(id){document.getElementById(id).hidden=true;});
+    document.querySelectorAll("[data-zweit]").forEach(function(e){e.hidden=true;});
     ov.querySelector("#entryDescription").innerHTML="💎 "+gemN+"/7 Kristalle · ⏱️ "+secs+"s · <b>Score "+score+"</b>"+(isRecord?'<br><span style="color:#ffd166">🥇 Neuer Rekord!</span>':(best?'<br><span style="color:#8adfc0">Bestwert: '+best+'</span>':''));
-    var cb=document.getElementById("coopBtn");if(cb)cb.style.display="none";
     var sb2=document.getElementById("startBtn");sb2.style.display="block";sb2.textContent=STATION?"← Zurück zur Wildnis":"Nochmal spielen →";
     sb2.onclick=function(){if(STATION)stationPost("mini-back");else{var u=new URL(location.href);u.searchParams.delete("raum");location.href=u.href;}};},2200);}
 function start(coop){if(!coop&&coopWait){hint("⏳ Koop-Suche läuft — warte auf Partner");return;} /* kein Solo-Start während Matchmaking */

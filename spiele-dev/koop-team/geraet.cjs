@@ -12,6 +12,9 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
     if (spielname && !localStorage.getItem("abanArcade")) localStorage.setItem("abanArcade", JSON.stringify({ name: spielname }));
     navigator.share = (d) => ((window.__geteilt = d), Promise.resolve());
     let Echt;
+    // Zählt, was vom Spiel des Partners ankommt (Umschlag aus js/koop-wechsel.js).
+    window.__spielpost = 0;
+    const zaehlen = (c) => c?.on("data", (d) => d?.t === "__aban_pair1" && d.op === "play" && window.__spielpost++);
     Object.defineProperty(window, "Peer", {
       configurable: true,
       get: () => Echt,
@@ -19,6 +22,12 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
         Echt = class extends v {
           constructor(id, o) {
             super(id, { ...o, host: location.hostname, port: +location.port, secure: false, path: "/m" + (o?.host === "peerjs.92k.de" ? 1 : 0) + "/", config: { iceServers: [] } });
+            this.on("connection", zaehlen);
+          }
+          connect(...a) {
+            const c = super.connect(...a);
+            zaehlen(c);
+            return c;
           }
         };
       },
@@ -60,6 +69,7 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
       await g.p.waitForFunction((k) => (window.KoopRaum?.spiel || "") === k, key, { timeout: ms, polling: 50 });
       return Date.now() - t;
     },
+    spielpost: () => g.p.evaluate(() => window.__spielpost),
     rahmen: () => g.p.frames().find((f) => /[?&]duo=1/.test(f.url())),
   };
   return g;

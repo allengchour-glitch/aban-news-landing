@@ -21,6 +21,9 @@
         .menu-screen .hero-copy h1{font-size:min(20vw,92px)}
         .menu-screen .hero-copy{padding-top:clamp(80px,13vh,140px)}
       }
+      .mode-picker select{width:min(100%,86vw)}
+      #andereWege{margin-top:14px;max-width:420px}
+      #andereWege summary{cursor:pointer;padding:11px 0;font-size:14px;color:#c9d6e2}
     </style>
     <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
     <script src="/js/arcade.js?v=2212"></script>
@@ -88,11 +91,18 @@
         </label>
         <div class="hero-actions">
           <button type="button" id="trainingBtn" class="primary">Allein fliegen <span>→</span></button>
+          <button type="button" class="secondary" data-zweit onclick="location.href='/spiele.html#zu=flug'">
+            Zu zweit fliegen <span>→</span>
+          </button>
+        </div>
+        <details id="andereWege" data-zweit>
+        <summary>Mit Fremden oder Raumcode</summary>
+        <div class="hero-actions">
           <button type="button" id="findBtn" class="secondary">
             Mitspieler finden <span>→</span>
           </button>
-          <button type="button" id="hostBtn" class="primary">
-            Freunde einladen <span>→</span></button
+          <button type="button" id="hostBtn" class="secondary">
+            Raum öffnen <span>→</span></button
           ><button type="button" id="joinToggle" class="secondary">
             Raum beitreten <span>＋</span>
           </button>
@@ -113,6 +123,11 @@
             /><button class="primary" type="submit">Beitreten →</button>
           </div>
         </form>
+        </details>
+        <script>
+          // Alte Einladungslinks tragen den Raumcode: dann das Feld gleich zeigen.
+          if (/[?&]room=/.test(location.search)) document.getElementById("andereWege").open = true;
+        </script>
         <button type="button" id="hangarBtn" class="text-btn">
           Dein Pilot · <span id="pilotRank">Rang 1</span> →
         </button>
@@ -482,9 +497,9 @@
     <script src="/js/vendor/three.min.js"></script>
     <script src="/js/vendor/peerjs.min.js"></script>
     <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/mp.js?v=duo2"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=3"></script>
+<script src="/js/koop-wechsel.js?v=4"></script>
     <script type="module" src="/js/neon-flug/flight.mjs?v=595af1b724d9"></script>
   </body>
 </html>

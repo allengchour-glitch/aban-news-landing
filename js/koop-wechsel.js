@@ -38,6 +38,10 @@
     parent !== window &&
     new URLSearchParams(location.search).get("duo") === "1"
   ) {
+    // Der Raum steht schon: die Wege zu zweit auf der Startkarte wären hier überflüssig.
+    const css = document.createElement("style");
+    css.textContent = "[data-zweit]{display:none!important}";
+    document.head.append(css);
     // DOMContentLoaded wartet auf die Spielmodule, nicht auf sämtliche Bilder.
     document.addEventListener(
       "DOMContentLoaded",

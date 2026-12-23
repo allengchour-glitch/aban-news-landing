@@ -31,6 +31,7 @@ async function cross(p, z) {
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto("http://localhost:8120/neon-zusammen.html?mp=local");
   await wait(p, () => window.__zs);
+  await p.locator("#andereWege").evaluate((e) => (e.open = true));
   await p.click("#tHostBtn");
   await p.click("#copyInvite");
   const link = await p.evaluate(() => navigator.clipboard.readText());

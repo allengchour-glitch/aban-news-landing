@@ -4,7 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.MIX_BASE||'http://127.0.0.1:8184',out=process.env.MIX_OUT||'/tmp/mix-arena-qa';
 const checks=[],errors=[];function check(name,ok){checks.push({name,ok:!!ok});assert(ok,name);}
 const key='aban_mix_arena_v2';
-(async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:'/tmp/aban-browsers/chromium-1255/chrome-linux64/chrome',args:['--no-sandbox']});
+(async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.PW_CHROME,args:['--no-sandbox']});
 try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/minispiele/');
  check('Ein gemeinsames Arena-Spiel',await p.locator('.intro h1').innerText()==='Kleine Spiele.\nGroßes Finale.');check('Trainingskatalog bleibt anfangs geschlossen',await p.locator('#grid a:visible').count()===0);

@@ -50,6 +50,8 @@ canvas{display:block}
 .overlay p{color:#c7cbe6;max-width:360px;margin:.5rem 0;font-size:1rem;line-height:1.5}
 .tag{font-size:.72rem;letter-spacing:3px;color:#7e88c0;text-transform:uppercase;margin-bottom:6px}
 .btn{margin-top:8px;border:0;cursor:pointer;font-weight:800;font-size:1.02rem;padding:13px 28px;border-radius:14px;color:#06070f;background:linear-gradient(90deg,#5ef2ff,#b98bff);box-shadow:0 8px 30px rgba(94,242,255,.35)}
+.mehr{max-width:360px;width:100%;margin-top:10px;font-size:.9rem;text-align:center}
+.mehr summary{cursor:pointer;color:#9fb2ff;font-weight:700;padding:10px}
 .btn.ghost{background:transparent;color:#9fb2ff;border:1px solid #3a4170;box-shadow:none;font-size:.9rem;padding:10px 20px}
 #ups{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;margin-top:10px}
 .up{cursor:pointer;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#141a3a,#0c1024);border:1px solid #2a3170;border-radius:14px;padding:12px 14px;text-align:left;color:#e6e9ff;font-weight:700;font-size:1rem;transition:transform .13s,border-color .13s,box-shadow .13s;animation:upIn .38s cubic-bezier(.2,.9,.3,1.2) both}
@@ -156,28 +158,27 @@ canvas{display:block}
     <input id="nameInput" maxlength="12" placeholder="Spieler" autocomplete="off" spellcheck="false"
       style="width:220px;max-width:80vw;text-align:center;padding:11px 14px;border-radius:14px;border:1px solid #3a4170;background:#10142b;color:#e6e9ff;font-size:1.05rem;font-weight:700;outline:none">
   </div>
-  <button class="btn" id="startBtn">Solo starten ▶</button>
-  <button class="btn ghost" id="dailyBtn">🗓️ Tages-Challenge</button>
-  <div id="coopBox" style="margin-top:12px;max-width:360px;width:100%;font-size:.9rem;border:1px solid #2a3170;border-radius:14px;padding:10px;background:rgba(10,13,30,.5)">
-    <div style="font-weight:800;color:#9fb2ff;margin-bottom:6px">🌐 Online-Koop — zu zweit gegen die Schwärme</div>
-    <button class="btn" id="mpOpenBtn" style="margin-top:0;width:100%;max-width:340px;font-size:1.02rem;background:linear-gradient(135deg,#5ee0a0,#2fb8ff);color:#08131c" title="Ohne Code — findet automatisch einen Mitspieler oder öffnet einen Raum">🌍 Sofort zusammen spielen — 1 Tipp, ohne Code</button>
-    <details style="margin-top:8px">
-      <summary style="cursor:pointer;color:#9fb2ff;font-weight:700;font-size:.86rem">👥 Mit Freunden per Code spielen</summary>
-      <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap">
-        <button class="btn ghost" id="mpMakeBtn" style="margin-top:0">🎲 Raum erstellen</button>
-        <input id="mpCodeIn" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Raum-Code"
-          style="width:118px;text-align:center;padding:10px;border-radius:14px;border:1px solid #3a4170;background:#10142b;color:#eaf0ff;font-size:16px;font-weight:900;letter-spacing:4px;text-transform:uppercase;outline:none">
-        <button class="btn ghost" id="mpGoBtn" style="margin-top:0">Beitreten ▶</button>
-      </div>
-    </details>
-    <div id="mpState" style="margin-top:8px;color:#c7cbe6;font-size:.88rem;line-height:1.45"></div>
-    <label style="cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:#c7cbe6;font-weight:700;margin-top:10px"><input type="checkbox" id="aiChk" style="width:18px;height:18px;accent-color:#5ef2ff"> 🤖 KI-Partner (Solo mit Bot)</label>
-  </div>
+  <button class="btn" id="startBtn">Allein spielen ▶</button>
+  <label style="cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:#c7cbe6;font-weight:700;font-size:.9rem;margin-top:8px;min-height:32px"><input type="checkbox" id="aiChk" style="width:18px;height:18px;accent-color:#5ef2ff"> 🤖 mit KI-Partner</label>
+  <button class="btn" data-zweit style="background:linear-gradient(135deg,#5ee0a0,#2fb8ff);color:#08131c" onclick="location.href='/spiele.html#zu=survivor'">Zu zweit spielen</button>
+  <div id="mpState" style="margin-top:8px;color:#c7cbe6;font-size:.88rem;line-height:1.45"></div>
   <div id="best"></div>
   <div id="welcome" style="margin-top:6px;font-size:.9rem;color:#c7cbe6"></div>
+  <details class="mehr"><summary>Figur, Ausrüstung, Tages-Challenge</summary>
+    <button class="btn ghost" id="dailyBtn">🗓️ Tages-Challenge</button>
+    <div id="chars" style="margin-top:12px"></div>
+    <div id="shop" style="margin-top:14px"></div>
+  </details>
+  <details class="mehr" id="coopBox" data-zweit><summary>Mit Fremden oder Raum-Code</summary>
+    <button class="btn ghost" id="mpOpenBtn" title="Ohne Code: findet automatisch einen Mitspieler oder öffnet einen Raum">🌍 Mitspieler suchen</button>
+    <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap">
+      <button class="btn ghost" id="mpMakeBtn" style="margin-top:0">🎲 Raum erstellen</button>
+      <input id="mpCodeIn" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Raum-Code"
+        style="width:118px;text-align:center;padding:10px;border-radius:14px;border:1px solid #3a4170;background:#10142b;color:#eaf0ff;font-size:16px;font-weight:900;letter-spacing:4px;text-transform:uppercase;outline:none">
+      <button class="btn ghost" id="mpGoBtn" style="margin-top:0">Beitreten ▶</button>
+    </div>
+  </details>
   <div id="startLb" style="margin-top:8px;font-size:.85rem;color:#c7cbe6;line-height:1.5"></div>
-  <div id="chars" style="margin-top:12px;max-width:360px;width:100%;font-size:.9rem"></div>
-  <div id="shop" style="margin-top:14px;max-width:360px;width:100%;font-size:.9rem"></div>
   <div class="small">Kein Download · <a href="/spiele.html">mehr Spiele</a></div>
 </div>
 
@@ -236,9 +237,9 @@ canvas{display:block}
 <script src="/js/arcade.js?v=2212"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/mp.js?v=duo2"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=3"></script>
+<script src="/js/koop-wechsel.js?v=4"></script>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script>/* 🚑 Robust-Loader: r128-FileLoader (Stream-Reader) scheitert auf manchen Geraeten hinter dem
@@ -2432,6 +2433,7 @@ window.__ns.gfx=function(){ /* Phase-4-Debug: Modell-/Textur-Status */
 reset(); showBest(); renderShop(); renderChars();
 // Namensfeld: live-Gruß beim Tippen, Enter startet direkt
 (function(){var ni=document.getElementById("nameInput");if(!ni)return;
+  if(window.AbanArcade&&AbanArcade.profile().name)document.getElementById("nameWrap").style.display="none"; /* Name kommt aus dem Profil */
   ni.addEventListener("input",nsRefreshWelcome);
   ni.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();dailyMode=false;start();}});})();
 requestAnimationFrame(loop);

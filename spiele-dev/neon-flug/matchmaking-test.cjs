@@ -37,6 +37,7 @@ const fs = require("fs"),
       .locator("#hangar button[data-close]")
       .filter({ hasText: "Ausrüstung" })
       .click();
+    await a.locator("#andereWege").evaluate((e) => (e.open = true));
     await a.locator("#findBtn").click();
     await a.locator("#publicHostBtn").click();
     await d.goto(base);
@@ -47,6 +48,7 @@ const fs = require("fs"),
       .locator("#hangar button[data-close]")
       .filter({ hasText: "Ausrüstung" })
       .click();
+    await d.locator("#andereWege").evaluate((e) => (e.open = true));
     await d.locator("#findBtn").click();
     await d.locator(".room-item button").first().waitFor();
     check(
@@ -65,6 +67,7 @@ const fs = require("fs"),
       await d.evaluate(() => window.__flight.role().connected),
     );
     await spectator.goto(base);
+    await spectator.locator("#andereWege").evaluate((e) => (e.open = true));
     await spectator.locator("#findBtn").click();
     await spectator.locator(".room-item button").first().waitFor();
     check(
@@ -115,7 +118,9 @@ const fs = require("fs"),
     );
     check(
       "Noch gesperrtes Modul bleibt gesperrt",
-      await d.locator("#pilotModule option[value=anchor]").isDisabled(),
+      await d
+        .locator("#pilotModule option[value=anchor]")
+        .evaluate((o) => o.disabled),
     );
     await d.locator("#pilotModule").selectOption("capacitor");
     await d
