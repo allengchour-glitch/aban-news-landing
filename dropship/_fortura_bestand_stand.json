@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-22T15:29Z",
- "feed_hash": "228523564340",
+ "stand": "2026-12-23T15:21Z",
+ "feed_hash": "dca096c4f2de",
  "spalte": "Lagerbestand Fortura",
  "puffer": 1,
  "varianten": 8416,
- "geaendert": 253,
+ "geaendert": 307,
  "offen": 0,
- "unveraendert": 8163,
- "verkaufbar_nach_lauf": 4343
+ "unveraendert": 8109,
+ "verkaufbar_nach_lauf": 4319
 }
