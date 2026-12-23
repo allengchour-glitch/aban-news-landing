@@ -130,7 +130,7 @@ const FAELLE = {
   },
   async ablehnen({ browser, url }) {
     const { a, b } = await paar(browser, url);
-    await a.starte("dungeon");
+    await a.starte("flug");
     await imDialog(b, "Nicht jetzt").tap();
     await a.p.waitForFunction(() => /abgebrochen/.test(document.getElementById("koopWechsel").shadowRoot.querySelector("dialog").innerText));
     assert.equal(await dialog(b), "");

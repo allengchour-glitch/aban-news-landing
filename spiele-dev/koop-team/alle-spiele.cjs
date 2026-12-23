@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { starten } = require("./server.cjs");
 const { starteBrowser, paar } = require("./geraet.cjs");
-const GROSS = ["traumhaus", "flug", "dungeon", "survivor", "tempel", "zusammen", "lebenspfad"];
+const GROSS = ["traumhaus", "flug", "survivor", "tempel", "zusammen", "lebenspfad"];
 const BILDER = process.env.BILDER;
 
 function minispiele() {

@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { starten } = require("./server.cjs");
 const { starteBrowser, paar } = require("./geraet.cjs");
-const SPIELE = (process.env.SPIELE || "zusammen,survivor,dungeon,flug,lebenspfad").split(",");
+const SPIELE = (process.env.SPIELE || "zusammen,survivor,flug,lebenspfad").split(",");
 const LAGEN = (process.env.LAGEN || "390x844,360x640,844x390,740x360").split(",").map((l) => l.split("x").map(Number));
 const { BILDER, FASSUNG } = process.env;
 // Bis das Spiel wirklich läuft: Einführungen wegtippen, Level wählen.

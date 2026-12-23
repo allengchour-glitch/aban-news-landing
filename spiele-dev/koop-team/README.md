@@ -24,7 +24,7 @@ Wer allein spielen will, tippt im Fenster «Lieber allein spielen» an.
 | `minispiele/online.html` | alte Adresse, leitet auf `/spiele.html#zu=<spiel>` weiter |
 
 `/spiele.html#zu=<spiel>` öffnet das Feld und startet das Spiel, sobald beide verbunden sind. Gültig sind
-`lebenspfad`, `traumhaus`, `flug`, `dungeon`, `survivor`, `tempel`, `zusammen`, `minis` und jeder Name aus
+`lebenspfad`, `traumhaus`, `flug`, `survivor`, `tempel`, `zusammen`, `minis` und jeder Name aus
 `js/minispiele-mix/catalog.js`. Die Startkarten der Spiele verlinken so.
 
 ## Ein neues Spiel aufnehmen
@@ -60,7 +60,7 @@ Bild / Bildmitte):
 | Survivor | 37 % / 28 % | 11 % / 0 % | 45 % / 50 % | 14 % / 0 % |
 | Lebenspfad | 34 % / 15 % | 27 % / 5 % | 37 % / 27 % | 28 % / 16 % |
 
-Dungeon und Flug waren schon ruhig (unter 25 % und unter 11 %). Minispiele sind für Hochformat gebaut, quer steht das
+Flug war schon ruhig (unter 11 %). Neon Dungeon wurde mit umgebaut und danach archiviert. Minispiele sind für Hochformat gebaut, quer steht das
 kleinere Feld in der Mitte mit dem Hinweis «Hochkant ist das Spielfeld grösser».
 
 **Sprechen geht im gemeinsamen Spiel nicht.** Lebenspfad und Traumhaus haben einen Sprachkanal, aber nur in ihrem
@@ -105,8 +105,8 @@ Geprüfte Wege zu einem neuen Server:
 ```
 export PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright   # nur in der Cloud-Sitzung nötig
 node spiele-dev/koop-team/team-test.cjs       # 18 Fälle, rund 70 s
-node spiele-dev/koop-team/alle-spiele.cjs     # 27 Spiele auf zwei Geräten, rund 90 s
-node spiele-dev/koop-team/layout.cjs          # fünf Spiele hochkant und quer: nichts überdeckt sich, der Ausgang geht
+node spiele-dev/koop-team/alle-spiele.cjs     # 26 Spiele auf zwei Geräten, rund 90 s
+node spiele-dev/koop-team/layout.cjs          # vier Spiele hochkant und quer: nichts überdeckt sich, der Ausgang geht
 FASSUNG=<commit> node spiele-dev/koop-team/layout.cjs   # dieselbe Messung an einer alten Fassung
 ECHT=1 BASIS=https://abannews.com FALL=link,neuladen,mittenNeuladen,wiederkommen node spiele-dev/koop-team/team-test.cjs   # live
 ```

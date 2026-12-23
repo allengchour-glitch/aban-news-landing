@@ -7,7 +7,6 @@
     lebenspfad: ["Lebenspfad", null, null, null, "🎲"],
     traumhaus: ["Traumhaus", "hostBtn", "mpCode", "joinBtn", "🏡"],
     flug: ["Neon-Flug", "hostBtn", "roomInput", "joinForm", "✈"],
-    dungeon: ["Neon Dungeon", "dHostBtn", "dCode", "dJoinBtn", "♜"],
     survivor: ["Neon Survivor", "mpMakeBtn", "mpCodeIn", "mpGoBtn", "⚔"],
     tempel: ["Tempel der Zwei", "bRaum", "codeFeld", "beitritt", "◇"],
     zusammen: ["Tempel der Zwei · Klassiker", "tHostBtn", "tCode", "tJoinBtn", "◇"],

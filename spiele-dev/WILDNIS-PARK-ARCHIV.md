@@ -1,4 +1,4 @@
-# Neon Wildnis und Neon-Park: Archiv
+# Neon Wildnis, Neon-Park und Neon Dungeon: Archiv
 
 **Besitzer am 22.12.2026: «neon wildnis löschen odrr archivueren» und «neon park archivieren».**
 Gewählt wurde für beide das Archiv, weil es sich zurücknehmen lässt. Beide Spiele werden nicht
@@ -16,9 +16,16 @@ weiterentwickelt, bis der Besitzer sie wieder aufnimmt.
 
 Die Wildnis war seit Juli der Eingang für fünf andere Spiele: Neon Jump, Prisma Rallye, Neon Survivor,
 Neon Realm und Neon Dungeon leiteten jeden Direktbesuch dorthin. Diese Umleitungen sind weg. Alle fünf
-öffnen unter ihrer eigenen Adresse, tragen ihren eigenen Canonical und dürfen in den Google-Index.
+öffnen unter ihrer eigenen Adresse und tragen ihren eigenen Canonical; bis auf Neon Dungeon dürfen sie in den Google-Index.
 Alte Links mit `?station=1` funktionieren weiter. Als Station im Rahmen der Wildnis (`iframe`) laufen
 die Spiele unverändert; diesen Code nicht entfernen, solange die Wildnis zurückkommen kann.
+
+## Neon Dungeon (seit 23.12.2026)
+
+Der Besitzer schickte ein Bild des Spiels mit «das kann man löschen sieht scheisse aus». Auslegung (nicht bestätigt):
+das ganze Spiel, umkehrbar wie die zwei anderen. Karte, Titelbild und Knopf auf `spiele.html`, der Eintrag in `games`
+von `js/koop-wechsel.js`, das Muster in `js/arcade-team.js` und die Zeile in `sitemap.xml` sind weg, die Seite trägt
+`noindex`. Unter `/neon-dungeon.html` bleibt es spielbar, zu zweit nur noch mit Raumcode.
 
 ## Offene Punkte, falls es weitergeht
 

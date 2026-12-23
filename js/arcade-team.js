@@ -19,7 +19,7 @@
     [/^\/lebenspfad(\.html)?$/, "lebenspfad"],
     [/^\/traumhaus(\.html)?$/, "traumhaus"],
     [/^\/tempel-kampagne(\.html)?$/, "tempel"],
-    [/^\/neon-(flug|dungeon|survivor)(\.html)?$/, ""],
+    [/^\/neon-(flug|survivor)(\.html)?$/, ""],
     [/^\/minispiele\/?(index\.html)?$/, "minis"],
   ];
 

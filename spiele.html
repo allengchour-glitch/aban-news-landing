@@ -311,7 +311,6 @@ footer a{color:var(--purple);text-decoration:none}
     </div>
     <nav class="program" aria-label="Spiel im Titelbild">
       <button type="button" aria-pressed="true">Tempel</button>
-      <button type="button" aria-pressed="false">Dungeon</button>
       <button type="button" aria-pressed="false">Arena</button>
       <button type="button" aria-pressed="false">Rallye</button>
     </nav>
@@ -321,7 +320,6 @@ footer a{color:var(--purple);text-decoration:none}
     const buttons = document.querySelectorAll(".program button");
     const entries = [
       ["/tempel-kampagne.html","/assets/tempel-zwei/cover-v1.webp","Tempel der Zwei","Kampagne · Solo oder zu zweit","Ember trägt das Feuer, Aqua das Wasser. Öffnet einander 25 Level lang den Weg und überlistet fünf Wächter.","Zum Tempel"],
-      ["/neon-dungeon.html","/assets/arcade/neon-dungeon.svg","Katakomben","Abenteuer · 1–2 Spieler","Hinter dem Tor wartet der Koloss. Springt über seine Steinwellen und nutzt die kurze Pause für einen Treffer.","Hinabsteigen"],
       ["/neon-survivor.html","/assets/arcade/neon-survivor.svg","Nexus-Wacht","Verteidigung · 1–2 Spieler","Beschützt den Reaktor vor den Wellen. Steckt euren Schrott in Mauern oder Waffen, bis der Nexus selbst erscheint.","Zum Reaktor"],
       ["/neon-racer.html","/assets/arcade/neon-racer.svg","Prisma Rallye","Zeitfahren · Solo","Schalte im richtigen Moment die Polarität um. Jedes passende Tor bringt dir Schub für die nächste Kurve.","An den Start"]
     ];
@@ -348,7 +346,7 @@ footer a{color:var(--purple);text-decoration:none}
   (function(){
     try{ /* 🩹 Schwarm-P3: kaputtes JSON darf den Klick-Recorder nicht verhindern */
       var L=JSON.parse(localStorage.getItem("aban_last_game")||"null");
-      if(L&&/neon-(wildnis|park)/.test(L.href))L=null; /* archiviert, siehe Archivzeile unten */
+      if(L&&/neon-(wildnis|park|dungeon)/.test(L.href))L=null; /* archiviert, siehe Archivzeile unten */
       if(L&&L.href&&L.name){document.getElementById("contName").textContent=L.name;
         document.getElementById("contLink").href=L.href;document.getElementById("contBar").style.display="block";}
     }catch(e){try{localStorage.removeItem("aban_last_game");}catch(_){}}
@@ -507,14 +505,6 @@ footer a{color:var(--purple);text-decoration:none}
       <div class="emo">⚡</div><span class="tag">Solo oder Online-Koop · Basisverteidigung</span>
       <h2>Nexus-Wacht · Arena</h2><p>Beschützt euren Reaktor, weicht Gegnerwellen aus und entwickelt eure Waffen. Investiert Schrott in Reparaturen oder Verteidigung, bis der Nexus zum letzten Kampf erscheint.</p><span class="rec" data-best="ns_best" data-icon="⚔️" data-prefix="Überlebt: " data-suffix=" s" data-chip="⚔️ Arena · # s"></span><span class="play">Reaktor verteidigen</span>
     </a>
-    <a class="card" href="/neon-dungeon.html" style="--c:#d8b7ee">
-      <img class="print" src="/assets/arcade/neon-dungeon.svg" alt="" width="1000" height="480" loading="lazy">
-      <div class="emo">🏰</div><span class="tag">Solo oder Online-Koop · Drei Bossprüfungen</span>
-      <h2>Katakomben des Koloss</h2><p>Überwinde den Fackel-Parcours und lies die Angriffe des Koloss: Steinwellen, gerichteter Frost und sichere Lava-Zonen verlangen unterschiedliche Antworten.</p><span class="play">In die Katakomben</span>
-    </a>
-
-
-
     <a class="card" href="/neon-realm.html" style="--c:#dcbdff">
       <img class="print" src="/assets/arcade/neon-realm.svg" alt="" width="1000" height="480" loading="lazy">
       <span class="tag">Rollenspiel · Solo</span><h2>Neon Realm</h2>
@@ -543,7 +533,7 @@ footer a{color:var(--purple);text-decoration:none}
 
 
   </details>
-  <p class="archivzeile">Im Archiv, ohne neue Updates: <a href="/neon-wildnis.html">Neon Wildnis</a> · <a href="/neon-park.html">Neon-Park</a>. Deine Spielstände bleiben erhalten.</p>
+  <p class="archivzeile">Im Archiv, ohne neue Updates: <a href="/neon-wildnis.html">Neon Wildnis</a> · <a href="/neon-park.html">Neon-Park</a> · <a href="/neon-dungeon.html">Neon Dungeon</a>. Deine Spielstände bleiben erhalten.</p>
   </div>
   <div class="cta">
     <strong>Mehr von aban?</strong>
