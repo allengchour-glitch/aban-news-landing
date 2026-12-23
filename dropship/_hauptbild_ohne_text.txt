@@ -73094,3 +73094,4 @@ gid://shopify/Product/16827070218631	schon-sauber	0
 gid://shopify/Product/16827062452615	schon-sauber	0
 gid://shopify/Product/16827060846983	schon-sauber	0
 gid://shopify/Product/16827057340807	umgestellt	5	gid://shopify/MediaImage/78757951308167	gid://shopify/MediaImage/78757952422279
+gid://shopify/Product/16828961161607	schon-sauber	0
