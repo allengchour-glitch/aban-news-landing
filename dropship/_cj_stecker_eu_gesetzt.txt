@@ -222,3 +222,11 @@
 15493863473537	uebersprungen-status	2026-11-23
 15495214072193	uebersprungen-status	2026-11-23
 15495395967361	eu-sku-gesetzt:CJCD119427901AZ	2026-11-23	12-Port USB Smart Charger
+16731870921095	unklar:farbe-unbekannt	2026-12-23	30W GaN Schnellladegerät Dual-Port USB-A & USB-C
+15496383594881	eu-sku-gesetzt:CJCD113001801AZ	2026-12-23	Kabelloses Schnellladegerät 24 W, mini
+15500069175681	eu-sku-gesetzt:CJCD186374402BY	2026-12-23	Rasche Ladestation 24
+16741630706055	uebersprungen-status	2026-12-23
+16741631492487	eu-sku-gesetzt:CJJF324480701AZ	2026-12-23	Multifunktionaler Infrarot-Haarlockenstab
+16741635752327	uebersprungen-status	2026-12-23
+16741636833671	uebersprungen-status	2026-12-23
+16745117188487	eu-sku-gesetzt:CJSN132328002BY	2026-12-23	RGB-Stehlampe mit Fernbedienung und Musikmodus
