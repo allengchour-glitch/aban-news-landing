@@ -115,8 +115,8 @@ const FAELLE = {
     // Diesmal startet B: er ist Gastgeber, auch wenn A die Verbindung hält.
     await b.starte("memory");
     await Promise.all([a.bisSpiel("memory"), b.bisSpiel("memory")]);
-    assert.match(await b.rahmen().evaluate(() => document.body.innerText), /Du bist P1/);
-    assert.match(await a.rahmen().evaluate(() => document.body.innerText), /Du bist P2/);
+    assert.match(await b.rahmen().evaluate(() => document.body.innerText), /Du bist Spieler 1/);
+    assert.match(await a.rahmen().evaluate(() => document.body.innerText), /Du bist Spieler 2/);
     // Im Spiel wechseln, ohne zurückzugehen.
     await a.p.locator("#koopWechsel #open").tap();
     await a.p.locator('#koopWechsel button[data-game="pong"]').tap();

@@ -311,14 +311,20 @@
       }
     const role = document.createElement("div");
     role.style.cssText =
-      "position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147483645;font:600 12px system-ui;background:#07172cee;color:white;border-radius:0 0 12px 12px;padding:5px 11px;pointer-events:none;white-space:nowrap";
+      "position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147483645;font:600 12px system-ui;background:#07172cee;color:white;border-radius:0 0 12px 12px;padding:5px 11px;pointer-events:none;white-space:nowrap;transition:opacity .4s";
     document.body.append(role);
     const entry = parent.MixCatalog.find((g) => g.s === key);
-    const label = () =>
-      (role.textContent =
-        paused || remoteAway
-          ? "Pause · Warte auf Partner"
-          : "Online · Du bist P" + player);
+    let ruhe;
+    // Das Schild liegt über dem Titel: es zeigt sich kurz am Anfang und solange jemand fehlt.
+    const label = () => {
+      const wartet = paused || remoteAway;
+      role.textContent = wartet
+        ? "Pause · Warte auf Partner"
+        : "Du bist Spieler " + player;
+      role.style.opacity = 1;
+      clearTimeout(ruhe);
+      if (!wartet) ruhe = setTimeout(() => (role.style.opacity = 0), 5000);
+    };
     let connected = false,
       timer,
       last = 0,
