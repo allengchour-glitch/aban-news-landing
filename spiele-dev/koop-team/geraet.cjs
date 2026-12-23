@@ -49,7 +49,9 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
         if (!/_initializeDataChannel/.test(e.message)) fehler.push(name + ": " + e.message);
       });
       p.on("console", (m) => {
-        if (m.type() === "error" && !/api\/|favicon|ERR_CONNECTION|status of (40|503)|WebSocket connection/.test(m.text() + m.location().url)) fehler.push(name + " Konsole: " + m.text().slice(0, 200));
+        const wo = m.text() + m.location().url;
+        if (ECHT && /peerjs\.92k\.de/.test(wo)) return; // der zweite Vermittler ist nicht von überall erreichbar
+        if (m.type() === "error" && !/api\/|favicon|ERR_CONNECTION|status of (40|503)|WebSocket connection/.test(wo)) fehler.push(name + " Konsole: " + m.text().slice(0, 200));
       });
       await p.goto(basis + pfad, { waitUntil: "domcontentloaded" });
       g.p = p;

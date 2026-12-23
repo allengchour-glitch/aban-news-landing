@@ -82,7 +82,7 @@ Geprüfte Wege zu einem neuen Server:
 export PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright   # nur in der Cloud-Sitzung nötig
 node spiele-dev/koop-team/team-test.cjs       # 18 Fälle, rund 70 s
 node spiele-dev/koop-team/alle-spiele.cjs     # 27 Spiele auf zwei Geräten, rund 90 s
-ECHT=1 BASIS=https://abannews.com FALL=link,neuladen node spiele-dev/koop-team/team-test.cjs   # live
+ECHT=1 BASIS=https://abannews.com FALL=link,neuladen,mittenNeuladen,wiederkommen node spiele-dev/koop-team/team-test.cjs   # live
 ```
 
 Zwei Browser mit eigenem Speicher, echtes WebRTC, zwei nachgebaute Vermittler (`server.cjs`) mit den echten
@@ -92,7 +92,8 @@ Gemessen am 23.12.2026 in der Cloud: 18 von 18 Fällen, 27 von 27 Spielen starte
 beide zurück, 0 Seitenfehler. Seite neu geladen: nach 0,3 bis 0,7 s wieder verbunden. Partner öffnet die Seite:
 nach 0,5 bis 0,8 s. Neu geladen mitten im Spiel: nach 0,3 bis 0,9 s beide wieder in der Auswahl. Verschwindet der
 Partner mitten im Spiel, steht es nach 2,6 s da. Erster Vermittler aus: nach 5 s verbunden. «Nochmal»: nach 3,2 s
-in der neuen Runde (Memory). Über den echten Vermittler `0.peerjs.com`: verbunden nach 2,1 s.
+in der neuen Runde (Memory). Über den echten Vermittler `0.peerjs.com`: erstes Verbinden 2,1 s, neu geladen 0,8 bis 0,9 s, Partner öffnet die Seite
+1,0 bis 1,7 s.
 
 **Nicht gemessen:** zwei echte Handys, Mobilfunk, die echten Vermittler unter Last, der zweite Vermittler
 `peerjs.92k.de` (von der Cloud aus nicht erreichbar, Grund unbekannt). Im Test liegen beide Geräte
