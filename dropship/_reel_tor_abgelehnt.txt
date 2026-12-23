@@ -371,3 +371,5 @@ CJJT110380101AZ	2026-12-23	FREMDMARKE: KKTV
 CJLX123783801AZ	2026-12-23	JURY 5: Der Hook 'Dein Look fürs Apéro' ergibt bei einer Kristallkette keinen Sinn und wirkt willkürlich gewählt. Zudem ist der 
 1839122019108409344	2026-12-23	JURY 6.67: Das erste Bild zeigt vor allem Zubehör und Verpackung; die Kamera selbst ist klein und nicht sofort als Hauptprodukt dom
 7CEB1B86-0F28-48BC-B301-B2B05CEE93E6	2026-12-23	schnitt 4: PRUEFUNG: Schnittversatz [0, 0, -3, 0, 0, -2, 0] (Soll -1..1)
+2008868447894863873	2026-12-23	JURY 6.33: Die Caption bewirbt einen Diamant-Mosaik-Schlüsselanhänger im Adler-Design, im Video ist aber ein Katzen-/Tiger-Motiv zu
+00194BDD-68B7-4AC5-9ADB-050B20004BF9	2026-12-23	schnitt 3: UNGEEIGNET: nur 2.8 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
