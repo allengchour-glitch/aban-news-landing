@@ -68,7 +68,7 @@ async function solo(browser){
     await page.keyboard.down('d');try{await page.waitForFunction(p=>__ns.ppos().x>p.x+.5,before,{timeout:10000});}finally{await page.keyboard.up('d');}
     await repairUI(page,false,'desktop');
     await page.evaluate(()=>__ns.damageReactor(200));await rendered(page);await screenshot(page,'desktop-reaktor-kritisch');
-    assert.match(await page.locator('#reactorStatus').textContent(),/KRITISCH|UNTER ANGRIFF/);
+    assert.match(await page.locator('#hudHinweis').textContent(),/fast zerstört|unter Angriff/);
     await page.evaluate(()=>__ns.damageReactor(9999));await page.locator('#over').waitFor({state:'visible'});const loss=await read(page);assert.equal(loss.reactor.reason,'reactor');
     await screenshot(page,'desktop-reaktor-verloren');await page.waitForTimeout(350);assert.equal((await read(page)).cores,loss.cores);
     await retry(page);pass('Desktop · Reaktor-Aus und echter Retry',{loss,retry:await read(page)});

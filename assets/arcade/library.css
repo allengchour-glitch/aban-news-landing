@@ -48,6 +48,9 @@ html:not(.four) .library .card:not(.main-game,.rift) .tag{padding:0;margin:0 0 8
 .library .card:not(.main-game,.rift) .feats{display:none}
 .library .card .play{border-radius:9px;box-shadow:none;font-size:14px}
 .realm-link{display:block;color:#bdbcec;margin-top:20px}
+.archivzeile{margin:34px 0 0;color:#9aa0b8;font:400 14px/1.6 system-ui}
+.archivzeile a{color:#c3c8de;text-underline-offset:3px;padding:12px 0;white-space:nowrap}
+.four .archivzeile{display:none}
 @media(max-width:900px){
  html:not(.four) .more-games .grid-games{grid-template-columns:repeat(2,minmax(0,1fr))}
  .caption{width:61%}

@@ -70,6 +70,8 @@ jobs:
         run: node spiele-dev/tempel-zwei/kampagne/kampagne.test.cjs
       - name: Neon Jump, Kampagne pruefen (Regeln, alle 42 Level loesbar, Bausteine, Profile)
         run: sh spiele-dev/neon-jump/alle.sh
+      - name: Tempel-Klassiker, Bildschärfe folgt der Bildrate
+        run: node spiele-dev/tempel-zwei/schaerfe.test.cjs
       - name: Gitarrenstudio, Begleitung pruefen (Rechnung und Verdrahtung)
         run: node spiele-dev/tools/gitarre-begleitung.test.mjs
       - name: Gitarrenstudio, Live-Lehrer pruefen (Timing und Einschaetzung)

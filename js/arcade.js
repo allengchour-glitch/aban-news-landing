@@ -9,7 +9,7 @@
   if (global === global.parent && lsGet("arcadeVisibleV1") &&
       !document.querySelector('script[src^="/js/arcade-presence.js"]')) {
     var presence = document.createElement("script");
-    presence.src = "/js/arcade-presence.js?v=1";
+    presence.src = "/js/arcade-presence.js?v=2";
     document.head.appendChild(presence);
   }
 
@@ -29,6 +29,7 @@
       p.t = Date.now();
       lsSet(KEY, JSON.stringify(p));
       lsSet("ns_name", shortName(p.name));
+      global.dispatchEvent(new CustomEvent("arcade-name", { detail: p.name }));
       return p;
     },
 
@@ -86,8 +87,6 @@
         else input.value = shortName(n);
       }
     });
-    var btn = document.getElementById("arcProfile");
-    if (btn) btn.textContent = n || "Profil";
     var label = document.getElementById("pName");
     if (label && !label.querySelector("#playerName")) label.textContent = n ? "👤 " + n + " · ✎" : "👤 Namen wählen";
   }
@@ -201,7 +200,8 @@
         }
       }
     }
-    if (window.parent !== window || document.getElementById("pName")) return;
+    // Rift Rush hat oben schon «Alle Spiele»: die Leiste lag dort auf den Kämpfer-Reitern.
+    if (window.parent !== window || document.getElementById("pName") || document.body.dataset.menue === "eigen") return;
     var heading = document.querySelector("#start h1,#ov h1,main h1,header h1");
     if (!heading && !back) return;
     var bar = document.createElement("nav");
@@ -214,23 +214,11 @@
       else el.type = "button";
       el.id = id;
       el.textContent = text;
-      el.style.cssText = "box-sizing:border-box;display:block;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #46607c;border-radius:14px;background:#122339;color:#e5f6ff;font:600 14px/20px system-ui;padding:8px 11px;text-decoration:none;cursor:pointer;margin:0;min-height:38px";
+      el.style.cssText = "box-sizing:border-box;display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #46607c;border-radius:14px;background:#122339;color:#e5f6ff;font:600 14px/20px system-ui;padding:8px 11px;text-decoration:none;cursor:pointer;margin:0;min-height:38px";
       bar.appendChild(el);
       return el;
     }
     item("‹ Spiele","arcHome","/spiele.html");
-    var profile = item("Profil","arcProfile");
-    profile.title = "Spielername ändern";
-    profile.onclick = function () {
-      var n = prompt("Dein Spielername für alle Spiele auf diesem Gerät", nameNow());
-      if (n !== null) {
-        var saved = A.setName(n);
-        var one = document.getElementById("name1");
-        if (one) one.value = saved.name || "Spieler 1";
-        refresh();
-        window.dispatchEvent(new CustomEvent("arcade-name", {detail:saved.name}));
-      }
-    };
     if (track) {
       var music = item("♫ An","arcMusic");
       music.title = "Hintergrundmusik";
@@ -249,6 +237,7 @@
       box.className = "arcadeBox";
       box.style.cssText = "background:linear-gradient(#badef4,#fdf9ef 54%);color:#182c48;border:2px solid white;border-radius:24px;padding:20px";
       item("Minispiele","arcMini","/minispiele/index.html");
+      item("Zu zweit online","arcZwei","/spiele.html#zu=" + game).title = "Auf zwei Handys spielen";
       item("Weiter","arcClose").onclick = function () { box.close(); };
       var title = document.createElement("strong");
       title.textContent = document.title.split("|")[0];
@@ -278,6 +267,7 @@
         back.before(spacer);
       }
       document.body.appendChild(back);
+      document.documentElement.classList.add("mit-menue"); // Platz für den Knopf, siehe maulwurf.html
       back.textContent = "☰ Menü";
       back.onclick = function () { box.showModal(); };
     }

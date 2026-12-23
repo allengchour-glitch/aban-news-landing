@@ -23,9 +23,11 @@ const out=process.env.ARCADE_HUB_OUT||'/tmp/arcade-hub';
         check('13 tatsächliche Spieleinstiege',await page.locator('a.card').count()===13);
         check('Traumhaus-Hero vorhanden',await page.locator('h2').filter({hasText:/^Traumhaus$/}).count()===1);
         const links=await page.locator('a.card').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
-        for(const file of ['neon-racer.html?station=1','neon-jump.html?station=1','neon-survivor.html?station=1','neon-dungeon.html?station=1','neon-park.html']){
+        for(const file of ['neon-racer.html','neon-jump.html','neon-survivor.html','neon-realm.html']){
           check('Direktstart '+file,links.includes('/'+file));
         }
+        for(const file of ['neon-wildnis.html','neon-park.html','neon-dungeon.html'])check('Archiviert, keine Karte '+file,!links.includes('/'+file));
+        check('Ein Knopf für «Zu zweit»',await page.locator('#team button').count()===1);
       }else{
         await page.locator('#einzeln summary').click();
         const text=await page.locator('body').innerText();

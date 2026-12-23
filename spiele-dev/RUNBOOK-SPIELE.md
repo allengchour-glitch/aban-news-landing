@@ -215,6 +215,9 @@ Smoke+Shot-Verifikation pro Änderung. Fortschritt hier abhaken (✅), damit Ses
 - [ ] viewport-fit=cover + safe-area-insets, Buttons ≥44px
 
 ### Phase 3 — Online Koop/Multiplayer
+> **Stand 23.12.2026:** Zu zweit läuft alles über die Spieleseite, einmal per Link verbunden, ohne Codes. Anleitung, Regeln
+> und Tests: [koop-team/README.md](koop-team/README.md). Die Einträge hier unten sind Geschichte.
+
 - **ARCHITEKTUR-UPDATE (2026-07-11, umgesetzt):** Statt KV-Signaling (blockierte auf User-Klick
   fürs KV-Binding) → **PeerJS-Cloud-Signaling als Default**: `js/vendor/peerjs.min.js` (vendored)
   + gratis Cloud-Broker `0.peerjs.com` (kein eigener Server, kein API-Key, kein User-Klick).

@@ -483,7 +483,7 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <div id="hideHud" style="position:fixed;top:calc(100px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:16;display:none;background:rgba(40,30,10,.86);color:#fff;border:2px solid #ffc850;border-radius:14px;padding:6px 16px;font-weight:800;font-size:1.05rem"></div>
 <button id="tragBtn" title="Sperrgut zu zweit tragen" aria-label="Sperrgut zu zweit tragen" style="display:none"><svg class="ik" aria-hidden="true"><use href="#i-box"/></svg></button>
 <div id="tragHud" style="position:fixed;top:calc(140px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:16;display:none;background:rgba(20,35,55,.88);color:#fff;border:2px solid #6ab8ff;border-radius:14px;padding:6px 16px;font-weight:800;font-size:1.02rem"></div>
-<button id="micBtn" title="Voice-Chat" aria-label="Voice-Chat"><svg class="ik" aria-hidden="true"><use href="#i-mic"/></svg></button>
+<button id="micBtn" data-zweit title="Voice-Chat" aria-label="Voice-Chat"><svg class="ik" aria-hidden="true"><use href="#i-mic"/></svg></button>
 <button id="nitroBtn" style="position:fixed;right:12px;bottom:calc(160px + env(safe-area-inset-bottom));z-index:16;display:none;border:0;border-radius:50%;width:64px;height:64px;font-size:1.5rem;color:#fff;background:#ff6a2a;box-shadow:0 6px 20px rgba(255,90,40,.5);cursor:pointer"><svg class="ik" aria-hidden="true"><use href="#i-rocket"/></svg></button>
 <button id="lieferBtn" style="position:fixed;right:12px;bottom:calc(308px + env(safe-area-inset-bottom));z-index:16;display:none;border:0;border-radius:50%;width:64px;height:64px;font-size:1.5rem;background:var(--creme);box-shadow:0 6px 20px rgba(36,28,18,.28);cursor:pointer"><svg class="ik" aria-hidden="true"><use href="#i-box"/></svg></button>
 <div id="lieferHud" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(178px + env(safe-area-inset-bottom));z-index:16;display:none;background:rgba(20,60,25,.88);color:#fff;border:2px solid #4ad06a;border-radius:14px;padding:6px 14px;font-weight:800">📦 <span id="lieferZeit">60</span>s → <span id="lieferZiel">Markt</span></div>
@@ -745,9 +745,9 @@ input[type=text]{padding:11px;border-radius:14px;border:2px solid #b8cee0;font-s
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo2"></script>
+<script src="/js/mp.js?v=duo3"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=2"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/traumhaus-profil.js?v=1"></script>
 <link rel="stylesheet" href="/js/traumhaus-stadt.css?v=3">
 <script src="/js/traumhaus-stadt.js?v=5"></script>
@@ -22415,7 +22415,7 @@ window.__th={
 };
 })();
 </script>
-<div id="aban-recht" style="position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html">Suche</a>
+<div id="aban-recht" style="position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html" style="color:inherit;text-decoration:none">Suche</a> ·
 <a href="/impressum.html" style="color:inherit;text-decoration:none">Impressum</a> · <a href="/datenschutz.html" style="color:inherit;text-decoration:none">Datenschutz</a></div>
 <script>
 /* Fuettert die Ladeanzeige aus der Schlange. Laeuft nur, solange der Startbildschirm

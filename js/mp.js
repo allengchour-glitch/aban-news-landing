@@ -32,16 +32,15 @@
     null,
     { host: "peerjs.92k.de", port: 443, secure: true }
   ];
-  /* 🌐 ICE: STUN fuers Standard-NAT + oeffentlicher Gratis-TURN-Relay, damit die
-     Verbindung auch hinter striktem/symmetrischem NAT (Mobilfunk/CGNAT) haelt.
-     Ohne TURN scheitert Online-Koop auf vielen Handys komplett. */
+  /* 🌐 ICE: STUN findet den direkten Weg zwischen zwei Geraeten. Der Gratis-Umleitungsserver (TURN)
+     openrelay.metered.ca, der hier stand, ist abgeschaltet: seine Adresse ist 192.0.2.1 (gemessen
+     23.12.2026 bei zwei DNS-Diensten). Ohne Umleitung finden sich zwei Geraete hinter strengen Netzen,
+     oft im Mobilfunk, nicht. Dann sagt es der Text NETZ. Ersatz: spiele-dev/koop-team/README.md */
   var MP_ICE = [
     { urls: "stun:stun.l.google.com:19302" },
-    { urls: "stun:global.stun.twilio.com:3478" },
-    { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
-    { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
-    { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
+    { urls: "stun:global.stun.twilio.com:3478" }
   ];
+  var NETZ = "Dein Mitspieler ist da, aber eure Netze lassen keine direkte Verbindung zu. Geht beide ins gleiche WLAN, dann klappt es.";
   function startBroker() {
     try { return Number(localStorage.getItem("aban_broker")) === 1 ? 1 : 0; } catch (e) { return 0; }
   }
@@ -196,6 +195,8 @@
         if (typeof d.away === "boolean") awayUntil = d.away ? Date.now() + 120000 : 0;
         return;
       } /* Transport-Keepalive zählt nur für lastRecv, geht NICHT ans Spiel */ S._emit(d); }
+    // Der andere hat geantwortet: der Raum stimmt, es fehlt nur der direkte Weg.
+    function beantwortet(c) { var pc = c && c.peerConnection; return !isHost && !!(pc && pc.remoteDescription); }
     function wireFast(c) { c.on("data", function (d) { if (c !== fast) return; recv(d, true); }); } /* A1: Zombie-Kanal füttert lastRecv nicht */
     function wireMain(c, platzNehmen) {
       /* A1 (Rest-Audit): Identitäts-Guards — Events eines ERSETZTEN Kanals (ICE-Timeout
@@ -222,8 +223,9 @@
       c.on("error", function () {
         if (c !== main) return;
         if (isHost && S.status !== "connected") { main = null; return; }
-        if (!ever) fail("Verbindung fehlgeschlagen — Code prüfen und nochmal versuchen.");
-        else lost();
+        if (ever) lost();
+        else if (beantwortet(c)) { S._netz = true; fail(NETZ); }
+        else fail("Verbindung fehlgeschlagen — Code prüfen und nochmal versuchen.");
       });
     }
     var rt = null; /* 🩹 Schwarm-P2: Backoff-Kettentimer tracken — alter Timer feuerte nach erfolgreichem Reconnect erneut lost() */
@@ -276,8 +278,14 @@
       function aktiv() { return !byUs && !dying && peer === pInst; }
       S._peer = peer;
       clearTimeout(tmo);
-      tmo = setTimeout(function () {
-        if (!aktiv() || S.status === "connected" || andererServer()) return;
+      var verlaengert = false;
+      tmo = setTimeout(function frist() {
+        if (!aktiv() || S.status === "connected") return;
+        if (beantwortet(main)) {
+          if (!verlaengert) { verlaengert = true; tmo = setTimeout(frist, 6000); return; }
+          S._netz = true; fail(NETZ); return;
+        }
+        if (andererServer()) return;
         fail(isHost ? "Vermittlungs-Server antwortet nicht (" + MP_BROKERS.length + " versucht). Meist hilft: ~1 Minute warten und nochmal versuchen — der Gratis-Server bremst bei vielen Versuchen kurz hintereinander."
                     : "Raum " + S.code + " antwortet nicht — Code prüfen, dann nochmal.");
       }, JOIN_TIMEOUT);
@@ -315,10 +323,11 @@
         // Ein abgebrochener Verbindungsaufbau darf keinen Platz sperren.
         // Es zählt der erste offene Kanal, nicht das erste Verbindungsangebot.
         function schliessen() { try { conn.close(); } catch (e) {} }
-        var frist = setTimeout(schliessen, JOIN_TIMEOUT + 1000);
+        // Laenger als der Gast selbst wartet. Zaehlt mit, wie viele Versuche am Netz scheiterten.
+        var frist = setTimeout(function () { S._netzFehler = (S._netzFehler || 0) + 1; schliessen(); }, JOIN_TIMEOUT + 7000);
         conn.on("close", function () { clearTimeout(frist); });
         wireMain(conn, function () {
-          clearTimeout(frist);
+          clearTimeout(frist); S._netzFehler = 0;
           if (!aktiv()) { schliessen(); return; }
           // Derselbe Gast ist zurück, bevor ICE den alten Kanal freigegeben hat.
           if (main && main.peer === conn.peer && S.status === "connected") lost();
