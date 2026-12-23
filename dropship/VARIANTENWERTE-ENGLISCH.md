@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:13 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:14 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **6'013**
-- Optionen mit englischen Werten (Kandidaten): 264
+- Produkte gesehen: **9'011**
+- Optionen mit englischen Werten (Kandidaten): 388
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 576
+- Werte mit unbekanntem Wort (unverändert): 892
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 8
+- übersprungen «kollision-nach-uebersetzung»: 13
+- übersprungen «kleidungsstueck-im-wert»: 10
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -23,6 +23,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** · 6 Sitzungen/30 T — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
+- `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -39,6 +40,8 @@
 - `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
 - `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
+- `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
+- `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -130,5 +133,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`fabric` 30, `decoration` 24, `one` 16, `tea` 14, `⟨satzbau:adjektiv-vor-nomen⟩` 11, `hat` 11, `straight` 10, `color` 9, `core` 9, `gery` 9, `insert` 9, `european` 8, `01schwarz` 8, `01braun` 8, `waist` 8, `degrees` 8, `rope` 8, `dark` 7, `two` 7, `fur` 7, `braunes` 7, `cherry` 7, `hot` 7, `blossom` 7, `elegant` 6, `soft` 6, `code` 6, `handle` 6, `stone` 6, `washed` 6, `skin` 5, `free` 5, `tie` 5, `zipper` 5, `milk` 5, `machine` 5, `meter` 5, `cap` 4, `word` 4, `cover` 4, `powder` 4, `decor` 4, `grid` 4, `oat` 4, `feather` 4, `light` 4, `gallium` 4, `nitride` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `otg` 4, `for` 4
+`⟨satzbau:adjektiv-vor-nomen⟩` 32, `fabric` 30, `decoration` 24, `acupuncture` 20, `magnetic` 20, `therapy` 20, `one` 16, `tea` 16, `size` 13, `color` 13, `carbon` 13, `water` 12, `straight` 11, `elegant` 11, `hat` 11, `cherry` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `ding` 10, `european` 9, `core` 9, `button` 9, `gery` 9, `blossom` 9, `insert` 9, `01schwarz` 8, `01braun` 8, `milk` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `mokka` 7, `dark` 7, `soft` 7, `code` 7, `two` 7, `powder` 7, `fur` 7, `braunes` 7, `hot` 7, `cocoa` 7, `filter` 7, `skin` 6, `sunflower` 6, `moonlight` 6, `handle` 6, `washed` 6, `free` 5, `tie` 5, `zipper` 5, `chain` 5, `cover` 5, `armband` 5, `grid` 5, `light` 5, `smoke` 5, `machine` 5
 

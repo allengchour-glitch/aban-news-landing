@@ -3657,3 +3657,5 @@ gid://shopify/Product/16825201262983	ok	Bürstenloser Elektromotor für FPV-Droh
 gid://shopify/Product/16805830263175	ok	Augenmassagegerät mit Wärme und Vibration, batteriebetrieben
 gid://shopify/Product/15500194021761	ok	Gesichtsmassagegerät mit Mikrostrom und zwei Rollkugeln, Akku
 gid://shopify/Product/15501750763905	ok	Elektrisches Mehlsieb 1 Liter, batteriebetrieben
+gid://shopify/Product/15499996627329	ok	Kabelloses Auto-Ladegerät mit Magnethalterung fürs Handy
+gid://shopify/Product/16822545809799	ok	Schmuckkästchen aus Holz mit Magnetverschluss
