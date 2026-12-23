@@ -20,6 +20,12 @@
 
 
 
+
+## 2026-12-23 (18:00 UTC) · 📉 Meta-One-Entscheid und verlorenes ntfy-Thema
+
+- **Meta One:** 6 Sitzungen CH+LI, 0 Körbe, 0 Käufe → KÜNDIGEN bis 24.12. gemeldet; Karte angepasst. Kündigen macht der Betreiber.
+- **PUSH-KANAL:** `/tmp/ntfy_topic` ist seit dem Neustart weg, Bestell-Pushes gehen nur ins Log. Dauerlösung = Umgebungsvariable `NTFY_TOPIC` (Betreiber-Klick, Karte `ntfy_dauerhaft`). Bis dahin offene Bestellungen im Chat melden.
+
 ## 2026-12-23 📵 2G-Handy im Import: Titelregel kannte «Mobiltelefon» nicht
 `mobilfunk.mjs` prüft erst den Titel, dann das Netz. «Mini-Mobiltelefon» war kein Kandidat, darum wurde «GSM» nie gelesen. Regel in `automation/data/mobilfunk_netz_regel.json` ergänzt (Handy-Formen, Zubehör «für Mobiltelefon» ausgenommen); im Bestand 0 weitere Fälle.
 

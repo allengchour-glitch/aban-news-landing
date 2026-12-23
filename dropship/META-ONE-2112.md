@@ -105,3 +105,7 @@ Bestellungen ab Abo-Beginn: 0. Zeile: `META-ONE: 5 Sitz. CH+LI (alle 52) · 0 K�
 - Welle: Herkunft klären; `tools/botwellen.py` kennt nur «direct» und hängt nicht am Aufseher, `tools/besucher_quellen.py` zählt die Welle mit — vor dem Werbe-Neustart am 26.12. getrennt ausweisen.
 - Der Link-Auftrag aus Metricool-Daten (Werkzeug für bis zu 8 Beitragslinks je Monat) ist nicht gebaut: lohnt nur, wenn der Betreiber bleibt.
 - Prüfer 21.12.: (a) Tageslauf `tools/taegliche_pruefungen.py` am 900-s-Deckel (s. §5) — Deckel oder Reihenfolge ändern, sonst laufen alle späteren Register-Einträge nie. (b) ✅ behoben 21.12. ~18:50 UTC: schlägt mit `--zeile --ledger` das Schreiben des Ledgers fehl (OSError), druckt das Gerät EINE Zeile mit «· Ledger nicht geschrieben (…)» und endet mit Exit 0 (vorher Exit 1 und im Aufseher eine zweite Zeile «unklar»; §5). (c) ✅ Die Erinnerung `trig_01Js7bgAuYJpZHYfssKT8ohf` ruft seit 18:31 UTC dieses Gerät auf (18:05 UTC noch `besucher_quellen.py` + HYPD; get_trigger 18:40 UTC). (d) Nach einer Kündigung gelten wieder 5 Gratis-Links in der Bio (heute 9): `/ig` als primären Link setzen, bevor das Abo endet.
+
+## Entscheid-Messung 23.12.2026, 18:00 UTC
+
+Schweiz + Liechtenstein 6 Sitzungen (alle Länder 61), 0 Warenkörbe, 0 Käufe; #1069 kam über ChatGPT, #1070 direkt. Nach der Regel des Betreibers: **KÜNDIGEN bis 24.12.** Empfehlung gemeldet, Karte auf der Betreiber-Seite angepasst; Support-Fall 3858385 nachgefragt. Kündigen macht der Betreiber.

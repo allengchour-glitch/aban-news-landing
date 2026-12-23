@@ -20,15 +20,27 @@
     },
     {
      "id": "meta_one_kuendigen",
-     "titel": "Meta One: Test endet 25.12. (am 23.12. abends sage ich: behalten oder kündigen)",
+     "titel": "Meta One kündigen, spätestens morgen 24.12. (sonst CHF 74 im Monat)",
      "dauer": "2 Min.",
      "art": "klick",
-     "warum": "Das Abo verlängert sich sonst kostenpflichtig. Für den Verkauf hat es bisher nichts Messbares gebracht.",
+     "warum": "Das Abo verlängert sich sonst kostenpflichtig. Gemessen am 23.12.: 6 Besuche aus der Schweiz, 0 Warenkörbe, 0 Käufe.",
      "schritte": [
       "Google Play Store → Profilbild → **Zahlungen und Abos** → **Abos** → **Meta One** → **Abo kündigen**. Der Test läuft laut Beleg am 25.12. ab.",
       "Willst du es behalten, musst du nichts tun."
      ],
      "danach": "Ich nehme die Karte am 25.12. weg."
+    },
+    {
+     "id": "ntfy_dauerhaft",
+     "titel": "Handy-Nachrichten bei Bestellungen wieder einschalten",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "warum": "Beim Neustart des Rechners ging der Name deines ntfy-Kanals verloren. Bis dahin kommen keine Nachrichten zu Bestellungen aufs Handy.",
+     "schritte": [
+      "ntfy-App öffnen und den Namen des Kanals kopieren, den du abonniert hast.",
+      "claude.ai/code → Umgebung bearbeiten → Umgebungsvariablen: Zeile `NTFY_TOPIC=` und direkt dahinter den Namen einfügen → Speichern."
+     ],
+     "danach": "Ab dem nächsten Neustart der Sitzung prüfe ich, ob die Nachrichten ankommen. So bleibt der Name dauerhaft erhalten."
     }
    ]
   },
