@@ -978,3 +978,5 @@
 2026-12-22T23:51:02.901Z	luxe-epic-warm.wav	49.67	allgemein	cjreel-CJJT168983901AZ	stimme:nein	anteil		ab:A
 2026-12-22T23:53:25.900Z	luxe-epic-fantasy.wav	39.18	kinder	cjreel-CJYZ122681901AZ	stimme:nein	anteil		ab:B
 2026-12-22T23:55:26.937Z	mixkit-majestic-475.mp3	49.75	kueche	cjreel-CJJT171409601AZ	stimme:nein	anteil		ab:B
+2026-12-23T00:07:28.000Z	luxe-epic-anime.wav	2.02	gadget	bildreel-rutschfeste-silikonhulle-fur-haarschneidemasch-631680	stimme:nein	anteil	quelle:bild	ab:A
+2026-12-23T00:09:33.000Z	luxe-epic-glamour.wav	37.54	mode	bildreel-herrenhemd-mit-grafikmuster-und-brusttaschen-618400	stimme:nein	anteil	quelle:bild	ab:A
