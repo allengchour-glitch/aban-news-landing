@@ -22,7 +22,7 @@
 
 ## 2026-12-23 · ⌚ 24 Uhren waren bei CJ Blutzucker-/Harnsäure-Geräte
 Der deutsche Text war sauber, erst der CJ-Name verriet es: 24 von 1'555 aktiven Uhren/Armbändern auf Entwurf (zurückgelesen), Tor-Regel `stoffwechselwerte` für Neuware. 155 mit Blutdruck/EKG im Namen bleiben aktiv, Bilder ungeprüft (Folgeaufgabe 53). Bericht `dropship/uhren-medizin-2312/BERICHT.md`.
-Ausserdem: vier Fortura-Mails «Neue Anmeldung» 13:24–13:25 = eigene Anmeldungen nach dem Containerwechsel. EAS verlangt Kollaborateur-Zugang zum Shop für IOSS → Entscheidkarte `eas_shopzugang` auf der Betreiber-Seite. Betreiber 23.12. «weiterlaufen»: Meta-Autopilot-Kampagne CHF 28.12/Tag läuft weiter.
+Ausserdem: vier Fortura-Mails «Neue Anmeldung» 13:24–13:25 = eigene Anmeldungen nach dem Containerwechsel. EAS verlangt Kollaborateur-Zugang zum Shop für IOSS → Entscheidkarte `eas_shopzugang` auf der Betreiber-Seite. **Betreiber 23.12.: «EAS Zugang geben»** = ja; Code und Antwortmail sind sein Schritt (Code nur in Shopify → Einstellungen → Benutzer → Sicherheit, Shopify-Hilfe geprüft). Danach: EAS-Antwort im Zoho lesen, nach der Annahme prüfen, ob EAS Produkte, Preise, Steuern oder Versand geändert hat. Betreiber 23.12. «weiterlaufen»: Meta-Autopilot-Kampagne CHF 28.12/Tag läuft weiter.
 
 ## 2026-12-23 · 🔁 Neuer Container 12:12 UTC: /tmp leer, alles wieder da
 Motoren starteten über den Hook selbst (4 CJ-Runner, Aufseher). Von Hand nötig: tesseract nachinstalliert, Fortura-Zugang aus der Zugangsmail (`dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md`), Feed 21'005 Zeilen; der erste Abruf gleich nach dem Schreiben lieferte 0 Zeilen, der zweite nach 20 s ging. Weg sind Suchkopien und Kontaktbögen in /tmp (`/tmp/gd/bau.py` für die Google-Daten-Runde ist neu zu schreiben).

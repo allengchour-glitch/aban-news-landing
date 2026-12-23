@@ -636,12 +636,12 @@
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
    "grund": "Vorrat leer (13:09 UTC)",
-   "letzter_versuch": "2026-12-23T13:09:42Z",
+   "letzter_versuch": "2026-12-23T14:32:36Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-23T13:09:42Z",
-   "status": "offen",
+   "reserviert_um": "2026-12-23T14:32:36Z",
+   "status": "reserviert",
    "termin_utc": "2027-01-01T20:15:00Z",
-   "versuche": 2
+   "versuche": 3
   },
   "karussell-20270102T2015": {
    "basis_utc": "2027-01-02T20:15:00Z",
@@ -6196,6 +6196,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-23T13:09:54Z",
+ "stand": "2026-12-23T14:32:36Z",
  "version": 1
 }
