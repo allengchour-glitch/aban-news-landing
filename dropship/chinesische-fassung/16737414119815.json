@@ -1,0 +1,1213 @@
+{
+ "id": "gid://shopify/Product/16737414119815",
+ "title": "Schreibstift mit OLED-Anzeige, 4-32 GB",
+ "handle": "schreibstift-mit-oled-anzeige-4-32-gb-620600",
+ "status": "ACTIVE",
+ "tags": [
+  "buero",
+  "cj-real",
+  "dropship",
+  "homeoffice",
+  "neuheit",
+  "schreibwaren",
+  "schule",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Büro & Home Office",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>An Arbeitsalltag, wo du schnell Notizen aufnehmen und sofort abspielen möchtest, brauchst du diesen Stift. Er besteht aus Zinklegierung und bietet ein OLED‑Display in schwarz oder silber. Die Versionen sind in Englisch oder Chinesisch erhältlich und verfügen über Speicheroptionen von 4 GB bis 32 GB. Im Lieferumfang enthalten sind der Stift, eine Verpackungsbox, ein Handbuch, Kopfhörer, ein Datenkabel und eine Garantiekarte.</p><h3>Das zeichnet es aus</h3><ul>\n<li>OLED‑Display</li>\n<li>4‑32 GB Speicher</li>\n<li>Zinklegierung</li>\n<li>Mehrsprachige Versionen</li>\n<li>Inklusive Kopfhörer</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 46 g</li>\n<li>\n<strong>Fassungsvermögen:</strong> 4GB,8GB,16GB,32GB</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19704692801927",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064398727",
+     "name": "Schwarze Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064431495",
+     "name": "Silberne Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064464263",
+     "name": "Schwarze Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064497031",
+     "name": "Silberne Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064529799",
+     "name": "Schwarze Ohne Bildschirm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19716443275655",
+   "name": "Inhalt",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064562567",
+     "name": "4GB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064595335",
+     "name": "8GB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064628103",
+     "name": "16GB"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/59990064660871",
+     "name": "32GB"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68359397048711",
+   "title": "Schwarze Englische Version / 4GB",
+   "sku": "CJYD214014301AZ",
+   "position": 1,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "4GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528170375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209016199",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397081479",
+   "title": "Schwarze Englische Version / 8GB",
+   "sku": "CJYD214014302BY",
+   "position": 2,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "8GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528170375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209048967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397114247",
+   "title": "Schwarze Englische Version / 16GB",
+   "sku": "CJYD214014303CX",
+   "position": 3,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "16GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528170375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209081735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397147015",
+   "title": "Schwarze Englische Version / 32GB",
+   "sku": "CJYD214014304DW",
+   "position": 4,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "32GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528170375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209114503",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397179783",
+   "title": "Silberne Englische Version / 4GB",
+   "sku": "CJYD214014305EV",
+   "position": 5,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "4GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202525352327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209147271",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397212551",
+   "title": "Silberne Englische Version / 8GB",
+   "sku": "CJYD214014306FU",
+   "position": 6,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "8GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202525352327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209180039",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397245319",
+   "title": "Silberne Englische Version / 16GB",
+   "sku": "CJYD214014307GT",
+   "position": 7,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "16GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202525352327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209212807",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397278087",
+   "title": "Silberne Englische Version / 32GB",
+   "sku": "CJYD214014308HS",
+   "position": 8,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Englische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "32GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202525352327"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209245575",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397310855",
+   "title": "Schwarze Chinesische Version / 4GB",
+   "sku": "CJYD214014309IR",
+   "position": 9,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "4GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528104839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209278343",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397343623",
+   "title": "Schwarze Chinesische Version / 8GB",
+   "sku": "CJYD214014310JQ",
+   "position": 10,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "8GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528104839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209311111",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397376391",
+   "title": "Schwarze Chinesische Version / 16GB",
+   "sku": "CJYD214014311KP",
+   "position": 11,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "16GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528104839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209343879",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397409159",
+   "title": "Schwarze Chinesische Version / 32GB",
+   "sku": "CJYD214014312LO",
+   "position": 12,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "32GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528104839"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209376647",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397441927",
+   "title": "Silberne Chinesische Version / 4GB",
+   "sku": "CJYD214014313MN",
+   "position": 13,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "4GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528072071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209409415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "31.57"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397474695",
+   "title": "Silberne Chinesische Version / 8GB",
+   "sku": "CJYD214014314NM",
+   "position": 14,
+   "price": "41.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "8GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528072071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209442183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "32.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397507463",
+   "title": "Silberne Chinesische Version / 16GB",
+   "sku": "CJYD214014315OL",
+   "position": 15,
+   "price": "48.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "16GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528072071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209474951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.13"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397540231",
+   "title": "Silberne Chinesische Version / 32GB",
+   "sku": "CJYD214014316PK",
+   "position": 16,
+   "price": "50.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silberne Chinesische Version"
+    },
+    {
+     "name": "Inhalt",
+     "value": "32GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528072071"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209507719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "40.18"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397572999",
+   "title": "Schwarze Ohne Bildschirm / 4GB",
+   "sku": "CJYD214014317QJ",
+   "position": 17,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Ohne Bildschirm"
+    },
+    {
+     "name": "Inhalt",
+     "value": "4GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528203143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209540487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "29.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397605767",
+   "title": "Schwarze Ohne Bildschirm / 8GB",
+   "sku": "CJYD214014318RI",
+   "position": 18,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Ohne Bildschirm"
+    },
+    {
+     "name": "Inhalt",
+     "value": "8GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528203143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209573255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "30.89"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68359397638535",
+   "title": "Schwarze Ohne Bildschirm / 16GB",
+   "sku": "CJYD214014319SH",
+   "position": 19,
+   "price": "43.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarze Ohne Bildschirm"
+    },
+    {
+     "name": "Inhalt",
+     "value": "16GB"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78202528203143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70302209606023",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "34.72"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

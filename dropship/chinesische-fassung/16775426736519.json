@@ -1,0 +1,417 @@
+{
+ "id": "gid://shopify/Product/16775426736519",
+ "title": "7-Modus EMS-Iontophorese-Gerät",
+ "handle": "7-modus-ems-iontophorese-gerat-259968",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die gezielte Hautpflege zu Hause unterstützt das Gerät die Aufnahme von Wirkstoffen. Es bietet sieben verschiedene Anwendungsmodi und arbeitet mit einer Leistung von 4 W. Der integrierte 750 mAh Akku ermöglicht kabellosen Einsatz. Die Abmessungen betragen 166 × 50 × 47 mm. Das Gerät wird mit 5 V/1 A geladen und benötigt etwa drei Stunden für einen vollen Ladevorgang.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kompatibel mit gängigen Seren</li>\n<li>Handliches Design für einfache Handhabung</li>\n<li>Integrierte Sicherheitsschaltung</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 70 g</li>\n<li>\n<strong>Akku-Kapazität:</strong> 750mAh</li>\n<li>\n<strong>Masse:</strong> 166 × 50 × 47mm</li>\n<li>\n<strong>Ladezeit:</strong> ca. 3 h</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19749143249287",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118586032519",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118586065287",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118586098055",
+     "name": "Violett"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19749240177031",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118586130823",
+     "name": "Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118586163591",
+     "name": "Englische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462127022471",
+   "title": "Rosa / Chinesische Version",
+   "sku": "CJMB108666301AZ",
+   "position": 1,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78427143209351"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405654380935",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462127055239",
+   "title": "Rosa / Englische Version",
+   "sku": "CJMB108666302BY",
+   "position": 2,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78427144388999"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405654413703",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462127088007",
+   "title": "Weiss / Chinesische Version",
+   "sku": "CJMB108666303CX",
+   "position": 3,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78427144257927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405654446471",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462127120775",
+   "title": "Weiss / Englische Version",
+   "sku": "CJMB108666304DW",
+   "position": 4,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78427144257927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405654479239",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462127153543",
+   "title": "Violett / Chinesische Version",
+   "sku": "CJMB108666305EV",
+   "position": 5,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78427144356231"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405654512007",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462127186311",
+   "title": "Violett / Englische Version",
+   "sku": "CJMB108666306FU",
+   "position": 6,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Violett"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78427144356231"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405654544775",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.51"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

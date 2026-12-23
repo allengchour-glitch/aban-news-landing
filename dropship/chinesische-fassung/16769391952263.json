@@ -1,0 +1,150 @@
+{
+ "id": "gid://shopify/Product/16769391952263",
+ "title": "Massagegerät mit LCD-Display und 24 Köpfen",
+ "handle": "massagegerat-mit-lcd-display-und-24-kopfen-630800",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "tech",
+  "trend",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die gezielte Entspannung tieferliegender Muskeln nach dem Sport oder einem langen Arbeitstag. Der elektrische Faszien-Reiter arbeitet mit einem bürstenbehafteten Motor und bietet 4 einstellbare Geschwindigkeitsstufen. Der Geräuschpegel liegt bei maximal 36 dB. Ein LCD-Display zeigt die aktuelle Einstellung an. Im Lieferumfang enthalten sind ein Benutzerhandbuch und 24 verschiedene Massageköpfe für unterschiedliche Körperregionen wie Beine, Rücken und Schultern.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Bürstenbehafteter Motor für gleichmässige Kraft</li>\n<li>Maximal 36 dB Betriebslautstärke</li>\n<li>LCD-Display für die Geschwindigkeitsanzeige</li>\n<li>24 Massageköpfe für verschiedene Körperzonen</li>\n<li>4 stufenlos einstellbare Geschwindigkeiten</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 800 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19741723853191",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118603235719",
+     "name": "Chinesische Verpackung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118603268487",
+     "name": "Englische Verpackung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462147142023",
+   "title": "Chinesische Verpackung",
+   "sku": "CJJT378413201AZ",
+   "position": 1,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78406294929799"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405674500487",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.69"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462147174791",
+   "title": "Englische Verpackung",
+   "sku": "CJJT378413202BY",
+   "position": 2,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Englische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78406294929799"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405674533255",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.69"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

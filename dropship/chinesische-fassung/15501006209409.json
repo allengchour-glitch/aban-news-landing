@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/15501006209409",
+ "title": "Elektrisches Lichttherapiegerät zur Hautverjüngung",
+ "handle": "elektrisches-lichttherapiegerat-zur-hautverjun-633200",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "pflege",
+  "skincare",
+  "sort-led-masken-lichtgeraete",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses elektrische Beauty-Gerät wurde für die Anwendung zu Hause entwickelt und kombiniert verschiedene Funktionen zur Verbesserung des Hautbildes. Es unterstützt die Faltenreduktion und fördert die Hautverjüngung. Durch die Integration von Farblichttherapie und einer Importfunktion können Wirkstoffe besser in die Haut eingeschleust werden. Das Gerät ist in Weiss gehalten und wird mit einem Handbuch geliefert.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Faltenreduktion und Hautverjüngung</li>\n<li>Unterstützt die Aufnahme von Pflegeprodukten</li>\n<li>Farblichttherapie-Funktion</li>\n<li>Kompaktes Design für die Heimanwendung</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17946387546497",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58642567758215",
+     "name": "Chinesisches Handbuch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58642567790983",
+     "name": "Englisches Handbuch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67814977143175",
+   "title": "Chinesisches Handbuch",
+   "sku": "CJPF262689201AZ",
+   "position": 1,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Chinesisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77265215127943"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69804009324935",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 330.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67814977175943",
+   "title": "Englisches Handbuch",
+   "sku": "CJPF262689202BY",
+   "position": 2,
+   "price": "27.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Englisches Handbuch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77265215127943"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69804009357703",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "18.93"
+    },
+    "measurement": {
+     "weight": {
+      "value": 330.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

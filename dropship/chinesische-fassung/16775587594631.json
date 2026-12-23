@@ -1,0 +1,293 @@
+{
+ "id": "gid://shopify/Product/16775587594631",
+ "title": "Gesichtsgerät mit Licht, Vibration und Kälte/Wärme",
+ "handle": "gesichtsgerat-mit-licht-vibration-und-kalte-wa-985152",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die Gesichtspflege zu Hause kombiniert dieses Gerät farbiges Licht, Ultraschall, Vibration sowie wechselnde Kälte- und Wärmefunktion. Die Abmessungen betragen 155 x 55 x 55 mm. Die Farbvarianten sind Pearl White und Champagne, jeweils mit deutscher oder englischer Bedienungsanleitung. Das Gerät arbeitet mit Ultraschall und Vibration.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Ultraschall mit farbigem Licht</li>\n<li>Kälte- und Wärmefunktion kombiniert</li>\n<li>Vibration für die Anwendung</li>\n<li>Kompakt: 155 x 55 x 55 mm</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19749317771655",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60132271817095",
+     "name": "Perlweiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60132271849863",
+     "name": "Champagner"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19753049391495",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60132271882631",
+     "name": "Chinesische Anleitung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60132271915399",
+     "name": "Englische Anleitung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68480417431943",
+   "title": "Perlweiss / Chinesische Anleitung",
+   "sku": "CJMB120086201AZ",
+   "position": 1,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Perlweiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Anleitung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428449669511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70424019763591",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480417464711",
+   "title": "Perlweiss / Englische Anleitung",
+   "sku": "CJMB120086202BY",
+   "position": 2,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Perlweiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Anleitung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428449669511"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70424019796359",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480417497479",
+   "title": "Champagner / Chinesische Anleitung",
+   "sku": "CJMB120086203CX",
+   "position": 3,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Champagner"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Anleitung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428450062727"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70424019829127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68480417530247",
+   "title": "Champagner / Englische Anleitung",
+   "sku": "CJMB120086204DW",
+   "position": 4,
+   "price": "34.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Champagner"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Anleitung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78428450062727"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70424019861895",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "26.61"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

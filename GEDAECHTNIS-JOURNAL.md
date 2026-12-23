@@ -467,6 +467,12 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-23 🀄 Chinesische Sprachfassung war kaufbar (45 Produkte)
+Kinder-Smartwatches, Kameras, Massagegeräte, Spielkonsole: neben «Englisch/Ausland» stand «Chinesisch» zur Wahl (Menü, Ansage, Anleitung, Verpackung). Wer sie nimmt, reklamiert.
+Zwillingsregel `automation/chinesische_fassung.py`: fällt nur weg, wenn dieselbe Ausführung fremdsprachig dasteht; zweisprachig, Farben («Chinesischrot») und Fassungen ohne
+Zwilling bleiben. 45/45 mit Sicherung (`dropship/chinesische-fassung/`) entfernt und zurückgelesen; Tor in `lib/stecker_ch.mjs` (3 Importer) und `auswahl_nachruesten`, Wächter CHINESISCHE-FASSUNG täglich.
+Lehre: Shopifys Variantensuche `title:china` trifft nur ganze Titel, erst `title:*china*` findet «Blau / China Version» (1 statt 84 Treffer).
+
 ## 2026-12-23 🩹 Lieferumfang-Prüfung Teil 2 und die Muttermal-Stifte
 358 von 481 Produkten mit Zusage sind jetzt gegen die CJ-Packliste gelesen (24 Widersprüche, davon 12 Produkte berichtigt: «Ladegerät» → «Ladekabel», unbelegte Netzteile raus;
 der Rest war Übersetzung, z. B. «Base» = Ladestation). Das Tor im Importer arbeitet (Protokoll seit 22.12. 12 Uhr). Rest 123 Produkte am 24.12.

@@ -1,0 +1,296 @@
+{
+ "id": "gid://shopify/Product/15501005652353",
+ "title": "Elektrischer Massagekamm",
+ "handle": "elektrischer-massagekamm-618800",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "kamm",
+  "pflege",
+  "skincare",
+  "sort-haarbuersten",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Der elektrische Massagekamm ist ein praktisches Gerät für die persönliche Haut- und Gesichtspflege zu Hause. Er wurde entwickelt, um dein Wohlbefinden zu steigern und die Entspannung zu fördern. Dank seines wiederaufladbaren Akkus ist er jederzeit einsatzbereit und flexibel einsetzbar, ohne dass du dich um störende Kabel kümmern musst. Das Gerät ist in den Farben Weiss und Blau erhältlich, sodass du die Option wählen kannst, die dir am besten gefällt. Die einfache Handhabung macht ihn zu einer idealen Ergänzung für deine tägliche Pflegeroutine.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Wiederaufladbar für kabellose Anwendung</li>\n<li>3 einstellbare Intensitätsstufen</li>\n<li>Erhältlich in Weiss und Blau</li>\n<li>Inklusive chinesischem und englischem Handbuch</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17946386923905",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848265994631",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848266027399",
+     "name": "Blau"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19652597580167",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58848266060167",
+     "name": "Handbuch Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58848266092935",
+     "name": "Handbuch Englisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68122590151047",
+   "title": "Weiss / Handbuch Chinesisch",
+   "sku": "CJYD262911201AZ",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Handbuch Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551634477441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006544775",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 133.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122590183815",
+   "title": "Weiss / Handbuch Englisch",
+   "sku": "CJYD262911202BY",
+   "position": 2,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Handbuch Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551634477441"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006577543",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 133.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122590216583",
+   "title": "Blau / Handbuch Chinesisch",
+   "sku": "CJYD262911203CX",
+   "position": 3,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Handbuch Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551634542977"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006610311",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 133.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68122590249351",
+   "title": "Blau / Handbuch Englisch",
+   "sku": "CJYD262911204DW",
+   "position": 4,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Handbuch Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70551634542977"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70058006643079",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.24"
+    },
+    "measurement": {
+     "weight": {
+      "value": 133.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,418 @@
+{
+ "id": "gid://shopify/Product/16809511190919",
+ "title": "Elektrische Gesichtsbürste mit Ultraschall",
+ "handle": "elektrische-gesichtsburste-mit-ultraschall-486400",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "buerste",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die tägliche Gesichtsreinigung befreit dieses Gerät die Haut von Schmutz und Rückständen. Das Modell 801 arbeitet mit elektrischer Rotation sowie Ultraschallfunktion. Zwei verschiedene Stufen stehen für die Anwendung zur Verfügung. Das Gehäuse ist wasserfest konstruiert und wiegt 250 g.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Mit wiederaufladbarem Akku ausgestattet</li>\n<li>Elektrische Rotation mit 2 Stufen</li>\n<li>Integriertes Ultraschallsystem zur Reinigung</li>\n<li>Wasserfeste Konstruktion</li>\n<li>Geringes Gewicht von 250 g</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> 0.25</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19788660539783",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60223649612167",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60223649644935",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60223649677703",
+     "name": "Gold"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19791673196935",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60223649710471",
+     "name": "Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60223649743239",
+     "name": "Englische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68596756775303",
+   "title": "Blau / Chinesische Version",
+   "sku": "CJMB112992401AZ",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78671508963719"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70550387655047",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68596756808071",
+   "title": "Blau / Englische Version",
+   "sku": "CJMB112992402BY",
+   "position": 2,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78671508963719"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70550387687815",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68596756840839",
+   "title": "Rosa / Chinesische Version",
+   "sku": "CJMB112992403CX",
+   "position": 3,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78671508996487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70550387720583",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68596756873607",
+   "title": "Rosa / Englische Version",
+   "sku": "CJMB112992404DW",
+   "position": 4,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78671508996487"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70550387753351",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68596756906375",
+   "title": "Gold / Chinesische Version",
+   "sku": "CJMB112992405EV",
+   "position": 5,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78671509062023"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70550387786119",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68596756939143",
+   "title": "Gold / Englische Version",
+   "sku": "CJMB112992406FU",
+   "position": 6,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Gold"
+    },
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78671509062023"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70550387818887",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.94"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

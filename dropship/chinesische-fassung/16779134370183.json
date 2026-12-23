@@ -1,0 +1,295 @@
+{
+ "id": "gid://shopify/Product/16779134370183",
+ "title": "Kinder-Smartwatch mit 1,44-Zoll-IPS-Bildschirm",
+ "handle": "kinder-smartwatch-mit-1-44-zoll-ips-bildschirm-531cff",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-kinder-baby",
+  "kategorie-uhr",
+  "neuheit",
+  "such-smartband",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für den digitalen Alltag von Kindern bietet dieses Gerät eine praktische Kommunikationsmöglichkeit direkt am Handgelenk. Die Uhr verfügt über einen 1,44 Zoll grossen IPS-Bildschirm und ist mit einer Benutzeroberfläche nach USB 3.0 ausgestattet. Der interne Speicher beläuft sich auf 32 MB.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Display mit IPS-Technologie</li>\n<li>USB 3.0-Schnittstelle integriert</li>\n<li>32 MB Gerätespeicher</li>\n<li>Bildschirmdiagonale von 1,44 Zoll</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 150 g</li>\n<li>\n<strong>Bildschirmgrösse:</strong> 1.44 Zoll</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19753783067015",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60158365925767",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60158365958535",
+     "name": "Blau"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19765597929863",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60158365991303",
+     "name": "Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60158366024071",
+     "name": "Chinesisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68513222197639",
+   "title": "Rosa / Englisch",
+   "sku": "CJXFZNZN00902-Pink-English",
+   "position": 1,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78544765944199"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70466006614407",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68513222230407",
+   "title": "Blau / Englisch",
+   "sku": "CJXFZNZN00902-Blue-English",
+   "position": 2,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78544765976967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70466006647175",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68513222263175",
+   "title": "Rosa / Chinesisch",
+   "sku": "CJXFZNZN00902-Pink-Chinese",
+   "position": 3,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78544765944199"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70466006679943",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68513222295943",
+   "title": "Blau / Chinesisch",
+   "sku": "CJXFZNZN00902-Blue-Chinese",
+   "position": 4,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78544765976967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70466006712711",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

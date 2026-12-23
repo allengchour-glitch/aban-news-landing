@@ -1,0 +1,234 @@
+{
+ "id": "gid://shopify/Product/16800695910791",
+ "title": "Panda-Umarmung kleine LED-Nachtlampe",
+ "handle": "panda-umarmung-kleine-led-nachtlampe-619400",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für das heimische Kinderzimmer oder das Schlafzimmer liefert die kleine Panda‑Umarmung Nachtlampe sanftes Licht. Das Gehäuse besteht aus Silikon und ABS und misst etwa 125 × 109 × 115 mm. Der integrierte 1200 mAh 18650‑Lithium‑Akku ermöglicht 4‑8 Stunden Leuchtdauer und lädt in 3‑4 Stunden auf. Die Stromversorgung liegt bei maximal 36 V, das Net‑Gewicht beträgt rund 180 g.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Spannung ≤ 36 V</li>\n<li>Gewicht 180 g</li>\n<li>Silikon‑ und ABS‑Gehäuse</li>\n<li>Kompakte Masse für Schreibtisch</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 180 g</li>\n<li>\n<strong>Spannung:</strong> ≤ 36V</li>\n<li>\n<strong>Laufzeit:</strong> 4-8 h</li>\n<li>\n<strong>Ladezeit:</strong> 3-4 h</li>\n<li>\n<strong>Masse:</strong> 141 × 90 × 91mm</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19777049330055",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60184715559303",
+     "name": "Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60184715592071",
+     "name": "Englische Version"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19779364684167",
+   "name": "Farbe",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60184715624839",
+     "name": "Panda-Umarmung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60184715657607",
+     "name": "Panda-Gruppe"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68545303773575",
+   "title": "Chinesische Version / Panda-Umarmung",
+   "sku": "CJJT212729701AZ",
+   "position": 1,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    },
+    {
+     "name": "Farbe",
+     "value": "Panda-Umarmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78622024728967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70498217394567",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68545303806343",
+   "title": "Chinesische Version / Panda-Gruppe",
+   "sku": "CJJT212729702BY",
+   "position": 2,
+   "price": "18.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    },
+    {
+     "name": "Farbe",
+     "value": "Panda-Gruppe"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78622024597895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70498217427335",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.83"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68545303839111",
+   "title": "Englische Version / Panda-Umarmung",
+   "sku": "CJJT212729703CX",
+   "position": 3,
+   "price": "19.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    },
+    {
+     "name": "Farbe",
+     "value": "Panda-Umarmung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78622024728967"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70498217460103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "11.52"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

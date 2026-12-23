@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/16740883136903",
+ "title": "Dinosaurier-Nachtlicht USB",
+ "handle": "dinosaurier-nachtlicht-usb-608100",
+ "status": "ACTIVE",
+ "tags": [
+  "beleuchtung",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "kat-nachtlicht-projektor",
+  "lampe",
+  "licht",
+  "neuheit",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Beleuchtung",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>An ruhigen Abend sorgt dieses Nachtlicht für sanftes Licht. Das Modell besteht aus ABS, PP und Silikon, hat eine Nennspannung von 5 V und leistet 2 W. Der USB‑Typ‑C Anschluss lädt die 1200 mAh Batterie auf, die bis zu 6 Stunden bei voller Helligkeit hält. Die Ladezeit beträgt ca. 3 Stunden; ein rotes Licht zeigt das Laden an, grün signalisiert volle Ladung. Im Standby verbraucht das Gerät lediglich 25 µA, und bei niedriger Batterie dimmt das Licht.</p><h3>Das zeichnet es aus</h3><ul>\n<li>USB‑Typ‑C Ladeanschluss</li>\n<li>100 cm USB‑Kabel</li>\n<li>Drei Helligkeitsstufen</li>\n<li>Rotes Lade- und grünes Volllade‑Signal</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 248 g</li>\n<li>\n<strong>Leistung:</strong> 2W</li>\n<li>\n<strong>Akku-Kapazität:</strong> 1200mAh</li>\n<li>\n<strong>Spannung:</strong> ≤36V</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19708736471431",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60071312884103",
+     "name": "Chinesische Verpackung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60071312916871",
+     "name": "Englische Verpackung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68414729585031",
+   "title": "Chinesische Verpackung",
+   "sku": "CJJT263973002BY",
+   "position": 1,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Chinesische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78220881854855"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70358065021319",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.55"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68414729617799",
+   "title": "Englische Verpackung",
+   "sku": "CJJT263973003CX",
+   "position": 2,
+   "price": "20.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Englische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78220881789319"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70358065054087",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "12.55"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

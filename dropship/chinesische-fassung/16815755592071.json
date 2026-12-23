@@ -1,0 +1,150 @@
+{
+ "id": "gid://shopify/Product/16815755592071",
+ "title": "Elektrischer Zahnreiniger und Zahnpolierer",
+ "handle": "elektrischer-zahnreiniger-und-zahnpolierer-213184",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Bei der täglichen Zahnpflege reinigt und poliert dieses elektrische Handgerät die Zahnoberflächen. Der integrierte Magnetschwebemotor arbeitet mit einer Betriebsstufe. Das Gerät wird von einer Lithiumbatterie gespeist und arbeitet mit einer Lautstärke von 36 bis 45 dB. Fünf Aufsätze zur Reinigung sowie ein Datenkabel sind enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Geräuscharmer Betrieb mit 36 bis 45 dB</li>\n<li>Ausgestattet mit Magnetschwebemotor</li>\n<li>Fünf Reinigungsköpfe im Lieferumfang</li>\n<li>Inklusive Datenkabel zum Aufladen</li>\n<li>Silberfarbenes Gehäuse</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 167 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19796844020103",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60239713829255",
+     "name": "Silber Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60239713862023",
+     "name": "Silber Englische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68614489440647",
+   "title": "Silber Chinesische Version",
+   "sku": "CJYD191354201AZ",
+   "position": 1,
+   "price": "36.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Silber Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706537300359"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568772632967",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "28.42"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68614489473415",
+   "title": "Silber Englische Version",
+   "sku": "CJYD191354202BY",
+   "position": 2,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Silber Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78706537234823"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70568772665735",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "19.36"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

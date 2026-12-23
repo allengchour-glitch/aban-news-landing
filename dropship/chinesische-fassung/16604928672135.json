@@ -1,0 +1,149 @@
+{
+ "id": "gid://shopify/Product/16604928672135",
+ "title": "Auto-Halterung mit Ladefunktion und Ablage",
+ "handle": "auto-halterung-mit-ladefunktion-und-ablage-9e7c23",
+ "status": "ACTIVE",
+ "tags": [
+  "auto",
+  "auto-zubehoer",
+  "cj-real",
+  "dropship",
+  "kfz",
+  "neuheit",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Auto-Zubehör",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für eine aufgeräumte Mittelkonsole im Auto oder als praktische Ablage für dein Smartphone dient diese multifunktionale Silikonmatte. Sie bietet eine 2-in-1-Ladefunktion mit Micro-USB- und Lightning-Anschluss. Gefertigt aus lebensmittelechtem Silikon, hält die Matte dein Handy sicher als Halterung. Zudem kannst du darin Münzen und Karten verstauen.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Magnetische Ladeverbindung</li>\n<li>Einhändige Bedienung möglich</li>\n<li>Rutschfeste Unterlage</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 220 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/auto-handy\">Auto &amp; Handy</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19550896554375",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58678900425095",
+     "name": "Chinesische Verpackung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678900457863",
+     "name": "Englische Verpackung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67844038623623",
+   "title": "Chinesische Verpackung",
+   "sku": "CJQCNBQC00023-Chinese packaging",
+   "position": 1,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442162229639"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69839851585927",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.84"
+    },
+    "measurement": {
+     "weight": {
+      "value": 247.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67844038656391",
+   "title": "Englische Verpackung",
+   "sku": "CJQCNBQC00023-English packaging",
+   "position": 2,
+   "price": "26.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Englische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77442162229639"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69839851618695",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "10.84"
+    },
+    "measurement": {
+     "weight": {
+      "value": 247.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

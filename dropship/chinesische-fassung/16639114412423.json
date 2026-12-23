@@ -1,0 +1,152 @@
+{
+ "id": "gid://shopify/Product/16639114412423",
+ "title": "Papiermodell Leuchtturm zum Aufhängen",
+ "handle": "papiermodell-leuchtturm-zum-aufhangen-628500",
+ "status": "ACTIVE",
+ "tags": [
+  "basteln",
+  "cj-real",
+  "diy",
+  "dropship",
+  "handarbeit",
+  "hobby",
+  "kreativ",
+  "mengenrabatt-a",
+  "neuheit",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Basteln & DIY",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für Liebhaber von Bastelarbeiten ist dieses Papiermodell eines Leuchtturms eine kreative Beschäftigung. Es ist aus stabilem Modellkarton gefertigt und hat nach Fertigstellung die Masse 46 x 15 x 54 cm. Das Modell ist in englischer oder chinesischer Version erhältlich. Die Herstellung nimmt etwa 8–12 Stunden in Anspruch und erfordert Werkzeuge wie Weissleim, Schere und Lineal, die du selbst mitbringen musst.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Schwierigkeitsgrad: mittel</li>\n<li>Aus 100 % Papier</li>\n<li>Für die Wanddekoration</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul><li>\n<strong>Gewicht:</strong> ca. 190 g</li></ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19588694344071",
+   "name": "Ausführung",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58678417883527",
+     "name": "Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58678417916295",
+     "name": "Chinesische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67843412689287",
+   "title": "Englische Version",
+   "sku": "CJYD218974601AZ",
+   "position": 1,
+   "price": "17.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77671362986375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838835188103",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 210.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67843412722055",
+   "title": "Chinesische Version",
+   "sku": "CJYD218974602BY",
+   "position": 2,
+   "price": "17.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77671362986375"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69838835220871",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "9.54"
+    },
+    "measurement": {
+     "weight": {
+      "value": 210.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

@@ -1,0 +1,278 @@
+{
+ "id": "gid://shopify/Product/15523222651265",
+ "title": "Flip X10 Headset Smartwatch 2-in-1",
+ "handle": "flip-x10-headset-smartwatch-2-in-1-769472",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-bluetooth",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "geschenkidee",
+  "geschenkideen",
+  "geschenkwelt-ihn",
+  "kategorie-uhr",
+  "menue-kern-0906",
+  "sort-smartwatches",
+  "such-smartband",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die Flip X10 Headset Smartwatch vereint zwei Geräte in einem eleganten Design. Diese innovative Smartwatch ist nicht nur ein Zeitmesser, sondern auch ein praktisches Headset, das sich nahtlos in den Alltag integrieren lässt. Mit ihrem 1.39 Zoll Touchscreen und einer Auflösung von 360x360 Pixeln bietet sie eine klare und intuitive Bedienung. Sie ist nach IP67 staub- und wasserdicht, was sie zu einem robusten Begleiter für verschiedene Aktivitäten macht. Dank der Kompatibilität mit Android 4.4+ und iOS 8.0+ lässt sie sich mühelos mit den meisten Smartphones verbinden.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Kombination aus Smartwatch und integriertem Headset</li>\n<li>1.39 Zoll Touchscreen mit 360x360 Pixel Auflösung</li>\n<li>IP67 Staub- und Wasserdichtigkeit</li>\n<li>Bluetooth 5.0 (Mobil) und 4.0 (Datenspeicherung)</li>\n<li>Akkulaufzeit von 8-12 Tagen im Standby und 3.5 Stunden Musikwiedergabe</li>\n<li>Magnetische Ladefunktion</li>\n<li>Kompatibel mit Android 4.4+ und iOS 8.0+</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff, Metall</li>\n<li>\n<strong>Gewicht:</strong> ca. 170 g</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17972820509057",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58625318551943",
+     "name": "Schwarz Fremdsprache"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58625318584711",
+     "name": "Silber Fremdsprache"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58625318617479",
+     "name": "Schwarz Chinesisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58625318650247",
+     "name": "Silber Chinesisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67801803456903",
+   "title": "Schwarz Fremdsprache",
+   "sku": "CJJX200489101AZ",
+   "position": 1,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz Fremdsprache"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843153781127"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789880811911",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 190.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801803489671",
+   "title": "Silber Fremdsprache",
+   "sku": "CJJX200489102BY",
+   "position": 2,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silber Fremdsprache"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843153813895"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789880844679",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 190.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801803522439",
+   "title": "Schwarz Chinesisch",
+   "sku": "CJJX200489103CX",
+   "position": 3,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843153846663"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789880877447",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 190.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801803555207",
+   "title": "Silber Chinesisch",
+   "sku": "CJJX200489104DW",
+   "position": 4,
+   "price": "73.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Silber Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843153879431"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789880910215",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "50.98"
+    },
+    "measurement": {
+     "weight": {
+      "value": 190.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

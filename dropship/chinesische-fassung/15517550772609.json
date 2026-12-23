@@ -1,0 +1,299 @@
+{
+ "id": "gid://shopify/Product/15517550772609",
+ "title": "Kinder Smartwatch mit Dual-Kamera & Spielen",
+ "handle": "kinder-smartwatch-mit-dual-kamera-spielen-716160",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-kinder-baby",
+  "kategorie-uhr",
+  "sort-kinder-baby",
+  "sort-smartwatches",
+  "sort-smartwatches-kinder",
+  "such-smartband",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Diese kreative Smartwatch wurde speziell für Kinder entwickelt und bietet neben der Uhrzeit zahlreiche unterhaltsame Funktionen. Mit der Dual-Kamera können kleine Entdecker Fotos aufnehmen und besondere Momente festhalten. Die Uhr verfügt über integrierte Spiele, die für Spass und Unterhaltung sorgen.</p><p>Dank des intuitiven Touchscreens und der zusätzlichen Tasten ist die Bedienung kinderleicht. Das robuste Gehäuse aus ABS und das weiche Silikonarmband sorgen für einen angenehmen Tragekomfort und Langlebigkeit. Die Smartwatch ist in Blau und Pink erhältlich und eignet sich perfekt als Geschenk für neugierige Kinder.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Material: ABS und Silikon</li>\n<li>Touchscreen: Ja</li>\n<li>Batteriekapazität: 600 mAh</li>\n<li>Bildschirmgrösse: 1,54 Zoll TFT quadratisch</li>\n<li>Abmessungen: 232 x 43 x 16 mm</li>\n<li>Gewicht: 48 g</li>\n<li>Zielgruppe: Kinder</li>\n<li>Tragestil: Armband</li>\n<li>Kabellose Reichweite: 10 m und mehr</li>\n<li>Bedienung: Touchscreen und Tasten</li>\n<li>Kommunikationsfunktion: Ja</li>\n\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Akku-Kapazität:</strong> 600mAh</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17965698384257",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624960659847",
+     "name": "Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624960692615",
+     "name": "Rosa"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19621050843527",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624960725383",
+     "name": "China Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624960758151",
+     "name": "Ausland Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67801655705991",
+   "title": "Blau / China Version",
+   "sku": "CJZN115952001AZ",
+   "position": 1,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "China Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70685856465281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789729063303",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801655738759",
+   "title": "Blau / Ausland Version",
+   "sku": "CJZN115952002BY",
+   "position": 2,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Ausland Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70685856465281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789729096071",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801655771527",
+   "title": "Rosa / China Version",
+   "sku": "CJZN115952003CX",
+   "position": 3,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "China Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843049251207"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789729128839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801655804295",
+   "title": "Rosa / Ausland Version",
+   "sku": "CJZN115952004DW",
+   "position": 4,
+   "price": "32.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Modell",
+     "value": "Ausland Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77843049251207"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789729161607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "21.07"
+    },
+    "measurement": {
+     "weight": {
+      "value": 400.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

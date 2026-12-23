@@ -1,0 +1,218 @@
+{
+ "id": "gid://shopify/Product/15484425535873",
+ "title": "Gewichtete Schlafmaske mit Ohrstöpseln",
+ "handle": "gewichtete-schlafmaske-mit-ohrstopseln-602800",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dekoration",
+  "dropship",
+  "haushalt",
+  "maske",
+  "mengenrabatt-b",
+  "neuheit",
+  "ohrstoepseln",
+  "rueckhol-0907",
+  "sort-schlafmasken-augenmasken",
+  "sort-schlafmasken-nackenkissen",
+  "such-schlafmaske",
+  "varianten-nachgezogen-1025",
+  "wohnen"
+ ],
+ "productType": "Wohnen & Deko",
+ "descriptionHtml": "<!-- ls-var-v1 --><!-- ls-text-v2 --><p>Diese gewichtete Schlafmaske ist als Kombination mit Ohrstöpseln gedacht: Die Maske aus Memory-Schaum umschliesst die Augen vollständig, die Ohrstöpsel gehören gleich dazu. Sie soll Licht abschirmen, die Augen entlasten und dir helfen, leichter zur Ruhe zu kommen. Mit 213 g ist sie bewusst schwerer als eine gewöhnliche Schlafmaske, du spürst sie also deutlich auf dem Gesicht.</p><h4>Material</h4><p>Die Maske besteht aus einem Materialmix: Spandex, Eisseide, einer Polyester-Baumwoll-Mischung, Memory-Schaum und Polyurethan. Die Farbe ist Schwarz (M5), das Design ist unisex.</p><h4>Welche Ausführung?</h4><p>Zur Auswahl stehen drei Ausführungen: die Englische Version, die Chinesische Version und eine unbeschriftete englische Version. Sie unterscheiden sich in der Beschriftung der Maske, die Farbe ist bei allen Schwarz. Wenn du keinen Aufdruck möchtest, nimm die unbeschriftete Version.</p><!-- /ls-text-v2 -->\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/wohnen-dekoration\">Wohnen &amp; Deko</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17925781062017",
+   "name": "Modell",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58597743624583",
+     "name": "Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58597743657351",
+     "name": "Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58597743690119",
+     "name": "Unbeschriftete Englische Version"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67790367916423",
+   "title": "Englische Version",
+   "sku": "CJYD302960701AZ",
+   "position": 1,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70386160959873"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775511585159",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 316.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67790367949191",
+   "title": "Chinesische Version",
+   "sku": "CJYD302960702BY",
+   "position": 2,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Chinesische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70386160959873"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775511617927",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 316.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67790367981959",
+   "title": "Unbeschriftete Englische Version",
+   "sku": "CJYD302960703CX",
+   "position": 3,
+   "price": "39.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Modell",
+     "value": "Unbeschriftete Englische Version"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70386160959873"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69775511650695",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "24.88"
+    },
+    "measurement": {
+     "weight": {
+      "value": 316.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

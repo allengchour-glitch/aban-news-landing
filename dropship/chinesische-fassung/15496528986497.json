@@ -1,0 +1,296 @@
+{
+ "id": "gid://shopify/Product/15496528986497",
+ "title": "Gesichtsroller zur Straffung & Konturierung",
+ "handle": "gesichtsroller-zur-straffung-konturierung-635100",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "sort-gua-sha-gesichtsroller",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Dieses handliche Gesichtsroller-Massagegerät wurde entwickelt, um die Gesichtskonturen zu straffen und zu definieren. Es ist in zwei Farbvarianten erhältlich: Pink sowie Weiss mit Grün. Dank seiner kompakten Grösse von 94 x 48 x 285 mm liegt es gut in der Hand. Das Gerät arbeitet mit einer Leistung von 0.37W und einem Arbeitsstrom von 10mA, was eine kontinuierliche Betriebszeit von bis zu 40 Stunden ermöglicht. Im Lieferumfang ist ein Massagegerät enthalten.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Strafft und liftet die Gesichtskonturen</li>\n<li>Kompaktes und handliches Design</li>\n<li>Lange Akkulaufzeit von bis zu 40 Stunden</li>\n<li>Erhältlich in Pink oder Weiss-Grün</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17941326266753",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800192029063",
+     "name": "Rosa"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800192061831",
+     "name": "Weiss mit Grün"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19649472692615",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58800192094599",
+     "name": "Chinesische Verpackung"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58800192127367",
+     "name": "Englische Verpackung"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67948396052871",
+   "title": "Rosa / Chinesische Verpackung",
+   "sku": "CJYD273820901AZ",
+   "position": 1,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949887742343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934744961415",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948396085639",
+   "title": "Rosa / Englische Verpackung",
+   "sku": "CJYD273820902BY",
+   "position": 2,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Rosa"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949887742343"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934744994183",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948396118407",
+   "title": "Weiss mit Grün / Chinesische Verpackung",
+   "sku": "CJYD273820903CX",
+   "position": 3,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Chinesische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949887775111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934745026951",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67948396151175",
+   "title": "Weiss mit Grün / Englische Verpackung",
+   "sku": "CJYD273820904DW",
+   "position": 4,
+   "price": "25.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss mit Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "Englische Verpackung"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77949887775111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69934745059719",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "17.74"
+    },
+    "measurement": {
+     "weight": {
+      "value": 440.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

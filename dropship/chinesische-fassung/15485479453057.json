@@ -1,0 +1,584 @@
+{
+ "id": "gid://shopify/Product/15485479453057",
+ "title": "Dynamisches Mikrofon",
+ "handle": "dynamisches-mikrofon-611300",
+ "status": "ACTIVE",
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "neuheit",
+  "rueckhol-0907",
+  "sort-mikrofone",
+  "sort-mikrofone-zubehoer",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Elektronik",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Das professionelle dynamische Mikrofon ist ideal für Karaoke und Bühnenauftritte sowie für Computer-Aufnahmen. Es ist in den Farben Schwarz und Grün verfügbar und verfügt über eine 3,5mm- und 6,5mm-Buchse. Das Mikrofon ist mit einer englischen und chinesischen Bedienungsanleitung ausgestattet.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Nennleistung: 5</li>\n<li>Nennspannung: 5</li>\n<li>Farben: Schwarz und Grün</li>\n<li>Verpackungsinhalt: Mikrofon*1pcs</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/trends-gadgets\">Trends &amp; Gadgets</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17926970474881",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58676866810247",
+     "name": "Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676866843015",
+     "name": "Grün"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19633909105031",
+   "name": "Ausführung",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58676866875783",
+     "name": "3.5 mm"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676866908551",
+     "name": "6.5 mm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19633909137799",
+   "name": "Ausführung 2",
+   "position": 3,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58676866941319",
+     "name": "Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58676866974087",
+     "name": "Chinesisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67841445724551",
+   "title": "Schwarz / 3.5 mm / Englisch",
+   "sku": "CJYD303296502BY",
+   "position": 1,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "3.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882970145159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709153671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841445757319",
+   "title": "Schwarz / 3.5 mm / Chinesisch",
+   "sku": "CJYD303296503CX",
+   "position": 2,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "3.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882970145159"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709186439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841445790087",
+   "title": "Schwarz / 6.5 mm / Englisch",
+   "sku": "CJYD303296504DW",
+   "position": 3,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "6.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882970177927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709219207",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841445822855",
+   "title": "Schwarz / 6.5 mm / Chinesisch",
+   "sku": "CJYD303296505EV",
+   "position": 4,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Ausführung",
+     "value": "6.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882970177927"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709251975",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841445855623",
+   "title": "Grün / 3.5 mm / Englisch",
+   "sku": "CJYD303296506FU",
+   "position": 5,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "3.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882970210695"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709284743",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841445888391",
+   "title": "Grün / 3.5 mm / Chinesisch",
+   "sku": "CJYD303296507GT",
+   "position": 6,
+   "price": "22.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "3.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/77882970210695"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709317511",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "14.59"
+    },
+    "measurement": {
+     "weight": {
+      "value": 420.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841445921159",
+   "title": "Grün / 6.5 mm / Englisch",
+   "sku": "CJYD303296508HS",
+   "position": 7,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "6.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70395758117249"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709350279",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67841445953927",
+   "title": "Grün / 6.5 mm / Chinesisch",
+   "sku": "CJYD303296509IR",
+   "position": 8,
+   "price": "23.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Grün"
+    },
+    {
+     "name": "Ausführung",
+     "value": "6.5 mm"
+    },
+    {
+     "name": "Ausführung 2",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70395758117249"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69835709383047",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "15.41"
+    },
+    "measurement": {
+     "weight": {
+      "value": 470.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

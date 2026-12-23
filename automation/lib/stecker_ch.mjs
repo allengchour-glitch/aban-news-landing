@@ -115,6 +115,26 @@ export function skuRest(sku) {
 /** Tor für CJ-Detaildaten. → {varianten (ohne fremde Stecker, EU zuerst), sperre: Grund|null, weg: n, einzelSku: EU-variantSku|null}
  *  Nur variantKey + variantSku zählen: variantNameEn beginnt mit dem Produktnamen («… With US-standard Plug …»). */
 export function steckerTor(titel, varianten, typ = '') {
+  const z = ohneChinesisch(varianten);   // 23.12.2026: chinesische Sprachfassung neben englischer gar nicht anlegen
+  const r = nurStecker(titel, z.varianten, typ);
+  if (!z.weg) return r;
+  return { ...r, weg: r.weg + z.weg, einzelSku: r.einzelSku || (r.varianten.length === 1 ? r.varianten[0].variantSku || null : null) };
+}
+
+// Zwillingsregel wie automation/chinesische_fassung.py: «Black-Chinese» fällt nur weg, wenn «Black-English»/«Black-Foreign …» dasteht.
+const CN_WORT = /(?<![a-z])(?:pure\s+)?(?:china|chinese|cn)(?![a-z])/gi;
+const FREMD_WORT = /(?<![a-z])(?:(?:pure|all)\s+)?(?:english|foreign(?:\s+language)?|overseas|international)(?![a-z])/gi;
+const form = (t, re) => t.replace(re, '@').replace(/[\s,;/·-]+/g, ' ').trim().toLowerCase();
+export function ohneChinesisch(varianten) {
+  const vs = (varianten || []).filter(v => v && typeof v === 'object');
+  const k = vs.map(v => String(v.variantKey || ''));
+  const n = (t, re) => (t.match(re) || []).length;
+  const fremde = new Set(k.filter(t => n(t, FREMD_WORT) === 1 && !n(t, CN_WORT)).map(t => form(t, FREMD_WORT)));
+  const bleibt = vs.filter((v, i) => !(n(k[i], CN_WORT) === 1 && !n(k[i], FREMD_WORT) && fremde.has(form(k[i], CN_WORT))));
+  return bleibt.length === vs.length ? { varianten: varianten || [], weg: 0 } : { varianten: bleibt, weg: vs.length - bleibt.length };
+}
+
+function nurStecker(titel, varianten, typ = '') {
   const vs = (varianten || []).filter(v => v && typeof v === 'object');
   const nichts = { varianten: varianten || [], sperre: null, weg: 0, einzelSku: null };
   if (!vs.length) return nichts;
@@ -145,6 +165,9 @@ const TOR_FAELLE = [ // echte CJ-Varianten (Abfragen 22.12.2026)
   ['nur CH', 'Nano Facial Steamer Lamp', [V('White-CH'), V('Pink-CH')], [], 'CN'],
   ['Ringe nie', 'Vintage-Ring', [V('US No 7', 'A'), V('US No 8', 'B')], ['A', 'B'], null],
   ['Kleid nie', 'Maxikleid', [V('Black-US 6', 'A'), V('Black-EU 38', 'B')], ['A', 'B'], null],
+  ['Uhr chinesisch/fremd', "E7 Children's Smart Watch", [V('Black blue-Chinese', 'A'), V('Black blue-Foreign language', 'B'), V('Grey-Chinese', 'C')], ['B', 'C'], null],
+  ['Uhr chinesisch/englisch', "Children's phone watch", [V('Pink-Chinese', 'A'), V('Pink-English', 'B')], ['B'], null],
+  ['Anleitung zweisprachig', 'Pumpkin Lamp', [V('Chinese And English Manual', 'A'), V('All English Manual', 'B')], ['A', 'B'], null],
   ['Farben nie', 'Elektrische Zahnbürste', [V('White', 'A'), V('China Red', 'B')], ['A', 'B'], null],
 ];
 export function selbsttest(leise = false) {

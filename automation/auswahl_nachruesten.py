@@ -250,6 +250,12 @@ def plane(zeile):
     # 08.10.2026: Mehrdimensional (Farbe × Grösse …), Stecker-Teil gefiltert, Reste per KI mit harter Prüfung.
     # 22.12.2026 Stecker-Tor (automation/lib/stecker_ch.py, wie die Importer): US/UK/AU/CN…-Varianten auch in Formen, die STECKER_TEIL
     # nicht kennt («British rules», «220VUS», «China / …»), gar nicht erst anbieten.
+    from chinesische_fassung import weg as _cn_weg   # 23.12.2026: chinesische Sprachfassung neben englischer nicht (wieder) anbieten
+    _raus = set(_cn_weg([v.get("variantKey") or "" for v in vs]))
+    if _raus:
+        vs = [v for i, v in enumerate(vs) if i not in _raus]
+        if len(vs) < 2:
+            return None, "nach Abzug der chinesischen Fassung keine Auswahl mehr"
     codes = stecker_ch.codes_je_variante(p["title"], [[v.get("variantKey") or "", sku_rest(v.get("variantSku"))] for v in vs])
     if any(stecker_ch.fremd(c) for c in codes):
         rest = [(v, c) for v, c in zip(vs, codes) if not stecker_ch.fremd(c)]

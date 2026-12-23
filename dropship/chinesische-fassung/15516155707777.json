@@ -1,0 +1,552 @@
+{
+ "id": "gid://shopify/Product/15516155707777",
+ "title": "E7 Kinder Smartwatch 4G mit Videocall & GPS",
+ "handle": "e7-kinder-smartwatch-4g-mit-videocall-gps-846080",
+ "status": "ACTIVE",
+ "tags": [
+  "anschluss-wlan",
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "elektronik",
+  "gadget",
+  "kat-kinder-baby",
+  "kategorie-uhr",
+  "netz-geprueft",
+  "rueckhol-0907",
+  "sort-kinder-baby",
+  "sort-smartwatches",
+  "sort-smartwatches-anruf",
+  "sort-smartwatches-gps",
+  "sort-smartwatches-kinder",
+  "such-smartband",
+  "tech",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Uhren",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Die E7 Kinder Smartwatch ist der ideale Begleiter für dein Kind. Mit 4G Full Netcom ermöglicht sie Videotelefonie und bietet dank WLAN-Standortbestimmung zusätzliche Sicherheit. Das 1.54 Zoll IPS Touchscreen-Display ist einfach zu bedienen und die 2-Megapixel-Kamera hält besondere Momente fest. Der 750mAh Akku sorgt für ausreichend Laufzeit.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Videotelefonie über 4G Full Netcom</li>\n<li>WLAN-Standortbestimmung für mehr Sicherheit</li>\n<li>1.54 Zoll IPS Touchscreen und Tastenbedienung</li>\n<li>2 Millionen Pixel Kamera</li>\n<li>750mAh Akkukapazität</li>\n<li>Kompatibel mit Android Plattformen</li>\n<li>Zusätzliche Funktionen: Anruf, mobile Positionierung, Social Entertainment, Schrittzähler</li>\n<li>Erweiterbarer Speicher bis zu 32G</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Gewicht:</strong> ca. 90 g</li>\n<li>\n<strong>Akku-Kapazität:</strong> 750 mAh</li>\n<li>\n<strong>Bildschirmgrösse:</strong> 1.54 Zoll</li>\n<li>\n<strong>Kamera-Auflösung:</strong> 2 MP</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div><!-- ls-xsell-v1 --><p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href=\"/collections/premium-schmuck\">Schmuck &amp; Uhren</a> · <a href=\"/collections/bestseller-premium-heroes\">Bestseller</a></p>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17964161794433",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624964788615",
+     "name": "Schwarz / Blau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624964821383",
+     "name": "Schwarz / Grau"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624964854151",
+     "name": "Schwarzpuder"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624964886919",
+     "name": "Weisspuder"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19621052219783",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58624964919687",
+     "name": "Chinese"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58624964952455",
+     "name": "Fremdsprache"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/67801659867527",
+   "title": "Schwarz / Blau / Chinese",
+   "sku": "CJZN125541501AZ",
+   "position": 1,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz / Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinese"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674998067585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733224839",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801659900295",
+   "title": "Schwarz / Blau / Fremdsprache",
+   "sku": "CJZN125541502BY",
+   "position": 2,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz / Blau"
+    },
+    {
+     "name": "Modell",
+     "value": "Fremdsprache"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674998067585"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733257607",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801659933063",
+   "title": "Schwarz / Grau / Chinese",
+   "sku": "CJZN125541503CX",
+   "position": 3,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz / Grau"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinese"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674997969281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733290375",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801659965831",
+   "title": "Schwarz / Grau / Fremdsprache",
+   "sku": "CJZN125541504DW",
+   "position": 4,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz / Grau"
+    },
+    {
+     "name": "Modell",
+     "value": "Fremdsprache"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674997969281"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733323143",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801659998599",
+   "title": "Schwarzpuder / Chinese",
+   "sku": "CJZN125541505EV",
+   "position": 5,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarzpuder"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinese"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674998100353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733355911",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801660031367",
+   "title": "Schwarzpuder / Fremdsprache",
+   "sku": "CJZN125541506FU",
+   "position": 6,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarzpuder"
+    },
+    {
+     "name": "Modell",
+     "value": "Fremdsprache"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674998100353"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733388679",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801660064135",
+   "title": "Weisspuder / Chinese",
+   "sku": "CJZN125541507GT",
+   "position": 7,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weisspuder"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinese"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674998002049"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733421447",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/67801660096903",
+   "title": "Weisspuder / Fremdsprache",
+   "sku": "CJZN125541508HS",
+   "position": 8,
+   "price": "59.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weisspuder"
+    },
+    {
+     "name": "Modell",
+     "value": "Fremdsprache"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/70674998002049"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/69789733454215",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "38.38"
+    },
+    "measurement": {
+     "weight": {
+      "value": 110.0,
+      "unit": "GRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

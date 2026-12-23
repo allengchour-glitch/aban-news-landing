@@ -285,6 +285,9 @@ PRUEFUNGEN = [
     # 22.12.2026 Netzstecker CH/LI (dropship/stecker-ch-2212/): US/UK/AU/CN-Varianten dürfen nicht kaufbar sein, auch nicht aus Neuimporten/Nachrüstern. Regeln
     # data/stecker_ch_regel.json (Python + Importer-Tor lib/stecker_ch.mjs, gleiche Kanarien). Wache liest nur (Neuimporte 72 h + bereinigte Produkte), Exit 2 = ⚠️, 3 = unklar.
     ("STECKER-CH", ["python3", "automation/cj_stecker_ch_heilen.py", "--wache"], "wache", "--wache"),
+    # 23.12.2026: chinesische Sprachfassung kaufbar neben der englischen (Kinder-Smartwatches, Kameras …) — Tor in lib/stecker_ch.mjs
+    ("CHINESISCHE-FASSUNG", ["python3", "automation/chinesische_fassung.py", "--wache"], "wache", "--wache"),
+    ("CHINESISCHE-FASSUNG-TEST", ["python3", "automation/chinesische_fassung.py", "--selbsttest"], "exit", "--selbsttest"),
     ("STECKER-CH-TEST", ["python3", "automation/cj_stecker_ch_heilen.py", "--selbsttest"], "exit", "--selbsttest"),
     ("STECKER-TOR-TEST", [NODE, "automation/lib/stecker_ch.mjs", "--selbsttest"], "exit", ".mjs"),
     ("STECKER-TOR-MUTATION", [NODE, "automation/lib/stecker_ch.mjs", "--mutation"], "exit", "--mutation"),

@@ -1,0 +1,293 @@
+{
+ "id": "gid://shopify/Product/16802642231687",
+ "title": "Intelligenter Porenreiniger mit Vakuumsaugung",
+ "handle": "intelligenter-porenreiniger-mit-vakuumsaugung-2aacec",
+ "status": "ACTIVE",
+ "tags": [
+  "beauty",
+  "cj-real",
+  "dropship",
+  "hautpflege",
+  "neuheit",
+  "pflege",
+  "skincare",
+  "varianten-nachgezogen-1025"
+ ],
+ "productType": "Hautpflege",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für die gründliche Gesichtsreinigung zu Hause befreit dieses Gerät die Poren von Verunreinigungen. Das Gerät arbeitet mit Vakuumsaugung und bietet zwei verschiedene Modi für unterschiedliche Hautbedürfnisse. Der manuelle Modus eignet sich für unempfindliche Haut mit dauerhaftem Saugdruck, während der automatische Modus für empfindliche Haut im Vier-Sekunden-Takt arbeitet. Die Nennspannung liegt bei 3,7 V und die Nennleistung bei 4 W. Der integrierte Akku verfügt über eine Kapazität von 400 mAh. Zum Lieferumfang gehören das Hauptgerät, ein Netzkabel, drei schwarze Saugköpfe und ein Cupping-Massagekopf.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Zwei Modi für die Anwendung</li>\n<li>400-mAh-Akku integriert</li>\n<li>Drei schwarze Saugköpfe enthalten</li>\n<li>Inklusive Cupping-Massagekopf</li>\n<li>Mit beiliegendem Netzkabel</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Metall, Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 600 g</li>\n<li>\n<strong>Akku-Kapazität:</strong> 400mAh</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19779694264711",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60195879879047",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195879911815",
+     "name": "Schwarz"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19783007273351",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60195879944583",
+     "name": "Englisch"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60195879977351",
+     "name": "Chinesisch"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68558652899719",
+   "title": "Weiss / Englisch",
+   "sku": "CJBJPFMB00746-White-English",
+   "position": 1,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78631350731143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511866642823",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558652932487",
+   "title": "Schwarz / Chinesisch",
+   "sku": "CJBJPFMB00746-Black-Chinese",
+   "position": 2,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647854367111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511866675591",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558652965255",
+   "title": "Schwarz / Englisch",
+   "sku": "CJBJPFMB00746-Black-English",
+   "position": 3,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Schwarz"
+    },
+    {
+     "name": "Modell",
+     "value": "Englisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78647854367111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511866708359",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68558652998023",
+   "title": "Weiss / Chinesisch",
+   "sku": "CJBJPFMB00746-White-Chinese",
+   "position": 4,
+   "price": "35.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "Weiss"
+    },
+    {
+     "name": "Modell",
+     "value": "Chinesisch"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78631350731143"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70511866741127",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "27.17"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}

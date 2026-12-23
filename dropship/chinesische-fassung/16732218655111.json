@@ -1,0 +1,1275 @@
+{
+ "id": "gid://shopify/Product/16732218655111",
+ "title": "Retro Handheld Game Console 4,5-Zoll",
+ "handle": "retro-handheld-game-console-4-5-zoll-609000",
+ "status": "ACTIVE",
+ "tags": [
+  "cj-real",
+  "dropship",
+  "gadgets",
+  "gaming",
+  "konsole",
+  "neuheit",
+  "ps4",
+  "ps5",
+  "varianten-nachgezogen-1025",
+  "xbox"
+ ],
+ "productType": "Gaming-Zubehör",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Für unterwegs bietet die tragbare Spielkonsole klassische Retro‑Spiele auf einem 4,5‑Zoll‑Bildschirm. Das Gehäuse besteht aus robustem ABS, die integrierte 4000 mAh‑Batterie ermöglicht mehrere Spielstunden ohne Netzanschluss. Über Wi‑Fi können zwei Spieler gleichzeitig online gegeneinander antreten. Anschlüsse: USB‑Ladebuchse. Masse: 14,5 × 9,5 × 2,9 cm. Lieferumfang: 1 x Konsole, 1 x Aufbewahrungstasche, 1 x Ladekabel, 1 x Schutzfolie, 1 x Hinweis­karte.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Horizontale Ausrichtung für klassische Spiele</li>\n<li>Universal einsetzbar für alle Altersgruppen</li>\n<li>Inklusive Aufbewahrungstasche für sicheren Transport</li>\n</ul>\n<div class=\"ls-produktdetails\">\n<!--ls-feed-details--><h4>Produktdetails</h4>\n<ul>\n<li>\n<strong>Material:</strong> Kunststoff</li>\n<li>\n<strong>Gewicht:</strong> ca. 500 g</li>\n<li>\n<strong>Bildschirmgrösse:</strong> 4.5 Zoll</li>\n<li>\n<strong>Akku-Kapazität:</strong> 4000 mAh</li>\n<li>\n<strong>Stromversorgung:</strong> Batterie/Akku</li>\n</ul>\n</div>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19698757239175",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722609543",
+     "name": "64g Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722642311",
+     "name": "64g Chinesische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722675079",
+     "name": "128g Englische Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722707847",
+     "name": "128g Chinesische Version"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19749280776583",
+   "name": "Modell",
+   "position": 2,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722740615",
+     "name": "Weiss"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722773383",
+     "name": "Transparenter Korb"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722806151",
+     "name": "Transparentes Schwarz"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722838919",
+     "name": "Korb-Farbe"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/60118722871687",
+     "name": "Transparentes Grün"
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/68462286930311",
+   "title": "64g Englische Version / Weiss",
+   "sku": "CJYD336783201AZ",
+   "position": 1,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539393415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814616455",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462286963079",
+   "title": "64g Englische Version / Transparenter Korb",
+   "sku": "CJYD336783202BY",
+   "position": 2,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparenter Korb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539360647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814649223",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462286995847",
+   "title": "64g Englische Version / Transparentes Schwarz",
+   "sku": "CJYD336783203CX",
+   "position": 3,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539426183"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814681991",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287028615",
+   "title": "64g Englische Version / Korb-Farbe",
+   "sku": "CJYD336783204DW",
+   "position": 4,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Korb-Farbe"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170538377607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814714759",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287061383",
+   "title": "64g Englische Version / Transparentes Grün",
+   "sku": "CJYD336783205EV",
+   "position": 5,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Grün"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539295111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814747527",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287094151",
+   "title": "64g Chinesische Version / Weiss",
+   "sku": "CJYD336783206FU",
+   "position": 6,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539393415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814780295",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287126919",
+   "title": "64g Chinesische Version / Transparenter Korb",
+   "sku": "CJYD336783207GT",
+   "position": 7,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparenter Korb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539360647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814813063",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287159687",
+   "title": "64g Chinesische Version / Transparentes Schwarz",
+   "sku": "CJYD336783208HS",
+   "position": 8,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539426183"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814845831",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287192455",
+   "title": "64g Chinesische Version / Korb-Farbe",
+   "sku": "CJYD336783209IR",
+   "position": 9,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Korb-Farbe"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170538377607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814878599",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287225223",
+   "title": "64g Chinesische Version / Transparentes Grün",
+   "sku": "CJYD336783210JQ",
+   "position": 10,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "64g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Grün"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539295111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814911367",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287257991",
+   "title": "128g Englische Version / Weiss",
+   "sku": "CJYD336783211KP",
+   "position": 11,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539393415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814944135",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287290759",
+   "title": "128g Englische Version / Transparenter Korb",
+   "sku": "CJYD336783212LO",
+   "position": 12,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparenter Korb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539360647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405814976903",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287323527",
+   "title": "128g Englische Version / Transparentes Schwarz",
+   "sku": "CJYD336783213MN",
+   "position": 13,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539426183"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815009671",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287356295",
+   "title": "128g Englische Version / Korb-Farbe",
+   "sku": "CJYD336783214NM",
+   "position": 14,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Korb-Farbe"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170538377607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815042439",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287389063",
+   "title": "128g Englische Version / Transparentes Grün",
+   "sku": "CJYD336783215OL",
+   "position": 15,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Englische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Grün"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539295111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815075207",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287421831",
+   "title": "128g Chinesische Version / Weiss",
+   "sku": "CJYD336783216PK",
+   "position": 16,
+   "price": "65.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Weiss"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539393415"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815107975",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "53.15"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287454599",
+   "title": "128g Chinesische Version / Transparenter Korb",
+   "sku": "CJYD336783217QJ",
+   "position": 17,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparenter Korb"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539360647"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815140743",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287487367",
+   "title": "128g Chinesische Version / Transparentes Schwarz",
+   "sku": "CJYD336783218RI",
+   "position": 18,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Schwarz"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539426183"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815173511",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287520135",
+   "title": "128g Chinesische Version / Korb-Farbe",
+   "sku": "CJYD336783219SH",
+   "position": 19,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Korb-Farbe"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170538377607"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815206279",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/68462287552903",
+   "title": "128g Chinesische Version / Transparentes Grün",
+   "sku": "CJYD336783220TG",
+   "position": 20,
+   "price": "70.90",
+   "compareAtPrice": null,
+   "barcode": null,
+   "taxable": true,
+   "inventoryPolicy": "CONTINUE",
+   "availableForSale": true,
+   "selectedOptions": [
+    {
+     "name": "Farbe",
+     "value": "128g Chinesische Version"
+    },
+    {
+     "name": "Modell",
+     "value": "Transparentes Grün"
+    }
+   ],
+   "media": {
+    "nodes": [
+     {
+      "id": "gid://shopify/MediaImage/78170539295111"
+     }
+    ]
+   },
+   "metafields": {
+    "nodes": []
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/70405815239047",
+    "tracked": false,
+    "requiresShipping": true,
+    "unitCost": {
+     "amount": "56.73"
+    },
+    "measurement": {
+     "weight": {
+      "value": 0.0,
+      "unit": "KILOGRAMS"
+     }
+    },
+    "inventoryLevels": {
+     "nodes": [
+      {
+       "location": {
+        "id": "gid://shopify/Location/109350125953"
+       },
+       "quantities": [
+        {
+         "quantity": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "fr": []
+}
