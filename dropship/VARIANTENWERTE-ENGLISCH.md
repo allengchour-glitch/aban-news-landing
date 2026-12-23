@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 12:24 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 12:25 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'241**
-- Optionen mit englischen Werten (Kandidaten): 88
+- Produkte gesehen: **1'837**
+- Optionen mit englischen Werten (Kandidaten): 97
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 247
+- Werte mit unbekanntem Wort (unverändert): 268
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kleidungsstueck-im-wert»: 4
 - übersprungen «kollision-nach-uebersetzung»: 1
@@ -120,5 +120,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`fabric` 29, `decoration` 24, `color` 16, `straight` 10, `european` 8, `01schwarz` 8, `01braun` 8, `core` 8, `code` 6, `fur` 6, `dark` 5, `free` 5, `tie` 5, `asian` 5, `cap` 4, `word` 4, `two` 4, `zipper` 4, `cover` 4, `decor` 4, `⟨satzbau:adjektiv-vor-nomen⟩` 3, `one` 3, `foot` 3, `covering` 3, `cloth` 3, `coverandpillow` 3, `feather` 3, `inner` 3, `ring` 3, `filling` 3, `finish` 2, `check` 2, `leaves` 2, `8819light` 2, `8810light` 2, `size` 2, `antlers` 2, `laced` 2, `four` 2, `headed` 2, `punch` 2, `breathable` 2, `heather` 2, `label` 2, `armband` 2, `lumbar` 2, `stiletto` 2, `⟨satzbau:nomen-nomen⟩` 2, `inside` 2, `increased` 2, `tea` 2, `oat` 2, `chinese` 2, `mokka` 1, `surface` 1, `slipper` 1, `grain` 1, `first` 1, `layer` 1, `pig` 1
+`fabric` 29, `decoration` 24, `color` 16, `straight` 10, `european` 8, `01schwarz` 8, `01braun` 8, `core` 8, `code` 6, `fur` 6, `tea` 6, `dark` 5, `free` 5, `tie` 5, `zipper` 5, `asian` 5, `cap` 4, `word` 4, `two` 4, `cover` 4, `decor` 4, `⟨satzbau:adjektiv-vor-nomen⟩` 3, `one` 3, `foot` 3, `covering` 3, `cloth` 3, `coverandpillow` 3, `feather` 3, `inner` 3, `ring` 3, `filling` 3, `finish` 2, `check` 2, `leaves` 2, `8819light` 2, `8810light` 2, `size` 2, `kaki` 2, `antlers` 2, `laced` 2, `four` 2, `headed` 2, `punch` 2, `breathable` 2, `heather` 2, `label` 2, `armband` 2, `lumbar` 2, `stiletto` 2, `⟨satzbau:nomen-nomen⟩` 2, `inside` 2, `increased` 2, `oat` 2, `chinese` 2, `milk` 2, `bag` 2, `makeup` 2, `pinseltasche` 2, `mokka` 1, `surface` 1
 
