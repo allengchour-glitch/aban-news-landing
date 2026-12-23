@@ -356,3 +356,4 @@ CJYD175420101AZ	2026-12-23	JURY 5.67: Das Video wirkt extrem billig und unprofes
 0AF3195B-1359-45B7-8367-49905CCCEF83	2026-12-23	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
 1625686923685670912	2026-12-23	schnitt 3: UNGEEIGNET: nur 4.5 s Reel moeglich ohne Wiederholung (Standbild-Dias <= 1 s, Spruenge >= 0,4 s) — unter 5 s lohnt kein Reel
 2408080615511615600	2026-12-23	FREMDMARKE: MLSMILE
+2008863692369469442	2026-12-23	JURY 6: Im Video wird ein Tiger-Schlüsselanhänger gezeigt, in der Caption und im Text wird jedoch ein Schmetterlings-Schlüsselan
