@@ -61,6 +61,9 @@ LEDGER_REL = os.path.join("dropship", "_ads_tagesstand.tsv")
 NAME = "ADS"
 WARN = "\u26a0\ufe0f"            # «⚠️» mit Variationsselektor, so beginnen die Warnzeilen des Aufsehers
 
+# Einzelfreigaben ÜBER den Deckel hinaus: Kampagne → höchstens CHF/Tag. 23.12.2026, Betreiber auf die Frage «pausieren oder weiterlaufen?»: «qeiterlaufen»
+# (Meta «Autopilot Advantage+ Sales», von Shopify angelegt). Gilt nur für diese Kampagne und dieses Budget; jeder Franken mehr zählt zum Deckel.
+EINZELFREIGABE = {("meta", "120255182798900202"): 28.12}
 DECKEL_CHF = 30.0                # Betreiber 22.12.2026 «ads egal was live gehen bis kein guthaben» (vorher 10, 21.12.): Summe der eingeschalteten Tagesbudgets über alle Plattformen (ADS-AUTOMATION-2112.md §2.1) — ändern nur auf sein Wort
 SCHWELLE_CHF = 15.0              # eingeschaltete Kampagne: so viel Kosten seit dem letzten Warenkorb/Kauf → ⚠️
 ALT_STUNDEN = 36                 # Stand einer Plattform älter → ⚠️ (die Routine liest täglich)
@@ -551,6 +554,7 @@ def auswerten(zeilen, jetzt):
 
     gruende, hinweise, kampagnen = [], [], []
     summe, ohne_budget, fremd, teuer, ungemessen, teiltag, luecken = 0.0, [], [], [], [], [], []
+    deckel = DECKEL_CHF
     for z in sorted(aktuell, key=lambda x: (x["plattform"], x["kampagne_id"])):
         ein = ist_ein(z, jetzt)
         lauf = lauf_zeilen(verlauf[(z["plattform"], z["kampagne_id"])]) if ein else []
@@ -575,6 +579,7 @@ def auswerten(zeilen, jetzt):
             ohne_budget.append(_wer(z))
         else:
             summe += z["tagesbudget_chf"]
+            deckel += min(z["tagesbudget_chf"] or 0, EINZELFREIGABE.get((z["plattform"], z["kampagne_id"]), 0.0))
         if not taeglich:
             continue
         if offen >= SCHWELLE_CHF:
@@ -589,8 +594,10 @@ def auswerten(zeilen, jetzt):
             hinweise.append(f"LEERLAUF {_wer(z)} ({z['kampagne_id']}): eingeschaltet seit {lauf[0]['datum']}, in {len(lauf)} Tageszeilen keine Einblendung — belegt CHF {z['tagesbudget_chf'] or 0:.2f} vom Deckel")
     summe = round(summe, 2)
 
-    if summe > DECKEL_CHF:
-        gruende.append(f"Deckel überschritten (CHF {summe:.2f} > {DECKEL_CHF:.0f})")
+    deckel = round(deckel, 2)
+    deckel_text = f"{deckel:.0f}" if deckel == DECKEL_CHF else f"{deckel:.2f}, davon {deckel - DECKEL_CHF:.2f} einzeln freigegeben"
+    if summe > deckel:
+        gruende.append(f"Deckel überschritten (CHF {summe:.2f} > {deckel_text})")
     if ohne_budget:
         gruende.append("eingeschaltet ohne Tagesbudget: " + _liste(ohne_budget))
     if fremd:
@@ -615,7 +622,7 @@ def auswerten(zeilen, jetzt):
     kosten = round(sum(z["kosten_chf"] for z in tag), 2)
     klicks = sum(z["klicks"] for z in tag)
     kaeufe = sum(z["kaeufe"] if z["kaeufe"] is not None else z["conversions"] for z in tag)
-    budget = f"eingeschaltet {'mindestens ' if ohne_budget else ''}CHF {summe:.2f}/Tag (Deckel {DECKEL_CHF:.0f})"
+    budget = f"eingeschaltet {'mindestens ' if ohne_budget else ''}CHF {summe:.2f}/Tag (Deckel {deckel_text})"
     rest = f"{budget} · gestern ({gestern.strftime('%d.%m.')}) CHF {kosten:.2f}, {klicks} Klicks, {_knapp(kaeufe)} Käufe · Stand {stand.strftime('%Y-%m-%d')}"
     if gruende:
         return {"art": "warn", "zeile": f"{WARN} {NAME}: " + "; ".join(gruende) + " · " + rest, "gruende": gruende, "hinweise": hinweise, "kampagnen": kampagnen, "stand": stand}
@@ -795,6 +802,12 @@ def selbsttest():
     b = ruhig() + [_z("2026-12-21", "google", "g2", "ENABLED", 5), _z("2026-12-21", "microsoft", "m2", "Active", 5.01)]
     u = fall(b)
     gleich("Deckel: 10.01 → ⚠️", u["art"], "warn")
+    frei = [_z("2026-12-21", "google", "g2", "ENABLED", 10), _z("2026-12-21", "meta", "120255182798900202", "ACTIVE", 28.12)]
+    gleich("Einzelfreigabe: Meta-Autopilot 28.12 + 10 andere ist in Ordnung", fall(ruhig() + frei)["art"], "ok")
+    mehr = [frei[0], _z("2026-12-21", "meta", "120255182798900202", "ACTIVE", 40)]
+    gleich("Einzelfreigabe: dieselbe Kampagne mit CHF 40 → ⚠️", fall(ruhig() + mehr)["art"], "warn")
+    andere = [frei[0], _z("2026-12-21", "meta", "999", "ACTIVE", 28.12)]
+    gleich("Einzelfreigabe: eine andere Meta-Kampagne ist nicht freigegeben → ⚠️", fall(ruhig() + andere)["art"], "warn")
     enthaelt("Deckel: die Zeile nennt Summe und Deckel", u["zeile"], "Deckel überschritten (CHF 10.01 > 10)")
     gleich("Deckel: die ⚠️-Zeile beginnt mit «⚠️ ADS:»", u["zeile"].startswith(WARN + " ADS: "), True)
     b = ruhig() + [_z("2026-12-21", "google", "g2", "PAUSED", 20), _z("2026-12-21", "microsoft", "m2", "Active", 5)]
@@ -1215,8 +1228,9 @@ ECHT_MARKE = "<<ECHTER_BAUM>>"   # wird zur Laufzeit durch den echten Repo-Pfad 
 
 MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGRAMMCODE stehen (nicht in _z(), selbsttest(), mutation(), MUTATIONEN)
     # --- Deckel ---
-    ("Deckel wird nicht geprüft", "    if summe > DECKEL_CHF:", "    if False:"),
-    ("Deckel schlägt schon bei genau 10 an", "    if summe > DECKEL_CHF:", "    if summe >= DECKEL_CHF:"),
+    ("Deckel wird nicht geprüft", "    if summe > deckel:", "    if False:"),
+    ("Deckel schlägt schon bei genau 10 an", "    if summe > deckel:", "    if summe >= deckel:"),
+    ("Einzelfreigabe ohne Obergrenze", 'deckel += min(z["tagesbudget_chf"] or 0, EINZELFREIGABE', 'deckel += max(z["tagesbudget_chf"] or 0, EINZELFREIGABE'),
     ("Deckel steht auf 100", "DECKEL_CHF = 30.0 ", "DECKEL_CHF = 100.0 "),
     ("pausierte Kampagnen zählen zum Deckel", '    if status_art(z["plattform"], z["status"]) != "ein":\n        return False\n    grenze', '    if status_art(z["plattform"], z["status"]) not in ("ein", "aus"):\n        return False\n    grenze'),
     ("Microsoft «BudgetPaused» gilt als aus", '{"ein": {"ACTIVE", "BUDGETPAUSED", "SUSPENDED"}, "aus": {"PAUSED", "BUDGETANDMANUALPAUSED"}', '{"ein": {"ACTIVE", "SUSPENDED"}, "aus": {"PAUSED", "BUDGETPAUSED", "BUDGETANDMANUALPAUSED"}'),
@@ -1228,7 +1242,7 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     ("Enddatum nur als Datum bekommt keine Kulanz", "        return z + dt.timedelta(hours=ENDE_KULANZ_H)\n    z, zone = _zeit(ende)", "        return z\n    z, zone = _zeit(ende)"),
     ("Zeitzone wird in die falsche Richtung gerechnet", "        z -= vorzeichen * dt.timedelta(", "        z += vorzeichen * dt.timedelta("),
     # --- eingeschaltet ohne Budget ---
-    ("eingeschaltet ohne Tagesbudget (null) zählt still als CHF 0", '        if z["tagesbudget_chf"] is None or z["tagesbudget_chf"] <= 0:\n            ohne_budget.append(_wer(z))\n        else:\n            summe += z["tagesbudget_chf"]', '        summe += z["tagesbudget_chf"] or 0'),
+    ("eingeschaltet ohne Tagesbudget (null) zählt still als CHF 0", '        if z["tagesbudget_chf"] is None or z["tagesbudget_chf"] <= 0:\n            ohne_budget.append(_wer(z))\n        else:\n            summe += z["tagesbudget_chf"]\n            deckel +=', '        summe += z["tagesbudget_chf"] or 0\n        deckel += 0 *'),
     ("eingeschaltet mit Tagesbudget 0 gilt als Budget", '        if z["tagesbudget_chf"] is None or z["tagesbudget_chf"] <= 0:', '        if z["tagesbudget_chf"] is None:'),
     ("«mindestens» fehlt in der Summe", "eingeschaltet {'mindestens ' if ohne_budget else ''}CHF", "eingeschaltet CHF"),
     # --- Währung ---
