@@ -36,6 +36,9 @@ function starten(port = 0) {
       if (!vermittler[m[1]].an) return res.writeHead(503).end();
       return res.writeHead(200, { "Content-Type": "text/plain" }).end(crypto.randomUUID());
     }
+    // Wie Cloudflare Pages: Adressen mit .html leiten mit 308 auf die ohne .html um.
+    if (u.pathname.endsWith(".html"))
+      return res.writeHead(308, { Location: u.pathname.replace(/(?:(\/)index)?\.html$/, "$1") + u.search }).end();
     let datei = decodeURIComponent(u.pathname);
     if (datei.endsWith("/")) datei += "index.html";
     else if (!path.extname(datei)) datei += ".html";

@@ -108,7 +108,7 @@ const FAELLE = {
     assert.deepEqual([await a.stand(), await b.stand()], ["da", "da"]);
     assert.match(await a.text(), /Tom ist zurück in der Auswahl/);
     for (const g of [a, b]) {
-      assert.equal(new URL(g.p.url()).pathname, "/spiele.html");
+      assert.match(new URL(g.p.url()).pathname, /^\/spiele(\.html)?$/);
       assert.equal(await g.p.evaluate(() => getComputedStyle(document.body).display), "block");
       assert.equal(g.rahmen(), undefined);
     }
@@ -315,7 +315,7 @@ const FAELLE = {
   async alteAdresse({ browser, url }) {
     const a = await geraet(browser, url, "Mia");
     await a.seite("/minispiele/online.html?spiel=memory");
-    await a.p.waitForURL(/\/spiele\.html/);
+    await a.p.waitForURL(/\/spiele(\.html)?([?#]|$)/);
     await a.p.waitForFunction(() => /Memory/.test(document.getElementById("team")?.innerText || ""));
     return [a];
   },
