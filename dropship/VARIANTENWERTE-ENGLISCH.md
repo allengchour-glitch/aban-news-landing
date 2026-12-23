@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 12:56 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 13:08 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **4'826**
-- Optionen mit englischen Werten (Kandidaten): 220
+- Produkte gesehen: **10'814**
+- Optionen mit englischen Werten (Kandidaten): 506
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 499
+- Werte mit unbekanntem Wort (unverändert): 1'242
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 11
-- übersprungen «kleidungsstueck-im-wert»: 8
+- übersprungen «kollision-nach-uebersetzung»: 18
+- übersprungen «kleidungsstueck-im-wert»: 12
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -23,6 +23,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** · 6 Sitzungen/30 T — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
+- `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -39,6 +40,13 @@
 - `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
 - `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
+- `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
+- `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
+- `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -132,5 +140,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`fabric` 30, `decoration` 24, `color` 17, `tea` 12, `⟨satzbau:adjektiv-vor-nomen⟩` 11, `hat` 11, `straight` 10, `insert` 9, `european` 8, `one` 8, `01schwarz` 8, `01braun` 8, `core` 8, `degrees` 8, `rope` 8, `dark` 7, `fur` 7, `hot` 7, `soft` 6, `code` 6, `cherry` 6, `blossom` 6, `waist` 6, `stone` 6, `washed` 6, `free` 5, `tie` 5, `two` 5, `zipper` 5, `asian` 5, `milk` 5, `cap` 4, `skin` 4, `leaves` 4, `word` 4, `cover` 4, `decor` 4, `oat` 4, `feather` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `⟨satzbau:adjektivfolge⟩` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `mokka` 3, `elegant` 3, `lotus` 3, `⟨satzbau:material-vor-farbe⟩` 3, `root` 3, `foot` 3, `covering` 3, `cloth` 3, `⟨satzbau:lehnwort-vor-nomen⟩` 3
+`⟨satzbau:adjektiv-vor-nomen⟩` 40, `fabric` 30, `decoration` 24, `eyelashes` 23, `high` 22, `color` 21, `end` 21, `one` 20, `lamp` 19, `holder` 19, `line` 18, `tea` 17, `⟨satzbau:praeposition⟩` 17, `cherry` 15, `tc` 15, `straight` 14, `carbon` 14, `size` 13, `powder` 12, `sunflower` 12, `blossom` 12, `⟨satzbau:nomen-vor-farbe⟩` 11, `hat` 11, `water` 11, `elegant` 10, `two` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `acupuncture` 10, `magnetic` 10, `therapy` 10, `ding` 10, `european` 9, `core` 9, `button` 9, `insert` 9, `ball` 9, `dark` 8, `code` 8, `01schwarz` 8, `01braun` 8, `milk` 8, `full` 8, `waist` 8, `degrees` 8, `rope` 8, `cocoa` 8, `stone` 8, `sport` 8, `mokka` 7, `skin` 7, `soft` 7, `lotus` 7, `suit` 7, `fur` 7, `hot` 7, `back` 7, `fiber` 7, `filter` 7
 

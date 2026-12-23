@@ -5688,3 +5688,18 @@ gid://shopify/Product/16827052458375	taschen	Rucksack mit Schnallenverschluss un
 gid://shopify/Product/16827072905607	taschen	Wäscherucksack mit Kordelzug und Aussentasche
 gid://shopify/Product/16827100791175	taschen	Umhängetasche aus Leder mit zwei Aussentaschen
 gid://shopify/Product/15458681946497	kleider	Lässiges Damen-Minikleid mit Stehkragen und Volant
+gid://shopify/Product/16827417985415	taschen	Beintasche mit Totenkopf-Motiv und Nieten
+gid://shopify/Product/16827449049479	taschen	Beintasche mit Reissverschluss aus Rindsleder
+gid://shopify/Product/16827458683271	taschen	Angeltasche mit verstellbaren Innenfächern
+gid://shopify/Product/16827467071879	taschen	Bauchtasche mit Reissverschluss und Kopfhörerausgang
+gid://shopify/Product/16827475231111	taschen	Umhängetasche mit Steckschnalle und Plüsch-Anhänger
+gid://shopify/Product/16827483324807	taschen	Umhängetasche mit Zahlenschloss und Nieten für Herren
+gid://shopify/Product/16827493679495	taschen	Zylindrische Umhängetasche mit Reissverschluss
+gid://shopify/Product/16827500691847	taschen	Gürteltasche mit Kettendetail aus Leder für Damen
+gid://shopify/Product/16827504624007	taschen	Yogarolle mit Mandala-Motiv und Tragetasche
+gid://shopify/Product/16827507868039	taschen	Leder-Bauchtasche mit Reissverschluss
+gid://shopify/Product/16828699378055	taschen	Umhängetasche mit mehreren Reissverschlussfächern
+gid://shopify/Product/16828717367687	taschen	Umhängetasche mit Reissverschluss für Herren – Echtleder
+gid://shopify/Product/16828778480007	taschen	Aktentasche aus Leder mit Schulterriemen
+gid://shopify/Product/16828927639943	taschen	Aufbewahrungstasche für Handarbeitszubehör
+gid://shopify/Product/16828960866695	taschen	Umhängetasche mit Reissverschluss für Herren – Leder

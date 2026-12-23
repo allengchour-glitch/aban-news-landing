@@ -20760,3 +20760,10 @@ gid://shopify/Product/16827072905607	rucksack	Wäscherucksack mit Kordelzug und 
 gid://shopify/Product/16827077132679	pullover	Hundepullover mit Hasenohren und Schleife
 gid://shopify/Product/15458681946497	kleid	Lässiges Damen-Minikleid mit Stehkragen und Volant
 gid://shopify/Product/15496183972225	buerste	Küchenbürste mit langem Stiel
+gid://shopify/Product/16827394032007	buerste	Elektrische Gesichtsreinigungsbürste mit Aufsätzen
+gid://shopify/Product/16827439645063	kissen	Ergonomisches Kniekissen mit elastischem Band
+gid://shopify/Product/16827472511367	guertel	Gewichthebergürtel mit Klettverschluss für Kraftsport
+gid://shopify/Product/16827472970119	uhr	Sanduhr mit Holzrahmen für Schreibtisch
+gid://shopify/Product/16827480408455	socken	Sportsocken mit hohem Schaft für Damen und Herren
+gid://shopify/Product/16827497185671	koffer	Kosmetikkoffer mit ausklappbaren Fächern und Spiegel
+gid://shopify/Product/16827526087047	maske	LED-Gesichtsmaske mit Halsaufsatz für LED-Licht
