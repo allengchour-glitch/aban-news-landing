@@ -39,6 +39,11 @@ Wer allein spielen will, tippt im Fenster «Lieber allein spielen» an.
   Auswahl). `"mini-back"` führt beide in die Auswahl.
 - Danach `SPIELE=<name> node spiele-dev/koop-team/alle-spiele.cjs`.
 
+**Sprechen geht im gemeinsamen Spiel nicht.** Lebenspfad und Traumhaus haben einen Sprachkanal, aber nur in ihrem
+eigenen Raum mit Code: er braucht den Peer des Spiels, und den hat hier die Spieleseite. Die Mikrofonknöpfe sind darum
+im Rahmen ausgeblendet (`data-zweit`). Ausbau wäre ein Sprachkanal auf der Spieleseite selbst, er gälte dann in allen
+Spielen (dafür `microphone=(self)` für `/spiele` in `_headers`).
+
 ## Regeln, die leicht kaputtgehen
 
 - **Ein Link gilt einmal.** Nach dem ersten Treffen ziehen beide in einen neuen Raum um (`umziehen`). Sonst käme
