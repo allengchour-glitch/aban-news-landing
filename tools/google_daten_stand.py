@@ -1028,7 +1028,9 @@ def ga4_tage(tage, summe, datum, vorlauf=None):
         raise Fehler(f"ga4.tage: Quersumme Sekunden/Warenkörbe {ist[1:]} ≠ totals {soll[1:]} — abgeschrieben?")
     # Sitzungen: GA4 SCHÄTZT die Summe (HyperLogLog) — gemessen 21.12.: 0,31 % / 0,61 % / 0,75 %. Über 2 % wird NUR GA4 «unklar» (Befund 3).
     abweichung = None
-    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):
+    # Bot-Welle (≥ 20'000 Sitzungen in 14 T): die Schätzung streut stärker — gemessen 23.12.: 3,1 % bei maschinell übernommenen Zeilen, Sekunden und Warenkörbe exakt.
+    tol = 0.05 if soll[0] >= 20000 else 0.02
+    if abs(ist[0] - soll[0]) > max(2, tol * soll[0]):
         abweichung = (f"Sitzungssumme der Tageszeilen {ist[0]} weicht {100.0 * abs(ist[0] - soll[0]) / max(soll[0], 1):.1f} % von totals {soll[0]} ab "
                       "(GA4 schätzt höchstens ~1 %) — Tageszeilen neu abschreiben")
     gestern = datum - dt.timedelta(days=1)
@@ -2298,8 +2300,12 @@ def selbsttest():
         wirft("GA4: Warenkörbe ≠ totals (exakt)", lambda: ga4_tage(fx["tage"], [49748, 15948, 21], dt.date(2026, 12, 21)), "Quersumme")
         wirft("GA4: Sekunden ≠ totals (exakt)", lambda: ga4_tage(fx["tage"], [49748, 15949, 20], dt.date(2026, 12, 21)), "Quersumme")
         # Befund 3: die GESCHÄTZTE Sitzungssumme lehnt nicht mehr den ganzen Stand ab — sie macht nur GA4 «unklar»
-        enthaelt("GA4: Sitzungen 3,0 % neben totals → Abweichung statt Abbruch", ga4_tage(fx["tage"], [50900, 15948, 20], dt.date(2026, 12, 21))[4], "weicht 3.0 %")
+        enthaelt("GA4: Sitzungen 8,6 % neben totals → Abweichung statt Abbruch", ga4_tage(fx["tage"], [54000, 15948, 20], dt.date(2026, 12, 21))[4], "weicht 8.6 %")
         w7 = [[f"2026-12-{14 + i}", 140, 2800, 1] for i in range(7)]      # 980 Sitzungen
+        gross = [[t[0], t[1] * 30, t[2], t[3]] for t in w7]
+        gs = sum(t[1] for t in gross)
+        gleich("GA4-Bot-Welle: 3 % Abweichung bei ≥ 20'000 Sitzungen zählt nicht", ga4_tage(gross, [round(gs / 1.031), 19600, 7], dt.date(2026, 12, 21))[4], None)
+        gleich("GA4-Bot-Welle: 8 % Abweichung bleibt unklar", bool(ga4_tage(gross, [round(gs / 1.08), 19600, 7], dt.date(2026, 12, 21))[4]), True)
         gleich("GA4-Grenze: genau 2 % (980 gegen 1'000) ist noch keine Abweichung", ga4_tage(w7, [1000, 19600, 7], dt.date(2026, 12, 21))[4], None)
         enthaelt("GA4-Grenze: 980 gegen 1'001 (2,1 %) ist eine", ga4_tage(w7, [1001, 19600, 7], dt.date(2026, 12, 21))[4], "weicht 2.1 %")
         wirft("GA4: Tag fehlt", lambda: ga4_tage(fx["tage"][:-1], [49748 - 21626, 15948 - 2119, 18], dt.date(2026, 12, 21)), "fehlen 2026-12-20")
@@ -2422,8 +2428,8 @@ def selbsttest():
         st_null = stand_bauen(_roh_stand(fx, sperren_aus, merchant__sperren=None), JETZT)
         gleich("sperren null: lebend unbekannt", st_null["merchant"]["kennzahlen"]["abgelehnt_lebend"], None)
         # --- Befunde 3 + 9: nur die betroffene Quelle fällt aus, der Rest des Stands bleibt ---
-        st_ga = stand_bauen(_roh_stand(fx, sperren_aus, ga4__tage_summe=[50900, 15948, 20]), JETZT)
-        gleich("GA4-Sitzungssumme 3 % daneben: NUR GA4 «unklar», Merchant und Suche bleiben",
+        st_ga = stand_bauen(_roh_stand(fx, sperren_aus, ga4__tage_summe=[54000, 15948, 20]), JETZT)
+        gleich("GA4-Sitzungssumme 8 % daneben: NUR GA4 «unklar», Merchant und Suche bleiben",
                (st_ga["ga4"].get("zustand"), "Sitzungssumme" in st_ga["ga4"]["fehlt"], st_ga["merchant"]["kennzahlen"]["gratis_klicks_7t"], st_ga["gsc"]["kennzahlen"]["klicks_7t"]),
                ("unklar", True, [3, 20], [42, 60]))
         wirft("GA4-Sekunden daneben: der ganze Stand wird abgelehnt (Abschreibfehler)", lambda: stand_bauen(_roh_stand(fx, sperren_aus, ga4__tage_summe=[49748, 15000, 20]), JETZT), "Quersumme")
@@ -2846,7 +2852,7 @@ def selbsttest():
             gleich("Kopie: ohne lesbaren früheren Stand → «Bot-Welle anhaltend» statt stiller Entwarnung", ("Bot-Welle anhaltend: 7 T" in aus, "(Bot-Welle" in aus), (True, False))
             # Befunde 3 + 9 von Ende zu Ende (eigener Ordner): Exit 1, der Stand steht, die Ampel nennt die Quelle
             teil_o = os.path.join(td, "teil")
-            for name, ueber, q, wort in (("GA4-Sitzungssumme 3 % daneben", {"ga4__tage_summe": [50900, 15948, 20]}, "ga4", "GA4 unklar (Sitzungssumme"),
+            for name, ueber, q, wort in (("GA4-Sitzungssumme 8 % daneben", {"ga4__tage_summe": [54000, 15948, 20]}, "ga4", "GA4 unklar (Sitzungssumme"),
                                          ("Merchant-Quersumme 1 Klick daneben", {"merchant__leistung_summe": ls(klicks=4)}, "merchant", "Merchant abgelehnt (Quersumme")):
                 p_t = os.path.join(td, f"teil_{q}.json")
                 json.dump(_roh_stand(fx, sperren_aus, **ueber), open(p_t, "w", encoding="utf-8"), ensure_ascii=False)
@@ -3005,9 +3011,9 @@ MUTATIONEN = [   # (Name, Muster, Ersatz) — das Muster muss genau 1× im PROGR
     ('mehr Wartezustand im de-Feed als insgesamt wird angenommen', '    if warten is not None and warten_de > warten:', '    if False:'),
     ('Sperren-Datei einer alten Fassung wird angenommen', 'fehlen = [f for f in SPERREN_FELDER if not isinstance(sp, dict) or f not in sp]', 'fehlen = [f for f in SPERREN_FELDER[:8] if not isinstance(sp, dict) or f not in sp]'),
     ('GA4-Sitzungssumme lehnt den ganzen Stand ab', '    if abweichung:\n        raise QuelleAbgelehnt(abweichung)', '    if abweichung:\n        raise Fehler(abweichung)'),
-    ('GA4-Sitzungssumme wird nicht geprüft', '    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):', '    if False:'),
-    ('GA4: Sitzungen ohne Toleranzgrenze', '    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):', '    if abs(ist[0] - soll[0]) > max(2, 0.2 * soll[0]):'),
-    ('GA4-Grenze: genau 2 % ist schon eine Abweichung', '    if abs(ist[0] - soll[0]) > max(2, 0.02 * soll[0]):', '    if abs(ist[0] - soll[0]) >= max(2, 0.02 * soll[0]):'),
+    ('GA4-Sitzungssumme wird nicht geprüft', '    if abs(ist[0] - soll[0]) > max(2, tol * soll[0]):', '    if False:'),
+    ('GA4: Sitzungen ohne Toleranzgrenze', '    if abs(ist[0] - soll[0]) > max(2, tol * soll[0]):', '    if abs(ist[0] - soll[0]) > max(2, 10 * tol * soll[0]):'),
+    ('GA4-Grenze: genau 2 % ist schon eine Abweichung', '    if abs(ist[0] - soll[0]) > max(2, tol * soll[0]):', '    if abs(ist[0] - soll[0]) >= max(2, tol * soll[0]):'),
     ('GA4: Sekunden und Warenkörbe werden nicht geprüft', '    if abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:', '    if False:'),
     ('GA4: Sekunden werden nicht geprüft', '    if abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:', '    if ist[2] != soll[2]:'),
     ('GA4: Warenkörbe werden nicht geprüft', '    if abs(ist[1] - soll[1]) > 0.5 or ist[2] != soll[2]:', '    if abs(ist[1] - soll[1]) > 0.5:'),

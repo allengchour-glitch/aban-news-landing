@@ -20,6 +20,16 @@
 
 
 
+## 2026-12-23 · 📊 Google-Daten-Runde: GA4-Grenze in der Bot-Welle, 5 Sperrbilder, leeres Hauptbild
+- **GA4 «unklar» trotz richtiger Zahlen:** die Zeilen werden maschinell übernommen (Sekunden und Warenkörbe stimmen exakt), aber die geschätzte Sitzungssumme wich bei 99'391 Sitzungen um 3,1 % ab. `google_daten_stand.py` lässt ab 20'000 Sitzungen in 14 Tagen jetzt 5 % zu, darunter weiter 2 % (Selbsttest 337/337; `--mutation` nach dem Umbau nicht gelaufen).
+- **Kaufmessung stimmt:** 2 von 2 messbaren Bestellungen, auch #1069 steht in GA4.
+- **Gratis-Klicks 2 statt 15 in 7 Tagen, Impressionen aber 880 statt 710** (22.12.: 294, höchster Tageswert der 14 Tage). Kein Sperr-Einbruch, kleine Zahlen; am 29.12. mit dem Titel-Auftrag nachmessen.
+- **Suche 36 statt 61 Klicks** (E = 20.12.), gleiche Woche vor Weihnachten; wird montags mit der Verlierer-Liste geprüft.
+- **Neue Klasse image_link_internal_error:** 2 Produkte vom 23.12. 02 Uhr; alle Bilder HTTP 200 und gross genug → Google-Wartezustand, ab 27.12. neu laden, wenn noch gemeldet.
+- **Leeres weisses Hauptbild** (Klemmbausteine Formel 1, `image_single_color`): Foto mit Auto und Figur vorn, leeres Bild gelöscht. Neuimporte seit 10:27 UTC tauschen ein solches erstes Bild selbst (`hauptbildVor`).
+- **Overlay-Stau 4 Fälle, 5 Variantenbilder** bereinigt (Futterspender, Lautsprecher, Rucksack, Controller ×2), Ledger `_google_variantenbild_overlay.tsv`.
+- Werkzeug-Falle: `google_overlay_sichtung.py kandidaten` braucht 1–2 Min. je Bild (OCR) → im Hintergrund starten, nicht mit 110 s Grenze.
+
 ## 👁️ 23.12.2026 · Bildfrage nach dem ersten Importtag: läuft, jetzt auch fürs Hauptbild (2026-12-23)
 **Erster Importtag (23.12., 10:20 UTC):** neuer Code läuft, Import steht nicht: 695 Neuimporte seit 00:00 UTC, 1'084 Bildurteile in 2 Tagen, 0 ungeprüft, 0 vertagt, 15 gesperrt, 12 Titel verworfen; Hauptmodell 279 von 1'400.
 - **50 zufällige Neuimporte angesehen:** Warenart 50/50 richtig, 3 Hauptbilder unbrauchbar (Grössentabelle, Stoff, Naht), 2 Nachahmungen (Iron Giant, Vans-Streifen).
