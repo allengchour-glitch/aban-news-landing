@@ -3706,3 +3706,11 @@ gid://shopify/Product/16809307341191	ok	Tragbarer Lautsprecher mit RGB-Licht
 gid://shopify/Product/15443497976193	ok	LED-Projektor «Aurora» · Stimmungslicht
 gid://shopify/Product/15500904202625	ok	Auto-Ladestation
 gid://shopify/Product/15509377843585	ok	Smartwatch für Schüler mit Lern-Monitoring
+gid://shopify/Product/15512412193153	ok	Spaceman Smartwatch mit Bluetooth-Anruffunktion
+gid://shopify/Product/16649362604423	ok	Kamera-Rucksack Retro in Hit Color
+gid://shopify/Product/16743627686279	ok	Kameratasche für Digitalkamera
+gid://shopify/Product/16760327438727	ok	Augenmassagegerät mit Musik und faltbarem Design
+gid://shopify/Product/16775429390727	ok	Faszienmassagegerät mit 4 Aufsätzen
+gid://shopify/Product/16778314318215	ok	Mini-Beamer B10Mini H723 · 170 ANSI Lumen
+gid://shopify/Product/16803833741703	ok	LED-Phototherapie-Maske 7-Farb-LED
+gid://shopify/Product/16818544542087	ok	Action-Kamera mit Fernbedienung
