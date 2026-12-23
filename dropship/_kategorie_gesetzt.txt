@@ -67717,3 +67717,8 @@ herren-strickjacke-mit-v-ausschnitt-und-knopfl-614600	aa-1	Herrenmode	2026-12-22
 herren-pullover-mit-kragen-und-rippstrick-624400	aa-1	Herrenmode	2026-12-22T22:49Z
 kurzarmhemd-aus-cord-fur-herren-624800	aa-1	Herrenmode	2026-12-22T22:49Z
 herrenhemd-mit-strukturmuster-und-brusttasche-603500	aa-1	Herrenmode	2026-12-22T22:49Z
+langarmhemd-fur-herren-mit-button-down-kragen-607400	aa-1	Herrenmode	2026-12-23T00:50Z
+herrenhemd-mit-blumenmuster-und-knopfleiste-608300	aa-1	Herrenmode	2026-12-23T00:50Z
+kurzarmliges-strickhemd-mit-streifenmuster-611000	aa-1	Herrenmode	2026-12-23T00:50Z
+kurzarmhemd-mit-strukturmuster-fur-herren-611500	aa-1	Herrenmode	2026-12-23T00:50Z
+anzug-mit-fasnachtsmotiven-fur-herren-629200	aa-1	Herrenmode	2026-12-23T00:50Z
