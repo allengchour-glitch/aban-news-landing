@@ -17,12 +17,13 @@
     function ruf(n, i, w, v, x) { if (Math.random() > w) return; var k = "r" + i; if (uhr < (seit[k] || 0)) return; seit[k] = uhr + 1.6; S.ruf(n, art(i), pan(x), v === undefined ? 0.8 : v); }
     function stufe(n) { var k = leiter.length || 5, m = 72 + ((leiter[0] || 0) + 6) % 12 - 6, o = Math.floor(n / k), s = ((leiter[n % k] || 0) - (leiter[0] || 0) + 12) % 12; return m + s + 12 * o; }
 
+    function stueck(lv) { var w = lv.def ? lv.def.welt : 1; return lv.tanz ? "konzert" + w : lv.boss ? "boss" : lv.frist ? "truhe" : "welt" + w; }
     /* neues Level: Lied, Tonart, Zustand. Musik beginnt mit der Levelzeit 0 */
     T.level = function (lv, zustand) {
-      L = lv; st = zustand; lied = L.tanz ? L.lied : L.boss ? "boss" : L.frist || L.def && L.def.truhe ? "truhe" : "welt" + (L.def ? L.def.welt : 1); var welt = L.def ? L.def.welt : 1, q = /^konzert/.test(lied) ? "welt" + welt : lied; halb = TON[q] || 0; if (halb > 6) halb -= 12; leiter = LIED && LIED[q] && LIED[q].leiter || [0, 2, 4, 7, 9]; T.lied = lied; T.welt = welt; T.boden = BODEN[welt]; reihe = 0; reiheT = 0; schrittN = []; kgAlt = 0; pulsT = 0; brummT = 4; tickN = 0; ruhe = 0; druck = 0; dumpf = 0; seit = {}; T.stumm = false;
+      L = lv; st = zustand; lied = stueck(lv); var welt = L.def ? L.def.welt : 1, q = /^konzert/.test(lied) ? "welt" + welt : lied; halb = TON[q] || 0; if (halb > 6) halb -= 12; leiter = LIED && LIED[q] && LIED[q].leiter || [0, 2, 4, 7, 9]; T.lied = lied; T.welt = welt; T.boden = BODEN[welt]; reihe = 0; reiheT = 0; schrittN = []; kgAlt = 0; pulsT = 0; brummT = 4; tickN = 0; ruhe = 0; druck = 0; dumpf = 0; seit = {}; T.stumm = false;
     };
     /* vor dem Lauf: Musik holen, damit sie sofort da ist */
-    T.vorladen = function (lv) { var w = lv.def ? lv.def.welt : 1; S.vorladen(lv.tanz ? lv.lied : lv.boss ? "boss" : lv.frist ? "truhe" : "welt" + w); };
+    T.vorladen = function (lv) { S.vorladen(stueck(lv)); };
     /* der Lauf beginnt. Läuft das Lied schon (aus dem Film), bleibt es und die Levelzeit wird darauf gelegt */
     T.los = function (z) {
       st = z || st; versatz = 0; var p = S.laeuft === lied && !L.tanz ? S.musikzeit() : null;

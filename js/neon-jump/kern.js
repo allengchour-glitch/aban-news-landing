@@ -223,5 +223,9 @@
     L.tief = L.eimer.map(function (_, n) { var m = 1e9; for (var j = Math.max(0, n - 2); j < Math.min(L.eimer.length, n + 3); j++) (L.eimer[j] || []).forEach(function (q) { var p = L.p[q.i]; if (q.k === "p" && !p.mauer && p.tor === undefined && !p.glas) m = Math.min(m, p.y - (p.mv ? p.mv.dy || 0 : 0)); }); return m > 1e8 ? undefined : m - 11; });
     rein("z", 0, L.ziel[0], L.ziel[0]); L.weit = weit; return L;
   }
-  return { DT: DT, HW: HW, HH: HH, LAUF: LAUF, TAKT: TAKT, BPM: BPM, lage: lage, an: an, laserAn: laserAn, gegner: gegner, punkt: punkt, richtung: richtung, neu: neu, schritt: schritt, tiefe: tiefe, fertig: fertig, fest: fest, zurueck: zurueck, allesZurueck: allesZurueck, alleZurueck: alleZurueck, gemeinsam: gemeinsam, lebt: lebt, naechst: naechst, impuls: impuls, nahe: nahe, taste: taste };
+  /* Wege (Tipp, Rekordlauf) als Text: je Punkt zwei Zeichen, Verschiebung in Zehnteln von -45 bis 45, ohne Anführungszeichen und Rückstrich */
+  function zeichen(v) { v = Math.max(-45, Math.min(45, v)) + 80; return String.fromCharCode(v >= 92 ? v + 1 : v); }
+  function packe(p) { var s = "", x = 0, y = 0; p.forEach(function (q) { var a = Math.max(-45, Math.min(45, Math.round(q[0] * 10) - x)), b = Math.max(-45, Math.min(45, Math.round(q[1] * 10) - y)); x += a; y += b; s += zeichen(a) + zeichen(b); }); return s; }
+  function entpacke(s) { var p = [], x = 0, y = 0, i, c; for (i = 0; i + 1 < s.length; i += 2) { c = s.charCodeAt(i); x += (c > 92 ? c - 1 : c) - 80; c = s.charCodeAt(i + 1); y += (c > 92 ? c - 1 : c) - 80; p.push([x / 10, y / 10]); } return p; }
+  return { DT: DT, HW: HW, HH: HH, LAUF: LAUF, TAKT: TAKT, BPM: BPM, lage: lage, an: an, laserAn: laserAn, gegner: gegner, punkt: punkt, richtung: richtung, neu: neu, schritt: schritt, tiefe: tiefe, fertig: fertig, fest: fest, zurueck: zurueck, allesZurueck: allesZurueck, alleZurueck: alleZurueck, gemeinsam: gemeinsam, lebt: lebt, naechst: naechst, impuls: impuls, nahe: nahe, taste: taste, packe: packe, entpacke: entpacke };
 });
