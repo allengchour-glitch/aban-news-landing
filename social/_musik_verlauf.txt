@@ -980,3 +980,5 @@
 2026-12-22T23:55:26.937Z	mixkit-majestic-475.mp3	49.75	kueche	cjreel-CJJT171409601AZ	stimme:nein	anteil		ab:B
 2026-12-23T00:07:28.000Z	luxe-epic-anime.wav	2.02	gadget	bildreel-rutschfeste-silikonhulle-fur-haarschneidemasch-631680	stimme:nein	anteil	quelle:bild	ab:A
 2026-12-23T00:09:33.000Z	luxe-epic-glamour.wav	37.54	mode	bildreel-herrenhemd-mit-grafikmuster-und-brusttaschen-618400	stimme:nein	anteil	quelle:bild	ab:A
+2026-12-23T00:14:27.000Z	luxe-epic-hero.wav	33.41	mode	bildreel-gestreiftes-herrenhemd-mit-stehkragen-und-brus-610400	stimme:nein	anteil	quelle:bild	ab:B
+2026-12-23T00:15:28.000Z	luxe-epic-elegant.wav	49.08	mode	bildreel-herren-hemdjacke-mit-brusttaschen-633300	stimme:nein	anteil	quelle:bild	ab:B
