@@ -76,7 +76,7 @@ li.ja::before{content:"★"!important}#erfolge small{display:block;color:var(--m
 @media(pointer:fine){#stick{display:none}
   #tasten{right:auto;left:50%;transform:translateX(-50%);bottom:14px;display:flex;align-items:center}#tasten button{min-height:42px!important}#bTun{min-width:120px;border-radius:12px!important;order:-1}#bWechsel{order:-1}}
 @media(pointer:coarse){#tastenHilfe{display:none}}
-.zwei #bWechsel,.zwei #bRuf{display:none}.lokal #bTun{display:none}
+.zwei #bWechsel,.zwei #bRuf{display:none}
 @media(max-width:700px){
   #menue{align-items:flex-end;padding:calc(12px + var(--s)) 14px calc(12px + var(--u))}
   .im-menue #menue::before{background:linear-gradient(0deg,#0b1412f7 0,#0b1412e6 46%,#0b141200 76%)}
