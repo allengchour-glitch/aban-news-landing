@@ -24,7 +24,7 @@
   Z.Profil = function (sp) {
     var P = { G: { profile: [], aktiv: "", einst: null } }, EIN = { musik: 0.8, effekte: 0.9, stimmen: 0.8, stufe: -1, hilfe: 1, links: false, beben: true, ruhig: false };
     P.lade = function () { var x; try { x = JSON.parse(sp.getItem(KEY) || "{}"); } catch (e) { x = {}; } x = obj(x); P.G.profile = (Array.isArray(x.profile) ? x.profile : []).slice(0, MAX).map(lies); P.G.aktiv = text(x.aktiv, 20, ""); if (!P.aktiv() && P.G.profile[0]) P.G.aktiv = P.G.profile[0].id; var e = obj(x.einst); P.G.einst = {}; Object.keys(EIN).forEach(function (k) { P.G.einst[k] = typeof EIN[k] === "boolean" ? (e[k] === undefined ? EIN[k] : !!e[k]) : zahl(e[k], k === "stufe" ? -1 : 0, k === "stufe" || k === "hilfe" ? 2 : 1, EIN[k]); }); return P.G; };
-    P.sichere = function () { try { sp.setItem(KEY, JSON.stringify(P.G)); return true; } catch (e) { return false; } };
+    P.sichere = function () { P.G.prismen = P.G.profile.reduce(function (n, p) { return Math.max(n, P.prismen(p)); }, 0); try { sp.setItem(KEY, JSON.stringify(P.G)); return true; } catch (e) { return false; } };
     P.aktiv = function () { return P.G.profile.filter(function (p) { return p.id === P.G.aktiv; })[0] || null; };
     P.anlegen = function (n, art) { if (P.G.profile.length >= MAX) return null; var p = lies(neu(text(n, 14, "Fahrer"), art)); P.G.profile.push(p); P.G.aktiv = p.id; P.sichere(); return p; };
     P.nimm = function (id) { P.G.aktiv = id; P.sichere(); }; P.loesche = function (id) { P.G.profile = P.G.profile.filter(function (p) { return p.id !== id; }); if (P.G.aktiv === id) P.G.aktiv = P.G.profile[0] ? P.G.profile[0].id : ""; P.sichere(); };
