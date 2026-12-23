@@ -993,3 +993,4 @@
 2026-12-23T02:06:09.058Z	luxe-epic-glamour.wav	16.44	schmuck	cjreel-CJLX192185001AZ	stimme:nein	anteil		ab:B
 2026-12-23T02:09:18.885Z	luxe-epic-warm.wav	37.9	home	cjreel-2008867694228766722	stimme:nein	anteil		ab:B
 2026-12-23T02:14:52.771Z	luxe-epic-spielerisch.wav	4.37	allgemein	cjreel-2008840419705847810	stimme:nein	anteil		ab:B
+2026-12-23T03:08:09.000Z	luxe-epic-fantasy.wav	24.83	kinder	bildreel-baby-strampler-mit-blumenstickerei-aus-baumwol-765760	stimme:nein	anteil	quelle:bild	ab:B
