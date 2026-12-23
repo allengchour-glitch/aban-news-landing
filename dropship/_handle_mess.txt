@@ -306,3 +306,5 @@ gid://shopify/Product/15476209156481	lederhundeleine-613000	retrieverleine-mit-h
 gid://shopify/Product/15477043069313	lederbrieftasche-611300	portemonnaie-aus-echtleder-im-vintage-look-quer-oder-hochfor-611300	301
 gid://shopify/Product/15500542378369	lederarmband-608200	geflochtenes-herren-armband-mit-metallgliedern-schwarz-608200	301
 gid://shopify/Product/16800043729287	gepolsterte-lederjacke-mit-samtkragen-m-624300	gepolsterte-kunstlederjacke-fur-herren-624300	301
+gid://shopify/Product/16822119432583	runde-zehen-lederstiefel-weiss-schwarz-rosa-862912	runde-zehen-kunstlederstiefel-weiss-schwarz-rosa-862912	301
+gid://shopify/Product/16822214787463	lederoberflache-arbeits-und-schutzschuh-058048	kunstlederoberflache-arbeits-und-arbeitsschuh-058048	301

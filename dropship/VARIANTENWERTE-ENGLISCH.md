@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 12:25 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 12:23 UTC, Stand 2026-12-23 12:27 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'837**
-- Optionen mit englischen Werten (Kandidaten): 97
+- Produkte gesehen: **3'029**
+- Optionen mit englischen Werten (Kandidaten): 182
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 268
+- Werte mit unbekanntem Wort (unverändert): 443
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 4
-- übersprungen «kollision-nach-uebersetzung»: 1
+- übersprungen «kollision-nach-uebersetzung»: 11
+- übersprungen «kleidungsstueck-im-wert»: 7
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -21,12 +21,24 @@
 
 - `16811164074375` [Farbe] **Damenpullover-Kleid in Baumwolle** · 22 Sitzungen/30 T — oberteil: Schwarz | Hellgrau | Weinrot | Khaki | Blau | Hellgrün | Armeegrün | Pink
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** · 6 Sitzungen/30 T — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
+- `15447957733761` [Farbe] **Familien-T-Shirt im Partnerlook · Kurzarm mit Brusttasche** — jacke: coat | coat-Female S | coat-Female M | coat-Female L | coat-Female XL | coat-Herren M | coat-Herren L | coat-Herren XL
+- `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
 > Die Übersetzung ergäbe zwei gleichlautende Werte (meist «Blue» neben «Blau»). Zusammenlegen ist Sache von `farbwert_dubletten.py` bzw. eines Menschen.
 
 - `15447603413377` [Farbe] leinenhemd-kurzarm-loose-fit-fur-herren-613900: Marineblaublau → Marineblau
+- `15447596302721` [Farbe] glanzendes-mini-kleid-mit-raffung-634500: Marineblaublau → Marineblau
+- `15447598268801` [Farbe] damen-kleid-mit-puffarmeln-und-taillengurtel-613900: Marineblaublau → Marineblau
+- `15447603806593` [Farbe] casual-loose-fit-t-shirt-mit-zwei-taschen-628400: Marineblaublau → Marineblau
+- `15447603937665` [Farbe] herren-jacquard-polo-shirt-mit-reissverschluss-614101: Marineblaublau → Marineblau
+- `15447604658561` [Farbe] polo-shirt-kurzarm-slim-fit-pique-baumwolle-615000: Marineblaublau → Marineblau
+- `15447605510529` [Farbe] leinenhemd-langarmlig-fur-herren-624700: Marineblaublau → Marineblau
+- `15447606198657` [Farbe] jacquard-polo-shirt-mit-reverskragen-602400: Marineblaublau → Marineblau
+- `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
+- `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
+- `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -120,5 +132,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`fabric` 29, `decoration` 24, `color` 16, `straight` 10, `european` 8, `01schwarz` 8, `01braun` 8, `core` 8, `code` 6, `fur` 6, `tea` 6, `dark` 5, `free` 5, `tie` 5, `zipper` 5, `asian` 5, `cap` 4, `word` 4, `two` 4, `cover` 4, `decor` 4, `⟨satzbau:adjektiv-vor-nomen⟩` 3, `one` 3, `foot` 3, `covering` 3, `cloth` 3, `coverandpillow` 3, `feather` 3, `inner` 3, `ring` 3, `filling` 3, `finish` 2, `check` 2, `leaves` 2, `8819light` 2, `8810light` 2, `size` 2, `kaki` 2, `antlers` 2, `laced` 2, `four` 2, `headed` 2, `punch` 2, `breathable` 2, `heather` 2, `label` 2, `armband` 2, `lumbar` 2, `stiletto` 2, `⟨satzbau:nomen-nomen⟩` 2, `inside` 2, `increased` 2, `oat` 2, `chinese` 2, `milk` 2, `bag` 2, `makeup` 2, `pinseltasche` 2, `mokka` 1, `surface` 1
+`fabric` 30, `decoration` 24, `color` 16, `tea` 12, `hat` 11, `straight` 10, `⟨satzbau:adjektiv-vor-nomen⟩` 9, `insert` 9, `european` 8, `one` 8, `01schwarz` 8, `01braun` 8, `core` 8, `degrees` 8, `rope` 8, `dark` 7, `soft` 6, `code` 6, `fur` 6, `waist` 6, `free` 5, `tie` 5, `two` 5, `zipper` 5, `asian` 5, `cherry` 5, `blossom` 5, `cap` 4, `word` 4, `cover` 4, `decor` 4, `feather` 4, `milk` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `charming` 4, `crotch` 4, `leaves` 3, `⟨satzbau:material-vor-farbe⟩` 3, `foot` 3, `covering` 3, `cloth` 3, `⟨satzbau:lehnwort-vor-nomen⟩` 3, `four` 3, `coverandpillow` 3, `background` 3, `inner` 3, `ring` 3, `filling` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3
 
