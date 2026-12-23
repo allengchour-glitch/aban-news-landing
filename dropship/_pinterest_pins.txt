@@ -191,3 +191,5 @@
 2026-12-22T01:08:27.728Z	a5-notizbuch-aus-rindsleder-mit-ringbindung-377920	Leder & Accessoires	metricool:479617336	kalender-planer	bild=roh
 2026-12-22T01:09:02.975Z	sandbag-kettlebell-7-7-7-in-0-45-lb-3471ea	Geschenkideen Schweiz	metricool:479617846	fitness-geraete	bild=roh
 2026-12-22T01:09:44.964Z	faltbare-schuhaufbewahrungsbox-mit-deckel-671200	Schuhe & Sandalen	metricool:479618506	ordnung-aufbewahrung	bild=roh
+2026-12-23T02:00:08.238Z	dicke-plusch-wintermutze-mit-ohrklappen-601100	Geschenkideen Schweiz	metricool:481608958	winter-kaelte	bild=roh
+2026-12-23T02:01:00.824Z	damenuhr-mit-strassstein-cca13a	Schmuck & Accessoires	metricool:481609838	damen-uhren	bild=roh
