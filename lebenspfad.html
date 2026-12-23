@@ -178,14 +178,14 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @media(prefers-reduced-motion:reduce){.album.play .polaroid{animation:none;opacity:1}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
-<link rel="stylesheet" href="/css/lebenspfad.css?v=06f69089d9f9">
-<script src="/js/arcade.js?v=2112c"></script>
+<link rel="stylesheet" href="/css/lebenspfad.css?v=1676a2875fb1">
+<script src="/js/arcade.js?v=2212"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
 <body>
 <div id="lpvig"></div>
-<button id="chatToggle" title="Spieler-Chat">💬</button>
-<div id="chatBox"><div id="chatMsgs"></div><div id="chatRow"><button id="voiceBtn" title="Live-Voice-Chat an/aus">🎙️</button><input id="chatIn" placeholder="Nachricht …" maxlength="140"><button id="chatSend">▶</button></div></div>
+<button id="chatToggle" title="Spieler-Chat" aria-label="Spieler-Chat">💬</button>
+<div id="chatBox"><div id="chatMsgs"></div><div id="chatRow"><button id="voiceBtn" data-zweit title="Live-Voice-Chat an/aus">🎙️</button><input id="chatIn" placeholder="Nachricht …" maxlength="140"><button id="chatSend">▶</button></div></div>
 <div id="wrap"></div>
 <div id="hud" class="hide">
   <div id="players"></div>
@@ -228,7 +228,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
   <div id="meetPickRow" style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center"></div>
 </div>
 <div id="card"><div class="kick" id="cKick">Ereignis</div><h3 id="cTitle">—</h3><div class="txt" id="cTxt">—</div><div class="opts" id="cOpts"></div></div>
-<button id="chatBtn" title="Chat mit Oma Hilde" style="position:fixed;bottom:96px;right:14px;z-index:16;border:2px solid rgba(120,110,80,.3);background:rgba(255,253,246,.95);border-radius:50%;width:52px;height:52px;font-size:1.5rem;cursor:pointer;box-shadow:0 3px 12px rgba(60,40,10,.25)" class="hide">💬</button>
+<button id="chatBtn" title="Chat mit Oma Hilde" style="position:fixed;bottom:96px;right:14px;z-index:16;border:2px solid rgba(120,110,80,.3);background:rgba(255,253,246,.95);border-radius:50%;width:52px;height:52px;font-size:1.5rem;cursor:pointer;box-shadow:0 3px 12px rgba(60,40,10,.25)" class="hide">👵</button>
 <div id="chatW" class="hide" style="position:fixed;bottom:96px;right:14px;width:min(320px,90vw);height:min(400px,60vh);background:#fffdf6;border:3px solid #ffcf3a;border-radius:14px;z-index:35;display:flex;flex-direction:column;box-shadow:0 16px 44px rgba(60,40,10,.35);overflow:hidden">
   <div style="background:linear-gradient(92deg,#ffd166,#ffb46e);padding:10px 14px;font-weight:900;color:#4a3010;display:flex;justify-content:space-between;align-items:center">
     <span>👵 Oma Hilde</span><button id="chatX" style="border:0;background:none;font-size:1.1rem;cursor:pointer;color:#4a3010;width:44px;height:44px;line-height:44px;padding:0;margin:-10px -12px -10px 0;text-align:center">✕</button><!-- 44px-Trefferfläche (Schwarm-4): der 💬-Öffnen-Knopf liegt exakt unter dem Fenster, ✕ ist der einzige Ausweg --></div>
@@ -247,6 +247,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
     <button class="btn" id="resumeBtn">Weiterspielen ▶</button>
     <button class="btn ghost" id="rulesBtn">📜 Regeln</button>
     <button class="btn ghost" id="restartBtn">🔄 Neustart</button>
+    <a class="btn ghost" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
   </div>
   <div class="foot">Gebaut von Claude · Ereignisse: Gemini · Figuren &amp; Baum: Meshy · Würfel: Blender</div>
 </div>
@@ -360,9 +361,9 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js?v=duo2"></script>
+<script src="/js/mp.js?v=duo3"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=2"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/arcade-net.js?v=1"></script>
 <script>
 (function(){
@@ -375,14 +376,10 @@ function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
    (User-Report: 'Verbindung zum Server fehlgeschlagen' auf beiden Geraeten). Nach einem Server-Fehler
    merken wir uns den naechsten Broker — der naechste Versuch nutzt automatisch den Ersatz. */
 var PEER_BROKERS=[null,{host:"peerjs.92k.de",port:443,secure:true}];
-/* 🌐 ICE: STUN + öffentlicher TURN-Relay (wie js/mp.js) — OHNE das kam auf Handys (Mobilfunk/CGNAT)
-   die P2P-Datenverbindung oft NIE zustande („Raum antwortet nicht"), obwohl das Signaling lief. */
+/* 🌐 ICE wie in js/mp.js. Der Gratis-Umleitungsserver openrelay.metered.ca ist abgeschaltet (23.12.2026). */
 var PEER_ICE=[
   {urls:"stun:stun.l.google.com:19302"},
-  {urls:"stun:global.stun.twilio.com:3478"},
-  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+  {urls:"stun:global.stun.twilio.com:3478"}
 ];
 // Auch wenn der In-App-Browser das Speichern blockiert, gilt die Auswahl für diesen Tab.
 var peerBroker=lsGet("lp_broker")==="1"?1:0;
@@ -3295,7 +3292,7 @@ function renderNetHud(){var el=document.getElementById("netHud");if(!el)return;
     var col="#"+("00000"+((typeof PCOLORS!=="undefined"&&PCOLORS[i])||0x888888).toString(16)).slice(-6);
     var here=netPresent(i),mine=(i===NET.my),done=!!(G.players[i]&&G.players[i].done);
     var dot=done?"🏁":(here?"🟢":"🔴");var turnMark=(G.turn===i&&running&&!done)?" 🎲":"";
-    var chip=document.createElement("div");
+    var chip=document.createElement("div");if(here)chip.className="da"; /* am Handy zeigt die Liste nur, wer fehlt */
     chip.style.cssText="display:inline-flex;align-items:center;gap:5px;background:rgba(255,253,246,"+(here?".92":".72")+");border:2px solid "+col+";border-radius:14px;padding:2px 9px;font-size:.72rem;font-weight:800;color:"+(here?"#2a3040":"#9aa0aa")+";box-shadow:0 1px 5px rgba(60,40,10,.18)";
     chip.textContent=dot+" "+String(nm).slice(0,12)+(mine?" (du)":"")+turnMark;
     el.appendChild(chip);}}
@@ -4197,10 +4194,11 @@ function beginNet(init){
 // Chat-Verkabelung
 (function(){var tg=document.getElementById("chatToggle"),bx=document.getElementById("chatBox");
   tg.onclick=function(){
-    if(NET.on&&running){ /* Im Online-Spiel bleibt der Chat IMMER sichtbar — der Knopf klappt nur gross/klein */
-      bx.style.display="flex";bx.classList.toggle("mini");}
-    else{var on=bx.style.display==="flex";bx.style.display=on?"none":"flex";}
+    var on=bx.style.display==="flex";bx.style.display=on?"none":"flex";bx.classList.add("mini"); /* eine neue Nachricht holt ihn zurück, siehe chatAdd */
     tg.classList.remove("blink");};
+  var ein=document.getElementById("chatIn"),liste=document.getElementById("chatMsgs");
+  ein.addEventListener("focus",function(){bx.classList.remove("mini");liste.scrollTop=liste.scrollHeight;});
+  ein.addEventListener("blur",function(){setTimeout(function(){if(document.activeElement!==ein){bx.classList.add("mini");liste.scrollTop=liste.scrollHeight;}},250);});
   function send(){var inp=document.getElementById("chatIn"),tx=inp.value.trim();if(!tx)return;
     if(NET.on&&NET.my<0)return; // erst nach 'welcome' senden — sonst landet die Aktion auf Host-Slot 0
     inp.value="";
@@ -4366,8 +4364,8 @@ function begin(saved,frisch){
   // 🎥 Kamera SOFORT auf die Startfigur setzen (sonst driftet camT langsam von (0,0) heran → Figur wirkt „unsichtbar")
   (function(){var t=G.players[G.turn].tile,f=fields[t]||fields[0];if(f){camT.x=f.x;camT.z=f.z;
     var camH=16.5*(H>W?1.45:1)*zoomK;camera.position.set(f.x,camH,f.z+15*(H>W?1.3:1)*zoomK);camera.lookAt(f.x,0.5,f.z-2);}})();
-  // 💬 Online: Chat dauerhaft sichtbar (User: „man wird viel schreiben")
-  if(NET.on){var _cb=document.getElementById("chatBox");if(_cb){_cb.style.display="flex";_cb.classList.remove("mini");}}
+  // 💬 Online: Chat dauerhaft sichtbar (User: „man wird viel schreiben"), klein bis jemand schreibt
+  if(NET.on){var _cb=document.getElementById("chatBox");if(_cb){_cb.style.display="flex";_cb.classList.add("mini");}}
   initProgMap();updPlayers();updChapter();albumBadge();
   announce(fortsetzung?"Willkommen zurück auf dem Pfad!":"DAS LEBEN BEGINNT","#ffd166");
   if(!fortsetzung&&!NET.on&&!lsGet("lp_tut_seen"))setTimeout(function(){showTutorial(0);},900); /* ❓ erstes Spiel: kurzes Anfaenger-Tutorial */
@@ -4382,6 +4380,7 @@ function lpTimer(fn,ms,key,onTick){if(NET.on)return setTimeout(fn,ms);var until=
 document.addEventListener("visibilitychange",lpSyncPause);
 function renderMenu(){
   var r=document.getElementById("optRows");r.innerHTML="";
+  var ton=document.createElement("button");ton.className="nur-handy";ton.style.cssText="padding:11px 15px;font-weight:800;cursor:pointer;font-size:.9rem";ton.innerHTML="<span>🔊 Ton</span><span>"+(muted?"AUS ⬜":"AN ✅")+"</span>";ton.onclick=function(){document.getElementById("muteBtn").click();renderMenu();};r.appendChild(ton);
   [["🎵 Musik","music"],["🔔 Effekte","sfx"],["🦋 Bewegung (Schmetterlinge/Partikel)","motion"]].forEach(function(o){
     var d=document.createElement("button");
     d.style.cssText="border:2px solid #e8d8b0;background:#fffdf6;color:#3a4252;border-radius:14px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:.9rem;display:flex;justify-content:space-between;box-shadow:0 3px 0 #e8d8b0";
@@ -4843,7 +4842,7 @@ function handleField(p,f){
 }
 })();
 </script>
-<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html">Suche</a>
+<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html" style="color:inherit;text-decoration:none">Suche</a> ·
 <a href="/impressum.html" style="color:inherit;text-decoration:none">Impressum</a> · <a href="/datenschutz.html" style="color:inherit;text-decoration:none">Datenschutz</a></div>
 </body>
 </html>

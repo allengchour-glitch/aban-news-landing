@@ -23,3 +23,9 @@ body.inStation #waitP{top:196px!important}
   body.inStation #waitP{top:233px!important}
   #retryBtn{bottom:100px;top:auto;left:auto;right:10px;max-width:calc(100% - 20px);font-size:.76rem;padding:6px 9px}
 }
+/* Am Handy gehört unten rechts der Sprung: der Checkpoint steht darum oben unter Pause und Ton. */
+@media (pointer:coarse){
+  #retryBtn{top:calc(58px + env(safe-area-inset-top));bottom:auto;right:calc(10px + env(safe-area-inset-right))}
+  #retryBtn .taste{display:none}
+  body.inStation #retryBtn{top:calc(64px + env(safe-area-inset-top))}
+}

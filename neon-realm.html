@@ -2,8 +2,6 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-
-<script>if(!/[?&]station=1\b/.test(location.search))location.replace("/neon-wildnis.html");</script>
 <meta name="aban-nav" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Neon Realm — Open-World-Action-RPG im Browser | aban news</title>
@@ -149,8 +147,23 @@ html,body{height:100%;overflow:hidden;background:#05060f;color:#eaf0ff;font-fami
   #tInv{top:12px;right:176px}
   #tSkl{top:12px;right:228px}
 }
+/* Handy quer: vorher lagen Ton und Menü auf dem Blitz, die Aufgaben unter dem Angriff und der Blitz auf der Karte.
+   Jetzt: Menü und Ton neben der Karte, Aufgaben links unter den Balken, Kampfknöpfe als Raster unten rechts. */
+@media (max-height:460px) and (pointer:coarse){
+  #muteBtn{top:64px!important;right:228px!important}
+  #menuBtn{top:64px!important;right:176px!important}
+  #quests{top:102px;left:12px;right:auto;width:min(250px,34vw);padding:8px 12px;font-size:.9rem}
+  #quests h3{font-size:.8rem;margin-bottom:3px}
+  .tbtn{width:60px;height:60px;font-size:1.5rem}
+  #tAtk{right:18px;bottom:18px}
+  #tDodge{right:86px;bottom:18px}
+  #tSkA{right:154px;bottom:18px}
+  #tBolt{right:18px;bottom:86px}
+  #tAct{right:86px;bottom:86px}
+  #tSkB{right:154px;bottom:86px}
+}
 </style>
-<script src="/js/arcade.js?v=2112c"></script>
+<script src="/js/arcade.js?v=2212"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
 <body>
@@ -210,7 +223,6 @@ html,body{height:100%;overflow:hidden;background:#05060f;color:#eaf0ff;font-fami
 <div id="start" class="overlay edition" data-game="neon-realm" style="--scene:url('/assets/arcade/neon-realm.svg')">
   <div class="kicker">aban news · Open-World-Action-RPG</div>
   <h1>Neon Realm</h1>
-  <a href="/neon-wildnis.html" style="color:var(--accent);margin:8px auto;font-size:14px">Zur gemeinsamen Welt von Realm und Wildnis →</a>
   <p>Das Reich ist zerbrochen. Erkunde <b>vier Zonen</b>, erfülle die Quests der Dorfbewohner, sammle <b>Loot mit Seltenheitsstufen</b>, lerne Skills — und wecke am Ende den <b>NEXUS</b>, um das Reich zu einen. Dein Fortschritt wird gespeichert.</p>
   <div class="keys"><span><b>WASD</b> laufen</span><span><b>LEER</b> Kombo · halten ⚡</span><span><b>Q</b> Puls</span><span><b>R/F/C/V</b> Skills</span><span><b>SHIFT</b> Roll</span><span><b>G</b> Spott</span><span><b>E</b> Reden</span><span><b>I</b>/<b>T</b> Menüs</span></div>
   <div style="letter-spacing:.3em;font-size:.8rem;color:#a9b8ff;text-transform:uppercase;margin:4px 0 8px">Wähle deinen Helden</div>
@@ -2105,7 +2117,7 @@ window.__realm={pos:function(x,z){player.position.x=x;player.position.z=z;},occl
 requestAnimationFrame(loop);
 })();
 </script>
-<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html">Suche</a>
+<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html" style="color:inherit;text-decoration:none">Suche</a> ·
 <a href="/impressum.html" style="color:inherit;text-decoration:none">Impressum</a> · <a href="/datenschutz.html" style="color:inherit;text-decoration:none">Datenschutz</a></div>
 </body>
 </html>

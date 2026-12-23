@@ -1543,7 +1543,7 @@ body:has(#hud:not([hidden])) #soundBtn {
   position: absolute;
   top: var(--top);
   left: var(--edge);
-  right: calc(var(--edge) + 160px);
+  right: calc(var(--edge) + 58px);
   display: flex;
   align-items: center;
   gap: clamp(16px, 4vw, 64px);
@@ -1733,7 +1733,7 @@ body:has(#hud:not([hidden])) #soundBtn {
   }
   .route {
     grid-column: span 2;
-    margin-right: 150px;
+    margin-right: 56px;
   }
   .points {
     grid-row: 2;
@@ -1796,3 +1796,8 @@ body:has(#hud:not([hidden])) #soundBtn {
 #hud #resonanceHint {display:inline}
 #hud .power #heatValue {margin-top:5px}
 @media(max-width:360px){#hud #notice{font-size:11px;letter-spacing:1px}}
+/* Im Flug steht oben rechts nur der Pausenknopf. Ton und Einstellungen kommen in der Pause wieder. */
+body:has(#hud:not([hidden])):not(:has(#pauseScreen:not([hidden]))) .mast-right {display:none}
+body:has(#pauseScreen:not([hidden])) #hud > * {visibility:hidden}
+a.secondary {text-decoration:none}
+.narrow > :is(.primary, .secondary) {margin:0 10px 10px 0}

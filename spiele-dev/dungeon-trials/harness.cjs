@@ -18,6 +18,7 @@ class Element {
   addEventListener(k, f) { (this.listeners[k] ||= []).push(f); }
   querySelector(k) { return this.children.find(c => c.tagName === k) || null; }
   closest() { return null; }
+  focus() {}
   getContext() { return { createRadialGradient() { return { addColorStop() {} }; }, fillRect() {}, fillText() {} }; }
 }
 function game({ level = 0, station = false, master = false, clock = 0 } = {}) {
