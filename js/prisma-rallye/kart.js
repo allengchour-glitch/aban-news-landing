@@ -9,6 +9,8 @@
   };
   if (root.JumpFigur && root.JumpFigur.H) root.JumpFigur.H.fahren = function (z) { var l = z.l || 0, w = S((z.t || 0) * 17) * 0.012 * (z.v || 0); var o = root.JumpFigur.H.sitzen(z); o.hy = -0.34 + w; o.tilt = 0.16 + (z.v || 0) * 0.1 - (z.zug || 0) * 0.3; o.neig = l * 0.24; o.twist = -l * 0.12; o.kn = -0.06; o.kr = -l * 0.14; o.kd = -l * 0.42 + (z.kd || 0); o.a1 = 1.02 + l * 0.34; o.a2 = 1.02 - l * 0.34; o.s1 = 0.1; o.s2 = 0.1; o.e1 = 0.5; o.e2 = 0.5; o.b1 = 1.36; o.b2 = 1.36; o.k1 = 0.5; o.k2 = 0.5; o.x1 = 0.2; o.x2 = 0.2; return o; };
   if (root.JumpFigur && root.JumpFigur.H) root.JumpFigur.H.kartjubel = function (z) { var o = root.JumpFigur.H.fahren(z), t = (z.t || 0) * 9; o.a1 = 2.8 + S(t) * 0.25; o.a2 = 2.8 - S(t) * 0.25; o.s1 = 0.35; o.s2 = 0.35; o.e1 = 0.2; o.e2 = 0.2; o.kn = -0.3; o.tilt = -0.1; return o; };
+  /* Gesten im Sitzen: Beine wie beim Fahren, Oberkörper aus der Geste */
+  if (root.JumpFigur && root.JumpFigur.H) ["winken", "zeigen", "lachen", "denken", "schreck", "hoch", "salut"].forEach(function (n) { root.JumpFigur.H["kart_" + n] = function (z) { var o = root.JumpFigur.H.fahren(z), p = root.JumpFigur.H[n](z); ["kn", "kr", "kd", "a1", "a2", "s1", "s2", "e1", "e2", "twist"].forEach(function (k) { o[k] = p[k]; }); o.tilt = -0.04; return o; }; });
 
   root.RallyeKart = function (T, W, scene, o) {
     var K = { g: new T.Group(), innen: new T.Group(), art: o.kart || "funke" }, F = LACK[o.lack] || LACK.feuer, stoff = W.stoff({ rand: 0.6 }), kont = W.kontur(0.035, "#1a0d2e"), i;
@@ -50,7 +52,7 @@
       K.lenkrad.rotation.z = K.steuer * 0.9; if (q.pol !== pol) { pol = q.pol; ke[0].visible = !pol; ke[1].visible = !!pol; boden.material.uniforms.farbe.value.set(kf[pol]); K.polP = 1; } K.polP = Math.max(0, (K.polP || 0) - dt * 3.4); kern.rotation.y = K.polP * 6.3; kern.scale.setScalar(0.72 + K.polP * 0.8); boden.material.uniforms.a.value = 0.7 + K.polP;
       var tu = q.turbo > 0; flammen.forEach(function (m, i) { m.visible = tu; if (tu) { m.scale.set(1.15, 1.15, 0.75 + 0.35 * S(t * 60 + i * 2) * 0.5 + Math.min(0.9, q.turbo) * 0.8); m.material.uniforms.farbe.value.set(q.plus > 1.4 ? "#ff5fd8" : q.plus > 1.33 ? "#ff9a2a" : "#4fb8ff"); } });
       schild.visible = !!q.schild; if (q.schild) schild.rotation.y = t; stoff.uniforms.blitz.value = q.unver > 0 && !q.dreh ? 0.18 + 0.18 * S(t * 34) : 0; schatten.material.uniforms.a.value = Math.max(0.15, 1 - (q.z || 0) * 0.18); schatten.position.y = 0.05 - (q.z || 0); boden.position.y = 0.07 - (q.z || 0);
-      if (!K.leicht || (o.nr + Math.round(t * 60)) % 2 === 0) { FI.blick = q.dreh > 0 ? "weit" : q.turbo > 0 || q.luft ? "froh" : q.drift ? "fest" : "normal"; FI.tick(K.leicht ? dt * 2 : dt, q.jubel ? "kartjubel" : q.pose || "fahren", { l: K.steuer + (q.drift || 0) * 0.5, v: ru, zug: tu ? 1 : 0, kd: q.kd || 0 }, 14); }
+      if (!K.leicht || (o.nr + Math.round(t * 60)) % 2 === 0) { FI.blick = q.blick ? q.blick : q.dreh > 0 ? "weit" : q.turbo > 0 || q.luft ? "froh" : q.drift ? "fest" : "normal"; FI.tick(K.leicht ? dt * 2 : dt, q.jubel ? "kartjubel" : q.pose || "fahren", { l: K.steuer + (q.drift || 0) * 0.5, v: ru, zug: tu ? 1 : 0, kd: q.kd || 0 }, 14); }
     };
     K.stoss = function (v) { K.hv += v; }; K.sicht = function (v) { K.g.visible = v; FI.sicht(v); };
     K.weg = function () { scene.remove(K.g); FI.weg(); K.g.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); stoff.dispose(); kont.dispose(); };

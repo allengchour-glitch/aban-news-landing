@@ -9,7 +9,8 @@
     function frei(s) { return s.split("cameraPosition.z-vP.z").join(tiefe).split("cameraPosition.z-w.z").join("distance(cameraPosition,w.xyz)").split("vec2 d=w.xy-held[i].xy;float e=exp(-dot(d,d)*.8)*min(1.,biege*5.)*smoothstep(5.,2.5,abs(w.z));").join("vec2 d=w.xz-held[i].xz;float e=exp(-dot(d,d)*.25)*min(1.,biege*5.)*smoothstep(4.,1.,abs(w.y-held[i].y));"); }
     W.LICHT = frei(W.LICHT); W.VERT = frei(W.VERT); U.hinten = { value: 0 };
     var stoff = W.stoff, kontur = W.kontur;
-    W.stoff = function (o) { var m = stoff(o); m.vertexShader = frei(m.vertexShader); m.fragmentShader = frei(m.fragmentShader); return m; };
+    /* Innenlinie höchstens zwei Punkte breit, sonst frisst sie aus der Nähe die Farbe */
+    W.stoff = function (o) { var m = stoff(o); m.fragmentShader = m.fragmentShader.replace("px=linie*tusche/max(4.,cameraPosition.z-vP.z)", "px=min(1.6*tusche,linie*tusche/max(4.,cameraPosition.z-vP.z))"); m.vertexShader = frei(m.vertexShader); m.fragmentShader = frei(m.fragmentShader); return m; };
     W.kontur = function (d, f, t) { var m = kontur(d, f, t === undefined ? 0.1 : t); m.vertexShader = frei(m.vertexShader); return m; };
 
     /* viele fertige Formen (mit Attribut farbe) zu einer einzigen zusammenlegen: [[geo, mat4, ton?], ...] */

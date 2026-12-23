@@ -50,7 +50,7 @@
       St.ort(s, q, o); var re = k.luft && !k.hopp ? 0 : rampe(k); if (re > 0 || !k.luft) a.hebe = re > a.hebe || re === 0 && a.hebe < 0.05 ? re : M.max(re, a.hebe - dt * 9); else a.hebe = M.max(0, a.hebe - dt * (k.vz < 0 ? 2.4 : 0.4));
       var g = St.bei(St.g, s), h = o[3] + psi; a.x = o[0]; a.y = o[1] + zh + a.hebe; a.z = o[2]; a.h = h; a.o = o[1]; a.sicht = !(k.fall > 0 && k.fall < 0.35);
       var r = a.K.g.rotation, st = M.atan(g) * C(psi) + (re > 0 ? 0.18 : 0); a.st = (a.st || 0) + (st - (a.st || 0)) * M.min(1, dt * 12); a.K.g.position.set(a.x, a.y, a.z); r.set(-a.st, PI - h, 0, "YXZ"); a.K.g.scale.setScalar(a.gr);
-      a.K.tick(dt, { l: k.lenk, v: k.v, drift: k.drift, turbo: k.turbo, plus: k.plus, luft: k.luft, pol: k.pol, schild: k.schild, dreh: k.dreh, trick: k.trick, wiese: k.wiese, unver: k.unver, z: zh + a.hebe, jubel: k.fertig || a.jubel > 0, kd: a.kd || 0 }, B.zeit); if (a.jubel > 0) a.jubel -= dt;
+      a.K.tick(dt, { l: k.lenk, v: k.v, drift: k.drift, turbo: k.turbo, plus: k.plus, luft: k.luft, pol: k.pol, schild: k.schild, dreh: k.dreh, trick: k.trick, wiese: k.wiese, unver: k.unver, z: zh + a.hebe, jubel: k.fertig || a.jubel > 0, pose: a.pose, blick: a.blick, kd: a.kd || 0 }, B.zeit); if (a.jubel > 0) a.jubel -= dt;
       /* Funken beim Driften, Staub, Turbolicht, Spuren */
       var fx = S(h), fz = -C(h), rx = C(h), rz = S(h), hx = a.x - fx * 0.95, hz = a.z - fz * 0.95, da = v3.set(a.x, a.y, a.z).distanceTo(kam.position) < 90, R = M.random;
       if (da) {
