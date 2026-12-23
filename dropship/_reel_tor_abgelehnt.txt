@@ -349,3 +349,4 @@ CJWY105347801AZ	2026-12-23	JURY 6.67: Das Video wirkt extrem statisch, billig un
 CJJT176834101AZ	2026-12-23	FREMDMARKE: KOS
 CJLX182357601AZ	2026-12-23	FREMDMARKE: Ineffable
 CJNS1559948-Black	2026-12-23	FREMDMARKE: Hong Fu
+CJWJWJYZ02089-Red	2026-12-23	JURY 6.17: Die Videoaufnahmen sind stark verpixelt, unscharf und wirken billig. Das erste Bild zeigt nur einen unscharfen Ausschnit

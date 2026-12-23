@@ -3651,3 +3651,6 @@ gid://shopify/Product/16815011266951	ok	IP-Kamera 1080p mit automatischer Verfol
 gid://shopify/Product/15500487426433	ok	Kabellose Glättbürste mit Akku und Turmalin-Keramik
 gid://shopify/Product/16822549512583	ok	Batteriegriff für Kameras
 gid://shopify/Product/15499594924417	ok	Kabelloser Akku-Lockenstab mit automatischer Drehfunktion
+gid://shopify/Product/15500486312321	ok	Holzfeuchte-Messgerät digital, 0,5–79,5 %, 9-V-Batterie
+gid://shopify/Product/15496077246849	ok	Elektrische Nudelpresse, kabellos mit Akku und 6 Formen
+gid://shopify/Product/16825201262983	ok	Bürstenloser Elektromotor für FPV-Drohnen

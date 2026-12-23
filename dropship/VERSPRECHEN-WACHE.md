@@ -1,8 +1,8 @@
-# Versprechen ohne Beleg — Stand 2026-12-21 20:19 UTC
+# Versprechen ohne Beleg — Stand 2026-12-23 02:07 UTC
 
-Kollektionen und Theme (zählt nur, Liste `dropship/KOLL-VERSPRECHEN.md`): ⚠️ KOLL-VERSPRECHEN: 1 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 1/1 · R5 0/0 · R6 0/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok [1774 Kollektionen, Anteil 7× gemessen, 65 s]
+Kollektionen und Theme (zählt nur, Liste `dropship/KOLL-VERSPRECHEN.md`): ⚠️ KOLL-VERSPRECHEN: 1 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 1/1 · R5 0/0 · R6 0/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 10/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok [1775 Kollektionen, Anteil 7× gemessen, 1139 s]
 
-Regel: `automation/data/versprechen_regel.json` (Lieferversprechen nur bei Schweizer Lager; «Qualität geprüft», «meistverkauft», «unser Bestseller» nie; dekorative «Diamanten» = Strasssteine bzw. Zirkonia). Geprüft: 67422 aktive · geändert: 0 () · Fehler: 0
+Regel: `automation/data/versprechen_regel.json` (Lieferversprechen nur bei Schweizer Lager; «Qualität geprüft», «meistverkauft», «unser Bestseller» nie; dekorative «Diamanten» = Strasssteine bzw. Zirkonia). Geprüft: 67965 aktive · geändert: 0 () · Fehler: 0
 
 ## Beispiele
 
