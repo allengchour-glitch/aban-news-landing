@@ -1,7 +1,52 @@
 {
- "stand": "2026-12-22T10:19Z",
- "zeilen": 226,
+ "stand": "2026-12-23T10:29Z",
+ "zeilen": 277,
  "angebote": [
+  {
+   "pid": "15446267593089",
+   "vid": "56063518867841",
+   "titel": "Black Lightning Wireless Elite Bluetooth Controller Schwarz",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_unwanted_overlays": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-07-03T03:57:35Z",
+   "wartezustand": false
+  },
   {
    "pid": "15448821498241",
    "vid": "55877775458689",
@@ -52,7 +97,8 @@
    "vid": "67783893483911",
    "titel": "Jagd- und Spielversteck für Katzen | LuxeStyle CH Rosa / Anleitung auf Englisch",
    "sprachen": [
-    "fr"
+    "fr",
+    "it"
    ],
    "codes": {
     "image_unwanted_overlays": [
@@ -67,6 +113,54 @@
    },
    "codes_je_sprache": {
     "fr": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-07-04T20:21:14Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "15448946704769",
+   "vid": "67783893516679",
+   "titel": "Jagd- und Spielversteck für Katzen | LuxeStyle CH Rosa / Anleitung auf Russisch",
+   "sprachen": [
+    "it"
+   ],
+   "codes": {
+    "image_unwanted_overlays": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "it": {
      "image_unwanted_overlays": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
@@ -1216,43 +1310,6 @@
    "wartezustand": null
   },
   {
-   "pid": "15520407683457",
-   "vid": "68122297008519",
-   "titel": "3D Augenbrauen Gel Set | LuxeStyle CH Kastanienbraun",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-08-30T01:21:05Z",
-   "wartezustand": false
-  },
-  {
    "pid": "15521255784833",
    "vid": "67879886913927",
    "titel": "Antihaft-Milchtopf aus Maifan-Stein | LuxeStyle CH Rosa",
@@ -1327,6 +1384,63 @@
    "wartezustand": null
   },
   {
+   "pid": "15523129852289",
+   "vid": "67874409677191",
+   "titel": "Kompakter Bluetooth Subwoofer mit Mikrofon | LuxeStyle CH 3 Standard-Edition",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_unwanted_overlays": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-09-02T02:17:36Z",
+   "wartezustand": false
+  },
+  {
    "pid": "15524021666177",
    "vid": "56217906348417",
    "titel": "Camel Bag Knight Messenger Helmrucksack | LuxeStyle CH",
@@ -1360,6 +1474,8 @@
    "vid": "67801815679367",
    "titel": "Smartwatch mit 2‐Zoll‐Display und Silikonarmband | LuxeStyle CH Marineblau 16g",
    "sprachen": [
+    "de",
+    "fr",
     "it"
    ],
    "codes": {
@@ -1370,6 +1486,20 @@
     ]
    },
    "codes_je_sprache": {
+    "de": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
     "it": {
      "image_unwanted_overlays": [
       "DISPLAY_ADS",
@@ -1523,6 +1653,72 @@
    ],
    "erstellt": "2026-09-05T08:01:30Z",
    "wartezustand": null
+  },
+  {
+   "pid": "15525497897345",
+   "vid": "67790429913479",
+   "titel": "Schubladen-Organizer für Küche und Haushalt | LuxeStyle CH 4 Stufen",
+   "sprachen": [
+    "de"
+   ],
+   "codes": {
+    "landing_page_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "landing_page_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-09-05T08:01:30Z",
+   "wartezustand": null
+  },
+  {
+   "pid": "16617639215495",
+   "vid": "67675682537863",
+   "titel": "Rucksack Männer USB-Ladecomputer Tasche | LuxeStyle CH Schwarz",
+   "sprachen": [
+    "it"
+   ],
+   "codes": {
+    "image_unwanted_overlays": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "it": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-10-13T22:13:00Z",
+   "wartezustand": false
   },
   {
    "pid": "16732289237383",
@@ -2082,183 +2278,6 @@
    "wartezustand": false
   },
   {
-   "pid": "16750771110279",
-   "vid": "68371319292295",
-   "titel": "Klappbares Projektionsbildschirm 16:9 HD | LuxeStyle CH 60 Zoll",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-01T05:42:48Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16750771110279",
-   "vid": "68378417922439",
-   "titel": "Klappbares Projektionsbildschirm 16:9 HD | LuxeStyle CH 72 Zoll",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-01T05:42:48Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16750771110279",
-   "vid": "68378417987975",
-   "titel": "Klappbares Projektionsbildschirm 16:9 HD | LuxeStyle CH 100 Zoll",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-01T05:42:48Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16750771110279",
-   "vid": "68378418020743",
-   "titel": "Klappbares Projektionsbildschirm 16:9 HD | LuxeStyle CH 120 Zoll",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-01T05:42:48Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16750771110279",
-   "vid": "68378418053511",
-   "titel": "Klappbares Projektionsbildschirm 16:9 HD | LuxeStyle CH 150 Zoll",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-01T05:42:48Z",
-   "wartezustand": false
-  },
-  {
    "pid": "16764014494087",
    "vid": "68416517013895",
    "titel": "Gehwagen mit Sitz und Handbremse | LuxeStyle CH",
@@ -2339,43 +2358,6 @@
      "image_unwanted_overlays": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-06T14:18:42Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16766350557575",
-   "vid": "68462214087047",
-   "titel": "Teekanne mit Magnetfilter und Holzgriff | LuxeStyle CH FY720",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
       "SHOPPING_ADS"
      ]
     }
@@ -3027,6 +3009,10 @@
     "fr"
    ],
    "codes": {
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ],
     "landing_page_error": [
      "DISPLAY_ADS",
      "FREE_LISTINGS",
@@ -3042,6 +3028,10 @@
      ]
     },
     "fr": {
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ],
      "landing_page_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
@@ -3068,6 +3058,10 @@
      "DISPLAY_ADS",
      "FREE_LISTINGS",
      "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
     ]
    },
    "codes_je_sprache": {
@@ -3082,6 +3076,10 @@
      "image_unwanted_overlays": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
       "SHOPPING_ADS"
      ]
     }
@@ -3832,35 +3830,6 @@
    "wartezustand": null
   },
   {
-   "pid": "16803312501127",
-   "vid": "68550611370375",
-   "titel": "Baby-Formkissen gegen Kopffehler | LuxeStyle CH",
-   "sprachen": [
-    "fr"
-   ],
-   "codes": {
-    "local_requirements_policy_violation": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "fr": {
-     "local_requirements_policy_violation": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-14T21:32:05Z",
-   "wartezustand": null
-  },
-  {
    "pid": "16803474669959",
    "vid": "68551115997575",
    "titel": "Digitaler Fetalldoppler mit Dual-Display | LuxeStyle CH",
@@ -4342,91 +4311,14 @@
    "wartezustand": null
   },
   {
-   "pid": "16815238054279",
-   "vid": "68614508380551",
-   "titel": "Treppenmassstab aus Edelstahl | LuxeStyle CH 1 Set",
+   "pid": "16815841476999",
+   "vid": "68609780810119",
+   "titel": "Kissenbezug aus Plüsch in Chinesischem Stil | LuxeStyle CH",
    "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-19T04:18:13Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16815238054279",
-   "vid": "68614508413319",
-   "titel": "Treppenmassstab aus Edelstahl | LuxeStyle CH 2 Set",
-   "sprachen": [
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-19T04:18:13Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16815741665671",
-   "vid": "68609602191751",
-   "titel": "Silberarmband für Anhänger | LuxeStyle CH",
-   "sprachen": [
+    "de",
     "fr"
    ],
    "codes": {
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ],
     "landing_page_error": [
      "DISPLAY_ADS",
      "FREE_LISTINGS",
@@ -4434,11 +4326,14 @@
     ]
    },
    "codes_je_sprache": {
-    "fr": {
-     "item_limit_reached_ads_css": [
+    "de": {
+     "landing_page_error": [
       "DISPLAY_ADS",
+      "FREE_LISTINGS",
       "SHOPPING_ADS"
-     ],
+     ]
+    },
+    "fr": {
      "landing_page_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
@@ -4449,13 +4344,13 @@
    "feed_labels": [
     "CHF_99383214465"
    ],
-   "erstellt": "2026-12-19T08:35:55Z",
+   "erstellt": "2026-12-19T10:01:08Z",
    "wartezustand": null
   },
   {
-   "pid": "16815747367303",
-   "vid": "68614489801095",
-   "titel": "Elektrisches Gesichtspflegegerät mit Radiofrequenz | LuxeStyle CH Weiss",
+   "pid": "16816199500167",
+   "vid": "68611724247431",
+   "titel": "Wireless Dual-Mode Maus mit Power Saving | LuxeStyle CH",
    "sprachen": [
     "de",
     "fr",
@@ -4496,92 +4391,6 @@
       "DISPLAY_ADS",
       "FREE_LISTINGS",
       "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-19T08:44:13Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16815841476999",
-   "vid": "68609780810119",
-   "titel": "Kissenbezug aus Plüsch in Chinesischem Stil | LuxeStyle CH",
-   "sprachen": [
-    "de",
-    "fr"
-   ],
-   "codes": {
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ],
-    "landing_page_error": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "de": {
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ],
-     "landing_page_error": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    },
-    "fr": {
-     "landing_page_error": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-19T10:01:08Z",
-   "wartezustand": null
-  },
-  {
-   "pid": "16816199500167",
-   "vid": "68611724247431",
-   "titel": "Wireless Dual-Mode Maus mit Power Saving | LuxeStyle CH",
-   "sprachen": [
-    "de",
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "de": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    },
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
      ]
     }
    },
@@ -4592,12 +4401,42 @@
    "wartezustand": null
   },
   {
+   "pid": "16817411359111",
+   "vid": "68617307554183",
+   "titel": "Beheizbare Schreibtischunterlage mit Touch-Schalter | LuxeStyle CH",
+   "sprachen": [
+    "fr"
+   ],
+   "codes": {
+    "landing_page_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "fr": {
+     "landing_page_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-20T08:46:47Z",
+   "wartezustand": null
+  },
+  {
    "pid": "16817413587335",
    "vid": "68617309323655",
    "titel": "Reflektierendes Hundegeschirr aus Nylon | LuxeStyle CH",
    "sprachen": [
     "de",
-    "fr"
+    "fr",
+    "it"
    ],
    "codes": {
     "image_unwanted_overlays": [
@@ -4623,6 +4462,17 @@
      ]
     },
     "fr": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
      "image_unwanted_overlays": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
@@ -4764,10 +4614,6 @@
     "it"
    ],
    "codes": {
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ],
     "landing_page_error": [
      "DISPLAY_ADS",
      "FREE_LISTINGS",
@@ -4776,10 +4622,6 @@
    },
    "codes_je_sprache": {
     "fr": {
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ],
      "landing_page_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
@@ -4801,88 +4643,19 @@
    "wartezustand": null
   },
   {
-   "pid": "16818564792711",
-   "vid": "68622940504455",
-   "titel": "Automatischer Trinkbrunnen mit Sensor · 2,8 l | LuxeStyle CH Basic / L",
-   "sprachen": [
-    "de"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "de": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-20T15:50:03Z",
-   "wartezustand": false
-  },
-  {
-   "pid": "16818564792711",
-   "vid": "68622940569991",
-   "titel": "Automatischer Trinkbrunnen mit Sensor · 2,8 l | LuxeStyle CH Basic / S",
-   "sprachen": [
-    "de",
-    "it"
-   ],
-   "codes": {
-    "image_unwanted_overlays": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "de": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    },
-    "it": {
-     "image_unwanted_overlays": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-20T15:50:03Z",
-   "wartezustand": false
-  },
-  {
    "pid": "16819953107335",
    "vid": "68622844690823",
    "titel": "Selbstrührende magnetische Kaffeetasse | LuxeStyle CH",
    "sprachen": [
     "de",
+    "fr",
     "it"
    ],
    "codes": {
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ],
     "landing_page_error": [
      "DISPLAY_ADS",
      "FREE_LISTINGS",
@@ -4891,6 +4664,17 @@
    },
    "codes_je_sprache": {
     "de": {
+     "landing_page_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ],
      "landing_page_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
@@ -4973,6 +4757,100 @@
    "wartezustand": null
   },
   {
+   "pid": "16820005011847",
+   "vid": "68633685721479",
+   "titel": "Hunde- und Katzenfutterspender 45 L mit Timer | LuxeStyle CH Kein Adapter USB-Schnittstelle",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_unwanted_overlays": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-21T02:15:21Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16820005011847",
+   "vid": "68633685754247",
+   "titel": "Hunde- und Katzenfutterspender 45 L mit Timer | LuxeStyle CH EU",
+   "sprachen": [
+    "fr"
+   ],
+   "codes": {
+    "image_unwanted_overlays": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "fr": {
+     "image_unwanted_overlays": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-21T02:15:21Z",
+   "wartezustand": false
+  },
+  {
    "pid": "16820391182727",
    "vid": "68624908779911",
    "titel": "Befüllbare Kurzhanteln mit Wasser (20–25 kg) | LuxeStyle CH",
@@ -5026,128 +4904,6 @@
    "wartezustand": null
   },
   {
-   "pid": "16820395114887",
-   "vid": "68633694830983",
-   "titel": "Aktiver Eingabestift für Touchscreens, 165 mm | LuxeStyle CH C",
-   "sprachen": [
-    "de",
-    "fr",
-    "it"
-   ],
-   "codes": {
-    "image_link_slow_crawl": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "de": {
-     "image_link_slow_crawl": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    },
-    "fr": {
-     "image_link_slow_crawl": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    },
-    "it": {
-     "image_link_slow_crawl": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-21T06:07:35Z",
-   "wartezustand": true
-  },
-  {
-   "pid": "16820398457223",
-   "vid": "68633635651975",
-   "titel": "Teleskop-Faszienrolle für Yoga und Pilates | LuxeStyle CH Gelb / Grau",
-   "sprachen": [
-    "de",
-    "fr",
-    "it"
-   ],
-   "codes": {
-    "image_link_slow_crawl": [
-     "DISPLAY_ADS",
-     "FREE_LISTINGS",
-     "SHOPPING_ADS"
-    ],
-    "item_limit_reached_ads_css": [
-     "DISPLAY_ADS",
-     "SHOPPING_ADS"
-    ]
-   },
-   "codes_je_sprache": {
-    "de": {
-     "image_link_slow_crawl": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    },
-    "fr": {
-     "image_link_slow_crawl": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    },
-    "it": {
-     "image_link_slow_crawl": [
-      "DISPLAY_ADS",
-      "FREE_LISTINGS",
-      "SHOPPING_ADS"
-     ],
-     "item_limit_reached_ads_css": [
-      "DISPLAY_ADS",
-      "SHOPPING_ADS"
-     ]
-    }
-   },
-   "feed_labels": [
-    "CHF_99383214465"
-   ],
-   "erstellt": "2026-12-21T06:08:15Z",
-   "wartezustand": true
-  },
-  {
    "pid": "16820398457223",
    "vid": "68633635684743",
    "titel": "Teleskop-Faszienrolle für Yoga und Pilates | LuxeStyle CH Blau / Weiss",
@@ -5195,6 +4951,10 @@
       "DISPLAY_ADS",
       "FREE_LISTINGS",
       "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
      ]
     }
    },
@@ -5205,16 +4965,139 @@
    "wartezustand": true
   },
   {
-   "pid": "16820554793351",
-   "vid": "68633668059527",
-   "titel": "3D-Holzpuzzle zum Zusammenbauen | LuxeStyle CH TG405style",
+   "pid": "16822316269959",
+   "vid": "68632788205959",
+   "titel": "Kissenbezug aus Baumwolle mit Füllung 48 x 48 cm",
+   "sprachen": [
+    "de",
+    "fr"
+   ],
+   "codes": {
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ],
+    "landing_page_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ],
+     "landing_page_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ],
+     "landing_page_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-22T01:32:13Z",
+   "wartezustand": null
+  },
+  {
+   "pid": "16822523101575",
+   "vid": "68643950166407",
+   "titel": "Plüsch-Umhängetasche Braun",
+   "sprachen": [
+    "it"
+   ],
+   "codes": {
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ],
+    "pending_processing_dropped_item": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "it": {
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ],
+     "pending_processing_dropped_item": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-22T04:39:53Z",
+   "wartezustand": true
+  },
+  {
+   "pid": "16822523101575",
+   "vid": "68643950297479",
+   "titel": "Plüsch-Umhängetasche Weiss",
+   "sprachen": [
+    "it"
+   ],
+   "codes": {
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ],
+    "pending_processing_dropped_item": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "it": {
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ],
+     "pending_processing_dropped_item": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-22T04:39:53Z",
+   "wartezustand": true
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649420816775",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / XS",
    "sprachen": [
     "de",
     "fr",
     "it"
    ],
    "codes": {
-    "image_link_slow_crawl": [
+    "image_link_internal_error": [
      "DISPLAY_ADS",
      "FREE_LISTINGS",
      "SHOPPING_ADS"
@@ -5226,7 +5109,7 @@
    },
    "codes_je_sprache": {
     "de": {
-     "image_link_slow_crawl": [
+     "image_link_internal_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
       "SHOPPING_ADS"
@@ -5237,7 +5120,7 @@
      ]
     },
     "fr": {
-     "image_link_slow_crawl": [
+     "image_link_internal_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
       "SHOPPING_ADS"
@@ -5248,7 +5131,7 @@
      ]
     },
     "it": {
-     "image_link_slow_crawl": [
+     "image_link_internal_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
       "SHOPPING_ADS"
@@ -5262,18 +5145,20 @@
    "feed_labels": [
     "CHF_99383214465"
    ],
-   "erstellt": "2026-12-21T06:54:57Z",
-   "wartezustand": true
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
   },
   {
-   "pid": "16821622342023",
-   "vid": "68630759866759",
-   "titel": "Kosmetik-Organizer Box mit Fächern 6 Fächer entfernbar",
+   "pid": "16825764020615",
+   "vid": "68649420849543",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / S",
    "sprachen": [
-    "de"
+    "de",
+    "fr",
+    "it"
    ],
    "codes": {
-    "image_link_slow_crawl": [
+    "image_link_internal_error": [
      "DISPLAY_ADS",
      "FREE_LISTINGS",
      "SHOPPING_ADS"
@@ -5285,7 +5170,29 @@
    },
    "codes_je_sprache": {
     "de": {
-     "image_link_slow_crawl": [
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
       "DISPLAY_ADS",
       "FREE_LISTINGS",
       "SHOPPING_ADS"
@@ -5299,13 +5206,989 @@
    "feed_labels": [
     "CHF_99383214465"
    ],
-   "erstellt": "2026-12-21T18:27:07Z",
-   "wartezustand": true
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649420882311",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / M",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649420915079",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / L",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649420947847",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649420980615",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / XXL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649421013383",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / XXXL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649421046151",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28-XXXXL / XS",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649421078919",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / 5XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825764020615",
+   "vid": "68649421111687",
+   "titel": "Langarmhemd für Herren mit Weihnachtsmotiv AUI28 / 6XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:09:23Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825800065415",
+   "vid": "68649897394567",
+   "titel": "Herren-Outdoorjacke mit Kapuze Black ash blending / XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:18:52Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825800065415",
+   "vid": "68649897427335",
+   "titel": "Herren-Outdoorjacke mit Kapuze Black ash blending / 2XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:18:52Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825800065415",
+   "vid": "68649897460103",
+   "titel": "Herren-Outdoorjacke mit Kapuze Black ash blending / 3XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:18:52Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825800065415",
+   "vid": "68649897492871",
+   "titel": "Herren-Outdoorjacke mit Kapuze Black ash blending / 4XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:18:52Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825800065415",
+   "vid": "68649897525639",
+   "titel": "Herren-Outdoorjacke mit Kapuze Black ash blending / 5XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:18:52Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825800065415",
+   "vid": "68649897558407",
+   "titel": "Herren-Outdoorjacke mit Kapuze Black ash blending / 6XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:18:52Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16825800065415",
+   "vid": "68649897591175",
+   "titel": "Herren-Outdoorjacke mit Kapuze Black ash blending / 7XL",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_link_internal_error": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_link_internal_error": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T02:18:52Z",
+   "wartezustand": false
+  },
+  {
+   "pid": "16826770751879",
+   "vid": "68661216149895",
+   "titel": "Klemmbausteine Formel-1-Rennwagen mit Figur",
+   "sprachen": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "codes": {
+    "image_single_color": [
+     "DISPLAY_ADS",
+     "FREE_LISTINGS",
+     "SHOPPING_ADS"
+    ],
+    "item_limit_reached_ads_css": [
+     "DISPLAY_ADS",
+     "SHOPPING_ADS"
+    ]
+   },
+   "codes_je_sprache": {
+    "de": {
+     "image_single_color": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "fr": {
+     "image_single_color": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    },
+    "it": {
+     "image_single_color": [
+      "DISPLAY_ADS",
+      "FREE_LISTINGS",
+      "SHOPPING_ADS"
+     ],
+     "item_limit_reached_ads_css": [
+      "DISPLAY_ADS",
+      "SHOPPING_ADS"
+     ]
+    }
+   },
+   "feed_labels": [
+    "CHF_99383214465"
+   ],
+   "erstellt": "2026-12-23T08:27:22Z",
+   "wartezustand": false
   }
  ],
- "quelle": "HYPD merchant_center_list_disapproved_products (vollständig, 1 Seite(n), nextPageToken leer; tools/google_daten_stand.py)",
+ "quelle": "HYPD merchant_center_list_disapproved_products (vollständig, 2 Seite(n), nextPageToken leer; tools/google_daten_stand.py)",
  "feed_labels": {
-  "CHF_99383214465": 226
+  "CHF_99383214465": 277
  },
  "warte_stunden": 72
 }
