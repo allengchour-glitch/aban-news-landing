@@ -14,14 +14,11 @@
     });}
 }catch(e){}})();</script>
 
-<script>/* Fusion: Direktbesuch -> Wildnis-Welt (Arena-Station); als Station (iframe/?station=1) laeuft das Spiel normal */
-if(window.parent===window&&!/[?&]station=1/.test(location.search)){location.replace("/neon-wildnis.html?von="+location.pathname.replace(/\W/g,""));}</script>
-<meta name="robots" content="noindex">
 <meta name="aban-nav" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Neon Survivor — Reaktor-Verteidigung | aban news</title>
 <meta name="description" content="Verteidige den zentralen Reaktor: Schrott für Reparaturen oder Bauten ausgeben, Waffen verbessern und nach 10 Minuten NEXUS besiegen. Solo oder im Koop, gratis im Browser.">
-<link rel="canonical" href="https://abannews.com/neon-wildnis.html">
+<link rel="canonical" href="https://abannews.com/neon-survivor.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Neon Survivor — 3D-Roguelite-Survival">
 <meta property="og:description" content="Bewegen, auto-feuern, XP sammeln, Upgrades wählen, überleben. Gratis im Browser.">
@@ -36,15 +33,29 @@ html,body{height:100%;overflow:hidden;background:#06070f;color:#fff;font-family:
 #wrap{position:fixed;inset:0}
 canvas{display:block}
 #hud{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));pointer-events:none;font-weight:700;text-shadow:0 2px 6px #000}
-/* HUD-Lesbarkeit: halbtransparentes Panel hinter allen Anzeigen, Text >=16px (1rem) auch mobil */
-#hudPanel{max-width:430px;background:rgba(9,12,28,.82);border:1px solid rgba(130,150,240,.5);border-radius:14px;padding:8px 12px 10px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 4px 18px rgba(0,0,0,.45)}
-@media(max-width:520px){#hudPanel{max-width:calc(100% - 58px)}}
-.bar{height:12px;border-radius:8px;background:#1b2040;overflow:hidden;margin-top:4px}
+/* Anzeige: eine Zeile Zahlen, eine Zeile Balken, darunter höchstens ein Satz. Mehr nicht, das Spielfeld gehört den Figuren. */
+#hudPanel{max-width:460px;margin-right:54px;background:rgba(9,12,28,.78);border:1px solid rgba(130,150,240,.35);border-radius:14px;padding:7px 11px 8px;overflow:hidden;position:relative}
+#hudTop{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#waveN{color:#9fb2ff}#scrapRow{color:#ffb347}#kills{color:#c7cbe6}
+#hudLeben{display:flex;gap:9px;margin-top:5px}
+.leben{flex:1 1 0;min-width:0;font-size:12px;line-height:15px}
+.leben>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e6e9ff}
+.bar{height:7px;border-radius:4px;background:#1b2040;overflow:hidden;margin-top:2px}
 .bar>i{display:block;height:100%;width:100%}
 #hpFill{background:linear-gradient(90deg,#ff6b6b,#ff9e7a)}
-#xpFill{background:linear-gradient(90deg,#5ef2ff,#b98bff)}
-#hudTop{display:flex;justify-content:space-between;gap:8px;font-size:1rem;white-space:nowrap}
-#hpwrap{max-width:240px} #xpwrap{margin-top:6px;max-width:100%}
+#hp2Fill{background:linear-gradient(90deg,#ff9a3c,#ffd166)}
+#xpwrap{position:absolute;left:0;right:0;bottom:0;height:3px;background:#1b2040}
+#xpFill{display:block;height:100%;background:linear-gradient(90deg,#5ef2ff,#b98bff)}
+#hudHinweis{display:inline-block;max-width:min(460px,calc(100% - 54px));margin-top:6px;padding:4px 11px;border-radius:12px;background:rgba(9,12,28,.78);font-size:14px;line-height:19px;color:#ffe2a8}
+#hudHinweis:empty{display:none}
+#hudHinweis.not{background:#4a1622;color:#ffd9dc}
+#pausePanel .waffen{font-size:1.15rem;letter-spacing:2px;color:#e6e9ff}
+#pausePanel .waffen::before{content:"Waffen ";font-size:.9rem;letter-spacing:0;color:#8890b8}
+#pausePanel .waffen:empty{display:none}
+#pausePanel>.btn,#pausePanel .paar{width:min(320px,100%)}
+#pausePanel .paar{display:flex;gap:10px;margin-top:4px}
+#pausePanel .paar .btn{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:48px;padding:12px 8px;font-size:.95rem;color:#c3ceff;white-space:nowrap}
+.ghud{position:fixed;z-index:7;border-radius:50%;font-weight:800;cursor:pointer;padding:0;line-height:1;display:none}
 .overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(20,24,48,.72),rgba(6,7,15,.93));padding:20px 20px calc(20px + env(safe-area-inset-bottom));backdrop-filter:blur(3px);overflow-y:auto} /* flex-start + Feder = Titel nie abgeschnitten · 🐛-Fix: z-index ÜBER die Touch-Knöpfe (⚡/🔨/Skills z-index 7) — sonst assen die Knöpfe die Taps auf Level-Up-Karten in ihren Ecken (User: „kann kein upgrade wählen") */
 /* Kleine Screens: Overlay-Inhalt scrollbar + "safe center" (Feder-Elemente statt hartem justify-center, sonst wird oben abgeschnitten) */
 .overlay::before,.overlay::after{content:"";flex:1 0 14px}
@@ -53,6 +64,9 @@ canvas{display:block}
 .overlay p{color:#c7cbe6;max-width:360px;margin:.5rem 0;font-size:1rem;line-height:1.5}
 .tag{font-size:.72rem;letter-spacing:3px;color:#7e88c0;text-transform:uppercase;margin-bottom:6px}
 .btn{margin-top:8px;border:0;cursor:pointer;font-weight:800;font-size:1.02rem;padding:13px 28px;border-radius:14px;color:#06070f;background:linear-gradient(90deg,#5ef2ff,#b98bff);box-shadow:0 8px 30px rgba(94,242,255,.35)}
+.mehr{max-width:360px;width:100%;margin-top:10px;font-size:.9rem;text-align:center}
+.mehr summary{cursor:pointer;color:#9fb2ff;font-weight:700;padding:10px}
+a.btn{text-decoration:none}
 .btn.ghost{background:transparent;color:#9fb2ff;border:1px solid #3a4170;box-shadow:none;font-size:.9rem;padding:10px 20px}
 #ups{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;margin-top:10px}
 .up{cursor:pointer;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#141a3a,#0c1024);border:1px solid #2a3170;border-radius:14px;padding:12px 14px;text-align:left;color:#e6e9ff;font-weight:700;font-size:1rem;transition:transform .13s,border-color .13s,box-shadow .13s;animation:upIn .38s cubic-bezier(.2,.9,.3,1.2) both}
@@ -68,9 +82,9 @@ canvas{display:block}
 #levelup h1{animation:luPop .45s cubic-bezier(.2,.9,.3,1.25) both}
 @keyframes luPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 .small{font-size:.8rem;color:#8890b8;margin-top:16px}.small a{color:#9fb2ff}
-#upRow{margin-top:7px;font-size:1.05rem;letter-spacing:2px;text-shadow:0 2px 6px #000}
 #best{color:#ffd166;font-weight:800;margin-top:2px;font-size:.95rem}
-#muteBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:5;border:1px solid #3a4170;background:rgba(16,20,43,.8);color:#9fb2ff;border-radius:50%;width:44px;height:44px;font-size:1.15rem;cursor:pointer}
+#pauseBtn{top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:5;border:1px solid #3a4170;background:rgba(16,20,43,.85);color:#c3ceff;border-radius:14px;width:44px;height:44px}
+#pauseBtn::before{content:"";display:block;width:5px;height:16px;margin:auto;border:solid currentColor;border-width:0 5px}
 .rec{color:#5ef2ff!important}
 .hide{display:none!important}
 /* Game-Over: Stats als Karten statt Textwand (Hierarchie: Titel > Runde/Rekord > Karten) */
@@ -89,25 +103,24 @@ canvas{display:block}
 .bcard small{display:block;color:#8890b8;font-weight:500;margin-top:2px;font-size:.82rem}
 .bcard .bcost{font-weight:800;color:#ffb347;white-space:nowrap}
 /* Koloss-Boss-HP-Balken (portiert aus neon-colossus) — responsive, mobil nach unten */
-#cbBar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(460px,70vw);z-index:4;pointer-events:none;text-align:center}
+#cbBar{position:fixed;top:calc(114px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(420px,64vw);z-index:4;pointer-events:none;text-align:center}
 #cbName{font-weight:900;letter-spacing:.16em;font-size:.95rem;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px #000,0 0 18px rgba(255,120,180,.45)}
 #cbHpOuter{margin-top:5px;height:14px;border-radius:8px;background:rgba(10,12,26,.8);border:1px solid rgba(255,120,180,.55);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.5)}
 #cbHp{height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ff9a4a);transition:width .1s linear}
 #cbPips{margin-top:4px;display:flex;gap:5px;justify-content:center}
 #cbPips i{width:22px;height:4px;border-radius:8px;background:rgba(255,255,255,.18)}
 #cbPips i.on{background:#ff7ad9;box-shadow:0 0 8px #ff7ad9}
-@media(max-width:640px){#cbBar{top:auto;bottom:calc(112px + env(safe-area-inset-bottom));width:min(300px,58vw)}}
-@media(max-height:520px){#cbBar{top:auto;bottom:calc(112px + env(safe-area-inset-bottom));width:min(300px,42vw)}} /* Querformat-Handys: oben lag der Boss-Balken sonst direkt auf dem HUD-Panel */
-/* Abyss-Skills: 3 runde Touch-Buttons rechts über dem Ability-Knopf (nur COARSE, radiale CD-Anzeige) */
-.skbtn{position:fixed;right:31px;z-index:7;width:48px;height:48px;border-radius:50%;border:2px solid #7fe7ff;background:rgba(14,26,44,.6);color:#bff2ff;font-size:1.15rem;font-weight:800;cursor:pointer;display:none;padding:0;line-height:1}
-#skBtn1{bottom:108px}#skBtn2{bottom:164px}#skBtn3{bottom:220px}
+/* Runde Knöpfe rechts: Blast unten, Bauen daneben, darüber die Fähigkeiten, die schon freigeschaltet sind. */
+#abBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));width:74px;height:74px;border:2px solid #ffd166;background:rgba(60,48,20,.55);color:#ffd166;font-size:1.7rem}
+#buildBtn{right:calc(104px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));width:74px;height:74px;border:2px solid #ffb347;background:rgba(50,34,14,.6);color:#ffb347;font-size:1.7rem;align-items:center;justify-content:center}
+.skbtn{right:calc(31px + env(safe-area-inset-right));width:48px;height:48px;border:2px solid currentColor;background:rgba(14,26,44,.6);font-size:1.15rem}
+#skBtn1{bottom:calc(108px + env(safe-area-inset-bottom))}#skBtn2{bottom:calc(166px + env(safe-area-inset-bottom))}#skBtn3{bottom:calc(224px + env(safe-area-inset-bottom))}
 .skbtn .skcd{position:absolute;inset:0;border-radius:50%;pointer-events:none;display:block}
-.skbtn small{position:absolute;right:-3px;top:-5px;font-size:.58rem;background:#10142b;border:1px solid #3a4170;border-radius:8px;padding:0 4px;color:#9fb2ff;pointer-events:none}
-.skbtn .sklock{position:absolute;left:0;right:0;bottom:1px;font-size:.52rem;color:#ffd166;font-weight:700;pointer-events:none;text-align:center}
-/* 42 -> 44 px: unter 44 px trifft man auf dem Handy daneben (Mindestgroesse fuer Beruehrungsflaechen). Abstaende mitgezogen, damit >=10 px Luft bleibt. */
-@media(max-width:640px){.skbtn{width:44px;height:44px;right:34px;font-size:1rem}#skBtn1{bottom:104px}#skBtn2{bottom:156px}#skBtn3{bottom:208px}}
+/* Tasten nur zeigen, wo es eine Tastatur gibt. */
+.ghud small{position:absolute;right:-3px;top:-5px;font-size:.6rem;background:#10142b;border:1px solid #3a4170;border-radius:8px;padding:1px 5px;color:#c3ceff;pointer-events:none}
+@media(pointer:coarse){.ghud small{display:none}}
 </style>
-<link rel="stylesheet" href="/css/arena-nexus.css?v=1484b0e2e6c3">
+<link rel="stylesheet" href="/css/arena-nexus.css?v=cca9e65dd2b0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
@@ -117,36 +130,40 @@ canvas{display:block}
 <div id="hurt" style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,transparent 45%,rgba(255,30,45,.65));opacity:0;transition:opacity .12s;z-index:2"></div>
 <div id="hud" class="hide">
   <div id="hudPanel">
-    <div id="hudName" style="font-size:.78rem;font-weight:700;color:#9fb2ff;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
-    <div id="hudTop"><span id="lvl">Lv 1</span><span id="time">0s</span><span id="kills">☠ 0</span></div>
-    <div id="hpwrap"><div class="bar"><i id="hpFill"></i></div></div>
-    <div id="hp2wrap" class="hide" style="max-width:240px;margin-top:4px"><div class="bar" style="height:9px"><i id="hp2Fill" style="background:linear-gradient(90deg,#ff9a3c,#ffd166)"></i></div><div id="p2tag" style="font-size:.72rem;color:#ffcf6e;font-weight:700;margin-top:2px"></div></div>
-    <div id="xpwrap"><div class="bar"><i id="xpFill" style="width:0%"></i></div></div>
-    <div id="scrapRow" style="margin-top:5px;font-size:1rem;font-weight:800;color:#ffb347">🔩 <span id="scrapN">0</span> Schrott<span id="waveN" style="color:#9fb2ff;margin-left:10px;font-weight:700"></span></div>
-    <div id="reactorPanel" data-state="stable">
-      <div id="reactorStatus">REAKTOR 300 / 300 · STABIL</div>
-      <div class="bar"><i id="reactorFill"></i></div>
-      <div id="reactorNav">Schrott: Reparatur oder Verteidigung</div>
+    <div id="hudTop"><span id="lvl">Lv 1</span><span id="waveN">Welle 1</span><span id="time">0:00</span><span id="scrapRow">🔩 <span id="scrapN">0</span></span><span id="kills">☠ 0</span></div>
+    <div id="hudLeben">
+      <div class="leben"><span id="hudName">Du</span><div class="bar"><i id="hpFill"></i></div></div>
+      <div class="leben hide" id="hp2wrap"><span id="p2tag"></span><div class="bar"><i id="hp2Fill"></i></div></div>
+      <div class="leben" id="reactorPanel" data-state="stable"><span id="reactorStatus">Reaktor 300</span><div class="bar"><i id="reactorFill"></i></div></div>
     </div>
-    <div id="upRow"></div>
-    <div id="ability" style="margin-top:5px;font-size:1rem;font-weight:800"></div>
-    <div id="skRow" style="margin-top:3px;font-size:.92rem;font-weight:700"></div>
+    <div id="xpwrap"><i id="xpFill" style="width:0%"></i></div>
   </div>
+  <div id="hudHinweis" role="status"></div>
 </div>
 <div id="cbBar" class="hide">
   <div id="cbName">WÄCHTER</div>
   <div id="cbHpOuter"><div id="cbHp"></div></div>
   <div id="cbPips"><i></i><i></i><i></i></div>
 </div>
-<button id="muteBtn" title="Ton an/aus (M)">🔊</button>
-<button id="abBtn" title="Puls-Blast" style="position:fixed;right:18px;bottom:22px;z-index:7;width:74px;height:74px;border-radius:50%;border:2px solid #ffd166;background:rgba(60,48,20,.55);color:#ffd166;font-size:1.7rem;font-weight:800;cursor:pointer;display:none">⚡</button>
-<button id="skBtn1" class="skbtn" title="Nova (1)" style="color:#9bd0ff;border-color:#9bd0ff">✹<span class="skcd"></span><small>1</small><span class="sklock"></span></button>
-<button id="skBtn2" class="skbtn" title="Blink (2)" style="color:#5ef2ff;border-color:#5ef2ff">⚡<span class="skcd"></span><small>2</small><span class="sklock"></span></button>
-<button id="skBtn3" class="skbtn" title="Heilen (3)" style="color:#6aff9e;border-color:#6aff9e">✚<span class="skcd"></span><small>3</small><span class="sklock"></span></button>
-<button id="pauseBtn" title="Pause (Esc/P)" style="position:fixed;top:calc(60px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:5;border:1px solid #3a4170;background:rgba(16,20,43,.8);color:#9fb2ff;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer;display:none">⏸</button>
-<button id="buildBtn" title="Bauen (B)" style="position:fixed;right:104px;bottom:22px;z-index:7;width:74px;height:74px;border-radius:50%;border:2px solid #ffb347;background:rgba(50,34,14,.6);color:#ffb347;font-size:1.7rem;font-weight:800;cursor:pointer;display:none;align-items:center;justify-content:center">🔨</button>
+<button id="pauseBtn" class="ghud" aria-label="Pause und Menü" title="Pause (Esc)"></button>
+<button id="abBtn" class="ghud" aria-label="Puls-Blast">⚡<small>Leer</small></button>
+<button id="skBtn1" class="ghud skbtn" aria-label="Nova" style="color:#9bd0ff">✹<span class="skcd"></span><small>1</small></button>
+<button id="skBtn2" class="ghud skbtn" aria-label="Blink" style="color:#5ef2ff">➠<span class="skcd"></span><small>2</small></button>
+<button id="skBtn3" class="ghud skbtn" aria-label="Heilen" style="color:#6aff9e">✚<span class="skcd"></span><small>3</small></button>
+<button id="buildBtn" class="ghud" aria-label="Bauen">🔨<small>B</small></button>
 <button id="okBtn" title="Platzieren" style="position:fixed;left:50%;transform:translateX(-118px);bottom:26px;z-index:9;width:94px;height:64px;border-radius:14px;border:2px solid #6aff9e;background:rgba(16,50,30,.85);color:#6aff9e;font-size:1.5rem;font-weight:800;cursor:pointer;display:none">✓</button>
 <button id="cancelBtn" title="Abbrechen (Esc)" style="position:fixed;left:50%;transform:translateX(24px);bottom:26px;z-index:9;width:94px;height:64px;border-radius:14px;border:2px solid #ff6b6b;background:rgba(50,16,20,.85);color:#ff9e9e;font-size:1.5rem;font-weight:800;cursor:pointer;display:none">✕</button>
+
+<div class="overlay hide" id="pausePanel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
+  <h1 id="pauseT">Pause</h1>
+  <p id="pauseInfo"></p>
+  <div class="waffen" id="upRow" aria-label="Deine Waffen"></div>
+  <button class="btn" id="weiterBtn">Weiterspielen ▶</button>
+  <div class="paar">
+    <button class="btn ghost" id="muteBtn">Ton ist an</button>
+    <a class="btn ghost" id="andereSpiele" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
+  </div>
+</div>
 
 <div id="start" class="overlay edition" data-game="neon-survivor" style="--scene:url('/assets/arcade/neon-survivor.svg')">
   <div class="tag">aban news · Reaktor-Verteidigung</div>
@@ -159,28 +176,27 @@ canvas{display:block}
     <input id="nameInput" maxlength="12" placeholder="Spieler" autocomplete="off" spellcheck="false"
       style="width:220px;max-width:80vw;text-align:center;padding:11px 14px;border-radius:14px;border:1px solid #3a4170;background:#10142b;color:#e6e9ff;font-size:1.05rem;font-weight:700;outline:none">
   </div>
-  <button class="btn" id="startBtn">Solo starten ▶</button>
-  <button class="btn ghost" id="dailyBtn">🗓️ Tages-Challenge</button>
-  <div id="coopBox" style="margin-top:12px;max-width:360px;width:100%;font-size:.9rem;border:1px solid #2a3170;border-radius:14px;padding:10px;background:rgba(10,13,30,.5)">
-    <div style="font-weight:800;color:#9fb2ff;margin-bottom:6px">🌐 Online-Koop — zu zweit gegen die Schwärme</div>
-    <button class="btn" id="mpOpenBtn" style="margin-top:0;width:100%;max-width:340px;font-size:1.02rem;background:linear-gradient(135deg,#5ee0a0,#2fb8ff);color:#08131c" title="Ohne Code — findet automatisch einen Mitspieler oder öffnet einen Raum">🌍 Sofort zusammen spielen — 1 Tipp, ohne Code</button>
-    <details style="margin-top:8px">
-      <summary style="cursor:pointer;color:#9fb2ff;font-weight:700;font-size:.86rem">👥 Mit Freunden per Code spielen</summary>
-      <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap">
-        <button class="btn ghost" id="mpMakeBtn" style="margin-top:0">🎲 Raum erstellen</button>
-        <input id="mpCodeIn" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Raum-Code"
-          style="width:118px;text-align:center;padding:10px;border-radius:14px;border:1px solid #3a4170;background:#10142b;color:#eaf0ff;font-size:16px;font-weight:900;letter-spacing:4px;text-transform:uppercase;outline:none">
-        <button class="btn ghost" id="mpGoBtn" style="margin-top:0">Beitreten ▶</button>
-      </div>
-    </details>
-    <div id="mpState" style="margin-top:8px;color:#c7cbe6;font-size:.88rem;line-height:1.45"></div>
-    <label style="cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:#c7cbe6;font-weight:700;margin-top:10px"><input type="checkbox" id="aiChk" style="width:18px;height:18px;accent-color:#5ef2ff"> 🤖 KI-Partner (Solo mit Bot)</label>
-  </div>
+  <button class="btn" id="startBtn">Allein spielen ▶</button>
+  <label style="cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:#c7cbe6;font-weight:700;font-size:.9rem;margin-top:8px;min-height:32px"><input type="checkbox" id="aiChk" style="width:18px;height:18px;accent-color:#5ef2ff"> 🤖 mit KI-Partner</label>
+  <button class="btn" data-zweit style="background:linear-gradient(135deg,#5ee0a0,#2fb8ff);color:#08131c" onclick="location.href='/spiele.html#zu=survivor'">Zu zweit spielen</button>
+  <div id="mpState" style="margin-top:8px;color:#c7cbe6;font-size:.88rem;line-height:1.45"></div>
   <div id="best"></div>
   <div id="welcome" style="margin-top:6px;font-size:.9rem;color:#c7cbe6"></div>
+  <details class="mehr"><summary>Figur, Ausrüstung, Tages-Challenge</summary>
+    <button class="btn ghost" id="dailyBtn">🗓️ Tages-Challenge</button>
+    <div id="chars" style="margin-top:12px"></div>
+    <div id="shop" style="margin-top:14px"></div>
+  </details>
+  <details class="mehr" id="coopBox" data-zweit><summary>Mit Fremden oder Raum-Code</summary>
+    <button class="btn ghost" id="mpOpenBtn" title="Ohne Code: findet automatisch einen Mitspieler oder öffnet einen Raum">🌍 Mitspieler suchen</button>
+    <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap">
+      <button class="btn ghost" id="mpMakeBtn" style="margin-top:0">🎲 Raum erstellen</button>
+      <input id="mpCodeIn" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Raum-Code"
+        style="width:118px;text-align:center;padding:10px;border-radius:14px;border:1px solid #3a4170;background:#10142b;color:#eaf0ff;font-size:16px;font-weight:900;letter-spacing:4px;text-transform:uppercase;outline:none">
+      <button class="btn ghost" id="mpGoBtn" style="margin-top:0">Beitreten ▶</button>
+    </div>
+  </details>
   <div id="startLb" style="margin-top:8px;font-size:.85rem;color:#c7cbe6;line-height:1.5"></div>
-  <div id="chars" style="margin-top:12px;max-width:360px;width:100%;font-size:.9rem"></div>
-  <div id="shop" style="margin-top:14px;max-width:360px;width:100%;font-size:.9rem"></div>
   <div class="small">Kein Download · <a href="/spiele.html">mehr Spiele</a></div>
 </div>
 
@@ -221,8 +237,9 @@ canvas{display:block}
   <div id="nsBestStats" style="color:#ffd166;font-weight:700;font-size:.95rem;margin-top:4px"></div>
   <div id="nsLboard" style="margin-top:8px;font-size:.85rem;color:#c7cbe6;line-height:1.5;width:100%;max-width:300px"></div>
   <button class="btn" id="againBtn">Nochmal ▶</button>
-  <button class="btn ghost" id="menuBtn">🏠 Menü</button>
+  <button class="btn ghost" id="menuBtn" data-zweit>🏠 Menü</button>
   <button class="btn ghost" id="shareBtn">Teilen 📋</button>
+  <a class="btn ghost" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
   <p class="small">5 Min KI ohne Hype, werktäglich — <a href="https://abannews.beehiiv.com/subscribe" target="_blank" rel="noopener">Newsletter →</a></p>
 </div>
 
@@ -231,17 +248,17 @@ canvas{display:block}
   <h1 id="winT" class="rec">🏆 REAKTOR GESICHERT!</h1>
   <p id="winV"></p>
   <button class="btn" id="winAgainBtn">Nochmal ▶</button>
-  <button class="btn ghost" id="winMenuBtn">🏠 Menü</button>
+  <button class="btn ghost" id="winMenuBtn" data-zweit>🏠 Menü</button>
   <button class="btn ghost" id="winShareBtn">Teilen 📋</button>
-  <p class="small">Geschafft! Mehr Spiele: <a href="/spiele.html">spiele</a></p>
+  <a class="btn ghost" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
 </div>
 
-<script src="/js/arcade.js?v=2112c"></script>
+<script src="/js/arcade.js?v=2212"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/mp.js?v=duo3"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=2"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script>/* 🚑 Robust-Loader: r128-FileLoader (Stream-Reader) scheitert auf manchen Geraeten hinter dem
@@ -257,7 +274,7 @@ canvas{display:block}
 </script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/arena-nexus/reactor.js?v=c2442eec6beb"></script>
-<script src="/js/arena-nexus/reactor-view.js?v=70d0f70939aa"></script>
+<script src="/js/arena-nexus/reactor-view.js?v=507cf0f5e2c5"></script>
 <script>
 (function(){
 "use strict";
@@ -654,27 +671,37 @@ var moveX=0,moveZ=0,keys={};
    während der Host weitersimulierte und die eigene Figur totgeschlagen wurde) → für den Client sperren. */
 function clearMoveInput(){keys={};touch=null;moveX=moveZ=0;}
 function canManualPause(){return running&&coopMode!=='client'&&document.getElementById("levelup").classList.contains("hide")&&!buildMenuOpen&&!structMenuOpen&&!placing&&!demolishMode;}
-function manualPause(value){if(!canManualPause())return;paused=value;clearMoveInput();last=performance.now();
-  var pb=document.getElementById("pauseBtn");if(pb)pb.textContent=paused?"▶":"⏸";announce(paused?"⏸ Pause (Esc/P)":"");}
-addEventListener("blur",function(){clearMoveInput();if(!coopMode||coopMode==='ai')manualPause(true);});
-document.addEventListener("visibilitychange",function(){if(document.hidden){clearMoveInput();if(!coopMode||coopMode==='ai')manualPause(true);}});
+/* Menü: hält die Runde allein und beim Gastgeber an. Beim Gast läuft sie weiter, er kommt so aber zum Ton und zum Ausgang. */
+var menueOffen=false;
+function menueZeigen(auf){var gast=coopMode==='client';
+  if(auf&&(!running||(!gast&&!canManualPause())))return; /* Level-Up, Bauen und Platzieren gehen vor */
+  menueOffen=auf;clearMoveInput();if(!gast){paused=auf;last=performance.now();}
+  document.getElementById("pausePanel").classList.toggle("hide",!auf);if(!auf)return;
+  document.getElementById("pauseT").textContent=gast?"Menü":"Pause";
+  document.getElementById("pauseInfo").textContent=gast?"Die Runde läuft weiter.":coopMode==='host'?"Die Runde steht für euch beide still.":"Die Runde steht still.";
+  renderUpRow();document.getElementById("weiterBtn").focus();}
+document.getElementById("weiterBtn").onclick=function(){menueZeigen(false);};
+addEventListener("blur",function(){clearMoveInput();if((!coopMode||coopMode==='ai')&&!menueOffen)menueZeigen(true);});
+document.addEventListener("visibilitychange",function(){if(document.hidden){clearMoveInput();if((!coopMode||coopMode==='ai')&&!menueOffen)menueZeigen(true);}});
 addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest("input,textarea,select,[contenteditable=true]"))return;
-  keys[e.key.toLowerCase()]=true;if(e.repeat)return;if(e.key==="Escape"||e.key.toLowerCase()==="p"){manualPause(!paused);}if(e.key===" "&&running&&!paused&&coopMode!=='client'){if(e.preventDefault)e.preventDefault();castAbility();}
+  keys[e.key.toLowerCase()]=true;if(e.repeat)return;if(e.key==="Escape"||e.key.toLowerCase()==="p"){menueZeigen(!menueOffen);}if(e.key===" "&&running&&!paused&&coopMode!=='client'){if(e.preventDefault)e.preventDefault();castAbility();}
 if(running&&!paused&&coopMode!=='client'&&(e.key==="1"||e.key==="2"||e.key==="3"))castSkill(+e.key);});
 addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false;});
 var touch=null;
 addEventListener("touchstart",function(e){if(demolishMode&&e.touches[0]){structTapAt(e.touches[0].clientX,e.touches[0].clientY);return;}
   /* S1: Joystick-Touch NUR im aktiven Spiel starten — sonst bleiben Overlays (Charakter/Shop/Bestenliste/Level-Up/Bau) scrollbar */
-  if(!running||paused)return;
+  if(!running||paused||menueOffen||(e.target.closest&&e.target.closest("button")))return;
   var _lu=document.getElementById("levelup"),_bm=document.getElementById("buildmenu");
   if((_lu&&!_lu.classList.contains("hide"))||(_bm&&!_bm.classList.contains("hide")))return;
   /* S6: den NEU aufgesetzten Finger nehmen (e.touches[0] war der schon liegende!) + laufenden Joystick nie überschreiben — ein 2. Finger stoppte sonst die Figur */
   if(!touch&&e.changedTouches[0]){var t0=e.changedTouches[0];touch={x:t0.clientX,y:t0.clientY,sx:t0.clientX,sy:t0.clientY,id:t0.identifier};}},{passive:true});
-// Touch-Buttons (⚡/⏸) NUR im Spiel zeigen — im Menü verdecken sie sonst Text + Werkstatt-Buttons
+/* Knöpfe NUR im Spiel zeigen. Blast und Fähigkeiten gehören dem Gastgeber, das Menü haben beide. */
 var COARSE=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
-function showTouchBtns(on){if(!COARSE)return;var ab=document.getElementById("abBtn"),pb=document.getElementById("pauseBtn");
-  if(ab)ab.style.display=on?"block":"none";if(pb){pb.style.display=on?"block":"none";pb.textContent="⏸";}
-  for(var _sn=1;_sn<=3;_sn++){var sb=document.getElementById("skBtn"+_sn);if(sb)sb.style.display=on?"block":"none";}}
+function showTouchBtns(on){var held=on&&coopMode!=='client';
+  document.getElementById("abBtn").style.display=held?"block":"none";
+  document.getElementById("pauseBtn").style.display=on?"block":"none";
+  for(var n=1;n<=3;n++){var b=document.getElementById("skBtn"+n);b.style.display="none";b._st="";} /* zeigt updSkillUI, sobald freigeschaltet */
+  menueOffen=false;document.getElementById("pausePanel").classList.add("hide");}
 (function(){var ab=document.getElementById("abBtn");if(!ab)return;
   ab.addEventListener("touchstart",function(e){e.preventDefault();e.stopPropagation();if(running&&!paused)castAbility();},{passive:false});
   ab.addEventListener("click",function(e){e.stopPropagation();if(running&&!paused)castAbility();});})();
@@ -682,10 +709,7 @@ function showTouchBtns(on){if(!COARSE)return;var ab=document.getElementById("abB
 [1,2,3].forEach(function(n){var b=document.getElementById("skBtn"+n);if(!b)return;
   b.addEventListener("touchstart",function(e){e.preventDefault();e.stopPropagation();if(running&&!paused)castSkill(n);},{passive:false});
   b.addEventListener("click",function(e){e.stopPropagation();if(running&&!paused)castSkill(n);});});
-(function(){var pb=document.getElementById("pauseBtn");if(!pb)return;
-  function tgl(e){e.preventDefault&&e.preventDefault();e.stopPropagation();
-    manualPause(!paused);} /* Client-Pause s. keydown-Kommentar */
-  pb.addEventListener("touchstart",tgl,{passive:false});pb.addEventListener("click",tgl);})();
+document.getElementById("pauseBtn").onclick=function(e){e.stopPropagation();menueZeigen(!menueOffen);};
 addEventListener("touchmove",function(e){if(!touch)return;for(var _ti=0;_ti<e.touches.length;_ti++){var _tt=e.touches[_ti];if(_tt.identifier===touch.id){touch.x=_tt.clientX;touch.y=_tt.clientY;e.preventDefault();break;}}},{passive:false}); /* S1: preventDefault nur bei aktivem Joystick → Overlays scrollen; S6: per Identifier nur DEN Joystick-Finger verfolgen */
 function relTouch(e){if(!touch)return;for(var _ti=0;_ti<e.changedTouches.length;_ti++)if(e.changedTouches[_ti].identifier===touch.id){touch=null;return;}} /* S6: nur das Loslassen des Joystick-Fingers löscht den Joystick — jeder Button-Tipp mit dem 2. Finger stoppte sonst die Figur mitten im Schwarm */
 addEventListener("touchend",relTouch);addEventListener("touchcancel",relTouch);
@@ -754,8 +778,18 @@ function renderRepair(){var b=document.getElementById("reactorRepair"),r=S.react
 }
 document.getElementById("reactorRepair").onclick=repairReactor;
 function reactorHUD(){if(!S.reactor)return;var pos=coopMode==='client'&&P2?P2.g.position:player.position;
-  reactorView.update(S.reactor,S.t,pos,S.reactorHit>0,S.finalBoss,coopMode);
+  hudHinweis(reactorView.update(S.reactor,S.t,pos,S.reactorHit>0));
 }
+/* Unter der Anzeige steht höchstens EIN Satz: das Wichtigste, was jetzt zu tun ist. */
+function hudHinweis(reaktor){var gast=coopMode==='client',partner=coopMode==='ai'?"Die KI":(netPartnerName||"Dein Partner"),t="",not=false;
+  if(coopOn()&&(P2.down>0||p1Down>0)){not=true;
+    var p2=P2.down>0,rest=Math.ceil(p2?P2.down:p1Down),heb=Math.round(100*Math.min(1,(p2?P2.rev:p1Rev)/3));
+    t=p2===gast?"Du bist am Boden. "+partner+" kann dich aufheben: noch "+rest+" s":partner+" ist am Boden, lauf hin! "+(heb?heb+" %":"Noch "+rest+" s");}
+  else if(reaktor.not&&S.buildPhase!=="build"){t=reaktor.text;not=true;}
+  else if(gast&&S.hostPaused)t=partner+" baut oder macht Pause";
+  else if(S.buildPhase==="build")t="Bauphase: noch "+Math.max(0,Math.ceil(S.buildT))+" s"+(reaktor.not?" · Reaktor reparieren!":"");
+  else t=reaktor.text||(S.finalBoss?"Besiege NEXUS":S.bossWave?"Boss-Ansturm":"");
+  var z=document.getElementById("hudHinweis");if(z.textContent!==t)z.textContent=t;z.classList.toggle("not",not);}
 function reactorStationDone(){if(STATION&&ArenaReactor.claimStation(S.reactor))stationPost({t:"stationDone",score:S.kills+(S.lvl*10)});}
 function announce(txt){if(coopMode==='host'&&netSess&&txt){try{netSess.send({e:'an',t:txt});}catch(e){}}
   var c=document.getElementById("center")||(function(){var d=document.createElement("div");d.id="center";d.style.cssText="position:fixed;top:26%;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(1.5rem,4.6vw,2.15rem);letter-spacing:.5px;color:#ff7ad9;text-shadow:0 2px 12px #000,0 0 24px rgba(255,122,217,.75),0 0 46px rgba(255,122,217,.35);pointer-events:none;transition:opacity .4s;z-index:6";document.body.appendChild(d);return d;})();c.textContent=txt;c.style.opacity="1";
@@ -821,7 +855,7 @@ function castAbility(){if(S.abilityCD>0||p1Down>0)return;S.abilityCD=S.abilityMa
    Schalten sich im Run frei: Nova ab Lv 3, Blink ab Lv 6, Heilen ab Lv 9 (Progressionsgefühl). */
 var SKILLS={
  1:{i:"✹",n:"Nova",  unlock:3,max:6},
- 2:{i:"⚡",n:"Blink", unlock:6,max:3.5},
+ 2:{i:"➠",n:"Blink", unlock:6,max:3.5},
  3:{i:"✚",n:"Heilen",unlock:9,max:12}
 };
 var lastMvX=0,lastMvZ=-1; /* letzte Bewegungsrichtung (für Blink); Start: nach oben */
@@ -940,7 +974,7 @@ function schedMusic(){if(!actx||muted||paused||!running){if(actx)music.next=actx
     music.next+=beat;music.step++;}}
 if(window.AbanArcade)AbanArcade.soundtrack(function(){return !wechselBeendet&&running&&!muted&&!paused;});
 var muteBtn=document.getElementById("muteBtn");
-function applyMute(){muteBtn.textContent=muted?"🔇":"🔊";try{localStorage.setItem("ns_muted",muted?"1":"0");}catch(e){}}
+function applyMute(){muteBtn.textContent=muted?"Ton ist aus":"Ton ist an";muteBtn.setAttribute("aria-pressed",String(muted));try{localStorage.setItem("ns_muted",muted?"1":"0");}catch(e){}}
 applyMute();
 muteBtn.onclick=function(){muted=!muted;applyMute();};
 addEventListener("keydown",function(e){if(e.key.toLowerCase()==="m"){muted=!muted;applyMute();}});
@@ -1300,7 +1334,7 @@ function resolveBlockers(en,dt){for(var i=0;i<structures.length;i++){var st=stru
     st.hp-=(st.type==="spike"?4:6)*dt;st.hitT=0.14;
     if(st.type==="spike"){hitEnemy(en,12*dt);if((frame&7)===0)smallSpark(en.m.position.x,en.m.position.z,0x7dffb0);en.m.position.y=(en.by||0.7)+Math.abs(Math.sin(S.t*20))*0.05;}}}}
 function healFields(dt){if(S.hp<=0)return;for(var i=0;i<structures.length;i++){var st=structures[i];if(st.type!=="heal"||st.hp<=0)continue;var dx=player.position.x-st.x,dz=player.position.z-st.z;if(dx*dx+dz*dz<st.R*st.R)S.hp=Math.min(S.maxhp,S.hp+3*pylonBoost(st.x,st.z)*dt);}}
-function updateBuildRuntime(dt){var wn=document.getElementById("waveN");if(wn)wn.textContent=S.bossWave?"· ⚠ BOSS-ANSTURM":((S.buildPhase==="build")?("· 🛠️ Bauphase "+Math.max(0,Math.ceil(S.buildT))+"s"):("· Welle "+S.wave));
+function updateBuildRuntime(dt){
   for(var i=structures.length-1;i>=0;i--){var st=structures[i];
     if(st.type==="tower"){if(st.hp<=0){destroyStruct(st);continue;}
       var pb=pylonBoost(st.x,st.z);st.cd-=dt;
@@ -1333,7 +1367,7 @@ function resetBuild(){for(var i=0;i<structures.length;i++){scene.remove(structur
   var bm=document.getElementById("buildmenu");if(bm)bm.classList.add("hide");
   var sm=document.getElementById("structmenu");if(sm)sm.classList.add("hide");
   var cc=document.getElementById("cancelBtn");if(cc)cc.style.display="none";
-  updateScrapHUD();updateBuildBtn();var wn=document.getElementById("waveN");if(wn)wn.textContent="";}
+  updateScrapHUD();updateBuildBtn();}
 // Eingaben Bau-Modus
 addEventListener("keydown",function(e){if(e.repeat)return;var k=e.key.toLowerCase();
   if(k==="b"&&running){if(placing||buildMenuOpen)return;if(S.buildPhase==="build")openBuildMenu();else announce("🔨 Bauen nur zwischen den Wellen");}
@@ -1662,7 +1696,6 @@ function start(){
   // Name aus dem Feld übernehmen (oder gespeichertes Profil) → ins gemeinsame Arcade-Profil schreiben
   var input=document.getElementById("nameInput");
   curName=nsGetName();if(input&&input.value!==curName)curName=nsSetName(input.value);
-  var hn=document.getElementById("hudName");if(hn)hn.textContent=curName?("👤 "+curName):"";
   clearMoveInput();last=performance.now();if(dailyMode)_srng=mulberry32((dayNo*2654435761)>>>0);reset();running=true;paused=false;document.getElementById("levelup").classList.add("hide");document.getElementById("start").classList.add("hide");document.getElementById("over").classList.add("hide");document.getElementById("win").classList.add("hide");document.getElementById("hud").classList.remove("hide");
   hurt=0;hurtEl.style.opacity=0;showTouchBtns(true);updateBuildBtn();
   var mi=(coopMode==='client'&&pendingMap!=null)?pendingMap:(dailyMode?(dayNo%MAPS.length):Math.floor(rnd()*MAPS.length));
@@ -1709,7 +1742,7 @@ function backToMenu(){ /* zurück zum Startscreen — vorher war die Werkstatt n
   document.getElementById("start").classList.remove("hide");renderShop();renderChars();showBest();}
 document.getElementById("menuBtn").onclick=backToMenu;
 document.getElementById("winMenuBtn").onclick=backToMenu;
-function shareSurvivor(won,buttonId){var url="https://abannews.com/neon-survivor.html?station=1";
+function shareSurvivor(won,buttonId){var url="https://abannews.com/neon-survivor.html";
   var txt=won?("Neon Survivor 🏆 Reaktor gesichert! NEXUS besiegt in "+mmss(S.t)+" · Reaktor "+Math.ceil(S.reactor.hp)+"/"+S.reactor.maxhp+" HP"):
     ("Neon Survivor · Reaktor-Verteidigung — "+(dailyMode?"Tages-Challenge #"+dayNo+": ":"")+Math.floor(S.t)+"s gehalten");
   txt+=" · Lv "+S.lvl+" · "+S.kills+" Gegner";
@@ -1937,26 +1970,18 @@ function lootPop(ri,picks){var r=RARITY[ri],col="#"+("000000"+r.c.toString(16)).
   else setTimeout(rm,1600);}
 function applyLoot(ri){var r=RARITY[ri],picks=[],pool=AFFIXES.slice();for(var k=0;k<r.cnt&&pool.length;k++){var af=pool.splice(Math.floor(rnd()*pool.length),1)[0];af.f(r.pow);picks.push(af.l);}
   lootPop(ri,picks);beep(ri>=3?1046:660,.2,"triangle",.08);shake=Math.max(shake,ri>=3?0.4:0.2);burst(player.position.x,player.position.z,r.c);}
-function updHUD(){document.getElementById("lvl").textContent="Lv "+S.lvl;document.getElementById("time").textContent=(S.finalBoss?"☠ ENDBOSS":("P"+S.phase+"/5 · "+mmss(S.t)+" / "+mmss(RUN_T)));document.getElementById("kills").textContent="☠ "+S.kills;document.getElementById("hpFill").style.width=(100*S.hp/S.maxhp)+"%";document.getElementById("xpFill").style.width=(100*S.xp/S.xpNeed)+"%";
-  var ab=document.getElementById("ability");if(ab){if((S.abilityCD||0)<=0){ab.textContent=COARSE?"⚡ PULS-BLAST bereit — gelber Knopf":"⚡ PULS-BLAST bereit — [LEER]";ab.style.color="#ffd166";}else{ab.textContent="⚡ Lädt… "+Math.ceil(S.abilityCD)+"s";ab.style.color="#7a83ad";}}
+function updHUD(){document.getElementById("lvl").textContent="Lv "+S.lvl;document.getElementById("waveN").textContent="Welle "+S.wave;document.getElementById("time").textContent=mmss(S.t);document.getElementById("kills").textContent="☠ "+S.kills;document.getElementById("hpFill").style.width=(100*S.hp/S.maxhp)+"%";document.getElementById("xpFill").style.width=(100*S.xp/S.xpNeed)+"%";
   var abb=document.getElementById("abBtn");if(abb){var rdy=(S.abilityCD||0)<=0;abb.style.opacity=rdy?"1":"0.45";abb.style.boxShadow=rdy?"0 0 16px #ffd166":"none";}
   reactorHUD();coopHUD();updSkillUI();}
-/* Skill-Slots-UI: HUD-Zeile (Desktop) + radiale CD-Anzeige auf den Touch-Buttons */
-var _skRowPrev="";
-function updSkillUI(){var cds=S.skCD||{};
-  var sr=document.getElementById("skRow");
-  if(sr){var parts=[];for(var n=1;n<=3;n++){var sk=SKILLS[n],cd=Math.max(0,cds[n]||0);
-      if(S.lvl<sk.unlock)parts.push("<span style='color:#5a628c'>"+sk.i+" "+sk.n+" 🔒Lv"+sk.unlock+"</span>");
-      else if(cd>0)parts.push("<span style='color:#7a83ad'>"+sk.i+" "+Math.ceil(cd)+"s</span>");
-      else parts.push("<span style='color:#9bffd0'>"+sk.i+" "+sk.n+" ["+n+"]</span>");}
-    var h=parts.join(" · ");if(h!==_skRowPrev){_skRowPrev=h;sr.innerHTML=h;}}
+/* Fähigkeiten: der Knopf erscheint erst, wenn er etwas kann. Der dunkle Kreisausschnitt zeigt die Wartezeit. */
+function updSkillUI(){var cds=S.skCD||{};if(coopMode==='client'||!running)return;
   for(var m2=1;m2<=3;m2++){var bEl=document.getElementById("skBtn"+m2);if(!bEl)continue;
     var sk2=SKILLS[m2],locked=S.lvl<sk2.unlock,cdv=Math.max(0,cds[m2]||0);
     var st=locked?"L":(cdv>0?("C"+Math.ceil(cdv*10)):"R");
-    if(bEl._st===st)continue;bEl._st=st;
-    bEl.style.opacity=locked?"0.35":(cdv>0?"0.6":"1");
+    if(bEl._st===st)continue;if(bEl._st==="L")announce(sk2.i+" "+sk2.n+" freigeschaltet");bEl._st=st;
+    bEl.style.display=locked?"none":"block";
+    bEl.style.opacity=cdv>0?"0.6":"1";
     bEl.style.boxShadow=(!locked&&cdv<=0)?"0 0 14px currentColor":"none";
-    var lockEl=bEl.querySelector(".sklock");if(lockEl)lockEl.textContent=locked?("Lv"+sk2.unlock):"";
     var cdEl=bEl.querySelector(".skcd");
     if(cdEl)cdEl.style.background=(!locked&&cdv>0)?("conic-gradient(rgba(5,7,16,.78) "+Math.round(360*Math.min(1,cdv/sk2.max))+"deg, rgba(0,0,0,0) 0deg)"):"none";}}
 /* ================= KOOP (Neon-Fusion Phase 3, Muster neon-duo): =================
@@ -1964,7 +1989,7 @@ function updSkillUI(){var cds=S.skCD||{};
    Host-autoritativ: Host simuliert, sendet ~15 kompakte Snapshots/s (sendFast) + Events (send, reliable);
    Client sendet nur seinen Move-Vektor. P2 teilt den Build (S.weapons) — eigenes Auto-Feuer via Positions-Swap. */
 var SURVIVOR_NET_GAME="survivor-reactor1"; // Eigenes Protokoll: alte Survivor-Tabs bleiben in ihrem bisherigen Raum-Namensraum.
-var coopMode=null,P2=null,p1Down=0,p1Rev=0,coopTagBase="";
+var coopMode=null,P2=null,p1Down=0,p1Rev=0;
 var netSess=null,netIn=null,netInT=0,snapAcc=0,inAcc=0,kaLast=0,pendingMap=null,curMapIdx=0;
 var np1={x:0,z:0,ry:0},netP2={x:3,z:3},cliMv={x:0,z:0};
 var cliSt=[],cliStSig="",cliCb={on:false,kind:0,tx:0,tz:0};
@@ -2009,9 +2034,11 @@ function mkP2(){ /* zweite Spielerfigur: warm getönter Neon-Buddy (orange) */
   },undefined,function(){});}catch(e){}
   return out;
 }
-function setCoopTag(){
-  coopTagBase=coopMode==='ai'?"🤖 KI-Partner":(coopMode==='host'?("🌐 "+(netPartnerName||"Partner")+" (online)"):(coopMode==='client'?("🌐 DU (P2) · Host: "+(netPartnerName||"…")):""));
-  var tg=document.getElementById("p2tag");if(tg)tg.textContent=coopTagBase;
+function setCoopTag(){ /* «Du» steht immer zuerst, auch beim Gast: dort ist die eigene Figur P2. */
+  var gast=coopMode==='client',partner=coopMode==='ai'?"KI":(netPartnerName||"Partner");
+  document.getElementById("hudName").textContent=gast?partner:"Du";
+  document.getElementById("p2tag").textContent=gast?"Du":partner;
+  document.getElementById("hp2wrap").style.order=gast?-1:0;
 }
 function coopSetup(){ /* nach reset()/applyMap() in start(): P2 aktivieren + HUD umschalten */
   var on=!!coopMode;
@@ -2028,17 +2055,8 @@ function coopSetup(){ /* nach reset()/applyMap() in start(): P2 aktivieren + HUD
   cliClear();snapAcc=0;inAcc=0;
   var w=document.getElementById("hp2wrap");if(w)w.classList.toggle("hide",!on);
   setCoopTag();
-  if(coopMode==='client')showTouchBtns(false); /* Skills/Ability liegen beim Host (P1) */
 }
-function coopHUD(){ /* P2-HP-Balken + Down-/Revive-Status (von updHUD aufgerufen) */
-  if(!coopOn())return;
-  var f2=document.getElementById("hp2Fill");if(f2)f2.style.width=(100*Math.max(0,P2.hp)/(P2.maxhp||1))+"%";
-  var tg=document.getElementById("p2tag");if(!tg)return;
-  var txt=coopTagBase,cli=(coopMode==='client'); /* Client IST P2 — Beschriftung spiegeln */
-  if(P2.down>0)txt=cli?("⛑ DU bist am Boden — Partner kommt! "+Math.ceil(P2.down)+"s"):("⛑ Partner am Boden — hin! "+Math.ceil(P2.down)+"s ("+Math.round(Math.min(1,P2.rev/3)*100)+"%)");
-  else if(p1Down>0)txt=cli?("⛑ Partner am Boden — hin! "+Math.ceil(p1Down)+"s ("+Math.round(Math.min(1,p1Rev/3)*100)+"%)"):("⛑ DU bist am Boden! "+Math.ceil(p1Down)+"s");
-  if(tg.textContent!==txt)tg.textContent=txt;
-}
+function coopHUD(){if(coopOn())document.getElementById("hp2Fill").style.width=(100*Math.max(0,P2.hp)/(P2.maxhp||1))+"%";}
 function nearPl(x,z){ /* nächster lebender Spieler — Loot/XP/Schrott sind EIN geteilter Pool */
   if(!coopOn()||P2.down>0)return player.position;
   if(p1Down>0)return P2.g.position;
@@ -2175,7 +2193,7 @@ function applySnap(m){ /* Client: Host-Frame anwenden (Spiegel-Ziele setzen, HUD
   if(!ArenaReactor.frameOK(m)||m.rid!==S.runId||m.seq<=lastSnapSeq)return false;
   if(!ArenaReactor.read(S.reactor,m.rx))return false;lastSnapSeq=m.seq;
   S.reactorHit=m.rh?0.22:0;S.buildPhase=m.bp;S.buildT=m.bt;S.hostPaused=!!m.pa;S.phase=m.ph;S.finalBoss=!!m.fb;
-  S.bossWave=!!m.bw;document.getElementById("waveN").textContent=S.hostPaused?"· Host baut / pausiert":(S.buildPhase==="build"?"· 🛠️ Bauphase "+Math.max(0,Math.ceil(S.buildT))+"s":S.bossWave?"· ⚠ BOSS-ANSTURM":"· Welle "+m.wv);
+  S.bossWave=!!m.bw;
   np1.x=m.p1[0];np1.z=m.p1[1];np1.ry=m.p1[2];
   netP2.x=m.p2[0];netP2.z=m.p2[1];
   var i;
@@ -2435,6 +2453,7 @@ window.__ns.gfx=function(){ /* Phase-4-Debug: Modell-/Textur-Status */
 reset(); showBest(); renderShop(); renderChars();
 // Namensfeld: live-Gruß beim Tippen, Enter startet direkt
 (function(){var ni=document.getElementById("nameInput");if(!ni)return;
+  if(window.AbanArcade&&AbanArcade.profile().name)document.getElementById("nameWrap").style.display="none"; /* Name kommt aus dem Profil */
   ni.addEventListener("input",nsRefreshWelcome);
   ni.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();dailyMode=false;start();}});})();
 requestAnimationFrame(loop);
@@ -2449,9 +2468,9 @@ if(STATION){
   document.querySelectorAll('a[href="/spiele.html"]').forEach(function(a){a.style.display="none";});
   var _cb=document.getElementById("coopBox");if(_cb)_cb.style.display="none";
   var _db=document.getElementById("dailyBtn");if(_db)_db.style.display="none";
-  /* '← Wildnis'-Knopf (immer sichtbar, unter Mute/Pause rechts oben) */
+  /* '← Wildnis'-Knopf (immer sichtbar, unter dem Menüknopf) */
   var _wb=document.createElement("button");_wb.id="stationBack";_wb.textContent="← Wildnis";
-  _wb.style.cssText="position:fixed;top:calc(112px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:21;border:1px solid #3a4170;background:rgba(16,20,43,.85);color:#9fb2ff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:.95rem;cursor:pointer";
+  _wb.style.cssText="position:fixed;top:calc(62px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:21;border:1px solid #3a4170;background:rgba(16,20,43,.85);color:#9fb2ff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:.95rem;cursor:pointer";
   _wb.onclick=function(){stationPost("mini-back");};
   document.body.appendChild(_wb);
   /* '← Zurück zur Wildnis' im Game-Over- UND Sieg-Screen */

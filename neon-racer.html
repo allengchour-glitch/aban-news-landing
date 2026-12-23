@@ -15,14 +15,11 @@
     });}
 }catch(e){}})();</script>
 
-<script>/* Fusion: Direktbesuch -> Wildnis-Welt; als Station (iframe/?station=1) laeuft das Spiel normal */
-if(window.parent===window&&!/[?&]station=1/.test(location.search)){location.replace("/neon-wildnis.html?von="+location.pathname.replace(/\W/g,""));}</script>
-<meta name="robots" content="noindex">
 <meta name="aban-nav" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Prisma Rallye — Neon Racer | aban Arcade</title>
 <meta name="description" content="Prisma Rallye: wechsle deinen Pol, durchfahre 18 Resonanztore und lade den Energie-Boost. Drei Sektoren, Zieleinlauf, Medaillen und Endlos-Training.">
-<link rel="canonical" href="https://abannews.com/neon-wildnis.html">
+<link rel="canonical" href="https://abannews.com/neon-racer.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prisma Rallye — Neon Racer">
 <meta property="og:description" content="Drei Sektoren, 18 Resonanztore: Pol wechseln, Energie laden und deine perfekte Linie finden.">
@@ -66,7 +63,7 @@ canvas{display:block}
 #pauseLayer button{min-height:44px;padding:12px 24px;border:0;border-radius:14px;font:700 1rem system-ui;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/prisma-racer.css?v=71ac9b805c7d">
-<script src="/js/arcade.js?v=2112c"></script>
+<script src="/js/arcade.js?v=2212"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
 <body>
@@ -612,7 +609,7 @@ function gameOver(){if(!running)return;var rr=PrismaRace.result(race,shield,coin
 document.getElementById("startBtn").onclick=start;
 document.getElementById("againBtn").onclick=start;
 document.getElementById("raceModeBack").onclick=function(){document.getElementById("over").classList.add("hide");document.getElementById("hud").classList.add("hide");document.getElementById("start").classList.remove("hide");profileHud();};
-document.getElementById("shareBtn").onclick=function(){var txt="Prisma Rallye ◆ — "+(race.mode==="race"?race.matched+"/18 Resonanzen, "+race.time.toFixed(2)+" s":Math.floor(dist)+" m Endlos-Training")+"\nGratis spielen: abannews.com/neon-racer.html?station=1";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
+document.getElementById("shareBtn").onclick=function(){var txt="Prisma Rallye ◆ — "+(race.mode==="race"?race.matched+"/18 Resonanzen, "+race.time.toFixed(2)+" s":Math.floor(dist)+" m Endlos-Training")+"\nGratis spielen: abannews.com/neon-racer.html";if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById("shareBtn").textContent="Kopiert 📋";});};
 
 function loop(now){
   requestAnimationFrame(loop);

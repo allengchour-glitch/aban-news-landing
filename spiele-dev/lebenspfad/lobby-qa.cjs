@@ -7,12 +7,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.LP_BASE||'http://127.0.0.1:8201',out=process.env.LP_OUT||'/tmp/lp-lobby';
 function fixture(){
  const api=window.__lobby={};
+ let alle=[]; // netKick nimmt die Verbindung sofort aus NET.conns, der Test liest sie danach noch
  function conn(idx){const c={_idx:idx,open:true,sent:[],closed:false,send(d){this.sent.push(JSON.parse(d));},close(){this.closed=true;}};return c;}
  api.host=()=>{NET.on=true;NET.host=true;NET.my=0;NET.started=false;NET.code='ABCD';NET.names=['Anna','Ben'];NET.cfgs=[loadChar(0),loadChar(1)];NET.ready=[true,false];NET.bots=[];
-  NET.conns=[conn(1)];netLobbyShow();netPlayersUpd();return true;};
+  NET.conns=[conn(1)];alle=NET.conns.slice();netLobbyShow();netPlayersUpd();return true;};
  api.guest=()=>{NET.on=true;NET.host=false;NET.my=1;NET.started=false;NET.code='ABCD';NET.names=['Anna','Ben'];NET.cfgs=[loadChar(0),loadChar(1)];NET.ready=[true,false];
-  NET.conns=[conn(null)];netLobbyShow();netPlayersUpd();return true;};
- api.state=()=>({names:NET.names.slice(),ready:(NET.ready||[]).slice(),sent:NET.conns.map(c=>c.sent),closed:NET.conns.map(c=>c.closed),on:NET.on});
+  NET.conns=[conn(null)];alle=NET.conns.slice();netLobbyShow();netPlayersUpd();return true;};
+ api.state=()=>({names:NET.names.slice(),ready:(NET.ready||[]).slice(),sent:alle.map(c=>c.sent),closed:alle.map(c=>c.closed),on:NET.on});
  api.hostRename=(i,n)=>netHostRename(i,n);
  api.kick=i=>netKick(i);
  api.started=v=>{NET.started=v;netPlayersUpd();};
@@ -43,7 +44,7 @@ function fixture(){
    await p.locator('#netQrBtn').click();await p.waitForFunction(()=>document.getElementById('netQrWrap').style.display==='block');
    const qr=await p.evaluate(()=>__lobby.qrPixels()),url=await p.evaluate(()=>__lobby.url());
    ok(T+'QR gezeichnet (dunkle und helle Module)',qr.w>100&&qr.dark>qr.total*.15&&qr.dark<qr.total*.7,qr);
-   ok(T+'QR-Link führt in diesen Raum',/\/lebenspfad\.html\?raum=ABCD$/.test(url),url);
+   ok(T+'QR-Link führt in diesen Raum',/\/lebenspfad\.html\?raum=ABCD(&server=[01])?$/.test(url),url);
    await p.locator('#netLobby').screenshot({path:path.join(out,profile.name+'-lobby-host.png')});
    await p.locator('#netQrBtn').click();ok(T+'QR schliesst wieder',await p.evaluate(()=>document.getElementById('netQrWrap').style.display==='none'));
    // --- Name ändern (Gastgeber über die Oberfläche) ---
@@ -62,7 +63,7 @@ function fixture(){
    await p.evaluate(()=>__lobby.started(false));
    ok(T+'Gastgeber kann sich nicht selbst entfernen',await p.evaluate(()=>__lobby.kick(0))===false);
    await seats.nth(1).locator('.net-seat-kick').click();await p.waitForTimeout(350);
-   st=await p.evaluate(()=>__lobby.state());ok(T+'Entfernen sendet «kick» und schliesst die Verbindung',st.sent[0].some(m=>m.t==='kick')&&st.closed[0]===true,st);
+   st=await p.evaluate(()=>__lobby.state());ok(T+'Entfernen sendet «kick» und schliesst die Verbindung',st.sent[0].some(m=>m.t==='kick')&&st.closed[0]===true&&st.names.length===1,st);
    // --- Gast ---
    await p.evaluate(()=>__lobby.guest());
    ok(T+'Gast sieht «Du» am eigenen Platz und keinen Entfernen-Knopf',/Ben · Du/.test(await seats.nth(1).innerText())&&await p.locator('.net-seat-kick').count()===0);

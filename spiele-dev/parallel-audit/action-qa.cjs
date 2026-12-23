@@ -16,7 +16,7 @@ const hooks = {
   jump: `window.__action={start:()=>startGame(false),state:()=>({x:PL[0].x,y:PL[0].y,vx:PL[0].vx,elapsed,inp:JSON.parse(JSON.stringify(inp)),paused:typeof paused==='undefined'?null:paused,platform:PLAT.filter(p=>p.mv).map(p=>({x:p.x,y:p.y}))}),noRender:()=>{renderer.render=()=>{};if(previewR)previewR.render=()=>{};}};`,
   racer: `window.__action={start:()=>{start();spawnD=coinSpawnD=1e9;},roadAt:d=>{dist=d;speed=0;},road:()=>{var sets=[tiles,leftRail,rightRail,vergeL,vergeR,edgeL,edgeR,midLine],off=[0,-HALF-0.3,HALF+0.3,-HALF-0.3-VW/2,HALF+0.3+VW/2,-HALF+0.35,HALF-0.35,0];return {dist,back:Math.max.apply(null,tiles.map(m=>m.position.z))+SP/2,cameraZ:camera.position.z,front:Math.min.apply(null,tiles.map(m=>m.position.z))-SP/2,gaps:tiles.slice(1).some((m,i)=>Math.abs(tiles[i].position.z-m.position.z-SP)>1e-8),aligned:sets.every((a,k)=>a.length===tiles.length&&a.every((m,i)=>Math.abs(m.position.z-tiles[i].position.z)<1e-8&&Math.abs(m.position.x-centerX(dist-m.position.z)-off[k])<1e-8)),marks:midLine.every(m=>m.visible===(Math.round((dist-m.position.z)/SP)%2===0))};},state:()=>({dist,shipX,offset:shipX-centerX(dist),keyL,keyR,brake,steer,paused}),noRender:()=>renderer.render=()=>{}};`,
   dungeon: `window.__action={start,state:()=>({running,px,py,pz,vy,runT,keys:JSON.parse(JSON.stringify(keys)),jHeld,jBuf,paused:typeof paused==='undefined'?null:paused}),rain:()=>{fallGems.length=0;var m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),M(0xffffff));m.position.y=20;fallGems.push({m,vy:0});},rainY:()=>fallGems[0].m.position.y,noRender:()=>renderer.render=()=>{}};`,
-  survivor: `window.__action={start,state:()=>({x:player.position.x,z:player.position.z,t:S.t,keys:JSON.parse(JSON.stringify(keys)),paused,musicPaused:MUS.paused,buildMenuOpen,phase:S.buildPhase}),openBuild:()=>{enterBuildPhase();openBuildMenu();},noRender:()=>renderer.render=()=>{}};`,
+  survivor: `window.__action={start,state:()=>({x:player.position.x,z:player.position.z,t:S.t,keys:JSON.parse(JSON.stringify(keys)),paused,musicPaused:!window.__musikLaeuft(),buildMenuOpen,phase:S.buildPhase}),openBuild:()=>{enterBuildPhase();openBuildMenu();},noRender:()=>renderer.render=()=>{}};`,
 };
 let failures = 0,
   checks = 0;
@@ -50,6 +50,12 @@ async function instrument(page, game) {
   await page.route(`**/neon-${game}.html*`, async (route) => {
     const response = await route.fetch();
     let body = fs.readFileSync(path.join(root, `neon-${game}.html`), "utf8");
+    if (game === "survivor") {
+      // Musik spielt AbanArcade.soundtrack (js/arcade.js), die Seite sagt nur, wann. Diese Bedingung mithören.
+      const ruf = "AbanArcade.soundtrack(function(){";
+      if (!body.includes(ruf)) throw Error("Musikbedingung fehlt");
+      body = body.replace(ruf, "AbanArcade.soundtrack(window.__musikLaeuft=function(){");
+    }
     const pos = body.lastIndexOf("})();");
     if (pos < 0) throw Error("IIFE fehlt");
     body = body.slice(0, pos) + hooks[game] + body.slice(pos);
@@ -399,14 +405,12 @@ async function main() {
           }
           await page.screenshot({ path: path.join(out, `${game}-mobile.png`) });
           await page.locator("#pauseBtn").click();
+          const weiter = page.locator(game === "survivor" ? "#weiterBtn" : "#resumeBtn");
           check(
-            game === "survivor"
-              ? (await page.locator("#pauseBtn").textContent()) === "▶"
-              : await page.locator("#resumeBtn").isVisible(),
+            await weiter.isVisible(),
             `${game}: mobiler Pause-Knopf erreichbar`,
           );
-          if (game !== "survivor") await page.locator("#resumeBtn").click();
-          else await page.locator("#pauseBtn").click();
+          await weiter.click();
           check(
             errors.length === 0 &&
               consoleErrors.length === 0 &&
@@ -435,15 +439,15 @@ async function main() {
             waitUntil: "domcontentloaded",
           });
           check(
-            (await page.locator("h1").textContent()).includes("Neon Wildnis"),
-            `${game}: Weiterleitung nennt richtiges Ziel`,
+            (await page.locator("h1").textContent()).includes("ist im Archiv"),
+            `${game}: Weiterleitung nennt das Archiv`,
           );
           check(
             (await page.locator(".box a").getAttribute("href")) ===
-              "/neon-wildnis.html",
-            `${game}: Link führt zur Wildnis`,
+              "/spiele.html",
+            `${game}: Link führt zur Spieleseite`,
           );
-          await page.waitForURL("**/neon-wildnis.html", {
+          await page.waitForURL("**/spiele.html", {
             timeout: 6000,
             waitUntil: "commit",
           });

@@ -32,6 +32,7 @@
   }
   .back:active{transform:translateY(2px)}
   .wrap{flex:1;display:flex;flex-direction:column;padding:6px;gap:6px}
+  .mit-menue .wrap{padding-top:calc(50px + env(safe-area-inset-top))}
   /* Player 2 half is rotated so hotseat players face each other */
   .half{
     flex:1;border-radius:14px;position:relative;overflow:hidden;
@@ -115,7 +116,7 @@
   .res.p2c{color:#3a7dd8}
   .hidden{display:none!important}
 </style>
-<script src="/js/arcade.js?v=2113"></script>
+<script src="/js/arcade.js?v=2212"></script>
 <script src="/js/arcade-audio.js?v=a1a3a88a79a8"></script>
 <script src="/js/minispiele-mix/sound.js?v=cc8b9fce7569"></script>
 </head>
@@ -157,7 +158,7 @@
 </div>
 
 <script src="/js/minispiele-mix/result.js?v=ed5628fb888b"></script>
-<script src="/js/minispiele-mix/duo.js?v=1"></script>
+<script src="/js/minispiele-mix/duo.js?v=2"></script>
 <script>
 (function(){
   "use strict";

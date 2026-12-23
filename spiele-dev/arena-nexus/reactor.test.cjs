@@ -45,11 +45,11 @@ test('Teilen öffnet direkt die Reaktor-Arena; Clipboard und echtes iframe-Stati
   const g=createGame(),shares=[],copies=[];g.start();g.evaluate('S.t=91;S.lvl=4;S.kills=12');
   g.window.navigator.share=data=>{shares.push(data);return Promise.resolve();};
   g.elements.get('shareBtn').onclick();g.elements.get('winShareBtn').onclick();
-  for(const item of shares){assert.equal(item.url,'https://abannews.com/neon-survivor.html?station=1');assert.match(item.title,/Reaktor-Verteidigung/);assert.doesNotMatch(item.text,/neon-wildnis/);}
+  for(const item of shares){assert.equal(item.url,'https://abannews.com/neon-survivor.html');assert.match(item.title,/Reaktor-Verteidigung/);assert.doesNotMatch(item.text,/neon-wildnis/);}
   assert.match(shares[0].text,/91s gehalten/);assert.match(shares[1].text,/Reaktor gesichert! NEXUS besiegt/);
   delete g.window.navigator.share;g.window.navigator.clipboard={writeText:text=>{copies.push(text);return Promise.resolve();}};
   g.elements.get('shareBtn').onclick();g.elements.get('winShareBtn').onclick();await Promise.resolve();
-  assert.equal(copies.length,2);for(const text of copies)assert.ok(text.endsWith('\nhttps://abannews.com/neon-survivor.html?station=1'));
+  assert.equal(copies.length,2);for(const text of copies)assert.ok(text.endsWith('\nhttps://abannews.com/neon-survivor.html'));
   assert.equal(g.elements.get('shareBtn').textContent,'Kopiert 📋');assert.equal(g.elements.get('winShareBtn').textContent,'Kopiert 📋');
   assert.equal(g.evaluate('STATION'),false);assert.equal(g.messages.length,0);
   const station=createGame({station:true});assert.equal(station.evaluate('STATION'),true);station.evaluate('damageReactor(9999)');
@@ -94,7 +94,7 @@ test('VM: raiders marschieren zum Reaktor statt zur nächsten beliebigen Struktu
   assert.ok(g.evaluate('Math.hypot(raider.m.position.x,raider.m.position.z)')<before-2);
   assert.equal(g.evaluate('raider._tstruct.reactor'),true);
   g.evaluate('raider.m.position.set(0,0.7,3.5);player.position.set(40,0.9,40)');g.step(1);
-  assert.ok(g.evaluate('S.reactor.hp')<300);assert.ok(g.elements.get('reactorStatus').textContent.includes('UNTER ANGRIFF'));
+  assert.ok(g.evaluate('S.reactor.hp')<300);assert.match(g.elements.get('hudHinweis').textContent,/Reaktor unter Angriff/);
 });
 
 test('VM: Mauer blockiert Angreifer tatsächlich',()=>{

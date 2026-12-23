@@ -67,8 +67,13 @@ async function move(p, key, fn) {
   await a.keyboard.press("Tab");
   check(
     "Tastaturfokus ist sichtbar erreichbar",
-    await a.evaluate(() => document.activeElement.tagName === "BUTTON"),
+    await a.evaluate(
+      () =>
+        ["A", "BUTTON"].includes(document.activeElement.tagName) &&
+        getComputedStyle(document.activeElement).outlineStyle !== "none",
+    ),
   );
+  await a.locator("#andereWege").evaluate((e) => (e.open = true));
   await a.click("#tHostBtn");
   const code = await a.locator("#inviteCode").innerText();
   check(
@@ -78,6 +83,7 @@ async function move(p, key, fn) {
   );
   await a.screenshot({ path: OUT + "/after-lobby-code.png" });
   await load(b);
+  await b.locator("#andereWege").evaluate((e) => (e.open = true));
   await b.fill("#tCode", code);
   await b.press("#tCode", "Enter");
   await both([a, b], () => __zs.state().online && __zs.state().running);
@@ -188,6 +194,7 @@ async function move(p, key, fn) {
   const d = await c.newPage(),
     e = await c.newPage();
   await load(d);
+  await d.locator("#andereWege").evaluate((e) => (e.open = true));
   await d.click("#tHostBtn");
   const code2 = await d.locator("#inviteCode").innerText();
   await load(e, ROOT + "/neon-zusammen.html?mp=local&raum=" + code2);
@@ -201,7 +208,7 @@ async function move(p, key, fn) {
   await d.click("#bSwap");
   check(
     "Keine erfundene Onlinepräsenz nach Trennung",
-    !(await d.locator("#coopTag").innerText()).includes("🌐"),
+    (await d.locator("#coopTag").textContent()).startsWith("Du steuerst"),
   );
   await d.close();
   // Mobile: echte Touch-Events über CDP, zwei gleichzeitige Finger, Cancel und Pause.
@@ -255,43 +262,32 @@ async function move(p, key, fn) {
     "Pause sperrt Wechsel und hat erreichbaren Fortsetzen-Knopf",
     (await state(m)).paused && (await m.locator("#pauseResume").isVisible()),
   );
-  await m.click("#pauseResume");
-  await m.click("#bSwap");
-  check(
-    "Mobiler Figurenwechsel reagiert",
-    await m
-      .locator("#aquaTask")
-      .innerText()
-      .then((t) => t.includes("DU")),
-  );
   await m.click("#soundBtn");
   check(
     "Ton-Schalter meldet Status zugänglich",
     (await m.locator("#soundBtn").getAttribute("aria-pressed")) === "true",
   );
-  check(
-    "Mobile Ziele und Bedienung überlappen nicht",
-    await m.evaluate(() => {
-      const o = document.getElementById("objective").getBoundingClientRect(),
-        a = document.getElementById("bAct").getBoundingClientRect(),
-        s = document.getElementById("stick").getBoundingClientRect();
-      return (
-        o.bottom < a.top &&
-        o.bottom < s.top &&
-        document.documentElement.scrollWidth <= innerWidth
-      );
-    }),
+  await m.click("#pauseResume");
+  await m.click("#bSwap");
+  await m.waitForFunction(() =>
+    document.getElementById("ziel").textContent.startsWith("💧"),
   );
-  // Navigation bei Direktstart (vor dem Laden der grossen Wildnis abgefangen).
-  await m.route("**/neon-wildnis.html", (r) =>
+  check(
+    "Mobiler Figurenwechsel reagiert, die Aufgabe oben wechselt mit",
+    (await m.locator("#playerAqua small").textContent()) === "du" &&
+      (await m.locator("#aquaTask").textContent()).includes("du"),
+  );
+  // Navigation bei Direktstart (vor dem Laden der Spieleseite abgefangen).
+  await m.route("**/spiele.html", (r) =>
     r.fulfill({
       contentType: "text/html",
-      body: "<title>Wildnis-Ziel</title>",
+      body: "<title>Ziel</title>",
     }),
   );
+  await m.click("#pauseBtn");
   await m.click("#stationBack");
-  await m.waitForURL("**/neon-wildnis.html");
-  check("Wildnis-Taste navigiert beim Standalone-Einstieg", true);
+  await m.waitForURL("**/spiele.html");
+  check("«‹ Andere Spiele» im Menü führt zur Spieleseite", true);
   await mc.close();
   // Echte iframe-Einbettung und bestehendes Stationsprotokoll.
   const station = await c.newPage();

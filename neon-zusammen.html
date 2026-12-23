@@ -20,28 +20,6 @@
   html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#0c1210;font-family:system-ui,-apple-system,sans-serif;color:#e8f2ea;
     user-select:none;-webkit-user-select:none;touch-action:none}
   canvas{display:block;touch-action:none}
-  #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
-  #topBar{position:absolute;top:calc(8px + env(safe-area-inset-top));left:12px;display:flex;gap:10px;align-items:center;font-weight:900}
-  #gems{background:rgba(14,30,24,.75);border:1px solid rgba(120,255,190,.35);border-radius:14px;padding:3px 10px;color:#c8ffe0}
-  #gems.pulse{animation:gempulse .4s ease}
-  @keyframes gempulse{0%{transform:scale(1)}40%{transform:scale(1.35);color:#fff;text-shadow:0 0 12px #ffe0a0}100%{transform:scale(1)}}
-  #roomTag{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(14,30,24,.75);
-    border:1px solid rgba(255,200,110,.4);border-radius:14px;padding:3px 12px;font-weight:900;font-size:.82rem;color:#ffe0a0;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
-  #coopTag{position:absolute;top:calc(40px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:800;color:#8adfc0;background:rgba(14,30,24,.6);border-radius:14px;padding:2px 10px;white-space:nowrap}
-  @media(max-width:430px){#roomTag{top:calc(40px + env(safe-area-inset-top));font-size:.74rem}#coopTag{top:calc(70px + env(safe-area-inset-top))}} /* P2 (Play-Test): Raum-Pill verdeckte die ⏱️-Uhr auf 360px → unter die topBar */
-  #announce{position:absolute;top:24%;left:0;right:0;text-align:center;font-weight:900;font-size:1.55rem;color:#ffd166;
-    text-shadow:0 2px 0 #000,0 4px 16px rgba(0,0,0,.7);opacity:0;transition:opacity .35s;pointer-events:none;padding:0 14px}
-  #hint{position:absolute;bottom:calc(180px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(14,30,24,.8);
-    border-radius:14px;padding:5px 14px;font-weight:800;font-size:.85rem;color:#cfeee0;opacity:0;transition:opacity .3s;white-space:normal;text-align:center;max-width:94vw}
-  .btn{position:absolute;pointer-events:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:1.5rem;font-weight:900;border:3px solid;background:rgba(14,30,26,.6);backdrop-filter:blur(3px);cursor:pointer}
-  .btn:active,.btn.pressed{transform:scale(.9);filter:brightness(1.4)}
-  .btn::after{content:"";position:absolute;inset:-6px;border-radius:50%}
-  #bAct{right:calc(24px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));width:76px;height:76px;border-color:#ffce8a;color:#ffe}
-  #bSwap{right:calc(112px + env(safe-area-inset-right));bottom:calc(112px + env(safe-area-inset-bottom));width:64px;height:64px;border-color:#c98bff;color:#f0e0ff;font-size:1.3rem}
-  #stick{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(34px + env(safe-area-inset-bottom));width:120px;height:120px;
-    border-radius:50%;border:2px solid rgba(140,255,200,.3);background:rgba(16,36,28,.35);pointer-events:auto;touch-action:none}
-  #knob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(150,255,210,.45);transform:translate(-50%,-50%)}
   #ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
     background:radial-gradient(ellipse at 50% 30%,#14322a 0%,#0c1210 70%);padding:18px;overflow:auto}
   #ov h1{font-size:clamp(1.8rem,6.5vw,2.8rem);color:#7dffc8;text-shadow:0 0 24px rgba(125,255,200,.5);letter-spacing:.05em}
@@ -52,15 +30,6 @@
   #ov .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px}
   #ov .chip{background:rgba(255,255,255,.06);border:1px solid rgba(125,255,200,.28);border-radius:14px;padding:5px 12px;font-size:.76rem;font-weight:700;color:#bfeeda}
   #coopStatus{font-size:.85rem;font-weight:800;color:#8adfc0;min-height:1.2em;margin-top:6px}
-  #stationBack{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:30;border:1px solid rgba(125,227,255,.45);
-    background:rgba(16,24,48,.8);color:#9fdcff;border-radius:14px;padding:7px 13px;font-weight:800;cursor:pointer;pointer-events:auto}
-
-  #pauseBtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(104px + env(safe-area-inset-top));z-index:10;min-width:44px;min-height:44px;border:1px solid #7de3ff;border-radius:14px;background:#102638;color:#eaf2ff;font:900 1rem system-ui;cursor:pointer}
-  #pauseO{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,14,24,.82);text-align:center}
-  #pauseO[hidden]{display:none}
-  #pauseO>div{max-width:380px;padding:24px;border:1px solid #7de3ff;border-radius:14px;background:#102638}
-  #pauseO p{margin:12px 0;line-height:1.5;color:#cfe8ff}
-  #pauseResume{min-height:48px;padding:12px 24px;border:0;border-radius:14px;background:#7de3ff;color:#102638;font:900 1rem system-ui;cursor:pointer}
 
   :root{--ink:#edf3e6;--muted:#a4b6ad;--line:#31443c;--mint:#b1e5ce;--gold:#d7bb85}
   button,input{font:inherit}button{touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #f2d49c;outline-offset:4px}button:disabled{opacity:.5;cursor:wait}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -69,62 +38,105 @@
   .entry-art{text-align:center;position:relative}.entry-art #templeCover{width:100%;height:245px;object-fit:cover;object-position:right center;border-radius:10px;margin:14px 0;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}.entry-art.has-cover svg{display:none}.edition,.eyebrow{font-size:9px;font-weight:800;letter-spacing:2.3px;color:var(--gold)}.entry-art svg{width:100%;max-height:307px;display:block}.art-caption{display:flex;gap:36px;justify-content:center;align-items:center;font-size:10px;font-weight:800;letter-spacing:3px;color:#f7b58b}.art-caption span:last-child{color:#9bd7e7}.art-caption i{color:var(--gold);font-style:normal;font-size:20px}#ov .art-motto{font:italic 15px Georgia,serif;margin:9px 0 0;color:#b3c1b5}
   #ov h1{font:normal clamp(39px,5.1vw,58px)/.98 Georgia,serif;color:var(--ink);text-shadow:none;letter-spacing:-1.5px;margin:11px 0 13px}#ov h1 em{font-weight:normal;color:var(--gold)}#ov p{font-size:12px;line-height:1.55;color:#b5c4ba;margin:7px 0 12px;max-width:380px}
   .element-pair{display:flex;gap:20px;font-size:10px;color:#b6c7be;margin:13px 0 18px}.element-pair span{flex:1}.element-pair b{display:block;font-size:12px;color:#ffc294;margin-bottom:3px}.element-pair span+span b{color:#a7dded}
-  #ov #tHostBtn{width:100%;margin:0;padding:12px 17px;min-height:44px;border-radius:7px;background:#c2e8d4;color:#142b23;font-size:13px;box-shadow:0 5px 22px #0003;text-align:left}#tHostBtn span{float:right;font-size:17px}
-  .join-row{display:flex;gap:8px;margin-top:9px}.join-row input{width:0;flex:1;min-height:43px;letter-spacing:2px;font-size:11px;font-weight:700;background:#0a1513;border:1px solid #3c5147;border-radius:6px;padding:10px 12px;color:#ecf2dc;text-transform:uppercase}#ov #tJoinBtn{margin:0;font-size:12px;padding:9px 17px;border:1px solid #526658;border-radius:6px;color:#d7e5d8}
+  #ov .haupt{width:100%;margin:0;padding:12px 17px;min-height:44px;border-radius:7px;background:#c2e8d4;color:#142b23;font-size:13px;box-shadow:0 5px 22px #0003;text-align:left}#ov .haupt span{float:right;font-size:17px}#andereWege summary{cursor:pointer;padding:9px 0;font-size:12px;color:#bbcfc1}
+  .join-row{display:flex;gap:8px;margin-top:9px}.join-row input{width:0;flex:1;min-height:43px;letter-spacing:2px;font-size:11px;font-weight:700;background:#0a1513;border:1px solid #3c5147;border-radius:6px;padding:10px 12px;color:#ecf2dc;text-transform:uppercase}#ov .join-row .ghost{margin:0;font-size:12px;padding:9px 17px;border:1px solid #526658;border-radius:6px;color:#d7e5d8}
   #coopStatus{font-size:11px;line-height:1.4;min-height:0;margin:8px 0;color:#d8bd8b}#ov #cancelCoop{font-size:12px;margin:0;padding:9px 15px}#invitePanel{margin-top:11px;border:1px solid #59725d;background:#1c322a;padding:10px 12px;border-radius:6px}#invitePanel>span{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}#inviteCode{font-size:24px;letter-spacing:7px;color:#fff0c6}#copyInvite{float:right;border:1px solid #638570;background:transparent;color:#d6f1df;padding:9px;border-radius:5px;font-size:11px;cursor:pointer}#ov #invitePanel p{font-size:10px;margin:4px 0 0}
   .entry-alternatives{display:flex;align-items:center;justify-content:center;gap:9px;color:#4e6257;margin-top:12px}.entry-alternatives button{font-size:11px;background:none;border:0;color:#bbcfc1;cursor:pointer;min-height:36px;text-decoration:underline;text-underline-offset:4px}.entry-foot{border-top:1px solid #30433a;margin-top:9px;padding-top:12px;font-size:10px;line-height:1.7;color:#839e8f}
-  #hud{display:none}body.playing #hud{display:block}#topBar{top:14px;left:16px;gap:6px;font-size:11px}#roomTag{top:14px;background:#101e1bef;border:1px solid #69735a;color:#e5d5af;font-size:12px;padding:7px 15px;border-radius:7px}#coopTag{top:53px;font-size:10px;padding:4px 10px;background:#0d201ce8;color:#d8e8db}#stationBack{top:12px;right:12px;border:1px solid #53665d;border-radius:6px;background:#14231ff2;color:#d3e4d9;font-size:11px;min-height:36px}#soundBtn{position:fixed;z-index:30;right:100px;top:12px;width:36px;height:36px;border-radius:6px;border:1px solid #53665d;background:#14231ff2;color:#d3e4d9;cursor:pointer}
-  #journey{position:absolute;top:82px;left:50%;transform:translateX(-50%);display:flex;gap:5px}#journey span{border:1px solid #526357;background:#10201ce8;color:#8ba799;border-radius:4px;padding:5px 9px;font-size:10px;white-space:nowrap}#journey b{font-weight:500}#journey .current{border-color:#ddc38d;color:#f6e2b5}#journey .done{background:#234c3d;color:#c3f2d7;border-color:#74aa8a}
-  #objective{position:absolute;left:16px;bottom:40px;width:300px;padding:12px 14px;border:1px solid #506957;background:#101f1cf5;box-shadow:0 5px 25px #0005;border-radius:8px}#objectiveTitle{font-size:11px;font-weight:750;color:#ecdfbe;margin-bottom:8px}.task-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.task-pair>div{font-size:11px;line-height:1.5;color:#e1baa0}.task-pair>div+div{color:#aad7e3}.task-pair b{display:block;font-size:11px}.task-pair .complete{opacity:.65}#teamTask{font-size:10px;color:#b3cabd;margin-top:9px;border-top:1px solid #3c5245;padding-top:7px}
-  #keyboardHelp{position:absolute;bottom:15px;left:16px;font-size:10px;color:#b8cbbd;background:#0a1817c9;border-radius:4px;padding:4px 7px}#pauseBtn{top:60px;right:12px;min-width:36px;min-height:36px;border:1px solid #53665d;border-radius:6px;background:#14231ff2;font-size:14px}
-  .player-label{position:absolute;font-size:11px;font-weight:800;color:#ffe6cd;background:#302019ed;border:1px solid #d09268;border-radius:5px;padding:4px 8px;white-space:nowrap;transform:translate(-50%,-100%);display:none}.player-label small{font-size:9px;margin-left:5px}#playerAqua{background:#142c36ed;border-color:#78b9d0;color:#d3f6ff}.btn{flex-direction:column;gap:2px;border-width:2px;background:#12271eea}.btn small{font-size:10px;font-weight:700;max-width:70px;line-height:1.1}#bAct{width:76px;height:76px;bottom:34px;right:24px}#bSwap,#bPing{bottom:124px!important;right:30px!important;width:64px!important;height:64px!important}
-  #hint{bottom:230px;font-size:11px;border:1px solid #526859;border-radius:6px;background:#0e201bf2;max-width:min(520px,90vw);padding:8px 14px}#announce{top:30%;font-size:22px}#checkpoint{position:absolute;left:50%;top:116px;transform:translateX(-50%);font-size:10px;color:#d3ecd8;background:#19352de8;padding:6px 12px;border:1px solid #638a6e;border-radius:4px;opacity:0;transition:opacity .3s;white-space:nowrap}
   #aban-recht{font-size:9px!important;opacity:.65!important}#aban-recht a{color:inherit}
-  @media(pointer:fine){#stick{display:none}#bSwap,#bPing{bottom:125px!important}}
-  @media(pointer:coarse){#objective{bottom:190px}#keyboardHelp{display:none}}
-  @media(max-width:650px){#ov{padding:55px 22px 26px;display:block}.entry-shell{max-width:390px;margin:auto;display:block}.entry-art .edition{font-size:8px}.entry-art #templeCover{height:155px;margin:1px 0 -5px}.entry-art svg{height:155px;margin:1px auto -5px}.art-caption{gap:27px;font-size:8px}.art-caption i{font-size:15px}#ov .art-motto{display:none}.entry-copy{margin-top:20px}.eyebrow{font-size:8px;letter-spacing:1.8px}#ov h1{font-size:42px;line-height:1; margin:8px 0 12px}#ov h1 br{display:none}#ov h1 em:before{content:' '}#ov p{font-size:12px}.element-pair{margin:12px 0 16px}.entry-foot{font-size:10px}#topBar{top:12px;left:10px;font-size:10px}#topBar span{padding:5px 7px!important}#roomTag{top:58px;left:12px;transform:none;font-size:12px;max-width:calc(100vw - 65px);padding:5px 8px}#coopTag{top:91px;font-size:10px;left:12px;transform:none}#journey{top:119px;width:calc(100vw - 24px);gap:4px}#journey span{flex:1;text-align:center;font-size:9px;padding:5px 3px}#objective{left:12px;width:calc(100vw - 24px);bottom:192px;padding:10px 12px}#objectiveTitle{font-size:11px;margin-bottom:5px}.task-pair>div{font-size:11px}#teamTask{margin-top:6px;padding-top:5px}#checkpoint{top:152px;font-size:9px}#hint{bottom:315px;width:calc(100vw - 32px);font-size:11px}#announce{top:32%;font-size:20px}#keyboardHelp{display:none}.player-label{font-size:10px;padding:3px 5px}.player-label small{font-size:8px}#stick{width:112px;height:112px;left:22px;bottom:40px}#stationBack{min-height:36px}#soundBtn{right:101px}}
-  @media(max-height:500px) and (min-width:651px){#ov{padding-top:40px}.entry-art svg{max-height:245px}.entry-shell{gap:36px}#ov h1{font-size:40px}.element-pair{margin:8px 0 10px}.entry-foot{display:none}#journey{top:77px}#objective{width:280px;bottom:35px;padding:9px 11px}#hint{bottom:190px}#checkpoint{top:110px}}
+  @media(max-width:650px){#ov{padding:55px 22px 26px;display:block}.entry-shell{max-width:390px;margin:auto;display:block}.entry-art .edition{font-size:8px}.entry-art #templeCover{height:155px;margin:1px 0 -5px}.entry-art svg{height:155px;margin:1px auto -5px}.art-caption{gap:27px;font-size:8px}.art-caption i{font-size:15px}#ov .art-motto{display:none}.entry-copy{margin-top:20px}.eyebrow{font-size:8px;letter-spacing:1.8px}#ov h1{font-size:42px;line-height:1; margin:8px 0 12px}#ov h1 br{display:none}#ov h1 em:before{content:' '}#ov p{font-size:12px}.element-pair{margin:12px 0 16px}.entry-foot{font-size:10px}}
+  @media(max-height:500px) and (min-width:651px){#ov{padding-top:40px}.entry-art svg{max-height:245px}.entry-shell{gap:36px}#ov h1{font-size:40px}.element-pair{margin:8px 0 10px}.entry-foot{display:none}}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-
 
   #ov{display:block}.entry-shell{margin:0 auto;min-height:calc(100dvh - 62px)}
   #ov.result{display:block!important}#ov.result .entry-alternatives{display:block;margin-top:20px}#ov.result .entry-alternatives>span,#ov.result .entry-foot{display:none}#ov.result #startBtn{width:100%;min-height:46px;border-radius:7px;background:#c2e8d4;color:#142b23;font-size:13px;font-weight:800;text-decoration:none}
   @media(max-width:650px){.entry-shell{min-height:0}}
-  @media(max-height:700px) and (max-width:650px) and (orientation:portrait){#objective{top:155px;bottom:auto}#checkpoint{top:272px}#hint{bottom:193px}#announce{top:44%;font-size:17px}}
-  @media(max-height:500px) and (pointer:coarse) and (orientation:landscape){#objective{left:50%;transform:translateX(-50%);width:calc(100vw - 340px);max-width:350px;bottom:24px;padding:8px 10px}#objectiveTitle{font-size:10px}.task-pair>div,.task-pair b,#teamTask{font-size:10px}#hint{bottom:158px}#announce{font-size:18px;top:30%}}
+  /* Im Spiel: oben eine Leiste, unten nur die Steuerung. Beide Aufgaben, Ton und Ausgang stehen im Menü.
+     Dieselbe Anordnung gilt hochkant und quer, darum gibt es kaum Sonderregeln. */
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:5;display:none;
+    --l:calc(12px + env(safe-area-inset-left));--r:calc(12px + env(safe-area-inset-right));
+    --o:calc(8px + env(safe-area-inset-top));--u:calc(24px + env(safe-area-inset-bottom))}
+  body.playing #hud{display:block}body.playing #aban-recht{display:none}
+  body.gewonnen :is(#leiste,.btn,#stick,#marken,.player-label,#pArrow){display:none!important}
+  #leiste{position:absolute;inset:0 0 auto;z-index:3;padding:var(--o) var(--r) 22px var(--l);display:grid;
+    grid-template-columns:minmax(0,1fr) auto 44px;grid-template-rows:3px auto 1fr;column-gap:12px;align-items:center;
+    background:linear-gradient(#07110ee8,#07110ea8 58%,transparent)}
+  #journey{grid-column:1/-1;display:flex;gap:4px;height:3px}
+  #journey i{flex:1;border-radius:2px;background:#ffffff33;transition:background .5s}
+  #journey .current{background:#e3c88f}#journey .done{background:#74c79b}
+  #roomTag{margin-top:7px;font:700 15px/20px Georgia,serif;color:#f3e2b9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #topBar{margin-top:7px;display:flex;gap:11px;font:700 12px/20px system-ui,sans-serif;color:#cfe3d7;font-variant-numeric:tabular-nums}
+  #gems.pulse{animation:gempulse .4s ease}
+  @keyframes gempulse{40%{transform:scale(1.35);color:#fff;text-shadow:0 0 12px #ffe0a0}}
+  #ziel{grid-column:1/3;align-self:start;font:600 13.5px/18px system-ui,sans-serif;color:#ffd3b4;text-shadow:0 1px 3px #000}
+  #ziel.aqua{color:#bfe9f7}
+  #pauseBtn{grid-area:2/3/4/4;align-self:start;margin-top:7px;width:44px;height:44px;pointer-events:auto;border:1px solid #ffffff30;border-radius:12px;background:#12271ed9;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:5px}
+  #pauseBtn::before,#pauseBtn::after{content:"";width:4px;height:15px;border-radius:2px;background:#eaf2ec}
+  #meldung{position:absolute;z-index:5;top:calc(var(--o) + 66px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100vw - 28px));
+    padding:9px 15px;border-radius:13px;border:1px solid #ffffff26;background:#0d1d18f2;box-shadow:0 8px 26px #0007;color:#e4efe6;font:500 13.5px/19px system-ui,sans-serif;text-align:center;text-wrap:balance}
+  #announce{font-weight:800}
+  .player-label,.marke{position:absolute;transform:translate(-50%,-100%);display:none;white-space:nowrap;border-radius:999px;font:700 11px/16px system-ui,sans-serif;padding:2px 9px;color:#ffe6cd;background:#2b1b13e6;border:1px solid #d09268}
+  .player-label small{font-size:10px;margin-left:4px;opacity:.85}
+  #playerAqua,.marke.aqua{background:#12262fe6;border-color:#78b9d0;color:#d3f6ff}
+  .marke{z-index:4;opacity:.72;margin-top:-7px}.marke.mein{opacity:1}.marke.platte{background:#241a38e6;border-color:#b995ec;color:#ecdcff}.marke.beide{background:#12281fe6;border-color:#8fd4ae;color:#dcf7e6}
+  .marke::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:currentColor;border-bottom:0}
+  .marke.mein::after{animation:zeigen 1.1s ease-in-out infinite alternate}@keyframes zeigen{to{transform:translate(-50%,4px)}}
+  #pArrow{position:absolute;display:none;z-index:2;font-size:1.7rem;color:#7dffc8;filter:drop-shadow(0 0 6px rgba(125,255,200,.8))}
 
-  /* Meldungen bleiben in der Aufgabenkarte, die Spielfiguren bleiben frei. */
-  #objective.show-hint #teamTask,#objective.announcing #objectiveTitle{display:none}
-  #hint{position:static;left:auto;bottom:auto;transform:none;width:auto;max-width:none;margin:7px 0 0;padding:7px 0 0;border:0;border-top:1px solid #3c5245;border-radius:0;background:none;font-size:10px;line-height:1.5;text-align:left;transition:none}
-  #announce{position:static;top:auto;left:auto;right:auto;font-size:11px;line-height:1.4;text-align:left;text-shadow:none;margin:0 0 7px}
-  #hint[hidden],#announce[hidden]{display:none}
-  @media(max-height:700px) and (max-width:650px) and (orientation:portrait){#checkpoint{width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}}
-  @media(max-height:500px) and (pointer:coarse) and (orientation:landscape){
-    #roomTag{top:12px;left:50%;transform:translateX(-50%);font-size:10px;max-width:calc(100vw - 290px);padding:6px 8px}
-    #coopTag{top:44px;left:50%;transform:translateX(-50%);font-size:9px}
-    #journey{top:70px;width:min(300px,calc(100vw - 400px))}#journey span{font-size:9px;padding:4px 3px}
-    #checkpoint{top:98px;font-size:9px}
-    #objective{top:56px;left:12px;bottom:auto;transform:none;width:clamp(180px,27vw,230px);max-height:calc(100dvh - 216px);overflow-y:auto;pointer-events:auto;padding:8px 10px}
-    #announce,#hint,.task-pair>div,.task-pair b{font-size:9px;line-height:1.4}
+  .btn{position:absolute;pointer-events:auto;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    border-radius:50%;border:2px solid;background:#12271ed9;font-size:1.4rem;font-weight:900;cursor:pointer}
+  .btn small{font:700 10.5px/12px system-ui,sans-serif}
+  .btn::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+  .btn:active,.btn.pressed{transform:scale(.92);filter:brightness(1.4)}
+  #bAct{right:calc(4px + var(--r));bottom:var(--u);width:82px;height:82px;border-color:#ffce8a59;color:#fff2dc;transition:background .2s,border-color .2s,box-shadow .2s}
+  #bAct.bereit{border-color:#ffce8a;background:#6a4717f2;box-shadow:0 0 0 6px #ffce8a24,0 0 26px #ffb04d70}
+  #bSwap,#bPing{right:calc(100px + var(--r));bottom:var(--u);width:64px;height:64px}
+  #bSwap{border-color:#c98bff;color:#f0e0ff}#bPing{border-color:#7dffc88c;color:#d6fff0;font-size:1.15rem}
+  #stick{position:absolute;left:calc(8px + var(--l));bottom:var(--u);width:112px;height:112px;border-radius:50%;border:2px solid #8cffc84d;background:#10241c59;pointer-events:auto;touch-action:none}
+  #knob{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:#96ffd273;transform:translate(-50%,-50%)}
+  @media(pointer:fine){#stick{display:none}}
+  /* Quer ist zwischen Aufgabe und Zähler Platz: die Meldung rückt in die Leiste und lässt das Feld frei. */
+  @media(max-height:500px) and (min-width:560px){
+    #meldung{--breit:min(400px,calc(100vw - 470px));top:calc(var(--o) + 10px);max-width:var(--breit)}
+    .mit-meldung #ziel{max-width:calc(50vw - min(200px,50vw - 235px) - 14px - var(--l))}
   }
 
+  #pauseO{position:fixed;inset:0;z-index:35;display:flex;padding:calc(12px + env(safe-area-inset-top)) 16px;background:#050c0ad9;overflow:auto;touch-action:pan-y}
+  #pauseO>div{width:min(400px,100%);margin:auto;padding:20px;border:1px solid #46604f;border-radius:18px;background:#101f1b;box-shadow:0 20px 60px #000a}
+  #pauseO h2{font:400 27px/1.1 Georgia,serif;color:var(--ink)}#pauseO p{font-size:13px;line-height:1.5;color:#b5c4ba}
+  #coopTag{margin:4px 0 2px;color:#f3e2b9!important}
+  #objective{margin:13px 0;padding:12px 14px;border-radius:12px;background:#0a1613}#objectiveTitle{font-size:13px;font-weight:750;color:#ecdfbe;margin-bottom:8px}
+  .task-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.task-pair>div{font-size:13px;line-height:1.45;color:#ffd0b0}.task-pair>div+div{color:#b5e4f2}.task-pair b{display:block;font-size:12px}.task-pair .complete{opacity:.65}
+  #teamTask{margin-top:9px;padding-top:8px;border-top:1px solid #2c4137;font-size:12.5px;line-height:1.45;color:#b3cabd}
+  #pauseO button,#pauseO #stationBack{display:flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;border:1px solid #4c6256;border-radius:11px;background:#172a23;color:#dcebe1;font:700 14px system-ui,sans-serif;cursor:pointer}
+  #pauseO #pauseResume{width:100%;min-height:52px;border:0;background:#c2e8d4;color:#12281f;font-size:16px}
+  #pauseWege{display:flex;gap:8px;margin-top:8px}#pauseWege>*{flex:1}
+  #pauseText{margin-top:12px}#pauseO .recht{margin-top:12px;text-align:center;font-size:11.5px;color:#8fa79a}#pauseO .recht a{color:inherit}
+  #pauseO .tasten{margin-top:10px;font-size:12px}@media(pointer:coarse){#pauseO .tasten{display:none}}
+  @media(max-height:500px) and (min-width:560px){#pauseO>div{width:min(720px,100%);display:grid;grid-template-columns:1.15fr 1fr;gap:0 22px;padding:16px 18px}#objective{margin:10px 0 0}#pauseO .recht{margin-top:9px}}
+  body>#stationBack{display:flex;align-items:center;text-decoration:none;position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));min-height:44px;padding:0 14px;border:1px solid #53665d;border-radius:10px;background:#14231ff2;color:#d3e4d9;font-size:12px;cursor:pointer}
+  #ov.result nav{display:none!important}#ov.result #entryDescription{font-size:15px}#ov.result .element-pair{display:block;font-size:13px}
+  #endeZurueck{display:none}#ov.result #endeZurueck{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:12px;margin-top:8px;text-align:center;text-decoration:none;border:1px solid #4c6256;border-radius:7px;background:none;color:#d7e5d8;font-size:13px;font-weight:700;cursor:pointer}
+
 </style>
-<script src="/js/arcade.js?v=2112c"></script>
+<script src="/js/arcade.js?v=2212"></script>
 </head>
 <body>
 <div id="hud">
-  <div id="topBar"><span id="gems">💎 0</span><span id="clock" style="background:rgba(14,30,24,.75);border:1px solid rgba(125,227,255,.35);border-radius:14px;padding:3px 10px;color:#bfe6ff">⏱️ 0s</span></div>
-  <div id="roomTag">🤝 Raum 1 · Die zwei Platten</div>
-  <div id="coopTag">🧍 Solo: 🔁 wechselt die Figur</div>
-  <nav id="journey" aria-label="Kammerfortschritt"><span>1 <b>Platten</b></span><span>2 <b>Elemente</b></span><span>3 <b>Gleichklang</b></span><span>4 <b>Wächter</b></span></nav>
-  <section id="objective" aria-label="Eure Aufgaben"><div id="objectiveTitle"></div><div id="announce" role="status" hidden></div><div class="task-pair"><div id="emberTask"></div><div id="aquaTask"></div></div><div id="teamTask"></div><div id="hint" role="status" hidden></div></section>
-  <div id="checkpoint" role="status" aria-live="polite"></div>
-  <div id="playerEmber" class="player-label">🔥 Ember <small></small></div><div id="playerAqua" class="player-label">💧 Aqua <small></small></div>
-  <div id="keyboardHelp">WASD / ↑↓←→ bewegen · E Aktion · Q Wechsel · Esc Pause</div>
-  <button class="btn" id="bAct" aria-label="Aktion (E)"><span>✋</span><small id="actionText">Aktion</small></button>
-  <button class="btn" id="bSwap" aria-label="Figur wechseln (Q)"><span>⇄</span><small>Wechsel</small></button>
-  <button type="button" aria-label="Partner rufen" class="btn" id="bPing" style="display:none;right:calc(112px + env(safe-area-inset-right));bottom:calc(112px + env(safe-area-inset-bottom));width:64px;height:64px;border-color:#7dffc8;color:#d6fff0;font-size:1.3rem"><span>📣</span><small>Rufen</small></button>
-  <div id="pArrow" style="position:absolute;display:none;font-size:1.7rem;color:#7dffc8;filter:drop-shadow(0 0 6px rgba(125,255,200,.8));pointer-events:none;z-index:6">➤</div>
+  <header id="leiste">
+    <div id="journey" role="img" aria-label="Kammer 1 von 4"><i></i><i></i><i></i><i></i></div>
+    <div id="roomTag">Die zwei Platten</div>
+    <div id="topBar"><span id="gems">💎 0/7</span><span id="clock">0:00</span></div>
+    <div id="ziel" role="status" aria-live="polite"></div>
+    <button id="pauseBtn" type="button" aria-label="Pause und Menü (Esc)"></button>
+  </header>
+  <div id="meldung" hidden><div id="announce" role="status" hidden></div><div id="hint" role="status" hidden></div></div>
+  <div id="marken" aria-hidden="true"></div>
+  <div id="playerEmber" class="player-label">🔥 Ember<small></small></div><div id="playerAqua" class="player-label">💧 Aqua<small></small></div>
+  <div id="pArrow">➤</div>
+  <button class="btn" id="bAct" type="button" aria-label="Aktion (E)"><span>✋</span><small id="actionText">Aktion</small></button>
+  <button class="btn" id="bSwap" type="button" aria-label="Figur wechseln (Q)"><span>⇄</span><small>Wechsel</small></button>
+  <button class="btn" id="bPing" type="button" aria-label="Partner rufen" style="display:none"><span>📣</span><small>Rufen</small></button>
   <div id="stick"><div id="knob"></div></div>
 </div>
 <main id="ov" aria-labelledby="entryTitle">
@@ -150,66 +162,79 @@
       <h1 id="entryTitle">Tempel<br><em>der Zwei</em></h1>
       <p id="entryDescription">Entfacht ein uraltes Herz. Öffnet Tore zusammen, verbindet eure Kräfte und überlistet den Wächter.</p>
       <div class="element-pair"><span><b>🔥 Ember</b> verbrennt Ranken</span><span><b>💧 Aqua</b> erweckt Pflanzen</span></div>
-      <button class="big" id="tHostBtn">Gemeinsam starten <span>→</span></button>
-      <div class="join-row"><label class="sr-only" for="tCode">Raumcode mit vier Buchstaben</label><input id="tCode" type="text" maxlength="4" placeholder="RAUMCODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="ghost" id="tJoinBtn">Beitreten</button></div>
+      <button class="big haupt" data-zweit type="button" onclick="location.href='/spiele.html#zu=zusammen'">Zu zweit spielen <span>→</span></button>
+      <div class="entry-alternatives"><button id="startBtn">Solo mit Figurenwechsel</button></div>
+      <a id="endeZurueck" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
       <div id="invitePanel" hidden><span>DEIN RAUMCODE</span><strong id="inviteCode"></strong><button id="copyInvite" type="button">Link kopieren</button><p>Teile den Code oder Link. Du spielst Ember, dein Gast Aqua.</p></div>
       <div id="coopStatus" role="status" aria-live="polite"></div>
       <button class="ghost" id="cancelCoop" style="display:none">Suche abbrechen</button>
-      <div class="entry-alternatives"><button id="coopBtn">Mitspieler suchen</button><span>·</span><button id="startBtn">Solo mit Figurenwechsel</button></div>
-      <p><a href="/tempel-kampagne.html" style="color:#f2d49c;font-weight:700">Neu: Die Kampagne mit 25 Leveln und fünf Wächtern</a></p>
+      <details id="andereWege" data-zweit><summary>Mit Fremden oder Raumcode</summary>
+        <div class="join-row"><button class="ghost" id="tHostBtn">Raum öffnen</button><button class="ghost" id="coopBtn">Mitspieler suchen</button></div>
+        <div class="join-row"><label class="sr-only" for="tCode">Raumcode mit vier Buchstaben</label><input id="tCode" type="text" maxlength="4" placeholder="RAUMCODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="ghost" id="tJoinBtn">Beitreten</button></div>
+      </details>
+      <p data-zweit><a href="/tempel-kampagne.html" style="color:#f2d49c;font-weight:700">Neu: Die Kampagne mit 25 Leveln und fünf Wächtern</a></p>
       <div class="entry-foot">WASD / Pfeile · E Aktion · Q Wechsel<br>Am Handy: bewegen mit dem linken Daumen</div>
     </section>
   </div>
 </main>
 
-<button id="pauseBtn" type="button" aria-label="Pause (Esc)" style="display:none">⏸</button>
+<!-- Der Link mit data-koop-menue führt zur Spielauswahl, js/koop-wechsel.js blendet darum «⇄ Spiel» aus. -->
 <div id="pauseO" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden><div>
-  <h2 id="pauseTitle">Pause</h2><p id="pauseText"></p><button id="pauseResume" type="button">▶ Weiterspielen</button>
+  <div>
+    <h2 id="pauseTitle">Pause</h2>
+    <p id="coopTag"></p>
+    <section id="objective" aria-label="Eure Aufgaben"><div id="objectiveTitle"></div><div class="task-pair"><div id="emberTask"></div><div id="aquaTask"></div></div><div id="teamTask"></div></section>
+  </div>
+  <div>
+    <button id="pauseResume" type="button">Weiterspielen</button>
+    <div id="pauseWege"><button id="soundBtn" type="button" aria-pressed="false">Ton ist an</button><a id="stationBack" data-koop-menue href="/spiele.html">‹ Andere Spiele</a></div>
+    <p id="pauseText"></p>
+    <p class="tasten">WASD oder Pfeile bewegen · E Aktion · Q Figur wechseln · Esc Menü</p>
+    <p class="recht"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
+  </div>
 </div></div>
-<button id="stationBack">← Wildnis</button><button id="soundBtn" aria-label="Ton ausschalten" aria-pressed="false">♫</button>
 <script src="/js/vendor/three.min.js"></script>
+<script src="/js/tempel-zwei/schaerfe.js?v=1"></script>
 <script src="/js/tempel-zwei/world.js"></script>
 <script src="/js/tempel-zwei/heroes.js"></script>
 <script src="/js/tempel-zwei/props.js?v=a963faa848f8"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo1"></script>
+<script src="/js/mp.js?v=duo3"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=2"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script>
 (function(){
 "use strict";
 var STATION=window.parent!==window&&/[?&]station=1/.test(location.search);
 var TEMPEL_GAME="tempel3"; // Neues Fortschrittsprotokoll: keine Mischung mit alten Tabs.
 function stationPost(m){try{window.parent.postMessage(typeof m==="string"?m:JSON.stringify(m),"*");}catch(e){}}
-function backToWildnis(){if(STATION)stationPost("mini-back");else location.href="/neon-wildnis.html";}
-document.getElementById("stationBack").onclick=backToWildnis;
+/* «‹ Andere Spiele» ist ein Link, js/koop-wechsel.js führt ihn zu zweit in die gemeinsame Auswahl. Als Station der
+   Wildnis (archiviert) heisst er «← Wildnis» und steht auf der Startkarte oben rechts. */
+var stationKnopf=document.getElementById("stationBack");
+if(STATION){document.body.append(stationKnopf);
+  [stationKnopf,document.getElementById("endeZurueck")].forEach(function(a){a.textContent="← Wildnis";a.onclick=function(e){e.preventDefault();stationPost("mini-back");};});}
 var cover=document.getElementById("templeCover");function revealCover(){if(cover.naturalWidth){cover.hidden=false;cover.parentNode.classList.add("has-cover");}}cover.addEventListener("load",revealCover);revealCover();
 var reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var muted=false;
-document.getElementById("soundBtn").onclick=function(){muted=!muted;if(AC){if(muted)AC.suspend();else AC.resume();}this.textContent=muted?"♪̸":"♫";this.setAttribute("aria-pressed",String(muted));this.setAttribute("aria-label",muted?"Ton einschalten":"Ton ausschalten");};
+document.getElementById("soundBtn").onclick=function(){muted=!muted;if(AC){if(muted)AC.suspend();else AC.resume();}this.textContent=muted?"Ton ist aus":"Ton ist an";this.setAttribute("aria-pressed",String(muted));};
 
 if(!window.THREE){document.body.innerHTML='<div style="display:flex;height:100vh;align-items:center;justify-content:center;text-align:center;color:#9adfc0;font-weight:800">3D-Engine nicht geladen — bitte neu laden \u21bb</div>';throw new Error("THREE fehlt");}
 var W=innerWidth,H=innerHeight;
 var renderer=new THREE.WebGLRenderer({antialias:true});
-var templeScaleMax=Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.25:1.5),templeScale=templeScaleMax,renderWindow=0,renderFrames=0;
-try{var gl=renderer.getContext(),gpuInfo=gl.getExtension("WEBGL_debug_renderer_info");if(gpuInfo&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL)))templeScale=Math.min(templeScale,.65);}catch(e){}
-renderer.setPixelRatio(templeScale);renderer.setSize(W,H);
-function tuneTempleGraphics(seconds){
-  if(!Number.isFinite(seconds)||seconds<=0||seconds>.2)return;
-  renderWindow+=seconds;renderFrames++;
-  if(renderWindow<1.2)return;
-  if(renderWindow/renderFrames>.028&&templeScale>.55){templeScale=Math.max(.55,+(templeScale-.15).toFixed(2));renderer.setPixelRatio(templeScale);}
-  renderWindow=0;renderFrames=0;
-}
+var templeScale=Math.min(devicePixelRatio,matchMedia("(pointer:coarse)").matches?1.25:1.5),templeMax=Math.min(devicePixelRatio,2);
+try{var gl=renderer.getContext(),gpuInfo=gl.getExtension("WEBGL_debug_renderer_info");if(gpuInfo&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL)))templeScale=templeMax=Math.min(templeScale,.65);}catch(e){}
+renderer.setSize(W,H);
+var tuneTempleGraphics=AbanSchaerfe(function(stufe){renderer.setPixelRatio(stufe);},{start:templeScale,hoechstens:templeMax});
 renderer.outputEncoding=THREE.sRGBEncoding;document.body.insertBefore(renderer.domElement,document.getElementById("hud"));
 var scene=new THREE.Scene();scene.background=new THREE.Color(0x15252e);scene.fog=new THREE.Fog(0x15252e,30,92);
 var camera=new THREE.PerspectiveCamera(56,W/H,0.1,220);
 var BASE_HFOV=56*Math.PI/180; /* #45 horizontale Sicht als Invariante (Rätsel x=±6 bleiben sichtbar) */
-function fitFov(){var a=W/H;var vf=56;if(a<1){vf=2*Math.atan(Math.tan(BASE_HFOV/2)/a)*180/Math.PI;vf=Math.min(vf,82);}camera.fov=vf;camera.aspect=a;if(a<1&&H<=700){camera.setViewOffset(W,H,0,-Math.min(54,H*.08),W,H);}else camera.clearViewOffset();camera.updateProjectionMatrix();}
+function fitFov(){var a=W/H;var vf=56;if(a<1){vf=2*Math.atan(Math.tan(BASE_HFOV/2)/a)*180/Math.PI;vf=Math.min(vf,82);}camera.fov=vf;camera.aspect=a;camera.setViewOffset(W,H,0,-Math.round(H*(a<1?.06:.05)),W,H); /* rückt das Feld unter die Leiste */camera.updateProjectionMatrix();}
 fitFov();
 camera.position.set(0,9.5,10.5);camera.lookAt(0,0.8,0); /* #46 Startposition (Figuren-Mitte z≈2), kein Schwenk aus dem Ursprung */
-addEventListener("resize",function(){W=innerWidth;H=innerHeight;fitFov();renderer.setSize(W,H);});
+addEventListener("resize",function(){W=innerWidth;H=innerHeight;fitFov();renderer.setSize(W,H);leisteMessen();});
+var leisteUnten=62;function leisteMessen(){leisteUnten=Math.max.apply(null,["ziel","pauseBtn"].map(function(i){return document.getElementById(i).getBoundingClientRect().bottom;}))||62;}
 scene.add(new THREE.HemisphereLight(0xbdd4dd,0x303d3c,0.62));
 scene.add(new THREE.AmbientLight(0x889caa,0.12));
 var templeSun=new THREE.DirectionalLight(0xffdfb0,0.70);templeSun.position.set(-8,16,10);scene.add(templeSun);
@@ -348,7 +373,7 @@ var shake=0; /* #54 Kamera-Punch */
 var celebrate=0,_cbSpk=0,finalResult=null; /* #15 Sieg-Feier */
 var _pv=(window.THREE&&THREE.Vector3)?new THREE.Vector3():null; /* #48 Partner-Pfeil-Projektion (hoisted) */
 var NETON=false,mySlot=0,net=null,rt={x:2,z:2},coopWait=false;
-var checkpointTimer=0,objectiveT=0;
+var objectiveT=0;
 
 /* ---------- Audio ---------- */
 var AC=null,_bus=null,_wet=null,_ambOn=false,_dripT=null,_ambNodes=null;
@@ -387,22 +412,23 @@ function startAmbient(){if(muted||_ambOn||!audio())return;_ambOn=true; /* #26 Ha
   _dripT=setTimeout(drip,2000);}
 function stopAmbient(){_ambOn=false;if(_dripT)clearTimeout(_dripT);try{if(_ambNodes)_ambNodes.forEach(function(n){try{n.stop();}catch(e){}});}catch(e){}}
 
-/* Gut sichtbare Zielrunen, nur in der aktuellen Kammer. Keine zusätzlichen Lichter. */
-var targets=[];
-function targetMark(x,z,text,step,color){var cv=document.createElement("canvas");cv.width=512;cv.height=96;var ctx=cv.getContext("2d");ctx.fillStyle="#101e1a";ctx.fillRect(2,2,508,92);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.strokeRect(2,2,508,92);ctx.fillStyle=color;ctx.font="700 29px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,256,47);var tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;var sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));sprite.scale.set(3.8,.71,1);sprite.position.set(x,2.9,z);sprite.renderOrder=2;scene.add(sprite);targets.push({m:sprite,step:step});}
-targetMark(-6,-10,"▼ EMBER · PLATTE",0,"#ffd0a5");targetMark(6,-10,"▼ AQUA · PLATTE",0,"#bae7f5");
-targetMark(-6,-27,"▼ RANKEN · AKTION",1,"#ffd0a5");targetMark(6,-30,"▼ PFLANZE · AKTION",1,"#bae7f5");targetMark(-6,-33,"▼ HEBEL · AKTION",1,"#ffd0a5");
-targetMark(-6,-52,"▼ EMBER · 3, 2, 1",2,"#ffd0a5");targetMark(6,-52,"▼ AQUA · 3, 2, 1",2,"#bae7f5");
-targetMark(-7.6,-68.5,"▼ BLICK BINDEN",3,"#debdff");targetMark(7.6,-68.5,"▼ BLICK BINDEN",3,"#debdff");targetMark(0,-80.5,"▼ PLATTE ZUM TAUSCHEN",3,"#debdff");
-targetMark(-7,-82,"▼ FEUERALTAR",3,"#ffd0a5");targetMark(7,-82,"▼ WASSERALTAR",3,"#bae7f5");targetMark(0,-94,"▼ GEMEINSAM ANKOMMEN",4,"#d1f4d7");
+/* Zielmarken der aktuellen Kammer. Als Text der Seite, denn in der 3D-Szene waren sie am Handy 4 Pixel hoch. */
+var marken=[];
+function targetMark(x,z,text,step,wer,gilt,y){var e=document.createElement("div");e.className="marke "+wer;e.textContent=text;document.getElementById("marken").append(e);marken.push({e:e,x:x,y:y||2.2,z:z,step:step,wer:wer,gilt:gilt,an:false});}
+targetMark(-6,-10,"Platte",0,"ember",null,1.3);targetMark(6,-10,"Platte",0,"aqua",null,1.3);
+targetMark(-6,-27,"Ranken",1,"ember",function(){return vines.userData.alive;},3);targetMark(-6,-33,"Hebel",1,"ember",function(){return !vines.userData.alive&&!lever.userData.pulled;});
+targetMark(6,-30,"Pflanze",1,"aqua",function(){return !plant.userData.grown;});targetMark(6,-30,"Hebel",1,"aqua",function(){return plant.userData.grown&&!lever2.userData.pulled;},4.2);
+targetMark(-6,-52,"Schalter",2,"ember");targetMark(6,-52,"Schalter",2,"aqua");
+[[-7.6,-68.5],[7.6,-68.5]].forEach(function(p){targetMark(p[0],p[1],"Blick binden",3,"platte",function(){return !_blWas&&!altF.userData.lit&&!altW.userData.lit;},1.3);});
+targetMark(0,-80.5,"Tauschplatte",3,"platte",function(){return altF.userData.lit!==altW.userData.lit;},1.3);
+targetMark(-7,-82,"Feueraltar",3,"ember",function(){return !altF.userData.lit;},3);targetMark(7,-82,"Wasseraltar",3,"aqua",function(){return !altW.userData.lit;},3);
+targetMark(0,-94,"Herz",4,"beide",null,3);
 var annT=0;
-function announce(t,c){var a=document.getElementById("announce");a.textContent=t;a.style.color=c||"#ffd166";a.style.opacity=1;a.hidden=false;document.getElementById("objective").classList.add("announcing");annT=2.6;}
-function hint(t,ms){var h=document.getElementById("hint"),card=document.getElementById("objective");h.textContent=t;h.style.opacity=1;h.hidden=false;card.classList.add("show-hint");clearTimeout(h._t);h._t=setTimeout(function(){h.style.opacity=0;h.hidden=true;card.classList.remove("show-hint");},ms||3200);}
+function announce(t,c){var a=document.getElementById("announce");a.textContent=t;a.style.color=c||"#ffd166";a.hidden=false;annT=2.6;meldungStand();}
+function hint(t,ms){var h=document.getElementById("hint");h.textContent=t;h.hidden=false;meldungStand();clearTimeout(h._t);h._t=setTimeout(function(){h.hidden=true;meldungStand();},ms||3200);}
+function meldungStand(){var leer=document.getElementById("announce").hidden&&document.getElementById("hint").hidden;document.getElementById("meldung").hidden=leer;document.getElementById("leiste").classList.toggle("mit-meldung",!leer);}
 function pulseHud(){var g=document.getElementById("gems");g.classList.remove("pulse");void g.offsetWidth;g.classList.add("pulse");} /* #52 HUD-Counter-Puls */
-function updHud(){document.getElementById("gems").textContent="💎 "+gemN;
-  var names=["🤝 Raum 1 · Die zwei Platten","🔥💧 Raum 2 · Feuer & Wasser","⚡ Raum 3 · Der Gleichklang","👁️ Raum 4 · Das Auge des Wächters","🏆 Geschafft!"];
-  document.getElementById("roomTag").textContent=names[Math.min(4,room-1)];
-  document.getElementById("coopTag").textContent=NETON?("🌐 Du bist "+chars[mySlot].name):(running&&!won?("🎮 "+chars[active].name+" aktiv · 🔁 wechseln"):"🧍 Solo: 🔁 wechselt die Figur");} /* P3: Aktiv-Figur bleibt sichtbar (updHud überschrieb den #17-Text bei jedem Pickup) */
+function updHud(){document.getElementById("gems").textContent="💎 "+gemN+"/7";updObjectives();}
 
 /* Gemeinsamer Fortschritt wächst nur: Events bleiben auch nach Wiederverbindung erhalten. */
 function collectGem(i,fromNet){var gg=gems[i];if(!gg||gg.got)return;gg.got=true;gg.pop=0.35;gemN++;sfx(760,0.12,"triangle",0.05,1100);spark(gg.x,1.1,gg.z,0xffe0a0,12);pulseHud();updHud();if(NETON&&net&&!fromNet)net.send({t:"gem",i:i});}
@@ -412,12 +438,45 @@ function writeText(id,text){var el=document.getElementById(id);if(el.textContent
 function currentGoal(){if(!gate1.userData.open)return 0;if(!gate2.userData.open)return 1;if(!gate3.userData.open)return 2;if(!gate4.userData.open)return 3;return 4;}
 function tasks(){var n=currentGoal();if(n===0)return ["Die zwei Platten",_pOnA?"✓ Linke Platte besetzt":"Auf die orange Platte links",_pOnB?"✓ Rechte Platte besetzt":"Auf die blaue Platte rechts","Beide gleichzeitig besetzen. Die Figuren bleiben stehen."];
   if(n===1)return ["Feuer & Wasser",lever.userData.pulled?"✓ Feuerhebel aktiviert":vines.userData.alive?"Ranken links verbrennen":"Weiter zum linken Hebel · Aktion",lever2.userData.pulled?"✓ Wasserhebel aktiviert":plant.userData.grown?"Noch einmal Aktion: Hebel ziehen":"Pflanze rechts giessen · Aktion","Beide Hebel öffnen das zweite Siegel."];
-  if(n===2)return ["Der Gleichklang",syncA.userData.t>0?"● Aktiv — Aqua ist dran!":"Zum linken Schalter · Aktion",syncB.userData.t>0?"● Aktiv — Ember ist dran!":"Zum rechten Schalter · Aktion","Bereit? Zählt 3, 2, 1 — beide innerhalb von 1,2 Sekunden."];
+  if(n===2)return ["Der Gleichklang",syncA.userData.t>0?"● Aktiv, Aqua ist dran!":"Zum linken Schalter · Aktion",syncB.userData.t>0?"● Aktiv, Ember ist dran!":"Zum rechten Schalter · Aktion","Bereit? Zählt 3, 2, 1. Beide drücken innerhalb von 1,2 Sekunden."];
   if(n===3)return ["Das Auge des Wächters",altF.userData.lit?"✓ Feueraltar entzündet":"Feueraltar links · Aktion",altW.userData.lit?"✓ Wasseraltar gefüllt":"Wasseraltar rechts · Aktion",_blWas?"Blick gebunden! Zum Altar laufen, dann hinten die Platte übernehmen.":"Einer hält eine violette Schattenplatte. Der andere läuft zum Altar."];
-  return [won?"Das Herz erwacht":"Das Herz wartet",chars[0].z<-91.5?"✓ Am Herz angekommen":"Hinter das letzte Tor laufen",chars[1].z<-91.5?"✓ Am Herz angekommen":"Hinter das letzte Tor laufen","Erreicht beide das leuchtende Herz am Ende der Halle."];}
+  return [won?"Das Herz erwacht":"Das Herz wartet",chars[0].z<-91.5?"✓ Am Herz angekommen":"Zum leuchtenden Herz laufen",chars[1].z<-91.5?"✓ Am Herz angekommen":"Zum leuchtenden Herz laufen","Erreicht beide das leuchtende Herz am Ende der Halle."];}
 function actionLabel(c){if(c.id==="ember"&&vines.userData.alive&&near(c,vines,2.6))return "Verbrennen";if(c.id==="aqua"&&!plant.userData.grown&&near(c,plantPot,2.4))return "Giessen";if(!lever.userData.pulled&&!vines.userData.alive&&near(c,lever,2.2)||!lever2.userData.pulled&&plant.userData.grown&&near(c,lever2,2.4))return "Hebel";if(near(c,syncA,2)||near(c,syncB,2))return "Gleichklang";if(c.id==="ember"&&!altF.userData.lit&&near(c,altF,2.5)||c.id==="aqua"&&!altW.userData.lit&&near(c,altW,2.5))return "Entfachen";return "Aktion";}
-function updObjectives(){var t=tasks();targets.forEach(function(t){t.m.visible=running&&t.step===currentGoal()&&!chars.some(function(c){return Math.hypot(c.x-t.m.position.x,c.z-t.m.position.z)<2.3;});});writeText("objectiveTitle",(currentGoal()<4?"EURE AUFGABE · ":"ZUSAMMEN · ")+t[0]);["emberTask","aquaTask"].forEach(function(id,i){var label=(i===0?"🔥 Ember":"💧 Aqua")+((NETON?mySlot:active)===i?" · DU":"");var el=document.getElementById(id);var txt=t[i+1];if(el.dataset.copy!==label+txt){el.replaceChildren();var b=document.createElement("b");b.textContent=label;el.append(b,document.createTextNode(txt));el.dataset.copy=label+txt;}el.classList.toggle("complete",txt.indexOf("✓")===0);});writeText("teamTask",t[3]);writeText("actionText",actionLabel(chars[NETON?mySlot:active]));document.querySelectorAll("#journey span").forEach(function(el,i){el.classList.toggle("done",gates[i].userData.open);el.classList.toggle("current",currentGoal()===i);el.setAttribute("aria-current",currentGoal()===i?"step":"false");});}
-function playerLabels(){chars.forEach(function(c,i){var el=document.getElementById(i===0?"playerEmber":"playerAqua");_pv.set(c.x,2.4,c.z).project(camera);var visible=_pv.z<1&&Math.abs(_pv.x)<.96&&Math.abs(_pv.y)<.94;el.style.display=visible?"block":"none";if(!visible)return;el.style.left="clamp(54px,"+((_pv.x*.5+.5)*W)+"px,calc(100vw - 54px))";el.style.top=((-_pv.y*.5+.5)*H)+"px";el.querySelector("small").textContent=(NETON?mySlot:active)===i?"DU":"";});}
+/* Eine Zeile oben sagt, was DU jetzt tun sollst. Beide Aufgaben stehen im Menü. */
+function zielText(t){
+  var ich=NETON?mySlot:active,er=1-ich,name=["Ember","Aqua"][er],n=currentGoal(),mein=t[1+ich],sein=t[1+er];
+  var fertig=mein.charAt(0)==="✓",offen=sein.charAt(0)!=="✓",wechsel="jetzt ⇄ wechseln";
+  if(won)return "Gemeinsam geschafft";
+  if(n===3){
+    if(shads.some(function(s){return near(chars[ich],s,1.7);}))return NETON?"Stehen bleiben, "+name+" läuft":"Blick gebunden · "+wechsel;
+    if(fertig)return "Jetzt du: violette Platte halten";
+    return _blWas?"Lauf! "+mein:"Einer auf die violette Platte, der andere zum Altar";
+  }
+  if(!fertig||!offen)return mein;
+  if(n===0)return NETON?"Stehen bleiben, "+name+" kommt":"Steht richtig · "+wechsel;
+  return NETON?"Geschafft · "+name+" ist dran":"Geschafft · "+wechsel;
+}
+function updObjectives(){
+  var t=tasks(),n=currentGoal(),ich=NETON?mySlot:active;
+  marken.forEach(function(m){
+    m.an=running&&!won&&m.step===n&&(!m.gilt||m.gilt())&&!chars.some(function(c){return Math.hypot(c.x-m.x,c.z-m.z)<2.3;});
+    if(!m.an)m.e.style.display="none";
+    m.e.classList.toggle("mein",m.wer!==(ich?"ember":"aqua"));
+  });
+  writeText("roomTag",t[0]);writeText("objectiveTitle","Kammer "+Math.min(4,n+1)+" von 4 · "+t[0]);
+  writeText("ziel",(ich?"💧 ":"🔥 ")+zielText(t));document.getElementById("ziel").classList.toggle("aqua",!!ich);
+  writeText("coopTag",(NETON?"Du bist ":"Du steuerst ")+chars[ich].name);
+  ["emberTask","aquaTask"].forEach(function(id,i){var label=(i===0?"🔥 Ember":"💧 Aqua")+(ich===i?" · du":"");var el=document.getElementById(id);var txt=t[i+1];if(el.dataset.copy!==label+txt){el.replaceChildren();var b=document.createElement("b");b.textContent=label;el.append(b,document.createTextNode(txt));el.dataset.copy=label+txt;}el.classList.toggle("complete",txt.indexOf("✓")===0);});
+  writeText("teamTask",t[3]);
+  var tat=actionLabel(chars[ich]);writeText("actionText",tat);document.getElementById("bAct").classList.toggle("bereit",tat!=="Aktion");
+  document.querySelectorAll("#journey i").forEach(function(el,i){el.className=gates[i].userData.open?"done":n===i?"current":"";});
+  document.getElementById("journey").setAttribute("aria-label","Kammer "+Math.min(4,n+1)+" von 4");
+}
+/* Marken über den Zielen: weit entfernte bleiben unter der Leiste am Rand stehen und zeigen die Richtung. */
+function markenSetzen(){marken.forEach(function(m){if(!m.an)return;_pv.set(m.x,m.y,m.z).project(camera);if(_pv.z>1){m.e.style.display="none";return;}
+  m.e.style.display="block";m.e.style.left=Math.max(46,Math.min(W-46,(_pv.x*.5+.5)*W))+"px";m.e.style.top=Math.max(leisteUnten+30,(-_pv.y*.5+.5)*H)+"px";});}
+function playerLabels(){markenSetzen();chars.forEach(function(c,i){var el=document.getElementById(i===0?"playerEmber":"playerAqua");_pv.set(c.x,2.4,c.z).project(camera);var visible=_pv.z<1&&Math.abs(_pv.x)<.96&&Math.abs(_pv.y)<.94;el.style.display=visible?"block":"none";if(!visible)return;el.style.left="clamp(54px,"+((_pv.x*.5+.5)*W)+"px,calc(100vw - 54px))";el.style.top=((-_pv.y*.5+.5)*H)+"px";writeSmall(el,(NETON?mySlot:active)===i?"du":"");});}
+function writeSmall(el,text){var k=el.lastChild;if(k.textContent!==text)k.textContent=text;}
 
 /* ---------- Eingabe ---------- */
 var kx=0,kz=0,keys={},paused=false,resetTouch=function(){},pauseAt=0,pauseOnline=false;
@@ -429,8 +488,8 @@ function togglePause(){
   resetControls();paused=!paused;
   if(paused){pauseAt=performance.now();pauseOnline=NETON;stopAmbient();}
   else{if(!pauseOnline)t0+=performance.now()-pauseAt;startAmbient();}
-  document.getElementById("pauseO").hidden=!paused;
-  document.getElementById("pauseText").textContent=pauseOnline?"Deine Steuerung pausiert. Die Online-Runde läuft für deinen Partner weiter.":"Der Tempel und die Spielzeit pausieren.";
+  document.getElementById("pauseO").hidden=!paused;document.getElementById("hud").inert=paused;
+  document.getElementById("pauseText").textContent=pauseOnline?"Die Runde läuft für deinen Partner weiter.":"Der Tempel und die Spielzeit stehen still.";
   if(paused)document.getElementById("pauseResume").focus();else document.getElementById("pauseResume").blur();
 }
 document.getElementById("pauseBtn").onclick=togglePause;
@@ -439,9 +498,9 @@ document.getElementById("pauseResume").onclick=togglePause;
   function begin(e){if(id!=null||!running||paused||won)return; /* #41 Floating-Joystick: springt zum Daumen (linke Bildhälfte) */
     for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];
       if(t.clientX>innerWidth*0.55)continue; /* rechte Hälfte = Aktionsknöpfe */
-      if(t.target&&t.target.closest&&t.target.closest("button,input,#ov,#objective,#aban-recht"))continue;
+      if(t.target&&t.target.closest&&t.target.closest("button,input,a,#ov,#pauseO"))continue;
       id=t.identifier;cx0=t.clientX;cy0=t.clientY;
-      st.style.left=(cx0-60)+"px";st.style.top=(cy0-60)+"px";st.style.bottom="auto";
+      st.style.left=(cx0-st.offsetWidth/2)+"px";st.style.top=(cy0-st.offsetHeight/2)+"px";st.style.bottom="auto";
       knob.style.transform="translate(-50%,-50%)";e.preventDefault();break;}}
   window.addEventListener("touchstart",begin,{passive:false});
   addEventListener("touchmove",function(e){if(id==null)return;
@@ -454,10 +513,9 @@ document.getElementById("pauseResume").onclick=togglePause;
     st.style.left="";st.style.top="";st.style.bottom="";knob.style.transform="translate(-50%,-50%)";}}}
   resetTouch=function(){id=null;st.style.left="";st.style.top="";st.style.bottom="";knob.style.transform="translate(-50%,-50%)";};
   addEventListener("touchend",end);addEventListener("touchcancel",end);})();
-function activeTag(){var ct=document.getElementById("coopTag");if(ct&&!NETON)ct.textContent="🎮 "+chars[active].name+" aktiv · Q / ⇄ wechseln";updObjectives();} /* #17 persistenter Solo-Indikator */
 function doSwap(){if(NETON||!running||paused||won)return;active=1-active;sfx(560,0.08,"triangle",0.05,720);
   chars[active].g.userData.ring.material.opacity=0.7;chars[1-active].g.userData.ring.material.opacity=0.2;
-  activeTag();hint("Jetzt steuerst du "+chars[active].name,1600);}
+  updObjectives();}
 function near(c,o,r){return Math.hypot(c.x-o.position.x,c.z-o.position.z)<(r||2.2);}
 function applyById(id){ /* wendet GENAU einen Effekt an (idempotent) — Empfänger repliziert das Ergebnis ohne near()-Recheck */
   if(id==="vines"){if(vines.userData.alive){vines.userData.alive=false;vines.visible=false;var wi=walls.indexOf(walls.find(function(w){return w.m===vines;}));if(wi>=0)walls.splice(wi,1);announce("🔥 Ember verbrennt die Ranken!","#ff9a60");sfx(180,0.3,"sawtooth",0.07,70);noiseSfx("fire");shake=0.35;spark(vines.position.x,1.4,vines.position.z,0xff7a30,18);}}
@@ -479,19 +537,19 @@ function applyAct(c){ /* lokaler Pfad: prüft near() und liefert die id des ausg
   if(near(c,syncB,2.0)){applyById("syncB");return "syncB";}
   return null;}
 function whyNot(c){ /* #36 Kontext-Hinweis statt stummem Buzz, wenn nichts passiert */
-  if(vines.userData.alive&&near(c,vines,2.6))return c.id==="ember"?null:"🔥 Nur Ember kann die Ranken verbrennen — wechsle zu Ember!";
-  if(!plant.userData.grown&&near(c,plantPot,2.4))return c.id==="aqua"?null:"💧 Nur Aqua kann die Pflanze wachsen lassen — wechsle zu Aqua!";
+  if(vines.userData.alive&&near(c,vines,2.6))return c.id==="ember"?null:"🔥 Nur Ember kann die Ranken verbrennen: wechsle zu Ember!";
+  if(!plant.userData.grown&&near(c,plantPot,2.4))return c.id==="aqua"?null:"💧 Nur Aqua kann die Pflanze wachsen lassen: wechsle zu Aqua!";
   if(!lever.userData.pulled&&near(c,lever,2.6)&&vines.userData.alive)return "🌿 Erst die Ranken verbrennen, dann den Hebel ziehen.";
   if(lever2.visible&&!lever2.userData.pulled&&near(c,lever2,2.6)&&!plant.userData.grown)return "🌱 Erst die Pflanze wachsen lassen, dann diesen Hebel.";
-  if(!altF.userData.lit&&near(c,altF,2.8))return c.id==="ember"?null:"🔥 Nur Ember entzündet den Feueraltar — wechsle zu Ember!";
-  if(!altW.userData.lit&&near(c,altW,2.8))return c.id==="aqua"?null:"💧 Nur Aqua füllt den Wasseraltar — wechsle zu Aqua!";
+  if(!altF.userData.lit&&near(c,altF,2.8))return c.id==="ember"?null:"🔥 Nur Ember entzündet den Feueraltar: wechsle zu Ember!";
+  if(!altW.userData.lit&&near(c,altW,2.8))return c.id==="aqua"?null:"💧 Nur Aqua füllt den Wasseraltar: wechsle zu Aqua!";
   return null;}
 function doAct(fromNet,slot,what){
   if(!fromNet&&(!running||paused||won))return;
   if(fromNet&&what){applyById(what);updObjectives();return;} /* Partner-Aktion: identisches Ergebnis anwenden (Koop-Determinismus) */
   var c=chars[fromNet?slot:(NETON?mySlot:active)];
   var did=applyAct(c);
-  if(!did){sfx(220,0.06,"square",0.03);if(!fromNet){var w=whyNot(c);if(w&&NETON)w=w.replace("wechsle zu Ember!","bitte Ember darum!").replace("wechsle zu Aqua!","bitte Aqua darum!");hint(w||"Gehe näher an das markierte Ziel. E / ✋ führt die Aktion aus.",3000);}}
+  if(!did){sfx(220,0.06,"square",0.03);if(!fromNet){var w=whyNot(c);if(w&&NETON)w=w.replace("wechsle zu Ember!","bitte Ember darum!").replace("wechsle zu Aqua!","bitte Aqua darum!");hint(w||"Geh näher an das markierte Ziel.",2600);}}
   updObjectives();
   if(!fromNet&&NETON&&net&&did)try{net.send({t:"act",slot:mySlot,what:did});}catch(e){}
 }
@@ -538,10 +596,10 @@ function wireCoopNet(){
       chars[mySlot].g.userData.ring.material.opacity=0.7;
       if(!running)start(true);
       net.send({t:"progress",state:sharedProgress()});
-      announce("🌐 Verbunden! Du bist "+chars[mySlot].name,"#7dffc8");updHud();}
+      announce("Du bist "+chars[mySlot].name,mySlot?"#bfe9f7":"#ffd3b4");updHud();}
     else if(st==="waiting"){if(net&&net.role==="host"&&net.code)showInvite();if(!(net&&net.role==="host"&&net.code)){document.getElementById("coopStatus").textContent="⏳ Warte auf Mitspieler … (Freund tippt denselben Knopf)";}} /* Host: Raum-Code-Meldung nicht überschreiben */
-    else if(st==="lost")hint("📡 Verbindung wackelt — verbinde neu …",2400);
-    else if(st==="closed"){document.getElementById("invitePanel").hidden=true;NETON=false;coopWait=false;var _cb2=document.getElementById("coopBtn");if(_cb2)_cb2.disabled=false;document.getElementById("bSwap").style.display="flex";var _bp2=document.getElementById("bPing");if(_bp2)_bp2.style.display="none"; /* 🔴 Schwarm-3 P1: Ping-Knopf beim Zurück-auf-Solo ausblenden — lag sonst ÜBER dem Figuren-Wechsel-Knopf (gleiche Position) → Wechsel tot, Solo-Softlock */var _sb2=document.getElementById("startBtn");if(_sb2)_sb2.style.display="block";var _cc3=document.getElementById("cancelCoop");if(_cc3)_cc3.style.display="none";if(!_everConn&&!running)document.getElementById("coopStatus").textContent="Kein Mitspieler gefunden — starte solo oder versuch es nochmal.";hint("❌ Partner getrennt — Solo-Wechsel ist wieder an",3200);updHud();}});
+    else if(st==="lost")hint("Verbindung wackelt, ich verbinde neu …",2400);
+    else if(st==="closed"){document.getElementById("invitePanel").hidden=true;NETON=false;coopWait=false;var _cb2=document.getElementById("coopBtn");if(_cb2)_cb2.disabled=false;document.getElementById("bSwap").style.display="flex";var _bp2=document.getElementById("bPing");if(_bp2)_bp2.style.display="none"; /* 🔴 Schwarm-3 P1: Ping-Knopf beim Zurück-auf-Solo ausblenden — lag sonst ÜBER dem Figuren-Wechsel-Knopf (gleiche Position) → Wechsel tot, Solo-Softlock */var _sb2=document.getElementById("startBtn");if(_sb2)_sb2.style.display="block";var _cc3=document.getElementById("cancelCoop");if(_cc3)_cc3.style.display="none";if(!_everConn&&!running)document.getElementById("coopStatus").textContent="Kein Mitspieler gefunden — starte solo oder versuch es nochmal.";hint("Dein Partner ist weg. Mit ⇄ spielst du allein weiter.",4200);updHud();}});
   net.onMessage(function(d){if(_coopCancelled||!d||!d.t)return;
     if(d.t==="pos"&&Number.isFinite(d.x)&&Number.isFinite(d.z)){rt.x=Math.max(-9.6,Math.min(9.6,d.x));rt.z=Math.max(-95,Math.min(5.8,d.z));}
     if(d.t==="act"&&d.what)doAct(true,1-mySlot,d.what);
@@ -577,7 +635,7 @@ function joinCoop(code){ /* 🚪 Mit Code beitreten */
 }
 /* 🔗 Auto-Beitritt via ?raum=CODE */
 (function(){var m=location.search.match(/[?&]raum=([A-Za-z]{4})/);if(m)setTimeout(function(){joinCoop(m[1]);},400);})();
-function doPing(){if(!NETON)return;sfx(680,0.1,"triangle",0.05,900);if(net)try{net.send({t:"ping"});}catch(e){}hint("📣 Ping gesendet",1000);} /* #12 kosmetisch */
+function doPing(){if(!NETON)return;sfx(680,0.1,"triangle",0.05,900);if(net)try{net.send({t:"ping"});}catch(e){}hint("Gerufen",900);} /* #12 kosmetisch */
 var _pingBl=0;
 function pingBlink(){var pc=chars[NETON?1-mySlot:1-active];if(pc&&pc.g.userData.ring)pc.g.userData.ring.material.opacity=1;_pingBl=1.2;sfx(760,0.1,"triangle",0.05,980);hint("📣 "+pc.name+" ruft dich!",1400);}
 document.getElementById("bPing").addEventListener("touchstart",function(e){e.preventDefault();doPing();},{passive:false});
@@ -598,39 +656,37 @@ function tryMove(c,nx,nz){ /* achsengetrennt: an Wänden entlanggleiten statt kl
   if(!blocked(c.x,nz))c.z=nz;}
 function openGate(g,msg,fromNet){if(g.userData.open)return;g.userData.open=true;
   var index=gates.indexOf(g);room=Math.max(room,Math.min(4,index+2));updHud();updObjectives();
-  var checkpoint=document.getElementById("checkpoint");checkpoint.textContent="✧ Siegel "+(index+1)+" / 4 verbunden · Tor bleibt offen";checkpoint.style.opacity=1;clearTimeout(checkpointTimer);checkpointTimer=setTimeout(function(){checkpoint.style.opacity=0;},4200);
   spark(0,1.6,g.position.z,0xb5efd4,16);
   announce(msg||"✧ Gemeinsam ein Siegel verbunden!","#b1e5ce");sfx(140,0.5,"sawtooth",0.07,60);fanfare();shake=0.5; /* #54 */
   var wi=walls.findIndex(function(w){return w.m===g;});if(wi>=0)walls.splice(wi,1);
   if(!fromNet&&NETON&&net)try{net.send({t:"gate",i:gates.indexOf(g)});}catch(e){}} /* Tor auf BEIDEN Geräten öffnen */
-function winGame(fromNet,teamSecs){if(won)return;if(paused)togglePause();document.getElementById("pauseBtn").style.display="none";won=true;room=5;celebrate=0.001;updHud();stopAmbient();var _pa=document.getElementById("pArrow");if(_pa)_pa.style.display="none";
+function winGame(fromNet,teamSecs){if(won)return;if(paused)togglePause();won=true;document.body.classList.add("gewonnen");room=5;celebrate=0.001;updHud();stopAmbient();var _pa=document.getElementById("pArrow");if(_pa)_pa.style.display="none";
   var secs=Number.isFinite(teamSecs)?Math.max(0,Math.round(teamSecs)):Math.round((performance.now()-t0)/1000);
   var score=40+gemN*10+Math.max(0,95-secs); /* #61 Kristalle (max 70) ~gleich gewichtet wie Tempo.
      Zeitbudget von 70 auf 95 s erhoeht, als Raum 4 dazukam — sonst waeren alte Bestwerte unschlagbar. */
   finalResult={score:score,secs:secs,gems:gemN};
   var best=0;try{best=parseInt(localStorage.getItem("tempel2_best")||"0",10)||0;}catch(e){} /* #58 */
   var isRecord=score>best;if(isRecord){try{localStorage.setItem("tempel2_best",""+score);}catch(e){}}
-  announce("🏆 GEMEINSAM GESCHAFFT!","#ffd166");
+  announce("Gemeinsam geschafft!","#ffd166");
   sfx(523,0.2,"triangle",0.07);setTimeout(function(){sfx(659,0.2,"triangle",0.07);},160);setTimeout(function(){sfx(784,0.35,"triangle",0.08);},320);
   if(!fromNet&&NETON&&net)try{net.send({t:"win",state:sharedProgress(),secs:secs});}catch(e){}
   if(STATION)stationPost({t:"stationDone",score:score});
   setTimeout(function(){var ov=document.getElementById("ov");ov.style.display="flex";
     ov.classList.add("result");ov.querySelector("h1").textContent="Tempel gemeistert!";
     document.querySelector(".eyebrow").textContent="VIER SIEGEL · EIN TEAM";
-    document.querySelector(".element-pair").textContent="Ember & Aqua — das Herz des Tempels erwacht.";
-    ["tHostBtn","tJoinBtn","tCode","invitePanel","cancelCoop"].forEach(function(id){document.getElementById(id).hidden=true;});
+    document.querySelector(".element-pair").textContent="Ember und Aqua haben das Herz des Tempels geweckt.";
+    ["invitePanel","cancelCoop"].forEach(function(id){document.getElementById(id).hidden=true;});
+    document.querySelectorAll("[data-zweit]").forEach(function(e){e.hidden=true;});
     ov.querySelector("#entryDescription").innerHTML="💎 "+gemN+"/7 Kristalle · ⏱️ "+secs+"s · <b>Score "+score+"</b>"+(isRecord?'<br><span style="color:#ffd166">🥇 Neuer Rekord!</span>':(best?'<br><span style="color:#8adfc0">Bestwert: '+best+'</span>':''));
-    var cb=document.getElementById("coopBtn");if(cb)cb.style.display="none";
     var sb2=document.getElementById("startBtn");sb2.style.display="block";sb2.textContent=STATION?"← Zurück zur Wildnis":"Nochmal spielen →";
-    sb2.onclick=function(){if(STATION)stationPost("mini-back");else{var u=new URL(location.href);u.searchParams.delete("raum");location.href=u.href;}};},2200);}
+    sb2.onclick=function(){if(STATION)stationPost("mini-back");else if(/[?&]duo=1/.test(location.search)&&parent!==window)parent.postMessage("nochmal",location.origin);else{var u=new URL(location.href);u.searchParams.delete("raum");location.href=u.href;}};},2200);}
 function start(coop){if(!coop&&coopWait){hint("⏳ Koop-Suche läuft — warte auf Partner");return;} /* kein Solo-Start während Matchmaking */
   if(running)return;document.getElementById("ov").style.display="none";document.body.classList.add("playing");resetControls();running=true;t0=performance.now();
-  document.getElementById("pauseBtn").style.display="block";
+  if(STATION)document.getElementById("pauseWege").append(stationKnopf);
   chars[NETON?mySlot:active].g.userData.ring.material.opacity=0.7; /* 🟢 Schwarm: eigene Figur behält im Koop den Leucht-Ring (sonst „welche bin ich?") */
   try{audio();if(AC&&!muted&&AC.state!=="running")AC.resume();}catch(e){}
   startAmbient(); /* #26 Tempel-Ambient */
-  hint(NETON?"Sprecht euch ab — kein Rätsel geht allein!":"🔁 wechselt zwischen Ember & Aqua",4200);updHud();
-  updObjectives();activeTag(); /* #17 — NACH updHud (das überschrieb den Aktiv-Text sonst sofort wieder, P3 Play-Test) */}
+  hint(NETON?"Sprecht euch ab, kein Rätsel geht allein.":matchMedia("(pointer:fine)").matches?"WASD bewegen · E Aktion · Q wechselt zwischen Ember und Aqua":"⇄ wechselt zwischen Ember und Aqua",4200);updHud();leisteMessen();}
 document.getElementById("startBtn").onclick=function(){start(false);};
 
 /* ---------- Frame ---------- */
@@ -644,7 +700,7 @@ function partnerArrow(){var el=document.getElementById("pArrow");if(!_pv||!el){r
   if(!off){el.style.display="none";return;}
   var ang=Math.atan2(sy,sx),cs=Math.abs(Math.cos(ang)),sn=Math.abs(Math.sin(ang));
   var t=Math.min(cs>1e-3?mx/cs:1e9,sn>1e-3?mx/sn:1e9);var ex=Math.cos(ang)*t,ey=Math.sin(ang)*t;
-  el.style.display="block";el.style.left=((ex*0.5+0.5)*W)+"px";el.style.top=((-ey*0.5+0.5)*H)+"px";
+  el.style.display="block";el.style.left=((ex*0.5+0.5)*W)+"px";el.style.top=Math.max(leisteUnten+22,(-ey*0.5+0.5)*H)+"px";
   el.style.transform="translate(-50%,-50%) rotate("+(-ang)+"rad)";}
 var wechselBeendet=false;
 addEventListener("koopwechsel",function(){wechselBeendet=true;running=false;stopAmbient();if(AC)AC.close();renderer.dispose();},{once:true});
@@ -686,19 +742,19 @@ function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame)
     var onA=false,onB=false;for(var _pl=0;_pl<2;_pl++){if(near(chars[_pl],plateA,1.5))onA=true;if(near(chars[_pl],plateB,1.5))onB=true;} /* #55 Index-Loop statt some() (kein Closure-GC/Frame) */
     plateA.material.emissiveIntensity=onA?0.9:0.25;plateB.material.emissiveIntensity=onB?0.9:0.25;
     if(onA&&!_pOnA)sfx(90,0.16,"sine",0.06,60);if(onB&&!_pOnB)sfx(90,0.16,"sine",0.06,60);_pOnA=onA;_pOnB=onB; /* #29 Platten-Thunk auf Steige-Flanke */
-    if((onA!==onB)&&!taughtHalf&&!gate1.userData.open){taughtHalf=true;hint(NETON?"⚖️ 1/2 — der andere auf die zweite Platte!":"⚖️ 1/2! Figur stehen lassen · 🔁 · zweite Platte",3600);sfx(500,0.1,"triangle",0.04);}
-    if(!gate1.userData.open){stuck1+=dt;if(stuck1>9){stuck1=-8;hint(NETON?"⚖️ Beide Platten GLEICHZEITIG — jeder auf eine!":"⚖️ Beide Platten GLEICHZEITIG: eine Figur draufstellen, 🔁, andere Platte",4200);}}
-    if(onA&&onB&&!gate1.userData.open){openGate(gate1,"⚖️ Beide Platten gedrückt — Tor 1 öffnet sich!");room=2;updHud();
-      hint("🔥 Ember (✋ nah an den Ranken) · 💧 Aqua (✋ an der Pflanze) — jede Figur ihre Kraft!",4600);}
+    if((onA!==onB)&&!taughtHalf&&!gate1.userData.open){taughtHalf=true;sfx(500,0.1,"triangle",0.04);}
+    if(!gate1.userData.open){stuck1+=dt;if(stuck1>9){stuck1=-8;hint(NETON?"Beide Platten gleichzeitig: jeder auf eine.":"Beide Platten gleichzeitig: eine Figur draufstellen, ⇄, dann die andere.",4200);}}
+    if(onA&&onB&&!gate1.userData.open){openGate(gate1,"Beide Platten gedrückt: das Tor öffnet sich!");room=2;updHud();
+      hint("Ember verbrennt die Ranken, Aqua giesst die Pflanze.",4200);}
     /* Raum 2: beide Hebel */
-    if(lever.userData.pulled&&lever2.userData.pulled&&!gate2.userData.open){openGate(gate2,"⚙️ Beide Hebel — Tor 2 öffnet sich!");room=3;updHud();
-      hint("⚡ Schlagt BEIDE Schalter fast gleichzeitig!",4200);}
+    if(lever.userData.pulled&&lever2.userData.pulled&&!gate2.userData.open){openGate(gate2,"Beide Hebel gezogen: das Tor öffnet sich!");room=3;updHud();
+      hint("Beide Schalter fast gleichzeitig. Zählt 3, 2, 1.",4200);}
     /* Raum 3: Gleichklang */
     if(syncA.userData.t>0){syncA.userData.t-=dt;var sa=Math.max(0,syncA.userData.t/1.2);syncA.material.emissiveIntensity=0.5+sa;syncA.userData.ring.material.opacity=sa>0?0.8:0;syncA.userData.ring.scale.setScalar(sa||0.001);if(syncA.userData.t<=0){syncA.material.emissiveIntensity=0.5;if(!gate3.userData.open)sfx(300,0.25,"sawtooth",0.03,90);}}
     if(syncB.userData.t>0){syncB.userData.t-=dt;var sb=Math.max(0,syncB.userData.t/1.2);syncB.material.emissiveIntensity=0.5+sb;syncB.userData.ring.material.opacity=sb>0?0.8:0;syncB.userData.ring.scale.setScalar(sb||0.001);if(syncB.userData.t<=0){syncB.material.emissiveIntensity=0.5;if(!gate3.userData.open)sfx(300,0.25,"sawtooth",0.03,90);}}
-    if(((syncA.userData.t>0)!==(syncB.userData.t>0))&&!gate3.userData.open&&!won){var _pr=performance.now();if(_pr-(window._syncPromptT||0)>1500){window._syncPromptT=_pr;hint(NETON?"⚡ JETZT — der andere auf den zweiten Schalter!":"⚡ Schnell die andere Figur (🔁) auf den zweiten Schalter!",1400);}}
-    if(syncA.userData.t>0&&syncB.userData.t>0&&!gate3.userData.open){openGate(gate3,"⚡ GLEICHKLANG! Tor 3 fällt!");room=4;updHud();
-      hint(NETON?"👁️ Der Wächter erwacht! Einer auf die Schattenplatte — der andere rennt vorbei. Dahinter liegt die dritte Platte: dann tauschen!":"👁️ Wächter! Eine Figur auf die Schattenplatte, 🔁, mit der anderen vorbeirennen — hinter dem Wächter liegt die dritte Platte zum Tauschen.",6000);}
+    if(((syncA.userData.t>0)!==(syncB.userData.t>0))&&!gate3.userData.open&&!won){var _pr=performance.now();if(_pr-(window._syncPromptT||0)>1500){window._syncPromptT=_pr;hint(NETON?"Jetzt der andere Schalter!":"Schnell ⇄ und Aktion am anderen Schalter!",1400);}}
+    if(syncA.userData.t>0&&syncB.userData.t>0&&!gate3.userData.open){openGate(gate3,"Gleichklang! Das Tor fällt.");room=4;updHud();
+      hint(NETON?"Der Wächter erwacht. Einer hält die violette Platte, der andere läuft vorbei. Dahinter tauscht ihr.":"Der Wächter erwacht. Eine Figur auf die violette Platte, ⇄, mit der anderen vorbeilaufen. Dahinter tauschen.",6000);}
     /* ---------- Raum 4: Das Auge des Waechters ---------- */
     for(var _hc=0;_hc<2;_hc++){if(chars[_hc].hitCd>0)chars[_hc].hitCd-=dt;}   /* Cooldown IMMER abbauen, auch waehrend geblendet */
     if(gate3.userData.open&&!won){
@@ -721,7 +777,7 @@ function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame)
       beamFloor.material.opacity=bl?0.12:(0.42+Math.sin(t*7)*0.07);
       eye.material.emissive.setHex(bl?0x2a60c0:0xff8a30);
       eye.material.color.setHex(bl?0x9ac0ff:0xffe0a0);
-      if(bl&&!_blWas){sfx(240,0.3,"sine",0.05,140);hint("😵 Der Wächter ist abgelenkt — JETZT laufen!",2000);}
+      if(bl&&!_blWas){sfx(240,0.3,"sine",0.05,140);if(!near(chars[NETON?mySlot:active],bl,1.7))hint("Der Wächter schaut weg. Lauf!",2000);}
       _blWas=!!bl;
       /* Treffer: nur die EIGENE Figur pruefen (im Koop rechnet jeder Client seine selbst,
          sonst ueberschreibt die naechste pos-Nachricht den Rueckwurf sofort wieder). */
@@ -737,10 +793,10 @@ function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame)
             _h.hitCd=1.5;_h.x=(_h===chars[0])?-3.2:3.2;_h.z=-66.2;
             if(NETON&&net&&_h===chars[mySlot])try{net.sendFast({t:"pos",x:+_h.x.toFixed(2),z:+_h.z.toFixed(2)});}catch(e){}
             shake=0.55;sfx(120,0.42,"sawtooth",0.07,50);spark(_h.x,1.3,_h.z,0xff5a30,16);
-            hint("👁️ Erwischt! Einer muss auf eine Schattenplatte — dann schaut der Wächter weg.",3400);}}
+            hint("Erwischt! Der Wächter schaut erst weg, wenn jemand auf einer violetten Platte steht.",3400);}}
       }
       if(altF.userData.lit&&altW.userData.lit&&!gate4.userData.open)
-        openGate(gate4,"🔥💧 Beide Altäre lodern — das Herz des Tempels öffnet sich!");
+        openGate(gate4,"Beide Altäre brennen: das Herz des Tempels öffnet sich!");
     }
     if(altFlame.visible){altFlame.scale.set(1+Math.sin(t*11)*0.14,1+Math.sin(t*9)*0.2,1+Math.cos(t*11)*0.14);altFlame.rotation.y+=dt*2.6;}
     if(altWater.visible)altWater.position.y=2.28+Math.sin(t*2.2)*0.05;
@@ -763,7 +819,7 @@ function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame)
     lookFx+=(fx-lookFx)*Math.min(1,dt*5);lookFz+=(fz-lookFz)*Math.min(1,dt*5); /* #16 weicher Fokus-Lerp (kein harter lookAt-Sprung beim 🔁) */
     if(reducedMotion)shake=0;if(shake>0){shake=Math.max(0,shake-dt*1.6);camera.position.x+=(Math.random()-0.5)*shake*1.1;camera.position.y+=(Math.random()-0.5)*shake*1.1;} /* #54 abklingender Punch */
     camera.lookAt(lookFx,0.8,lookFz-2);
-    if(running&&!won)document.getElementById('clock').textContent='⏱️ '+((now-t0)/1000|0)+'s';
+    if(running&&!won){var sek=(now-t0)/1000|0;writeText("clock",(sek/60|0)+":"+("0"+sek%60).slice(-2));}
     partnerArrow();playerLabels();objectiveT-=dt;if(objectiveT<=0){objectiveT=.15;updObjectives();} /* 7 HUD-Aktualisierungen/s reichen. */
   } else if(won&&celebrate){ /* #15 Sieg-Feier: Figuren hüpfen, Kamera läuft weiter */
     celebrate+=dt;
@@ -776,7 +832,7 @@ function frame(now){if(wechselBeendet)return;_rafId=requestAnimationFrame(frame)
     lookFx+=(_fx2-lookFx)*Math.min(1,dt*3);lookFz+=(_fz2-lookFz)*Math.min(1,dt*3);
     camera.lookAt(lookFx,1.0,lookFz-1);
   }
-  if(annT>0){annT-=dt;if(annT<=0){document.getElementById("announce").style.opacity=0;document.getElementById("announce").hidden=true;document.getElementById("objective").classList.remove("announcing");}}
+  if(annT>0){annT-=dt;if(annT<=0){document.getElementById("announce").hidden=true;meldungStand();}}
   renderer.render(scene,camera);}
 _rafId=requestAnimationFrame(frame);
 addEventListener("pagehide",function(){try{cancelAnimationFrame(_rafId);}catch(e){}try{stopAmbient();}catch(e){}try{if(net)net.close();}catch(e){}try{if(AC&&AC.close)AC.close();}catch(e){}try{renderer.dispose();}catch(e){}}); /* sauberes Teardown */
@@ -789,7 +845,7 @@ window.__zs={state:function(){return {room:room,gems:gemN,won:won,result:finalRe
   tp:function(slot,x,z){chars[slot].x=x;chars[slot].z=z;},act:function(slot){doAct(true,slot);},swap:doSwap};
 })();
 </script>
-<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html">Suche</a>
+<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html" style="color:inherit;text-decoration:none">Suche</a> ·
 <a href="/impressum.html" style="color:inherit;text-decoration:none">Impressum</a> · <a href="/datenschutz.html" style="color:inherit;text-decoration:none">Datenschutz</a></div>
 </body>
 </html>

@@ -5,7 +5,7 @@ const R=require('../../js/minispiele-mix/core.js');
 const base=process.env.MIX_BASE||'http://127.0.0.1:8184',out=process.env.MIX_OUT||'/tmp/mix-arena-embedded';
 const geometry={'drei-gewinnt':'#board','vier-gewinnt':'#board',memory:'#board',elfmeter:'#cv','hoch-tief':'.cardrow',simon:'#board','quiz-buzzer':'#game',pong:'#cv','stapel-turm':'#cv'};
 const checks=[],errors=[];function check(name,ok,extra){checks.push({name,ok:!!ok,...extra});assert(ok,name);}
-(async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:'/tmp/aban-browsers/chromium-1255/chrome-linux64/chrome',args:['--no-sandbox']});
+(async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.PW_CHROME,args:['--no-sandbox']});
 try{
  const c=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
  for(const size of [{width:390,height:844},{width:640,height:360}]){

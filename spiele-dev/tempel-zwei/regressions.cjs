@@ -32,14 +32,14 @@ const fs = require("node:fs");
       );
       await p.waitForFunction(() => window.__zs);
     }
-    if (baseline) await a.locator("details").evaluate((e) => (e.open = true));
+    await a.locator("details").evaluate((e) => (e.open = true));
     await a.click("#tHostBtn");
     const code = baseline
       ? (await a.locator("#coopStatus").innerText()).match(
           /Raum-Code: ([A-Z]{4})/,
         )[1]
       : await a.locator("#inviteCode").innerText();
-    if (baseline) await b.locator("details").evaluate((e) => (e.open = true));
+    await b.locator("details").evaluate((e) => (e.open = true));
     await b.fill("#tCode", code);
     await b.click("#tJoinBtn");
     for (const p of [a, b])

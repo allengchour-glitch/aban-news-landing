@@ -22,10 +22,36 @@
 #profileDialog::backdrop{background:#050819cc;backdrop-filter:blur(5px)}
 #profileTitle{font:bold 28px Georgia;margin:4px 0 20px}
 #closeProfile{float:right;width:44px;font-size:26px;margin:-10px}
-#profileInput,#joinArcade,#localProfile{display:block;width:100%;border-radius:12px;margin-top:10px;font:inherit;padding:12px}
+#profileInput,#profileSave{display:block;width:100%;border-radius:12px;margin-top:10px;font:inherit;padding:12px}
 #profileInput{border:1px solid #656d88;background:#101629;color:white}
 #profileForm p{font-size:14px;color:#c8cce0;line-height:1.55}
 #profileForm #profileError{color:#ffc295}
-#profileForm #joinArcade{background:#86eadc;color:#101629;font-weight:750}
+#profileForm #profileSave{background:#86eadc;color:#101629;font-weight:750;min-height:48px}
+#profileForm .teilen{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;cursor:pointer}
+#profileForm .teilen input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#86eadc}
+#profileForm .teilen small{display:block;font-size:13.5px;line-height:1.45;margin-top:2px}
 #profileForm button:disabled{opacity:.55;cursor:wait}
 @media(max-width:400px){#pName{gap:7px}#pName svg{display:none}#playerIcon{width:36px;height:36px}#rosterBtn{font-size:13px}}
+.players [hidden]{display:none!important}
+
+/* Zu zweit: ein Knopf, danach finden sich beide Geräte von selbst (js/arcade-team.js) */
+.team{border-top:1px solid #ffffff1c;padding:13px 14px 14px;display:flex;flex-wrap:wrap;gap:11px 18px;align-items:center;justify-content:space-between}
+.team-text{flex:1 1 240px;min-width:0}
+.team-text strong{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.team-text strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#888fa1;margin-right:9px;vertical-align:1px}
+.team[data-stand="da"] .team-text strong::before{background:#73f4cd;box-shadow:0 0 10px #66ffcc99}
+.team:is([data-stand="suche"],[data-stand="einladung"],[data-stand="kurz"]) .team-text strong::before{background:#ffcf83;animation:teamPuls .9s ease-in-out infinite alternate}
+@keyframes teamPuls{to{opacity:.3}}
+.team-text p{margin:0;color:#c8cce0;font-size:14.5px;line-height:1.45}
+.team-text strong+p{margin-top:3px}
+.team-knoepfe{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.players .team button{border-radius:14px;padding:10px 4px}
+.players .team .haupt,.players .team-name button{background:#ffcf83;color:#231a2b;font-weight:750;padding:11px 20px;min-height:48px}
+.players .team .haupt:hover,.players .team-name button:hover{background:#ffdca6;color:#231a2b}
+.players .team .leise{color:#b9bdd4;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.team-name{display:flex;gap:8px;flex:1 1 260px}
+.team-name input{flex:1;min-width:0;border:1px solid #656d88;border-radius:14px;background:#101629;color:#fff;font:inherit;font-size:16px;padding:11px 14px}
+.team-qr{flex:none;width:min(220px,70vw);height:auto;border-radius:12px;image-rendering:pixelated;margin-top:6px}
+.zu-zweit .library a.zwei .tag::before{content:"Startet bei euch beiden · ";color:#73f4cd}
+@media(max-width:560px){.team[data-stand="allein"] .team-knoepfe,.team[data-stand="allein"] .haupt{width:100%}}
+@media(prefers-reduced-motion:reduce){.team-text strong::before{animation:none!important}}
