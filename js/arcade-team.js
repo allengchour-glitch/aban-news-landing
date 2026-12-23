@@ -11,9 +11,9 @@
   const NUMMER = /^[a-z0-9]{20}$/;
   const SKRIPTE = [
     "/js/vendor/peerjs.min.js",
-    "/js/mp.js?v=duo2",
+    "/js/mp.js?v=duo3",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
-    "/js/koop-wechsel.js?v=4",
+    "/js/koop-wechsel.js?v=5",
   ];
   const SPIELE = [
     [/^\/lebenspfad(\.html)?$/, "lebenspfad"],
@@ -65,6 +65,7 @@
     gefragt = false,
     umzug = false, // beide wechseln gerade in den neuen Raum
     umzugUhr,
+    wand = 0, // bis dann gilt: Partner da, aber die Netze lassen keinen direkten Weg zu
     stand = "",
     hinweis = "", // einmalige Meldung
     notiz = "", // bleibt stehen, bis sich der Stand ändert
@@ -153,7 +154,7 @@
       if (m.op === "hallo" && !begruesst) {
         // Erst die Antwort zählt: ein belegter Raum nimmt kurz an und legt wieder auf.
         begruesst = da = true;
-        versuche = 0;
+        versuche = wand = 0;
         clearTimeout(uhr);
         if (id === team.id) sichern({ ...team, altOffen: undefined });
       }
@@ -173,6 +174,10 @@
         const bis = Date.now() + Math.min(300, 45 * 2 ** versuche++) * 1000;
         let ohne = 0;
         const wache = () => {
+          if (s._netzFehler > 1 && wand < Date.now()) {
+            wand = Date.now() + 120000;
+            zeige("netzwand");
+          }
           ohne = s._peer?.disconnected ? ohne + 1 : 0;
           if (ohne > 1) return suche(schritt); // Vermittler weg: neu anmelden, notfalls beim zweiten
           if (Date.now() > bis) return suche(schritt + 1);
@@ -192,14 +197,16 @@
           return weiter(0, 700);
         }
         versuche++;
-        if (versuche >= folge.length) zeige(navigator.onLine === false ? "netz" : warteStand());
+        if (s._netz) wand = Date.now() + 120000;
+        if (s._netz || versuche >= folge.length) zeige(navigator.onLine === false ? "netz" : warteStand());
         weiter(schritt + 1, Math.min(versuche > 20 ? 20000 : 5000, 150 * 2 ** versuche) * (0.7 + Math.random() * 0.6));
       }
     };
     s.onStatus(melde);
     if (s.status === "closed") melde("closed");
   }
-  const warteStand = () => (team.rolle === "a" && !team.gesehen ? "einladung" : "weg");
+  const warteStand = () =>
+    wand > Date.now() ? "netzwand" : team.rolle === "a" && !team.gesehen ? "einladung" : "weg";
 
   /* ---------- Nachrichten zwischen den zwei Spieleseiten ---------- */
   const sage = (op, mehr) => sitzung?.send({ t: "__team", op, ...mehr });
@@ -462,6 +469,10 @@
       ],
       da: ["Mit " + (team?.name || "deinem Partner") + " verbunden", "Tippt ein Spiel an, es startet bei euch beiden."],
       kurz: [n + " ist kurz weg", "Ich verbinde euch wieder."],
+      netzwand: [
+        n + " ist da, aber eure Netze passen nicht zusammen",
+        "Geht beide ins gleiche WLAN, dann klappt es von selbst.",
+      ],
       tab: ["In einem anderen Tab offen", "Schliess den anderen Tab, dann geht es hier weiter."],
       netz: ["Keine Verbindung", "Prüfe dein Internet. Ich versuche es weiter."],
       frage: [
@@ -493,7 +504,7 @@
       );
     if (bild === "weg") teile.push(knopf("Bescheid sagen", einladen, "haupt"));
     if (bild === "da" && !ich()) teile.push(namensfeld());
-    if (["weg", "da", "kurz", "netz"].includes(bild)) teile.push(knopf("Team lösen", () => abschied(true), "leise"));
+    if (["weg", "da", "kurz", "netz", "netzwand"].includes(bild)) teile.push(knopf("Team lösen", () => abschied(true), "leise"));
     if (qrOffen) teile.push(qr());
     tun.replaceChildren(...teile);
     if (!texte.isConnected) box.replaceChildren(texte, tun);
@@ -503,7 +514,10 @@
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && team && !da && Date.now() - letzter > 1500) start();
   });
-  addEventListener("online", () => team && !da && start());
+  addEventListener("online", () => {
+    wand = 0; // neues Netz, neuer Versuch
+    if (team && !da) start();
+  });
   addEventListener("pagehide", trennen);
   addEventListener("pageshow", (e) => {
     if (e.persisted && team) start();

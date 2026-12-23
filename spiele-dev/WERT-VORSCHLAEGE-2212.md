@@ -24,9 +24,10 @@ Code gegengesucht, damit nichts vorgeschlagen wird, das es schon gibt.
 
 Am nächsten dran sind nach meinem Urteil Coast Rush, Rift Rush und Lebenspfad.
 
-## Zuerst: vier Bedienfehler, die live sind
+## Vier Bedienfehler: gefunden am 22.12., behoben mit PR #3547
 
-Jeder ist mit einem echten Tipp ausgelöst, lokal und auf abannews.com.
+Jeder war mit einem echten Tipp ausgelöst, lokal und auf abannews.com. Bis der PR auf der Webseite ist, sind
+sie dort noch zu sehen. Als fünfter kam der Online-Knopf im Maulwurf dazu.
 
 | Spiel | Was passiert | Ursache |
 |---|---|---|
@@ -58,7 +59,7 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
 
 ### Rift Rush
 - **Da ist:** 36 Helden, 8 Arenen, Training, Befehlsliste, Rangliste, online.
-- **Stört heute:** Der Bedienfehler oben. Die Arena füllt quer 52 % des Bilds, hoch 26 %. Im ersten
+- **Stört heute:** Die Arena füllt quer 52 % des Bilds, hoch 26 %. Im ersten
   Kampf erscheint kein Hilfetext.
 - **Ausbau:** Arena über die ganze Höhe, 693 × 390 statt 552 × 311 Pixel. Die Figuren werden damit
   ein Viertel grösser, die Knöpfe liegen darüber. Dazu drei Übungskämpfe von je einer Minute.
@@ -88,7 +89,7 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
 
 ### Neon Realm
 - **Da ist:** vier Zonen, Quests, Beute mit Seltenheitsstufen, Endboss, Siegbild.
-- **Stört heute:** Der Bedienfehler oben. Der Startknopf liegt quer und hoch ausserhalb des Bilds. Die
+- **Stört heute:** Der Startknopf liegt quer und hoch ausserhalb des Bilds. Die
   Startseite erklärt am Handy Tasten wie WASD und SHIFT.
 - **Ausbau:** Handy-Bedienung aufräumen. Nach dem Sieg ein zweiter Durchgang mit stärkeren Gegnern
   und neuer Beute.
@@ -113,7 +114,7 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
 
 ### Neon Jump
 - **Da ist:** drei Level, Münzen, Lichtschienen, Koop zu zweit an einer Tastatur.
-- **Stört heute:** Der Bedienfehler oben. Nach drei Leveln ist Schluss.
+- **Stört heute:** Nach drei Leveln ist Schluss.
 - **Ausbau:** zwölf Level. Danach ein Baukasten: eigenes Level bauen und als Link verschicken.
 
 ### Prisma Rallye
@@ -139,7 +140,7 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
 ### Mix Arena mit den zwanzig Minispielen
 - **Da ist:** Runden mit 3, 5 oder 7 Disziplinen, Gesamtsieger, online.
 - **Stört heute:** Keins der zwanzig Spiele hat einen Computergegner. Wer allein kommt, hat niemanden,
-  gegen den er spielen kann. Dazu der Bedienfehler oben.
+  gegen den er spielen kann.
 - **Ausbau:** Computergegner für alle zwanzig. Einzeln wird keins davon 100 Franken wert sein, das
   Paket schon eher.
 
@@ -160,7 +161,7 @@ Archiviert, darum kein Vorschlag: [TRAUMHAUS-ARCHIV.md](TRAUMHAUS-ARCHIV.md).
 
 ## Reihenfolge
 
-1. Die vier Bedienfehler. Kleine Eingriffe an Stellen, die man beim Spielen ständig antippt.
+1. ~~Die vier Bedienfehler.~~ Behoben mit PR #3547.
 2. Wort des Tages und Wortbrücke. Dort sagt das Spiel zu richtigen Antworten «falsch».
 3. Computergegner für die Minispiele. Eine Arbeit, zwanzig Spiele.
 

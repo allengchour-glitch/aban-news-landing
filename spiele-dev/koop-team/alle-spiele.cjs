@@ -2,11 +2,12 @@
 //   node spiele-dev/koop-team/alle-spiele.cjs             alle Spiele, vier Paare zugleich
 //   SPIELE=flug,memory node …/alle-spiele.cjs             nur diese
 //   BILDER=/tmp/bilder node …/alle-spiele.cjs             dazu je Gerät ein Bild
+//   ECHT=1 BASIS=https://abannews.com node …              die Live-Seite über die echten Vermittler
 const fs = require("node:fs");
 const path = require("node:path");
 const { starten } = require("./server.cjs");
 const { starteBrowser, paar } = require("./geraet.cjs");
-const GROSS = ["traumhaus", "flug", "dungeon", "survivor", "tempel", "lebenspfad"];
+const GROSS = ["traumhaus", "flug", "dungeon", "survivor", "tempel", "zusammen", "lebenspfad"];
 const BILDER = process.env.BILDER;
 
 function minispiele() {
@@ -29,6 +30,11 @@ async function spiele({ a, b, reihe, meldung }) {
       // Manche Spiele schicken erst beim ersten Zug etwas: dann bleibt die Zahl auf 0.
       await a.p.waitForTimeout(2000);
       const post = [(await a.spielpost()) - vorher[0], (await b.spielpost()) - vorher[1]];
+      // Was nur ohne Partner Sinn hat, ist im gemeinsamen Spiel weg.
+      for (const g of [a, b]) {
+        const offen = await g.rahmen().evaluate(() => [...document.querySelectorAll("[data-zweit]")].filter((e) => getComputedStyle(e).display !== "none").length);
+        if (offen) throw Error(offen + " Stellen mit data-zweit sind sichtbar");
+      }
       if (BILDER)
         for (const g of [a, b]) await g.p.screenshot({ path: path.join(BILDER, `${key}-${g === a ? "a" : "b"}.png`) });
       await partner.p.goBack(); // «Zurück» am Handy des anderen
@@ -60,7 +66,7 @@ async function spiele({ a, b, reihe, meldung }) {
     Array.from({ length: Math.min(zahl, Number(process.env.ZUGLEICH) || 4) }, async () => {
       while (reihe.length) {
         const server = await starten();
-        const { a, b } = await paar(browser, server.url);
+        const { a, b } = await paar(browser, process.env.BASIS || server.url);
         await spiele({ a, b, reihe, meldung });
         const fehler = [...a.fehler, ...b.fehler];
         if (fehler.length) meldung("Seitenfehler", false, JSON.stringify(fehler).slice(0, 600));

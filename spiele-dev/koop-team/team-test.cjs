@@ -2,6 +2,7 @@
 // eigener Vermittler auf diesem Rechner, keine Verbindung nach aussen.
 //   node spiele-dev/koop-team/team-test.cjs            alle Fälle, vier zugleich
 //   FALL=neuladen,link node …/team-test.cjs            nur diese
+//   ECHT=1 BASIS=https://abannews.com node …           die Live-Seite über die echten Vermittler
 const { starten } = require("./server.cjs");
 const { starteBrowser, geraet, paar } = require("./geraet.cjs");
 const assert = require("node:assert/strict");
@@ -195,6 +196,50 @@ const FAELLE = {
     }
     return [a, b];
   },
+  async nochmal({ browser, url, sag }) {
+    // «Nochmal» im Spiel oder ein Neuladen des Spiels: beide landen von selbst in derselben neuen Runde.
+    const { a, b } = await paar(browser, url);
+    await a.starte("memory");
+    await Promise.all([a.bisSpiel("memory"), b.bisSpiel("memory")]);
+    const runde = (g) => g.rahmen()?.url() || "";
+    const neueRunde = async (was, tun) => {
+      const alt = runde(a);
+      assert.equal(runde(b), alt);
+      const t = Date.now();
+      await tun();
+      while (runde(a) === alt || runde(a) !== runde(b) || (await a.spiel()) !== "memory" || (await b.spiel()) !== "memory") {
+        assert.ok(Date.now() - t < 15000, was + ": keine gemeinsame neue Runde");
+        await pause(100);
+      }
+      sag(`${was}: nach ${Date.now() - t} ms in der neuen Runde`);
+      assert.deepEqual([await a.stand(), await b.stand()], ["da", "da"]);
+    };
+    const bitte = (g) => g.rahmen().evaluate(() => parent.postMessage("nochmal", location.origin));
+    await neueRunde("Gast tippt «Nochmal»", async () => {
+      await bitte(b);
+      await a.p.waitForFunction(() => /Tom will nochmal spielen/.test(document.getElementById("koopWechsel").shadowRoot.querySelector("dialog").innerText), null, { timeout: 5000 });
+    });
+    // Ist einer schneller, ist der Rahmen des anderen beim Tippen schon weg: auch das ist ein gültiger Ablauf.
+    await neueRunde("beide tippen zugleich", () => Promise.allSettled([bitte(a), bitte(b)]));
+    await pause(5200); // davor gilt ein Neuladen als Fehler des Spiels
+    await neueRunde("Spiel lädt sich neu", () => a.rahmen().evaluate(() => location.reload()));
+    // Lädt es sich gleich nach dem Start neu, gehen beide in die Auswahl statt im Kreis.
+    await a.rahmen().evaluate(() => location.reload());
+    await Promise.all([a.bisSpiel("", 10000), b.bisSpiel("", 10000)]);
+    await pause(1500);
+    assert.deepEqual([await a.spiel(), await b.spiel()], ["", ""]);
+    // Verlässt das Spiel seine Seite (Knopf «‹ Spiele»), ist es keine neue Runde: beide in die Auswahl.
+    await a.starte("memory");
+    await Promise.all([a.bisSpiel("memory"), b.bisSpiel("memory")]);
+    await pause(5200);
+    await b.rahmen().evaluate(() => void (location.href = "/spiele.html"));
+    await Promise.all([a.bisSpiel("", 10000), b.bisSpiel("", 10000)]);
+    await pause(4500); // länger als der Countdown einer neuen Runde
+    assert.deepEqual([await a.spiel(), await b.spiel(), await a.stand(), await b.stand()], ["", "", "da", "da"]);
+    // Der Browser meldet dabei, dass die Spieleseite nicht in einen Rahmen darf (_headers). Das ist gewollt.
+    b.fehler.splice(0, b.fehler.length, ...b.fehler.filter((f) => !/frame-ancestors|'localStorage' property/.test(f)));
+    return [a, b];
+  },
   async zweiterTab({ browser, url }) {
     const { a, b } = await paar(browser, url);
     const erster = a.p;
@@ -274,6 +319,27 @@ const FAELLE = {
     await a.p.waitForFunction(() => /Memory/.test(document.getElementById("team")?.innerText || ""));
     return [a];
   },
+  async netzwand({ browser, url, sag }) {
+    // B sitzt in einem Netz ohne direkten Weg. Beide erfahren den Grund, und nach dem Netzwechsel klappt es von selbst.
+    const a = await geraet(browser, url, "Mia");
+    await a.seite();
+    await a.p.locator("#team .haupt").tap();
+    await a.bis("einladung");
+    const link = await a.p.evaluate(() => window.__geteilt.url);
+    const b = await geraet(browser, url, "Tom", { dicht: true });
+    const t = Date.now();
+    await b.seite(link.slice(url.length));
+    await b.bis("netzwand", 40000);
+    sag(`kein direkter Weg: B weiss es nach ${Date.now() - t} ms`);
+    assert.match(await b.text(), /Mia ist da, aber eure Netze passen nicht zusammen/);
+    await a.bis("netzwand", 60000);
+    sag(`A weiss es nach ${Date.now() - t} ms`);
+    await b.p.evaluate(() => (window.__dicht = false));
+    const t2 = Date.now();
+    await Promise.all([a.bis("da", 60000), b.bis("da", 60000)]);
+    sag(`Netz gewechselt: nach ${Date.now() - t2} ms verbunden`);
+    return [a, b];
+  },
   async vermittlerWeg({ browser, url, server, sag }) {
     // Der erste Vermittler fällt aus, während A wartet: beide finden sich trotzdem.
     const a = await geraet(browser, url, "Mia");
@@ -294,7 +360,9 @@ const FAELLE = {
 
 (async () => {
   const wahl = (process.env.FALL || "").split(",").filter(Boolean);
-  const namen = wahl.length ? wahl : Object.keys(FAELLE);
+  const basis = process.env.BASIS;
+  // Vermittler ausschalten und Netze sperren geht nur auf diesem Rechner.
+  const namen = wahl.length ? wahl : Object.keys(FAELLE).filter((n) => process.env.ECHT !== "1" || !["vermittlerWeg", "netzwand"].includes(n));
   const browser = await starteBrowser();
   let rot = 0;
   const reihe = [...namen];
@@ -305,7 +373,7 @@ const FAELLE = {
         notizen = [];
       const vorher = new Set(browser.contexts());
       try {
-        const geraete = await FAELLE[name]({ browser, url: server.url, server, sag: (x) => notizen.push(x) });
+        const geraete = await FAELLE[name]({ browser, url: basis || server.url, server, sag: (x) => notizen.push(x) });
         const fehler = geraete.flatMap((g) => g.fehler);
         assert.deepEqual(fehler, [], "Fehler auf der Seite");
         console.log(`ok   ${name} (${((Date.now() - t) / 1000).toFixed(1)} s)`);

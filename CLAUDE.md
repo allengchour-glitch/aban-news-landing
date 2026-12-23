@@ -13,8 +13,7 @@ Dieses Repo ist `aban-news-landing`, enthält aber mehrere Projekte.
 
 > 🏙️ **Traumhaus ist seit 22.12.2026 archiviert** (Besitzer: «traumhaus in archiv, simulation wird
 > besser aber noch ned fertig») — Stand, offene Punkte und Fallen: `spiele-dev/TRAUMHAUS-ARCHIV.md`.
-> Keine neue Runde ohne Rückfrage. Vorschläge für jedes Spiel und vier belegte Bedienfehler (Rift Rush,
-> Neon Jump, Neon Realm, Memory; live, noch offen): `spiele-dev/WERT-VORSCHLAEGE-2212.md`.
+> Keine neue Runde ohne Rückfrage. Vorschläge für jedes Spiel: `spiele-dev/WERT-VORSCHLAEGE-2212.md`.
 > **Neon Wildnis und Neon-Park sind ebenfalls archiviert** (Besitzer 22.12.: «neon wildnis löschen odrr
 > archivueren», «neon park archivieren»): `spiele-dev/WILDNIS-PARK-ARCHIV.md`.
 
@@ -112,6 +111,13 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-23 («neon wildnis löschen odrr archivueren», «neon park archivieren», «spiele, profil, coop spiele verbessern, nicht zu viele knöpfe sollte automatisch verbunden sein», «speichere alle stl nur»; Auslegungen meine, nicht bestätigt; PR #3547, Zweig `claude/spiele-archiv-2212`):**
+- **Zu zweit mit einem Link:** Auf `/spiele.html` gibt es statt vier Wegen (Raum, Code, Suche, Online-Seite) einen Knopf «Zu zweit spielen». Einmal den Link schicken, danach finden sich beide Geräte von selbst, in 27 Spielen, ohne Code. Module `js/arcade-team.js` (neu) und `js/koop-wechsel.js`, Anleitung und Fallen `spiele-dev/koop-team/README.md`. Ein Name gilt in allen Spielen. «Nochmal» startet die neue Runde bei beiden; im Dungeon wählt der Gastgeber am Rundenende die Ebene (vorher drei tote Knöpfe).
+- **Weniger Knöpfe am Handy (sichtbar mit gesetztem Namen, vorher → nachher, gleiche Zählweise):** Survivor 21 → 9, Tempel-Klassiker 14 → 9, Dungeon 12 → 11, Flug 12 → 10. Raumcode und Suche nach Fremden liegen in einer Klappe.
+- **Archiviert, umkehrbar:** Neon Wildnis und Neon-Park (`spiele-dev/WILDNIS-PARK-ARCHIV.md`); Jump, Rallye, Survivor, Realm und Dungeon öffnen wieder direkt. **STL:** zu allen 914 Modellen eine Datei in `models/stl/` (377 ergänzt), nichts gelöscht. Fünf Bedienfehler behoben (Rift Rush, Jump, Realm, Minispiele, Maulwurf).
+- **⚠️ Fund, betrifft alle Koop-Spiele:** Der Gratis-Umleitungsserver `openrelay.metered.ca` ist abgeschaltet (zwei DNS-Dienste nennen 192.0.2.1). Zwei Geräte hinter strengen Netzen, oft im Mobilfunk, finden sich darum nicht. Tote Einträge entfernt, die Spieleseite nennt jetzt den Grund. **Offen beim Besitzer:** Cloudflare TURN (erste 1 000 GB im Monat gratis, danach 0,05 Dollar je GB, braucht einen Schlüssel aus seinem Konto).
+- **GEMESSEN (zwei Browser, eigener Speicher, echtes WebRTC):** `team-test.cjs` 18 Fälle, `alle-spiele.cjs` 27 von 27 Spielen starten auf beiden Geräten und führen beide zurück; wieder verbunden nach 0,3 bis 0,8 s; über den echten Vermittler `0.peerjs.com` 2,1 s. **Ungemessen:** zwei echte Handys, verschiedene Netze, der zweite Vermittler `peerjs.92k.de` (von hier nicht erreichbar).
+- **Lehren:** (1) Ein Koop-Test auf einem Rechner findet einen toten Umleitungsserver nie: die Adressen der Hilfsserver einzeln auflösen. (2) Was beim Verbinden gesendet wird, bevor die andere Seite offen ist, geht verloren (1 von 24 Läufen): jeden Gruss beantworten. (3) Playwright `isDisabled()` meldet bei `<option>` falsch «nein»: `o.disabled` lesen. (4) Vorher-Zahlen mit derselben Zählung wie die Nachher-Zahlen messen: mein erster Vergleich zählte vorher auch Knöpfe in geschlossenen Klappen mit. (5) Zu zweit auch das Rundenende prüfen, nicht nur den Start: dort lagen zuletzt drei Fehler (Klassiker, Survivor, Dungeon).
 **📌 2026-12-22 Mitternacht («ja» auf meine Frage, ob Daniel bei den Schlagmustern zuhören soll; Zweig `claude/gitarre-muster-hoeren`; PR #3548 davor gemergt und live gemessen):**
 - **«Daniel hört zu»** im Akkordtrainer unter der Spielweise (nur bei Ein Schlag, Viertel, Achtel, Pop): zwei Takte mit Einzählen, Haken je Schlag, danach EIN Satz zum schwächsten Platz («Der Aufschlag auf «2 und» fehlt im zweiten Takt …»), Daniels vorhandene Aufnahmen 36 bis 40, Knopf mit langsamerem oder schnellerem Tempo.
 - **Bauweise:** Messung ist `Beatcheck` (neue Option `anzeige:{felder,takte}` für Pfeile und Akkordnamen), Urteil ist reine Rechnung in `Schlagmuster.urteil`. Liegt alles gleich weit daneben, sagt es «gleichmässig, aber rund x ms hinter dem Klick» (Bluetooth) statt zwölf Fehler. Schlag in der Lücke wird benannt.

@@ -1,14 +1,18 @@
 // Ein «Gerät» = eigener Browser-Kontext mit eigenem Speicher. Die Vermittlung läuft über server.cjs,
 // die Datenkanäle sind echtes WebRTC.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+// ECHT=1: über die echten Vermittler im Internet statt über server.cjs, zum Beispiel für die Live-Seite.
+const ECHT = process.env.ECHT === "1";
 const starteBrowser = () =>
   chromium.launch({
     executablePath: process.env.NEON_CHROME,
+    ...(ECHT && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: "127.0.0.1,localhost" } } : {}),
     args: ["--no-sandbox", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--disable-features=WebRtcHideLocalIpsWithMdns", "--autoplay-policy=no-user-gesture-required"],
   });
-async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielname = name } = {}) {
+async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielname = name, dicht = false } = {}) {
   const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe }, hasTouch: true, isMobile: true, locale: "de-CH" });
-  await kontext.addInitScript((spielname) => {
+  await kontext.addInitScript(({ spielname, echt, dicht }) => {
+    window.__dicht = dicht; // ein Netz, das keinen direkten Weg zulässt
     if (spielname && !localStorage.getItem("abanArcade")) localStorage.setItem("abanArcade", JSON.stringify({ name: spielname }));
     navigator.share = (d) => ((window.__geteilt = d), Promise.resolve());
     let Echt;
@@ -21,7 +25,7 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
       set(v) {
         Echt = class extends v {
           constructor(id, o) {
-            super(id, { ...o, host: location.hostname, port: +location.port, secure: false, path: "/m" + (o?.host === "peerjs.92k.de" ? 1 : 0) + "/", config: { iceServers: [] } });
+            super(id, echt ? o : { ...o, host: location.hostname, port: +location.port, secure: false, path: "/m" + (o?.host === "peerjs.92k.de" ? 1 : 0) + "/", config: { iceServers: [], iceTransportPolicy: window.__dicht ? "relay" : "all" } });
             this.on("connection", zaehlen);
           }
           connect(...a) {
@@ -32,7 +36,7 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
         };
       },
     });
-  }, spielname);
+  }, { spielname, echt: ECHT, dicht });
   const fehler = [];
   const g = {
     name,

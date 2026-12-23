@@ -360,9 +360,9 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js?v=duo2"></script>
+<script src="/js/mp.js?v=duo3"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=4"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/arcade-net.js?v=1"></script>
 <script>
 (function(){
@@ -375,14 +375,10 @@ function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
    (User-Report: 'Verbindung zum Server fehlgeschlagen' auf beiden Geraeten). Nach einem Server-Fehler
    merken wir uns den naechsten Broker — der naechste Versuch nutzt automatisch den Ersatz. */
 var PEER_BROKERS=[null,{host:"peerjs.92k.de",port:443,secure:true}];
-/* 🌐 ICE: STUN + öffentlicher TURN-Relay (wie js/mp.js) — OHNE das kam auf Handys (Mobilfunk/CGNAT)
-   die P2P-Datenverbindung oft NIE zustande („Raum antwortet nicht"), obwohl das Signaling lief. */
+/* 🌐 ICE wie in js/mp.js. Der Gratis-Umleitungsserver openrelay.metered.ca ist abgeschaltet (23.12.2026). */
 var PEER_ICE=[
   {urls:"stun:stun.l.google.com:19302"},
-  {urls:"stun:global.stun.twilio.com:3478"},
-  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+  {urls:"stun:global.stun.twilio.com:3478"}
 ];
 // Auch wenn der In-App-Browser das Speichern blockiert, gilt die Auswahl für diesen Tab.
 var peerBroker=lsGet("lp_broker")==="1"?1:0;

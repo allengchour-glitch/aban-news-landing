@@ -135,7 +135,7 @@
     addEventListener("resize", fit);
     if (zentrale) {
       addEventListener("popstate", zurueck);
-      addEventListener("message", miniZurueck);
+      addEventListener("message", ausDemSpiel);
     }
     const el = (s) => ui.querySelector(s),
       dialog = el("dialog"),
@@ -151,6 +151,7 @@
       verlust,
       hello,
       compatible = false,
+      zuletzt = {}, // welches Spiel wann zu Ende ging
       disposed = false;
     function send(op, token = id, key = game) {
       wire.send({ t: tag, op, id: token, key });
@@ -235,9 +236,9 @@
       }
     }
     tab.onclick = () => auswahl();
-    function arm() {
+    function arm(frist = 45000) {
       clearTimeout(timer);
-      timer = setTimeout(() => cancel("Zeit abgelaufen"), 45000);
+      timer = setTimeout(() => cancel("Zeit abgelaufen"), frist);
     }
     function propose(key) {
       const token =
@@ -266,7 +267,7 @@
         "Das Spiel lädt auf beiden Geräten …",
         "Abbrechen",
       );
-      arm();
+      arm(minis.has(o.key) ? 45000 : 120000); // grosse Spiele laden auf langsamen Handys lange
       const f = (o.frame = document.createElement("iframe"));
       f.title = games[o.key][0];
       f.allow = "autoplay; fullscreen";
@@ -276,8 +277,16 @@
       f.addEventListener("load", () => {
         // Die Tempel-Kampagne lädt dieses Modul nicht und meldet sich darum nicht selbst.
         if (!o.session) f.dispatchEvent(new Event("koopbereit"));
-        // Lädt sich ein Spiel selbst neu oder verlässt es seine Seite, ist die Runde für beide zu Ende.
-        else if (o.geladen && active === o) o.session.close();
+        // Lädt sich ein Spiel selbst neu, beginnt die Runde bei beiden neu. Verlässt es seine Seite, gehen beide in
+        // die Auswahl. Die Frist schützt vor Spielen, die sich gleich nach dem Start neu laden: endlose Runden.
+        else if (o.geladen && active === o) {
+          let seite = "";
+          try {
+            seite = f.contentWindow.location.pathname.replace(/\.html$/, "");
+          } catch {}
+          if (seite === path(o.key) && Date.now() - o.seit > 5000) nochmal();
+          else o.session.close();
+        }
         o.geladen = true;
       });
       f.addEventListener(
@@ -438,6 +447,7 @@
       game = o.key;
       id = o.id;
       active = o;
+      o.seit = Date.now();
       offer = null;
 
       o.frame.inert = false;
@@ -455,6 +465,7 @@
     function heim(note = "") {
       if (!active) return;
       const old = active;
+      zuletzt = { key: old.key, um: Date.now() };
       active = null;
       game = initial;
       id = "";
@@ -481,9 +492,16 @@
       send("leave");
       heim();
     }
-    function miniZurueck(e) {
-      if (active && e.data === "mini-back" && e.source === active.frame.contentWindow)
-        active.session.close();
+    function nochmal() {
+      const key = game;
+      active.session.close();
+      if (zentrale) vorschlag(key);
+    }
+    // Spiele im Rahmen melden «mini-back» für die Auswahl und «nochmal» für eine neue Runde.
+    function ausDemSpiel(e) {
+      if (!active || e.source !== active.frame.contentWindow) return;
+      if (e.data === "mini-back") active.session.close();
+      if (e.data === "nochmal") nochmal();
     }
     function leave() {
       if (disposed) return;
@@ -494,7 +512,7 @@
     function dispose() {
       disposed = true;
       removeEventListener("popstate", zurueck);
-      removeEventListener("message", miniZurueck);
+      removeEventListener("message", ausDemSpiel);
       clearTimeout(timer);
       clearTimeout(verlust);
       clearInterval(hello);
@@ -579,7 +597,8 @@
         if (zentrale && !active) {
           // In der Auswahl stört nichts: nach drei Sekunden geht es von selbst los.
           let rest = 3;
-          const text = () => wer() + " startet das Spiel. Los in " + rest + " …";
+          const wieder = zuletzt.key === m.key && Date.now() - zuletzt.um < 3000;
+          const text = () => wer() + (wieder ? " will nochmal spielen. Los in " : " startet das Spiel. Los in ") + rest + " …";
           screen(games[m.key][0], text(), "Nicht jetzt");
           option("Jetzt starten", los);
           const zaehler = setInterval(() => {

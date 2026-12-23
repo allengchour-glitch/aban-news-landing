@@ -103,9 +103,9 @@
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=1"></script>
-<script src="/js/mp.js?v=duo2"></script>
+<script src="/js/mp.js?v=duo3"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
-<script src="/js/koop-wechsel.js?v=4"></script>
+<script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/dungeon-trials/state.js?v=1c52bbf044bc"></script>
 <script src="/js/dungeon-trials/view.js?v=13b2c678b33b"></script>
 <script>
@@ -127,7 +127,8 @@ function trialAuthority(){return !NETON||!dnet||dnet.role==="host";}
 function trialSample(){return TR.sample(_dlv,trial.time+(!trialAuthority()&&trial.active?Math.min(0.2,Math.max(0,(performance.now()-trialRecv)/1000)):0),trial.active);}
 function trialBrief(){var e=document.getElementById("trialBrief");e.textContent=TR.definitions[_dlv].name+" — "+TR.definitions[_dlv].rule+(NG?" Meister: nur 3 Start-Herzen.":"");
   try{var record=TR.record(localStorage,_dlv,NG,!!NETON,0,0,false).value;if(record)e.textContent+=" Bestzeit "+Math.floor(record.time/60)+":"+("0"+Math.round(record.time%60)).slice(-2)+" · Bestscore "+record.score+" ("+(NETON?"Koop":"Solo")+").";}catch(e){}
-  document.querySelectorAll(".trial-levels button").forEach(function(b,i){b.setAttribute("aria-pressed",i===_dlv?"true":"false");b.disabled=NETON;});}
+  document.querySelectorAll(".trial-levels button").forEach(function(b,i){b.setAttribute("aria-pressed",i===_dlv?"true":"false");b.disabled=NETON&&!(trialAuthority()&&finish._done);b.style.display=NETON&&!trialAuthority()?"none":"";});
+  var cap=document.getElementById("levelCap");if(cap)cap.textContent=NETON&&!trialAuthority()?"Die Ebene wählt dein Mitspieler.":"Wähle deine Ebene:";}
 function navigateTrial(level,master){var u=location.pathname+"?lvl="+level+"&station=1"+(master?"&ng=1":"");
   if(STATION&&finish._done){stationPost({t:"stationRematch"});setTimeout(function(){location.href=u;},250);}else location.href=u;}
 var TOUCH=(navigator.maxTouchPoints>0)||matchMedia("(pointer:coarse)").matches;
@@ -138,10 +139,12 @@ if(STATION){var sb=document.getElementById("stationBack");sb.style.display="bloc
 if(!TOUCH){var _oc=document.getElementById("ovChips");if(_oc)_oc.innerHTML='<span class="chip">WASD laufen</span><span class="chip">LEER ×2 = Doppelsprung</span><span class="chip">E = zuschlagen</span><span class="chip">💎 Kristalle sammeln</span>';}
 /* 🏰 Level-Auswahl (3 Ebenen) im Startscreen */
 (function(){var ov=document.getElementById("ov"),sb=document.getElementById("startBtn");if(!ov||!sb)return;
-  var cap=document.createElement("div");cap.textContent="Wähle deine Ebene:";cap.style.cssText="color:#b8a8e0;font-weight:800;font-size:.9rem;margin-top:6px";
+  var cap=document.createElement("div");cap.id="levelCap";cap.textContent="Wähle deine Ebene:";cap.style.cssText="color:#b8a8e0;font-weight:800;font-size:.9rem;margin-top:6px";
   var row=document.createElement("div");row.className="trial-levels";
   DLEVELS.forEach(function(L,i){var b=document.createElement("button");b.textContent=L.name;b.type="button";
-    b.onclick=function(){if(i===_dlv||NETON)return;try{localStorage.setItem("nd_level",""+i);}catch(e){}navigateTrial(i,NG);};
+    b.onclick=function(){if(i===_dlv||NETON&&!(trialAuthority()&&finish._done))return;try{localStorage.setItem("nd_level",""+i);}catch(e){}
+      if(NETON){applyTrialLevel(i,NG);return;} // gilt ab der nächsten Runde, der Gast bekommt sie mit trialConfig
+      navigateTrial(i,NG);};
     row.appendChild(b);});
   ov.insertBefore(cap,sb);ov.insertBefore(row,sb);trialBrief();})();
 
@@ -696,7 +699,7 @@ function finish(win){if(finish._done)return;finish._done=true;running=false;tria
   var timeLine=" · "+TR.definitions[_dlv].name+" · "+(trialOnline?"Koop":"Solo")+(NG?" · Meister":"")+" · ⏱️ "+fmt(runT)+(isBest?' · 🏆 NEUE BESTZEIT!':(best?' · Best '+fmt(best):""));
   ov.querySelector("p").textContent="💎 "+gemN+" Kristalle · ❤️ "+Math.max(0,hearts)+" übrig · Score "+score+timeLine;
   var sb=document.getElementById("startBtn");sb.textContent=NETON?"Nochmal zusammen ▶":"Nochmal auf dieser Ebene ▶";sb.onclick=trialRetryRequest;
-  document.getElementById("ovChips").textContent=TR.definitions[_dlv].rule;
+  document.getElementById("ovChips").textContent="";
   document.querySelectorAll("[data-zweit]").forEach(function(e){e.style.display="none";});
   trialBrief();
   var box=sb.parentNode;
@@ -835,7 +838,7 @@ window.__nd={state:function(){return {px:px,py:py,pz:pz,hearts:hearts,gems:gemN,
     NETON=false;remote.on=false;return out;}};
 })();
 </script>
-<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html">Suche</a>
+<div id="aban-recht" style="position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1.5 system-ui,sans-serif;opacity:.45;pointer-events:auto;background:rgba(0,0,0,.35);color:#fff;padding:2px 7px;border-radius:8px"><a href="/suchmaschine.html" style="color:inherit;text-decoration:none">Suche</a> ·
 <a href="/impressum.html" style="color:inherit;text-decoration:none">Impressum</a> · <a href="/datenschutz.html" style="color:inherit;text-decoration:none">Datenschutz</a></div>
 </body>
 </html>
