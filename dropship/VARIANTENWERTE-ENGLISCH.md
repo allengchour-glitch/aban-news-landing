@@ -6,14 +6,14 @@
 
 ## Zahlen
 
-- Produkte gesehen: **33'633**
-- Optionen mit englischen Werten (Kandidaten): 1'095
+- Produkte gesehen: **34'233**
+- Optionen mit englischen Werten (Kandidaten): 1'104
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'170
+- Werte mit unbekanntem Wort (unverändert): 3'196
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 24
-- übersprungen «kleidungsstueck-im-wert»: 20
+- übersprungen «kleidungsstueck-im-wert»: 21
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -26,6 +26,7 @@
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
 - `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Jogginghose | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Jogginghose
 - `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
+- `15503157526913` [Farbe] **Retro-Chic Midikleid mit Tüll-Oberteil** — pullover, rock: Schwarz Cardigan, Übergrösse L | Schwarz Cardigan, Übergrösse XL | Schwarz Cardigan, Übergrösse 2XL | Schwarz Cardigan, Übergrösse 3XL | Schwarz Cardigan, Übergrösse 4XL | Schwarz Cardigan | Ärmelloser Blumenrock, Übergrösse L | Ärmelloser Blumenrock, Übergrösse XL
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -148,5 +149,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 91, `french` 84, `size` 65, `light` 57, `core` 55, `elegant` 52, `one` 51, `cherry` 51, `high` 50, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `carbon` 42, `⟨satzbau:nomen-nomen⟩` 39, `chain` 37, `powder` 36, `inner` 36, `four` 33, `space` 33, `⟨satzbau:nomen-vor-farbe⟩` 32, `tc` 31, `fabric` 30, `li` 30, `color` 29, `bicolor` 28, `of` 27, `basic` 26, `gel` 26, `stickers` 26, `two` 25, `avocado` 25, `blossom` 25, `opp` 25, `happy` 25, `end` 25, `decoration` 24, `tea` 24, `you` 24, `×` 23, `eyelashes` 23, `diamond` 23, `sky` 21, `lotus` 20, `oxford` 20, `dark` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `sunflower` 18, `full` 18, `line` 18, `waist` 18, `the` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `starlight` 16, `love` 16, `rain` 16, `three` 15, `no` 15
+`⟨satzbau:adjektiv-vor-nomen⟩` 91, `french` 84, `size` 65, `light` 57, `core` 55, `elegant` 53, `one` 51, `cherry` 51, `high` 50, `⟨satzbau:mass-ohne-einheit⟩` 45, `shell` 43, `carbon` 42, `⟨satzbau:nomen-nomen⟩` 39, `chain` 37, `powder` 36, `⟨satzbau:nomen-vor-farbe⟩` 36, `inner` 36, `four` 34, `space` 33, `tc` 31, `fabric` 30, `li` 30, `color` 29, `bicolor` 28, `of` 27, `blossom` 26, `basic` 26, `gel` 26, `stickers` 26, `two` 25, `avocado` 25, `opp` 25, `happy` 25, `end` 25, `decoration` 24, `tea` 24, `you` 24, `×` 23, `eyelashes` 23, `diamond` 23, `sky` 21, `lotus` 20, `oxford` 20, `dark` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `sunflower` 18, `full` 18, `line` 18, `waist` 18, `the` 18, `water` 17, `⟨satzbau:praeposition⟩` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `starlight` 16, `love` 16, `rain` 16, `three` 15, `no` 15
 
