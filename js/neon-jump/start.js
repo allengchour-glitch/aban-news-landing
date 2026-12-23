@@ -34,7 +34,7 @@
       }
     }
     /* ---------- Grösse ---------- */
-    var neu = true; function groesse() { N.breit = root.innerWidth; N.hoch = root.innerHeight; B.groesse(N.breit, N.hoch); d.body.classList.toggle("hochkant", N.breit < N.hoch); neu = true; }
+    var neu = true; function groesse() { N.breit = root.innerWidth; N.hoch = root.innerHeight; B.groesse(N.breit, N.hoch); d.body.classList.toggle("hochkant", N.breit < N.hoch); if (N.menue) N.menue.frei(); neu = true; }
     root.addEventListener("resize", groesse); root.addEventListener("orientationchange", function () { setTimeout(groesse, 250); }); groesse();
     ["pointerdown", "keydown", "touchend"].forEach(function (n) { root.addEventListener(n, function () { S.wecken(); }, { passive: true, capture: true }); });
     d.addEventListener("dblclick", function (e) { e.preventDefault(); }); d.addEventListener("gesturestart", function (e) { e.preventDefault(); });

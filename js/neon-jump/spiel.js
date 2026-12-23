@@ -29,12 +29,12 @@
     };
     function baue(w, def) {
       var q = G.spieler(), s = G.stand(), i, modus = w.modus || "kampagne", kampagne = modus === "kampagne"; N.karte.weg(); L = D.baue(def); var nr = PF.IDS.indexOf(def.id), alt0 = kampagne && s && s.lv[def.id] || { g: 0 }; L.glimmer = nr < 0 ? 0 : nr * 3;
-      L.k.forEach(function (o, j) { o.nr = L.glimmer + j; o.schon = !!(alt0.g >> j & 1); }); var h = w.halt, filme = w.film === false || h ? [] : filmliste(def, s, modus, q); if (filme.length || L.boss) L.film = 1;
+      L.k.forEach(function (o, j) { o.nr = L.glimmer + j; o.schon = !!(alt0.g >> j & 1); }); var h = w.halt, filme = w.kino ? [[w.kino[0], { welt: w.kino[3], rede: def.rede }, ""]] : w.film === false || h ? [] : filmliste(def, s, modus, q); if (filme.length || L.boss) L.film = 1;
       R = G.lauf = { def: def, L: L, modus: modus, zahl: q.zahl, namen: q.namen, art: q.art, eigen: q.eigen, netz: q.netz, s: s, w: w, frei: !L.tanz && !L.p.some(function (p) { return p.takt !== undefined; }), fluss: 0, flussMax: 0, flussT: 0, takt: 0, taktCk: 0, reihe: 0, reiheMax: 0, kette: [0, 0, 0, 0], kammer: {}, pfad: [], pfadOk: !h, hinter: [0, 0, 0, 0], stuerze: 0, tipp: 0, hilfe: false, schlaf: 0, ende: 0 };
       B.lade(L, { zahl: q.zahl, art: q.art, satz: q.satz, spur: q.spur, eigen: q.netz ? q.eigen : undefined }); st = R.st = K.neu(L, q.zahl); T.eigen = q.netz ? q.eigen : null; T.level(L, st); T.vorladen(L); I.tanz = !!L.tanz; stern = null;
       A.level(L, { boss: def.boss ? D.WELT[def.welt - 1].boss : "", jagd: modus === "jagd" }); A.namen(q.zahl > 1 ? q.namen.map(function (n, j) { return { name: n, farbe: FARBE[q.art[j]] }; }) : []);
       if (h) hole(h); else if (R.netz && N.netz) N.netz.level(R);
-      if (N.nachBau) N.nachBau(R); if (filme.length) spieleFilme(filme, function () { los(true); }); else los(false);
+      if (N.nachBau) N.nachBau(R); if (w.kino) spieleFilme(filme, function () { G.raus(); }); else if (filme.length) spieleFilme(filme, function () { los(true); }); else los(false);
     }
     G.neueWelt = function (def) { return D.WELT[def.welt - 1]; };
 
@@ -167,10 +167,12 @@
     G.naechstes = function () {
       var d = R.def, s = R.s, id = PF.danach(s, d.id), n = +d.id[2]; function weiter() { if (id) G.starte({ id: id }); else G.raus(); } if (n === 5 && N.P.G.einst.filme) { var name = d.welt < 5 ? "sieg" : d.welt === 6 ? "freund" : "", merk = name + (name === "sieg" ? d.welt : ""); if (name && !s.film[merk]) { N.menue.weg(); B.neuStart(); G.film(name, { welt: d.welt }, merk, function () { if (d.welt === 6) G.raus(); else weiter(); }); return; } } weiter();
     };
-    G.nochmal = function () { var w = R.w; G.starte({ id: w.id, def: w.def, modus: w.modus, datum: w.datum, bau: w.bau, film: false }); };
+    G.nochmal = function () { var w = R.w; G.starte({ id: w.id, def: w.def, modus: w.modus, datum: w.datum, bau: w.bau, nach: w.nach, film: false }); };
+    /* Tageslauf: heute für alle dieselbe Strecke. Nachtjagd: jedes Mal eine andere. Kino: ein Film auf seiner Bühne, danach zurück */
+    G.tageslauf = function () { var d = PF.datum(); G.starte({ def: D.tag(d), modus: "tag", datum: d, nach: "tag" }); }; G.jagd = function () { G.starte({ def: D.jagd(1 + Math.floor(Math.random() * 1e9)), modus: "jagd", nach: "extras" }); }; G.kino = function (k) { G.starte({ id: k[2], modus: "kino", kino: k, nach: "kino" }); };
     /* zurück zur letzten Laterne, aus der Pause heraus */
     G.zurLaterne = function () { G.weiter(); if (R.netz) { N.netz.runde(); return; } st.ev = []; K.alleZurueck(L, st); var ev = st.ev; neueRunde(); ev.forEach(ereignis); ortet(true); };
-    G.raus = function (id) { if (G.lage === "laden") return; var w = R ? R.def : null, k = R && R.modus === "kampagne", nx = id || (k ? PF.danach(R.s, w.id) || w.id : null); G.lage = "laden"; warteWeg(); I.stelle("film"); N.menue.weg(); if (F.an) F.ende(); A.farben(["#ffd84a", "#170d2b", "#ff6fc0", "#170d2b", "#5ff0ff"]); A.vorhang(true, function () { setTimeout(function () { T.aus(); A.zeige(false); A.namen([]); R = G.lauf = null; I.tanz = false; stern = null; N.karte.oeffne(k ? nx : null); A.vorhang(false); }, 30); }); };
+    G.raus = function (id) { if (G.lage === "laden") return; var w = R ? R.def : null, k = R && R.modus === "kampagne", nx = id || (k ? PF.danach(R.s, w.id) || w.id : null), nach = R && R.w.nach; G.lage = "laden"; warteWeg(); I.stelle("film"); N.menue.weg(); if (F.an) F.ende(); A.farben(["#ffd84a", "#170d2b", "#ff6fc0", "#170d2b", "#5ff0ff"]); A.vorhang(true, function () { setTimeout(function () { T.aus(); A.zeige(false); A.namen([]); R = G.lauf = null; I.tanz = false; stern = null; N.karte.oeffne(k ? nx : null); if (nach) { if (nach !== "extras") N.menue.unter("extras"); N.menue.zeige(nach, {}, { still: 1 }); } A.vorhang(false); }, 30); }); };
 
     /* ---------- Pause ---------- */
     G.pause = function (still) { if (G.lage !== "spiel" || st.won || R.ende) return; if (R.netz) { I.stelle("menue"); N.menue.zeige("pause", { netz: 1 }); return; } G.lage = "pause"; I.stelle("menue"); T.pause(true); if (!still) S.spiel("auf", { laut: 0.6 }); N.menue.zeige("pause", {}); };

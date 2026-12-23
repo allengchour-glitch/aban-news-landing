@@ -136,5 +136,5 @@
 
   root.JumpDrehbuch = F;
   /* Kino: alle grossen Filme, in der Reihenfolge der Geschichte */
-  root.JumpKino = [["vorspann", "Wie das Licht verschwand", "1-1", 1]].concat([1, 2, 3, 4, 5, 6].reduce(function (l, n) { var w = W[n - 1]; if (n > 1) l.push(["gebiet", "Ankunft: " + w.name, n + "-1", n]); l.push(["boss", w.boss, n + "-5", n]); if (n < 5) l.push(["sieg", w.name + " leuchtet", n + "-5", n]); if (n === 5) l.push(["morgen", "Der erste Morgen", "6-1", 6]); if (n === 6) l.push(["freund", "Zu dritt", "6-5", 6]); return l; }, []));
+  root.JumpKino = [["vorspann", "Wie das Licht verschwand", "1-1", 1]].concat([1, 2, 3, 4, 5, 6].reduce(function (l, n) { var w = W[n - 1]; if (n > 1 && n < 6) l.push(["gebiet", "Ankunft: " + w.name, n + "-1", n]); l.push(["boss", w.boss, n + "-5", n]); if (n < 5) l.push(["sieg", w.name + " leuchtet", n + "-5", n]); if (n === 5) l.push(["morgen", "Der erste Morgen", "6-1", 6]); if (n === 6) l.push(["freund", "Zu dritt", "6-5", 6]); return l; }, []));
 })(window);

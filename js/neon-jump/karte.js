@@ -72,15 +72,17 @@
     /* stehen: Blick zur Kamera, ab und zu etwas Eigenes. In der Figurenwahl zeigt sich die gewählte */
     function ruhe(k, h, o, dt) {
       var z = B.akt[k].z; h.t -= dt; o.dreh = h.dreh === undefined ? 0.42 * h.dir : h.dreh; if (h.t <= 0) { h.t = 3 + Math.random() * 6; h.was = h.was ? "" : wahl(["winken", "tanz", "", "gitarre", "zeigen", ""]); if (h.was) h.t = 2.2; }
-      if (M.art === "wahl") { var ich = k === M.gewaehlt; o.dreh = ich ? 0 : (k < M.gewaehlt ? 0.55 : -0.55); o.z = ich ? 0.9 : -0.3; o.blick = ich ? "froh" : "normal"; o.pose = ich ? (h.wahlT > 0 ? "hoch" : "tanz") : "stand"; z.b = B.schlag || 0; if (h.wahlT > 0) h.wahlT -= dt; o.skala = ich ? 1.12 : 0.94; return; }
-      if (M.art === "schrank") { o.dreh = M.drehung + (k === (M.wer || 0) ? 0 : 0.6); o.aus = k !== (M.wer || 0); o.pose = h.wahlT > 0 ? "hoch" : "stand"; if (h.wahlT > 0) { h.wahlT -= dt; o.blick = "froh"; } if (M.probe) { o.pose = "lauf"; B.akt[k].ph += dt * 11; z.ph = B.akt[k].ph; z.m = 0.9; o.band = 1; } return; }
+      if (M.art === "wahl") { var w = M.wahlen, ich = w ? w[k] > 0 : k === M.gewaehlt; o.dreh = ich ? 0 : w ? (k < 2 ? 0.35 : -0.35) : (k < M.gewaehlt ? 0.55 : -0.55); o.z = w ? (ich ? 0.3 : -0.4) : ich ? 0.9 : -0.3; o.blick = ich ? "froh" : "normal"; o.pose = ich ? (h.wahlT > 0 || w && w[k] === 2 ? "hoch" : "tanz") : "stand"; z.b = B.schlag || 0; if (h.wahlT > 0) h.wahlT -= dt; o.skala = ich ? 1.12 : 0.94; return; }
+      if (M.art === "schrank") { /* nur die gewählte Figur; für die Lichtspur fliegt sie eine Schleife */
+        var hier = orte[ortNr(M.ort)]; if (k !== (M.wer || 0)) { o.weg = 1; return; } o.x = hier.x; o.dreh = M.drehung; o.pose = h.wahlT > 0 ? "hoch" : "stand"; if (h.wahlT > 0) { h.wahlT -= dt; o.blick = "froh"; }
+        if (M.probe) { h.w = (h.w || 0) + dt * 5.2; o.x = hier.x + Math.sin(h.w) * 1.25; o.y = hier.y + HH + 1.2 - Math.cos(h.w) * 1.05; o.roll = Math.atan2(Math.sin(h.w) * 1.05, Math.cos(h.w) * 1.25); o.pose = "schiene"; o.dreh = undefined; o.boden = undefined; o.gr = 0; o.band = 1; o.breit = 0.5; o.r = 60; o.blick = "froh"; o.vx = Math.cos(h.w) * 8; } return; }
       if (h.was && B.gesteFrei()) { o.pose = h.was; z.b = B.schlag || 0; z.ph = zeit * 9; o.blick = "froh"; if (h.was === "winken" || h.was === "gitarre") o.dreh = 0.1; }
     }
 
     /* ---------- Kamera ---------- */
     function ziel() {
       var h = helden[0], asp = N.breit / N.hoch, hoch = asp < 1, flach = N.hoch < 500, o = orte[ortNr(M.ort)] || orte[0];
-      if (M.art === "titel") return hoch ? { x: h.x - 0.6, y: h.y + 1.1, d: 11 } : { x: h.x - 3.4 * Math.min(1.2, asp / 1.6), y: h.y + 1.5, d: 11.5 }; if (M.art === "wahl") return { x: o.x, y: o.y + (hoch ? 0.4 : flach ? 0.1 : 0.95), d: hoch ? 12.5 : 11.5 }; if (M.art === "schrank") return hoch ? { x: h.x, y: h.y - 1.9, d: 6.5 } : { x: h.x + 2.3 * Math.min(1.25, asp / 1.6), y: h.y + 0.25, d: 7.6 };
+      if (M.art === "titel") return hoch ? { x: h.x - 0.6, y: h.y + 1.1, d: 11 } : { x: h.x - 3.4 * Math.min(1.2, asp / 1.6), y: h.y + 1.5, d: 11.5 }; if (M.art === "wahl") return { x: o.x, y: o.y + (hoch ? 0.4 : flach ? 0.1 : 0.95), d: hoch ? Math.max(8.6, 4.6 / asp) : 11.5 }; if (M.art === "schrank") return { x: o.x, y: o.y + HH + (hoch ? 0.45 : 0.55), d: hoch ? 8.6 : 8 };
       return hoch ? { x: h.x, y: h.y - 2.2, d: 19 } : { x: klemm(h.x + 2, 4 + 14, orte[6].x - 2), y: h.y * 0.45 + (flach ? 0 : 0.1), d: flach ? 33 : 35 };
     }
     function kamera(dt) { if (kam.fremd) return; var z = ziel(), k = kam.schnitt ? 1 : 1 - Math.exp(-dt * (gang ? 5 : 3.2)); kam.schnitt = 0; kam.x += (z.x - kam.x) * k; kam.y += (z.y - kam.y) * k; kam.d += (z.d - kam.d) * k; B.kamera({ x: kam.x, y: kam.y + Math.sin(zeit * 0.5) * 0.12, d: kam.d, roll: 0 }); }
@@ -105,7 +107,7 @@
     function maleDom() {
       var s = stand(), w = D.WELT[M.welt - 1], g = N.gruppe, p = N.P.aktiv(); dom.orte.innerHTML = ""; marken = orte.map(marke); el.style.setProperty("--welt", w.farbe); dom.welt.querySelector("h1").textContent = w.name; var fg = s ? PF.glimmer(s, M.welt) : 0; dom.welt.querySelector("p").innerHTML = "<span>" + Z("stern") + (s ? PF.sterne(s, M.welt) : 0) + "/21</span><span>" + Z("glimmer") + fg + "/21</span>";
       if (g) dom.profil.innerHTML = Z("zwei") + "<span><b>" + g.namen.map(root.JumpEsc).join(" + ") + "</b><small>" + PF.sterne(s) + " Sterne zusammen</small></span>"; else if (p) { var r = PF.rang(PF.sterne(p)); dom.profil.innerHTML = gesicht(p.art, p.satz[p.art]) + "<span><b>" + root.JumpEsc(p.name) + "</b><small>" + r.name + "</small></span><em>" + Z("funke") + p.funken + "</em>"; }
-      dom.l.hidden = M.welt <= 1; dom.r.hidden = M.welt >= 6; dom.r.classList.toggle("zu", M.welt < 6 && !N.spiel.offen((M.welt + 1) + "-1")); M.tafel();
+      dom.leiste.querySelector(".k-extras").classList.toggle("neu", !!p && p.tag.d !== PF.datum()); dom.l.hidden = M.welt <= 1; dom.r.hidden = M.welt >= 6; dom.r.classList.toggle("zu", M.welt < 6 && !N.spiel.offen((M.welt + 1) + "-1")); M.tafel();
     }
     function gesicht(art, satz) { return N.menue.gesicht(art, satz); }
     /* Tafel zum gewählten Level: Missionen, Bestzeit, Glimmer, Spielen */

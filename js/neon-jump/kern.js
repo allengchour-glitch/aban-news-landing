@@ -28,6 +28,8 @@
   function lebt(h) { return !(h.tot > 0) && !h.blase && !h.ziel && !h.fort; }
   /* der nächste Mitspieler, der noch läuft */
   function naechst(st, i) { var h = st.h[i], b = null, bd = 1e9; for (var j = 0; j < st.h.length; j++) { var o = st.h[j]; if (j === i || !lebt(o)) continue; var d = Math.abs(o.x - h.x) + Math.abs(o.y - h.y); if (d < bd) { bd = d; b = o; } } return b; }
+  /* läuft niemand mehr, ist aber schon jemand im Ziel, trägt die Lichtblase dorthin: keiner bleibt zurück */
+  function amZiel(L, st, i) { return st.h.some(function (o, j) { return j !== i && o.ziel && !o.fort; }) ? { x: L.ziel[0], y: L.ziel[1] + HH, gr: 1, ziel: 1 } : null; }
   function fest(L, st, k) { var p = L.p[k]; if (p.br && st.br[k] < 0) return false; if ((p.glas || p.luke) && st.weg[k]) return false; if (p.tor !== undefined && st.tor[p.tor]) return false; return an(p, st.t); }
   function trifft(x, y, p, q) { return x + HW > q[0] && x - HW < q[0] + p.w && y + HH > q[1] - p.h && y - HH < q[1]; }
   function nahe(L, x) { return L.eimer[Math.max(0, Math.min(L.eimer.length - 1, Math.floor((x + 20) / 10)))] || []; }
@@ -64,11 +66,11 @@
 
   function lauf(L, st, i, e, t0, nur) {
     var h = st.h[i], k, p, q, j, l = nahe(L, h.x), t = st.t, vor = [h.x, h.y - HH], mehr = st.h.length > 1; if (h.fort) return; h.frei = Math.max(0, h.frei - DT); h.wl = Math.max(0, h.wl - DT); h.rl = Math.max(0, h.rl - DT); h.cd = Math.max(0, h.cd - DT); h.hc = Math.max(0, h.hc - DT);
-    if (h.tot > 0) { h.tot -= DT; if (h.tot <= 0) { h.tot = 0; var o = mehr ? naechst(st, i) : null; if (o) { h.blase = 1; h.y = Math.max(h.y, o.y + 3); st.ev.push({ k: "blase", i: i, x: h.x, y: h.y }); } else alleZurueck(L, st, nur); } return; }
+    if (h.tot > 0) { h.tot -= DT; if (h.tot <= 0) { h.tot = 0; var o = mehr ? naechst(st, i) || amZiel(L, st, i) : null; if (o) { h.blase = 1; h.y = Math.max(h.y, o.y + 3); st.ev.push({ k: "blase", i: i, x: h.x, y: h.y }); } else alleZurueck(L, st, nur); } return; }
     if (h.blase) { /* Lichtblase treibt zum nächsten Mitspieler, Berührung befreit */
-      var a = naechst(st, i); if (!a) { if (!st.h.some(function (o, n) { return n !== i && o.tot > 0; })) zurueck(L, st, i); return; }
-      var dx = a.x - h.x + (e.x || 0) * 3, dy = a.y + 1.6 - h.y; h.x += dx * DT * (L.auto ? 7 : 1.5); h.y += dy * DT * (L.auto ? 7 : 1.5);
-      if ((!L.auto || a.gr) && Math.hypot(a.x - h.x, a.y - h.y) < 1.75) { h.blase = 0; h.vy = 12; h.vx = 0; h.frei = 1.2; h.jumps = 1; h.dashOk = 1; h.sp = []; if (L.auto) { h.y = a.y; h.vy = 0; h.gr = 1; h.tz = naechster(L, st.t); h.vor = h.hl = 0; } st.ev.push({ k: "befreit", i: i, x: h.x, y: h.y }); } return;
+      var a = naechst(st, i) || amZiel(L, st, i); if (!a) { if (!st.h.some(function (o, n) { return n !== i && o.tot > 0; })) zurueck(L, st, i); return; }
+      var dx = a.x - h.x + (a.ziel ? 0 : (e.x || 0) * 3), dy = a.y + (a.ziel ? 0.6 : 1.6) - h.y; h.x += dx * DT * (L.auto ? 7 : 1.5); h.y += dy * DT * (L.auto ? 7 : 1.5);
+      if ((!L.auto || a.gr) && Math.hypot(a.x - h.x, a.y - h.y) < 1.75) { h.blase = 0; if (a.ziel) { h.ziel = 1; h.vx = h.vy = 0; h.y = a.y; h.gr = 1; h.sp = []; st.ev.push({ k: "ziel", i: i, x: h.x, y: h.y }); return; } h.vy = 12; h.vx = 0; h.frei = 1.2; h.jumps = 1; h.dashOk = 1; h.sp = []; if (L.auto) { h.y = a.y; h.vy = 0; h.gr = 1; h.tz = naechster(L, st.t); h.vor = h.hl = 0; } st.ev.push({ k: "befreit", i: i, x: h.x, y: h.y }); } return;
     }
     if (st.won || h.ziel) { h.vx = 0; return; }
     if (L.tanz) e = takt(L, st, i, e); if (e.sn) h.buf = L.tanz ? 0.2 : 0.12; else h.buf = Math.max(0, h.buf - DT);
