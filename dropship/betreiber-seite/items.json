@@ -1,5 +1,5 @@
 {
- "stand": "22.12.2026 ~08:45 UTC",
+ "stand": "23.12.2026 ~13:15 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -127,7 +127,7 @@
   },
   {
    "titel": "Einmal einstellen, dann nie wieder",
-   "hinweis": "Drei Klicks, danach läuft es ohne dich. Alles andere macht die Sitzung.",
+   "hinweis": "Danach läuft es ohne dich. Alles andere macht die Sitzung.",
    "items": [
     {
      "id": "uid_meta_einmal",
@@ -159,6 +159,40 @@
       "Bei **Konnektoren** zusätzlich **Metricool** anhaken → Speichern."
      ],
      "danach": "Ich sehe im nächsten Lauf der Routine, ob die Metricool-Zahlen ankommen."
+    },
+    {
+     "id": "eas_shopzugang",
+     "titel": "EAS (Verkauf nach Deutschland): Zugang zum Shop geben?",
+     "dauer": "5 Min.",
+     "art": "entscheid",
+     "warum": "EAS hat am 22.12. geschrieben: Für die Steuernummer IOSS brauchen sie einen Mitarbeiter-Zugang zum Shop. Das ist ein Zugang für eine fremde Firma, darum entscheidest du. Es eilt nicht, die Verpackungsnummer gilt ohnehin erst ab 1.1.",
+     "schritte": [
+      "Shopify → **Einstellungen** → **Benutzer** → **Sicherheit**: dort steht der **Anfragecode für Kollaborateure** (4 Ziffern).",
+      "Auf die Mail von **support@easproject.com** antworten: Text unten einfügen und den Code ergänzen.",
+      "Kommt die Anfrage in Shopify an, nur **Produkte, Bestellungen und Einstellungen für Steuern/Versand** anhaken. **Nicht**: Zahlungen, Auszahlungen, Kundenexport, Benutzer."
+     ],
+     "einfuege": [
+      {
+       "label": "Antwort an EAS",
+       "text": "Hello EAS team,\n\nplease send a collaborator request to our Shopify store au3j0y-hq.myshopify.com. The request code is:\n\nPlease list the exact permissions you need and why. We will grant only what is required for the IOSS setup. Please do not change products, prices or shipping rates in the live store without asking us first.\n\nKind regards\nLuxeStyle"
+      }
+     ],
+     "vorschlag": "Ja, mit wenigen Rechten. Ohne Zugang geht es bei EAS nicht weiter, und Deutschland bleibt aus.",
+     "antworten": [
+      {
+       "wert": "ja",
+       "label": "Ja, mache ich"
+      },
+      {
+       "wert": "nein",
+       "label": "Nein, kein Zugang"
+      },
+      {
+       "wert": "spaeter",
+       "label": "Später"
+      }
+     ],
+     "danach": "Ich lese die Antwort von EAS und prüfe danach, ob am Shop etwas verändert wurde. Bei Nein bereite ich die Frage vor, ob es auch ohne Zugang geht."
     }
    ]
   },

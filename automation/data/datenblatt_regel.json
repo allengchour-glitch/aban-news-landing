@@ -215,6 +215,25 @@
    ]
   },
   {
+   "n": "stoffwechselwerte",
+   "wo": "name",
+   "grund": "Harnsäure-/Blutfett-Messgerät: Messversprechen ohne Zulassung (MepV)",
+   "alle": [
+    [
+     "\\buric acid\\b",
+     "\\bblood[- ](?:lipids?|fat)\\b|\\blipid (?:profile|test|monitor)",
+     "harnsäure|blutfett|cholesterinmess"
+    ],
+    [
+     "\\b(?:watch|smartwatch|bracelet|wristband|band|ring|monitor|meter|analy[sz]er|tester|test(?:ing)?|detect\\w*|measur\\w*)\\b",
+     "uhr\\b|smartwatch|armband|messger|tester|teststreifen"
+    ]
+   ],
+   "nicht_name": [
+    "\\b(?:case|strap only|storage|cleaner|remover|odou?r)\\b|reiniger|aufbewahrung"
+   ]
+  },
+  {
    "n": "blutdruckgeraet",
    "grund": "Blutdruckmessgerät (Medizinprodukt, MepV)",
    "alle": [
@@ -855,6 +874,36 @@
    "",
    "blutzucker",
    "echt CJ-Name"
+  ],
+  [
+   "ECG Uric Acid Blood Lipid NFC Bluetooth Watch",
+   "",
+   "stoffwechselwerte",
+   "echt 15448910922113"
+  ],
+  [
+   "Smart Watch S15 Real Blood Pressure Uric Acid Monitoring",
+   "",
+   "stoffwechselwerte",
+   "echt 15479484318081"
+  ],
+  [
+   "Harnsäure Messgerät",
+   "",
+   "stoffwechselwerte",
+   "gebaut"
+  ],
+  [
+   "Cat Urine Uric Acid Odor Remover Test Lamp",
+   "",
+   null,
+   "gebaut"
+  ],
+  [
+   "Uric Acid Soap",
+   "",
+   null,
+   "gebaut"
   ],
   [
    "Finger Clip Glucose Meter",
