@@ -25,7 +25,7 @@
     var t = objekt(x.tag), z = objekt(t.zeit); s.tag = { d: text(t.d, 10, ""), serie: zahl(t.serie, 0, 9999, 0) | 0, zeit: {} }; Object.keys(z).sort().slice(-14).forEach(function (k) { if (/^\d{4}-\d\d-\d\d$/.test(k)) s.tag.zeit[k] = zahl(z[k], 0, 9999, 0); }); s.jagd = zahl(x.jagd, 0, 1e6, 0); if (Array.isArray(x.bau)) s.bau = x.bau.slice(0, 12).filter(function (b) { return b && D.gueltig(b.plan); }).map(function (b) { return { name: text(b.name, 20, "Strecke"), plan: b.plan, welt: zahl(b.welt, 1, 6, 1) | 0, z: zahl(b.z, 0, 9999, 0) }; });
     z = objekt(x.z); Object.keys(z).slice(0, 60).forEach(function (k) { if (/^[a-z0-9]{2,14}$/i.test(k)) s.z[k] = zahl(z[k], 0, 1e9, 0); }); s.zeit = zahl(x.zeit, 0, 1e9, 0); s.neu = zahl(x.neu, 0, 1e14, s.neu); s.zuletzt = zahl(x.zuletzt, 0, 1e14, 0); return s;
   }
-  function liesGruppe(x) { x = objekt(x); var n = Array.isArray(x.namen) ? x.namen.slice(0, 4).map(function (a, i) { return text(a, 14, "Spieler " + (i + 1)); }) : []; while (n.length < 2) n.push("Spieler " + (n.length + 1)); var g = gruppe(n, n.map(function (_, i) { return zahl(x.art && x.art[i], 0, 3, i) | 0; })), s = lies(x); g.id = text(x.id, 20, g.id); ["lv", "halt", "weit", "film", "z", "zeit", "neu", "zuletzt"].forEach(function (k) { g[k] = s[k]; }); return g; }
+  function liesGruppe(x) { x = objekt(x); var n = Array.isArray(x.namen) ? x.namen.slice(0, 4).map(function (a, i) { return text(a, 14, "Spieler " + (i + 1)); }) : []; while (n.length < 2) n.push("Spieler " + (n.length + 1)); var g = gruppe(n, n.map(function (_, i) { return zahl(x.art && x.art[i], 0, 3, i) | 0; })), s = lies(x); g.id = text(x.id, 20, g.id); ["lv", "halt", "weit", "film", "z", "zeit", "neu", "zuletzt"].forEach(function (k) { g[k] = s[k]; }); if (x.netz) g.netz = 1; return g; }
   var EINST = { musik: 0.8, effekte: 0.9, stimmen: 0.8, stufe: -1, ruhig: 0, links: 0, beben: 1, filme: 1, geist: 1 };
 
   function Profil(sp) {
@@ -75,6 +75,11 @@
     s.lv[def.id] = n; s.halt = null; var nx = danach(s, def.id); if (nx) s.weit = nx; else s.weit = def.id; var stern = bits(n.s) - bits(alt.s), lohn = Math.round(e.punkte || 0) + (e.fluss || 0) + stern * 25; if (s.funken !== undefined) s.funken += lohn; var r1 = rang(sterne(s)), i; for (i = r0.nr + 1; i <= r1.nr; i++) { if (s.funken !== undefined) s.funken += i * 50; }
     return { b: b, alt: alt.s, neu: b & ~alt.s, best: best, erst: !(alt.s & 1) && !!(b & 1), lohn: lohn, rang: r1, auf: r1.nr > r0.nr ? r1 : null, geschenk: r1.nr > r0.nr ? r1.nr * 50 : 0, sterne: sterne(s) };
   }
+  /* zwei Stände derselben Gruppe zusammenlegen: von jedem Level das Beste, der weitere Weg, alle gesehenen Filme */
+  function mische(a, b) {
+    var m = { lv: {}, film: {}, z: {} }, i; IDS.forEach(function (k) { var x = a.lv[k], y = b.lv[k]; if (!x || !y) { if (x || y) m.lv[k] = x || y; return; } var n = m.lv[k] = { s: x.s | y.s, g: x.g | y.g, z: x.z && y.z ? Math.min(x.z, y.z) : x.z || y.z, f: Math.max(x.f, y.f), c: Math.max(x.c, y.c), n: Math.max(x.n, y.n) }, w = !x.w ? y : !y.w ? x : x.z <= y.z ? x : y; if (w.w) n.w = w.w; });
+    [a, b].forEach(function (s) { for (i in s.film) m.film[i] = 1; for (i in s.z) m.z[i] = Math.max(m.z[i] || 0, s.z[i]); }); var neu = (b.zuletzt || 0) > (a.zuletzt || 0) ? b : a; m.halt = neu.halt || null; m.weit = IDS.indexOf(a.weit) >= IDS.indexOf(b.weit) ? a.weit : b.weit; if (!offen(m, m.weit)) m.weit = naechstes(m) || "1-1"; return m;
+  }
   /* ein Ergebnis zählt auch für das eigene Profil, wenn in der Gruppe gespielt wurde */
   function zaehle(s, k, n) { s.z[k] = (s.z[k] || 0) + (n || 1); } function hoechst(s, k, n) { if ((s.z[k] || 0) < n) s.z[k] = n; }
 
@@ -100,5 +105,5 @@
   function datum(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function tag(s, heute, zeit) { var t = s.tag, g = new Date(heute + "T12:00:00"); g.setDate(g.getDate() - 1); var neu = t.d !== heute; if (neu) { t.serie = t.d === datum(g) ? t.serie + 1 : 1; t.d = heute; hoechst(s, "serie", t.serie); } var best = !t.zeit[heute] || zeit < t.zeit[heute]; if (best) t.zeit[heute] = Math.round(zeit * 100) / 100; var k = Object.keys(t.zeit).sort(); while (k.length > 14) delete t.zeit[k.shift()]; var lohn = neu ? 60 + Math.min(7, t.serie) * 20 : 0; s.funken += lohn; return { neu: neu, best: best, serie: t.serie, lohn: lohn }; }
 
-  return { Profil: Profil, KEY: KEY, MAX: MAX, DEF: DEF, IDS: IDS, ANZUG: ANZUG, SPUR: SPUR, RANG: RANG, ERFOLGE: ERFOLGE, EINST: EINST, TRUHE: TRUHE, stand: stand, lies: lies, halt: halt, bits: bits, sterne: sterne, glimmer: glimmer, fertig: fertig, offen: offen, grund: grund, naechstes: naechstes, danach: danach, dritte: dritte, missionen: missionen, erfuellt: erfuellt, rang: rang, werte: werte, zaehle: zaehle, hoechst: hoechst, pruefe: pruefe, preis: preis, hat: hat, kaufe: kaufe, trage: trage, datum: datum, tag: tag };
+  return { Profil: Profil, KEY: KEY, MAX: MAX, DEF: DEF, IDS: IDS, ANZUG: ANZUG, SPUR: SPUR, RANG: RANG, ERFOLGE: ERFOLGE, EINST: EINST, TRUHE: TRUHE, stand: stand, lies: lies, liesGruppe: liesGruppe, mische: mische, halt: halt, bits: bits, sterne: sterne, glimmer: glimmer, fertig: fertig, offen: offen, grund: grund, naechstes: naechstes, danach: danach, dritte: dritte, missionen: missionen, erfuellt: erfuellt, rang: rang, werte: werte, zaehle: zaehle, hoechst: hoechst, pruefe: pruefe, preis: preis, hat: hat, kaufe: kaufe, trage: trage, datum: datum, tag: tag };
 });

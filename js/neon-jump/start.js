@@ -40,7 +40,7 @@
     d.addEventListener("dblclick", function (e) { e.preventDefault(); }); d.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
     /* ---------- Bildschleife ---------- */
-    function takt(dt) { I.tick(); var an = G.bild(dt); if (!an && N.karte.an && G.lage !== "laden") { B.tick(dt); an = true; } N.menue.tick(dt); return an; }
+    function takt(dt) { I.tick(); if (N.netz) N.netz.tick(dt); var an = G.bild(dt); if (!an && N.karte.an && G.lage !== "laden") { B.tick(dt); an = true; } N.menue.tick(dt); return an; }
     /* für Tests: s Sekunden rechnen, ohne zu zeichnen */
     N.vor = function (s, f) { for (var i = 0; i < s * 60; i++) { takt(1 / 60); if (f && f()) break; } neu = true; return i / 60; };
     var vor = 0, erst = 0; function bild(t) {

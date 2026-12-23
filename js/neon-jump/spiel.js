@@ -24,18 +24,20 @@
     /* ---------- Level starten ----------
        w: {id | def, modus kampagne|tag|jagd|bau|probe, halt: Speicherpunkt, film: false = ohne Filme} */
     G.starte = function (w) {
-      if (G.lage === "laden") return; G.lage = "laden"; warteWeg(); I.stelle("film"); N.menue.weg(); var def = w.def || PF.DEF[w.id], welt = D.WELT[def.welt - 1]; A.farben([welt.farbe, "#170d2b", "#5ff0ff", "#170d2b", "#ffd84a"]); A.ansageWeg();
+      if (G.lage === "laden") return; var def = w.def || PF.DEF[w.id]; if (N.netz && !N.netz.start(w, def)) return; G.lage = "laden"; if (F.an) F.ende(); warteWeg(); I.stelle("film"); N.menue.weg(); var welt = D.WELT[def.welt - 1]; A.farben([welt.farbe, "#170d2b", "#5ff0ff", "#170d2b", "#ffd84a"]); A.ansageWeg();
       A.vorhang(true, function () { setTimeout(function () { baue(w, def); }, 30); });
     };
     function baue(w, def) {
       var q = G.spieler(), s = G.stand(), i, modus = w.modus || "kampagne", kampagne = modus === "kampagne"; N.karte.weg(); L = D.baue(def); var nr = PF.IDS.indexOf(def.id), alt0 = kampagne && s && s.lv[def.id] || { g: 0 }; L.glimmer = nr < 0 ? 0 : nr * 3;
-      L.k.forEach(function (o, j) { o.nr = L.glimmer + j; o.schon = !!(alt0.g >> j & 1); }); var h = w.halt, filme = w.kino ? [[w.kino[0], { welt: w.kino[3], rede: def.rede }, ""]] : w.film === false || h ? [] : filmliste(def, s, modus, q); if (filme.length || L.boss) L.film = 1;
+      L.k.forEach(function (o, j) { o.nr = L.glimmer + j; o.schon = !!(alt0.g >> j & 1); }); var h = w.halt, filme = w.kino ? [[w.kino[0], { welt: w.kino[3], rede: def.rede }, ""]] : w.filme ? w.filme : w.film === false || h ? [] : filmliste(def, s, modus, q); if (filme.length || L.boss) L.film = 1;
       R = G.lauf = { def: def, L: L, modus: modus, zahl: q.zahl, namen: q.namen, art: q.art, eigen: q.eigen, netz: q.netz, s: s, w: w, frei: !L.tanz && !L.p.some(function (p) { return p.takt !== undefined; }), fluss: 0, flussMax: 0, flussT: 0, takt: 0, taktCk: 0, reihe: 0, reiheMax: 0, kette: [0, 0, 0, 0], kammer: {}, pfad: [], pfadOk: !h, hinter: [0, 0, 0, 0], stuerze: 0, tipp: 0, hilfe: false, schlaf: 0, ende: 0 };
       B.lade(L, { zahl: q.zahl, art: q.art, satz: q.satz, spur: q.spur, eigen: q.netz ? q.eigen : undefined }); st = R.st = K.neu(L, q.zahl); T.eigen = q.netz ? q.eigen : null; T.level(L, st); T.vorladen(L); I.tanz = !!L.tanz; stern = null;
       A.level(L, { boss: def.boss ? D.WELT[def.welt - 1].boss : "", jagd: modus === "jagd" }); A.koepfe(q.art.slice(0, q.zahl).map(function (a, j) { return { html: N.menue.gesicht(a, q.satz && q.satz[j] || "funke"), farbe: FARBE[a] }; })); A.namen(q.zahl > 1 ? q.namen.map(function (n, j) { return { name: n, farbe: FARBE[q.art[j]] }; }) : []);
-      if (h) hole(h); else if (R.netz && N.netz) N.netz.level(R);
-      if (N.nachBau) N.nachBau(R); if (w.kino) spieleFilme(filme, function () { G.raus(); }); else if (filme.length) spieleFilme(filme, function () { los(true); }); else los(false);
+      if (h) hole(h); if (R.netz) N.netz.level(R, L, st);
+      if (N.nachBau) N.nachBau(R); if (w.kino) spieleFilme(filme, function () { G.raus(); }); else if (filme.length) spieleFilme(filme.slice(), function () { dran(true); }); else dran(false);
     }
+    /* im Netz beginnt das Level erst, wenn alle so weit sind */
+    function dran(nachFilm) { if (!R.netz) return los(nachFilm); B.film = null; B.kamera(null); B.neuStart(); ortet(true); B.schnitt(); G.lage = "warte"; N.netz.bereit(function () { los(nachFilm); }); } G.filmliste = filmliste;
     G.neueWelt = function (def) { return D.WELT[def.welt - 1]; };
 
     /* welche Filme vor dem Level laufen: jeder einmal, danach im Kino */
@@ -44,7 +46,7 @@
       if (def.id === "1-1") dazu("vorspann"); if (n === 1 && w === 6) dazu("morgen"); else if (n === 1 && w > 1) dazu("gebiet", { welt: w }, "gebiet" + w); if (q.zahl > 1 && !f.duo && !l.length) dazu("duo", { namen: q.namen }); if (n === 5) dazu("boss", { welt: w, rede: def.rede }, "boss" + w); else if (n === 7) dazu("truhe", { rede: def.rede, frist: def.frist }, "truhe" + w); else if (def.rede && def.rede.length) dazu("auftakt", { rede: def.rede, tanz: !!def.tanz, tor: n > 1 }, "rede" + def.id); return l;
     }
     function spieleFilme(l, fertig) {
-      var q = l.shift(); if (!q) return fertig(); G.lage = "film"; I.stelle("film"); A.zeige(false); if (R) R.gesehen = q[2]; F.starte(DREH[q[0]], q[1], function () { var s = G.stand(); if (s && q[2]) s.film[q[2]] = 1; if (F.abgebrochen) while (l.length) { q = l.shift(); if (s && q[2]) s.film[q[2]] = 1; } if (s) N.P.sichere(); spieleFilme(l, fertig); }); if (A.zu) A.vorhang(false);
+      var q = l.shift(); if (!q) return fertig(); G.lage = "film"; I.stelle("film"); A.zeige(false); if (R) R.gesehen = q[2]; var dies = R; F.starte(DREH[q[0]], q[1], function () { if (R !== dies || G.lage !== "film") return; var s = G.stand(); if (s && q[2]) s.film[q[2]] = 1; if (F.abgebrochen) while (l.length) { q = l.shift(); if (s && q[2]) s.film[q[2]] = 1; } if (s) N.P.sichere(); spieleFilme(l, fertig); }); if (A.zu) A.vorhang(false);
     }
     /* ein einzelner Film auf der jetzigen Bühne */
     G.film = function (name, daten, merk, fertig) { spieleFilme([[name, daten || {}, merk]], fertig || function () {}); };
@@ -70,7 +72,7 @@
     function schritt() {
       var e = [], i, h; for (i = 0; i < R.zahl; i++) { alt[i].x = st.h[i].x; alt[i].y = st.h[i].y; }
       if (R.netz) { e[R.eigen] = I.hol(0); if (e[R.eigen].g) gestik(R.eigen); } else for (i = 0; i < R.zahl; i++) { e[i] = I.hol(i); if (e[i].g) gestik(i); } if (N.tester) N.tester(e, st, L);
-      var runde = st.runde; st.ev = []; if (R.netz) N.netz.schritt(L, st, e, R); else K.schritt(L, st, e); var ev = st.ev; ev.forEach(ereignis); if (st.runde !== runde) neueRunde();
+      var runde = st.runde; st.ev = []; if (R.netz) { N.netz.schritt(L, st, e, R); N.netz.nachgereicht(st); } else K.schritt(L, st, e); var ev = st.ev; ev.forEach(ereignis); if (st.runde !== runde) neueRunde();
       for (i = 0; i < R.zahl; i++) { h = st.h[i]; if (h.gr) R.kette[i] = 0; if (Math.abs(h.x - alt[i].x) + Math.abs(h.y - alt[i].y) > 3) { alt[i].x = h.x; alt[i].y = h.y; } }
       if (R.flussT > 0 && (R.flussT -= DT) <= 0) flussEnde(); if (!R.netz && R.zahl > 1 && !st.won) nachzuegler();
       if (++zaehl % 6 === 0) { h = st.h[R.eigen || 0]; if (R.pfadOk && R.pfad.length < 1900) R.pfad.push([h.x - L.start[0], h.y - L.start[1]]); }
@@ -110,8 +112,8 @@
         case "bosstot": I.ruettle(1, 260, 0); F.fall(); break;
         case "takt": if (e.g) { R.takt++; R.reihe++; R.reiheMax = Math.max(R.reiheMax, R.reihe); if (m) { if (e.g === 2 && R.reihe % 10 === 0) A.spruch(R.reihe + " im Takt!", x, y + 2, "#ffd84a", "gross"); else A.spruch(e.g === 2 ? "Genau!" : "Gut", x, y + 1.7, e.g === 2 ? "#5ff0ff" : "#fff"); } } else R.reihe = 0; break;
         case "daneben": R.reihe = 0; if (m) A.spruch("Verpasst", x, y + 1.7, "#cbbce8"); break;
-        case "tod": if (m) { I.ruettle(0.8, 120, i); R.stuerze++; } if (R.zahl < 2) { R.fluss = 0; R.flussT = 0; } else R.fluss = Math.floor(R.fluss / 2); if (R.modus === "jagd" && !st.h.some(function (q) { return K.lebt(q); })) jagdEnde(); else if (R.stuerze === 4 && !R.hilfe && !R.tipp && wegWert()) { R.tipp = 1; nach(1.1, function () { hilfeAn(); A.hinweis("Folge dem goldenen Stern, er kennt den Weg."); nach(5, function () { A.hinweis(""); }); }); } break;
-        case "entwischt": A.spruch("Entwischt!", h ? h.x + 5 : st.h[0].x + 5, st.h[0].y + 3, "#ff7a88", "riesig"); nach(1.3, function () { if (!st.won) entwischt(); }); break;
+        case "tod": if (m) { I.ruettle(0.8, 120, i); R.stuerze++; } if (R.zahl < 2) { R.fluss = 0; R.flussT = 0; } else R.fluss = Math.floor(R.fluss / 2); if (R.modus === "jagd" && !(R.netz && R.eigen) && !st.h.some(function (q) { return K.lebt(q); })) jagdEnde(); else if (R.stuerze === 4 && !R.hilfe && !R.tipp && wegWert()) { R.tipp = 1; nach(1.1, function () { hilfeAn(); A.hinweis("Folge dem goldenen Stern, er kennt den Weg."); nach(5, function () { A.hinweis(""); }); }); } break;
+        case "entwischt": A.spruch("Entwischt!", h ? h.x + 5 : st.h[0].x + 5, st.h[0].y + 3, "#ff7a88", "riesig"); if (R.netz) { nach(1.2, function () { A.hinweis("Die Truhe ist weg. Lauft weiter, die Glimmer zählen."); nach(4, function () { A.hinweis(""); }); }); break; } nach(1.3, function () { if (!st.won) entwischt(); }); break;
         case "ziel": if (R.zahl > 1 && m && !st.h.every(function (q) { return q.ziel || q.fort; })) { A.hinweis("Warte auf die anderen …"); } break;
         case "sieg": gewonnen(); break;
       }
@@ -136,9 +138,9 @@
 
     /* ---------- Bild ---------- */
     function zeichneSpiel(echt) {
-      var dt = echt, i, n = 0, vor = st.t; if (R.netz || !R.frei) { B.halt = 0; B.lupeT = 0; } if (B.halt > 0) { var h = Math.min(B.halt, dt); B.halt -= h; dt -= h; } if (B.lupeT > 0) { B.lupeT -= echt; dt *= B.lupe; }
+      var dt = echt, i, n = 0, vor = st.t; if (R.netz || !R.frei) { B.halt = 0; B.lupeT = 0; } if (B.halt > 0) { var h = Math.min(B.halt, dt); B.halt -= h; dt -= h; } if (B.lupeT > 0) { B.lupeT -= echt; dt *= B.lupe; } if (R.netz) dt *= N.netz.tempo();
       rest += dt; while (rest >= DT && n < 7 && G.lage === "spiel") { schritt(); rest -= DT; n++; } if (n >= 7) rest = 0; if (G.lage !== "spiel" && G.lage !== "ergebnis") return; if (R.frei && !L.tanz) T.schub(echt - (st.t - vor));
-      var u = klemm(rest / DT, 0, 1); for (i = 0; i < R.zahl; i++) { vis[i].x = alt[i].x + (st.h[i].x - alt[i].x) * u; vis[i].y = alt[i].y + (st.h[i].y - alt[i].y) * u; } if (R.netz) N.netz.glaette(vis, echt, st, R);
+      var u = klemm(rest / DT, 0, 1); for (i = 0; i < R.zahl; i++) { vis[i].x = alt[i].x + (st.h[i].x - alt[i].x) * u; vis[i].y = alt[i].y + (st.h[i].y - alt[i].y) * u; }
       B.tick(Math.max(dt, 0.0005), st, vis, st.t - DT * (1 - u)); sternTick(dt); T.tick(echt, st, st.geh); A.tick(echt, st, { fluss: R.fluss, flussRest: R.flussT / 3.6, reihe: R.reihe, weite: weite(), eigen: R.eigen });
     }
     function weite() { var x = 0; st.h.forEach(function (h) { x = Math.max(x, h.x - L.start[0]); }); R.weit = Math.max(R.weit || 0, Math.floor(x)); return R.weit; }
@@ -146,7 +148,7 @@
     G.bild = function (dt) {
       for (var i = warte.length - 1; i >= 0; i--) if (G.lage !== "pause" && (warte[i].t -= dt) <= 0) { var q = warte.splice(i, 1)[0]; q.f(); }
       if (G.lage === "spiel" || G.lage === "ergebnis" && !N.karte.an) { if (pauseT > 0) { pauseT -= dt; var z = Math.ceil(pauseT / 0.42); if (z !== R.zaehl) { R.zaehl = z; A.hinweis(z > 0 ? "<b>" + z + "</b>" : ""); if (z > 0) S.spiel("countdown", { laut: 0.6 }); } if (pauseT > 0) return true; T.pause(false); } zeichneSpiel(dt); return true; }
-      if (G.lage === "film") { B.tick(dt); return true; } return false;
+      if (G.lage === "film") { B.tick(dt); return true; } if (G.lage === "warte") { B.tick(dt, st, vis, st.t); return true; } return false;
     };
 
     /* ---------- Ende eines Laufs ---------- */
@@ -158,25 +160,26 @@
         var a = s.lv[def.id]; e.kern |= a ? a.g : 0; if (s !== p && p) { var pw = p.weit, ph = p.halt; r = PF.werte(p, def, e); p.weit = pw; p.halt = ph; } var rs = PF.werte(s, def, e); if (!r) r = rs; else { r.neu = rs.neu; r.b = rs.b; r.alt = rs.alt; r.best = rs.best; r.erst = rs.erst; } if (st.tode === 0) { zaehle("heil"); if (def.boss) zaehle("bossheil"); } if (L.tanz && e.takt === 100) zaehle("taktvoll"); if (R.zahl === 4) zaehle("vier"); if (p) PF.hoechst(p, "fluss", R.flussMax);
       } else if (R.modus === "tag") { r = PF.tag(p, R.w.datum || PF.datum(), st.geh); p.funken += st.p; r.lohn += st.p; }
       else if (R.modus === "bau") { zaehle("bau"); p.funken += Math.min(60, st.p); r = { lohn: Math.min(60, st.p) }; var b = p.bau[R.w.bau]; if (b && (!b.z || st.geh < b.z)) { r.best = !!b.z; b.z = Math.round(st.geh * 100) / 100; } } else r = { lohn: 0 };
-      if (p) { p.zuletzt = Date.now(); if (s !== p) s.zuletzt = Date.now(); } var neu = erfolge(); N.P.sichere(); if (R.netz && N.netz) N.netz.fertig(R, e); N.menue.zeige("ergebnis", { R: R, e: e, r: r, neu: neu });
+      if (p) { p.zuletzt = Date.now(); if (s !== p) s.zuletzt = Date.now(); } var neu = erfolge(); N.P.sichere(); N.menue.zeige("ergebnis", { R: R, e: e, r: r, neu: neu });
     }
-    function jagdEnde() { if (R.ende) return; R.ende = 1; nach(1.2, function () { var p = profil(), m = weite(), best = m > p.jagd, lohn = Math.floor(m / 10) + st.p; G.lage = "ergebnis"; G.fest = true; p.jagd = Math.max(p.jagd, m); p.funken += lohn; erfolge(); N.P.sichere(); I.stelle("menue"); A.zeige(false); T.aus(); S.musik("karte", { blende: 1.5 }); N.menue.zeige("jagdende", { m: m, best: best, rekord: p.jagd, lohn: lohn, p: st.p }); }); }
+    function jagdEnde() { if (!R || R.ende) return; R.ende = 1; if (R.netz) N.netz.jagdende(); nach(1.2, function () { st.h.forEach(function (h) { h.tot = 99; }); var p = profil(), m = weite(), best = m > p.jagd, lohn = Math.floor(m / 10) + st.p; G.lage = "ergebnis"; G.fest = true; p.jagd = Math.max(p.jagd, m); p.funken += lohn; erfolge(); N.P.sichere(); I.stelle("menue"); A.zeige(false); T.aus(); S.musik("karte", { blende: 1.5 }); N.menue.zeige("jagdende", { m: m, best: best, rekord: p.jagd, lohn: lohn, p: st.p }); }); }
+    G.jagdEnde = jagdEnde;
     function entwischt() { if (G.lage !== "spiel") return; G.lage = "pause"; I.stelle("menue"); T.pause(true); N.menue.zeige("entwischt", {}); }
 
     /* was nach dem Ergebnis kommt */
     G.naechstes = function () {
-      var d = R.def, s = R.s, id = PF.danach(s, d.id), n = +d.id[2]; function weiter() { if (id) G.starte({ id: id }); else G.raus(); } if (n === 5 && N.P.G.einst.filme) { var name = d.welt < 5 ? "sieg" : d.welt === 6 ? "freund" : "", merk = name + (name === "sieg" ? d.welt : ""); if (name && !s.film[merk]) { N.menue.weg(); B.neuStart(); G.film(name, { welt: d.welt }, merk, function () { if (d.welt === 6) G.raus(); else weiter(); }); return; } } weiter();
+      var d = R.def, s = R.s, id = PF.danach(s, d.id), n = +d.id[2]; function weiter() { if (id) G.starte({ id: id }); else G.raus(); } if (n === 5 && N.P.G.einst.filme) { var name = d.welt < 5 ? "sieg" : d.welt === 6 ? "freund" : "", merk = name + (name === "sieg" ? d.welt : ""); if (name && !s.film[merk]) { N.menue.weg(); B.neuStart(); if (R.netz) N.netz.film([name, { welt: d.welt }, merk]); G.film(name, { welt: d.welt }, merk, function () { if (d.welt === 6) G.raus(); else weiter(); }); return; } } weiter();
     };
-    G.nochmal = function () { var w = R.w; G.starte({ id: w.id, def: w.def, modus: w.modus, datum: w.datum, bau: w.bau, nach: w.nach, film: false }); };
+    G.nochmal = function () { var w = R.w; G.starte({ id: w.id, def: w.def, modus: w.modus, datum: w.datum, keim: w.keim, bau: w.bau, nach: w.nach, film: false }); };
     /* Tageslauf: heute für alle dieselbe Strecke. Nachtjagd: jedes Mal eine andere. Kino: ein Film auf seiner Bühne, danach zurück */
-    G.tageslauf = function () { var d = PF.datum(); G.starte({ def: D.tag(d), modus: "tag", datum: d, nach: "tag" }); }; G.jagd = function () { G.starte({ def: D.jagd(1 + Math.floor(Math.random() * 1e9)), modus: "jagd", nach: "extras" }); }; G.kino = function (k) { G.starte({ id: k[2], modus: "kino", kino: k, nach: "kino" }); };
+    G.tageslauf = function () { var d = PF.datum(); G.starte({ def: D.tag(d), modus: "tag", datum: d, nach: "tag" }); }; G.jagd = function () { var k = 1 + Math.floor(Math.random() * 999999999); G.starte({ def: D.jagd(k), keim: k, modus: "jagd", nach: "extras" }); }; G.kino = function (k) { G.starte({ id: k[2], modus: "kino", kino: k, nach: "kino" }); };
     /* zurück zur letzten Laterne, aus der Pause heraus */
     G.zurLaterne = function () { G.weiter(); if (R.netz) { N.netz.runde(); return; } st.ev = []; K.alleZurueck(L, st); var ev = st.ev; neueRunde(); ev.forEach(ereignis); ortet(true); };
-    G.raus = function (id) { if (G.lage === "laden") return; var w = R ? R.def : null, k = R && R.modus === "kampagne", nx = id || (k ? PF.danach(R.s, w.id) || w.id : null), nach = R && R.w.nach; G.lage = "laden"; warteWeg(); I.stelle("film"); N.menue.weg(); if (F.an) F.ende(); A.farben(["#ffd84a", "#170d2b", "#ff6fc0", "#170d2b", "#5ff0ff"]); A.vorhang(true, function () { setTimeout(function () { T.aus(); A.zeige(false); A.namen([]); R = G.lauf = null; I.tanz = false; stern = null; N.karte.oeffne(k ? nx : null); if (nach) { if (nach !== "extras") N.menue.unter("extras"); N.menue.zeige(nach, {}, { still: 1 }); } A.vorhang(false); }, 30); }); };
+    G.raus = function (id) { if (G.lage === "laden") return; var w = R ? R.def : null, k = R && R.modus === "kampagne", nx = id || (k ? PF.danach(R.s, w.id) || w.id : null), nach = R && R.w.nach; if (N.netz) N.netz.raus(nx); G.lage = "laden"; A.hinweis(""); warteWeg(); I.stelle("film"); N.menue.weg(); if (F.an) F.ende(); A.farben(["#ffd84a", "#170d2b", "#ff6fc0", "#170d2b", "#5ff0ff"]); A.vorhang(true, function () { setTimeout(function () { T.aus(); A.zeige(false); A.namen([]); R = G.lauf = null; I.tanz = false; stern = null; N.karte.oeffne(k ? nx : null); if (nach) { if (nach !== "extras") N.menue.unter("extras"); N.menue.zeige(nach, {}, { still: 1 }); } A.vorhang(false); }, 30); }); };
 
     /* ---------- Pause ---------- */
     G.pause = function (still) { if (G.lage !== "spiel" || st.won || R.ende) return; if (R.netz) { I.stelle("menue"); N.menue.zeige("pause", { netz: 1 }); return; } G.lage = "pause"; I.stelle("menue"); T.pause(true); if (!still) S.spiel("auf", { laut: 0.6 }); N.menue.zeige("pause", {}); };
-    G.weiter = function () { N.menue.weg(); I.stelle("spiel"); if (R.netz) return; if (G.lage === "pause") { G.lage = "spiel"; if (L.tanz) { pauseT = 1.26; R.zaehl = 0; T.vor(st.t - pauseT); } else T.pause(false); } };
+    G.weiter = function () { N.menue.weg(); I.stelle(G.lage === "spiel" || G.lage === "pause" ? "spiel" : "film"); if (R.netz) return; if (G.lage === "pause") { G.lage = "spiel"; if (L.tanz) { pauseT = 1.26; R.zaehl = 0; T.vor(st.t - pauseT); } else T.pause(false); } };
     document.addEventListener("visibilitychange", function () { if (document.hidden && !(R && R.netz)) G.pause(true); });
     /* für Tests */
     G.zustand = function () { return { lage: G.lage, st: st, L: L, R: R, vis: vis }; };

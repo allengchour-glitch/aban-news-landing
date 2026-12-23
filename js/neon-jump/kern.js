@@ -61,7 +61,7 @@
     for (k in st.orb) { st.orb[k] -= DT; if (st.orb[k] <= 0) delete st.orb[k]; }
     for (k in st.geg) if (st.geg[k] < 90) { st.geg[k] -= DT; if (st.geg[k] <= 0) { delete st.geg[k]; st.ev.push({ k: "gegnerda", o: +k }); } }
     for (i = 0; i < n; i++) if (nur === undefined || nur === i) lauf(L, st, i, e[i] || { x: 0 }, t0, nur);
-    if (nur === undefined || nur === 0) welt(L, st);
+    welt(L, st, nur !== undefined && nur !== 0);
   }
 
   function lauf(L, st, i, e, t0, nur) {
@@ -159,7 +159,7 @@
   /* Stampfer: Wucht nach beiden Seiten, auch gegen Igel */
   function wucht(L, st, i, l, weit) { var h = st.h[i]; for (var k = 0; k < l.length; k++) if (l[k].k === "g") { var n = l[k].i, o = L.g[n]; if (st.geg[n]) continue; var q = gegner(o, st.t); if (Math.abs(q[0] - h.x) < weit && Math.abs(q[1] - h.y) < (weit > 4 ? 5 : 1.8)) { st.geg[n] = o.mv ? 2.5 : 99; st.ev.push({ k: "gegner", i: i, o: n, x: q[0], y: q[1], w: "wucht" }); } } }
   /* Doppelwucht: stampfen zwei fast gleichzeitig nah beieinander auf, fegt es alles im Umkreis weg */
-  function gemeinsam(L, st, i, x, y) { var w = st.wt; if (w && w.i !== i && st.geh - w.t < 0.4 && Math.abs(w.x - x) < 9 && Math.abs(w.y - y) < 4) { st.wt = null; st.ev.push({ k: "zusammen", i: i, x: (w.x + x) / 2, y: Math.max(w.y, y) }); wucht(L, st, i, nahe(L, x).concat(nahe(L, x + 10), nahe(L, x - 10)), 11); } else st.wt = { t: st.geh, i: i, x: x, y: y }; }
+  function gemeinsam(L, st, i, x, y, z) { var w = st.wt; if (z === undefined) z = st.geh; if (w && w.i !== i && Math.abs(z - w.t) < 0.4 && Math.abs(w.x - x) < 9 && Math.abs(w.y - y) < 4) { st.wt = null; st.ev.push({ k: "zusammen", i: i, x: (w.x + x) / 2, y: Math.max(w.y, y) }); wucht(L, st, i, nahe(L, x).concat(nahe(L, x + 10), nahe(L, x - 10)), 11); } else st.wt = { t: z, i: i, x: x, y: y }; }
   function impuls(L, st, i, ri) {
     var h = st.h[i], b = st.boss; st.impuls[ri] = 1; st.ev.push({ k: "impuls", i: i, o: ri, x: h.x, y: h.y });
     if (b && !b.tot) { b.hp--; b.st = 1.8; b.x -= 13; if (b.hp <= 0) { b.tot = 1; st.ev.push({ k: "bosstot", x: b.x, y: h.y }); } else st.ev.push({ k: "bosstreffer", x: b.x, y: h.y }); }
@@ -203,16 +203,17 @@
       case "f": o = L.f[n]; if (st.met[n] === undefined) { if (h.x > o.x - 9 && h.x < o.x + 4) { st.met[n] = 0; st.ev.push({ k: "warnung", o: n, x: o.x, y: o.y }); } } else if (st.met[n] > 0.85 && st.met[n] < 1.25 && Math.abs(o.x - h.x) < 1.35 && Math.abs(o.y + 1 - h.y) < 1.8) return tod(L, st, i, "meteor"); break; } }
     if (st.boss && !st.boss.tot && h.x - HW < st.boss.x) tod(L, st, i, "boss");
   }
-  function welt(L, st) {
-    if (st.kg > 0) st.kg -= DT; if (L.frist && !st.won && !st.zu && st.geh > L.frist) { st.zu = 1; st.ev.push({ k: "entwischt" }); }
+  /* gast: rechnet nur vor, entscheiden darf der Gastgeber */
+  function welt(L, st, gast) {
+    if (st.kg > 0) st.kg -= DT; if (L.frist && !gast && !st.won && !st.zu && st.geh > L.frist) { st.zu = 1; st.ev.push({ k: "entwischt" }); }
     for (var k in st.met) { var v = st.met[k]; if (v < 3) { st.met[k] = v + DT; if (v < 0.85 && v + DT >= 0.85) st.ev.push({ k: "einschlag", o: +k, x: L.f[k].x, y: L.f[k].y }); } }
     var b = st.boss, vorn = -99; st.h.forEach(function (h) { if (!(h.tot > 0 || h.blase || h.fort)) vorn = Math.max(vorn, h.x); });
     if (b && !b.tot) {
-      if (!b.an) { if (vorn > L.start[0] + 5) { b.an = 1; st.ev.push({ k: "boss", x: b.x, y: 0 }); } }
+      if (!b.an) { if (!gast && vorn > L.start[0] + 5) { b.an = 1; st.ev.push({ k: "boss", x: b.x, y: 0 }); } }
       else if (b.st > 0) b.st -= DT;
       else if (vorn > -99) b.x += (L.boss.v + (L.boss.plus || 0) * Math.max(0, vorn) + Math.max(0, vorn - b.x - 17) * 1.2) * DT;
     }
-    if (!st.won) { var a = st.h.every(function (h) { return h.ziel || h.fort; }) && st.h.some(function (h) { return h.ziel; }); st.aus = a ? st.aus + DT : 0; if (a && st.aus > 0.05) { st.won = true; st.ev.push({ k: "sieg", x: L.ziel[0], y: L.ziel[1] }); } }
+    if (!st.won && !gast) { var a = st.h.every(function (h) { return h.ziel || h.fort; }) && st.h.some(function (h) { return h.ziel; }); st.aus = a ? st.aus + DT : 0; if (a && st.aus > 0.05) { st.won = true; st.ev.push({ k: "sieg", x: L.ziel[0], y: L.ziel[1] }); } }
   }
 
   /* Suchraster in x, damit jeder Schritt nur Nahes prüft */
