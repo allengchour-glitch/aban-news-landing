@@ -1,12 +1,12 @@
 {
-  "version": "7d0a0795a0602824c8a9",
-  "bytes": 169341477,
-  "count": 310,
+  "version": "95e3aa276f639da88cec",
+  "bytes": 169354120,
+  "count": 311,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 51570,
-      "sha256": "9a0c5d095183fe431e576c8df51baa781d801b250ba624df96343303f0cd2235"
+      "bytes": 52051,
+      "sha256": "999c71b10e410daca544634a7c23b8c060999781ccf1e70218748462203f8672"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -85,8 +85,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/audio.js",
-      "bytes": 27166,
-      "sha256": "c1d564d38a09dbfe5b5af9a10b2aec753f527a0f3fdcd6b4144b714fa04e91f0"
+      "bytes": 28006,
+      "sha256": "40f8d7cf851169d479020165bf3fd1e2ae908e646180edb27bd57362e92b7bc0"
     },
     {
       "url": "/gitarrenstudio-assets/aufnahme.js",
@@ -115,8 +115,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/beatcheck.js",
-      "bytes": 45673,
-      "sha256": "5c0d1a46df3a8267d9a60a7ba93221b9607e8443f5ba64a3ce05b0584551b24e"
+      "bytes": 45896,
+      "sha256": "6bf83ba1ca6622ff4f6506e68acfa7a069fea6ed844d393a244431724b31e659"
     },
     {
       "url": "/gitarrenstudio-assets/begleitung.js",
@@ -295,13 +295,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.css",
-      "bytes": 11202,
-      "sha256": "426dc87c6a300624d2e6fadb375ce5ec81e073abde23b1ac477f4dd3149eba7e"
+      "bytes": 11982,
+      "sha256": "98b337b9d0cfec6fe730bcdf0ae7e16fce82e9f7167e57d87ddf1245c719821c"
     },
     {
       "url": "/gitarrenstudio-assets/grifftrainer.js",
-      "bytes": 30883,
-      "sha256": "74b84ccbfa1052759970f5519581af8a3816fcab3188182a82d71e8519b1e719"
+      "bytes": 35091,
+      "sha256": "83eaa756150be8ae50e2d0cd90750576122a46c091e6fabd5323cd626652eb89"
     },
     {
       "url": "/gitarrenstudio-assets/hoerstimme.js",
@@ -627,6 +627,11 @@
       "url": "/gitarrenstudio-assets/salzluft.mp3",
       "bytes": 1681823,
       "sha256": "3a49353f80294fe004efaace5cdb5a823a749350f2559a71f12bb41717eb1fca"
+    },
+    {
+      "url": "/gitarrenstudio-assets/schlagmuster.js",
+      "bytes": 6111,
+      "sha256": "a4c0f8663ae29736079e5d56874ba4d55a4d3d8259772e92d16b26095058d6a4"
     },
     {
       "url": "/gitarrenstudio-assets/schueler.js",

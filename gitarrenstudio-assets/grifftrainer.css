@@ -104,6 +104,17 @@
 #griffStudio #gLoop{width:44px;flex:none}
 #griffStudio #gLoop[aria-pressed=true]{background:#285348;color:var(--tap);border-color:#5fa597}
 #gHinweis{padding:12px 0;font-size:15px;color:#deebe5;min-height:46px}
+#gMuster{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:10px}
+#gMuster[hidden]{display:none}
+#gMuster span{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:9px;background:#1f2a25;color:#a9bab1}
+#gMuster b{font-size:18px;line-height:1.15;color:#deebe5}
+#gMuster small{font-size:12px}
+#gMuster .an{background:#c1f67d;color:#152018}
+#gMuster .an b{color:#152018}
+#griffStudio #gHoeren{width:100%;min-height:42px;margin-top:8px;background:#285348;border:1px solid #5fa597;border-radius:11px;color:#eafff6;font:inherit;font-size:14px;font-weight:700}
+#gHoeren[hidden],#gMessung[hidden]{display:none}
+#gHoeren svg{width:18px;height:18px;margin-right:7px;vertical-align:-4px}
+#gMessung{margin-top:12px;container-type:inline-size}
 .gZeile{display:flex;align-items:center;gap:16px;margin:0 0 12px}
 .gZeile>div{text-align:center;flex:1;min-width:0}
 #gTakt{font-size:14px;font-variant-numeric:tabular-nums}
