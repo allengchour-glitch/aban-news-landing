@@ -35,7 +35,7 @@
         else { var a = B.karts[G.ich], h = a.h, e = 1 - (1 - u) * (1 - u), w = 2.6 - e * 2.6, ab = 7.5 - e * 1.4; kam.position.set(a.x - M.sin(h + w) * ab, a.y + 1.5 + e * 1.25, a.z + M.cos(h + w) * ab); blick.set(a.x + M.sin(h) * 7 * e, a.y + 1.1, a.z - M.cos(h) * 7 * e); }
       } };
     };
-    G.ampel = function () { if (G.lage === "ampel") return; A.ansageWeg(); G.lage = "ampel"; G.zeit = 0; B.kamera = { art: "fahrt" }; B.schnitt(); A.zeige(true); I.stelle("spiel"); ton("start", G.lauf); if (!N.P.aktiv() || !N.P.aktiv().z.laeufe) A.hinweis("Gas gibt dein Kart von selbst. Lenken: <kbd>" + I.taste("l") + "</kbd>", 6); else if (!hilf.start) A.hinweis("Halte <kbd>" + I.taste("d") + "</kbd> kurz vor dem Start für einen Blitzstart", 2.4); };
+    G.ampel = function () { if (G.lage === "ampel" || N.netz && N.netz.halt()) return; A.hinweis(""); A.ansageWeg(); G.lage = "ampel"; G.zeit = 0; B.kamera = { art: "fahrt" }; B.schnitt(); A.zeige(true); I.stelle("spiel"); ton("start", G.lauf); if (!N.P.aktiv() || !N.P.aktiv().z.laeufe) A.hinweis("Gas gibt dein Kart von selbst. Lenken: <kbd>" + I.taste("l") + "</kbd>", 6); else if (!hilf.start) A.hinweis("Halte <kbd>" + I.taste("d") + "</kbd> kurz vor dem Start für einen Blitzstart", 2.4); };
 
     /* kleine Hilfen beim ersten Mal, jede nur einmal je Lauf und nur im ersten Gebiet */
     function hilfe(k, z) {
@@ -45,7 +45,7 @@
     function polNah(z, k) { return z.S.dinge.some(function (o) { var x = z.S.mod(o.s - k.s); return (o.a === "band" || o.a === "tor") && x < 90; }); }
 
     function ereignis(e, z) {
-      B.ereignis(e, z); ton("ereignis", { e: e, z: z, ich: G.ich }); if (N.netz) N.netz.ereignis(e, z); if (e.i !== G.ich) { if (e.a === "panzer") { A.spruch(e.x === 1 ? "Noch einer!" : "Panzer geknackt!", "#ffd84a", 1); G.langsam = 0.35; } if (e.a === "panzeraus") { A.spruch("Alle Panzer weg!", "#ff6fc0", 1); G.langsam = 0.9; } return; } var k = z.karts[G.ich];
+      B.ereignis(e, z); ton("ereignis", { e: e, z: z, ich: G.ich }); if (e.i !== G.ich) { if (e.a === "panzer") { A.spruch(e.x === 1 ? "Noch einer!" : "Panzer geknackt!", "#ffd84a", 1); G.langsam = 0.35; } if (e.a === "panzeraus") { A.spruch("Alle Panzer weg!", "#ff6fc0", 1); G.langsam = 0.9; } return; } var k = z.karts[G.ich];
       switch (e.a) {
         case "los": break; case "blitzstart": A.spruch("Blitzstart!", "#ffd84a", 1); I.ruettle(0.6, 60); break; case "turbo": A.spruch(["", "Turbo!", "Super-Turbo!", "Prisma-Turbo!"][e.x], STUFE[e.x], e.x > 2); I.ruettle(0.25 + e.x * 0.2, 25 + e.x * 15); break; case "trickland": A.spruch(LOB[k.zahl.tricks % 4], "#ffe14d"); break;
         case "richtig": A.spruch(e.x > 1 ? "Farbe ×" + e.x : "Richtige Farbe!", root.RallyePol[k.pol], e.x > 4); if (z.art === "prisma") A.spruch("+3 Sekunden", "#a2ee4a"); break; case "falsch": A.spruch("Falsche Farbe", "#cbbce8"); I.ruettle(0.5, 60); break; case "wind": A.spruch("Windschatten!", "#bfefff"); break;
@@ -69,7 +69,7 @@
     /* Geist: fünf Bilder je Sekunde, dazwischen fliessend */
     function geistzeigen(z) { if (!geist || !B.geist) return; var t = M.max(0, z.t) * 5, i = M.floor(t), u = t - i, w = geist.w, a = i * 4, b = a + 4; if (b + 3 >= w.length) { B.geist.sicht(false); return; } B.geist.sicht(z.t > 0.2); B.geist.setze(w[a] + (w[b] - w[a]) * u, w[a + 1] + (w[b + 1] - w[a + 1]) * u, (w[a + 2] + (w[b + 2] - w[a + 2]) * u), (w[a + 3] + (w[b + 3] - w[a + 3]) * u)); }
     function schritt() {
-      var z = G.z, k = z.karts[G.ich], e, vt = z.t; B.merke(z); e = G.lage === "ampel" || G.lage === "fahrt" ? (G.fahrer ? G.fahrer(z, k) : I.hol()) : {}; if (e.h !== undefined) B.kamera.zurueck = e.h && B.kamera.art === "fahrt"; G.letzte = e; if (N.netz) N.netz.schritt(z, e); var ein = {}; ein[G.ich] = e; R.schritt(z, ein).forEach(function (x) { ereignis(x, z); });
+      var z = G.z, k = z.karts[G.ich], e, vt = z.t; B.merke(z); e = G.lage === "ampel" || G.lage === "fahrt" ? (G.fahrer ? G.fahrer(z, k) : I.hol()) : {}; if (e.h !== undefined) B.kamera.zurueck = e.h && B.kamera.art === "fahrt"; G.letzte = e; var ein = {}, ev; ein[G.ich] = e; ev = R.schritt(z, ein); if (N.netz && N.netz.aktiv()) ev = N.netz.nach(z, ev); ev.forEach(function (x) { ereignis(x, z); });
       if (z.t < 0) { var n = M.ceil(-z.t); if (n <= 3 && n !== M.ceil(-vt) || vt > z.t) { A.zahl(M.min(3, n) + "", "#ffd84a"); if (B.A.zeigeAmpel) B.A.zeigeAmpel(4 - M.min(3, n)); ton("zaehl", n); } } else if (vt < 0) { if (B.A.zeigeAmpel) B.A.zeigeAmpel(4); A.zahl("Los!", "#a2ee4a"); ton("zaehl", 0); G.lage = "fahrt"; }
       if (spur && z.t >= 0 && !k.fertig && spur.length < 8800 && M.floor(z.t * 5 + 1e-6) * 4 >= spur.length) spur.push(M.round(k.s * 100) / 100, M.round(k.q * 100) / 100, M.round(k.z * 100) / 100, M.round((k.psi + (k.drift || 0) * 0.46) * 1000) / 1000); if (z.karts.length > 3 && k.platz === z.karts.length && z.t > 8) letzter = true;
       if (!k.fertig) { var s = -1e9; z.karts.forEach(function (a) { if (a !== k && a.s > s) s = a.s; }); G.vor = (k.s - s) / 38; } if (G.lage === "fahrt" && !G.fahrer) hilfe(k, z);
@@ -78,7 +78,7 @@
     G.bild = function (dt) {
       if (!G.z || G.lage === "laden" || G.lage === "leer" || G.lage === "garage") return false; if (G.lage === "pause") return false; G.zeit += dt; var z = G.z;
       if (G.lage === "flug") { if (G.zeit > 5.95) G.ampel(); B.tick(dt, z, 1); A.tick(dt, null); return true; }
-      if (G.lage === "ergebnis" && N.F && N.F.an) return false; var f = 1; if (G.langsam > 0) { G.langsam -= dt; f = 0.32; } G.rest += dt * f; var n = 0; while (G.rest >= DT && n++ < 8) { G.rest -= DT; schritt(); if (G.lage === "laden") return false; } if (n > 7) G.rest = 0;
+      if (G.lage === "ergebnis" && N.F && N.F.an) return false; var f = 1; if (G.langsam > 0) { G.langsam -= dt; if (!(N.netz && N.netz.aktiv())) f = 0.32; } if (N.netz) f *= N.netz.tempo(); G.rest += dt * f; var n = 0; while (G.rest >= DT && n++ < 8) { G.rest -= DT; schritt(); if (G.lage === "laden") return false; } if (n > 7) G.rest = 0;
       if (G.lage === "ziel") { endT += dt; if (endT > (root.RallyeSchnell ? 0.1 : 3.4)) fertig(); } geistzeigen(z); B.tick(dt * f, z, G.rest / DT); A.tick(dt, z); ton("fahrt", { z: z, ich: G.ich, dt: dt, laut: G.lage === "ergebnis" ? 0.25 : 1 }); return true;
     };
     G.weiterfilm = function () { if (G.lage === "flug") G.ampel(); else if (G.lage === "ziel" && endT > 1) endT = 99; };

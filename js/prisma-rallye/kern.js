@@ -135,17 +135,17 @@
   }
   R.benutze = benutze;
   function vorne(z, k) { var b = null; if (z.art === "chef" && !k.ki) { z.karts.forEach(function (a) { if (a.chef && a.s > k.s && a.s - k.s < 170) b = a; }); if (b) return b.i; } z.karts.forEach(function (a) { if (a !== k && !a.fertig && a.s > k.s && a.s - k.s < 160 && (!b || a.s < b.s)) b = a; }); return b ? b.i : -1; }
-  function getroffen(z, a, i) { if (z.karts[i] && i !== a.i) z.karts[i].zahl.treff++; melde(z, "getroffen", a, i); }
+  function getroffen(z, a, i, g) { if (z.karts[i] && i !== a.i) z.karts[i].zahl.treff++; z.e.push({ a: "getroffen", i: a.i, x: i, g: g }); }
   function flieger(z) {
-    z.geschosse = z.geschosse.filter(function (g) { g.t += DT; g.s += g.v * DT; var a = z.karts[g.ziel], x; if (a && a.s > g.s - 4) g.q += grenz((a.q - g.q) * 5, -16, 16) * DT; else g.q *= 0.985; for (x = 0; x < z.karts.length; x++) { a = z.karts[x]; if (a.i !== g.i && !a.fern && M.abs(a.s - g.s) < 2.4 && M.abs(a.q - g.q) < 2 && a.z < 2.4) { prall(z, a); getroffen(z, a, g.i); return false; } } return g.t < 3.6; });
-    z.fallen = z.fallen.filter(function (g) { for (var x = 0; x < z.karts.length; x++) { var a = z.karts[x]; if (!a.fern && (a.i !== g.i || z.t - g.t > 1.2) && a.z < 1 && M.abs(z.S.mod(a.s - g.s + 5) - 5) < 1.7 && M.abs(a.q - g.q) < 1.8) { prall(z, a, 0.7); getroffen(z, a, g.i); return false; } } return z.t - g.t < 45; });
+    z.geschosse = z.geschosse.filter(function (g) { g.t += DT; g.s += g.v * DT; var a = z.karts[g.ziel], x; if (a && a.s > g.s - 4) g.q += grenz((a.q - g.q) * 5, -16, 16) * DT; else g.q *= 0.985; for (x = 0; x < z.karts.length; x++) { a = z.karts[x]; if (a.i !== g.i && !a.fern && M.abs(a.s - g.s) < 2.4 && M.abs(a.q - g.q) < 2 && a.z < 2.4) { prall(z, a); getroffen(z, a, g.i, g.id); return false; } } return g.t < 3.6; });
+    z.fallen = z.fallen.filter(function (g) { for (var x = 0; x < z.karts.length; x++) { var a = z.karts[x]; if (!a.fern && (a.i !== g.i || z.t - g.t > 1.2) && a.z < 1 && M.abs(z.S.mod(a.s - g.s + 5) - 5) < 1.7 && M.abs(a.q - g.q) < 1.8) { prall(z, a, 0.7); getroffen(z, a, g.i, g.id); return false; } } return z.t - g.t < 45; });
   }
   /* Karts schieben sich weg, der Schwerere gewinnt; dicht dahinter gibt es Windschatten */
   function paare(z) {
     var l = z.karts, i, j; for (i = 0; i < l.length; i++) for (j = i + 1; j < l.length; j++) { var a = l[i], b = l[j], ds = b.s - a.s, dq = b.q - a.q; if (z.t < 0) continue; if (M.abs(ds) < 13 && M.abs(ds) > 3 && M.abs(dq) < 1.9) { var h = ds > 0 ? a : b; if (h.v > 26 && !h.luft) { h.wind = M.min(1.2, h.wind + DT * 2); if (h.wind >= 1.15 && einmal(z, h, { id: "w" }, 4)) { turbo(h, 0.8, 1.22); melde(z, "wind", h); } } }
-      if (M.abs(ds) < W.lang * 1.15 && M.abs(dq) < W.breit * 1.75 && M.abs(a.z - b.z) < 1.4 && a.fall <= 0 && b.fall <= 0) { var ma = a.werte[6], mb = b.werte[6], sum = ma + mb, t = (W.breit * 1.75 - M.abs(dq)) * (dq < 0 ? -1 : 1); if (!a.fern) a.q -= t * mb / sum * 0.6; if (!b.fern) b.q += t * ma / sum * 0.6; if (einmal(z, a, { id: "k" + j }, 0.5)) { melde(z, "rempler", a, j); [[a, b], [b, a]].forEach(function (p) { if (p[0].chef && !p[1].ki && p[1].turbo > 0 && p[1].v > p[0].v + 1 && prall(z, p[0], 0.6)) p[1].zahl.treff++; }); } } }
+      if (M.abs(ds) < W.lang * 1.15 && M.abs(dq) < W.breit * 1.75 && M.abs(a.z - b.z) < 1.4 && a.fall <= 0 && b.fall <= 0) { var ma = a.werte[6], mb = b.werte[6], sum = ma + mb, t = (W.breit * 1.75 - M.abs(dq)) * (dq < 0 ? -1 : 1); if (!a.fern) a.q -= t * mb / sum * 0.6; if (!b.fern) b.q += t * ma / sum * 0.6; if (einmal(z, a, { id: "k" + j }, 0.5)) { melde(z, "rempler", a, j); [[a, b], [b, a]].forEach(function (p) { if (!p[0].chef || p[1].ki || p[1].fern || p[1].turbo <= 0 || p[1].v <= p[0].v + 1) return; /* online rechnet der Gastgeber den Endgegner */ if (p[0].fern) melde(z, "ramme", p[1], p[0].i); else if (prall(z, p[0], 0.6)) p[1].zahl.treff++; }); } } }
   }
-  function reihenfolge(z) { z.karts.slice().sort(function (a, b) { return a.fertig && b.fertig ? a.ziel - b.ziel : a.fertig ? -1 : b.fertig ? 1 : b.s - a.s; }).forEach(function (k, i) { k.platz = i + 1; }); }
+  function reihenfolge(z) { z.karts.slice().sort(function (a, b) { return a.fertig && b.fertig ? (z.nachZeit ? a.fertig - b.fertig : a.ziel - b.ziel) : a.fertig ? -1 : b.fertig ? 1 : b.s - a.s; }).forEach(function (k, i) { k.platz = i + 1; }); }
 
   /* ---------- Gegner: schauen voraus, driften in engen Kurven, passen den Pol an ---------- */
   R.ki = function (z, k) {
@@ -188,11 +188,11 @@
       if (art === 3) { var frei = M.floor(wuerfel(z) * 5); for (i = 0; i < 5; i++) if (i !== frei) z.fallen.push({ id: z.nid++, s: k.s - 6, q: (i - 2) * b * 0.42, i: k.i, t: z.t }); }
       if (art === 4) for (i = 0; i < 5; i++) z.fallen.push({ id: z.nid++, s: k.s - 5 - i * 7, q: k.q * 0.5 + M.sin(c.n + i * 1.3) * b * 0.6, i: k.i, t: z.t });
       if (art === 5) { melde(z, "welle", k); z.karts.forEach(function (a) { if (a !== k && !a.fern && M.abs(a.s - k.s) < 17) prall(z, a, 0.7); }); }
-      if (c.nr === 6 && c.n % 3 === 0) z.karts.forEach(function (a) { if (!a.ki && !a.fern && a.schild <= 0) { a.pol = 1 - a.pol; a.polT = 0.4; melde(z, "umpol", a, a.pol); } });
+      if (c.nr === 6 && c.n % 3 === 0) melde(z, "umpolen", k); if (c.nr === 6 && c.n % 3 === 0) z.karts.forEach(function (a) { if (!a.ki && !a.fern && a.schild <= 0) { a.pol = 1 - a.pol; a.polT = 0.4; melde(z, "umpol", a, a.pol); } });
       melde(z, "chefschlag", k, art); return; }
     c.t -= DT * (c.leben ? 1 : 0.5); if (c.t <= 0 && h && M.abs(h.s - k.s) < 90) { c.t = (z.stufe > 1 ? 5.2 : 6.6) + wuerfel(z) * 2; c.lade = 0.95; melde(z, "cheflade", k, c.nr); }
   }
   /* Uhr der Sonderläufe */
-  function uhr(z) { if (z.t < 0 || z.aus || !z.uhr) return; var k = z.karts.filter(function (a) { return !a.ki; })[0]; if (k && k.fertig) return; var v = z.uhr; z.uhr = M.max(0, z.uhr - DT); if (M.ceil(z.uhr) < M.ceil(v) && z.uhr < 5) melde(z, "tick", k, M.ceil(z.uhr)); if (!z.uhr) { z.aus = "zeit"; melde(z, "zeitaus", k); } }
+  function uhr(z) { if (z.t < 0 || z.aus || !z.uhr) return; var k = z.mein === undefined ? z.karts.filter(function (a) { return !a.ki; })[0] : z.karts[z.mein]; if (k && k.fertig) return; var v = z.uhr; z.uhr = M.max(0, z.uhr - DT); if (M.ceil(z.uhr) < M.ceil(v) && z.uhr < 5) melde(z, "tick", k, M.ceil(z.uhr)); if (!z.uhr) { z.aus = "zeit"; melde(z, "zeitaus", k); } }
   R.fahre = fahre; return R;
 });
