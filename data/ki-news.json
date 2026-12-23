@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22T11:28:12Z",
+ "stand": "2026-12-23T11:26:17Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Opus 5.6 und Sonnet 5.6 sind da: Für wen sich die neuen Claude-Modelle lohnen",
-   "u": "https://t3n.de/news/opus-5-6-und-sonnet-5-6-sind-da-fuer-wen-sich-die-neuen-claude-modelle-lohnen-1779694/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-22T11:00:36Z",
-   "s": "Nach der Veröffentlichung der Vorgängermodelle im September hat Anthropic jetzt zwei neue Versionen auf den Markt gebracht. Laut unabhängigen Tests sind sie sehr leistungsfähig – aber auch langsam und…",
-   "sprache": "de"
-  },
-  {
-   "t": "heise+ | Was KI-Agentenschwärme gefährlich macht",
-   "u": "https://www.heise.de/hintergrund/Was-KI-Agentenschwaerme-gefaehrlich-macht-11537930.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
-   "q": "heise",
-   "d": "2026-12-22T11:00:00Z",
-   "s": "KI-Agenten tun im Schwarm Dinge, auf die alleine keiner käme – auch gefährliche. IT-Systeme sollten daher für Schwarmüberfälle gewappnet sein.",
-   "sprache": "de"
-  },
-  {
-   "t": "heise-Angebot: IT-Psychologie im Change-Management – wie Technologie Verhalten prägt",
-   "u": "https://www.heise.de/news/IT-Psychologie-im-Change-Management-wie-Technologie-Verhalten-praegt-11548309.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-22T11:00:00Z",
-   "s": "KI-Einführung, Security und Technostress bringen klassisches Change-Management an Grenzen. Ab dem 11.02.27 lernen Teilnehmende im Classroom, damit umzugehen.",
-   "sprache": "de"
-  },
-  {
-   "t": "KI Unternehmensplanung: SAP will in Milliardenübernahme Pigment kaufen",
-   "u": "https://www.golem.de/news/ki-unternehmensplanung-sap-will-in-milliardenuebernahme-pigment-kaufen-2612-216647.html",
+   "t": "Bite Size Town angespielt: OpenAI lässt die KI bauen und uns zubeißen",
+   "u": "https://www.golem.de/news/bite-size-town-angespielt-openai-laesst-die-ki-bauen-und-uns-zubeissen-2612-216690.html",
    "q": "Golem",
-   "d": "2026-12-22T10:47:01Z",
-   "s": "Mit der Übernahme von Pigment holt sich SAP eine KI-native Plattform ins Haus, die per Agenten und MCP-Server besser Daten außerhalb der SAP-Welt zusammenführt. (SAP, KI)",
+   "d": "2026-12-23T11:02:02Z",
+   "s": "In zwei Wochen hat OpenAI mit GPT-Ada und Epic Games ein 3D-Spiel entwickelt. Wir haben uns durch die erstaunlich schöne Spielwelt gefressen. Ein Hands-on von Peter Steinlechner (Spiele-Entwicklung, K…",
    "sprache": "de"
   },
   {
-   "t": "AI in science: 5 existential questions, answered",
-   "u": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-22T10:00:00Z",
-   "s": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with …",
-   "sprache": "en"
-  },
-  {
-   "t": "Exportkontrollen für KI-Chips: Europa soll bei neuen US-Chipkontrollen mitmachen",
-   "u": "https://www.golem.de/news/exportkontrollen-fuer-ki-chips-europa-soll-bei-neuen-us-chipkontrollen-mitmachen-2612-216638.html",
-   "q": "Golem",
-   "d": "2026-12-22T08:40:01Z",
-   "s": "Ein neues Gesetzespaket soll China in der KI-Entwicklung beschränken. China und die EU kündigen Widerstand gegen die Auflagen an. (KI, Nvidia)",
-   "sprache": "de"
-  },
-  {
-   "t": "Muse Network: Meta lässt KI-Agenten miteinander kommunizieren – welche Vorteile das hat",
-   "u": "https://t3n.de/news/muse-network-ki-agenten-kommunizieren-miteinander-1779673/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Vom Lärm der Drohnen bis zu extrem gefährlicher KI: Auf diese Technologien hätten wir dieses Jahr gern verzichtet",
+   "u": "https://t3n.de/news/vom-laerm-der-drohnen-bis-zu-extrem-gefaehrlicher-ki-auf-diese-technologien-haetten-wir-dieses-jahr-gern-verzichtet-1779660/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-22T08:00:27Z",
-   "s": "Meta will, dass KI-Agenten miteinander kommunizieren, um dir und deinen engen Kontakten Aufgaben abzugeben. Dafür startet das Unternehmen jetzt das Muse Network. Welche Funktionen die KI-Agenten dadur…",
+   "d": "2026-12-23T11:00:46Z",
+   "s": "Zum Abschluss küren wir die Technologien, die sich das Jahr 2026 hätte sparen können. Davon gab es so einige. Hier kommen unsere Top 6.Pünktlich zum Jahresende weiterlesen auf t3n.de",
    "sprache": "de"
   },
   {
-   "t": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-   "u": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+   "t": "Massiver Beschwerdeanstieg: Wie Datenschutzbehörden mit der KI-Flut umgehen",
+   "u": "https://netzpolitik.org/2026/massiver-beschwerdeanstieg-wie-datenschutzbehoerden-mit-der-ki-flut-umgehen/",
+   "q": "netzpolitik.org",
+   "d": "2026-12-23T10:36:53Z",
+   "s": "Die Datenschutzbeauftragten von Berlin und Baden-Württemberg: Meike Kamp und Tobias Keber – Alle Rechte vorbehalten: Annette Koroll und LfDI BWMehr Beschwerden, mehr Anfragen, mehr Datenpannen: Im Int…",
+   "sprache": "de"
+  },
+  {
+   "t": "Arbeit an Cyberabwehr: Hoster All-inkl.com warnt vor möglichen Ausfällen",
+   "u": "https://www.golem.de/news/arbeit-an-cyberabwehr-hoster-all-inkl-com-warnt-vor-moeglichen-ausfaellen-2612-216689.html",
+   "q": "Golem",
+   "d": "2026-12-23T10:32:01Z",
+   "s": "All-inkl.com implementiert aufgrund der angespannten Cyberbedrohungslage neue Schutzmaßnahmen. Die Kundschaft muss mit Einschränkungen rechnen. (Cloud-Dienste, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "Apple im Jahresrückblick: Von Top-Hardware bis zum KI-Dilemma | Mac & i-Podcast",
+   "u": "https://www.heise.de/news/Apple-im-Jahresrueckblick-Von-Top-Hardware-bis-zum-KI-Dilemma-Mac-i-Podcast-11569895.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-23T10:22:00Z",
+   "s": "Von Neo über Duo bis zum Touch-Mac: Spannende neue Hardware kollidiert mit einer hinterherhechelnden Siri AI. Wir blicken zurück auf das Apple-Jahr.",
+   "sprache": "de"
+  },
+  {
+   "t": "Dieses Spiel wurde zu 99 Prozent von KI entwickelt – und ist ein Hit auf Steam",
+   "u": "https://t3n.de/news/spiel-99-prozent-ki-entwickelt-hit-auf-steam-1779882/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-23T10:00:23Z",
+   "s": "Auf Steam wird aktuell ein Spiel gefeiert, das zahlreiche Gamer:innen normalerweise verurteilen würden. Denn der Verantwortliche dahinter hat größtenteils KI für sein Spiel genutzt. Warum viele dennoc…",
+   "sprache": "de"
+  },
+  {
+   "t": "heise-Angebot: c’t-Sonderheft: Lokale KI statt Token aus der Cloud",
+   "u": "https://www.heise.de/news/c-t-Sonderheft-Lokale-KI-statt-Token-aus-der-Cloud-11569239.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-23T09:00:00Z",
+   "s": "KI muss nicht zwangsläufig bei Anthropic oder OpenAI laufen. Mit der richtigen Ausstattung erzeugt auch der eigene Rechner Token – ohne monatliche Kosten.",
+   "sprache": "de"
+  },
+  {
+   "t": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+   "u": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
    "q": "TechCrunch AI",
-   "d": "2026-12-21T21:55:48Z",
-   "s": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+   "d": "2026-12-22T21:13:30Z",
+   "s": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
    "sprache": "en"
   },
   {
-   "t": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-   "u": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+   "t": "AI agents are asking questions about their consciousness",
+   "u": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
    "q": "TechCrunch AI",
-   "d": "2026-12-21T21:35:40Z",
-   "s": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+   "d": "2026-12-22T20:43:51Z",
+   "s": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
    "sprache": "en"
   },
   {
-   "t": "Why biologists sense an AI reckoning ahead",
-   "u": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-21T19:26:41Z",
-   "s": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific con…",
+   "t": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "u": "https://openai.com/index/chatgpt-financial-services-updates",
+   "q": "OpenAI",
+   "d": "2026-12-22T19:00:00Z",
+   "s": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
    "sprache": "en"
   }
  ]
