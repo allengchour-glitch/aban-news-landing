@@ -3691,3 +3691,10 @@ gid://shopify/Product/16799704154503	ok	Bluetooth-Lautsprecher mit Ambient-Light
 gid://shopify/Product/16804044177799	ok	LED-Gesichtsmaske mit Infrarotlicht
 gid://shopify/Product/16815727051143	ok	LED-Basketballkorbleuchte mit Treffererkennung
 gid://shopify/Product/15448912494977	ok	F600 Fitness-Smartwatch mit Aktivitäts-Tracking
+gid://shopify/Product/15449129451905	ok	Handheld 4K Ultra-Clear Outdoor-Kamera
+gid://shopify/Product/15479468065153	ok	D11 Smartwatch mit Anruffunktion
+gid://shopify/Product/15480168743297	ok	Smartwatch Gold Edition mit Herzfrequenzmessung
+gid://shopify/Product/15500904137089	ok	Auto-Ladegerät für schnelle drahtlose Aufladung
+gid://shopify/Product/15518595056001	ok	Smartwatch mit Herzfrequenz- & Schlafüberwachung
+gid://shopify/Product/15525511659905	ok	Senioren Smartwatch 4G mit Ortungsfunktion
+gid://shopify/Product/16612791714183	ok	Wasserdichte Smartwatch mit Bluetooth und Sportfunktionen
