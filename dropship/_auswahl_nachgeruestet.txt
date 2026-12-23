@@ -5792,3 +5792,6 @@
 16822518579591	Farbe:7:7	2026-12-23	umhangetasche-im-querformat-aus-pu-637600
 16822516875655	stecker-eu	2026-12-23	nagelfrase-mit-staubabsaugung-2-in-1-5f03e8
 16822512845191	Farbe:4:4+ki	2026-12-23	umhangetasche-im-hochformat-aus-kunstleder-183552
+16822512681351	Farbe:6:6	2026-12-23	dekofigur-gorilla-aus-kunstharz-381760
+16822512320903	Farbe:3+Grösse:5:15	2026-12-23	ring-set-mit-zirkonia-2c4afb
+16820456259975	Variante:7:7+ki	2026-12-23	aufbewahrungstasche-mit-rollen-zum-umziehen-612200
