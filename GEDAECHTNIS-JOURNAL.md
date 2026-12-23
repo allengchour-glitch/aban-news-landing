@@ -20,6 +20,9 @@
 
 
 
+## 2026-12-23 🎨 «Selbst gestalten»: kein Bild zeigte einen Druck
+16 Artikel, alle Bilder leer. Printfuls Mockup-Generator (gratis, `/mockup-generator/create-task/<Printful-Produkt-ID>`, Variantennummer = SKU nach dem `_`) liefert echte Produktfotos mit eigenem Motiv; 29 Beispiele bei 15 Artikeln vorne. Falle: Variantennummern nie raten (20806 = schwarzer Hoodie, der Shop verkauft 20811 weiss). 6 Übersichtsseiten DE+FR auf Suchbegriffe, nicht verkaufte Ware (Kissen, Magnete, Bomberjacken) aus dem Text. Nachmessen 13.01.2027. Details `dropship/selbst-gestalten-2312/BERICHT.md`.
+
 ## 2026-12-23 · 🤖 Printful-Wächter: Kundenbild statt Muster, automatisch
 Betreiber «printful selbstgestalten verbessern». Neu `automation/printful_entwurf_wache.py` (24/24, Mutation 16/16): vergleicht je offener Bestellung die Druckdatei mit dem Printful-Entwurf, tauscht das Muster gegen das Kundenbild, liest zurück und meldet aufs Handy «freigeben und bezahlen». Bestätigt und bezahlt NIE. Läuft im Bestell-Runner (alle ~5 min) und im Keepalive; die Bestell-Ampel zeigt den Printful-Stand statt «KEIN CJ-Auftrag». Stickerei, Strick, fremde Datei-Adressen: nur Warnung. Am echten Auftrag #1070 nur der Lesefall geprüft, der Tausch dort von Hand mit demselben Aufruf.
 

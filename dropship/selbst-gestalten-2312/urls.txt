@@ -1,0 +1,9 @@
+badge https://cdn.shopify.com/s/files/1/0943/6856/3585/files/badge.png?v=1798040818
+mauspad https://cdn.shopify.com/s/files/1/0943/6856/3585/files/beispiel-mauspad-b.png?v=1798040989
+tote https://cdn.shopify.com/s/files/1/0943/6856/3585/files/beispiel-tote-c.png?v=1798041085
+samsung https://cdn.shopify.com/s/files/1/0943/6856/3585/files/beispiel-samsung-b.png?v=1798040988
+flasche https://cdn.shopify.com/s/files/1/0943/6856/3585/files/beispiel-flasche-b.png?v=1798040988
+tasse https://cdn.shopify.com/s/files/1/0943/6856/3585/files/beispiel-tasse-b.png?v=1798040988
+poster https://cdn.shopify.com/s/files/1/0943/6856/3585/files/poster_ec8c1e59-a00e-448a-830a-5be3986d9d30.png?v=1798040818
+notiz https://cdn.shopify.com/s/files/1/0943/6856/3585/files/notiz.png?v=1798040819
+huelle https://cdn.shopify.com/s/files/1/0943/6856/3585/files/beispiel-huelle-b.png?v=1798040989
