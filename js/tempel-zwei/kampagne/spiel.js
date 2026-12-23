@@ -80,7 +80,7 @@
   }
   function los(d, zustand) {
     def = d; L = K.parse(def); st = K.create(L); if (zustand) K.unpack(L, st, zustand); undo = []; tippN = 0; zurueckBenutzt = 0; ruf = null; aktiv = 0; wege = [null, null]; modus = "spiel"; bereit = ruhig ? 0.15 : 0.9; puffer = [0, 0];
-    document.body.className = "im-spiel" + (art === "solo" ? "" : " zwei") + (art === "lokal" ? " lokal" : ""); $("hud").hidden = false; zeige(null); if (document.activeElement) document.activeElement.blur();
+    document.body.className = "im-spiel" + (art === "solo" ? "" : " zwei"); $("hud").hidden = false; zeige(null); if (document.activeElement) document.activeElement.blur();
     B.kamera.mode = "spiel"; B.lade(L, st, +def.id[0]); B.aktiv = ich(); $("lName").textContent = (tagLauf ? "Tagesprüfung: " : def.id + " ") + def.name; $("lZiel").textContent = def.ziel; $("lZiel").style.opacity = 1; blasenWeg(); S.musik(def.boss ? "waechter" : "welt" + def.id[0]); S.spiel("anfang");
     reden = (def.talk || []).map(function (t) { t = t.split("|"); return { i: t[0] === "Ember" ? 0 : 1, t: t[1] }; }); redeT = bereit + 0.3; anzeige(true);
     if (art === "online" && rolle === "host") senden({ k: "level", d: tagLauf ? { tag: heute() } : { n: nr }, p: K.pack(st) });
@@ -121,7 +121,7 @@
   }
   /* Klang kommt von der Seite, auf der etwas passiert */
   function seite(e) { var x = e.x !== undefined ? e.x : typeof e.o === "number" && L.objs[e.o] ? L.objs[e.o].x : null; return x === null || !st ? 0 : (x - st.h[ich()].x) / 9; }
-  B.beiSchritt = function (i) { if (modus === "spiel") S.schritt(i, seite(st.h[i]), art !== "lokal" && i !== ich()); };
+  B.beiSchritt = function (i) { if (modus === "spiel") S.schritt(i, seite(st.h[i]), i !== ich()); };
   B.beiTon = function (n, o) { if (modus === "spiel") S.spiel(n, {}, seite(o)); };
   function gewonnen() {
     if (modus !== "spiel") return; modus = "sieg"; var da = erfuellt(st, def), alt = P.stern[def.id] || [0, 0, 0], vor = sterne(), neuT = [], id = def.id;
@@ -150,26 +150,25 @@
     if (modus === "spiel" && reden.length) { redeT -= dt; if (redeT <= 0) { var r = reden.shift(); $("blase" + (1 - r.i)).hidden = true; sage(r.i, r.t, 2.9); redeT = 2.3; } }
     [0, 1].forEach(function (i) { var b = $("blase" + i); if (b.hidden) return; b.dataset.t -= dt; if (b.dataset.t <= 0) { b.hidden = true; return; } var p = B.schirm(i, 2.35), w = b.offsetWidth, h = b.offsetHeight; if (!p.da) { b.style.visibility = "hidden"; return; } b.style.visibility = ""; b.style.transform = "translate(" + Math.max(8, Math.min(innerWidth - w - 8, p.x - w / 2)) + "px," + Math.max(70, p.y - h - 10) + "px)"; });
     if (mT > 0) { mT -= dt; if (mT <= 0) $("meldung").classList.remove("da"); }
-    var o = B.schirm(1 - ich(), 1), pf = $("pfeil"); pf.hidden = o.da || modus !== "spiel" || art === "lokal"; if (!pf.hidden) { var dx = o.x - innerWidth / 2, dy = o.y - innerHeight / 2, q = Math.min((innerWidth / 2 - 34) / Math.abs(dx), (innerHeight / 2 - 130) / Math.abs(dy)); pf.style.transform = "translate(" + (innerWidth / 2 + dx * q - 13) + "px," + (innerHeight / 2 + dy * q - 18) + "px) rotate(" + Math.atan2(dy, dx) + "rad)"; }
+    var o = B.schirm(1 - ich(), 1), pf = $("pfeil"); pf.hidden = o.da || modus !== "spiel"; if (!pf.hidden) { var dx = o.x - innerWidth / 2, dy = o.y - innerHeight / 2, q = Math.min((innerWidth / 2 - 34) / Math.abs(dx), (innerHeight / 2 - 130) / Math.abs(dy)); pf.style.transform = "translate(" + (innerWidth / 2 + dx * q - 13) + "px," + (innerHeight / 2 + dy * q - 18) + "px) rotate(" + Math.atan2(dy, dx) + "rad)"; }
     if (st.t > 14 && $("lZiel").style.opacity !== "0") $("lZiel").style.opacity = "0";
   }
 
   /* ---------- Eingabe ---------- */
   var T = {}, stick = { x: 0, y: 0, id: null };
   function achse(l, r, o, u) { return [(T[r] ? 1 : 0) - (T[l] ? 1 : 0), (T[u] ? 1 : 0) - (T[o] ? 1 : 0)]; }
-  function pad(n) { var p = navigator.getGamepads ? [].filter.call(navigator.getGamepads(), Boolean)[n] : null; if (!p) return [0, 0]; var x = Math.abs(p.axes[0]) > 0.25 ? p.axes[0] : 0, y = Math.abs(p.axes[1]) > 0.25 ? p.axes[1] : 0; if (p.buttons[14] && p.buttons[14].pressed) x = -1; if (p.buttons[15] && p.buttons[15].pressed) x = 1; if (p.buttons[12] && p.buttons[12].pressed) y = -1; if (p.buttons[13] && p.buttons[13].pressed) y = 1; ["0", "3", "9"].forEach(function (b) { var an = p.buttons[b] && p.buttons[b].pressed, k = "pad" + n + b; if (an && !T[k]) { var i = art === "lokal" ? n : ich(); if (b === "0") tun(i); else if (b === "3") wechsel(); else pausieren(); } T[k] = an; }); return [x, y]; }
+  function pad(n) { var p = navigator.getGamepads ? [].filter.call(navigator.getGamepads(), Boolean)[n] : null; if (!p) return [0, 0]; var x = Math.abs(p.axes[0]) > 0.25 ? p.axes[0] : 0, y = Math.abs(p.axes[1]) > 0.25 ? p.axes[1] : 0; if (p.buttons[14] && p.buttons[14].pressed) x = -1; if (p.buttons[15] && p.buttons[15].pressed) x = 1; if (p.buttons[12] && p.buttons[12].pressed) y = -1; if (p.buttons[13] && p.buttons[13].pressed) y = 1; ["0", "3", "9"].forEach(function (b) { var an = p.buttons[b] && p.buttons[b].pressed, k = "pad" + n + b; if (an && !T[k]) { var i = ich(); if (b === "0") tun(i); else if (b === "3") wechsel(); else pausieren(); } T[k] = an; }); return [x, y]; }
   var auto = null; /* Testspieler */
   function eingabe() {
     if (auto) return auto();
-    var a = achse("a", "d", "w", "s"), b = achse("arrowleft", "arrowright", "arrowup", "arrowdown"), g0 = pad(0), g1 = pad(1), r = [[0, 0], [0, 0]];
-    if (art === "lokal") { r[0] = a[0] || a[1] ? a : g0; r[1] = b[0] || b[1] ? b : g1; if (stick.id !== null) r[aktiv] = [stick.x, stick.y]; }
-    else { var i = ich(); r[i] = stick.id !== null ? [stick.x, stick.y] : a[0] || a[1] ? a : b[0] || b[1] ? b : g0; }
+    var a = achse("a", "d", "w", "s"), b = achse("arrowleft", "arrowright", "arrowup", "arrowdown"), g0 = pad(0), r = [[0, 0], [0, 0]];
+    r[ich()] = stick.id !== null ? [stick.x, stick.y] : a[0] || a[1] ? a : b[0] || b[1] ? b : g0;
     return r;
   }
   addEventListener("keydown", function (e) {
     var k = e.key.toLowerCase(); S.wecken(); if (e.target.tagName === "INPUT") return; if (modus !== "spiel") { if (k === "escape") zurueckTaste(); return; }
     if (/^arrow| |tab/.test(k) || k === " ") e.preventDefault(); T[k] = 1; if (e.repeat) return;
-    if (art === "lokal") { if (k === "e" || k === " ") tun(0); if (k === "enter" || e.code === "ShiftRight" || e.code === "Numpad0") tun(1); } else { if (k === "e" || k === " " || k === "enter") tun(ich()); if (k === "q" || k === "tab") wechsel(); if (k === "f") rufen(); }
+    if (k === "e" || k === " " || k === "enter") tun(ich()); if (k === "q" || k === "tab") wechsel(); if (k === "f") rufen();
     if (k === "z") rueck(); if (k === "h") tipp(); if (k === "r" && e.shiftKey) neu(); if (k === "escape" || k === "p") pausieren();
   });
   addEventListener("keyup", function (e) { T[e.key.toLowerCase()] = 0; }); addEventListener("blur", function () { T = {}; });
@@ -198,13 +197,12 @@
   function fort() { modus = "spiel"; zeige(null); }
   document.addEventListener("visibilitychange", function () { if (document.hidden && art !== "online") pausieren(); });
   knopf("bFort", fort); knopf("bNeu", function () { modus = "spiel"; zeige(null); neu(); }); knopf("bEnde", function () { trenne(); menue(); });
-  knopf("bWeiter", function () { art = "solo"; brief(naechstes()); }); knopf("bLokal", function () { if (grob && !matchMedia("(any-hover:hover)").matches) { $("spruch").textContent = "Dafür braucht es eine Tastatur oder zwei Controller. Am Handy geht es online."; return; } art = "lokal"; brief(naechstes()); });
-  knopf("bKarte", function () { karte(); zeige("karte"); }); knopf("bTag", function () { if (art === "lokal") art = "solo"; brief(0, tagDef()); }); knopf("bSchrank", function () { schrank(); zeige("schrank"); }); knopf("bOnline", function () { zeige("online"); });
+  knopf("bWeiter", function () { art = "solo"; brief(naechstes()); });
+  knopf("bKarte", function () { karte(); zeige("karte"); }); knopf("bTag", function () { brief(0, tagDef()); }); knopf("bSchrank", function () { schrank(); zeige("schrank"); }); knopf("bOnline", function () { zeige("online"); });
   knopf("bTon", function () { P.ton = !P.ton; S.an(P.ton); sichern(); start(); }); knopf("bLos", function () { if (art === "online" && rolle === "host" && !verbunden) { $("netzText").textContent = "Dein Partner ist noch nicht da."; zeige("online"); return; } los(briefDef); });
-  function schliesse() { if (!$("brief").hidden && !tagLauf) { karte(); zeige("karte"); } else { if (art === "lokal") art = "solo"; start(); zeige("start"); } }
+  function schliesse() { if (!$("brief").hidden && !tagLauf) { karte(); zeige("karte"); } else { start(); zeige("start"); } }
   [].forEach.call(document.querySelectorAll(".zu"), function (b) { b.onclick = function () { S.spiel("klick"); schliesse(); }; });
   knopf("bNaechstes", function () { if (tagLauf || nr >= 24) { menue(); karte(); zeige("karte"); } else { menueHinter(); brief(nr + 1); } }); knopf("bNochmal", function () { los(def); }); knopf("bSiegKarte", function () { menue(); karte(); zeige("karte"); });
-  if (grob && !matchMedia("(any-pointer:fine)").matches) { $("bLokal").hidden = true; $("bOnline").style.gridColumn = "1/-1"; }
   function menueHinter() { modus = "menue"; document.body.className = "im-menue"; B.kamera.mode = "menue"; B.kamera.vers = innerWidth > 900 ? -4.4 : 0; S.musik("thema"); L = K.parse(D.menue); st = K.create(L); menueS = 0; menueT = 0; wege = [null, null]; B.lade(L, st, Math.min(5, ((nr + 1) / 5 | 0) + 1), true); }
 
   /* ---------- Koop über das Netz: der Gastgeber rechnet, jeder bewegt seine Figur selbst ---------- */
