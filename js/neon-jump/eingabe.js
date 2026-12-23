@@ -1,15 +1,11 @@
-/* Neon Jump · Kampagne: Steuerung. Tastatur für bis zu vier, Gamepads, Daumen am Handy; dazu die Bedienung der Menüs ohne Maus. */
+/* Neon Jump · Kampagne: Steuerung. Tastatur, Gamepad oder Daumen am Handy, immer ein Spieler je Gerät; dazu die Bedienung der Menüs ohne Maus. */
 (function (root) {
   "use strict";
   /* je Tastenbelegung: links, rechts, Sprung, Dash, unten (Stampfer), Geste */
   var TASTEN = {
-    wasd: { l: ["KeyA"], r: ["KeyD"], s: ["KeyW", "Space"], d: ["KeyE", "KeyF", "ShiftLeft"], u: ["KeyS"], g: ["KeyQ"] },
-    pfeile: { l: ["ArrowLeft"], r: ["ArrowRight"], s: ["ArrowUp"], d: ["Enter", "ShiftRight", "Slash"], u: ["ArrowDown"], g: ["Period", "ControlRight"] },
-    ijkl: { l: ["KeyJ"], r: ["KeyL"], s: ["KeyI"], d: ["KeyO"], u: ["KeyK"], g: ["KeyU"] },
-    num: { l: ["Numpad4"], r: ["Numpad6"], s: ["Numpad8"], d: ["Numpad0", "NumpadEnter"], u: ["Numpad5", "Numpad2"], g: ["Numpad7"] },
     alle: { l: ["KeyA", "ArrowLeft", "Numpad4"], r: ["KeyD", "ArrowRight", "Numpad6"], s: ["Space", "KeyW", "ArrowUp", "KeyK", "Numpad8"], d: ["ShiftLeft", "ShiftRight", "KeyX", "KeyJ", "Enter", "KeyE", "KeyF", "Numpad0"], u: ["KeyS", "ArrowDown", "Numpad5"], g: ["KeyQ", "KeyG"] }
   };
-  root.JumpTasten = { wasd: { name: "WASD", s: "W", d: "E", u: "S", l: "A", r: "D", g: "Q" }, pfeile: { name: "Pfeiltasten", s: "↑", d: "Enter", u: "↓", l: "←", r: "→", g: "." }, ijkl: { name: "I J K L", s: "I", d: "O", u: "K", l: "J", r: "L", g: "U" }, num: { name: "Zahlenblock", s: "8", d: "0", u: "5", l: "4", r: "6", g: "7" }, alle: { name: "Tastatur", s: "Leertaste", d: "Shift", u: "↓", l: "←", r: "→", g: "Q" }, pad: { name: "Gamepad", s: "A", d: "X", u: "↓", l: "◀", r: "▶", g: "Y" }, tipp: { name: "Berührung", s: "rechts tippen", d: "Dash-Knopf", u: "nach unten wischen", l: "◀", r: "▶", g: "Geste" } };
+  root.JumpTasten = { alle: { name: "Tastatur", s: "Leertaste", d: "Shift", u: "↓", l: "←", r: "→", g: "Q" }, pad: { name: "Gamepad", s: "A", d: "X", u: "↓", l: "◀", r: "▶", g: "Y" }, tipp: { name: "Berührung", s: "rechts tippen", d: "Dash-Knopf", u: "nach unten wischen", l: "◀", r: "▶", g: "Geste" } };
   function leer() { return { l: 0, r: 0, s: 0, sn: 0, d: 0, u: 0, g: 0, zuletzt: 0 }; }
   root.JumpEingabe = function (o) {
     var I = { plaetze: ["alle"], modus: "menue", geraet: "tasten", tanz: false, links: false, an: true }, d = document, fl = o.flaeche, Z = {}, N = {}, P = [], tipp = { x: 0, s: 0, sn: 0, d: 0, u: 0, g: 0 }, finger = {};
@@ -23,8 +19,8 @@
       if (e.code === "Escape" || e.code === "KeyP" && m === "spiel") { if (!e.repeat) tat(m === "spiel" ? "pause" : m === "film" ? "ueberspringen" : "zurueck"); e.preventDefault(); return; }
       if (m === "film") { if (l && !e.repeat || e.code === "Enter") { tat("weiter"); e.preventDefault(); } return; }
       if (m === "menue") { var r = { ArrowUp: "auf", ArrowDown: "ab", ArrowLeft: "links", ArrowRight: "rechts", KeyW: "auf", KeyS: "ab", KeyA: "links", KeyD: "rechts" }[e.code]; if (r && !(e.target.type === "range" && /links|rechts/.test(r)) && tat("nav", r)) e.preventDefault(); return; }
-      if (!l) { if (m === "beitritt" && e.code === "Enter") return; return; } e.preventDefault(); if (e.repeat) return;
-      l.forEach(function (q) { var z = Z[q[0]], a = q[1]; z[a] = 1; if (a === "s") z.sn = 1; if (a === "l") z.zuletzt = -1; if (a === "r") z.zuletzt = 1; if (m === "beitritt" && q[0] !== "alle") tat("dabei", q[0], a); }); if (m === "spiel") tat("taste", e.code);
+      if (!l) return; e.preventDefault(); if (e.repeat) return;
+      l.forEach(function (q) { var z = Z[q[0]], a = q[1]; z[a] = 1; if (a === "s") z.sn = 1; if (a === "l") z.zuletzt = -1; if (a === "r") z.zuletzt = 1; }); if (m === "spiel") tat("taste", e.code);
     }
     function hoch(e) { var l = N[e.code]; if (l) l.forEach(function (q) { var a = q[1]; if (a === "l" || a === "r" || a === "s") { var weiter = TASTEN[q[0]][a].some(function (c) { return c !== e.code && gedrueckt[c]; }); if (!weiter) Z[q[0]][a] = 0; } }); }
     var gedrueckt = {}; root.addEventListener("keydown", function (e) { gedrueckt[e.code] = 1; runter(e); }); root.addEventListener("keyup", function (e) { delete gedrueckt[e.code]; hoch(e); }); root.addEventListener("blur", function () { gedrueckt = {}; I.leeren(); });
@@ -32,10 +28,9 @@
     /* ---------- Gamepads ---------- */
     function pads() {
       var g = navigator.getGamepads ? navigator.getGamepads() : [], i, k, n = 0; for (i = 0; i < 4 && i < g.length; i++) {
-        var q = g[i], z = P[i]; if (!q || !q.connected) { if (z) { P[i] = null; tat("padweg", "pad" + i); } continue; } n++; if (!z) { z = P[i] = leer(); z.b = []; z.x = 0; z.nav = 0; z.rich = ""; } var b = q.buttons, x = q.axes[0] || 0, y = q.axes[1] || 0; function an(j) { return !!(b[j] && (b[j].pressed || b[j].value > 0.4)); } function neu(j) { var a = an(j), v = z.b[j]; z.b[j] = a; return a && !v; }
+        var q = g[i], z = P[i]; if (!q || !q.connected) { P[i] = null; continue; } n++; if (!z) { z = P[i] = leer(); z.b = []; z.x = 0; z.nav = 0; z.rich = ""; } var b = q.buttons, x = q.axes[0] || 0, y = q.axes[1] || 0; function an(j) { return !!(b[j] && (b[j].pressed || b[j].value > 0.4)); } function neu(j) { var a = an(j), v = z.b[j]; z.b[j] = a; return a && !v; }
         x = Math.abs(x) < 0.26 ? 0 : Math.sign(x) * Math.min(1, (Math.abs(x) - 0.14) / 0.5); if (an(14)) x = -1; if (an(15)) x = 1; z.x = x; var unten = y > 0.62 || an(13), nu = unten && !z.uv; z.uv = unten; var spr = neu(0), dash = [2, 5, 7].map(neu).some(Boolean), kreis = neu(1), ge = neu(3), pa = neu(9); z.s = an(0) ? 1 : 0;
         if (spr || dash || kreis || ge || pa || Math.abs(x) > 0.5 || nu) geraet("pad"); if (I.modus === "spiel") { if (spr) z.sn = 1; if (dash) z.d = 1; if (nu || kreis) z.u = 1; if (ge) z.g = 1; if (pa) tat("pause", "pad" + i); }
-        else if (I.modus === "beitritt") { if (spr) tat("dabei", "pad" + i, "s"); if (kreis || nu) tat("dabei", "pad" + i, "u"); if (pa) tat("los"); var h = x < -0.5 ? "l" : x > 0.5 ? "r" : ""; if (h && h !== z.rich) tat("dabei", "pad" + i, h); z.rich = h; }
         else if (I.modus === "film") { if (spr) tat("weiter"); if (kreis || pa) tat("ueberspringen"); }
         else { if (spr) { k = d.activeElement; if (k && k.click && k !== d.body) k.click(); else tat("nav", "ab"); } if (kreis) tat("zurueck"); if (pa) tat("pause"); var r = y < -0.55 || an(12) ? "auf" : unten ? "ab" : x < -0.5 ? "links" : x > 0.5 ? "rechts" : "", t = performance.now(); if (r && (r !== z.rich || t > z.nav)) { z.nav = t + (r !== z.rich ? 360 : 120); tat("nav", r); } z.rich = r; }
       } I.pads = n;
