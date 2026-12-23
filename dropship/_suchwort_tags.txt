@@ -20453,3 +20453,12 @@ gid://shopify/Product/15477050900865	decke	Baby-Einschlagdecke mit Kapuze und Ö
 gid://shopify/Product/15483934704001	pullover	Mädchen-Set Strickpullover und Rock, 3–8 Jahre
 gid://shopify/Product/15485423747457	flasche	Trinkflasche mit Klappdeckel und Griff, in zwei Grössen
 gid://shopify/Product/15496271495553	kissen	Sitzkissen und Rückenkissen für den Bürostuhl im Set · 2 Stück
+gid://shopify/Product/15454003495297	shirt	Leichtes Sommer-Poloshirt für Herren
+gid://shopify/Product/15454218453377	schuh	Veloschuhe mit Drehverschluss für Rennvelo & MTB
+gid://shopify/Product/15500343640449	kleid	Elegantes One-Shoulder-Minikleid
+gid://shopify/Product/15501923516801	kleid	Langarm-Midikleid in Samtoptik mit Spitzensaum
+gid://shopify/Product/15509195456897	shirt	Retro-Poloshirt mit Karo-Kragen
+gid://shopify/Product/16617345089927	schuh	Leichte Trekkingschuhe für Herren, atmungsaktiv
+gid://shopify/Product/16745946972551	pullover	Gestrickter Hundepullover
+gid://shopify/Product/16755093995911	kleid	Minikleid mit Spitzenbesatz und breiten Trägern
+gid://shopify/Product/16791888494983	armband	Herrenarmband mit Krone oder Totenkopf, Kupfer und Zirkon
