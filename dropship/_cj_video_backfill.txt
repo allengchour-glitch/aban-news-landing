@@ -4691,3 +4691,5 @@ gid://shopify/Product/15448952537473	kein-video-beim-lieferanten
 gid://shopify/Product/15448952635777	kein-video-beim-lieferanten
 gid://shopify/Product/15448952766849	kein-video-beim-lieferanten
 gid://shopify/Product/16820156072327	ok-lokal
+gid://shopify/Product/16767320457607	ok	Verstellbare Lochsäge 45–130 mm für Holz und Gipskarton
+gid://shopify/Product/16770786296199	ok	Einweg-Ohrstecker-Schussgerät

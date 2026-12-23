@@ -462,6 +462,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-12-23 · 🔤 **Titel mit ae/oe/ue («Umhaengetasche») → Umlaute, täglicher Wächter `titel_sonderzeichen.py`.** Journal 23.12. 🔤
 - 2026-12-21 · 🌙 **Spätrunde: Limit-Stopp/Wiederaufnahme (Halbfertiges sieht Codex nicht), Suchtexte Welle 1 (3'000), Musik Suno+Mixkit, CJ-Reserve im Schatten (scharf ab 23.12.), Overlay 38/52, Teppich «Weihnachten» war Spinnennetz → Variantenbild prüfen.** Journal 21.12. 🌙
 - 2026-12-21 · 🔑 **Network secret: Feld «Header-Name» = Header (xi-api-key / X-Api-Key, Präfix leer), nicht Host; HeyGen-API braucht Wallet-Guthaben; request_credential scheitert in sehr langen Sitzungen; Fortura-NAS-Login-Mail = eigener Lagerabgleich (Cloud-IP USA).** Journal 21.12. 🌙
 - 2026-12-21 · 🔌 **Konnektoren-Automatik: Werbe-Wache als TÄGLICHE Routine (Einmal-Erinnerung lässt sich nicht in Cron umwandeln), Ampeln ADS/META-ONE/KONNEKTOREN/METRICOOL-ZEITEN; Social organisch 0 Warenkörbe in 30 T; Keepalive-Änderungen sofort pushen (Routine holt die Datei von origin); Tagesprüfungen liefen nur ~30 von 140 Einträgen (900-s-Deckel).** `dropship/KONNEKTOREN-AUTOMATIK-2112.md`
@@ -471,10 +472,6 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 - 2026-12-21 · 🎁 **«mach mehr verkäufe»: Geschenkkarten-Absatz auf 6 Landeseiten DE+FR, Karte Platz 1 in weihnachten-2026 (CH-Lager/Plüsch aus den vorderen 48) und uhren-auswahl, premium-schmuck ohne falsches Moissanit-Versprechen + BEST_SELLING; Rückbau/Hebel 2 am 25.12. per Erinnerung. Kopftext der Kollektion = erster Teil mit wörtlich `<p>` — `<p class=…>` landet nur unten in «Details».** `dropship/MEHR-VERKAEUFE-2112.md`
 - 2026-12-21 · 🥈 **Silber-Stau: 67 CJ-Silberprodukte seit 12.12. aktiv (Grind suchte CJ-Kategorie «925 Silver», Tor nur auf main) → 66 auf Entwurf, Tor `lib/silber_tor.mjs` in 3 Importern, Kategorie raus. Tore auf main schützen die Runner des Sitzungszweigs nicht.** `dropship/SILBER-STAU-2112.md`
 - 2026-12-21 · 🛎️ **Zeitplan-Actions scheiterten still: fortura-bestand 19× rot (Secrets veraltet), silber-waechter 9× rot (64 Silber-Produkte über Obergrenze, bleiben aktiv). Wächter ACTIONS-ZEITPLAN (≥3 rot in Folge, Ursachen-Tabelle) täglich.** `dropship/ACTIONS-ZEITPLAN-2112.md`
-
-
-
-
 
 - 2026-10-06 · ⛔ **Betreiber «1 nein 2 nein»: KEINE Creator-Anfragen, KEINE eigenen Gesichts-/Handyvideos — nicht erneut vorschlagen; Reichweite nur automatisch.** → Journal 06.10. 19:40
 

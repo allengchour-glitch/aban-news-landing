@@ -60,10 +60,47 @@ def ohne_doppelmenge(t):
     return t, None
 
 
+# 23.12.2026: ae/oe/ue statt ä/ö/ü («Umhaengetasche», «fuer», «Kopfhoerer»; ~90 aktive Titel, täglich neue aus dem Import).
+# Nur feste deutsche Wortstämme, KEINE allgemeine Regel: manuell, Statue, Fondue, Suede, Aloe, Shoe, Michael, Aero,
+# Mikroelektrisch, individuell, Phoenix, Baer (Marke) und Mundart-Sticker («Ch Baern») bleiben.
+STAEMME = [("umhaeng", "umhäng"), ("anhaeng", "anhäng"), ("taesch", "täsch"), ("geraet", "gerät"), ("maenner", "männer"), ("aermel", "ärmel"), ("hoerer", "hörer"),
+           ("ruecken", "rücken"), ("schnuer", "schnür"), ("schuessel", "schüssel"), ("franzoesisch", "französisch"),
+           ("gemuese", "gemüse"), ("buerste", "bürste"), ("kuechen", "küchen"), ("koerper", "körper"), ("stuetz", "stütz"),
+           ("kuehl", "kühl"), ("ueberschnitt", "überschnitt"), ("ueberzupf", "überzupf"), ("ueberwach", "überwach"),
+           ("ueberwurf", "überwurf"), ("uebergroess", "übergröss"), ("aufsaetz", "aufsätz"), ("hoehe", "höhe"),
+           ("schlaeger", "schläger"), ("suess", "süss"), ("regelmaess", "regelmäss"), ("gebaeude", "gebäude"),
+           ("muell", "müll"), ("sprueh", "sprüh"), ("verstaerk", "verstärk"), ("gruen", "grün"), ("schluessel", "schlüssel"),
+           ("zuendung", "zündung"), ("buecher", "bücher"), ("staender", "ständer"), ("traumschoen", "traumschön"),
+           ("toeffel", "töffel"), ("saeule", "säule"), ("waerm", "wärm"), ("kaelte", "kälte"), ("guertel", "gürtel"),
+           ("loeffel", "löffel"), ("moebel", "möbel"), ("blaetter", "blätter"), ("kraeuter", "kräuter"),
+           ("fluessig", "flüssig"), ("groesse", "grösse"), ("konduktivitaet", "konduktivität")]
+STAMM_RX = re.compile("|".join(a for a, _ in STAEMME), re.I)
+STAMM_MAP = dict(STAEMME)
+GANZ_RX = re.compile(r"\b(?:fuer|oele?)\b", re.I)
+GANZ_MAP = {"fuer": "für", "oel": "öl", "oele": "öle"}
+
+
+def umlaute(t):
+    """ae/oe/ue in bekannten deutschen Wörtern zurück zu Umlauten; Grossschreibung des Anfangs bleibt."""
+    if not t or re.search(r"\bCh [A-Z]", t):   # Mundart-Sticker «Ch Baehnli»: Aufdruck nicht umdeuten
+        return t
+    def um(karte):
+        def f(m):
+            alt, neu = m.group(0), karte[m.group(0).lower()]
+            return neu.upper() if alt.isupper() else neu[0].upper() + neu[1:] if alt[0].isupper() else neu
+        return f
+    t = GANZ_RX.sub(um(GANZ_MAP), STAMM_RX.sub(um(STAMM_MAP), t))
+    # «fur» klein und vor deutschem Wort = «für»; englisches «Fur» (Pelz) bleibt
+    return re.sub(r"\bfur(?= (?:Männer|Herren|Damen|Frauen|Kinder|Hunde|Katzen|den|die|das|dein)\b)", "für", t)
+
+
 def korrigieren(t):
     neu, regeln = glaetten(t), []
     if neu != t:
         regeln.append("sonderzeichen")
+    mit = umlaute(neu)
+    if mit != neu:
+        regeln.append("umlaut"); neu = mit
     neu2, r = ohne_doppelmenge(neu)
     if r:
         regeln.append(r); neu = neu2
@@ -81,6 +118,12 @@ def kanarienvogel():
               ("2er-Set Handtücher · 4 Stück", "2er-Set Handtücher · 4 Stück"),              # andere Zahl → nicht raten
               ("Gummihammer mit Rundkopf, 8–24 oz, 200 mm", "Gummihammer mit Rundkopf, 8–24 oz, 200 mm"),  # Gedankenstrich bleibt
               ("Schleifer für saubere Kanten · 2 Stück", "Schleifer für saubere Kanten · 2 Stück"),
+              ("Umhaengetasche fuer Maenner", "Umhängetasche für Männer"), ("Haar-Reparatur-Oel", "Haar-Reparatur-Öl"),
+              ("Kuechenbuerste mit Ueberschnittenen", "Küchenbürste mit Überschnittenen"),
+              ("Manuelle Aloe Fondue Statue Suede Toe Blue Mikroelektrisch", "Manuelle Aloe Fondue Statue Suede Toe Blue Mikroelektrisch"),
+              ("Phoenix Baer Cotton Michael Aerobic Influencer Peeptoe", "Phoenix Baer Cotton Michael Aerobic Influencer Peeptoe"),
+              ("Laufshirt fur Maenner", "Laufshirt für Männer"), ("Faux fur Coat", "Faux fur Coat"),
+              ("Sticker «Ch Gruen»", "Sticker «Ch Gruen»"),
               ("Ring 18 mm · 18 Stück", "Ring 18 mm · 18 Stück")]                           # «18 mm» ist keine Menge
     ok = 0
     for t, soll in faelle:
@@ -146,7 +189,7 @@ def main():
                 # neu bauen (70er-Grenze, seo_titel_grenze.seo_titel); bewusst abweichende SEO-Titel nur glätten.
                 st = seo.get("title") or ""
                 abgeleitet = st.strip() in (alt, f"{alt} | LuxeStyle", f"{alt} | LuxeStyle CH") or (len(st) == 70 and (alt + " | LuxeStyle CH").startswith(st.rstrip()))
-                eingabe["seo"] = {"title": seo_titel(neu_t) if abgeleitet else glaetten(st), "description": glaetten(seo.get("description") or "")}
+                eingabe["seo"] = {"title": seo_titel(neu_t) if abgeleitet else umlaute(glaetten(st)), "description": umlaute(glaetten(seo.get("description") or ""))}
             r = gql('mutation($i:ProductInput!){productUpdate(input:$i){product{title} userErrors{message}}}',
                     {"i": eingabe})["productUpdate"]
             ok = not r["userErrors"] and r["product"] and r["product"]["title"] == neu_t

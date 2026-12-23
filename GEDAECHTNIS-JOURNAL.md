@@ -467,6 +467,15 @@ Container wieder frisch gestartet (up 0 min), Hook startet Keepalive/Aufseher. G
 
 
 
+## 2026-12-23 🔤 Produkttitel mit «ae/oe/ue» statt Umlauten
+76 aktive Titel trugen «Umhaengetasche», «fuer», «Kopfhoerer» (Text-KI des Imports, täglich neue). Wer «Umhängetasche» tippt, sucht daran vorbei.
+Fix an der bestehenden Stelle: `automation/titel_sonderzeichen.py` kennt jetzt feste deutsche Wortstämme (19 Kanarienvögel; manuell, Statue, Fondue, Suede, Aloe,
+Phoenix, Marke Baer und Mundart-Sticker «Ch …» bleiben) und läuft täglich im Aufseher über Neuware 72 h + Voll-Export; auch SEO-Titel und Suchtext.
+Dazu 4 Texte mit kaputten Zeichen («fxfcr» = «für») repariert und 4 falsch benannte Produkte nach Hauptbild + CJ-Blatt berichtigt: «Heiztasse» = Mokkamaschine,
+«Geschenkbox mit Salzbeutel» = Washi-Tape-Set, «Gewürz-Set» = Bratenspritze, «Aufbewahrungs-Set für Schuhe» = Sportrucksack (`dropship/reste-2212/titel_falsch_2312.py --zurueck`).
+Lehre: keine allgemeine Ersetzung ue→ü («manuell», «Blue»); Kandidaten gegen den eigenen Titel-Wortschatz prüfen (gibt es das Wort mit Umlaut schon oft, ist es echt).
+Offen: 16614606078343 (Hunde-Hüftgurt: Titel und Mass «120 cm Breite» gegen Variantenbilder prüfen).
+
 ## 2026-12-22 · 👁️ Tor «Wimpernchemie» in drei Importern, Erotik-Tor liest jetzt auch Texte
 - Rechtslage an der Quelle gelesen: VO (EG) 1223/2009 Anhang III Nr. 12 f (Wasserstoffperoxid an Wimpern, «nur für gewerbliche Verwendung»), Nr. 2a d (Wimpernwellmittel mit Thioglycolsäure), CH-Verweis LGV Art. 54 Abs. 2. Kein wörtliches Verkaufsverbot an Private, geregelt sind Verwendung und Etikett; Sperre trotzdem behalten. Insgesamt 21 Produkte auf Entwurf (Tag wimpernchemie-nur-fachpersonal bzw. falsch-beschrieben-wimpernfarbe). Bericht `dropship/importtore-2212/BERICHT.md`, Rückweg `wimpernchemie_wache.py --zurueck`.
 - Prüfer fand 4 CJ-Sets, deren Name die Chemie verschweigt («Mascara», «Electric») → Regel ergänzt. **Lehre: Ein Tor gegen echte CJ-Suchlisten testen (682 Artikel), nicht nur gegen den eigenen Bestand.** Offen: cj_gaps_import, cj_autopilot, premium_import ohne diese Tore.
