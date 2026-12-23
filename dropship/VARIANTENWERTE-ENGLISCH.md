@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:14 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-23 02:05 UTC, Stand 2026-12-23 02:16 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **9'011**
-- Optionen mit englischen Werten (Kandidaten): 388
+- Produkte gesehen: **13'204**
+- Optionen mit englischen Werten (Kandidaten): 578
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 892
+- Werte mit unbekanntem Wort (unverändert): 1'407
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 13
-- übersprungen «kleidungsstueck-im-wert»: 10
+- übersprungen «kollision-nach-uebersetzung»: 19
+- übersprungen «kleidungsstueck-im-wert»: 13
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -42,6 +42,12 @@
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
 - `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
 - `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
+- `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -133,5 +139,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 32, `fabric` 30, `decoration` 24, `acupuncture` 20, `magnetic` 20, `therapy` 20, `one` 16, `tea` 16, `size` 13, `color` 13, `carbon` 13, `water` 12, `straight` 11, `elegant` 11, `hat` 11, `cherry` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `ding` 10, `european` 9, `core` 9, `button` 9, `gery` 9, `blossom` 9, `insert` 9, `01schwarz` 8, `01braun` 8, `milk` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `sport` 8, `mokka` 7, `dark` 7, `soft` 7, `code` 7, `two` 7, `powder` 7, `fur` 7, `braunes` 7, `hot` 7, `cocoa` 7, `filter` 7, `skin` 6, `sunflower` 6, `moonlight` 6, `handle` 6, `washed` 6, `free` 5, `tie` 5, `zipper` 5, `chain` 5, `cover` 5, `armband` 5, `grid` 5, `light` 5, `smoke` 5, `machine` 5
+`⟨satzbau:adjektiv-vor-nomen⟩` 42, `fabric` 30, `decoration` 24, `high` 24, `end` 23, `eyelashes` 23, `one` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `tea` 17, `carbon` 17, `⟨satzbau:praeposition⟩` 17, `elegant` 16, `water` 16, `four` 15, `powder` 15, `cherry` 15, `tc` 15, `straight` 14, `rain` 14, `size` 13, `color` 13, `sunflower` 13, `of` 13, `pin` 13, `cup` 13, `blossom` 12, `the` 12, `european` 11, `core` 11, `⟨satzbau:nomen-vor-farbe⟩` 11, `hat` 11, `two` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `ding` 10, `dark` 9, `button` 9, `gery` 9, `milk` 9, `hot` 9, `insert` 9, `lotus` 9, `ball` 9, `code` 8, `01schwarz` 8, `01braun` 8, `⟨satzbau:nomen-nomen⟩` 8, `full` 8, `waist` 8, `deep` 8, `degrees` 8, `rope` 8, `cocoa` 8, `stone` 8
 

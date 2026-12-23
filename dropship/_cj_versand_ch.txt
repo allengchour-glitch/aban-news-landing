@@ -3660,3 +3660,6 @@ gid://shopify/Product/15501750763905	ok	Elektrisches Mehlsieb 1 Liter, batterieb
 gid://shopify/Product/15499996627329	ok	Kabelloses Auto-Ladegerät mit Magnethalterung fürs Handy
 gid://shopify/Product/16822545809799	ok	Schmuckkästchen aus Holz mit Magnetverschluss
 gid://shopify/Product/15449465749889	ok	Fleckenentferner-Spray für Textilien, 60 ml
+gid://shopify/Product/15493706252673	ok	Haar-Reparatur-Öl
+gid://shopify/Product/16822561505671	ok	Magnetische künstliche Wimpern · 1 Paar
+gid://shopify/Product/16822562718087	nicht-versendbar	Magnetischer Gel-Eyeliner
