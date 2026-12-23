@@ -4704,3 +4704,9 @@ gid://shopify/Product/15448953520513	kein-video-beim-lieferanten
 gid://shopify/Product/15448953684353	kein-video-beim-lieferanten
 gid://shopify/Product/15448953782657	kein-video-beim-lieferanten
 gid://shopify/Product/15448953815425	kein-video-beim-lieferanten
+gid://shopify/Product/15448953880961	kein-video-beim-lieferanten
+gid://shopify/Product/15448954110337	kein-video-beim-lieferanten
+gid://shopify/Product/15448954208641	kein-video-beim-lieferanten
+gid://shopify/Product/15448954470785	kein-video-beim-lieferanten
+gid://shopify/Product/15448954536321	kein-video-beim-lieferanten
+gid://shopify/Product/15448954569089	kein-video-beim-lieferanten
