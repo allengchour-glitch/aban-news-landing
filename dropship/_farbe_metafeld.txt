@@ -718,3 +718,4 @@ gid://shopify/Product/16822523330951	Gold
 gid://shopify/Product/16817355686279	Braun
 gid://shopify/Product/16822536831367	Rosa
 gid://shopify/Product/16824820531591	Schwarz
+gid://shopify/Product/16826766623111	Mehrfarbig
