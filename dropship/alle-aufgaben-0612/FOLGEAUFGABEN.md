@@ -111,3 +111,5 @@ Gebaut und unabhängig geprüft (Workflow wf_1791d2f8-a2e, Stand siehe `BAU-ERGE
 
 - ✅ 22.12. gebaut (dropship/importtore-2212/BERICHT.md): Importer-Tor + Wächter für Wimpernfarbe/Wimpernlifting-Chemie (4 Produkte am 22.12. auf Entwurf, dropship/merchant-overlay-2212/); Rechtsgrundlage am Text prüfen.
 - ✅ **ERLEDIGT 23.12.2026 (45 Produkte, `automation/chinesische_fassung.py`, Tor in `lib/stecker_ch.mjs`, Wächter CHINESISCHE-FASSUNG)** **Klasse «Chinesische Fassung kaufbar»:** Kinder-Smartwatches, Kameras, Massagegeräte mit Variante «Chinesisch» neben «Englisch/Fremdsprache»: chinesische Variante entfernen (Muster `cj_stecker_ch_heilen.py`), Tor im Importer. Liste in `dropship/stecker-ch-2212/BERICHT.md` und `unklar.tsv`.
+
+32. **Uhren/Tracker, die bei CJ Blutzucker-, Harnsäure- oder EKG-Geräte sind (23.12.):** Text und Hauptbild sind bereinigt, CJ-Name und Zusatzbilder nicht (Fall StepGo → Entwurf). Aktive Smartwatches/Fitness-Tracker per `product/query` auf den CJ-Namen prüfen (glucose, uric acid, ECG, blood pressure), Zusatzbilder sichten; Bild raus oder Entwurf.
