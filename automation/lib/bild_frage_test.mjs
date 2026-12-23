@@ -46,6 +46,11 @@ async function kern(modul) {
   ok('Tarnung: Stift ja, Diktiergerät nein', B.sperrgrund(f({ ware: 'Kugelschreiber', tarnung: 'kamera' })) === 'getarnte Kamera' && B.sperrgrund(f({ ware: 'Wecker', tarnung: 'mikrofon' })) === 'getarntes Mikrofon' && B.sperrgrund(f({ ware: 'Diktiergerät', tarnung: 'mikrofon' })) === '' && B.sperrgrund(f({ ware: 'Überwachungskamera', tarnung: 'kamera' })) !== '');
   const ft = B.faktenText(f({ aermel: 'lang' }), 3);
   ok('Faktentext', ['AM FOTO GEPRÜFT', 'Kleid', 'Minikleid', 'kurz (über dem Knie)', 'lange Ärmel', 'Stehkragen', '3 Farben', 'Kurzes Kleid mit Stehkragen'].every(x => ft.includes(x)) && !B.faktenText(f(), 1).includes('Farben sind'));
+  // ── Hauptbild (23.12.)
+  const hb = (m, urls = ['a', 'b', 'c'], imgs = ['a', 'b', 'c', 'd']) => { const z = B.hauptbildVor(imgs, f(m), urls); return z + ':' + imgs.join(''); };
+  ok('Hauptbild: Tabelle/Detail/Packung/fehlt → bestes nach vorn', ['tabelle', 'detail', 'packung', 'fehlt'].every(x => hb({ foto1: x, bestes: 3 }) === 'true:cabd'));
+  ok('Hauptbild bleibt: ganz, ohne Angabe, bestes 1/0/ausserhalb, unsicher', [{ foto1: 'ganz', bestes: 3 }, { bestes: 3 }, { foto1: 'detail', bestes: 1 }, { foto1: 'detail' }, { foto1: 'detail', bestes: 7 }, { foto1: 'detail', bestes: 4 }, { foto1: 'detail', bestes: 3, sicher: 'tief' }].every(x => hb(x) === 'false:abcd'));
+  ok('Hauptbild: Zahl als Text gilt, erstes Foto nicht geladen → bleibt, fehlendes zweites verschiebt nicht falsch', hb({ foto1: 'detail', bestes: '2' }) === 'true:bacd' && hb({ foto1: 'detail', bestes: 2 }, ['b', 'c']) === 'false:abcd' && hb({ foto1: 'detail', bestes: 2 }, ['a', 'c']) === 'true:cabd');
   // ── Ablauf mit Attrappe
   let rufe = [], antw = {}, bild = 200, letzter = null, gross = 0;
   globalThis.fetch = async (u, o = {}) => {
@@ -62,6 +67,9 @@ async function kern(modul) {
   frisch(); antw = { alle: G }; let r = await los();
   ok('Urteil: Fakten, Farben, Tag', r.status === 'ok' && r.f.ware === 'Kleid' && r.farben === 2 && r.tags.join() === 'bild-geprueft' && r.fakten.includes('AM FOTO') && rufe.join() === 'mod-a' && tag().ereignis.urteil === 1);
   ok('vier Bilder, Name und Optionen in der Anfrage', letzter.contents[0].parts.filter(p => p.inline_data).length === 4 && /Dress/.test(letzter.contents[0].parts[1].text) && /Black-S \| Red-S/.test(letzter.contents[0].parts[1].text));
+  { const im = ['https://x/1', 'https://x/2', 'https://x/3', 'https://x/4', 'https://x/5'];
+    antw = { alle: { ...G, foto1: 'tabelle', bestes: 3 } }; r = await los({ imgs: im });
+    ok('Ablauf: Hauptbild getauscht, erstes Bild gemerkt, gemeldet; Foto-Adresse geht nicht an Google', r.status === 'ok' && im.map(x => x.slice(-1)).join('') === '31245' && r.bildErst === 'https://x/1' && tag().ereignis.hauptbild === 1 && /hauptbild\ttabelle → Foto 3/.test(tsv()) && !JSON.stringify(letzter).includes('https://x/')); }
   antw = { alle: { ...G, sicher: 'mittel' } }; r = await los(); ok('unsicher → bild-pruefen', r.status === 'ok' && r.tags.join() === 'bild-pruefen' && !!r.f);
   frisch(); antw = { alle: { ...G, passt_name: 'nein' } }; ok('Name nennt andere Ware → bild-pruefen', (await los()).tags.join() === 'bild-pruefen');
   r = await los({ nameEn: 'Round Fabric Card Storage Bag', feats: 'Material: Fabric Packing list: Storage bag x 1' }); ok('Name und Packliste gegen das Foto: nicht anlegen', r.status === 'sperre' && /«bag»/.test(r.grund) && /Packliste: Storage bag/.test(letzter.contents[0].parts[1].text));
@@ -115,6 +123,8 @@ async function kern(modul) {
 }
 
 const MUTATIONEN = [
+  ['Hauptbild immer tauschen', "!['detail', 'tabelle', 'packung', 'fehlt'].includes(f.foto1) || ", ''], ['Hauptbild nie tauschen', 'imgs.unshift(...imgs.splice(i, 1));', ''], ['Hauptbild trotz unsicher', " || f.sicher === 'tief' || f.bestes < 2", ' || f.bestes < 2'],
+  ['erstes Foto nicht gezeigt, trotzdem tauschen', ' || urls[0] !== imgs[0]', ''], ['Hauptbild: Nummer statt Adresse', 'imgs.indexOf(urls[f.bestes - 1])', 'f.bestes - 1'], ['erstes Bild nicht gemerkt', 'farben, bildErst,', 'farben,'], ['Nummer 7 gilt', '&& Number(j.bestes) <= BILDER ', ''],
   ['Marke egal', "f.marke_ort === 'ware' && markeGesperrt(f.marke)", "false"], ['jede Marke sperrt', ' && markeGesperrt(f.marke)) return', ') return'], ['Marke am Gerät sperrt', "f.marke && f.marke_ort === 'ware' && markeGesperrt", 'f.marke && markeGesperrt'],
   ['Packliste egal', "!sperre && u.f.passt_name === 'nein' ? nameUndPackliste(nameEn, feats) : ''", "''"], ['Packliste immer', "!sperre && u.f.passt_name === 'nein' ? nameUndPackliste(nameEn, feats) : ''", 'nameUndPackliste(nameEn, feats)'], ['Füllwort zählt', '.filter(y => !PACK_FUELL.has(y))', ''],
   ['Sicherheit egal', "if (f.sicher !== 'hoch') return '';", ''], ['Tarnung egal', "if (f.tarnung !== 'nein' && !OFFENES_GERAET.test(f.ware))", 'if (false)'], ['Diktiergerät gesperrt', ' && !OFFENES_GERAET.test(f.ware)', ''],

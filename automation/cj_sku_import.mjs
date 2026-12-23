@@ -506,7 +506,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   slugMerken(title);
   const IMGLEDGER = 'dropship/cj_niche_img_seen.txt';
   const imgSeen = new Set(fs.existsSync(IMGLEDGER) ? fs.readFileSync(IMGLEDGER, 'utf8').split('\n').filter(Boolean) : []);
-  const imgKey = (imgs[0]||'').split('?')[0].split('/').pop();
+  const imgKey = (bf.bildErst||imgs[0]||'').split('?')[0].split('/').pop();
   if (imgKey && imgSeen.has(imgKey)) { console.log('= Bild existiert:', title); fs.appendFileSync(LEDGER, 'cj:' + pid + '\n'); continue; }
   if (imgKey) fs.appendFileSync(IMGLEDGER, imgKey + '\n');
   // Preis-Deckel + Sperrgut-/Möbel-Filter (GEHIRN §5 + 2026-07-10: «L-förmiger Schminktisch CHF 653» war Trust-Killer)

@@ -109,6 +109,8 @@ Antworte nur mit einem JSON-Objekt mit genau diesen Feldern:
 "marke_ort": "ware" (Ware, Packung oder Motiv trägt sie), "zubehoer" (nur das Gerät oder Auto, zu dem die Ware passt) oder ""
 "tarnung": "kamera", "mikrofon" oder "nein". Nur dann nicht "nein", wenn Kamera oder Mikrofon in einem harmlosen Alltagsgegenstand VERSTECKT ist (Stift, USB-Stick, Wecker, Steckdose, Brille, Knopf, Rauchmelder, Uhr); eine Brille mit eingebauter Kamera ist immer "kamera". Offen erkennbare Kameras, Webcams, Dashcams, Diktiergeräte, Kopfhörer, Mikrofone und Smartwatches sind "nein".
 "personen": ja oder nein
+"foto1": Wie zeigt das ERSTE Foto die Ware? "ganz" (Ware vollständig oder am Körper gut erkennbar), "detail" (nur Nahaufnahme oder Stoff), "tabelle" (Grössentabelle, Text, Anleitung), "packung" (nur Verpackung) oder "fehlt" (Ware kaum oder nicht zu sehen)
+"bestes": Nummer (1, 2, 3 oder 4 in der Reihenfolge der Fotos) des Fotos, das die GANZE Ware am besten und mit am wenigsten Text zeigt
 "sicher": "hoch", "mittel" oder "tief" — wie sicher ist die Warenart (hoch = eindeutig zu erkennen)`;
 
 /** CJ-Varianten → höchstens 12 Ausprägungen für die Frage. */
@@ -158,7 +160,8 @@ export function normalisieren(j) {
     laenge: eins(j.laenge, ['mini', 'knie', 'midi', 'maxi']), aermel: eins(j.aermel, ['ohne', 'kurz', 'dreiviertel', 'lang']),
     muster: eins(j.muster, ['einfarbig', 'gestreift', 'kariert', 'gepunktet', 'geblümt', 'anderes']), kapuze: eins(j.kapuze, ['ja', 'nein']), rueschen: eins(j.rueschen, ['ja', 'nein']),
     merkmale: worte(j.merkmale, 4, 50), titel: titel.length >= 15 && titel.length <= 65 && titel.includes(' ') ? titel : '', passt_name: eins(j.passt_name, ['ja', 'nein']), teile: Number.isInteger(j.teile) && j.teile > 0 && j.teile < 500 ? j.teile : 0,
-    marke: /^(keine?|nein|unklar|unbekannt|none)?$/i.test(marke) ? '' : marke, marke_ort: eins(j.marke_ort, ['ware', 'zubehoer']), tarnung, personen: eins(j.personen, ['ja', 'nein']), sicher };
+    marke: /^(keine?|nein|unklar|unbekannt|none)?$/i.test(marke) ? '' : marke, marke_ort: eins(j.marke_ort, ['ware', 'zubehoer']), tarnung, personen: eins(j.personen, ['ja', 'nein']),
+    foto1: eins(j.foto1, ['ganz', 'detail', 'tabelle', 'packung', 'fehlt']), bestes: Number.isInteger(Number(j.bestes)) && Number(j.bestes) >= 1 && Number(j.bestes) <= BILDER ? Number(j.bestes) : 0, sicher };
 }
 async function fragen(modell, teile) {
   const gen = { temperature: 0, maxOutputTokens: modell.startsWith('gemma') ? 3000 : 1000, responseMimeType: 'application/json' };
@@ -174,9 +177,9 @@ export async function bildUrteil({ imgs = [], nameEn = '', d = {}, kat = '', fea
   if (!schluessel()) return { grund: 'kein GEMINI_API_KEY_TEXT' };
   if (!MODELLE.some(m => modellFrei(m))) return { grund: 'Tageskontingent leer' };
   let mass = 0;   // Google nimmt höchstens 20 MB je Anfrage (base64)
-  const bilder = (await Promise.all(imgs.slice(0, BILDER).map(bildLaden))).filter(b => b && (mass += b.data.length) < 14e6);
+  const bilder = (await Promise.all(imgs.slice(0, BILDER).map(async u => { const b = await bildLaden(u); return b && { ...b, url: u }; }))).filter(b => b && (mass += b.data.length) < 14e6);
   if (!bilder.length) return { grund: 'Bilder nicht ladbar' };
-  const foto = (b, n) => [...(n === 2 ? [{ text: 'Weitere Fotos (nur für Marke, Tarnung und Teile; die Ware bestimmen die ersten beiden):' }] : []), { inline_data: b }];
+  const foto = (b, n) => [...(n === 2 ? [{ text: 'Weitere Fotos (nur für Marke, Tarnung und Teile; die Ware bestimmen die ersten beiden):' }] : []), { inline_data: { mime_type: b.mime_type, data: b.data } }];
   const kopf = [{ text: FRAGE }, { text: `Lieferantenname: ${String(nameEn).slice(0, 160)}\nLieferantenkategorie: ${String(kat).slice(0, 120)}\nOptionen: ${optionenKurz(d).join(' | ') || 'keine'}\nPackliste: ${packliste(feats).slice(0, 160) || 'keine'}\nBeschreibung (oft ungenau): ${String(feats).slice(0, 400) || 'keine'}` }];
   let auswahl = bilder;
   let grund = 'Tageskontingent leer', unbrauchbar = 0;
@@ -186,7 +189,7 @@ export async function bildUrteil({ imgs = [], nameEn = '', d = {}, kat = '', fea
       if (!platz(m)) break;
       let a;
       try { a = await fragen(m.id, [...kopf, ...auswahl.flatMap(foto)]); } catch (e) { a = { code: 0, text: String(e?.name || e) }; }
-      if (a.f) return { f: a.f, modell: m.id };
+      if (a.f) return { f: a.f, modell: m.id, urls: auswahl.map(b => b.url) };
       grund = a.code === 200 ? 'Antwort unbrauchbar' : `HTTP ${a.code}`;
       if (a.code === 200) { unbrauchbar++; break; }   // Temperatur 0: dieselbe Frage gibt dieselbe Antwort → nächstes Modell
       if (a.code === 400 && /image/i.test(a.text)) {   // EIN kaputtes Bild darf das Modell nicht für alle sperren (Gegenprüfung 22.12.): einmal nur mit dem ersten, dann nur mit dem zweiten Bild
@@ -255,6 +258,15 @@ export function widersprueche(titel, f, farben = 0) {
   return aus;
 }
 
+/** 23.12.2026: Zeigt das erste Foto nur ein Detail, eine Tabelle oder die Packung, kommt das beste Foto nach vorn (3 von 50 Neuimporten hatten so ein Hauptbild). Ändert imgs an Ort und Stelle,
+ *  weil imgs[0] beim Importer das Hauptbild wird; urls = die gezeigten Fotos in der Reihenfolge der Frage. → true, wenn getauscht. */
+export function hauptbildVor(imgs, f, urls = []) {
+  if (!f || !['detail', 'tabelle', 'packung', 'fehlt'].includes(f.foto1) || f.sicher === 'tief' || f.bestes < 2 || urls[0] !== imgs[0]) return false;
+  const i = imgs.indexOf(urls[f.bestes - 1]);
+  if (i < 1) return false;
+  imgs.unshift(...imgs.splice(i, 1));
+  return true;
+}
 // ── Schnittstelle der Importer ─────────────────────────────────────────────────────────────────────────────────────
 /** Zusatz zur Kategorie im Textprompt. */
 export function faktenText(f, farben = 0) {
@@ -304,8 +316,10 @@ export async function bildFrage({ imgs = [], nameEn = '', d = {}, kat = '', feat
         return { ...basis, status: 'sperre', f: u.f, grund: sperre, modell: u.modell };
       }
       const verdacht = u.f.sicher !== 'hoch' ? `Sicherheit ${u.f.sicher}` : u.f.passt_name === 'nein' ? 'Lieferantenname nennt andere Ware' : u.f.tarnung !== 'nein' ? 'Tarnung' : '';
+      const bildErst = imgs[0];
+      if (hauptbildVor(imgs, u.f, u.urls)) { console.log(`  🖼️ Hauptbild getauscht (${u.f.foto1} → Foto ${u.f.bestes}) | ${String(nameEn).slice(0, 60)}`); if (!dry) { zaehlen('hauptbild'); melden(importer, pid, 'hauptbild', `${u.f.foto1} → Foto ${u.f.bestes}`, nameEn); } }
       if (!dry) zaehlen('urteil');
-      return { ...basis, status: 'ok', f: u.f, farben, fakten: faktenText(u.f, farben), modell: u.modell, tags: [verdacht || (u.f.marke && u.f.marke_ort !== 'zubehoer') ? 'bild-pruefen' : 'bild-geprueft'], grund: verdacht };
+      return { ...basis, status: 'ok', f: u.f, farben, bildErst, fakten: faktenText(u.f, farben), modell: u.modell, tags: [verdacht || (u.f.marke && u.f.marke_ort !== 'zubehoer') ? 'bild-pruefen' : 'bild-geprueft'], grund: verdacht };
     }
     grund = u.grund;
   } catch (e) { grund = 'Fehler ' + String(e?.message || e).slice(0, 60); }

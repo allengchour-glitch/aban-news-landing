@@ -90,3 +90,9 @@ Gefundene und behobene Fehler:
 Durchgespielt: Kontingent leer, Zeitüberschreitung, kaputtes JSON, Bild 404, Inhaltsfilter, kaputtes Bild; fünf Prozesse mit 300 Produkten: Deckel und 20 ungeprüfte Plätze exakt eingehalten.
 Alle Verbots-Tore laufen in den drei Importern weiter nach dem endgültigen Titel.
 Hauptmodell heute zusammen rund 770 Anfragen (340 Bauer + 430 Gegenprüfung) ohne Grenze; 650 Importe brauchen rund 780.
+
+## Nachprüfung
+**Erster Importtag (23.12., 10:20 UTC):** neuer Code läuft, Import steht nicht: 695 Neuimporte seit 00:00 UTC, 1'084 Bildurteile in 2 Tagen, 0 ungeprüft, 0 vertagt, 15 gesperrt, 12 Titel verworfen; Hauptmodell 279 von 1'400.
+- **50 zufällige Neuimporte angesehen:** Warenart 50/50 richtig, 3 Hauptbilder unbrauchbar (Grössentabelle, Stoff, Naht), 2 Nachahmungen (Iron Giant, Vans-Streifen).
+- **88 mit `bild-pruefen` angesehen (je 4 Fotos), Tag bei allen aufgelöst:** insgesamt 16 auf Entwurf (Bob Marley, TUMI, Zwilling, Le Petit Prince, Anua, Top King, Marlboro-Optik, 2G-Telefon, …), 2 Hauptbilder getauscht, «antibakteriell» aus einem Text. Skript `sichtung_2312.py` (`--zurueck`).
+- **An der Quelle:** 14 Marken in `bildmarken_regel.json`; die Bildfrage sagt neu, ob Foto 1 die ganze Ware zeigt, sonst kommt das beste der ersten vier nach vorn (`hauptbildVor`). Probe an denselben 50: 3 Tausche, 0 falsch, 1 schlechtes Hauptbild (Ledernaht) nicht erkannt. Selbsttest 290/290, Mutation 80/80, Importer 9/9.

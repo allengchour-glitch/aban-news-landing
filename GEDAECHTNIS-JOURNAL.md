@@ -20,6 +20,13 @@
 
 
 
+## 👁️ 23.12.2026 · Bildfrage nach dem ersten Importtag: läuft, jetzt auch fürs Hauptbild (2026-12-23)
+**Erster Importtag (23.12., 10:20 UTC):** neuer Code läuft, Import steht nicht: 695 Neuimporte seit 00:00 UTC, 1'084 Bildurteile in 2 Tagen, 0 ungeprüft, 0 vertagt, 15 gesperrt, 12 Titel verworfen; Hauptmodell 279 von 1'400.
+- **50 zufällige Neuimporte angesehen:** Warenart 50/50 richtig, 3 Hauptbilder unbrauchbar (Grössentabelle, Stoff, Naht), 2 Nachahmungen (Iron Giant, Vans-Streifen).
+- **88 mit `bild-pruefen` angesehen (je 4 Fotos), Tag bei allen aufgelöst:** insgesamt 16 auf Entwurf (Bob Marley, TUMI, Zwilling, Le Petit Prince, Anua, Top King, Marlboro-Optik, 2G-Telefon, …), 2 Hauptbilder getauscht, «antibakteriell» aus einem Text. Skript `sichtung_2312.py` (`--zurueck`).
+- **An der Quelle:** 14 Marken in `bildmarken_regel.json`; die Bildfrage sagt neu, ob Foto 1 die ganze Ware zeigt, sonst kommt das beste der ersten vier nach vorn (`hauptbildVor`). Probe an denselben 50: 3 Tausche, 0 falsch, 1 schlechtes Hauptbild (Ledernaht) nicht erkannt. Selbsttest 290/290, Mutation 80/80, Importer 9/9.
+- **Lehre:** `bild-pruefen` ist wertvoll: 13 von 87 geprüften waren Fälle für den Entwurf, bei den unauffälligen 2 von 50. Die Marke steht oft erst auf Foto 3.
+
 ## 📢 23.12.2026 · Werbe-Wache 09:53 UTC: Shopify hat auf Meta selbst eine Kampagne eingeschaltet (2026-12-23)
 ADS: ⚠️ eingeschaltet CHF 58.12/Tag (Deckel 30), gestern CHF 0/0 Klicks/0 Käufe. Neu im Konto act_1009159934884793: «Autopilot Advantage+ Sales (Shopify Managed)» 120255182798900202, CHF 28.12/Tag, CH+LI, ohne Enddatum, angelegt 22.12. 16:22 UTC vom Shopify-Akteur, 16:53 und 17:13 UTC je ein Statuswechsel, jetzt ACTIVE. Der Betreiber hatte genau diesen Vorschlag am 22.12. ~14 UTC abgelehnt; wer ihn danach eingeschaltet hat, ist nicht belegt.
 - In 16 Stunden 0 Einblendungen, Konto-Ausgaben insgesamt CHF 0 (Kontolimit CHF 100). Grund unbekannt: der Anzeigenstatus ist über HYPD nicht lesbar (2× 503).

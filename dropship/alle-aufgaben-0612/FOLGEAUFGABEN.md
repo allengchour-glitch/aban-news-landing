@@ -115,3 +115,6 @@ Gebaut und unabhängig geprüft (Workflow wf_1791d2f8-a2e, Stand siehe `BAU-ERGE
 32. **Uhren/Tracker, die bei CJ Blutzucker-, Harnsäure- oder EKG-Geräte sind (23.12.):** Text und Hauptbild sind bereinigt, CJ-Name und Zusatzbilder nicht (Fall StepGo → Entwurf). Aktive Smartwatches/Fitness-Tracker per `product/query` auf den CJ-Namen prüfen (glucose, uric acid, ECG, blood pressure), Zusatzbilder sichten; Bild raus oder Entwurf.
 
 33. **Werbetext in Google-Beschreibungen (gemessen 23.12.):** 5'435 Produkte im Google-Export (`/tmp/google_titel_2112_export.jsonl`) tragen in der Suchbeschreibung noch «… mit Code WELCOME10» (alter Shop-Autopilot, seit PR #3507 kommt nichts Neues dazu: 0 von 400 Neuimporten). Bisher keine Google-Beanstandung → erst NACH der Titel-Welle (sonst mischt sich die Messung), dann mit Kontrollgruppe und Sicherung ersetzen.
+
+34. **2G-Telefon kam durch (23.12.):** 16825202475399 «Mini-Mobiltelefon», Text nennt nur «GSM-Netz» → `automation/mobilfunk.mjs` prüfen, warum das Import-Tor nicht griff, Fall als Kanarie aufnehmen.
+35. **Hauptbild im Bestand:** Neuimporte vor dem 23.12. 10:40 UTC haben die Hauptbild-Regel nicht (~6 % mit Tabelle/Detail als erstem Bild). Mit freiem Gemini-Kontingent über besuchte Seiten laufen lassen, `hauptbildVor` benutzen, Reihenfolge sichern.
