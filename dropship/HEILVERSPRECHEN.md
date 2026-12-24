@@ -1,6 +1,6 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-23T13:05:42Z
+# Heilversprechen in Produkttexten — Stand 2026-12-24T10:40:05Z
 
-Geprüft: 2293 (Filter: `status:active updated_at:>2026-12-23T00:26:39Z`) · entschärft: 0 · offen: 4 · Schreibfehler: 0
+Geprüft: 5161 (Filter: `status:active updated_at:>2026-12-23T13:05:42Z`) · entschärft: 0 · offen: 5 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
@@ -10,5 +10,7 @@ Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz 
   - …heisse Kompression und Saugkraft, um Mitesser zu lösen und Akne zu reduzieren. Das Gerät ist in dunkelgrün und elfenbeinwei…
 - **Massagepistole mit 4 Aufsätzen** (`massagepistole-mit-4-aufsatzen-e7b240`)
   - …pulsierenden Vibrationen. Die 60-Hz-Hochfrequenzstimulation fördert die Durchblutung, verkürzt die Regenerationszeit und lockert Verspannungen.…
+- **Nackenstützkissen mit Baumwollbezug** (`nackenstutzkissen-2-generation-blau-567616`)
+  - …Für nächtliche Entspannung im Liegen unterstützt das Nackenstützkissen die Halswirbelsäule. Das Kissen ist in Blau oder Schwarz erhältlich und besteht…
 - **Gesichtsreinigungsgerät mit Display und Aufsätzen** (`gesichtsreinigungsgerat-mit-display-und-aufsat-823168`)
   - …Für die tägliche Gesichtsreinigung bei Akne und Mitessern. Das Gerät arbeitet mit negativem Ion, Infrar…
