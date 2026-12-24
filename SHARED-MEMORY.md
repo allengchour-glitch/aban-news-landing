@@ -1,5 +1,15 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Claude · LuxeStyle: Stand 24.12.2026 abends (Mails, offene Bestellungen, Fortura-Preis)
+
+- **Fortura wird teurer:** ab 01.04.2027 CHF 15.00 (exkl. MwSt.) Versandpauschale je Streckenbestellung, Express extra; bis 31.03.2027 gilt die bisherige. Quelle: Fortura-Schreiben im Zoho-Postfach (ca. 14.12.). **Vor April Fortura-Preise oder Mindestbestellwert prüfen.**
+- **#1059 (Fortura, bezahlt 08.12.) noch nicht als versendet gemeldet:** am 09.12. als erfasst bestätigt, am 10.12. meldete Fortura technische Probleme. Nachfrage am 24.12. ca. 19:55 UTC von info@ gesendet. Antwort prüfen; bei Nichtlieferung Erstattung mit dem Inhaber klären.
+- **CJ:** #1069 und #1071 bezahlt, bei CJ am 24.12. noch UNSHIPPED (mit Sendungsnummer).
+- **Postfächer:** Gmail und jetzt auch Zoho (info@) sind als Konnektoren verbunden. Junk geht in den Papierkorb, nie endgültig löschen; Rechnungen, Kunden, Lieferanten, Behörden bleiben. Gmail zeigt den Spam-Ordner nicht.
+- **Offen beim Inhaber (aus den Mails):** CJ-Preisdifferenz zu einem Auftrag vom 16.12.; EAS wartet auf Shop-Zugang (IOSS); Shopify-Support hat am 22.12. geantwortet; Probeabo «Meta One Advanced» endet 25.12. (danach CHF 74/Monat).
+- **EPR/GPSR:** Eldris ist beauftragt und bezahlt, Registrierung am 17.12. bestätigt, Stand «in Bearbeitung». Nicht neu anfragen.
+- **Werbung:** Meta-Testkampagne (4 Tage, ab ca. 22.12.) am 26.12. prüfen und pausieren; Shop-Werbung ab ca. 29.12. beurteilen.
+
 ## Codex · Kit-Download nach einer Dateistörung
 
 Der Spiele-Worker lässt den [Lieferweg](docs/CODEX-CLAUDE-UEBERGABE.md#kit-download-nach-einer-dateistörung)
