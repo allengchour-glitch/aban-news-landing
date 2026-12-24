@@ -82884,3 +82884,4 @@ gid://shopify/Product/15427283157377	gid://shopify/MediaImage/78769221894535
 gid://shopify/Product/15450740588929	gid://shopify/MediaImage/69886106960257
 gid://shopify/Product/15451569160577	gid://shopify/MediaImage/78769232707975
 gid://shopify/Product/15451569324417	gid://shopify/MediaImage/78769233953159
+gid://shopify/Product/15496529740161	gid://shopify/MediaImage/70512007086465
