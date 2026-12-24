@@ -4740,3 +4740,4 @@ gid://shopify/Product/15450139492737	ok-lokal
 gid://shopify/Product/15450141065601	ok-lokal
 gid://shopify/Product/15448961450369	ok-lokal
 gid://shopify/Product/16765480370567	ok-lokal
+gid://shopify/Product/15450144702849	ok-lokal

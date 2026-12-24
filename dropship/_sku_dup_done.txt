@@ -765,3 +765,7 @@ gid://shopify/Product/16817109959047	CJJJJFZT00785-PIG-80CM	Elefant-Plüschtierk
 gid://shopify/Product/16817622450567	CJJJJFZT00725-YELLOW-45CM	Kissen in Spiegelei-Optik
 gid://shopify/Product/16817769972103	CJJJJFZT00664-NAVY BLUE-90X50	Bett-Rückenkissen mit Spitze
 gid://shopify/Product/16822316269959	CJJJJFZT00713-48X48-CARRIAGE	Kissenbezug aus Baumwolle mit Füllung 48 x 48 cm
+gid://shopify/Product/16826226639239	CJJJJFZT00781-BLUE	Aufblasbares Reisekissen für Camping und Flugreisen
+gid://shopify/Product/16824543904135	CJNS153528601AZ	Tragetasche für ferngesteuerte Modellautos
+gid://shopify/Product/16775770538375	CJYD254788901AZ	Elektrischer Mixer, Entsafter & Grinder
+gid://shopify/Product/16826252853639	CJPF210772801AZ	Gesichtsmassagegerät mit LED-Licht und Ladestation
