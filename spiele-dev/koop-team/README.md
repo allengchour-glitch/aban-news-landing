@@ -33,7 +33,7 @@ Wer allein spielen will, tippt im Fenster «Lieber allein spielen» an.
 | --- | --- |
 | `js/arcade-hub.js`, `assets/arcade/hub.css` | Anmeldung, Liste, Fenster zum Einladen auf `spiele.html` |
 | `js/arcade-presence.js` | meldet das Gerät, holt die Post, zeigt Einladungen in jedem Spiel (`window.AbanOnline`) |
-| `functions/api/arcade-online.js` | Liste (5 Minuten) und Post (3 Minuten) im KV-Speicher |
+| `functions/api/arcade-online.js` | Liste und Post (3 Minuten); Lebenszeichen im Zwischenspeicher am Standort, KV nur alle zehn Minuten |
 
 - Profile liegen in `abanProfile` nur im Browser. Spielstände wechseln beim Profilwechsel nicht mit.
 - `AbanOnline.SPIELE` nennt je Spiel Seite, Höchstzahl und Codelänge. `?gastgeber=CODE` öffnet genau diesen Raum, `?raum=CODE` tritt bei (Coast Rush und Rift Rush: `?sofort=1#raum=CODE`). Traumhaus und Minispiele laufen über den Team-Link.

@@ -62,8 +62,25 @@ setzeLager(null); gleich((await ruf({ action: "list" })).players.length, 3);
 setzeLager(new Lager()); await ruf({ action: "list" }); await ruf({ action: "leave", token: C });
 ok(!(await ruf({ action: "list" })).players.some(x => x.name === "Eva"), "Abgemeldet ist sofort weg");
 zeit += 181e3; gleich((await ruf({ action: "holen", token: B })).post, []);
-zeit += 120e3; gleich((await ruf({ action: "list" })).players, []);
-for (const [k, e] of kv.m) ok(e.ttl >= 60 && e.ttl <= 300, k);
+zeit += 120e3; gleich((await ruf({ action: "list" })).players.length, 2, "Ein anderer Standort kennt nur KV: dort gilt die lange Frist");
+zeit += 600e3; gleich((await ruf({ action: "list" })).players, []);
+for (const [k, e] of kv.m) ok(e.ttl >= 60 && e.ttl <= 900, k);
+// Gleicher Standort: nach fünf Minuten weg, auch wenn KV den Eintrag noch hat
+setzeLager(new Lager()); kv.m.clear(); await ruf({ action: "join", token: A, name: "Mia" });
+zeit += 299e3; gleich((await ruf({ action: "list" })).players.length, 1);
+zeit += 2e3; gleich((await ruf({ action: "list" })).players, []);
+// Eine Stunde online, alle zwei Minuten ein Lebenszeichen: höchstens sieben Schreibvorgänge
+let schreibt = 0; const put = kv.put; kv.put = function (...x) { schreibt++; return put.apply(this, x); };
+for (let i = 0; i < 30; i++) { await ruf({ action: "join", token: C, name: "Eva", spiel: i % 2 ? "wacht" : "" }); zeit += 120e3; }
+ok(schreibt <= 7 && schreibt >= 5, "Schreibvorgänge: " + schreibt);
+gleich((await ruf({ action: "list" })).players.map(x => [x.name, x.spiel]), [["Eva", "wacht"]], "Das Spiel stimmt trotzdem sofort");
+// Tagesgrenze erreicht: KV lehnt alles ab, am selben Standort geht es weiter
+kv.put = kv.get = kv.list = kv.delete = async () => { throw new Error("limit"); }; setzeLager(new Lager());
+const e1 = await ruf({ action: "join", token: A, name: "Mia" }); await ruf({ action: "join", token: B, name: "Tom" });
+gleich((await ruf({ action: "list" })).players.length, 2);
+gleich((await ruf({ ...p, art: "gruss" })).s, 200); gleich((await ruf({ action: "holen", token: B })).post.length, 1);
+gleich((await ruf({ action: "leave", token: B })).s, 200); gleich((await ruf({ action: "list" })).players.map(x => x.id), [e1.id]);
+for (const k of ["put", "get", "list", "delete"]) delete kv[k];
 // Bremse
 ip = "2.2.2.2"; zeit += 60e3; let s = 200, i = 0; while (s === 200 && i++ < 60) s = (await ruf({ ...p, art: "gruss" })).s; gleich([s, i], [429, 26]);
 ip = "3.3.3.3"; gleich((await ruf({ action: "list" })).s, 200);

@@ -3,6 +3,9 @@
 // Es gibt keinen freien Text: alles, was andere sehen, ausser dem Namen, kommt aus festen Listen.
 const DA = "arcade:live:v2:", POST = "arcade:post:v1:";
 const FRIST = 300;      // so lange gilt jemand nach dem letzten Lebenszeichen als online (Sekunden)
+/* Der KV-Speicher erlaubt je nach Tarif nur rund 1000 Schreibvorgänge am Tag, für die ganze Website zusammen.
+   Darum steht das Lebenszeichen vor allem im Zwischenspeicher am Standort; KV bekommt es nur alle zehn Minuten. */
+const KV_TAKT = 600, KV_FRIST = 900;
 const POST_FRIST = 180; // so lange wartet eine Einladung
 const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich"];
 const SPIEL = /^[a-z]{2,16}$/;
@@ -46,7 +49,8 @@ async function anwesende(kv, lager) {
     liste = [];
     let cursor;
     do {
-      const seite = await kv.list({ prefix: DA, cursor, limit: 1000 });
+      const seite = await kv.list({ prefix: DA, cursor, limit: 1000 }).catch(() => null);
+      if (!seite) break; // Tagesgrenze erreicht: dann gilt, was der Standort selbst weiss
       for (const key of seite.keys) if (key.metadata) liste.push({ ...key.metadata, id: key.name.slice(DA.length, DA.length + 16) });
       if (seite.list_complete) break;
       cursor = seite.cursor;
@@ -55,16 +59,17 @@ async function anwesende(kv, lager) {
   }
   // Wer sich gerade erst angemeldet hat, steht hier schon, bevor KV es weiss.
   for (const p of [...liste, ...Object.values(await lager.lies("neu") || {})]) {
-    if (!(p.seen > jetzt - FRIST * 1000)) continue;
+    if (!(p.seen > jetzt - KV_FRIST * 1000)) continue;
     if (!(alle.get(p.id)?.seen > p.seen)) alle.set(p.id, p);
   }
-  return [...alle.values()].filter(p => p.name);
+  // «kv» trägt nur, wen dieser Standort selbst kennt: dort gilt die kurze Frist.
+  return [...alle.values()].filter(p => p.name && (!p.kv || p.seen > jetzt - FRIST * 1000));
 }
 async function merke(lager, person) {
-  const neu = await lager.lies("neu") || {}, alt = Date.now() - FRIST * 1000;
+  const neu = await lager.lies("neu") || {}, alt = Date.now() - KV_FRIST * 1000;
   for (const id in neu) if (neu[id].seen < alt) delete neu[id];
   neu[person.id] = person;
-  await lager.leg("neu", neu, FRIST);
+  await lager.leg("neu", neu, KV_FRIST);
 }
 
 function briefe(...listen) {
@@ -74,8 +79,11 @@ function briefe(...listen) {
   return [...alle.values()].sort((a, b) => a.zeit - b.zeit).slice(-10);
 }
 async function kasten(kv, lager, wer) {
-  const [nah, fern] = await Promise.all([lager.lies("post-" + wer), kv.get(POST + wer, "json").catch(() => null)]);
-  return briefe(fern, nah);
+  const [nah, eben] = await Promise.all([lager.lies("post-" + wer), lager.lies("geholt-" + wer)]);
+  if (eben) return briefe(nah);
+  const fern = await kv.get(POST + wer, "json").catch(() => null), alle = briefe(fern, nah);
+  await Promise.all([lager.leg("geholt-" + wer, 1, 20), alle.length && lager.leg("post-" + wer, alle, POST_FRIST)]);
+  return alle;
 }
 
 export async function onRequest({ request, env }) {
@@ -132,14 +140,19 @@ export async function onRequest({ request, env }) {
     });
     if (action === "holen") return reply({ post: await kasten(kv, lager, ich) });
     if (action === "leave") {
-      await kv.delete(DA + lang);
-      await merke(lager, { id: ich, name: "", seen: Date.now() });
+      await kv.delete(DA + lang).catch(() => {});
+      await merke(lager, { id: ich, name: "", seen: Date.now(), kv: 1 });
       return reply({ ok: true });
     }
     if (action === "join") {
       const person = { name: name.trim(), bild: bildOk(bild), spiel: spiel || "", seen: Date.now() };
-      await kv.put(DA + lang, "1", { expirationTtl: FRIST, metadata: person });
-      await merke(lager, { ...person, id: ich });
+      const alt = (await lager.lies("neu"))?.[ich];
+      let stand = alt?.name === person.name ? alt.kv : 0;
+      if (!(stand > Date.now() - KV_TAKT * 1000)) {
+        await kv.put(DA + lang, "1", { expirationTtl: KV_FRIST, metadata: person }).catch(() => {});
+        stand = Date.now();
+      }
+      await merke(lager, { ...person, id: ich, kv: stand });
       return reply({ ok: true, id: ich });
     }
     if (an === ich) return reply({}, 400);
@@ -148,7 +161,7 @@ export async function onRequest({ request, env }) {
       spiel: spiel || "", raum: raum || "", zeit: Date.now() };
     const neu = [...(await kasten(kv, lager, an)).filter(b => b.von !== ich || b.art !== art), brief].slice(-10);
     await Promise.all([
-      kv.put(POST + an, JSON.stringify(neu), { expirationTtl: POST_FRIST }),
+      kv.put(POST + an, JSON.stringify(neu), { expirationTtl: POST_FRIST }).catch(() => {}),
       lager.leg("post-" + an, neu, POST_FRIST),
     ]);
     return reply({ ok: true });
