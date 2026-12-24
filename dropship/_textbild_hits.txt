@@ -22331,3 +22331,28 @@ gid://shopify/Product/16825872449927	21->3	Haarentfernungsgerät mit Lichtimpuls
 gid://shopify/Product/16825876971911	13->0	Digitale Armbanduhr mit Silikonarmband
 gid://shopify/Product/16825879724423	31->3	Glänzender Lipgloss mit Peptiden
 gid://shopify/Product/16825891520903	18->0	Kosmetikset mit Eyeliner, Wimperntusche und Wimpern
+gid://shopify/Product/16825921929607	171->0	Gesichtsreinigungsgerät mit LED-Licht und Mikrostrom
+gid://shopify/Product/16825927106951	21->0	LED-Nachtlicht Kaktus mit Farbwechsel
+gid://shopify/Product/16825930187143	36->0	IPL-Haarentfernungsgerät mit Netzteil und Schutzbrille
+gid://shopify/Product/16825931399559	16->2	Bauchtrainer mit vier Rollen und Smartphone-Halterung
+gid://shopify/Product/16825935298951	129->3	Schminkübungstafel für Augen-Make-up
+gid://shopify/Product/16825935561095	28->0	Quallenlampe mit LED-Beleuchtung und USB-Anschluss
+gid://shopify/Product/16825938149767	33->0	Leuchtender Basketball mit LED-Beleuchtung
+gid://shopify/Product/16825943523719	15->0	Elektrisches Gesichtsmassagegerät zur Hautstraffung
+gid://shopify/Product/16825948799367	110->0	Glitzernde Pumps mit Stiletto-Absatz für Damen
+gid://shopify/Product/16825952698759	68->0	Sandaletten mit Stilettoabsatz und Schmetterlingen
+gid://shopify/Product/16825956925831	35->0	Kinderanzug mit Dinosaurier-Motiv für Jungen
+gid://shopify/Product/16825966854535	9->0	Lippenpflegerät mit Infrarotlicht und Wärmefunktion
+gid://shopify/Product/16825971802503	27->0	Wimpernkleber für künstliche Wimpern
+gid://shopify/Product/16825973211527	18->0	Elektrischer Kosmetikstift mit Aufsätzen
+gid://shopify/Product/16825979109767	10->1	Damen-Sandalette mit Klettverschluss und Plateausohle
+gid://shopify/Product/16825981141383	9->0	Zweiteiliges Kinder-Set mit Reissverschluss
+gid://shopify/Product/16825984549255	137->1	Dreiteiliges Set mit Fellweste und Plisseerock
+gid://shopify/Product/16825985335687	14->0	Baby Strampler mit Smoking-Optik und Fliege
+gid://shopify/Product/16825985532295	44->0	Damen-Stiefel mit Plateausohle und Blockabsatz
+gid://shopify/Product/16826209796487	25->0	Gesichtsmassagegerät mit vier Rollköpfen
+gid://shopify/Product/16826213204359	8->3	Sneaker für Herren mit Schnürung
+gid://shopify/Product/16826226639239	52->1	Aufblasbares Reisekissen für Camping und Flugreisen
+gid://shopify/Product/16826228408711	79->0	Herren-Slipper mit Metallspange
+gid://shopify/Product/16826231783815	143->0	Kapuzenpullover mit Schnürung & Ritter-Motiv
+gid://shopify/Product/16826232603015	36->0	Magnetische Gesichtsmaske mit Applikator
