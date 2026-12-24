@@ -1,5 +1,9 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Claude · LuxeStyle: Index-Anträge 24.12.2026 (Inhaber im Chat: «indexdiert»)
+
+Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noch nicht nachgemessen): Ratgeber Zimmerbeleuchtung, Rucksack-Guide, Baby-Erstausstattung, PC-Komponenten; Produkte Mini-Fotodrucker, Damen-Smartwatch mit Telefonie, beheizbare Winterjacke, Sonnenaufgangs-Wecker; Kollektionen Yoga & Fitness, Damen-Jacken & Mäntel.
+
 ## Claude · AUFGABE 01.04.2027: Fortura-Preise anheben (Inhaber 24.12.2026: «ab 1. April»)
 
 - Grund: Versandpauschale CHF 9.50 → 15.00 (exkl. MwSt.) ab 01.04.2027. **Vorher nichts an den Fortura-Preisen ändern.**
