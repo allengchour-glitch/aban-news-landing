@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-23T21:44:31Z",
+ "pruefer_stand": "2026-12-24T00:13:09Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (21:43 UTC)",
-   "letzter_versuch": "2026-12-23T21:43:16Z",
+   "grund": "Vorrat leer (00:11 UTC)",
+   "letzter_versuch": "2026-12-24T00:11:47Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-23T21:43:16Z",
+   "reserviert_um": "2026-12-24T00:11:47Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3526,19 +3526,21 @@
   "reel_igfb-20270104T1715": {
    "basis_utc": "2027-01-04T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Preis veraltet (langarmhemd-mit-brusttaschen-fur-herren-629100): Text ab 24.90 ≠ live 27.90–28.90",
-   "handle": "langarmhemd-mit-brusttaschen-fur-herren-629100",
+   "grund": "",
+   "handle": "elektrische-multifunktionspfanne-mit-zwei-koch-9d149e",
    "handles": [
-    "langarmhemd-mit-brusttaschen-fur-herren",
-    "langarmhemd-mit-brusttaschen-fur-herren-629100",
-    "pid:16825307922823"
+    "elektrische-multifunktionspfanne-mit-zwei-koch-9d149e",
+    "pid:16825736233351"
    ],
-   "letzter_versuch": "2026-12-23T01:59:30Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-23T01:59:30Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-24T00:11:23Z",
+   "mc_ids": [
+    483416252,
+    483416256
+   ],
+   "reserviert_um": "2026-12-24T00:11:23Z",
+   "status": "geplant",
    "termin_utc": "2027-01-04T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "story-20261019T1045": {
    "basis_utc": "2026-10-19T10:45:00Z",
@@ -6194,6 +6196,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-23T21:44:31Z",
+ "stand": "2026-12-24T00:13:09Z",
  "version": 1
 }

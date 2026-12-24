@@ -1770,3 +1770,6 @@ pid:16822270394759
 slug:dicke-plusch-wintermutze-mit-ohrklappen
 pid:15525491409281
 slug:damenuhr-mit-strassstein-cca13a
+slug:cjreel-d91a56c1-2b17-4bc6-ade9-e082c09d149e
+pid:16825736233351
+slug:elektrische-multifunktionspfanne-mit-zwei-koch-9d149e
