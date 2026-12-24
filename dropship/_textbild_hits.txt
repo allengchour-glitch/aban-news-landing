@@ -22434,3 +22434,9 @@ gid://shopify/Product/16828929048967	8->0	Silikon-Giessform mit Engelsmotiv für
 gid://shopify/Product/16828960866695	46->3	Umhängetasche mit Reissverschluss für Herren – Leder
 gid://shopify/Product/16832181469575	34->1	Simulierter Seiden-Satin-Schal mit Druck
 gid://shopify/Product/16832218694023	106->0	Bunter Streifen-Tassel-Schal
+gid://shopify/Product/15422815699329	23->0	Unisex Sweatshirt & Bio-Hoodie – Selbst gestalten
+gid://shopify/Product/15422823465345	11->0	Keramik-Tasse – Selbst gestalten
+gid://shopify/Product/15422940447105	18->0	Edelstahl Trinkflasche mit Strohhalm – Selbst gestalten
+gid://shopify/Product/15422942609793	39->0	Aufkleber mit Konturschnitt – Selbst gestalten
+gid://shopify/Product/15422950474113	8->0	Allover-Stoffbeutel – Selbst gestalten
+gid://shopify/Product/15450740588929	8->1	Leichte Outdoor-Sandalen mit Klett für Herren
