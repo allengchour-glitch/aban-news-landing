@@ -385,3 +385,4 @@ BFB58F51-8729-4B69-9978-70B88DDC40EF	2026-12-24	JURY 7.17: Das erste Bild zeigt 
 2008852253867745281	2026-12-24	JURY 6: Produkt ist grundsätzlich erkennbar, wirkt aber im ersten Bild unruhig und teilweise unscharf; die Karte ist sehr nah an
 2007343685899677698	2026-12-24	JURY 6: Das Produkt ist zwar erkennbar, wirkt aber stark überbelichtet, weichgezeichnet und wie aus günstigem Lieferantenmateria
 2003755358696697857	2026-12-24	JURY 6: Produkt ist erkennbar, wirkt aber unscharf/überbelichtet und stark nach billigem Lieferanten-Stockvideo statt hochwertig
+2001564882517934082	2026-12-24	JURY 6.67: Das Produkt ist zwar passend und der Preis stimmt, aber die Bilder wirken überbelichtet, unscharf und stark nach generis
