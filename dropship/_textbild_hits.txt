@@ -22387,3 +22387,10 @@ gid://shopify/Product/16826253443463	12->1	Trinkflasche mit Trageschlaufe und Kl
 gid://shopify/Product/16826256982407	12->0	Videosignalverteiler mit vier Ausgängen
 gid://shopify/Product/16826257146247	69->0	Brosche mit Seerosen-Motiv
 gid://shopify/Product/16826257637767	26->0	Externer USB-Audioadapter mit Lautstärkeregler
+gid://shopify/Product/16826257899911	9->0	Elektrisches Vakuum-Massagegerät mit Infrarotlicht
+gid://shopify/Product/16826257965447	50->1	Antischlingnapf für Hunde mit Labyrinth-Struktur
+gid://shopify/Product/16826258030983	19->0	Schlichtes Fusskettchen mit glatter Oberfläche
+gid://shopify/Product/16826259112327	34->0	Drehbares Kratzbrett mit Leckerlifach für Hunde
+gid://shopify/Product/16826259177863	78->0	Dörrgerät mit Temperaturregler und stapelbaren Etagen
+gid://shopify/Product/16826259571079	18->0	Schmuckset mit Halskette, Armband und Ohrsteckern
+gid://shopify/Product/16826259669383	110->2	Vogelfutterstation in Regenschirm-Form zum Aufhängen
