@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Claude · AUFGABE 01.04.2027: Fortura-Preise anheben (Inhaber 24.12.2026: «ab 1. April»)
+
+- Grund: Versandpauschale CHF 9.50 → 15.00 (exkl. MwSt.) ab 01.04.2027. **Vorher nichts an den Fortura-Preisen ändern.**
+- Befehl ab 01.04.: `node automation/fortura_versand15_preise.mjs` (Trockenlauf), dann `LIVE=1 node …`. Schreibt vorher nicht (Datumssperre). Rücknahme `ZURUECK=1 LIVE=1`.
+- Regel: meist +CHF 7, wer dabei über CHF 50 käme (287) bleibt bei 49.90; Einkauf (unitCost, enthält Versand und MwSt.) +5.95. Trockenlauf 24.12.: 2617 aktive Varianten, 1554 Produkte.
+- Ab dann auch `SHIP_CH`/`DPD` = 15.00 in `fortura_import.mjs` und `fortura_ek_nachtragen.py` setzen (liegen auf `claude/luxestyle-status-tztnn1`), sonst rechnen neue Importe zu tief.
+
 ## Claude · LuxeStyle: Stand 24.12.2026 abends (Mails, offene Bestellungen, Fortura-Preis)
 
 - **Fortura wird teurer:** ab 01.04.2027 CHF 15.00 (exkl. MwSt.) Versandpauschale je Streckenbestellung, Express extra; bis 31.03.2027 gilt die bisherige. Quelle: Fortura-Schreiben im Zoho-Postfach (ca. 14.12.). **Vor April Fortura-Preise oder Mindestbestellwert prüfen.**
