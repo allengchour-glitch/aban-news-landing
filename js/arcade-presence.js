@@ -15,7 +15,6 @@
     rallye: { n: "Prisma Rallye", p: "/prisma-rallye.html", max: 4, c: 4 },
     jump: { n: "Neon Jump", p: "/neon-jump-kampagne.html", max: 4, c: 4 },
     tempel: { n: "Tempel der Zwei", p: "/tempel-kampagne.html", max: 2, c: 4 },
-    coast: { n: "Coast Rush", p: "/coast-rush.html", max: 8, c: 6 },
     rift: { n: "Rift Rush", p: "/rift-rush.html", max: 4, c: 6 },
     lebenspfad: { n: "Lebenspfad", p: "/lebenspfad.html", max: 4, c: 4 },
     flug: { n: "Aether Run", p: "/neon-flug.html", max: 2, c: 4 },

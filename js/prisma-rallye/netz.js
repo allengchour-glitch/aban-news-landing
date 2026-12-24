@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
   var R = root.RallyeKern, L = root.RallyeLaeufe, ST = root.RallyeStrecken, DT = R.DT, M = Math, MAX = 4, FARBE = ["#ffd84a", "#4fd8ff", "#a2ee4a", "#ff8fd0"], PUNKTE = [15, 12, 10, 8, 6, 4, 2, 1];
-  var MELDET = /^(hopp|drift|stufe|turbo|pol|benutzt|schildweg|panzer|panzeraus|dreher|sturz|zurueck|trick|trickland|land|wand|runde|ziel|richtig|falsch|pad|rampe|wind|blitzstart|welle|getroffen|cheflade|chefschlag|umpolen|ramme)$/;
+  var MELDET = /^(hopp|drift|stufe|turbo|pol|benutzt|schildweg|panzer|panzeraus|dreher|sturz|zurueck|trick|trickland|land|wand|runde|ziel|richtig|falsch|pad|rampe|wind|blitzstart|welle|getroffen|cheflade|chefschlag|umpolen|ramme|ring|wappen|kombo)$/;
   function klemm(x, a, b) { return x < a ? a : x > b ? b : x; } function zahl(x) { return typeof x === "number" && isFinite(x); } function ganz(x, a, b) { return zahl(x) && x === M.floor(x) && x >= a && x <= b; } function r2(x) { return M.round(x * 100) / 100; } function r3(x) { return M.round(x * 1000) / 1000; }
   function text(x, v) { return typeof x === "string" && x.trim() ? x.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14) : v; }
   function kennung() { var k = ""; try { k = root.sessionStorage.getItem("pr_wer") || ""; } catch (e) {} if (!k) { k = M.random().toString(36).slice(2, 10) + Date.now().toString(36); try { root.sessionStorage.setItem("pr_wer", k); } catch (e) {} } return k; }
@@ -105,7 +105,7 @@
     function spielpost(m, von) {
       var z = rl.z; if (!z) return; if (m.t === "h") { if (von < 0 && zahl(m.z)) uhr(z, m.z); if (Array.isArray(m.d)) m.d.slice(0, 9).forEach(function (d) { nehme(z, d, von); }); }
       else if (m.t === "e" && Array.isArray(m.l)) m.l.slice(0, 40).forEach(function (e) { if (Array.isArray(e) && MELDET.test(e[0]) && z.karts[e[1]] && z.karts[e[1]].fern && (von < 0 || e[1] === von)) rl.post = (rl.post || []).concat([{ a: e[0], i: e[1], x: e[2], g: e[3], fern: 1 }]); });
-      else if (m.t === "o" && Array.isArray(m.l)) m.l.slice(0, 12).forEach(function (o) { if (!Array.isArray(o) || !o.every(zahl) || !z.karts[o[4]] || !z.karts[o[4]].fern) return; if (o[0]) z.fallen.push({ id: o[1], s: o[2], q: o[3], i: o[4], t: z.t }); else z.geschosse.push({ id: o[1], s: o[2], q: o[3], i: o[4], v: klemm(o[5], -20, 100), t: 0, ziel: o[6] }); });
+      else if (m.t === "o" && Array.isArray(m.l)) m.l.slice(0, 12).forEach(function (o) { if (!Array.isArray(o) || !o.every(zahl) || !z.karts[o[4]] || !z.karts[o[4]].fern) return; if (o[0]) z.fallen.push({ id: o[1], s: o[2], q: o[3], i: o[4], t: z.t }); else z.geschosse.push({ id: o[1], s: o[2], q: o[3], i: o[4], v: klemm(o[5], -20, 100), t: 0, ziel: o[6], art: o[7] ? 1 : 0 }); });
     }
     /* die Uhr des Gastgebers gilt */
     function uhr(z, t) { var a = t + rtt / 2 - z.t; if (z.t < -0.2 && M.abs(a) < 3 && t < -0.2) { if (M.abs(a) > 0.03) z.t += a * 0.5; diff = 0; } else diff += (a - diff) * 0.15; }
@@ -115,7 +115,7 @@
     X.nach = function (z, ev) {
       if (!rl || rl.z !== z) return ev; var aus = [], i, k; if (s && !rl.solo) {
         var l = ev.filter(function (e) { return e.i >= 0 && !z.karts[e.i].fern && MELDET.test(e.a); }).map(function (e) { return [e.a, e.i, e.x === undefined ? 0 : e.x, e.g || 0]; }); if (l.length) s.send({ t: "e", nr: rl.nr, l: l });
-        if (z.nid > rl.nid) { l = z.geschosse.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [0, g.id, r2(g.s), r2(g.q), g.i, r2(g.v), g.ziel]; }).concat(z.fallen.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [1, g.id, r2(g.s), r2(g.q), g.i]; })); rl.nid = z.nid; if (l.length) s.send({ t: "o", nr: rl.nr, l: l }); }
+        if (z.nid > rl.nid) { l = z.geschosse.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [0, g.id, r2(g.s), r2(g.q), g.i, r2(g.v), g.ziel, g.art ? 1 : 0]; }).concat(z.fallen.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [1, g.id, r2(g.s), r2(g.q), g.i]; })); rl.nid = z.nid; if (l.length) s.send({ t: "o", nr: rl.nr, l: l }); }
         if (++tick % 4 === 0) { l = []; z.karts.forEach(function (k, i) { if (!k.fern && (i === rl.ich || tick % 8 === 0 || k.chef)) l.push(packe(z, i)); }); var m = { t: "h", nr: rl.nr, d: l }; if (!gast) m.z = r3(z.t); s.sendFast(m); }
       }
       for (i = 0; i < z.karts.length; i++) { k = z.karts[i]; if (k.fern) { folge(z, k, rl.pk[i]); sammle(z, k, aus); } }
@@ -129,7 +129,7 @@
     function sammle(z, k, aus) { if (k.fall > 0) return; var f = z.S.fach[M.floor(z.S.mod(k.s) / 24)], j, o; if (f) for (j = 0; j < f.length; j++) { o = f[j]; if (o.a !== "kiste" && o.a !== "kristall" || z.weg[o.id] > z.t || !R.drin(z.S, o, k.s, 1.4)) continue; if (M.abs(k.q - o.q) < (o.a === "kristall" ? k.magnet > 0 ? 7 : 1.9 : 2)) { z.weg[o.id] = z.t + (o.a === "kiste" ? 2.2 : z.art === "jagd" ? 1e9 : 12); aus.push({ a: o.a, i: k.i, x: o.a === "kiste" ? null : o.id }); } } }
     function wirke(z, e, aus) {
       var k = z.karts[e.i], n = z.e.length; switch (e.a) {
-        case "getroffen": z.geschosse = z.geschosse.filter(function (g) { return g.id !== e.g; }); z.fallen = z.fallen.filter(function (g) { return g.id !== e.g; }); if (e.x === rl.ich) z.karts[rl.ich].zahl.treff++; break;
+        case "getroffen": z.geschosse = z.geschosse.filter(function (g) { return g.id !== e.g; }); z.fallen = z.fallen.filter(function (g) { return g.id !== e.g; }); if (e.x === rl.ich) { z.karts[rl.ich].zahl.treff++; R.kombo(z, z.karts[rl.ich], "treffer"); } break;
         case "welle": z.karts.forEach(function (a) { if (!a.fern && M.abs(a.s - k.s) < (k.chef ? 17 : 22) && R.prall(z, a, 0.7)) { z.e.push({ a: "getroffen", i: a.i, x: k.i, g: 0 }); } }); break;
         case "umpolen": z.karts.forEach(function (a) { if (!a.ki && !a.fern && a.schild <= 0) { a.pol = 1 - a.pol; a.polT = 0.4; aus.push({ a: "umpol", i: a.i, x: a.pol }); } }); return;
         case "ramme": var c = z.karts[e.x]; if (c && c.chef && !c.fern && R.prall(z, c, 0.6)) z.e.push({ a: "getroffen", i: c.i, x: k.i, g: 0 }); return;
@@ -173,7 +173,7 @@
     m.blatt("raumwahl", function (e) {
       var q = X.wahl, p = N.P.aktiv(); m.schau(q.art === "chef" ? L.nach[q.w + "-6"].strecke : q.s, "flug"); m.kopf(e, "Strecke", WAS[q.art]); m.teilung(e, ARTEN, q.art, "Art", function (v) { X.nimm({ art: v }); m.neuMalen({}); }); var r = E("div", "rolle r-strecken", "", e);
       function wahl(name, klein, farbe, an, off, f) { var b = E("button", (an ? "an" : "") + (off ? "" : " zu"), (off ? "" : m.Z("schloss")) + "<b>" + name + "</b><small>" + klein + "</small>", r); b.type = "button"; b.disabled = !off; b.style.setProperty("--f", farbe); b.addEventListener("click", function () { f(); m.neuMalen({}); }); }
-      if (q.art === "chef") L.GEBIETE.forEach(function (g) { wahl(g.chef, g.name, g.farbe, q.w === g.nr, N.P.gebiet(g.nr, p), function () { X.nimm({ w: g.nr }); }); }); else Object.keys(ST).filter(function (n) { return ST[n] && ST[n].punkte; }).forEach(function (n) { var g = L.GEBIETE[ST[n].welt - 1]; wahl(ST[n].name, g.name, g.farbe, q.s === n, N.P.gebiet(ST[n].welt, p), function () { X.nimm({ s: n }); }); });
+      if (q.art === "chef") L.GEBIETE.forEach(function (g) { wahl(g.chef, g.name, g.farbe, q.w === g.nr, N.P.gebiet(g.nr, p), function () { X.nimm({ w: g.nr }); }); }); else Object.keys(ST).filter(function (n) { return ST[n] && ST[n].punkte; }).sort(function (a, b) { return ST[a].welt - ST[b].welt; }).forEach(function (n) { var g = L.GEBIETE[ST[n].welt - 1]; wahl(ST[n].name, g.name, g.farbe, q.s === n, N.P.gebiet(ST[n].welt, p), function () { X.nimm({ s: n }); }); });
       if (/rennen|chef/.test(q.art)) m.teilung(e, [[0, "Leicht"], [1, "Mittel"], [2, "Schwer"]], q.st, "Stärke der Gegner", function (v) { X.nimm({ st: v }); }); knopf(e, { t: "Fertig", z: "haken", k: "gross", f: function () { m.zurueck(); } });
     });
     m.blatt("netzergebnis", function (e) {

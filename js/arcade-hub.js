@@ -302,7 +302,7 @@
       f.onsubmit = (e) => {
         e.preventDefault();
         const c = i.value.trim().toUpperCase();
-        if (!new RegExp(spiel === "coast" ? "^[A-Z2-9]{6}$" : "^[A-Z]{" + s.c + "}$").test(c)) { fehler.textContent = "Der Code hat " + s.c + (spiel === "coast" ? " Zeichen." : " Buchstaben."); fehler.scrollIntoView({ block: "nearest" }); return; }
+        if (!new RegExp("^[A-Z]{" + s.c + "}$").test(c)) { fehler.textContent = "Der Code hat " + s.c + " Buchstaben."; fehler.scrollIntoView({ block: "nearest" }); return; }
         geheZu(spiel, c, true);
       };
       teile.push(st, el("h3", "", "Du hast einen Code?"), f);

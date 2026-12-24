@@ -36,7 +36,7 @@ Wer allein spielen will, tippt im Fenster «Lieber allein spielen» an.
 | `functions/api/arcade-online.js` | Liste und Post (3 Minuten); Lebenszeichen im Zwischenspeicher am Standort, KV nur alle zehn Minuten |
 
 - Profile liegen in `abanProfile` nur im Browser. Spielstände wechseln beim Profilwechsel nicht mit.
-- `AbanOnline.SPIELE` nennt je Spiel Seite, Höchstzahl und Codelänge. `?gastgeber=CODE` öffnet genau diesen Raum, `?raum=CODE` tritt bei (Coast Rush und Rift Rush: `?sofort=1#raum=CODE`). Traumhaus und Minispiele laufen über den Team-Link.
+- `AbanOnline.SPIELE` nennt je Spiel Seite, Höchstzahl und Codelänge. `?gastgeber=CODE` öffnet genau diesen Raum, `?raum=CODE` tritt bei (Rift Rush: `?sofort=1#raum=CODE`). Traumhaus und Minispiele laufen über den Team-Link.
 - Freien Text zwischen Spielern gibt es absichtlich nicht: nur Winken, Einladen und feste Antworten.
 
 ## Ein neues Spiel aufnehmen

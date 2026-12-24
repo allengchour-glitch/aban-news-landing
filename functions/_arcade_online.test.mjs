@@ -46,7 +46,7 @@ gleich((await ruf({ ...p, art: "einladung", spiel: "wacht", raum: "ABCD" })).s, 
 let post = (await ruf({ action: "holen", token: B })).post;
 gleich([post.length, post[0].name, post[0].art, post[0].spiel, post[0].raum, post[0].von], [1, "Mia", "einladung", "wacht", "ABCD", a.id]);
 gleich((await ruf({ action: "holen", token: C })).post, [], "Post geht nur an den Empfänger");
-await ruf({ ...p, art: "einladung", spiel: "coast", raum: "ABCDEF" }); await ruf({ ...p, art: "gruss" });
+await ruf({ ...p, art: "einladung", spiel: "rift", raum: "ABCDEF" }); await ruf({ ...p, art: "gruss" });
 post = (await ruf({ action: "holen", token: B })).post;
 gleich(post.map(x => [x.art, x.raum]), [["einladung", "ABCDEF"], ["gruss", ""]], "Neue Einladung ersetzt die alte");
 for (const f of [{ art: "text" }, { art: "einladung", spiel: "wacht" }, { art: "einladung", raum: "ABCD" }, { art: "gruss", raum: "<x>" }, { art: "gruss", an: "x" }, { art: "gruss", an: a.id }, { art: "gruss", name: "a\u200bb" }])

@@ -37,7 +37,7 @@
   var MP_ICE = [
     { urls: "stun:stun.l.google.com:19302" },
     { urls: "stun:global.stun.twilio.com:3478" },
-    // Umleitung des PeerJS-Dienstes, dieselbe wie in der Bibliothek selbst (Coast Rush, Rift Rush nutzen sie schon).
+    // Umleitung des PeerJS-Dienstes, dieselbe wie in der Bibliothek selbst (Rift Rush nutzt sie schon).
     { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }
   ];
   /* Wer den Code verschickt, ist meist kurz in WhatsApp: sein Raum ist dann für ein paar Sekunden nicht erreichbar.

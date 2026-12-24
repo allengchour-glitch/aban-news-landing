@@ -64,7 +64,7 @@ einen Teil der Frage und im Maulwurf den Punktestand von Spieler 2.
 - **Ausbau:** Arena über die ganze Höhe, 693 × 390 statt 552 × 311 Pixel. Die Figuren werden damit
   ein Viertel grösser, die Knöpfe liegen darüber. Dazu drei Übungskämpfe von je einer Minute.
 
-### Coast Rush
+### Coast Rush (seit 24.12. in Prisma Rallye aufgegangen)
 - **Da ist:** 6 Strecken, Pokal, Karriere, Geist der eigenen Bestfahrt, Crashtest, online bis 8.
 - **Stört heute:** Kein Bedienfehler gefunden. Gegeneinander fahren geht nur, wenn alle gleichzeitig
   da sind. Codex hat dazu eine Verbindungskorrektur offen (PR #3443).

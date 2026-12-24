@@ -1,15 +1,15 @@
 // Spieleseite: anmelden, sich sehen, einladen, zusammen spielen. Zwei Geräte, echtes WebRTC, die echte Funktion
 // functions/api/arcade-online.js mit Speicher im Arbeitsspeicher.
 //   node einladung-test.cjs seite            Anmeldung, Liste, Winken, Antworten, stumm, Abmelden
-//   node einladung-test.cjs wacht coast …    Einladung in diese Spiele, bis beide verbunden sind
+//   node einladung-test.cjs wacht rift …    Einladung in diese Spiele, bis beide verbunden sind
 //   node einladung-test.cjs spaet:tempel     der Gast ist zuerst da, der Gastgeber kommt 15 Sekunden später
 // Ohne Angabe läuft alles nacheinander.
 const assert = require("node:assert/strict");
 const { starteBrowser, geraet } = require("./geraet.cjs");
 const { starten } = require("./server.cjs");
-const SPIELE = ["wacht", "rallye", "jump", "tempel", "coast", "rift", "lebenspfad", "flug", "survivor", "traumhaus", "minis"];
+const SPIELE = ["wacht", "rallye", "jump", "tempel", "rift", "lebenspfad", "flug", "survivor", "traumhaus", "minis"];
 const was = process.argv.slice(2);
-if (!was.length) was.push("seite", ...SPIELE, "spaet:tempel", "spaet:rift", "spaet:coast");
+if (!was.length) was.push("seite", ...SPIELE, "spaet:tempel", "spaet:rift");
 const bild = process.env.BILDER;
 
 async function anmelden(g, art = 1, online = true) {
