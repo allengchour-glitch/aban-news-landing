@@ -22326,3 +22326,8 @@ gid://shopify/Product/16825836437895	137->0	Herrenhemd mit kurzem Arm und Knopfl
 gid://shopify/Product/16825839059335	9->0	Trinkflasche mit Trinkhalm und Tragegriff
 gid://shopify/Product/16825842401671	107->0	Gartenstecker Set mit Katzen und Schmetterling
 gid://shopify/Product/16825855836551	19->0	Handlicher Gesichtssprüher zur Feuchtigkeitspflege – grün
+gid://shopify/Product/16825861046663	53->1	Einfarbiger Schal mit Fransen für Damen aus Wolle
+gid://shopify/Product/16825872449927	21->3	Haarentfernungsgerät mit Lichtimpuls-Technologie
+gid://shopify/Product/16825876971911	13->0	Digitale Armbanduhr mit Silikonarmband
+gid://shopify/Product/16825879724423	31->3	Glänzender Lipgloss mit Peptiden
+gid://shopify/Product/16825891520903	18->0	Kosmetikset mit Eyeliner, Wimperntusche und Wimpern
