@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script defer src="/js/arcade-net.js?v=2"></script>
 <script defer src="/js/arcade-check.js?v=1"></script>
-<title>Traumhaus &amp; mehr — aban Arcade</title>
-<meta name="description" content="Traumhaus ist das Hauptspiel der aban Arcade: baue dein Zuhause, entdecke die Stadt und spiele mit Freunden. Dazu Abenteuer, Minispiele und tägliche Rätsel.">
+<title>Spiele online mit Freunden oder allein | aban Arcade</title>
+<meta name="description" content="Kostenlose Browserspiele: allein oder online zusammen, jeder am eigenen Gerät. Profil wählen, sehen wer online ist, einladen und losspielen.">
 <link rel="canonical" href="https://abannews.com/spiele.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Traumhaus &amp; mehr — aban Arcade">
-<meta property="og:description" content="Deine Stadt. Dein Zuhause. Traumhaus ist unser Hauptspiel – mit Bauen, Stadtleben und Online-Koop. Entdecke auch die weiteren Spiele der aban Arcade.">
+<meta property="og:title" content="Spiele online mit Freunden oder allein | aban Arcade">
+<meta property="og:description" content="Profil wählen, sehen wer online ist, einladen und losspielen. Elf Spiele online zusammen, dazu Abenteuer und Rätsel für dich allein.">
 <meta property="og:url" content="https://abannews.com/spiele.html">
-<meta property="og:image" content="https://abannews.com/assets/traumhaus/stadt-v1.webp">
-<meta name="twitter:image" content="https://abannews.com/assets/traumhaus/stadt-v1.webp">
+<meta property="og:image" content="https://abannews.com/assets/arcade/anmeldung-quer.webp">
+<meta name="twitter:image" content="https://abannews.com/assets/arcade/anmeldung-quer.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06070f">
+<meta name="theme-color" content="#1b0f38">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,588 +27,235 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"aban Arcade","url":"https://abannews.com/spiele.html","inLanguage":"de","about":"Kostenlose Browser-Spiele","publisher":{"@type":"Organization","name":"aban news"}}
 </script>
-<style>
-:root{--cyan:#5ef2ff;--purple:#b98bff;--pink:#ff6ec7;--amber:#ffcf6e;--green:#6affab}
-*{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:clip;scroll-behavior:smooth}
-body{background:#06070f;color:#eaf0ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;overflow-x:hidden;position:relative;min-height:100vh}
-/* ---- Synthwave-Hintergrund (reines CSS, self-contained) ---- */
-.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(180deg,#02030a 0%,#0a0620 42%,#1a0a2e 60%,#2a1140 74%,#0a0618 100%)}
-.bg .sun{position:absolute;left:50%;top:32%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;
-  background:linear-gradient(180deg,#ffe14d 0%,#ff9a3d 42%,#ff2d6f 100%);filter:blur(1px);
-  box-shadow:0 0 120px 30px rgba(255,90,140,.35);
-  -webkit-mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 17px);mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 17px);
-  -webkit-mask-composite:source-over}
-.bg .sun::after{content:"";position:absolute;inset:0;top:-40%;border-radius:50%;background:linear-gradient(180deg,#ffe14d,#ff6a3d);-webkit-mask:linear-gradient(180deg,#000 55%,transparent 55%);mask:linear-gradient(180deg,#000 55%,transparent 55%)}
-.bg .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 15%,#fff,transparent),radial-gradient(1px 1px at 70% 25%,#cfe,transparent),radial-gradient(1px 1px at 40% 8%,#fff,transparent),radial-gradient(1px 1px at 85% 12%,#adf,transparent),radial-gradient(1px 1px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 10% 33%,#fff,transparent);opacity:.7}
-.bg .grid{position:absolute;left:-25%;right:-25%;bottom:0;height:46vh;
-  background-image:linear-gradient(90deg,rgba(94,242,255,.5) 1px,transparent 1px),linear-gradient(0deg,rgba(94,242,255,.35) 1px,transparent 1px);
-  background-size:44px 44px;transform:perspective(340px) rotateX(74deg);transform-origin:bottom;
-  -webkit-mask:linear-gradient(180deg,transparent,#000 55%);mask:linear-gradient(180deg,transparent,#000 55%);
-  animation:grid 2.6s linear infinite}
-@keyframes grid{to{background-position:0 44px}}
-.bg .glowline{position:absolute;left:0;right:0;top:calc(32% + 148px);height:2px;background:linear-gradient(90deg,transparent,#ff6ec7,#5ef2ff,transparent);opacity:.6;box-shadow:0 0 24px #ff6ec7}
-@media(prefers-reduced-motion:reduce){.bg .grid{animation:none}}
-/* ---- Layout ---- */
-.top{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:16px 20px}
-.top a.brand{color:var(--cyan);font-weight:900;letter-spacing:.14em;text-decoration:none;font-size:.9rem;text-shadow:0 0 14px rgba(94,242,255,.5)}
-.top nav a{color:#b9c4ee;text-decoration:none;font-size:.85rem;margin-left:16px;font-weight:600}
-.top nav a:hover{color:#fff}
-.wrap{max-width:1080px;margin:0 auto;padding:22px 20px 60px;position:relative;z-index:1}
-.hero{text-align:center;padding:46px 0 10px;position:relative}
-.hero::before{content:"";position:absolute;left:50%;top:46%;width:660px;max-width:112%;height:260px;transform:translate(-50%,-50%);z-index:-1;
-  background:radial-gradient(ellipse at center,rgba(6,7,15,.82) 30%,rgba(6,7,15,.45) 55%,transparent 72%)}
-.hero .kick{letter-spacing:.5em;font-size:.72rem;color:#a9b8ff;text-transform:uppercase;margin-bottom:12px;text-shadow:0 2px 10px #000}
-.hero h1{font-size:clamp(2.6rem,10vw,5rem);font-weight:900;line-height:.95;letter-spacing:.01em;
-  background:linear-gradient(92deg,#5ef2ff,#b98bff 45%,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 20px rgba(10,7,20,.9)) drop-shadow(0 0 34px rgba(150,110,255,.4))}
-.hero p{color:#dbe3ff;max-width:560px;margin:16px auto 0;font-size:1.02rem;text-shadow:0 2px 12px #05060e,0 0 20px #05060e}
-/* ---- Spieler-Leiste (Profil + Gesamt-Highscores) ---- */
-.pbar{margin:24px auto 0;max-width:920px;display:flex;flex-direction:column;gap:10px;align-items:center}
-.pname{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:14px;cursor:pointer;
-  font:inherit;font-weight:800;font-size:.92rem;color:#eaf0ff;background:linear-gradient(160deg,rgba(30,34,64,.85),rgba(14,16,30,.85));
-  border:1px solid rgba(120,140,255,.3);backdrop-filter:blur(6px)}
-.pname:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(94,242,255,.25)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{font-size:.78rem;font-weight:700;color:#cfd8ff;background:rgba(20,24,46,.8);border:1px solid rgba(120,140,255,.22);
-  border-radius:14px;padding:5px 12px;backdrop-filter:blur(4px)}
-.chip.total{color:#0a1020;background:linear-gradient(92deg,#5ef2ff,#b98bff);border:none;box-shadow:0 0 18px rgba(120,140,255,.35)}
-.grid-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:18px;margin-top:30px}
-.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:14px;padding:22px;
-  background:linear-gradient(160deg,rgba(24,28,52,.72),rgba(12,14,28,.72));border:1px solid rgba(120,140,255,.16);
-  backdrop-filter:blur(6px);overflow:hidden;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-.card::before{pointer-events:none;content:"";position:absolute;inset:0;border-radius:14px;padding:1px;background:linear-gradient(140deg,var(--c,#5ef2ff),transparent 60%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;transition:opacity .16s}
-.card:hover{transform:translateY(-5px);border-color:transparent;box-shadow:0 16px 46px -12px var(--c,#5ef2ff),0 0 0 1px rgba(255,255,255,.05) inset}
-.card:hover::before{opacity:1}
-.card.feat{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px;flex-wrap:wrap;padding:26px 28px;background:linear-gradient(120deg,rgba(40,18,60,.8),rgba(12,14,28,.72))}
-.card.feat .emo{font-size:4rem}
-.card.feat .body{flex:1;min-width:220px}
-.card .emo{font-size:2.4rem;filter:drop-shadow(0 0 12px var(--c,#5ef2ff))}
-.tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c,#5ef2ff);
-  border:1px solid color-mix(in srgb,var(--c,#5ef2ff) 45%,transparent);border-radius:14px;padding:3px 10px;margin:12px 0 8px;background:color-mix(in srgb,var(--c,#5ef2ff) 12%,transparent)}
-.card h2{font-size:1.28rem;margin:.1rem 0 .35rem;color:#fff;letter-spacing:.01em}
-.card.feat h2{font-size:1.7rem}
-.card p{color:#aeb8e0;font-size:.9rem;margin:0 0 14px;flex:1}
-.rec{display:none;font-size:.76rem;font-weight:800;color:#0a1020;background:var(--c,#5ef2ff);border-radius:14px;padding:3px 11px;margin-bottom:10px;width:max-content;box-shadow:0 0 16px color-mix(in srgb,var(--c,#5ef2ff) 60%,transparent)}
-.rec.on{display:inline-block}
-/* ---- Welt-Karten: Feature-Chips + Rekord-Zeile ---- */
-.sect{margin:40px 4px 2px;font-size:.78rem;font-weight:900;letter-spacing:.34em;text-transform:uppercase;color:#a9b8ff;text-shadow:0 2px 10px #000}
-.sect small{display:block;letter-spacing:.02em;text-transform:none;font-weight:600;color:#8b93b8;margin-top:4px;font-size:.82rem}
-.feats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.feats li{font-size:.79rem;font-weight:700;color:#e2e9ff;background:rgba(255,255,255,.055);
-  border:1px solid color-mix(in srgb,var(--c,#5ef2ff) 32%,transparent);border-radius:14px;padding:5px 12px}
-.feats li b{color:#fff}
-.recs{display:flex;flex-wrap:wrap;gap:6px}
-.recs .rec{margin-bottom:10px}
-/* „Spielen"-Button: echter Tap-Button ≥44px (Design-Regel: 1 Tap ins Spiel) */
-.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 24px;margin-top:auto;width:max-content;
-  font-weight:900;font-size:.92rem;color:#0a1020;background:var(--c,#5ef2ff);border-radius:14px;
-  box-shadow:0 6px 24px color-mix(in srgb,var(--c,#5ef2ff) 40%,transparent);transition:transform .16s ease}
-.play::before{content:"▶";font-size:.72em}
-.card:hover .play{transform:scale(1.04)}
-.cta{margin:44px auto 0;max-width:640px;text-align:center;background:linear-gradient(120deg,rgba(40,20,60,.7),rgba(14,16,30,.7));
-  border:1px solid rgba(255,110,199,.28);border-radius:14px;padding:26px;backdrop-filter:blur(6px)}
-.cta strong{font-size:1.15rem;color:#fff}
-.cta p{color:#c3ccf0;margin:.5rem 0 0}
-.cta a{display:inline-block;margin-top:14px;background:linear-gradient(92deg,#ff7ad9,#ff9a4a);color:#1a0a20;text-decoration:none;font-weight:900;padding:12px 26px;border-radius:14px;box-shadow:0 8px 30px rgba(255,110,199,.35)}
-footer{border-top:1px solid rgba(120,140,255,.14);text-align:center;padding:22px 16px;color:#8b93b8;font-size:.85rem;max-width:1080px;margin:40px auto 0}
-footer a{color:var(--purple);text-decoration:none}
-
-/* Traumhaus ist der zentrale Einstieg; die weiteren Welten bleiben erreichbar. */
-.bg{background:linear-gradient(160deg,#091612,#11251e 50%,#121d22)}
-.bg .sun,.bg .grid,.bg .glowline{display:none}
-.hero{padding-top:30px}.hero h1{background:none;color:#f2eddd;font-family:Georgia,serif;font-weight:500;font-size:clamp(2.7rem,7vw,4.7rem);line-height:1.08;letter-spacing:-.04em;filter:none}
-.hero .kick{color:#a6bd9b}.hero p{color:#c3cfbf;max-width:620px}
-.main-game-grid{margin-top:18px}.card.main-game{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:28px;padding:28px;background:#f3f0e6;border:0;color:#263d30;box-shadow:0 16px 60px #0003}
-.card.main-game::before{display:none}.card.main-game:hover{transform:translateY(-3px);box-shadow:0 20px 65px #0005}.main-game-body{min-width:0}
-.card.main-game h2{font:500 clamp(2rem,4vw,3.1rem)/1.1 Georgia,serif;color:#264331;letter-spacing:-.035em;margin:8px 0 14px}
-.card.main-game p{color:#526451;font-size:.96rem;line-height:1.65}.card.main-game .tag{margin-top:0;color:#4d684d;background:#e4e9dc;border-color:#c9d4be;letter-spacing:.1em}
-.card.main-game .feats{gap:6px}.card.main-game .feats li{color:#50624c;border-color:#d4dacb;background:#eceee3;font-size:.73rem;padding:5px 8px}
-.card.main-game .play{background:#315a43;color:#fffaf0;box-shadow:none;min-height:48px;padding:12px 22px;border-radius:10px}
-.card.main-game small{display:block;color:#6c7664;font-size:.7rem;line-height:1.6;margin-top:12px}.card.main-game img{display:block;width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;border-radius:10px}
-.card.main-game:focus-visible{outline:3px solid #d4b475;outline-offset:5px}
-@media(max-width:700px){.card.main-game{grid-template-columns:1fr;gap:22px;padding:22px}.hero{padding-top:20px}.card.main-game img{order:2}.main-game-body{order:1}}
-
-
-.hero-start{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;margin-top:22px;padding:12px 24px;border-radius:10px;background:#b4c79c;color:#20362a;text-decoration:none;font-weight:800}
-.hero-start:hover{background:#c4d4af}.hero-start:focus-visible{outline:3px solid #e7d49f;outline-offset:5px}
-.more-games{margin-top:32px}.more-games>summary{cursor:pointer;padding:16px;border:1px solid #52614c;border-radius:12px;min-height:48px;font-weight:700}.more-games>summary:focus-visible{outline:3px solid #e7d49f;outline-offset:4px}
-
-/* Rift Rush */
-.card.rift{--c:#ffe331;grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;padding:0;background:#0c0e19}
-.rift-info{padding:26px 28px;align-self:center}
-.rift-info .tag{margin-top:0}
-.rift-info h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.12}
-.rift-info p{color:#d0d6e9;line-height:1.55}
-.rift-info small{display:block;margin-top:13px;color:#afb8d1;font-size:.77rem}
-.rift-info .play{border-radius:10px;box-shadow:none}
-.rift-info .play::before{content:"";width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
-.rift-duel{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:#ffe331}
-.rift-duel img{position:absolute;inset:0 auto 0 0;width:57%;height:100%;object-fit:cover;object-position:50% 52%;clip-path:polygon(0 0,99.5% 0,75% 100%,0 100%)}
-.rift-duel img+img{left:auto;right:0;clip-path:polygon(25% 0,100% 0,100% 100%,.5% 100%)}
-.rift-duel b{position:relative;transform:skew(-12deg) rotate(-7deg);font-size:clamp(2.5rem,5vw,4rem);line-height:1;letter-spacing:-.08em;font-weight:1000;color:#ffe331;-webkit-text-stroke:1px #0a0b14;text-shadow:3px 4px #090914}
-.card.rift:focus-visible{outline:3px solid var(--c);outline-offset:4px}
-@media(max-width:700px){.card.rift{grid-template-columns:1fr}.rift-duel{grid-row:1;aspect-ratio:2.35}.rift-info{padding:20px 22px}}
-/* Nach Gruppengröße filtern. Dieselben Spielkarten bleiben die Startlinks. */
-.game-filter{display:flex;justify-content:center;gap:4px;margin:0 auto 6px;width:fit-content;max-width:100%;padding:4px;border:1px solid #55725f;background:#0a1d17;border-radius:16px}
-.game-filter a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:12px;font-size:.96rem;color:#dcf0e3;font-weight:750;text-decoration:none}
-.game-filter a:hover{background:#203d30}
-.game-filter a[aria-current]{background:#c0daa9;color:#173321}
-.game-filter a:focus-visible,.card:focus-visible{outline:3px solid #ffdf8a;outline-offset:3px}
-.card.feat .race-cover{width:min(440px,100%);height:auto;border-radius:12px;box-shadow:0 8px 28px #02041b99}
-.card.feat .race-best{max-width:100%;white-space:normal}
-.four-only{display:none}
-.four .all-only,.four #contBar,.four .pbar,.four .sect,.four .more-games,.four .card:not([data-four]),.four .card .feats,.four .card .recs,.four .card p:not(.four-only),.four .card .tag{display:none!important}
-.four .four-only{display:block}
-.four .hero{padding-top:18px}
-.four .hero::before{max-width:100%}
-.four .library .card .play::before{content:"";width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
-.four .library .card small{order:1}
-.four .library .card .play{order:2}
-.four .hero h1{font-size:clamp(2rem,5vw,3.7rem)}
-.four .hero p{margin-top:12px}
-#netCheck{margin-top:12px;padding:9px 16px;min-height:44px;border:1px solid #739580;border-radius:24px;background:#112b20;color:#d9efce;cursor:pointer;font:650 .9rem system-ui,sans-serif}
-#netCheck:hover{background:#234436}
-#netCheck:focus-visible{outline:3px solid #f6d797;outline-offset:4px}
-#netCheck:disabled{opacity:.75;cursor:wait}
-.four .hero #netResult{font-size:.9rem;color:#e4ebdc;text-wrap:pretty}
-.four .hero #netResult:empty{margin:0}
-.four .library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
-.four .library>.grid-games{display:contents}
-.four .library a.card{display:grid;grid-column:auto;grid-template-columns:39% 1fr;align-items:stretch;gap:0;padding:0;background:#13281f;color:#f8f5ed;border:1px solid #486359;border-radius:16px;box-shadow:0 8px 24px #0002}
-.four .library a.card:hover{border-color:var(--c);transform:translateY(-3px)}
-.four .library .card::before{display:none}
-.four .library .card>img,.four .rift-duel,.four .card .emo{grid-column:1;grid-row:1;order:0;border-radius:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;min-height:0;min-width:0}
-.four .library .card>img{object-position:56% 50%}
-.four .library .card>.race-cover{object-position:48% 50%}
-.four .library .card .emo{display:grid;place-items:center;filter:none;background:radial-gradient(ellipse at center,#fef6d8,#e6b466)}
-.four .library .card .emo svg{width:100%;height:auto}
-.four .library .card .emo span{display:none}
-.four .library .card :is(.main-game-body,.body,.rift-info){grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;padding:19px 20px;min-width:0}
-.four .library h2{font:800 clamp(1.24rem,2.6vw,1.58rem)/1.15 system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 7px;color:#fff}
-.four .library .card p{color:#d3e1d8;font-size:.89rem;line-height:1.45;margin:0 0 14px}
-.four .library .card small{font-size:.69rem;line-height:1.4;color:#b5c8be;margin:0 0 9px}
-.four .library .play{color:#0d251b;padding:9px 14px;font-size:.87rem;box-shadow:none;border-radius:10px;background:var(--c);max-width:100%;width:auto;min-height:44px}
-.four .rift-duel b{font-size:2rem}
-.four .rift-duel img{width:62%}
-.four .rift-duel img+img{left:auto;right:0}
-@media(max-width:815px){.four .library{grid-template-columns:1fr;max-width:580px;margin-inline:auto;gap:12px}}
-@media(max-width:520px){
-  .game-filter a{font-size:.9rem;padding-inline:13px}
-  .grid-games{grid-template-columns:minmax(0,1fr)}
-  .four .wrap{padding-inline:12px;padding-top:10px}
-  .four .library a.card{grid-template-columns:32% 1fr}
-  .four .library .card :is(.main-game-body,.body,.rift-info){padding:14px}
-  .four .library .card p{font-size:.83rem;margin-bottom:11px}
-  .four .hero p{font-size:.92rem}
-  .four .library .card>.race-cover{object-position:50% 50%}
-  .four .rift-duel b{font-size:1.5rem}
-  .four .library .play{font-size:.82rem;padding-inline:10px}
-}
-</style>
-<link rel="stylesheet" href="/assets/arcade/library.css?v=2">
-<link rel="stylesheet" href="/assets/arcade/players.css?v=2">
-<script defer src="/js/arcade-presence.js?v=2"></script>
-<script defer src="/js/arcade-team.js?v=2"></script>
+<script>try{if(!JSON.parse(localStorage.getItem("abanProfile")||"{}").aktiv)document.documentElement.classList.add("anmelden")}catch(e){}</script>
+<link rel="stylesheet" href="/assets/arcade/hub.css?v=1">
+<noscript><style>.anmelden body>*{visibility:visible}</style></noscript>
+<script defer src="/js/arcade-presence.js?v=3"></script>
+<script defer src="/js/arcade-team.js?v=3"></script>
+<script defer src="/js/arcade-hub.js?v=1"></script>
 </head>
-<body>
-<div class="bg" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="glowline"></div><div class="grid"></div></div>
-
-<div class="top">
-  <a class="brand" href="/">◂ ABAN NEWS</a>
-  <nav aria-label="Bereiche"><a href="/online-tools.html">Tools</a><a href="/ki-themen.html">KI-Ratgeber</a></nav>
-</div>
-
+<body data-menue="eigen">
 <div class="wrap">
-  <div class="mast"><a href="/spiele.html" class="sign"><svg viewBox="0 0 40 36" width="42" aria-hidden="true"><path fill="#ffad73" d="M0 33L17 3h8L9 33Z"/><path fill="#91e7cf" d="M15 33L27 11l13 22h-9l-4-7-4 7Z"/></svg>aban <i>Arcade</i></a>
-  <nav class="game-filter" aria-label="Spiele nach Gruppengröße">
-    <a href="?">Alle Spiele</a>
-    <a href="?spieler=4">
-      <svg width="23" height="20" viewBox="0 0 26 21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-        <circle cx="8" cy="4.5" r="2.7"/><circle cx="18" cy="4.5" r="2.7"/>
-        <path d="M2 13c0-5 9-6 11-1 2-5 11-4 11 1"/>
-        <circle cx="7" cy="12" r="2.5" fill="currentColor"/><circle cx="19" cy="12" r="2.5" fill="currentColor"/>
-        <path d="M1.5 19c.5-5 10-5 11 0m1 0c1-5 10-5 11 0"/>
-      </svg>
-      4 Spieler
-    </a>
-  </nav></div>
-  <section class="players" aria-label="Spielerprofil und Online-Spieler">
-    <div class="players-row">
-      <button id="pName" type="button" aria-haspopup="dialog">
-        <span id="playerIcon" aria-hidden="true">✦</span>
-        <span><small id="playerHint">Mein Profil</small><strong id="playerName">Namen wählen</strong></span>
-        <svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 16 12-12 4 4-12 12H4zM14 6l4 4"/></svg>
-      </button>
-      <button id="rosterBtn" type="button" aria-expanded="false" aria-controls="roster" hidden>
-        <span id="playerCount" aria-live="polite"></span>
-        <svg viewBox="0 0 16 16" width="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-      </button>
-    </div>
+  <header class="kopf">
+    <h1><a class="marke" href="/spiele.html">aban <span>Arcade</span></a></h1>
+    <button type="button" id="ich" aria-label="Mein Profil"></button>
+  </header>
+
+  <section id="online" aria-labelledby="onlineTitel">
+    <div class="zeile"><h2 id="onlineTitel">Jetzt online</h2><span id="zahl" role="status"></span></div>
+    <p id="leer"></p>
+    <ul id="leute" hidden></ul>
+    <button type="button" id="geh" class="knopf blau" hidden>Online gehen</button>
     <div id="team" class="team" data-stand="allein">
       <div class="team-text"><p>Schick einen Link. Danach seid ihr in jedem Spiel zusammen.</p></div>
       <div class="team-knoepfe"><button type="button" class="haupt">Zu zweit spielen</button></div>
     </div>
-    <div id="roster" hidden>
-      <strong>Jetzt online</strong>
-      <ul id="onlineNames"></ul>
-      <small>Hier siehst du alle, die ihren Spielnamen teilen. Die Liste aktualisiert sich automatisch.</small>
-    </div>
-    <dialog id="profileDialog" aria-labelledby="profileTitle">
-      <form id="profileForm">
-        <button type="button" id="closeProfile" aria-label="Schliessen">×</button>
-        <h2 id="profileTitle">Mein Profil</h2>
-        <label for="profileInput">Dein Spielname, für alle Spiele</label>
-        <input id="profileInput" type="text" autocomplete="nickname" maxlength="20" placeholder="Name wählen" autofocus>
-        <label class="teilen"><input id="profileShare" type="checkbox"><span>In der Online-Liste zeigen<small>Dann sehen alle deinen Spielnamen, solange du hier bist.</small></span></label>
-        <p id="profileError" role="alert"></p>
-        <button type="submit" id="profileSave">Speichern</button>
-      </form>
-    </dialog>
   </section>
-  <script>
-    (function () {
-      const filters = document.querySelectorAll(".game-filter a");
-      const title = document.title;
-      function update() {
-        const four = new URLSearchParams(location.search).get("spieler") === "4";
-        document.documentElement.classList.toggle("four", four);
-        document.title = four ? "Spiele für 4 Spieler · aban Arcade" : title;
-        filters.forEach((link, index) => {
-          if (four === (index === 1)) link.setAttribute("aria-current", "page");
-          else link.removeAttribute("aria-current");
-        });
-      }
-      filters.forEach((link, index) => link.addEventListener("click", event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (link.hasAttribute("aria-current")) return;
-        const url = new URL(location.href);
-        if (index) url.searchParams.set("spieler", "4");
-        else url.searchParams.delete("spieler");
-        history.pushState(null, "", url);
-        update();
-      }));
-      window.addEventListener("popstate", update);
-      update();
-    })();
-  </script>
-  <div class="hero four-only">
-    <div class="kick">aban arcade</div>
-    <h1>Zu viert online spielen</h1>
-    <p>Erstellt einen Raum und teilt den Code. Jeder spielt am eigenen Gerät.</p>
-    <button id="netCheck" type="button" hidden>Verbindung prüfen</button>
-    <p id="netResult" role="status"></p>
-  </div>
-  <section class="marquee all-only" aria-label="Spielauswahl">
-    <img id="poster" alt="" width="1000" height="480" src="/assets/tempel-zwei/cover-v1.webp" fetchpriority="high">
-    <div class="caption" aria-live="polite">
-      <div id="genre">Kampagne · Solo oder zu zweit</div>
-      <h1 id="bill">Tempel der Zwei</h1>
-      <p id="pitch">Ember trägt das Feuer, Aqua das Wasser. Öffnet einander 25 Level lang den Weg und überlistet fünf Wächter.</p>
-      <a id="openGame" href="/tempel-kampagne.html" data-game-name="Tempel der Zwei">Zum Tempel <span aria-hidden="true">→</span></a>
-    </div>
-    <nav class="program" aria-label="Spiel im Titelbild">
-      <button type="button" aria-pressed="true">Tempel</button>
-      <button type="button" aria-pressed="false">Wacht</button>
-      <button type="button" aria-pressed="false">Rallye</button>
-    </nav>
-  </section>
-  <script>
-  (() => {
-    const buttons = document.querySelectorAll(".program button");
-    const entries = [
-      ["/tempel-kampagne.html","/assets/tempel-zwei/cover-v1.webp","Tempel der Zwei","Kampagne · Solo oder zu zweit","Ember trägt das Feuer, Aqua das Wasser. Öffnet einander 25 Level lang den Weg und überlistet fünf Wächter.","Zum Tempel"],
-      ["/nexus-wacht.html","/assets/nexus-wacht/titel.webp","Nexus-Wacht","Kampagne · Solo oder online zu viert","Baue Türme, halte die Wellen auf und beschütze den Reaktor. 30 Einsätze durch sechs Gebiete, am Ende jedes Gebiets wartet ein Endgegner.","Zum Reaktor"],
-      ["/prisma-rallye.html","/assets/prisma-rallye/titel.webp","Prisma Rallye","Kampagne · Solo oder online zu viert","Drifte, springe und wechsle die Farbe im richtigen Moment. 36 Läufe durch sechs Gebiete, am Ende jedes Gebiets wartet ein Endgegner.","An den Start"]
-    ];
-    function show(i) {
-      const [href,bild,title,genre,pitch,cta] = entries[i];
-      const link = document.getElementById("openGame");
-      document.getElementById("poster").src = bild;
-      document.getElementById("bill").textContent = title;
-      document.getElementById("pitch").textContent = pitch;
-      document.getElementById("genre").textContent = genre;
-      link.firstChild.nodeValue = cta+" ";
-      link.dataset.gameName = title.replace("\u00ad","");
-      link.href = href;
-      buttons.forEach((button,n) => button.setAttribute("aria-pressed",String(n===i)));
-    }
-    buttons.forEach((button,i) => button.onclick = () => show(i));
-  })();
-  </script>
-  <div id="contBar" style="display:none;margin:10px 0;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(106,255,192,.14),rgba(94,242,255,.10));border:1px solid rgba(106,255,192,.35);text-align:center">
-    <a id="contLink" href="#" style="font-weight:800;font-size:1.05rem;text-decoration:none;color:#6affc0">▶ Weiterspielen: <span id="contName"></span></a>
-  </div>
-  <script>
-  /* 🔁 „Weiterspielen"-Karte: Hub merkt sich den letzten Spiel-Klick (localStorage) → 1-Tipp-Wiedereinstieg */
-  (function(){
-    try{ /* 🩹 Schwarm-P3: kaputtes JSON darf den Klick-Recorder nicht verhindern */
-      var L=JSON.parse(localStorage.getItem("aban_last_game")||"null");
-      if(L&&/neon-(wildnis|park|dungeon)/.test(L.href))L=null; /* archiviert, siehe Archivzeile unten */
-      if(L&&L.href&&L.name){document.getElementById("contName").textContent=L.name;
-        document.getElementById("contLink").href=L.href;document.getElementById("contBar").style.display="block";}
-    }catch(e){try{localStorage.removeItem("aban_last_game");}catch(_){}}
-    document.addEventListener("click",function(ev){
-      var a=ev.target&&ev.target.closest?ev.target.closest("a"):null;if(!a||a.id==="contLink")return; /* 🩹 eigener Link zählt nicht (sonst „▶ Weiterspielen:"-Präfix-Schneeball) */
-      var h=a.getAttribute("href")||"";if(!/^\/?(neon-|lebenspfad|traumhaus|minispiele|rift-rush|coast-rush)/.test(h))return;
-      var nm=a.getAttribute("data-game-name")||(a.querySelector("h2,h3,b,strong")||{}).textContent||a.textContent||"Spiel";
-      try{localStorage.setItem("aban_last_game",JSON.stringify({href:h,name:nm.trim().slice(0,40)}));}catch(e){}
-    },true);
-  })();
-  </script>
 
+  <div id="contBar" hidden><a id="contLink" class="knopf" href="/spiele.html"><span>Weiter mit <b id="contName"></b></span></a></div>
 
-
-  <div class="library">
-  <div class="pbar">
-    <button class="pname" id="installBtn" type="button" style="display:none;border-color:#6affc0;color:#eafff5">📲 Als App installieren</button>
-    <div class="chips" id="chips" role="group" aria-label="Deine Rekorde"></div>
-  </div>
-
-  <h2 class="sect">Gemeinsam spielen</h2>
-  <div class="grid-games">
-    <a data-four class="card feat" data-game-name="Lebenspfad" href="/lebenspfad.html" style="--c:#ffcf6e">
-      <img class="print" src="/assets/arcade/lebenspfad.svg" alt="" width="1000" height="480" loading="lazy">
-      <div class="emo"><span>🎲</span>
-        <svg class="four-only" viewBox="0 0 200 185" aria-hidden="true">
-          <path d="M-8 53Q40 -6 139 43T212 112Q186 173 112 148T-12 155" fill="none" stroke="#b46e37" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 15"/>
-          <g transform="translate(41 25) rotate(-14 55 65)">
-            <path d="M6 51L61 20 116 51 116 108 61 139 6 108Z" fill="#89462d" opacity=".2"/>
-            <path d="M6 43L61 13 116 43 61 74Z" fill="#fffdfa"/>
-            <path d="M6 43L61 74V130L6 100Z" fill="#f9ebd9"/>
-            <path d="M61 74L116 43V100L61 130Z" fill="#ccb7a6"/>
-            <ellipse cx="61" cy="43" rx="11" ry="6" fill="#df5543"/>
-            <g fill="#305448">
-              <ellipse cx="21" cy="66" rx="5" ry="7"/><ellipse cx="45" cy="107" rx="5" ry="7"/>
-              <ellipse cx="75" cy="81" rx="5" ry="7"/><ellipse cx="102" cy="67" rx="5" ry="7"/>
-              <ellipse cx="75" cy="108" rx="5" ry="7"/><ellipse cx="102" cy="94" rx="5" ry="7"/>
-            </g>
-          </g>
-        </svg>
+  <nav class="auswahl" aria-label="Spiele auswählen">
+    <a href="/spiele.html" data-g="">Alle Spiele</a>
+    <a href="?spiele=online" data-g="online">Online</a>
+    <a href="?spieler=4" data-g="vier">Zu viert</a>
+    <a href="?spiele=allein" data-g="allein">Allein</a>
+  </nav>
+  <main class="library">
+    <article class="spiel breit" data-spiel="wacht" data-vier data-allein>
+      <a class="bild" href="/nexus-wacht.html" tabindex="-1" aria-hidden="true"><img src="/assets/nexus-wacht/titel.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"></a>
+      <div class="text">
+        <h2>Nexus-Wacht</h2>
+        <p class="wer">Allein oder online zu viert</p>
+        <p>Baue Türme, halte die Wellen auf und beschütze den Reaktor. 30 Einsätze, am Ende jedes Gebiets wartet ein Endgegner.</p>
+        <span class="rec" data-best="nexus_wacht_v1" data-json="sterne" data-prefix="" data-suffix=" von 90 Sternen"></span>
       </div>
-      <div class="body">
-        <span class="tag">Brettspiel · 1–4 Spieler</span>
-        <h2>Lebenspfad</h2>
-        <p class="four-only">Würfelt euch durch acht Lebenskapitel und entscheidet, wie ihr leben wollt.</p>
-        <p>Wähle einen Beruf, gründe eine Familie oder riskiere einen Neuanfang. Am Ende wird aus euren Entscheidungen eine Biografie.</p>
-        <ul class="feats">
-          <li>🌐 <b>Online-Koop</b> mit Raum-Code</li>
-          <li>🎙️ <b>Voice-Chat</b> am Brett</li>
-          <li>🎮 <b>20 Minispiele</b> eingebaut</li>
-          <li>🎡 Drehrad &amp; Würfel</li>
-          <li>🔞 Echtes-Leben-Modus: der Tod spielt mit</li>
-          <li>📖 Biografie zum Schluss</li>
-        </ul>
-        <div class="recs">
-          <span class="rec" data-best="lp_save1" data-json="round" data-icon="💾" data-prefix="Spielstand: Runde " data-chip="🎲 Lebenspfad · Runde #"></span>
-        </div>
-        <span class="play">Leben beginnen</span>
-      </div>
-    </a>
-
-    <a data-four class="card feat" href="/coast-rush.html" style="--c:#60f7e9" data-game-name="Coast Rush 4 · Nitro">
-      <img class="race-cover" src="/assets/coast-rush.webp?v=blitz11" loading="lazy" width="1280" height="720" alt="Blauer GT auf der Küstenstrecke von Sturmkap">
-      <div class="body">
-        <span class="tag">Handy · Solo oder bis zu 8 online</span>
-        <h2>Coast Rush 4 · Nitro</h2>
-        <p class="four-only">Jeder fährt auf dem eigenen Handy. Stellt die Bots auf 0 und teilt den Raumcode, um zu viert zu fahren.</p>
-        <p>Jage mit der Rakete Platz eins und leg Ölspuren in die Kurven. Fahre online mit Freunden oder solo gegen bis zu sieben Bots.</p>
-        <div class="recs"><span class="rec race-best" data-best="coast4-solo-3" data-icon="🏁" data-prefix="Inselmarathon solo · " data-suffix=" s" data-chip="🏁 Inselmarathon · # s"></span></div>
-        <span class="play">Zur Startlinie</span>
-      </div>
-    </a>
-    <a data-four class="card rift" href="/rift-rush.html" data-game-name="Rift Rush">
-      <div class="rift-info">
-        <span class="tag">Anime-Arena · 1–4 Spieler · Online &amp; lokal</span>
-        <h2>Rift Rush</h2>
-        <p class="four-only">Wählt eure Helden und kämpft in der Arena alle gegen alle.</p>
-        <p>Jeder auf seinem Handy. Erstellt einen Raum und kämpft zu viert alle gegen alle. Wählt aus 36 Helden oder spielt lokal gegen die CPU.</p>
-        <div class="recs">
-          <span class="rec" data-best="rift.stats" data-json="combo" data-icon="⚡" data-prefix="Beste Kombo · " data-suffix=" Treffer" data-chip="⚡ Rift Rush · # Treffer"></span>
-        </div>
-        <span class="play">Rift Rush spielen</span>
-        <small>Stilisierte Gewalt · Blut und Körperteile sind abschaltbar.</small>
-      </div>
-      <div class="rift-duel" aria-hidden="true">
-        <img src="/assets/rift-rush/v1/hero0.webp" width="764" height="508" alt="" loading="lazy" decoding="async">
-        <img src="/assets/rift-rush/v1/hero1.webp" width="764" height="508" alt="" loading="lazy" decoding="async">
-        <b>VS</b>
-      </div>
-    </a>
-  </div>
-
-  <h2 class="sect">Stadtleben</h2>
-  <div class="grid-games main-game-grid">
-    <a data-four class="card main-game" href="/traumhaus.html" style="--c:#9db78a">
-      <div class="main-game-body">
-        <span class="tag">Hauptspiel · Stadtleben &amp; Bauen</span>
-        <h2>Traumhaus</h2>
-        <p class="four-only">Baut gemeinsam ein Zuhause und erkundet die Stadt im Online-Koop.</p>
-        <p>Dein Zuhause in einer lebendigen Stadt. Richte Räume ein, erkunde die Quartiere und begleite Max &amp; Mia durch ihren Alltag.</p>
-        <ul class="feats"><li>Haus bauen &amp; einrichten</li><li>Die Stadt entdecken</li><li>Online-Koop mit 2–4 Spielern</li></ul>
-        <span class="play" id="traumhausStart">Stadt betreten</span>
-        <small>Gratis im Browser · Ab 18 · Spielstand wird automatisch gespeichert</small>
-      </div>
-      <img src="/assets/traumhaus/stadt-v1.webp" alt="Geschäfts- und Wohnhäuser mit breiten Gehwegen, Bäumen und Passanten in Traumhaus" width="1100" height="700" fetchpriority="high" decoding="async">
-    </a>
-  </div>
-
-  <h2 class="sect">Ein Spiel für euren Spieleabend</h2>
-  <div class="grid-games">
-    <a class="card" href="/minispiele/" style="--c:#b5f36d" data-game-name="Mix Arena">
-      <img class="print arenaPrint" src="/assets/minispiele-mix/arena.svg" alt="" loading="lazy"><span class="tag">2 Spieler · 1 Gerät · Minispiele-Meisterschaft</span>
-      <h2>Mix Arena</h2><p>Eure Figuren, 20 Disziplinen und ein grosses Finale. Spielt 3, 5 oder 7 Runden, sammelt Arena-XP und schaltet neue Figuren frei. Danach wartet die Revanche.</p><span class="play">Ab in die Arena</span>
-    </a>
-  </div>
-
-  <details open class="more-games"><summary>Alle Einzelspiele</summary>
-
-  <div class="grid-games">
-    <article class="card flight-choice" style="--c:#81e9df">
-      <img src="/assets/neon-flug/aether-cover-v1.webp" alt="Zwei Gleiter über einer Felsschlucht" width="640" height="360" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
-      <span class="tag">Solo oder Online-Koop · 3 Kapitel</span>
-      <h2>Aether Run · Neon-Flug</h2>
-      <p>Flieg durch Schluchten und Stürme. Allein begleitet dich ein Autopilot. Zu zweit könnt ihr euch gegenseitig retten und Flug-XP sammeln.</p>
-      <span class="rec" data-best="aether-pilot" data-json="xp" data-icon="✈️" data-prefix="Pilot: " data-suffix=" Flug-XP" data-chip="✈️ Aether Run · # XP"></span>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto">
-        <a class="play" href="/neon-flug.html?solo=1" style="text-decoration:none">Allein fliegen</a>
-        <a class="play" href="/neon-flug.html" style="background:transparent;border:1px solid var(--c);color:var(--c);text-decoration:none">Online zu zweit</a>
+      <div class="tun">
+        <a class="knopf gelb" href="/nexus-wacht.html" data-game-name="Nexus-Wacht">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
       </div>
     </article>
+    <article class="spiel" data-spiel="rallye" data-vier data-allein>
+      <a class="bild" href="/prisma-rallye.html" tabindex="-1" aria-hidden="true"><img src="/assets/prisma-rallye/titel.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Prisma Rallye</h2>
+        <p class="wer">Allein oder online zu viert</p>
+        <p>Drifte, flieg durch Ringe und wähle an der Gabelung Schild oder Turbo. 36 Läufe, dazu 13 Strecken zum freien Fahren.</p>
+        <span class="rec" data-best="prisma_rallye_v1" data-json="prismen" data-prefix="" data-suffix=" von 108 Prismen"></span>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/prisma-rallye.html" data-game-name="Prisma Rallye">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="jump" data-vier data-allein>
+      <a class="bild" href="/neon-jump-kampagne.html" tabindex="-1" aria-hidden="true"><img src="/assets/neon-jump/titel.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon Jump</h2>
+        <p class="wer">Allein oder online zu viert</p>
+        <p>Renne, gleite und schwinge dich durch 42 Level und befreie die Glimmer. Mit Baukasten für eigene Strecken.</p>
+        <span class="rec" data-best="neonjump_kampagne_v1" data-json="sterne" data-prefix="" data-suffix=" von 126 Sternen"></span>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-jump-kampagne.html" data-game-name="Neon Jump">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="tempel" data-allein>
+      <a class="bild" href="/tempel-kampagne.html" tabindex="-1" aria-hidden="true"><img src="/assets/tempel-zwei/cover-v1.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Tempel der Zwei</h2>
+        <p class="wer">Allein oder online zu zweit</p>
+        <p>Ember trägt das Feuer, Aqua das Wasser. Öffnet einander 25 Level lang den Weg und überlistet fünf Wächter.</p>
+        <span class="rec" data-best="tempel_kampagne_v1" data-json="sterne" data-prefix="" data-suffix=" von 75 Sternen"></span>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/tempel-kampagne.html" data-game-name="Tempel der Zwei">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="rift" data-vier data-allein>
+      <a class="bild" href="/rift-rush.html" tabindex="-1" aria-hidden="true"><img src="/assets/rift-rush/v1/hero0.webp" alt="" width="764" height="508" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Rift Rush</h2>
+        <p class="wer">Gegen die CPU oder online zu viert</p>
+        <p>Wähle aus 36 Helden und kämpfe in der Arena, alle gegen alle.</p>
+        <small>Stilisierte Gewalt. Blut und Körperteile sind abschaltbar.</small>
+        <span class="rec" data-best="rift.stats" data-json="combo" data-prefix="Beste Kombo: " data-suffix=" Treffer"></span>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/rift-rush.html" data-game-name="Rift Rush">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="lebenspfad" data-vier data-allein>
+      <a class="bild" href="/lebenspfad.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/lebenspfad.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Lebenspfad</h2>
+        <p class="wer">Brettspiel, ein bis vier Spieler</p>
+        <p>Würfelt euch durch acht Lebenskapitel. Am Ende wird aus euren Entscheidungen eine Biografie.</p>
+        <span class="rec" data-best="lp_save1" data-json="round" data-prefix="Spielstand: Runde " data-suffix=""></span>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/lebenspfad.html" data-game-name="Lebenspfad">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="flug" data-allein>
+      <a class="bild" href="/neon-flug.html" tabindex="-1" aria-hidden="true"><img src="/assets/neon-flug/aether-cover-v1.webp" alt="" width="1914" height="822" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Aether Run</h2>
+        <p class="wer">Allein oder online zu zweit</p>
+        <p>Flieg durch Schluchten und Stürme. Allein begleitet dich ein Autopilot, zu zweit rettet ihr euch gegenseitig.</p>
+        <span class="rec" data-best="aether-pilot" data-json="xp" data-prefix="Pilot: " data-suffix=" Flug-XP"></span>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-flug.html" data-game-name="Aether Run">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="survivor" data-allein>
+      <a class="bild" href="/neon-survivor.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/neon-survivor.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon Survivor</h2>
+        <p class="wer">Allein oder online zu zweit</p>
+        <p>Der Klassiker vor Nexus-Wacht: überlebt Welle um Welle und wählt nach jeder eine Verbesserung.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-survivor.html" data-game-name="Neon Survivor">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="traumhaus" data-vier data-allein>
+      <a class="bild" href="/traumhaus.html" tabindex="-1" aria-hidden="true"><img src="/assets/traumhaus/stadt-v1.webp" alt="" width="1100" height="700" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Traumhaus</h2>
+        <p class="wer">Allein oder online zusammen</p>
+        <p>Richte dein Zuhause ein, erkunde die Stadt und begleite Max und Mia durch ihren Alltag.</p>
+        <small>Ab 18 Jahren.</small>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/traumhaus.html" data-game-name="Traumhaus">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-spiel="minis">
+      <a class="bild" href="/minispiele/" tabindex="-1" aria-hidden="true"><img src="/assets/minispiele-mix/arena.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Mix Arena</h2>
+        <p class="wer">20 Minispiele zu zweit</p>
+        <p>Memory, Pong, Elfmeter und mehr. Spielt 3, 5 oder 7 Runden und krönt am Schluss einen Sieger.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/minispiele/" data-game-name="Mix Arena">Spielen</a>
+        <button type="button" class="knopf blau" data-online>Online</button>
+      </div>
+    </article>
+    <article class="spiel" data-allein>
+      <a class="bild" href="/neon-realm.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/neon-realm.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Neon Realm</h2>
+        <p class="wer">Rollenspiel für dich allein</p>
+        <p>Wähle deinen Helden und durchstreife vier Gebiete auf der Suche nach dem letzten Gegner.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/neon-realm.html" data-game-name="Neon Realm">Spielen</a>
+      </div>
+    </article>
+    <article class="spiel" data-allein>
+      <a class="bild" href="/wort-des-tages.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/wort-des-tages.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Wort des Tages</h2>
+        <p class="wer">Jeden Tag ein Rätsel</p>
+        <p>Errate das Wort mit fünf Buchstaben in sechs Versuchen.</p>
+        <span class="rec" data-best="aban_wdt_stats" data-json="streak" data-prefix="Serie: " data-suffix=" Tage"></span>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/wort-des-tages.html" data-game-name="Wort des Tages">Spielen</a>
+      </div>
+    </article>
+    <article class="spiel" data-allein>
+      <a class="bild" href="/wortbruecke.html" tabindex="-1" aria-hidden="true"><img src="/assets/arcade/wortbruecke.svg" alt="" width="1000" height="480" loading="lazy" decoding="async"></a>
+      <div class="text">
+        <h2>Wortbrücke</h2>
+        <p class="wer">Jeden Tag ein Rätsel</p>
+        <p>Finde das Wort, das beide Seiten verbindet: Garten, Haus, Tür.</p>
+      </div>
+      <div class="tun">
+        <a class="knopf gelb" href="/wortbruecke.html" data-game-name="Wortbrücke">Spielen</a>
+      </div>
+    </article>
+  </main>
 
-    <a class="card" href="/tempel-kampagne.html" style="--c:#e3bf86">
-      <img src="/assets/tempel-zwei/cover-v1.webp" alt="Feuerwächter Ember und Wasserwächter Aqua öffnen gemeinsam eine Brücke" width="1672" height="941" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
-      <span class="tag">Solo oder zu zweit · 25 Level · 5 Wächter</span>
-      <h2>Tempel der Zwei</h2>
-      <p>Die Kampagne ist da: Werft euch über Abgründe, bringt Kessel zum Kochen, lenkt altes Licht und überlistet fünf Wächter. Online zu zweit oder allein mit Figurenwechsel. Drei Missionen je Level, dazu jeden Tag eine neue Prüfung.</p>
-      <span class="rec" data-best="tempel_kampagne_v1" data-json="sterne" data-icon="★" data-prefix="Tempel: " data-suffix=" von 75 Sternen" data-chip="★ Tempel · #/75"></span>
-      <span class="play">Tempel öffnen</span>
-    </a>
-
-
-
-    <a class="card" href="/nexus-wacht.html" style="--c:#8dd7a8">
-      <img src="/assets/nexus-wacht/titel.webp" alt="Vier Figuren mit bunten Werfern stehen Wache vor dem Reaktor im Windtal" width="1200" height="630" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
-      <span class="tag">Solo oder online zu viert · 30 Einsätze · 6 Endgegner</span>
-      <h2>Nexus-Wacht</h2>
-      <p>Die Kampagne ist da: Baue Türme auf, halte Welle um Welle zurück und hol die sechs Lichtkerne heim. Dazu Waffen, Werkstatt, endlose Wacht und jeden Tag ein neuer Einsatz. Online spielt jeder an seinem Gerät.</p>
-      <span class="rec" data-best="nexus_wacht_v1" data-json="sterne" data-icon="★" data-prefix="Nexus-Wacht: " data-suffix=" von 90 Sternen" data-chip="★ Nexus-Wacht · #/90"></span>
-      <span class="play">Wacht beginnen</span>
-    </a>
-    <a class="card" href="/prisma-rallye.html" style="--c:#71e4e8">
-      <img src="/assets/prisma-rallye/titel.webp" alt="Vier Figuren fahren in bunten Karts nebeneinander die Sonnenküste entlang" width="1200" height="630" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
-      <span class="tag">Solo oder online zu viert · 36 Läufe · 6 Endgegner</span>
-      <h2>Prisma Rallye</h2>
-      <p>Die Kampagne ist da: Zwölf Strecken von der Sonnenküste bis in den Sternengarten. Drifte dir einen Turbo, mach Tricks über Rampen und knack die Panzer der Endgegner. Dazu Pokale, Garage und jeden Tag eine neue Strecke. Online fährt jeder an seinem Gerät.</p>
-      <span class="rec" data-best="prisma_rallye_v1" data-json="prismen" data-icon="▲" data-prefix="Prisma Rallye: " data-suffix=" von 108 Prismen" data-chip="▲ Prisma Rallye · #/108"></span>
-      <span class="play">An die Startlinie</span>
-    </a>
-    <a class="card" href="/neon-jump-kampagne.html" style="--c:#82e1d4">
-      <img src="/assets/neon-jump/titel.webp" alt="Vier Figuren jubeln auf einer Klippe an der Sonnenküste, daneben eine Lichtschiene" width="1200" height="630" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:14px">
-      <span class="tag">Solo oder online zu viert · 42 Level · 6 Endgegner</span>
-      <h2>Neon Jump</h2>
-      <p>Die Kampagne ist da: Renne, gleite und schwinge dich durch sechs Gebiete, befreie 126 Glimmer und lauf vor der Flutwelle davon. Allein oder online zu viert, jeder an seinem Gerät. Dazu Musiklevel, Truhenjagden, jeden Tag eine neue Strecke und ein Baukasten.</p>
-      <span class="rec" data-best="neonjump_kampagne_v1" data-json="sterne" data-icon="★" data-prefix="Neon Jump: " data-suffix=" von 126 Sternen" data-chip="★ Neon Jump · #/126"></span>
-      <span class="play">Loslaufen</span>
-    </a>
-    <a class="card" href="/neon-realm.html" style="--c:#dcbdff">
-      <img class="print" src="/assets/arcade/neon-realm.svg" alt="" width="1000" height="480" loading="lazy">
-      <span class="tag">Rollenspiel · Solo</span><h2>Neon Realm</h2>
-      <p>Wähle deinen Helden und durchstreife vier Gebiete auf der Suche nach dem letzten Gegner.</p>
-      <span class="play">Reich betreten</span>
-    </a>
-    <a class="card" href="/wort-des-tages.html" style="--c:#ffcf6e">
-      <img class="print" src="/assets/arcade/wort-des-tages.svg" alt="" width="1000" height="480" loading="lazy">
-      <div class="emo">🔤</div>
-      <span class="tag">täglich · Rätsel</span>
-      <h2>Wort des Tages</h2>
-      <p>Errate das geheime 5-Buchstaben-Wort in 6 Versuchen. Neues Rätsel jeden Tag, Ergebnis teilbar.</p>
-      <span class="rec" data-best="aban_wdt_stats" data-json="streak" data-icon="🔥" data-prefix="Serie: " data-suffix=" Tage" data-chip="🔤 Wort · 🔥 #"></span>
-      <span class="play">Spielen</span>
-    </a>
-
-    <a class="card" href="/wortbruecke.html" style="--c:#6affab">
-      <img class="print" src="/assets/arcade/wortbruecke.svg" alt="" width="1000" height="480" loading="lazy">
-      <div class="emo">🌉</div>
-      <span class="tag">täglich · Rätsel</span>
-      <h2>Wortbrücke</h2>
-      <p>Finde das Brücken-Wort, das beide Seiten zu einem zusammengesetzten Wort verbindet (Garten·?·Tür → Haus).</p>
-      <span class="play">Spielen</span>
-    </a>
-  </div>
-
-
-  </details>
-  <p class="archivzeile">Im Archiv, ohne neue Updates: <a href="/neon-wildnis.html">Neon Wildnis</a> · <a href="/neon-park.html">Neon-Park</a> · <a href="/neon-dungeon.html">Neon Dungeon</a>. Deine Spielstände bleiben erhalten.</p>
+  <div class="nebenbei">
+    <p>Klappt online etwas nicht? <button id="netCheck" class="leise" type="button" hidden>Verbindung prüfen</button></p>
+    <p id="netResult" role="status"></p>
+    <p>Ältere Spiele ohne neue Updates: <a href="/neon-wildnis.html">Neon Wildnis</a>, <a href="/neon-park.html">Neon-Park</a>, <a href="/neon-dungeon.html">Neon Dungeon</a>. Deine Spielstände bleiben erhalten.</p>
+    <p><button class="leise" id="installBtn" type="button" hidden>Arcade als App installieren</button></p>
   </div>
   <div class="cta">
-    <strong>Mehr von aban?</strong>
-    <p>5 Minuten KI ohne Hype — werktäglich, für Selbstständige. Gratis.</p>
-    <a href="https://abannews.beehiiv.com/subscribe" target="_blank" rel="noopener">Newsletter gratis abonnieren →</a>
+    <strong>Mehr von aban</strong>
+    <p>Jeden Werktag fünf Minuten KI, verständlich und gratis. <a href="https://abannews.beehiiv.com/subscribe" target="_blank" rel="noopener">Newsletter abonnieren</a></p>
   </div>
 </div>
+<footer>© 2026 <a href="/">aban news</a> · <a href="/online-tools.html">Alle Tools</a> · <a href="/ki-themen.html">KI-Ratgeber</a> · <a href="/suchmaschine.html">Suche</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
 
-<footer>© 2026 aban news · <a href="/online-tools.html">Alle Tools</a> · <a href="/ki-themen.html">KI-Ratgeber</a> · <a href="/suchmaschine.html">Suche</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<dialog id="anmeldung" aria-label="Anmelden"><div><span class="marke" aria-hidden="true">aban <span>Arcade</span></span><div class="tafel"></div></div></dialog>
+<dialog id="blatt" aria-label="Zusammen spielen"></dialog>
 
-<script src="/js/arcade.js?v=2212"></script>
+<script src="/js/arcade.js?v=2412"></script>
 <script>
-(function(){
-  try{var stadtStand=JSON.parse(localStorage.getItem("th_save1")||"null");
-    if(stadtStand&&typeof stadtStand.gw==="number"&&stadtStand.walls)document.getElementById("traumhausStart").textContent="Deine Stadt weiterspielen";
-  }catch(e){}
-  var GAMES_TOTAL=document.querySelectorAll(".library .card").length; // Tatsächliche Spieleinstiege im Hub.
-  function readBest(key,field){ // defensiv: nutzt AbanArcade, sonst Inline-Fallback
-    if(window.AbanArcade)return AbanArcade.readBest(key,field);
-    try{var raw=localStorage.getItem(key);if(raw==null||raw==="")return 0;
-      var v=field?(JSON.parse(raw)||{})[field]:parseFloat(raw);
-      v=Math.round(Number(v)*10)/10;return (isFinite(v)&&v>0)?v:0;}catch(e){return 0;}
-  }
-  // Karten-Rekorde + Chips für die Gesamt-Leiste (Fortschritt zählt pro KARTE,
-  // nicht pro Rekord: eine Karte kann mehrere Rekorde tragen)
-  var chips=[],cardsDone=[],els=document.querySelectorAll(".rec");
-  for(var i=0;i<els.length;i++){var el=els[i];
-    try{
-      var v=readBest(el.getAttribute("data-best"),el.getAttribute("data-json"));
-      if(v>0){
-        var card=el.closest?el.closest(".card"):null;
-        if(card&&cardsDone.indexOf(card)<0)cardsDone.push(card);
-        el.textContent=(el.getAttribute("data-icon")||"🏆")+" "+(el.getAttribute("data-prefix")||"Rekord: ")+v+(el.getAttribute("data-suffix")||"");
-        el.classList.add("on");
-        var c=el.getAttribute("data-chip");if(c)chips.push(c.replace("#",v));
-      }
-    }catch(e){}
-  }
-  var withProgress=cardsDone.length||chips.length;
-  // Gesamt-Highscore-Leiste
-  try{
-    var bar=document.getElementById("chips");
-    if(bar){
-      if(chips.length){
-        var t=document.createElement("span");t.className="chip total";
-        t.textContent="🏆 Fortschritt in "+withProgress+" von "+GAMES_TOTAL+" Spielen und Bereichen";bar.appendChild(t);
-        for(var j=0;j<chips.length;j++){var s=document.createElement("span");s.className="chip";s.textContent=chips[j];bar.appendChild(s);}
-
-      }
-      try{var _xp=+(localStorage.getItem('aban_neon_xp')||0)||0,_co=+(localStorage.getItem('ns_cores')||0)||0; /* 💠 geteilte Cross-Game-Brieftasche IMMER zeigen (auch ohne Rekorde) */
-        if(_xp>0){var w=document.createElement('span');w.className='chip';w.textContent='💠 '+_xp+' XP';bar.appendChild(w);}
-        if(_co>0){var w2=document.createElement('span');w2.className='chip';w2.textContent='⬢ '+_co+' Kerne';bar.appendChild(w2);}}catch(e){}
-    }
-  }catch(e){}
-})();
-// ===== PWA: Service-Worker + Installieren =====
+// App installieren
 (function(){
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});
   }
   var deferred=null,btn=document.getElementById("installBtn");
   function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(btn&&!isStandalone())btn.style.display="";});
-  window.addEventListener("appinstalled",function(){if(btn)btn.style.display="none";deferred=null;});
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(btn&&!isStandalone())btn.hidden=false;});
+  window.addEventListener("appinstalled",function(){if(btn)btn.hidden=true;deferred=null;});
   if(btn){
     btn.addEventListener("click",function(){
-      if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;btn.style.display="none";});return;}
+      if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;btn.hidden=true;});return;}
       // iOS/Safari kennt beforeinstallprompt nicht → Anleitung zeigen
       var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
       alert(ios
@@ -616,7 +263,7 @@ footer a{color:var(--purple);text-decoration:none}
         : "Tippe im Browser-Menü (⋮) auf „App installieren“ bzw. „Zum Startbildschirm hinzufügen“ — dann hast du aban Arcade als App-Icon.");
     });
     // Auf iOS/Standalone-fähigen Browsern den Button auch ohne beforeinstallprompt anbieten (ausser bereits installiert)
-    if(!isStandalone()&&/iphone|ipad|ipod/i.test(navigator.userAgent))btn.style.display="";
+    if(!isStandalone()&&/iphone|ipad|ipod/i.test(navigator.userAgent))btn.hidden=false;
   }
 })();
 </script>

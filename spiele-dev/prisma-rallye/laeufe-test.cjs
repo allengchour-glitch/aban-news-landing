@@ -7,6 +7,7 @@ function koenner(z, k, l) {
     if (k.drift) { const w = Math.max(-0.3, Math.min(0.3, -k.q * 0.045)) + 0.13 * k.drift - k.psi, f = Math.min(1.15, k.v / 30); e.l = Math.max(-1, Math.min(1, ((kn * k.v * 0.28 + w * 3.2) / f - 0.26 * k.drift) / 0.64)); e.d = !(k.stufe > 2 || Math.abs(k.q) > b * 0.93 || (Math.abs(kv) < 0.004 && Math.abs(kn) < 0.004 && k.stufe)); }
     else if (!k.luft && Math.abs(kv) > 0.0075 && kn * kv > -1e-5 && k.eis <= 0 && Math.abs(k.q) < b * 0.7 && !(S.fach[Math.floor(S.mod(k.s + 20) / 24)] || []).some(o => /rampe|loch|insel|pendel|walze|block/.test(o.a))) { e.d = !k.dalt || !!k.will; e.l = Math.sign(kv); }
   }
+  if (l.mission.some(m => m[0] === "ringe")) { const g = S.dinge.find(o => o.a === "ring" && S.mod(o.s - k.s) < 60); if (g && !k.luft) { e.d = false; e.l = Math.max(-1, Math.min(1, ((g.q - k.q) * 0.09 - k.psi) * 4 + kn * 24)); } }
   if (c && c.chef.leben && c.s > k.s && c.s - k.s < 130 && k.ding === "blitz") e.x = true;
   if (c && c.chef.leben && /schub|drei/.test(k.ding) && !(c.s > k.s && c.s - k.s < 25 && c.unver <= 0)) e.x = false;
   if (c && c.chef.leben && c.s - k.s > -3 && c.s - k.s < 40 && c.unver <= 0 && (k.turbo > 0 || k.ding)) e.l = Math.max(-1, Math.min(1, ((c.q - k.q) * 0.09 - k.psi) * 4 + kn * 24));

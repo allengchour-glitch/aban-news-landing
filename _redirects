@@ -325,3 +325,7 @@
 # Bezahlte Pakete lagen bis 01.10.2026 ungeschützt unter /downloads/packs/ und stecken teils noch im Rand-Cache.
 # Umleitung statt 404, damit auch eine Cache-Nachprüfung die alte Datei ersetzt. Gekauft wird über den Shop.
 /downloads/packs/*  /shop.html  302
+
+# Coast Rush ging am 24.12.2026 in Prisma Rallye auf.
+/coast-rush       /prisma-rallye.html  301
+/coast-rush.html  /prisma-rallye.html  301

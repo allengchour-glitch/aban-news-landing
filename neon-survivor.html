@@ -254,10 +254,10 @@ a.btn{text-decoration:none}
   <a class="btn ghost" data-koop-menue href="/spiele.html">‹ Andere Spiele</a>
 </div>
 
-<script src="/js/arcade.js?v=2212"></script>
+<script src="/js/arcade.js?v=2412"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
 <script src="/js/arcade-net.js?v=2"></script>
-<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/mp.js?v=duo5"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/vendor/three.min.js"></script>
@@ -2384,14 +2384,14 @@ function hostStart(){coopMode='host';dailyMode=false;start();netEv({e:'bg',mi:cu
     if(code.length!==4){mpState("Bitte den 4-Buchstaben-Code eingeben.");return;}
     netClose();mpState("Verbinde mit Raum "+code+"…");
     var s=MP.join(SURVIVOR_NET_GAME,code);netSess=s;
-    s.onStatus(coopNetStatus);s.onMessage(netMsg);
+    s.onStatus(function(st){if(st==="suche")mpState("Ich suche den Raum "+code+" … Dein Partner muss das Spiel offen haben.");coopNetStatus(st);});s.onMessage(netMsg);
     s.ready.then(function(){mpState("✅ Verbunden! Der Host startet das Spiel…");})
       .catch(function(e){mpState("⚠ "+e.message);if(netSess===s)netSess=null;});
   };
   op.onclick=function(){ /* 🌍 Offener Raum (Muster lebenspfad): fester Code OFEN — erst joinen, sonst hosten */
     if(!ensureMP())return;netClose();
     mpState("🌍 Suche offenen Raum…");
-    var s=MP.join(SURVIVOR_NET_GAME,"OFEN");netSess=s;
+    var s=MP.join(SURVIVOR_NET_GAME,"OFEN",undefined,0);netSess=s;
     s.onStatus(coopNetStatus);s.onMessage(netMsg);
     s.ready.then(function(){mpState("✅ Offenen Raum gefunden — der Host startet gleich…");})
       .catch(function(){ /* keiner da → selbst offenen Raum aufmachen */
@@ -2402,6 +2402,14 @@ function hostStart(){coopMode='host';dailyMode=false;start();netEv({e:'bg',mi:cu
         h.ready.then(hostStart).catch(function(e){mpState("⚠ "+e.message);if(netSess===h)netSess=null;});
       });
   };
+  /* Einladung von der Spieleseite: ?gastgeber=CODE öffnet den Raum, ?raum=CODE tritt bei */
+  var ein=/[?&](gastgeber|raum)=([A-HJ-NP-Z]{4})(?:&|$)/.exec(location.search);
+  if(ein)addEventListener("load",function(){
+    for(var k=mk;k;k=k.parentElement)if(k.tagName==="DETAILS")k.open=true;
+    mk.scrollIntoView({block:"center"});
+    if(ein[1]==="raum"){ci.value=ein[2];go.onclick();}else mk.onclick();
+    try{history.replaceState(null,"",location.pathname);}catch(e){}
+  });
   ci.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Enter"){e.preventDefault();go.onclick();}});
   ci.addEventListener("input",function(){ci.value=ci.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);});
 })();

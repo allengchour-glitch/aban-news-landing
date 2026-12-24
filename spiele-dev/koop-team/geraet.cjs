@@ -14,23 +14,30 @@ async function geraet(browser, basis, name, { breite = 390, hoehe = 844, spielna
   await kontext.addInitScript(({ spielname, echt, dicht, nurUmleitung }) => {
     window.__dicht = dicht; // ein Netz, das keinen direkten Weg zulässt
     if (spielname && !localStorage.getItem("abanArcade")) localStorage.setItem("abanArcade", JSON.stringify({ name: spielname }));
+    // Schon angemeldet, aber nur für sich: den Anmeldeschirm prüft hub-test.cjs.
+    if (spielname && !localStorage.getItem("abanProfile")) localStorage.setItem("abanProfile", JSON.stringify({ aktiv: "p1", liste: [{ id: "p1", name: spielname, bild: 0, online: false }] }));
     navigator.share = (d) => ((window.__geteilt = d), Promise.resolve());
     let Echt;
     // Zählt, was vom Spiel des Partners ankommt (Umschlag aus js/koop-wechsel.js).
     window.__spielpost = 0;
     const zaehlen = (c) => c?.on("data", (d) => d?.t === "__aban_pair1" && d.op === "play" && window.__spielpost++);
+    window.__offen = 0; // offene Datenkanäle, egal in welchem Spiel
+    const oeffner = (c) => c?.on("open", () => window.__offen++);
     Object.defineProperty(window, "Peer", {
       configurable: true,
       get: () => Echt,
       set(v) {
         Echt = class extends v {
           constructor(id, o) {
+            if (id && typeof id === "object") [id, o] = [undefined, id]; // PeerJS erlaubt auch nur die Einstellungen
             super(id, echt ? o : { ...o, host: location.hostname, port: +location.port, secure: false, path: "/m" + (o?.host === "peerjs.92k.de" ? 1 : 0) + "/", config: nurUmleitung ? { iceServers: o.config.iceServers, iceTransportPolicy: "relay" } : { iceServers: [], iceTransportPolicy: window.__dicht ? "relay" : "all" } });
             this.on("connection", zaehlen);
+            this.on("connection", oeffner);
           }
           connect(...a) {
             const c = super.connect(...a);
             zaehlen(c);
+            oeffner(c);
             return c;
           }
         };

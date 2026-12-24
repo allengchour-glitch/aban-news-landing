@@ -87,3 +87,37 @@ li.ja::before{content:"★"!important}#erfolge small{display:block;color:var(--m
 }
 @media(max-height:480px){h1{font-size:36px}#spruch{display:none}.paar{margin-top:7px}.paar button{padding:6px 12px}.gross{min-height:46px;padding:8px 14px}#start{width:min(520px,60vw)}#meldung{top:calc(56px + var(--s))}#stick{width:112px;height:112px}#sSterne i{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Gleiche Schriften, Tuschelinien und Knöpfe wie die anderen Kampagnen */
+@font-face{font-family:"Titan One";src:url(/js/neon-jump/schrift/titan-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";src:url(/js/neon-jump/schrift/baloo-2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--matt:#d3dccd;--gold:#ffc65c;--rand:#07100e;--linie:#ffffff24}
+html,body{font:500 16.5px/1.45 "Baloo 2",system-ui,sans-serif}
+h1,h2,.welt h3,.knoten b,#code,#titel b{font-family:"Titan One","Baloo 2",system-ui,sans-serif}
+h1{letter-spacing:0;-webkit-text-stroke:9px var(--rand);paint-order:stroke fill}h2{font-size:28px;line-height:1.12}
+h3{font-size:18px}
+.blatt:not(#start){background:#1b2f2b;border:3px solid var(--rand);border-radius:26px;box-shadow:0 7px 0 var(--rand)}
+.gross,.paar button,.zu,#raum button,#beitritt button,.wahl button{border:3px solid var(--rand);border-radius:17px;box-shadow:0 5px 0 var(--rand),inset 0 2px 0 #ffffff30;font-weight:700}
+.gross{font:400 21px/1.15 "Titan One","Baloo 2",sans-serif;min-height:60px;text-align:center}.gross small{font:600 14.5px/1.3 "Baloo 2",sans-serif}
+.paar button,.zu,#raum button,#beitritt button{background:#2f4f48;font-size:16.5px;line-height:1.2;min-height:50px}
+.paar{gap:14px 12px;margin-top:14px}.paar small{font-size:14px;color:#d3dccd}
+#bOnline{background:#19b2d6;color:#04202a;text-align:center;font-size:19px}#bOnline small{color:#04202a}
+.zu.still{box-shadow:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+@media(hover:hover){.gross:hover{background:#ffd98f}.paar button:hover,.zu:hover,.wahl button:hover{background:#3b6159}#bOnline:hover{background:#42c6e6}}
+.gross:active,.paar button:active,.zu:active,#raum button:active,#beitritt button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--rand)}
+.wahl{gap:12px 10px}.wahl button{background:#243d38}
+.knoten b{border:3px solid var(--rand);background:#33524b}.knoten .dran b{background:var(--gold);color:#221705;box-shadow:0 0 0 4px #fff}.knoten button{font-size:13px}.knoten button:disabled{opacity:.55}.welt.zu-welt{opacity:.72}
+.fuss{font-size:14.5px;line-height:1.9}
+#online p{margin:6px 0 14px}
+#online #netzText{display:flex;align-items:center;gap:12px;min-height:58px;padding:9px 16px;border-radius:17px;background:#0c1816;color:#fff;font-size:18px;font-weight:600;line-height:1.3}
+#online #netzText:empty{display:none}
+#online[data-lage=warte] #netzText::before,#online[data-lage=suche] #netzText::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:4px solid #ffffff38;border-top-color:var(--gold);animation:dreh .9s linear infinite}
+@keyframes dreh{to{transform:rotate(1turn)}}
+#online[data-lage=da] #netzText{background:#8fe36b;color:#0c2404}
+#online:not([data-lage=leer]) :is(#bRaum,#beitritt){display:none}
+#raum{display:grid;grid-template-columns:auto 1fr;gap:12px 16px}#raum button{grid-column:1/-1;background:var(--gold);color:#221705;text-align:center;font-size:19px;min-height:56px}
+#code{font-size:46px;line-height:1;text-align:right}
+#codeFeld{background:#fffdf8;color:#1a2a26;border:3px solid var(--rand);border-radius:17px;font-weight:700;font-size:19px}#codeFeld::placeholder{color:#7d8d86}
+#titel b{font-size:20px}#titel span{font-size:15px}#bPause,#tasten button{border:3px solid var(--rand);background:#1b2f2bea;font-size:15.5px}
+#netz,#meldung{background:#0c1816f2;font-size:17px}.blase{font-size:16px}
+@media(max-width:700px){.im-menue #menue::before{background:linear-gradient(0deg,#0b1412f7 0,#0b1412d9 44%,#0b141200 62%)}#spruch{margin:6px 0 12px;font-size:16.5px}.knoten button{font-size:12.5px}.blase{font-size:15px}#titel span{font-size:14px}#tasten button{font-size:14.5px}}
+@media(max-height:480px){.gross{min-height:50px}.paar{margin-top:10px;gap:10px}.paar button{min-height:46px}}

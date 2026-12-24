@@ -13,7 +13,7 @@ const lieferung = [
 const spiel = '/spiele.html';
 const events = {};
 const alt = new Map([...lieferung, spiel].map(p => [origin+p, new Request(origin+p)]));
-const namen = new Set(['aban-arcade-v2','aban-cockpit-v5','aban-gitarrenstudio-test']);
+const namen = new Set(['aban-arcade-v3','aban-cockpit-v5','aban-gitarrenstudio-test']);
 const cache = {
   async keys() { return [...alt.values()]; },
   async delete(req) { return alt.delete(req.url); },
@@ -21,7 +21,7 @@ const cache = {
 };
 const caches = {
   async keys() { return [...namen]; },
-  async open(name) { assert.equal(name,'aban-arcade-v2'); return cache; },
+  async open(name) { assert.equal(name,'aban-arcade-v3'); return cache; },
   async delete(name) { return namen.delete(name); },
   async match() { return new Response('alt'); },
 };

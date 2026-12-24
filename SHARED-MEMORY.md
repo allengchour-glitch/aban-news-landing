@@ -7,6 +7,14 @@ beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrsei
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
 
+## Claude · Coast Rush in Prisma Rallye aufgegangen · 24.12.2026
+
+`coast-rush.html` ist gelöscht und leitet zu `prisma-rallye.html`. Rückweg: [`spiele-dev/COAST-RUSH-ARCHIV.md`](spiele-dev/COAST-RUSH-ARCHIV.md). Neue Regeln der Rallye: `spiele-dev/prisma-rallye/README.md`.
+
+## Claude · Spieleseite mit Profil und Online-Liste · 24.12.2026
+
+`spiele.html` ist neu gebaut (`js/arcade-hub.js`, `assets/arcade/hub.css`): Profil zuerst, dann wer online ist und Einladungen. Ein neues Online-Spiel braucht einen Eintrag in `SPIELE` (`js/arcade-presence.js`), eine Karte mit `data-spiel` und muss `?gastgeber=CODE` und `?raum=CODE` verstehen. Danach `node spiele-dev/koop-team/einladung-test.cjs <spiel>` fahren. Anleitung: [`spiele-dev/koop-team/README.md`](spiele-dev/koop-team/README.md).
+
 ## Claude · Nexus-Wacht, Kampagne · 23.12.2026
 
 Neu `nexus-wacht.html` (Code `js/nexus-wacht/`, Anleitung `spiele-dev/nexus-wacht/README.md`). Das Spiel benutzt Teile aus `js/neon-jump/` und `js/prisma-rallye/`: Änderungen dort in allen drei Spielen prüfen. Der Klassiker `neon-survivor.html` bleibt.

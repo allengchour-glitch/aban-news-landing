@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
   var R = root.RallyeKern, L = root.RallyeLaeufe, ST = root.RallyeStrecken, DT = R.DT, M = Math, MAX = 4, FARBE = ["#ffd84a", "#4fd8ff", "#a2ee4a", "#ff8fd0"], PUNKTE = [15, 12, 10, 8, 6, 4, 2, 1];
-  var MELDET = /^(hopp|drift|stufe|turbo|pol|benutzt|schildweg|panzer|panzeraus|dreher|sturz|zurueck|trick|trickland|land|wand|runde|ziel|richtig|falsch|pad|rampe|wind|blitzstart|welle|getroffen|cheflade|chefschlag|umpolen|ramme)$/;
+  var MELDET = /^(hopp|drift|stufe|turbo|pol|benutzt|schildweg|panzer|panzeraus|dreher|sturz|zurueck|trick|trickland|land|wand|runde|ziel|richtig|falsch|pad|rampe|wind|blitzstart|welle|getroffen|cheflade|chefschlag|umpolen|ramme|ring|wappen|kombo)$/;
   function klemm(x, a, b) { return x < a ? a : x > b ? b : x; } function zahl(x) { return typeof x === "number" && isFinite(x); } function ganz(x, a, b) { return zahl(x) && x === M.floor(x) && x >= a && x <= b; } function r2(x) { return M.round(x * 100) / 100; } function r3(x) { return M.round(x * 1000) / 1000; }
   function text(x, v) { return typeof x === "string" && x.trim() ? x.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14) : v; }
   function kennung() { var k = ""; try { k = root.sessionStorage.getItem("pr_wer") || ""; } catch (e) {} if (!k) { k = M.random().toString(36).slice(2, 10) + Date.now().toString(36); try { root.sessionStorage.setItem("pr_wer", k); } catch (e) {} } return k; }
@@ -29,8 +29,9 @@
     }
     function hallo() { var h = ichDaten(); h.t = "hallo"; h.nr = rl ? rl.nr : 0; return h; }
     function status(z) {
+      X.sucht = z === "suche" ? "Ich suche den Raum. Der Gastgeber muss das Spiel offen haben." : "";
       var vor = lage; lage = z; if (!gast) { if ((z === "waiting" || z === "connected") && X.phase === "verbinde") { X.code = s.code; X.phase = "lobby"; } if (z === "closed") ende("Der Raum ist zu."); male(); return; }
-      if (z === "lost") { if (rl) N.A.hinweis("Verbindung weg. Ich suche weiter …", 9); } else if (z === "connected") { if (vor === "lost") { if (rl) N.A.hinweis(""); s.send(hallo()); } } else if (z === "closed") ende(X.phase === "verbinde" ? X.fehler || "Kein Raum mit diesem Code. Stimmt er noch?" : X.chef() + " hat den Raum geschlossen."); male();
+      if (z === "lost") { if (rl) N.A.hinweis("Verbindung weg. Ich suche weiter …", 9); } else if (z === "connected") { if (vor === "lost") { if (rl) N.A.hinweis(""); s.send(hallo()); } } else if (z === "closed") ende(X.phase === "verbinde" ? X.fehler || s.grund || "Kein Raum mit diesem Code. Stimmt er noch?" : X.chef() + " hat den Raum geschlossen."); male();
     }
     function schluss() { var a = s; s = null; if (a) try { a.close(); } catch (e) {} X.phase = ""; X.code = ""; X.leute = []; lage = ""; offen = null; rtt = 0.08; diff = 0; }
     /* der Raum endet mitten im Rennen: allein zu Ende fahren, alle anderen lenkt jetzt der Computer */
@@ -104,7 +105,7 @@
     function spielpost(m, von) {
       var z = rl.z; if (!z) return; if (m.t === "h") { if (von < 0 && zahl(m.z)) uhr(z, m.z); if (Array.isArray(m.d)) m.d.slice(0, 9).forEach(function (d) { nehme(z, d, von); }); }
       else if (m.t === "e" && Array.isArray(m.l)) m.l.slice(0, 40).forEach(function (e) { if (Array.isArray(e) && MELDET.test(e[0]) && z.karts[e[1]] && z.karts[e[1]].fern && (von < 0 || e[1] === von)) rl.post = (rl.post || []).concat([{ a: e[0], i: e[1], x: e[2], g: e[3], fern: 1 }]); });
-      else if (m.t === "o" && Array.isArray(m.l)) m.l.slice(0, 12).forEach(function (o) { if (!Array.isArray(o) || !o.every(zahl) || !z.karts[o[4]] || !z.karts[o[4]].fern) return; if (o[0]) z.fallen.push({ id: o[1], s: o[2], q: o[3], i: o[4], t: z.t }); else z.geschosse.push({ id: o[1], s: o[2], q: o[3], i: o[4], v: klemm(o[5], -20, 100), t: 0, ziel: o[6] }); });
+      else if (m.t === "o" && Array.isArray(m.l)) m.l.slice(0, 12).forEach(function (o) { if (!Array.isArray(o) || !o.every(zahl) || !z.karts[o[4]] || !z.karts[o[4]].fern) return; if (o[0]) z.fallen.push({ id: o[1], s: o[2], q: o[3], i: o[4], t: z.t }); else z.geschosse.push({ id: o[1], s: o[2], q: o[3], i: o[4], v: klemm(o[5], -20, 100), t: 0, ziel: o[6], art: o[7] ? 1 : 0 }); });
     }
     /* die Uhr des Gastgebers gilt */
     function uhr(z, t) { var a = t + rtt / 2 - z.t; if (z.t < -0.2 && M.abs(a) < 3 && t < -0.2) { if (M.abs(a) > 0.03) z.t += a * 0.5; diff = 0; } else diff += (a - diff) * 0.15; }
@@ -114,7 +115,7 @@
     X.nach = function (z, ev) {
       if (!rl || rl.z !== z) return ev; var aus = [], i, k; if (s && !rl.solo) {
         var l = ev.filter(function (e) { return e.i >= 0 && !z.karts[e.i].fern && MELDET.test(e.a); }).map(function (e) { return [e.a, e.i, e.x === undefined ? 0 : e.x, e.g || 0]; }); if (l.length) s.send({ t: "e", nr: rl.nr, l: l });
-        if (z.nid > rl.nid) { l = z.geschosse.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [0, g.id, r2(g.s), r2(g.q), g.i, r2(g.v), g.ziel]; }).concat(z.fallen.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [1, g.id, r2(g.s), r2(g.q), g.i]; })); rl.nid = z.nid; if (l.length) s.send({ t: "o", nr: rl.nr, l: l }); }
+        if (z.nid > rl.nid) { l = z.geschosse.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [0, g.id, r2(g.s), r2(g.q), g.i, r2(g.v), g.ziel, g.art ? 1 : 0]; }).concat(z.fallen.filter(function (g) { return g.id >= rl.nid && g.id < z.nid; }).map(function (g) { return [1, g.id, r2(g.s), r2(g.q), g.i]; })); rl.nid = z.nid; if (l.length) s.send({ t: "o", nr: rl.nr, l: l }); }
         if (++tick % 4 === 0) { l = []; z.karts.forEach(function (k, i) { if (!k.fern && (i === rl.ich || tick % 8 === 0 || k.chef)) l.push(packe(z, i)); }); var m = { t: "h", nr: rl.nr, d: l }; if (!gast) m.z = r3(z.t); s.sendFast(m); }
       }
       for (i = 0; i < z.karts.length; i++) { k = z.karts[i]; if (k.fern) { folge(z, k, rl.pk[i]); sammle(z, k, aus); } }
@@ -128,7 +129,7 @@
     function sammle(z, k, aus) { if (k.fall > 0) return; var f = z.S.fach[M.floor(z.S.mod(k.s) / 24)], j, o; if (f) for (j = 0; j < f.length; j++) { o = f[j]; if (o.a !== "kiste" && o.a !== "kristall" || z.weg[o.id] > z.t || !R.drin(z.S, o, k.s, 1.4)) continue; if (M.abs(k.q - o.q) < (o.a === "kristall" ? k.magnet > 0 ? 7 : 1.9 : 2)) { z.weg[o.id] = z.t + (o.a === "kiste" ? 2.2 : z.art === "jagd" ? 1e9 : 12); aus.push({ a: o.a, i: k.i, x: o.a === "kiste" ? null : o.id }); } } }
     function wirke(z, e, aus) {
       var k = z.karts[e.i], n = z.e.length; switch (e.a) {
-        case "getroffen": z.geschosse = z.geschosse.filter(function (g) { return g.id !== e.g; }); z.fallen = z.fallen.filter(function (g) { return g.id !== e.g; }); if (e.x === rl.ich) z.karts[rl.ich].zahl.treff++; break;
+        case "getroffen": z.geschosse = z.geschosse.filter(function (g) { return g.id !== e.g; }); z.fallen = z.fallen.filter(function (g) { return g.id !== e.g; }); if (e.x === rl.ich) { z.karts[rl.ich].zahl.treff++; R.kombo(z, z.karts[rl.ich], "treffer"); } break;
         case "welle": z.karts.forEach(function (a) { if (!a.fern && M.abs(a.s - k.s) < (k.chef ? 17 : 22) && R.prall(z, a, 0.7)) { z.e.push({ a: "getroffen", i: a.i, x: k.i, g: 0 }); } }); break;
         case "umpolen": z.karts.forEach(function (a) { if (!a.ki && !a.fern && a.schild <= 0) { a.pol = 1 - a.pol; a.polT = 0.4; aus.push({ a: "umpol", i: a.i, x: a.pol }); } }); return;
         case "ramme": var c = z.karts[e.x]; if (c && c.chef && !c.fern && R.prall(z, c, 0.6)) z.e.push({ a: "getroffen", i: c.i, x: k.i, g: 0 }); return;
@@ -140,7 +141,8 @@
     /* Reiter im Hintergrund: der Browser malt nicht mehr, das Rennen läuft trotzdem weiter */
     setInterval(function () { var t = performance.now(); if (!document.hidden || !s) { verborgen = t; return; } var d = M.min(3, (t - verborgen) / 1000); verborgen = t; while (d > 0) { X.tick(0.1); if (!(N.F && N.F.an)) N.spiel.bild(M.min(0.1, d)); d -= 0.1; } }, 250);
     X.zustand = function () { return { rl: rl, gast: gast, rtt: rtt, diff: diff, s: s }; };
-    N.nachOeffnen = function () { var c = N.frage.raum; if (!c) return; X.einladung = { code: c, server: N.frage.server }; if (N.P.aktiv()) N.menue.zeige("raum", {}); else N.menue.zeige("neu", { danach: "raum" }); };
+    /* Wer von der Spieleseite kommt, hat dort schon Name und Figur gewählt: nicht noch einmal fragen. */ function vonSpieleseite() { try { var g = JSON.parse(localStorage.getItem("abanProfile")), p = g.liste.filter(function (x) { return x.id === g.aktiv; })[0]; if (p && p.name) N.P.anlegen(String(p.name).slice(0, 14), Math.max(0, Math.min(3, Math.floor(p.bild / 6) || 0))); } catch (e) {} }
+    N.nachOeffnen = function () { var c = N.frage.raum, auf = /^[A-HJ-NP-Z]{4}$/.test(N.frage.gastgeber || ""); if (!c && !auf) return; X.einladung = auf ? { auf: 1 } : { code: c, server: N.frage.server }; if (!N.P.aktiv()) vonSpieleseite(); if (N.P.aktiv()) N.menue.zeige("raum", {}); else N.menue.zeige("neu", { danach: "raum" }); };
     blaetter(N, X); return X;
   };
 
@@ -153,25 +155,25 @@
       m.seite = 1; m.kopf(e, "Zusammen", "Zwei bis vier, jeder am eigenen Gerät."); var li = E("div", "r-raumteil", "", e), stand = "", reihe = "";
       function buehne() { var p = N.P.aktiv(), l = X.leute.length ? X.leute.map(function (o) { return { kart: o.kart, lack: o.lack, art: o.a, anzug: o.s }; }) : [p], k = JSON.stringify(l) + X.wahl.s; if (k === reihe) return; reihe = k; m.schau(X.wahl.art === "chef" ? L.nach[X.wahl.w + "-6"].strecke : X.wahl.s, "kart", l); }
       function male() {
-        if (!N.P.aktiv()) return; buehne(); var neu = JSON.stringify([X.phase, X.code, X.leute, X.fehler, X.wahl, X.punkte]); if (neu === stand) return; var ohne = !stand; stand = neu; li.innerHTML = "";
+        if (!N.P.aktiv()) return; buehne(); var neu = JSON.stringify([X.phase, X.code, X.leute, X.fehler, X.sucht, X.wahl, X.punkte]); if (neu === stand) return; var ohne = !stand; stand = neu; li.innerHTML = "";
         if (X.phase === "lobby") {
           var host = !X.gast(), l = E("ul", "r-leute", "", li), st = {}; X.stand().forEach(function (o) { st[o.n] = o.p; }); E("p", "r-raumcode", "<small>Code</small>" + X.code.split("").map(function (c) { return "<i>" + esc(c) + "</i>"; }).join(""), li); li.insertBefore(li.lastChild, l);
           for (var i = 0; i < 4; i++) { var o = X.leute[i], z = E("li", o ? "da" : "", o ? m.gesicht(o.a, o.s) + "<b>" + esc(o.n) + (o.w === X.ich ? " <small>du</small>" : "") + "</b>" + (X.punkte[o.w] ? "<em>" + X.punkte[o.w] + "</em>" : "") : "<b>Frei</b>", l); z.style.setProperty("--f", X.FARBE[i]); }
           var r = E("div", "stapel", "", li), hin = E("p", "hinweis", "", li), voll = X.leute.length > 3, u; hin.setAttribute("role", "status");
           if (host) { var los = knopf(r, { t: "Los geht's", s: was(X.wahl) + ", " + artname(X.wahl), z: "spiel", k: "gross", f: function () { X.los(); } }); los.disabled = X.leute.length < 2; u = E("div", "haelfte", "", r); knopf(u, { t: "Strecke", z: "karte", k: "blau", f: function () { m.zeige("raumwahl", {}); } }); knopf(u, { t: "Einladen", z: "teilen", k: voll ? "matt" : "", f: function () { teile(hin); } }); hin.textContent = X.leute.length < 2 ? "Schick den Code. Drei Plätze sind frei." : voll ? "Alle vier sind da." : 4 - X.leute.length === 1 ? "Noch ein Platz frei." : "Noch zwei Plätze frei."; (los.disabled ? u.lastChild : los).focus({ preventScroll: true }); }
           else hin.innerHTML = "<b>" + esc(was(X.wahl)) + "</b>, " + artname(X.wahl) + ". " + esc(X.chef()) + " startet."; u = E("div", "haelfte", "", r); knopf(u, { t: "Garage", z: "hemd", k: "matt", f: function () { m.zeige("garage", {}); } }); if (host) knopf(u, { t: "QR-Code", z: "zwei", k: "matt", f: qr }); else knopf(u, { t: "Verlassen", z: "haus", k: "matt", f: function () { m.zurueck(); } });
-        } else if (X.phase === "verbinde" || X.phase === "wartet") E("p", "r-gross", X.phase === "verbinde" ? "Verbinde …" : "Das Rennen läuft noch. Beim nächsten fährst du mit.", li).setAttribute("role", "status");
+        } else if (X.phase === "verbinde" || X.phase === "wartet") E("p", "r-gross", X.phase === "verbinde" ? (X.sucht || "Verbinde …") : "Das Rennen läuft noch. Beim nächsten fährst du mit.", li).setAttribute("role", "status");
         else { r = E("div", "stapel", "", li); knopf(r, { t: "Raum öffnen", s: "Du bekommst einen Code zum Weitergeben", z: "plus", k: "gross", fokus: 1, f: function () { X.oeffne(); } }); var f = E("form", "r-beitritt", '<input type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Code aus vier Buchstaben" placeholder="ABCD">', li), i2 = f.firstChild, b = knopf(f, { t: "Beitreten", z: "rechts", k: "blau" }); b.type = "submit"; i2.addEventListener("input", function () { i2.value = i2.value.toUpperCase().replace(/[^A-Z]/g, ""); }); f.addEventListener("submit", function (x) { x.preventDefault(); X.betrete(i2.value); }); if (X.fehler) E("p", "hinweis r-fehler", esc(X.fehler), li).setAttribute("role", "alert"); E("ul", "r-was", ARTEN.map(function (a) { return "<li><b>" + a[1] + "</b><span>" + WAS[a[0]] + "</span></li>"; }).join(""), li); if (!ohne) r.firstChild.focus({ preventScroll: true }); }
       }
       function teile(h) { var t = "Fahr mit mir Prisma Rallye. Der Raum heisst " + X.code + ".", u = link(); if (navigator.share && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) navigator.share({ text: t, url: u }).catch(function () {}); else (navigator.clipboard ? navigator.clipboard.writeText(t + " " + u) : Promise.reject()).then(function () { h.textContent = "Der Link ist kopiert. Schick ihn deinen Leuten."; }, function () { h.textContent = u; }); }
       function qr() { function zeig() { if (typeof root.qrcode !== "function" || e.querySelector(".r-qr")) return; var k = E("button", "r-qr", "", e), c = E("canvas", "", "", k), g = root.qrcode(0, "Q"), n, a, b, x; k.type = "button"; k.setAttribute("aria-label", "QR-Code schliessen"); g.addData(link(), "Byte"); g.make(); n = g.getModuleCount(); c.width = c.height = (n + 8) * 6; x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#170d2b"; for (a = 0; a < n; a++) for (b = 0; b < n; b++) if (g.isDark(a, b)) x.fillRect((b + 4) * 6, (a + 4) * 6, 6, 6); E("span", "", "Mit der Handykamera scannen", k); k.addEventListener("click", function () { k.remove(); }); k.focus(); } if (root.qrcode) zeig(); else { var c = d.createElement("script"); c.src = "/js/vendor/qrcode-generator.js"; c.onload = zeig; d.head.appendChild(c); } }
-      if (X.einladung) { var c = X.einladung; X.einladung = null; X.betrete(c.code, c.server); } else if (X.phase === "lobby") X.neuesKart(); else if (!X.phase && !q.drin) X.fehler = ""; X.male = male; male();
+      if (X.einladung) { var c = X.einladung; X.einladung = null; if (c.auf) X.oeffne(); else X.betrete(c.code, c.server); } else if (X.phase === "lobby") X.neuesKart(); else if (!X.phase && !q.drin) X.fehler = ""; X.male = male; male();
       return { zu: function () { if (X.male === male) X.male = null; }, zurueck: function () { var z = e.querySelector(".r-qr"); if (z) { z.remove(); return true; } if (X.phase === "lobby" && X.leute.length > 1) { m.frage("Raum verlassen?", "Verlassen", function () { X.schliesse(); m.stapelLeer(); m.zeige("titel", {}, { ersetzt: 1 }); }); return true; } X.schliesse(); return false; } };
     });
     m.blatt("raumwahl", function (e) {
       var q = X.wahl, p = N.P.aktiv(); m.schau(q.art === "chef" ? L.nach[q.w + "-6"].strecke : q.s, "flug"); m.kopf(e, "Strecke", WAS[q.art]); m.teilung(e, ARTEN, q.art, "Art", function (v) { X.nimm({ art: v }); m.neuMalen({}); }); var r = E("div", "rolle r-strecken", "", e);
       function wahl(name, klein, farbe, an, off, f) { var b = E("button", (an ? "an" : "") + (off ? "" : " zu"), (off ? "" : m.Z("schloss")) + "<b>" + name + "</b><small>" + klein + "</small>", r); b.type = "button"; b.disabled = !off; b.style.setProperty("--f", farbe); b.addEventListener("click", function () { f(); m.neuMalen({}); }); }
-      if (q.art === "chef") L.GEBIETE.forEach(function (g) { wahl(g.chef, g.name, g.farbe, q.w === g.nr, N.P.gebiet(g.nr, p), function () { X.nimm({ w: g.nr }); }); }); else Object.keys(ST).filter(function (n) { return ST[n] && ST[n].punkte; }).forEach(function (n) { var g = L.GEBIETE[ST[n].welt - 1]; wahl(ST[n].name, g.name, g.farbe, q.s === n, N.P.gebiet(ST[n].welt, p), function () { X.nimm({ s: n }); }); });
+      if (q.art === "chef") L.GEBIETE.forEach(function (g) { wahl(g.chef, g.name, g.farbe, q.w === g.nr, N.P.gebiet(g.nr, p), function () { X.nimm({ w: g.nr }); }); }); else Object.keys(ST).filter(function (n) { return ST[n] && ST[n].punkte; }).sort(function (a, b) { return ST[a].welt - ST[b].welt; }).forEach(function (n) { var g = L.GEBIETE[ST[n].welt - 1]; wahl(ST[n].name, g.name, g.farbe, q.s === n, N.P.gebiet(ST[n].welt, p), function () { X.nimm({ s: n }); }); });
       if (/rennen|chef/.test(q.art)) m.teilung(e, [[0, "Leicht"], [1, "Mittel"], [2, "Schwer"]], q.st, "Stärke der Gegner", function (v) { X.nimm({ st: v }); }); knopf(e, { t: "Fertig", z: "haken", k: "gross", f: function () { m.zurueck(); } });
     });
     m.blatt("netzergebnis", function (e) {

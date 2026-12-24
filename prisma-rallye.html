@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#160c2e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Prisma Rallye: Die Kampagne, Kartrennen für 1 bis 4 | aban news</title>
-<meta name="description" content="Kartrennen im Browser: 36 Läufe auf zwölf Strecken in sechs Gebieten, sechs Endgegner, Pokale und Zeitfahren. Allein oder online zu viert mit Code.">
+<meta name="description" content="Kartrennen im Browser: 36 Läufe in sechs Gebieten, 13 Strecken, sechs Endgegner, Pokale und Zeitfahren. Allein oder online zu viert mit Code.">
 <link rel="canonical" href="https://abannews.com/prisma-rallye.html">
 <meta property="og:title" content="Prisma Rallye: Die Kampagne">
 <meta property="og:description" content="36 Läufe, sechs Endgegner, sechs Pokale. Allein oder online mit bis zu vier Leuten.">
@@ -18,13 +18,15 @@
 <meta name="twitter:image" content="https://abannews.com/assets/prisma-rallye/titel.webp">
 <link rel="preload" href="/js/neon-jump/schrift/titan-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/js/neon-jump/stil.css?v=1">
-<link rel="stylesheet" href="/js/prisma-rallye/stil.css?v=1">
+<link rel="stylesheet" href="/js/prisma-rallye/stil.css?v=2">
+<script defer src="/js/arcade-presence.js?v=3"></script>
 </head>
 <body>
 <div id="warte" role="status"><p>Prisma Rallye</p></div>
 <canvas id="bild" aria-label="Prisma Rallye, Spielbild"></canvas>
 <div id="flaeche"></div>
 <main id="menue" hidden></main>
+<footer id="recht"><style>#recht{position:fixed;left:0;right:0;bottom:max(3px,env(safe-area-inset-bottom));z-index:60;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000a}#recht a{color:inherit;pointer-events:auto;padding:4px 6px;text-decoration:none;opacity:.8}body:not([data-blatt="titel"]) #recht{display:none}</style><a href="/spiele.html">Alle Spiele</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <noscript><p style="padding:24px">Prisma Rallye braucht JavaScript.</p></noscript>
 <script src="/js/vendor/three.min.js" defer></script>
 <script src="/js/neon-jump/werk.js?v=1" defer></script>
@@ -32,27 +34,27 @@
 <script src="/js/neon-jump/glanz.js?v=1" defer></script>
 <script src="/js/neon-jump/figur.js?v=3" defer></script>
 <script src="/js/neon-jump/zeichen.js?v=1" defer></script>
-<script src="/js/prisma-rallye/kern.js?v=1" defer></script>
-<script src="/js/prisma-rallye/strecken.js?v=1" defer></script>
-<script src="/js/prisma-rallye/laeufe.js?v=1" defer></script>
-<script src="/js/prisma-rallye/profil.js?v=1" defer></script>
+<script src="/js/prisma-rallye/kern.js?v=2" defer></script>
+<script src="/js/prisma-rallye/strecken.js?v=2" defer></script>
+<script src="/js/prisma-rallye/laeufe.js?v=2" defer></script>
+<script src="/js/prisma-rallye/profil.js?v=2" defer></script>
 <script src="/js/prisma-rallye/werk.js?v=1" defer></script>
-<script src="/js/prisma-rallye/kart.js?v=1" defer></script>
-<script src="/js/prisma-rallye/welt.js?v=1" defer></script>
+<script src="/js/prisma-rallye/kart.js?v=2" defer></script>
+<script src="/js/prisma-rallye/welt.js?v=2" defer></script>
 <script src="/js/prisma-rallye/effekte.js?v=1" defer></script>
-<script src="/js/prisma-rallye/buehne.js?v=1" defer></script>
-<script src="/js/prisma-rallye/eingabe.js?v=1" defer></script>
-<script src="/js/prisma-rallye/anzeige.js?v=1" defer></script>
-<script src="/js/prisma-rallye/spiel.js?v=1" defer></script>
-<script src="/js/prisma-rallye/menue.js?v=1" defer></script>
+<script src="/js/prisma-rallye/buehne.js?v=2" defer></script>
+<script src="/js/prisma-rallye/eingabe.js?v=2" defer></script>
+<script src="/js/prisma-rallye/anzeige.js?v=2" defer></script>
+<script src="/js/prisma-rallye/spiel.js?v=2" defer></script>
+<script src="/js/prisma-rallye/menue.js?v=3" defer></script>
 <script src="/js/prisma-rallye/klangplan.js?v=1" defer></script>
 <script src="/js/prisma-rallye/klang.js?v=1" defer></script>
-<script src="/js/prisma-rallye/ton.js?v=1" defer></script>
+<script src="/js/prisma-rallye/ton.js?v=2" defer></script>
 <script src="/js/prisma-rallye/filme.js?v=1" defer></script>
 <script src="/js/vendor/peerjs.min.js" defer></script>
 <script src="/js/arcade-net.js?v=2" defer></script>
-<script src="/js/mp.js?v=duo4" defer></script>
-<script src="/js/prisma-rallye/netz.js?v=1" defer></script>
+<script src="/js/mp.js?v=duo5" defer></script>
+<script src="/js/prisma-rallye/netz.js?v=3" defer></script>
 <script src="/js/prisma-rallye/start.js?v=1" defer></script>
 </body>
 </html>

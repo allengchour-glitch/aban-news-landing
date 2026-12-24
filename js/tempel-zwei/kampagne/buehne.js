@@ -25,7 +25,7 @@
     ren.shadowMap.enabled = opt.voll || !soft; ren.shadowMap.type = T.PCFSoftShadowMap;
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, 0.3, 170);
     scene.fog = new T.Fog(0x102020, 34, 95);
-    var hemi = new T.HemisphereLight(0xffffff, 0x223030, 0.62), sun = new T.DirectionalLight(0xffffff, 0.72); scene.add(hemi, sun, sun.target);
+    var hemi = new T.HemisphereLight(0xffffff, 0x3a4c48, 0.95), sun = new T.DirectionalLight(0xffffff, 0.92); scene.add(hemi, sun, sun.target);
     sun.castShadow = true; sun.shadow.mapSize.set(klein ? 1024 : 2048, klein ? 1024 : 2048); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.05;
     var sc = sun.shadow.camera; sc.left = sc.bottom = -21; sc.right = sc.top = 21; sc.near = 1; sc.far = 70;
     var fx = root.TempelEffekte(T, scene, { klein: klein, ruhig: ruhig }); B.fx = fx;
@@ -280,7 +280,7 @@
         var ht = Math.tan(cam.fov * Math.PI / 360) * d, hw = ht * cam.aspect * 0.8, hh = ht * 0.9, lw = L.w * U, lh = L.h * U;
         x = hw * 2 >= lw ? hx : Math.max(hw - 2, Math.min(lw - U - hw + 2, x)); z = hh * 2 >= lh ? hz + (hoch ? 1 : 0.8) : Math.max(hh - 3, Math.min(lh - U - hh + 3.5, z));
       }
-      if (K.mode === "menue") { x = hx + Math.sin(zeit * 0.1) * 0.8 + (hoch ? 0 : K.vers || 0); z = hz + (hoch ? 2.6 : 0.4); d = hoch ? 17 : 14.5; }
+      if (K.mode === "menue") { x = hx + Math.sin(zeit * 0.1) * 0.8 + (hoch ? 0 : K.vers || 0); z = hz + (hoch ? 2.6 : 0.4); d = hoch ? 17 : 14.5; if (hoch) { /* Handy: die zwei Figuren gross über dem Menü zeigen */ var nah = Math.hypot(a.x - b.x, a.z - b.z) < 4 ? 0.5 : 0; x = a.x + (b.x - a.x) * nah + Math.sin(zeit * 0.1) * 0.4; z = a.z + (b.z - a.z) * nah + 2.9; d = 11; } }
       if (K.mode === "sieg") { K.t += dt; x = (a.x + b.x) / 2; z = (a.z + b.z) / 2; d = (hoch ? 16 : 11) + Math.min(4, dist * 0.5); K.dreh += dt * 0.35; } else K.dreh *= Math.exp(-3 * dt);
       var f = hart ? 1 : 1 - Math.exp(-dt * (K.mode === "sieg" ? 2.2 : 6.5)); K.x += (x - K.x) * f; K.z += (z - K.z) * f; K.d += (d * K.zoom - K.d) * f;
       var w = K.mode === "sieg" ? 0.62 : K.mode === "menue" ? 0.6 : hoch ? 1.02 : 0.96; K.w = hart ? w : K.w + (w - K.w) * f; var sx = 0, sy = 0; if (fx.shake > 0) { sx = (Math.random() - 0.5) * fx.shake; sy = (Math.random() - 0.5) * fx.shake; }

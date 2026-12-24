@@ -34,23 +34,25 @@ const FAELLE = {
     return [a, b, c];
   },
   async ohneName({ browser, url }) {
+    // Noch kein Profil: beide melden sich zuerst an, die Einladung wartet so lange.
+    const anmelden = async (g, name) => {
+      await g.p.locator("#anmeldung input").fill(name);
+      await g.p.locator("text=Nur für mich spielen").tap();
+      await g.p.waitForFunction((n) => document.querySelector("#ich b")?.textContent === n, name);
+    };
     const a = await geraet(browser, url, "leer", { spielname: "" });
     await a.seite();
-    assert.equal((await a.p.locator("#playerName").innerText()).trim(), "Namen wählen");
+    await anmelden(a, "Mia");
     await a.p.locator("#team .haupt").tap();
-    await a.p.locator("#teamName").fill("Mia");
-    await a.p.locator("#team form button").tap();
     await a.bis("einladung");
-    assert.equal((await a.p.locator("#playerName").innerText()).trim(), "Mia");
     const teilen = await a.p.evaluate(() => window.__geteilt.url);
     assert.match(teilen, /&von=Mia$/);
-    // Der Partner hat auch noch keinen Namen: er ist trotzdem gleich verbunden und wird danach gefragt.
     const b = await geraet(browser, url, "leer2", { spielname: "" });
     await b.seite(teilen.slice(url.length));
     await Promise.all([a.bis("da"), b.bis("da")]);
+    assert.match(await b.p.locator("#anmeldung h1").innerText(), /Mia lädt dich ein/);
     assert.match(await a.text(), /Mit deinem Partner verbunden/);
-    await b.p.locator("#teamName").fill("Tom");
-    await b.p.locator("#team form button").tap();
+    await anmelden(b, "Tom");
     await a.p.waitForFunction(() => /Mit Tom verbunden/.test(document.getElementById("team").innerText));
     assert.equal(await b.p.locator("#teamName").count(), 0);
     return [a, b];

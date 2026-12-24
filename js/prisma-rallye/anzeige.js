@@ -1,7 +1,7 @@
 /* Prisma Rallye · Kampagne: Anzeige im Rennen. Platz, Runde, Zeit, Ding, Pol, Drift, Missionen, Übersichtskarte, Namen, Sprüche, Meldungen, Vorhang. */
 (function (root) {
   "use strict";
-  var Z = root.JumpZeichen, L = root.RallyeLaeufe, d = document;
+  var Z = root.JumpZeichen, L = root.RallyeLaeufe, R = root.RallyeKern, d = document;
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); } root.RallyeEsc = esc;
   function pfad(p) { return '<svg class="z" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + p + "</svg>"; }
   /* Zeichen für die Dinge aus den Kisten und für die Pole */
@@ -12,7 +12,8 @@
     blitz: pfad('<circle style="fill:#ffe14d" cx="24" cy="24" r="17"/><path class="zd" d="M27 11L16 26h7l-3 11 12-16h-7z"/>'),
     falle: pfad('<path style="fill:#ff7ac0" d="M24 4c4 0 5 9 8 11s12 0 13 4-7 7-8 11 3 12 0 14-10-5-13-5-10 7-13 5 1-10 0-14-9-7-8-11 10-2 13-4 4-11 8-11z"/><circle class="zd" cx="19" cy="24" r="2.600"/><circle class="zd" cx="29" cy="24" r="2.600"/>'),
     magnet: pfad('<path style="fill:#ff5b6e" d="M8 6h11v18a5 5 0 0 0 10 0V6h11v18a16 16 0 0 1-32 0z"/><path class="zh" d="M8 6h11v8H8zM29 6h11v8H29z"/>'),
-    welle: pfad('<circle style="fill:#a98bff" cx="24" cy="24" r="19"/><circle class="zk" cx="24" cy="24" r="11"/><circle class="zd" cx="24" cy="24" r="4"/>')
+    welle: pfad('<circle style="fill:#a98bff" cx="24" cy="24" r="19"/><circle class="zk" cx="24" cy="24" r="11"/><circle class="zd" cx="24" cy="24" r="4"/>'),
+    jaeger: pfad('<path style="fill:#5ff0ff" d="M4 24l13-5v10zM10 12l12 4-6 6zM10 36l12-4-6-6z"/><path style="fill:#ffe14d" d="M30 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>')
   }; DING.drei2 = DING.drei1 = DING.drei;
   root.RallyePolZeichen = function (p) { return pfad(p ? '<path style="fill:#2fd8ff" d="M8 18h32v12H8z"/>' : '<path style="fill:#ff5b6e" d="M18 8h12v10h10v12H30v10H18V30H8V18h10z"/>'); };
   var KRISTALL = root.RallyeKristall = pfad('<path style="fill:#ffd84a" d="M24 3l13 15-13 27L11 18z"/><path class="zk" d="M11 18h26M24 3v15"/>');
@@ -26,9 +27,9 @@
     var hud = dom.hud = neu("r-hud"); hud.hidden = true; var li = neu("r-links", hud), re = neu("r-rechts", hud), mi = neu("r-mitte", hud);
     dom.platz = neu("r-platz", li); dom.pn = neu("", dom.platz, "1", "b"); dom.pv = neu("", dom.platz, "/8", "span"); var u = neu("r-unter", li); dom.runde = neu("r-pille", u); dom.kr = neu("r-pille r-kr", u, KRISTALL); dom.krz = neu("", dom.kr, "0", "b"); dom.pkt = neu("r-pille", u); dom.miss = neu("r-miss", li);
     var ro = neu("r-oben", re); dom.zeit = neu("r-pille r-zeit", ro, "0:00,00", "b"); dom.pause = neu("h-pause", ro, Z("pause"), "button"); dom.pause.type = "button"; dom.pause.setAttribute("aria-label", "Pause"); dom.pause.addEventListener("click", function () { o.pause(); });
-    dom.karte = neu("r-karte", re, "", "canvas"); dom.karte.width = dom.karte.height = 300; dom.ding = neu("r-ding", mi); dom.dz = neu("", dom.ding, "", "i"); dom.dt = neu("r-taste", dom.ding, "", "kbd");
+    dom.karte = neu("r-karte", re, "", "canvas"); dom.karte.width = dom.karte.height = 300; dom.ding = neu("r-ding", mi); dom.dz = neu("", dom.ding, "", "i"); dom.dt = neu("r-taste", dom.ding, "", "kbd"); dom.res = neu("r-res", dom.ding, "", "em"); dom.res.hidden = true; dom.gabel = neu("r-gabel", hud); dom.gabel.hidden = true;
     dom.uhr = neu("r-uhr", mi, Z("uhr")); dom.uz = neu("", dom.uhr, "0", "b"); dom.boss = neu("h-boss", mi); dom.bn = neu("", dom.boss, "", "span"); dom.bp = neu("h-pips", dom.boss, "<i></i><i></i><i></i>");
-    dom.fuss = neu("r-fuss", hud); dom.pol = neu("r-pol", dom.fuss, root.RallyePolZeichen(0)); dom.pt = neu("r-taste", dom.pol, "", "kbd"); dom.drift = neu("r-drift", dom.fuss, "<i></i><i></i><i></i>"); dom.tempo = neu("r-tempo", dom.fuss, "<b>0</b><span>km/h</span>");
+    dom.fuss = neu("r-fuss", hud); dom.pol = neu("r-pol", dom.fuss, root.RallyePolZeichen(0)); dom.pt = neu("r-taste", dom.pol, "", "kbd"); dom.drift = neu("r-drift", dom.fuss, "<i></i><i></i><i></i>"); dom.kombo = neu("r-kombo", dom.fuss, "<b>Kombo</b>" + Z("stern") + Z("stern") + Z("stern")); dom.tempo = neu("r-tempo", dom.fuss, "<b>0</b><span>km/h</span>");
     dom.na = neu("h-namen", hud); dom.sp = neu("h-sprueche", hud); dom.hi = neu("h-hinweis", hud); dom.hi.hidden = true; dom.zahl = neu("r-zahl", hud); dom.zahl.hidden = true; dom.warn = neu("r-warn", hud, "Von hinten!"); dom.warn.hidden = true;
     dom.an = neu("r-ansage", el); dom.an.hidden = true; dom.me = neu("h-meldungen", el); dom.me.setAttribute("aria-live", "polite"); dom.vo = neu("vorhang r-vorhang", el, "<i></i><i></i><i></i><i></i><i></i>"); dom.vo.setAttribute("aria-hidden", "true"); A.dom = dom;
 
@@ -49,6 +50,9 @@
       if (ansageT > 0 && (ansageT -= dt) <= 0) A.ansageWeg(); if (!A.an || !z) return; var k = z.karts[ich], t = Math.max(0, k.fertig || z.t), I = o.I;
       if (setz("platz", k.platz, function (v) { dom.pn.textContent = v; dom.platz.dataset.p = v; })) stoss(dom.platz, "pop"); setz("runde", "Runde " + Math.max(1, Math.min(z.runden, k.runde || 1)) + "/" + z.runden, text(dom.runde)); if (setz("kr", lauf.art === "jagd" ? k.zahl.kr : k.kr, text(dom.krz))) stoss(dom.kr, "pop"); setz("pkt", k.punkte + (k.topf > 5 ? " +" + Math.round(k.topf / 10) * 10 : "") + " Punkte", text(dom.pkt)); setz("zeit", L.uhr(Math.floor(t * 20) / 20).slice(0, -1), text(dom.zeit));
       setz("ding", k.ding || "", function (v) { dom.dz.innerHTML = v ? DING[v] : ""; dom.ding.classList.toggle("leer", !v); dom.ding.dataset.n = v === "drei" ? 3 : v === "drei2" ? 2 : v === "drei1" ? 1 : ""; if (v) stoss(dom.ding, "pop"); var q = I.feld && I.feld.querySelector(".t-ding"); if (q) { q.classList.toggle("leer", !v); q.firstChild.innerHTML = v ? DING[v] : ""; } });
+      setz("res", k.res || "", function (v) { dom.res.hidden = !v; dom.res.innerHTML = v ? DING[v] : ""; var q = I.feld && I.feld.querySelector(".t-ding em"); if (q) q.innerHTML = v ? DING[v] : ""; });
+      setz("komb", k.fertig ? 0 : R.komboStand(z, k), function (v) { dom.kombo.dataset.n = v; if (v) stoss(dom.kombo, "pop"); });
+      setz("gabel", gabel(z, k), function (v) { dom.gabel.hidden = !v; if (v) { var a = '<b class="g-s">' + DING.schild + "Schild</b>", b = '<b class="g-t">' + DING.schub + "Turbo</b>"; dom.gabel.innerHTML = v < 0 ? a + b : b + a; } });
       setz("pol", k.pol, function (v) { dom.pol.firstChild.outerHTML = root.RallyePolZeichen(v); dom.pol.dataset.p = v; stoss(dom.pol, "pop"); var q = I.feld && I.feld.querySelector(".t-pol"); if (q) { q.dataset.p = v; q.firstChild.innerHTML = root.RallyePolZeichen(v); } }); setz("taste", I.geraet, function () { dom.pt.textContent = I.taste("p"); dom.dt.textContent = I.taste("x"); hud.dataset.g = I.geraet; });
       setz("falsch", naechste(z, k), function (v) { dom.pol.classList.toggle("ruf", !!v); var q = I.feld && I.feld.querySelector(".t-pol"); if (q) q.classList.toggle("ruf", !!v); });
       var st = k.drift ? k.stufe : 0, f = [0.5, 1.15, 1.95], n = k.drift ? (k.lade < f[0] ? k.lade / f[0] : k.lade < f[1] ? 1 + (k.lade - f[0]) / (f[1] - f[0]) : Math.min(3, 2 + (k.lade - f[1]) / (f[2] - f[1]))) : 0; setz("drift", Math.round(n * 12), function (v) { dom.drift.classList.toggle("an", v > 0); for (var i = 0; i < 3; i++) dom.drift.children[i].style.setProperty("--v", Math.max(0, Math.min(1, v / 12 - i))); }); setz("dfarbe", st, function (v) { dom.drift.style.setProperty("--f", STUFE[v]); }); setz("tempo", Math.round(k.v * 3.6 / 2) * 2, text(dom.tempo.firstChild));
@@ -60,6 +64,8 @@
       var gef = z.geschosse.some(function (g) { return g.ziel === ich && g.i !== ich && k.s > g.s && k.s - g.s < 60; }); setz("warn", gef, zeig(dom.warn)); if (gef && o.ton && (A.wt = (A.wt || 0) - dt) <= 0) { A.wt = 0.3; o.ton("warnung"); }
       if (hinT > 0 && (hinT -= dt) <= 0) hinweis("");
     };
+    /* Gabelung voraus: -1 Schild links, 1 Schild rechts */
+    function gabel(z, k) { for (var i = 0; i < z.S.gabeln.length; i++) { var o = z.S.gabeln[i], x = z.S.mod(o.s - k.s); if (x < 115 && x > 4) return o.gabel; } return 0; }
     /* kommt bald ein Farbband, das nicht passt? */
     function naechste(z, k) { var S = z.S, a = Math.floor(S.mod(k.s) / 24), n = Math.ceil(S.lang / 24), i, j, f, r = 0; if (k.fall > 0) return 0; for (i = 0; i < 4 && !r; i++) { f = S.fach[(a + i) % n] || []; for (j = 0; j < f.length; j++) { var o = f[j], x = S.mod(o.s - k.s); if ((o.a === "band" || o.a === "tor") && x < 62 && k.q > o.q0 && k.q < o.q1 && !(k.vor[o.id] > z.t)) { r = o.p === k.pol ? 0 : 1; if (r) break; } } } return r; }
 

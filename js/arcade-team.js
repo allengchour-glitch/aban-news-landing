@@ -11,7 +11,7 @@
   const NUMMER = /^[a-z0-9]{20}$/;
   const SKRIPTE = [
     "/js/vendor/peerjs.min.js",
-    "/js/mp.js?v=duo4",
+    "/js/mp.js?v=duo5",
     "/js/minispiele-mix/catalog.js?v=10ac4388224f",
     "/js/koop-wechsel.js?v=5",
   ];
@@ -142,7 +142,7 @@
     if (nr !== lauf || !team) return;
     const folge = plan(),
       [alsGast, id] = folge[schritt % folge.length],
-      s = alsGast ? MP.join("team-" + id, CODE) : MP._hostFixed("team-" + id, CODE);
+      s = alsGast ? MP.join("team-" + id, CODE, undefined, 0) : MP._hostFixed("team-" + id, CODE);
     let begruesst = false;
     sitzung = s;
     const weiter = (n, ms) => {
@@ -300,6 +300,16 @@
       notiz = "Schick diesen Link: " + url;
     }
     if (!da) zeige(stand);
+  }
+  // Einladung an jemanden aus der Online-Liste (js/arcade-hub.js): gibt die Teamnummer zurück, "" wenn ihr schon verbunden seid.
+  function einladung(key, name) {
+    if (da && team.name === name) return spiele(key), "";
+    fremd = null;
+    if (team && team.name !== name) abschied(true);
+    sichern(team ? { ...team, frisch: true } : { id: nummer(), rolle: "a", name: "", frisch: true });
+    wunsch = key;
+    if (!da) start();
+    return team.id;
   }
   function annehmen(id, name) {
     fremd = null;
@@ -545,6 +555,8 @@
       return da && !umzug;
     },
     spiele,
+    einladung,
+    einladen,
   };
   zeige(team ? "suche" : "allein");
   adresse();

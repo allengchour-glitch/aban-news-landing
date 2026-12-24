@@ -27,8 +27,12 @@ const Party=(()=>{
       (info?.code?btn('myCode','Mein Code',0,'mini'):'')+
       (onlineSaves()?btn('restoreCloud','Profil laden',0,'mini'):'')+'</div>'
   }
+  // Name von der Spieleseite als Vorschlag, solange hier noch keiner gewählt ist.
+  function shared(){
+    try{return String(JSON.parse(localStorage.getItem('abanArcade')).name||'').slice(0,14)}catch{return ''}
+  }
   function field(i,name,rename=false){
-    return '<div class="nickRow"><input id="nickname" type="text" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Spielername" placeholder="Dein Spielername" value="'+escapeHTML(name)+'">'+
+    return '<div class="nickRow"><input id="nickname" type="text" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Spielername" placeholder="Dein Spielername" value="'+escapeHTML(name||shared())+'">'+
       btn(rename?'renameConfirm':'saveName',rename?'Ändern':'Speichern',i,'saveNick')+'</div><div id="nameError" role="status"></div>'
   }
   function read(){
@@ -85,7 +89,7 @@ const Party=(()=>{
       content=(rows?'<div class="inviteExisting">'+title('Mit welchem Profil spielst du?')+
         '<div class="inviteList">'+rows+'</div></div>':'')+
         '<div class="inviteNew"><label for="nickname">'+(rows?'Neues Profil':'Wie möchtest du heißen?')+'</label>'+
-        '<div class="nickRow"><input id="nickname" type="text" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Dein Spitzname">'+
+        '<div class="nickRow"><input id="nickname" type="text" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Dein Spitzname" value="'+(rows?'':escapeHTML(shared()))+'">'+
         btn('inviteCreate','Erstellen',0,'saveNick')+'</div><div id="nameError" role="status"></div>'+
         '<p class="saveHint">'+notice()+'</p>'+(onlineSaves()?btn('restoreCloud','Mit Spielercode laden'):'')+'</div>'
     }

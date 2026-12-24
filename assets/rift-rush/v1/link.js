@@ -22,6 +22,8 @@ const RoomLink=(()=>{
       return extended
     }catch{return config}
   }
+  // Einladung von der Spieleseite: ?gastgeber=CODE öffnet einmal genau diesen Raum.
+  let vorgabe=(/[?&]gastgeber=([A-HJ-NP-Z]{6})(?:&|$)/.exec(location.search)||[])[1]||'';
   function connect(code,handlers){
     const hosting=code==='';
     const local=['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('mp')==='local';
@@ -52,9 +54,12 @@ const RoomLink=(()=>{
     }
     // Bei einem kurz unterbrochenen Beitritt einmal neu verbinden.
     // Nach der Platzvergabe und beim Verlassen nie automatisch neu beitreten.
+    // Ist der Raum noch nicht da, verschickt der Gastgeber meist gerade den Link: eine Minute weitersuchen.
     let retried=false;
+    const bis=Date.now()+60000;
     function joinFailed(delay=450){
-      if(hosting||retried){tryNext();return}
+      if(hosting||retried&&!(miss&&Date.now()<bis)){tryNext();return}
+      if(retried)server=(server+1)%servers.length;
       retried=true;
       dispose();
       retry=setTimeout(start,delay)
@@ -126,7 +131,7 @@ const RoomLink=(()=>{
       if(!window.Peer||!window.RTCPeerConnection){
         fail('Online spielen erfordert einen Browser mit WebRTC.');return
       }
-      if(hosting)code=randomId(6);
+      if(hosting){code=vorgabe||randomId(6);vorgabe=''}
       if(!/^[A-Z]{6}$/.test(code)){fail('Der Raumcode hat sechs Buchstaben.');return}
       let source;
       try{

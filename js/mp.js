@@ -36,8 +36,13 @@
      Netze, oft im Mobilfunk, ergaenzt js/arcade-net.js. Fehlt er, sagt es der Text NETZ. */
   var MP_ICE = [
     { urls: "stun:stun.l.google.com:19302" },
-    { urls: "stun:global.stun.twilio.com:3478" }
+    { urls: "stun:global.stun.twilio.com:3478" },
+    // Umleitung des PeerJS-Dienstes, dieselbe wie in der Bibliothek selbst (Rift Rush nutzt sie schon).
+    { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }
   ];
+  /* Wer den Code verschickt, ist meist kurz in WhatsApp: sein Raum ist dann für ein paar Sekunden nicht erreichbar.
+     So lange sucht der Gast weiter, statt gleich aufzugeben. */
+  var GEDULD = 60000;
   var NETZ = "Dein Mitspieler ist da, aber eure Netze lassen keine direkte Verbindung zu. Geht beide ins gleiche WLAN, dann klappt es.";
   function startBroker() {
     try { return Number(localStorage.getItem("aban_broker")) === 1 ? 1 : 0; } catch (e) { return 0; }
@@ -61,7 +66,10 @@
      antwortet in unter 3 s. */
   var JOIN_TIMEOUT = 9000;
 
+  /* Einladung von der Spieleseite: …?gastgeber=ABCD öffnet den ersten Raum mit genau diesem Code. */
+  var vorgabe = (/[?&]gastgeber=([A-HJ-NP-Z]{4})(?:&|$)/.exec(location.search) || [])[1] || "";
   function makeCode() {
+    if (vorgabe) { var v = vorgabe; vorgabe = ""; return v; }
     var s = "";
     for (var i = 0; i < 4; i++) s += ALPHA[(Math.random() * ALPHA.length) | 0];
     return s;
@@ -170,6 +178,7 @@
     }
     function fail(msg) {
       if (byUs) return;
+      S.grund = msg; // für Spiele, die nur auf den Status hören
       clearTimeout(tmo); clearTimeout(rt);
       if (wd) { clearInterval(wd); wd = null; }
       S._setStatus("closed");
@@ -275,6 +284,24 @@
       if (!byUs) boot();
       return true;
     }
+    /* Gast: Raum noch nicht da. Nach kurzer Pause nochmals versuchen, abwechselnd bei beiden Vermittlern.
+       Ein Vermittler, der selbst nicht antwortet, fällt dabei weg. */
+    var stumm = [];
+    function weiterSuchen(vermittlerStumm) {
+      if (isHost || byUs || ever || !S._bis || Date.now() > S._bis) return false;
+      if (vermittlerStumm) stumm[S._broker] = true;
+      var naechster = pinned ? S._broker : (S._broker + 1) % MP_BROKERS.length;
+      if (stumm[naechster]) naechster = S._broker;
+      if (stumm[naechster]) return false;
+      clearTimeout(tmo);
+      dying = true;
+      main = fast = null;
+      try { peer.destroy(); } catch (e) {}
+      S._broker = naechster;
+      S._setStatus("suche");
+      tmo = setTimeout(function () { if (!byUs) boot(); }, 900);
+      return true;
+    }
     function boot() {
       dying = false;   /* neuer Peer darf wieder reconnecten */
       peer = new window.Peer(isHost ? pid(gameId, S.code) : undefined, mpPeerCfg(S._broker));
@@ -289,6 +316,7 @@
           if (!verlaengert) { verlaengert = true; tmo = setTimeout(frist, 6000); return; }
           S._netz = true; fail(NETZ); return;
         }
+        if (weiterSuchen(!angemeldet)) return;
         if (andererServer()) return;
         fail(isHost ? "Vermittlungs-Server antwortet nicht (" + MP_BROKERS.length + " versucht). Meist hilft: ~1 Minute warten und nochmal versuchen — der Gratis-Server bremst bei vielen Versuchen kurz hintereinander."
                     : "Raum " + S.code + " antwortet nicht — Code prüfen, dann nochmal.");
@@ -355,12 +383,13 @@
           fail("Raum-Code-Kollision — bitte nochmal versuchen."); return; /* 🩹 Schwarm-P3: nie still hängen bleiben */
         }
         if (t === "peer-unavailable") {
-          if (!isHost && !andererServer()) {
+          if (!isHost && !weiterSuchen(false) && !andererServer()) {
             S._nichtDa = true;
-            fail("Raum " + S.code + " nicht gefunden — Code prüfen!");
+            fail("Raum " + S.code + " ist nicht offen. Stimmt der Code? Der Gastgeber muss das Spiel offen haben.");
           }
         }
         else if (t === "network" || t === "server-error" || t === "socket-error" || t === "socket-closed") {
+          if (weiterSuchen(true)) return;
           if (andererServer()) return;
           fail("Kein Kontakt zum Vermittlungs-Server — Internet prüfen.");
         }
@@ -513,7 +542,8 @@
       if (FORCE_LOCAL) localEngine(S, gameId, true); else peerEngine(S, gameId, true);
       return S;
     },
-    join: function (gameId, code, broker) {
+    /* geduld: so viele Millisekunden weitersuchen, wenn der Raum noch nicht da ist. 0 = ein Versuch je Vermittler. */
+    join: function (gameId, code, broker, geduld) {
       code = String(code || "").toUpperCase().replace(/[^A-Z]/g, "");
       var S = mkSession("join", code);
       if (code.length !== 4) {
@@ -522,6 +552,8 @@
         S._rej(new Error("Der Code hat 4 Buchstaben — bitte prüfen."));
         return S;
       }
+      if (geduld === undefined) geduld = GEDULD;
+      S._bis = geduld ? Date.now() + geduld : 0;
       if (FORCE_LOCAL) localEngine(S, gameId, false); else peerEngine(S, gameId, false, false, broker);
       return S;
     },
@@ -647,7 +679,7 @@
       function goNext() { /* abwechselnd: Host des Public-Raums werden ↔ erneut beitreten (kleiner Zufalls-Delay gegen Race) */
         phase++;
         var next = (phase % 2 === 1) ? function () { wire(MP._hostFixed(gameId, room)); }
-                                     : function () { wire(MP.join(gameId, room)); };
+                                     : function () { wire(MP.join(gameId, room, undefined, 0)); };
         retryT = setTimeout(function () { if (!closedByUs) next(); }, 250 + ((Math.random() * 500) | 0)); /* B2: stornierbar */
       }
       function settle() { /* B3: ready-Promise endgültig settlen (idempotent — _rej nach _res ist no-op) */
@@ -676,7 +708,7 @@
           }, 0);
         }
       }
-      wire(MP.join(gameId, room)); // Phase 0: zuerst Beitreten versuchen
+      wire(MP.join(gameId, room, undefined, 0)); // Phase 0: zuerst Beitreten versuchen
       outer.close = function () { closedByUs = true; if (retryT) clearTimeout(retryT); if (inner) inner.close(); settle(); outer._setStatus("closed"); };
       return outer;
     }
@@ -773,7 +805,7 @@
     try { Object.defineProperty(outer, "_peer", { get: function () { return inner && inner._peer; } }); } catch (e) {}
     function drin(platz, mx) { ok = true; if (alt) { clearTimeout(alt); alt = null; } outer.platz = platz; if (mx) outer.max = mx; outer._setStatus("connected"); outer._res(outer); }
     function versuch() {
-      var sess = MP.join(slotGameId(gameId, k), code, broker); inner = sess;
+      var sess = MP.join(slotGameId(gameId, k), code, broker, k === 1 ? undefined : 9000); inner = sess;
       sess.onMessage(function (d) {
         if (inner !== sess) return;
         if (d && d.t === "__platz") { drin(k, d.max | 0); return; }
@@ -790,6 +822,7 @@
             return;
           }
           outer.ready.catch(function () {});
+          outer.grund = sess._voll ? "Der Raum ist voll (" + max + " Spieler)." : sess.grund;
           if (sess._voll) outer._rej(new Error("Der Raum ist voll (" + max + " Spieler)."));
           else sess.ready.then(function () { outer._rej(new Error("Verbindung beendet")); }, outer._rej);
           outer._setStatus("closed");
@@ -804,7 +837,8 @@
             if (!ok && k === 1) drin(1, 2);
             else sess.close();
           }, 6000);
-        } else if (s === "lost") { if (ok) outer._setStatus("lost"); }
+        } else if (s === "suche") { if (!ok) outer._setStatus("suche"); }
+        else if (s === "lost") { if (ok) outer._setStatus("lost"); }
       }
       sess.onStatus(st);
       sess.ready.catch(function () {});
