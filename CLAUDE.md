@@ -111,6 +111,7 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-24 («nein das nicht, das aus webseite weg», Antwort auf den Vorschlag, Neon Realm umzubauen; Zweig `claude/realm-weg`):** Neon Realm ist von der Webseite weg (Karte, Suche, Sitemap; die Adresse leitet zu `spiele.html`). Datei bleibt im Repo: `spiele-dev/WILDNIS-PARK-ARCHIV.md`. Keine neue Runde an diesem Spiel ohne Auftrag.
 **📌 2026-12-24 abends («die 2 autobrenn spiel sind zu viel links finde ich besser, kannst dubrechts löschen und links verbessern oder kombinieren»; Auslegung meine: Prisma Rallye bleibt, Coast Rush geht darin auf; Zweig `claude/spiele-online`):**
 - **Coast Rush gelöscht**, alte Adresse leitet zu `prisma-rallye.html`; Notiz und Rückweg `spiele-dev/COAST-RUSH-ARCHIV.md`. Damit zehn Online-Spiele statt elf.
 - **Prisma Rallye neu:** Gabelungen (grün Schild, violett Turbo) auf sieben Strecken, Flugringe hinter jeder Rampe, zweites Ding, Kombo, Sternjäger, Kart «Flitzer», Strecke «Küstenstrasse» (2,4 km), zwei Erfolge.

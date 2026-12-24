@@ -27,6 +27,13 @@ das ganze Spiel, umkehrbar wie die zwei anderen. Karte, Titelbild und Knopf auf 
 von `js/koop-wechsel.js`, das Muster in `js/arcade-team.js` und die Zeile in `sitemap.xml` sind weg, die Seite trägt
 `noindex`. Unter `/neon-dungeon.html` bleibt es spielbar, zu zweit nur noch mit Raumcode.
 
+## Neon Realm (seit 24.12.2026)
+
+Der Besitzer lehnte den Umbau ab: «nein das nicht, das aus webseite weg». Karte auf `spiele.html`, Zeile in
+`sitemap.xml` und Eintrag in `data/site-index.json` (Suche) sind weg. `/neon-realm.html` leitet zur Spieleseite
+(`_redirects`), ist also nicht mehr spielbar. Datei, Modelle und Titelbild bleiben im Repo. Zurückholen: diesen
+Commit rückgängig machen.
+
 ## Offene Punkte, falls es weitergeht
 
 | Spiel | Befund vom 22.12.2026 (gemessen) |
