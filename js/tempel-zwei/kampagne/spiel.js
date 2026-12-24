@@ -209,15 +209,17 @@
   var sendT = 0, snapT = 0;
   function senden(m, flott) { if (netz && verbunden) try { (flott && netz.sendFast ? netz.sendFast : netz.send).call(netz, m); } catch (e) {} }
   function schnapp(ev) { if (art === "online" && rolle === "host") senden({ k: "ev", l: ev, p: K.pack(st) }); }
+  /* leer: Raum öffnen oder Code; warte: Code zeigen; suche: Gast wartet; da: verbunden */ function lage(x) { $("online").dataset.lage = x; $("bAbbruch").hidden = x === "leer"; $("bAbbruch").textContent = x === "suche" ? "Abbrechen" : "Raum verlassen"; $("onlineText").textContent = x === "leer" ? "Jeder spielt am eigenen Gerät. Eine Figur trägt Feuer, die andere Wasser." : rolle === "guest" ? "Du bist Aqua und trägst das Wasser." : "Du bist Ember und trägst das Feuer."; }
   function status(t) { $("netzText").textContent = t; $("netz").textContent = t; }
-  function trenne() { if (netz) { var n = netz; netz = null; try { n.close(); } catch (e) {} } verbunden = false; rolle = null; art = "solo"; $("netz").hidden = true; $("raum").hidden = true; $("bRaum").hidden = false; }
+  function trenne() { if (netz) { var n = netz; netz = null; try { n.close(); } catch (e) {} } verbunden = false; rolle = null; art = "solo"; $("netz").hidden = true; $("raum").hidden = true; lage("leer"); }
   function haenge(s, r) {
     netz = s; rolle = r; art = "online"; var gespielt = false; if (s.ready && s.ready.catch) s.ready.catch(function () {});
     s.onStatus(function (x) {
-      if (netz !== s) return; if (x === "connected") { verbunden = gespielt = true; $("netz").hidden = true; status("Verbunden."); if (r === "host") { S.spiel("seal"); if (modus === "spiel" || modus === "pause-netz") senden({ k: "level", d: tagLauf ? { tag: heute() } : { n: nr }, p: K.pack(st) }); else { karte(); $("hKarte").textContent = "Verbunden. Wähl ein Level"; zeige("karte"); } } else { status("Verbunden. Der Gastgeber wählt das Level."); } }
+      if (netz !== s) return; if (x === "connected") { verbunden = gespielt = true; $("netz").hidden = true; $("raum").hidden = true; lage("da"); status("Verbunden. Weiter geht es auf der Karte."); if (r === "host") { S.spiel("seal"); if (modus === "spiel" || modus === "pause-netz") senden({ k: "level", d: tagLauf ? { tag: heute() } : { n: nr }, p: K.pack(st) }); else { karte(); $("hKarte").textContent = "Verbunden. Wähl ein Level"; zeige("karte"); } } else { status("Verbunden. Der Gastgeber wählt das Level."); } }
       else if (x === "lost") { verbunden = false; status("Verbindung unterbrochen, versuche es erneut."); $("netz").hidden = modus === "menue"; }
       else if (x === "closed" && r === "host" && modus === "spiel" && gespielt) { trenne(); document.body.classList.remove("zwei"); aktiv = 0; B.aktiv = 0; anzeige(true); melde("Dein Partner ist weg. Du spielst allein weiter und kannst die Figur wechseln.", 6); }
-      else if (x === "closed") { var da = modus !== "menue"; trenne(); if (da) menue("online"); $("netzText").textContent = "Die Verbindung wurde beendet. Prüf den Code oder öffne einen neuen Raum."; }
+      else if (x === "closed") { var da = modus !== "menue"; trenne(); if (da) menue("online"); $("netzText").textContent = gespielt ? "Dein Partner hat den Raum verlassen. Öffne einen neuen oder gib einen Code ein." : s.grund || "Das hat nicht geklappt. Öffne einen neuen Raum oder prüf den Code."; }
+      else if (x === "suche" && r === "guest") status("Ich suche Raum " + s.code + " … Dein Partner muss den Tempel offen haben.");
     });
     s.onMessage(function (m) { if (netz === s && m && m.k) empfang(m); });
   }
@@ -237,9 +239,11 @@
       else if (m.k === "zurueck") rueck(); else if (m.k === "neu") neu();
     }
   }
-  knopf("bRaum", function () { if (!window.MP) return; trenne(); var s = window.MP.host("tempelk1"); haenge(s, "host"); $("code").textContent = s.code; $("raum").hidden = false; $("bRaum").hidden = true; status("Schick den Code oder den Link. Sobald dein Partner da ist, geht es los."); var c = setInterval(function () { if (netz !== s) return clearInterval(c); $("code").textContent = s.code; }, 800); });
+  function raumAuf() { if (!window.MP) return; trenne(); var s = window.MP.host("tempelk1"); haenge(s, "host"); $("code").textContent = s.code; $("raum").hidden = false; lage("warte"); status("Warte auf deinen Partner. Lass dieses Fenster offen."); var c = setInterval(function () { if (netz !== s) return clearInterval(c); $("code").textContent = s.code; }, 800); }
+  knopf("bRaum", raumAuf);
   knopf("bLink", function () { var u = location.origin + "/tempel-kampagne.html?raum=" + $("code").textContent + (Q.get("mp") ? "&mp=" + Q.get("mp") : ""), f = function () { status("Link kopiert. Schick ihn deinem Partner."); }; if (navigator.share && grob) navigator.share({ title: "Tempel der Zwei", text: "Spiel mit mir!", url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(f, function () { status(u); }); else status(u); });
-  function beitreten(c) { c = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4); if (c.length !== 4) { status("Der Code hat vier Zeichen."); return; } trenne(); status("Verbinde mit " + c + "."); haenge(window.MP.join("tempelk1", c), "guest"); }
+  function beitreten(c) { c = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4); if (c.length !== 4) { status("Der Code hat vier Zeichen."); return; } trenne(); status("Verbinde mit Raum " + c + " …"); haenge(window.MP.join("tempelk1", c), "guest"); lage("suche"); }
+  knopf("bAbbruch", function () { trenne(); status(""); });
   $("beitritt").addEventListener("submit", function (e) { e.preventDefault(); S.wecken(); beitreten($("codeFeld").value); });
 
   /* ---------- Takt ---------- */
@@ -270,7 +274,7 @@
   }
   function groesse() { B.groesse(innerWidth, innerHeight); } addEventListener("resize", groesse); groesse();
   document.addEventListener("pointerdown", S.wecken, { once: false }); S.an(P.ton); kleiden(); menue();
-  if (Q.get("raum")) { zeige("online"); beitreten(Q.get("raum")); try { history.replaceState(null, "", location.pathname + (Q.get("mp") ? "?mp=" + Q.get("mp") : "")); } catch (e) {} }
+  if (Q.get("raum") || Q.get("gastgeber")) { zeige("online"); if (Q.get("gastgeber")) raumAuf(); else beitreten(Q.get("raum")); try { history.replaceState(null, "", location.pathname + (Q.get("mp") ? "?mp=" + Q.get("mp") : "")); } catch (e) {} }
   if (Q.get("level")) { nr = Math.max(0, D.level.findIndex(function (l) { return l.id === Q.get("level"); })); if (offen(nr)) brief(nr); }
   requestAnimationFrame(bild);
   window.__tk = { K: K, B: B, P: P, D: D, get L() { return L; }, get st() { return st; }, get modus() { return modus; }, get art() { return art; }, get bereit() { return bereit; }, set bereit(v) { bereit = v; }, set auto(f) { auto = f; }, get aktiv() { return ich(); }, rueck: rueck, get verbunden() { return verbunden; }, los: function (id) { nr = D.level.findIndex(function (l) { return l.id === id; }); tagLauf = null; los(D.level[nr]); }, tun: tun, wechsel: wechsel, tagDef: tagDef, setze: function (i, x, y) { var h = st.h[i]; h.x = x; h.y = y; h.safe = [x, y]; } };

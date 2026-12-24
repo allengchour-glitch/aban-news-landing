@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abannews.com/assets/tempel-zwei/cover-v1.webp">
-<link rel="stylesheet" href="/js/tempel-zwei/kampagne/stil.css?v=2">
-<script src="/js/arcade.js?v=2112c"></script>
+<link rel="stylesheet" href="/js/tempel-zwei/kampagne/stil.css?v=3">
+<script src="/js/arcade.js?v=2412"></script>
 </head>
 <body class="im-menue">
 <canvas id="c"></canvas>
@@ -59,7 +59,7 @@
       <button id="bSchrank" type="button">Schatzkammer<small id="schrankSub"></small></button>
       <button id="bTon" type="button">Ton<small id="tonSub"></small></button>
     </div>
-    <p class="fuss"><a href="/neon-zusammen.html?station=1">Zum Klassiker mit vier Kammern</a> · <a href="/spiele.html">Alle Spiele</a></p>
+    <p class="fuss"><a href="/neon-zusammen.html?station=1">Zum Klassiker mit vier Kammern</a> · <a href="/spiele.html">Alle Spiele</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
   </section>
 
   <section id="karte" class="blatt breit" hidden aria-labelledby="hKarte">
@@ -67,13 +67,14 @@
     <div id="welten"></div>
   </section>
 
-  <section id="online" class="blatt" hidden aria-labelledby="hOnline">
+  <section id="online" class="blatt" data-lage="leer" hidden aria-labelledby="hOnline">
     <header><h2 id="hOnline">Online zu zweit</h2><button class="zu" type="button">Schliessen</button></header>
-    <p>Du bist Ember, dein Gast ist Aqua. Dein Fortschritt zählt, dein Gast behält seine Sterne ebenfalls.</p>
-    <button id="bRaum" class="gross" type="button">Raum öffnen</button>
-    <div id="raum" hidden><span>Dein Code</span><strong id="code"></strong><button id="bLink" type="button">Link kopieren</button></div>
-    <form id="beitritt"><label for="codeFeld">Du hast einen Code?</label><div><input id="codeFeld" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button type="submit">Beitreten</button></div></form>
+    <p id="onlineText">Jeder spielt am eigenen Gerät. Eine Figur trägt Feuer, die andere Wasser.</p>
     <p id="netzText" role="status"></p>
+    <button id="bRaum" class="gross" type="button">Raum öffnen</button>
+    <div id="raum" hidden><span>Dein Code</span><strong id="code"></strong><button id="bLink" type="button">Link schicken</button></div>
+    <form id="beitritt"><label for="codeFeld">Du hast einen Code?</label><div><input id="codeFeld" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button type="submit">Beitreten</button></div></form>
+    <button id="bAbbruch" class="zu still" type="button" hidden>Raum verlassen</button>
   </section>
 
   <section id="schrank" class="blatt" hidden aria-labelledby="hSchrank">
@@ -116,14 +117,15 @@
 <script src="/js/vendor/three.min.js"></script>
 <script src="/js/vendor/GLTFLoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/arcade-net.js?v=2"></script>
+<script src="/js/mp.js?v=duo5"></script>
 <script src="/js/tempel-zwei/heroes.js"></script>
 <script src="/js/tempel-zwei/kampagne/kern.js?v=2"></script>
 <script src="/js/tempel-zwei/kampagne/level.js?v=1"></script>
 <script src="/js/tempel-zwei/kampagne/wege.js?v=2"></script>
 <script src="/js/tempel-zwei/kampagne/effekte.js?v=1"></script>
-<script src="/js/tempel-zwei/kampagne/buehne.js?v=4"></script>
+<script src="/js/tempel-zwei/kampagne/buehne.js?v=5"></script>
 <script src="/js/tempel-zwei/kampagne/klang.js?v=2"></script>
-<script src="/js/tempel-zwei/kampagne/spiel.js?v=3"></script>
+<script src="/js/tempel-zwei/kampagne/spiel.js?v=5"></script>
 </body>
 </html>

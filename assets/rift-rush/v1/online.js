@@ -445,6 +445,16 @@ const Room=(()=>{
   function invite(){
     const m=/^#raum=([a-z]{6})$/i.exec(location.hash);
     if(link||game)return;
+    const raum=/[?&]gastgeber=([A-HJ-NP-Z]{6})(?:&|$)/.test(location.search);
+    if(raum){
+      history.replaceState(history.state,'',location.pathname);
+      if(playerNames[0]&&navigator.onLine!==false){open('');return}
+      Party.open('','Gib deinen Namen ein und erstelle den Raum. Deine Einladung ist schon unterwegs.');return
+    }
+    if(m&&/[?&]sofort=1/.test(location.search)&&playerNames[0]){
+      history.replaceState(history.state,'',location.pathname);
+      open(m[1].toUpperCase());return
+    }
     if(m){Party.invitation(m[1].toUpperCase());return}
     if(location.hash!=='#online'&&!/^#raum=/i.test(location.hash))return;
     const invalid=location.hash!=='#online';

@@ -27,6 +27,18 @@ Wer allein spielen will, tippt im Fenster «Lieber allein spielen» an.
 `lebenspfad`, `traumhaus`, `flug`, `survivor`, `tempel`, `zusammen`, `minis` und jeder Name aus
 `js/minispiele-mix/catalog.js`. Die Startkarten der Spiele verlinken so.
 
+## Profil, Online-Liste und Einladungen
+
+| Datei | Aufgabe |
+| --- | --- |
+| `js/arcade-hub.js`, `assets/arcade/hub.css` | Anmeldung, Liste, Fenster zum Einladen auf `spiele.html` |
+| `js/arcade-presence.js` | meldet das Gerät, holt die Post, zeigt Einladungen in jedem Spiel (`window.AbanOnline`) |
+| `functions/api/arcade-online.js` | Liste (5 Minuten) und Post (3 Minuten) im KV-Speicher |
+
+- Profile liegen in `abanProfile` nur im Browser. Spielstände wechseln beim Profilwechsel nicht mit.
+- `AbanOnline.SPIELE` nennt je Spiel Seite, Höchstzahl und Codelänge. `?gastgeber=CODE` öffnet genau diesen Raum, `?raum=CODE` tritt bei (Coast Rush und Rift Rush: `?sofort=1#raum=CODE`). Traumhaus und Minispiele laufen über den Team-Link.
+- Freien Text zwischen Spielern gibt es absichtlich nicht: nur Winken, Einladen und feste Antworten.
+
 ## Ein neues Spiel aufnehmen
 
 - In `games` in `js/koop-wechsel.js` eintragen: Titel, Knopf «Raum öffnen», Codefeld, Knopf oder Formular
@@ -100,6 +112,8 @@ DNS-Dienste nennen `192.0.2.1`). Ersatz ist **Cloudflare Realtime TURN**, Ja des
   0,7 s verbunden und ein Spiel gestartet, ohne Zugang keine Verbindung. **Ungemessen:** Cloudflare selbst und zwei echte Handys.
 
 ## Prüfen
+
+`node einladung-test.cjs [seite|<spiel>|spaet:<spiel>]` prüft Anmeldung, Liste und Einladungen. Einzeln aufrufen: jedes Spiel braucht 10 bis 50 Sekunden.
 
 ```
 export PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright   # nur in der Cloud-Sitzung nötig

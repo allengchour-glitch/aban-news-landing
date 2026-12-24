@@ -179,7 +179,7 @@ html,body{height:100%;overflow:hidden;background:linear-gradient(180deg,#6ec8f5,
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 </style>
 <link rel="stylesheet" href="/css/lebenspfad.css?v=1676a2875fb1">
-<script src="/js/arcade.js?v=2212"></script>
+<script src="/js/arcade.js?v=2412"></script>
 <link rel="stylesheet" href="/assets/arcade/entry.css?v=85f858bed1eb">
 </head>
 <body>
@@ -361,7 +361,7 @@ window.LP_EVENTS=[[{"t":"Der neue Spielplatz","x":"Ein brandneuer Spielplatz wir
 <script src="/js/lebenspfad/character-art.js?v=3c10a135efe5"></script>
 <script src="/js/vendor/RGBELoader.js"></script>
 <script src="/js/vendor/peerjs.min.js"></script>
-<script src="/js/mp.js?v=duo4"></script>
+<script src="/js/mp.js?v=duo5"></script>
 <script src="/js/minispiele-mix/catalog.js?v=10ac4388224f"></script>
 <script src="/js/koop-wechsel.js?v=5"></script>
 <script src="/js/arcade-net.js?v=2"></script>
@@ -3782,6 +3782,7 @@ function netHostBoot(){ // ID-Kollision (unavailable-id) -> neuen Code würfeln 
      denselben gefunden. Jetzt gibt es einen Vorrat (LP_PUBLIC); ist einer belegt,
      rutscht der Host auf den naechsten. */
   if(NET.pubWanted){NET.code=NET.pubCode||LP_PUBLIC[0];}
+  else if(NET.vorgabe){NET.code=NET.vorgabe;NET.vorgabe="";} /* Einladung von der Spieleseite */
   else{NET.code="";var A="ABCDEFGHJKLMNPQRSTUVWXYZ";for(var i=0;i<4;i++)NET.code+=A[(Math.random()*A.length)|0];}
   try{NET.peer=new Peer(netRoomId(NET.code),peerCfg());}catch(e){netStatus("Online-Modul-Fehler — Seite neu laden.","#e05a5a");netHostReset();return;}
   var peer=NET.peer;netWatch(peer);
@@ -4041,7 +4042,7 @@ document.getElementById("netJoinBtn").onclick=function(){
   NET.peer.on("call",voiceAnswer); /* 🎙️ eingehende Voice-Anrufe annehmen */
   // 🔁 Beitritt mit Wiederholung: der Gratis-Broker ist manchmal träge, oder der Host lädt noch —
   // ein einzelnes "peer-unavailable" heisst NICHT, dass der Raum weg ist. Bis zu 5 Versuche.
-  var attempt=0,MAXTRY=NET.quick?2:5;
+  var attempt=0,MAXTRY=NET.quick?2:6;
   function tryConnect(){
     if(opened||NET.peer!==peer||peer.destroyed)return;
     var old=NET.conns[0];NET.conns=[];if(old)try{old.close();}catch(e){}
@@ -4132,6 +4133,14 @@ function netShareWhatsApp(){ /* 💬 direkt WhatsApp öffnen mit vorformuliertem
       var nb=document.getElementById("netBox");if(nb)nb.scrollIntoView({block:"center"});
       document.getElementById("netJoinBtn").click();
       try{var u=new URL(location.href);u.searchParams.delete("raum");u.searchParams.delete("server");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}} // Neuladen tritt nicht ungewollt erneut bei
+    else if(tries>40)clearInterval(iv);},250);})();
+// Einladung von der Spieleseite: ?gastgeber=CODE öffnet den Raum mit genau diesem Code
+(function(){var m=location.search.match(/[?&]gastgeber=([A-HJ-NP-Z]{4})(?:&|$)/);if(!m)return;
+  var tries=0,iv=setInterval(function(){tries++;var hb=document.getElementById("netHostBtn");
+    if(typeof Peer!=="undefined"&&hb){clearInterval(iv);NET.vorgabe=m[1];
+      var nb=document.getElementById("netBox");if(nb)nb.scrollIntoView({block:"center"});
+      hb.click();
+      try{history.replaceState(null,"",location.pathname);}catch(e){}}
     else if(tries>40)clearInterval(iv);},250);})();
 // 🌍 STATISCHER Direkt-Koop-Link: /lebenspfad.html?quick=1 (oder ?coop=1) -> startet sofort 1-Tipp-Quick-Play,
 //    kein Hosten/Code nötig. Ein Link, beide tippen drauf, beide landen im selben offenen Raum.

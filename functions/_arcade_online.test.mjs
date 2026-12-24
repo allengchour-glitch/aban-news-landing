@@ -1,0 +1,70 @@
+// node functions/_arcade_online.test.mjs  (ohne Netz, ohne Abhängigkeiten)
+import assert from "node:assert/strict";
+import { onRequest } from "./api/arcade-online.js";
+
+class KV { // wie Cloudflare KV, wahlweise mit blindem Fleck für einen anderen Standort
+  constructor() { this.m = new Map(); this.blind = false; }
+  async put(k, v, o = {}) { this.m.set(k, { v, metadata: o.metadata, ttl: o.expirationTtl }); }
+  async get(k, art) { const e = this.blind ? null : this.m.get(k); return e ? art === "json" ? JSON.parse(e.v) : e.v : null; }
+  async delete(k) { this.m.delete(k); }
+  async list({ prefix }) { return { list_complete: true, keys: this.blind ? [] : [...this.m].filter(([k]) => k.startsWith(prefix)).map(([name, e]) => ({ name, metadata: e.metadata })) }; }
+}
+class Lager { constructor() { this.m = new Map(); } async match(r) { return this.m.get(r.url)?.clone(); } async put(r, a) { this.m.set(r.url, a.clone()); } }
+const kv = new KV(); let ip = "1.1.1.1", zeit = 1.8e12;
+Date.now = () => zeit;
+const setzeLager = (l) => Object.defineProperty(globalThis, "caches", { configurable: true, value: l ? { default: l } : undefined });
+setzeLager(new Lager());
+async function ruf(body, { env = { RIFT_KV: kv }, kopf = {}, methode = "POST" } = {}) {
+  const r = await onRequest({ env, request: new Request("https://x.test/api/arcade-online", { method: methode, duplex: "half",
+    headers: { "Origin": "https://x.test", "Content-Type": "application/json", "CF-Connecting-IP": ip, ...kopf }, body: methode === "POST" ? typeof body === "string" ? body : JSON.stringify(body) : undefined }) });
+  return { s: r.status, ...(await r.json()) };
+}
+const T = (z) => z.repeat(64), A = T("a"), B = T("b"), C = T("c");
+let n = 0; const ok = (b, t) => { n++; assert.ok(b, t); }, gleich = (a, b, t) => { n++; assert.deepEqual(a, b, t); };
+
+// Zugang
+gleich((await ruf({ action: "list" }, { methode: "GET" })).s, 405);
+gleich((await ruf({ action: "list" }, { kopf: { Origin: "https://fremd.test" } })).s, 403);
+gleich((await ruf({ action: "list" }, { env: {} })).s, 503);
+gleich((await ruf("{" )).s, 400);
+gleich((await ruf("x".repeat(600))).s, 413);
+for (const f of [{ action: "constructor", token: A }, { action: "join", token: "kurz", name: "Mia" }, { action: "join", token: A, name: "<b>" }, { action: "join", token: A, name: " " }, { action: "holen" },
+  { action: "join", token: A, name: "Mia", spiel: "../x" }]) gleich((await ruf(f)).s, 400, JSON.stringify(f));
+
+// Anwesenheit
+const a = await ruf({ action: "join", token: A, name: "Mia", bild: 7 }), b = await ruf({ action: "join", token: B, name: "Tom", bild: 99, spiel: "wacht" });
+ok(/^[0-9a-f]{16}$/.test(a.id) && a.id !== b.id);
+let l = (await ruf({ action: "list", token: A })).players;
+gleich(l.map(p => [p.name, p.self, p.bild, p.spiel]), [["Mia", true, 7, ""], ["Tom", false, 0, "wacht"]]);
+ok(!JSON.stringify(l).includes(A) && !JSON.stringify([...kv.m]).includes(A), "Der geheime Schlüssel bleibt geheim");
+await ruf({ action: "join", token: C, name: "Eva" });
+ok((await ruf({ action: "list" })).players.some(p => p.name === "Eva"), "Neue stehen sofort da, auch mit gemerkter Liste");
+
+// Post
+const p = { action: "post", token: A, name: "Mia", bild: 7, an: b.id };
+gleich((await ruf({ ...p, art: "einladung", spiel: "wacht", raum: "ABCD" })).s, 200);
+let post = (await ruf({ action: "holen", token: B })).post;
+gleich([post.length, post[0].name, post[0].art, post[0].spiel, post[0].raum, post[0].von], [1, "Mia", "einladung", "wacht", "ABCD", a.id]);
+gleich((await ruf({ action: "holen", token: C })).post, [], "Post geht nur an den Empfänger");
+await ruf({ ...p, art: "einladung", spiel: "coast", raum: "ABCDEF" }); await ruf({ ...p, art: "gruss" });
+post = (await ruf({ action: "holen", token: B })).post;
+gleich(post.map(x => [x.art, x.raum]), [["einladung", "ABCDEF"], ["gruss", ""]], "Neue Einladung ersetzt die alte");
+for (const f of [{ art: "text" }, { art: "einladung", spiel: "wacht" }, { art: "einladung", raum: "ABCD" }, { art: "gruss", raum: "<x>" }, { art: "gruss", an: "x" }, { art: "gruss", an: a.id }, { art: "gruss", name: "a\u200bb" }])
+  gleich((await ruf({ ...p, ...f })).s, 400, JSON.stringify(f));
+// Anderer Standort: der Zwischenspeicher fehlt, KV liefert
+setzeLager(new Lager()); gleich((await ruf({ action: "holen", token: B })).post.length, 2);
+gleich((await ruf({ action: "list" })).players.length, 3);
+// Gleicher Standort: KV hinkt nach, der Zwischenspeicher liefert
+kv.blind = true; await ruf({ ...p, art: "gleich" }); ok((await ruf({ action: "holen", token: B })).post.some(x => x.art === "gleich")); kv.blind = false;
+// Ohne Zwischenspeicher geht es auch
+setzeLager(null); gleich((await ruf({ action: "list" })).players.length, 3);
+// Abmelden und ablaufen
+setzeLager(new Lager()); await ruf({ action: "list" }); await ruf({ action: "leave", token: C });
+ok(!(await ruf({ action: "list" })).players.some(x => x.name === "Eva"), "Abgemeldet ist sofort weg");
+zeit += 181e3; gleich((await ruf({ action: "holen", token: B })).post, []);
+zeit += 120e3; gleich((await ruf({ action: "list" })).players, []);
+for (const [k, e] of kv.m) ok(e.ttl >= 60 && e.ttl <= 300, k);
+// Bremse
+ip = "2.2.2.2"; zeit += 60e3; let s = 200, i = 0; while (s === 200 && i++ < 60) s = (await ruf({ ...p, art: "gruss" })).s; gleich([s, i], [429, 26]);
+ip = "3.3.3.3"; gleich((await ruf({ action: "list" })).s, 200);
+console.log("arcade-online: " + n + " Prüfungen grün");

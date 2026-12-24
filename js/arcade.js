@@ -9,7 +9,7 @@
   if (global === global.parent && lsGet("arcadeVisibleV1") &&
       !document.querySelector('script[src^="/js/arcade-presence.js"]')) {
     var presence = document.createElement("script");
-    presence.src = "/js/arcade-presence.js?v=2";
+    presence.src = "/js/arcade-presence.js?v=3";
     document.head.appendChild(presence);
   }
 

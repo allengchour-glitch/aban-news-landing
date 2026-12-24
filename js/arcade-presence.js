@@ -1,147 +1,228 @@
+/* Wer ist online, Einladungen und Grüsse. Läuft auf der Spieleseite und, wenn man online sichtbar ist, auch in den
+   Spielen. Gesendet wird nur, was auf der Spieleseite freigegeben wurde: Spielname, Figur und welches Spiel offen ist.
+   Freien Text gibt es nicht. Gegenstelle: functions/api/arcade-online.js. Oberfläche: js/arcade-hub.js */
 (() => {
   "use strict";
-  if (window.parent !== window || window.arcadePresenceLoaded) return;
+  if (window.parent !== window || window.AbanOnline) return;
   window.arcadePresenceLoaded = true;
-  const key = "arcadeVisibleV1";
-  const el = id => document.getElementById(id);
-  const hub = el("profileDialog");
-  const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  function visible() {
-    try { return JSON.parse(read(key)); } catch { return null; }
-  }
-  function nickname() {
-    return window.AbanArcade?.profile().name ?? read("ns_name") ?? "";
-  }
-  function paint() {
-    if (!hub) return;
-    const name = nickname();
-    const shared = visible();
-    el("playerName").textContent = name || "Namen wählen";
-    el("playerIcon").textContent = Array.from(name)[0]?.toUpperCase() || "✦";
-    el("playerHint").textContent = shared ? (shared.name === name ? "Mein Profil · online sichtbar" : "Sichtbar als " + shared.name) : "Mein Profil";
-  }
-  async function api(action, token, name) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
+  const SICHTBAR = "arcadeVisibleV1", // {token, name, bild, spiel, time}: nur vorhanden, wenn man online sichtbar ist
+    GELESEN = "arcadePostGelesen",
+    STUMM = "arcadeStumm";
+  const BUCHSTABEN = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  // n Name, p Seite, max Spieler, c Länge des Raumcodes, t: läuft über den Zweierlink der Spieleseite
+  const SPIELE = {
+    wacht: { n: "Nexus-Wacht", p: "/nexus-wacht.html", max: 4, c: 4 },
+    rallye: { n: "Prisma Rallye", p: "/prisma-rallye.html", max: 4, c: 4 },
+    jump: { n: "Neon Jump", p: "/neon-jump-kampagne.html", max: 4, c: 4 },
+    tempel: { n: "Tempel der Zwei", p: "/tempel-kampagne.html", max: 2, c: 4 },
+    coast: { n: "Coast Rush", p: "/coast-rush.html", max: 8, c: 6 },
+    rift: { n: "Rift Rush", p: "/rift-rush.html", max: 4, c: 6 },
+    lebenspfad: { n: "Lebenspfad", p: "/lebenspfad.html", max: 4, c: 4 },
+    flug: { n: "Aether Run", p: "/neon-flug.html", max: 2, c: 4 },
+    survivor: { n: "Neon Survivor", p: "/neon-survivor.html", max: 2, c: 4 },
+    traumhaus: { n: "Traumhaus", p: "/traumhaus.html", max: 2, t: 1 },
+    minis: { n: "Mix Arena", p: "/minispiele/", max: 2, t: 1 },
+  };
+  const lies = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const leg = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+  const sichtbar = () => { const s = lies(SICHTBAR); return s && /^[0-9a-f]{64}$/.test(s.token) && s.name ? s : null; };
+  const ort = location.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "");
+  const hub = ort === "/spiele";
+  const hier = Object.keys(SPIELE).find((k) => { const p = SPIELE[k].p.replace(/\.html$/, "").replace(/\/$/, ""); return p === ort || (k === "minis" && ort.startsWith(p + "/")); }) || "";
+
+  async function ruf(action, mehr) {
+    const s = sichtbar(), ab = new AbortController(), uhr = setTimeout(() => ab.abort(), 9000);
     try {
-      const res = await fetch("/api/arcade-online", {
-        method:"POST", headers:{"Content-Type":"application/json"},
-        cache:"no-store", signal:controller.signal, body:JSON.stringify({action,token,name})
+      const r = await fetch("/api/arcade-online", {
+        method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: ab.signal,
+        body: JSON.stringify({ action, token: s?.token, ...mehr }),
       });
-      if (!res.ok) throw new Error("Arcade offline");
-      return await res.json();
-    } finally { clearTimeout(timer); }
+      if (!r.ok) throw Object.assign(new Error("offline"), { status: r.status });
+      return await r.json();
+    } finally { clearTimeout(uhr); }
   }
-  function show(players) {
-    // Solange niemand da ist, braucht es die Liste nicht.
-    if (!players?.length && !visible()) {
-      el("rosterBtn").hidden = el("roster").hidden = true;
-      return;
+
+  /* ---------- Takt: anmelden, Liste, Post ---------- */
+  let uhr, dran = false, listeUm = 0, tatUm = Date.now(), fehler = 0;
+  const A = {
+    SPIELE, leute: null, gestoert: false, hier,
+    get sichtbar() { return !!sichtbar(); },
+    // Räume: der Code entsteht hier, damit Einladung und Raum zusammenpassen.
+    raum: (spiel) => Array.from(crypto.getRandomValues(new Uint32Array(SPIELE[spiel].c)), (n) => BUCHSTABEN[n % BUCHSTABEN.length]).join(""),
+    adresse(spiel, raum, gast, von) {
+      const s = SPIELE[spiel];
+      if (s.t) return "/spiele.html#mit=" + raum + (von ? "&von=" + encodeURIComponent(von) : "") + "&zu=" + spiel;
+      if (!gast) return s.p + "?gastgeber=" + raum;
+      return s.c === 6 ? s.p + "?sofort=1#raum=" + raum : s.p + "?raum=" + raum;
+    },
+    async anmelden(name, bild) {
+      const alt = sichtbar();
+      const token = alt?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
+      await ruf("join", { token, name, bild, spiel: hier });
+      if (!leg(SICHTBAR, { token, name, bild, spiel: hier, time: Date.now() })) throw new Error("speicher");
+      listeUm = 0;
+      takt();
+    },
+    async abmelden() {
+      const s = sichtbar();
+      leg(SICHTBAR, null);
+      melde();
+      if (s) await ruf("leave", { token: s.token }).catch(() => {});
+      listeUm = 0;
+      takt();
+    },
+    async sende(an, art, spiel, raum) {
+      const s = sichtbar();
+      if (!s) throw new Error("nicht online");
+      await ruf("post", { an, art, name: s.name, bild: s.bild, spiel, raum });
+    },
+    stumm(person) {
+      leg(STUMM, [...(lies(STUMM) || []).filter((p) => p.id !== person.id), { id: person.id, name: person.name }].slice(-50));
+      A.leute = A.leute?.filter((p) => p.id !== person.id);
+      melde();
+    },
+    stumme: () => lies(STUMM) || [],
+    laut: (id) => { leg(STUMM, A.stumme().filter((p) => p.id !== id)); listeUm = 0; takt(); },
+    auffrischen: () => { listeUm = 0; takt(); },
+    gesicht, zettel,
+  };
+  A.heim = () => kasten?.heim(); // nach dem Öffnen eines Fensters
+  window.AbanOnline = A;
+  const melde = () => dispatchEvent(new Event("arcade-leute"));
+
+  async function takt() {
+    clearTimeout(uhr);
+    if (document.hidden || dran) return;
+    const s = sichtbar();
+    if (!s && !hub) return;
+    dran = true;
+    const jetzt = Date.now();
+    try {
+      // Lebenszeichen alle zwei Minuten und beim Wechsel in ein anderes Spiel.
+      if (s && (Math.abs(jetzt - s.time) > 120000 || s.spiel !== hier)) {
+        await ruf("join", { name: s.name, bild: s.bild, spiel: hier });
+        const neu = sichtbar();
+        if (neu?.token === s.token) leg(SICHTBAR, { ...neu, spiel: hier, time: jetzt });
+      }
+      if (hub && jetzt - listeUm > 14000) {
+        const weg = new Set(A.stumme().map((p) => p.id));
+        A.leute = (await ruf("list")).players.filter((p) => !weg.has(p.id));
+        listeUm = Date.now();
+        melde();
+      }
+      if (s) for (const b of (await ruf("holen")).post) empfang(b);
+      fehler = 0;
+      if (A.gestoert) { A.gestoert = false; melde(); }
+    } catch {
+      fehler++;
+      if (hub && !A.gestoert) { A.gestoert = true; melde(); }
     }
-    el("rosterBtn").hidden = false;
-    const count = el("playerCount");
-    count.textContent = players ? players.length + " online" : "Keine Daten";
-    count.classList.toggle("live", !!players?.length);
-    const list = el("onlineNames");
-    list.replaceChildren();
-    if (!players?.length) {
-      list.textContent = players ? "Gerade ist niemand sichtbar." : "Verbindung unterbrochen. Wir versuchen es erneut.";
-      return;
-    }
-    for (const player of players.sort((a,b) => b.self - a.self || a.name.localeCompare(b.name,"de"))) {
-      const li = document.createElement("li");
-      li.textContent = player.name + (player.self ? " · Du" : "");
-      list.append(li);
+    dran = false;
+    const ruhig = Date.now() - tatUm > 600000;
+    uhr = setTimeout(takt, fehler ? Math.min(60000, 5000 * 2 ** fehler) : ruhig ? 30000 : hub ? 5000 : 9000);
+  }
+  for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { tatUm = Date.now(); }, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) takt(); });
+  addEventListener("online", () => { fehler = 0; takt(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) takt(); });
+  addEventListener("storage", (e) => { if (e.key === SICHTBAR) A.auffrischen(); });
+
+  /* ---------- Post ---------- */
+  function empfang(b) {
+    const alt = lies(GELESEN) || [];
+    if (!b || alt.includes(b.id) || A.stumme().some((p) => p.id === b.von)) return;
+    leg(GELESEN, [...alt, b.id].slice(-60));
+    const s = SPIELE[b.spiel], von = { id: b.von, name: b.name };
+    const antwort = (art) => A.sende(b.von, art, b.spiel || undefined).catch(() => {});
+    if (b.art === "einladung" && s) {
+      zettel({
+        bild: b.bild, titel: b.name + " lädt dich ein", text: s.n, bleibt: 180000 - (Date.now() - b.zeit), stumm: von,
+        knoepfe: [
+          ["Mitspielen", async () => {
+            // Die Antwort darf den Start nicht aufhalten.
+            await Promise.race([antwort("ja"), new Promise((r) => setTimeout(r, 1200))]);
+            const ziel = A.adresse(b.spiel, b.raum, true, b.name);
+            if (s.t && hub) location.hash = ziel.split("#")[1];
+            else location.href = ziel;
+          }, 1],
+          ["Gleich", () => antwort("gleich")],
+          ["Nein", () => antwort("nein")],
+        ],
+      });
+    } else if (b.art === "gruss") {
+      zettel({ bild: b.bild, titel: b.name + " winkt dir", stumm: von, knoepfe: [["Zurückwinken", () => antwort("gruss"), 1]] });
+    } else {
+      const t = { ja: " kommt dazu", nein: " hat gerade keine Zeit", gleich: " kommt gleich" }[b.art];
+      if (t) zettel({ bild: b.bild, titel: b.name + t, text: s?.n });
     }
   }
 
-  // Eine Freigabe pro Browser. In Spielen geänderte Namen bleiben bis zur Bestätigung privat.
-  let timer, generation = 0, saving = false;
-  async function refresh() {
-    clearTimeout(timer);
-    const id = ++generation;
-    paint();
-    if (document.hidden || saving) return;
-    const shared = visible();
-    if (!hub && !shared) return;
-    try {
-      if (shared && Date.now() - shared.time >= 55000) {
-        await api("join", shared.token, shared.name);
-        if (visible()?.token === shared.token && visible().time === shared.time) {
-          shared.time = Date.now();
-          localStorage.setItem(key, JSON.stringify(shared));
-        }
-      }
-      if (hub) {
-        const {players} = await api("list", shared?.token);
-        if (id === generation) show(players);
-      }
-    } catch {
-      if (hub && id === generation) show(null);
-    }
-    if (id === generation) timer = setTimeout(refresh, hub && !el("roster").hidden ? 15000 : 30000);
+  /* ---------- Zettel oben im Bild, in eigenem Schatten, damit kein Spiel ihn verformt ---------- */
+  function gesicht(bild) {
+    const i = document.createElement("i");
+    i.className = "gesicht";
+    i.setAttribute("aria-hidden", "true");
+    i.style.backgroundPosition = ((bild | 0) % 6) * 20 + "% " + (((bild | 0) / 6) | 0) * 33.3333 + "%";
+    return i;
   }
-  if (hub) {
-    const input = el("profileInput");
-    const error = el("profileError");
-    el("pName").onclick = () => {
-      input.value = nickname();
-      el("profileShare").checked = !!visible();
-      error.textContent = "";
-      hub.showModal();
-      input.select();
-    };
-    el("closeProfile").onclick = () => hub.close();
-    el("rosterBtn").onclick = () => {
-      const panel = el("roster");
-      panel.hidden = !panel.hidden;
-      el("rosterBtn").setAttribute("aria-expanded",String(!panel.hidden));
-      if (!panel.hidden) refresh();
-    };
-    async function save(online) {
-      if (saving) return;
-      const name = input.value.replace(/[<>&"'`\p{Cc}\p{Cf}]/gu,"").trim();
-      if (!name && online) {
-        error.textContent = "Wähle zuerst einen Spielnamen.";
-        input.focus();
-        return;
-      }
-      saving = true;
-      ++generation;
-      el("profileSave").disabled = true;
-      error.textContent = "";
-      const old = visible();
-      try {
-        AbanArcade.setName(name);
-        if (AbanArcade.profile().name !== name) throw new Error("storage");
-        if (online) {
-          const token = old?.token || Array.from(crypto.getRandomValues(new Uint8Array(32)),
-            n => n.toString(16).padStart(2,"0")).join("");
-          await api("join",token,name);
-          localStorage.setItem(key,JSON.stringify({token,name,time:Date.now()}));
-        } else {
-          localStorage.removeItem(key);
-          if (old) await api("leave",old.token);
-        }
-        hub.close();
-      } catch (e) {
-        error.textContent = e.message === "storage" ? "Dein Browser blockiert den Profilspeicher." :
-          online ? "Online-Anmeldung fehlgeschlagen. Bitte erneut versuchen." :
-          "Deine Freigabe ist aus. Der Eintrag läuft nach zwei Minuten ab.";
-      } finally {
-        saving = false;
-        el("profileSave").disabled = false;
-        refresh();
-      }
+  let kasten;
+  function zettel({ bild, titel, text, knoepfe = [], bleibt = 7000, stumm }) {
+    if (bleibt < 1000) return;
+    if (!kasten) {
+      const wirt = document.createElement("div");
+      wirt.id = "arcadePost";
+      wirt.style.cssText = "position:fixed;z-index:2147483000;top:0;left:0;right:0;pointer-events:none";
+      const schatten = wirt.attachShadow({ mode: "open" });
+      schatten.innerHTML = '<div id="k" role="status"></div>';
+      // Als Objekt statt als <style>: einige Spiele verbieten eingebettete Stile (_headers).
+      const stil = new CSSStyleSheet();
+      stil.replaceSync(`
+        #k{display:grid;gap:8px;justify-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0}
+        .z{pointer-events:auto;box-sizing:border-box;width:min(400px,100%);display:grid;grid-template-columns:52px 1fr auto;gap:2px 12px;align-items:center;padding:10px 12px 12px;border:3px solid #0d0620;border-radius:20px;background:#fffdf8;color:#1a0f33;box-shadow:0 6px 0 #0d0620,0 14px 30px #0008;font:600 15px/1.3 "Baloo 2",system-ui,sans-serif;animation:r .3s cubic-bezier(.2,1.3,.4,1)}
+        @keyframes r{from{transform:translateY(-70px);opacity:0}}
+        .gesicht{width:52px;height:52px;border-radius:14px;border:2.5px solid #0d0620;box-sizing:border-box;background:url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%}
+        b{display:block;font-size:17.5px;line-height:1.2;overflow-wrap:anywhere}span{color:#5b4a7a}
+        .r{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+        button{font:700 15.5px/1 "Baloo 2",system-ui,sans-serif;color:#2b1752;min-height:44px;padding:0 15px;border:2.5px solid #0d0620;border-radius:13px;background:#eadfff;cursor:pointer}
+        button.h{background:#ffd84a;color:#2c1503;flex:1}button:hover{filter:brightness(1.05)}button:active{transform:translateY(2px)}
+        button.x{border:0;background:none;min-width:44px;padding:0;font-size:24px;align-self:start;margin:-6px -8px 0 0}
+        button.s{border:0;background:none;color:#6d5a91;text-decoration:underline;padding:0 4px;font-size:14px}
+        button:focus-visible{outline:3px solid #7a3cff;outline-offset:2px}
+        @media(prefers-reduced-motion:reduce){.z{animation:none}}`);
+      schatten.adoptedStyleSheets = [stil];
+      kasten = schatten.getElementById("k");
+      // Ein offenes Fenster (dialog) sperrt alles ausserhalb: dann gehört der Zettel hinein.
+      kasten.heim = () => (document.querySelector("dialog[open]") || document.body).append(wirt);
+      document.addEventListener("close", () => kasten.heim(), true);
     }
-    el("profileForm").onsubmit = e => { e.preventDefault(); save(el("profileShare").checked); };
+    kasten.heim();
+    const z = document.createElement("div"), weg = () => { clearTimeout(ende); z.remove(); };
+    const ende = setTimeout(() => z.remove(), bleibt);
+    z.className = "z";
+    const worte = document.createElement("div"), b = document.createElement("b"), sp = document.createElement("span");
+    b.textContent = titel; sp.textContent = text || "";
+    worte.append(b, sp);
+    const knopf = (t, tun, k) => {
+      const e = document.createElement("button");
+      e.type = "button"; e.textContent = t; e.className = k || "";
+      e.onclick = () => { weg(); tun?.(); };
+      return e;
+    };
+    const x = knopf("×", null, "x");
+    x.setAttribute("aria-label", "Schliessen");
+    z.append(gesicht(bild), worte, x);
+    if (knoepfe.length) {
+      const r = document.createElement("div");
+      r.className = "r";
+      r.append(...knoepfe.map(([t, tun, haupt]) => knopf(t, tun, haupt ? "h" : "")));
+      if (stumm) r.append(knopf("Stumm", () => A.stumm(stumm), "s"));
+      z.append(r);
+    }
+    // Spiele hören auf Tasten und Berührungen im ganzen Fenster: hier nicht.
+    for (const e of ["pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "keydown", "keyup", "click"]) z.addEventListener(e, (v) => v.stopPropagation());
+    kasten.prepend(z);
+    while (kasten.children.length > 3) kasten.lastChild.remove();
+    return weg;
   }
-  window.addEventListener("storage", e => {
-    if (!e.key || e.key === key || e.key === "abanArcade") refresh();
-  });
-  window.addEventListener("arcade-name",paint);
-  document.addEventListener("visibilitychange",refresh);
-  window.addEventListener("online",refresh);
-  window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
-  refresh();
+  takt();
 })();

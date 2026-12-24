@@ -2,7 +2,7 @@
    Strategie: HTML/Navigation = network-first (Spiele bleiben aktuell, wir deployen oft),
    statische Assets (js/vendor, models, icons, audio) = stale-while-revalidate,
    Offline-Fallback auf die zuletzt gecachte Seite bzw. den App-Hub. */
-var VERSION = "aban-arcade-v2";
+var VERSION = "aban-arcade-v3";
 var SHELL = [
   "/spiele.html",
   "/js/arcade.js",

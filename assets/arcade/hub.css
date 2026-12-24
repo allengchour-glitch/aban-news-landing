@@ -1,0 +1,183 @@
+/* Spieleseite: gleiche Schriften, Farben und Tuschelinien wie die Kampagnen (js/neon-jump/stil.css) */
+@font-face{font-family:"Titan One";src:url(/js/neon-jump/schrift/titan-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";src:url(/js/neon-jump/schrift/baloo-2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--grund:#1b0f38;--tafel:#2b1a57;--hell:#3b2675;--tinte:#0d0620;--text:#fff6ff;--matt:#cdbfe9;--gelb:#ffd84a;--blau:#19b2d6;--gruen:#8fe36b;--titel:"Titan One","Baloo 2",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--grund);color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--text);font:500 16.5px/1.45 "Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;background:none}
+a{color:inherit}img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--gelb);outline-offset:3px}
+h1,h2,h3{font-family:var(--titel);font-weight:400;line-height:1.1;letter-spacing:.005em;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 40px}
+.gesicht{display:block;flex:none;width:48px;height:48px;border-radius:14px;border:3px solid var(--tinte);background:url(/assets/neon-jump/gesichter.webp) 0 0/600% 400%}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:7px 18px 8px;border:3px solid var(--tinte);border-radius:17px;background:var(--hell);color:var(--text);font-weight:700;font-size:17px;line-height:1.15;text-decoration:none;text-align:center;box-shadow:0 5px 0 var(--tinte),inset 0 2px 0 #ffffff2e;transition:transform .07s,box-shadow .07s,filter .15s}
+.knopf:hover{filter:brightness(1.08)}.knopf:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinte),inset 0 2px 0 #ffffff2e}
+.knopf.gelb{background:var(--gelb);color:#2c1503}.knopf.blau{background:var(--blau);color:#031f29}
+.knopf.gross{min-height:62px;font:400 22px/1.1 var(--titel);border-radius:20px}
+.knopf:disabled{filter:saturate(.3) brightness(.7);cursor:default}
+.leise{min-height:44px;padding:4px 6px;color:var(--matt);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.leise:hover{color:#fff}
+
+/* Kopf */
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px}
+.marke{white-space:nowrap;font:400 25px/1 var(--titel);text-decoration:none;color:var(--gelb);-webkit-text-stroke:6px var(--tinte);paint-order:stroke fill;padding:10px 4px}
+.marke span{color:#6be9ff}
+#ich{display:flex;align-items:center;gap:10px;min-width:0;padding:5px 14px 5px 5px;border:3px solid var(--tinte);border-radius:19px;background:var(--tafel);text-align:left;box-shadow:0 4px 0 var(--tinte)}
+#ich:hover{background:var(--hell)}
+#ich .gesicht{width:44px;height:44px;border-radius:12px;border-width:2.5px}
+#ich b,#ich small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34vw}
+#ich b{font-size:17px;line-height:1.2}#ich small{font-size:13.5px;line-height:1.2;color:var(--matt)}
+#ich small.an{color:var(--gruen)}
+
+/* Jetzt online */
+#online{border:3px solid var(--tinte);border-radius:26px;background:var(--tafel);padding:16px 18px 18px;box-shadow:0 6px 0 var(--tinte)}
+.zeile{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#online h2{font-size:25px}
+#zahl{color:var(--gruen);font-weight:700}
+#leute{display:flex;gap:10px;list-style:none;overflow-x:auto;scrollbar-width:none;margin:12px -18px 0;padding:0 8px 6px;scroll-snap-type:x proximity}
+#leute::-webkit-scrollbar{display:none}
+#leute li{flex:none;scroll-snap-align:start;scroll-margin-left:8px}
+#leute button{width:92px;display:grid;justify-items:center;gap:3px;padding:4px 2px;border-radius:16px}
+#leute button:hover{background:var(--hell)}
+#leute .gesicht{width:68px;height:68px;border-radius:20px}
+#leute b,#leute small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+#leute b{font-size:15.5px}#leute small{font-size:12.5px;color:var(--matt)}
+#leute .spielt{color:var(--gelb)}
+#leer{color:var(--matt);margin-top:6px;max-width:58ch}
+#online>.knopf{margin-top:12px}
+#online .team{margin-top:14px}
+
+/* Zu zweit mit einem Link (js/arcade-team.js) */
+.team{border-top:2px solid #ffffff1c;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.team-text{flex:1 1 240px;min-width:0}
+.team-text strong{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.team-text strong::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#9488b5;margin-right:9px;vertical-align:1px}
+.team[data-stand="da"] .team-text strong::before{background:var(--gruen)}
+.team:is([data-stand="suche"],[data-stand="einladung"],[data-stand="kurz"]) .team-text strong::before{background:var(--gelb);animation:puls .9s ease-in-out infinite alternate}
+@keyframes puls{to{opacity:.3}}
+.team-text p{color:var(--matt)}
+.team-knoepfe{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.team button{min-height:48px;padding:6px 16px 7px;border:3px solid var(--tinte);border-radius:16px;background:var(--hell);font-weight:700;box-shadow:0 4px 0 var(--tinte)}
+.team button:hover{filter:brightness(1.1)}
+.team .haupt{background:var(--blau);color:#031f29}
+.team .leise{border:0;background:none;box-shadow:none;padding:6px}
+.team-name{display:flex;gap:8px;flex:1 1 260px}
+.team-name input,.feld{width:100%;min-width:0;min-height:52px;padding:8px 16px;border:3px solid var(--tinte);border-radius:16px;background:#fffdf8;color:#1a0f33;font-size:18px;font-weight:600}
+.team-qr{flex:none;width:min(220px,70vw);height:auto;border-radius:14px;image-rendering:pixelated}
+.zu-zweit .library a.zwei.knopf{font-size:0}.zu-zweit .library a.zwei.knopf::after{content:"Zu zweit starten";font-size:17px}
+
+/* Weiterspielen */
+#contBar{margin-top:18px}
+#contLink{width:100%;justify-content:flex-start;padding-inline:22px;text-align:left}
+#contLink span{overflow-wrap:anywhere}
+
+/* Spiele */
+.auswahl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:26px -16px 0;padding:0 16px 6px}
+.auswahl::-webkit-scrollbar{display:none}
+.auswahl a{flex:none;display:flex;align-items:center;min-height:46px;padding:4px 18px;border:3px solid var(--tinte);border-radius:99px;background:var(--tafel);font-weight:700;text-decoration:none}
+.auswahl a:hover{background:var(--hell)}
+.auswahl a[aria-current]{background:var(--text);color:#2b1752}
+.library{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-top:16px}
+.spiel{display:flex;flex-direction:column;border:3px solid var(--tinte);border-radius:26px;overflow:hidden;background:var(--tafel);box-shadow:0 6px 0 var(--tinte)}
+.spiel .bild{display:block;overflow:hidden;border-bottom:3px solid var(--tinte);background:#120a28}
+.spiel img{width:100%;height:auto;aspect-ratio:16/8.6;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.spiel .bild:hover img{transform:scale(1.035)}
+.spiel .text{padding:14px 18px 0;flex:1}
+.spiel h2{font-size:25px}
+.spiel .wer{color:var(--gelb);font-weight:700;font-size:15px;margin-top:3px}
+.spiel .text p:not(.wer){color:var(--matt);margin-top:5px;line-height:1.4}
+.spiel small{display:block;color:var(--matt);font-size:13.5px;margin-top:6px}
+.rec{display:none}.rec.on{display:inline-block;margin-top:9px;padding:2px 11px;border-radius:99px;background:#00000038;font-weight:700;font-size:14.5px}
+.tun{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;padding:14px 18px 20px}
+.spiel.breit{grid-column:1/-1}
+@media(min-width:760px){
+ .spiel.breit{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr auto}
+ .spiel.breit .bild{grid-row:1/3;border-bottom:0;border-right:3px solid var(--tinte)}
+ .spiel.breit img{height:100%;min-height:330px;aspect-ratio:auto}
+ .spiel.breit .text{padding:28px 26px 0}.spiel.breit h2{font-size:42px}.spiel.breit .text p:not(.wer){font-size:18px}
+ .spiel.breit .tun{padding:18px 26px 28px}
+ .kopf{padding:18px 0 20px}.marke{font-size:32px}
+}
+html[data-gruppe="online"] .spiel:not([data-spiel]),html[data-gruppe="vier"] .spiel:not([data-vier]),html[data-gruppe="allein"] .spiel:not([data-allein]){display:none}
+
+/* Fuss */
+.nebenbei{color:var(--matt);margin-top:30px;max-width:75ch}
+.nebenbei a{text-underline-offset:3px}
+.nebenbei p+p{margin-top:8px}
+#netResult{margin-top:6px}
+.cta{margin-top:26px;padding:18px 20px;border-radius:22px;background:#00000030}
+.cta strong{font-size:18px}.cta p{color:var(--matt)}
+footer{color:var(--matt);padding:10px 16px calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:15px}
+footer a{display:inline-block;padding:9px 6px}
+
+/* Fenster */
+dialog{color:var(--text);border:0;background:none;margin:auto;max-width:none;max-height:none}
+dialog::backdrop{background:#0b0519d9}
+#blatt{width:min(520px,100vw - 24px);max-height:min(88dvh,860px);overflow:auto;overscroll-behavior:contain;padding:20px 20px 24px;border:3px solid var(--tinte);border-radius:28px;background:var(--tafel)}
+#blatt h2{font-size:29px;padding-right:50px}
+#blatt h3{font-size:20px;margin:20px 0 8px}
+#blatt p{color:var(--matt)}
+#blatt .zu{position:absolute;right:12px;top:12px;width:48px;height:48px;font-size:30px;line-height:1;border-radius:14px}
+#blatt .zu:hover{background:var(--hell)}
+#blatt .stapel{display:grid;gap:13px;margin-top:18px}
+#blatt .person{display:flex;align-items:center;gap:14px;padding-right:50px}
+#blatt .person .gesicht{width:76px;height:76px;border-radius:22px}
+.wahl{display:grid;gap:8px;list-style:none}
+.wahl label{display:flex;align-items:center;gap:12px;padding:7px 14px 7px 7px;border:3px solid var(--tinte);border-radius:18px;background:var(--grund);cursor:pointer}
+.wahl label:has(:checked){background:var(--gelb);color:#2c1503}
+.wahl label:has(:disabled){opacity:.5}
+.wahl label:has(:focus-visible){outline:4px solid #fff;outline-offset:2px}
+.wahl input{appearance:none;position:absolute;opacity:0}
+.wahl span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700;line-height:1.2}
+.wahl small{display:block;font-weight:500}
+.wahl label::after{content:"+";font:400 24px/1 var(--titel)}.wahl label:has(:checked)::after{content:"✓"}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.kacheln button{border:3px solid var(--tinte);border-radius:18px;overflow:hidden;background:var(--grund);font-weight:700;line-height:1.2;box-shadow:0 4px 0 var(--tinte)}
+.kacheln button:hover{background:var(--hell)}
+.kacheln img{width:100%;aspect-ratio:16/8.6;object-fit:cover}
+.kacheln span{display:block;padding:7px 8px 9px}
+.codezeile{display:flex;gap:10px}.codezeile .feld{text-transform:uppercase;letter-spacing:.12em}
+.fehler{color:#ffb3a8!important;font-weight:700}.fehler:empty{display:none}
+
+/* Anmeldung: ganzer Schirm */
+.anmelden body>*:not(dialog){visibility:hidden}
+.anmelden body{overflow:hidden}
+#anmeldung{width:100vw;height:100dvh;padding:0;overflow:auto;background:#3a1a55 url(/assets/arcade/anmeldung-hoch.webp) center top/100% auto no-repeat}
+#anmeldung::backdrop{background:#3a1a55}
+#anmeldung>div{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:min(56vw,300px) 12px calc(12px + env(safe-area-inset-bottom))}
+#anmeldung .tafel{width:min(460px,100%);margin:0 auto;padding:20px 18px 18px;border:4px solid var(--tinte);border-radius:30px;background:#fffdf8;color:#1a0f33;box-shadow:0 7px 0 var(--tinte)}
+#anmeldung .marke{position:absolute;left:14px;top:calc(4px + env(safe-area-inset-top))}
+#anmeldung h1{font-size:31px}
+#anmeldung h1+p{color:#5b4a7a;margin-top:4px}
+#anmeldung .fehler{color:#b3182f!important}
+#anmeldung .leise{color:#5b4a7a}#anmeldung .leise:hover{color:#1a0f33}
+#anmeldung :focus-visible{outline-color:#7a3cff}
+.profile{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.profile button{display:grid;justify-items:center;gap:5px;padding:6px 2px;border-radius:20px;font-weight:700;min-width:0}
+.profile button:hover{background:#efe6ff}
+.profile .gesicht,.profile .plus{width:84px;height:84px;border-radius:24px}
+.profile .plus{display:grid;place-items:center;border:3px dashed #a896cc;font:400 38px/1 var(--titel);color:#7a62ab}
+.profile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.figur{display:flex;gap:14px;align-items:center;margin:14px 0}
+.figur>.gesicht{width:104px;height:104px;border-radius:28px}
+.figur>div{flex:1;min-width:0;display:grid;gap:9px}
+.arten{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.arten button{border-radius:14px;min-height:44px}
+.arten .gesicht{width:100%;height:auto;aspect-ratio:1;border-radius:14px}
+.farben{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.farben button{aspect-ratio:1;border-radius:50%;border:3px solid var(--tinte);background:var(--f)}
+.arten [aria-pressed=true] .gesicht,.farben [aria-pressed=true]{box-shadow:0 0 0 4px #7a3cff}
+#anmeldung .stapel{display:grid;gap:12px;margin-top:14px}
+#anmeldung .feld{border-color:var(--tinte);background:#fff}
+#anmeldung .hinweis{color:#5b4a7a;font-size:14.5px;line-height:1.35}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+ #anmeldung{background-image:url(/assets/arcade/anmeldung-quer.webp);background-size:cover;background-position:left center}
+ #anmeldung>div{justify-content:center;align-items:flex-end;padding:30px max(5vw,30px)}
+ #anmeldung .tafel{margin:0;padding:28px 28px 24px}
+ #anmeldung .marke{font-size:36px;left:30px;top:20px}
+}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#anmeldung{background-image:url(/assets/arcade/anmeldung-quer.webp);background-size:cover}#anmeldung>div{padding:12px max(12px,env(safe-area-inset-right)) 12px 40vw;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

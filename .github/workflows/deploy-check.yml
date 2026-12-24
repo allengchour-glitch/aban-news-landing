@@ -96,6 +96,8 @@ jobs:
         run: node spiele-dev/tools/gitarre-ue5.test.mjs
       - name: Gitarrenstudio, Frag Daniel pruefen
         run: node functions/_gitarre_frage.test.mjs
+      - name: Spieleseite, Online-Liste und Einladungen pruefen
+        run: node functions/_arcade_online.test.mjs
       - name: Gitarrenstudio, Lehrertipps pruefen
         run: node automation/gitarre_tipps_aufnahme_test.mjs
 

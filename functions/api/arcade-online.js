@@ -1,75 +1,156 @@
+// Wer ist online, und kurze Post zwischen Spielern (Einladung, Gruss, Antwort).
 // Nur ausdrücklich freigegebene Spielnamen. Getrennter Namensraum ohne Spielstände.
-const prefix = "arcade:live:v1:";
-const ttl = 120;
+// Es gibt keinen freien Text: alles, was andere sehen, ausser dem Namen, kommt aus festen Listen.
+const DA = "arcade:live:v2:", POST = "arcade:post:v1:";
+const FRIST = 300;      // so lange gilt jemand nach dem letzten Lebenszeichen als online (Sekunden)
+const POST_FRIST = 180; // so lange wartet eine Einladung
+const ARTEN = ["einladung", "gruss", "ja", "nein", "gleich"];
+const SPIEL = /^[a-z]{2,16}$/;
+const RAUM = /^(?:[A-HJ-NP-Z]{4}|[A-HJ-NP-Z]{6}|[a-z0-9]{20})$/; // Raumcode oder Nummer eines Zweierteams
+const kosten = { list: 1, holen: 1, join: 3, leave: 3, post: 6 };
 const clients = new Map();
 let minute = 0;
+
 function reply(body, status = 200) {
-  return Response.json(body, {status, headers: {"Cache-Control":"no-store"}});
+  return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 async function digest(value) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,"0")).join("");
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 }
-async function roster(kv, own) {
-  const players = [];
-  let cursor;
-  do {
-    const page = await kv.list({prefix, cursor, limit:1000});
-    for (const key of page.keys) {
-      const meta = key.metadata;
-      if (meta && meta.seen > Date.now() - ttl * 1000) {
-        players.push({name:meta.name, self:key.name === own});
-      }
-    }
-    if (page.list_complete) break;
-    cursor = page.cursor;
-  } while (cursor);
-  return reply({players});
+const nameOk = name => typeof name === "string" && !!name.trim() &&
+  Array.from(name).length <= 20 && !/[<>&"'`\p{Cc}\p{Cf}]/u.test(name);
+const bildOk = bild => Number.isInteger(bild) && bild >= 0 && bild < 24 ? bild : 0;
+
+/* KV braucht bis zu einer Minute, bis ein anderer Standort einen neuen Eintrag sieht. Der Zwischenspeicher am
+   gleichen Cloudflare-Standort ist sofort aktuell. Darum wird beides gelesen und zusammengelegt. */
+function ablage(origin) {
+  const lager = globalThis.caches?.default;
+  const adresse = was => new Request(origin + "/api/arcade-online?ablage=" + was);
+  return {
+    async lies(was) {
+      try { return await (await lager?.match(adresse(was)))?.json() ?? null; } catch { return null; }
+    },
+    async leg(was, wert, sekunden) {
+      try {
+        await lager?.put(adresse(was), Response.json(wert, { headers: { "Cache-Control": "public, max-age=" + sekunden } }));
+      } catch { /* ohne Zwischenspeicher dauert es nur länger */ }
+    },
+  };
 }
-export async function onRequest({request, env}) {
+
+async function anwesende(kv, lager) {
+  const jetzt = Date.now(), alle = new Map();
+  let liste = await lager.lies("liste");
+  if (!liste) {
+    liste = [];
+    let cursor;
+    do {
+      const seite = await kv.list({ prefix: DA, cursor, limit: 1000 });
+      for (const key of seite.keys) if (key.metadata) liste.push({ ...key.metadata, id: key.name.slice(DA.length, DA.length + 16) });
+      if (seite.list_complete) break;
+      cursor = seite.cursor;
+    } while (cursor && liste.length < 3000);
+    await lager.leg("liste", liste, 90); // KV zählt jedes Auflisten, darum gilt eine Liste anderthalb Minuten
+  }
+  // Wer sich gerade erst angemeldet hat, steht hier schon, bevor KV es weiss.
+  for (const p of [...liste, ...Object.values(await lager.lies("neu") || {})]) {
+    if (!(p.seen > jetzt - FRIST * 1000)) continue;
+    if (!(alle.get(p.id)?.seen > p.seen)) alle.set(p.id, p);
+  }
+  return [...alle.values()].filter(p => p.name);
+}
+async function merke(lager, person) {
+  const neu = await lager.lies("neu") || {}, alt = Date.now() - FRIST * 1000;
+  for (const id in neu) if (neu[id].seen < alt) delete neu[id];
+  neu[person.id] = person;
+  await lager.leg("neu", neu, FRIST);
+}
+
+function briefe(...listen) {
+  const jetzt = Date.now(), alle = new Map();
+  for (const liste of listen) for (const b of Array.isArray(liste) ? liste : [])
+    if (b?.id && b.zeit > jetzt - POST_FRIST * 1000) alle.set(b.id, b);
+  return [...alle.values()].sort((a, b) => a.zeit - b.zeit).slice(-10);
+}
+async function kasten(kv, lager, wer) {
+  const [nah, fern] = await Promise.all([lager.lies("post-" + wer), kv.get(POST + wer, "json").catch(() => null)]);
+  return briefe(fern, nah);
+}
+
+export async function onRequest({ request, env }) {
   const h = request.headers;
-  if (request.method !== "POST") return reply({},405);
-  if (h.get("Origin") !== new URL(request.url).origin ||
-      (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin")) return reply({},403);
-  if (h.get("Content-Type") !== "application/json" || h.has("Content-Encoding")) return reply({},415);
-  if (!request.body || Number(h.get("Content-Length")) > 512) return reply({},413);
+  if (request.method !== "POST") return reply({}, 405);
+  const origin = new URL(request.url).origin;
+  if (h.get("Origin") !== origin ||
+      (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin")) return reply({}, 403);
+  if (h.get("Content-Type") !== "application/json" || h.has("Content-Encoding")) return reply({}, 415);
+  if (!request.body || Number(h.get("Content-Length")) > 512) return reply({}, 413);
   const reader = request.body.getReader();
   const buf = new Uint8Array(512);
   let length = 0;
   for (;;) {
-    const {done,value} = await reader.read();
+    const { done, value } = await reader.read();
     if (done) break;
     if (length + value.length > buf.length) {
-      reader.cancel().catch(()=>{});
-      return reply({},413);
+      reader.cancel().catch(() => {});
+      return reply({}, 413);
     }
-    buf.set(value,length);
+    buf.set(value, length);
     length += value.length;
   }
   let data;
-  try { data = JSON.parse(new TextDecoder().decode(buf.subarray(0,length))); }
-  catch { return reply({},400); }
-  const {action, token, name} = data || {};
-  if (!["list","join","leave"].includes(action) ||
+  try { data = JSON.parse(new TextDecoder().decode(buf.subarray(0, length))); }
+  catch { return reply({}, 400); }
+  const { action, token, name, bild, spiel, an, art, raum } = data || {};
+  if (!Object.hasOwn(kosten, String(action)) ||
       (!(action === "list" && token === undefined) &&
-       (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)))) return reply({},400);
-  if (action === "join" && (typeof name !== "string" || !name.trim() ||
-      Array.from(name).length > 20 || /[<>&"'`\p{Cc}\p{Cf}]/u.test(name))) return reply({},400);
+       (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)))) return reply({}, 400);
+  if ((action === "join" || action === "post") && !nameOk(name)) return reply({}, 400);
+  if (spiel !== undefined && spiel !== "" && (typeof spiel !== "string" || !SPIEL.test(spiel))) return reply({}, 400);
+  if (action === "post" && (typeof an !== "string" || !/^[0-9a-f]{16}$/.test(an) || !ARTEN.includes(art) ||
+      (raum !== undefined && (typeof raum !== "string" || !RAUM.test(raum))) ||
+      (art === "einladung" && !(spiel && raum)))) return reply({}, 400);
 
   const kv = env.RIFT_KV;
-  if (!kv) return reply({},503);
+  if (!kv) return reply({}, 503);
   try {
-    const slot = Math.floor(Date.now()/60000);
+    const slot = Math.floor(Date.now() / 60000);
     if (slot !== minute) { clients.clear(); minute = slot; }
     const id = await digest(slot + ":" + h.get("CF-Connecting-IP"));
-    if (!clients.has(id) && clients.size >= 4096) return reply({},429);
-    const cost = (clients.get(id) || 0) + (action === "list" ? 1 : 3);
-    if (cost > 90) return reply({},429);
-    clients.set(id,cost);
-    const key = token && prefix + await digest(token);
-    if (action === "list") return await roster(kv,key);
-    if (action === "leave") await kv.delete(key);
-    else await kv.put(key,"1",{expirationTtl:ttl,metadata:{name:name.trim(),seen:Date.now()}});
-    return reply({ok:true});
-  } catch { return reply({},503); }
+    if (!clients.has(id) && clients.size >= 4096) return reply({}, 429);
+    const cost = (clients.get(id) || 0) + kosten[action];
+    if (cost > 150) return reply({}, 429);
+    clients.set(id, cost);
+
+    const lager = ablage(origin);
+    const lang = token && await digest(token), ich = lang && lang.slice(0, 16);
+    if (action === "list") return reply({
+      players: (await anwesende(kv, lager)).map(p => ({
+        id: p.id, name: p.name, bild: bildOk(p.bild), spiel: p.spiel || "", self: p.id === ich,
+      })),
+    });
+    if (action === "holen") return reply({ post: await kasten(kv, lager, ich) });
+    if (action === "leave") {
+      await kv.delete(DA + lang);
+      await merke(lager, { id: ich, name: "", seen: Date.now() });
+      return reply({ ok: true });
+    }
+    if (action === "join") {
+      const person = { name: name.trim(), bild: bildOk(bild), spiel: spiel || "", seen: Date.now() };
+      await kv.put(DA + lang, "1", { expirationTtl: FRIST, metadata: person });
+      await merke(lager, { ...person, id: ich });
+      return reply({ ok: true, id: ich });
+    }
+    if (an === ich) return reply({}, 400);
+    // Eine neue Nachricht derselben Art vom selben Absender ersetzt die alte.
+    const brief = { id: crypto.randomUUID().slice(0, 13), von: ich, name: name.trim(), bild: bildOk(bild), art,
+      spiel: spiel || "", raum: raum || "", zeit: Date.now() };
+    const neu = [...(await kasten(kv, lager, an)).filter(b => b.von !== ich || b.art !== art), brief].slice(-10);
+    await Promise.all([
+      kv.put(POST + an, JSON.stringify(neu), { expirationTtl: POST_FRIST }),
+      lager.leg("post-" + an, neu, POST_FRIST),
+    ]);
+    return reply({ ok: true });
+  } catch { return reply({}, 503); }
 }

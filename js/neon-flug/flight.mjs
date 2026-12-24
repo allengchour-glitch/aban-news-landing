@@ -603,7 +603,7 @@ function connect(asHost, code, publicRoom = false) {
         "Raum geöffnet. Teile den Link und warte auf deinen Partner.",
       );
     } else if (st === "suche") {
-      setLobbyStatus("Ein anderer Vermittlungs-Server wird versucht …");
+      setLobbyStatus(asHost ? "Ein anderer Vermittlungs-Server wird versucht …" : "Dein Partner wird gesucht. Er muss das Spiel offen haben.");
     } else if (st === "connected") {
       connected = true;
       netLost = false;
@@ -1541,7 +1541,15 @@ try {
 } catch {}
 $("boot").hidden = true;
 requestAnimationFrame(frame);
-if (params.get("solo") === "1" && !params.has("room")) {
+const einladung = params.get("raum") || params.get("gastgeber");
+if (/^[A-HJ-NP-Z]{4}$/.test(einladung || "")) {
+  // Einladung von der Spieleseite: Raum und Beitritt gehen von selbst.
+  const url = new URL(location.href);
+  url.searchParams.delete("raum");
+  url.searchParams.delete("gastgeber");
+  connect(!params.has("raum"), einladung);
+  history.replaceState(null, "", url);
+} else if (params.get("solo") === "1" && !params.has("room")) {
   $("trainingBtn").click();
 } else if (params.get("room") && /^[A-Z]{4}$/i.test(params.get("room"))) {
   $("joinForm").hidden = false;

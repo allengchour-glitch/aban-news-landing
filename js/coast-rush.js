@@ -14943,7 +14943,12 @@ void main() {
     return true;
   }
   function configureDrivers() {
-    const stored = nickname(readLocal(pilotKey)),
+    let shared = '';
+    try {
+      shared = JSON.parse(localStorage.getItem('abanArcade'))?.name || '';
+    } catch {}
+    // Wer hier noch kein Profil hat, fährt unter dem Namen von der Spieleseite.
+    const stored = nickname(readLocal(pilotKey) || shared),
       color = readLocal(helmetKey);
     racerName = validPilot(stored) ? stored : '';
     helmet = validHelmet(color) ? color : 0;
@@ -15690,6 +15695,13 @@ void main() {
     if (c.open) add();
     else c.on('open', add);
   }
+  // Einladung von der Spieleseite: ?gastgeber=CODE öffnet einmal genau diesen Raum.
+  let inviteCode = new URLSearchParams(location.search).get('gastgeber') || '';
+  function takeInviteCode() {
+    const code = validCode.test(inviteCode) ? inviteCode : '';
+    inviteCode = '';
+    return code;
+  }
   async function connect(host, recovery = null) {
     if (peer || live || $('home').hidden) return;
     if (!recovery && !host && !validCode.test(codeField.value.trim().toUpperCase()))
@@ -15705,7 +15717,7 @@ void main() {
     room = recovery
       ? recovery.room
       : host
-        ? Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rand() % 32]).join('')
+        ? takeInviteCode() || Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rand() % 32]).join('')
         : code;
     $('code').blur();
     const id = ++gen,
@@ -15749,6 +15761,9 @@ void main() {
     }
     const rid = 'aban-nitro-v4-' + room;
     const servers = window.AbanNet?.servers || ['0.peerjs.com', 'peerjs.92k.de'];
+    // Gäste suchen bis zu einer Minute: der Gastgeber lädt vielleicht noch oder teilt gerade den Link.
+    const patience = Date.now() + 60000;
+    let absent = false;
     // Den gespeicherten Raum nur am ursprünglichen Server erneut eröffnen.
     dial(recovery?.broker === 1 ? 1 : 0, !(host && recovery));
 
@@ -15765,12 +15780,15 @@ void main() {
       }
       const active = () => id === gen && p === peer;
       const retry = () => {
-        if (!active() || !canSwitch || roomReady || link?.open) return false;
+        const search = !host && !recovery && Date.now() < patience;
+        if (!active() || (!canSwitch && !search) || roomReady || link?.open) return false;
         stopReconnect?.();
         peer = link = null;
         p.destroy();
-        say(host ? 'Verbinde mit dem Ersatzserver …' : 'Suche den Raum auf dem zweiten Server …');
-        dial(1 - index, false);
+        clearTimeout(waiting);
+        say(host ? 'Verbinde mit dem Ersatzserver …' : 'Ich suche den Raum. Der Gastgeber muss Coast Rush offen haben …');
+        if (host) dial(1 - index, false);
+        else setTimeout(() => id === gen && dial(1 - index, false), canSwitch ? 0 : 900);
         return true;
       };
       clearTimeout(waiting);
@@ -15792,6 +15810,7 @@ void main() {
         if (host && (e.type === 'peer-unavailable' || e.type === 'webrtc')) return;
         if (roomReady && ['network', 'socket-error', 'socket-closed', 'server-error', 'unavailable-id'].includes(e.type))
           return;
+        absent ||= e.type === 'peer-unavailable';
         if (['network', 'server-error', 'socket-error', 'socket-closed', 'peer-unavailable'].includes(e.type) && retry())
           return;
         const msg = {
@@ -15804,7 +15823,7 @@ void main() {
           network: 'Verbindung unterbrochen. Prüfe dein Netz und versuche es erneut.',
           webrtc: 'Keine direkte Verbindung möglich. Versuche es in einem anderen Netz.',
         };
-        stop(msg[e.type] || 'Online-Fehler · ' + e.type);
+        stop(msg[absent ? 'peer-unavailable' : e.type] || 'Online-Fehler · ' + e.type);
       });
       if (host) p.on('connection', (c) => active() && roomReady ? attach(c, id) : c.close());
       p.on('open', () => {
@@ -18495,7 +18514,16 @@ void main() {
   tabLobby = readLobby();
   select();
   setupPhone();
-  acceptInvite(location.hash || (includedRoom ? '#raum=' + includedRoom : ''));
+  if (validCode.test(inviteCode)) {
+    history.replaceState(history.state, '', location.pathname + location.hash);
+    onlineBots.value = '0';
+    phonePage('online');
+    connect(true);
+  } else acceptInvite(location.hash || (includedRoom ? '#raum=' + includedRoom : ''));
+  if (new URLSearchParams(location.search).get('sofort') === '1') {
+    history.replaceState(history.state, '', location.pathname + location.hash);
+    if (!$('invited').hidden) $('join').click();
+  }
   returnFromShare();
   frame();
 })();
