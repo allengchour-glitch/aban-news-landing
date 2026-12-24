@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-24T00:14Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-24T01:42Z
 
-Aktive gescannt: 51 · ohne Kategorie: 51 · heute gesetzt: 3 (SCHARF, CAP 1500) · danach offen: 48 · Fehler: 0
+Aktive gescannt: 58 · ohne Kategorie: 58 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 48 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,7 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- simulierter-seiden-satin-schal-mit-druck-799040 · Accessoires → Apparel & Accessories > Clothing Accessories
-- alpaka-fleece-hut-handschuhe-schal-set-192960 · Accessoires → Apparel & Accessories > Clothing Accessories
-- kunstlicher-kaschmir-schal-fur-herbst-winter-779328 · Accessoires → Apparel & Accessories > Clothing Accessories
+- quadratischer-mulberry-seidenschal-beige-orang-623100 · Accessoires → Apparel & Accessories > Clothing Accessories
+- thermische-packtasche-27x17x26-cm-666200 · Trend-Produkt → Luggage & Bags
+- alloy-kopfband-mit-weissen-kristallen-595712 · Accessoires → Apparel & Accessories > Clothing Accessories
+- schleier-aus-seide-mit-schmetterlingsdruck-737280 · Accessoires → Apparel & Accessories > Clothing Accessories
+- bunter-streifen-schal-fur-winter-663168 · Accessoires → Apparel & Accessories > Clothing Accessories
 
