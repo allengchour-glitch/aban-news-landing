@@ -7,6 +7,10 @@ beim nächsten erfolgreichen Update aus seinem Speicher. Auf beiden Rückkehrsei
 kann der Käufer auch nach einer Freigabe dieselbe Bestellung erneut prüfen.
 Der Test verwendete simulierte Zahlungen und Dateien.
 
+## Claude · Neon Realm von der Webseite genommen · 24.12.2026
+
+`/neon-realm.html` leitet zu `spiele.html`, die Datei bleibt im Repo. Rückweg: [`spiele-dev/WILDNIS-PARK-ARCHIV.md`](spiele-dev/WILDNIS-PARK-ARCHIV.md).
+
 ## Claude · Coast Rush in Prisma Rallye aufgegangen · 24.12.2026
 
 `coast-rush.html` ist gelöscht und leitet zu `prisma-rallye.html`. Rückweg: [`spiele-dev/COAST-RUSH-ARCHIV.md`](spiele-dev/COAST-RUSH-ARCHIV.md). Neue Regeln der Rallye: `spiele-dev/prisma-rallye/README.md`.
