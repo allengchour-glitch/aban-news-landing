@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-24 12:27 UTC, Stand 2026-12-24 12:47 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-24 12:27 UTC, Stand 2026-12-24 15:29 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **7'215**
-- Optionen mit englischen Werten (Kandidaten): 319
+- Produkte gesehen: **8'412**
+- Optionen mit englischen Werten (Kandidaten): 358
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 719
+- Werte mit unbekanntem Wort (unverändert): 790
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 12
-- übersprungen «kleidungsstueck-im-wert»: 9
+- übersprungen «kollision-nach-uebersetzung»: 13
+- übersprungen «kleidungsstueck-im-wert»: 10
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -41,6 +41,7 @@
 - `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: Weiss Color → Weiss
 - `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Gelb 3pcs → Gelb · 3 Stück
+- `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -125,5 +126,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`fabric` 29, `decoration` 24, `⟨satzbau:adjektiv-vor-nomen⟩` 22, `tea` 14, `one` 13, `straight` 11, `hat` 11, `water` 11, `perforated` 10, `shell` 10, `acupuncture` 10, `magnetic` 10, `therapy` 10, `core` 9, `cherry` 9, `insert` 9, `european` 8, `color` 8, `01schwarz` 8, `01braun` 8, `blossom` 8, `waist` 8, `degrees` 8, `rope` 8, `elegant` 7, `soft` 7, `two` 7, `fur` 7, `milk` 7, `hot` 7, `cocoa` 7, `stone` 7, `filter` 7, `skin` 6, `dark` 6, `code` 6, `fruit` 6, `cover` 6, `powder` 6, `sunflower` 6, `handle` 6, `washed` 6, `free` 5, `tie` 5, `zipper` 5, `filling` 5, `asian` 5, `leaves` 5, `machine` 5, `fog` 5, `meter` 5, `3english` 5, `4english` 5, `cap` 4, `lotus` 4, `four` 4, `grid` 4, `feather` 4, `decor` 4, `oat` 4
+`fabric` 29, `⟨satzbau:adjektiv-vor-nomen⟩` 25, `decoration` 24, `tea` 14, `size` 13, `one` 13, `straight` 11, `hat` 11, `water` 11, `cherry` 10, `⟨satzbau:adjektivfolge⟩` 10, `perforated` 10, `shell` 10, `acupuncture` 10, `magnetic` 10, `therapy` 10, `european` 9, `color` 9, `core` 9, `blossom` 9, `insert` 9, `elegant` 8, `01schwarz` 8, `01braun` 8, `waist` 8, `degrees` 8, `rope` 8, `stone` 8, `carbon` 8, `code` 7, `soft` 7, `two` 7, `fur` 7, `cover` 7, `powder` 7, `milk` 7, `hot` 7, `cocoa` 7, `filter` 7, `skin` 6, `dark` 6, `fruit` 6, `sunflower` 6, `handle` 6, `washed` 6, `free` 5, `tie` 5, `zipper` 5, `chain` 5, `filling` 5, `asian` 5, `leaves` 5, `smoke` 5, `machine` 5, `fog` 5, `meter` 5, `3english` 5, `4english` 5, `cap` 4, `lotus` 4
 
