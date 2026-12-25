@@ -22445,3 +22445,5 @@ gid://shopify/Product/16809882648967	36->1	Sandalen mit Stiletto-Absatz und Stra
 gid://shopify/Product/16810802774407	23->2	Bandeinfasser A10 für Industrienähmaschinen
 gid://shopify/Product/16812093014407	24->1	Baby-Spielbogen aus Kiefernholz
 gid://shopify/Product/16819963232647	136->0	Elektronischer Messbecher mit Küchenwaage
+gid://shopify/Product/16824043962759	13->1	Rucksack mit Applikation für Damen
+gid://shopify/Product/16842240131463	41->2	Wolle Karomuster-Schal 60x190 cm
