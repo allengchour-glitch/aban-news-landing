@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T11:25:31Z",
+ "stand": "2026-12-25T11:29:35Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,11 +18,75 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Minister: Wildberger baut Space Invaders mit KI nach",
-   "u": "https://www.golem.de/news/minister-wildberger-baut-space-invaders-mit-ki-nach-2612-216714.html",
+   "t": "„Du darfst nicht lügen“: Wie bringen wir der KI bei, was gut und was böse ist?",
+   "u": "https://t3n.de/news/du-darfst-nicht-luegen-wie-bringen-wir-der-ki-bei-was-gut-und-was-boese-ist-1779603/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-25T09:30:55Z",
+   "s": "Große KI-Entwickler treiben viel Aufwand, damit ihre Modelle nicht Amok laufen. Trotzdem hacken ihre Agenten fremde Systeme, sabotieren ihre mögliche Abschaltunweiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "Zur Überwachung von KI: OpenAI-CEO Sam Altman schlägt neue Bundesbehörde vor",
+   "u": "https://t3n.de/news/zur-ueberwachung-von-ki-openai-ceo-sam-altman-schlaegt-neue-bundesbehoerde-vor-1779983/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-25T09:12:43Z",
+   "s": "Lange hat sich OpenAI gegen eine staatliche Regulierung der KI-Entwicklung gesträubt. Das hat sich inzwischen geändert. Aber wie ernst meint der ChatGPT-Anbieter seine Sicherheitsbestrebungen wirklich…",
+   "sprache": "de"
+  },
+  {
+   "t": "Im Livestream oder vor Ort: 17 spannende Vorträge auf dem Chaos Communication Congress",
+   "u": "https://netzpolitik.org/2026/im-livestream-oder-vor-ort-17-spannende-vortraege-auf-dem-chaos-communication-congress/",
+   "q": "netzpolitik.org",
+   "d": "2026-12-25T07:08:51Z",
+   "s": "Szene vom 37C3. – CC-BY-NC 2.0: Karol Roller, Bearbeitung: netzpolitik.orgStudierende stürzen einen Autokraten, Aktivist*innen entlarven einen Spitzel und Betriebsräte bekämpfen KI. Wer nicht zu den V…",
+   "sprache": "de"
+  },
+  {
+   "t": "Nach knapp fünf Jahren geht eine millionenschwere VR-Welt offline",
+   "u": "https://www.heise.de/hintergrund/Zenith-VR-Was-aus-der-45-Millionen-Dollar-Wette-auf-das-Metaverse-wurde-11565062.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-24T23:00:00Z",
+   "s": "Ramen VR sammelte für ein VR-MMO Millionen ein und versprach eine Super-App. Während für die Spieler eine Welt zusammenbricht, setzt das Studio längst auf KI.",
+   "sprache": "de"
+  },
+  {
+   "t": "In defense of OpenAI’s anti-capitalist poet AI agents",
+   "u": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-24T22:32:42Z",
+   "s": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+   "sprache": "en"
+  },
+  {
+   "t": "Why tech made us feel insane this year",
+   "u": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-24T16:01:28Z",
+   "s": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
+   "sprache": "en"
+  },
+  {
+   "t": "(g+) Romane, Filme, Serien: Wir leben längst in der Zukunft, die sich Science-Fiction-Autoren ...",
+   "u": "https://www.golem.de/news/romane-filme-serien-wir-leben-laengst-in-der-zukunft-die-sich-science-fiction-autoren-ausmalten-2612-216703.html",
    "q": "Golem",
-   "d": "2026-12-24T10:02:02Z",
-   "s": "Digitalminister Karsten Wildberger nutzt KI auch in seiner Freizeit und baute das Spiel Space Invaders in 3D nach. (Karsten Wildberger, KI)",
+   "d": "2026-12-24T15:00:02Z",
+   "s": "Von den Jetsons bis James Bond: Die Financial Times geht der Frage nach, welche Zukunftsvisionen längst Alltag sind. Von John Thornhill (Science-Fiction, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "Kommentar zur KI-Kryptoanalyse: Nichts Genaues weiß man immer noch nicht",
+   "u": "https://www.heise.de/meinung/Kommentar-zur-KI-Kryptoanalyse-Nichts-Genaues-weiss-man-immer-noch-nicht-11570649.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-24T14:36:00Z",
+   "s": "Zwei KI-generierte Paper heizen die Gerüchteküche um möglicherweise gebrochene ECC weiter an. Kathrin Stoll fragt sich: Ist das die Zukunft der Forschung?",
+   "sprache": "de"
+  },
+  {
+   "t": "Anthropic Claude Code: Planen dauert bald länger als Programmieren",
+   "u": "https://www.golem.de/news/anthropic-claude-code-planen-dauert-bald-laenger-als-programmieren-2612-216711.html",
+   "q": "Golem",
+   "d": "2026-12-24T14:18:02Z",
+   "s": "Boris Cherny von Anthropic meint, das Programmieren könnte schon bald weniger Zeit kosten als die Beantwortung der Frage, was überhaupt gebaut werden soll. (Anthropic, KI)",
    "sprache": "de"
   },
   {
@@ -31,70 +95,6 @@
    "q": "MIT Tech Review",
    "d": "2026-12-24T10:00:00Z",
    "s": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropi…",
-   "sprache": "en"
-  },
-  {
-   "t": "Chipkrise: China erwägt schärfere Exportkontrollen für seltene Erden",
-   "u": "https://www.golem.de/news/chipkrise-china-erwaegt-schaerfere-exportkontrollen-fuer-seltene-erden-2612-216717.html",
-   "q": "Golem",
-   "d": "2026-12-24T09:23:01Z",
-   "s": "Als Reaktion auf Zugangsbeschränkungen zu KI-Chips durch die USA, diskutiert China auch einen vollständigen Exportstop für Seltene Erden. (China, Politik)",
-   "sprache": "de"
-  },
-  {
-   "t": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
-   "u": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-23T22:19:38Z",
-   "s": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
-   "sprache": "en"
-  },
-  {
-   "t": "Anthropic: KI-Agenten entziehen sich der Überprüfung durch Menschen und KI-Modelle",
-   "u": "https://t3n.de/news/anthropic-ki-agenten-metr-1779960/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-23T20:59:31Z",
-   "s": "Eine Prüfung der KI-Modelle von Anthropic hat ergeben, dass sich KI-Agenten der Kontrolle durch Menschen und andere KI-Tools zunehmend entziehen könnten. Anthropic spielt die potenzielle Gefahr herunt…",
-   "sprache": "de"
-  },
-  {
-   "t": "Inside Anthropic, AI agents run the show and humans try to catch up",
-   "u": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-23T18:51:10Z",
-   "s": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers e…",
-   "sprache": "en"
-  },
-  {
-   "t": "Klage gescheitert: KI-Assistenten dürfen keine Behördenanträge stellen",
-   "u": "https://www.heise.de/news/Klage-gescheitert-KI-Assistenten-duerfen-keine-Behoerdenantraege-stellen-11571021.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-23T16:50:00Z",
-   "s": "Das Verwaltungsgericht Düsseldorf weist eine Datenschutzklage ab, da ein KI-Agent die Beschwerde selbst führte. Die reine Textgenerierung bleibt aber zulässig.",
-   "sprache": "de"
-  },
-  {
-   "t": "Easter Egg in ChatGPT Skydive entdeckt: So wird es ausgelöst",
-   "u": "https://t3n.de/news/easter-egg-in-chatgpt-skydive-entdeckt-so-wird-es-ausgeloest-1779951/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-23T14:00:25Z",
-   "s": "Nutzer:innen von ChatGPT Skydive haben ein besonderes Easter Egg in dem KI-Tool entdeckt. Damit kannst du die weihnachtlichen Feiertage auch über das Programm von OpenAI gebührend begehen. weiterlesen…",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-Update Deep-Dive: Macht KI uns besser oder dümmer?– Beides!",
-   "u": "https://www.heise.de/news/KI-Update-Deep-Dive-Macht-KI-uns-besser-oder-duemmer-Beides-11555850.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-23T14:00:00Z",
-   "s": "KI hilft unseren Redaktionen, noch gründlicher zu arbeiten. Gleichzeitig kritisiert heise-Chefredakteur Volker Zota, dass KI-Anbieter die Inhalte abgreifen.",
-   "sprache": "de"
-  },
-  {
-   "t": "The Download: Science’s existential AI crisis and the right to know",
-   "u": "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-23T13:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. How AI is creating an existential crisis in science AI has swe…",
    "sprache": "en"
   }
  ]
