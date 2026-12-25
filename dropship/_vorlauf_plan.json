@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (17:39 UTC)",
-   "letzter_versuch": "2026-12-25T17:39:27Z",
+   "grund": "Vorrat leer (18:44 UTC)",
+   "letzter_versuch": "2026-12-25T18:44:13Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-25T17:39:27Z",
+   "reserviert_um": "2026-12-25T18:44:13Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3249,36 +3249,42 @@
   "reel_igfb-20261228T1715": {
    "basis_utc": "2026-12-28T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Produkt 16603356397959 doppelt belegt: Ware schon in tiktok-20261228T1905",
-   "handle": "faltbare-geldborse-mit-blumenmuster-288064",
+   "grund": "",
+   "handle": "2-in-1-auto-becherwarmer-kuhler-276928",
    "handles": [
-    "faltbare-geldborse-mit-blumenmuster",
-    "faltbare-geldborse-mit-blumenmuster-288064",
-    "pid:16822339240327"
+    "2-in-1-auto-becherwarmer-kuhler",
+    "2-in-1-auto-becherwarmer-kuhler-276928",
+    "pid:15450833617281"
    ],
-   "letzter_versuch": "2026-12-22T03:57:18Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T03:57:18Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-25T18:43:37Z",
+   "mc_ids": [
+    485865245,
+    485865250
+   ],
+   "reserviert_um": "2026-12-25T18:43:37Z",
+   "status": "geplant",
    "termin_utc": "2026-12-28T17:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261229T1115": {
    "basis_utc": "2026-12-29T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Produkt 15479417635201 doppelt belegt: Ware schon in tiktok-20261229T1905",
-   "handle": "perlenkette-mit-herz-und-kreuzanhanger-668500",
+   "grund": "",
+   "handle": "busy-board-lernspielzeug-fur-kleinkinder-324736",
    "handles": [
-    "perlenkette-mit-herz-und-kreuzanhanger",
-    "perlenkette-mit-herz-und-kreuzanhanger-668500",
-    "pid:16811537727879"
+    "busy-board-lernspielzeug-fur-kleinkinder",
+    "busy-board-lernspielzeug-fur-kleinkinder-324736",
+    "pid:15450837451137"
    ],
-   "letzter_versuch": "2026-12-22T00:21:07Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-22T00:21:07Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-25T18:43:55Z",
+   "mc_ids": [
+    485865554,
+    485865558
+   ],
+   "reserviert_um": "2026-12-25T18:43:55Z",
+   "status": "geplant",
    "termin_utc": "2026-12-29T11:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261229T1715": {
    "basis_utc": "2026-12-29T17:15:00Z",
@@ -6191,6 +6197,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-25T18:43:34Z",
+ "stand": "2026-12-25T18:44:23Z",
  "version": 1
 }
