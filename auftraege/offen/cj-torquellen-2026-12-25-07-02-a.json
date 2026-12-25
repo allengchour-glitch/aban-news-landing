@@ -1,0 +1,20 @@
+{
+  "id": "cj-torquellen-2026-12-25-07-02-a",
+  "typ": "skript",
+  "skript": "cj_quellvideo_holen.mjs",
+  "warum": "Meisterwerk-Tor sperrte Reels (HOOK < 3,0); reel_neu_rendern.py MODUS=hook schneidet sie mit neuem Einstieg neu.",
+  "videos": [
+    {
+      "name": "rq-2408070603291608200",
+      "url": "https://download-only-api.cjdropshipping.com/20d39f7a5c6d71efbfa44531858c0102/480b4eda7868424fb1056feda82168cb-e3a3953660d5b46f95349a15c109b864-ld.mp4"
+    },
+    {
+      "name": "rq-1539929588468559872",
+      "url": "https://download-only-api.cjdropshipping.com/0fb778300f4b71ee80306723a78f0102/f929bf0419ee4caeb1c99bc8c6e01f8f-f078140be61c1150125ca35a1129ad9d-ld.mp4"
+    },
+    {
+      "name": "rq-1407593066453405696",
+      "url": "https://download-only-api.cjdropshipping.com/0e70e4a5818f46d29d57457941eb6eb5/ee95b79b0d9740ae91f54b9d7ed23baf-f3cbb0f1c1ce84b4d95c4a2be6b452ca-ld.mp4"
+    }
+  ]
+}
