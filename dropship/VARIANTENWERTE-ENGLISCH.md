@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-24 12:27 UTC, Stand 2026-12-25 18:46 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-24 12:27 UTC, Stand 2026-12-25 20:14 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **55'829**
-- Optionen mit englischen Werten (Kandidaten): 1'469
+- Produkte gesehen: **56'428**
+- Optionen mit englischen Werten (Kandidaten): 1'504
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'080
+- Werte mit unbekanntem Wort (unverändert): 4'242
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 35
+- übersprungen «kleidungsstueck-im-wert»: 36
 - übersprungen «kollision-nach-uebersetzung»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -31,6 +31,7 @@
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** — pullover: Beige Mit Kapuze | Light Lila Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
 - `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
 - `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
+- `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | Weiss short sleeve | Pink short sleeve | Weiss shorts | Pink shorts
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -146,5 +147,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 117, `inner` 98, `french` 84, `core` 83, `elegant` 73, `size` 72, `high` 67, `one` 61, `light` 61, `cherry` 55, `carbon` 48, `four` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `shell` 43, `lotus` 39, `powder` 39, `chain` 38, `⟨satzbau:nomen-vor-farbe⟩` 38, `basic` 38, `color` 36, `avocado` 35, `×` 33, `space` 33, `of` 31, `tc` 31, `li` 30, `two` 29, `fabric` 29, `end` 29, `bicolor` 28, `tea` 27, `blossom` 27, `opp` 26, `diamond` 26, `gel` 26, `stickers` 26, `water` 25, `happy` 25, `decoration` 24, `you` 24, `inside` 23, `star` 23, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `cool` 22, `⟨satzbau:menge-vor-nomen⟩` 22, `love` 21, `sky` 21, `dark` 20, `cover` 20, `milk` 20, `three` 20, `2er` 20, `oxford` 20, `sunflower` 19, `the` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19
+`⟨satzbau:adjektiv-vor-nomen⟩` 117, `inner` 98, `french` 84, `core` 83, `light` 76, `elegant` 73, `size` 72, `high` 67, `opp` 66, `one` 65, `cherry` 55, `of` 51, `⟨satzbau:nomen-vor-farbe⟩` 48, `carbon` 48, `four` 46, `⟨satzbau:mass-ohne-einheit⟩` 45, `⟨satzbau:nomen-nomen⟩` 44, `shell` 43, `lotus` 41, `powder` 40, `color` 39, `chain` 38, `basic` 38, `avocado` 35, `×` 33, `space` 33, `tc` 31, `two` 30, `star` 30, `li` 30, `fabric` 29, `to` 29, `end` 29, `bicolor` 28, `tea` 27, `blossom` 27, `diamond` 27, `gel` 26, `stickers` 26, `water` 25, `old` 25, `happy` 25, `decoration` 24, `⟨satzbau:praeposition⟩` 24, `you` 24, `inside` 23, `eyelashes` 23, `dark` 22, `cool` 22, `sky` 22, `⟨satzbau:menge-vor-nomen⟩` 22, `love` 21, `cover` 20, `milk` 20, `three` 20, `2er` 20, `oxford` 20, `sunflower` 19, `full` 19, `waist` 19
 
