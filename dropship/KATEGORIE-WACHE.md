@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-25T07:01Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-25T07:04Z
 
-Aktive gescannt: 48 · ohne Kategorie: 48 · heute gesetzt: 0 (SCHARF, CAP 1500) · danach offen: 48 · Fehler: 0
+Aktive gescannt: 48 · ohne Kategorie: 48 · heute gesetzt: 0 (SCHARF, CAP 3000) · danach offen: 48 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
