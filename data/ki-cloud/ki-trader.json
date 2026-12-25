@@ -1080,6 +1080,30 @@
     "btc": 46998.78515625,
     "eth": 1524.1121826171875
    }
+  },
+  {
+   "stand": "2026-12-24",
+   "zeit": "2026-12-25T11:39:25+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 799,
+   "kosten_usd": 0.022672,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Grosser Abwärtstrend intakt: 90 T. -41,5 %, Kurs 28 % unter dem 200-Tage-Schnitt und 14 % unter dem 50-Tage-Schnitt. Kurzfristig stabilisiert: Tiefs bei 43–44k halten, dazu höhere Tiefs und +9,9 % in 7 T. Angst&Gier 13 und MVRV 1,00 sprechen gegen einen Short. Bei 87 % Schwankung nur kleine Long-Position. Ich halte unverändert und spare damit die Gebühr.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "ETH ist relativ stärker als BTC: nur 6,9 % unter dem 50-Tage-Schnitt, 30 T. -7 % gegenüber -17,7 % bei BTC. MVRV 0,82 heisst, der Markt notiert unter dem Durchschnittseinstand. Seit dem Tief bei 1'328 steigen die Tiefs. Das Funding ist niedrig, Longs sind also nicht überfüllt. Ich stocke leicht von +0,10 auf +0,15 auf, der Trend über 90 T. und 200 T. bleibt negativ.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Bärenmarkt mit Erholung bei extremer Angst. Kleine Longs als Gegenbewegungs-Wette, keine Grösse, solange die Kurse deutlich unter den langen Schnitten liegen. Fällt BTC unter 44k oder ETH unter 1'380, reduziere ich auf flach.",
+   "kurse": {
+    "btc": 49187.49609375,
+    "eth": 1559.9957275390625
+   }
   }
  ]
 }
