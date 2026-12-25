@@ -22440,3 +22440,6 @@ gid://shopify/Product/15422940447105	18->0	Edelstahl Trinkflasche mit Strohhalm 
 gid://shopify/Product/15422942609793	39->0	Aufkleber mit Konturschnitt – Selbst gestalten
 gid://shopify/Product/15422950474113	8->0	Allover-Stoffbeutel – Selbst gestalten
 gid://shopify/Product/15450740588929	8->1	Leichte Outdoor-Sandalen mit Klett für Herren
+gid://shopify/Product/16809570009479	33->0	Gesichtsreinigungs- und Massagegerät, schwarz
+gid://shopify/Product/16809882648967	36->1	Sandalen mit Stiletto-Absatz und Strass
+gid://shopify/Product/16810802774407	23->2	Bandeinfasser A10 für Industrienähmaschinen
