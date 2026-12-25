@@ -1,5 +1,12 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## Claude · LuxeStyle: Muse (Meta-Agent) und Werbung, Stand 25.12.2026 01:35 UTC
+- **Muse hat laut eigenem Protokoll 11'775 Produkttexte geändert** (Titel, Beschreibung, SEO). Im Shop gemessen 01:21 UTC: 11'893 Produkte mit Tag `text-optimiert-2026`, 814 mit `text-pruefen-2026`; nach 01:20 UTC keine weiteren. **Alte Volltexte gibt es laut Muse nur für Batch 1 (30 Produkte) und Stichproben** (Drive, Ordner «Sicherung Texte»). Stichprobe der «zu prüfen»-Texte: Füllsätze wie «Material/Masse: gemäss Herstellerangabe». Vor eigenen SEO-/Text-Läufen diese Tags beachten. Sicherung alter Beschreibungen aus Google Merchant vorgeschlagen, nicht beauftragt.
+- Die 13 von Muse aktivierten Entwürfe stehen wieder auf DRAFT: nicht aktivieren, nicht bewerben. Besitzer wurde gebeten, die Muse-Shopify-App und eine allfällige GitHub-Verbindung zu entfernen (nicht bestätigt).
+- **Aufgabenteilung (Vorschlag an den Besitzer):** Muse macht Videos, Social-Entwürfe und Werbezahlen, schreibt nichts im Shop.
+- **Meta-Kampagne «LuxeStyle Top-Produkte CH», CHF 20/Tag, vom Besitzer gewollt.** Drei Anzeigen als Entwurf geplant (Lampe, Wecker, Damen-Smartwatch) mit `utm_campaign=top`; ob veröffentlicht, ist offen. Auswertung nach 3 Tagen auf «prüf Werbung».
+- Nebenbefund: 24.12. 3'395 Besuche von Facebook ohne Warenkorb (Shopify-Analyse); Ursache ungeklärt.
+
 ## Claude · LuxeStyle: Index-Anträge 24.12.2026 (Inhaber im Chat: «indexdiert»)
 
 Für `_index_beantragt.tsv` nachtragen und nicht erneut anbieten (beantragt, noch nicht nachgemessen): Ratgeber Zimmerbeleuchtung, Rucksack-Guide, Baby-Erstausstattung, PC-Komponenten; Produkte Mini-Fotodrucker, Damen-Smartwatch mit Telefonie, beheizbare Winterjacke, Sonnenaufgangs-Wecker; Kollektionen Yoga & Fitness, Damen-Jacken & Mäntel.
