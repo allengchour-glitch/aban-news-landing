@@ -3170,19 +3170,23 @@
   "reel_igfb-20261226T1915": {
    "basis_utc": "2026-12-26T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "zurückgezogen: Produkt 15450836566401 doppelt belegt: Ware schon in tiktok-20261226T1905",
-   "handle": "pilz-tischlampe-mit-warmem-led-licht-261888",
+   "grund": "",
+   "handle": "ladestation-mit-integrierter-leuchte-fur-smart-924224",
    "handles": [
-    "pid:16745040281991",
-    "pilz-tischlampe-mit-warmem-led-licht",
-    "pilz-tischlampe-mit-warmem-led-licht-261888"
+    "ladestation-mit-integrierter-leuchte-fur-smart",
+    "ladestation-mit-integrierter-leuchte-fur-smart-924224",
+    "pid:1435141979615924224",
+    "pid:16825937494407"
    ],
-   "letzter_versuch": "2026-12-19T20:17:45Z",
-   "mc_ids": [],
-   "reserviert_um": "2026-12-19T20:17:45Z",
-   "status": "offen",
+   "letzter_versuch": "2026-12-25T18:43:17Z",
+   "mc_ids": [
+    485864970,
+    485864976
+   ],
+   "reserviert_um": "2026-12-25T18:43:17Z",
+   "status": "geplant",
    "termin_utc": "2026-12-26T19:15:00Z",
-   "versuche": 0
+   "versuche": 1
   },
   "reel_igfb-20261227T1115": {
    "basis_utc": "2026-12-27T11:15:00Z",
@@ -6187,6 +6191,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-25T17:40:34Z",
+ "stand": "2026-12-25T18:43:34Z",
  "version": 1
 }
