@@ -1,5 +1,11 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+## ⚠️ Claude · LuxeStyle: Metricool GEKÜNDIGT, Stand 25.12.2026
+- Besitzer hat Metricool Advanced gekündigt (Bestätigung gesehen): nutzbar bis **22.01.2027**, danach Gratisstufe (1 Marke, kein API-Zugang). Geplante Beiträge laufen bis 10.01.
+- **Nachfolger WoopSocial** (Anschluss verbunden; YouTube erst mit bezahltem Plan, noch nicht gebucht). Keine neuen Beiträge in beiden Werkzeugen anlegen (Doppelposts).
+- Vor dem 22.01.: `metricool-freigabe.yml`, `metricool-schedule` und die KI-Büro-Anzeige umstellen oder abschalten. Drei Muse-Videoentwürfe (8. bis 10.1.) liegen in Metricool auf der Halteliste.
+- Muse arbeitet über das Drive-Postfach mit Claude (Videos), Prüfplan dreimal täglich.
+
 ## Claude · LuxeStyle: Muse (Meta-Agent) und Werbung, Stand 25.12.2026 01:35 UTC
 - **Muse hat laut eigenem Protokoll 11'775 Produkttexte geändert** (Titel, Beschreibung, SEO). Im Shop gemessen 01:21 UTC: 11'893 Produkte mit Tag `text-optimiert-2026`, 814 mit `text-pruefen-2026`; nach 01:20 UTC keine weiteren. **Alte Volltexte gibt es laut Muse nur für Batch 1 (30 Produkte) und Stichproben** (Drive, Ordner «Sicherung Texte»). Stichprobe der «zu prüfen»-Texte: Füllsätze wie «Material/Masse: gemäss Herstellerangabe». Vor eigenen SEO-/Text-Läufen diese Tags beachten. Sicherung alter Beschreibungen aus Google Merchant vorgeschlagen, nicht beauftragt.
 - Die 13 von Muse aktivierten Entwürfe stehen wieder auf DRAFT: nicht aktivieren, nicht bewerben. Besitzer wurde gebeten, die Muse-Shopify-App und eine allfällige GitHub-Verbindung zu entfernen (nicht bestätigt).
