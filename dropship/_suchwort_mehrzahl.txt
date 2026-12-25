@@ -5703,3 +5703,4 @@ gid://shopify/Product/16828717367687	taschen	Umhängetasche mit Reissverschluss 
 gid://shopify/Product/16828778480007	taschen	Aktentasche aus Leder mit Schulterriemen
 gid://shopify/Product/16828927639943	taschen	Aufbewahrungstasche für Handarbeitszubehör
 gid://shopify/Product/16828960866695	taschen	Umhängetasche mit Reissverschluss für Herren – Leder
+gid://shopify/Product/16832183992711	taschen	Thermische Packtasche 27x17x26 cm

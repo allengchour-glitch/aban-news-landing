@@ -20767,3 +20767,5 @@ gid://shopify/Product/16827472970119	uhr	Sanduhr mit Holzrahmen für Schreibtisc
 gid://shopify/Product/16827480408455	socken	Sportsocken mit hohem Schaft für Damen und Herren
 gid://shopify/Product/16827497185671	koffer	Kosmetikkoffer mit ausklappbaren Fächern und Spiegel
 gid://shopify/Product/16827526087047	maske	LED-Gesichtsmaske mit Halsaufsatz für LED-Licht
+gid://shopify/Product/16832183992711	tasche	Thermische Packtasche 27x17x26 cm
+gid://shopify/Product/16832238322055	mantel	Geometrischer Puzzle-Kapuzenmantel
