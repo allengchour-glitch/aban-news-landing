@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-25T15:28:32Z",
+ "pruefer_stand": "2026-12-25T17:40:31Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (16:27 UTC)",
-   "letzter_versuch": "2026-12-25T16:27:35Z",
+   "grund": "Vorrat leer (17:39 UTC)",
+   "letzter_versuch": "2026-12-25T17:39:27Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-25T16:27:35Z",
+   "reserviert_um": "2026-12-25T17:39:27Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3170,7 +3170,7 @@
   "reel_igfb-20261226T1915": {
    "basis_utc": "2026-12-26T19:15:00Z",
    "format": "reel_igfb",
-   "grund": "Ersatz adoptiert [476276616, 476276620]→[485711860, 485711955]",
+   "grund": "zurückgezogen: Produkt 15450836566401 doppelt belegt: Ware schon in tiktok-20261226T1905",
    "handle": "pilz-tischlampe-mit-warmem-led-licht-261888",
    "handles": [
     "pid:16745040281991",
@@ -3178,14 +3178,11 @@
     "pilz-tischlampe-mit-warmem-led-licht-261888"
    ],
    "letzter_versuch": "2026-12-19T20:17:45Z",
-   "mc_ids": [
-    485711860,
-    485711955
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-19T20:17:45Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-26T19:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20261227T1115": {
    "basis_utc": "2026-12-27T11:15:00Z",
@@ -3248,7 +3245,7 @@
   "reel_igfb-20261228T1715": {
    "basis_utc": "2026-12-28T17:15:00Z",
    "format": "reel_igfb",
-   "grund": "Ersatz adoptiert [479763034, 479763037]→[485712156, 485712275]",
+   "grund": "zurückgezogen: Produkt 16603356397959 doppelt belegt: Ware schon in tiktok-20261228T1905",
    "handle": "faltbare-geldborse-mit-blumenmuster-288064",
    "handles": [
     "faltbare-geldborse-mit-blumenmuster",
@@ -3256,19 +3253,16 @@
     "pid:16822339240327"
    ],
    "letzter_versuch": "2026-12-22T03:57:18Z",
-   "mc_ids": [
-    485712156,
-    485712275
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T03:57:18Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-28T17:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20261229T1115": {
    "basis_utc": "2026-12-29T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "Ersatz adoptiert [479571924, 479571929]→[485712493, 485712586]",
+   "grund": "zurückgezogen: Produkt 15479417635201 doppelt belegt: Ware schon in tiktok-20261229T1905",
    "handle": "perlenkette-mit-herz-und-kreuzanhanger-668500",
    "handles": [
     "perlenkette-mit-herz-und-kreuzanhanger",
@@ -3276,14 +3270,11 @@
     "pid:16811537727879"
    ],
    "letzter_versuch": "2026-12-22T00:21:07Z",
-   "mc_ids": [
-    485712493,
-    485712586
-   ],
+   "mc_ids": [],
    "reserviert_um": "2026-12-22T00:21:07Z",
-   "status": "geplant",
+   "status": "offen",
    "termin_utc": "2026-12-29T11:15:00Z",
-   "versuche": 1
+   "versuche": 0
   },
   "reel_igfb-20261229T1715": {
    "basis_utc": "2026-12-29T17:15:00Z",
@@ -6196,6 +6187,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-25T16:27:45Z",
+ "stand": "2026-12-25T17:40:34Z",
  "version": 1
 }
