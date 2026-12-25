@@ -1,5 +1,5 @@
 {
- "pruefer_stand": "2026-12-25T09:44:17Z",
+ "pruefer_stand": "2026-12-25T12:14:34Z",
  "slots": {
   "bild-20261019T0745": {
    "basis_utc": "2026-10-19T07:45:00Z",
@@ -635,10 +635,10 @@
   "karussell-20270101T2015": {
    "basis_utc": "2027-01-01T20:15:00Z",
    "format": "karussell",
-   "grund": "Vorrat leer (10:39 UTC)",
-   "letzter_versuch": "2026-12-25T10:39:28Z",
+   "grund": "Vorrat leer (12:13 UTC)",
+   "letzter_versuch": "2026-12-25T12:13:26Z",
    "mc_ids": [],
-   "reserviert_um": "2026-12-25T10:39:28Z",
+   "reserviert_um": "2026-12-25T12:13:26Z",
    "status": "offen",
    "termin_utc": "2027-01-01T20:15:00Z",
    "versuche": 2
@@ -3111,7 +3111,7 @@
   "reel_igfb-20261225T1115": {
    "basis_utc": "2026-12-25T11:15:00Z",
    "format": "reel_igfb",
-   "grund": "",
+   "grund": "Planer-Status Fehler nach dem Termin",
    "handle": "computerrucksack-mit-usb-ladefunktion-251136",
    "handles": [
     "computerrucksack-mit-usb-ladefunktion",
@@ -3124,7 +3124,7 @@
     474353650
    ],
    "reserviert_um": "2026-12-18T11:57:06Z",
-   "status": "geplant",
+   "status": "fehler",
    "termin_utc": "2026-12-25T11:15:00Z",
    "versuche": 1
   },
@@ -6196,6 +6196,6 @@
    "versuche": 1
   }
  },
- "stand": "2026-12-25T10:39:38Z",
+ "stand": "2026-12-25T12:14:34Z",
  "version": 1
 }
