@@ -1,0 +1,62 @@
+name: Klänge aufnehmen (ElevenLabs)
+
+# Nimmt Geräusche und Musik nach einer Liste auf (Aufbau: automation/klang_aufnahme.mjs). Nur Handstart, kostet Credits.
+# Protokoll und Artefakte sind öffentlich: Die Liste wird aus der Ereignisdatei gelesen und steht nicht im Protokoll, und mit
+# einem öffentlichen Schlüssel ist das Ergebnis verschlüsselt. Ins Repo kommt nichts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      liste:
+        description: 'Liste als JSON'
+        required: true
+      schluessel:
+        description: 'Öffentlicher Schlüssel (PEM) für ein verschlüsseltes Paket; leer = offene Dateien'
+        required: false
+        default: ''
+      max_sekunden:
+        description: 'Deckel: bestellte Sekunden zusammen'
+        required: false
+        default: '300'
+      trocken:
+        description: 'Nur prüfen und rechnen, nichts aufnehmen'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: klang-aufnahme
+  cancel-in-progress: false
+
+jobs:
+  aufnahme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/klang_aufnahme.mjs
+            automation/klang_aufnahme_test.mjs
+            .github/workflows/klang-aufnahme.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Prüfregeln ohne Netz
+        run: node automation/klang_aufnahme_test.mjs
+      - name: Aufnehmen
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MAX_SEKUNDEN: ${{ inputs.max_sekunden }}
+          TROCKEN: ${{ inputs.trocken }}
+        run: node automation/klang_aufnahme.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: klaenge
+          path: klang-paket
+          if-no-files-found: ignore
+          retention-days: 3

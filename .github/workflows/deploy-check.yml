@@ -101,6 +101,8 @@ jobs:
       - name: Gitarrenstudio, Lehrertipps pruefen
         run: node automation/gitarre_tipps_aufnahme_test.mjs
 
+      - name: Klang-Werkzeug prüfen (ohne Netz)
+        run: node automation/klang_aufnahme_test.mjs
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
