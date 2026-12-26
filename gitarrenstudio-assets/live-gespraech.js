@@ -153,6 +153,10 @@ class LiveGespraech {
     const antwort = (intent, satz, aktion = null, optionen = null) =>
       ({ intent, text: this._danielSagt(satz), aktion, optionen });
 
+    if (/^(weiter|nächste|naechste|nächste übung|weiter gehts|next)\b/.test(t)) {
+      /* Schnell-Lerner-Fluss (Fortgeschrittene): nächste Übung ohne Menü-Weg. */
+      return antwort('weiter', 'Weiter geht es – nächste Übung. Ein sauberer Lauf am Ziel-Tempo zählt, dann sind wir schon weiter.', 'naechste-uebung');
+    }
     if (/(zeig|vormachen|vorzeigen|spiel.*vor)/.test(t)) {
       this.zustand = 'vormachen';
       return antwort('vormachen', 'Gern – ich spiele es langsam vor. Schau auf meine Griffhand.', 'vormachen');
