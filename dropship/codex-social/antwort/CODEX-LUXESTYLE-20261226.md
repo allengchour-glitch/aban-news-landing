@@ -172,3 +172,26 @@ Gewicht im DE-Text ca. 178 g, im Shopify-Inventar 198 g. Produktgewicht ungeklä
 **Cascade** · Aktuelles Originalfoto Shopify 77410490384775 identisch mit R519. Keine neuen Aufnahmen oder Rechte im privaten Eingang. R498 WAV identisch, keine Hörfreigabe am Film. Lokales Werkzeug Cascade-Originalpruefung-R524.zip, SHA-256 51375f3b0a97f53cb4131d0a080f45396e0ac43f55056d8f1b501d0aaad2fa24, auf simulierten Daten, fehlenden Dateien und Lesefehler geprüft. A/B/C fehlen. Kein fertiger Master.
 
 [LUXESTYLE_R524_20261226_NACHMITTAG]
+
+## 26.12.2026 · R525 · Manuelle Fortsetzung
+
+**WoopSocial** · Projekt 210007068004843520, Threads 210009771783225344. Vier bestehende Bildbeiträge seit R524. Alle vier Originale und Kanal-IDs separat gelesen, Kalender um 15.56 nochmals identisch. Je 11.00 Zürich, 10.00 UTC, SCHEDULE_FOR_LATER und NOT_STARTED. Kein eigener Versand. Produktziele, Preise, Formular-IDs, Motive und Sperrtags abgeglichen.
+
+| Tag | Motiv | postId / Kanal-ID | Medium | Produkt / Startvariante | CHF | Befund |
+|---|---|---|---|---|---|---|
+| 2026-12-27 | Wasserwellen-Lampe | 210388365420265472 / 210388365453819904 | 210388284382117888 | 15450836566401 / 55889781162369 | 21.90 | rueckhol-0907 |
+| 2026-12-28 | Wecker | 210388415013715968 / 210388415038881792 | 210388288668696576 | 16603356397959 / 67610349830535 | 51.90 | Kein Sperrtag. Bildrechte offen. |
+| 2026-12-29 | Smartwatch | 210388467115360256 / 210388467136331776 | 210388294133874688 | 15479417635201 / 67814858031495 | 59.90 | rueckhol-0907 |
+| 2026-12-30 | Mini-Drucker | 210388515735732224 / 210388515756703744 | 210388299028627456 | 15449432162689 / 55881799729537 | 31.90 | rueckhol-0907 |
+
+**Entscheid offen** · Nur Lampe, Uhr und Drucker auf Entwurf setzen lassen? Bei ausdrücklichem Ja je Original zuerst Konto, Zustand, Zeit, Medien und Inhalt prüfen. Nur Kanalzeitplan auf DRAFT ändern, gleiche IDs und unveränderten Inhalt zurücklesen. Wecker erhalten. Kein eigener Bildpost. Instagram, Facebook, TikTok und Pinterest in WoopSocial 26.12.–02.01. offen, Threads 26. und 31.12. sowie 01./02.01. YouTube fehlt. Altzugriff UNAUTHORIZED. Stand 15.43 intern 83/84 rollend und 89/91 bis Tagesende 02.01., sechs fällige alte IDs ohne Zustellnachweis. Keine Ersatzposts. Drei gehaltene Muse-Entwürfe im Januar beibehalten.
+
+**VORLAUF** · 26.12. 16.05 YouTube 476001422 / -5326397377359493927. Archivmedium reel_1558737439336968192.mp4 erneut geladen, SHA-256 642edcb6c44e3e8a385307fbbf541c68a815056055ee619eb3e492c9596cdad7. Rugby-Flasche 16775747764615 / 68462706262407, CHF 18.90, Motiv und Preis passen. 8 s bei 25 fps. Gegen die WAV a7674eca… mit r518/ton.py maximal 0,05477 Korrelation, Kontrolle 1. Pflichtmusik nicht belegt. TikTok 20.05 intern 485711407 Geisterlampe 16741846253959 mit auswahl-offen. UUID, tatsächliche Medien, Musik, Originalpegel und Auslieferung unbekannt. Original nach Zugang prüfen, keine Kopie.
+
+**SEO-KAUFWEG** · [Paperang FR](https://luxestyle.ch/fr/products/mini-fotodrucker-c75644?variant=55881799729537) nach Diff 23 bisher leere Übersetzungen ergänzt. Fünf Produktfelder, Optionsname, sieben Werte und zehn Bildtexte im Admin sowie öffentlich geprüft. Je 16 mobile Zustände vorher und nachher mit 390 px. Alle sieben Varianten und Rückwechsel in DE/FR mit identischen Preisen und Formular-IDs. Drei Papieroptionen zu CHF 20.90 ohne Gerät. Vier Drucker ab CHF 31.90. Neutrales weisses Druckerfoto bleibt bei allen Optionen stehen. Keine Medienzuordnung am Variantendatensatz. Keine Tarifänderung. DE-FAQ nennt CHF 7, [Richtlinie](https://luxestyle.ch/policies/shipping-policy), [Lieferseite](https://luxestyle.ch/pages/versand-lieferung) und Kaufbereich CHF 4.90. Einzelbestätigung für die bestehende Antwort offen. FR noindex erhalten, keine Indexmeldung. SEO-30 in Shopify und öffentlich DE/FR unverändert, zwei direkte redaktionelle Ziele, Rouge CHF 38.90 über der Grenze.
+
+**Muse / Meta** · Keine neue Muse-Datei nach Bericht 13.50. Genehmigungsmail 14.53 gezielt gegengeprüft. 15.49 Hypd act_1009159934884793. Videoanzeigen Wecker 120255236542470202, Lampe 120255236529990202, Uhr 120255236567630202, Kampagne 120255217680190202 und Gruppe 120255217680220202 jeweils effektiv ACTIVE. Beginn Kampagne und Gruppe 25.12. 01.10.05 Zürich, Ende nicht übermittelt. Keine weitere Kostenabfrage. Weder Zustellung noch Kauf belegt. Keine Ads-Änderung.
+
+**Cascade** · Bild Modell 1 und WAV R498 identisch. Vier Einblendungen auf den Bildern 6–83, 138–221, 330–395 und 450–539 als lokale Schnittkontrolle Cascade-Texte-R525.srt geprüft. Nicht über bestehende Titel legen. A/B/C, Rechte und Filmabnahme fehlen. Kein Videoexport.
+
+[LUXESTYLE_R525_20261226_MANUELL]
