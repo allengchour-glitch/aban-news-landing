@@ -30,3 +30,108 @@ Die drei geprüften Original-URLs vom 26.12. enthalten AAC. Im Abgleich mit luxe
 - Cascade Modell 1. Eingang leer. Drehkarte R519 stellt R498 bytegenau wieder her, zwei veränderte Bytes in R518. Vier Einblendungen und drei Schnittpaare aus lokalen Originalen prüfbar. A/B/C, Rechte, Hör- und Filmabnahme fehlen. Kein Upload. Keine MP4.
 
 [LUXESTYLE_R519_20261226_MORGEN]
+
+## R520 · 26.12.2026 · Manuelle Folgeprüfung ab 11.51 Uhr Zürich
+
+**Aktueller Auftrag.** Die am 20.12. gestartete Kaufwache bleibt abgeschlossen. Der Inhaber hat neu «bis zum Verkauf» beauftragt. Die bestehende Aufgabe 6ad336cc3a388191bc05642ef858af99 führt KAUFZIEL_20261226 ab createdAt > 2026-12-26T10:51:30Z im bisherigen Zeitplan. Ergebnis jeweils im Projektgedächtnis. Keine zusätzliche Automation. Shopify 94368563585, luxestyle.ch, CHF, Zürich bestätigt. Drei Metricool-Verbindungen verlangen Neuanmeldung. Keine Betriebsänderung im Shop, an Anzeigen, Flows, Publisher oder Social-Konten.
+
+### Dringend · Geschützte Termine einzeln prüfen
+
+[Interner Plan vom 26.12. um 11.39](https://github.com/allengchour-glitch/aban-news-landing/blob/73a4d8e124a8e0d8d543559a71b963b319aaf85b/dropship/_vorlauf_plan.json) bis 02.01. · 94 von 96 Fenstern, 107 verschiedene IDs. Rollend zum Planzeitpunkt 83 von 84. Karussell 01.01. und 02.01. um 21.15 offen, Threads ohne Zeile. Am 30.12. neue IDs 486555540 und 486555543 um 12.15 sowie 486555306 um 20.05. 65 IDs samt Zeiten in R518 wiedergefunden, darunter kein gleicher Medienpfad je Kanal. 42 ohne diesen Vergleich. Alle sechs Kanäle live für 26.12.–02.01. unbekannt. Keine neuen Belege für Auslieferung oder Fehler aus dem geprüften GitHub-Lauf. UUIDs unten aus R518. Kein Ersatzversand.
+
+| Zeit Zürich | Bestehende ID und UUID | Beleg und kleinste Abhilfe |
+|---|---|---|
+| 12.15 Instagram | 475750918 / `-675260684805652307` | Film und Variante gemäss nächstem Absatz abgleichen. Kanalstatus einzeln lesen. |
+| 12.15 Facebook | 475750923 / `4871520558588775932` | Gleiche Datei. Kanalstatus getrennt prüfen. |
+| 13.05 TikTok | 475792443 / `1766864137942090195` | 16741763187079, 68335847244167 CHF 34.90. auswahl-offen und 10 Tags. Kleber als Titelbild, Gerät im Film. Erst Lieferumfang, Bio, tiktokData.music, originalVolume und Originalmusik klären. Kein eigener Start. |
+
+[Rechner](https://luxestyle.ch/products/faltbarer-taschenrechner-mit-schreibfeld-187264?variant=68364618006919) · 16747801837959 ACTIVE, einzige Variante 68364618006919 ohne Farbauswahl, CJ-1728298713858187264, CHF 29.90, 8 Tags inkl. auswahl-offen. Keine zugeordnete Variantenaufnahme. Preis und Formular-ID öffentlich bestätigt. Alle 20 Galeriebilder zeigen das schwarze Gerät bzw. dessen Details. Der hinterlegte Film zeigt ein rosa Modell mit anderer Tastatur. [Original aus R518](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/reel_1728298713858187264.mp4) heute HTTP 200, SHA-256 4a0878c2c6b8653e09638604fd95a151518cf2aac73bda12cfde383759f650f2. Audio 11.69 s, Signalvergleich 0.06643, Positivkontrolle 1.00, kein Musiknachweis. Keine eigene Freigabe. Bei ausstehendem Termin nur mit konkreter Entscheidung zurückhalten. Zuordnung zum tatsächlich gelieferten Modell vor jeder Verwendung klären.
+
+### Muse und Kaufweg
+
+[Muse-Bericht 11.27 Uhr](https://drive.google.com/open?id=1d1A3SYru9-7meNkmJsUni6cui4eg0iER) gelesen. Drei Änderungen in der Oberfläche offen laut Muse. Keine Zuordnung zu den neuen Versions-IDs belegt. Kein Klick auf «Veröffentlichen». Shopify Messaging laut Muse mit zwei Warenkorb-Abläufen und einem Checkout-Ablauf, Überschneidung mit Klaviyo möglich. Klaviyo verlangt Anmeldung. Keine doppelte Zustellung belegt.
+
+Der Messenger-Befund aus R519 für die damalige Lampenfassung ist für die aktuelle Facebook-Mobilvorschau überholt. Hypd act_1009159934884793, Seite 1049840534888592, aktive Anzeigen und Versionen frisch gelesen. Jeweils SHOP_NOW und direktes Produktziel samt utm_campaign=top in MOBILE_FEED_STANDARD belegt. Instagram-Vorschauen zeigen den Kaufknopf, das konkrete Klickziel bleibt dort offen. Keine Anzeigenklicks. Pausenentwurf aus R519 weiterhin validiert, unverändert. Keine zweite Kostenmessung.
+
+| Ziel | Anzeige | Aktuelle Version | Mobil DE und FR, 390 × 844 |
+|---|---|---|---|
+| Lampe | 120255223714130202 | 1528804055790507 | Quadratisch CHF 21.90, Krone CHF 18.90, zurück. rueckhol-0907 |
+| Wecker | 120255223801940202 | 1115384394877921 | CHF 51.90. FR Titel, Text, Kategorie und SEO deutsch |
+| Uhr | 120255223825980202 | 1521110913290012 | Rosa, Silber, zurück. CHF 59.90. rueckhol-0907 |
+
+14 Zustände mit passendem Bild, Preis und Warenkorb-ID. Keine Bestellung. Über den Grund für den Abstand zwischen Klicks und erfassten Seitenaufrufen ist damit nichts bewiesen.
+
+### Wecker · Nur Vorschlag für das Theme
+
+[DE](https://luxestyle.ch/products/sonnenaufgangs-wecker-mit-bluetooth-so-611800) · Der Hinweis verdeckte bei scrollY 0 im eingeschränkten mobilen Browsertest nach 12.7 s alle neun geprüften Punkte des Knopfs. Nach Ausblenden 9/9 frei, auch 48 px weiter unten bei eingeblendeter Blase 9/9 frei. Lokaler Test der zwei Ergänzungen in der aktuellen HTML-Antwort bei scrollY 0 ebenfalls 9/9 frei und Hilfe sichtbar. 100 zusätzliche simulierte Fälle bestanden. Keine Aussage zur Häufigkeit oder zu entgangenen Käufen. Nur automatische Blase auf deutschen Produktseiten bis 749 px ausblenden. Keine Theme-Freigabe. Vor Übernahme aktuelle Fassung erneut vergleichen. Basis 217034654087, SHA-256 der Sektion 63e1ddb33ab19c32a203934b0a68f85ece9a1e5b0eb13963ee6091589459cda6.
+
+```diff
+--- a/sections/lux-assistent.liquid
++++ b/sections/lux-assistent.liquid
+@@ -43,4 +43,8 @@
+ #luxas[data-hold]{display:none!important}
+ #luxas.luxas-up{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
++/* Auch nach dem Drehen darf ein bereits geöffneter Hinweis den Kauf nicht verdecken. */
++@media (max-width:749px) {
++  #luxas[data-seite="produkt"] #luxas-nudge { display:none }
++}
+ /* LuxeStyle 25.11.2026: Produktseite am Handy — der Hilfe-Knopf überdeckte im ersten Bildschirm Titel/Farbfelder (Kaufweg-Analyse). Nur runder Knopf ohne Text, etwas kleiner. */
+ @media (max-width:749px){#luxas[data-seite="produkt"] .luxas-btn{min-height:48px;padding:0 2px;gap:0}#luxas[data-seite="produkt"] .luxas-btn-t{display:none}#luxas[data-seite="produkt"] .luxas-btn-bot{width:42px;height:42px}#luxas[data-seite="produkt"]{right:10px}}
+@@ -495,4 +499,6 @@
+   function nudgeZeigen(){
+     if(nudgeGezeigt)return;
++    /* Auf mobilen Produktseiten bleibt die Hilfe manuell erreichbar. */
++    if(root.getAttribute('data-seite')==='produkt' && window.matchMedia && window.matchMedia('(max-width:749px)').matches)return;
+     try{if(sessionStorage.getItem('luxas.n')==='1')return}catch(e){}
+     if(!panel.hidden||root.hasAttribute('data-hold'))return;
+```
+
+### Wecker · Lokale Textkorrektur
+
+[FR](https://luxestyle.ch/fr/products/sonnenaufgangs-wecker-mit-bluetooth-so-611800) · 16603356397959, Variante 67610349830535, Basis 26.12. 08.11 UTC. ACTIVE, 15 Tags, CONTINUE ohne Tracking. Fünftes Bild 77434933117319 mit Zeichnung und Spezifikation 180 × 110 × 150 mm. Lieferumfang, Strom und Funktionen aus DE. Die FR-Übersetzung braucht hier ein einfaches div, weil das Theme beim übersetzten Zwischentitel sonst den Absatz zu Versand und Rückgabe entfernt. In Liquid und mobil getestet. Die vorhandenen Bedingungen bleiben erhalten. Aktuelle Identitäten, öffentliche Ausgabe, Bild und leere Felder vor Änderung erneut prüfen. Erst DE-Korrektur, dann neue Digests vor FR. Keine Änderung von Handle, Preis, Medien oder Einstellungen. Falls Claude parallel an diesen Objekten arbeitet, zuerst abgleichen.
+
+```diff
+@@ gid://shopify/Product/16603356397959 / body_html / de nach Einleitung @@
++ <p>Auf dem Nachttisch braucht der Wecker 18 cm in der Breite und 11 cm in der Tiefe. Er ist 15 cm hoch.</p>
+@@ gid://shopify/Product/16603356397959 / title / fr @@
++ Réveil simulateur d’aube avec enceinte Bluetooth
+@@ gid://shopify/Product/16603356397959 / body_html / fr @@
++ <p>La lumière augmente progressivement pour reproduire le lever du soleil. Le soir, choisissez l’un des 24 sons intégrés, par exemple un bruit continu, ou écoutez votre musique via l’enceinte Bluetooth.</p><h3>Sur la table de nuit</h3><p>Le réveil mesure 18 cm de large, 11 cm de profondeur et 15 cm de haut.</p><p>Il fonctionne sur alimentation USB (5 V, 2 A). Le câble USB est fourni, l’adaptateur secteur n’est pas inclus.</p><h3>Au réveil et le soir</h3><ul><li>Répétition de l’alarme à volonté, avec intervalle réglable</li><li>Arrêt automatique possible après 2 heures</li></ul><p>La boîte contient le réveil, le câble USB et le mode d’emploi.</p><div><h3>Expédition et livraison</h3><p>Délai indicatif de 10 à 20 jours ouvrés. Droit de retour de 30 jours selon les conditions de la boutique.</p></div>
+@@ gid://shopify/Product/16603356397959 / product_type / fr @@
++ Éclairage
+@@ gid://shopify/Product/16603356397959 / meta_title / fr @@
++ Réveil simulateur d’aube avec enceinte Bluetooth
+@@ gid://shopify/Product/16603356397959 / meta_description / fr @@
++ Réveillez-vous avec une lumière progressive. Ce réveil propose 24 sons et une enceinte Bluetooth. Câble USB fourni, adaptateur secteur non inclus.
+@@ gid://shopify/MediaImage/77434933051783 / alt / fr @@
++ Réveil de face avec un soleil sur l’eau et une horloge numérique à la base
+@@ gid://shopify/MediaImage/77434932986247 / alt / fr @@
++ Réveil allumé sur une surface en bois, dans un rayon de soleil
+@@ gid://shopify/MediaImage/77434933019015 / alt / fr @@
++ Personne assise en tailleur près du réveil allumé
+@@ gid://shopify/MediaImage/77434933084551 / alt / fr @@
++ Progression de la lumière du réveil entre 7 h et 7 h 10
+@@ gid://shopify/MediaImage/77434933117319 / alt / fr @@
++ Réveil de 18 cm de large, 11 cm de profondeur et 15 cm de haut avec câble USB et mode d’emploi
+@@ gid://shopify/MediaImage/77434933150087 / alt / fr @@
++ Main sur les commandes situées au-dessus du réveil
+```
+
+[LUXESTYLE_R520_20261226_MANUELL]
+
+## R522 · 26.12.2026 · WoopSocial ab sofort
+
+Der Inhaber beauftragt die fortlaufende Planung über WoopSocial mit sieben Tagen Vorlauf ohne Doppelposts und die Weiterarbeit mit Muse bis zum Verkauf. Die bestehende Codex-Aufgabe 6ad336cc3a388191bc05642ef858af99 wurde auf «LuxeStyle mit WoopSocial und Muse steuern» umgestellt und zurückgelesen. Weiter 08/14/19 Uhr Zürich. Keine parallele Aufgabe. Neue Social-Termine ausschliesslich über WoopSocial. Metricool nur zur Prüfung von Altbestand. Keine Änderungen an bestehenden Beiträgen, am Repo-Publisher, an Sperrfristen oder Workflows. Die Umstellung der Codex-Aufgabe ist kein Nachweis, dass externe Abläufe abgeschaltet sind.
+
+### Kalender und Schutz vor Doppelposts
+
+- WoopSocial um 12.53 Uhr Zürich. Projekt 210007068004843520. Instagram, Threads und TikTok luxestyle.ch, Facebook LuxeStyle CH 1049840534888592 und Pinterest luxestyleCH jeweils CONNECTED. YouTube fehlt. 16 Boards. Für Cascade «Schmuck & Accessoires» 1111333714239531707 frisch prüfen. Die Endung 706 gehört zu Herrenmode.
+- Gesamtliste, Warteschlange und Historie separat abgerufen. Keine Folgeseite. Keine Einträge in WoopSocial und keine Medien im Projekt. Alle Tage 26.12.–02.01. in WoopSocial offen. Bestehende Plattformtermine über Metricool unverändert unbekannt, lux verlangt Neuanmeldung. Nie aus einer leeren Liste auf einen freien Termin schliessen.
+- Plan-Blob 87d044751bc12fd1e872836eb19493f765ab2e07. Ab 12.52 Uhr rollend 83 von 84 internen Fenstern belegt, 94 IDs davon 61 mit früherer UUID. In den ganzen acht Kalendertagen 94 von 96, 107 IDs davon 65 mit früherer UUID. 01.01. und 02.01. um 21.15 Karussell offen, letzteres erst ausserhalb des rollenden Fensters. Kein verfügbares freigegebenes Original nachgewiesen. Threads fehlt im alten Plan. Keine zusätzliche Planung ohne sichere Prüfung je Kanal. Für 13.05 TikTok siehe R520. Datei erneut HTTP 200, bytegleich. Titelbild, Produktzuordnung, Zusatzmusik und Originalpegel ungeklärt. Kein Ersatzversand.
+- [Muse-Abgleich](https://docs.google.com/document/d/181QIdpXFgiM4mj3x11dHsDaxs1dzi0oP33VJwVqmf8s/edit). Am 26.12. stehen um 20.05/20.15 im internen Plan Geisterlampe/Ladestation, am 28.12. um 18.15/20.05 Becherwärmer/Kopfhörer, am 29.12. um 12.15/20.05 Busy Board/Katzenball. Sechs Zeitfenster weichen vom angekündigten Motiv ab. Die Halteliste auf main enthält Lampe, Wecker und Uhr vom 08.–10.01. als Entwürfe. Alle drei erhalten, Originale abgleichen. Cascade bleibt ohne neue A/B/C-Aufnahmen oder Rechtebeleg. Keine Social- oder Werbeänderung.
+
+### Erledigt · FR-Wecker
+
+[FR-Produktseite](https://luxestyle.ch/fr/products/sonnenaufgangs-wecker-mit-bluetooth-so-611800) · Zum Entwurf R520 sind jetzt alle elf bisher leeren französischen Werte live. Titel, Beschreibung, Kategorie, beide SEO-Texte und die sechs Bildbeschreibungen wurden ergänzt. Direkt zuvor Produkt, Fotos, leere Felder, Original-Digests, Preis, Shop und WoopSocial-Konten erneut abgeglichen. Shopify meldete keine Feldfehler. Alle elf Werte im Admin exakt und aktuell sowie im öffentlichen HTML nachgelesen. Die französische Seite enthält die Masse aus Bild 5, den USB-Hinweis sowie die bisherigen Versand- und Rückgabebedingungen. Mobil DE/FR vor und nachher Hauptbild, Formular 67610349830535, CHF 51.90 und aktiven Knopf geprüft. Kein Anzeigenklick, keine Bestellung. DE-Text und Theme unverändert, noindex auf FR erhalten. FR-Vorschlag von R520 nicht noch einmal anwenden. «Elektronik nach Anschluss» im französischen Navigationspfad bleibt als eigene Prüfung offen. Keine Änderung der übergeordneten Kategorie.
+
+[LUXESTYLE_R522_20261226_WOOP]
