@@ -22447,3 +22447,7 @@ gid://shopify/Product/16812093014407	24->1	Baby-Spielbogen aus Kiefernholz
 gid://shopify/Product/16819963232647	136->0	Elektronischer Messbecher mit Küchenwaage
 gid://shopify/Product/16824043962759	13->1	Rucksack mit Applikation für Damen
 gid://shopify/Product/16842240131463	41->2	Wolle Karomuster-Schal 60x190 cm
+gid://shopify/Product/16844340068743	91->0	Kapuzenpullover-Schleier aus Polyester
+gid://shopify/Product/16844340887943	38->2	Chunky Heel Sandalen mit Schnalle
+gid://shopify/Product/16844341313927	8->1	Duftkerzen-Set im Quantum Conjecture Design
+gid://shopify/Product/16844345344391	49->1	Vintage Baumwollschal 23 cm
