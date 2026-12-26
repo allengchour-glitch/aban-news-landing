@@ -3,6 +3,7 @@
  * Zählweise wie die übrigen Modul-Tests: jede Prüfgruppe = 1 OK. */
 'use strict';
 const assert = require('assert');
+const fs = require('fs');
 const path = require('path');
 const A = p => path.join(__dirname, p);
 
@@ -242,6 +243,18 @@ pruefe('stimme-und-referenztoene', () => {
   assert.strictEqual(ton.hz, 196.0); assert.ok(ton.kennzeichnung.includes('Synth'));
   assert.deepStrictEqual(F.TONART_ABDECKUNG.vorhanden.map(t => t.tonart), ['e-Moll (Em)', 'a-Moll (Am)']);
   assert.ok(F.TONART_ABDECKUNG.fehlend.length >= 5);
+});
+
+/* 19: Handy-Sicht als CSS-Prüfung (Media-Query, Touch-Ziele, kein Überlauf) */
+pruefe('handy-css-regeln', () => {
+  const css = fs.readFileSync(path.join(__dirname, 'erklaerung.css'), 'utf8');
+  assert.ok(css.includes('@media (max-width:420px)'), 'Handy-Media-Query fehlt');
+  assert.ok(css.includes('min-height:44px') || css.includes('min-height:52px'), 'Touch-Ziele <44px');
+  assert.ok(css.includes('overflow-x:hidden'), 'Horizontales Scrollen nicht gesperrt');
+  assert.ok(css.includes('94vw'), 'Dialogbreite nicht handy-sicher');
+  assert.ok(css.includes('font-size:.95rem'), 'Mindest-Schrift fehlt');
+  const prem = fs.readFileSync(path.join(__dirname, 'premium.css'), 'utf8');
+  assert.ok(prem.includes('@media (max-width:560px)'), 'Premium-Handy-Query fehlt');
 });
 
 console.log('ERKLAERUNG-TESTS: ' + ok + '/' + ok + ' OK');

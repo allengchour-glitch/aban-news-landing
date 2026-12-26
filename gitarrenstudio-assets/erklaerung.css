@@ -31,10 +31,24 @@ details.erk-schicht summary{min-height:44px;display:flex;align-items:center;curs
 .fort-toene{display:flex;flex-wrap:wrap;gap:.45rem}
 .fort-toene button{min-height:44px}
 
+/* --- Handy-Sicht (Besitzer 13:25, eigener Abnahme-Punkt) ---
+ * Diese Dialoge liegen NIE dauerhaft über der Bühne: sie öffnen nur auf
+ * Abruf (modal) und schliessen per × – beim Spielen bleibt die Bühne frei.
+ * Regeln: kein horizontales Scrollen, Touch-Ziele ≥44 px, Text ≥ ~14 px. */
+#erkDialog,#fortDialog{max-width:min(680px,94vw);overflow-x:hidden;max-height:92dvh;overflow-y:auto}
+.erk-schicht p,#fortDialog p,#fortDialog li{font-size:.95rem;line-height:1.5}
+#fortDialog .fort-toene button{flex:1 1 46%}
+
 @media (max-width:420px){
-  #erkDialog{padding:.8rem}
+  #erkDialog{padding:.8rem;width:94vw}
   .erk-schicht{padding:.6rem}
-  #fortDialog{padding:.8rem}
+  #fortDialog{padding:.8rem;width:94vw}
+  /* Etüden-Filter + Serien einspaltig stapeln, nichts läuft über */
+  #fortDialog .row{flex-direction:column;align-items:stretch}
+  #fortDialog select{width:100%}
+  .fort-toene button{flex:1 1 100%;min-height:48px}
+  #fortWeiter{min-height:52px;font-size:1rem}   /* «Nächste Übung» gross, Daumen-Zone */
+  .erk-zusammenfassung{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
   .erk-schicht,.erk-auszug{transition:none}
