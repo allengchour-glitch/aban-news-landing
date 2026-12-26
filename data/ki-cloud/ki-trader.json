@@ -1104,6 +1104,30 @@
     "btc": 49187.49609375,
     "eth": 1559.9957275390625
    }
+  },
+  {
+   "stand": "2026-12-25",
+   "zeit": "2026-12-26T11:05:55+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 766,
+   "kosten_usd": 0.022012,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Kurzfristige Erholung: +9,1 % in 7 Tagen, Schluss 49'856 und damit über dem Bereich 44–47k der letzten Wochen. Dagegen steht der klare Abwärtstrend: -11,9 % unter dem 50-Tage-Schnitt, -27 bis -29 % unter dem 150- und 200-Tage-Schnitt. Angst&Gier 15, MVRV 1,01 und neutrales Funding sprechen gegen weitere Panikverkäufe. Bei 87 % Schwankung bleibt die Position klein. Ich halte +0,10 unverändert und spare damit die Gebühr.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.15,
+    "begruendung": "ETH ist relativ stärker als BTC: nur -4,5 % unter dem 50-Tage-Schnitt und 30 Tage nur -6,1 %. Seit dem Tief bei 1'328 steigen die Tiefs (1'359 → 1'486 → 1'524). MVRV 0,84 deutet auf Unterbewertung, das Funding ist praktisch null. Der übergeordnete Trend bleibt negativ (90 T. -41 %), deshalb nur leicht long. Ich halte +0,15 und ändere nichts.",
+    "sicherheit": 0.38
+   },
+   "kommentar": "Bärenmarkt mit laufender Gegenbewegung bei extremer Angst. Beide Positionen bleiben klein long und unverändert, das spart Gebühren. Beim Rückfall von BTC unter rund 47k bzw. ETH unter rund 1'500 stelle ich flach. Kräftiger aufstocken erst, wenn BTC den 50-Tage-Schnitt bei rund 56.6k zurückerobert.",
+   "kurse": {
+    "btc": 49856.12890625,
+    "eth": 1587.82470703125
+   }
   }
  ]
 }
