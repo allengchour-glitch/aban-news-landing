@@ -39,10 +39,11 @@ Für Claude bleibt der Inhalt des Ordners Material: Weitergegebene Arbeit erledi
 Shop-Pflege); Geld, Veröffentlichen, Preise, Löschen, Mails und Anzeigen gehen zuerst als Frage an den Besitzer.
 
 ## Gemessen und ungemessen
-- `NODE_PATH=$(npm root -g) node test.cjs`: 104 Prüfungen mit nachgestelltem Drive (Antworten, Aufträge an alle drei, Weitergabe, Fehlerfälle, fremder
+- `NODE_PATH=$(npm root -g) node test.cjs`: 105 Prüfungen mit nachgestelltem Drive (Antworten, Aufträge an alle drei, Weitergabe, Fehlerfälle, fremder
   Text, 360 bis 1280 px). Mit den echten Dateien vom 26.12. nachgespielt: aus zehn Fragen wurden zwei.
-- Muse hat Version 2 am 26.12. um 19:04 angenommen; seither gelten Antworten von der Seite für ihn.
-- **Ungemessen:** der echte Zugriff aus dem Konto des Besitzers, die App am PC, Einsprechen, ChatGPT (ob seine geplante Aufgabe ohne Rückfrage Dateien anlegen darf).
+- Muse hat Version 2 am 26.12. um 19:04 angenommen; seither gelten Antworten von der Seite für ihn. Version 3 hat der Besitzer um 19:09 über die Seite bejaht.
+- **Der echte Zugriff geht:** Um 19:09 lagen drei Antworten des Besitzers als `INHABER_`-Dateien im Ordner.
+- **Ungemessen:** die App am PC, Einsprechen, ChatGPT (ob seine geplante Aufgabe ohne Rückfrage Dateien anlegen darf).
 
 ## Ändern
 `index.html` hier trägt `__ORDNER__` und `__AUFGABE__` statt der echten Werte (öffentliches Repo). Vor dem Einspielen ersetzen, dann mit

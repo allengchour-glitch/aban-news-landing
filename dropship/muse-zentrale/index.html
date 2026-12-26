@@ -169,7 +169,9 @@ const klar=(t,mime)=>{
   t=(mime===DOC?t.split('\n\n').join('\n'):t).split('\n').map(z=>z.trimEnd()).join('\n');
   return t.replace(/\n{3,}/g,'\n\n').trim();
 };
-const fragenIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*FRAGE AN (?:DEN )?INHABER:?\s*(.+)$/gim)].map((m,i)=>({nr:i+1,text:m[1].replace(/\*\*/g,'').trim()}));
+// Geht eine Frage über mehrere Zeilen, die folgenden bis zum Fragezeichen dazunehmen (höchstens drei)
+const ganzeFrage=(erste,rest)=>{let f=erste;for(const z of rest.split('\n').slice(1,4)){if(f.includes('?')||!z.trim())break;f+=' '+z}return f.replace(/\*\*/g,'').replace(/\s*>\s*/g,' ').replace(/\s+/g,' ').trim()};
+const fragenIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*FRAGE AN (?:DEN )?INHABER:?\s*(.+)$/gim)].map((m,i)=>({nr:i+1,text:ganzeFrage(m[1],t.slice(m.index+m[0].length))}));
 const zurueckIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*ZUR(?:Ü|UE)CKGEZOGEN:?\s*((CLAUDE|MUSE|CHATGPT)_[^\s,]+?)(?:\.md)?,?\s+Frage\s+(\d+)/gim)].map(m=>({von:m[2].toLowerCase(),key:(m[1]+'#'+m[3]).toLowerCase()}));
 // Sinngleiche Fragen kann Claude als dieselbe markieren: «DOPPELT: Datei, Frage 5 = Datei, Frage 1»
 const doppeltIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*DOPPELT:?\s*([A-Z]+_[^\s,]+?)(?:\.md)?,?\s+Frage\s+(\d+)\s*=\s*([A-Z]+_[^\s,]+?)(?:\.md)?,?\s+Frage\s+(\d+)/gim)].map(m=>[(m[1]+'#'+m[2]).toLowerCase(),(m[3]+'#'+m[4]).toLowerCase()]);

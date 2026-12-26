@@ -4,7 +4,9 @@
 > Session ZUERST lesen und befolgen. Geändert nur auf ausdrücklichen User-Wunsch.
 
 ## Standing Rules
-1. **Stimme: seit 2.11.2026 erlaubt und erwünscht (Besitzer: «mit Hochdeutsch … gesprochene Stimme»), vorher galt «KEIN Voiceover» (12.6.2026).**
+1. **Stimme: seit 26.12.2026 KEINE Sprechstimme mehr in Marketing-Videos.** Der Besitzer hat die Frage «Sollen Marketing-Videos ab jetzt eine deutsche Stimme bekommen?»
+   am 26.12.2026 um 19:09 über seine Seite mit NEIN beantwortet. Das gilt für alle Helfer (Muse, ChatGPT, Codex, Claude). Text steht im Bild.
+   *Abgelöst, nur noch zur Geschichte (2.11. bis 26.12.2026):* Stimme erlaubt (Besitzer 2.11.: «mit Hochdeutsch … gesprochene Stimme»), davor «KEIN Voiceover» (12.6.2026).
    ⛔ **Keine Schweizer Stimme (Betreiber 23.11.2026: «kein ch stimme in zukunft»)** — keine de-CH-Stimmen (Azure/Edge `de-CH-JanNeural`, `de-CH-LeniNeural`) und keine Mundart; die alten Reel-Skripte auf `claude/luxestyle-status-tztnn1` ersetzen jede de-CH-Stimme jetzt durch `de-DE-FlorianMultilingualNeural`/`de-DE-SeraphinaMultilingualNeural`.
    Hochdeutsch (nicht Mundart), kurze Sätze (≤ 160 Zeichen, ≈ 8 s), keine Preise, Rabatte, Lieferzeiten, Bewertungen oder Versprechen.
    Stimme lokal und gratis mit Piper (`SPRECHER=…` in `dropship/reel-vorlage/reel_karte.sh`, Vorgabe `de_DE-thorsten-high`, Alternative `de_DE-ramona-low`);
