@@ -15,6 +15,9 @@ data.poses.M=[
 ];
 // Die Winkel jeder Kuppe sind auf Saitenlage, Drahtstärke und den
 // Abstand zum Bundstäbchen abgestimmt. E und A bleiben Em und Am.
+// Bei Em den freien Zeigefinger leicht gekrümmt zwischen H und G
+// bereithalten. So bleiben für Am oder E-Dur nur wenige mm Weg.
+data.poses.E.splice(0,4,4.1,52,-47,-91);
 // G-Dur 320003 mit dem kleinen Finger auf der hohen e-Saite.
 data.poses.G=[
   8.64246070,31.38132580,-24.57805747,-67.99633031,
@@ -320,12 +323,47 @@ const ausschnitt=netz=>ausschnitte.get(netz);
 const auflage=new Map(Object.values(data.poses).map(q=>[
   q,kuppen.map((_,d)=>abheben(d,q.slice(d*4+1,d*4+4).map(v=>v*rad)))
 ]));
+// Nur die sieben offenen Griffformen. Kamera, Ton und Hand teilen sich
+// dieselben Finger, Saiten und Bünde aus der Griffanzeige.
+const griffe=new Set(['E','A','D','C','G','EDur','ADur']),wechsel=new Map();
+// In der gegriffenen Endpose drückt die Beere den Draht leicht hinab.
+// Den Weg bis zur entspannten Saite in der Hubkurve vorhalten. Beim
+// Mittelfinger von Em und E-Dur sind es nur 0,09 mm statt rund 0,18 mm.
+const druckweg=(code,d)=>d===1&&(code==='E'||code==='EDur') ? .044 : .054;
+function wegplan(von,zu){
+  if(!griffe.has(von)||!griffe.has(zu))return;
+  const key=von+'-'+zu;
+  if(wechsel.has(key))return wechsel.get(key);
+  const ziel=window.Griffziele?.griffe;
+  if(!ziel?.[von]||!ziel[zu])return;
+  const wege=kuppen.map((_,d)=>{
+    const alt=ziel[von].find(p=>p[0]===d+1),neu=ziel[zu].find(p=>p[0]===d+1);
+    const weg=alt&&neu?Math.min(4,Math.abs(alt[1]-neu[1])+1.5*Math.abs(alt[2]-neu[2])):2;
+    // Längere Wege etwas früher antreten. Die Finger auf der Bassseite
+    // landen zuerst, so kann die Schlaghand schon ansetzen.
+    const ab=.14+((alt?.[1]??3)-3)*.012-weg*.006;
+    const an=.935-(neu?.[1]??3)*.022;
+    return {von:alt?.[1],zu:neu?.[1],ab,an,weg,
+      fest:!!(alt&&neu&&alt[1]===neu[1]&&alt[2]===neu[2])};
+  });
+  wechsel.set(key,wege);
+  return wege;
+}
+// Zeitanteile innerhalb von pose(). Bei [1,0] bleibt die Kuppe liegen,
+// bei [0,1] ist die Saite frei. Der Ton folgt dem jeweiligen Finger.
+function kontakt(von,zu,nr){
+  const plan=wegplan(von,zu);
+  if(!plan||!Number.isInteger(nr)||nr<1||nr>6)return;
+  const alt=plan.find(p=>p.von===nr),neu=plan.find(p=>p.zu===nr);
+  return alt?.fest?[1,0]:[alt?.ab??0,neu?.an??1];
+}
 function pose(from,to,phase,abstand=0,locker=0){
   const a=data.poses[from]||data.poses.R,b=data.poses[to]||data.poses.R;
   const t=a===b?1:Math.max(0,Math.min(1,Number.isFinite(phase)?phase:1));
+  const plan=t>0&&t<1?wegplan(from,to):null;
   const solo=einzelcode.test(from)&&einzelcode.test(to);
   const weit=Math.abs(a[16]-b[16])>8;
-  const travel=solo&&!weit?gleiten((t-.08)/.84):gleiten((t-.135)/.73);
+  const travel=plan?gleiten((t-.17)/.61):solo&&!weit?gleiten((t-.08)/.84):gleiten((t-.135)/.73);
   const anker=solo&&a[16]<-10&&a[16]===b[16]&&a[17]===b[17]&&from[1]===to[1];
   // Nur Loslassen bzw. Aufsetzen am ersten Bund. Der restliche Griff
   // bleibt hier in Ruhe. Beim Lagenwechsel löst sich die Hand zuerst.
@@ -341,6 +379,7 @@ function pose(from,to,phase,abstand=0,locker=0){
   }
   for(let digit=0;digit<4;digit++){
     const offset=digit*4;
+    const pfad=plan?.[digit];
     // Die Finger rollen leicht versetzt ab. Das Handgelenk führt,
     // die Kuppe am Ziel kann in den letzten Millisekunden aufsetzen.
     // Beim Dämpfen legt sich zuerst der Zeigefinger an die Basssaiten.
@@ -350,8 +389,9 @@ function pose(from,to,phase,abstand=0,locker=0){
     const rand=solo?.085:.135;
     // In derselben Lage hebt nur der bisherige Finger ab. Die anderen
     // verharren am Platz, während die Zielkuppe zeitversetzt aufsetzt.
-    const beginn=anker?(auflage.get(a)[digit]<1.2?.08:.26):tap?(from.endsWith('0')?.27:.03):rand+loesen;
-    const dauer=anker?.66:tap?.69:1-2*rand+anlegen-loesen;
+    const beginn=pfad?pfad.ab+.016:
+      anker?(auflage.get(a)[digit]<1.2?.08:.26):tap?(from.endsWith('0')?.27:.03):rand+loesen;
+    const dauer=pfad?pfad.an-beginn-.016:anker?.66:tap?.69:1-2*rand+anlegen-loesen;
     const s=gleiten((t-beginn)/dauer);
     // Der vierte Finger federt frei mit. Die drei Kontaktfinger halten
     // ihre genaue Höhe, damit bei einem Kick kein Bundton entsteht.
@@ -364,7 +404,7 @@ function pose(from,to,phase,abstand=0,locker=0){
     const w=[0,1,2].map(k=>rad*angle(k+1,gleiten((t-beginn+(1-k)*nachlauf)/dauer)));
     // Gemeinsame Grifffinger bleiben beim Wechsel auf der Saite.
     // Das betrifft Am ↔ C und Em ↔ E-Dur, auch in der Zeitlupe.
-    const bleibt=a[16]===b[16]&&a[17]===b[17]&&auflage.get(a)[digit]<1.2&&
+    const bleibt=pfad?pfad.fest:a[16]===b[16]&&a[17]===b[17]&&auflage.get(a)[digit]<1.2&&
       a[offset]===b[offset]&&a[offset+1]===b[offset+1]&&
       a[offset+2]===b[offset+2]&&a[offset+3]===b[offset+3];
     if(digit===1&&from==='R'&&to==='R'){
@@ -374,10 +414,12 @@ function pose(from,to,phase,abstand=0,locker=0){
       const vorher=auflage.get(a)[digit],nachher=auflage.get(b)[digit];
       // Erst den Druck lösen, dann die Lage wechseln und senkrecht
       // aufsetzen. Beim Solo reichen gut zwei Millimeter Saitenabstand.
-      const freiheit=Math.min(vorher,nachher)>1.25?1.24:solo?1.34:daempfen?1.49:1.42;
-      const hubzeit=weit?.27:.36;
-      const hoch=gleiten((t-Math.max(0,loesen))/hubzeit);
-      const runter=gleiten((1-t+Math.min(0,anlegen))/hubzeit);
+      // Bei kurzem Saitenwechsel bleiben die Kuppen nahe am Griffbrett.
+      // Vor der Querbewegung hebt sich die Beere senkrecht vom Draht.
+      const freiheit=Math.min(vorher,nachher)>1.25?1.24:pfad?1.33+.024*pfad.weg:solo?1.34:daempfen?1.49:1.42;
+      const hubzeit=pfad||weit ? .27 : .36;
+      const hoch=gleiten((t-(pfad?pfad.ab-druckweg(from,digit):Math.max(0,loesen)))/hubzeit);
+      const runter=gleiten(((pfad?pfad.an+druckweg(to,digit):1+Math.min(0,anlegen))-t)/hubzeit);
       const minimum=freiheit-(1-hoch)*Math.max(0,freiheit-vorher)
         -(1-runter)*Math.max(0,freiheit-nachher)+.14*s*(1-s);
       abheben(digit,w,minimum,Math.min(1.2,Math.abs(vorher-nachher))*s*(1-s));
@@ -393,7 +435,10 @@ function pose(from,to,phase,abstand=0,locker=0){
         const bogen=16*u*u*(1-u)*(1-u)*spielraum*freiheitKuppe*rad;
         const lage=Math.max(-1,Math.min(1,(b[16]-a[16])/2.6));
         const beugung=Math.abs(b[offset+2]-a[offset+2]);
-        const hub=bogen*Math.min(1,.22+.62*Math.abs(last)+.32*Math.abs(lage)+beugung/27);
+        // Über dem ersten Bund ist die Kuppe bei Em bereits frei.
+        // Direkt anlegen, ohne vor Am oder E-Dur nochmals auszuholen.
+        const bereit=pfad&&digit===0&&a[16]===b[16]&&(from==='E'||to==='E');
+        const hub=bereit?0:bogen*Math.min(1,.22+.62*Math.abs(last)+.32*Math.abs(lage)+beugung/27);
         yaw-=1.85*lage*last*bogen;
         w[0]+=hub*(3.6-1.4*u);
         w[1]+=hub*(1.1+u);
@@ -424,7 +469,7 @@ function pose(from,to,phase,abstand=0,locker=0){
   }
   return modellieren(v,true);
 }
-window.Links={pose,anatomie,modellieren,einzel,maxBund,ausschnitt};
+window.Links={pose,kontakt,anatomie,modellieren,einzel,maxBund,ausschnitt};
 })(window);
 
 /* MIT License

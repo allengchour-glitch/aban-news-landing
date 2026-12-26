@@ -51,7 +51,9 @@
     if (!offen()) return;
     const dr = drums(), lupe = detail(), lehrt = stage.classList.contains('teaching');
     const aktion = document.body.dataset.lehrer;
-    const istStopp = dr ? $('drGo').querySelector('use').getAttribute('href') === '#stop'
+    const wechsel = aktion==='wechsel';
+    const istStopp = wechsel ? $('listen').querySelector('use').getAttribute('href') === '#stop'
+      : dr ? $('drGo').querySelector('use').getAttribute('href') === '#stop'
       : lupe ? $('detailReplay').querySelector('use').getAttribute('href') === '#stop' : !!aktion;
     const status = lupe ? 'Zeitlupe · ¼×' : dr ? $('drTurn').textContent : lehrt ? $('phase').textContent :
       $('nah').hidden ? 'Foto · 3D nicht verfügbar' : $('status').textContent;
@@ -63,7 +65,7 @@
     $('grossPlay').disabled = dr && $('drGo').disabled;
     $('grossTeach').hidden = dr || lehrt || lupe;
     $('grossTeach').disabled = $('teach').disabled;
-    $('grossTempo').hidden = lehrt || lupe;
+    $('grossTempo').hidden = lehrt || lupe || wechsel;
     $('grossPause').hidden = $('grossWieder').hidden = !lehrt;
     $('grossPause').disabled = $('pausePart').disabled;
     text($('grossPause'),$('pausePart').textContent);

@@ -1,0 +1,74 @@
+/* Die Nahaufnahme bleibt beim Ziehen über der Übung sichtbar. */
+#photo #kwStart{
+  position:absolute;z-index:3;left:14px;top:13px;min-height:40px;background:#141612df;
+  border:1px solid #ffffff40;color:#fffaf2;gap:7px;font-size:13px;padding:0 13px;border-radius:12px;
+  box-shadow:0 2px 12px #0002
+}
+#photo:has(#view:not([hidden])) #kwStart{left:auto;right:10px}
+#kwStart svg{width:18px;height:18px;color:var(--green)}
+#photo.grossBild #kwStart,.stage:is(.testing,.teaching,.studying,.wechselAktiv) #kwStart,
+.wechselAktiv :is(#unterricht,.controls,#mode,#proCoach,#echoInfo,#perLive,#pads,#result,#compare,#soloLive,#extra){display:none}
+main .wechselAktiv #photo{scroll-margin-top:69px}
+main .wechselAktiv #photo.hand:not(.grossBild) .buehnenMass{max-height:clamp(205px,calc(100dvh - 443px),520px)!important}
+#kurswechsel{--kw:#c7ed85;background:#1e1e1b;border-block:1px solid var(--line);padding:12px 22px 16px}
+#kurswechsel button{
+  min-width:40px;min-height:40px;gap:6px;padding:0 10px;line-height:1.15;color:#f7f4e9;
+  background:#30302c;border-radius:10px;font-size:14px;font-weight:750
+}
+#kurswechsel button:disabled{opacity:.33}
+#kurswechsel svg{width:20px;height:20px;flex:none}
+#kurswechsel :is(.kwKopf,.kwPaar,.kwLeiste,.kwSpur){display:flex;align-items:center;gap:8px}
+#kwTitel{min-width:106px;text-align:center;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+#kwVor svg{transform:rotate(180deg)}
+#kwRat{margin-left:auto}
+#kurswechsel .kwKopf button{padding:0}
+#kurswechsel .kwPaar{margin-top:11px;gap:6px}
+#kurswechsel .kwPaar :is(#kwVon,#kwZuGriff){
+  flex:1;min-width:0;justify-content:space-between;gap:2px;min-height:89px;padding:7px clamp(9px,2vw,20px);
+  text-align:left;background:#282824;border:1px solid #ffffff1f
+}
+#kurswechsel .kwPaar span{display:grid;gap:3px}
+#kurswechsel .kwPaar small{font-weight:600;font-size:12px;color:#cccac1}
+#kurswechsel .kwPaar b{font-size:23px;letter-spacing:-.045em}
+#kurswechsel .kwPaar em{font-size:13px;font-style:normal;color:#d0cdbe;font-weight:600}
+#kurswechsel .kwPaar .kwGriff{width:min(48%,105px);height:auto;color:#d5d0bc;stroke-width:1.2}
+#kurswechsel .kwGriff .kwKuppe{fill:var(--kw);stroke:none}
+#kurswechsel .kwGriff text{font-size:12px;font-family:inherit;font-weight:850;fill:#141a0c;stroke:none;text-anchor:middle}
+#kurswechsel[data-punkt=von] #kwVon,#kurswechsel[data-punkt=zu] #kwZuGriff,#kurswechsel[data-punkt=weg] #kwWeg{
+  background:#333927;border-color:#b4d877;color:var(--kw)
+}
+#kwText{margin:10px 0 1px;font-size:15px;line-height:1.4;color:#e6e4db}
+#kurswechsel .kwSpur{position:relative;gap:12px}
+#kwMarken{position:absolute;left:9px;right:calc(100px + 9px);height:4px;pointer-events:none}
+#kwMarken i{position:absolute;top:-4px;width:2px;height:12px;background:#e6f6b880}
+#kwZeit{cursor:ew-resize;touch-action:pan-y;accent-color:var(--kw);flex:1;min-width:0;margin:0;height:44px}
+#kwUhr{width:88px;text-align:right;font-size:13px;color:var(--kw);font-weight:800;font-variant-numeric:tabular-nums}
+#kurswechsel .kwLeiste>div{display:flex;background:#141411;gap:2px;padding:3px;border-radius:12px}
+#kurswechsel [data-kw-tempo]{min-height:36px;padding-inline:10px;background:none}
+#kurswechsel button[aria-pressed=true]{background:#45473a;color:var(--kw)}
+#kurswechsel #kwLoop{margin-left:auto}
+#kurswechsel #kwLos{background:var(--kw);color:#182011;min-width:132px;min-height:44px}
+@media(max-width:660px){
+ #photo #kwStart{left:9px;top:9px;min-height:36px;padding-inline:9px;font-size:12px;gap:5px}
+ main .wechselAktiv #photo{scroll-margin-top:62px}
+ #kurswechsel{padding:9px 10px 12px}
+ #kurswechsel .kwKopf,#kurswechsel .kwLeiste{gap:5px}
+ #kurswechsel button{font-size:13px;padding:0 8px}
+ #kurswechsel .kwPaar{gap:4px;margin-top:8px}
+ #kurswechsel .kwPaar :is(#kwVon,#kwZuGriff){min-height:80px;padding:6px}
+ #kurswechsel .kwPaar small,#kurswechsel .kwPaar em{font-size:11px}
+ #kurswechsel .kwPaar b{font-size:19px}
+ #kurswechsel .kwPaar .kwGriff{width:51%}
+ #kwText{font-size:13px;margin:8px 1px 0}
+ #kurswechsel [data-kw-tempo]{padding:0;min-width:36px}
+ #kurswechsel #kwLos{min-width:44px}
+ #kwLos span{display:none}
+}
+@media(max-width:370px){
+ #kurswechsel .kwKopf,#kurswechsel .kwLeiste{gap:3px}
+ #kurswechsel #kwBeat{padding:0 4px;min-width:0}
+ #kurswechsel [data-kw-tempo]{min-width:32px}
+ #kwTitel{min-width:97px;font-size:13px}
+ #kurswechsel #kwWeg{min-width:32px;padding:0}
+ #kurswechsel .kwPaar .kwGriff{width:44%}
+}

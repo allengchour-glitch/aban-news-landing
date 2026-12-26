@@ -90,6 +90,30 @@ window.Handbild=(()=>{
   if('IntersectionObserver' in window)new IntersectionObserver(e=>{sichtbar=e[e.length-1].isIntersecting;if(sichtbar&&!raf&&!idle)paint()}).observe(canvas);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!raf&&!idle)paint()});
   const chord=s=>s==='E'||s==='D'||s==='A';
+  function griffzeit(grip,change){
+    // Erst die letzte Saite des Abschlags ausspielen. Den Folgegriff
+    // vor dem nächsten Ton schliessen, beim Snap bereits vor dem Zug.
+    const gap=change.t-grip.t;
+    if(chord(grip.arm)&&chord(change.arm)&&Sound.griffzeit)return Sound.griffzeit(grip.c,change.c,gap);
+    const frei=gap-(grip.c==='A'?.060:chord(grip.c)?.045:0)-.005;
+    // Schnelle Sololäufe brauchen den Weg zwischen den Tönen, gerade
+    // für den kleinen Finger auf dem fünften Bund.
+    const lauf=/^[ph]/.test(grip.arm)&&/^[ph]/.test(change.arm);
+    const wechsel=lauf&&(change.arm==='p5'||grip.arm==='p5');
+    // Die Kuppe sitzt vor dem Zupfen. In dichten Folgen den Weg früh
+    // beginnen, in Pausen den klingenden Griff länger stehen lassen.
+    const vorlauf=Math.min(change.c==='X'?.10:lauf?.006:.014,Math.max(0,frei)*.27);
+    const dauer=lauf?Math.min(wechsel?.34:.275,gap*(wechsel?.94:.90)):Math.min(.29,gap*.79);
+    return {duration:Math.max(.001,Math.min(dauer,frei-vorlauf)),vorlauf};
+  }
+  // Der eigentliche Weg beginnt oft erst kurz vor dem zweiten Anschlag.
+  function griffmitte(muster,dt,haltung){
+    const folge=data(muster,dt,1,null,0,haltung),a=folge.at(-2),b=folge.at(-1);
+    if(!a||!b)return 0;
+    if(!a.arm||!b.arm||a.arm===b.arm)return (a.t+b.t)/2;
+    const {duration,vorlauf}=griffzeit(a,b);
+    return b.t-vorlauf-duration/2;
+  }
   function locate(time,items){
     let before=null,after=null,grip=null,change=null,index=0;
     for(const hit of items){
@@ -104,20 +128,8 @@ window.Handbild=(()=>{
     const to=change?change.arm:from;
     let mix=1;
     if(from!==to){
-      // Erst die letzte Saite des Abschlags ausspielen. Den Folgegriff
-      // vor dem nächsten Ton schliessen, beim Snap bereits vor dem Zug.
-      const gap=change.t-grip.t;
-      const frei=gap-(grip.c==='A'?.060:chord(grip.c)?.045:0)-.005;
-      // Schnelle Sololäufe brauchen den Weg zwischen den Tönen, gerade
-      // für den kleinen Finger auf dem fünften Bund.
-      const lauf=/^[ph]/.test(from)&&/^[ph]/.test(to);
-      const wechsel=lauf&&(to==='p5'||from==='p5');
-      // Die Kuppe sitzt vor dem Zupfen. In dichten Folgen den Weg früh
-      // beginnen, in Pausen den klingenden Griff länger stehen lassen.
-      const vorlauf=Math.min(change.c==='X'?.10:lauf?.006:.014,Math.max(0,frei)*.27);
-      const dauer=lauf?Math.min(wechsel?.34:.275,gap*(wechsel?.94:.90)):Math.min(.29,gap*.79);
-      const duration=Math.max(.001,Math.min(dauer,frei-vorlauf));
-      mix=Math.min(1,Math.max(0,1-(change.t-time-vorlauf)/duration));
+      const wechselzeit=griffzeit(grip,change);
+      mix=Math.min(1,Math.max(0,1-(change.t-time-wechselzeit.vorlauf)/wechselzeit.duration));
     }
     // Vor einem Griffwechsel hinschauen und über folgende Holzschläge
     // hinweg beim Griff bleiben. Überlappende Blicke bilden eine Phrase.
@@ -155,6 +167,11 @@ window.Handbild=(()=>{
       const pegel=ab?Math.max(0,1-ab.seit/.064):1;
       for(let nr=start;nr>=(solo?start:1);nr--){
         if(detail?.einzeln&&detail.einzeln!==nr)continue;
+        // Dieselbe Kuppe dämpft die sichtbare Saite und ihren Ton.
+        if(!solo&&chord(hit.after)&&Sound.loesezeit&&hit.index>0){
+          const ende=Sound.loesezeit(c,hit.after,nr,hit.since+hit.until,hit.before);
+          if(-hit.until>=ende)continue;
+        }
         const alter=detail?.tonZeit??(seit-(start-nr)*.015);
         if(alter>=-1e-7)noten.push({nr,bund:Number(solo?c[1]:tab[nr-1]),alter:Math.max(0,alter),
           solo,kraft:(kraft||1)*pegel});
@@ -164,12 +181,12 @@ window.Handbild=(()=>{
     }
     return noten.length?noten:null;
   }
-  function data(pattern,dt,reps,steps){
+  function data(pattern,dt,reps,steps,offset=0,haltung){
     const items=[];
     const len=pattern.length;
     // Bei reinen Korpusgrooves mit Kick alle Saiten locker dämpfen.
     // Ein Akkord gilt auch auf dazwischenliegenden Holzschlägen weiter.
-    let arm=/[KSX]/.test(pattern)&&!/[EAD0-6]/.test(pattern)?'M':'';
+    let arm=haltung??(/[KSX]/.test(pattern)&&!/[EAD0-6]/.test(pattern)?'M':'');
     for(let r=(reps===Infinity?-1:0);r<(reps===Infinity?2:reps);r++){
       for(let i=0;i<len;i++){
         const c=pattern[i];
@@ -179,7 +196,7 @@ window.Handbild=(()=>{
         if(note||chord(c))arm=note?.pose||c;
         else if(c==='S'||c==='X')arm='M';
         // Den Griff auch beim letzten Tap vor dem Wechsel noch halten.
-        const kraft=steps?Sound.gewicht?.(c,r*len+i,steps):1;
+        const kraft=steps?Sound.gewicht?.(c,offset+r*len+i,steps):1;
         items.push({t:dt*(r*len+i),c:note?.pose||c,arm,blick,kraft});
       }
     }
@@ -380,6 +397,10 @@ window.Handbild=(()=>{
       if(!chord(c)&&!SAITE[detail.symbol])return anzeige.aus();
       return anzeige.zeige(c,Math.max(0,detail.offset),detail.einzeln);
     }
+    if(line?.saite){
+      const {nr,bund}=line.saite;
+      return anzeige.zeige(Links.einzel(nr,bund),0);
+    }
     const code=line?hit.before:items[0].c;
     if(!code||line&&hit.since>=.66)return anzeige.aus();
     // Bei einem Korpusschlag zählt in der Griffkamera die linke Hand.
@@ -399,6 +420,8 @@ window.Handbild=(()=>{
     const p=detail||line||still;
     if(!p){anzeige?.aus();return}
     const now=(speech||line)?(line?.now||Sound.audible)():0;
+    const gezupft=line?.saite;
+    const alter=gezupft?.start==null?Infinity:Math.max(0,Sound.audible()-gezupft.start);
     const elapsed=now-((speech||line)?.start??0);
     if(line?.bis!=null&&elapsed>=line.bis){stop();return}
     let t=detail?detail.offset:line?elapsed:0;
@@ -441,7 +464,7 @@ window.Handbild=(()=>{
       const bewegung=idleTime();
       // Dieselbe Anschlussbewegung in allen Kameras. Beim Kameraschnitt
       // weder den laufenden Griff noch die Rückkehr nach dem letzten Ton kappen.
-      const folge=(!detail||speech)&&!reduce.matches;
+      const folge=(!detail||speech)&&!reduce.matches&&!line?.standbild;
       if(!folge)ausgang=null;
       const coach=folge?Object.assign(uebergang(line||speech||still,line?elapsed:bewegung,-elapsed),anweisung):null;
       const armweg=(zeit,k)=>{
@@ -532,13 +555,20 @@ window.Handbild=(()=>{
         continuous:!!(line||speech)&&!detail,idle:!detail&&!line&&!speech,reduce:reduce.matches,
         pullback:count&&!reduce.matches?Math.max(0,Math.min(1,(time*p.speed-1.75)/2.2)):0,
         makro:anzeige?.kamera?.(!detail&&(view==='links'||view==='ich'||view==='rechts')),
-        griffProjektion:anzeige?.zeigePunkte?.(view,hit,!line&&items[0]?.c,!!(detail||speech||talking||!items.length),umgreifen),
+        griffProjektion:anzeige?.zeigePunkte?.(view,hit,line?.standbild&&line.tippen&&view!=='rechts'?
+          (hit.mix===1?hit.to:hit.from):!line&&items[0]?.c,
+          !!(detail||speech||talking||!items.length),umgreifen,line?.tippen,gezupft?.nr),
         tonspur:hinweis(hit,items),
-        klang:!talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit,detail):null,
+        klang:gezupft?(alter<.66&&!reduce.matches?[{nr:gezupft.nr,bund:gezupft.bund,alter,solo:true}]:null):
+          !talking&&(line||detail)&&(!reduce.matches||detail)?saiten(items,hit,detail):null,
         ziel,vorgriff,anweisung,playing:!!line,detail:speech?null:detail,
         impact:vormachen?zeigen.before:line&&!talking&&!reduce.matches?hit.before:null,
         since:vormachen?zeigen.since:hit.since});
     }catch(e){disable();return}
+    if(line?.standbild){
+      if(alter<.66&&!reduce.matches)raf=requestAnimationFrame(paint);
+      return;
+    }
     // Auch das Ausfedern mit der Bildrate des Displays zeichnen.
     const rueckweg=!detail&&!reduce.matches&&ausgang?.modus===still&&idleTime()-ausgang.zeit<.31;
     if((line||speech||rueckweg||antwort)&&!Sound.paused())raf=requestAnimationFrame(paint);
@@ -578,8 +608,9 @@ window.Handbild=(()=>{
     antwort=null;
     reactionAt=-Infinity;
     const {start,interval,steps=Math.round(240/(bpm*clock.interval))}=clock;
-    line={start,now:clock.now,numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat,steps),
-      first:data(pattern,interval,2,steps),period:interval*pattern.length,loop:repeat===Infinity,
+    line={start,now:clock.now,standbild:clock.standbild,tippen:clock.tippen,saite:clock.saite,
+      numbers:clock.numbers,speed:bpm/60,items:data(pattern,interval,repeat,steps,clock.offset,clock.haltung),
+      first:data(pattern,interval,2,steps,clock.offset,clock.haltung),period:interval*pattern.length,loop:repeat===Infinity,
       cycle:(turn.cycle||repeat)*pattern.length*interval,duration:repeat*pattern.length*interval,
       listenAt:(turn.play??Infinity)*pattern.length*interval};
     // Bei importierten Melodien liegen die Einsätze zwischen den Rasterpunkten.
@@ -621,6 +652,15 @@ window.Handbild=(()=>{
     const {prior}=detail;
     detail=null;
     show(forced?'bild':prior);
+  }
+  // Nur für die Dauer der Wechselübung eine Nahaufnahme wählen.
+  function wechselblick(seite){
+    const alt=view,wahl=manual;
+    if(!forced&&view!=='bild'&&view!=='ich')show(seite,false,true);
+    return ()=>{
+      manual=wahl;
+      if(!forced&&alt!=='bild'&&view!==alt)show(alt,false,true);
+    };
   }
   function closeView(){
     antwort=ausgang=speech=line=null;
@@ -698,5 +738,5 @@ window.Handbild=(()=>{
       show(prior.view);
     }};
   }
-  return {reset,run,stop,ausklingen,einzelanschlag,react,rueckblick,closeView,prepare,speak,gross,dock,griffplatz,griffAn,inspect,leave,wake:paint};
+  return {reset,run,stop,ausklingen,einzelanschlag,react,rueckblick,closeView,prepare,speak,gross,dock,griffplatz,griffAn,inspect,leave,wechselblick,griffmitte,wake:paint};
 })();

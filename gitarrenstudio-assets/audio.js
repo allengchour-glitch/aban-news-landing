@@ -216,14 +216,56 @@
     if(/^n[1-6]$/.test(key))return [await saite(Number(key[1]),bund)];
     return [{buffer:await sample(key),rate:1}];
   }
-  function anschlag(key,noten,at,staerke=1,damp=true,zeitlupe=false){
+  // Dasselbe Zeitfenster wie die Greifhand. Beim letzten Tap hält sie
+  // den Akkord noch, auch wenn der Abschlag schon länger zurückliegt.
+  const saitenabstand=.015;
+  function griffzeit(davor,zu,gap){
+    const strich=(tab[davor]?.trimEnd().length||1)-1;
+    const frei=Math.max(0,gap-strich*saitenabstand-.005);
+    const vorlauf=Math.min(zu==='X'?.10:.014,frei*.27);
+    return {duration:Math.max(.001,Math.min(.29,gap*.79,frei-vorlauf)),vorlauf};
+  }
+  // Relativ zum nächsten Abschlag. Eine freigegebene Saite verstummt
+  // beim Abheben, eine offene beim Aufsetzen der neuen Fingerkuppe.
+  // Bleibt sie frei oder gegriffen, schwingt sie bis zum Daumen weiter.
+  function loesezeit(von,zu,nr,gap,davor=von){
+    if(!tab[von]||!tab[zu]||!Number.isInteger(nr)||nr<1||nr>6)return 0;
+    const alt=tab[von][nr-1],neu=tab[zu][nr-1];
+    const anschlag=Math.max(0,tab[zu].trimEnd().length-nr)*saitenabstand;
+    if(von===zu||alt==='0'&&neu==='0')return anschlag;
+    const [ab,auf]=window.Links?.kontakt?.(von,zu,nr)??[.14,neu===' '?1:.84];
+    const phase=alt==='0'?auf:ab;
+    // Bei Am nach D liegt auf der fünften Saite keine Kuppe. Den Bass
+    // bis zur ersten D-Saite ausblenden, damit kein D/A stehen bleibt.
+    if(phase===1)return neu===' '?-Math.min(.022,gap*.5):anschlag;
+    const {duration,vorlauf}=griffzeit(davor,zu,gap);
+    return -vorlauf-(1-phase)*duration;
+  }
+  // Beim Anschlag das Lösen bereits mitplanen. Auch bei kurzem
+  // Audiovorlauf kann die Hand lange vor dem nächsten Ton abheben.
+  function folgegriff(t,slot,date){
+    const muster=t.pattern;
+    let davor=muster[slot%muster.length],zeit=date(slot);
+    for(let i=slot+1;i<t.total&&i<=slot+muster.length;i++){
+      const key=muster[i%muster.length];
+      if(key==='.')continue;
+      if(tab[key])return {key,at:date(i),gap:date(i)-zeit,davor};
+      if(key==='K'||key==='S'||key==='X'||SAITE[key])break;
+      davor=key;zeit=date(i);
+    }
+  }
+  function anschlag(key,noten,at,staerke=1,{damp=true,zeitlupe=false,folge}={}){
     // Erst die Basssaite, zuletzt die hohe e. Nur der erste Ton dämpft
     // den vorherigen Griff, die übrigen Saiten schwingen gemeinsam weiter.
-    const schritt=zeitlupe?.060:.015;
+    const schritt=zeitlupe?.060:saitenabstand;
     noten.forEach(({buffer,rate,nr,bank},i)=>{
       if(bank)buffer=bank.takes[bank.pos++%bank.takes.length];
       const pegel=noten.length>1?[0,.34,.37,.40,.42,.44,.45][nr]:nr?.82:1;
-      play(key,buffer,at+i*schritt,pegel*staerke,{rate,damp:damp&&i===0,nr,staerke});
+      const ton=play(key,buffer,at+i*schritt,pegel*staerke,{rate,damp:damp&&i===0,nr,staerke});
+      if(folge){
+        ton.wechsel=folge.at;
+        release(ton,folge.at+loesezeit(key,folge.key,nr,folge.gap,folge.davor));
+      }
     });
   }
 
@@ -247,7 +289,8 @@
     src.start(at);
     // Ein Pad kann zeitlich vor einem schon vorausgeplanten Schlag liegen.
     for (const other of playing) {
-      if (node.damp && other.chord && other.at <= at) {
+      // Beim vorbereiteten Wechsel hat jede Saite bereits ihr eigenes Ende.
+      if (node.damp && other.chord && other.at <= at && other.wechsel!==at) {
         // Bei Saitenwechsel etwas Resonanz mitnehmen, auf derselben
         // Saite den vorigen Ton schon mit dem nächsten Anschlag lösen.
         const wechsel=nr&&other.nr&&nr!==other.nr;
@@ -300,7 +343,7 @@
     if (chords.has(symbol) && order < lastDamp) return false;
     if (chords.has(symbol) || symbol === 'K' || symbol === 'S' || symbol === 'X') lastDamp = Math.max(lastDamp, order);
     const at=now()+.002;
-    anschlag(symbol,noten,at,1,order>=lastDamp);
+    anschlag(symbol,noten,at,1,{damp:order>=lastDamp});
     if(amTon)amTon(at);
     return true;
   }
@@ -491,8 +534,9 @@
         if(t.arrangement) zweiteGitarre(t,slot,at);
         const key = pattern[slot % pattern.length];
         if (key !== '.') {
-          const weight=gewicht(key,slot,t.steps);
-          anschlag(key,t.bank[key],at,weight);
+          const weight=gewicht(key,slot+t.offset,t.steps);
+          const folge=tab[key]&&t.bank[key].length>1?folgegriff(t,slot,date):null;
+          anschlag(key,t.bank[key],at,weight,{folge});
         }
       }
     }
@@ -550,7 +594,7 @@
     return {buffer:cut,id,offset:first/hz,rate:Math.max(1,cut.duration/(beat*.94))};
   }
 
-  async function start({pattern, bpm, steps = 8, rounds = 1, metronome = false, song = null, countIn = false, pulse = 'all',
+  async function start({pattern, bpm, offset = 0, steps = 8, rounds = 1, metronome = false, song = null, countIn = false, pulse = 'all',
                         practice = false, vergleich = false, backing = false, arrangement = null, bandPattern = null, treppe = null, ansetzen = false, onStep, onDone, onReady}) {
     if (typeof pattern !== 'string' || !/^[KTgSNXFEAD0-6.]+$/.test(pattern) ||
         ![8, 12, 16].includes(steps) || !Number.isFinite(bpm) || bpm <= 0 || bpm > 1200 ||
@@ -563,7 +607,7 @@
     if(vergleich)backing=false;
     const bank = Object.create(null), keys = new Set(['accent', 'click']);
     if (!practice) for (const key of pattern) if (key !== '.') keys.add(key);
-    const t = {pattern, steps, metronome, pulse, practice, onStep, onDone, bank, pending: [],
+    const t = {pattern, steps, offset, metronome, pulse, practice, onStep, onDone, bank, pending: [],
                treppe,
                next: practice||countIn ? -4 : 0, total: rounds * pattern.length};
     transport = t;
@@ -592,7 +636,7 @@
       if (backing && !song && !practice && window.Begleitung) {
         if (!arrangement) window.Begleitung.plan({saiten:t.saiten, pattern:bandPattern||pattern, probe:!!bandPattern, steps, start:t.start, interval:t.interval, total:t.total}, ctx, bus);
       }
-      if (onReady) onReady({start:t.start, interval:t.interval, steps, numbers:t.numbers});
+      if (onReady) onReady({start:t.start, interval:t.interval, steps, offset, numbers:t.numbers});
       return token === generation;
     } catch (error) {
       if (token !== generation) return false;
@@ -609,7 +653,7 @@
     const [,noten]=await Promise.all([unlock(),laden(symbol,0,true)]);
     if(token!==generation)return;
     const at=now()+delay+.035;
-    anschlag(symbol,noten,at,1,true,true);
+    anschlag(symbol,noten,at,1,{zeitlupe:true});
     onReady(at);
   }
 
@@ -619,6 +663,6 @@
     for(const node of playing)if(node.vorgabe&&node.at<=t&&node.end>t)return true;
     return false;
   }
-  window.Sound = Object.freeze({klang,tab, gewicht, unlock, griff, vorspiel, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
+  window.Sound = Object.freeze({klang,tab, griffzeit, loesezeit, gewicht, unlock, griff, vorspiel, spieltVor, pad, tone, stop, voice, start, now, audible, clicks, setPaused, strike,
     bewegungszeit, paused:()=>hold!==null, clearVoices:()=>voices.clear()});
 })();
