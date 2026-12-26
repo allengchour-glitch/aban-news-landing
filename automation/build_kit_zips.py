@@ -24,13 +24,14 @@ import shutil
 import sys
 import tempfile
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "automation"))
 
 from build_product_pack import (  # noqa: E402
-    build_single, build_bundle, PFLICHTDATEIEN_DE,
+    build_single, build_bundle, branchen_titel, PFLICHTDATEIEN_DE,
 )
 
 KITS = REPO / "downloads" / "kits"
@@ -38,6 +39,15 @@ KITS = REPO / "downloads" / "kits"
 
 def dl_hash(slug: str, salt: str) -> str:
     return hashlib.sha256(f"{slug}:{salt}".encode("utf-8")).hexdigest()[:24]
+
+
+def bundle_inhalt(archiv: zipfile.ZipFile, ordner: str = "") -> Counter:
+    """Alle Dateien ausser der eigenen Bundle-Anleitung mitsamt Pfad und Anzahl abgleichen."""
+    return Counter(
+        (ordner + eintrag.filename, hashlib.sha256(archiv.read(eintrag)).digest())
+        for eintrag in archiv.infolist()
+        if not eintrag.is_dir() and ordner + eintrag.filename != "LIESMICH.txt"
+    )
 
 
 def build_for(catalog_path: Path, lang: str, salt: str, target: Path) -> int:
@@ -53,21 +63,38 @@ def build_for(catalog_path: Path, lang: str, salt: str, target: Path) -> int:
     bundles = {k["slug"] for k in catalog if k.get("bundle")}
     standalone = {k["slug"] for k in catalog if k.get("standalone")}
     members = [s for s in slugs if s not in bundles and s not in standalone]
+    products = {k["slug"]: k for k in catalog}
+    erwartet = Counter()
     n = 0
     # Einzel-Pakete zuerst (Bundle braucht sie).
     for slug in [s for s in slugs if s not in bundles] + [s for s in slugs if s in bundles]:
         try:
-            zip_path = build_bundle(slug, members, lang) if slug in bundles else build_single(
-                slug, lang, require_curated=(slug in standalone))
+            if slug in bundles:
+                zip_path = build_bundle(slug, members, lang)
+            elif slug in standalone:
+                zip_path = build_single(slug, lang, require_curated=True)
+            else:
+                zip_path = build_single(slug, lang, require_curated=False, kit_title=branchen_titel(products[slug]))
             with zipfile.ZipFile(zip_path) as archive:
                 if not any(not item.is_dir() for item in archive.infolist()) or archive.testzip() is not None:
                     raise zipfile.BadZipFile("Leeres oder beschädigtes Paket")
+                if slug in bundles:
+                    # Nur die eigene Anleitung kommt zu den geprüften Einzelpaketen hinzu.
+                    if archive.namelist().count("LIESMICH.txt") != 1 or not archive.read("LIESMICH.txt").strip():
+                        raise ValueError("Bundle ohne eindeutige Anleitung")
+                    if bundle_inhalt(archive) != erwartet:
+                        raise ValueError("Bundle weicht von den geprüften Branchen-Kits ab")
+                elif slug in members:
+                    erwartet.update(bundle_inhalt(archive, slug + "/"))
             shutil.copy2(zip_path, target / f"{dl_hash(slug, salt)}.zip")
             n += 1
         except Exception as e:  # noqa: BLE001
             # Keine internen Dateinamen, Hashes oder Inhalte in öffentliche Logs.
             print(f"::error::Kit {slug} ({lang}) fehlgeschlagen ({type(e).__name__}).")
             raise
+    if members:
+        print(f"✓ {len(members)} Branchen-Kits ({lang}) mit Spickzettel, Prompts, Checkliste und Anleitung "
+              f"geprüft. Abgeglichene Bundles: {len(bundles)}.")
     if lang == "de":
         geprueft = standalone.intersection(PFLICHTDATEIEN_DE)
         if geprueft:
