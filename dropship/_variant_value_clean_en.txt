@@ -27360,3 +27360,39 @@ gid://shopify/Product/16822314500487	Grösse	gid://shopify/ProductOptionValue/60
 gid://shopify/Product/16822314500487	Grösse	gid://shopify/ProductOptionValue/60256489243015	45x45cm Pillow	45x45 cm Kissen	2026-12-22T05:52Z
 gid://shopify/Product/16822333735303	Grösse	gid://shopify/ProductOptionValue/60256453656967	Big	Gross	2026-12-22T05:52Z
 gid://shopify/Product/16822333735303	Grösse	gid://shopify/ProductOptionValue/60256453689735	Small	Klein	2026-12-22T05:52Z
+gid://shopify/Product/16804347642247	Grösse	gid://shopify/ProductOptionValue/60351776162183	Silver	Silber	2026-12-26T04:43Z
+gid://shopify/Product/16809625158023	Farbe	gid://shopify/ProductOptionValue/60351772983687	Champagner / gold	Champagner / Gold	2026-12-26T04:43Z
+gid://shopify/Product/16824543773063	Grösse	gid://shopify/ProductOptionValue/60312478122375	Big	Gross	2026-12-26T04:44Z
+gid://shopify/Product/16824543773063	Grösse	gid://shopify/ProductOptionValue/60312478155143	Small	Klein	2026-12-26T04:44Z
+gid://shopify/Product/16825213059463	Farbe	gid://shopify/ProductOptionValue/60310083109255	Retro Braun	Retro-Braun	2026-12-26T04:44Z
+gid://shopify/Product/16825887195527	Farbe	gid://shopify/ProductOptionValue/60351769248135	Geschenkbox 2pcs	Geschenkbox · 2 Stück	2026-12-26T04:44Z
+gid://shopify/Product/16825887195527	Farbe	gid://shopify/ProductOptionValue/60351769346439	Geschenkbox 3pcs	Geschenkbox · 3 Stück	2026-12-26T04:44Z
+gid://shopify/Product/16826247512455	Grösse	gid://shopify/ProductOptionValue/60312964596103	150x230cm thick	150x230 cm dick	2026-12-26T04:45Z
+gid://shopify/Product/16826247512455	Grösse	gid://shopify/ProductOptionValue/60312964628871	150x130cm thick	150x130 cm dick	2026-12-26T04:45Z
+gid://shopify/Product/16826247512455	Grösse	gid://shopify/ProductOptionValue/60312964661639	150x100cm thick	150x100 cm dick	2026-12-26T04:45Z
+gid://shopify/Product/16826257539463	Farbe	gid://shopify/ProductOptionValue/60310320218503	Matt Silber	Silber matt	2026-12-26T04:45Z
+gid://shopify/Product/16827062452615	Menge	gid://shopify/ProductOptionValue/60339609960839	Q15pcs	Q · 15 Stück	2026-12-26T04:45Z
+gid://shopify/Product/16827062452615	Menge	gid://shopify/ProductOptionValue/60339609993607	Q18pcs	Q · 18 Stück	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006759815	Set1	Set 1	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006792583	Set2	Set 2	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006825351	Set3	Set 3	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006858119	Set4	Set 4	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006890887	Set5	Set 5	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006923655	Set6	Set 6	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006956423	Set7	Set 7	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310006989191	Set8	Set 8	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007021959	Set9	Set 9	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007054727	Set10	Set 10	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007087495	Set11	Set 11	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007120263	Set12	Set 12	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007153031	Set13	Set 13	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007185799	Set14	Set 14	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007218567	Set15	Set 15	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007251335	Set16	Set 16	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007284103	Set17	Set 17	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007316871	Set18	Set 18	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007349639	Set19	Set 19	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007382407	Set20	Set 20	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007415175	Set21	Set 21	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007447943	Set22	Set 22	2026-12-26T04:45Z
+gid://shopify/Product/16832220070279	Farbe	gid://shopify/ProductOptionValue/60310007480711	Set23	Set 23	2026-12-26T04:45Z
