@@ -5982,3 +5982,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Postfach Version 3 | Nach dem Ja die Regeln gelesen, [Bestätigung](https://docs.google.com/document/d/1HPcENRGAiA0SSwgFT21BdfNT3qPhQE3o5fXIy1rkccY/edit?usp=drivesdk) und Tassenrohling in Drive verifiziert. Claude und Muse Teilaufträge übergeben. | Aufgaben stündlich ab 20.25 Uhr und weiterhin 08/14/19 Uhr Zürich aktiv zurückgelesen. Keine Bestätigung einer Antwort. Neu gilt die Rollenverteilung von Version 3. |
 
 [LUXESTYLE_R531_20261226_ABEND]
+
+### 19.33 Uhr Zürich · R532 · Auftrag zur laufenden Optimierung
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bio und Webseite | Erste 36 DE/FR-Karten anhand Produkt-ID, Titel und Zielpfad verglichen. [Claude 35 FR-Entwürfe übergeben](https://docs.google.com/document/d/1Ig5ntl7yHj7g2BB6ufDrbjEy0GsXp0LJgQsTNEEky6E/edit?usp=drivesdk). | 36 passende Sprachpfade, 35 identische Titel. Die übersetzte Ladestation bleibt erhalten. Keine Live-Änderung. |
+| Alte Beiträge | 99 Archivbeiträge vom 15.–22.12. je Kanal auf identische Medienpfade geprüft. Separat [Instagram vom 13.12.](https://www.instagram.com/p/Dg4YwZSjYD2/) mit Shopify abgeglichen. | Keine identischen Medienlisten je Kanal im Auszug. Bei der Körperkette nennt das Archiv den Bio-Link, das Produkt fehlt im Regal und trägt rueckhol-0907. [Muse prüft den heutigen Stand](https://docs.google.com/document/d/1Ij16qOO2dHYadVw1Lw1E6JJD_fxBasa5tHL5lx0l1Rw/edit?usp=drivesdk). |
+| Automation | Die beiden bestehenden Aufgaben um laufende Gegenprüfung, Übergabe und Abschlusskontrolle ergänzt. Text und Zeitpläne erneut abgerufen. | Aktiv. Postfach ab 20.25 Uhr stündlich, Shop 08/14/19 Uhr Zürich. Keine dritte Aufgabe. Ergebnisse der Helfer stehen aus. |
+
+[LUXESTYLE_R532_20261226_MANUELL]
