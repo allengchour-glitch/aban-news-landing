@@ -37,7 +37,7 @@ Wer allein spielen will, tippt im Fenster «Lieber allein spielen» an.
 
 - Profile liegen in `abanProfile` nur im Browser. Spielstände wechseln beim Profilwechsel nicht mit.
 - `AbanOnline.SPIELE` nennt je Spiel Seite, Höchstzahl und Codelänge. `?gastgeber=CODE` öffnet genau diesen Raum, `?raum=CODE` tritt bei (Rift Rush: `?sofort=1#raum=CODE`). Traumhaus und Minispiele laufen über den Team-Link.
-- Freien Text zwischen Spielern gibt es absichtlich nicht: nur Winken, Einladen und feste Antworten.
+- Privater Textchat nach Annahme einer Anfrage über `js/arcade-chat.js`. Die Freigabe gilt für das Paar und den Kanal für 30 Minuten, das Postfach für 3 Minuten. Die öffentliche Liste enthält keinen Chat.
 
 ## Ein neues Spiel aufnehmen
 
