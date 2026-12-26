@@ -181,3 +181,72 @@ dialog::backdrop{background:#0b0519d9}
 }
 @media(max-height:480px) and (min-aspect-ratio:1/1){#anmeldung{background-image:url(/assets/arcade/anmeldung-quer.webp);background-size:cover}#anmeldung>div{padding:12px max(12px,env(safe-area-inset-right)) 12px 40vw;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Treffpunkt und persönliche Spielesammlung */
+.treff,.finder,#treffer,.angebot,.vorschau{display:flex;align-items:center;gap:10px}
+.treff{border:2px solid #57428c;border-radius:20px;padding:5px;background:linear-gradient(110deg,#33215f,#201341);justify-content:space-between}
+.treff button,#aktuell,#reset{min-height:44px;font-weight:750}
+#treff{padding:0 10px;line-height:1.2;border-radius:13px}
+#treff i{display:inline-block;background:var(--gruen);width:9px;height:9px;border-radius:50%;margin-right:8px;box-shadow:0 0 12px #a5ff8d88}
+#treff:after{content:"⌄";margin-left:9px}
+#treff[aria-expanded=true]:after{content:"⌃"}
+#aktiv,#aktuell,#reset{color:#83ebff}
+#posten{background:var(--gelb);color:#241346;border-radius:14px;padding:6px 15px;line-height:1.15}
+#online{margin-top:10px}
+#personen{margin:10px 0}
+#brett{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px;max-height:310px;overflow:auto}
+.angebot,.vorschau{padding:10px;border-radius:16px;background:#1b1039;text-align:left;overflow-wrap:anywhere}
+.angebot span{flex:1}
+.angebot small{display:block;color:var(--matt)}
+.angebot strong{font-size:14px;color:var(--gelb)}
+#team{background:#ffffff08;border:1px solid #ffffff1c;padding:12px 16px;border-radius:18px;margin-top:12px}
+#team[data-stand=allein] .team-text{flex:1 1 150px;font-size:15px;line-height:1.25}
+#team .haupt{background:#66e5f8}
+.finder{margin:22px 0 0;background:#100928;border:2px solid #594894;border-radius:18px;padding:4px 5px 4px 14px}
+.finder:focus-within{border-color:#88ebff}
+.finder input{border:0;outline:none;flex:1;min-width:0;background:none;padding:6px 0}
+.finder input::placeholder{color:var(--matt)}
+.finder svg{color:var(--matt)}
+#lieblinge,.stern{background:#211344;color:var(--gelb);min-height:44px;border-radius:13px;padding:0 14px;font-weight:700;font-size:19px}
+#lieblinge[aria-pressed=true],.stern[aria-pressed=true]{color:var(--tinte);background:var(--gelb)}
+.auswahl{margin-top:12px}
+#treffer{justify-content:space-between;line-height:1.25;margin-top:10px}
+#reset{flex:none}
+.spiel{position:relative}
+.stern{position:absolute;right:10px;top:10px;width:44px;padding:0;border:2px solid #ffffff60;font-size:24px;background:#160d32dc;color:white}
+.angebot:hover,.stern:hover,#treff:hover{background:var(--hell)}
+#blatt .meinprofil{background:radial-gradient(circle at 10% 80%,#a679ff,#5935aa 50%,#321a60);border-radius:18px;margin:0 0 14px;padding:16px 28px 16px 14px;overflow-wrap:anywhere}
+#blatt .meinprofil h2{padding:0}
+#blatt .meinprofil p{color:#fff1be}
+#blatt .zu{background:#170d34}
+#blatt select{font:inherit;display:block;margin-top:4px;cursor:pointer;color-scheme:light}
+.vorschau img{width:31%;aspect-ratio:1.25;object-fit:cover;border-radius:12px}
+.vorschau b{font-size:18px}
+@media(max-width:540px){
+ .auswahl{display:grid;grid-template-columns:repeat(4,auto);gap:4px}
+ .auswahl a{justify-content:center;padding:3px;font-size:15px;border-width:2px}
+ #posten{font-size:15px;padding:5px 9px}
+ #treff{font-size:15px;padding:0 5px}
+ #aktiv:not(:empty){display:block;font-size:13px}
+ #team[data-stand=allein]{gap:8px;padding:10px}
+ #team[data-stand=allein] .team-text{flex:1 1 115px}
+ #team[data-stand=allein] button{font-size:15px;padding-inline:10px}
+ #ich b,#ich small{max-width:26vw}
+ .finder{font-size:16px;gap:7px;padding-left:10px}
+ #lieblinge{padding:0 10px}
+}
+#meldung{color:var(--gruen);font-weight:700}
+#meldung:not(:empty){margin:0 0 10px}
+#team[data-stand=allein]{position:relative;isolation:isolate;overflow:hidden;background:#352063;border-color:#594486;min-height:118px;padding-left:clamp(190px,22vw,272px);padding-right:22px}
+#team[data-stand=allein]::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:clamp(185px,22vw,272px);background:linear-gradient(90deg,transparent 58%,#352063),url(/assets/arcade/anmeldung-quer.webp) left 46% / auto 210% no-repeat}
+#team[data-stand=allein] .team-text::before{content:"Dein Zweierteam";font:400 23px/1.2 var(--titel);color:#fff1c4;display:block;margin-bottom:5px}
+#team[data-stand=allein] .team-text{max-width:40ch}
+@media(max-width:690px){
+ #team[data-stand=allein]{padding:13px 10px 14px 42%;display:grid;gap:10px}
+ #team[data-stand=allein]::before{width:43%;background-size:100% 100%,auto 140%;background-position:center,10% 48%}
+ #team[data-stand=allein] .team-text::before{font-size:18px}
+ #team[data-stand=allein] .team-text{font-size:14px}
+ #team[data-stand=allein] button{min-height:44px}
+ #team[data-stand=allein]:has(input){padding-left:10px}
+ #team[data-stand=allein]:has(input)::before{display:none}
+}

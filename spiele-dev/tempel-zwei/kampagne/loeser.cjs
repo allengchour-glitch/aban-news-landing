@@ -78,7 +78,7 @@ function solve(L, { shards = true, max = 60000 } = {}) {
         const n = clone(st), step = { i, t: "tu", o: ob.k };
         if (ob.t === "mirror") n.mir[ob.k] = n.mir[ob.k] ? 0 : 1;
         else if (ob.t === "lever" || ob.t === "altar") n.on[ob.ch] = 1;
-        else if (ob.t === "gong") { const g = L.groups["gong" + ob.ch].map((k) => L.objs[k]).find((x) => x !== ob); if (!near(p, g)) continue; n.on[ob.ch] = 1; step.o2 = g.k; }
+        else if (ob.t === "gong" || ob.t === "duo") { const g = (ob.t === "duo" ? L.duos[ob.ch] : L.groups["gong" + ob.ch]).map((k) => L.objs[k]).find((x) => x !== ob); if (!near(p, g)) continue; n.on[ob.ch] = 1; step.o2 = g.k; }
         else if (ob.t === "kessel") { if (!near(p, ob)) continue; n.on[ob.ch] = 1; step.o2 = ob.k; }
         else if (ob.t === "timer") {
           n.timer[ob.ch] = ob.s; K.settle(L, n);

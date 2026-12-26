@@ -15,6 +15,7 @@ function saetze(L, steps) {
     else if (s.t === "schieb") { const l = out[out.length - 1], t = `${N[s.i]} schiebt den Stein ${lage(L, s.b[0], s.b[1])} ${RI(s.d)}.`; if (l !== t) out.push(t); }
     else if (s.t === "wurf") out.push(`${N[s.i]} wirft ${N[1 - s.i]} hinüber.`);
     else if (s.t === "zeit") out.push(`${N[s.i]} drückt den Zeitschalter, ${N[s.j]} rennt sofort los.`);
+    else if (o.t === "duo") out.push("Zieht beide goldenen Hebel fast gleichzeitig.");
     else if (o.t === "gong") out.push("Schlagt beide Gongs fast gleichzeitig.");
     else if (o.t === "kessel") out.push("Ember heizt den Kessel, Aqua füllt ihn. Direkt nacheinander.");
     else out.push(`${N[s.i]} ${TU[o.t]} ${lage(L, o.x, o.y)}.`);
