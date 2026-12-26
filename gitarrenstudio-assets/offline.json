@@ -1,12 +1,12 @@
 {
-  "version": "08824dbc13a5d6b6ec07",
-  "bytes": 169617760,
-  "count": 338,
+  "version": "1394f510ca7acd655ca8",
+  "bytes": 169645582,
+  "count": 341,
   "files": [
     {
       "url": "/gitarrenstudio",
-      "bytes": 54657,
-      "sha256": "a701acc2b829f2869866c984eb20f9b71512af4df2a1935b6ae6276051a648bb"
+      "bytes": 54914,
+      "sha256": "2aa5ab6f3e83e996e1881b71c0de55bc9979994c1d265176154f942e645cf1e5"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -790,8 +790,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/studien-3d.js",
-      "bytes": 9145,
-      "sha256": "3e8ab0af898cafb33cc32edde99cdbc004c9156a7d2fc3ffe2fecce27b5de3bf"
+      "bytes": 9199,
+      "sha256": "651b27643410d0f15c008d6e3ae5401cdfe23f913c3d3f05ded435be37323175"
+    },
+    {
+      "url": "/gitarrenstudio-assets/studien-begleitung.js",
+      "bytes": 7425,
+      "sha256": "7682a10ee95aebe7e79aba5fa680a7217e66a0f42462a28ec5fed8a47a85bbe8"
     },
     {
       "url": "/gitarrenstudio-assets/studien-finger.js",
@@ -804,14 +809,24 @@
       "sha256": "bd00f53fb9780b1cf40f25d2c76480701263047241232d42d41e0c627a5e481c"
     },
     {
+      "url": "/gitarrenstudio-assets/studien-lieder.js",
+      "bytes": 5414,
+      "sha256": "94f4d5e006b1139806845ff33748439db048cd86798efcdff962c6ef05f5f645"
+    },
+    {
+      "url": "/gitarrenstudio-assets/studien-musik.js",
+      "bytes": 4738,
+      "sha256": "c56005aac2824c9f0cd0a09f5a2aa066c3bce77acf136354ed7ba62afc910efb"
+    },
+    {
       "url": "/gitarrenstudio-assets/studien-percussion.js",
       "bytes": 4637,
       "sha256": "964c9ba6141578240de40ce771a5481a3a761ae4930e96aa424aed6475627aa2"
     },
     {
       "url": "/gitarrenstudio-assets/studien-plan.js",
-      "bytes": 5040,
-      "sha256": "fc27d730d2d4b3a31f321c7ae48de5b4cc041a6df7a1c8b096a873a977189108"
+      "bytes": 5627,
+      "sha256": "bfedfe40a2699b87c6612ba1c7b102455dbc65b36232a409257194ff99ec9c0b"
     },
     {
       "url": "/gitarrenstudio-assets/studien-solo.js",
@@ -820,13 +835,13 @@
     },
     {
       "url": "/gitarrenstudio-assets/studien.css",
-      "bytes": 12119,
-      "sha256": "092199f23fc663382a062f489246dd9bdbc01927a2bccf13d80eeb33ef46210a"
+      "bytes": 14246,
+      "sha256": "70255826af7ec615b191dedf9c552f5a16767552a2e25a9f081bf42560af22ca"
     },
     {
       "url": "/gitarrenstudio-assets/studien.js",
-      "bytes": 22249,
-      "sha256": "5ab64de72ec0efe4456affab96d01048ab4916b71cf5d101c26e1a6995d45510"
+      "bytes": 29469,
+      "sha256": "2872ceb12626fc6d091f32f822736c1605f4c7106297bf703a95a51751823b0f"
     },
     {
       "url": "/gitarrenstudio-assets/studio-192.png",

@@ -37,11 +37,18 @@
     if(modus==='kern')return x.schlag!=='g';
     return true;
   }
-  function ablauf(u,{bpm,takt=-1,modus='beispiel',klick='alle',spur='alle'}){
+  function auswahl(u,takt){
+    if(takt===-1)return u.takte.map((_,i)=>i);
+    const bars=Array.isArray(takt)?takt:[takt];
+    if(!bars.length||bars.some((n,i)=>!Number.isInteger(n)||!u.takte[n]||i>0&&n!==bars[i-1]+1))
+      throw Error('Ungültiger Taktbereich');
+    return bars;
+  }
+  function ablauf(u,{bpm,takt=-1,modus='beispiel',klick='alle',spur='alle',begleitung=false,ohneMich=false,einzaehlen=false}){
     if(!Number.isInteger(bpm)||bpm<36||bpm>140)throw Error('Tempo prüfen');
-    const step=15/bpm,folgen=takt===-1?[0,1]:[takt],laenge=folgen.length*16;
+    const step=15/bpm,folgen=auswahl(u,takt),laenge=folgen.length*16;
     const runden=modus==='antwort'?2:modus==='schleife'?4:1;
-    const vorlauf=modus==='beispiel'?0:16;
+    const vorlauf=modus==='beispiel'&&!einzaehlen?0:16;
     const ereignisse=[],abschnitte=[],schritte=vorlauf+laenge*runden;
     const tick=(t,akzent)=>ereignisse.push({zeit:t*step,schlag:akzent?'accent':'click',pegel:.6});
     for(let t=0;t<vorlauf;t+=4)tick(t,t===0);
@@ -52,9 +59,13 @@
         abschnitte.push({offset,bar,antwort,runde:r+1});
         for(let i=0;i<16;i+=4){
           if(klick==='alle'||klick==='24'&&i%8===4||klick==='eins'&&i===0||
-            klick==='luecke'&&(folgen.length===2?bar===0:r%2===0))tick(offset+i,i===0);
+            klick==='luecke'&&(folgen.length>1?j%2===0:r%2===0))tick(offset+i,i===0);
         }
-        if(antwort)return;
+        if(begleitung)for(const n of u.takte[bar].begleitung||[]){
+          ereignisse.push({begleitung:true,zeit:(offset+n.i)*step,bis:(offset+n.i+n.dauer)*step,
+            griff:n.griff,pegel:n.pegel,anschlag:.74});
+        }
+        if(antwort||ohneMich)return;
         const felder=taktDaten(u,bar);
         felder.forEach((feld,i)=>{
           const auswahl=feld.filter(x=>stimme(x,spur));
@@ -70,7 +81,7 @@
     return {ereignisse:ereignisse.sort((a,b)=>a.zeit-b.zeit),abschnitte,step,dauer:schritte*step,vorlauf};
   }
   function pruefung(u,takt){
-    const bars=takt===-1?[0,1]:[takt],felder=bars.flatMap(i=>taktDaten(u,i));
+    const bars=auswahl(u,takt),felder=bars.flatMap(i=>taktDaten(u,i));
     const pattern=felder.map(f=>f[0]?.schlag||(f.length?'0':'.')).join('');
     const anzeige={felder:felder.map(f=>!f.length?'·':f[0].schlag||(f.length===1?String(f[0].bund):'●')),takte:bars.map(i=>u.takte[i].akkord)};
     return {pattern,anzeige,steps:16,firstBar:bars[0]+1};
@@ -91,7 +102,7 @@
       message:!messbar?'Zu wenige klare Anschläge. Spiele einzeln und nutze Kopfhörer.':
         genau+' von '+result.length+' in ±'+Math.round(exact*1000)+' ms. '+rat};
   }
-  const api=Object.freeze({klang,zahlen,zaehlzeit,ton,taktDaten,ablauf,pruefung,bilanziere});
+  const api=Object.freeze({klang,zahlen,zaehlzeit,ton,taktDaten,stimme,auswahl,ablauf,pruefung,bilanziere});
   g.StudienPlan=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);
