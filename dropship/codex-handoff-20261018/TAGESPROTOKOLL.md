@@ -5959,3 +5959,12 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Verkauf | Bestellung ab Start, #1059, Mail, Muse und WoopSocial gelesen. | Bis 17.37 Uhr kein Treffer. Versand weiterhin unbestätigt. Kein neuer Muse-Bericht. Keine Social-Änderung. |
 
 [LUXESTYLE_R529_20261226_MANUELL]
+
+### 17.56 Uhr Zürich · R530 · Suno
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Cascade | [Suno A und drei Prüfsummen abgeglichen](https://github.com/allengchour-glitch/aban-news-landing/blob/39289a1f125a3e5783aac255148904dd0f0710ee/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L285). Tonvergleich lokal mit sechs Tondateien getestet. | 18 s R498, Akzente höchstens 20 ms vom geplanten Schnitt. Keine neuen Credits. Kameraoriginale A/B/C, Rechte und Abnahme am Film offen. |
+| Kaufweg | Muse-Eingang und Shopify geprüft. DE/FR-Direktlinks aus dem Entwurf zur 591-ml-Tasse mobil getestet. | Muse unverändert. Auswahl, Formular-ID und CHF 23.90 bestätigt. Kein Eingriff in die Kollektion. |
+
+[LUXESTYLE_R530_20261226_MANUELL]
