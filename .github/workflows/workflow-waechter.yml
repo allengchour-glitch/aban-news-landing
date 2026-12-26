@@ -1,0 +1,81 @@
+name: Workflow-Wächter (wöchentlich)
+
+# Fasst einmal pro Woche alle fehlgeschlagenen Läufe in höchstens einem Issue zusammen (auch Push, PR, Handstart).
+# Ergänzt automation/lauf_bilanz.py, das täglich nur Zeitplan-Workflows prüft. Montag 06:23 UTC = 07:23/08:23 Zürich.
+# Das Repo ist öffentlich: nur Metadaten, keine Log-Auszüge.
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch: {}
+permissions:
+  actions: read
+  issues: write
+concurrency:
+  group: workflow-waechter
+  cancel-in-progress: false
+jobs:
+  waechter:
+    name: Fehlgeschlagene Läufe sammeln und melden
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fehlgeschlagene Läufe der letzten 7 Tage sammeln
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SINCE="$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+          : > runs.ndjson
+          # gh trennt am ersten "=": Name "created", Wert ">=Zeit". "created>=Zeit" würde der Filter still ignorieren.
+          PAGE=1
+          while :; do
+            gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/runs" -f status=failure -f "created=>=${SINCE}" -F per_page=100 -F page="${PAGE}" > "page-${PAGE}.json"
+            N="$(jq '.workflow_runs | length' "page-${PAGE}.json")"
+            jq -c '.workflow_runs[]' "page-${PAGE}.json" >> runs.ndjson
+            [ "${N}" -lt 100 ] && break
+            PAGE=$((PAGE+1))
+            [ "${PAGE}" -gt 20 ] && break
+          done
+          jq -s '[.[] | select(.name != "Workflow-Wächter (wöchentlich)")]' runs.ndjson > runs.json
+          COUNT="$(jq 'length' runs.json)"
+          echo "count=${COUNT}" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Fehlgeschlagene Workflow-Läufe der letzten 7 Tage"
+            echo ""
+            echo "Automatisch erstellt vom Workflow-Wächter. Zeitraum: seit ${SINCE} (UTC)."
+            echo "Anzahl fehlgeschlagener Läufe gesamt: **${COUNT}**"
+            echo ""
+            echo "| Workflow | Anzahl | Neuester Lauf (UTC) | Link |"
+            echo "|---|---:|---|---|"
+            jq -r 'sort_by(.name) | group_by(.name)[] | (max_by(.created_at)) as $latest | "| \(.[0].name | gsub("\\|"; "/")) | \(length) | \($latest.created_at) | [Lauf öffnen](\($latest.html_url)) |"' runs.json
+            echo ""
+            echo "Hinweis: Gleiche Ursache kann mehrfach auftreten (z. B. tägliche Läufe)."
+            echo "Bitte prüfen, beheben und dieses Issue schliessen."
+          } > report.md
+          {
+            echo "### Workflow-Wächter"
+            echo "Fehlgeschlagene Läufe (7 Tage): **${COUNT}**"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Issue erstellen (nur wenn Fehler gefunden, nur eines pro Woche)
+        if: steps.collect.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }} # ohne Checkout kennt gh das Repo sonst nicht
+        run: |
+          set -euo pipefail
+          TITLE="Workflow-Wächter $(date -u +%G-W%V): fehlgeschlagene Läufe"
+          EXISTING="$(gh issue list --state all --limit 200 --json title --jq "[.[] | select(.title == \"${TITLE}\")] | length")"
+          if [ "${EXISTING}" != "0" ]; then
+            echo "Wächter-Issue für diese Woche existiert bereits — kein Duplikat erstellt."
+            exit 0
+          fi
+          gh label create "workflow-waechter" --color "B60205" --description "Automatische Meldung des Workflow-Wächters" --force 2>/dev/null || true
+          if ! gh issue create --title "${TITLE}" --body-file report.md --label "workflow-waechter"; then
+            gh issue create --title "${TITLE}" --body-file report.md
+          fi
+      - name: Alles ruhig vermerken (wenn keine Fehler)
+        if: steps.collect.outputs.count == '0'
+        run: |
+          echo "Keine fehlgeschlagenen Läufe in den letzten 7 Tagen — kein Issue erstellt."
+          echo "### Workflow-Wächter: alles ruhig (0 Fehler)" >> "$GITHUB_STEP_SUMMARY"
