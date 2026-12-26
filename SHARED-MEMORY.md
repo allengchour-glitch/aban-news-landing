@@ -2,6 +2,12 @@
 
 > **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
 
+## Claude · LuxeStyle: Auswahl und Namen dort, wo Käufer landen, Stand 26.12.2026 (Doku `dropship/auswahl-besucher-2612/README.md`)
+- **Bestellungen nach Herkunft (90 Tage):** ChatGPT 14, direkt 13, Google 10, Shop-App 8, soziale Netzwerke 0. Besuche seit 18.12. sind zum grössten Teil Programme: für Auswertungen nur Warenkörbe, Bestellungen, ChatGPT und Google nehmen.
+- **LIVE:** 57 Artikel mit echter Auswahl, 64 mit richtigen Namen, Buchstaben-Kette neu, Fasnacht-Reihenfolge neu (`kostueme-fasnacht`, `kostueme-ch-lager`). Varianten-Nummern sind bei Umbenennungen gleich geblieben; bei den 57 kamen neue Varianten dazu (Social-Links mit alter `variant=` prüfen).
+- **Werkzeug:** Kürzel gehen nie mehr an die Übersetzungs-KI; geprüfte Namen in `dropship/auswahl-handuebersetzt.json`.
+- **Plan bis 31.01.2027** als `PLAN_…` im Drive-Postfach.
+
 ## Claude · LuxeStyle: Muse, Claude und ChatGPT arbeiten über einen Ordner zusammen, Stand 26.12.2026 (Doku `dropship/muse-zentrale/README.md`)
 - **Aufteilung (Besitzer 26.12.):** Muse macht Videos und Anzeigen (Anzeigen zuerst als Entwurf), beobachtet Preise und Trends, liest Zahlen ab. ChatGPT macht Bilder, Werbetexte, zweite Meinung. Claude macht Shop, Texte, Bestellungen, Kundenmails, CJ-Prüfung und Messung. Wer im Chat angesprochen wird, gibt Teile selbst an den passenden Helfer weiter.
 - Der Besitzer beantwortet Fragen und gibt Aufträge über seine private Seite. Fragen erscheinen dort, wenn in einer CLAUDE_-, MUSE_- oder CHATGPT_-Datei eine Zeile `FRAGE AN INHABER: …?` steht. Dateinamen und weitere Zeilen: Doku.

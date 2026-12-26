@@ -182,13 +182,43 @@ export function hinweisText({ name, wert }) {
   return null;
 }
 
+const KONFEKTION = ['XXXS', 'XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', 'XXL', '3XL', 'XXXL', '4XL', '5XL', '6XL'];
+/** Grössen der Reihe nach («XXL, XS, M» → «XS, M, XXL»; «500 ml, 1 Liter, 350 ml» → «350 ml, 500 ml, 1 Liter»). Gemischte Listen («Herren S, Kind 2T») bleiben, wie sie sind. */
+export function groessenSortieren(werte) {
+  const reihe = werte.map(w => KONFEKTION.indexOf(String(w).toUpperCase()));
+  let rang;
+  if (reihe.every(i => i >= 0)) rang = reihe.map(i => [i]);
+  else {
+    const muster = werte.map(w => String(w).replace(/\d+(?:[.,]\d+)?/g, '#').replace(/# (?:ml|Liter)\b/g, '# Inhalt'));
+    if (!muster.every(m => m.includes('#')) || new Set(muster.map(m => m.split('#')[0])).size > 2) return [...werte];
+    rang = werte.map(w => [...String(w).matchAll(/(\d+(?:[.,]\d+)?)( Liter)?/g)].map(m => Number(m[1].replace(',', '.')) * (m[2] ? 1000 : 1)));
+  }
+  const vergleich = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] ?? -1) - (b[i] ?? -1); if (d) return d; } return 0; };
+  return werte.map((w, i) => ({ w, i })).sort((x, y) => vergleich(rang[x.i], rang[y.i]) || x.i - y.i).map(x => x.w);
+}
+
 /** Ein Buchstabe oder eine ein-/zweistellige Zahl: ein Modell-Kürzel, keine Farbe. */
 // Nur Buchstaben: Zahlen unter «Color» sind oft Ringgrössen oder Stil-Nummern (Moissanit-Ring «5, 6, 7, 8»), nie blind «Modell» nennen.
 const istCode = x => /^[a-z]$/i.test(String(x).trim());
+/**
+ * Lieferanten-Kürzel («A», «AB», «TN01», «C029 B», «01A», «color3») → «Modell …», nie an die Übersetzungs-KI: die erfand dazu Farben und Kleiderwörter
+ * («A, B, C» → «Anthrazit, Blau, Creme»; ein Nagellack hiess «Kapuze», eine Kettlebell «Hoodie»; 26.12.2026, 63 Produkte live). null = kein Kürzel.
+ */
+export function kuerzel(wert) {
+  const w = String(wert ?? '').trim();
+  const nr = /^(?:colou?r|picture colou?r|style|type|model|pattern|item|no\.?|number)\s*[-_#]?\s*0*(\d{1,4})$/i.exec(w);
+  if (nr) return `Modell ${nr[1]}`;
+  if (/^[a-z]$/i.test(w)) return `Modell ${w.toUpperCase()}`;
+  if (/^[A-Z]{2}$/.test(w) && !/^(EU|US|UK|AU|JP|CN|XS|XL|OS)$/.test(w)) return `Modell ${w}`;
+  if (/^(?=.*\d)[A-Z]{1,6}\d{1,7}[A-Z]{0,3}\d{0,3}(?: [A-Z]\d{0,2})?$/.test(w) || /^0?\d{1,3}[A-Z]$/.test(w)) return `Modell ${w}`;
+  return null;
+}
 
 /**
  * Baut aus der Zerlegung die endgültige Shop-Auswahl.
  * Konstante Optionen (alle Varianten gleich, z. B. «Excluding Power Bank») werden KEINE Auswahl, sondern ein Hinweis.
+ * `extra.hand` = von Hand geprüft (dropship/auswahl-handuebersetzt.json): `werte` {CJ-Wert: Deutsch} geht allem vor und gilt als sicher,
+ * `namen` {CJ-Optionsname: Deutsch} benennt die Auswahl. Nur hier dürfen zwei CJ-Werte denselben Namen bekommen («yellow»/«Yellow»), solange jede Kombination eindeutig bleibt.
  */
 export function baueAuswahl(zerlegung, extra = {}) {
   if (!zerlegung.ok) return zerlegung;
@@ -208,19 +238,22 @@ export function baueAuswahl(zerlegung, extra = {}) {
 
   const benutzt = new Map();
   const optionen = behalten.map(o => {
-    let ziel = o.code ? 'Modell' : o.art === 'ausfuehrung' ? (NAMEN_DE[String(o.name).toLowerCase()] || OPTIONSNAME.ausfuehrung)
-      : (o.art === 'abmessung' && /length|l[äa]nge/i.test(o.name)) ? 'Länge' : OPTIONSNAME[o.art];
+    const hand = extra.hand?.werte || {}, handName = extra.hand?.namen?.[o.name];
+    let ziel = handName || (o.code ? 'Modell' : o.art === 'ausfuehrung' ? (NAMEN_DE[String(o.name).toLowerCase()] || OPTIONSNAME.ausfuehrung)
+      : (o.art === 'abmessung' && /length|l[äa]nge/i.test(o.name)) ? 'Länge' : OPTIONSNAME[o.art]);
     const n = (benutzt.get(ziel) || 0) + 1; benutzt.set(ziel, n);
     if (n > 1) ziel = `${ziel} ${n}`;
     const wertMap = new Map();
     for (const w of o.werte) {
       let neu = w;
+      if (Object.hasOwn(hand, w)) { wertMap.set(w, hand[w]); continue; }
       if (o.code) {
         if (istCode(w)) neu = `Modell ${String(w).trim().toUpperCase()}`;
         else { const f = farbeDeutsch(w); neu = extra.wert?.[w] || f.text; if (!f.sicher && !extra.wert?.[w]) unsicher.push({ option: ziel, wert: w }); }
       } else if (o.art === 'farbe') {
         const f = farbeDeutsch(w);
-        if (!f.sicher && extra.wert?.[w]) neu = extra.wert[w];
+        if (!f.sicher && kuerzel(w)) neu = kuerzel(w);
+        else if (!f.sicher && extra.wert?.[w]) neu = extra.wert[w];
         else { neu = f.text; if (!f.sicher) unsicher.push({ option: ziel, wert: w }); }
       }
       else if (o.art === 'groesse' || o.art === 'abmessung') neu = groesseNormal(w);
@@ -228,14 +261,15 @@ export function baueAuswahl(zerlegung, extra = {}) {
         const stil = /^style\s*[-_]?\s*(\d+)$/i.exec(w.trim()) || /^(\d+)\s*style$/i.exec(w.trim());   // «Style1» / «1 Style» → «Modell 1»
         if (stil) neu = `Modell ${stil[1]}`;
         else if (MASS_EINHEIT_RE.test(w.trim())) neu = einheitNormal(w);
+        else if (kuerzel(w)) neu = kuerzel(w);
         else if (extra.wert?.[w]) neu = extra.wert[w];
         else if (!/[äöüß]/i.test(w) && /[a-z]/i.test(w)) unsicher.push({ option: ziel, wert: w });
       }
       wertMap.set(w, neu);
     }
     const eindeutig = new Set(wertMap.values());
-    if (eindeutig.size !== wertMap.size) return { fehler: `Übersetzung macht Werte von «${o.name}» gleich` };
-    return { name: ziel, art: o.art, quelle: o.i, werte: [...wertMap.values()], map: wertMap };
+    if (eindeutig.size !== wertMap.size && !extra.hand) return { fehler: `Übersetzung macht Werte von «${o.name}» gleich` };
+    return { name: ziel, art: o.art, quelle: o.i, werte: ['groesse', 'abmessung'].includes(o.art) || /^(Länge|Breite|Inhalt|Ringgrösse)/.test(ziel) ? groessenSortieren([...eindeutig]) : [...eindeutig], map: wertMap };
   });
   const bad = optionen.find(o => o.fehler);
   if (bad) return { ok: false, grund: bad.fehler };
@@ -244,6 +278,7 @@ export function baueAuswahl(zerlegung, extra = {}) {
     vid: z.vid,
     werte: Object.fromEntries(optionen.map(o => [o.name, o.map.get(z.werte[o.quelle])])),
   }));
+  if (extra.hand && new Set(varianten.map(v => JSON.stringify(Object.values(v.werte)).toLowerCase())).size !== varianten.length) return { ok: false, grund: 'Handübersetzung macht zwei Kombinationen gleich' };
   // Ein dünn besetztes Raster (z. B. 6 Modelle × 3 Inhalte, aber nur 6 echte Varianten) liesse die Kundin Kombinationen anklicken, die es nicht gibt.
   // Ab weniger als der Hälfte der möglichen Kombinationen: EINE Auswahl «A · B». Normale Raster (Farbe × Grösse mit wenigen Lücken) bleiben getrennt.
   const kombis = optionen.reduce((a, o) => a * o.werte.length, 1);

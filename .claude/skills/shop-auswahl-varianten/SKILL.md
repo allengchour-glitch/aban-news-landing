@@ -111,6 +111,11 @@ er zeigte sich zuerst als «alle Läufe rc=1, FERTIG»: **bei einem Dauerlauf im
 7. Die SKU im Shop ist meist `CJ-<pid>`, daneben reine pid/UUID, `CJ-CJ…` oder blanke `CJ…`-Varianten-SKUs (siehe `strategien()` in `lib/fakten_block.mjs`); welche CJ-Variante bisher verkauft wurde, ist **unbekannt** - nie raten, nie «die erste» als verkauft annehmen.
 8. `cj_variantenbilder.mjs` braucht eine SKU der Form `CJ??<Ziffern>` (UUID-/pid-SKUs → «keine CJ-Varianten-SKU»), `cjSku()` entfernt das Shop-Präfix `CJ-` vor `CJ…`.
 
+9. **Kürzel nie an die KI (26.12.2026):** aus «A, B, C» machte sie «Anthrazit, Blau, Creme», aus Lack-Nummern «Kapuze» und «V-Ausschnitt» (64 Artikel live). `kuerzel()` in `lib/cj_varianten.mjs` fängt sie ab.
+   Verdacht prüfen: Farb- oder Kleiderwörter unter «Modell», Wörter mit den Anfangsbuchstaben A, B, C. Vor dem Umbenennen den CJ-Text lesen: bei der Kettlebell stand dort «(A) 4 kg».
+10. **Von Hand geprüfte Namen:** `dropship/auswahl-handuebersetzt.json` (`werte`, `namen`, `nur`, `ohne`, `hinweis` je Handle) geht der KI vor, erlaubt bis 100 Varianten und das Zusammenlegen von «yellow»/«Yellow». Namen immer an den CJ-Fotos ablesen, nie raten.
+11. **Zuerst dort, wo Besucher landen:** Einstiegsseiten über `utm_source = 'chatgpt.com'` und `referrer_name = 'Google'`, nicht nach Stufen (`dropship/auswahl-besucher-2612/README.md`).
+
 ## Gegenproben (jede mit Zahl)
 
 - **Vorher/nachher:** `NEU=1 $N automation/auswahl_kandidaten.mjs` → `einzelVariante` muss um genau die Zahl `GESCHRIEBEN` sinken. Sinkt es weniger: Ledger gegen Shop prüfen.
