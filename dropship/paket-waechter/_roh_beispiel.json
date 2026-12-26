@@ -1,25 +1,15 @@
 {
- "trackingStatus": "En Route",
- "logisticName": "CJPacket YT Ordinary",
+ "trackingStatus": "Dispatched",
+ "logisticName": "CJPacket Ordinary F",
  "routes": [
   {
-   "acceptAddress": "MAINLAND CHINA, CN",
-   "acceptTime": "2026-12-26 03:20:50",
-   "remark": "Departed from sort facility"
-  },
-  {
-   "acceptAddress": "MAINLAND CHINA, CN",
-   "acceptTime": "2026-12-26 03:18:34",
-   "remark": "Arrived at origin facility"
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-12-25 02:47:03",
+   "remark": "Shipping Label Created"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-12-22 15:20:14",
-   "remark": "Shipment information received"
-  },
-  {
-   "acceptAddress": "",
-   "acceptTime": "2026-12-22 07:20:15",
+   "acceptTime": "2026-12-24 18:47:03",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]
