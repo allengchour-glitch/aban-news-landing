@@ -39,6 +39,8 @@ def meta(content: str, *names: str) -> str:
 def read_issues():
     issues = []
     for f in sorted(ARCHIVE.glob("*.html")):
+        if f.name == "index.html":  # Übersicht, keine Ausgabe
+            continue
         s = f.read_text(encoding="utf-8", errors="ignore")
         title = ""
         mt = re.search(r"<title>(.*?)</title>", s, re.S | re.I)
