@@ -114,6 +114,8 @@ er zeigte sich zuerst als «alle Läufe rc=1, FERTIG»: **bei einem Dauerlauf im
 9. **Kürzel nie an die KI (26.12.2026):** aus «A, B, C» machte sie «Anthrazit, Blau, Creme», aus Lack-Nummern «Kapuze» und «V-Ausschnitt» (64 Artikel live). `kuerzel()` in `lib/cj_varianten.mjs` fängt sie ab.
    Verdacht prüfen: Farb- oder Kleiderwörter unter «Modell», Wörter mit den Anfangsbuchstaben A, B, C. Vor dem Umbenennen den CJ-Text lesen: bei der Kettlebell stand dort «(A) 4 kg».
 10. **Von Hand geprüfte Namen:** `dropship/auswahl-handuebersetzt.json` (`werte`, `namen`, `nur`, `ohne`, `hinweis` je Handle) geht der KI vor, erlaubt bis 100 Varianten und das Zusammenlegen von «yellow»/«Yellow». Namen immer an den CJ-Fotos ablesen, nie raten.
+12. **«Suit» ist ein Set, kein Anzug;** Endbuchstaben B, N, E, R sind bei Schmuck Armband, Halskette, Ohrringe, Ring. Verspricht der Titel ein Set, muss es eine Set-Variante geben (CJ-Schlüssel und Preis je Variante lesen).
+13. **Fotos nie nach Listenplatz zuordnen,** sondern nach dem, was das Bild zeigt; danach jede Variante mit ihrem Bild als Bogen ansehen.
 11. **Zuerst dort, wo Besucher landen:** Einstiegsseiten über `utm_source = 'chatgpt.com'` und `referrer_name = 'Google'`, nicht nach Stufen (`dropship/auswahl-besucher-2612/README.md`).
 
 ## Gegenproben (jede mit Zahl)
