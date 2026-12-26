@@ -251,7 +251,13 @@ function strike(s, e, z, ram = false) {
     s.score += points;
     charge(s, e.boss ? 30 : 8);
     s.notice =
-      (e.boss ? "KREUZER" : ram ? "RAMMSTOSS" : "DROHNE") +
+      (e.core
+        ? "REAKTOR ZERSTÖRT"
+        : e.boss
+          ? "KREUZER"
+          : ram
+            ? "RAMMSTOSS"
+            : "DROHNE") +
       " +" +
       points +
       " · KETTE ×" +
@@ -493,7 +499,11 @@ const assaults = routeCache.map((route, level) => {
     }
   }
   spawn(end - 1.6, 0, 0, true);
-  return events.sort((a, b) => a.t - b.t);
+  Object.assign(events.at(-1), { core: true, hp: 8 + level * 2 });
+  // Die letzte Anfluglinie bleibt frei, wenn beide auf den Kern zielen.
+  return events
+    .filter((e) => e.t < end - 9 || e.core || e.type === "ring")
+    .sort((a, b) => a.t - b.t);
 });
 export const combatRoute = Array.from({ length: 25 }, (_, id) => ({
   id,

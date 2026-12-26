@@ -1,7 +1,19 @@
-import { enemy, rush, shockwaves, barrier } from "./intercept.mjs?v=6abdd205083f";
+import { fleet, reactor } from "./fleet.mjs?v=4d8b2dca8f4b";
+import {
+  enemy,
+  rush,
+  shockwaves,
+  barrier,
+} from "./intercept.mjs?v=ded1de96feff";
 import { FlightMotion, EFFECT_LIMIT, cameraOffset } from "./motion.mjs";
 import { Orbit, interceptor, mine } from "./orbit.mjs?v=94b7801d50a4";
-import { eventsFor, duration, eventX, clamp, LANE_WIDTH } from "./core.mjs?v=52234ce1467d";
+import {
+  eventsFor,
+  duration,
+  eventX,
+  clamp,
+  LANE_WIDTH,
+} from "./core.mjs?v=fa2f351e1ba1";
 
 // Perspektivischer Canvas-Renderer: vorberechnete Motive statt teurer Echtzeit-Shader.
 function canvas(w, h) {
@@ -137,7 +149,8 @@ export class FastFlightView {
     this.cameraX +=
       (cameraOffset(target, this.w, this.h) - this.cameraX) *
       Math.min(1, dt * 4);
-    this.orbit.draw(this, travel);
+    if (playing && s.mode === "assault") fleet(this, s);
+    else this.orbit.draw(this, travel);
     if (playing) {
       if (s.mode === "assault") rush(this, s);
       const route = eventsFor(s);
@@ -158,7 +171,8 @@ export class FastFlightView {
         } else if (e.type === "ring")
           this.ring(eventX(e, t), z, e.bonus ? "#ffd786" : "#b8f2dd", e.y);
         else if (e.type === "drone") {
-          enemy(this, s, e, z, s.players[local]);
+          if (e.core) reactor(this, e, z, s);
+          else enemy(this, s, e, z, s.players[local]);
         } else {
           const x = eventX(e, t),
             a = this.project(x - 1.35, e.y + 0.7 - 1.7, z),
@@ -168,7 +182,7 @@ export class FastFlightView {
         }
       }
       const goalZ = -Math.max(-12, (duration(s) - t) * 22);
-      if (goalZ > -340) {
+      if (goalZ > -340 && s.mode !== "assault") {
         const goal = this.project(0, 8, goalZ);
         if (goal) {
           g.strokeStyle = "#f8d6a4";

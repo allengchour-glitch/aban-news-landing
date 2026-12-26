@@ -61,3 +61,21 @@ test("Drei vollständige Angriffsflug-Routen passen ins Netzwerkprotokoll", () =
     assert(!validSnapshot({ ...snapshot(s), events: [128] }));
   }
 });
+test("Reaktoranflug ist frei und wird in allen drei Sektoren genau einmal gewertet", () => {
+  for (let level = 0; level < 3; level++) {
+    const s = launch(level);
+    const core = eventsFor(s).find((e) => e.core);
+    s.t = core.t - 4;
+    for (const pilot of s.players) pilot.x = 0;
+    for (let i = 0; i < 360; i++) step(s, [{}, {}], 1 / 60);
+    assert.equal(s.droneHits[core.id], core.hp);
+    assert.equal(
+      s.feedback.filter((e) => e.kind === "destroy" && e.points === 1500)
+        .length,
+      1,
+    );
+    assert.equal(s.kills, 1);
+    assert.equal(s.phase, level === 2 ? "victory" : "result");
+    assert(validSnapshot(snapshot(s)));
+  }
+});

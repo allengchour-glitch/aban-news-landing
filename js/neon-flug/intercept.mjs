@@ -1,4 +1,4 @@
-import { eventX, locked } from "./core.mjs?v=52234ce1467d";
+import { eventX, locked } from "./core.mjs?v=fa2f351e1ba1";
 
 // Projected armour panels, recessed engines and a glowing reactor.
 function panel(g, c, ...xy) {
@@ -94,37 +94,6 @@ export function rush(view, s) {
   const g = view.ctx,
     boost = s.overdrive > 0 || s.players.some((p) => p.dash > 0);
   g.save();
-  // Navigationsbaken außerhalb der Flugbahn, im selben Raum wie die Gleiter.
-  for (let j = view.reduced ? -1 : 4; j >= 0; j--) {
-    const z = ((s.t * 22) % 32) - j * 32 - 24;
-    for (const side of [-1, 1]) {
-      const p = view.project(side * 12, -4, z),
-        k = p.k;
-      if (p.x < -2 * k || p.x > view.w + 2 * k) continue;
-      g.save();
-      g.translate(p.x, p.y);
-      g.scale(-side * k, k);
-      const wake = g.createLinearGradient(0, 0, 0, 6);
-      wake.addColorStop(0, "#75def183");
-      wake.addColorStop(1, "#193c6700");
-      g.fillStyle = wake;
-      g.fillRect(-0.82, 0, 1.6, 6);
-      for (let r = 0; r < 6; r++) {
-        g.beginPath();
-        g.ellipse(0, r * 0.21, 1 + r * 0.28, 0.14, 0, 0, Math.PI * 2);
-        g.strokeStyle = "#bbf5fc73";
-        g.lineWidth = 0.045;
-        g.stroke();
-      }
-      panel(g, "#101b30", -0.9, 0, -0.52, -10, 0.45, -10, 0.7, 0);
-      panel(g, "#36465a", -0.5, -10, 0.45, -10, 0.82, -6, 0.48, -5.6);
-      panel(g, "#111525", -0.5, -10, 1.8, -11.5, 1.3, -10, 0.4, -9);
-      panel(g, "#71eaf4", 0.36, -9, 1.8, -11.5, 1.45, -10.3, 0.48, -8.6);
-      g.fillStyle = side < 0 ? "#65ffed" : "#ffc076";
-      for (let y = 0; y < 4; y++) g.fillRect(-0.2, -6 + y * 0.5, 0.78, 0.16);
-      g.restore();
-    }
-  }
   if (view.reduced) {
     g.restore();
     return;
