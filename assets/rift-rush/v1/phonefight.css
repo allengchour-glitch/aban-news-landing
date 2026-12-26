@@ -300,3 +300,12 @@
   #battle:not(.shared):not([data-status]):has(#touch:not([hidden]))::before{top:calc(var(--top) - 40px)}
   #battle:not(.shared):has(#touch:not([hidden])) #fps{top:calc(var(--top) - 40px)}
 }
+
+/* Bei zwölf Tasten liegen Rechts und Block unterhalb der Arena. */
+@media (orientation:landscape) and (aspect-ratio > 2/1){
+  #battle:not(.shared):has(#touch:not(.simple):not([hidden])){
+    --arena-h:min((var(--view-w) - 4 * var(--step) - 2 * var(--rim)) * .5625,var(--view-h) - var(--step) - var(--rim));
+  }
+  #battle:not(.shared) #touch:not(.simple):not([hidden]) [data-touch=right],
+  #battle:not(.shared) #touch:not(.simple):not([hidden]) [data-touch=left]{bottom:0}
+}
