@@ -10,7 +10,7 @@
 #danielCoach :is(input,button):focus-visible{outline:3px solid #6de5cf;outline-offset:1px}
 #danielCoach svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
 #danielCoach #dcKontakt{flex:1;min-width:0;justify-content:start;text-align:left;border:0;background:none;padding:0;gap:11px}
-#danielCoach #dcKopf{width:48px;height:48px;flex:none;border:1px solid #a9bda0;border-radius:50%;background:#1d4647 url(daniel-gesicht.webp) 0 0/400% 300% no-repeat}
+#danielCoach #dcKopf{width:48px;height:48px;flex:none;border:1px solid #a9bda0;border-radius:50%;background:#1d4647 url(daniel-gesicht.webp?v=e8d6be595b) 0 0/400% 300% no-repeat}
 #danielCoach.dcRedet #dcKopf{outline:2px solid #6adbc1;outline-offset:2px}
 #danielCoach .dcWorte{display:grid;gap:2px;min-width:0}
 #danielCoach .dcName{display:flex;align-items:center;gap:9px;color:#faf9f2;font-size:15px;letter-spacing:-.02em}

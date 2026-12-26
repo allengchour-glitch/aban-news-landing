@@ -1,12 +1,12 @@
 {
-  "version": "4bca08cfe437da82a7b6",
-  "bytes": 169718488,
+  "version": "2214c6ff59ea6b331b2b",
+  "bytes": 169740854,
   "count": 347,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 55422,
-      "sha256": "a49ac0b3e16d701cf5ae84d989c3a38c2082f81d2b232dc3d7b21677d4b783fd"
+      "sha256": "44dce4b81895e7ab3794f4f73e796b48e37b8ff0962f0293a83f83475bbe1362"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -185,8 +185,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/daniel-gesicht.webp",
-      "bytes": 48334,
-      "sha256": "86cab144a249e2aedba97b9874e2a80445bf84a31a9326313661c848cb1f89a1"
+      "bytes": 60770,
+      "sha256": "e8d6be595b530035ceabfe364612572271894c4b8c1e3473e469c8fe9c5e264c"
     },
     {
       "url": "/gitarrenstudio-assets/daniel-p1.js",
@@ -230,8 +230,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/danielcoach.css",
-      "bytes": 5063,
-      "sha256": "66d493816f428697d1c396a858228994ddf177f142407b26178031bf00f075c2"
+      "bytes": 5076,
+      "sha256": "ba1213e37c877f3bcf13fc9cb527b61e682e961e364840b5a0d2d184196c6d19"
     },
     {
       "url": "/gitarrenstudio-assets/danielcoach.js",
@@ -560,8 +560,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/nah.js",
-      "bytes": 2085672,
-      "sha256": "b04ba13891e0882f20f3e3c4bd1c032e4a9711d873216aea55490c2e5ed237a8"
+      "bytes": 2095589,
+      "sha256": "5e9d45938d8bd8836ab66eba52a5b70053dd9ff3c9d4bf783f73fa3588479168"
     },
     {
       "url": "/gitarrenstudio-assets/noten.js",
