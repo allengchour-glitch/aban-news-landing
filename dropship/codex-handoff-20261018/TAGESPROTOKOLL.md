@@ -5894,3 +5894,15 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | Kauf und Versand | Shopify chronologisch seit 11.51.30 Uhr und #1059 samt Mailstand gelesen. | Bis 13.50.58 Uhr keine neue Bestellung. KAUFZIEL_20261226 offen. Versandbeleg fehlt. Keine Tagesberichte wiederholt. |
 
 [LUXESTYLE_R523_20261226_MANUELL]
+
+### 14 Uhr Zürich · R524 · Nachmittagslauf
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kauf und Versand | Shopify 94368563585 und WoopSocial 210007068004843520 verifiziert. Chronologisch ab 11.51.30 Uhr, #1059 und beide Mailverläufe geprüft. | Bis 14.00.20 Uhr keine neue Bestellung oder weitere Seite. KAUFZIEL_20261226 offen. #1059 ohne Versandbeleg, keine neue UID-Antwort. |
+| SEO-KAUFWEG | 14 leere FR-Felder der Tastatur und sieben leere FR-Bildtexte der Uhr nach Gegenprobe und Diff ergänzt. 21/21 im Admin und öffentlich, 14 mobile Zustände jeweils vor und nach geprüft. SEO-30 abgeglichen. | [Belege und nächste Schritte](https://github.com/allengchour-glitch/aban-news-landing/blob/cb644eebf2960c37930be10169190b947d7991cf/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L151). Direkter Black-Link öffnet das alte Pin-Motiv. Green zeigt blauen Schalter. FR-Uhr mit 195/215 g und doppelter Akkulaufzeit lokal korrigiert, bestehender Text wartet auf Einzelentscheid. |
+| WoopSocial und Muse | Fünf Konten, 16 Boards, Plan, Historie, Mediathek, Halteliste und Postfach geprüft. 96 interne Zeitfenster abgeglichen. Vier Änderungen an drei Meta-Anzeigen in der Historie vom 26.12. gefunden. | Kein neuer Beitrag, YouTube fehlt. Altstatus UNAUTHORIZED. 83/84 rollend nur intern. 14.40 Pin 475886852 und 20.05 TikTok 485711407 offen. Klickziel vom 25.12. nicht geklärt. Keine Werbeänderung. |
+| SOCIAL_WACHSTUM_1212 | Erste WoopSocial-Teilmessung 19.–25.12. UTC. | Pinterest vier belegte Tage mit 2’553 Impressionen und 4 Speicherungen. Keine Zuordnung zu einzelnen Themen oder Verkäufen. Heute nicht erneut abfragen. |
+| Cascade | Referenzbild, Variante, R498 und Eingang geprüft. Lokale Originalprüfung für A/B/C mit simulierten Metadaten und Lesefehlern getestet. | Kein neues Material. Kein Film. Rechte und Abnahme offen. |
+
+[LUXESTYLE_R524_20261226_NACHMITTAG]
