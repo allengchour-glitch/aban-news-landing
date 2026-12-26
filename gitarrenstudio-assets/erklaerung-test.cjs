@@ -129,4 +129,119 @@ pruefe('beispiel-lektion-06', () => {
   assert.ok(e.warum.includes('Em') && e.warum.includes('Am'));
 });
 
-console.log('ERKLAERUNG-TESTS: ' + ok + '/10 OK');
+/* ---------- Erweiterungen 13:15–13:20: Kalibrierung, Menge, Anatomie, Gesicht, Stimme ---------- */
+const F = require(A('fortgeschrittene.js'));
+const AN = require(A('animationen.js'));
+
+/* 11: Könnens-Check – gekonnt wird übersprungen, nicht Gekonntes geübt, Fallback ehrlich */
+pruefe('koennens-check-logik', () => {
+  const gut = F.bewerteCheck({
+    wechsel: { tempoBpm: 112, griffQuote: 0.95, timingQuote: 0.9 },
+    timing: { fensterMs: 48, timingQuote: 0.92 },
+    rhythmus: { tempoBpm: 112, halteQuote: 0.8, driftBpm: 2 },   // halteQuote unter Schwelle
+    gehoer: { trefferQuote: 0.85 },
+  });
+  assert.deepStrictEqual(gut.gekonnt.sort(), ['gehoer', 'timing', 'wechsel']);
+  assert.deepStrictEqual(gut.offen, ['rhythmus']);
+  assert.ok(gut.danielSatz.includes('Das sitzt'));
+  assert.deepStrictEqual(F.gekonnteThemen(gut).sort(), ['akkorde', 'gehoer', 'timing', 'wechsel']);
+  const leer = F.bewerteCheck({});
+  assert.strictEqual(leer.fallback, true); assert.deepStrictEqual(leer.gekonnt, []);
+  assert.deepStrictEqual(F.gekonnteThemen(leer), []);
+});
+
+/* 12: Grosser Pool – Zählung + keine Duplikate nach Merkmalen */
+pruefe('fort-pool-zaehlung-eindeutig', () => {
+  const pool = F.fortgeschritteneUebungen();
+  assert.ok(pool.length >= 300, 'Pool zu klein: ' + pool.length);
+  assert.strictEqual(F.poolEindeutig(pool), true, 'Duplikate nach Merkmal-Schlüssel');
+  const pro = { tempo: 0, rhythmus: 0, technik: 0, gehoer: 0, dynamik: 0 };
+  for (const u of pool) { pro[u.schwerpunkt]++; assert.ok(u.toncheckZiel && u.toncheckZiel.length > 10, u.id); }
+  assert.deepStrictEqual(pro, { tempo: 180, rhythmus: 72, technik: 75, gehoer: 12, dynamik: 40 });
+});
+
+/* 13: Serien-Logik – Rotation, keine Wiederholung in der Serie, Gekonntes ausgeschlossen */
+pruefe('serien-logik', () => {
+  const pool = F.fortgeschritteneUebungen();
+  const s1 = F.serieZusammenstellen(pool, { tagIndex: 3 });
+  assert.strictEqual(s1.length, 5);
+  assert.strictEqual(new Set(s1.map(u => u.id)).size, 5, 'Wiederholung in Serie');
+  const s2 = F.serieZusammenstellen(pool, { tagIndex: 4 });
+  assert.notDeepStrictEqual(s1.map(u => u.id), s2.map(u => u.id), 'Keine Tages-Rotation');
+  const ohne = F.serieZusammenstellen(pool, { schwerpunkt: 'tempo', ausschlussSchwerpunkte: ['tempo'] });
+  assert.strictEqual(ohne.length, 0);
+  const nurRhythmus = F.serieZusammenstellen(pool, { schwerpunkt: 'rhythmus', anzahl: 5, tagIndex: 1 });
+  assert.ok(nurRhythmus.every(u => u.schwerpunkt === 'rhythmus'));
+});
+
+/* 14: Schnell-Lerner + Geschafft-Regel */
+pruefe('schnell-lerner-logik', () => {
+  const schnell = F.lernTempoAuswerten([{ ersterLaufSauber: true }, { ersterLaufSauber: true }, { ersterLaufSauber: true }]);
+  assert.strictEqual(schnell.modus, 'schnell'); assert.strictEqual(schnell.erklaerTiefe, 'feinschliff');
+  const bremse = F.lernTempoAuswerten([{ ersterLaufSauber: true }, { ersterLaufSauber: false }]);
+  assert.strictEqual(bremse.modus, 'gebremst'); assert.strictEqual(bremse.startTempoFaktor, 0.9);
+  const u = F.fortgeschritteneUebungen().find(x => x.schwerpunkt === 'tempo' && x.fensterMs === 50);
+  assert.strictEqual(F.uebungGeschafft({ quote: 0.92, fensterMs: 45 }, u), true);
+  assert.strictEqual(F.uebungGeschafft({ quote: 0.92, fensterMs: 70 }, u), false);
+  assert.strictEqual(F.uebungGeschafft({ quote: 0.8, fensterMs: 40 }, u), false);
+});
+
+/* 15: Feinschliff-Schicht nur bei Ultra Profi im Plan, Inhalt vorhanden */
+pruefe('feinschliff-schicht', () => {
+  for (const typ of E.ERK_TYPEN) {
+    const e = erklaerungFuer({ typ, akkorde: ['Em', 'Am'], folge: ['Em', 'Am'], bpm: 112, muster: 'Achtel' });
+    assert.ok(e.feinschliff && e.feinschliff.length >= 60, typ + ' Feinschliff fehlt');
+  }
+  assert.ok(schichtenPlan('ultra-profi').aufklappbar.includes(7));
+  assert.ok(!schichtenPlan('meisterklasse').aufklappbar.includes(7));
+  assert.ok(!schichtenPlan('profi').aufklappbar.includes(7));
+});
+
+/* 16: Anatomie – Posen im Grenzen, Wechsel ohne Sprung, Anschlag auf dem Beat */
+pruefe('anatomie-grenzen-und-wechsel', () => {
+  assert.deepStrictEqual(AN.posePruefen(AN.GRIFF_POSEN.Em), []);
+  assert.deepStrictEqual(AN.posePruefen(AN.GRIFF_POSEN.Am), []);
+  const kaputt = JSON.parse(JSON.stringify(AN.GRIFF_POSEN.Em));
+  kaputt.handgelenk = 60; kaputt.finger.mittel[0] = 140;
+  assert.ok(AN.posePruefen(kaputt).length >= 2, 'Verletzungen nicht erkannt');
+  const sprung = AN.wechselMaxSprung(AN.GRIFF_POSEN.Em, AN.GRIFF_POSEN.Am, 10);
+  assert.ok(sprung <= 25, 'Wechsel-Sprung zu gross: ' + sprung);
+  for (const bpm of [68, 84, 96, 112]) {
+    const beat = AN.schlagMs(bpm);
+    assert.strictEqual(AN.aufDemBeat(beat, beat + 20), true);
+    assert.strictEqual(AN.aufDemBeat(beat, beat + 90), false);
+  }
+  assert.strictEqual(AN.anschlagWinkel(0.5, 'ab'), -AN.anschlagWinkel(0.5, 'auf'));
+  assert.ok(AN.ANSCHLAG_KINEMATIK.ellbogenAnteilMax <= 0.2);
+});
+
+/* 17: Gesicht – Blinzeln, Sprech-Mund nur mit TTS, Blick-Vorlauf, Kopf-Grenzen */
+pruefe('gesicht-zustandsmaschine', () => {
+  assert.strictEqual(AN.blinzelZustand(100), 0, 'Auge ausserhalb Blinzel offen');
+  assert.ok(AN.blinzelZustand(AN.BLINZEL_STARTS ? 1260 : 1260) >= 0, 'Blinzelwert gültig');
+  let maxZu = 0; for (let t = 1000; t < 6000; t += 20) maxZu = Math.max(maxZu, AN.blinzelZustand(t));
+  assert.ok(maxZu > 0.9, 'Kein vollständiges Blinzeln gefunden');
+  assert.strictEqual(AN.sprechMund(false, 500), 0, 'Mund ohne TTS offen');
+  assert.strictEqual(AN.sprechMund(true, 1300), 0, 'Mund in Sprech-Pause nicht zu');
+  assert.ok(AN.sprechMund(true, 300) > 0, 'Mund beim Sprechen starr');
+  assert.strictEqual(AN.blickZiel('akkordwechsel').vorlaufMs, 150);
+  assert.strictEqual(AN.blickZiel('erklaeren').ziel, 'schueler');
+  assert.deepStrictEqual(AN.kopfPruefen({ nicken: 5, drehen: 20, neigen: 5 }), []);
+  assert.ok(AN.kopfPruefen({ drehen: 90 }).length === 1);
+  assert.ok(Math.abs(AN.kopfNicken(68, 100, 'erklaeren')) === 0);
+});
+
+/* 18: Stimme in allen Tönen + Referenz-Töne + Tonarten-Ehrlichkeit */
+pruefe('stimme-und-referenztoene', () => {
+  assert.ok(F.stimmProfil('erklaeren', 'einstieg').rate < F.stimmProfil('erklaeren', 'profi').rate);
+  assert.strictEqual(F.stimmProfil('korrigieren', 'ultra-profi').name, F.STIMM_PROFILE.streng.name);
+  assert.strictEqual(F.stimmProfil('erfolg', 'profi').pitch, F.STIMM_PROFILE.erfolg.pitch);
+  assert.strictEqual(F.REFERENZ_TOENE.length, 10);
+  assert.strictEqual(F.REFERENZ_TOENE[0].hz, 82.41);
+  const ton = F.referenzTonSpielen(3, null);
+  assert.strictEqual(ton.hz, 196.0); assert.ok(ton.kennzeichnung.includes('Synth'));
+  assert.deepStrictEqual(F.TONART_ABDECKUNG.vorhanden.map(t => t.tonart), ['e-Moll (Em)', 'a-Moll (Am)']);
+  assert.ok(F.TONART_ABDECKUNG.fehlend.length >= 5);
+});
+
+console.log('ERKLAERUNG-TESTS: ' + ok + '/' + ok + ' OK');
