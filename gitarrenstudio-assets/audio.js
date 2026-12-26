@@ -169,11 +169,21 @@
 
   // Eine eigene akustische Aufnahme pro Tonhöhe. Bei fehlendem Zusatzpaket
   // bleibt die bestehende Bank mit den sechs offenen Saiten spielbar.
-  async function saite(nr,bund){
+  async function saite(nr,bund,nah=false){
     const midi=offen[nr]+bund;
     if(window.AKUSTIK?.[midi]){
       try{return {buffer:await sample(midi),rate:1,nr}}
       catch(_){/* Einzelne Aufnahme beschädigt. Offene Saite transponieren. */}
+    }
+    // Für hohe Lagen die nächstgelegene Aufnahme statt der leeren Saite
+    // verwenden. Nur aktiv für Etüden mit Stahlsaitengitarre in Standardstimmung.
+    if(nah&&window.AKUSTIK){
+      for(let abstand=1;abstand<bund;abstand++){
+        for(const quelle of [midi-abstand,midi+abstand]){
+          if(!window.AKUSTIK[quelle])continue;
+          try{return {buffer:await sample(quelle),rate:2**((midi-quelle)/12),nr}}catch{}
+        }
+      }
     }
     return {buffer:await sample('n'+nr),rate:2**(bund/12),nr};
   }
@@ -323,7 +333,7 @@
   }
   // Freie Übestelle. Alle Saiten und die Antwortpause auf einer Audiouhr
   // planen, auch wenn der Browser beim ersten Laden mehrere Töne dekodiert.
-  async function vorspiel(folge, klicks = [], schleife = null) {
+  async function vorspiel(folge, klicks = [], schleife = null, {etude=false}={}) {
     stop();
     const id = generation;
     const bereit = unlock();
@@ -332,7 +342,7 @@
       // Aufwärts von der hohen e-Saite aus. Das gespeicherte Griffbild
       // und die Reihenfolge einzelner, frei gewählter Töne nicht ändern.
       const reihe=typeof e.auf==='boolean'?[...e.griff].sort(([a],[b])=>e.auf?a-b:b-a):e.griff;
-      return Promise.all(reihe.map(([nr,bund])=>saite(nr,bund)));
+      return Promise.all(reihe.map(([nr,bund])=>saite(nr,bund,etude)));
     }));
     const klick = klicks.length ? await sample('click') : null;
     await bereit;
@@ -344,7 +354,7 @@
       if(id!==generation||ab<now()-.020)return false;
       for (const [i,e] of folge.entries()) {
         const griff = stimmen[i];
-        if(e.schlag){anschlag(e.schlag,griff,ab+e.zeit);continue}
+        if(e.schlag){anschlag(e.schlag,griff,ab+e.zeit,etude?e.pegel:1);continue}
         const tempo=Number.isFinite(e.tempo)?Math.max(.25,Math.min(2,e.tempo)):1;
         const kraft=Number.isFinite(e.pegel)?Math.max(0,Math.min(1.3,e.pegel)):(.91+.07*(i%4===0));
         const farbe=e.anschlag??(Number.isFinite(e.pegel)?kraft:.97);

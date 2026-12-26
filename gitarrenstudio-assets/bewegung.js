@@ -395,7 +395,7 @@ window.Handbild=(()=>{
   function paint(){
     if(ausgeliehen)return;
     halt();
-    if(view==='bild'||!scene||window.GriffTrainer?.offen)return;
+    if(view==='bild'||!scene||window.GriffTrainer?.offen||$('studien')?.open)return;
     const p=detail||line||still;
     if(!p){anzeige?.aus();return}
     const now=(speech||line)?(line?.now||Sound.audible)():0;

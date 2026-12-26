@@ -424,7 +424,126 @@ function pose(from,to,phase,abstand=0,locker=0){
   }
   return modellieren(v,true);
 }
-window.Links={pose,anatomie,modellieren,einzel,maxBund,ausschnitt};
+// Greifhand für beliebige vierstimmige Sätze. Für jede Kuppe liegt die
+// Lage der Hautpunkte in den drei lokalen Fingerkoordinaten vor.
+const polster=[0,1,2,3].map(d=>{
+  const ids=vectors[d*3+2][0],p=new Float32Array(12*ids.length);
+  for(let i=0;i<ids.length;i++){
+    p.set(shape.subarray(3*ids[i],3*ids[i]+3),i*12);
+    for(let r=0;r<3;r++){
+      const [ix,v]=vectors[d*3+r],k=ix.indexOf(ids[i])*3;
+      p.set(v.subarray(k,k+3),i*12+3+3*r);
+    }
+  }
+  return p;
+});
+// Der Auflagepunkt wandert beim Beugen über die Haut. Die untersten
+// 1,2 mm gewichtet mitteln, damit das Ziel nicht von Ecke zu Ecke springt.
+function beere(d,a){
+  const p=polster[d],sy=Math.sin(a[0]),cy=Math.cos(a[0]);
+  const s=a.map(Math.sin),c=a.map(Math.cos),h=new Float64Array(12);
+  let min=Infinity;
+  const z=i=>p[i+2]-s[1]*p[i+4]+(c[1]-1)*p[i+5]-s[2]*p[i+7]+(c[2]-1)*p[i+8]-s[3]*p[i+10]+(c[3]-1)*p[i+11];
+  for(let i=0;i<p.length;i+=12)min=Math.min(min,z(i));
+  let sum=0;
+  for(let i=0;i<p.length;i+=12){
+    const w=1-(z(i)-min)/.12;
+    if(w<=0)continue;
+    sum+=w*w;
+    for(let j=0;j<12;j++)h[j]+=p[i+j]*w*w;
+  }
+  for(let j=0;j<12;j++)h[j]/=sum;
+  let x=h[0],y=h[1];
+  const J=[[0,0,0]];
+  for(let r=1;r<=3;r++){
+    const k=r*3,u=h[k],v=h[k+1],w=h[k+2];
+    const q=c[r]*v+s[r]*w,b=c[r]*w-s[r]*v;
+    x+=(cy-1)*u+sy*q;y+=sy*u-cy*q+v;
+    J[0][0]+=cy*q-sy*u;J[0][1]+=cy*u+sy*q;
+    J.push([sy*b,-cy*b,-q]);
+  }
+  return {x,y,z:min,J};
+}
+// Gedämpfte Inverskinematik. Die Beugung des Endgelenks folgt dem
+// Mittelgelenk, beim kleinen Barré richtet sich die Kuppe flacher aus.
+const clampW=(x,a,b)=>Math.min(b,Math.max(a,x));
+function einrichten(d,t,dx,dy){
+  const x=t.x-dx,y=t.y-dy,z=t.z;
+  const b=t.breite||0;
+  const f=Math.max(0,Math.min(1,(y+1.2)/3.1));
+  const a=diskant.slice(4*d,4*d+4).map((v,i)=>rad*(v+f*(bass[d*4+i]-v)));
+  if(b>0){a[2]+=b*.22;a[3]+=b*.54}
+  let punkt;
+  for(let it=0;it<=12;it++){
+    punkt=beere(d,a);
+    const e=[x-punkt.x,y-punkt.y,z-punkt.z];
+    if(it===12||Math.hypot(...e)<.005)break;
+    const J=punkt.J;
+    const dot=(l,r)=>J.reduce((v,q)=>v+q[l]*q[r],0)+(l===r?.08:0);
+    const A=dot(0,0),B=dot(0,1),C=dot(0,2),D=dot(1,1),E=dot(1,2),F=dot(2,2);
+    const u=D*F-E*E,v=C*E-B*F,w=B*E-C*D,det=A*u+B*v+C*w;
+    const X=(u*e[0]+v*e[1]+w*e[2])/det,Y=(v*e[0]+(A*F-C*C)*e[1]+(B*C-A*E)*e[2])/det,
+          Z=(w*e[0]+(B*C-A*E)*e[1]+(A*D-B*B)*e[2])/det;
+    for(let r=0;r<4;r++){
+      const q=J[r],delta=q[0]*X+q[1]*Y+q[2]*Z;
+      a[r]+=Math.max(-.28,Math.min(.28,delta*.84));
+    }
+    a[0]=Math.max(-.8,Math.min(.8,a[0]));
+    a[1]=clampW(a[1],.38,1.41);
+    a[2]=clampW(a[2],-1.22,.29);
+    a[3]=clampW(a[3],-2.28,-.49);
+  }
+  return {a,punkt};
+}
+// Die Hand dreht leicht zur Bassseite. Die einzelnen Glieder übernehmen
+// den Versatz vollständig, die Handfläche geht weich in das Gelenk über.
+const rollen=Float32Array.from(thumb,(w,i)=>clampW((62.1-shape[3*i])/7.1,0,1)*w);
+const facher=[.02,.285,.61,.93];
+for(let d=0;d<4;d++){
+  const ids=vectors[d*3+2][0];
+  for(const i of vectors[d*3][0]){
+    const k=ids.includes(i)?1:smooth((shape[3*i+1]+5)/3);
+    rollen[i]+=(facher[d]-rollen[i])*k;
+  }
+}
+function etude({dx,dy,roll=0,ziele}){
+  const v=shape.slice();
+  for(let i=0,j=0;j<v.length;j+=3,i++){v[j]+=dx;v[j+1]+=dy*thumb[i]}
+  v.kuppen=[];
+  if(roll)for(let i=0,j=0;j<v.length;j+=3,i++){
+    v[j+1]+=roll*rollen[i];
+  }
+  for(let d=0;d<4;d++){
+    const t=ziele[d],versatz=facher[d]*roll;
+    const {a,punkt}=einrichten(d,t,dx,dy+versatz);
+    const cy=Math.cos(a[0]),sy=Math.sin(a[0]);
+    for(let r=0;r<3;r++){
+      const cp=Math.cos(a[r+1]),sp=Math.sin(a[r+1]),[ix,p]=vectors[3*d+r];
+      for(let k=0,m=0;k<ix.length;k++,m+=3){
+        const j=3*ix[k],x=p[m],y=p[m+1],z=p[m+2],q=y*cp+z*sp;
+        v[j]+=(cy-1)*x+sy*q;
+        v[j+1]+=sy*x-cy*q+y;
+        v[j+2]+=-sp*y+(cp-1)*z;
+      }
+    }
+    // Beim Mini-Barré die Beere auf die Seite rollen und unter Druck
+    // abflachen. Der Nagel und der Fingeransatz behalten ihre Form.
+    if(t.breite>0){
+      const b=t.breite,h=Math.min(1,b),weit=Math.max(0,b-1);
+      for(const i of vectors[d*3+2][0]){
+        const j=3*i,x=v[j]-t.x,y=v[j+1]-t.y,z=Math.max(0,v[j+2]-t.z);
+        const lokal=smooth(1-z/1.3)*smooth((1.43-Math.abs(y))/.67);
+        v[j+1]+=lokal*(h*.17*y+weit*(.14+.34*y+.29*z));
+        const flach=1-smooth((Math.abs(x)-.10)/.44);
+        v[j+2]-=flach*(h*.89+weit*.05)*z*smooth((.97-z)/.58);
+      }
+    }
+    v.kuppen.push({x:punkt.x+dx,y:punkt.y+dy+versatz,z:punkt.z});
+  }
+  ausschnitte.set(v,{von:59+dx,nach:59+dx,u:0,breite:0});
+  return modellieren(v,true);
+}
+window.Links={etude,pose,anatomie,modellieren,einzel,maxBund,ausschnitt};
 })(window);
 
 /* MIT License
