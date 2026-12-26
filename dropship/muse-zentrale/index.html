@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse und Claude</title>
+<meta name="claude:search" content="Gemeinsame Zentrale für zwei KI-Helfer: zeigt ihren Austausch aus einem Google-Drive-Ordner als Verlauf, sammelt offene Fragen zum Beantworten mit Ja oder Nein und nimmt neue Aufträge entgegen. Dunkler Kopf, gelbes Feld für offene Fragen, farbige Sprechblasen. Auch: Postfach, Auftragsliste, Freigaben.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14110f);--ink:light-dark(#241f1b,#f4efe9);--leise:light-dark(#665d55,#b8aea4);--rand:light-dark(#d9d2ca,#40382f);--band:light-dark(#241f1b,#241d18);--gelb:#ffd84a;--karte:light-dark(#fff,#1e1915);--muse:light-dark(#e3ecff,#1b2b52);--musep:light-dark(#1b56cf,#9dbcff);--claude:light-dark(#fce8da,#4a2f1d);--claudep:light-dark(#a24a14,#ffb98c);--grau:light-dark(#f1eeea,#26201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--band);color:#fff}
+.kopf{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-top:28px;padding-bottom:24px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+#stand{margin:0;color:#e2d8ce;max-width:46ch}
+h2{font-size:22px;line-height:1.2;font-weight:800;margin:0 0 14px}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.zweit{background:transparent;color:var(--ink)}
+header button{border-color:#fff;background:#fff;color:#241f1b}
+header button.zweit{background:transparent;color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+#meldung{margin:0 auto;padding-top:14px;padding-bottom:14px;font-weight:600}
+#meldung.fehler{color:light-dark(#a3170d,#ffaaa2)}
+#offen{background:var(--gelb);color:#241f1b;padding:26px 0 28px}
+#offen.leer{background:transparent;color:var(--leise);padding:22px 0 0}
+#offen.leer h2{display:none}
+#fragen{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.frage{background:var(--karte);color:var(--ink);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.frage p{margin:0}
+.frage .was{font-weight:700;font-size:17px;line-height:1.35}
+.frage .reihe{margin-top:auto}
+.frage .reihe button{flex:1 1 100px}
+.klein{font-size:14px;color:var(--leise)}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--rand);border-radius:12px;padding:11px 13px}
+textarea{resize:vertical;min-height:104px;display:block}
+input,select{min-height:46px}
+main{display:grid;gap:36px;padding-top:28px;padding-bottom:64px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px}.neu{position:sticky;top:20px;align-self:start}}
+.neu .reihe{margin-top:12px}
+.neu .klein{margin:10px 0 0}.neu .vorT{margin:12px 0 6px;font-weight:600;color:var(--ink);font-size:16px}.neu .chips{margin-bottom:14px}
+#dauer{margin-top:34px}.dauer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:2px solid var(--rand)}.dauer p{margin:0}.dauer b{display:block}.dauer button{flex:none}
+#entwurfFeld{margin-top:18px;padding-top:18px;border-top:2px solid var(--rand)}
+#entwurf{min-height:230px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{min-height:44px;padding:6px 15px;border-radius:999px;background:transparent;color:var(--ink);border-color:var(--rand);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{margin:22px 0 10px;font-weight:700;color:var(--leise);font-size:15px}
+.n{border-radius:16px;margin:0 9% 10px 0;background:var(--grau)}
+.n.muse{background:var(--muse)}
+.n.claude{background:var(--claude);margin:0 0 10px 9%}
+.n.du{background:var(--ink);color:var(--bg);margin:0 0 10px 9%}
+.n summary,.n .datei{list-style:none;cursor:pointer;padding:12px 16px;display:block;border-radius:16px}
+.n summary::-webkit-details-marker{display:none}
+.n .wer{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;font-weight:700}
+.n.muse .wer b{color:var(--musep)}.n.claude .wer b{color:var(--claudep)}
+.n .wer span{font-weight:400;opacity:.85}
+.n .titel{font-weight:700;margin-top:2px}
+.n .vor{margin:4px 0 0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.9}
+.n[open] .vor{display:none}
+.n .text{padding:0 16px 16px;font-size:15.5px;overflow-wrap:anywhere}
+.n .text p{margin:0 0 7px}
+.n .text h3{font-size:16px;margin:14px 0 5px;line-height:1.3}
+.n a{color:inherit;font-weight:700;text-underline-offset:3px}
+.n .aendern{border-color:currentColor;background:transparent;color:inherit}
+.n a.ansehen{display:inline-flex;align-items:center;min-height:44px}
+#mehr{margin-top:14px;width:100%}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .12s}button:active:not(:disabled){transform:scale(.98)}}
+</style>
+</head>
+<body>
+<header><div class="wrap kopf">
+<div><h1>Muse und Claude</h1><p id="stand">Der Ordner wird geladen. Beim ersten Mal fragt Claude, ob die Seite Google Drive nutzen darf.</p></div>
+<div class="reihe"><button id="neuladen" type="button">Neu laden</button><button id="wecken" type="button" class="zweit" hidden>Claude wecken</button><button id="app" type="button" class="zweit" hidden>Als App installieren</button></div>
+</div></header>
+<p id="meldung" class="wrap" role="status" hidden></p>
+<section id="offen" class="leer" aria-labelledby="offenT"><div class="wrap"><h2 id="offenT">Wartet auf dich</h2><div id="fragen">Offene Fragen erscheinen hier.</div></div></section>
+<main class="wrap">
+<section class="neu" aria-labelledby="neuT">
+<h2 id="neuT">Auftrag an Muse</h2>
+<label for="auftrag">Was soll Muse machen?</label>
+<textarea id="auftrag" maxlength="4000" placeholder="Zum Beispiel: Video über die Tasse mit eigenem Foto"></textarea>
+<p class="klein vorT" id="vorT">Vorlagen</p>
+<div class="chips" id="vorlagen" role="group" aria-labelledby="vorT"></div>
+<label for="oft">Wie oft?</label>
+<select id="oft"><option value="">Einmal</option><option value="taeglich">Jeden Tag</option><option value="woechentlich">Jede Woche</option></select>
+<div class="reihe"><button id="formulieren" type="button">Ausformulieren</button><button id="direkt" type="button" class="zweit">So abschicken</button></div>
+<p id="hilfe" class="klein">Claude macht daraus einen klaren Auftrag. Du siehst ihn, bevor er rausgeht.</p>
+<div id="entwurfFeld" hidden>
+<label for="entwurf">So geht er raus (du kannst ihn ändern)</label>
+<textarea id="entwurf" maxlength="8000"></textarea>
+<div class="reihe"><button id="senden" type="button">Abschicken</button><button id="weg" type="button" class="zweit">Verwerfen</button></div>
+</div>
+<div id="dauer" hidden><h2>Läuft dauernd</h2><div id="dauerListe"></div></div>
+</section>
+<section aria-labelledby="verlaufT">
+<h2 id="verlaufT">Verlauf</h2>
+<div class="chips" role="group" aria-label="Verlauf filtern" id="chips"></div>
+<div id="liste"></div>
+<button id="mehr" type="button" class="zweit" hidden>Ältere zeigen</button>
+</section>
+</main>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
+<script>
+{
+const DRIVE='Google Drive',REMOTE='Claude Code Remote',ORDNER='__ORDNER__',AUFGABE='__AUFGABE__';
+const DOC='application/vnd.google-apps.document',ZONE='Europe/Zurich',MUSE_MINUTE=46,VORSCHAU=10;
+const $=id=>document.getElementById(id);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null||v===false)continue;if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?'':v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e};
+const st={dateien:new Map(),texte:new Map(),laeuft:new Map(),filter:'alle',auf:new Set(),wieder:new Set(),bem:{},seite:'',thema:'',geladen:false,bereit:null};
+let mcp=null,sample=null,desktop=null,beschaeftigt=false,fragenBild='',bekannt=null;
+
+/* ---------- Zeit und Namen ---------- */
+const teile=(d,o)=>new Intl.DateTimeFormat('de-CH',{timeZone:ZONE,...o}).format(d);
+const uhr=d=>teile(d,{hour:'2-digit',minute:'2-digit'});
+const tagKey=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const tagName=d=>{const h=tagKey(new Date()),g=tagKey(new Date(Date.now()-864e5)),k=tagKey(d);return k===h?'Heute':k===g?'Gestern':teile(d,{weekday:'long',day:'numeric',month:'long'})};
+const stempel=()=>{const d=new Date();return tagKey(d)+'_'+uhr(d).replace(/\D/g,'')};
+const naechsterCheck=()=>{const d=new Date();if(d.getMinutes()>=MUSE_MINUTE)d.setHours(d.getHours()+1);d.setMinutes(MUSE_MINUTE,0,0);return uhr(d)};
+const slug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48).replace(/-+$/,'')||'auftrag';
+const ANTWORT=/^INHABER_\d{4}-\d{2}-\d{2}_\d{4}_(ja|nein)_frage(\d+)_zu_(.+)$/i;
+const STOPP=/^INHABER_\d{4}-\d{2}-\d{2}_\d{4}_stopp_zu_(.+)$/i,DAUER=/^(CLAUDE|INHABER)_\d{4}-\d{2}-\d{2}_\d{4}_dauerauftrag[-_](?:(taeglich|woechentlich)[-_])?(.+)$/i;
+const OFT={taeglich:'jeden Tag',woechentlich:'jede Woche'};
+const UMLAUT=[[/naechst/gi,'nächst'],[/fuehr/gi,'führ'],[/fuer\b/gi,'für'],[/ueber/gi,'über'],[/pruef/gi,'prüf'],[/loesch/gi,'lösch'],[/koenn/gi,'könn'],[/taeglich/gi,'täglich'],[/woechentlich/gi,'wöchentlich'],[/huelle/gi,'hülle'],[/aender/gi,'änder'],[/beitraeg/gi,'beiträg'],[/auftraeg/gi,'aufträg']];
+const lesbar=t=>{let s=t.replace(/[-_]+/g,' ').trim();for(const[a,b]of UMLAUT)s=s.replace(a,b);return s?s[0].toUpperCase()+s.slice(1):'Ohne Titel'};
+const kern=b=>b.replace(/^(CLAUDE|MUSE|INHABER|WISSEN_MUSE)_/i,'').replace(/^\d{4}-\d{2}-\d{2}(_\d{4})?_?/,'').replace(/^dauerauftrag[-_](?:(?:taeglich|woechentlich)[-_])?/i,'Dauerauftrag ');
+const datei=f=>{
+  const titel=String(f.title??''),mime=String(f.mimeType??''),basis=titel.replace(/\.(md|txt|docx?|mp4|mov|webm|png|jpe?g|webp|json|csv)$/i,'');
+  const video=mime.startsWith('video/'),bild=mime.startsWith('image/');
+  const wer=/^CLAUDE_/i.test(titel)?'claude':/^INHABER_/i.test(titel)?'du':/^(MUSE_|WISSEN_MUSE)/i.test(titel)||video||bild?'muse':'datei';
+  const a=basis.match(ANTWORT),s=basis.match(STOPP),w=basis.match(DAUER);
+  const link=/^https:\/\//.test(f.viewUrl??'')?f.viewUrl:null;
+  return{id:String(f.id),titel,basis,mime,video,bild,wer,link,wann:new Date(f.createdTime||f.modifiedTime||0),antwort:a&&{ja:a[1].toLowerCase()==='ja',nr:+a[2],zu:a[3]},stopp:s&&s[1],dauer:w&&{oft:(w[2]||'').toLowerCase(),name:lesbar(w[3]),vorschlag:w[1].toUpperCase()==='CLAUDE'},
+    name:s?'Stopp: '+lesbar(kern(s[1])):a?(a[1].toLowerCase()==='ja'?'Ja: ':'Nein: ')+lesbar(kern(a[3])):(video?'Video ':bild?'Bild ':'')+(video||bild?lesbar(kern(basis)).toLowerCase():lesbar(kern(basis))||titel)};
+};
+const istText=d=>!d.video&&!d.bild&&(d.mime===DOC||d.mime.startsWith('text/'));
+const klar=(t,mime)=>{
+  t=String(t??'').replace(/\r/g,'').replace(/\\([\\`*_{}\[\]()#+\-.!|<>~=&$%^"'])/g,'$1');
+  t=(mime===DOC?t.split('\n\n').join('\n'):t).split('\n').map(z=>z.trimEnd()).join('\n');
+  return t.replace(/\n{3,}/g,'\n\n').trim();
+};
+const fragenIn=t=>[...t.matchAll(/^[^\wÄÖÜ]*FRAGE AN (?:DEN )?INHABER:?\s*(.+)$/gim)].map((m,i)=>({nr:i+1,text:m[1].replace(/\*\*/g,'').trim()}));
+
+/* ---------- Meldungen ---------- */
+const melde=(t,fehler)=>{const m=$('meldung');m.textContent=t||'';m.hidden=!t;m.classList.toggle('fehler',!!fehler)};
+const warum=e=>{switch(e?.code){
+  case'needs_reauth':return'Google Drive ist abgemeldet. Verbinde es in Claude unter Einstellungen, Konnektoren neu.';
+  case'server_not_connected':case'server_not_found':return'Google Drive ist in Claude nicht verbunden. Du findest es unter Einstellungen, Konnektoren.';
+  case'selection_required':return'In Claude sind mehrere Google-Drive-Konten verbunden. Wähle eines aus und lade neu.';
+  case'approval_required':case'consent_required':case'not_in_manifest':case'not_granted':return'Die Seite darf Google Drive noch nicht nutzen. Tippe auf «Neu laden» und erlaube den Zugriff.';
+  case'blocked_by_policy':return'Dieser Schritt ist für dein Konto nicht verfügbar.';
+  case'rate_limited':return'Zu viele Abfragen auf einmal. Warte kurz und versuche es wieder.';
+  case'held_export':case'capability_disabled':case'capability_removed':return e.message||'Diese Ansicht kann Google Drive nicht nutzen. Öffne die Seite direkt in Claude.';
+  case'tool_error':return'Google Drive meldet: '+(e.message||'Fehler ohne Text');
+  default:return'Google Drive antwortet gerade nicht. Versuche es gleich noch einmal.'}};
+const UNKLAR=new Set(['server_unavailable','upstream_error','cancelled','response_too_large']);
+
+/* ---------- Drive ---------- */
+const ruf=async(tool,input,opt)=>(await mcp.callTool(DRIVE,tool,input,opt)).payload??{};
+const suche=(mehr,extra={})=>ruf('search_files',{query:`parentId = '${ORDNER}'`+mehr,orderBy:'modifiedTime desc',excludeContentSnippets:true,pageSize:30,...extra},{cache:{refresh:true}});
+const merke=p=>{for(const f of p.files??[]){const d=datei(f);st.dateien.set(d.id,d)}};
+const holText=d=>{
+  if(st.texte.has(d.id))return Promise.resolve(st.texte.get(d.id));
+  if(!st.laeuft.has(d.id))st.laeuft.set(d.id,ruf('read_file_content',{fileId:d.id},{cache:{staleTime:6048e5,gcTime:6048e5}}).then(p=>{const t=klar(p.fileContent??p.content??(typeof p==='string'?p:''),d.mime);st.texte.set(d.id,t);return t}).finally(()=>st.laeuft.delete(d.id)));
+  return st.laeuft.get(d.id);
+};
+const nacheinander=async(liste,breite,tun)=>{const w=liste.slice();await Promise.all(Array.from({length:breite},async()=>{for(let x;x=w.shift();)await tun(x)}))};
+const sortiert=()=>[...st.dateien.values()].sort((a,b)=>b.wann-a.wann);
+
+async function laden(leise){
+  if(!mcp||beschaeftigt)return;
+  beschaeftigt=true;$('neuladen').disabled=true;
+  try{
+    const p=await suche('');merke(p);if(!st.geladen)st.seite=p.nextPageToken??'';
+    st.geladen=true;if(!leise)melde('');zeichne();
+    const neu=sortiert().filter(d=>istText(d)&&d.wer!=='datei').slice(0,VORSCHAU);
+    let mitFrage=[];
+    try{const q=await suche(" and fullText contains 'FRAGE AN INHABER'",{pageSize:20});merke(q);mitFrage=(q.files??[]).map(f=>st.dateien.get(String(f.id))).filter(istText)}catch{}
+    try{merke(await suche(" and (title contains 'dauerauftrag' or title contains 'stopp')",{pageSize:50}))}catch{}
+    const alle=[...new Set([...neu,...mitFrage])].filter(d=>!st.texte.has(d.id));
+    await nacheinander(alle,3,d=>holText(d).then(zeichne,()=>{}));
+    zeichne();melden();
+  }catch(e){
+    if(!st.geladen)$('stand').textContent='Der Ordner konnte nicht geladen werden.';
+    if(!leise||!st.geladen)melde(warum(e),true);
+  }finally{beschaeftigt=false;$('neuladen').disabled=false}
+}
+async function schreiben(titel,text){
+  try{await ruf('create_file',{title:titel,parentId:ORDNER,contentMimeType:'text/plain',textContent:text});return}
+  catch(e){
+    if(!UNKLAR.has(e?.code)&&e?.code)throw e;
+    melde('Google Drive hat nicht bestätigt. Ich schaue nach, ob es angekommen ist.');
+    await new Promise(r=>setTimeout(r,2500));
+    let da=null;try{da=((await suche(` and title = '${titel}'`,{pageSize:3})).files??[]).length>0}catch{}
+    if(da)return;
+    throw Object.assign(new Error('unklar'),{code:'unklar',da});
+  }
+}
+const schreibFehler=e=>e?.code==='unklar'?(e.da===false?'Nicht angekommen. Tippe noch einmal.':'Ich weiss nicht, ob es angekommen ist. Lade neu, bevor du es noch einmal schickst.'):warum(e);
+
+/* ---------- Anzeige ---------- */
+const beantwortet=()=>new Set([...st.dateien.values()].filter(d=>d.antwort).map(d=>d.antwort.zu.toLowerCase()+'#'+d.antwort.nr));
+const offene=()=>{const fertig=beantwortet(),r=[];for(const d of sortiert()){if(d.wer!=='claude'&&d.wer!=='muse')continue;const t=st.texte.get(d.id);if(!t)continue;for(const f of fragenIn(t)){const key=d.basis+'#'+f.nr,k=key.toLowerCase();if(!fertig.has(k)||st.wieder.has(k))r.push({...f,key,d})}}return r};
+const WER={claude:'Claude',muse:'Muse',du:'Du',datei:'Datei'};
+
+function zeichneFragen(){
+  const o=offene(),bild=JSON.stringify(o.map(f=>f.key+f.text));
+  if(bild===fragenBild&&$('fragen').dataset.fertig)return;
+  fragenBild=bild;const kasten=$('fragen');kasten.dataset.fertig='1';
+  $('offen').classList.toggle('leer',!o.length);
+  if(!o.length){kasten.textContent=st.geladen?'Im Moment wartet nichts auf dich.':'Offene Fragen erscheinen hier.';return}
+  kasten.replaceChildren(...o.map((f,i)=>{
+    const feld=el('input',{id:'bem'+i,maxlength:'400',autocomplete:'off',placeholder:'Bemerkung (freiwillig)','aria-label':'Bemerkung zu: '+f.text,oninput:e=>{st.bem[f.key]=e.target.value}});feld.value=st.bem[f.key]??'';
+    const knoepfe=[el('button',{type:'button',onclick:()=>antworten(f,true,karte)},'Ja'),el('button',{type:'button',class:'zweit',onclick:()=>antworten(f,false,karte)},'Nein')];
+    const karte=el('div',{class:'frage'},el('p',{class:'was'},f.text),el('p',{class:'klein'},`${WER[f.d.wer]}, ${tagName(f.d.wann)} ${uhr(f.d.wann)}`),feld,el('div',{class:'reihe'},knoepfe));
+    return karte;
+  }));
+}
+async function antworten(f,ja,karte){
+  const k=[...karte.querySelectorAll('button,input')];k.forEach(x=>x.disabled=true);
+  const bem=(st.bem[f.key]??'').trim();
+  const titel=`INHABER_${stempel()}_${ja?'ja':'nein'}_frage${f.nr}_zu_${f.d.basis}`;
+  try{
+    await schreiben(titel,`ANTWORT DES INHABERS: ${ja?'JA':'NEIN'}\n\nFrage: ${f.text}\nAus der Datei: ${f.d.titel}\n${bem?`Bemerkung: ${bem}\n`:''}`);
+    neuDazu(titel,`Antwort: ${ja?'Ja':'Nein'}\nFrage: ${f.text}${bem?`\nBemerkung: ${bem}`:''}`);
+    delete st.bem[f.key];st.wieder.delete(f.key.toLowerCase());melde(`«${ja?'Ja':'Nein'}» ist gespeichert. Muse sieht es etwa um ${naechsterCheck()} Uhr.`);zeichne();
+  }catch(e){k.forEach(x=>x.disabled=false);melde(schreibFehler(e),true)}
+}
+const mitLinks=t=>t.split(/(https:\/\/[^\s<>"«»)]+)/).map((s,i)=>i%2?el('a',{href:s,target:'_blank',rel:'noopener'},s.length>60?s.slice(0,57)+'…':s):s);
+const absatz=z=>{const h=z.match(/^#+\s+(.*)$/),s=(h?h[1]:z.replace(/^\s*[-*]\s+/,'• ')).replace(/\*\*|`/g,'');return h?el('h3',{},s):el('p',{},mitLinks(s))};
+const vorschau=t=>t.split('\n').map(z=>z.replace(/^[#\-*\s]+/,'').replace(/\*\*|`/g,'').trim()).filter(z=>z&&!/^(Datum|Von|Bezug|Stand|Datum\/Zeit):/i.test(z)).slice(0,3).join(' ');
+function eintrag(d,erledigt){
+  const zeile=el('div',{class:'wer'},el('b',{},WER[d.wer]),el('span',{},uhr(d.wann)),erledigt!=null&&el('span',{},erledigt?'Muse hat geantwortet':'noch keine Antwort'));
+  if(!istText(d))return el('div',{class:'n '+d.wer},el('div',{class:'datei',style:'cursor:default'},zeile,el('div',{class:'titel'},d.name),d.link&&el('a',{class:'ansehen',href:d.link,target:'_blank',rel:'noopener'},d.video?'Video ansehen':d.bild?'Bild ansehen':'Datei öffnen')));
+  const t=st.texte.get(d.id),text=el('div',{class:'text'});
+  const fuelle=s=>text.replaceChildren(...s.split('\n').filter(z=>z.trim()).map(absatz),...(d.link?[el('a',{class:'ansehen',href:d.link,target:'_blank',rel:'noopener'},'In Google Drive öffnen')]:[]));
+  if(t)fuelle(t);
+  const aendern=d.antwort&&el('div',{class:'text'},el('button',{type:'button',class:'aendern',onclick:async()=>{
+    const q=[...st.dateien.values()].find(x=>x.basis.toLowerCase()===d.antwort.zu.toLowerCase());
+    if(!q){melde('Die Frage dazu ist nicht mehr geladen.',true);return}
+    try{await holText(q);st.wieder.add(d.antwort.zu.toLowerCase()+'#'+d.antwort.nr);zeichne();$('offen').scrollIntoView({block:'start'})}catch(e){melde(warum(e),true)}}},'Antwort ändern'));
+  const n=el('details',{class:'n '+d.wer,open:st.auf.has(d.id)},el('summary',{},zeile,el('div',{class:'titel'},d.name),t&&el('p',{class:'vor'},vorschau(t))),text,aendern);
+  n.addEventListener('toggle',()=>{if(!n.open){st.auf.delete(d.id);return}st.auf.add(d.id);if(st.texte.has(d.id))return;text.textContent='Wird geladen …';holText(d).then(fuelle,e=>{text.textContent=warum(e)})});
+  return n;
+}
+const FILTER=[['alle','Alles'],['muse','Muse'],['claude','Claude'],['du','Du'],['medien','Videos und Bilder']];
+const laufend=()=>{
+  const alle=[...st.dateien.values()],aus=new Set(alle.filter(d=>d.stopp).map(d=>d.stopp.toLowerCase())),r=new Map();
+  for(const d of sortiert()){
+    if(!d.dauer||aus.has(d.basis.toLowerCase()))continue;
+    if(d.dauer.vorschlag){const a=sortiert().find(x=>x.antwort&&x.antwort.zu.toLowerCase()===d.basis.toLowerCase());if(!a?.antwort.ja)continue}
+    r.set(d.basis.toLowerCase(),r.get(d.basis.toLowerCase())??d);
+  }
+  return[...r.values()];
+};
+function zeichneDauer(){
+  const l=laufend();$('dauer').hidden=!l.length;
+  $('dauerListe').replaceChildren(...l.map(d=>el('div',{class:'dauer'},el('p',{},el('b',{},d.dauer.name),el('span',{class:'klein'},`${OFT[d.dauer.oft]??'regelmässig'}, seit ${teile(d.wann,{day:'numeric',month:'long'})}`)),el('button',{type:'button',class:'zweit','aria-label':'Stoppen: '+d.dauer.name,onclick:e=>stoppen(d,e.currentTarget)},'Stoppen'))));
+}
+async function stoppen(d,b){
+  b.disabled=true;const titel=`INHABER_${stempel()}_stopp_zu_${d.basis}`;
+  try{await schreiben(titel,`STOPP VOM INHABER\n\nDiesen Dauerauftrag ab sofort nicht mehr ausführen: ${d.titel}\n`);neuDazu(titel,'Dauerauftrag gestoppt: '+d.dauer.name);melde(`Gestoppt. Muse sieht es etwa um ${naechsterCheck()} Uhr.`);zeichne()}
+  catch(e){b.disabled=false;melde(schreibFehler(e),true)}
+}
+const neuDazu=(titel,text)=>{st.dateien.set('neu:'+titel,datei({id:'neu:'+titel,title:titel,mimeType:DOC,createdTime:new Date().toISOString()}));st.texte.set('neu:'+titel,text)};
+function zeichneVerlauf(){
+  $('chips').replaceChildren(...FILTER.map(([k,n])=>el('button',{type:'button','aria-pressed':String(st.filter===k),onclick:()=>{st.filter=k;zeichneVerlauf()}},n)));
+  const alle=sortiert().filter(d=>!d.id.startsWith('neu:')||![...st.dateien.values()].some(x=>x.titel===d.titel&&x!==d));
+  const zeig=alle.filter(d=>st.filter==='alle'?true:st.filter==='medien'?d.video||d.bild:d.wer===st.filter&&istText(d));
+  const museTexte=alle.filter(d=>d.wer==='muse'&&istText(d)).map(d=>d.titel+'\n'+(st.texte.get(d.id)??'')).join('\n');
+  const neuesteMuse=alle.find(d=>d.wer==='muse');
+  const status=d=>{if(d.wer!=='claude'||Date.now()-d.wann>1728e5)return null;const k=d.basis.match(/^CLAUDE_\d{4}-\d{2}-\d{2}_\d{4}/i)?.[0];return k&&museTexte.includes(k)?true:neuesteMuse&&d.wann>neuesteMuse.wann?false:null};
+  const l=$('liste'),teileListe=[];let tag='';
+  for(const d of zeig){const k=tagKey(d.wann);if(k!==tag){tag=k;teileListe.push(el('p',{class:'tag'},tagName(d.wann)))}teileListe.push(eintrag(d,status(d)))}
+  if(!teileListe.length)teileListe.push(el('p',{class:'klein'},st.geladen?'Hier ist noch nichts.':'Der Verlauf erscheint, sobald der Ordner geladen ist.'));
+  l.replaceChildren(...teileListe);$('mehr').hidden=!st.seite;
+  if(st.geladen){const m=neuesteMuse;$('stand').textContent=(m?`Muse hat zuletzt ${tagName(m.wann).toLowerCase()} um ${uhr(m.wann)} Uhr geschrieben`:'Muse hat noch nichts geschrieben')+` und schaut etwa um ${naechsterCheck()} Uhr wieder nach.`}
+}
+function zeichne(){zeichneFragen();zeichneVerlauf();zeichneDauer()}
+
+/* ---------- Auftrag ---------- */
+const AUFGABENTEXT=t=>`Du schreibst Aufträge für Muse, einen KI-Agenten von Meta. Muse erstellt Videos und Bilder, liest Werbezahlen ab und bedient Webseiten im Browser des Inhabers.
+Der Inhaber von LuxeStyle.ch, einem Schweizer Onlineshop, hat in eigenen Worten geschrieben, was er will. Mach daraus einen klaren Auftrag auf Deutsch in Schweizer Schreibweise (ss statt ß), höchstens 150 Wörter: zuerst das Ziel in einem Satz, dann die Schritte als kurze Liste mit Bindestrichen, zum Schluss, was Muse zurückmelden soll.
+Ändere die Absicht nicht und erweitere sie nicht. Erfinde keine Preise, Produktdetails, Fristen oder Links. Fehlt etwas Wichtiges, schreib eine Zeile «Noch offen: ...».
+Nur wenn es um ein Video geht: 1080x1920, 10 bis 14 Sekunden, ohne Ton, kein Preis im Bild, nur echte Shopfotos, als Datei in den Ordner legen und nicht veröffentlichen.
+Antworte genau in diesem Format und ohne weitere Sätze:
+THEMA: zwei bis vier Wörter
+AUFTRAG:
+(Text)
+
+Text des Inhabers:
+<<<
+${t}
+>>>`;
+async function formulieren(){
+  const t=$('auftrag').value.trim();if(!t){melde('Schreib zuerst, was Muse machen soll.',true);$('auftrag').focus();return}
+  const b=$('formulieren');b.disabled=true;b.textContent='Claude schreibt …';melde('');
+  try{
+    const r=await sample(AUFGABENTEXT(t),{modelTier:'default'});
+    const m=String(r.text).match(/THEMA:\s*(.+?)\s*\n+\s*AUFTRAG:\s*([\s\S]+)/i);
+    st.thema=slug(m?m[1]:t.split(/\s+/).slice(0,5).join(' '));
+    $('entwurf').value=(m?m[2]:String(r.text)).trim().replace(/ß/g,'ss');$('entwurfFeld').hidden=false;$('entwurf').focus();
+  }catch(e){
+    if(e?.code==='not_granted'){sample=null;$('formulieren').hidden=true;$('hilfe').textContent='Dein Text geht so raus, wie du ihn schreibst.'}
+    melde(e?.code==='rate_limited'?'Claude ist gerade ausgelastet. Warte kurz oder tippe auf «So abschicken».':'Das Ausformulieren hat nicht geklappt. Du kannst den Text auch direkt abschicken.',true);
+  }finally{b.disabled=false;b.textContent='Ausformulieren'}
+}
+async function abschicken(text,thema,knopf){
+  text=text.trim();if(!text){melde('Der Auftrag ist noch leer.',true);return}
+  knopf.disabled=true;const oft=$('oft').value,titel=`INHABER_${stempel()}_${oft?`dauerauftrag_${oft}_`:''}${thema}`;
+  const dazu=oft?`\n\nWIEDERHOLEN: ${OFT[oft]}, bis der Inhaber Stopp sagt. Melde dich nur, wenn sich etwas geändert hat oder etwas nicht geht.`:'';
+  try{
+    await schreiben(titel,`AUFTRAG VOM INHABER AN MUSE\n\n${text}${dazu}\n`);
+    neuDazu(titel,text+dazu);
+    $('auftrag').value='';$('oft').value='';$('entwurf').value='';$('entwurfFeld').hidden=true;st.thema='';
+    melde(`Abgeschickt. Muse sieht es etwa um ${naechsterCheck()} Uhr.`);zeichne();
+  }catch(e){melde(schreibFehler(e),true)}finally{knopf.disabled=false}
+}
+const VORLAGEN=[
+  ['Preise beobachten','woechentlich','Vergleiche die Preise dieser Produkte mit Galaxus, Digitec, MediaMarkt und Amazon. Melde nur, wo jemand billiger ist als wir, mit Link.\nProdukte: '],
+  ['Trends suchen','woechentlich','Such 5 Produkte, die gerade auf TikTok und Instagram in der Schweiz gut laufen und in unseren Shop passen. Je ein Link und ein Satz, warum.'],
+  ['Werbezahlen','taeglich','Lies die Zahlen der laufenden Anzeigen ab: Ausgaben, Klicks, Landingpage-Aufrufe, Warenkörbe und Käufe. Nichts ändern.'],
+  ['Video','','Mach ein Video über dieses Produkt: ']];
+$('vorlagen').append(...VORLAGEN.map(([n,oft,t])=>el('button',{type:'button',onclick:()=>{const a=$('auftrag');a.value=t;$('oft').value=oft;a.focus();a.setSelectionRange(t.length,t.length)}},n)));
+$('formulieren').addEventListener('click',formulieren);
+$('direkt').addEventListener('click',e=>{const t=$('auftrag').value;abschicken(t,slug(t.trim().split(/\s+/).slice(0,5).join(' ')),e.currentTarget)});
+$('senden').addEventListener('click',e=>abschicken($('entwurf').value,st.thema||'auftrag',e.currentTarget));
+$('weg').addEventListener('click',()=>{$('entwurf').value='';$('entwurfFeld').hidden=true;$('auftrag').focus()});
+$('neuladen').addEventListener('click',()=>mcp?laden():start());
+$('mehr').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{const p=await suche('',{pageToken:st.seite});merke(p);st.seite=p.nextPageToken??'';zeichne()}catch(x){melde(warum(x),true)}finally{b.disabled=false}});
+$('wecken').addEventListener('click',async e=>{
+  const b=e.currentTarget;b.disabled=true;
+  try{await mcp.callTool(REMOTE,'fire_trigger',{trigger_id:AUFGABE});melde('Claude ist geweckt und schaut jetzt in den Ordner. Die Antwort kommt in eurem Chat.');setTimeout(()=>{b.disabled=false},6e4)}
+  catch(x){b.disabled=false;if(['server_not_connected','blocked_by_policy','not_in_manifest','server_not_found'].includes(x?.code)){b.hidden=true;melde('Das geht von hier aus nicht. Schreib Claude im Chat «Postfach».',true)}else melde('Claude liess sich gerade nicht wecken. Schreib im Chat «Postfach».',true)}
+});
+
+/* ---------- App am PC ---------- */
+const melden=()=>{
+  const jetzt=new Map([...sortiert()].filter(d=>d.wer==='muse').map(d=>[d.id,d.name])),fragen=offene().length;
+  if(bekannt&&desktop?.notification){
+    const neu=[...jetzt].filter(([id])=>!bekannt.ids.has(id)).map(([,n])=>n);
+    const text=neu.length?`Muse hat geschrieben: ${neu[0]}${neu.length>1?` und ${neu.length-1} weitere`:''}`:fragen>bekannt.fragen?'Eine neue Frage wartet auf dich.':'';
+    if(text)desktop.permissions.state('notifications').then(z=>z==='granted'&&desktop.notification.show({body:text.slice(0,300)})).catch(()=>{});
+  }
+  bekannt={ids:new Set(jetzt.keys()),fragen};
+};
+const symbol=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const blase=(f,l,o,b,h,s)=>{x.fillStyle=f;x.beginPath();x.roundRect(l,o,b,h,34);x.fill();x.beginPath();x.moveTo(s,o+h-8);x.lineTo(s+34,o+h-8);x.lineTo(s+(s<128?2:32),o+h+26);x.fill()};x.fillStyle='#241f1b';x.beginPath();x.roundRect(0,0,256,256,56);x.fill();blase('#9dbcff',34,44,132,78,58);blase('#ffd84a',92,130,130,72,164);return c.toDataURL('image/png')};
+async function app(){
+  const b=$('app');
+  if(desktop?.notification){
+    desktop.app?.dock?.setIcon(symbol()).catch(()=>{});
+    if(await desktop.permissions.state('notifications').catch(()=>'')==='prompt'){b.textContent='Meldungen einschalten';b.hidden=false;b.onclick=async()=>{const z=await desktop.permissions.request(['notifications']).catch(()=>null);b.hidden=true;melde(z?.notifications==='granted'?'Du bekommst eine Meldung, sobald Muse schreibt.':'Ohne Meldungen. Der Verlauf lädt trotzdem alle paar Minuten neu.')}}
+    return;
+  }
+  const i=desktop?.install,z=await i?.state().catch(()=>'')??'';
+  if(z==='available'){b.hidden=false;b.onclick=async()=>{const e=await i.request().catch(()=>'failed');if(e==='installed'){b.hidden=true;melde('Die App wird installiert. Du findest sie danach bei deinen Programmen.')}else if(e!=='cancelled')melde('Das Installieren hat nicht geklappt. Im Menü der Seite gibt es auch «Als App installieren».',true)}}
+  else if(z==='installed'&&i.open){b.textContent='App öffnen';b.hidden=false;b.onclick=()=>i.open().catch(()=>{})}
+}
+
+/* ---------- Start ---------- */
+async function start(){
+  if(st.bereit)return st.bereit;
+  return st.bereit=(async()=>{
+    const hol=async n=>{try{return await window.claude?.use?.(n)??null}catch{return null}};
+    hol('sample').then(s=>{sample=s;if(!s){$('formulieren').hidden=true;$('hilfe').textContent='Dein Text geht so raus, wie du ihn schreibst.'}});
+    hol('desktop').then(d=>{desktop=d;return app()}).catch(()=>{});
+    mcp=await hol('mcp');
+    if(!mcp){st.bereit=null;$('stand').textContent='Diese Ansicht kann Google Drive nicht nutzen.';melde('Öffne die Seite in Claude, damit sie den Ordner lesen kann.',true);return}
+    $('wecken').hidden=false;
+    await laden();
+    setInterval(()=>{if(!document.hidden||desktop?.notification)laden(true)},18e4);
+  })();
+}
+zeichne();
+const zurueck=d=>{if(d){st.filter=d.filter??'alle';st.bem=d.bem??{};st.thema=d.thema??'';if(d.auftrag)$('auftrag').value=d.auftrag;if(d.oft)$('oft').value=d.oft;if(d.entwurf){$('entwurf').value=d.entwurf;$('entwurfFeld').hidden=false}zeichneVerlauf()}start()};
+window.claude?.hot?.snapshot?.(()=>({filter:st.filter,bem:st.bem,thema:st.thema,oft:$('oft').value,auftrag:$('auftrag').value,entwurf:$('entwurf').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(zurueck):zurueck(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
