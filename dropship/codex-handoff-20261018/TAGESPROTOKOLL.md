@@ -5939,3 +5939,13 @@ Nach erneuter Anmeldung die bereits vorgesehene Bounce-Messung der ersten besteh
 | SEO-30 | [Artikel und Produktbelege](https://github.com/allengchour-glitch/aban-news-landing/blob/e5b679f77aeeb27a37a36235764aad0c95312e2a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L222) für drei Varianten unter CHF 30 geprüft. DE/FR-Entwurf mobil getestet. | Öffentlich weiter zwei direkte Produktziele, davon eines laut Artikel unter der Grenze. Ratgeber und Titelbild zur Freigabe offen. FR-Editor zeigt DE-Bedienung. Kein Theme-Eingriff. |
 
 [LUXESTYLE_R527_20261226_MANUELL]
+
+### 17.15 Uhr Zürich · R528 · Ratgeber und französischer Tasseneditor
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-30 | [Ratgeber und Nachweise](https://github.com/allengchour-glitch/aban-news-landing/blob/cb754a39cfc35653e487cf35042f30429f856fec/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L237) nach Freigabe aktualisiert. Beide Sprachen, sechs Variantenziele und neues Titelbild geprüft. | Artikel DE/FR live. Drei von drei Produktzielen unter CHF 30. IndexNow DE 17.25 Uhr HTTP 200, FR noindex. CH-Vergleich ab 03.01.2027, sofern vollständig. |
+| Tasse | Anleitung auf FR korrigiert. Editor für 325, 444 und 591 ml übersetzt, Druckvorschau lokal und Darstellung in Shopify geprüft. | Produktanweisung live. Editor und Kaufhinweis als Version b570ebd gespeichert. Die Freigabe für die Veröffentlichung des namentlich genannten Themes steht aus. |
+| Muse und Verkauf | Muse-Meldung 16.46, Shopify-Kaufwache und Fortura abgeglichen. Automationsstatus und WoopSocial neu gelesen. | Bis 17.17 Uhr keine Bestellung im Zeitfenster. #1059 ohne Versandnachweis. Separaten Anmeldehinweis gemeldet. Keine Social-Änderungen oder erneuten Tagesberichte. |
+
+[LUXESTYLE_R528_20261226_MANUELL]
