@@ -34,6 +34,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abannews.com/">
   <!-- aban-home-v3-fix-2026-12-26 -->
+  <!-- aban-home-v4-chatgpt-2026-12-26: Verkaufs-Kritik eingearbeitet; Uebergabe an Claude, kein Direkt-Push -->
   <style>
     *,*::before,*::after{box-sizing:border-box}
     button,input,select,textarea{font-family:inherit}
@@ -139,7 +140,7 @@
     .consent input{margin:.15rem 0 0}
 
     /* hero mail mock */
-    .mock{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transform:rotate(.4deg)}
+    .mock{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transform:rotate(.4deg)}
     .mockbar{display:flex;align-items:center;gap:.4rem;padding:.65rem .95rem;background:#f6f2eb;border-bottom:1px solid var(--line)}
     .tl{width:11px;height:11px;border-radius:50%}.tl.r{background:#ef4444}.tl.y{background:#f59e0b}.tl.g{background:#10b981}
     .mockmeta{margin-left:.5rem;font-size:.78rem;color:var(--muted)}
@@ -305,7 +306,7 @@
   {"@context":"https://schema.org","@type":"Organization","@id":"https://abannews.com/#organization","name":"aban news","url":"https://abannews.com/","logo":"https://abannews.com/og-image.png","founder":{"@type":"Person","name":"Allen Chour"},"foundingLocation":"Belp, CH","address":{"@type":"PostalAddress","addressCountry":"CH","addressRegion":"Bern"},"areaServed":{"@type":"Country","name":"Schweiz","sameAs":"https://www.wikidata.org/wiki/Q39"},"sameAs":["https://www.linkedin.com/in/aban-news-019b21239"]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Newsletter wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die tägliche Ausgabe (Mo–Fr) ist und bleibt gratis — ohne versteckte Kosten und ohne Kreditkarte. Premium, Pro und Founding sind freiwillige Upgrades für alle, die mehr wollen."}}, {"@type": "Question", "name": "Wie oft kommt die E-Mail — und wie lang ist sie?", "acceptedAnswer": {"@type": "Answer", "text": "Jeden Werktag um 7:30 Uhr, in rund 5 Minuten gelesen. Am Wochenende ist Ruhe — keine Samstags- und keine Sonntagsausgabe."}}, {"@type": "Question", "name": "Was bekomme ich in jeder Ausgabe konkret?", "acceptedAnswer": {"@type": "Answer", "text": "3 KI-Updates, die dein Business betreffen — jedes mit klarem Urteil: lohnt sich, abwarten oder ignorieren. Dazu 1 ehrlich getestetes Tool und 1 Prompt zum Kopieren."}}, {"@type": "Question", "name": "Wie melde ich mich wieder ab?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 1 Klick über den Abmelde-Link in jeder E-Mail — ohne Begründung, ohne Rückfragen. Die Anmeldung läuft per Double-Opt-in, damit dich niemand fremd einträgt."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Free, Premium, Pro und Founding?", "acceptedAnswer": {"@type": "Answer", "text": "Free ist der tägliche Newsletter mit dem Archiv der letzten 30 Tage. Premium (€9/Monat oder €89/Jahr) gibt dir das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Pro (€19/Monat oder €190/Jahr) schaltet zusätzlich die Live-KI-Tools im KI-Studio frei. Founding (€69 einmalig) sichert dir alle Premium-Inhalte auf Lebenszeit."}}, {"@type": "Question", "name": "Wie bezahle ich Premium oder Pro — und wie kündige ich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zahlung läuft sicher über den Anbieter und wird in deiner Landeswährung abgerechnet (Preise in € oder CHF, Richtwert 1:1). Premium und Pro sind jederzeit kündbar — kein Mindestabo, keine Kündigungsfristen-Fallen."}}, {"@type": "Question", "name": "Was passiert mit meiner E-Mail-Adresse?", "acceptedAnswer": {"@type": "Answer", "text": "Sie wird nur für den Newsletter gebraucht: DSGVO-konform, Bestätigung per Double-Opt-in, kein Tracking-Pixel in den E-Mails. Details stehen in der Datenschutzerklärung."}}, {"@type": "Question", "name": "Wer steckt hinter aban news?", "acceptedAnswer": {"@type": "Answer", "text": "aban news wird von Allen Chour in Belp (Schweiz) kuratiert — kein anonymes Netzwerk. Impressum und Datenschutz sind im Footer verlinkt, Hintergründe findest du auf der Über-Seite."}}]}</script>
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Newsletter wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die tägliche Ausgabe (Mo–Fr) ist und bleibt gratis — ohne versteckte Kosten und ohne Kreditkarte. Premium, Pro und Founding sind freiwillige Upgrades für alle, die mehr wollen."}}, {"@type": "Question", "name": "Wie oft kommt die E-Mail — und wie lang ist sie?", "acceptedAnswer": {"@type": "Answer", "text": "Jeden Werktag um 7:30 Uhr, in rund 5 Minuten gelesen. Am Wochenende ist Ruhe — keine Samstags- und keine Sonntagsausgabe."}}, {"@type": "Question", "name": "Was bekomme ich in jeder Ausgabe konkret?", "acceptedAnswer": {"@type": "Answer", "text": "3 KI-Updates, die dein Business betreffen — jedes mit klarem Urteil: lohnt sich, abwarten oder ignorieren. Dazu 1 ehrlich getestetes Tool und 1 Prompt zum Kopieren."}}, {"@type": "Question", "name": "Wie melde ich mich wieder ab?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 1 Klick über den Abmelde-Link in jeder E-Mail — ohne Begründung, ohne Rückfragen. Die Anmeldung läuft per Double-Opt-in, damit dich niemand fremd einträgt."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Free, Premium, Pro und Founding?", "acceptedAnswer": {"@type": "Answer", "text": "Free ist der tägliche Newsletter mit dem Archiv der letzten 30 Tage. Premium (€9/Monat oder €89/Jahr) gibt dir das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Pro (€19/Monat oder €190/Jahr) schaltet zusätzlich die Live-KI-Tools im KI-Studio frei. Founding (€69 einmalig) sichert dir alle Premium-Inhalte auf Lebenszeit. Kurz gesagt: Free zum Reinkommen, Premium zum Nachschlagen und Suchen, Pro zum Selbermachen mit den KI-Tools, Founding für alle, die von Anfang an dabei sein und nie wieder zahlen wollen."}}, {"@type": "Question", "name": "Wie bezahle ich Premium oder Pro — und wie kündige ich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zahlung läuft sicher über den Anbieter und wird in deiner Landeswährung abgerechnet (Preise in € oder CHF, Richtwert 1:1). Premium und Pro sind jederzeit kündbar — kein Mindestabo, keine Kündigungsfristen-Fallen. Von uns kommen keine weiteren Kosten dazu, auch keine Einrichtungsgebühr."}}, {"@type": "Question", "name": "Was passiert mit meiner E-Mail-Adresse?", "acceptedAnswer": {"@type": "Answer", "text": "Sie wird nur für den Newsletter gebraucht: DSGVO-konform, Bestätigung per Double-Opt-in, kein Tracking-Pixel in den E-Mails. Details stehen in der Datenschutzerklärung."}}, {"@type": "Question", "name": "Wer steckt hinter aban news?", "acceptedAnswer": {"@type": "Answer", "text": "aban news wird von Allen Chour in Belp (Schweiz) kuratiert — kein anonymes Netzwerk. Impressum und Datenschutz sind im Footer verlinkt, Hintergründe findest du auf der Über-Seite."}}]}</script>
 <style>@media(max-width:860px){#homeShop>*:nth-child(n+5){display:none}.cards.wegw{grid-template-columns:1fr 1fr;gap:.7rem}.wegw .card{padding:.9rem .8rem}.wegw .card p{display:none}.wegw .card h3{font-size:.95rem;margin:.3rem 0 0}.hgrid .mock{display:none}.prices.zu .price.extra{display:none}}.prices-mehr{display:none;margin:1rem auto 0}@media(max-width:860px){.prices.zu+.prices-mehr{display:block}.prices-mehr[hidden]{display:none}}.mehr{margin-top:1rem}.mehr>summary{cursor:pointer;display:inline-block;padding:.7rem 1.2rem;min-height:44px;border:1px solid var(--line,#d8d8d8);border-radius:999px;font-weight:700;list-style:none}.mehr>summary::-webkit-details-marker{display:none}.mehr[open]>summary{margin-bottom:1rem}</style>
 
 <style>
@@ -380,7 +381,7 @@
     <div class="wrap hgrid" style="position:relative">
       <div>
         <span class="pill"><span class="pulse"></span> Mo–Fr, 7:30 Uhr · von Hand kuratiert in der Schweiz</span>
-        <h1>KI-News ohne Lärm. <span class="hl">Jeden Morgen in 5 Minuten durch.</span></h1>
+        <h1>Verstehe KI in 5 Minuten. <span class="hl">Statt Stunden Recherche.</span></h1>
         <p class="lead">Jeden Werktag um 7:30 Uhr bekommst du die 3 KI-Entwicklungen, die für dein Geschäft wirklich zählen — jede mit klarem Urteil: <b>lohnt sich, abwarten oder ignorieren</b>. Dazu 1 ehrlich getestetes Tool und 1 Prompt zum Kopieren.</p>
         <form class="cta" id="signup" action="https://abannews.beehiiv.com/subscribe" method="get" novalidate>
           <input type="email" name="email" placeholder="deine@mail.ch" required autocomplete="email" inputmode="email" aria-label="E-Mail-Adresse">
@@ -390,7 +391,7 @@
           <span>Ich willige ein, Mo–Fr eine E-Mail zu erhalten. Bestätigung per Double-Opt-in, Abmeldung jederzeit per Klick. <a href="/datenschutz.html">Datenschutz</a>.</span></label>
         <div class="subcta"><span><b>DSGVO</b>-konform</span><span><b>1-Klick</b>-Abmeldung</span><span>kein Tracking-Pixel</span><span>kein Affiliate-Müll</span></div>
         <p class="leadmag">Zum Start schenke ich dir: <a href="/downloads/10-ki-prompts.pdf">10 erprobte KI-Prompts (PDF) →</a></p>
-        <p class="leadmag">Erst überzeugen? <a href="/preview.html">Echte Beispiel-Ausgabe lesen →</a></p>
+        <p class="leadmag">Erst überzeugen? <a href="/preview.html">Probe-Ausgabe lesen →</a></p>
         <p class="track">📈 <span><b>Über 25 Ausgaben</b> erschienen · Mo–Fr · von einem Menschen kuratiert, nicht von einem Bot</span></p>
       </div>
       <!-- echtes Bild + rotierende Ausgaben-Vorschau -->
@@ -522,9 +523,9 @@
   <section class="sec" id="ki-automation" style="padding-top:0">
     <div class="wrap">
       <div style="border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 90% 10%,#23304a,#1b2335 55%,#141a28);color:#eef2f8;padding:28px 24px">
-        <span class="eyebrow" style="color:#7cc0ff">Für Schweizer KMU · KI-Automation</span>
+        <span class="eyebrow" style="color:#7cc0ff">Weg 2 · Für Schweizer KMU · KI-Automation</span>
         <h2 style="color:#fff;margin:.3rem 0 .4rem">Anfragen beantworten, Termine vergeben, Leads einsammeln — automatisch, rund um die Uhr</h2>
-        <p style="color:#d7deea;margin:0 0 1rem;max-width:600px">Gleiche Fragen jeden Tag, Termine per Telefon-Pingpong, Anfragen, die liegen bleiben? Wir bauen Schweizer KMU KI-Helfer, die das übernehmen — du gewinnst Zeit fürs Geschäft, wir kümmern uns um Aufbau, Anbindung und Betrieb. Preise stehen offen auf der Seite, das Erstgespräch ist kostenlos.</p>
+        <p style="color:#d7deea;margin:0 0 1rem;max-width:600px">Eigenes Angebot für Firmen, getrennt vom Newsletter: Gleiche Fragen jeden Tag, Termine per Telefon-Pingpong, Anfragen, die liegen bleiben? Wir bauen Schweizer KMU KI-Helfer, die das übernehmen — du gewinnst Zeit fürs Geschäft, wir kümmern uns um Aufbau, Anbindung und Betrieb. Preise stehen offen auf der Seite, das Erstgespräch ist kostenlos.</p>
         <details class="mehr"><summary style="color:#fff;border-color:rgba(255,255,255,.35)">Was die KI übernimmt</summary>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:680px;margin:0 0 16px">
           <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 15px"><b style="color:#fff">💬 24/7-Support-Bot</b><br><span style="color:#c4cdde;font-size:.88rem">Beantwortet häufige Fragen sofort — Tag und Nacht.</span></div>
@@ -857,6 +858,7 @@
           <div class="pname">Free</div>
           <div class="pp"><span class="amt" data-v="0">€0</span></div>
           <div class="psub">für immer kostenlos</div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">Für wen: alle, die KI-News kurz, ehrlich und ohne Hype wollen.</p>
           <ul>
             <li>Täglicher Newsletter (Mo–Fr)</li>
             <li>3 Updates · 1 Tool · 1 Prompt</li>
@@ -872,6 +874,7 @@
           <div class="pname">Premium</div>
           <div class="pp" id="prem-pp">€9<small> /Monat</small></div>
           <div class="psub" id="prem-sub">oder €89 / Jahr</div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">Für wen: Leser, die im Voll-Archiv suchen und werbefrei lesen wollen.</p>
           <ul>
             <li>Alles aus Free</li>
             <li>Voll-Archiv mit Suche</li>
@@ -885,6 +888,7 @@
           <div class="pname">Pro ✨</div>
           <div class="pp"><span class="amt" data-v="19">€19</span><small> /Monat</small></div>
           <div class="psub">oder <span class="amt" data-v="190">€190</span> / Jahr · ⭐ 2 Monate gratis</div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">Für wen: alle, die KI selbst anwenden wollen — mit den Live-Tools im KI-Studio.</p>
           <ul>
             <li>Alles aus Premium</li>
             <li>KI-Studio: 7 Live-KI-Tools</li>
@@ -899,6 +903,7 @@
           <div class="pname">Founding</div>
           <div class="pp"><span class="amt" data-v="69">€69</span><small> einmalig</small></div>
           <div class="psub">lifetime — keine Abo-Gebühr</div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">Für wen: Unterstützer der ersten Stunde — Premium auf Lebenszeit, ganz ohne Abo.</p>
           <ul>
             <li>Alles aus Premium — auf Lebenszeit</li>
             <li>Direkter Draht zu mir per E-Mail</li>
@@ -956,11 +961,11 @@
         </details>
         <details>
           <summary>Was ist der Unterschied zwischen Free, Premium, Pro und Founding?</summary>
-          <p>Free ist der tägliche Newsletter mit dem Archiv der letzten 30 Tage. Premium (€9/Monat oder €89/Jahr) gibt dir das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Pro (€19/Monat oder €190/Jahr) schaltet zusätzlich die Live-KI-Tools im KI-Studio frei. Founding (€69 einmalig) sichert dir alle Premium-Inhalte auf Lebenszeit.</p>
+          <p>Free ist der tägliche Newsletter mit dem Archiv der letzten 30 Tage. Premium (€9/Monat oder €89/Jahr) gibt dir das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Pro (€19/Monat oder €190/Jahr) schaltet zusätzlich die Live-KI-Tools im KI-Studio frei. Founding (€69 einmalig) sichert dir alle Premium-Inhalte auf Lebenszeit. Kurz gesagt: Free zum Reinkommen, Premium zum Nachschlagen und Suchen, Pro zum Selbermachen mit den KI-Tools, Founding für alle, die von Anfang an dabei sein und nie wieder zahlen wollen.</p>
         </details>
         <details>
           <summary>Wie bezahle ich Premium oder Pro — und wie kündige ich?</summary>
-          <p>Die Zahlung läuft sicher über den Anbieter und wird in deiner Landeswährung abgerechnet (Preise in € oder CHF, Richtwert 1:1). Premium und Pro sind jederzeit kündbar — kein Mindestabo, keine Kündigungsfristen-Fallen.</p>
+          <p>Die Zahlung läuft sicher über den Anbieter und wird in deiner Landeswährung abgerechnet (Preise in € oder CHF, Richtwert 1:1). Premium und Pro sind jederzeit kündbar — kein Mindestabo, keine Kündigungsfristen-Fallen. Von uns kommen keine weiteren Kosten dazu, auch keine Einrichtungsgebühr.</p>
         </details>
         <details>
           <summary>Was passiert mit meiner E-Mail-Adresse?</summary>
