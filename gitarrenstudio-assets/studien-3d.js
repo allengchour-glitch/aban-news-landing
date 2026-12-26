@@ -10,21 +10,23 @@ const weich=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 const basis=[62.15,59.8,57.28,55.15];
 function takt(u,bar){
   const felder=P.taktDaten(u,bar);
-  if(!saetze[u.id])return felder;
+  const satz=u.takte[bar].satz||saetze[u.id]?.[bar];
+  if(!satz)return felder;
   const paare=Array.from({length:16},()=>[]);
   u.takte[bar].noten.forEach(([i,noten],j)=>{
-    const s=saetze[u.id][bar][j];
+    const s=satz[j];
     if(s.length!==noten.split(/\s+/).length*2)throw Error('Fingersatz '+u.id);
     for(let k=0;k<s.length;k+=2)paare[i].push({d:+s[k],finger:s[k+1]});
   });
   return felder.map((f,i)=>f.map((x,j)=>({...x,...paare[i][j]})));
 }
 function planen(u,plan,spur='alle'){
-  const {step,abschnitte}=plan,solo=u.id.startsWith('solo-'),perc=!saetze[u.id];
-  const takte=[takt(u,0),takt(u,1)],noten=[],lagen=[],griffe=[[],[],[],[]];
+  const {step,abschnitte}=plan,solo=u.id.startsWith('solo-'),perc=u.id.startsWith('perc-');
+  const takte=[],noten=[],lagen=[],griffe=[[],[],[],[]];
   const erlaubt=x=>spur==='bass'?x.nr>=4:spur==='hoch'?x.nr<=3:spur!=='kern'||x.schlag!=='g';
   for(const {offset,bar,antwort} of abschnitte){
     if(antwort)continue;
+    takte[bar]??=takt(u,bar);
     for(let i=0;i<16;i++)for(const x of takte[bar][i]){
       if(!erlaubt(x))continue;
       const n={...x,bar,zeit:(offset+i)*step,ende:(offset+(x.bis??i+1))*step};

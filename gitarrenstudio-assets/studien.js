@@ -7,6 +7,8 @@ const gruppen=[
   ['Akkorde',window.StudienHarmonie],['Percussion',window.StudienPercussion]
 ];
 const katalog=gruppen.flatMap(([,items])=>items);
+const lieder=window.StudienLieder;
+const empfohlen=['wellerman','saints','freude','jingle','aura','auld'];
 const key=window.Schueler.key('beatstudio.studien.1');
 function laden(){
   try{
@@ -33,6 +35,11 @@ dialog.innerHTML=`
   <div id="sdGruppen" role="group" aria-label="Spielweise"></div>
   <div class="sdWechsel"><select id="sdWahl" aria-label="Etüde wählen"></select><button id="sdVor" aria-label="Vorige Etüde">‹</button><button id="sdNach" aria-label="Nächste Etüde">›</button></div>
   <div id="sdArt"></div>
+  <button id="sdImLied" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="17.5" cy="15" rx="3.5" ry="2.5"/></svg>Im Lied üben <span id="sdVorschlag"></span><span aria-hidden="true">›</span></button>
+  <div id="sdLiedwahl" hidden>
+    <button id="sdUebung" aria-label="Zurück zur kurzen Übung">‹ Übung</button>
+    <select id="sdLied" aria-label="Musikstück auswählen"></select>
+  </div>
   <div class="sdPult">
    <section id="sdKamera" aria-label="Daniel in 3D">
     <div id="sdBlick" role="group" aria-label="Kamera">
@@ -51,11 +58,17 @@ dialog.innerHTML=`
    </section>
    <div class="sdNoten">
   <div id="sdPartitur">
+    <div id="sdVerlauf" hidden><span id="sdAbschnitt"></span><span id="sdDanach"></span></div>
+    <progress id="sdFort" hidden aria-label="Position im Musikstück"></progress>
     <div class="sdZeile"><b id="sdGriff"></b><span id="sdPhase"></span></div>
     <div id="sdRaster" role="group" aria-label="Anschlag anhören"></div>
     <div class="sdInfo" id="sdTon"></div>
   </div>
-  <div class="sdReihe"><div id="sdTakte" role="group" aria-label="Takte wählen"><button>Beide</button><button>Takt 1</button><button>Takt 2</button></div>
+  <div class="sdReihe" id="sdBereich" hidden>
+    <select id="sdTeil" aria-label="Ganzes Lied, Abschnitt oder einzelner Takt"></select>
+    <select id="sdMix" aria-label="Wer spielt deinen Part?"><option value="beide">Zusammen</option><option value="ich">Ich spiele</option><option value="nur">Nur mein Part</option></select>
+  </div>
+  <div class="sdReihe" id="sdStimmen"><span id="sdStimmenText" hidden>Stimme im Tab</span><div id="sdTakte" role="group" aria-label="Takte wählen"><button>Beide</button><button>Takt 1</button><button>Takt 2</button></div>
     <select id="sdSpur" aria-label="Stimme zum Anhören"></select>
   </div>
   <div class="sdReihe sdSpiel">
@@ -66,6 +79,7 @@ dialog.innerHTML=`
    </div>
   </div>
   <p id="sdZiel"></p>
+  <p id="sdQuelle" hidden></p>
   <div class="sdPaar">
     <label>Übeform<select id="sdModus"><option value="beispiel">Vorspiel</option><option value="antwort">Vor &amp; nach</option><option value="schleife">4 Runden</option></select></label>
     <label>Klick<select id="sdKlick"><option value="alle">Alle Viertel</option><option value="24">Nur 2 und 4</option><option value="eins">Nur die Eins</option><option value="luecke">Mit Lücke</option><option value="aus">Ohne Klick</option></select></label>
@@ -85,13 +99,13 @@ dialog.innerHTML=`
  </div>
  <div id="sdMessung" hidden>
     <button id="sdZurueck">‹ Zur Etüde</button>
-    <p>Mit Kopfhörern spielen. Der Test prüft die Einsätze aller Stimmen zusammen. Gleichzeitige Töne zählen als ein Anschlag. Tonhöhe und Griff bleiben offen.</p>
+    <p id="sdTestinfo">Mit Kopfhörern spielen. Der Test prüft die Einsätze aller Stimmen zusammen. Gleichzeitige Töne zählen als ein Anschlag. Tonhöhe und Griff bleiben offen.</p>
     <div id="sdCheck"></div>
  </div>`;
 document.body.append(dialog);
 const $=id=>dialog.querySelector('#sd'+id);
 const start=$('Start'),raster=$('Raster'),wahl=$('Wahl'),spur=$('Spur'),modus=$('Modus'),klick=$('Klick');
-let u,gruppe,position,bpm,wahlTakt=-1,bar=0,felder,lauf=0,aktiv=false,frame,stimme,messId=0;
+let u,basis,lied,gruppe,position,bpm,wahlTakt=-1,bar=0,felder,lauf=0,aktiv=false,frame,stimme,messId=0;
 const labels=['','e','H','G','D','A','E'];
 function option(el,wert,text){el.add(new Option(text,wert))}
 function druck(el,ja){el.setAttribute('aria-pressed',String(ja))}
@@ -157,13 +171,16 @@ function bild3d(t=zeit,blind=verdeckt){
 }
 function bereit(i=0){
   if(aktiv||!u)return;
-  film=window.StudienHand.planen(u,P.ablauf(u,{bpm,takt:wahlTakt,spur:spur.value,klick:'aus'}),spur.value);
-  cursor=i;bild3d((i+(wahlTakt===-1?bar*16:0))*film.step,false);
+  // Für Standbilder genügen der aktuelle und die benachbarten Takte.
+  const aus=P.auswahl(u,wahlTakt),n=aus.indexOf(bar);
+  const umfeld=aus.slice(Math.max(0,n-1),n+2);
+  film=window.StudienHand.planen(u,P.ablauf(u,{bpm,takt:umfeld,spur:spur.value,klick:'aus'}),spur.value);
+  cursor=i;bild3d((i+umfeld.indexOf(bar)*16)*film.step,false);
 }
 function weiter(d){
   stop();
-  const p=window.StudienHand.planen(u,P.ablauf(u,{bpm,takt:wahlTakt}),spur.value);
-  const punkte=[...new Set(p.noten.map(n=>n.bar*16+n.i))];
+  const punkte=P.auswahl(u,wahlTakt).flatMap(n=>P.taktDaten(u,n).flatMap((feld,i)=>
+    feld.some(x=>P.stimme(x,spur.value))?[n*16+i]:[]));
   if(!punkte.length)return;
   const j=bar*16+cursor;
   const n=d>0?(punkte.find(x=>x>j)??punkte[0]):(punkte.reverse().find(x=>x<j)??punkte[0]);
@@ -184,9 +201,23 @@ function speichern(info){
   const pro={...data[u.id],...info};
   if(info.best)pro.best=Math.max(info.best,Number(data[u.id]?.best)||0);
   data[u.id]=pro;
-  data.aktuell=u.id;
+  data.aktuell=basis.id;
+  data.lied=lied?.id||'';
   try{localStorage.setItem(key,JSON.stringify(data));$('Speicher').textContent=''}
   catch{$('Speicher').textContent='Der Browser erlaubt gerade kein Speichern.'}
+}
+// Beatcheck prüft höchstens zwei Takte. Beim Lied bilden jeweils zwei
+// benachbarte Takte eine Aufgabe, ein einzelner Schlusstakt bleibt spielbar.
+function probe(){
+  const bars=P.auswahl(u,wahlTakt);
+  const ab=Math.floor(bars.indexOf(bar)/2)*2;
+  return bars.slice(ab,ab+2);
+}
+function taktnamen(bars){
+  return 'Takt '+(bars[0]+1)+(bars.length>1?'–'+(bars.at(-1)+1):'');
+}
+function prueftaste(){
+  $('Test').textContent=lied?'Timing testen · '+taktnamen(probe()):'Mit Mikrofon üben';
 }
 function bilanz(){
   const speicher=laden(),x=speicher[u.id]||{};
@@ -194,16 +225,68 @@ function bilanz(){
     const geschafft=speicher[et.id]?.best>=et.bpm;
     wahl.options[j].text=(j+1)+' · '+et.titel+(geschafft?' ✓':'');
   });
+  if(lied){
+    const ziel=Object.values(x.treffer||{}).filter(v=>v>=u.bpm).length;
+    $('Stand').textContent=ziel+' / '+u.takte.length+' Takte';
+    $('Best').textContent=(x.probe?x.probe+' · '+x.quote+' % bei '+x.tempo+' BPM. ':'')+
+      (ziel===u.takte.length?'Deine Einsätze sitzen im ganzen Lied.':
+      'Teste mit dem Mikrofon bis zu zwei Takte am Stück. Ab 90 % bei '+u.bpm+' BPM zählen sie zum Ziel für diesen Part.');
+    return;
+  }
   $('Stand').textContent=fortschritt()+' / '+katalog.length+' im Ziel';
   $('Best').textContent=(Number.isFinite(x.quote)?(x.takt===-1?'Beide Takte':'Takt '+(x.takt+1))+' · '+x.quote+' % bei '+x.tempo+' BPM. ':'')+
     (x.best?'Bestwert über beide Takte · '+x.best+' BPM. ':'')+
     (x.best>=u.bpm?'Timing-Ziel erreicht. Probiere die Profi-Aufgabe.':
      'Ziel sind 90 % über beide Takte bei mindestens '+u.bpm+' BPM. Zusätzliche Anschläge zählen als Fehler.');
 }
-function aufgabe(nr,index){
+function bereiche(){
+  const teil=$('Teil');
+  teil.replaceChildren();
+  option(teil,'-1','Ganzes Lied');
+  let i=0;
+  for(const abschnitt of lied.teile){
+    const ende=i+abschnitt.takte.length;
+    option(teil,i+':'+ende,(i+1)+'–'+ende+' · '+abschnitt.name.split(' · ')[0]);
+    i=ende;
+  }
+  const einzeln=document.createElement('optgroup');
+  einzeln.label='Einzelne Takte';
+  u.takte.forEach((t,n)=>einzeln.append(new Option('Takt '+(n+1)+' · '+t.akkord,n)));
+  teil.append(einzeln);
+}
+function bereichWaehlen(bars){
+  const wert=Array.isArray(bars)?bars[0]+':'+(bars.at(-1)+1):String(bars);
+  if(![...$('Teil').options].some(o=>o.value===wert))option($('Teil'),wert,taktnamen(bars));
+  $('Teil').value=wert;
+}
+function liedfeld(){
+  dialog.classList.toggle('sdMitLied',!!lied);
+  $('Titel').textContent=lied?'Musikstücke':'Etüden';
+  $('Zurueck').textContent=lied?'‹ Zum Lied':'‹ Zur Etüde';
+  $('ImLied').hidden=!!lied;
+  $('Takte').hidden=!!lied;
+  for(const id of ['Liedwahl','Bereich','Quelle','Verlauf','Fort','StimmenText'])$(id).hidden=!lied;
+  $('Stimmen').hidden=!!lied&&spur.hidden;
+  if(!lied){
+    $('Vorschlag').textContent=lieder.find(l=>l.id===empfohlen[position]).titel;
+    return;
+  }
+  $('Lied').value=lied.id;
+  $('Art').textContent=u.rolle+' · '+u.tonart+' · '+u.takte.length+' Takte · '+u.bpm+' BPM';
+  $('Quelle').textContent=lied.quelle+' · Eigene Gitarrenfassung';
+  $('Fort').max=u.takte.length*16;
+  bereiche();
+}
+function aufgabe(nr,index,wahlLied=lied){
   stop();
   gruppe=nr;position=(index+gruppen[nr][1].length)%gruppen[nr][1].length;
-  const stuecke=gruppen[nr][1];u=stuecke[position];
+  const behalten=wahlLied&&wahlLied===lied&&dialog.open;
+  const stuecke=gruppen[nr][1];basis=stuecke[position];
+  if(!!wahlLied!==!!lied){
+    klick.value=wahlLied?'aus':'alle';modus.value='beispiel';$('Mix').value='beide';
+  }
+  lied=wahlLied;
+  u=lied?window.StudienMusik.arrangieren(basis,lied):basis;
   wahl.replaceChildren();
   stuecke.forEach((x,j)=>option(wahl,j,(j+1)+' · '+x.titel));
   wahl.value=position;
@@ -224,20 +307,24 @@ function aufgabe(nr,index){
   if(gruppe===0){option(spur,'bass','Bass · 4–6');option(spur,'hoch','Oben · 1–3')}
   if(gruppe===3&&u.takte.some(t=>t.noten.some(x=>x[1]==='g')))option(spur,'kern','Ohne Ghosts');
   spur.hidden=spur.length===1;
-  wahlTakt=-1;
-  speichern({bpm});bilanz();regler();tafel(0);
+  liedfeld();
+  if(behalten)bereichWaehlen(wahlTakt);else wahlTakt=-1;
+  speichern({bpm});bilanz();regler();tafel(P.auswahl(u,wahlTakt)[0]);
 }
 function regler(){
   $('Bpm').textContent=bpm+' BPM';
   $('Minus').disabled=bpm<=36;$('Plus').disabled=bpm>=140;
   [...$('Takte').children].forEach((b,i)=>druck(b,wahlTakt===i-1));
   const luecke=klick.querySelector('[value=luecke]');
-  luecke.disabled=wahlTakt!==-1&&modus.value==='beispiel';
+  if(!u)return;
+  const lang=P.auswahl(u,wahlTakt).length>1;
+  luecke.disabled=!lang&&modus.value==='beispiel';
   if(luecke.disabled&&klick.value==='luecke')klick.value='alle';
-  const text=modus.value==='antwort'?'Vier Klicks, dann Daniel. Du antwortest genauso lang.':
+  const selbst=lied&&$('Mix').value==='ich';
+  const text=selbst?'Nach vier Klicks spielst du zu den anderen Stimmen. Daniel zeigt deinen Part stumm.':modus.value==='antwort'?'Vier Klicks, dann Daniel. Du antwortest genauso lang.':
     modus.value==='schleife'?'Nach vier Klicks folgen vier Durchgänge.':'Tippe eine Spalte an, um den einzelnen Anschlag zu hören.';
-  $('Hinweis').textContent=text+(klick.value==='luecke'?(wahlTakt===-1?' Takt 2 ohne Klick.':' Jeder zweite Durchgang ohne Klick.'):'');
-  if(!aktiv)start.textContent=modus.value==='beispiel'?'Vorspielen':'Start';
+  $('Hinweis').textContent=text+(klick.value==='luecke'?(lang?' Jeder zweite Takt ohne Klick.':' Jeder zweite Durchgang ohne Klick.'):'');
+  if(!aktiv)start.textContent=selbst?'Mitspielen':modus.value==='beispiel'?'Vorspielen':'Start';
 }
 function beschreibung(feld){
   return feld.length?feld.map(x=>x.schlag?P.klang[x.schlag]:labels[x.nr]+' '+(x.bund?'Bund '+x.bund:'leer')+' ('+P.ton(x.nr,x.bund)+')').join(' · '):'Kein neuer Anschlag';
@@ -247,8 +334,15 @@ function zeige(i,stumm=false){
   if(alt)alt.classList.remove('sdAktiv');
   if(i<0)return;
   cursor=i;
+  if(lied)$('Fort').value=bar*16+i+1;
   raster.children[i+1].classList.add('sdAktiv');
-  $('Ton').textContent=stumm?'Spiel aus dem Gedächtnis.':P.zaehlzeit(i)+' · '+beschreibung(felder[i].filter(n=>spur.value==='alle'||(spur.value==='kern'?n.schlag!=='g':spur.value==='hoch'?n.nr<4:n.nr>=4)));
+  $('Ton').textContent=stumm?'Spiel aus dem Gedächtnis.':P.zaehlzeit(i)+' · '+beschreibung(felder[i].filter(n=>P.stimme(n,spur.value)));
+}
+function liedteil(nr){
+  for(const teil of lied.teile){
+    if(nr<teil.takte.length)return teil;
+    nr-=teil.takte.length;
+  }
 }
 function tafel(nr,zeichnen=true){
   bar=nr;felder=P.taktDaten(u,bar);
@@ -283,6 +377,13 @@ function tafel(nr,zeichnen=true){
     raster.append(btn);
   });
   $('Griff').textContent='Takt '+(nr+1)+' · '+u.takte[nr].akkord;
+  if(lied){
+    const teil=liedteil(nr);
+    $('Abschnitt').textContent=teil.name+' · '+(nr+1)+' / '+u.takte.length;
+    const bars=P.auswahl(u,wahlTakt);
+    $('Danach').textContent=nr===bars.at(-1)?'Ende': 'Danach '+u.takte[nr+1].akkord;
+  }
+  prueftaste();
   $('Phase').textContent='4/4';
   zeige(0);
   if(zeichnen)bereit();
@@ -302,7 +403,9 @@ function stop(){
   regler();
 }
 function plan(){
-  return P.ablauf(u,{bpm,takt:wahlTakt,spur:spur.value,modus:modus.value,klick:klick.value});
+  const ohneMich=!!lied&&$('Mix').value==='ich';
+  return P.ablauf(u,{bpm,takt:wahlTakt,spur:spur.value,modus:modus.value,klick:klick.value,
+    begleitung:!!lied&&$('Mix').value!=='nur',ohneMich,einzaehlen:ohneMich});
 }
 async function einzeln(i){
   stop();
@@ -317,6 +420,8 @@ async function einzeln(i){
 async function spielen(){
   if(aktiv){stop();bereit(cursor);return}
   stop();aktiv=true;
+  const anfang=P.auswahl(u,wahlTakt)[0];
+  if(bar!==anfang)tafel(anfang,false);
   const id=lauf,ablauf=plan(),faktor=Number($('Zeitlupe').value);
   film=window.StudienHand.planen(u,ablauf,spur.value);
   const tonfolge=ablauf.ereignisse.map(n=>({...n,zeit:n.zeit/faktor,...(n.bis?{bis:n.bis/faktor}:{})}));
@@ -345,7 +450,7 @@ async function spielen(){
           const teil=ablauf.abschnitte[stelle];
           if(bar!==teil.bar)tafel(teil.bar);
           raster.classList.toggle('sdBlind',teil.antwort);
-          $('Phase').textContent=teil.antwort?'Du spielst':modus.value==='schleife'?teil.runde+' / 4':'Daniel';
+          $('Phase').textContent=teil.antwort?'Du spielst':modus.value==='schleife'?teil.runde+' / 4':lied&&$('Mix').value==='ich'?'Du spielst':'Daniel';
           zeige(i-teil.offset,teil.antwort);
         }
       }
@@ -357,12 +462,15 @@ async function spielen(){
 }
 function testZu(){
   ++messId;window.Beatcheck?.close();$('Check').replaceChildren();
-  $('Messung').hidden=true;$('Main').hidden=false;$('Titel').textContent='Etüden';
+  $('Messung').hidden=true;$('Main').hidden=false;$('Titel').textContent=lied?'Musikstücke':'Etüden';
   bilanz();
 }
 function pruefen(){
   stop();
-  const id=++messId,def=P.pruefung(u,wahlTakt);
+  const bars=probe();
+  const id=++messId,def=P.pruefung(u,lied?bars:wahlTakt);
+  $('Testinfo').textContent=(lied?taktnamen(bars)+' · '+u.rolle+'. ':'')+
+    'Mit Kopfhörern spielen. Der Test prüft alle Anschläge in deinen Tabs. Gleichzeitige Töne zählen als ein Anschlag. Tonhöhe und Griff bleiben offen.';
   $('Main').hidden=true;$('Messung').hidden=false;$('Titel').textContent='Timing-Test';
   $('Zurueck').focus();dialog.scrollTop=0;
   window.Beatcheck.open($('Check'),{...def,bpm,title:u.titel,click:true,
@@ -370,6 +478,24 @@ function pruefen(){
       if(!dialog.open||id!==messId)return;
       const x=P.bilanziere(d,def.firstBar);
       if(!x.messbar)return {message:x.message};
+      if(lied){
+        const treffer={...laden()[u.id]?.treffer};
+        if(x.sitzt)for(const n of bars)treffer[n]=Math.max(treffer[n]||0,d.bpm);
+        speichern({treffer,probe:taktnamen(bars),quote:x.prozent,tempo:d.bpm});
+        bilanz();
+        const weiter=x.sitzt&&d.bpm>=u.bpm;
+        const n=weiter?bars.at(-1)+1:bars[0];
+        const folge=n>=u.takte.length?-1:u.takte.slice(n,n+2).map((_,i)=>n+i);
+        const tempo=weiter?u.bpm:x.sitzt?Math.min(x.tempo,u.bpm):x.tempo;
+        return {message:x.message,knopf:(folge===-1?'Ganzes Lied':taktnamen(folge))+' · '+tempo+' BPM',
+          weiter(){
+            if(!dialog.open||id!==messId)return;
+            testZu();bpm=tempo;spur.value='alle';modus.value='beispiel';$('Mix').value='beide';
+            $('Zeitlupe').value='1';speichern({bpm});
+            bereichWaehlen(folge);
+            $('Teil').onchange();dialog.scrollTop=0;start.focus({preventScroll:true});
+          }};
+      }
       const voll=wahlTakt===-1;
       speichern({quote:x.prozent,tempo:d.bpm,takt:wahlTakt,...(x.sitzt&&voll?{best:d.bpm}:{})});
       const bar=x.bar?x.bar-1:wahlTakt;
@@ -396,7 +522,7 @@ function sprich(){
   s.onerror=()=>{if(stimme===s){s.onend();$('Hinweis').textContent='Keine deutsche Stimme verfügbar. Der Tipp steht unter dem Notenbild.'}};
   stimme=s;$('Sprechen').textContent='Stopp';speechSynthesis.speak(s);
 }
-function oeffnen(){
+function oeffnen(ziel){
   if(dialog.open)return;
   window.Studio?.stop();
   window.Studio?.mikroAus?.();
@@ -404,9 +530,10 @@ function oeffnen(){
   window.DanielCoach?.ruhe?.();
   window.DanielCoach?.mikroAus?.();
   window.FragDaniel?.stumm?.();
-  const data=laden(),wunsch=katalog.find(x=>x.id===data.aktuell)||katalog[0];
+  const data=laden(),wunsch=katalog.find(x=>x.id===ziel?.uebung)||katalog.find(x=>x.id===data.aktuell)||katalog[0];
+  const musik=lieder.find(x=>x.id===(ziel?.lied||data.lied))||null;
   const g=gruppen.findIndex(([,list])=>list.includes(wunsch));
-  aufgabe(g,gruppen[g][1].indexOf(wunsch));
+  aufgabe(g,gruppen[g][1].indexOf(wunsch),musik);
   dialog.showModal();dialog.scrollTop=0;bild3d();
 }
 gruppen.forEach(([name],i)=>{
@@ -417,7 +544,28 @@ gruppen.forEach(([name],i)=>{
 for(const [id,d] of [['Minus',-4],['Plus',4],['Bpm',0]])$(id).onclick=()=>{
   stop();bpm=d?Math.max(36,Math.min(140,bpm+d)):u.bpm;regler();speichern({bpm});bereit(cursor);
 };
-for(const el of [modus,spur,klick])el.onchange=()=>{stop();tafel(Math.max(0,wahlTakt))};
+function aktualisieren(){
+  stop();tafel(P.auswahl(u,wahlTakt)[0]);
+}
+for(const el of [modus,spur,klick,$('Mix')])el.onchange=()=>{
+  if(lied&&modus.value==='antwort'&&$('Mix').value==='ich'){
+    if(el===modus)$('Mix').value='beide';
+    else modus.value='beispiel';
+  }
+  aktualisieren();
+};
+for(const l of lieder)option($('Lied'),l.id,l.titel);
+$('ImLied').onclick=()=>{
+  aufgabe(gruppe,position,lieder.find(x=>x.id===empfohlen[position]));
+  $('Lied').focus({preventScroll:true});
+};
+$('Lied').onchange=()=>aufgabe(gruppe,position,lieder.find(x=>x.id===$('Lied').value));
+$('Uebung').onclick=()=>{aufgabe(gruppe,position,null);$('ImLied').focus({preventScroll:true})};
+$('Teil').onchange=()=>{
+  const [von,bis]=$('Teil').value.split(':').map(Number);
+  wahlTakt=bis?Array.from({length:bis-von},(_,i)=>von+i):von;
+  aktualisieren();
+};
 wahl.onchange=()=>aufgabe(gruppe,Number(wahl.value));
 $('Vor').onclick=()=>aufgabe(gruppe,position-1);
 $('Nach').onclick=()=>aufgabe(gruppe,position+1);
@@ -434,6 +582,9 @@ window.addEventListener('pagehide',()=>{if(dialog.open){stop();if(!$('Messung').
 window.DanielStudien=Object.freeze({oeffnen,fortschritt});
 document.addEventListener('DOMContentLoaded',()=>{
   for(const id of ['sdDirekt','sdKurs','sdMehrStart'])document.getElementById(id).onclick=oeffnen;
-  if(new URLSearchParams(location.search).get('studien')==='1')window.addEventListener('load',oeffnen,{once:true});
+  const params=new URLSearchParams(location.search);
+  if(params.get('studien')==='1')window.addEventListener('load',()=>oeffnen({
+    uebung:params.get('uebung'),lied:params.get('lied')
+  }),{once:true});
 });
 })();

@@ -186,3 +186,40 @@ dialog#studien{width:min(1136px,96vw)}
 
 #stuecke #sdDirekt{flex:none;margin:4px 0 10px}
 #stuecke:has(#stueckListe[hidden]) #sdDirekt{display:none}
+
+/* Aus dem Übungstakt ins Lied */
+#studien #sdImLied,#studien #sdLiedwahl{
+ display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;
+ background:#1b352f;border:1px solid #385d50;border-radius:13px;color:#cdf99c
+}
+#studien #sdImLied{padding:4px 12px;font-weight:800;white-space:nowrap}
+#sdImLied svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+#sdImLied svg ellipse{fill:currentColor}
+#sdVorschlag{margin-left:auto;font-weight:650;overflow:hidden;text-overflow:ellipsis;color:#dceae5}
+#sdImLied span:last-child{font-size:22px;line-height:1}
+#studien #sdLiedwahl{padding:3px 10px 3px 3px}
+#studien #sdLied{flex:1;min-height:39px;padding:2px 0;font-size:17px;background:transparent;text-overflow:ellipsis}
+#studien #sdUebung{background:#0d211c;color:#c0e4dc;min-height:39px;padding:3px 10px;flex:none}
+#studien #sdTeil,#studien #sdMix{padding:6px;font-size:14px;min-height:42px;text-overflow:ellipsis}
+#studien #sdTeil{flex:1}
+#studien #sdMix{width:40%;color:#c5f68c}
+#studien #sdStimmenText,#studien #sdQuelle{color:var(--sdGrau);font-size:13px}
+#studien #sdQuelle{margin-top:-6px}
+#sdVerlauf{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#315746;padding:0 3px;font-weight:750}
+#sdFort{width:100%;appearance:none;height:4px;border:0;background:#d7d7bc;display:block;margin:5px 0 7px;border-radius:6px;overflow:hidden}
+#sdFort::-webkit-progress-bar{background:#d7d7bc}
+#sdFort::-webkit-progress-value{background:#128366}
+#sdFort::-moz-progress-bar{background:#128366}
+#studien.sdMitLied .sdNoten{display:flex;flex-direction:column}
+#studien.sdMitLied .sdSpiel{order:-2;margin:0 0 8px}
+#studien.sdMitLied #sdBereich{order:-1;margin:0 0 10px}
+#studien.sdMitLied #sdZiel{margin:12px 0}
+@media(max-width:520px){
+ #studien #sdImLied,#studien #sdLiedwahl{margin-top:6px;gap:7px}
+ #studien #sdImLied{font-size:13px}
+ #studien #sdLied{font-size:15px}
+ #studien #sdTeil,#studien #sdMix,#studien #sdUebung{font-size:13px}
+ #studien.sdMitLied .sdKopf h2{font-size:18px}
+ #studien.sdMitLied #sdBereich{margin-bottom:7px}
+ #studien.sdMitLied #sdStand{font-size:11px}
+}
