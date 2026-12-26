@@ -1,12 +1,12 @@
 {
-  "version": "1394f510ca7acd655ca8",
-  "bytes": 169645582,
+  "version": "64eb39d53a53ddc9c30b",
+  "bytes": 169645749,
   "count": 341,
   "files": [
     {
       "url": "/gitarrenstudio",
       "bytes": 54914,
-      "sha256": "2aa5ab6f3e83e996e1881b71c0de55bc9979994c1d265176154f942e645cf1e5"
+      "sha256": "31b45a71b3663ce74922de9c4963e26910163938538432ec5d816e955eaaeda3"
     },
     {
       "url": "/gitarrenstudio-song",
@@ -815,8 +815,8 @@
     },
     {
       "url": "/gitarrenstudio-assets/studien-musik.js",
-      "bytes": 4738,
-      "sha256": "c56005aac2824c9f0cd0a09f5a2aa066c3bce77acf136354ed7ba62afc910efb"
+      "bytes": 4905,
+      "sha256": "9552a0fed6e03bf8d7a5cc944b92efedb70c44414c45f2607ddcc3fe891170e7"
     },
     {
       "url": "/gitarrenstudio-assets/studien-percussion.js",

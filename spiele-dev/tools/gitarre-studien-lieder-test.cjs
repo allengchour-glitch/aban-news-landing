@@ -114,6 +114,11 @@ for (const lied of StudienLieder) test(lied.titel + ' · alle 24 Stimmen, Melodi
             assert.deepEqual([bild.nr, bild.bund, bild.d, bild.finger], [n.nr, n.bund, n.d, n.finger], pos);
             assert.deepEqual(ton.griff, [[n.nr, n.bund]], pos);
             assert.equal(ton.bis, bild.ende, pos);
+            if(solo && n.d){
+              const ziel=StudienHand.ziel(film,bild.zeit);
+              const k=Links.etude(ziel).kuppen[n.d-1], z=ziel.ziele[n.d-1];
+              assert.ok(Math.hypot(k.x-z.x,k.y-z.y,k.z-z.z)<=.01,pos+' · Finger '+n.d+' verfehlt die Saite');
+            }
           }
         }
       }

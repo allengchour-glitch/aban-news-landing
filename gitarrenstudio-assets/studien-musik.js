@@ -8,9 +8,9 @@
   const solo={
     'solo-funkensprung':[5,'Saitenwechsel','Halte die Plektrumspitze dicht an den Saiten. Bereite bei jedem Sprung die neue Saite vor, während die vorige Note noch klingt.'],
     'solo-rauchblau':[3,'Phrasen formen','Spiele die letzten Töne einer Zeile leiser. Atme in den Pausen und lass die nächste Phrase wieder kräftiger beginnen.'],
-    'solo-viererwellen':[4,'Vierergruppen','Betone jeden vierten Anschlag leicht. Zähle die Anschläge über die Taktgrenze weiter, auch wenn die Noten unterschiedlich lang sind.'],
+    'solo-viererwellen':[6,'Vierergruppen','Betone jeden vierten Anschlag leicht. Zähle die Anschläge über die Taktgrenze weiter, auch wenn die Noten unterschiedlich lang sind.'],
     'solo-wendepunkt':[0,'Zieltöne','Höre dem Bass zu. Spiel den ersten Melodieton nach einem Akkordwechsel etwas kräftiger und lass ihn ausschwingen.'],
-    'solo-nachbarn':[2,'Enge Tonabstände','Übe zwei benachbarte Melodietöne im Wechsel. Halte beide Fingerspitzen nahe an der Saite, auch wenn nur eine drückt.'],
+    'solo-nachbarn':[1,'Enge Tonabstände','Übe zwei benachbarte Melodietöne im Wechsel. Halte beide Fingerspitzen nahe an der Saite, auch wenn nur eine drückt.'],
     'solo-gegenwind':[7,'Dreierakzente','Betone jeden dritten Anschlag, während dein Fuss weiter Viertel schlägt. Der Akzent wandert über den Taktstrich.']
   };
   function griff(midi,lage){
@@ -24,7 +24,9 @@
   function soloTakt(u,t,zaehler,wechsel){
     const [lage]=solo[u.id],satz=[];
     const noten=t.melodie.map(([i,midi,dauer],j)=>{
-      const {nr,bund,d}=griff(midi,lage);
+      // In der ersten Lage vermeidet die leere G-Saite vor dem C
+      // den Sprung vom fünften Bund der D-Saite zum ersten Bund der H-Saite.
+      const {nr,bund,d}=griff(midi,lage===1&&midi===55?0:lage);
       const n=zaehler+j;
       satz.push(d+(n%2?'u':'d'));
       const akzent=u.id==='solo-gegenwind'?n%3===0:u.id==='solo-viererwellen'?n%4===0:
