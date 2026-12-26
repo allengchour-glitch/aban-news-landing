@@ -29,7 +29,7 @@
     /* ---------- neues Level ---------- */
     A.level = function (lv, z) {
       L = lv; w = {}; z = z || {}; var i; for (i = 0; i < 3; i++) { dom.gl[i].className = "h-g" + (L.k[i] && L.k[i].schon ? " schon" : ""); dom.gl[i].hidden = !L.k[i]; } dom.glr.hidden = !L.k.length;
-      dom.bo.hidden = !L.boss || z.jagd; if (L.boss && !z.jagd) { dom.bon.textContent = z.boss || ""; dom.bop.innerHTML = ""; for (i = 0; i < L.boss.hp; i++) neu("", dom.bop, "", "i"); dom.bo.classList.remove("tot"); } dom.fr.hidden = !L.frist; dom.ta.hidden = !L.tanz; dom.we.hidden = !z.jagd; dom.ko.hidden = true; dom.fl.hidden = true; dom.fl.className = "h-fluss"; dom.fr.classList.remove("eng", "weg");
+      dom.bo.hidden = !L.boss || z.jagd; if (L.boss && !z.jagd) { dom.bon.textContent = (z.boss || "") + (L.wild ? " · Sturm" : ""); dom.bop.innerHTML = ""; for (i = 0; i < L.boss.hp; i++) neu("", dom.bop, "", "i"); dom.bo.classList.remove("tot"); } dom.fr.hidden = !L.frist; dom.ta.hidden = !L.tanz; dom.we.hidden = !z.jagd; dom.ko.hidden = true; dom.fl.hidden = true; dom.fl.className = "h-fluss"; dom.fr.classList.remove("eng", "weg");
       /* Fortschritt: Laternen als Punkte auf der Strecke */
       dom.weg.hidden = !!z.jagd; dom.wegp.forEach(function (e) { e.remove(); }); dom.wegp = L.c.map(function (c) { var e = neu("", dom.weg, "", "b"); e.style.left = anteil(c[0]) * 100 + "%"; return e; }); hinweis("");
     };

@@ -28,7 +28,7 @@
       A.vorhang(true, function () { setTimeout(function () { baue(w, def); }, 30); });
     };
     function baue(w, def) {
-      var q = G.spieler(), s = G.stand(), i, modus = w.modus || "kampagne", kampagne = modus === "kampagne"; N.karte.weg(); L = D.baue(def); var nr = PF.IDS.indexOf(def.id), alt0 = kampagne && s && s.lv[def.id] || { g: 0 }; L.glimmer = nr < 0 ? 0 : nr * 3;
+      var q = G.spieler(), s = G.stand(), i, modus = w.modus || "kampagne", kampagne = modus === "kampagne"; N.karte.weg(); L = D.baue(kampagne && !def.tanz && N.P.G.einst.wild ? Object.assign({}, def, { wild: 1 }) : def); var nr = PF.IDS.indexOf(def.id), alt0 = kampagne && s && s.lv[def.id] || { g: 0 }; L.glimmer = nr < 0 ? 0 : nr * 3;
       L.k.forEach(function (o, j) { o.nr = L.glimmer + j; o.schon = !!(alt0.g >> j & 1); }); var h = w.halt, filme = w.kino ? [[w.kino[0], { welt: w.kino[3], rede: def.rede }, ""]] : w.filme ? w.filme : w.film === false || h ? [] : filmliste(def, s, modus, q); if (filme.length || L.boss) L.film = 1;
       R = G.lauf = { def: def, L: L, modus: modus, zahl: q.zahl, namen: q.namen, art: q.art, eigen: q.eigen, netz: q.netz, s: s, w: w, frei: !L.tanz && !L.p.some(function (p) { return p.takt !== undefined; }), fluss: 0, flussMax: 0, flussT: 0, takt: 0, taktCk: 0, reihe: 0, reiheMax: 0, kette: [0, 0, 0, 0], kammer: {}, pfad: [], pfadOk: !h, hinter: [0, 0, 0, 0], stuerze: 0, tipp: 0, hilfe: false, schlaf: 0, ende: 0 };
       B.lade(L, { zahl: q.zahl, art: q.art, satz: q.satz, spur: q.spur, eigen: q.netz ? q.eigen : undefined }); st = R.st = K.neu(L, q.zahl); T.eigen = q.netz ? q.eigen : null; T.level(L, st); T.vorladen(L); I.tanz = !!L.tanz; stern = null;
@@ -109,6 +109,7 @@
         case "boss": A.hinweis("<b>Lauf!</b>"); nach(1.7, function () { A.hinweis(""); }); break;
         case "impuls": I.ruettle(1, 140, i); flussPlus(6); break;
         case "bosstreffer": A.spruch("Treffer!", x + 6, y + 3, "#ffd84a", "riesig"); break;
+        case "wut": A.spruch("Er wird wütend!", x + 6, y + 6, "#ff5a3c", "riesig"); I.ruettle(1, 200, 0); break;
         case "bosstot": I.ruettle(1, 260, 0); F.fall(); break;
         case "takt": if (e.g) { R.takt++; R.reihe++; R.reiheMax = Math.max(R.reiheMax, R.reihe); if (m) { if (e.g === 2 && R.reihe % 10 === 0) A.spruch(R.reihe + " im Takt!", x, y + 2, "#ffd84a", "gross"); else A.spruch(e.g === 2 ? "Genau!" : "Gut", x, y + 1.7, e.g === 2 ? "#5ff0ff" : "#fff"); } } else R.reihe = 0; break;
         case "daneben": R.reihe = 0; if (m) A.spruch("Verpasst", x, y + 1.7, "#cbbce8"); break;

@@ -35,6 +35,7 @@
     meteor: function (b, n, k) { var x = b.x + 7; B.boden(b, 9 + n * 5, 0, 0); for (var i = 0; i < n; i++) { b.L.f.push({ x: x, y: b.y }); if (k === i) b.kern(x + 2.5, b.y + 5.4); else b.L.m.push([x + 2.5, b.y + 1.2]); x += 5; } },
     /* Dunkelinge am Boden */
     krabbler: function (b, n, k) { var x = b.x + 4; B.boden(b, 5 + n * 6, 0, 0); for (var i = 0; i < n; i++) { b.L.g.push({ x: x, y: b.y, w: 3.4, v: 2.2, off: i * 0.37, art: "krabbler" }); b.L.m.push([x + 1.7, b.y + 3.6]); if (k === i) b.kern(x + 1.7, b.y + 7.2); x += 6; } },
+    springer: function (b, n, k) { var x = b.x + 4; B.boden(b, 5 + n * 6, 0, 0); for (var i = 0; i < n; i++) { b.L.g.push({ x: x, y: b.y, w: 3.2, v: 2.6, off: i * 0.37, art: "springer" }); b.L.m.push([x + 1.6, b.y + 3.6]); if (k === i) b.kern(x + 1.6, b.y + 7.2); x += 6; } },
     igel: function (b, n, k) { var x = b.x + 4; B.boden(b, 5 + n * 7, 0, 0); for (var i = 0; i < n; i++) { b.L.g.push({ x: x, y: b.y, w: 3, v: 1.7, off: i * 0.41, art: "igel" }); b.L.m.push([x + 1.5, b.y + 1.2], [x + 3, b.y + 1.2]); if (k === i) b.kern(x + 1.5, b.y + 6); x += 7; } },
     /* Steg aus Flatterern über einem Abgrund: von einem zum nächsten springen */
     flatter: function (b, n, d, k) { for (var i = 0; i < n; i++) { var x = b.x + 4.8 + i * 5.8, y = b.y + 1 + d * (i + 1) / (n + 1); b.L.g.push({ x: x, y: y, art: "flatter", mv: { dy: 0.4, per: 2.4, off: i * 0.3 } }); b.L.m.push([x, y + 2.6]); if (k === i) b.kern(x, y + 6); } B.boden(b, 9, n * 5.8 + 4, d); },
@@ -58,6 +59,10 @@
     if (def.kerne) { /* Kerne auf erreichbarer Höhe über Laternen, Start und Ziel verteilen */ var o = [[8, 0]].concat(L.c, [[L.ziel[0] - 5, L.ziel[1]]]); [0.34, 0.67, 1].forEach(function (f, i) { var q = o[Math.min(o.length - 1, Math.max(i, Math.round(f * (o.length - 1))))] || o[o.length - 1]; L.k.push([q[0] + (i && o.length < 3 ? -2.5 * i : 0), q[1] + 5.7]); }); }
     var tief = 0; L.p.forEach(function (p) { tief = Math.min(tief, p.y); }); L.unten = tief - 11; L.oben = Math.max.apply(null, L.p.filter(function (p) { return !p.mauer; }).map(function (p) { return p.y; })) + 12;
     if (def.boss) L.boss = { x: -16, hp: def.boss.hp, v: def.boss.v, plus: def.boss.plus || 0, art: def.boss.art };
+    if (def.wild) { /* Sturm-Modus: Gegner flinker, Endgegner zäher und schneller, Truhenfrist knapper */
+      L.wild = 1; L.g.forEach(function (o) { if (o.w) o.v *= 1.3; else if (o.mv && o.mv.per) o.mv.per *= 0.85; });
+      if (L.boss) { L.boss.v *= 1.15; L.boss.plus = (L.boss.plus || 0) * 1.3; } if (L.frist) L.frist *= 0.9;
+    }
     return K.fertig(L);
   }
 
@@ -73,7 +78,7 @@
   var D = [
     ["1-1", "Erste Schritte", "Laufen und springen. Halte die Taste für hohe Sprünge.", [["graben", 5], ["stufen", 3, 3, 1.4, 4, 1], ["graben", 7, 1], ["check"], ["schiene", 22, 1, 2, { k: 0.5 }], ["krabbler", 1], ["check"], ["stufen", 3, 3.4, 1.6, 4], ["graben", 8], ["schiene", 26, -4, 3]],
       ["P|Es ist so dunkel geworden. Hörst du das auch?", "L|Die Schienen summen noch. Da ist Licht drin!", "P|Dann holen wir es raus. Wer zuerst am Tor ist!"]],
-    ["1-2", "Zweimal hoch", "In der Luft noch einmal springen. Auf Dunkelinge kannst du draufspringen.", [["graben", 12], ["krabbler", 2, 1], ["stufen", 3, 4, 3, 3.6, 2], ["stachel", 2, 3, 4], ["check"], ["graben", 12, 1], ["schiene", 26, -3, 3], ["krabbler", 3], ["check"], ["stufen", 4, 5, 2.4, 3.4], ["graben", 13], ["stachel", 3, 3, 4]],
+    ["1-2", "Zweimal hoch", "In der Luft noch einmal springen. Auf Dunkelinge kannst du draufspringen.", [["graben", 12], ["krabbler", 2, 1], ["springer", 1], ["stufen", 3, 4, 3, 3.6, 2], ["stachel", 2, 3, 4], ["check"], ["graben", 12, 1], ["schiene", 26, -3, 3], ["krabbler", 3], ["check"], ["stufen", 4, 5, 2.4, 3.4], ["graben", 13], ["stachel", 3, 3, 4]],
       ["L|Da läuft etwas Schwarzes herum.", "P|Dunkelinge. Spring ihnen auf den Kopf, das mögen sie nicht."]],
     ["1-3", "Lichtschiene", "Spring auf die Schiene. Ein Sprung löst dich wieder.", [["schiene", 24, 2, 2, { k: 0.45 }], ["stachel", 1, 4, 3], ["looping", 1, 0], ["check"], ["keller"], ["feder", 7, 1], ["schiene", 28, -2, 4, { mine: 0.62 }], ["krabbler", 2], ["check"], ["looping", 2], ["graben", 11], ["schiene", 32, -5, 2]],
       ["P|Ist das ein Looping?", "L|Das sind drei Loopings.", "P|Bester Tag meines Lebens."]],
@@ -86,7 +91,7 @@
       ["P|Eine ganze Stadt, und niemand zu Hause.", "L|Die Lifte fahren trotzdem. Irgendwer hat das Licht angelassen."]],
     ["2-2", "Morsche Dächer", "Bröckelnde Platten halten einen halben Atemzug.", [["broesel", 3, 0, 1], ["stachel", 2, 3, 4], ["broesel", 4, 1.1, 2], ["check"], ["schwung", 2, 1], ["broesel", 5, 0, 3], ["keller"], ["schiene", 22, -3, 2], ["check"], ["broesel", 4, -0.8], ["feder", 7], ["igel", 2], ["broesel", 5, 0.8], ["schiene", 28, -4, 3, { flatter: 0.5 }]],
       ["L|Tritt nicht zu fest auf.", "P|Ich wiege nichts. Ich bestehe aus Kapuze."]],
-    ["2-3", "Torwächter", "Oben liegt der Schalter, unten das Tor.", [["tor", 4], ["krabbler", 2], ["tor", 6.6, 1], ["check"], ["fahrt", 2, 2.4, 0, 3.2], ["graben", 9, 1], ["tor", 6.6], ["zwilling", 28, 2, 2, 0.5], ["check"], ["schwung", 3, 0], ["tor", 6.6], ["feder", 5], ["igel", 2], ["fahrt", 2, 0, 2.6, 3]],
+    ["2-3", "Torwächter", "Oben liegt der Schalter, unten das Tor.", [["tor", 4], ["krabbler", 2], ["springer", 2], ["tor", 6.6, 1], ["check"], ["fahrt", 2, 2.4, 0, 3.2], ["graben", 9, 1], ["tor", 6.6], ["zwilling", 28, 2, 2, 0.5], ["check"], ["schwung", 3, 0], ["tor", 6.6], ["feder", 5], ["igel", 2], ["fahrt", 2, 0, 2.6, 3]],
       ["P|Zu. Alles zu.", "L|Schau nach oben. Da blinkt ein Knopf."]],
     ["2-4", "Hochhaus", "Zwischen zwei Wänden kommst du immer höher.", [["kamin", 9], ["schiene", 24, -4, 2, { k: 0.5 }], ["check"], ["kamin", 12, 1], ["broesel", 3, -1, 1], ["feder", 6], ["glas"], ["check"], ["fahrt", 2, 0, 3, 3], ["kamin", 14], ["flatter", 3, -2], ["schiene", 32, -9, 2], ["kamin", 10]],
       ["L|Kein Lift?", "P|Wer braucht einen Lift, wenn es zwei Wände gibt."]],
@@ -99,7 +104,7 @@
       ["P|Darf ich?", "L|Es ist niemand da, der es verbietet.", "P|KLIRR!"]],
     ["3-3", "Tiefer Schacht", "Hinauf an der Wand, hinunter auf der Schiene.", [["kamin", 10, 1], ["schiene", 28, -9, 2, { k: 0.5 }], ["minen", 2], ["check"], ["kamin", 13], ["broesel", 4, -1.2, 2], ["schiene", 24, 0, 3], ["check"], ["schwung", 3, 1], ["takt", 4, 0], ["kamin", 11], ["glas"], ["schiene", 30, -10, 2]],
       ["L|Wie tief geht das hier runter?", "P|Bis die Musik ganz laut ist."]],
-    ["3-4", "Echo", "Zwei Schienen übereinander: Unten ist es sicher, oben glänzt es.", [["minen", 2, 1], ["zwilling", 30, 0, 2.6, 0.5, 0.6], ["takt", 4, 0.8], ["check"], ["pendel", 2, 1], ["takt", 5, 0], ["krabbler", 2], ["check"], ["pendel", 3], ["takt", 4, 0.8], ["weit", 1], ["looping", 2], ["schiene", 26, -4, 3, { mine: 0.55 }]],
+    ["3-4", "Echo", "Zwei Schienen übereinander: Unten ist es sicher, oben glänzt es.", [["minen", 2, 1], ["zwilling", 30, 0, 2.6, 0.5, 0.6], ["takt", 4, 0.8], ["check"], ["pendel", 2, 1], ["takt", 5, 0], ["krabbler", 2], ["springer", 1], ["check"], ["pendel", 3], ["takt", 4, 0.8], ["weit", 1], ["looping", 2], ["schiene", 26, -4, 3, { mine: 0.55 }]],
       ["P|Haaallo!", "L|Aaallo! … llo! … lo!", "P|Das warst du, oder?"]],
     ["3-5", "Der Steinwurm", "Er frisst sich durch den Berg. Bleib im Takt.", [["takt", 2, 0, 1], ["schiene", 24, 0, 2, { imp: 1 }], ["meteor", 2], ["glas"], ["check"], ["graben", 11, 1], ["krabbler", 2], ["schiene", 26, 1, 3, { imp: 1 }], ["stachel", 2, 3, 4], ["check"], ["meteor", 3], ["takt", 3, 0], ["zwilling", 26, 0, 2.2], ["schiene", 26, -2, 2, { imp: 1, k: 0.5 }]],
       ["L|Der Boden bewegt sich.", "P|Das ist nicht der Boden."], { boss: { art: "wurm", hp: 3, v: 7.6 } }],
@@ -119,7 +124,7 @@
       ["L|Hier hat es angefangen, oder?", "P|Ja. Und hier hört es auf."]],
     ["5-2", "Uhrwerk", "Lifte, Laser, Lücken: ein einziger Takt.", [["fahrt", 2, 0, 3, 2.8, 0], ["laser", 4, 1.9, 1], ["tor", 6.6], ["check"], ["pendel", 3, 1], ["takt", 5, 0.7], ["weit", 1], ["check"], ["laser", 4, 1.8], ["schwung", 3, 1], ["fahrt", 3, 0, 2.6, 2.6], ["kamin", 12], ["takt", 5, -0.8], ["looping", 3]],
       ["P|Tick.", "L|Tack.", "P|Los!"]],
-    ["5-3", "Dein Schatten", "Er läuft genau deinen Weg. Bleib nicht stehen.", [["graben", 9], ["krabbler", 2, 0], ["stufen", 3, 4, 2.4, 3.6], ["check"], ["schiene", 26, 0, 3, { k: 0.5 }], ["broesel", 4, 0.5], ["stachel", 2, 3, 4], ["check"], ["segel", 24, -2, 0], ["feder", 6, 1], ["flatter", 3, 0], ["looping", 2], ["graben", 12]],
+    ["5-3", "Dein Schatten", "Er läuft genau deinen Weg. Bleib nicht stehen.", [["graben", 9], ["krabbler", 2, 0], ["springer", 2], ["stufen", 3, 4, 2.4, 3.6], ["check"], ["schiene", 26, 0, 3, { k: 0.5 }], ["broesel", 4, 0.5], ["stachel", 2, 3, 4], ["check"], ["segel", 24, -2, 0], ["feder", 6, 1], ["flatter", 3, 0], ["looping", 2], ["graben", 12]],
       ["L|Pico, dreh dich langsam um.", "P|Da steh ich. Nochmal.", "L|Und er sieht nicht freundlich aus."], { schatten: 32 }],
     ["5-4", "Ohne Netz", "Fast kein Boden mehr. Vertrau den Schienen.", [["schiene", 26, 2, 3, { mine: 0.6 }], ["weit", 2, 1], ["broesel", 5, 0, 2], ["check"], ["zwilling", 30, 0, 3.4, 0.5, 0.55], ["gegen", 24], ["pendel", 3], ["segel", 46, 0, 2], ["check"], ["takt", 5, 0.8], ["schiene", 32, 0, 4, { mine: 0.5 }], ["flatter", 4, 0], ["weit", 2], ["schiene", 34, -4, 4]],
       ["P|Siehst du den Boden?", "L|Welchen Boden?"]],
