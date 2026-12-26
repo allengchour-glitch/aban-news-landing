@@ -58,8 +58,15 @@ class NotfallLieferung(unittest.TestCase):
                 bauen("automation/build_kit_zips.py")
             self.assertFalse((root / "downloads/kits").exists())
 
-            shutil.copyfile(pdf, paket / pdf.name)
             (paket / "LIESMICH.txt").write_text("Privater Test des ausfüllbaren PDF-Formulars.")
+            leseprobe = paket / f"{SLUG}-leseprobe.pdf"
+            shutil.copyfile(ausgabe / leseprobe.name, leseprobe)
+            with self.assertRaises(subprocess.CalledProcessError):
+                bauen("automation/build_kit_zips.py")
+            self.assertFalse((root / "downloads/kits").exists())
+
+            leseprobe.unlink()
+            shutil.copyfile(pdf, paket / pdf.name)
             bauen("automation/build_kit_zips.py")
             ziel = root / "downloads/kits"
             datei, = ziel.iterdir()

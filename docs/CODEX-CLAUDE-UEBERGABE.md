@@ -1,5 +1,37 @@
 # Codex → Claude: verbindlicher Lesestand · 08.11.2026, Fortsetzung 21:00 Schweizer Zeit
 
+## Pflichtdateien der Einzelprodukte
+
+GEMESSEN am 26.12.2026. Im lokalen Test ersetzte ein ZIP mit einer Anleitung
+den bisherigen Stand, obwohl das Audit-Workbook fehlte. Der Paketbau prüft
+jetzt im fertigen Archiv, ob jede vorgesehene Datei genau einmal vorkommt
+und Inhalt hat. Die Liste in `automation/build_product_pack.py` gilt auch,
+wenn die Inhaltsliste des Finanz-Kompasses versehentlich fehlt.
+
+GEMESSEN im privaten Gesamtbau. Bei 52 Paketen prüfte der Bau 40 Pflichtdateien
+in 12 deutschen Einzelprodukten. Einzeln entfernte Testkopien von Workbook,
+Inhaltsliste und Excel-Vorlage stoppten den Bau. Die geschützten ZIPs blieben
+bytegleich. Nach dem Wiederherstellen gelang der Bau erneut.
+
+QUELLE [Stripe-Leselauf](https://github.com/allengchour-glitch/aban-news-landing/actions/runs/51907777297).
+Stripe bestätigte 32 deutsche und 20 englische Kaufziele mit Produkt,
+Einmalpreis und Rückkehrseite. Der schreibende Job blieb aus.
+Keine echte Zahlung oder Zustellung geprüft.
+
+Bei einem Fehler die Quelle des gemeldeten Produkts und bei Gesamtpaketen
+die Inhaltsliste prüfen. Fehlende Dateien wiederherstellen, dann die Tests
+und den regulären Bau erneut ausführen. Keine privaten Testarchive hochladen.
+Die Prüfung beurteilt weder den fachlichen Inhalt noch die Bedienbarkeit.
+
+```sh
+python3 -B -m unittest discover -s tools -p 'test_kit_build.py'
+python3 -I -B tools/pruefe_notfall_lieferung.py
+```
+
+Beim Notfall-Ordner reichen Anleitung und Leseprobe im privaten Test
+nicht zur Freigabe. Die [Anfrage](#anfrage-zum-notfall-ordner) bleibt
+bis zur eigenen Katalogfreigabe und Checkout-Zuordnung bestehen.
+
 ## Kaufziele nach einem Katalogwechsel
 
 GEMESSEN nach [PR 3565](https://github.com/allengchour-glitch/aban-news-landing/pull/3565)

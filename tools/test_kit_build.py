@@ -154,6 +154,80 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                         generieren.assert_not_called()
                     self.unveraendert(pack, archive, vorher)
 
+    def test_anleitung_oder_fremde_datei_ersetzt_keine_produktdatei(self):
+        for slug, datei in (
+                ('ki-sichtbarkeit-audit', 'ki-sichtbarkeit-audit.html'),
+                ('budget-plan', 'budget-plan.html'),
+                ('hochzeits-budget', 'Hochzeits-Budget.xlsx'),
+                ('strategie-pruefstand', 'daytrading_test.py'),
+                ('vorlagen-set', 'vorlagen.md'),
+                ('prompt-bibliothek', 'prompts.md'),
+                ('notfall-ordner', 'notfall-ordner.pdf')):
+            with self.subTest(slug=slug):
+                self.katalog('de', [{'slug': slug, 'standalone': True}])
+                quelle = self.root / 'content/packs/de' / slug
+                quelle.mkdir(parents=True)
+                for name in ('LIESMICH.txt', 'ANLEITUNG.md', 'checkliste.md', 'fremd.html',
+                             'notfall-ordner-leseprobe.pdf', 'hochzeits-budget.html',
+                             'meine_regel.py', 'pruefstand.py'):
+                    (quelle / name).write_text('TEST')
+                pack, archiv, vorher = self.altstand(slug, 'de')
+                with patch.object(produktbau, 'REPO', self.root):
+                    for inhalt in (None, b'', b'  \n'):
+                        if inhalt is not None:
+                            (quelle / datei).write_bytes(inhalt)
+                        with self.assertRaises(ValueError):
+                            produktbau.build_single(slug)
+                        self.unveraendert(pack, archiv, vorher)
+                    (quelle / datei).write_bytes(b'ERFUNDENES PRODUKT')
+                    with zipfile.ZipFile(produktbau.build_single(slug)) as z:
+                        self.assertEqual(z.read(datei), b'ERFUNDENES PRODUKT')
+
+    def test_finanz_kompass_braucht_auch_die_zugesagten_teilpakete(self):
+        slug = 'finanz-kompass'
+        self.katalog('de', [{'slug': slug, 'standalone': True}])
+        self.katalog('en', [])
+        quelle = self.root / 'content/packs/de' / slug
+        quelle.mkdir(parents=True)
+        (quelle / 'finanz-kompass.html').write_text('TEST')
+        (quelle / 'ANLEITUNG.md').write_text('TEST')
+        (quelle / 'LIESMICH.txt').write_text('TEST')
+        kits = self.root / 'downloads/kits'
+        kits.mkdir(parents=True)
+        (kits / 'vorher.zip').write_bytes(b'ALT')
+        with patch.object(produktbau, 'REPO', self.root), patch.object(bau, 'REPO', self.root), \
+             patch.object(bau, 'KITS', kits), patch.dict(os.environ, {'DOWNLOAD_SALT': 'nur-demo'}, clear=True), \
+             redirect_stdout(io.StringIO()) as ausgabe:
+            self.assertEqual(bau.main(), 1)
+            self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            self.assertNotIn('nur-demo', ausgabe.getvalue())
+            self.assertNotIn(str(self.root), ausgabe.getvalue())
+            # Ein lesbares Manifest ohne eine zugesagte Excel-Vorlage reicht ebenfalls nicht.
+            (self.root / 'demo').write_bytes(b'TEST')
+            dateien = {name: 'demo' for name in produktbau.PFLICHTDATEIEN_DE[slug] if '/' in name}
+            excel = '1 Budget/Budget-Plan-Schweiz.xlsx'
+            del dateien[excel]
+            manifest = quelle / 'INHALT.json'
+            manifest.write_text(json.dumps({'dateien': dateien}))
+            self.assertEqual(bau.main(), 1)
+            self.assertEqual([p.read_bytes() for p in kits.iterdir()], [b'ALT'])
+            dateien[excel] = 'demo'
+            manifest.write_text(json.dumps({'dateien': dateien}))
+            self.assertEqual(bau.main(), 0)
+            neu, = kits.iterdir()
+            with zipfile.ZipFile(neu) as z:
+                self.assertEqual(z.read(excel), b'TEST')
+
+    def test_einzelprodukt_wird_nicht_zur_branche_oder_zum_bundle(self):
+        slug = 'budget-plan'
+        with patch.object(produktbau, 'REPO', self.root), patch.object(produktbau, 'gen_prompts') as prompts:
+            with self.assertRaisesRegex(ValueError, 'Eigenständiges Produkt'):
+                produktbau.build_single(slug, require_curated=False)
+            prompts.assert_not_called()
+            for bundle, mitglied in ((slug, 'branche'), ('alle-kits', slug)):
+                with self.assertRaisesRegex(ValueError, 'Eigenständiges Produkt'):
+                    produktbau.build_bundle(bundle, [mitglied])
+
     def test_kuratierte_dateien_und_manifest_zusatz_bleiben_bytegleich(self):
         for lang in ('de', 'en'):
             with self.subTest(lang=lang):
@@ -349,7 +423,7 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
 
     def test_deploy_mit_echtem_produktbauer_stoppt_ohne_generischen_ersatz(self):
         for lang in ('de', 'en'):
-            for zustand in ('fehlt', 'leer', 'nullbyte'):
+            for zustand in ('fehlt', 'leer', 'nullbyte', 'nur-anleitung'):
                 with self.subTest(lang=lang, zustand=zustand):
                     slug = 'eigen-' + lang + '-' + zustand
                     self.katalog('de', [{'slug': 'branche'}] + ([{'slug': slug, 'standalone': True}] if lang == 'de' else []))
@@ -359,6 +433,9 @@ class KuratiertePflichtquelleTest(unittest.TestCase):
                         curated.mkdir(parents=True)
                         if zustand == 'nullbyte':
                             (curated / 'LEER.txt').write_bytes(b'')
+                        if zustand == 'nur-anleitung':
+                            (curated / 'LIESMICH.txt').write_text('DEMO')
+                            (curated / 'ANLEITUNG.md').write_text('DEMO')
                     pack, archive, vorher = self.altstand(slug, lang)
                     kits = self.root / 'downloads/kits'
                     kits.mkdir(parents=True, exist_ok=True)
@@ -622,7 +699,7 @@ class DeploySperreTest(unittest.TestCase):
             bin_dir = root / "bin"
             bin_dir.mkdir()
             python = bin_dir / "python3"
-            python.write_text('#!/bin/sh\nif [ "$1" = "automation/build_kit_zips.py" ]; then exit 17; fi\nexit 0\n')
+            python.write_text('#!/bin/sh\nif [ "$*" = "-I -B automation/build_kit_zips.py" ]; then exit 17; fi\nexit 0\n')
             python.chmod(0o700)
             proc = subprocess.run([shutil.which("bash"), "-c", self.prefix()], cwd=root,
                 env={"PATH": str(bin_dir) + os.pathsep + os.environ["PATH"], "DOWNLOAD_SALT": "nur-demo"}, capture_output=True, timeout=10)

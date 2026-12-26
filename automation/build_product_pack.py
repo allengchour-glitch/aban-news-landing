@@ -21,6 +21,7 @@ import re
 import shutil
 import sys
 import tempfile
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -119,6 +120,45 @@ def _curated_dir(slug: str, lang: str) -> Path:
     return REPO / "content" / "packs" / lang / slug
 
 
+# Lieferumfang unabhängig vom Quellordner festhalten. Auch ein versehentlich
+# entferntes INHALT.json darf kein kleineres Finanzpaket zur Folge haben.
+PFLICHTDATEIEN_DE = {
+    slug: (f"{slug}.html", "ANLEITUNG.md")
+    for slug in ("budget-plan", "schulden-plan", "mietzins-paket", "umzugs-paket",
+                 "krankenkasse-wechsel", "pensions-check", "ki-sichtbarkeit-audit")
+}
+PFLICHTDATEIEN_DE.update({
+    "hochzeits-budget": ("hochzeits-budget.html", "Hochzeits-Budget.xlsx", "ANLEITUNG.md"),
+    "strategie-pruefstand": ("pruefstand.py", "meine_regel.py", "daytrading_test.py", "ANLEITUNG.md"),
+    "vorlagen-set": ("vorlagen.md", "checkliste.md"),
+    "prompt-bibliothek": ("prompts.md", "checkliste.md"),
+    "notfall-ordner": ("notfall-ordner.pdf",),
+})
+PFLICHTDATEIEN_DE["finanz-kompass"] = (
+    "finanz-kompass.html", "ANLEITUNG.md",
+    "1 Budget/Budget-Plan-Schweiz.xlsx", "1 Budget/Budget-Plan-Anleitung.pdf",
+    "3 Schulden/Schulden-Plan-Schweiz.xlsx", "3 Schulden/Schulden-Plan-Anleitung.pdf",
+    *(f"{ordner}/{datei}" for ordner, produkt in (
+        ("1 Budget", "budget-plan"), ("2 Mietzins", "mietzins-paket"),
+        ("3 Schulden", "schulden-plan"), ("4 Bonus Hochzeit", "hochzeits-budget"),
+    ) for datei in PFLICHTDATEIEN_DE[produkt]),
+)
+
+
+def pruefe_paketinhalt(archiv: Path, pflichtdateien: tuple[str, ...]) -> None:
+    """Das fertige ZIP vor dem Austausch prüfen. Keine internen Pfade ausgeben."""
+    with zipfile.ZipFile(archiv) as paket:
+        dateien = Counter(e.filename for e in paket.infolist() if not e.is_dir())
+        for name in pflichtdateien:
+            if dateien[name] != 1 or not paket.read(name).strip():
+                raise ValueError("Produktdatei fehlt, ist leer oder mehrfach enthalten")
+        if not pflichtdateien and not any(
+            Path(name).name.lower() not in {"liesmich.txt", "anleitung.md", "checkliste.md", "readme.md"}
+            and paket.read(name).strip() for name in dateien
+        ):
+            raise ValueError("Kuratierte Produktquelle ohne Produktdatei")
+
+
 def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = None) -> Path:
     """Jedes Paket frisch bauen; entfernte Quellen dürfen nicht weiterleben."""
     if require_curated is None:
@@ -129,12 +169,17 @@ def build_single(slug: str, lang: str = "de", *, require_curated: bool | None = 
         if products[0].get("available", True) is not True:
             raise ValueError("Produktquelle nicht zur Lieferung freigegeben")
         require_curated = bool(products[0].get("standalone"))
+    pflicht = PFLICHTDATEIEN_DE.get(slug, ()) if lang == "de" else ()
+    if pflicht and not require_curated:
+        raise ValueError("Eigenständiges Produkt darf nicht als Branchen-Kit gebaut werden")
     pack = REPO / "downloads" / "packs" / (lang if lang != "de" else "") / slug
     pack.parent.mkdir(parents=True, exist_ok=True)
     target = Path(str(pack) + ".zip")
     with tempfile.TemporaryDirectory(prefix=".pack-bau-", dir=pack.parent) as tmp:
         stage = Path(tmp) / "neu"
         archive = _build_single(slug, lang, stage, require_curated=require_curated)
+        if require_curated:
+            pruefe_paketinhalt(archive, pflicht)
         backup = Path(tmp) / "vorher"
         installed = False
         try:
@@ -180,9 +225,6 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool) ->
             for zieldatei, quelle in spec.get("dateien", {}).items():
                 (pack / zieldatei).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(REPO / quelle, pack / zieldatei)
-        # Ein automatisch ergänztes README ist kein Ersatz für bezahlte Produktinhalte.
-        if require_curated and not any(f.is_file() and f.stat().st_size > 0 for f in pack.rglob("*")):
-            raise ValueError("Kuratierte Produktquelle ist leer")
         if not (pack / "LIESMICH.txt").exists():
             (pack / "LIESMICH.txt").write_text(
                 f"{label_from_slug(slug)} — aban news\n\n"
@@ -213,6 +255,8 @@ def _build_single(slug: str, lang: str, pack: Path, *, require_curated: bool) ->
 
 def build_bundle(slug: str, member_slugs: list[str], lang: str = "de") -> Path:
     """Bündelt alle Einzel-Packs (je als Unterordner) in EIN ZIP."""
+    if lang == "de" and (slug in PFLICHTDATEIEN_DE or any(m in PFLICHTDATEIEN_DE for m in member_slugs)):
+        raise ValueError("Eigenständiges Produkt ist kein Branchen-Bundle oder dessen Mitglied")
     sub = (lang if lang != "de" else "")
     bundle = REPO / "downloads" / "packs" / sub / slug
     # Eine lesbare ZIP mit weniger Produkten wäre trotzdem eine falsche Lieferung.
