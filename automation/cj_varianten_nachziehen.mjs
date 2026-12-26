@@ -48,6 +48,11 @@ const LIMIT = Number(process.env.LIMIT || 10);
 const USD_CHF = Number(process.env.USD_CHF || 0.82435);
 const PLAN_DIR = process.env.PLAN_DIR || '/tmp/cj_varianten_plan';
 const LEDGER = process.env.LEDGER || 'dropship/cj_varianten_ledger.txt';
+// Von Hand geprüfte Namen je Produkt (26.12.2026): {handle: {werte:{CJ:Deutsch}, namen:{CJ-Option:Deutsch}, nur:'regex', ohne:'regex', hinweis:'Satz'}}.
+// Solche Produkte brauchen keine KI-Übersetzung und dürfen bis 100 Varianten haben; `nur`/`ohne` wählen die CJ-Varianten am Schlüssel aus.
+const HAND_DATEI = process.env.HAND_DATEI || new URL('../dropship/auswahl-handuebersetzt.json', import.meta.url);
+const HAND = existsSync(HAND_DATEI) ? JSON.parse(readFileSync(HAND_DATEI, 'utf8')) : {};
+export const handWahl = (hand, key) => (!hand?.nur || new RegExp(hand.nur).test(key)) && (!hand?.ohne || !new RegExp(hand.ohne).test(key));
 const MARKER = '<!-- ls-var-v1 -->';
 const schlaf = ms => new Promise(r => setTimeout(r, ms));
 const CJ_PAUSE = Number(process.env.CJ_PAUSE_MS ?? 1100);   // CJ erlaubt ~1 Abfrage/s; nur in Tests auf 0
@@ -155,7 +160,8 @@ export async function plane({ q, cj, handle, tmp }) {
   const stecker = steckerUrteil(vsRoh.map(v => ({ id: v.vid, sku: v.sku })), Object.fromEntries(vsRoh.map(v => [v.sku, v.key])));
   if (stecker.draft) return { handle, ergebnis: 'UEBERSPRUNGEN', grund: `nur Fremdstecker (US/UK/AU/JP) bei CJ — nicht für die Schweiz (${vsRoh.length} Varianten)` };
   const weg = new Set(stecker.loeschen);
-  const vs = vsRoh.filter(v => !weg.has(v.vid));
+  const hand = Object.hasOwn(HAND, handle) ? HAND[handle] : null;
+  const vs = vsRoh.filter(v => !weg.has(v.vid) && handWahl(hand, v.key));
   if (vs.length <= 1) {
     // Bleibt nach dem Stecker-Filter genau EINE von mehreren CJ-Varianten, ist die Shop-SKU `CJ-<pid>` mehrdeutig (sie passt auf alle, auch auf die 110-V-Version): die Bestell-Engine
     // hielte bei jeder Bestellung an (#1029 «Heizbare Kuscheldecke», 27.10.2026). Dann gehört die Nummer der einen übrigen Variante in die SKU (lib/sku_nachziehen.mjs).
@@ -172,11 +178,11 @@ export async function plane({ q, cj, handle, tmp }) {
     return { handle, ergebnis: 'UEBERSPRUNGEN', grund: `CJ führt nur ${vs.length} Variante — kein Auswahlproblem` };
   }
   // Shopify erlaubt nur ~9 500 NEUE Varianten pro Tag: ein Produkt mit 84 Varianten kostet so viel wie zwölf normale. Grosse Produkte kommen später (MAX_VARIANTEN=100 erlaubt alle).
-  const MAXV = Number(process.env.MAX_VARIANTEN || 40);
+  const MAXV = hand ? 100 : Number(process.env.MAX_VARIANTEN || 40);
   if (vs.length > MAXV) return { handle, ergebnis: 'UEBERSPRUNGEN', grund: `viele CJ-Varianten (${vs.length} > ${MAXV}) — später, wenn das Tageskontingent reicht` };
 
   const zer = zerlegeOptionen(c.productKeyEn, vs.map(v => ({ vid: v.vid, key: v.key })));
-  let aw = baueAuswahl(zer);
+  let aw = baueAuswahl(zer, hand ? { hand } : {});
   let uebersetzung = null, kiAusfall = false;
   // KI bewusst aus (der Workflow setzt das, wenn der Probeaufruf scheitert: Guthaben leer, Schlüssel fehlt): Produkte mit unsicheren Werten gar nicht erst planen (spart die CJ-Frachtabfragen)
   // und nur kurz zurückstellen. Alles ohne unsichere Werte läuft normal weiter.
@@ -189,7 +195,7 @@ export async function plane({ q, cj, handle, tmp }) {
     kiAusfall = t.weg === 'original';
     // Unverändert zurück ist nur bei einem einzelnen Wort ohne englische Wortform in Ordnung («Cyan», «Khaki»); «Oil Painting Blue» unverändert = nicht übersetzt.
     const brauchbar = t.weg !== 'original' && t.texte.every((x, i) => x && x.length <= 40 && (x.toLowerCase() !== roh[i].toLowerCase() || (!/\s/.test(roh[i]) && !ENGLISCH_RE.test(roh[i]))));
-    if (brauchbar) { uebersetzung = { weg: t.weg, wert: Object.fromEntries(roh.map((w, i) => [w, t.texte[i]])) }; aw = baueAuswahl(zer, { wert: uebersetzung.wert }); }
+    if (brauchbar) { uebersetzung = { weg: t.weg, wert: Object.fromEntries(roh.map((w, i) => [w, t.texte[i]])) }; aw = baueAuswahl(zer, { wert: uebersetzung.wert, ...(hand ? { hand } : {}) }); }
   }
   if (!aw.ok) return { handle, ergebnis: 'UEBERSPRUNGEN', grund: `Auswahl nicht baubar: ${aw.grund}` };
 
@@ -243,7 +249,7 @@ export async function plane({ q, cj, handle, tmp }) {
       : { art: 'neu', grund: mehrdeutig ? 'mehrdeutig' : 'kein identisches Medium' };
   }
   const gleicheBilder = new Set(Object.values(bildPlan).filter(b => b.mediaId).map(b => b.mediaId));
-  const hinweise = aw.hinweise.map(h => ({ ...h, text: hinweisText(h) }));
+  const hinweise = [...aw.hinweise.map(h => ({ ...h, text: hinweisText(h) })), ...(hand?.hinweis ? [{ name: 'hand', wert: '', text: hand.hinweis }] : [])];
 
   const plan = {
     handle, ergebnis: 'PLAN', produktId: p.id, titel: p.title, pid,

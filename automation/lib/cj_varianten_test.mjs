@@ -1,5 +1,5 @@
 // Tests für die reine Varianten-Logik. Gegenproben in beide Richtungen; die Zusammenfassung steht am ENDE.
-import { farbeDeutsch, groesseNormal, optionsArt, zerlegeOptionen, baueAuswahl, aufrunden90, preisFuer, hinweisText, einheitNormal } from './cj_varianten.mjs';
+import { farbeDeutsch, groesseNormal, optionsArt, zerlegeOptionen, baueAuswahl, aufrunden90, preisFuer, hinweisText, einheitNormal, groessenSortieren, kuerzel } from './cj_varianten.mjs';
 let ok = 0, fehl = 0;
 const ist = (name, wert, soll) => {
   const a = JSON.stringify(wert), b = JSON.stringify(soll);
@@ -46,7 +46,7 @@ const vorhang = [
 const z1 = zerlegeOptionen('Color-Specifications', vorhang);
 ist('Vorhang zerlegt', z1.ok && z1.zeilen.length, 9);
 const a1 = baueAuswahl(z1);
-ist('Vorhang Optionen', a1.optionen.map(o => `${o.name}:${o.werte.join('/')}`), ['Farbe:Weiss/Hellgrün/Aprikose', 'Abmessung:140 × 183 cm/140 × 114 cm/140 × 244 cm']);
+ist('Vorhang Optionen', a1.optionen.map(o => `${o.name}:${o.werte.join('/')}`), ['Farbe:Weiss/Hellgrün/Aprikose', 'Abmessung:140 × 114 cm/140 × 183 cm/140 × 244 cm']);
 ist('Vorhang: nichts unsicher', a1.unsicher, []);
 ist('Vorhang v2 = Hellgrün, 183', a1.varianten.find(v => v.vid === 'v2').werte, { Farbe: 'Hellgrün', Abmessung: '140 × 183 cm' });
 
@@ -103,7 +103,7 @@ ist('Kein Optionsname löst den Kleider-Hinweis des Themes bei Massen aus', a1.o
 // --- Optionsnamen, Hinweise, KI-Übersetzung (extra)
 const tasse = baueAuswahl(zerlegeOptionen('Style-Capacity', [{ key: '1 Style-420ml', vid: '1' }, { key: '2 Style-420ml', vid: '2' }, { key: '1 Style-350ml', vid: '3' }, { key: '2 Style-350ml', vid: '4' }]));
 ist('Tasse: Namen Modell × Inhalt', tasse.optionen.map(o => o.name), ['Modell', 'Inhalt']);
-ist('Tasse: Werte', tasse.optionen.map(o => o.werte), [['Modell 1', 'Modell 2'], ['420 ml', '350 ml']]);
+ist('Tasse: Werte', tasse.optionen.map(o => o.werte), [['Modell 1', 'Modell 2'], ['350 ml', '420 ml']]);
 ist('Tasse: nichts unsicher', tasse.unsicher, []);
 ist('Hinweis Inhalt', hinweisText({ name: 'Capacity', wert: '400ml' }), 'Inhalt: 400 ml.');
 ist('Hinweis Powerbank', hinweisText({ name: 'Specification', wert: 'Excluding Power Bank' }), 'Ohne Powerbank (nicht im Lieferumfang).');
@@ -142,6 +142,26 @@ ist('Codes: Option heisst Modell', codes.optionen.map(o => o.name), ['Modell']);
 ist('Codes: Werte', codes.optionen[0].werte, ['Modell A', 'Modell B', 'Modell C', 'Schwarz']);
 ist('Gegenprobe: echte Farben bleiben Farbe', baueAuswahl(zerlegeOptionen('Color', ['Red', 'Blue', 'Black'].map((k, i) => ({ key: k, vid: String(i) })))).optionen[0].name, 'Farbe');
 ist('Gegenprobe: ein einzelner Code unter Farben ist keine Modell-Option', baueAuswahl(zerlegeOptionen('Color', ['Red', 'Blue', 'Black', 'A'].map((k, i) => ({ key: k, vid: String(i) })))).optionen[0].name, 'Farbe');
+
+// ---- 26.12.2026: Kürzel nie an die KI (sie machte daraus Farben)
+ist('Kürzel erkannt', ['A', 'AB', 'TN01', 'C029 B', '01A', 'color3', 'Style 12', 'G19', 'YBNG02001'].map(kuerzel), ['Modell A', 'Modell AB', 'Modell TN01', 'Modell C029 B', 'Modell 01A', 'Modell 3', 'Modell 12', 'Modell G19', 'Modell YBNG02001']);
+ist('kein Kürzel', ['EU', 'US', 'XL', 'Red', 'Set A1', 'Navy Blue', '2XL', 'USB', '40x50cm', 'Round Neck'].map(kuerzel), [null, null, null, null, null, null, null, null, null, null]);
+const kessel = baueAuswahl(zerlegeOptionen('style', ['A', 'B', 'C'].map((k, i) => ({ key: k, vid: String(i) }))));
+ist('Stil A, B, C: Modell A, B, C, nichts für die KI', [kessel.optionen[0].name, kessel.optionen[0].werte, kessel.unsicher.length], ['Modell', ['Modell A', 'Modell B', 'Modell C'], 0]);
+const lack = baueAuswahl(zerlegeOptionen('Color', ['TN01', 'TN02', 'Red'].map((k, i) => ({ key: k, vid: String(i) }))), { wert: { TN01: 'Schwarz', TN02: 'Weiss' } });
+ist('Farbcode: auch eine KI-Antwort wird nicht übernommen', [lack.optionen[0].werte, lack.unsicher.length], [['Modell TN01', 'Modell TN02', 'Rot'], 0]);
+// ---- 26.12.2026: Grössen der Reihe nach, von Hand geprüfte Namen
+ist('Grössen sortiert', groessenSortieren(['XXL', 'XL', 'XS', 'M', 'S', 'L']), ['XS', 'S', 'M', 'L', 'XL', 'XXL']);
+ist('Schuhe sortiert', groessenSortieren(['32', '39', '30', '31']), ['30', '31', '32', '39']);
+ist('Inhalt sortiert, Liter nach Millilitern', groessenSortieren(['500 ml', '1 Liter', '350 ml']), ['350 ml', '500 ml', '1 Liter']);
+ist('gemischte Liste bleibt', groessenSortieren(['Herren S', 'Herren M', 'Kind 2T', 'Baby 3M']), ['Herren S', 'Herren M', 'Kind 2T', 'Baby 3M']);
+ist('Halbgrössen', groessenSortieren(['US 7.5 (56 mm)', 'US 7 (54 mm)', 'US 10 (62 mm)']), ['US 7 (54 mm)', 'US 7.5 (56 mm)', 'US 10 (62 mm)']);
+const handZer = () => zerlegeOptionen('Color-size', [{ key: 'yellow-S', vid: '1' }, { key: 'Yellow-XL', vid: '2' }, { key: 'Rosy Dawn-S', vid: '3' }]);
+ist('ohne Hand: gleiche Farbe gross und klein geschrieben = nicht baubar', baueAuswahl(handZer()).ok, false);
+const handAuswahl = baueAuswahl(handZer(), { hand: { werte: { yellow: 'Gelb', Yellow: 'Gelb', 'Rosy Dawn': 'Zartrosa' }, namen: { Color: 'Ton' } } });
+ist('Hand: zusammengelegt, benannt, nichts unsicher', [handAuswahl.optionen.map(o => [o.name, o.werte]), handAuswahl.unsicher.length], [[['Ton', ['Gelb', 'Zartrosa']], ['Grösse', ['S', 'XL']]], 0]);
+ist('Hand: jede Variante behält ihre CJ-Nummer', handAuswahl.varianten.map(v => v.vid + v.werte.Ton + v.werte['Grösse']), ['1GelbS', '2GelbXL', '3ZartrosaS']);
+ist('Hand: zwei gleiche Kombinationen werden abgelehnt', baueAuswahl(zerlegeOptionen('Color-size', [{ key: 'yellow-S', vid: '1' }, { key: 'Amber-S', vid: '2' }, { key: 'Red-S', vid: '3' }, { key: 'Red-M', vid: '4' }]), { hand: { werte: { yellow: 'Gelb', Amber: 'Gelb' } } }).grund, 'Handübersetzung macht zwei Kombinationen gleich');
 
 console.log(`${ok} ok, ${fehl} Fehler`);
 process.exit(fehl ? 1 : 0);
