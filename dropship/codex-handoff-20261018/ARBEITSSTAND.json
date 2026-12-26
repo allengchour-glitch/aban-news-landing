@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 524,
-  "updatedAt": "2026-12-26T13:15:46Z",
+  "revision": 525,
+  "updatedAt": "2026-12-26T14:57:58Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -100081,6 +100081,221 @@
       "delta": "Kein neuerer Bericht seit R523. Vier Creative-Änderungen 26.12. 09.24–09.27 Uhr Zürich. Alte Ziele offen."
     },
     "shopChanges": "21 FR-Ergänzungen, leere Werte. Admin und öffentlich bestätigt.",
+    "adsChanges": false,
+    "workflowChanges": false
+  },
+  "addendum525": {
+    "run": "R525",
+    "manual": true,
+    "at": "2026-12-26T14:57:58Z",
+    "KAUFZIEL_20261226": {
+      "status": "OFFEN",
+      "afterExclusive": "2026-12-26T10:51:30Z",
+      "checkedAt": "2026-12-26T14:43:17Z",
+      "orders": 0,
+      "hasNextPage": false,
+      "stop": false,
+      "conditions": "Chronologisch ab Start. PAID, CHF > 0, kein Test, keine Stornierung oder Erstattung, erfolgreicher Nicht-Test SALE/CAPTURE. Bei Lücke unbekannt. Ersten Treffer einmal ohne Kundendaten dokumentieren, nur diese Wache beenden.",
+      "source": "R525",
+      "queriedThisCheck": true
+    },
+    "KAUFZIEL_20261220": {
+      "status": "ERREICHT",
+      "stop": true,
+      "reference": "addendum517",
+      "queried": false
+    },
+    "dailyRead": {
+      "date": "2026-12-26",
+      "zone": "Europe/Zurich",
+      "doneOrAttempted": [
+        "Metricool 19.–25.12. UNAUTHORIZED, keine Live-Kennzahlen",
+        "ADS-KAUFWEG Google und Meta",
+        "MERCHANT-CH 5797470070",
+        "GSC keine Property",
+        "Windsor TikTok Ads Free-Limit",
+        "Klaviyo UNAUTHORIZED vor Placed Order",
+        "CJ-EU DE 67801504711047 ohne Zugang",
+        "FOTOTASSE-CH",
+        "DNS 4/4",
+        "R524 WoopSocial Konten und Beiträge 19.–25.12. UTC Teilwerte"
+      ],
+      "noRepeat": true,
+      "source": "R519",
+      "delta": "R524 bleibt. R525 wegen neuer Genehmigungsmail nur Status von drei Meta-Anzeigen, Kampagne und Gruppe gegengeprüft."
+    },
+    "automation": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "schedule": "08/14/19 Europe/Zurich unverändert",
+      "newPosts": "WoopSocial only",
+      "readOnlyLegacy": "Metricool 6227837"
+    },
+    "claude": "https://github.com/allengchour-glitch/aban-news-landing/blob/e194c5562bfaab0e789984a1d67c8f54809d6887/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261226.md#L176",
+    "claudeReceipt": null,
+    "shop": {
+      "id": "gid://shopify/Shop/94368563585",
+      "primaryDomain": {
+        "host": "luxestyle.ch"
+      },
+      "currencyCode": "CHF",
+      "ianaTimezone": "Europe/Zurich"
+    },
+    "LX1059": "UNFULFILLED. Keine Fulfillments. Versand unbestätigt.",
+    "VORLAUF": {
+      "project": "210007068004843520",
+      "connected": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "PINTEREST",
+        "THREADS",
+        "TIKTOK"
+      ],
+      "youtube": "nicht verbunden",
+      "threads": "210009771783225344",
+      "existing": [
+        {
+          "day": "2026-12-27",
+          "postId": "210388365420265472",
+          "channelId": "210388365453819904",
+          "mediaId": "210388284382117888",
+          "product": "15450836566401",
+          "variant": "55889781162369",
+          "name": "Wasserwellen-Lampe",
+          "price": "21.90",
+          "tag": "rueckhol-0907"
+        },
+        {
+          "day": "2026-12-28",
+          "postId": "210388415013715968",
+          "channelId": "210388415038881792",
+          "mediaId": "210388288668696576",
+          "product": "16603356397959",
+          "variant": "67610349830535",
+          "name": "Wecker",
+          "price": "51.90",
+          "tag": null
+        },
+        {
+          "day": "2026-12-29",
+          "postId": "210388467115360256",
+          "channelId": "210388467136331776",
+          "mediaId": "210388294133874688",
+          "product": "15479417635201",
+          "variant": "67814858031495",
+          "name": "Smartwatch",
+          "price": "59.90",
+          "tag": "rueckhol-0907"
+        },
+        {
+          "day": "2026-12-30",
+          "postId": "210388515735732224",
+          "channelId": "210388515756703744",
+          "mediaId": "210388299028627456",
+          "product": "15449432162689",
+          "variant": "55881799729537",
+          "name": "Mini-Drucker",
+          "price": "31.90",
+          "tag": "rueckhol-0907"
+        }
+      ],
+      "schedule": "SCHEDULE_FOR_LATER 10:00 UTC / 11:00 Europe/Zurich",
+      "deliveryStatus": "NOT_STARTED",
+      "pending": "Entscheid über DRAFT für genau die drei mit rueckhol-0907. Wecker erhalten.",
+      "threadsGaps": [
+        "2026-12-26",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "otherConnectedGaps": "2026-12-26 bis 2027-01-02",
+      "legacy": "UNAUTHORIZED. 6 fällige IDs unbekannt. 15.43 intern 83/84 rollend und 89/91 bis Ende 02.01.",
+      "youtubeLegacy": {
+        "id": "476001422",
+        "uuid": "-5326397377359493927",
+        "sha256": "642edcb6c44e3e8a385307fbbf541c68a815056055ee619eb3e492c9596cdad7",
+        "correlation": 0.05477,
+        "requiredTrack": "unbelegt"
+      },
+      "tiktokLegacy": {
+        "id": "485711407",
+        "uuid": null,
+        "track": null,
+        "originalVolume": null,
+        "tag": "auswahl-offen",
+        "local": "2026-12-26 20:05"
+      },
+      "socialWrites": 0
+    },
+    "SEO_KAUFWEG": {
+      "paperang": {
+        "id": "15449432162689",
+        "url": "https://luxestyle.ch/fr/products/mini-fotodrucker-c75644",
+        "variants": [
+          [
+            "55881799729537",
+            "31.90"
+          ],
+          [
+            "55881799696769",
+            "59.90"
+          ],
+          [
+            "55881799631233",
+            "77.90"
+          ],
+          [
+            "55881799762305",
+            "77.90"
+          ],
+          [
+            "55881799565697",
+            "20.90"
+          ],
+          [
+            "55881799598465",
+            "20.90"
+          ],
+          [
+            "55881799664001",
+            "20.90"
+          ]
+        ],
+        "frAdded": 23,
+        "publicVerified": 23,
+        "statesBefore": 16,
+        "statesAfter": 16,
+        "open": "Foto immer gleich. DE-FAQ nennt CHF 7, Richtlinie und Lieferseite CHF 4.90. Nur nach Ja bestehende FAQ korrigieren."
+      },
+      "SEO30": {
+        "article": "1002368401793",
+        "directBefore": 2,
+        "directAfter": 2,
+        "verifiedMatching": null,
+        "status": "Unverändert, Text-Hash wie Entwurf. Keine neue Auswahl."
+      },
+      "compare": "FR noindex. Keine Indexmeldung. Wenn vollständige Daten vorliegen, 19.–25.12. vs. 27.12.–02.01. im ersten Tagesabruf frühestens 03.01.2027."
+    },
+    "SOCIAL_WACHSTUM_1212": {
+      "date": "2026-12-26",
+      "source": "addendum524",
+      "test": "Instagram Reel Cascade nur erster Einblender Was hält den Tropfen? Vergleich Wanduhr 112 Aufrufe Ø 3,165 s und Rosen 23 Ø 2,039 s aus R516. Erst ab PUBLISHED + 72h im Tagesabruf."
+    },
+    "master": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "product": "15431606829441",
+      "variant": "67870931517831",
+      "audio": "Suno A R498 def6f2f9a4c6fdef37bcc40c8b0de617fa37f0d8a90d68bce372fa59c52d189b",
+      "script": "Cascade-Drehkarte-R519.html",
+      "sha256Html": "7acc15d55b212abb6d964c71284733cf374870041d0c1eb3fb4b455bb1aaf18d",
+      "status": "Originale A/B/C, Rechte und Abnahme fehlen. R518-Tonkopie nicht verwenden.",
+      "srt": "Cascade-Texte-R525.srt",
+      "srtSha256": "95ca70ce76fd257629fe14f91154beb9b75cf881fd8392126c56f6420d591c6d"
+    },
+    "muse": {
+      "report": "15qrs-Q9rnGHSfD6Mrhu6GyeO6VRII-Tk",
+      "delta": "Unverändert. Meta Wecker/Lampe/Uhr ACTIVE. Ende und Auslieferung unbekannt."
+    },
+    "shopChanges": "Nur 23 fehlende FR-Übersetzungen Paperang.",
     "adsChanges": false,
     "workflowChanges": false
   }
