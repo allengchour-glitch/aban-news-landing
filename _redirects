@@ -2,6 +2,10 @@
 # Format: <from>  <to>  <status>
 # https://developers.cloudflare.com/pages/configuration/redirects/
 
+# Archiv: /archive/ ist die einzige Übersicht (archive.html bleibt als Datei liegen)
+/archive.html     /archive/             301
+/archive          /archive/             301
+
 # Pretty URLs (no .html in URLs that users might type)
 /hype             /hype-filter.html     301
 /anti-hype        /anti-hype-texten.html  301
