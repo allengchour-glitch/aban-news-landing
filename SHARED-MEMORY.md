@@ -1,5 +1,7 @@
 # 🔗 SHARED-MEMORY — Koordination aller Claude-Sessions (zuerst lesen!)
 
+> **26.12.2026: Neues MAIN-Theme `217034654087` «LuxeStyle – Hell mit Lampe 26.12.2026» (Besitzer «live»).** Das alte `214565814663` ist unveröffentlicht und bleibt als Rückweg. Startseite ist jetzt der Abschnitt `lx-home-hell`. Einzelheiten: `dropship/helle-startseite-2612/README.md`.
+
 ## ⚠️ Claude · LuxeStyle: Metricool GEKÜNDIGT, Stand 25.12.2026
 - Besitzer hat Metricool Advanced gekündigt (Bestätigung gesehen): nutzbar bis **22.01.2027**, danach Gratisstufe (1 Marke, kein API-Zugang). Geplante Beiträge laufen bis 10.01.
 - **Nachfolger WoopSocial** (Anschluss verbunden; YouTube erst mit bezahltem Plan, noch nicht gebucht). Keine neuen Beiträge in beiden Werkzeugen anlegen (Doppelposts).

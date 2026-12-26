@@ -1,0 +1,17 @@
+{%- comment -%}LX-HELL-2612: drei Ratgeber, nur Deutsch (die Artikel sind deutsch), ohne Bilder (mehrere Artikelbilder passen nicht zum Thema).{%- endcomment -%}
+{%- if request.locale.iso_code == 'de' -%}
+{%- assign liste = 'ratgeber/wohnaccessoires-deko-so-schaffst-du-ein-gemutliches-zuhause,ratgeber/katzen-glucklich-halten-zubehor-spiel-wohlfuhl-tipps,ratgeber/smartwatch-kaufen-2026-welche-passt-zu-deinem-alltag' | split: ',' -%}
+<style>
+.lx-hr-grid{display:grid;gap:12px}
+.lx-home .lx-hr-karte{display:grid;gap:10px;align-content:space-between;padding:18px;border:1px solid #dfd1b9;border-radius:16px;background:#f4ecde;color:#32251c;text-decoration:none}
+.lx-hr-karte h3{margin:0;font:400 18px/1.25 var(--lx-serif,Georgia,serif);overflow-wrap:break-word}
+.lx-hr-karte span{font-size:14px;font-weight:600}
+.lx-hr-karte:hover h3{text-decoration:underline;text-underline-offset:4px}
+.lx-hr-karte:focus-visible{outline:3px solid #865823;outline-offset:4px}
+@media(min-width:761px){.lx-hr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.lx-hr-karte h3{font-size:22px}}
+</style>
+<section class="lx-section" id="lx-hell-ratgeber" aria-labelledby="lx-hell-ratgeber-t">
+  <div class="lx-section-heading"><div><p class="lx-eyebrow">Tipps und Ideen</p><h2 id="lx-hell-ratgeber-t">Ratgeber</h2></div><a class="lx-text-link" href="{{ blogs['ratgeber'].url }}">Alle Ratgeber <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  <div class="lx-hr-grid">{%- for h in liste -%}{%- assign a = articles[h] -%}{%- if a != blank -%}<a class="lx-hr-karte" href="{{ a.url }}"><h3>{{ a.title | escape }}</h3><span>Lesen <span aria-hidden="true">→</span></span></a>{%- endif -%}{%- endfor -%}</div>
+</section>
+{%- endif -%}
